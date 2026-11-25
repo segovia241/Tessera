@@ -46,8 +46,9 @@ the session tick counter, polls the `SceneMultiplayer` and runs timeouts and pin
 3. **Handshake** (through `SceneMultiplayer.auth_callback`, before the peer counts as connected):
    - client → host: `u8 0x54, u16 PROTOCOL_VERSION, str8 game_id, str8 player_name, str8 appearance`;
    - host → client: `u8 0x54, u16 PROTOCOL_VERSION, str8 game_id, u8 result`.
-   `PROTOCOL_VERSION` is 3 (version 1 had no appearance; version 2 had no elevation in the state
-   flags and 12-byte `MSG_REJECT` / `MSG_PLACE`).
+   `PROTOCOL_VERSION` is 4 (version 1 had no appearance; version 2 had no elevation in the state
+   flags and 12-byte `MSG_REJECT` / `MSG_PLACE`; version 3 had 12-byte `MSG_STEP` /
+   `MSG_ACTOR_STEP` and 9-byte snapshot NPC entries).
    The host checks, in order: header, protocol version, game id, `accept_new_players`,
    `max_players` (pending joins count; a pending join whose handshake times out or fails is
    forgotten, freeing its slot). `AUTH_OK` completes authentication; any other result is
@@ -149,9 +150,10 @@ included, so replicating that signal replicates everything an actor does.
      batch are rejected with `TCollision.BUSY`;
    - then `TWorld.check_step(actor, dir, speed)` runs on the authority's world, the same rules as
      NPCs. Non-zero flags reject.
-5. **Accepted**: `force_step` on the authority. Its `step_started` broadcasts `MSG_STEP` (12 bytes)
+5. **Accepted**: `force_step` on the authority. Its `step_started` broadcasts `MSG_STEP` (13 bytes)
    to every other player in that room. Receivers apply it with `force_step` after placing the
-   actor on the origin cell if it is elsewhere; `force_step` completes a motion still in progress,
+   actor on the origin cell if it is elsewhere (taking swimming and, on a multi-level origin, the
+   elevation from the message's state flags); `force_step` completes a motion still in progress,
    so peers that lag behind converge.
 6. **Rejected**: when `check_step` refused the step, the authority first plays the bump the player
    would have played offline (`TWorld.bump`, `IN_PLACE_SLOW`, facing the refused direction), which
@@ -194,7 +196,8 @@ finds or creates the room for that map id and moves the player out of its previo
 (`MSG_LEAVE` there). Entering the room the player is already in again changes nothing on the
 authority (no teleport, no swimming change): it only bumps the epoch and resends the snapshot.
 Otherwise it spawns the actor at the nearest free cell within `spawn_search_radius` (8) of the
-requested one, with the host player's footprint (on a dedicated server the claimed footprint
+requested one (free: inside the map, not blocked, no solid occupant and not the landing a solid
+far jump still reserves, `TWorld.jumper_landing_at`), with the host player's footprint (on a dedicated server the claimed footprint
 clamped to `MAX_PLAYER_SIZE`, 4x4) and swimming only if the client says so and the spawn cell is
 water. When no cell in that radius is free and inside the map, the client gets `MSG_REFUSE` with
 `REFUSE_NO_SPACE`.
@@ -259,10 +262,10 @@ into buffers allocated once in `TNetWorldSync._init`, so steady-state play alloc
 |---|---|---|---|
 | `MSG_ENTER` (1) | C→A | 12 + map id | `u8 serial, s16 x, s16 y, u8 facing, u8 size_x, u8 size_y, u8 flags, str8 map_id` |
 | `MSG_INTENT` (2) | C→A | 13 | `u8 epoch, u16 seq, u16 frame, s16 from_x, s16 from_y, u8 dir, u8 speed` |
-| `MSG_SNAPSHOT` (3) | A→C | 14 + 12 P + 9 N | `u8 serial, u8 epoch, s16 x, s16 y, u8 facing, u8 flags, u16 P, P × (u32 peer, s16 x, s16 y, u8 facing, u8 size_x, u8 size_y, u8 flags), u16 N, N × (u32 actor_id, s16 x, s16 y, u8 facing)` |
+| `MSG_SNAPSHOT` (3) | A→C | 14 + 12 P + 10 N | `u8 serial, u8 epoch, s16 x, s16 y, u8 facing, u8 flags, u16 P, P × (u32 peer, s16 x, s16 y, u8 facing, u8 size_x, u8 size_y, u8 flags), u16 N, N × (u32 actor_id, s16 x, s16 y, u8 facing, u8 flags)` |
 | `MSG_SPAWN` (4) | A→C | 14 | `u32 peer, s16 x, s16 y, u8 facing, u8 size_x, u8 size_y, u8 flags` |
-| `MSG_STEP` (5) | A→C | 12 | `u32 peer, s16 from_x, s16 from_y, u8 dir, u8 speed` |
-| `MSG_ACTOR_STEP` (6) | A→C | 12 | `u32 actor_id, s16 from_x, s16 from_y, u8 dir, u8 speed` |
+| `MSG_STEP` (5) | A→C | 13 | `u32 peer, s16 from_x, s16 from_y, u8 dir, u8 speed, u8 flags` |
+| `MSG_ACTOR_STEP` (6) | A→C | 13 | `u32 actor_id, s16 from_x, s16 from_y, u8 dir, u8 speed, u8 flags` |
 | `MSG_REJECT` (7) | A→C | 13 | `u8 epoch, u16 seq, s16 x, s16 y, u8 facing, u16 collision, u8 flags` |
 | `MSG_LEAVE` (8) | A→C | 6 | `u32 peer` |
 | `MSG_PLACE` (9) | A→C | 13 | `u8 kind (0 player, 1 actor), u32 id, s16 x, s16 y, u8 facing, u8 flags` |
@@ -273,13 +276,16 @@ into buffers allocated once in `TNetWorldSync._init`, so steady-state play alloc
 `flags` are the state flags (`TNetWorldSync.state_flags(actor)`): bit 0 is swimming, bits 4..7 the
 actor's elevation. A receiver takes the elevation only when the actor stands on a multi-level
 (bridge) cell, the only place where it cannot be derived from the map, so a late joiner sees a
-player on top of a bridge at the same elevation as the authority. `MSG_ENTER` sends the same
+player or NPC on top of (or under) a bridge at the same elevation as the authority. The flags of
+`MSG_STEP` / `MSG_ACTOR_STEP` are taken when `step_started` fires; on a multi-level origin the
+elevation is still the origin's then, which is the only case a receiver uses it (placing a
+lagging actor back on the origin). `MSG_ENTER` sends the same
 flags; the authority keeps the claimed elevation only when the player spawns on the requested
 multi-level cell. `dir` is a `TDir`, `speed` a `TMotion` id. `str8` is a one-byte length
 and UTF-8 bytes (cut at 255), `str16` the same with a `u16` length (`TNetCodec`).
 
 Bandwidth: a walking player sends one 13-byte intent per tile (16 frames at walking speed, 8
-running), plus a 2-byte ping per second while idle. Each accepted step costs 12 bytes per other
+running), plus a 2-byte ping per second while idle. Each accepted step costs 13 bytes per other
 player in the room. ENet adds its own headers and range-coder compression.
 
 ## Transports
@@ -513,8 +519,9 @@ Without a UI, the node reads the user arguments after `--` once the map is ready
   world, players walking at each other under latency never passing, NPCs (visible blocker, NPC
   taking a predicted cell, NPC blocked by a player, non-solid NPC, walk area), ledge jumps
   (landing occupancy, occupied landing, landing taken on the authority), bridge elevation for
-  late joiners, swimming restored by a rollback, a fuzz of five players with latency and jitter,
-  and leaving or dropping mid-step.
+  late joiners (players and NPCs) and for a lagging copy placed back on a bridge origin, swimming
+  restored by a rollback, no spawn on a reserved jump landing, a fuzz of five players with latency,
+  jitter and ledges, and leaving or dropping mid-step.
 - `tests/net/test_net_transports.gd`: invite code round trip and rejection of garbage and wrong-type
   codes, WebRTC unavailable without the extension (skipped when it is installed), a real ENet
   host and client on 127.0.0.1 (handshake, one accepted step, leave) with UPnP off, the UPnP logic

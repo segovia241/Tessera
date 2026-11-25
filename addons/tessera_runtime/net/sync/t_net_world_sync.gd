@@ -29,7 +29,7 @@ const MSG_FACE := 11
 const MSG_TURN := 12
 
 const SIZE_INTENT := 13
-const SIZE_STEP := 12
+const SIZE_STEP := 13
 const SIZE_REJECT := 13
 const SIZE_SPAWN := 14
 const SIZE_LEAVE := 6
@@ -616,6 +616,7 @@ func _apply_step(world: TWorld, actor: TActor, packet: PackedByteArray) -> void:
 	var at: Vector2i = actor.motion_to if actor.is_moving() else actor.cell
 	if at != from:
 		world.place_actor(actor, from, actor.facing)
+		_apply_state(world, actor, packet[12])
 	_applying = true
 	world.force_step(actor, dir, speed)
 	_applying = false
@@ -682,9 +683,11 @@ func _on_snapshot(packet: PackedByteArray) -> void:
 		var id: int = b.get_u32()
 		var ac := Vector2i(b.get_16(), b.get_16())
 		var af: int = b.get_u8()
+		var astate: int = b.get_u8()
 		var a: TActor = _world.get_actor(id)
 		if a != null and a != _local_actor and not _is_remote(a):
 			_world.place_actor(a, ac, af)
+			_apply_state(_world, a, astate)
 	if replicate_npcs:
 		for a: TActor in _world.get_actors():
 			if a != _local_actor and a.controller != null and not a.controller.paused:
@@ -898,6 +901,7 @@ func _send_snapshot(peer: int, room: Room) -> void:
 		b.put_16(c.x)
 		b.put_16(c.y)
 		b.put_u8(a.facing)
+		b.put_u8(state_flags(a))
 	session.send(peer, b.data_array)
 
 
@@ -1051,6 +1055,7 @@ func _on_room_step(actor: TActor, from: Vector2i, dir: int, speed: int, room: Ro
 	_step_buf.encode_s16(8, from.y)
 	_step_buf[10] = dir
 	_step_buf[11] = speed
+	_step_buf[12] = state_flags(actor)
 	_broadcast_room(room, _step_buf, owner)
 
 
@@ -1093,4 +1098,7 @@ func _cell_free(world: TWorld, cell: Vector2i, size: Vector2i, ignore: TActor) -
 			for other: TActor in world.occupants(c):
 				if other != ignore and other.solid:
 					return false
+			var jumper: TActor = world.jumper_landing_at(c, -1, ignore)
+			if jumper != null and jumper.solid:
+				return false
 	return true

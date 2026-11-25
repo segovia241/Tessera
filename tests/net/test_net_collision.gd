@@ -19,7 +19,7 @@ const FUZZ: PackedStringArray = [
 	"#........#",
 	"#..#.....#",
 	"#........#",
-	"#.....#..#",
+	"#.vv..#v.#",
 	"#........#",
 	"##########",
 ]
@@ -80,7 +80,10 @@ func run() -> void:
 	_test_ledge_jump()
 	_test_ledge_landing_occupied()
 	_test_ledge_landing_taken_on_authority()
+	_test_spawn_avoids_jump_landing()
 	_test_bridge_elevation()
+	_test_npc_bridge_elevation()
+	_test_lagging_step_on_bridge()
 	_test_swimming_rollback()
 	_test_latency_jitter()
 	_test_leave_mid_step()
@@ -223,7 +226,7 @@ func _npc_cells(p: Peer) -> Dictionary:
 	var out: Dictionary = {}
 	for s: NpcSpec in npc_specs:
 		var a: TActor = p.world.get_actor(s.id)
-		out[s.id] = [a.cell, a.facing] if a != null else []
+		out[s.id] = [a.cell, a.facing, a.elevation] if a != null else []
 	return out
 
 
@@ -661,6 +664,42 @@ func _test_ledge_landing_taken_on_authority() -> void:
 	_teardown()
 
 
+func _test_spawn_avoids_jump_landing() -> void:
+	_npc(56, Vector2i(6, 3))
+	_setup(2)
+	var c: Peer = _join(2, Vector2i(10, 1))
+	var d: Peer = _join(3, Vector2i(12, 6))
+	d.map_id = "b"
+	_tick(40)
+	var wb: TWorld = host.sync.room_world("b")
+	check(wb != null, "the authority opened room b for d")
+	if wb == null:
+		_teardown()
+		return
+	var npc: TActor = wb.get_actor(56)
+	check_eq(wb.try_step(npc, TDir.DOWN, TMotion.JUMP_FAR), TCollision.NONE, "the NPC jumps the ledge in room b")
+	var landing := Vector2i(6, 5)
+	check(wb.jumper_landing_at(landing) == npc, "the landing is reserved during the first half")
+	c.world = _make_world()
+	c.actor = TActor.new(landing, TDir.DOWN)
+	c.actor.id = 100
+	c.actor.controller = c.controller
+	_add_local(c)
+	c.sync.set_local(c.world, "b", c.actor)
+	_tick(2)
+	var on_host: TActor = host.sync.remote_actor(2)
+	check_eq(host.sync.peer_map(2), "b", "c entered room b")
+	check(on_host != null and on_host.cell != landing, "a player never spawns on a reserved jump landing")
+	check(npc.is_moving() and npc.cell != landing, "the NPC was still in the first half of its jump")
+	_tick(60)
+	check_eq(npc.cell, landing, "the NPC lands")
+	check(on_host != null and on_host.cell != npc.cell, "the NPC and the new player never share a cell")
+	check_eq(c.actor.cell, on_host.cell if on_host != null else landing, "c is where the authority spawned it")
+	check_eq(c.world.get_actor(56).cell, landing, "c sees the NPC on the landing")
+	check_eq(d.sync.remote_actor(2).cell, c.actor.cell, "d sees c where the authority has it")
+	_teardown()
+
+
 func _test_bridge_elevation() -> void:
 	_setup(3, Vector2i(4, 9))
 	var a: Peer = _join(2, Vector2i(10, 1))
@@ -695,6 +734,60 @@ func _test_bridge_elevation() -> void:
 	check(d.bumps >= 1, "d bumps")
 	check_eq(d.rejects, 0, "same elevation blocks the same on both sides")
 	_converged("bridge top")
+	_teardown()
+
+
+func _test_npc_bridge_elevation() -> void:
+	_npc(55, Vector2i(7, 9))
+	_setup(3)
+	var n: TActor = host.world.get_actor(55)
+	check_eq(n.elevation, 4, "the NPC starts on the raised path")
+	var route: PackedInt32Array = [TDir.LEFT, TDir.LEFT, TDir.LEFT, TDir.LEFT, TDir.LEFT, TDir.DOWN,
+		TDir.RIGHT, TDir.RIGHT, TDir.RIGHT, TDir.RIGHT, TDir.UP]
+	for i: int in route.size():
+		check_eq(host.world.try_step(n, route[i], TMotion.WALK), TCollision.NONE, "NPC route step %d is free" % i)
+		_tick(17)
+	check_eq(n.cell, Vector2i(6, 9), "the NPC came back under the bridge")
+	check_eq(n.elevation, 3, "the NPC is under the bridge on the authority")
+	var c: Peer = _join(2, Vector2i(7, 9))
+	_tick(40)
+	check_eq(c.world.get_actor(55).elevation, 3, "a late joiner sees the NPC under the bridge")
+	check_eq(c.actor.elevation, 4, "the late joiner is on the raised path")
+	_walk(c, TDir.LEFT)
+	_tick(1)
+	_stop(c)
+	_settle()
+	check_eq(c.rejects, 0, "walking over the NPC under the bridge is not rolled back")
+	check_eq(c.bumps, 0, "the client does not bump into the NPC under the bridge")
+	check_eq(host.sync.remote_actor(2).cell, Vector2i(6, 9), "the authority lets the player over the NPC")
+	check_eq(c.actor.cell, Vector2i(6, 9), "the client agrees")
+	_converged("npc under bridge")
+	_teardown()
+
+
+func _test_lagging_step_on_bridge() -> void:
+	_setup(3, Vector2i(4, 9))
+	_walk(host, TDir.RIGHT)
+	_tick(1)
+	_stop(host)
+	_tick(30)
+	check_eq(host.actor.cell, Vector2i(5, 9), "the host walked onto the bridge")
+	check_eq(host.actor.elevation, 4, "the host is on top of the bridge")
+	var c: Peer = _join(2, Vector2i(10, 1))
+	_tick(40)
+	var copy: TActor = c.sync.remote_actor(1)
+	check_eq(copy.elevation, 4, "the late joiner sees the host on top of the bridge")
+	c.world.place_actor(copy, Vector2i(6, 8))
+	check_eq(copy.elevation, 3, "the client's copy is out of place on the ground")
+	_walk(host, TDir.RIGHT)
+	_tick(1)
+	_stop(host)
+	_tick(4)
+	check(copy.is_moving() and copy.motion_from == Vector2i(5, 9), "the lagging copy is put back on the origin and steps")
+	check_eq(copy.elevation, 4, "the lagging copy takes the authority's bridge elevation")
+	_settle()
+	check_eq(host.actor.cell, Vector2i(6, 9), "the host is still on the bridge")
+	_converged("lagging step on bridge")
 	_teardown()
 
 
@@ -754,6 +847,10 @@ func _test_latency_jitter() -> void:
 		rng.seed = 1234 + round
 		var dirs: PackedInt32Array = [TDir.NONE, TDir.UP, TDir.DOWN, TDir.LEFT, TDir.RIGHT]
 		var host_overlaps: int = 0
+		var jumps: Array[int] = []
+		host.world.step_started.connect(func(_a: TActor, _from: Vector2i, _dir: int, speed: int) -> void:
+			if speed == TMotion.JUMP_FAR:
+				jumps.append(speed))
 		for i: int in 1200:
 			for p: Peer in peers:
 				if rng.randi_range(0, 9) == 0:
@@ -768,6 +865,7 @@ func _test_latency_jitter() -> void:
 		check_eq(host_overlaps, 0, "round %d: players never share a cell on the authority" % round)
 		check(_total_rejects() > 0, "round %d: latency and jitter produced rollbacks" % round)
 		check(host.sync.intents_accepted > 100, "round %d: players kept moving" % round)
+		check(jumps.size() > 0, "round %d: players jumped ledges" % round)
 		_converged("jitter round %d" % round)
 		_teardown()
 
