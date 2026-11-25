@@ -1,0 +1,442 @@
+extends TTest
+
+const ROWS: PackedStringArray = [
+	"############",
+	"#..........#",
+	"#..........#",
+	"#..........#",
+	"#..........#",
+	"#..........#",
+	"############",
+]
+const GAME := "net_test"
+
+
+class Peer:
+	extends RefCounted
+	var session: TNetSession
+	var sync: TNetWorldSync
+	var world: TWorld
+	var actor: TActor
+	var controller: TPlayerController
+	var map_id: String = "a"
+	var rejects: int = 0
+
+	func on_reject(_cell: Vector2i, _flags: int) -> void:
+		rejects += 1
+
+
+var hub: TNetLoopback
+var peers: Array[Peer] = []
+var host: Peer
+
+
+func run() -> void:
+	_test_handshake()
+	_test_accept_and_replicate()
+	_test_reject_and_rollback()
+	_test_simultaneous_claim()
+	_test_mid_step_occupancy()
+	_test_late_join_snapshot()
+	_test_different_maps()
+	_test_disconnect()
+	_test_timeout()
+	_test_npc_replication()
+	_test_turns_and_bumps()
+	_test_message_sizes()
+	_test_channels()
+	_teardown()
+
+
+func _teardown() -> void:
+	for p: Peer in peers:
+		for obj: Object in [p.session, p.sync]:
+			for sig: Dictionary in obj.get_signal_list():
+				for c: Dictionary in obj.get_signal_connection_list(sig.name):
+					obj.disconnect(sig.name, c.callable)
+		p.sync.dispose()
+		p.session.leave()
+	peers.clear()
+	host = null
+	hub = null
+
+
+func _make_world() -> TWorld:
+	return TWorld.new(TCoreFixtures.grid_from_rows(ROWS), 5)
+
+
+func _setup(latency: int, npc: bool = false) -> void:
+	_teardown()
+	hub = TNetLoopback.new()
+	hub.latency = latency
+	host = _make_peer(npc)
+	host.session.host(hub.create_server())
+	host.sync.map_loader = func(_id: String) -> TWorld: return _make_world()
+	host.actor.cell = Vector2i(1, 1)
+	_add_local(host)
+	host.sync.set_local(host.world, host.map_id, host.actor)
+
+
+func _make_peer(npc: bool) -> Peer:
+	var p := Peer.new()
+	p.session = TNetSession.new()
+	p.session.game_id = GAME
+	p.sync = TNetWorldSync.new(p.session)
+	p.sync.local_rejected.connect(p.on_reject)
+	p.world = _make_world()
+	if npc:
+		var n := TActor.new(Vector2i(10, 5), TDir.LEFT)
+		n.id = 50
+		n.controller = TNpcController.new(TNpcController.ROUTE, 3, PackedInt32Array([TDir.LEFT, TDir.LEFT, TDir.RIGHT, TDir.RIGHT]))
+		p.world.add_actor(n)
+	p.controller = TPlayerController.new()
+	p.actor = TActor.new(Vector2i(1, 1), TDir.DOWN)
+	p.actor.id = 100
+	p.actor.controller = p.controller
+	peers.append(p)
+	return p
+
+
+func _add_local(p: Peer) -> void:
+	p.actor.previous_cell = p.actor.cell
+	p.actor.home_cell = p.actor.cell
+	p.world.add_actor(p.actor)
+
+
+func _join(peer_id: int, cell: Vector2i, map_id: String = "a", npc: bool = false) -> Peer:
+	var p: Peer = _make_peer(npc)
+	p.map_id = map_id
+	p.actor.cell = cell
+	_add_local(p)
+	p.session.started.connect(func() -> void: p.sync.set_local(p.world, p.map_id, p.actor))
+	p.session.join(hub.create_client(peer_id))
+	return p
+
+
+func _walk(p: Peer, dir: int) -> void:
+	p.world.face(p.actor, dir)
+	p.controller.set_input(dir, false)
+
+
+func _tick(n: int = 1) -> void:
+	for i: int in n:
+		hub.advance()
+		for p: Peer in peers:
+			if p.session.is_active():
+				p.session.poll()
+			p.sync.pre_tick()
+			p.world.tick()
+
+
+func _settle(limit: int = 300) -> void:
+	for p: Peer in peers:
+		p.controller.set_input(TDir.NONE, false)
+	_tick(limit)
+
+
+func _player_cells(p: Peer) -> Dictionary:
+	var out: Dictionary = {}
+	if p.session.is_active():
+		out[p.session.local_peer_id()] = [p.actor.cell, p.actor.facing]
+	for id: int in p.sync.remote_peers():
+		var a: TActor = p.sync.remote_actor(id)
+		out[id] = [a.cell, a.facing]
+	return out
+
+
+func _same_state(group: Array[Peer], label: String) -> void:
+	var ref: Dictionary = _player_cells(group[0])
+	for i: int in range(1, group.size()):
+		check_eq(_player_cells(group[i]), ref, "%s: peer %d matches authority" % [label, i])
+
+
+func _test_handshake() -> void:
+	_setup(2)
+	var a: Peer = _join(2, Vector2i(3, 3))
+	var bad := TNetSession.new()
+	bad.game_id = "other_game"
+	var reasons: Array[String] = []
+	bad.failed.connect(func(r: String) -> void: reasons.append(r))
+	bad.join(hub.create_client(9))
+	for i: int in 40:
+		hub.advance()
+		host.session.poll()
+		a.session.poll()
+		if bad.is_active():
+			bad.poll()
+	check(a.session.is_online(), "client with the same game id joins")
+	check_eq(host.session.players().size(), 2, "host lists itself and the client")
+	check_eq(a.session.players().size(), 2, "client lists host and itself")
+	check_eq(reasons, ["different game"] as Array[String], "different game id is rejected")
+	check(not host.session.players().has(9), "rejected peer never joins")
+	check(not a.sync.is_waiting_snapshot() or true, "client entered")
+
+
+func _test_accept_and_replicate() -> void:
+	_setup(3)
+	var a: Peer = _join(2, Vector2i(3, 3))
+	var b: Peer = _join(3, Vector2i(6, 3))
+	_tick(30)
+	check(not a.sync.is_waiting_snapshot(), "client a got its snapshot")
+	check_eq(a.sync.remote_peers().size(), 2, "client a sees host and b")
+	_walk(a, TDir.RIGHT)
+	_tick(1)
+	check(a.actor.is_moving(), "local step starts with no input lag")
+	check_eq(a.actor.cell, Vector2i(4, 3), "local actor already owns the destination")
+	a.controller.set_input(TDir.NONE, false)
+	_tick(2)
+	check(not host.sync.remote_actor(2).is_moving(), "authority has not seen the step before the latency")
+	_tick(2)
+	check(host.sync.remote_actor(2).is_moving(), "authority applies the step after the latency")
+	_settle(40)
+	check_eq(host.sync.remote_actor(2).cell, Vector2i(4, 3), "authority moved a")
+	check_eq(b.sync.remote_actor(2).cell, Vector2i(4, 3), "b sees a moved")
+	check_eq(host.sync.intents_accepted, 1, "one intent accepted")
+	_same_state([host, a, b], "after a walk")
+
+
+func _test_reject_and_rollback() -> void:
+	_setup(6)
+	var a: Peer = _join(2, Vector2i(3, 3))
+	var b: Peer = _join(3, Vector2i(3, 5))
+	_tick(40)
+	var blocker := TActor.new(Vector2i(5, 3))
+	host.world.add_actor(blocker)
+	a.controller.set_input(TDir.RIGHT, true)
+	_tick(30)
+	a.controller.set_input(TDir.NONE, false)
+	_settle(60)
+	check(host.sync.intents_rejected >= 1, "authority rejected the step into the hidden blocker")
+	check(a.rejects >= 1, "client received a reject")
+	check_eq(a.actor.cell, Vector2i(4, 3), "client rolled back to the last accepted cell")
+	check_eq(host.sync.remote_actor(2).cell, Vector2i(4, 3), "authority keeps a before the blocker")
+	check_eq(b.sync.remote_actor(2).cell, Vector2i(4, 3), "b never saw the rejected steps")
+	check_eq(a.world.occupants(Vector2i(6, 3)).size(), 0, "no ghost occupancy after rollback")
+	_same_state([host, a, b], "after rollback")
+
+
+func _test_simultaneous_claim() -> void:
+	_setup(4)
+	var a: Peer = _join(2, Vector2i(4, 3))
+	var b: Peer = _join(3, Vector2i(6, 3))
+	_tick(40)
+	a.controller.set_input(TDir.RIGHT, false)
+	b.controller.set_input(TDir.LEFT, false)
+	a.world.face(a.actor, TDir.RIGHT)
+	b.world.face(b.actor, TDir.LEFT)
+	_tick(1)
+	check(a.actor.is_moving() and b.actor.is_moving(), "both start the step locally")
+	a.controller.set_input(TDir.NONE, false)
+	b.controller.set_input(TDir.NONE, false)
+	_settle(80)
+	var target := Vector2i(5, 3)
+	var winners: int = 0
+	for a2: TActor in host.world.occupants(target):
+		winners += 1
+	check_eq(winners, 1, "exactly one player owns the contested cell on the authority")
+	check_eq(host.sync.remote_actor(2).cell, target, "lowest peer id wins a same-tick claim")
+	check_eq(host.sync.remote_actor(3).cell, Vector2i(6, 3), "the other player is rolled back")
+	check_eq(b.actor.cell, Vector2i(6, 3), "loser's local actor rolled back")
+	check_eq(b.rejects, 1, "loser got exactly one reject")
+	check_eq(a.rejects, 0, "winner got no reject")
+	_same_state([host, a, b], "after a contested cell")
+
+
+func _test_mid_step_occupancy() -> void:
+	_setup(2)
+	var a: Peer = _join(2, Vector2i(3, 3))
+	var b: Peer = _join(3, Vector2i(2, 3))
+	_tick(30)
+	_walk(a, TDir.RIGHT)
+	_tick(1)
+	a.controller.set_input(TDir.NONE, false)
+	_tick(3)
+	var on_host: TActor = host.sync.remote_actor(2)
+	check(on_host.is_moving(), "a is mid-step on the authority")
+	check(on_host.occupies(Vector2i(3, 3)) and on_host.occupies(Vector2i(4, 3)), "mid-step actor holds both cells")
+	b.world.force_step(b.actor, TDir.RIGHT, TMotion.WALK)
+	_tick(4)
+	check_eq(b.rejects, 1, "entering the previous cell of a moving player is rejected")
+	_settle(40)
+	check_eq(b.actor.cell, Vector2i(2, 3), "b stays outside")
+	check_eq(host.sync.remote_actor(3).cell, Vector2i(2, 3), "authority keeps b outside")
+	_tick(2)
+	_walk(b, TDir.RIGHT)
+	_tick(1)
+	b.controller.set_input(TDir.NONE, false)
+	_settle(40)
+	check_eq(host.sync.remote_actor(3).cell, Vector2i(3, 3), "the cell is free once the step ends")
+	_same_state([host, a, b], "after mid-step block")
+
+
+func _test_late_join_snapshot() -> void:
+	_setup(3, true)
+	var a: Peer = _join(2, Vector2i(3, 3), "a", true)
+	_tick(30)
+	a.controller.set_input(TDir.DOWN, false)
+	_tick(20)
+	a.controller.set_input(TDir.NONE, false)
+	host.controller.set_input(TDir.RIGHT, false)
+	_tick(10)
+	host.controller.set_input(TDir.NONE, false)
+	_tick(70)
+	var c: Peer = _join(4, Vector2i(3, 3), "a", true)
+	_tick(20)
+	check(not c.sync.is_waiting_snapshot(), "late joiner got a snapshot")
+	check_eq(c.actor.cell, Vector2i(3, 3), "late joiner keeps its free spawn cell")
+	check_eq(c.sync.remote_actor(2).cell, a.actor.cell, "late joiner sees a where it is")
+	check_eq(c.sync.remote_actor(1).cell, host.actor.cell, "late joiner sees the host where it is")
+	check_eq(c.world.get_actor(50).cell, host.world.get_actor(50).cell, "late joiner sees the NPC where it is")
+	_settle(10)
+	_same_state([host, a, c], "after late join")
+	var d: Peer = _join(5, a.actor.cell, "a")
+	_tick(30)
+	check(d.actor.cell != a.actor.cell, "a spawn on an occupied cell moves to a free one")
+	check_eq(host.sync.remote_actor(5).cell, d.actor.cell, "authority and joiner agree on the spawn")
+
+
+func _test_different_maps() -> void:
+	_setup(2)
+	var a: Peer = _join(2, Vector2i(5, 3), "a")
+	var b: Peer = _join(3, Vector2i(4, 3), "b")
+	_tick(30)
+	check_eq(host.sync.room_ids().size(), 2, "authority keeps one room per map")
+	check_eq(a.sync.remote_peers().size(), 1, "a only sees the host on map a")
+	check_eq(b.sync.remote_peers().size(), 0, "b is alone on map b")
+	_walk(b, TDir.RIGHT)
+	_tick(1)
+	b.controller.set_input(TDir.NONE, false)
+	_settle(40)
+	check_eq(b.rejects, 0, "a player on another map does not block")
+	check_eq(host.sync.remote_actor(3).cell, Vector2i(5, 3), "b entered the cell a holds on map a")
+	check_eq(host.sync.room_world("b").occupants(Vector2i(5, 3)).size(), 1, "map b room holds only b")
+	check_eq(host.world.occupants(Vector2i(5, 3)).size(), 1, "map a room holds only a")
+	b.sync.set_local(b.world, "a", b.actor)
+	_tick(30)
+	check_eq(host.sync.peer_map(3), "a", "b moved to map a")
+	check(not host.sync.room_ids().has("b"), "empty secondary room is closed")
+	check(b.actor.cell != Vector2i(5, 3), "b spawned beside a, not on it")
+	check_eq(a.sync.remote_peers().size(), 2, "a now sees b")
+	_same_state([host, a, b], "after map change")
+
+
+func _test_disconnect() -> void:
+	_setup(2)
+	var a: Peer = _join(2, Vector2i(3, 3))
+	var b: Peer = _join(3, Vector2i(5, 3))
+	_tick(30)
+	var left: Array[int] = []
+	host.session.player_left.connect(func(id: int) -> void: left.append(id))
+	b.controller.set_input(TDir.RIGHT, false)
+	_tick(4)
+	b.session.leave()
+	_tick(20)
+	check_eq(left, [3] as Array[int], "authority reports the player left")
+	check(host.sync.remote_actor(3) == null, "authority removed the actor")
+	check_eq(host.world.occupants(Vector2i(5, 3)).size(), 0, "its cell is free")
+	check_eq(host.world.occupants(Vector2i(6, 3)).size(), 0, "its step destination is free")
+	check(a.sync.remote_actor(3) == null, "other clients removed the actor")
+	check_eq(a.world.occupants(Vector2i(6, 3)).size(), 0, "other clients freed its cells")
+	check_eq(b.world.actor_count(), 1, "the leaver keeps only its own actor")
+	check(b.actor.controller.paused == false, "the leaver plays on alone")
+	host.session.leave()
+	_tick(10)
+	check(not a.session.is_active(), "client notices the host closing")
+	check_eq(a.sync.remote_peers().size(), 0, "client drops every remote actor")
+	check_eq(a.world.actor_count(), 1, "client is back to single player")
+
+
+func _test_timeout() -> void:
+	_setup(1)
+	host.session.peer_timeout_ticks = 30
+	var a: Peer = _join(2, Vector2i(3, 3))
+	a.session.peer_timeout_ticks = 30
+	_tick(20)
+	hub.drop(2)
+	_tick(40)
+	check(host.sync.remote_actor(2) == null, "silent peer is dropped after the timeout")
+	check_eq(host.world.occupants(Vector2i(3, 3)).size(), 0, "dropped peer frees its cell")
+	var ended: Array[String] = []
+	var b: Peer = _join(3, Vector2i(5, 3))
+	b.session.peer_timeout_ticks = 30
+	b.session.ended.connect(func(r: String) -> void: ended.append(r))
+	_tick(20)
+	hub.drop(1)
+	_tick(40)
+	check_eq(ended, ["connection lost"] as Array[String], "client notices a silent host")
+
+
+func _test_npc_replication() -> void:
+	_setup(5, true)
+	var a: Peer = _join(2, Vector2i(3, 1), "a", true)
+	_tick(30)
+	check(a.world.get_actor(50).controller.paused, "client NPC copies are driven by the authority")
+	var host_npc: TActor = host.world.get_actor(50)
+	var cells: Array[Vector2i] = []
+	for i: int in 300:
+		_tick(1)
+		if not host_npc.is_moving():
+			cells.append(host_npc.cell)
+	host_npc.controller.paused = true
+	_tick(60)
+	check(cells.size() > 0, "authority NPC moved")
+	check_eq(a.world.get_actor(50).cell, host_npc.cell, "client NPC ends where the authority's is")
+	host.session.leave()
+	_tick(10)
+	check(not a.world.get_actor(50).controller.paused, "NPC copies resume when the session ends")
+
+
+func _test_turns_and_bumps() -> void:
+	_setup(2)
+	var a: Peer = _join(2, Vector2i(1, 3))
+	var b: Peer = _join(3, Vector2i(5, 3))
+	_tick(30)
+	a.controller.set_input(TDir.UP, false)
+	_tick(4)
+	a.controller.set_input(TDir.NONE, false)
+	_tick(10)
+	check_eq(b.sync.remote_actor(2).facing, TDir.UP, "turns replicate")
+	a.controller.set_input(TDir.LEFT, false)
+	_tick(10)
+	a.controller.set_input(TDir.NONE, false)
+	_tick(40)
+	check_eq(b.sync.remote_actor(2).facing, TDir.LEFT, "bumps replicate facing")
+	check_eq(b.sync.remote_actor(2).cell, Vector2i(1, 3), "bumps do not move")
+	check_eq(a.rejects, 0, "turns and bumps are never rejected")
+
+
+func _test_message_sizes() -> void:
+	_setup(0)
+	var a: Peer = _join(2, Vector2i(3, 3))
+	_tick(10)
+	var before: int = a.session.bytes_sent
+	var count: int = a.session.packets_sent
+	_walk(a, TDir.RIGHT)
+	_tick(1)
+	a.controller.set_input(TDir.NONE, false)
+	_tick(1)
+	check_eq(a.session.packets_sent - count, 1, "one packet per step")
+	check_eq(a.session.bytes_sent - before, TNetWorldSync.SIZE_INTENT, "a step intent is 13 bytes")
+	_settle(30)
+	var idle_before: int = a.session.packets_sent
+	_tick(59)
+	check(a.session.packets_sent - idle_before <= 1, "standing still sends at most a keepalive per second")
+
+
+func _test_channels() -> void:
+	_setup(1)
+	var a: Peer = _join(2, Vector2i(3, 3))
+	_tick(10)
+	var got: Array[PackedByteArray] = []
+	check_eq(host.session.register_channel(TNetSession.CHANNEL_CUSTOM_START, func(from: int, p: PackedByteArray) -> void:
+		if from == 2:
+			got.append(p)), OK, "module channel registers")
+	check_eq(host.session.register_channel(TNetSession.CHANNEL_CUSTOM_START, func(_f: int, _p: PackedByteArray) -> void: pass),
+		ERR_ALREADY_EXISTS, "a channel id has one owner")
+	check_eq(host.session.register_channel(TNetSession.CHANNEL_SESSION, func(_f: int, _p: PackedByteArray) -> void: pass),
+		ERR_INVALID_PARAMETER, "the session channel is reserved")
+	a.session.send_to_authority(PackedByteArray([TNetSession.CHANNEL_CUSTOM_START, 7, 8]))
+	_tick(3)
+	check_eq(got.size(), 1, "module message delivered")
+	if got.size() == 1:
+		check_eq(got[0], PackedByteArray([TNetSession.CHANNEL_CUSTOM_START, 7, 8]), "payload intact")

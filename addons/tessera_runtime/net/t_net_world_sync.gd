@@ -1,0 +1,810 @@
+class_name TNetWorldSync
+extends RefCounted
+## Replicates grid steps over a TNetSession. The authority (peer 1, a player host or a dedicated
+## server) keeps one TWorld per map that has players (a room) and validates every step intent with
+## TWorld.check_step, so players collide with each other with the same rules as NPCs. Clients start
+## their own steps at once and send an intent; a rejected intent rolls the local player back to the
+## authoritative cell. Remote players are TActors without a controller driven by force_step. Call
+## pre_tick() once per tick before the worlds tick. Messages are fixed little-endian byte layouts,
+## see docs/dev/NETWORKING.md.
+
+signal player_spawned(peer_id: int, actor: TActor, world: TWorld)
+signal player_despawned(peer_id: int, actor: TActor, world: TWorld)
+signal local_rejected(cell: Vector2i, flags: int)
+signal entered_map(map_id: String)
+
+const MSG_ENTER := 1
+const MSG_INTENT := 2
+const MSG_SNAPSHOT := 3
+const MSG_SPAWN := 4
+const MSG_STEP := 5
+const MSG_ACTOR_STEP := 6
+const MSG_REJECT := 7
+const MSG_LEAVE := 8
+const MSG_PLACE := 9
+
+const SIZE_INTENT := 13
+const SIZE_STEP := 12
+const SIZE_REJECT := 12
+const SIZE_SPAWN := 14
+const SIZE_LEAVE := 6
+const SIZE_PLACE := 12
+
+const FLAG_SWIMMING := 1
+
+const PLACE_PLAYER := 0
+const PLACE_ACTOR := 1
+
+
+class Room:
+	extends RefCounted
+	var map_id: String = ""
+	var world: TWorld
+	var local: bool = false
+	var players: Dictionary[int, TActor] = {}
+	var owners: Dictionary[int, int] = {}
+	var step_handler: Callable
+
+
+var session: TNetSession
+var replicate_npcs: bool = true
+var spawn_search_radius: int = 8
+var map_loader: Callable
+var intents_accepted: int = 0
+var intents_rejected: int = 0
+
+var _rooms: Dictionary[String, Room] = {}
+var _peer_room: Dictionary[int, Room] = {}
+var _epochs: Dictionary[int, int] = {}
+var _serials: Dictionary[int, int] = {}
+var _local_room: Room
+var _intent_queue: Array[PackedByteArray] = []
+var _intent_peers: PackedInt32Array = PackedInt32Array()
+var _intent_order: Array[int] = []
+
+var _world: TWorld
+var _map_id: String = ""
+var _local_actor: TActor
+var _remote: Dictionary[int, TActor] = {}
+var _remote_ids: Dictionary[int, int] = {}
+var _paused: Array[TActor] = []
+var _serial: int = 0
+var _epoch: int = 0
+var _seq: int = 0
+var _waiting: bool = false
+var _applying: bool = false
+
+var _intent_buf := PackedByteArray()
+var _step_buf := PackedByteArray()
+var _reject_buf := PackedByteArray()
+var _spawn_buf := PackedByteArray()
+var _leave_buf := PackedByteArray()
+var _place_buf := PackedByteArray()
+
+
+func _init(p_session: TNetSession) -> void:
+	session = p_session
+	_intent_buf.resize(SIZE_INTENT)
+	_step_buf.resize(SIZE_STEP)
+	_reject_buf.resize(SIZE_REJECT)
+	_spawn_buf.resize(SIZE_SPAWN)
+	_leave_buf.resize(SIZE_LEAVE)
+	_place_buf.resize(SIZE_PLACE)
+	for b: PackedByteArray in [_intent_buf, _step_buf, _reject_buf, _spawn_buf, _leave_buf, _place_buf]:
+		b[0] = TNetSession.CHANNEL_WORLD
+	_intent_buf[1] = MSG_INTENT
+	_reject_buf[1] = MSG_REJECT
+	_spawn_buf[1] = MSG_SPAWN
+	_leave_buf[1] = MSG_LEAVE
+	_place_buf[1] = MSG_PLACE
+	session.register_channel(TNetSession.CHANNEL_WORLD, _on_packet)
+	session.player_left.connect(_on_player_left)
+	session.ended.connect(_on_session_ended)
+
+
+func dispose() -> void:
+	stop()
+	session.unregister_channel(TNetSession.CHANNEL_WORLD)
+	if session.player_left.is_connected(_on_player_left):
+		session.player_left.disconnect(_on_player_left)
+	if session.ended.is_connected(_on_session_ended):
+		session.ended.disconnect(_on_session_ended)
+
+
+func is_authority() -> bool:
+	return session.is_host
+
+
+func local_world() -> TWorld:
+	return _world
+
+
+func local_actor() -> TActor:
+	return _local_actor
+
+
+func map_id() -> String:
+	return _map_id
+
+
+func remote_actor(peer_id: int) -> TActor:
+	if is_authority():
+		var room: Room = _peer_room.get(peer_id)
+		return room.players.get(peer_id) if room != null else null
+	return _remote.get(peer_id)
+
+
+func remote_peers() -> PackedInt32Array:
+	var out := PackedInt32Array()
+	if is_authority():
+		if _local_room != null:
+			for id: int in _local_room.players:
+				if id != TNetSession.AUTHORITY:
+					out.append(id)
+	else:
+		for id: int in _remote:
+			out.append(id)
+	return out
+
+
+func room_world(p_map_id: String) -> TWorld:
+	var room: Room = _rooms.get(p_map_id)
+	return room.world if room != null else null
+
+
+func room_ids() -> PackedStringArray:
+	return PackedStringArray(_rooms.keys())
+
+
+func peer_map(peer_id: int) -> String:
+	var room: Room = _peer_room.get(peer_id)
+	return room.map_id if room != null else ""
+
+
+func is_waiting_snapshot() -> bool:
+	return _waiting
+
+
+func set_local(world: TWorld, p_map_id: String, actor: TActor) -> void:
+	if is_authority():
+		_set_local_authority(world, p_map_id, actor)
+	else:
+		_set_local_client(world, p_map_id, actor)
+
+
+func pre_tick() -> void:
+	if not is_authority():
+		return
+	if not _intent_queue.is_empty():
+		_process_intents()
+	for id: String in _rooms:
+		var room: Room = _rooms[id]
+		if not room.local:
+			room.world.tick()
+
+
+func teleport_actor(actor: TActor, cell: Vector2i, facing: int = TDir.NONE) -> void:
+	if not is_authority():
+		return
+	var room: Room = null
+	for id: String in _rooms:
+		if _rooms[id].world.get_actor(actor.id) == actor:
+			room = _rooms[id]
+			break
+	if room == null:
+		return
+	room.world.place_actor(actor, cell, facing)
+	var owner: int = room.owners.get(actor.id, 0)
+	if owner > TNetSession.AUTHORITY:
+		_bump_epoch(owner)
+		_send_reject(owner, actor, 0, TCollision.NONE)
+	_place_buf[2] = PLACE_PLAYER if owner > 0 else PLACE_ACTOR
+	_place_buf.encode_u32(3, owner if owner > 0 else actor.id)
+	_place_buf.encode_s16(7, actor.cell.x)
+	_place_buf.encode_s16(9, actor.cell.y)
+	_place_buf[11] = actor.facing
+	_broadcast_room(room, _place_buf, owner)
+
+
+func stop() -> void:
+	for id: String in _rooms.keys():
+		var room: Room = _rooms[id]
+		for peer: int in room.players.keys():
+			if peer != TNetSession.AUTHORITY:
+				_despawn_from_room(room, peer)
+		_detach_room(room)
+	_rooms.clear()
+	_peer_room.clear()
+	_epochs.clear()
+	_serials.clear()
+	_local_room = null
+	_intent_queue.clear()
+	_intent_peers.clear()
+	for peer: int in _remote.keys():
+		_despawn_remote(peer)
+	_resume_paused()
+	if _world != null and _world.step_started.is_connected(_on_local_step):
+		_world.step_started.disconnect(_on_local_step)
+	if _local_actor != null and _local_actor.controller != null:
+		_local_actor.controller.paused = false
+	_world = null
+	_local_actor = null
+	_map_id = ""
+	_waiting = false
+
+
+func _set_local_authority(world: TWorld, p_map_id: String, actor: TActor) -> void:
+	var old: Room = _local_room
+	if old != null and old.world == world and old.map_id == p_map_id:
+		_set_host_actor(old, actor)
+		return
+	if old != null:
+		_release_local_room(old)
+	_world = world
+	_map_id = p_map_id
+	_local_actor = actor
+	var room: Room = _rooms.get(p_map_id)
+	if room != null:
+		_adopt_world(room, world)
+	else:
+		room = _make_room(p_map_id, world)
+	room.local = true
+	_local_room = room
+	_set_host_actor(room, actor)
+	entered_map.emit(p_map_id)
+
+
+func _set_host_actor(room: Room, actor: TActor) -> void:
+	var previous: TActor = room.players.get(TNetSession.AUTHORITY)
+	if previous != null:
+		room.owners.erase(previous.id)
+		room.players.erase(TNetSession.AUTHORITY)
+	_local_actor = actor
+	if actor == null or session.dedicated:
+		return
+	room.players[TNetSession.AUTHORITY] = actor
+	room.owners[actor.id] = TNetSession.AUTHORITY
+	if previous == null:
+		_send_spawn_to_room(room, TNetSession.AUTHORITY, actor)
+
+
+func _release_local_room(room: Room) -> void:
+	var host_actor: TActor = room.players.get(TNetSession.AUTHORITY)
+	if host_actor != null:
+		room.players.erase(TNetSession.AUTHORITY)
+		room.owners.erase(host_actor.id)
+		_leave_buf.encode_u32(2, TNetSession.AUTHORITY)
+		_broadcast_room(room, _leave_buf, 0)
+	room.local = false
+	_local_room = null
+	_world = null
+	_local_actor = null
+	if room.players.is_empty():
+		_close_room(room)
+		return
+	var fresh: TWorld = _load_world(room.map_id)
+	if fresh != null:
+		_adopt_world(room, fresh)
+
+
+func _adopt_world(room: Room, world: TWorld) -> void:
+	if room.world == world:
+		return
+	var old_world: TWorld = room.world
+	var moved: Dictionary[int, TActor] = {}
+	for peer: int in room.players:
+		var old_actor: TActor = room.players[peer]
+		var a := TActor.new(old_actor.cell if not old_actor.is_moving() else old_actor.motion_to, old_actor.facing)
+		a.size = old_actor.size
+		a.swimming = old_actor.swimming
+		moved[peer] = a
+	for peer: int in room.players:
+		if peer != TNetSession.AUTHORITY:
+			var old_actor: TActor = room.players[peer]
+			old_world.remove_actor(old_actor.id)
+			player_despawned.emit(peer, old_actor, old_world)
+	_detach_room(room)
+	room.world = world
+	room.players.clear()
+	room.owners.clear()
+	room.step_handler = _on_room_step.bind(room)
+	world.step_started.connect(room.step_handler)
+	for peer: int in moved:
+		if peer == TNetSession.AUTHORITY:
+			continue
+		var a: TActor = moved[peer]
+		a.cell = _find_free(world, a.cell, a.size, null)
+		a.previous_cell = a.cell
+		a.home_cell = a.cell
+		world.add_actor(a)
+		room.players[peer] = a
+		room.owners[a.id] = peer
+		player_spawned.emit(peer, a, world)
+	for peer: int in room.players:
+		_bump_epoch(peer)
+		_send_snapshot(peer, room)
+
+
+func _make_room(p_map_id: String, world: TWorld) -> Room:
+	var room := Room.new()
+	room.map_id = p_map_id
+	room.world = world
+	room.step_handler = _on_room_step.bind(room)
+	world.step_started.connect(room.step_handler)
+	_rooms[p_map_id] = room
+	return room
+
+
+func _detach_room(room: Room) -> void:
+	if room.world != null and room.step_handler.is_valid() and room.world.step_started.is_connected(room.step_handler):
+		room.world.step_started.disconnect(room.step_handler)
+	room.step_handler = Callable()
+
+
+func _close_room(room: Room) -> void:
+	_detach_room(room)
+	_rooms.erase(room.map_id)
+
+
+func _load_world(p_map_id: String) -> TWorld:
+	if not map_loader.is_valid():
+		return null
+	var w: Variant = map_loader.call(p_map_id)
+	return w as TWorld
+
+
+func _room_for(p_map_id: String) -> Room:
+	var room: Room = _rooms.get(p_map_id)
+	if room != null:
+		return room
+	var world: TWorld = _load_world(p_map_id)
+	if world == null:
+		return null
+	return _make_room(p_map_id, world)
+
+
+func _set_local_client(world: TWorld, p_map_id: String, actor: TActor) -> void:
+	for peer: int in _remote.keys():
+		_despawn_remote(peer)
+	_resume_paused()
+	if _world != null and _world != world and _world.step_started.is_connected(_on_local_step):
+		_world.step_started.disconnect(_on_local_step)
+	if _local_actor != null and _local_actor != actor and _local_actor.controller != null:
+		_local_actor.controller.paused = false
+	_world = world
+	_map_id = p_map_id
+	_local_actor = actor
+	if not world.step_started.is_connected(_on_local_step):
+		world.step_started.connect(_on_local_step)
+	_serial = (_serial + 1) & 0xFF
+	_waiting = true
+	if actor != null and actor.controller != null:
+		actor.controller.paused = true
+	var b := StreamPeerBuffer.new()
+	b.put_u8(TNetSession.CHANNEL_WORLD)
+	b.put_u8(MSG_ENTER)
+	b.put_u8(_serial)
+	var cell: Vector2i = actor.cell if actor != null else Vector2i.ZERO
+	b.put_16(cell.x)
+	b.put_16(cell.y)
+	b.put_u8(actor.facing if actor != null else TDir.DOWN)
+	b.put_u8(actor.size.x if actor != null else 1)
+	b.put_u8(actor.size.y if actor != null else 1)
+	b.put_u8(FLAG_SWIMMING if actor != null and actor.swimming else 0)
+	TNetCodec.put_str8(b, p_map_id)
+	session.send_to_authority(b.data_array)
+
+
+func _on_packet(from: int, packet: PackedByteArray) -> void:
+	if packet.size() < 2:
+		return
+	var kind: int = packet[1]
+	if is_authority():
+		match kind:
+			MSG_INTENT:
+				if packet.size() >= SIZE_INTENT:
+					_intent_queue.append(packet)
+					_intent_peers.append(from)
+			MSG_ENTER:
+				_on_enter(from, packet)
+		return
+	if from != TNetSession.AUTHORITY or _world == null:
+		return
+	match kind:
+		MSG_SNAPSHOT:
+			_on_snapshot(packet)
+		MSG_STEP:
+			if not _waiting and packet.size() >= SIZE_STEP:
+				var actor: TActor = _remote.get(packet.decode_u32(2))
+				if actor != null:
+					_apply_step(_world, actor, packet)
+		MSG_ACTOR_STEP:
+			if not _waiting and packet.size() >= SIZE_STEP:
+				var actor: TActor = _world.get_actor(packet.decode_u32(2))
+				if actor != null and actor != _local_actor and not _is_remote(actor):
+					_apply_step(_world, actor, packet)
+		MSG_REJECT:
+			if not _waiting and packet.size() >= SIZE_REJECT:
+				_on_reject(packet)
+		MSG_SPAWN:
+			if not _waiting and packet.size() >= SIZE_SPAWN:
+				_on_spawn(packet)
+		MSG_LEAVE:
+			if not _waiting and packet.size() >= SIZE_LEAVE:
+				_despawn_remote(packet.decode_u32(2))
+		MSG_PLACE:
+			if not _waiting and packet.size() >= SIZE_PLACE:
+				_on_place(packet)
+
+
+func _is_remote(actor: TActor) -> bool:
+	return _remote_ids.has(actor.id)
+
+
+func _apply_step(world: TWorld, actor: TActor, packet: PackedByteArray) -> void:
+	var from := Vector2i(packet.decode_s16(6), packet.decode_s16(8))
+	var dir: int = packet[10]
+	var speed: int = packet[11]
+	var at: Vector2i = actor.motion_to if actor.is_moving() else actor.cell
+	if at != from:
+		world.place_actor(actor, from, actor.facing)
+	_applying = true
+	world.force_step(actor, dir, speed)
+	_applying = false
+
+
+func _on_local_step(actor: TActor, from: Vector2i, dir: int, speed: int) -> void:
+	if _applying or _waiting or actor != _local_actor or is_authority():
+		return
+	_seq = (_seq + 1) & 0xFFFF
+	_intent_buf[2] = _epoch
+	_intent_buf.encode_u16(3, _seq)
+	_intent_buf.encode_u16(5, _world.frame & 0xFFFF)
+	_intent_buf.encode_s16(7, from.x)
+	_intent_buf.encode_s16(9, from.y)
+	_intent_buf[11] = dir
+	_intent_buf[12] = speed
+	session.send_to_authority(_intent_buf)
+
+
+func _on_snapshot(packet: PackedByteArray) -> void:
+	var b := StreamPeerBuffer.new()
+	b.data_array = packet
+	b.seek(2)
+	if b.get_u8() != _serial or _world == null:
+		return
+	for peer: int in _remote.keys():
+		_despawn_remote(peer)
+	_resume_paused()
+	_epoch = b.get_u8()
+	var cell := Vector2i(b.get_16(), b.get_16())
+	var facing: int = b.get_u8()
+	var swim: int = b.get_u8()
+	if _local_actor != null:
+		_local_actor.swimming = (swim & FLAG_SWIMMING) != 0
+		_world.place_actor(_local_actor, cell, facing)
+	var players: int = b.get_u16()
+	for i: int in players:
+		var peer: int = b.get_u32()
+		var pc := Vector2i(b.get_16(), b.get_16())
+		var pf: int = b.get_u8()
+		var size := Vector2i(b.get_u8(), b.get_u8())
+		var flags: int = b.get_u8()
+		_spawn_remote(peer, pc, pf, size, flags)
+	var actors: int = b.get_u16()
+	for i: int in actors:
+		var id: int = b.get_u32()
+		var ac := Vector2i(b.get_16(), b.get_16())
+		var af: int = b.get_u8()
+		var a: TActor = _world.get_actor(id)
+		if a != null and a != _local_actor and not _is_remote(a):
+			_world.place_actor(a, ac, af)
+	if replicate_npcs:
+		for a: TActor in _world.get_actors():
+			if a != _local_actor and a.controller != null and not a.controller.paused:
+				a.controller.paused = true
+				_paused.append(a)
+	_waiting = false
+	if _local_actor != null and _local_actor.controller != null:
+		_local_actor.controller.paused = false
+	entered_map.emit(_map_id)
+
+
+func _on_reject(packet: PackedByteArray) -> void:
+	_epoch = packet[2]
+	var cell := Vector2i(packet.decode_s16(5), packet.decode_s16(7))
+	var facing: int = packet[9]
+	var flags: int = packet.decode_u16(10)
+	if _local_actor != null:
+		_world.place_actor(_local_actor, cell, facing)
+	local_rejected.emit(cell, flags)
+
+
+func _on_spawn(packet: PackedByteArray) -> void:
+	var peer: int = packet.decode_u32(2)
+	if peer == session.local_peer_id():
+		return
+	var cell := Vector2i(packet.decode_s16(6), packet.decode_s16(8))
+	var facing: int = packet[10]
+	var size := Vector2i(packet[11], packet[12])
+	var existing: TActor = _remote.get(peer)
+	if existing != null:
+		_world.place_actor(existing, cell, facing)
+		return
+	_spawn_remote(peer, cell, facing, size, packet[13])
+
+
+func _on_place(packet: PackedByteArray) -> void:
+	var kind: int = packet[2]
+	var id: int = packet.decode_u32(3)
+	var cell := Vector2i(packet.decode_s16(7), packet.decode_s16(9))
+	var facing: int = packet[11]
+	var actor: TActor = _remote.get(id) if kind == PLACE_PLAYER else _world.get_actor(id)
+	if actor != null and actor != _local_actor:
+		_world.place_actor(actor, cell, facing)
+
+
+func _spawn_remote(peer: int, cell: Vector2i, facing: int, size: Vector2i, flags: int) -> void:
+	if peer == session.local_peer_id() or _world == null:
+		return
+	var a := TActor.new(cell, facing)
+	a.size = Vector2i(maxi(size.x, 1), maxi(size.y, 1))
+	a.swimming = (flags & FLAG_SWIMMING) != 0
+	_world.add_actor(a)
+	_remote[peer] = a
+	_remote_ids[a.id] = peer
+	player_spawned.emit(peer, a, _world)
+
+
+func _despawn_remote(peer: int) -> void:
+	var a: TActor = _remote.get(peer)
+	if a == null:
+		return
+	_remote.erase(peer)
+	_remote_ids.erase(a.id)
+	if _world != null:
+		_world.remove_actor(a.id)
+	player_despawned.emit(peer, a, _world)
+
+
+func _resume_paused() -> void:
+	for a: TActor in _paused:
+		if a.controller != null:
+			a.controller.paused = false
+	_paused.clear()
+
+
+func _on_enter(peer: int, packet: PackedByteArray) -> void:
+	var b := StreamPeerBuffer.new()
+	b.data_array = packet
+	b.seek(2)
+	var serial: int = b.get_u8()
+	var cell := Vector2i(b.get_16(), b.get_16())
+	var facing: int = b.get_u8()
+	var size := Vector2i(maxi(b.get_u8(), 1), maxi(b.get_u8(), 1))
+	var flags: int = b.get_u8()
+	var target_map: String = TNetCodec.get_str8(b)
+	_serials[peer] = serial
+	var old: Room = _peer_room.get(peer)
+	var room: Room = _room_for(target_map)
+	if old != null and old != room:
+		_despawn_from_room(old, peer)
+		_leave_buf.encode_u32(2, peer)
+		_broadcast_room(old, _leave_buf, peer)
+		if old.players.is_empty() and not old.local:
+			_close_room(old)
+	if room == null:
+		_peer_room.erase(peer)
+		return
+	_bump_epoch(peer)
+	var actor: TActor = room.players.get(peer)
+	if actor != null:
+		room.world.place_actor(actor, _find_free(room.world, cell, actor.size, actor), facing)
+	else:
+		actor = TActor.new(_find_free(room.world, cell, size, null), facing)
+		actor.size = size
+		actor.swimming = (flags & FLAG_SWIMMING) != 0
+		room.world.add_actor(actor)
+		room.players[peer] = actor
+		room.owners[actor.id] = peer
+		player_spawned.emit(peer, actor, room.world)
+	_peer_room[peer] = room
+	_send_snapshot(peer, room)
+	_send_spawn_to_room(room, peer, actor)
+
+
+func _send_spawn_to_room(room: Room, peer: int, actor: TActor) -> void:
+	_spawn_buf.encode_u32(2, peer)
+	_spawn_buf.encode_s16(6, actor.cell.x if not actor.is_moving() else actor.motion_to.x)
+	_spawn_buf.encode_s16(8, actor.cell.y if not actor.is_moving() else actor.motion_to.y)
+	_spawn_buf[10] = actor.facing
+	_spawn_buf[11] = actor.size.x
+	_spawn_buf[12] = actor.size.y
+	_spawn_buf[13] = FLAG_SWIMMING if actor.swimming else 0
+	_broadcast_room(room, _spawn_buf, peer)
+
+
+func _send_snapshot(peer: int, room: Room) -> void:
+	if peer == TNetSession.AUTHORITY:
+		return
+	var actor: TActor = room.players.get(peer)
+	if actor == null:
+		return
+	var b := StreamPeerBuffer.new()
+	b.put_u8(TNetSession.CHANNEL_WORLD)
+	b.put_u8(MSG_SNAPSHOT)
+	b.put_u8(_serials.get(peer, 0))
+	b.put_u8(_epochs.get(peer, 0))
+	var own: Vector2i = actor.motion_to if actor.is_moving() else actor.cell
+	b.put_16(own.x)
+	b.put_16(own.y)
+	b.put_u8(actor.facing)
+	b.put_u8(FLAG_SWIMMING if actor.swimming else 0)
+	b.put_u16(room.players.size() - 1)
+	for id: int in room.players:
+		if id == peer:
+			continue
+		var p: TActor = room.players[id]
+		var c: Vector2i = p.motion_to if p.is_moving() else p.cell
+		b.put_u32(id)
+		b.put_16(c.x)
+		b.put_16(c.y)
+		b.put_u8(p.facing)
+		b.put_u8(p.size.x)
+		b.put_u8(p.size.y)
+		b.put_u8(FLAG_SWIMMING if p.swimming else 0)
+	var npcs: Array[TActor] = []
+	if replicate_npcs:
+		for a: TActor in room.world.get_actors():
+			if not room.owners.has(a.id) and not a.removed:
+				npcs.append(a)
+	b.put_u16(npcs.size())
+	for a: TActor in npcs:
+		var c: Vector2i = a.motion_to if a.is_moving() else a.cell
+		b.put_u32(a.id)
+		b.put_16(c.x)
+		b.put_16(c.y)
+		b.put_u8(a.facing)
+	session.send(peer, b.data_array)
+
+
+func _despawn_from_room(room: Room, peer: int) -> void:
+	var actor: TActor = room.players.get(peer)
+	room.players.erase(peer)
+	if actor == null:
+		return
+	room.owners.erase(actor.id)
+	room.world.remove_actor(actor.id)
+	if peer != TNetSession.AUTHORITY:
+		player_despawned.emit(peer, actor, room.world)
+
+
+func _on_player_left(peer: int) -> void:
+	if not is_authority():
+		return
+	_epochs.erase(peer)
+	_serials.erase(peer)
+	var room: Room = _peer_room.get(peer)
+	_peer_room.erase(peer)
+	if room == null:
+		return
+	_despawn_from_room(room, peer)
+	_leave_buf.encode_u32(2, peer)
+	_broadcast_room(room, _leave_buf, peer)
+	if room.players.is_empty() and not room.local:
+		_close_room(room)
+
+
+func _on_session_ended(_reason: String) -> void:
+	stop()
+
+
+func _bump_epoch(peer: int) -> void:
+	_epochs[peer] = (int(_epochs.get(peer, 0)) + 1) & 0xFF
+
+
+func _process_intents() -> void:
+	var n: int = _intent_queue.size()
+	_intent_order.resize(n)
+	for i: int in n:
+		_intent_order[i] = i
+	_intent_order.sort_custom(_intent_before)
+	for i: int in _intent_order:
+		_process_intent(_intent_peers[i], _intent_queue[i])
+	_intent_queue.clear()
+	_intent_peers.clear()
+
+
+func _intent_before(a: int, b: int) -> bool:
+	var pa: int = _intent_peers[a]
+	var pb: int = _intent_peers[b]
+	if pa != pb:
+		return pa < pb
+	return a < b
+
+
+func _process_intent(peer: int, packet: PackedByteArray) -> void:
+	var room: Room = _peer_room.get(peer)
+	if room == null:
+		return
+	var actor: TActor = room.players.get(peer)
+	if actor == null or packet[2] != int(_epochs.get(peer, 0)):
+		return
+	var seq: int = packet.decode_u16(3)
+	var from := Vector2i(packet.decode_s16(7), packet.decode_s16(9))
+	var dir: int = packet[11]
+	var speed: int = packet[12]
+	var at: Vector2i = actor.motion_to if actor.is_moving() else actor.cell
+	if at != from:
+		_reject(peer, actor, seq, TCollision.BLOCKED)
+		return
+	if actor.is_moving():
+		room.world.cancel_motion(actor)
+	var r: int = room.world.check_step(actor, dir, speed)
+	if r != TCollision.NONE:
+		_reject(peer, actor, seq, r)
+		return
+	intents_accepted += 1
+	room.world.force_step(actor, dir, speed)
+
+
+func _reject(peer: int, actor: TActor, seq: int, flags: int) -> void:
+	intents_rejected += 1
+	_bump_epoch(peer)
+	_send_reject(peer, actor, seq, flags)
+
+
+func _send_reject(peer: int, actor: TActor, seq: int, flags: int) -> void:
+	var c: Vector2i = actor.motion_to if actor.is_moving() else actor.cell
+	_reject_buf[2] = _epochs.get(peer, 0)
+	_reject_buf.encode_u16(3, seq)
+	_reject_buf.encode_s16(5, c.x)
+	_reject_buf.encode_s16(7, c.y)
+	_reject_buf[9] = actor.facing
+	_reject_buf.encode_u16(10, flags & 0xFFFF)
+	session.send(peer, _reject_buf)
+
+
+func _on_room_step(actor: TActor, from: Vector2i, dir: int, speed: int, room: Room) -> void:
+	var owner: int = room.owners.get(actor.id, 0)
+	if owner == 0 and not replicate_npcs:
+		return
+	_step_buf[1] = MSG_STEP if owner > 0 else MSG_ACTOR_STEP
+	_step_buf.encode_u32(2, owner if owner > 0 else actor.id)
+	_step_buf.encode_s16(6, from.x)
+	_step_buf.encode_s16(8, from.y)
+	_step_buf[10] = dir
+	_step_buf[11] = speed
+	_broadcast_room(room, _step_buf, owner)
+
+
+func _broadcast_room(room: Room, packet: PackedByteArray, exclude: int) -> void:
+	for id: int in room.players:
+		if id != TNetSession.AUTHORITY and id != exclude:
+			session.send(id, packet)
+
+
+func _find_free(world: TWorld, cell: Vector2i, size: Vector2i, ignore: TActor) -> Vector2i:
+	if _cell_free(world, cell, size, ignore):
+		return cell
+	for r: int in range(1, spawn_search_radius + 1):
+		for dy: int in range(-r, r + 1):
+			for dx: int in range(-r, r + 1):
+				if absi(dx) != r and absi(dy) != r:
+					continue
+				var c := Vector2i(cell.x + dx, cell.y + dy)
+				if _cell_free(world, c, size, ignore):
+					return c
+	return cell
+
+
+func _cell_free(world: TWorld, cell: Vector2i, size: Vector2i, ignore: TActor) -> bool:
+	for dy: int in size.y:
+		for dx: int in size.x:
+			var c := Vector2i(cell.x + dx, cell.y - dy)
+			if not world.grid.is_inside(c) or world.grid.is_blocked(c):
+				return false
+			for other: TActor in world.occupants(c):
+				if other != ignore and other.solid:
+					return false
+	return true
