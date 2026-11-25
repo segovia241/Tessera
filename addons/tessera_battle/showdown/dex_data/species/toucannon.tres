@@ -1,0 +1,131 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dkitog21cerhr"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_elomj"]
+[ext_resource type="Resource" uid="uid://gi3i5k3avmrq" path="res://addons/tessera_battle/showdown/dex_data/abilities/keeneye.tres" id="2_niw7a"]
+[ext_resource type="Resource" uid="uid://d2e1hpb3x5nrf" path="res://addons/tessera_battle/showdown/dex_data/abilities/skilllink.tres" id="3_l452w"]
+[ext_resource type="Resource" uid="uid://bl1r1pknsclyn" path="res://addons/tessera_battle/showdown/dex_data/abilities/sheerforce.tres" id="4_3hjx7"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="5_jawit"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="6_gqxpx"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="7_h65sh"]
+[ext_resource type="Resource" uid="uid://l3a2mns5bpd1" path="res://addons/tessera_battle/showdown/dex_data/types/normal.tres" id="8_dexcn"]
+[ext_resource type="Resource" uid="uid://ciwhwgky17n2c" path="res://addons/tessera_battle/showdown/dex_data/types/flying.tres" id="9_gcnj1"]
+
+[resource]
+script = ExtResource("6_gqxpx")
+types = Array[ExtResource("7_h65sh")]([ExtResource("8_dexcn"), ExtResource("9_gcnj1")])
+base_stats = Dictionary[String, int]({
+"atk": 120,
+"def": 75,
+"hp": 80,
+"spa": 75,
+"spd": 75,
+"spe": 60
+})
+abilities = Dictionary[String, ExtResource("1_elomj")]({
+"0": ExtResource("2_niw7a"),
+"1": ExtResource("3_l452w"),
+"H": ExtResource("4_3hjx7")
+})
+weight_kg = 26.0
+height_m = 1.1
+color = "Black"
+egg_groups = PackedStringArray("Flying")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Trumbeak"
+evos = PackedStringArray()
+evo_level = 28
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acrobatics": PackedStringArray("9M"),
+&"aerialace": PackedStringArray("9M", "7M"),
+&"aircutter": PackedStringArray("9M"),
+&"airslash": PackedStringArray("9M"),
+&"attract": PackedStringArray("7M"),
+&"beakblast": PackedStringArray("9L0", "7L1"),
+&"bravebird": PackedStringArray("9M"),
+&"brickbreak": PackedStringArray("9M", "7M"),
+&"bulletseed": PackedStringArray("9M", "9L40", "7L40"),
+&"confide": PackedStringArray("7M"),
+&"defog": PackedStringArray("7T"),
+&"doubleteam": PackedStringArray("7M"),
+&"drillpeck": PackedStringArray("9L34", "7L34"),
+&"dualwingbeat": PackedStringArray("9M"),
+&"echoedvoice": PackedStringArray("9L1", "7M", "7L1"),
+&"encore": PackedStringArray("9M"),
+&"endeavor": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"featherdance": PackedStringArray("9M", "9L44", "7L44"),
+&"flamecharge": PackedStringArray("9M", "7M"),
+&"flashcannon": PackedStringArray("9M", "7M"),
+&"fly": PackedStringArray("9M", "7M"),
+&"frustration": PackedStringArray("7M"),
+&"furyattack": PackedStringArray("9L24", "7L24"),
+&"gigaimpact": PackedStringArray("9M"),
+&"growl": PackedStringArray("9L1", "7L1"),
+&"gunkshot": PackedStringArray("9M", "7T"),
+&"heatwave": PackedStringArray("9M", "7T"),
+&"helpinghand": PackedStringArray("9M"),
+&"hiddenpower": PackedStringArray("7M"),
+&"hurricane": PackedStringArray("9M"),
+&"hyperbeam": PackedStringArray("9M"),
+&"hypervoice": PackedStringArray("9M", "9L50", "7T", "7L50"),
+&"knockoff": PackedStringArray("9M", "7T"),
+&"overheat": PackedStringArray("9M", "7M"),
+&"peck": PackedStringArray("9L1", "7L1"),
+&"pluck": PackedStringArray("9L16", "7L16"),
+&"protect": PackedStringArray("9M", "7M"),
+&"psychup": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M", "7M"),
+&"return": PackedStringArray("7M"),
+&"rockblast": PackedStringArray("9M", "9L1", "7L1"),
+&"rocksmash": PackedStringArray("9L1", "7L1"),
+&"roost": PackedStringArray("9L21", "7M", "7L21"),
+&"round": PackedStringArray("7M"),
+&"scaryface": PackedStringArray("9M"),
+&"screech": PackedStringArray("9L30", "7L30"),
+&"seedbomb": PackedStringArray("9M", "7T"),
+&"skyattack": PackedStringArray("7T"),
+&"sleeptalk": PackedStringArray("9M", "7M"),
+&"smackdown": PackedStringArray("9M", "7M"),
+&"snore": PackedStringArray("7T"),
+&"steelwing": PackedStringArray("7M"),
+&"substitute": PackedStringArray("9M", "7M"),
+&"sunnyday": PackedStringArray("9M", "7M"),
+&"supersonic": PackedStringArray("9L13", "7L13"),
+&"swagger": PackedStringArray("7M"),
+&"swift": PackedStringArray("9M"),
+&"swordsdance": PackedStringArray("9M", "7M"),
+&"tailwind": PackedStringArray("9M", "7T"),
+&"takedown": PackedStringArray("9M"),
+&"temperflare": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M", "7M"),
+&"throatchop": PackedStringArray("9M"),
+&"toxic": PackedStringArray("7M"),
+&"uproar": PackedStringArray("9M", "7T"),
+&"uturn": PackedStringArray("9M", "7M"),
+&"workup": PackedStringArray("7M")
+})
+learnset_data = {
+"encounters": [{
+"generation": 7.0,
+"level": 26.0
+}]
+}
+pokemon_go = {
+"encounters": ["wild", "noshiny"]
+}
+pending_callbacks = PackedStringArray()
+id = &"toucannon"
+name = "Toucannon"
+num = 733
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

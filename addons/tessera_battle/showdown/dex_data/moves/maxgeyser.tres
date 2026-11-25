@@ -1,0 +1,35 @@
+[gd_resource type="Resource" format=3 uid="uid://cxynmottevl44"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_ch8s1"]
+[ext_resource type="Script" uid="uid://ceq0pair0uhmt" path="res://addons/tessera_battle/showdown/dex/moves/maxgeyser.gd" id="2_dctlp"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_5f73c"]
+[ext_resource type="Resource" uid="uid://w8kyict6fhp0" path="res://addons/tessera_battle/showdown/dex_data/types/water.tres" id="4_qorsu"]
+
+[sub_resource type="Resource" id="Resource_8ntqe"]
+script = ExtResource("3_5f73c")
+
+[resource]
+script = ExtResource("2_dctlp")
+type = ExtResource("4_qorsu")
+category = "Physical"
+base_power = 10
+accuracy = 0
+always_hits = true
+pp = 10
+target = "adjacentFoe"
+flags = PackedStringArray()
+self_effect = SubResource("Resource_8ntqe")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+is_max = true
+pending_callbacks = PackedStringArray()
+id = &"maxgeyser"
+name = "Max Geyser"
+num = 765
+is_nonstandard = "Past"
+extra = {
+"contestType": "Cool"
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "isMax", "self", "target", "type", "contestType")

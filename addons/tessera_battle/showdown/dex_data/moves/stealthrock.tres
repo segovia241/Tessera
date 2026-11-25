@@ -1,0 +1,42 @@
+[gd_resource type="Resource" format=3 uid="uid://bkdvo8a64qqd3"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_4cqsf"]
+[ext_resource type="Script" uid="uid://cnu5vtnrmfxkm" path="res://addons/tessera_battle/showdown/data/battle_condition.gd" id="2_86uqk"]
+[ext_resource type="Script" uid="uid://kjew3eachdlp" path="res://addons/tessera_battle/showdown/dex/moves/stealthrock.gd" id="3_1o6cn"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="4_tlgoj"]
+[ext_resource type="Resource" uid="uid://cq8yjojf4ydts" path="res://addons/tessera_battle/showdown/dex_data/types/rock.tres" id="5_mjeld"]
+
+[sub_resource type="Resource" id="Resource_2btff"]
+script = ExtResource("2_86uqk")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray()
+
+[resource]
+script = ExtResource("3_1o6cn")
+type = ExtResource("5_mjeld")
+accuracy = 0
+always_hits = true
+pp = 20
+target = "foeSide"
+flags = PackedStringArray("reflectable", "metronome", "mustpressure")
+side_condition = "stealthrock"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_2btff")
+z_move_boosts = Dictionary[String, int]({
+"def": 1
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"stealthrock"
+name = "Stealth Rock"
+num = 446
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("reflectable", "metronome", "mustpressure")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "sideCondition", "condition", "target", "type", "zMove", "contestType")

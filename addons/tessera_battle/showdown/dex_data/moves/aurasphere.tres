@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cxxjfhgmb31li"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_cvifo"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_battle/showdown/data/battle_move.gd" id="2_h2l4l"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_f7h2e"]
+[ext_resource type="Resource" uid="uid://sowapgscpsoy" path="res://addons/tessera_battle/showdown/dex_data/types/fighting.tres" id="4_8mvvr"]
+
+[resource]
+script = ExtResource("2_h2l4l")
+type = ExtResource("4_8mvvr")
+category = "Special"
+base_power = 80
+accuracy = 0
+always_hits = true
+pp = 20
+target = "any"
+flags = PackedStringArray("protect", "mirror", "distance", "metronome", "bullet", "pulse")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"aurasphere"
+name = "Aura Sphere"
+num = 396
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "distance", "metronome", "bullet", "pulse")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

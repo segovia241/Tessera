@@ -1,0 +1,35 @@
+[gd_resource type="Resource" format=3 uid="uid://dhi3lr7lhsvt4"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_i3nwk"]
+[ext_resource type="Script" uid="uid://dkavapma76obg" path="res://addons/tessera_battle/showdown/dex/moves/burningjealousy.gd" id="2_3r0cj"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_x7amk"]
+[ext_resource type="Resource" uid="uid://bwj8n2aq2gqol" path="res://addons/tessera_battle/showdown/dex_data/types/fire.tres" id="4_wfadd"]
+
+[sub_resource type="Resource" id="Resource_3lbtp"]
+script = ExtResource("3_x7amk")
+chance = 100
+
+[resource]
+script = ExtResource("2_3r0cj")
+type = ExtResource("4_wfadd")
+category = "Special"
+base_power = 70
+target = "allAdjacentFoes"
+flags = PackedStringArray("protect", "mirror", "metronome")
+secondaries = Array[ExtResource("3_x7amk")]([SubResource("Resource_3lbtp")])
+single_secondary = true
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"burningjealousy"
+name = "Burning Jealousy"
+num = 807
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

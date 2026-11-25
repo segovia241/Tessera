@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://bfg4gmi5o7uv"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_fy8t0"]
+[ext_resource type="Script" uid="uid://cl5awt416v0gw" path="res://addons/tessera_battle/showdown/dex/abilities/moldbreaker.gd" id="2_u5tt7"]
+
+[resource]
+script = ExtResource("2_u5tt7")
+rating = 3.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"moldbreaker"
+name = "Mold Breaker"
+num = 104
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://0mxpiau0ixyv"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_xj5xm"]
+[ext_resource type="Script" uid="uid://bc48gdel1hdhl" path="res://addons/tessera_battle/showdown/dex/items/widelens.gd" id="2_qd723"]
+
+[resource]
+script = ExtResource("2_qd723")
+fling = {
+"basePower": 10.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onSourceModifyAccuracyPriority": -2
+})
+pending_callbacks = PackedStringArray()
+id = &"widelens"
+name = "Wide Lens"
+num = 265
+gen = 4
+extra = {
+"spritenum": 537.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onSourceModifyAccuracyPriority", "num", "gen")

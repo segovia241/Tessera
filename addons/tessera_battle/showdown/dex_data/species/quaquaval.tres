@@ -1,0 +1,123 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dwlg0ix36ce6k"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_qrhfg"]
+[ext_resource type="Resource" uid="uid://ctqxbhfo55xos" path="res://addons/tessera_battle/showdown/dex_data/abilities/torrent.tres" id="2_2pipp"]
+[ext_resource type="Resource" uid="uid://occql3guwc66" path="res://addons/tessera_battle/showdown/dex_data/abilities/moxie.tres" id="3_46q00"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="4_t5ruo"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="5_rf2vq"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="6_2b1yt"]
+[ext_resource type="Resource" uid="uid://w8kyict6fhp0" path="res://addons/tessera_battle/showdown/dex_data/types/water.tres" id="7_wt0aw"]
+[ext_resource type="Resource" uid="uid://sowapgscpsoy" path="res://addons/tessera_battle/showdown/dex_data/types/fighting.tres" id="8_j6ong"]
+
+[resource]
+script = ExtResource("5_rf2vq")
+types = Array[ExtResource("6_2b1yt")]([ExtResource("7_wt0aw"), ExtResource("8_j6ong")])
+base_stats = Dictionary[String, int]({
+"atk": 120,
+"def": 80,
+"hp": 85,
+"spa": 85,
+"spd": 75,
+"spe": 85
+})
+abilities = Dictionary[String, ExtResource("1_qrhfg")]({
+"0": ExtResource("2_2pipp"),
+"H": ExtResource("3_46q00")
+})
+weight_kg = 61.9
+height_m = 1.8
+color = "Blue"
+gender_ratio = Dictionary[String, float]({
+"F": 0.125,
+"M": 0.875
+})
+egg_groups = PackedStringArray("Flying", "Water 1")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Quaxwell"
+evos = PackedStringArray()
+evo_level = 36
+tier = "UUBL"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RUBL"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acrobatics": PackedStringArray("9M", "9L43"),
+&"aerialace": PackedStringArray("9M"),
+&"agility": PackedStringArray("9M"),
+&"aircutter": PackedStringArray("9M"),
+&"airslash": PackedStringArray("9M", "9L27"),
+&"aquacutter": PackedStringArray("9L21"),
+&"aquajet": PackedStringArray("9L13"),
+&"aquastep": PackedStringArray("9L0"),
+&"batonpass": PackedStringArray("9M"),
+&"bravebird": PackedStringArray("9M"),
+&"brickbreak": PackedStringArray("9M"),
+&"bulkup": PackedStringArray("9M"),
+&"chillingwater": PackedStringArray("9M"),
+&"closecombat": PackedStringArray("9M", "9L58"),
+&"coaching": PackedStringArray("9M"),
+&"counter": PackedStringArray("9L1"),
+&"disarmingvoice": PackedStringArray("9M"),
+&"doublehit": PackedStringArray("9L1"),
+&"encore": PackedStringArray("9M"),
+&"endeavor": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"featherdance": PackedStringArray("9M", "9L52"),
+&"fling": PackedStringArray("9M"),
+&"flipturn": PackedStringArray("9M"),
+&"focusenergy": PackedStringArray("9L32"),
+&"gigaimpact": PackedStringArray("9M"),
+&"growl": PackedStringArray("9L1"),
+&"helpinghand": PackedStringArray("9M"),
+&"hurricane": PackedStringArray("9M"),
+&"hydrocannon": PackedStringArray("9M"),
+&"hydropump": PackedStringArray("9M"),
+&"hyperbeam": PackedStringArray("9M"),
+&"icespinner": PackedStringArray("9M"),
+&"icywind": PackedStringArray("9M"),
+&"knockoff": PackedStringArray("9M"),
+&"liquidation": PackedStringArray("9M", "9L47"),
+&"lowkick": PackedStringArray("9M"),
+&"lowsweep": PackedStringArray("9M", "9L17"),
+&"megakick": PackedStringArray("9L38"),
+&"mistyterrain": PackedStringArray("9M"),
+&"pound": PackedStringArray("9L1"),
+&"protect": PackedStringArray("9M"),
+&"psychup": PackedStringArray("9M"),
+&"raindance": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"reversal": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"surf": PackedStringArray("9M"),
+&"swift": PackedStringArray("9M"),
+&"swordsdance": PackedStringArray("9M"),
+&"takedown": PackedStringArray("9M"),
+&"taunt": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"tripleaxel": PackedStringArray("9M"),
+&"upperhand": PackedStringArray("9M"),
+&"uturn": PackedStringArray("9M"),
+&"watergun": PackedStringArray("9L1"),
+&"waterpledge": PackedStringArray("9M"),
+&"waterpulse": PackedStringArray("9M", "9L17"),
+&"wavecrash": PackedStringArray("9L64"),
+&"whirlpool": PackedStringArray("9M"),
+&"wingattack": PackedStringArray("9L10"),
+&"workup": PackedStringArray("9L7")
+})
+pokemon_go = {
+"encounters": ["wild", "noshiny"]
+}
+pending_callbacks = PackedStringArray()
+id = &"quaquaval"
+name = "Quaquaval"
+num = 914
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

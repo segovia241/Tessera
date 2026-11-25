@@ -1,0 +1,36 @@
+[gd_resource type="Resource" format=3 uid="uid://br5wacuqfp7hb"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_ycyya"]
+[ext_resource type="Script" uid="uid://bicy2l1ume1g5" path="res://addons/tessera_battle/showdown/dex/moves/forestscurse.gd" id="2_fywiv"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_ic2rp"]
+[ext_resource type="Resource" uid="uid://ygi7sjc5pkpo" path="res://addons/tessera_battle/showdown/dex_data/types/grass.tres" id="4_gcvf4"]
+
+[resource]
+script = ExtResource("2_fywiv")
+type = ExtResource("4_gcvf4")
+pp = 20
+flags = PackedStringArray("protect", "reflectable", "mirror", "allyanim", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"atk": 1,
+"def": 1,
+"spa": 1,
+"spd": 1,
+"spe": 1
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"forestscurse"
+name = "Forest's Curse"
+num = 571
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("protect", "reflectable", "mirror", "allyanim", "metronome"),
+"zMove.boost": PackedStringArray("atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

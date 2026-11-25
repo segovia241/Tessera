@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://cij2hjju4kgsr"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_tsnvk"]
+[ext_resource type="Script" uid="uid://ykuwmk6nu5h0" path="res://addons/tessera_battle/showdown/dex/abilities/poisontouch.gd" id="2_ndrd6"]
+
+[resource]
+script = ExtResource("2_ndrd6")
+rating = 2.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"poisontouch"
+name = "Poison Touch"
+num = 143
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

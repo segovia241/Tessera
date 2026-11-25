@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://dfni8qlhmc8yj"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_886hq"]
+[ext_resource type="Script" uid="uid://dcuvuyatmdyml" path="res://addons/tessera_battle/showdown/dex/items/silverpowder.gd" id="2_8sflj"]
+
+[resource]
+script = ExtResource("2_8sflj")
+fling = {
+"basePower": 10.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 15
+})
+pending_callbacks = PackedStringArray()
+id = &"silverpowder"
+name = "Silver Powder"
+num = 222
+gen = 2
+extra = {
+"spritenum": 447.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onBasePowerPriority", "num", "gen")

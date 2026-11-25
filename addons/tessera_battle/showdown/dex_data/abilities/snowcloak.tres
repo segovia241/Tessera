@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://cwpwyk7m7wuhk"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_rwu83"]
+[ext_resource type="Script" uid="uid://ddbecviqxnn61" path="res://addons/tessera_battle/showdown/dex/abilities/snowcloak.gd" id="2_1lcak"]
+
+[resource]
+script = ExtResource("2_1lcak")
+rating = 1.5
+flags = PackedStringArray("breakable")
+event_priorities = Dictionary[StringName, int]({
+&"onModifyAccuracyPriority": -1
+})
+pending_callbacks = PackedStringArray()
+id = &"snowcloak"
+name = "Snow Cloak"
+num = 81
+raw_keys = PackedStringArray("onModifyAccuracyPriority", "flags", "name", "rating", "num")

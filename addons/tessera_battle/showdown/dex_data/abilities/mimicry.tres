@@ -1,0 +1,16 @@
+[gd_resource type="Resource" format=3 uid="uid://w7y6jip0sqyh"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_3hrxn"]
+[ext_resource type="Script" uid="uid://drpsqu36uxqe5" path="res://addons/tessera_battle/showdown/dex/abilities/mimicry.gd" id="2_iho6s"]
+
+[resource]
+script = ExtResource("2_iho6s")
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onSwitchInPriority": -1
+})
+pending_callbacks = PackedStringArray()
+id = &"mimicry"
+name = "Mimicry"
+num = 250
+raw_keys = PackedStringArray("onSwitchInPriority", "flags", "name", "rating", "num")

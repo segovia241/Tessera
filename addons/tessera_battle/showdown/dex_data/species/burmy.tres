@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dwhstgx3rny7t"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_dsw4w"]
+[ext_resource type="Resource" uid="uid://c1syb23yw45tp" path="res://addons/tessera_battle/showdown/dex_data/abilities/shedskin.tres" id="2_c00jp"]
+[ext_resource type="Resource" uid="uid://cvfyb3klqp4mm" path="res://addons/tessera_battle/showdown/dex_data/abilities/overcoat.tres" id="3_5s5sj"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="4_o62yr"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="5_7edm1"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="6_7vdly"]
+[ext_resource type="Resource" uid="uid://h6ebuoy7kye5" path="res://addons/tessera_battle/showdown/dex_data/types/bug.tres" id="7_b6k12"]
+
+[resource]
+script = ExtResource("5_7edm1")
+types = Array[ExtResource("6_7vdly")]([ExtResource("7_b6k12")])
+base_stats = Dictionary[String, int]({
+"atk": 29,
+"def": 45,
+"hp": 40,
+"spa": 29,
+"spd": 45,
+"spe": 36
+})
+abilities = Dictionary[String, ExtResource("1_dsw4w")]({
+"0": ExtResource("2_c00jp"),
+"H": ExtResource("3_5s5sj")
+})
+weight_kg = 3.4
+height_m = 0.2
+color = "Green"
+egg_groups = PackedStringArray("Bug")
+tags = PackedStringArray()
+base_forme = "Plant"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Wormadam", "Wormadam-Sandy", "Wormadam-Trash", "Mothim")
+tier = "Illegal"
+nat_dex_tier = "LC"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"bugbite": PackedStringArray("7T", "7L15", "6T", "6L15", "5T", "5L15", "5D", "4T", "4L15"),
+&"electroweb": PackedStringArray("7T", "6T", "5T"),
+&"hiddenpower": PackedStringArray("7M", "7L20", "6M", "6L20", "5L20", "4L20"),
+&"protect": PackedStringArray("7M", "7L1", "6M", "6L1", "5L1", "5D", "4L1"),
+&"snore": PackedStringArray("7T", "6T", "5T", "5D", "4T"),
+&"stringshot": PackedStringArray("4T"),
+&"tackle": PackedStringArray("7L10", "6L10", "5L10", "4L10")
+})
+pokemon_go = {
+"encounters": ["wild"]
+}
+pending_callbacks = PackedStringArray()
+id = &"burmy"
+name = "Burmy"
+num = 412
+is_nonstandard = "Past"
+extra = {
+"cosmeticFormes": ["Burmy-Sandy", "Burmy-Trash"],
+"formeOrder": ["Burmy", "Burmy-Sandy", "Burmy-Trash"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups", "cosmeticFormes", "formeOrder")

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" format=3 uid="uid://b8mm1twh2t68c"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_cj3iw"]
+[ext_resource type="Script" uid="uid://cqj3dgivbgpca" path="res://addons/tessera_battle/showdown/dex/moves/spitup.gd" id="2_kixhu"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_pf8hc"]
+[ext_resource type="Resource" uid="uid://l3a2mns5bpd1" path="res://addons/tessera_battle/showdown/dex_data/types/normal.tres" id="4_132g4"]
+
+[resource]
+script = ExtResource("2_kixhu")
+type = ExtResource("4_132g4")
+category = "Special"
+pp = 10
+flags = PackedStringArray("protect", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"spitup"
+name = "Spit Up"
+num = 255
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("protect", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

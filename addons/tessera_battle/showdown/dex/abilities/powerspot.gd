@@ -1,0 +1,7 @@
+extends BattleAbility
+
+func on_ally_base_power(battle: Variant, basePower: Variant = null, attacker: Variant = null, defender: Variant = null, move: Variant = null) -> Variant:
+	if (not JS.seq(attacker, JS.getp(battle.effectState, "target"))):
+		battle.debug("Power Spot boost")
+		return battle.chainModify([5325, 4096])
+	return null

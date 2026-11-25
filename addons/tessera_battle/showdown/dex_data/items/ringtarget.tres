@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://clfpvs5quxcow"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_gqv30"]
+[ext_resource type="Script" uid="uid://dtnwsjgivp0os" path="res://addons/tessera_battle/showdown/data/battle_item.gd" id="2_ie2qo"]
+
+[resource]
+script = ExtResource("2_ie2qo")
+fling = {
+"basePower": 10.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_constants = Dictionary[StringName, Variant]({
+&"onNegateImmunity": false
+})
+pending_callbacks = PackedStringArray()
+id = &"ringtarget"
+name = "Ring Target"
+num = 543
+gen = 5
+extra = {
+"spritenum": 410.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onNegateImmunity", "num", "gen")

@@ -1,0 +1,114 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://doicrrthv3khd"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_bmua5"]
+[ext_resource type="Resource" uid="uid://brq3xyq8xn1av" path="res://addons/tessera_battle/showdown/dex_data/abilities/swiftswim.tres" id="2_adh0g"]
+[ext_resource type="Resource" uid="uid://suln7qehhfim" path="res://addons/tessera_battle/showdown/dex_data/abilities/adaptability.tres" id="3_h4vjo"]
+[ext_resource type="Resource" uid="uid://bfg4gmi5o7uv" path="res://addons/tessera_battle/showdown/dex_data/abilities/moldbreaker.tres" id="4_jgev0"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="5_nmmae"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="6_akwr0"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="7_kj1ll"]
+[ext_resource type="Resource" uid="uid://w8kyict6fhp0" path="res://addons/tessera_battle/showdown/dex_data/types/water.tres" id="8_sq8a2"]
+[ext_resource type="Resource" uid="uid://3dxosc4orqvr" path="res://addons/tessera_battle/showdown/dex_data/types/ghost.tres" id="9_skagi"]
+
+[resource]
+script = ExtResource("6_akwr0")
+types = Array[ExtResource("7_kj1ll")]([ExtResource("8_sq8a2"), ExtResource("9_skagi")])
+base_stats = Dictionary[String, int]({
+"atk": 112,
+"def": 65,
+"hp": 120,
+"spa": 80,
+"spd": 75,
+"spe": 78
+})
+abilities = Dictionary[String, ExtResource("1_bmua5")]({
+"0": ExtResource("2_adh0g"),
+"1": ExtResource("3_h4vjo"),
+"H": ExtResource("4_jgev0")
+})
+weight_kg = 110.0
+height_m = 3.0
+color = "Green"
+gender = "M"
+egg_groups = PackedStringArray("Water 2")
+tags = PackedStringArray()
+base_forme = "M"
+other_formes = PackedStringArray("Basculegion-F")
+required_items = PackedStringArray()
+prevo = "Basculin-White-Striped"
+evos = PackedStringArray()
+evo_type = "other"
+evo_condition = "Receive 294+ recoil without fainting"
+tier = "NU"
+doubles_tier = "DUber"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"agility": PackedStringArray("9M"),
+&"aquajet": PackedStringArray("9L12"),
+&"bite": PackedStringArray("9L16"),
+&"blizzard": PackedStringArray("9M"),
+&"chillingwater": PackedStringArray("9M"),
+&"confuseray": PackedStringArray("9M"),
+&"crunch": PackedStringArray("9M", "9L32"),
+&"doubleedge": PackedStringArray("9M", "9L52"),
+&"endeavor": PackedStringArray("9M", "9E"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"flail": PackedStringArray("9L8"),
+&"flipturn": PackedStringArray("9M"),
+&"gigaimpact": PackedStringArray("9M"),
+&"headbutt": PackedStringArray("9L24"),
+&"headsmash": PackedStringArray("9L56"),
+&"hex": PackedStringArray("9M"),
+&"hydropump": PackedStringArray("9M"),
+&"hyperbeam": PackedStringArray("9M"),
+&"icebeam": PackedStringArray("9M"),
+&"icefang": PackedStringArray("9M"),
+&"icywind": PackedStringArray("9M"),
+&"lastrespects": PackedStringArray("9E"),
+&"liquidation": PackedStringArray("9M"),
+&"muddywater": PackedStringArray("9M"),
+&"mudshot": PackedStringArray("9M"),
+&"nightshade": PackedStringArray("9M"),
+&"outrage": PackedStringArray("9M"),
+&"painsplit": PackedStringArray("9M"),
+&"phantomforce": PackedStringArray("9M", "9L1"),
+&"protect": PackedStringArray("9M"),
+&"psychicfangs": PackedStringArray("9M"),
+&"raindance": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"scaleshot": PackedStringArray("9M"),
+&"scaryface": PackedStringArray("9M", "9L20"),
+&"shadowball": PackedStringArray("9M", "9L1"),
+&"sleeptalk": PackedStringArray("9M"),
+&"snowscape": PackedStringArray("9M"),
+&"soak": PackedStringArray("9L28"),
+&"spite": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"surf": PackedStringArray("9M"),
+&"swift": PackedStringArray("9M"),
+&"tackle": PackedStringArray("9L4"),
+&"tailwhip": PackedStringArray("9L1"),
+&"takedown": PackedStringArray("9M", "9L36"),
+&"terablast": PackedStringArray("9M"),
+&"thrash": PackedStringArray("9L48"),
+&"uproar": PackedStringArray("9M", "9L40"),
+&"waterfall": PackedStringArray("9M"),
+&"watergun": PackedStringArray("9L1"),
+&"waterpulse": PackedStringArray("9M"),
+&"wavecrash": PackedStringArray("9L44"),
+&"whirlpool": PackedStringArray("9M"),
+&"zenheadbutt": PackedStringArray("9M")
+})
+pending_callbacks = PackedStringArray()
+id = &"basculegion"
+name = "Basculegion"
+num = 902
+extra = {
+"formeOrder": ["Basculegion", "Basculegion-F"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoCondition", "eggGroups", "otherFormes", "formeOrder")

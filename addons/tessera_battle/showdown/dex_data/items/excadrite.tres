@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://crar1bpobl2i"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_lkvtq"]
+[ext_resource type="Script" uid="uid://byllhfn6jewak" path="res://addons/tessera_battle/showdown/dex/items/excadrite.gd" id="2_aukha"]
+
+[resource]
+script = ExtResource("2_aukha")
+mega_stone = Dictionary[String, String]({
+"Excadrill": "Excadrill-Mega"
+})
+item_user = PackedStringArray("Excadrill")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"excadrite"
+name = "Excadrite"
+num = 2570
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 553.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

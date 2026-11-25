@@ -1,0 +1,28 @@
+[gd_resource type="Resource" format=3 uid="uid://wrprus2hv8ny"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_dd7q6"]
+[ext_resource type="Script" uid="uid://cske20hxgtpip" path="res://addons/tessera_battle/showdown/dex/items/weaknesspolicy.gd" id="2_bay05"]
+
+[resource]
+script = ExtResource("2_bay05")
+fling = {
+"basePower": 80.0
+}
+item_user = PackedStringArray()
+boosts = Dictionary[String, int]({
+"atk": 2,
+"spa": 2
+})
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"weaknesspolicy"
+name = "Weakness Policy"
+num = 639
+gen = 6
+extra = {
+"spritenum": 609.0
+}
+key_order = {
+"boosts": PackedStringArray("atk", "spa")
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "boosts", "num", "gen")

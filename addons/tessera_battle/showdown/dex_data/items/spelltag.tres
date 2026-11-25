@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://ci6okg83w1ghd"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_txj8b"]
+[ext_resource type="Script" uid="uid://cdo3aid6os8p2" path="res://addons/tessera_battle/showdown/dex/items/spelltag.gd" id="2_ffn8g"]
+
+[resource]
+script = ExtResource("2_ffn8g")
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 15
+})
+pending_callbacks = PackedStringArray()
+id = &"spelltag"
+name = "Spell Tag"
+num = 247
+gen = 2
+extra = {
+"spritenum": 461.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onBasePowerPriority", "num", "gen")

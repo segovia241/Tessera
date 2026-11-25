@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://lx138d1ysop4"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_nqvqk"]
+[ext_resource type="Script" uid="uid://b678abn0kbj86" path="res://addons/tessera_battle/showdown/dex/abilities/shadowshield.gd" id="2_e2wxg"]
+
+[resource]
+script = ExtResource("2_e2wxg")
+rating = 3.5
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"shadowshield"
+name = "Shadow Shield"
+num = 231
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

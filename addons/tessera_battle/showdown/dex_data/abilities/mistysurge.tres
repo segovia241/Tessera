@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://b32vonwrguwgo"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_mcuad"]
+[ext_resource type="Script" uid="uid://cdwuam2neyueb" path="res://addons/tessera_battle/showdown/dex/abilities/mistysurge.gd" id="2_uj4ob"]
+
+[resource]
+script = ExtResource("2_uj4ob")
+rating = 3.5
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"mistysurge"
+name = "Misty Surge"
+num = 228
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

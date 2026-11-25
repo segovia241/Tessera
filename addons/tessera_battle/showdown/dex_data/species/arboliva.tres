@@ -1,0 +1,102 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cm4trg7hkh72v"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_c24dc"]
+[ext_resource type="Resource" uid="uid://baxo0n6q3xsc5" path="res://addons/tessera_battle/showdown/dex_data/abilities/seedsower.tres" id="2_23qd5"]
+[ext_resource type="Resource" uid="uid://cei33rtdb6wml" path="res://addons/tessera_battle/showdown/dex_data/abilities/harvest.tres" id="3_sh3ey"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="4_seme2"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="5_vf3vs"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="6_bl5rq"]
+[ext_resource type="Resource" uid="uid://ygi7sjc5pkpo" path="res://addons/tessera_battle/showdown/dex_data/types/grass.tres" id="7_rmlpa"]
+[ext_resource type="Resource" uid="uid://l3a2mns5bpd1" path="res://addons/tessera_battle/showdown/dex_data/types/normal.tres" id="8_u1lsl"]
+
+[resource]
+script = ExtResource("5_vf3vs")
+types = Array[ExtResource("6_bl5rq")]([ExtResource("7_rmlpa"), ExtResource("8_u1lsl")])
+base_stats = Dictionary[String, int]({
+"atk": 69,
+"def": 90,
+"hp": 78,
+"spa": 125,
+"spd": 109,
+"spe": 39
+})
+abilities = Dictionary[String, ExtResource("1_c24dc")]({
+"0": ExtResource("2_23qd5"),
+"H": ExtResource("3_sh3ey")
+})
+weight_kg = 48.2
+height_m = 1.4
+color = "Green"
+egg_groups = PackedStringArray("Grass")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Dolliv"
+evos = PackedStringArray()
+evo_level = 35
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"absorb": PackedStringArray("9L5"),
+&"alluringvoice": PackedStringArray("9M"),
+&"bulletseed": PackedStringArray("9M"),
+&"charm": PackedStringArray("9M"),
+&"dazzlinggleam": PackedStringArray("9M"),
+&"earthpower": PackedStringArray("9M"),
+&"encore": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"energyball": PackedStringArray("9M", "9L34"),
+&"facade": PackedStringArray("9M"),
+&"flail": PackedStringArray("9L16"),
+&"fling": PackedStringArray("9M"),
+&"gigadrain": PackedStringArray("9M"),
+&"gigaimpact": PackedStringArray("9M"),
+&"grassknot": PackedStringArray("9M"),
+&"grassyterrain": PackedStringArray("9M", "9L23"),
+&"growth": PackedStringArray("9L7"),
+&"helpinghand": PackedStringArray("9M", "9L13"),
+&"hyperbeam": PackedStringArray("9M"),
+&"hypervoice": PackedStringArray("9M"),
+&"leafstorm": PackedStringArray("9M"),
+&"leechseed": PackedStringArray("9L39"),
+&"lightscreen": PackedStringArray("9M"),
+&"magicalleaf": PackedStringArray("9M"),
+&"megadrain": PackedStringArray("9L20"),
+&"metronome": PackedStringArray("9M"),
+&"mirrorcoat": PackedStringArray("9L1"),
+&"petalblizzard": PackedStringArray("9M", "9L52"),
+&"petaldance": PackedStringArray("9L58"),
+&"pollenpuff": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"psychup": PackedStringArray("9M"),
+&"razorleaf": PackedStringArray("9L10"),
+&"reflect": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"safeguard": PackedStringArray("9L1"),
+&"seedbomb": PackedStringArray("9M", "9L29"),
+&"sleeptalk": PackedStringArray("9M"),
+&"solarbeam": PackedStringArray("9M"),
+&"solarblade": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"sunnyday": PackedStringArray("9M"),
+&"sweetscent": PackedStringArray("9L1"),
+&"swift": PackedStringArray("9M"),
+&"tackle": PackedStringArray("9L1"),
+&"terablast": PackedStringArray("9M"),
+&"terrainpulse": PackedStringArray("9L46"),
+&"trailblaze": PackedStringArray("9M"),
+&"weatherball": PackedStringArray("9M")
+})
+pokemon_go = {
+"encounters": ["wild"]
+}
+pending_callbacks = PackedStringArray()
+id = &"arboliva"
+name = "Arboliva"
+num = 930
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" format=3 uid="uid://ntjapv4yd0ds"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_5glvg"]
+[ext_resource type="Script" uid="uid://bo6ka2ewojenc" path="res://addons/tessera_battle/showdown/dex/moves/gmaxsmite.gd" id="2_8rttc"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_erc3f"]
+[ext_resource type="Resource" uid="uid://ca1prwjiiaeye" path="res://addons/tessera_battle/showdown/dex_data/types/fairy.tres" id="4_qcxxm"]
+
+[sub_resource type="Resource" id="Resource_btyv0"]
+script = ExtResource("3_erc3f")
+
+[resource]
+script = ExtResource("2_8rttc")
+type = ExtResource("4_qcxxm")
+category = "Physical"
+base_power = 10
+accuracy = 0
+always_hits = true
+target = "adjacentFoe"
+flags = PackedStringArray()
+self_effect = SubResource("Resource_btyv0")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+is_max = true
+max_pokemon = "Hatterene"
+pending_callbacks = PackedStringArray()
+id = &"gmaxsmite"
+name = "G-Max Smite"
+num = 1000
+is_nonstandard = "Gmax"
+extra = {
+"contestType": "Cool"
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "isMax", "self", "target", "type", "contestType")

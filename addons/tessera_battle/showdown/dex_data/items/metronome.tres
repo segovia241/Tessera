@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3 uid="uid://dk6pnusomye2j"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_mgvqp"]
+[ext_resource type="Script" uid="uid://cnu5vtnrmfxkm" path="res://addons/tessera_battle/showdown/data/battle_condition.gd" id="2_vd8xj"]
+[ext_resource type="Script" uid="uid://oa17638201hf" path="res://addons/tessera_battle/showdown/dex/items/metronome.gd" id="3_giqjc"]
+
+[sub_resource type="Resource" id="Resource_f1ayu"]
+script = ExtResource("2_vd8xj")
+event_priorities = Dictionary[StringName, int]({
+&"onTryMovePriority": -2
+})
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("onTryMovePriority")
+
+[resource]
+script = ExtResource("3_giqjc")
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray()
+condition = SubResource("Resource_f1ayu")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"metronome"
+name = "Metronome"
+num = 277
+gen = 4
+extra = {
+"spritenum": 289.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "condition", "num", "gen")

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" format=3 uid="uid://cw4stso6g00ps"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_qh24y"]
+[ext_resource type="Script" uid="uid://bxn7ovtnjuvgi" path="res://addons/tessera_battle/showdown/dex/moves/jawlock.gd" id="2_ixqyk"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_ib8v5"]
+[ext_resource type="Resource" uid="uid://b1es4k5rxact1" path="res://addons/tessera_battle/showdown/dex_data/types/dark.tres" id="4_c6e52"]
+
+[resource]
+script = ExtResource("2_ixqyk")
+type = ExtResource("4_c6e52")
+category = "Physical"
+base_power = 80
+pp = 10
+flags = PackedStringArray("contact", "protect", "mirror", "metronome", "bite")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"jawlock"
+name = "Jaw Lock"
+num = 746
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome", "bite")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type")

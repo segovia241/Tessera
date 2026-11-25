@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3 uid="uid://qlb8dvmx1j4k"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_ryc3w"]
+[ext_resource type="Script" uid="uid://br5vg1run1080" path="res://addons/tessera_battle/showdown/dex/moves/veeveevolley.gd" id="2_g67y8"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_s62bt"]
+[ext_resource type="Resource" uid="uid://l3a2mns5bpd1" path="res://addons/tessera_battle/showdown/dex_data/types/normal.tres" id="4_ow3m2"]
+
+[resource]
+script = ExtResource("2_g67y8")
+type = ExtResource("4_ow3m2")
+category = "Physical"
+accuracy = 0
+always_hits = true
+pp = 20
+flags = PackedStringArray("contact", "protect", "mirror")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"veeveevolley"
+name = "Veevee Volley"
+num = 741
+is_nonstandard = "LGPE"
+extra = {
+"contestType": "Cute"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "target", "type", "contestType")

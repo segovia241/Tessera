@@ -1,0 +1,25 @@
+[gd_resource type="Resource" format=3 uid="uid://m027jusnjm7i"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_pkk8b"]
+[ext_resource type="Script" uid="uid://bxbsuh3hyfk4q" path="res://addons/tessera_battle/showdown/dex/items/laxincense.gd" id="2_ier6x"]
+
+[resource]
+script = ExtResource("2_ier6x")
+fling = {
+"basePower": 10.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifyAccuracyPriority": -2
+})
+pending_callbacks = PackedStringArray()
+id = &"laxincense"
+name = "Lax Incense"
+num = 255
+gen = 3
+is_nonstandard = "Past"
+extra = {
+"spritenum": 240.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onModifyAccuracyPriority", "num", "gen", "isNonstandard")

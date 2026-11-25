@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://yqhq8ylex512"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_tpbep"]
+[ext_resource type="Resource" uid="uid://njpu16atpofa" path="res://addons/tessera_battle/showdown/dex_data/abilities/ironfist.tres" id="2_xgddj"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_nr72m"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_xbulq"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_02m67"]
+[ext_resource type="Resource" uid="uid://csfkh2dk5o424" path="res://addons/tessera_battle/showdown/dex_data/types/steel.tres" id="6_d2vqe"]
+
+[resource]
+script = ExtResource("4_xbulq")
+types = Array[ExtResource("5_02m67")]([ExtResource("6_d2vqe")])
+base_stats = Dictionary[String, int]({
+"atk": 143,
+"def": 143,
+"hp": 135,
+"spa": 80,
+"spd": 65,
+"spe": 34
+})
+abilities = Dictionary[String, ExtResource("1_tpbep")]({
+"0": ExtResource("2_xgddj")
+})
+height_m = 25.0
+color = "Gray"
+gender = "N"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray()
+base_species = "Melmetal"
+forme = "Gmax"
+other_formes = PackedStringArray()
+changes_from = "Melmetal"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"melmetalgmax"
+name = "Melmetal-Gmax"
+num = 809
+is_nonstandard = "Past"
+extra = {
+"placeholderFor": "Melmetal"
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom", "placeholderFor")

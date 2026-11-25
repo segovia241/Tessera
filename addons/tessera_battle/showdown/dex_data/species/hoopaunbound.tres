@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://k0dhhj2qh3bm"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_8k2oi"]
+[ext_resource type="Resource" uid="uid://bs4beyqbjowa6" path="res://addons/tessera_battle/showdown/dex_data/abilities/magician.tres" id="2_1nawy"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_ixhk6"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_inci8"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_qmb76"]
+[ext_resource type="Resource" uid="uid://b0hvavg5d4c3w" path="res://addons/tessera_battle/showdown/dex_data/types/psychic.tres" id="6_80s3t"]
+[ext_resource type="Resource" uid="uid://b1es4k5rxact1" path="res://addons/tessera_battle/showdown/dex_data/types/dark.tres" id="7_viw76"]
+
+[resource]
+script = ExtResource("4_inci8")
+types = Array[ExtResource("5_qmb76")]([ExtResource("6_80s3t"), ExtResource("7_viw76")])
+base_stats = Dictionary[String, int]({
+"atk": 160,
+"def": 60,
+"hp": 80,
+"spa": 170,
+"spd": 130,
+"spe": 80
+})
+abilities = Dictionary[String, ExtResource("1_8k2oi")]({
+"0": ExtResource("2_1nawy")
+})
+weight_kg = 490.0
+height_m = 6.5
+color = "Purple"
+gender = "N"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray()
+base_species = "Hoopa"
+forme = "Unbound"
+other_formes = PackedStringArray()
+changes_from = "Hoopa"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "UUBL"
+doubles_tier = "DUU"
+nat_dex_tier = "UUBL"
+learnset_data = {
+"eventOnly": true
+}
+pending_callbacks = PackedStringArray()
+id = &"hoopaunbound"
+name = "Hoopa-Unbound"
+num = 720
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom")

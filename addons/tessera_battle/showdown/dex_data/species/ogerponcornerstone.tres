@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://c7t7fx4d3pcic"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_ghu1r"]
+[ext_resource type="Resource" uid="uid://cd6apuu8sfmoy" path="res://addons/tessera_battle/showdown/dex_data/abilities/sturdy.tres" id="2_f2q8t"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_8ybjg"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_i5vpp"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_sp38i"]
+[ext_resource type="Resource" uid="uid://ygi7sjc5pkpo" path="res://addons/tessera_battle/showdown/dex_data/types/grass.tres" id="6_80370"]
+[ext_resource type="Resource" uid="uid://cq8yjojf4ydts" path="res://addons/tessera_battle/showdown/dex_data/types/rock.tres" id="7_4wohv"]
+
+[resource]
+script = ExtResource("4_i5vpp")
+types = Array[ExtResource("5_sp38i")]([ExtResource("6_80370"), ExtResource("7_4wohv")])
+base_stats = Dictionary[String, int]({
+"atk": 120,
+"def": 84,
+"hp": 80,
+"spa": 60,
+"spd": 96,
+"spe": 110
+})
+abilities = Dictionary[String, ExtResource("1_ghu1r")]({
+"0": ExtResource("2_f2q8t")
+})
+weight_kg = 39.8
+height_m = 1.2
+color = "Gray"
+gender = "F"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray()
+base_species = "Ogerpon"
+forme = "Cornerstone"
+other_formes = PackedStringArray()
+changes_from = "Ogerpon"
+required_item = "Cornerstone Mask"
+required_items = PackedStringArray()
+required_tera_type = "Rock"
+evos = PackedStringArray()
+tier = "UUBL"
+doubles_tier = "DUU"
+nat_dex_tier = "UUBL"
+learnset_data = {
+"eventOnly": true
+}
+pending_callbacks = PackedStringArray()
+id = &"ogerponcornerstone"
+name = "Ogerpon-Cornerstone"
+num = 1017
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "changesFrom", "requiredTeraType")

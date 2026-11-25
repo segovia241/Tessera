@@ -1,0 +1,23 @@
+[gd_resource type="Resource" format=3 uid="uid://b68c2njc8c4ed"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_42fwy"]
+[ext_resource type="Script" uid="uid://bvqmy76j8rg4l" path="res://addons/tessera_battle/showdown/dex/items/meadowplate.gd" id="2_oqfdi"]
+
+[resource]
+script = ExtResource("2_oqfdi")
+item_user = PackedStringArray()
+forced_forme = "Arceus-Grass"
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 15
+})
+pending_callbacks = PackedStringArray()
+id = &"meadowplate"
+name = "Meadow Plate"
+num = 301
+gen = 4
+extra = {
+"onPlate": "Grass",
+"spritenum": 282.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onPlate", "onBasePowerPriority", "forcedForme", "num", "gen")

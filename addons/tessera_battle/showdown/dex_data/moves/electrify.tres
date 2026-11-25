@@ -1,0 +1,47 @@
+[gd_resource type="Resource" format=3 uid="uid://c7vsepbosysq2"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_5urqs"]
+[ext_resource type="Script" uid="uid://cnu5vtnrmfxkm" path="res://addons/tessera_battle/showdown/data/battle_condition.gd" id="2_xmt7k"]
+[ext_resource type="Script" uid="uid://bffyxoqfd3xa6" path="res://addons/tessera_battle/showdown/dex/moves/electrify.gd" id="3_odkpw"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="4_2uxmb"]
+[ext_resource type="Resource" uid="uid://ceg650odm4exf" path="res://addons/tessera_battle/showdown/dex_data/types/electric.tres" id="5_yvb40"]
+
+[sub_resource type="Resource" id="Resource_h7nv2"]
+script = ExtResource("2_xmt7k")
+duration = 1
+event_priorities = Dictionary[StringName, int]({
+&"onModifyTypePriority": -2
+})
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onModifyTypePriority")
+
+[resource]
+script = ExtResource("3_odkpw")
+type = ExtResource("5_yvb40")
+accuracy = 0
+always_hits = true
+pp = 20
+flags = PackedStringArray("protect", "mirror", "allyanim", "metronome")
+volatile_status = "electrify"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_h7nv2")
+z_move_boosts = Dictionary[String, int]({
+"spa": 1
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"electrify"
+name = "Electrify"
+num = 582
+is_nonstandard = "Past"
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"condition": PackedStringArray("duration", "onModifyTypePriority"),
+"flags": PackedStringArray("protect", "mirror", "allyanim", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "volatileStatus", "condition", "target", "type", "zMove", "contestType")

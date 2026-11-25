@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://kawt2fq8d25u"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_e5bkj"]
+[ext_resource type="Resource" uid="uid://2hv5e5wt13of" path="res://addons/tessera_battle/showdown/dex_data/abilities/levitate.tres" id="2_8h63y"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_edu3k"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_noh5p"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_yu2nn"]
+[ext_resource type="Resource" uid="uid://ceg650odm4exf" path="res://addons/tessera_battle/showdown/dex_data/types/electric.tres" id="6_1mmif"]
+[ext_resource type="Resource" uid="uid://w8kyict6fhp0" path="res://addons/tessera_battle/showdown/dex_data/types/water.tres" id="7_pmd8n"]
+
+[resource]
+script = ExtResource("4_noh5p")
+types = Array[ExtResource("5_yu2nn")]([ExtResource("6_1mmif"), ExtResource("7_pmd8n")])
+base_stats = Dictionary[String, int]({
+"atk": 65,
+"def": 107,
+"hp": 50,
+"spa": 105,
+"spd": 107,
+"spe": 86
+})
+abilities = Dictionary[String, ExtResource("1_e5bkj")]({
+"0": ExtResource("2_8h63y")
+})
+weight_kg = 0.3
+height_m = 0.3
+color = "Red"
+gender = "N"
+egg_groups = PackedStringArray("Amorphous")
+tags = PackedStringArray()
+base_species = "Rotom"
+forme = "Wash"
+other_formes = PackedStringArray()
+changes_from = "Rotom"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "UU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "UU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"hydropump": PackedStringArray("9R", "8R", "7R", "6R", "5R", "4R")
+})
+pending_callbacks = PackedStringArray()
+id = &"rotomwash"
+name = "Rotom-Wash"
+num = 479
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom")

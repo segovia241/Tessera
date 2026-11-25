@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bs2eg5y4y6fjh"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_s56xi"]
+[ext_resource type="Resource" uid="uid://bupccjnafadpd" path="res://addons/tessera_battle/showdown/dex_data/abilities/swarm.tres" id="2_eiim5"]
+[ext_resource type="Resource" uid="uid://c8kvhpl71qd6x" path="res://addons/tessera_battle/showdown/dex_data/abilities/frisk.tres" id="3_1whef"]
+[ext_resource type="Resource" uid="uid://btsjriaigplhs" path="res://addons/tessera_battle/showdown/dex_data/abilities/telepathy.tres" id="4_2cpxh"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="5_gt5cv"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="6_lguuv"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="7_ya27p"]
+[ext_resource type="Resource" uid="uid://h6ebuoy7kye5" path="res://addons/tessera_battle/showdown/dex_data/types/bug.tres" id="8_sxoup"]
+[ext_resource type="Resource" uid="uid://b0hvavg5d4c3w" path="res://addons/tessera_battle/showdown/dex_data/types/psychic.tres" id="9_ty0kq"]
+
+[resource]
+script = ExtResource("6_lguuv")
+types = Array[ExtResource("7_ya27p")]([ExtResource("8_sxoup"), ExtResource("9_ty0kq")])
+base_stats = Dictionary[String, int]({
+"atk": 45,
+"def": 110,
+"hp": 60,
+"spa": 80,
+"spd": 120,
+"spe": 90
+})
+abilities = Dictionary[String, ExtResource("1_s56xi")]({
+"0": ExtResource("2_eiim5"),
+"1": ExtResource("3_1whef"),
+"H": ExtResource("4_2cpxh")
+})
+height_m = 14.0
+color = "Red"
+egg_groups = PackedStringArray("Bug")
+tags = PackedStringArray()
+base_species = "Orbeetle"
+forme = "Gmax"
+other_formes = PackedStringArray()
+changes_from = "Orbeetle"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"orbeetlegmax"
+name = "Orbeetle-Gmax"
+num = 826
+is_nonstandard = "Past"
+extra = {
+"placeholderFor": "Orbeetle"
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom", "placeholderFor")

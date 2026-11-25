@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://chqjkclha6sr3"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_j7pxd"]
+[ext_resource type="Script" uid="uid://ciqy6oae0e8as" path="res://addons/tessera_battle/showdown/dex/items/focussash.gd" id="2_505mv"]
+
+[resource]
+script = ExtResource("2_505mv")
+fling = {
+"basePower": 10.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onDamagePriority": -40
+})
+pending_callbacks = PackedStringArray()
+id = &"focussash"
+name = "Focus Sash"
+num = 275
+gen = 4
+extra = {
+"spritenum": 151.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onDamagePriority", "num", "gen")

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://bxqv0f2130tmx"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_3j4g7"]
+[ext_resource type="Script" uid="uid://dtnwsjgivp0os" path="res://addons/tessera_battle/showdown/data/battle_item.gd" id="2_21ffw"]
+
+[resource]
+script = ExtResource("2_21ffw")
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"peatblock"
+name = "Peat Block"
+num = 1692
+gen = 8
+is_nonstandard = "Legends"
+raw_keys = PackedStringArray("name", "num", "gen", "isNonstandard")

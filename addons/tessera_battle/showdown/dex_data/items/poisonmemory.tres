@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://uisfwfkjun31"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_lj256"]
+[ext_resource type="Script" uid="uid://dnsk541k3i4jj" path="res://addons/tessera_battle/showdown/dex/items/poisonmemory.gd" id="2_qfe43"]
+
+[resource]
+script = ExtResource("2_qfe43")
+item_user = PackedStringArray("Silvally-Poison")
+forced_forme = "Silvally-Poison"
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"poisonmemory"
+name = "Poison Memory"
+num = 906
+gen = 7
+is_nonstandard = "Past"
+extra = {
+"onMemory": "Poison",
+"spritenum": 670.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onMemory", "forcedForme", "itemUser", "num", "gen", "isNonstandard")

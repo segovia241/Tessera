@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://c1oaruxro25uo"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_58e5x"]
+[ext_resource type="Script" uid="uid://gpi7n5dg0d7p" path="res://addons/tessera_battle/showdown/dex/items/latiasite.gd" id="2_h8icg"]
+
+[resource]
+script = ExtResource("2_h8icg")
+mega_stone = Dictionary[String, String]({
+"Latias": "Latias-Mega"
+})
+item_user = PackedStringArray("Latias")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"latiasite"
+name = "Latiasite"
+num = 684
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"spritenum": 629.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

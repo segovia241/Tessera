@@ -1,0 +1,130 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://darel482xff8w"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_iks3j"]
+[ext_resource type="Resource" uid="uid://bp48exxp2th3y" path="res://addons/tessera_battle/showdown/dex_data/abilities/zerotohero.tres" id="2_guep3"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_dkmpw"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_7hsp7"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_1u6ov"]
+[ext_resource type="Resource" uid="uid://w8kyict6fhp0" path="res://addons/tessera_battle/showdown/dex_data/types/water.tres" id="6_ceuta"]
+
+[resource]
+script = ExtResource("4_7hsp7")
+types = Array[ExtResource("5_1u6ov")]([ExtResource("6_ceuta")])
+base_stats = Dictionary[String, int]({
+"atk": 70,
+"def": 72,
+"hp": 100,
+"spa": 53,
+"spd": 62,
+"spe": 100
+})
+abilities = Dictionary[String, ExtResource("1_iks3j")]({
+"0": ExtResource("2_guep3")
+})
+weight_kg = 60.2
+height_m = 1.3
+color = "Blue"
+egg_groups = PackedStringArray("Field", "Water 2")
+tags = PackedStringArray()
+base_forme = "Zero"
+other_formes = PackedStringArray("Palafin-Hero")
+required_items = PackedStringArray()
+prevo = "Finizen"
+evos = PackedStringArray()
+evo_level = 38
+tier = "Uber"
+doubles_tier = "(DUU)"
+nat_dex_tier = "Uber"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acrobatics": PackedStringArray("9M", "9L29"),
+&"agility": PackedStringArray("9M"),
+&"aquajet": PackedStringArray("9L13"),
+&"aquatail": PackedStringArray("9L39"),
+&"astonish": PackedStringArray("9L7"),
+&"aurasphere": PackedStringArray("9M"),
+&"blizzard": PackedStringArray("9M"),
+&"bodyslam": PackedStringArray("9M"),
+&"bulkup": PackedStringArray("9M"),
+&"charm": PackedStringArray("9M", "9L25"),
+&"chillingwater": PackedStringArray("9M"),
+&"closecombat": PackedStringArray("9M"),
+&"disarmingvoice": PackedStringArray("9M"),
+&"dive": PackedStringArray("9L21"),
+&"doublehit": PackedStringArray("9L17"),
+&"drainingkiss": PackedStringArray("9M"),
+&"drainpunch": PackedStringArray("9M"),
+&"encore": PackedStringArray("9M", "9L34"),
+&"endeavor": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"fling": PackedStringArray("9M"),
+&"flipturn": PackedStringArray("9M", "9L0"),
+&"focusblast": PackedStringArray("9M"),
+&"focusenergy": PackedStringArray("9L10"),
+&"focuspunch": PackedStringArray("9M", "9L55"),
+&"gigaimpact": PackedStringArray("9M"),
+&"grassknot": PackedStringArray("9M"),
+&"hardpress": PackedStringArray("9M"),
+&"haze": PackedStringArray("9M", "9S0"),
+&"helpinghand": PackedStringArray("9M"),
+&"hydropump": PackedStringArray("9M", "9L50"),
+&"hyperbeam": PackedStringArray("9M"),
+&"hypervoice": PackedStringArray("9M"),
+&"icebeam": PackedStringArray("9M"),
+&"icepunch": PackedStringArray("9M"),
+&"icywind": PackedStringArray("9M"),
+&"ironhead": PackedStringArray("9M"),
+&"jetpunch": PackedStringArray("9L1", "9S0"),
+&"liquidation": PackedStringArray("9M"),
+&"mist": PackedStringArray("9L44"),
+&"outrage": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M", "9S0"),
+&"psychup": PackedStringArray("9M"),
+&"raindance": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"reversal": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"supersonic": PackedStringArray("9L1"),
+&"surf": PackedStringArray("9M"),
+&"swift": PackedStringArray("9M"),
+&"takedown": PackedStringArray("9M"),
+&"taunt": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"throatchop": PackedStringArray("9M"),
+&"waterfall": PackedStringArray("9M"),
+&"watergun": PackedStringArray("9L1"),
+&"waterpulse": PackedStringArray("9M"),
+&"wavecrash": PackedStringArray("9L61", "9S0"),
+&"whirlpool": PackedStringArray("9M"),
+&"zenheadbutt": PackedStringArray("9M")
+})
+learnset_data = {
+"eventData": [{
+"gender": "F",
+"generation": 9.0,
+"ivs": {
+"atk": 31.0,
+"def": 31.0,
+"hp": 31.0,
+"spa": 17.0,
+"spd": 31.0,
+"spe": 31.0
+},
+"level": 50.0,
+"moves": ["jetpunch", "wavecrash", "haze", "protect"],
+"nature": "Adamant",
+"pokeball": "cherishball"
+}]
+}
+pending_callbacks = PackedStringArray()
+id = &"palafin"
+name = "Palafin"
+num = 964
+extra = {
+"formeOrder": ["Palafin", "Palafin-Hero"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "otherFormes", "formeOrder", "eggGroups")

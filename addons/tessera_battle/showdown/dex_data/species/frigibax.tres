@@ -1,0 +1,84 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cbvh7nr1x612k"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_i2tsj"]
+[ext_resource type="Resource" uid="uid://bso5xisww4jrq" path="res://addons/tessera_battle/showdown/dex_data/abilities/thermalexchange.tres" id="2_e2ggy"]
+[ext_resource type="Resource" uid="uid://c4ox5pbaxnynt" path="res://addons/tessera_battle/showdown/dex_data/abilities/icebody.tres" id="3_kei6g"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="4_kycd4"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="5_vesp8"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="6_ohqox"]
+[ext_resource type="Resource" uid="uid://cjn3vc6m66oge" path="res://addons/tessera_battle/showdown/dex_data/types/dragon.tres" id="7_xod8n"]
+[ext_resource type="Resource" uid="uid://bk6hd2do7uuom" path="res://addons/tessera_battle/showdown/dex_data/types/ice.tres" id="8_8jhln"]
+
+[resource]
+script = ExtResource("5_vesp8")
+types = Array[ExtResource("6_ohqox")]([ExtResource("7_xod8n"), ExtResource("8_8jhln")])
+base_stats = Dictionary[String, int]({
+"atk": 75,
+"def": 45,
+"hp": 65,
+"spa": 35,
+"spd": 45,
+"spe": 55
+})
+abilities = Dictionary[String, ExtResource("1_i2tsj")]({
+"0": ExtResource("2_e2ggy"),
+"H": ExtResource("3_kei6g")
+})
+weight_kg = 17.0
+height_m = 0.5
+color = "Gray"
+egg_groups = PackedStringArray("Dragon", "Mineral")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Arctibax")
+tier = "LC"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"aquatail": PackedStringArray("9E"),
+&"avalanche": PackedStringArray("9M"),
+&"bite": PackedStringArray("9L24"),
+&"blizzard": PackedStringArray("9M"),
+&"bodyslam": PackedStringArray("9M"),
+&"crunch": PackedStringArray("9M", "9L44"),
+&"dig": PackedStringArray("9M"),
+&"dracometeor": PackedStringArray("9M"),
+&"dragonbreath": PackedStringArray("9L12"),
+&"dragonclaw": PackedStringArray("9M", "9L32"),
+&"dragonpulse": PackedStringArray("9M"),
+&"dragonrush": PackedStringArray("9E"),
+&"dragontail": PackedStringArray("9M", "9L1"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"focusenergy": PackedStringArray("9L18"),
+&"freezedry": PackedStringArray("9E"),
+&"helpinghand": PackedStringArray("9M"),
+&"icebeam": PackedStringArray("9M", "9L40"),
+&"icefang": PackedStringArray("9M", "9L29"),
+&"iciclecrash": PackedStringArray("9L48"),
+&"iciclespear": PackedStringArray("9M", "9E"),
+&"icywind": PackedStringArray("9M", "9L6"),
+&"leer": PackedStringArray("9L1"),
+&"outrage": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"raindance": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"snowscape": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"swordsdance": PackedStringArray("9M"),
+&"tackle": PackedStringArray("9L1"),
+&"takedown": PackedStringArray("9M", "9L36"),
+&"terablast": PackedStringArray("9M")
+})
+pokemon_go = {
+"encounters": ["wild", "noshiny"]
+}
+pending_callbacks = PackedStringArray()
+id = &"frigibax"
+name = "Frigibax"
+num = 996
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

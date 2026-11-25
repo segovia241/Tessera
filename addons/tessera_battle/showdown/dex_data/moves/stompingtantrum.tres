@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3 uid="uid://clfjm6ggsjutf"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_lirfi"]
+[ext_resource type="Script" uid="uid://cq50o2i2jlwr0" path="res://addons/tessera_battle/showdown/dex/moves/stompingtantrum.gd" id="2_1twlt"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_2ywuj"]
+[ext_resource type="Resource" uid="uid://dvaw3x76rd70d" path="res://addons/tessera_battle/showdown/dex_data/types/ground.tres" id="4_lnlwo"]
+
+[resource]
+script = ExtResource("2_1twlt")
+type = ExtResource("4_lnlwo")
+category = "Physical"
+base_power = 75
+pp = 10
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"stompingtantrum"
+name = "Stomping Tantrum"
+num = 707
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

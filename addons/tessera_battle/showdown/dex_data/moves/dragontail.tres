@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://c0bnvjmyvanra"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_fdj8j"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_battle/showdown/data/battle_move.gd" id="2_qvvxd"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_a5fj5"]
+[ext_resource type="Resource" uid="uid://cjn3vc6m66oge" path="res://addons/tessera_battle/showdown/dex_data/types/dragon.tres" id="4_wvw0e"]
+
+[resource]
+script = ExtResource("2_qvvxd")
+type = ExtResource("4_wvw0e")
+category = "Physical"
+base_power = 60
+accuracy = 90
+pp = 10
+priority = -6
+flags = PackedStringArray("contact", "protect", "mirror", "metronome", "noassist", "failcopycat")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+force_switch = true
+pending_callbacks = PackedStringArray()
+id = &"dragontail"
+name = "Dragon Tail"
+num = 525
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome", "noassist", "failcopycat")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "forceSwitch", "target", "type", "contestType")

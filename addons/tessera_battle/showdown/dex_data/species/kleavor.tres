@@ -1,0 +1,113 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bclpgpu4u8wa7"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_ncii7"]
+[ext_resource type="Resource" uid="uid://bupccjnafadpd" path="res://addons/tessera_battle/showdown/dex_data/abilities/swarm.tres" id="2_qte5d"]
+[ext_resource type="Resource" uid="uid://bl1r1pknsclyn" path="res://addons/tessera_battle/showdown/dex_data/abilities/sheerforce.tres" id="3_mfx75"]
+[ext_resource type="Resource" uid="uid://cd2achgilbsfl" path="res://addons/tessera_battle/showdown/dex_data/abilities/sharpness.tres" id="4_m6fhi"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="5_gvihd"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="6_entmm"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="7_e7eul"]
+[ext_resource type="Resource" uid="uid://h6ebuoy7kye5" path="res://addons/tessera_battle/showdown/dex_data/types/bug.tres" id="8_x326s"]
+[ext_resource type="Resource" uid="uid://cq8yjojf4ydts" path="res://addons/tessera_battle/showdown/dex_data/types/rock.tres" id="9_b3p6k"]
+
+[resource]
+script = ExtResource("6_entmm")
+types = Array[ExtResource("7_e7eul")]([ExtResource("8_x326s"), ExtResource("9_b3p6k")])
+base_stats = Dictionary[String, int]({
+"atk": 135,
+"def": 95,
+"hp": 70,
+"spa": 45,
+"spd": 70,
+"spe": 85
+})
+abilities = Dictionary[String, ExtResource("1_ncii7")]({
+"0": ExtResource("2_qte5d"),
+"1": ExtResource("3_mfx75"),
+"H": ExtResource("4_m6fhi")
+})
+weight_kg = 89.0
+height_m = 1.8
+color = "Brown"
+egg_groups = PackedStringArray("Bug")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Scyther"
+evos = PackedStringArray()
+evo_type = "useItem"
+evo_item = "Black Augurite"
+evo_condition = "in Legends: Arceus or Legends: Z-A"
+tier = "RU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acrobatics": PackedStringArray("9M"),
+&"aerialace": PackedStringArray("9M"),
+&"agility": PackedStringArray("9M", "9L32"),
+&"aircutter": PackedStringArray("9M"),
+&"airslash": PackedStringArray("9M"),
+&"batonpass": PackedStringArray("9M"),
+&"brickbreak": PackedStringArray("9M"),
+&"bugbite": PackedStringArray("9M"),
+&"bugbuzz": PackedStringArray("9M"),
+&"closecombat": PackedStringArray("9M"),
+&"doubleedge": PackedStringArray("9M"),
+&"doublehit": PackedStringArray("9L20"),
+&"doubleteam": PackedStringArray("9L16"),
+&"dualwingbeat": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"falseswipe": PackedStringArray("9M", "9L8"),
+&"focusenergy": PackedStringArray("9L28"),
+&"furycutter": PackedStringArray("9L4"),
+&"gigaimpact": PackedStringArray("9M"),
+&"helpinghand": PackedStringArray("9M"),
+&"hyperbeam": PackedStringArray("9M"),
+&"leer": PackedStringArray("9L1"),
+&"lightscreen": PackedStringArray("9M"),
+&"lunge": PackedStringArray("9M"),
+&"pounce": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"quickattack": PackedStringArray("9L1"),
+&"raindance": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"reversal": PackedStringArray("9M"),
+&"rockblast": PackedStringArray("9M"),
+&"rockslide": PackedStringArray("9M", "9L36"),
+&"rocktomb": PackedStringArray("9M"),
+&"sandstorm": PackedStringArray("9M"),
+&"scaryface": PackedStringArray("9M"),
+&"skittersmack": PackedStringArray("9M"),
+&"slash": PackedStringArray("9L24"),
+&"sleeptalk": PackedStringArray("9M"),
+&"smackdown": PackedStringArray("9M", "9L12"),
+&"stealthrock": PackedStringArray("9M"),
+&"stoneaxe": PackedStringArray("9L0"),
+&"stoneedge": PackedStringArray("9M"),
+&"strugglebug": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"sunnyday": PackedStringArray("9M"),
+&"swift": PackedStringArray("9M"),
+&"swordsdance": PackedStringArray("9M", "9L44"),
+&"tailwind": PackedStringArray("9M"),
+&"takedown": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M"),
+&"trailblaze": PackedStringArray("9M"),
+&"uturn": PackedStringArray("9M"),
+&"vacuumwave": PackedStringArray("9M"),
+&"xscissor": PackedStringArray("9M", "9L40")
+})
+pokemon_go = {
+"encounters": ["wild"]
+}
+pending_callbacks = PackedStringArray()
+id = &"kleavor"
+name = "Kleavor"
+num = 900
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "evoCondition", "eggGroups")

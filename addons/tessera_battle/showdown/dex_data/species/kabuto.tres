@@ -1,0 +1,155 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://1p8ksdg1lx4i"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_8t8ef"]
+[ext_resource type="Resource" uid="uid://brq3xyq8xn1av" path="res://addons/tessera_battle/showdown/dex_data/abilities/swiftswim.tres" id="2_lfqsn"]
+[ext_resource type="Resource" uid="uid://cr0v1vfsj67ta" path="res://addons/tessera_battle/showdown/dex_data/abilities/battlearmor.tres" id="3_kwqpx"]
+[ext_resource type="Resource" uid="uid://uu8bimfe8p63" path="res://addons/tessera_battle/showdown/dex_data/abilities/weakarmor.tres" id="4_qarr7"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="5_h5vr1"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="6_bub2a"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="7_odc1f"]
+[ext_resource type="Resource" uid="uid://cq8yjojf4ydts" path="res://addons/tessera_battle/showdown/dex_data/types/rock.tres" id="8_p7jcn"]
+[ext_resource type="Resource" uid="uid://w8kyict6fhp0" path="res://addons/tessera_battle/showdown/dex_data/types/water.tres" id="9_on34s"]
+
+[resource]
+script = ExtResource("6_bub2a")
+types = Array[ExtResource("7_odc1f")]([ExtResource("8_p7jcn"), ExtResource("9_on34s")])
+base_stats = Dictionary[String, int]({
+"atk": 80,
+"def": 90,
+"hp": 30,
+"spa": 55,
+"spd": 45,
+"spe": 55
+})
+abilities = Dictionary[String, ExtResource("1_8t8ef")]({
+"0": ExtResource("2_lfqsn"),
+"1": ExtResource("3_kwqpx"),
+"H": ExtResource("4_qarr7")
+})
+weight_kg = 11.5
+height_m = 0.5
+color = "Brown"
+gender_ratio = Dictionary[String, float]({
+"F": 0.125,
+"M": 0.875
+})
+egg_groups = PackedStringArray("Water 1", "Water 3")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Kabutops")
+tier = "Illegal"
+nat_dex_tier = "LC"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"absorb": PackedStringArray("8L1", "8V", "7L6", "7V", "6L6", "5L6", "5D", "4L6", "3L13"),
+&"aerialace": PackedStringArray("7M", "3M"),
+&"ancientpower": PackedStringArray("8L30", "7L46", "7V", "6L46", "5L46", "4T", "4L46", "3L55"),
+&"aquajet": PackedStringArray("8L15", "8V", "7L31", "6L31", "5L31", "4L31"),
+&"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
+&"aurorabeam": PackedStringArray("8E", "7E", "7V", "6E", "5E", "4E", "3E"),
+&"bide": PackedStringArray("7V"),
+&"blizzard": PackedStringArray("8M", "8V", "7M", "7V", "6M", "5M", "4M", "3M"),
+&"bodyslam": PackedStringArray("8M", "7V", "3T"),
+&"brine": PackedStringArray("8M", "8L35", "4M"),
+&"bubblebeam": PackedStringArray("8E", "7E", "7V", "6E", "5E", "4E", "3E"),
+&"captivate": PackedStringArray("4M"),
+&"confide": PackedStringArray("7M", "6M"),
+&"confuseray": PackedStringArray("8E", "7E", "6E", "5E", "5S0", "4E", "3E"),
+&"curse": PackedStringArray("7V"),
+&"dig": PackedStringArray("8M", "8V", "7V", "6M", "5M", "5S0", "4M", "4E", "3M", "3E"),
+&"doubleedge": PackedStringArray("7V", "3T"),
+&"doubleteam": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3M"),
+&"earthpower": PackedStringArray("8M", "7T", "6T", "5T", "4T"),
+&"endure": PackedStringArray("8M", "7L26", "7V", "6L26", "5L26", "4M", "4L26", "3T", "3L37"),
+&"facade": PackedStringArray("8M", "8V", "7M", "6M", "5M", "4M", "3M"),
+&"flail": PackedStringArray("8E", "7E", "7V", "6E", "5E", "5D", "4E", "3E"),
+&"foresight": PackedStringArray("7E", "6E", "5E"),
+&"frustration": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3M"),
+&"gigadrain": PackedStringArray("8M", "7T", "7E", "7V", "6T", "6E", "5T", "5E", "4M", "3M"),
+&"hail": PackedStringArray("8M", "7M", "6M", "5M", "4M", "3M"),
+&"harden": PackedStringArray("8L1", "8V", "7L1", "7V", "6L1", "5L1", "5S0", "4L1", "3L1"),
+&"headbutt": PackedStringArray("8V"),
+&"hiddenpower": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3M"),
+&"honeclaws": PackedStringArray("6M", "5M"),
+&"hydropump": PackedStringArray("8M", "7V"),
+&"icebeam": PackedStringArray("8M", "8V", "7M", "7V", "6M", "5M", "4M", "3M"),
+&"icywind": PackedStringArray("8M", "7T", "7E", "7V", "6T", "6E", "5T", "5E", "4T", "4E", "3T"),
+&"irondefense": PackedStringArray("8M", "7T", "6T", "5T", "4T"),
+&"knockoff": PackedStringArray("8E", "7T", "7E", "6T", "6E", "5T", "5E", "4T", "4E", "3E"),
+&"leechlife": PackedStringArray("8M", "8L45", "8V"),
+&"leer": PackedStringArray("8L20", "8V", "7L11", "7V", "6L11", "5L11", "4L11", "3L19"),
+&"liquidation": PackedStringArray("8M", "8L50"),
+&"megadrain": PackedStringArray("8E", "8V", "7L36", "7V", "6L36", "5L36", "4L36", "3L49"),
+&"metalsound": PackedStringArray("8L55", "7L41", "6L41", "5L41", "4L41", "3L43"),
+&"meteorbeam": PackedStringArray("8T"),
+&"mimic": PackedStringArray("7V", "3T"),
+&"mudshot": PackedStringArray("8M", "8L25", "7L16", "7E", "6L16", "6E", "5L16", "5E", "4L16", "4E", "3L25"),
+&"mudslap": PackedStringArray("4T"),
+&"naturalgift": PackedStringArray("4M"),
+&"protect": PackedStringArray("8M", "8L41", "8V", "7M", "7V", "6M", "5M", "4M", "3M"),
+&"rage": PackedStringArray("7V"),
+&"raindance": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
+&"rapidspin": PackedStringArray("8E", "7E", "7V", "6E", "5E", "4E", "3E"),
+&"reflect": PackedStringArray("8V", "7V"),
+&"rest": PackedStringArray("8M", "8V", "7M", "7V", "6M", "5M", "4M", "3M"),
+&"return": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3M"),
+&"rockblast": PackedStringArray("8M"),
+&"rockpolish": PackedStringArray("7M", "6M", "5M", "4M"),
+&"rockslide": PackedStringArray("8M", "8V", "7M", "6M", "5M", "4M", "3T"),
+&"rocksmash": PackedStringArray("7V", "6M", "5M", "4M", "3M"),
+&"rockthrow": PackedStringArray("8V"),
+&"rocktomb": PackedStringArray("8M", "7M", "6M", "5M", "4M", "3M"),
+&"rollout": PackedStringArray("7V", "4T", "3T"),
+&"round": PackedStringArray("8M", "7M", "6M", "5M"),
+&"sandattack": PackedStringArray("8L10", "8V", "7L21", "7V", "6L21", "5L21", "4L21", "3L31"),
+&"sandstorm": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
+&"scald": PackedStringArray("8M", "8V", "7M", "6M", "5M"),
+&"scratch": PackedStringArray("8L5", "8V", "7L1", "7V", "6L1", "5L1", "5S0", "4L1", "3L1"),
+&"screech": PackedStringArray("8M", "7E", "6E", "5E", "4E"),
+&"secretpower": PackedStringArray("6M", "4M", "3M"),
+&"slash": PackedStringArray("7V"),
+&"sleeptalk": PackedStringArray("8M", "7M", "7V", "6M", "5T", "4M", "3T"),
+&"smackdown": PackedStringArray("7M", "6M", "5M"),
+&"snore": PackedStringArray("8M", "7T", "7V", "6T", "5T", "4T", "3T"),
+&"stealthrock": PackedStringArray("8M", "8V", "7T", "6T", "5T", "5D", "4M"),
+&"stoneedge": PackedStringArray("8M", "8L60"),
+&"substitute": PackedStringArray("8M", "8V", "7M", "7V", "6M", "5M", "4M", "3T"),
+&"surf": PackedStringArray("8M", "8V", "7M", "7V", "6M", "5M", "4M", "3M"),
+&"swagger": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3T"),
+&"takedown": PackedStringArray("8E", "7E", "7V", "6E"),
+&"thief": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
+&"toxic": PackedStringArray("8V", "7M", "7V", "6M", "5M", "4M", "3M"),
+&"waterfall": PackedStringArray("8M", "8V", "7M", "6M", "5M", "4M", "3M"),
+&"watergun": PackedStringArray("7V"),
+&"waterpulse": PackedStringArray("7T", "6T", "4M", "3M"),
+&"whirlpool": PackedStringArray("8M", "4M"),
+&"wringout": PackedStringArray("7L50", "6L50", "5L51", "4L51")
+})
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 30.0
+}],
+"eventData": [{
+"abilities": ["battlearmor"],
+"gender": "M",
+"generation": 5.0,
+"level": 15.0,
+"moves": ["confuseray", "dig", "scratch", "harden"],
+"pokeball": "cherishball"
+}]
+}
+pokemon_go = {
+"encounters": ["wild"]
+}
+pending_callbacks = PackedStringArray()
+id = &"kabuto"
+name = "Kabuto"
+num = 140
+is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

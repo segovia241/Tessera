@@ -1,0 +1,38 @@
+[gd_resource type="Resource" format=3 uid="uid://dk3ockh6s10g"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_q46ls"]
+[ext_resource type="Script" uid="uid://cnu5vtnrmfxkm" path="res://addons/tessera_battle/showdown/data/battle_condition.gd" id="2_r8cr3"]
+[ext_resource type="Script" uid="uid://cri3nxljth4sg" path="res://addons/tessera_battle/showdown/dex/moves/smackdown.gd" id="3_7bljk"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="4_6xlel"]
+[ext_resource type="Resource" uid="uid://cq8yjojf4ydts" path="res://addons/tessera_battle/showdown/dex_data/types/rock.tres" id="5_1o0j8"]
+
+[sub_resource type="Resource" id="Resource_e7n1e"]
+script = ExtResource("2_r8cr3")
+no_copy = true
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("noCopy")
+
+[resource]
+script = ExtResource("3_7bljk")
+type = ExtResource("5_1o0j8")
+category = "Physical"
+base_power = 50
+pp = 15
+flags = PackedStringArray("protect", "mirror", "nonsky", "metronome")
+volatile_status = "smackdown"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_e7n1e")
+pending_callbacks = PackedStringArray()
+id = &"smackdown"
+name = "Smack Down"
+num = 479
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "nonsky", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "volatileStatus", "condition", "target", "type", "contestType")

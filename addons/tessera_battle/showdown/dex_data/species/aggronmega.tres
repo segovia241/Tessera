@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dd3qoyeablsnq"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_qjtbv"]
+[ext_resource type="Resource" uid="uid://cb6uudnyjtsek" path="res://addons/tessera_battle/showdown/dex_data/abilities/filter.tres" id="2_061uq"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_w16dv"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_8etqc"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_e83xm"]
+[ext_resource type="Resource" uid="uid://csfkh2dk5o424" path="res://addons/tessera_battle/showdown/dex_data/types/steel.tres" id="6_nfw5g"]
+
+[resource]
+script = ExtResource("4_8etqc")
+types = Array[ExtResource("5_e83xm")]([ExtResource("6_nfw5g")])
+base_stats = Dictionary[String, int]({
+"atk": 140,
+"def": 230,
+"hp": 70,
+"spa": 60,
+"spd": 80,
+"spe": 50
+})
+abilities = Dictionary[String, ExtResource("1_qjtbv")]({
+"0": ExtResource("2_061uq")
+})
+weight_kg = 395.0
+height_m = 2.2
+color = "Gray"
+egg_groups = PackedStringArray("Monster")
+tags = PackedStringArray()
+base_species = "Aggron"
+forme = "Mega"
+other_formes = PackedStringArray()
+required_item = "Aggronite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RU"
+pending_callbacks = PackedStringArray()
+id = &"aggronmega"
+name = "Aggron-Mega"
+num = 306
+is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

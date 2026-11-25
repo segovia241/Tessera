@@ -1,0 +1,12 @@
+extends BattleAbility
+
+func on_immunity(battle: Variant, type: Variant = null, pokemon: Variant = null) -> Variant:
+	if (((((type == "sandstorm")) or ((type == "hail")))) or ((type == "powder"))):
+		return false
+	return null
+
+func on_try_hit(battle: Variant, target: Variant = null, source: Variant = null, move: Variant = null) -> Variant:
+	if ((((JS.truthy(JS.getp(JS.getp(move, "flags"), "powder"))) and ((not JS.seq(target, source))))) and (battle.dex.getImmunity("powder", target))):
+		battle.add("-immune", target, "[from] ability: Overcoat")
+		return JS.NULL
+	return null

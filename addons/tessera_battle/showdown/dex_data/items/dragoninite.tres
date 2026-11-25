@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://dcwklhcpa6mmr"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_eojv6"]
+[ext_resource type="Script" uid="uid://0nqhvoe05fg2" path="res://addons/tessera_battle/showdown/dex/items/dragoninite.gd" id="2_w8gdh"]
+
+[resource]
+script = ExtResource("2_w8gdh")
+mega_stone = Dictionary[String, String]({
+"Dragonite": "Dragonite-Mega"
+})
+item_user = PackedStringArray("Dragonite")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"dragoninite"
+name = "Dragoninite"
+num = 2562
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 547.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

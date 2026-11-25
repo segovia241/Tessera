@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://wtijkpi5t60p"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_pmvpw"]
+[ext_resource type="Script" uid="uid://cpp2dv25tk1h2" path="res://addons/tessera_battle/showdown/dex/items/airballoon.gd" id="2_pjb6m"]
+
+[resource]
+script = ExtResource("2_pjb6m")
+fling = {
+"basePower": 10.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"airballoon"
+name = "Air Balloon"
+num = 541
+gen = 5
+extra = {
+"spritenum": 6.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen")

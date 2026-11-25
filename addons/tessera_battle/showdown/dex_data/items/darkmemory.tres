@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://declyy4uxfw4v"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_syf4e"]
+[ext_resource type="Script" uid="uid://ncqum5gp0wn0" path="res://addons/tessera_battle/showdown/dex/items/darkmemory.gd" id="2_sxvjg"]
+
+[resource]
+script = ExtResource("2_sxvjg")
+item_user = PackedStringArray("Silvally-Dark")
+forced_forme = "Silvally-Dark"
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"darkmemory"
+name = "Dark Memory"
+num = 919
+gen = 7
+is_nonstandard = "Past"
+extra = {
+"onMemory": "Dark",
+"spritenum": 683.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onMemory", "forcedForme", "itemUser", "num", "gen", "isNonstandard")

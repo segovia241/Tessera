@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://unlotcgb7ss2"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_snmr3"]
+[ext_resource type="Script" uid="uid://8q4kikorexo3" path="res://addons/tessera_battle/showdown/dex/abilities/suctioncups.gd" id="2_ajyeg"]
+
+[resource]
+script = ExtResource("2_ajyeg")
+rating = 1.0
+flags = PackedStringArray("breakable")
+event_priorities = Dictionary[StringName, int]({
+&"onDragOutPriority": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"suctioncups"
+name = "Suction Cups"
+num = 21
+raw_keys = PackedStringArray("onDragOutPriority", "flags", "name", "rating", "num")

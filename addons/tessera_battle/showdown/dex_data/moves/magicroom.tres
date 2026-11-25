@@ -1,0 +1,48 @@
+[gd_resource type="Resource" format=3 uid="uid://bumac3x53e0ed"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_8jb0h"]
+[ext_resource type="Script" uid="uid://cnu5vtnrmfxkm" path="res://addons/tessera_battle/showdown/data/battle_condition.gd" id="2_tmwsj"]
+[ext_resource type="Script" uid="uid://d1u6ryanwh70h" path="res://addons/tessera_battle/showdown/dex/moves/magicroom.gd" id="3_34a30"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="4_mxa5n"]
+[ext_resource type="Resource" uid="uid://b0hvavg5d4c3w" path="res://addons/tessera_battle/showdown/dex_data/types/psychic.tres" id="5_hj6lc"]
+
+[sub_resource type="Resource" id="Resource_7k1oa"]
+script = ExtResource("2_tmwsj")
+duration = 5
+event_priorities = Dictionary[StringName, int]({
+&"onFieldResidualOrder": 27,
+&"onFieldResidualSubOrder": 6
+})
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onFieldResidualOrder", "onFieldResidualSubOrder")
+
+[resource]
+script = ExtResource("3_34a30")
+type = ExtResource("5_hj6lc")
+accuracy = 0
+always_hits = true
+pp = 10
+target = "all"
+flags = PackedStringArray("mirror", "metronome")
+pseudo_weather = "magicroom"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_7k1oa")
+z_move_boosts = Dictionary[String, int]({
+"spd": 1
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"magicroom"
+name = "Magic Room"
+num = 478
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"condition": PackedStringArray("duration", "onFieldResidualOrder", "onFieldResidualSubOrder"),
+"flags": PackedStringArray("mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "pseudoWeather", "condition", "target", "type", "zMove", "contestType")

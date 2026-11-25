@@ -1,0 +1,94 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dlsfccnf5ks73"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_nwh43"]
+[ext_resource type="Resource" uid="uid://bre6ahfsxi33b" path="res://addons/tessera_battle/showdown/dex_data/abilities/windpower.tres" id="2_s7vi5"]
+[ext_resource type="Resource" uid="uid://hky7pp6dih3k" path="res://addons/tessera_battle/showdown/dex_data/abilities/voltabsorb.tres" id="3_ul0y7"]
+[ext_resource type="Resource" uid="uid://dx65whwtesi" path="res://addons/tessera_battle/showdown/dex_data/abilities/competitive.tres" id="4_8dfk7"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="5_23eqi"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="6_tq8nk"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="7_rhho2"]
+[ext_resource type="Resource" uid="uid://ceg650odm4exf" path="res://addons/tessera_battle/showdown/dex_data/types/electric.tres" id="8_kcv28"]
+[ext_resource type="Resource" uid="uid://ciwhwgky17n2c" path="res://addons/tessera_battle/showdown/dex_data/types/flying.tres" id="9_6rrcu"]
+
+[resource]
+script = ExtResource("6_tq8nk")
+types = Array[ExtResource("7_rhho2")]([ExtResource("8_kcv28"), ExtResource("9_6rrcu")])
+base_stats = Dictionary[String, int]({
+"atk": 40,
+"def": 35,
+"hp": 40,
+"spa": 55,
+"spd": 40,
+"spe": 70
+})
+abilities = Dictionary[String, ExtResource("1_nwh43")]({
+"0": ExtResource("2_s7vi5"),
+"1": ExtResource("3_ul0y7"),
+"H": ExtResource("4_8dfk7")
+})
+weight_kg = 3.6
+height_m = 0.4
+color = "Black"
+egg_groups = PackedStringArray("Water 1", "Flying")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Kilowattrel")
+tier = "LC"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acrobatics": PackedStringArray("9M"),
+&"aerialace": PackedStringArray("9M"),
+&"agility": PackedStringArray("9M", "9L32"),
+&"aircutter": PackedStringArray("9M"),
+&"airslash": PackedStringArray("9M"),
+&"bravebird": PackedStringArray("9M"),
+&"charge": PackedStringArray("9M"),
+&"chargebeam": PackedStringArray("9M"),
+&"discharge": PackedStringArray("9L43"),
+&"dualwingbeat": PackedStringArray("9M", "9L27"),
+&"eerieimpulse": PackedStringArray("9M"),
+&"electricterrain": PackedStringArray("9M"),
+&"electroball": PackedStringArray("9M"),
+&"electroweb": PackedStringArray("9M"),
+&"endeavor": PackedStringArray("9M", "9E"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"featherdance": PackedStringArray("9M", "9E"),
+&"fly": PackedStringArray("9M"),
+&"growl": PackedStringArray("9L1"),
+&"hurricane": PackedStringArray("9M"),
+&"peck": PackedStringArray("9L1"),
+&"pluck": PackedStringArray("9L11"),
+&"protect": PackedStringArray("9M"),
+&"quickattack": PackedStringArray("9L7"),
+&"rest": PackedStringArray("9M"),
+&"roost": PackedStringArray("9L23"),
+&"sleeptalk": PackedStringArray("9M"),
+&"spark": PackedStringArray("9L15"),
+&"spitup": PackedStringArray("9E"),
+&"stockpile": PackedStringArray("9E"),
+&"substitute": PackedStringArray("9M"),
+&"swallow": PackedStringArray("9E"),
+&"swift": PackedStringArray("9M"),
+&"tailwind": PackedStringArray("9M"),
+&"takedown": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thunder": PackedStringArray("9M"),
+&"thunderbolt": PackedStringArray("9M"),
+&"thundershock": PackedStringArray("9L4"),
+&"thunderwave": PackedStringArray("9M"),
+&"uproar": PackedStringArray("9M", "9L19"),
+&"uturn": PackedStringArray("9M"),
+&"voltswitch": PackedStringArray("9M", "9L37"),
+&"weatherball": PackedStringArray("9M", "9E"),
+&"wildcharge": PackedStringArray("9M")
+})
+pending_callbacks = PackedStringArray()
+id = &"wattrel"
+name = "Wattrel"
+num = 940
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://tr0hlk3004o6"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_hqaka"]
+[ext_resource type="Resource" uid="uid://dsb0upysjoy0f" path="res://addons/tessera_battle/showdown/dex_data/abilities/intrepidsword.tres" id="2_th8sc"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_m3otj"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_nxjwk"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_d7buh"]
+[ext_resource type="Resource" uid="uid://ca1prwjiiaeye" path="res://addons/tessera_battle/showdown/dex_data/types/fairy.tres" id="6_cdlhb"]
+[ext_resource type="Resource" uid="uid://csfkh2dk5o424" path="res://addons/tessera_battle/showdown/dex_data/types/steel.tres" id="7_jue8h"]
+
+[resource]
+script = ExtResource("4_nxjwk")
+types = Array[ExtResource("5_d7buh")]([ExtResource("6_cdlhb"), ExtResource("7_jue8h")])
+base_stats = Dictionary[String, int]({
+"atk": 150,
+"def": 115,
+"hp": 92,
+"spa": 80,
+"spd": 115,
+"spe": 148
+})
+abilities = Dictionary[String, ExtResource("1_hqaka")]({
+"0": ExtResource("2_th8sc")
+})
+weight_kg = 355.0
+height_m = 2.8
+color = "Blue"
+gender = "N"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray()
+base_species = "Zacian"
+forme = "Crowned"
+other_formes = PackedStringArray()
+required_item = "Rusted Sword"
+required_items = PackedStringArray()
+cannot_dynamax = true
+evos = PackedStringArray()
+tier = "Uber"
+doubles_tier = "DUber"
+nat_dex_tier = "Uber"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"behemothblade": PackedStringArray("9R", "8R")
+})
+learnset_data = {
+"eventOnly": true
+}
+pending_callbacks = PackedStringArray()
+id = &"zaciancrowned"
+name = "Zacian-Crowned"
+num = 888
+extra = {
+"battleOnly": "Zacian"
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "battleOnly", "cannotDynamax")

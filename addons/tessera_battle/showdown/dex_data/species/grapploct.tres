@@ -1,0 +1,100 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://crigygt6eupqw"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_0mmmx"]
+[ext_resource type="Resource" uid="uid://cyeyxqplkryc0" path="res://addons/tessera_battle/showdown/dex_data/abilities/limber.tres" id="2_cxtpj"]
+[ext_resource type="Resource" uid="uid://br6sffwfl6dma" path="res://addons/tessera_battle/showdown/dex_data/abilities/technician.tres" id="3_ax4y5"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="4_xh4tb"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="5_xcydv"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="6_d5jvp"]
+[ext_resource type="Resource" uid="uid://sowapgscpsoy" path="res://addons/tessera_battle/showdown/dex_data/types/fighting.tres" id="7_k7al6"]
+
+[resource]
+script = ExtResource("5_xcydv")
+types = Array[ExtResource("6_d5jvp")]([ExtResource("7_k7al6")])
+base_stats = Dictionary[String, int]({
+"atk": 118,
+"def": 90,
+"hp": 80,
+"spa": 70,
+"spd": 80,
+"spe": 42
+})
+abilities = Dictionary[String, ExtResource("1_0mmmx")]({
+"0": ExtResource("2_cxtpj"),
+"H": ExtResource("3_ax4y5")
+})
+weight_kg = 39.0
+height_m = 1.6
+color = "Blue"
+egg_groups = PackedStringArray("Water 1", "Human-Like")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Clobbopus"
+evos = PackedStringArray()
+evo_type = "levelMove"
+evo_move = "Taunt"
+tier = "Illegal"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"attract": PackedStringArray("8M"),
+&"bind": PackedStringArray("8L1"),
+&"bodyslam": PackedStringArray("8M"),
+&"brickbreak": PackedStringArray("8M", "8L20"),
+&"brine": PackedStringArray("8M"),
+&"brutalswing": PackedStringArray("8M"),
+&"bulkup": PackedStringArray("8M", "8L25"),
+&"closecombat": PackedStringArray("8M"),
+&"coaching": PackedStringArray("8T"),
+&"detect": PackedStringArray("8L15"),
+&"dig": PackedStringArray("8M"),
+&"dive": PackedStringArray("8M"),
+&"drainpunch": PackedStringArray("8M"),
+&"endure": PackedStringArray("8M"),
+&"facade": PackedStringArray("8M"),
+&"feint": PackedStringArray("8L1"),
+&"focusblast": PackedStringArray("8M"),
+&"gigaimpact": PackedStringArray("8M"),
+&"hydropump": PackedStringArray("8M"),
+&"hyperbeam": PackedStringArray("8M"),
+&"icepunch": PackedStringArray("8M"),
+&"leer": PackedStringArray("8L1"),
+&"liquidation": PackedStringArray("8M"),
+&"megapunch": PackedStringArray("8M"),
+&"muddywater": PackedStringArray("8M"),
+&"mudshot": PackedStringArray("8M"),
+&"octazooka": PackedStringArray("8L1"),
+&"octolock": PackedStringArray("8L0"),
+&"payback": PackedStringArray("8M"),
+&"protect": PackedStringArray("8M"),
+&"rest": PackedStringArray("8M"),
+&"retaliate": PackedStringArray("8M"),
+&"revenge": PackedStringArray("8M"),
+&"reversal": PackedStringArray("8M", "8L40"),
+&"rocksmash": PackedStringArray("8L1"),
+&"round": PackedStringArray("8M"),
+&"scaryface": PackedStringArray("8M"),
+&"skittersmack": PackedStringArray("8T"),
+&"sleeptalk": PackedStringArray("8M"),
+&"snore": PackedStringArray("8M"),
+&"stompingtantrum": PackedStringArray("8M"),
+&"submission": PackedStringArray("8L30"),
+&"substitute": PackedStringArray("8M"),
+&"superpower": PackedStringArray("8M", "8L45"),
+&"surf": PackedStringArray("8M"),
+&"taunt": PackedStringArray("8M", "8L35"),
+&"topsyturvy": PackedStringArray("8L50"),
+&"waterfall": PackedStringArray("8M"),
+&"whirlpool": PackedStringArray("8M"),
+&"workup": PackedStringArray("8M")
+})
+pending_callbacks = PackedStringArray()
+id = &"grapploct"
+name = "Grapploct"
+num = 853
+is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoMove", "eggGroups")

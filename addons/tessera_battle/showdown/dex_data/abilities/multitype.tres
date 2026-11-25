@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://mbngm3uur3g1"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_wrjo1"]
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="2_vvjff"]
+
+[resource]
+script = ExtResource("2_vvjff")
+rating = 4.0
+flags = PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap", "cantsuppress")
+pending_callbacks = PackedStringArray()
+id = &"multitype"
+name = "Multitype"
+num = 121
+key_order = {
+"flags": PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap", "cantsuppress")
+}
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

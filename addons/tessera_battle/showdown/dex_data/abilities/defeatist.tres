@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3 uid="uid://3ldl7n28enjq"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_lns44"]
+[ext_resource type="Script" uid="uid://c2rdoxevcdegr" path="res://addons/tessera_battle/showdown/dex/abilities/defeatist.gd" id="2_0hfkl"]
+
+[resource]
+script = ExtResource("2_0hfkl")
+rating = -1.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifyAtkPriority": 5,
+&"onModifySpAPriority": 5
+})
+pending_callbacks = PackedStringArray()
+id = &"defeatist"
+name = "Defeatist"
+num = 129
+raw_keys = PackedStringArray("onModifyAtkPriority", "onModifySpAPriority", "flags", "name", "rating", "num")

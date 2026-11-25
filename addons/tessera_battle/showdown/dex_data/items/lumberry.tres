@@ -1,0 +1,27 @@
+[gd_resource type="Resource" format=3 uid="uid://c38rc8g0i2dwh"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_rqfuq"]
+[ext_resource type="Script" uid="uid://cndnyeqwkt727" path="res://addons/tessera_battle/showdown/dex/items/lumberry.gd" id="2_j8jwp"]
+
+[resource]
+script = ExtResource("2_j8jwp")
+is_berry = true
+natural_gift_power = 80
+natural_gift_type = "Flying"
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onAfterSetStatusPriority": -1
+})
+pending_callbacks = PackedStringArray()
+id = &"lumberry"
+name = "Lum Berry"
+num = 157
+gen = 3
+extra = {
+"spritenum": 262.0
+}
+key_order = {
+"naturalGift": PackedStringArray("basePower", "type")
+}
+raw_keys = PackedStringArray("name", "spritenum", "isBerry", "naturalGift", "onAfterSetStatusPriority", "num", "gen")

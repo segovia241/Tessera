@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3 uid="uid://bkexbu3gfeqkb"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_miuex"]
+[ext_resource type="Script" uid="uid://c6gpga3veir3p" path="res://addons/tessera_battle/showdown/dex/moves/grassyglide.gd" id="2_a4w5s"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_2u0i8"]
+[ext_resource type="Resource" uid="uid://ygi7sjc5pkpo" path="res://addons/tessera_battle/showdown/dex_data/types/grass.tres" id="4_dlbm1"]
+
+[resource]
+script = ExtResource("2_a4w5s")
+type = ExtResource("4_dlbm1")
+category = "Physical"
+base_power = 55
+pp = 20
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"grassyglide"
+name = "Grassy Glide"
+num = 803
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

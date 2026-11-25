@@ -1,0 +1,46 @@
+[gd_resource type="Resource" format=3 uid="uid://us7wune3rsf3"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_33bqy"]
+[ext_resource type="Script" uid="uid://cnu5vtnrmfxkm" path="res://addons/tessera_battle/showdown/data/battle_condition.gd" id="2_hixim"]
+[ext_resource type="Script" uid="uid://duulk6vj5sk6r" path="res://addons/tessera_battle/showdown/dex/moves/ragepowder.gd" id="3_2skne"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="4_kxtxe"]
+[ext_resource type="Resource" uid="uid://h6ebuoy7kye5" path="res://addons/tessera_battle/showdown/dex_data/types/bug.tres" id="5_jiuei"]
+
+[sub_resource type="Resource" id="Resource_v7v3j"]
+script = ExtResource("2_hixim")
+duration = 1
+event_priorities = Dictionary[StringName, int]({
+&"onFoeRedirectTargetPriority": 1
+})
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onFoeRedirectTargetPriority")
+
+[resource]
+script = ExtResource("3_2skne")
+type = ExtResource("5_jiuei")
+accuracy = 0
+always_hits = true
+pp = 20
+priority = 2
+target = "self"
+flags = PackedStringArray("noassist", "failcopycat", "powder")
+volatile_status = "ragepowder"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_v7v3j")
+z_move_effect = "clearnegativeboost"
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"ragepowder"
+name = "Rage Powder"
+num = 476
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"condition": PackedStringArray("duration", "onFoeRedirectTargetPriority"),
+"flags": PackedStringArray("noassist", "failcopycat", "powder")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "volatileStatus", "condition", "target", "type", "zMove", "contestType")

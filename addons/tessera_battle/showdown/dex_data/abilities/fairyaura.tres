@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://bcqgyohn3p6wa"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_hm3jo"]
+[ext_resource type="Script" uid="uid://bqd8d2en2lc4g" path="res://addons/tessera_battle/showdown/dex/abilities/fairyaura.gd" id="2_e3o20"]
+
+[resource]
+script = ExtResource("2_e3o20")
+rating = 3.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onAnyBasePowerPriority": 20
+})
+pending_callbacks = PackedStringArray()
+id = &"fairyaura"
+name = "Fairy Aura"
+num = 187
+raw_keys = PackedStringArray("onAnyBasePowerPriority", "flags", "name", "rating", "num")

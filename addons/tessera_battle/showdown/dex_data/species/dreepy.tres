@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://b6q85wynppv1a"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_43wnh"]
+[ext_resource type="Resource" uid="uid://djjuhglucfty6" path="res://addons/tessera_battle/showdown/dex_data/abilities/clearbody.tres" id="2_87n4j"]
+[ext_resource type="Resource" uid="uid://dsl5pyasrffjy" path="res://addons/tessera_battle/showdown/dex_data/abilities/infiltrator.tres" id="3_xsgja"]
+[ext_resource type="Resource" uid="uid://cgbguqo18f6tb" path="res://addons/tessera_battle/showdown/dex_data/abilities/cursedbody.tres" id="4_ufbav"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="5_63fah"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="6_b73qn"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="7_5ovcs"]
+[ext_resource type="Resource" uid="uid://cjn3vc6m66oge" path="res://addons/tessera_battle/showdown/dex_data/types/dragon.tres" id="8_hpc8h"]
+[ext_resource type="Resource" uid="uid://3dxosc4orqvr" path="res://addons/tessera_battle/showdown/dex_data/types/ghost.tres" id="9_nh24s"]
+
+[resource]
+script = ExtResource("6_b73qn")
+types = Array[ExtResource("7_5ovcs")]([ExtResource("8_hpc8h"), ExtResource("9_nh24s")])
+base_stats = Dictionary[String, int]({
+"atk": 60,
+"def": 30,
+"hp": 28,
+"spa": 40,
+"spd": 30,
+"spe": 82
+})
+abilities = Dictionary[String, ExtResource("1_43wnh")]({
+"0": ExtResource("2_87n4j"),
+"1": ExtResource("3_xsgja"),
+"H": ExtResource("4_ufbav")
+})
+weight_kg = 2.0
+height_m = 0.5
+color = "Green"
+egg_groups = PackedStringArray("Amorphous", "Dragon")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Drakloak")
+tier = "LC"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"astonish": PackedStringArray("9L1", "8L1"),
+&"attract": PackedStringArray("8M"),
+&"batonpass": PackedStringArray("9M", "8M"),
+&"bite": PackedStringArray("9L1", "8L1"),
+&"confuseray": PackedStringArray("9M", "9E", "8E"),
+&"curse": PackedStringArray("9M", "9E", "8E"),
+&"disable": PackedStringArray("9E", "8E"),
+&"doubleteam": PackedStringArray("9E", "8E"),
+&"dracometeor": PackedStringArray("9M", "8T"),
+&"dragontail": PackedStringArray("9M", "9E", "8E"),
+&"endure": PackedStringArray("9M", "8M"),
+&"facade": PackedStringArray("9M", "8M"),
+&"grudge": PackedStringArray("8E"),
+&"helpinghand": PackedStringArray("9M", "8M"),
+&"infestation": PackedStringArray("9L1", "8L1"),
+&"protect": PackedStringArray("9M", "8M"),
+&"quickattack": PackedStringArray("9L1", "8L1"),
+&"rest": PackedStringArray("9M", "8M"),
+&"round": PackedStringArray("8M"),
+&"sleeptalk": PackedStringArray("9M", "8M"),
+&"snore": PackedStringArray("8M"),
+&"substitute": PackedStringArray("9M", "8M"),
+&"suckerpunch": PackedStringArray("9E", "8E"),
+&"swift": PackedStringArray("9M", "8M"),
+&"terablast": PackedStringArray("9M"),
+&"thunderwave": PackedStringArray("9M", "8M")
+})
+pokemon_go = {
+"encounters": ["wild", "noshiny"]
+}
+pending_callbacks = PackedStringArray()
+id = &"dreepy"
+name = "Dreepy"
+num = 885
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

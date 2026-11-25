@@ -1,0 +1,26 @@
+[gd_resource type="Resource" format=3 uid="uid://clmqxasoe50yy"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_ymj7r"]
+[ext_resource type="Script" uid="uid://dajeus7k3sg6k" path="res://addons/tessera_battle/showdown/dex/items/magearnite.gd" id="2_2lf7x"]
+
+[resource]
+script = ExtResource("2_2lf7x")
+mega_stone = Dictionary[String, String]({
+"Magearna": "Magearna-Mega",
+"Magearna-Original": "Magearna-Original-Mega"
+})
+item_user = PackedStringArray("Magearna", "Magearna-Original")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"magearnite"
+name = "Magearnite"
+num = 2646
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 509.0
+}
+key_order = {
+"megaStone": PackedStringArray("Magearna", "Magearna-Original")
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

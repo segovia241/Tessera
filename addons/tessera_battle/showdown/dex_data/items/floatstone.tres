@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://dg84ua8okd4y"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_frmeg"]
+[ext_resource type="Script" uid="uid://dffqf8igc2388" path="res://addons/tessera_battle/showdown/dex/items/floatstone.gd" id="2_iedd3"]
+
+[resource]
+script = ExtResource("2_iedd3")
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"floatstone"
+name = "Float Stone"
+num = 539
+gen = 5
+extra = {
+"spritenum": 147.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen")

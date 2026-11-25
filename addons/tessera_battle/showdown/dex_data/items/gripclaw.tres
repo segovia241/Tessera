@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://cg8enqk7h8uo8"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_dbfpe"]
+[ext_resource type="Script" uid="uid://dtnwsjgivp0os" path="res://addons/tessera_battle/showdown/data/battle_item.gd" id="2_yfaa2"]
+
+[resource]
+script = ExtResource("2_yfaa2")
+fling = {
+"basePower": 90.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"gripclaw"
+name = "Grip Claw"
+num = 286
+gen = 4
+extra = {
+"spritenum": 179.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen")

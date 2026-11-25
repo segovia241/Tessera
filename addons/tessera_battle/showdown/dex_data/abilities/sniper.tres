@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://btq7lt27ytncm"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_qlrh2"]
+[ext_resource type="Script" uid="uid://cg1edffcoh72m" path="res://addons/tessera_battle/showdown/dex/abilities/sniper.gd" id="2_xlwlt"]
+
+[resource]
+script = ExtResource("2_xlwlt")
+rating = 2.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"sniper"
+name = "Sniper"
+num = 97
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

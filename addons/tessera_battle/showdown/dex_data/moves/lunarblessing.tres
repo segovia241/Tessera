@@ -1,0 +1,26 @@
+[gd_resource type="Resource" format=3 uid="uid://517ek5r3tqb0"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_bi8lw"]
+[ext_resource type="Script" uid="uid://dbvsaj1wnt0sb" path="res://addons/tessera_battle/showdown/dex/moves/lunarblessing.gd" id="2_lkyc1"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_18oef"]
+[ext_resource type="Resource" uid="uid://b0hvavg5d4c3w" path="res://addons/tessera_battle/showdown/dex_data/types/psychic.tres" id="4_51w32"]
+
+[resource]
+script = ExtResource("2_lkyc1")
+type = ExtResource("4_51w32")
+accuracy = 0
+always_hits = true
+target = "allies"
+flags = PackedStringArray("snatch", "heal", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"lunarblessing"
+name = "Lunar Blessing"
+num = 849
+key_order = {
+"flags": PackedStringArray("snatch", "heal", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type")

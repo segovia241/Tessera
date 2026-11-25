@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://26i5ipuc0qft"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_ewkch"]
+[ext_resource type="Resource" uid="uid://2hv5e5wt13of" path="res://addons/tessera_battle/showdown/dex_data/abilities/levitate.tres" id="2_qntec"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_mjsqt"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_45rd0"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_j5500"]
+[ext_resource type="Resource" uid="uid://cjn3vc6m66oge" path="res://addons/tessera_battle/showdown/dex_data/types/dragon.tres" id="6_fj73g"]
+[ext_resource type="Resource" uid="uid://b0hvavg5d4c3w" path="res://addons/tessera_battle/showdown/dex_data/types/psychic.tres" id="7_26hve"]
+
+[resource]
+script = ExtResource("4_45rd0")
+types = Array[ExtResource("5_j5500")]([ExtResource("6_fj73g"), ExtResource("7_26hve")])
+base_stats = Dictionary[String, int]({
+"atk": 100,
+"def": 120,
+"hp": 80,
+"spa": 140,
+"spd": 150,
+"spe": 110
+})
+abilities = Dictionary[String, ExtResource("1_ewkch")]({
+"0": ExtResource("2_qntec")
+})
+weight_kg = 52.0
+height_m = 1.8
+color = "Purple"
+gender = "F"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray()
+base_species = "Latias"
+forme = "Mega"
+other_formes = PackedStringArray()
+required_item = "Latiasite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RUBL"
+pending_callbacks = PackedStringArray()
+id = &"latiasmega"
+name = "Latias-Mega"
+num = 380
+is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

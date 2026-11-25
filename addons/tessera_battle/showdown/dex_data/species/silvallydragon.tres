@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bhawak4v75q78"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_ilcr2"]
+[ext_resource type="Resource" uid="uid://418dv8i1mfxc" path="res://addons/tessera_battle/showdown/dex_data/abilities/rkssystem.tres" id="2_ffa72"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_vepy2"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_ffgsy"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_suhvt"]
+[ext_resource type="Resource" uid="uid://cjn3vc6m66oge" path="res://addons/tessera_battle/showdown/dex_data/types/dragon.tres" id="6_ukpbv"]
+
+[resource]
+script = ExtResource("4_ffgsy")
+types = Array[ExtResource("5_suhvt")]([ExtResource("6_ukpbv")])
+base_stats = Dictionary[String, int]({
+"atk": 95,
+"def": 95,
+"hp": 95,
+"spa": 95,
+"spd": 95,
+"spe": 95
+})
+abilities = Dictionary[String, ExtResource("1_ilcr2")]({
+"0": ExtResource("2_ffa72")
+})
+weight_kg = 100.5
+height_m = 2.3
+color = "Gray"
+gender = "N"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray()
+base_species = "Silvally"
+forme = "Dragon"
+other_formes = PackedStringArray()
+changes_from = "Silvally"
+required_item = "Dragon Memory"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RU"
+pending_callbacks = PackedStringArray()
+id = &"silvallydragon"
+name = "Silvally-Dragon"
+num = 773
+is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "changesFrom")

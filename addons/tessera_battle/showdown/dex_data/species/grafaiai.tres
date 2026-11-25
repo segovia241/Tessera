@@ -1,0 +1,111 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://b741fwvcqcnxm"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_7rcfv"]
+[ext_resource type="Resource" uid="uid://mnjrxf2h67t0" path="res://addons/tessera_battle/showdown/dex_data/abilities/unburden.tres" id="2_6cx7b"]
+[ext_resource type="Resource" uid="uid://cij2hjju4kgsr" path="res://addons/tessera_battle/showdown/dex_data/abilities/poisontouch.tres" id="3_66280"]
+[ext_resource type="Resource" uid="uid://cekh50x7ydc1v" path="res://addons/tessera_battle/showdown/dex_data/abilities/prankster.tres" id="4_oegwi"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="5_w80si"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="6_av5ye"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="7_tt1rn"]
+[ext_resource type="Resource" uid="uid://bvsysf6edgi1q" path="res://addons/tessera_battle/showdown/dex_data/types/poison.tres" id="8_a7uhh"]
+[ext_resource type="Resource" uid="uid://l3a2mns5bpd1" path="res://addons/tessera_battle/showdown/dex_data/types/normal.tres" id="9_67j0r"]
+
+[resource]
+script = ExtResource("6_av5ye")
+types = Array[ExtResource("7_tt1rn")]([ExtResource("8_a7uhh"), ExtResource("9_67j0r")])
+base_stats = Dictionary[String, int]({
+"atk": 95,
+"def": 65,
+"hp": 63,
+"spa": 80,
+"spd": 72,
+"spe": 110
+})
+abilities = Dictionary[String, ExtResource("1_7rcfv")]({
+"0": ExtResource("2_6cx7b"),
+"1": ExtResource("3_66280"),
+"H": ExtResource("4_oegwi")
+})
+weight_kg = 27.2
+height_m = 0.7
+color = "Gray"
+egg_groups = PackedStringArray("Field")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Shroodle"
+evos = PackedStringArray()
+evo_level = 28
+tier = "PU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acidspray": PackedStringArray("9M", "9L5"),
+&"acrobatics": PackedStringArray("9M"),
+&"batonpass": PackedStringArray("9M"),
+&"dig": PackedStringArray("9M"),
+&"doodle": PackedStringArray("9L0"),
+&"doubleedge": PackedStringArray("9M"),
+&"encore": PackedStringArray("9M"),
+&"endeavor": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"flatter": PackedStringArray("9L18"),
+&"fling": PackedStringArray("9M"),
+&"foulplay": PackedStringArray("9M"),
+&"furyswipes": PackedStringArray("9L8"),
+&"gigaimpact": PackedStringArray("9M"),
+&"gunkshot": PackedStringArray("9M", "9L51"),
+&"helpinghand": PackedStringArray("9M"),
+&"knockoff": PackedStringArray("9M", "9L45"),
+&"leer": PackedStringArray("9L1"),
+&"lowkick": PackedStringArray("9M"),
+&"lowsweep": PackedStringArray("9M"),
+&"metronome": PackedStringArray("9M"),
+&"mudshot": PackedStringArray("9M"),
+&"mudslap": PackedStringArray("9M"),
+&"nastyplot": PackedStringArray("9M"),
+&"poisonfang": PackedStringArray("9L14"),
+&"poisonjab": PackedStringArray("9M", "9L33"),
+&"poisontail": PackedStringArray("9M"),
+&"pounce": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"psychup": PackedStringArray("9M"),
+&"raindance": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"scaryface": PackedStringArray("9M"),
+&"scratch": PackedStringArray("9L1"),
+&"shadowclaw": PackedStringArray("9M"),
+&"skittersmack": PackedStringArray("9M"),
+&"slash": PackedStringArray("9L21"),
+&"sleeptalk": PackedStringArray("9M"),
+&"sludgebomb": PackedStringArray("9M"),
+&"sludgewave": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M", "9L40"),
+&"sunnyday": PackedStringArray("9M"),
+&"superfang": PackedStringArray("9M"),
+&"switcheroo": PackedStringArray("9L11"),
+&"swordsdance": PackedStringArray("9M"),
+&"takedown": PackedStringArray("9M"),
+&"taunt": PackedStringArray("9M", "9L37"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M"),
+&"throatchop": PackedStringArray("9M"),
+&"toxic": PackedStringArray("9M"),
+&"trailblaze": PackedStringArray("9M"),
+&"uturn": PackedStringArray("9M", "9L25"),
+&"venoshock": PackedStringArray("9M"),
+&"xscissor": PackedStringArray("9M")
+})
+pokemon_go = {
+"encounters": ["12kmegg", "noshiny"]
+}
+pending_callbacks = PackedStringArray()
+id = &"grafaiai"
+name = "Grafaiai"
+num = 945
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

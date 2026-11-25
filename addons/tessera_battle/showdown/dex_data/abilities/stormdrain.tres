@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://cvgmplm7t5fhk"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_ia6sf"]
+[ext_resource type="Script" uid="uid://b4g45l20tv7jx" path="res://addons/tessera_battle/showdown/dex/abilities/stormdrain.gd" id="2_k5dpc"]
+
+[resource]
+script = ExtResource("2_k5dpc")
+rating = 3.0
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"stormdrain"
+name = "Storm Drain"
+num = 114
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

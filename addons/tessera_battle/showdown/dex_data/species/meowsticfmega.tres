@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://c3470cew1v8xo"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_kco8p"]
+[ext_resource type="Resource" uid="uid://bai6wvncihrmh" path="res://addons/tessera_battle/showdown/dex_data/abilities/trace.tres" id="2_nfc2g"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_ooquo"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_5coyt"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_ysqqy"]
+[ext_resource type="Resource" uid="uid://b0hvavg5d4c3w" path="res://addons/tessera_battle/showdown/dex_data/types/psychic.tres" id="6_jhlbv"]
+
+[resource]
+script = ExtResource("4_5coyt")
+types = Array[ExtResource("5_ysqqy")]([ExtResource("6_jhlbv")])
+base_stats = Dictionary[String, int]({
+"atk": 48,
+"def": 76,
+"hp": 74,
+"spa": 143,
+"spd": 101,
+"spe": 124
+})
+abilities = Dictionary[String, ExtResource("1_kco8p")]({
+"0": ExtResource("2_nfc2g")
+})
+weight_kg = 10.1
+height_m = 0.8
+color = "White"
+gender = "F"
+egg_groups = PackedStringArray("Field")
+tags = PackedStringArray()
+base_species = "Meowstic"
+forme = "F-Mega"
+other_formes = PackedStringArray()
+required_item = "Meowsticite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"meowsticfmega"
+name = "Meowstic-F-Mega"
+num = 678
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"battleOnly": "Meowstic-F"
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "battleOnly", "gen")

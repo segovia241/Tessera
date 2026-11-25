@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://i6pb12jlfcpw"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_pf5yl"]
+[ext_resource type="Script" uid="uid://6yn2eiw04ved" path="res://addons/tessera_battle/showdown/dex/abilities/sapsipper.gd" id="2_clrpq"]
+
+[resource]
+script = ExtResource("2_clrpq")
+rating = 3.0
+flags = PackedStringArray("breakable")
+event_priorities = Dictionary[StringName, int]({
+&"onTryHitPriority": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"sapsipper"
+name = "Sap Sipper"
+num = 157
+raw_keys = PackedStringArray("onTryHitPriority", "flags", "name", "rating", "num")

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://bxdvv6xscbo1i"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_goagh"]
+[ext_resource type="Script" uid="uid://dgceliaxt3ews" path="res://addons/tessera_battle/showdown/dex/items/greninjite.gd" id="2_2u0bw"]
+
+[resource]
+script = ExtResource("2_2u0bw")
+mega_stone = Dictionary[String, String]({
+"Greninja": "Greninja-Mega"
+})
+item_user = PackedStringArray("Greninja")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"greninjite"
+name = "Greninjite"
+num = 2577
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 560.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" format=3 uid="uid://pvvcluw2f5xc"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_ofe01"]
+[ext_resource type="Script" uid="uid://d3u06kl4xylra" path="res://addons/tessera_battle/showdown/dex/items/tatsugirinite.gd" id="2_r4u1s"]
+
+[resource]
+script = ExtResource("2_r4u1s")
+mega_stone = Dictionary[String, String]({
+"Tatsugiri": "Tatsugiri-Curly-Mega",
+"Tatsugiri-Droopy": "Tatsugiri-Droopy-Mega",
+"Tatsugiri-Stretchy": "Tatsugiri-Stretchy-Mega"
+})
+item_user = PackedStringArray("Tatsugiri", "Tatsugiri-Droopy", "Tatsugiri-Stretchy")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"tatsugirinite"
+name = "Tatsugirinite"
+num = 2649
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 513.0
+}
+key_order = {
+"megaStone": PackedStringArray("Tatsugiri", "Tatsugiri-Droopy", "Tatsugiri-Stretchy")
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://6urfk2rxvp5"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_edsas"]
+[ext_resource type="Script" uid="uid://dtnwsjgivp0os" path="res://addons/tessera_battle/showdown/data/battle_item.gd" id="2_bohes"]
+
+[resource]
+script = ExtResource("2_bohes")
+item_user = PackedStringArray("Raichu-Alola")
+z_move = "Stoked Sparksurfer"
+is_z_crystal = true
+z_move_from = "Thunderbolt"
+tags = PackedStringArray()
+event_constants = Dictionary[StringName, Variant]({
+&"onTakeItem": false
+})
+pending_callbacks = PackedStringArray()
+id = &"aloraichiumz"
+name = "Aloraichium Z"
+num = 803
+gen = 7
+is_nonstandard = "Past"
+extra = {
+"spritenum": 655.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onTakeItem", "zMove", "zMoveFrom", "itemUser", "num", "gen", "isNonstandard")

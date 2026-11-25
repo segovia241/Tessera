@@ -1,0 +1,103 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://celp8ipftunfi"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_r82bt"]
+[ext_resource type="Resource" uid="uid://bupccjnafadpd" path="res://addons/tessera_battle/showdown/dex_data/abilities/swarm.tres" id="2_cvf2e"]
+[ext_resource type="Resource" uid="uid://bse3nau84ma0x" path="res://addons/tessera_battle/showdown/dex_data/abilities/tintedlens.tres" id="3_l3vja"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="4_po8ei"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="5_wnrhm"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="6_uy3dq"]
+[ext_resource type="Resource" uid="uid://h6ebuoy7kye5" path="res://addons/tessera_battle/showdown/dex_data/types/bug.tres" id="7_qhet5"]
+[ext_resource type="Resource" uid="uid://b1es4k5rxact1" path="res://addons/tessera_battle/showdown/dex_data/types/dark.tres" id="8_14qx7"]
+
+[resource]
+script = ExtResource("5_wnrhm")
+types = Array[ExtResource("6_uy3dq")]([ExtResource("7_qhet5"), ExtResource("8_14qx7")])
+base_stats = Dictionary[String, int]({
+"atk": 102,
+"def": 78,
+"hp": 71,
+"spa": 52,
+"spd": 55,
+"spe": 92
+})
+abilities = Dictionary[String, ExtResource("1_r82bt")]({
+"0": ExtResource("2_cvf2e"),
+"H": ExtResource("3_l3vja")
+})
+weight_kg = 17.5
+height_m = 1.0
+color = "Gray"
+egg_groups = PackedStringArray("Bug")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Nymble"
+evos = PackedStringArray()
+evo_level = 24
+tier = "UU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"aerialace": PackedStringArray("9M"),
+&"agility": PackedStringArray("9M", "9L32"),
+&"assurance": PackedStringArray("9L9"),
+&"astonish": PackedStringArray("9L6"),
+&"axekick": PackedStringArray("9L53"),
+&"bounce": PackedStringArray("9L48"),
+&"brickbreak": PackedStringArray("9M"),
+&"bugbite": PackedStringArray("9M", "9L22"),
+&"bugbuzz": PackedStringArray("9M"),
+&"darkpulse": PackedStringArray("9M"),
+&"detect": PackedStringArray("9L1"),
+&"doubleedge": PackedStringArray("9M"),
+&"doublekick": PackedStringArray("9L11"),
+&"endure": PackedStringArray("9M", "9L18"),
+&"facade": PackedStringArray("9M"),
+&"feint": PackedStringArray("9L28"),
+&"firstimpression": PackedStringArray("9L44"),
+&"fling": PackedStringArray("9M"),
+&"gigaimpact": PackedStringArray("9M"),
+&"knockoff": PackedStringArray("9M"),
+&"lashout": PackedStringArray("9M"),
+&"leechlife": PackedStringArray("9M"),
+&"leer": PackedStringArray("9L1"),
+&"lowkick": PackedStringArray("9M", "9L1"),
+&"lowsweep": PackedStringArray("9M"),
+&"lunge": PackedStringArray("9M", "9L0"),
+&"pounce": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"raindance": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"reversal": PackedStringArray("9M"),
+&"scaryface": PackedStringArray("9M"),
+&"screech": PackedStringArray("9L14"),
+&"skittersmack": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"spite": PackedStringArray("9M"),
+&"strugglebug": PackedStringArray("9M", "9L4"),
+&"substitute": PackedStringArray("9M"),
+&"suckerpunch": PackedStringArray("9L40"),
+&"sunnyday": PackedStringArray("9M"),
+&"swordsdance": PackedStringArray("9M"),
+&"tackle": PackedStringArray("9L1"),
+&"takedown": PackedStringArray("9M"),
+&"taunt": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M"),
+&"throatchop": PackedStringArray("9M", "9L36"),
+&"trailblaze": PackedStringArray("9M"),
+&"uturn": PackedStringArray("9M"),
+&"xscissor": PackedStringArray("9M")
+})
+pokemon_go = {
+"encounters": ["wild"]
+}
+pending_callbacks = PackedStringArray()
+id = &"lokix"
+name = "Lokix"
+num = 920
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

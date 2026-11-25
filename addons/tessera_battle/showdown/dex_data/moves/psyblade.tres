@@ -1,0 +1,26 @@
+[gd_resource type="Resource" format=3 uid="uid://ex6wmpxbfx7r"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_78td7"]
+[ext_resource type="Script" uid="uid://bp0y6anh7jwge" path="res://addons/tessera_battle/showdown/dex/moves/psyblade.gd" id="2_22pia"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_jlkpq"]
+[ext_resource type="Resource" uid="uid://b0hvavg5d4c3w" path="res://addons/tessera_battle/showdown/dex_data/types/psychic.tres" id="4_ekn6d"]
+
+[resource]
+script = ExtResource("2_22pia")
+type = ExtResource("4_ekn6d")
+category = "Physical"
+base_power = 80
+pp = 15
+flags = PackedStringArray("contact", "protect", "mirror", "metronome", "slicing")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"psyblade"
+name = "Psyblade"
+num = 875
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome", "slicing")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type")

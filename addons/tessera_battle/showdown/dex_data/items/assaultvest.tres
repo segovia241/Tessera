@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://b7rrcp1dig0yc"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_3d1w0"]
+[ext_resource type="Script" uid="uid://bgo48av6txu7v" path="res://addons/tessera_battle/showdown/dex/items/assaultvest.gd" id="2_mpfqg"]
+
+[resource]
+script = ExtResource("2_mpfqg")
+fling = {
+"basePower": 80.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifySpDPriority": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"assaultvest"
+name = "Assault Vest"
+num = 640
+gen = 6
+extra = {
+"spritenum": 581.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onModifySpDPriority", "num", "gen")

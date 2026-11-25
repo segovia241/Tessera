@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://vclr61lcc8c4"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_eciwo"]
+[ext_resource type="Resource" uid="uid://binrj2ypsmqv8" path="res://addons/tessera_battle/showdown/dex_data/abilities/shielddust.tres" id="2_qvyuf"]
+[ext_resource type="Resource" uid="uid://caxlp2qbn0hh" path="res://addons/tessera_battle/showdown/dex_data/abilities/runaway.tres" id="3_ykhnj"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="4_u8obn"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="5_ti3if"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="6_txdfb"]
+[ext_resource type="Resource" uid="uid://h6ebuoy7kye5" path="res://addons/tessera_battle/showdown/dex_data/types/bug.tres" id="7_65ti4"]
+[ext_resource type="Resource" uid="uid://bvsysf6edgi1q" path="res://addons/tessera_battle/showdown/dex_data/types/poison.tres" id="8_18jna"]
+
+[resource]
+script = ExtResource("5_ti3if")
+types = Array[ExtResource("6_txdfb")]([ExtResource("7_65ti4"), ExtResource("8_18jna")])
+base_stats = Dictionary[String, int]({
+"atk": 35,
+"def": 30,
+"hp": 40,
+"spa": 20,
+"spd": 20,
+"spe": 50
+})
+abilities = Dictionary[String, ExtResource("1_eciwo")]({
+"0": ExtResource("2_qvyuf"),
+"H": ExtResource("3_ykhnj")
+})
+weight_kg = 3.2
+height_m = 0.3
+color = "Brown"
+egg_groups = PackedStringArray("Bug")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Kakuna")
+tier = "Illegal"
+nat_dex_tier = "LC"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"bugbite": PackedStringArray("7T", "7L9", "6T", "6L15", "5T", "5L15", "4T", "4L15"),
+&"electroweb": PackedStringArray("7T", "6T", "5T"),
+&"poisonsting": PackedStringArray("8V", "7L1", "7V", "6L1", "5L1", "4L1", "3L1"),
+&"stringshot": PackedStringArray("8V", "7L1", "7V", "6L1", "5L1", "4T", "4L1", "3L1")
+})
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 3.0
+}, {
+"generation": 2.0,
+"level": 3.0
+}, {
+"generation": 3.0,
+"level": 3.0
+}]
+}
+pokemon_go = {
+"encounters": ["wild"]
+}
+pending_callbacks = PackedStringArray()
+id = &"weedle"
+name = "Weedle"
+num = 13
+is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

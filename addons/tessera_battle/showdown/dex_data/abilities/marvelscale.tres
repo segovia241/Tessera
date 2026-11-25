@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://dwbngyvi4ys1s"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_xv4s2"]
+[ext_resource type="Script" uid="uid://d0088fk4aa03u" path="res://addons/tessera_battle/showdown/dex/abilities/marvelscale.gd" id="2_5j65i"]
+
+[resource]
+script = ExtResource("2_5j65i")
+rating = 2.5
+flags = PackedStringArray("breakable")
+event_priorities = Dictionary[StringName, int]({
+&"onModifyDefPriority": 6
+})
+pending_callbacks = PackedStringArray()
+id = &"marvelscale"
+name = "Marvel Scale"
+num = 63
+raw_keys = PackedStringArray("onModifyDefPriority", "flags", "name", "rating", "num")

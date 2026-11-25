@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://co2q4ff8d7lcm"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_ifnjk"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_battle/showdown/data/battle_move.gd" id="2_2iun8"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_boxth"]
+[ext_resource type="Resource" uid="uid://w8kyict6fhp0" path="res://addons/tessera_battle/showdown/dex_data/types/water.tres" id="4_l82rn"]
+
+[sub_resource type="Resource" id="Resource_mih4b"]
+script = ExtResource("3_boxth")
+chance = 100
+self_boosts = Dictionary[String, int]({
+"spe": 1
+})
+
+[resource]
+script = ExtResource("2_2iun8")
+type = ExtResource("4_l82rn")
+category = "Physical"
+base_power = 80
+pp = 10
+flags = PackedStringArray("contact", "protect", "mirror", "dance", "metronome")
+secondaries = Array[ExtResource("3_boxth")]([SubResource("Resource_mih4b")])
+single_secondary = true
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"aquastep"
+name = "Aqua Step"
+num = 872
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "dance", "metronome"),
+"secondary": PackedStringArray("chance", "self")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

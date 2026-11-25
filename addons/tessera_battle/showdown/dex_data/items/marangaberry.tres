@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://b834u8i7eq3ry"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_0v8p4"]
+[ext_resource type="Script" uid="uid://35beti0s00o6" path="res://addons/tessera_battle/showdown/dex/items/marangaberry.gd" id="2_5d7jh"]
+
+[resource]
+script = ExtResource("2_5d7jh")
+is_berry = true
+natural_gift_power = 100
+natural_gift_type = "Dark"
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"marangaberry"
+name = "Maranga Berry"
+num = 688
+gen = 6
+extra = {
+"spritenum": 597.0
+}
+key_order = {
+"naturalGift": PackedStringArray("basePower", "type")
+}
+raw_keys = PackedStringArray("name", "spritenum", "isBerry", "naturalGift", "num", "gen")

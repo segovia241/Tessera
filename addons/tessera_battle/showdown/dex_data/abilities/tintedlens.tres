@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://bse3nau84ma0x"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_m85dc"]
+[ext_resource type="Script" uid="uid://j46nkmj772mn" path="res://addons/tessera_battle/showdown/dex/abilities/tintedlens.gd" id="2_8snv0"]
+
+[resource]
+script = ExtResource("2_8snv0")
+rating = 4.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"tintedlens"
+name = "Tinted Lens"
+num = 110
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

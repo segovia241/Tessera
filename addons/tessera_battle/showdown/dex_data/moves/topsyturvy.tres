@@ -1,0 +1,33 @@
+[gd_resource type="Resource" format=3 uid="uid://d0kdu2umdqnkg"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_1im16"]
+[ext_resource type="Script" uid="uid://b7ehtixks384m" path="res://addons/tessera_battle/showdown/dex/moves/topsyturvy.gd" id="2_klmdy"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_gstu1"]
+[ext_resource type="Resource" uid="uid://b1es4k5rxact1" path="res://addons/tessera_battle/showdown/dex_data/types/dark.tres" id="4_8oior"]
+
+[resource]
+script = ExtResource("2_klmdy")
+type = ExtResource("4_8oior")
+accuracy = 0
+always_hits = true
+pp = 20
+flags = PackedStringArray("protect", "reflectable", "mirror", "allyanim", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"atk": 1
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"topsyturvy"
+name = "Topsy-Turvy"
+num = 576
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("protect", "reflectable", "mirror", "allyanim", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

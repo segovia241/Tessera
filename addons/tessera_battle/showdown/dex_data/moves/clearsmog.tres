@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3 uid="uid://8s5jp3svakp1"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_5lex8"]
+[ext_resource type="Script" uid="uid://bpqqvj7c16tr5" path="res://addons/tessera_battle/showdown/dex/moves/clearsmog.gd" id="2_blvxp"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_w5t2i"]
+[ext_resource type="Resource" uid="uid://bvsysf6edgi1q" path="res://addons/tessera_battle/showdown/dex_data/types/poison.tres" id="4_tbtjx"]
+
+[resource]
+script = ExtResource("2_blvxp")
+type = ExtResource("4_tbtjx")
+category = "Special"
+base_power = 50
+accuracy = 0
+always_hits = true
+pp = 15
+flags = PackedStringArray("protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"clearsmog"
+name = "Clear Smog"
+num = 499
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

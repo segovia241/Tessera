@@ -1,0 +1,104 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bn772i4qiduam"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_g7837"]
+[ext_resource type="Resource" uid="uid://c1syb23yw45tp" path="res://addons/tessera_battle/showdown/dex_data/abilities/shedskin.tres" id="2_t783f"]
+[ext_resource type="Resource" uid="uid://ngr08al5r34j" path="res://addons/tessera_battle/showdown/dex_data/abilities/regenerator.tres" id="3_v77o6"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="4_b5ih4"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="5_36avh"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="6_6osxh"]
+[ext_resource type="Resource" uid="uid://cjn3vc6m66oge" path="res://addons/tessera_battle/showdown/dex_data/types/dragon.tres" id="7_kor5d"]
+[ext_resource type="Resource" uid="uid://l3a2mns5bpd1" path="res://addons/tessera_battle/showdown/dex_data/types/normal.tres" id="8_n1l4c"]
+
+[resource]
+script = ExtResource("5_36avh")
+types = Array[ExtResource("6_6osxh")]([ExtResource("7_kor5d"), ExtResource("8_n1l4c")])
+base_stats = Dictionary[String, int]({
+"atk": 95,
+"def": 65,
+"hp": 70,
+"spa": 85,
+"spd": 65,
+"spe": 121
+})
+abilities = Dictionary[String, ExtResource("1_g7837")]({
+"0": ExtResource("2_t783f"),
+"H": ExtResource("3_v77o6")
+})
+weight_kg = 63.0
+height_m = 1.6
+color = "Green"
+egg_groups = PackedStringArray("Field")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "RU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acrobatics": PackedStringArray("9M"),
+&"aerialace": PackedStringArray("9M"),
+&"agility": PackedStringArray("9M"),
+&"aquatail": PackedStringArray("9E"),
+&"bite": PackedStringArray("9L23"),
+&"bodyslam": PackedStringArray("9M"),
+&"breakingswipe": PackedStringArray("9M", "9L14"),
+&"crunch": PackedStringArray("9M"),
+&"doubleedge": PackedStringArray("9M", "9L51"),
+&"dracometeor": PackedStringArray("9M"),
+&"dragoncheer": PackedStringArray("9M"),
+&"dragonclaw": PackedStringArray("9M", "9L36"),
+&"dragonpulse": PackedStringArray("9M", "9L45"),
+&"dragonrush": PackedStringArray("9L57"),
+&"dragontail": PackedStringArray("9M"),
+&"endeavor": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"firefang": PackedStringArray("9M"),
+&"gigaimpact": PackedStringArray("9M"),
+&"growl": PackedStringArray("9L1"),
+&"hyperbeam": PackedStringArray("9M"),
+&"hypervoice": PackedStringArray("9M"),
+&"icespinner": PackedStringArray("9M"),
+&"ironhead": PackedStringArray("9M"),
+&"irontail": PackedStringArray("9E"),
+&"knockoff": PackedStringArray("9M", "9E"),
+&"mudshot": PackedStringArray("9M"),
+&"mudslap": PackedStringArray("9M"),
+&"outrage": PackedStringArray("9M"),
+&"overheat": PackedStringArray("9M"),
+&"powerwhip": PackedStringArray("9E"),
+&"protect": PackedStringArray("9M"),
+&"quickattack": PackedStringArray("9L18"),
+&"raindance": PackedStringArray("9M"),
+&"rapidspin": PackedStringArray("9L7"),
+&"rest": PackedStringArray("9M"),
+&"scaleshot": PackedStringArray("9M"),
+&"shedtail": PackedStringArray("9L31"),
+&"shiftgear": PackedStringArray("9L40"),
+&"sleeptalk": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"sunnyday": PackedStringArray("9M"),
+&"supercellslam": PackedStringArray("9M"),
+&"tackle": PackedStringArray("9L1"),
+&"takedown": PackedStringArray("9M"),
+&"taunt": PackedStringArray("9M", "9L11"),
+&"temperflare": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M"),
+&"thunderbolt": PackedStringArray("9M"),
+&"thunderfang": PackedStringArray("9M"),
+&"trailblaze": PackedStringArray("9M"),
+&"uproar": PackedStringArray("9M"),
+&"uturn": PackedStringArray("9M", "9L27"),
+&"wildcharge": PackedStringArray("9M")
+})
+pending_callbacks = PackedStringArray()
+id = &"cyclizar"
+name = "Cyclizar"
+num = 967
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

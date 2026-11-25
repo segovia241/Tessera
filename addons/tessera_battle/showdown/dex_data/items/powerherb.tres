@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://dggcg0afp5n62"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_gl0lm"]
+[ext_resource type="Script" uid="uid://djsgsfe6onxac" path="res://addons/tessera_battle/showdown/dex/items/powerherb.gd" id="2_e1dme"]
+
+[resource]
+script = ExtResource("2_e1dme")
+fling = {
+"basePower": 10.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"powerherb"
+name = "Power Herb"
+num = 271
+gen = 4
+extra = {
+"spritenum": 358.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://dsl5pyasrffjy"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_2b4nw"]
+[ext_resource type="Script" uid="uid://clqj0tp58b5pu" path="res://addons/tessera_battle/showdown/dex/abilities/infiltrator.gd" id="2_c480k"]
+
+[resource]
+script = ExtResource("2_c480k")
+rating = 2.5
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"infiltrator"
+name = "Infiltrator"
+num = 151
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

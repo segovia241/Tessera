@@ -1,0 +1,42 @@
+[gd_resource type="Resource" format=3 uid="uid://bu38bk745skmj"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_3dc1y"]
+[ext_resource type="Script" uid="uid://cnu5vtnrmfxkm" path="res://addons/tessera_battle/showdown/data/battle_condition.gd" id="2_8d4i7"]
+[ext_resource type="Script" uid="uid://4lbge7p78sj8" path="res://addons/tessera_battle/showdown/dex/moves/spikes.gd" id="3_jt4j2"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="4_o35db"]
+[ext_resource type="Resource" uid="uid://dvaw3x76rd70d" path="res://addons/tessera_battle/showdown/dex_data/types/ground.tres" id="5_eym74"]
+
+[sub_resource type="Resource" id="Resource_7xtp5"]
+script = ExtResource("2_8d4i7")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray()
+
+[resource]
+script = ExtResource("3_jt4j2")
+type = ExtResource("5_eym74")
+accuracy = 0
+always_hits = true
+pp = 20
+target = "foeSide"
+flags = PackedStringArray("reflectable", "nonsky", "metronome", "mustpressure")
+side_condition = "spikes"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_7xtp5")
+z_move_boosts = Dictionary[String, int]({
+"def": 1
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"spikes"
+name = "Spikes"
+num = 191
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("reflectable", "nonsky", "metronome", "mustpressure")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "sideCondition", "condition", "target", "type", "zMove", "contestType")

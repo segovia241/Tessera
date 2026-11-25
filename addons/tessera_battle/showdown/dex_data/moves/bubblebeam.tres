@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bwvik6r8312ob"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_26drn"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_battle/showdown/data/battle_move.gd" id="2_jc0n7"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_0bnrr"]
+[ext_resource type="Resource" uid="uid://w8kyict6fhp0" path="res://addons/tessera_battle/showdown/dex_data/types/water.tres" id="4_314vt"]
+
+[sub_resource type="Resource" id="Resource_dy01f"]
+script = ExtResource("3_0bnrr")
+chance = 10
+boosts = Dictionary[String, int]({
+"spe": -1
+})
+
+[resource]
+script = ExtResource("2_jc0n7")
+type = ExtResource("4_314vt")
+category = "Special"
+base_power = 65
+pp = 20
+flags = PackedStringArray("protect", "mirror", "metronome")
+secondaries = Array[ExtResource("3_0bnrr")]([SubResource("Resource_dy01f")])
+single_secondary = true
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"bubblebeam"
+name = "Bubble Beam"
+num = 61
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "boosts")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

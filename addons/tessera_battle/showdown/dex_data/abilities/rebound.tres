@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3 uid="uid://dlr70bxrtgvl6"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_ehdgy"]
+[ext_resource type="Script" uid="uid://cnxw0e85i7oel" path="res://addons/tessera_battle/showdown/dex/abilities/rebound.gd" id="2_vtlsf"]
+
+[resource]
+script = ExtResource("2_vtlsf")
+rating = 3.0
+flags = PackedStringArray("breakable")
+event_priorities = Dictionary[StringName, int]({
+&"onTryHitPriority": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"rebound"
+name = "Rebound"
+num = -2
+is_nonstandard = "CAP"
+raw_keys = PackedStringArray("isNonstandard", "onTryHitPriority", "flags", "name", "rating", "num")

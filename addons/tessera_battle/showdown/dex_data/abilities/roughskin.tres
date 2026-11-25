@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://iaqgq64g2da2"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_i6y82"]
+[ext_resource type="Script" uid="uid://4w8emq0yop4r" path="res://addons/tessera_battle/showdown/dex/abilities/roughskin.gd" id="2_xqi1n"]
+
+[resource]
+script = ExtResource("2_xqi1n")
+rating = 2.5
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onDamagingHitOrder": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"roughskin"
+name = "Rough Skin"
+num = 24
+raw_keys = PackedStringArray("onDamagingHitOrder", "flags", "name", "rating", "num")

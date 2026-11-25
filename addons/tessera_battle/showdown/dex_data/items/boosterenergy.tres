@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://bj35ylnm0fsad"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_fkfu7"]
+[ext_resource type="Script" uid="uid://6rcun1w1yhwq" path="res://addons/tessera_battle/showdown/dex/items/boosterenergy.gd" id="2_so8d0"]
+
+[resource]
+script = ExtResource("2_so8d0")
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onSwitchInPriority": -2
+})
+pending_callbacks = PackedStringArray()
+id = &"boosterenergy"
+name = "Booster Energy"
+num = 1880
+gen = 9
+extra = {
+"spritenum": 745.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onSwitchInPriority", "num", "gen")

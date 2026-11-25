@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://nipdvdr8mevy"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_yy7tj"]
+[ext_resource type="Resource" uid="uid://16xetcn0t3wg" path="res://addons/tessera_battle/showdown/dex_data/abilities/sandforce.tres" id="2_pvegm"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_bpgv3"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_km4uf"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_hs0m7"]
+[ext_resource type="Resource" uid="uid://cjn3vc6m66oge" path="res://addons/tessera_battle/showdown/dex_data/types/dragon.tres" id="6_5pqrl"]
+[ext_resource type="Resource" uid="uid://dvaw3x76rd70d" path="res://addons/tessera_battle/showdown/dex_data/types/ground.tres" id="7_dlqgf"]
+
+[resource]
+script = ExtResource("4_km4uf")
+types = Array[ExtResource("5_hs0m7")]([ExtResource("6_5pqrl"), ExtResource("7_dlqgf")])
+base_stats = Dictionary[String, int]({
+"atk": 170,
+"def": 115,
+"hp": 108,
+"spa": 120,
+"spd": 95,
+"spe": 92
+})
+abilities = Dictionary[String, ExtResource("1_yy7tj")]({
+"0": ExtResource("2_pvegm")
+})
+weight_kg = 95.0
+height_m = 1.9
+color = "Blue"
+egg_groups = PackedStringArray("Monster", "Dragon")
+tags = PackedStringArray()
+base_species = "Garchomp"
+forme = "Mega"
+other_formes = PackedStringArray()
+required_item = "Garchompite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "(OU)"
+pending_callbacks = PackedStringArray()
+id = &"garchompmega"
+name = "Garchomp-Mega"
+num = 445
+is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

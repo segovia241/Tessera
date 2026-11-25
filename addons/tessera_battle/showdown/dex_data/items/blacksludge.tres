@@ -1,0 +1,25 @@
+[gd_resource type="Resource" format=3 uid="uid://cu6avnvj4b6aa"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_atohu"]
+[ext_resource type="Script" uid="uid://cv1mhvoase8q3" path="res://addons/tessera_battle/showdown/dex/items/blacksludge.gd" id="2_bhgi2"]
+
+[resource]
+script = ExtResource("2_bhgi2")
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onResidualOrder": 5,
+&"onResidualSubOrder": 4
+})
+pending_callbacks = PackedStringArray()
+id = &"blacksludge"
+name = "Black Sludge"
+num = 281
+gen = 4
+extra = {
+"spritenum": 34.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onResidualOrder", "onResidualSubOrder", "num", "gen")

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://b7q5e5rsusiqu"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_56207"]
+[ext_resource type="Script" uid="uid://dtnwsjgivp0os" path="res://addons/tessera_battle/showdown/data/battle_item.gd" id="2_0p4cl"]
+
+[resource]
+script = ExtResource("2_0p4cl")
+item_user = PackedStringArray()
+forced_forme = "Arceus-Grass"
+is_z_crystal = true
+z_move_type = "Grass"
+tags = PackedStringArray()
+event_constants = Dictionary[StringName, Variant]({
+&"onTakeItem": false
+})
+pending_callbacks = PackedStringArray()
+id = &"grassiumz"
+name = "Grassium Z"
+num = 780
+gen = 7
+is_nonstandard = "Past"
+extra = {
+"onPlate": "Grass",
+"spritenum": 635.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onPlate", "onTakeItem", "zMove", "zMoveType", "forcedForme", "num", "gen", "isNonstandard")

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://b71ofbox240yr"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_hgfd0"]
+[ext_resource type="Script" uid="uid://ch0jwrjfkt4nn" path="res://addons/tessera_battle/showdown/dex/items/nevermeltice.gd" id="2_7pymf"]
+
+[resource]
+script = ExtResource("2_7pymf")
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 15
+})
+pending_callbacks = PackedStringArray()
+id = &"nevermeltice"
+name = "Never-Melt Ice"
+num = 246
+gen = 2
+extra = {
+"spritenum": 305.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onBasePowerPriority", "num", "gen")

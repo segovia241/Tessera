@@ -1,0 +1,87 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://drthyt73a6k2b"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_0f1oa"]
+[ext_resource type="Resource" uid="uid://beknj5i2epn6o" path="res://addons/tessera_battle/showdown/dex_data/abilities/cottondown.tres" id="2_ekkt3"]
+[ext_resource type="Resource" uid="uid://ngr08al5r34j" path="res://addons/tessera_battle/showdown/dex_data/abilities/regenerator.tres" id="3_2iuk1"]
+[ext_resource type="Resource" uid="uid://jldwjc1f12n4" path="res://addons/tessera_battle/showdown/dex_data/abilities/effectspore.tres" id="4_ldim1"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="5_f84w2"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="6_3x63q"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="7_t5iyt"]
+[ext_resource type="Resource" uid="uid://ygi7sjc5pkpo" path="res://addons/tessera_battle/showdown/dex_data/types/grass.tres" id="8_dwdx8"]
+
+[resource]
+script = ExtResource("6_3x63q")
+types = Array[ExtResource("7_t5iyt")]([ExtResource("8_dwdx8")])
+base_stats = Dictionary[String, int]({
+"atk": 40,
+"def": 60,
+"hp": 40,
+"spa": 40,
+"spd": 60,
+"spe": 10
+})
+abilities = Dictionary[String, ExtResource("1_0f1oa")]({
+"0": ExtResource("2_ekkt3"),
+"1": ExtResource("3_2iuk1"),
+"H": ExtResource("4_ldim1")
+})
+weight_kg = 2.2
+height_m = 0.4
+color = "Green"
+egg_groups = PackedStringArray("Grass")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Eldegoss")
+tier = "Illegal"
+nat_dex_tier = "LC"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"aromatherapy": PackedStringArray("8L32"),
+&"attract": PackedStringArray("8M"),
+&"bulletseed": PackedStringArray("8M"),
+&"charm": PackedStringArray("8M"),
+&"endure": PackedStringArray("8M"),
+&"energyball": PackedStringArray("8M"),
+&"facade": PackedStringArray("8M"),
+&"gigadrain": PackedStringArray("8M"),
+&"grassknot": PackedStringArray("8M"),
+&"grassyglide": PackedStringArray("8T"),
+&"grassyterrain": PackedStringArray("8M"),
+&"growth": PackedStringArray("8E"),
+&"helpinghand": PackedStringArray("8M"),
+&"hypervoice": PackedStringArray("8M", "8L28"),
+&"leafage": PackedStringArray("8L1"),
+&"leafstorm": PackedStringArray("8M", "8L36"),
+&"leaftornado": PackedStringArray("8L21"),
+&"leechseed": PackedStringArray("8E"),
+&"lightscreen": PackedStringArray("8M"),
+&"magicalleaf": PackedStringArray("8M"),
+&"poisonpowder": PackedStringArray("8E"),
+&"pollenpuff": PackedStringArray("8M"),
+&"protect": PackedStringArray("8M"),
+&"rapidspin": PackedStringArray("8L4"),
+&"razorleaf": PackedStringArray("8L12"),
+&"rest": PackedStringArray("8M"),
+&"round": PackedStringArray("8M", "8L16"),
+&"sing": PackedStringArray("8L1"),
+&"sleeppowder": PackedStringArray("8E"),
+&"sleeptalk": PackedStringArray("8M"),
+&"snore": PackedStringArray("8M"),
+&"solarbeam": PackedStringArray("8M"),
+&"stunspore": PackedStringArray("8E"),
+&"substitute": PackedStringArray("8M"),
+&"sunnyday": PackedStringArray("8M"),
+&"sweetscent": PackedStringArray("8L8"),
+&"synthesis": PackedStringArray("8L24"),
+&"worryseed": PackedStringArray("8E")
+})
+pending_callbacks = PackedStringArray()
+id = &"gossifleur"
+name = "Gossifleur"
+num = 829
+is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

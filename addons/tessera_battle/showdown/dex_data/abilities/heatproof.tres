@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3 uid="uid://d2h70squgmrfi"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_j2d76"]
+[ext_resource type="Script" uid="uid://dl5xbfgbeslmw" path="res://addons/tessera_battle/showdown/dex/abilities/heatproof.gd" id="2_354bd"]
+
+[resource]
+script = ExtResource("2_354bd")
+rating = 2.0
+flags = PackedStringArray("breakable")
+event_priorities = Dictionary[StringName, int]({
+&"onSourceModifyAtkPriority": 6,
+&"onSourceModifySpAPriority": 5
+})
+pending_callbacks = PackedStringArray()
+id = &"heatproof"
+name = "Heatproof"
+num = 85
+raw_keys = PackedStringArray("onSourceModifyAtkPriority", "onSourceModifySpAPriority", "flags", "name", "rating", "num")

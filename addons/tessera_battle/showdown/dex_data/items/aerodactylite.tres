@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://v0n8jij5nmlu"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_nnouk"]
+[ext_resource type="Script" uid="uid://1vlgn03ggy2v" path="res://addons/tessera_battle/showdown/dex/items/aerodactylite.gd" id="2_0llaf"]
+
+[resource]
+script = ExtResource("2_0llaf")
+mega_stone = Dictionary[String, String]({
+"Aerodactyl": "Aerodactyl-Mega"
+})
+item_user = PackedStringArray("Aerodactyl")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"aerodactylite"
+name = "Aerodactylite"
+num = 672
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"spritenum": 577.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

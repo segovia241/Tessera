@@ -1,0 +1,25 @@
+[gd_resource type="Resource" format=3 uid="uid://colm482mn6t2h"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_fprat"]
+[ext_resource type="Script" uid="uid://brt5y8yam0f3p" path="res://addons/tessera_battle/showdown/dex/items/leftovers.gd" id="2_iud8p"]
+
+[resource]
+script = ExtResource("2_iud8p")
+fling = {
+"basePower": 10.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onResidualOrder": 5,
+&"onResidualSubOrder": 4
+})
+pending_callbacks = PackedStringArray()
+id = &"leftovers"
+name = "Leftovers"
+num = 234
+gen = 2
+extra = {
+"spritenum": 242.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onResidualOrder", "onResidualSubOrder", "num", "gen")

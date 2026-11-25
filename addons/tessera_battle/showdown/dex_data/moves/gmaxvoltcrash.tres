@@ -1,0 +1,36 @@
+[gd_resource type="Resource" format=3 uid="uid://byugf1fpqmt7y"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_1f2g5"]
+[ext_resource type="Script" uid="uid://cg1sqw7opsa5b" path="res://addons/tessera_battle/showdown/dex/moves/gmaxvoltcrash.gd" id="2_4wat4"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_75gcp"]
+[ext_resource type="Resource" uid="uid://ceg650odm4exf" path="res://addons/tessera_battle/showdown/dex_data/types/electric.tres" id="4_va14v"]
+
+[sub_resource type="Resource" id="Resource_t1mew"]
+script = ExtResource("3_75gcp")
+
+[resource]
+script = ExtResource("2_4wat4")
+type = ExtResource("4_va14v")
+category = "Physical"
+base_power = 10
+accuracy = 0
+always_hits = true
+pp = 10
+target = "adjacentFoe"
+flags = PackedStringArray()
+self_effect = SubResource("Resource_t1mew")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+is_max = true
+max_pokemon = "Pikachu"
+pending_callbacks = PackedStringArray()
+id = &"gmaxvoltcrash"
+name = "G-Max Volt Crash"
+num = 1000
+is_nonstandard = "Gmax"
+extra = {
+"contestType": "Cool"
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "isMax", "self", "target", "type", "contestType")

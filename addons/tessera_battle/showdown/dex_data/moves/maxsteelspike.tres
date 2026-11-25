@@ -1,0 +1,35 @@
+[gd_resource type="Resource" format=3 uid="uid://croyp66xkj5u2"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_ofvpn"]
+[ext_resource type="Script" uid="uid://gojqu6vwt605" path="res://addons/tessera_battle/showdown/dex/moves/maxsteelspike.gd" id="2_l0yhp"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_hnqs2"]
+[ext_resource type="Resource" uid="uid://csfkh2dk5o424" path="res://addons/tessera_battle/showdown/dex_data/types/steel.tres" id="4_jdb35"]
+
+[sub_resource type="Resource" id="Resource_it4gr"]
+script = ExtResource("3_hnqs2")
+
+[resource]
+script = ExtResource("2_l0yhp")
+type = ExtResource("4_jdb35")
+category = "Physical"
+base_power = 10
+accuracy = 0
+always_hits = true
+pp = 10
+target = "adjacentFoe"
+flags = PackedStringArray()
+self_effect = SubResource("Resource_it4gr")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+is_max = true
+pending_callbacks = PackedStringArray()
+id = &"maxsteelspike"
+name = "Max Steelspike"
+num = 774
+is_nonstandard = "Past"
+extra = {
+"contestType": "Cool"
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "isMax", "self", "target", "type", "contestType")

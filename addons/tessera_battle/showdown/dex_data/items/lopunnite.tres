@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://bebi332qtsyk4"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_u0d20"]
+[ext_resource type="Script" uid="uid://dpw77fl0rl0c7" path="res://addons/tessera_battle/showdown/dex/items/lopunnite.gd" id="2_1pwjk"]
+
+[resource]
+script = ExtResource("2_1pwjk")
+mega_stone = Dictionary[String, String]({
+"Lopunny": "Lopunny-Mega"
+})
+item_user = PackedStringArray("Lopunny")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"lopunnite"
+name = "Lopunnite"
+num = 768
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"spritenum": 626.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

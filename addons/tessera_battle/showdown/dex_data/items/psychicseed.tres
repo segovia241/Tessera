@@ -1,0 +1,27 @@
+[gd_resource type="Resource" format=3 uid="uid://ckqg8grqda7mf"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_dsxjj"]
+[ext_resource type="Script" uid="uid://brqkjkvg41a3y" path="res://addons/tessera_battle/showdown/dex/items/psychicseed.gd" id="2_pa324"]
+
+[resource]
+script = ExtResource("2_pa324")
+fling = {
+"basePower": 10.0
+}
+item_user = PackedStringArray()
+boosts = Dictionary[String, int]({
+"spd": 1
+})
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onSwitchInPriority": -1
+})
+pending_callbacks = PackedStringArray()
+id = &"psychicseed"
+name = "Psychic Seed"
+num = 882
+gen = 7
+extra = {
+"spritenum": 665.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onSwitchInPriority", "boosts", "num", "gen")

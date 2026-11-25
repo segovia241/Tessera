@@ -1,0 +1,142 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://b3d5g3by5i65r"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_ligf0"]
+[ext_resource type="Resource" uid="uid://00knddps00f" path="res://addons/tessera_battle/showdown/dex_data/abilities/serenegrace.tres" id="2_qoyix"]
+[ext_resource type="Resource" uid="uid://caxlp2qbn0hh" path="res://addons/tessera_battle/showdown/dex_data/abilities/runaway.tres" id="3_nlb8l"]
+[ext_resource type="Resource" uid="uid://e8xdcop1b6di" path="res://addons/tessera_battle/showdown/dex_data/abilities/rattled.tres" id="4_pim51"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="5_7vg7m"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="6_oylpt"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="7_mfprv"]
+[ext_resource type="Resource" uid="uid://l3a2mns5bpd1" path="res://addons/tessera_battle/showdown/dex_data/types/normal.tres" id="8_i312p"]
+
+[resource]
+script = ExtResource("6_oylpt")
+types = Array[ExtResource("7_mfprv")]([ExtResource("8_i312p")])
+base_stats = Dictionary[String, int]({
+"atk": 100,
+"def": 80,
+"hp": 125,
+"spa": 85,
+"spd": 75,
+"spe": 55
+})
+abilities = Dictionary[String, ExtResource("1_ligf0")]({
+"0": ExtResource("2_qoyix"),
+"1": ExtResource("3_nlb8l"),
+"H": ExtResource("4_pim51")
+})
+weight_kg = 39.2
+height_m = 3.6
+color = "Yellow"
+egg_groups = PackedStringArray("Field")
+tags = PackedStringArray()
+base_forme = "Two-Segment"
+other_formes = PackedStringArray("Dudunsparce-Three-Segment")
+required_items = PackedStringArray()
+prevo = "Dunsparce"
+evos = PackedStringArray()
+evo_type = "levelMove"
+evo_move = "Hyper Drill"
+tier = "NU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"agility": PackedStringArray("9M"),
+&"airslash": PackedStringArray("9M"),
+&"amnesia": PackedStringArray("9M"),
+&"ancientpower": PackedStringArray("9L20"),
+&"batonpass": PackedStringArray("9M"),
+&"blizzard": PackedStringArray("9M"),
+&"bodypress": PackedStringArray("9M"),
+&"bodyslam": PackedStringArray("9M"),
+&"boomburst": PackedStringArray("9L62"),
+&"breakingswipe": PackedStringArray("9M"),
+&"bulldoze": PackedStringArray("9M"),
+&"calmmind": PackedStringArray("9M"),
+&"chillingwater": PackedStringArray("9M"),
+&"coil": PackedStringArray("9L44"),
+&"curse": PackedStringArray("9M"),
+&"defensecurl": PackedStringArray("9L1"),
+&"dig": PackedStringArray("9M"),
+&"doubleedge": PackedStringArray("9M", "9L48"),
+&"dragonrush": PackedStringArray("9L40"),
+&"dragontail": PackedStringArray("9M"),
+&"drillrun": PackedStringArray("9M", "9L24"),
+&"dualwingbeat": PackedStringArray("9M"),
+&"earthpower": PackedStringArray("9M"),
+&"earthquake": PackedStringArray("9M"),
+&"endeavor": PackedStringArray("9M", "9L52"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"fireblast": PackedStringArray("9M"),
+&"flail": PackedStringArray("9L1"),
+&"flamethrower": PackedStringArray("9M"),
+&"gigaimpact": PackedStringArray("9M"),
+&"glare": PackedStringArray("9L12"),
+&"gyroball": PackedStringArray("9M"),
+&"heavyslam": PackedStringArray("9M"),
+&"helpinghand": PackedStringArray("9M"),
+&"hex": PackedStringArray("9M"),
+&"hurricane": PackedStringArray("9M", "9L56"),
+&"hyperbeam": PackedStringArray("9M"),
+&"hyperdrill": PackedStringArray("9L32"),
+&"hypervoice": PackedStringArray("9M"),
+&"icebeam": PackedStringArray("9M"),
+&"icespinner": PackedStringArray("9M"),
+&"lunge": PackedStringArray("9M"),
+&"mudshot": PackedStringArray("9M"),
+&"mudslap": PackedStringArray("9M", "9L4"),
+&"outrage": PackedStringArray("9M"),
+&"painsplit": PackedStringArray("9M"),
+&"poisonjab": PackedStringArray("9M"),
+&"poisontail": PackedStringArray("9M"),
+&"pounce": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"psychup": PackedStringArray("9M"),
+&"raindance": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"rockslide": PackedStringArray("9M"),
+&"rocktomb": PackedStringArray("9M"),
+&"rollout": PackedStringArray("9L8"),
+&"roost": PackedStringArray("9L36"),
+&"sandstorm": PackedStringArray("9M"),
+&"scaleshot": PackedStringArray("9M"),
+&"scaryface": PackedStringArray("9M"),
+&"screech": PackedStringArray("9L16"),
+&"shadowball": PackedStringArray("9M"),
+&"skittersmack": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"smartstrike": PackedStringArray("9M"),
+&"solarbeam": PackedStringArray("9M"),
+&"spite": PackedStringArray("9M"),
+&"stealthrock": PackedStringArray("9M"),
+&"stompingtantrum": PackedStringArray("9M"),
+&"stoneedge": PackedStringArray("9M"),
+&"storedpower": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"sunnyday": PackedStringArray("9M"),
+&"tailwind": PackedStringArray("9M"),
+&"takedown": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M"),
+&"throatchop": PackedStringArray("9M"),
+&"thunder": PackedStringArray("9M"),
+&"thunderbolt": PackedStringArray("9M"),
+&"toxic": PackedStringArray("9M"),
+&"uproar": PackedStringArray("9M"),
+&"wildcharge": PackedStringArray("9M"),
+&"yawn": PackedStringArray("9L28"),
+&"zenheadbutt": PackedStringArray("9M")
+})
+pending_callbacks = PackedStringArray()
+id = &"dudunsparce"
+name = "Dudunsparce"
+num = 982
+extra = {
+"formeOrder": ["Dudunsparce", "Dudunsparce-Three-Segment"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoMove", "otherFormes", "formeOrder", "eggGroups")

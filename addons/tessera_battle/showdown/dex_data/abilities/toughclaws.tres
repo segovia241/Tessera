@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://1mt1oe6h2qln"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_hu4n1"]
+[ext_resource type="Script" uid="uid://hac4wneea30n" path="res://addons/tessera_battle/showdown/dex/abilities/toughclaws.gd" id="2_m0rby"]
+
+[resource]
+script = ExtResource("2_m0rby")
+rating = 3.5
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 21
+})
+pending_callbacks = PackedStringArray()
+id = &"toughclaws"
+name = "Tough Claws"
+num = 181
+raw_keys = PackedStringArray("onBasePowerPriority", "flags", "name", "rating", "num")

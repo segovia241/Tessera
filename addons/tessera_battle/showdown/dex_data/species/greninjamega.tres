@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dgrgelhp8r4lk"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_dvta7"]
+[ext_resource type="Resource" uid="uid://dqs47brshj2t2" path="res://addons/tessera_battle/showdown/dex_data/abilities/protean.tres" id="2_0deoa"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_5iunb"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_r626j"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_yjykg"]
+[ext_resource type="Resource" uid="uid://w8kyict6fhp0" path="res://addons/tessera_battle/showdown/dex_data/types/water.tres" id="6_u6x1e"]
+[ext_resource type="Resource" uid="uid://b1es4k5rxact1" path="res://addons/tessera_battle/showdown/dex_data/types/dark.tres" id="7_v8t0l"]
+
+[resource]
+script = ExtResource("4_r626j")
+types = Array[ExtResource("5_yjykg")]([ExtResource("6_u6x1e"), ExtResource("7_v8t0l")])
+base_stats = Dictionary[String, int]({
+"atk": 125,
+"def": 77,
+"hp": 72,
+"spa": 133,
+"spd": 81,
+"spe": 142
+})
+abilities = Dictionary[String, ExtResource("1_dvta7")]({
+"0": ExtResource("2_0deoa")
+})
+weight_kg = 40.0
+height_m = 1.5
+color = "Blue"
+gender_ratio = Dictionary[String, float]({
+"F": 0.125,
+"M": 0.875
+})
+egg_groups = PackedStringArray("Water 1")
+tags = PackedStringArray()
+base_species = "Greninja"
+forme = "Mega"
+other_formes = PackedStringArray()
+required_item = "Greninjite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"greninjamega"
+name = "Greninja-Mega"
+num = 658
+gen = 9
+is_nonstandard = "Future"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "gen")

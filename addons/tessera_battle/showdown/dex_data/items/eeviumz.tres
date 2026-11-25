@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://b4heffpgi4bot"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_37lo1"]
+[ext_resource type="Script" uid="uid://dtnwsjgivp0os" path="res://addons/tessera_battle/showdown/data/battle_item.gd" id="2_fl1g7"]
+
+[resource]
+script = ExtResource("2_fl1g7")
+item_user = PackedStringArray("Eevee")
+z_move = "Extreme Evoboost"
+is_z_crystal = true
+z_move_from = "Last Resort"
+tags = PackedStringArray()
+event_constants = Dictionary[StringName, Variant]({
+&"onTakeItem": false
+})
+pending_callbacks = PackedStringArray()
+id = &"eeviumz"
+name = "Eevium Z"
+num = 805
+gen = 7
+is_nonstandard = "Past"
+extra = {
+"spritenum": 657.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onTakeItem", "zMove", "zMoveFrom", "itemUser", "num", "gen", "isNonstandard")

@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dkasbhtdrkcje"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_0sbq8"]
+[ext_resource type="Resource" uid="uid://b3tfvls8dwqtp" path="res://addons/tessera_battle/showdown/dex_data/abilities/flowergift.tres" id="2_ve8e6"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_jp8l6"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_js7kj"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_cjk2w"]
+[ext_resource type="Resource" uid="uid://ygi7sjc5pkpo" path="res://addons/tessera_battle/showdown/dex_data/types/grass.tres" id="6_3a5sl"]
+
+[resource]
+script = ExtResource("4_js7kj")
+types = Array[ExtResource("5_cjk2w")]([ExtResource("6_3a5sl")])
+base_stats = Dictionary[String, int]({
+"atk": 60,
+"def": 70,
+"hp": 70,
+"spa": 87,
+"spd": 78,
+"spe": 85
+})
+abilities = Dictionary[String, ExtResource("1_0sbq8")]({
+"0": ExtResource("2_ve8e6")
+})
+weight_kg = 9.3
+height_m = 0.5
+color = "Pink"
+egg_groups = PackedStringArray("Fairy", "Grass")
+tags = PackedStringArray()
+base_species = "Cherrim"
+forme = "Sunshine"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+required_ability = "Flower Gift"
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"cherrimsunshine"
+name = "Cherrim-Sunshine"
+num = 421
+is_nonstandard = "Past"
+extra = {
+"battleOnly": "Cherrim"
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredAbility", "battleOnly")

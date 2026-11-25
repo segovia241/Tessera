@@ -1,0 +1,25 @@
+[gd_resource type="Resource" format=3 uid="uid://ct8f4r32b4ndv"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_invbh"]
+[ext_resource type="Script" uid="uid://ipw6eby2mv0d" path="res://addons/tessera_battle/showdown/dex/items/rockincense.gd" id="2_3fncd"]
+
+[resource]
+script = ExtResource("2_3fncd")
+fling = {
+"basePower": 10.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 15
+})
+pending_callbacks = PackedStringArray()
+id = &"rockincense"
+name = "Rock Incense"
+num = 315
+gen = 4
+is_nonstandard = "Past"
+extra = {
+"spritenum": 416.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onBasePowerPriority", "num", "gen", "isNonstandard")

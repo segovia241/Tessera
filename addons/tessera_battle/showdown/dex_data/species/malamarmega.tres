@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bwlt20nwg7tti"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_ugwwd"]
+[ext_resource type="Resource" uid="uid://dw7hciqhulau1" path="res://addons/tessera_battle/showdown/dex_data/abilities/contrary.tres" id="2_p41gl"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_yg3yq"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_fhhj5"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_4kxkm"]
+[ext_resource type="Resource" uid="uid://b1es4k5rxact1" path="res://addons/tessera_battle/showdown/dex_data/types/dark.tres" id="6_4gj2f"]
+[ext_resource type="Resource" uid="uid://b0hvavg5d4c3w" path="res://addons/tessera_battle/showdown/dex_data/types/psychic.tres" id="7_bdqum"]
+
+[resource]
+script = ExtResource("4_fhhj5")
+types = Array[ExtResource("5_4kxkm")]([ExtResource("6_4gj2f"), ExtResource("7_bdqum")])
+base_stats = Dictionary[String, int]({
+"atk": 102,
+"def": 88,
+"hp": 86,
+"spa": 98,
+"spd": 120,
+"spe": 88
+})
+abilities = Dictionary[String, ExtResource("1_ugwwd")]({
+"0": ExtResource("2_p41gl")
+})
+weight_kg = 69.8
+height_m = 2.9
+color = "Blue"
+egg_groups = PackedStringArray("Water 1", "Water 2")
+tags = PackedStringArray()
+base_species = "Malamar"
+forme = "Mega"
+other_formes = PackedStringArray()
+required_item = "Malamarite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"malamarmega"
+name = "Malamar-Mega"
+num = 687
+gen = 9
+is_nonstandard = "Future"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "gen")

@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cugil5gvsbljn"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_yjaoi"]
+[ext_resource type="Resource" uid="uid://b0fmbnnxn2tda" path="res://addons/tessera_battle/showdown/dex_data/abilities/unseenfist.tres" id="2_gl5g6"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_2hv0y"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_88h2p"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_3wvog"]
+[ext_resource type="Resource" uid="uid://sowapgscpsoy" path="res://addons/tessera_battle/showdown/dex_data/types/fighting.tres" id="6_sb31s"]
+[ext_resource type="Resource" uid="uid://w8kyict6fhp0" path="res://addons/tessera_battle/showdown/dex_data/types/water.tres" id="7_7a44b"]
+
+[resource]
+script = ExtResource("4_88h2p")
+types = Array[ExtResource("5_3wvog")]([ExtResource("6_sb31s"), ExtResource("7_7a44b")])
+base_stats = Dictionary[String, int]({
+"atk": 130,
+"def": 100,
+"hp": 100,
+"spa": 63,
+"spd": 60,
+"spe": 97
+})
+abilities = Dictionary[String, ExtResource("1_yjaoi")]({
+"0": ExtResource("2_gl5g6")
+})
+height_m = 26.0
+color = "Gray"
+gender_ratio = Dictionary[String, float]({
+"F": 0.125,
+"M": 0.875
+})
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray()
+base_species = "Urshifu"
+forme = "Rapid-Strike-Gmax"
+other_formes = PackedStringArray()
+changes_from = "Urshifu-Rapid-Strike"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"urshifurapidstrikegmax"
+name = "Urshifu-Rapid-Strike-Gmax"
+num = 892
+is_nonstandard = "Past"
+extra = {
+"battleOnly": "Urshifu-Rapid-Strike",
+"placeholderFor": "Urshifu-Rapid-Strike"
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "battleOnly", "changesFrom", "placeholderFor")

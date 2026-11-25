@@ -1,0 +1,100 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://byub4q2t2hxfg"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_ja32t"]
+[ext_resource type="Resource" uid="uid://c10eywwcfpcvy" path="res://addons/tessera_battle/showdown/dex_data/abilities/toxicdebris.tres" id="2_nwu4v"]
+[ext_resource type="Resource" uid="uid://ireyjbw1pews" path="res://addons/tessera_battle/showdown/dex_data/abilities/corrosion.tres" id="3_rhcus"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="4_mfoeu"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="5_otqsk"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="6_hhdjo"]
+[ext_resource type="Resource" uid="uid://cq8yjojf4ydts" path="res://addons/tessera_battle/showdown/dex_data/types/rock.tres" id="7_dmitj"]
+[ext_resource type="Resource" uid="uid://bvsysf6edgi1q" path="res://addons/tessera_battle/showdown/dex_data/types/poison.tres" id="8_rgq5l"]
+
+[resource]
+script = ExtResource("5_otqsk")
+types = Array[ExtResource("6_hhdjo")]([ExtResource("7_dmitj"), ExtResource("8_rgq5l")])
+base_stats = Dictionary[String, int]({
+"atk": 55,
+"def": 90,
+"hp": 83,
+"spa": 130,
+"spd": 81,
+"spe": 86
+})
+abilities = Dictionary[String, ExtResource("1_ja32t")]({
+"0": ExtResource("2_nwu4v"),
+"H": ExtResource("3_rhcus")
+})
+weight_kg = 45.0
+height_m = 1.5
+color = "Blue"
+egg_groups = PackedStringArray("Mineral")
+tags = PackedStringArray()
+other_formes = PackedStringArray("Glimmora-Mega")
+required_items = PackedStringArray()
+prevo = "Glimmet"
+evos = PackedStringArray()
+evo_level = 35
+tier = "OU"
+doubles_tier = "DOU"
+nat_dex_tier = "UU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acidarmor": PackedStringArray("9L44"),
+&"acidspray": PackedStringArray("9M", "9L7"),
+&"ancientpower": PackedStringArray("9L11"),
+&"confuseray": PackedStringArray("9M"),
+&"dazzlinggleam": PackedStringArray("9M"),
+&"earthpower": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"energyball": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"flashcannon": PackedStringArray("9M"),
+&"gigaimpact": PackedStringArray("9M"),
+&"gunkshot": PackedStringArray("9M"),
+&"harden": PackedStringArray("9L1"),
+&"hyperbeam": PackedStringArray("9M"),
+&"irondefense": PackedStringArray("9M"),
+&"lightscreen": PackedStringArray("9M"),
+&"meteorbeam": PackedStringArray("9M"),
+&"mortalspin": PackedStringArray("9L0"),
+&"mudshot": PackedStringArray("9M"),
+&"powergem": PackedStringArray("9M", "9L39"),
+&"protect": PackedStringArray("9M"),
+&"raindance": PackedStringArray("9M"),
+&"reflect": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"rockblast": PackedStringArray("9M"),
+&"rockpolish": PackedStringArray("9L15"),
+&"rockslide": PackedStringArray("9M", "9L33"),
+&"rockthrow": PackedStringArray("9L1"),
+&"rocktomb": PackedStringArray("9M"),
+&"sandstorm": PackedStringArray("9M", "9L26"),
+&"sandtomb": PackedStringArray("9M"),
+&"selfdestruct": PackedStringArray("9L29"),
+&"sleeptalk": PackedStringArray("9M"),
+&"sludgebomb": PackedStringArray("9M"),
+&"sludgewave": PackedStringArray("9M", "9L50"),
+&"smackdown": PackedStringArray("9M", "9L1"),
+&"solarbeam": PackedStringArray("9M"),
+&"spikes": PackedStringArray("9M"),
+&"spikyshield": PackedStringArray("9L1"),
+&"stealthrock": PackedStringArray("9M", "9L18"),
+&"stoneedge": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"sunnyday": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"toxic": PackedStringArray("9M"),
+&"toxicspikes": PackedStringArray("9M", "9L1"),
+&"venoshock": PackedStringArray("9M", "9L22")
+})
+pending_callbacks = PackedStringArray()
+id = &"glimmora"
+name = "Glimmora"
+num = 970
+extra = {
+"formeOrder": ["Glimmora", "Glimmora-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

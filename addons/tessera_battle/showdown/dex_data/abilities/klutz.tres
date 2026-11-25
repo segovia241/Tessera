@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://c77vllk0hrr5e"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_413n6"]
+[ext_resource type="Script" uid="uid://bpq24nsmeddyp" path="res://addons/tessera_battle/showdown/dex/abilities/klutz.gd" id="2_apoov"]
+
+[resource]
+script = ExtResource("2_apoov")
+rating = -1.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onSwitchInPriority": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"klutz"
+name = "Klutz"
+num = 103
+raw_keys = PackedStringArray("onSwitchInPriority", "flags", "name", "rating", "num")

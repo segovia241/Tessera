@@ -1,0 +1,96 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://v4t6r61pwnfv"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_d3krp"]
+[ext_resource type="Resource" uid="uid://i6pb12jlfcpw" path="res://addons/tessera_battle/showdown/dex_data/abilities/sapsipper.tres" id="2_w52f0"]
+[ext_resource type="Resource" uid="uid://dkayd14aqcut5" path="res://addons/tessera_battle/showdown/dex_data/abilities/shellarmor.tres" id="3_v6n23"]
+[ext_resource type="Resource" uid="uid://7p6et0d55xl4" path="res://addons/tessera_battle/showdown/dex_data/abilities/gooey.tres" id="4_mx10j"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="5_sol87"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="6_yqdjo"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="7_tinob"]
+[ext_resource type="Resource" uid="uid://csfkh2dk5o424" path="res://addons/tessera_battle/showdown/dex_data/types/steel.tres" id="8_ejc0q"]
+[ext_resource type="Resource" uid="uid://cjn3vc6m66oge" path="res://addons/tessera_battle/showdown/dex_data/types/dragon.tres" id="9_ns5x1"]
+
+[resource]
+script = ExtResource("6_yqdjo")
+types = Array[ExtResource("7_tinob")]([ExtResource("8_ejc0q"), ExtResource("9_ns5x1")])
+base_stats = Dictionary[String, int]({
+"atk": 75,
+"def": 83,
+"hp": 58,
+"spa": 83,
+"spd": 113,
+"spe": 40
+})
+abilities = Dictionary[String, ExtResource("1_d3krp")]({
+"0": ExtResource("2_w52f0"),
+"1": ExtResource("3_v6n23"),
+"H": ExtResource("4_mx10j")
+})
+weight_kg = 68.5
+height_m = 0.7
+color = "Purple"
+egg_groups = PackedStringArray("Dragon")
+tags = PackedStringArray()
+base_species = "Sliggoo"
+forme = "Hisui"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Goomy"
+evos = PackedStringArray("Goodra-Hisui")
+evo_level = 40
+tier = "NFE"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"absorb": PackedStringArray("9L1"),
+&"acidarmor": PackedStringArray("9L1"),
+&"acidspray": PackedStringArray("9M"),
+&"blizzard": PackedStringArray("9M"),
+&"bodyslam": PackedStringArray("9M"),
+&"charm": PackedStringArray("9M"),
+&"chillingwater": PackedStringArray("9M"),
+&"curse": PackedStringArray("9M", "9L43"),
+&"dracometeor": PackedStringArray("9M"),
+&"dragonbreath": PackedStringArray("9L1"),
+&"dragonpulse": PackedStringArray("9M", "9L35"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"flail": PackedStringArray("9L20"),
+&"flashcannon": PackedStringArray("9M"),
+&"gyroball": PackedStringArray("9M"),
+&"heavyslam": PackedStringArray("9M"),
+&"icebeam": PackedStringArray("9M"),
+&"icespinner": PackedStringArray("9M"),
+&"ironhead": PackedStringArray("9M", "9L49"),
+&"muddywater": PackedStringArray("9M", "9L56"),
+&"mudshot": PackedStringArray("9M"),
+&"outrage": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M", "9L15"),
+&"raindance": PackedStringArray("9M", "9L30"),
+&"rest": PackedStringArray("9M"),
+&"rockslide": PackedStringArray("9M"),
+&"rocktomb": PackedStringArray("9M"),
+&"sandstorm": PackedStringArray("9M"),
+&"shelter": PackedStringArray("9L0"),
+&"skittersmack": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"sludgebomb": PackedStringArray("9M"),
+&"sludgewave": PackedStringArray("9M"),
+&"steelbeam": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"sunnyday": PackedStringArray("9M"),
+&"tackle": PackedStringArray("9L1"),
+&"takedown": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thunder": PackedStringArray("9M"),
+&"thunderbolt": PackedStringArray("9M"),
+&"watergun": PackedStringArray("9L1"),
+&"waterpulse": PackedStringArray("9M", "9L25")
+})
+pending_callbacks = PackedStringArray()
+id = &"sliggoohisui"
+name = "Sliggoo-Hisui"
+num = 705
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")

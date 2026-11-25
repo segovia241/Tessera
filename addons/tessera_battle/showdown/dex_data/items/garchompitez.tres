@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://yskcm05hnq3i"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_wu028"]
+[ext_resource type="Script" uid="uid://u57sqvs2f13t" path="res://addons/tessera_battle/showdown/dex/items/garchompitez.gd" id="2_vakvn"]
+
+[resource]
+script = ExtResource("2_vakvn")
+mega_stone = Dictionary[String, String]({
+"Garchomp": "Garchomp-Mega-Z"
+})
+item_user = PackedStringArray("Garchomp")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"garchompitez"
+name = "Garchompite Z"
+num = 2640
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 501.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://ctupn6xhd07yy"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_o3iwa"]
+[ext_resource type="Script" uid="uid://d16uf1ulb7bfx" path="res://addons/tessera_battle/showdown/dex/items/groundmemory.gd" id="2_5f5su"]
+
+[resource]
+script = ExtResource("2_5f5su")
+item_user = PackedStringArray("Silvally-Ground")
+forced_forme = "Silvally-Ground"
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"groundmemory"
+name = "Ground Memory"
+num = 907
+gen = 7
+is_nonstandard = "Past"
+extra = {
+"onMemory": "Ground",
+"spritenum": 671.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onMemory", "forcedForme", "itemUser", "num", "gen", "isNonstandard")

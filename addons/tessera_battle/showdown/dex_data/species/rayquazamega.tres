@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://q1t1fssco7xc"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_4sdfl"]
+[ext_resource type="Resource" uid="uid://bsi4kbd4cvpk4" path="res://addons/tessera_battle/showdown/dex_data/abilities/deltastream.tres" id="2_w44o7"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_nlgid"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_538kr"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_hbjgu"]
+[ext_resource type="Resource" uid="uid://cjn3vc6m66oge" path="res://addons/tessera_battle/showdown/dex_data/types/dragon.tres" id="6_kc5oa"]
+[ext_resource type="Resource" uid="uid://ciwhwgky17n2c" path="res://addons/tessera_battle/showdown/dex_data/types/flying.tres" id="7_1tcvr"]
+
+[resource]
+script = ExtResource("4_538kr")
+types = Array[ExtResource("5_hbjgu")]([ExtResource("6_kc5oa"), ExtResource("7_1tcvr")])
+base_stats = Dictionary[String, int]({
+"atk": 180,
+"def": 100,
+"hp": 105,
+"spa": 180,
+"spd": 100,
+"spe": 115
+})
+abilities = Dictionary[String, ExtResource("1_4sdfl")]({
+"0": ExtResource("2_w44o7")
+})
+weight_kg = 392.0
+height_m = 10.8
+color = "Green"
+gender = "N"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray()
+base_species = "Rayquaza"
+forme = "Mega"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+required_move = "Dragon Ascent"
+evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "AG"
+pending_callbacks = PackedStringArray()
+id = &"rayquazamega"
+name = "Rayquaza-Mega"
+num = 384
+is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredMove")

@@ -1,0 +1,131 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dfnb78cbrj0qw"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_g3e60"]
+[ext_resource type="Resource" uid="uid://2hv5e5wt13of" path="res://addons/tessera_battle/showdown/dex_data/abilities/levitate.tres" id="2_34xa3"]
+[ext_resource type="Resource" uid="uid://bs5hqo55l4bq" path="res://addons/tessera_battle/showdown/dex_data/abilities/neutralizinggas.tres" id="3_jp5sg"]
+[ext_resource type="Resource" uid="uid://b32vonwrguwgo" path="res://addons/tessera_battle/showdown/dex_data/abilities/mistysurge.tres" id="4_vydos"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="5_p72s7"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="6_0iyfo"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="7_ylrtt"]
+[ext_resource type="Resource" uid="uid://bvsysf6edgi1q" path="res://addons/tessera_battle/showdown/dex_data/types/poison.tres" id="8_ya0fn"]
+[ext_resource type="Resource" uid="uid://ca1prwjiiaeye" path="res://addons/tessera_battle/showdown/dex_data/types/fairy.tres" id="9_ehvwy"]
+
+[resource]
+script = ExtResource("6_0iyfo")
+types = Array[ExtResource("7_ylrtt")]([ExtResource("8_ya0fn"), ExtResource("9_ehvwy")])
+base_stats = Dictionary[String, int]({
+"atk": 90,
+"def": 120,
+"hp": 65,
+"spa": 85,
+"spd": 70,
+"spe": 60
+})
+abilities = Dictionary[String, ExtResource("1_g3e60")]({
+"0": ExtResource("2_34xa3"),
+"1": ExtResource("3_jp5sg"),
+"H": ExtResource("4_vydos")
+})
+weight_kg = 16.0
+height_m = 3.0
+color = "Gray"
+egg_groups = PackedStringArray("Amorphous")
+tags = PackedStringArray()
+base_species = "Weezing"
+forme = "Galar"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Koffing"
+evos = PackedStringArray()
+evo_level = 35
+tier = "RU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acidspray": PackedStringArray("9M"),
+&"aromatherapy": PackedStringArray("8L24"),
+&"aromaticmist": PackedStringArray("9L1", "8L1"),
+&"assurance": PackedStringArray("9L16", "8M", "8L16"),
+&"attract": PackedStringArray("8M"),
+&"belch": PackedStringArray("9L44", "8L44"),
+&"bodyslam": PackedStringArray("9M"),
+&"brutalswing": PackedStringArray("8M"),
+&"clearsmog": PackedStringArray("9L12", "8L12"),
+&"corrosivegas": PackedStringArray("8T"),
+&"curse": PackedStringArray("9M"),
+&"darkpulse": PackedStringArray("9M", "8M"),
+&"dazzlinggleam": PackedStringArray("9M", "8M"),
+&"defog": PackedStringArray("9L1", "8L1"),
+&"destinybond": PackedStringArray("9L62", "8L62"),
+&"doubleedge": PackedStringArray("9M"),
+&"doublehit": PackedStringArray("9L0", "8L0"),
+&"endure": PackedStringArray("9M", "8M"),
+&"explosion": PackedStringArray("9L50", "8L50"),
+&"facade": PackedStringArray("9M", "8M"),
+&"fairywind": PackedStringArray("9L24", "8L1"),
+&"fireblast": PackedStringArray("9M", "8M"),
+&"flamethrower": PackedStringArray("9M", "8M"),
+&"gigaimpact": PackedStringArray("9M", "8M"),
+&"gunkshot": PackedStringArray("9M"),
+&"gyroball": PackedStringArray("9M", "8M"),
+&"haze": PackedStringArray("9M", "9L1", "8L1"),
+&"heatwave": PackedStringArray("9M", "9L1", "8M", "8L1"),
+&"hyperbeam": PackedStringArray("9M", "8M"),
+&"memento": PackedStringArray("9L56", "8L56"),
+&"mistyexplosion": PackedStringArray("9M", "8T"),
+&"mistyterrain": PackedStringArray("9M", "9L68", "8M", "8L68"),
+&"overheat": PackedStringArray("9M", "8M"),
+&"painsplit": PackedStringArray("9M"),
+&"payback": PackedStringArray("8M"),
+&"playrough": PackedStringArray("9M", "8M"),
+&"poisongas": PackedStringArray("9L1", "8L1"),
+&"protect": PackedStringArray("9M", "8M"),
+&"psybeam": PackedStringArray("9M"),
+&"raindance": PackedStringArray("9M", "8M"),
+&"rest": PackedStringArray("9M", "8M"),
+&"round": PackedStringArray("8M"),
+&"scaryface": PackedStringArray("9M"),
+&"screech": PackedStringArray("8M"),
+&"selfdestruct": PackedStringArray("9L28", "8M", "8L28"),
+&"shadowball": PackedStringArray("9M", "8M"),
+&"sleeptalk": PackedStringArray("9M", "8M"),
+&"sludge": PackedStringArray("9L20", "8L20"),
+&"sludgebomb": PackedStringArray("9M", "9L32", "8M", "8L32"),
+&"sludgewave": PackedStringArray("9M", "8M"),
+&"smog": PackedStringArray("9L1", "8L1"),
+&"smokescreen": PackedStringArray("9L1", "8L1"),
+&"snore": PackedStringArray("8M"),
+&"spite": PackedStringArray("9M"),
+&"strangesteam": PackedStringArray("9L1", "8L1"),
+&"substitute": PackedStringArray("9M", "8M"),
+&"sunnyday": PackedStringArray("9M", "8M"),
+&"tackle": PackedStringArray("9L1", "8L1"),
+&"takedown": PackedStringArray("9M"),
+&"taunt": PackedStringArray("9M", "8M"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M", "8M"),
+&"thunder": PackedStringArray("9M", "8M"),
+&"thunderbolt": PackedStringArray("9M", "8M"),
+&"toxic": PackedStringArray("9M", "9L38", "8L38"),
+&"toxicspikes": PackedStringArray("9M", "8M"),
+&"uproar": PackedStringArray("8M"),
+&"venomdrench": PackedStringArray("8M"),
+&"venoshock": PackedStringArray("9M", "8M"),
+&"willowisp": PackedStringArray("9M", "8M"),
+&"wonderroom": PackedStringArray("8M")
+})
+pokemon_go = {
+"encounters": ["wild"]
+}
+pending_callbacks = PackedStringArray()
+id = &"weezinggalar"
+name = "Weezing-Galar"
+num = 110
+extra = {
+"evoRegion": "Galar"
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evoRegion", "eggGroups")

@@ -1,0 +1,119 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cvpiw014hvrkq"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_s21tt"]
+[ext_resource type="Resource" uid="uid://bp3ivcirjqsfo" path="res://addons/tessera_battle/showdown/dex_data/abilities/quarkdrive.tres" id="2_cg2pr"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_gkebb"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_drhap"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_rfbur"]
+[ext_resource type="Resource" uid="uid://dvaw3x76rd70d" path="res://addons/tessera_battle/showdown/dex_data/types/ground.tres" id="6_4ds6i"]
+[ext_resource type="Resource" uid="uid://csfkh2dk5o424" path="res://addons/tessera_battle/showdown/dex_data/types/steel.tres" id="7_suxfd"]
+
+[resource]
+script = ExtResource("4_drhap")
+types = Array[ExtResource("5_rfbur")]([ExtResource("6_4ds6i"), ExtResource("7_suxfd")])
+base_stats = Dictionary[String, int]({
+"atk": 112,
+"def": 120,
+"hp": 90,
+"spa": 72,
+"spd": 70,
+"spe": 106
+})
+abilities = Dictionary[String, ExtResource("1_s21tt")]({
+"0": ExtResource("2_cg2pr")
+})
+weight_kg = 240.0
+height_m = 0.9
+color = "Gray"
+gender = "N"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Paradox")
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "OU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "OU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"bodypress": PackedStringArray("9M"),
+&"bodyslam": PackedStringArray("9M"),
+&"bulldoze": PackedStringArray("9M", "9L7"),
+&"defensecurl": PackedStringArray("9L1"),
+&"doubleedge": PackedStringArray("9M"),
+&"earthpower": PackedStringArray("9M"),
+&"earthquake": PackedStringArray("9M", "9L49", "9S1"),
+&"electricterrain": PackedStringArray("9M", "9L1"),
+&"electroball": PackedStringArray("9M"),
+&"endeavor": PackedStringArray("9M", "9L70"),
+&"facade": PackedStringArray("9M"),
+&"flashcannon": PackedStringArray("9M"),
+&"gigaimpact": PackedStringArray("9M", "9L84"),
+&"gyroball": PackedStringArray("9M"),
+&"hardpress": PackedStringArray("9M"),
+&"heavyslam": PackedStringArray("9M", "9L56", "9S1"),
+&"highhorsepower": PackedStringArray("9M"),
+&"hornattack": PackedStringArray("9L1"),
+&"hyperbeam": PackedStringArray("9M"),
+&"icefang": PackedStringArray("9M"),
+&"icespinner": PackedStringArray("9M"),
+&"irondefense": PackedStringArray("9M"),
+&"ironhead": PackedStringArray("9M", "9L28", "9S0"),
+&"knockoff": PackedStringArray("9M", "9L42", "9S0", "9S1"),
+&"megahorn": PackedStringArray("9L77"),
+&"metalsound": PackedStringArray("9M"),
+&"mudshot": PackedStringArray("9M"),
+&"mudslap": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"rapidspin": PackedStringArray("9L21", "9S0"),
+&"rest": PackedStringArray("9M"),
+&"rockslide": PackedStringArray("9M"),
+&"rocktomb": PackedStringArray("9M"),
+&"rollout": PackedStringArray("9L1"),
+&"sandstorm": PackedStringArray("9M"),
+&"scaryface": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"smartstrike": PackedStringArray("9M"),
+&"stealthrock": PackedStringArray("9M"),
+&"steelbeam": PackedStringArray("9M"),
+&"steelroller": PackedStringArray("9L91"),
+&"stompingtantrum": PackedStringArray("9M", "9L35", "9S0", "9S1"),
+&"stoneedge": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"supercellslam": PackedStringArray("9M"),
+&"takedown": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thunder": PackedStringArray("9M"),
+&"thunderfang": PackedStringArray("9M"),
+&"voltswitch": PackedStringArray("9M"),
+&"wildcharge": PackedStringArray("9M", "9L63"),
+&"zenheadbutt": PackedStringArray("9M")
+})
+learnset_data = {
+"eventData": [{
+"generation": 9.0,
+"ivs": {
+"atk": 30.0,
+"def": 30.0,
+"hp": 30.0,
+"spa": 30.0,
+"spd": 30.0,
+"spe": 30.0
+},
+"level": 45.0,
+"moves": ["rapidspin", "ironhead", "knockoff", "stompingtantrum"],
+"nature": "Naughty"
+}, {
+"generation": 9.0,
+"level": 57.0,
+"moves": ["knockoff", "earthquake", "heavyslam", "stompingtantrum"],
+"shiny": 1.0
+}]
+}
+pending_callbacks = PackedStringArray()
+id = &"irontreads"
+name = "Iron Treads"
+num = 990
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

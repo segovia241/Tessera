@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3 uid="uid://ddfk0unr4obf"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_0u0lu"]
+[ext_resource type="Script" uid="uid://b22gy0b2fgay1" path="res://addons/tessera_battle/showdown/dex/abilities/transistor.gd" id="2_cfdmr"]
+
+[resource]
+script = ExtResource("2_cfdmr")
+rating = 3.5
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifyAtkPriority": 5,
+&"onModifySpAPriority": 5
+})
+pending_callbacks = PackedStringArray()
+id = &"transistor"
+name = "Transistor"
+num = 262
+raw_keys = PackedStringArray("onModifyAtkPriority", "onModifySpAPriority", "flags", "name", "rating", "num")

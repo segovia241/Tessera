@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://dmqw7bphpr81s"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_5iadj"]
+[ext_resource type="Script" uid="uid://tglray2kkpxw" path="res://addons/tessera_battle/showdown/dex/items/powerlens.gd" id="2_5u4uv"]
+
+[resource]
+script = ExtResource("2_5u4uv")
+ignore_klutz = true
+fling = {
+"basePower": 70.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"powerlens"
+name = "Power Lens"
+num = 291
+gen = 4
+extra = {
+"spritenum": 359.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "ignoreKlutz", "fling", "num", "gen")

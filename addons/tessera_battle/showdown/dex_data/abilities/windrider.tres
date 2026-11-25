@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://bqtovg1m3akoy"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_14bc6"]
+[ext_resource type="Script" uid="uid://cre1l57njjry2" path="res://addons/tessera_battle/showdown/dex/abilities/windrider.gd" id="2_movtp"]
+
+[resource]
+script = ExtResource("2_movtp")
+rating = 3.5
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"windrider"
+name = "Wind Rider"
+num = 274
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

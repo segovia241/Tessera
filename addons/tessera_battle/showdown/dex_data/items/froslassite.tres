@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://bhkq55nnc2ntw"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_paycd"]
+[ext_resource type="Script" uid="uid://dhn7bl5asg046" path="res://addons/tessera_battle/showdown/dex/items/froslassite.gd" id="2_i7q17"]
+
+[resource]
+script = ExtResource("2_i7q17")
+mega_stone = Dictionary[String, String]({
+"Froslass": "Froslass-Mega"
+})
+item_user = PackedStringArray("Froslass")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"froslassite"
+name = "Froslassite"
+num = 2566
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 551.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

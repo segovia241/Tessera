@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://b67ewrfthkrhq"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_4h67q"]
+[ext_resource type="Script" uid="uid://c0e1y4k0uwogr" path="res://addons/tessera_battle/showdown/dex/abilities/steelyspirit.gd" id="2_7awfq"]
+
+[resource]
+script = ExtResource("2_7awfq")
+rating = 3.5
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onAllyBasePowerPriority": 22
+})
+pending_callbacks = PackedStringArray()
+id = &"steelyspirit"
+name = "Steely Spirit"
+num = 252
+raw_keys = PackedStringArray("onAllyBasePowerPriority", "flags", "name", "rating", "num")

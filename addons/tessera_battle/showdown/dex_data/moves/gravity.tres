@@ -1,0 +1,48 @@
+[gd_resource type="Resource" format=3 uid="uid://c1di4igfyaglk"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_0tnis"]
+[ext_resource type="Script" uid="uid://cnu5vtnrmfxkm" path="res://addons/tessera_battle/showdown/data/battle_condition.gd" id="2_yy48a"]
+[ext_resource type="Script" uid="uid://du7xov02kwbe4" path="res://addons/tessera_battle/showdown/dex/moves/gravity.gd" id="3_r1nnq"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="4_58awb"]
+[ext_resource type="Resource" uid="uid://b0hvavg5d4c3w" path="res://addons/tessera_battle/showdown/dex_data/types/psychic.tres" id="5_ius0o"]
+
+[sub_resource type="Resource" id="Resource_bl1f1"]
+script = ExtResource("2_yy48a")
+duration = 5
+event_priorities = Dictionary[StringName, int]({
+&"onBeforeMovePriority": 6,
+&"onFieldResidualOrder": 27,
+&"onFieldResidualSubOrder": 2
+})
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onBeforeMovePriority", "onFieldResidualOrder", "onFieldResidualSubOrder")
+
+[resource]
+script = ExtResource("3_r1nnq")
+type = ExtResource("5_ius0o")
+accuracy = 0
+always_hits = true
+target = "all"
+flags = PackedStringArray("nonsky", "metronome")
+pseudo_weather = "gravity"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_bl1f1")
+z_move_boosts = Dictionary[String, int]({
+"spa": 1
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"gravity"
+name = "Gravity"
+num = 356
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"condition": PackedStringArray("duration", "onBeforeMovePriority", "onFieldResidualOrder", "onFieldResidualSubOrder"),
+"flags": PackedStringArray("nonsky", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "pseudoWeather", "condition", "target", "type", "zMove", "contestType")

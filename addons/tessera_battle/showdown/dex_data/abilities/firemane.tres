@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3 uid="uid://cxaegnw8cqhej"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_pl5j7"]
+[ext_resource type="Script" uid="uid://lo3q5hgt8swo" path="res://addons/tessera_battle/showdown/dex/abilities/firemane.gd" id="2_6b5qk"]
+
+[resource]
+script = ExtResource("2_6b5qk")
+rating = 3.5
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifyAtkPriority": 5,
+&"onModifySpAPriority": 5
+})
+pending_callbacks = PackedStringArray()
+id = &"firemane"
+name = "Fire Mane"
+num = 316
+is_nonstandard = "Future"
+raw_keys = PackedStringArray("isNonstandard", "onModifyAtkPriority", "onModifySpAPriority", "flags", "name", "rating", "num")

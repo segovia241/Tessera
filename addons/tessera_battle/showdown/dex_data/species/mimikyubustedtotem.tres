@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://d1yoaw7gpa5l2"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_8f0o6"]
+[ext_resource type="Resource" uid="uid://forsa57j84wn" path="res://addons/tessera_battle/showdown/dex_data/abilities/disguise.tres" id="2_onhau"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_1i62q"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_gyrif"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_fk5xx"]
+[ext_resource type="Resource" uid="uid://3dxosc4orqvr" path="res://addons/tessera_battle/showdown/dex_data/types/ghost.tres" id="6_bms8a"]
+[ext_resource type="Resource" uid="uid://ca1prwjiiaeye" path="res://addons/tessera_battle/showdown/dex_data/types/fairy.tres" id="7_vv0w7"]
+
+[resource]
+script = ExtResource("4_gyrif")
+types = Array[ExtResource("5_fk5xx")]([ExtResource("6_bms8a"), ExtResource("7_vv0w7")])
+base_stats = Dictionary[String, int]({
+"atk": 90,
+"def": 80,
+"hp": 55,
+"spa": 50,
+"spd": 105,
+"spe": 96
+})
+abilities = Dictionary[String, ExtResource("1_8f0o6")]({
+"0": ExtResource("2_onhau")
+})
+weight_kg = 2.8
+height_m = 0.4
+color = "Yellow"
+egg_groups = PackedStringArray("Amorphous")
+tags = PackedStringArray()
+base_species = "Mimikyu"
+forme = "Busted-Totem"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+required_ability = "Disguise"
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"mimikyubustedtotem"
+name = "Mimikyu-Busted-Totem"
+num = 778
+is_nonstandard = "Past"
+extra = {
+"battleOnly": "Mimikyu-Totem"
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredAbility", "battleOnly")

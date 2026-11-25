@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3 uid="uid://cx7su8v7h2eb2"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_kp04q"]
+[ext_resource type="Script" uid="uid://3kjfx8otf3rf" path="res://addons/tessera_battle/showdown/dex/moves/facade.gd" id="2_t0c5c"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_wykcg"]
+[ext_resource type="Resource" uid="uid://l3a2mns5bpd1" path="res://addons/tessera_battle/showdown/dex_data/types/normal.tres" id="4_gsguo"]
+
+[resource]
+script = ExtResource("2_t0c5c")
+type = ExtResource("4_gsguo")
+category = "Physical"
+base_power = 70
+pp = 20
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"facade"
+name = "Facade"
+num = 263
+extra = {
+"contestType": "Cute"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

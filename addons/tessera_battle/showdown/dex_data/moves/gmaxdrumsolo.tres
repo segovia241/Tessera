@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://my2ikr6ussgb"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_qh0h2"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_battle/showdown/data/battle_move.gd" id="2_we6gk"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_accww"]
+[ext_resource type="Resource" uid="uid://ygi7sjc5pkpo" path="res://addons/tessera_battle/showdown/dex_data/types/grass.tres" id="4_vmvxk"]
+
+[resource]
+script = ExtResource("2_we6gk")
+type = ExtResource("4_vmvxk")
+category = "Physical"
+base_power = 160
+accuracy = 0
+always_hits = true
+target = "adjacentFoe"
+flags = PackedStringArray()
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+is_max = true
+max_pokemon = "Rillaboom"
+pending_callbacks = PackedStringArray()
+id = &"gmaxdrumsolo"
+name = "G-Max Drum Solo"
+num = 1000
+is_nonstandard = "Gmax"
+extra = {
+"contestType": "Cool",
+"ignoreAbility": true
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "isMax", "ignoreAbility", "target", "type", "contestType")

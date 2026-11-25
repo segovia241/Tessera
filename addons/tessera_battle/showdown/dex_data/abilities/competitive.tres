@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://dx65whwtesi"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_fqwbq"]
+[ext_resource type="Script" uid="uid://cytswyf631ar" path="res://addons/tessera_battle/showdown/dex/abilities/competitive.gd" id="2_ahxev"]
+
+[resource]
+script = ExtResource("2_ahxev")
+rating = 2.5
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"competitive"
+name = "Competitive"
+num = 172
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

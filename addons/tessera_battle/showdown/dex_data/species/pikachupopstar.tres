@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bxs2vuvf56bes"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_s3h0m"]
+[ext_resource type="Resource" uid="uid://behltnx6s4wnb" path="res://addons/tessera_battle/showdown/dex_data/abilities/lightningrod.tres" id="2_e0lvu"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_q7oj4"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_d6xks"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_jskvh"]
+[ext_resource type="Resource" uid="uid://ceg650odm4exf" path="res://addons/tessera_battle/showdown/dex_data/types/electric.tres" id="6_uwyvt"]
+
+[resource]
+script = ExtResource("4_d6xks")
+types = Array[ExtResource("5_jskvh")]([ExtResource("6_uwyvt")])
+base_stats = Dictionary[String, int]({
+"atk": 55,
+"def": 40,
+"hp": 35,
+"spa": 50,
+"spd": 50,
+"spe": 90
+})
+abilities = Dictionary[String, ExtResource("1_s3h0m")]({
+"0": ExtResource("2_e0lvu")
+})
+weight_kg = 6.0
+height_m = 0.4
+color = "Yellow"
+gender = "F"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("True Past")
+base_species = "Pikachu"
+forme = "Pop-Star"
+other_formes = PackedStringArray()
+changes_from = "Pikachu-Cosplay"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"drainingkiss": PackedStringArray("6R")
+})
+learnset_data = {
+"eventOnly": true
+}
+pending_callbacks = PackedStringArray()
+id = &"pikachupopstar"
+name = "Pikachu-Pop-Star"
+num = 25
+gen = 6
+is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "changesFrom", "gen")

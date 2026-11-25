@@ -1,0 +1,25 @@
+[gd_resource type="Resource" format=3 uid="uid://8nxu0i2anatr"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_8asgi"]
+[ext_resource type="Script" uid="uid://cxhh06kg0e5tr" path="res://addons/tessera_battle/showdown/dex/items/psncureberry.gd" id="2_w5rn0"]
+
+[resource]
+script = ExtResource("2_w5rn0")
+is_berry = true
+natural_gift_power = 80
+natural_gift_type = "Electric"
+item_user = PackedStringArray()
+tags = PackedStringArray("True Past")
+pending_callbacks = PackedStringArray()
+id = &"psncureberry"
+name = "PSN Cure Berry"
+num = 151
+gen = 2
+is_nonstandard = "Past"
+extra = {
+"spritenum": 333.0
+}
+key_order = {
+"naturalGift": PackedStringArray("basePower", "type")
+}
+raw_keys = PackedStringArray("name", "spritenum", "isBerry", "naturalGift", "num", "gen", "tags", "isNonstandard")

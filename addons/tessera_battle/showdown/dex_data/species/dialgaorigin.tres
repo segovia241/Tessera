@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bvngj6oxdvd7s"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_1dl7f"]
+[ext_resource type="Resource" uid="uid://dopm43p14vv0y" path="res://addons/tessera_battle/showdown/dex_data/abilities/pressure.tres" id="2_ekeha"]
+[ext_resource type="Resource" uid="uid://btsjriaigplhs" path="res://addons/tessera_battle/showdown/dex_data/abilities/telepathy.tres" id="3_n7wqj"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="4_5f2t5"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="5_hsc0c"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="6_waymm"]
+[ext_resource type="Resource" uid="uid://csfkh2dk5o424" path="res://addons/tessera_battle/showdown/dex_data/types/steel.tres" id="7_3iim2"]
+[ext_resource type="Resource" uid="uid://cjn3vc6m66oge" path="res://addons/tessera_battle/showdown/dex_data/types/dragon.tres" id="8_2nmn2"]
+
+[resource]
+script = ExtResource("5_hsc0c")
+types = Array[ExtResource("6_waymm")]([ExtResource("7_3iim2"), ExtResource("8_2nmn2")])
+base_stats = Dictionary[String, int]({
+"atk": 100,
+"def": 120,
+"hp": 100,
+"spa": 150,
+"spd": 120,
+"spe": 90
+})
+abilities = Dictionary[String, ExtResource("1_1dl7f")]({
+"0": ExtResource("2_ekeha"),
+"H": ExtResource("3_n7wqj")
+})
+weight_kg = 850.0
+height_m = 7.0
+color = "Blue"
+gender = "N"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray()
+base_species = "Dialga"
+forme = "Origin"
+other_formes = PackedStringArray()
+changes_from = "Dialga"
+required_item = "Adamant Crystal"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Uber"
+doubles_tier = "DUber"
+nat_dex_tier = "Uber"
+learnset_data = {
+"eventOnly": true
+}
+pending_callbacks = PackedStringArray()
+id = &"dialgaorigin"
+name = "Dialga-Origin"
+num = 483
+gen = 8
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "changesFrom", "gen")

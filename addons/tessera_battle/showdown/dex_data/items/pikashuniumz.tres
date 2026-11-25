@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://bbd3y4uednk7v"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_i4605"]
+[ext_resource type="Script" uid="uid://dtnwsjgivp0os" path="res://addons/tessera_battle/showdown/data/battle_item.gd" id="2_m3cpo"]
+
+[resource]
+script = ExtResource("2_m3cpo")
+item_user = PackedStringArray("Pikachu-Original", "Pikachu-Hoenn", "Pikachu-Sinnoh", "Pikachu-Unova", "Pikachu-Kalos", "Pikachu-Alola", "Pikachu-Partner")
+z_move = "10,000,000 Volt Thunderbolt"
+is_z_crystal = true
+z_move_from = "Thunderbolt"
+tags = PackedStringArray()
+event_constants = Dictionary[StringName, Variant]({
+&"onTakeItem": false
+})
+pending_callbacks = PackedStringArray()
+id = &"pikashuniumz"
+name = "Pikashunium Z"
+num = 836
+gen = 7
+is_nonstandard = "Past"
+extra = {
+"spritenum": 659.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onTakeItem", "zMove", "zMoveFrom", "itemUser", "num", "isNonstandard", "gen")

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://c6evolo1rtcrd"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_fof55"]
+[ext_resource type="Script" uid="uid://ub2q1egkvv7v" path="res://addons/tessera_battle/showdown/dex/items/falinksite.gd" id="2_w312x"]
+
+[resource]
+script = ExtResource("2_w312x")
+mega_stone = Dictionary[String, String]({
+"Falinks": "Falinks-Mega"
+})
+item_user = PackedStringArray("Falinks")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"falinksite"
+name = "Falinksite"
+num = 2587
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 570.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

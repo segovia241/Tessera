@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3 uid="uid://dt5puwarfmmuq"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_gf1oh"]
+[ext_resource type="Script" uid="uid://deskkuhktb85u" path="res://addons/tessera_battle/showdown/dex/moves/highjumpkick.gd" id="2_ha81o"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_xqk1o"]
+[ext_resource type="Resource" uid="uid://sowapgscpsoy" path="res://addons/tessera_battle/showdown/dex_data/types/fighting.tres" id="4_rltic"]
+
+[resource]
+script = ExtResource("2_ha81o")
+type = ExtResource("4_rltic")
+category = "Physical"
+base_power = 130
+accuracy = 90
+pp = 10
+flags = PackedStringArray("contact", "protect", "mirror", "gravity", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"highjumpkick"
+name = "High Jump Kick"
+num = 136
+extra = {
+"contestType": "Cool",
+"hasCrashDamage": true
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "gravity", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "hasCrashDamage", "target", "type", "contestType")

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" format=3 uid="uid://dd6vepp6rp1p3"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_8xqdl"]
+[ext_resource type="Script" uid="uid://bl8i7umgy3lik" path="res://addons/tessera_battle/showdown/dex/moves/aromatherapy.gd" id="2_t5yh8"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_3lhti"]
+[ext_resource type="Resource" uid="uid://ygi7sjc5pkpo" path="res://addons/tessera_battle/showdown/dex_data/types/grass.tres" id="4_svxyk"]
+
+[resource]
+script = ExtResource("2_t5yh8")
+type = ExtResource("4_svxyk")
+accuracy = 0
+always_hits = true
+target = "allyTeam"
+flags = PackedStringArray("snatch", "distance", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_effect = "heal"
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"aromatherapy"
+name = "Aromatherapy"
+num = 312
+is_nonstandard = "Past"
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("snatch", "distance", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

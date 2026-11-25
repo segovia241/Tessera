@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://c0cku04demcxd"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_ubljp"]
+[ext_resource type="Resource" uid="uid://7lwu5um7j77o" path="res://addons/tessera_battle/showdown/dex_data/abilities/magicbounce.tres" id="2_yj4k1"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_ov28u"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_bsjma"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_va4eu"]
+[ext_resource type="Resource" uid="uid://cq8yjojf4ydts" path="res://addons/tessera_battle/showdown/dex_data/types/rock.tres" id="6_klj65"]
+[ext_resource type="Resource" uid="uid://ca1prwjiiaeye" path="res://addons/tessera_battle/showdown/dex_data/types/fairy.tres" id="7_klff2"]
+
+[resource]
+script = ExtResource("4_bsjma")
+types = Array[ExtResource("5_va4eu")]([ExtResource("6_klj65"), ExtResource("7_klff2")])
+base_stats = Dictionary[String, int]({
+"atk": 160,
+"def": 110,
+"hp": 50,
+"spa": 160,
+"spd": 110,
+"spe": 110
+})
+abilities = Dictionary[String, ExtResource("1_ubljp")]({
+"0": ExtResource("2_yj4k1")
+})
+weight_kg = 27.8
+height_m = 1.1
+color = "Pink"
+gender = "N"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray()
+base_species = "Diancie"
+forme = "Mega"
+other_formes = PackedStringArray()
+required_item = "Diancite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "OU"
+pending_callbacks = PackedStringArray()
+id = &"dianciemega"
+name = "Diancie-Mega"
+num = 719
+is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

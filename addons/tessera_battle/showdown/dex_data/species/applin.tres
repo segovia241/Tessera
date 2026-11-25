@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cj8iiaide35gl"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_k8kgx"]
+[ext_resource type="Resource" uid="uid://dyrkc40oevpvr" path="res://addons/tessera_battle/showdown/dex_data/abilities/ripen.tres" id="2_b5kqk"]
+[ext_resource type="Resource" uid="uid://gu3urw0t30wl" path="res://addons/tessera_battle/showdown/dex_data/abilities/gluttony.tres" id="3_mb0ib"]
+[ext_resource type="Resource" uid="uid://83pxhdsthlio" path="res://addons/tessera_battle/showdown/dex_data/abilities/bulletproof.tres" id="4_ex05v"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="5_vrdki"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="6_p8ekc"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="7_wq1qd"]
+[ext_resource type="Resource" uid="uid://ygi7sjc5pkpo" path="res://addons/tessera_battle/showdown/dex_data/types/grass.tres" id="8_ksmrj"]
+[ext_resource type="Resource" uid="uid://cjn3vc6m66oge" path="res://addons/tessera_battle/showdown/dex_data/types/dragon.tres" id="9_lstro"]
+
+[resource]
+script = ExtResource("6_p8ekc")
+types = Array[ExtResource("7_wq1qd")]([ExtResource("8_ksmrj"), ExtResource("9_lstro")])
+base_stats = Dictionary[String, int]({
+"atk": 40,
+"def": 80,
+"hp": 40,
+"spa": 40,
+"spd": 40,
+"spe": 20
+})
+abilities = Dictionary[String, ExtResource("1_k8kgx")]({
+"0": ExtResource("2_b5kqk"),
+"1": ExtResource("3_mb0ib"),
+"H": ExtResource("4_ex05v")
+})
+weight_kg = 0.5
+height_m = 0.2
+color = "Green"
+egg_groups = PackedStringArray("Grass", "Dragon")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Flapple", "Appletun", "Dipplin")
+tier = "LC"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"astonish": PackedStringArray("9L1", "8L1"),
+&"attract": PackedStringArray("8M"),
+&"defensecurl": PackedStringArray("9E", "8E"),
+&"dracometeor": PackedStringArray("8T"),
+&"grassyglide": PackedStringArray("8T"),
+&"pounce": PackedStringArray("9M"),
+&"recycle": PackedStringArray("9E", "8E"),
+&"rollout": PackedStringArray("9E", "8E"),
+&"suckerpunch": PackedStringArray("9E", "8E"),
+&"terablast": PackedStringArray("9M"),
+&"withdraw": PackedStringArray("9L1", "8L1")
+})
+pending_callbacks = PackedStringArray()
+id = &"applin"
+name = "Applin"
+num = 840
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

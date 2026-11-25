@@ -1,0 +1,26 @@
+[gd_resource type="Resource" format=3 uid="uid://bqsi2b4y0cj8t"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_0fe13"]
+[ext_resource type="Script" uid="uid://4ok7j7t7307n" path="res://addons/tessera_battle/showdown/dex/moves/corrosivegas.gd" id="2_b2mxy"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_7apqp"]
+[ext_resource type="Resource" uid="uid://bvsysf6edgi1q" path="res://addons/tessera_battle/showdown/dex_data/types/poison.tres" id="4_5fiug"]
+
+[resource]
+script = ExtResource("2_b2mxy")
+type = ExtResource("4_5fiug")
+pp = 40
+target = "allAdjacent"
+flags = PackedStringArray("protect", "reflectable", "mirror", "allyanim", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"corrosivegas"
+name = "Corrosive Gas"
+num = 810
+is_nonstandard = "Unobtainable"
+key_order = {
+"flags": PackedStringArray("protect", "reflectable", "mirror", "allyanim", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "target", "type")

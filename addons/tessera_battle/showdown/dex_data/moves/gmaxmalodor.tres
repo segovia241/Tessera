@@ -1,0 +1,35 @@
+[gd_resource type="Resource" format=3 uid="uid://bbnut37rascox"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_7w7mq"]
+[ext_resource type="Script" uid="uid://dw04ssw7isk3q" path="res://addons/tessera_battle/showdown/dex/moves/gmaxmalodor.gd" id="2_day56"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_4dpk4"]
+[ext_resource type="Resource" uid="uid://bvsysf6edgi1q" path="res://addons/tessera_battle/showdown/dex_data/types/poison.tres" id="4_2lv6x"]
+
+[sub_resource type="Resource" id="Resource_dyuvr"]
+script = ExtResource("3_4dpk4")
+
+[resource]
+script = ExtResource("2_day56")
+type = ExtResource("4_2lv6x")
+category = "Physical"
+base_power = 10
+accuracy = 0
+always_hits = true
+target = "adjacentFoe"
+flags = PackedStringArray()
+self_effect = SubResource("Resource_dyuvr")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+is_max = true
+max_pokemon = "Garbodor"
+pending_callbacks = PackedStringArray()
+id = &"gmaxmalodor"
+name = "G-Max Malodor"
+num = 1000
+is_nonstandard = "Gmax"
+extra = {
+"contestType": "Cool"
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "isMax", "self", "target", "type", "contestType")

@@ -1,0 +1,33 @@
+[gd_resource type="Resource" format=3 uid="uid://debud8s28ewrt"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_qt5v5"]
+[ext_resource type="Script" uid="uid://cgl8me7a5nhe2" path="res://addons/tessera_battle/showdown/dex/moves/mindreader.gd" id="2_mt5ex"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_4p8l6"]
+[ext_resource type="Resource" uid="uid://l3a2mns5bpd1" path="res://addons/tessera_battle/showdown/dex_data/types/normal.tres" id="4_tcehb"]
+
+[resource]
+script = ExtResource("2_mt5ex")
+type = ExtResource("4_tcehb")
+accuracy = 0
+always_hits = true
+flags = PackedStringArray("protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"spa": 1
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"mindreader"
+name = "Mind Reader"
+num = 170
+is_nonstandard = "Past"
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

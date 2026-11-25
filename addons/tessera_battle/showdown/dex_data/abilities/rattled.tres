@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://e8xdcop1b6di"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_v2lie"]
+[ext_resource type="Script" uid="uid://cbs8chl4dglog" path="res://addons/tessera_battle/showdown/dex/abilities/rattled.gd" id="2_uio8k"]
+
+[resource]
+script = ExtResource("2_uio8k")
+rating = 1.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"rattled"
+name = "Rattled"
+num = 155
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://cb7um3qqwts71"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_vkvl1"]
+[ext_resource type="Script" uid="uid://kqn10c0ikruw" path="res://addons/tessera_battle/showdown/dex/items/scizorite.gd" id="2_500hp"]
+
+[resource]
+script = ExtResource("2_500hp")
+mega_stone = Dictionary[String, String]({
+"Scizor": "Scizor-Mega"
+})
+item_user = PackedStringArray("Scizor")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"scizorite"
+name = "Scizorite"
+num = 670
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"spritenum": 605.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

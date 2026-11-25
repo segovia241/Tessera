@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://b0xjjfi0spehj"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_wmr3f"]
+[ext_resource type="Resource" uid="uid://mbngm3uur3g1" path="res://addons/tessera_battle/showdown/dex_data/abilities/multitype.tres" id="2_8yall"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_584ij"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_4s5bg"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_gokls"]
+[ext_resource type="Resource" uid="uid://bwj8n2aq2gqol" path="res://addons/tessera_battle/showdown/dex_data/types/fire.tres" id="6_sulnj"]
+
+[resource]
+script = ExtResource("4_4s5bg")
+types = Array[ExtResource("5_gokls")]([ExtResource("6_sulnj")])
+base_stats = Dictionary[String, int]({
+"atk": 120,
+"def": 120,
+"hp": 120,
+"spa": 120,
+"spd": 120,
+"spe": 120
+})
+abilities = Dictionary[String, ExtResource("1_wmr3f")]({
+"0": ExtResource("2_8yall")
+})
+weight_kg = 320.0
+height_m = 3.2
+color = "White"
+gender = "N"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray()
+base_species = "Arceus"
+forme = "Fire"
+other_formes = PackedStringArray()
+changes_from = "Arceus"
+required_items = PackedStringArray("Flame Plate", "Firium Z")
+evos = PackedStringArray()
+learnset_data = {
+"eventOnly": true
+}
+pending_callbacks = PackedStringArray()
+id = &"arceusfire"
+name = "Arceus-Fire"
+num = 493
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItems", "changesFrom")

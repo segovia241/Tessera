@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://xkeph8yb6ycu"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_bq3xo"]
+[ext_resource type="Script" uid="uid://cmryyb5knx5lk" path="res://addons/tessera_battle/showdown/dex/abilities/wellbakedbody.gd" id="2_noodt"]
+
+[resource]
+script = ExtResource("2_noodt")
+rating = 3.5
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"wellbakedbody"
+name = "Well-Baked Body"
+num = 273
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

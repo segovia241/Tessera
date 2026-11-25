@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://bre6ahfsxi33b"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_6g83l"]
+[ext_resource type="Script" uid="uid://d3o762y1f4m" path="res://addons/tessera_battle/showdown/dex/abilities/windpower.gd" id="2_eq03x"]
+
+[resource]
+script = ExtResource("2_eq03x")
+rating = 1.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onDamagingHitOrder": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"windpower"
+name = "Wind Power"
+num = 277
+raw_keys = PackedStringArray("onDamagingHitOrder", "flags", "name", "rating", "num")

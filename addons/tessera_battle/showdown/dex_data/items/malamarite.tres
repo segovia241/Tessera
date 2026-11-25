@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://cq5oo4lyy67qh"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_0f2ji"]
+[ext_resource type="Script" uid="uid://clenqqiwne5on" path="res://addons/tessera_battle/showdown/dex/items/malamarite.gd" id="2_mctxa"]
+
+[resource]
+script = ExtResource("2_mctxa")
+mega_stone = Dictionary[String, String]({
+"Malamar": "Malamar-Mega"
+})
+item_user = PackedStringArray("Malamar")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"malamarite"
+name = "Malamarite"
+num = 2580
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 563.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

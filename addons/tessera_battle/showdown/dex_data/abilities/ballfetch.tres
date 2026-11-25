@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://bnjxw357lq2fr"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_5l4cj"]
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="2_2q3ip"]
+
+[resource]
+script = ExtResource("2_2q3ip")
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"ballfetch"
+name = "Ball Fetch"
+num = 237
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

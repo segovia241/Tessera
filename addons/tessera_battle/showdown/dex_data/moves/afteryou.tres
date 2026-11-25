@@ -1,0 +1,33 @@
+[gd_resource type="Resource" format=3 uid="uid://cejolkvs05h7b"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_ynyxo"]
+[ext_resource type="Script" uid="uid://jynyfgdicue3" path="res://addons/tessera_battle/showdown/dex/moves/afteryou.gd" id="2_17y2w"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_iwq5b"]
+[ext_resource type="Resource" uid="uid://l3a2mns5bpd1" path="res://addons/tessera_battle/showdown/dex_data/types/normal.tres" id="4_eipob"]
+
+[resource]
+script = ExtResource("2_17y2w")
+type = ExtResource("4_eipob")
+accuracy = 0
+always_hits = true
+pp = 15
+flags = PackedStringArray("bypasssub", "allyanim")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"spe": 1
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"afteryou"
+name = "After You"
+num = 495
+extra = {
+"contestType": "Cute"
+}
+key_order = {
+"flags": PackedStringArray("bypasssub", "allyanim")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

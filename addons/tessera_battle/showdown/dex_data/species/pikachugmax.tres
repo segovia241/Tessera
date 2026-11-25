@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://5qd4ruky5pit"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_77q7f"]
+[ext_resource type="Resource" uid="uid://dsltytilbtpas" path="res://addons/tessera_battle/showdown/dex_data/abilities/static.tres" id="2_dkb87"]
+[ext_resource type="Resource" uid="uid://behltnx6s4wnb" path="res://addons/tessera_battle/showdown/dex_data/abilities/lightningrod.tres" id="3_ei46d"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="4_3w5a3"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="5_aikgd"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="6_jsaoa"]
+[ext_resource type="Resource" uid="uid://ceg650odm4exf" path="res://addons/tessera_battle/showdown/dex_data/types/electric.tres" id="7_yqw2k"]
+
+[resource]
+script = ExtResource("5_aikgd")
+types = Array[ExtResource("6_jsaoa")]([ExtResource("7_yqw2k")])
+base_stats = Dictionary[String, int]({
+"atk": 55,
+"def": 40,
+"hp": 35,
+"spa": 50,
+"spd": 50,
+"spe": 90
+})
+abilities = Dictionary[String, ExtResource("1_77q7f")]({
+"0": ExtResource("2_dkb87"),
+"H": ExtResource("3_ei46d")
+})
+height_m = 21.0
+color = "Yellow"
+egg_groups = PackedStringArray("Field", "Fairy")
+tags = PackedStringArray()
+base_species = "Pikachu"
+forme = "Gmax"
+other_formes = PackedStringArray()
+changes_from = "Pikachu"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"pikachugmax"
+name = "Pikachu-Gmax"
+num = 25
+is_nonstandard = "Past"
+extra = {
+"placeholderFor": "Pikachu"
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom", "placeholderFor")

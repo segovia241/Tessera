@@ -1,0 +1,35 @@
+[gd_resource type="Resource" format=3 uid="uid://djaxxf4avuc7s"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_v3u54"]
+[ext_resource type="Script" uid="uid://n2gcqhwxuujd" path="res://addons/tessera_battle/showdown/dex/moves/maxflare.gd" id="2_cv2ty"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_rqe2o"]
+[ext_resource type="Resource" uid="uid://bwj8n2aq2gqol" path="res://addons/tessera_battle/showdown/dex_data/types/fire.tres" id="4_y5s2j"]
+
+[sub_resource type="Resource" id="Resource_i4dkd"]
+script = ExtResource("3_rqe2o")
+
+[resource]
+script = ExtResource("2_cv2ty")
+type = ExtResource("4_y5s2j")
+category = "Physical"
+base_power = 100
+accuracy = 0
+always_hits = true
+pp = 10
+target = "adjacentFoe"
+flags = PackedStringArray()
+self_effect = SubResource("Resource_i4dkd")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+is_max = true
+pending_callbacks = PackedStringArray()
+id = &"maxflare"
+name = "Max Flare"
+num = 757
+is_nonstandard = "Past"
+extra = {
+"contestType": "Cool"
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "isMax", "self", "target", "type", "contestType")

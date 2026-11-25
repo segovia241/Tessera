@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://cjmmjcx6gqsme"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_vk8dj"]
+[ext_resource type="Script" uid="uid://4qlfoxmgejq6" path="res://addons/tessera_battle/showdown/dex/abilities/flamebody.gd" id="2_01g53"]
+
+[resource]
+script = ExtResource("2_01g53")
+rating = 2.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"flamebody"
+name = "Flame Body"
+num = 49
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

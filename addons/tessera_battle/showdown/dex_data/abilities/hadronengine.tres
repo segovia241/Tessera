@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://dhxw5jjdivlu5"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_tu87g"]
+[ext_resource type="Script" uid="uid://dbcikd8icln7x" path="res://addons/tessera_battle/showdown/dex/abilities/hadronengine.gd" id="2_ptbmm"]
+
+[resource]
+script = ExtResource("2_ptbmm")
+rating = 4.5
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifySpAPriority": 5
+})
+pending_callbacks = PackedStringArray()
+id = &"hadronengine"
+name = "Hadron Engine"
+num = 289
+raw_keys = PackedStringArray("onModifySpAPriority", "flags", "name", "rating", "num")

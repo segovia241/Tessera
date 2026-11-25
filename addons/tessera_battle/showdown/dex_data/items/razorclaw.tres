@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://dhu6hkb4uicdb"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_pwqlt"]
+[ext_resource type="Script" uid="uid://ba4qkuyh2g53i" path="res://addons/tessera_battle/showdown/dex/items/razorclaw.gd" id="2_ri8fv"]
+
+[resource]
+script = ExtResource("2_ri8fv")
+fling = {
+"basePower": 80.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"razorclaw"
+name = "Razor Claw"
+num = 326
+gen = 4
+extra = {
+"spritenum": 382.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen")

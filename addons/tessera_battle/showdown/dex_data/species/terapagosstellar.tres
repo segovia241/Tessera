@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bbc2qliigg005"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_tj41a"]
+[ext_resource type="Resource" uid="uid://bkknv3e36vyll" path="res://addons/tessera_battle/showdown/dex_data/abilities/teraformzero.tres" id="2_2gt7w"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_oq03f"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_dmrlt"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_3q3pd"]
+[ext_resource type="Resource" uid="uid://l3a2mns5bpd1" path="res://addons/tessera_battle/showdown/dex_data/types/normal.tres" id="6_qxupx"]
+
+[resource]
+script = ExtResource("4_dmrlt")
+types = Array[ExtResource("5_3q3pd")]([ExtResource("6_qxupx")])
+base_stats = Dictionary[String, int]({
+"atk": 105,
+"def": 110,
+"hp": 160,
+"spa": 130,
+"spd": 110,
+"spe": 85
+})
+abilities = Dictionary[String, ExtResource("1_tj41a")]({
+"0": ExtResource("2_2gt7w")
+})
+weight_kg = 77.0
+height_m = 1.7
+color = "Blue"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray()
+base_species = "Terapagos"
+forme = "Stellar"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+required_tera_type = "Stellar"
+evos = PackedStringArray()
+tier = "Uber"
+doubles_tier = "DUber"
+nat_dex_tier = "Uber"
+pending_callbacks = PackedStringArray()
+id = &"terapagosstellar"
+name = "Terapagos-Stellar"
+num = 1024
+extra = {
+"battleOnly": "Terapagos"
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "battleOnly", "requiredTeraType")

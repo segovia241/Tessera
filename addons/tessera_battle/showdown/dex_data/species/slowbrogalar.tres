@@ -1,0 +1,166 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://kq3p0glwwo6a"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_punp4"]
+[ext_resource type="Resource" uid="uid://b5mfa3f7jie6o" path="res://addons/tessera_battle/showdown/dex_data/abilities/quickdraw.tres" id="2_73bkp"]
+[ext_resource type="Resource" uid="uid://dxwwxl1ovk22j" path="res://addons/tessera_battle/showdown/dex_data/abilities/owntempo.tres" id="3_re2xd"]
+[ext_resource type="Resource" uid="uid://ngr08al5r34j" path="res://addons/tessera_battle/showdown/dex_data/abilities/regenerator.tres" id="4_w4atj"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="5_pevgn"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="6_hl31d"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="7_stic0"]
+[ext_resource type="Resource" uid="uid://bvsysf6edgi1q" path="res://addons/tessera_battle/showdown/dex_data/types/poison.tres" id="8_nxkpf"]
+[ext_resource type="Resource" uid="uid://b0hvavg5d4c3w" path="res://addons/tessera_battle/showdown/dex_data/types/psychic.tres" id="9_x3cic"]
+
+[resource]
+script = ExtResource("6_hl31d")
+types = Array[ExtResource("7_stic0")]([ExtResource("8_nxkpf"), ExtResource("9_x3cic")])
+base_stats = Dictionary[String, int]({
+"atk": 100,
+"def": 95,
+"hp": 95,
+"spa": 100,
+"spd": 70,
+"spe": 30
+})
+abilities = Dictionary[String, ExtResource("1_punp4")]({
+"0": ExtResource("2_73bkp"),
+"1": ExtResource("3_re2xd"),
+"H": ExtResource("4_w4atj")
+})
+weight_kg = 70.5
+height_m = 1.6
+color = "Pink"
+egg_groups = PackedStringArray("Monster", "Water 1")
+tags = PackedStringArray()
+base_species = "Slowbro"
+forme = "Galar"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Slowpoke-Galar"
+evos = PackedStringArray()
+evo_type = "useItem"
+evo_item = "Galarica Cuff"
+tier = "PU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acid": PackedStringArray("9L1", "8L1"),
+&"acidspray": PackedStringArray("9M"),
+&"amnesia": PackedStringArray("9M", "9L27", "8M", "8L27"),
+&"attract": PackedStringArray("8M"),
+&"avalanche": PackedStringArray("9M", "8M"),
+&"blizzard": PackedStringArray("9M", "8M"),
+&"bodypress": PackedStringArray("9M"),
+&"bodyslam": PackedStringArray("9M", "8M"),
+&"brickbreak": PackedStringArray("9M", "8M"),
+&"brine": PackedStringArray("8M"),
+&"brutalswing": PackedStringArray("8M"),
+&"bulldoze": PackedStringArray("9M", "8M"),
+&"calmmind": PackedStringArray("9M", "8M"),
+&"chillingwater": PackedStringArray("9M"),
+&"confusion": PackedStringArray("9L12", "8L12"),
+&"curse": PackedStringArray("9M", "9L1", "8L1"),
+&"dig": PackedStringArray("9M", "8M"),
+&"disable": PackedStringArray("9L15", "8L15"),
+&"dive": PackedStringArray("8M"),
+&"doubleedge": PackedStringArray("9M"),
+&"drainpunch": PackedStringArray("9M", "8M"),
+&"earthquake": PackedStringArray("9M", "8M"),
+&"endure": PackedStringArray("9M", "8M"),
+&"expandingforce": PackedStringArray("9M", "8T"),
+&"facade": PackedStringArray("9M", "8M"),
+&"fireblast": PackedStringArray("9M", "8M"),
+&"flamethrower": PackedStringArray("9M", "8M"),
+&"fling": PackedStringArray("9M", "8M"),
+&"focusblast": PackedStringArray("9M", "8M"),
+&"foulplay": PackedStringArray("9M", "8M"),
+&"futuresight": PackedStringArray("8M"),
+&"gigaimpact": PackedStringArray("9M", "8M"),
+&"grassknot": PackedStringArray("9M", "8M"),
+&"growl": PackedStringArray("9L1", "8L1"),
+&"gunkshot": PackedStringArray("9M"),
+&"hail": PackedStringArray("8M"),
+&"haze": PackedStringArray("9M"),
+&"headbutt": PackedStringArray("9L21", "8L21"),
+&"healpulse": PackedStringArray("9L45", "8L45"),
+&"helpinghand": PackedStringArray("9M"),
+&"hydropump": PackedStringArray("9M", "8M"),
+&"hyperbeam": PackedStringArray("9M", "8M"),
+&"icebeam": PackedStringArray("9M", "8M"),
+&"icefang": PackedStringArray("9M"),
+&"icepunch": PackedStringArray("9M", "8M"),
+&"icywind": PackedStringArray("9M", "8M"),
+&"imprison": PackedStringArray("9M", "8M"),
+&"irondefense": PackedStringArray("9M", "8M"),
+&"irontail": PackedStringArray("8M"),
+&"lightscreen": PackedStringArray("9M", "8M"),
+&"liquidation": PackedStringArray("9M", "8M"),
+&"megakick": PackedStringArray("8M"),
+&"megapunch": PackedStringArray("8M"),
+&"metronome": PackedStringArray("9M"),
+&"muddywater": PackedStringArray("9M", "8M"),
+&"mudshot": PackedStringArray("9M", "8M"),
+&"nastyplot": PackedStringArray("9M", "8M"),
+&"payday": PackedStringArray("8M"),
+&"poisonjab": PackedStringArray("9M", "8M"),
+&"powergem": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M", "8M"),
+&"psybeam": PackedStringArray("9M"),
+&"psychic": PackedStringArray("9M", "9L36", "8M", "8L36"),
+&"psychicterrain": PackedStringArray("9M", "8M"),
+&"psychup": PackedStringArray("9M", "9L39", "8L39"),
+&"psyshock": PackedStringArray("9M", "8M"),
+&"raindance": PackedStringArray("9M", "9L42", "8M", "8L42"),
+&"razorshell": PackedStringArray("8M"),
+&"rest": PackedStringArray("9M", "8M"),
+&"rockblast": PackedStringArray("9M"),
+&"round": PackedStringArray("8M"),
+&"safeguard": PackedStringArray("8M"),
+&"sandstorm": PackedStringArray("9M"),
+&"scald": PackedStringArray("8M"),
+&"scaryface": PackedStringArray("9M"),
+&"shadowball": PackedStringArray("9M", "8M"),
+&"shellsidearm": PackedStringArray("9L0", "8L0"),
+&"skillswap": PackedStringArray("9M", "8M"),
+&"slackoff": PackedStringArray("9L33", "8L33"),
+&"sleeptalk": PackedStringArray("9M", "8M"),
+&"sludgebomb": PackedStringArray("9M", "8M"),
+&"sludgewave": PackedStringArray("9M", "8M"),
+&"smackdown": PackedStringArray("9M"),
+&"snore": PackedStringArray("8M"),
+&"snowscape": PackedStringArray("9M"),
+&"storedpower": PackedStringArray("9M", "8M"),
+&"substitute": PackedStringArray("9M", "8M"),
+&"sunnyday": PackedStringArray("9M", "8M"),
+&"surf": PackedStringArray("9M", "9L30", "8M", "8L30"),
+&"swift": PackedStringArray("9M", "8M"),
+&"tackle": PackedStringArray("9L1", "8L1"),
+&"takedown": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thunderwave": PackedStringArray("9M", "8M"),
+&"toxic": PackedStringArray("9M"),
+&"triattack": PackedStringArray("8M"),
+&"trick": PackedStringArray("9M", "8M"),
+&"trickroom": PackedStringArray("9M", "8M"),
+&"venoshock": PackedStringArray("9M", "8M"),
+&"waterfall": PackedStringArray("9M"),
+&"watergun": PackedStringArray("8L1"),
+&"waterpulse": PackedStringArray("9M", "9L18", "8L18"),
+&"weatherball": PackedStringArray("9M", "8M"),
+&"whirlpool": PackedStringArray("9M", "8M"),
+&"withdraw": PackedStringArray("9L1", "8L1"),
+&"wonderroom": PackedStringArray("8M"),
+&"yawn": PackedStringArray("9L9", "8L9"),
+&"zenheadbutt": PackedStringArray("9M", "9L24", "8M", "8L24")
+})
+pokemon_go = {
+"encounters": ["wild"]
+}
+pending_callbacks = PackedStringArray()
+id = &"slowbrogalar"
+name = "Slowbro-Galar"
+num = 80
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups")

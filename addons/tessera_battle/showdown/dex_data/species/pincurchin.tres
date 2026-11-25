@@ -1,0 +1,107 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://crl33koxp156r"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_0te1h"]
+[ext_resource type="Resource" uid="uid://behltnx6s4wnb" path="res://addons/tessera_battle/showdown/dex_data/abilities/lightningrod.tres" id="2_cv3ki"]
+[ext_resource type="Resource" uid="uid://1b220g55owqh" path="res://addons/tessera_battle/showdown/dex_data/abilities/electricsurge.tres" id="3_f2pu2"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="4_qgdqg"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="5_ouayi"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="6_mtble"]
+[ext_resource type="Resource" uid="uid://ceg650odm4exf" path="res://addons/tessera_battle/showdown/dex_data/types/electric.tres" id="7_hfwo4"]
+
+[resource]
+script = ExtResource("5_ouayi")
+types = Array[ExtResource("6_mtble")]([ExtResource("7_hfwo4")])
+base_stats = Dictionary[String, int]({
+"atk": 101,
+"def": 95,
+"hp": 48,
+"spa": 91,
+"spd": 85,
+"spe": 15
+})
+abilities = Dictionary[String, ExtResource("1_0te1h")]({
+"0": ExtResource("2_cv3ki"),
+"H": ExtResource("3_f2pu2")
+})
+weight_kg = 1.0
+height_m = 0.3
+color = "Purple"
+egg_groups = PackedStringArray("Water 1", "Amorphous")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acupressure": PackedStringArray("9L55", "8L55"),
+&"assurance": PackedStringArray("8M"),
+&"attract": PackedStringArray("8M"),
+&"bodyslam": PackedStringArray("9M"),
+&"brine": PackedStringArray("8M"),
+&"bubblebeam": PackedStringArray("9L25", "8L25"),
+&"charge": PackedStringArray("9M", "9L10", "8L10"),
+&"chargebeam": PackedStringArray("9M"),
+&"chillingwater": PackedStringArray("9M"),
+&"curse": PackedStringArray("9M", "9L35", "8L35"),
+&"discharge": PackedStringArray("9L60", "8L60"),
+&"electricterrain": PackedStringArray("9M", "9L40", "8M", "8L40"),
+&"electroball": PackedStringArray("9M"),
+&"electroweb": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M", "8M"),
+&"facade": PackedStringArray("9M", "8M"),
+&"furyattack": PackedStringArray("9L15", "8L15"),
+&"gigaimpact": PackedStringArray("9M"),
+&"hex": PackedStringArray("9M", "8M"),
+&"hydropump": PackedStringArray("9M", "8M"),
+&"hyperbeam": PackedStringArray("9M"),
+&"liquidation": PackedStringArray("9M", "8M"),
+&"memento": PackedStringArray("9E", "8E"),
+&"muddywater": PackedStringArray("9M", "8M"),
+&"painsplit": PackedStringArray("9M"),
+&"payback": PackedStringArray("8M"),
+&"peck": PackedStringArray("9L1", "8L1"),
+&"pinmissile": PackedStringArray("8M"),
+&"poisonjab": PackedStringArray("9M", "9L45", "8M", "8L45"),
+&"protect": PackedStringArray("9M", "8M"),
+&"raindance": PackedStringArray("9M", "8M"),
+&"recover": PackedStringArray("9L30", "8L30"),
+&"rest": PackedStringArray("9M", "8M"),
+&"reversal": PackedStringArray("9M", "8M"),
+&"risingvoltage": PackedStringArray("8T"),
+&"round": PackedStringArray("8M"),
+&"scald": PackedStringArray("9M", "8M"),
+&"selfdestruct": PackedStringArray("8M"),
+&"sleeptalk": PackedStringArray("9M", "8M"),
+&"snore": PackedStringArray("8M"),
+&"spark": PackedStringArray("9L20", "8L20"),
+&"spikes": PackedStringArray("9M", "8M"),
+&"substitute": PackedStringArray("9M", "8M"),
+&"suckerpunch": PackedStringArray("9E", "8E"),
+&"supercellslam": PackedStringArray("9M"),
+&"surf": PackedStringArray("9M", "8M"),
+&"swift": PackedStringArray("9M"),
+&"takedown": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"throatchop": PackedStringArray("9M", "8M"),
+&"thunder": PackedStringArray("9M", "8M"),
+&"thunderbolt": PackedStringArray("9M", "8M"),
+&"thundershock": PackedStringArray("9L1", "8L1"),
+&"thunderwave": PackedStringArray("9M", "8M"),
+&"toxicspikes": PackedStringArray("9M", "8M"),
+&"venomdrench": PackedStringArray("8M"),
+&"venoshock": PackedStringArray("9M", "8M"),
+&"watergun": PackedStringArray("9L5", "8L5"),
+&"wildcharge": PackedStringArray("9M"),
+&"zingzap": PackedStringArray("9L50", "8L50")
+})
+pending_callbacks = PackedStringArray()
+id = &"pincurchin"
+name = "Pincurchin"
+num = 871
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://d22gadhaoq0oi"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_3fm3v"]
+[ext_resource type="Script" uid="uid://cxw85goeo2gjf" path="res://addons/tessera_battle/showdown/dex/items/loadeddice.gd" id="2_njfuv"]
+
+[resource]
+script = ExtResource("2_njfuv")
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"loadeddice"
+name = "Loaded Dice"
+num = 1886
+gen = 9
+extra = {
+"spritenum": 751.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen")

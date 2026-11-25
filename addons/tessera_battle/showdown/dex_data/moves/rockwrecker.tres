@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://c5mscjs8id5rs"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_e7yv3"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_battle/showdown/data/battle_move.gd" id="2_ah681"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_p27s7"]
+[ext_resource type="Resource" uid="uid://cq8yjojf4ydts" path="res://addons/tessera_battle/showdown/dex_data/types/rock.tres" id="4_u8k4n"]
+
+[sub_resource type="Resource" id="Resource_43ps1"]
+script = ExtResource("3_p27s7")
+volatile_status = "mustrecharge"
+
+[resource]
+script = ExtResource("2_ah681")
+type = ExtResource("4_u8k4n")
+category = "Physical"
+base_power = 150
+accuracy = 90
+flags = PackedStringArray("recharge", "protect", "mirror", "metronome", "bullet")
+self_effect = SubResource("Resource_43ps1")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"rockwrecker"
+name = "Rock Wrecker"
+num = 439
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("recharge", "protect", "mirror", "metronome", "bullet")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "self", "target", "type", "contestType")

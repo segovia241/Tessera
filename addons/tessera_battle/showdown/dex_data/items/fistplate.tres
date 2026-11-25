@@ -1,0 +1,23 @@
+[gd_resource type="Resource" format=3 uid="uid://djl2m50kkyala"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_jfb7x"]
+[ext_resource type="Script" uid="uid://c7pao5fm3ap8g" path="res://addons/tessera_battle/showdown/dex/items/fistplate.gd" id="2_4bn7h"]
+
+[resource]
+script = ExtResource("2_4bn7h")
+item_user = PackedStringArray()
+forced_forme = "Arceus-Fighting"
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 15
+})
+pending_callbacks = PackedStringArray()
+id = &"fistplate"
+name = "Fist Plate"
+num = 303
+gen = 4
+extra = {
+"onPlate": "Fighting",
+"spritenum": 143.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onPlate", "onBasePowerPriority", "forcedForme", "num", "gen")

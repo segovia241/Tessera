@@ -1,0 +1,43 @@
+[gd_resource type="Resource" format=3 uid="uid://bfav2epmgque0"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_2qyeq"]
+[ext_resource type="Script" uid="uid://cnu5vtnrmfxkm" path="res://addons/tessera_battle/showdown/data/battle_condition.gd" id="2_4u2q4"]
+[ext_resource type="Script" uid="uid://bse0ejegun35f" path="res://addons/tessera_battle/showdown/dex/moves/silktrap.gd" id="3_xoxw4"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="4_lpxe3"]
+[ext_resource type="Resource" uid="uid://h6ebuoy7kye5" path="res://addons/tessera_battle/showdown/dex_data/types/bug.tres" id="5_yo4y6"]
+
+[sub_resource type="Resource" id="Resource_g4kko"]
+script = ExtResource("2_4u2q4")
+duration = 1
+event_priorities = Dictionary[StringName, int]({
+&"onTryHitPriority": 3
+})
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onTryHitPriority")
+
+[resource]
+script = ExtResource("3_xoxw4")
+type = ExtResource("5_yo4y6")
+accuracy = 0
+always_hits = true
+pp = 10
+priority = 4
+target = "self"
+flags = PackedStringArray()
+volatile_status = "silktrap"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_g4kko")
+pending_callbacks = PackedStringArray()
+id = &"silktrap"
+name = "Silk Trap"
+num = 852
+extra = {
+"stallingMove": true
+}
+key_order = {
+"condition": PackedStringArray("duration", "onTryHitPriority")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "stallingMove", "volatileStatus", "condition", "target", "type")

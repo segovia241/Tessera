@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cnrjoorm1n42a"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_bb1og"]
+[ext_resource type="Resource" uid="uid://3yv6v7ineyd7" path="res://addons/tessera_battle/showdown/dex_data/abilities/spicyspray.tres" id="2_tlfeu"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_6bs1o"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_xkaja"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_am4lb"]
+[ext_resource type="Resource" uid="uid://ygi7sjc5pkpo" path="res://addons/tessera_battle/showdown/dex_data/types/grass.tres" id="6_fjc8v"]
+[ext_resource type="Resource" uid="uid://bwj8n2aq2gqol" path="res://addons/tessera_battle/showdown/dex_data/types/fire.tres" id="7_7xrdq"]
+
+[resource]
+script = ExtResource("4_xkaja")
+types = Array[ExtResource("5_am4lb")]([ExtResource("6_fjc8v"), ExtResource("7_7xrdq")])
+base_stats = Dictionary[String, int]({
+"atk": 138,
+"def": 85,
+"hp": 65,
+"spa": 138,
+"spd": 85,
+"spe": 75
+})
+abilities = Dictionary[String, ExtResource("1_bb1og")]({
+"0": ExtResource("2_tlfeu")
+})
+weight_kg = 22.0
+height_m = 1.2
+color = "Green"
+egg_groups = PackedStringArray("Grass")
+tags = PackedStringArray()
+base_species = "Scovillain"
+forme = "Mega"
+other_formes = PackedStringArray()
+required_item = "Scovillainite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"scovillainmega"
+name = "Scovillain-Mega"
+num = 952
+is_nonstandard = "Future"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

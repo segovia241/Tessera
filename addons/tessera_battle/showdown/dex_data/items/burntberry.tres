@@ -1,0 +1,25 @@
+[gd_resource type="Resource" format=3 uid="uid://dggcpmm1rw3v7"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_6bgpv"]
+[ext_resource type="Script" uid="uid://q1y18lmsm4l0" path="res://addons/tessera_battle/showdown/dex/items/burntberry.gd" id="2_b0udv"]
+
+[resource]
+script = ExtResource("2_b0udv")
+is_berry = true
+natural_gift_power = 80
+natural_gift_type = "Ice"
+item_user = PackedStringArray()
+tags = PackedStringArray("True Past")
+pending_callbacks = PackedStringArray()
+id = &"burntberry"
+name = "Burnt Berry"
+num = 153
+gen = 2
+is_nonstandard = "Past"
+extra = {
+"spritenum": 13.0
+}
+key_order = {
+"naturalGift": PackedStringArray("basePower", "type")
+}
+raw_keys = PackedStringArray("name", "spritenum", "isBerry", "naturalGift", "num", "gen", "tags", "isNonstandard")

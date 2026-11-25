@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3 uid="uid://c1syb23yw45tp"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_2vcub"]
+[ext_resource type="Script" uid="uid://crfacln8vviad" path="res://addons/tessera_battle/showdown/dex/abilities/shedskin.gd" id="2_8812d"]
+
+[resource]
+script = ExtResource("2_8812d")
+rating = 3.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onResidualOrder": 5,
+&"onResidualSubOrder": 3
+})
+pending_callbacks = PackedStringArray()
+id = &"shedskin"
+name = "Shed Skin"
+num = 61
+raw_keys = PackedStringArray("onResidualOrder", "onResidualSubOrder", "flags", "name", "rating", "num")

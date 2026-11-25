@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://b4e2dpf083qnl"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_bn6c1"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_battle/showdown/data/battle_move.gd" id="2_q4vui"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_qdh28"]
+[ext_resource type="Resource" uid="uid://bwj8n2aq2gqol" path="res://addons/tessera_battle/showdown/dex_data/types/fire.tres" id="4_o3267"]
+
+[sub_resource type="Resource" id="Resource_bn0gx"]
+script = ExtResource("3_qdh28")
+chance = 10
+status = "brn"
+
+[resource]
+script = ExtResource("2_q4vui")
+type = ExtResource("4_o3267")
+category = "Physical"
+base_power = 75
+pp = 15
+flags = PackedStringArray("contact", "protect", "mirror", "punch", "metronome")
+secondaries = Array[ExtResource("3_qdh28")]([SubResource("Resource_bn0gx")])
+single_secondary = true
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"firepunch"
+name = "Fire Punch"
+num = 7
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "punch", "metronome"),
+"secondary": PackedStringArray("chance", "status")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" format=3 uid="uid://bw3mu6c5iva11"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_35slb"]
+[ext_resource type="Script" uid="uid://mt72tpqvvpv8" path="res://addons/tessera_battle/showdown/dex/abilities/propellertail.gd" id="2_fhknh"]
+
+[resource]
+script = ExtResource("2_fhknh")
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifyMovePriority": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"propellertail"
+name = "Propeller Tail"
+num = 239
+raw_keys = PackedStringArray("onModifyMovePriority", "flags", "name", "rating", "num")

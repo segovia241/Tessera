@@ -1,0 +1,132 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cnuen7jjonqip"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_hdxix"]
+[ext_resource type="Resource" uid="uid://dsb4ximbfrnyl" path="res://addons/tessera_battle/showdown/dex_data/abilities/pickup.tres" id="2_qo3nh"]
+[ext_resource type="Resource" uid="uid://c8kvhpl71qd6x" path="res://addons/tessera_battle/showdown/dex_data/abilities/frisk.tres" id="3_osykg"]
+[ext_resource type="Resource" uid="uid://brlqbcxscp0si" path="res://addons/tessera_battle/showdown/dex_data/abilities/insomnia.tres" id="4_bludl"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="5_15edi"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="6_phu5i"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="7_asdjy"]
+[ext_resource type="Resource" uid="uid://3dxosc4orqvr" path="res://addons/tessera_battle/showdown/dex_data/types/ghost.tres" id="8_qu0yd"]
+[ext_resource type="Resource" uid="uid://ygi7sjc5pkpo" path="res://addons/tessera_battle/showdown/dex_data/types/grass.tres" id="9_h7csu"]
+
+[resource]
+script = ExtResource("6_phu5i")
+types = Array[ExtResource("7_asdjy")]([ExtResource("8_qu0yd"), ExtResource("9_h7csu")])
+base_stats = Dictionary[String, int]({
+"atk": 100,
+"def": 122,
+"hp": 85,
+"spa": 58,
+"spd": 75,
+"spe": 54
+})
+abilities = Dictionary[String, ExtResource("1_hdxix")]({
+"0": ExtResource("2_qo3nh"),
+"1": ExtResource("3_osykg"),
+"H": ExtResource("4_bludl")
+})
+weight_kg = 39.0
+height_m = 1.7
+color = "Brown"
+egg_groups = PackedStringArray("Amorphous")
+tags = PackedStringArray()
+base_species = "Gourgeist"
+forme = "Super"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Pumpkaboo-Super"
+evos = PackedStringArray()
+evo_type = "trade"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"allyswitch": PackedStringArray("8M", "7T"),
+&"astonish": PackedStringArray("8L1", "7L1", "6L1"),
+&"attract": PackedStringArray("8M", "7M", "6M"),
+&"brutalswing": PackedStringArray("8M"),
+&"bulletseed": PackedStringArray("8M", "8L20", "7L26", "6L26"),
+&"chargebeam": PackedStringArray("7M", "6M"),
+&"confide": PackedStringArray("7M", "6M"),
+&"confuseray": PackedStringArray("8L1", "7L1", "6L1"),
+&"darkpulse": PackedStringArray("8M", "7M", "6M"),
+&"doubleteam": PackedStringArray("7M", "6M"),
+&"dreameater": PackedStringArray("7M", "6M"),
+&"endure": PackedStringArray("8M"),
+&"energyball": PackedStringArray("8M", "7M", "6M"),
+&"explosion": PackedStringArray("8L1", "7M", "7L1", "6M", "6L1"),
+&"facade": PackedStringArray("8M", "7M", "6M"),
+&"fireblast": PackedStringArray("8M", "7M", "6M"),
+&"flamecharge": PackedStringArray("7M", "6M"),
+&"flamethrower": PackedStringArray("8M", "7M", "6M"),
+&"flash": PackedStringArray("6M"),
+&"focusblast": PackedStringArray("8M", "7M", "6M"),
+&"foulplay": PackedStringArray("8M", "7T", "6T"),
+&"frustration": PackedStringArray("7M", "6M"),
+&"gigadrain": PackedStringArray("8M", "7T", "6T"),
+&"gigaimpact": PackedStringArray("8M", "7M", "6M"),
+&"grassknot": PackedStringArray("8M", "7M", "6M"),
+&"grassyglide": PackedStringArray("8T"),
+&"gyroball": PackedStringArray("8M", "7M", "6M"),
+&"hex": PackedStringArray("8M"),
+&"hiddenpower": PackedStringArray("7M", "6M"),
+&"hyperbeam": PackedStringArray("8M", "7M", "6M"),
+&"imprison": PackedStringArray("8M"),
+&"incinerate": PackedStringArray("6M"),
+&"leechseed": PackedStringArray("8L16", "7L20", "6L20"),
+&"lightscreen": PackedStringArray("8M", "7M", "6M"),
+&"magiccoat": PackedStringArray("7T", "6T"),
+&"moonblast": PackedStringArray("8L1"),
+&"mysticalfire": PackedStringArray("8M"),
+&"nastyplot": PackedStringArray("8M"),
+&"naturepower": PackedStringArray("7M", "6M"),
+&"painsplit": PackedStringArray("8L44", "7T", "7L42", "6T", "6L42"),
+&"phantomforce": PackedStringArray("8M", "8L48", "7L1", "6L1"),
+&"poltergeist": PackedStringArray("8T"),
+&"powerwhip": PackedStringArray("8M"),
+&"protect": PackedStringArray("8M", "7M", "6M"),
+&"psychic": PackedStringArray("8M", "7M", "6M"),
+&"razorleaf": PackedStringArray("8L12", "7L16", "6L16"),
+&"rest": PackedStringArray("8M", "7M", "6M"),
+&"return": PackedStringArray("7M", "6M"),
+&"rockslide": PackedStringArray("8M", "7M", "6M"),
+&"rocksmash": PackedStringArray("6M"),
+&"roleplay": PackedStringArray("7T", "6T"),
+&"round": PackedStringArray("8M", "7M", "6M"),
+&"safeguard": PackedStringArray("8M", "7M", "6M"),
+&"scaryface": PackedStringArray("8M", "8L24", "7L1", "6L4"),
+&"secretpower": PackedStringArray("6M"),
+&"seedbomb": PackedStringArray("8M", "8L32", "7T", "7L48", "6T", "6L48"),
+&"shadowball": PackedStringArray("8M", "8L36", "7M", "7L36", "6M", "6L36"),
+&"shadowsneak": PackedStringArray("8L1", "7L30", "6L30"),
+&"skillswap": PackedStringArray("8M", "7T", "6T"),
+&"skittersmack": PackedStringArray("8T"),
+&"sleeptalk": PackedStringArray("8M", "7M", "6M"),
+&"sludgebomb": PackedStringArray("8M", "7M", "6M"),
+&"snore": PackedStringArray("8M"),
+&"solarbeam": PackedStringArray("8M", "7M", "6M"),
+&"spite": PackedStringArray("7T", "6T"),
+&"substitute": PackedStringArray("8M", "7M", "6M"),
+&"sunnyday": PackedStringArray("8M", "7M", "6M"),
+&"swagger": PackedStringArray("7M", "6M"),
+&"synthesis": PackedStringArray("7T", "6T"),
+&"telekinesis": PackedStringArray("7T"),
+&"thief": PackedStringArray("8M", "7M", "6M"),
+&"toxic": PackedStringArray("7M", "6M"),
+&"trick": PackedStringArray("8M", "8L40", "7T", "7L1", "6T", "6L1"),
+&"trickortreat": PackedStringArray("8L1", "7L23", "6L6"),
+&"trickroom": PackedStringArray("8M", "7M", "6M"),
+&"willowisp": PackedStringArray("8M", "7M", "6M"),
+&"worryseed": PackedStringArray("8L28", "7T", "7L11", "6T", "6L11")
+})
+pokemon_go = {
+"encounters": ["wild"]
+}
+pending_callbacks = PackedStringArray()
+id = &"gourgeistsuper"
+name = "Gourgeist-Super"
+num = 711
+is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "eggGroups")

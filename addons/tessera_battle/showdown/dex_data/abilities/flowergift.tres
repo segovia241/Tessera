@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://b3tfvls8dwqtp"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_o6oxj"]
+[ext_resource type="Script" uid="uid://ckwy7kubjuak7" path="res://addons/tessera_battle/showdown/dex/abilities/flowergift.gd" id="2_mlv2e"]
+
+[resource]
+script = ExtResource("2_mlv2e")
+rating = 1.0
+flags = PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "breakable")
+event_priorities = Dictionary[StringName, int]({
+&"onAllyModifyAtkPriority": 3,
+&"onAllyModifySpDPriority": 4,
+&"onSwitchInPriority": -2
+})
+pending_callbacks = PackedStringArray()
+id = &"flowergift"
+name = "Flower Gift"
+num = 122
+key_order = {
+"flags": PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "breakable")
+}
+raw_keys = PackedStringArray("onSwitchInPriority", "onAllyModifyAtkPriority", "onAllyModifySpDPriority", "flags", "name", "rating", "num")

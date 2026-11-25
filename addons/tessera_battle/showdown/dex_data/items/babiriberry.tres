@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://bq1g7g1s5kreg"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_64tjy"]
+[ext_resource type="Script" uid="uid://bi35c3eg0aowb" path="res://addons/tessera_battle/showdown/dex/items/babiriberry.gd" id="2_im4jl"]
+
+[resource]
+script = ExtResource("2_im4jl")
+is_berry = true
+natural_gift_power = 80
+natural_gift_type = "Steel"
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"babiriberry"
+name = "Babiri Berry"
+num = 199
+gen = 4
+extra = {
+"spritenum": 17.0
+}
+key_order = {
+"naturalGift": PackedStringArray("basePower", "type")
+}
+raw_keys = PackedStringArray("name", "spritenum", "isBerry", "naturalGift", "num", "gen")

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://5xe282wvlprb"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_vf4ah"]
+[ext_resource type="Script" uid="uid://cx3vc6nkbt3ph" path="res://addons/tessera_battle/showdown/dex/abilities/embodyaspectcornerstone.gd" id="2_lc1mn"]
+
+[resource]
+script = ExtResource("2_lc1mn")
+rating = 3.5
+flags = PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap", "notransform")
+pending_callbacks = PackedStringArray()
+id = &"embodyaspectcornerstone"
+name = "Embody Aspect (Cornerstone)"
+num = 304
+key_order = {
+"flags": PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap", "notransform")
+}
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

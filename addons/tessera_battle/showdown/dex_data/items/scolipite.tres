@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://dlhq1p64n2qqn"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_b2yna"]
+[ext_resource type="Script" uid="uid://dd05hi1p5qktk" path="res://addons/tessera_battle/showdown/dex/items/scolipite.gd" id="2_7ay3r"]
+
+[resource]
+script = ExtResource("2_7ay3r")
+mega_stone = Dictionary[String, String]({
+"Scolipede": "Scolipede-Mega"
+})
+item_user = PackedStringArray("Scolipede")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"scolipite"
+name = "Scolipite"
+num = 2571
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 554.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")
