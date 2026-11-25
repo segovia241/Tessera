@@ -41,13 +41,16 @@ Godot editor.
 | `addons/tessera_runtime/save/` | Save slots: `TSave`, `TSaveSection`, `TGameState` (flags, vars, play time, location), `TSaveFile` | yes |
 | `addons/tessera_runtime/nodes/` | Scene nodes that wrap the core: `TesseraMap`, `TesseraActor`, `TesseraPlayer`, `TesseraNetwork` | yes |
 | `addons/tessera_runtime/ui/` | In-game UI built from plain controls: runtime theme (`TRuntimeTheme`), HD render mode (`TesseraWorldView`), `TesseraMultiplayerMenu`, `TesseraNameTags`, `TesseraControlsMenu` and its `TControllerDiagram` | yes |
+| `addons/tessera_battle/core/` | Battle API: `TBattleEvent`, `TBattleRequest`, `TBattleClient`, `TBattleBackend` (contract), `TBattleSetup`, `TBattleSession` (a battle on a worker thread), AI, local clients, `TBattleRecord` (see `BATTLE.md`) | not yet |
+| `addons/tessera_battle/net/` | Battles over `TNetSession`: challenges, the host simulating, filtered events per seat (`TBattleNet`, `TBattleNetClient`) | not yet |
+| `addons/tessera_battle/showdown/` | Pokémon Showdown's simulator in GDScript (generated parts from `tools/battle/import_showdown_export.gd`) and `TShowdownEngine` (see `BATTLE_PORT.md`) | not yet |
 | `addons/tessera_ui/` | UI component library and theme of the app (`components/`, `theme/`, `icons/`, `fonts/`, `t_ui.gd`) | no |
 | `app/` | The Tessera application: project manager and editor shell | no |
 | `app/screens/t_project_controls_screen.gd`, `app/services/t_project_input.gd` | Project controls page: default bindings, game actions and on-screen buttons written to the game's `project.godot` | no |
 | `app/i18n/` | App translations (`app.csv`: `keys,en,es`) | no |
 | `templates/game_base/` | Files copied into each new game project | is the project |
 | `tests/` | Headless tests, grouped by area | no |
-| `tools/` | Developer scripts: bundle builder, extension download, demo assets, theme and screenshots | no |
+| `tools/` | Developer scripts: bundle builder, extension download, demo assets, theme, screenshots, Showdown import and benchmark (`tools/battle/`) | no |
 | `docs/user/` | Guides for game makers | no |
 | `docs/dev/` | Guides for Tessera developers | no |
 

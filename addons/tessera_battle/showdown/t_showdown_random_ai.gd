@@ -1,5 +1,5 @@
 class_name TShowdownRandomAI
-extends RefCounted
+extends TBattleAI
 ## Showdown's random player (`PSRandomPlayerAI`): picks a legal choice for a request at random.
 ## `mechanics_chance` is the chance of using Mega Evolution, Z-Moves, Dynamax or Terastallization
 ## when available, `move_chance` the chance of moving instead of switching.

@@ -66,7 +66,8 @@ func _check_forfeit_and_requests() -> void:
 	check(increasing[0], "rqid increases")
 	engine.forfeit("p1")
 	check(engine.is_ended, "forfeit ends the battle")
-	check_eq(winners, ["p2"] as Array[String], "forfeit winner")
+	check_eq(winners, ["P2"] as Array[String], "forfeit winner")
+	check_eq(engine.winner_side, "p2", "forfeit winner side")
 	check(not engine.is_waiting_for("p2"), "no requests after the end")
 
 

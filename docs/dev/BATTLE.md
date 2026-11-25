@@ -198,3 +198,15 @@ numeric codes or are produced on the receiving peer; they still need rows in a t
   battle; a player leaving; the turn timeout; the host leaving; a spectator; message sizes (printed).
 
 Run with `tests/run.sh test_battle_session test_battle_net`.
+
+## Real simulator
+
+`TBattleSession` builds a `TShowdownEngine` when no backend or `backend_factory` is given, and
+`TShowdownRandomAI` is a `TBattleAI`. The engine's static Dex and JS caches are shared by the
+process, so a process-wide lock lets one battle simulate at a time (sessions on several threads
+take turns); `auto_release` frees the Dex caches when the last open battle closes
+(`TShowdownEngine.open_battles()`). `winner` is the player's name, as in Showdown's `|win|` line,
+and `winner_side` its side id. `tests/battle/test_battle_real.gd` plays AI against AI in singles and
+doubles (about 1.7 s and 3.5 s per battle, the main thread never above 8 ms per frame), a player
+seat answering its requests, an exact replay of the record (timestamps aside) and checks that the
+caches are released and nothing leaks.

@@ -92,8 +92,8 @@ the export changes a hand-written file, port that change by hand to the Tessera 
 `options.mega_rayquaza` (default true) and enables Dynamax in gen 9 like the export when
 `options.dynamax` (default true). Teams are export text or packed text. `|split|` lines become one
 `TBattleEvent` with the private version and its `public_event`. Requests get an increasing `rqid`
-(Showdown's simulator leaves that to its server). `winner` and `ended(winner)` give the side id
-("p1"), not the player name. `forfeit(side)` writes Showdown's `>forcelose`. When the battle ends,
+(Showdown's simulator leaves that to its server). `winner` and `ended(winner)` give the player's name, as
+Showdown's `|win|` line does; `winner_side` gives its side id. `forfeit(side)` writes Showdown's `>forcelose`. When the battle ends,
 `close()` runs by itself: it calls `Battle.destroy()` and clears every battle, side, Pokémon,
 action, field and queue object, since their reference cycles would otherwise keep each battle alive.
 `warm_up()` plays a hidden battle; `release_caches()` breaks the Dex's cycles, drops it (the next

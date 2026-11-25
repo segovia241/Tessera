@@ -23,9 +23,19 @@ var _ended_emitted: bool = false
 var _closed_log: PackedStringArray = PackedStringArray()
 var _player_sides: Dictionary[String, String] = {}
 var _rqid: int = 0
+## The winner's side id ("p1", "p2"); `winner` is the player's name, as in Showdown's `|win|` line.
+var winner_side: String = ""
+
+## Releases the Dex caches when the last open battle closes, so RAM goes back down between battles.
+static var auto_release: bool = true
+static var _lock: Mutex = Mutex.new()
+static var _open: int = 0
+static var _warming: bool = false
 
 
 static func warm_up() -> void:
+	_lock.lock()
+	_warming = true
 	var engine: TShowdownEngine = TShowdownEngine.new()
 	var players: Dictionary[String, TShowdownRandomAI] = {"p1": TShowdownRandomAI.new("1,2,3,4"),
 		"p2": TShowdownRandomAI.new("5,6,7,8")}
@@ -38,9 +48,17 @@ static func warm_up() -> void:
 	engine.start(SINGLES, {"p1": team, "p2": team}, "1,1,1,1")
 	engine.request.disconnect(answer)
 	engine.close()
+	_warming = false
+	_lock.unlock()
 
 
 static func release_caches() -> void:
+	_lock.lock()
+	_release_caches()
+	_lock.unlock()
+
+
+static func _release_caches() -> void:
 	var dexes: Variant = PSDexMod.dexes
 	if dexes is Dictionary:
 		for dex: Variant in (dexes as Dictionary).values():
@@ -93,14 +111,27 @@ static func _ensure_dex() -> void:
 		PSDexMod._static_init()
 
 
+## How many battles are open in this process (started and not closed).
+static func open_battles() -> int:
+	return _open
+
+
 func start(battle_format: String, teams: Dictionary[String, String], seed_text: String = "", options: Dictionary = {}) -> void:
-	close()
+	_lock.lock()
+	_start(battle_format, teams, seed_text, options)
+	_lock.unlock()
+
+
+func _start(battle_format: String, teams: Dictionary[String, String], seed_text: String, options: Dictionary) -> void:
+	_open += 1
+	_close()
 	_ensure_dex()
 	format = battle_format
 	showdown_format = showdown_format_id(battle_format, bool(options.get("mega_rayquaza", true)))
 	battle_seed = seed_text if not seed_text.is_empty() else random_seed()
 	_dynamax = bool(options.get("dynamax", true))
 	winner = ""
+	winner_side = ""
 	is_ended = false
 	_ended_emitted = false
 	requests.clear()
@@ -122,17 +153,19 @@ func start(battle_format: String, teams: Dictionary[String, String], seed_text: 
 
 
 func choose(side: String, choice: String) -> void:
-	if is_ended or _stream == null:
-		return
-	_queue.append(">%s %s" % [side, choice])
-	_run()
+	_lock.lock()
+	if not is_ended and _stream != null:
+		_queue.append(">%s %s" % [side, choice])
+		_run()
+	_lock.unlock()
 
 
 func forfeit(side: String) -> void:
-	if is_ended or _stream == null:
-		return
-	_queue.append(">forcelose " + side)
-	_run()
+	_lock.lock()
+	if not is_ended and _stream != null:
+		_queue.append(">forcelose " + side)
+		_run()
+	_lock.unlock()
 
 
 func undo(side: String) -> void:
@@ -154,6 +187,12 @@ func raw_log() -> PackedStringArray:
 ## Frees the simulator's battle (breaking its reference cycles); `raw_log()` stays readable. Called
 ## by itself when the battle ends.
 func close() -> void:
+	_lock.lock()
+	_close()
+	_lock.unlock()
+
+
+func _close() -> void:
 	if _stream == null:
 		return
 	var battle_log: PackedStringArray = PackedStringArray(_stream.get_log())
@@ -168,6 +207,9 @@ func close() -> void:
 	_stream = null
 	_closed_log = battle_log
 	requests.clear()
+	_open -= 1
+	if _open == 0 and auto_release and not _warming:
+		release_caches()
 
 
 static func _owned_by_battle(object: Object) -> bool:
@@ -271,7 +313,8 @@ func _flush_log() -> void:
 		var event: TBattleEvent = TBattleEvent.parse(text)
 		events.append(event)
 		if event.type == "win":
-			winner = _player_sides.get(event.arg(0), event.arg(0))
+			winner = event.arg(0)
+			winner_side = _player_sides.get(winner, "")
 			is_ended = true
 		elif event.type == "tie":
 			is_ended = true

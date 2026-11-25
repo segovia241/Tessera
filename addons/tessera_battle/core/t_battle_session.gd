@@ -27,7 +27,7 @@ const REJECT_MALFORMED: String = "BATTLE_REJECT_MALFORMED"
 const REJECT_NOT_RUNNING: String = "BATTLE_REJECT_NOT_RUNNING"
 const MAX_CHOICE_LENGTH: int = 128
 
-## Builds the backend when none is given to the constructor (set it to make `TShowdownEngine`s).
+## Builds the backend when none is given to the constructor; when not set, a `TShowdownEngine`.
 static var backend_factory: Callable = Callable()
 
 var setup: TBattleSetup
@@ -238,8 +238,8 @@ func _init(p_setup: TBattleSetup, backend: TBattleBackend = null) -> void:
 	_core = Core.new()
 	_core.setup = setup
 	_core.backend = backend
-	if _core.backend == null and backend_factory.is_valid():
-		_core.backend = backend_factory.call() as TBattleBackend
+	if _core.backend == null:
+		_core.backend = backend_factory.call() as TBattleBackend if backend_factory.is_valid() else TShowdownEngine.new()
 
 
 func _notification(what: int) -> void:

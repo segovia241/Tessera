@@ -18,8 +18,7 @@ func replay(backend: TBattleBackend) -> PackedStringArray:
 	backend.start(setup.format, setup.teams, setup.battle_seed, setup.backend_options())
 	for input: String in inputs:
 		if input.begins_with(">forfeit "):
-			if backend.has_method("forfeit"):
-				backend.call("forfeit", input.substr(9))
+			backend.forfeit(input.substr(9))
 			break
 		var space: int = input.find(" ")
 		if space < 0:
