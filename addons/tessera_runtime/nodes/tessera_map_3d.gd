@@ -28,8 +28,8 @@ signal warp_entered(warp: TesseraWarp3D)
 ## when the map leaves the tree. GAME draws at the project's own resolution, scaled up unfiltered.
 enum Resolution { WINDOW, GAME }
 
-const CAMERA_AIM := 0.25
-const COLLISION_MAP_NAME := "Collision"
+const CAMERA_AIM: float = 0.25
+const COLLISION_MAP_NAME: String = "Collision"
 
 ## GridMap with the terrain. Empty uses the first GridMap child that is not the collision map.
 @export var grid_map: GridMap
@@ -196,20 +196,20 @@ func find_collision_map() -> GridMap:
 func build_grid() -> TMapGrid:
 	var gm: GridMap = find_grid_map()
 	var cells: Array[Vector3i] = gm.get_used_cells() if gm != null else []
-	var area := Rect2i()
+	var area: Rect2i = Rect2i()
 	for i: int in cells.size():
-		var c := Vector2i(cells[i].x, cells[i].z)
+		var c: Vector2i = Vector2i(cells[i].x, cells[i].z)
 		area = Rect2i(c, Vector2i.ONE) if i == 0 else area.merge(Rect2i(c, Vector2i.ONE))
 	if cells.is_empty():
 		area = Rect2i(0, 0, 1, 1)
-	var g := TMapGrid.new(area.size, 16, area.position, default_elevation)
+	var g: TMapGrid = TMapGrid.new(area.size, 16, area.position, default_elevation)
 	_ponds.clear()
 	_heights.resize(area.size.x * area.size.y)
 	_heights.fill(0.0)
-	var top_level := PackedInt32Array()
+	var top_level: PackedInt32Array = PackedInt32Array()
 	top_level.resize(_heights.size())
 	top_level.fill(-2147483648)
-	var blocked := PackedByteArray()
+	var blocked: PackedByteArray = PackedByteArray()
 	blocked.resize(_heights.size())
 	if gm == null:
 		return g
@@ -219,7 +219,7 @@ func build_grid() -> TMapGrid:
 		var item: int = gm.get_cell_item(cell)
 		if lib == null or item == GridMap.INVALID_CELL_ITEM:
 			continue
-		var c := Vector2i(cell.x, cell.z)
+		var c: Vector2i = Vector2i(cell.x, cell.z)
 		var i: int = g.index_of(c)
 		if not lib.get_item_shapes(item).is_empty():
 			_mark_shapes(g, blocked, gm, cell, item)
@@ -249,7 +249,7 @@ func build_grid() -> TMapGrid:
 	_apply_collision_map(g, blocked)
 	for i: int in blocked.size():
 		if blocked[i] != 0:
-			var c := Vector2i(i % area.size.x, i / area.size.x) + area.position
+			var c: Vector2i = Vector2i(i % area.size.x, i / area.size.x) + area.position
 			g.set_cell(c, true, g.elevation_at(c), g.behavior_at(c))
 	return g
 
@@ -286,7 +286,7 @@ func get_ponds() -> Dictionary[Vector2i, Vector2]:
 
 
 static func item_tags(item_name: String) -> PackedStringArray:
-	var out := PackedStringArray()
+	var out: PackedStringArray = PackedStringArray()
 	var from: int = item_name.find("[")
 	while from >= 0:
 		var to: int = item_name.find("]", from)
@@ -333,7 +333,7 @@ func pixel_to_local(pixel: Vector2i, size: Vector2i) -> Vector3:
 	var z: float = (pixel.y / t + 0.5) * unit.z
 	var fx: float = pixel.x / t
 	var fz: float = pixel.y / t
-	var base := Vector2i(floori(fx), floori(fz))
+	var base: Vector2i = Vector2i(floori(fx), floori(fz))
 	var h: float = height_at(base)
 	if fx > base.x:
 		h = lerpf(h, height_at(base + Vector2i.RIGHT), fx - base.x)
@@ -444,8 +444,8 @@ func _mark_shapes(g: TMapGrid, blocked: PackedByteArray, gm: GridMap, cell: Vect
 			continue
 		var xf: Transform3D = Transform3D(basis, center) * (shapes[s + 1] as Transform3D)
 		var box: AABB = xf * shape.get_debug_mesh().get_aabb()
-		var from := Vector2i(floori(box.position.x / unit.x - 0.5) + 1, floori(box.position.z / unit.z - 0.5) + 1)
-		var to := Vector2i(ceili(box.end.x / unit.x - 0.5), ceili(box.end.z / unit.z - 0.5))
+		var from: Vector2i = Vector2i(floori(box.position.x / unit.x - 0.5) + 1, floori(box.position.z / unit.z - 0.5) + 1)
+		var to: Vector2i = Vector2i(ceili(box.end.x / unit.x - 0.5), ceili(box.end.z / unit.z - 0.5))
 		for z: int in range(from.y, to.y):
 			for x: int in range(from.x, to.x):
 				var i: int = g.index_of(Vector2i(x, z))

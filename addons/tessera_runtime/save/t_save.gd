@@ -6,14 +6,14 @@ extends RefCounted
 ## builds with and without the module. The number of slots comes from the project setting
 ## `tessera/save/slots` (one by default, like BW2). Files live in [member directory].
 
-const SLOTS_SETTING := "tessera/save/slots"
-const DEFAULT_DIRECTORY := "user://saves"
-const FILE_PATTERN := "slot_%d.tsav"
-const KEY_SAVED_AT := "saved_at"
-const KEY_SECTIONS := "sections"
-const KEY_VERSION := "v"
-const KEY_DATA := "d"
-const KEY_SUMMARY := "s"
+const SLOTS_SETTING: String = "tessera/save/slots"
+const DEFAULT_DIRECTORY: String = "user://saves"
+const FILE_PATTERN: String = "slot_%d.tsav"
+const KEY_SAVED_AT: String = "saved_at"
+const KEY_SECTIONS: String = "sections"
+const KEY_VERSION: String = "v"
+const KEY_DATA: String = "d"
+const KEY_SUMMARY: String = "s"
 
 static var directory: String = DEFAULT_DIRECTORY
 static var _state: TGameState
@@ -122,7 +122,7 @@ static func load_slot(slot: int = 0) -> Error:
 		var entry: Variant = sections[key]
 		if not (key is String) or not (entry is Dictionary):
 			continue
-		var section_id := StringName(key)
+		var section_id: StringName = StringName(key)
 		var section: TSaveSection = _sections.get(section_id)
 		if section == null:
 			unknown[section_id] = entry

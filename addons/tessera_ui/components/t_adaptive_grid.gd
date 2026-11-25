@@ -40,7 +40,7 @@ func _relayout() -> void:
 func _visible_children() -> Array[Control]:
 	var list: Array[Control] = []
 	for child: Node in get_children():
-		var c := child as Control
+		var c: Control = child as Control
 		if c != null and c.visible and not c.top_level:
 			list.append(c)
 	return list
@@ -51,21 +51,21 @@ func _columns_for(width: float) -> int:
 
 
 func _row_heights(kids: Array[Control]) -> PackedFloat32Array:
-	var heights := PackedFloat32Array()
-	var count := ceili(kids.size() / float(columns))
+	var heights: PackedFloat32Array = PackedFloat32Array()
+	var count: int = ceili(kids.size() / float(columns))
 	heights.resize(count)
 	for i: int in kids.size():
-		var r := int(i / float(columns))
+		var r: int = int(i / float(columns))
 		heights[r] = maxf(heights[r], kids[i].get_combined_minimum_size().y)
 	return heights
 
 
 func _get_minimum_size() -> Vector2:
-	var kids := _visible_children()
-	var result := Vector2.ZERO
+	var kids: Array[Control] = _visible_children()
+	var result: Vector2 = Vector2.ZERO
 	for c: Control in kids:
 		result.x = maxf(result.x, c.get_combined_minimum_size().x)
-	var heights := _row_heights(kids)
+	var heights: PackedFloat32Array = _row_heights(kids)
 	for i: int in heights.size():
 		result.y += heights[i] + (gap if i > 0 else 0)
 	return result
@@ -79,7 +79,7 @@ func _notification(what: int) -> void:
 
 
 func _recount() -> void:
-	var c := _columns_for(size.x)
+	var c: int = _columns_for(size.x)
 	if c != columns:
 		columns = c
 		update_minimum_size()
@@ -87,13 +87,13 @@ func _recount() -> void:
 
 
 func _sort() -> void:
-	var kids := _visible_children()
-	var heights := _row_heights(kids)
-	var cell_w := (size.x - gap * (columns - 1)) / float(columns)
-	var y := 0.0
+	var kids: Array[Control] = _visible_children()
+	var heights: PackedFloat32Array = _row_heights(kids)
+	var cell_w: float = (size.x - gap * (columns - 1)) / float(columns)
+	var y: float = 0.0
 	for r: int in heights.size():
 		for col: int in columns:
-			var i := r * columns + col
+			var i: int = r * columns + col
 			if i >= kids.size():
 				break
 			fit_child_in_rect(kids[i], Rect2(round(col * (cell_w + gap)), y, floor(cell_w), heights[r]))

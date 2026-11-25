@@ -63,7 +63,7 @@ func begin(talker: TActor, target: TActor, peer: int = 0) -> TTalkSession:
 		if existing.target == target:
 			return existing
 		end(existing)
-	var s := TTalkSession.new(talker, target, w.interaction_cell(talker), peer)
+	var s: TTalkSession = TTalkSession.new(talker, target, w.interaction_cell(talker), peer)
 	_sessions.append(s)
 	var pc: TPlayerController = talker.controller as TPlayerController
 	if pc != null:

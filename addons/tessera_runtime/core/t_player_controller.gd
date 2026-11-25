@@ -5,9 +5,9 @@ extends TController
 ## walks in place slowly and emits TWorld.bumped; ledges are jumped; special collision results are
 ## passed to handlers registered with register_special.
 
-const NOT_MOVING := 0
-const TURN_DIRECTION := 1
-const MOVING := 2
+const NOT_MOVING: int = 0
+const TURN_DIRECTION: int = 1
+const MOVING: int = 2
 
 var held_dir: int = TDir.NONE
 var run_held: bool = false

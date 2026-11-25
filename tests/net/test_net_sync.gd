@@ -9,7 +9,7 @@ const ROWS: PackedStringArray = [
 	"#..........#",
 	"############",
 ]
-const GAME := "net_test"
+const GAME: String = "net_test"
 
 
 class Peer:
@@ -89,7 +89,7 @@ func _setup(latency: int, npc: bool = false) -> void:
 
 
 func _make_peer(npc: bool) -> Peer:
-	var p := Peer.new()
+	var p: Peer = Peer.new()
 	p.session = TNetSession.new()
 	p.session.game_id = GAME
 	p.session.players_pass_through = false
@@ -97,7 +97,7 @@ func _make_peer(npc: bool) -> Peer:
 	p.sync.local_rejected.connect(p.on_reject)
 	p.world = _make_world()
 	if npc:
-		var n := TActor.new(Vector2i(10, 5), TDir.LEFT)
+		var n: TActor = TActor.new(Vector2i(10, 5), TDir.LEFT)
 		n.id = 50
 		n.controller = TNpcController.new(TNpcController.ROUTE, 3, PackedInt32Array([TDir.LEFT, TDir.LEFT, TDir.RIGHT, TDir.RIGHT]))
 		p.world.add_actor(n)
@@ -165,7 +165,7 @@ func _same_state(group: Array[Peer], label: String) -> void:
 func _test_handshake() -> void:
 	_setup(2)
 	var a: Peer = _join(2, Vector2i(3, 3))
-	var bad := TNetSession.new()
+	var bad: TNetSession = TNetSession.new()
 	bad.game_id = "other_game"
 	var reasons: Array[String] = []
 	bad.failed.connect(func(r: String) -> void: reasons.append(r))
@@ -212,7 +212,7 @@ func _test_reject_and_rollback() -> void:
 	var a: Peer = _join(2, Vector2i(3, 3))
 	var b: Peer = _join(3, Vector2i(3, 5))
 	_tick(40)
-	var blocker := TActor.new(Vector2i(5, 3))
+	var blocker: TActor = TActor.new(Vector2i(5, 3))
 	host.world.add_actor(blocker)
 	a.controller.set_input(TDir.RIGHT, true)
 	_tick(30)
@@ -241,7 +241,7 @@ func _test_simultaneous_claim() -> void:
 	a.controller.set_input(TDir.NONE, false)
 	b.controller.set_input(TDir.NONE, false)
 	_settle(80)
-	var target := Vector2i(5, 3)
+	var target: Vector2i = Vector2i(5, 3)
 	var winners: int = 0
 	for a2: TActor in host.world.occupants(target):
 		winners += 1
@@ -540,7 +540,7 @@ func _test_player_identity() -> void:
 
 
 func _raw_enter(p: Peer, map_id: String, cell: Vector2i, size: Vector2i, flags: int) -> void:
-	var b := StreamPeerBuffer.new()
+	var b: StreamPeerBuffer = StreamPeerBuffer.new()
 	b.put_u8(TNetSession.CHANNEL_WORLD)
 	b.put_u8(TNetWorldSync.MSG_ENTER)
 	b.put_u8(77)
@@ -555,7 +555,7 @@ func _raw_enter(p: Peer, map_id: String, cell: Vector2i, size: Vector2i, flags: 
 
 
 func _raw_intent(p: Peer, seq: int, from: Vector2i, dir: int, speed: int) -> void:
-	var b := PackedByteArray()
+	var b: PackedByteArray = PackedByteArray()
 	b.resize(TNetWorldSync.SIZE_INTENT)
 	b[0] = TNetSession.CHANNEL_WORLD
 	b[1] = TNetWorldSync.MSG_INTENT
@@ -572,11 +572,11 @@ func _test_npc_turns() -> void:
 	_setup(2)
 	var a: Peer = _join(2, Vector2i(3, 3))
 	_tick(20)
-	var npc := TActor.new(Vector2i(8, 4), TDir.DOWN)
+	var npc: TActor = TActor.new(Vector2i(8, 4), TDir.DOWN)
 	npc.id = 51
 	npc.controller = TNpcController.new(TNpcController.LOOK_AROUND, 7)
 	host.world.add_actor(npc)
-	var copy := TActor.new(Vector2i(8, 4), TDir.DOWN)
+	var copy: TActor = TActor.new(Vector2i(8, 4), TDir.DOWN)
 	copy.id = 51
 	a.world.add_actor(copy)
 	var host_turns: int = 0
@@ -609,13 +609,13 @@ func _test_auth_slot_released() -> void:
 	host.session.connect_timeout_ticks = 60
 	host.session.host(hub.create_server())
 	host.sync.set_local(host.world, host.map_id, host.actor)
-	var hs := StreamPeerBuffer.new()
+	var hs: StreamPeerBuffer = StreamPeerBuffer.new()
 	hs.put_u8(TNetSession.MAGIC)
 	hs.put_u16(TNetSession.PROTOCOL_VERSION)
 	TNetCodec.put_str8(hs, GAME)
 	TNetCodec.put_str8(hs, "Stuck")
 	TNetCodec.put_str8(hs, "")
-	var stuck := SceneMultiplayer.new()
+	var stuck: SceneMultiplayer = SceneMultiplayer.new()
 	stuck.auth_callback = func(_id: int, _data: PackedByteArray) -> void: pass
 	stuck.auth_timeout = 30.0
 	stuck.peer_authenticating.connect(func(id: int) -> void: stuck.send_auth(id, hs.data_array))
@@ -625,7 +625,7 @@ func _test_auth_slot_released() -> void:
 		host.session.poll()
 		stuck.poll()
 	var full: Array[String] = []
-	var late := TNetSession.new()
+	var late: TNetSession = TNetSession.new()
 	late.game_id = GAME
 	late.failed.connect(func(r: String) -> void: full.append(r))
 	late.join(hub.create_client(3))
@@ -653,20 +653,20 @@ func _test_auth_slot_released() -> void:
 
 
 func _host_answer(flags: int) -> Array:
-	var link := TNetLoopback.new()
-	var answer := StreamPeerBuffer.new()
+	var link: TNetLoopback = TNetLoopback.new()
+	var answer: StreamPeerBuffer = StreamPeerBuffer.new()
 	answer.put_u8(TNetSession.MAGIC)
 	answer.put_u16(TNetSession.PROTOCOL_VERSION)
 	TNetCodec.put_str8(answer, GAME)
 	answer.put_u8(TNetSession.AUTH_OK)
 	if flags >= 0:
 		answer.put_u8(flags)
-	var fake := SceneMultiplayer.new()
+	var fake: SceneMultiplayer = SceneMultiplayer.new()
 	fake.auth_callback = func(id: int, _data: PackedByteArray) -> void:
 		fake.send_auth(id, answer.data_array)
 		fake.complete_auth(id)
 	fake.multiplayer_peer = link.create_server()
-	var joiner := TNetSession.new()
+	var joiner: TNetSession = TNetSession.new()
 	joiner.game_id = GAME
 	joiner.players_pass_through = flags != 0
 	var reasons: Array[String] = []
@@ -703,7 +703,7 @@ func _test_enter_validation() -> void:
 	_tick(20)
 	var on_host: TActor = host.sync.remote_actor(2)
 	a.session.send_to_authority(PackedByteArray([TNetSession.CHANNEL_WORLD, TNetWorldSync.MSG_ENTER, 1]))
-	var cut := StreamPeerBuffer.new()
+	var cut: StreamPeerBuffer = StreamPeerBuffer.new()
 	cut.put_data(PackedByteArray([TNetSession.CHANNEL_WORLD, TNetWorldSync.MSG_ENTER, 1, 0, 0, 0, 0, 1, 1, 1, 0, 40]))
 	cut.put_data("ab".to_utf8_buffer())
 	a.session.send_to_authority(cut.data_array)

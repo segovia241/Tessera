@@ -1,7 +1,7 @@
 extends TTest
 
-const CSV_PATH := "res://addons/tessera_runtime/i18n/runtime.csv"
-const TEMPLATE_PATH := "res://templates/game_base/project.godot"
+const CSV_PATH: String = "res://addons/tessera_runtime/i18n/runtime.csv"
+const TEMPLATE_PATH: String = "res://templates/game_base/project.godot"
 
 var _translations: Array[Translation] = []
 
@@ -26,18 +26,18 @@ func run() -> void:
 
 
 func _load_translations() -> void:
-	var file := FileAccess.open(CSV_PATH, FileAccess.READ)
+	var file: FileAccess = FileAccess.open(CSV_PATH, FileAccess.READ)
 	check(file != null, "runtime translations exist")
 	if file == null:
 		return
 	var header: PackedStringArray = file.get_csv_line()
 	check_eq(header, PackedStringArray(["keys", "en", "es"]), "translation header")
-	var en := Translation.new()
+	var en: Translation = Translation.new()
 	en.locale = "en"
-	var es := Translation.new()
+	var es: Translation = Translation.new()
 	es.locale = "es"
 	var rows: int = 0
-	var placeholder := RegEx.create_from_string("\\{[a-z_]+\\}")
+	var placeholder: RegEx = RegEx.create_from_string("\\{[a-z_]+\\}")
 	while not file.eof_reached():
 		var row: PackedStringArray = file.get_csv_line()
 		if row.size() == 1 and row[0].is_empty():
@@ -61,14 +61,14 @@ func _load_translations() -> void:
 
 
 func _codes(list: Array[InputEvent]) -> PackedStringArray:
-	var codes := PackedStringArray()
+	var codes: PackedStringArray = PackedStringArray()
 	for e: InputEvent in list:
 		codes.append(TInputBindings.encode(e))
 	return codes
 
 
 func _key(code: Key, pressed: bool = true) -> InputEventKey:
-	var e := InputEventKey.new()
+	var e: InputEventKey = InputEventKey.new()
 	e.physical_keycode = code
 	e.keycode = code
 	e.pressed = pressed
@@ -112,7 +112,7 @@ func _check_ensure_actions() -> void:
 
 
 func _check_defaults() -> void:
-	var b := TInputBindings.new()
+	var b: TInputBindings = TInputBindings.new()
 	b.ensure_actions()
 	var kb: int = TInputBindings.KEYBOARD
 	var joy: int = TInputBindings.JOYPAD
@@ -143,7 +143,7 @@ func _check_defaults() -> void:
 
 
 func _check_layout() -> void:
-	var b := TInputBindings.new()
+	var b: TInputBindings = TInputBindings.new()
 	b.ensure_actions()
 	check_eq(b.joypad_layout, TInputBindings.NINTENDO, "Nintendo layout by default")
 	var fired: Array[int] = [0]
@@ -156,7 +156,7 @@ func _check_layout() -> void:
 	check_eq(_codes(b.events(TPad.X, joy)), PackedStringArray(["joy_button:2"]), "positional X on the left button")
 	check_eq(_codes(b.events(TPad.Y, joy)), PackedStringArray(["joy_button:3"]), "positional Y on the top button")
 	check_eq(_codes(b.events(TPad.L, joy)), PackedStringArray(["joy_button:9"]), "shoulders keep their place")
-	var south := InputEventJoypadButton.new()
+	var south: InputEventJoypadButton = InputEventJoypadButton.new()
 	south.button_index = JOY_BUTTON_A
 	south.pressed = true
 	check(InputMap.event_is_action(south, &"pad_a"), "Input Map follows the layout")
@@ -167,7 +167,7 @@ func _check_layout() -> void:
 
 
 func _check_bind() -> void:
-	var b := TInputBindings.new()
+	var b: TInputBindings = TInputBindings.new()
 	b.ensure_actions()
 	var kb: int = TInputBindings.KEYBOARD
 	var fired: Array[int] = [0]
@@ -185,13 +185,13 @@ func _check_bind() -> void:
 	b.bind(TPad.Y, kb, _key(KEY_P), 0)
 	check_eq(_codes(b.events(TPad.Y, kb)), PackedStringArray(["key:%d" % KEY_P]), "binding moves instead of duplicating")
 	var before: int = fired[0]
-	var pad_button := InputEventJoypadButton.new()
+	var pad_button: InputEventJoypadButton = InputEventJoypadButton.new()
 	pad_button.button_index = JOY_BUTTON_X
 	b.bind(TPad.Y, kb, pad_button, 0)
 	check_eq(fired[0], before, "a gamepad event is not bound to the keyboard")
 	b.bind(TPad.Y, TInputBindings.JOYPAD, pad_button, 0)
 	check_eq(_codes(b.events(TPad.Y, TInputBindings.JOYPAD)), PackedStringArray(["joy_button:2"]), "gamepad slot bound")
-	var stick := InputEventJoypadMotion.new()
+	var stick: InputEventJoypadMotion = InputEventJoypadMotion.new()
 	stick.axis = JOY_AXIS_RIGHT_Y
 	stick.axis_value = -0.8
 	b.bind(TPad.X, TInputBindings.JOYPAD, stick, 1)
@@ -224,21 +224,21 @@ func _scratch_path() -> String:
 func _check_save_load() -> void:
 	var path: String = _scratch_path()
 	DirAccess.remove_absolute(path)
-	var b := TInputBindings.new()
+	var b: TInputBindings = TInputBindings.new()
 	b.user_path = path
 	b.ensure_actions()
 	check(not b.load_user(), "missing file loads nothing")
 	var kb: int = TInputBindings.KEYBOARD
 	b.bind(TPad.A, kb, _key(KEY_O), 1)
 	b.unbind(TPad.L, kb, 0)
-	var trigger := InputEventJoypadMotion.new()
+	var trigger: InputEventJoypadMotion = InputEventJoypadMotion.new()
 	trigger.axis = JOY_AXIS_TRIGGER_RIGHT
 	trigger.axis_value = 1.0
 	b.bind(TPad.R, TInputBindings.JOYPAD, trigger, 1)
 	b.joypad_layout = TInputBindings.POSITIONAL_XBOX
 	check_eq(b.save_user(), OK, "saved")
 	check(FileAccess.file_exists(path), "file written to the injected path")
-	var c := TInputBindings.new()
+	var c: TInputBindings = TInputBindings.new()
 	c.user_path = path
 	check(c.load_user(), "loaded")
 	c.ensure_actions()
@@ -248,7 +248,7 @@ func _check_save_load() -> void:
 	check_eq(c.joypad_layout, TInputBindings.POSITIONAL_XBOX, "layout kept")
 	check_eq(_codes(c.events(TPad.B, TInputBindings.JOYPAD)), PackedStringArray(["joy_button:1"]), "layout applied after load")
 	check(not c.is_overridden(TPad.B, kb), "untouched buttons stay on defaults")
-	var cfg := ConfigFile.new()
+	var cfg: ConfigFile = ConfigFile.new()
 	cfg.set_value("bindings", "pad_a/keyboard", PackedStringArray(["key:%d" % KEY_U, "joy_button:1", "bogus", "key:-4"]))
 	cfg.set_value("bindings", "pad_nothing/keyboard", PackedStringArray(["key:%d" % KEY_U]))
 	cfg.set_value("settings", "joypad_layout", "SOMETHING")
@@ -261,11 +261,11 @@ func _check_save_load() -> void:
 
 
 func _check_project_defaults() -> void:
-	var setting := "input/pad_y"
-	var button := InputEventJoypadButton.new()
+	var setting: String = "input/pad_y"
+	var button: InputEventJoypadButton = InputEventJoypadButton.new()
 	button.button_index = JOY_BUTTON_MISC1
 	ProjectSettings.set_setting(setting, {"deadzone": 0.4, "events": [_key(KEY_P, false), button]})
-	var b := TInputBindings.new()
+	var b: TInputBindings = TInputBindings.new()
 	b.ensure_actions()
 	check_eq(_codes(b.events(TPad.Y, TInputBindings.KEYBOARD)), PackedStringArray(["key:%d" % KEY_P]), "project keyboard default")
 	check_eq(_codes(b.default_events(TPad.Y, TInputBindings.JOYPAD)), PackedStringArray(["joy_button:15"]), "project gamepad default")
@@ -279,12 +279,12 @@ func _check_event_text() -> void:
 	check_eq(TInputBindings.event_text(_key(KEY_Z)), "Z", "key text")
 	check_eq(TInputBindings.event_text(_key(KEY_ENTER)), "Enter", "enter text")
 	check_eq(TInputBindings.event_text(_key(KEY_UP)), "↑", "arrow text")
-	var jb := InputEventJoypadButton.new()
+	var jb: InputEventJoypadButton = InputEventJoypadButton.new()
 	jb.button_index = JOY_BUTTON_A
 	check_eq(TInputBindings.event_text(jb), "Joypad A/Cross/B", "joypad button text")
 	jb.button_index = JOY_BUTTON_DPAD_LEFT
 	check_eq(TInputBindings.event_text(jb), "D-pad ←", "d-pad text")
-	var jm := InputEventJoypadMotion.new()
+	var jm: InputEventJoypadMotion = InputEventJoypadMotion.new()
 	jm.axis = JOY_AXIS_LEFT_Y
 	jm.axis_value = -1.0
 	check_eq(TInputBindings.event_text(jm), "Left stick ↑", "stick text")
@@ -294,7 +294,7 @@ func _check_event_text() -> void:
 	TranslationServer.set_locale("es")
 	check_eq(TInputBindings.event_text(jm), "Mando LT/L2/ZL", "event text translated")
 	TranslationServer.set_locale("en")
-	var mb := InputEventMouseButton.new()
+	var mb: InputEventMouseButton = InputEventMouseButton.new()
 	mb.button_index = MOUSE_BUTTON_RIGHT
 	check_eq(TInputBindings.event_text(mb), "Right click", "mouse text")
 	check_eq(TInputBindings.event_text(null), "", "no event")
@@ -336,15 +336,15 @@ func _check_game_input() -> void:
 
 
 func _check_template() -> void:
-	var cfg := ConfigFile.new()
+	var cfg: ConfigFile = ConfigFile.new()
 	check_eq(cfg.load(TEMPLATE_PATH), OK, "template project loads")
-	var fresh := TInputBindings.new()
+	var fresh: TInputBindings = TInputBindings.new()
 	for id: int in TPad.COUNT:
-		var key := String(TPad.action(id))
+		var key: String = String(TPad.action(id))
 		check(cfg.has_section_key("input", key), "template defines %s" % key)
 		var data: Dictionary = cfg.get_value("input", key, {})
-		var kb := PackedStringArray()
-		var joy := PackedStringArray()
+		var kb: PackedStringArray = PackedStringArray()
+		var joy: PackedStringArray = PackedStringArray()
 		for e: InputEvent in data.get("events", []):
 			if TInputBindings.kind_of(e) == TInputBindings.KEYBOARD:
 				kb.append(TInputBindings.encode(e))
@@ -367,7 +367,7 @@ func _parse(e: InputEvent) -> void:
 
 
 func _touch(index: int, p: Vector2, pressed: bool) -> void:
-	var e := InputEventScreenTouch.new()
+	var e: InputEventScreenTouch = InputEventScreenTouch.new()
 	e.index = index
 	e.position = p
 	e.pressed = pressed
@@ -376,7 +376,7 @@ func _touch(index: int, p: Vector2, pressed: bool) -> void:
 
 
 func _drag(index: int, p: Vector2) -> void:
-	var e := InputEventScreenDrag.new()
+	var e: InputEventScreenDrag = InputEventScreenDrag.new()
 	e.index = index
 	e.position = p
 	root.push_input(e, true)
@@ -384,9 +384,9 @@ func _drag(index: int, p: Vector2) -> void:
 
 
 func _check_touch_pad() -> void:
-	var layer := CanvasLayer.new()
+	var layer: CanvasLayer = CanvasLayer.new()
 	root.add_child(layer)
-	var pad := TesseraTouchPad.new()
+	var pad: TesseraTouchPad = TesseraTouchPad.new()
 	pad.show_without_touchscreen = true
 	pad.set_anchors_preset(Control.PRESET_FULL_RECT)
 	layer.add_child(pad)
@@ -396,7 +396,7 @@ func _check_touch_pad() -> void:
 		check(pad.button_position(id) != Vector2.INF, "%s shown by default" % TPad.action(id))
 	for id: int in [TPad.Y, TPad.L, TPad.ZR, TPad.LSTICK_UP, TPad.RSTICK_CLICK]:
 		check(pad.button_position(id) == Vector2.INF, "%s hidden by default" % TPad.action(id))
-	var rect := Rect2(Vector2.ZERO, pad.size)
+	var rect: Rect2 = Rect2(Vector2.ZERO, pad.size)
 	for id: int in TPad.COUNT:
 		var p: Vector2 = pad.button_position(id)
 		check(p == Vector2.INF or rect.has_point(p), "%s inside the screen" % TPad.action(id))
@@ -453,13 +453,13 @@ func _check_touch_pad() -> void:
 	check(Input.is_action_pressed(&"pad_lstick_up") and TGameInput.is_pressed(&"move_up"), "stick up")
 	_touch(3, center, false)
 	check(not Input.is_action_pressed(&"pad_lstick_up"), "stick released")
-	var motion := InputEventJoypadMotion.new()
+	var motion: InputEventJoypadMotion = InputEventJoypadMotion.new()
 	motion.axis = JOY_AXIS_LEFT_X
 	motion.axis_value = 0.75
 	_parse(motion)
 	var joy_strength: float = Input.get_action_strength(&"pad_lstick_right")
 	check(absf(joy_strength - touch_strength) < 0.04, "touch stick matches a gamepad stick (%f, %f)" % [touch_strength, joy_strength])
-	var rest := InputEventJoypadMotion.new()
+	var rest: InputEventJoypadMotion = InputEventJoypadMotion.new()
 	rest.axis = JOY_AXIS_LEFT_X
 	rest.axis_value = 0.0
 	_parse(rest)
@@ -481,24 +481,24 @@ func _check_touch_pad() -> void:
 
 func _check_touch_scale() -> void:
 	ProjectSettings.set_setting(TesseraTouchPad.VISIBLE_SETTING, (1 << TPad.A) | (1 << TPad.Y) | (0xF << TPad.DPAD_UP))
-	var from_project := TesseraTouchPad.new()
+	var from_project: TesseraTouchPad = TesseraTouchPad.new()
 	check_eq(from_project.visible_buttons, (1 << TPad.A) | (1 << TPad.Y) | (0xF << TPad.DPAD_UP), "the pad reads the project's visible buttons")
 	from_project.free()
 	ProjectSettings.set_setting(TesseraTouchPad.VISIBLE_SETTING, PackedStringArray(["B", "X"]))
-	var from_labels := TesseraTouchPad.new()
+	var from_labels: TesseraTouchPad = TesseraTouchPad.new()
 	check_eq(from_labels.visible_buttons, (1 << TPad.B) | (1 << TPad.X), "button lists work too")
 	from_labels.free()
 	ProjectSettings.set_setting(TesseraTouchPad.VISIBLE_SETTING, null)
-	var layer := CanvasLayer.new()
+	var layer: CanvasLayer = CanvasLayer.new()
 	root.add_child(layer)
-	var pad := TesseraTouchPad.new()
+	var pad: TesseraTouchPad = TesseraTouchPad.new()
 	pad.show_without_touchscreen = true
 	pad.set_anchors_preset(Control.PRESET_FULL_RECT)
 	layer.add_child(pad)
 	await process_frame
 	check_eq(pad.visible_buttons, TesseraTouchPad.DEFAULT_BUTTONS, "built-in buttons without a project setting")
 	var a: Vector2 = pad.button_position(TPad.A)
-	var corner := Vector2(pad.size)
+	var corner: Vector2 = Vector2(pad.size)
 	pad.set_size_preset(2)
 	check(is_equal_approx(pad.touch_scale, TesseraTouchPad.SIZE_SCALES[2]), "size preset sets the scale")
 	check(is_equal_approx(pad.button_radius, 11.0), "radii stay as exported")
@@ -517,11 +517,11 @@ func _check_touch_scale() -> void:
 func _check_touch_hd() -> void:
 	var previous: Vector2i = root.size
 	root.size = Vector2i(1920, 1080)
-	var world := Node2D.new()
+	var world: Node2D = Node2D.new()
 	root.add_child(world)
-	var marker := Node2D.new()
+	var marker: Node2D = Node2D.new()
 	world.add_child(marker)
-	var camera := Camera2D.new()
+	var camera: Camera2D = Camera2D.new()
 	camera.position = Vector2(128, 96)
 	world.add_child(camera)
 	camera.make_current()
@@ -535,9 +535,9 @@ func _check_touch_hd() -> void:
 	view.relayout()
 	await process_frame
 	check(camera.custom_viewport == view.viewport, "cameras draw into the world viewport")
-	var layer := CanvasLayer.new()
+	var layer: CanvasLayer = CanvasLayer.new()
 	root.add_child(layer)
-	var pad := TesseraTouchPad.new()
+	var pad: TesseraTouchPad = TesseraTouchPad.new()
 	pad.show_without_touchscreen = true
 	pad.set_anchors_preset(Control.PRESET_FULL_RECT)
 	layer.add_child(pad)
@@ -548,7 +548,7 @@ func _check_touch_hd() -> void:
 	var a: Vector2 = pad.button_position(TPad.A)
 	check(a.x > view.screen_rect().end.x, "in landscape the buttons sit beside the map")
 	var physical: Vector2 = a * 2.0
-	var e := InputEventScreenTouch.new()
+	var e: InputEventScreenTouch = InputEventScreenTouch.new()
 	e.index = 0
 	e.position = physical
 	e.pressed = true
@@ -561,10 +561,10 @@ func _check_touch_hd() -> void:
 	_flush()
 	check(not pad.is_held(TPad.A), "released at window pixels")
 	check_eq(view.viewport.canvas_transform.origin, Vector2.ZERO, "the camera frames the base resolution")
-	var mouse := InputEventMouseButton.new()
-	var world_point := Vector2(40, 30)
+	var mouse: InputEventMouseButton = InputEventMouseButton.new()
+	var world_point: Vector2 = Vector2(40, 30)
 	mouse.position = (Vector2(view.world_rect.position) + world_point * view.world_scale) / 2.0
-	var local := marker.make_input_local(mouse) as InputEventMouseButton
+	var local: InputEventMouseButton = marker.make_input_local(mouse) as InputEventMouseButton
 	check(local.position.is_equal_approx(world_point), "mouse picking maps the window to the map (%s)" % local.position)
 	check(view.world_to_screen(world_point).is_equal_approx(mouse.position), "world_to_screen is the inverse")
 	TesseraWorldView.detach(world)

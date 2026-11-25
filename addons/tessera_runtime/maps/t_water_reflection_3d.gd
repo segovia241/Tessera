@@ -6,8 +6,8 @@ extends Node
 ## everything). The mirror keeps a right-handed basis, so its image is flipped and the shader reads it
 ## with u reversed.
 
-const GROUND_LAYER := 1 << 9
-const SCALE := 0.5
+const GROUND_LAYER: int = 1 << 9
+const SCALE: float = 0.5
 
 var height: float = 0.0
 var materials: Dictionary[ShaderMaterial, float] = {}
@@ -42,7 +42,7 @@ func _process(_delta: float) -> void:
 		return
 	if _view.world_3d != vp.find_world_3d():
 		_view.world_3d = vp.find_world_3d()
-	var size := Vector2i((vp.get_visible_rect().size * SCALE).max(Vector2(16, 16)))
+	var size: Vector2i = Vector2i((vp.get_visible_rect().size * SCALE).max(Vector2(16, 16)))
 	if _view.size != size:
 		_view.size = size
 	_camera.projection = cam.projection

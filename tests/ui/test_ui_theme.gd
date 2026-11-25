@@ -3,11 +3,11 @@ extends TTest
 
 func run() -> void:
 	for dark: bool in [false, true]:
-		var label := "dark" if dark else "light"
-		var built := TThemeBuilder.build_dark() if dark else TThemeBuilder.build_light()
+		var label: String = "dark" if dark else "light"
+		var built: Theme = TThemeBuilder.build_dark() if dark else TThemeBuilder.build_light()
 		check(built != null, "%s theme builds" % label)
 		_check_variations(built, label)
-		var saved := TUi.load_theme(dark)
+		var saved: Theme = TUi.load_theme(dark)
 		check(saved != null, "%s saved theme loads" % label)
 		_check_variations(saved, label + " saved")
 		check(saved.get_color(&"accent", TTokens.COLORS_TYPE) == built.get_color(&"accent", TTokens.COLORS_TYPE),
@@ -29,7 +29,7 @@ func _check_variations(t: Theme, label: String) -> void:
 
 
 func _check_touch_targets(t: Theme, label: String) -> void:
-	var host := Control.new()
+	var host: Control = Control.new()
 	host.theme = t
 	host.size = Vector2(800, 600)
 	root.add_child(host)
@@ -37,41 +37,41 @@ func _check_touch_targets(t: Theme, label: String) -> void:
 	for v: StringName in TTokens.BUTTON_VARIATIONS:
 		if v == TTokens.SEGMENT_BUTTON or v == TTokens.ICON_BUTTON:
 			continue
-		var b := Button.new()
+		var b: Button = Button.new()
 		b.text = "Button"
 		b.theme_type_variation = v
 		host.add_child(b)
 		controls.append(b)
-	var line := LineEdit.new()
+	var line: LineEdit = LineEdit.new()
 	host.add_child(line)
 	controls.append(line)
-	var icon_button := TIconButton.new(&"plus", "Add")
+	var icon_button: TIconButton = TIconButton.new(&"plus", "Add")
 	host.add_child(icon_button)
 	controls.append(icon_button)
-	var segmented := TSegmented.new()
+	var segmented: TSegmented = TSegmented.new()
 	segmented.options = PackedStringArray(["One", "Two"])
 	host.add_child(segmented)
 	controls.append(segmented)
-	var check_box := CheckBox.new()
+	var check_box: CheckBox = CheckBox.new()
 	check_box.text = "Check"
 	host.add_child(check_box)
 	controls.append(check_box)
 	await process_frame
 	for c: Control in controls:
-		var m := c.get_combined_minimum_size()
+		var m: Vector2 = c.get_combined_minimum_size()
 		check(m.y >= TTokens.TOUCH_MIN, "%s: %s %s height %.0f >= %d" % [label, c.get_class(), c.theme_type_variation, m.y, TTokens.TOUCH_MIN])
 	check(icon_button.get_combined_minimum_size().x >= TTokens.TOUCH_MIN, "%s: icon button width" % label)
 	host.queue_free()
 
 
 func _luminance(c: Color) -> float:
-	var ch := func(v: float) -> float: return v / 12.92 if v <= 0.03928 else pow((v + 0.055) / 1.055, 2.4)
+	var ch: Callable = func(v: float) -> float: return v / 12.92 if v <= 0.03928 else pow((v + 0.055) / 1.055, 2.4)
 	return 0.2126 * ch.call(c.r) + 0.7152 * ch.call(c.g) + 0.0722 * ch.call(c.b)
 
 
 func _contrast(a: Color, b: Color) -> float:
-	var la := _luminance(a)
-	var lb := _luminance(b)
+	var la: float = _luminance(a)
+	var lb: float = _luminance(b)
 	return (maxf(la, lb) + 0.05) / (minf(la, lb) + 0.05)
 
 
@@ -86,5 +86,5 @@ func _check_contrast(p: TPalette, label: String) -> void:
 
 func _check_icons() -> void:
 	for icon_name: StringName in TIcons.PATHS:
-		var tex := TIcons.texture(icon_name)
+		var tex: Texture2D = TIcons.texture(icon_name)
 		check(tex != null and tex.get_width() == TTokens.ICON_SIZE, "icon %s renders" % icon_name)

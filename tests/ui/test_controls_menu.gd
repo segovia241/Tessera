@@ -23,7 +23,7 @@ var sniffer: Sniffer
 
 
 func run() -> void:
-	var english := load("res://addons/tessera_runtime/i18n/runtime.en.translation") as Translation
+	var english: Translation = load("res://addons/tessera_runtime/i18n/runtime.en.translation") as Translation
 	check(english != null and english.get_message(&"CONTROLS_TITLE") == &"Settings", "English strings exist")
 	TLocale.register_csv("res://addons/tessera_runtime/i18n/runtime.csv")
 	TLocale.set_locale("en")
@@ -32,7 +32,7 @@ func run() -> void:
 	for f: String in ["input.cfg", "touch.cfg"]:
 		DirAccess.remove_absolute(dir.path_join(f))
 	var map: TesseraMap = _make_map()
-	var menu := map.get_node("Controls") as TesseraControlsMenu
+	var menu: TesseraControlsMenu = map.get_node("Controls") as TesseraControlsMenu
 	sniffer = Sniffer.new()
 	root.add_child(sniffer)
 	root.add_child(map)
@@ -61,43 +61,43 @@ func run() -> void:
 
 
 func _make_map() -> TesseraMap:
-	var map := TesseraMap.new()
+	var map: TesseraMap = TesseraMap.new()
 	map.name = "Map"
-	var ts := TileSet.new()
+	var ts: TileSet = TileSet.new()
 	ts.tile_size = Vector2i(16, 16)
 	ts.add_custom_data_layer()
 	ts.set_custom_data_layer_name(0, "blocked")
 	ts.set_custom_data_layer_type(0, TYPE_BOOL)
-	var source := TileSetAtlasSource.new()
+	var source: TileSetAtlasSource = TileSetAtlasSource.new()
 	source.texture = ImageTexture.create_from_image(Image.create(32, 16, false, Image.FORMAT_RGBA8))
 	source.texture_region_size = Vector2i(16, 16)
 	ts.add_source(source, 0)
 	source.create_tile(Vector2i(0, 0))
 	source.create_tile(Vector2i(1, 0))
 	source.get_tile_data(Vector2i(1, 0), 0).set_custom_data("blocked", true)
-	var ground := TileMapLayer.new()
+	var ground: TileMapLayer = TileMapLayer.new()
 	ground.tile_set = ts
 	map.add_child(ground)
 	for y: int in ROWS.size():
 		for x: int in ROWS[y].length():
 			ground.set_cell(Vector2i(x, y), 0, Vector2i(1 if ROWS[y][x] == "#" else 0, 0))
-	var actors := Node2D.new()
+	var actors: Node2D = Node2D.new()
 	actors.name = "Actors"
 	map.add_child(actors)
-	var player := TesseraPlayer.new()
+	var player: TesseraPlayer = TesseraPlayer.new()
 	player.name = "Player"
 	player.camera_follow = false
 	player.position = Vector2(24, 32)
 	actors.add_child(player)
-	var ui := CanvasLayer.new()
+	var ui: CanvasLayer = CanvasLayer.new()
 	map.add_child(ui)
-	var pad := TesseraTouchPad.new()
+	var pad: TesseraTouchPad = TesseraTouchPad.new()
 	pad.name = "TouchPad"
 	pad.set_anchors_preset(Control.PRESET_FULL_RECT)
 	ui.add_child(pad)
-	var bindings := TInputBindings.new()
+	var bindings: TInputBindings = TInputBindings.new()
 	bindings.user_path = dir.path_join("input.cfg")
-	var menu := TesseraControlsMenu.new()
+	var menu: TesseraControlsMenu = TesseraControlsMenu.new()
 	menu.name = "Controls"
 	menu.bindings = bindings
 	menu.touch_config_path = dir.path_join("touch.cfg")
@@ -106,7 +106,7 @@ func _make_map() -> TesseraMap:
 
 
 func _key(code: Key, pressed: bool = true) -> InputEventKey:
-	var ev := InputEventKey.new()
+	var ev: InputEventKey = InputEventKey.new()
 	ev.physical_keycode = code
 	ev.keycode = code
 	ev.pressed = pressed
@@ -114,21 +114,21 @@ func _key(code: Key, pressed: bool = true) -> InputEventKey:
 
 
 func _joy_button(index: JoyButton) -> InputEventJoypadButton:
-	var ev := InputEventJoypadButton.new()
+	var ev: InputEventJoypadButton = InputEventJoypadButton.new()
 	ev.button_index = index
 	ev.pressed = true
 	return ev
 
 
 func _joy_axis(axis: JoyAxis, value: float) -> InputEventJoypadMotion:
-	var ev := InputEventJoypadMotion.new()
+	var ev: InputEventJoypadMotion = InputEventJoypadMotion.new()
 	ev.axis = axis
 	ev.axis_value = value
 	return ev
 
 
 func _action(name: StringName) -> InputEventAction:
-	var ev := InputEventAction.new()
+	var ev: InputEventAction = InputEventAction.new()
 	ev.action = name
 	ev.pressed = true
 	return ev
@@ -153,7 +153,7 @@ func _check_open_close(menu: TesseraControlsMenu, pc: TPlayerController) -> void
 	check_eq(TGameInput.buttons(menu.toggle_action), PackedInt32Array([TPad.PLUS]), "pause is the plus button")
 	root.push_input(_action(TPad.action(TPad.PLUS)))
 	check(menu.is_open(), "the pause action opens the menu")
-	var cutscene := RefCounted.new()
+	var cutscene: RefCounted = RefCounted.new()
 	pc.lock(cutscene)
 	root.push_input(_action(TPad.action(TPad.PLUS)))
 	check(not menu.is_open(), "the pause action closes the menu")
@@ -274,7 +274,7 @@ func _check_save_load(menu: TesseraControlsMenu) -> void:
 	menu.start_capture(TPad.X, 1)
 	root.push_input(_key(KEY_O))
 	check(FileAccess.file_exists(menu.bindings.user_path), "changes saved at once")
-	var other := TInputBindings.new()
+	var other: TInputBindings = TInputBindings.new()
 	other.user_path = menu.bindings.user_path
 	check(other.load_user(), "saved file loads")
 	check_eq(_code(other.events(TPad.X, TInputBindings.KEYBOARD)[1]), "key:%d" % KEY_O, "binding survives a reload")
@@ -286,7 +286,7 @@ func _check_save_load(menu: TesseraControlsMenu) -> void:
 
 
 func _check_touch(menu: TesseraControlsMenu, map: TesseraMap) -> void:
-	var pad := map.find_child("TouchPad", true, false) as TesseraTouchPad
+	var pad: TesseraTouchPad = map.find_child("TouchPad", true, false) as TesseraTouchPad
 	check(menu.touch_pad == pad, "menu finds the touch pad")
 	var base: float = pad.button_radius
 	menu.select_tab(TesseraControlsMenu.Tab.OPTIONS)
@@ -302,7 +302,7 @@ func _check_touch(menu: TesseraControlsMenu, map: TesseraMap) -> void:
 	check(pad.button_position(TPad.A) != a_before, "the pad relayouts with the new scale")
 	menu.touch_size_buttons[0].pressed.emit()
 	check(is_equal_approx(pad.touch_scale, TesseraTouchPad.SIZE_SCALES[0]), "sizes do not compound")
-	var cfg := ConfigFile.new()
+	var cfg: ConfigFile = ConfigFile.new()
 	check_eq(cfg.load(menu.touch_config_path), OK, "touch options saved")
 	check_eq(int(cfg.get_value("touch", "mode", -1)), TesseraControlsMenu.TouchMode.NEVER, "mode saved")
 	check_eq(int(cfg.get_value("touch", "size", -1)), 0, "size saved")
@@ -329,7 +329,7 @@ func _check_language(menu: TesseraControlsMenu) -> void:
 	check_eq(menu.close_button.text, "Cerrar", "the menu retranslates at once")
 	check_eq(menu.tab_buttons[TesseraControlsMenu.Tab.OPTIONS].text, "Opciones", "tabs retranslate")
 	check(menu.language_buttons[es].button_pressed, "the chosen language is marked")
-	var cfg := ConfigFile.new()
+	var cfg: ConfigFile = ConfigFile.new()
 	check(cfg.load(TLocale.user_path) == OK and cfg.get_value("locale", "code", "") == "es", "the choice is saved by TLocale")
 	menu.language_buttons[0].pressed.emit()
 	check_eq(TLocale.current(), TLocale.SYSTEM, "system language can be chosen again")
@@ -362,7 +362,7 @@ func _check_hd(map: TesseraMap, menu: TesseraControlsMenu) -> void:
 	menu.open()
 	await process_frame
 	await process_frame
-	var screen := Rect2(Vector2.ZERO, root.get_visible_rect().size)
+	var screen: Rect2 = Rect2(Vector2.ZERO, root.get_visible_rect().size)
 	var issues: PackedStringArray = TUiFit.problems(menu.overlay, screen)
 	check(issues.is_empty(), "HD: nothing cut or outside: %s" % "; ".join(issues))
 	for b: Button in [menu.close_button, menu.slot_buttons[0], menu.tab_buttons[0]]:
@@ -401,12 +401,12 @@ func _check_tabs_and_diagram(menu: TesseraControlsMenu) -> void:
 
 func _check_screen_sizes(_menu: TesseraControlsMenu) -> void:
 	for s: Vector2i in [Vector2i(256, 192), Vector2i(144, 256), Vector2i(1280, 720)]:
-		var vp := SubViewport.new()
+		var vp: SubViewport = SubViewport.new()
 		vp.size = s
 		root.add_child(vp)
-		var bindings := TInputBindings.new()
+		var bindings: TInputBindings = TInputBindings.new()
 		bindings.user_path = dir.path_join("input.cfg")
-		var menu := TesseraControlsMenu.new()
+		var menu: TesseraControlsMenu = TesseraControlsMenu.new()
 		menu.bindings = bindings
 		menu.touch_config_path = dir.path_join("touch.cfg")
 		vp.add_child(menu)
@@ -415,7 +415,7 @@ func _check_screen_sizes(_menu: TesseraControlsMenu) -> void:
 		await process_frame
 		await process_frame
 		var tag: String = "%dx%d" % [s.x, s.y]
-		var r := Rect2(Vector2.ZERO, Vector2(s)).grow(0.5)
+		var r: Rect2 = Rect2(Vector2.ZERO, Vector2(s)).grow(0.5)
 		check(r.encloses(menu.close_button.get_global_rect()), "%s: close button on screen" % tag)
 		check(r.encloses(menu.reset_all_button.get_global_rect()), "%s: footer on screen" % tag)
 		check(menu.list_scroll.size.y >= menu.metrics.touch * 2, "%s: list has room" % tag)

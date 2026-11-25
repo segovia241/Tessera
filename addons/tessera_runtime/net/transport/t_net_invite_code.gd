@@ -4,15 +4,15 @@ extends RefCounted
 ## ICE candidates) compressed with deflate and written as base64url after the prefix "T1.".
 ## decode() returns an empty Dictionary for anything that is not a valid code, without errors.
 
-const PREFIX := "T1."
-const KIND_OFFER := 1
-const KIND_ANSWER := 2
-const MAX_RAW_SIZE := 65536
-const ALPHABET := "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
+const PREFIX: String = "T1."
+const KIND_OFFER: int = 1
+const KIND_ANSWER: int = 2
+const MAX_RAW_SIZE: int = 65536
+const ALPHABET: String = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
 
 
 static func encode(blob: Dictionary) -> String:
-	var b := StreamPeerBuffer.new()
+	var b: StreamPeerBuffer = StreamPeerBuffer.new()
 	b.put_u8(KIND_ANSWER if String(blob.get("type", "")) == "answer" else KIND_OFFER)
 	b.put_u32(int(blob.get("peer_id", 0)))
 	TNetCodec.put_str8(b, String(blob.get("game", "")))
@@ -27,7 +27,7 @@ static func encode(blob: Dictionary) -> String:
 		TNetCodec.put_str16(b, String(c[2]))
 	var raw: PackedByteArray = b.data_array
 	var compressed: PackedByteArray = raw.compress(FileAccess.COMPRESSION_DEFLATE)
-	var packed := PackedByteArray()
+	var packed: PackedByteArray = PackedByteArray()
 	packed.resize(8)
 	packed.encode_u32(0, raw.size())
 	packed.encode_u32(4, checksum(compressed))
@@ -62,7 +62,7 @@ static func decode(code: String) -> Dictionary:
 	var raw: PackedByteArray = compressed.decompress(raw_size, FileAccess.COMPRESSION_DEFLATE)
 	if raw.size() != raw_size:
 		return {}
-	var b := StreamPeerBuffer.new()
+	var b: StreamPeerBuffer = StreamPeerBuffer.new()
 	b.data_array = raw
 	if b.get_available_bytes() < 6:
 		return {}

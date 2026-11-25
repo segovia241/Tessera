@@ -3,8 +3,8 @@ extends TSaveSection
 ## Progress every Tessera game keeps: story flags, variables, flags that reset each time a map
 ## starts, play time and where the player stands. Get it with [method TSave.state].
 
-const ID := &"tessera.state"
-const PLAYTIME_MAX_MS := ((999 * 60 + 59) * 60 + 59) * 1000
+const ID: StringName = &"tessera.state"
+const PLAYTIME_MAX_MS: int = ((999 * 60 + 59) * 60 + 59) * 1000
 
 var map_path: String = ""
 var cell: Vector2i = Vector2i.ZERO
@@ -93,7 +93,7 @@ func set_playtime_ms(ms: int) -> void:
 
 
 func write() -> Dictionary:
-	var flags := PackedStringArray()
+	var flags: PackedStringArray = PackedStringArray()
 	for flag_name: StringName in _flags:
 		flags.append(String(flag_name))
 	var vars: Dictionary = {}

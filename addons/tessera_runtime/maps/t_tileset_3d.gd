@@ -38,7 +38,7 @@ static func load_json(path: String) -> TTileset3D:
 
 
 static func from_dictionary(data: Dictionary) -> TTileset3D:
-	var ts := TTileset3D.new()
+	var ts: TTileset3D = TTileset3D.new()
 	ts.folder = String(data.get("folder", ""))
 	ts.models = String(data.get("models", ""))
 	ts.wall = String(data.get("wall", ""))
@@ -56,7 +56,7 @@ func to_dictionary() -> Dictionary:
 
 
 func save_json(path: String) -> Error:
-	var f := FileAccess.open(path, FileAccess.WRITE)
+	var f: FileAccess = FileAccess.open(path, FileAccess.WRITE)
 	if f == null:
 		return FileAccess.get_open_error()
 	f.store_string(JSON.stringify(to_dictionary(), "\t"))

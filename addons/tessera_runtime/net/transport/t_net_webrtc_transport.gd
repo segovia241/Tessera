@@ -6,7 +6,7 @@ extends TNetTransport
 ## without it is_available() is false and host() / join() return ERR_UNAVAILABLE without touching
 ## WebRTC. Web exports have WebRTC built in.
 
-const LIBRARY_CLASS := "WebRTCLibPeerConnection"
+const LIBRARY_CLASS: String = "WebRTCLibPeerConnection"
 const DEFAULT_STUN_SERVERS: PackedStringArray = [
 	"stun:stun.l.google.com:19302",
 	"stun:stun1.l.google.com:19302",
@@ -175,7 +175,7 @@ func _new_peer_id() -> int:
 
 
 func _make_connection(id: int) -> WebRTCPeerConnection:
-	var conn := WebRTCPeerConnection.new()
+	var conn: WebRTCPeerConnection = WebRTCPeerConnection.new()
 	if conn.initialize(ice_configuration()) != OK:
 		set_status_key("NET_WEBRTC_CREATE_FAILED")
 		return null

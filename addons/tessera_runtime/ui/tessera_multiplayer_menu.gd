@@ -7,8 +7,8 @@ extends CanvasLayer
 
 enum Mode { OFFLINE, HOST_DIRECT, JOIN_DIRECT, HOST_INVITE, JOIN_INVITE, ONLINE }
 
-const CONFIG_PATH := "user://tessera_player.cfg"
-const MAX_NAME_LENGTH := 24
+const CONFIG_PATH: String = "user://tessera_player.cfg"
+const MAX_NAME_LENGTH: int = 24
 
 ## Network to control. Empty uses the first TesseraNetwork of the map.
 @export var network: TesseraNetwork
@@ -85,7 +85,7 @@ func _init() -> void:
 	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
 	overlay.visible = false
 	root_control.add_child(overlay)
-	var scrim := ColorRect.new()
+	var scrim: ColorRect = ColorRect.new()
 	scrim.color = TRuntimeTheme.SCRIM
 	scrim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	scrim.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -93,27 +93,27 @@ func _init() -> void:
 	_margin = MarginContainer.new()
 	_margin.set_anchors_preset(Control.PRESET_FULL_RECT)
 	overlay.add_child(_margin)
-	var panel := PanelContainer.new()
+	var panel: PanelContainer = PanelContainer.new()
 	_margin.add_child(panel)
-	var column := VBoxContainer.new()
+	var column: VBoxContainer = VBoxContainer.new()
 	panel.add_child(column)
-	var header := HBoxContainer.new()
+	var header: HBoxContainer = HBoxContainer.new()
 	column.add_child(header)
-	var title := _keyed_label("MP_TITLE", TRuntimeTheme.TITLE)
+	var title: Label = _keyed_label("MP_TITLE", TRuntimeTheme.TITLE)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	header.add_child(title)
 	close_button = _keyed_button("MP_CLOSE", &"")
 	close_button.pressed.connect(close)
 	header.add_child(close_button)
-	var scroll := ScrollContainer.new()
+	var scroll: ScrollContainer = ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(scroll)
 	_content_margin = MarginContainer.new()
 	_content_margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(_content_margin)
-	var content := VBoxContainer.new()
+	var content: VBoxContainer = VBoxContainer.new()
 	_content_margin.add_child(content)
 	status_label = _label("", &"")
 	status_label.visible = false
@@ -132,9 +132,9 @@ func _build_offline(content: VBoxContainer) -> void:
 	content.add_child(_offline_box)
 	_offline_box.add_child(_keyed_label("MP_DIRECT", TRuntimeTheme.SECTION))
 	_offline_box.add_child(_keyed_label("MP_DIRECT_HINT", TRuntimeTheme.HINT))
-	var port_row := HBoxContainer.new()
+	var port_row: HBoxContainer = HBoxContainer.new()
 	_offline_box.add_child(port_row)
-	var port_label := _keyed_label("MP_PORT", &"")
+	var port_label: Label = _keyed_label("MP_PORT", &"")
 	port_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	port_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	port_label.custom_minimum_size.x = 0
@@ -200,7 +200,7 @@ func _build_online(content: VBoxContainer) -> void:
 	in_field = _keyed_field("MP_PASTE_PLACEHOLDER")
 	in_field.text_submitted.connect(func(_t: String) -> void: submit_code())
 	_in_box.add_child(in_field)
-	var row := HBoxContainer.new()
+	var row: HBoxContainer = HBoxContainer.new()
 	_in_box.add_child(row)
 	paste_button = _keyed_button("MP_PASTE", &"")
 	_ellipsis(paste_button)
@@ -485,7 +485,7 @@ func _players_text() -> String:
 	var ids: Array = network.session.players().keys()
 	ids.sort()
 	var local_id: int = network.local_peer_id()
-	var names := PackedStringArray()
+	var names: PackedStringArray = PackedStringArray()
 	for id: int in ids:
 		var n: String = TesseraNameTags.display_name(network, id)
 		names.append(tr("MP_YOU").format({"name": n}) if id == local_id else n)
@@ -496,7 +496,7 @@ func _players_text() -> String:
 
 func _host_info() -> String:
 	var addresses: PackedStringArray = network.local_addresses()
-	var lines := PackedStringArray()
+	var lines: PackedStringArray = PackedStringArray()
 	lines.append(tr("MP_HOST_PORT").format({"port": network.port}))
 	lines.append(tr("MP_THIS_DEVICE").format({"addresses": ", ".join(addresses) if not addresses.is_empty() else tr("MP_NO_NETWORK")}))
 	if not _upnp_text.is_empty():
@@ -551,13 +551,13 @@ func _on_name_changed(_text: String) -> void:
 
 
 func _load_name() -> void:
-	var cfg := ConfigFile.new()
+	var cfg: ConfigFile = ConfigFile.new()
 	if cfg.load(CONFIG_PATH) == OK:
 		name_field.text = String(cfg.get_value("player", "name", "")).left(MAX_NAME_LENGTH)
 
 
 func _save_name() -> void:
-	var cfg := ConfigFile.new()
+	var cfg: ConfigFile = ConfigFile.new()
 	cfg.load(CONFIG_PATH)
 	cfg.set_value("player", "name", network.player_name)
 	cfg.save(CONFIG_PATH)
@@ -690,7 +690,7 @@ func _layout() -> void:
 
 
 func _label(text: String, variation: StringName) -> Label:
-	var l := Label.new()
+	var l: Label = Label.new()
 	l.text = text
 	l.theme_type_variation = variation
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -699,7 +699,7 @@ func _label(text: String, variation: StringName) -> Label:
 
 
 func _button(text: String, variation: StringName) -> Button:
-	var b := Button.new()
+	var b: Button = Button.new()
 	b.text = text
 	b.theme_type_variation = variation
 	b.custom_minimum_size.y = 48
@@ -708,7 +708,7 @@ func _button(text: String, variation: StringName) -> Button:
 
 
 func _keyed_button(key: String, variation: StringName) -> Button:
-	var b := _button(tr(key), variation)
+	var b: Button = _button(tr(key), variation)
 	_keyed.append(b)
 	_keys.append(key)
 	return b
@@ -720,21 +720,21 @@ func _ellipsis(b: Button) -> void:
 
 
 func _keyed_label(key: String, variation: StringName) -> Label:
-	var l := _label(tr(key), variation)
+	var l: Label = _label(tr(key), variation)
 	_keyed.append(l)
 	_keys.append(key)
 	return l
 
 
 func _keyed_field(key: String) -> LineEdit:
-	var f := _field(tr(key))
+	var f: LineEdit = _field(tr(key))
 	_keyed.append(f)
 	_keys.append(key)
 	return f
 
 
 func _field(placeholder: String) -> LineEdit:
-	var f := LineEdit.new()
+	var f: LineEdit = LineEdit.new()
 	f.placeholder_text = placeholder
 	f.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	f.custom_minimum_size.y = 48

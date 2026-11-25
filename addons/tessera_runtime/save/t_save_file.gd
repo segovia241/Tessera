@@ -5,12 +5,12 @@ extends RefCounted
 ## to a temporary file that is read back before it replaces the old save, and the old save is kept as a
 ## backup that loading falls back to when the main file is damaged.
 
-const MAGIC := "TSAV"
-const FORMAT := 1
-const DIGEST_SIZE := 32
-const HEADER_SIZE := 12 + DIGEST_SIZE
-const BACKUP_SUFFIX := ".bak"
-const TEMP_SUFFIX := ".tmp"
+const MAGIC: String = "TSAV"
+const FORMAT: int = 1
+const DIGEST_SIZE: int = 32
+const HEADER_SIZE: int = 12 + DIGEST_SIZE
+const BACKUP_SUFFIX: String = ".bak"
+const TEMP_SUFFIX: String = ".tmp"
 
 
 static func encode(doc: Dictionary) -> PackedByteArray:
@@ -93,7 +93,7 @@ static func _read_one(path: String) -> Dictionary:
 
 
 static func _digest(body: PackedByteArray) -> PackedByteArray:
-	var ctx := HashingContext.new()
+	var ctx: HashingContext = HashingContext.new()
 	ctx.start(HashingContext.HASH_SHA256)
 	ctx.update(body)
 	return ctx.finish()

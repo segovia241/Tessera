@@ -3,18 +3,18 @@ extends RefCounted
 ## Collision result flags, combinable with bitwise OR. Values from LEDGE_JUMP up are
 ## special results, not flags; modules use ids from CUSTOM_START up.
 
-const NONE := 0
-const OUT_OF_RANGE := 1
-const BLOCKED := 2
-const ACTOR := 4
-const HEIGHT := 8
-const OUT_OF_BOUNDS := 16
-const BUSY := 32
+const NONE: int = 0
+const OUT_OF_RANGE: int = 1
+const BLOCKED: int = 2
+const ACTOR: int = 4
+const HEIGHT: int = 8
+const OUT_OF_BOUNDS: int = 16
+const BUSY: int = 32
 
-const SPECIAL := 256
-const LEDGE_JUMP := 256
-const LEAVE_WATER := 257
-const CUSTOM_START := 512
+const SPECIAL: int = 256
+const LEDGE_JUMP: int = 256
+const LEAVE_WATER: int = 257
+const CUSTOM_START: int = 512
 
 
 static func is_special(result: int) -> bool:

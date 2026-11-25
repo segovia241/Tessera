@@ -3,24 +3,24 @@ extends RefCounted
 ## Motion ids (the "speed" of a step) and their per-frame pixel and jump-arc tables. Tables are
 ## defined at 16 px tiles and scaled for other tile sizes; frame counts never change.
 
-const WALK_SLOW := 0
-const WALK := 1
-const RUN := 2
-const FAST := 3
-const CURRENT := 4
-const FASTER := 5
-const FASTEST := 6
-const JUMP := 7
-const JUMP_FAR := 8
-const JUMP_IN_PLACE := 9
-const HOP := 10
-const IN_PLACE_SLOW := 11
-const IN_PLACE := 12
-const IN_PLACE_FAST := 13
-const IN_PLACE_FASTER := 14
-const COUNT := 15
+const WALK_SLOW: int = 0
+const WALK: int = 1
+const RUN: int = 2
+const FAST: int = 3
+const CURRENT: int = 4
+const FASTER: int = 5
+const FASTEST: int = 6
+const JUMP: int = 7
+const JUMP_FAR: int = 8
+const JUMP_IN_PLACE: int = 9
+const HOP: int = 10
+const IN_PLACE_SLOW: int = 11
+const IN_PLACE: int = 12
+const IN_PLACE_FAST: int = 13
+const IN_PLACE_FASTER: int = 14
+const COUNT: int = 15
 
-const BASE_TILE := 16
+const BASE_TILE: int = 16
 
 const JUMP_Y_HIGH: PackedInt32Array = [-4, -6, -8, -10, -11, -12, -12, -12, -11, -10, -9, -8, -6, -4, 0, 0]
 const JUMP_Y_LOW: PackedInt32Array = [0, -2, -3, -4, -5, -6, -6, -6, -5, -5, -4, -3, -2, 0, 0, 0]
@@ -44,7 +44,7 @@ static func for_tile_size(size: int) -> TMotion:
 	var key: int = maxi(size, 1)
 	if _cache.has(key):
 		return _cache[key]
-	var table := TMotion.new()
+	var table: TMotion = TMotion.new()
 	table._build(key)
 	_cache[key] = table
 	return table
@@ -91,7 +91,7 @@ static func id_of(name: String) -> int:
 
 
 static func base_step_pixels(motion: int) -> PackedInt32Array:
-	var out := PackedInt32Array()
+	var out: PackedInt32Array = PackedInt32Array()
 	var n: int = length(motion)
 	out.resize(n)
 	for f: int in n:
@@ -114,7 +114,7 @@ static func base_step_pixels(motion: int) -> PackedInt32Array:
 
 
 static func base_arc(motion: int) -> PackedInt32Array:
-	var out := PackedInt32Array()
+	var out: PackedInt32Array = PackedInt32Array()
 	var n: int = length(motion)
 	var source: PackedInt32Array
 	var shift: int = 0
@@ -141,7 +141,7 @@ func _build(size: int) -> void:
 	arcs.resize(COUNT)
 	for m: int in COUNT:
 		var steps: PackedInt32Array = base_step_pixels(m)
-		var cumulative := PackedInt32Array()
+		var cumulative: PackedInt32Array = PackedInt32Array()
 		cumulative.resize(steps.size())
 		var total: int = 0
 		for f: int in steps.size():

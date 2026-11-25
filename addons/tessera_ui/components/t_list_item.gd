@@ -20,7 +20,7 @@ func _init() -> void:
 	super()
 	set_variations(TTokens.LIST_ITEM, TTokens.LIST_ITEM_HOVER, TTokens.LIST_ITEM_PRESSED)
 	custom_minimum_size.y = TTokens.TOUCH_COMFORT + 8
-	var row := TUi.hbox(TTokens.SPACE_M)
+	var row: HBoxContainer = TUi.hbox(TTokens.SPACE_M)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(row)
 	_icon = TextureRect.new()
@@ -30,7 +30,7 @@ func _init() -> void:
 	_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_icon.visible = false
 	row.add_child(_icon)
-	var texts := TUi.vbox(2)
+	var texts: VBoxContainer = TUi.vbox(2)
 	texts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	texts.alignment = BoxContainer.ALIGNMENT_CENTER
 	texts.mouse_filter = Control.MOUSE_FILTER_IGNORE

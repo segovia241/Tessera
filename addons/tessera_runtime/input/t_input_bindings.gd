@@ -6,19 +6,19 @@ extends RefCounted
 
 signal changed
 
-const KEYBOARD := 0
-const JOYPAD := 1
-const KIND_COUNT := 2
-const SLOTS := 2
+const KEYBOARD: int = 0
+const JOYPAD: int = 1
+const KIND_COUNT: int = 2
+const SLOTS: int = 2
 
-const NINTENDO := 0
-const POSITIONAL_XBOX := 1
+const NINTENDO: int = 0
+const POSITIONAL_XBOX: int = 1
 
-const USER_PATH := "user://tessera_input.cfg"
-const LAYOUT_SETTING := "tessera/input/joypad_layout"
-const BUTTON_DEADZONE := 0.2
-const TRIGGER_DEADZONE := 0.3
-const STICK_DEADZONE := 0.5
+const USER_PATH: String = "user://tessera_input.cfg"
+const LAYOUT_SETTING: String = "tessera/input/joypad_layout"
+const BUTTON_DEADZONE: float = 0.2
+const TRIGGER_DEADZONE: float = 0.3
+const STICK_DEADZONE: float = 0.5
 
 const _KIND_NAMES: PackedStringArray = ["keyboard", "joypad"]
 const _LAYOUT_NAMES: PackedStringArray = ["NINTENDO", "POSITIONAL_XBOX"]
@@ -143,7 +143,7 @@ func unbind(id: int, kind: int, slot: int) -> void:
 
 
 func conflicts(event: InputEvent) -> PackedInt32Array:
-	var found := PackedInt32Array()
+	var found: PackedInt32Array = PackedInt32Array()
 	var e: InputEvent = canonical(event)
 	if e == null:
 		return found
@@ -173,7 +173,7 @@ func reset_all() -> void:
 
 
 func load_user() -> bool:
-	var cfg := ConfigFile.new()
+	var cfg: ConfigFile = ConfigFile.new()
 	if cfg.load(user_path) != OK:
 		return false
 	_overrides.clear()
@@ -201,13 +201,13 @@ func load_user() -> bool:
 
 
 func save_user() -> Error:
-	var cfg := ConfigFile.new()
+	var cfg: ConfigFile = ConfigFile.new()
 	if _layout_override >= 0:
 		cfg.set_value("settings", "joypad_layout", _LAYOUT_NAMES[_layout_override])
 	var keys: Array = _overrides.keys()
 	keys.sort()
 	for key: int in keys:
-		var codes := PackedStringArray()
+		var codes: PackedStringArray = PackedStringArray()
 		for e: InputEvent in _overrides[key]:
 			codes.append(encode(e))
 		cfg.set_value("bindings", "%s/%s" % [TPad.action(key / KIND_COUNT), _KIND_NAMES[key % KIND_COUNT]], codes)
@@ -224,23 +224,23 @@ static func kind_of(event: InputEvent) -> int:
 
 static func canonical(event: InputEvent) -> InputEvent:
 	if event is InputEventKey:
-		var key := event as InputEventKey
+		var key: InputEventKey = event as InputEventKey
 		var code: int = key.physical_keycode if key.physical_keycode != KEY_NONE else key.keycode
 		return _key(code) if code != KEY_NONE else null
 	if event is InputEventMouseButton:
-		var mb := InputEventMouseButton.new()
+		var mb: InputEventMouseButton = InputEventMouseButton.new()
 		mb.button_index = (event as InputEventMouseButton).button_index
 		return mb
 	if event is InputEventJoypadButton:
-		var jb := InputEventJoypadButton.new()
+		var jb: InputEventJoypadButton = InputEventJoypadButton.new()
 		jb.device = -1
 		jb.button_index = (event as InputEventJoypadButton).button_index
 		return jb
 	if event is InputEventJoypadMotion:
-		var motion := event as InputEventJoypadMotion
+		var motion: InputEventJoypadMotion = event as InputEventJoypadMotion
 		if is_zero_approx(motion.axis_value):
 			return null
-		var jm := InputEventJoypadMotion.new()
+		var jm: InputEventJoypadMotion = InputEventJoypadMotion.new()
 		jm.device = -1
 		jm.axis = motion.axis
 		jm.axis_value = signf(motion.axis_value)
@@ -250,14 +250,14 @@ static func canonical(event: InputEvent) -> InputEvent:
 
 static func encode(event: InputEvent) -> String:
 	if event is InputEventKey:
-		var key := event as InputEventKey
+		var key: InputEventKey = event as InputEventKey
 		return "key:%d" % (key.physical_keycode if key.physical_keycode != KEY_NONE else key.keycode)
 	if event is InputEventMouseButton:
 		return "mouse:%d" % (event as InputEventMouseButton).button_index
 	if event is InputEventJoypadButton:
 		return "joy_button:%d" % (event as InputEventJoypadButton).button_index
 	if event is InputEventJoypadMotion:
-		var jm := event as InputEventJoypadMotion
+		var jm: InputEventJoypadMotion = event as InputEventJoypadMotion
 		return "joy_axis:%d:%s" % [jm.axis, "-" if jm.axis_value < 0.0 else "+"]
 	return ""
 
@@ -273,20 +273,20 @@ static func decode(code: String) -> InputEvent:
 		"mouse":
 			if n <= 0 or n > MOUSE_BUTTON_XBUTTON2:
 				return null
-			var mb := InputEventMouseButton.new()
+			var mb: InputEventMouseButton = InputEventMouseButton.new()
 			mb.button_index = n as MouseButton
 			return mb
 		"joy_button":
 			if n < 0 or n >= JOY_BUTTON_SDL_MAX:
 				return null
-			var jb := InputEventJoypadButton.new()
+			var jb: InputEventJoypadButton = InputEventJoypadButton.new()
 			jb.device = -1
 			jb.button_index = n as JoyButton
 			return jb
 		"joy_axis":
 			if n < 0 or n >= JOY_AXIS_SDL_MAX or parts.size() != 3 or (parts[2] != "-" and parts[2] != "+"):
 				return null
-			var jm := InputEventJoypadMotion.new()
+			var jm: InputEventJoypadMotion = InputEventJoypadMotion.new()
 			jm.device = -1
 			jm.axis = n as JoyAxis
 			jm.axis_value = -1.0 if parts[2] == "-" else 1.0
@@ -298,7 +298,7 @@ static func event_text(event: InputEvent) -> String:
 	if event == null:
 		return ""
 	if event is InputEventKey:
-		var key := event as InputEventKey
+		var key: InputEventKey = event as InputEventKey
 		var code: int = key.physical_keycode if key.physical_keycode != KEY_NONE else key.keycode
 		if _ARROW_TEXT.has(code):
 			return _ARROW_TEXT[code]
@@ -308,7 +308,7 @@ static func event_text(event: InputEvent) -> String:
 				code = local
 		return OS.get_keycode_string(code)
 	if event is InputEventMouseButton:
-		var mb := event as InputEventMouseButton
+		var mb: InputEventMouseButton = event as InputEventMouseButton
 		match mb.button_index:
 			MOUSE_BUTTON_LEFT:
 				return _tr(&"INPUT_MOUSE_LEFT")
@@ -327,7 +327,7 @@ static func event_text(event: InputEvent) -> String:
 			return _tr(&"INPUT_JOYPAD_PADDLE").format({"number": index - JOY_BUTTON_PADDLE1 + 1})
 		return _tr(&"INPUT_JOYPAD_BUTTON_NUMBER").format({"number": index})
 	if event is InputEventJoypadMotion:
-		var jm := event as InputEventJoypadMotion
+		var jm: InputEventJoypadMotion = event as InputEventJoypadMotion
 		var i: int = jm.axis * 2 + (1 if jm.axis_value > 0.0 else 0)
 		if jm.axis >= 0 and i < _AXIS_KEYS.size():
 			return _tr(_AXIS_KEYS[i])
@@ -342,7 +342,7 @@ static func _tr(key: StringName) -> String:
 
 
 static func _key(code: int) -> InputEventKey:
-	var key := InputEventKey.new()
+	var key: InputEventKey = InputEventKey.new()
 	key.physical_keycode = code as Key
 	return key
 
@@ -376,7 +376,7 @@ func _ensure_defaults() -> void:
 			var list: Variant = data.get("events", [])
 			if list is Array:
 				for item: Variant in list:
-					var e := item as InputEvent
+					var e: InputEvent = item as InputEvent
 					if e == null:
 						continue
 					var kind: int = kind_of(e)
@@ -410,9 +410,9 @@ func _default(id: int, kind: int) -> Array[InputEvent]:
 	var list: Array[InputEvent] = []
 	var swap: bool = kind == JOYPAD and joypad_layout == POSITIONAL_XBOX
 	for e: InputEvent in source:
-		var jb := e as InputEventJoypadButton
+		var jb: InputEventJoypadButton = e as InputEventJoypadButton
 		if swap and jb != null and jb.button_index < _FACE_SWAP.size():
-			var swapped := InputEventJoypadButton.new()
+			var swapped: InputEventJoypadButton = InputEventJoypadButton.new()
 			swapped.device = -1
 			swapped.button_index = _FACE_SWAP[jb.button_index] as JoyButton
 			list.append(swapped)

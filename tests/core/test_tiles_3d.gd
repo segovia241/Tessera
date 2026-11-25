@@ -77,7 +77,7 @@ func _test_library(lib: MeshLibrary) -> void:
 func _test_terrain(lib: MeshLibrary) -> void:
 	var items: Dictionary = lib.get_meta(TTileLibrary3D.ITEMS)
 	var steps: PackedInt32Array = lib.get_meta(TTileLibrary3D.STEPS)["grass"]
-	var land := TTerrain3D.new(lib)
+	var land: TTerrain3D = TTerrain3D.new(lib)
 	land.fill(Rect2i(0, 0, 5, 5), "grass", 0)
 	check_eq(land.item_for(Vector2i(2, 2)), int(items["grass"]), "flat ground is the plain piece")
 	check(land.item_for(Vector2i(0, 0)) != int(items["grass"]), "the edge of the terrain counts as lower")
@@ -93,9 +93,9 @@ func _test_terrain(lib: MeshLibrary) -> void:
 	land.set_object(Vector2i(0, 4), "tree")
 	land.block(Vector2i(4, 4))
 	land.allow(Vector2i(0, 4))
-	var gm := GridMap.new()
+	var gm: GridMap = GridMap.new()
 	gm.mesh_library = lib
-	var col := GridMap.new()
+	var col: GridMap = GridMap.new()
 	land.apply(gm, col)
 	check_eq(gm.get_cell_item(Vector3i(2, 0, 2)), int(items[TTileLibrary3D.WALL_KEY]), "under a raised cell goes a cliff wall")
 	check_eq(gm.get_cell_item(Vector3i(2, 1, 2)), land.item_for(Vector2i(2, 2)), "its ground goes on its level")
@@ -110,7 +110,7 @@ func _test_terrain(lib: MeshLibrary) -> void:
 
 
 func _test_resolution() -> void:
-	var map := TesseraMap3D.new()
+	var map: TesseraMap3D = TesseraMap3D.new()
 	var exact: float = map.sprite_texel / 16.0 * 720.0 / (2.0 * (map.camera_distance + 0.25 * sin(deg_to_rad(map.camera_pitch))) * tan(deg_to_rad(20.0)))
 	check(exact > 3.0 and exact < 4.0, "at 720 lines a BW2 character is between 3 and 4 screen pixels per pixel")
 	check(map._snapped_fov(720.0) < map.camera_fov, "so the field of view narrows to make it 4")

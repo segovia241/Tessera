@@ -1,6 +1,6 @@
 extends TTest
 
-const PARTY_ID := &"pokebw2.party"
+const PARTY_ID: StringName = &"pokebw2.party"
 
 
 class PartySection:
@@ -80,7 +80,7 @@ func _test_state_api() -> void:
 	TSave.unregister_section(TGameState.ID)
 	check(TSave.get_section(TGameState.ID) == s, "the game state cannot be unregistered")
 	check_eq(TSave.register_section(TSaveSection.new()), ERR_INVALID_PARAMETER, "a section needs an id")
-	var party := PartySection.new()
+	var party: PartySection = PartySection.new()
 	check_eq(TSave.register_section(party), OK, "module section registers")
 	check_eq(TSave.register_section(party), OK, "registering the same section again is harmless")
 	check_eq(TSave.register_section(PartySection.new()), ERR_ALREADY_EXISTS, "a second section with the same id is refused")
@@ -100,7 +100,7 @@ func _test_playtime() -> void:
 
 
 func _test_roundtrip() -> void:
-	var party := PartySection.new()
+	var party: PartySection = PartySection.new()
 	TSave.register_section(party)
 	var s: TGameState = TSave.state()
 	s.set_flag(&"badge_1")
@@ -134,7 +134,7 @@ func _test_roundtrip() -> void:
 
 
 func _test_rpg_without_module() -> void:
-	var party := PartySection.new()
+	var party: PartySection = PartySection.new()
 	TSave.register_section(party)
 	party.members = [{"species": "fixture_b"}]
 	TSave.state().set_flag(&"with_module")
@@ -146,7 +146,7 @@ func _test_rpg_without_module() -> void:
 	check(TSave.kept_section_ids().has(PARTY_ID), "module data is kept while the module is missing")
 	TSave.state().set_flag(&"without_module")
 	check_eq(TSave.save_slot(), OK, "saving without the module succeeds")
-	var fresh := PartySection.new()
+	var fresh: PartySection = PartySection.new()
 	TSave.register_section(fresh)
 	TSave.new_game()
 	check_eq(TSave.load_slot(), OK, "load again with the module back")
@@ -157,20 +157,20 @@ func _test_rpg_without_module() -> void:
 
 
 func _test_module_registers_after_load() -> void:
-	var party := PartySection.new()
+	var party: PartySection = PartySection.new()
 	TSave.register_section(party)
 	party.members = [{"species": "fixture_c"}]
 	TSave.save_slot()
 	TSave.unregister_section(PARTY_ID)
 	TSave.new_game()
 	TSave.load_slot()
-	var late := PartySection.new()
+	var late: PartySection = PartySection.new()
 	check_eq(TSave.register_section(late), OK, "a module may register after the save loaded")
 	check_eq(late.members, [{"species": "fixture_c"}], "a late section receives its saved data")
 	check(not TSave.kept_section_ids().has(PARTY_ID), "the data is no longer kept apart")
 	TSave.unregister_section(PARTY_ID)
 	TSave.new_game()
-	var empty := PartySection.new()
+	var empty: PartySection = PartySection.new()
 	empty.members = [1]
 	TSave.register_section(empty)
 	check(empty.members.is_empty(), "a section with no saved data starts reset")
@@ -233,7 +233,7 @@ func _test_objects_refused() -> void:
 	bytes.resize(12)
 	bytes.encode_u32(4, TSaveFile.FORMAT)
 	bytes.encode_u32(8, body.size())
-	var ctx := HashingContext.new()
+	var ctx: HashingContext = HashingContext.new()
 	ctx.start(HashingContext.HASH_SHA256)
 	ctx.update(body)
 	bytes.append_array(ctx.finish())
@@ -245,12 +245,12 @@ func _test_objects_refused() -> void:
 
 
 func _test_migration() -> void:
-	var old := PartySection.new(1)
+	var old: PartySection = PartySection.new(1)
 	TSave.register_section(old)
 	old.members = [{"species": "fixture_d"}]
 	TSave.save_slot()
 	TSave.unregister_section(PARTY_ID)
-	var current := PartySection.new(2)
+	var current: PartySection = PartySection.new(2)
 	TSave.register_section(current)
 	check_eq(TSave.load_slot(), OK, "an older section version loads")
 	check_eq(current.migrated_from, 1, "migrate receives the saved version")
@@ -266,12 +266,12 @@ func _test_migration() -> void:
 
 
 func _test_newer_version_refused() -> void:
-	var future := PartySection.new(3)
+	var future: PartySection = PartySection.new(3)
 	TSave.register_section(future)
 	future.members = [9]
 	TSave.save_slot()
 	TSave.unregister_section(PARTY_ID)
-	var current := PartySection.new(2)
+	var current: PartySection = PartySection.new(2)
 	TSave.register_section(current)
 	TSave.state().set_flag(&"untouched")
 	current.members = [1]
@@ -305,7 +305,7 @@ func _test_slots() -> void:
 
 
 func _test_new_game() -> void:
-	var party := PartySection.new()
+	var party: PartySection = PartySection.new()
 	TSave.register_section(party)
 	party.members = [1]
 	TSave.save_slot()
@@ -320,7 +320,7 @@ func _test_new_game() -> void:
 
 func _test_map_location() -> void:
 	var packed: PackedScene = _make_scene()
-	var map := packed.instantiate() as TesseraMap
+	var map: TesseraMap = packed.instantiate() as TesseraMap
 	map.scene_file_path = "res://fixture_map.tscn"
 	root.add_child(map)
 	await process_frame
@@ -335,7 +335,7 @@ func _test_map_location() -> void:
 	await process_frame
 	TSave.new_game()
 	check_eq(TSave.load_slot(), OK, "load before the map starts")
-	var again := packed.instantiate() as TesseraMap
+	var again: TesseraMap = packed.instantiate() as TesseraMap
 	again.scene_file_path = "res://fixture_map.tscn"
 	root.add_child(again)
 	await process_frame
@@ -347,7 +347,7 @@ func _test_map_location() -> void:
 	check(not TSave.state().map_flag(&"temp"), "map flags reset when a map starts")
 	again.queue_free()
 	await process_frame
-	var other := packed.instantiate() as TesseraMap
+	var other: TesseraMap = packed.instantiate() as TesseraMap
 	other.scene_file_path = "res://fixture_map.tscn"
 	root.add_child(other)
 	await process_frame
@@ -357,7 +357,7 @@ func _test_map_location() -> void:
 	TSave.state().cell = Vector2i(0, 0)
 	TSave.save_slot()
 	TSave.load_slot()
-	var walled := packed.instantiate() as TesseraMap
+	var walled: TesseraMap = packed.instantiate() as TesseraMap
 	walled.scene_file_path = "res://fixture_map.tscn"
 	root.add_child(walled)
 	await process_frame
@@ -375,16 +375,16 @@ func _write_bytes(path: String, bytes: PackedByteArray) -> void:
 
 
 func _make_scene() -> PackedScene:
-	var map := TesseraMap.new()
+	var map: TesseraMap = TesseraMap.new()
 	map.name = "Map"
 	map.auto_tick = false
-	var ts := TileSet.new()
+	var ts: TileSet = TileSet.new()
 	ts.tile_size = Vector2i(16, 16)
 	ts.add_custom_data_layer()
 	ts.set_custom_data_layer_name(0, "blocked")
 	ts.set_custom_data_layer_type(0, TYPE_BOOL)
-	var img := Image.create(32, 16, false, Image.FORMAT_RGBA8)
-	var source := TileSetAtlasSource.new()
+	var img: Image = Image.create(32, 16, false, Image.FORMAT_RGBA8)
+	var source: TileSetAtlasSource = TileSetAtlasSource.new()
 	source.texture = ImageTexture.create_from_image(img)
 	source.texture_region_size = Vector2i(16, 16)
 	ts.add_source(source, 0)
@@ -392,7 +392,7 @@ func _make_scene() -> PackedScene:
 	source.get_tile_data(Vector2i(0, 0), 0).set_custom_data("blocked", false)
 	source.create_tile(Vector2i(1, 0))
 	source.get_tile_data(Vector2i(1, 0), 0).set_custom_data("blocked", true)
-	var ground := TileMapLayer.new()
+	var ground: TileMapLayer = TileMapLayer.new()
 	ground.name = "Ground"
 	ground.tile_set = ts
 	map.add_child(ground)
@@ -400,14 +400,14 @@ func _make_scene() -> PackedScene:
 		for x: int in 8:
 			var wall: bool = x == 0 or y == 0 or x == 7 or y == 5
 			ground.set_cell(Vector2i(x, y), 0, Vector2i(1, 0) if wall else Vector2i(0, 0))
-	var player := TesseraPlayer.new()
+	var player: TesseraPlayer = TesseraPlayer.new()
 	player.name = "Player"
 	player.camera_follow = false
 	player.position = Vector2(2 * 16 + 8, 3 * 16 + 16)
 	map.add_child(player)
 	ground.owner = map
 	player.owner = map
-	var packed := PackedScene.new()
+	var packed: PackedScene = PackedScene.new()
 	var err: int = packed.pack(map)
 	map.free()
 	return packed if err == OK else null

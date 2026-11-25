@@ -1,6 +1,6 @@
 extends TTest
 
-const EXTRA_SECTION := "custom_section"
+const EXTRA_SECTION: String = "custom_section"
 
 
 func run() -> void:
@@ -10,7 +10,7 @@ func run() -> void:
 	DirAccess.make_dir_recursive_absolute(dir)
 	var file: String = TProjectInput.file_of(dir)
 	_make_fixture(file)
-	var original := ConfigFile.new()
+	var original: ConfigFile = ConfigFile.new()
 	check_eq(original.load(file), OK, "fixture loads")
 	_check_load(dir)
 	_check_round_trip(dir, file, original)
@@ -24,14 +24,14 @@ func run() -> void:
 func _make_fixture(file: String) -> void:
 	var text: String = FileAccess.get_file_as_string("res://templates/game_base/project.godot")
 	check(not text.is_empty(), "template project.godot readable")
-	var cfg := ConfigFile.new()
+	var cfg: ConfigFile = ConfigFile.new()
 	check_eq(cfg.parse(text), OK, "template parses")
 	cfg.set_value(EXTRA_SECTION, "answer", 42)
 	cfg.set_value(EXTRA_SECTION, "list", PackedStringArray(["a", "b,c"]))
-	var custom_key := InputEventKey.new()
+	var custom_key: InputEventKey = InputEventKey.new()
 	custom_key.physical_keycode = KEY_F5
 	cfg.set_value("input", "custom_action", {"deadzone": 0.4, "events": [custom_key]})
-	var mouse := InputEventMouseButton.new()
+	var mouse: InputEventMouseButton = InputEventMouseButton.new()
 	mouse.button_index = MOUSE_BUTTON_LEFT
 	var a_entry: Dictionary = cfg.get_value("input", "pad_a", {"deadzone": 0.2, "events": []})
 	var events: Array = (a_entry.get("events", []) as Array).duplicate()
@@ -47,10 +47,10 @@ func _code(e: InputEvent) -> String:
 
 
 func _check_load(dir: String) -> void:
-	var input := TProjectInput.new()
+	var input: TProjectInput = TProjectInput.new()
 	check_eq(input.load_project(dir), OK, "project input loads")
 	check(input.is_loaded(), "loaded")
-	var defaults := TInputBindings.new()
+	var defaults: TInputBindings = TInputBindings.new()
 	for id: int in [TPad.A, TPad.B, TPad.DPAD_UP]:
 		for k: int in [TInputBindings.KEYBOARD, TInputBindings.JOYPAD]:
 			var expected: Array[InputEvent] = defaults.default_events(id, k)
@@ -66,12 +66,12 @@ func _check_load(dir: String) -> void:
 
 
 func _check_round_trip(dir: String, file: String, original: ConfigFile) -> void:
-	var input := TProjectInput.new()
+	var input: TProjectInput = TProjectInput.new()
 	input.load_project(dir)
-	var p := InputEventKey.new()
+	var p: InputEventKey = InputEventKey.new()
 	p.physical_keycode = KEY_P
 	input.bind(TPad.Y, TInputBindings.KEYBOARD, p, 1)
-	var trigger := InputEventJoypadMotion.new()
+	var trigger: InputEventJoypadMotion = InputEventJoypadMotion.new()
 	trigger.axis = JOY_AXIS_TRIGGER_RIGHT
 	trigger.axis_value = 1.0
 	input.unbind(TPad.ZR, TInputBindings.JOYPAD, 0)
@@ -84,7 +84,7 @@ func _check_round_trip(dir: String, file: String, original: ConfigFile) -> void:
 	input.set_render_mode("pixel")
 	check_eq(input.save(), OK, "save works: %s" % input.last_error)
 	check(not FileAccess.file_exists(file + TProjectInput.TEMP_SUFFIX), "no temporary file left")
-	var again := TProjectInput.new()
+	var again: TProjectInput = TProjectInput.new()
 	check_eq(again.load_project(dir), OK, "saved file loads")
 	check_eq(_code(again.event_at(TPad.Y, TInputBindings.KEYBOARD, 1)), "key:%d" % KEY_P, "key binding round trip")
 	check_eq(_code(again.event_at(TPad.R, TInputBindings.JOYPAD, 1)), "joy_axis:%d:+" % JOY_AXIS_TRIGGER_RIGHT, "axis binding round trip")
@@ -94,7 +94,7 @@ func _check_round_trip(dir: String, file: String, original: ConfigFile) -> void:
 	check(again.touch_visible.has(TPad.Y) and not again.touch_visible.has(TPad.MINUS), "on-screen buttons round trip")
 	check_eq(again.joypad_layout, TInputBindings.POSITIONAL_XBOX, "gamepad layout round trip")
 	check_eq(again.render_mode, TesseraWorldView.PIXEL, "render mode round trip")
-	var saved := ConfigFile.new()
+	var saved: ConfigFile = ConfigFile.new()
 	check_eq(saved.load(file), OK, "saved file parses")
 	check_eq(TGameInput.parse_buttons(saved.get_value("tessera", "input/game_actions/interact")), PackedInt32Array([TPad.A, TPad.X]), "action stored as a list TGameInput reads")
 	check_eq(int(saved.get_value("tessera", "input/touch/visible_buttons", 0)), TProjectInput.mask_of(again.touch_visible), "on-screen buttons stored as the pad's bit mask")
@@ -121,7 +121,7 @@ func _check_round_trip(dir: String, file: String, original: ConfigFile) -> void:
 
 func _check_validation(dir: String, file: String) -> void:
 	var before: String = FileAccess.get_file_as_string(file)
-	var input := TProjectInput.new()
+	var input: TProjectInput = TProjectInput.new()
 	input.load_project(dir)
 	var z: InputEvent = input.event_at(TPad.B, TInputBindings.KEYBOARD, 0)
 	input.bind(TPad.A, TInputBindings.KEYBOARD, z, 0)
@@ -130,7 +130,7 @@ func _check_validation(dir: String, file: String) -> void:
 	check_eq(input.save(), ERR_INVALID_DATA, "invalid data is not saved")
 	check(not input.last_error.is_empty(), "error message set")
 	check_eq(FileAccess.get_file_as_string(file), before, "file untouched after a refused save")
-	var wrong := InputEventJoypadButton.new()
+	var wrong: InputEventJoypadButton = InputEventJoypadButton.new()
 	input.bind(TPad.X, TInputBindings.KEYBOARD, wrong, 0)
 	check(input.event_at(TPad.X, TInputBindings.KEYBOARD, 0) is InputEventKey, "gamepad input refused in a keyboard slot")
 	input.reset(TPad.A)
@@ -140,32 +140,32 @@ func _check_validation(dir: String, file: String) -> void:
 
 
 func _check_missing(dir: String) -> void:
-	var input := TProjectInput.new()
+	var input: TProjectInput = TProjectInput.new()
 	check(input.load_project(dir.path_join("nope")) != OK, "missing project fails")
 	check(not input.last_error.is_empty() and not input.is_loaded(), "missing project reports an error")
 	check_eq(input.save(), ERR_INVALID_DATA, "nothing to save")
 
 
 func _check_screen(dir: String, file: String) -> void:
-	var english := load("res://app/i18n/app.en.translation") as Translation
+	var english: Translation = load("res://app/i18n/app.en.translation") as Translation
 	if english != null:
 		TranslationServer.add_translation(english)
 	TranslationServer.set_locale("en")
 	for size: Vector2i in [Vector2i(360, 800), Vector2i(1280, 720)]:
 		var tag: String = "%dx%d" % [size.x, size.y]
-		var vp := SubViewport.new()
+		var vp: SubViewport = SubViewport.new()
 		vp.size = size
 		root.add_child(vp)
-		var host := Control.new()
+		var host: Control = Control.new()
 		host.theme = TUi.load_theme(false)
 		host.set_anchors_preset(Control.PRESET_FULL_RECT)
 		host.size = Vector2(size)
 		vp.add_child(host)
-		var overlay := Control.new()
+		var overlay: Control = Control.new()
 		overlay.add_to_group(TUi.OVERLAY_GROUP)
 		overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
 		overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var screen := TProjectControlsScreen.new(null, {"name": "Fixture", "path": dir})
+		var screen: TProjectControlsScreen = TProjectControlsScreen.new(null, {"name": "Fixture", "path": dir})
 		host.add_child(screen)
 		host.add_child(overlay)
 		await process_frame
@@ -176,7 +176,7 @@ func _check_screen(dir: String, file: String) -> void:
 		screen.slot_buttons[TPad.X * 2 + 1].pressed.emit()
 		await process_frame
 		check(screen.is_capturing() and screen.capture_dialog != null, "%s: slot opens the capture dialog" % tag)
-		var key := InputEventKey.new()
+		var key: InputEventKey = InputEventKey.new()
 		key.physical_keycode = KEY_U
 		key.pressed = true
 		vp.push_input(key)
@@ -185,7 +185,7 @@ func _check_screen(dir: String, file: String) -> void:
 		check(screen.dirty and not screen.save_button.disabled, "%s: change marks the page dirty" % tag)
 		screen.show_page(1)
 		check(screen.action_pickers.has(&"interact"), "%s: action pickers built" % tag)
-		var picker := screen.action_pickers[&"interact"][1] as OptionButton
+		var picker: OptionButton = screen.action_pickers[&"interact"][1] as OptionButton
 		picker.select(TPad.B + 1)
 		picker.item_selected.emit(TPad.B + 1)
 		check(screen.input.game_actions[&"interact"].has(TPad.B), "%s: picker edits the action" % tag)
@@ -200,7 +200,7 @@ func _check_screen(dir: String, file: String) -> void:
 		check_eq(screen.input.joypad_layout, TInputBindings.NINTENDO, "%s: layout edited" % tag)
 		screen.kind_tabs.selected = 0
 		screen.kind_tabs.selected_changed.emit(0)
-		var backspace := InputEventKey.new()
+		var backspace: InputEventKey = InputEventKey.new()
 		backspace.physical_keycode = KEY_BACKSPACE
 		screen.assign(TPad.Y, TInputBindings.KEYBOARD, 0, backspace)
 		await process_frame
@@ -218,7 +218,7 @@ func _check_screen(dir: String, file: String) -> void:
 			check(b.get_global_rect().size.y >= TTokens.TOUCH_MIN, "%s: touch target" % tag)
 		check(host.get_global_rect().grow(0.5).encloses(screen.save_button.get_global_rect()), "%s: save button on screen" % tag)
 		check_eq(screen.save(), OK, "%s: page saves" % tag)
-		var again := TProjectInput.new()
+		var again: TProjectInput = TProjectInput.new()
 		again.load_project(dir)
 		check_eq(_code(again.event_at(TPad.X, TInputBindings.KEYBOARD, 1)), "key:%d" % KEY_U, "%s: saved from the page" % tag)
 		check(again.touch_visible.has(TPad.L), "%s: on-screen buttons saved from the page" % tag)

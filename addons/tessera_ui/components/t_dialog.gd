@@ -46,9 +46,9 @@ func _init() -> void:
 	panel.theme_type_variation = TTokens.DIALOG_PANEL
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(panel)
-	var column := TUi.vbox(TTokens.SPACE_L)
+	var column: VBoxContainer = TUi.vbox(TTokens.SPACE_L)
 	panel.add_child(column)
-	var header := TUi.hbox(TTokens.SPACE_S)
+	var header: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
 	column.add_child(header)
 	_title_label = TUi.label("", TTokens.DIALOG_TITLE)
 	_title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -83,7 +83,7 @@ func set_dismissable(value: bool) -> void:
 
 
 func add_action(text: String, variation: StringName = &"", closes: bool = false) -> Button:
-	var b := TUi.button(text, variation)
+	var b: Button = TUi.button(text, variation)
 	if closes:
 		b.pressed.connect(close)
 	actions.add_child(b)
@@ -93,7 +93,7 @@ func add_action(text: String, variation: StringName = &"", closes: bool = false)
 
 func open(from: Node) -> void:
 	if not is_inside_tree():
-		var host := TUi.overlay_host(from)
+		var host: Control = TUi.overlay_host(from)
 		if host == null:
 			host = from as Control
 		if host == null:
@@ -105,7 +105,7 @@ func open(from: Node) -> void:
 	move_to_front()
 	_layout()
 	modulate.a = 0.0
-	var tween := create_tween()
+	var tween: Tween = create_tween()
 	tween.tween_property(self, ^"modulate:a", 1.0, 0.12)
 	if initial_focus != null:
 		initial_focus.grab_focus.call_deferred()
@@ -129,18 +129,18 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func is_topmost() -> bool:
-	var parent := get_parent()
+	var parent: Node = get_parent()
 	if parent == null:
 		return true
 	for i: int in range(get_index() + 1, parent.get_child_count()):
-		var other := parent.get_child(i) as TDialog
+		var other: TDialog = parent.get_child(i) as TDialog
 		if other != null and other.is_open:
 			return false
 	return true
 
 
 func _on_scrim_input(event: InputEvent) -> void:
-	var mb := event as InputEventMouseButton
+	var mb: InputEventMouseButton = event as InputEventMouseButton
 	if dismissable and mb != null and mb.button_index == MOUSE_BUTTON_LEFT and not mb.pressed:
 		close()
 
@@ -156,23 +156,23 @@ func _layout() -> void:
 	_layout_queued = false
 	if not is_inside_tree():
 		return
-	var area := size
+	var area: Vector2 = size
 	is_sheet = area.x < TTokens.PHONE_MAX_WIDTH
 	panel.theme_type_variation = TTokens.SHEET_PANEL if is_sheet else TTokens.DIALOG_PANEL
 	_scrim.visible = not is_sheet
 	actions.alignment = BoxContainer.ALIGNMENT_CENTER if is_sheet else BoxContainer.ALIGNMENT_END
 	for child: Node in actions.get_children():
-		var c := child as Control
+		var c: Control = child as Control
 		if c != null:
 			c.size_flags_horizontal = Control.SIZE_EXPAND_FILL if is_sheet else Control.SIZE_FILL
 	if is_sheet:
 		panel.position = Vector2.ZERO
 		panel.size = area
 		return
-	var margin := float(TTokens.SPACE_XL)
-	var width := minf(max_width, area.x - margin * 2.0)
+	var margin: float = float(TTokens.SPACE_XL)
+	var width: float = minf(max_width, area.x - margin * 2.0)
 	panel.size = Vector2(width, 0)
-	var desired := panel.get_combined_minimum_size().y + content.get_combined_minimum_size().y
-	var height := minf(desired, area.y - margin * 2.0)
+	var desired: float = panel.get_combined_minimum_size().y + content.get_combined_minimum_size().y
+	var height: float = minf(desired, area.y - margin * 2.0)
 	panel.size = Vector2(width, height)
 	panel.position = ((area - panel.size) / 2.0).round()

@@ -8,7 +8,7 @@ signal open_requested(path: String)
 signal export_requested(path: String)
 signal delete_requested(path: String)
 
-const COMPACT_WIDTH := 340.0
+const COMPACT_WIDTH: float = 340.0
 
 var project_name: String = ""
 var project_path: String = ""
@@ -26,13 +26,13 @@ func _init() -> void:
 	super()
 	clickable = true
 	custom_minimum_size.y = 96
-	var row := TUi.hbox(TTokens.SPACE_M + 2)
+	var row: HBoxContainer = TUi.hbox(TTokens.SPACE_M + 2)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(row)
 	_avatar = TAvatar.new()
 	_avatar.side = 52
 	row.add_child(_avatar)
-	var texts := TUi.vbox(3)
+	var texts: VBoxContainer = TUi.vbox(3)
 	texts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	texts.alignment = BoxContainer.ALIGNMENT_CENTER
 	texts.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -53,7 +53,7 @@ func _init() -> void:
 	_time_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_time_label.custom_minimum_size.x = 60
 	texts.add_child(_time_label)
-	var actions := TUi.hbox(0)
+	var actions: HBoxContainer = TUi.hbox(0)
 	actions.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(actions)
 	_export_button = TIconButton.new(&"export", "UI_PROJECT_EXPORT")
@@ -67,7 +67,7 @@ func _init() -> void:
 
 
 func _update_compact() -> void:
-	var compact := size.x < COMPACT_WIDTH
+	var compact: bool = size.x < COMPACT_WIDTH
 	_path_label.visible = not compact
 	_avatar.side = 44 if compact else 52
 

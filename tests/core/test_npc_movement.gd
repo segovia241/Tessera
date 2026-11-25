@@ -32,7 +32,7 @@ func _open(width: int, height: int) -> TWorld:
 
 
 func _npc(world: TWorld, cell: Vector2i, facing: int, controller: TNpcController, area: Vector2i = Vector2i(-1, -1)) -> TActor:
-	var a := TActor.new(cell, facing)
+	var a: TActor = TActor.new(cell, facing)
 	a.walk_area = area
 	a.controller = controller
 	world.add_actor(a)
@@ -61,7 +61,7 @@ func _facing_mismatches(world: TWorld, actor: TActor, events: Array, initial: in
 
 
 func _test_random_matches_bw2() -> void:
-	var c := TNpcController.new(TNpcController.FACE, 0)
+	var c: TNpcController = TNpcController.new(TNpcController.FACE, 0)
 	check_eq([c.random(), c.random(), c.random()], [0, 1904791564, 183838931], "raw values follow NitroSDK MATH_Rand32 (GFL_RandomLC(0))")
 	c.seed_random(0)
 	var below: Array[int] = []
@@ -75,8 +75,8 @@ func _test_random_matches_bw2() -> void:
 	check_eq(below, [1, 0, 1, 0, 2, 1] as Array[int], "seeded stream")
 	c.seed_random(-1)
 	check_eq([c.random(), c.random()], [2728883354, 4284242996], "full 64-bit state, no overflow")
-	var a := TNpcController.new(TNpcController.FACE, 77)
-	var b := TNpcController.new(TNpcController.FACE, 77)
+	var a: TNpcController = TNpcController.new(TNpcController.FACE, 77)
+	var b: TNpcController = TNpcController.new(TNpcController.FACE, 77)
 	var same: bool = true
 	for i: int in 50:
 		if a.random(7) != b.random(7):
@@ -152,7 +152,7 @@ func _test_move_code_table() -> void:
 
 func _test_look_around_timing() -> void:
 	var seed: int = 99
-	var s := TNpcController.new(TNpcController.FACE, seed)
+	var s: TNpcController = TNpcController.new(TNpcController.FACE, seed)
 	var dirs: PackedInt32Array = TNpcController.set_directions(0)
 	var frame: int = WAITS[s.random(4)] - 1
 	var events: Array = []
@@ -160,8 +160,8 @@ func _test_look_around_timing() -> void:
 		var wait: int = WAITS[s.random(4)]
 		events.append([2 * frame + 1, dirs[s.random(dirs.size())]])
 		frame += wait
-	var world := _open(5, 5)
-	var a := _npc(world, Vector2i(2, 2), TDir.DOWN, TNpcController.new(TNpcController.LOOK_AROUND, seed))
+	var world: TWorld = _open(5, 5)
+	var a: TActor = _npc(world, Vector2i(2, 2), TDir.DOWN, TNpcController.new(TNpcController.LOOK_AROUND, seed))
 	check_eq(_facing_mismatches(world, a, events, TDir.DOWN), 0, "turns every 16/32/48/64 BW2 frames, wait then direction (MoveTurnRandom)")
 	check_eq(a.cell, Vector2i(2, 2), "look around never moves")
 	check(not a.is_moving(), "turning is not a motion")
@@ -169,14 +169,14 @@ func _test_look_around_timing() -> void:
 
 func _test_wander_timing() -> void:
 	var seed: int = 4242
-	var s := TNpcController.new(TNpcController.FACE, seed)
+	var s: TNpcController = TNpcController.new(TNpcController.FACE, seed)
 	var dirs: PackedInt32Array = TNpcController.set_directions(11)
 	var frame: int = WAITS[s.random(4)]
 	var expected: Array = []
 	for i: int in 6:
 		expected.append([2 * frame + 1, dirs[s.random(4)]])
 		frame += 8 + WAITS[s.random(4)]
-	var world := _open(40, 40)
+	var world: TWorld = _open(40, 40)
 	_npc(world, Vector2i(20, 20), TDir.DOWN, TNpcController.new(TNpcController.WANDER, seed))
 	var steps: Array = []
 	world.step_started.connect(func(_actor: TActor, _from: Vector2i, dir: int, motion: int) -> void:
@@ -188,7 +188,7 @@ func _test_wander_timing() -> void:
 
 
 func _blocked_attempts(seed: int, count: int) -> Array:
-	var s := TNpcController.new(TNpcController.FACE, seed)
+	var s: TNpcController = TNpcController.new(TNpcController.FACE, seed)
 	var dirs: PackedInt32Array = TNpcController.set_directions(11)
 	var frame: int = WAITS[s.random(4)]
 	var events: Array = []
@@ -199,8 +199,8 @@ func _blocked_attempts(seed: int, count: int) -> Array:
 
 
 func _test_wander_blocked() -> void:
-	var world := TWorld.new(TCoreFixtures.grid_from_rows(["###", "#.#", "###"]))
-	var a := _npc(world, Vector2i(1, 1), TDir.DOWN, TNpcController.new(TNpcController.WANDER, 5))
+	var world: TWorld = TWorld.new(TCoreFixtures.grid_from_rows(["###", "#.#", "###"]))
+	var a: TActor = _npc(world, Vector2i(1, 1), TDir.DOWN, TNpcController.new(TNpcController.WANDER, 5))
 	var moves: Array[int] = [0]
 	world.step_started.connect(func(_actor: TActor, _from: Vector2i, _dir: int, _motion: int) -> void: moves[0] += 1)
 	check_eq(_facing_mismatches(world, a, _blocked_attempts(5, 10), TDir.DOWN), 0, "a blocked wanderer faces the drawn direction and waits again from the face state")
@@ -209,12 +209,12 @@ func _test_wander_blocked() -> void:
 
 
 func _test_wander_walk_area() -> void:
-	var world := _open(7, 7)
-	var a := _npc(world, Vector2i(3, 3), TDir.DOWN, TNpcController.new(TNpcController.WANDER, 6), Vector2i(0, 0))
+	var world: TWorld = _open(7, 7)
+	var a: TActor = _npc(world, Vector2i(3, 3), TDir.DOWN, TNpcController.new(TNpcController.WANDER, 6), Vector2i(0, 0))
 	check_eq(_facing_mismatches(world, a, _blocked_attempts(6, 8), TDir.DOWN), 0, "the walk area edge blocks like a wall (IsGPosOutsideActorWalkArea, bit 1)")
 	check_eq(a.cell, Vector2i(3, 3), "a 0 by 0 walk area never moves")
-	var w2 := _open(12, 12)
-	var b := _npc(w2, Vector2i(6, 6), TDir.DOWN, TNpcController.new(TNpcController.WANDER, 8), Vector2i(1, 2))
+	var w2: TWorld = _open(12, 12)
+	var b: TActor = _npc(w2, Vector2i(6, 6), TDir.DOWN, TNpcController.new(TNpcController.WANDER, 8), Vector2i(1, 2))
 	var inside: bool = true
 	for i: int in 4000:
 		w2.tick()
@@ -225,10 +225,10 @@ func _test_wander_walk_area() -> void:
 
 
 func _test_wander_bump() -> void:
-	var world := TWorld.new(TCoreFixtures.grid_from_rows(["#####", "#...#", "##.##", "#...#", "#####"]))
-	var c := TNpcController.new(TNpcController.WANDER, 11, PackedInt32Array([TDir.LEFT, TDir.RIGHT]))
+	var world: TWorld = TWorld.new(TCoreFixtures.grid_from_rows(["#####", "#...#", "##.##", "#...#", "#####"]))
+	var c: TNpcController = TNpcController.new(TNpcController.WANDER, 11, PackedInt32Array([TDir.LEFT, TDir.RIGHT]))
 	c.bump = true
-	var a := _npc(world, Vector2i(2, 2), TDir.DOWN, c, Vector2i(1, 0))
+	var a: TActor = _npc(world, Vector2i(2, 2), TDir.DOWN, c, Vector2i(1, 0))
 	var into_wall: bool = false
 	var outside: bool = false
 	for i: int in 3000:
@@ -239,15 +239,15 @@ func _test_wander_bump() -> void:
 			outside = true
 	check(into_wall, "the bump variant walks into walls (WALK_RANDOM_MODE_BUMP ignores all but bit 1)")
 	check(not outside, "the bump variant still stops at the walk area edge")
-	var w2 := TWorld.new(TCoreFixtures.grid_from_rows(["###", "#.#", "###"]))
-	var plain := _npc(w2, Vector2i(1, 1), TDir.DOWN, TNpcController.new(TNpcController.WANDER, 11, PackedInt32Array([TDir.LEFT, TDir.RIGHT])), Vector2i(1, 0))
+	var w2: TWorld = TWorld.new(TCoreFixtures.grid_from_rows(["###", "#.#", "###"]))
+	var plain: TActor = _npc(w2, Vector2i(1, 1), TDir.DOWN, TNpcController.new(TNpcController.WANDER, 11, PackedInt32Array([TDir.LEFT, TDir.RIGHT])), Vector2i(1, 0))
 	TCoreFixtures.run_ticks(w2, 2000)
 	check_eq(plain.cell, Vector2i(1, 1), "the plain variant never walks into a wall")
 
 
 func _test_fixed_dir() -> void:
-	var world := _open(3, 3)
-	var a := _npc(world, Vector2i(1, 1), TDir.DOWN, TNpcController.from_move_code(16))
+	var world: TWorld = _open(3, 3)
+	var a: TActor = _npc(world, Vector2i(1, 1), TDir.DOWN, TNpcController.from_move_code(16))
 	world.tick()
 	check_eq(a.facing, TDir.LEFT, "FACE_LEFT faces left on its first frame (MoveFixedDir)")
 	world.face(a, TDir.UP)
@@ -269,21 +269,21 @@ func _turn_ticks(world: TWorld, actor: TActor, ticks: int) -> Array:
 
 
 func _test_spin() -> void:
-	var world := _open(3, 3)
-	var c := TNpcController.new(TNpcController.ROTATE, 0)
+	var world: TWorld = _open(3, 3)
+	var c: TNpcController = TNpcController.new(TNpcController.ROTATE, 0)
 	c.clockwise = false
-	var a := _npc(world, Vector2i(1, 1), TDir.UP, c)
+	var a: TActor = _npc(world, Vector2i(1, 1), TDir.UP, c)
 	var turns: Array = _turn_ticks(world, a, 190)
 	check_eq(turns, [[47, TDir.LEFT], [93, TDir.DOWN], [139, TDir.RIGHT], [185, TDir.UP]], "counterclockwise up, left, down, right every 23 BW2 frames (SpinStepWaitInterval counts to 0x18 from 1)")
-	var w2 := _open(3, 3)
-	var b := _npc(w2, Vector2i(1, 1), TDir.DOWN, TNpcController.new(TNpcController.ROTATE, 0))
+	var w2: TWorld = _open(3, 3)
+	var b: TActor = _npc(w2, Vector2i(1, 1), TDir.DOWN, TNpcController.new(TNpcController.ROTATE, 0))
 	var cw: Array = _turn_ticks(w2, b, 140)
 	check_eq(cw, [[47, TDir.LEFT], [93, TDir.UP], [139, TDir.RIGHT]], "clockwise up, right, down, left")
 
 
 func _test_swing() -> void:
-	var world := _open(3, 3)
-	var a := _npc(world, Vector2i(1, 1), TDir.UP, TNpcController.new(TNpcController.SWING, 0))
+	var world: TWorld = _open(3, 3)
+	var a: TActor = _npc(world, Vector2i(1, 1), TDir.UP, TNpcController.new(TNpcController.SWING, 0))
 	var turns: Array = _turn_ticks(world, a, 46 * 10 + 1)
 	var dirs: Array[int] = []
 	for t: Array in turns:
@@ -297,8 +297,8 @@ func _test_swing() -> void:
 
 
 func _test_back_and_forth_continuous() -> void:
-	var world := _open(12, 3)
-	var a := _npc(world, Vector2i(5, 1), TDir.LEFT, TNpcController.new(TNpcController.BACK_AND_FORTH, 0), Vector2i(1, 0))
+	var world: TWorld = _open(12, 3)
+	var a: TActor = _npc(world, Vector2i(5, 1), TDir.LEFT, TNpcController.new(TNpcController.BACK_AND_FORTH, 0), Vector2i(1, 0))
 	var starts: Array = []
 	world.step_started.connect(func(_actor: TActor, from: Vector2i, dir: int, motion: int) -> void:
 		starts.append([world.frame, from.x, dir, motion]))
@@ -311,8 +311,8 @@ func _test_back_and_forth_continuous() -> void:
 
 
 func _test_back_and_forth_blocked() -> void:
-	var world := TWorld.new(TCoreFixtures.grid_from_rows([".....#.."]))
-	var a := _npc(world, Vector2i(2, 0), TDir.RIGHT, TNpcController.new(TNpcController.BACK_AND_FORTH, 0))
+	var world: TWorld = TWorld.new(TCoreFixtures.grid_from_rows([".....#.."]))
+	var a: TActor = _npc(world, Vector2i(2, 0), TDir.RIGHT, TNpcController.new(TNpcController.BACK_AND_FORTH, 0))
 	var motions: Array[int] = []
 	world.step_started.connect(func(_actor: TActor, _from: Vector2i, _dir: int, motion: int) -> void: motions.append(motion))
 	TCoreFixtures.run_ticks(world, 16 * 5)
@@ -331,10 +331,10 @@ func _cells_of(world: TWorld, actor: TActor, steps: int) -> Array[Vector2i]:
 
 
 func _test_patrol_route() -> void:
-	var world := _open(12, 12)
-	var c := TNpcController.new(TNpcController.PATROL, 0)
+	var world: TWorld = _open(12, 12)
+	var c: TNpcController = TNpcController.new(TNpcController.PATROL, 0)
 	c.patrol_set = 29
-	var a := _npc(world, Vector2i(5, 5), TDir.DOWN, c, Vector2i(2, 2))
+	var a: TActor = _npc(world, Vector2i(5, 5), TDir.DOWN, c, Vector2i(2, 2))
 	var cells: Array[Vector2i] = _cells_of(world, a, 10)
 	check_eq(cells, [Vector2i(5, 6), Vector2i(5, 7), Vector2i(4, 7), Vector2i(3, 7), Vector2i(4, 7), Vector2i(5, 7),
 		Vector2i(5, 6), Vector2i(5, 5), Vector2i(5, 6), Vector2i(5, 7)] as Array[Vector2i],
@@ -342,19 +342,19 @@ func _test_patrol_route() -> void:
 
 
 func _test_patrol_loop() -> void:
-	var world := _open(12, 12)
-	var c := TNpcController.from_move_code(38)
-	var a := _npc(world, Vector2i(5, 5), TDir.DOWN, c, Vector2i(1, 1))
+	var world: TWorld = _open(12, 12)
+	var c: TNpcController = TNpcController.from_move_code(38)
+	var a: TActor = _npc(world, Vector2i(5, 5), TDir.DOWN, c, Vector2i(1, 1))
 	var cells: Array[Vector2i] = _cells_of(world, a, 8)
 	check_eq(cells, [Vector2i(5, 6), Vector2i(6, 6), Vector2i(6, 5), Vector2i(5, 5), Vector2i(5, 6), Vector2i(6, 6),
 		Vector2i(6, 5), Vector2i(5, 5)] as Array[Vector2i], "LOOP_DOWN_RIGHT_UP_LEFT: the third leg stops at the home row (axis 1)")
 
 
 func _test_patrol_blocked() -> void:
-	var world := TWorld.new(TCoreFixtures.grid_from_rows(["...", "...", "...", ".#.", "..."]))
-	var c := TNpcController.new(TNpcController.PATROL, 0)
+	var world: TWorld = TWorld.new(TCoreFixtures.grid_from_rows(["...", "...", "...", ".#.", "..."]))
+	var c: TNpcController = TNpcController.new(TNpcController.PATROL, 0)
 	c.patrol_set = 29
-	var a := _npc(world, Vector2i(1, 2), TDir.UP, c, Vector2i(1, 1))
+	var a: TActor = _npc(world, Vector2i(1, 2), TDir.UP, c, Vector2i(1, 1))
 	var motions: Array[int] = []
 	world.step_started.connect(func(_actor: TActor, _from: Vector2i, dir: int, motion: int) -> void:
 		motions.append(motion)
@@ -365,9 +365,9 @@ func _test_patrol_blocked() -> void:
 
 
 func _test_decisions_at_field_rate() -> void:
-	var world := _open(5, 5)
+	var world: TWorld = _open(5, 5)
 	world.tick()
-	var a := _npc(world, Vector2i(2, 2), TDir.RIGHT, TNpcController.new(TNpcController.BACK_AND_FORTH, 0), Vector2i(1, 0))
+	var a: TActor = _npc(world, Vector2i(2, 2), TDir.RIGHT, TNpcController.new(TNpcController.BACK_AND_FORTH, 0), Vector2i(1, 0))
 	world.tick()
 	check(not a.is_moving(), "no decision on an even tick")
 	world.tick()
@@ -375,7 +375,7 @@ func _test_decisions_at_field_rate() -> void:
 
 
 func _test_actor_node_mapping() -> void:
-	var node := TesseraActor.new()
+	var node: TesseraActor = TesseraActor.new()
 	node.movement = TesseraActor.Movement.WANDER
 	node.directions = 3
 	var c: TNpcController = node._make_controller(1)

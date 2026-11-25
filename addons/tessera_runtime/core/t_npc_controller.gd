@@ -7,31 +7,31 @@ extends TController
 ## congruential generator with one stream per controller, seeded by the caller, so equal seeds
 ## give equal movement on every peer. `from_move_code` builds the controller of a BW2 move code id.
 
-const FACE := 0
-const LOOK_AROUND := 1
-const WANDER := 2
-const BACK_AND_FORTH := 3
-const ROTATE := 4
-const ROUTE := 5
-const SWING := 6
-const PATROL := 7
-const FIXED_DIR := 8
+const FACE: int = 0
+const LOOK_AROUND: int = 1
+const WANDER: int = 2
+const BACK_AND_FORTH: int = 3
+const ROTATE: int = 4
+const ROUTE: int = 5
+const SWING: int = 6
+const PATROL: int = 7
+const FIXED_DIR: int = 8
 
-const SET_TURN_ALL := 0
-const SET_TURN_LAST := 10
-const SET_WALK_ALL := 11
-const SET_WALK_UP_DOWN := 12
-const SET_WALK_LEFT_RIGHT := 13
-const SET_PATROL_FIRST := 14
-const SET_LOOP_FIRST := 30
-const SET_PATROL_LAST := 37
-const SET_COUNT := 38
+const SET_TURN_ALL: int = 0
+const SET_TURN_LAST: int = 10
+const SET_WALK_ALL: int = 11
+const SET_WALK_UP_DOWN: int = 12
+const SET_WALK_LEFT_RIGHT: int = 13
+const SET_PATROL_FIRST: int = 14
+const SET_LOOP_FIRST: int = 30
+const SET_PATROL_LAST: int = 37
+const SET_COUNT: int = 38
 
 const ALL_DIRECTIONS: PackedInt32Array = [TDir.UP, TDir.DOWN, TDir.LEFT, TDir.RIGHT]
 const WAIT_TIMES: PackedInt32Array = [16, 32, 48, 64]
-const SPIN_INTERVAL := 24
-const PATROL_LIMIT := 2
-const FIELD_TICKS := 2
+const SPIN_INTERVAL: int = 24
+const PATROL_LIMIT: int = 2
+const FIELD_TICKS: int = 2
 
 const DIR_SETS: PackedInt32Array = [
 	2, 1, 3, 4, 2, 3, 0, 0, 2, 4, 0, 0, 1, 3, 0, 0, 1, 4, 0, 0, 2, 1, 3, 0, 2, 1, 4, 0, 2, 3, 4, 0,
@@ -42,8 +42,8 @@ const DIR_SETS: PackedInt32Array = [
 ]
 const PATROL_AXIS: PackedInt32Array = [0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0]
 
-const MOVE_CODE_COUNT := 68
-const MOVE_CODE_WALK_RANDOM_LEFT_RIGHT_BUMP := 67
+const MOVE_CODE_COUNT: int = 68
+const MOVE_CODE_WALK_RANDOM_LEFT_RIGHT_BUMP: int = 67
 const _CODE_KINDS: PackedInt32Array = [
 	0, 0, 1, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 4, 4, 3, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7,
 	7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 1, 1, -1, -1, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -55,15 +55,15 @@ const _CODE_PARAMS: PackedInt32Array = [
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13,
 ]
 
-const _RNG_MUL_HI := 0x5D588B65
-const _RNG_MUL_LO := 0x6C078965
-const _RNG_ADD := 0x269EC3
-const _U32 := 0xFFFFFFFF
+const _RNG_MUL_HI: int = 0x5D588B65
+const _RNG_MUL_LO: int = 0x6C078965
+const _RNG_ADD: int = 0x269EC3
+const _U32: int = 0xFFFFFFFF
 
-const _WANDER_FACE := 0
-const _WANDER_WAIT_FACE := 1
-const _WANDER_WAIT := 2
-const _WANDER_WAIT_WALK := 3
+const _WANDER_FACE: int = 0
+const _WANDER_WAIT_FACE: int = 1
+const _WANDER_WAIT: int = 2
+const _WANDER_WAIT_WALK: int = 3
 
 var kind: int = FACE
 var directions: PackedInt32Array = PackedInt32Array()
@@ -102,7 +102,7 @@ static func from_move_code(code: int, p_seed: int = 0) -> TNpcController:
 		return null
 	var k: int = _CODE_KINDS[code]
 	var param: int = _CODE_PARAMS[code]
-	var c := TNpcController.new(k, p_seed)
+	var c: TNpcController = TNpcController.new(k, p_seed)
 	match k:
 		LOOK_AROUND, WANDER:
 			c.directions = set_directions(param)
@@ -117,7 +117,7 @@ static func from_move_code(code: int, p_seed: int = 0) -> TNpcController:
 
 
 static func set_directions(index: int) -> PackedInt32Array:
-	var out := PackedInt32Array()
+	var out: PackedInt32Array = PackedInt32Array()
 	if index < 0 or index >= SET_COUNT:
 		return out
 	for i: int in 4:
@@ -149,7 +149,7 @@ static func directions_for_mask(mask: int, walking: bool) -> PackedInt32Array:
 	var index: int = set_for_mask(mask, walking)
 	if index >= 0:
 		return set_directions(index)
-	var out := PackedInt32Array()
+	var out: PackedInt32Array = PackedInt32Array()
 	for d: int in range(TDir.DOWN, TDir.RIGHT + 1):
 		if mask & (1 << (d - 1)):
 			out.append(d)

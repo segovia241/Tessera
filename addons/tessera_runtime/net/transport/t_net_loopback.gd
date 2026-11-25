@@ -10,7 +10,7 @@ var jitter: int = 0
 var tick: int = 0
 
 var _peers: Dictionary[int, TNetLoopbackPeer] = {}
-var _rng := RandomNumberGenerator.new()
+var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _last_due: Dictionary[int, int] = {}
 
 
@@ -20,14 +20,14 @@ func set_jitter(ticks: int, rng_seed: int = 0) -> void:
 
 
 func create_server() -> TNetLoopbackPeer:
-	var peer := TNetLoopbackPeer.new()
+	var peer: TNetLoopbackPeer = TNetLoopbackPeer.new()
 	peer.setup(self, 1)
 	_peers[1] = peer
 	return peer
 
 
 func create_client(peer_id: int) -> TNetLoopbackPeer:
-	var peer := TNetLoopbackPeer.new()
+	var peer: TNetLoopbackPeer = TNetLoopbackPeer.new()
 	peer.setup(self, peer_id)
 	_peers[peer_id] = peer
 	var server: TNetLoopbackPeer = _peers.get(1)

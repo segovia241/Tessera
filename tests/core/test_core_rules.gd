@@ -40,8 +40,8 @@ func _world(rows: PackedStringArray) -> TWorld:
 
 
 func _player(world: TWorld, cell: Vector2i, facing: int) -> TPlayerController:
-	var p := TActor.new(cell, facing)
-	var pc := TPlayerController.new()
+	var p: TActor = TActor.new(cell, facing)
+	var pc: TPlayerController = TPlayerController.new()
 	p.controller = pc
 	world.add_actor(p)
 	return pc
@@ -54,18 +54,18 @@ func _test_rule_collision_priority() -> void:
 	check_eq(TCollision.primary(TCollision.BLOCKED | TCollision.OUT_OF_BOUNDS | TCollision.HEIGHT), TCollision.OUT_OF_BOUNDS, "priority: out of bounds before blocked")
 	check_eq(TCollision.primary(TCollision.BLOCKED | TCollision.HEIGHT | TCollision.ACTOR), TCollision.BLOCKED, "priority: impassable before elevation (GetCollisionAtCoords)")
 	check_eq(TCollision.primary(TCollision.HEIGHT | TCollision.ACTOR), TCollision.HEIGHT, "priority: elevation before object (GetCollisionAtCoords)")
-	var world := _world(["..H", ".#H"])
-	var a := TActor.new(Vector2i(1, 0))
+	var world: TWorld = _world(["..H", ".#H"])
+	var a: TActor = TActor.new(Vector2i(1, 0))
 	world.add_actor(a)
-	var b := TActor.new(Vector2i(2, 0))
+	var b: TActor = TActor.new(Vector2i(2, 0))
 	world.add_actor(b)
 	b.elevation = 0
 	check_eq(world.check_move(a, TDir.RIGHT), TCollision.HEIGHT | TCollision.ACTOR, "flags combine like ActorRouteCollCheckCore")
 
 
 func _test_rule_footprint_out_of_bounds() -> void:
-	var world := _world(["....", "...."])
-	var big := TActor.new(Vector2i(1, 1))
+	var world: TWorld = _world(["....", "...."])
+	var big: TActor = TActor.new(Vector2i(1, 1))
 	big.size = Vector2i(2, 2)
 	world.add_actor(big)
 	check_eq(world.check_move(big, TDir.UP), TCollision.BLOCKED | TCollision.OUT_OF_BOUNDS, "any footprint tile outside the map blocks (CheckBlockedCollPathToPosition)")
@@ -75,8 +75,8 @@ func _test_rule_footprint_out_of_bounds() -> void:
 
 
 func _test_rule_walk_area_zero_locks_axis() -> void:
-	var world := _world(["...", "...", "..."])
-	var a := TActor.new(Vector2i(1, 1))
+	var world: TWorld = _world(["...", "...", "..."])
+	var a: TActor = TActor.new(Vector2i(1, 1))
 	a.walk_area = Vector2i(0, -1)
 	world.add_actor(a)
 	check_eq(world.check_move(a, TDir.LEFT), TCollision.OUT_OF_RANGE, "range 0 forbids that axis (IsGPosOutsideActorWalkArea)")
@@ -84,15 +84,15 @@ func _test_rule_walk_area_zero_locks_axis() -> void:
 
 
 func _test_rule_non_solid_mover_still_collides() -> void:
-	var world := _world(["...."])
-	var ghost := TActor.new(Vector2i(0, 0))
+	var world: TWorld = _world(["...."])
+	var ghost: TActor = TActor.new(Vector2i(0, 0))
 	ghost.solid = false
 	world.add_actor(ghost)
-	var wall := TActor.new(Vector2i(1, 0))
+	var wall: TActor = TActor.new(Vector2i(1, 0))
 	world.add_actor(wall)
 	check_eq(world.check_move(ghost, TDir.RIGHT), TCollision.ACTOR, "non-solid mover is blocked by solid actors (CheckActorNewPosOtherActorCollision)")
 	check_eq(world.check_move(wall, TDir.LEFT), TCollision.NONE, "solid mover passes the non-solid one")
-	var ghost2 := TActor.new(Vector2i(3, 0))
+	var ghost2: TActor = TActor.new(Vector2i(3, 0))
 	ghost2.solid = false
 	world.add_actor(ghost2)
 	world.place_actor(wall, Vector2i(1, 0))
@@ -101,9 +101,9 @@ func _test_rule_non_solid_mover_still_collides() -> void:
 
 
 func _test_rule_npc_blocked_by_player() -> void:
-	var world := _world(["....."])
-	var pc := _player(world, Vector2i(2, 0), TDir.LEFT)
-	var npc := TActor.new(Vector2i(0, 0), TDir.RIGHT)
+	var world: TWorld = _world(["....."])
+	var pc: TPlayerController = _player(world, Vector2i(2, 0), TDir.LEFT)
+	var npc: TActor = TActor.new(Vector2i(0, 0), TDir.RIGHT)
 	npc.controller = TNpcController.new(TNpcController.ROUTE, 0, PackedInt32Array([TDir.RIGHT, TDir.RIGHT, TDir.RIGHT]))
 	world.add_actor(npc)
 	pc.set_input(TDir.NONE, false)
@@ -113,9 +113,9 @@ func _test_rule_npc_blocked_by_player() -> void:
 
 
 func _test_rule_player_blocked_by_previous_cell() -> void:
-	var world := _world(["...", "..."])
-	var pc := _player(world, Vector2i(0, 1), TDir.UP)
-	var npc := TActor.new(Vector2i(0, 0))
+	var world: TWorld = _world(["...", "..."])
+	var pc: TPlayerController = _player(world, Vector2i(0, 1), TDir.UP)
+	var npc: TActor = TActor.new(Vector2i(0, 0))
 	world.add_actor(npc)
 	var p: TActor = world.get_actors()[0]
 	world.try_step(npc, TDir.RIGHT, TMotion.WALK)
@@ -126,8 +126,8 @@ func _test_rule_player_blocked_by_previous_cell() -> void:
 
 
 func _test_rule_wall_corner() -> void:
-	var world := _world(["...", ".L.", "..."])
-	var a := TActor.new(Vector2i(1, 1))
+	var world: TWorld = _world(["...", ".L.", "..."])
+	var a: TActor = TActor.new(Vector2i(1, 1))
 	world.add_actor(a)
 	check_eq(world.check_move(a, TDir.DOWN), TCollision.BLOCKED, "corner blocks exit down (TileExitBlockCheck_Down)")
 	check_eq(world.check_move(a, TDir.LEFT), TCollision.BLOCKED, "corner blocks exit left (TileExitBlockCheck_Left)")
@@ -142,8 +142,8 @@ func _test_rule_wall_corner() -> void:
 
 
 func _test_rule_ledge_into_wall() -> void:
-	var world := _world(["...", "vvv", ".#.", "..."])
-	var pc := _player(world, Vector2i(1, 0), TDir.DOWN)
+	var world: TWorld = _world(["...", "vvv", ".#.", "..."])
+	var pc: TPlayerController = _player(world, Vector2i(1, 0), TDir.DOWN)
 	var p: TActor = world.get_actors()[0]
 	check_eq(world.resolve_move(p, TDir.DOWN), TCollision.BLOCKED, "ledge with a wall on the landing does not jump (Tessera landing check, not in GetLedgeJumpDirection)")
 	pc.set_input(TDir.DOWN, false)
@@ -157,13 +157,13 @@ func _test_rule_ledge_into_wall() -> void:
 
 
 func _test_rule_far_jump_reserves_landing() -> void:
-	var world := _world(["...", "vvv", "...", ".^.", "..."])
-	var jumper := TActor.new(Vector2i(1, 0), TDir.DOWN)
+	var world: TWorld = _world(["...", "vvv", "...", ".^.", "..."])
+	var jumper: TActor = TActor.new(Vector2i(1, 0), TDir.DOWN)
 	world.add_actor(jumper)
-	var npc := TActor.new(Vector2i(0, 2), TDir.RIGHT)
+	var npc: TActor = TActor.new(Vector2i(0, 2), TDir.RIGHT)
 	npc.controller = TNpcController.new(TNpcController.ROUTE, 0, PackedInt32Array([TDir.RIGHT]))
 	world.add_actor(npc)
-	var other := TActor.new(Vector2i(1, 4), TDir.UP)
+	var other: TActor = TActor.new(Vector2i(1, 4), TDir.UP)
 	world.add_actor(other)
 	check_eq(world.try_step(jumper, TDir.DOWN, TMotion.JUMP_FAR), TCollision.NONE, "far jump starts")
 	check_eq(jumper.cell, Vector2i(1, 1), "first half occupies the ledge cell only (InitJump / FieldAcmdTCB_JumpInit)")
@@ -194,8 +194,8 @@ func _test_rule_far_jump_reserves_landing() -> void:
 
 
 func _test_rule_no_ledge_jump_while_swimming() -> void:
-	var world := _world(["~v.."])
-	var a := TActor.new(Vector2i(0, 0))
+	var world: TWorld = _world(["~v.."])
+	var a: TActor = TActor.new(Vector2i(0, 0))
 	a.swimming = true
 	world.add_actor(a)
 	check(TCollision.primary(world.resolve_move(a, TDir.RIGHT)) == TCollision.BLOCKED, "surfing never jumps ledges (DecideCommandSurfMoving has no jump)")
@@ -203,20 +203,20 @@ func _test_rule_no_ledge_jump_while_swimming() -> void:
 
 
 func _test_rule_leave_water_blocked_by_actor() -> void:
-	var world := _world(["~~.."])
-	var a := TActor.new(Vector2i(1, 0))
+	var world: TWorld = _world(["~~.."])
+	var a: TActor = TActor.new(Vector2i(1, 0))
 	a.swimming = true
 	world.add_actor(a)
 	check_eq(world.resolve_move(a, TDir.RIGHT), TCollision.LEAVE_WATER, "free shore leaves water (CanStopSurfing)")
-	var b := TActor.new(Vector2i(2, 0))
+	var b: TActor = TActor.new(Vector2i(2, 0))
 	world.add_actor(b)
 	check_eq(world.resolve_move(a, TDir.RIGHT), TCollision.HEIGHT | TCollision.ACTOR, "someone on the shore blocks leaving water (IsSurfExitPathClear)")
 	check_eq(world.check_step(a, TDir.RIGHT, TMotion.HOP), TCollision.HEIGHT | TCollision.ACTOR, "authority refuses the hop")
 
 
 func _test_rule_swim_speed() -> void:
-	var world := _world(["~~~~"])
-	var pc := _player(world, Vector2i(0, 0), TDir.RIGHT)
+	var world: TWorld = _world(["~~~~"])
+	var pc: TPlayerController = _player(world, Vector2i(0, 0), TDir.RIGHT)
 	var p: TActor = world.get_actors()[0]
 	p.swimming = true
 	pc.set_input(TDir.RIGHT, true)
@@ -225,8 +225,8 @@ func _test_rule_swim_speed() -> void:
 
 
 func _test_rule_slide_stops_at_ledge() -> void:
-	var world := _world(["ii>.."])
-	var pc := _player(world, Vector2i(0, 0), TDir.RIGHT)
+	var world: TWorld = _world(["ii>.."])
+	var pc: TPlayerController = _player(world, Vector2i(0, 0), TDir.RIGHT)
 	var p: TActor = world.get_actors()[0]
 	pc.controllable = false
 	pc.set_input(TDir.NONE, false)
@@ -240,8 +240,8 @@ func _test_rule_slide_stops_at_ledge() -> void:
 
 
 func _test_rule_slide_end_spot() -> void:
-	var world := _world(["iii#", "iii.", "...."])
-	var pc := _player(world, Vector2i(0, 0), TDir.RIGHT)
+	var world: TWorld = _world(["iii#", "iii.", "...."])
+	var pc: TPlayerController = _player(world, Vector2i(0, 0), TDir.RIGHT)
 	var p: TActor = world.get_actors()[0]
 	pc.controllable = false
 	pc.set_input(TDir.NONE, false)
@@ -265,8 +265,8 @@ func _test_rule_slide_end_spot() -> void:
 
 
 func _test_rule_turn_only_from_idle() -> void:
-	var world := _world([".....", ".....", "....."])
-	var pc := _player(world, Vector2i(2, 1), TDir.DOWN)
+	var world: TWorld = _world([".....", ".....", "....."])
+	var pc: TPlayerController = _player(world, Vector2i(2, 1), TDir.DOWN)
 	var p: TActor = world.get_actors()[0]
 	pc.set_input(TDir.RIGHT, false)
 	world.tick()
@@ -280,8 +280,8 @@ func _test_rule_turn_only_from_idle() -> void:
 
 
 func _test_rule_run_held_skips_turn() -> void:
-	var world := _world([".....", "....."])
-	var pc := _player(world, Vector2i(2, 0), TDir.DOWN)
+	var world: TWorld = _world([".....", "....."])
+	var pc: TPlayerController = _player(world, Vector2i(2, 0), TDir.DOWN)
 	var p: TActor = world.get_actors()[0]
 	pc.set_input(TDir.RIGHT, true)
 	world.tick()
@@ -304,8 +304,8 @@ func _test_rule_run_held_skips_turn() -> void:
 
 
 func _test_rule_bump_new_direction_walks() -> void:
-	var world := _world(["..#", "..."])
-	var pc := _player(world, Vector2i(1, 0), TDir.RIGHT)
+	var world: TWorld = _world(["..#", "..."])
+	var pc: TPlayerController = _player(world, Vector2i(1, 0), TDir.RIGHT)
 	var p: TActor = world.get_actors()[0]
 	pc.set_input(TDir.RIGHT, false)
 	world.tick()
@@ -319,8 +319,8 @@ func _test_rule_bump_new_direction_walks() -> void:
 
 
 func _test_rule_running_disabled() -> void:
-	var world := _world(["....."])
-	var pc := _player(world, Vector2i(0, 0), TDir.RIGHT)
+	var world: TWorld = _world(["....."])
+	var pc: TPlayerController = _player(world, Vector2i(0, 0), TDir.RIGHT)
 	var p: TActor = world.get_actors()[0]
 	pc.can_run = false
 	pc.set_input(TDir.RIGHT, true)
@@ -329,10 +329,10 @@ func _test_rule_running_disabled() -> void:
 
 
 func _test_rule_counter_interact() -> void:
-	var world := _world([".c."])
-	var a := TActor.new(Vector2i(0, 0), TDir.RIGHT)
+	var world: TWorld = _world([".c."])
+	var a: TActor = TActor.new(Vector2i(0, 0), TDir.RIGHT)
 	world.add_actor(a)
-	var clerk := TActor.new(Vector2i(2, 0))
+	var clerk: TActor = TActor.new(Vector2i(2, 0))
 	world.add_actor(clerk)
 	check_eq(world.check_move(a, TDir.RIGHT), TCollision.BLOCKED, "counter blocks walking")
 	var cells: Array[Vector2i] = []
@@ -343,10 +343,10 @@ func _test_rule_counter_interact() -> void:
 
 
 func _test_rule_interact_elevation() -> void:
-	var world := _world(["..H"])
-	var a := TActor.new(Vector2i(1, 0), TDir.RIGHT)
+	var world: TWorld = _world(["..H"])
+	var a: TActor = TActor.new(Vector2i(1, 0), TDir.RIGHT)
 	world.add_actor(a)
-	var high := TActor.new(Vector2i(2, 0))
+	var high: TActor = TActor.new(Vector2i(2, 0))
 	world.add_actor(high)
 	check_eq(world.interact(a), null, "interact ignores actors on another level (GetObjectEventIdByPosition)")
 	high.elevation = 0
@@ -354,7 +354,7 @@ func _test_rule_interact_elevation() -> void:
 
 
 func _pp(world: TWorld, cell: Vector2i, facing: int = TDir.DOWN) -> TActor:
-	var a := TActor.new(cell, facing)
+	var a: TActor = TActor.new(cell, facing)
 	a.is_player = true
 	a.controller = TPlayerController.new()
 	world.add_actor(a)
@@ -362,14 +362,14 @@ func _pp(world: TWorld, cell: Vector2i, facing: int = TDir.DOWN) -> TActor:
 
 
 func _npc_at(world: TWorld, cell: Vector2i, solid: bool = true) -> TActor:
-	var n := TActor.new(cell, TDir.DOWN)
+	var n: TActor = TActor.new(cell, TDir.DOWN)
 	n.solid = solid
 	world.add_actor(n)
 	return n
 
 
 func _test_rule_players_pass_through_flag() -> void:
-	var world := _world(["....."])
+	var world: TWorld = _world(["....."])
 	check(world.players_pass_through, "players pass through each other by default")
 	var a: TActor = _pp(world, Vector2i(0, 0))
 	var b: TActor = _pp(world, Vector2i(1, 0))
@@ -387,7 +387,7 @@ func _test_rule_players_pass_through_flag() -> void:
 
 
 func _head_on(pass_through: bool) -> Array:
-	var world := _world(["......"])
+	var world: TWorld = _world(["......"])
 	world.players_pass_through = pass_through
 	var a: TActor = _pp(world, Vector2i(2, 0))
 	var b: TActor = _pp(world, Vector2i(3, 0))
@@ -416,10 +416,10 @@ func _test_rule_players_pass_through_head_on() -> void:
 
 
 func _test_rule_players_pass_through_same_target() -> void:
-	var world := _world(["....."])
+	var world: TWorld = _world(["....."])
 	var a: TActor = _pp(world, Vector2i(1, 0), TDir.RIGHT)
 	var b: TActor = _pp(world, Vector2i(3, 0), TDir.LEFT)
-	var target := Vector2i(2, 0)
+	var target: Vector2i = Vector2i(2, 0)
 	check_eq(world.try_step(a, TDir.RIGHT, TMotion.WALK), TCollision.NONE, "a steps onto the free cell")
 	check_eq(world.try_step(b, TDir.LEFT, TMotion.WALK), TCollision.NONE, "b steps onto the same cell in the same tick")
 	TCoreFixtures.run_ticks(world, 20)
@@ -435,7 +435,7 @@ func _test_rule_players_pass_through_same_target() -> void:
 
 
 func _test_rule_players_pass_through_previous_cell() -> void:
-	var world := _world(["....", "...."])
+	var world: TWorld = _world(["....", "...."])
 	var a: TActor = _pp(world, Vector2i(1, 1), TDir.RIGHT)
 	var b: TActor = _pp(world, Vector2i(1, 0), TDir.DOWN)
 	var n: TActor = _npc_at(world, Vector2i(0, 1))
@@ -454,7 +454,7 @@ func _test_rule_players_pass_through_previous_cell() -> void:
 
 
 func _test_rule_players_pass_through_jump_landing() -> void:
-	var world := _world(["...", "vvv", "...", "..."])
+	var world: TWorld = _world(["...", "vvv", "...", "..."])
 	var jumper: TActor = _pp(world, Vector2i(1, 0), TDir.DOWN)
 	var b: TActor = _pp(world, Vector2i(0, 2), TDir.RIGHT)
 	var n: TActor = _npc_at(world, Vector2i(2, 2))
@@ -483,7 +483,7 @@ func _test_rule_players_pass_through_jump_landing() -> void:
 
 
 func _test_rule_players_pass_through_footprint() -> void:
-	var world := _world(["....", "....", "...."])
+	var world: TWorld = _world(["....", "....", "...."])
 	var big: TActor = _pp(world, Vector2i(0, 2))
 	big.size = Vector2i(2, 2)
 	world.place_actor(big, Vector2i(0, 2))
@@ -503,10 +503,10 @@ func _test_rule_players_pass_through_footprint() -> void:
 
 
 func _test_rule_npc_blocked_by_player_stack() -> void:
-	var world := _world(["....."])
+	var world: TWorld = _world(["....."])
 	var a: TActor = _pp(world, Vector2i(2, 0))
 	var b: TActor = _pp(world, Vector2i(3, 0))
-	var n := TActor.new(Vector2i(0, 0), TDir.RIGHT)
+	var n: TActor = TActor.new(Vector2i(0, 0), TDir.RIGHT)
 	n.controller = TNpcController.new(TNpcController.ROUTE, 0, PackedInt32Array([TDir.RIGHT]))
 	world.add_actor(n)
 	world.try_step(b, TDir.LEFT, TMotion.WALK)
@@ -530,8 +530,8 @@ func _stack(world: TWorld, cell: Vector2i) -> Array[TActor]:
 
 
 func _test_rule_stacked_occupancy_integrity() -> void:
-	var world := _world(["....", "...."])
-	var c := Vector2i(1, 1)
+	var world: TWorld = _world(["....", "...."])
+	var c: Vector2i = Vector2i(1, 1)
 	var n: TActor = _npc_at(world, Vector2i(0, 0))
 	var s: Array[TActor] = _stack(world, c)
 	var a: TActor = s[0]
@@ -573,8 +573,8 @@ func _test_rule_stacked_occupancy_integrity() -> void:
 
 
 func _test_rule_stacked_actor_at_and_interact() -> void:
-	var world := _world(["....", "...."])
-	var c := Vector2i(2, 0)
+	var world: TWorld = _world(["....", "...."])
+	var c: Vector2i = Vector2i(2, 0)
 	var s: Array[TActor] = _stack(world, c)
 	var found: TActor = world.actor_at(c)
 	check(found == s[0] or found == s[1], "actor_at finds a player on a stacked cell")
@@ -594,7 +594,7 @@ func _test_rule_stacked_actor_at_and_interact() -> void:
 
 
 func _test_rule_first_landing_reservation_decides() -> void:
-	var world := _world(["....", "..v.", "....", "...."])
+	var world: TWorld = _world(["....", "..v.", "....", "...."])
 	world.players_pass_through = false
 	var ghost: TActor = _npc_at(world, Vector2i(2, 0), false)
 	ghost.facing = TDir.DOWN
@@ -608,8 +608,8 @@ func _test_rule_first_landing_reservation_decides() -> void:
 
 
 func _test_rule_interact_skips_asker() -> void:
-	var world := _world(["....", "....", "...."])
-	var big := TActor.new(Vector2i(1, 2), TDir.UP)
+	var world: TWorld = _world(["....", "....", "...."])
+	var big: TActor = TActor.new(Vector2i(1, 2), TDir.UP)
 	big.size = Vector2i(2, 2)
 	big.is_player = true
 	world.add_actor(big)

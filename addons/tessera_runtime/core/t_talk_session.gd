@@ -5,9 +5,9 @@ extends RefCounted
 ## confirms), ACTIVE once TTalk.started has fired, and ENDED after TTalk.ended. `peer` is 0 for a
 ## talker on this peer and the peer id for remote players' talks run by the authority.
 
-const WAITING := 0
-const ACTIVE := 1
-const ENDED := 2
+const WAITING: int = 0
+const ACTIVE: int = 1
+const ENDED: int = 2
 
 var talker: TActor
 var target: TActor

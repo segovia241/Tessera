@@ -12,7 +12,7 @@ signal interacted(actor: TActor, target: TActor, cell: Vector2i)
 signal actor_added(actor: TActor)
 signal actor_removed(actor: TActor)
 
-const PLAYERS_PASS_THROUGH_SETTING := "tessera/multiplayer/players_pass_through"
+const PLAYERS_PASS_THROUGH_SETTING: String = "tessera/multiplayer/players_pass_through"
 
 var grid: TMapGrid
 var motion_table: TMotion
@@ -176,7 +176,7 @@ func check_cell(actor: TActor, dest: Vector2i, dir: int) -> int:
 	var water_to_land: bool = false
 	for dy: int in actor.size.y:
 		for dx: int in actor.size.x:
-			var c := Vector2i(dest.x + dx, dest.y - dy)
+			var c: Vector2i = Vector2i(dest.x + dx, dest.y - dy)
 			if not grid.is_inside(c):
 				result |= TCollision.BLOCKED | TCollision.OUT_OF_BOUNDS
 				continue
@@ -444,7 +444,7 @@ func jumper_landing_at(cell: Vector2i, elevation: int = -1, ignore: TActor = nul
 func _actor_collides(actor: TActor, dest: Vector2i) -> bool:
 	for dy: int in actor.size.y:
 		for dx: int in actor.size.x:
-			var c := Vector2i(dest.x + dx, dest.y - dy)
+			var c: Vector2i = Vector2i(dest.x + dx, dest.y - dy)
 			var list: Variant = _occupancy.get(c)
 			if list != null:
 				for other: TActor in list:
@@ -476,7 +476,7 @@ func _landing_flags(actor: TActor, landing: Vector2i, dir: int) -> int:
 func _occupy(actor: TActor, anchor: Vector2i) -> void:
 	for dy: int in actor.size.y:
 		for dx: int in actor.size.x:
-			var c := Vector2i(anchor.x + dx, anchor.y - dy)
+			var c: Vector2i = Vector2i(anchor.x + dx, anchor.y - dy)
 			var list: Variant = _occupancy.get(c)
 			if list == null:
 				var fresh: Array = [actor]
@@ -488,7 +488,7 @@ func _occupy(actor: TActor, anchor: Vector2i) -> void:
 func _vacate(actor: TActor, anchor: Vector2i, keep_a: Vector2i, keep_b: Vector2i, force: bool) -> void:
 	for dy: int in actor.size.y:
 		for dx: int in actor.size.x:
-			var c := Vector2i(anchor.x + dx, anchor.y - dy)
+			var c: Vector2i = Vector2i(anchor.x + dx, anchor.y - dy)
 			if not force and (actor.footprint_has(keep_a, c) or actor.footprint_has(keep_b, c)):
 				continue
 			var list: Variant = _occupancy.get(c)

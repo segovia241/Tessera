@@ -38,7 +38,7 @@ func _init() -> void:
 
 static func ask(from: Node, p_title: String, p_message: String, p_confirm: String = "UI_CONFIRM",
 		p_danger: bool = false) -> TConfirmDialog:
-	var d := TConfirmDialog.new()
+	var d: TConfirmDialog = TConfirmDialog.new()
 	d.title = p_title
 	d.message = p_message
 	d.confirm_text = p_confirm

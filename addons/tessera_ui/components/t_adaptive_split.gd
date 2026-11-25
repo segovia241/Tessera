@@ -32,7 +32,7 @@ func _init() -> void:
 	side_panel.theme_type_variation = TTokens.SIDEBAR
 	side_panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(side_panel)
-	var column := TUi.vbox(TTokens.SPACE_M)
+	var column: VBoxContainer = TUi.vbox(TTokens.SPACE_M)
 	side_panel.add_child(column)
 	_handle = Button.new()
 	_handle.theme_type_variation = TTokens.FLAT_BUTTON
@@ -73,8 +73,8 @@ func toggle_side() -> void:
 func _layout() -> void:
 	if side_panel == null:
 		return
-	var bp := TTokens.breakpoint_for_width(size.x)
-	var phone := bp == TTokens.Breakpoint.PHONE
+	var bp: TTokens.Breakpoint = TTokens.breakpoint_for_width(size.x)
+	var phone: bool = bp == TTokens.Breakpoint.PHONE
 	if phone != is_phone:
 		is_phone = phone
 		_phone_side_open = false
@@ -86,14 +86,14 @@ func _layout() -> void:
 		side_panel.theme_type_variation = TTokens.BOTTOM_SHEET
 		main_area.position = Vector2.ZERO
 		main_area.size = size
-		var h := round(size.y * sheet_fraction)
+		var h: float = roundf(size.y * sheet_fraction)
 		side_panel.visible = _phone_side_open
 		side_panel.position = Vector2(0, size.y - h)
 		side_panel.size = Vector2(size.x, h)
 		return
 	side_panel.theme_type_variation = TTokens.SIDEBAR
 	side_panel.visible = side_open
-	var w := float(side_width) if side_open else 0.0
+	var w: float = float(side_width) if side_open else 0.0
 	main_area.position = Vector2.ZERO
 	main_area.size = Vector2(size.x - w, size.y)
 	side_panel.position = Vector2(size.x - w, 0)

@@ -20,10 +20,10 @@ signal remote_player_despawned(peer_id: int)
 signal invite_code_ready(code: String)
 signal upnp_finished(mapped: bool, public_address: String, message: String)
 
-const ARG_HOST := "--host"
-const ARG_JOIN := "--join="
-const ARG_NAME := "--name="
-const ENTRY_GROUP := &"tessera_entry"
+const ARG_HOST: String = "--host"
+const ARG_JOIN: String = "--join="
+const ARG_NAME: String = "--name="
+const ENTRY_GROUP: StringName = &"tessera_entry"
 enum PassThrough { PROJECT_SETTING, ON, OFF }
 
 const APPEARANCE_EXTENSIONS: PackedStringArray = ["png", "webp", "jpg", "jpeg", "svg", "tga", "bmp", "tres", "res"]
@@ -115,7 +115,7 @@ func _physics_process(_delta: float) -> void:
 
 
 func host_enet(p_port: int = -1) -> Error:
-	var t := TNetEnetTransport.new()
+	var t: TNetEnetTransport = TNetEnetTransport.new()
 	t.use_upnp = use_upnp
 	t.port_mapper = port_mapper
 	t.upnp_finished.connect(_on_upnp_finished)
@@ -123,27 +123,27 @@ func host_enet(p_port: int = -1) -> Error:
 
 
 func join_enet(address: String) -> Error:
-	var t := TNetEnetTransport.new()
+	var t: TNetEnetTransport = TNetEnetTransport.new()
 	return _start(t, false, func() -> Error: return t.join(address, port))
 
 
 func host_webrtc() -> Error:
-	var t := TNetWebRtcTransport.new()
+	var t: TNetWebRtcTransport = TNetWebRtcTransport.new()
 	return _start(t, true, t.host)
 
 
 func join_webrtc() -> Error:
-	var t := TNetWebRtcTransport.new()
+	var t: TNetWebRtcTransport = TNetWebRtcTransport.new()
 	return _start(t, false, t.join)
 
 
 func create_invite() -> int:
-	var t := transport as TNetWebRtcTransport
+	var t: TNetWebRtcTransport = transport as TNetWebRtcTransport
 	return t.invite() if t != null else 0
 
 
 func submit_code(code: String) -> Error:
-	var t := transport as TNetWebRtcTransport
+	var t: TNetWebRtcTransport = transport as TNetWebRtcTransport
 	if t == null or not (t.signaling is TNetInviteSignaling):
 		return ERR_UNAVAILABLE
 	return (t.signaling as TNetInviteSignaling).submit(code)
@@ -236,14 +236,14 @@ func entry_cells(map_node: TesseraMap) -> Array[Vector2i]:
 		if not node.is_in_group(ENTRY_GROUP):
 			continue
 		var p: Vector2 = _position_in(node as Node2D, map_node)
-		var c := Vector2i(floori(p.x / t), floori((p.y - 1.0) / t))
+		var c: Vector2i = Vector2i(floori(p.x / t), floori((p.y - 1.0) / t))
 		if not out.has(c):
 			out.append(c)
 	return out
 
 
 func _position_in(node: Node2D, ancestor: Node) -> Vector2:
-	var xf := Transform2D.IDENTITY
+	var xf: Transform2D = Transform2D.IDENTITY
 	var n: Node = node
 	while n != null and n != ancestor:
 		if n is Node2D:
@@ -256,11 +256,11 @@ func load_map_world(p_map_id: String) -> TWorld:
 	if not is_shared_map(p_map_id) or not p_map_id.begins_with("res://") \
 			or not ResourceLoader.exists(p_map_id, "PackedScene"):
 		return null
-	var packed := load(p_map_id) as PackedScene
+	var packed: PackedScene = load(p_map_id) as PackedScene
 	if packed == null:
 		return null
 	var root: Node = packed.instantiate()
-	var loaded := root as TesseraMap
+	var loaded: TesseraMap = root as TesseraMap
 	if loaded == null:
 		root.free()
 		return null
@@ -288,7 +288,7 @@ func _start(t: TNetTransport, hosting: bool, open: Callable) -> Error:
 	t.status_changed.connect(_set_status)
 	t.peer_created.connect(_on_peer_created)
 	if t is TNetWebRtcTransport:
-		var rtc := t as TNetWebRtcTransport
+		var rtc: TNetWebRtcTransport = t as TNetWebRtcTransport
 		rtc.game_id = session.game_id
 		if rtc.signaling is TNetInviteSignaling:
 			(rtc.signaling as TNetInviteSignaling).code_ready.connect(_on_code_ready)
@@ -398,7 +398,7 @@ func _on_player_left(peer_id: int) -> void:
 func _on_player_spawned(peer_id: int, actor: TActor, world: TWorld) -> void:
 	if map == null or world != map.world or _remote_nodes.has(peer_id):
 		return
-	var node := TesseraActor.new()
+	var node: TesseraActor = TesseraActor.new()
 	node.name = "Remote%d" % peer_id
 	node.footprint = actor.size
 	var p: TesseraPlayer = _local_player()

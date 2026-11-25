@@ -8,13 +8,13 @@ const ROWS: PackedStringArray = [
 	"#........#",
 	"##########",
 ]
-const GAME := "net_transport_test"
-const TIMEOUT_MS := 5000
-const PORT_MIN := 41000
-const PORT_MAX := 60000
-const SHEET := "res://tests/fixtures/net/remote_sheet.tres"
-const WEBRTC_ENV := "TESSERA_WEBRTC_EXTENSION_DIR"
-const WEBRTC_SCRIPT := "net_webrtc_peers.gd"
+const GAME: String = "net_transport_test"
+const TIMEOUT_MS: int = 5000
+const PORT_MIN: int = 41000
+const PORT_MAX: int = 60000
+const SHEET: String = "res://tests/fixtures/net/remote_sheet.tres"
+const WEBRTC_ENV: String = "TESSERA_WEBRTC_EXTENSION_DIR"
+const WEBRTC_SCRIPT: String = "net_webrtc_peers.gd"
 
 
 class FakeMapper:
@@ -23,7 +23,7 @@ class FakeMapper:
 	var accept: bool = true
 	var address: String = "203.0.113.7"
 	var delay_ms: int = 0
-	var _mutex := Mutex.new()
+	var _mutex: Mutex = Mutex.new()
 	var _added: Array[int] = []
 	var _deleted: Array[int] = []
 
@@ -115,7 +115,7 @@ func _test_invite_round_trip() -> void:
 
 func _envelope(raw: PackedByteArray) -> String:
 	var compressed: PackedByteArray = raw.compress(FileAccess.COMPRESSION_DEFLATE)
-	var packed := PackedByteArray()
+	var packed: PackedByteArray = PackedByteArray()
 	packed.resize(8)
 	packed.encode_u32(0, raw.size())
 	packed.encode_u32(4, TNetInviteCode.checksum(compressed))
@@ -139,21 +139,21 @@ func _test_invite_rejections() -> void:
 	garbage.append(flipped)
 	for g: String in garbage:
 		check(TNetInviteCode.decode(g).is_empty(), "rejects %s" % g.left(24))
-	var bad_kind := StreamPeerBuffer.new()
+	var bad_kind: StreamPeerBuffer = StreamPeerBuffer.new()
 	bad_kind.put_u8(7)
 	bad_kind.put_u32(1)
 	TNetCodec.put_str8(bad_kind, GAME)
 	TNetCodec.put_str16(bad_kind, "v=0")
 	bad_kind.put_u8(0)
 	check(TNetInviteCode.decode(_envelope(bad_kind.data_array)).is_empty(), "rejects an unknown kind")
-	var no_sdp := StreamPeerBuffer.new()
+	var no_sdp: StreamPeerBuffer = StreamPeerBuffer.new()
 	no_sdp.put_u8(TNetInviteCode.KIND_OFFER)
 	no_sdp.put_u32(1)
 	TNetCodec.put_str8(no_sdp, GAME)
 	no_sdp.put_u16(0)
 	no_sdp.put_u8(0)
 	check(TNetInviteCode.decode(_envelope(no_sdp.data_array)).is_empty(), "rejects a code without SDP")
-	var cut := StreamPeerBuffer.new()
+	var cut: StreamPeerBuffer = StreamPeerBuffer.new()
 	cut.put_u8(TNetInviteCode.KIND_OFFER)
 	cut.put_u32(1)
 	TNetCodec.put_str8(cut, GAME)
@@ -162,7 +162,7 @@ func _test_invite_rejections() -> void:
 	TNetCodec.put_str8(cut, "0")
 	check(TNetInviteCode.decode(_envelope(cut.data_array)).is_empty(), "rejects truncated candidates")
 	check(TNetInviteCode.decode(_envelope(PackedByteArray([TNetInviteCode.KIND_OFFER]))).is_empty(), "rejects a one-byte payload")
-	var sig := TNetInviteSignaling.new()
+	var sig: TNetInviteSignaling = TNetInviteSignaling.new()
 	var got: Array[Dictionary] = []
 	var statuses: Array[String] = []
 	sig.received.connect(func(b: Dictionary) -> void: got.append(b))
@@ -183,7 +183,7 @@ func _test_signaling_wrong_type() -> void:
 	var answer: Dictionary = _offer()
 	answer["type"] = "answer"
 	var answer_code: String = TNetInviteCode.encode(answer)
-	var host := TNetWebRtcTransport.new()
+	var host: TNetWebRtcTransport = TNetWebRtcTransport.new()
 	host.game_id = GAME
 	host.is_host = true
 	(host.signaling as TNetInviteSignaling).submit(offer_code)
@@ -191,7 +191,7 @@ func _test_signaling_wrong_type() -> void:
 	(host.signaling as TNetInviteSignaling).submit(answer_code)
 	check(host.status.contains("open invite"), "host refuses an answer for an invite it never made")
 	check(host.peer == null, "host stays without a peer")
-	var joiner := TNetWebRtcTransport.new()
+	var joiner: TNetWebRtcTransport = TNetWebRtcTransport.new()
 	joiner.game_id = GAME
 	(joiner.signaling as TNetInviteSignaling).submit(answer_code)
 	check(joiner.status.contains("invite code"), "joiner refuses an answer code")
@@ -206,7 +206,7 @@ func _test_webrtc_unavailable() -> void:
 	if TNetWebRtcTransport.is_supported():
 		print("test_net_transports: webrtc-native is installed, skipping the unavailable checks")
 		return
-	var t := TNetWebRtcTransport.new()
+	var t: TNetWebRtcTransport = TNetWebRtcTransport.new()
 	var created: Array[MultiplayerPeer] = []
 	t.peer_created.connect(func(p: MultiplayerPeer) -> void: created.append(p))
 	check(not t.is_available(), "WebRTC reports unavailable without the extension")
@@ -219,7 +219,7 @@ func _test_webrtc_unavailable() -> void:
 	check(t.peer == null and created.is_empty(), "a pasted invite does not touch WebRTC")
 	t.poll()
 	t.close()
-	var node := TesseraNetwork.new()
+	var node: TesseraNetwork = TesseraNetwork.new()
 	check(not node.webrtc_available(), "the network node reports WebRTC unavailable")
 	check_eq(node.host_webrtc(), ERR_UNAVAILABLE, "the network node refuses to host with WebRTC")
 	check(node.transport == null and not node.session.is_active(), "the network node stays idle")
@@ -227,7 +227,7 @@ func _test_webrtc_unavailable() -> void:
 
 
 func _make_side() -> EnetEnd:
-	var s := EnetEnd.new()
+	var s: EnetEnd = EnetEnd.new()
 	s.transport = TNetEnetTransport.new()
 	s.transport.use_upnp = false
 	s.session = TNetSession.new()
@@ -322,7 +322,7 @@ func _test_enet_session() -> void:
 
 
 func _host_with_mapper(fake: FakeMapper, deadline_ms: int = 15000) -> TNetEnetTransport:
-	var t := TNetEnetTransport.new()
+	var t: TNetEnetTransport = TNetEnetTransport.new()
 	t.port_mapper = fake
 	t.upnp_deadline_ms = deadline_ms
 	for attempt: int in 10:
@@ -350,7 +350,7 @@ func _drain(t: TNetEnetTransport) -> bool:
 
 
 func _test_upnp_fake() -> void:
-	var fake := FakeMapper.new()
+	var fake: FakeMapper = FakeMapper.new()
 	var t: TNetEnetTransport = _host_with_mapper(fake)
 	check(t != null, "ENet hosts with a fake port mapper")
 	if t == null:
@@ -368,7 +368,7 @@ func _test_upnp_fake() -> void:
 	check_eq(fake.deleted(), [mapped_port] as Array[int], "leaving removes the mapping")
 	check(not t.upnp_mapped, "no mapping is left after leaving")
 
-	var cgnat := FakeMapper.new()
+	var cgnat: FakeMapper = FakeMapper.new()
 	cgnat.address = "100.64.3.4"
 	t = _host_with_mapper(cgnat)
 	r = _upnp_result(t)
@@ -376,7 +376,7 @@ func _test_upnp_fake() -> void:
 	t.close()
 	_drain(t)
 
-	var refusing := FakeMapper.new()
+	var refusing: FakeMapper = FakeMapper.new()
 	refusing.accept = false
 	t = _host_with_mapper(refusing)
 	r = _upnp_result(t)
@@ -384,7 +384,7 @@ func _test_upnp_fake() -> void:
 	t.close()
 	check(_drain(t) and refusing.deleted().is_empty(), "nothing to remove after a refusal")
 
-	var none := FakeMapper.new()
+	var none: FakeMapper = FakeMapper.new()
 	none.found = TNetPortMapper.NO_ROUTER
 	t = _host_with_mapper(none)
 	r = _upnp_result(t)
@@ -393,7 +393,7 @@ func _test_upnp_fake() -> void:
 	t.close()
 	_drain(t)
 
-	var closed := FakeMapper.new()
+	var closed: FakeMapper = FakeMapper.new()
 	closed.found = TNetPortMapper.NOT_ALLOWED
 	t = _host_with_mapper(closed)
 	r = _upnp_result(t)
@@ -401,7 +401,7 @@ func _test_upnp_fake() -> void:
 	t.close()
 	_drain(t)
 
-	var slow := FakeMapper.new()
+	var slow: FakeMapper = FakeMapper.new()
 	slow.delay_ms = 600
 	t = _host_with_mapper(slow, 100)
 	var started: int = Time.get_ticks_msec()
@@ -414,7 +414,7 @@ func _test_upnp_fake() -> void:
 	t.close()
 	_drain(t)
 
-	var leaving := FakeMapper.new()
+	var leaving: FakeMapper = FakeMapper.new()
 	leaving.delay_ms = 200
 	t = _host_with_mapper(leaving)
 	var finished: Array[bool] = []
@@ -441,7 +441,7 @@ func _test_webrtc_real() -> void:
 	var project: String = cache.path_join("tessera_tests").path_join("webrtc_project")
 	_remove_tree(project)
 	DirAccess.make_dir_recursive_absolute(project.path_join("tests/lib"))
-	var settings := FileAccess.open(project.path_join("project.godot"), FileAccess.WRITE)
+	var settings: FileAccess = FileAccess.open(project.path_join("project.godot"), FileAccess.WRITE)
 	settings.store_string("config_version=5\n\n[application]\n\nconfig/name=\"tessera_webrtc_test\"\n\n" \
 		+ "[rendering]\n\nrenderer/rendering_method=\"gl_compatibility\"\n")
 	settings.close()
@@ -464,7 +464,7 @@ func _test_webrtc_real() -> void:
 
 
 func _find_extension_dir(path: String, depth: int) -> String:
-	var dir := DirAccess.open(path)
+	var dir: DirAccess = DirAccess.open(path)
 	if dir == null:
 		return ""
 	for file: String in dir.get_files():
@@ -481,7 +481,7 @@ func _find_extension_dir(path: String, depth: int) -> String:
 
 func _copy_tree(from: String, to: String) -> void:
 	DirAccess.make_dir_recursive_absolute(to)
-	var dir := DirAccess.open(from)
+	var dir: DirAccess = DirAccess.open(from)
 	if dir == null:
 		return
 	for file: String in dir.get_files():
@@ -493,7 +493,7 @@ func _copy_tree(from: String, to: String) -> void:
 func _remove_tree(path: String) -> void:
 	if not path.contains("tessera_tests") or not DirAccess.dir_exists_absolute(path):
 		return
-	var dir := DirAccess.open(path)
+	var dir: DirAccess = DirAccess.open(path)
 	dir.include_hidden = true
 	for file: String in dir.get_files():
 		DirAccess.remove_absolute(path.path_join(file))
@@ -512,13 +512,13 @@ func _close(sides: Array[EnetEnd]) -> void:
 
 
 func _make_tileset() -> TileSet:
-	var ts := TileSet.new()
+	var ts: TileSet = TileSet.new()
 	ts.tile_size = Vector2i(16, 16)
 	ts.add_custom_data_layer()
 	ts.set_custom_data_layer_name(0, "blocked")
 	ts.set_custom_data_layer_type(0, TYPE_BOOL)
-	var img := Image.create(32, 16, false, Image.FORMAT_RGBA8)
-	var source := TileSetAtlasSource.new()
+	var img: Image = Image.create(32, 16, false, Image.FORMAT_RGBA8)
+	var source: TileSetAtlasSource = TileSetAtlasSource.new()
 	source.texture = ImageTexture.create_from_image(img)
 	source.texture_region_size = Vector2i(16, 16)
 	ts.add_source(source, 0)
@@ -530,28 +530,28 @@ func _make_tileset() -> TileSet:
 
 
 func _make_map(map_name: String, player_cell: Vector2i) -> TesseraMap:
-	var map := TesseraMap.new()
+	var map: TesseraMap = TesseraMap.new()
 	map.name = map_name
-	var ground := TileMapLayer.new()
+	var ground: TileMapLayer = TileMapLayer.new()
 	ground.tile_set = _make_tileset()
 	map.add_child(ground)
 	for y: int in ROWS.size():
 		for x: int in ROWS[y].length():
 			ground.set_cell(Vector2i(x, y), 0, Vector2i(1 if ROWS[y][x] == "#" else 0, 0))
-	var actors := Node2D.new()
+	var actors: Node2D = Node2D.new()
 	actors.name = "Actors"
 	actors.y_sort_enabled = true
 	map.add_child(actors)
-	var player := TesseraPlayer.new()
+	var player: TesseraPlayer = TesseraPlayer.new()
 	player.name = "Player"
 	player.camera_follow = false
 	player.position = Vector2(player_cell.x * 16 + 8, player_cell.y * 16 + 16)
 	actors.add_child(player)
-	var entry := Marker2D.new()
+	var entry: Marker2D = Marker2D.new()
 	entry.position = Vector2(6 * 16 + 8, 3 * 16 + 16)
 	entry.add_to_group(TesseraNetwork.ENTRY_GROUP)
 	actors.add_child(entry)
-	var net := TesseraNetwork.new()
+	var net: TesseraNetwork = TesseraNetwork.new()
 	net.name = "Network"
 	net.command_line = false
 	net.use_upnp = false
@@ -572,15 +572,15 @@ func _wait_until(done: Callable) -> bool:
 func _test_network_node() -> void:
 	var host_map: TesseraMap = _make_map("Town", Vector2i(1, 1))
 	var client_map: TesseraMap = _make_map("Town", Vector2i(4, 3))
-	var holder := Node.new()
+	var holder: Node = Node.new()
 	root.add_child(holder)
 	for m: TesseraMap in [host_map, client_map]:
-		var side := Node.new()
+		var side: Node = Node.new()
 		holder.add_child(side)
 		side.add_child(m)
 	await process_frame
-	var host_net := host_map.get_node("Network") as TesseraNetwork
-	var client_net := client_map.get_node("Network") as TesseraNetwork
+	var host_net: TesseraNetwork = host_map.get_node("Network") as TesseraNetwork
+	var client_net: TesseraNetwork = client_map.get_node("Network") as TesseraNetwork
 	check(host_net.map == host_map, "network node finds its map")
 	check_eq(client_net.map_id(), host_net.map_id(), "both peers name the map the same")
 	check(host_net.process_physics_priority < host_map.process_physics_priority, "network runs before the map")
@@ -642,11 +642,11 @@ func _test_network_node() -> void:
 			and on_host.global_position == target)
 	check(moved, "the host's remote node walks to the accepted cell")
 	var lost_map: TesseraMap = _make_map("Elsewhere", Vector2i(2, 2))
-	var lost_side := Node.new()
+	var lost_side: Node = Node.new()
 	holder.add_child(lost_side)
 	lost_side.add_child(lost_map)
 	await process_frame
-	var lost_net := lost_map.get_node("Network") as TesseraNetwork
+	var lost_net: TesseraNetwork = lost_map.get_node("Network") as TesseraNetwork
 	var lost_failed: Array[String] = []
 	var lost_events: Array[String] = []
 	lost_net.session_failed.connect(func(r: String) -> void: lost_failed.append(r))

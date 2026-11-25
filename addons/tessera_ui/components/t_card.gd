@@ -6,7 +6,7 @@ extends PanelContainer
 
 signal pressed
 
-const TAP_SLOP := 12.0
+const TAP_SLOP: float = 12.0
 
 ## Makes the card react to taps and emit [signal pressed].
 @export var clickable: bool = false: set = set_clickable
@@ -47,20 +47,20 @@ func set_clickable(value: bool) -> void:
 func _gui_input(event: InputEvent) -> void:
 	if not clickable:
 		return
-	var mb := event as InputEventMouseButton
+	var mb: InputEventMouseButton = event as InputEventMouseButton
 	if mb != null and mb.button_index == MOUSE_BUTTON_LEFT:
 		if mb.pressed:
 			_pressing = true
 			_press_position = mb.position
 		else:
-			var was_pressing := _pressing
+			var was_pressing: bool = _pressing
 			_pressing = false
 			if was_pressing and mb.position.distance_to(_press_position) <= TAP_SLOP \
 					and Rect2(Vector2.ZERO, size).has_point(mb.position):
 				pressed.emit()
 		_refresh()
 		return
-	var mm := event as InputEventMouseMotion
+	var mm: InputEventMouseMotion = event as InputEventMouseMotion
 	if mm != null and _pressing and mm.position.distance_to(_press_position) > TAP_SLOP:
 		_pressing = false
 		_refresh()
@@ -78,7 +78,7 @@ func _on_hover(inside: bool) -> void:
 
 
 func _refresh() -> void:
-	var v := variation_normal
+	var v: StringName = variation_normal
 	if clickable:
 		if _pressing:
 			v = variation_pressed

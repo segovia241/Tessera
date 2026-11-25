@@ -24,7 +24,7 @@ var _subtitle_label: Label
 func _init() -> void:
 	theme_type_variation = TTokens.APP_BAR
 	custom_minimum_size.y = 60
-	var row := TUi.hbox(TTokens.SPACE_S)
+	var row: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
 	add_child(row)
 	back_button = TIconButton.new(&"back", "UI_BACK")
 	back_button.visible = false
@@ -36,7 +36,7 @@ func _init() -> void:
 	_logo.custom_minimum_size = Vector2(TTokens.TOUCH_MIN, TTokens.TOUCH_MIN)
 	_logo.visible = false
 	row.add_child(_logo)
-	var titles := TUi.vbox(0)
+	var titles: VBoxContainer = TUi.vbox(0)
 	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	titles.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_child(titles)
@@ -77,7 +77,7 @@ func set_show_logo(value: bool) -> void:
 
 
 func add_action(icon_name: StringName, tooltip: String) -> TIconButton:
-	var b := TIconButton.new(icon_name, tooltip)
+	var b: TIconButton = TIconButton.new(icon_name, tooltip)
 	actions.add_child(b)
 	return b
 

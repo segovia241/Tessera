@@ -1,16 +1,16 @@
 extends TTest
 
-const ENV := "TESSERA_REAL_UPNP"
-const PORT_MIN := 41000
-const PORT_MAX := 60000
-const WAIT_MS := 30000
+const ENV: String = "TESSERA_REAL_UPNP"
+const PORT_MIN: int = 41000
+const PORT_MAX: int = 60000
+const WAIT_MS: int = 30000
 
 
 func run() -> void:
 	if OS.get_environment(ENV) != "1":
 		print("test_net_upnp_real: set %s=1 to ask the real router for a port mapping, skipping" % ENV)
 		return
-	var t := TNetEnetTransport.new()
+	var t: TNetEnetTransport = TNetEnetTransport.new()
 	t.upnp_timeout_ms = 3000
 	t.upnp_deadline_ms = 20000
 	var got: Array = []

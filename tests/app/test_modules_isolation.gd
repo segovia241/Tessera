@@ -12,7 +12,7 @@ const MARKERS: PackedStringArray = ["pokebw2", "tessera_pokebw2", "tbw2"]
 
 
 func run() -> void:
-	var files := PackedStringArray()
+	var files: PackedStringArray = PackedStringArray()
 	for root_dir: String in RPG_ROOTS:
 		_collect(root_dir, files)
 	check(files.size() > 20, "rpg sources found (%d)" % files.size())
@@ -25,7 +25,7 @@ func run() -> void:
 func _collect(dir_path: String, out: PackedStringArray) -> void:
 	if SKIP.has(dir_path):
 		return
-	var dir := DirAccess.open(dir_path)
+	var dir: DirAccess = DirAccess.open(dir_path)
 	if dir == null:
 		return
 	for file: String in dir.get_files():

@@ -12,25 +12,25 @@ var about_item: TListItem
 
 func _init(p_app: TesseraApp = null) -> void:
 	super(p_app)
-	var column := TUi.vbox(0)
+	var column: VBoxContainer = TUi.vbox(0)
 	column.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(column)
-	var bar := TAppBar.new()
+	var bar: TAppBar = TAppBar.new()
 	bar.title = "APP_SETTINGS_TITLE"
 	bar.show_back = true
 	bar.back_pressed.connect(func() -> void: app.pop_screen())
 	column.add_child(bar)
-	var scroll := ScrollContainer.new()
+	var scroll: ScrollContainer = ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(scroll)
-	var page := TContentColumn.new()
+	var page: TContentColumn = TContentColumn.new()
 	page.max_width = 720
 	scroll.add_child(page)
-	var body := TUi.vbox(TTokens.SPACE_XL)
+	var body: VBoxContainer = TUi.vbox(TTokens.SPACE_XL)
 	page.add_child(body)
 
-	var general := _section(body, "APP_SETTINGS_GENERAL")
+	var general: VBoxContainer = _section(body, "APP_SETTINGS_GENERAL")
 	language_picker = OptionButton.new()
 	language_picker.custom_minimum_size = Vector2(260, TTokens.TOUCH_MIN)
 	language_codes.append(TLocale.SYSTEM)
@@ -43,7 +43,7 @@ func _init(p_app: TesseraApp = null) -> void:
 	language_picker.item_selected.connect(func(i: int) -> void: app.set_locale(language_codes[i]))
 	_row(general, "APP_SETTINGS_LANGUAGE", "APP_SETTINGS_LANGUAGE_HINT", language_picker)
 
-	var appearance := _section(body, "APP_SETTINGS_APPEARANCE")
+	var appearance: VBoxContainer = _section(body, "APP_SETTINGS_APPEARANCE")
 	theme_picker = TSegmented.new()
 	theme_picker.options = PackedStringArray(["APP_SETTINGS_THEME_SYSTEM", "APP_SETTINGS_THEME_LIGHT", "APP_SETTINGS_THEME_DARK"])
 	theme_picker.selected = TAppSettings.MODES.find(app.settings.theme_mode)
@@ -58,21 +58,21 @@ func _init(p_app: TesseraApp = null) -> void:
 	scale_picker.selected_changed.connect(func(i: int) -> void: app.set_ui_scale(TAppSettings.SCALES[i]))
 	_row(appearance, "APP_SETTINGS_SCALE", "APP_SETTINGS_SCALE_HINT", scale_picker)
 
-	var projects := _section(body, "APP_SETTINGS_PROJECTS", true)
-	var folder := TListItem.new()
+	var projects: VBoxContainer = _section(body, "APP_SETTINGS_PROJECTS", true)
+	var folder: TListItem = TListItem.new()
 	folder.icon_name = &"folder"
 	folder.title = "APP_SETTINGS_PROJECTS_FOLDER"
 	folder.subtitle = TUi.pretty_path(app.projects_dir)
 	projects.add_child(folder)
 
-	var about := _section(body, "APP_SETTINGS_ABOUT", true)
+	var about: VBoxContainer = _section(body, "APP_SETTINGS_ABOUT", true)
 	about_item = TListItem.new()
 	about_item.icon_name = &"tiles"
 	about_item.title = "Tessera"
 	about.add_child(about_item)
 	retranslate()
 	for m: TAppModule in app.modules.modules:
-		var item := TListItem.new()
+		var item: TListItem = TListItem.new()
 		item.icon_name = &"layers"
 		item.title = m.display_name
 		item.subtitle = m.description if not m.description.is_empty() else "APP_SETTINGS_MODULE_INCLUDED"
@@ -80,25 +80,25 @@ func _init(p_app: TesseraApp = null) -> void:
 
 
 func _section(parent: Control, heading: String, flush: bool = false) -> VBoxContainer:
-	var box := TUi.vbox(TTokens.SPACE_S)
+	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_S)
 	parent.add_child(box)
-	var title := TUi.label(heading, TTokens.FIELD_LABEL)
+	var title: Label = TUi.label(heading, TTokens.FIELD_LABEL)
 	title.uppercase = true
 	box.add_child(title)
-	var card := TCard.new()
+	var card: TCard = TCard.new()
 	if flush:
 		card.set_variations(TTokens.CARD_FLUSH, TTokens.CARD_FLUSH, TTokens.CARD_FLUSH)
 	box.add_child(card)
-	var inner := TUi.vbox(TTokens.SPACE_XS)
+	var inner: VBoxContainer = TUi.vbox(TTokens.SPACE_XS)
 	card.add_child(inner)
 	return inner
 
 
 func _row(parent: Control, heading: String, caption: String, control: Control) -> TResponsiveContainer:
-	var row := TResponsiveContainer.new()
+	var row: TResponsiveContainer = TResponsiveContainer.new()
 	row.stack_below = 560
 	row.separation = TTokens.SPACE_M
-	var texts := TUi.vbox(2)
+	var texts: VBoxContainer = TUi.vbox(2)
 	texts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	texts.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	texts.add_child(TUi.label(heading, TTokens.BODY_STRONG))

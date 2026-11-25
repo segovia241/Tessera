@@ -44,9 +44,9 @@ func side_padding(width: float) -> int:
 
 
 func _get_minimum_size() -> Vector2:
-	var result := Vector2.ZERO
+	var result: Vector2 = Vector2.ZERO
 	for child: Node in get_children():
-		var c := child as Control
+		var c: Control = child as Control
 		if c != null and c.visible:
 			result = result.max(c.get_combined_minimum_size())
 	return result + Vector2(TTokens.SPACE_L * 2, padding_top + padding_bottom)
@@ -54,10 +54,10 @@ func _get_minimum_size() -> Vector2:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_SORT_CHILDREN:
-		var pad := side_padding(size.x)
-		var width := minf(max_width, size.x - pad * 2.0)
-		var rect := Rect2(round((size.x - width) / 2.0), padding_top, width, size.y - padding_top - padding_bottom)
+		var pad: int = side_padding(size.x)
+		var width: float = minf(max_width, size.x - pad * 2.0)
+		var rect: Rect2 = Rect2(round((size.x - width) / 2.0), padding_top, width, size.y - padding_top - padding_bottom)
 		for child: Node in get_children():
-			var c := child as Control
+			var c: Control = child as Control
 			if c != null and c.visible:
 				fit_child_in_rect(c, rect)

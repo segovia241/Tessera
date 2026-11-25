@@ -15,54 +15,54 @@ signal local_rejected(cell: Vector2i, flags: int)
 signal entered_map(map_id: String)
 signal enter_failed(map_id: String, reason: String)
 
-const MSG_ENTER := 1
-const MSG_INTENT := 2
-const MSG_SNAPSHOT := 3
-const MSG_SPAWN := 4
-const MSG_STEP := 5
-const MSG_ACTOR_STEP := 6
-const MSG_REJECT := 7
-const MSG_LEAVE := 8
-const MSG_PLACE := 9
-const MSG_REFUSE := 10
-const MSG_FACE := 11
-const MSG_TURN := 12
-const MSG_TALK := 13
-const MSG_TALK_STATE := 14
+const MSG_ENTER: int = 1
+const MSG_INTENT: int = 2
+const MSG_SNAPSHOT: int = 3
+const MSG_SPAWN: int = 4
+const MSG_STEP: int = 5
+const MSG_ACTOR_STEP: int = 6
+const MSG_REJECT: int = 7
+const MSG_LEAVE: int = 8
+const MSG_PLACE: int = 9
+const MSG_REFUSE: int = 10
+const MSG_FACE: int = 11
+const MSG_TURN: int = 12
+const MSG_TALK: int = 13
+const MSG_TALK_STATE: int = 14
 
-const SIZE_INTENT := 13
-const SIZE_STEP := 13
-const SIZE_REJECT := 13
-const SIZE_SPAWN := 14
-const SIZE_LEAVE := 6
-const SIZE_PLACE := 13
-const SIZE_REFUSE := 4
-const SIZE_FACE := 8
-const SIZE_TURN := 4
-const SIZE_TALK := 8
-const SIZE_TALK_STATE := 7
-const SIZE_ENTER_MIN := 12
-const SIZE_SNAPSHOT_MIN := 14
-const MAX_PLAYER_SIZE := 4
+const SIZE_INTENT: int = 13
+const SIZE_STEP: int = 13
+const SIZE_REJECT: int = 13
+const SIZE_SPAWN: int = 14
+const SIZE_LEAVE: int = 6
+const SIZE_PLACE: int = 13
+const SIZE_REFUSE: int = 4
+const SIZE_FACE: int = 8
+const SIZE_TURN: int = 4
+const SIZE_TALK: int = 8
+const SIZE_TALK_STATE: int = 7
+const SIZE_ENTER_MIN: int = 12
+const SIZE_SNAPSHOT_MIN: int = 14
+const MAX_PLAYER_SIZE: int = 4
 const DEFAULT_PLAYER_SPEEDS: PackedInt32Array = [TMotion.WALK_SLOW, TMotion.WALK, TMotion.RUN, TMotion.FAST,
 	TMotion.JUMP_FAR, TMotion.HOP, TMotion.IN_PLACE_SLOW, TMotion.IN_PLACE, TMotion.IN_PLACE_FAST]
 
-const FLAG_SWIMMING := 1
-const ELEVATION_SHIFT := 4
-const ELEVATION_MASK := 0xF0
+const FLAG_SWIMMING: int = 1
+const ELEVATION_SHIFT: int = 4
+const ELEVATION_MASK: int = 0xF0
 
-const PLACE_PLAYER := 0
-const PLACE_ACTOR := 1
+const PLACE_PLAYER: int = 0
+const PLACE_ACTOR: int = 1
 
-const TALK_END := 0
-const TALK_BEGIN := 1
-const TALK_REFUSED := 0
-const TALK_READY := 1
+const TALK_END: int = 0
+const TALK_BEGIN: int = 1
+const TALK_REFUSED: int = 0
+const TALK_READY: int = 1
 
-const REFUSE_UNKNOWN_MAP := 1
-const REFUSE_NO_SPACE := 2
+const REFUSE_UNKNOWN_MAP: int = 1
+const REFUSE_NO_SPACE: int = 2
 
-const NO_CELL := Vector2i(-32768, -32768)
+const NO_CELL: Vector2i = Vector2i(-32768, -32768)
 
 
 class Room:
@@ -127,17 +127,17 @@ var _talk_remote: Callable
 var _talk_world: TWorld
 var _peer_ending: int = 0
 
-var _intent_buf := PackedByteArray()
-var _step_buf := PackedByteArray()
-var _reject_buf := PackedByteArray()
-var _spawn_buf := PackedByteArray()
-var _leave_buf := PackedByteArray()
-var _place_buf := PackedByteArray()
-var _refuse_buf := PackedByteArray()
-var _face_buf := PackedByteArray()
-var _turn_buf := PackedByteArray()
-var _talk_buf := PackedByteArray()
-var _talk_state_buf := PackedByteArray()
+var _intent_buf: PackedByteArray = PackedByteArray()
+var _step_buf: PackedByteArray = PackedByteArray()
+var _reject_buf: PackedByteArray = PackedByteArray()
+var _spawn_buf: PackedByteArray = PackedByteArray()
+var _leave_buf: PackedByteArray = PackedByteArray()
+var _place_buf: PackedByteArray = PackedByteArray()
+var _refuse_buf: PackedByteArray = PackedByteArray()
+var _face_buf: PackedByteArray = PackedByteArray()
+var _turn_buf: PackedByteArray = PackedByteArray()
+var _talk_buf: PackedByteArray = PackedByteArray()
+var _talk_state_buf: PackedByteArray = PackedByteArray()
 
 
 func _init(p_session: TNetSession) -> void:
@@ -204,7 +204,7 @@ func remote_actor(peer_id: int) -> TActor:
 
 
 func remote_peers() -> PackedInt32Array:
-	var out := PackedInt32Array()
+	var out: PackedInt32Array = PackedInt32Array()
 	if is_authority():
 		if _local_room != null:
 			for id: int in _local_room.players:
@@ -441,7 +441,7 @@ func _adopt_world(room: Room, world: TWorld) -> void:
 	var moved: Dictionary[int, TActor] = {}
 	for peer: int in room.players:
 		var old_actor: TActor = room.players[peer]
-		var a := TActor.new(old_actor.cell if not old_actor.is_moving() else old_actor.motion_to, old_actor.facing)
+		var a: TActor = TActor.new(old_actor.cell if not old_actor.is_moving() else old_actor.motion_to, old_actor.facing)
 		a.is_player = true
 		a.size = old_actor.size
 		a.swimming = old_actor.swimming
@@ -481,7 +481,7 @@ func _adopt_world(room: Room, world: TWorld) -> void:
 
 
 func _make_room(p_map_id: String, world: TWorld) -> Room:
-	var room := Room.new()
+	var room: Room = Room.new()
 	room.map_id = p_map_id
 	room.world = world
 	_attach_room(room)
@@ -592,7 +592,7 @@ func _set_local_client(world: TWorld, p_map_id: String, actor: TActor) -> void:
 	_wait_start = session.tick
 	if actor != null and actor.controller != null:
 		actor.controller.paused = true
-	var b := StreamPeerBuffer.new()
+	var b: StreamPeerBuffer = StreamPeerBuffer.new()
 	b.put_u8(TNetSession.CHANNEL_WORLD)
 	b.put_u8(MSG_ENTER)
 	b.put_u8(_serial)
@@ -685,7 +685,7 @@ func _apply_state(world: TWorld, actor: TActor, flags: int) -> void:
 
 
 func _apply_step(world: TWorld, actor: TActor, packet: PackedByteArray) -> void:
-	var from := Vector2i(packet.decode_s16(6), packet.decode_s16(8))
+	var from: Vector2i = Vector2i(packet.decode_s16(6), packet.decode_s16(8))
 	var dir: int = packet[10]
 	var speed: int = packet[11]
 	var at: Vector2i = actor.motion_to if actor.is_moving() else actor.cell
@@ -730,7 +730,7 @@ func _on_face(packet: PackedByteArray) -> void:
 func _on_snapshot(packet: PackedByteArray) -> void:
 	if packet.size() < SIZE_SNAPSHOT_MIN:
 		return
-	var b := StreamPeerBuffer.new()
+	var b: StreamPeerBuffer = StreamPeerBuffer.new()
 	b.data_array = packet
 	b.seek(2)
 	if b.get_u8() != _serial or _world == null:
@@ -739,7 +739,7 @@ func _on_snapshot(packet: PackedByteArray) -> void:
 		_despawn_remote(peer)
 	_resume_paused()
 	_epoch = b.get_u8()
-	var cell := Vector2i(b.get_16(), b.get_16())
+	var cell: Vector2i = Vector2i(b.get_16(), b.get_16())
 	var facing: int = b.get_u8()
 	var state: int = b.get_u8()
 	if _local_actor != null:
@@ -748,15 +748,15 @@ func _on_snapshot(packet: PackedByteArray) -> void:
 	var players: int = b.get_u16()
 	for i: int in players:
 		var peer: int = b.get_u32()
-		var pc := Vector2i(b.get_16(), b.get_16())
+		var pc: Vector2i = Vector2i(b.get_16(), b.get_16())
 		var pf: int = b.get_u8()
-		var size := Vector2i(b.get_u8(), b.get_u8())
+		var size: Vector2i = Vector2i(b.get_u8(), b.get_u8())
 		var flags: int = b.get_u8()
 		_spawn_remote(peer, pc, pf, size, flags)
 	var actors: int = b.get_u16()
 	for i: int in actors:
 		var id: int = b.get_u32()
-		var ac := Vector2i(b.get_16(), b.get_16())
+		var ac: Vector2i = Vector2i(b.get_16(), b.get_16())
 		var af: int = b.get_u8()
 		var astate: int = b.get_u8()
 		var a: TActor = _world.get_actor(id)
@@ -796,7 +796,7 @@ func _abandon_enter(reason_key: String, args: Dictionary = {}) -> void:
 
 func _on_reject(packet: PackedByteArray) -> void:
 	_epoch = packet[2]
-	var cell := Vector2i(packet.decode_s16(5), packet.decode_s16(7))
+	var cell: Vector2i = Vector2i(packet.decode_s16(5), packet.decode_s16(7))
 	var facing: int = packet[9]
 	var flags: int = packet.decode_u16(10)
 	if _local_actor != null:
@@ -809,9 +809,9 @@ func _on_spawn(packet: PackedByteArray) -> void:
 	var peer: int = packet.decode_u32(2)
 	if peer == session.local_peer_id():
 		return
-	var cell := Vector2i(packet.decode_s16(6), packet.decode_s16(8))
+	var cell: Vector2i = Vector2i(packet.decode_s16(6), packet.decode_s16(8))
 	var facing: int = packet[10]
-	var size := Vector2i(packet[11], packet[12])
+	var size: Vector2i = Vector2i(packet[11], packet[12])
 	var existing: TActor = _remote.get(peer)
 	if existing != null:
 		_world.place_actor(existing, cell, facing)
@@ -823,7 +823,7 @@ func _on_spawn(packet: PackedByteArray) -> void:
 func _on_place(packet: PackedByteArray) -> void:
 	var kind: int = packet[2]
 	var id: int = packet.decode_u32(3)
-	var cell := Vector2i(packet.decode_s16(7), packet.decode_s16(9))
+	var cell: Vector2i = Vector2i(packet.decode_s16(7), packet.decode_s16(9))
 	var facing: int = packet[11]
 	var actor: TActor = _remote.get(id) if kind == PLACE_PLAYER else _world.get_actor(id)
 	if actor != null and actor != _local_actor:
@@ -834,7 +834,7 @@ func _on_place(packet: PackedByteArray) -> void:
 func _spawn_remote(peer: int, cell: Vector2i, facing: int, size: Vector2i, flags: int) -> void:
 	if peer == session.local_peer_id() or _world == null:
 		return
-	var a := TActor.new(cell, facing)
+	var a: TActor = TActor.new(cell, facing)
 	a.is_player = true
 	a.size = Vector2i(maxi(size.x, 1), maxi(size.y, 1))
 	_world.add_actor(a)
@@ -865,11 +865,11 @@ func _resume_paused() -> void:
 func _on_enter(peer: int, packet: PackedByteArray) -> void:
 	if packet.size() < SIZE_ENTER_MIN or packet.size() < SIZE_ENTER_MIN + packet[SIZE_ENTER_MIN - 1]:
 		return
-	var b := StreamPeerBuffer.new()
+	var b: StreamPeerBuffer = StreamPeerBuffer.new()
 	b.data_array = packet
 	b.seek(2)
 	var serial: int = b.get_u8()
-	var cell := Vector2i(b.get_16(), b.get_16())
+	var cell: Vector2i = Vector2i(b.get_16(), b.get_16())
 	var facing: int = b.get_u8()
 	var size: Vector2i = _player_size(Vector2i(b.get_u8(), b.get_u8()))
 	var flags: int = b.get_u8()
@@ -952,7 +952,7 @@ func _send_snapshot(peer: int, room: Room) -> void:
 	var actor: TActor = room.players.get(peer)
 	if actor == null:
 		return
-	var b := StreamPeerBuffer.new()
+	var b: StreamPeerBuffer = StreamPeerBuffer.new()
 	b.put_u8(TNetSession.CHANNEL_WORLD)
 	b.put_u8(MSG_SNAPSHOT)
 	b.put_u8(_serials.get(peer, 0))
@@ -1086,7 +1086,7 @@ func _process_intent(peer: int, packet: PackedByteArray) -> bool:
 		room.world.face(actor, packet[3])
 		return true
 	var seq: int = packet.decode_u16(3)
-	var from := Vector2i(packet.decode_s16(7), packet.decode_s16(9))
+	var from: Vector2i = Vector2i(packet.decode_s16(7), packet.decode_s16(9))
 	var dir: int = packet[11]
 	var speed: int = packet[12]
 	if not player_speeds.has(speed):
@@ -1266,7 +1266,7 @@ func _search_free(world: TWorld, cell: Vector2i, size: Vector2i, ignore: TActor,
 			for dx: int in range(-r, r + 1):
 				if absi(dx) != r and absi(dy) != r:
 					continue
-				var c := Vector2i(cell.x + dx, cell.y + dy)
+				var c: Vector2i = Vector2i(cell.x + dx, cell.y + dy)
 				if _cell_free(world, c, size, ignore, swimming, elevation, share_players):
 					return c
 	return NO_CELL
@@ -1279,7 +1279,7 @@ func _cell_free(world: TWorld, cell: Vector2i, size: Vector2i, ignore: TActor, s
 		return false
 	for dy: int in size.y:
 		for dx: int in size.x:
-			var c := Vector2i(cell.x + dx, cell.y - dy)
+			var c: Vector2i = Vector2i(cell.x + dx, cell.y - dy)
 			if not g.is_inside(c) or g.is_blocked(c):
 				return false
 			var f: int = g.behavior_flags_at(c)

@@ -7,6 +7,15 @@ config/description="A grid RPG made with Tessera."
 run/main_scene="res://maps/demo_map.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
+[debug]
+
+gdscript/warnings/directory_rules={
+"res://addons": 0,
+"res://addons/tessera_runtime": 1
+}
+gdscript/warnings/untyped_declaration=2
+gdscript/warnings/inferred_declaration=2
+
 [display]
 
 window/size/viewport_width=640

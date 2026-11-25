@@ -2,11 +2,11 @@ class_name TDir
 extends RefCounted
 ## Grid directions. NONE, DOWN, UP, LEFT, RIGHT map to 0..4.
 
-const NONE := 0
-const DOWN := 1
-const UP := 2
-const LEFT := 3
-const RIGHT := 4
+const NONE: int = 0
+const DOWN: int = 1
+const UP: int = 2
+const LEFT: int = 3
+const RIGHT: int = 4
 
 const _VECTORS: Array[Vector2i] = [Vector2i(0, 0), Vector2i(0, 1), Vector2i(0, -1), Vector2i(-1, 0), Vector2i(1, 0)]
 const _OPPOSITE: PackedInt32Array = [0, 2, 1, 4, 3]

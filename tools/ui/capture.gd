@@ -1,6 +1,6 @@
 extends SceneTree
 
-const SIZES := {
+const SIZES: Dictionary = {
 	"phone": [Vector2i(360, 800), 2],
 	"desktop": [Vector2i(1280, 720), 1],
 }
@@ -29,9 +29,9 @@ func _initialize() -> void:
 
 
 func _seed_projects() -> void:
-	var service := TProjectService.new(work_dir.path_join("projects.json"))
-	var now := int(Time.get_unix_time_from_system())
-	var seeds := [["Crystal Caves", 300], ["Harbor Town Quest", 7200], ["Moonlit Forest", 90000], ["Sky Islands", 400000], ["Untitled Dungeon", 3000000]]
+	var service: TProjectService = TProjectService.new(work_dir.path_join("projects.json"))
+	var now: int = int(Time.get_unix_time_from_system())
+	var seeds: Array = [["Crystal Caves", 300], ["Harbor Town Quest", 7200], ["Moonlit Forest", 90000], ["Sky Islands", 400000], ["Untitled Dungeon", 3000000]]
 	for s: Array in seeds:
 		service.create_project(String(s[0]), work_dir.path_join("projects"))
 	for p: Dictionary in service._projects:
@@ -45,18 +45,18 @@ func _make_app(mode: StringName, size_name: String) -> Array:
 	var spec: Array = SIZES[size_name]
 	var logical: Vector2i = spec[0]
 	var factor: int = spec[1]
-	var viewport := SubViewport.new()
+	var viewport: SubViewport = SubViewport.new()
 	viewport.size = logical * factor
 	viewport.size_2d_override = logical
 	viewport.size_2d_override_stretch = true
 	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	viewport.transparent_bg = false
 	root.add_child(viewport)
-	var app := (load("res://app/main.tscn") as PackedScene).instantiate() as TesseraApp
+	var app: TesseraApp = (load("res://app/main.tscn") as PackedScene).instantiate() as TesseraApp
 	app.registry_path = work_dir.path_join("projects.json")
 	app.projects_dir = work_dir.path_join("projects")
 	app.exports_dir = work_dir.path_join("exports")
-	var settings := TAppSettings.new(work_dir.path_join("settings_%s.cfg" % mode))
+	var settings: TAppSettings = TAppSettings.new(work_dir.path_join("settings_%s.cfg" % mode))
 	settings.theme_mode = mode
 	app.settings = settings
 	app.manage_window = false
@@ -69,25 +69,25 @@ func _shot(viewport: SubViewport, file: String) -> void:
 	for i: int in 2:
 		await process_frame
 	await RenderingServer.frame_post_draw
-	var image := viewport.get_texture().get_image()
+	var image: Image = viewport.get_texture().get_image()
 	image.save_png(out_dir.path_join(file + ".png"))
 
 
 func _capture_all(mode: StringName, size_name: String) -> void:
-	var prefix := "%s_%s_" % [size_name, mode]
-	var made := _make_app(mode, size_name)
+	var prefix: String = "%s_%s_" % [size_name, mode]
+	var made: Array = _make_app(mode, size_name)
 	var viewport: SubViewport = made[0]
 	var app: TesseraApp = made[1]
 	await _shot(viewport, prefix + "1_projects")
-	var manager := app.current_screen() as TProjectManagerScreen
-	var dialog := manager.show_create_dialog()
+	var manager: TProjectManagerScreen = app.current_screen() as TProjectManagerScreen
+	var dialog: TCreateProjectDialog = manager.show_create_dialog()
 	await _shot(viewport, prefix + "2_new_project")
 	dialog.name_field.text = ""
 	dialog.validate()
 	await _shot(viewport, prefix + "3_new_project_error")
 	dialog.close()
-	var first := String(app.service.list_projects()[0]["path"])
-	var confirm := manager.confirm_delete(first)
+	var first: String = String(app.service.list_projects()[0]["path"])
+	var confirm: TConfirmDialog = manager.confirm_delete(first)
 	await _shot(viewport, prefix + "4_confirm_delete")
 	confirm.close()
 	manager.export_project(first)
@@ -96,7 +96,7 @@ func _capture_all(mode: StringName, size_name: String) -> void:
 		child.queue_free()
 	app.open_project(first)
 	await _shot(viewport, prefix + "6_editor")
-	var editor := app.current_screen() as TEditorScreen
+	var editor: TEditorScreen = app.current_screen() as TEditorScreen
 	if editor.split.is_phone:
 		editor.split.set_side_open(true)
 		await _shot(viewport, prefix + "7_editor_sheet")
@@ -104,7 +104,7 @@ func _capture_all(mode: StringName, size_name: String) -> void:
 	app.open_settings()
 	await _shot(viewport, prefix + "8_settings")
 	viewport.queue_free()
-	var empty := _make_app(mode, size_name)
+	var empty: Array = _make_app(mode, size_name)
 	var empty_app: TesseraApp = empty[1]
 	empty_app.service.registry_path = work_dir.path_join("none.json")
 	empty_app.service.load_registry()

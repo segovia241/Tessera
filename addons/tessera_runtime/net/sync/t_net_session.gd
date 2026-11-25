@@ -14,44 +14,44 @@ signal ended(reason: String)
 signal player_joined(peer_id: int, player_name: String)
 signal player_left(peer_id: int)
 
-const PROTOCOL_VERSION := 5
-const MAGIC := 0x54
-const AUTHORITY := 1
+const PROTOCOL_VERSION: int = 5
+const MAGIC: int = 0x54
+const AUTHORITY: int = 1
 
-const CHANNEL_SESSION := 0
-const CHANNEL_WORLD := 1
-const CHANNEL_CUSTOM_START := 32
-const CHANNEL_MAX := 255
+const CHANNEL_SESSION: int = 0
+const CHANNEL_WORLD: int = 1
+const CHANNEL_CUSTOM_START: int = 32
+const CHANNEL_MAX: int = 255
 
-const IDLE := 0
-const CONNECTING := 1
-const ONLINE := 2
+const IDLE: int = 0
+const CONNECTING: int = 1
+const ONLINE: int = 2
 
-const AUTH_OK := 0
-const AUTH_VERSION := 1
-const AUTH_GAME := 2
-const AUTH_FULL := 3
-const AUTH_MALFORMED := 4
-const AUTH_CLOSED := 5
+const AUTH_OK: int = 0
+const AUTH_VERSION: int = 1
+const AUTH_GAME: int = 2
+const AUTH_FULL: int = 3
+const AUTH_MALFORMED: int = 4
+const AUTH_CLOSED: int = 5
 
-const MSG_PEER_LIST := 1
-const MSG_PEER_JOINED := 2
-const MSG_PEER_LEFT := 3
-const MSG_PING := 4
+const MSG_PEER_LIST: int = 1
+const MSG_PEER_JOINED: int = 2
+const MSG_PEER_LEFT: int = 3
+const MSG_PING: int = 4
 
-const WORLD_FLAG_PLAYERS_PASS_THROUGH := 1
+const WORLD_FLAG_PLAYERS_PASS_THROUGH: int = 1
 
-const KICK_DELAY_TICKS := 30
-const NAME_MAX_LENGTH := 24
-const APPEARANCE_MAX_LENGTH := 200
-const DEFAULT_NAME := "Player"
+const KICK_DELAY_TICKS: int = 30
+const NAME_MAX_LENGTH: int = 24
+const APPEARANCE_MAX_LENGTH: int = 200
+const DEFAULT_NAME: String = "Player"
 
-const REASON_LEFT := "NET_REASON_LEFT"
-const REASON_HOST_DISCONNECTED := "NET_REASON_HOST_DISCONNECTED"
-const REASON_CONNECTION_LOST := "NET_REASON_CONNECTION_LOST"
-const REASON_COULD_NOT_CONNECT := "NET_REASON_COULD_NOT_CONNECT"
-const REASON_CONNECTION_TIMED_OUT := "NET_REASON_CONNECTION_TIMED_OUT"
-const REASON_HANDSHAKE_TIMED_OUT := "NET_REASON_HANDSHAKE_TIMED_OUT"
+const REASON_LEFT: String = "NET_REASON_LEFT"
+const REASON_HOST_DISCONNECTED: String = "NET_REASON_HOST_DISCONNECTED"
+const REASON_CONNECTION_LOST: String = "NET_REASON_CONNECTION_LOST"
+const REASON_COULD_NOT_CONNECT: String = "NET_REASON_COULD_NOT_CONNECT"
+const REASON_CONNECTION_TIMED_OUT: String = "NET_REASON_CONNECTION_TIMED_OUT"
+const REASON_HANDSHAKE_TIMED_OUT: String = "NET_REASON_HANDSHAKE_TIMED_OUT"
 const AUTH_REASONS: Dictionary[int, String] = {
 	AUTH_VERSION: "NET_REASON_VERSION",
 	AUTH_GAME: "NET_REASON_GAME",
@@ -59,7 +59,7 @@ const AUTH_REASONS: Dictionary[int, String] = {
 	AUTH_MALFORMED: "NET_REASON_MALFORMED",
 	AUTH_CLOSED: "NET_REASON_CLOSED",
 }
-const REASON_REJECTED := "NET_REASON_REJECTED"
+const REASON_REJECTED: String = "NET_REASON_REJECTED"
 
 var game_id: String = ""
 var player_name: String = DEFAULT_NAME
@@ -91,7 +91,7 @@ var _kicks: Dictionary[int, int] = {}
 var _connect_tick: int = 0
 var _polling: bool = false
 var _deferred_end: String = ""
-var _ping_packet := PackedByteArray([CHANNEL_SESSION, MSG_PING])
+var _ping_packet: PackedByteArray = PackedByteArray([CHANNEL_SESSION, MSG_PING])
 var _expired: Array[int] = []
 
 
@@ -105,7 +105,7 @@ static func reason_text(code: int) -> String:
 
 static func sanitize_name(text: String, fallback: String = DEFAULT_NAME) -> String:
 	var source: String = text.left(NAME_MAX_LENGTH * 4)
-	var out := PackedStringArray()
+	var out: PackedStringArray = PackedStringArray()
 	for i: int in source.length():
 		if not _is_hidden_char(source.unicode_at(i)):
 			out.append(source[i])
@@ -362,7 +362,7 @@ func _remove_player(id: int) -> void:
 	_appearances.erase(id)
 	if _players.erase(id):
 		if is_host:
-			var packet := StreamPeerBuffer.new()
+			var packet: StreamPeerBuffer = StreamPeerBuffer.new()
 			packet.put_u8(CHANNEL_SESSION)
 			packet.put_u8(MSG_PEER_LEFT)
 			packet.put_u32(id)
@@ -371,7 +371,7 @@ func _remove_player(id: int) -> void:
 
 
 func _handshake(result: int) -> PackedByteArray:
-	var b := StreamPeerBuffer.new()
+	var b: StreamPeerBuffer = StreamPeerBuffer.new()
 	b.put_u8(MAGIC)
 	b.put_u16(PROTOCOL_VERSION)
 	TNetCodec.put_str8(b, game_id)
@@ -390,7 +390,7 @@ func _on_peer_authenticating(id: int) -> void:
 
 
 func _on_auth(id: int, data: PackedByteArray) -> void:
-	var b := StreamPeerBuffer.new()
+	var b: StreamPeerBuffer = StreamPeerBuffer.new()
 	b.data_array = data
 	var ok_header: bool = data.size() >= 4 and b.get_u8() == MAGIC
 	var version: int = b.get_u16() if ok_header else -1
@@ -454,7 +454,7 @@ func _on_peer_connected(id: int) -> void:
 	_pending_appearances.erase(id)
 	_players[id] = player
 	_appearances[id] = look
-	var list := StreamPeerBuffer.new()
+	var list: StreamPeerBuffer = StreamPeerBuffer.new()
 	list.put_u8(CHANNEL_SESSION)
 	list.put_u8(MSG_PEER_LIST)
 	list.put_u16(_players.size())
@@ -463,7 +463,7 @@ func _on_peer_connected(id: int) -> void:
 		TNetCodec.put_str8(list, _players[pid])
 		TNetCodec.put_str8(list, _appearances.get(pid, ""))
 	send(id, list.data_array)
-	var joined := StreamPeerBuffer.new()
+	var joined: StreamPeerBuffer = StreamPeerBuffer.new()
 	joined.put_u8(CHANNEL_SESSION)
 	joined.put_u8(MSG_PEER_JOINED)
 	joined.put_u32(id)
@@ -516,7 +516,7 @@ func _on_peer_packet(id: int, packet: PackedByteArray) -> void:
 
 
 func _on_session_message(packet: PackedByteArray) -> void:
-	var b := StreamPeerBuffer.new()
+	var b: StreamPeerBuffer = StreamPeerBuffer.new()
 	b.data_array = packet
 	b.seek(1)
 	var kind: int = b.get_u8()

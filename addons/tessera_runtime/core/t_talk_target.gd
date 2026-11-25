@@ -4,7 +4,7 @@ extends TActorComponent
 ## face whoever talks to it, as BW2's talk scripts do with ActorSetEyeToEye; `turns_to_talker = false`
 ## keeps its facing (BW2 scripts that skip that command, or actors with a locked facing).
 
-const NAME := &"talk"
+const NAME: StringName = &"talk"
 
 var turns_to_talker: bool = true
 

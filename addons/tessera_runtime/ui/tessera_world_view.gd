@@ -5,13 +5,13 @@ extends Node
 ## get crisp text and room to breathe. Used when the project setting tessera/ui/render_mode is "hd"
 ## (the default); the current scene's TesseraMap starts it, nothing has to be added to the scene.
 
-const SETTING := "tessera/ui/render_mode"
-const HD := "hd"
-const PIXEL := "pixel"
+const SETTING: String = "tessera/ui/render_mode"
+const HD: String = "hd"
+const PIXEL: String = "pixel"
 const MODES: PackedStringArray = [HD, PIXEL]
-const WORLD_LAYER := 1 << 19
-const DISPLAY_LAYER := -128
-const BACKGROUND := Color(0.0, 0.0, 0.0, 1.0)
+const WORLD_LAYER: int = 1 << 19
+const DISPLAY_LAYER: int = -128
+const BACKGROUND: Color = Color(0.0, 0.0, 0.0, 1.0)
 
 var map: Node2D
 var base_size: Vector2i = Vector2i(256, 192)
@@ -72,7 +72,7 @@ static func attach(target: Node2D) -> TesseraWorldView:
 	var current: TesseraWorldView = active(target.get_tree())
 	if current != null:
 		return current if current.map == target else null
-	var view := TesseraWorldView.new()
+	var view: TesseraWorldView = TesseraWorldView.new()
 	view.name = "TesseraWorldView"
 	view.map = target
 	target.get_tree().root.add_child(view, false, Node.INTERNAL_MODE_BACK)
@@ -173,12 +173,12 @@ func window_size() -> Vector2i:
 func relayout() -> void:
 	if _root == null:
 		return
-	var px := Vector2(_root.size).max(Vector2.ONE)
+	var px: Vector2 = Vector2(_root.size).max(Vector2.ONE)
 	var dev: float = device_scale()
 	base_size = base_size.max(Vector2i.ONE)
 	if viewport.size != base_size:
 		viewport.size = base_size
-	var logical := Vector2i((px / dev).floor()).max(Vector2i.ONE)
+	var logical: Vector2i = Vector2i((px / dev).floor()).max(Vector2i.ONE)
 	if _root.content_scale_mode != Window.CONTENT_SCALE_MODE_CANVAS_ITEMS:
 		_root.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
 	if _root.content_scale_aspect != Window.CONTENT_SCALE_ASPECT_EXPAND:
@@ -190,12 +190,12 @@ func relayout() -> void:
 	if _root.content_scale_size != logical:
 		_root.content_scale_size = logical
 	world_scale = maxi(1, floori(minf(px.x / base_size.x, px.y / base_size.y)))
-	var w := Vector2i(base_size * world_scale)
+	var w: Vector2i = Vector2i(base_size * world_scale)
 	var top: int = 0
 	if OS.has_feature("mobile"):
-		var safe := Rect2i(DisplayServer.get_display_safe_area())
+		var safe: Rect2i = Rect2i(DisplayServer.get_display_safe_area())
 		top = maxi(0, safe.position.y - DisplayServer.window_get_position().y)
-	var pos := Vector2i(floori((px.x - w.x) / 2.0), floori((px.y - w.y) / 2.0))
+	var pos: Vector2i = Vector2i(floori((px.x - w.x) / 2.0), floori((px.y - w.y) / 2.0))
 	if px.y > px.x:
 		pos.y = mini(top, int(px.y) - w.y)
 	world_rect = Rect2i(pos, w)

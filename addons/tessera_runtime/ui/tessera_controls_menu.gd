@@ -13,14 +13,14 @@ signal opened
 signal closed
 signal bindings_changed
 
-const TOUCH_CONFIG_PATH := "user://tessera_touch.cfg"
-const TOUCH_SECTION := "touch"
+const TOUCH_CONFIG_PATH: String = "user://tessera_touch.cfg"
+const TOUCH_SECTION: String = "touch"
 const TOUCH_MODE_NAMES: PackedStringArray = ["CONTROLS_TOUCH_AUTO", "CONTROLS_TOUCH_ALWAYS", "CONTROLS_TOUCH_NEVER"]
 const TOUCH_SIZE_NAMES: PackedStringArray = ["CONTROLS_TOUCH_SIZE_S", "CONTROLS_TOUCH_SIZE_M", "CONTROLS_TOUCH_SIZE_L"]
 const TAB_NAMES: PackedStringArray = ["CONTROLS_TAB_KEYBOARD", "CONTROLS_TAB_GAMEPAD", "CONTROLS_TAB_OPTIONS"]
-const CAPTURE_SECONDS := 5.0
-const AXIS_THRESHOLD := 0.6
-const EMPTY_SLOT := "-"
+const CAPTURE_SECONDS: float = 5.0
+const AXIS_THRESHOLD: float = 0.6
+const EMPTY_SLOT: String = "-"
 
 ## Game action that opens and closes the menu (see TGameInput).
 @export var toggle_action: StringName = &"pause"
@@ -104,7 +104,7 @@ func _init() -> void:
 	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
 	overlay.visible = false
 	root_control.add_child(overlay)
-	var scrim := ColorRect.new()
+	var scrim: ColorRect = ColorRect.new()
 	scrim.color = TRuntimeTheme.SCRIM
 	scrim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	scrim.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -112,13 +112,13 @@ func _init() -> void:
 	_margin = MarginContainer.new()
 	_margin.set_anchors_preset(Control.PRESET_FULL_RECT)
 	overlay.add_child(_margin)
-	var panel := PanelContainer.new()
+	var panel: PanelContainer = PanelContainer.new()
 	_margin.add_child(panel)
-	var column := VBoxContainer.new()
+	var column: VBoxContainer = VBoxContainer.new()
 	panel.add_child(column)
-	var header := HBoxContainer.new()
+	var header: HBoxContainer = HBoxContainer.new()
 	column.add_child(header)
-	var title := _keyed_label("CONTROLS_TITLE", TRuntimeTheme.TITLE)
+	var title: Label = _keyed_label("CONTROLS_TITLE", TRuntimeTheme.TITLE)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	title.autowrap_mode = TextServer.AUTOWRAP_OFF
@@ -127,11 +127,11 @@ func _init() -> void:
 	close_button = _keyed_button("CONTROLS_CLOSE", &"")
 	close_button.pressed.connect(close)
 	header.add_child(close_button)
-	var tabs := HBoxContainer.new()
+	var tabs: HBoxContainer = HBoxContainer.new()
 	column.add_child(tabs)
-	var group := ButtonGroup.new()
+	var group: ButtonGroup = ButtonGroup.new()
 	for i: int in TAB_NAMES.size():
-		var b := _keyed_button(TAB_NAMES[i], &"")
+		var b: Button = _keyed_button(TAB_NAMES[i], &"")
 		b.toggle_mode = true
 		b.button_group = group
 		b.clip_text = true
@@ -186,28 +186,28 @@ func _init() -> void:
 
 
 func _build_row(id: int) -> void:
-	var row := HBoxContainer.new()
+	var row: HBoxContainer = HBoxContainer.new()
 	_list.add_child(row)
 	_rows.append(row)
-	var names := VBoxContainer.new()
+	var names: VBoxContainer = VBoxContainer.new()
 	names.add_theme_constant_override(&"separation", 0)
 	names.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_child(names)
 	_name_columns.append(names)
-	var n := Label.new()
+	var n: Label = Label.new()
 	n.text = TPad.label(id)
 	n.clip_text = true
 	n.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	names.add_child(n)
 	name_labels.append(n)
-	var a := Label.new()
+	var a: Label = Label.new()
 	a.theme_type_variation = TRuntimeTheme.HINT
 	a.clip_text = true
 	a.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	names.add_child(a)
 	action_labels.append(a)
 	for slot: int in 2:
-		var b := _button(EMPTY_SLOT, &"")
+		var b: Button = _button(EMPTY_SLOT, &"")
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.clip_text = true
 		b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -224,7 +224,7 @@ func _build_options(column: VBoxContainer) -> void:
 	options_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	options_box.visible = false
 	column.add_child(options_box)
-	var box := VBoxContainer.new()
+	var box: VBoxContainer = VBoxContainer.new()
 	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	options_box.add_child(box)
 	box.add_child(_keyed_label("CONTROLS_LANGUAGE", TRuntimeTheme.SECTION))
@@ -232,11 +232,11 @@ func _build_options(column: VBoxContainer) -> void:
 	box.add_child(language_box)
 	_build_languages()
 	box.add_child(_keyed_label("CONTROLS_TOUCH_SHOW", TRuntimeTheme.SECTION))
-	var mode_row := HBoxContainer.new()
+	var mode_row: HBoxContainer = HBoxContainer.new()
 	box.add_child(mode_row)
-	var mode_group := ButtonGroup.new()
+	var mode_group: ButtonGroup = ButtonGroup.new()
 	for i: int in TOUCH_MODE_NAMES.size():
-		var b := _keyed_button(TOUCH_MODE_NAMES[i], &"")
+		var b: Button = _keyed_button(TOUCH_MODE_NAMES[i], &"")
 		b.toggle_mode = true
 		b.button_group = mode_group
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -246,11 +246,11 @@ func _build_options(column: VBoxContainer) -> void:
 		touch_mode_buttons.append(b)
 	box.add_child(_keyed_label("CONTROLS_TOUCH_AUTO_HINT", TRuntimeTheme.HINT))
 	box.add_child(_keyed_label("CONTROLS_TOUCH_SIZE", TRuntimeTheme.SECTION))
-	var size_row := HBoxContainer.new()
+	var size_row: HBoxContainer = HBoxContainer.new()
 	box.add_child(size_row)
-	var size_group := ButtonGroup.new()
+	var size_group: ButtonGroup = ButtonGroup.new()
 	for i: int in TOUCH_SIZE_NAMES.size():
-		var b := _keyed_button(TOUCH_SIZE_NAMES[i], &"")
+		var b: Button = _keyed_button(TOUCH_SIZE_NAMES[i], &"")
 		b.toggle_mode = true
 		b.button_group = size_group
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -265,7 +265,7 @@ func _build_languages() -> void:
 	language_codes = PackedStringArray([TLocale.SYSTEM])
 	language_codes.append_array(TLocale.available())
 	for i: int in language_codes.size():
-		var b := _button(TLocale.language_name(language_codes[i]), &"")
+		var b: Button = _button(TLocale.language_name(language_codes[i]), &"")
 		b.toggle_mode = true
 		b.button_group = _language_group
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -282,23 +282,23 @@ func _build_prompt() -> void:
 	prompt.mouse_filter = Control.MOUSE_FILTER_STOP
 	prompt.visible = false
 	overlay.add_child(prompt)
-	var dim := ColorRect.new()
+	var dim: ColorRect = ColorRect.new()
 	dim.color = TRuntimeTheme.SCRIM
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	prompt.add_child(dim)
-	var center := CenterContainer.new()
+	var center: CenterContainer = CenterContainer.new()
 	center.set_anchors_preset(Control.PRESET_FULL_RECT)
 	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	prompt.add_child(center)
 	_prompt_panel = PanelContainer.new()
 	center.add_child(_prompt_panel)
-	var box := VBoxContainer.new()
+	var box: VBoxContainer = VBoxContainer.new()
 	_prompt_panel.add_child(box)
 	prompt_label = _label("", &"")
 	prompt_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(prompt_label)
-	var actions := HBoxContainer.new()
+	var actions: HBoxContainer = HBoxContainer.new()
 	box.add_child(actions)
 	prompt_confirm = _keyed_button("CONTROLS_SWAP", TRuntimeTheme.PRIMARY)
 	_ellipsis(prompt_confirm)
@@ -545,7 +545,7 @@ func cancel_capture() -> void:
 func capture_event(event: InputEvent) -> bool:
 	if not is_capturing() or event.is_echo():
 		return false
-	var key := event as InputEventKey
+	var key: InputEventKey = event as InputEventKey
 	if key != null:
 		if not key.pressed:
 			return false
@@ -555,7 +555,7 @@ func capture_event(event: InputEvent) -> bool:
 			return false
 		if _capture_kind != TInputBindings.KEYBOARD:
 			return false
-		var k := InputEventKey.new()
+		var k: InputEventKey = InputEventKey.new()
 		k.physical_keycode = code
 		_take(k)
 		return true
@@ -563,18 +563,18 @@ func capture_event(event: InputEvent) -> bool:
 		if event.is_action_pressed(&"ui_cancel"):
 			cancel_capture()
 		return false
-	var button := event as InputEventJoypadButton
+	var button: InputEventJoypadButton = event as InputEventJoypadButton
 	if button != null:
 		if not button.pressed:
 			return false
-		var b := InputEventJoypadButton.new()
+		var b: InputEventJoypadButton = InputEventJoypadButton.new()
 		b.button_index = button.button_index
 		b.device = -1
 		_take(b)
 		return true
-	var motion := event as InputEventJoypadMotion
+	var motion: InputEventJoypadMotion = event as InputEventJoypadMotion
 	if motion != null and absf(motion.axis_value) >= AXIS_THRESHOLD:
-		var m := InputEventJoypadMotion.new()
+		var m: InputEventJoypadMotion = InputEventJoypadMotion.new()
 		m.axis = motion.axis
 		m.axis_value = signf(motion.axis_value)
 		m.device = -1
@@ -588,7 +588,7 @@ func confirm_swap() -> void:
 		return
 	var e: InputEvent = _pending
 	var old: InputEvent = slot_event(_capture_id, _capture_slot, _capture_kind)
-	var names := PackedStringArray()
+	var names: PackedStringArray = PackedStringArray()
 	for other: int in _pending_conflicts:
 		var s: int = _slot_of(other, e, _capture_kind)
 		if s < 0:
@@ -670,7 +670,7 @@ func touch_should_show() -> bool:
 
 
 func load_touch_settings() -> void:
-	var cfg := ConfigFile.new()
+	var cfg: ConfigFile = ConfigFile.new()
 	if cfg.load(touch_config_path) == OK:
 		touch_mode = clampi(int(cfg.get_value(TOUCH_SECTION, "mode", TouchMode.AUTO)), 0, TOUCH_MODE_NAMES.size() - 1) as TouchMode
 		touch_size = clampi(int(cfg.get_value(TOUCH_SECTION, "size", 1)), 0, TesseraTouchPad.SIZE_SCALES.size() - 1)
@@ -678,7 +678,7 @@ func load_touch_settings() -> void:
 
 
 func save_touch_settings() -> Error:
-	var cfg := ConfigFile.new()
+	var cfg: ConfigFile = ConfigFile.new()
 	cfg.load(touch_config_path)
 	cfg.set_value(TOUCH_SECTION, "mode", int(touch_mode))
 	cfg.set_value(TOUCH_SECTION, "size", touch_size)
@@ -705,7 +705,7 @@ func _find_touch_pad() -> TesseraTouchPad:
 
 
 func _take(e: InputEvent) -> void:
-	var conflicts := PackedInt32Array()
+	var conflicts: PackedInt32Array = PackedInt32Array()
 	for other: int in bindings.conflicts(e):
 		if other != _capture_id and not conflicts.has(other):
 			conflicts.append(other)
@@ -727,7 +727,7 @@ func _take(e: InputEvent) -> void:
 		return
 	_pending = e
 	_pending_conflicts = conflicts
-	var names := PackedStringArray()
+	var names: PackedStringArray = PackedStringArray()
 	for other: int in conflicts:
 		names.append(TPad.label(other))
 	_show_prompt(tr("CONTROLS_CONFLICT").format({"input": TInputBindings.event_text(e), "buttons": ", ".join(names)}), true)
@@ -743,16 +743,16 @@ func _slot_of(id: int, e: InputEvent, p_kind: int) -> int:
 
 static func same_input(a: InputEvent, b: InputEvent) -> bool:
 	if a is InputEventKey and b is InputEventKey:
-		var ka := a as InputEventKey
-		var kb := b as InputEventKey
+		var ka: InputEventKey = a as InputEventKey
+		var kb: InputEventKey = b as InputEventKey
 		var ca: Key = ka.physical_keycode if ka.physical_keycode != KEY_NONE else ka.keycode
 		var cb: Key = kb.physical_keycode if kb.physical_keycode != KEY_NONE else kb.keycode
 		return ca == cb
 	if a is InputEventJoypadButton and b is InputEventJoypadButton:
 		return (a as InputEventJoypadButton).button_index == (b as InputEventJoypadButton).button_index
 	if a is InputEventJoypadMotion and b is InputEventJoypadMotion:
-		var ma := a as InputEventJoypadMotion
-		var mb := b as InputEventJoypadMotion
+		var ma: InputEventJoypadMotion = a as InputEventJoypadMotion
+		var mb: InputEventJoypadMotion = b as InputEventJoypadMotion
 		return ma.axis == mb.axis and signf(ma.axis_value) == signf(mb.axis_value)
 	return false
 
@@ -883,7 +883,7 @@ func _layout() -> void:
 
 
 func _label(text: String, variation: StringName) -> Label:
-	var l := Label.new()
+	var l: Label = Label.new()
 	l.text = text
 	l.theme_type_variation = variation
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -892,7 +892,7 @@ func _label(text: String, variation: StringName) -> Label:
 
 
 func _button(text: String, variation: StringName) -> Button:
-	var b := Button.new()
+	var b: Button = Button.new()
 	b.text = text
 	b.theme_type_variation = variation
 	b.custom_minimum_size.y = 48
@@ -901,14 +901,14 @@ func _button(text: String, variation: StringName) -> Button:
 
 
 func _keyed_button(key: String, variation: StringName) -> Button:
-	var b := _button(tr(key), variation)
+	var b: Button = _button(tr(key), variation)
 	_keyed.append(b)
 	_keys.append(key)
 	return b
 
 
 func _keyed_label(key: String, variation: StringName) -> Label:
-	var l := _label(tr(key), variation)
+	var l: Label = _label(tr(key), variation)
 	_keyed.append(l)
 	_keys.append(key)
 	return l

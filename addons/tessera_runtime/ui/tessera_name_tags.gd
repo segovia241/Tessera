@@ -94,7 +94,7 @@ func _label_settings() -> LabelSettings:
 
 
 func _make_tag(node: TesseraActor, text: String) -> Label:
-	var tag := Label.new()
+	var tag: Label = Label.new()
 	tag.name = "NameTag"
 	tag.text = text
 	tag.label_settings = _label_settings()
@@ -140,7 +140,7 @@ func _process(_delta: float) -> void:
 func _update_rank(peer_id: int, tag: Label, local_id: int) -> void:
 	if not is_instance_valid(tag):
 		return
-	var node := tag.get_parent() as TesseraActor
+	var node: TesseraActor = tag.get_parent() as TesseraActor
 	if node == null or node.actor == null:
 		return
 	var rank: int = 0
@@ -157,7 +157,7 @@ func _update_rank(peer_id: int, tag: Label, local_id: int) -> void:
 func _shares_cell(tag: Label, actor: TActor) -> bool:
 	if not is_instance_valid(tag):
 		return false
-	var node := tag.get_parent() as TesseraActor
+	var node: TesseraActor = tag.get_parent() as TesseraActor
 	return node != null and node.actor != null and node.actor != actor and node.actor.cell == actor.cell
 
 

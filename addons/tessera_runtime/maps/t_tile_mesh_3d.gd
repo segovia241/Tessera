@@ -11,17 +11,17 @@ extends RefCounted
 ## corner that sticks out is cut diagonally by CHAMFER and an inner corner is closed with its own
 ## diagonal piece. Which sides are low comes from a TAutotile47 mask of the neighbors that are not lower.
 
-const UNIT := 16.0
-const TOP_INSET := 10.0
-const LIP_INSET := 5.0
-const LIP_DROP := 4.0
-const CHAMFER := 6.0
-const LIFT := 0.004
-const MAP_UV := 0
-const MAP_TOP := 1
-const MAP_SIDE := 2
-const SHADER := preload("res://addons/tessera_runtime/maps/t_tile_3d.gdshader")
-const SHADER_TWO_SIDED := preload("res://addons/tessera_runtime/maps/t_tile_3d_two_sided.gdshader")
+const UNIT: float = 16.0
+const TOP_INSET: float = 10.0
+const LIP_INSET: float = 5.0
+const LIP_DROP: float = 4.0
+const CHAMFER: float = 6.0
+const LIFT: float = 0.004
+const MAP_UV: int = 0
+const MAP_TOP: int = 1
+const MAP_SIDE: int = 2
+const SHADER: Shader = preload("res://addons/tessera_runtime/maps/t_tile_3d.gdshader")
+const SHADER_TWO_SIDED: Shader = preload("res://addons/tessera_runtime/maps/t_tile_3d_two_sided.gdshader")
 const NORMALS: Array[Vector3] = [Vector3(0, 0, -1), Vector3(1, 0, 0), Vector3(0, 0, 1), Vector3(-1, 0, 0)]
 const SIDE_BITS: Array[int] = [TAutotile47.N, TAutotile47.E, TAutotile47.S, TAutotile47.W]
 const CORNER_BITS: Array[int] = [TAutotile47.NW, TAutotile47.NE, TAutotile47.SE, TAutotile47.SW]
@@ -40,7 +40,7 @@ func material(png: String, mapping: int, frames: int = 1, fps: float = 0.0, two_
 	var key: String = "%s/%d/%d/%s/%s" % [png, mapping, frames, fps, two_sided]
 	if _materials.has(key):
 		return _materials[key]
-	var m := ShaderMaterial.new()
+	var m: ShaderMaterial = ShaderMaterial.new()
 	m.shader = SHADER_TWO_SIDED if two_sided else SHADER
 	m.set_shader_parameter("tex", tileset.texture(png))
 	m.set_shader_parameter("mapping", mapping)
@@ -63,7 +63,7 @@ func ground(def: Dictionary, piece: int = -1) -> ArrayMesh:
 		var rows: float = tileset.texture(lip).get_height() / UNIT
 		_sides(material(lip, MAP_UV), 1.0 - rows, 1.0, LIFT, rows)
 	if piece >= 0:
-		var cell := Vector2(piece % 8, piece / 8)
+		var cell: Vector2 = Vector2(piece % 8, piece / 8)
 		_top(material(def.border, MAP_UV), y + LIFT, _uv_rect(cell.x, cell.y, cell.x + 1, cell.y + 1))
 	for layer: Array in def.get("layers", []):
 		_top(_layer_material(layer), y + float(layer[1]) / UNIT)
@@ -106,7 +106,7 @@ func step(def: Dictionary, mask: int) -> ArrayMesh:
 	_fan(top, contour, 0.0)
 	for layer: Array in def.get("layers", []):
 		_fan(_layer_material(layer), contour, float(layer[1]))
-	var drop := Vector3(0, LIP_DROP, 0)
+	var drop: Vector3 = Vector3(0, LIP_DROP, 0)
 	for l: int in 4:
 		if not low[l]:
 			continue
@@ -117,8 +117,8 @@ func step(def: Dictionary, mask: int) -> ArrayMesh:
 		var c: Vector3 = corners[(l + 1) % 4]
 		var la: Vector3 = a - n * LIP_INSET - drop
 		var lb: Vector3 = c - n * LIP_INSET - drop
-		var fa := Vector3(a.x, 0, a.z)
-		var fb := Vector3(c.x, 0, c.z)
+		var fa: Vector3 = Vector3(a.x, 0, a.z)
+		var fb: Vector3 = Vector3(c.x, 0, c.z)
 		if low[(l + 3) % 4]:
 			la -= before * LIP_INSET
 			fa -= before * CHAMFER
@@ -131,7 +131,7 @@ func step(def: Dictionary, mask: int) -> ArrayMesh:
 		var n1: Vector3 = NORMALS[(k + 3) % 4]
 		var n2: Vector3 = NORMALS[k]
 		var corner: Vector3 = corners[k]
-		var base := Vector3(corner.x, 0, corner.z)
+		var base: Vector3 = Vector3(corner.x, 0, corner.z)
 		if low[(k + 3) % 4] and low[k]:
 			var tip: Vector3 = corner - (n1 + n2) * LIP_INSET - drop
 			_strip(bank, tip, tip, base - n2 * CHAMFER, base - n1 * CHAMFER, true, n1 + n2)
@@ -193,14 +193,14 @@ func _layer_material(layer: Array) -> ShaderMaterial:
 
 func _surface(m: Material) -> SurfaceTool:
 	if not _surfaces.has(m):
-		var st := SurfaceTool.new()
+		var st: SurfaceTool = SurfaceTool.new()
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
 		_surfaces[m] = st
 	return _surfaces[m]
 
 
 func _commit() -> ArrayMesh:
-	var mesh := ArrayMesh.new()
+	var mesh: ArrayMesh = ArrayMesh.new()
 	for m: Material in _surfaces:
 		var st: SurfaceTool = _surfaces[m]
 		st.set_material(m)

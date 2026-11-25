@@ -1,14 +1,14 @@
 extends SceneTree
 
-const T := 16
-const ROOT := "res://"
-const TILES_PNG := "res://assets/tiles/tiles.png"
-const COLLISION_PNG := "res://assets/tiles/collision.png"
-const HERO_PNG := "res://assets/characters/hero.png"
+const T: int = 16
+const ROOT: String = "res://"
+const TILES_PNG: String = "res://assets/tiles/tiles.png"
+const COLLISION_PNG: String = "res://assets/tiles/collision.png"
+const HERO_PNG: String = "res://assets/characters/hero.png"
 const NPC_PNGS: PackedStringArray = ["res://assets/characters/npc_blue.png", "res://assets/characters/npc_green.png", "res://assets/characters/npc_purple.png"]
-const TILESET_PATH := "res://tilesets/demo_tiles.tres"
-const COLLISION_TILESET_PATH := "res://tilesets/collision_tiles.tres"
-const MAP_PATH := "res://maps/demo_map.tscn"
+const TILESET_PATH: String = "res://tilesets/demo_tiles.tres"
+const COLLISION_TILESET_PATH: String = "res://tilesets/collision_tiles.tres"
+const MAP_PATH: String = "res://maps/demo_map.tscn"
 
 const MAP_ROWS: PackedStringArray = [
 	"########################",
@@ -106,9 +106,9 @@ func _rect(img: Image, tile: Vector2i, r: Rect2i, color: Color) -> void:
 
 
 func _tiles_image() -> Image:
-	var img := Image.create(T * 8, T * 2, false, Image.FORMAT_RGBA8)
-	var grass := Color("6cc04a")
-	var grass_dark := Color("58a83c")
+	var img: Image = Image.create(T * 8, T * 2, false, Image.FORMAT_RGBA8)
+	var grass: Color = Color("6cc04a")
+	var grass_dark: Color = Color("58a83c")
 	_tile_fill(img, Vector2i(0, 0), grass, grass_dark, 12, 1)
 	_tile_fill(img, Vector2i(1, 0), Color("d8c08a"), Color("c4aa72"), 15, 2)
 	_tile_fill(img, Vector2i(2, 0), grass, grass_dark, 12, 3)
@@ -174,10 +174,10 @@ func _digit(img: Image, origin: Vector2i, value: int, color: Color) -> void:
 
 
 func _collision_image() -> Image:
-	var img := Image.create(T * 16, T * 2, false, Image.FORMAT_RGBA8)
+	var img: Image = Image.create(T * 16, T * 2, false, Image.FORMAT_RGBA8)
 	for e: int in 16:
 		var hue: float = float(e) / 16.0
-		var pass_color := Color.from_hsv(hue, 0.6, 0.9, 0.45)
+		var pass_color: Color = Color.from_hsv(hue, 0.6, 0.9, 0.45)
 		_tile_fill(img, Vector2i(e, 0), pass_color, pass_color, 0, 0)
 		_digit(img, Vector2i(e * T + 2, 2), e, Color.BLACK)
 		_tile_fill(img, Vector2i(e, 1), Color(0.85, 0.1, 0.1, 0.55), Color(0.85, 0.1, 0.1, 0.55), 0, 0)
@@ -189,10 +189,10 @@ func _collision_image() -> Image:
 
 
 func _character_image(body: Color, hair: Color) -> Image:
-	var img := Image.create(T * 3, T * 4, false, Image.FORMAT_RGBA8)
-	var skin := Color("f0c8a0")
-	var outline := Color("1e1a24")
-	var legs := Color("3a3a5a")
+	var img: Image = Image.create(T * 3, T * 4, false, Image.FORMAT_RGBA8)
+	var skin: Color = Color("f0c8a0")
+	var outline: Color = Color("1e1a24")
+	var legs: Color = Color("3a3a5a")
 	for row: int in 4:
 		var dir: int = row + 1
 		for col: int in 3:
@@ -244,10 +244,10 @@ func _add_layers(ts: TileSet, with_behavior: bool) -> void:
 func _make_tilesets_and_scene() -> void:
 	for dir: String in ["res://tilesets", "res://maps"]:
 		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dir))
-	var tiles := TileSet.new()
+	var tiles: TileSet = TileSet.new()
 	tiles.tile_size = Vector2i(T, T)
 	_add_layers(tiles, true)
-	var src := TileSetAtlasSource.new()
+	var src: TileSetAtlasSource = TileSetAtlasSource.new()
 	src.texture = load(TILES_PNG)
 	src.texture_region_size = Vector2i(T, T)
 	tiles.add_source(src, 0)
@@ -260,16 +260,16 @@ func _make_tilesets_and_scene() -> void:
 		data.set_custom_data("elevation", spec[2])
 		data.set_custom_data("behavior", spec[3])
 	ResourceSaver.save(tiles, TILESET_PATH)
-	var collision := TileSet.new()
+	var collision: TileSet = TileSet.new()
 	collision.tile_size = Vector2i(T, T)
 	_add_layers(collision, false)
-	var csrc := TileSetAtlasSource.new()
+	var csrc: TileSetAtlasSource = TileSetAtlasSource.new()
 	csrc.texture = load(COLLISION_PNG)
 	csrc.texture_region_size = Vector2i(T, T)
 	collision.add_source(csrc, 0)
 	for row: int in 2:
 		for e: int in 16:
-			var coords := Vector2i(e, row)
+			var coords: Vector2i = Vector2i(e, row)
 			csrc.create_tile(coords)
 			csrc.get_tile_data(coords, 0).set_custom_data("blocked", row == 1)
 			csrc.get_tile_data(coords, 0).set_custom_data("elevation", e)
@@ -286,7 +286,7 @@ func _make_tilesets_and_scene() -> void:
 	var controls_script: Script = load("res://addons/tessera_runtime/ui/tessera_controls_menu.gd")
 	var map: Node2D = map_script.new()
 	map.name = "DemoMap"
-	var ground := TileMapLayer.new()
+	var ground: TileMapLayer = TileMapLayer.new()
 	ground.name = "Ground"
 	ground.tile_set = tiles
 	map.add_child(ground)
@@ -296,12 +296,12 @@ func _make_tilesets_and_scene() -> void:
 			push_error("row %d has length %d" % [y, row.length()])
 		for x: int in row.length():
 			ground.set_cell(Vector2i(x, y), 0, (LEGEND[row[x]] as Array)[0])
-	var col := TileMapLayer.new()
+	var col: TileMapLayer = TileMapLayer.new()
 	col.name = "Collision"
 	col.tile_set = collision
 	col.modulate = Color(1, 1, 1, 0.8)
 	map.add_child(col)
-	var actors := Node2D.new()
+	var actors: Node2D = Node2D.new()
 	actors.name = "Actors"
 	actors.y_sort_enabled = true
 	map.add_child(actors)
@@ -327,7 +327,7 @@ func _make_tilesets_and_scene() -> void:
 		npc.set("sheet", load(spec[5]))
 		actors.add_child(npc)
 		nodes.append(npc)
-	var ui := CanvasLayer.new()
+	var ui: CanvasLayer = CanvasLayer.new()
 	ui.name = "UI"
 	map.add_child(ui)
 	var pad: Control = pad_script.new()
@@ -354,7 +354,7 @@ func _make_tilesets_and_scene() -> void:
 	nodes.append(controls)
 	for node: Node in nodes:
 		node.owner = map
-	var packed := PackedScene.new()
+	var packed: PackedScene = PackedScene.new()
 	packed.pack(map)
 	ResourceSaver.save(packed, MAP_PATH)
 	map.free()

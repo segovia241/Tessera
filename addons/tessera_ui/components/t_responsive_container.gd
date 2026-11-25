@@ -32,17 +32,17 @@ func set_separation(value: int) -> void:
 func _visible_children() -> Array[Control]:
 	var list: Array[Control] = []
 	for child: Node in get_children():
-		var c := child as Control
+		var c: Control = child as Control
 		if c != null and c.visible and not c.top_level:
 			list.append(c)
 	return list
 
 
 func _get_minimum_size() -> Vector2:
-	var result := Vector2.ZERO
-	var kids := _visible_children()
+	var result: Vector2 = Vector2.ZERO
+	var kids: Array[Control] = _visible_children()
 	for i: int in kids.size():
-		var m := kids[i].get_combined_minimum_size()
+		var m: Vector2 = kids[i].get_combined_minimum_size()
 		result.x = maxf(result.x, m.x)
 		if is_stacked:
 			result.y += m.y + (separation if i > 0 else 0)
@@ -59,8 +59,8 @@ func _notification(what: int) -> void:
 
 
 func _update_mode() -> void:
-	var bp := TTokens.breakpoint_for_width(size.x)
-	var stacked := size.x < stack_below
+	var bp: TTokens.Breakpoint = TTokens.breakpoint_for_width(size.x)
+	var stacked: bool = size.x < stack_below
 	if stacked != is_stacked:
 		is_stacked = stacked
 		update_minimum_size()
@@ -71,32 +71,32 @@ func _update_mode() -> void:
 
 
 func _sort() -> void:
-	var kids := _visible_children()
+	var kids: Array[Control] = _visible_children()
 	if kids.is_empty():
 		return
 	if is_stacked:
-		var y := 0.0
+		var y: float = 0.0
 		for c: Control in kids:
-			var h := c.get_combined_minimum_size().y
+			var h: float = c.get_combined_minimum_size().y
 			fit_child_in_rect(c, Rect2(0, y, size.x, h))
 			y += h + separation
 		return
-	var fixed := 0.0
-	var ratio_total := 0.0
+	var fixed: float = 0.0
+	var ratio_total: float = 0.0
 	for c: Control in kids:
 		if c.size_flags_horizontal & Control.SIZE_EXPAND:
 			ratio_total += c.size_flags_stretch_ratio
 		else:
 			fixed += c.get_combined_minimum_size().x
-	var free := maxf(0.0, size.x - fixed - separation * (kids.size() - 1))
-	var x := 0.0
+	var free: float = maxf(0.0, size.x - fixed - separation * (kids.size() - 1))
+	var x: float = 0.0
 	for c: Control in kids:
-		var m := c.get_combined_minimum_size()
-		var w := m.x
+		var m: Vector2 = c.get_combined_minimum_size()
+		var w: float = m.x
 		if c.size_flags_horizontal & Control.SIZE_EXPAND and ratio_total > 0.0:
 			w = maxf(m.x, free * c.size_flags_stretch_ratio / ratio_total)
-		var h := size.y
-		var y := 0.0
+		var h: float = size.y
+		var y: float = 0.0
 		if not (c.size_flags_vertical & Control.SIZE_FILL):
 			h = m.y
 			y = round((size.y - h) / 2.0)

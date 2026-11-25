@@ -29,7 +29,7 @@ func _open_world(width: int = 10, height: int = 10, tile_size: int = 16) -> TWor
 
 
 func _deltas(world: TWorld, actor: TActor, dir: int, speed: int) -> PackedInt32Array:
-	var out := PackedInt32Array()
+	var out: PackedInt32Array = PackedInt32Array()
 	var axis: int = 0 if dir == TDir.LEFT or dir == TDir.RIGHT else 1
 	world.force_step(actor, dir, speed)
 	var last: int = actor.pixel[axis]
@@ -41,8 +41,8 @@ func _deltas(world: TWorld, actor: TActor, dir: int, speed: int) -> PackedInt32A
 
 
 func _test_walk_pixels() -> void:
-	var world := _open_world()
-	var a := TActor.new(Vector2i(2, 2))
+	var world: TWorld = _open_world()
+	var a: TActor = TActor.new(Vector2i(2, 2))
 	world.add_actor(a)
 	var finished: Array[int] = []
 	var ticks: Array[int] = [0]
@@ -63,10 +63,10 @@ func _test_walk_pixels() -> void:
 
 
 func _test_speed_tables() -> void:
-	var world := _open_world(80, 3)
-	var a := TActor.new(Vector2i(1, 1))
+	var world: TWorld = _open_world(80, 3)
+	var a: TActor = TActor.new(Vector2i(1, 1))
 	world.add_actor(a)
-	var slow := PackedInt32Array()
+	var slow: PackedInt32Array = PackedInt32Array()
 	for i: int in 31:
 		slow.append(1 if i % 2 == 0 else 0)
 	check_eq(_deltas(world, a, TDir.RIGHT, TMotion.WALK_SLOW), slow, "walk slow 1 px every other frame, 31 frames")
@@ -86,8 +86,8 @@ func _test_speed_tables() -> void:
 
 
 func _test_jump_tables() -> void:
-	var world := _open_world(10, 12)
-	var a := TActor.new(Vector2i(2, 1))
+	var world: TWorld = _open_world(10, 12)
+	var a: TActor = TActor.new(Vector2i(2, 1))
 	world.add_actor(a)
 	world.force_step(a, TDir.DOWN, TMotion.JUMP_FAR)
 	var ys: Array[int] = []
@@ -125,8 +125,8 @@ func _test_jump_tables() -> void:
 
 
 func _test_tile_size_scaling() -> void:
-	var world := _open_world(10, 10, 32)
-	var a := TActor.new(Vector2i(1, 1))
+	var world: TWorld = _open_world(10, 10, 32)
+	var a: TActor = TActor.new(Vector2i(1, 1))
 	world.add_actor(a)
 	check_eq(_deltas(world, a, TDir.RIGHT, TMotion.WALK).size(), 16, "walk frames independent of tile size")
 	check_eq(a.pixel, Vector2i(64, 32), "walk ends on 32 px grid")
@@ -137,9 +137,9 @@ func _test_tile_size_scaling() -> void:
 
 
 func _player_world(rows: PackedStringArray, cell: Vector2i, facing: int = TDir.DOWN) -> Array:
-	var world := TWorld.new(TCoreFixtures.grid_from_rows(rows))
-	var p := TActor.new(cell, facing)
-	var pc := TPlayerController.new()
+	var world: TWorld = TWorld.new(TCoreFixtures.grid_from_rows(rows))
+	var p: TActor = TActor.new(cell, facing)
+	var pc: TPlayerController = TPlayerController.new()
 	p.controller = pc
 	world.add_actor(p)
 	return [world, p, pc]
@@ -314,10 +314,10 @@ func _test_special_handler() -> void:
 
 
 func _npc_world(seed: int) -> Array:
-	var world := _open_world(12, 12)
+	var world: TWorld = _open_world(12, 12)
 	var actors: Array[TActor] = []
 	for i: int in 4:
-		var a := TActor.new(Vector2i(2 + i * 2, 5))
+		var a: TActor = TActor.new(Vector2i(2 + i * 2, 5))
 		a.walk_area = Vector2i(2, 2)
 		a.controller = TNpcController.new(TNpcController.WANDER, seed + i)
 		world.add_actor(a)
@@ -353,7 +353,7 @@ func _test_npc_determinism() -> void:
 		if a.cell != a.home_cell:
 			moved = true
 	check(moved, "wanderers moved")
-	var c := TNpcController.new(TNpcController.WANDER, 0)
+	var c: TNpcController = TNpcController.new(TNpcController.WANDER, 0)
 	check_eq(c.random(), 0, "BW2 MATH_Rand32 first value")
 	check_eq(c.rng_lo, 2531011, "BW2 MATH_Rand32 state after one draw")
 
@@ -377,8 +377,8 @@ func _test_npc_wander_area() -> void:
 
 
 func _test_npc_back_and_forth() -> void:
-	var world := _open_world(10, 3)
-	var a := TActor.new(Vector2i(4, 1), TDir.RIGHT)
+	var world: TWorld = _open_world(10, 3)
+	var a: TActor = TActor.new(Vector2i(4, 1), TDir.RIGHT)
 	a.walk_area = Vector2i(2, 0)
 	a.controller = TNpcController.new(TNpcController.BACK_AND_FORTH, 0, PackedInt32Array([TDir.RIGHT]))
 	world.add_actor(a)
@@ -389,8 +389,8 @@ func _test_npc_back_and_forth() -> void:
 
 
 func _test_npc_rotate_route_look() -> void:
-	var world := _open_world(10, 10)
-	var r := TActor.new(Vector2i(1, 1), TDir.DOWN)
+	var world: TWorld = _open_world(10, 10)
+	var r: TActor = TActor.new(Vector2i(1, 1), TDir.DOWN)
 	r.controller = TNpcController.new(TNpcController.ROTATE, 0)
 	world.add_actor(r)
 	var facings: Array[int] = []
@@ -399,7 +399,7 @@ func _test_npc_rotate_route_look() -> void:
 			facings.append(dir))
 	TCoreFixtures.run_ticks(world, 48 * 4)
 	check_eq(facings, [TDir.LEFT, TDir.UP, TDir.RIGHT, TDir.DOWN] as Array[int], "rotate clockwise every 23 BW2 frames (46 ticks)")
-	var route := TActor.new(Vector2i(5, 5))
+	var route: TActor = TActor.new(Vector2i(5, 5))
 	route.controller = TNpcController.new(TNpcController.ROUTE, 0,
 		PackedInt32Array([TDir.UP, TDir.RIGHT, TDir.DOWN, TDir.LEFT]))
 	world.add_actor(route)
@@ -409,7 +409,7 @@ func _test_npc_rotate_route_look() -> void:
 	check_eq(route.cell, Vector2i(6, 4), "route second step")
 	TCoreFixtures.run_ticks(world, 32)
 	check_eq(route.cell, Vector2i(5, 5), "route loops back home")
-	var look := TActor.new(Vector2i(8, 8))
+	var look: TActor = TActor.new(Vector2i(8, 8))
 	look.controller = TNpcController.new(TNpcController.LOOK_AROUND, 5)
 	world.add_actor(look)
 	var seen: Dictionary = {}
@@ -433,9 +433,9 @@ class CountComponent:
 
 
 func _test_components() -> void:
-	var world := _open_world()
-	var a := TActor.new(Vector2i(1, 1))
-	var comp := CountComponent.new()
+	var world: TWorld = _open_world()
+	var a: TActor = TActor.new(Vector2i(1, 1))
+	var comp: CountComponent = CountComponent.new()
 	a.add_component(&"count", comp)
 	world.add_actor(a)
 	world.try_step(a, TDir.RIGHT, TMotion.WALK)

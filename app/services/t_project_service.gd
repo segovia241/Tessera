@@ -6,18 +6,18 @@ extends RefCounted
 ## .pck; in exported builds pre-packed zips under res://app/bundles/ are used when present.
 ## See docs/dev/UI.md.
 
-const DEFAULT_REGISTRY := "user://projects.json"
-const BASE_TEMPLATE := "res://templates/game_base"
-const RUNTIME_ADDON := "res://addons/tessera_runtime"
-const RUNTIME_DEST := "addons/tessera_runtime"
-const BUNDLES_DIR := "res://app/bundles"
+const DEFAULT_REGISTRY: String = "user://projects.json"
+const BASE_TEMPLATE: String = "res://templates/game_base"
+const RUNTIME_ADDON: String = "res://addons/tessera_runtime"
+const RUNTIME_DEST: String = "addons/tessera_runtime"
+const BUNDLES_DIR: String = "res://app/bundles"
 const SKIPPED_DIRS: Array[String] = [".godot", ".import", ".git"]
-const FOLDER_NAME := "TesseraProjects"
-const NAME_MAX_LENGTH := 64
-const DEFAULT_SIZE := Vector2i(640, 360)
-const MIN_SIZE := Vector2i(160, 120)
-const MAX_SIZE := Vector2i(3840, 2160)
-const WINDOW_FIT := Vector2i(1280, 768)
+const FOLDER_NAME: String = "TesseraProjects"
+const NAME_MAX_LENGTH: int = 64
+const DEFAULT_SIZE: Vector2i = Vector2i(640, 360)
+const MIN_SIZE: Vector2i = Vector2i(160, 120)
+const MAX_SIZE: Vector2i = Vector2i(3840, 2160)
+const WINDOW_FIT: Vector2i = Vector2i(1280, 768)
 
 var registry_path: String = DEFAULT_REGISTRY
 var base_sources: Array = [[BASE_TEMPLATE, "."], [RUNTIME_ADDON, RUNTIME_DEST]]
@@ -39,7 +39,7 @@ static func is_mobile() -> bool:
 static func default_projects_dir() -> String:
 	if is_mobile():
 		return ProjectSettings.globalize_path("user://projects")
-	var docs := OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS)
+	var docs: String = OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS)
 	if docs.is_empty():
 		docs = OS.get_environment("HOME")
 	if docs.is_empty():
@@ -50,14 +50,14 @@ static func default_projects_dir() -> String:
 static func default_exports_dir() -> String:
 	if is_mobile():
 		return ProjectSettings.globalize_path("user://exports")
-	var downloads := OS.get_system_dir(OS.SYSTEM_DIR_DOWNLOADS)
+	var downloads: String = OS.get_system_dir(OS.SYSTEM_DIR_DOWNLOADS)
 	if downloads.is_empty():
 		return default_projects_dir().path_join("Exports")
 	return downloads
 
 
 static func folder_name_for(project_name: String) -> String:
-	var out := ""
+	var out: String = ""
 	for ch: String in project_name.strip_edges():
 		if ch in ["/", "\\", ":", "*", "?", "\"", "<", ">", "|"] or ch.unicode_at(0) < 32:
 			out += "_"
@@ -68,7 +68,7 @@ static func folder_name_for(project_name: String) -> String:
 
 
 func validate_name(project_name: String) -> String:
-	var clean := project_name.strip_edges()
+	var clean: String = project_name.strip_edges()
 	if clean.is_empty():
 		return tr("APP_ERR_NAME_EMPTY")
 	if clean.length() > NAME_MAX_LENGTH:
@@ -85,7 +85,7 @@ func destination_for(project_name: String, parent_dir: String) -> String:
 func validate_destination(project_name: String, parent_dir: String) -> String:
 	if parent_dir.strip_edges().is_empty():
 		return tr("APP_ERR_FOLDER_EMPTY")
-	var dest := destination_for(project_name, parent_dir)
+	var dest: String = destination_for(project_name, parent_dir)
 	if DirAccess.dir_exists_absolute(dest) and not _is_dir_empty(dest):
 		return tr("APP_ERR_FOLDER_EXISTS")
 	return ""
@@ -105,16 +105,16 @@ func create_project(project_name: String, parent_dir: String, overlays: Array = 
 		last_error = validate_size(size)
 	if not last_error.is_empty():
 		return {}
-	var dest := destination_for(project_name, parent_dir)
-	var created := not DirAccess.dir_exists_absolute(dest)
-	var err := DirAccess.make_dir_recursive_absolute(dest)
+	var dest: String = destination_for(project_name, parent_dir)
+	var created: bool = not DirAccess.dir_exists_absolute(dest)
+	var err: Error = DirAccess.make_dir_recursive_absolute(dest)
 	if err != OK:
 		last_error = tr("APP_ERR_MAKE_FOLDER").format({"error": error_string(err)})
 		return {}
 	var sources: Array = base_sources.duplicate()
 	sources.append_array(overlays)
 	for pair: Array in sources:
-		var target := dest if String(pair[1]) in [".", ""] else dest.path_join(String(pair[1]))
+		var target: String = dest if String(pair[1]) in [".", ""] else dest.path_join(String(pair[1]))
 		err = copy_source(String(pair[0]), target)
 		if err != OK:
 			last_error = tr("APP_ERR_COPY").format({"path": String(pair[0]), "error": error_string(err)})
@@ -139,7 +139,7 @@ static func _discard_partial(dest: String, created: bool) -> void:
 
 func copy_source(res_dir: String, target_dir: String) -> Error:
 	if prefer_bundles:
-		var bundle := bundle_path_for(res_dir)
+		var bundle: String = bundle_path_for(res_dir)
 		if FileAccess.file_exists(bundle):
 			return extract_zip(bundle, target_dir)
 	if not DirAccess.dir_exists_absolute(res_dir):
@@ -152,20 +152,20 @@ static func bundle_path_for(res_dir: String) -> String:
 
 
 static func copy_dir(from_dir: String, to_dir: String) -> Error:
-	var dir := DirAccess.open(from_dir)
+	var dir: DirAccess = DirAccess.open(from_dir)
 	if dir == null:
 		return DirAccess.get_open_error()
 	dir.include_hidden = true
-	var err := DirAccess.make_dir_recursive_absolute(to_dir)
+	var err: Error = DirAccess.make_dir_recursive_absolute(to_dir)
 	if err != OK:
 		return err
 	for file: String in dir.get_files():
 		if dir.is_link(file):
 			continue
-		var bytes := FileAccess.get_file_as_bytes(from_dir.path_join(file))
+		var bytes: PackedByteArray = FileAccess.get_file_as_bytes(from_dir.path_join(file))
 		if bytes.is_empty() and FileAccess.get_open_error() != OK:
 			return FileAccess.get_open_error()
-		var out := FileAccess.open(to_dir.path_join(file), FileAccess.WRITE)
+		var out: FileAccess = FileAccess.open(to_dir.path_join(file), FileAccess.WRITE)
 		if out == null:
 			return FileAccess.get_open_error()
 		out.store_buffer(bytes)
@@ -180,9 +180,9 @@ static func copy_dir(from_dir: String, to_dir: String) -> Error:
 
 
 static func write_project_name(project_file: String, project_name: String) -> Error:
-	var escaped := project_name.replace("\\", "\\\\").replace("\"", "\\\"")
+	var escaped: String = project_name.replace("\\", "\\\\").replace("\"", "\\\"")
 	if not FileAccess.file_exists(project_file):
-		var text := "config_version=5\n\n[application]\n\nconfig/name=\"%s\"\nconfig/features=PackedStringArray(\"4.7\", \"GL Compatibility\")\n\n[rendering]\n\nrenderer/rendering_method=\"gl_compatibility\"\nrenderer/rendering_method.mobile=\"gl_compatibility\"\n" % escaped
+		var text: String = "config_version=5\n\n[application]\n\nconfig/name=\"%s\"\nconfig/features=PackedStringArray(\"4.7\", \"GL Compatibility\")\n\n[rendering]\n\nrenderer/rendering_method=\"gl_compatibility\"\nrenderer/rendering_method.mobile=\"gl_compatibility\"\n" % escaped
 		return _write_text(project_file, text)
 	return write_project_settings(project_file, "application", {"config/name": "\"%s\"" % escaped})
 
@@ -199,10 +199,10 @@ static func window_size_for(size: Vector2i) -> Vector2i:
 
 
 static func read_project_size(project_file: String) -> Vector2i:
-	var size := Vector2i.ZERO
-	var section := ""
+	var size: Vector2i = Vector2i.ZERO
+	var section: String = ""
 	for raw: String in FileAccess.get_file_as_string(project_file).split("\n"):
-		var l := raw.strip_edges()
+		var l: String = raw.strip_edges()
 		if l.begins_with("[") and l.ends_with("]"):
 			section = l
 		elif section == "[display]" and l.begins_with("window/size/viewport_width="):
@@ -213,15 +213,15 @@ static func read_project_size(project_file: String) -> Vector2i:
 
 
 static func write_project_settings(project_file: String, section: String, values: Dictionary) -> Error:
-	var lines := FileAccess.get_file_as_string(project_file).split("\n")
-	var header := "[%s]" % section
+	var lines: PackedStringArray = FileAccess.get_file_as_string(project_file).split("\n")
+	var header: String = "[%s]" % section
 	for key: String in values:
-		var line := "%s=%s" % [key, values[key]]
-		var current := ""
-		var header_index := -1
-		var done := false
+		var line: String = "%s=%s" % [key, values[key]]
+		var current: String = ""
+		var header_index: int = -1
+		var done: bool = false
 		for i: int in lines.size():
-			var l := lines[i].strip_edges()
+			var l: String = lines[i].strip_edges()
 			if l.begins_with("[") and l.ends_with("]"):
 				current = l
 				if current == header:
@@ -244,7 +244,7 @@ static func write_project_settings(project_file: String, section: String, values
 
 
 static func _write_text(path: String, text: String) -> Error:
-	var f := FileAccess.open(path, FileAccess.WRITE)
+	var f: FileAccess = FileAccess.open(path, FileAccess.WRITE)
 	if f == null:
 		return FileAccess.get_open_error()
 	f.store_string(text)
@@ -253,7 +253,7 @@ static func _write_text(path: String, text: String) -> Error:
 
 
 static func _is_dir_empty(path: String) -> bool:
-	var dir := DirAccess.open(path)
+	var dir: DirAccess = DirAccess.open(path)
 	if dir == null:
 		return true
 	dir.include_hidden = true
@@ -276,7 +276,7 @@ func load_registry() -> void:
 		return
 	for entry: Variant in list:
 		if entry is Dictionary and (entry as Dictionary).has("path"):
-			var e := entry as Dictionary
+			var e: Dictionary = entry as Dictionary
 			_projects.append({
 				"name": String(e.get("name", String(e["path"]).get_file())),
 				"path": String(e["path"]),
@@ -306,7 +306,7 @@ func find_project(path: String) -> Dictionary:
 
 
 func register(path: String, project_name: String = "") -> Dictionary:
-	var now := int(Time.get_unix_time_from_system())
+	var now: int = int(Time.get_unix_time_from_system())
 	for p: Dictionary in _projects:
 		if p["path"] == path:
 			if not project_name.is_empty():
@@ -314,7 +314,7 @@ func register(path: String, project_name: String = "") -> Dictionary:
 			p["last_opened"] = now
 			save_registry()
 			return p.duplicate()
-	var entry := {"name": project_name if not project_name.is_empty() else path.get_file(), "path": path, "last_opened": now}
+	var entry: Dictionary = {"name": project_name if not project_name.is_empty() else path.get_file(), "path": path, "last_opened": now}
 	_projects.append(entry)
 	save_registry()
 	return entry.duplicate()
@@ -336,7 +336,7 @@ func delete_project(path: String) -> Error:
 		forget(path)
 		last_error = tr("APP_ERR_NOT_PROJECT")
 		return ERR_FILE_NOT_FOUND
-	var err := delete_dir(path)
+	var err: Error = delete_dir(path)
 	if err != OK:
 		last_error = tr("APP_ERR_DELETE").format({"error": error_string(err)})
 		return err
@@ -345,19 +345,19 @@ func delete_project(path: String) -> Error:
 
 
 static func delete_dir(path: String) -> Error:
-	var err := clear_dir(path)
+	var err: Error = clear_dir(path)
 	if err != OK:
 		return err
 	return DirAccess.remove_absolute(path)
 
 
 static func clear_dir(path: String) -> Error:
-	var dir := DirAccess.open(path)
+	var dir: DirAccess = DirAccess.open(path)
 	if dir == null:
 		return DirAccess.get_open_error()
 	dir.include_hidden = true
 	for file: String in dir.get_files():
-		var err := DirAccess.remove_absolute(path.path_join(file))
+		var err: Error = DirAccess.remove_absolute(path.path_join(file))
 		if err != OK:
 			return err
 	for sub: String in dir.get_directories():
@@ -376,16 +376,16 @@ func export_zip(project_path: String, zip_path: String) -> Error:
 		last_error = tr("APP_ERR_NO_PROJECT_FOLDER")
 		return ERR_FILE_NOT_FOUND
 	DirAccess.make_dir_recursive_absolute(zip_path.get_base_dir())
-	var err := zip_dir(project_path, zip_path, project_path.get_file())
+	var err: Error = zip_dir(project_path, zip_path, project_path.get_file())
 	if err != OK:
 		last_error = tr("APP_ERR_ZIP").format({"error": error_string(err)})
 	return err
 
 
 func default_zip_path(project_path: String) -> String:
-	var base := default_exports_dir().path_join(project_path.get_file())
-	var candidate := base + ".zip"
-	var n := 2
+	var base: String = default_exports_dir().path_join(project_path.get_file())
+	var candidate: String = base + ".zip"
+	var n: int = 2
 	while FileAccess.file_exists(candidate):
 		candidate = "%s (%d).zip" % [base, n]
 		n += 1
@@ -393,8 +393,8 @@ func default_zip_path(project_path: String) -> String:
 
 
 static func zip_dir(source_dir: String, zip_path: String, root_name: String = "") -> Error:
-	var packer := ZIPPacker.new()
-	var err := packer.open(zip_path)
+	var packer: ZIPPacker = ZIPPacker.new()
+	var err: Error = packer.open(zip_path)
 	if err != OK:
 		return err
 	err = _zip_add(packer, source_dir, root_name)
@@ -403,22 +403,22 @@ static func zip_dir(source_dir: String, zip_path: String, root_name: String = ""
 
 
 static func _zip_add(packer: ZIPPacker, dir_path: String, prefix: String) -> Error:
-	var dir := DirAccess.open(dir_path)
+	var dir: DirAccess = DirAccess.open(dir_path)
 	if dir == null:
 		return DirAccess.get_open_error()
 	dir.include_hidden = true
 	for file: String in dir.get_files():
 		if dir.is_link(file):
 			continue
-		var source := FileAccess.open(dir_path.path_join(file), FileAccess.READ)
+		var source: FileAccess = FileAccess.open(dir_path.path_join(file), FileAccess.READ)
 		if source == null:
 			return FileAccess.get_open_error()
-		var bytes := source.get_buffer(source.get_length())
-		var read_err := source.get_error()
+		var bytes: PackedByteArray = source.get_buffer(source.get_length())
+		var read_err: Error = source.get_error()
 		source.close()
 		if read_err != OK and read_err != ERR_FILE_EOF:
 			return read_err
-		var err := packer.start_file(prefix.path_join(file) if not prefix.is_empty() else file)
+		var err: Error = packer.start_file(prefix.path_join(file) if not prefix.is_empty() else file)
 		if err != OK:
 			return err
 		err = packer.write_file(bytes)
@@ -428,23 +428,23 @@ static func _zip_add(packer: ZIPPacker, dir_path: String, prefix: String) -> Err
 	for sub: String in dir.get_directories():
 		if sub in SKIPPED_DIRS or dir.is_link(sub):
 			continue
-		var err := _zip_add(packer, dir_path.path_join(sub), prefix.path_join(sub) if not prefix.is_empty() else sub)
+		var err: Error = _zip_add(packer, dir_path.path_join(sub), prefix.path_join(sub) if not prefix.is_empty() else sub)
 		if err != OK:
 			return err
 	return OK
 
 
 static func extract_zip(zip_path: String, target_dir: String) -> Error:
-	var reader := ZIPReader.new()
-	var err := reader.open(zip_path)
+	var reader: ZIPReader = ZIPReader.new()
+	var err: Error = reader.open(zip_path)
 	if err != OK:
 		return err
 	for entry: String in reader.get_files():
 		if entry.ends_with("/") or entry.begins_with("/") or ".." in entry.split("/"):
 			continue
-		var out_path := target_dir.path_join(entry)
+		var out_path: String = target_dir.path_join(entry)
 		DirAccess.make_dir_recursive_absolute(out_path.get_base_dir())
-		var f := FileAccess.open(out_path, FileAccess.WRITE)
+		var f: FileAccess = FileAccess.open(out_path, FileAccess.WRITE)
 		if f == null:
 			reader.close()
 			return FileAccess.get_open_error()
@@ -457,8 +457,8 @@ static func extract_zip(zip_path: String, target_dir: String) -> Error:
 static func write_bundles(sources: Array, bundles_dir: String) -> Error:
 	DirAccess.make_dir_recursive_absolute(bundles_dir)
 	for res_dir: String in sources:
-		var name := bundle_path_for(res_dir).get_file()
-		var err := zip_dir(res_dir, bundles_dir.path_join(name))
+		var name: String = bundle_path_for(res_dir).get_file()
+		var err: Error = zip_dir(res_dir, bundles_dir.path_join(name))
 		if err != OK:
 			return err
 	return OK

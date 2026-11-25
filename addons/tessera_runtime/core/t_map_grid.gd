@@ -3,9 +3,9 @@ extends RefCounted
 ## Per-cell map data in packed arrays: blocked flag, elevation (0 transition, 1..14 levels,
 ## 15 multi-level bridge) and behavior id. Cells are addressed in map coordinates inside `rect`.
 
-const ELEVATION_TRANSITION := 0
-const ELEVATION_DEFAULT := 3
-const ELEVATION_MULTI_LEVEL := 15
+const ELEVATION_TRANSITION: int = 0
+const ELEVATION_DEFAULT: int = 3
+const ELEVATION_MULTI_LEVEL: int = 15
 
 var rect: Rect2i
 var tile_size: int = 16

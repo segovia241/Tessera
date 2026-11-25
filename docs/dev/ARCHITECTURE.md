@@ -9,7 +9,12 @@ Godot editor.
 - Code, identifiers, file names and docs are in English.
 - No comments in code. Explain behavior in `docs/dev/` instead. `##` doc comments are allowed only on
   public classes and exported properties that the Godot inspector shows to game makers.
-- Static typing everywhere (`var x: int`, typed arrays, return types).
+- Static typing everywhere, always written out: `var x: int = 0`, `const SIZE: Vector2i = ...`, typed
+  arrays and dictionaries, typed parameters and return types. No inferred declarations (`:=`). The
+  project enforces it: `untyped_declaration` and `inferred_declaration` are errors in
+  `project.godot`, for the addons too (`directory_rules`). New game projects get the same rules for
+  `addons/tessera_runtime` from `templates/game_base/project.godot`, while other addons a game adds
+  keep the Godot default.
 - Every user-visible string is a translation key in the CSV of its area (`app.csv`, `runtime.csv`,
   the game's `game.csv`), with named `{placeholders}`; nothing translated travels over the network.
   Details and the validation test: `docs/dev/I18N.md`.

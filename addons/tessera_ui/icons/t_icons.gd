@@ -3,9 +3,9 @@ extends RefCounted
 ## Hand-written vector icons of the Tessera UI (24x24 stroke SVGs drawn in white, tinted by the
 ## theme). [method texture] renders one at twice its logical size and caches it.
 
-const RENDER_SCALE := 2.0
+const RENDER_SCALE: float = 2.0
 
-const PATHS := {
+const PATHS: Dictionary = {
 	&"plus": "<path d='M12 5v14M5 12h14'/>",
 	&"close": "<path d='M6 6l12 12M18 6L6 18'/>",
 	&"back": "<path d='M19 12H5M11 6l-6 6 6 6'/>",
@@ -49,12 +49,12 @@ static func svg(icon_name: StringName, size: int, color: Color = Color.WHITE, st
 
 
 static func texture(icon_name: StringName, size: int = TTokens.ICON_SIZE, color: Color = Color.WHITE) -> Texture2D:
-	var key := "%s:%d:%s" % [icon_name, size, color.to_html()]
+	var key: String = "%s:%d:%s" % [icon_name, size, color.to_html()]
 	if _cache.has(key):
 		return _cache[key]
-	var image := Image.new()
+	var image: Image = Image.new()
 	image.load_svg_from_string(svg(icon_name, size, color), RENDER_SCALE)
-	var tex := ImageTexture.create_from_image(image)
+	var tex: ImageTexture = ImageTexture.create_from_image(image)
 	tex.set_size_override(Vector2i(size, size))
 	_cache[key] = tex
 	return tex

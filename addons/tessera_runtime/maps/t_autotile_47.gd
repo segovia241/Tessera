@@ -5,16 +5,16 @@ extends RefCounted
 ## leaves 47 different masks; piece i of an autotile set is the i-th of them from lowest to highest, so
 ## piece 46 (mask 255) is the plain tile with no edges.
 
-const N := 1
-const NE := 2
-const E := 4
-const SE := 8
-const S := 16
-const SW := 32
-const W := 64
-const NW := 128
-const PLAIN := 46
-const FULL := 255
+const N: int = 1
+const NE: int = 2
+const E: int = 4
+const SE: int = 8
+const S: int = 16
+const SW: int = 32
+const W: int = 64
+const NW: int = 128
+const PLAIN: int = 46
+const FULL: int = 255
 const NEIGHBORS: Array[Vector2i] = [Vector2i(0, -1), Vector2i(1, -1), Vector2i(1, 0), Vector2i(1, 1),
 	Vector2i(0, 1), Vector2i(-1, 1), Vector2i(-1, 0), Vector2i(-1, -1)]
 

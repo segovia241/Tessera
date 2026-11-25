@@ -4,12 +4,12 @@ extends RefCounted
 ## the project settings; the player's choice is saved in [member user_path]. Games load it when the
 ## first [TesseraMap] starts.
 
-const DEFAULT_PATH := "user://tessera_locale.cfg"
-const FALLBACK := "en"
-const SYSTEM := ""
-const NAME_KEY := &"LOCALE_NATIVE_NAME"
-const SYSTEM_KEY := &"LOCALE_SYSTEM"
-const SETTINGS_KEY := "internationalization/locale/translations"
+const DEFAULT_PATH: String = "user://tessera_locale.cfg"
+const FALLBACK: String = "en"
+const SYSTEM: String = ""
+const NAME_KEY: StringName = &"LOCALE_NATIVE_NAME"
+const SYSTEM_KEY: StringName = &"LOCALE_SYSTEM"
+const SETTINGS_KEY: String = "internationalization/locale/translations"
 
 static var user_path: String = DEFAULT_PATH
 static var _choice: String = SYSTEM
@@ -18,7 +18,7 @@ static var _loaded: bool = false
 
 static func available() -> PackedStringArray:
 	register_project_translations()
-	var found := PackedStringArray()
+	var found: PackedStringArray = PackedStringArray()
 	for locale: String in TranslationServer.get_loaded_locales():
 		var code: String = TranslationServer.standardize_locale(locale)
 		if not found.has(code):
@@ -41,7 +41,7 @@ static func active() -> String:
 static func set_locale(code: String) -> void:
 	_choice = _normalize(code)
 	_apply()
-	var cfg := ConfigFile.new()
+	var cfg: ConfigFile = ConfigFile.new()
 	cfg.set_value("locale", "code", _choice)
 	DirAccess.make_dir_recursive_absolute(user_path.get_base_dir())
 	cfg.save(user_path)
@@ -49,7 +49,7 @@ static func set_locale(code: String) -> void:
 
 static func load_user() -> void:
 	_loaded = true
-	var cfg := ConfigFile.new()
+	var cfg: ConfigFile = ConfigFile.new()
 	_choice = SYSTEM
 	if cfg.load(user_path) == OK:
 		_choice = _normalize(str(cfg.get_value("locale", "code", SYSTEM)))
@@ -96,7 +96,7 @@ static func register_project_translations() -> void:
 
 
 static func register_csv(csv_path: String) -> void:
-	var cfg := ConfigFile.new()
+	var cfg: ConfigFile = ConfigFile.new()
 	if cfg.load(csv_path + ".import") != OK:
 		return
 	for path: Variant in cfg.get_value("deps", "dest_files", []):
@@ -106,7 +106,7 @@ static func register_csv(csv_path: String) -> void:
 static func _add(path: String) -> void:
 	if not ResourceLoader.exists(path):
 		return
-	var t := load(path) as Translation
+	var t: Translation = load(path) as Translation
 	if t != null and not TranslationServer.get_translations().has(t):
 		TranslationServer.add_translation(t)
 

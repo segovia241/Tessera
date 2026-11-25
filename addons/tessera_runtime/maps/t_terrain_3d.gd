@@ -11,8 +11,8 @@ extends RefCounted
 ## - Under a raised cell go cliff walls down to level 0.
 ## - Ramps and objects go one level above their cell's ground.
 
-const BLOCKED := 0
-const FREE := 1
+const BLOCKED: int = 0
+const FREE: int = 1
 
 var library: MeshLibrary
 var ground: Dictionary[Vector2i, String] = {}

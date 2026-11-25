@@ -7,8 +7,8 @@ const ROWS: PackedStringArray = [
 	"#........#",
 	"##########",
 ]
-const GAME := "net_webrtc_test"
-const TIMEOUT_MS := 20000
+const GAME: String = "net_webrtc_test"
+const TIMEOUT_MS: int = 20000
 
 
 class RtcEnd:
@@ -84,7 +84,7 @@ func run() -> void:
 
 
 func _make_side() -> RtcEnd:
-	var s := RtcEnd.new()
+	var s: RtcEnd = RtcEnd.new()
 	s.transport = TNetWebRtcTransport.new()
 	s.transport.stun_servers = PackedStringArray()
 	s.transport.game_id = GAME

@@ -7,18 +7,18 @@ func run() -> void:
 	base_dir = OS.get_environment("HOME").path_join(".cache/tessera_tests/demos")
 	TProjectService.delete_dir(base_dir)
 	DirAccess.make_dir_recursive_absolute(base_dir)
-	var registry := TModuleRegistry.new()
+	var registry: TModuleRegistry = TModuleRegistry.new()
 	var demos: Array[Dictionary] = registry.demos()
 	check(TAppModule.new().demos().is_empty(), "a module offers no demos unless it says so")
 	check(not demos.is_empty(), "the modules of this build offer demos")
-	var service := TProjectService.new(base_dir.path_join("projects.json"))
-	var runner := TDemoRunner.new(service, base_dir.path_join("demos"))
+	var service: TProjectService = TProjectService.new(base_dir.path_join("projects.json"))
+	var runner: TDemoRunner = TDemoRunner.new(service, base_dir.path_join("demos"))
 	check_eq(runner.state, TDemoRunner.State.IDLE, "a new runner is idle")
 	check_eq(runner.poll(), TDemoRunner.State.IDLE, "and stays idle until something starts")
 	for demo: Dictionary in demos:
 		var label: String = String(demo.get("name", ""))
 		check(not label.is_empty() and not String(demo.get("description", "")).is_empty(), "demo %s has a name and a description" % label)
-		var template := registry.find_template(StringName(demo.get("template", "")))
+		var template: Dictionary = registry.find_template(StringName(demo.get("template", "")))
 		check(not template.is_empty(), "demo %s names a project template of the build" % label)
 		var project: String = runner.prepare(demo, template.get("overlays", []))
 		check(not project.is_empty(), "demo %s is copied to a project of its own: %s" % [label, runner.last_error])
@@ -32,7 +32,7 @@ func run() -> void:
 			for dep: String in _dependencies(file):
 				check(FileAccess.file_exists(project.path_join(dep.trim_prefix("res://"))), "%s is in the demo project" % dep)
 		check(not runner.prepare(demo, template.get("overlays", [])).is_empty(), "preparing it again over itself works")
-	var dialog := TDemoDialog.new(demos)
+	var dialog: TDemoDialog = TDemoDialog.new(demos)
 	var scenes: int = 0
 	for demo: Dictionary in demos:
 		scenes += (demo.get("scenes", []) as Array).size()
@@ -46,8 +46,8 @@ func run() -> void:
 
 
 func _dependencies(scene_file: String) -> PackedStringArray:
-	var out := PackedStringArray()
-	var regex := RegEx.new()
+	var out: PackedStringArray = PackedStringArray()
+	var regex: RegEx = RegEx.new()
 	regex.compile("path=\"(res://[^\"]+)\"")
 	for m: RegExMatch in regex.search_all(FileAccess.get_file_as_string(scene_file)):
 		out.append(m.get_string(1))

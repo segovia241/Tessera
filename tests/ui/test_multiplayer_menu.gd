@@ -8,22 +8,22 @@ const ROWS: PackedStringArray = [
 	"#........#",
 	"##########",
 ]
-const GAME := "multiplayer_menu_test"
-const TIMEOUT_MS := 5000
+const GAME: String = "multiplayer_menu_test"
+const TIMEOUT_MS: int = 5000
 
 
 func run() -> void:
-	var holder := Node.new()
+	var holder: Node = Node.new()
 	root.add_child(holder)
 	var host_map: TesseraMap = _make_map("Town", Vector2i(1, 1), false)
 	var client_map: TesseraMap = _make_map("Town", Vector2i(4, 3), true)
 	for m: TesseraMap in [host_map, client_map]:
-		var side := Node.new()
+		var side: Node = Node.new()
 		holder.add_child(side)
 		side.add_child(m)
 	await process_frame
-	var host_menu := host_map.get_node("Menu") as TesseraMultiplayerMenu
-	var client_menu := client_map.get_node("Menu") as TesseraMultiplayerMenu
+	var host_menu: TesseraMultiplayerMenu = host_map.get_node("Menu") as TesseraMultiplayerMenu
+	var client_menu: TesseraMultiplayerMenu = client_map.get_node("Menu") as TesseraMultiplayerMenu
 	_check_closed_and_toggle(host_menu)
 	_check_layout(host_menu)
 	_check_offline_errors(host_menu)
@@ -39,10 +39,10 @@ func _check_fit() -> void:
 	for locale: String in ["en", "es"]:
 		TLocale.set_locale(locale)
 		for s: Vector2i in [Vector2i(256, 192), Vector2i(144, 256), Vector2i(960, 540)]:
-			var vp := SubViewport.new()
+			var vp: SubViewport = SubViewport.new()
 			vp.size = s
 			root.add_child(vp)
-			var menu := TesseraMultiplayerMenu.new()
+			var menu: TesseraMultiplayerMenu = TesseraMultiplayerMenu.new()
 			menu.remember_name = false
 			vp.add_child(menu)
 			await process_frame
@@ -60,13 +60,13 @@ func _check_fit() -> void:
 
 
 func _make_tileset() -> TileSet:
-	var ts := TileSet.new()
+	var ts: TileSet = TileSet.new()
 	ts.tile_size = Vector2i(16, 16)
 	ts.add_custom_data_layer()
 	ts.set_custom_data_layer_name(0, "blocked")
 	ts.set_custom_data_layer_type(0, TYPE_BOOL)
-	var img := Image.create(32, 16, false, Image.FORMAT_RGBA8)
-	var source := TileSetAtlasSource.new()
+	var img: Image = Image.create(32, 16, false, Image.FORMAT_RGBA8)
+	var source: TileSetAtlasSource = TileSetAtlasSource.new()
 	source.texture = ImageTexture.create_from_image(img)
 	source.texture_region_size = Vector2i(16, 16)
 	ts.add_source(source, 0)
@@ -78,34 +78,34 @@ func _make_tileset() -> TileSet:
 
 
 func _make_map(map_name: String, player_cell: Vector2i, show_local: bool) -> TesseraMap:
-	var map := TesseraMap.new()
+	var map: TesseraMap = TesseraMap.new()
 	map.name = map_name
-	var ground := TileMapLayer.new()
+	var ground: TileMapLayer = TileMapLayer.new()
 	ground.tile_set = _make_tileset()
 	map.add_child(ground)
 	for y: int in ROWS.size():
 		for x: int in ROWS[y].length():
 			ground.set_cell(Vector2i(x, y), 0, Vector2i(1 if ROWS[y][x] == "#" else 0, 0))
-	var actors := Node2D.new()
+	var actors: Node2D = Node2D.new()
 	actors.name = "Actors"
 	actors.y_sort_enabled = true
 	map.add_child(actors)
-	var player := TesseraPlayer.new()
+	var player: TesseraPlayer = TesseraPlayer.new()
 	player.name = "Player"
 	player.camera_follow = false
 	player.position = Vector2(player_cell.x * 16 + 8, player_cell.y * 16 + 16)
 	actors.add_child(player)
-	var net := TesseraNetwork.new()
+	var net: TesseraNetwork = TesseraNetwork.new()
 	net.name = "Network"
 	net.command_line = false
 	net.use_upnp = false
 	net.game_id = GAME
 	map.add_child(net)
-	var tags := TesseraNameTags.new()
+	var tags: TesseraNameTags = TesseraNameTags.new()
 	tags.name = "NameTags"
 	tags.show_local = show_local
 	map.add_child(tags)
-	var menu := TesseraMultiplayerMenu.new()
+	var menu: TesseraMultiplayerMenu = TesseraMultiplayerMenu.new()
 	menu.name = "Menu"
 	menu.remember_name = false
 	map.add_child(menu)
@@ -122,7 +122,7 @@ func _wait_until(done: Callable) -> bool:
 
 
 func _key(code: Key) -> InputEventKey:
-	var ev := InputEventKey.new()
+	var ev: InputEventKey = InputEventKey.new()
 	ev.physical_keycode = code
 	ev.keycode = code
 	ev.pressed = true
@@ -148,7 +148,7 @@ func _check_closed_and_toggle(menu: TesseraMultiplayerMenu) -> void:
 	check(root.gui_get_focus_owner() == null, "focus released after closing")
 	menu.open()
 	menu.name_field.grab_focus()
-	var escape := InputEventAction.new()
+	var escape: InputEventAction = InputEventAction.new()
 	escape.action = &"ui_cancel"
 	escape.pressed = true
 	root.push_input(escape)
@@ -157,19 +157,19 @@ func _check_closed_and_toggle(menu: TesseraMultiplayerMenu) -> void:
 	var keys: Array[InputEvent] = TInputBindings.shared().events(TPad.MINUS, TInputBindings.KEYBOARD)
 	var toggle: InputEvent = _key(KEY_TAB)
 	if not keys.is_empty():
-		var key := (keys[0] as InputEventKey).duplicate() as InputEventKey
+		var key: InputEventKey = (keys[0] as InputEventKey).duplicate() as InputEventKey
 		key.pressed = true
 		toggle = key
 	menu._unhandled_input(toggle)
 	check(menu.is_open(), "toggle key opens the menu")
-	var touch_minus := InputEventAction.new()
+	var touch_minus: InputEventAction = InputEventAction.new()
 	touch_minus.action = TPad.action(TPad.MINUS)
 	touch_minus.pressed = true
 	menu._unhandled_input(touch_minus)
 	check(not menu.is_open(), "minus from the touch pad closes the menu")
 	menu._unhandled_input(toggle)
 	check(menu.is_open(), "toggle key opens the menu again")
-	var cancel := InputEventAction.new()
+	var cancel: InputEventAction = InputEventAction.new()
 	cancel.action = &"ui_cancel"
 	cancel.pressed = true
 	root.push_input(cancel)
@@ -179,7 +179,7 @@ func _check_closed_and_toggle(menu: TesseraMultiplayerMenu) -> void:
 	menu.close()
 	check(pc.locked and pc.is_locked(), "a lock set by the game is kept")
 	pc.locked = false
-	var cutscene := RefCounted.new()
+	var cutscene: RefCounted = RefCounted.new()
 	menu.open()
 	pc.lock(cutscene)
 	menu.close()
@@ -227,8 +227,8 @@ func _check_session(host_map: TesseraMap, client_map: TesseraMap, host_menu: Tes
 		client_menu: TesseraMultiplayerMenu) -> void:
 	var host_net: TesseraNetwork = host_menu.network
 	var client_net: TesseraNetwork = client_menu.network
-	var host_tags := host_map.get_node("NameTags") as TesseraNameTags
-	var client_tags := client_map.get_node("NameTags") as TesseraNameTags
+	var host_tags: TesseraNameTags = host_map.get_node("NameTags") as TesseraNameTags
+	var client_tags: TesseraNameTags = client_map.get_node("NameTags") as TesseraNameTags
 	var port: int = 0
 	for attempt: int in 10:
 		host_menu.port_field.text = str(randi_range(41000, 60000))
@@ -285,7 +285,7 @@ func _check_session(host_map: TesseraMap, client_map: TesseraMap, host_menu: Tes
 	check_eq(host_menu.status_text(), "Guest joined.", "host status announces the guest")
 	var remote: TesseraActor = host_net.remote_node(id)
 	if remote != null and tag != null:
-		var img := Image.create(48, 96, false, Image.FORMAT_RGBA8)
+		var img: Image = Image.create(48, 96, false, Image.FORMAT_RGBA8)
 		remote.sheet = ImageTexture.create_from_image(img)
 		host_tags.refresh_tag(id)
 		check_eq(tag.position.y, -24.0 - host_tags.gap - (host_tags.font_size + host_tags.outline_size * 2 + 2), "tag moves above a taller sheet")
@@ -327,8 +327,8 @@ func _check_session(host_map: TesseraMap, client_map: TesseraMap, host_menu: Tes
 
 
 func _check_remote_order(net: TesseraNetwork, map: TesseraMap, guest: int) -> void:
-	var late := TActor.new(Vector2i(7, 4))
-	var early := TActor.new(Vector2i(8, 4))
+	var late: TActor = TActor.new(Vector2i(7, 4))
+	var early: TActor = TActor.new(Vector2i(8, 4))
 	map.world.add_actor(late)
 	map.world.add_actor(early)
 	net._on_player_spawned(4, late, map.world)
@@ -347,7 +347,7 @@ func _check_remote_order(net: TesseraNetwork, map: TesseraMap, guest: int) -> vo
 
 func _check_invite_flow(menu: TesseraMultiplayerMenu) -> void:
 	var net: TesseraNetwork = menu.network
-	var t := TNetWebRtcTransport.new()
+	var t: TNetWebRtcTransport = TNetWebRtcTransport.new()
 	t.is_host = true
 	net.transport = t
 	menu.refresh()

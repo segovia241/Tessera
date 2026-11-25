@@ -4,8 +4,8 @@ extends RefCounted
 ## [member modules_dir] with a [code]module.gd[/code] extending [TAppModule]. A build without a
 ## module folder shows no trace of it.
 
-const DEFAULT_DIR := "res://app/modules"
-const ENTRY_SCRIPT := "module.gd"
+const DEFAULT_DIR: String = "res://app/modules"
+const ENTRY_SCRIPT: String = "module.gd"
 
 var modules_dir: String = DEFAULT_DIR
 var modules: Array[TAppModule] = []
@@ -18,19 +18,19 @@ func _init(p_modules_dir: String = DEFAULT_DIR) -> void:
 
 func scan() -> void:
 	modules.clear()
-	var dir := DirAccess.open(modules_dir)
+	var dir: DirAccess = DirAccess.open(modules_dir)
 	if dir == null:
 		return
-	var names := Array(dir.get_directories())
+	var names: Array = Array(dir.get_directories())
 	names.sort()
 	for folder: String in names:
-		var path := modules_dir.path_join(folder).path_join(ENTRY_SCRIPT)
+		var path: String = modules_dir.path_join(folder).path_join(ENTRY_SCRIPT)
 		if not ResourceLoader.exists(path):
 			continue
-		var script := load(path) as Script
+		var script: Script = load(path) as Script
 		if script == null or not script.can_instantiate():
 			continue
-		var module := script.new() as TAppModule
+		var module: TAppModule = script.new() as TAppModule
 		if module == null:
 			continue
 		if module.id == &"":
@@ -51,7 +51,7 @@ func editor_tabs() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	for m: TAppModule in modules:
 		for tab: Dictionary in m.editor_tabs():
-			var entry := tab.duplicate()
+			var entry: Dictionary = tab.duplicate()
 			entry["module"] = m.id
 			result.append(entry)
 	return result
@@ -61,7 +61,7 @@ func project_templates() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	for m: TAppModule in modules:
 		for t: Dictionary in m.project_templates():
-			var entry := t.duplicate()
+			var entry: Dictionary = t.duplicate()
 			entry["module"] = m.id
 			result.append(entry)
 	return result
@@ -71,7 +71,7 @@ func demos() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	for m: TAppModule in modules:
 		for d: Dictionary in m.demos():
-			var entry := d.duplicate()
+			var entry: Dictionary = d.duplicate()
 			entry["module"] = m.id
 			result.append(entry)
 	return result

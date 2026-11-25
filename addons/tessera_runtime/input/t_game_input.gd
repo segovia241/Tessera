@@ -5,7 +5,7 @@ extends RefCounted
 ## setting tessera/input/game_actions/<name> (an array of TPad labels or ids); modules add their own
 ## actions with register().
 
-const SETTING_PREFIX := "tessera/input/game_actions/"
+const SETTING_PREFIX: String = "tessera/input/game_actions/"
 
 static var _registered: Dictionary[StringName, PackedInt32Array] = {}
 static var _order: Array[StringName] = []
@@ -81,7 +81,7 @@ static func is_event_pressed(game_action: StringName, event: InputEvent) -> bool
 
 static func register(game_action: StringName, default_buttons: PackedInt32Array) -> void:
 	_ensure_builtin()
-	var clean := PackedInt32Array()
+	var clean: PackedInt32Array = PackedInt32Array()
 	for id: int in default_buttons:
 		if TPad.is_valid(id) and not clean.has(id):
 			clean.append(id)
@@ -93,7 +93,7 @@ static func register(game_action: StringName, default_buttons: PackedInt32Array)
 
 static func actions() -> PackedStringArray:
 	_resolve()
-	var names := PackedStringArray()
+	var names: PackedStringArray = PackedStringArray()
 	for game_action: StringName in _buttons:
 		names.append(String(game_action))
 	return names
@@ -112,7 +112,7 @@ static func reload() -> void:
 
 
 static func parse_buttons(value: Variant) -> PackedInt32Array:
-	var ids := PackedInt32Array()
+	var ids: PackedInt32Array = PackedInt32Array()
 	if not (value is Array or value is PackedStringArray or value is PackedInt32Array or value is PackedInt64Array):
 		return ids
 	for item: Variant in value:
@@ -159,7 +159,7 @@ static func _resolve() -> void:
 		var path: String = property.get("name", "")
 		if not path.begins_with(SETTING_PREFIX):
 			continue
-		var game_action := StringName(path.trim_prefix(SETTING_PREFIX))
+		var game_action: StringName = StringName(path.trim_prefix(SETTING_PREFIX))
 		if not _buttons.has(game_action):
 			_buttons[game_action] = parse_buttons(ProjectSettings.get_setting(path))
 

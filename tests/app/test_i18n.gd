@@ -1,18 +1,18 @@
 extends TTest
 
-const APP_CSV := "res://app/i18n/app.csv"
-const RUNTIME_CSV := "res://addons/tessera_runtime/i18n/runtime.csv"
-const GAME_CSV := "res://templates/game_base/i18n/game.csv"
-const GAME_PROJECT := "res://templates/game_base/project.godot"
+const APP_CSV: String = "res://app/i18n/app.csv"
+const RUNTIME_CSV: String = "res://addons/tessera_runtime/i18n/runtime.csv"
+const GAME_CSV: String = "res://templates/game_base/i18n/game.csv"
+const GAME_PROJECT: String = "res://templates/game_base/project.godot"
 const SCAN_ROOTS: PackedStringArray = ["res://app", "res://addons/tessera_runtime", "res://addons/tessera_ui", "res://templates"]
 
 var tables: Dictionary[String, Dictionary] = {}
 var headers: Dictionary[String, PackedStringArray] = {}
 var used: Dictionary[String, bool] = {}
 var prefixes: PackedStringArray = PackedStringArray()
-var key_regex := RegEx.create_from_string("^[A-Z][A-Z0-9]*(_[A-Z0-9]+)+$")
-var placeholder_regex := RegEx.create_from_string("\\{[a-z_][a-z0-9_]*\\}")
-var literal_regex := RegEx.create_from_string("\"((?:[^\"\\\\\\n]|\\\\.)*)\"")
+var key_regex: RegEx = RegEx.create_from_string("^[A-Z][A-Z0-9]*(_[A-Z0-9]+)+$")
+var placeholder_regex: RegEx = RegEx.create_from_string("\\{[a-z_][a-z0-9_]*\\}")
+var literal_regex: RegEx = RegEx.create_from_string("\"((?:[^\"\\\\\\n]|\\\\.)*)\"")
 var base_dir: String = ""
 
 
@@ -38,13 +38,13 @@ func _check_csv(path: String) -> void:
 	check(not bytes.is_empty(), "%s exists" % path)
 	check(bytes.get_string_from_utf8().to_utf8_buffer() == bytes, "%s is valid UTF-8" % path)
 	check(bytes.size() < 3 or not (bytes[0] == 0xEF and bytes[1] == 0xBB and bytes[2] == 0xBF), "%s has no BOM" % path)
-	var file := FileAccess.open(path, FileAccess.READ)
+	var file: FileAccess = FileAccess.open(path, FileAccess.READ)
 	if file == null:
 		return
 	var header: PackedStringArray = file.get_csv_line()
 	headers[path] = header
 	check(header.size() >= 2 and header[0] == "keys" and header[1] == "en", "%s header starts with keys,en" % path)
-	var locales := PackedStringArray()
+	var locales: PackedStringArray = PackedStringArray()
 	for i: int in range(1, header.size()):
 		check(not header[i].is_empty() and not locales.has(header[i]), "%s column %d is a new locale" % [path, i])
 		locales.append(header[i])
@@ -70,7 +70,7 @@ func _check_csv(path: String) -> void:
 
 
 func _placeholders(text: String) -> PackedStringArray:
-	var out := PackedStringArray()
+	var out: PackedStringArray = PackedStringArray()
 	for m: RegExMatch in placeholder_regex.search_all(text):
 		if not out.has(m.get_string()):
 			out.append(m.get_string())
@@ -95,7 +95,7 @@ func _check_cross_tables() -> void:
 func _check_registration() -> void:
 	var listed: PackedStringArray = ProjectSettings.get_setting(TLocale.SETTINGS_KEY, PackedStringArray())
 	for csv: String in [APP_CSV, RUNTIME_CSV, GAME_CSV]:
-		var cfg := ConfigFile.new()
+		var cfg: ConfigFile = ConfigFile.new()
 		check_eq(cfg.load(csv + ".import"), OK, "%s.import exists" % csv)
 		var dest: Array = cfg.get_value("deps", "dest_files", [])
 		var header: PackedStringArray = headers.get(csv, PackedStringArray())
@@ -109,7 +109,7 @@ func _check_registration() -> void:
 		check(listed.has(path), "project.godot registers %s" % path)
 	for path: String in listed:
 		check(not path.begins_with("res://templates/"), "the app does not register game translations (%s)" % path)
-	var game_project := ConfigFile.new()
+	var game_project: ConfigFile = ConfigFile.new()
 	check_eq(game_project.load(GAME_PROJECT), OK, "template project.godot parses")
 	var game_listed: PackedStringArray = game_project.get_value("internationalization", "locale/translations", PackedStringArray())
 	for path: String in ["res://addons/tessera_runtime/i18n/runtime.en.translation", "res://i18n/game.en.translation"]:
@@ -127,7 +127,7 @@ func _allowed_tables(path: String) -> PackedStringArray:
 
 
 func _scan_sources() -> void:
-	var files := PackedStringArray()
+	var files: PackedStringArray = PackedStringArray()
 	for root_dir: String in SCAN_ROOTS:
 		_collect(root_dir, files)
 	check(files.size() > 20, "sources found")
@@ -169,7 +169,7 @@ func _is_key_like(text: String, dynamic: bool) -> bool:
 
 
 func _collect(dir_path: String, out: PackedStringArray) -> void:
-	var dir := DirAccess.open(dir_path)
+	var dir: DirAccess = DirAccess.open(dir_path)
 	if dir == null:
 		return
 	for file: String in dir.get_files():
@@ -182,7 +182,7 @@ func _collect(dir_path: String, out: PackedStringArray) -> void:
 
 func _check_unused() -> void:
 	for table: String in tables:
-		var unused := PackedStringArray()
+		var unused: PackedStringArray = PackedStringArray()
 		for key: String in tables[table]:
 			if not used.has(key):
 				unused.append(key)
@@ -205,7 +205,7 @@ func _test_locale() -> void:
 	TLocale.register_csv(RUNTIME_CSV)
 	TLocale.register_project_translations()
 	check_eq(TranslationServer.get_translations().size(), before, "registering twice adds nothing")
-	var path := base_dir.path_join("nested/locale.cfg")
+	var path: String = base_dir.path_join("nested/locale.cfg")
 	TLocale.user_path = path
 	TLocale.set_locale("es")
 	check_eq(TLocale.current(), "es", "choice is Spanish")
@@ -239,10 +239,10 @@ func _frames(n: int = 3) -> void:
 
 
 func _test_live_switch() -> void:
-	var viewport := SubViewport.new()
+	var viewport: SubViewport = SubViewport.new()
 	viewport.size = Vector2i(1280, 720)
 	root.add_child(viewport)
-	var app := (load("res://app/main.tscn") as PackedScene).instantiate() as TesseraApp
+	var app: TesseraApp = (load("res://app/main.tscn") as PackedScene).instantiate() as TesseraApp
 	app.registry_path = base_dir.path_join("projects.json")
 	app.settings_path = base_dir.path_join("settings.cfg")
 	app.locale_path = base_dir.path_join("app_locale.cfg")
@@ -250,11 +250,11 @@ func _test_live_switch() -> void:
 	app.manage_window = false
 	viewport.add_child(app)
 	await _frames()
-	var manager := app.current_screen() as TProjectManagerScreen
+	var manager: TProjectManagerScreen = app.current_screen() as TProjectManagerScreen
 	check_eq(manager.count_label.text, "Start something new", "manager in English")
 	app.open_settings()
 	await _frames()
-	var settings := app.current_screen() as TSettingsScreen
+	var settings: TSettingsScreen = app.current_screen() as TSettingsScreen
 	var subtitle: Label = settings.about_item._subtitle_label
 	var title: Label = settings.find_children("*", "TAppBar", true, false)[0]._title_label
 	check(subtitle.text.begins_with("Grid RPG maker"), "about line in English")
@@ -269,7 +269,7 @@ func _test_live_switch() -> void:
 	check(subtitle.text.begins_with("Creador de RPG"), "about line switches to Spanish (%s)" % subtitle.text)
 	check_eq(title.atr(title.text), "Ajustes", "title renders in Spanish")
 	check_eq(manager.count_label.text, "Empieza algo nuevo", "hidden screens follow the language")
-	var saved := ConfigFile.new()
+	var saved: ConfigFile = ConfigFile.new()
 	check_eq(saved.load(app.locale_path), OK, "language saved")
 	check_eq(str(saved.get_value("locale", "code", "")), "es", "Spanish persisted")
 	settings.language_picker.select(0)

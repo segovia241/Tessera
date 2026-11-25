@@ -9,9 +9,9 @@ const PAGE_NAMES: PackedStringArray = ["APP_CONTROLS_PAGE_BUTTONS", "APP_CONTROL
 const KIND_NAMES: PackedStringArray = ["APP_CONTROLS_KEYBOARD", "APP_CONTROLS_GAMEPAD"]
 const LAYOUT_NAMES: PackedStringArray = ["APP_CONTROLS_LAYOUT_NINTENDO", "APP_CONTROLS_LAYOUT_XBOX"]
 const RENDER_MODE_NAMES: PackedStringArray = ["APP_CONTROLS_RENDER_HD", "APP_CONTROLS_RENDER_PIXEL"]
-const SLOT_WIDTH := 120
-const ROW_STACK_BELOW := 520
-const AXIS_THRESHOLD := 0.6
+const SLOT_WIDTH: int = 120
+const ROW_STACK_BELOW: int = 520
+const AXIS_THRESHOLD: float = 0.6
 
 var project: Dictionary = {}
 var input: TProjectInput = TProjectInput.new()
@@ -41,7 +41,7 @@ var _capture_slot: int = 0
 func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 	super(p_app)
 	project = p_project
-	var column := TUi.vbox(0)
+	var column: VBoxContainer = TUi.vbox(0)
 	column.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(column)
 	app_bar = TAppBar.new()
@@ -50,15 +50,15 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 	app_bar.subtitle = String(project.get("name", ""))
 	app_bar.back_pressed.connect(_on_back)
 	column.add_child(app_bar)
-	var scroll := ScrollContainer.new()
+	var scroll: ScrollContainer = ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.follow_focus = true
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(scroll)
-	var page := TContentColumn.new()
+	var page: TContentColumn = TContentColumn.new()
 	page.max_width = 820
 	scroll.add_child(page)
-	var body := TUi.vbox(TTokens.SPACE_L)
+	var body: VBoxContainer = TUi.vbox(TTokens.SPACE_L)
 	page.add_child(body)
 	page_tabs = TSegmented.new()
 	page_tabs.options = PAGE_NAMES
@@ -67,10 +67,10 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 	_pages.append(_build_buttons_page(body))
 	_pages.append(_build_actions_page(body))
 	_pages.append(_build_touch_page(body))
-	var footer_bar := PanelContainer.new()
+	var footer_bar: PanelContainer = PanelContainer.new()
 	footer_bar.theme_type_variation = TTokens.TOOLBAR
 	column.add_child(footer_bar)
-	var footer := TUi.hbox(TTokens.SPACE_S)
+	var footer: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
 	footer_bar.add_child(footer)
 	message_label = TUi.wrapped_label("", TTokens.SECONDARY_TEXT)
 	message_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -87,7 +87,7 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 
 
 func _build_buttons_page(body: VBoxContainer) -> Control:
-	var box := TUi.vbox(TTokens.SPACE_M)
+	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_M)
 	body.add_child(box)
 	box.add_child(TUi.wrapped_label("APP_CONTROLS_BUTTONS_HINT", TTokens.SECONDARY_TEXT))
 	kind_tabs = TSegmented.new()
@@ -102,21 +102,21 @@ func _build_buttons_page(body: VBoxContainer) -> Control:
 	layout_tabs.options = LAYOUT_NAMES
 	layout_tabs.selected_changed.connect(set_joypad_layout)
 	layout_box.add_child(layout_tabs)
-	var card := TCard.new()
+	var card: TCard = TCard.new()
 	card.set_variations(TTokens.CARD_FLUSH, TTokens.CARD_FLUSH, TTokens.CARD_FLUSH)
 	box.add_child(card)
-	var rows := TUi.vbox(0)
+	var rows: VBoxContainer = TUi.vbox(0)
 	card.add_child(rows)
 	for id: int in TPad.COUNT:
 		if id > 0:
 			rows.add_child(HSeparator.new())
-		var row := TResponsiveContainer.new()
+		var row: TResponsiveContainer = TResponsiveContainer.new()
 		row.stack_below = ROW_STACK_BELOW
 		row.separation = TTokens.SPACE_XS
-		var pad := TUi.margin(TTokens.SPACE_S)
+		var pad: MarginContainer = TUi.margin(TTokens.SPACE_S)
 		pad.add_child(row)
 		rows.add_child(pad)
-		var name_label := TUi.label(TPad.label(id), TTokens.BODY_STRONG)
+		var name_label: Label = TUi.label(TPad.label(id), TTokens.BODY_STRONG)
 		name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		name_label.size_flags_stretch_ratio = 0.7
 		name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -126,11 +126,11 @@ func _build_buttons_page(body: VBoxContainer) -> Control:
 		name_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		row.add_child(name_label)
 		name_labels.append(name_label)
-		var slots := TUi.hbox(TTokens.SPACE_S)
+		var slots: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
 		slots.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(slots)
 		for slot: int in TProjectInput.SLOTS:
-			var b := TUi.button("-", TTokens.SECONDARY_BUTTON)
+			var b: Button = TUi.button("-", TTokens.SECONDARY_BUTTON)
 			b.custom_minimum_size.x = SLOT_WIDTH
 			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			b.clip_text = true
@@ -139,7 +139,7 @@ func _build_buttons_page(body: VBoxContainer) -> Control:
 			b.pressed.connect(start_capture.bind(id, slot))
 			slots.add_child(b)
 			slot_buttons.append(b)
-		var reset := TIconButton.new(&"reset", "APP_CONTROLS_RESET_TOOLTIP")
+		var reset: TIconButton = TIconButton.new(&"reset", "APP_CONTROLS_RESET_TOOLTIP")
 		reset.pressed.connect(reset_button_defaults.bind(id))
 		slots.add_child(reset)
 		reset_buttons.append(reset)
@@ -147,10 +147,10 @@ func _build_buttons_page(body: VBoxContainer) -> Control:
 
 
 func _build_actions_page(body: VBoxContainer) -> Control:
-	var box := TUi.vbox(TTokens.SPACE_M)
+	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_M)
 	body.add_child(box)
 	box.add_child(TUi.wrapped_label("APP_CONTROLS_ACTIONS_HINT", TTokens.SECONDARY_TEXT))
-	var card := TCard.new()
+	var card: TCard = TCard.new()
 	card.set_variations(TTokens.CARD_FLUSH, TTokens.CARD_FLUSH, TTokens.CARD_FLUSH)
 	box.add_child(card)
 	_action_list = TUi.vbox(0)
@@ -159,7 +159,7 @@ func _build_actions_page(body: VBoxContainer) -> Control:
 
 
 func _build_touch_page(body: VBoxContainer) -> Control:
-	var box := TUi.vbox(TTokens.SPACE_M)
+	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_M)
 	body.add_child(box)
 	box.add_child(TUi.label("APP_CONTROLS_RENDER", TTokens.BODY_STRONG))
 	box.add_child(TUi.wrapped_label("APP_CONTROLS_RENDER_HINT", TTokens.SECONDARY_TEXT))
@@ -169,15 +169,15 @@ func _build_touch_page(body: VBoxContainer) -> Control:
 	box.add_child(render_tabs)
 	box.add_child(TUi.label("APP_CONTROLS_TOUCH_BUTTONS", TTokens.BODY_STRONG))
 	box.add_child(TUi.wrapped_label("APP_CONTROLS_TOUCH_HINT", TTokens.SECONDARY_TEXT))
-	var card := TCard.new()
+	var card: TCard = TCard.new()
 	box.add_child(card)
-	var grid := TAdaptiveGrid.new()
+	var grid: TAdaptiveGrid = TAdaptiveGrid.new()
 	grid.min_column_width = 150
 	grid.max_columns = 4
 	grid.gap = TTokens.SPACE_S
 	card.add_child(grid)
 	for id: int in TPad.COUNT:
-		var check := CheckBox.new()
+		var check: CheckBox = CheckBox.new()
 		check.text = TPad.label(id)
 		check.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		check.custom_minimum_size.y = TTokens.TOUCH_MIN
@@ -233,7 +233,7 @@ func refresh() -> void:
 		var ids: PackedInt32Array = input.game_actions.get(action, PackedInt32Array())
 		var pickers: Array = action_pickers[action]
 		for s: int in pickers.size():
-			var picker := pickers[s] as OptionButton
+			var picker: OptionButton = pickers[s] as OptionButton
 			picker.select(ids[s] + 1 if s < ids.size() else 0)
 	layout_box.visible = k == TInputBindings.JOYPAD
 	layout_tabs.selected = input.joypad_layout
@@ -254,22 +254,22 @@ func _rebuild_actions() -> void:
 		var action: StringName = names[i]
 		if i > 0:
 			_action_list.add_child(HSeparator.new())
-		var pad := TUi.margin(TTokens.SPACE_S)
+		var pad: MarginContainer = TUi.margin(TTokens.SPACE_S)
 		_action_list.add_child(pad)
-		var row := TResponsiveContainer.new()
+		var row: TResponsiveContainer = TResponsiveContainer.new()
 		row.stack_below = 480
 		row.separation = TTokens.SPACE_S
 		pad.add_child(row)
-		var title := TUi.label(action_title(action), TTokens.BODY_STRONG)
+		var title: Label = TUi.label(action_title(action), TTokens.BODY_STRONG)
 		title.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		row.add_child(title)
-		var pickers_row := TUi.hbox(TTokens.SPACE_S)
+		var pickers_row: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
 		row.add_child(pickers_row)
 		var pickers: Array = []
 		for s: int in TProjectInput.SLOTS:
-			var picker := OptionButton.new()
+			var picker: OptionButton = OptionButton.new()
 			picker.custom_minimum_size = Vector2(150, TTokens.TOUCH_MIN)
 			picker.add_item("APP_CONTROLS_NONE", 0)
 			for id: int in TPad.COUNT:
@@ -288,7 +288,7 @@ func action_title(action: StringName) -> String:
 
 
 func _on_action_picked(action: StringName) -> void:
-	var ids := PackedInt32Array()
+	var ids: PackedInt32Array = PackedInt32Array()
 	for picker: Variant in action_pickers[action]:
 		var id: int = (picker as OptionButton).get_selected_id() - 1
 		if id >= 0 and not ids.has(id):
@@ -358,25 +358,25 @@ func capture_event(event: InputEvent) -> bool:
 		return false
 	var k: int = kind()
 	var captured: InputEvent = null
-	var key := event as InputEventKey
+	var key: InputEventKey = event as InputEventKey
 	if key != null and key.pressed and not key.echo:
 		var code: Key = key.physical_keycode if key.physical_keycode != KEY_NONE else key.keycode
 		if code == KEY_ESCAPE:
 			_close_capture()
 			return false
 		if k == TInputBindings.KEYBOARD:
-			var e := InputEventKey.new()
+			var e: InputEventKey = InputEventKey.new()
 			e.physical_keycode = code
 			captured = e
 	elif k == TInputBindings.JOYPAD and event is InputEventJoypadButton and event.is_pressed():
-		var b := InputEventJoypadButton.new()
+		var b: InputEventJoypadButton = InputEventJoypadButton.new()
 		b.button_index = (event as InputEventJoypadButton).button_index
 		b.device = -1
 		captured = b
 	elif k == TInputBindings.JOYPAD and event is InputEventJoypadMotion:
-		var motion := event as InputEventJoypadMotion
+		var motion: InputEventJoypadMotion = event as InputEventJoypadMotion
 		if absf(motion.axis_value) >= AXIS_THRESHOLD:
-			var m := InputEventJoypadMotion.new()
+			var m: InputEventJoypadMotion = InputEventJoypadMotion.new()
 			m.axis = motion.axis
 			m.axis_value = signf(motion.axis_value)
 			m.device = -1
@@ -390,7 +390,7 @@ func capture_event(event: InputEvent) -> bool:
 
 func assign(id: int, k: int, slot: int, event: InputEvent) -> void:
 	var old: InputEvent = input.event_at(id, k, slot)
-	var swapped := PackedStringArray()
+	var swapped: PackedStringArray = PackedStringArray()
 	var own: int = input.slot_of(id, k, event)
 	if own >= 0 and own != slot:
 		input.bind(id, k, old, own)
@@ -442,7 +442,7 @@ func _on_back() -> void:
 
 
 func _confirm_discard() -> void:
-	var d := TConfirmDialog.ask(self, tr("APP_CONTROLS_DISCARD_TITLE"), tr("APP_CONTROLS_DISCARD_MESSAGE"), tr("APP_CONTROLS_DISCARD"), true)
+	var d: TConfirmDialog = TConfirmDialog.ask(self, tr("APP_CONTROLS_DISCARD_TITLE"), tr("APP_CONTROLS_DISCARD_MESSAGE"), tr("APP_CONTROLS_DISCARD"), true)
 	d.confirmed.connect(func() -> void:
 		dirty = false
 		if app != null:

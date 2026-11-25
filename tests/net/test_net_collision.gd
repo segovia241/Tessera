@@ -31,7 +31,7 @@ const SPAWN: PackedStringArray = [
 	"#.......#",
 	"#########",
 ]
-const GAME := "net_collision"
+const GAME: String = "net_collision"
 
 
 class Peer:
@@ -125,7 +125,7 @@ func _teardown() -> void:
 
 
 func _npc(id: int, cell: Vector2i, kind: int = -1, solid: bool = true) -> NpcSpec:
-	var s := NpcSpec.new()
+	var s: NpcSpec = NpcSpec.new()
 	s.id = id
 	s.cell = cell
 	s.kind = kind
@@ -135,9 +135,9 @@ func _npc(id: int, cell: Vector2i, kind: int = -1, solid: bool = true) -> NpcSpe
 
 
 func _make_world() -> TWorld:
-	var w := TWorld.new(TCoreFixtures.grid_from_rows(rows), 5)
+	var w: TWorld = TWorld.new(TCoreFixtures.grid_from_rows(rows), 5)
 	for s: NpcSpec in npc_specs:
-		var n := TActor.new(s.cell, s.facing)
+		var n: TActor = TActor.new(s.cell, s.facing)
 		n.id = s.id
 		n.solid = s.solid
 		n.walk_area = s.walk_area
@@ -161,7 +161,7 @@ func _setup(latency: int, host_cell: Vector2i = Vector2i(1, 1), jitter: int = 0)
 
 
 func _make_peer() -> Peer:
-	var p := Peer.new()
+	var p: Peer = Peer.new()
 	p.session = TNetSession.new()
 	p.session.game_id = GAME
 	p.session.players_pass_through = pass_through
@@ -454,11 +454,11 @@ func _test_claim_guest_against_guest() -> void:
 
 
 func _offline_head_on(cell_a: Vector2i, cell_b: Vector2i) -> Array:
-	var w := TWorld.new(TCoreFixtures.grid_from_rows(OPEN), 5)
-	var pa := TPlayerController.new()
-	var pb := TPlayerController.new()
-	var a := TActor.new(cell_a, TDir.DOWN)
-	var b := TActor.new(cell_b, TDir.DOWN)
+	var w: TWorld = TWorld.new(TCoreFixtures.grid_from_rows(OPEN), 5)
+	var pa: TPlayerController = TPlayerController.new()
+	var pb: TPlayerController = TPlayerController.new()
+	var a: TActor = TActor.new(cell_a, TDir.DOWN)
+	var b: TActor = TActor.new(cell_b, TDir.DOWN)
 	a.controller = pa
 	b.controller = pb
 	w.add_actor(a)
@@ -607,7 +607,7 @@ func _test_npc_walk_area() -> void:
 	var b: Peer = _join(3, Vector2i(13, 1))
 	_tick(40)
 	var outside: int = 0
-	var rng := RandomNumberGenerator.new()
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.seed = 5
 	for i: int in 900:
 		if i % 20 == 0:
@@ -698,7 +698,7 @@ func _test_spawn_avoids_jump_landing() -> void:
 		return
 	var npc: TActor = wb.get_actor(56)
 	check_eq(wb.try_step(npc, TDir.DOWN, TMotion.JUMP_FAR), TCollision.NONE, "the NPC jumps the ledge in room b")
-	var landing := Vector2i(6, 5)
+	var landing: Vector2i = Vector2i(6, 5)
 	check(wb.jumper_landing_at(landing) == npc, "the landing is reserved during the first half")
 	c.world = _make_world()
 	c.actor = TActor.new(landing, TDir.DOWN)
@@ -863,7 +863,7 @@ func _test_latency_jitter() -> void:
 		var guests: Array[Peer] = [_join(2, Vector2i(8, 1)), _join(3, Vector2i(1, 5)), _join(4, Vector2i(8, 5)),
 			_join(5, Vector2i(4, 3))]
 		_tick(80)
-		var rng := RandomNumberGenerator.new()
+		var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 		rng.seed = 1234 + round
 		var dirs: PackedInt32Array = [TDir.NONE, TDir.UP, TDir.DOWN, TDir.LEFT, TDir.RIGHT]
 		var host_overlaps: int = 0
@@ -962,7 +962,7 @@ func _test_pass_same_cell() -> void:
 	_stop(a)
 	_stop(b)
 	_settle()
-	var target := Vector2i(5, 3)
+	var target: Vector2i = Vector2i(5, 3)
 	for p: Peer in [host, a, b]:
 		var id: int = p.session.local_peer_id()
 		check(_actor_of(p, 2).cell == target and _actor_of(p, 3).cell == target, "same cell: both players on it on peer %d" % id)
@@ -1084,7 +1084,7 @@ func _test_pass_disconnect_stacked() -> void:
 		var b: Peer = _join(3, Vector2i(6, 3))
 		var c: Peer = _join(4, Vector2i(10, 1))
 		_tick(40)
-		var cell := Vector2i(5, 3)
+		var cell: Vector2i = Vector2i(5, 3)
 		_stack_two(a, b, cell)
 		var label: String = "drop" if drop else "leave"
 		if drop:
@@ -1211,7 +1211,7 @@ func _test_pass_latency_jitter() -> void:
 		var guests: Array[Peer] = [_join(2, Vector2i(8, 1)), _join(3, Vector2i(1, 5)), _join(4, Vector2i(8, 5)),
 			_join(5, Vector2i(4, 3))]
 		_tick(80)
-		var rng := RandomNumberGenerator.new()
+		var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 		rng.seed = 4321 + round
 		var dirs: PackedInt32Array = [TDir.NONE, TDir.UP, TDir.DOWN, TDir.LEFT, TDir.RIGHT]
 		var npc_overlaps: int = 0

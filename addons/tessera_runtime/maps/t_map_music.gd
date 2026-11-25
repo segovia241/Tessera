@@ -4,7 +4,7 @@ extends RefCounted
 ## not restart it; a map with no music keeps the current one. The track comes from
 ## [method TMapProperties.resolve_music], which module subclasses can override (for example by season).
 
-const BUS := &"Music"
+const BUS: StringName = &"Music"
 
 static var _player: AudioStreamPlayer
 

@@ -2,7 +2,7 @@ extends TTest
 
 
 func run() -> void:
-	var map := _make_map()
+	var map: TesseraMap3D = _make_map()
 	root.add_child(map)
 	await process_frame
 	var g: TMapGrid = map.grid
@@ -66,28 +66,28 @@ func _test_autotile() -> void:
 	check_eq(TAutotile47.piece(255), TAutotile47.PLAIN, "joined on every side is the plain piece")
 	check_eq(TAutotile47.piece(0), 0, "alone is the first piece")
 	check_eq(TAutotile47.piece(TAutotile47.NE), 0, "a diagonal alone does not count")
-	var joins := func(c: Vector2i) -> bool: return c.y >= 0
+	var joins: Callable = func(c: Vector2i) -> bool: return c.y >= 0
 	var mask: int = TAutotile47.mask_of(Vector2i(0, 0), joins)
 	check_eq(mask, TAutotile47.E | TAutotile47.SE | TAutotile47.S | TAutotile47.SW | TAutotile47.W, "the mask of a top edge")
 
 
 func _block(height: float) -> ArrayMesh:
-	var box := BoxMesh.new()
+	var box: BoxMesh = BoxMesh.new()
 	box.size = Vector3(1.0, height, 1.0)
-	var st := SurfaceTool.new()
+	var st: SurfaceTool = SurfaceTool.new()
 	st.create_from(box, 0)
 	var arrays: Array = st.commit_to_arrays()
 	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 	for i: int in verts.size():
 		verts[i].y += height / 2.0
 	arrays[Mesh.ARRAY_VERTEX] = verts
-	var mesh := ArrayMesh.new()
+	var mesh: ArrayMesh = ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	return mesh
 
 
 func _make_map() -> TesseraMap3D:
-	var lib := MeshLibrary.new()
+	var lib: MeshLibrary = MeshLibrary.new()
 	lib.create_item(0)
 	lib.set_item_name(0, "grass")
 	lib.set_item_mesh(0, _block(1.0))
@@ -103,14 +103,14 @@ func _make_map() -> TesseraMap3D:
 	lib.create_item(5)
 	lib.set_item_name(5, "Pond [water pond]")
 	lib.set_item_mesh(5, _block(0.5))
-	var shape := BoxShape3D.new()
+	var shape: BoxShape3D = BoxShape3D.new()
 	shape.size = Vector3(2.0, 1.0, 1.0)
 	lib.create_item(2)
 	lib.set_item_name(2, "sign")
 	lib.set_item_mesh(2, _block(1.0))
 	lib.set_item_shapes(2, [shape, Transform3D(Basis(), Vector3(0.5, 0.5, 0.0))])
-	var map := TesseraMap3D.new()
-	var gm := GridMap.new()
+	var map: TesseraMap3D = TesseraMap3D.new()
+	var gm: GridMap = GridMap.new()
 	gm.name = "Terrain"
 	gm.mesh_library = lib
 	gm.cell_size = Vector3.ONE
@@ -126,19 +126,19 @@ func _make_map() -> TesseraMap3D:
 	gm.set_cell_item(Vector3i(1, 0, 3), 3)
 	gm.set_cell_item(Vector3i(0, 0, 2), 5)
 	gm.set_cell_item(Vector3i(4, 1, 0), 4)
-	var col_lib := MeshLibrary.new()
+	var col_lib: MeshLibrary = MeshLibrary.new()
 	col_lib.create_item(0)
 	col_lib.set_item_name(0, "Blocked")
 	col_lib.create_item(1)
 	col_lib.set_item_name(1, "Free [free]")
-	var col := GridMap.new()
+	var col: GridMap = GridMap.new()
 	col.name = TesseraMap3D.COLLISION_MAP_NAME
 	col.mesh_library = col_lib
 	map.add_child(col)
 	map.move_child(col, 0)
 	col.set_cell_item(Vector3i(0, 1, 3), 0)
 	col.set_cell_item(Vector3i(2, 1, 0), 1)
-	var player := TesseraActor3D.new()
+	var player: TesseraActor3D = TesseraActor3D.new()
 	player.is_player = true
 	player.position = Vector3(0.5, 1.0, 1.5)
 	map.add_child(player)

@@ -3,10 +3,10 @@ extends MultiplayerPeerExtension
 ## One end of a TNetLoopback network. Behaves like a MultiplayerPeer whose packets arrive after the
 ## hub latency, in order.
 
-const EVENT_CONNECTED := 0
-const EVENT_DISCONNECTED := 1
-const EVENT_FAILED := 2
-const EVENT_PACKET := 3
+const EVENT_CONNECTED: int = 0
+const EVENT_DISCONNECTED: int = 1
+const EVENT_FAILED: int = 2
+const EVENT_PACKET: int = 3
 
 var _hub: WeakRef
 var unique_id: int = 0

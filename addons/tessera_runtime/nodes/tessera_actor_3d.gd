@@ -29,7 +29,7 @@ var map: TesseraMap3D
 var player_controller: TPlayerController
 var input_source: TActionInput
 
-const SHADER := preload("res://addons/tessera_runtime/maps/t_actor_3d.gdshader")
+const SHADER: Shader = preload("res://addons/tessera_runtime/maps/t_actor_3d.gdshader")
 
 var _sprite: MeshInstance3D
 var _material: ShaderMaterial
@@ -49,7 +49,7 @@ func _exit_tree() -> void:
 
 func create_actor(p_map: TesseraMap3D) -> TActor:
 	map = p_map
-	var a := TActor.new(p_map.local_to_cell(p_map.to_local(global_position)), facing)
+	var a: TActor = TActor.new(p_map.local_to_cell(p_map.to_local(global_position)), facing)
 	a.id = actor_id
 	a.walk_area = walk_area
 	a.is_player = is_player
@@ -96,7 +96,7 @@ func _step_column() -> int:
 func _ensure_sprite() -> void:
 	if _sprite != null:
 		return
-	var quad := QuadMesh.new()
+	var quad: QuadMesh = QuadMesh.new()
 	quad.size = Vector2.ONE
 	_material = ShaderMaterial.new()
 	_material.shader = SHADER
@@ -106,7 +106,7 @@ func _ensure_sprite() -> void:
 	_sprite.extra_cull_margin = 4.0
 	_sprite.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(_sprite, false, Node.INTERNAL_MODE_FRONT)
-	var shadow := MeshInstance3D.new()
+	var shadow: MeshInstance3D = MeshInstance3D.new()
 	shadow.mesh = _shadow()
 	shadow.position = Vector3(0.0, 1.0 / 16.0, -2.5 / 16.0)
 	shadow.rotation_degrees = Vector3(-90.0, 0.0, 0.0)
@@ -122,7 +122,7 @@ static func _shadow() -> QuadMesh:
 	for row: int in half.size():
 		for x: int in range(8 - half[row], 8 + half[row]):
 			img.set_pixel(x, 4 + row, Color(0.26, 0.26, 0.26, 19.0 / 31.0))
-	var mat := StandardMaterial3D.new()
+	var mat: StandardMaterial3D = StandardMaterial3D.new()
 	mat.albedo_texture = ImageTexture.create_from_image(img)
 	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -138,7 +138,7 @@ func _apply_frame(dir: int, column: int) -> void:
 	_sprite.visible = sheet != null
 	if sheet == null:
 		return
-	var frame := Vector2(sheet.get_width() / 3.0, sheet.get_height() / 4.0)
+	var frame: Vector2 = Vector2(sheet.get_width() / 3.0, sheet.get_height() / 4.0)
 	_material.set_shader_parameter("region", Vector4(column * frame.x, clampi(dir - 1, 0, 3) * frame.y, frame.x, frame.y))
 
 

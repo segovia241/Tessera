@@ -15,7 +15,7 @@ var _header: HBoxContainer
 
 func _init(p_app: TesseraApp = null) -> void:
 	super(p_app)
-	var column := TUi.vbox(0)
+	var column: VBoxContainer = TUi.vbox(0)
 	column.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(column)
 	app_bar = TAppBar.new()
@@ -27,18 +27,18 @@ func _init(p_app: TesseraApp = null) -> void:
 		demos_button.pressed.connect(show_demos)
 	app_bar.add_action(&"settings", "APP_SETTINGS_TITLE").pressed.connect(func() -> void: app.open_settings())
 	column.add_child(app_bar)
-	var scroll := ScrollContainer.new()
+	var scroll: ScrollContainer = ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(scroll)
-	var page := TContentColumn.new()
+	var page: TContentColumn = TContentColumn.new()
 	page.padding_bottom = 112
 	scroll.add_child(page)
-	var body := TUi.vbox(TTokens.SPACE_XL)
+	var body: VBoxContainer = TUi.vbox(TTokens.SPACE_XL)
 	page.add_child(body)
 	_header = TUi.hbox(TTokens.SPACE_M)
 	body.add_child(_header)
-	var titles := TUi.vbox(2)
+	var titles: VBoxContainer = TUi.vbox(2)
 	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_header.add_child(titles)
 	titles.add_child(TUi.label("APP_PROJECTS_TITLE", TTokens.TITLE))
@@ -81,15 +81,15 @@ func refresh() -> void:
 	for child: Node in grid.get_children():
 		child.queue_free()
 		grid.remove_child(child)
-	var projects := app.service.list_projects()
+	var projects: Array[Dictionary] = app.service.list_projects()
 	for p: Dictionary in projects:
-		var card := TProjectCard.new()
+		var card: TProjectCard = TProjectCard.new()
 		card.set_project(String(p["name"]), String(p["path"]), int(p["last_opened"]))
 		card.open_requested.connect(app.open_project)
 		card.export_requested.connect(export_project)
 		card.delete_requested.connect(confirm_delete)
 		grid.add_child(card)
-	var has_projects := not projects.is_empty()
+	var has_projects: bool = not projects.is_empty()
 	grid.visible = has_projects
 	empty_state.visible = not has_projects
 	if not has_projects:
@@ -107,15 +107,15 @@ func retranslate() -> void:
 
 
 func _update_responsive() -> void:
-	var phone := is_phone()
-	var has_projects := grid.visible
+	var phone: bool = is_phone()
+	var has_projects: bool = grid.visible
 	new_button.visible = not phone and has_projects
 	fab.visible = phone and has_projects
 	fab.text = "" if phone else "APP_PROJECTS_NEW_SHORT"
 
 
 func show_create_dialog() -> TCreateProjectDialog:
-	var dialog := TCreateProjectDialog.new(app.service, app.projects_dir, app.modules.project_templates())
+	var dialog: TCreateProjectDialog = TCreateProjectDialog.new(app.service, app.projects_dir, app.modules.project_templates())
 	dialog.create_requested.connect(func(project_name: String, parent_dir: String, template_id: StringName, size: Vector2i) -> void:
 		_create(dialog, project_name, parent_dir, template_id, size))
 	dialog.open(self)
@@ -125,10 +125,10 @@ func show_create_dialog() -> TCreateProjectDialog:
 func _create(dialog: TCreateProjectDialog, project_name: String, parent_dir: String, template_id: StringName,
 		size: Vector2i = Vector2i.ZERO) -> void:
 	var overlays: Array = []
-	var template := app.modules.find_template(template_id)
+	var template: Dictionary = app.modules.find_template(template_id)
 	if not template.is_empty():
 		overlays = template.get("overlays", [])
-	var info := app.service.create_project(project_name, parent_dir, overlays, size)
+	var info: Dictionary = app.service.create_project(project_name, parent_dir, overlays, size)
 	if info.is_empty():
 		dialog.folder_field.error = app.service.last_error
 		return
@@ -138,7 +138,7 @@ func _create(dialog: TCreateProjectDialog, project_name: String, parent_dir: Str
 
 
 func show_demos() -> TDemoDialog:
-	var dialog := TDemoDialog.new(app.modules.demos())
+	var dialog: TDemoDialog = TDemoDialog.new(app.modules.demos())
 	dialog.play_requested.connect(func(demo: Dictionary, scene: String) -> void:
 		dialog.close()
 		play_demo(demo, scene))
@@ -149,8 +149,8 @@ func show_demos() -> TDemoDialog:
 func play_demo(demo: Dictionary, scene: String) -> bool:
 	if demo_runner == null:
 		demo_runner = TDemoRunner.new(app.service)
-	var template := app.modules.find_template(StringName(demo.get("template", "")))
-	var project := demo_runner.prepare(demo, template.get("overlays", []))
+	var template: Dictionary = app.modules.find_template(StringName(demo.get("template", "")))
+	var project: String = demo_runner.prepare(demo, template.get("overlays", []))
 	if project.is_empty() or not demo_runner.start(project, scene):
 		TToast.show_message(self, tr("APP_DEMOS_FAILED").format({"error": demo_runner.last_error}), TToast.KIND_ERROR)
 		return false
@@ -165,9 +165,9 @@ func _process(_delta: float) -> void:
 
 
 func confirm_delete(path: String) -> TConfirmDialog:
-	var info := app.service.find_project(path)
-	var project_name := String(info.get("name", path.get_file()))
-	var dialog := TConfirmDialog.ask(self, tr("APP_PROJECTS_DELETE_TITLE").format({"name": project_name}),
+	var info: Dictionary = app.service.find_project(path)
+	var project_name: String = String(info.get("name", path.get_file()))
+	var dialog: TConfirmDialog = TConfirmDialog.ask(self, tr("APP_PROJECTS_DELETE_TITLE").format({"name": project_name}),
 		tr("APP_PROJECTS_DELETE_MESSAGE").format({"path": TUi.pretty_path(path)}), "APP_PROJECTS_DELETE", true)
 	dialog.confirmed.connect(func() -> void:
 		if app.service.delete_project(path) == OK:
@@ -179,16 +179,16 @@ func confirm_delete(path: String) -> TConfirmDialog:
 
 
 func export_project(path: String) -> String:
-	var zip_path := app.service.default_zip_path(path) if app.exports_dir.is_empty() \
+	var zip_path: String = app.service.default_zip_path(path) if app.exports_dir.is_empty() \
 		else app.exports_dir.path_join(path.get_file() + ".zip")
 	if app.service.export_zip(path, zip_path) != OK:
 		TToast.show_message(self, app.service.last_error, TToast.KIND_ERROR)
 		return ""
-	var file := zip_path.get_file()
+	var file: String = zip_path.get_file()
 	if TProjectService.is_mobile():
 		TToast.show_message(self, tr("APP_PROJECTS_EXPORTED").format({"file": file}), TToast.KIND_SUCCESS)
 	else:
-		var text := tr("APP_PROJECTS_EXPORTED_TO").format({"file": file, "folder": TUi.pretty_path(zip_path.get_base_dir())})
+		var text: String = tr("APP_PROJECTS_EXPORTED_TO").format({"file": file, "folder": TUi.pretty_path(zip_path.get_base_dir())})
 		TToast.show_message(self, text, TToast.KIND_SUCCESS, "APP_PROJECTS_SHOW",
 			func() -> void: OS.shell_show_in_file_manager(zip_path), 6.0)
 	return zip_path

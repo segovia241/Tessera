@@ -4,24 +4,24 @@ extends RefCounted
 ## the window with HD menus, the game's low base resolution in pixel mode. Sizes come from how many
 ## window pixels one viewport pixel covers, so touch targets stay at least 48 dp and text readable.
 
-const TITLE := &"MenuTitle"
-const SECTION := &"MenuSection"
-const HINT := &"MenuHint"
-const ERROR := &"MenuError"
-const PRIMARY := &"MenuPrimaryButton"
-const DANGER := &"MenuDangerButton"
+const TITLE: StringName = &"MenuTitle"
+const SECTION: StringName = &"MenuSection"
+const HINT: StringName = &"MenuHint"
+const ERROR: StringName = &"MenuError"
+const PRIMARY: StringName = &"MenuPrimaryButton"
+const DANGER: StringName = &"MenuDangerButton"
 
-const BACKGROUND := Color(0.08, 0.09, 0.12, 0.96)
-const SURFACE := Color(0.16, 0.18, 0.23, 1.0)
-const SURFACE_HOVER := Color(0.21, 0.24, 0.3, 1.0)
-const SURFACE_PRESSED := Color(0.12, 0.13, 0.17, 1.0)
-const BORDER := Color(0.32, 0.36, 0.44, 1.0)
-const TEXT := Color(0.94, 0.95, 0.97, 1.0)
-const TEXT_MUTED := Color(0.66, 0.7, 0.78, 1.0)
-const ACCENT := Color(0.31, 0.55, 0.95, 1.0)
-const DANGER_COLOR := Color(0.82, 0.29, 0.27, 1.0)
-const ERROR_TEXT := Color(1.0, 0.56, 0.52, 1.0)
-const SCRIM := Color(0.0, 0.0, 0.0, 0.55)
+const BACKGROUND: Color = Color(0.08, 0.09, 0.12, 0.96)
+const SURFACE: Color = Color(0.16, 0.18, 0.23, 1.0)
+const SURFACE_HOVER: Color = Color(0.21, 0.24, 0.3, 1.0)
+const SURFACE_PRESSED: Color = Color(0.12, 0.13, 0.17, 1.0)
+const BORDER: Color = Color(0.32, 0.36, 0.44, 1.0)
+const TEXT: Color = Color(0.94, 0.95, 0.97, 1.0)
+const TEXT_MUTED: Color = Color(0.66, 0.7, 0.78, 1.0)
+const ACCENT: Color = Color(0.31, 0.55, 0.95, 1.0)
+const DANGER_COLOR: Color = Color(0.82, 0.29, 0.27, 1.0)
+const ERROR_TEXT: Color = Color(1.0, 0.56, 0.52, 1.0)
+const SCRIM: Color = Color(0.0, 0.0, 0.0, 0.55)
 
 var dp: float = 1.0
 var font_size: int = 16
@@ -74,7 +74,7 @@ static func dp_of(viewport: Viewport) -> float:
 
 
 static func for_viewport(viewport: Viewport, min_font_size: int = 8) -> TRuntimeTheme:
-	var t := TRuntimeTheme.new()
+	var t: TRuntimeTheme = TRuntimeTheme.new()
 	var physical: Vector2 = physical_size(viewport)
 	var stretch: float = stretch_of(viewport)
 	t.dp = dp_of(viewport)
@@ -85,8 +85,8 @@ static func for_viewport(viewport: Viewport, min_font_size: int = 8) -> TRuntime
 	t.gutter = maxi(4, roundi(16.0 * t.unit))
 	t.max_width = roundi(520.0 * t.unit)
 	if OS.has_feature("mobile") and physical.x > 0.0:
-		var safe := Rect2(DisplayServer.get_display_safe_area())
-		var window_pos := Vector2(DisplayServer.window_get_position())
+		var safe: Rect2 = Rect2(DisplayServer.get_display_safe_area())
+		var window_pos: Vector2 = Vector2(DisplayServer.window_get_position())
 		var left: float = maxf(0.0, safe.position.x - window_pos.x) / stretch
 		var top: float = maxf(0.0, safe.position.y - window_pos.y) / stretch
 		var right: float = maxf(0.0, window_pos.x + physical.x - safe.end.x) / stretch
@@ -97,7 +97,7 @@ static func for_viewport(viewport: Viewport, min_font_size: int = 8) -> TRuntime
 
 
 func build() -> Theme:
-	var th := Theme.new()
+	var th: Theme = Theme.new()
 	th.default_font_size = font_size
 	var radius: int = maxi(1, roundi(8.0 * unit))
 	var pad: int = maxi(2, roundi(12.0 * unit))
@@ -152,7 +152,7 @@ func _button(th: Theme, type: StringName, normal: Color, hover: Color, pressed: 
 
 
 func _box(color: Color, radius: int, pad: int, border: Color) -> StyleBoxFlat:
-	var s := StyleBoxFlat.new()
+	var s: StyleBoxFlat = StyleBoxFlat.new()
 	s.bg_color = color
 	s.set_corner_radius_all(radius)
 	s.content_margin_left = pad

@@ -18,14 +18,14 @@ func _notification(what: int) -> void:
 
 
 func _draw() -> void:
-	var line := get_theme_color(&"grid_line", TTokens.COLORS_TYPE)
-	var points := PackedVector2Array()
-	var x := float(cell_size)
+	var line: Color = get_theme_color(&"grid_line", TTokens.COLORS_TYPE)
+	var points: PackedVector2Array = PackedVector2Array()
+	var x: float = float(cell_size)
 	while x < size.x:
 		points.append(Vector2(x, 0))
 		points.append(Vector2(x, size.y))
 		x += cell_size
-	var y := float(cell_size)
+	var y: float = float(cell_size)
 	while y < size.y:
 		points.append(Vector2(0, y))
 		points.append(Vector2(size.x, y))

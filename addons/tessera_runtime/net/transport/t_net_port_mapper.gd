@@ -4,9 +4,9 @@ extends RefCounted
 ## one attempt per instance at a time, so they may block. TNetUpnpPortMapper is the real one; tests
 ## inject fakes through TNetEnetTransport.port_mapper.
 
-const FOUND := 0
-const NO_ROUTER := 1
-const NOT_ALLOWED := 2
+const FOUND: int = 0
+const NO_ROUTER: int = 1
+const NOT_ALLOWED: int = 2
 
 
 func discover(_timeout_ms: int) -> int:

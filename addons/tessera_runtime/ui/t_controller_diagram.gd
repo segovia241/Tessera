@@ -5,14 +5,14 @@ extends Control
 
 signal button_tapped(id: int)
 
-const DESIGN := Vector2(160.0, 124.0)
-const LEFT_COLOR := Color(0.0, 0.62, 0.86, 1.0)
-const RIGHT_COLOR := Color(0.93, 0.33, 0.31, 1.0)
-const BODY_COLOR := Color(0.2, 0.21, 0.24, 1.0)
-const SCREEN_COLOR := Color(0.07, 0.08, 0.1, 1.0)
-const KEY_COLOR := Color(0.14, 0.15, 0.17, 1.0)
-const KEY_TEXT := Color(0.9, 0.92, 0.95, 1.0)
-const HIGHLIGHT := Color(1.0, 0.85, 0.25, 1.0)
+const DESIGN: Vector2 = Vector2(160.0, 124.0)
+const LEFT_COLOR: Color = Color(0.0, 0.62, 0.86, 1.0)
+const RIGHT_COLOR: Color = Color(0.93, 0.33, 0.31, 1.0)
+const BODY_COLOR: Color = Color(0.2, 0.21, 0.24, 1.0)
+const SCREEN_COLOR: Color = Color(0.07, 0.08, 0.1, 1.0)
+const KEY_COLOR: Color = Color(0.14, 0.15, 0.17, 1.0)
+const KEY_TEXT: Color = Color(0.9, 0.92, 0.95, 1.0)
+const HIGHLIGHT: Color = Color(1.0, 0.85, 0.25, 1.0)
 
 var highlighted: int = -1:
 	set(value):
@@ -105,10 +105,10 @@ func button_at(local: Vector2) -> int:
 
 func _gui_input(event: InputEvent) -> void:
 	var pos: Vector2 = Vector2.INF
-	var touch := event as InputEventScreenTouch
+	var touch: InputEventScreenTouch = event as InputEventScreenTouch
 	if touch != null and touch.pressed:
 		pos = touch.position
-	var mouse := event as InputEventMouseButton
+	var mouse: InputEventMouseButton = event as InputEventMouseButton
 	if mouse != null and mouse.pressed and mouse.button_index == MOUSE_BUTTON_LEFT:
 		pos = mouse.position
 	if pos == Vector2.INF:
@@ -143,7 +143,7 @@ func _draw() -> void:
 		var faded: bool = dimmed.has(id)
 		var kind: int = int(spec[2])
 		if kind == 0:
-			var r := Rect2(center - (spec[1] as Vector2) / 2.0, spec[1])
+			var r: Rect2 = Rect2(center - (spec[1] as Vector2) / 2.0, spec[1])
 			_rounded(r, 3, HIGHLIGHT if on else KEY_COLOR)
 		elif kind == 1:
 			var radius: float = (spec[1] as Vector2).x
@@ -185,14 +185,14 @@ func _short_label(id: int) -> String:
 
 
 func _arrow(center: Vector2, dir: Vector2, color: Color) -> void:
-	var side := Vector2(-dir.y, dir.x)
+	var side: Vector2 = Vector2(-dir.y, dir.x)
 	var tip: Vector2 = center + dir * 2.5
-	var points := PackedVector2Array([tip, center - dir * 1.5 + side * 2.5, center - dir * 1.5 - side * 2.5])
+	var points: PackedVector2Array = PackedVector2Array([tip, center - dir * 1.5 + side * 2.5, center - dir * 1.5 - side * 2.5])
 	draw_colored_polygon(points, color)
 
 
 func _rounded(rect: Rect2, radius: float, color: Color) -> void:
-	var box := StyleBoxFlat.new()
+	var box: StyleBoxFlat = StyleBoxFlat.new()
 	box.bg_color = color
 	box.set_corner_radius_all(int(radius))
 	box.corner_detail = 6

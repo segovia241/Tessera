@@ -2,7 +2,7 @@ class_name TNetUpnpPortMapper
 extends TNetPortMapper
 ## Port forwarding with Godot's UPNP class (UDP, Internet Gateway Device).
 
-var _upnp := UPNP.new()
+var _upnp: UPNP = UPNP.new()
 
 
 func discover(timeout_ms: int) -> int:

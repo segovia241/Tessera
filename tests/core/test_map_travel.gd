@@ -4,7 +4,7 @@ extends TTest
 func run() -> void:
 	TMapTravel.change_scenes = false
 	check(TMapTravel.take_arrival().is_empty(), "nobody is arriving before the first travel")
-	var map := _make_map()
+	var map: TesseraMap3D = _make_map()
 	root.add_child(map)
 	await process_frame
 	var player: TesseraActor3D = map.get_players()[0]
@@ -35,7 +35,7 @@ func run() -> void:
 	map.queue_free()
 	await process_frame
 	TMapTravel.arrival = {"warp": &"North", "offset": Vector2i(1, 0)}
-	var second := _make_map()
+	var second: TesseraMap3D = _make_map()
 	root.add_child(second)
 	await process_frame
 	var arrived: TesseraActor3D = second.get_players()[0]
@@ -43,11 +43,11 @@ func run() -> void:
 	check_eq(arrived.actor.facing, TDir.DOWN, "facing into the map")
 	check(TMapTravel.take_arrival().is_empty(), "the arrival is used up")
 	TMapTravel.arrival = {"warp": &"Nowhere"}
-	var third := _make_map()
+	var third: TesseraMap3D = _make_map()
 	root.add_child(third)
 	await process_frame
 	check_eq(third.get_players()[0].actor.cell, Vector2i(1, 2), "an unknown warp leaves the player where it was placed")
-	var loose := TesseraWarp3D.new()
+	var loose: TesseraWarp3D = TesseraWarp3D.new()
 	loose.name = "Same"
 	check_eq(loose.destination_warp(), &"Same", "a warp without a target name goes to the warp of its own name")
 	loose.size = Vector2i(0, -3)
@@ -59,17 +59,17 @@ func run() -> void:
 
 
 func _make_map() -> TesseraMap3D:
-	var lib := MeshLibrary.new()
+	var lib: MeshLibrary = MeshLibrary.new()
 	lib.create_item(0)
 	lib.set_item_name(0, "grass")
-	var box := BoxMesh.new()
+	var box: BoxMesh = BoxMesh.new()
 	box.size = Vector3.ONE
-	var st := SurfaceTool.new()
+	var st: SurfaceTool = SurfaceTool.new()
 	st.append_from(box, 0, Transform3D(Basis(), Vector3(0.0, 0.5, 0.0)))
 	lib.set_item_mesh(0, st.commit())
-	var map := TesseraMap3D.new()
+	var map: TesseraMap3D = TesseraMap3D.new()
 	map.resolution = TesseraMap3D.Resolution.GAME
-	var gm := GridMap.new()
+	var gm: GridMap = GridMap.new()
 	gm.name = "Terrain"
 	gm.mesh_library = lib
 	gm.cell_size = Vector3.ONE
@@ -78,7 +78,7 @@ func _make_map() -> TesseraMap3D:
 	for z: int in 4:
 		for x: int in 5:
 			gm.set_cell_item(Vector3i(x, 0, z), 0)
-	var north := TesseraWarp3D.new()
+	var north: TesseraWarp3D = TesseraWarp3D.new()
 	north.name = "North"
 	north.target_map = "res://other.tscn"
 	north.target_warp = &"South"
@@ -86,11 +86,11 @@ func _make_map() -> TesseraMap3D:
 	north.arrival_facing = TDir.DOWN
 	north.position = Vector3(2.5, 1.0, 0.5)
 	map.add_child(north)
-	var spot := TesseraWarp3D.new()
+	var spot: TesseraWarp3D = TesseraWarp3D.new()
 	spot.name = "Spot"
 	spot.position = Vector3(1.5, 1.0, 3.5)
 	map.add_child(spot)
-	var player := TesseraActor3D.new()
+	var player: TesseraActor3D = TesseraActor3D.new()
 	player.is_player = true
 	player.position = Vector3(1.5, 1.0, 2.5)
 	map.add_child(player)

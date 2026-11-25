@@ -36,7 +36,7 @@ func _ready() -> void:
 		modules = TModuleRegistry.new(modules_dir)
 	if projects_dir.is_empty():
 		projects_dir = TProjectService.default_projects_dir()
-	var background := PanelContainer.new()
+	var background: PanelContainer = PanelContainer.new()
 	background.theme_type_variation = TTokens.BACKGROUND
 	background.set_anchors_preset(Control.PRESET_FULL_RECT)
 	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -89,7 +89,7 @@ func current_screen() -> TScreen:
 
 
 func push_screen(screen: TScreen) -> void:
-	var top := current_screen()
+	var top: TScreen = current_screen()
 	if top != null:
 		top.visible = false
 	_stack.append(screen)
@@ -103,7 +103,7 @@ func pop_screen() -> void:
 		return
 	var top: TScreen = _stack.pop_back()
 	top.queue_free()
-	var below := current_screen()
+	var below: TScreen = current_screen()
 	below.visible = true
 	below.on_shown()
 	screen_changed.emit(below)
@@ -113,7 +113,7 @@ func open_project(path: String) -> void:
 	if not TProjectService.is_project_dir(path):
 		TToast.show_message(self, tr("APP_PROJECT_MISSING"), TToast.KIND_ERROR)
 		return
-	var info := service.register(path)
+	var info: Dictionary = service.register(path)
 	push_screen(TEditorScreen.new(self, info))
 
 
@@ -124,20 +124,20 @@ func open_settings() -> void:
 func open_dialogs() -> Array[TDialog]:
 	var result: Array[TDialog] = []
 	for child: Node in overlay.get_children():
-		var d := child as TDialog
+		var d: TDialog = child as TDialog
 		if d != null and d.is_open:
 			result.append(d)
 	return result
 
 
 func go_back() -> bool:
-	var dialogs := open_dialogs()
+	var dialogs: Array[TDialog] = open_dialogs()
 	if not dialogs.is_empty():
-		var top := dialogs[dialogs.size() - 1]
+		var top: TDialog = dialogs[dialogs.size() - 1]
 		if top.dismissable:
 			top.close()
 		return true
-	var screen := current_screen()
+	var screen: TScreen = current_screen()
 	if screen != null and screen.handle_back():
 		return true
 	if _stack.size() > 1:

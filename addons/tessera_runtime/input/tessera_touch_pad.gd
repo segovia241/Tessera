@@ -6,20 +6,20 @@ extends Control
 ## With HD menus (tessera/ui/render_mode "hd") it covers the whole window and its sizes count in
 ## density-independent pixels times HD_UNIT; in pixel mode they count in pixels of the game.
 
-const GROUP := &"tessera_touch_pad"
-const DEFAULT_BUTTONS := (1 << TPad.A) | (1 << TPad.B) | (1 << TPad.X) | (1 << TPad.PLUS) \
+const GROUP: StringName = &"tessera_touch_pad"
+const DEFAULT_BUTTONS: int = (1 << TPad.A) | (1 << TPad.B) | (1 << TPad.X) | (1 << TPad.PLUS) \
 		| (1 << TPad.MINUS) | (1 << TPad.DPAD_UP) | (1 << TPad.DPAD_DOWN) | (1 << TPad.DPAD_LEFT) \
 		| (1 << TPad.DPAD_RIGHT)
 
-const VISIBLE_SETTING := "tessera/input/touch/visible_buttons"
+const VISIBLE_SETTING: String = "tessera/input/touch/visible_buttons"
 const SIZE_SCALES: PackedFloat32Array = [0.75, 1.0, 1.35]
-const HD_UNIT := 2.0
-const MIN_TOUCH_DP := 48.0
+const HD_UNIT: float = 2.0
+const MIN_TOUCH_DP: float = 48.0
 
-const _BUTTON := 0
-const _DPAD := 1
-const _STICK := 2
-const _STRENGTH_STEP := 1.0 / 32.0
+const _BUTTON: int = 0
+const _DPAD: int = 1
+const _STICK: int = 2
+const _STRENGTH_STEP: float = 1.0 / 32.0
 
 ## Show the pad even without a touch screen (for testing on desktop).
 @export var show_without_touchscreen: bool = false
@@ -52,14 +52,14 @@ const _STRENGTH_STEP := 1.0 / 32.0
 ## Opacity of the controls at rest; held controls draw twice as opaque.
 @export_range(0.0, 1.0) var opacity: float = 0.25
 
-var _kind := PackedInt32Array()
-var _first := PackedInt32Array()
-var _center := PackedVector2Array()
-var _radius := PackedFloat32Array()
-var _touch := PackedInt32Array()
-var _knob := PackedVector2Array()
-var _pressed := PackedByteArray()
-var _strength := PackedFloat32Array()
+var _kind: PackedInt32Array = PackedInt32Array()
+var _first: PackedInt32Array = PackedInt32Array()
+var _center: PackedVector2Array = PackedVector2Array()
+var _radius: PackedFloat32Array = PackedFloat32Array()
+var _touch: PackedInt32Array = PackedInt32Array()
+var _knob: PackedVector2Array = PackedVector2Array()
+var _pressed: PackedByteArray = PackedByteArray()
+var _strength: PackedFloat32Array = PackedFloat32Array()
 var _min_hit: float = 0.0
 
 
@@ -142,7 +142,7 @@ func _input(event: InputEvent) -> void:
 	if not is_visible_in_tree():
 		return
 	if event is InputEventScreenTouch:
-		var touch := event as InputEventScreenTouch
+		var touch: InputEventScreenTouch = event as InputEventScreenTouch
 		var w: int = _widget_of_touch(touch.index)
 		if touch.pressed and w < 0:
 			w = _hit(_to_local(touch.position))
@@ -154,7 +154,7 @@ func _input(event: InputEvent) -> void:
 			_release_widget(w)
 			get_viewport().set_input_as_handled()
 	elif event is InputEventScreenDrag:
-		var drag := event as InputEventScreenDrag
+		var drag: InputEventScreenDrag = event as InputEventScreenDrag
 		var w: int = _widget_of_touch(drag.index)
 		if w >= 0:
 			_update_widget(w, _to_local(drag.position))
@@ -237,7 +237,7 @@ func _emit(id: int, pressed: bool, value: float) -> void:
 		return
 	_pressed[id] = 1 if pressed else 0
 	_strength[id] = q
-	var e := InputEventAction.new()
+	var e: InputEventAction = InputEventAction.new()
 	e.action = TPad.action(id)
 	e.pressed = pressed
 	e.strength = q
@@ -277,18 +277,18 @@ func _direction_vector(i: int) -> Vector2:
 
 
 func _safe_rect() -> Rect2:
-	var rect := Rect2(Vector2.ZERO, size)
+	var rect: Rect2 = Rect2(Vector2.ZERO, size)
 	if not is_inside_tree():
 		return rect
-	var safe := Rect2(DisplayServer.get_display_safe_area())
-	var window := Rect2(Vector2(DisplayServer.window_get_position()), Vector2(DisplayServer.window_get_size()))
+	var safe: Rect2 = Rect2(DisplayServer.get_display_safe_area())
+	var window: Rect2 = Rect2(Vector2(DisplayServer.window_get_position()), Vector2(DisplayServer.window_get_size()))
 	if safe.size.x <= 0.0 or safe.size.y <= 0.0 or window.size.x <= 0.0:
 		return rect
 	safe.position -= window.position
 	var to_local: Transform2D = get_screen_transform().affine_inverse()
 	var a: Vector2 = to_local * safe.position
 	var b: Vector2 = to_local * safe.end
-	var local := Rect2(a, Vector2.ZERO).expand(b)
+	var local: Rect2 = Rect2(a, Vector2.ZERO).expand(b)
 	var clipped: Rect2 = rect.intersection(local)
 	return clipped if clipped.has_area() else rect
 
@@ -315,7 +315,7 @@ func _relayout() -> void:
 	var bottom: float = area.end.y
 	var y: float = bottom
 	var column: float = 0.0
-	var lstick_center := Vector2.INF
+	var lstick_center: Vector2 = Vector2.INF
 	if _group_shown(TPad.DPAD_UP):
 		_add(_DPAD, TPad.DPAD_UP, Vector2(left_x + pr, y - pr), pr)
 		y -= pr * 2.0 + gap
@@ -341,7 +341,7 @@ func _relayout() -> void:
 	column = 0.0
 	var spread: float = br * 2.1
 	if _has(TPad.A) or _has(TPad.B) or _has(TPad.X) or _has(TPad.Y):
-		var c := Vector2(right_x - spread - br, y - spread - br)
+		var c: Vector2 = Vector2(right_x - spread - br, y - spread - br)
 		if _has(TPad.A):
 			_add(_BUTTON, TPad.A, c + Vector2(spread, 0.0), br)
 		if _has(TPad.B):
@@ -352,7 +352,7 @@ func _relayout() -> void:
 			_add(_BUTTON, TPad.Y, c + Vector2(-spread, 0.0), br)
 		y -= (spread + br) * 2.0 + gap
 		column = (spread + br) * 2.0
-	var rstick_center := Vector2.INF
+	var rstick_center: Vector2 = Vector2.INF
 	if _group_shown(TPad.RSTICK_UP):
 		rstick_center = Vector2(right_x - maxf(str_r, column * 0.5), y - str_r)
 		_add(_STICK, TPad.RSTICK_UP, rstick_center, str_r)
@@ -390,9 +390,9 @@ func _sync_state() -> void:
 
 
 func _draw() -> void:
-	var base := Color(1, 1, 1, opacity)
-	var lit := Color(1, 1, 1, minf(opacity * 2.0, 1.0))
-	var text := Color(0, 0, 0, minf(opacity * 2.4, 1.0))
+	var base: Color = Color(1, 1, 1, opacity)
+	var lit: Color = Color(1, 1, 1, minf(opacity * 2.0, 1.0))
+	var text: Color = Color(0, 0, 0, minf(opacity * 2.4, 1.0))
 	var font: Font = get_theme_default_font()
 	for w: int in _kind.size():
 		var c: Vector2 = _center[w]

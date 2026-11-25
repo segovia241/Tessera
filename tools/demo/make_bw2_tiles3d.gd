@@ -1,8 +1,8 @@
 extends SceneTree
 
-const TILESET := "res://tilesets/bw2_tiles3d.json"
-const OUT_LIB := "res://tilesets/bw2_tiles3d.res"
-const OUT_COLLISION := "res://tilesets/collision_3d.tres"
+const TILESET: String = "res://tilesets/bw2_tiles3d.json"
+const OUT_LIB: String = "res://tilesets/bw2_tiles3d.res"
+const OUT_COLLISION: String = "res://tilesets/collision_3d.tres"
 
 
 func _init() -> void:

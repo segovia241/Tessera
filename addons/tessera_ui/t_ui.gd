@@ -3,11 +3,11 @@ extends RefCounted
 ## Helpers shared by Tessera UI components and screens: themed control factories, the overlay host
 ## lookup used by dialogs and toasts, theme loading and density-aware window scaling.
 
-const OVERLAY_GROUP := &"t_overlay_host"
+const OVERLAY_GROUP: StringName = &"t_overlay_host"
 
 
 static func load_theme(dark: bool) -> Theme:
-	var path := TTokens.THEME_DARK_PATH if dark else TTokens.THEME_LIGHT_PATH
+	var path: String = TTokens.THEME_DARK_PATH if dark else TTokens.THEME_LIGHT_PATH
 	if ResourceLoader.exists(path):
 		var t: Theme = load(path) as Theme
 		if t != null:
@@ -16,21 +16,21 @@ static func load_theme(dark: bool) -> Theme:
 
 
 static func label(text: String, variation: StringName = &"") -> Label:
-	var l := Label.new()
+	var l: Label = Label.new()
 	l.text = text
 	l.theme_type_variation = variation
 	return l
 
 
 static func wrapped_label(text: String, variation: StringName = &"") -> Label:
-	var l := label(text, variation)
+	var l: Label = label(text, variation)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.custom_minimum_size.x = 1
 	return l
 
 
 static func button(text: String, variation: StringName = &"", icon_name: StringName = &"") -> Button:
-	var b := Button.new()
+	var b: Button = Button.new()
 	b.text = text
 	b.theme_type_variation = variation
 	if icon_name != &"":
@@ -40,7 +40,7 @@ static func button(text: String, variation: StringName = &"", icon_name: StringN
 
 
 static func spacer(vertical: bool = false) -> Control:
-	var c := Control.new()
+	var c: Control = Control.new()
 	if vertical:
 		c.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	else:
@@ -50,19 +50,19 @@ static func spacer(vertical: bool = false) -> Control:
 
 
 static func hbox(separation: int = TTokens.SPACE_S) -> HBoxContainer:
-	var b := HBoxContainer.new()
+	var b: HBoxContainer = HBoxContainer.new()
 	b.add_theme_constant_override(&"separation", separation)
 	return b
 
 
 static func vbox(separation: int = TTokens.SPACE_S) -> VBoxContainer:
-	var b := VBoxContainer.new()
+	var b: VBoxContainer = VBoxContainer.new()
 	b.add_theme_constant_override(&"separation", separation)
 	return b
 
 
 static func margin(all: int) -> MarginContainer:
-	var m := MarginContainer.new()
+	var m: MarginContainer = MarginContainer.new()
 	for side: StringName in [&"margin_left", &"margin_right", &"margin_top", &"margin_bottom"]:
 		m.add_theme_constant_override(side, all)
 	return m
@@ -79,7 +79,7 @@ static func overlay_host(from: Node) -> Control:
 			return n as Control
 		n = n.get_parent()
 	if from != null and from.is_inside_tree():
-		var hosts := from.get_tree().get_nodes_in_group(OVERLAY_GROUP)
+		var hosts: Array[Node] = from.get_tree().get_nodes_in_group(OVERLAY_GROUP)
 		if not hosts.is_empty():
 			return hosts[hosts.size() - 1] as Control
 	return null
@@ -94,35 +94,35 @@ static func device_scale() -> float:
 
 
 static func apply_window_scale(window: Window, user_scale: float) -> void:
-	var factor := maxf(0.5, device_scale() * user_scale)
-	var physical := window.size
+	var factor: float = maxf(0.5, device_scale() * user_scale)
+	var physical: Vector2i = window.size
 	if physical.x <= 0 or physical.y <= 0:
 		return
 	window.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
 	window.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
 	window.content_scale_factor = 1.0
-	var logical := Vector2i(maxi(1, roundi(physical.x / factor)), maxi(1, roundi(physical.y / factor)))
+	var logical: Vector2i = Vector2i(maxi(1, roundi(physical.x / factor)), maxi(1, roundi(physical.y / factor)))
 	if window.content_scale_size != logical:
 		window.content_scale_size = logical
 
 
 static func relative_time(unix_seconds: int, now: int = -1) -> String:
-	var current := now if now >= 0 else int(Time.get_unix_time_from_system())
-	var delta := maxi(0, current - unix_seconds)
+	var current: int = now if now >= 0 else int(Time.get_unix_time_from_system())
+	var delta: int = maxi(0, current - unix_seconds)
 	if delta < 60:
 		return _tr(&"UI_TIME_NOW")
 	if delta < 3600:
-		var m := int(delta / 60.0)
+		var m: int = int(delta / 60.0)
 		return _tr(&"UI_TIME_MINUTE") if m == 1 else _tr(&"UI_TIME_MINUTES").format({"count": m})
 	if delta < 86400:
-		var h := int(delta / 3600.0)
+		var h: int = int(delta / 3600.0)
 		return _tr(&"UI_TIME_HOUR") if h == 1 else _tr(&"UI_TIME_HOURS").format({"count": h})
-	var d := int(delta / 86400.0)
+	var d: int = int(delta / 86400.0)
 	if d == 1:
 		return _tr(&"UI_TIME_YESTERDAY")
 	if d < 30:
 		return _tr(&"UI_TIME_DAYS").format({"count": d})
-	var date := Time.get_date_dict_from_unix_time(unix_seconds)
+	var date: Dictionary = Time.get_date_dict_from_unix_time(unix_seconds)
 	const MONTHS: Array[StringName] = [&"UI_MONTH_JAN", &"UI_MONTH_FEB", &"UI_MONTH_MAR", &"UI_MONTH_APR", &"UI_MONTH_MAY",
 		&"UI_MONTH_JUN", &"UI_MONTH_JUL", &"UI_MONTH_AUG", &"UI_MONTH_SEP", &"UI_MONTH_OCT", &"UI_MONTH_NOV", &"UI_MONTH_DEC"]
 	return _tr(&"UI_TIME_DATE").format({"month": _tr(MONTHS[int(date["month"]) - 1]), "day": int(date["day"]),
@@ -134,7 +134,7 @@ static func _tr(key: StringName) -> String:
 
 
 static func pretty_path(path: String) -> String:
-	var home := OS.get_environment("HOME")
+	var home: String = OS.get_environment("HOME")
 	if not home.is_empty() and path.begins_with(home):
 		return "~" + path.substr(home.length())
 	return path

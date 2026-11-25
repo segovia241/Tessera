@@ -24,13 +24,13 @@ func _frames(n: int = 3) -> void:
 
 
 func _run_at(view_size: Vector2i) -> void:
-	var tag := "%dx%d" % [view_size.x, view_size.y]
-	var phone := view_size.x < TTokens.PHONE_MAX_WIDTH
-	var dir := base_dir.path_join(tag)
-	var viewport := SubViewport.new()
+	var tag: String = "%dx%d" % [view_size.x, view_size.y]
+	var phone: bool = view_size.x < TTokens.PHONE_MAX_WIDTH
+	var dir: String = base_dir.path_join(tag)
+	var viewport: SubViewport = SubViewport.new()
 	viewport.size = view_size
 	root.add_child(viewport)
-	var app := (load("res://app/main.tscn") as PackedScene).instantiate() as TesseraApp
+	var app: TesseraApp = (load("res://app/main.tscn") as PackedScene).instantiate() as TesseraApp
 	app.registry_path = dir.path_join("projects.json")
 	app.settings_path = dir.path_join("settings.cfg")
 	app.locale_path = dir.path_join("locale.cfg")
@@ -41,11 +41,11 @@ func _run_at(view_size: Vector2i) -> void:
 	viewport.add_child(app)
 	await _frames()
 	check_eq(app.size, Vector2(view_size), "%s: app fills the viewport" % tag)
-	var manager := app.current_screen() as TProjectManagerScreen
+	var manager: TProjectManagerScreen = app.current_screen() as TProjectManagerScreen
 	check(manager != null, "%s: project manager is the first screen" % tag)
 	check(manager.empty_state.visible, "%s: empty state without projects" % tag)
 
-	var dialog := manager.show_create_dialog()
+	var dialog: TCreateProjectDialog = manager.show_create_dialog()
 	await _frames()
 	check(dialog.is_open, "%s: create dialog open" % tag)
 	check_eq(dialog.is_sheet, phone, "%s: create dialog sheet mode" % tag)
@@ -59,7 +59,7 @@ func _run_at(view_size: Vector2i) -> void:
 	dialog.name_field.text = "Smoke Game"
 	dialog._on_submit()
 	await _frames()
-	var editor := app.current_screen() as TEditorScreen
+	var editor: TEditorScreen = app.current_screen() as TEditorScreen
 	check(editor != null, "%s: editor opened after create" % tag)
 	check(FileAccess.file_exists(dir.path_join("projects/Smoke Game/project.godot")), "%s: project on disk" % tag)
 	check_eq(editor.tab_entries.size(), 3, "%s: built-in tabs plus module tab" % tag)
@@ -70,7 +70,7 @@ func _run_at(view_size: Vector2i) -> void:
 	check_eq(editor.split.is_side_visible(), phone, "%s: side panel toggles" % tag)
 	editor.tabs.buttons[2].emit_signal(&"pressed")
 	await _frames()
-	var controls := editor.open_controls()
+	var controls: TProjectControlsScreen = editor.open_controls()
 	await _frames()
 	check(app.current_screen() == controls, "%s: controls page opens from the editor" % tag)
 	check(controls.input.is_loaded(), "%s: controls page reads the new project" % tag)
@@ -88,14 +88,14 @@ func _run_at(view_size: Vector2i) -> void:
 	check_eq(manager.fab.visible, phone, "%s: FAB only on phone" % tag)
 	check_eq(manager.new_button.visible, not phone, "%s: header button only on wide screens" % tag)
 
-	var path := dir.path_join("projects/Smoke Game")
-	var zip := manager.export_project(path)
+	var path: String = dir.path_join("projects/Smoke Game")
+	var zip: String = manager.export_project(path)
 	check(FileAccess.file_exists(zip), "%s: zip exported" % tag)
 	await _frames()
-	var toasts := app.overlay.get_children().filter(func(n: Node) -> bool: return n is TToast)
+	var toasts: Array = app.overlay.get_children().filter(func(n: Node) -> bool: return n is TToast)
 	check(not toasts.is_empty(), "%s: toast shown" % tag)
 
-	var confirm := manager.confirm_delete(path)
+	var confirm: TConfirmDialog = manager.confirm_delete(path)
 	await _frames()
 	check(confirm.is_open, "%s: confirm dialog open" % tag)
 	check_eq(confirm.is_sheet, phone, "%s: confirm sheet mode" % tag)
@@ -106,15 +106,15 @@ func _run_at(view_size: Vector2i) -> void:
 
 	app.open_settings()
 	await _frames()
-	var settings := app.current_screen() as TSettingsScreen
+	var settings: TSettingsScreen = app.current_screen() as TSettingsScreen
 	check(settings != null, "%s: settings open" % tag)
-	var light_accent := app.get_theme_color(&"accent", TTokens.COLORS_TYPE)
+	var light_accent: Color = app.get_theme_color(&"accent", TTokens.COLORS_TYPE)
 	settings.theme_picker.buttons[2].emit_signal(&"pressed")
 	await _frames()
 	check(app.is_dark, "%s: dark theme applied" % tag)
 	check(app.get_theme_color(&"accent", TTokens.COLORS_TYPE) != light_accent, "%s: theme colors changed" % tag)
 	settings.scale_picker.buttons[2].emit_signal(&"pressed")
-	var cfg := ConfigFile.new()
+	var cfg: ConfigFile = ConfigFile.new()
 	check_eq(cfg.load(app.settings_path), OK, "%s: settings saved" % tag)
 	check_eq(String(cfg.get_value("ui", "theme_mode", "")), "dark", "%s: theme persisted" % tag)
 	check_eq(float(cfg.get_value("ui", "scale", 0.0)), TAppSettings.SCALES[2], "%s: scale persisted" % tag)

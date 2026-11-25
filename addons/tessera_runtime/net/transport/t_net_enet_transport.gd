@@ -8,8 +8,8 @@ extends TNetTransport
 
 signal upnp_finished(mapped: bool, public_address: String, message: String)
 
-const DEFAULT_PORT := 47800
-const UPNP_DESCRIPTION := "Tessera game"
+const DEFAULT_PORT: int = 47800
+const UPNP_DESCRIPTION: String = "Tessera game"
 
 var use_upnp: bool = true
 var upnp_timeout_ms: int = 2000
@@ -23,7 +23,7 @@ var upnp_mapped: bool = false
 var upnp_busy: bool = false
 
 var _enet: ENetMultiplayerPeer
-var _mutex := Mutex.new()
+var _mutex: Mutex = Mutex.new()
 var _generation: int = 0
 var _workers: Dictionary[int, Thread] = {}
 var _results: Array[Dictionary] = []
@@ -90,7 +90,7 @@ func start_upnp() -> void:
 	_deadline = Time.get_ticks_msec() + upnp_deadline_ms
 	set_status_key("NET_UPNP_ASKING", {"port": port})
 	var mapper: TNetPortMapper = port_mapper if port_mapper != null else TNetUpnpPortMapper.new()
-	var thread := Thread.new()
+	var thread: Thread = Thread.new()
 	_workers[gen] = thread
 	thread.start(_upnp_work.bind(mapper, gen, port, upnp_timeout_ms))
 
@@ -124,7 +124,7 @@ func background_work_pending() -> bool:
 
 
 static func local_addresses() -> PackedStringArray:
-	var out := PackedStringArray()
+	var out: PackedStringArray = PackedStringArray()
 	for a: String in IP.get_local_addresses():
 		if a.contains(".") and not a.begins_with("127.") and not a.begins_with("169.254."):
 			out.append(a)
@@ -253,7 +253,7 @@ func _remove_mapping() -> void:
 
 
 func _start_cleanup(mapper: TNetPortMapper, p_port: int) -> void:
-	var thread := Thread.new()
+	var thread: Thread = Thread.new()
 	_cleanups.append(thread)
 	thread.start(mapper.delete_mapping.bind(p_port))
 

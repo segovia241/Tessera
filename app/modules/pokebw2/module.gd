@@ -2,7 +2,7 @@ extends TAppModule
 ## The Pokémon Black 2 / White 2 module: its project template (the B2W2 assets, tilesets and maps on top
 ## of the base project) and its 3D map demo.
 
-const TEMPLATE_ID := &"pokebw2"
+const TEMPLATE_ID: StringName = &"pokebw2"
 
 
 func _init() -> void:

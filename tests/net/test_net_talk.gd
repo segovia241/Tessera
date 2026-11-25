@@ -9,9 +9,9 @@ const ROWS: PackedStringArray = [
 	"#..........#",
 	"############",
 ]
-const GAME := "net_talk_test"
-const NPC_ID := 50
-const FAR_ID := 51
+const GAME: String = "net_talk_test"
+const NPC_ID: int = 50
+const FAR_ID: int = 51
 
 
 class Stepper:
@@ -86,17 +86,17 @@ func _make_world() -> TWorld:
 
 
 func _make_peer(npc_dirs: PackedInt32Array) -> Peer:
-	var p := Peer.new()
+	var p: Peer = Peer.new()
 	p.session = TNetSession.new()
 	p.session.game_id = GAME
 	p.session.players_pass_through = false
 	p.sync = TNetWorldSync.new(p.session)
 	p.world = _make_world()
-	var n := TActor.new(Vector2i(5, 3), TDir.DOWN)
+	var n: TActor = TActor.new(Vector2i(5, 3), TDir.DOWN)
 	n.id = NPC_ID
 	n.controller = Stepper.new(npc_dirs)
 	p.world.add_actor(n)
-	var far := TActor.new(Vector2i(10, 5), TDir.DOWN)
+	var far: TActor = TActor.new(Vector2i(10, 5), TDir.DOWN)
 	far.id = FAR_ID
 	far.controller = Stepper.new()
 	p.world.add_actor(far)

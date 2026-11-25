@@ -3,95 +3,95 @@ extends RefCounted
 ## Design tokens of the Tessera UI: spacing, radii, font sizes, touch targets, breakpoints and the
 ## names of every theme type variation. Colors live in [TPalette]. See docs/dev/UI.md.
 
-const THEME_LIGHT_PATH := "res://addons/tessera_ui/theme/tessera_theme.tres"
-const THEME_DARK_PATH := "res://addons/tessera_ui/theme/tessera_theme_dark.tres"
-const FONT_PATH := "res://addons/tessera_ui/fonts/AdwaitaSans-Regular.ttf"
+const THEME_LIGHT_PATH: String = "res://addons/tessera_ui/theme/tessera_theme.tres"
+const THEME_DARK_PATH: String = "res://addons/tessera_ui/theme/tessera_theme_dark.tres"
+const FONT_PATH: String = "res://addons/tessera_ui/fonts/AdwaitaSans-Regular.ttf"
 
-const SPACE_XS := 4
-const SPACE_S := 8
-const SPACE_M := 12
-const SPACE_L := 16
-const SPACE_XL := 24
-const SPACE_XXL := 32
-const SPACE_XXXL := 48
+const SPACE_XS: int = 4
+const SPACE_S: int = 8
+const SPACE_M: int = 12
+const SPACE_L: int = 16
+const SPACE_XL: int = 24
+const SPACE_XXL: int = 32
+const SPACE_XXXL: int = 48
 
-const RADIUS_S := 8
-const RADIUS_M := 12
-const RADIUS_L := 16
-const RADIUS_XL := 24
-const RADIUS_PILL := 999
+const RADIUS_S: int = 8
+const RADIUS_M: int = 12
+const RADIUS_L: int = 16
+const RADIUS_XL: int = 24
+const RADIUS_PILL: int = 999
 
-const FONT_CAPTION := 13
-const FONT_SMALL := 14
-const FONT_BODY := 16
-const FONT_SUBTITLE := 18
-const FONT_TITLE := 24
-const FONT_DISPLAY := 32
+const FONT_CAPTION: int = 13
+const FONT_SMALL: int = 14
+const FONT_BODY: int = 16
+const FONT_SUBTITLE: int = 18
+const FONT_TITLE: int = 24
+const FONT_DISPLAY: int = 32
 
-const WEIGHT_REGULAR := 420
-const WEIGHT_MEDIUM := 560
-const WEIGHT_BOLD := 680
+const WEIGHT_REGULAR: int = 420
+const WEIGHT_MEDIUM: int = 560
+const WEIGHT_BOLD: int = 680
 
-const TOUCH_MIN := 44
-const TOUCH_COMFORT := 48
-const ICON_SIZE := 22
-const ICON_SIZE_LARGE := 40
+const TOUCH_MIN: int = 44
+const TOUCH_COMFORT: int = 48
+const ICON_SIZE: int = 22
+const ICON_SIZE_LARGE: int = 40
 
-const PHONE_MAX_WIDTH := 600
-const TABLET_MAX_WIDTH := 1024
-const DIALOG_MAX_WIDTH := 520
-const CONTENT_MAX_WIDTH := 1120
+const PHONE_MAX_WIDTH: int = 600
+const TABLET_MAX_WIDTH: int = 1024
+const DIALOG_MAX_WIDTH: int = 520
+const CONTENT_MAX_WIDTH: int = 1120
 
 enum Breakpoint { PHONE, TABLET, DESKTOP }
 
-const PRIMARY_BUTTON := &"PrimaryButton"
-const SECONDARY_BUTTON := &"SecondaryButton"
-const DANGER_BUTTON := &"DangerButton"
-const FLAT_BUTTON := &"FlatButton"
-const ICON_BUTTON := &"IconButton"
-const FAB_BUTTON := &"FabButton"
-const SEGMENT_BUTTON := &"SegmentButton"
-const TOAST_BUTTON := &"ToastButton"
+const PRIMARY_BUTTON: StringName = &"PrimaryButton"
+const SECONDARY_BUTTON: StringName = &"SecondaryButton"
+const DANGER_BUTTON: StringName = &"DangerButton"
+const FLAT_BUTTON: StringName = &"FlatButton"
+const ICON_BUTTON: StringName = &"IconButton"
+const FAB_BUTTON: StringName = &"FabButton"
+const SEGMENT_BUTTON: StringName = &"SegmentButton"
+const TOAST_BUTTON: StringName = &"ToastButton"
 
-const DISPLAY := &"Display"
-const TITLE := &"Title"
-const SUBTITLE := &"Subtitle"
-const BODY_STRONG := &"BodyStrong"
-const SECONDARY_TEXT := &"SecondaryText"
-const CAPTION := &"Caption"
-const FIELD_LABEL := &"FieldLabel"
-const ERROR_TEXT := &"ErrorText"
-const APP_BAR_TITLE := &"AppBarTitle"
-const CARD_TITLE := &"CardTitle"
-const DIALOG_TITLE := &"DialogTitle"
-const TOAST_TEXT := &"ToastText"
+const DISPLAY: StringName = &"Display"
+const TITLE: StringName = &"Title"
+const SUBTITLE: StringName = &"Subtitle"
+const BODY_STRONG: StringName = &"BodyStrong"
+const SECONDARY_TEXT: StringName = &"SecondaryText"
+const CAPTION: StringName = &"Caption"
+const FIELD_LABEL: StringName = &"FieldLabel"
+const ERROR_TEXT: StringName = &"ErrorText"
+const APP_BAR_TITLE: StringName = &"AppBarTitle"
+const CARD_TITLE: StringName = &"CardTitle"
+const DIALOG_TITLE: StringName = &"DialogTitle"
+const TOAST_TEXT: StringName = &"ToastText"
 
-const BACKGROUND := &"Background"
-const SURFACE := &"Surface"
-const CARD := &"Card"
-const CARD_FLUSH := &"CardFlush"
-const CARD_HOVER := &"CardHover"
-const CARD_PRESSED := &"CardPressed"
-const LIST_ITEM := &"ListItem"
-const LIST_ITEM_HOVER := &"ListItemHover"
-const LIST_ITEM_PRESSED := &"ListItemPressed"
-const APP_BAR := &"AppBar"
-const TOOLBAR := &"Toolbar"
-const SIDEBAR := &"Sidebar"
-const BOTTOM_SHEET := &"BottomSheet"
-const DIALOG_PANEL := &"DialogPanel"
-const SHEET_PANEL := &"SheetPanel"
-const SCRIM := &"Scrim"
-const TOAST_PANEL := &"ToastPanel"
-const SEGMENTED_BAR := &"SegmentedBar"
-const MAP_AREA := &"MapArea"
-const ICON_BADGE := &"IconBadge"
+const BACKGROUND: StringName = &"Background"
+const SURFACE: StringName = &"Surface"
+const CARD: StringName = &"Card"
+const CARD_FLUSH: StringName = &"CardFlush"
+const CARD_HOVER: StringName = &"CardHover"
+const CARD_PRESSED: StringName = &"CardPressed"
+const LIST_ITEM: StringName = &"ListItem"
+const LIST_ITEM_HOVER: StringName = &"ListItemHover"
+const LIST_ITEM_PRESSED: StringName = &"ListItemPressed"
+const APP_BAR: StringName = &"AppBar"
+const TOOLBAR: StringName = &"Toolbar"
+const SIDEBAR: StringName = &"Sidebar"
+const BOTTOM_SHEET: StringName = &"BottomSheet"
+const DIALOG_PANEL: StringName = &"DialogPanel"
+const SHEET_PANEL: StringName = &"SheetPanel"
+const SCRIM: StringName = &"Scrim"
+const TOAST_PANEL: StringName = &"ToastPanel"
+const SEGMENTED_BAR: StringName = &"SegmentedBar"
+const MAP_AREA: StringName = &"MapArea"
+const ICON_BADGE: StringName = &"IconBadge"
 
-const LINE_EDIT_ERROR := &"LineEditError"
+const LINE_EDIT_ERROR: StringName = &"LineEditError"
 
-const COLORS_TYPE := &"TColors"
+const COLORS_TYPE: StringName = &"TColors"
 
-const VARIATIONS := {
+const VARIATIONS: Dictionary = {
 	PRIMARY_BUTTON: &"Button", SECONDARY_BUTTON: &"Button", DANGER_BUTTON: &"Button",
 	FLAT_BUTTON: &"Button", ICON_BUTTON: &"Button", FAB_BUTTON: &"Button",
 	SEGMENT_BUTTON: &"Button", TOAST_BUTTON: &"Button",

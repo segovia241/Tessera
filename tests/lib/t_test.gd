@@ -1,8 +1,8 @@
 class_name TTest
 extends SceneTree
 
-const DEFAULT_TIME_LIMIT := 120.0
-const TIME_LIMIT_ENV := "TESSERA_TEST_TIME_LIMIT"
+const DEFAULT_TIME_LIMIT: float = 120.0
+const TIME_LIMIT_ENV: String = "TESSERA_TEST_TIME_LIMIT"
 
 var time_limit: float = DEFAULT_TIME_LIMIT
 

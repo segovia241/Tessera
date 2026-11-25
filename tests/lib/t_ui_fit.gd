@@ -3,7 +3,7 @@ extends RefCounted
 
 
 static func problems(top: Control, screen: Rect2) -> PackedStringArray:
-	var out := PackedStringArray()
+	var out: PackedStringArray = PackedStringArray()
 	_walk(top, screen.grow(0.5), out, false)
 	return out
 
@@ -14,17 +14,17 @@ static func _walk(c: Control, screen: Rect2, out: PackedStringArray, scrolled: b
 	if not scrolled and not screen.encloses(c.get_global_rect()):
 		out.append("%s outside the screen (%s)" % [_name(c), c.get_global_rect()])
 	if c is ScrollContainer:
-		var scroll := c as ScrollContainer
+		var scroll: ScrollContainer = c as ScrollContainer
 		for child: Node in scroll.get_children():
-			var inner := child as Control
+			var inner: Control = child as Control
 			if inner != null and inner.visible and inner.size.x > scroll.size.x + 0.5 and scroll.horizontal_scroll_mode == ScrollContainer.SCROLL_MODE_DISABLED:
 				out.append("%s wider than its scroll (%d > %d)" % [_name(inner), inner.size.x, scroll.size.x])
 	if c is Button:
-		var b := c as Button
+		var b: Button = c as Button
 		if not b.text.is_empty() and b.text_overrun_behavior == TextServer.OVERRUN_NO_TRIMMING and not _fits_button(b):
 			out.append("%s cuts \"%s\"" % [_name(b), b.text])
 	elif c is Label:
-		var l := c as Label
+		var l: Label = c as Label
 		if l.autowrap_mode == TextServer.AUTOWRAP_OFF and l.text_overrun_behavior == TextServer.OVERRUN_NO_TRIMMING:
 			var w: float = _text_width(l, l.text, l.get_theme_font_size(&"font_size"))
 			if w > l.size.x + 0.5:

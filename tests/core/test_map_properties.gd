@@ -26,23 +26,23 @@ func run() -> void:
 
 
 func _test_defaults() -> void:
-	var p := TMapProperties.new()
+	var p: TMapProperties = TMapProperties.new()
 	check_eq(p.place_name_key, &"", "no place name by default")
 	check(p.show_place_name, "place name shown by default")
 	check(p.allow_running, "running allowed by default")
 	check(p.music == null, "no music by default")
 	check_eq(p.weather, TMapProperties.Weather.NONE, "no weather by default")
-	var map := TesseraMap.new()
+	var map: TesseraMap = TesseraMap.new()
 	check(map.get_properties() != null, "a map without properties gets defaults")
-	var other := TesseraMap.new()
+	var other: TesseraMap = TesseraMap.new()
 	check(map.get_properties() == other.get_properties(), "the defaults are shared, not allocated per map")
 	map.free()
 	other.free()
 
 
 func _test_connections() -> void:
-	var p := TMapProperties.new()
-	var north := TMapConnection.new()
+	var p: TMapProperties = TMapProperties.new()
+	var north: TMapConnection = TMapConnection.new()
 	north.side = TDir.UP
 	north.offset = -3
 	north.map = "res://maps/route.tscn"
@@ -55,7 +55,7 @@ func _test_tres_roundtrip() -> void:
 	var dir: String = OS.get_environment("HOME").path_join(".cache/tessera_tests/map_properties")
 	DirAccess.make_dir_recursive_absolute(dir)
 	var path: String = dir.path_join("town.tres")
-	var p := TMapProperties.new()
+	var p: TMapProperties = TMapProperties.new()
 	p.place_name_key = &"GAME_PLACE_TOWN"
 	p.kind = TMapProperties.Kind.TOWN
 	p.floor_number = -1
@@ -64,13 +64,13 @@ func _test_tres_roundtrip() -> void:
 	p.dark = true
 	p.allow_running = false
 	p.custom = {"festival": true}
-	var c := TMapConnection.new()
+	var c: TMapConnection = TMapConnection.new()
 	c.side = TDir.RIGHT
 	c.offset = 2
 	c.map = "res://maps/route.tscn"
 	p.connections = [c]
 	check_eq(ResourceSaver.save(p, path), OK, "properties save as .tres")
-	var back := ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_IGNORE) as TMapProperties
+	var back: TMapProperties = ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_IGNORE) as TMapProperties
 	check(back != null, "properties load from .tres")
 	if back == null:
 		return
@@ -88,7 +88,7 @@ func _test_tres_roundtrip() -> void:
 
 
 func _test_template_resource() -> void:
-	var p := load("res://templates/game_base/maps/demo_map.tres") as TMapProperties
+	var p: TMapProperties = load("res://templates/game_base/maps/demo_map.tres") as TMapProperties
 	check(p != null, "the template's map properties load")
 	if p != null:
 		check_eq(p.place_name_key, &"GAME_PLACE_DEMO_MEADOW", "the template map has a place name key")
@@ -99,7 +99,7 @@ func _test_template_resource() -> void:
 
 
 func _test_running_rule() -> void:
-	var props := TMapProperties.new()
+	var props: TMapProperties = TMapProperties.new()
 	props.allow_running = false
 	var map: TesseraMap = _make_map(props)
 	root.add_child(map)
@@ -117,9 +117,9 @@ func _test_running_rule() -> void:
 
 
 func _test_subclass_music() -> void:
-	var song_a := AudioStreamWAV.new()
-	var song_b := AudioStreamWAV.new()
-	var props := SeasonalProperties.new()
+	var song_a: AudioStreamWAV = AudioStreamWAV.new()
+	var song_b: AudioStreamWAV = AudioStreamWAV.new()
+	var props: SeasonalProperties = SeasonalProperties.new()
 	props.music = song_a
 	props.override = song_b
 	var map: TesseraMap = _make_map(props)
@@ -141,9 +141,9 @@ func _test_subclass_music() -> void:
 
 
 func _test_music() -> void:
-	var song_a := AudioStreamWAV.new()
-	var song_b := AudioStreamWAV.new()
-	var props_a := TMapProperties.new()
+	var song_a: AudioStreamWAV = AudioStreamWAV.new()
+	var song_b: AudioStreamWAV = AudioStreamWAV.new()
+	var props_a: TMapProperties = TMapProperties.new()
 	props_a.music = song_a
 	props_a.music_volume_db = -3.0
 	var map_a: TesseraMap = _make_map(props_a)
@@ -195,29 +195,29 @@ func _test_off_tree_build_keeps_pending_location() -> void:
 
 
 func _make_map(props: TMapProperties) -> TesseraMap:
-	var map := TesseraMap.new()
+	var map: TesseraMap = TesseraMap.new()
 	map.auto_tick = false
 	map.properties = props
-	var ts := TileSet.new()
+	var ts: TileSet = TileSet.new()
 	ts.tile_size = Vector2i(16, 16)
 	ts.add_custom_data_layer()
 	ts.set_custom_data_layer_name(0, "blocked")
 	ts.set_custom_data_layer_type(0, TYPE_BOOL)
-	var source := TileSetAtlasSource.new()
+	var source: TileSetAtlasSource = TileSetAtlasSource.new()
 	source.texture = ImageTexture.create_from_image(Image.create(32, 16, false, Image.FORMAT_RGBA8))
 	source.texture_region_size = Vector2i(16, 16)
 	ts.add_source(source, 0)
 	source.create_tile(Vector2i(0, 0))
 	source.create_tile(Vector2i(1, 0))
 	source.get_tile_data(Vector2i(1, 0), 0).set_custom_data("blocked", true)
-	var ground := TileMapLayer.new()
+	var ground: TileMapLayer = TileMapLayer.new()
 	ground.tile_set = ts
 	map.add_child(ground)
 	for y: int in 6:
 		for x: int in 8:
 			var wall: bool = x == 0 or y == 0 or x == 7 or y == 5
 			ground.set_cell(Vector2i(x, y), 0, Vector2i(1, 0) if wall else Vector2i(0, 0))
-	var player := TesseraPlayer.new()
+	var player: TesseraPlayer = TesseraPlayer.new()
 	player.camera_follow = false
 	player.position = Vector2(2 * 16 + 8, 3 * 16 + 16)
 	map.add_child(player)

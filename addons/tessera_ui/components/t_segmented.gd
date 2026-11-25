@@ -30,7 +30,7 @@ func set_options(value: PackedStringArray) -> void:
 		b.queue_free()
 	buttons.clear()
 	for i: int in value.size():
-		var b := Button.new()
+		var b: Button = Button.new()
 		b.text = value[i]
 		b.theme_type_variation = TTokens.SEGMENT_BUTTON
 		b.toggle_mode = true

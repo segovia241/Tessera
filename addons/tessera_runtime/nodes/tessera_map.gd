@@ -12,10 +12,10 @@ signal actor_interacted(actor_node: TesseraActor, target_node: TesseraActor, cel
 signal talk_started(session: TTalkSession, talker_node: TesseraActor, target_node: TesseraActor)
 signal talk_ended(session: TTalkSession, talker_node: TesseraActor, target_node: TesseraActor)
 
-const COLLISION_LAYER_NAME := "Collision"
-const DATA_BLOCKED := "blocked"
-const DATA_ELEVATION := "elevation"
-const DATA_BEHAVIOR := "behavior"
+const COLLISION_LAYER_NAME: String = "Collision"
+const DATA_BLOCKED: String = "blocked"
+const DATA_ELEVATION: String = "elevation"
+const DATA_BEHAVIOR: String = "behavior"
 
 ## Elevation of cells whose tiles define none. 3 is the usual ground level.
 @export_range(0, 15) var default_elevation: int = TMapGrid.ELEVATION_DEFAULT
@@ -124,7 +124,7 @@ func build_grid() -> TMapGrid:
 	var layers: Array[TileMapLayer] = []
 	_collect_layers(self, layers)
 	var col: TileMapLayer = find_collision_layer()
-	var area := Rect2i()
+	var area: Rect2i = Rect2i()
 	var first: bool = true
 	for layer: TileMapLayer in layers:
 		var used: Rect2i = layer.get_used_rect()
@@ -134,7 +134,7 @@ func build_grid() -> TMapGrid:
 		first = false
 	if first:
 		area = Rect2i(0, 0, 1, 1)
-	var g := TMapGrid.new(area.size, get_tile_size_from(layers), area.position, default_elevation)
+	var g: TMapGrid = TMapGrid.new(area.size, get_tile_size_from(layers), area.position, default_elevation)
 	for layer: TileMapLayer in layers:
 		if layer != col and layer.z_index <= 0:
 			_apply_layer(g, layer, false)
@@ -327,8 +327,8 @@ func _draw_overlay() -> void:
 	var font: Font = ThemeDB.fallback_font
 	for y: int in range(g.rect.position.y, g.rect.end.y):
 		for x: int in range(g.rect.position.x, g.rect.end.x):
-			var c := Vector2i(x, y)
-			var r := Rect2(Vector2(c * t), Vector2(t, t))
+			var c: Vector2i = Vector2i(x, y)
+			var r: Rect2 = Rect2(Vector2(c * t), Vector2(t, t))
 			if g.is_blocked(c):
 				_overlay.draw_rect(r, Color(1, 0, 0, 0.35))
 			elif g.behavior_at(c) != TBehavior.NORMAL:

@@ -7,7 +7,7 @@ extends RefCounted
 
 enum State { IDLE, IMPORTING, RUNNING }
 
-const FOLDER := "demos"
+const FOLDER: String = "demos"
 
 var service: TProjectService
 var demos_dir: String = ""
@@ -35,7 +35,7 @@ func project_dir(demo: Dictionary) -> String:
 func prepare(demo: Dictionary, overlays: Array) -> String:
 	last_error = ""
 	var dest: String = project_dir(demo)
-	var err := DirAccess.make_dir_recursive_absolute(dest)
+	var err: Error = DirAccess.make_dir_recursive_absolute(dest)
 	var sources: Array = service.base_sources.duplicate()
 	sources.append_array(overlays)
 	for pair: Array in sources:

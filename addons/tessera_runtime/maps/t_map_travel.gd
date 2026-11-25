@@ -10,8 +10,8 @@ extends CanvasLayer
 
 signal arrived(map_path: String)
 
-const FADE_SECONDS := 0.25
-const LAYER := 100
+const FADE_SECONDS: float = 0.25
+const LAYER: int = 100
 
 static var arrival: Dictionary = {}
 static var active: TMapTravel

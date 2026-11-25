@@ -75,7 +75,7 @@ func _world(rows: PackedStringArray = OPEN) -> TWorld:
 
 
 func _player(world: TWorld, cell: Vector2i, facing: int) -> TActor:
-	var p := TActor.new(cell, facing)
+	var p: TActor = TActor.new(cell, facing)
 	p.is_player = true
 	p.controller = TPlayerController.new()
 	world.add_actor(p)
@@ -83,20 +83,20 @@ func _player(world: TWorld, cell: Vector2i, facing: int) -> TActor:
 
 
 func _npc(world: TWorld, cell: Vector2i, facing: int, dirs: PackedInt32Array = PackedInt32Array()) -> TActor:
-	var n := TActor.new(cell, facing)
+	var n: TActor = TActor.new(cell, facing)
 	n.controller = Stepper.new(dirs)
 	world.add_actor(n)
 	return n
 
 
 func _test_idle_target_turns_and_pauses_all() -> void:
-	var world := _world()
-	var player := _player(world, Vector2i(1, 2), TDir.RIGHT)
-	var npc := _npc(world, Vector2i(2, 2), TDir.UP)
-	var other := _npc(world, Vector2i(5, 4), TDir.DOWN)
+	var world: TWorld = _world()
+	var player: TActor = _player(world, Vector2i(1, 2), TDir.RIGHT)
+	var npc: TActor = _npc(world, Vector2i(2, 2), TDir.UP)
+	var other: TActor = _npc(world, Vector2i(5, 4), TDir.DOWN)
 	var talks: TTalk = world.get_talks()
 	check(talks == world.get_talks(), "one TTalk per world")
-	var log := Log.new()
+	var log: Log = Log.new()
 	log.watch(talks)
 	var target: TActor = world.interact(player)
 	check_eq(target, npc, "interact finds the NPC in front")
@@ -106,7 +106,7 @@ func _test_idle_target_turns_and_pauses_all() -> void:
 	check_eq(npc.facing, TDir.LEFT, "the target faces the talker (ActorSetEyeToEye: opposite of the talker's facing)")
 	check(npc.controller.paused and other.controller.paused, "every NPC is paused (ActorsPauseAll)")
 	check(not player.controller.paused, "the talker's controller is locked, not paused")
-	var pc := player.controller as TPlayerController
+	var pc: TPlayerController = player.controller as TPlayerController
 	check(pc.is_locked_by(s), "the talker is locked by its session")
 	pc.set_input(TDir.DOWN, false)
 	TCoreFixtures.run_ticks(world, 20)
@@ -123,10 +123,10 @@ func _test_idle_target_turns_and_pauses_all() -> void:
 
 
 func _test_waits_for_target_step() -> void:
-	var world := _world()
-	var player := _player(world, Vector2i(1, 2), TDir.RIGHT)
-	var npc := _npc(world, Vector2i(2, 1), TDir.DOWN, PackedInt32Array([TDir.DOWN, TDir.DOWN]))
-	var log := Log.new()
+	var world: TWorld = _world()
+	var player: TActor = _player(world, Vector2i(1, 2), TDir.RIGHT)
+	var npc: TActor = _npc(world, Vector2i(2, 1), TDir.DOWN, PackedInt32Array([TDir.DOWN, TDir.DOWN]))
+	var log: Log = Log.new()
 	log.watch(world.get_talks())
 	(npc.controller as Stepper).go = true
 	world.tick()
@@ -149,9 +149,9 @@ func _test_waits_for_target_step() -> void:
 
 
 func _test_walking_away_is_not_found() -> void:
-	var world := _world()
-	var player := _player(world, Vector2i(1, 2), TDir.RIGHT)
-	var npc := _npc(world, Vector2i(2, 2), TDir.RIGHT, PackedInt32Array([TDir.RIGHT]))
+	var world: TWorld = _world()
+	var player: TActor = _player(world, Vector2i(1, 2), TDir.RIGHT)
+	var npc: TActor = _npc(world, Vector2i(2, 2), TDir.RIGHT, PackedInt32Array([TDir.RIGHT]))
 	(npc.controller as Stepper).go = true
 	world.tick()
 	check(npc.occupies(Vector2i(2, 2)) and npc.cell == Vector2i(3, 2), "the NPC is leaving the front cell")
@@ -159,9 +159,9 @@ func _test_walking_away_is_not_found() -> void:
 
 
 func _test_counter_reach() -> void:
-	var world := _world(PackedStringArray([".....", ".....", ".c...", "....."]))
-	var player := _player(world, Vector2i(0, 2), TDir.RIGHT)
-	var clerk := _npc(world, Vector2i(2, 2), TDir.UP)
+	var world: TWorld = _world(PackedStringArray([".....", ".....", ".c...", "....."]))
+	var player: TActor = _player(world, Vector2i(0, 2), TDir.RIGHT)
+	var clerk: TActor = _npc(world, Vector2i(2, 2), TDir.UP)
 	check_eq(world.interaction_cell(player), Vector2i(2, 2), "the interaction cell reaches over a counter")
 	check_eq(world.find_interaction_target(player), clerk, "the clerk behind the counter is found")
 	var s: TTalkSession = world.get_talks().begin(player, world.interact(player))
@@ -171,9 +171,9 @@ func _test_counter_reach() -> void:
 
 
 func _test_no_turn_flag() -> void:
-	var world := _world()
-	var player := _player(world, Vector2i(1, 2), TDir.RIGHT)
-	var statue := _npc(world, Vector2i(2, 2), TDir.DOWN)
+	var world: TWorld = _world()
+	var player: TActor = _player(world, Vector2i(1, 2), TDir.RIGHT)
+	var statue: TActor = _npc(world, Vector2i(2, 2), TDir.DOWN)
 	statue.add_component(TTalkTarget.NAME, TTalkTarget.new(false))
 	check(not TTalkTarget.turns(statue), "the flag reads back")
 	check(TTalkTarget.turns(player), "actors without the component turn")
@@ -185,10 +185,10 @@ func _test_no_turn_flag() -> void:
 
 
 func _test_target_only() -> void:
-	var world := _world()
-	var player := _player(world, Vector2i(1, 2), TDir.RIGHT)
-	var npc := _npc(world, Vector2i(2, 2), TDir.UP)
-	var other := _npc(world, Vector2i(5, 4), TDir.DOWN)
+	var world: TWorld = _world()
+	var player: TActor = _player(world, Vector2i(1, 2), TDir.RIGHT)
+	var npc: TActor = _npc(world, Vector2i(2, 2), TDir.UP)
+	var other: TActor = _npc(world, Vector2i(5, 4), TDir.DOWN)
 	world.get_talks().pause_all = false
 	var s: TTalkSession = world.get_talks().begin(player, npc)
 	check(npc.controller.paused, "the target is paused")
@@ -198,9 +198,9 @@ func _test_target_only() -> void:
 
 
 func _test_foreign_pause_kept() -> void:
-	var world := _world()
-	var player := _player(world, Vector2i(1, 2), TDir.RIGHT)
-	var npc := _npc(world, Vector2i(2, 2), TDir.UP)
+	var world: TWorld = _world()
+	var player: TActor = _player(world, Vector2i(1, 2), TDir.RIGHT)
+	var npc: TActor = _npc(world, Vector2i(2, 2), TDir.UP)
 	npc.controller.paused = true
 	var s: TTalkSession = world.get_talks().begin(player, npc)
 	world.get_talks().end(s)
@@ -208,10 +208,10 @@ func _test_foreign_pause_kept() -> void:
 
 
 func _test_two_talkers() -> void:
-	var world := _world()
-	var a := _player(world, Vector2i(1, 2), TDir.RIGHT)
-	var b := _player(world, Vector2i(2, 1), TDir.DOWN)
-	var npc := _npc(world, Vector2i(2, 2), TDir.UP)
+	var world: TWorld = _world()
+	var a: TActor = _player(world, Vector2i(1, 2), TDir.RIGHT)
+	var b: TActor = _player(world, Vector2i(2, 1), TDir.DOWN)
+	var npc: TActor = _npc(world, Vector2i(2, 2), TDir.UP)
 	world.get_talks().pause_all = false
 	var sa: TTalkSession = world.get_talks().begin(a, npc)
 	check_eq(npc.facing, TDir.LEFT, "faces the first talker")
@@ -227,18 +227,18 @@ func _test_two_talkers() -> void:
 
 
 func _test_removed_actors_end() -> void:
-	var world := _world()
-	var player := _player(world, Vector2i(1, 2), TDir.RIGHT)
-	var npc := _npc(world, Vector2i(2, 2), TDir.UP)
-	var other := _npc(world, Vector2i(5, 4), TDir.DOWN)
-	var log := Log.new()
+	var world: TWorld = _world()
+	var player: TActor = _player(world, Vector2i(1, 2), TDir.RIGHT)
+	var npc: TActor = _npc(world, Vector2i(2, 2), TDir.UP)
+	var other: TActor = _npc(world, Vector2i(5, 4), TDir.DOWN)
+	var log: Log = Log.new()
 	log.watch(world.get_talks())
 	var s: TTalkSession = world.get_talks().begin(player, npc)
 	world.remove_actor(npc.id)
 	check(s.is_ended() and log.ended.size() == 1, "removing the target ends the session")
 	check(not (player.controller as TPlayerController).is_locked(), "and frees the talker")
 	check(not other.controller.paused, "and resumes the others")
-	var npc2 := _npc(world, Vector2i(2, 2), TDir.UP)
+	var npc2: TActor = _npc(world, Vector2i(2, 2), TDir.UP)
 	var s2: TTalkSession = world.get_talks().begin(player, npc2)
 	world.remove_actor(player.id)
 	check(s2.is_ended(), "removing the talker ends the session")
@@ -246,15 +246,15 @@ func _test_removed_actors_end() -> void:
 
 
 func _test_begin_rules() -> void:
-	var world := _world()
-	var a := _player(world, Vector2i(1, 2), TDir.RIGHT)
-	var b := _player(world, Vector2i(2, 2), TDir.UP)
-	var npc := _npc(world, Vector2i(1, 1), TDir.DOWN)
-	var npc2 := _npc(world, Vector2i(1, 3), TDir.UP)
+	var world: TWorld = _world()
+	var a: TActor = _player(world, Vector2i(1, 2), TDir.RIGHT)
+	var b: TActor = _player(world, Vector2i(2, 2), TDir.UP)
+	var npc: TActor = _npc(world, Vector2i(1, 1), TDir.DOWN)
+	var npc2: TActor = _npc(world, Vector2i(1, 3), TDir.UP)
 	check_eq(world.get_talks().begin(a, b), null, "players are not talk targets")
 	check_eq(world.get_talks().begin(a, a), null, "nobody talks to itself")
 	check_eq(world.get_talks().begin(a, null), null, "no target, no session")
-	var loose := TActor.new(Vector2i(4, 4))
+	var loose: TActor = TActor.new(Vector2i(4, 4))
 	check_eq(world.get_talks().begin(a, loose), null, "actors outside the world are refused")
 	var s: TTalkSession = world.get_talks().begin(a, npc)
 	check_eq(world.get_talks().begin(a, npc), s, "beginning again returns the same session")
@@ -267,11 +267,11 @@ func _test_begin_rules() -> void:
 
 
 func _test_remote_mode() -> void:
-	var world := _world()
-	var player := _player(world, Vector2i(1, 2), TDir.RIGHT)
-	var npc := _npc(world, Vector2i(2, 2), TDir.UP)
+	var world: TWorld = _world()
+	var player: TActor = _player(world, Vector2i(1, 2), TDir.RIGHT)
+	var npc: TActor = _npc(world, Vector2i(2, 2), TDir.UP)
 	var talks: TTalk = world.get_talks()
-	var log := Log.new()
+	var log: Log = Log.new()
 	log.watch(talks)
 	talks.set_remote(log.request)
 	var s: TTalkSession = talks.begin(player, npc)
@@ -307,9 +307,9 @@ func _test_remote_mode() -> void:
 
 
 func _test_face_talker_explicit() -> void:
-	var world := _world()
-	var player := _player(world, Vector2i(1, 2), TDir.RIGHT)
-	var npc := _npc(world, Vector2i(2, 2), TDir.UP)
+	var world: TWorld = _world()
+	var player: TActor = _player(world, Vector2i(1, 2), TDir.RIGHT)
+	var npc: TActor = _npc(world, Vector2i(2, 2), TDir.UP)
 	npc.add_component(TTalkTarget.NAME, TTalkTarget.new(false))
 	var turns: Array[int] = []
 	world.turned.connect(func(_a: TActor, d: int) -> void: turns.append(d))
@@ -322,10 +322,10 @@ func _test_face_talker_explicit() -> void:
 
 
 func _make_tileset() -> TileSet:
-	var ts := TileSet.new()
+	var ts: TileSet = TileSet.new()
 	ts.tile_size = Vector2i(16, 16)
-	var img := Image.create(16, 16, false, Image.FORMAT_RGBA8)
-	var source := TileSetAtlasSource.new()
+	var img: Image = Image.create(16, 16, false, Image.FORMAT_RGBA8)
+	var source: TileSetAtlasSource = TileSetAtlasSource.new()
 	source.texture = ImageTexture.create_from_image(img)
 	source.texture_region_size = Vector2i(16, 16)
 	ts.add_source(source, 0)
@@ -334,27 +334,27 @@ func _make_tileset() -> TileSet:
 
 
 func _test_map_nodes() -> void:
-	var map := TesseraMap.new()
+	var map: TesseraMap = TesseraMap.new()
 	map.auto_tick = false
-	var ground := TileMapLayer.new()
+	var ground: TileMapLayer = TileMapLayer.new()
 	ground.tile_set = _make_tileset()
 	map.add_child(ground)
 	for y: int in 5:
 		for x: int in 6:
 			ground.set_cell(Vector2i(x, y), 0, Vector2i(0, 0))
-	var npc := TesseraActor.new()
+	var npc: TesseraActor = TesseraActor.new()
 	npc.actor_id = 7
 	npc.facing = TDir.UP
 	npc.position = Vector2(3 * 16 + 8, 2 * 16 + 16)
 	map.add_child(npc)
-	var player := TesseraPlayer.new()
+	var player: TesseraPlayer = TesseraPlayer.new()
 	player.camera_follow = false
 	player.facing = TDir.RIGHT
 	player.position = Vector2(2 * 16 + 8, 2 * 16 + 16)
 	map.add_child(player)
 	root.add_child(map)
 	await process_frame
-	var fake := FakeInput.new()
+	var fake: FakeInput = FakeInput.new()
 	player.input_sources.clear()
 	player.input_sources.append(fake)
 	var interactions: Array = []
@@ -396,13 +396,13 @@ func _test_map_nodes() -> void:
 
 
 func _test_actor_export() -> void:
-	var map := TesseraMap.new()
+	var map: TesseraMap = TesseraMap.new()
 	map.build()
-	var keeps := TesseraActor.new()
+	var keeps: TesseraActor = TesseraActor.new()
 	keeps.turns_to_talker = false
 	var a: TActor = keeps.create_actor(map)
 	check(TTalkTarget.of(a) != null and not TTalkTarget.of(a).turns_to_talker, "the TesseraActor export adds the no-turn talk component")
-	var turns := TesseraActor.new()
+	var turns: TesseraActor = TesseraActor.new()
 	check(TTalkTarget.of(turns.create_actor(map)) == null, "actors turn by default and carry no component")
 	keeps.free()
 	turns.free()

@@ -51,7 +51,7 @@ func _init() -> void:
 
 
 func _spacer(h: int) -> Control:
-	var c := Control.new()
+	var c: Control = Control.new()
 	c.custom_minimum_size.y = h
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return c

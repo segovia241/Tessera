@@ -38,7 +38,7 @@ var avatars: PackedColorArray = PackedColorArray()
 
 
 static func light() -> TPalette:
-	var p := TPalette.new()
+	var p: TPalette = TPalette.new()
 	p.is_dark = false
 	p.background = Color("f5f6fa")
 	p.surface = Color("ffffff")
@@ -77,7 +77,7 @@ static func light() -> TPalette:
 
 
 static func dark() -> TPalette:
-	var p := TPalette.new()
+	var p: TPalette = TPalette.new()
 	p.is_dark = true
 	p.background = Color("111318")
 	p.surface = Color("1a1d25")

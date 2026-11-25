@@ -6,16 +6,16 @@ extends RefCounted
 ## the in-game menus are drawn (HD or pixel art). Everything else in the
 ## file is kept. Saving validates first and writes a temporary file that replaces the original.
 
-const FILE_NAME := "project.godot"
-const TEMP_SUFFIX := ".tessera_tmp"
-const INPUT_SECTION := "input"
-const SETTINGS_SECTION := "tessera"
-const GAME_ACTION_PREFIX := "input/game_actions/"
-const TOUCH_VISIBLE_KEY := "input/touch/visible_buttons"
-const LAYOUT_KEY := "input/joypad_layout"
-const RENDER_MODE_KEY := "ui/render_mode"
+const FILE_NAME: String = "project.godot"
+const TEMP_SUFFIX: String = ".tessera_tmp"
+const INPUT_SECTION: String = "input"
+const SETTINGS_SECTION: String = "tessera"
+const GAME_ACTION_PREFIX: String = "input/game_actions/"
+const TOUCH_VISIBLE_KEY: String = "input/touch/visible_buttons"
+const LAYOUT_KEY: String = "input/joypad_layout"
+const RENDER_MODE_KEY: String = "ui/render_mode"
 const LAYOUT_NAMES: PackedStringArray = ["NINTENDO", "POSITIONAL_XBOX"]
-const SLOTS := 2
+const SLOTS: int = 2
 
 var project_path: String = ""
 var last_error: String = ""
@@ -68,7 +68,7 @@ func load_project(path: String) -> Error:
 	if _cfg.has_section(SETTINGS_SECTION):
 		for key: String in _cfg.get_section_keys(SETTINGS_SECTION):
 			if key.begins_with(GAME_ACTION_PREFIX):
-				var action_name := StringName(key.trim_prefix(GAME_ACTION_PREFIX))
+				var action_name: StringName = StringName(key.trim_prefix(GAME_ACTION_PREFIX))
 				game_actions[action_name] = _setting_buttons(key, PackedInt32Array())
 	touch_visible = default_touch_visible()
 	if _cfg.has_section_key(SETTINGS_SECTION, TOUCH_VISIBLE_KEY):
@@ -118,7 +118,7 @@ static func default_touch_visible() -> PackedInt32Array:
 
 
 static func ids_of_mask(mask: int) -> PackedInt32Array:
-	var ids := PackedInt32Array()
+	var ids: PackedInt32Array = PackedInt32Array()
 	for id: int in TPad.COUNT:
 		if mask & (1 << id) != 0:
 			ids.append(id)
@@ -143,7 +143,7 @@ static func kind_of(event: InputEvent) -> int:
 
 func _fill(list: Array, keys: Array, pads: Array, extra: Array) -> void:
 	for e: Variant in list:
-		var ev := e as InputEvent
+		var ev: InputEvent = e as InputEvent
 		if ev == null:
 			continue
 		var k: int = kind_of(ev)
@@ -199,7 +199,7 @@ func reset(id: int) -> void:
 
 
 func conflicts(event: InputEvent, kind: int, except_id: int = -1) -> PackedInt32Array:
-	var result := PackedInt32Array()
+	var result: PackedInt32Array = PackedInt32Array()
 	if event == null or not is_loaded():
 		return result
 	for id: int in TPad.COUNT:
@@ -222,7 +222,7 @@ func slot_of(id: int, kind: int, event: InputEvent) -> int:
 
 
 func set_action_buttons(action: StringName, ids: PackedInt32Array) -> void:
-	var clean := PackedInt32Array()
+	var clean: PackedInt32Array = PackedInt32Array()
 	for id: int in ids:
 		if id >= 0 and id < TPad.COUNT and not clean.has(id):
 			clean.append(id)
@@ -241,7 +241,7 @@ func set_touch_visible(id: int, shown: bool) -> void:
 
 
 func validate() -> PackedStringArray:
-	var errors := PackedStringArray()
+	var errors: PackedStringArray = PackedStringArray()
 	if not is_loaded():
 		errors.append(tr("APP_CONTROLS_ERR_NOT_LOADED"))
 		return errors
@@ -273,13 +273,13 @@ func validate() -> PackedStringArray:
 
 
 static func _event_key(e: InputEvent) -> String:
-	var key := e as InputEventKey
+	var key: InputEventKey = e as InputEventKey
 	if key != null:
 		return "k%d" % (key.physical_keycode if key.physical_keycode != KEY_NONE else key.keycode)
-	var button := e as InputEventJoypadButton
+	var button: InputEventJoypadButton = e as InputEventJoypadButton
 	if button != null:
 		return "b%d" % button.button_index
-	var motion := e as InputEventJoypadMotion
+	var motion: InputEventJoypadMotion = e as InputEventJoypadMotion
 	if motion != null:
 		return "a%d%s" % [motion.axis, "+" if motion.axis_value > 0.0 else "-"]
 	return e.as_text()
@@ -310,7 +310,7 @@ func save() -> Error:
 	var temp: String = target + TEMP_SUFFIX
 	var err: Error = _cfg.save(temp)
 	if err == OK:
-		var check := ConfigFile.new()
+		var check: ConfigFile = ConfigFile.new()
 		err = check.load(temp)
 	if err == OK:
 		err = DirAccess.rename_absolute(temp, target)
@@ -321,7 +321,7 @@ func save() -> Error:
 
 
 static func _names_of(ids: PackedInt32Array) -> PackedStringArray:
-	var names := PackedStringArray()
+	var names: PackedStringArray = PackedStringArray()
 	for id: int in ids:
 		names.append(TPad.constant_name(id))
 	return names

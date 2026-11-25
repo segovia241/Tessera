@@ -5,17 +5,17 @@ extends RefCounted
 ## mode for both axes and has no mirror), times the vertex color, which is the model's baked light, and
 ## unshaded. Transparent texels are cut, or blended when the source material blends.
 
-const SHADERS := "res://addons/tessera_runtime/maps/t_model_3d%s.gdshader"
-const GL_REPEAT := 10497
-const GL_CLAMP := 33071
-const GL_MIRROR := 33648
+const SHADERS: String = "res://addons/tessera_runtime/maps/t_model_3d%s.gdshader"
+const GL_REPEAT: int = 10497
+const GL_CLAMP: int = 33071
+const GL_MIRROR: int = 33648
 
 
 static func from(base: BaseMaterial3D, wraps: Dictionary = {}) -> ShaderMaterial:
 	var blend: bool = base.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA \
 		or base.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS
 	var two_sided: bool = base.cull_mode == BaseMaterial3D.CULL_DISABLED
-	var m := ShaderMaterial.new()
+	var m: ShaderMaterial = ShaderMaterial.new()
 	m.resource_name = base.resource_name
 	m.shader = load(SHADERS % (("_blend" if blend else "") + ("_two_sided" if two_sided else "")))
 	m.set_shader_parameter("tex", base.albedo_texture)

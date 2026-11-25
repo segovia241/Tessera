@@ -86,7 +86,7 @@ func grab_field_focus() -> void:
 
 
 func _refresh_message() -> void:
-	var shown := error if not error.is_empty() else helper_text
+	var shown: String = error if not error.is_empty() else helper_text
 	_message.text = shown
 	_message.visible = not shown.is_empty()
 	_message.theme_type_variation = TTokens.ERROR_TEXT if not error.is_empty() else TTokens.CAPTION

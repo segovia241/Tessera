@@ -12,12 +12,12 @@ func _init(demos: Array[Dictionary] = []) -> void:
 	title = "APP_DEMOS_TITLE"
 	content.add_child(TUi.wrapped_label("APP_DEMOS_HINT", TTokens.CAPTION))
 	for demo: Dictionary in demos:
-		var box := TUi.vbox(6)
+		var box: VBoxContainer = TUi.vbox(6)
 		box.add_child(TUi.label(String(demo.get("name", "")), TTokens.FIELD_LABEL))
 		box.add_child(TUi.wrapped_label(String(demo.get("description", "")), TTokens.CAPTION))
-		var row := TUi.hbox()
+		var row: HBoxContainer = TUi.hbox()
 		for entry: Dictionary in demo.get("scenes", []):
-			var b := TUi.button(String(entry.get("name", "")), TTokens.PRIMARY_BUTTON, &"play")
+			var b: Button = TUi.button(String(entry.get("name", "")), TTokens.PRIMARY_BUTTON, &"play")
 			b.pressed.connect(func() -> void: play_requested.emit(demo, String(entry.get("scene", ""))))
 			row.add_child(b)
 			scene_buttons.append(b)

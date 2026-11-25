@@ -5,7 +5,7 @@ extends TDialog
 
 signal create_requested(project_name: String, parent_dir: String, template_id: StringName, size: Vector2i)
 
-const BASE_TEMPLATE_ID := &"basic"
+const BASE_TEMPLATE_ID: StringName = &"basic"
 
 var name_field: TTextField
 var folder_field: TTextField
@@ -36,12 +36,12 @@ func _init(p_service: TProjectService = null, default_dir: String = "", template
 	folder_field.text = default_dir
 	folder_field.text_changed.connect(_on_changed.unbind(1))
 	if not TProjectService.is_mobile():
-		var browse := TIconButton.new(&"folder", "APP_NEW_CHOOSE_FOLDER")
+		var browse: TIconButton = TIconButton.new(&"folder", "APP_NEW_CHOOSE_FOLDER")
 		browse.theme_type_variation = TTokens.ICON_BUTTON
 		browse.pressed.connect(_browse)
 		folder_field.add_trailing(browse)
 	content.add_child(folder_field)
-	var size_row := TUi.hbox()
+	var size_row: HBoxContainer = TUi.hbox()
 	width_field = _size_field("APP_NEW_WIDTH", TProjectService.DEFAULT_SIZE.x)
 	height_field = _size_field("APP_NEW_HEIGHT", TProjectService.DEFAULT_SIZE.y)
 	size_row.add_child(width_field)
@@ -49,9 +49,9 @@ func _init(p_service: TProjectService = null, default_dir: String = "", template
 	content.add_child(size_row)
 	content.add_child(TUi.wrapped_label("APP_NEW_SIZE_HINT", TTokens.CAPTION))
 	if not templates.is_empty():
-		var box := TUi.vbox(6)
+		var box: VBoxContainer = TUi.vbox(6)
 		box.add_child(TUi.label("APP_NEW_TEMPLATE", TTokens.FIELD_LABEL))
-		var names := PackedStringArray(["APP_NEW_TEMPLATE_BASIC"])
+		var names: PackedStringArray = PackedStringArray(["APP_NEW_TEMPLATE_BASIC"])
 		for t: Dictionary in templates:
 			template_ids.append(StringName(t.get("id", "")))
 			names.append(String(t.get("name", "APP_NEW_TEMPLATE")))
@@ -81,7 +81,7 @@ func selected_size() -> Vector2i:
 
 
 func _size_field(label: String, value: int) -> TTextField:
-	var field := TTextField.new()
+	var field: TTextField = TTextField.new()
 	field.label_text = label
 	field.text = str(value)
 	field.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -93,7 +93,7 @@ func _size_field(label: String, value: int) -> TTextField:
 func _unique_name(base: String, dir: String) -> String:
 	if dir.is_empty() or not DirAccess.dir_exists_absolute(dir.path_join(base)):
 		return base
-	var n := 2
+	var n: int = 2
 	while DirAccess.dir_exists_absolute(dir.path_join("%s %d" % [base, n])):
 		n += 1
 	return "%s %d" % [base, n]
@@ -107,7 +107,7 @@ func _on_changed() -> void:
 	name_field.error = ""
 	folder_field.error = ""
 	width_field.error = ""
-	var project_name := name_field.text.strip_edges()
+	var project_name: String = name_field.text.strip_edges()
 	if project_name.is_empty() or folder_field.text.strip_edges().is_empty():
 		_preview.text = ""
 	else:
@@ -132,12 +132,12 @@ func _on_submit() -> void:
 
 
 func _browse() -> void:
-	var picker := FileDialog.new()
+	var picker: FileDialog = FileDialog.new()
 	picker.file_mode = FileDialog.FILE_MODE_OPEN_DIR
 	picker.access = FileDialog.ACCESS_FILESYSTEM
 	picker.use_native_dialog = true
 	picker.title = tr("APP_NEW_PICK_TITLE")
-	var start := folder_field.text.strip_edges()
+	var start: String = folder_field.text.strip_edges()
 	if DirAccess.dir_exists_absolute(start):
 		picker.current_dir = start
 	picker.dir_selected.connect(func(dir: String) -> void:

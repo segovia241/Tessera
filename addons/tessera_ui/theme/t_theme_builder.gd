@@ -50,7 +50,7 @@ func touch_margin(font_size: int, target: int) -> float:
 static func box(bg: Color, border_color: Color = Color.TRANSPARENT, border_width: int = 0,
 		radius: int = TTokens.RADIUS_M, margin_h: float = TTokens.SPACE_L,
 		margin_v: float = TTokens.SPACE_S) -> StyleBoxFlat:
-	var s := StyleBoxFlat.new()
+	var s: StyleBoxFlat = StyleBoxFlat.new()
 	s.bg_color = bg
 	s.border_color = border_color
 	s.set_border_width_all(border_width)
@@ -65,7 +65,7 @@ static func box(bg: Color, border_color: Color = Color.TRANSPARENT, border_width
 
 
 static func empty(margin_h: float = 0.0, margin_v: float = 0.0) -> StyleBoxEmpty:
-	var s := StyleBoxEmpty.new()
+	var s: StyleBoxEmpty = StyleBoxEmpty.new()
 	s.content_margin_left = margin_h
 	s.content_margin_right = margin_h
 	s.content_margin_top = margin_v
@@ -74,7 +74,7 @@ static func empty(margin_h: float = 0.0, margin_v: float = 0.0) -> StyleBoxEmpty
 
 
 func focus_ring(radius: int) -> StyleBoxFlat:
-	var s := StyleBoxFlat.new()
+	var s: StyleBoxFlat = StyleBoxFlat.new()
 	s.draw_center = false
 	s.border_color = Color(palette.accent, 0.7)
 	s.set_border_width_all(2)
@@ -92,17 +92,17 @@ func with_shadow(s: StyleBoxFlat, size: int, offset_y: float) -> StyleBoxFlat:
 
 
 func icon(icon_name: StringName, size: int, color: Color) -> Texture2D:
-	var image := Image.new()
+	var image: Image = Image.new()
 	image.load_svg_from_string(TIcons.svg(icon_name, size, color, 2.4), TIcons.RENDER_SCALE)
-	var tex := ImageTexture.create_from_image(image)
+	var tex: ImageTexture = ImageTexture.create_from_image(image)
 	tex.set_size_override(Vector2i(size, size))
 	return tex
 
 
 func svg_texture(svg: String, w: int, h: int) -> Texture2D:
-	var image := Image.new()
+	var image: Image = Image.new()
 	image.load_svg_from_string(svg, TIcons.RENDER_SCALE)
-	var tex := ImageTexture.create_from_image(image)
+	var tex: ImageTexture = ImageTexture.create_from_image(image)
 	tex.set_size_override(Vector2i(w, h))
 	return tex
 
@@ -161,14 +161,14 @@ func _fonts() -> void:
 func _weighted(base: Font, weight: int) -> Font:
 	if not base is FontFile:
 		return base
-	var f := FontVariation.new()
+	var f: FontVariation = FontVariation.new()
 	f.base_font = base
 	f.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): weight}
 	return f
 
 
 func _colors() -> void:
-	var p := palette
+	var p: TPalette = palette
 	colors(TTokens.COLORS_TYPE, {
 		"background": p.background, "surface": p.surface, "surface_2": p.surface_2,
 		"surface_3": p.surface_3, "sunken": p.sunken, "border": p.border,
@@ -184,10 +184,10 @@ func _colors() -> void:
 
 
 func _buttons() -> void:
-	var p := palette
-	var mh := float(TTokens.SPACE_L + 2)
-	var mv := touch_margin(TTokens.FONT_BODY, TTokens.TOUCH_MIN)
-	var r := TTokens.RADIUS_M
+	var p: TPalette = palette
+	var mh: float = float(TTokens.SPACE_L + 2)
+	var mv: float = touch_margin(TTokens.FONT_BODY, TTokens.TOUCH_MIN)
+	var r: int = TTokens.RADIUS_M
 	styles(&"Button", button_states(
 		box(p.surface, p.border_strong, 1, r, mh, mv),
 		box(p.surface_2, p.border_strong, 1, r, mh, mv),
@@ -229,10 +229,10 @@ func _buttons() -> void:
 
 
 func _button_variations() -> void:
-	var p := palette
-	var mh := float(TTokens.SPACE_XL - 2)
-	var mv := touch_margin(TTokens.FONT_BODY, TTokens.TOUCH_MIN)
-	var r := TTokens.RADIUS_M
+	var p: TPalette = palette
+	var mh: float = float(TTokens.SPACE_XL - 2)
+	var mv: float = touch_margin(TTokens.FONT_BODY, TTokens.TOUCH_MIN)
+	var r: int = TTokens.RADIUS_M
 
 	variation(TTokens.PRIMARY_BUTTON, &"Button")
 	styles(TTokens.PRIMARY_BUTTON, button_states(
@@ -269,7 +269,7 @@ func _button_variations() -> void:
 		empty(TTokens.SPACE_L, mv), r))
 	button_colors(TTokens.FLAT_BUTTON, p.text_2, p.text, p.text_disabled)
 
-	var iv := float(TTokens.TOUCH_MIN - TTokens.ICON_SIZE) / 2.0
+	var iv: float = float(TTokens.TOUCH_MIN - TTokens.ICON_SIZE) / 2.0
 	variation(TTokens.ICON_BUTTON, &"Button")
 	styles(TTokens.ICON_BUTTON, button_states(
 		empty(iv, iv),
@@ -278,7 +278,7 @@ func _button_variations() -> void:
 		empty(iv, iv), r))
 	button_colors(TTokens.ICON_BUTTON, p.text_2, p.text, p.text_disabled)
 
-	var fv := float(TTokens.SPACE_L)
+	var fv: float = float(TTokens.SPACE_L)
 	variation(TTokens.FAB_BUTTON, &"Button")
 	styles(TTokens.FAB_BUTTON, button_states(
 		with_shadow(box(p.accent, Color.TRANSPARENT, 0, TTokens.RADIUS_L, TTokens.SPACE_L, fv), 10, 4),
@@ -288,11 +288,11 @@ func _button_variations() -> void:
 	button_colors(TTokens.FAB_BUTTON, p.on_accent, p.on_accent, Color(p.on_accent, 0.7))
 	theme.set_font("font", TTokens.FAB_BUTTON, _font_bold)
 
-	var sv := touch_margin(TTokens.FONT_SMALL, TTokens.TOUCH_MIN - 6)
-	var sr := TTokens.RADIUS_S
+	var sv: float = touch_margin(TTokens.FONT_SMALL, TTokens.TOUCH_MIN - 6)
+	var sr: int = TTokens.RADIUS_S
 	variation(TTokens.SEGMENT_BUTTON, &"Button")
-	var sh := float(TTokens.SPACE_S + 2)
-	var seg_on := with_shadow(box(p.surface if not p.is_dark else p.surface_3, Color.TRANSPARENT, 0, sr, sh, sv), 2, 1)
+	var sh: float = float(TTokens.SPACE_S + 2)
+	var seg_on: StyleBoxFlat = with_shadow(box(p.surface if not p.is_dark else p.surface_3, Color.TRANSPARENT, 0, sr, sh, sv), 2, 1)
 	styles(TTokens.SEGMENT_BUTTON, {
 		"normal": empty(sh, sv),
 		"hover": box(Color(p.text, 0.05), Color.TRANSPARENT, 0, sr, sh, sv),
@@ -315,13 +315,13 @@ func _button_variations() -> void:
 
 
 func _switch_svg(on: bool, disabled: bool) -> String:
-	var p := palette
-	var track := p.accent if on else p.surface_3
-	var knob := Color.WHITE
+	var p: TPalette = palette
+	var track: Color = p.accent if on else p.surface_3
+	var knob: Color = Color.WHITE
 	if disabled:
 		track = Color(track, 0.5)
 		knob = Color(knob, 0.7)
-	var cx := 30.0 if on else 14.0
+	var cx: float = 30.0 if on else 14.0
 	return ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='28'>"
 		+ "<rect x='1' y='3' width='42' height='22' rx='11' fill='#%s' fill-opacity='%s' stroke='#%s' stroke-width='%s'/>"
 			% [track.to_html(false), str(track.a), p.border_strong.to_html(false), "0" if on else "1"]
@@ -329,13 +329,13 @@ func _switch_svg(on: bool, disabled: bool) -> String:
 
 
 func _check_svg(checked: bool, disabled: bool, radio: bool) -> String:
-	var p := palette
-	var fill := p.accent if checked else p.surface
-	var stroke := p.accent if checked else p.border_strong
+	var p: TPalette = palette
+	var fill: Color = p.accent if checked else p.surface
+	var stroke: Color = p.accent if checked else p.border_strong
 	if disabled:
 		fill = Color(fill, 0.5)
 		stroke = Color(stroke, 0.5)
-	var shape := ""
+	var shape: String = ""
 	if radio:
 		shape = "<circle cx='11' cy='11' r='9' fill='#%s' fill-opacity='%s' stroke='#%s' stroke-width='1.6'/>" % [fill.to_html(false), str(fill.a), stroke.to_html(false)]
 		if checked:
@@ -348,10 +348,10 @@ func _check_svg(checked: bool, disabled: bool, radio: bool) -> String:
 
 
 func _toggles() -> void:
-	var p := palette
-	var mv := touch_margin(TTokens.FONT_BODY, TTokens.TOUCH_MIN)
+	var p: TPalette = palette
+	var mv: float = touch_margin(TTokens.FONT_BODY, TTokens.TOUCH_MIN)
 	for type_name: StringName in [&"CheckBox", &"CheckButton"]:
-		var hover := box(p.surface_2, Color.TRANSPARENT, 0, TTokens.RADIUS_S, TTokens.SPACE_S, mv)
+		var hover: StyleBoxFlat = box(p.surface_2, Color.TRANSPARENT, 0, TTokens.RADIUS_S, TTokens.SPACE_S, mv)
 		styles(type_name, {
 			"normal": empty(TTokens.SPACE_S, mv), "pressed": empty(TTokens.SPACE_S, mv),
 			"disabled": empty(TTokens.SPACE_S, mv), "hover": hover, "hover_pressed": hover,
@@ -374,10 +374,10 @@ func _toggles() -> void:
 	}
 	icons(&"CheckBox", check_icons)
 	icons(&"PopupMenu", check_icons)
-	var on := svg_texture(_switch_svg(true, false), 44, 28)
-	var off := svg_texture(_switch_svg(false, false), 44, 28)
-	var on_d := svg_texture(_switch_svg(true, true), 44, 28)
-	var off_d := svg_texture(_switch_svg(false, true), 44, 28)
+	var on: Texture2D = svg_texture(_switch_svg(true, false), 44, 28)
+	var off: Texture2D = svg_texture(_switch_svg(false, false), 44, 28)
+	var on_d: Texture2D = svg_texture(_switch_svg(true, true), 44, 28)
+	var off_d: Texture2D = svg_texture(_switch_svg(false, true), 44, 28)
 	icons(&"CheckButton", {
 		"checked": on, "unchecked": off, "checked_disabled": on_d, "unchecked_disabled": off_d,
 		"checked_mirrored": on, "unchecked_mirrored": off, "checked_disabled_mirrored": on_d,
@@ -386,10 +386,10 @@ func _toggles() -> void:
 
 
 func _fields() -> void:
-	var p := palette
-	var mv := touch_margin(TTokens.FONT_BODY, TTokens.TOUCH_MIN)
-	var r := TTokens.RADIUS_M
-	var focus := box(Color.TRANSPARENT, p.accent, 2, r, TTokens.SPACE_M + 2, mv)
+	var p: TPalette = palette
+	var mv: float = touch_margin(TTokens.FONT_BODY, TTokens.TOUCH_MIN)
+	var r: int = TTokens.RADIUS_M
+	var focus: StyleBoxFlat = box(Color.TRANSPARENT, p.accent, 2, r, TTokens.SPACE_M + 2, mv)
 	focus.draw_center = false
 	styles(&"LineEdit", {
 		"normal": box(p.surface, p.border_strong, 1, r, TTokens.SPACE_M + 2, mv),
@@ -405,14 +405,14 @@ func _fields() -> void:
 	constants(&"LineEdit", {"caret_width": 2, "minimum_character_width": 6})
 
 	variation(TTokens.LINE_EDIT_ERROR, &"LineEdit")
-	var err_focus := box(Color.TRANSPARENT, p.danger, 2, r, TTokens.SPACE_M + 2, mv)
+	var err_focus: StyleBoxFlat = box(Color.TRANSPARENT, p.danger, 2, r, TTokens.SPACE_M + 2, mv)
 	err_focus.draw_center = false
 	styles(TTokens.LINE_EDIT_ERROR, {
 		"normal": box(p.surface, p.danger, 2, r, TTokens.SPACE_M + 2, mv),
 		"focus": err_focus,
 	})
 
-	var text_focus := box(Color.TRANSPARENT, p.accent, 2, r, TTokens.SPACE_M, TTokens.SPACE_S)
+	var text_focus: StyleBoxFlat = box(Color.TRANSPARENT, p.accent, 2, r, TTokens.SPACE_M, TTokens.SPACE_S)
 	text_focus.draw_center = false
 	styles(&"TextEdit", {
 		"normal": box(p.surface, p.border_strong, 1, r, TTokens.SPACE_M, TTokens.SPACE_S),
@@ -426,10 +426,10 @@ func _fields() -> void:
 		"caret_color": p.accent,
 	})
 
-	var track := box(p.surface_3, Color.TRANSPARENT, 0, TTokens.RADIUS_PILL, 0, 3)
-	var fill := box(p.accent, Color.TRANSPARENT, 0, TTokens.RADIUS_PILL, 0, 3)
+	var track: StyleBoxFlat = box(p.surface_3, Color.TRANSPARENT, 0, TTokens.RADIUS_PILL, 0, 3)
+	var fill: StyleBoxFlat = box(p.accent, Color.TRANSPARENT, 0, TTokens.RADIUS_PILL, 0, 3)
 	styles(&"HSlider", {"slider": track, "grabber_area": fill, "grabber_area_highlight": fill})
-	var grabber := svg_texture("<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22'><circle cx='11' cy='11' r='9' fill='#ffffff' stroke='#%s' stroke-width='2'/></svg>" % p.accent.to_html(false), 22, 22)
+	var grabber: Texture2D = svg_texture("<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22'><circle cx='11' cy='11' r='9' fill='#ffffff' stroke='#%s' stroke-width='2'/></svg>" % p.accent.to_html(false), 22, 22)
 	icons(&"HSlider", {"grabber": grabber, "grabber_highlight": grabber, "grabber_disabled": grabber})
 
 	styles(&"ProgressBar", {
@@ -447,7 +447,7 @@ func _label_variation(name: StringName, font: Font, size: int, color: Color) -> 
 
 
 func _labels() -> void:
-	var p := palette
+	var p: TPalette = palette
 	colors(&"Label", {"font_color": p.text, "font_shadow_color": Color.TRANSPARENT, "font_outline_color": Color.TRANSPARENT})
 	constants(&"Label", {"line_spacing": 3})
 	_label_variation(TTokens.DISPLAY, _font_bold, TTokens.FONT_DISPLAY, p.text)
@@ -470,33 +470,33 @@ func _panel_variation(name: StringName, style: StyleBox) -> void:
 
 
 func _panels() -> void:
-	var p := palette
+	var p: TPalette = palette
 	styles(&"Panel", {"panel": box(p.background, Color.TRANSPARENT, 0, 0, 0, 0)})
 	styles(&"PanelContainer", {"panel": empty()})
 	_panel_variation(TTokens.BACKGROUND, box(p.background, Color.TRANSPARENT, 0, 0, 0, 0))
 	_panel_variation(TTokens.SURFACE, box(p.surface, Color.TRANSPARENT, 0, 0, 0, 0))
 
-	var card_shadow := 8 if p.is_dark else 6
+	var card_shadow: int = 8 if p.is_dark else 6
 	_panel_variation(TTokens.CARD, with_shadow(box(p.surface, p.border, 1, TTokens.RADIUS_L, TTokens.SPACE_L, TTokens.SPACE_L), card_shadow, 2))
 	_panel_variation(TTokens.CARD_FLUSH, with_shadow(box(p.surface, p.border, 1, TTokens.RADIUS_L, TTokens.SPACE_XS, TTokens.SPACE_XS), card_shadow, 2))
 	_panel_variation(TTokens.CARD_HOVER, with_shadow(box(p.surface, p.border_strong, 1, TTokens.RADIUS_L, TTokens.SPACE_L, TTokens.SPACE_L), card_shadow + 6, 4))
 	_panel_variation(TTokens.CARD_PRESSED, with_shadow(box(p.surface_2, p.accent, 1, TTokens.RADIUS_L, TTokens.SPACE_L, TTokens.SPACE_L), 2, 1))
 
-	var lv := float(TTokens.SPACE_M)
+	var lv: float = float(TTokens.SPACE_M)
 	_panel_variation(TTokens.LIST_ITEM, box(Color.TRANSPARENT, Color.TRANSPARENT, 0, TTokens.RADIUS_M, TTokens.SPACE_M, lv))
 	_panel_variation(TTokens.LIST_ITEM_HOVER, box(p.surface_2, Color.TRANSPARENT, 0, TTokens.RADIUS_M, TTokens.SPACE_M, lv))
 	_panel_variation(TTokens.LIST_ITEM_PRESSED, box(p.accent_soft, Color.TRANSPARENT, 0, TTokens.RADIUS_M, TTokens.SPACE_M, lv))
 
-	var bar := box(p.surface, p.border, 0, 0, TTokens.SPACE_S, TTokens.SPACE_S)
+	var bar: StyleBoxFlat = box(p.surface, p.border, 0, 0, TTokens.SPACE_S, TTokens.SPACE_S)
 	bar.border_width_bottom = 1
 	_panel_variation(TTokens.APP_BAR, bar)
-	var toolbar := box(p.surface, p.border, 0, 0, TTokens.SPACE_S, TTokens.SPACE_XS)
+	var toolbar: StyleBoxFlat = box(p.surface, p.border, 0, 0, TTokens.SPACE_S, TTokens.SPACE_XS)
 	toolbar.border_width_bottom = 1
 	_panel_variation(TTokens.TOOLBAR, toolbar)
-	var side := box(p.surface, p.border, 0, 0, TTokens.SPACE_L, TTokens.SPACE_L)
+	var side: StyleBoxFlat = box(p.surface, p.border, 0, 0, TTokens.SPACE_L, TTokens.SPACE_L)
 	side.border_width_left = 1
 	_panel_variation(TTokens.SIDEBAR, side)
-	var sheet := with_shadow(box(p.surface, p.border, 0, TTokens.RADIUS_XL, TTokens.SPACE_L, TTokens.SPACE_S), 16, -2)
+	var sheet: StyleBoxFlat = with_shadow(box(p.surface, p.border, 0, TTokens.RADIUS_XL, TTokens.SPACE_L, TTokens.SPACE_S), 16, -2)
 	sheet.corner_radius_bottom_left = 0
 	sheet.corner_radius_bottom_right = 0
 	sheet.border_width_top = 1
@@ -521,7 +521,7 @@ func _panels() -> void:
 
 
 func _line(c: Color, vertical: bool) -> StyleBoxLine:
-	var s := StyleBoxLine.new()
+	var s: StyleBoxLine = StyleBoxLine.new()
 	s.color = c
 	s.thickness = 1
 	s.vertical = vertical
@@ -529,11 +529,11 @@ func _line(c: Color, vertical: bool) -> StyleBoxLine:
 
 
 func _scroll() -> void:
-	var p := palette
+	var p: TPalette = palette
 	for type_name: StringName in [&"VScrollBar", &"HScrollBar"]:
-		var grab := box(Color(p.text, 0.22), Color.TRANSPARENT, 0, TTokens.RADIUS_PILL, 3, 3)
-		var grab_hi := box(Color(p.text, 0.38), Color.TRANSPARENT, 0, TTokens.RADIUS_PILL, 3, 3)
-		var grab_on := box(Color(p.accent, 0.7), Color.TRANSPARENT, 0, TTokens.RADIUS_PILL, 3, 3)
+		var grab: StyleBoxFlat = box(Color(p.text, 0.22), Color.TRANSPARENT, 0, TTokens.RADIUS_PILL, 3, 3)
+		var grab_hi: StyleBoxFlat = box(Color(p.text, 0.38), Color.TRANSPARENT, 0, TTokens.RADIUS_PILL, 3, 3)
+		var grab_on: StyleBoxFlat = box(Color(p.accent, 0.7), Color.TRANSPARENT, 0, TTokens.RADIUS_PILL, 3, 3)
 		for s: StyleBoxFlat in [grab, grab_hi, grab_on]:
 			s.set_expand_margin_all(-2)
 		styles(type_name, {
@@ -544,8 +544,8 @@ func _scroll() -> void:
 
 
 func _lists() -> void:
-	var p := palette
-	var sel := box(p.accent_soft, Color.TRANSPARENT, 0, TTokens.RADIUS_S, TTokens.SPACE_S, TTokens.SPACE_S)
+	var p: TPalette = palette
+	var sel: StyleBoxFlat = box(p.accent_soft, Color.TRANSPARENT, 0, TTokens.RADIUS_S, TTokens.SPACE_S, TTokens.SPACE_S)
 	styles(&"ItemList", {
 		"panel": box(p.surface, p.border, 1, TTokens.RADIUS_M, TTokens.SPACE_XS, TTokens.SPACE_XS),
 		"focus": empty(), "selected": sel, "selected_focus": sel,
@@ -555,11 +555,11 @@ func _lists() -> void:
 	colors(&"ItemList", {"font_color": p.text, "font_selected_color": p.accent_text, "font_hovered_color": p.text, "guide_color": Color.TRANSPARENT})
 	constants(&"ItemList", {"v_separation": TTokens.SPACE_S, "h_separation": TTokens.SPACE_S})
 
-	var tab_v := touch_margin(TTokens.FONT_SMALL, TTokens.TOUCH_MIN)
-	var tab_sel := box(Color.TRANSPARENT, p.accent, 0, 0, TTokens.SPACE_L, tab_v)
+	var tab_v: float = touch_margin(TTokens.FONT_SMALL, TTokens.TOUCH_MIN)
+	var tab_sel: StyleBoxFlat = box(Color.TRANSPARENT, p.accent, 0, 0, TTokens.SPACE_L, tab_v)
 	tab_sel.border_width_bottom = 3
-	var tab_un := box(Color.TRANSPARENT, Color.TRANSPARENT, 0, 0, TTokens.SPACE_L, tab_v)
-	var tab_hover := box(p.surface_2, Color.TRANSPARENT, 0, TTokens.RADIUS_S, TTokens.SPACE_L, tab_v)
+	var tab_un: StyleBoxFlat = box(Color.TRANSPARENT, Color.TRANSPARENT, 0, 0, TTokens.SPACE_L, tab_v)
+	var tab_hover: StyleBoxFlat = box(p.surface_2, Color.TRANSPARENT, 0, TTokens.RADIUS_S, TTokens.SPACE_L, tab_v)
 	for type_name: StringName in [&"TabBar", &"TabContainer"]:
 		styles(type_name, {
 			"tab_selected": tab_sel, "tab_unselected": tab_un, "tab_hovered": tab_hover,
@@ -573,8 +573,8 @@ func _lists() -> void:
 
 
 func _popups() -> void:
-	var p := palette
-	var pop := with_shadow(box(p.surface, p.border, 1, TTokens.RADIUS_M, TTokens.SPACE_XS, TTokens.SPACE_XS), 12, 4)
+	var p: TPalette = palette
+	var pop: StyleBoxFlat = with_shadow(box(p.surface, p.border, 1, TTokens.RADIUS_M, TTokens.SPACE_XS, TTokens.SPACE_XS), 12, 4)
 	styles(&"PopupMenu", {
 		"panel": pop,
 		"hover": box(p.surface_2, Color.TRANSPARENT, 0, TTokens.RADIUS_S, TTokens.SPACE_M, TTokens.SPACE_S),
@@ -593,6 +593,6 @@ func _popups() -> void:
 
 
 func _misc() -> void:
-	var p := palette
+	var p: TPalette = palette
 	colors(&"RichTextLabel", {"default_color": p.text})
 	styles(&"RichTextLabel", {"normal": empty(), "focus": empty()})

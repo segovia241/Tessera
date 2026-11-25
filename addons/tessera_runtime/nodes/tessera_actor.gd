@@ -117,7 +117,7 @@ func position_for_pixel(pixel: Vector2i) -> Vector2:
 
 func create_actor(p_map: TesseraMap) -> TActor:
 	map = p_map
-	var a := TActor.new(cell_from_position(), facing)
+	var a: TActor = TActor.new(cell_from_position(), facing)
 	a.id = actor_id
 	a.size = footprint
 	a.elevation = elevation
@@ -153,7 +153,7 @@ static func z_for_elevation(e: int) -> int:
 
 
 func _make_controller(seed: int) -> TController:
-	var steps := PackedInt32Array()
+	var steps: PackedInt32Array = PackedInt32Array()
 	for i: int in route.length():
 		var d: int = TDir.from_letter(route[i])
 		if d != TDir.NONE:
@@ -230,7 +230,7 @@ func _apply_frame(dir: int, column: int, jump: int) -> void:
 	_sprite.texture = sheet
 	if sheet == null:
 		return
-	var frame_size := Vector2i(sheet.get_width() / 3, sheet.get_height() / 4)
+	var frame_size: Vector2i = Vector2i(sheet.get_width() / 3, sheet.get_height() / 4)
 	var row: int = clampi(dir - 1, 0, 3)
 	_sprite.frame = row * 3 + column
 	_sprite.position = Vector2(-frame_size.x / 2, -frame_size.y + jump)

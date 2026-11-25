@@ -6,11 +6,11 @@ static func grid_from_rows(rows: PackedStringArray, tile_size: int = 16) -> TMap
 	var width: int = 0
 	for row: String in rows:
 		width = maxi(width, row.length())
-	var grid := TMapGrid.new(Vector2i(width, rows.size()), tile_size)
+	var grid: TMapGrid = TMapGrid.new(Vector2i(width, rows.size()), tile_size)
 	for y: int in rows.size():
 		var row: String = rows[y]
 		for x: int in row.length():
-			var c := Vector2i(x, y)
+			var c: Vector2i = Vector2i(x, y)
 			match row[x]:
 				"#":
 					grid.set_cell(c, true, 3, TBehavior.NORMAL)

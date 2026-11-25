@@ -21,7 +21,7 @@ var _tab_body: VBoxContainer
 func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 	super(p_app)
 	project = p_project
-	var column := TUi.vbox(0)
+	var column: VBoxContainer = TUi.vbox(0)
 	column.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(column)
 	app_bar = TAppBar.new()
@@ -29,7 +29,7 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 	app_bar.title = String(project.get("name", "APP_EDITOR_PROJECT"))
 	app_bar.subtitle = TUi.pretty_path(String(project.get("path", "")))
 	app_bar.back_pressed.connect(func() -> void: app.pop_screen())
-	var play := app_bar.add_action(&"play", "APP_EDITOR_PLAY")
+	var play: TIconButton = app_bar.add_action(&"play", "APP_EDITOR_PLAY")
 	play.disabled = true
 	if not TProjectService.is_mobile():
 		app_bar.add_action(&"folder", "APP_EDITOR_SHOW_FOLDER").pressed.connect(func() -> void:
@@ -44,7 +44,7 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 	map_canvas = TMapCanvas.new()
 	map_canvas.set_anchors_preset(Control.PRESET_FULL_RECT)
 	split.main_area.add_child(map_canvas)
-	var empty := TEmptyState.new()
+	var empty: TEmptyState = TEmptyState.new()
 	empty.icon_name = &"map"
 	empty.title = "APP_EDITOR_NO_MAPS"
 	empty.message = "APP_EDITOR_NO_MAPS_MESSAGE"
@@ -55,7 +55,7 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 	tab_entries.assign(BUILTIN_TABS)
 	if app != null and app.modules != null:
 		tab_entries.append_array(app.modules.editor_tabs())
-	var names := PackedStringArray()
+	var names: PackedStringArray = PackedStringArray()
 	for t: Dictionary in tab_entries:
 		names.append(String(t.get("title", "")))
 	tabs = TSegmented.new()
@@ -71,14 +71,14 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 func _show_tab(index: int) -> void:
 	for child: Node in _tab_body.get_children():
 		child.queue_free()
-	var entry := tab_entries[index]
+	var entry: Dictionary = tab_entries[index]
 	var panel: Control = null
 	if entry.has("module") and app != null:
-		var module := app.modules.get_module(StringName(entry["module"]))
+		var module: TAppModule = app.modules.get_module(StringName(entry["module"]))
 		if module != null:
 			panel = module.create_editor_panel(StringName(entry["id"]), String(project.get("path", "")))
 	if panel == null:
-		var empty := TEmptyState.new()
+		var empty: TEmptyState = TEmptyState.new()
 		empty.icon_name = StringName(entry.get("icon", &"tiles"))
 		empty.title = String(entry.get("title", ""))
 		empty.message = "APP_EDITOR_NOTHING"
@@ -88,7 +88,7 @@ func _show_tab(index: int) -> void:
 
 
 func open_controls() -> TProjectControlsScreen:
-	var screen := TProjectControlsScreen.new(app, project)
+	var screen: TProjectControlsScreen = TProjectControlsScreen.new(app, project)
 	if app != null:
 		app.push_screen(screen)
 	return screen
