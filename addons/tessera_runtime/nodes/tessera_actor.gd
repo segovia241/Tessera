@@ -1,0 +1,208 @@
+@tool
+class_name TesseraActor
+extends Node2D
+## A character on a TesseraMap. Its origin sits on the bottom center of its anchor cell, so a
+## y-sorted parent draws actors in the right order. The sheet has 3 columns (idle, step 1, step 2)
+## and 4 rows (down, up, left, right).
+
+enum Movement { FACE, LOOK_AROUND, WANDER, BACK_AND_FORTH, ROTATE, ROUTE }
+
+## Character sheet: 3 columns by 4 rows of equal frames.
+@export var sheet: Texture2D:
+	set(value):
+		sheet = value
+		_refresh_editor()
+## Direction the character faces when the map starts.
+@export_enum("Down:1", "Up:2", "Left:3", "Right:4") var facing: int = TDir.DOWN:
+	set(value):
+		facing = value
+		_refresh_editor()
+## Collision footprint in cells, growing right and up from the anchor cell.
+@export var footprint: Vector2i = Vector2i.ONE:
+	set(value):
+		footprint = Vector2i(maxi(value.x, 1), maxi(value.y, 1))
+		_refresh_editor()
+## Starting elevation. -1 takes it from the map cell.
+@export_range(-1, 15) var elevation: int = -1
+## Solid actors block others and are blocked by them.
+@export var solid: bool = true
+## Fixed actor id, useful for scripts and networking. 0 assigns one automatically.
+@export var actor_id: int = 0
+
+@export_group("Movement")
+## How the character moves on its own.
+@export var movement: Movement = Movement.FACE
+## How far it may go from its starting cell on each axis. -1 means no limit.
+@export var walk_area: Vector2i = Vector2i(-1, -1)
+## Directions used by Look around and Wander.
+@export_flags("Down", "Up", "Left", "Right") var directions: int = 15
+## Route steps as letters U, D, L, R (for Route), or the first letter is the starting direction
+## for Back and forth (defaults to the facing direction).
+@export var route: String = ""
+## Rotate turns clockwise when on, counterclockwise when off.
+@export var clockwise: bool = true
+## Step speed for its own movement.
+@export_enum("Walk slow:0", "Walk:1", "Run:2") var speed: int = TMotion.WALK
+
+var actor: TActor
+var map: TesseraMap
+
+var _sprite: Sprite2D
+
+
+func _ready() -> void:
+	_ensure_sprite()
+	if Engine.is_editor_hint():
+		set_notify_transform(true)
+		_refresh_editor()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSFORM_CHANGED and Engine.is_editor_hint():
+		_snap_to_grid()
+
+
+func _exit_tree() -> void:
+	if not Engine.is_editor_hint() and map != null:
+		map.unregister_actor_node(self)
+
+
+func find_map() -> TesseraMap:
+	var node: Node = get_parent()
+	while node != null:
+		if node is TesseraMap:
+			return node as TesseraMap
+		node = node.get_parent()
+	return null
+
+
+func tile_size() -> int:
+	var m: TesseraMap = map if map != null else find_map()
+	return m.get_tile_size() if m != null else 16
+
+
+func cell_from_position() -> Vector2i:
+	var m: TesseraMap = map if map != null else find_map()
+	var p: Vector2 = m.to_local(global_position) if m != null else position
+	var t: int = tile_size()
+	var left: float = p.x - (footprint.x * t) / 2.0
+	return Vector2i(floori((left + t / 2.0) / t), floori((p.y - 1.0) / t))
+
+
+func position_for_pixel(pixel: Vector2i) -> Vector2:
+	var t: int = tile_size()
+	return Vector2(pixel) + Vector2((footprint.x * t) / 2.0, t)
+
+
+func create_actor(p_map: TesseraMap) -> TActor:
+	map = p_map
+	var a := TActor.new(cell_from_position(), facing)
+	a.id = actor_id
+	a.size = footprint
+	a.elevation = elevation
+	a.walk_area = walk_area
+	a.solid = solid
+	a.controller = _make_controller(p_map.world_seed * 7919 + actor_id * 31 + a.cell.x * 1031 + a.cell.y)
+	return a
+
+
+func bind(p_map: TesseraMap, p_actor: TActor) -> void:
+	map = p_map
+	actor = p_actor
+
+
+func sync_view() -> void:
+	if actor == null or map == null:
+		return
+	var p: Vector2 = position_for_pixel(actor.pixel)
+	global_position = map.to_global(p)
+	_ensure_sprite()
+	_apply_frame(actor.facing, _step_column(), actor.jump_offset)
+	z_index = z_for_elevation(actor.draw_elevation)
+
+
+static func z_for_elevation(e: int) -> int:
+	if e >= 13 and e <= 14:
+		return 3
+	if e >= 4 and e <= 12 and e % 2 == 0:
+		return 2
+	return 0
+
+
+func _make_controller(seed: int) -> TController:
+	var dirs := PackedInt32Array()
+	for d: int in range(TDir.DOWN, TDir.RIGHT + 1):
+		if directions & (1 << (d - 1)):
+			dirs.append(d)
+	var steps := PackedInt32Array()
+	for i: int in route.length():
+		var d: int = TDir.from_letter(route[i])
+		if d != TDir.NONE:
+			steps.append(d)
+	var c: TNpcController
+	match movement:
+		Movement.FACE:
+			return null
+		Movement.LOOK_AROUND:
+			c = TNpcController.new(TNpcController.LOOK_AROUND, seed, dirs)
+		Movement.WANDER:
+			c = TNpcController.new(TNpcController.WANDER, seed, dirs)
+		Movement.BACK_AND_FORTH:
+			var first: int = steps[0] if not steps.is_empty() else facing
+			c = TNpcController.new(TNpcController.BACK_AND_FORTH, seed, PackedInt32Array([first]))
+		Movement.ROTATE:
+			c = TNpcController.new(TNpcController.ROTATE, seed)
+			c.clockwise = clockwise
+		Movement.ROUTE:
+			c = TNpcController.new(TNpcController.ROUTE, seed, steps)
+	if c != null:
+		c.speed = speed
+	return c
+
+
+func _step_column() -> int:
+	if actor == null or not actor.is_moving() or actor.sliding:
+		return 0
+	var length: int = actor.motion_length()
+	if actor.motion_frame <= length / 2:
+		return 1 + (actor.step_count & 1)
+	return 0
+
+
+func _ensure_sprite() -> void:
+	if _sprite != null:
+		return
+	_sprite = Sprite2D.new()
+	_sprite.centered = false
+	_sprite.hframes = 3
+	_sprite.vframes = 4
+	add_child(_sprite, false, Node.INTERNAL_MODE_FRONT)
+
+
+func _apply_frame(dir: int, column: int, jump: int) -> void:
+	_sprite.texture = sheet
+	if sheet == null:
+		return
+	var frame_size := Vector2i(sheet.get_width() / 3, sheet.get_height() / 4)
+	var row: int = clampi(dir - 1, 0, 3)
+	_sprite.frame = row * 3 + column
+	_sprite.position = Vector2(-frame_size.x / 2, -frame_size.y + jump)
+
+
+func _refresh_editor() -> void:
+	if not is_inside_tree():
+		return
+	_ensure_sprite()
+	_apply_frame(facing, 0, 0)
+
+
+func _snap_to_grid() -> void:
+	var m: TesseraMap = find_map()
+	if m == null:
+		return
+	var t: int = m.get_tile_size()
+	var snapped: Vector2 = m.to_global(position_for_pixel(cell_from_position() * t))
+	if not global_position.is_equal_approx(snapped):
+		set_notify_transform(false)
+		global_position = snapped
+		set_notify_transform(true)

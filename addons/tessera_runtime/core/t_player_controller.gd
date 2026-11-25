@@ -1,0 +1,138 @@
+class_name TPlayerController
+extends TController
+## Input-agnostic player movement. Each tick, set `held_dir` and `run_held` (or call set_input)
+## before TWorld.tick. Changing direction while standing turns in place; walking into an obstacle
+## walks in place slowly and emits TWorld.bumped; ledges are jumped; special collision results are
+## passed to handlers registered with register_special.
+
+const NOT_MOVING := 0
+const TURN_DIRECTION := 1
+const MOVING := 2
+
+var held_dir: int = TDir.NONE
+var run_held: bool = false
+var can_run: bool = true
+var locked: bool = false
+var walk_speed: int = TMotion.WALK
+var run_speed: int = TMotion.RUN
+var swim_speed: int = TMotion.FAST
+var slide_speed: int = TMotion.FAST
+var turn_speed: int = TMotion.IN_PLACE_FAST
+var bump_speed: int = TMotion.IN_PLACE_SLOW
+var running_state: int = NOT_MOVING
+var controllable: bool = true
+
+var _special_handlers: Dictionary[int, Callable] = {}
+
+
+func _init() -> void:
+	register_special(TCollision.LEDGE_JUMP, _handle_ledge_jump)
+	register_special(TCollision.LEAVE_WATER, _handle_leave_water)
+
+
+func set_input(dir: int, run: bool) -> void:
+	held_dir = dir if TDir.is_valid(dir) else TDir.NONE
+	run_held = run
+
+
+func register_special(result: int, handler: Callable) -> void:
+	_special_handlers[result] = handler
+
+
+func unregister_special(result: int) -> void:
+	_special_handlers.erase(result)
+
+
+func has_special(result: int) -> bool:
+	return _special_handlers.has(result)
+
+
+func update(world: TWorld, actor: TActor) -> void:
+	var direction: int = TDir.NONE if locked else held_dir
+	if actor.is_moving():
+		if actor.motion != bump_speed or not _try_interrupt_bump(world, actor, direction):
+			return
+	if _try_forced_movement(world, actor):
+		return
+	if direction == TDir.NONE:
+		running_state = NOT_MOVING
+	elif direction != actor.movement_dir and running_state != MOVING:
+		running_state = TURN_DIRECTION
+		world.force_step(actor, direction, turn_speed)
+	else:
+		running_state = MOVING
+		_moving(world, actor, direction)
+	if running_state == MOVING:
+		controllable = false
+
+
+func handle_result(world: TWorld, actor: TActor, dir: int, result: int) -> bool:
+	var handler: Callable = _special_handlers.get(result, Callable())
+	if handler.is_valid():
+		return handler.call(self, world, actor, dir)
+	return false
+
+
+func _try_interrupt_bump(world: TWorld, actor: TActor, direction: int) -> bool:
+	if direction == TDir.NONE:
+		return false
+	if direction != actor.movement_dir or world.check_move(actor, direction) == TCollision.NONE:
+		world.cancel_motion(actor)
+		return true
+	return false
+
+
+func _moving(world: TWorld, actor: TActor, direction: int) -> void:
+	var result: int = world.resolve_move(actor, direction)
+	if result != TCollision.NONE:
+		if TCollision.is_special(result) and handle_result(world, actor, direction, result):
+			return
+		world.bump(actor, direction, result, bump_speed)
+		return
+	actor.sliding = false
+	if actor.swimming:
+		world.force_step(actor, direction, swim_speed)
+	elif run_held and can_run and not (world.grid.behavior_flags_at(actor.cell) & TBehavior.F_NO_RUN):
+		world.force_step(actor, direction, run_speed)
+	else:
+		world.force_step(actor, direction, walk_speed)
+
+
+func _try_forced_movement(world: TWorld, actor: TActor) -> bool:
+	if controllable:
+		return false
+	var behavior: int = world.grid.behavior_at(actor.cell)
+	var f: int = TBehavior.flags(behavior)
+	var dir: int = TDir.NONE
+	var speed: int = walk_speed
+	var slide: bool = false
+	if f & TBehavior.F_SLIDE:
+		dir = actor.movement_dir
+		speed = slide_speed
+		slide = true
+	elif f & TBehavior.F_FORCE:
+		dir = TBehavior.force_dir(behavior)
+	if not TDir.is_valid(dir):
+		actor.sliding = false
+		return false
+	var result: int = world.resolve_move(actor, dir)
+	if result != TCollision.NONE:
+		actor.sliding = false
+		if TCollision.is_special(result) and handle_result(world, actor, dir, result):
+			running_state = MOVING
+			return true
+		return false
+	running_state = MOVING
+	actor.sliding = slide
+	world.force_step(actor, dir, speed)
+	return true
+
+
+func _handle_ledge_jump(_controller: TPlayerController, world: TWorld, actor: TActor, dir: int) -> bool:
+	world.force_step(actor, dir, TMotion.JUMP_FAR)
+	return true
+
+
+func _handle_leave_water(_controller: TPlayerController, world: TWorld, actor: TActor, dir: int) -> bool:
+	world.force_step(actor, dir, TMotion.HOP)
+	return true

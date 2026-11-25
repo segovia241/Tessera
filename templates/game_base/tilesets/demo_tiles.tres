@@ -1,0 +1,57 @@
+[gd_resource type="TileSet" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tiles.png" id="1_3suv2"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bqny0"]
+texture = ExtResource("1_3suv2")
+0:0/0 = 0
+0:0/0/custom_data_1 = 3
+1:0/0 = 0
+1:0/0/custom_data_1 = 3
+2:0/0 = 0
+2:0/0/custom_data_1 = 3
+2:0/0/custom_data_2 = "tall_grass"
+3:0/0 = 0
+3:0/0/custom_data_0 = true
+3:0/0/custom_data_1 = 3
+4:0/0 = 0
+4:0/0/custom_data_1 = 3
+4:0/0/custom_data_2 = "water"
+5:0/0 = 0
+5:0/0/custom_data_1 = 3
+5:0/0/custom_data_2 = "ledge_down"
+6:0/0 = 0
+6:0/0/custom_data_0 = true
+6:0/0/custom_data_1 = 3
+7:0/0 = 0
+7:0/0/custom_data_1 = 3
+0:1/0 = 0
+0:1/0/custom_data_1 = 4
+1:1/0 = 0
+1:1/0/custom_data_0 = true
+1:1/0/custom_data_1 = 3
+2:1/0 = 0
+3:1/0 = 0
+3:1/0/custom_data_1 = 3
+3:1/0/custom_data_2 = "ice"
+4:1/0 = 0
+4:1/0/custom_data_1 = 3
+4:1/0/custom_data_2 = "wall_up"
+5:1/0 = 0
+5:1/0/custom_data_1 = 3
+5:1/0/custom_data_2 = "ledge_left"
+6:1/0 = 0
+6:1/0/custom_data_1 = 3
+6:1/0/custom_data_2 = "ledge_right"
+7:1/0 = 0
+7:1/0/custom_data_0 = true
+7:1/0/custom_data_1 = 3
+
+[resource]
+custom_data_layer_0/name = "blocked"
+custom_data_layer_0/type = 1
+custom_data_layer_1/name = "elevation"
+custom_data_layer_1/type = 2
+custom_data_layer_2/name = "behavior"
+custom_data_layer_2/type = 4
+sources/0 = SubResource("TileSetAtlasSource_bqny0")

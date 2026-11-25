@@ -42,35 +42,66 @@ The three areas (core, ui/app, net) meet only through these names. Changing them
 this file.
 
 ### `TDir` (`core/t_dir.gd`)
-Constants `NONE = 0, DOWN = 1, UP = 2, LEFT = 3, RIGHT = 4` (the order of pokeemerald's `DIR_*`).
-Static `vector(dir) -> Vector2i`, `opposite(dir) -> int`, `from_vector(v) -> int`.
+Constants `NONE = 0, DOWN = 1, UP = 2, LEFT = 3, RIGHT = 4`.
+Static `vector(dir) -> Vector2i`, `opposite(dir) -> int`, `from_vector(v) -> int`, plus `is_valid`,
+`clockwise`, `counterclockwise`, `toward(from, to)`, `from_letter("U")`.
 
 ### `TCollision` (`core/t_collision.gd`)
-Bit flags returned by collision checks, modeled on B2W2's `ActorRouteCollCheckCore`, evaluated with
-pokeemerald's priorities:
-`NONE = 0, OUT_OF_RANGE = 1, BLOCKED = 2, ACTOR = 4, HEIGHT = 8, OUT_OF_BOUNDS = 16`.
-Special results that the player controller turns into actions: `LEDGE_JUMP`, and room for more
-(`STOP_SURF`, ...) as separate constants above the flag range.
+Bit flags returned by collision checks, all conditions combined with OR:
+`NONE = 0, OUT_OF_RANGE = 1, BLOCKED = 2, ACTOR = 4, HEIGHT = 8, OUT_OF_BOUNDS = 16, BUSY = 32`
+(`BUSY`: the actor is already in a motion). `primary(flags)` picks the one to react to, in the order
+out of range, out of bounds, blocked, height, actor.
+Special results (values, not flags) start at `SPECIAL = 256`: `LEDGE_JUMP = 256`,
+`LEAVE_WATER = 257`. Modules use ids from `CUSTOM_START = 512`.
+
+### `TBehavior` (`core/t_behavior.gd`)
+Registry of tile behaviors: `register(id, name, flags)`, `flags(id)`, `id_of(name)`, `name_of(id)`,
+`from_value(int or String)`. Built-in ids 0..20 (normal, tall_grass, water, no_run, ice, ledge_*,
+wall_*, force_*); modules register ids from `CUSTOM_START = 64`. Unknown ids act as normal tiles.
+
+### `TMotion` (`core/t_motion.gd`)
+Motion ids, used as the `speed` argument of steps: `WALK_SLOW, WALK, RUN, FAST, CURRENT, FASTER,
+FASTEST, JUMP, JUMP_FAR, JUMP_IN_PLACE, HOP, IN_PLACE_SLOW, IN_PLACE, IN_PLACE_FAST,
+IN_PLACE_FASTER`. Static `length`, `cells`, `is_in_place`, `is_jump`; per tile size tables from
+`for_tile_size(size)`.
 
 ### `TMapGrid` (`core/t_map_grid.gd`)
-Size, tile size, and per-cell packed data: collision (passable/blocked), elevation (0 transition,
-1..14 levels, 15 multi-level bridge), behavior id (ledges, directional blocks, water, grass...).
-`is_inside(cell)`, `is_blocked(cell)`, `elevation_at(cell)`, `behavior_at(cell)`.
+`rect` (cells, may start at a negative origin), `size`, `tile_size`, and per-cell packed data:
+blocked flag, elevation (0 transition, 1..14 levels, 15 multi-level bridge), behavior id.
+`is_inside(cell)`, `is_blocked(cell)`, `elevation_at(cell)`, `behavior_at(cell)`, `set_cell(...)`.
 Built from a scene by `TesseraMap`, or by code in tests.
 
 ### `TActor` (`core/t_actor.gd`)
-Grid state of one character: `id: int`, `cell`, `previous_cell`, `facing`, `elevation`,
-`size: Vector2i` (collision footprint, default 1x1), `walk_area` (range around `home_cell`, -1 = no
-limit), `is_moving()`, pixel position, current motion. Occupies `cell` and `previous_cell` while a step
-is in progress.
+Grid state of one character: `id: int`, `cell`, `previous_cell`, `home_cell`, `facing`, `elevation`,
+`size: Vector2i` (collision footprint growing right and up from `cell`, default 1x1), `walk_area`
+(range around `home_cell` per axis, -1 = no limit), `solid`, `swimming`, `controller`,
+`components`, `is_moving()`, `pixel` (top-left of the anchor cell plus motion offset),
+`jump_offset`, current `motion`, `motion_frame`, `motion_from`, `motion_to`. Occupies `cell` and
+`previous_cell` while a step is in progress.
+
+### `TController` (`core/t_controller.gd`), `TActorComponent` (`core/t_actor_component.gd`)
+`TController.update(world, actor)` runs once per tick before the actor's motion advances.
+`TPlayerController` (held direction + run flag in, steps out) and `TNpcController` (data-driven
+movement types) extend it. An actor without a controller only moves through `try_step` /
+`force_step`: that is how remote (replicated) actors work. Components add per-actor data and
+hooks (`tick`, `on_step_started`, `on_step_finished`) without subclassing `TActor`.
 
 ### `TWorld` (`core/t_world.gd`)
 Owns one `TMapGrid` and its actors. `add_actor(actor)`, `remove_actor(id)`, `get_actor(id)`,
-`check_move(actor, dir) -> int` (TCollision flags), `try_step(actor, dir, speed) -> int` (starts the
-step when the result is `NONE`), `force_step(actor, dir, speed)` (for replicated steps already
-validated by the authority), `tick()` (advances every actor one 60 Hz frame).
+`check_move(actor, dir) -> int` (TCollision flags), `try_step(actor, dir, speed) -> int` (validates
+any motion with `check_step` and starts it when the result is `NONE`), `force_step(actor, dir, speed)`
+(for replicated steps already validated by the authority; a motion still in progress is completed
+instantly first), `tick()` (advances every actor one 60 Hz frame).
+Also: `check_step(actor, dir, speed)` (the authority's validation), `resolve_move(actor, dir)` (flags
+or a special result), `register_move_resolver(callable)`, `face(actor, dir)`, `bump(...)`,
+`cancel_motion(actor)`, `place_actor(actor, cell)`, `actor_at(cell)`, `interact(actor)`.
 Occupancy is a `Dictionary` keyed by cell, updated when steps start and end.
-Signals: `step_started(actor, from_cell, dir, speed)`, `step_finished(actor)`, `bumped(actor, dir, flags)`.
+Signals: `step_started(actor, from_cell, dir, speed)` (every motion, including turns and bumps in
+place), `step_finished(actor)`, `bumped(actor, dir, flags)`, `turned(actor, dir)`,
+`cell_entered(actor, cell, behavior)`, `interacted(actor, target, cell)`, `actor_added(actor)`,
+`actor_removed(actor)`.
+
+Details and rationale: `docs/dev/CORE.md`.
 
 ## Multiplayer model
 

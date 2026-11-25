@@ -1,0 +1,241 @@
+@tool
+class_name TesseraMap
+extends Node2D
+## A grid map. Paint it with child TileMapLayer nodes whose TileSet has the custom data layers
+## `blocked` (bool), `elevation` (int) and `behavior` (String or int). An optional TileMapLayer named
+## "Collision" overrides those values per cell and is hidden in game. TileMapLayers with a z_index
+## above 0 are treated as decoration drawn over actors and do not affect the grid. TesseraActor
+## nodes anywhere below this node are registered when the map starts.
+
+signal map_ready
+signal actor_interacted(actor_node: TesseraActor, target_node: TesseraActor, cell: Vector2i)
+
+const COLLISION_LAYER_NAME := "Collision"
+const DATA_BLOCKED := "blocked"
+const DATA_ELEVATION := "elevation"
+const DATA_BEHAVIOR := "behavior"
+
+## Elevation of cells whose tiles define none. 3 is the usual ground level.
+@export_range(0, 15) var default_elevation: int = TMapGrid.ELEVATION_DEFAULT
+## Seed for NPC randomness. Equal seeds give equal NPC movement on every peer.
+@export var world_seed: int = 0
+## Advance the world every physics tick. Turn off to drive TWorld.tick yourself.
+@export var auto_tick: bool = true
+## Layer that overrides collision data. Empty uses a child TileMapLayer named "Collision".
+@export var collision_layer: TileMapLayer
+## Keep the collision override layer visible while the game runs.
+@export var show_collision_in_game: bool = false
+## Draw blocked cells, elevations and behaviors over the map in the editor.
+@export var show_collision_overlay: bool = false:
+	set(value):
+		show_collision_overlay = value
+		_update_overlay()
+
+var grid: TMapGrid
+var world: TWorld
+
+var _actor_nodes: Array[TesseraActor] = []
+var _players: Array[TesseraPlayer] = []
+var _nodes_by_id: Dictionary[int, TesseraActor] = {}
+var _overlay: Node2D
+
+
+func _ready() -> void:
+	if Engine.is_editor_hint():
+		_update_overlay()
+		return
+	build()
+
+
+func build() -> void:
+	grid = build_grid()
+	world = TWorld.new(grid, world_seed)
+	world.interacted.connect(_on_interacted)
+	var col: TileMapLayer = find_collision_layer()
+	if col != null and not show_collision_in_game:
+		col.visible = false
+	var nodes: Array[TesseraActor] = []
+	_collect_actor_nodes(self, nodes)
+	for node: TesseraActor in nodes:
+		register_actor_node(node)
+	map_ready.emit()
+
+
+func get_tile_size() -> int:
+	if grid != null:
+		return grid.tile_size
+	var layers: Array[TileMapLayer] = []
+	_collect_layers(self, layers)
+	for layer: TileMapLayer in layers:
+		if layer.tile_set != null:
+			return layer.tile_set.tile_size.x
+	return 16
+
+
+func find_collision_layer() -> TileMapLayer:
+	if collision_layer != null:
+		return collision_layer
+	return find_child(COLLISION_LAYER_NAME, true, false) as TileMapLayer
+
+
+func build_grid() -> TMapGrid:
+	var layers: Array[TileMapLayer] = []
+	_collect_layers(self, layers)
+	var col: TileMapLayer = find_collision_layer()
+	var area := Rect2i()
+	var first: bool = true
+	for layer: TileMapLayer in layers:
+		var used: Rect2i = layer.get_used_rect()
+		if used.size == Vector2i.ZERO:
+			continue
+		area = used if first else area.merge(used)
+		first = false
+	if first:
+		area = Rect2i(0, 0, 1, 1)
+	var g := TMapGrid.new(area.size, get_tile_size_from(layers), area.position, default_elevation)
+	for layer: TileMapLayer in layers:
+		if layer != col and layer.z_index <= 0:
+			_apply_layer(g, layer, false)
+	if col != null:
+		_apply_layer(g, col, true)
+	return g
+
+
+func register_actor_node(node: TesseraActor) -> TActor:
+	if world == null or _actor_nodes.has(node):
+		return node.actor
+	var actor: TActor = node.create_actor(self)
+	if world.add_actor(actor) == null:
+		return null
+	node.bind(self, actor)
+	_actor_nodes.append(node)
+	_nodes_by_id[actor.id] = node
+	if node is TesseraPlayer:
+		_players.append(node as TesseraPlayer)
+	node.sync_view()
+	return actor
+
+
+func unregister_actor_node(node: TesseraActor) -> void:
+	if not _actor_nodes.has(node):
+		return
+	_actor_nodes.erase(node)
+	if node is TesseraPlayer:
+		_players.erase(node as TesseraPlayer)
+	if node.actor != null:
+		_nodes_by_id.erase(node.actor.id)
+		if world != null:
+			world.remove_actor(node.actor.id)
+
+
+func node_for_actor(actor: TActor) -> TesseraActor:
+	if actor == null:
+		return null
+	return _nodes_by_id.get(actor.id)
+
+
+func cell_to_local(cell: Vector2i) -> Vector2:
+	return Vector2(cell * get_tile_size())
+
+
+func local_to_cell(point: Vector2) -> Vector2i:
+	var t: float = get_tile_size()
+	return Vector2i(floori(point.x / t), floori(point.y / t))
+
+
+func tick() -> void:
+	for player: TesseraPlayer in _players:
+		player.poll_input()
+	world.tick()
+	for node: TesseraActor in _actor_nodes:
+		node.sync_view()
+
+
+func _physics_process(_delta: float) -> void:
+	if Engine.is_editor_hint() or world == null or not auto_tick:
+		return
+	tick()
+
+
+func _on_interacted(actor: TActor, target: TActor, cell: Vector2i) -> void:
+	actor_interacted.emit(node_for_actor(actor), node_for_actor(target), cell)
+
+
+static func get_tile_size_from(layers: Array[TileMapLayer]) -> int:
+	for layer: TileMapLayer in layers:
+		if layer.tile_set != null:
+			return layer.tile_set.tile_size.x
+	return 16
+
+
+static func _apply_layer(g: TMapGrid, layer: TileMapLayer, override: bool) -> void:
+	for cell: Vector2i in layer.get_used_cells():
+		var data: TileData = layer.get_cell_tile_data(cell)
+		if data == null:
+			continue
+		var blocked: bool = g.is_blocked(cell)
+		var elevation: int = g.elevation_at(cell)
+		var behavior: int = g.behavior_at(cell)
+		if data.has_custom_data(DATA_BLOCKED):
+			var b: bool = bool(data.get_custom_data(DATA_BLOCKED))
+			blocked = b if override else (blocked or b)
+		if data.has_custom_data(DATA_ELEVATION):
+			elevation = clampi(int(data.get_custom_data(DATA_ELEVATION)), 0, 15)
+		if data.has_custom_data(DATA_BEHAVIOR):
+			var id: int = TBehavior.from_value(data.get_custom_data(DATA_BEHAVIOR))
+			if id != TBehavior.NORMAL:
+				behavior = id
+		g.set_cell(cell, blocked, elevation, behavior)
+
+
+func _collect_layers(node: Node, out: Array[TileMapLayer]) -> void:
+	for child: Node in node.get_children():
+		if child is TileMapLayer:
+			out.append(child as TileMapLayer)
+		if not (child is TesseraMap):
+			_collect_layers(child, out)
+
+
+func _collect_actor_nodes(node: Node, out: Array[TesseraActor]) -> void:
+	for child: Node in node.get_children():
+		if child is TesseraActor:
+			out.append(child as TesseraActor)
+		if not (child is TesseraMap):
+			_collect_actor_nodes(child, out)
+
+
+func _update_overlay() -> void:
+	if not Engine.is_editor_hint() or not is_inside_tree():
+		return
+	if _overlay == null:
+		_overlay = Node2D.new()
+		_overlay.z_index = 100
+		_overlay.draw.connect(_draw_overlay)
+		add_child(_overlay, false, Node.INTERNAL_MODE_BACK)
+		var layers: Array[TileMapLayer] = []
+		_collect_layers(self, layers)
+		for layer: TileMapLayer in layers:
+			if not layer.changed.is_connected(_overlay.queue_redraw):
+				layer.changed.connect(_overlay.queue_redraw)
+	_overlay.visible = show_collision_overlay
+	_overlay.queue_redraw()
+
+
+func _draw_overlay() -> void:
+	if not show_collision_overlay:
+		return
+	var g: TMapGrid = build_grid()
+	var t: int = g.tile_size
+	var font: Font = ThemeDB.fallback_font
+	for y: int in range(g.rect.position.y, g.rect.end.y):
+		for x: int in range(g.rect.position.x, g.rect.end.x):
+			var c := Vector2i(x, y)
+			var r := Rect2(Vector2(c * t), Vector2(t, t))
+			if g.is_blocked(c):
+				_overlay.draw_rect(r, Color(1, 0, 0, 0.35))
+			elif g.behavior_at(c) != TBehavior.NORMAL:
+				_overlay.draw_rect(r, Color(0, 0.6, 1, 0.3))
+			var e: int = g.elevation_at(c)
+			if e != default_elevation:
+				_overlay.draw_string(font, r.position + Vector2(2, t - 3), str(e), HORIZONTAL_ALIGNMENT_LEFT,
+					-1, maxi(t / 2, 6), Color.YELLOW)
