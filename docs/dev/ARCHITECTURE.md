@@ -88,7 +88,7 @@ New files go in the folder of their system. Tests mirror the runtime and app are
 ## Modules
 
 Tessera has a generic `rpg` module and an optional `pokebw2` module that depends on it. The module
-is chosen at build time: there are two exports (with and without `pokebw2`), never a runtime toggle. Rules and extension points: `docs/dev/MODULES.md`.
+is chosen at build time: there are two exports (with and without `pokebw2`), never a runtime toggle. Rules and extension points: `docs/dev/MODULES.md`. Planned work for the `pokebw2` module: `docs/dev/POKEBW2_ROADMAP.md`.
 
 ## Core contract
 
