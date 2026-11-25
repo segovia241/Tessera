@@ -130,7 +130,7 @@ func _build_buttons_page(body: VBoxContainer) -> Control:
 		slots.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(slots)
 		for slot: int in TProjectInput.SLOTS:
-			var b: Button = TUi.button("-", TTokens.SECONDARY_BUTTON)
+			var b: Button = TUi.button("-", TTokens.SLOT_BUTTON)
 			b.custom_minimum_size.x = SLOT_WIDTH
 			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			b.clip_text = true

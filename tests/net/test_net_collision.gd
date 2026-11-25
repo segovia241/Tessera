@@ -108,14 +108,20 @@ func run() -> void:
 	_teardown()
 
 
+func _release(p: Peer) -> void:
+	for obj: Object in [p.session, p.sync, p.world]:
+		if obj == null:
+			continue
+		for sig: Dictionary in obj.get_signal_list():
+			for c: Dictionary in obj.get_signal_connection_list(sig.name):
+				obj.disconnect(sig.name, c.callable)
+	p.sync.dispose()
+	p.session.leave()
+
+
 func _teardown() -> void:
 	for p: Peer in peers:
-		for obj: Object in [p.session, p.sync]:
-			for sig: Dictionary in obj.get_signal_list():
-				for c: Dictionary in obj.get_signal_connection_list(sig.name):
-					obj.disconnect(sig.name, c.callable)
-		p.sync.dispose()
-		p.session.leave()
+		_release(p)
 	peers.clear()
 	host = null
 	hub = null
@@ -933,8 +939,7 @@ func _test_drop_mid_step() -> void:
 			check_eq(p.world.occupants(cell).size(), 0, "cell %s is released on peer %d after a drop" % [str(cell), p.session.local_peer_id()])
 	peers.erase(b)
 	_converged("drop mid-step")
-	b.sync.dispose()
-	b.session.leave()
+	_release(b)
 	_teardown()
 
 
@@ -1102,8 +1107,7 @@ func _test_pass_disconnect_stacked() -> void:
 			check_eq(p.world.check_move(npc, TDir.DOWN) & TCollision.ACTOR, TCollision.ACTOR, "%s: the NPC still sees a on peer %d" % [label, id])
 		_converged("%s stacked" % label)
 		if drop:
-			b.sync.dispose()
-			b.session.leave()
+			_release(b)
 		_teardown()
 
 

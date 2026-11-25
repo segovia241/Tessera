@@ -46,6 +46,7 @@ enum Breakpoint { PHONE, TABLET, DESKTOP }
 
 const PRIMARY_BUTTON: StringName = &"PrimaryButton"
 const SECONDARY_BUTTON: StringName = &"SecondaryButton"
+const SLOT_BUTTON: StringName = &"SlotButton"
 const DANGER_BUTTON: StringName = &"DangerButton"
 const FLAT_BUTTON: StringName = &"FlatButton"
 const ICON_BUTTON: StringName = &"IconButton"
@@ -92,7 +93,7 @@ const LINE_EDIT_ERROR: StringName = &"LineEditError"
 const COLORS_TYPE: StringName = &"TColors"
 
 const VARIATIONS: Dictionary = {
-	PRIMARY_BUTTON: &"Button", SECONDARY_BUTTON: &"Button", DANGER_BUTTON: &"Button",
+	PRIMARY_BUTTON: &"Button", SECONDARY_BUTTON: &"Button", SLOT_BUTTON: &"Button", DANGER_BUTTON: &"Button",
 	FLAT_BUTTON: &"Button", ICON_BUTTON: &"Button", FAB_BUTTON: &"Button",
 	SEGMENT_BUTTON: &"Button", TOAST_BUTTON: &"Button",
 	DISPLAY: &"Label", TITLE: &"Label", SUBTITLE: &"Label", BODY_STRONG: &"Label",
@@ -109,7 +110,7 @@ const VARIATIONS: Dictionary = {
 }
 
 const BUTTON_VARIATIONS: Array[StringName] = [
-	&"Button", PRIMARY_BUTTON, SECONDARY_BUTTON, DANGER_BUTTON, FLAT_BUTTON, ICON_BUTTON,
+	&"Button", PRIMARY_BUTTON, SECONDARY_BUTTON, SLOT_BUTTON, DANGER_BUTTON, FLAT_BUTTON, ICON_BUTTON,
 	FAB_BUTTON, SEGMENT_BUTTON, TOAST_BUTTON,
 ]
 

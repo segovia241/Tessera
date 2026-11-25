@@ -252,6 +252,16 @@ func _button_variations() -> void:
 	button_colors(TTokens.SECONDARY_BUTTON, p.accent_text, p.accent_text, p.text_disabled)
 	theme.set_font("font", TTokens.SECONDARY_BUTTON, _font_bold)
 
+	var ms: float = float(TTokens.SPACE_S)
+	variation(TTokens.SLOT_BUTTON, &"Button")
+	styles(TTokens.SLOT_BUTTON, button_states(
+		box(p.accent_soft, Color.TRANSPARENT, 0, r, ms, mv),
+		box(p.accent_soft.lerp(p.accent, 0.12), Color.TRANSPARENT, 0, r, ms, mv),
+		box(p.accent_soft.lerp(p.accent, 0.24), Color.TRANSPARENT, 0, r, ms, mv),
+		box(p.surface_2, Color.TRANSPARENT, 0, r, ms, mv), r))
+	button_colors(TTokens.SLOT_BUTTON, p.accent_text, p.accent_text, p.text_disabled)
+	theme.set_font("font", TTokens.SLOT_BUTTON, _font_bold)
+
 	variation(TTokens.DANGER_BUTTON, &"Button")
 	styles(TTokens.DANGER_BUTTON, button_states(
 		box(p.danger, Color.TRANSPARENT, 0, r, mh, mv),

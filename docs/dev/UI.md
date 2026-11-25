@@ -52,7 +52,7 @@ components redraw on `NOTIFICATION_THEME_CHANGED`.
 
 | Base | Variations |
 |---|---|
-| Button | `PrimaryButton`, `SecondaryButton`, `DangerButton`, `FlatButton`, `IconButton`, `FabButton`, `SegmentButton`, `ToastButton` |
+| Button | `PrimaryButton`, `SecondaryButton`, `SlotButton` (secondary with narrow side padding, for key slots), `DangerButton`, `FlatButton`, `IconButton`, `FabButton`, `SegmentButton`, `ToastButton` |
 | Label | `Display`, `Title`, `Subtitle`, `BodyStrong`, `SecondaryText`, `Caption`, `FieldLabel`, `ErrorText`, `AppBarTitle`, `CardTitle`, `DialogTitle`, `ToastText` |
 | PanelContainer | `Background`, `Surface`, `Card`, `CardFlush`, `CardHover`, `CardPressed`, `ListItem(Hover/Pressed)`, `AppBar`, `Toolbar`, `Sidebar`, `BottomSheet`, `DialogPanel`, `SheetPanel`, `Scrim`, `ToastPanel`, `SegmentedBar`, `MapArea`, `IconBadge` |
 | LineEdit | `LineEditError` |
