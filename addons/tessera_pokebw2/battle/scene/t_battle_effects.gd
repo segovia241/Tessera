@@ -11,8 +11,16 @@ signal effect_started(effect: StringName, slot: TBattleSlot)
 @export var faint_time: float = 0.5
 @export var hit_time: float = 0.3
 @export var pulse_time: float = 0.6
-@export var dynamax_scale: float = 1.5
-@export var dynamax_tint: Color = Color(1.5, 0.75, 0.85)
+## Fainting as in NoomEngine (Essentials' BattlerFaint): the sprite stops on its frame, sinks at
+## `faint_speed` pixels per second, is cut below `faint_cut` pixels under its feet and fades; the
+## shadow goes in `shadow_fade_time`.
+@export var faint_speed: float = 160.0
+@export var faint_cut: float = 8.0
+@export var shadow_fade_time: float = 0.12
+## Dynamax as in NoomEngine: a red flash while growing to `dynamax_scale`, then `dynamax_tint`.
+@export var dynamax_scale: float = 1.6
+@export var dynamax_tint: Color = Color(1.0, 0.82, 0.86)
+@export var dynamax_flash: Color = Color(2.0, 0.6, 0.6)
 @export var stat_up_tint: Color = Color(0.6, 0.8, 1.6)
 @export var stat_down_tint: Color = Color(1.6, 0.7, 0.6)
 @export var mega_tint: Color = Color(2.2, 2.0, 2.4)
@@ -56,10 +64,35 @@ func faint(slot: TBattleSlot) -> void:
 	var sprite: Sprite2D = slot.sprite
 	if sprite == null or not sprite.visible:
 		return
+	if slot.shadow != null and slot.shadow.visible:
+		var fade: Tween = _tween()
+		fade.tween_property(slot.shadow, "modulate:a", 0.0, shadow_fade_time)
+	var animated: TAnimatedSpeciesSprite = sprite as TAnimatedSpeciesSprite
+	if animated != null:
+		animated.freeze()
+	var drop: float = 48.0
+	var duration: float = faint_time
+	var full: Rect2 = Rect2()
+	var crop: bool = sprite.texture != null and not sprite.centered
+	var factor: float = maxf(0.001, sprite.scale.y)
+	if crop:
+		full = sprite.region_rect if sprite.region_enabled else Rect2(Vector2.ZERO, sprite.texture.get_size())
+		sprite.region_enabled = true
+		sprite.region_rect = full
+		drop = maxf(faint_cut - sprite.offset.y * factor, 24.0)
+		duration = maxf(faint_time, drop / maxf(1.0, faint_speed))
+	var start_y: float = sprite.position.y
+	var top: float = sprite.offset.y
+	var cut: float = faint_cut
+	var sink: Callable = func(distance: float) -> void:
+		sprite.position.y = start_y + distance
+		if crop:
+			var shown: float = clampf((cut - distance) / factor - top, 0.0, full.size.y)
+			sprite.region_rect = Rect2(full.position, Vector2(full.size.x, shown))
 	var tween: Tween = _tween()
 	tween.set_parallel(true)
-	tween.tween_property(sprite, "position:y", sprite.position.y + 40.0, faint_time).set_ease(Tween.EASE_IN)
-	tween.tween_property(sprite, "modulate:a", 0.0, faint_time)
+	tween.tween_method(sink, 0.0, drop, duration)
+	tween.tween_property(sprite, "modulate:a", 0.0, duration)
 	await _play(tween)
 	sprite.visible = false
 
@@ -94,16 +127,16 @@ func stat_change(slot: TBattleSlot, up: bool) -> void:
 	await _flash(slot, stat_up_tint if up else stat_down_tint)
 
 
-func form_change(slot: TBattleSlot, texture: Texture2D, tint: Color) -> void:
+func form_change(slot: TBattleSlot, sheet: TSpeciesSheet, tint: Color) -> void:
 	effect_started.emit(&"form_change", slot)
 	var sprite: Sprite2D = slot.sprite
 	if sprite == null:
-		slot.set_texture(texture, tint)
+		slot.set_sheet(sheet, tint)
 		return
 	var tween: Tween = _tween()
 	tween.tween_property(sprite, "modulate", Color(3.0, 3.0, 3.0, 1.0), pulse_time * 0.5)
 	await _play(tween)
-	slot.set_texture(texture, tint)
+	slot.set_sheet(sheet, tint)
 	var back: Tween = _tween()
 	back.tween_property(sprite, "modulate", slot.body_tint, pulse_time * 0.5)
 	await _play(back)
@@ -134,17 +167,21 @@ func terastallize(slot: TBattleSlot, color: Color) -> void:
 	await _pulse(slot, Color(color.r * 2.0, color.g * 2.0, color.b * 2.0, 1.0))
 
 
-func dynamax(slot: TBattleSlot, on: bool) -> void:
+## Grows (or shrinks back) with a red flash, as NoomEngine's `set_dynamax`. `sheet`, when given,
+## replaces the sprite first (the Gigantamax form, or the normal one when it ends).
+func dynamax(slot: TBattleSlot, on: bool, sheet: TSpeciesSheet = null, tint: Color = Color.WHITE) -> void:
 	effect_started.emit(&"dynamax" if on else &"dynamax_end", slot)
+	if sheet != null:
+		slot.set_sheet(sheet, tint)
 	slot.size_factor = dynamax_scale if on else 1.0
 	slot.body_tint = dynamax_tint if on else Color.WHITE
 	var sprite: Sprite2D = slot.sprite
 	if sprite == null or not sprite.visible:
 		return
 	var tween: Tween = _tween()
-	tween.set_parallel(true)
-	tween.tween_property(sprite, "scale", slot.rest_scale * slot.size_factor, pulse_time).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tween.tween_property(sprite, "modulate", slot.body_tint, pulse_time)
+	tween.tween_property(sprite, "modulate", dynamax_flash, 0.15)
+	tween.parallel().tween_property(sprite, "scale", slot.full_scale(), pulse_time).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(sprite, "modulate", slot.body_tint, 0.25)
 	await _play(tween)
 
 
@@ -160,7 +197,7 @@ func _pulse(slot: TBattleSlot, tint: Color) -> void:
 	var sprite: Sprite2D = slot.sprite
 	if sprite == null or not sprite.visible:
 		return
-	var rest: Vector2 = slot.rest_scale * slot.size_factor
+	var rest: Vector2 = slot.full_scale()
 	var tween: Tween = _tween()
 	tween.set_parallel(true)
 	tween.tween_property(sprite, "modulate", tint, pulse_time * 0.5)

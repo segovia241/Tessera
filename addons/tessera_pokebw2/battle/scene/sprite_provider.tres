@@ -8,3 +8,5 @@
 script = ExtResource("1_provider")
 placeholder_front = ExtResource("2_front")
 placeholder_back = ExtResource("3_back")
+animated_dirs = PackedStringArray("res://assets/bw2/pokemon/animated", "res://templates/pokebw2/assets/bw2/pokemon/animated")
+icon_dirs = PackedStringArray("res://assets/bw2/pokemon/icons", "res://templates/pokebw2/assets/bw2/pokemon/icons")

@@ -120,6 +120,11 @@ hp_box = NodePath("../../../Hud/Singles/NearABox")
 texture = ExtResource("10_placeholde")
 scale = Vector2(1.5, 1.5)
 
+[node name="Shadow" parent="Stage/Singles/NearA/Sprite"]
+scale = Vector2(1, 0.65)
+skew = 0.733038
+texture = ExtResource("10_placeholde")
+
 [node name="Doubles" type="Node2D" parent="Stage" node_paths=PackedStringArray("hud")]
 visible = false
 script = ExtResource("4_t_battle_l")
@@ -163,6 +168,11 @@ hp_box = NodePath("../../../Hud/Doubles/NearABox")
 texture = ExtResource("10_placeholde")
 scale = Vector2(1.35, 1.35)
 
+[node name="Shadow" parent="Stage/Doubles/NearA/Sprite"]
+scale = Vector2(1, 0.65)
+skew = 0.733038
+texture = ExtResource("10_placeholde")
+
 [node name="NearB" parent="Stage/Doubles" node_paths=PackedStringArray("hp_box") instance=ExtResource("9_slot")]
 position = Vector2(238, 264)
 near = true
@@ -172,6 +182,11 @@ hp_box = NodePath("../../../Hud/Doubles/NearBBox")
 [node name="Sprite" parent="Stage/Doubles/NearB"]
 texture = ExtResource("10_placeholde")
 scale = Vector2(1.35, 1.35)
+
+[node name="Shadow" parent="Stage/Doubles/NearB/Sprite"]
+scale = Vector2(1, 0.65)
+skew = 0.733038
+texture = ExtResource("10_placeholde")
 
 [node name="Hud" type="Control" parent="."]
 layout_mode = 3

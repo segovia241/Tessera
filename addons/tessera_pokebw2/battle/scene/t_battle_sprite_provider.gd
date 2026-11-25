@@ -1,10 +1,22 @@
 class_name TBattleSpriteProvider
 extends Resource
-## Where battle sprites come from. By default it looks for `<front_dir>/<species id>.<extension>`
-## (and `back_dir`, plus `_shiny` variants) and falls back to the neutral placeholder silhouettes,
-## tinted per species so different Pokémon can be told apart. Extend it and override `texture` to
-## use another source (animated sheets, a Dex, downloaded art).
+## Where battle sprites come from. `sheet` looks, in order, for an animated sheet in
+## `animated_dirs` (`<dir>/<species id>/front.png`, `back.png`, `_shiny`, `_female`, with the
+## `front.json` / `back.json` timelines, see `TSpeciesSheets`), then for a still image
+## `<front_dir or back_dir>/<species id>.<extension>` (and `_shiny`), and falls back to the neutral
+## placeholder silhouettes, tinted per species so different Pokémon can be told apart. Species
+## names may carry a form (`Charizard-Mega-X`, `Charizard-Gmax`): their own id is tried first, then
+## the base species. Each sheet is read once and cached. Extend it and override `sheet` to use
+## another source.
 
+## Folders with one folder of animated sheets per species id, tried in order. The default lists the
+## Pokémon template's folder as a game project has it and as it is inside Tessera.
+@export var animated_dirs: PackedStringArray = PackedStringArray()
+## Folders with menu icons (`<species id>.png`, two square frames in a row), tried in order.
+@export var icon_dirs: PackedStringArray = PackedStringArray()
+## Cell size of animated sheets without a `.json` timeline.
+@export var animated_frame_size: int = TSpeciesSheet.DEFAULT_FRAME_SIZE
+@export var use_animated: bool = true
 @export_dir var front_dir: String = ""
 @export_dir var back_dir: String = ""
 @export var extension: String = "png"
@@ -13,17 +25,88 @@ extends Resource
 ## Tint the placeholder with a color derived from the species id.
 @export var tint_placeholders: bool = true
 
-var _cache: Dictionary[String, Texture2D] = {}
+var _sheets: Dictionary[String, TSpeciesSheet] = {}
+var _by_path: Dictionary[String, TSpeciesSheet] = {}
+var _icons: Dictionary[String, Texture2D] = {}
+var _stills: Dictionary[String, Texture2D] = {}
 
 
-func texture(species_id: String, back: bool, shiny: bool = false) -> Texture2D:
-	var key: String = ("b:" if back else "f:") + ("s:" if shiny else "") + species_id
-	if _cache.has(key):
-		return _cache[key]
-	var found: Texture2D = _load(back_dir if back else front_dir, species_id, shiny)
+## The sheet for a species (a Showdown name or id) seen from the back (`back`, the near side) or the
+## front. Never null: without art it is the placeholder's still sheet.
+func sheet(species: String, back: bool, shiny: bool = false, female: bool = false) -> TSpeciesSheet:
+	var key: String = ("b:" if back else "f:") + ("s:" if shiny else "") + ("F:" if female else "") + species
+	if _sheets.has(key):
+		return _sheets[key]
+	var found: TSpeciesSheet = null
+	if use_animated:
+		for dir: String in animated_dirs:
+			var path: String = TSpeciesSheets.sheet_path(dir, species, back, shiny, female)
+			if not path.is_empty():
+				found = _animated(path)
+				if found != null:
+					break
 	if found == null:
-		found = placeholder_back if back else placeholder_front
-	_cache[key] = found
+		var still_texture: Texture2D = _load(back_dir if back else front_dir, TSpeciesSheets.sprite_id(species), shiny)
+		if still_texture == null and species.contains("-"):
+			still_texture = _load(back_dir if back else front_dir, TSpeciesSheets.sprite_id(species.get_slice("-", 0)), shiny)
+		if still_texture == null:
+			still_texture = placeholder_back if back else placeholder_front
+		found = _still(still_texture)
+	_sheets[key] = found
+	return found
+
+
+## True when the species (with its form) has art of its own, not its base species' or a placeholder.
+func has_own_sheet(species: String, back: bool) -> bool:
+	if use_animated:
+		for dir: String in animated_dirs:
+			if ResourceLoader.exists(dir.path_join(TSpeciesSheets.sprite_id(species)).path_join("back.png" if back else "front.png")):
+				return true
+	return _load(back_dir if back else front_dir, TSpeciesSheets.sprite_id(species), false) != null
+
+
+## The texture of the species' sheet (for animated sheets, the whole grid).
+func texture(species: String, back: bool, shiny: bool = false) -> Texture2D:
+	return sheet(species, back, shiny).texture
+
+
+## One still image for menus: the first frame of an animated sheet cut to its used box, or the
+## still texture.
+func still(species: String, back: bool, shiny: bool = false, female: bool = false) -> Texture2D:
+	var found: TSpeciesSheet = sheet(species, back, shiny, female)
+	if not found.animated:
+		return found.texture
+	var key: String = str(found.get_instance_id())
+	if _stills.has(key):
+		return _stills[key]
+	var atlas: AtlasTexture = AtlasTexture.new()
+	atlas.atlas = found.texture
+	var cell: Rect2 = found.frame_rect(0)
+	atlas.region = Rect2(cell.position + Vector2(found.used.position), Vector2(found.used.size))
+	_stills[key] = atlas
+	return atlas
+
+
+## The menu icon of a species (its first frame), or null when there is none.
+func icon(species: String, shiny: bool = false, female: bool = false) -> Texture2D:
+	var key: String = ("s:" if shiny else "") + ("F:" if female else "") + species
+	if _icons.has(key):
+		return _icons[key]
+	var found: Texture2D = null
+	for dir: String in icon_dirs:
+		var path: String = TSpeciesSheets.icon_path(dir, species, shiny, female)
+		if path.is_empty():
+			continue
+		var whole: Texture2D = load(path) as Texture2D
+		if whole == null:
+			continue
+		var side: int = mini(whole.get_width(), whole.get_height())
+		var atlas: AtlasTexture = AtlasTexture.new()
+		atlas.atlas = whole
+		atlas.region = Rect2(0.0, 0.0, float(side), float(side))
+		found = atlas
+		break
+	_icons[key] = found
 	return found
 
 
@@ -39,7 +122,30 @@ func tint(species_id: String, value: Texture2D) -> Color:
 
 
 func clear_cache() -> void:
-	_cache.clear()
+	_sheets.clear()
+	_by_path.clear()
+	_icons.clear()
+	_stills.clear()
+
+
+func _animated(path: String) -> TSpeciesSheet:
+	if _by_path.has(path):
+		return _by_path[path]
+	var found: TSpeciesSheet = TSpeciesSheets.load_sheet(path, animated_frame_size)
+	if found != null:
+		_by_path[path] = found
+	return found
+
+
+func _still(value: Texture2D) -> TSpeciesSheet:
+	var path: String = "still:" + (value.resource_path if value != null else "")
+	if value != null and value.resource_path.is_empty():
+		path = "still:" + str(value.get_instance_id())
+	if _by_path.has(path):
+		return _by_path[path]
+	var found: TSpeciesSheet = TSpeciesSheet.still(value)
+	_by_path[path] = found
+	return found
 
 
 func _load(dir: String, species_id: String, shiny: bool) -> Texture2D:
@@ -56,11 +162,4 @@ func _load(dir: String, species_id: String, shiny: bool) -> Texture2D:
 
 
 static func to_id(text: String) -> String:
-	var result: String = ""
-	for i: int in text.length():
-		var code: int = text.unicode_at(i)
-		if (code >= 97 and code <= 122) or (code >= 48 and code <= 57):
-			result += char(code)
-		elif code >= 65 and code <= 90:
-			result += char(code + 32)
-	return result
+	return TSpeciesSheets.sprite_id(text)

@@ -153,9 +153,19 @@ func active_slots() -> Array[TBattleSlot]:
 
 
 func texture_for(mon: TBattleState.Mon, near: bool) -> Texture2D:
+	var found: TSpeciesSheet = sheet_for(mon, near)
+	return found.texture if found != null else null
+
+
+## The sheet of a Pokémon as this side sees it: back for `near`, front otherwise, its current form
+## (`species` overrides it, as for a Gigantamax form), shiny and female when its details say so.
+func sheet_for(mon: TBattleState.Mon, near: bool, species: String = "") -> TSpeciesSheet:
 	if sprite_provider == null:
 		return null
-	return sprite_provider.texture(mon.species_id(), near, mon.shiny)
+	var shown: String = species
+	if shown.is_empty():
+		shown = mon.display_species if not mon.display_species.is_empty() else mon.species
+	return sprite_provider.sheet(shown, near, mon.shiny, mon.gender == "F")
 
 
 func tint_for(mon: TBattleState.Mon, texture: Texture2D) -> Color:
