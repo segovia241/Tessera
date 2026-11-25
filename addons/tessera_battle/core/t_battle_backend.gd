@@ -34,6 +34,12 @@ func undo(_side: String) -> void:
 	pass
 
 
+## Ends the battle with `side` giving up, as Showdown's `>forfeit`. A backend that cannot leaves it
+## to the session, which writes the lines itself.
+func forfeit(_side: String) -> void:
+	pass
+
+
 func is_waiting_for(_side: String) -> bool:
 	return false
 

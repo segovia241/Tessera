@@ -362,3 +362,16 @@ BATTLE_FIELD_START_PSYCHICTERRAIN,The battlefield got weird!,¡El terreno de com
 BATTLE_FIELD_END_PSYCHICTERRAIN,The weirdness disappeared from the battlefield!,¡El terreno de combate volvió a la normalidad!
 BATTLE_FIELD_START_TRICKROOM,The dimensions were twisted!,¡Se retorcieron las dimensiones!
 BATTLE_FIELD_END_TRICKROOM,The twisted dimensions returned to normal!,¡Las dimensiones volvieron a la normalidad!
+BATTLE_END_FORFEIT,A player forfeited.,Un jugador se ha rendido.
+BATTLE_END_CANCELLED,The battle was cancelled.,El combate se ha cancelado.
+BATTLE_END_TIMEOUT,A player ran out of time.,A un jugador se le acabó el tiempo.
+BATTLE_END_OPPONENT_LEFT,Your opponent left the battle.,Tu rival ha abandonado el combate.
+BATTLE_END_HOST_LEFT,The host left; the battle is over.,El anfitrión se ha ido; el combate ha terminado.
+BATTLE_CHALLENGE_DECLINED,The battle was declined.,Han rechazado el combate.
+BATTLE_CHALLENGE_CANCELLED,The challenge was cancelled.,El desafío se ha cancelado.
+BATTLE_CHALLENGE_BUSY,That player is already in a battle.,Ese jugador ya está en un combate.
+BATTLE_CHALLENGE_GONE,That player is no longer here.,Ese jugador ya no está.
+BATTLE_CHALLENGE_INVALID,The challenge is not valid.,El desafío no es válido.
+BATTLE_REJECT_STALE,That choice is no longer valid.,Esa elección ya no es válida.
+BATTLE_REJECT_MALFORMED,That choice could not be read.,No se ha podido leer esa elección.
+BATTLE_REJECT_NOT_RUNNING,The battle is not running.,El combate no está en curso.

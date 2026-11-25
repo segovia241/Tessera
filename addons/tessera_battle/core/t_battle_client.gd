@@ -14,6 +14,9 @@ signal ended(winner: String)
 var side: String = ""
 var format: String = ""
 var last_request: TBattleRequest
+## Why the battle ended, set before `ended`: "" for a normal win, or a TBattleSession reason
+## (forfeit, cancelled, timeout, opponent left, host left).
+var end_reason: String = ""
 
 
 func choose(_choice: String) -> void:
