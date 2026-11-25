@@ -24,7 +24,9 @@ Godot editor.
 | Path | Purpose | Shipped in game projects |
 |---|---|---|
 | `addons/tessera_runtime/core/` | Pure grid logic (`RefCounted`, no nodes): directions, map grid, collision rules, actors, motion tables, world tick | yes |
-| `addons/tessera_runtime/nodes/` | Scene nodes that wrap the core: `TesseraMap`, `TesseraActor`, `TesseraPlayer`, `TesseraNetwork`, input | yes |
+| `addons/tessera_runtime/nodes/` | Scene nodes that wrap the core: `TesseraMap`, `TesseraActor`, `TesseraPlayer`, `TesseraNetwork`, `TesseraTouchPad`, input sources | yes |
+| `addons/tessera_runtime/input/` | Virtual Switch-style controller every device feeds: `TPad` buttons, `TInputBindings` (device bindings, player overrides), `TGameInput` (game actions) | yes |
+| `addons/tessera_runtime/i18n/` | Runtime translations (`runtime.csv`: `keys,en,es`) | yes |
 | `addons/tessera_runtime/net/` | Multiplayer: transports, session, actor replication | yes |
 | `addons/tessera_runtime/ui/` | In-game UI built from plain controls: runtime theme (`TRuntimeTheme`), `TesseraMultiplayerMenu`, `TesseraNameTags` | yes |
 | `addons/tessera_ui/` | UI component library and theme of the app | no |
@@ -108,6 +110,38 @@ place), `step_finished(actor)`, `bumped(actor, dir, flags)`, `turned(actor, dir)
 `actor_removed(actor)`.
 
 Details and rationale: `docs/dev/CORE.md`.
+
+### Input (`input/`)
+Every device feeds one fixed virtual controller; games read game actions, never devices.
+
+- `TPad` (static): button ids `A, B, X, Y, L, R, ZL, ZR, PLUS, MINUS, LSTICK_CLICK, RSTICK_CLICK,
+  DPAD_UP, DPAD_DOWN, DPAD_LEFT, DPAD_RIGHT, LSTICK_UP, LSTICK_DOWN, LSTICK_LEFT, LSTICK_RIGHT,
+  RSTICK_UP, RSTICK_DOWN, RSTICK_LEFT, RSTICK_RIGHT` (0..23), `COUNT = 24`. Home and Capture are
+  left out on purpose: they are system buttons on a Switch. `action(id) -> StringName` (`pad_a`,
+  `pad_zl`, `pad_plus`, `pad_dpad_up`, `pad_lstick_up`, ...), `label(id) -> String` ("A", "ZL", "+",
+  "−", translated "L stick ↑"), `from_action(name) -> int` (-1 if unknown), `is_stick(id)`; also
+  `is_valid`, `is_dpad`, `constant_name`, `from_label(text)` (label, constant name, action name or id).
+- `TInputBindings` (`RefCounted`, `shared() -> TInputBindings`, which loads the player's file and
+  calls `ensure_actions()`): kinds `KEYBOARD = 0` (keys and mouse buttons), `JOYPAD = 1`; `SLOTS = 2`
+  per kind; `signal changed`; `ensure_actions()` (creates the 24 `pad_*` actions with built-in
+  defaults when the project lacks them, sets deadzones, applies overrides); `events(id, kind) ->
+  Array[InputEvent]` (bound slots in order, 0..2 entries); `bind(id, kind, event, slot := 0)` (the
+  event is normalized; a slot past the end appends; an event already in another slot of the same
+  button moves); `unbind(id, kind, slot)` (later slots move up); `conflicts(event) ->
+  PackedInt32Array`; `reset(id)`, `reset_all()`; `load_user() -> bool`, `save_user() -> Error`
+  (`user_path`, default `user://tessera_input.cfg`); `static event_text(event) -> String`;
+  `joypad_layout` = `NINTENDO = 0` (default) or `POSITIONAL_XBOX = 1`. Extras: `default_events`,
+  `is_overridden`, static `kind_of`, `canonical`, `encode`, `decode`. `bind` does not resolve
+  conflicts: the caller decides (unbind the other button or keep both).
+- `TGameInput` (static): `buttons(game_action) -> PackedInt32Array`, `is_pressed`, `is_just_pressed`,
+  `is_just_released`, `register(game_action, default_buttons)`, `actions() -> PackedStringArray`;
+  extras `strength`, `is_event_pressed(game_action, event)` (for `_input` handlers),
+  `default_buttons`, `parse_buttons`, `reload()`. Built-ins: `move_up/down/left/right` (d-pad and
+  left stick), `interact` (A), `cancel` (B), `run` (B held), `menu` (X), `pause` (+),
+  `multiplayer_menu` (−). Project override: `tessera/input/game_actions/<name>` = array of labels or ids.
+- `TesseraTouchPad` presses the same `pad_*` actions with `InputEventAction` (stick strength
+  computed like a gamepad axis past the action deadzone); `TActionInput` and `TesseraPlayer` read
+  `TGameInput`. Details: `docs/dev/CORE.md` (Input), player guide `docs/user/CONTROLS.md`.
 
 ## Multiplayer model
 

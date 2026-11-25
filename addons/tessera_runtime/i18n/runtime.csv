@@ -1,0 +1,34 @@
+keys,en,es
+INPUT_JOYPAD_AXIS_NUMBER,Joypad axis {number},Eje {number} del mando
+INPUT_JOYPAD_BUTTON,Joypad {name},Mando {name}
+INPUT_JOYPAD_BUTTON_NUMBER,Joypad button {number},Botón {number} del mando
+INPUT_JOYPAD_PADDLE,Joypad paddle {number},Palanca trasera {number} del mando
+INPUT_JOYPAD_TOUCHPAD,Joypad touchpad,Panel táctil del mando
+INPUT_LEFT_STICK_CLICK,Left stick click,Pulsar stick izquierdo
+INPUT_LEFT_STICK_DOWN,Left stick ↓,Stick izquierdo ↓
+INPUT_LEFT_STICK_LEFT,Left stick ←,Stick izquierdo ←
+INPUT_LEFT_STICK_RIGHT,Left stick →,Stick izquierdo →
+INPUT_LEFT_STICK_UP,Left stick ↑,Stick izquierdo ↑
+INPUT_MOUSE_BUTTON_NUMBER,Mouse button {number},Botón {number} del ratón
+INPUT_MOUSE_LEFT,Left click,Clic izquierdo
+INPUT_MOUSE_MIDDLE,Middle click,Clic central
+INPUT_MOUSE_RIGHT,Right click,Clic derecho
+INPUT_PAD_DPAD_DOWN,D-pad ↓,Cruceta ↓
+INPUT_PAD_DPAD_LEFT,D-pad ←,Cruceta ←
+INPUT_PAD_DPAD_RIGHT,D-pad →,Cruceta →
+INPUT_PAD_DPAD_UP,D-pad ↑,Cruceta ↑
+INPUT_PAD_LSTICK_CLICK,L stick click,Pulsar stick L
+INPUT_PAD_LSTICK_DOWN,L stick ↓,Stick L ↓
+INPUT_PAD_LSTICK_LEFT,L stick ←,Stick L ←
+INPUT_PAD_LSTICK_RIGHT,L stick →,Stick L →
+INPUT_PAD_LSTICK_UP,L stick ↑,Stick L ↑
+INPUT_PAD_RSTICK_CLICK,R stick click,Pulsar stick R
+INPUT_PAD_RSTICK_DOWN,R stick ↓,Stick R ↓
+INPUT_PAD_RSTICK_LEFT,R stick ←,Stick R ←
+INPUT_PAD_RSTICK_RIGHT,R stick →,Stick R →
+INPUT_PAD_RSTICK_UP,R stick ↑,Stick R ↑
+INPUT_RIGHT_STICK_CLICK,Right stick click,Pulsar stick derecho
+INPUT_RIGHT_STICK_DOWN,Right stick ↓,Stick derecho ↓
+INPUT_RIGHT_STICK_LEFT,Right stick ←,Stick derecho ←
+INPUT_RIGHT_STICK_RIGHT,Right stick →,Stick derecho →
+INPUT_RIGHT_STICK_UP,Right stick ↑,Stick derecho ↑

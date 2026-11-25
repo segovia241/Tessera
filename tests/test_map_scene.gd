@@ -172,6 +172,7 @@ class FakeInput:
 
 func _check_player(map: TesseraMap) -> void:
 	var player := map.get_node("Actors/Player") as TesseraPlayer
+	check(player.input_sources.size() == 1 and player.input_sources[0] is TActionInput, "player reads TGameInput by default")
 	var fake := FakeInput.new()
 	player.input_sources.clear()
 	player.input_sources.append(fake)

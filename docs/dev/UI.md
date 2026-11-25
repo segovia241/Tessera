@@ -230,8 +230,8 @@ rotating a phone relayouts it once.
   released by the menu. Opening remembers the focused control and focuses the first visible action
   (copy, create invite, submit, host, leave, close), so keyboard and gamepad players can use it;
   `refresh()` moves focus again when the focused control is hidden. Closing releases focus and
-  gives it back to the remembered control. The toggle runs in `_unhandled_input` (`toggle_action`,
-  or physical M when the action is missing), so typing in a field never toggles; `ui_cancel` is
+  gives it back to the remembered control. The toggle runs in `_unhandled_input` (`toggle_action`, a
+  `TGameInput` game action, − by default), so typing in a field never toggles; `ui_cancel` is
   caught in `_input`, before a focused `LineEdit` can consume it, so one Escape closes.
 - `mode()` is derived from the network, never stored: `HOST_DIRECT` / `JOIN_DIRECT` for an ENet
   transport, `HOST_INVITE` / `JOIN_INVITE` for a WebRTC transport (`is_host`), `ONLINE` for a

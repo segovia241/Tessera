@@ -2,8 +2,8 @@ class_name TesseraMultiplayerMenu
 extends CanvasLayer
 ## In-game menu to host or join a multiplayer session: player name, direct connections (address
 ## and port, with UPnP) and invite codes (WebRTC). A small button in the corner opens it, as does
-## the toggle action (M by default); Escape or Close hides it. While it is open the local player
-## stands still. Place it anywhere in the map scene.
+## the toggle game action (the − button: Tab or M, or − / Back on a gamepad); Escape or Close
+## hides it. While it is open the local player stands still. Place it anywhere in the map scene.
 
 enum Mode { OFFLINE, HOST_DIRECT, JOIN_DIRECT, HOST_INVITE, JOIN_INVITE, ONLINE }
 
@@ -12,7 +12,7 @@ const MAX_NAME_LENGTH := 24
 
 ## Network to control. Empty uses the first TesseraNetwork of the map.
 @export var network: TesseraNetwork
-## Input action that opens and closes the menu. When the action does not exist, the M key does.
+## TGameInput action that opens and closes the menu (an Input Map action of that name works too).
 @export var toggle_action: StringName = &"multiplayer_menu"
 ## Show the button that opens the menu (needed on touch screens).
 @export var show_open_button: bool = true
@@ -249,10 +249,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _is_toggle(event: InputEvent) -> bool:
-	if InputMap.has_action(toggle_action):
-		return event.is_action_pressed(toggle_action)
-	var key := event as InputEventKey
-	return key != null and key.pressed and key.physical_keycode == KEY_M
+	return TGameInput.is_event_pressed(toggle_action, event)
 
 
 func is_open() -> bool:

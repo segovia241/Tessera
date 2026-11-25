@@ -123,8 +123,8 @@ node (`TesseraNameTags`) in `maps/demo_map.tscn`. Add both to any map scene to g
 there; they find the map's **Network** node by themselves.
 
 Players open the menu with the **Multiplayer** button in the top-right corner (it works with touch
-and the mouse), the **M** key or the gamepad's Back button (the `multiplayer_menu` input action in
-**Project Settings > Input Map**). **Close** or Escape hides it. While the menu is open the player
+and the mouse) or the **−** button: Tab or M on a keyboard, − (Back / Select) on a gamepad, − on the
+touch pad (the `multiplayer_menu` game action, see `CONTROLS.md`). **Close** or Escape hides it. While the menu is open the player
 stands still; when it is closed it does not take any input from the game.
 
 In the menu:

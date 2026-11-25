@@ -1,8 +1,9 @@
 @tool
 class_name TesseraPlayer
 extends TesseraActor
-## The player character. Reads Godot input actions (move_up, move_down, move_left, move_right,
-## run, interact) and any TesseraTouchPad in the scene, and can follow it with a camera.
+## The player character. Reads the move_up, move_down, move_left, move_right, run and interact game
+## actions through TGameInput (keyboard, gamepads and TesseraTouchPad alike), and can follow it with
+## a camera.
 
 ## Allow running while the run action is held.
 @export var can_run: bool = true:
@@ -12,8 +13,6 @@ extends TesseraActor
 			player_controller.can_run = value
 ## Create a Camera2D that follows the player, limited to the map.
 @export var camera_follow: bool = true
-## Touch pad to read. Empty uses the first TesseraTouchPad found in the scene.
-@export var touch_pad: NodePath
 
 var player_controller: TPlayerController
 var input_sources: Array[TInputSource] = []
@@ -30,11 +29,6 @@ func bind(p_map: TesseraMap, p_actor: TActor) -> void:
 	super.bind(p_map, p_actor)
 	if input_sources.is_empty():
 		input_sources.append(TActionInput.new())
-		var pad: Node = get_node_or_null(touch_pad) if not touch_pad.is_empty() else null
-		if pad == null:
-			pad = get_tree().get_first_node_in_group(TesseraTouchPad.GROUP) if is_inside_tree() else null
-		if pad is TesseraTouchPad:
-			input_sources.append((pad as TesseraTouchPad).source)
 	if camera_follow and camera == null:
 		_create_camera()
 

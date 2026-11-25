@@ -127,14 +127,22 @@ func _check_closed_and_toggle(menu: TesseraMultiplayerMenu) -> void:
 	escape.pressed = true
 	root.push_input(escape)
 	check(not menu.is_open(), "one Escape closes the menu even from a text field")
-	var toggle: InputEvent = _key(KEY_M)
-	if InputMap.has_action(menu.toggle_action):
-		var action := InputEventAction.new()
-		action.action = menu.toggle_action
-		action.pressed = true
-		toggle = action
+	check_eq(TGameInput.buttons(menu.toggle_action), PackedInt32Array([TPad.MINUS]), "menu toggles with the minus button")
+	var keys: Array[InputEvent] = TInputBindings.shared().events(TPad.MINUS, TInputBindings.KEYBOARD)
+	var toggle: InputEvent = _key(KEY_TAB)
+	if not keys.is_empty():
+		var key := (keys[0] as InputEventKey).duplicate() as InputEventKey
+		key.pressed = true
+		toggle = key
 	menu._unhandled_input(toggle)
 	check(menu.is_open(), "toggle key opens the menu")
+	var touch_minus := InputEventAction.new()
+	touch_minus.action = TPad.action(TPad.MINUS)
+	touch_minus.pressed = true
+	menu._unhandled_input(touch_minus)
+	check(not menu.is_open(), "minus from the touch pad closes the menu")
+	menu._unhandled_input(toggle)
+	check(menu.is_open(), "toggle key opens the menu again")
 	var cancel := InputEventAction.new()
 	cancel.action = &"ui_cancel"
 	cancel.pressed = true

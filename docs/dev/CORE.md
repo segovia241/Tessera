@@ -24,14 +24,15 @@ holds no game-specific rules: modules add them through the registries described 
 | `t_world.gd` | `TWorld` | Actors, occupancy, collision checks, tick |
 
 Nodes: `TesseraMap`, `TesseraActor`, `TesseraPlayer`, `TesseraTouchPad`, and the input sources
-`TInputSource`, `TActionInput`, `TTouchInput`. `TesseraNetwork` (multiplayer) is described in
-`docs/dev/NETWORKING.md`.
+`TInputSource`, `TActionInput`. Input itself lives in `addons/tessera_runtime/input/` (see Input
+below). `TesseraNetwork` (multiplayer) is described in `docs/dev/NETWORKING.md`.
 
 ## Tick order
 
 `TesseraMap._physics_process` (60 Hz) runs:
 
-1. `TesseraPlayer.poll_input()` for each player: reads input sources into
+1. `TesseraPlayer.poll_input()` for each player: reads input sources (by default `TActionInput`,
+   which reads `TGameInput`) into
    `TPlayerController.set_input(dir, run)`; an interact press while standing calls `TWorld.interact`.
 2. `TWorld.tick()`: for each actor in insertion order:
    1. `controller.update(world, actor)` (may start a motion),
@@ -245,6 +246,66 @@ Add a `kind` constant to `TNpcController`, a branch in `update`, the matching en
   indexed by id.
 - Motion tables are built once per tile size and cached.
 
+## Input
+
+Three layers, each reading only the one below:
+
+1. **Devices to pad buttons** (`TInputBindings`). The 24 `TPad` buttons are Input Map actions
+   `pad_*`. Keyboard and gamepad events are bound to them in the Input Map; `TesseraTouchPad` presses
+   them with `InputEventAction` through `Input.parse_input_event`. So `Input.is_action_pressed`,
+   `_input` handlers and `is_action_just_pressed` see the same thing whatever the device.
+2. **Pad buttons to game actions** (`TGameInput`). A game action is a list of pad buttons; it is
+   pressed when any of them is. Results are cached in static dictionaries; a query is a dictionary
+   lookup plus one `Input.is_action_pressed` per button, no allocation.
+3. **Game actions to gameplay**: `TActionInput` (the default `TInputSource` of `TesseraPlayer`) reads
+   `move_*`, `run` and `interact`; `TesseraMultiplayerMenu` toggles on `multiplayer_menu` with
+   `TGameInput.is_event_pressed` in `_unhandled_input`.
+
+### Bindings
+
+- Defaults: the `pad_*` entries of `project.godot` (`ProjectSettings` `input/pad_*`, not the runtime
+  Input Map, so overrides never leak into defaults). Missing actions get built-in defaults. Only the
+  first two events per kind are used (two slots); other event types (touch, actions) are kept as
+  they are. The template writes the built-in defaults into its `project.godot`, so game makers see
+  and edit them in Project Settings > Input Map; `test_input` checks both stay equal.
+- Player overrides replace a whole (button, kind) list. They are saved as text codes
+  (`key:<physical keycode>`, `mouse:<button>`, `joy_button:<index>`, `joy_axis:<axis>:<+|->`) in
+  `[bindings] pad_a/keyboard=...`, plus `[settings] joypad_layout`, so loading never instantiates
+  objects from the file. Unknown or malformed entries are skipped. Nothing is saved automatically:
+  call `save_user()` after changes.
+- Keys bind by physical keycode, so WASD stays in place on AZERTY; `event_text` shows the local
+  key label when the display server knows it. Gamepad bindings use device -1 (all pads).
+- Deadzones: sticks 0.5 (grid movement wants a clear push), triggers 0.3, buttons 0.2.
+
+### Gamepad layout
+
+Godot 4.5+ reads desktop gamepads with SDL3, whose gamepad API is positional: `JOY_BUTTON_A` (0) is
+always the bottom face button (Xbox A, Sony Cross, Nintendo B), 1 the right one (Xbox B, Circle,
+Nintendo A), 2 the left one, 3 the top one. Godot's own docs list them that way. So on a Switch
+controller the physical A button arrives as index 1. The default layout, `NINTENDO`, binds pad A to
+index 1 (right), B to 0 (bottom), X to 3 (top), Y to 2 (left): the button printed A on a Switch Pro
+or Joy-Con is A in the game, and on Xbox or PlayStation pads confirm is the right button (B /
+Circle), in the same place as on a Switch. `POSITIONAL_XBOX` swaps 0↔1 and 2↔3 in the defaults so
+A is the bottom button (Xbox A, Cross), as most PC games do. The swap applies to defaults only;
+player overrides are absolute. Other defaults: L/R on the shoulders (9, 10), ZL/ZR on the trigger
+axes (4, 5), + on Start (6), − on Back (4), stick clicks 7 and 8, d-pad 11..14, sticks on axes 0..3.
+Home (Guide, 5) and Capture (Misc 1, 15) are not used. Android and iOS report pads through their
+own APIs; Nintendo pads there are not verified yet.
+
+### Touch pad
+
+`TesseraTouchPad` lays its controls out from the bottom corners of the safe area
+(`DisplayServer.get_display_safe_area()`, converted with `get_screen_transform()`), recomputed on
+resize and viewport size changes, so it works in landscape and portrait. Left column: d-pad, left
+stick above it, L and ZL above; − and the left stick click on its inner side. Right column: A, B, X,
+Y diamond, right stick above, R and ZR above; + and the right stick click on its inner side.
+`visible_buttons` is a bit mask of `TPad` ids (`1 << id`); any direction bit shows that whole d-pad
+or stick. Each touch index holds one control until it lifts (multi-touch); the d-pad picks the
+dominant axis; a stick reports each direction's raw push and presses it past the action deadzone
+with `inverse_lerp(deadzone, 1, raw)`, the formula Godot uses for joypad axes. Events are sent only
+when a state changes (strength quantized to 1/32). Focus loss, pausing, hiding and leaving the tree
+release everything. Touches it uses are marked handled.
+
 ## Demo assets
 
 `tools/make_demo_assets.gd` draws the template's placeholder art with the Image API and builds its
@@ -262,3 +323,5 @@ Remove the link and `templates/game_base/.godot/` afterwards.
 
 `tests/test_core_collision.gd`, `tests/test_core_motion.gd`, `tests/test_map_scene.gd`, with helpers in
 `tests/t_core_fixtures.gd` (ASCII grids). Run with `tests/run.sh test_core_collision` etc.
+Input: `tests/test_input.gd` (bindings, layouts, save/load to a scratch path under
+`~/.cache/tessera_tests`, game actions, template defaults, touch pad against key presses).

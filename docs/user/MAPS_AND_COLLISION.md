@@ -138,9 +138,9 @@ same for every player in a multiplayer game.
 
 ## The player
 
-TesseraPlayer moves with the arrow keys or WASD, runs while holding X or Shift, and talks or
-interacts with Z, Enter or Space (Project Settings > Input Map: `move_up`, `move_down`, `move_left`,
-`move_right`, `run`, `interact`). A gamepad works too.
+TesseraPlayer moves with the d-pad or the left stick (arrow keys or WASD), runs while holding B (Z),
+and talks or interacts with A (X or Enter). These are the `move_*`, `run` and `interact` game
+actions; keyboards, gamepads and the on-screen touch pad all work. See `CONTROLS.md` to change them.
 
 - A quick tap on a new direction only turns the player around; holding it walks.
 - Walking into a wall plays a slow bump in place.
@@ -148,8 +148,9 @@ interacts with Z, Enter or Space (Project Settings > Input Map: `move_up`, `move
 - Turn off **Can Run** to forbid running everywhere.
 - **Camera Follow** adds a camera that follows the player and stops at the edges of the map.
 
-On phones and tablets, the TouchPad shows a direction pad on the left, an interact button and a run
-button on the right. It hides itself on computers without a touch screen (turn on **Show Without
+On phones and tablets, the TouchPad shows an on-screen controller: by default a d-pad on the left,
+A, B and X on the right, and − and +. Choose the controls it shows with **Visible Buttons** (see
+`CONTROLS.md`). It hides itself on computers without a touch screen (turn on **Show Without
 Touchscreen** to test it with the mouse).
 
 ## Talking to characters
