@@ -16,6 +16,8 @@ const LAYER: int = 100
 
 static var arrival: Dictionary = {}
 static var origin: Dictionary = {}
+static var connection: Dictionary = {}
+static var switching: bool = false
 static var active: TMapTravel
 static var change_scenes: bool = true
 
@@ -43,6 +45,38 @@ static func take_arrival() -> Dictionary:
 	return out
 
 
+## Walks into a connected map without a fade (see TMapNeighbors): the scene is swapped within this
+## frame and the world view is handed over to the new map, so nothing on screen moves or blinks. The new
+## map places its player from `connection` ({map, cell, facing}).
+static func switch_now(from: Node, packed: PackedScene, ready: Node = null) -> Node:
+	var tree: SceneTree = from.get_tree()
+	var old: Node = tree.current_scene
+	if (packed == null and ready == null) or old == null:
+		return null
+	var next: Node = ready
+	if next == null:
+		next = packed.instantiate()
+		var stream: TMapStream = TMapStream.of(tree, false)
+		if next is TesseraMap and stream != null and stream.has_view(packed.resource_path):
+			TMapStream.strip(next as TesseraMap)
+	switching = true
+	TesseraWorldView.begin_hand_over(tree)
+	tree.root.remove_child(old)
+	tree.root.add_child(next)
+	tree.current_scene = next
+	switching = false
+	old.queue_free()
+	return next
+
+
+static func take_connection(map_path: String) -> Dictionary:
+	if connection.is_empty() or String(connection.get("map", "")) != map_path:
+		return {}
+	var out: Dictionary = connection
+	connection = {}
+	return out
+
+
 static func is_traveling() -> bool:
 	return active != null
 
@@ -50,6 +84,7 @@ static func is_traveling() -> bool:
 static func cancel() -> void:
 	arrival = {}
 	origin = {}
+	connection = {}
 	if active != null:
 		active.queue_free()
 		active = null

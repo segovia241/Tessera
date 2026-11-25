@@ -21,7 +21,8 @@ are drawn under the characters count. Layers you set to **Z Index 1** or higher 
 anything drawn over characters) are decoration only and never change where people can walk. So are
 layers in the group `tessera_decoration`, such as a border drawn around the map like the one of
 Pokémon Emerald: it is seen around the edges but is not part of the map. The camera reaches as far as
-anything is drawn.
+anything is drawn, plus **Camera Margin** cells: a border drawn as one repeating `Sprite2D` (as the
+Emerald maps do) costs nothing to draw, and Camera Margin lets the camera show it.
 
 Every map uses one grid size, taken from the TileSet's tile size (16 px in the template).
 
@@ -213,3 +214,29 @@ Add a `TesseraWarp` on the cell that leads out:
 
 The screen fades to black, the scene changes and it fades back in (`TMapTravel`). The map emits
 `warp_entered(warp)` just before.
+
+## Connected maps
+
+Towns and routes join without a fade, as in Pokémon Emerald: in the map's **Properties**, add a
+`TMapConnection` to **Connections** for each neighbour:
+
+- **Side**: the edge of this map it is on (`UP`, `DOWN`, `LEFT`, `RIGHT`).
+- **Offset**: how many cells the neighbour is shifted along that edge (right for `UP`/`DOWN`, down for
+  `LEFT`/`RIGHT`), the same number as in pokeemerald's `connections`.
+- **Map**: the neighbour's scene. Give it a connection back on the opposite side with the opposite
+  offset.
+
+While you play, the neighbours are loaded and prepared in the background and drawn beside the map,
+where the border would be. Walking off an edge onto a free cell of a neighbour switches to it at once,
+keeping the step, the facing and running; the camera never jumps. How it stays smooth:
+
+- The drawn layers of the current map and its neighbours live in one node that outlives the map scenes
+  (`TMapStream`, under the root). Godot rebuilds a TileMapLayer's drawing whenever it enters the tree,
+  so they are added once, a band of rows per frame, and never moved again; crossing only shifts them.
+- The neighbour's scene, its grid and its stripped instance are made on a worker thread before you
+  reach the edge (`TMapNeighbors`), so the crossing frame only swaps scenes.
+- The last few maps stay drawn but hidden, so walking back and forth costs nothing.
+
+Measured on the demo (Petalburg to Routes 102 and 104, walking and running, 1280x720): the crossing
+frame takes 13 to 18 ms where a normal frame takes 7 ms, and no frame before or after goes over that.
+Warps, doors and the save work as in any other map; the map you are on is the one that is saved.

@@ -26,6 +26,7 @@ var world_rect: Rect2i = Rect2i()
 var device_scale_override: float = 0.0
 
 var _root: Window
+var _handing_over: bool = false
 var _layer: CanvasLayer
 var _background: ColorRect
 var _display_xform: Transform2D = Transform2D.IDENTITY
@@ -88,7 +89,33 @@ static func detach(target: Node2D) -> void:
 		return
 	var view: TesseraWorldView = active(target.get_tree())
 	if view != null and view.map == target:
-		view.release()
+		if view._handing_over:
+			view.map = null
+		else:
+			view.release()
+
+
+## The next map that enters takes this view over (TMapTravel.switch_now) instead of the view being
+## released and a new one made, so the screen keeps drawing through the change.
+static func begin_hand_over(tree: SceneTree) -> void:
+	var view: TesseraWorldView = active(tree)
+	if view != null:
+		view._handing_over = true
+
+
+static func is_handing_over(tree: SceneTree) -> bool:
+	var view: TesseraWorldView = active(tree)
+	return view != null and view._handing_over
+
+
+static func take_over(target: Node2D) -> void:
+	var view: TesseraWorldView = active(target.get_tree())
+	if view == null:
+		return
+	view._handing_over = false
+	view.map = target
+	target.visibility_layer = WORLD_LAYER
+	view._adopt_cameras(target)
 
 
 func _enter_tree() -> void:

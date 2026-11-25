@@ -16,8 +16,9 @@ func run() -> void:
 		check_eq(map.camera_zoom, 2, "%s: seen at twice the size, about as many tiles as the GBA shows" % label)
 		var grid: TMapGrid = map.build_grid()
 		check_eq(grid.rect, Rect2i(Vector2i.ZERO, entry[1]), "%s: the grid is the Emerald layout, without the border around it" % label)
-		var border: TileMapLayer = map.get_node("Border/BorderGround") as TileMapLayer
-		check(border.is_in_group(TesseraMap.DECORATION_GROUP) and border.get_used_rect().size.x > grid.rect.size.x, "%s: the border is drawn around it" % label)
+		var border: Sprite2D = map.get_node("Border") as Sprite2D
+		check(border.texture.get_size() == Vector2(32, 32) and border.region_rect.size.x > grid.rect.size.x * 16, "%s: the border repeats its 2x2 blocks around it" % label)
+		check_eq(map.camera_margin, 12, "%s: and the camera may show 12 cells of it" % label)
 		var collision: TileMapLayer = map.find_collision_layer()
 		var same: bool = true
 		for y: int in grid.rect.size.y:
@@ -50,6 +51,50 @@ func run() -> void:
 	check_eq(TesseraActor.sheet_rows(gentleman.sheet), TesseraActor.WALK_ROWS, "and a walking-only character 4")
 	petalburg.free()
 	await _test_running()
+	await _test_connections()
+
+
+func _test_connections() -> void:
+	var map: TesseraMap = (load(DEMO.path_join("maps/petalburg_city.tscn")) as PackedScene).instantiate() as TesseraMap
+	var sides: Dictionary = {}
+	for c: TMapConnection in map.get_properties().connections:
+		sides[c.map.get_file()] = c.side
+	check_eq(sides, {"route_104.tscn": TDir.LEFT, "route_102.tscn": TDir.RIGHT}, "Petalburg connects to Route 104 west and Route 102 east")
+	var old: Node = current_scene
+	root.add_child(map)
+	current_scene = map
+	for i: int in 120:
+		await process_frame
+		if map.neighbors.is_ready() and map.neighbors.spans.size() == 2:
+			break
+	check_eq(map.neighbors.spans.size(), 2, "both routes are loaded in the background")
+	var east: TMapNeighbors.Span = map.neighbors.span_at(Vector2i(30, 17))
+	check(east != null and east.map.ends_with("route_102.tscn") and east.to_neighbor(Vector2i(30, 17)).x == 0, "the cell past the east edge is the first column of Route 102")
+	check(map.neighbors.span_at(Vector2i(-1, 12)) != null, "and past the west edge, Route 104")
+	var stream: TMapStream = TMapStream.of(self, false)
+	check(stream != null and stream.has_view(east.map), "the routes are drawn beside the town")
+	check(map.drawn_rect().size.x > 30 + 24, "and the camera may follow the player into them")
+	var player: TesseraPlayer = map.get_players()[0]
+	map.world.place_actor(player.actor, Vector2i(29, 17), TDir.RIGHT)
+	Input.action_press(TPad.action(TPad.DPAD_RIGHT))
+	for i: int in 90:
+		await process_frame
+		if current_scene != map:
+			break
+	Input.action_release(TPad.action(TPad.DPAD_RIGHT))
+	var route: TesseraMap = current_scene as TesseraMap
+	check(route != null and route.name == "Route102", "walking off the east edge enters Route 102 without a fade")
+	if route != null and route.name == "Route102":
+		var actor: TActor = route.get_players()[0].actor
+		check(actor.cell == east.to_neighbor(Vector2i(30, 17)) and actor.facing == TDir.RIGHT, "keeping the row and the facing (%s)" % str(actor.cell))
+		check(TMapStream.of(self, false) == stream and stream.has_view(DEMO.path_join("maps/petalburg_city.tscn")), "the town stays drawn behind, nothing is rebuilt")
+		await process_frame
+		check(not is_instance_valid(map), "the town scene is freed")
+	current_scene.queue_free()
+	await process_frame
+	current_scene = old
+	await process_frame
+	check(TMapStream.of(self, false) == null, "leaving the maps clears what they drew")
 
 
 func _test_running() -> void:

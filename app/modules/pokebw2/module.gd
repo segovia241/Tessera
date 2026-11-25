@@ -20,8 +20,9 @@ func project_templates() -> Array[Dictionary]:
 
 func demos() -> Array[Dictionary]:
 	return [{"id": &"pokebw2_maps_2d", "name": "Emerald maps in 2D", "template": TEMPLATE_ID,
-		"description": "Littleroot Town and Petalburg City converted from pokeemerald with their 16x16 tiles: collisions, elevations, characters, signs and doors as in Emerald.",
-		"scenes": [_scene("Villa Raíz", "maps/littleroot_town.tscn"), _scene("Ciudad Petalia", "maps/petalburg_city.tscn")]}]
+		"description": "Littleroot Town, Petalburg City and the two routes on either side of it, converted from pokeemerald with their 16x16 tiles: collisions, elevations, characters, signs and doors as in Emerald, and walking from Petalburg into each route without a fade.",
+		"scenes": [_scene("Villa Raíz", "maps/littleroot_town.tscn"), _scene("Ciudad Petalia", "maps/petalburg_city.tscn"),
+			_scene("Ruta 102", "maps/route_102.tscn"), _scene("Ruta 104", "maps/route_104.tscn")]}]
 
 
 func _scene(scene_name: String, path: String) -> Dictionary:

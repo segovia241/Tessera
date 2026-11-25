@@ -8,7 +8,8 @@ extends Node2D
 ## the group DECORATION_GROUP (the border drawn around a map, as in pokeemerald). The camera reaches as
 ## far as anything is drawn. TesseraActor
 ## nodes anywhere below this node are registered when the map starts. TesseraWarp nodes lead to other
-## maps through TMapTravel.
+## maps through TMapTravel. Maps listed in the properties' connections are drawn beside this one
+## (TMapNeighbors, TMapStream) and the player walks into them without a fade.
 
 signal map_ready
 signal actor_interacted(actor_node: TesseraActor, target_node: TesseraActor, cell: Vector2i)
@@ -30,6 +31,9 @@ const DATA_BEHAVIOR: String = "behavior"
 ## Whole-number zoom of the player's camera: 2 shows half as many tiles, each pixel still drawn as a
 ## square of screen pixels.
 @export_range(1, 4) var camera_zoom: int = 1
+## Cells the camera may show past everything the map draws, for a border drawn around it (as a texture,
+## not tiles, so it costs nothing to draw).
+@export_range(0, 64) var camera_margin: int = 0
 ## Seed for NPC randomness. Equal seeds give equal NPC movement on every peer.
 @export var world_seed: int = 0
 ## Advance the world every physics tick. Turn off to drive TWorld.tick yourself.
@@ -48,6 +52,7 @@ var grid: TMapGrid
 var world: TWorld
 var talks: TTalk
 var warps: TMapWarps = TMapWarps.new()
+var neighbors: TMapNeighbors
 
 var _actor_nodes: Array[TesseraActor] = []
 var _players: Array[TesseraPlayer] = []
@@ -63,20 +68,30 @@ func _ready() -> void:
 		return
 	TLocale.load_once()
 	build()
-	_attach_world_view.call_deferred()
+	_ready_view()
 
 
 func _exit_tree() -> void:
 	if not Engine.is_editor_hint():
 		TesseraWorldView.detach(self)
+		if neighbors != null and not TMapTravel.switching:
+			TMapStream.clear(get_tree())
 
 
 func _attach_world_view() -> void:
 	TesseraWorldView.attach(self)
 
 
+func _ready_view() -> void:
+	if TesseraWorldView.is_handing_over(get_tree()):
+		TesseraWorldView.take_over(self)
+	else:
+		_attach_world_view.call_deferred()
+
+
 func build() -> void:
-	grid = build_grid()
+	var cached: TMapGrid = TMapNeighbors.cached_grid(scene_path())
+	grid = cached if cached != null else build_grid()
 	world = TWorld.new(grid, world_seed)
 	world.players_pass_through = TWorld.project_players_pass_through()
 	world.interacted.connect(_on_interacted)
@@ -94,6 +109,12 @@ func build() -> void:
 		register_actor_node(node)
 	world.step_finished.connect(_check_warp)
 	world.bumped.connect(_check_door)
+	if is_inside_tree() and not get_properties().connections.is_empty():
+		neighbors = TMapNeighbors.new()
+		add_child(neighbors, false, Node.INTERNAL_MODE_FRONT)
+		neighbors.setup(self)
+		neighbors.changed.connect(_refresh_cameras)
+		world.register_move_resolver(_walk_off_edge)
 	var allow_running: bool = get_properties().allow_running
 	for player: TesseraPlayer in _players:
 		player.map_allows_running = allow_running
@@ -122,20 +143,62 @@ func _collect_warps(node: Node) -> void:
 
 
 func _place_arrival(nodes: Array[TesseraActor], arrival: Dictionary) -> void:
-	var warp: TWarp = warps.arrival(arrival)
-	if warp == null:
-		return
-	var cell: Vector2i = warp.arrival_cell(arrival.get("offset", Vector2i.ZERO))
+	var connection: Dictionary = TMapTravel.take_connection(scene_path())
+	var cell: Vector2i = Vector2i.ZERO
+	var facing: int = TDir.NONE
+	if not connection.is_empty():
+		cell = connection.cell
+		facing = connection.facing
+	else:
+		var warp: TWarp = warps.arrival(arrival)
+		if warp == null:
+			return
+		cell = warp.arrival_cell(arrival.get("offset", Vector2i.ZERO))
+		facing = warp.arrival_facing
 	for node: TesseraActor in nodes:
 		if node is TesseraPlayer:
 			node.global_position = to_global(node.position_for_pixel(cell * get_tile_size()))
-			if warp.arrival_facing != TDir.NONE:
-				node.facing = warp.arrival_facing
+			if facing != TDir.NONE:
+				node.facing = facing
 			return
 
 
 func _check_warp(actor: TActor) -> void:
+	if actor.is_player and neighbors != null and not grid.is_inside(actor.cell):
+		_cross(actor)
+		return
 	_take_warp(actor, warps.should_travel(actor), actor.cell)
+
+
+func _walk_off_edge(_world: TWorld, actor: TActor, _dir: int, dest: Vector2i, flags: int) -> int:
+	if flags & TCollision.OUT_OF_BOUNDS == 0 or not actor.is_player or neighbors == null:
+		return flags
+	var span: TMapNeighbors.Span = neighbors.span_at(dest)
+	if span == null or span.grid.is_blocked(span.to_neighbor(dest)):
+		return flags
+	return TCollision.NONE
+
+
+func _cross(actor: TActor) -> void:
+	var span: TMapNeighbors.Span = neighbors.span_at(actor.cell)
+	if span == null:
+		return
+	TMapTravel.connection = {"map": span.map, "cell": span.to_neighbor(actor.cell), "facing": actor.facing}
+	TMapNeighbors.remember(scene_path(), null, grid)
+	neighbors.stream.shift(-span.origin, get_tile_size())
+	TMapTravel.switch_now(self, span.packed, span.take_instance())
+
+
+## Clears the decoration layers (the border) over `area`, where a neighbour map is drawn instead.
+func clear_decoration(area: Rect2i) -> void:
+	var layers: Array[TileMapLayer] = []
+	_collect_layers(self, layers, true)
+	for layer: TileMapLayer in layers:
+		if not layer.is_in_group(DECORATION_GROUP):
+			continue
+		for y: int in range(area.position.y, area.end.y):
+			for x: int in range(area.position.x, area.end.x):
+				layer.erase_cell(Vector2i(x, y))
 
 
 func _check_door(actor: TActor, dir: int, _flags: int) -> void:
@@ -177,10 +240,19 @@ func get_tile_size() -> int:
 	return 16
 
 
+func _refresh_cameras() -> void:
+	for player: TesseraPlayer in _players:
+		player.apply_camera_limits()
+
+
 func drawn_rect() -> Rect2i:
 	var layers: Array[TileMapLayer] = []
 	_collect_layers(self, layers, true)
 	var area: Rect2i = grid.rect if grid != null else Rect2i()
+	if neighbors != null:
+		for s: TMapNeighbors.Span in neighbors.spans:
+			area = area.merge(s.rect)
+	area = area.grow(camera_margin)
 	for layer: TileMapLayer in layers:
 		var used: Rect2i = layer.get_used_rect()
 		if used.size != Vector2i.ZERO and layer != find_collision_layer():

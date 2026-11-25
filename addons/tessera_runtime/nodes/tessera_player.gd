@@ -68,18 +68,24 @@ func poll_input() -> void:
 			map.begin_talk(actor, target)
 
 
+## Keeps the camera inside everything the map draws, its connected neighbours included.
+func apply_camera_limits() -> void:
+	var g: TMapGrid = map.grid if map != null else null
+	if camera == null or g == null:
+		return
+	var drawn: Rect2i = map.drawn_rect()
+	var top_left: Vector2 = map.to_global(Vector2(drawn.position * g.tile_size))
+	var bottom_right: Vector2 = map.to_global(Vector2(drawn.end * g.tile_size))
+	camera.limit_left = int(top_left.x)
+	camera.limit_top = int(top_left.y)
+	camera.limit_right = int(bottom_right.x)
+	camera.limit_bottom = int(bottom_right.y)
+
+
 func _create_camera() -> void:
 	camera = Camera2D.new()
 	camera.position = Vector2(0, -tile_size() / 2.0)
 	camera.zoom = Vector2.ONE * map.camera_zoom
-	var g: TMapGrid = map.grid
-	if g != null:
-		var drawn: Rect2i = map.drawn_rect()
-		var top_left: Vector2 = map.to_global(Vector2(drawn.position * g.tile_size))
-		var bottom_right: Vector2 = map.to_global(Vector2(drawn.end * g.tile_size))
-		camera.limit_left = int(top_left.x)
-		camera.limit_top = int(top_left.y)
-		camera.limit_right = int(bottom_right.x)
-		camera.limit_bottom = int(bottom_right.y)
+	apply_camera_limits()
 	add_child(camera, false, Node.INTERNAL_MODE_BACK)
 	camera.make_current()
