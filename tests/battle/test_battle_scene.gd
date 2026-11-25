@@ -134,9 +134,32 @@ func _test_editor_state() -> void:
 	check_eq(scene.move_menu.move_buttons.size(), 4, "four move buttons")
 	check_eq(scene.party_menu.buttons.size(), 6, "six party buttons")
 	check_eq(scene.target_menu.far_buttons.size() + scene.target_menu.near_buttons.size(), 4, "four target buttons")
+	for layout: TBattleLayout in scene.layouts:
+		for other: TBattleLayout in scene.layouts:
+			other.set_shown(other == layout)
+		await process_frame
+		_check_no_overlap(scene, layout)
+	scene.layouts[0].set_shown(true)
+	scene.layouts[1].set_shown(false)
 	for button: Button in [scene.command_menu.fight_button, scene.command_menu.run_button]:
 		check(button.size.y >= 30.0, "command buttons are touch sized (%s)" % str(button.size))
 	await _free(rig)
+
+
+func _check_no_overlap(scene: TBattleScene, layout: TBattleLayout) -> void:
+	var menus: Array[Control] = [scene.move_menu, scene.target_menu, scene.command_menu, scene.message_box]
+	for slot: TBattleSlot in layout.slots():
+		var box: Rect2 = slot.hp_box.get_global_rect()
+		check(Rect2(0, 0, 640, 360).encloses(box), "%s/%s HP box inside the screen" % [layout.name, slot.name])
+		for menu: Control in menus:
+			check(not box.intersects(menu.get_global_rect()), "%s/%s HP box clear of %s" % [layout.name, slot.name, menu.name])
+		for other: TBattleSlot in layout.slots():
+			if other != slot:
+				check(not box.intersects(other.hp_box.get_global_rect()), "%s: HP boxes of %s and %s apart" % [layout.name, slot.name, other.name])
+			if other.near:
+				continue
+			var sprite: Rect2 = other.sprite.get_global_transform() * other.sprite.get_rect()
+			check(not box.intersects(sprite), "%s/%s HP box clear of the foe sprite %s (%s, %s)" % [layout.name, slot.name, other.name, str(box), str(sprite)])
 
 
 func _test_singles() -> void:

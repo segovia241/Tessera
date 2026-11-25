@@ -14,9 +14,11 @@ signal back_pressed
 func _ready() -> void:
 	for i: int in far_buttons.size():
 		far_buttons[i].pressed.connect(target_chosen.emit.bind(i + 1))
+		far_buttons[i].text = tr(StringName(far_buttons[i].text))
 		far_buttons[i].auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	for i: int in near_buttons.size():
 		near_buttons[i].pressed.connect(target_chosen.emit.bind(-(i + 1)))
+		near_buttons[i].text = tr(StringName(near_buttons[i].text))
 		near_buttons[i].auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	if back_button != null:
 		back_button.pressed.connect(back_pressed.emit)

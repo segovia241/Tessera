@@ -15,6 +15,7 @@ extends Button
 func _ready() -> void:
 	for label: Label in [name_label, level_label, hp_text, status_label, tag_label]:
 		if label != null:
+			label.text = tr(StringName(label.text))
 			label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 
 
@@ -35,6 +36,7 @@ func show_member(member: TBattleRequest.TeamMember, texture: Texture2D, tint: Co
 		if style != null:
 			hp_bar.theme_type_variation = style.hp_variation(float(hp) / float(maxi(member.max_hp, 1)))
 	if hp_text != null:
+		hp_text.visible = not member.fainted
 		hp_text.text = "%d/%d" % [hp, member.max_hp]
 	var status: String = "fnt" if member.fainted else member.status
 	if status_badge != null:

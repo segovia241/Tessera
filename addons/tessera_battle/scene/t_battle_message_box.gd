@@ -11,6 +11,7 @@ signal advanced
 
 func _ready() -> void:
 	if label != null:
+		label.text = tr(StringName(label.text))
 		label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	reserve_menu_space(false)
 

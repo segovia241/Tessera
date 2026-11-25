@@ -7,7 +7,7 @@
 [node name="PlayerHpBox" type="PanelContainer" node_paths=PackedStringArray("name_label", "gender_label", "level_label", "hp_bar", "status_badge", "status_label", "mega_badge", "tera_badge", "tera_label", "dynamax_badge", "hp_text")]
 offset_right = 196.0
 offset_bottom = 50.0
-custom_minimum_size = Vector2(196, 0)
+custom_minimum_size = Vector2(150, 0)
 theme = ExtResource("3_battle_the")
 theme_type_variation = &"BattleHpBox"
 script = ExtResource("1_t_battle_h")
@@ -94,6 +94,7 @@ layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"BattleBadge"
 self_modulate = Color(0.55, 0.33, 0.78, 1)
+visible = false
 
 [node name="Label" type="Label" parent="Rows/Bottom/Mega"]
 layout_mode = 2
@@ -106,6 +107,7 @@ layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"BattleBadge"
 self_modulate = Color(0.86, 0.25, 0.4, 1)
+visible = false
 
 [node name="Label" type="Label" parent="Rows/Bottom/Dynamax"]
 layout_mode = 2

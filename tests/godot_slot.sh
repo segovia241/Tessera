@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 dir="${XDG_CACHE_HOME:-$HOME/.cache}/tessera_tests"
-slots="${TESSERA_GODOT_SLOTS:-3}"
+slots="${TESSERA_GODOT_SLOTS:-5}"
 cap_mb="${TESSERA_TEST_MEMORY_MB:-1536}"
 ceiling_mb="${TESSERA_MEM_CEILING_MB:-12288}"
 mkdir -p "$dir"

@@ -25,6 +25,7 @@ var _tween: Tween = null
 func _ready() -> void:
 	for label: Label in [name_label, gender_label, level_label, hp_text, status_label, tera_label]:
 		if label != null:
+			label.text = tr(StringName(label.text))
 			label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 
 

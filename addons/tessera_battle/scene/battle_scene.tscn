@@ -91,21 +91,21 @@ position = Vector2(0, 200)
 texture = SubResource("GradientTexture2D_4")
 centered = false
 
-[node name="FarPlatform" type="Sprite2D" parent="Stage"]
-position = Vector2(470, 150)
-texture = SubResource("GradientTexture2D_6")
-
-[node name="NearPlatform" type="Sprite2D" parent="Stage"]
-position = Vector2(170, 266)
-texture = SubResource("GradientTexture2D_7")
-
 [node name="Singles" type="Node2D" parent="Stage" node_paths=PackedStringArray("hud")]
 script = ExtResource("4_t_battle_l")
 per_side = 1
 hud = NodePath("../../Hud/Singles")
 
+[node name="FarPlatform" type="Sprite2D" parent="Stage/Singles"]
+position = Vector2(470, 138)
+texture = SubResource("GradientTexture2D_6")
+
+[node name="NearPlatform" type="Sprite2D" parent="Stage/Singles"]
+position = Vector2(170, 266)
+texture = SubResource("GradientTexture2D_7")
+
 [node name="FarA" parent="Stage/Singles" node_paths=PackedStringArray("hp_box") instance=ExtResource("9_slot")]
-position = Vector2(470, 152)
+position = Vector2(470, 140)
 near = false
 index = 0
 hp_box = NodePath("../../../Hud/Singles/FarABox")
@@ -126,17 +126,32 @@ script = ExtResource("4_t_battle_l")
 per_side = 2
 hud = NodePath("../../Hud/Doubles")
 
+[node name="FarPlatform" type="Sprite2D" parent="Stage/Doubles"]
+position = Vector2(352, 136)
+scale = Vector2(1.15, 1)
+texture = SubResource("GradientTexture2D_6")
+
+[node name="NearPlatform" type="Sprite2D" parent="Stage/Doubles"]
+position = Vector2(178, 266)
+texture = SubResource("GradientTexture2D_7")
+
 [node name="FarB" parent="Stage/Doubles" node_paths=PackedStringArray("hp_box") instance=ExtResource("9_slot")]
-position = Vector2(418, 146)
+position = Vector2(300, 134)
 near = false
 index = 1
 hp_box = NodePath("../../../Hud/Doubles/FarBBox")
 
+[node name="Sprite" parent="Stage/Doubles/FarB"]
+scale = Vector2(0.9, 0.9)
+
 [node name="FarA" parent="Stage/Doubles" node_paths=PackedStringArray("hp_box") instance=ExtResource("9_slot")]
-position = Vector2(522, 152)
+position = Vector2(402, 140)
 near = false
 index = 0
 hp_box = NodePath("../../../Hud/Doubles/FarABox")
+
+[node name="Sprite" parent="Stage/Doubles/FarA"]
+scale = Vector2(0.9, 0.9)
 
 [node name="NearA" parent="Stage/Doubles" node_paths=PackedStringArray("hp_box") instance=ExtResource("9_slot")]
 position = Vector2(112, 270)
@@ -181,7 +196,7 @@ layout_mode = 0
 offset_left = 12.0
 offset_top = 14.0
 offset_right = 208.0
-offset_bottom = 58.0
+offset_bottom = 64.0
 
 [node name="NearABox" parent="Hud/Singles" instance=ExtResource("12_hp_box_pla")]
 layout_mode = 1
@@ -189,9 +204,9 @@ anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -208.0
-offset_top = 148.0
 offset_right = -12.0
-offset_bottom = 198.0
+offset_top = 156.0
+offset_bottom = 206.0
 grow_horizontal = 0
 
 [node name="Doubles" type="Control" parent="Hud"]
@@ -209,24 +224,24 @@ layout_mode = 0
 offset_left = 12.0
 offset_top = 8.0
 offset_right = 208.0
-offset_bottom = 52.0
+offset_bottom = 58.0
 
 [node name="FarABox" parent="Hud/Doubles" instance=ExtResource("11_hp_box_foe")]
 layout_mode = 0
 offset_left = 12.0
-offset_top = 56.0
+offset_top = 64.0
 offset_right = 208.0
-offset_bottom = 100.0
+offset_bottom = 114.0
 
 [node name="NearABox" parent="Hud/Doubles" instance=ExtResource("12_hp_box_pla")]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -208.0
-offset_top = 94.0
-offset_right = -12.0
-offset_bottom = 144.0
+offset_left = -324.0
+offset_right = -170.0
+offset_top = 156.0
+offset_bottom = 206.0
 grow_horizontal = 0
 
 [node name="NearBBox" parent="Hud/Doubles" instance=ExtResource("12_hp_box_pla")]
@@ -234,10 +249,10 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -208.0
-offset_top = 148.0
+offset_left = -166.0
 offset_right = -12.0
-offset_bottom = 198.0
+offset_top = 156.0
+offset_bottom = 206.0
 grow_horizontal = 0
 
 [node name="MessageBox" parent="Hud" instance=ExtResource("13_message_bo")]

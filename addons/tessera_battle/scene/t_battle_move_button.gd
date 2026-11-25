@@ -11,6 +11,7 @@ extends Button
 func _ready() -> void:
 	for label: Label in [name_label, type_label, pp_label]:
 		if label != null:
+			label.text = tr(StringName(label.text))
 			label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 
 

@@ -38,6 +38,7 @@ func _ready() -> void:
 	if back_button != null:
 		back_button.pressed.connect(back_pressed.emit)
 	if tera_toggle != null:
+		tera_toggle.text = tr(StringName(tera_toggle.text))
 		tera_toggle.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 
 
@@ -61,7 +62,6 @@ func open(slot: TBattleRequest.ActiveSlot, blocked: PackedStringArray, keep_mech
 	_show_toggle(tera_toggle, slot.can_terastallize_now() and not blocked.has(TERASTALLIZE))
 	if tera_toggle != null and slot.can_terastallize_now():
 		tera_toggle.text = tr(&"BATTLE_MECH_TERA").format({"type": tr(StringName("BATTLE_TYPE_" + slot.can_terastallize.to_upper()))})
-		tera_toggle.self_modulate = style.type_color(slot.can_terastallize) if style != null else Color.WHITE
 	var keep: Button = _toggle_for(keep_mechanic)
 	if keep != null and keep.visible:
 		keep.set_pressed_no_signal(true)

@@ -12,7 +12,7 @@ signal effect_started(effect: StringName, slot: TBattleSlot)
 @export var hit_time: float = 0.3
 @export var pulse_time: float = 0.6
 @export var dynamax_scale: float = 1.5
-@export var dynamax_tint: Color = Color(1.0, 0.62, 0.68)
+@export var dynamax_tint: Color = Color(1.5, 0.75, 0.85)
 @export var stat_up_tint: Color = Color(0.6, 0.8, 1.6)
 @export var stat_down_tint: Color = Color(1.6, 0.7, 0.6)
 @export var mega_tint: Color = Color(2.2, 2.0, 2.4)
