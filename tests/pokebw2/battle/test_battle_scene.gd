@@ -205,6 +205,12 @@ func _test_sprite_placement() -> void:
 					var limit: float = 0.12 if other.near else 0.08
 					check(worst <= limit, "%s/%s: %s does not cover %s (worst %.0f %%)" % [layout.name, slot.name, species[i], other.name, worst * 100.0])
 		for slot: TBattleSlot in layout.slots():
+			for name: String in ["Pikachu", "Charizard", "Lucario", "Eevee"]:
+				slot.set_sheet(scene.sprite_provider.sheet(name, slot.near), Color.WHITE)
+				check(slot.full_scale().is_equal_approx(slot.rest_scale * TSpeciesSheet.ANIMATED_SCALE), "%s/%s: %s at the layout scale, not fitted" % [layout.name, slot.name, name])
+			var charizard: float = rects[slot][species.find("Charizard")].size.y
+			var pikachu: float = rects[slot][species.find("Pikachu")].size.y
+			check(charizard > pikachu, "%s/%s: Charizard taller than Pikachu (%.0f, %.0f)" % [layout.name, slot.name, charizard, pikachu])
 			slot.clear()
 	scene.layouts[0].set_shown(true)
 	scene.layouts[1].set_shown(false)

@@ -319,11 +319,14 @@ Battle Pokémon are animated exactly as in NoomEngine (`addons/nova_battle/stage
   happen once. `still()` cuts frame 0 to its used box and `icon()` takes the first icon frame
   (party menu: icon, else still).
 - **Scale.** Sheets are DS pixels shown at ×2 (`TSpeciesSheet.ANIMATED_SCALE`, NoomEngine's
-  `animated_scale`) on top of the `Sprite` node's scale in the scene (1.5 near, 1 far in singles,
-  as NoomEngine's `player_scale`). NoomEngine puts the player's feet 34 px lower, mostly under the
-  message box; here the whole sprite is visible, so each slot has `fit_size`: the largest
-  on-screen size of the used box at rest. Bigger sheets (back Charizard, the 160 px Gigantamax
-  cells) shrink to fit; Dynamax grows on top of it.
+  `animated_scale`) times one scale per layout and side, the `Sprite` node's scale in
+  `battle_scene.tscn`: singles near 1.15, far 0.74; doubles near 0.72, far 0.7. NoomEngine uses
+  1.5 near and 1 far, but puts the player's feet 34 px lower, mostly under the message box; here
+  the whole sprite is visible, so the scales are the largest that keep Charizard (the biggest
+  regular sheet) clear of the foes, the other near Pokémon and the foe HP boxes. Species keep
+  their native relative sizes. Each slot's `fit_size` only scales a sprite down when it would
+  overflow at that scale (the 160 px Mega and Gigantamax cells); it never scales one up. Dynamax
+  grows on top of it.
 - **In battle.** Back sheets for the near side, front for the far side; shiny and female from the
   details. Switch-in shows the sheet from frame 0. Form changes (`detailschange`,
   `-formechange`, Mega, Primal, Tera forms) swap the sheet. Gigantamax (`-start|...|Dynamax|Gmax`,
@@ -373,7 +376,8 @@ back between slots, `switch 4, pass`, `move 4 1 terastallize, move 2 2`, whole b
 Z-Move (Z names, moves without one disabled), Dynamax (G-Max and Max Move names), Tera in singles
 and doubles; cancel, rejected choice, Run; mouse click, pad A / B / D-pad; timed playback (tweens
 reach the exact HP); playing as p2; no orphan nodes after freeing every scene.
-Sprite placement: every slot of both layouts shows Pikachu, Charizard, Charizard-Mega-X, the
+Sprite placement: Pikachu, Charizard, Lucario and Eevee are at the layout scale (not fitted)
+and Charizard is taller than Pikachu in every slot; every slot of both layouts shows Pikachu, Charizard, Charizard-Mega-X, the
 Gigantamax forms, Lucario, Lucario-Mega, Eevee and a placeholder; the used box over the whole
 animation stays on screen, clear of foe HP boxes (5 %), near sprites cover foe sprites by at
 most 8 % and each other by at most 12 %.
