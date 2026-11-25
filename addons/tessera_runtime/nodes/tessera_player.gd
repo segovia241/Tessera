@@ -51,7 +51,7 @@ func poll_input() -> void:
 		run = run or source.run_held()
 		interact = source.interact_pressed() or interact
 	player_controller.set_input(dir, run)
-	if interact and actor != null and not actor.is_moving() and not player_controller.locked:
+	if interact and actor != null and not actor.is_moving() and not player_controller.is_locked():
 		map.world.interact(actor)
 
 

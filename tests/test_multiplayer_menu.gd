@@ -111,12 +111,22 @@ func _check_closed_and_toggle(menu: TesseraMultiplayerMenu) -> void:
 	check_eq(menu.open_button.focus_mode, Control.FOCUS_NONE, "open button never takes keyboard focus")
 	check_eq(menu.mode(), TesseraMultiplayerMenu.Mode.OFFLINE, "offline mode")
 	var player: TesseraPlayer = menu.network.map.get_players()[0]
+	var pc: TPlayerController = player.player_controller
 	menu.open_button.pressed.emit()
 	check(menu.is_open() and not menu.open_button.visible, "open button opens the menu")
-	check(player.player_controller.locked, "player stands still while the menu is open")
+	check(pc.is_locked() and pc.is_locked_by(menu), "player stands still while the menu is open")
+	check_eq(root.gui_get_focus_owner(), menu.host_button, "first action focused for keyboard and gamepad")
 	menu.close_button.pressed.emit()
 	check(not menu.is_open(), "close button closes the menu")
-	check(not player.player_controller.locked, "player moves again after closing")
+	check(not pc.is_locked(), "player moves again after closing")
+	check(root.gui_get_focus_owner() == null, "focus released after closing")
+	menu.open()
+	menu.name_field.grab_focus()
+	var escape := InputEventAction.new()
+	escape.action = &"ui_cancel"
+	escape.pressed = true
+	root.push_input(escape)
+	check(not menu.is_open(), "one Escape closes the menu even from a text field")
 	var toggle: InputEvent = _key(KEY_M)
 	if InputMap.has_action(menu.toggle_action):
 		var action := InputEventAction.new()
@@ -128,13 +138,20 @@ func _check_closed_and_toggle(menu: TesseraMultiplayerMenu) -> void:
 	var cancel := InputEventAction.new()
 	cancel.action = &"ui_cancel"
 	cancel.pressed = true
-	menu._unhandled_input(cancel)
+	root.push_input(cancel)
 	check(not menu.is_open(), "cancel closes the menu")
-	player.player_controller.locked = true
+	pc.locked = true
 	menu.open()
 	menu.close()
-	check(player.player_controller.locked, "a lock set by the game is kept")
-	player.player_controller.locked = false
+	check(pc.locked and pc.is_locked(), "a lock set by the game is kept")
+	pc.locked = false
+	var cutscene := RefCounted.new()
+	menu.open()
+	pc.lock(cutscene)
+	menu.close()
+	check(pc.is_locked() and pc.is_locked_by(cutscene), "a lock taken while the menu is open is kept")
+	pc.unlock(cutscene)
+	check(not pc.is_locked(), "unlocked once every owner let go")
 
 
 func _check_layout(menu: TesseraMultiplayerMenu) -> void:
@@ -165,6 +182,10 @@ func _check_offline_errors(menu: TesseraMultiplayerMenu) -> void:
 	menu.address_field.text = ""
 	menu.join_button.pressed.emit()
 	check(menu.status_is_error() and menu.status_text().contains("address"), "missing address explained")
+	menu.network.status_changed.emit("could not open UDP port 1")
+	check(not menu.status_is_error() and menu.status_text() == "Could not open UDP port 1.", "network status shown as plain information")
+	menu.network.session_failed.emit("connection timed out")
+	check(menu.status_is_error() and menu.status_text() == "Could not connect: connection timed out.", "session failure shown as an error")
 	check_eq(menu.mode(), TesseraMultiplayerMenu.Mode.OFFLINE, "missing address does not join")
 
 
@@ -191,6 +212,7 @@ func _check_session(host_map: TesseraMap, client_map: TesseraMap, host_menu: Tes
 	check(host_menu.host_info_label.text.contains("Port: %d" % port), "host info shows the port")
 	check(host_menu.host_info_label.text.contains("forwarded"), "host info explains port forwarding without UPnP")
 	check(host_menu.status_text().begins_with("Hosting"), "status says hosting")
+	check(not host_menu.status_is_error(), "starting clears the previous error style")
 	check(host_menu.players_label.text.contains("Host (you)"), "player list shows the host")
 	check_eq(host_menu.open_button.text, "Players: 1", "open button shows the player count")
 	host_net.upnp_finished.emit(true, "203.0.113.7", "port mapped")
@@ -224,9 +246,18 @@ func _check_session(host_map: TesseraMap, client_map: TesseraMap, host_menu: Tes
 	var own: Label = client_tags.local_tag()
 	check(own != null and own.text == "Guest", "local tag when show_local is on")
 	check_eq(host_menu.status_text(), "Guest joined.", "host status announces the guest")
+	var remote: TesseraActor = host_net.remote_node(id)
+	if remote != null and tag != null:
+		var img := Image.create(48, 96, false, Image.FORMAT_RGBA8)
+		remote.sheet = ImageTexture.create_from_image(img)
+		host_tags.refresh_tag(id)
+		check_eq(tag.position.y, -24.0 - host_tags.gap - (host_tags.font_size + host_tags.outline_size * 2 + 2), "tag moves above a taller sheet")
 	check(host_menu.players_label.text.contains("Guest"), "host player list has the guest")
 	check(client_menu.players_label.text.contains("Guest (you)") and client_menu.players_label.text.contains("Host"), "guest player list")
 	check_eq(client_menu.leave_button.text, "Leave", "leave once connected")
+	client_net.session_failed.emit("connection lost")
+	check(client_tags.tag_count() == 0 and client_tags.local_tag() == null, "tags removed when the session fails")
+	check(client_menu.status_is_error(), "failure shown in the guest menu")
 	client_menu.leave_button.pressed.emit()
 	check_eq(client_menu.status_text(), "You left the session.", "guest status after leaving")
 	check_eq(client_menu.mode(), TesseraMultiplayerMenu.Mode.OFFLINE, "guest back offline")

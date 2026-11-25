@@ -60,6 +60,7 @@ var _upnp_text: String = ""
 var _status_is_error: bool = false
 var _names: Dictionary[int, String] = {}
 var _locked_controller: TPlayerController
+var _previous_focus: Control
 
 
 func _init() -> void:
@@ -233,13 +234,16 @@ func _exit_tree() -> void:
 	_unlock_player()
 
 
+func _input(event: InputEvent) -> void:
+	if overlay.visible and not event.is_echo() and event.is_action_pressed(&"ui_cancel"):
+		close()
+		get_viewport().set_input_as_handled()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_echo():
 		return
-	if overlay.visible and event.is_action_pressed(&"ui_cancel"):
-		close()
-		get_viewport().set_input_as_handled()
-	elif _is_toggle(event):
+	if _is_toggle(event):
 		toggle()
 		get_viewport().set_input_as_handled()
 
@@ -258,6 +262,7 @@ func is_open() -> bool:
 func open() -> void:
 	if overlay.visible:
 		return
+	_previous_focus = get_viewport().gui_get_focus_owner() if is_inside_tree() else null
 	overlay.visible = true
 	open_button.visible = false
 	_lock_player()
@@ -271,6 +276,9 @@ func close() -> void:
 	open_button.visible = show_open_button
 	if is_inside_tree():
 		get_viewport().gui_release_focus()
+		if is_instance_valid(_previous_focus) and _previous_focus.is_visible_in_tree():
+			_previous_focus.grab_focus()
+	_previous_focus = null
 	_unlock_player()
 
 
@@ -384,6 +392,8 @@ func submit_code() -> Error:
 		in_field.text = ""
 	elif err == ERR_UNAVAILABLE:
 		_show_status("Start hosting or joining with invite codes first.", true)
+	else:
+		_mark_error("The code was not accepted (%s)." % error_string(err))
 	refresh()
 	return err
 
@@ -424,6 +434,19 @@ func refresh() -> void:
 	in_title.text = "Paste your friend's answer code." if hosting_invites \
 		else "Paste the host's invite code."
 	_in_box.visible = hosting_invites or (m == Mode.JOIN_INVITE and not online)
+	_ensure_focus()
+
+
+func _ensure_focus() -> void:
+	if not overlay.visible or not is_inside_tree():
+		return
+	var owner_control: Control = get_viewport().gui_get_focus_owner()
+	if owner_control != null and overlay.is_ancestor_of(owner_control) and owner_control.is_visible_in_tree():
+		return
+	for c: Control in [copy_button, create_invite_button, submit_button, host_button, leave_button, close_button]:
+		if c.is_visible_in_tree():
+			c.grab_focus()
+			return
 
 
 func _player_count() -> int:
@@ -433,7 +456,7 @@ func _player_count() -> int:
 func _players_text() -> String:
 	var ids: Array = network.session.players().keys()
 	ids.sort()
-	var local_id: int = TesseraNameTags.local_peer_id_of(network)
+	var local_id: int = network.local_peer_id()
 	var names := PackedStringArray()
 	for id: int in ids:
 		var n: String = TesseraNameTags.display_name(network, id)
@@ -471,7 +494,7 @@ func _before_start() -> void:
 	_apply_name()
 	if remember_name:
 		_save_name()
-	_status_is_error = false
+	_show_status("", false)
 	_upnp_text = ""
 	out_field.text = ""
 	in_field.text = ""
@@ -479,9 +502,13 @@ func _before_start() -> void:
 
 
 func _after_start(err: Error) -> void:
-	if err != OK and not _status_is_error:
-		_show_status("Could not start: %s." % error_string(err), true)
+	if err != OK:
+		_mark_error("Could not start (%s)." % error_string(err))
 	refresh()
+
+
+func _mark_error(fallback: String) -> void:
+	_show_status(status_label.text if not status_label.text.is_empty() else fallback, true)
 
 
 func _apply_name() -> void:
@@ -526,11 +553,7 @@ static func _sentence(text: String) -> String:
 
 
 func _on_status_changed(text: String) -> void:
-	var lowered: String = text.to_lower()
-	var is_error: bool = lowered.begins_with("could not") or lowered.contains("failed") \
-		or lowered.contains("not valid") or lowered.contains("needs the") or lowered.contains("does not") \
-		or lowered.contains("another game") or lowered.contains(", not ")
-	_show_status(text, is_error)
+	_show_status(text, false)
 	refresh()
 
 
@@ -561,7 +584,7 @@ func _on_session_failed(reason: String) -> void:
 
 func _on_player_joined(peer_id: int, player_name: String) -> void:
 	_names[peer_id] = player_name
-	if peer_id != TesseraNameTags.local_peer_id_of(network):
+	if peer_id != network.local_peer_id():
 		_show_status("%s joined." % TesseraNameTags.display_name(network, peer_id), false)
 	refresh()
 
@@ -597,15 +620,15 @@ func _lock_player() -> void:
 	if p == null and network.map != null:
 		var list: Array[TesseraPlayer] = network.map.get_players()
 		p = list[0] if not list.is_empty() else null
-	if p == null or p.player_controller == null or p.player_controller.locked:
+	if p == null or p.player_controller == null:
 		return
-	p.player_controller.locked = true
+	p.player_controller.lock(self)
 	_locked_controller = p.player_controller
 
 
 func _unlock_player() -> void:
 	if _locked_controller != null:
-		_locked_controller.locked = false
+		_locked_controller.unlock(self)
 		_locked_controller = null
 
 

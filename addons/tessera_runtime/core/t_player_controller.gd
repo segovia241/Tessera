@@ -23,6 +23,7 @@ var running_state: int = NOT_MOVING
 var controllable: bool = true
 
 var _special_handlers: Dictionary[int, Callable] = {}
+var _lock_owners: Dictionary[int, bool] = {}
 
 
 func _init() -> void:
@@ -33,6 +34,22 @@ func _init() -> void:
 func set_input(dir: int, run: bool) -> void:
 	held_dir = dir if TDir.is_valid(dir) else TDir.NONE
 	run_held = run
+
+
+func lock(owner: Object) -> void:
+	_lock_owners[owner.get_instance_id()] = true
+
+
+func unlock(owner: Object) -> void:
+	_lock_owners.erase(owner.get_instance_id())
+
+
+func is_locked() -> bool:
+	return locked or not _lock_owners.is_empty()
+
+
+func is_locked_by(owner: Object) -> bool:
+	return _lock_owners.has(owner.get_instance_id())
 
 
 func register_special(result: int, handler: Callable) -> void:
@@ -48,7 +65,7 @@ func has_special(result: int) -> bool:
 
 
 func update(world: TWorld, actor: TActor) -> void:
-	var direction: int = TDir.NONE if locked else held_dir
+	var direction: int = TDir.NONE if is_locked() else held_dir
 	if actor.is_moving():
 		if actor.motion != bump_speed or not _try_interrupt_bump(world, actor, direction):
 			return

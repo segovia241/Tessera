@@ -225,10 +225,14 @@ rotating a phone relayouts it once.
   `open_button` (`FOCUS_NONE`, so Space / Enter keep reaching the game) and the `overlay` (scrim plus
   a centered panel up to `max_width`, scrollable column). Only the overlay stops mouse and touch, and
   it is hidden while closed.
-- `open()`, `close()`, `toggle()`, `is_open()`. Opening sets `TPlayerController.locked` on the local
-  player unless something else already locked it; closing restores it and releases GUI focus. The
-  toggle runs in `_unhandled_input` (`toggle_action`, or physical M when the action is missing), so
-  typing in a field never toggles; `ui_cancel` closes.
+- `open()`, `close()`, `toggle()`, `is_open()`. Opening calls `TPlayerController.lock(menu)` on the
+  local player and closing calls `unlock(menu)`, so locks held by the game or a cutscene are never
+  released by the menu. Opening remembers the focused control and focuses the first visible action
+  (copy, create invite, submit, host, leave, close), so keyboard and gamepad players can use it;
+  `refresh()` moves focus again when the focused control is hidden. Closing releases focus and
+  gives it back to the remembered control. The toggle runs in `_unhandled_input` (`toggle_action`,
+  or physical M when the action is missing), so typing in a field never toggles; `ui_cancel` is
+  caught in `_input`, before a focused `LineEdit` can consume it, so one Escape closes.
 - `mode()` is derived from the network, never stored: `HOST_DIRECT` / `JOIN_DIRECT` for an ENet
   transport, `HOST_INVITE` / `JOIN_INVITE` for a WebRTC transport (`is_host`), `ONLINE` for a
   session without transport (loopback, `start_with_peer`), else `OFFLINE`. `refresh()` sets every
@@ -236,20 +240,25 @@ rotating a phone relayouts it once.
 - Actions, also callable by code: `host_direct()`, `join_direct()`, `host_invite()`, `join_invite()`,
   `create_invite()`, `copy_code()` / `paste_code()` (`DisplayServer` clipboard), `submit_code()`,
   `leave()`. Port and address are validated before calling the network.
-- Status: `status_changed` text is shown as a sentence and flagged as an error by wording
-  ("could not", "failed", "not valid", ...); `session_failed`, `session_ended`, `player_joined`,
-  `player_left`, `upnp_finished` and `invite_code_ready` write their own messages.
+- Status: `status_changed` text is plain information (never parsed). Errors come only from
+  explicit failures: `session_failed`, `session_ended` with a reason other than `"left"`, a start or
+  `submit_code` call returning an error (the latest network status is then shown in red), and the
+  menu's own field validation. Starting a session clears the previous status. `session_ended`,
+  `player_joined`, `player_left`, `upnp_finished` and `invite_code_ready` write their own messages.
   `status_text()` and `status_is_error()` expose it for tests.
 - The name field writes `TesseraNetwork.player_name` and is read-only while not offline.
 
 ### TesseraNameTags
 
-Connects to `remote_player_spawned` / `remote_player_despawned` (and `session_started` /
-`session_ended` for the optional local tag). Each tag is a `Label` added as an internal child of the
+Connects to `remote_player_spawned` / `remote_player_despawned`, `session_started` (optional local
+tag) and `session_ended` / `session_failed` (remove every tag; a failure can follow a start). Each tag is a `Label` added as an internal child of the
 `TesseraActor`, above its frame (`sheet height / 4`, or the tile size) with `z_index` 16, sharing one
-`LabelSettings`. Moving with the character costs nothing beyond the parent transform. Names come from
-`TesseraNetwork.player_display_name(peer_id)` when the network has it, else
-`session.player_name_of(peer_id)`. `tag_for(peer_id)`, `local_tag()` and `tag_count()` are for tests.
+`LabelSettings`. Moving with the character costs nothing beyond the parent transform. A player's
+appearance is fixed for the session and `TesseraNetwork` sets the sheet before emitting
+`remote_player_spawned`, so the height is computed once; a game that changes a sheet later calls
+`refresh_tag(peer_id)` (name and position). Names come from `TesseraNetwork.player_display_name`
+("Player N" when empty), the local id from `local_peer_id()`. `tag_for(peer_id)`, `local_tag()` and
+`tag_count()` are for tests.
 `TesseraNameTags.find_network(node)` (search under the closest `TesseraMap`) is shared with the menu.
 
 Test: `tests/run.sh test_multiplayer_menu` (two maps hosting and joining over ENet on 127.0.0.1

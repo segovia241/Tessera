@@ -156,6 +156,11 @@ The last frame of every jump has arc 0.
 
 `TPlayerController.update` per tick, mirroring `PlayerStep`:
 
+While `is_locked()` the held direction counts as none and `TesseraPlayer` ignores interact presses.
+A lock is either the plain `locked` flag (one owner, kept for simple games) or `lock(owner)` /
+`unlock(owner)`, a set keyed by the owner's instance id: the player stays locked until every owner
+has unlocked, so an in-game menu closing never releases a lock a cutscene still holds.
+
 1. If a motion is in progress: only a bump (`IN_PLACE_SLOW`) can be interrupted, by holding another
    direction or when the blocked direction becomes free (`TryInterruptObjectEventSpecialAnim`).
    Otherwise nothing happens this tick.

@@ -36,6 +36,7 @@ func _ready() -> void:
 	network.player_joined.connect(_on_player_joined)
 	network.session_started.connect(_on_session_started)
 	network.session_ended.connect(_on_session_ended)
+	network.session_failed.connect(_on_session_ended)
 	for peer_id: int in network.session.players().keys():
 		var node: TesseraActor = network.remote_node(peer_id)
 		if node != null:
@@ -75,18 +76,8 @@ static func _find_network_in(node: Node) -> TesseraNetwork:
 
 
 static func display_name(net: TesseraNetwork, peer_id: int) -> String:
-	if net.has_method(&"player_display_name"):
-		var s: String = net.call(&"player_display_name", peer_id)
-		if not s.is_empty():
-			return s
-	var n: String = net.session.player_name_of(peer_id)
+	var n: String = net.player_display_name(peer_id)
 	return n if not n.is_empty() else "Player %d" % peer_id
-
-
-static func local_peer_id_of(net: TesseraNetwork) -> int:
-	if net.has_method(&"local_peer_id"):
-		return net.call(&"local_peer_id")
-	return net.session.local_peer_id()
 
 
 func _label_settings() -> LabelSettings:
@@ -111,12 +102,23 @@ func _make_tag(node: TesseraActor, text: String) -> Label:
 	tag.clip_text = true
 	tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tag.z_index = 16
-	var height: int = font_size + outline_size * 2 + 2
-	var top: int = _character_height(node)
-	tag.size = Vector2(max_width, height)
-	tag.position = Vector2(-max_width / 2.0, -top - gap - height)
 	node.add_child(tag, false, Node.INTERNAL_MODE_BACK)
+	_place(tag, node)
 	return tag
+
+
+func refresh_tag(peer_id: int) -> void:
+	var tag: Label = tag_for(peer_id)
+	if tag == null:
+		return
+	tag.text = TesseraNameTags.display_name(network, peer_id)
+	_place(tag, tag.get_parent() as TesseraActor)
+
+
+func _place(tag: Label, node: TesseraActor) -> void:
+	var height: int = font_size + outline_size * 2 + 2
+	tag.size = Vector2(max_width, height)
+	tag.position = Vector2(-max_width / 2.0, -_character_height(node) - gap - height)
 
 
 func _character_height(node: TesseraActor) -> int:
@@ -135,9 +137,7 @@ func _on_despawned(peer_id: int) -> void:
 
 
 func _on_player_joined(peer_id: int, _player_name: String) -> void:
-	var tag: Label = tag_for(peer_id)
-	if tag != null:
-		tag.text = TesseraNameTags.display_name(network, peer_id)
+	refresh_tag(peer_id)
 
 
 func _on_session_started() -> void:
@@ -150,7 +150,7 @@ func _on_session_started() -> void:
 		p = list[0] if not list.is_empty() else null
 	if p == null:
 		return
-	var id: int = TesseraNameTags.local_peer_id_of(network)
+	var id: int = network.local_peer_id()
 	var text: String = TesseraNameTags.display_name(network, id) if id != 0 else network.player_name
 	_local_tag = _make_tag(p, text)
 

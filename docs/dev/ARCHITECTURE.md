@@ -85,7 +85,9 @@ Grid state of one character: `id: int`, `cell`, `previous_cell`, `home_cell`, `f
 ### `TController` (`core/t_controller.gd`), `TActorComponent` (`core/t_actor_component.gd`)
 `TController.update(world, actor)` runs once per tick before the actor's motion advances.
 `TPlayerController` (held direction + run flag in, steps out) and `TNpcController` (data-driven
-movement types) extend it. An actor without a controller only moves through `try_step` /
+movement types) extend it. `TPlayerController` ignores input while `is_locked()`: the plain `locked`
+flag, or any owner holding `lock(owner)` until `unlock(owner)` (`is_locked_by(owner)`), so menus
+and cutscenes lock independently. An actor without a controller only moves through `try_step` /
 `force_step`: that is how remote (replicated) actors work. Components add per-actor data and
 hooks (`tick`, `on_step_started`, `on_step_finished`) without subclassing `TActor`.
 
