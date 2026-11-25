@@ -4,7 +4,8 @@ extends Node
 ## (invite codes); other players appear on the map as ordinary actors and collide with the same
 ## rules as NPCs, wearing their own sprite sheet and name. Place it anywhere in the map scene. It
 ## runs before the map every physics tick. session_started fires once the map state has arrived;
-## a map the host cannot load, or no answer in time, ends with session_failed.
+## a map the host cannot load, or no answer in time, ends with session_failed. Node2D markers in
+## the group "tessera_entry" mark where players may arrive when they come from another map.
 ## Without a UI it reads the command line: --host[=port], --join=address[:port], --name=Player.
 
 signal status_changed(text: String)
@@ -21,6 +22,7 @@ signal upnp_finished(mapped: bool, public_address: String, message: String)
 const ARG_HOST := "--host"
 const ARG_JOIN := "--join="
 const ARG_NAME := "--name="
+const ENTRY_GROUP := &"tessera_entry"
 const APPEARANCE_EXTENSIONS: PackedStringArray = ["png", "webp", "jpg", "jpeg", "svg", "tga", "bmp", "tres", "res"]
 
 ## Map to synchronize. Empty uses the closest TesseraMap above this node.
@@ -205,6 +207,31 @@ func is_shared_map(p_map_id: String) -> bool:
 	return not p_map_id.is_empty() and (p_map_id == map_id() or shared_maps.has(p_map_id))
 
 
+func entry_cells(map_node: TesseraMap) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	if map_node == null:
+		return out
+	var t: float = map_node.get_tile_size()
+	for node: Node in map_node.find_children("*", "Node2D", true, false):
+		if not node.is_in_group(ENTRY_GROUP):
+			continue
+		var p: Vector2 = _position_in(node as Node2D, map_node)
+		var c := Vector2i(floori(p.x / t), floori((p.y - 1.0) / t))
+		if not out.has(c):
+			out.append(c)
+	return out
+
+
+func _position_in(node: Node2D, ancestor: Node) -> Vector2:
+	var xf := Transform2D.IDENTITY
+	var n: Node = node
+	while n != null and n != ancestor:
+		if n is Node2D:
+			xf = (n as Node2D).transform * xf
+		n = n.get_parent()
+	return xf.origin
+
+
 func load_map_world(p_map_id: String) -> TWorld:
 	if not is_shared_map(p_map_id) or not p_map_id.begins_with("res://") \
 			or not ResourceLoader.exists(p_map_id, "PackedScene"):
@@ -224,6 +251,7 @@ func load_map_world(p_map_id: String) -> TWorld:
 	for p: TesseraPlayer in loaded.get_players():
 		if p.actor != null:
 			loaded.world.remove_actor(p.actor.id)
+	sync.set_entry_points(p_map_id, entry_cells(loaded))
 	var w: TWorld = loaded.world
 	loaded.free()
 	return w
@@ -292,6 +320,7 @@ func _on_started() -> void:
 	if map == null or map.world == null:
 		return
 	var p: TesseraPlayer = _local_player()
+	sync.set_entry_points(map_id(), entry_cells(map))
 	sync.set_local(map.world, map_id(), p.actor if p != null else null)
 
 

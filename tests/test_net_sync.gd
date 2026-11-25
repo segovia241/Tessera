@@ -53,6 +53,8 @@ func run() -> void:
 	_test_enter_validation()
 	_test_intent_speeds_and_holding()
 	_test_idle_room_reuse()
+	_test_client_turns()
+	_test_entry_points()
 	_teardown()
 
 
@@ -417,9 +419,14 @@ func _test_message_sizes() -> void:
 	_setup(0)
 	var a: Peer = _join(2, Vector2i(3, 3))
 	_tick(10)
+	var turn_count: int = a.session.packets_sent
+	var turn_bytes: int = a.session.bytes_sent
+	a.world.face(a.actor, TDir.RIGHT)
+	check_eq(a.session.packets_sent - turn_count, 1, "a scripted turn sends one packet")
+	check_eq(a.session.bytes_sent - turn_bytes, TNetWorldSync.SIZE_TURN, "a turn intent is 4 bytes")
 	var before: int = a.session.bytes_sent
 	var count: int = a.session.packets_sent
-	_walk(a, TDir.RIGHT)
+	a.controller.set_input(TDir.RIGHT, false)
 	_tick(1)
 	a.controller.set_input(TDir.NONE, false)
 	_tick(1)
@@ -725,3 +732,54 @@ func _test_idle_room_reuse() -> void:
 	host.sync.room_keep_ticks = 10
 	_tick(30)
 	check(not host.sync.idle_room_ids().has("b"), "idle rooms expire")
+
+
+func _test_client_turns() -> void:
+	_setup(2)
+	var a: Peer = _join(2, Vector2i(3, 3))
+	var b: Peer = _join(3, Vector2i(7, 3))
+	_tick(20)
+	a.world.face(a.actor, TDir.UP)
+	_tick(6)
+	check_eq(host.sync.remote_actor(2).facing, TDir.UP, "a client's scripted turn reaches the authority")
+	check_eq(b.sync.remote_actor(2).facing, TDir.UP, "and the other clients")
+	_walk(a, TDir.RIGHT)
+	_tick(1)
+	a.controller.set_input(TDir.NONE, false)
+	_tick(2)
+	a.world.face(a.actor, TDir.DOWN)
+	_tick(4)
+	check_eq(host.sync.remote_actor(2).facing, TDir.RIGHT, "a turn sent during a step waits for the step")
+	_settle(40)
+	check_eq(host.sync.remote_actor(2).cell, Vector2i(4, 3), "the step was accepted")
+	check_eq(host.sync.remote_actor(2).facing, TDir.DOWN, "the turn applies after the step, in order")
+	check_eq(b.sync.remote_actor(2).facing, TDir.DOWN, "others end with the same facing")
+	check_eq(a.rejects, 0, "turns are never rejected")
+
+
+func _test_entry_points() -> void:
+	_setup(2)
+	host.sync.set_entry_points("b", [Vector2i(8, 4)] as Array[Vector2i])
+	var a: Peer = _join(2, Vector2i(3, 3))
+	_tick(20)
+	check_eq(host.sync.remote_actor(2).cell, Vector2i(3, 3), "joining trusts the cell by default")
+	a.world.place_actor(a.actor, Vector2i(2, 2))
+	a.sync.set_local(a.world, "b", a.actor)
+	_tick(20)
+	check_eq(host.sync.remote_actor(2).cell, Vector2i(8, 4), "a map change lands on a declared entry point")
+	check_eq(a.actor.cell, Vector2i(8, 4), "the client is moved there by the snapshot")
+	a.world.place_actor(a.actor, Vector2i(5, 5))
+	a.sync.set_local(a.world, "a", a.actor)
+	_tick(20)
+	check_eq(host.sync.remote_actor(2).cell, Vector2i(5, 5), "a map without entry points trusts the cell")
+	host.sync.entry_radius = 1
+	a.world.place_actor(a.actor, Vector2i(7, 3))
+	a.sync.set_local(a.world, "b", a.actor)
+	_tick(20)
+	check_eq(host.sync.remote_actor(2).cell, Vector2i(7, 3), "a cell within entry_radius of an entry point is kept")
+	host.sync.restrict_join_entry = true
+	var c: Peer = _join(4, Vector2i(1, 1), "b")
+	_tick(20)
+	var on_host: TActor = host.sync.remote_actor(4)
+	check(on_host != null and on_host.cell == Vector2i(8, 4), "restrict_join_entry also applies to joining")
+	check_eq(c.actor.cell, Vector2i(8, 4), "the joiner is moved to the entry point")

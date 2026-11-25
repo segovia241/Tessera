@@ -26,6 +26,7 @@ const MSG_LEAVE := 8
 const MSG_PLACE := 9
 const MSG_REFUSE := 10
 const MSG_FACE := 11
+const MSG_TURN := 12
 
 const SIZE_INTENT := 13
 const SIZE_STEP := 12
@@ -35,6 +36,7 @@ const SIZE_LEAVE := 6
 const SIZE_PLACE := 12
 const SIZE_REFUSE := 4
 const SIZE_FACE := 8
+const SIZE_TURN := 4
 const SIZE_ENTER_MIN := 12
 const SIZE_SNAPSHOT_MIN := 14
 const MAX_PLAYER_SIZE := 4
@@ -73,6 +75,9 @@ var player_speeds: PackedInt32Array = DEFAULT_PLAYER_SPEEDS.duplicate()
 var max_held_intents: int = 4
 var room_keep_ticks: int = 1800
 var max_idle_rooms: int = 4
+var entry_points: Dictionary[String, Array] = {}
+var entry_radius: int = 0
+var restrict_join_entry: bool = false
 var intents_accepted: int = 0
 var intents_rejected: int = 0
 
@@ -83,6 +88,7 @@ var _held_peers: PackedInt32Array = PackedInt32Array()
 var _peer_room: Dictionary[int, Room] = {}
 var _epochs: Dictionary[int, int] = {}
 var _serials: Dictionary[int, int] = {}
+var _entered: Dictionary[int, bool] = {}
 var _local_room: Room
 var _intent_queue: Array[PackedByteArray] = []
 var _intent_peers: PackedInt32Array = PackedInt32Array()
@@ -109,6 +115,7 @@ var _leave_buf := PackedByteArray()
 var _place_buf := PackedByteArray()
 var _refuse_buf := PackedByteArray()
 var _face_buf := PackedByteArray()
+var _turn_buf := PackedByteArray()
 
 
 func _init(p_session: TNetSession) -> void:
@@ -121,7 +128,8 @@ func _init(p_session: TNetSession) -> void:
 	_place_buf.resize(SIZE_PLACE)
 	_refuse_buf.resize(SIZE_REFUSE)
 	_face_buf.resize(SIZE_FACE)
-	for b: PackedByteArray in [_intent_buf, _step_buf, _reject_buf, _spawn_buf, _leave_buf, _place_buf, _refuse_buf, _face_buf]:
+	_turn_buf.resize(SIZE_TURN)
+	for b: PackedByteArray in [_intent_buf, _step_buf, _reject_buf, _spawn_buf, _leave_buf, _place_buf, _refuse_buf, _face_buf, _turn_buf]:
 		b[0] = TNetSession.CHANNEL_WORLD
 	_intent_buf[1] = MSG_INTENT
 	_reject_buf[1] = MSG_REJECT
@@ -130,6 +138,7 @@ func _init(p_session: TNetSession) -> void:
 	_place_buf[1] = MSG_PLACE
 	_refuse_buf[1] = MSG_REFUSE
 	_face_buf[1] = MSG_FACE
+	_turn_buf[1] = MSG_TURN
 	session.register_channel(TNetSession.CHANNEL_WORLD, _on_packet)
 	session.player_left.connect(_on_player_left)
 	session.ended.connect(_on_session_ended)
@@ -214,6 +223,29 @@ static func refuse_text(code: int, p_map_id: String) -> String:
 	return "the host refused the map %s" % p_map_id
 
 
+func set_entry_points(p_map_id: String, cells: Array[Vector2i]) -> void:
+	if cells.is_empty():
+		entry_points.erase(p_map_id)
+	else:
+		entry_points[p_map_id] = cells.duplicate()
+
+
+func entry_cell_for(p_map_id: String, requested: Vector2i) -> Vector2i:
+	var cells: Array = entry_points.get(p_map_id, [])
+	if cells.is_empty():
+		return requested
+	var best: Vector2i = cells[0]
+	var best_distance: int = 0x7FFFFFFF
+	for c: Vector2i in cells:
+		var d: int = maxi(absi(c.x - requested.x), absi(c.y - requested.y))
+		if d <= entry_radius:
+			return requested
+		if d < best_distance:
+			best_distance = d
+			best = c
+	return best
+
+
 func pre_tick() -> void:
 	if not is_authority():
 		if _waiting and snapshot_timeout_ticks > 0 and session.is_online() \
@@ -272,6 +304,7 @@ func stop() -> void:
 	_peer_room.clear()
 	_epochs.clear()
 	_serials.clear()
+	_entered.clear()
 	_local_room = null
 	_intent_queue.clear()
 	_intent_peers.clear()
@@ -280,6 +313,7 @@ func stop() -> void:
 	_resume_paused()
 	if _world != null and _world.step_started.is_connected(_on_local_step):
 		_world.step_started.disconnect(_on_local_step)
+		_world.turned.disconnect(_on_local_turn)
 	if _local_actor != null and _local_actor.controller != null:
 		_local_actor.controller.paused = false
 	_world = null
@@ -467,6 +501,7 @@ func _set_local_client(world: TWorld, p_map_id: String, actor: TActor) -> void:
 	_resume_paused()
 	if _world != null and _world != world and _world.step_started.is_connected(_on_local_step):
 		_world.step_started.disconnect(_on_local_step)
+		_world.turned.disconnect(_on_local_turn)
 	if _local_actor != null and _local_actor != actor and _local_actor.controller != null:
 		_local_actor.controller.paused = false
 	_world = world
@@ -474,6 +509,7 @@ func _set_local_client(world: TWorld, p_map_id: String, actor: TActor) -> void:
 	_local_actor = actor
 	if not world.step_started.is_connected(_on_local_step):
 		world.step_started.connect(_on_local_step)
+		world.turned.connect(_on_local_turn)
 	_serial = (_serial + 1) & 0xFF
 	_waiting = true
 	_wait_start = session.tick
@@ -502,6 +538,10 @@ func _on_packet(from: int, packet: PackedByteArray) -> void:
 		match kind:
 			MSG_INTENT:
 				if packet.size() >= SIZE_INTENT:
+					_intent_queue.append(packet)
+					_intent_peers.append(from)
+			MSG_TURN:
+				if packet.size() >= SIZE_TURN:
 					_intent_queue.append(packet)
 					_intent_peers.append(from)
 			MSG_ENTER:
@@ -556,6 +596,14 @@ func _apply_step(world: TWorld, actor: TActor, packet: PackedByteArray) -> void:
 	_applying = true
 	world.force_step(actor, dir, speed)
 	_applying = false
+
+
+func _on_local_turn(actor: TActor, dir: int) -> void:
+	if _applying or _waiting or actor != _local_actor or is_authority():
+		return
+	_turn_buf[2] = _epoch
+	_turn_buf[3] = dir
+	session.send_to_authority(_turn_buf)
 
 
 func _on_local_step(actor: TActor, from: Vector2i, dir: int, speed: int) -> void:
@@ -630,6 +678,7 @@ func _abandon_enter(reason: String) -> void:
 	_waiting = false
 	if _world != null and _world.step_started.is_connected(_on_local_step):
 		_world.step_started.disconnect(_on_local_step)
+		_world.turned.disconnect(_on_local_turn)
 	if _local_actor != null and _local_actor.controller != null:
 		_local_actor.controller.paused = false
 	_world = null
@@ -733,6 +782,8 @@ func _on_enter(peer: int, packet: PackedByteArray) -> void:
 		_peer_room[peer] = room
 		_send_snapshot(peer, room)
 		return
+	if _entered.has(peer) or restrict_join_entry:
+		cell = entry_cell_for(target_map, cell)
 	var spawn: Vector2i = _find_free(room.world, cell, size, null)
 	if spawn == NO_CELL:
 		_peer_room.erase(peer)
@@ -749,6 +800,7 @@ func _on_enter(peer: int, packet: PackedByteArray) -> void:
 	room.owners[actor.id] = peer
 	player_spawned.emit(peer, actor, room.world)
 	_peer_room[peer] = room
+	_entered[peer] = true
 	_send_snapshot(peer, room)
 	_send_spawn_to_room(room, peer, actor)
 
@@ -836,6 +888,7 @@ func _on_player_left(peer: int) -> void:
 		return
 	_epochs.erase(peer)
 	_serials.erase(peer)
+	_entered.erase(peer)
 	var room: Room = _peer_room.get(peer)
 	_peer_room.erase(peer)
 	if room == null:
@@ -902,6 +955,13 @@ func _process_intent(peer: int, packet: PackedByteArray) -> bool:
 	var actor: TActor = room.players.get(peer)
 	if actor == null or packet[2] != int(_epochs.get(peer, 0)):
 		return true
+	if packet[1] == MSG_TURN:
+		if not TDir.is_valid(packet[3]):
+			return true
+		if actor.is_moving() and not TMotion.is_in_place(actor.motion):
+			return false
+		room.world.face(actor, packet[3])
+		return true
 	var seq: int = packet.decode_u16(3)
 	var from := Vector2i(packet.decode_s16(7), packet.decode_s16(9))
 	var dir: int = packet[11]
@@ -929,7 +989,7 @@ func _process_intent(peer: int, packet: PackedByteArray) -> bool:
 func _reject_held(peer: int, packet: PackedByteArray) -> void:
 	var room: Room = _peer_room.get(peer)
 	var actor: TActor = room.players.get(peer) if room != null else null
-	if actor != null and packet[2] == int(_epochs.get(peer, 0)):
+	if actor != null and packet[1] == MSG_INTENT and packet[2] == int(_epochs.get(peer, 0)):
 		_reject(peer, actor, packet.decode_u16(3), TCollision.BUSY)
 
 

@@ -161,7 +161,12 @@ match because every peer builds the same map scene. Turning it off lets each pee
 Turns that do not go through a step (`TWorld.face`, used by NPC look-around, rotate, blocked
 wander and routes, and by game scripts) emit only `TWorld.turned`. Every room listens to it too and
 broadcasts `MSG_FACE` (8 bytes, player by peer or actor by id, the new facing) to the room except
-the owner; clients apply it with `TWorld.face`.
+the owner; clients apply it with `TWorld.face`. A client's own `TWorld.face` on its local player
+(from game scripts) sends `MSG_TURN` (4 bytes: epoch, direction) to the authority. Turns go
+through the same queue as step intents, so their order is kept: a stale epoch is dropped, a turn
+that arrives while the player is in a moving step is held until the step ends, and then the
+authority calls `TWorld.face`, whose `turned` is rebroadcast as `MSG_FACE`. Turns are never
+rejected.
 
 `teleport_actor(actor, cell, facing)` (authority only) moves any actor and sends `MSG_PLACE`; when
 the actor is a client's player, that client also gets a reject with flags 0 so its epoch moves on.
@@ -181,7 +186,21 @@ Otherwise it spawns the actor at the nearest free cell within `spawn_search_radi
 requested one, with the host player's footprint (on a dedicated server the claimed footprint
 clamped to `MAX_PLAYER_SIZE`, 4x4) and swimming only if the client says so and the spawn cell is
 water. When no cell in that radius is free and inside the map, the client gets `MSG_REFUSE` with
-`REFUSE_NO_SPACE`. Then the authority bumps the epoch and answers with `MSG_SNAPSHOT`:
+`REFUSE_NO_SPACE`.
+
+Entry points stop a client from arriving anywhere it likes on a map change.
+`set_entry_points(map_id, cells)` (or `entry_points[map_id]`) declares where players may arrive on
+that map. When a player that already entered some map in this session enters another one that has
+entry points, the requested cell is kept only if it lies within `entry_radius` (0, Chebyshev
+distance) of an entry point; otherwise the player is moved to the nearest entry point. Then the
+usual free-cell search runs. Maps without entry points trust the requested cell, as before. The
+first entry after joining is trusted too (the joiner's own copy of the map placed it), unless
+`restrict_join_entry` is on. `TesseraNetwork` fills `entry_points` from markers: every `Node2D` in
+the group `tessera_entry` (`TesseraNetwork.ENTRY_GROUP`) inside a map scene, for its own map when
+the session starts and for every map `load_map_world` builds. A marker's cell is the one holding
+its position, with the same rule as characters (`floor(x / tile)`, `floor((y - 1) / tile)`), so a
+marker snapped like a character sits on its tile. Put one on the arrival tile of every warp or
+door that leads into the map; `entry_cells(map)` lists them. Then the authority bumps the epoch and answers with `MSG_SNAPSHOT`:
 the client's authoritative cell and facing, every other player in the room, and the cell and facing
 of every non-player actor. The others in the room get `MSG_SPAWN`. The client drops stale remote
 actors, places itself, spawns the remote players, places the NPCs, pauses their controllers and
@@ -236,6 +255,7 @@ into buffers allocated once in `TNetWorldSync._init`, so steady-state play alloc
 | `MSG_PLACE` (9) | A→C | 12 | `u8 kind (0 player, 1 actor), u32 id, s16 x, s16 y, u8 facing` |
 | `MSG_REFUSE` (10) | A→C | 4 | `u8 serial, u8 reason (1 unknown map, 2 no free cell)` |
 | `MSG_FACE` (11) | A→C | 8 | `u8 kind (0 player, 1 actor), u32 id, u8 facing` |
+| `MSG_TURN` (12) | C→A | 4 | `u8 epoch, u8 dir` |
 
 `flags` bit 0 is swimming. `dir` is a `TDir`, `speed` a `TMotion` id. `str8` is a one-byte length
 and UTF-8 bytes (cut at 255), `str16` the same with a `u16` length (`TNetCodec`).
@@ -461,7 +481,8 @@ Without a UI, the node reads the user arguments after `--` once the map is ready
   timeouts, NPCs, turns and bumps, message sizes, channels, refused map, snapshot timeout, name and
   appearance sanitizing and replication, NPC turns without steps, slots freed after a stuck
   handshake, enter validation (short packets, re-enter, footprint, swimming, no free cell),
-  disallowed speeds, held intents and bursts, idle room reuse and expiry).
+  disallowed speeds, held intents and bursts, idle room reuse and expiry, client scripted turns
+  and their order with steps, entry points on map change and on join).
 - `tests/test_net_transports.gd`: invite code round trip and rejection of garbage and wrong-type
   codes, WebRTC unavailable without the extension (skipped when it is installed), a real ENet
   host and client on 127.0.0.1 (handshake, one accepted step, leave) with UPnP off, the UPnP logic

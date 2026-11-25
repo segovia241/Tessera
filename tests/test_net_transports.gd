@@ -547,6 +547,10 @@ func _make_map(map_name: String, player_cell: Vector2i) -> TesseraMap:
 	player.camera_follow = false
 	player.position = Vector2(player_cell.x * 16 + 8, player_cell.y * 16 + 16)
 	actors.add_child(player)
+	var entry := Marker2D.new()
+	entry.position = Vector2(6 * 16 + 8, 3 * 16 + 16)
+	entry.add_to_group(TesseraNetwork.ENTRY_GROUP)
+	actors.add_child(entry)
 	var net := TesseraNetwork.new()
 	net.name = "Network"
 	net.command_line = false
@@ -623,6 +627,8 @@ func _test_network_node() -> void:
 	check_eq(client_started, [1] as Array[int], "session_started fires once, after the snapshot")
 	check(host_net.appearance_texture("res://tests/test_net_sync.gd") == null, "a script is not a sheet")
 	check(host_net.appearance_texture("user://x.png") == null, "only res:// sheets load")
+	check_eq(host_net.entry_cells(host_map), [Vector2i(6, 3)] as Array[Vector2i], "entry markers give their cell")
+	check_eq(host_net.sync.entry_points.get(host_net.map_id(), []), [Vector2i(6, 3)], "the host registers its map's entry points")
 	check(host_net.load_map_world("res://app/main.tscn") == null, "a scene outside shared_maps is never instantiated")
 	check(host_net.is_shared_map(host_net.map_id()) and not host_net.is_shared_map("res://app/main.tscn"), "only this map is shared by default")
 	host_net.shared_maps = PackedStringArray(["res://maps/cave.tscn"])

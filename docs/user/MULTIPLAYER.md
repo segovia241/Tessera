@@ -108,6 +108,10 @@ player's game runs those on its own.
   host's connection carries everybody.
 - Each player chooses a name and an appearance before joining; they stay the same until the player
   joins again. An appearance only works if the other copies of the game have that sheet too.
+- When a player comes into a map from another map, the host puts them on one of the map's entry
+  points, if the map has any: add a **Marker2D** on the arrival tile of each door or warp leading
+  into the map and put it in the group `tessera_entry` (Node panel > Groups). This keeps a
+  modified game from appearing anywhere it likes. Maps without markers accept any arrival tile.
 - Everybody must have the same maps: a player whose map the host's game does not have is told so
   ("the host does not have the map ...") and goes back to playing alone. If the host does not send
   the map within 10 seconds, the join fails with a message too.
