@@ -1,0 +1,71 @@
+class_name TMapTravel
+extends CanvasLayer
+## Takes the player from one map scene to another: the screen fades to black, the scene changes, the
+## new map puts the player at the warp it was sent to, and the screen fades back in. It is the same for
+## 2D and 3D maps: a map asks for `travel` when its player steps on a warp, and when a map starts it
+## calls `take_arrival` to learn where its player comes in.
+##
+## The arrival is {`warp`: the name of the warp in the new map, `offset`: the cell of the warp the
+## player stepped on, so a wide exit is left by the same column it was entered}.
+
+signal arrived(map_path: String)
+
+const FADE_SECONDS := 0.25
+const LAYER := 100
+
+static var arrival: Dictionary = {}
+static var active: TMapTravel
+static var change_scenes: bool = true
+
+var map_path: String = ""
+
+var _shade: ColorRect
+
+
+static func travel(from: Node, to_map: String, to_warp: StringName, offset: Vector2i = Vector2i.ZERO) -> TMapTravel:
+	if active != null or to_map.is_empty() or not from.is_inside_tree():
+		return null
+	arrival = {"warp": to_warp, "offset": offset}
+	active = TMapTravel.new()
+	active.map_path = to_map
+	from.get_tree().root.add_child(active)
+	return active
+
+
+static func take_arrival() -> Dictionary:
+	var out: Dictionary = arrival
+	arrival = {}
+	return out
+
+
+static func is_traveling() -> bool:
+	return active != null
+
+
+func _ready() -> void:
+	layer = LAYER
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_shade = ColorRect.new()
+	_shade.color = Color(0.0, 0.0, 0.0, 0.0)
+	_shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_shade.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(_shade)
+	_run()
+
+
+func _run() -> void:
+	await _fade(1.0)
+	if change_scenes:
+		get_tree().change_scene_to_file(map_path)
+		await get_tree().process_frame
+		await get_tree().process_frame
+	arrived.emit(map_path)
+	await _fade(0.0)
+	active = null
+	queue_free()
+
+
+func _fade(to: float) -> void:
+	var tween: Tween = create_tween()
+	tween.tween_property(_shade, "color:a", to, FADE_SECONDS)
+	await tween.finished

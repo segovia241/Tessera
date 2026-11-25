@@ -32,7 +32,7 @@ Godot editor.
 | `addons/tessera_runtime/i18n/` | Runtime translations (`runtime.csv`: `keys,en,es`) and `TLocale` (language choice) | yes |
 | `addons/tessera_runtime/net/sync/` | Multiplayer above the transport: `TNetSession`, `TNetWorldSync` (actor replication), `TNetCodec` | yes |
 | `addons/tessera_runtime/net/transport/` | Transports and what they need: `TNetTransport`, ENet, WebRTC, the in-memory loopback, invite codes, signaling, port mappers | yes |
-| `addons/tessera_runtime/maps/` | Map data resources: `TMapProperties` (.tres per map: name, music, weather, rules, connections), `TMapConnection`, `TMapMusic` (map music player) | yes |
+| `addons/tessera_runtime/maps/` | Map data resources: `TMapProperties` (.tres per map: name, music, weather, rules, connections), `TMapConnection`, `TMapMusic` (map music player), `TMapTravel` (fade, scene change and arrival at a warp) | yes |
 | `addons/tessera_runtime/save/` | Save slots: `TSave`, `TSaveSection`, `TGameState` (flags, vars, play time, location), `TSaveFile` | yes |
 | `addons/tessera_runtime/nodes/` | Scene nodes that wrap the core: `TesseraMap`, `TesseraActor`, `TesseraPlayer`, `TesseraNetwork` | yes |
 | `addons/tessera_runtime/ui/` | In-game UI built from plain controls: runtime theme (`TRuntimeTheme`), HD render mode (`TesseraWorldView`), `TesseraMultiplayerMenu`, `TesseraNameTags`, `TesseraControlsMenu` and its `TControllerDiagram` | yes |

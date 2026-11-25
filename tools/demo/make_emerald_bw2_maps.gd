@@ -5,6 +5,8 @@ const COLLISION_LIB := "res://tilesets/collision_3d.tres"
 const CHARACTERS := "res://assets/bw2/characters/"
 const SIDE := 20
 const MARGIN := 6
+const TOWN_MAP := "res://maps/villa_raiz.tscn"
+const ROUTE_MAP := "res://maps/ruta_101.tscn"
 const SKY := Color(0.5161, 0.7742, 0.9677)
 const M_FLOWERS := 0x004
 const M_SAND := 0x201
@@ -57,8 +59,8 @@ func _init() -> void:
 		_convert_characters(args[1])
 	elif args.size() >= 2 and args[0] == "maps":
 		_lib = load(LIB)
-		_save(_town(_layout(args[1], "LittlerootTown")), "res://maps/villa_raiz.tscn")
-		_save(_route(_layout(args[1], "Route101")), "res://maps/ruta_101.tscn")
+		_save(_town(_layout(args[1], "LittlerootTown")), TOWN_MAP)
+		_save(_route(_layout(args[1], "Route101")), ROUTE_MAP)
 	else:
 		push_error("usage: -- characters <dir with BW2 sheets> | -- maps <pokeemerald dir>")
 	quit()
@@ -155,6 +157,7 @@ func _town(bytes: PackedByteArray) -> TesseraMap3D:
 		_land.set_object((s[0] as Vector2i) + m, s[1])
 	var map: TesseraMap3D = _build_map("VillaRaiz")
 	_add_people(map, TOWN_PEOPLE, TOWN_ARRIVAL + m, TDir.DOWN)
+	_warp(map, "North", Vector2i(TOWN_EXIT[0] + MARGIN, 0), TOWN_EXIT.size(), ROUTE_MAP, "South", TDir.DOWN)
 	return map
 
 
@@ -212,6 +215,7 @@ func _route(bytes: PackedByteArray) -> TesseraMap3D:
 		_land.set_object(c, "hiun_tree")
 	var map: TesseraMap3D = _build_map("Ruta101")
 	_add_people(map, ROUTE_PEOPLE, Vector2i(ROUTE_SOUTH_EXIT[0] + MARGIN, side - 3), TDir.UP)
+	_warp(map, "South", Vector2i(ROUTE_SOUTH_EXIT[0] + MARGIN, side - 1), ROUTE_SOUTH_EXIT.size(), TOWN_MAP, "North", TDir.UP)
 	return map
 
 
@@ -265,6 +269,18 @@ func _actor(map: Node, parent: Node, actor_name: String, sheet: String, cell: Ve
 	a.position = Vector3(cell.x + 0.5, _land.level_of(cell) + 1.0, cell.y + 0.5)
 	parent.add_child(a)
 	a.owner = map
+
+
+func _warp(map: TesseraMap3D, warp_name: String, cell: Vector2i, width: int, to_map: String, to_warp: String, facing: int) -> void:
+	var warp := TesseraWarp3D.new()
+	warp.name = warp_name
+	warp.target_map = to_map
+	warp.target_warp = to_warp
+	warp.size = Vector2i(width, 1)
+	warp.arrival_facing = facing
+	warp.position = Vector3(cell.x + 0.5, _land.level_of(cell) + 1.0, cell.y + 0.5)
+	map.add_child(warp)
+	warp.owner = map
 
 
 func _save(map: TesseraMap3D, path: String) -> void:

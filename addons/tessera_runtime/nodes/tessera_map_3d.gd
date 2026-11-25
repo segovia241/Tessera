@@ -21,6 +21,8 @@ extends Node3D
 ## TesseraActor3D nodes below this node are registered when the map starts.
 
 signal map_ready
+## The player stepped on a warp that leads to another map, before the game travels there.
+signal warp_entered(warp: TesseraWarp3D)
 
 ## WINDOW draws at the full window resolution with 4x antialiasing, and gives the window back as it was
 ## when the map leaves the tree. GAME draws at the project's own resolution, scaled up unfiltered.
@@ -73,6 +75,8 @@ var _water: MeshInstance3D
 var _reflection: TWaterReflection3D
 var _actor_nodes: Array[TesseraActor3D] = []
 var _window_before: Array = []
+var _warps: Dictionary[Vector2i, TesseraWarp3D] = {}
+var _warp_nodes: Array[TesseraWarp3D] = []
 var _players: Array[TesseraActor3D] = []
 
 
@@ -109,14 +113,65 @@ func build() -> void:
 	world.players_pass_through = TWorld.project_players_pass_through()
 	var nodes: Array[TesseraActor3D] = []
 	_collect_actor_nodes(self, nodes)
+	_collect_warps(self)
+	_place_arrival(nodes, TMapTravel.take_arrival())
 	for node: TesseraActor3D in nodes:
 		register_actor_node(node)
+	world.step_finished.connect(_check_warp)
 	if camera_follow and not _players.is_empty():
 		_create_camera()
 	var music: AudioStream = get_properties().resolve_music()
 	if is_inside_tree() and music != null:
 		TMapMusic.play(get_tree(), music, get_properties().music_volume_db)
 	map_ready.emit()
+
+
+func get_warps() -> Array[TesseraWarp3D]:
+	return _warp_nodes
+
+
+func find_warp(warp_name: StringName) -> TesseraWarp3D:
+	for warp: TesseraWarp3D in _warp_nodes:
+		if warp.name == warp_name:
+			return warp
+	return null
+
+
+func warp_at(cell: Vector2i) -> TesseraWarp3D:
+	return _warps.get(cell)
+
+
+func _collect_warps(node: Node) -> void:
+	for child: Node in node.get_children():
+		if child is TesseraWarp3D:
+			_warp_nodes.append(child)
+			for cell: Vector2i in (child as TesseraWarp3D).cells(self):
+				_warps[cell] = child
+		_collect_warps(child)
+
+
+func _place_arrival(nodes: Array[TesseraActor3D], arrival: Dictionary) -> void:
+	var warp: TesseraWarp3D = find_warp(arrival.get("warp", &""))
+	if warp == null:
+		return
+	for node: TesseraActor3D in nodes:
+		if node.is_player:
+			node.global_position = to_global(cell_to_local(warp.arrival_cell(self, arrival.get("offset", Vector2i.ZERO))))
+			if warp.arrival_facing != TDir.NONE:
+				node.facing = warp.arrival_facing
+			return
+
+
+func _check_warp(actor: TActor) -> void:
+	var warp: TesseraWarp3D = _warps.get(actor.cell)
+	if warp == null or not actor.is_player or warp.target_map.is_empty() or TMapTravel.is_traveling():
+		return
+	for player: TesseraActor3D in _players:
+		if player.actor == actor and player.player_controller != null:
+			player.player_controller.lock(self)
+	warp_entered.emit(warp)
+	var first: Vector2i = local_to_cell(to_local(warp.global_position))
+	TMapTravel.travel(self, warp.target_map, warp.destination_warp(), actor.cell - first)
 
 
 func get_properties() -> TMapProperties:

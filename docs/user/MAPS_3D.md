@@ -48,6 +48,21 @@ maps yet.
    With `sprite_pixel_perfect` on, the field of view narrows a little so each sheet pixel covers a
    whole number of screen pixels; `sprite_scale` fixes that number instead of taking the closest one.
 
+## Going from one map to another
+
+Add a `TesseraWarp3D` node on the cell that leads out, like a character:
+
+- `target_map` is the map scene it leads to and `target_warp` the name of the warp node the player
+  comes in at there. A warp without a target map is only a place to arrive.
+- `size` makes it cover more cells to the east and south, for a wide exit. The player comes in by the
+  same column or row they went out by.
+- `arrival_facing` is the way the player faces when coming in. They appear one cell that way from the
+  warp, so walking back takes them out again.
+
+When the player finishes a step on a warp, the map emits `warp_entered` and the game travels: the
+screen fades to black, the scene changes and it fades back in (`TMapTravel`). Villa Raíz and Ruta 101
+are joined this way, by the north exit of the town and the south exit of the route.
+
 ## Tilesets, libraries and terrain
 
 A tile library is not drawn by hand: it is built from a tileset, which is data.
@@ -118,7 +133,7 @@ forest of 6 cells around it:
   ledge in the south is a blocked mountain hill, and the light grass clearings are ponds.
 
 Differences with NoomEngine: steps of two levels or more use the one-level step with a cliff wall
-under it (NoomEngine draws a lip and a straight wall); there are no warps between the two maps, messages on signs or
+under it (NoomEngine draws a lip and a straight wall); there are no messages on signs or
 place name banner yet; the characters are the BW2 sheets of Nate, the lass, the hiker and the
 youngster.
 
