@@ -241,7 +241,7 @@ func _test_scene() -> void:
 	scene.presenter.enqueue(_events(["|-start|p1a: Pikachu|Dynamax|Gmax"]))
 	await process_frame
 	check(near_sprite.texture.resource_path.ends_with("pikachugmax/back.png"), "Gigantamax shows the -Gmax sheet")
-	check(near_sprite.scale.is_equal_approx(near.rest_scale * 2.0 * scene.presenter.effects.dynamax_scale), "Dynamax grows the sprite")
+	check(is_equal_approx(near.size_factor, scene.presenter.effects.dynamax_scale) and near_sprite.scale.is_equal_approx(near.full_scale()), "Dynamax grows the sprite")
 	scene.presenter.enqueue(_events(["|-end|p1a: Pikachu|Dynamax"]))
 	await process_frame
 	check_eq(near_sprite.texture.resource_path.get_file(), "back_female.png", "after Dynamax the normal sheet is back")
