@@ -93,7 +93,11 @@ func _test_connections() -> void:
 	current_scene.queue_free()
 	await process_frame
 	current_scene = old
-	await process_frame
+	for i: int in 300:
+		if TMapNeighbors.is_idle():
+			break
+		await process_frame
+	check(TMapNeighbors.is_idle(), "nothing is left loading in the background")
 	check(TMapStream.of(self, false) == null, "leaving the maps clears what they drew")
 
 

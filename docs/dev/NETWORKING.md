@@ -658,7 +658,21 @@ Without a UI, the node reads the user arguments after `--` once the map is ready
   map, that they do not see each other apart and that the host sees the guest on the cell the guest
   reports.
 
-Run with `tests/run.sh test_net_sync test_net_transports test_net_collision test_net_talk test_net_map_change`.
+- `tests/net/test_net_latency.gd`: the same two games far apart. The guest joins through
+  `TNetDelayRelay` (`tests/lib/net_delay_relay.gd`, a UDP relay on its own thread: 150 ms each way,
+  up to 30 ms of jitter kept in order, 2 % loss; `TESSERA_NET_ONE_WAY_MS`, `TESSERA_NET_JITTER_MS`
+  and `TESSERA_NET_LOSS` change it). The whole scenario must pass and it prints what players feel.
+  Measured on the development machine (AMD Ryzen with Renoir graphics, Linux):
+
+  | Route | ENet round trip | Host sees the guest start walking | Host has the guest on the next map | Corrected steps |
+  |---|---|---|---|---|
+  | 150 ms each way, 30 jitter, 2 % loss (South America to East Asia) | 345-350 ms | 200-340 ms | 180 ms | 0 |
+  | 250 ms each way, 60 jitter, 5 % loss | 576 ms | 310 ms | 300 ms | 0 |
+
+  Each player always walks without delay on their own screen (prediction); the others are seen
+  about one trip late, and map changes stay seamless for the one who walks.
+
+Run with `tests/run.sh test_net_sync test_net_transports test_net_collision test_net_talk test_net_map_change test_net_latency`.
 
 ## Limits
 

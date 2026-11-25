@@ -127,6 +127,9 @@ the side that can open a port.
   node of the new map takes over the session (a map without one gets a copy of the previous map's),
   so give every map the same **Shared Maps** list. In the pokebw2 demo two players can run off to
   Route 102 and Route 104 and meet again in Petalburg.
+- Far away players: tested with about 300 ms and 500 ms of round trip and lost packets. You always
+  walk without delay on your screen; you see the others about a third of a second late, and nobody is
+  pulled back.
 - Talking to characters: the host stops the character a player talks to and turns it toward that
   player for everybody (see "Talking to characters" in `MAPS_AND_COLLISION.md`). The dialogue
   itself is shown only to the player who talks.

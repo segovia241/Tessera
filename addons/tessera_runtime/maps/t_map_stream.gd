@@ -41,11 +41,21 @@ static func clear(tree: SceneTree) -> void:
 ## Frees the drawn layers of a map scene that is not in the tree yet, because the stream already draws
 ## that map.
 static func strip(map_scene: TesseraMap) -> void:
+	for layer: TileMapLayer in _take_drawn(map_scene):
+		layer.free()
+
+
+## Takes out of `map_scene` the layers the stream draws: every TileMapLayer except the collision layer
+## and decoration.
+static func _take_drawn(map_scene: TesseraMap) -> Array[TileMapLayer]:
+	var out: Array[TileMapLayer] = []
 	var collision: TileMapLayer = map_scene.find_collision_layer()
 	for layer: TileMapLayer in map_scene.find_children("*", "TileMapLayer", true, false):
 		if layer != collision and not layer.is_in_group(TesseraMap.DECORATION_GROUP):
 			layer.get_parent().remove_child(layer)
-			layer.free()
+			layer.owner = null
+			out.append(layer)
+	return out
 
 
 func _exit_tree() -> void:
@@ -66,20 +76,11 @@ func has_view(path: String) -> bool:
 	return _views.has(path)
 
 
-func view(path: String) -> Node2D:
-	return _views.get(path)
-
-
 ## The drawn layers of `map_scene` (not the collision layer, not decoration), taken out of it and cut
 ## into bands of at most CHUNK_CELLS cells. Safe on a worker thread while the scene is not in the tree.
 static func cut(map_scene: TesseraMap) -> Array[TileMapLayer]:
 	var out: Array[TileMapLayer] = []
-	var collision: TileMapLayer = map_scene.find_collision_layer()
-	for layer: TileMapLayer in map_scene.find_children("*", "TileMapLayer", true, false):
-		if layer == collision or layer.is_in_group(TesseraMap.DECORATION_GROUP):
-			continue
-		layer.get_parent().remove_child(layer)
-		layer.owner = null
+	for layer: TileMapLayer in _take_drawn(map_scene):
 		var cells: Array[Vector2i] = layer.get_used_cells()
 		var area: Rect2i = layer.get_used_rect()
 		if cells.size() <= CHUNK_CELLS or area.size.x == 0:
@@ -106,7 +107,7 @@ static func cut(map_scene: TesseraMap) -> Array[TileMapLayer]:
 
 ## Draws `layers` for the map at `path`, `cells` away from the current map. With `now` they are added
 ## at once (the map the player is on); otherwise one per frame.
-func adopt(path: String, layers: Array[TileMapLayer], cells: Vector2i, tile: int, now: bool) -> Node2D:
+func adopt(path: String, layers: Array[TileMapLayer], cells: Vector2i, tile: int, now: bool) -> void:
 	var holder: Node2D = Node2D.new()
 	holder.name = path.get_file().get_basename()
 	holder.position = Vector2(cells * tile)
@@ -122,7 +123,6 @@ func adopt(path: String, layers: Array[TileMapLayer], cells: Vector2i, tile: int
 		else:
 			_incoming.append([holder, layer])
 	set_process(not _incoming.is_empty() or not _leaving.is_empty())
-	return holder
 
 
 func place(path: String, cells: Vector2i, tile: int) -> void:

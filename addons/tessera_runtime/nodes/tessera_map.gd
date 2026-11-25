@@ -177,7 +177,6 @@ func _cross(actor: TActor) -> void:
 	if span == null:
 		return
 	TMapTravel.connection = {"map": span.map, "cell": span.to_neighbor(actor.cell), "facing": actor.facing}
-	TMapNeighbors.remember(scene_path(), null, grid)
 	neighbors.stream.shift(-span.origin, get_tile_size())
 	TMapTravel.switch_now(self, span.packed, span.take_instance())
 

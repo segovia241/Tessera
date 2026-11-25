@@ -71,7 +71,6 @@ var _announced: bool = false
 var _failing: bool = false
 var _pending_failure: String = ""
 var _remote_nodes: Dictionary[int, TesseraActor] = {}
-var _resuming: bool = false
 
 static var _carried: Dictionary = {}
 
@@ -169,7 +168,6 @@ func _adopt() -> void:
 	_carried = {}
 	_announced = false
 	_bind()
-	_resuming = true
 	if map.world != null:
 		_resume()
 	else:
@@ -177,7 +175,6 @@ func _adopt() -> void:
 
 
 func _resume() -> void:
-	_resuming = false
 	if session.is_active():
 		_on_started()
 

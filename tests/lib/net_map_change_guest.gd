@@ -5,6 +5,8 @@ extends SceneTree
 const PETALBURG: String = "res://app/modules/pokebw2/demo/maps/petalburg_city.tscn"
 
 var _port: int = 0
+var _corrections: int = 0
+var _scene_id: int = 0
 
 
 func _init() -> void:
@@ -17,7 +19,32 @@ func _init() -> void:
 func _say(stage: String) -> void:
 	var map: TesseraMap = current_scene as TesseraMap
 	var cell: Vector2i = map.get_players()[0].actor.cell
-	print("GUEST %s %s %d %d" % [stage, map.name, cell.x, cell.y])
+	print("GUEST %s %s %d %d %d %d" % [stage, map.name, cell.x, cell.y, _rtt(), _corrections])
+
+
+static func now_ms() -> int:
+	return int(Time.get_unix_time_from_system() * 1000.0)
+
+
+func _rtt() -> int:
+	var net: TesseraNetwork = _network()
+	if net == null or net.transport == null or not (net.transport.peer is ENetMultiplayerPeer):
+		return -1
+	var host: ENetPacketPeer = (net.transport.peer as ENetMultiplayerPeer).get_peer(1)
+	return int(host.get_statistic(ENetPacketPeer.PEER_ROUND_TRIP_TIME)) if host != null else -1
+
+
+func _watch() -> void:
+	if current_scene != null and current_scene.get_instance_id() != _scene_id:
+		_scene_id = current_scene.get_instance_id()
+		print("GUEST scene %s %d" % [current_scene.name, now_ms()])
+		var net: TesseraNetwork = _network()
+		if net != null and not net.sync.local_rejected.is_connected(_on_rejected):
+			net.sync.local_rejected.connect(_on_rejected)
+
+
+func _on_rejected(_cell: Vector2i, _flags: int) -> void:
+	_corrections += 1
 
 
 func _ready_to_cross() -> void:
@@ -41,7 +68,8 @@ func _run_for(action: StringName, seconds: float) -> void:
 
 
 func _run() -> void:
-	create_timer(60.0).timeout.connect(quit.bind(1))
+	create_timer(90.0).timeout.connect(quit.bind(1))
+	process_frame.connect(_watch)
 	change_scene_to_file(PETALBURG)
 	await create_timer(1.0).timeout
 	var map: TesseraMap = current_scene as TesseraMap
@@ -52,6 +80,7 @@ func _run() -> void:
 	await create_timer(1.0).timeout
 	_say("joined")
 	await _ready_to_cross()
+	print("GUEST go %d" % now_ms())
 	await _run_for(TPad.action(TPad.DPAD_RIGHT), 2.0)
 	await create_timer(1.0).timeout
 	_say("apart")
