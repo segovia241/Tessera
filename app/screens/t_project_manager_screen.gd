@@ -7,7 +7,7 @@ var grid: TAdaptiveGrid
 var empty_state: TEmptyState
 var new_button: Button
 var fab: Button
-var demos_button: TIconButton
+var demos_button: Button
 var demo_runner: TDemoRunner
 var count_label: Label
 var _header: HBoxContainer
@@ -22,9 +22,6 @@ func _init(p_app: TesseraApp = null) -> void:
 	app_bar.title = "Tessera"
 	app_bar.subtitle = "APP_TAGLINE"
 	app_bar.show_logo = true
-	if app != null and TDemoRunner.can_run() and not app.modules.demos().is_empty():
-		demos_button = app_bar.add_action(&"play", "APP_DEMOS_TITLE")
-		demos_button.pressed.connect(show_demos)
 	app_bar.add_action(&"settings", "APP_SETTINGS_TITLE").pressed.connect(func() -> void: app.open_settings())
 	column.add_child(app_bar)
 	var scroll: ScrollContainer = ScrollContainer.new()
@@ -45,6 +42,11 @@ func _init(p_app: TesseraApp = null) -> void:
 	count_label = TUi.label("", TTokens.SECONDARY_TEXT)
 	titles.add_child(count_label)
 	new_button = TUi.button("APP_PROJECTS_NEW", TTokens.PRIMARY_BUTTON, &"plus")
+	if app != null and TDemoRunner.can_run() and not app.modules.demos().is_empty():
+		demos_button = TUi.button("APP_DEMOS_TITLE", TTokens.SECONDARY_BUTTON, &"play")
+		demos_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		demos_button.pressed.connect(show_demos)
+		_header.add_child(demos_button)
 	new_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	new_button.pressed.connect(show_create_dialog)
 	_header.add_child(new_button)

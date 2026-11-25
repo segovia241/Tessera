@@ -22,3 +22,8 @@ func project_templates() -> Array[Dictionary]:
 		"description": "Basic RPG plus the sample files.",
 		"overlays": [["res://tests/fixtures/template_overlay", "."]],
 	}]
+
+
+func demos() -> Array[Dictionary]:
+	return [{"id": &"sample_demo", "name": "Sample demo", "description": "Fixture demo.", "template": &"sample_template",
+		"scenes": [{"name": "Start", "scene": "res://maps/demo_map.tscn"}]}]
