@@ -29,12 +29,14 @@ static func warm_up() -> void:
 	var engine: TShowdownEngine = TShowdownEngine.new()
 	var players: Dictionary[String, TShowdownRandomAI] = {"p1": TShowdownRandomAI.new("1,2,3,4"),
 		"p2": TShowdownRandomAI.new("5,6,7,8")}
-	engine.request.connect(func(side: String, battle_request: TBattleRequest) -> void:
+	var answer: Callable = func(side: String, battle_request: TBattleRequest) -> void:
 		var choice: String = players[side].choose(battle_request)
 		if not choice.is_empty():
-			engine.choose(side, choice))
+			engine.choose(side, choice)
+	engine.request.connect(answer)
 	var team: String = "Pikachu\n- Thunder Shock"
 	engine.start(SINGLES, {"p1": team, "p2": team}, "1,1,1,1")
+	engine.request.disconnect(answer)
 	engine.close()
 
 

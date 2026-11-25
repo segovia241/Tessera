@@ -15,7 +15,7 @@ var _last_turn_usec: int = 0
 func _initialize() -> void:
 	var args: PackedStringArray = OS.get_cmdline_user_args()
 	var battles: int = int(args[0]) if not args.is_empty() and args[0].is_valid_int() else 20
-	print("rss before: %.1f MiB, objects %d" % [_rss_mib(), Performance.get_monitor(Performance.OBJECT_COUNT)])
+	_memory("before any battle")
 	var started: int = Time.get_ticks_usec()
 	var engine_script: GDScript = load(ENGINE_PATH)
 	var compiled: int = Time.get_ticks_usec()
@@ -23,7 +23,7 @@ func _initialize() -> void:
 	var warmed: int = Time.get_ticks_usec()
 	print("first load: compile %.2f s, warm_up battle %.2f s, total %.2f s" % [(compiled - started) / 1e6,
 		(warmed - compiled) / 1e6, (warmed - started) / 1e6])
-	print("rss after warm_up: %.1f MiB" % _rss_mib())
+	_memory("after warm_up")
 	for format: String in ["singles", "doubles"]:
 		_turn_times.clear()
 		var battle_started: int = Time.get_ticks_usec()
@@ -37,9 +37,9 @@ func _initialize() -> void:
 		print("%s: %d battles, %.2f s per battle, %.1f turns, turn mean %.1f ms, p95 %.1f ms, max %.1f ms" % [format,
 			battles, (Time.get_ticks_usec() - battle_started) / 1e6 / battles, float(turns) / battles,
 			total / _turn_times.size(), _turn_times[int(_turn_times.size() * 0.95)], _turn_times[_turn_times.size() - 1]])
-	print("rss after %d battles: %.1f MiB, objects %d" % [battles * 2, _rss_mib(), Performance.get_monitor(Performance.OBJECT_COUNT)])
+		_memory("after the %s battles" % format)
 	engine_script.call("release_caches")
-	print("rss after release_caches: %.1f MiB, objects %d" % [_rss_mib(), Performance.get_monitor(Performance.OBJECT_COUNT)])
+	_memory("after release_caches")
 	quit()
 
 
@@ -87,6 +87,11 @@ func _on_update(events: Array[TBattleEvent]) -> void:
 			if _last_turn_usec > 0:
 				_turn_times.append((now - _last_turn_usec) / 1000.0)
 			_last_turn_usec = now
+
+
+func _memory(label: String) -> void:
+	print("memory %s: rss %.1f MiB, static %.1f MiB, objects %d" % [label, _rss_mib(),
+		OS.get_static_memory_usage() / 1048576.0, Performance.get_monitor(Performance.OBJECT_COUNT)])
 
 
 func _rss_mib() -> float:
