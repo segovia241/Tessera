@@ -52,20 +52,23 @@ collision, map and network code instead of duplicating it. A shared third module
 
 ## Enabling, disabling, removing
 
-- Per game project: the module is enabled when its addon is present and enabled in
-  `project.godot` (`editor_plugins/enabled`) and listed in `tessera/modules` project setting. Disabled
-  means its autoloads, menus and editor tabs are not registered.
-- In the app: `app/modules/pokebw2/` can be deleted, or turned off in Settings; the app then hides
-  every `pokebw2` UI and creates projects from `game_base` only.
-- New projects get `pokebw2` only when the user chooses the Pokémon template.
-- Removing it from an existing project: delete `addons/tessera_pokebw2/` and the module's data
-  folders; maps keep working because `rpg` treats unknown behavior ids as normal tiles.
+The module is a build-time choice, never a runtime switch. An exported build either contains
+`pokebw2` or does not; there is no toggle inside an exported app or game.
+
+- Own RPG: build without `pokebw2` and nothing else changes.
+- Pokémon fangame: build with `pokebw2`.
+- In the Tessera app: the module registry discovers the modules whose folders are in the build. A
+  build without `app/modules/pokebw2/` shows no trace of it. There is no Settings toggle.
+- In a game project: the choice is made when the project is created (generic template or Pokémon
+  template) and can be changed while editing, before exporting, by adding or removing
+  `addons/tessera_pokebw2/` and its data folders; maps keep working because `rpg` treats unknown
+  behavior ids as normal tiles.
 
 ## Exports
 
-- Exports of a project that does not enable `pokebw2` contain none of its files: the module lives in
-  its own folders, and the export preset's `exclude_filter` lists them when the module is disabled.
-- Builds of the Tessera app itself are produced with and without the module (two export presets),
-  so a public build can ship without any B2W2 content.
+- A build without the module contains none of its files: the module lives in its own folders, and
+  the preset's `exclude_filter` lists them.
+- The Tessera app has two export presets: `Tessera RPG` (excludes every `pokebw2` folder) and
+  `Tessera RPG + pokebw2`. The same split applies to game projects created with the Pokémon template.
 - B2W2 assets are extracted from the user's own data, never committed to `rpg` folders and never
   included in a build that does not enable the module.

@@ -33,8 +33,8 @@ Godot editor.
 
 ## Modules
 
-Tessera has a generic `rpg` module and an optional `pokebw2` module that depends on it and can be
-removed or disabled, including from exports. Rules and extension points: `docs/dev/MODULES.md`.
+Tessera has a generic `rpg` module and an optional `pokebw2` module that depends on it. The module
+is chosen at build time: there are two exports (with and without `pokebw2`), never a runtime toggle. Rules and extension points: `docs/dev/MODULES.md`.
 
 ## Core contract
 
