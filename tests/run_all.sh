@@ -1,11 +1,8 @@
 #!/usr/bin/env bash
 set -u
 cd "$(dirname "$0")/.."
-godot --headless --path . --import >/dev/null 2>&1
-status=0
+names=()
 for test in tests/test_*.gd; do
-	if ! godot --headless --path . -s "res://$test"; then
-		status=1
-	fi
+	names+=("$(basename "$test" .gd)")
 done
-exit $status
+TESSERA_TEST_IMPORT="${TESSERA_TEST_IMPORT:-1}" exec tests/run.sh "${names[@]}"

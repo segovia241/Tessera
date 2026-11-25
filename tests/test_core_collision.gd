@@ -16,6 +16,7 @@ func run() -> void:
 	_test_busy_and_force()
 	_test_move_resolver()
 	_test_remove_and_interact()
+	_test_non_solid_interact()
 
 
 func _world(rows: PackedStringArray) -> TWorld:
@@ -318,3 +319,24 @@ func _test_remove_and_interact() -> void:
 	check(world.occupants(Vector2i(1, 0)).is_empty(), "occupancy cleared")
 	check_eq(world.interact(a), null, "nothing in front")
 	check_eq(world.check_move(a, TDir.RIGHT), TCollision.NONE, "free after removal")
+
+
+func _test_non_solid_interact() -> void:
+	var world := _world(["...."])
+	var a := TActor.new(Vector2i(0, 0), TDir.RIGHT)
+	var post := TActor.new(Vector2i(1, 0))
+	post.solid = false
+	world.add_actor(a)
+	world.add_actor(post)
+	check_eq(world.actor_at(Vector2i(1, 0)), post, "actor_at finds non-solid actor")
+	check_eq(world.interact(a), post, "interact finds non-solid actor")
+	check_eq(world.check_move(a, TDir.RIGHT), TCollision.NONE, "non-solid actor does not block")
+	world.try_step(a, TDir.RIGHT, TMotion.WALK)
+	TCoreFixtures.run_until_idle(world, a)
+	check_eq(a.cell, Vector2i(1, 0), "walked onto non-solid actor")
+	world.try_step(post, TDir.RIGHT, TMotion.WALK)
+	TCoreFixtures.run_until_idle(world, post)
+	check(not world.occupants(Vector2i(1, 0)).has(post), "non-solid origin freed")
+	check(world.occupants(Vector2i(2, 0)).has(post), "non-solid occupancy follows steps")
+	world.remove_actor(post.id)
+	check(world.occupants(Vector2i(2, 0)).is_empty(), "non-solid occupancy cleared on removal")

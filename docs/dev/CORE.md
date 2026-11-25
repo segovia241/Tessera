@@ -54,7 +54,10 @@ at start (`start_cells`) and an optional halfway shift (far jump). On start the 
 the destination and `previous_cell` the origin; at the end `previous_cell = cell`. This is
 `ShiftObjectEventCoords` / `ShiftStillObjectEventCoords`.
 
-Occupancy is `Dictionary[Vector2i, Array]` (cell to actors). `_shift` adds the new footprint and
+Occupancy is `Dictionary[Vector2i, Array]` (cell to actors). It holds every actor, solid or not:
+collision skips non-solid occupants, while `actor_at` (current cells only) and `interact` find them, like
+pokeemerald's `GetObjectEventIdByPosition`, which matches coordinates and elevation and ignores
+collision flags, so a non-solid sign or NPC can still be talked to. `_shift` adds the new footprint and
 removes the footprint of the old `previous_cell` except cells still covered by the new `cell` or
 `previous_cell`; `_shift_still` removes the origin. So while a step is in progress the actor
 occupies both cells (B2W2 checks both `gPos` and `initGPos`; emerald checks `currentCoords` and
@@ -113,6 +116,16 @@ layers that cover actors at z 1).
 Consequences: stairs (elevation 0) connect levels; a bridge (15) keeps actors at the level they came
 from, so walkers on top (4) and swimmers below (3) on the same cell do not collide; leaving the bridge
 requires a cell of the actor's level.
+
+## Building the grid from tiles
+
+`TesseraMap.build_grid` starts every cell at `default_elevation`, applies the TileMapLayers with
+`z_index <= 0` in tree order, then the Collision layer. On normal layers `blocked` is ORed, while an
+elevation of 0 and the behavior `normal` count as unset and keep the value below: a TileSet with an
+`elevation` layer reads 0 for every tile nobody painted, so letting 0 through would turn decoration
+over a platform into stairs. The Collision layer overrides `blocked` and elevation, 0 included; its
+TileSet has no behavior layer. This matches pokeemerald, where elevation is per-cell map data painted
+apart from the metatile graphics (Porymap's collision layer), and behaviors come from the metatiles.
 
 ## Motion tables
 

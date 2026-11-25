@@ -3,7 +3,7 @@ class_name TesseraMap
 extends Node2D
 ## A grid map. Paint it with child TileMapLayer nodes whose TileSet has the custom data layers
 ## `blocked` (bool), `elevation` (int) and `behavior` (String or int). An optional TileMapLayer named
-## "Collision" overrides those values per cell and is hidden in game. TileMapLayers with a z_index
+## "Collision" overrides blocked and elevation per cell and is hidden in game. TileMapLayers with a z_index
 ## above 0 are treated as decoration drawn over actors and do not affect the grid. TesseraActor
 ## nodes anywhere below this node are registered when the map starts.
 
@@ -203,7 +203,9 @@ static func _apply_layer(g: TMapGrid, layer: TileMapLayer, override: bool) -> vo
 			var b: bool = bool(data.get_custom_data(DATA_BLOCKED))
 			blocked = b if override else (blocked or b)
 		if data.has_custom_data(DATA_ELEVATION):
-			elevation = clampi(int(data.get_custom_data(DATA_ELEVATION)), 0, 15)
+			var e: int = clampi(int(data.get_custom_data(DATA_ELEVATION)), 0, 15)
+			if override or e != TMapGrid.ELEVATION_TRANSITION:
+				elevation = e
 		if data.has_custom_data(DATA_BEHAVIOR):
 			var id: int = TBehavior.from_value(data.get_custom_data(DATA_BEHAVIOR))
 			if id != TBehavior.NORMAL:

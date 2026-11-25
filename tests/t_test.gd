@@ -1,15 +1,50 @@
 class_name TTest
 extends SceneTree
 
+const DEFAULT_TIME_LIMIT := 120.0
+const TIME_LIMIT_ENV := "TESSERA_TEST_TIME_LIMIT"
+
+var time_limit: float = DEFAULT_TIME_LIMIT
+
 var _failures: int = 0
 var _checks: int = 0
+var _done: bool = false
+var _errors: ScriptErrorCounter
+
+
+class ScriptErrorCounter:
+	extends Logger
+
+	var _count: int = 0
+	var _mutex: Mutex = Mutex.new()
+
+	func _log_error(_function: String, _file: String, _line: int, _code: String, _rationale: String,
+			_editor_notify: bool, error_type: int, _script_backtraces: Array[ScriptBacktrace]) -> void:
+		if error_type == ERROR_TYPE_SCRIPT:
+			_mutex.lock()
+			_count += 1
+			_mutex.unlock()
+
+	func _log_message(_message: String, _error: bool) -> void:
+		pass
+
+	func count() -> int:
+		_mutex.lock()
+		var n: int = _count
+		_mutex.unlock()
+		return n
 
 
 func _initialize() -> void:
+	_errors = ScriptErrorCounter.new()
+	OS.add_logger(_errors)
+	var env_limit: String = OS.get_environment(TIME_LIMIT_ENV)
+	if env_limit.is_valid_float() and env_limit.to_float() > 0.0:
+		time_limit = env_limit.to_float()
+	create_timer(time_limit, true, false, true).timeout.connect(_on_time_limit)
 	await process_frame
 	await run()
-	print("%s: %d checks, %d failures" % [get_script().resource_path.get_file(), _checks, _failures])
-	quit(1 if _failures > 0 else 0)
+	_finish(true)
 
 
 func run() -> void:
@@ -25,3 +60,22 @@ func check(condition: bool, label: String) -> void:
 
 func check_eq(actual: Variant, expected: Variant, label: String) -> void:
 	check(actual == expected, "%s (expected %s, got %s)" % [label, str(expected), str(actual)])
+
+
+func _on_time_limit() -> void:
+	if _done:
+		return
+	push_error("FAIL: run() did not finish within %.0f s" % time_limit)
+	_finish(false)
+
+
+func _finish(completed: bool) -> void:
+	if _done:
+		return
+	_done = true
+	var script_errors: int = _errors.count()
+	OS.remove_logger(_errors)
+	var status: String = "" if completed else ", timed out"
+	print("%s: %d checks, %d failures, %d script errors%s" % [get_script().resource_path.get_file(), _checks,
+		_failures, script_errors, status])
+	quit(1 if _failures > 0 or script_errors > 0 or not completed else 0)

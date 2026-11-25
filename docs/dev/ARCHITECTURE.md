@@ -14,8 +14,10 @@ Godot editor.
   arrays for map data, O(1) tile occupancy lookups.
 - Renderer: GL Compatibility on every platform.
 - Logic runs in fixed 60 Hz ticks (`_physics_process`), positions are integer pixels.
-- Each system has a headless test in `tests/` registered in `tests/run_all.sh`. Run only the tests of
-  the system you changed.
+- Each system has a headless test `tests/test_*.gd` (picked up by `tests/run_all.sh`). Run only the
+  tests of the system you changed, with `tests/run.sh <names>`. A test (a `TTest`) fails on a failed
+  check, on any script error, and when `run()` does not finish within `time_limit` (120 s, or
+  `TESSERA_TEST_TIME_LIMIT`).
 
 ## Layout
 
@@ -51,7 +53,7 @@ Static `vector(dir) -> Vector2i`, `opposite(dir) -> int`, `from_vector(v) -> int
 Bit flags returned by collision checks, all conditions combined with OR:
 `NONE = 0, OUT_OF_RANGE = 1, BLOCKED = 2, ACTOR = 4, HEIGHT = 8, OUT_OF_BOUNDS = 16, BUSY = 32`
 (`BUSY`: the actor is already in a motion). `primary(flags)` picks the one to react to, in the order
-out of range, out of bounds, blocked, height, actor.
+busy, out of range, out of bounds, blocked, height, actor.
 Special results (values, not flags) start at `SPECIAL = 256`: `LEDGE_JUMP = 256`,
 `LEAVE_WATER = 257`. Modules use ids from `CUSTOM_START = 512`.
 
@@ -96,7 +98,8 @@ instantly first), `tick()` (advances every actor one 60 Hz frame).
 Also: `check_step(actor, dir, speed)` (the authority's validation), `resolve_move(actor, dir)` (flags
 or a special result), `register_move_resolver(callable)`, `face(actor, dir)`, `bump(...)`,
 `cancel_motion(actor)`, `place_actor(actor, cell)`, `actor_at(cell)`, `interact(actor)`.
-Occupancy is a `Dictionary` keyed by cell, updated when steps start and end.
+Occupancy is a `Dictionary` keyed by cell, updated when steps start and end; it holds every actor,
+solid or not (only solid ones collide), so `actor_at` and `interact` find non-solid actors too.
 Signals: `step_started(actor, from_cell, dir, speed)` (every motion, including turns and bumps in
 place), `step_finished(actor)`, `bumped(actor, dir, flags)`, `turned(actor, dir)`,
 `cell_entered(actor, cell, behavior)`, `interacted(actor, target, cell)`, `actor_added(actor)`,

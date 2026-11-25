@@ -38,7 +38,10 @@ property (for example `blocked`), set the value and click the tiles in the atlas
 with those tiles updates at once.
 
 If several layers have a tile on the same cell: a cell is blocked if any layer says so; elevation and
-behavior come from the highest layer that defines them.
+behavior come from the highest layer that defines them. On these layers an elevation of 0 and the
+behavior `normal` (or an empty behavior) count as "not defined", because a tile you never painted
+reads as 0 and empty: a flower layer over a level 4 platform keeps it at level 4. To make a transition
+cell (stairs, elevation 0), paint it on the Collision layer.
 
 ## The Collision layer
 
@@ -48,8 +51,9 @@ different height. Paint it on the `Collision` layer with `tilesets/collision_til
 - top row: walkable, with the elevation shown by the number (0 to 15);
 - bottom row (red with a cross): blocked.
 
-Whatever you paint there replaces the values of the normal tiles on that cell. The layer is hidden
-when the game runs.
+Whatever you paint there replaces the blocked flag and the elevation of the normal tiles on that cell,
+including elevation 0. It cannot change a behavior: the collision tiles have none, so water, ledges and
+other behaviors painted on the normal layers stay. The layer is hidden when the game runs.
 
 To check your work, select the map's root node and turn on **Show Collision Overlay**: blocked cells
 turn red, cells with a behavior turn blue, and cells whose elevation differs from the map's default
@@ -68,7 +72,8 @@ Elevation lets you build cliffs, raised platforms and bridges without walls ever
   bridge (on level 4, say) and people below it (on level 3) pass each other without bumping.
 
 Recipe for a raised platform: paint its top with elevation 4, its front face as `blocked`, and one
-stair tile with elevation 0 where people should climb.
+stair cell where people should climb with the 0 tile of the Collision layer (elevation 0 painted on
+normal tiles counts as unset, see above).
 
 Recipe for a bridge over water: the bridge tiles have elevation 15 and behavior `water`; the ground
 at both ends of the bridge has elevation 4. Walkers cross on top, swimmers pass underneath.

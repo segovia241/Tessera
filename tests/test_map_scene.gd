@@ -27,7 +27,7 @@ func _make_tileset(tile_size: int) -> TileSet:
 	ts.add_custom_data_layer()
 	ts.set_custom_data_layer_name(2, "behavior")
 	ts.set_custom_data_layer_type(2, TYPE_STRING)
-	var img := Image.create(tile_size * 4, tile_size, false, Image.FORMAT_RGBA8)
+	var img := Image.create(tile_size * 5, tile_size, false, Image.FORMAT_RGBA8)
 	img.fill(Color.WHITE)
 	var source := TileSetAtlasSource.new()
 	source.texture = ImageTexture.create_from_image(img)
@@ -41,6 +41,7 @@ func _make_tileset(tile_size: int) -> TileSet:
 		data.set_custom_data("blocked", specs[i][0])
 		data.set_custom_data("elevation", specs[i][1])
 		data.set_custom_data("behavior", specs[i][2])
+	source.create_tile(Vector2i(4, 0))
 	return ts
 
 
@@ -90,6 +91,8 @@ func _make_scene() -> PackedScene:
 	overlay.tile_set = ts
 	map.add_child(overlay)
 	overlay.set_cell(Vector2i(3, 3), 0, Vector2i(3, 0))
+	overlay.set_cell(Vector2i(6, 1), 0, Vector2i(4, 0))
+	overlay.set_cell(Vector2i(1, 1), 0, Vector2i(4, 0))
 	var overhead := TileMapLayer.new()
 	overhead.name = "Overhead"
 	overhead.z_index = 1
@@ -134,6 +137,8 @@ func _check_grid(map: TesseraMap) -> void:
 	check(g.is_blocked(Vector2i(0, 0)), "wall tile blocked")
 	check(not g.is_blocked(Vector2i(1, 1)), "floor passable")
 	check_eq(g.elevation_at(Vector2i(6, 1)), 4, "elevation custom data")
+	check_eq(g.elevation_at(Vector2i(1, 1)), 3, "unpainted elevation on upper layer keeps default")
+	check(not g.is_blocked(Vector2i(1, 1)), "decoration tile passable")
 	check_eq(g.behavior_at(Vector2i(3, 3)), TBehavior.TALL_GRASS, "behavior from upper layer string")
 	check(not g.is_blocked(Vector2i(2, 2)), "overhead layer ignored")
 	check(not g.is_blocked(Vector2i(0, 2)), "collision layer clears block")

@@ -405,8 +405,6 @@ func _landing_flags(actor: TActor, landing: Vector2i, dir: int) -> int:
 
 
 func _occupy(actor: TActor, anchor: Vector2i) -> void:
-	if not actor.solid:
-		return
 	for dy: int in actor.size.y:
 		for dx: int in actor.size.x:
 			var c := Vector2i(anchor.x + dx, anchor.y - dy)
