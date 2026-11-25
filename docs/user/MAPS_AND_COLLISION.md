@@ -118,21 +118,19 @@ Inspector options:
 | Solid | Off lets others walk through it (it still cannot walk through solid characters) |
 | Actor Id | A fixed number for scripts; 0 picks one automatically |
 | Movement | What it does on its own (see below) |
-| Walk Area | How far from its starting cell it may go, horizontally and vertically; -1 is no limit |
+| Walk Area | How far from its starting cell it may go, horizontally and vertically; -1 is no limit, 0 locks that axis |
 | Directions | Which directions Look around and Wander may use |
+| Bump | Wander walks into walls and characters, stopping only at the Walk Area edge |
 | Route | Letters U, D, L, R. For Route, the steps to walk in a loop. For Back and forth, the first letter is the direction it starts walking |
 | Clockwise | Turning direction for Rotate |
+| Patrol | The route Patrol walks |
 | Speed | Walk slow, walk or run |
 
-Movement kinds:
+The inspector shows only the options the chosen Movement uses.
 
-- **Face**: stands still.
-- **Look around**: stands still and looks in random directions every half second to two seconds.
-- **Wander**: walks around randomly inside its Walk Area.
-- **Back and forth**: walks away from its starting cell until the edge of its Walk Area, comes back,
-  and repeats. Set a Walk Area on that axis.
-- **Rotate**: turns in place every 0.8 seconds.
-- **Route**: walks the steps in Route in a loop, waiting if someone is in the way.
+Movement kinds (Face, Look around, Wander, Back and forth, Rotate, Swing, Patrol, Route) follow
+Pokémon Black 2 and White 2's NPC movement, with the same timings. See [NPCS.md](NPCS.md) for what
+each one does and how to set it up.
 
 Random movement depends on the map's **World Seed**, so it is the same every time you play and the
 same for every player in a multiplayer game.
@@ -158,4 +156,38 @@ Touchscreen** to test it with the mouse).
 ## Talking to characters
 
 When the player presses interact facing someone, the map emits `actor_interacted(actor, target,
-cell)`. Connect it from the map's root node to start a dialogue or event.
+cell)` for anything it finds. A character behind a `counter` tile is reached across it.
+
+For a conversation, connect the map's `talk_started(session, player, character)` signal instead.
+When the player talks to a character, the game does what Pokémon Black 2 and White 2 do:
+
+1. The player stops and cannot move or open another talk.
+2. The other characters stop moving. A character that was in the middle of a step finishes that
+   step first.
+3. The character turns to face the player, then `talk_started` fires. Show your dialogue there.
+4. When the dialogue is over, call `end_talk(session)` on the map. Everybody moves again and
+   `talk_ended` fires. Until you call it, the player stays frozen.
+
+```gdscript
+func _ready() -> void:
+	$Map.talk_started.connect(_on_talk_started)
+
+
+func _on_talk_started(session: TTalkSession, player: TesseraActor, character: TesseraActor) -> void:
+	await show_my_dialogue(character)
+	$Map.end_talk(session)
+```
+
+If nothing is connected to `talk_started`, pressing interact only emits `actor_interacted`, and
+nobody stops or turns, as with a character that has nothing to say. Turn off **Talk On Interact**
+on the player to start talks yourself with `begin_talk(player_actor, character_actor)`.
+
+Some characters must not turn when spoken to (a sleeping man, a statue, someone looking through
+a window). Give them a `TTalkTarget` with `turns_to_talker` off
+(`character.actor.add_component(TTalkTarget.NAME, TTalkTarget.new(false))`): they still stop but
+keep their facing. Talking to another player starts no conversation, only `actor_interacted`.
+
+In multiplayer, the host decides: only the character being talked to stops (the others keep
+walking for everyone else), every player sees it turn, and two players can talk to the same
+character at once. It then faces whoever spoke last and starts moving again when both talks have
+ended. Each player's dialogue is shown only on that player's screen.

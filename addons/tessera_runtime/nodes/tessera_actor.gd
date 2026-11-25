@@ -5,7 +5,7 @@ extends Node2D
 ## y-sorted parent draws actors in the right order. The sheet has 3 columns (idle, step 1, step 2)
 ## and 4 rows (down, up, left, right).
 
-enum Movement { FACE, LOOK_AROUND, WANDER, BACK_AND_FORTH, ROTATE, ROUTE }
+enum Movement { FACE, LOOK_AROUND, WANDER, BACK_AND_FORTH, ROTATE, ROUTE, SWING, PATROL }
 
 ## Character sheet: 3 columns by 4 rows of equal frames.
 @export var sheet: Texture2D:
@@ -26,22 +26,43 @@ enum Movement { FACE, LOOK_AROUND, WANDER, BACK_AND_FORTH, ROTATE, ROUTE }
 @export_range(-1, 15) var elevation: int = -1
 ## Solid actors block others and are blocked by them.
 @export var solid: bool = true
+## Turn to face whoever talks to it.
+@export var turns_to_talker: bool = true
 ## Fixed actor id, useful for scripts and networking. 0 assigns one automatically.
 @export var actor_id: int = 0
 
 @export_group("Movement")
-## How the character moves on its own.
-@export var movement: Movement = Movement.FACE
-## How far it may go from its starting cell on each axis. -1 means no limit.
+## How the character moves on its own, after the BW2 move codes: Face stays, Look around turns at
+## random, Wander steps at random, Back and forth paces from its start, Rotate spins, Route walks a
+## list of steps, Swing turns a full circle one way then the other, Patrol walks a BW2 route.
+@export var movement: Movement = Movement.FACE:
+	set(value):
+		movement = value
+		notify_property_list_changed()
+## How far it may go from its starting cell on each axis. -1 means no limit, 0 locks the axis.
 @export var walk_area: Vector2i = Vector2i(-1, -1)
-## Directions used by Look around and Wander.
+## Directions Look around turns to and Wander steps in. Each set picks the matching BW2 direction
+## table (all four, up and down, left and right, any pair or any three).
 @export_flags("Down", "Up", "Left", "Right") var directions: int = 15
+## Wander steps into walls and other characters and stops only at the walk area edge, like BW2's
+## bump variant of the left and right wander.
+@export var bump: bool = false
 ## Route steps as letters U, D, L, R (for Route), or the first letter is the starting direction
 ## for Back and forth (defaults to the facing direction).
 @export var route: String = ""
 ## Rotate turns clockwise when on, counterclockwise when off.
 @export var clockwise: bool = true
-## Step speed for its own movement.
+## The BW2 route of Patrol: Route walks the first direction to the walk area edge, the second to
+## the edge, the third back to the starting row or column, the fourth back home. Loop codes walk
+## the same way along a loop.
+@export_enum("Up Right Left Down:14", "Right Left Down Up:15", "Down Up Right Left:16",
+		"Left Down Up Right:17", "Left Right Down Up:18", "Down Up Left Right:20", "Right Down Up Left:21",
+		"Left Up Down Right:22", "Up Down Right Left:23", "Right Left Up Down:24", "Down Right Left Up:25",
+		"Right Up Down Left:26", "Up Down Left Right:27", "Left Right Up Down:28", "Down Left Right Up:29",
+		"Loop Up Left Down Right:30", "Loop Down Right Up Left:31", "Loop Left Down Right Up:32",
+		"Loop Right Up Left Down:33", "Loop Up Right Down Left:34", "Loop Down Left Up Right:35",
+		"Loop Left Up Right Down:36", "Loop Right Down Left Up:37") var patrol: int = 14
+## Step speed for its own movement. BW2 walks every pattern at Walk.
 @export_enum("Walk slow:0", "Walk:1", "Run:2") var speed: int = TMotion.WALK
 
 var actor: TActor
@@ -103,6 +124,8 @@ func create_actor(p_map: TesseraMap) -> TActor:
 	a.walk_area = walk_area
 	a.solid = solid
 	a.controller = _make_controller(p_map.world_seed * 7919 + actor_id * 31 + a.cell.x * 1031 + a.cell.y)
+	if not turns_to_talker:
+		a.add_component(TTalkTarget.NAME, TTalkTarget.new(false))
 	return a
 
 
@@ -130,10 +153,6 @@ static func z_for_elevation(e: int) -> int:
 
 
 func _make_controller(seed: int) -> TController:
-	var dirs := PackedInt32Array()
-	for d: int in range(TDir.DOWN, TDir.RIGHT + 1):
-		if directions & (1 << (d - 1)):
-			dirs.append(d)
 	var steps := PackedInt32Array()
 	for i: int in route.length():
 		var d: int = TDir.from_letter(route[i])
@@ -144,9 +163,10 @@ func _make_controller(seed: int) -> TController:
 		Movement.FACE:
 			return null
 		Movement.LOOK_AROUND:
-			c = TNpcController.new(TNpcController.LOOK_AROUND, seed, dirs)
+			c = TNpcController.new(TNpcController.LOOK_AROUND, seed, TNpcController.directions_for_mask(directions, false))
 		Movement.WANDER:
-			c = TNpcController.new(TNpcController.WANDER, seed, dirs)
+			c = TNpcController.new(TNpcController.WANDER, seed, TNpcController.directions_for_mask(directions, true))
+			c.bump = bump
 		Movement.BACK_AND_FORTH:
 			var first: int = steps[0] if not steps.is_empty() else facing
 			c = TNpcController.new(TNpcController.BACK_AND_FORTH, seed, PackedInt32Array([first]))
@@ -155,9 +175,36 @@ func _make_controller(seed: int) -> TController:
 			c.clockwise = clockwise
 		Movement.ROUTE:
 			c = TNpcController.new(TNpcController.ROUTE, seed, steps)
+		Movement.SWING:
+			c = TNpcController.new(TNpcController.SWING, seed)
+		Movement.PATROL:
+			c = TNpcController.new(TNpcController.PATROL, seed)
+			c.patrol_set = patrol
 	if c != null:
 		c.speed = speed
 	return c
+
+
+func _validate_property(property: Dictionary) -> void:
+	var used: bool = true
+	match property.name:
+		"directions":
+			used = movement == Movement.LOOK_AROUND or movement == Movement.WANDER
+		"bump":
+			used = movement == Movement.WANDER
+		"route":
+			used = movement == Movement.ROUTE or movement == Movement.BACK_AND_FORTH
+		"clockwise":
+			used = movement == Movement.ROTATE
+		"patrol":
+			used = movement == Movement.PATROL
+		"speed":
+			used = movement == Movement.WANDER or movement == Movement.BACK_AND_FORTH \
+				or movement == Movement.ROUTE or movement == Movement.PATROL
+		_:
+			return
+	if not used:
+		property.usage = PROPERTY_USAGE_NO_EDITOR
 
 
 func _step_column() -> int:

@@ -9,6 +9,8 @@ extends Node2D
 
 signal map_ready
 signal actor_interacted(actor_node: TesseraActor, target_node: TesseraActor, cell: Vector2i)
+signal talk_started(session: TTalkSession, talker_node: TesseraActor, target_node: TesseraActor)
+signal talk_ended(session: TTalkSession, talker_node: TesseraActor, target_node: TesseraActor)
 
 const COLLISION_LAYER_NAME := "Collision"
 const DATA_BLOCKED := "blocked"
@@ -35,6 +37,7 @@ const DATA_BEHAVIOR := "behavior"
 
 var grid: TMapGrid
 var world: TWorld
+var talks: TTalk
 
 var _actor_nodes: Array[TesseraActor] = []
 var _players: Array[TesseraPlayer] = []
@@ -67,6 +70,9 @@ func build() -> void:
 	world = TWorld.new(grid, world_seed)
 	world.players_pass_through = TWorld.project_players_pass_through()
 	world.interacted.connect(_on_interacted)
+	talks = world.get_talks()
+	talks.started.connect(_on_talk_started)
+	talks.ended.connect(_on_talk_ended)
 	var col: TileMapLayer = find_collision_layer()
 	if col != null and not show_collision_in_game:
 		col.visible = false
@@ -218,6 +224,37 @@ func _physics_process(_delta: float) -> void:
 
 func _on_interacted(actor: TActor, target: TActor, cell: Vector2i) -> void:
 	actor_interacted.emit(node_for_actor(actor), node_for_actor(target), cell)
+
+
+func handles_talk() -> bool:
+	return not talk_started.get_connections().is_empty()
+
+
+func begin_talk(talker: TActor, target: TActor) -> TTalkSession:
+	if talks == null:
+		return null
+	return talks.begin(talker, target)
+
+
+func end_talk(session: TTalkSession) -> void:
+	if talks != null:
+		talks.end(session)
+
+
+func talk_session_for(node: TesseraActor) -> TTalkSession:
+	if talks == null or node == null or node.actor == null:
+		return null
+	return talks.session_for(node.actor)
+
+
+func _on_talk_started(session: TTalkSession) -> void:
+	if session.peer == 0:
+		talk_started.emit(session, node_for_actor(session.talker), node_for_actor(session.target))
+
+
+func _on_talk_ended(session: TTalkSession) -> void:
+	if session.peer == 0:
+		talk_ended.emit(session, node_for_actor(session.talker), node_for_actor(session.target))
 
 
 static func get_tile_size_from(layers: Array[TileMapLayer]) -> int:

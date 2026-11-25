@@ -12,6 +12,9 @@ extends TesseraActor
 		_apply_running()
 ## Create a Camera2D that follows the player, limited to the map.
 @export var camera_follow: bool = true
+## Start a talk session (TesseraMap.talk_started) when interact faces a character and something
+## listens to talk_started. The session locks this player until TesseraMap.end_talk.
+@export var talk_on_interact: bool = true
 
 var map_allows_running: bool = true:
 	set(value):
@@ -60,7 +63,9 @@ func poll_input() -> void:
 		interact = source.interact_pressed() or interact
 	player_controller.set_input(dir, run)
 	if interact and actor != null and not actor.is_moving() and not player_controller.is_locked():
-		map.world.interact(actor)
+		var target: TActor = map.world.interact(actor)
+		if target != null and talk_on_interact and map.handles_talk():
+			map.begin_talk(actor, target)
 
 
 func _create_camera() -> void:

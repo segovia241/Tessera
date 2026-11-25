@@ -186,6 +186,36 @@ that arrives while the player is in a moving step is held until the step ends, a
 authority calls `TWorld.face`, whose `turned` is rebroadcast as `MSG_FACE`. Turns are never
 rejected.
 
+### Talks
+
+The authority runs every talk to an NPC on its own world, so the NPC's pause and turn are the same
+for everybody (B2W2 has no shared world to copy; see `docs/dev/CORE.md`, Talk sessions). With
+`replicate_npcs` on, a client's local world gets `TTalk.set_remote(...)` in `set_local`: a local
+`TTalk.begin` locks the player at once and sends `MSG_TALK` (8 bytes: epoch, op 1 begin, the
+target's actor id) instead of pausing or turning anything. The request goes through the intent
+queue, so it is ordered after the player's earlier steps and turns (the epoch is not checked; a
+talk is validated by position); while the player is in a moving step it is held like a turn, and
+a begin held past `max_held_intents` is refused. The authority accepts it when the target is not a
+player and `in_talk_reach(world, player, target)`: `find_interaction_target` finds it from the
+player's authoritative cell and facing (counters included), or the target still covers the
+interaction cell (its previous cell while leaving it, a tolerance for latency). It then calls
+`TTalk.begin(player, target, peer)` on the room's world. Every world the sync runs has
+`pause_all = false`, so only the target's controller pauses; the session waits for the target's
+step, turns it with `TWorld.face` (broadcast as `MSG_FACE` to the whole room, the talker included)
+and emits `started`, which sends `MSG_TALK_STATE` (7 bytes: state 1 ready, the actor id) to the
+talker; the client's `confirm` fires its `started`. A refused begin, or a peer session the
+authority ends itself (the target or the room's world removed), sends state 0, and the client
+`refuse`s its session (it ends with `refused` set). `TTalk.end` on the client sends `MSG_TALK` with
+op 0; the authority ends the peer's session without answering. A player leaving ends its sessions
+(its actor leaves the world). The host's own talks run locally on its world, with only the target
+paused while online; `TesseraMap` shows only sessions with `peer == 0`, so the host never sees the
+other players' talks. When the session stops, each world gets its own `pause_all` back and a
+client's talk still open runs locally again (the target pauses on the client's own world).
+
+Two players talking to the same NPC both get a session: the NPC turns toward the latest talker
+once that talk is ready and stays paused until the last talk ends (the pause is reference
+counted). Talks are never rejected for being busy.
+
 `teleport_actor(actor, cell, facing)` (authority only) moves any actor and sends `MSG_PLACE`; when
 the actor is a client's player, that client also gets a reject with flags 0 so its epoch moves on.
 
@@ -307,6 +337,8 @@ into buffers allocated once in `TNetWorldSync._init`, so steady-state play alloc
 | `MSG_REFUSE` (10) | A→C | 4 | `u8 serial, u8 reason (1 unknown map, 2 no free cell)` |
 | `MSG_FACE` (11) | A→C | 8 | `u8 kind (0 player, 1 actor), u32 id, u8 facing` |
 | `MSG_TURN` (12) | C→A | 4 | `u8 epoch, u8 dir` |
+| `MSG_TALK` (13) | C→A | 8 | `u8 epoch, u8 op (0 end, 1 begin), u32 actor_id` |
+| `MSG_TALK_STATE` (14) | A→C | 7 | `u8 state (0 refused or ended, 1 ready), u32 actor_id` |
 
 `flags` are the state flags (`TNetWorldSync.state_flags(actor)`): bit 0 is swimming, bits 4..7 the
 actor's elevation. A receiver takes the elevation only when the actor stands on a multi-level
@@ -596,13 +628,21 @@ Without a UI, the node reads the user arguments after `--` once the map is ready
   TESSERA_REAL_UPNP=1 TESSERA_TEST_IMPORT=1 tests/run.sh test_net_upnp_real
   ```
 
-Run with `tests/run.sh test_net_sync test_net_transports test_net_collision`.
+- `tests/net/test_net_talk.gd`: talks over `TNetLoopback`: a client's talk pauses and turns the
+  NPC on the authority and every peer sees the turn, only the target pauses online, the request
+  size, a target mid-step (the authority waits, the NPC resumes its route after the talk), two
+  clients talking to one NPC, a target out of reach refused, a player leaving mid-talk (the
+  authority resumes the NPC, the client keeps the talk locally), the host's own talks and
+  `pause_all` restored offline.
+
+Run with `tests/run.sh test_net_sync test_net_transports test_net_collision test_net_talk`.
 
 ## Limits
 
 - No host migration: when the host leaves, the session ends for everyone.
-- Only movement is replicated (steps, turns, bumps, spawns, teleports). Interactions, events,
-  inventory and anything modules add travel on their own channels.
+- Only movement (steps, turns, bumps, spawns, teleports) and the start and end of talks to NPCs
+  are replicated. Dialogue, events, inventory and anything modules add travel on their own
+  channels.
 - The authority validates movement only; anything else a client claims must be validated by the
   module that receives it.
 - Name and appearance are fixed when joining; changing them needs a rejoin (or a module message).

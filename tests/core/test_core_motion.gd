@@ -354,8 +354,8 @@ func _test_npc_determinism() -> void:
 			moved = true
 	check(moved, "wanderers moved")
 	var c := TNpcController.new(TNpcController.WANDER, 0)
-	check_eq(c.random(), 0, "lcg first value")
-	check_eq(c.rng_state, 24691, "lcg state")
+	check_eq(c.random(), 0, "BW2 MATH_Rand32 first value")
+	check_eq(c.rng_lo, 2531011, "BW2 MATH_Rand32 state after one draw")
 
 
 func _test_npc_wander_area() -> void:
@@ -398,7 +398,7 @@ func _test_npc_rotate_route_look() -> void:
 		if actor == r:
 			facings.append(dir))
 	TCoreFixtures.run_ticks(world, 48 * 4)
-	check_eq(facings, [TDir.LEFT, TDir.UP, TDir.RIGHT, TDir.DOWN] as Array[int], "rotate clockwise every 48 frames")
+	check_eq(facings, [TDir.LEFT, TDir.UP, TDir.RIGHT, TDir.DOWN] as Array[int], "rotate clockwise every 23 BW2 frames (46 ticks)")
 	var route := TActor.new(Vector2i(5, 5))
 	route.controller = TNpcController.new(TNpcController.ROUTE, 0,
 		PackedInt32Array([TDir.UP, TDir.RIGHT, TDir.DOWN, TDir.LEFT]))

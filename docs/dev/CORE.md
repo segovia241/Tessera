@@ -20,8 +20,11 @@ holds no game-specific rules: modules add them through the registries described 
 | `t_actor_component.gd` | `TActorComponent` | Per-actor extension hooks |
 | `t_controller.gd` | `TController` | Base for anything that decides steps |
 | `t_player_controller.gd` | `TPlayerController` | Input-agnostic player rules |
-| `t_npc_controller.gd` | `TNpcController` | Data-driven NPC movement types |
+| `t_npc_controller.gd` | `TNpcController` | NPC movement (BW2 move codes) |
 | `t_world.gd` | `TWorld` | Actors, occupancy, collision checks, tick |
+| `t_talk.gd` | `TTalk` | Talk sessions of a world: lock, pause, turn, resume |
+| `t_talk_session.gd` | `TTalkSession` | One talk between a talker and a target |
+| `t_talk_target.gd` | `TTalkTarget` | Per-actor talk settings component (`turns_to_talker`) |
 
 Nodes (`nodes/`): `TesseraMap`, `TesseraActor`, `TesseraPlayer`. `TesseraTouchPad` and the input sources
 `TInputSource`, `TActionInput` live with the rest of input in `addons/tessera_runtime/input/` (see Input
@@ -33,7 +36,9 @@ below). `TesseraNetwork` (multiplayer) is described in `docs/dev/NETWORKING.md`.
 
 1. `TesseraPlayer.poll_input()` for each player: reads input sources (by default `TActionInput`,
    which reads `TGameInput`) into
-   `TPlayerController.set_input(dir, run)`; an interact press while standing calls `TWorld.interact`.
+   `TPlayerController.set_input(dir, run)`; an interact press while standing and unlocked calls
+   `TWorld.interact`, then `TesseraMap.begin_talk` when a non-player was found and something
+   listens to `talk_started` (see Talk sessions).
 2. `TWorld.tick()`: for each actor in insertion order:
    1. `controller.update(world, actor)` (may start a motion),
    2. each component's `tick`,
@@ -243,24 +248,161 @@ one cell further (B2W2 `FindActorForInteraction` with `MapTile_IsReceptionCounte
 counter makes the same thing). It finds an actor whose current footprint covers the cell
 with a compatible elevation, solid or not (a non-player before a player, never the interacting
 actor itself), and emits `interacted(actor, target, cell)` with the cell it looked at.
+`interaction_cell(actor)` and `find_interaction_target(actor)` do the same lookup without the
+signal (the network authority uses them to validate a client's talk). An actor in the middle of a
+step is found on its destination cell, never on the cell it is leaving: B2W2 moves `gPos` to the
+destination when the step starts (`FieldAcmdTCB_WalkInit` calls `FldAct_StepGPosInDir`) and
+`FindActorForInteraction` calls `FindActorByGPos` with `checkInit = FALSE`, so `initGPos` (the cell
+being left) is not looked at.
+
+### Talk sessions
+
+`TWorld.get_talks()` returns the world's `TTalk` (`core/t_talk.gd`, created on first use; it holds
+the world through a `WeakRef`, so there is no reference cycle). `TesseraPlayer.poll_input` calls
+`TesseraMap.begin_talk(player, target)` after `interact` finds a non-player, when something listens
+to `TesseraMap.talk_started` and `talk_on_interact` is on; game code can call `TTalk.begin(talker,
+target, peer = 0)` itself. The B2W2 sequence it reproduces:
+
+1. **The A press.** `FieldEventProvider_Grid_CheckForEvent` (`src/ov036/fieldmap_event.c`) reads A
+   only when the player's observe status is `END` or `NONE` (not mid-step), finds the actor with
+   `FindActorForInteraction` (counter reach, height match, not hidden), and only when the actor has
+   a valid script calls `FieldPlayer_ForceBrake` and starts `EventScriptCall_Create` with the actor
+   as the script's parent (`CreatePlayerXActorScriptCall`, `src/ov036/field_rail_loader.c`).
+   Tessera: `poll_input` interacts only when the player is idle and unlocked; "has a script" is
+   "something listens to `talk_started`", otherwise nothing stops or turns. The running event keeps
+   the player from moving: Tessera locks the talker's `TPlayerController` with the session as
+   owner (`lock(session)`).
+2. **Pausing.** Talk scripts start with `ActorsPauseAll` (3404 uses in `res/field/scripts`).
+   `PauseEventMModels` (`src/ov036/scrcmd_field_actor.c`) calls `DisableAllButEventActorsMovement`:
+   every actor's move code is disabled at once (`DisableAllActorsMovement`, movement flag 8, checked
+   in `FldAct_UpdateMoveProcGrid`), while the player, the script's actor (the talk target), the
+   follower and the paired Trainer are left running if they are mid-move, and
+   `WaitAndDisableEventMovement` disables each one when its move ends (`IsActorFlag16`, the moving
+   flag). Tessera sets `TController.paused` on every non-player actor (`pause_all`, the default
+   offline) or only on the target, then waits for the target's `step_finished`. A controller that
+   was already paused by someone else (a script, network replication) is counted but left paused
+   at the end.
+3. **Turning.** `ActorSetEyeToEye` (`Scrcmd_FieldActor_ActorSetEyeToEye`) sets the parent actor's
+   facing to the opposite of the player's facing with `CheckSetActorFaceDir`, which does nothing
+   when the actor has `ACTOR_FLAG_FACE_DIR_LOCK`. It is a script command, not automatic, but 1928
+   talk scripts use it right after the pause. Tessera turns the target when the session becomes
+   ready (`TWorld.face(target, TDir.opposite(talker.facing))`, so `turned` fires and replicates),
+   unless the target has a `TTalkTarget` component (`TTalkTarget.NAME = &"talk"`) with
+   `turns_to_talker = false`, which covers both the scripts that skip the command and locked
+   facings. `TTalk.face_talker(session)` turns on demand, for a script that turns later. Then
+   `TTalk.started(session)` fires, and `TesseraMap.talk_started(session, talker_node, target_node)`
+   for sessions of this peer.
+4. **Resuming.** Talk scripts end with `ActorsUnpauseAll` (`Scrcmd_Vm_ActorsUnpauseAll` in
+   `src/ov012/scrcmd_vm.c`: `EnableAllActorsMovement` on every actor). Tessera: `TTalk.end(session)`
+   (or `TesseraMap.end_talk`) unpauses the controllers this session paused (reference counted
+   across sessions), unlocks the talker and fires `ended`. The target keeps its new facing, as in
+   B2W2. A session also ends when its talker or target is removed from the world.
+
+`TTalkSession` (`core/t_talk_session.gd`): `talker`, `target`, `cell` (the interaction cell),
+`peer` (0 for this peer's talkers, a peer id for remote players' talks run by the authority),
+`state` (`WAITING`, `ACTIVE`, `ENDED`), `refused`, `remote`, `held` (actors it holds paused).
+`TTalk`: `begin`, `end`, `end_all`, `confirm`, `refuse`, `face_talker`, `session_for(talker)`,
+`is_talking(actor)`, `is_held(actor)`, `sessions()`, `pause_all`, `set_remote(handler)`, signals
+`started`, `ended`. A talker has at most one session; beginning again with the same target returns
+it, a different target ends the old one first. Players are never talk targets (B2W2 has nothing to
+copy; game code can still use `interacted`).
+
+Deviations:
+
+- Actors other than the target finish the step they are taking and then stop; in B2W2 their move
+  code is disabled at once and they freeze between two cells until `ActorsUnpauseAll`. Freezing a
+  motion mid-step would need `TWorld.tick` to skip `_advance` for paused actors.
+- B2W2 decides per script whether to pause and turn; Tessera does both for every talk, with the
+  per-actor `turns_to_talker` flag for the actors that must keep their facing.
+- `ActorsUnpauseAll` enables every actor; Tessera only resumes what the session paused.
+- Online, only the target pauses (`pause_all` is false on every world `TNetWorldSync` runs and
+  comes back when the session stops), since NPCs are shared with players who are not talking. See
+  `docs/dev/NETWORKING.md` (Talks).
 
 ## NPC movement types
 
-`TNpcController.kind`, with `directions`, `speed`, `delays`, `rotate_delay`, `clockwise`,
-`route_loop`:
+`TNpcController` reimplements the grid move codes of the BW2 decompilation: `src/ov036/field_actor_movecode.c`
+(init and move functions, declared in `include/field/field_actor_movecode.h`), the move code table
+`ACTOR_MOVE_CODE_FUNCTION_TABLES` in `src/ov036/field_actor_movedata.c` (ids in `generated/move_codes.txt`),
+the action commands they run (`src/ov036/field_actor_acmd.c`) and the walk area check
+(`IsGPosOutsideActorWalkArea` / `ActorRouteCollCheckCore` in `src/ov012/field_actor_tool.c`).
 
-| Kind | Behavior | pokeemerald counterpart |
-|---|---|---|
-| `FACE` | never moves | `FACE_*` |
-| `LOOK_AROUND` | waits 32/64/96/128 frames, faces a random allowed direction | `LOOK_AROUND`, `FACE_*_AND_*` |
-| `WANDER` | waits, faces a random direction, steps if free | `WANDER_*` |
-| `BACK_AND_FORTH` | walks from home in `directions[0]` until out of range, back home, repeat; walks in place when blocked | `WALK_*_AND_*` |
-| `ROTATE` | turns every 48 frames | `ROTATE_*` |
-| `ROUTE` | walks the `directions` list in order, waits facing the step when blocked | `WALK_SEQUENCE_*` (generalized) |
+### Timing
 
-Randomness: one 32-bit LCG per controller (`x = x * 1103515245 + 24691`, output `x >> 16`), seeded by
-`TesseraActor` from the map seed, actor id and cell. Same seed and same tick order give the same
-movement on every peer.
+The BW2 field runs in 30 FPS mode (`GameData_Set30FPSMode` in `src/ov036/fieldmap.c`), so a move
+code runs once every two vblanks. Every kind except `ROUTE` decides only on odd `TWorld.frame`
+values (`FIELD_TICKS = 2`), so every BW2 frame count is used unchanged; motions keep their 60 Hz
+tables and a BW2 8-frame walk (`ACMD_WALK_8F`) is the 16-tick `WALK`, a walk in place
+(`ACMD_STAY_WALK_8F`) is `IN_PLACE`. BW2's "the action command ended this frame, the next state
+runs next frame" becomes "not moving at this decision, run the next state now"; nothing decides while
+`actor.is_moving()`. Using the world frame keeps every NPC on the same field frame, like BW2.
+
+### Kinds and BW2 move codes
+
+`TNpcController.from_move_code(code, seed)` builds the controller of a BW2 move code id (null for
+codes not implemented). `kind`, `directions`, `clockwise`, `bump`, `patrol_set`, `speed` and
+`route_loop` configure it directly.
+
+| Kind | BW2 codes (id) | BW2 functions | Behavior |
+|---|---|---|---|
+| `FACE` | `NONE` (0), `1` (1) | `MoveCodeNone_*` | nothing |
+| `FIXED_DIR` | `FACE_UP/DOWN/LEFT/RIGHT` (14-17) | `InitFixedDir*`, `MoveFixedDir` | faces `directions[0]` on its first frame, then nothing |
+| `LOOK_AROUND` | `TURN_RANDOM` (2, set 0), `TURN_RANDOM_*` (6-13, sets 1-8; 45-46, sets 9-10) | `InitTurnRandomSet0..10`, `MoveTurnRandom` | init draws a wait from `sTurnWaitTimes` {16, 32, 48, 64}; each frame `timer--`; at `<= 0` draws a new wait, then a direction of the set, and faces it |
+| `WANDER` | `WALK_RANDOM` (3, set 11), `_UP_DOWN` (4, set 12), `_LEFT_RIGHT` (5, set 13), `_LEFT_RIGHT_BUMP` (67, set 13) | `InitWalkRandomSet11..13`, `InitWalkRandomSet13Bump`, `MoveWalkRandom` | face (1 frame), draw wait, count it down, draw a direction, face it, check the cell: any flag → back to face; free → walk; after the walk back to face. Idle time between steps = the wait; a blocked try waits 1 + wait frames. `bump` (`WALK_RANDOM_MODE_BUMP`) only stops at `OUT_OF_RANGE` and walks into anything else |
+| `ROTATE` | `SPIN_COUNTERCLOCKWISE` (18), `SPIN_CLOCKWISE` (19) | `InitSpinLeft/Right`, `MoveSpin`, `SpinStep*` | counter starts at 1 after each turn and turns when it reaches 0x18: a quarter turn every 23 frames (46 ticks). Counterclockwise up, left, down, right; clockwise up, right, down, left |
+| `SWING` | `SWING` (49) | `InitSwing`, `MoveSwing`, `SwingStep*` | spin starting clockwise; after a turn that lands on the default (spawn) direction the turn direction flips |
+| `BACK_AND_FORTH` | `WALK_BACK_AND_FORTH` (20) | `InitBackForth`, `MoveBackForth`, `BackForthStep*` | direction = default, or its opposite after a flip; flipped and at home → turn to the default again; `OUT_OF_RANGE` ahead → flip and take the opposite; any flag on the final cell → walk in place, else walk. No idle frame between steps; never passes home on the other side |
+| `PATROL` | `ROUTE_*` (21-36, sets 14-29), `LOOP_*` (37-44, sets 30-37) | `InitRoutePatrolSet14..29`, `MoveRoutePatrol`, `InitRoutePatrolSwapSet30..37`, `MoveRoutePatrolSwap` | four-direction table, index 0..3, `limit` 2, `axis` per set. At index 2 on the home column (axis 0) or row (axis 1) → 3; at index 3 on the home cell → 0; `OUT_OF_RANGE` ahead → next index; any flag on the final cell → walk in place, else walk |
+| `ROUTE` | none (Tessera) | | walks `directions` in order every tick, waiting facing the step while it is taken |
+
+Direction sets are `sDirSet0..37` (`DIR_SETS`, 4 entries per set padded with `TDir.NONE`), in BW2
+order, which decides which random value picks which direction. Patrol axes:
+sets 14, 15, 18, 19, 24, 25, 28, 29, 32, 33, 36, 37 use axis 0; the others axis 1.
+
+`TesseraActor.Movement` maps the inspector onto these: `FACE` → no controller, `LOOK_AROUND` and
+`WANDER` → the BW2 set whose directions equal the `directions` flags (`set_for_mask`: walking tries
+sets 11-13 first, then the turn sets 0-10; a single direction is kept as a one-entry list),
+`BACK_AND_FORTH` → start from the first `route` letter or `facing`, `ROTATE` → `clockwise`,
+`SWING`, `PATROL` → `patrol` (BW2 set 14..37), `ROUTE` → `route` letters. The int values of the
+first six entries are unchanged, so existing scenes keep their meaning.
+
+### Randomness
+
+BW2 draws from the global `GFL_RandomLC` (`src/system/gfl_use.c`), NitroSDK's `MATH_Rand32`
+(`lib/nitro/include/nitro/math.h`): `x = x * 0x5D588B656C078965 + 0x269EC3` (64 bit), result
+`((x >> 32) * max) >> 32`. `TNpcController.random(max)` is the same formula, computed with 16-bit
+partial products so no GDScript integer overflows, but each controller has its own state
+(`rng_lo`, `rng_hi`), seeded by `TesseraActor` from the map seed, actor id and cell. Deviation:
+the global stream would make every NPC depend on every other draw in the game (and on the frame
+the game started), which peers cannot share; a per-actor stream gives the same movement on every
+peer from the seed alone. Draw order is BW2's (wait before direction).
+
+### Other deviations and gaps
+
+- Event types are not modeled, so the trainer-only branches are left out: turning toward a running
+  player in sight (`GetDirTowardPlayerInSet`, `sPlayerSightMoveCodes`), turning or moving on a B press
+  near the player (`ACTOR_EVENT_TYPE_TRAINER_TURN_ON_B_PRESS`, `_MOVE_ON_B_PRESS`,
+  `UpdateTriggerWait`, `sMoveCodeTurnDirs`), dashing while B is held (`IsDashEventType`, 4-frame walk),
+  the mirror turn while walking (`IsMirrorEventType`) and the loop codes' turn back on sight
+  (`RoutePatrolSwapStepLookForPlayer` / `SwapMoveCode`, `sPatrolSwapMoveCodes`). Without them the
+  loop codes walk exactly like the route codes, which is what BW2 does for ordinary NPCs.
+- Patrol: when the index is 3 and the walk area blocks, BW2 moves to index 4 and reads past the
+  4-entry table (undefined); Tessera wraps to index 0. It only happens with walk areas the route was
+  not made for.
+- `FACE` creates no controller (BW2's `FACE_*` codes only face the spawn direction, which the actor
+  already has); `FIXED_DIR` exists for `from_move_code` and `reset()`.
+- The rectangle mode of the random walk (`WALK_RANDOM_MODE_IN_RECT`, `GetMoveRect`) is not
+  implemented: no BW2 move code uses it.
+- Speed: BW2 always walks at 8 frames per tile; `speed` can change it (walk in place follows:
+  `IN_PLACE_SLOW`, `IN_PLACE`, `IN_PLACE_FAST`).
+- `bump` really walks into walls and characters as BW2 does, so it can share a cell with another
+  actor. Use it only where the original would.
+- Not implemented: `FOLLOW_PLAYER` and `FOLLOW_PAIRED_TRAINER` (`field_actor_movecode_pair.c`),
+  `HIDE_*`, `TURN_WITH_PLAYER_*`, `WALL_WALK_*`, `COMM_ACTOR` (multiplayer has its own sync) and the
+  `RAIL_*` codes.
+
+Tests: `tests/core/test_npc_movement.gd` checks each kind against the decompiled timings, turn
+orders, blocked and walk area cases, the RNG and the move code table.
 
 ## Extension points
 
@@ -287,9 +429,11 @@ movement on every peer.
 
 ### Adding a movement type
 
-Add a `kind` constant to `TNpcController`, a branch in `update`, the matching entry in
-`TesseraActor.Movement` and `_make_controller`, and a test in `tests/core/test_core_motion.gd`. Use only
-`random()` for randomness.
+Add a `kind` constant to `TNpcController`, a branch in `update` (and `_start` for its init), the
+matching entry at the end of `TesseraActor.Movement` (existing values are saved in scenes), a case
+in `_make_controller` and `_validate_property`, the move code ids in `_CODE_KINDS` / `_CODE_PARAMS`
+if it is a BW2 code, and a test in `tests/core/test_npc_movement.gd`. Use only `random(max)` for
+randomness, counting in BW2 field frames.
 
 ## Networking notes
 
@@ -385,8 +529,11 @@ Remove the link and `templates/game_base/.godot/` afterwards.
 
 ## Tests
 
-`tests/core/test_core_collision.gd`, `tests/core/test_core_motion.gd`, `tests/core/test_core_rules.gd` (one test per
-rule of `docs/dev/COLLISION_AUDIT.md` that the other two did not cover), `tests/core/test_map_scene.gd`, with helpers in
+`tests/core/test_core_collision.gd`, `tests/core/test_core_motion.gd`, `tests/core/test_npc_movement.gd`, `tests/core/test_core_rules.gd` (one test per
+rule of `docs/dev/COLLISION_AUDIT.md` that the other two did not cover), `tests/core/test_map_scene.gd`,
+`tests/core/test_interaction.gd` (talk sessions: pause all or only the target, waiting for a step,
+mid-step lookup, counters, the no-turn flag, foreign pauses, two talkers, removed actors, remote
+mode, the map and player nodes), with helpers in
 `tests/lib/t_core_fixtures.gd` (ASCII grids). Run with `tests/run.sh test_core_collision` etc.
 Input: `tests/input/test_input.gd` (bindings, layouts, save/load to a scratch path under
 `~/.cache/tessera_tests`, game actions, template defaults, touch pad against key presses).

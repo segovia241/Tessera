@@ -123,9 +123,12 @@ the side that can open a port.
 - Characters (NPCs) on the map: the host moves them and everybody sees the same.
 - Joining late: you see everybody where they are at that moment.
 - Different maps: players on other maps do not block you; you see them when you enter their map.
+- Talking to characters: the host stops the character a player talks to and turns it toward that
+  player for everybody (see "Talking to characters" in `MAPS_AND_COLLISION.md`). The dialogue
+  itself is shown only to the player who talks.
 
-Not shared yet: talking to characters, events, items and anything else your game adds. Each
-player's game runs those on its own.
+Not shared yet: events, items and anything else your game adds. Each player's game runs those on
+its own.
 
 ## Limits
 

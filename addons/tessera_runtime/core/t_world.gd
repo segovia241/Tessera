@@ -28,6 +28,7 @@ var _ticking: bool = false
 var _pending_removals: Array[int] = []
 var _move_resolvers: Array[Callable] = []
 var _landing_reservations: Array[TActor] = []
+var _talks: TTalk
 
 
 func _init(p_grid: TMapGrid = null, p_seed: int = 0) -> void:
@@ -309,13 +310,28 @@ func cancel_motion(actor: TActor) -> void:
 		_complete_motion(actor, true)
 
 
-func interact(actor: TActor) -> TActor:
+func interaction_cell(actor: TActor) -> Vector2i:
 	var cell: Vector2i = actor.front_cell()
 	if grid.behavior_flags_at(cell) & TBehavior.F_COUNTER:
 		cell += TDir.vector(actor.facing)
+	return cell
+
+
+func find_interaction_target(actor: TActor) -> TActor:
+	return actor_at(interaction_cell(actor), actor.elevation, actor)
+
+
+func interact(actor: TActor) -> TActor:
+	var cell: Vector2i = interaction_cell(actor)
 	var target: TActor = actor_at(cell, actor.elevation, actor)
 	interacted.emit(actor, target, cell)
 	return target
+
+
+func get_talks() -> TTalk:
+	if _talks == null:
+		_talks = TTalk.new(self)
+	return _talks
 
 
 func tick() -> void:

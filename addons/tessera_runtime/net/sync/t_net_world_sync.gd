@@ -27,6 +27,8 @@ const MSG_PLACE := 9
 const MSG_REFUSE := 10
 const MSG_FACE := 11
 const MSG_TURN := 12
+const MSG_TALK := 13
+const MSG_TALK_STATE := 14
 
 const SIZE_INTENT := 13
 const SIZE_STEP := 13
@@ -37,6 +39,8 @@ const SIZE_PLACE := 13
 const SIZE_REFUSE := 4
 const SIZE_FACE := 8
 const SIZE_TURN := 4
+const SIZE_TALK := 8
+const SIZE_TALK_STATE := 7
 const SIZE_ENTER_MIN := 12
 const SIZE_SNAPSHOT_MIN := 14
 const MAX_PLAYER_SIZE := 4
@@ -49,6 +53,11 @@ const ELEVATION_MASK := 0xF0
 
 const PLACE_PLAYER := 0
 const PLACE_ACTOR := 1
+
+const TALK_END := 0
+const TALK_BEGIN := 1
+const TALK_REFUSED := 0
+const TALK_READY := 1
 
 const REFUSE_UNKNOWN_MAP := 1
 const REFUSE_NO_SPACE := 2
@@ -65,6 +74,8 @@ class Room:
 	var owners: Dictionary[int, int] = {}
 	var step_handler: Callable
 	var turn_handler: Callable
+	var talk_started_handler: Callable
+	var talk_ended_handler: Callable
 	var idle_since: int = 0
 
 
@@ -111,6 +122,10 @@ var _wait_start: int = 0
 var _applying: bool = false
 var _rule_world: TWorld
 var _rule_saved: bool = true
+var _rule_pause_all: bool = true
+var _talk_remote: Callable
+var _talk_world: TWorld
+var _peer_ending: int = 0
 
 var _intent_buf := PackedByteArray()
 var _step_buf := PackedByteArray()
@@ -121,6 +136,8 @@ var _place_buf := PackedByteArray()
 var _refuse_buf := PackedByteArray()
 var _face_buf := PackedByteArray()
 var _turn_buf := PackedByteArray()
+var _talk_buf := PackedByteArray()
+var _talk_state_buf := PackedByteArray()
 
 
 func _init(p_session: TNetSession) -> void:
@@ -134,7 +151,9 @@ func _init(p_session: TNetSession) -> void:
 	_refuse_buf.resize(SIZE_REFUSE)
 	_face_buf.resize(SIZE_FACE)
 	_turn_buf.resize(SIZE_TURN)
-	for b: PackedByteArray in [_intent_buf, _step_buf, _reject_buf, _spawn_buf, _leave_buf, _place_buf, _refuse_buf, _face_buf, _turn_buf]:
+	_talk_buf.resize(SIZE_TALK)
+	_talk_state_buf.resize(SIZE_TALK_STATE)
+	for b: PackedByteArray in [_intent_buf, _step_buf, _reject_buf, _spawn_buf, _leave_buf, _place_buf, _refuse_buf, _face_buf, _turn_buf, _talk_buf, _talk_state_buf]:
 		b[0] = TNetSession.CHANNEL_WORLD
 	_intent_buf[1] = MSG_INTENT
 	_reject_buf[1] = MSG_REJECT
@@ -144,6 +163,9 @@ func _init(p_session: TNetSession) -> void:
 	_refuse_buf[1] = MSG_REFUSE
 	_face_buf[1] = MSG_FACE
 	_turn_buf[1] = MSG_TURN
+	_talk_buf[1] = MSG_TALK
+	_talk_state_buf[1] = MSG_TALK_STATE
+	_talk_remote = _on_talk_request
 	session.register_channel(TNetSession.CHANNEL_WORLD, _on_packet)
 	session.player_left.connect(_on_player_left)
 	session.ended.connect(_on_session_ended)
@@ -329,6 +351,7 @@ func stop() -> void:
 	if _local_actor != null and _local_actor.controller != null:
 		_local_actor.controller.paused = false
 	_restore_rules()
+	_clear_talk_remote()
 	_world = null
 	_local_actor = null
 	_map_id = ""
@@ -342,12 +365,15 @@ func _apply_rules(world: TWorld, local: bool) -> void:
 		_restore_rules()
 		_rule_world = world
 		_rule_saved = world.players_pass_through
+		_rule_pause_all = world.get_talks().pause_all
 	world.players_pass_through = session.players_pass_through
+	world.get_talks().pause_all = false
 
 
 func _restore_rules() -> void:
 	if _rule_world != null:
 		_rule_world.players_pass_through = _rule_saved
+		_rule_world.get_talks().pause_all = _rule_pause_all
 	_rule_world = null
 
 
@@ -469,6 +495,10 @@ func _attach_room(room: Room) -> void:
 	room.turn_handler = _on_room_turn.bind(room)
 	room.world.step_started.connect(room.step_handler)
 	room.world.turned.connect(room.turn_handler)
+	room.talk_started_handler = _on_room_talk_started.bind(room)
+	room.talk_ended_handler = _on_room_talk_ended.bind(room)
+	room.world.get_talks().started.connect(room.talk_started_handler)
+	room.world.get_talks().ended.connect(room.talk_ended_handler)
 
 
 func _detach_room(room: Room) -> void:
@@ -476,8 +506,16 @@ func _detach_room(room: Room) -> void:
 		room.world.step_started.disconnect(room.step_handler)
 	if room.world != null and room.turn_handler.is_valid() and room.world.turned.is_connected(room.turn_handler):
 		room.world.turned.disconnect(room.turn_handler)
+	if room.world != null and room.talk_started_handler.is_valid():
+		var talks: TTalk = room.world.get_talks()
+		if talks.started.is_connected(room.talk_started_handler):
+			talks.started.disconnect(room.talk_started_handler)
+		if talks.ended.is_connected(room.talk_ended_handler):
+			talks.ended.disconnect(room.talk_ended_handler)
 	room.step_handler = Callable()
 	room.turn_handler = Callable()
+	room.talk_started_handler = Callable()
+	room.talk_ended_handler = Callable()
 
 
 func _close_room(room: Room) -> void:
@@ -537,6 +575,8 @@ func _set_local_client(world: TWorld, p_map_id: String, actor: TActor) -> void:
 		_world.turned.disconnect(_on_local_turn)
 	if _local_actor != null and _local_actor != actor and _local_actor.controller != null:
 		_local_actor.controller.paused = false
+	if _talk_world != world:
+		_clear_talk_remote()
 	_world = world
 	_map_id = p_map_id
 	_local_actor = actor
@@ -544,6 +584,9 @@ func _set_local_client(world: TWorld, p_map_id: String, actor: TActor) -> void:
 		world.step_started.connect(_on_local_step)
 		world.turned.connect(_on_local_turn)
 	_apply_rules(world, true)
+	if replicate_npcs:
+		_talk_world = world
+		world.get_talks().set_remote(_talk_remote)
 	_serial = (_serial + 1) & 0xFF
 	_waiting = true
 	_wait_start = session.tick
@@ -576,6 +619,10 @@ func _on_packet(from: int, packet: PackedByteArray) -> void:
 					_intent_peers.append(from)
 			MSG_TURN:
 				if packet.size() >= SIZE_TURN:
+					_intent_queue.append(packet)
+					_intent_peers.append(from)
+			MSG_TALK:
+				if packet.size() >= SIZE_TALK:
 					_intent_queue.append(packet)
 					_intent_peers.append(from)
 			MSG_ENTER:
@@ -614,6 +661,9 @@ func _on_packet(from: int, packet: PackedByteArray) -> void:
 		MSG_PLACE:
 			if not _waiting and packet.size() >= SIZE_PLACE:
 				_on_place(packet)
+		MSG_TALK_STATE:
+			if packet.size() >= SIZE_TALK_STATE:
+				_on_talk_state(packet)
 
 
 func _is_remote(actor: TActor) -> bool:
@@ -721,6 +771,9 @@ func _on_snapshot(packet: PackedByteArray) -> void:
 	_waiting = false
 	if _local_actor != null and _local_actor.controller != null:
 		_local_actor.controller.paused = false
+	var talk: TTalkSession = _world.get_talks().session_for(_local_actor) if _local_actor != null else null
+	if talk != null and talk.remote:
+		_send_talk(TALK_BEGIN, talk.target.id)
 	entered_map.emit(_map_id)
 
 
@@ -734,6 +787,7 @@ func _abandon_enter(reason_key: String, args: Dictionary = {}) -> void:
 	if _local_actor != null and _local_actor.controller != null:
 		_local_actor.controller.paused = false
 	_restore_rules()
+	_clear_talk_remote()
 	_world = null
 	_local_actor = null
 	_map_id = ""
@@ -1018,7 +1072,11 @@ func _process_intent(peer: int, packet: PackedByteArray) -> bool:
 	if room == null:
 		return true
 	var actor: TActor = room.players.get(peer)
-	if actor == null or packet[2] != int(_epochs.get(peer, 0)):
+	if actor == null:
+		return true
+	if packet[1] == MSG_TALK:
+		return _process_talk(peer, room, actor, packet)
+	if packet[2] != int(_epochs.get(peer, 0)):
 		return true
 	if packet[1] == MSG_TURN:
 		if not TDir.is_valid(packet[3]):
@@ -1057,6 +1115,8 @@ func _reject_held(peer: int, packet: PackedByteArray) -> void:
 	var actor: TActor = room.players.get(peer) if room != null else null
 	if actor != null and packet[1] == MSG_INTENT and packet[2] == int(_epochs.get(peer, 0)):
 		_reject(peer, actor, packet.decode_u16(3), TCollision.BUSY)
+	elif packet[1] == MSG_TALK and packet[3] == TALK_BEGIN:
+		_send_talk_state(peer, packet.decode_u32(4), TALK_REFUSED)
 
 
 func _reject(peer: int, actor: TActor, seq: int, flags: int) -> void:
@@ -1099,6 +1159,88 @@ func _on_room_turn(actor: TActor, dir: int, room: Room) -> void:
 	_face_buf.encode_u32(3, owner if owner > 0 else actor.id)
 	_face_buf[7] = dir
 	_broadcast_room(room, _face_buf, owner)
+
+
+func _process_talk(peer: int, room: Room, actor: TActor, packet: PackedByteArray) -> bool:
+	var talks: TTalk = room.world.get_talks()
+	var id: int = packet.decode_u32(4)
+	var current: TTalkSession = talks.session_for(actor)
+	if packet[3] != TALK_BEGIN:
+		if current != null and current.target.id == id:
+			_peer_ending = peer
+			talks.end(current)
+			_peer_ending = 0
+		return true
+	if actor.is_moving() and not TMotion.is_in_place(actor.motion):
+		return false
+	var target: TActor = room.world.get_actor(id)
+	if target == null or target.is_player or not in_talk_reach(room.world, actor, target):
+		_send_talk_state(peer, id, TALK_REFUSED)
+		return true
+	if current != null and current.target == target:
+		if current.is_active():
+			_send_talk_state(peer, id, TALK_READY)
+		return true
+	if talks.begin(actor, target, peer) == null:
+		_send_talk_state(peer, id, TALK_REFUSED)
+	return true
+
+
+static func in_talk_reach(world: TWorld, talker: TActor, target: TActor) -> bool:
+	if world.find_interaction_target(talker) == target:
+		return true
+	return target.occupies(world.interaction_cell(talker)) \
+		and TWorld.elevations_compatible(talker.elevation, target.elevation)
+
+
+func _on_room_talk_started(talk: TTalkSession, _room: Room) -> void:
+	if talk.peer > TNetSession.AUTHORITY:
+		_send_talk_state(talk.peer, talk.target.id, TALK_READY)
+
+
+func _on_room_talk_ended(talk: TTalkSession, room: Room) -> void:
+	if talk.peer > TNetSession.AUTHORITY and talk.peer != _peer_ending and room.players.has(talk.peer):
+		_send_talk_state(talk.peer, talk.target.id, TALK_REFUSED)
+
+
+func _send_talk_state(peer: int, actor_id: int, state: int) -> void:
+	_talk_state_buf[2] = state
+	_talk_state_buf.encode_u32(3, actor_id)
+	session.send(peer, _talk_state_buf)
+
+
+func _send_talk(op: int, actor_id: int) -> void:
+	_talk_buf[2] = _epoch
+	_talk_buf[3] = op
+	_talk_buf.encode_u32(4, actor_id)
+	session.send_to_authority(_talk_buf)
+
+
+func _on_talk_request(talk: TTalkSession, begin: bool) -> void:
+	if talk.talker != _local_actor or is_authority():
+		return
+	if begin and _waiting:
+		return
+	_send_talk(TALK_BEGIN if begin else TALK_END, talk.target.id)
+
+
+func _on_talk_state(packet: PackedByteArray) -> void:
+	if _local_actor == null:
+		return
+	var talks: TTalk = _world.get_talks()
+	var talk: TTalkSession = talks.session_for(_local_actor)
+	if talk == null or not talk.remote or talk.target.id != packet.decode_u32(3):
+		return
+	if packet[2] == TALK_READY:
+		talks.confirm(talk)
+	else:
+		talks.refuse(talk)
+
+
+func _clear_talk_remote() -> void:
+	if _talk_world != null:
+		_talk_world.get_talks().set_remote(Callable())
+	_talk_world = null
 
 
 func _broadcast_room(room: Room, packet: PackedByteArray, exclude: int) -> void:

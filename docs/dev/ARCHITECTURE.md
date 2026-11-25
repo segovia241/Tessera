@@ -164,7 +164,9 @@ or a special result), `register_move_resolver(callable)`, `face(actor, dir)`, `b
 `jumper_landing_at(cell, elevation = -1, ignore = null)` (the actor whose far jump will land on
 `cell` and has not shifted there yet; collision treats that cell as occupied), `interact(actor)` (the
 facing cell, or the cell behind it when the facing cell is a `counter`; the interacting actor is
-skipped, so a player standing on another player's cell still finds the actor it faces).
+skipped, so a player standing on another player's cell still finds the actor it faces),
+`interaction_cell(actor)` and `find_interaction_target(actor)` (the same lookup without the
+signal), `get_talks() -> TTalk` (the world's talk sessions, created on first use).
 `players_pass_through: bool = true`: when on, an actor with `is_player` ignores other `is_player`
 actors for actor collision (current and previous cells, footprints, far-jump landing reservations);
 player-NPC and NPC-NPC collisions never change. `passes_through(a, b)` tells whether that applies
@@ -181,6 +183,27 @@ place), `step_finished(actor)`, `bumped(actor, dir, flags)`, `turned(actor, dir)
 `actor_removed(actor)`.
 
 Details and rationale: `docs/dev/CORE.md`.
+
+### Talks (`core/t_talk.gd`, `core/t_talk_session.gd`, `core/t_talk_target.gd`)
+`TTalk.begin(talker, target, peer = 0) -> TTalkSession` (null for a player, the talker itself or
+an actor outside the world; the same session again for the same target) locks the talker's
+`TPlayerController` (`lock(session)`), pauses controllers (every non-player actor when
+`pause_all`, the offline default, else only the target; controllers already paused by others stay
+paused), waits for the target's current step to end, turns it with `TWorld.face` to the opposite
+of the talker's facing unless `TTalkTarget.turns(target)` is false, then emits `started(session)`.
+`end(session)` resumes what it paused, unlocks and emits `ended(session)`; it also runs when the
+talker or target leaves the world. Also `end_all()`, `face_talker(session)`, `session_for(talker)`,
+`is_talking(actor)`, `is_held(actor)`, `sessions()`. Network clients: `set_remote(handler)` makes
+`begin` / `end` call `handler(session, begin: bool)` instead of pausing or turning, and the
+authority's answer arrives as `confirm(session)` or `refuse(session)`. `TTalkSession`: `talker`,
+`target`, `cell`, `peer` (0 = this peer), `state` (`WAITING`, `ACTIVE`, `ENDED`), `refused`,
+`remote`, `held`. `TTalkTarget` (component `TTalkTarget.NAME = &"talk"`): `turns_to_talker`
+(default true; no component means true). `TesseraMap`: signals `talk_started(session, talker_node,
+target_node)` and `talk_ended(...)` (only sessions with `peer == 0`), `talks`, `begin_talk(talker,
+target)`, `end_talk(session)`, `talk_session_for(node)`, `handles_talk()` (something listens to
+`talk_started`). `TesseraPlayer.talk_on_interact` (default true): an interact press that finds a
+non-player begins a talk when `handles_talk()`. Online the authority runs every talk and only the
+target pauses. Details: `docs/dev/CORE.md` (Talk sessions), `docs/dev/NETWORKING.md` (Talks).
 
 ### Input (`input/`)
 Every device feeds one fixed virtual controller; games read game actions, never devices.
@@ -259,7 +282,9 @@ value is authoritative: it travels in the handshake and every peer applies it to
 runs. One peer is the authority (the host). A local player checks
 the move locally, starts it, and sends a step intent; the authority validates it against its own
 world and broadcasts the accepted step, or tells the sender to roll back. Only step events travel the
-network, not per-frame positions. Details in `docs/dev/NETWORKING.md`.
+network, not per-frame positions. Talks to NPCs go through the authority too: a client asks
+(`MSG_TALK`), the authority pauses and turns the NPC on its world (the turn replicates like any
+other) and answers ready or refused (`MSG_TALK_STATE`). Details in `docs/dev/NETWORKING.md`.
 
 The app and games reach multiplayer through `TesseraNetwork` (`nodes/tessera_network.gd`), a node
 in the map scene: `host_enet(port)`, `join_enet(address)`, `host_webrtc()`, `create_invite()`,
