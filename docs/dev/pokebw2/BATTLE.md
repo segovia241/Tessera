@@ -302,3 +302,14 @@ Z-Move (Z names, moves without one disabled), Dynamax (G-Max and Max Move names)
 and doubles; cancel, rejected choice, Run; mouse click, pad A / B / D-pad; timed playback (tweens
 reach the exact HP); playing as p2; no orphan nodes after freeing every scene.
 `tests/pokebw2/battle/scene_lib/capture_battle_scene.gd` renders screenshots (needs a display).
+
+## Pending, to validate later
+
+- **Dex names in the player's language**: move, species, ability and item names, and Showdown's
+  `-message` texts, are shown in English as the simulator sends them. Planned: a module CSV
+  (`pokebw2_dex.csv`, keys by Showdown id such as `MOVE_TORCHSONG`, columns `en,es`) read with
+  `tr()`, falling back to the English name; Spanish names could be generated from NoomEngine's
+  `data/text/*_es.json` (built from Pokémon Essentials' PBS). Not started: the user wants it
+  validated first.
+- **Game projects**: Pokémon game projects made from the template must register
+  `pokebw2.csv`'s translations in their `project.godot` (today only the Tessera app does).
