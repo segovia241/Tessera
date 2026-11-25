@@ -1,0 +1,239 @@
+@tool
+class_name TesseraMap3D
+extends Node3D
+## A grid map drawn in 3D with a GridMap, in the style of the DS games. Each GridMap column (x, z) is
+## one map cell and its highest item decides it. An item as tall as the cell is ground: characters
+## stand on its top. A shorter item, like tall grass, is something they stand in, at the bottom of its
+## level. Each level above floor_height raises the elevation by one, so cliffs block like elevation
+## changes. Cells under an item's collision shapes are blocked. An item named after a behavior
+## (tall_grass, water...) gives its cell that behavior. TesseraActor3D nodes below this node are
+## registered when the map starts.
+
+signal map_ready
+
+## GridMap with the terrain. Empty uses the first GridMap child.
+@export var grid_map: GridMap
+## Elevation of the floor.
+@export_range(1, 14) var default_elevation: int = TMapGrid.ELEVATION_DEFAULT
+## Height of the floor in levels: 1 when the ground is a row of blocks on level 0.
+@export var floor_height: float = 1.0
+## Name, music, weather, rules and neighbours of the map.
+@export var properties: TMapProperties
+## Seed for NPC randomness.
+@export var world_seed: int = 0
+
+@export_group("Camera")
+## Create a camera that follows the first player.
+@export var camera_follow: bool = true
+## Vertical field of view in degrees. The DS games use a narrow lens.
+@export_range(5.0, 90.0) var camera_fov: float = 30.0
+## Downward tilt of the camera in degrees.
+@export_range(10.0, 89.0) var camera_pitch: float = 42.0
+## Distance from the player to the camera, in cells.
+@export_range(2.0, 60.0) var camera_distance: float = 15.0
+
+var grid: TMapGrid
+var world: TWorld
+var camera: Camera3D
+
+var _heights: PackedFloat32Array = PackedFloat32Array()
+var _actor_nodes: Array[TesseraActor3D] = []
+var _players: Array[TesseraActor3D] = []
+
+
+func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
+	TLocale.load_once()
+	build()
+
+
+func build() -> void:
+	grid = build_grid()
+	world = TWorld.new(grid, world_seed)
+	world.players_pass_through = TWorld.project_players_pass_through()
+	var nodes: Array[TesseraActor3D] = []
+	_collect_actor_nodes(self, nodes)
+	for node: TesseraActor3D in nodes:
+		register_actor_node(node)
+	if camera_follow and not _players.is_empty():
+		_create_camera()
+	var music: AudioStream = get_properties().resolve_music()
+	if is_inside_tree() and music != null:
+		TMapMusic.play(get_tree(), music, get_properties().music_volume_db)
+	map_ready.emit()
+
+
+func get_properties() -> TMapProperties:
+	return properties if properties != null else TMapProperties.new()
+
+
+func find_grid_map() -> GridMap:
+	if grid_map != null:
+		return grid_map
+	for child: Node in get_children():
+		if child is GridMap:
+			return child as GridMap
+	return null
+
+
+func build_grid() -> TMapGrid:
+	var gm: GridMap = find_grid_map()
+	var cells: Array[Vector3i] = gm.get_used_cells() if gm != null else []
+	var area := Rect2i()
+	for i: int in cells.size():
+		var c := Vector2i(cells[i].x, cells[i].z)
+		area = Rect2i(c, Vector2i.ONE) if i == 0 else area.merge(Rect2i(c, Vector2i.ONE))
+	if cells.is_empty():
+		area = Rect2i(0, 0, 1, 1)
+	var g := TMapGrid.new(area.size, 16, area.position, default_elevation)
+	_heights.resize(area.size.x * area.size.y)
+	_heights.fill(0.0)
+	var top_level := PackedInt32Array()
+	top_level.resize(_heights.size())
+	top_level.fill(-2147483648)
+	var blocked := PackedByteArray()
+	blocked.resize(_heights.size())
+	if gm == null:
+		return g
+	var lib: MeshLibrary = gm.mesh_library
+	var unit: Vector3 = gm.cell_size
+	for cell: Vector3i in cells:
+		var item: int = gm.get_cell_item(cell)
+		if lib == null or item == GridMap.INVALID_CELL_ITEM:
+			continue
+		var c := Vector2i(cell.x, cell.z)
+		var i: int = g.index_of(c)
+		if not lib.get_item_shapes(item).is_empty():
+			_mark_shapes(g, blocked, gm, cell, item)
+		if cell.y < top_level[i]:
+			continue
+		top_level[i] = cell.y
+		var mesh: Mesh = lib.get_item_mesh(item)
+		var top: float = mesh.get_aabb().end.y if mesh != null else 0.0
+		_heights[i] = cell.y * unit.y + (top if top >= unit.y * 0.95 else 0.0)
+		var behavior: int = TBehavior.from_value(lib.get_item_name(item))
+		g.set_cell(c, false, _elevation_for_height(_heights[i] / unit.y), behavior)
+	for i: int in blocked.size():
+		if blocked[i] != 0:
+			var c := Vector2i(i % area.size.x, i / area.size.x) + area.position
+			g.set_cell(c, true, g.elevation_at(c), g.behavior_at(c))
+	return g
+
+
+func height_at(cell: Vector2i) -> float:
+	var i: int = grid.index_of(cell) if grid != null else -1
+	return _heights[i] if i >= 0 else 0.0
+
+
+func cell_to_local(cell: Vector2i) -> Vector3:
+	var unit: Vector3 = _unit()
+	return Vector3((cell.x + 0.5) * unit.x, height_at(cell), (cell.y + 0.5) * unit.z)
+
+
+func local_to_cell(point: Vector3) -> Vector2i:
+	var unit: Vector3 = _unit()
+	return Vector2i(floori(point.x / unit.x), floori(point.z / unit.z))
+
+
+func pixel_to_local(pixel: Vector2i, size: Vector2i) -> Vector3:
+	var unit: Vector3 = _unit()
+	var t: float = grid.tile_size
+	var x: float = (pixel.x / t + size.x * 0.5) * unit.x
+	var z: float = (pixel.y / t + 0.5) * unit.z
+	var near := Vector2i(floori(pixel.x / t + 0.5), floori(pixel.y / t + 0.5))
+	return Vector3(x, height_at(near), z)
+
+
+func register_actor_node(node: TesseraActor3D) -> TActor:
+	if world == null or _actor_nodes.has(node):
+		return node.actor
+	var actor: TActor = node.create_actor(self)
+	if world.add_actor(actor) == null:
+		return null
+	node.bind(self, actor)
+	_actor_nodes.append(node)
+	if actor.is_player:
+		_players.append(node)
+	node.sync_view()
+	return actor
+
+
+func unregister_actor_node(node: TesseraActor3D) -> void:
+	if not _actor_nodes.has(node):
+		return
+	_actor_nodes.erase(node)
+	_players.erase(node)
+	if node.actor != null and world != null:
+		world.remove_actor(node.actor.id)
+
+
+func get_players() -> Array[TesseraActor3D]:
+	return _players
+
+
+func tick() -> void:
+	for player: TesseraActor3D in _players:
+		player.poll_input()
+	world.tick()
+	for node: TesseraActor3D in _actor_nodes:
+		node.sync_view()
+	if camera != null:
+		_follow(_players[0])
+
+
+func _physics_process(_delta: float) -> void:
+	if Engine.is_editor_hint() or world == null:
+		return
+	tick()
+
+
+func _create_camera() -> void:
+	camera = Camera3D.new()
+	camera.fov = camera_fov
+	camera.rotation_degrees = Vector3(-camera_pitch, 0.0, 0.0)
+	add_child(camera, false, Node.INTERNAL_MODE_BACK)
+	camera.make_current()
+	_follow(_players[0])
+
+
+func _follow(target: TesseraActor3D) -> void:
+	var pitch: float = deg_to_rad(camera_pitch)
+	var aim: Vector3 = target.position + Vector3(0.0, 0.5, 0.0)
+	camera.position = aim + Vector3(0.0, sin(pitch), cos(pitch)) * camera_distance
+
+
+func _unit() -> Vector3:
+	var gm: GridMap = find_grid_map()
+	return gm.cell_size if gm != null else Vector3.ONE
+
+
+func _elevation_for_height(levels: float) -> int:
+	return clampi(default_elevation + roundi(levels - floor_height), 1, 14)
+
+
+func _mark_shapes(g: TMapGrid, blocked: PackedByteArray, gm: GridMap, cell: Vector3i, item: int) -> void:
+	var shapes: Array = gm.mesh_library.get_item_shapes(item)
+	var center: Vector3 = gm.map_to_local(cell)
+	var basis: Basis = gm.get_basis_with_orthogonal_index(gm.get_cell_item_orientation(cell))
+	var unit: Vector3 = gm.cell_size
+	for s: int in range(0, shapes.size() - 1, 2):
+		var shape: Shape3D = shapes[s] as Shape3D
+		if shape == null:
+			continue
+		var xf: Transform3D = Transform3D(basis, center) * (shapes[s + 1] as Transform3D)
+		var box: AABB = xf * shape.get_debug_mesh().get_aabb()
+		var from := Vector2i(floori(box.position.x / unit.x + 0.01), floori(box.position.z / unit.z + 0.01))
+		var to := Vector2i(ceili(box.end.x / unit.x - 0.01), ceili(box.end.z / unit.z - 0.01))
+		for z: int in range(from.y, to.y):
+			for x: int in range(from.x, to.x):
+				var i: int = g.index_of(Vector2i(x, z))
+				if i >= 0:
+					blocked[i] = 1
+
+
+func _collect_actor_nodes(node: Node, out: Array[TesseraActor3D]) -> void:
+	for child: Node in node.get_children():
+		if child is TesseraActor3D:
+			out.append(child as TesseraActor3D)
+		_collect_actor_nodes(child, out)

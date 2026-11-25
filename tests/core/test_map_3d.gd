@@ -1,0 +1,80 @@
+extends TTest
+
+
+func run() -> void:
+	var map := _make_map()
+	root.add_child(map)
+	await process_frame
+	var g: TMapGrid = map.grid
+	check_eq(g.rect, Rect2i(0, 0, 6, 4), "the grid covers the used GridMap columns")
+	check_eq(g.elevation_at(Vector2i(0, 0)), 3, "a block on level 0 is the floor")
+	check_eq(map.height_at(Vector2i(0, 0)), 1.0, "characters stand on top of a full block")
+	check_eq(g.elevation_at(Vector2i(5, 0)), 4, "a block on level 1 is one elevation higher")
+	check_eq(map.height_at(Vector2i(5, 0)), 2.0, "and twice as tall")
+	check(g.is_tall_grass(Vector2i(2, 1)), "an item named tall_grass gives its behavior")
+	check_eq(g.elevation_at(Vector2i(2, 1)), 3, "a short item keeps the elevation of its level base")
+	check_eq(map.height_at(Vector2i(2, 1)), 1.0, "characters stand inside a short item")
+	check(g.is_blocked(Vector2i(3, 2)), "the cell under a collision shape is blocked")
+	check(g.is_blocked(Vector2i(4, 2)), "a wide shape blocks every cell it covers")
+	check(not g.is_blocked(Vector2i(3, 3)), "cells outside the shape stay free")
+	var player: TesseraActor3D = map.get_players()[0]
+	check_eq(player.actor.cell, Vector2i(0, 1), "the actor starts on the cell under it")
+	check(player.position.is_equal_approx(Vector3(0.5, 1.0, 1.5)), "and is snapped to its center on the floor")
+	check(map.camera != null and map.camera.current, "the map makes a following camera")
+	check_eq(map.world.try_step(player.actor, TDir.RIGHT, TMotion.WALK), TCollision.NONE, "the player walks on the floor")
+	for i: int in 20:
+		map.tick()
+	check_eq(player.actor.cell, Vector2i(1, 1), "the step lands on the next cell")
+	check(player.position.is_equal_approx(Vector3(1.5, 1.0, 1.5)), "and the view follows it")
+	map.world.place_actor(player.actor, Vector2i(4, 0), TDir.RIGHT)
+	check(map.world.try_step(player.actor, TDir.RIGHT, TMotion.WALK) != TCollision.NONE, "a cliff blocks the step up")
+	map.queue_free()
+	await process_frame
+
+
+func _block(height: float) -> ArrayMesh:
+	var box := BoxMesh.new()
+	box.size = Vector3(1.0, height, 1.0)
+	var st := SurfaceTool.new()
+	st.create_from(box, 0)
+	var arrays: Array = st.commit_to_arrays()
+	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	for i: int in verts.size():
+		verts[i].y += height / 2.0
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return mesh
+
+
+func _make_map() -> TesseraMap3D:
+	var lib := MeshLibrary.new()
+	lib.create_item(0)
+	lib.set_item_name(0, "grass")
+	lib.set_item_mesh(0, _block(1.0))
+	lib.create_item(1)
+	lib.set_item_name(1, "tall_grass")
+	lib.set_item_mesh(1, _block(0.4))
+	var shape := BoxShape3D.new()
+	shape.size = Vector3(2.0, 1.0, 1.0)
+	lib.create_item(2)
+	lib.set_item_name(2, "sign")
+	lib.set_item_mesh(2, _block(1.0))
+	lib.set_item_shapes(2, [shape, Transform3D(Basis(), Vector3(0.5, 0.5, 0.0))])
+	var map := TesseraMap3D.new()
+	var gm := GridMap.new()
+	gm.mesh_library = lib
+	gm.cell_size = Vector3.ONE
+	gm.cell_center_y = false
+	map.add_child(gm)
+	for z: int in 4:
+		for x: int in 6:
+			gm.set_cell_item(Vector3i(x, 0, z), 0)
+	gm.set_cell_item(Vector3i(5, 1, 0), 0)
+	gm.set_cell_item(Vector3i(2, 1, 1), 1)
+	gm.set_cell_item(Vector3i(3, 1, 2), 2)
+	var player := TesseraActor3D.new()
+	player.is_player = true
+	player.position = Vector3(0.5, 1.0, 1.5)
+	map.add_child(player)
+	return map

@@ -1,0 +1,151 @@
+@tool
+class_name TesseraActor3D
+extends Node3D
+## A character on a TesseraMap3D, drawn as a pixel sprite that always faces the camera. It uses the
+## same 3 by 4 sheet as TesseraActor. Place it on the cell it starts on; the map snaps it to the grid.
+
+## Character sheet: 3 columns by 4 rows of equal frames.
+@export var sheet: Texture2D:
+	set(value):
+		sheet = value
+		_refresh_editor()
+## Direction the character faces when the map starts.
+@export_enum("Down:1", "Up:2", "Left:3", "Right:4") var facing: int = TDir.DOWN:
+	set(value):
+		facing = value
+		_refresh_editor()
+## Controlled by the local player through the game actions.
+@export var is_player: bool = false
+## BW2 move code of the character: 0 stands still, 2 looks around, 3 wanders, 18 and 19 rotate,
+## 20 paces back and forth, 21 to 44 patrol. See docs/user/NPCS.md.
+@export_range(0, 67) var move_code: int = 0
+## How far it may go from its starting cell on each axis. -1 means no limit, 0 locks the axis.
+@export var walk_area: Vector2i = Vector2i(-1, -1)
+## Fixed actor id. 0 assigns one automatically.
+@export var actor_id: int = 0
+
+var actor: TActor
+var map: TesseraMap3D
+var player_controller: TPlayerController
+var input_source: TActionInput
+
+var _sprite: Sprite3D
+
+static var _shadow_mesh: QuadMesh
+
+
+func _ready() -> void:
+	_ensure_sprite()
+	_refresh_editor()
+
+
+func _exit_tree() -> void:
+	if not Engine.is_editor_hint() and map != null:
+		map.unregister_actor_node(self)
+
+
+func create_actor(p_map: TesseraMap3D) -> TActor:
+	map = p_map
+	var a := TActor.new(p_map.local_to_cell(p_map.to_local(global_position)), facing)
+	a.id = actor_id
+	a.walk_area = walk_area
+	a.is_player = is_player
+	if is_player:
+		player_controller = TPlayerController.new()
+		input_source = TActionInput.new()
+		a.controller = player_controller
+	else:
+		a.controller = TNpcController.from_move_code(move_code, p_map.world_seed * 7919 + a.cell.x * 1031 + a.cell.y)
+	return a
+
+
+func bind(p_map: TesseraMap3D, p_actor: TActor) -> void:
+	map = p_map
+	actor = p_actor
+	_ensure_sprite()
+	_sprite.scale = Vector3(1.0, 1.0 / cos(deg_to_rad(p_map.camera_pitch)), 1.0)
+
+
+func poll_input() -> void:
+	if player_controller == null:
+		return
+	player_controller.set_input(input_source.direction(), input_source.run_held())
+	if input_source.interact_pressed() and not actor.is_moving() and not player_controller.is_locked():
+		map.world.interact(actor)
+
+
+func sync_view() -> void:
+	if actor == null or map == null:
+		return
+	position = map.pixel_to_local(actor.pixel, actor.size) + Vector3(0.0, -actor.jump_offset / 16.0, 0.0)
+	_apply_frame(actor.facing, _step_column())
+
+
+func _step_column() -> int:
+	if not actor.is_moving() or actor.sliding:
+		return 0
+	if actor.motion_frame <= actor.motion_length() / 2:
+		return 1 + (actor.step_count & 1)
+	return 0
+
+
+func _ensure_sprite() -> void:
+	if _sprite != null:
+		return
+	_sprite = Sprite3D.new()
+	_sprite.hframes = 3
+	_sprite.vframes = 4
+	_sprite.pixel_size = 1.0 / 16.0
+	_sprite.centered = true
+	_sprite.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+	_sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	_sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+	_sprite.shaded = false
+	_sprite.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(_sprite, false, Node.INTERNAL_MODE_FRONT)
+	var shadow := MeshInstance3D.new()
+	shadow.mesh = _shadow()
+	shadow.position = Vector3(0.0, 0.02, 0.0)
+	shadow.rotation_degrees = Vector3(-90.0, 0.0, 0.0)
+	shadow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(shadow, false, Node.INTERNAL_MODE_FRONT)
+
+
+static func _shadow() -> QuadMesh:
+	if _shadow_mesh != null:
+		return _shadow_mesh
+	var gradient := Gradient.new()
+	gradient.set_color(0, Color(0.0, 0.0, 0.0, 0.4))
+	gradient.set_color(1, Color(0.0, 0.0, 0.0, 0.0))
+	gradient.set_offset(0, 0.55)
+	var tex := GradientTexture2D.new()
+	tex.gradient = gradient
+	tex.fill = GradientTexture2D.FILL_RADIAL
+	tex.fill_from = Vector2(0.5, 0.5)
+	tex.fill_to = Vector2(1.0, 0.5)
+	tex.width = 32
+	tex.height = 16
+	var mat := StandardMaterial3D.new()
+	mat.albedo_texture = tex
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_shadow_mesh = QuadMesh.new()
+	_shadow_mesh.size = Vector2(0.8, 0.45)
+	_shadow_mesh.material = mat
+	return _shadow_mesh
+
+
+func _apply_frame(dir: int, column: int) -> void:
+	_sprite.texture = sheet
+	if sheet == null:
+		return
+	var frame_h: float = sheet.get_height() / 4.0
+	_sprite.frame = clampi(dir - 1, 0, 3) * 3 + column
+	_sprite.offset = Vector2(0.0, frame_h / 2.0)
+
+
+func _refresh_editor() -> void:
+	if not is_inside_tree():
+		return
+	_ensure_sprite()
+	_apply_frame(facing, 0)
