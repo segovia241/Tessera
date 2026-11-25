@@ -1,0 +1,139 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_battle/scene/t_battle_hp_box.gd" id="1_t_battle_h"]
+[ext_resource type="Resource" path="res://addons/tessera_battle/scene/battle_style.tres" id="2_battle_sty"]
+[ext_resource type="Theme" path="res://addons/tessera_battle/scene/battle_theme.tres" id="3_battle_the"]
+
+[node name="PlayerHpBox" type="PanelContainer" node_paths=PackedStringArray("name_label", "gender_label", "level_label", "hp_bar", "status_badge", "status_label", "mega_badge", "tera_badge", "tera_label", "dynamax_badge", "hp_text")]
+offset_right = 196.0
+offset_bottom = 50.0
+custom_minimum_size = Vector2(150, 0)
+theme = ExtResource("3_battle_the")
+theme_type_variation = &"BattleHpBox"
+script = ExtResource("1_t_battle_h")
+name_label = NodePath("Rows/Top/Name")
+gender_label = NodePath("Rows/Top/Gender")
+level_label = NodePath("Rows/Top/Level")
+hp_bar = NodePath("Rows/Bar/HpBar")
+status_badge = NodePath("Rows/Bottom/Status")
+status_label = NodePath("Rows/Bottom/Status/Label")
+mega_badge = NodePath("Rows/Bottom/Mega")
+tera_badge = NodePath("Rows/Bottom/Tera")
+tera_label = NodePath("Rows/Bottom/Tera/Label")
+dynamax_badge = NodePath("Rows/Bottom/Dynamax")
+style = ExtResource("2_battle_sty")
+hp_text = NodePath("Rows/Bottom/HpText")
+
+[node name="Rows" type="VBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Top" type="HBoxContainer" parent="Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Name" type="Label" parent="Rows/Top"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"BattleName"
+text = "Pikachu"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Gender" type="Label" parent="Rows/Top"]
+layout_mode = 2
+theme_type_variation = &"BattleLevel"
+text = "♂"
+
+[node name="Level" type="Label" parent="Rows/Top"]
+layout_mode = 2
+theme_type_variation = &"BattleLevel"
+text = "Lv50"
+
+[node name="Bar" type="HBoxContainer" parent="Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="HpTag" type="Label" parent="Rows/Bar"]
+layout_mode = 2
+theme_type_variation = &"BattleHpTag"
+text = "BATTLE_HP_TAG"
+
+[node name="HpBar" type="ProgressBar" parent="Rows/Bar"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 6)
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"BattleHpBarHigh"
+value = 72.0
+show_percentage = false
+
+[node name="Bottom" type="HBoxContainer" parent="Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Status" type="PanelContainer" parent="Rows/Bottom"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"BattleBadge"
+self_modulate = Color(0.85, 0.7, 0.15, 1)
+
+[node name="Label" type="Label" parent="Rows/Bottom/Status"]
+layout_mode = 2
+theme_type_variation = &"BattleBadgeText"
+text = "BATTLE_STATUS_SHORT_PAR"
+horizontal_alignment = 1
+
+[node name="Mega" type="PanelContainer" parent="Rows/Bottom"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"BattleBadge"
+self_modulate = Color(0.55, 0.33, 0.78, 1)
+visible = false
+
+[node name="Label" type="Label" parent="Rows/Bottom/Mega"]
+layout_mode = 2
+theme_type_variation = &"BattleBadgeText"
+text = "BATTLE_BADGE_MEGA"
+horizontal_alignment = 1
+
+[node name="Dynamax" type="PanelContainer" parent="Rows/Bottom"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"BattleBadge"
+self_modulate = Color(0.86, 0.25, 0.4, 1)
+visible = false
+
+[node name="Label" type="Label" parent="Rows/Bottom/Dynamax"]
+layout_mode = 2
+theme_type_variation = &"BattleBadgeText"
+text = "BATTLE_BADGE_DYNAMAX"
+horizontal_alignment = 1
+
+[node name="Tera" type="PanelContainer" parent="Rows/Bottom"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"BattleBadge"
+self_modulate = Color(0.92, 0.47, 0.2, 1)
+
+[node name="Label" type="Label" parent="Rows/Bottom/Tera"]
+layout_mode = 2
+theme_type_variation = &"BattleBadgeText"
+text = "BATTLE_TYPE_FIRE"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="Rows/Bottom"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+
+[node name="HpText" type="Label" parent="Rows/Bottom"]
+layout_mode = 2
+theme_type_variation = &"BattleHpText"
+text = "108/150"
+horizontal_alignment = 2

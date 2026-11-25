@@ -1,0 +1,557 @@
+class_name TBattleScene
+extends Control
+## The battle scene. `bind(client)` connects it to one seat of a battle: events go to the presenter,
+## which plays them on the nodes of this scene, and each request opens the menus, which turn the
+## player's taps, clicks or pad presses into a Showdown choice sent with `client.choose`. Every
+## visible part is a node of `battle_scene.tscn` (or of the sub-scenes it instances); this script
+## only shows, hides and fills them.
+
+signal choice_sent(choice: String)
+signal finished(winner: String)
+
+@export var presenter: TBattlePresenter
+@export var message_box: TBattleMessageBox
+@export var command_menu: TBattleCommandMenu
+@export var move_menu: TBattleMoveMenu
+@export var target_menu: TBattleTargetMenu
+@export var party_menu: TBattlePartyMenu
+@export var wait_panel: Control
+@export var wait_cancel_button: Button
+@export var layouts: Array[TBattleLayout] = []
+@export var sprite_provider: TBattleSpriteProvider
+@export var data: TBattleData
+@export var style: TBattleStyle
+## Show the Bag command as available (Showdown battles have no items, so it is off by default).
+@export var allow_bag: bool = false
+## Let the player forfeit with Run.
+@export var allow_run: bool = true
+
+var client: TBattleClient = null
+var layout: TBattleLayout = null
+var request: TBattleRequest = null
+var ended: bool = false
+var winner: String = ""
+## Why the battle ended when it was not a normal win (a `BATTLE_END_*` key from the client).
+var end_reason: String = ""
+
+var _slots: Dictionary[String, TBattleSlot] = {}
+var _pending: TBattleRequest = null
+var _slot_index: int = 0
+var _choices: PackedStringArray = PackedStringArray()
+var _mechanics: PackedStringArray = PackedStringArray()
+var _picks: Array[int] = []
+var _move_index: int = 0
+var _move_mechanic: String = ""
+var _open_queued: bool = false
+var _end_pending: bool = false
+var _notice: String = ""
+
+
+func _ready() -> void:
+	if presenter != null:
+		presenter.idle.connect(_on_idle)
+		presenter.layout_needed.connect(_on_layout_needed)
+	if message_box != null:
+		message_box.advanced.connect(_on_message_advanced)
+	if command_menu != null:
+		command_menu.fight_pressed.connect(_on_fight)
+		command_menu.party_pressed.connect(_on_party)
+		command_menu.run_pressed.connect(_on_run)
+		command_menu.back_pressed.connect(back)
+	if move_menu != null:
+		move_menu.move_chosen.connect(_on_move_chosen)
+		move_menu.back_pressed.connect(back)
+	if target_menu != null:
+		target_menu.target_chosen.connect(_on_target_chosen)
+		target_menu.back_pressed.connect(back)
+	if party_menu != null:
+		party_menu.member_chosen.connect(_on_member_chosen)
+		party_menu.back_pressed.connect(back)
+	if wait_cancel_button != null:
+		wait_cancel_button.pressed.connect(cancel_choice)
+
+
+func _exit_tree() -> void:
+	unbind()
+
+
+func bind(value: TBattleClient) -> void:
+	unbind()
+	client = value
+	ended = false
+	winner = ""
+	end_reason = ""
+	_end_pending = false
+	request = null
+	_pending = null
+	client.events_received.connect(_on_events)
+	client.request_received.connect(_on_request)
+	client.choice_rejected.connect(_on_choice_rejected)
+	client.ended.connect(_on_ended)
+	presenter.reset(client.side)
+	set_layout(_per_side_of(client.format))
+	for slot: TBattleSlot in _slots.values():
+		slot.clear()
+	_close_menus()
+	message_box.show_text("")
+	if client.last_request != null:
+		_on_request(client.last_request)
+
+
+func unbind() -> void:
+	if client == null:
+		return
+	if client.events_received.is_connected(_on_events):
+		client.events_received.disconnect(_on_events)
+		client.request_received.disconnect(_on_request)
+		client.choice_rejected.disconnect(_on_choice_rejected)
+		client.ended.disconnect(_on_ended)
+	client = null
+
+
+func set_layout(per_side: int) -> void:
+	var chosen: TBattleLayout = null
+	for candidate: TBattleLayout in layouts:
+		if candidate.per_side == per_side:
+			chosen = candidate
+			break
+	if chosen == null and not layouts.is_empty():
+		chosen = layouts[0]
+	if chosen == layout and not _slots.is_empty():
+		return
+	layout = chosen
+	_slots.clear()
+	for candidate: TBattleLayout in layouts:
+		candidate.set_shown(candidate == layout)
+	if layout == null:
+		return
+	var viewer: String = client.side if client != null else "p1"
+	for slot: TBattleSlot in layout.slots():
+		var side: String = viewer if slot.near else foe_side()
+		_slots[side + slot.letter()] = slot
+		if slot.hp_box != null and slot.hp_box.style == null:
+			slot.hp_box.style = style
+
+
+func per_side() -> int:
+	return layout.per_side if layout != null else 1
+
+
+func foe_side() -> String:
+	var viewer: String = client.side if client != null else "p1"
+	return "p2" if viewer == "p1" else "p1"
+
+
+func slot_for(position: String) -> TBattleSlot:
+	return _slots.get(position, null)
+
+
+func active_slots() -> Array[TBattleSlot]:
+	var result: Array[TBattleSlot] = []
+	result.assign(_slots.values())
+	return result
+
+
+func texture_for(mon: TBattleState.Mon, near: bool) -> Texture2D:
+	if sprite_provider == null:
+		return null
+	return sprite_provider.texture(mon.species_id(), near, mon.shiny)
+
+
+func tint_for(mon: TBattleState.Mon, texture: Texture2D) -> Color:
+	return sprite_provider.tint(mon.species_id(), texture) if sprite_provider != null else Color.WHITE
+
+
+func type_color(type_name: String) -> Color:
+	return style.type_color(type_name) if style != null else Color.WHITE
+
+
+func is_choosing() -> bool:
+	return command_menu.visible or move_menu.visible or target_menu.visible or party_menu.visible
+
+
+func _on_events(events: Array[TBattleEvent]) -> void:
+	if wait_panel != null:
+		wait_panel.visible = false
+	presenter.enqueue(events)
+
+
+func _on_request(value: TBattleRequest) -> void:
+	_pending = value
+	_queue_open()
+
+
+func _on_choice_rejected(message: String) -> void:
+	presenter.messages.append(message)
+	if request == null:
+		return
+	if _pending == null:
+		_pending = request
+	_notice = tr(&"BATTLE_REJECTED").format({"reason": message})
+	_queue_open()
+
+
+func _on_ended(value: String) -> void:
+	_end_pending = true
+	winner = value
+	end_reason = client.end_reason if client != null else ""
+	if not presenter.is_busy():
+		_finish()
+
+
+func _on_idle() -> void:
+	if _end_pending:
+		_finish()
+		return
+	if _pending != null:
+		_queue_open()
+
+
+func _on_layout_needed(count: int) -> void:
+	if layout == null or layout.per_side != count:
+		set_layout(count)
+
+
+func _queue_open() -> void:
+	if _open_queued or ended:
+		return
+	_open_queued = true
+	_open_pending.call_deferred()
+
+
+func _open_pending() -> void:
+	_open_queued = false
+	if _pending == null or presenter.is_busy() or ended or _end_pending:
+		return
+	request = _pending
+	_pending = null
+	begin_request()
+	if not _notice.is_empty():
+		message_box.show_text(_notice)
+		_notice = ""
+
+
+func _finish() -> void:
+	if ended:
+		return
+	ended = true
+	_end_pending = false
+	_pending = null
+	_close_menus()
+	if wait_panel != null:
+		wait_panel.visible = false
+	if not end_reason.is_empty():
+		message_box.show_text(tr(StringName(end_reason)))
+	finished.emit(winner)
+
+
+## Starts choosing for `request` from its first slot (also used to choose again after an undo or a
+## rejected choice).
+func begin_request() -> void:
+	_close_menus()
+	_choices.clear()
+	_mechanics.clear()
+	_picks.clear()
+	_slot_index = 0
+	if wait_panel != null:
+		wait_panel.visible = false
+	match request.kind:
+		TBattleRequest.Kind.WAIT:
+			_show_waiting(false)
+		TBattleRequest.Kind.TEAM_PREVIEW:
+			_open_preview()
+		_:
+			_next_slot()
+
+
+func cancel_choice() -> void:
+	if client == null or request == null or request.no_cancel:
+		return
+	client.undo()
+	begin_request()
+
+
+## Goes back one step: from a submenu to the command menu, or to the previous Pokémon's choice.
+func back() -> void:
+	if request == null or ended:
+		return
+	if target_menu.visible:
+		target_menu.close()
+		move_menu.open(request.active[_slot_index], _blocked_mechanics(), _move_mechanic)
+		return
+	if move_menu.visible or (party_menu.visible and request.kind == TBattleRequest.Kind.MOVE):
+		_close_menus()
+		_open_command()
+		return
+	if request.kind == TBattleRequest.Kind.TEAM_PREVIEW:
+		if not _picks.is_empty():
+			_picks.pop_back()
+			_open_preview()
+		return
+	_previous_slot()
+
+
+func _previous_slot() -> void:
+	var index: int = _choices.size() - 1
+	while index >= 0 and _choices[index] == "pass":
+		index -= 1
+	if index < 0:
+		return
+	_choices.resize(index)
+	_mechanics.resize(index)
+	_slot_index = index
+	_rebuild_picks()
+	_open_slot()
+
+
+func _rebuild_picks() -> void:
+	_picks.clear()
+	for choice: String in _choices:
+		if choice.begins_with("switch "):
+			_picks.append(int(choice.substr(7)))
+
+
+func _slot_count() -> int:
+	if request.kind == TBattleRequest.Kind.SWITCH:
+		return request.force_switch.size()
+	return request.active.size()
+
+
+func _next_slot() -> void:
+	while _slot_index < _slot_count() and _auto_pass(_slot_index):
+		_choices.append("pass")
+		_mechanics.append("")
+		_slot_index += 1
+	if _slot_index >= _slot_count():
+		_send()
+		return
+	_open_slot()
+
+
+func _auto_pass(index: int) -> bool:
+	if request.kind == TBattleRequest.Kind.SWITCH:
+		if not request.must_switch(index):
+			return true
+		return _free_switches().is_empty()
+	if index < request.team.size():
+		var member: TBattleRequest.TeamMember = request.team[index]
+		return member.fainted or member.commanding
+	return false
+
+
+func _open_slot() -> void:
+	_close_menus()
+	if request.kind == TBattleRequest.Kind.SWITCH:
+		party_menu.open(request.team, TBattlePartyMenu.Mode.FORCED, _picks, _can_go_back(), "BATTLE_CHOOSE_FORCED", sprite_provider, style)
+		message_box.show_text(tr(&"BATTLE_CHOOSE_FORCED"))
+		return
+	_open_command()
+
+
+func _open_command() -> void:
+	var active: TBattleRequest.ActiveSlot = request.active[_slot_index]
+	var can_switch: bool = not active.trapped and not _free_switches().is_empty()
+	message_box.show_text(tr(&"BATTLE_PROMPT").format({"pokemon": _active_name(_slot_index)}))
+	message_box.reserve_menu_space(true)
+	command_menu.open(can_switch, allow_run, _can_go_back(), allow_bag)
+
+
+func _can_go_back() -> bool:
+	for choice: String in _choices:
+		if choice != "pass":
+			return true
+	return false
+
+
+func _active_name(index: int) -> String:
+	return request.team[index].name if index < request.team.size() else ""
+
+
+func _free_switches() -> Array[int]:
+	var result: Array[int] = []
+	for position: int in request.switch_targets():
+		if not _picks.has(position):
+			result.append(position)
+	return result
+
+
+func _blocked_mechanics() -> PackedStringArray:
+	var result: PackedStringArray = PackedStringArray()
+	for flag: String in _mechanics:
+		if not flag.is_empty():
+			result.append(TBattleMoveMenu.blocked_key(flag))
+	return result
+
+
+func _on_fight() -> void:
+	_close_menus()
+	_move_mechanic = ""
+	move_menu.open(request.active[_slot_index], _blocked_mechanics())
+
+
+func _on_party() -> void:
+	_close_menus()
+	var trapped: bool = request.active[_slot_index].trapped
+	party_menu.open(request.team, TBattlePartyMenu.Mode.SWITCH, _picks, true, "BATTLE_CHOOSE_SWITCH", sprite_provider, style, trapped)
+
+
+func _on_run() -> void:
+	if client == null:
+		return
+	_close_menus()
+	client.forfeit()
+	_show_waiting(false)
+
+
+func _on_move_chosen(index: int, mechanic: String) -> void:
+	_move_index = index
+	_move_mechanic = mechanic
+	var target_type: String = move_menu.target_of(index)
+	if TBattleTargetMenu.needs_target(target_type, per_side()):
+		move_menu.close()
+		target_menu.open(presenter.state, foe_side(), per_side(), _slot_index, target_type)
+		message_box.show_text(tr(&"BATTLE_CHOOSE_TARGET"))
+		return
+	_commit(move_choice(index, 0, mechanic), mechanic)
+
+
+func _on_target_chosen(target: int) -> void:
+	_commit(move_choice(_move_index, target, _move_mechanic), _move_mechanic)
+
+
+func _on_member_chosen(position: int) -> void:
+	if request.kind == TBattleRequest.Kind.TEAM_PREVIEW:
+		_picks.append(position)
+		var leads: int = mini(per_side(), request.team.size())
+		if _picks.size() >= leads:
+			_send_team()
+		else:
+			_open_preview()
+		return
+	_picks.append(position)
+	_commit("switch %d" % position, "")
+
+
+func _commit(choice: String, mechanic: String) -> void:
+	_choices.append(choice)
+	_mechanics.append(mechanic)
+	_slot_index += 1
+	_close_menus()
+	_next_slot()
+
+
+func _open_preview() -> void:
+	_close_menus()
+	party_menu.open(request.team, TBattlePartyMenu.Mode.PREVIEW, _picks, not _picks.is_empty(), "BATTLE_CHOOSE_LEAD", sprite_provider, style)
+	message_box.show_text(tr(&"BATTLE_CHOOSE_LEAD"))
+
+
+func _send_team() -> void:
+	var order: String = ""
+	for position: int in _picks:
+		order += str(position)
+	for i: int in request.team.size():
+		if not _picks.has(i + 1):
+			order += str(i + 1)
+	_close_menus()
+	_dispatch("team " + order)
+
+
+func _send() -> void:
+	_dispatch(", ".join(_choices))
+
+
+func _dispatch(choice: String) -> void:
+	_close_menus()
+	_show_waiting(not request.no_cancel)
+	choice_sent.emit(choice)
+	if client != null:
+		client.choose(choice)
+
+
+func _show_waiting(can_cancel: bool) -> void:
+	message_box.show_text(tr(&"BATTLE_WAITING"))
+	if wait_panel != null:
+		wait_panel.visible = can_cancel
+
+
+func _close_menus() -> void:
+	command_menu.close()
+	move_menu.close()
+	target_menu.close()
+	party_menu.close()
+	message_box.reserve_menu_space(false)
+
+
+func _on_message_advanced() -> void:
+	presenter.skip()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if client == null or not is_visible_in_tree() or event.is_echo():
+		return
+	if _action(event, TPad.B) or event.is_action_pressed(&"ui_cancel"):
+		if is_choosing():
+			back()
+			accept_event()
+		return
+	if _action(event, TPad.A):
+		var focus: Control = get_viewport().gui_get_focus_owner()
+		var button: BaseButton = focus as BaseButton
+		if button != null and is_ancestor_of(button) and button.is_visible_in_tree() and not button.disabled:
+			if button.toggle_mode:
+				button.button_pressed = not button.button_pressed
+			else:
+				button.pressed.emit()
+		else:
+			presenter.skip()
+		accept_event()
+		return
+	var direction: StringName = _direction(event)
+	if direction != &"":
+		_push_direction.call_deferred(direction)
+		accept_event()
+
+
+func _push_direction(direction: StringName) -> void:
+	var press: InputEventAction = InputEventAction.new()
+	press.action = direction
+	press.pressed = true
+	get_viewport().push_input(press)
+	var release: InputEventAction = InputEventAction.new()
+	release.action = direction
+	get_viewport().push_input(release)
+
+
+func _direction(event: InputEvent) -> StringName:
+	if _action(event, TPad.DPAD_UP) or _action(event, TPad.LSTICK_UP):
+		return &"ui_up"
+	if _action(event, TPad.DPAD_DOWN) or _action(event, TPad.LSTICK_DOWN):
+		return &"ui_down"
+	if _action(event, TPad.DPAD_LEFT) or _action(event, TPad.LSTICK_LEFT):
+		return &"ui_left"
+	if _action(event, TPad.DPAD_RIGHT) or _action(event, TPad.LSTICK_RIGHT):
+		return &"ui_right"
+	return &""
+
+
+func _action(event: InputEvent, button: int) -> bool:
+	var action: StringName = TPad.action(button)
+	return InputMap.has_action(action) and event.is_action_pressed(action)
+
+
+static func move_choice(index: int, target: int, mechanic: String) -> String:
+	var choice: String = "move %d" % (index + 1)
+	if target != 0:
+		choice += " %d" % target
+	if not mechanic.is_empty():
+		choice += " " + mechanic
+	return choice
+
+
+func _per_side_of(format: String) -> int:
+	if format.contains("triples"):
+		return 3
+	if format.contains("doubles"):
+		return 2
+	return 1

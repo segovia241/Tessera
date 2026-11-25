@@ -1,0 +1,1037 @@
+{
+	"source": "mech_dynamax_gen8.json",
+	"format": "gen8customgame",
+	"sides": {
+		"p1": [
+			{
+				"events": [
+					"|t:|1795646503",
+					"|gametype|singles"
+				]
+			},
+			{
+				"events": [
+					"|player|p1|P1||"
+				]
+			},
+			{
+				"events": [
+					"|player|p2|P2||",
+					"|gen|8",
+					"|tier|[Gen 8] Custom Game",
+					"|clearpoke",
+					"|poke|p1|Alcremie, F|",
+					"|poke|p2|Blissey, F|",
+					"|teampreview"
+				]
+			},
+			{
+				"request": {
+					"teamPreview": true,
+					"side": {
+						"name": "P1",
+						"id": "p1",
+						"pokemon": [
+							{
+								"ident": "p1: Alcremie",
+								"details": "Alcremie, F",
+								"condition": "271/271",
+								"active": true,
+								"stats": {
+									"atk": 156,
+									"def": 186,
+									"spa": 256,
+									"spd": 278,
+									"spe": 164
+								},
+								"moves": [
+									"dazzlinggleam",
+									"protect"
+								],
+								"baseAbility": "sweetveil",
+								"item": "",
+								"pokeball": "pokeball",
+								"ability": "sweetveil"
+							}
+						]
+					}
+				}
+			},
+			{
+				"events": [
+					"|",
+					"|t:|1795646503",
+					"|teamsize|p1|1",
+					"|teamsize|p2|1",
+					"|start",
+					"|switch|p1a: Alcremie|Alcremie, F|271/271",
+					"|switch|p2a: Blissey|Blissey, F|651/651",
+					"|turn|1"
+				]
+			},
+			{
+				"request": {
+					"active": [
+						{
+							"moves": [
+								{
+									"move": "Dazzling Gleam",
+									"id": "dazzlinggleam",
+									"pp": 16,
+									"maxpp": 16,
+									"target": "allAdjacentFoes",
+									"disabled": false
+								},
+								{
+									"move": "Protect",
+									"id": "protect",
+									"pp": 16,
+									"maxpp": 16,
+									"target": "self",
+									"disabled": false
+								}
+							],
+							"canDynamax": true,
+							"maxMoves": {
+								"maxMoves": [
+									{
+										"move": "gmaxfinale",
+										"target": "adjacentFoe"
+									},
+									{
+										"move": "maxguard",
+										"target": "self"
+									}
+								],
+								"gigantamax": "G-Max Finale"
+							}
+						}
+					],
+					"side": {
+						"name": "P1",
+						"id": "p1",
+						"pokemon": [
+							{
+								"ident": "p1: Alcremie",
+								"details": "Alcremie, F",
+								"condition": "271/271",
+								"active": true,
+								"stats": {
+									"atk": 156,
+									"def": 186,
+									"spa": 256,
+									"spd": 278,
+									"spe": 164
+								},
+								"moves": [
+									"dazzlinggleam",
+									"protect"
+								],
+								"baseAbility": "sweetveil",
+								"item": "",
+								"pokeball": "pokeball",
+								"ability": "sweetveil"
+							}
+						]
+					}
+				}
+			},
+			{
+				"events": [
+					"|",
+					"|t:|1795646503",
+					"|-start|p1a: Alcremie|Dynamax|Gmax",
+					"|-heal|p1a: Alcremie|542/542|[silent]",
+					"|move|p1a: Alcremie|G-Max Finale|p2a: Blissey",
+					"|-damage|p2a: Blissey|518/651",
+					"|move|p2a: Blissey|Soft-Boiled|p2a: Blissey",
+					"|-heal|p2a: Blissey|651/651",
+					"|",
+					"|upkeep",
+					"|turn|2"
+				]
+			},
+			{
+				"request": {
+					"active": [
+						{
+							"moves": [
+								{
+									"move": "Dazzling Gleam",
+									"id": "dazzlinggleam",
+									"pp": 15,
+									"maxpp": 16,
+									"target": "allAdjacentFoes",
+									"disabled": false
+								},
+								{
+									"move": "Protect",
+									"id": "protect",
+									"pp": 16,
+									"maxpp": 16,
+									"target": "self",
+									"disabled": false
+								}
+							],
+							"maxMoves": {
+								"maxMoves": [
+									{
+										"move": "gmaxfinale",
+										"target": "adjacentFoe"
+									},
+									{
+										"move": "maxguard",
+										"target": "self"
+									}
+								],
+								"gigantamax": "G-Max Finale"
+							}
+						}
+					],
+					"side": {
+						"name": "P1",
+						"id": "p1",
+						"pokemon": [
+							{
+								"ident": "p1: Alcremie",
+								"details": "Alcremie, F",
+								"condition": "542/542",
+								"active": true,
+								"stats": {
+									"atk": 156,
+									"def": 186,
+									"spa": 256,
+									"spd": 278,
+									"spe": 164
+								},
+								"moves": [
+									"dazzlinggleam",
+									"protect"
+								],
+								"baseAbility": "sweetveil",
+								"item": "",
+								"pokeball": "pokeball",
+								"ability": "sweetveil"
+							}
+						]
+					}
+				}
+			},
+			{
+				"events": [
+					"|",
+					"|t:|1795646503",
+					"|move|p1a: Alcremie|G-Max Finale|p2a: Blissey",
+					"|-damage|p2a: Blissey|518/651",
+					"|move|p2a: Blissey|Soft-Boiled|p2a: Blissey",
+					"|-heal|p2a: Blissey|651/651",
+					"|",
+					"|upkeep",
+					"|turn|3"
+				]
+			},
+			{
+				"request": {
+					"active": [
+						{
+							"moves": [
+								{
+									"move": "Dazzling Gleam",
+									"id": "dazzlinggleam",
+									"pp": 14,
+									"maxpp": 16,
+									"target": "allAdjacentFoes",
+									"disabled": false
+								},
+								{
+									"move": "Protect",
+									"id": "protect",
+									"pp": 16,
+									"maxpp": 16,
+									"target": "self",
+									"disabled": false
+								}
+							],
+							"maxMoves": {
+								"maxMoves": [
+									{
+										"move": "gmaxfinale",
+										"target": "adjacentFoe"
+									},
+									{
+										"move": "maxguard",
+										"target": "self"
+									}
+								],
+								"gigantamax": "G-Max Finale"
+							}
+						}
+					],
+					"side": {
+						"name": "P1",
+						"id": "p1",
+						"pokemon": [
+							{
+								"ident": "p1: Alcremie",
+								"details": "Alcremie, F",
+								"condition": "542/542",
+								"active": true,
+								"stats": {
+									"atk": 156,
+									"def": 186,
+									"spa": 256,
+									"spd": 278,
+									"spe": 164
+								},
+								"moves": [
+									"dazzlinggleam",
+									"protect"
+								],
+								"baseAbility": "sweetveil",
+								"item": "",
+								"pokeball": "pokeball",
+								"ability": "sweetveil"
+							}
+						]
+					}
+				}
+			},
+			{
+				"events": [
+					"|",
+					"|t:|1795646503",
+					"|move|p1a: Alcremie|G-Max Finale|p2a: Blissey",
+					"|-damage|p2a: Blissey|527/651",
+					"|move|p2a: Blissey|Soft-Boiled|p2a: Blissey",
+					"|-heal|p2a: Blissey|651/651",
+					"|",
+					"|upkeep",
+					"|-end|p1a: Alcremie|Dynamax",
+					"|-heal|p1a: Alcremie|271/271|[silent]",
+					"|turn|4"
+				]
+			},
+			{
+				"request": {
+					"active": [
+						{
+							"moves": [
+								{
+									"move": "Dazzling Gleam",
+									"id": "dazzlinggleam",
+									"pp": 13,
+									"maxpp": 16,
+									"target": "allAdjacentFoes",
+									"disabled": false
+								},
+								{
+									"move": "Protect",
+									"id": "protect",
+									"pp": 16,
+									"maxpp": 16,
+									"target": "self",
+									"disabled": false
+								}
+							]
+						}
+					],
+					"side": {
+						"name": "P1",
+						"id": "p1",
+						"pokemon": [
+							{
+								"ident": "p1: Alcremie",
+								"details": "Alcremie, F",
+								"condition": "271/271",
+								"active": true,
+								"stats": {
+									"atk": 156,
+									"def": 186,
+									"spa": 256,
+									"spd": 278,
+									"spe": 164
+								},
+								"moves": [
+									"dazzlinggleam",
+									"protect"
+								],
+								"baseAbility": "sweetveil",
+								"item": "",
+								"pokeball": "pokeball",
+								"ability": "sweetveil"
+							}
+						]
+					}
+				}
+			},
+			{
+				"events": [
+					"|",
+					"|t:|1795646503",
+					"|move|p1a: Alcremie|Dazzling Gleam|p2a: Blissey",
+					"|-damage|p2a: Blissey|572/651",
+					"|move|p2a: Blissey|Soft-Boiled|p2a: Blissey",
+					"|-heal|p2a: Blissey|651/651",
+					"|",
+					"|upkeep",
+					"|turn|5"
+				]
+			},
+			{
+				"request": {
+					"active": [
+						{
+							"moves": [
+								{
+									"move": "Dazzling Gleam",
+									"id": "dazzlinggleam",
+									"pp": 12,
+									"maxpp": 16,
+									"target": "allAdjacentFoes",
+									"disabled": false
+								},
+								{
+									"move": "Protect",
+									"id": "protect",
+									"pp": 16,
+									"maxpp": 16,
+									"target": "self",
+									"disabled": false
+								}
+							]
+						}
+					],
+					"side": {
+						"name": "P1",
+						"id": "p1",
+						"pokemon": [
+							{
+								"ident": "p1: Alcremie",
+								"details": "Alcremie, F",
+								"condition": "271/271",
+								"active": true,
+								"stats": {
+									"atk": 156,
+									"def": 186,
+									"spa": 256,
+									"spd": 278,
+									"spe": 164
+								},
+								"moves": [
+									"dazzlinggleam",
+									"protect"
+								],
+								"baseAbility": "sweetveil",
+								"item": "",
+								"pokeball": "pokeball",
+								"ability": "sweetveil"
+							}
+						]
+					}
+				}
+			}
+		],
+		"p2": [
+			{
+				"events": [
+					"|t:|1795646503",
+					"|gametype|singles"
+				]
+			},
+			{
+				"events": [
+					"|player|p1|P1||"
+				]
+			},
+			{
+				"events": [
+					"|player|p2|P2||",
+					"|gen|8",
+					"|tier|[Gen 8] Custom Game",
+					"|clearpoke",
+					"|poke|p1|Alcremie, F|",
+					"|poke|p2|Blissey, F|",
+					"|teampreview"
+				]
+			},
+			{
+				"request": {
+					"teamPreview": true,
+					"side": {
+						"name": "P2",
+						"id": "p2",
+						"pokemon": [
+							{
+								"ident": "p2: Blissey",
+								"details": "Blissey, F",
+								"condition": "651/651",
+								"active": true,
+								"stats": {
+									"atk": 56,
+									"def": 56,
+									"spa": 186,
+									"spd": 306,
+									"spe": 146
+								},
+								"moves": [
+									"softboiled",
+									"seismictoss",
+									"toxic",
+									"protect"
+								],
+								"baseAbility": "naturalcure",
+								"item": "",
+								"pokeball": "pokeball",
+								"ability": "naturalcure"
+							}
+						]
+					}
+				}
+			},
+			{
+				"events": [
+					"|",
+					"|t:|1795646503",
+					"|teamsize|p1|1",
+					"|teamsize|p2|1",
+					"|start",
+					"|switch|p1a: Alcremie|Alcremie, F|271/271",
+					"|switch|p2a: Blissey|Blissey, F|651/651",
+					"|turn|1"
+				]
+			},
+			{
+				"request": {
+					"active": [
+						{
+							"moves": [
+								{
+									"move": "Soft-Boiled",
+									"id": "softboiled",
+									"pp": 16,
+									"maxpp": 16,
+									"target": "self",
+									"disabled": false
+								},
+								{
+									"move": "Seismic Toss",
+									"id": "seismictoss",
+									"pp": 32,
+									"maxpp": 32,
+									"target": "normal",
+									"disabled": false
+								},
+								{
+									"move": "Toxic",
+									"id": "toxic",
+									"pp": 16,
+									"maxpp": 16,
+									"target": "normal",
+									"disabled": false
+								},
+								{
+									"move": "Protect",
+									"id": "protect",
+									"pp": 16,
+									"maxpp": 16,
+									"target": "self",
+									"disabled": false
+								}
+							],
+							"canDynamax": true,
+							"maxMoves": {
+								"maxMoves": [
+									{
+										"move": "maxguard",
+										"target": "self"
+									},
+									{
+										"move": "maxknuckle",
+										"target": "adjacentFoe"
+									},
+									{
+										"move": "maxguard",
+										"target": "self"
+									},
+									{
+										"move": "maxguard",
+										"target": "self"
+									}
+								]
+							}
+						}
+					],
+					"side": {
+						"name": "P2",
+						"id": "p2",
+						"pokemon": [
+							{
+								"ident": "p2: Blissey",
+								"details": "Blissey, F",
+								"condition": "651/651",
+								"active": true,
+								"stats": {
+									"atk": 56,
+									"def": 56,
+									"spa": 186,
+									"spd": 306,
+									"spe": 146
+								},
+								"moves": [
+									"softboiled",
+									"seismictoss",
+									"toxic",
+									"protect"
+								],
+								"baseAbility": "naturalcure",
+								"item": "",
+								"pokeball": "pokeball",
+								"ability": "naturalcure"
+							}
+						]
+					}
+				}
+			},
+			{
+				"events": [
+					"|",
+					"|t:|1795646503",
+					"|-start|p1a: Alcremie|Dynamax|Gmax",
+					"|-heal|p1a: Alcremie|542/542|[silent]",
+					"|move|p1a: Alcremie|G-Max Finale|p2a: Blissey",
+					"|-damage|p2a: Blissey|518/651",
+					"|move|p2a: Blissey|Soft-Boiled|p2a: Blissey",
+					"|-heal|p2a: Blissey|651/651",
+					"|",
+					"|upkeep",
+					"|turn|2"
+				]
+			},
+			{
+				"request": {
+					"active": [
+						{
+							"moves": [
+								{
+									"move": "Soft-Boiled",
+									"id": "softboiled",
+									"pp": 15,
+									"maxpp": 16,
+									"target": "self",
+									"disabled": false
+								},
+								{
+									"move": "Seismic Toss",
+									"id": "seismictoss",
+									"pp": 32,
+									"maxpp": 32,
+									"target": "normal",
+									"disabled": false
+								},
+								{
+									"move": "Toxic",
+									"id": "toxic",
+									"pp": 16,
+									"maxpp": 16,
+									"target": "normal",
+									"disabled": false
+								},
+								{
+									"move": "Protect",
+									"id": "protect",
+									"pp": 16,
+									"maxpp": 16,
+									"target": "self",
+									"disabled": false
+								}
+							],
+							"canDynamax": true,
+							"maxMoves": {
+								"maxMoves": [
+									{
+										"move": "maxguard",
+										"target": "self"
+									},
+									{
+										"move": "maxknuckle",
+										"target": "adjacentFoe"
+									},
+									{
+										"move": "maxguard",
+										"target": "self"
+									},
+									{
+										"move": "maxguard",
+										"target": "self"
+									}
+								]
+							}
+						}
+					],
+					"side": {
+						"name": "P2",
+						"id": "p2",
+						"pokemon": [
+							{
+								"ident": "p2: Blissey",
+								"details": "Blissey, F",
+								"condition": "651/651",
+								"active": true,
+								"stats": {
+									"atk": 56,
+									"def": 56,
+									"spa": 186,
+									"spd": 306,
+									"spe": 146
+								},
+								"moves": [
+									"softboiled",
+									"seismictoss",
+									"toxic",
+									"protect"
+								],
+								"baseAbility": "naturalcure",
+								"item": "",
+								"pokeball": "pokeball",
+								"ability": "naturalcure"
+							}
+						]
+					}
+				}
+			},
+			{
+				"events": [
+					"|",
+					"|t:|1795646503",
+					"|move|p1a: Alcremie|G-Max Finale|p2a: Blissey",
+					"|-damage|p2a: Blissey|518/651",
+					"|move|p2a: Blissey|Soft-Boiled|p2a: Blissey",
+					"|-heal|p2a: Blissey|651/651",
+					"|",
+					"|upkeep",
+					"|turn|3"
+				]
+			},
+			{
+				"request": {
+					"active": [
+						{
+							"moves": [
+								{
+									"move": "Soft-Boiled",
+									"id": "softboiled",
+									"pp": 14,
+									"maxpp": 16,
+									"target": "self",
+									"disabled": false
+								},
+								{
+									"move": "Seismic Toss",
+									"id": "seismictoss",
+									"pp": 32,
+									"maxpp": 32,
+									"target": "normal",
+									"disabled": false
+								},
+								{
+									"move": "Toxic",
+									"id": "toxic",
+									"pp": 16,
+									"maxpp": 16,
+									"target": "normal",
+									"disabled": false
+								},
+								{
+									"move": "Protect",
+									"id": "protect",
+									"pp": 16,
+									"maxpp": 16,
+									"target": "self",
+									"disabled": false
+								}
+							],
+							"canDynamax": true,
+							"maxMoves": {
+								"maxMoves": [
+									{
+										"move": "maxguard",
+										"target": "self"
+									},
+									{
+										"move": "maxknuckle",
+										"target": "adjacentFoe"
+									},
+									{
+										"move": "maxguard",
+										"target": "self"
+									},
+									{
+										"move": "maxguard",
+										"target": "self"
+									}
+								]
+							}
+						}
+					],
+					"side": {
+						"name": "P2",
+						"id": "p2",
+						"pokemon": [
+							{
+								"ident": "p2: Blissey",
+								"details": "Blissey, F",
+								"condition": "651/651",
+								"active": true,
+								"stats": {
+									"atk": 56,
+									"def": 56,
+									"spa": 186,
+									"spd": 306,
+									"spe": 146
+								},
+								"moves": [
+									"softboiled",
+									"seismictoss",
+									"toxic",
+									"protect"
+								],
+								"baseAbility": "naturalcure",
+								"item": "",
+								"pokeball": "pokeball",
+								"ability": "naturalcure"
+							}
+						]
+					}
+				}
+			},
+			{
+				"events": [
+					"|",
+					"|t:|1795646503",
+					"|move|p1a: Alcremie|G-Max Finale|p2a: Blissey",
+					"|-damage|p2a: Blissey|527/651",
+					"|move|p2a: Blissey|Soft-Boiled|p2a: Blissey",
+					"|-heal|p2a: Blissey|651/651",
+					"|",
+					"|upkeep",
+					"|-end|p1a: Alcremie|Dynamax",
+					"|-heal|p1a: Alcremie|271/271|[silent]",
+					"|turn|4"
+				]
+			},
+			{
+				"request": {
+					"active": [
+						{
+							"moves": [
+								{
+									"move": "Soft-Boiled",
+									"id": "softboiled",
+									"pp": 13,
+									"maxpp": 16,
+									"target": "self",
+									"disabled": false
+								},
+								{
+									"move": "Seismic Toss",
+									"id": "seismictoss",
+									"pp": 32,
+									"maxpp": 32,
+									"target": "normal",
+									"disabled": false
+								},
+								{
+									"move": "Toxic",
+									"id": "toxic",
+									"pp": 16,
+									"maxpp": 16,
+									"target": "normal",
+									"disabled": false
+								},
+								{
+									"move": "Protect",
+									"id": "protect",
+									"pp": 16,
+									"maxpp": 16,
+									"target": "self",
+									"disabled": false
+								}
+							],
+							"canDynamax": true,
+							"maxMoves": {
+								"maxMoves": [
+									{
+										"move": "maxguard",
+										"target": "self"
+									},
+									{
+										"move": "maxknuckle",
+										"target": "adjacentFoe"
+									},
+									{
+										"move": "maxguard",
+										"target": "self"
+									},
+									{
+										"move": "maxguard",
+										"target": "self"
+									}
+								]
+							}
+						}
+					],
+					"side": {
+						"name": "P2",
+						"id": "p2",
+						"pokemon": [
+							{
+								"ident": "p2: Blissey",
+								"details": "Blissey, F",
+								"condition": "651/651",
+								"active": true,
+								"stats": {
+									"atk": 56,
+									"def": 56,
+									"spa": 186,
+									"spd": 306,
+									"spe": 146
+								},
+								"moves": [
+									"softboiled",
+									"seismictoss",
+									"toxic",
+									"protect"
+								],
+								"baseAbility": "naturalcure",
+								"item": "",
+								"pokeball": "pokeball",
+								"ability": "naturalcure"
+							}
+						]
+					}
+				}
+			},
+			{
+				"events": [
+					"|",
+					"|t:|1795646503",
+					"|move|p1a: Alcremie|Dazzling Gleam|p2a: Blissey",
+					"|-damage|p2a: Blissey|572/651",
+					"|move|p2a: Blissey|Soft-Boiled|p2a: Blissey",
+					"|-heal|p2a: Blissey|651/651",
+					"|",
+					"|upkeep",
+					"|turn|5"
+				]
+			},
+			{
+				"request": {
+					"active": [
+						{
+							"moves": [
+								{
+									"move": "Soft-Boiled",
+									"id": "softboiled",
+									"pp": 12,
+									"maxpp": 16,
+									"target": "self",
+									"disabled": false
+								},
+								{
+									"move": "Seismic Toss",
+									"id": "seismictoss",
+									"pp": 32,
+									"maxpp": 32,
+									"target": "normal",
+									"disabled": false
+								},
+								{
+									"move": "Toxic",
+									"id": "toxic",
+									"pp": 16,
+									"maxpp": 16,
+									"target": "normal",
+									"disabled": false
+								},
+								{
+									"move": "Protect",
+									"id": "protect",
+									"pp": 16,
+									"maxpp": 16,
+									"target": "self",
+									"disabled": false
+								}
+							],
+							"canDynamax": true,
+							"maxMoves": {
+								"maxMoves": [
+									{
+										"move": "maxguard",
+										"target": "self"
+									},
+									{
+										"move": "maxknuckle",
+										"target": "adjacentFoe"
+									},
+									{
+										"move": "maxguard",
+										"target": "self"
+									},
+									{
+										"move": "maxguard",
+										"target": "self"
+									}
+								]
+							}
+						}
+					],
+					"side": {
+						"name": "P2",
+						"id": "p2",
+						"pokemon": [
+							{
+								"ident": "p2: Blissey",
+								"details": "Blissey, F",
+								"condition": "651/651",
+								"active": true,
+								"stats": {
+									"atk": 56,
+									"def": 56,
+									"spa": 186,
+									"spd": 306,
+									"spe": 146
+								},
+								"moves": [
+									"softboiled",
+									"seismictoss",
+									"toxic",
+									"protect"
+								],
+								"baseAbility": "naturalcure",
+								"item": "",
+								"pokeball": "pokeball",
+								"ability": "naturalcure"
+							}
+						]
+					}
+				}
+			}
+		]
+	},
+	"choices": {
+		"p1": [
+			"default",
+			"move 1 dynamax",
+			"default",
+			"default",
+			"default"
+		],
+		"p2": [
+			"default",
+			"default",
+			"default",
+			"default",
+			"default"
+		]
+	}
+}

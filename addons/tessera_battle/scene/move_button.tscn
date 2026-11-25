@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_battle/scene/t_battle_move_button.gd" id="1_t_battle_m"]
+[ext_resource type="Theme" path="res://addons/tessera_battle/scene/battle_theme.tres" id="2_battle_the"]
+
+[node name="MoveButton" type="Button" node_paths=PackedStringArray("name_label", "type_badge", "type_label", "pp_label")]
+custom_minimum_size = Vector2(0, 40)
+offset_right = 300.0
+offset_bottom = 40.0
+theme = ExtResource("2_battle_the")
+theme_type_variation = &"BattleMoveButton"
+script = ExtResource("1_t_battle_m")
+name_label = NodePath("Content/Name")
+type_badge = NodePath("Content/Info/Type")
+type_label = NodePath("Content/Info/Type/Label")
+pp_label = NodePath("Content/Info/PP")
+
+[node name="Content" type="HBoxContainer" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 10.0
+offset_top = 3.0
+offset_right = -10.0
+offset_bottom = -3.0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Name" type="Label" parent="Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"BattleMoveName"
+text = "Thunderbolt"
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Info" type="VBoxContainer" parent="Content"]
+layout_mode = 2
+custom_minimum_size = Vector2(64, 0)
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="Type" type="PanelContainer" parent="Content/Info"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"BattleBadge"
+self_modulate = Color(0.91, 0.75, 0.15, 1)
+
+[node name="Label" type="Label" parent="Content/Info/Type"]
+layout_mode = 2
+theme_type_variation = &"BattleBadgeText"
+text = "BATTLE_TYPE_ELECTRIC"
+horizontal_alignment = 1
+
+[node name="PP" type="Label" parent="Content/Info"]
+layout_mode = 2
+theme_type_variation = &"BattleMoveInfo"
+text = "PP 15/15"
+horizontal_alignment = 1

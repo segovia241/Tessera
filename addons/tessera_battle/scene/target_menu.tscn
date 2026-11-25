@@ -1,0 +1,81 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_battle/scene/t_battle_target_menu.gd" id="1_t_battle_t"]
+[ext_resource type="Theme" path="res://addons/tessera_battle/scene/battle_theme.tres" id="2_battle_the"]
+
+[node name="TargetMenu" type="PanelContainer" node_paths=PackedStringArray("far_buttons", "near_buttons", "back_button")]
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_left = 6.0
+offset_top = -150.0
+offset_right = -6.0
+offset_bottom = -6.0
+theme = ExtResource("2_battle_the")
+theme_type_variation = &"BattleMenuPanel"
+script = ExtResource("1_t_battle_t")
+far_buttons = [NodePath("Rows/Grid/FarA"), NodePath("Rows/Grid/FarB")]
+near_buttons = [NodePath("Rows/Grid/NearA"), NodePath("Rows/Grid/NearB")]
+back_button = NodePath("Rows/Top/Back")
+
+[node name="Rows" type="VBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Top" type="HBoxContainer" parent="Rows"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Rows/Top"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"BattleTitle"
+text = "BATTLE_CHOOSE_TARGET"
+vertical_alignment = 1
+
+[node name="Back" type="Button" parent="Rows/Top"]
+layout_mode = 2
+custom_minimum_size = Vector2(72, 30)
+theme_type_variation = &"BattleSmallButton"
+text = "BATTLE_BACK"
+
+[node name="Grid" type="GridContainer" parent="Rows"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="FarB" type="Button" parent="Rows/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_type_variation = &"BattleTargetButton"
+text = "Eevee"
+
+[node name="FarA" type="Button" parent="Rows/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_type_variation = &"BattleTargetButton"
+text = "Vulpix"
+
+[node name="NearA" type="Button" parent="Rows/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_type_variation = &"BattleTargetButton"
+text = "Pikachu"
+
+[node name="NearB" type="Button" parent="Rows/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_type_variation = &"BattleTargetButton"
+text = "Bulbasaur"

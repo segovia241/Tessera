@@ -1,0 +1,96 @@
+class_name TBattleHpBox
+extends PanelContainer
+## The HP box of one slot: name, gender, level, HP bar, status and mechanic badges, and the exact HP
+## numbers when `hp_text` is set (the player's own side). Every part is a node of the box's scene;
+## the script only fills them. Parts left empty are skipped, so a box can drop any of them.
+
+@export var name_label: Label
+@export var gender_label: Label
+@export var level_label: Label
+@export var hp_bar: ProgressBar
+@export var hp_text: Label
+@export var status_badge: Control
+@export var status_label: Label
+@export var mega_badge: Control
+@export var tera_badge: Control
+@export var tera_label: Label
+@export var dynamax_badge: Control
+@export var style: TBattleStyle
+
+var hp: float = 0.0
+var max_hp: int = 0
+var _tween: Tween = null
+
+
+func _ready() -> void:
+	for label: Label in [name_label, gender_label, level_label, hp_text, status_label, tera_label]:
+		if label != null:
+			label.text = tr(StringName(label.text))
+			label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+
+
+func show_mon(mon: TBattleState.Mon) -> void:
+	if name_label != null:
+		name_label.text = mon.name
+	if gender_label != null:
+		gender_label.text = "♂" if mon.gender == "M" else ("♀" if mon.gender == "F" else "")
+		gender_label.visible = not mon.gender.is_empty()
+	if level_label != null:
+		level_label.text = tr(&"BATTLE_LEVEL").format({"level": mon.level})
+	_stop_tween()
+	max_hp = mon.max_hp
+	_show_hp(float(mon.hp))
+	refresh(mon)
+	visible = true
+
+
+func refresh(mon: TBattleState.Mon) -> void:
+	if status_badge != null:
+		status_badge.visible = not mon.status.is_empty()
+		if status_badge.visible:
+			status_badge.self_modulate = style.status_color(mon.status) if style != null else Color.WHITE
+			if status_label != null:
+				status_label.text = tr(StringName("BATTLE_STATUS_SHORT_" + mon.status.to_upper()))
+	if mega_badge != null:
+		mega_badge.visible = mon.mega
+	if dynamax_badge != null:
+		dynamax_badge.visible = mon.dynamaxed
+	if tera_badge != null:
+		tera_badge.visible = not mon.tera_type.is_empty()
+		if tera_badge.visible:
+			tera_badge.self_modulate = style.type_color(mon.tera_type) if style != null else Color.WHITE
+			if tera_label != null:
+				tera_label.text = tr(StringName("BATTLE_TYPE_" + mon.tera_type.to_upper()))
+
+
+func set_hp(value: int, new_max: int, duration: float) -> void:
+	_stop_tween()
+	if new_max > 0:
+		max_hp = new_max
+	if duration <= 0.0 or is_equal_approx(hp, float(value)):
+		_show_hp(float(value))
+		return
+	_tween = create_tween()
+	_tween.tween_method(_show_hp, hp, float(value), duration)
+	await _tween.finished
+	_tween = null
+
+
+func _show_hp(value: float) -> void:
+	hp = value
+	if hp_bar != null:
+		hp_bar.max_value = float(maxi(max_hp, 1))
+		hp_bar.value = value
+		var variation: StringName = style.hp_variation(value / float(maxi(max_hp, 1))) if style != null else &""
+		if hp_bar.theme_type_variation != variation:
+			hp_bar.theme_type_variation = variation
+	if hp_text != null:
+		hp_text.text = "%d/%d" % [roundi(value), max_hp]
+
+
+func _stop_tween() -> void:
+	if _tween != null:
+		var running: Tween = _tween
+		_tween = null
+		running.custom_step(3600.0)
+		running.kill()

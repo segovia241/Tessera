@@ -210,3 +210,95 @@ and `winner_side` its side id. `tests/battle/test_battle_real.gd` plays AI again
 doubles (about 1.7 s and 3.5 s per battle, the main thread never above 8 ms per frame), a player
 seat answering its requests, an exact replay of the record (timestamps aside) and checks that the
 caches are released and nothing leaks.
+
+## Battle scene (`addons/tessera_battle/scene/`)
+
+The scene talks only to `TBattleClient`, `TBattleEvent` and `TBattleRequest`. No script in the
+folder is `@tool`, and no script creates layout: every visible part is a node of a `.tscn` with
+sample content, so the scene shows complete in the editor (and when instantiated without a battle)
+and can be moved, restyled or replaced there. Look comes from `battle_theme.tres` (type
+variations) and from the `TBattleStyle` / `TBattleData` / `TBattleSpriteProvider` resources.
+
+NoomEngine's scene, by contrast, builds its battlers, bases and HP-box parts in `@tool` scripts
+(`BattleStageView._layout_battlers`, editor preview silhouettes, setters that rebuild on every
+inspector change). Positions live in exported numbers (spreads, shifts, offsets) instead of nodes,
+so the editor shows what the code draws, not something the user can grab, and a missing node is
+silently recreated by code. Here the positions are the nodes.
+
+### Files
+
+| File | Class | Role |
+|---|---|---|
+| `battle_scene.tscn`, `t_battle_scene.gd` | `TBattleScene` (Control) | Root. `bind(client)`, request flow, menus to choice strings, pad input |
+| `t_battle_presenter.gd` | `TBattlePresenter` (Node, child `Presenter` with a `Clock` Timer) | Plays events as a queued timeline |
+| `t_battle_state.gd` | `TBattleState` | The battle as this side sees it (mons, active positions, HP, status, boosts, mechanics, weather, terrain, turn) |
+| `t_battle_effects.gd` | `TBattleEffects` (Node `Effects`) | Placeholder animations; every method is an override point |
+| `t_battle_layout.gd` | `TBattleLayout` (Node2D `Stage/Singles`, `Stage/Doubles`) | A battle size: `per_side`, its `TBattleSlot` children and the `hud` with their HP boxes |
+| `slot.tscn`, `t_battle_slot.gd` | `TBattleSlot` (Marker2D) | One field position: `near`, `index` (a/b/c), `hp_box`, `Sprite`, `Shadow`; the marker is the feet point |
+| `hp_box_foe.tscn`, `hp_box_player.tscn`, `t_battle_hp_box.gd` | `TBattleHpBox` | Name, gender, level, HP bar, HP numbers (player box only), status and Mega / Dynamax / Tera badges |
+| `message_box.tscn`, `t_battle_message_box.gd` | `TBattleMessageBox` | Message line; `MenuSpace` keeps text clear of the command menu; tap emits `advanced` |
+| `command_menu.tscn`, `t_battle_command_menu.gd` | `TBattleCommandMenu` | Fight / Bag / Pokémon / Run (Run asks twice) and Back (doubles) |
+| `move_menu.tscn`, `move_button.tscn`, `t_battle_move_menu.gd`, `t_battle_move_button.gd` | `TBattleMoveMenu`, `TBattleMoveButton` | Four moves (name, type badge, PP) and Mega / Z-Move / Dynamax / Tera toggles |
+| `target_menu.tscn`, `t_battle_target_menu.gd` | `TBattleTargetMenu` | Doubles targets (far row on top) |
+| `party_menu.tscn`, `party_button.tscn`, `t_battle_party_menu.gd`, `t_battle_party_button.gd` | `TBattlePartyMenu`, `TBattlePartyButton` | Switch, forced switch, team preview |
+| `battle_theme.tres` | Theme | Variations `BattleHpBox`, `BattleMessageBox`, `BattleMenuPanel`, `BattlePartyPanel`, `BattleBadge` (PanelContainer); `BattleMessage`, `BattleTitle`, `BattleName`, `BattleLevel`, `BattleHpText`, `BattleHpTag`, `BattleMoveName`, `BattleMoveInfo`, `BattleBadgeText`, `BattleSmall` (Label); `BattleCommandFight/Bag/Party/Run`, `BattleMoveButton`, `BattleMechanicToggle`, `BattleSmallButton`, `BattlePartyButton`, `BattleTargetButton` (Button); `BattleHpBarHigh/Mid/Low` (ProgressBar) |
+| `battle_style.tres` | `TBattleStyle` | Type and status colors, HP thresholds for the bar variations |
+| `battle_data.tres` | `TBattleData` | Move types and Max Move names (requests carry neither); override `move_type` / `move_name` to read a Dex |
+| `sprite_provider.tres`, `art/placeholder_*.svg` | `TBattleSpriteProvider` | `<front_dir or back_dir>/<species id>.png` (and `_shiny`), else the neutral silhouette tinted per species |
+
+### Flow
+
+- `bind(client)` resets the presenter's state for `client.side`, picks the layout from
+  `client.format` (`doubles` / `triples` in the id, corrected by a `|gametype|` event), maps each
+  slot to a position (`near` slots are `client.side`, the others the opponent: `p1a`, `p2b`...),
+  clears the samples and takes `client.last_request` if one is pending.
+- `events_received` goes to `presenter.enqueue`. The presenter applies each event to
+  `TBattleState`, then shows it and awaits it (message hold, HP tween, effect) before the next.
+  `speed` scales every duration (0 = instant). Messages are translation keys with named arguments;
+  Pokémon of the other side are named through `BATTLE_FOE_NAME` and the first letter is capitalized.
+  Event types without a case only update the state. `play(event)` can be overridden.
+- `request_received` is stored and opened when the presenter is idle (one deferred call later, so
+  events emitted in the same frame are played first, whatever order the client used). WAIT shows
+  the waiting text; TEAM_PREVIEW the party menu (leads, then the rest: `team 213456`); MOVE and
+  SWITCH go slot by slot. Slots that cannot act send `pass` (fainted or commanding in a MOVE
+  request, not forced or no Pokémon left in a SWITCH request). Back goes from a submenu to the
+  command menu, from targets to moves, and from a slot to the previous one that was not a pass.
+  Only one slot per turn can use each mechanic; switch targets already picked are disabled.
+- Choices: `move N`, `move N T` (only when the move's target type needs one in doubles:
+  `normal`, `any`, `adjacentFoe`, `adjacentAlly`, `adjacentAllyOrSelf`; foes `1`, `2`, own side
+  `-1`, `-2`), then the flag `mega` / `megax` / `megay` / `ultra` / `zmove` / `dynamax` /
+  `terastallize`; `switch N`; slots joined with `, `. Sent with `client.choose`; the wait panel's
+  Cancel calls `client.undo` and starts the request again (hidden when `no_cancel`).
+  `choice_rejected` reopens the request and shows the reason. Run calls `client.forfeit`.
+- `ended` waits for the presenter to finish, closes everything, shows `tr(client.end_reason)` when
+  set and emits `finished(winner)`.
+- Input: buttons work with mouse and touch (mouse emulation). In `_unhandled_input`, `pad_a`
+  presses the focused button (or skips the current wait), `pad_b` / `ui_cancel` go back, D-pad and
+  left stick become `ui_*` focus moves pushed to the scene's viewport. Each menu focuses its first
+  enabled button when it opens. Pad actions are checked with `InputMap.has_action`, so the scene
+  also runs in projects without them.
+- Cost: no `_process` anywhere; idle costs nothing. Allocation happens only when an event plays
+  (message strings, a `Tween` per animation).
+
+### Tests
+
+`tests/run.sh test_battle_scene`. `tests/battle/scene_lib/t_scene_script_client.gd`
+(`TSceneScriptClient`) plays a fixture: what one side received from Pokémon Showdown (protocol
+lines already filtered for it, and its request JSON), stopping at each request until the scene
+chooses, and records the choices. `t_scene_driver.gd` (`TSceneDriver`) produces a logged choice
+through the menus' buttons. Fixtures in `tests/battle/fixtures/scene/`: the NoomEngine battle files
+(`*.json`, setup and input log) and, generated from them by Showdown itself,
+`*.scene.json` (`node tests/battle/scene_lib/make_scene_fixtures.js [pokemon-showdown dir]`).
+`mech_dynamax_gen8` is the Alcremie G-Max battle run as `gen8customgame`, since gen 9 Showdown
+does not offer Dynamax.
+
+The test checks: no `@tool` and no `:=` in the scene scripts; the editor state (singles shown,
+doubles saved hidden, every slot with sample sprite and HP box, touch-sized buttons); singles
+(team preview, message order, exact and percent HP, tera toggle text, move name / type / PP, the HP
+after a heal, badges, the whole battle replayed with every logged choice reproduced through the
+menus, faints, forced switches, the win message, effect hooks); doubles (layout, target rules,
+back between slots, `switch 4, pass`, `move 4 1 terastallize, move 2 2`, whole battle); mega,
+Z-Move (Z names, moves without one disabled), Dynamax (G-Max and Max Move names), Tera in singles
+and doubles; cancel, rejected choice, Run; mouse click, pad A / B / D-pad; timed playback (tweens
+reach the exact HP); playing as p2; no orphan nodes after freeing every scene.
+`tests/battle/scene_lib/capture_battle_scene.gd` renders screenshots (needs a display).
