@@ -6,10 +6,10 @@ var this_first: bool = true
 var owner: Object
 
 
-func _init(c: Callable = Callable(), with_this: bool = true) -> void:
-	callable = c
+func _init(function: Callable = Callable(), with_this: bool = true) -> void:
+	callable = function
 	this_first = with_this
-	owner = c.get_object()
+	owner = function.get_object()
 
 
 func invoke(this_arg: Variant, args: Array) -> Variant:

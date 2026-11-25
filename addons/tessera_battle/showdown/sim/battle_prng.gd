@@ -5,7 +5,7 @@ const NONCE: PackedByteArray = [76, 105, 98, 115, 111, 100, 105, 117, 109, 68, 8
 const GEN5_A: int = 0x5D588B656C078965
 const GEN5_C: int = 0x00269EC3
 
-var starting_seed: String
+var starting_seed: String = ""
 var _mode: String = ""
 var _sodium_seed: PackedByteArray = PackedByteArray()
 var _gen5_seed: int = 0
@@ -33,7 +33,7 @@ func set_seed(seed: String) -> void:
 		var parts: PackedStringArray = seed.split(",")
 		_gen5_seed = _pack16([int(parts[0]), int(parts[1]), int(parts[2]), int(parts[3])])
 	else:
-		push_error("BattlePRNG: semilla no reconocida: " + seed)
+		push_error("BattlePRNG: unknown seed: " + seed)
 
 
 func get_seed() -> String:
@@ -77,7 +77,7 @@ func random_chance(numerator: int, denominator: int) -> bool:
 
 func sample(items: Array) -> Variant:
 	if items.is_empty():
-		push_error("BattlePRNG.sample: array vacío")
+		push_error("BattlePRNG.sample: empty array")
 		return null
 	return items[random_int(items.size())]
 

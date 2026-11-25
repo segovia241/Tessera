@@ -1,7 +1,7 @@
 class_name PSLazyTable
 extends RefCounted
 
-var _ids: Variant
+var _ids: Variant = null
 var _id_set: Dictionary = {}
 var _loader: Callable
 var _all_ids: Callable
@@ -58,7 +58,7 @@ func _js_del(k: Variant) -> void:
 
 
 func _js_keys() -> Array:
-	var exact: Variant = _ids is Array
+	var exact: bool = _ids is Array
 	if _ids == null:
 		_ids = _all_ids.call() if _all_ids.is_valid() else []
 		for id: Variant in _ids:

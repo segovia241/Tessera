@@ -44,9 +44,9 @@ static func entry_path(table_name: String, key: Variant) -> String:
 static func get_all_ids(table_name: String) -> PackedStringArray:
 	if not _ids.has(table_name):
 		var ids: PackedStringArray = PackedStringArray()
-		var dir: Variant = root.path_join(table_name)
+		var dir: String = root.path_join(table_name)
 		if DirAccess.dir_exists_absolute(dir):
-			for f: Variant in ResourceLoader.list_directory(dir):
+			for f: String in ResourceLoader.list_directory(dir):
 				if f.get_extension() in ["tres", "res"]:
 					ids.append(f.get_basename())
 		ids.sort()
@@ -56,8 +56,8 @@ static func get_all_ids(table_name: String) -> PackedStringArray:
 
 static func get_all(table_name: String) -> Array[BattleDexEntry]:
 	var out: Array[BattleDexEntry] = []
-	for id: Variant in get_all_ids(table_name):
-		var e: Variant = _fetch(table_name, id)
+	for id: String in get_all_ids(table_name):
+		var e: BattleDexEntry = _fetch(table_name, id)
 		if e != null:
 			out.append(e)
 	return out
@@ -88,7 +88,7 @@ static func _fetch(table_name: String, key: Variant) -> BattleDexEntry:
 	var id: String = BattleUtils.to_id(key)
 	if id.is_empty():
 		return null
-	var path: Variant = entry_path(table_name, id)
+	var path: String = entry_path(table_name, id)
 	if not ResourceLoader.exists(path):
 		return null
 	var entry: BattleDexEntry = load(path) as BattleDexEntry

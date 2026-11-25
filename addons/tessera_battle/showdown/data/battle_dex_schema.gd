@@ -46,7 +46,7 @@ const REQUIRED: Dictionary = {
 const FORMATS_DATA_FIELDS: Dictionary = {"tier": "tier", "doublesTier": "doubles_tier", "natDexTier": "nat_dex_tier"}
 const BASE_FIELDS: Dictionary = {"name": "name", "num": "num", "gen": "gen", "isNonstandard": "is_nonstandard"}
 
-const SCRIPTS: Variant = {
+const SCRIPTS: Dictionary[String, String] = {
 	"types": "res://addons/tessera_battle/showdown/data/battle_type.gd",
 	"natures": "res://addons/tessera_battle/showdown/data/battle_nature.gd",
 	"abilities": "res://addons/tessera_battle/showdown/data/battle_ability.gd",
@@ -92,7 +92,7 @@ static func _generic_in(res: Object, key: String, v: Variant, events: Dictionary
 		if events.has(key) and not (v is Dictionary):
 			res.event_constants[StringName(key)] = v
 			return
-		for sfx: Variant in ["SubOrder", "Order", "Priority"]:
+		for sfx: String in ["SubOrder", "Order", "Priority"]:
 			if key.begins_with("on") and key.ends_with(sfx) and events.has(key.left(key.length() - sfx.length())) and (v is int or v is float) and float(v) == floorf(v):
 				res.event_priorities[StringName(key)] = int(v)
 				return
@@ -307,7 +307,7 @@ static func _special_in(table: String, kind: String, key: String, v: Variant, re
 				return true
 			return false
 	if kind.begins_with("boolString:"):
-		var prop: Variant = kind.substr(11)
+		var prop: String = kind.substr(11)
 		if v is bool and v:
 			res.set(prop, "true")
 			return true
@@ -418,12 +418,12 @@ static func _defaults_of(res: Object) -> Dictionary:
 	var base: Script = script
 	while base != null and not SCRIPTS.values().has(base.resource_path) and base.get_base_script() != null and base.resource_path.contains("/dex/"):
 		base = base.get_base_script()
-	var path: Variant = base.resource_path if base != null else ""
+	var path: String = base.resource_path if base != null else ""
 	if not _defaults.has(path):
 		var fresh: Object = base.new() if base != null else null
 		var d: Dictionary = {}
 		if fresh != null:
-			for p: Variant in fresh.get_property_list():
+			for p: Dictionary in fresh.get_property_list():
 				if int(p["usage"]) & PROPERTY_USAGE_SCRIPT_VARIABLE:
 					d[p["name"]] = fresh.get(p["name"])
 		_defaults[path] = d
@@ -489,7 +489,7 @@ static func _special_out(table: String, kind: String, key: String, res: Object, 
 		"flags":
 			if not res.flags.is_empty() or table == "moves" or table == "abilities":
 				var f: Dictionary = {}
-				for fl: Variant in res.flags:
+				for fl: String in res.flags:
 					f[fl] = 1
 				out[key] = f
 		"type":
@@ -581,7 +581,7 @@ static func _secondary_out(s: BattleSecondary) -> Dictionary:
 
 static func formats_data_out(res: BattleSpecies) -> Dictionary:
 	var d: Dictionary = {}
-	for k: Variant in FORMATS_DATA_FIELDS:
+	for k: String in FORMATS_DATA_FIELDS:
 		var v: String = res.get(FORMATS_DATA_FIELDS[k])
 		if not v.is_empty():
 			d[k] = v

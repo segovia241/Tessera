@@ -1,7 +1,7 @@
 class_name BattleItem
 extends BattleEventEffect
 
-@export_group("Tipo de objeto")
+@export_group("Item kind")
 @export var is_berry: bool = false
 @export var is_gem: bool = false
 @export var is_pokeball: bool = false
@@ -14,7 +14,7 @@ extends BattleEventEffect
 @export var natural_gift_power: int = 0
 @export var natural_gift_type: String = ""
 
-@export_group("Formas y mecánicas")
+@export_group("Forms and mechanics")
 @export var mega_stone: Dictionary[String, String] = {}
 @export var item_user: PackedStringArray = PackedStringArray()
 @export var forced_forme: String = ""

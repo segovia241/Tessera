@@ -3,7 +3,7 @@ extends BattleEventEffect
 
 const TARGETS: String = "normal,any,adjacentAlly,adjacentAllyOrSelf,adjacentFoe,allAdjacent,allAdjacentFoes,allies,allySide,allyTeam,foeSide,all,randomNormal,scripted,self"
 
-@export_group("Básico")
+@export_group("Basics")
 @export var type: BattleType
 @export_enum("Physical", "Special", "Status") var category: String = "Status"
 @export var base_power: int = 0
@@ -16,7 +16,7 @@ const TARGETS: String = "normal,any,adjacentAlly,adjacentAllyOrSelf,adjacentFoe,
 @export var flags: PackedStringArray = PackedStringArray()
 @export var crit_ratio: int = 1
 
-@export_group("Efectos")
+@export_group("Effects")
 @export var secondaries: Array[BattleSecondary] = []
 @export_storage var single_secondary: bool = false
 @export var self_effect: BattleSecondary

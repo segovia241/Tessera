@@ -15,7 +15,7 @@ static func deepFreeze(obj: Variant) -> Variant:
 
 
 static func splitFirst(s: Variant, delimiter: Variant, limit: Variant = 1) -> Array:
-	var text: Variant = JS.string(s)
+	var text: String = JS.string(s)
 	var out: Array = []
 	var n: int = int(JS.to_num(limit))
 	while out.size() < n:
@@ -51,8 +51,8 @@ static func clampIntRange(num: Variant, min_v: Variant = null, max_v: Variant = 
 
 
 static func levenshtein(s: String, t: String, l: Variant = 0) -> int:
-	var n: Variant = s.length()
-	var m: Variant = t.length()
+	var n: int = s.length()
+	var m: int = t.length()
 	if n == 0:
 		return m
 	if m == 0:
@@ -60,21 +60,21 @@ static func levenshtein(s: String, t: String, l: Variant = 0) -> int:
 	if JS.truthy(l) and absi(m - n) > int(l):
 		return absi(m - n)
 	var d: Array = []
-	for i: Variant in n + 1:
+	for i: int in n + 1:
 		var row: Array = []
 		row.resize(m + 1)
 		d.append(row)
-	for i: Variant in n + 1:
+	for i: int in n + 1:
 		d[i][0] = i
-	for j: Variant in m + 1:
+	for j: int in m + 1:
 		d[0][j] = j
 	for i: int in range(1, n + 1):
-		var si: Variant = s[i - 1]
+		var si: String = s[i - 1]
 		for j: int in range(1, m + 1):
 			if i == j and d[i][j] > 4:
 				return n
-			var tj: Variant = t[j - 1]
-			var cost: Variant = 0 if si == tj else 1
+			var tj: String = t[j - 1]
+			var cost: int = 0 if si == tj else 1
 			var mi: int = d[i - 1][j] + 1
 			var b: int = d[i][j - 1] + 1
 			var c: int = d[i - 1][j - 1] + cost

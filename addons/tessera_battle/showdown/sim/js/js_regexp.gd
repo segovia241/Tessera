@@ -19,9 +19,9 @@ func _init(pattern: String = "", f: String = "") -> void:
 	if f.contains("s"):
 		prefix += "s"
 	_re = RegEx.new()
-	var err: Variant = _re.compile(("(?%s)" % prefix if not prefix.is_empty() else "") + _to_pcre(pattern))
+	var err: Error = _re.compile(("(?%s)" % prefix if not prefix.is_empty() else "") + _to_pcre(pattern))
 	if err != OK:
-		push_error("RegExp inválida: /%s/%s" % [pattern, f])
+		push_error("Invalid RegExp: /%s/%s" % [pattern, f])
 
 
 func test(s: Variant) -> bool:
@@ -29,12 +29,12 @@ func test(s: Variant) -> bool:
 
 
 func exec(s: Variant) -> Variant:
-	var m: Variant = _re.search(JS.string(s))
+	var m: RegExMatch = _re.search(JS.string(s))
 	if m == null:
 		return JS.NULL
 	var out: Array = []
-	for i: Variant in m.get_group_count() + 1:
-		var g: Variant = m.get_string(i)
+	for i: int in m.get_group_count() + 1:
+		var g: String = m.get_string(i)
 		out.append(g if m.get_start(i) >= 0 else null)
 	return out
 
@@ -43,7 +43,7 @@ func match_all(s: Variant) -> Variant:
 	if not global:
 		return exec(s)
 	var out: Array = []
-	for m: Variant in _re.search_all(JS.string(s)):
+	for m: RegExMatch in _re.search_all(JS.string(s)):
 		out.append(m.get_string())
 	return out if not out.is_empty() else JS.NULL
 
@@ -56,13 +56,13 @@ func replace(s: String, replacement: Variant) -> String:
 		out += s.substr(last, m.get_start() - last)
 		if replacement is Callable or replacement is JSFunction:
 			var args: Array = []
-			for i: Variant in m.get_group_count() + 1:
+			for i: int in m.get_group_count() + 1:
 				args.append(m.get_string(i))
 			args.append(m.get_start())
 			args.append(s)
 			out += JS.string(JS.call_fn(replacement, null, args))
 		else:
-			var r: Variant = JS.string(replacement)
+			var r: String = JS.string(replacement)
 			r = r.replace("$&", m.get_string())
 			for i: int in range(m.get_group_count(), 0, -1):
 				r = r.replace("$%d" % i, m.get_string(i))
@@ -84,20 +84,20 @@ func split(s: String) -> Array:
 
 
 static func _to_pcre(p: String) -> String:
-	var re: Variant = RegEx.create_from_string("\\\\u\\{([0-9a-fA-F]+)\\}|\\\\u([0-9a-fA-F]{4})")
+	var re: RegEx = RegEx.create_from_string("\\\\u\\{([0-9a-fA-F]+)\\}|\\\\u([0-9a-fA-F]{4})")
 	var out: String = ""
 	var last: int = 0
-	for m: Variant in re.search_all(p):
-		var start: Variant = m.get_start()
+	for m: RegExMatch in re.search_all(p):
+		var start: int = m.get_start()
 		var backslashes: int = 0
-		var k: Variant = start - 1
+		var k: int = start - 1
 		while k >= 0 and p[k] == "\\":
 			backslashes += 1
 			k -= 1
 		if backslashes % 2 == 1:
 			continue
 		out += p.substr(last, start - last)
-		var hex: Variant = m.get_string(1) if m.get_string(1) != "" else m.get_string(2)
+		var hex: String = m.get_string(1) if m.get_string(1) != "" else m.get_string(2)
 		out += "\\x{%s}" % hex
 		last = m.get_end()
 	return out + p.substr(last)

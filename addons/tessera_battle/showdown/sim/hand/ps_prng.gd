@@ -62,8 +62,8 @@ func sample(items: Array) -> Variant:
 
 
 func shuffle(items: Array, start: Variant = 0, end: Variant = null) -> void:
-	var s: Variant = int(JS.to_num(start)) if start != null else 0
-	var e: Variant = items.size() if end == null else int(JS.to_num(end))
+	var s: int = int(JS.to_num(start)) if start != null else 0
+	var e: int = items.size() if end == null else int(JS.to_num(end))
 	while s < e - 1:
 		var next_index: int = random(s, e)
 		if s != next_index:

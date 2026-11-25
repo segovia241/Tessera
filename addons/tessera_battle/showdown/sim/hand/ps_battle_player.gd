@@ -14,15 +14,15 @@ func _init(playerStream: Variant = null, debug_: Variant = null) -> void:
 
 
 func receive(chunk: Variant = null) -> void:
-	for line: Variant in JS.string(chunk).split("\n"):
+	for line: String in JS.string(chunk).split("\n"):
 		receiveLine(line)
 
 
 func receiveLine(line: Variant = null) -> void:
-	var l: Variant = JS.string(line)
+	var l: String = JS.string(line)
 	if not l.begins_with("|"):
 		return
-	var parts: Variant = PSUtils.splitFirst(l.substr(1), "|")
+	var parts: Array = PSUtils.splitFirst(l.substr(1), "|")
 	if parts[0] == "request":
 		receiveRequest(JS.json_parse(parts[1]))
 		return

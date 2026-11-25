@@ -19,7 +19,7 @@ static func to_id(text: Variant) -> String:
 		return ""
 
 	var out: String = ""
-	for ch: Variant in (text as String).to_lower():
+	for ch: String in (text as String).to_lower():
 		if (ch >= "a" and ch <= "z") or (ch >= "0" and ch <= "9"):
 			out += ch
 	return out

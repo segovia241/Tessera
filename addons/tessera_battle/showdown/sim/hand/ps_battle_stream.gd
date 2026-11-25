@@ -8,9 +8,9 @@ var output: Array = []
 
 
 func write(chunk: String) -> void:
-	for line: Variant in chunk.split("\n"):
+	for line: String in chunk.split("\n"):
 		if line.begins_with(">"):
-			var parts: Variant = PSUtils.splitFirst(line.substr(1), " ")
+			var parts: Array = PSUtils.splitFirst(line.substr(1), " ")
 			_write_line(parts[0], parts[1])
 	if battle != null:
 		battle.sendUpdates()
@@ -25,11 +25,11 @@ func _push(type: String, data: Variant) -> void:
 func _write_line(type: String, msg: String) -> void:
 	match type:
 		"start":
-			var options: Variant = JS.json_parse(msg)
+			var options: Dictionary = JS.json_parse(msg)
 			options["send"] = func(t: Variant, data: Variant) -> void: _push(JS.string(t), data)
 			battle = PSBattle.new(options)
 		"player":
-			var parts: Variant = PSUtils.splitFirst(msg, " ")
+			var parts: Array = PSUtils.splitFirst(msg, " ")
 			battle.setPlayer(parts[0], JS.json_parse(parts[1]))
 		"p1", "p2", "p3", "p4":
 			if msg == "undo":
@@ -51,7 +51,7 @@ func _write_line(type: String, msg: String) -> void:
 		"tiebreak":
 			battle.tiebreak()
 		_:
-			push_warning("PSBattleStream: comando no soportado: " + type)
+			push_warning("PSBattleStream: unsupported command: " + type)
 
 
 func get_log() -> Array:

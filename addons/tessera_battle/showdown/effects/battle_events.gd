@@ -448,7 +448,7 @@ static func method_name(event: StringName) -> StringName:
 
 static func is_method(method: StringName) -> bool:
 	if _methods.is_empty():
-		for k: Variant in METHODS:
+		for k: StringName in METHODS:
 			_methods[METHODS[k]] = k
 	return _methods.has(method)
 

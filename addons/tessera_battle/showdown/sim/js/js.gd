@@ -10,21 +10,21 @@ static var _json_cache: Dictionary = {}
 
 
 static func require(path: Variant) -> Variant:
-	var p: Variant = string(path).trim_suffix(".ts").trim_suffix(".js")
+	var p: String = string(path).trim_suffix(".ts").trim_suffix(".js")
 	if modules.has(p):
 		return modules[p]
 	if p.ends_with(".json"):
 		if not _json_cache.has(p):
-			var text: Variant = FileAccess.get_file_as_string("res://addons/tessera_battle/showdown/data/showdown".path_join(p))
+			var text: String = FileAccess.get_file_as_string("res://addons/tessera_battle/showdown/data/showdown".path_join(p))
 			if text.is_empty():
-				throw_error("require: no existe " + p)
+				throw_error("require: missing file " + p)
 				return NULL
 			_json_cache[p] = json_parse(text)
 		return _json_cache[p]
 	var m: Variant = PSRequireRegistry.module(p)
 	if m != null:
 		return m
-	throw_error("require: módulo no portado: " + p)
+	throw_error("require: module not ported: " + p)
 	return NULL
 
 
@@ -59,8 +59,8 @@ static func deep_equal(a: Variant, b: Variant, _memo: Array = []) -> bool:
 				return false
 			if _in_memo(_memo, a, b):
 				return true
-			var ka: Variant = keys(a)
-			var kb: Variant = keys(b)
+			var ka: Array = keys(a)
+			var kb: Array = keys(b)
 			if ka.size() != kb.size():
 				return false
 			_memo.append([a, b])
@@ -125,8 +125,8 @@ static func truthy(v: Variant) -> bool:
 
 
 static func seq(a: Variant, b: Variant) -> bool:
-	var ta: Variant = typeof(a)
-	var tb: Variant = typeof(b)
+	var ta: int = typeof(a)
+	var tb: int = typeof(b)
 	if ta == tb:
 		match ta:
 			TYPE_OBJECT, TYPE_ARRAY, TYPE_DICTIONARY:
@@ -158,12 +158,12 @@ static func leq(a: Variant, b: Variant) -> bool:
 
 
 static func is_number(v: Variant) -> bool:
-	var t: Variant = typeof(v)
+	var t: int = typeof(v)
 	return t == TYPE_INT or t == TYPE_FLOAT
 
 
 static func is_string(v: Variant) -> bool:
-	var t: Variant = typeof(v)
+	var t: int = typeof(v)
 	return t == TYPE_STRING or t == TYPE_STRING_NAME
 
 
@@ -223,7 +223,7 @@ static func to_num(v: Variant) -> Variant:
 		TYPE_PACKED_BYTE_ARRAY:
 			return 0
 		TYPE_STRING, TYPE_STRING_NAME:
-			var s: Variant = String(v).strip_edges()
+			var s: String = String(v).strip_edges()
 			if s.is_empty():
 				return 0
 			if s.is_valid_int():
@@ -239,7 +239,7 @@ static func to_num(v: Variant) -> Variant:
 
 
 static func parse_int(v: Variant, radix: int = 10) -> Variant:
-	var s: Variant = string(v).strip_edges()
+	var s: String = string(v).strip_edges()
 	var sign: int = 1
 	if s.begins_with("-"):
 		sign = -1
@@ -247,7 +247,7 @@ static func parse_int(v: Variant, radix: int = 10) -> Variant:
 	elif s.begins_with("+"):
 		s = s.substr(1)
 	var digits: String = ""
-	for ch: Variant in s:
+	for ch: String in s:
 		var d: int = "0123456789abcdefghijklmnopqrstuvwxyz".find(ch.to_lower())
 		if d < 0 or d >= radix:
 			break
@@ -258,12 +258,12 @@ static func parse_int(v: Variant, radix: int = 10) -> Variant:
 
 
 static func parse_float(v: Variant) -> Variant:
-	var s: Variant = string(v).strip_edges()
+	var s: String = string(v).strip_edges()
 	var end: int = 0
 	var seen_dot: bool = false
 	var seen_digit: bool = false
 	while end < s.length():
-		var c: Variant = s[end]
+		var c: String = s[end]
 		if c >= "0" and c <= "9":
 			seen_digit = true
 		elif c == "." and not seen_dot:
@@ -337,12 +337,12 @@ static func to_uint32(v: Variant) -> int:
 	var f: float = float(to_num(v))
 	if is_nan(f) or is_inf(f):
 		return 0
-	var i: Variant = int(f) if absf(f) < _INT_LIMIT else int(fmod(f, 4294967296.0))
+	var i: int = int(f) if absf(f) < _INT_LIMIT else int(fmod(f, 4294967296.0))
 	return i & 0xFFFFFFFF
 
 
 static func to_int32(v: Variant) -> int:
-	var u: Variant = to_uint32(v)
+	var u: int = to_uint32(v)
 	return u - 0x100000000 if u >= 0x80000000 else u
 
 
@@ -406,13 +406,13 @@ static func num_to_str(f: float) -> String:
 		return "Infinity" if f > 0 else "-Infinity"
 	if f == floorf(f) and absf(f) < 1e21:
 		return String.num_int64(int(f)) if absf(f) < _INT_LIMIT else String.num(f, 0)
-	var s: Variant = var_to_str(f)
+	var s: String = var_to_str(f)
 	if s.contains("e"):
-		var a: Variant = absf(f)
+		var a: float = absf(f)
 		if a >= 1e-6 and a < 1e21:
 			s = String.num(f, 20).rstrip("0").trim_suffix(".")
 		else:
-			var parts: Variant = s.split("e")
+			var parts: PackedStringArray = s.split("e")
 			var ex: int = int(parts[1])
 			s = parts[0] + "e" + ("+" if ex >= 0 else "-") + string(absi(ex))
 	return s
@@ -428,7 +428,7 @@ static func to_upper(s: Variant) -> String:
 
 static func str_slice(s: Variant, start: Variant = 0, end: Variant = null) -> String:
 	var t: String = String(s)
-	var r: Variant = _range(t.length(), start, end)
+	var r: Array = _range(t.length(), start, end)
 	return t.substr(r[0], maxi(0, r[1] - r[0]))
 
 
@@ -437,16 +437,16 @@ static func substr(s: Variant, start: Variant = 0, length: Variant = null) -> St
 	var a: int = int(to_num(start))
 	if a < 0:
 		a = maxi(0, t.length() + a)
-	var n: Variant = t.length() - a if length == null else int(to_num(length))
+	var n: int = t.length() - a if length == null else int(to_num(length))
 	return t.substr(a, maxi(0, n))
 
 
 static func substring(s: Variant, start: Variant = 0, end: Variant = null) -> String:
 	var t: String = String(s)
-	var a: Variant = clampi(int(to_num(start)) if not is_nan_(start) else 0, 0, t.length())
-	var b: Variant = t.length() if end == null else clampi(int(to_num(end)) if not is_nan_(end) else 0, 0, t.length())
+	var a: int = clampi(int(to_num(start)) if not is_nan_(start) else 0, 0, t.length())
+	var b: int = t.length() if end == null else clampi(int(to_num(end)) if not is_nan_(end) else 0, 0, t.length())
 	if a > b:
-		var tmp: Variant = a
+		var tmp: int = a
 		a = b
 		b = tmp
 	return t.substr(a, b - a)
@@ -473,22 +473,22 @@ static func from_char_code(...codes: Array) -> String:
 
 static func str_index_of(s: Variant, sub: Variant, from: Variant = 0) -> int:
 	var t: String = String(s)
-	var start: Variant = clampi(int(to_num(from)), 0, t.length())
-	var needle: Variant = string(sub)
+	var start: int = clampi(int(to_num(from)), 0, t.length())
+	var needle: String = string(sub)
 	if needle.is_empty():
 		return start
 	return t.find(needle, start)
 
 
 static func str_last_index_of(s: Variant, sub: Variant) -> int:
-	var needle: Variant = string(sub)
+	var needle: String = string(sub)
 	if needle.is_empty():
 		return String(s).length()
 	return String(s).rfind(needle)
 
 
 static func str_includes(s: Variant, sub: Variant) -> bool:
-	var needle: Variant = string(sub)
+	var needle: String = string(sub)
 	return needle.is_empty() or String(s).contains(needle)
 
 
@@ -514,7 +514,7 @@ static func trim_end(s: Variant) -> String:
 
 static func pad_start(s: Variant, n: Variant, fill: Variant = " ") -> String:
 	var t: String = String(s)
-	var f: Variant = string(fill)
+	var f: String = string(fill)
 	while t.length() < int(to_num(n)) and not f.is_empty():
 		t = f + t
 	return t.right(maxi(int(to_num(n)), String(s).length())) if t.length() > int(to_num(n)) else t
@@ -522,7 +522,7 @@ static func pad_start(s: Variant, n: Variant, fill: Variant = " ") -> String:
 
 static func pad_end(s: Variant, n: Variant, fill: Variant = " ") -> String:
 	var t: String = String(s)
-	var f: Variant = string(fill)
+	var f: String = string(fill)
 	while t.length() < int(to_num(n)) and not f.is_empty():
 		t += f
 	return t.left(maxi(int(to_num(n)), String(s).length()))
@@ -540,10 +540,10 @@ static func split(s: Variant, sep: Variant = null, limit: Variant = null) -> Arr
 	elif sep is JSRegExp:
 		out = (sep as JSRegExp).split(t)
 	elif string(sep).is_empty():
-		for ch: Variant in t:
+		for ch: String in t:
 			out.append(ch)
 	else:
-		for p: Variant in t.split(string(sep)):
+		for p: String in t.split(string(sep)):
 			out.append(p)
 	if limit != null:
 		out = out.slice(0, int(to_num(limit)))
@@ -554,8 +554,8 @@ static func replace(s: Variant, pattern: Variant, replacement: Variant) -> Strin
 	var t: String = String(s)
 	if pattern is JSRegExp:
 		return (pattern as JSRegExp).replace(t, replacement)
-	var p: Variant = string(pattern)
-	var i: Variant = t.find(p)
+	var p: String = string(pattern)
+	var i: int = t.find(p)
 	if i < 0:
 		return t
 	var rep: String = string(call_fn(replacement, null, [p, i, t])) if _is_fn(replacement) else string(replacement).replace("$&", p)
@@ -601,11 +601,11 @@ static func getp(o: Variant, k: Variant) -> Variant:
 			if typeof(k) == TYPE_INT or typeof(k) == TYPE_FLOAT:
 				var i: int = int(k)
 				return o[i] if i >= 0 and i < o.size() else null
-			var ks: Variant = string(k)
+			var ks: String = string(k)
 			if ks == "length":
 				return o.size()
 			if ks.is_valid_int():
-				var j: Variant = ks.to_int()
+				var j: int = ks.to_int()
 				return o[j] if j >= 0 and j < o.size() else null
 			return null
 		TYPE_STRING, TYPE_STRING_NAME:
@@ -646,12 +646,12 @@ static func ctor_fields(o: Object) -> Dictionary:
 
 
 static func has_prop(o: Object, k: String) -> bool:
-	var s: Variant = o.get_script()
+	var s: Script = o.get_script()
 	var cache_key: Variant = s if s != null else o.get_class()
 	var props: Variant = _prop_cache.get(cache_key)
 	if props == null:
 		props = {}
-		for p: Variant in o.get_property_list():
+		for p: Dictionary in o.get_property_list():
 			props[p["name"]] = true
 		_prop_cache[cache_key] = props
 	return props.has(k)
@@ -698,7 +698,7 @@ static func setp(o: Variant, k: Variant, v: Variant) -> Variant:
 				if dyn is Dictionary:
 					dyn[ks] = v
 				else:
-					_type_error("No se puede añadir la propiedad '%s' a %s" % [ks, o])
+					_type_error("Cannot add property '%s' to %s" % [ks, o])
 		TYPE_ARRAY:
 			if string(k) == "length":
 				o.resize(int(to_num(v)))
@@ -885,12 +885,12 @@ static func release() -> void:
 
 
 static func fit_args(c: Callable, args: Array) -> Array:
-	var limit: Variant = arg_limit(c)
+	var limit: int = arg_limit(c)
 	if limit < 0 or args.size() == limit:
 		return args
 	if args.size() > limit:
 		return args.slice(0, limit)
-	var out: Variant = args.duplicate()
+	var out: Array = args.duplicate()
 	out.resize(limit)
 	return out
 
@@ -902,12 +902,12 @@ static func arg_limit(c: Callable) -> int:
 	if obj == null:
 		return -1
 	var script: Variant = obj.get_script() if not (obj is Script) else obj
-	var key: Variant = "%s:%s" % [script.resource_path if script != null else obj.get_class(), c.get_method()]
+	var key: String = "%s:%s" % [script.resource_path if script != null else obj.get_class(), c.get_method()]
 	if _arg_cache.has(key):
 		return _arg_cache[key]
-	var n: Variant = c.get_argument_count()
+	var n: int = c.get_argument_count()
 	var methods: Array = (script as Script).get_script_method_list() if script is Script else obj.get_method_list()
-	for m: Variant in methods:
+	for m: Dictionary in methods:
 		if m["name"] == c.get_method():
 			if int(m["flags"]) & METHOD_FLAG_VARARG:
 				n = -1
@@ -925,7 +925,7 @@ static func _type_error(msg: String) -> void:
 
 
 static func _where() -> String:
-	for fr: Variant in get_stack():
+	for fr: Dictionary in get_stack():
 		var src: String = fr["source"]
 		if not src.ends_with("/js.gd") and not src.ends_with("/js_function.gd") and not src.ends_with("/js_map.gd"):
 			return " @ %s:%d %s" % [src.get_file(), fr["line"], fr["function"]]
@@ -936,14 +936,14 @@ static var errors: PackedStringArray = PackedStringArray()
 
 
 static func throw_error(msg: Variant) -> void:
-	var m: Variant = string(msg.get("message", "")) if msg is Dictionary else string(msg)
+	var m: String = string(msg.get("message", "")) if msg is Dictionary else string(msg)
 	errors.append(m)
 	push_error("Showdown Error: " + m + _where())
 
 
 static func _range(n: int, start: Variant, end: Variant) -> Array:
-	var a: Variant = 0 if start == null else int(to_num(start))
-	var b: Variant = n if end == null else int(to_num(end))
+	var a: int = 0 if start == null else int(to_num(start))
+	var b: int = n if end == null else int(to_num(end))
 	if a < 0:
 		a = maxi(0, n + a)
 	if b < 0:
@@ -963,19 +963,19 @@ static func unshift(arr: Array, items: Array) -> int:
 
 
 static func arr_slice(arr: Array, start: Variant = 0, end: Variant = null) -> Array:
-	var r: Variant = _range(arr.size(), start, end)
+	var r: Array = _range(arr.size(), start, end)
 	return arr.slice(r[0], r[1]) if r[1] > r[0] else []
 
 
 static func splice(arr: Array, start: Variant, delete_count: Variant = null, items: Array = []) -> Array:
-	var n: Variant = arr.size()
-	var a: Variant = int(to_num(start)) if start != null else 0
+	var n: int = arr.size()
+	var a: int = int(to_num(start)) if start != null else 0
 	if a < 0:
 		a = maxi(0, n + a)
 	a = mini(a, n)
-	var dc: Variant = n - a if delete_count == null else clampi(int(to_num(delete_count)), 0, n - a)
-	var removed: Variant = arr.slice(a, a + dc)
-	for i: Variant in dc:
+	var dc: int = n - a if delete_count == null else clampi(int(to_num(delete_count)), 0, n - a)
+	var removed: Array = arr.slice(a, a + dc)
+	for i: int in dc:
 		arr.remove_at(a)
 	for i: int in items.size():
 		arr.insert(a + i, items[i])
@@ -1083,7 +1083,7 @@ static func reduce(arr: Array, f: Variant, ...init: Array) -> Variant:
 
 
 static func concat(arr: Array, items: Array) -> Array:
-	var out: Variant = arr.duplicate()
+	var out: Array = arr.duplicate()
 	for it: Variant in items:
 		if it is Array:
 			out.append_array(it)
@@ -1137,7 +1137,7 @@ static func new_array(args: Array) -> Array:
 
 
 static func sort(arr: Array, cmp: Variant = null) -> Array:
-	var n: Variant = arr.size()
+	var n: int = arr.size()
 	if n < 2:
 		return arr
 	var undef_count: int = 0
@@ -1147,7 +1147,7 @@ static func sort(arr: Array, cmp: Variant = null) -> Array:
 			undef_count += 1
 		else:
 			items.append(x)
-	var sorted: Variant = _merge_sort(items, cmp)
+	var sorted: Array = _merge_sort(items, cmp)
 	for i: int in sorted.size():
 		arr[i] = sorted[i]
 	for i: int in range(sorted.size(), n):
@@ -1165,9 +1165,9 @@ static func _less_eq(a: Variant, b: Variant, cmp: Variant) -> bool:
 static func _merge_sort(items: Array, cmp: Variant) -> Array:
 	if items.size() <= 1:
 		return items
-	var mid: Variant = items.size() / 2
-	var left: Variant = _merge_sort(items.slice(0, mid), cmp)
-	var right: Variant = _merge_sort(items.slice(mid), cmp)
+	var mid: int = items.size() / 2
+	var left: Array = _merge_sort(items.slice(0, mid), cmp)
+	var right: Array = _merge_sort(items.slice(mid), cmp)
 	var out: Array = []
 	var i: int = 0
 	var j: int = 0
@@ -1193,7 +1193,7 @@ static func iter(v: Variant) -> Array:
 			return v
 		TYPE_STRING, TYPE_STRING_NAME:
 			var out: Array = []
-			for ch: Variant in String(v):
+			for ch: String in String(v):
 				out.append(ch)
 			return out
 		TYPE_OBJECT:
@@ -1221,7 +1221,7 @@ static func keys(o: Variant) -> Array:
 			if o.has_method(&"_js_keys"):
 				return o.call(&"_js_keys")
 			var out: Array = []
-			for p: Variant in o.get_property_list():
+			for p: Dictionary in o.get_property_list():
 				if int(p["usage"]) & PROPERTY_USAGE_SCRIPT_VARIABLE and not String(p["name"]).begins_with("_") and o.get(p["name"]) != null:
 					out.append(p["name"])
 			var dyn: Variant = o.get(&"_dyn")
@@ -1237,7 +1237,7 @@ static func _order_keys(ks: Array) -> Array:
 	var ints: Array = []
 	var rest: Array = []
 	for k: Variant in ks:
-		var s: Variant = string(k)
+		var s: String = string(k)
 		if s.is_valid_int() and int(s) >= 0 and string(int(s)) == s:
 			ints.append(s)
 		else:
@@ -1321,7 +1321,7 @@ static func deep_clone(v: Variant) -> Variant:
 			PSObject._skip_init = true
 			var copy: PSObject = (v as PSObject).get_script().new()
 			PSObject._skip_init = false
-			for p: Variant in v.get_property_list():
+			for p: Dictionary in v.get_property_list():
 				if int(p["usage"]) & PROPERTY_USAGE_SCRIPT_VARIABLE:
 					copy.set(p["name"], deep_clone(v.get(p["name"])))
 			return copy
@@ -1349,7 +1349,7 @@ static func _json(v: Variant, ind: String, cur: String) -> String:
 		TYPE_ARRAY:
 			if v.is_empty():
 				return "[]"
-			var nxt: Variant = cur + ind
+			var nxt: String = cur + ind
 			var parts: PackedStringArray = PackedStringArray()
 			for x: Variant in v:
 				parts.append("null" if (x == null or x is Callable or x is JSFunction) else _json(x, ind, nxt))
@@ -1359,7 +1359,7 @@ static func _json(v: Variant, ind: String, cur: String) -> String:
 		TYPE_OBJECT, TYPE_DICTIONARY:
 			if typeof(v) == TYPE_OBJECT and v != null and v.has_method(&"toJSON"):
 				return _json(v.toJSON(), ind, cur)
-			var nxt2: Variant = cur + ind
+			var nxt2: String = cur + ind
 			var parts2: PackedStringArray = PackedStringArray()
 			for k: Variant in keys(v):
 				var val: Variant = getp(v, k)
