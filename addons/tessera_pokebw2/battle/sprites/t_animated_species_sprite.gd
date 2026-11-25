@@ -71,6 +71,13 @@ func visible_size() -> Vector2:
 	return Vector2(sheet.used.size) * scale
 
 
+## The box the Pokémon uses over its whole animation, in this node's coordinates.
+func used_rect() -> Rect2:
+	if sheet == null:
+		return get_rect()
+	return Rect2(offset + Vector2(sheet.used.position), Vector2(sheet.used.size))
+
+
 ## Center of the visible Pokémon, in the parent's coordinates.
 func visible_center() -> Vector2:
 	if sheet == null:

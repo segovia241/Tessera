@@ -31,6 +31,7 @@ func run() -> void:
 	var orphans_before: int = int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
 	await _test_no_tool_scripts()
 	await _test_editor_state()
+	await _test_sprite_placement()
 	await _test_singles()
 	await _test_doubles()
 	await _test_mechanics()
@@ -160,6 +161,54 @@ func _check_no_overlap(scene: TBattleScene, layout: TBattleLayout) -> void:
 				continue
 			var sprite: Rect2 = other.sprite.get_global_transform() * other.sprite.get_rect()
 			check(not box.intersects(sprite), "%s/%s HP box clear of the foe sprite %s (%s, %s)" % [layout.name, slot.name, other.name, str(box), str(sprite)])
+
+
+func _overlap(a: Rect2, b: Rect2) -> float:
+	var inside: Rect2 = a.intersection(b)
+	return inside.get_area() if inside.has_area() else 0.0
+
+
+func _test_sprite_placement() -> void:
+	var rig: Rig = _rig("")
+	var scene: TBattleScene = rig.scene
+	await process_frame
+	var species: PackedStringArray = PackedStringArray(["Pikachu", "Charizard", "Charizard-Mega-X", "Charizard-Gmax",
+		"Lucario", "Lucario-Mega", "Eevee", "Eevee-Gmax", "Pikachu-Gmax", "Gengar-Gmax", "Lapras-Gmax", "Snorlax-Gmax", "Blissey"])
+	for layout: TBattleLayout in scene.layouts:
+		for other: TBattleLayout in scene.layouts:
+			other.set_shown(other == layout)
+		await process_frame
+		var rects: Dictionary[TBattleSlot, Array] = {}
+		for slot: TBattleSlot in layout.slots():
+			var list: Array[Rect2] = []
+			for name: String in species:
+				slot.set_sheet(scene.sprite_provider.sheet(name, slot.near), Color.WHITE)
+				slot.reset_sprite()
+				var rect: Rect2 = slot.visible_rect()
+				list.append(rect)
+				check(rect.position.y >= 0.0 and rect.position.x >= 0.0 and rect.end.x <= 640.0, "%s/%s: %s inside the screen (%s)" % [layout.name, slot.name, name, str(rect)])
+			rects[slot] = list
+		for slot: TBattleSlot in layout.slots():
+			for i: int in species.size():
+				var rect: Rect2 = rects[slot][i]
+				for other: TBattleSlot in layout.slots():
+					var box: Rect2 = other.hp_box.get_global_rect()
+					if not (slot.near and other.near):
+						var share: float = _overlap(rect, box) / box.get_area()
+						check(share <= 0.05, "%s/%s: %s clear of %s's HP box (%.0f %%)" % [layout.name, slot.name, species[i], other.name, share * 100.0])
+					if other == slot or (not slot.near and not other.near) or (not slot.near and other.near):
+						continue
+					var worst: float = 0.0
+					for j: int in species.size():
+						var against: Rect2 = rects[other][j]
+						worst = maxf(worst, _overlap(rect, against) / minf(rect.get_area(), against.get_area()))
+					var limit: float = 0.12 if other.near else 0.08
+					check(worst <= limit, "%s/%s: %s does not cover %s (worst %.0f %%)" % [layout.name, slot.name, species[i], other.name, worst * 100.0])
+		for slot: TBattleSlot in layout.slots():
+			slot.clear()
+	scene.layouts[0].set_shown(true)
+	scene.layouts[1].set_shown(false)
+	await _free(rig)
 
 
 func _test_singles() -> void:
