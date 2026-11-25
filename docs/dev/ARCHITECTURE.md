@@ -32,6 +32,7 @@ Godot editor.
 | `addons/tessera_runtime/i18n/` | Runtime translations (`runtime.csv`: `keys,en,es`) and `TLocale` (language choice) | yes |
 | `addons/tessera_runtime/net/sync/` | Multiplayer above the transport: `TNetSession`, `TNetWorldSync` (actor replication), `TNetCodec` | yes |
 | `addons/tessera_runtime/net/transport/` | Transports and what they need: `TNetTransport`, ENet, WebRTC, the in-memory loopback, invite codes, signaling, port mappers | yes |
+| `addons/tessera_runtime/save/` | Save slots: `TSave`, `TSaveSection`, `TGameState` (flags, vars, play time, location), `TSaveFile` | yes |
 | `addons/tessera_runtime/nodes/` | Scene nodes that wrap the core: `TesseraMap`, `TesseraActor`, `TesseraPlayer`, `TesseraNetwork` | yes |
 | `addons/tessera_runtime/ui/` | In-game UI built from plain controls: runtime theme (`TRuntimeTheme`), HD render mode (`TesseraWorldView`), `TesseraMultiplayerMenu`, `TesseraNameTags`, `TesseraControlsMenu` and its `TControllerDiagram` | yes |
 | `addons/tessera_ui/` | UI component library and theme of the app (`components/`, `theme/`, `icons/`, `fonts/`, `t_ui.gd`) | no |
@@ -53,6 +54,7 @@ addons/tessera_runtime/
   i18n/            runtime translations and TLocale
   net/sync/        session, world sync, codec
   net/transport/   transport base, ENet, WebRTC, loopback, invite codes, signaling, port mappers
+  save/            TSave, TSaveSection, TGameState, TSaveFile
   nodes/           scene nodes: TesseraMap, TesseraActor, TesseraPlayer, TesseraNetwork
   ui/              in-game menus, name tags, controller diagram, runtime theme, HD world view
 addons/tessera_ui/
@@ -72,7 +74,7 @@ templates/game_base/
   maps/            demo map
   tilesets/        TileSets
 tests/
-  core/ input/ net/ ui/ app/   test_*.gd of each area
+  core/ input/ net/ save/ ui/ app/   test_*.gd of each area
   lib/             TTest, core fixtures, helper scripts run by tests
   fixtures/        test data
   manual/          opt-in tests that run_all.sh skips
@@ -226,6 +228,13 @@ language, else `en`), `load_once()`, `language_name(code) -> String` (native nam
 `LOCALE_NATIVE_NAME`; `""` gives the translated "System"). Switching emits
 `NOTIFICATION_TRANSLATION_CHANGED` through `TranslationServer.set_locale`. Games load it from
 `TesseraMap._ready()` (`load_once`), the app from `TesseraApp._ready()`. Details: `docs/dev/I18N.md`.
+
+### Save (`save/`)
+Static `TSave`, no autoload. Systems register a `TSaveSection` (`id`, `version`, `reset`, `write`,
+`read`, `migrate`, `summary`); `TGameState` (`tessera.state`) is always registered. Sections no
+system claims are kept and written back, so module saves load in builds without the module.
+`TesseraMap.build()` calls `TSave.map_started(map)` before `map_ready` (clears map flags, applies a
+pending Continue location). Details: `docs/dev/SAVE.md`.
 
 ## Multiplayer model
 

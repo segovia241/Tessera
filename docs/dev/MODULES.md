@@ -73,3 +73,12 @@ The module is a build-time choice, never a runtime switch. An exported build eit
 - Tessera ships no ROM extractor and no Nintendo assets. Game makers bring their own art and data
   through the generic importers; module data is never committed to `rpg` folders and never included
   in a build that does not enable the module.
+
+## Saves
+
+- A module stores its progress in its own `TSaveSection`s, registered with
+  `TSave.register_section` when the module starts; ids start with the module name
+  (`pokebw2.party`, `pokebw2.bag`, `pokebw2.pokedex`).
+- `rpg` never reads module sections. A save made with the module loads in a build without it:
+  the module sections are kept untouched and written back, and the module reads them again when it
+  is back. Details: `docs/dev/SAVE.md`.

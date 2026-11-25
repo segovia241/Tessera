@@ -70,6 +70,7 @@ func build() -> void:
 	_collect_actor_nodes(self, nodes)
 	for node: TesseraActor in nodes:
 		register_actor_node(node)
+	TSave.map_started(self)
 	map_ready.emit()
 
 

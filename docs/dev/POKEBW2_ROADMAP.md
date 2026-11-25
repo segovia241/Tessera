@@ -48,7 +48,7 @@
 - [ ] **M0-01 pokebw2 module skeleton** `bw2` `MUST`: create the module folders, export presets and an empty app module.
   - bw2: none · Nova: `scripts/nova_project_manager.gd`, `_templates/` (template archive) · deps: none · area: app, data/tools · size: S
   - test: `tests/app/test_modules_isolation.gd` (planned in MODULES.md) scans `rpg` sources for `pokebw2` references; both exports (`Tessera RPG`, `Tessera RPG + pokebw2`) build; deleting the module folders leaves `rpg` tests green.
-- [ ] **M0-02 Game state store** `rpg` `MUST`: flags, saved vars, per-script temporary work and per-map temporary flags.
+- [ ] **M0-02 Game state store** `rpg` `MUST` (flags, vars, map flags done in `TGameState`; script-local work waits for the script VM): flags, saved vars, per-script temporary work and per-map temporary flags.
   - bw2: `src/system/event_work.c`, `include/save/event_work.h`; work IDs `0x4000+` saved, `0x8000+` script-local (`docs/scripts.md`); `generated/flags.txt`, `generated/vars.txt` · Nova: `addons/nova_rpg/game/game_flags.gd`, `player_data.gd` · deps: none · area: core · size: S
   - test: set/get/clear; names map to ids; temporary flags reset on map load; serialize roundtrip.
 - [ ] **M0-03 Data registry and record formats** `rpg` (+`bw2` schemas) `MUST`: typed Godot `Resource` classes with stable string ids (`&"potion"`), a registry keyed by id, and loaders for JSON and CSV.
@@ -116,7 +116,7 @@
 - [ ] **M1-12 Place-name popup** `rpg` `NICE`: banner on zone entry, interrupted by another zone change.
   - bw2: `src/ov036/field_place_name.c`, `place_name_letter.c` · Nova: `addons/nova_rpg/rpg_map_name_popup.gd`, `docs/NOMBRE_LUGAR.md` · deps: M1-03 · area: ui · size: S
   - test: shows once per zone change; translated name from the game CSV.
-- [ ] **M1-13 Save and load v1** `rpg` `MUST`: one or more slots; sections registered by systems (M0-06); flags/vars, map, cell, facing, playtime; "Continue".
+- [ ] **M1-13 Save and load v1** `rpg` `MUST` (core done 2026-11-25: `TSave`, sections, backup, migration, kept module data, Continue location; save/continue screens remain): one or more slots; sections registered by systems (M0-06); flags/vars, map, cell, facing, playtime; "Continue".
   - bw2: `src/system/save_control.c` (`SaveControl_StartSave`, `SaveControl_ContinueSave`), `save_table.c`, `src/ov012/event_save.c`, `src/ov087/report.c`, `src/system/playtime.c` · Nova: `tpl/scripts/system/game_state.gd`, `tpl/scripts/ui/save/save_screen.gd` · deps: M0-02, X-01 · area: core, ui · size: M
   - test: roundtrip; loading an older version fixture migrates; a truncated file falls back to the backup; save on mobile app pause.
 - [ ] **M1-14 Title, new game, continue** `rpg` `MUST`: title screen, Continue / New Game / Options menu, game-defined new-game script.
