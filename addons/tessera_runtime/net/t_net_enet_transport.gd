@@ -98,7 +98,7 @@ func close() -> void:
 	_remove_mapping()
 
 
-func local_addresses() -> PackedStringArray:
+static func local_addresses() -> PackedStringArray:
 	var out := PackedStringArray()
 	for a: String in IP.get_local_addresses():
 		if a.contains(".") and not a.begins_with("127.") and not a.begins_with("169.254."):
@@ -224,7 +224,9 @@ static func _delete_mapping(u: UPNP, p_port: int) -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_PREDELETE:
-		_set_cancelled(true)
+		_mutex.lock()
+		_cancelled = true
+		_mutex.unlock()
 		if _thread != null and _thread.is_started():
 			_thread.wait_to_finish()
 		if _cleanup_thread != null and _cleanup_thread.is_started():

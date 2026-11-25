@@ -1,0 +1,326 @@
+class_name TesseraNetwork
+extends Node
+## Multiplayer for one TesseraMap. Host or join with ENet (LAN or internet by address) or WebRTC
+## (invite codes); other players appear on the map as ordinary actors and collide with the same
+## rules as NPCs. Place it anywhere in the map scene. It runs before the map every physics tick.
+## Without a UI it reads the command line: --host[=port], --join=address[:port], --name=Player.
+
+signal status_changed(text: String)
+signal session_started
+signal session_ended(reason: String)
+signal session_failed(reason: String)
+signal player_joined(peer_id: int, player_name: String)
+signal player_left(peer_id: int)
+signal remote_player_spawned(peer_id: int, node: TesseraActor)
+signal remote_player_despawned(peer_id: int)
+signal invite_code_ready(code: String)
+signal upnp_finished(mapped: bool, public_address: String, message: String)
+
+const ARG_HOST := "--host"
+const ARG_JOIN := "--join="
+const ARG_NAME := "--name="
+
+## Map to synchronize. Empty uses the closest TesseraMap above this node.
+@export var map: TesseraMap
+## Local player. Empty uses the first TesseraPlayer of the map.
+@export var player: TesseraPlayer
+## Only games with the same id can join each other. Empty uses the project name.
+@export var game_id: String = ""
+## Name shown to other players.
+@export var player_name: String = "Player"
+## Players allowed in a session, the host included.
+@export_range(2, 64) var max_players: int = 8
+## UDP port used when hosting or joining with ENet.
+@export_range(1024, 65535) var port: int = TNetEnetTransport.DEFAULT_PORT
+## When hosting with ENet, ask the router to open the port with UPnP.
+@export var use_upnp: bool = true
+## Character sheet of other players. Empty uses the local player's sheet.
+@export var remote_sheet: Texture2D
+## Host or join from the command line arguments after "--" when the map starts.
+@export var command_line: bool = true
+
+var session: TNetSession
+var sync: TNetWorldSync
+var transport: TNetTransport
+
+var _hosting: bool = false
+var _remote_nodes: Dictionary[int, TesseraActor] = {}
+
+
+func _init() -> void:
+	process_physics_priority = -1
+	session = TNetSession.new()
+	sync = TNetWorldSync.new(session)
+	sync.map_loader = load_map_world
+	session.started.connect(_on_started)
+	session.ended.connect(_on_ended)
+	session.failed.connect(_on_failed)
+	session.player_joined.connect(_on_player_joined)
+	session.player_left.connect(_on_player_left)
+	sync.player_spawned.connect(_on_player_spawned)
+	sync.player_despawned.connect(_on_player_despawned)
+
+
+func _ready() -> void:
+	if map == null:
+		var node: Node = get_parent()
+		while node != null and not (node is TesseraMap):
+			node = node.get_parent()
+		map = node as TesseraMap
+	if command_line and map != null:
+		if map.world != null:
+			_start_from_command_line.call_deferred()
+		else:
+			map.map_ready.connect(_start_from_command_line, CONNECT_ONE_SHOT)
+
+
+func _exit_tree() -> void:
+	leave()
+
+
+func _physics_process(_delta: float) -> void:
+	if transport != null:
+		transport.poll()
+	if session.is_active():
+		session.poll()
+		sync.pre_tick()
+
+
+func host_enet(p_port: int = -1) -> Error:
+	var t := TNetEnetTransport.new()
+	t.use_upnp = use_upnp
+	t.upnp_finished.connect(_on_upnp_finished)
+	return _start(t, true, func() -> Error: return t.host(p_port if p_port > 0 else port, max_players))
+
+
+func join_enet(address: String) -> Error:
+	var t := TNetEnetTransport.new()
+	return _start(t, false, func() -> Error: return t.join(address, port))
+
+
+func host_webrtc() -> Error:
+	var t := TNetWebRtcTransport.new()
+	return _start(t, true, t.host)
+
+
+func join_webrtc() -> Error:
+	var t := TNetWebRtcTransport.new()
+	return _start(t, false, t.join)
+
+
+func create_invite() -> int:
+	var t := transport as TNetWebRtcTransport
+	return t.invite() if t != null else 0
+
+
+func submit_code(code: String) -> Error:
+	var t := transport as TNetWebRtcTransport
+	if t == null or not (t.signaling is TNetInviteSignaling):
+		return ERR_UNAVAILABLE
+	return (t.signaling as TNetInviteSignaling).submit(code)
+
+
+func webrtc_available() -> bool:
+	return TNetWebRtcTransport.is_supported()
+
+
+func start_with_peer(peer: MultiplayerPeer, hosting: bool) -> Error:
+	leave()
+	_prepare_session()
+	_hosting = hosting
+	return session.host(peer) if hosting else session.join(peer)
+
+
+func leave(reason: String = "left") -> void:
+	if session.is_active():
+		session.leave(reason)
+	_close_transport()
+
+
+func is_online() -> bool:
+	return session.is_online()
+
+
+func is_host() -> bool:
+	return session.is_online() and session.is_host
+
+
+func local_addresses() -> PackedStringArray:
+	return TNetEnetTransport.local_addresses()
+
+
+func map_id() -> String:
+	if map == null:
+		return ""
+	return map.scene_file_path if not map.scene_file_path.is_empty() else String(map.name)
+
+
+func remote_node(peer_id: int) -> TesseraActor:
+	return _remote_nodes.get(peer_id)
+
+
+func load_map_world(p_map_id: String) -> TWorld:
+	if not p_map_id.begins_with("res://") or not ResourceLoader.exists(p_map_id, "PackedScene"):
+		return null
+	var packed := load(p_map_id) as PackedScene
+	if packed == null:
+		return null
+	var root: Node = packed.instantiate()
+	var loaded := root as TesseraMap
+	if loaded == null:
+		root.free()
+		return null
+	for node: Node in loaded.find_children("*", "", true, false):
+		if node is TesseraPlayer:
+			(node as TesseraPlayer).camera_follow = false
+	loaded.build()
+	for p: TesseraPlayer in loaded.get_players():
+		if p.actor != null:
+			loaded.world.remove_actor(p.actor.id)
+	var w: TWorld = loaded.world
+	loaded.free()
+	return w
+
+
+func _start(t: TNetTransport, hosting: bool, open: Callable) -> Error:
+	leave()
+	if not t.is_available():
+		_set_status(t.unavailable_reason())
+		return ERR_UNAVAILABLE
+	_prepare_session()
+	_hosting = hosting
+	transport = t
+	t.status_changed.connect(_set_status)
+	t.peer_created.connect(_on_peer_created)
+	if t is TNetWebRtcTransport:
+		var rtc := t as TNetWebRtcTransport
+		rtc.game_id = session.game_id
+		if rtc.signaling is TNetInviteSignaling:
+			(rtc.signaling as TNetInviteSignaling).code_ready.connect(_on_code_ready)
+	var err: Error = open.call()
+	if err != OK:
+		_close_transport()
+	return err
+
+
+func _prepare_session() -> void:
+	session.game_id = game_id if not game_id.is_empty() \
+		else String(ProjectSettings.get_setting("application/config/name", "tessera"))
+	session.player_name = player_name
+	session.max_players = max_players
+
+
+func _on_peer_created(peer: MultiplayerPeer) -> void:
+	if session.is_active():
+		return
+	var err: Error = session.host(peer) if _hosting else session.join(peer)
+	if err != OK:
+		_set_status("could not start the session (%s)" % error_string(err))
+
+
+func _close_transport() -> void:
+	if transport == null:
+		return
+	var t: TNetTransport = transport
+	transport = null
+	if t.status_changed.is_connected(_set_status):
+		t.status_changed.disconnect(_set_status)
+	if t.peer_created.is_connected(_on_peer_created):
+		t.peer_created.disconnect(_on_peer_created)
+	t.close()
+
+
+func _local_player() -> TesseraPlayer:
+	if player == null and map != null:
+		var list: Array[TesseraPlayer] = map.get_players()
+		if not list.is_empty():
+			player = list[0]
+	return player
+
+
+func _on_started() -> void:
+	if map == null or map.world == null:
+		return
+	var p: TesseraPlayer = _local_player()
+	sync.set_local(map.world, map_id(), p.actor if p != null else null)
+	session_started.emit()
+
+
+func _on_ended(reason: String) -> void:
+	_close_transport()
+	_free_remote_nodes()
+	session_ended.emit(reason)
+
+
+func _on_failed(reason: String) -> void:
+	_close_transport()
+	_set_status(reason)
+	session_failed.emit(reason)
+
+
+func _on_player_joined(peer_id: int, p_name: String) -> void:
+	player_joined.emit(peer_id, p_name)
+
+
+func _on_player_left(peer_id: int) -> void:
+	player_left.emit(peer_id)
+
+
+func _on_player_spawned(peer_id: int, actor: TActor, world: TWorld) -> void:
+	if map == null or world != map.world or _remote_nodes.has(peer_id):
+		return
+	var node := TesseraActor.new()
+	node.name = "Remote%d" % peer_id
+	node.footprint = actor.size
+	var p: TesseraPlayer = _local_player()
+	node.sheet = remote_sheet if remote_sheet != null else (p.sheet if p != null else null)
+	var parent: Node = p.get_parent() if p != null else map
+	parent.add_child(node)
+	map.attach_actor_node(node, actor)
+	_remote_nodes[peer_id] = node
+	remote_player_spawned.emit(peer_id, node)
+
+
+func _on_player_despawned(peer_id: int, _actor: TActor, _world: TWorld) -> void:
+	var node: TesseraActor = _remote_nodes.get(peer_id)
+	if node == null:
+		return
+	_remote_nodes.erase(peer_id)
+	map.detach_actor_node(node)
+	node.queue_free()
+	remote_player_despawned.emit(peer_id)
+
+
+func _free_remote_nodes() -> void:
+	for peer_id: int in _remote_nodes.keys():
+		_on_player_despawned(peer_id, null, null)
+
+
+func _on_code_ready(_peer_id: int, code: String) -> void:
+	invite_code_ready.emit(code)
+
+
+func _on_upnp_finished(mapped: bool, address: String, message: String) -> void:
+	upnp_finished.emit(mapped, address, message)
+
+
+func _set_status(text: String) -> void:
+	status_changed.emit(text)
+
+
+func _start_from_command_line() -> void:
+	var join_address: String = ""
+	var host_port: int = 0
+	for arg: String in OS.get_cmdline_user_args():
+		if arg.begins_with(ARG_NAME):
+			player_name = arg.substr(ARG_NAME.length())
+		elif arg.begins_with(ARG_JOIN):
+			join_address = arg.substr(ARG_JOIN.length())
+		elif arg == ARG_HOST:
+			host_port = port
+		elif arg.begins_with(ARG_HOST + "=") and arg.substr(ARG_HOST.length() + 1).is_valid_int():
+			host_port = arg.substr(ARG_HOST.length() + 1).to_int()
+	if host_port > 0:
+		host_enet(host_port)
+	elif not join_address.is_empty():
+		join_enet(join_address)

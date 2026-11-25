@@ -279,6 +279,7 @@ func _make_tilesets_and_scene() -> void:
 	var actor_script: Script = load("res://addons/tessera_runtime/nodes/tessera_actor.gd")
 	var player_script: Script = load("res://addons/tessera_runtime/nodes/tessera_player.gd")
 	var pad_script: Script = load("res://addons/tessera_runtime/nodes/tessera_touch_pad.gd")
+	var network_script: Script = load("res://addons/tessera_runtime/nodes/tessera_network.gd")
 	var map: Node2D = map_script.new()
 	map.name = "DemoMap"
 	var ground := TileMapLayer.new()
@@ -331,6 +332,10 @@ func _make_tilesets_and_scene() -> void:
 	ui.add_child(pad)
 	nodes.append(ui)
 	nodes.append(pad)
+	var network: Node = network_script.new()
+	network.name = "Network"
+	map.add_child(network)
+	nodes.append(network)
 	for node: Node in nodes:
 		node.owner = map
 	var packed := PackedScene.new()

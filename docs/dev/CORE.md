@@ -24,7 +24,8 @@ holds no game-specific rules: modules add them through the registries described 
 | `t_world.gd` | `TWorld` | Actors, occupancy, collision checks, tick |
 
 Nodes: `TesseraMap`, `TesseraActor`, `TesseraPlayer`, `TesseraTouchPad`, and the input sources
-`TInputSource`, `TActionInput`, `TTouchInput`.
+`TInputSource`, `TActionInput`, `TTouchInput`. `TesseraNetwork` (multiplayer) is described in
+`docs/dev/NETWORKING.md`.
 
 ## Tick order
 

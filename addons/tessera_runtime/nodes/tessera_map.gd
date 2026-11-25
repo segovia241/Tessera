@@ -128,6 +128,29 @@ func unregister_actor_node(node: TesseraActor) -> void:
 			world.remove_actor(node.actor.id)
 
 
+func attach_actor_node(node: TesseraActor, actor: TActor) -> void:
+	if world == null or actor == null or _actor_nodes.has(node) or world.get_actor(actor.id) != actor:
+		return
+	node.bind(self, actor)
+	_actor_nodes.append(node)
+	_nodes_by_id[actor.id] = node
+	node.sync_view()
+
+
+func detach_actor_node(node: TesseraActor) -> void:
+	if not _actor_nodes.has(node):
+		return
+	_actor_nodes.erase(node)
+	if node is TesseraPlayer:
+		_players.erase(node as TesseraPlayer)
+	if node.actor != null and _nodes_by_id.get(node.actor.id) == node:
+		_nodes_by_id.erase(node.actor.id)
+
+
+func get_players() -> Array[TesseraPlayer]:
+	return _players
+
+
 func node_for_actor(actor: TActor) -> TesseraActor:
 	if actor == null:
 		return null

@@ -22,7 +22,7 @@ Godot editor.
 | Path | Purpose | Shipped in game projects |
 |---|---|---|
 | `addons/tessera_runtime/core/` | Pure grid logic (`RefCounted`, no nodes): directions, map grid, collision rules, actors, motion tables, world tick | yes |
-| `addons/tessera_runtime/nodes/` | Scene nodes that wrap the core: `TesseraMap`, `TesseraActor`, `TesseraPlayer`, input | yes |
+| `addons/tessera_runtime/nodes/` | Scene nodes that wrap the core: `TesseraMap`, `TesseraActor`, `TesseraPlayer`, `TesseraNetwork`, input | yes |
 | `addons/tessera_runtime/net/` | Multiplayer: transports, session, actor replication | yes |
 | `addons/tessera_ui/` | UI component library and theme of the app | no |
 | `app/` | The Tessera application: project manager and editor shell | no |
@@ -110,6 +110,13 @@ players use the same rules as NPCs. One peer is the authority (the host). A loca
 the move locally, starts it, and sends a step intent; the authority validates it against its own
 world and broadcasts the accepted step, or tells the sender to roll back. Only step events travel the
 network, not per-frame positions. Details in `docs/dev/NETWORKING.md`.
+
+The app and games reach multiplayer through `TesseraNetwork` (`nodes/tessera_network.gd`), a node
+in the map scene: `host_enet(port)`, `join_enet(address)`, `host_webrtc()`, `create_invite()`,
+`join_webrtc()`, `submit_code(code)`, `leave()`, with signals `status_changed`, `session_started`,
+`session_ended`, `session_failed`, `player_joined`, `player_left`, `remote_player_spawned`,
+`invite_code_ready`, `upnp_finished`. Remote player nodes are bound to existing actors with
+`TesseraMap.attach_actor_node(node, actor)` / `detach_actor_node(node)`.
 
 Multiplayer must work over the internet, not only on a LAN. Transports sit behind one interface:
 

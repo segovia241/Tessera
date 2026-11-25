@@ -113,6 +113,8 @@ func open_invites() -> int:
 
 
 func poll() -> void:
+	if signaling != null:
+		signaling.poll()
 	if _rtc == null:
 		return
 	_rtc.poll()
