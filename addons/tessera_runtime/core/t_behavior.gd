@@ -25,6 +25,7 @@ const FORCE_DOWN := 17
 const FORCE_UP := 18
 const FORCE_LEFT := 19
 const FORCE_RIGHT := 20
+const COUNTER := 21
 const CUSTOM_START := 64
 const MAX_ID := 65535
 
@@ -38,6 +39,7 @@ const F_WALL_UP := 64
 const F_WALL_LEFT := 128
 const F_WALL_RIGHT := 256
 const F_FORCE := 512
+const F_COUNTER := 1024
 const F_DIR_SHIFT := 12
 const F_DIR_MASK := 7 << 12
 const F_CUSTOM_START := 1 << 16
@@ -138,6 +140,7 @@ static func _ensure_builtin() -> void:
 	_put(WALL_UP_RIGHT, "wall_up_right", F_WALL_UP | F_WALL_RIGHT)
 	_put(WALL_DOWN_LEFT, "wall_down_left", F_WALL_DOWN | F_WALL_LEFT)
 	_put(WALL_DOWN_RIGHT, "wall_down_right", F_WALL_DOWN | F_WALL_RIGHT)
+	_put(COUNTER, "counter", F_COUNTER)
 
 
 static func _put(id: int, name: String, rule_flags: int) -> void:

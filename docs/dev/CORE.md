@@ -78,6 +78,7 @@ needed.
    - outside the grid: `BLOCKED | OUT_OF_BOUNDS`;
    - blocked tile: `BLOCKED`;
    - ledge behavior: `BLOCKED` (only the player's ledge rule can use it, see below);
+   - counter behavior: `BLOCKED` (interaction reaches across it, see Interaction);
    - water: `BLOCKED` unless the actor is swimming or the cell has elevation 15 (a bridge over water);
      a swimming actor entering a non-water cell gets `HEIGHT`.
 3. Directional walls: the behavior of the actor's current cell blocks exiting through side `dir`,
@@ -87,7 +88,9 @@ needed.
 4. `HEIGHT`: elevation mismatch on the anchor: the actor's elevation is not 0, the cell's elevation
    is not 0 or 15, and they differ.
 5. `ACTOR`: any solid actor in the destination footprint (current or previous cells) with a
-   compatible elevation (equal, or either is 0).
+   compatible elevation (equal, or either is 0). Only the occupant's `solid` counts: a non-solid
+   actor is no obstacle but is still stopped by solid ones (B2W2's `CheckActorNewPosOtherActorCollision`
+   skips others whose collision is off and never looks at the mover's own flag).
 
 Why this order and combination: out-of-range comes first in pokeemerald so NPC patrols turn around
 instead of bumping; map collision beats elevation, elevation beats actors, so a wall is reported as a
@@ -97,9 +100,10 @@ B2W2 information available to modules.
 `resolve_move(actor, dir)` adds special results on top (pokeemerald's
 `CheckForObjectEventCollision`): registered move resolvers first, then the built-in rules:
 
-- `LEDGE_JUMP` when `dest` is a ledge facing `dir` and the landing cell (two cells away) is not
-  blocked, out of bounds or occupied. Deviation from pokeemerald: it does not check the landing cell;
-  Tessera does because peers can stand there in multiplayer.
+- `LEDGE_JUMP` when the actor is not swimming, `dest` is a ledge facing `dir` and the landing cell
+  (two cells away) is not blocked, out of bounds or occupied. Deviation from pokeemerald and B2W2:
+  neither checks the landing cell; Tessera does because peers can stand there in multiplayer. A
+  swimmer never jumps ledges (B2W2's surf commands have no jump).
 - `LEAVE_WATER` when a swimming actor faces land whose only problem is the water/land change.
 
 `check_step(actor, dir, speed)` validates any motion: in-place motions always pass; `JUMP_FAR`
@@ -162,14 +166,22 @@ A lock is either the plain `locked` flag (one owner, kept for simple games) or `
 `unlock(owner)`, a set keyed by the owner's instance id: the player stays locked until every owner
 has unlocked, so an in-game menu closing never releases a lock a cutscene still holds.
 
-1. If a motion is in progress: only a bump (`IN_PLACE_SLOW`) can be interrupted, by holding another
-   direction or when the blocked direction becomes free (`TryInterruptObjectEventSpecialAnim`).
+1. If a motion is in progress: only a bump (`IN_PLACE_SLOW`) can be interrupted, and only by
+   holding another direction (B2W2 `FieldPlayerGrid_CheckAllowUpdate` / `DecideCommandNormalBraking`;
+   pokeemerald also interrupts when the blocked way clears, B2W2 waits for the bump to end).
    Otherwise nothing happens this tick.
 2. Forced movement, once the player has moved at least once (`PLAYER_AVATAR_FLAG_CONTROLLABLE`):
    on a slide tile (ice) keep going in `movement_dir` at `FAST` with `actor.sliding = true` (no walk
-   animation); on a force tile walk in its direction. If the way is blocked, control returns.
-3. Input (`MovePlayerNotOnBike`): no direction → `NOT_MOVING`; a direction different from
-   `movement_dir` while not `MOVING` → `TURN_DIRECTION` and `IN_PLACE_FAST` (8 frames, tap to turn);
+   animation); on a force tile walk in its direction. A slide stops at anything in the way, ledges
+   included, and sets `slide_stopped`: the slide does not start again from that tile, not even after
+   a turn, until the player takes a normal step (B2W2 `ConstMoveUpdate_STRAIGHT` and
+   `GRID_FLAG_CONST_MOVE_END_SPOT`). A blocked force tile passes special results (ledges) to their
+   handler, like pokeemerald's `DoForcedMovement`. If the way is blocked, control returns.
+3. Input (`MovePlayerNotOnBike`, B2W2 `DecideCommandNormal*`): no direction → `NOT_MOVING`; a
+   direction different from `movement_dir` while `NOT_MOVING` → `TURN_DIRECTION` and `IN_PLACE_FAST`
+   (8 frames, tap to turn), except when run is held and allowed here and the player is not swimming
+   (B2W2 "running turns without stopping"); a turn only starts from standing: after a turn, while
+   walking or after a bump any held direction moves at once (B2W2 `DecideCommandNormalTurning`);
    otherwise `MOVING`: `resolve_move`, then
    - a special result is passed to the handler registered for it (`register_special(result,
      callable)`; built in: `LEDGE_JUMP` → `JUMP_FAR`, `LEAVE_WATER` → `HOP`);
@@ -177,8 +189,18 @@ has unlocked, so an in-game menu closing never releases a lock a cutscene still 
    - free: `FAST` when swimming, `RUN` when run is held, allowed and the current tile is not
      `no_run`, else `WALK`.
 
-Holding a new direction therefore turns for 8 frames and then walks; changing direction while
-already walking walks immediately.
+Holding a new direction therefore turns for 8 frames and then walks (in whatever direction is held
+by then); changing direction while already walking walks immediately; holding run while pressing a
+new direction runs off without turning.
+
+## Interaction
+
+`TWorld.interact(actor)` looks at the facing cell; when that cell's behavior is `counter`, it looks
+one cell further (B2W2 `FindActorForInteraction` with `MapTile_IsReceptionCounter`; pokeemerald's
+`GetInteractedObjectEventScript` does the same when nobody stands on the counter, which a blocked
+counter makes the same thing). It finds the first actor whose current footprint covers the cell
+with a compatible elevation, solid or not, and emits `interacted(actor, target, cell)` with the cell
+it looked at.
 
 ## NPC movement types
 
@@ -321,7 +343,8 @@ Remove the link and `templates/game_base/.godot/` afterwards.
 
 ## Tests
 
-`tests/core/test_core_collision.gd`, `tests/core/test_core_motion.gd`, `tests/core/test_map_scene.gd`, with helpers in
+`tests/core/test_core_collision.gd`, `tests/core/test_core_motion.gd`, `tests/core/test_core_rules.gd` (one test per
+rule of `docs/dev/COLLISION_AUDIT.md` that the other two did not cover), `tests/core/test_map_scene.gd`, with helpers in
 `tests/lib/t_core_fixtures.gd` (ASCII grids). Run with `tests/run.sh test_core_collision` etc.
 Input: `tests/input/test_input.gd` (bindings, layouts, save/load to a scratch path under
 `~/.cache/tessera_tests`, game actions, template defaults, touch pad against key presses).

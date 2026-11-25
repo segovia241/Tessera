@@ -44,6 +44,10 @@ static func grid_from_rows(rows: PackedStringArray, tile_size: int = 16) -> TMap
 					grid.set_cell(c, false, 3, TBehavior.FORCE_DOWN)
 				"r":
 					grid.set_cell(c, false, 3, TBehavior.FORCE_RIGHT)
+				"c":
+					grid.set_cell(c, false, 3, TBehavior.COUNTER)
+				"L":
+					grid.set_cell(c, false, 3, TBehavior.WALL_DOWN_LEFT)
 	return grid
 
 

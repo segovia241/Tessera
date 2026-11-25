@@ -161,7 +161,7 @@ func check_cell(actor: TActor, dest: Vector2i, dir: int) -> int:
 				result |= TCollision.BLOCKED
 				continue
 			var f: int = grid.behavior_flags_at(c)
-			if f & TBehavior.F_LEDGE:
+			if f & (TBehavior.F_LEDGE | TBehavior.F_COUNTER):
 				result |= TCollision.BLOCKED
 			if f & TBehavior.F_WATER:
 				if not actor.swimming and grid.elevation_at(c) != TMapGrid.ELEVATION_MULTI_LEVEL:
@@ -172,7 +172,7 @@ func check_cell(actor: TActor, dest: Vector2i, dir: int) -> int:
 		result |= TCollision.BLOCKED
 	if water_to_land or is_elevation_mismatch(actor.elevation, dest):
 		result |= TCollision.HEIGHT
-	if actor.solid and _actor_collides(actor, dest):
+	if _actor_collides(actor, dest):
 		result |= TCollision.ACTOR
 	return result
 
@@ -193,7 +193,7 @@ func resolve_move(actor: TActor, dir: int) -> int:
 		var r: int = resolver.call(self, actor, dir, dest, flags)
 		if r != flags:
 			return r
-	if TBehavior.ledge_dir(grid.behavior_at(dest)) == dir:
+	if not actor.swimming and TBehavior.ledge_dir(grid.behavior_at(dest)) == dir:
 		var landing_flags: int = _landing_flags(actor, dest + TDir.vector(dir), dir)
 		return TCollision.LEDGE_JUMP if landing_flags == TCollision.NONE else landing_flags
 	if actor.swimming and flags == TCollision.HEIGHT and not grid.is_water(dest) \
@@ -287,6 +287,8 @@ func cancel_motion(actor: TActor) -> void:
 
 func interact(actor: TActor) -> TActor:
 	var cell: Vector2i = actor.front_cell()
+	if grid.behavior_flags_at(cell) & TBehavior.F_COUNTER:
+		cell += TDir.vector(actor.facing)
 	var target: TActor = actor_at(cell, actor.elevation)
 	if target == actor:
 		target = null

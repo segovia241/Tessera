@@ -87,11 +87,12 @@ Type the name in the tile's `behavior` field:
 | `tall_grass` | No effect on walking. Scripts and add-ons can react to it (random battles, rustling) |
 | `water` | Only characters that are swimming can enter |
 | `no_run` | The player cannot run while standing here (good for indoors) |
-| `ice` | The player keeps sliding in the same direction until something stops them |
+| `ice` | The player keeps sliding in the same direction until something stops them; from the tile where a slide stopped they walk normally |
 | `ledge_down`, `ledge_up`, `ledge_left`, `ledge_right` | A one-way drop: the player hops over it in that direction, nobody can walk onto it otherwise |
 | `wall_up`, `wall_down`, `wall_left`, `wall_right` | A thin wall on that side of the tile, like a fence. You can stand on the tile but not cross that edge |
 | `wall_up_left`, `wall_up_right`, `wall_down_left`, `wall_down_right` | Thin walls on two sides (corners) |
 | `force_up`, `force_down`, `force_left`, `force_right` | Moves the player along in that direction, like a conveyor |
+| `counter` | A shop counter: nobody can walk onto it, and talking across it reaches the character behind |
 
 Unknown names are treated as normal tiles, so maps keep working if an add-on that defined them is
 removed.
@@ -114,7 +115,7 @@ Inspector options:
 | Facing | Direction at the start |
 | Footprint | Size in cells, for large characters or objects (grows right and up from the cell it stands on) |
 | Elevation | Starting level; -1 takes it from the map |
-| Solid | Off lets others walk through it |
+| Solid | Off lets others walk through it (it still cannot walk through solid characters) |
 | Actor Id | A fixed number for scripts; 0 picks one automatically |
 | Movement | What it does on its own (see below) |
 | Walk Area | How far from its starting cell it may go, horizontally and vertically; -1 is no limit |
@@ -143,6 +144,7 @@ and talks or interacts with A (X or Enter). These are the `move_*`, `run` and `i
 actions; keyboards, gamepads and the on-screen touch pad all work. See `CONTROLS.md` to change them.
 
 - A quick tap on a new direction only turns the player around; holding it walks.
+- Holding run while pressing a new direction runs off at once, without the turn.
 - Walking into a wall plays a slow bump in place.
 - Walking toward a ledge in its direction hops over it.
 - Turn off **Can Run** to forbid running everywhere.

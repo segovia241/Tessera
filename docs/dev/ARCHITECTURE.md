@@ -110,8 +110,8 @@ Special results (values, not flags) start at `SPECIAL = 256`: `LEDGE_JUMP = 256`
 
 ### `TBehavior` (`core/t_behavior.gd`)
 Registry of tile behaviors: `register(id, name, flags)`, `flags(id)`, `id_of(name)`, `name_of(id)`,
-`from_value(int or String)`. Built-in ids 0..20 (normal, tall_grass, water, no_run, ice, ledge_*,
-wall_*, force_*); modules register ids from `CUSTOM_START = 64`. Unknown ids act as normal tiles.
+`from_value(int or String)`. Built-in ids 0..21 (normal, tall_grass, water, no_run, ice, ledge_*,
+wall_*, force_*, counter); modules register ids from `CUSTOM_START = 64`. Unknown ids act as normal tiles.
 
 ### `TMotion` (`core/t_motion.gd`)
 Motion ids, used as the `speed` argument of steps: `WALK_SLOW, WALK, RUN, FAST, CURRENT, FASTER,
@@ -150,9 +150,11 @@ any motion with `check_step` and starts it when the result is `NONE`), `force_st
 instantly first), `tick()` (advances every actor one 60 Hz frame).
 Also: `check_step(actor, dir, speed)` (the authority's validation), `resolve_move(actor, dir)` (flags
 or a special result), `register_move_resolver(callable)`, `face(actor, dir)`, `bump(...)`,
-`cancel_motion(actor)`, `place_actor(actor, cell)`, `actor_at(cell)`, `interact(actor)`.
+`cancel_motion(actor)`, `place_actor(actor, cell)`, `actor_at(cell)`, `interact(actor)` (the
+facing cell, or the cell behind it when the facing cell is a `counter`).
 Occupancy is a `Dictionary` keyed by cell, updated when steps start and end; it holds every actor,
-solid or not (only solid ones collide), so `actor_at` and `interact` find non-solid actors too.
+solid or not (only solid ones are obstacles; a non-solid mover is still stopped by solid ones), so
+`actor_at` and `interact` find non-solid actors too.
 Signals: `step_started(actor, from_cell, dir, speed)` (every motion, including turns and bumps in
 place), `step_finished(actor)`, `bumped(actor, dir, flags)`, `turned(actor, dir)`,
 `cell_entered(actor, cell, behavior)`, `interacted(actor, target, cell)`, `actor_added(actor)`,

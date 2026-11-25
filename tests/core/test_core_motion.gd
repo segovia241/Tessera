@@ -226,7 +226,11 @@ func _test_bump() -> void:
 	TCoreFixtures.run_ticks(world, 3)
 	world.grid.set_blocked(Vector2i(2, 0), false)
 	world.tick()
-	check_eq(p.motion, TMotion.WALK, "bump interrupted when the way clears")
+	check_eq(p.motion, TMotion.IN_PLACE_SLOW, "same direction keeps bumping when the way clears (FieldPlayerGrid_CheckAllowUpdate)")
+	TCoreFixtures.run_ticks(world, 27)
+	check(not p.is_moving(), "bump runs its 32 frames")
+	world.tick()
+	check_eq(p.motion, TMotion.WALK, "walks once the bump ends")
 
 
 func _test_running() -> void:

@@ -21,6 +21,7 @@ var turn_speed: int = TMotion.IN_PLACE_FAST
 var bump_speed: int = TMotion.IN_PLACE_SLOW
 var running_state: int = NOT_MOVING
 var controllable: bool = true
+var slide_stopped: bool = false
 
 var _special_handlers: Dictionary[int, Callable] = {}
 var _lock_owners: Dictionary[int, bool] = {}
@@ -73,7 +74,7 @@ func update(world: TWorld, actor: TActor) -> void:
 		return
 	if direction == TDir.NONE:
 		running_state = NOT_MOVING
-	elif direction != actor.movement_dir and running_state != MOVING:
+	elif direction != actor.movement_dir and running_state == NOT_MOVING and not _runs_through_turn(world, actor):
 		running_state = TURN_DIRECTION
 		world.force_step(actor, direction, turn_speed)
 	else:
@@ -91,12 +92,10 @@ func handle_result(world: TWorld, actor: TActor, dir: int, result: int) -> bool:
 
 
 func _try_interrupt_bump(world: TWorld, actor: TActor, direction: int) -> bool:
-	if direction == TDir.NONE:
+	if direction == TDir.NONE or direction == actor.movement_dir:
 		return false
-	if direction != actor.movement_dir or world.check_move(actor, direction) == TCollision.NONE:
-		world.cancel_motion(actor)
-		return true
-	return false
+	world.cancel_motion(actor)
+	return true
 
 
 func _moving(world: TWorld, actor: TActor, direction: int) -> void:
@@ -107,9 +106,10 @@ func _moving(world: TWorld, actor: TActor, direction: int) -> void:
 		world.bump(actor, direction, result, bump_speed)
 		return
 	actor.sliding = false
+	slide_stopped = false
 	if actor.swimming:
 		world.force_step(actor, direction, swim_speed)
-	elif run_held and can_run and not (world.grid.behavior_flags_at(actor.cell) & TBehavior.F_NO_RUN):
+	elif run_held and _can_run_here(world, actor):
 		world.force_step(actor, direction, run_speed)
 	else:
 		world.force_step(actor, direction, walk_speed)
@@ -124,9 +124,10 @@ func _try_forced_movement(world: TWorld, actor: TActor) -> bool:
 	var speed: int = walk_speed
 	var slide: bool = false
 	if f & TBehavior.F_SLIDE:
-		dir = actor.movement_dir
-		speed = slide_speed
-		slide = true
+		if not slide_stopped:
+			dir = actor.movement_dir
+			speed = slide_speed
+			slide = true
 	elif f & TBehavior.F_FORCE:
 		dir = TBehavior.force_dir(behavior)
 	if not TDir.is_valid(dir):
@@ -135,6 +136,9 @@ func _try_forced_movement(world: TWorld, actor: TActor) -> bool:
 	var result: int = world.resolve_move(actor, dir)
 	if result != TCollision.NONE:
 		actor.sliding = false
+		if slide:
+			slide_stopped = true
+			return false
 		if TCollision.is_special(result) and handle_result(world, actor, dir, result):
 			running_state = MOVING
 			return true
@@ -143,6 +147,14 @@ func _try_forced_movement(world: TWorld, actor: TActor) -> bool:
 	actor.sliding = slide
 	world.force_step(actor, dir, speed)
 	return true
+
+
+func _can_run_here(world: TWorld, actor: TActor) -> bool:
+	return can_run and not (world.grid.behavior_flags_at(actor.cell) & TBehavior.F_NO_RUN)
+
+
+func _runs_through_turn(world: TWorld, actor: TActor) -> bool:
+	return run_held and not actor.swimming and _can_run_here(world, actor)
 
 
 func _handle_ledge_jump(_controller: TPlayerController, world: TWorld, actor: TActor, dir: int) -> bool:
