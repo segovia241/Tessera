@@ -16,6 +16,7 @@ exec 9>"$lock_dir/godot.lock"
 flock 9
 status=0
 if [ "${TESSERA_TEST_IMPORT:-0}" = "1" ]; then
+	tests/mem_guard.sh
 	run_capped godot --headless --path . --import >/dev/null 2>&1
 fi
 for name in "$@"; do
@@ -25,6 +26,7 @@ for name in "$@"; do
 		status=1
 		continue
 	fi
+	tests/mem_guard.sh
 	if ! run_capped godot --headless --path . -s "res://$file"; then
 		status=1
 	fi
