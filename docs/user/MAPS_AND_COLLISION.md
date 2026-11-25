@@ -119,6 +119,7 @@ Inspector options:
 | Footprint | Size in cells, for large characters or objects (grows right and up from the cell it stands on) |
 | Elevation | Starting level; -1 takes it from the map |
 | Solid | Off lets others walk through it (it still cannot walk through solid characters) |
+| Shadow | A soft oval on the ground under the character, as in Black 2 and White 2; it stays down while the character jumps |
 | Actor Id | A fixed number for scripts; 0 picks one automatically |
 | Movement | What it does on its own (see below) |
 | Walk Area | How far from its starting cell it may go, horizontally and vertically; -1 is no limit, 0 locks that axis |

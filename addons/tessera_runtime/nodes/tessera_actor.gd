@@ -9,6 +9,10 @@ extends Node2D
 const SHEET_COLUMNS: int = 3
 const WALK_ROWS: int = 4
 const RUN_ROWS: int = 8
+const SHADOW_ALPHA: float = 19.0 / 31.0
+const SHADOW_COLOR: Color = Color(0.1, 0.1, 0.12)
+
+static var _shadows: Dictionary[int, ImageTexture] = {}
 
 enum Movement { FACE, LOOK_AROUND, WANDER, BACK_AND_FORTH, ROTATE, ROUTE, SWING, PATROL }
 
@@ -33,6 +37,12 @@ enum Movement { FACE, LOOK_AROUND, WANDER, BACK_AND_FORTH, ROTATE, ROUTE, SWING,
 @export var solid: bool = true
 ## Turn to face whoever talks to it.
 @export var turns_to_talker: bool = true
+## Draw a soft oval shadow on the ground under the character, as in Black 2 and White 2. It stays on
+## the ground while the character jumps.
+@export var shadow: bool = true:
+	set(value):
+		shadow = value
+		_refresh_editor()
 ## Fixed actor id, useful for scripts and networking. 0 assigns one automatically.
 @export var actor_id: int = 0
 
@@ -74,6 +84,7 @@ var actor: TActor
 var map: TesseraMap
 
 var _sprite: Sprite2D
+var _shadow: Sprite2D
 
 
 func _ready() -> void:
@@ -198,6 +209,8 @@ func _step_column() -> int:
 func _ensure_sprite() -> void:
 	if _sprite != null:
 		return
+	_shadow = Sprite2D.new()
+	add_child(_shadow, false, Node.INTERNAL_MODE_FRONT)
 	_sprite = Sprite2D.new()
 	_sprite.centered = false
 	_sprite.hframes = SHEET_COLUMNS
@@ -207,16 +220,38 @@ func _ensure_sprite() -> void:
 
 func _apply_frame(dir: int, column: int, jump: int) -> void:
 	_sprite.texture = sheet
+	_shadow.visible = shadow and sheet != null
 	if sheet == null:
 		return
 	var rows: int = sheet_rows(sheet)
 	var frame_size: Vector2i = Vector2i(sheet.get_width() / SHEET_COLUMNS, sheet.get_height() / rows)
+	_shadow.texture = shadow_texture(frame_size.x)
+	_shadow.position = Vector2(0, -_shadow.texture.get_height() / 2.0)
 	var row: int = clampi(dir - 1, 0, 3)
 	if rows >= RUN_ROWS and actor != null and actor.is_moving() and actor.motion == TMotion.RUN:
 		row += 4
 	_sprite.vframes = rows
 	_sprite.frame = row * SHEET_COLUMNS + column
 	_sprite.position = Vector2(-frame_size.x / 2, -frame_size.y + jump)
+
+
+## The shadow for a character whose frames are `frame_width` pixels wide: a pixel oval a bit under half
+## that wide, like the one Black 2 and White 2 draw under their 32-pixel characters.
+static func shadow_texture(frame_width: int) -> ImageTexture:
+	if _shadows.has(frame_width):
+		return _shadows[frame_width]
+	var w: int = maxi(4, int(frame_width * 0.44) / 2 * 2)
+	var h: int = maxi(2, int(w * 0.6) / 2 * 2)
+	var img: Image = Image.create(w, h, false, Image.FORMAT_RGBA8)
+	var c: Color = Color(SHADOW_COLOR, SHADOW_ALPHA)
+	for y: int in h:
+		for x: int in w:
+			var dx: float = (x + 0.5 - w / 2.0) / (w / 2.0)
+			var dy: float = (y + 0.5 - h / 2.0) / (h / 2.0)
+			if dx * dx + dy * dy <= 1.0:
+				img.set_pixel(x, y, c)
+	_shadows[frame_width] = ImageTexture.create_from_image(img)
+	return _shadows[frame_width]
 
 
 ## Rows of a character sheet: its frames are square, so 8 when it is twice as tall as a walk-only sheet.

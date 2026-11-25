@@ -59,6 +59,10 @@ func _test_running() -> void:
 	var player: TesseraPlayer = map.get_players()[0]
 	var sprite: Sprite2D = player.get("_sprite") as Sprite2D
 	check(sprite.frame < 3 and sprite.vframes == TesseraActor.RUN_ROWS, "standing faces down on the first row")
+	var shade: Sprite2D = player.get("_shadow") as Sprite2D
+	check(shade.visible and shade.texture.get_width() == 14 and shade.position.y < 0.0, "a 32-pixel character casts a 14-pixel shadow at its feet")
+	var sign: TesseraActor = map.find_child("Sign1", true, false) as TesseraActor
+	check(not (sign.get("_shadow") as Sprite2D).visible, "an invisible sign casts none")
 	Input.action_press(TPad.action(TPad.B))
 	Input.action_press(TPad.action(TPad.DPAD_RIGHT))
 	var rows: Dictionary = {}
