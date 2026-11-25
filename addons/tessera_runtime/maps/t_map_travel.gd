@@ -2,7 +2,7 @@ class_name TMapTravel
 extends CanvasLayer
 ## Takes the player from one map scene to another: the screen fades to black, the scene changes, the
 ## new map puts the player at the warp it was sent to, and the screen fades back in. It is the same for
-## 2D and 3D maps: a map asks for `travel` when its player steps on a warp, and when a map starts it
+## every map: a map asks for `travel` when its player uses a warp, and when a map starts it
 ## calls `take_arrival` to learn where its player comes in.
 ##
 ## The arrival is {`warp`: the name of the warp in the new map, `offset`: the cell of the warp the

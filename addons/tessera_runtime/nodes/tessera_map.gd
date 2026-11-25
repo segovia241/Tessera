@@ -4,9 +4,11 @@ extends Node2D
 ## A grid map. Paint it with child TileMapLayer nodes whose TileSet has the custom data layers
 ## `blocked` (bool), `elevation` (int) and `behavior` (String or int). An optional TileMapLayer named
 ## "Collision" overrides blocked and elevation per cell and is hidden in game. TileMapLayers with a z_index
-## above 0 are treated as decoration drawn over actors and do not affect the grid. TesseraActor
+## above 0 are treated as decoration drawn over actors and do not affect the grid, and so are layers in
+## the group DECORATION_GROUP (the border drawn around a map, as in pokeemerald). The camera reaches as
+## far as anything is drawn. TesseraActor
 ## nodes anywhere below this node are registered when the map starts. TesseraWarp nodes lead to other
-## maps, 2D or 3D, through TMapTravel.
+## maps through TMapTravel.
 
 signal map_ready
 signal actor_interacted(actor_node: TesseraActor, target_node: TesseraActor, cell: Vector2i)
@@ -16,6 +18,7 @@ signal talk_ended(session: TTalkSession, talker_node: TesseraActor, target_node:
 signal warp_entered(warp: TesseraWarp)
 
 const COLLISION_LAYER_NAME: String = "Collision"
+const DECORATION_GROUP: StringName = &"tessera_decoration"
 const DATA_BLOCKED: String = "blocked"
 const DATA_ELEVATION: String = "elevation"
 const DATA_BEHAVIOR: String = "behavior"
@@ -87,6 +90,7 @@ func build() -> void:
 	for node: TesseraActor in nodes:
 		register_actor_node(node)
 	world.step_finished.connect(_check_warp)
+	world.bumped.connect(_check_door)
 	var allow_running: bool = get_properties().allow_running
 	for player: TesseraPlayer in _players:
 		player.map_allows_running = allow_running
@@ -128,14 +132,21 @@ func _place_arrival(nodes: Array[TesseraActor], arrival: Dictionary) -> void:
 
 
 func _check_warp(actor: TActor) -> void:
-	var warp: TWarp = warps.should_travel(actor)
+	_take_warp(actor, warps.should_travel(actor), actor.cell)
+
+
+func _check_door(actor: TActor, dir: int, _flags: int) -> void:
+	_take_warp(actor, warps.door_ahead(actor, dir), actor.cell + TDir.vector(dir))
+
+
+func _take_warp(actor: TActor, warp: TWarp, cell: Vector2i) -> void:
 	if warp == null:
 		return
 	var node: TesseraPlayer = node_for_actor(actor) as TesseraPlayer
 	if node != null and node.player_controller != null:
 		node.player_controller.lock(self)
 	warp_entered.emit(warp.node as TesseraWarp)
-	warps.travel(self, warp, actor.cell)
+	warps.travel(self, warp, cell)
 
 
 func get_properties() -> TMapProperties:
@@ -161,6 +172,17 @@ func get_tile_size() -> int:
 		if layer.tile_set != null:
 			return layer.tile_set.tile_size.x
 	return 16
+
+
+func drawn_rect() -> Rect2i:
+	var layers: Array[TileMapLayer] = []
+	_collect_layers(self, layers, true)
+	var area: Rect2i = grid.rect if grid != null else Rect2i()
+	for layer: TileMapLayer in layers:
+		var used: Rect2i = layer.get_used_rect()
+		if used.size != Vector2i.ZERO and layer != find_collision_layer():
+			area = used if area.size == Vector2i.ZERO else area.merge(used)
+	return area
 
 
 func find_collision_layer() -> TileMapLayer:
@@ -335,12 +357,12 @@ static func _apply_layer(g: TMapGrid, layer: TileMapLayer, override: bool) -> vo
 		g.set_cell(cell, blocked, elevation, behavior)
 
 
-func _collect_layers(node: Node, out: Array[TileMapLayer]) -> void:
+func _collect_layers(node: Node, out: Array[TileMapLayer], with_decoration: bool = false) -> void:
 	for child: Node in node.get_children():
-		if child is TileMapLayer:
+		if child is TileMapLayer and (with_decoration or not child.is_in_group(DECORATION_GROUP)):
 			out.append(child as TileMapLayer)
 		if not (child is TesseraMap):
-			_collect_layers(child, out)
+			_collect_layers(child, out, with_decoration)
 
 
 func _collect_actor_nodes(node: Node, out: Array[TesseraActor]) -> void:

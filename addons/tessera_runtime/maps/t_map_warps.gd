@@ -1,8 +1,8 @@
 class_name TMapWarps
 extends RefCounted
-## The warps of one map, shared by TesseraMap and TesseraMap3D: which warp covers a cell, where the
+## The warps of one map (TesseraMap.warps): which warp covers a cell, where the
 ## player comes in when arriving through TMapTravel, and the travel when the player finishes a step on
-## a warp that leads out.
+## a warp that leads out, or walks into a door warp.
 
 var _all: Array[TWarp] = []
 var _by_cell: Dictionary[Vector2i, TWarp] = {}
@@ -35,7 +35,14 @@ func arrival(info: Dictionary) -> TWarp:
 
 func should_travel(actor: TActor) -> TWarp:
 	var warp: TWarp = at(actor.cell)
-	if warp == null or not actor.is_player or not warp.leads_out() or TMapTravel.is_traveling():
+	if warp == null or warp.door or not actor.is_player or not warp.leads_out() or TMapTravel.is_traveling():
+		return null
+	return warp
+
+
+func door_ahead(actor: TActor, dir: int) -> TWarp:
+	var warp: TWarp = at(actor.cell + TDir.vector(dir))
+	if warp == null or not warp.door or not actor.is_player or not warp.leads_out() or TMapTravel.is_traveling():
 		return null
 	return warp
 

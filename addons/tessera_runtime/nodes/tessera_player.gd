@@ -73,8 +73,9 @@ func _create_camera() -> void:
 	camera.position = Vector2(0, -tile_size() / 2.0)
 	var g: TMapGrid = map.grid
 	if g != null:
-		var top_left: Vector2 = map.to_global(Vector2(g.rect.position * g.tile_size))
-		var bottom_right: Vector2 = map.to_global(Vector2(g.rect.end * g.tile_size))
+		var drawn: Rect2i = map.drawn_rect()
+		var top_left: Vector2 = map.to_global(Vector2(drawn.position * g.tile_size))
+		var bottom_right: Vector2 = map.to_global(Vector2(drawn.end * g.tile_size))
 		camera.limit_left = int(top_left.x)
 		camera.limit_top = int(top_left.y)
 		camera.limit_right = int(bottom_right.x)

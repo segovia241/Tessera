@@ -1,8 +1,9 @@
 class_name TWarp
 extends RefCounted
-## A warp placed on a map's cells, whatever node it came from (TesseraWarp on 2D maps, TesseraWarp3D
-## on 3D ones): the cells it covers from `first`, where it leads and how the player comes in at it.
-## A `back` warp leads to the map and warp the player last came from, like pokeemerald's dynamic warps,
+## A warp placed on a map's cells, read from a TesseraWarp node: the cells it covers from `first`, where
+## it leads and how the player comes in at it.
+## A `door` warp is taken by walking into its cell instead of stepping on it. A `back` warp leads to the
+## map and warp the player last came from, like pokeemerald's dynamic warps,
 ## and to `target_map` when there is none.
 
 var node: Node
@@ -13,10 +14,11 @@ var target_map: String = ""
 var target_warp: StringName = &""
 var arrival_facing: int = TDir.NONE
 var back: bool = false
+var door: bool = false
 
 
 func _init(p_node: Node = null, p_first: Vector2i = Vector2i.ZERO, p_size: Vector2i = Vector2i.ONE, p_target_map: String = "",
-		p_target_warp: StringName = &"", p_arrival_facing: int = TDir.NONE, p_back: bool = false) -> void:
+		p_target_warp: StringName = &"", p_arrival_facing: int = TDir.NONE, p_back: bool = false, p_door: bool = false) -> void:
 	node = p_node
 	name = p_node.name if p_node != null else &""
 	first = p_first
@@ -25,6 +27,7 @@ func _init(p_node: Node = null, p_first: Vector2i = Vector2i.ZERO, p_size: Vecto
 	target_warp = p_target_warp if p_target_warp != &"" else name
 	arrival_facing = p_arrival_facing
 	back = p_back
+	door = p_door
 
 
 func cells() -> Array[Vector2i]:

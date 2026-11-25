@@ -97,7 +97,7 @@ func _init(p_kind: int = FACE, p_seed: int = 0, p_directions: PackedInt32Array =
 			directions = set_directions(SET_WALK_ALL)
 
 
-## The controller of an actor's movement settings (TesseraActor and TesseraActor3D share them): `kind`
+## The controller of an actor's movement settings (TesseraActor's): `kind`
 ## is FACE to ROUTE ... PATROL, `directions` a Down/Up/Left/Right mask, `route` letters U, D, L, R.
 static func from_settings(kind: int, p_seed: int, facing: int, directions: int, bump: bool, route: String,
 		clockwise: bool, patrol: int, speed: int) -> TNpcController:

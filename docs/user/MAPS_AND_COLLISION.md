@@ -18,7 +18,10 @@ DemoMap            (TesseraMap)
 
 You can add more TileMapLayers (for example a second layer for flowers or paths). All layers that
 are drawn under the characters count. Layers you set to **Z Index 1** or higher (treetops, roofs,
-anything drawn over characters) are decoration only and never change where people can walk.
+anything drawn over characters) are decoration only and never change where people can walk. So are
+layers in the group `tessera_decoration`, such as a border drawn around the map like the one of
+Pokémon Emerald: it is seen around the edges but is not part of the map. The camera reaches as far as
+anything is drawn.
 
 Every map uses one grid size, taken from the TileSet's tile size (16 px in the template).
 
@@ -191,3 +194,21 @@ In multiplayer, the host decides: only the character being talked to stops (the 
 walking for everyone else), every player sees it turn, and two players can talk to the same
 character at once. It then faces whoever spoke last and starts moving again when both talks have
 ended. Each player's dialogue is shown only on that player's screen.
+
+## Going to another map
+
+Add a `TesseraWarp` on the cell that leads out:
+
+- **Kind**: `STEP` is taken by finishing a step on its cells (stairs, mats, the edge of a town). `DOOR`
+  sits on a blocked cell and is taken by walking into it, as doors are in Pokémon Emerald.
+- **Target Map** and **Target Warp**: the scene it leads to and the name of the warp node the player
+  comes in at there. A warp without a target map is only a place to arrive.
+- **Size** makes it cover more cells to the right and down, for a wide exit; the player comes in by
+  the same column or row.
+- **Arrival Facing**: the way the player faces when coming in. They appear one cell that way from the
+  warp, so walking back takes them out again.
+- **Back** returns to the map and warp the player came from, like the dynamic warps of Pokémon
+  Emerald, and uses its own target when the player did not come from another map.
+
+The screen fades to black, the scene changes and it fades back in (`TMapTravel`). The map emits
+`warp_entered(warp)` just before.

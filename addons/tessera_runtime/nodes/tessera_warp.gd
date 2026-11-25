@@ -1,12 +1,17 @@
 @tool
 class_name TesseraWarp
 extends Node2D
-## A way out of a TesseraMap, like TesseraWarp3D on 3D maps: when the player steps on one of its cells,
-## the game travels to another map (2D or 3D) and the player comes in at the warp named `target_warp`
-## there. Place it on its first cell; `size` makes it cover more cells to the right and down, for wide
-## exits. A warp is also where the player comes in when another map sends them to it.
+## A way out of a TesseraMap: the game travels to another map and the player comes in at the warp named
+## `target_warp` there. A STEP warp is taken by finishing a step on one of its cells (stairs, mats, map
+## exits); a DOOR warp sits on a blocked cell and is taken by walking into it, as in pokeemerald. Place
+## it on its first cell; `size` makes it cover more cells to the right and down, for wide exits. A warp
+## is also where the player comes in when another map sends them to it.
 
-## The map scene the warp leads to, 2D or 3D. Empty makes it an arrival point only.
+enum Kind { STEP, DOOR }
+
+## How the player takes the warp.
+@export var kind: Kind = Kind.STEP
+## The map scene the warp leads to. Empty makes it an arrival point only.
 @export_file("*.tscn") var target_map: String = ""
 ## Name of the warp node the player comes in at in that map. Empty uses this warp's own name.
 @export var target_warp: StringName = &""
@@ -24,7 +29,7 @@ extends Node2D
 
 
 func to_warp(map: TesseraMap) -> TWarp:
-	return TWarp.new(self, map.local_to_cell(map.to_local(global_position)), size, target_map, target_warp, arrival_facing, back)
+	return TWarp.new(self, map.local_to_cell(map.to_local(global_position)), size, target_map, target_warp, arrival_facing, back, kind == Kind.DOOR)
 
 
 func _draw() -> void:

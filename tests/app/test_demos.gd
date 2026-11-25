@@ -63,12 +63,12 @@ func _test_playable_copies(demos: Array[Dictionary]) -> void:
 			check(ResourceLoader.exists(path), "the playable copy of %s is part of Tessera" % String(entry.name))
 			var scene: PackedScene = load(path) as PackedScene
 			var map: Node = scene.instantiate() if scene != null else null
-			check(map is TesseraMap or map is TesseraMap3D, "and is a 2D or 3D map")
+			check(map is TesseraMap, "and is a map")
 			if map == null:
 				continue
 			check(map.get_node_or_null("UI/TouchPad") is TesseraTouchPad, "with a touch pad for phones")
 			for warp: Node in map.find_children("*", "", true, false):
-				if warp is TesseraWarp3D or warp is TesseraWarp:
+				if warp is TesseraWarp:
 					var target: String = String(warp.get("target_map"))
 					check(target.is_empty() or ResourceLoader.exists(target), "whose warps lead to maps Tessera has (%s)" % target)
 			for dep: String in _dependencies(ProjectSettings.globalize_path(path)):
@@ -85,7 +85,7 @@ func _test_session() -> void:
 	check(TDemoSession.start(self, path) == null, "and only one at a time")
 	for i: int in 4:
 		await process_frame
-	check(current_scene is TesseraMap3D, "the demo map replaces the current scene")
+	check(current_scene is TesseraMap, "the demo map replaces the current scene")
 	check(session.exit_button != null and session.exit_button.is_visible_in_tree(), "with a button to leave on top")
 	check(not quit_on_go_back, "back on Android leaves the demo instead of quitting")
 	session.leave()
