@@ -34,4 +34,4 @@ that come next (place name banner, weather effects, walking into neighbouring ma
 
 ## Pokémon projects
 
-Pokémon properties are in a second file next to the map. See `docs/user/pokebw2/MAP_PROPERTIES.md`.
+Pokémon projects use the same file with extra Pokémon fields. See `docs/user/pokebw2/MAP_PROPERTIES.md`.

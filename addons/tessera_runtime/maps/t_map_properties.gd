@@ -3,8 +3,8 @@ class_name TMapProperties
 extends Resource
 ## Properties of one map that are not painted on its layers: name, music, weather, what the player
 ## may do there and the maps around it. Save it as a .tres next to the map scene and assign it to
-## [member TesseraMap.properties]. Modules keep their own properties in a separate .tres found by
-## [method TesseraMap.module_properties_path], so this resource never depends on a module.
+## [member TesseraMap.properties]. A module adds its own fields by extending this class; its projects
+## save the subclass instead, so each map still has a single properties file.
 
 enum Kind { NONE, TOWN, CITY, ROUTE, UNDERGROUND, UNDERWATER, OCEAN_ROUTE, INDOOR }
 enum Weather {
@@ -49,3 +49,7 @@ func connection_on(side: int) -> TMapConnection:
 		if c != null and c.side == side:
 			return c
 	return null
+
+
+func resolve_music() -> AudioStream:
+	return music

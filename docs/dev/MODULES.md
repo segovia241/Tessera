@@ -76,16 +76,20 @@ The module is a build-time choice, never a runtime switch. An exported build eit
 
 ## Map properties
 
-- `rpg` map properties are a `TMapProperties` .tres assigned to `TesseraMap.properties`.
-- A module keeps its own per-map properties in `<map scene>.<module id>.tres`, for `pokebw2`
-  `town.pokebw2.tres` (`TBw2MapProperties`, `addons/tessera_pokebw2/maps/`). Nothing in the map
-  or its `TMapProperties` points to it, so `rpg` builds never load a module script. The module
-  reads it with `TBw2MapProperties.of(map)`.
+- One properties .tres per map, assigned to `TesseraMap.properties`.
+- `rpg` defines `TMapProperties`. A module adds fields by extending it: `pokebw2` has
+  `TBw2MapProperties extends TMapProperties` (`addons/tessera_pokebw2/maps/`), and Pokémon
+  projects save their map properties with that class. The module reads its fields with
+  `TBw2MapProperties.of(map)` (null for a plain `TMapProperties`).
 - Split, following porymap and the BW2 zone header: name, show name, kind, floor, music, weather,
   dark, running, connections and custom values are `rpg`; seasonal music, bike/surf music,
   cycling, Escape Rope, Fly (from, landing), encounter table, battle background and dive/emerge
   maps are `pokebw2`.
-- A module chooses the music (for example by season) through `TMapMusic.resolver`.
+- Music goes through `TMapProperties.resolve_music()`; subclasses override it (seasons).
+- `templates/pokebw2/maps/demo_map.tres` replaces the generic one in Pokémon projects.
+- Removing the module from a Pokémon project: map files saved as `TBw2MapProperties` no longer
+  load (the map falls back to default properties and logs an error). Switch their script to
+  `t_map_properties.gd` in the inspector first; the generic fields keep their values.
 
 ## Saves
 

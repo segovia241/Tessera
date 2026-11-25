@@ -97,20 +97,6 @@ func scene_path() -> String:
 	return owner.scene_file_path if owner != null else ""
 
 
-func module_properties_path(module_id: StringName) -> String:
-	var path: String = scene_path()
-	if path == "" or module_id == &"":
-		return ""
-	return "%s.%s.tres" % [path.get_basename(), module_id]
-
-
-func load_module_properties(module_id: StringName) -> Resource:
-	var path: String = module_properties_path(module_id)
-	if path == "" or not ResourceLoader.exists(path):
-		return null
-	return load(path)
-
-
 func get_tile_size() -> int:
 	if grid != null:
 		return grid.tile_size

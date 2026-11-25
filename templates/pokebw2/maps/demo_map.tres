@@ -4,6 +4,9 @@
 
 [resource]
 script = ExtResource("1_bw2")
+place_name_key = &"GAME_PLACE_DEMO_MEADOW"
+kind = 3
+weather = 1
 allow_cycling = true
 allow_escape_rope = false
 allow_fly_from = true

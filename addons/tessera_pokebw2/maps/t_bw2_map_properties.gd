@@ -1,15 +1,15 @@
 @tool
 class_name TBw2MapProperties
-extends Resource
-## Pokémon properties of one map, from the BW2 zone header and the porymap map header. Save it next to
-## the map scene as `<map>.pokebw2.tres` (see [method TesseraMap.module_properties_path]); the generic
-## properties (name, music, weather, running) stay in the map's [TMapProperties].
-
-const MODULE_ID := &"pokebw2"
+extends TMapProperties
+## Map properties of Pokémon projects: the generic [TMapProperties] plus the Pokémon fields of the BW2
+## zone header and the porymap map header. Assign it to [member TesseraMap.properties] like any map
+## properties file.
 
 enum Season { SPRING, SUMMER, AUTUMN, WINTER }
 
-@export_group("Music")
+static var season: Season = Season.SPRING
+
+@export_group("Seasonal music")
 ## Use a different track in each season instead of the map's music.
 @export var seasonal_music: bool = false
 ## Music in spring.
@@ -23,7 +23,7 @@ enum Season { SPRING, SUMMER, AUTUMN, WINTER }
 ## The bike and surf tracks replace the map's music here.
 @export var bike_surf_music: bool = true
 
-@export_group("Rules")
+@export_group("Pokémon rules")
 ## The bike can be used here.
 @export var allow_cycling: bool = false
 ## Escape Rope works here.
@@ -60,5 +60,10 @@ func music_for(season: Season) -> AudioStream:
 			return music_winter
 
 
+func resolve_music() -> AudioStream:
+	var seasonal: AudioStream = music_for(season)
+	return seasonal if seasonal != null else music
+
+
 static func of(map: TesseraMap) -> TBw2MapProperties:
-	return map.load_module_properties(MODULE_ID) as TBw2MapProperties
+	return map.properties as TBw2MapProperties

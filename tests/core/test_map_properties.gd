@@ -1,6 +1,14 @@
 extends TTest
 
 
+class SeasonalProperties:
+	extends TMapProperties
+	var override: AudioStream
+
+	func resolve_music() -> AudioStream:
+		return override if override != null else music
+
+
 func run() -> void:
 	TSave.directory = OS.get_environment("HOME").path_join(".cache/tessera_tests/map_properties")
 	_test_defaults()
@@ -8,7 +16,7 @@ func run() -> void:
 	_test_tres_roundtrip()
 	_test_template_resource()
 	await _test_running_rule()
-	await _test_module_paths()
+	await _test_subclass_music()
 	await _test_music()
 	await _test_off_tree_build_keeps_pending_location()
 	TMapMusic.stop()
@@ -108,15 +116,28 @@ func _test_running_rule() -> void:
 	await process_frame
 
 
-func _test_module_paths() -> void:
-	var map: TesseraMap = _make_map(null)
-	map.scene_file_path = "res://maps/town.tscn"
-	check_eq(map.module_properties_path(&"mymodule"), "res://maps/town.mymodule.tres", "module file sits next to the scene")
-	check_eq(map.module_properties_path(&""), "", "no module id, no path")
-	check(map.load_module_properties(&"mymodule") == null, "a missing module file loads as null")
-	map.scene_file_path = ""
-	check_eq(map.module_properties_path(&"mymodule"), "", "a map with no scene file has no module file")
-	map.free()
+func _test_subclass_music() -> void:
+	var song_a := AudioStreamWAV.new()
+	var song_b := AudioStreamWAV.new()
+	var props := SeasonalProperties.new()
+	props.music = song_a
+	props.override = song_b
+	var map: TesseraMap = _make_map(props)
+	root.add_child(map)
+	await process_frame
+	await process_frame
+	check(TMapMusic.current() == song_b, "a subclass of TMapProperties chooses the music")
+	map.queue_free()
+	await process_frame
+	props.override = null
+	var again: TesseraMap = _make_map(props)
+	root.add_child(again)
+	await process_frame
+	check(TMapMusic.current() == song_a, "the subclass falls back to the map's music")
+	again.queue_free()
+	await process_frame
+	TMapMusic.stop()
+	await process_frame
 
 
 func _test_music() -> void:
@@ -142,23 +163,6 @@ func _test_music() -> void:
 	check(TMapMusic.current() == song_a, "a map without music keeps the current track")
 	silent.queue_free()
 	await process_frame
-	var props_b := TMapProperties.new()
-	props_b.music = song_b
-	TMapMusic.resolver = func(_m: TesseraMap) -> AudioStream: return song_a
-	var map_b: TesseraMap = _make_map(props_b)
-	root.add_child(map_b)
-	await process_frame
-	check(TMapMusic.current() == song_a, "a module resolver chooses the music")
-	map_b.queue_free()
-	await process_frame
-	TMapMusic.resolver = func(_m: TesseraMap) -> AudioStream: return null
-	var map_c: TesseraMap = _make_map(props_b)
-	root.add_child(map_c)
-	await process_frame
-	check(TMapMusic.current() == song_b, "a resolver returning null leaves the map's music")
-	map_c.queue_free()
-	await process_frame
-	TMapMusic.resolver = Callable()
 	TMapMusic.stop()
 	check(TMapMusic.current() == null, "music stops")
 

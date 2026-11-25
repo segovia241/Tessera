@@ -1,23 +1,17 @@
 class_name TMapMusic
 extends RefCounted
 ## Plays the music of the map the player is on. A map with the same music as the previous one does
-## not restart it; a map with no music keeps the current one. A module can choose the music instead
-## (for example by season) with [member resolver]: a Callable taking the [TesseraMap] and returning an
-## [AudioStream], or null to use the map's own music.
+## not restart it; a map with no music keeps the current one. The track comes from
+## [method TMapProperties.resolve_music], which module subclasses can override (for example by season).
 
 const BUS := &"Music"
 
-static var resolver: Callable
 static var _player: AudioStreamPlayer
 
 
 static func play_for(map: TesseraMap) -> void:
 	var props: TMapProperties = map.get_properties()
-	var stream: AudioStream = null
-	if resolver.is_valid():
-		stream = resolver.call(map)
-	if stream == null:
-		stream = props.music
+	var stream: AudioStream = props.resolve_music()
 	if stream != null:
 		play(map.get_tree(), stream, props.music_volume_db)
 

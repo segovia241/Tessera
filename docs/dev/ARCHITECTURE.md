@@ -240,9 +240,8 @@ empty). Fields follow the porymap map header: place name key, show name, kind, f
 volume, weather, dark, allow running, connections (`TMapConnection`: side as `TDir`, offset, map),
 custom. `build()` applies `allow_running` to players (`TesseraPlayer.map_allows_running`); when the
 map is in the tree it calls `TSave.map_started` and `TMapMusic.play_for`. Off-tree builds (network
-previews) do neither. Module properties live in `<scene>.<module>.tres`
-(`module_properties_path(id)`, `load_module_properties(id)`); `rpg` never loads them itself.
-`TMapMusic.resolver` lets a module pick the track. Details: `docs/user/MAP_PROPERTIES.md`.
+previews) do neither. Modules extend `TMapProperties` for their own fields (one file per map) and
+may override `resolve_music()`. Details: `docs/user/MAP_PROPERTIES.md`, `docs/dev/MODULES.md`.
 
 ### Save (`save/`)
 Static `TSave`, no autoload. Systems register a `TSaveSection` (`id`, `version`, `reset`, `write`,
