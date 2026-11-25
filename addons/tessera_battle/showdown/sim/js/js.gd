@@ -876,6 +876,14 @@ static func call_fn(f: Variant, this_arg: Variant, args: Array) -> Variant:
 static var _arg_cache: Dictionary = {}
 
 
+static func release() -> void:
+	_prop_cache = {}
+	_ctor_fields_cache = {}
+	_arg_cache = {}
+	_json_cache = {}
+	errors = PackedStringArray()
+
+
 static func fit_args(c: Callable, args: Array) -> Array:
 	var limit: Variant = arg_limit(c)
 	if limit < 0 or args.size() == limit:

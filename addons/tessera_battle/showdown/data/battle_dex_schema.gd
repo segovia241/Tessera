@@ -59,6 +59,10 @@ const SCRIPTS: Variant = {
 static var _defaults: Dictionary = {}
 
 
+static func release() -> void:
+	_defaults = {}
+
+
 static func to_resource(table: String, id: String, raw: Dictionary, res: BattleDexEntry, events: Dictionary, ref: Callable) -> void:
 	res.id = StringName(id)
 	res.raw_keys = PackedStringArray(raw.keys())
