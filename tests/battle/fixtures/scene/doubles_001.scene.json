@@ -6,7 +6,7 @@
 		"p1": [
 			{
 				"events": [
-					"|t:|1795645424",
+					"|t:|1795646503",
 					"|gametype|doubles"
 				]
 			},
@@ -209,7 +209,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|teamsize|p1|6",
 					"|teamsize|p2|6",
 					"|start",
@@ -472,7 +472,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|-terastallize|p2a: Espeon|Fairy",
 					"|move|p2b: Smeargle|Spiky Shield|p2b: Smeargle",
 					"|-singleturn|p2b: Smeargle|move: Protect",
@@ -663,7 +663,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|switch|p1a: Tentacruel|Tentacruel, L84, M|272/272|[from] Baton Pass",
 					"|",
 					"|upkeep",
@@ -918,7 +918,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|-terastallize|p1a: Tentacruel|Grass",
 					"|move|p2b: Smeargle|Spiky Shield||[still]",
 					"|debug|Success chance: 33%",
@@ -1116,7 +1116,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|switch|p2b: Cresselia|Cresselia, L80, F|323/323",
 					"|turn|3"
 				]
@@ -1367,7 +1367,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2b: Cresselia|Helping Hand|p2a: Espeon",
 					"|-singleturn|p2a: Espeon|Helping Hand|[of] p2b: Cresselia",
 					"|move|p1b: Quaquaval|Protect|p1b: Quaquaval",
@@ -1632,7 +1632,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Espeon|Protect|p2a: Espeon",
 					"|-singleturn|p2a: Espeon|Protect",
 					"|move|p1b: Quaquaval|Protect||[still]",
@@ -1897,7 +1897,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1b: Quaquaval|Aqua Jet|p2a: Espeon",
 					"|-damage|p2a: Espeon|120/246",
 					"|-damage|p1b: Quaquaval|220/274|[from] item: Life Orb",
@@ -2164,7 +2164,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1b: Quaquaval|Aqua Jet|p2b: Cresselia",
 					"|-damage|p2b: Cresselia|196/323",
 					"|-damage|p1b: Quaquaval|69/274|[from] item: Life Orb",
@@ -2432,7 +2432,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Tentacruel|Sludge Bomb|p2a: Espeon",
 					"|-supereffective|p2a: Espeon",
 					"|-damage|p2a: Espeon|0 fnt",
@@ -2627,7 +2627,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|switch|p2a: Florges|Florges-Orange, L83, F|265/265",
 					"|switch|p1b: Toxtricity|Toxtricity, L82, M|257/257",
 					"|turn|8"
@@ -2879,7 +2879,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1b: Toxtricity|Overdrive|p2a: Florges|[spread] p2a,p2b",
 					"|debug|Punk Rock boost",
 					"|debug|Spread modifier: 0.75",
@@ -3082,7 +3082,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|switch|p1a: Volbeat|Volbeat, L82, M|241/241",
 					"|turn|9"
 				]
@@ -3333,7 +3333,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Volbeat|Encore|p2b: Cresselia",
 					"|-start|p2b: Cresselia|Encore",
 					"|move|p1b: Toxtricity|Overdrive|p2a: Florges|[spread] p2a,p2b",
@@ -3525,7 +3525,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|switch|p2b: Roaring Moon|Roaring Moon, L76|285/285",
 					"|-enditem|p2b: Roaring Moon|Booster Energy",
 					"|-activate|p2b: Roaring Moon|ability: Protosynthesis|[fromitem]",
@@ -3779,7 +3779,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1b: Toxtricity|Overdrive|p2b: Roaring Moon|[spread] p2a,p2b",
 					"|debug|Punk Rock boost",
 					"|debug|Spread modifier: 0.75",
@@ -3985,7 +3985,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|switch|p1b: Moltres|Moltres, L78|268/268",
 					"|turn|11"
 				]
@@ -4236,7 +4236,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2b: Roaring Moon|Acrobatics|p1b: Moltres",
 					"|debug|BP doubled for no item",
 					"|debug|Protosynthesis atk boost",
@@ -4434,7 +4434,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|switch|p2b: Victreebel|Victreebel, L91, M|293/293",
 					"|turn|12"
 				]
@@ -4685,7 +4685,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Volbeat|Lunge|p2b: Victreebel",
 					"|-damage|p2b: Victreebel|241/293",
 					"|debug|move failed because it did nothing",
@@ -4948,7 +4948,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1b: Moltres|Protect|p1b: Moltres",
 					"|-singleturn|p1b: Moltres|Protect",
 					"|move|p1a: Volbeat|Tailwind|p1a: Volbeat",
@@ -5207,7 +5207,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Florges|Protect|p2a: Florges",
 					"|-singleturn|p2a: Florges|Protect",
 					"|move|p1a: Volbeat|Lunge|p2a: Florges",
@@ -5466,7 +5466,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1b: Moltres|Protect|p1b: Moltres",
 					"|-singleturn|p1b: Moltres|Protect",
 					"|move|p1a: Volbeat|Tailwind||[still]",
@@ -5726,7 +5726,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1b: Moltres|Protect||[still]",
 					"|debug|Success chance: 33%",
 					"|-fail|p1b: Moltres",
@@ -5988,7 +5988,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1b: Moltres|Protect|p1b: Moltres",
 					"|-singleturn|p1b: Moltres|Protect",
 					"|move|p2a: Florges|Protect|p2a: Florges",
@@ -6246,7 +6246,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Volbeat|Lunge|p2a: Florges",
 					"|-resisted|p2a: Florges",
 					"|-damage|p2a: Florges|240/265",
@@ -6509,7 +6509,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Volbeat|Thunder Wave|p2a: Florges",
 					"|-status|p2a: Florges|par",
 					"|move|p1b: Moltres|Brave Bird|p2a: Florges",
@@ -6768,7 +6768,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1b: Moltres|Protect|p1b: Moltres",
 					"|-singleturn|p1b: Moltres|Protect",
 					"|move|p1a: Volbeat|Tailwind||[still]",
@@ -6960,7 +6960,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|switch|p1a: Ditto|Ditto, L97|250/250",
 					"|turn|21"
 				]
@@ -7187,7 +7187,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1b: Moltres|Fire Blast|p2a: Florges",
 					"|-damage|p2a: Florges|112/265 par",
 					"|debug|move failed because it did nothing",
@@ -7451,7 +7451,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1b: Moltres|Protect|p1b: Moltres",
 					"|-singleturn|p1b: Moltres|Protect",
 					"|move|p1a: Ditto|Synthesis|p1a: Ditto",
@@ -7690,7 +7690,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1b: Moltres|Fire Blast|p2a: Florges",
 					"|-damage|p2a: Florges|117/265 par",
 					"|debug|move failed because it did nothing",
@@ -7925,7 +7925,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Florges|Protect|p2a: Florges",
 					"|-singleturn|p2a: Florges|Protect",
 					"|move|p1b: Moltres|Tailwind|p1b: Moltres",
@@ -8158,7 +8158,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1b: Moltres|Protect|p1b: Moltres",
 					"|-singleturn|p1b: Moltres|Protect",
 					"|move|p2a: Florges|Synthesis|p2a: Florges",
@@ -8390,7 +8390,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1b: Moltres|Tailwind||[still]",
 					"|-fail|p1b: Moltres",
 					"|debug|move failed because it did nothing",
@@ -8624,7 +8624,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1b: Moltres|Tailwind||[still]",
 					"|-fail|p1b: Moltres",
 					"|debug|move failed because it did nothing",
@@ -8857,7 +8857,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1b: Moltres|Fire Blast|p2a: Florges",
 					"|-damage|p2a: Florges|244/265 par",
 					"|move|p2a: Florges|Synthesis|p2a: Florges",
@@ -9089,7 +9089,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1b: Moltres|Brave Bird|p2a: Florges",
 					"|-damage|p2a: Florges|132/265 par",
 					"|-damage|p1b: Moltres|75/268|[from] Recoil",
@@ -9322,7 +9322,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1b: Moltres|Brave Bird|p2a: Florges",
 					"|-damage|p2a: Florges|18/265 par",
 					"|-damage|p1b: Moltres|32/268|[from] Recoil",
@@ -9338,7 +9338,7 @@
 		"p2": [
 			{
 				"events": [
-					"|t:|1795645424",
+					"|t:|1795646503",
 					"|gametype|doubles"
 				]
 			},
@@ -9544,7 +9544,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|teamsize|p1|6",
 					"|teamsize|p2|6",
 					"|start",
@@ -9807,7 +9807,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|-terastallize|p2a: Espeon|Fairy",
 					"|move|p2b: Smeargle|Spiky Shield|p2b: Smeargle",
 					"|-singleturn|p2b: Smeargle|move: Protect",
@@ -9994,7 +9994,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|switch|p1a: Tentacruel|Tentacruel, L84, M|272/272|[from] Baton Pass",
 					"|",
 					"|upkeep",
@@ -10250,7 +10250,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|-terastallize|p1a: Tentacruel|Grass",
 					"|move|p2b: Smeargle|Spiky Shield||[still]",
 					"|debug|Success chance: 33%",
@@ -10455,7 +10455,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|switch|p2b: Cresselia|Cresselia, L80, F|323/323",
 					"|turn|3"
 				]
@@ -10709,7 +10709,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2b: Cresselia|Helping Hand|p2a: Espeon",
 					"|-singleturn|p2a: Espeon|Helping Hand|[of] p2b: Cresselia",
 					"|move|p1b: Quaquaval|Protect|p1b: Quaquaval",
@@ -10977,7 +10977,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Espeon|Protect|p2a: Espeon",
 					"|-singleturn|p2a: Espeon|Protect",
 					"|move|p1b: Quaquaval|Protect||[still]",
@@ -11245,7 +11245,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1b: Quaquaval|Aqua Jet|p2a: Espeon",
 					"|-damage|p2a: Espeon|120/246",
 					"|-damage|p1b: Quaquaval|220/274|[from] item: Life Orb",
@@ -11515,7 +11515,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1b: Quaquaval|Aqua Jet|p2b: Cresselia",
 					"|-damage|p2b: Cresselia|196/323",
 					"|-damage|p1b: Quaquaval|69/274|[from] item: Life Orb",
@@ -11786,7 +11786,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Tentacruel|Sludge Bomb|p2a: Espeon",
 					"|-supereffective|p2a: Espeon",
 					"|-damage|p2a: Espeon|0 fnt",
@@ -11984,7 +11984,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|switch|p2a: Florges|Florges-Orange, L83, F|265/265",
 					"|switch|p1b: Toxtricity|Toxtricity, L82, M|257/257",
 					"|turn|8"
@@ -12239,7 +12239,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1b: Toxtricity|Overdrive|p2a: Florges|[spread] p2a,p2b",
 					"|debug|Punk Rock boost",
 					"|debug|Spread modifier: 0.75",
@@ -12441,7 +12441,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|switch|p1a: Volbeat|Volbeat, L82, M|241/241",
 					"|turn|9"
 				]
@@ -12695,7 +12695,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Volbeat|Encore|p2b: Cresselia",
 					"|-start|p2b: Cresselia|Encore",
 					"|move|p1b: Toxtricity|Overdrive|p2a: Florges|[spread] p2a,p2b",
@@ -12894,7 +12894,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|switch|p2b: Roaring Moon|Roaring Moon, L76|285/285",
 					"|-enditem|p2b: Roaring Moon|Booster Energy",
 					"|-activate|p2b: Roaring Moon|ability: Protosynthesis|[fromitem]",
@@ -13151,7 +13151,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1b: Toxtricity|Overdrive|p2b: Roaring Moon|[spread] p2a,p2b",
 					"|debug|Punk Rock boost",
 					"|debug|Spread modifier: 0.75",
@@ -13356,7 +13356,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|switch|p1b: Moltres|Moltres, L78|268/268",
 					"|turn|11"
 				]
@@ -13610,7 +13610,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2b: Roaring Moon|Acrobatics|p1b: Moltres",
 					"|debug|BP doubled for no item",
 					"|debug|Protosynthesis atk boost",
@@ -13815,7 +13815,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|switch|p2b: Victreebel|Victreebel, L91, M|293/293",
 					"|turn|12"
 				]
@@ -14069,7 +14069,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Volbeat|Lunge|p2b: Victreebel",
 					"|-damage|p2b: Victreebel|241/293",
 					"|debug|move failed because it did nothing",
@@ -14335,7 +14335,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1b: Moltres|Protect|p1b: Moltres",
 					"|-singleturn|p1b: Moltres|Protect",
 					"|move|p1a: Volbeat|Tailwind|p1a: Volbeat",
@@ -14597,7 +14597,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Florges|Protect|p2a: Florges",
 					"|-singleturn|p2a: Florges|Protect",
 					"|move|p1a: Volbeat|Lunge|p2a: Florges",
@@ -14859,7 +14859,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1b: Moltres|Protect|p1b: Moltres",
 					"|-singleturn|p1b: Moltres|Protect",
 					"|move|p1a: Volbeat|Tailwind||[still]",
@@ -15122,7 +15122,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1b: Moltres|Protect||[still]",
 					"|debug|Success chance: 33%",
 					"|-fail|p1b: Moltres",
@@ -15387,7 +15387,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1b: Moltres|Protect|p1b: Moltres",
 					"|-singleturn|p1b: Moltres|Protect",
 					"|move|p2a: Florges|Protect|p2a: Florges",
@@ -15648,7 +15648,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Volbeat|Lunge|p2a: Florges",
 					"|-resisted|p2a: Florges",
 					"|-damage|p2a: Florges|240/265",
@@ -15914,7 +15914,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Volbeat|Thunder Wave|p2a: Florges",
 					"|-status|p2a: Florges|par",
 					"|move|p1b: Moltres|Brave Bird|p2a: Florges",
@@ -16176,7 +16176,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1b: Moltres|Protect|p1b: Moltres",
 					"|-singleturn|p1b: Moltres|Protect",
 					"|move|p1a: Volbeat|Tailwind||[still]",
@@ -16367,7 +16367,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|switch|p1a: Ditto|Ditto, L97|250/250",
 					"|turn|21"
 				]
@@ -16621,7 +16621,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1b: Moltres|Fire Blast|p2a: Florges",
 					"|-damage|p2a: Florges|112/265 par",
 					"|debug|move failed because it did nothing",
@@ -16885,7 +16885,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1b: Moltres|Protect|p1b: Moltres",
 					"|-singleturn|p1b: Moltres|Protect",
 					"|move|p1a: Ditto|Synthesis|p1a: Ditto",
@@ -17151,7 +17151,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1b: Moltres|Fire Blast|p2a: Florges",
 					"|-damage|p2a: Florges|117/265 par",
 					"|debug|move failed because it did nothing",
@@ -17413,7 +17413,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Florges|Protect|p2a: Florges",
 					"|-singleturn|p2a: Florges|Protect",
 					"|move|p1b: Moltres|Tailwind|p1b: Moltres",
@@ -17673,7 +17673,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1b: Moltres|Protect|p1b: Moltres",
 					"|-singleturn|p1b: Moltres|Protect",
 					"|move|p2a: Florges|Synthesis|p2a: Florges",
@@ -17932,7 +17932,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1b: Moltres|Tailwind||[still]",
 					"|-fail|p1b: Moltres",
 					"|debug|move failed because it did nothing",
@@ -18193,7 +18193,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1b: Moltres|Tailwind||[still]",
 					"|-fail|p1b: Moltres",
 					"|debug|move failed because it did nothing",
@@ -18453,7 +18453,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1b: Moltres|Fire Blast|p2a: Florges",
 					"|-damage|p2a: Florges|244/265 par",
 					"|move|p2a: Florges|Synthesis|p2a: Florges",
@@ -18712,7 +18712,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1b: Moltres|Brave Bird|p2a: Florges",
 					"|-damage|p2a: Florges|132/265 par",
 					"|-damage|p1b: Moltres|75/268|[from] Recoil",
@@ -18972,7 +18972,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1b: Moltres|Brave Bird|p2a: Florges",
 					"|-damage|p2a: Florges|18/265 par",
 					"|-damage|p1b: Moltres|32/268|[from] Recoil",

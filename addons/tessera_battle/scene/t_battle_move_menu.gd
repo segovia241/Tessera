@@ -135,7 +135,9 @@ func _refresh() -> void:
 		var type_name: String = data.move_type(base.id) if data != null else ""
 		var color: Color = style.type_color(type_name) if style != null else Color.WHITE
 		var enabled: bool = not base.disabled and shown != null
-		var label: String = shown.name if shown != null else base.name
+		var label: String = base.name
+		if shown != null:
+			label = data.move_name(TBattleSpriteProvider.to_id(shown.name), shown.name) if data != null else shown.name
 		button.show_move(label, type_name, color, base.pp, base.max_pp, enabled)
 
 

@@ -70,6 +70,14 @@ func is_active() -> bool:
 	return _active
 
 
+func request_count() -> int:
+	var count: int = 0
+	for step: Dictionary in steps:
+		if step.has("request") and not (step["request"] as Dictionary).get("wait", false):
+			count += 1
+	return count
+
+
 func remaining_steps() -> int:
 	return steps.size() - _index
 

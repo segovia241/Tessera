@@ -99,26 +99,6 @@ func _same_choice(produced: String, expected: String) -> bool:
 	return true
 
 
-func _check_replay(rig: Rig, label: String) -> void:
-	await rig.driver.play_all(rig.client)
-	var expected: PackedStringArray = rig.client.expected_choices
-	check_eq(rig.client.choices.size(), expected.size(), label + ": one choice per request")
-	var exact: int = 0
-	var compared: int = 0
-	for i: int in mini(expected.size(), rig.client.choices.size()):
-		if expected[i] == "default":
-			continue
-		compared += 1
-		if _same_choice(rig.client.choices[i], expected[i]):
-			exact += 1
-		else:
-			check(false, "%s: choice %d is %s, log has %s" % [label, i, rig.client.choices[i], expected[i]])
-	print("%s: %d/%d logged choices reproduced through the menus" % [label, exact, compared])
-	check(rig.scene.ended, label + ": scene ended")
-	check_eq(rig.finished_winner, rig.client.winner_name, label + ": finished with the winner")
-	check(not rig.scene.is_choosing(), label + ": no menu left open")
-
-
 func _test_no_tool_scripts() -> void:
 	var dir: DirAccess = DirAccess.open(SCENE_DIR)
 	var scripts: int = 0
@@ -134,6 +114,8 @@ func _test_no_tool_scripts() -> void:
 func _test_editor_state() -> void:
 	var rig: Rig = _rig("")
 	var scene: TBattleScene = rig.scene
+	await process_frame
+	await process_frame
 	var singles: TBattleLayout = scene.layouts[0]
 	var doubles: TBattleLayout = scene.layouts[1]
 	check(singles.visible and singles.hud.visible, "editor state: singles layout shown")
@@ -201,20 +183,16 @@ func _test_singles() -> void:
 	check_eq(near.hp_box.hp, 289.0, "singles: HP value after heal")
 	check(near.hp_box.tera_badge.visible and far.hp_box.tera_badge.visible, "singles: tera badges")
 	check(not near.hp_box.mega_badge.visible and not near.hp_box.status_badge.visible, "singles: no stray badges")
-	rig.client.expected_choices = rig.client.expected_choices.slice(0)
-	var played: Array[String] = []
 	await _check_replay_from(rig, 2, "singles_001")
 	messages = scene.presenter.messages
 	check(_has_containing(messages, "fainted!"), "singles: faint messages")
 	check(_has_containing(messages, "Bot 1 won the battle!"), "singles: win message")
 	check(rig.effects.has("faint") and rig.effects.has("switch_in") and rig.effects.has("hit"), "singles: effect hooks ran")
-	check(_has_containing(messages, "Choose a Pokémon to send out") or rig.client.choices.size() > 0, "singles: forced switches handled")
 	var forced: int = 0
 	for choice: String in rig.client.choices:
 		if choice.begins_with("switch"):
 			forced += 1
 	check(forced > 0, "singles: switch choices produced")
-	played.clear()
 	await _free(rig)
 
 
@@ -224,10 +202,10 @@ func _check_replay_from(rig: Rig, start: int, label: String) -> void:
 	while await rig.driver.settle() and not rig.scene.ended:
 		rig.driver.perform(expected[index] if index < expected.size() else "default")
 		index += 1
-	check_eq(rig.client.choices.size(), expected.size(), label + ": one choice per request")
+	check_eq(rig.client.choices.size(), rig.client.request_count(), label + ": one choice per request")
 	var exact: int = 0
 	var compared: int = 0
-	for i: int in mini(expected.size(), rig.client.choices.size()):
+	for i: int in range(start, mini(expected.size(), rig.client.choices.size())):
 		if expected[i] == "default":
 			continue
 		compared += 1
@@ -252,13 +230,14 @@ func _test_doubles() -> void:
 	check(scene.slot_for("p1b") != null and scene.slot_for("p2b") != null, "doubles: b slots mapped")
 	check_eq(scene.slot_for("p1b").hp_box.name_label.text, "Quaquaval", "doubles: second own Pokémon")
 	scene.command_menu.fight_button.pressed.emit()
-	scene.move_menu.move_buttons[0].pressed.emit()
-	check(scene.target_menu.visible, "doubles: Transform asks for a target")
+	scene.move_menu.move_buttons[3].pressed.emit()
+	check(scene.target_menu.visible, "doubles: Population Bomb asks for a target")
 	check(scene.target_menu.near_buttons[0].disabled, "doubles: cannot target itself")
 	check(not scene.target_menu.far_buttons[0].disabled and not scene.target_menu.near_buttons[1].disabled, "doubles: foes and ally targetable")
+	check_eq(scene.target_menu.near_buttons[1].text, "Quaquaval", "doubles: target names")
 	scene.target_menu.back_button.pressed.emit()
 	check(scene.move_menu.visible, "doubles: target back returns to moves")
-	scene.move_menu.move_buttons[0].pressed.emit()
+	scene.move_menu.move_buttons[3].pressed.emit()
 	scene.target_menu.far_buttons[1].pressed.emit()
 	check(scene.command_menu.visible and scene.command_menu.back_button.visible, "doubles: second slot can go back")
 	check_eq(scene.message_box.text(), "What will Quaquaval do?", "doubles: second prompt")
@@ -267,11 +246,11 @@ func _test_doubles() -> void:
 	check(not scene.command_menu.back_button.visible, "doubles: first slot has no back")
 	scene.command_menu.fight_button.pressed.emit()
 	scene.move_menu.move_buttons[0].pressed.emit()
-	scene.target_menu.far_buttons[0].pressed.emit()
+	check(scene.command_menu.visible, "doubles: a self move needs no target")
 	scene.command_menu.fight_button.pressed.emit()
 	scene.move_menu.move_buttons[1].pressed.emit()
 	scene.target_menu.far_buttons[1].pressed.emit()
-	check_eq(rig.client.choices[1], "move 1 1, move 2 2", "doubles: two moves with targets")
+	check_eq(rig.client.choices[1], "move 1, move 2 2", "doubles: two moves, target only where needed")
 	await _check_replay_from(rig, 2, "doubles_001")
 	var found_switch_pass: bool = false
 	var found_tera_target: bool = false
@@ -287,7 +266,7 @@ func _test_mechanics() -> void:
 	var cases: Array[Array] = [
 		["mech_mega_abomasite", "move 1 mega", "has Mega Evolved!", "mega"],
 		["mech_z_aloraichiumz", "move 1 zmove", "Z-Power", "z_power"],
-		["mech_gmax_alcremie", "move 1 dynamax", "Dynamaxed!", "dynamax"],
+		["mech_dynamax_gen8", "move 1 dynamax", "Dynamaxed!", "dynamax"],
 		["mech_tera_bug", "move 2 terastallize", "Terastallized into the Bug type!", "terastallize"],
 		["mech_doubles_tera_bug", "move 2 1 terastallize, move 1", "Terastallized into the Bug type!", "terastallize"],
 	]
@@ -313,9 +292,10 @@ func _test_mechanics() -> void:
 			"dynamax":
 				check(menu.dynamax_toggle.visible, name + ": dynamax toggle")
 				menu.dynamax_toggle.button_pressed = true
-				check(menu.move_buttons[0].name_label.text.begins_with("G-Max") or menu.move_buttons[0].name_label.text.begins_with("Max"), name + ": Max Move shown (%s)" % menu.move_buttons[0].name_label.text)
-				menu.tera_toggle.button_pressed = false
+				check_eq(menu.move_buttons[0].name_label.text, "G-Max Finale", name + ": G-Max Move shown")
+				check_eq(menu.move_buttons[1].name_label.text, "Max Guard", name + ": Max Move shown")
 				menu.dynamax_toggle.button_pressed = false
+				check_eq(menu.move_buttons[0].name_label.text, "Dazzling Gleam", name + ": back to regular moves")
 			"terastallize":
 				check(menu.tera_toggle.visible, name + ": tera toggle")
 		menu.back_button.pressed.emit()
@@ -367,7 +347,7 @@ func _test_pointer_and_pad() -> void:
 	for action: StringName in [&"pad_a", &"pad_b", &"pad_dpad_down"]:
 		if not InputMap.has_action(action):
 			InputMap.add_action(action)
-	var rig: Rig = _rig("mech_tera_bug")
+	var rig: Rig = _rig("singles_001")
 	var scene: TBattleScene = rig.scene
 	await rig.driver.settle()
 	rig.driver.perform("default")

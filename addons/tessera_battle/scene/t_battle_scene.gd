@@ -31,6 +31,8 @@ var layout: TBattleLayout = null
 var request: TBattleRequest = null
 var ended: bool = false
 var winner: String = ""
+## Why the battle ended when it was not a normal win (a `BATTLE_END_*` key from the client).
+var end_reason: String = ""
 
 var _slots: Dictionary[String, TBattleSlot] = {}
 var _pending: TBattleRequest = null
@@ -42,6 +44,7 @@ var _move_index: int = 0
 var _move_mechanic: String = ""
 var _open_queued: bool = false
 var _end_pending: bool = false
+var _notice: String = ""
 
 
 func _ready() -> void:
@@ -77,6 +80,7 @@ func bind(value: TBattleClient) -> void:
 	client = value
 	ended = false
 	winner = ""
+	end_reason = ""
 	_end_pending = false
 	request = null
 	_pending = null
@@ -183,13 +187,14 @@ func _on_choice_rejected(message: String) -> void:
 		return
 	if _pending == null:
 		_pending = request
+	_notice = tr(&"BATTLE_REJECTED").format({"reason": message})
 	_queue_open()
-	message_box.show_text(tr(&"BATTLE_REJECTED").format({"reason": message}))
 
 
 func _on_ended(value: String) -> void:
 	_end_pending = true
 	winner = value
+	end_reason = client.end_reason if client != null else ""
 	if not presenter.is_busy():
 		_finish()
 
@@ -221,6 +226,9 @@ func _open_pending() -> void:
 	request = _pending
 	_pending = null
 	begin_request()
+	if not _notice.is_empty():
+		message_box.show_text(_notice)
+		_notice = ""
 
 
 func _finish() -> void:
@@ -232,6 +240,8 @@ func _finish() -> void:
 	_close_menus()
 	if wait_panel != null:
 		wait_panel.visible = false
+	if not end_reason.is_empty():
+		message_box.show_text(tr(StringName(end_reason)))
 	finished.emit(winner)
 
 

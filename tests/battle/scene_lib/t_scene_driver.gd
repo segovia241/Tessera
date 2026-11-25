@@ -97,17 +97,3 @@ func _first_free_preview() -> int:
 		if button.visible and not button.disabled:
 			return i + 1
 	return 1
-
-
-## Plays a whole recorded battle through the menus. Returns how many choices matched the log.
-func play_all(client: TSceneScriptClient) -> int:
-	var matched: int = 0
-	var index: int = 0
-	while await settle() and not scene.ended:
-		var expected: String = client.expected_choices[index] if index < client.expected_choices.size() else "default"
-		var before: int = client.choices.size()
-		perform(expected)
-		if client.choices.size() > before and client.choices[before] == expected:
-			matched += 1
-		index += 1
-	return matched

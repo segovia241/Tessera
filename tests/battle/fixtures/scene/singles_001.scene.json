@@ -6,7 +6,7 @@
 		"p1": [
 			{
 				"events": [
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|gametype|singles"
 				]
 			},
@@ -212,7 +212,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|teamsize|p1|6",
 					"|teamsize|p2|6",
 					"|start",
@@ -435,7 +435,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|-terastallize|p2a: Cetitan|Water",
 					"|-terastallize|p1a: Skeledirge|Fairy",
 					"|move|p2a: Cetitan|Liquidation|p1a: Skeledirge",
@@ -660,7 +660,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Cetitan|Ice Shard|p1a: Skeledirge",
 					"|-crit|p1a: Skeledirge",
 					"|-damage|p1a: Skeledirge|203/294",
@@ -885,7 +885,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Cetitan|Ice Shard|p1a: Skeledirge",
 					"|-damage|p1a: Skeledirge|236/294",
 					"|-damage|p2a: Cetitan|331/413|[from] item: Life Orb",
@@ -1111,7 +1111,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Cetitan|Icicle Crash|p1a: Skeledirge",
 					"|-damage|p1a: Skeledirge|84/294",
 					"|move|p1a: Skeledirge|Torch Song|p2a: Cetitan",
@@ -1336,7 +1336,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Cetitan|Ice Shard|p1a: Skeledirge",
 					"|-damage|p1a: Skeledirge|28/294",
 					"|-damage|p2a: Cetitan|153/413|[from] item: Life Orb",
@@ -1523,7 +1523,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|switch|p2a: Wyrdeer|Wyrdeer, L87, F|321/321",
 					"|-ability|p2a: Wyrdeer|Intimidate|boost",
 					"|-unboost|p1a: Skeledirge|atk|1",
@@ -1743,7 +1743,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Wyrdeer|Thunder Wave|p1a: Skeledirge",
 					"|-status|p1a: Skeledirge|par",
 					"|move|p1a: Skeledirge|Hex|p2a: Wyrdeer",
@@ -1966,7 +1966,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Wyrdeer|Earthquake|p1a: Skeledirge",
 					"|-crit|p1a: Skeledirge",
 					"|-damage|p1a: Skeledirge|0 fnt",
@@ -2154,7 +2154,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|switch|p1a: Diancie|Diancie, L82|216/216",
 					"|turn|8"
 				]
@@ -2372,7 +2372,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Wyrdeer|Psychic Noise|p1a: Diancie",
 					"|-damage|p1a: Diancie|155/216",
 					"|-start|p1a: Diancie|move: Heal Block",
@@ -2597,7 +2597,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Wyrdeer|Thunder Wave|p1a: Diancie",
 					"|-status|p1a: Diancie|par",
 					"|cant|p1a: Diancie|par",
@@ -2821,7 +2821,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Wyrdeer|Earthquake|p1a: Diancie",
 					"|-supereffective|p1a: Diancie",
 					"|-damage|p1a: Diancie|43/216 par",
@@ -3047,7 +3047,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Wyrdeer|Megahorn|p1a: Diancie",
 					"|-resisted|p1a: Diancie",
 					"|-crit|p1a: Diancie",
@@ -3275,7 +3275,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Wyrdeer|Thunder Wave|p1a: Diancie",
 					"|-fail|p1a: Diancie|par",
 					"|debug|move failed because it did nothing",
@@ -3500,7 +3500,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Wyrdeer|Psychic Noise|p1a: Diancie",
 					"|-damage|p1a: Diancie|0 fnt",
 					"|debug|move failed because it did nothing",
@@ -3689,7 +3689,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|switch|p1a: Froslass|Froslass, L87, F|263/263",
 					"|turn|14"
 				]
@@ -3907,7 +3907,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Froslass|Destiny Bond|p1a: Froslass",
 					"|-singlemove|p1a: Froslass|Destiny Bond",
 					"|move|p2a: Wyrdeer|Thunder Wave|p1a: Froslass",
@@ -4131,7 +4131,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Wyrdeer|Megahorn|p1a: Froslass",
 					"|-resisted|p1a: Froslass",
 					"|-damage|p1a: Froslass|212/263 par",
@@ -4360,7 +4360,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Wyrdeer|Thunder Wave|p1a: Froslass|[miss]",
 					"|-miss|p2a: Wyrdeer|p1a: Froslass",
 					"|cant|p1a: Froslass|par",
@@ -4583,7 +4583,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Wyrdeer|Megahorn|p1a: Froslass",
 					"|-resisted|p1a: Froslass",
 					"|-damage|p1a: Froslass|162/263 par",
@@ -4809,7 +4809,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Wyrdeer|Earthquake|p1a: Froslass",
 					"|-damage|p1a: Froslass|71/263 par",
 					"|cant|p1a: Froslass|par",
@@ -5032,7 +5032,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Wyrdeer|Psychic Noise|p1a: Froslass",
 					"|-damage|p1a: Froslass|4/263 par",
 					"|-start|p1a: Froslass|move: Heal Block",
@@ -5257,7 +5257,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Wyrdeer|Earthquake|p1a: Froslass",
 					"|-damage|p1a: Froslass|0 fnt",
 					"|faint|p1a: Froslass",
@@ -5445,7 +5445,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|switch|p1a: Toxtricity|Toxtricity, L82, M|257/257",
 					"|switch|p2a: Greninja|Greninja, L80, M|246/246",
 					"|turn|21"
@@ -5664,7 +5664,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Greninja|Gunk Shot|p1a: Toxtricity",
 					"|-start|p2a: Greninja|typechange|Poison|[from] ability: Protean",
 					"|-resisted|p1a: Toxtricity",
@@ -5893,7 +5893,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Greninja|Spikes|p1a: Toxtricity",
 					"|-sidestart|p1: Bot 1|Spikes",
 					"|move|p1a: Toxtricity|Overdrive|p2a: Greninja",
@@ -6080,7 +6080,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|switch|p2a: Electivire|Electivire, L84, F|263/263",
 					"|turn|23"
 				]
@@ -6298,7 +6298,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Electivire|Earthquake|p1a: Toxtricity",
 					"|-supereffective|p1a: Toxtricity",
 					"|-damage|p1a: Toxtricity|0 fnt",
@@ -6487,7 +6487,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|switch|p1a: Porygon-Z|Porygon-Z, L83|277/277",
 					"|-damage|p1a: Porygon-Z|243/277|[from] Spikes",
 					"|-ability|p1a: Porygon-Z|Download|boost",
@@ -6708,7 +6708,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Electivire|Knock Off|p1a: Porygon-Z",
 					"|-damage|p1a: Porygon-Z|117/277",
 					"|-enditem|p1a: Porygon-Z|Choice Specs|[from] move: Knock Off|[of] p2a: Electivire",
@@ -6934,7 +6934,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|cant|p2a: Electivire|frz",
 					"|move|p1a: Porygon-Z|Tri Attack|p2a: Electivire",
 					"|-damage|p2a: Electivire|15/263 frz",
@@ -7156,7 +7156,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|cant|p2a: Electivire|frz",
 					"|move|p1a: Porygon-Z|Shadow Ball|p2a: Electivire",
 					"|-damage|p2a: Electivire|0 fnt",
@@ -7341,7 +7341,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|switch|p2a: Probopass|Probopass, L91, F|257/257",
 					"|turn|27"
 				]
@@ -7559,7 +7559,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Porygon-Z|Ice Beam|p2a: Probopass",
 					"|-resisted|p2a: Probopass",
 					"|-damage|p2a: Probopass|232/257",
@@ -7751,7 +7751,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|switch|p1a: Meganium|Meganium, L90, M|290/290",
 					"|-damage|p1a: Meganium|254/290|[from] Spikes",
 					"|turn|28"
@@ -7970,7 +7970,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Probopass|Power Gem|p1a: Meganium",
 					"|-damage|p1a: Meganium|185/290",
 					"|move|p1a: Meganium|Dragon Tail|p2a: Probopass",
@@ -8196,7 +8196,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Primarina|Draining Kiss|p1a: Meganium",
 					"|-damage|p1a: Meganium|151/290",
 					"|move|p1a: Meganium|Dragon Tail|p2a: Primarina",
@@ -8420,7 +8420,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Meganium|Synthesis|p1a: Meganium",
 					"|-heal|p1a: Meganium|290/290",
 					"|move|p2a: Primarina|Moonblast|p1a: Meganium",
@@ -8644,7 +8644,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Meganium|Energy Ball|p2a: Primarina",
 					"|-supereffective|p2a: Primarina",
 					"|-damage|p2a: Primarina|110/268",
@@ -8871,7 +8871,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Meganium|Energy Ball|p2a: Primarina",
 					"|-supereffective|p2a: Primarina",
 					"|-damage|p2a: Primarina|0 fnt",
@@ -9057,7 +9057,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|switch|p2a: Probopass|Probopass, L91, F|235/257",
 					"|turn|33"
 				]
@@ -9275,7 +9275,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Meganium|Knock Off|p2a: Probopass",
 					"|-crit|p2a: Probopass",
 					"|-damage|p2a: Probopass|174/257",
@@ -9501,7 +9501,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Meganium|Synthesis|p1a: Meganium",
 					"|-heal|p1a: Meganium|289/290",
 					"|move|p2a: Probopass|Power Gem|p1a: Meganium",
@@ -9725,7 +9725,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Meganium|Energy Ball|p2a: Probopass",
 					"|-damage|p2a: Probopass|110/257",
 					"|move|p2a: Probopass|Body Press|p1a: Meganium",
@@ -9949,7 +9949,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Meganium|Synthesis|p1a: Meganium",
 					"|-heal|p1a: Meganium|290/290",
 					"|move|p2a: Probopass|Power Gem|p1a: Meganium",
@@ -10173,7 +10173,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Meganium|Synthesis|p1a: Meganium",
 					"|-heal|p1a: Meganium|290/290",
 					"|move|p2a: Probopass|Flash Cannon|p1a: Meganium",
@@ -10397,7 +10397,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Meganium|Synthesis|p1a: Meganium",
 					"|-heal|p1a: Meganium|290/290",
 					"|move|p2a: Probopass|Flash Cannon|p1a: Meganium",
@@ -10621,7 +10621,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Probopass|Body Press|p1a: Meganium",
 					"|-damage|p1a: Meganium|161/290",
 					"|move|p1a: Meganium|Dragon Tail|p2a: Probopass",
@@ -10846,7 +10846,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Probopass|Flash Cannon|p1a: Meganium",
 					"|-damage|p1a: Meganium|109/290",
 					"|move|p1a: Meganium|Dragon Tail|p2a: Probopass",
@@ -11071,7 +11071,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Meganium|Synthesis|p1a: Meganium",
 					"|-heal|p1a: Meganium|272/290",
 					"|move|p2a: Probopass|Flash Cannon|p1a: Meganium",
@@ -11296,7 +11296,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Meganium|Energy Ball|p2a: Probopass",
 					"|-damage|p2a: Probopass|19/257",
 					"|move|p2a: Probopass|Body Press|p1a: Meganium",
@@ -11520,7 +11520,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Meganium|Energy Ball|p2a: Probopass",
 					"|-damage|p2a: Probopass|0 fnt",
 					"|faint|p2a: Probopass",
@@ -11532,7 +11532,7 @@
 		"p2": [
 			{
 				"events": [
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|gametype|singles"
 				]
 			},
@@ -11738,7 +11738,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|teamsize|p1|6",
 					"|teamsize|p2|6",
 					"|start",
@@ -11961,7 +11961,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|-terastallize|p2a: Cetitan|Water",
 					"|-terastallize|p1a: Skeledirge|Fairy",
 					"|move|p2a: Cetitan|Liquidation|p1a: Skeledirge",
@@ -12186,7 +12186,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Cetitan|Ice Shard|p1a: Skeledirge",
 					"|-crit|p1a: Skeledirge",
 					"|-damage|p1a: Skeledirge|203/294",
@@ -12411,7 +12411,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Cetitan|Ice Shard|p1a: Skeledirge",
 					"|-damage|p1a: Skeledirge|236/294",
 					"|-damage|p2a: Cetitan|331/413|[from] item: Life Orb",
@@ -12637,7 +12637,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Cetitan|Icicle Crash|p1a: Skeledirge",
 					"|-damage|p1a: Skeledirge|84/294",
 					"|move|p1a: Skeledirge|Torch Song|p2a: Cetitan",
@@ -12862,7 +12862,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Cetitan|Ice Shard|p1a: Skeledirge",
 					"|-damage|p1a: Skeledirge|28/294",
 					"|-damage|p2a: Cetitan|153/413|[from] item: Life Orb",
@@ -13052,7 +13052,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|switch|p2a: Wyrdeer|Wyrdeer, L87, F|321/321",
 					"|-ability|p2a: Wyrdeer|Intimidate|boost",
 					"|-unboost|p1a: Skeledirge|atk|1",
@@ -13272,7 +13272,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Wyrdeer|Thunder Wave|p1a: Skeledirge",
 					"|-status|p1a: Skeledirge|par",
 					"|move|p1a: Skeledirge|Hex|p2a: Wyrdeer",
@@ -13495,7 +13495,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Wyrdeer|Earthquake|p1a: Skeledirge",
 					"|-crit|p1a: Skeledirge",
 					"|-damage|p1a: Skeledirge|0 fnt",
@@ -13680,7 +13680,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|switch|p1a: Diancie|Diancie, L82|216/216",
 					"|turn|8"
 				]
@@ -13898,7 +13898,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Wyrdeer|Psychic Noise|p1a: Diancie",
 					"|-damage|p1a: Diancie|155/216",
 					"|-start|p1a: Diancie|move: Heal Block",
@@ -14123,7 +14123,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Wyrdeer|Thunder Wave|p1a: Diancie",
 					"|-status|p1a: Diancie|par",
 					"|cant|p1a: Diancie|par",
@@ -14347,7 +14347,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Wyrdeer|Earthquake|p1a: Diancie",
 					"|-supereffective|p1a: Diancie",
 					"|-damage|p1a: Diancie|43/216 par",
@@ -14573,7 +14573,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Wyrdeer|Megahorn|p1a: Diancie",
 					"|-resisted|p1a: Diancie",
 					"|-crit|p1a: Diancie",
@@ -14801,7 +14801,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Wyrdeer|Thunder Wave|p1a: Diancie",
 					"|-fail|p1a: Diancie|par",
 					"|debug|move failed because it did nothing",
@@ -15026,7 +15026,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Wyrdeer|Psychic Noise|p1a: Diancie",
 					"|-damage|p1a: Diancie|0 fnt",
 					"|debug|move failed because it did nothing",
@@ -15212,7 +15212,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|switch|p1a: Froslass|Froslass, L87, F|263/263",
 					"|turn|14"
 				]
@@ -15430,7 +15430,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Froslass|Destiny Bond|p1a: Froslass",
 					"|-singlemove|p1a: Froslass|Destiny Bond",
 					"|move|p2a: Wyrdeer|Thunder Wave|p1a: Froslass",
@@ -15654,7 +15654,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Wyrdeer|Megahorn|p1a: Froslass",
 					"|-resisted|p1a: Froslass",
 					"|-damage|p1a: Froslass|212/263 par",
@@ -15883,7 +15883,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Wyrdeer|Thunder Wave|p1a: Froslass|[miss]",
 					"|-miss|p2a: Wyrdeer|p1a: Froslass",
 					"|cant|p1a: Froslass|par",
@@ -16106,7 +16106,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Wyrdeer|Megahorn|p1a: Froslass",
 					"|-resisted|p1a: Froslass",
 					"|-damage|p1a: Froslass|162/263 par",
@@ -16332,7 +16332,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Wyrdeer|Earthquake|p1a: Froslass",
 					"|-damage|p1a: Froslass|71/263 par",
 					"|cant|p1a: Froslass|par",
@@ -16555,7 +16555,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Wyrdeer|Psychic Noise|p1a: Froslass",
 					"|-damage|p1a: Froslass|4/263 par",
 					"|-start|p1a: Froslass|move: Heal Block",
@@ -16780,7 +16780,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Wyrdeer|Earthquake|p1a: Froslass",
 					"|-damage|p1a: Froslass|0 fnt",
 					"|faint|p1a: Froslass",
@@ -16968,7 +16968,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|switch|p1a: Toxtricity|Toxtricity, L82, M|257/257",
 					"|switch|p2a: Greninja|Greninja, L80, M|246/246",
 					"|turn|21"
@@ -17187,7 +17187,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Greninja|Gunk Shot|p1a: Toxtricity",
 					"|-start|p2a: Greninja|typechange|Poison|[from] ability: Protean",
 					"|-resisted|p1a: Toxtricity",
@@ -17416,7 +17416,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Greninja|Spikes|p1a: Toxtricity",
 					"|-sidestart|p1: Bot 1|Spikes",
 					"|move|p1a: Toxtricity|Overdrive|p2a: Greninja",
@@ -17606,7 +17606,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|switch|p2a: Electivire|Electivire, L84, F|263/263",
 					"|turn|23"
 				]
@@ -17824,7 +17824,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Electivire|Earthquake|p1a: Toxtricity",
 					"|-supereffective|p1a: Toxtricity",
 					"|-damage|p1a: Toxtricity|0 fnt",
@@ -18010,7 +18010,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|switch|p1a: Porygon-Z|Porygon-Z, L83|277/277",
 					"|-damage|p1a: Porygon-Z|243/277|[from] Spikes",
 					"|-ability|p1a: Porygon-Z|Download|boost",
@@ -18231,7 +18231,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Electivire|Knock Off|p1a: Porygon-Z",
 					"|-damage|p1a: Porygon-Z|117/277",
 					"|-enditem|p1a: Porygon-Z|Choice Specs|[from] move: Knock Off|[of] p2a: Electivire",
@@ -18457,7 +18457,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|cant|p2a: Electivire|frz",
 					"|move|p1a: Porygon-Z|Tri Attack|p2a: Electivire",
 					"|-damage|p2a: Electivire|15/263 frz",
@@ -18679,7 +18679,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|cant|p2a: Electivire|frz",
 					"|move|p1a: Porygon-Z|Shadow Ball|p2a: Electivire",
 					"|-damage|p2a: Electivire|0 fnt",
@@ -18867,7 +18867,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|switch|p2a: Probopass|Probopass, L91, F|257/257",
 					"|turn|27"
 				]
@@ -19085,7 +19085,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Porygon-Z|Ice Beam|p2a: Probopass",
 					"|-resisted|p2a: Probopass",
 					"|-damage|p2a: Probopass|232/257",
@@ -19274,7 +19274,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|switch|p1a: Meganium|Meganium, L90, M|290/290",
 					"|-damage|p1a: Meganium|254/290|[from] Spikes",
 					"|turn|28"
@@ -19493,7 +19493,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Probopass|Power Gem|p1a: Meganium",
 					"|-damage|p1a: Meganium|185/290",
 					"|move|p1a: Meganium|Dragon Tail|p2a: Probopass",
@@ -19719,7 +19719,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Primarina|Draining Kiss|p1a: Meganium",
 					"|-damage|p1a: Meganium|151/290",
 					"|move|p1a: Meganium|Dragon Tail|p2a: Primarina",
@@ -19943,7 +19943,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Meganium|Synthesis|p1a: Meganium",
 					"|-heal|p1a: Meganium|290/290",
 					"|move|p2a: Primarina|Moonblast|p1a: Meganium",
@@ -20167,7 +20167,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Meganium|Energy Ball|p2a: Primarina",
 					"|-supereffective|p2a: Primarina",
 					"|-damage|p2a: Primarina|110/268",
@@ -20394,7 +20394,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Meganium|Energy Ball|p2a: Primarina",
 					"|-supereffective|p2a: Primarina",
 					"|-damage|p2a: Primarina|0 fnt",
@@ -20583,7 +20583,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|switch|p2a: Probopass|Probopass, L91, F|235/257",
 					"|turn|33"
 				]
@@ -20801,7 +20801,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Meganium|Knock Off|p2a: Probopass",
 					"|-crit|p2a: Probopass",
 					"|-damage|p2a: Probopass|174/257",
@@ -21027,7 +21027,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Meganium|Synthesis|p1a: Meganium",
 					"|-heal|p1a: Meganium|289/290",
 					"|move|p2a: Probopass|Power Gem|p1a: Meganium",
@@ -21251,7 +21251,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Meganium|Energy Ball|p2a: Probopass",
 					"|-damage|p2a: Probopass|110/257",
 					"|move|p2a: Probopass|Body Press|p1a: Meganium",
@@ -21475,7 +21475,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Meganium|Synthesis|p1a: Meganium",
 					"|-heal|p1a: Meganium|290/290",
 					"|move|p2a: Probopass|Power Gem|p1a: Meganium",
@@ -21699,7 +21699,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Meganium|Synthesis|p1a: Meganium",
 					"|-heal|p1a: Meganium|290/290",
 					"|move|p2a: Probopass|Flash Cannon|p1a: Meganium",
@@ -21923,7 +21923,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Meganium|Synthesis|p1a: Meganium",
 					"|-heal|p1a: Meganium|290/290",
 					"|move|p2a: Probopass|Flash Cannon|p1a: Meganium",
@@ -22147,7 +22147,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Probopass|Body Press|p1a: Meganium",
 					"|-damage|p1a: Meganium|161/290",
 					"|move|p1a: Meganium|Dragon Tail|p2a: Probopass",
@@ -22372,7 +22372,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p2a: Probopass|Flash Cannon|p1a: Meganium",
 					"|-damage|p1a: Meganium|109/290",
 					"|move|p1a: Meganium|Dragon Tail|p2a: Probopass",
@@ -22597,7 +22597,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Meganium|Synthesis|p1a: Meganium",
 					"|-heal|p1a: Meganium|272/290",
 					"|move|p2a: Probopass|Flash Cannon|p1a: Meganium",
@@ -22822,7 +22822,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Meganium|Energy Ball|p2a: Probopass",
 					"|-damage|p2a: Probopass|19/257",
 					"|move|p2a: Probopass|Body Press|p1a: Meganium",
@@ -23046,7 +23046,7 @@
 			{
 				"events": [
 					"|",
-					"|t:|1795645425",
+					"|t:|1795646503",
 					"|move|p1a: Meganium|Energy Ball|p2a: Probopass",
 					"|-damage|p2a: Probopass|0 fnt",
 					"|faint|p2a: Probopass",
