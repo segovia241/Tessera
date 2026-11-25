@@ -31,6 +31,11 @@ Godot editor.
 | `docs/user/` | Guides for game makers | no |
 | `docs/dev/` | Guides for Tessera developers | no |
 
+## Modules
+
+Tessera has a generic `rpg` module and an optional `pokebw2` module that depends on it and can be
+removed or disabled, including from exports. Rules and extension points: `docs/dev/MODULES.md`.
+
 ## Core contract
 
 The three areas (core, ui/app, net) meet only through these names. Changing them requires updating
@@ -73,5 +78,14 @@ Every peer runs the same `TWorld`. Remote players are ordinary `TActor`s, so col
 players use the same rules as NPCs. One peer is the authority (the host). A local player checks
 the move locally, starts it, and sends a step intent; the authority validates it against its own
 world and broadcasts the accepted step, or tells the sender to roll back. Only step events travel the
-network, not per-frame positions. Transports sit behind an interface: direct ENet P2P now, a relay or
-matchmaking server later. Details in `docs/dev/NETWORKING.md`.
+network, not per-frame positions. Details in `docs/dev/NETWORKING.md`.
+
+Multiplayer must work over the internet, not only on a LAN. Transports sit behind one interface:
+
+- `ENet direct`: LAN or internet by public IP; the host maps its port with UPnP automatically when the
+  router allows it. No server needed.
+- `WebRTC`: NAT traversal with public STUN servers; the offer/answer is exchanged as a shareable
+  invite code (copy/paste or system share) so no server is needed yet. Requires the `webrtc-native`
+  GDExtension on desktop and mobile; the transport reports itself unavailable without it.
+- Later: a signaling/matchmaking server replaces the manual invite code exchange and a TURN relay
+  covers strict NATs. Both plug in as transports or signaling providers without touching game sync.
