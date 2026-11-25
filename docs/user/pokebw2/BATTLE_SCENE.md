@@ -48,11 +48,37 @@ anywhere or point it at another one.
 
 ## Pokémon sprites
 
-`sprite_provider.tres` says where battle sprites come from. Set `front_dir` and `back_dir` to
-folders with one image per species, named by Showdown id: `pikachu.png`, `charizardmegax.png`,
-`pikachu_shiny.png` for shiny ones. Species without an image use the neutral placeholder
-silhouette, tinted so different species can be told apart. For other sources (animated sheets,
-downloaded art), extend `TBattleSpriteProvider` and override `texture`.
+Pokémon are animated with the Black 2 / White 2 sheets that come with the Pokémon template, in
+`assets/bw2/pokemon/animated/<species>/`. Each species has its own folder named by its Showdown id
+(`pikachu`, `charizardmegax`, `charizardgmax`...) with:
+
+- `front.png` (seen by the player, the opponent's side) and `back.png` (the player's own side);
+- optional `front_shiny.png`, `back_shiny.png`, `front_female.png`, `front_female_shiny.png`...;
+- `front.json` and `back.json`: how each side is cut and played. All variants of a side share it.
+
+```json
+{"fps": 60, "frame_size": [52, 46], "columns": 7, "frame_count": 47, "origin": [16, 47],
+ "sequences": [{"loop": true, "loop_start": 0, "frames": [[0, 6], [1, 6], [2, 6]]}]}
+```
+
+The sheet is a grid of `frame_size` cells, `columns` per row, numbered left to right and top to
+bottom. `frames` is the animation: each `[cell, ticks]` stays on screen `ticks` sixtieths of a
+second, and the list loops from `loop_start`. Without a `.json`, the sheet is cut in 160 px squares
+shown one every 0.12 seconds (an image that is not a multiple of 160 is a single frame).
+
+To add a species, create its folder with at least `front.png` and `back.png` (and their `.json`
+if you have them). Forms use the form's id (`rotomwash`, `charizardmegay`); when a form has no
+folder, the base species is used. Species without any sheet show a neutral silhouette, tinted so
+different species can be told apart. The Pokémon's feet go on the slot marker whatever the size of
+the sheet; sheets are shown at twice their size, scaled by the slot's `Sprite` node, and never
+bigger than the slot's `fit_size` (select `FarA`, `NearA`... to change it). Each Pokémon has a
+shadow (the `Shadow` child of `Sprite`): change its `scale`, `skew` or color there.
+
+Party icons come from `assets/bw2/pokemon/icons/<species>.png` (two square frames side by side).
+
+`sprite_provider.tres` lists the folders searched (`animated_dirs`, `icon_dirs`). It can also use
+still images: set `front_dir` and `back_dir` to folders with one image per species (`pikachu.png`,
+`pikachu_shiny.png`). For other sources, extend `TBattleSpriteProvider` and override `sheet`.
 
 Move types and Max Move names that the battle does not send come from `battle_data.tres`.
 

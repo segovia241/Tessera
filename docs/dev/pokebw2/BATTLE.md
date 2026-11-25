@@ -234,7 +234,7 @@ silently recreated by code. Here the positions are the nodes.
 | `t_battle_state.gd` | `TBattleState` | The battle as this side sees it (mons, active positions, HP, status, boosts, mechanics, weather, terrain, turn) |
 | `t_battle_effects.gd` | `TBattleEffects` (Node `Effects`) | Placeholder animations; every method is an override point |
 | `t_battle_layout.gd` | `TBattleLayout` (Node2D `Stage/Singles`, `Stage/Doubles`) | A battle size: `per_side`, its `TBattleSlot` children and the `hud` with their HP boxes |
-| `slot.tscn`, `t_battle_slot.gd` | `TBattleSlot` (Marker2D) | One field position: `near`, `index` (a/b/c), `hp_box`, `Sprite`, `Shadow`; the marker is the feet point |
+| `slot.tscn`, `t_battle_slot.gd` | `TBattleSlot` (Marker2D) | One field position: `near`, `index` (a/b/c), `hp_box`, `fit_size`, `Sprite` (`TAnimatedSpeciesSprite`) and its `Shadow` child (`TSpeciesShadow`); the marker is the feet point |
 | `hp_box_foe.tscn`, `hp_box_player.tscn`, `t_battle_hp_box.gd` | `TBattleHpBox` | Name, gender, level, HP bar, HP numbers (player box only), status and Mega / Dynamax / Tera badges |
 | `message_box.tscn`, `t_battle_message_box.gd` | `TBattleMessageBox` | Message line; `MenuSpace` keeps text clear of the command menu; tap emits `advanced` |
 | `command_menu.tscn`, `t_battle_command_menu.gd` | `TBattleCommandMenu` | Fight / Bag / Pokémon / Run (Run asks twice) and Back (doubles) |
@@ -244,7 +244,7 @@ silently recreated by code. Here the positions are the nodes.
 | `battle_theme.tres` | Theme | Variations `BattleHpBox`, `BattleMessageBox`, `BattleMenuPanel`, `BattlePartyPanel`, `BattleBadge` (PanelContainer); `BattleMessage`, `BattleTitle`, `BattleName`, `BattleLevel`, `BattleHpText`, `BattleHpTag`, `BattleMoveName`, `BattleMoveInfo`, `BattleBadgeText`, `BattleSmall` (Label); `BattleCommandFight/Bag/Party/Run`, `BattleMoveButton`, `BattleMechanicToggle`, `BattleSmallButton`, `BattlePartyButton`, `BattleTargetButton` (Button); `BattleHpBarHigh/Mid/Low` (ProgressBar) |
 | `battle_style.tres` | `TBattleStyle` | Type and status colors, HP thresholds for the bar variations |
 | `battle_data.tres` | `TBattleData` | Move types and Max Move names (requests carry neither); override `move_type` / `move_name` to read a Dex |
-| `sprite_provider.tres`, `art/placeholder_*.svg` | `TBattleSpriteProvider` | `<front_dir or back_dir>/<species id>.png` (and `_shiny`), else the neutral silhouette tinted per species |
+| `sprite_provider.tres`, `art/placeholder_*.svg` | `TBattleSpriteProvider` | Animated sheets from `animated_dirs`, else `<front_dir or back_dir>/<species id>.png` (and `_shiny`), else the neutral silhouette tinted per species; icons from `icon_dirs` (see Sprites) |
 
 ### Flow
 
@@ -280,7 +280,79 @@ silently recreated by code. Here the positions are the nodes.
 - Cost: no `_process` anywhere; idle costs nothing. Allocation happens only when an event plays
   (message strings, a `Tween` per animation).
 
+### Sprites (`addons/tessera_pokebw2/battle/sprites/`)
+
+Battle Pokémon are animated exactly as in NoomEngine (`addons/nova_battle/stage/species_sprites.gd`,
+`animated_species_sprite.gd`, `species_shadow.gd`), ported with types and no `@tool`:
+
+| File | Class | Port of |
+|---|---|---|
+| `t_species_sheet.gd` | `TSpeciesSheet` (RefCounted) | `SpeciesSprites.sheet_info`, `frame_at`, `cycle_time`, `frame_rect`, `ground_point`: one sheet with its grid, frames with content, used box, MCSS origin and timeline |
+| `t_species_sheets.gd` | `TSpeciesSheets` | `SpeciesSprites.animated_path`, `icon`, `sheet_meta`: paths for species + side + shiny + female with the same fallbacks |
+| `t_animated_species_sprite.gd` | `TAnimatedSpeciesSprite` (Sprite2D) | `AnimatedSpeciesSprite`: `setup`, `speed`, `loops`, `restart`, `freeze`, `visible_size`, `visible_center` |
+| `t_species_shadow.gd` | `TSpeciesShadow` (Sprite2D) | `SpeciesShadow` |
+
+- **Sheets.** `templates/pokebw2/assets/bw2/pokemon/animated/<id>/` holds NoomEngine's template
+  sheets as they are (B2W2 MCSS puppets baked by NoomEngine's `tools/extract/bw2_pokemon.py`):
+  `front.png`, `back.png`, `_shiny`, `_female`, `_female_shiny`, and `front.json` / `back.json`
+  shared by all variants of a side. Species: Pikachu, Charizard, Lucario, Eevee, and the forms
+  `charizardmegax`, `lucariomega`, `charizardgmax`, `pikachugmax`, `eeveegmax`, `gengargmax`,
+  `laprasgmax`, `snorlaxgmax`. Icons: `templates/pokebw2/assets/bw2/pokemon/icons/<id>.png`.
+  In a game project the template lands at `res://assets/bw2/pokemon/...`; `sprite_provider.tres`
+  lists both that folder and Tessera's own (`res://templates/pokebw2/...`) in `animated_dirs` /
+  `icon_dirs`, so the same scene works in both.
+- **`.json`.** `{"fps": 60, "frame_size": [w, h], "columns": n, "frame_count": n, "origin": [x, y],
+  "sequences": [{"loop": true, "loop_start": i, "frames": [[frame, ticks], ...]}]}`. Cells are
+  `frame_size`, `columns` per row; sequence 0 is played: `[frame, ticks]` at 60 ticks per second,
+  looping from `loop_start`. `frame_at(t)` adds 0.0001 to the tick count (so 0.1 s × 60 is not
+  5.9999), as NoomEngine does. Sheets without `.json` (the Mega and Gigantamax forms here) are
+  160 px square cells shown one every 0.12 s; an image that does not split that way is one frame.
+- **Scan.** Once per sheet the image is read: frames with content (`frames`) and the union of their
+  used pixels (`used`). The feet (bottom center of `used`) go on the node origin, so every frame
+  stands on the slot marker. Still images stand on their bottom center.
+- **Resolution.** `TBattleSpriteProvider.sheet(species, back, shiny, female)` takes a Showdown name
+  or id. `toID` gives the folder (`Charizard-Mega-X` → `charizardmegax`, `Charizard-Gmax` →
+  `charizardgmax`); a name with a form then tries the base species (`Charizard-Mega-Y` →
+  `charizard`). Inside a folder: `<side>_female[_shiny]` (female), `<side>[_shiny]`, then `<side>`
+  for a shiny without its own sheet. Then the still `front_dir` / `back_dir` images, then the
+  placeholder (tinted). Results are cached per key and per path, so the `.json` and the image scan
+  happen once. `still()` cuts frame 0 to its used box and `icon()` takes the first icon frame
+  (party menu: icon, else still).
+- **Scale.** Sheets are DS pixels shown at ×2 (`TSpeciesSheet.ANIMATED_SCALE`, NoomEngine's
+  `animated_scale`) on top of the `Sprite` node's scale in the scene (1.5 near, 1 far in singles,
+  as NoomEngine's `player_scale`). NoomEngine puts the player's feet 34 px lower, mostly under the
+  message box; here the whole sprite is visible, so each slot has `fit_size`: the largest
+  on-screen size of the used box at rest. Bigger sheets (back Charizard, the 160 px Gigantamax
+  cells) shrink to fit; Dynamax grows on top of it.
+- **In battle.** Back sheets for the near side, front for the far side; shiny and female from the
+  details. Switch-in shows the sheet from frame 0. Form changes (`detailschange`,
+  `-formechange`, Mega, Primal, Tera forms) swap the sheet. Gigantamax (`-start|...|Dynamax|Gmax`,
+  Showdown sends no `detailschange`) shows `<species>-Gmax` until `-end`, as NoomEngine's battle
+  scene. Dynamax: red flash (`dynamax_flash`) while growing to `dynamax_scale` 1.6, then
+  `dynamax_tint`. Faint, as NoomEngine's `BattleStageView.faint`: `freeze()` (the current frame
+  becomes a region), the shadow fades in 0.12 s, the sprite sinks at 160 px/s cut 8 px below its
+  feet and fades.
+- **Shadow.** `TSpeciesShadow` is a child of the sprite drawn behind it (`show_behind_parent`) that
+  copies texture, grid, frame, region and offset; its own transform in `slot.tscn` /
+  `battle_scene.tscn` is the look (far: `scale.y` 0.36, `skew` 38°; near: 0.65 and 42°; black at
+  48 %), NoomEngine's values from B2W2's `mcss.c` and battle camera.
+- **Cost.** `TAnimatedSpeciesSprite` processes only while playing, visible and with more than one
+  frame; a frame step is a float add, a loop over packed arrays and a `frame` set (no
+  allocation). The shadow never processes: the sprite pushes its frame.
+- **Editor.** No `@tool`: the slots show their saved sample (the placeholder silhouette and its
+  shadow).
+- **Not ported (as in NoomEngine):** B2W2's idle nodes and sequences 1 and 2.
+
 ### Tests
+
+`tests/run.sh test_battle_sprites`: no `@tool` / `:=` in `sprites/`; Pikachu's timeline gives
+NoomEngine's frames at chosen times, and every tick over 15 s of Pikachu, Charizard, Lucario and
+Eevee (front and back) matches a copy of NoomEngine's `frame_at`; sheet layout from the `.json`;
+resolution of forms (`charizardmegax`, `charizardgmax`, base fallback for `Charizard-Mega-Y`),
+female and shiny variants, cache, placeholder fallback and tint, icons and stills; sheets without
+`.json` (160 px grid, 96 px single frame); feet on the origin, frame steps, loops, speed, restart,
+freeze (region of the current frame, shadow too), processing only when needed; the scene with
+switch-in, Mega, Gigantamax and back, faint and a species without sheet; no orphan nodes.
 
 `tests/run.sh test_battle_scene`. `tests/pokebw2/battle/scene_lib/t_scene_script_client.gd`
 (`TSceneScriptClient`) plays a fixture: what one side received from Pokémon Showdown (protocol
@@ -301,4 +373,9 @@ back between slots, `switch 4, pass`, `move 4 1 terastallize, move 2 2`, whole b
 Z-Move (Z names, moves without one disabled), Dynamax (G-Max and Max Move names), Tera in singles
 and doubles; cancel, rejected choice, Run; mouse click, pad A / B / D-pad; timed playback (tweens
 reach the exact HP); playing as p2; no orphan nodes after freeing every scene.
-`tests/pokebw2/battle/scene_lib/capture_battle_scene.gd` renders screenshots (needs a display).
+Sprite placement: every slot of both layouts shows Pikachu, Charizard, Charizard-Mega-X, the
+Gigantamax forms, Lucario, Lucario-Mega, Eevee and a placeholder; the used box over the whole
+animation stays on screen, clear of foe HP boxes (5 %), near sprites cover foe sprites by at
+most 8 % and each other by at most 12 %.
+`tests/pokebw2/battle/scene_lib/capture_battle_scene.gd` and `capture_battle_sprites.gd` render
+screenshots (need a display).
