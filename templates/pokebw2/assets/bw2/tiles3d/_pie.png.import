@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://drtjsnmn1bbkc"
-path="res://.godot/imported/_pie.png-18ed4bf6a6c48628b3dbe1042d5698e4.ctex"
+path="res://.godot/imported/_pie.png-b057dcacabb362591bd61fe11fb95568.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bw2/tiles3d/_pie.png"
-dest_files=["res://.godot/imported/_pie.png-18ed4bf6a6c48628b3dbe1042d5698e4.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/tiles3d/_pie.png"
+dest_files=["res://.godot/imported/_pie.png-b057dcacabb362591bd61fe11fb95568.ctex"]
 
 [params]
 

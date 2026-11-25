@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ttc8plyot5c6"
-path="res://.godot/imported/arena_cornisa.png-f24cb59987e99996378f397284e4fed9.ctex"
+path="res://.godot/imported/arena_cornisa.png-c2fb1ccc417da54cbee98ab24cb24446.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bw2/tiles3d/arena_cornisa.png"
-dest_files=["res://.godot/imported/arena_cornisa.png-f24cb59987e99996378f397284e4fed9.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/tiles3d/arena_cornisa.png"
+dest_files=["res://.godot/imported/arena_cornisa.png-c2fb1ccc417da54cbee98ab24cb24446.ctex"]
 
 [params]
 

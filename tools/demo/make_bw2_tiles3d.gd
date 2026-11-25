@@ -4,22 +4,11 @@ const TILES := "res://assets/bw2/tiles3d/"
 const PROPS := "res://assets/bw2/campo/props/"
 const SHADER := "res://addons/tessera_runtime/maps/t_tile_3d.gdshader"
 const OUT_LIB := "res://tilesets/bw2_tiles3d.res"
-const OUT_MAP := "res://maps/bw2_tiles_lab.tscn"
+const OUT_COLLISION := "res://tilesets/collision_3d.tres"
 const PX := 16.0
 const MAP_UV := 0
 const MAP_TOP := 1
 const MAP_SIDE := 2
-const N := 1
-const NE := 2
-const E := 4
-const SE := 8
-const S := 16
-const SW := 32
-const W := 64
-const NW := 128
-const NEIGHBORS: Array[Vector2i] = [Vector2i(0, -1), Vector2i(1, -1), Vector2i(1, 0), Vector2i(1, 1),
-	Vector2i(0, 1), Vector2i(-1, 1), Vector2i(-1, 0), Vector2i(-1, -1)]
-
 const GROUND := [
 	{"key": "grass", "name": "Grass", "top": "hierba.png", "group": "green"},
 	{"key": "tall_grass", "name": "Tall grass [tall_grass]", "top": "hierba.png", "group": "green",
@@ -74,9 +63,11 @@ const OBJECTS := [
 		"top": "pared_de_casa_tapa.png", "height": 32.0},
 	{"key": "hiun_tree", "name": "Aspertia tree", "form": "model", "model": "naturaleza/arbol", "size": 2},
 	{"key": "mountain_tree", "name": "Mountain tree", "form": "model", "model": "naturaleza/arbol_monte", "size": 2},
-	{"key": "blue_house", "name": "Blue roof house", "form": "model", "model": "exterior/aspertia_city/c12_build_01", "size": 2},
+	{"key": "blue_house", "name": "Blue roof house", "form": "model", "model": "exterior/aspertia_city/c12_build_01", "size": 2,
+		"box": [-34, -58, 56, 45]},
 	{"key": "sandstone_house", "name": "Sandstone house", "form": "model", "model": "exterior/compartidos/t06_house_01", "size": 2},
-	{"key": "brick_house", "name": "Brick house", "form": "model", "model": "exterior/compartidos/t06_house_02", "size": 2},
+	{"key": "brick_house", "name": "Brick house", "form": "model", "model": "exterior/compartidos/t06_house_02", "size": 2,
+		"box": [-35, -40, 58, 29]},
 	{"key": "wood_sign", "name": "Wooden sign", "form": "model", "model": "exterior/carteles/sign01"},
 	{"key": "town_sign", "name": "Town sign", "form": "model", "model": "exterior/carteles/sign03"},
 	{"key": "mailbox", "name": "Mailbox", "form": "model", "model": "decorado/buzon_entero"},
@@ -95,11 +86,12 @@ var _ids: Dictionary = {}
 var _groups: Dictionary = {}
 var _next_id: int = 0
 var _pieces: PackedInt32Array
+var _autotile: Dictionary = {}
 
 
 func _init() -> void:
 	_shader = load(SHADER)
-	_pieces = _piece_masks()
+	_pieces = TAutotile47.masks()
 	var lib := MeshLibrary.new()
 	for def: Dictionary in GROUND:
 		_add_ground(lib, def)
@@ -109,13 +101,38 @@ func _init() -> void:
 		_ramp(b, _mat("_escalon.png", MAP_UV), _mat("_pared.png", MAP_SIDE))))
 	_add_item(lib, "tile_stairs", "Tile stairs [ramp]", _build(func(b: Dictionary) -> void:
 		_ramp(b, _mat("baldosa_escalon.png", MAP_UV), _mat("baldosa_pared.png", MAP_SIDE))))
+	_add_item(lib, "grass_slope", "Grass slope [ramp]", _build(func(b: Dictionary) -> void:
+		_ramp(b, _mat("hierba.png", MAP_TOP), _mat("_pared.png", MAP_SIDE))))
+	_add_item(lib, "path_slope", "Path slope [ramp]", _build(func(b: Dictionary) -> void:
+		_ramp(b, _mat("camino.png", MAP_TOP), _mat("_pared.png", MAP_SIDE))))
 	for def: Dictionary in OBJECTS:
 		_add_object(lib, def)
+	lib.set_meta(&"tessera_items", _ids)
+	lib.set_meta(&"tessera_autotile", _autotile)
 	ResourceSaver.save(lib, OUT_LIB)
 	print("saved ", OUT_LIB, " with ", lib.get_item_list().size(), " items")
-	ResourceSaver.save(_make_scene(load(OUT_LIB)), OUT_MAP)
-	print("saved ", OUT_MAP)
+	ResourceSaver.save(_collision_library(), OUT_COLLISION)
+	print("saved ", OUT_COLLISION)
 	quit()
+
+
+func _collision_library() -> MeshLibrary:
+	var lib := MeshLibrary.new()
+	for pair: Array in [[0, "Blocked", Color(1.0, 0.2, 0.2, 0.45)], [1, "Free [free]", Color(0.2, 1.0, 0.4, 0.45)]]:
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = pair[2]
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		var box := BoxMesh.new()
+		box.size = Vector3(0.9, 0.9, 0.9)
+		box.material = mat
+		var st := SurfaceTool.new()
+		st.append_from(box, 0, Transform3D(Basis(), Vector3(0.0, 0.45, 0.0)))
+		st.set_material(mat)
+		lib.create_item(pair[0])
+		lib.set_item_name(pair[0], pair[1])
+		lib.set_item_mesh(pair[0], st.commit())
+	return lib
 
 
 func _mat(png: String, mapping: int, frames: int = 1, fps: float = 0.0) -> ShaderMaterial:
@@ -221,15 +238,20 @@ func _add_ground(lib: MeshLibrary, def: Dictionary) -> void:
 		if mask != 255 and def.name.contains("["):
 			label += " [" + def.name.get_slice("[", 1)
 		_add_item(lib, key, label, _ground_mesh(def, -1 if mask == 255 else piece), shapes)
+	var ids := PackedInt32Array()
+	for mask: int in _pieces:
+		ids.append(_ids["%s/%d" % [def.key, mask]])
+	_autotile[def.key] = ids
 	_ids[def.key] = _ids["%s/255" % def.key]
 
 
 func _mask_label(mask: int) -> String:
 	var parts := PackedStringArray()
-	for pair: Array in [[N, "N"], [E, "E"], [S, "S"], [W, "W"]]:
+	for pair: Array in [[TAutotile47.N, "N"], [TAutotile47.E, "E"], [TAutotile47.S, "S"], [TAutotile47.W, "W"]]:
 		if mask & pair[0] == 0:
 			parts.append(pair[1])
-	for pair: Array in [[NE, N, E, "NE"], [SE, S, E, "SE"], [SW, S, W, "SW"], [NW, N, W, "NW"]]:
+	for pair: Array in [[TAutotile47.NE, TAutotile47.N, TAutotile47.E, "NE"], [TAutotile47.SE, TAutotile47.S, TAutotile47.E, "SE"],
+			[TAutotile47.SW, TAutotile47.S, TAutotile47.W, "SW"], [TAutotile47.NW, TAutotile47.N, TAutotile47.W, "NW"]]:
 		if mask & pair[1] != 0 and mask & pair[2] != 0 and mask & pair[0] == 0:
 			parts.append("in " + pair[3])
 	return " ".join(parts)
@@ -303,7 +325,12 @@ func _add_model(lib: MeshLibrary, def: Dictionary) -> void:
 	var box: AABB = mesh.get_aabb()
 	var inset := Vector3(0.25, 0.0, 0.25)
 	var size: Vector3 = (box.size - inset * 2.0).max(Vector3(0.5, 0.5, 0.5))
-	_add_item(lib, def.key, def.name, mesh, _box_shape(size, box.get_center()))
+	var center: Vector3 = box.get_center()
+	if def.has("box"):
+		var r: Array = def.box
+		size = Vector3((r[2] - r[0]) / PX, box.size.y, (r[3] - r[1]) / PX)
+		center = Vector3(offset.x + (r[0] + r[2]) / 2.0 / PX, center.y, offset.z + (r[1] + r[3]) / 2.0 / PX)
+	_add_item(lib, def.key, def.name, mesh, _box_shape(size, center))
 
 
 func _transform_to(node: Node, top: Node) -> Transform3D:
@@ -332,134 +359,3 @@ func _add_item(lib: MeshLibrary, key: String, item_name: String, mesh: Mesh, sha
 	lib.set_item_mesh(id, mesh)
 	lib.set_item_shapes(id, shapes)
 	_ids[key] = id
-
-
-func _reduce(mask: int) -> int:
-	var m: int = mask & 0xff
-	if m & N == 0 or m & E == 0:
-		m &= ~NE
-	if m & S == 0 or m & E == 0:
-		m &= ~SE
-	if m & S == 0 or m & W == 0:
-		m &= ~SW
-	if m & N == 0 or m & W == 0:
-		m &= ~NW
-	return m
-
-
-func _piece_masks() -> PackedInt32Array:
-	var seen: Dictionary = {}
-	for m: int in 256:
-		seen[_reduce(m)] = true
-	var keys: Array = seen.keys()
-	keys.sort()
-	return PackedInt32Array(keys)
-
-
-func _make_scene(lib: MeshLibrary) -> PackedScene:
-	var root_node := TesseraMap3D.new()
-	root_node.name = "Bw2TilesLab"
-	var gm := GridMap.new()
-	gm.name = "Terrain"
-	gm.mesh_library = lib
-	gm.cell_size = Vector3.ONE
-	gm.cell_center_y = false
-	root_node.add_child(gm)
-	gm.owner = root_node
-	var layout: Dictionary = _layout()
-	var ground: Dictionary = layout.ground
-	for cell: Vector2i in ground:
-		var key: String = ground[cell]
-		var id: int = _ids[key]
-		if _ids.has(key + "/255"):
-			id = _ids["%s/%d" % [key, _reduce(_mask_at(ground, cell, key))]]
-		gm.set_cell_item(Vector3i(cell.x, 0, cell.y), id)
-	for entry: Array in layout.upper:
-		gm.set_cell_item(entry[0], _ids[entry[1]], entry[2] if entry.size() > 2 else 0)
-	var env := WorldEnvironment.new()
-	env.name = "Environment"
-	env.environment = Environment.new()
-	env.environment.background_mode = Environment.BG_COLOR
-	env.environment.background_color = Color("101820")
-	root_node.add_child(env)
-	env.owner = root_node
-	var actors := Node3D.new()
-	actors.name = "Actors"
-	root_node.add_child(actors)
-	actors.owner = root_node
-	_actor(root_node, actors, "Player", "hero", Vector2i(13, 16), true, 0)
-	_actor(root_node, actors, "Wanderer", "npc_blue", Vector2i(6, 16), false, 3, Vector2i(2, 2))
-	_actor(root_node, actors, "Watcher", "npc_green", Vector2i(11, 9), false, 2)
-	_actor(root_node, actors, "Hiker", "npc_purple", Vector2i(22, 5), false, 18)
-	var packed := PackedScene.new()
-	packed.pack(root_node)
-	root_node.free()
-	return packed
-
-
-func _mask_at(ground: Dictionary, cell: Vector2i, key: String) -> int:
-	var m: int = 0
-	for i: int in NEIGHBORS.size():
-		var other: Variant = ground.get(cell + NEIGHBORS[i])
-		if other == null or _groups.get(other) == _groups.get(key):
-			m |= 1 << i
-	return m
-
-
-func _layout() -> Dictionary:
-	var ground: Dictionary = {}
-	var upper: Array = []
-	var size := Vector2i(28, 22)
-	for z: int in size.y:
-		for x: int in size.x:
-			var c := Vector2i(x, z)
-			var key: String = "grass"
-			if (x * 7 + z * 13) % 17 == 0:
-				key = "flowers"
-			if x >= 3 and x <= 8 and z >= 14 and z <= 18:
-				key = "tall_grass"
-			if (x >= 12 and x <= 14 and z >= 10) or (z >= 9 and z <= 10 and x >= 4 and x <= 22):
-				key = "path"
-			if x >= 9 and x <= 17 and z >= 4 and z <= 8:
-				key = "tiles"
-			if x >= 17 and x <= 23 and z >= 13 and z <= 18 and not (x == 17 and z == 13) and not (x == 23 and z == 18):
-				key = "lake"
-			ground[c] = key
-			var border: bool = x == 0 or z == 0 or x == size.x - 1 or z == size.y - 1
-			if border and not (z == size.y - 1 and x >= 12 and x <= 14):
-				upper.append([Vector3i(x, 1, z), "pine" if (x + z) % 2 == 0 else "tree"])
-	for z: int in range(2, 8):
-		for x: int in range(20, 27):
-			upper.append([Vector3i(x, 1, z), "mountain"])
-	upper.append([Vector3i(21, 1, 8), "stairs"])
-	upper.append([Vector3i(24, 2, 3), "mountain_tree"])
-	upper.append([Vector3i(5, 1, 4), "blue_house"])
-	upper.append([Vector3i(16, 1, 2), "brick_house"])
-	upper.append([Vector3i(9, 1, 11), "lamp"])
-	upper.append([Vector3i(15, 1, 11), "lamp"])
-	upper.append([Vector3i(11, 1, 12), "wood_sign"])
-	upper.append([Vector3i(15, 1, 8), "bench"])
-	upper.append([Vector3i(9, 1, 8), "mailbox"])
-	upper.append([Vector3i(10, 1, 6), "planter"])
-	upper.append([Vector3i(16, 1, 6), "planter"])
-	upper.append([Vector3i(16, 1, 13), "crag"])
-	upper.append([Vector3i(24, 1, 12), "stone"])
-	upper.append([Vector3i(2, 1, 12), "hiun_tree"])
-	for x: int in range(3, 9):
-		upper.append([Vector3i(x, 1, 13), "fence"])
-	upper.append([Vector3i(20, 1, 11), "pink_flowers"])
-	upper.append([Vector3i(25, 1, 16), "bush"])
-	return {"ground": ground, "upper": upper}
-
-
-func _actor(root_node: Node, parent: Node, actor_name: String, sheet: String, cell: Vector2i,
-		player: bool, code: int, area: Vector2i = Vector2i(-1, -1)) -> void:
-	var a := TesseraActor3D.new()
-	a.name = actor_name
-	a.sheet = load("res://assets/characters/%s.png" % sheet)
-	a.is_player = player
-	a.move_code = code
-	a.walk_area = area
-	a.position = Vector3(cell.x + 0.5, 1.0, cell.y + 0.5)
-	parent.add_child(a)
-	a.owner = root_node

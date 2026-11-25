@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c7hkgpn1807o7"
-path="res://.godot/imported/model.glb-32e787a0815a3ce5dfdcff2582a7c85b.scn"
+path="res://.godot/imported/model.glb-32db4fb96c766ad4e57bf9c8fdf573fa.scn"
 
 [deps]
 
-source_file="res://assets/bw2/campo/props/decorado/banco_00/model.glb"
-dest_files=["res://.godot/imported/model.glb-32e787a0815a3ce5dfdcff2582a7c85b.scn"]
+source_file="res://templates/pokebw2/assets/bw2/campo/props/decorado/banco_00/model.glb"
+dest_files=["res://.godot/imported/model.glb-32db4fb96c766ad4e57bf9c8fdf573fa.scn"]
 
 [params]
 

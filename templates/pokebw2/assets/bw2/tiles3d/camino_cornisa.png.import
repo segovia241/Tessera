@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://du6fd8ti2nn22"
-path="res://.godot/imported/camino_cornisa.png-8535563c7d51aa203cab41df4fe17f91.ctex"
+path="res://.godot/imported/camino_cornisa.png-9ac4659f0c8efd1ec0b05e0f59164ac6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bw2/tiles3d/camino_cornisa.png"
-dest_files=["res://.godot/imported/camino_cornisa.png-8535563c7d51aa203cab41df4fe17f91.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/tiles3d/camino_cornisa.png"
+dest_files=["res://.godot/imported/camino_cornisa.png-9ac4659f0c8efd1ec0b05e0f59164ac6.ctex"]
 
 [params]
 

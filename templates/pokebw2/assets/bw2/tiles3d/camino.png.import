@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://t1apmokx5rw1"
-path="res://.godot/imported/camino.png-7874cfde97d4302af1f517ab54e297b4.ctex"
+path="res://.godot/imported/camino.png-2bace92b849086d6723178f3cae09db0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bw2/tiles3d/camino.png"
-dest_files=["res://.godot/imported/camino.png-7874cfde97d4302af1f517ab54e297b4.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/tiles3d/camino.png"
+dest_files=["res://.godot/imported/camino.png-2bace92b849086d6723178f3cae09db0.ctex"]
 
 [params]
 

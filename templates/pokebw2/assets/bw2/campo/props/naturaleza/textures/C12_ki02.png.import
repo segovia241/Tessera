@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bxk0cy2h07xid"
-path="res://.godot/imported/C12_ki02.png-7a26b64756a75b3cd34482d26829ec74.ctex"
+path="res://.godot/imported/C12_ki02.png-ab38d2d859d38dee904fc6776a633cca.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bw2/campo/props/naturaleza/textures/C12_ki02.png"
-dest_files=["res://.godot/imported/C12_ki02.png-7a26b64756a75b3cd34482d26829ec74.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/campo/props/naturaleza/textures/C12_ki02.png"
+dest_files=["res://.godot/imported/C12_ki02.png-ab38d2d859d38dee904fc6776a633cca.ctex"]
 
 [params]
 

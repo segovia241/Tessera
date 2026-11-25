@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dtxbuubq54tdn"
-path="res://.godot/imported/mar.png-f6df20548d8bc01d479559ebf49930d5.ctex"
+path="res://.godot/imported/mar.png-18aa24226706f3d10c02244cb6bd35c6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bw2/tiles3d/mar.png"
-dest_files=["res://.godot/imported/mar.png-f6df20548d8bc01d479559ebf49930d5.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/tiles3d/mar.png"
+dest_files=["res://.godot/imported/mar.png-18aa24226706f3d10c02244cb6bd35c6.ctex"]
 
 [params]
 

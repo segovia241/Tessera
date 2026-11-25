@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b06yf7ms1lrei"
-path="res://.godot/imported/roca_grande.png-e25c3145d18c6b0617c35e814eb30ca3.ctex"
+path="res://.godot/imported/roca_grande.png-72f9235287ca60afdfd98037ecbb0bdf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bw2/tiles3d/roca_grande.png"
-dest_files=["res://.godot/imported/roca_grande.png-e25c3145d18c6b0617c35e814eb30ca3.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/tiles3d/roca_grande.png"
+dest_files=["res://.godot/imported/roca_grande.png-72f9235287ca60afdfd98037ecbb0bdf.ctex"]
 
 [params]
 

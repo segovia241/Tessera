@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cvisr0c3127ds"
-path="res://.godot/imported/_pared_baja.png-90acd2526077bf5a1d622fdfc7e40ae0.ctex"
+path="res://.godot/imported/_pared_baja.png-65438fd7f9a94478f22a5d16f6043f1a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bw2/tiles3d/_pared_baja.png"
-dest_files=["res://.godot/imported/_pared_baja.png-90acd2526077bf5a1d622fdfc7e40ae0.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/tiles3d/_pared_baja.png"
+dest_files=["res://.godot/imported/_pared_baja.png-65438fd7f9a94478f22a5d16f6043f1a.ctex"]
 
 [params]
 

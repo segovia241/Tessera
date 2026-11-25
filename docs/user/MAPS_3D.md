@@ -26,6 +26,11 @@ maps yet.
      (`tall_grass`, `water`, `ice`, `ledge_down`...) gives the cell that behavior. `ramp` makes the cell
      a slope that joins its level with the level above; put it one level above the ground, next to the
      higher ground. An item named exactly like a behavior, without brackets, also works.
+   - **Collision**: an optional second GridMap named `Collision` overrides the terrain, like the
+     Collision layer of 2D maps. Any item in a column blocks the cell, and an item tagged `free` clears
+     it (a porch in front of a door, for example). It is hidden while the game runs. The pokebw2
+     template has a library for it, `tilesets/collision_3d.tres` (Blocked and Free).
+   - Obstacles block the cells whose centers are inside their collision shapes.
 3. Add `TesseraActor3D` nodes over the cells where characters start. Use the same 3 by 4 character
    sheets as 2D maps. Mark one as `is_player`, and give the others a BW2 move code (see
    [NPCS.md](NPCS.md)).
@@ -39,21 +44,54 @@ texture does not repeat on every cell) or on the world walls.
 
 ## The BW2 tiles of the pokebw2 template
 
-The pokebw2 template has a tile library with BW2 resources, `tilesets/bw2_tiles3d.res` (327 items),
-and a sample map that uses it, `maps/bw2_tiles_lab.tscn`:
+The pokebw2 template has a tile library with BW2 resources, `tilesets/bw2_tiles3d.res` (329 items):
 
 - Ground: grass, tall grass, flowers, forest grass, mountain, dirt, sand, rock, several kinds of
   tiles, bridge and river. Each ground block has its wall and its cornice on the sides.
 - Ground with edges: path, stone path, trail, tiles, lake and sea. Each has 47 items, one per edge
   piece, like the tiles of a 2D autotile set: the plain one and one per combination of edges and inner
-  corners (`Path edge N E`, `Lake edge in SW`...). Pick the piece that matches the neighbours; the
-  sample map chooses them with the usual 47-piece blob rules.
-- Cliff wall (for the hidden levels of a tall cliff) and two kinds of stairs.
+  corners (`Path edge N E`, `Lake edge in SW`...). The library lists them in its metadata
+  (`tessera_autotile`: for each tile, the 47 item ids in the order of `TAutotile47`), and
+  `tessera_items` maps every tile key to its item id.
+- Cliff wall (for the hidden levels of a tall cliff), stairs, tile stairs, and grass and path slopes.
 - Objects: trees, pines, bush, flowers, fence, rocks, sign, boulder, house wall and door, and the BW2
-  models of Aspertia City: three houses, two doors, signs, mailbox, bench, planter, street lamp and
+  models: the Aspertia tree, three houses, two doors, signs, mailbox, bench, planter, street lamp and
   two rocks.
 
-The textures and models come from NoomEngine's Teselia tileset (`assets/bw2/tiles3d/` and
-`assets/bw2/campo/`). They are BW2 resources, so they belong only to the pokebw2 module.
-`tools/demo/make_bw2_tiles3d.gd` builds the library and the sample map; run it in a project made from
-the pokebw2 template to remake both.
+`TAutotile47` (`addons/tessera_runtime/maps/t_autotile_47.gd`) picks the piece of a cell from its eight
+neighbours with the usual 47-piece blob rules.
+
+## Littleroot Town and Route 101
+
+`maps/villa_raiz.tscn` and `maps/ruta_101.tscn` are the first town and route of Pokémon Emerald remade
+with the look of BW2, the same way NoomEngine makes them (its `build_mapa_villa_raiz.gd` and
+`build_mapa_ruta_101.gd` are the reference). The layout comes from the pokeemerald layouts
+(`data/layouts/LittlerootTown/map.bin` and `Route101/map.bin`, 20 × 20 blocks) cell by cell, with a
+forest of 6 cells around it:
+
+- Littleroot Town: grass and the Emerald flowers, each 2 × 2 tree as an Aspertia tree, the two
+  blue roof houses and the lab (the brick house) with their doors on the Emerald door cells and a free
+  porch in front, mailboxes and signs, and the three neighbours. Added for BW2: dirt roads, a pond, a
+  flower garden, benches, lamps and rocks, and the forest on a step one level up, open to the north.
+- Route 101: tall grass, trees, the sign and the two trainers where Emerald has them. The big ledge is
+  real relief: everything north of it is one level up, reached by a grass slope on the east. The short
+  ledge in the south is a blocked mountain hill, and the light grass clearings are ponds.
+
+Differences with NoomEngine: the ponds use the Lake tile with its 47 shore pieces instead of
+NoomEngine's round water with a shader; there are no warps between the two maps, messages on signs or
+place name banner yet; the characters are the BW2 sheets of Nate, the lass, the hiker and the
+youngster.
+
+## Remaking the library and the maps
+
+In a project made from the pokebw2 template:
+
+1. `godot --headless -s res://tools/make_bw2_tiles3d.gd` builds `tilesets/bw2_tiles3d.res` and
+   `tilesets/collision_3d.tres` from `assets/bw2/tiles3d/` and `assets/bw2/campo/`.
+2. `godot --headless -s res://tools/make_emerald_bw2_maps.gd -- characters <dir>` converts BW2 walking
+   sheets (NoomEngine's `graphics/characters/bw2/`) to Tessera sheets in `assets/bw2/characters/`.
+3. `godot --headless -s res://tools/make_emerald_bw2_maps.gd -- maps <pokeemerald>` builds the two
+   maps from the pokeemerald layouts.
+
+The textures, models and sheets come from NoomEngine's template. They are BW2 resources, so they belong
+only to the pokebw2 module.

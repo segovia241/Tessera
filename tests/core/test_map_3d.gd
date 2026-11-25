@@ -22,6 +22,12 @@ func run() -> void:
 	check_eq(g.elevation_at(Vector2i(4, 0)), TMapGrid.ELEVATION_TRANSITION, "a ramp joins two levels")
 	check_eq(map.height_at(Vector2i(4, 0)), 1.5, "and stands halfway up")
 	check_eq(TesseraMap3D.item_tags("Lake edge N [water ramp]"), PackedStringArray(["water", "ramp"]), "tags are read from the brackets")
+	check(g.is_blocked(Vector2i(0, 3)), "an item in the collision map blocks the cell")
+	check(g.is_blocked(Vector2i(1, 0)), "a second obstacle blocks its first cell")
+	check(not g.is_blocked(Vector2i(2, 0)), "a free item in the collision map clears a blocked cell")
+	check(not map.find_collision_map().visible, "the collision map is hidden in game")
+	check_eq(map.find_grid_map().name, &"Terrain", "the collision map is not taken for the terrain")
+	_test_autotile()
 	var player: TesseraActor3D = map.get_players()[0]
 	check_eq(player.actor.cell, Vector2i(0, 1), "the actor starts on the cell under it")
 	check(player.position.is_equal_approx(Vector3(0.5, 1.0, 1.5)), "and is snapped to its center on the floor")
@@ -47,6 +53,16 @@ func run() -> void:
 	check_eq(player.actor.elevation, 4, "the player ends on the upper level")
 	map.queue_free()
 	await process_frame
+
+
+func _test_autotile() -> void:
+	check_eq(TAutotile47.masks().size(), 47, "the blob autotile has 47 pieces")
+	check_eq(TAutotile47.piece(255), TAutotile47.PLAIN, "joined on every side is the plain piece")
+	check_eq(TAutotile47.piece(0), 0, "alone is the first piece")
+	check_eq(TAutotile47.piece(TAutotile47.NE), 0, "a diagonal alone does not count")
+	var joins := func(c: Vector2i) -> bool: return c.y >= 0
+	var mask: int = TAutotile47.mask_of(Vector2i(0, 0), joins)
+	check_eq(mask, TAutotile47.E | TAutotile47.SE | TAutotile47.S | TAutotile47.SW | TAutotile47.W, "the mask of a top edge")
 
 
 func _block(height: float) -> ArrayMesh:
@@ -86,6 +102,7 @@ func _make_map() -> TesseraMap3D:
 	lib.set_item_shapes(2, [shape, Transform3D(Basis(), Vector3(0.5, 0.5, 0.0))])
 	var map := TesseraMap3D.new()
 	var gm := GridMap.new()
+	gm.name = "Terrain"
 	gm.mesh_library = lib
 	gm.cell_size = Vector3.ONE
 	gm.cell_center_y = false
@@ -96,8 +113,21 @@ func _make_map() -> TesseraMap3D:
 	gm.set_cell_item(Vector3i(5, 1, 0), 0)
 	gm.set_cell_item(Vector3i(2, 1, 1), 1)
 	gm.set_cell_item(Vector3i(3, 1, 2), 2)
+	gm.set_cell_item(Vector3i(1, 1, 0), 2)
 	gm.set_cell_item(Vector3i(1, 0, 3), 3)
 	gm.set_cell_item(Vector3i(4, 1, 0), 4)
+	var col_lib := MeshLibrary.new()
+	col_lib.create_item(0)
+	col_lib.set_item_name(0, "Blocked")
+	col_lib.create_item(1)
+	col_lib.set_item_name(1, "Free [free]")
+	var col := GridMap.new()
+	col.name = TesseraMap3D.COLLISION_MAP_NAME
+	col.mesh_library = col_lib
+	map.add_child(col)
+	map.move_child(col, 0)
+	col.set_cell_item(Vector3i(0, 1, 3), 0)
+	col.set_cell_item(Vector3i(2, 1, 0), 1)
 	var player := TesseraActor3D.new()
 	player.is_player = true
 	player.position = Vector3(0.5, 1.0, 1.5)

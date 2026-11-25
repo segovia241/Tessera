@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c2erfi653swnt"
-path="res://.godot/imported/sendero_borde47.png-99e2608f90c833524b385989c3b96fa2.ctex"
+path="res://.godot/imported/sendero_borde47.png-e797758c7949042cd9b3a9425a4b1f50.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bw2/tiles3d/sendero_borde47.png"
-dest_files=["res://.godot/imported/sendero_borde47.png-99e2608f90c833524b385989c3b96fa2.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/tiles3d/sendero_borde47.png"
+dest_files=["res://.godot/imported/sendero_borde47.png-e797758c7949042cd9b3a9425a4b1f50.ctex"]
 
 [params]
 

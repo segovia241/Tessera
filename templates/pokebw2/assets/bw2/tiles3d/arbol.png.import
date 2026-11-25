@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b7jdljq0f4eua"
-path="res://.godot/imported/arbol.png-37b3e87393a0b00f9fc61fbdec44a46a.ctex"
+path="res://.godot/imported/arbol.png-1228aaa62bb9c83c95a20c4818a7a864.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bw2/tiles3d/arbol.png"
-dest_files=["res://.godot/imported/arbol.png-37b3e87393a0b00f9fc61fbdec44a46a.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/tiles3d/arbol.png"
+dest_files=["res://.godot/imported/arbol.png-1228aaa62bb9c83c95a20c4818a7a864.ctex"]
 
 [params]
 

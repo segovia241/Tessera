@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://doi3nhh8r4ovb"
-path="res://.godot/imported/model.glb-e327514d1c2ab5341804d6fd9c9ca655.scn"
+path="res://.godot/imported/model.glb-31b6aed53d840983c3a59e08afa586de.scn"
 
 [deps]
 
-source_file="res://assets/bw2/campo/props/decorado/jardinera_02/model.glb"
-dest_files=["res://.godot/imported/model.glb-e327514d1c2ab5341804d6fd9c9ca655.scn"]
+source_file="res://templates/pokebw2/assets/bw2/campo/props/decorado/jardinera_02/model.glb"
+dest_files=["res://.godot/imported/model.glb-31b6aed53d840983c3a59e08afa586de.scn"]
 
 [params]
 

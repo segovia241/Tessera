@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c7m3ka6nrve1r"
-path="res://.godot/imported/model.glb-04e6cff1ae989f6a0469f43a6ddf83cd.scn"
+path="res://.godot/imported/model.glb-edff0e67d683b1c2cfbb7db4fe97174d.scn"
 
 [deps]
 
-source_file="res://assets/bw2/campo/props/decorado/farola_entera/model.glb"
-dest_files=["res://.godot/imported/model.glb-04e6cff1ae989f6a0469f43a6ddf83cd.scn"]
+source_file="res://templates/pokebw2/assets/bw2/campo/props/decorado/farola_entera/model.glb"
+dest_files=["res://.godot/imported/model.glb-edff0e67d683b1c2cfbb7db4fe97174d.scn"]
 
 [params]
 

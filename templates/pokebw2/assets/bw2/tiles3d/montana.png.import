@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://df6pbaatc3klp"
-path="res://.godot/imported/montana.png-b86b51eeca1a7a57b7ae1ffd05f1706c.ctex"
+path="res://.godot/imported/montana.png-d9cec13aeaadd7d375dfb82582dc7d0b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bw2/tiles3d/montana.png"
-dest_files=["res://.godot/imported/montana.png-b86b51eeca1a7a57b7ae1ffd05f1706c.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/tiles3d/montana.png"
+dest_files=["res://.godot/imported/montana.png-d9cec13aeaadd7d375dfb82582dc7d0b.ctex"]
 
 [params]
 

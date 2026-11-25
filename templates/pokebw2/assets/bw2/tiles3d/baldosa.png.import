@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b7egoxamm5ob6"
-path="res://.godot/imported/baldosa.png-4e571453cf66cd212039aeb4c6de6fa0.ctex"
+path="res://.godot/imported/baldosa.png-40b263ba23e905bc66e16e4864b4d195.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bw2/tiles3d/baldosa.png"
-dest_files=["res://.godot/imported/baldosa.png-4e571453cf66cd212039aeb4c6de6fa0.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/tiles3d/baldosa.png"
+dest_files=["res://.godot/imported/baldosa.png-40b263ba23e905bc66e16e4864b4d195.ctex"]
 
 [params]
 

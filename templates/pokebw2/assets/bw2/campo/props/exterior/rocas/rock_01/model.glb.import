@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dri3rtcbomq6r"
-path="res://.godot/imported/model.glb-a458e9a9ad91d694fc1d3727f66e6292.scn"
+path="res://.godot/imported/model.glb-8115fa19711fbc7a31b94097d35592d7.scn"
 
 [deps]
 
-source_file="res://assets/bw2/campo/props/exterior/rocas/rock_01/model.glb"
-dest_files=["res://.godot/imported/model.glb-a458e9a9ad91d694fc1d3727f66e6292.scn"]
+source_file="res://templates/pokebw2/assets/bw2/campo/props/exterior/rocas/rock_01/model.glb"
+dest_files=["res://.godot/imported/model.glb-8115fa19711fbc7a31b94097d35592d7.scn"]
 
 [params]
 

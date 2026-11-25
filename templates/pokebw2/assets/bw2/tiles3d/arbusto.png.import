@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bn6jlun42tqsc"
-path="res://.godot/imported/arbusto.png-a4dc4576e6f1eace8e3f52f87ddf99e4.ctex"
+path="res://.godot/imported/arbusto.png-821afec18eb8a25a5f9206186850e153.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bw2/tiles3d/arbusto.png"
-dest_files=["res://.godot/imported/arbusto.png-a4dc4576e6f1eace8e3f52f87ddf99e4.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/tiles3d/arbusto.png"
+dest_files=["res://.godot/imported/arbusto.png-821afec18eb8a25a5f9206186850e153.ctex"]
 
 [params]
 

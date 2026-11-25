@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://mlc5tpecrksa"
-path="res://.godot/imported/camino_de_piedra_borde47.png-5209f9cb0397c99319a7800ae1c71bb1.ctex"
+path="res://.godot/imported/camino_de_piedra_borde47.png-6bf48c34d098da3c3191a6daa15158e0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bw2/tiles3d/camino_de_piedra_borde47.png"
-dest_files=["res://.godot/imported/camino_de_piedra_borde47.png-5209f9cb0397c99319a7800ae1c71bb1.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/tiles3d/camino_de_piedra_borde47.png"
+dest_files=["res://.godot/imported/camino_de_piedra_borde47.png-6bf48c34d098da3c3191a6daa15158e0.ctex"]
 
 [params]
 

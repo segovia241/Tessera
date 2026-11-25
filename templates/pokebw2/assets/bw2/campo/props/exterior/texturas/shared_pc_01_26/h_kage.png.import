@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dbr6v1y4su8if"
-path="res://.godot/imported/h_kage.png-b2c534a20eed2047bc554cdd080055d6.ctex"
+path="res://.godot/imported/h_kage.png-e95fc982a95fc215f030591c07667196.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bw2/campo/props/exterior/texturas/shared_pc_01_26/h_kage.png"
-dest_files=["res://.godot/imported/h_kage.png-b2c534a20eed2047bc554cdd080055d6.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/campo/props/exterior/texturas/shared_pc_01_26/h_kage.png"
+dest_files=["res://.godot/imported/h_kage.png-e95fc982a95fc215f030591c07667196.ctex"]
 
 [params]
 

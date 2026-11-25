@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bmux6i04nyayp"
-path="res://.godot/imported/h_mado.png-089978a007c09c1fabd75ef8c218ed27.ctex"
+path="res://.godot/imported/h_mado.png-0adcd6216c4ec17fb77c8bc18adda7c9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bw2/campo/props/exterior/texturas/aspertia_city/h_mado.png"
-dest_files=["res://.godot/imported/h_mado.png-089978a007c09c1fabd75ef8c218ed27.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/campo/props/exterior/texturas/aspertia_city/h_mado.png"
+dest_files=["res://.godot/imported/h_mado.png-0adcd6216c4ec17fb77c8bc18adda7c9.ctex"]
 
 [params]
 

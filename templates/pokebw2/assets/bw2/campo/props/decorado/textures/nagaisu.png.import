@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://753qq0hkb0os"
-path="res://.godot/imported/nagaisu.png-df78c9e752eb405dbd26d433a749b35a.ctex"
+path="res://.godot/imported/nagaisu.png-4a44c10f7cfd9136d8e2dd9b12fc2488.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bw2/campo/props/decorado/textures/nagaisu.png"
-dest_files=["res://.godot/imported/nagaisu.png-df78c9e752eb405dbd26d433a749b35a.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/campo/props/decorado/textures/nagaisu.png"
+dest_files=["res://.godot/imported/nagaisu.png-4a44c10f7cfd9136d8e2dd9b12fc2488.ctex"]
 
 [params]
 

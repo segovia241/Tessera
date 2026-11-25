@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://crtnu4lln4ghx"
-path="res://.godot/imported/lago.png-65a2de2af680f1f123e772685988e971.ctex"
+path="res://.godot/imported/lago.png-25637e6a136aa77e30c8395cf7f9e96f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bw2/tiles3d/lago.png"
-dest_files=["res://.godot/imported/lago.png-65a2de2af680f1f123e772685988e971.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/tiles3d/lago.png"
+dest_files=["res://.godot/imported/lago.png-25637e6a136aa77e30c8395cf7f9e96f.ctex"]
 
 [params]
 

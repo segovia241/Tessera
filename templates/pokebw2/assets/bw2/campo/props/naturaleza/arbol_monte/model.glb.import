@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dlidnh56rwt8p"
-path="res://.godot/imported/model.glb-1be5120c0c2bbe4ca6d84e108b3148b5.scn"
+path="res://.godot/imported/model.glb-bca911c3bf7cb1d21ffd6a5115a4626a.scn"
 
 [deps]
 
-source_file="res://assets/bw2/campo/props/naturaleza/arbol_monte/model.glb"
-dest_files=["res://.godot/imported/model.glb-1be5120c0c2bbe4ca6d84e108b3148b5.scn"]
+source_file="res://templates/pokebw2/assets/bw2/campo/props/naturaleza/arbol_monte/model.glb"
+dest_files=["res://.godot/imported/model.glb-bca911c3bf7cb1d21ffd6a5115a4626a.scn"]
 
 [params]
 

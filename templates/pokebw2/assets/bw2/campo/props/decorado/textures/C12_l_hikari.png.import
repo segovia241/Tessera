@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cn4g5qenv2q4d"
-path="res://.godot/imported/C12_l_hikari.png-b0a1082c350e06c78dbc8ae13b310c3b.ctex"
+path="res://.godot/imported/C12_l_hikari.png-1fccaab44cb216b742bf35407d5a197a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bw2/campo/props/decorado/textures/C12_l_hikari.png"
-dest_files=["res://.godot/imported/C12_l_hikari.png-b0a1082c350e06c78dbc8ae13b310c3b.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/campo/props/decorado/textures/C12_l_hikari.png"
+dest_files=["res://.godot/imported/C12_l_hikari.png-1fccaab44cb216b742bf35407d5a197a.ctex"]
 
 [params]
 

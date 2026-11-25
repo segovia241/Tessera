@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b7qb58pgnalri"
-path="res://.godot/imported/model.glb-6e3479a8da2ac3d5bed11459a7bf8e1e.scn"
+path="res://.godot/imported/model.glb-1d968f8712f1fc41c4649423dc25e6dc.scn"
 
 [deps]
 
-source_file="res://assets/bw2/campo/props/exterior/aspertia_city/c12_build_01/model.glb"
-dest_files=["res://.godot/imported/model.glb-6e3479a8da2ac3d5bed11459a7bf8e1e.scn"]
+source_file="res://templates/pokebw2/assets/bw2/campo/props/exterior/aspertia_city/c12_build_01/model.glb"
+dest_files=["res://.godot/imported/model.glb-1d968f8712f1fc41c4649423dc25e6dc.scn"]
 
 [params]
 

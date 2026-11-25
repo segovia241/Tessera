@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://l0j7siym3rw2"
-path="res://.godot/imported/puente_cornisa.png-db5c18cc5a78901f33ae03fc4e83ee3b.ctex"
+path="res://.godot/imported/puente_cornisa.png-7245592c6142a02250f8efabfbcb1d32.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bw2/tiles3d/puente_cornisa.png"
-dest_files=["res://.godot/imported/puente_cornisa.png-db5c18cc5a78901f33ae03fc4e83ee3b.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/tiles3d/puente_cornisa.png"
+dest_files=["res://.godot/imported/puente_cornisa.png-7245592c6142a02250f8efabfbcb1d32.ctex"]
 
 [params]
 

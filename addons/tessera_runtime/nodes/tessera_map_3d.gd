@@ -11,12 +11,22 @@ extends Node3D
 ## - Tags: text in square brackets in the item name, or the whole name without brackets. A behavior name (tall_grass, water, ice,
 ##   ledge_down...) gives the cell that behavior, and "ramp" makes the cell a slope that joins the level
 ##   below with the level above. Example: "Pond [water]", "Stairs [ramp]".
+## - Collision: an optional second GridMap named "Collision" overrides the terrain, like the Collision
+##   layer of 2D maps: any item in a column blocks the cell, and an item tagged "free" clears it. It is
+##   hidden while the game runs.
+## Obstacles block the cells whose centers are inside their shapes.
 ## TesseraActor3D nodes below this node are registered when the map starts.
 
 signal map_ready
 
-## GridMap with the terrain. Empty uses the first GridMap child.
+const COLLISION_MAP_NAME := "Collision"
+
+## GridMap with the terrain. Empty uses the first GridMap child that is not the collision map.
 @export var grid_map: GridMap
+## GridMap that overrides collision. Empty uses a child GridMap named "Collision".
+@export var collision_map: GridMap
+## Keep the collision map visible while the game runs.
+@export var show_collision_in_game: bool = false
 ## Elevation of the floor.
 @export_range(1, 14) var default_elevation: int = TMapGrid.ELEVATION_DEFAULT
 ## Height of the floor in levels: 1 when the ground is a row of blocks on level 0.
@@ -54,6 +64,9 @@ func _ready() -> void:
 
 func build() -> void:
 	grid = build_grid()
+	var col: GridMap = find_collision_map()
+	if col != null and not show_collision_in_game:
+		col.visible = false
 	world = TWorld.new(grid, world_seed)
 	world.players_pass_through = TWorld.project_players_pass_through()
 	var nodes: Array[TesseraActor3D] = []
@@ -76,9 +89,15 @@ func find_grid_map() -> GridMap:
 	if grid_map != null:
 		return grid_map
 	for child: Node in get_children():
-		if child is GridMap:
+		if child is GridMap and child.name != COLLISION_MAP_NAME:
 			return child as GridMap
 	return null
+
+
+func find_collision_map() -> GridMap:
+	if collision_map != null:
+		return collision_map
+	return get_node_or_null(NodePath(COLLISION_MAP_NAME)) as GridMap
 
 
 func build_grid() -> TMapGrid:
@@ -129,6 +148,7 @@ func build_grid() -> TMapGrid:
 			continue
 		_heights[i] = cell.y * unit.y + (unit.y if top >= unit.y * 0.95 else 0.0)
 		g.set_cell(c, false, _elevation_for_height(_heights[i] / unit.y), behavior)
+	_apply_collision_map(g, blocked)
 	for i: int in blocked.size():
 		if blocked[i] != 0:
 			var c := Vector2i(i % area.size.x, i / area.size.x) + area.position
@@ -149,6 +169,17 @@ static func item_tags(item_name: String) -> PackedStringArray:
 	if out.is_empty() and not item_name.contains("["):
 		out.append(item_name.strip_edges().to_lower())
 	return out
+
+
+func _apply_collision_map(g: TMapGrid, blocked: PackedByteArray) -> void:
+	var col: GridMap = find_collision_map()
+	if col == null or col.mesh_library == null:
+		return
+	for cell: Vector3i in col.get_used_cells():
+		var i: int = g.index_of(Vector2i(cell.x, cell.z))
+		if i >= 0:
+			var free: bool = item_tags(col.mesh_library.get_item_name(col.get_cell_item(cell))).has("free")
+			blocked[i] = 0 if free else 1
 
 
 func height_at(cell: Vector2i) -> float:
@@ -236,7 +267,7 @@ func _create_camera() -> void:
 
 func _follow(target: TesseraActor3D) -> void:
 	var pitch: float = deg_to_rad(camera_pitch)
-	var aim: Vector3 = target.position + Vector3(0.0, 0.5, 0.0)
+	var aim: Vector3 = target.position + Vector3(0.0, 0.25, 0.0)
 	camera.position = aim + Vector3(0.0, sin(pitch), cos(pitch)) * camera_distance
 
 
@@ -260,8 +291,8 @@ func _mark_shapes(g: TMapGrid, blocked: PackedByteArray, gm: GridMap, cell: Vect
 			continue
 		var xf: Transform3D = Transform3D(basis, center) * (shapes[s + 1] as Transform3D)
 		var box: AABB = xf * shape.get_debug_mesh().get_aabb()
-		var from := Vector2i(floori(box.position.x / unit.x + 0.01), floori(box.position.z / unit.z + 0.01))
-		var to := Vector2i(ceili(box.end.x / unit.x - 0.01), ceili(box.end.z / unit.z - 0.01))
+		var from := Vector2i(floori(box.position.x / unit.x - 0.5) + 1, floori(box.position.z / unit.z - 0.5) + 1)
+		var to := Vector2i(ceili(box.end.x / unit.x - 0.5), ceili(box.end.z / unit.z - 0.5))
 		for z: int in range(from.y, to.y):
 			for x: int in range(from.x, to.x):
 				var i: int = g.index_of(Vector2i(x, z))

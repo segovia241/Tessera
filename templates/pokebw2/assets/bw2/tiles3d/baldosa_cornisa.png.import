@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bbpaqec11v1bl"
-path="res://.godot/imported/baldosa_cornisa.png-2698003fac7dbcdfc0635367086a2a31.ctex"
+path="res://.godot/imported/baldosa_cornisa.png-3c3034e2b5c3e98e4baafec8be7cd7a8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bw2/tiles3d/baldosa_cornisa.png"
-dest_files=["res://.godot/imported/baldosa_cornisa.png-2698003fac7dbcdfc0635367086a2a31.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/tiles3d/baldosa_cornisa.png"
+dest_files=["res://.godot/imported/baldosa_cornisa.png-3c3034e2b5c3e98e4baafec8be7cd7a8.ctex"]
 
 [params]
 

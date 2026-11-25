@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://r5num5mcvw3e"
-path="res://.godot/imported/model.glb-eb0efb33a93e66719d64f9e46a7784b5.scn"
+path="res://.godot/imported/model.glb-9f948071181cfde11cd987017963b964.scn"
 
 [deps]
 
-source_file="res://assets/bw2/campo/props/exterior/puertas/door_normal01/model.glb"
-dest_files=["res://.godot/imported/model.glb-eb0efb33a93e66719d64f9e46a7784b5.scn"]
+source_file="res://templates/pokebw2/assets/bw2/campo/props/exterior/puertas/door_normal01/model.glb"
+dest_files=["res://.godot/imported/model.glb-9f948071181cfde11cd987017963b964.scn"]
 
 [params]
 

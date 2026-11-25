@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cbnkjt4gw1u56"
-path="res://.godot/imported/rio.png-2d87726057b6db73f8b917e421da546e.ctex"
+path="res://.godot/imported/rio.png-6ba6c567e3a4d6baf2a908207ba2d485.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bw2/tiles3d/rio.png"
-dest_files=["res://.godot/imported/rio.png-2d87726057b6db73f8b917e421da546e.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/tiles3d/rio.png"
+dest_files=["res://.godot/imported/rio.png-6ba6c567e3a4d6baf2a908207ba2d485.ctex"]
 
 [params]
 

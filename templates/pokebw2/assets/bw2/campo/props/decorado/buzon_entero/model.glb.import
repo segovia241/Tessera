@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bcvrqt7qjx4uj"
-path="res://.godot/imported/model.glb-142f4e07485393d24af43db075486fc6.scn"
+path="res://.godot/imported/model.glb-cb59aebda09ee7d663247c0b54f225a0.scn"
 
 [deps]
 
-source_file="res://assets/bw2/campo/props/decorado/buzon_entero/model.glb"
-dest_files=["res://.godot/imported/model.glb-142f4e07485393d24af43db075486fc6.scn"]
+source_file="res://templates/pokebw2/assets/bw2/campo/props/decorado/buzon_entero/model.glb"
+dest_files=["res://.godot/imported/model.glb-cb59aebda09ee7d663247c0b54f225a0.scn"]
 
 [params]
 
