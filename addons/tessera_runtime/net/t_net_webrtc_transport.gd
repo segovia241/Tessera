@@ -22,6 +22,7 @@ var is_host: bool = false
 
 var _rtc: WebRTCMultiplayerPeer
 var _pending: Dictionary[int, Dictionary] = {}
+var _done: Array[int] = []
 
 
 static func is_supported() -> bool:
@@ -118,18 +119,17 @@ func poll() -> void:
 	if _rtc == null:
 		return
 	_rtc.poll()
-	for id: int in _pending.keys():
+	if _pending.is_empty():
+		return
+	for id: int in _pending:
 		var p: Dictionary = _pending[id]
 		var conn: WebRTCPeerConnection = p["conn"]
 		var st: int = conn.get_connection_state()
 		if st == WebRTCPeerConnection.STATE_CONNECTED:
-			_pending.erase(id)
+			_done.append(id)
 			continue
 		if st == WebRTCPeerConnection.STATE_FAILED or st == WebRTCPeerConnection.STATE_CLOSED:
-			_pending.erase(id)
-			if is_host and _rtc.has_peer(id):
-				_rtc.remove_peer(id)
-			set_status("a WebRTC connection failed (NAT traversal did not work)")
+			_done.append(-id)
 			continue
 		if p["sent"] or String(p["sdp"]).is_empty():
 			continue
@@ -146,6 +146,16 @@ func poll() -> void:
 					"candidates": p["candidates"],
 				})
 			set_status("invite code ready" if is_host else "answer code ready; send it to the host")
+	if _done.is_empty():
+		return
+	for entry: int in _done:
+		var id: int = absi(entry)
+		_pending.erase(id)
+		if entry < 0:
+			if is_host and _rtc != null and _rtc.has_peer(id):
+				_rtc.remove_peer(id)
+			set_status("a WebRTC connection failed (NAT traversal did not work)")
+	_done.clear()
 
 
 func close() -> void:

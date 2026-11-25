@@ -23,6 +23,7 @@ map scene. Its settings in the inspector:
 | **Max Players** | How many people fit in one session, the host included (default 8) |
 | **Port** | The network port for direct connections (default 47800) |
 | **Use Upnp** | Ask the host's router to open the port automatically |
+| **Shared Maps** | If your game has several maps, list the other map scenes here (on every map's Network node) so players can be on different maps at once. The host refuses maps that are not listed |
 | **Remote Sheet** | How other players look when they have no **Player Appearance** (or it is not in your copy of the game). Empty: the same sheet as your player |
 | **Command Line** | Allow hosting and joining from the command line (see below) |
 

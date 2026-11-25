@@ -126,7 +126,7 @@ in time), `player_joined(peer_id, player_name)`, `player_left`,
 `remote_player_spawned(peer_id, node)`, `remote_player_despawned`, `invite_code_ready`,
 `upnp_finished`. Names and appearances are sanitized on every peer (`TNetSession.sanitize_name`,
 `sanitize_appearance`); remote nodes wear their player's appearance when it loads as a
-`Texture2D`, else `remote_sheet`. Remote player nodes are bound to existing actors with
+`Texture2D`, else `remote_sheet`. The host only loads maps for clients from this map and the exported `shared_maps`. Remote player nodes are bound to existing actors with
 `TesseraMap.attach_actor_node(node, actor)` / `detach_actor_node(node)`.
 
 Multiplayer must work over the internet, not only on a LAN. Transports sit behind one interface:

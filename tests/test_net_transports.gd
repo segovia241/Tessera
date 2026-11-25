@@ -623,6 +623,10 @@ func _test_network_node() -> void:
 	check_eq(client_started, [1] as Array[int], "session_started fires once, after the snapshot")
 	check(host_net.appearance_texture("res://tests/test_net_sync.gd") == null, "a script is not a sheet")
 	check(host_net.appearance_texture("user://x.png") == null, "only res:// sheets load")
+	check(host_net.load_map_world("res://app/main.tscn") == null, "a scene outside shared_maps is never instantiated")
+	check(host_net.is_shared_map(host_net.map_id()) and not host_net.is_shared_map("res://app/main.tscn"), "only this map is shared by default")
+	host_net.shared_maps = PackedStringArray(["res://maps/cave.tscn"])
+	check(host_net.is_shared_map("res://maps/cave.tscn"), "listed maps are shared")
 	check(client_net.remote_node(TNetSession.AUTHORITY) != null, "client shows the host as a remote node")
 	var client_player: TesseraPlayer = client_map.get_players()[0]
 	check_eq(client_map.world.try_step(client_player.actor, TDir.RIGHT, TMotion.WALK), TCollision.NONE, "client steps")

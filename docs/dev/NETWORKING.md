@@ -47,7 +47,8 @@ the session tick counter, polls the `SceneMultiplayer` and runs timeouts and pin
    - host → client: `u8 0x54, u16 PROTOCOL_VERSION, str8 game_id, u8 result`.
    `PROTOCOL_VERSION` is 2 (version 1 had no appearance).
    The host checks, in order: header, protocol version, game id, `accept_new_players`,
-   `max_players` (pending joins count). `AUTH_OK` completes authentication; any other result is
+   `max_players` (pending joins count; a pending join whose handshake times out or fails is
+   forgotten, freeing its slot). `AUTH_OK` completes authentication; any other result is
    sent back and the peer is disconnected `KICK_DELAY_TICKS` (30) ticks later, so the reason
    arrives first. The client double-checks version and game id in the host's answer and fails with
    `reason_text(result)` ("protocol version mismatch", "different game", "session full",
@@ -131,8 +132,16 @@ included, so replicating that signal replicates everything an actor does.
    - a stale epoch (sent before the client learned of a rollback) is dropped silently;
    - the origin must be the actor's authoritative cell (its destination if a motion is in
      progress), otherwise reject with `TCollision.BLOCKED`;
-   - a motion in progress is cancelled, then `TWorld.check_step(actor, dir, speed)` runs on the
-     authority's world, the same rules as NPCs. Non-zero flags reject.
+   - the motion id must be in `player_speeds` (default walk slow, walk, run, fast, jump far, hop
+     and the in-place turn and bump motions), otherwise reject with `TCollision.BLOCKED`; games
+     whose players use other motions (a bike on `FASTER`) add them there;
+   - an in-place motion still running (turn, bump) is cancelled; a moving step is never cut short:
+     the intent is held and retried at the next `pre_tick()` until the step ends, keeping the
+     peer's order. Network jitter or bursts therefore cost a few frames of delay, and a client that
+     sends intents early gains nothing. At most `max_held_intents` (4) wait per peer; more in one
+     batch are rejected with `TCollision.BUSY`;
+   - then `TWorld.check_step(actor, dir, speed)` runs on the authority's world, the same rules as
+     NPCs. Non-zero flags reject.
 5. **Accepted**: `force_step` on the authority. Its `step_started` broadcasts `MSG_STEP` (12 bytes)
    to every other player in that room. Receivers apply it with `force_step` after placing the
    actor on the origin cell if it is elsewhere; `force_step` completes a motion still in progress,
@@ -149,6 +158,11 @@ broadcast as `MSG_STEP` (owner = peer 1) and `MSG_ACTOR_STEP` (NPCs, by actor id
 match because every peer builds the same map scene. Turning it off lets each peer run its own NPCs
 (deterministic only while nobody disturbs them).
 
+Turns that do not go through a step (`TWorld.face`, used by NPC look-around, rotate, blocked
+wander and routes, and by game scripts) emit only `TWorld.turned`. Every room listens to it too and
+broadcasts `MSG_FACE` (8 bytes, player by peer or actor by id, the new facing) to the room except
+the owner; clients apply it with `TWorld.face`.
+
 `teleport_actor(actor, cell, facing)` (authority only) moves any actor and sends `MSG_PLACE`; when
 the actor is a client's player, that client also gets a reject with flags 0 so its epoch moves on.
 
@@ -159,9 +173,15 @@ When the session starts (and whenever the local player changes map), a client ca
 `MSG_ENTER` (cell, facing, footprint, swimming flag, map id). Until the matching snapshot arrives
 `is_waiting_snapshot()` is true and every other world message is ignored.
 
-The authority finds or creates the room for that map id, moves the player out of its previous
-room (`MSG_LEAVE` there), spawns or moves its actor to the nearest free cell within
-`spawn_search_radius` (8) of the requested one, bumps its epoch and answers with `MSG_SNAPSHOT`:
+The authority ignores an `MSG_ENTER` shorter than its fixed 12 bytes or whose map id is cut. It
+finds or creates the room for that map id and moves the player out of its previous room
+(`MSG_LEAVE` there). Entering the room the player is already in again changes nothing on the
+authority (no teleport, no swimming change): it only bumps the epoch and resends the snapshot.
+Otherwise it spawns the actor at the nearest free cell within `spawn_search_radius` (8) of the
+requested one, with the host player's footprint (on a dedicated server the claimed footprint
+clamped to `MAX_PLAYER_SIZE`, 4x4) and swimming only if the client says so and the spawn cell is
+water. When no cell in that radius is free and inside the map, the client gets `MSG_REFUSE` with
+`REFUSE_NO_SPACE`. Then the authority bumps the epoch and answers with `MSG_SNAPSHOT`:
 the client's authoritative cell and facing, every other player in the room, and the cell and facing
 of every non-player actor. The others in the room get `MSG_SPAWN`. The client drops stale remote
 actors, places itself, spawns the remote players, places the NPCs, pauses their controllers and
@@ -183,7 +203,10 @@ is ignored.
 The authority keeps one `Room` per map id that has players: its `TWorld`, the player actors by peer
 and the owner of each actor id. The host's own map is the local room and is ticked by the game
 loop. Other rooms are built with `map_loader: Callable(map_id) -> TWorld` and ticked in
-`pre_tick()`. A room closes when its last player leaves (never the local one). When the host
+`pre_tick()`. A room closes when its last player leaves (never the local one). A closed room is
+kept idle (not ticked) for `room_keep_ticks` (1800) and reused if someone enters that map again, so
+players going back and forth do not make the host rebuild the map each time; at most
+`max_idle_rooms` (4) are kept, the oldest is dropped first (`idle_room_ids()` lists them). When the host
 itself changes map, its old room gets a fresh world from `map_loader` if players remain there,
 and those players get new snapshots. Players on different maps never block each other. A client
 whose map id the authority cannot load is refused (see above); give the map loader every map a
@@ -204,14 +227,15 @@ into buffers allocated once in `TNetWorldSync._init`, so steady-state play alloc
 |---|---|---|---|
 | `MSG_ENTER` (1) | C→A | 12 + map id | `u8 serial, s16 x, s16 y, u8 facing, u8 size_x, u8 size_y, u8 flags, str8 map_id` |
 | `MSG_INTENT` (2) | C→A | 13 | `u8 epoch, u16 seq, u16 frame, s16 from_x, s16 from_y, u8 dir, u8 speed` |
-| `MSG_SNAPSHOT` (3) | A→C | 14 + 11 P + 9 N | `u8 serial, u8 epoch, s16 x, s16 y, u8 facing, u8 flags, u16 P, P × (u32 peer, s16 x, s16 y, u8 facing, u8 size_x, u8 size_y, u8 flags), u16 N, N × (u32 actor_id, s16 x, s16 y, u8 facing)` |
+| `MSG_SNAPSHOT` (3) | A→C | 14 + 12 P + 9 N | `u8 serial, u8 epoch, s16 x, s16 y, u8 facing, u8 flags, u16 P, P × (u32 peer, s16 x, s16 y, u8 facing, u8 size_x, u8 size_y, u8 flags), u16 N, N × (u32 actor_id, s16 x, s16 y, u8 facing)` |
 | `MSG_SPAWN` (4) | A→C | 14 | `u32 peer, s16 x, s16 y, u8 facing, u8 size_x, u8 size_y, u8 flags` |
 | `MSG_STEP` (5) | A→C | 12 | `u32 peer, s16 from_x, s16 from_y, u8 dir, u8 speed` |
 | `MSG_ACTOR_STEP` (6) | A→C | 12 | `u32 actor_id, s16 from_x, s16 from_y, u8 dir, u8 speed` |
 | `MSG_REJECT` (7) | A→C | 12 | `u8 epoch, u16 seq, s16 x, s16 y, u8 facing, u16 flags` |
 | `MSG_LEAVE` (8) | A→C | 6 | `u32 peer` |
 | `MSG_PLACE` (9) | A→C | 12 | `u8 kind (0 player, 1 actor), u32 id, s16 x, s16 y, u8 facing` |
-| `MSG_REFUSE` (10) | A→C | 4 | `u8 serial, u8 reason (1 unknown map)` |
+| `MSG_REFUSE` (10) | A→C | 4 | `u8 serial, u8 reason (1 unknown map, 2 no free cell)` |
+| `MSG_FACE` (11) | A→C | 8 | `u8 kind (0 player, 1 actor), u32 id, u8 facing` |
 
 `flags` bit 0 is swimming. `dir` is a `TDir`, `speed` a `TMotion` id. `str8` is a one-byte length
 and UTF-8 bytes (cut at 255), `str16` the same with a `u16` length (`TNetCodec`).
@@ -420,9 +444,12 @@ resource file (`png`, `webp`, `jpg`, `jpeg`, `svg`, `tga`, `bmp`, `tres`, `res`)
 remote claim. A missing sheet (an older or modded copy of the game) silently falls back.
 
 Map ids are the map scene's `scene_file_path` (or the node name when it has none). The authority's
-`map_loader` is `load_map_world`: it instantiates the scene at that path outside the tree, turns
-off player cameras, builds it, removes its `TesseraPlayer` actors and returns the world. Every peer
-must therefore run the same map scenes.
+`map_loader` is `load_map_world`: it only accepts this map's id and the `res://` paths listed in the
+exported `shared_maps` (`is_shared_map(id)`), so a client can never make the host instantiate an
+arbitrary scene; anything else is refused. It instantiates the scene at that path outside the
+tree, turns off player cameras, builds it, removes its `TesseraPlayer` actors and returns the
+world. Every peer must therefore run the same map scenes, and a game with several maps lists them
+in `shared_maps` on each map's network node.
 
 Without a UI, the node reads the user arguments after `--` once the map is ready: `--host`,
 `--host=PORT`, `--join=ADDRESS[:PORT]`, `--name=NAME`. Turn off `command_line` to ignore them.
@@ -432,7 +459,9 @@ Without a UI, the node reads the user arguments after `--` once the map is ready
 - `tests/test_net_sync.gd`: session and world sync over `TNetLoopback` with latency (handshake,
   accept, reject and rollback, contested cells, mid-step occupancy, late join, rooms, disconnects,
   timeouts, NPCs, turns and bumps, message sizes, channels, refused map, snapshot timeout, name and
-  appearance sanitizing and replication).
+  appearance sanitizing and replication, NPC turns without steps, slots freed after a stuck
+  handshake, enter validation (short packets, re-enter, footprint, swimming, no free cell),
+  disallowed speeds, held intents and bursts, idle room reuse and expiry).
 - `tests/test_net_transports.gd`: invite code round trip and rejection of garbage and wrong-type
   codes, WebRTC unavailable without the extension (skipped when it is installed), a real ENet
   host and client on 127.0.0.1 (handshake, one accepted step, leave) with UPnP off, the UPnP logic

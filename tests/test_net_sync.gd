@@ -48,6 +48,11 @@ func run() -> void:
 	_test_unknown_map_refused()
 	_test_snapshot_timeout()
 	_test_player_identity()
+	_test_npc_turns()
+	_test_auth_slot_released()
+	_test_enter_validation()
+	_test_intent_speeds_and_holding()
+	_test_idle_room_reuse()
 	_teardown()
 
 
@@ -172,7 +177,7 @@ func _test_handshake() -> void:
 	check_eq(a.session.players().size(), 2, "client lists host and itself")
 	check_eq(reasons, ["different game"] as Array[String], "different game id is rejected")
 	check(not host.session.players().has(9), "rejected peer never joins")
-	check(not a.sync.is_waiting_snapshot() or true, "client entered")
+	check(not a.sync.is_waiting_snapshot(), "client entered")
 
 
 func _test_accept_and_replicate() -> void:
@@ -382,7 +387,7 @@ func _test_npc_replication() -> void:
 			cells.append(host_npc.cell)
 	host_npc.controller.paused = true
 	_tick(60)
-	check(cells.size() > 0, "authority NPC moved")
+	check(cells.any(func(c: Vector2i) -> bool: return c != Vector2i(10, 5)), "authority NPC moved")
 	check_eq(a.world.get_actor(50).cell, host_npc.cell, "client NPC ends where the authority's is")
 	host.session.leave()
 	_tick(10)
@@ -523,3 +528,200 @@ func _test_player_identity() -> void:
 	_tick(10)
 	check_eq(a.session.appearance_of(3), "", "a leaver's appearance is forgotten")
 	check_eq(a.session.player_name_of(3), "", "and its name")
+
+
+func _raw_enter(p: Peer, map_id: String, cell: Vector2i, size: Vector2i, flags: int) -> void:
+	var b := StreamPeerBuffer.new()
+	b.put_u8(TNetSession.CHANNEL_WORLD)
+	b.put_u8(TNetWorldSync.MSG_ENTER)
+	b.put_u8(77)
+	b.put_16(cell.x)
+	b.put_16(cell.y)
+	b.put_u8(TDir.DOWN)
+	b.put_u8(size.x)
+	b.put_u8(size.y)
+	b.put_u8(flags)
+	TNetCodec.put_str8(b, map_id)
+	p.session.send_to_authority(b.data_array)
+
+
+func _raw_intent(p: Peer, seq: int, from: Vector2i, dir: int, speed: int) -> void:
+	var b := PackedByteArray()
+	b.resize(TNetWorldSync.SIZE_INTENT)
+	b[0] = TNetSession.CHANNEL_WORLD
+	b[1] = TNetWorldSync.MSG_INTENT
+	b[2] = p.sync._epoch
+	b.encode_u16(3, seq)
+	b.encode_s16(7, from.x)
+	b.encode_s16(9, from.y)
+	b[11] = dir
+	b[12] = speed
+	p.session.send_to_authority(b)
+
+
+func _test_npc_turns() -> void:
+	_setup(2)
+	var a: Peer = _join(2, Vector2i(3, 3))
+	_tick(20)
+	var npc := TActor.new(Vector2i(8, 4), TDir.DOWN)
+	npc.id = 51
+	npc.controller = TNpcController.new(TNpcController.LOOK_AROUND, 7)
+	host.world.add_actor(npc)
+	var copy := TActor.new(Vector2i(8, 4), TDir.DOWN)
+	copy.id = 51
+	a.world.add_actor(copy)
+	var host_turns: int = 0
+	var copy_turns: int = 0
+	var last_host: int = npc.facing
+	var last_copy: int = copy.facing
+	for i: int in 900:
+		_tick(1)
+		if npc.facing != last_host:
+			host_turns += 1
+			last_host = npc.facing
+		if copy.facing != last_copy:
+			copy_turns += 1
+			last_copy = copy.facing
+	npc.controller.paused = true
+	_tick(5)
+	check(host_turns >= 2, "the authority NPC looks around (%d turns)" % host_turns)
+	check(copy_turns >= 2, "the client copy turns too (%d turns)" % copy_turns)
+	check_eq(copy.facing, npc.facing, "the client copy faces where the authority NPC faces")
+	check_eq(copy.cell, Vector2i(8, 4), "turning does not move the copy")
+	host.world.face(host.actor, TDir.LEFT)
+	_tick(5)
+	check_eq(a.sync.remote_actor(1).facing, TDir.LEFT, "the host player's turns in place replicate")
+
+
+func _test_auth_slot_released() -> void:
+	_setup(1)
+	host.session.leave()
+	host.session.max_players = 2
+	host.session.connect_timeout_ticks = 60
+	host.session.host(hub.create_server())
+	host.sync.set_local(host.world, host.map_id, host.actor)
+	var hs := StreamPeerBuffer.new()
+	hs.put_u8(TNetSession.MAGIC)
+	hs.put_u16(TNetSession.PROTOCOL_VERSION)
+	TNetCodec.put_str8(hs, GAME)
+	TNetCodec.put_str8(hs, "Stuck")
+	TNetCodec.put_str8(hs, "")
+	var stuck := SceneMultiplayer.new()
+	stuck.auth_callback = func(_id: int, _data: PackedByteArray) -> void: pass
+	stuck.auth_timeout = 30.0
+	stuck.peer_authenticating.connect(func(id: int) -> void: stuck.send_auth(id, hs.data_array))
+	stuck.multiplayer_peer = hub.create_client(9)
+	for i: int in 10:
+		hub.advance()
+		host.session.poll()
+		stuck.poll()
+	var full: Array[String] = []
+	var late := TNetSession.new()
+	late.game_id = GAME
+	late.failed.connect(func(r: String) -> void: full.append(r))
+	late.join(hub.create_client(3))
+	for i: int in 20:
+		hub.advance()
+		host.session.poll()
+		stuck.poll()
+		if late.is_active():
+			late.poll()
+	check_eq(full, ["session full"] as Array[String], "a join stuck in the handshake holds its slot meanwhile")
+	var deadline: int = Time.get_ticks_msec() + 3000
+	while Time.get_ticks_msec() < deadline and host.session._pending_names.has(9):
+		hub.advance()
+		host.session.poll()
+		stuck.poll()
+		OS.delay_msec(5)
+	check(not host.session._pending_names.has(9), "the host forgets a join whose handshake timed out")
+	stuck.multiplayer_peer = null
+	stuck.auth_callback = Callable()
+	for c: Dictionary in stuck.peer_authenticating.get_connections():
+		stuck.peer_authenticating.disconnect(c.callable)
+	var b: Peer = _join(4, Vector2i(5, 3))
+	_tick(20)
+	check(b.session.is_online() and not b.sync.is_waiting_snapshot(), "the freed slot can be used by another player")
+
+
+func _test_enter_validation() -> void:
+	_setup(2)
+	var a: Peer = _join(2, Vector2i(3, 3))
+	_tick(20)
+	var on_host: TActor = host.sync.remote_actor(2)
+	a.session.send_to_authority(PackedByteArray([TNetSession.CHANNEL_WORLD, TNetWorldSync.MSG_ENTER, 1]))
+	var cut := StreamPeerBuffer.new()
+	cut.put_data(PackedByteArray([TNetSession.CHANNEL_WORLD, TNetWorldSync.MSG_ENTER, 1, 0, 0, 0, 0, 1, 1, 1, 0, 40]))
+	cut.put_data("ab".to_utf8_buffer())
+	a.session.send_to_authority(cut.data_array)
+	_tick(5)
+	check(host.sync.remote_actor(2) == on_host and on_host.cell == Vector2i(3, 3), "short or cut enter messages are ignored")
+	_raw_enter(a, "a", Vector2i(8, 4), Vector2i(1, 1), TNetWorldSync.FLAG_SWIMMING)
+	_tick(5)
+	check(host.sync.remote_actor(2) == on_host, "entering the same map again keeps the actor")
+	check_eq(on_host.cell, Vector2i(3, 3), "entering the same map again does not teleport")
+	check(not on_host.swimming, "entering the same map again does not change swimming")
+	_raw_enter(a, "b", Vector2i(4, 2), Vector2i(200, 200), TNetWorldSync.FLAG_SWIMMING)
+	_tick(5)
+	var in_b: TActor = host.sync.remote_actor(2)
+	check(in_b != null and host.sync.peer_map(2) == "b", "a new map is entered at the claimed cell")
+	if in_b != null:
+		check_eq(in_b.size, host.actor.size, "the footprint is the host player's, not the claimed one")
+		check(not in_b.swimming, "swimming is only kept on water")
+	var refused: Array[String] = []
+	a.sync.enter_failed.connect(func(_m: String, r: String) -> void: refused.append(r))
+	var real_cell: Vector2i = a.actor.cell
+	a.actor.cell = Vector2i(300, 300)
+	a.sync.set_local(a.world, "c", a.actor)
+	a.actor.cell = real_cell
+	_tick(10)
+	check(host.sync.peer_map(2) == "" and host.sync.remote_actor(2) == null, "no free cell near the claim: no spawn")
+	check(refused.size() >= 1 and refused[refused.size() - 1].contains("no free place"), "the client is told there is no place (%s)" % str(refused))
+
+
+func _test_intent_speeds_and_holding() -> void:
+	_setup(2)
+	var a: Peer = _join(2, Vector2i(3, 3))
+	_tick(20)
+	var on_host: TActor = host.sync.remote_actor(2)
+	a.world.force_step(a.actor, TDir.RIGHT, TMotion.FASTEST)
+	_settle(30)
+	check_eq(a.rejects, 1, "a speed players cannot use is rejected")
+	check_eq(on_host.cell, Vector2i(3, 3), "the authority did not move")
+	check_eq(a.actor.cell, Vector2i(3, 3), "the client rolled back")
+	_raw_intent(a, 100, Vector2i(3, 3), TDir.RIGHT, TMotion.WALK)
+	_raw_intent(a, 101, Vector2i(4, 3), TDir.RIGHT, TMotion.WALK)
+	_tick(3)
+	check(on_host.is_moving() and on_host.motion_from == Vector2i(3, 3), "the first step runs")
+	_tick(8)
+	check_eq(on_host.motion_from, Vector2i(3, 3), "a second intent does not cut the step short")
+	_tick(30)
+	check(not on_host.is_moving() and on_host.cell == Vector2i(5, 3), "the held intent runs after the first step")
+	check_eq(host.sync.intents_accepted, 2, "both held and first intents are accepted")
+	var rejected_before: int = host.sync.intents_rejected
+	for i: int in 7:
+		_raw_intent(a, 200 + i, Vector2i(5 + i, 3), TDir.RIGHT, TMotion.WALK)
+	_tick(3)
+	check(host.sync.intents_rejected > rejected_before, "a burst beyond max_held_intents is rejected")
+	_settle(120)
+	check(on_host.cell.x <= 5 + 1 + host.sync.max_held_intents, "the burst never runs more steps than allowed")
+
+
+func _test_idle_room_reuse() -> void:
+	_setup(2)
+	var loads: Array[String] = []
+	host.sync.map_loader = func(id: String) -> TWorld:
+		loads.append(id)
+		return _make_world()
+	var a: Peer = _join(2, Vector2i(3, 3), "b")
+	_tick(20)
+	a.sync.set_local(a.world, "a", a.actor)
+	_tick(20)
+	check(not host.sync.room_ids().has("b") and host.sync.idle_room_ids().has("b"), "an empty room is kept idle")
+	a.sync.set_local(a.world, "b", a.actor)
+	_tick(20)
+	check_eq(loads, ["b"] as Array[String], "re-entering an idle room does not rebuild the map")
+	check(host.sync.room_ids().has("b"), "the idle room is active again")
+	a.sync.set_local(a.world, "a", a.actor)
+	host.sync.room_keep_ticks = 10
+	_tick(30)
+	check(not host.sync.idle_room_ids().has("b"), "idle rooms expire")

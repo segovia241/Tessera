@@ -72,6 +72,7 @@ var _connect_tick: int = 0
 var _polling: bool = false
 var _deferred_end: String = ""
 var _ping_packet := PackedByteArray([CHANNEL_SESSION, MSG_PING])
+var _expired: Array[int] = []
 
 
 static func reason_text(code: int) -> String:
@@ -240,10 +241,13 @@ func poll() -> void:
 	if state != ONLINE:
 		return
 	if not _kicks.is_empty():
-		for id: int in _kicks.keys():
+		for id: int in _kicks:
 			if tick >= _kicks[id]:
-				_kicks.erase(id)
-				_drop_peer(id)
+				_expired.append(id)
+		for id: int in _expired:
+			_kicks.erase(id)
+			_drop_peer(id)
+		_expired.clear()
 	if ping_interval_ticks > 0 and tick % ping_interval_ticks == 0:
 		if is_host:
 			for id: int in _last_heard:
@@ -251,13 +255,17 @@ func poll() -> void:
 		else:
 			send(AUTHORITY, _ping_packet, false)
 	if peer_timeout_ticks > 0:
-		for id: int in _last_heard.keys():
+		for id: int in _last_heard:
 			if tick - _last_heard[id] > peer_timeout_ticks:
-				if is_host:
-					_drop_peer(id)
-				else:
-					leave("connection lost")
-					return
+				_expired.append(id)
+		if not _expired.is_empty():
+			if not is_host:
+				_expired.clear()
+				leave("connection lost")
+				return
+			for id: int in _expired:
+				_drop_peer(id)
+			_expired.clear()
 
 
 func _setup(peer: MultiplayerPeer) -> void:
@@ -407,7 +415,13 @@ func _on_auth(id: int, data: PackedByteArray) -> void:
 
 
 func _on_authentication_failed(id: int) -> void:
-	if not is_host and id == AUTHORITY and state == CONNECTING:
+	if is_host:
+		_pending_names.erase(id)
+		_pending_appearances.erase(id)
+		_kicks.erase(id)
+		_last_heard.erase(id)
+		return
+	if id == AUTHORITY and state == CONNECTING:
 		_fail("handshake timed out")
 
 

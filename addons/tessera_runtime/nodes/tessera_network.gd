@@ -42,6 +42,9 @@ const APPEARANCE_EXTENSIONS: PackedStringArray = ["png", "webp", "jpg", "jpeg", 
 @export var use_upnp: bool = true
 ## Character sheet of other players. Empty uses the local player's sheet.
 @export var remote_sheet: Texture2D
+## Other map scenes players may be on while this one hosts. The host only loads maps listed here
+## (this map is always allowed); a player entering any other map is refused.
+@export_file("*.tscn", "*.scn") var shared_maps: PackedStringArray = PackedStringArray()
 ## Host or join from the command line arguments after "--" when the map starts.
 @export var command_line: bool = true
 
@@ -198,8 +201,13 @@ func remote_node(peer_id: int) -> TesseraActor:
 	return _remote_nodes.get(peer_id)
 
 
+func is_shared_map(p_map_id: String) -> bool:
+	return not p_map_id.is_empty() and (p_map_id == map_id() or shared_maps.has(p_map_id))
+
+
 func load_map_world(p_map_id: String) -> TWorld:
-	if not p_map_id.begins_with("res://") or not ResourceLoader.exists(p_map_id, "PackedScene"):
+	if not is_shared_map(p_map_id) or not p_map_id.begins_with("res://") \
+			or not ResourceLoader.exists(p_map_id, "PackedScene"):
 		return null
 	var packed := load(p_map_id) as PackedScene
 	if packed == null:
