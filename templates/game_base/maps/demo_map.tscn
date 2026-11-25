@@ -11,6 +11,8 @@
 [ext_resource type="Texture2D" path="res://assets/npc_purple.png" id="9_kgpyv"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_touch_pad.gd" id="10_tat56"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_network.gd" id="11_netw1"]
+[ext_resource type="Script" path="res://addons/tessera_runtime/ui/tessera_multiplayer_menu.gd" id="12_mpmen"]
+[ext_resource type="Script" path="res://addons/tessera_runtime/ui/tessera_name_tags.gd" id="13_ntags"]
 
 [node name="DemoMap" type="Node2D" unique_id=338050307]
 script = ExtResource("1_oeo4n")
@@ -63,3 +65,10 @@ script = ExtResource("10_tat56")
 
 [node name="Network" type="Node" parent="." unique_id=1554902817]
 script = ExtResource("11_netw1")
+
+[node name="NameTags" type="Node" parent="." unique_id=1432660931]
+script = ExtResource("13_ntags")
+
+[node name="MultiplayerMenu" type="CanvasLayer" parent="." unique_id=871203554]
+layer = 20
+script = ExtResource("12_mpmen")

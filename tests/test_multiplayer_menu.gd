@@ -1,0 +1,274 @@
+extends TTest
+
+const ROWS: PackedStringArray = [
+	"##########",
+	"#........#",
+	"#........#",
+	"#........#",
+	"#........#",
+	"##########",
+]
+const GAME := "multiplayer_menu_test"
+const TIMEOUT_MS := 5000
+
+
+func run() -> void:
+	var holder := Node.new()
+	root.add_child(holder)
+	var host_map: TesseraMap = _make_map("Town", Vector2i(1, 1), false)
+	var client_map: TesseraMap = _make_map("Town", Vector2i(4, 3), true)
+	for m: TesseraMap in [host_map, client_map]:
+		var side := Node.new()
+		holder.add_child(side)
+		side.add_child(m)
+	await process_frame
+	var host_menu := host_map.get_node("Menu") as TesseraMultiplayerMenu
+	var client_menu := client_map.get_node("Menu") as TesseraMultiplayerMenu
+	_check_closed_and_toggle(host_menu)
+	_check_layout(host_menu)
+	_check_offline_errors(host_menu)
+	await _check_session(host_map, client_map, host_menu, client_menu)
+	_check_invite_flow(host_menu)
+	holder.queue_free()
+	await process_frame
+
+
+func _make_tileset() -> TileSet:
+	var ts := TileSet.new()
+	ts.tile_size = Vector2i(16, 16)
+	ts.add_custom_data_layer()
+	ts.set_custom_data_layer_name(0, "blocked")
+	ts.set_custom_data_layer_type(0, TYPE_BOOL)
+	var img := Image.create(32, 16, false, Image.FORMAT_RGBA8)
+	var source := TileSetAtlasSource.new()
+	source.texture = ImageTexture.create_from_image(img)
+	source.texture_region_size = Vector2i(16, 16)
+	ts.add_source(source, 0)
+	source.create_tile(Vector2i(0, 0))
+	source.get_tile_data(Vector2i(0, 0), 0).set_custom_data("blocked", false)
+	source.create_tile(Vector2i(1, 0))
+	source.get_tile_data(Vector2i(1, 0), 0).set_custom_data("blocked", true)
+	return ts
+
+
+func _make_map(map_name: String, player_cell: Vector2i, show_local: bool) -> TesseraMap:
+	var map := TesseraMap.new()
+	map.name = map_name
+	var ground := TileMapLayer.new()
+	ground.tile_set = _make_tileset()
+	map.add_child(ground)
+	for y: int in ROWS.size():
+		for x: int in ROWS[y].length():
+			ground.set_cell(Vector2i(x, y), 0, Vector2i(1 if ROWS[y][x] == "#" else 0, 0))
+	var actors := Node2D.new()
+	actors.name = "Actors"
+	actors.y_sort_enabled = true
+	map.add_child(actors)
+	var player := TesseraPlayer.new()
+	player.name = "Player"
+	player.camera_follow = false
+	player.position = Vector2(player_cell.x * 16 + 8, player_cell.y * 16 + 16)
+	actors.add_child(player)
+	var net := TesseraNetwork.new()
+	net.name = "Network"
+	net.command_line = false
+	net.use_upnp = false
+	net.game_id = GAME
+	map.add_child(net)
+	var tags := TesseraNameTags.new()
+	tags.name = "NameTags"
+	tags.show_local = show_local
+	map.add_child(tags)
+	var menu := TesseraMultiplayerMenu.new()
+	menu.name = "Menu"
+	menu.remember_name = false
+	map.add_child(menu)
+	return map
+
+
+func _wait_until(done: Callable) -> bool:
+	var deadline: int = Time.get_ticks_msec() + TIMEOUT_MS
+	while Time.get_ticks_msec() < deadline:
+		await physics_frame
+		if done.call():
+			return true
+	return false
+
+
+func _key(code: Key) -> InputEventKey:
+	var ev := InputEventKey.new()
+	ev.physical_keycode = code
+	ev.keycode = code
+	ev.pressed = true
+	return ev
+
+
+func _check_closed_and_toggle(menu: TesseraMultiplayerMenu) -> void:
+	check(menu.network != null and menu.network.name == "Network", "menu finds the network of its map")
+	check(not menu.is_open() and not menu.overlay.visible, "menu starts closed")
+	check(menu.open_button.visible, "open button shown")
+	check_eq(menu.root_control.mouse_filter, Control.MOUSE_FILTER_IGNORE, "closed menu lets input through")
+	check_eq(menu.open_button.focus_mode, Control.FOCUS_NONE, "open button never takes keyboard focus")
+	check_eq(menu.mode(), TesseraMultiplayerMenu.Mode.OFFLINE, "offline mode")
+	var player: TesseraPlayer = menu.network.map.get_players()[0]
+	menu.open_button.pressed.emit()
+	check(menu.is_open() and not menu.open_button.visible, "open button opens the menu")
+	check(player.player_controller.locked, "player stands still while the menu is open")
+	menu.close_button.pressed.emit()
+	check(not menu.is_open(), "close button closes the menu")
+	check(not player.player_controller.locked, "player moves again after closing")
+	var toggle: InputEvent = _key(KEY_M)
+	if InputMap.has_action(menu.toggle_action):
+		var action := InputEventAction.new()
+		action.action = menu.toggle_action
+		action.pressed = true
+		toggle = action
+	menu._unhandled_input(toggle)
+	check(menu.is_open(), "toggle key opens the menu")
+	var cancel := InputEventAction.new()
+	cancel.action = &"ui_cancel"
+	cancel.pressed = true
+	menu._unhandled_input(cancel)
+	check(not menu.is_open(), "cancel closes the menu")
+	player.player_controller.locked = true
+	menu.open()
+	menu.close()
+	check(player.player_controller.locked, "a lock set by the game is kept")
+	player.player_controller.locked = false
+
+
+func _check_layout(menu: TesseraMultiplayerMenu) -> void:
+	check(menu.metrics != null and menu.root_control.theme != null, "runtime theme applied")
+	if menu.metrics == null:
+		return
+	check(menu.metrics.font_size >= menu.min_font_size, "text not smaller than the minimum")
+	check(menu.metrics.touch >= menu.metrics.font_size + 4, "touch rows taller than the text")
+	check(menu.metrics.touch >= ceili(48.0 * menu.metrics.dp), "touch target at least 48 dp")
+	for c: Control in [menu.host_button, menu.join_button, menu.leave_button, menu.copy_button, menu.name_field, menu.address_field]:
+		check(c.custom_minimum_size.y >= menu.metrics.touch, "%s tall enough to tap" % c.get_class())
+	var rtc: bool = menu.network.webrtc_available()
+	check_eq(menu.webrtc_note.visible, not rtc, "WebRTC note only without the plugin")
+	check_eq(menu.invite_host_button.visible, rtc, "invite host button follows WebRTC support")
+	check_eq(menu.invite_join_button.visible, rtc, "invite join button follows WebRTC support")
+
+
+func _check_offline_errors(menu: TesseraMultiplayerMenu) -> void:
+	menu.open()
+	menu.name_field.text = "  Host  "
+	menu.name_field.text_changed.emit(menu.name_field.text)
+	check_eq(menu.network.player_name, "Host", "name field sets the player name")
+	menu.port_field.text = "12"
+	menu.host_button.pressed.emit()
+	check(menu.status_is_error() and menu.status_text().contains("port"), "bad port explained")
+	check_eq(menu.mode(), TesseraMultiplayerMenu.Mode.OFFLINE, "bad port does not host")
+	menu.port_field.text = "47800"
+	menu.address_field.text = ""
+	menu.join_button.pressed.emit()
+	check(menu.status_is_error() and menu.status_text().contains("address"), "missing address explained")
+	check_eq(menu.mode(), TesseraMultiplayerMenu.Mode.OFFLINE, "missing address does not join")
+
+
+func _check_session(host_map: TesseraMap, client_map: TesseraMap, host_menu: TesseraMultiplayerMenu,
+		client_menu: TesseraMultiplayerMenu) -> void:
+	var host_net: TesseraNetwork = host_menu.network
+	var client_net: TesseraNetwork = client_menu.network
+	var host_tags := host_map.get_node("NameTags") as TesseraNameTags
+	var client_tags := client_map.get_node("NameTags") as TesseraNameTags
+	var port: int = 0
+	for attempt: int in 10:
+		host_menu.port_field.text = str(randi_range(41000, 60000))
+		host_menu.host_button.pressed.emit()
+		if host_net.is_host():
+			port = host_net.port
+			break
+	check(port > 0, "host button hosts with ENet")
+	if port == 0:
+		return
+	check_eq(host_menu.mode(), TesseraMultiplayerMenu.Mode.HOST_DIRECT, "host mode")
+	check(not host_menu.name_field.editable, "name locked while online")
+	check(host_menu.leave_button.is_visible_in_tree() and host_menu.leave_button.text == "Leave", "leave button shown")
+	check(not host_menu.host_button.is_visible_in_tree(), "host button hidden while online")
+	check(host_menu.host_info_label.text.contains("Port: %d" % port), "host info shows the port")
+	check(host_menu.host_info_label.text.contains("forwarded"), "host info explains port forwarding without UPnP")
+	check(host_menu.status_text().begins_with("Hosting"), "status says hosting")
+	check(host_menu.players_label.text.contains("Host (you)"), "player list shows the host")
+	check_eq(host_menu.open_button.text, "Players: 1", "open button shows the player count")
+	host_net.upnp_finished.emit(true, "203.0.113.7", "port mapped")
+	check(host_menu.host_info_label.text.contains("203.0.113.7:%d" % port), "UPnP result shows the public address")
+	host_net.upnp_finished.emit(false, "", "the router does not support UPnP")
+	check(host_menu.host_info_label.text.contains("Router: The router does not support UPnP."), "UPnP failure shown")
+	client_menu.open()
+	client_menu.name_field.text = "Guest"
+	client_menu.name_field.text_changed.emit("Guest")
+	client_menu.port_field.text = str(port)
+	client_menu.address_field.text = "127.0.0.1"
+	client_menu.join_button.pressed.emit()
+	check_eq(client_menu.mode(), TesseraMultiplayerMenu.Mode.JOIN_DIRECT, "join button starts joining")
+	check(client_menu.leave_button.text == "Cancel", "cancel while connecting")
+	var joined: bool = await _wait_until(func() -> bool:
+		return client_net.is_online() and not client_net.sync.is_waiting_snapshot() \
+			and host_tags.tag_count() == 1 and client_tags.tag_count() == 1)
+	check(joined, "client joins through the menu")
+	if not joined:
+		host_net.leave()
+		client_net.leave()
+		return
+	var id: int = client_net.session.local_peer_id()
+	var tag: Label = host_tags.tag_for(id)
+	check(tag != null and tag.text == "Guest", "host shows the guest's name tag")
+	check(tag != null and tag.get_parent() == host_net.remote_node(id), "name tag follows the remote character")
+	check(tag != null and tag.position.y < 0.0, "name tag sits above the character")
+	var host_tag: Label = client_tags.tag_for(TNetSession.AUTHORITY)
+	check(host_tag != null and host_tag.text == "Host", "guest shows the host's name tag")
+	check(host_tags.local_tag() == null, "no local tag unless asked")
+	var own: Label = client_tags.local_tag()
+	check(own != null and own.text == "Guest", "local tag when show_local is on")
+	check_eq(host_menu.status_text(), "Guest joined.", "host status announces the guest")
+	check(host_menu.players_label.text.contains("Guest"), "host player list has the guest")
+	check(client_menu.players_label.text.contains("Guest (you)") and client_menu.players_label.text.contains("Host"), "guest player list")
+	check_eq(client_menu.leave_button.text, "Leave", "leave once connected")
+	client_menu.leave_button.pressed.emit()
+	check_eq(client_menu.status_text(), "You left the session.", "guest status after leaving")
+	check_eq(client_menu.mode(), TesseraMultiplayerMenu.Mode.OFFLINE, "guest back offline")
+	check(client_menu.host_button.is_visible_in_tree() and client_menu.name_field.editable, "offline controls back")
+	check(client_tags.tag_count() == 0 and client_tags.local_tag() == null, "guest tags removed")
+	var gone: bool = await _wait_until(func() -> bool: return host_tags.tag_count() == 0)
+	check(gone, "host removes the tag when the guest leaves")
+	check_eq(host_menu.status_text(), "Guest left.", "host status says the guest left")
+	host_menu.leave_button.pressed.emit()
+	check_eq(host_menu.mode(), TesseraMultiplayerMenu.Mode.OFFLINE, "host back offline")
+	check_eq(host_menu.open_button.text, "Multiplayer", "open button back to its label")
+
+
+func _check_invite_flow(menu: TesseraMultiplayerMenu) -> void:
+	var net: TesseraNetwork = menu.network
+	var t := TNetWebRtcTransport.new()
+	t.is_host = true
+	net.transport = t
+	menu.refresh()
+	check_eq(menu.mode(), TesseraMultiplayerMenu.Mode.HOST_INVITE, "invite host mode")
+	check(menu.create_invite_button.is_visible_in_tree(), "create invite button for the host")
+	check(not menu.copy_button.is_visible_in_tree(), "no code to copy yet")
+	check(menu.in_title.text.contains("answer"), "host pastes an answer code")
+	net.invite_code_ready.emit("T1.invite")
+	check_eq(menu.out_field.text, "T1.invite", "invite code shown")
+	check(menu.copy_button.is_visible_in_tree() and not menu.out_field.editable, "invite code ready to copy")
+	check(menu.status_text().begins_with("Invite code ready"), "status says the invite is ready")
+	menu.copy_button.pressed.emit()
+	check(menu.status_text().begins_with("Code copied"), "copy reports success")
+	menu.in_field.text = ""
+	menu.submit_button.pressed.emit()
+	check(menu.status_is_error() and menu.status_text().contains("Paste"), "empty answer explained")
+	t.is_host = false
+	menu.out_field.text = ""
+	menu.refresh()
+	check_eq(menu.mode(), TesseraMultiplayerMenu.Mode.JOIN_INVITE, "invite join mode")
+	check(not menu.create_invite_button.is_visible_in_tree(), "joiner cannot create invites")
+	check(menu.in_title.text.contains("invite"), "joiner pastes the invite code")
+	net.invite_code_ready.emit("T1.answer")
+	check(menu.out_title.text.contains("host") and menu.status_text().begins_with("Answer code ready"), "answer code ready for the host")
+	menu.leave_button.pressed.emit()
+	check(net.transport == null, "leave closes the invite transport")
+	check_eq(menu.mode(), TesseraMultiplayerMenu.Mode.OFFLINE, "offline after cancelling invites")
+	check_eq(menu.status_text(), "Offline.", "status after cancelling")
+	menu.close()

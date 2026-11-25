@@ -183,6 +183,68 @@ Extend `TScreen`, build the layout in `_init(p_app)` (call `super(p_app)` first)
 `app.push_screen(TMyScreen.new(app))`. Add it to `tools/ui/capture.gd` and check both themes at
 phone and desktop sizes.
 
+## Runtime UI (in-game)
+
+`addons/tessera_ui/` is not shipped in game projects, so in-game menus live in
+`addons/tessera_runtime/ui/`, built from plain Godot controls and a small theme generated in code.
+Same rules as the app: no `_process`, labels change only on signals, interactive parts at least one
+touch target tall.
+
+| Path | Class | Purpose |
+|---|---|---|
+| `ui/t_runtime_theme.gd` | `TRuntimeTheme` | Metrics and `Theme` for in-game menus; variations `MenuTitle`, `MenuSection`, `MenuHint`, `MenuError` (Label), `MenuPrimaryButton`, `MenuDangerButton` (Button) |
+| `ui/tessera_multiplayer_menu.gd` | `TesseraMultiplayerMenu` | `CanvasLayer` (layer 20) with the host / join menu over a `TesseraNetwork` |
+| `ui/tessera_name_tags.gd` | `TesseraNameTags` | Name labels above player characters |
+
+### Sizing
+
+Games usually stretch a small viewport (`viewport` stretch mode, 256x192 in the template), so the UI
+is drawn in viewport pixels. `TRuntimeTheme.for_viewport(viewport, min_font_size)` computes
+`stretch = min(window / visible rect)` (in headless runs the window comes from the project's window
+size settings), `dp = device_scale / stretch` (viewport pixels per density-independent pixel;
+`device_scale` is `dpi / 160` on Android, the screen scale elsewhere), then:
+`font_size = max(min_font_size, 16 dp)`, `unit = font_size / 16`, `spacing = 8 unit`,
+`touch = max(48 dp, font_size + 2 spacing)`, `gutter = 16 unit`, `max_width = 520 unit`. On mobile
+`safe_margins` holds the display safe area converted to viewport pixels (left, top, right, bottom in
+`position` / `size`). The menu rebuilds the metrics only on the viewport's `size_changed`, so
+rotating a phone relayouts it once.
+
+### TesseraMultiplayerMenu
+
+- Built in `_init`: an internal `Root` control (`MOUSE_FILTER_IGNORE`) holding the corner
+  `open_button` (`FOCUS_NONE`, so Space / Enter keep reaching the game) and the `overlay` (scrim plus
+  a centered panel up to `max_width`, scrollable column). Only the overlay stops mouse and touch, and
+  it is hidden while closed.
+- `open()`, `close()`, `toggle()`, `is_open()`. Opening sets `TPlayerController.locked` on the local
+  player unless something else already locked it; closing restores it and releases GUI focus. The
+  toggle runs in `_unhandled_input` (`toggle_action`, or physical M when the action is missing), so
+  typing in a field never toggles; `ui_cancel` closes.
+- `mode()` is derived from the network, never stored: `HOST_DIRECT` / `JOIN_DIRECT` for an ENet
+  transport, `HOST_INVITE` / `JOIN_INVITE` for a WebRTC transport (`is_host`), `ONLINE` for a
+  session without transport (loopback, `start_with_peer`), else `OFFLINE`. `refresh()` sets every
+  visibility and text from it; it runs on each network signal and button, never per frame.
+- Actions, also callable by code: `host_direct()`, `join_direct()`, `host_invite()`, `join_invite()`,
+  `create_invite()`, `copy_code()` / `paste_code()` (`DisplayServer` clipboard), `submit_code()`,
+  `leave()`. Port and address are validated before calling the network.
+- Status: `status_changed` text is shown as a sentence and flagged as an error by wording
+  ("could not", "failed", "not valid", ...); `session_failed`, `session_ended`, `player_joined`,
+  `player_left`, `upnp_finished` and `invite_code_ready` write their own messages.
+  `status_text()` and `status_is_error()` expose it for tests.
+- The name field writes `TesseraNetwork.player_name` and is read-only while not offline.
+
+### TesseraNameTags
+
+Connects to `remote_player_spawned` / `remote_player_despawned` (and `session_started` /
+`session_ended` for the optional local tag). Each tag is a `Label` added as an internal child of the
+`TesseraActor`, above its frame (`sheet height / 4`, or the tile size) with `z_index` 16, sharing one
+`LabelSettings`. Moving with the character costs nothing beyond the parent transform. Names come from
+`TesseraNetwork.player_display_name(peer_id)` when the network has it, else
+`session.player_name_of(peer_id)`. `tag_for(peer_id)`, `local_tag()` and `tag_count()` are for tests.
+`TesseraNameTags.find_network(node)` (search under the closest `TesseraMap`) is shared with the menu.
+
+Test: `tests/run.sh test_multiplayer_menu` (two maps hosting and joining over ENet on 127.0.0.1
+through the menu buttons, name tags, invite flow with a fake WebRTC transport).
+
 ## Visual review
 
 ```

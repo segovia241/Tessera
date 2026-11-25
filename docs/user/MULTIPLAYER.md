@@ -103,3 +103,47 @@ player's game runs those on its own.
 - All players look the same (**Remote Sheet**).
 - Everybody must have the same maps: a player entering a map the host's game does not have waits
   forever.
+
+## The in-game multiplayer menu
+
+New projects also have a **MultiplayerMenu** node (`TesseraMultiplayerMenu`) and a **NameTags**
+node (`TesseraNameTags`) in `maps/demo_map.tscn`. Add both to any map scene to get the same menu
+there; they find the map's **Network** node by themselves.
+
+Players open the menu with the **Multiplayer** button in the top-right corner (it works with touch
+and the mouse), the **M** key or the gamepad's Back button (the `multiplayer_menu` input action in
+**Project Settings > Input Map**). **Close** or Escape hides it. While the menu is open the player
+stands still; when it is closed it does not take any input from the game.
+
+In the menu:
+
+- **Your name**: the name other players see. The game remembers it for the next time.
+- **Direct connection**: **Host** opens the port shown in the **Port** field. While hosting, the menu
+  lists this device's addresses (for players on the same network) and the port, and then the
+  router's answer: the internet address to send to friends, or why the router did not open the port.
+  To join, type the host's address (`192.168.1.20` or `203.0.113.7:47800`) and press **Join**.
+- **Invite codes**: **Host with invite codes**, then **Create an invite code** for each friend,
+  **Copy** it and send it. Paste the friend's answer code and press **Submit**. A friend presses
+  **Join with an invite code**, pastes the invite (**Paste** or the keyboard) and presses **Submit**;
+  their game shows an answer code to **Copy** and send back. Without the `webrtc-native` plugin this
+  part shows a short explanation instead of the buttons.
+- The line under the title says what is happening and, in red, what went wrong.
+- **Leave** ends the session (**Cancel** while still connecting). The button in the corner shows
+  how many players are in the session.
+
+The name of every other player floats above their character. On **NameTags** you can also show your
+own name (**Show Local**), and change the text size, colors and maximum width.
+
+Settings of **MultiplayerMenu**:
+
+| Setting | Meaning |
+|---|---|
+| **Network** | The network node to use. Empty: the map's first `TesseraNetwork` |
+| **Toggle Action** | Input action that opens and closes the menu. If the action does not exist, the M key does |
+| **Show Open Button** | Show the corner button (keep it on for touch screens) |
+| **Min Font Size** | Smallest text size, in pixels of the game screen |
+| **Remember Name** | Save the player's name in `user://tessera_player.cfg` |
+
+The menu fits the game's own resolution: on a small pixel-art screen such as 256x192 the text is 8
+pixels tall and buttons stay big enough to tap. It also stays inside the phone's safe area (notches
+and rounded corners), in portrait and landscape.

@@ -24,6 +24,7 @@ Godot editor.
 | `addons/tessera_runtime/core/` | Pure grid logic (`RefCounted`, no nodes): directions, map grid, collision rules, actors, motion tables, world tick | yes |
 | `addons/tessera_runtime/nodes/` | Scene nodes that wrap the core: `TesseraMap`, `TesseraActor`, `TesseraPlayer`, `TesseraNetwork`, input | yes |
 | `addons/tessera_runtime/net/` | Multiplayer: transports, session, actor replication | yes |
+| `addons/tessera_runtime/ui/` | In-game UI built from plain controls: runtime theme (`TRuntimeTheme`), `TesseraMultiplayerMenu`, `TesseraNameTags` | yes |
 | `addons/tessera_ui/` | UI component library and theme of the app | no |
 | `app/` | The Tessera application: project manager and editor shell | no |
 | `templates/game_base/` | Files copied into each new game project | is the project |
