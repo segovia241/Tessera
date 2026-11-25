@@ -143,7 +143,17 @@ and `DisplayServer.screen_get_scale()` elsewhere. It runs on start, on `size_cha
 - Registry `user://projects.json`: `{"version": 1, "projects": [{name, path, last_opened}]}`.
   `list_projects()` (newest first, skips folders that disappeared), `register`, `touch`, `forget`,
   `find_project`.
+- If a copy or `project.godot` write fails, `create_project` removes what it wrote: the folder when
+  the call created it, or only its contents when it already existed empty. Retrying is never blocked
+  by a half-made project.
 - `delete_project(path)` only deletes folders that contain `project.godot`.
+- Symbolic links are never followed. `delete_dir` / `clear_dir` remove a link itself (to a file, a
+  folder or nothing) and leave its target untouched, so deleting a project whose
+  `addons/tessera_runtime` is linked (the `docs/dev/CORE.md` workflow) keeps the real runtime.
+  `copy_dir` and the zip export skip links: a project with a linked runtime exports without it, so
+  replace the link with a real copy before exporting.
+- `zip_dir` fails with the read or write error when a file cannot be read, instead of storing it
+  empty.
 - `export_zip(project, zip)` writes the project under a top folder named after it, without `.godot`.
   `default_zip_path` uses Downloads on desktop and `user://exports` on mobile.
 - `default_projects_dir()`: `Documents/TesseraProjects` on desktop, `user://projects` on Android/iOS.

@@ -93,6 +93,7 @@ func create_project(project_name: String, parent_dir: String, overlays: Array = 
 	if not last_error.is_empty():
 		return {}
 	var dest := destination_for(project_name, parent_dir)
+	var created := not DirAccess.dir_exists_absolute(dest)
 	var err := DirAccess.make_dir_recursive_absolute(dest)
 	if err != OK:
 		last_error = "Could not create the folder (%s)." % error_string(err)
@@ -104,12 +105,21 @@ func create_project(project_name: String, parent_dir: String, overlays: Array = 
 		err = copy_source(String(pair[0]), target)
 		if err != OK:
 			last_error = "Could not copy %s (%s)." % [pair[0], error_string(err)]
+			_discard_partial(dest, created)
 			return {}
 	err = write_project_name(dest.path_join("project.godot"), project_name.strip_edges())
 	if err != OK:
 		last_error = "Could not write project.godot (%s)." % error_string(err)
+		_discard_partial(dest, created)
 		return {}
 	return register(dest, project_name.strip_edges())
+
+
+static func _discard_partial(dest: String, created: bool) -> void:
+	if created:
+		delete_dir(dest)
+	else:
+		clear_dir(dest)
 
 
 func copy_source(res_dir: String, target_dir: String) -> Error:
@@ -135,6 +145,8 @@ static func copy_dir(from_dir: String, to_dir: String) -> Error:
 	if err != OK:
 		return err
 	for file: String in dir.get_files():
+		if dir.is_link(file):
+			continue
 		var bytes := FileAccess.get_file_as_bytes(from_dir.path_join(file))
 		if bytes.is_empty() and FileAccess.get_open_error() != OK:
 			return FileAccess.get_open_error()
@@ -144,7 +156,7 @@ static func copy_dir(from_dir: String, to_dir: String) -> Error:
 		out.store_buffer(bytes)
 		out.close()
 	for sub: String in dir.get_directories():
-		if sub in SKIPPED_DIRS:
+		if sub in SKIPPED_DIRS or dir.is_link(sub):
 			continue
 		err = copy_dir(from_dir.path_join(sub), to_dir.path_join(sub))
 		if err != OK:
@@ -283,6 +295,13 @@ func delete_project(path: String) -> Error:
 
 
 static func delete_dir(path: String) -> Error:
+	var err := clear_dir(path)
+	if err != OK:
+		return err
+	return DirAccess.remove_absolute(path)
+
+
+static func clear_dir(path: String) -> Error:
 	var dir := DirAccess.open(path)
 	if dir == null:
 		return DirAccess.get_open_error()
@@ -292,10 +311,14 @@ static func delete_dir(path: String) -> Error:
 		if err != OK:
 			return err
 	for sub: String in dir.get_directories():
-		var err := delete_dir(path.path_join(sub))
+		var err: Error
+		if dir.is_link(sub):
+			err = DirAccess.remove_absolute(path.path_join(sub))
+		else:
+			err = delete_dir(path.path_join(sub))
 		if err != OK:
 			return err
-	return DirAccess.remove_absolute(path)
+	return OK
 
 
 func export_zip(project_path: String, zip_path: String) -> Error:
@@ -335,13 +358,25 @@ static func _zip_add(packer: ZIPPacker, dir_path: String, prefix: String) -> Err
 		return DirAccess.get_open_error()
 	dir.include_hidden = true
 	for file: String in dir.get_files():
+		if dir.is_link(file):
+			continue
+		var source := FileAccess.open(dir_path.path_join(file), FileAccess.READ)
+		if source == null:
+			return FileAccess.get_open_error()
+		var bytes := source.get_buffer(source.get_length())
+		var read_err := source.get_error()
+		source.close()
+		if read_err != OK and read_err != ERR_FILE_EOF:
+			return read_err
 		var err := packer.start_file(prefix.path_join(file) if not prefix.is_empty() else file)
 		if err != OK:
 			return err
-		packer.write_file(FileAccess.get_file_as_bytes(dir_path.path_join(file)))
+		err = packer.write_file(bytes)
 		packer.close_file()
+		if err != OK:
+			return err
 	for sub: String in dir.get_directories():
-		if sub in SKIPPED_DIRS:
+		if sub in SKIPPED_DIRS or dir.is_link(sub):
 			continue
 		var err := _zip_add(packer, dir_path.path_join(sub), prefix.path_join(sub) if not prefix.is_empty() else sub)
 		if err != OK:
