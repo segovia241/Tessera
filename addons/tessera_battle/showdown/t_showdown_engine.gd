@@ -43,7 +43,8 @@ static func release_caches() -> void:
 		for dex: Variant in (dexes as Dictionary).values():
 			if dex is PSModdedDex:
 				_break_dex_cycles(dex as PSModdedDex)
-	PSDexMod._static_init()
+	PSDexMod.dexes = {}
+	PSDexMod.Dex = null
 	PSDexBridge.release()
 	BattleDex.clear_cache()
 	BattleDexSchema.release()
@@ -74,6 +75,7 @@ static func showdown_format_id(battle_format: String, mega_rayquaza: bool = true
 
 
 static func pack_team(team: String) -> String:
+	_ensure_dex()
 	var text: String = team.strip_edges()
 	if text.is_empty():
 		push_error("TShowdownEngine: empty team")
@@ -83,8 +85,14 @@ static func pack_team(team: String) -> String:
 	return JS.string(PSTeamsMod.Teams.pack(PSTeamsMod.Teams.call("import", text)))
 
 
+static func _ensure_dex() -> void:
+	if PSDexMod.Dex == null:
+		PSDexMod._static_init()
+
+
 func start(battle_format: String, teams: Dictionary[String, String], seed_text: String = "", options: Dictionary = {}) -> void:
 	close()
+	_ensure_dex()
 	format = battle_format
 	showdown_format = showdown_format_id(battle_format, bool(options.get("mega_rayquaza", true)))
 	battle_seed = seed_text if not seed_text.is_empty() else random_seed()
@@ -141,11 +149,53 @@ func close() -> void:
 	if _stream.message.is_connected(_on_message):
 		_stream.message.disconnect(_on_message)
 	if _stream.battle != null:
-		_stream.battle.destroy()
+		var battle: PSBattle = _stream.battle
+		var owned: Array[Object] = _battle_objects(battle)
+		battle.destroy()
 		_stream.battle = null
+		_clear_objects(owned)
 	_stream = null
 	_closed_log = battle_log
 	requests.clear()
+
+
+static func _owned_by_battle(object: Object) -> bool:
+	return object is PSBattle or object is PSSide or object is PSPokemon or object is PSBattleActions \
+		or object is PSField or object is PSBattleQueue
+
+
+static func _battle_objects(battle: PSBattle) -> Array[Object]:
+	var owned: Dictionary[int, Object] = {}
+	var pending: Array = [battle]
+	while not pending.is_empty():
+		var value: Variant = pending.pop_back()
+		if value is Array:
+			pending.append_array(value as Array)
+		elif value is Dictionary:
+			pending.append_array((value as Dictionary).values())
+		elif value is Object and is_instance_valid(value) and _owned_by_battle(value as Object):
+			var object: Object = value
+			if owned.has(object.get_instance_id()):
+				continue
+			owned[object.get_instance_id()] = object
+			for property: Dictionary in object.get_property_list():
+				if int(property["usage"]) & PROPERTY_USAGE_SCRIPT_VARIABLE:
+					pending.append(object.get(property["name"]))
+	return owned.values()
+
+
+static func _clear_objects(objects: Array[Object]) -> void:
+	for object: Object in objects:
+		for property: Dictionary in object.get_property_list():
+			if not (int(property["usage"]) & PROPERTY_USAGE_SCRIPT_VARIABLE):
+				continue
+			match int(property["type"]):
+				TYPE_NIL, TYPE_OBJECT:
+					object.set(property["name"], null)
+				TYPE_DICTIONARY:
+					object.set(property["name"], {})
+				TYPE_ARRAY:
+					object.set(property["name"], [])
 
 
 func _run() -> void:
