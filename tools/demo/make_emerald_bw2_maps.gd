@@ -51,6 +51,7 @@ const ROUTE_PEOPLE := [["Youngster", "youngster", Vector2i(15, 8), TDir.UP, 0], 
 var _lib: MeshLibrary
 var _items: Dictionary
 var _autotile: Dictionary
+var _steps: Dictionary
 var _ground: Dictionary[Vector2i, String] = {}
 var _height: Dictionary[Vector2i, int] = {}
 var _objects: Dictionary[Vector2i, String] = {}
@@ -67,6 +68,7 @@ func _init() -> void:
 		_lib = load(LIB)
 		_items = _lib.get_meta(&"tessera_items")
 		_autotile = _lib.get_meta(&"tessera_autotile")
+		_steps = _lib.get_meta(&"tessera_steps")
 		_save(_town(_layout(args[1], "LittlerootTown")), "res://maps/villa_raiz.tscn")
 		_save(_route(_layout(args[1], "Route101")), "res://maps/ruta_101.tscn")
 	else:
@@ -152,7 +154,7 @@ func _town(bytes: PackedByteArray) -> TesseraMap3D:
 	for pair: Array in TOWN_ROADS:
 		_rect(pair[0], pair[1], "path")
 	for pair: Array in TOWN_POND:
-		_rect(pair[0], pair[1], "lake")
+		_rect(pair[0], pair[1], "pond")
 	_rect(TOWN_GARDEN[0], TOWN_GARDEN[1], "flowers")
 	for pair: Array in TOWN_BEDS:
 		_rect(pair[0], pair[1], "flowers")
@@ -208,7 +210,7 @@ func _route(bytes: PackedByteArray) -> TesseraMap3D:
 			elif tile in M_TREES:
 				trees.append(c)
 			elif tile in M_CLEARING:
-				_ground[c] = "path" if y <= 1 else "lake"
+				_ground[c] = "path" if y <= 1 else "pond"
 	for x: int in range(ROUTE_SLOPE[0], ROUTE_SLOPE[1] + 1):
 		var c := Vector2i(x, ROUTE_SLOPE_ROW) + m
 		_ground[c] = "grass"
@@ -246,9 +248,12 @@ func _joins(c: Vector2i, key: String, level: int) -> bool:
 
 func _ground_item(c: Vector2i) -> int:
 	var key: String = _ground[c]
+	var level: int = _height[c]
+	if _steps.has(key):
+		var high: int = TAutotile47.mask_of(c, func(n: Vector2i) -> bool: return _height.has(n) and _height[n] >= level)
+		return (_steps[key] as PackedInt32Array)[TAutotile47.piece(high)]
 	if not _autotile.has(key):
 		return _items[key]
-	var level: int = _height[c]
 	var mask: int = TAutotile47.mask_of(c, func(n: Vector2i) -> bool: return _joins(n, key, level))
 	return (_autotile[key] as PackedInt32Array)[TAutotile47.piece(mask)]
 

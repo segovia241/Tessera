@@ -15,6 +15,9 @@ extends Node3D
 ##   layer of 2D maps: any item in a column blocks the cell, and an item tagged "free" clears it. It is
 ##   hidden while the game runs.
 ## Obstacles block the cells whose centers are inside their shapes.
+## - Ponds: ground items tagged "pond" are drawn over by pond water (TPondWater3D): one mesh with a round
+##   shore, waves and, in game, the reflection of the scene. The terrain library's "tessera_pond" metadata
+##   sets the grass texture of the shore ("ground"), the shore "radius" and the "reflection" amount.
 ## TesseraActor3D nodes below this node are registered when the map starts.
 
 signal map_ready
@@ -51,12 +54,17 @@ var world: TWorld
 var camera: Camera3D
 
 var _heights: PackedFloat32Array = PackedFloat32Array()
+var _ponds: Dictionary[Vector2i, Vector2] = {}
+var _water: MeshInstance3D
+var _reflection: TWaterReflection3D
 var _actor_nodes: Array[TesseraActor3D] = []
 var _players: Array[TesseraActor3D] = []
 
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
+		build_grid()
+		build_water()
 		return
 	TLocale.load_once()
 	build()
@@ -67,6 +75,7 @@ func build() -> void:
 	var col: GridMap = find_collision_map()
 	if col != null and not show_collision_in_game:
 		col.visible = false
+	build_water()
 	world = TWorld.new(grid, world_seed)
 	world.players_pass_through = TWorld.project_players_pass_through()
 	var nodes: Array[TesseraActor3D] = []
@@ -110,6 +119,7 @@ func build_grid() -> TMapGrid:
 	if cells.is_empty():
 		area = Rect2i(0, 0, 1, 1)
 	var g := TMapGrid.new(area.size, 16, area.position, default_elevation)
+	_ponds.clear()
 	_heights.resize(area.size.x * area.size.y)
 	_heights.fill(0.0)
 	var top_level := PackedInt32Array()
@@ -142,6 +152,10 @@ func build_grid() -> TMapGrid:
 				ramp = true
 			elif TBehavior.from_value(tag) != TBehavior.NORMAL:
 				behavior = TBehavior.from_value(tag)
+		if item_tags(lib.get_item_name(item)).has("pond"):
+			_ponds[c] = Vector2(cell.y * unit.y + top, unit.y - top)
+		else:
+			_ponds.erase(c)
 		if ramp:
 			_heights[i] = (cell.y + 0.5) * unit.y
 			g.set_cell(c, false, TMapGrid.ELEVATION_TRANSITION, behavior)
@@ -154,6 +168,37 @@ func build_grid() -> TMapGrid:
 			var c := Vector2i(i % area.size.x, i / area.size.x) + area.position
 			g.set_cell(c, true, g.elevation_at(c), g.behavior_at(c))
 	return g
+
+
+func build_water() -> void:
+	if _water != null:
+		_water.queue_free()
+		_water = null
+	if _reflection != null:
+		_reflection.queue_free()
+		_reflection = null
+	if _ponds.is_empty():
+		return
+	var gm: GridMap = find_grid_map()
+	var info: Dictionary = gm.mesh_library.get_meta(&"tessera_pond", {}) if gm.mesh_library != null else {}
+	var radius: float = info.get("radius", TPondWater3D.RADIUS)
+	var mat: ShaderMaterial = TPondWater3D.material(info.get("ground") as Texture2D, radius)
+	_water = MeshInstance3D.new()
+	_water.mesh = TPondWater3D.mesh(_ponds, radius)
+	_water.material_override = mat
+	_water.layers = TWaterReflection3D.GROUND_LAYER
+	_water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(_water, false, Node.INTERNAL_MODE_BACK)
+	var amount: float = info.get("reflection", 0.0)
+	if amount > 0.0 and not Engine.is_editor_hint() and is_inside_tree():
+		_reflection = TWaterReflection3D.new()
+		_reflection.height = _ponds.values()[0].x + TPondWater3D.LIFT / TPondWater3D.UNIT
+		_reflection.materials[mat] = amount
+		add_child(_reflection, false, Node.INTERNAL_MODE_BACK)
+
+
+func get_ponds() -> Dictionary[Vector2i, Vector2]:
+	return _ponds
 
 
 static func item_tags(item_name: String) -> PackedStringArray:

@@ -3,6 +3,15 @@ extends SceneTree
 const TILES := "res://assets/bw2/tiles3d/"
 const PROPS := "res://assets/bw2/campo/props/"
 const SHADER := "res://addons/tessera_runtime/maps/t_tile_3d.gdshader"
+const SHADER_TWO_SIDED := "res://addons/tessera_runtime/maps/t_tile_3d_two_sided.gdshader"
+const MODEL_SHADERS := "res://addons/tessera_runtime/maps/t_model_3d%s.gdshader"
+const GL_CLAMP := 33071
+const GL_MIRROR := 33648
+const STEP_KEYS: Array[String] = ["grass", "tall_grass", "flowers", "forest_grass", "mountain"]
+const TOP_INSET := 10.0
+const LIP_INSET := 5.0
+const LIP_DROP := 4.0
+const CHAMFER := 6.0
 const OUT_LIB := "res://tilesets/bw2_tiles3d.res"
 const OUT_COLLISION := "res://tilesets/collision_3d.tres"
 const PX := 16.0
@@ -87,28 +96,39 @@ var _groups: Dictionary = {}
 var _next_id: int = 0
 var _pieces: PackedInt32Array
 var _autotile: Dictionary = {}
+var _steps: Dictionary = {}
+var _shader_two_sided: Shader
 
 
 func _init() -> void:
 	_shader = load(SHADER)
+	_shader_two_sided = load(SHADER_TWO_SIDED)
 	_pieces = TAutotile47.masks()
 	var lib := MeshLibrary.new()
 	for def: Dictionary in GROUND:
 		_add_ground(lib, def)
+	for def: Dictionary in GROUND:
+		if def.key in STEP_KEYS:
+			_add_steps(lib, def)
+	_add_item(lib, "pond", "Pond [water pond]", _build(func(b: Dictionary) -> void:
+		_top(b, _mat("arena.png", MAP_TOP), 0.5)
+		_sides(b, _mat("_pared.png", MAP_SIDE), 0.0, 0.5)))
 	_add_item(lib, "wall", "Cliff wall", _build(func(b: Dictionary) -> void:
 		_sides(b, _mat("_pared.png", MAP_SIDE), 0.0, 1.0)))
 	_add_item(lib, "stairs", "Stairs [ramp]", _build(func(b: Dictionary) -> void:
-		_ramp(b, _mat("_escalon.png", MAP_UV), _mat("_pared.png", MAP_SIDE))))
+		_ramp(b, _mat("_escalon.png", MAP_UV, 1, 0.0, true), _mat("_pared.png", MAP_SIDE, 1, 0.0, true))))
 	_add_item(lib, "tile_stairs", "Tile stairs [ramp]", _build(func(b: Dictionary) -> void:
-		_ramp(b, _mat("baldosa_escalon.png", MAP_UV), _mat("baldosa_pared.png", MAP_SIDE))))
+		_ramp(b, _mat("baldosa_escalon.png", MAP_UV, 1, 0.0, true), _mat("baldosa_pared.png", MAP_SIDE, 1, 0.0, true))))
 	_add_item(lib, "grass_slope", "Grass slope [ramp]", _build(func(b: Dictionary) -> void:
-		_ramp(b, _mat("hierba.png", MAP_TOP), _mat("_pared.png", MAP_SIDE))))
+		_ramp(b, _mat("hierba.png", MAP_TOP, 1, 0.0, true), _mat("_pared.png", MAP_SIDE, 1, 0.0, true))))
 	_add_item(lib, "path_slope", "Path slope [ramp]", _build(func(b: Dictionary) -> void:
-		_ramp(b, _mat("camino.png", MAP_TOP), _mat("_pared.png", MAP_SIDE))))
+		_ramp(b, _mat("camino.png", MAP_TOP, 1, 0.0, true), _mat("_pared.png", MAP_SIDE, 1, 0.0, true))))
 	for def: Dictionary in OBJECTS:
 		_add_object(lib, def)
 	lib.set_meta(&"tessera_items", _ids)
 	lib.set_meta(&"tessera_autotile", _autotile)
+	lib.set_meta(&"tessera_steps", _steps)
+	lib.set_meta(&"tessera_pond", {"ground": load(TILES + "hierba.png"), "radius": 8.0, "reflection": 0.55})
 	ResourceSaver.save(lib, OUT_LIB)
 	print("saved ", OUT_LIB, " with ", lib.get_item_list().size(), " items")
 	ResourceSaver.save(_collision_library(), OUT_COLLISION)
@@ -135,12 +155,12 @@ func _collision_library() -> MeshLibrary:
 	return lib
 
 
-func _mat(png: String, mapping: int, frames: int = 1, fps: float = 0.0) -> ShaderMaterial:
-	var key: String = "%s/%d/%d/%s" % [png, mapping, frames, fps]
+func _mat(png: String, mapping: int, frames: int = 1, fps: float = 0.0, two_sided: bool = false) -> ShaderMaterial:
+	var key: String = "%s/%d/%d/%s/%s" % [png, mapping, frames, fps, two_sided]
 	if _materials.has(key):
 		return _materials[key]
 	var m := ShaderMaterial.new()
-	m.shader = _shader
+	m.shader = _shader_two_sided if two_sided else _shader
 	m.set_shader_parameter("tex", load(TILES + png))
 	m.set_shader_parameter("mapping", mapping)
 	m.set_shader_parameter("frames", frames)
@@ -172,14 +192,8 @@ func _tool(b: Dictionary, m: Material) -> SurfaceTool:
 	return b[m]
 
 
-func _shade(n: Vector3) -> Color:
-	if n.y > 0.5:
-		return Color.WHITE
-	if n.z > 0.5:
-		return Color(0.86, 0.86, 0.86)
-	if n.z < -0.5:
-		return Color(0.7, 0.7, 0.7)
-	return Color(0.78, 0.78, 0.78)
+func _shade(_n: Vector3) -> Color:
+	return Color.WHITE
 
 
 func _quad(b: Dictionary, m: Material, p: Array, uv: Array) -> void:
@@ -245,6 +259,138 @@ func _add_ground(lib: MeshLibrary, def: Dictionary) -> void:
 	_ids[def.key] = _ids["%s/255" % def.key]
 
 
+func _add_steps(lib: MeshLibrary, def: Dictionary) -> void:
+	var ids := PackedInt32Array()
+	for mask: int in _pieces:
+		if mask == 255:
+			ids.append(_ids[def.key])
+			continue
+		var label: String = "%s step %s" % [def.name.get_slice(" [", 0), _mask_label(mask)]
+		if def.name.contains("["):
+			label += " [" + def.name.get_slice("[", 1)
+		var key: String = "%s_step/%d" % [def.key, mask]
+		_add_item(lib, key, label, _step_mesh(def, mask))
+		ids.append(_ids[key])
+	_steps[def.key] = ids
+
+
+func _ds(x: float, y: float, z: float) -> Vector3:
+	return Vector3(x / PX - 0.5, y / PX, z / PX - 0.5)
+
+
+func _step_mesh(def: Dictionary, mask: int) -> ArrayMesh:
+	var corners: Array[Vector3] = [Vector3(0, 16, 0), Vector3(16, 16, 0), Vector3(16, 16, 16), Vector3(0, 16, 16)]
+	var normals: Array[Vector3] = [Vector3(0, 0, -1), Vector3(1, 0, 0), Vector3(0, 0, 1), Vector3(-1, 0, 0)]
+	var side_bits: Array[int] = [TAutotile47.N, TAutotile47.E, TAutotile47.S, TAutotile47.W]
+	var corner_bits: Array[int] = [TAutotile47.NW, TAutotile47.NE, TAutotile47.SE, TAutotile47.SW]
+	var edge: Array[bool] = []
+	for l: int in 4:
+		edge.append(mask & side_bits[l] == 0)
+	var poli: Array[Vector3] = []
+	for k: int in 4:
+		var v: Vector3 = corners[k]
+		for l: int in [(k + 3) % 4, k]:
+			if edge[l]:
+				v -= normals[l] * TOP_INSET
+		poli.append(v)
+	var contour: Array[Vector3] = []
+	var nooks: Array[int] = []
+	for k: int in 4:
+		var n1: Vector3 = normals[(k + 3) % 4]
+		var n2: Vector3 = normals[k]
+		if not edge[(k + 3) % 4] and not edge[k] and mask & corner_bits[k] == 0:
+			nooks.append(k)
+			contour.append(corners[k] - n2 * TOP_INSET)
+			contour.append(corners[k] - n1 * TOP_INSET)
+		else:
+			contour.append(poli[k])
+	var cornice: String = def.get("cornice", "_cornisa.png")
+	var low: String = "_pared_baja.png"
+	var b: Dictionary = {}
+	var top_mat: ShaderMaterial = _mat(def.top, MAP_TOP, def.get("frames", 1), def.get("fps", 0.0))
+	var floor_corners: Array[Vector3] = []
+	for v: Vector3 in corners:
+		floor_corners.append(Vector3(v.x, 0, v.z))
+	_fan(b, top_mat, floor_corners, 0.0)
+	_fan(b, top_mat, contour, 0.0)
+	for layer: Array in def.get("layers", []):
+		_fan(b, _mat(layer[0], MAP_TOP, layer[2], layer[3]), contour, layer[1])
+	var drop := Vector3(0, LIP_DROP, 0)
+	for l: int in 4:
+		if not edge[l]:
+			continue
+		var n: Vector3 = normals[l]
+		var a: Vector3 = corners[l]
+		var c: Vector3 = corners[(l + 1) % 4]
+		var la: Vector3 = a - n * LIP_INSET - drop
+		var lb: Vector3 = c - n * LIP_INSET - drop
+		var pa := Vector3(a.x, 0, a.z)
+		var pb := Vector3(c.x, 0, c.z)
+		if edge[(l + 3) % 4]:
+			la -= normals[(l + 3) % 4] * LIP_INSET
+			pa -= normals[(l + 3) % 4] * CHAMFER
+		if edge[(l + 1) % 4]:
+			lb -= normals[(l + 1) % 4] * LIP_INSET
+			pb -= normals[(l + 1) % 4] * CHAMFER
+		var along_x: bool = n.z != 0
+		_strip(b, cornice, poli[l], poli[(l + 1) % 4], la, lb, along_x, n)
+		_strip(b, low, la, lb, pa, pb, along_x, n)
+	for k: int in 4:
+		var n1: Vector3 = normals[(k + 3) % 4]
+		var n2: Vector3 = normals[k]
+		var corner: Vector3 = corners[k]
+		if edge[(k + 3) % 4] and edge[k]:
+			var top: Vector3 = corner - (n1 + n2) * LIP_INSET - drop
+			var foot := Vector3(corner.x, 0, corner.z)
+			_strip(b, low, top, top, foot - n2 * CHAMFER, foot - n1 * CHAMFER, true, n1 + n2)
+	for k: int in nooks:
+		var n1: Vector3 = normals[(k + 3) % 4]
+		var n2: Vector3 = normals[k]
+		var corner: Vector3 = corners[k]
+		var m1: Vector3 = corner - n2 * LIP_INSET - drop
+		var m2: Vector3 = corner - n1 * LIP_INSET - drop
+		var foot := Vector3(corner.x, 0, corner.z)
+		_strip(b, cornice, corner - n2 * TOP_INSET, corner - n1 * TOP_INSET, m1, m2, true, -(n1 + n2))
+		_strip(b, low, m1, m2, foot, foot, true, -(n1 + n2))
+	return _finish(b)
+
+
+func _fan(b: Dictionary, m: Material, contour: Array[Vector3], lift: float) -> void:
+	for i: int in range(1, contour.size() - 1):
+		_tri(b, m, [contour[0], contour[i], contour[i + 1]], [Vector2.ZERO, Vector2.ZERO, Vector2.ZERO], Vector3.UP, lift)
+
+
+func _strip(b: Dictionary, png: String, ta: Vector3, tb: Vector3, ba: Vector3, bb: Vector3, along_x: bool, out: Vector3) -> void:
+	var rows: float = load(TILES + png).get_height() - 0.01
+	var m: ShaderMaterial = _mat(png, MAP_UV)
+	var u := func(v: Vector3) -> float: return v.x if along_x else v.z
+	var want: Vector3 = out.normalized() + Vector3.UP
+	_tri(b, m, [ta, tb, bb], [Vector2(u.call(ta), 0), Vector2(u.call(tb), 0), Vector2(u.call(bb), rows)], want, 0.0)
+	_tri(b, m, [ta, bb, ba], [Vector2(u.call(ta), 0), Vector2(u.call(bb), rows), Vector2(u.call(ba), rows)], want, 0.0)
+
+
+func _tri(b: Dictionary, m: Material, ds: Array, texels: Array, want: Vector3, lift: float) -> void:
+	var p: Array[Vector3] = []
+	for v: Vector3 in ds:
+		p.append(_ds(v.x, v.y + lift, v.z))
+	var uv: Array[Vector2] = []
+	for t: Vector2 in texels:
+		uv.append(t / PX)
+	var n: Vector3 = (p[2] - p[0]).cross(p[1] - p[0])
+	if n.length() < 0.000001:
+		return
+	if n.dot(want) < 0.0:
+		p = [p[0], p[2], p[1]]
+		uv = [uv[0], uv[2], uv[1]]
+		n = -n
+	var st: SurfaceTool = _tool(b, m)
+	for i: int in 3:
+		st.set_color(Color.WHITE)
+		st.set_normal(n.normalized())
+		st.set_uv(uv[i])
+		st.add_vertex(p[i])
+
+
 func _mask_label(mask: int) -> String:
 	var parts := PackedStringArray()
 	for pair: Array in [[TAutotile47.N, "N"], [TAutotile47.E, "E"], [TAutotile47.S, "S"], [TAutotile47.W, "W"]]:
@@ -283,11 +429,11 @@ func _add_object(lib: MeshLibrary, def: Dictionary) -> void:
 	var th: float = tex.get_height() / PX
 	var h: float = def.get("height", tex.get_height()) / PX
 	var w: float = tw * h / th if def.form != "block" else 1.0
-	var m: ShaderMaterial = _mat(def.sprite, MAP_UV)
+	var m: ShaderMaterial = _mat(def.sprite, MAP_UV, 1, 0.0, true)
 	var b: Dictionary = {}
 	if def.form == "block":
 		_sides(b, m, 0.0, h, -0.02, h)
-		_top(b, _mat(def.top, MAP_UV), h)
+		_top(b, _mat(def.top, MAP_UV, 1, 0.0, true), h)
 	else:
 		_quad(b, m, [Vector3(-w / 2, h, 0), Vector3(w / 2, h, 0), Vector3(w / 2, 0, 0), Vector3(-w / 2, 0, 0)],
 			_uv_rect(0, 0, tw, th))
@@ -306,6 +452,7 @@ func _add_model(lib: MeshLibrary, def: Dictionary) -> void:
 	var offset := Vector3(shift[0] / PX + align, shift[1] / PX, shift[2] / PX + align)
 	var place := Transform3D(Basis().scaled(Vector3.ONE / PX), offset)
 	var mesh := ArrayMesh.new()
+	var wraps: Dictionary = _glb_wraps(PROPS + def.model + "/model.glb")
 	var meshes: Array[Node] = scene.find_children("*", "MeshInstance3D", true, false)
 	for node: Node in meshes:
 		var mi: MeshInstance3D = node as MeshInstance3D
@@ -314,12 +461,7 @@ func _add_model(lib: MeshLibrary, def: Dictionary) -> void:
 			var st := SurfaceTool.new()
 			st.append_from(mi.mesh, s, xf)
 			var src: Material = mi.get_active_material(s)
-			var mat: Material = src.duplicate() if src != null else null
-			if mat is BaseMaterial3D:
-				var bm: BaseMaterial3D = mat as BaseMaterial3D
-				bm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-				bm.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-			st.set_material(mat)
+			st.set_material(_ds_material(src as BaseMaterial3D, wraps) if src is BaseMaterial3D else src)
 			st.commit(mesh)
 	scene.free()
 	var box: AABB = mesh.get_aabb()
@@ -331,6 +473,54 @@ func _add_model(lib: MeshLibrary, def: Dictionary) -> void:
 		size = Vector3((r[2] - r[0]) / PX, box.size.y, (r[3] - r[1]) / PX)
 		center = Vector3(offset.x + (r[0] + r[2]) / 2.0 / PX, center.y, offset.z + (r[1] + r[3]) / 2.0 / PX)
 	_add_item(lib, def.key, def.name, mesh, _box_shape(size, center))
+
+
+func _ds_material(base: BaseMaterial3D, wraps: Dictionary) -> Material:
+	var key: String = "ds/%d" % base.get_instance_id()
+	if _materials.has(key):
+		return _materials[key]
+	var blend: bool = base.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA \
+		or base.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS
+	var two_sided: bool = base.cull_mode == BaseMaterial3D.CULL_DISABLED
+	var variant: String = ("_blend" if blend else "") + ("_two_sided" if two_sided else "")
+	var m := ShaderMaterial.new()
+	m.resource_name = base.resource_name
+	m.shader = load(MODEL_SHADERS % variant)
+	m.set_shader_parameter("tex", base.albedo_texture)
+	m.set_shader_parameter("has_texture", base.albedo_texture != null)
+	m.set_shader_parameter("color", base.albedo_color)
+	var w: Array = wraps.get(base.resource_name, [10497, 10497])
+	m.set_shader_parameter("wrap", Vector2i(_wrap_mode(w[0]), _wrap_mode(w[1])))
+	m.set_shader_parameter("cutoff", 0.5 if base.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR else 0.02)
+	_materials[key] = m
+	return m
+
+
+func _wrap_mode(gl: int) -> int:
+	if gl == GL_CLAMP:
+		return 0
+	if gl == GL_MIRROR:
+		return 2
+	return 1
+
+
+func _glb_wraps(path: String) -> Dictionary:
+	var bytes: PackedByteArray = FileAccess.get_file_as_bytes(path)
+	var out: Dictionary = {}
+	if bytes.size() < 20:
+		return out
+	var size: int = bytes.decode_u32(12)
+	var json: Dictionary = JSON.parse_string(bytes.slice(20, 20 + size).get_string_from_utf8())
+	var textures: Array = json.get("textures", [])
+	var samplers: Array = json.get("samplers", [])
+	for mat: Dictionary in json.get("materials", []):
+		var info: Dictionary = mat.get("pbrMetallicRoughness", {}).get("baseColorTexture", {})
+		if not info.has("index"):
+			continue
+		var tex: Dictionary = textures[int(info.index)]
+		var sampler: Dictionary = samplers[int(tex.sampler)] if tex.has("sampler") else {}
+		out[mat.get("name", "")] = [int(sampler.get("wrapS", 10497)), int(sampler.get("wrapT", 10497))]
+	return out
 
 
 func _transform_to(node: Node, top: Node) -> Transform3D:

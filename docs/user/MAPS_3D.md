@@ -31,20 +31,29 @@ maps yet.
      it (a porch in front of a door, for example). It is hidden while the game runs. The pokebw2
      template has a library for it, `tilesets/collision_3d.tres` (Blocked and Free).
    - Obstacles block the cells whose centers are inside their collision shapes.
+   - **Ponds**: ground items tagged `pond` (`Pond [water pond]`) are covered by pond water, one mesh made
+     by the map with a round shore, a dirt bank up to the ground, waves, foam and, in game, the
+     reflection of the scene (`TPondWater3D`, `TWaterReflection3D`). The pond tiles are still painted one
+     by one; the water follows them in the game and in the editor. The library's `tessera_pond` metadata
+     gives the grass texture of the shore (`ground`), the shore `radius` and the `reflection` amount.
 3. Add `TesseraActor3D` nodes over the cells where characters start. Use the same 3 by 4 character
    sheets as 2D maps. Mark one as `is_player`, and give the others a BW2 move code (see
    [NPCS.md](NPCS.md)).
 4. The camera starts as the BW2 field camera (40° field of view, 53° tilt, 14.8 cells away). Change it
    on the map with `camera_fov`, `camera_pitch` and `camera_distance`.
 
-Tiles are drawn with `addons/tessera_runtime/maps/t_tile_3d.gdshader`, the look of the DS: exact texels,
-no lighting (the faces are shaded by vertex color), animated strips for water. Its `mapping` option
+Tiles are drawn with `addons/tessera_runtime/maps/t_tile_3d.gdshader` (and its two-sided variant for
+crossed sprites), the look of the DS: exact texels, no lighting, animated strips for water. Like BW2, all
+faces are white: the shading is painted in the textures. Ground seen from below is not drawn, so the
+water reflection only shows models and sky. Models use `t_model_3d.gdshader` (and its variants for
+transparency and two sides), the DS material of NoomEngine: the model's vertex colors (its baked light),
+the wrap mode of each texture from the .glb (repeat, mirror or clamp) and its transparency. Its `mapping` option
 places the texture by the mesh UVs (in cells, 16 texels each), on the world floor (so a large ground
 texture does not repeat on every cell) or on the world walls.
 
 ## The BW2 tiles of the pokebw2 template
 
-The pokebw2 template has a tile library with BW2 resources, `tilesets/bw2_tiles3d.res` (329 items):
+The pokebw2 template has a tile library with BW2 resources, `tilesets/bw2_tiles3d.res` (560 items):
 
 - Ground: grass, tall grass, flowers, forest grass, mountain, dirt, sand, rock, several kinds of
   tiles, bridge and river. Each ground block has its wall and its cornice on the sides.
@@ -53,7 +62,13 @@ The pokebw2 template has a tile library with BW2 resources, `tilesets/bw2_tiles3
   corners (`Path edge N E`, `Lake edge in SW`...). The library lists them in its metadata
   (`tessera_autotile`: for each tile, the 47 item ids in the order of `TAutotile47`), and
   `tessera_items` maps every tile key to its item id.
-- Cliff wall (for the hidden levels of a tall cliff), stairs, tile stairs, and grass and path slopes.
+- Steps: grass, tall grass, flowers, forest grass and mountain also have 46 step pieces each, for
+  ground one level above a neighbour, made like the low steps of BW2 in NoomEngine: the top ends 10 units
+  before the edge, a grass lip drops 4 and a bank slopes down to the foot at the edge of the cell, with
+  the outer corners cut and the inner corners closed in diagonal. Like edges, the piece follows which
+  neighbours are lower (`tessera_steps` metadata, in `TAutotile47` order).
+- Pond (sunk sand under the pond water), cliff wall (for the hidden levels of a tall cliff), stairs,
+  tile stairs, and grass and path slopes.
 - Objects: trees, pines, bush, flowers, fence, rocks, sign, boulder, house wall and door, and the BW2
   models: the Aspertia tree, three houses, two doors, signs, mailbox, bench, planter, street lamp and
   two rocks.
@@ -77,8 +92,8 @@ forest of 6 cells around it:
   real relief: everything north of it is one level up, reached by a grass slope on the east. The short
   ledge in the south is a blocked mountain hill, and the light grass clearings are ponds.
 
-Differences with NoomEngine: the ponds use the Lake tile with its 47 shore pieces instead of
-NoomEngine's round water with a shader; there are no warps between the two maps, messages on signs or
+Differences with NoomEngine: steps of two levels or more use the one-level step with a cliff wall
+under it (NoomEngine draws a lip and a straight wall); there are no warps between the two maps, messages on signs or
 place name banner yet; the characters are the BW2 sheets of Nate, the lass, the hiker and the
 youngster.
 
