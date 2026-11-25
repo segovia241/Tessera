@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://diap7a5smspiu"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_jmmjt"]
+[ext_resource type="Script" uid="uid://b3xtf7gqy3dxw" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/golisopite.gd" id="2_3t4x6"]
+
+[resource]
+script = ExtResource("2_3t4x6")
+mega_stone = Dictionary[String, String]({
+"Golisopod": "Golisopod-Mega"
+})
+item_user = PackedStringArray("Golisopod")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"golisopite"
+name = "Golisopite"
+num = 2645
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 508.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

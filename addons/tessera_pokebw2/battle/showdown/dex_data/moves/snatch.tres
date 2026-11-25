@@ -1,0 +1,49 @@
+[gd_resource type="Resource" format=3 uid="uid://dhtxxq3cvpy7k"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_5l22k"]
+[ext_resource type="Script" uid="uid://cnu5vtnrmfxkm" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_condition.gd" id="2_h0qek"]
+[ext_resource type="Script" uid="uid://2k8f12ees38p" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/snatch.gd" id="3_rkccv"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="4_y0o33"]
+[ext_resource type="Resource" uid="uid://du5tkgs4k7mug" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dark.tres" id="5_eq8qr"]
+
+[sub_resource type="Resource" id="Resource_7ik11"]
+script = ExtResource("2_h0qek")
+duration = 1
+event_priorities = Dictionary[StringName, int]({
+&"onAnyPrepareHitPriority": -1
+})
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onAnyPrepareHitPriority")
+
+[resource]
+script = ExtResource("3_rkccv")
+type = ExtResource("5_eq8qr")
+accuracy = 0
+always_hits = true
+pp = 10
+priority = 4
+target = "self"
+flags = PackedStringArray("bypasssub", "mustpressure", "noassist", "failcopycat")
+volatile_status = "snatch"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_7ik11")
+z_move_boosts = Dictionary[String, int]({
+"spe": 2
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"snatch"
+name = "Snatch"
+num = 289
+is_nonstandard = "Past"
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"condition": PackedStringArray("duration", "onAnyPrepareHitPriority"),
+"flags": PackedStringArray("bypasssub", "mustpressure", "noassist", "failcopycat")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "volatileStatus", "condition", "target", "type", "zMove", "contestType")

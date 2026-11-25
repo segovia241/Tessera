@@ -1,0 +1,119 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://hncx6jcaf3yg"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_n28mm"]
+[ext_resource type="Resource" uid="uid://df44mcvedqcir" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/synchronize.tres" id="2_34db8"]
+[ext_resource type="Resource" uid="uid://chcp83cjay2ua" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/telepathy.tres" id="3_pl2ks"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_e52js"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_d7t0a"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_jtqt8"]
+[ext_resource type="Resource" uid="uid://ql41jrc0kgi3" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/bug.tres" id="7_djyxd"]
+[ext_resource type="Resource" uid="uid://blh3yf0emesjs" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/psychic.tres" id="8_gtosv"]
+
+[resource]
+script = ExtResource("5_d7t0a")
+types = Array[ExtResource("6_jtqt8")]([ExtResource("7_djyxd"), ExtResource("8_gtosv")])
+base_stats = Dictionary[String, int]({
+"atk": 50,
+"def": 85,
+"hp": 75,
+"spa": 115,
+"spd": 100,
+"spe": 45
+})
+abilities = Dictionary[String, ExtResource("1_n28mm")]({
+"0": ExtResource("2_34db8"),
+"H": ExtResource("3_pl2ks")
+})
+weight_kg = 3.5
+height_m = 0.3
+color = "Green"
+egg_groups = PackedStringArray("Bug")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Rellor"
+evos = PackedStringArray()
+evo_type = "other"
+evo_condition = "walk 1000 steps in Let's Go"
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"bugbite": PackedStringArray("9M", "9L20"),
+&"bugbuzz": PackedStringArray("9M", "9L45"),
+&"calmmind": PackedStringArray("9M"),
+&"confuseray": PackedStringArray("9M"),
+&"confusion": PackedStringArray("9L1"),
+&"dazzlinggleam": PackedStringArray("9M"),
+&"defensecurl": PackedStringArray("9L1"),
+&"dig": PackedStringArray("9M"),
+&"earthpower": PackedStringArray("9M"),
+&"electroball": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"energyball": PackedStringArray("9M"),
+&"expandingforce": PackedStringArray("9M"),
+&"extrasensory": PackedStringArray("9L29"),
+&"facade": PackedStringArray("9M"),
+&"fling": PackedStringArray("9M"),
+&"futuresight": PackedStringArray("9M"),
+&"gigaimpact": PackedStringArray("9M"),
+&"gravity": PackedStringArray("9M"),
+&"guardswap": PackedStringArray("9L40"),
+&"gunkshot": PackedStringArray("9M"),
+&"hyperbeam": PackedStringArray("9M"),
+&"imprison": PackedStringArray("9M"),
+&"irondefense": PackedStringArray("9M"),
+&"leechlife": PackedStringArray("9M"),
+&"lightscreen": PackedStringArray("9M"),
+&"lunge": PackedStringArray("9M", "9L35"),
+&"mudshot": PackedStringArray("9M"),
+&"mudslap": PackedStringArray("9M"),
+&"poltergeist": PackedStringArray("9M"),
+&"pounce": PackedStringArray("9M"),
+&"powergem": PackedStringArray("9M"),
+&"powerswap": PackedStringArray("9L40"),
+&"protect": PackedStringArray("9M"),
+&"psybeam": PackedStringArray("9M", "9L15"),
+&"psychic": PackedStringArray("9M", "9L50"),
+&"psychicnoise": PackedStringArray("9M"),
+&"psychicterrain": PackedStringArray("9M"),
+&"psychup": PackedStringArray("9M", "9L1"),
+&"psyshock": PackedStringArray("9M"),
+&"raindance": PackedStringArray("9M"),
+&"reflect": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"revivalblessing": PackedStringArray("9L0"),
+&"rocktomb": PackedStringArray("9M"),
+&"rollout": PackedStringArray("9L11"),
+&"safeguard": PackedStringArray("9L1"),
+&"sandattack": PackedStringArray("9L4"),
+&"sandstorm": PackedStringArray("9M"),
+&"shadowball": PackedStringArray("9M"),
+&"skillswap": PackedStringArray("9M"),
+&"skittersmack": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"sludgebomb": PackedStringArray("9M"),
+&"speedswap": PackedStringArray("9L40"),
+&"storedpower": PackedStringArray("9M"),
+&"strugglebug": PackedStringArray("9M", "9L7"),
+&"substitute": PackedStringArray("9M"),
+&"sunnyday": PackedStringArray("9M"),
+&"tackle": PackedStringArray("9L1"),
+&"takedown": PackedStringArray("9M", "9L24"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M"),
+&"trick": PackedStringArray("9M"),
+&"trickroom": PackedStringArray("9M"),
+&"weatherball": PackedStringArray("9M"),
+&"xscissor": PackedStringArray("9M"),
+&"zenheadbutt": PackedStringArray("9M")
+})
+pending_callbacks = PackedStringArray()
+id = &"rabsca"
+name = "Rabsca"
+num = 954
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoCondition", "eggGroups")

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://b6gd43ur8px6x"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_esjqy"]
+[ext_resource type="Script" uid="uid://qkm0gjtvy1wu" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/absorbbulb.gd" id="2_igjia"]
+
+[resource]
+script = ExtResource("2_igjia")
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray()
+boosts = Dictionary[String, int]({
+"spa": 1
+})
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"absorbbulb"
+name = "Absorb Bulb"
+num = 545
+gen = 5
+extra = {
+"spritenum": 2.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "boosts", "num", "gen")

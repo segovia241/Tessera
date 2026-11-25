@@ -1,0 +1,32 @@
+[gd_resource type="Resource" format=3 uid="uid://b4ubcy4q4j5jn"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_jnmjp"]
+[ext_resource type="Script" uid="uid://cnu5vtnrmfxkm" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_condition.gd" id="2_dns3l"]
+[ext_resource type="Script" uid="uid://bpb4rvosy0ipg" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/micleberry.gd" id="3_jbglg"]
+
+[sub_resource type="Resource" id="Resource_ytpbr"]
+script = ExtResource("2_dns3l")
+duration = 2
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration")
+
+[resource]
+script = ExtResource("3_jbglg")
+is_berry = true
+natural_gift_power = 100
+natural_gift_type = "Rock"
+item_user = PackedStringArray()
+condition = SubResource("Resource_ytpbr")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"micleberry"
+name = "Micle Berry"
+num = 209
+gen = 4
+extra = {
+"spritenum": 290.0
+}
+key_order = {
+"naturalGift": PackedStringArray("basePower", "type")
+}
+raw_keys = PackedStringArray("name", "spritenum", "isBerry", "naturalGift", "condition", "num", "gen")

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://ddi07enrpmfbv"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_bs53y"]
+[ext_resource type="Script" uid="uid://bwytjmfu2mix2" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/berserkgene.gd" id="2_3qfcv"]
+
+[resource]
+script = ExtResource("2_3qfcv")
+item_user = PackedStringArray()
+boosts = Dictionary[String, int]({
+"atk": 2
+})
+tags = PackedStringArray("True Past")
+pending_callbacks = PackedStringArray()
+id = &"berserkgene"
+name = "Berserk Gene"
+gen = 2
+is_nonstandard = "Past"
+extra = {
+"spritenum": 388.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "boosts", "num", "gen", "tags", "isNonstandard")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://bkrx2r352c4qr"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_pw00g"]
+[ext_resource type="Script" uid="uid://up53i8y3obb2" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/screencleaner.gd" id="2_mscv7"]
+
+[resource]
+script = ExtResource("2_mscv7")
+rating = 2.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"screencleaner"
+name = "Screen Cleaner"
+num = 251
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

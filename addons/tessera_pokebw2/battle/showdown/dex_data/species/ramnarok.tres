@@ -1,0 +1,119 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://d2423fx34tyb1"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_a81t8"]
+[ext_resource type="Resource" uid="uid://cxynsnov3jru4" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/noguard.tres" id="2_egf1g"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_oapwc"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_667ye"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_s2ttw"]
+[ext_resource type="Resource" uid="uid://d2fiovyegy75i" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fire.tres" id="6_1iscw"]
+[ext_resource type="Resource" uid="uid://cdx4kn38ce1xg" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/steel.tres" id="7_valkq"]
+
+[resource]
+script = ExtResource("4_667ye")
+types = Array[ExtResource("5_s2ttw")]([ExtResource("6_1iscw"), ExtResource("7_valkq")])
+base_stats = Dictionary[String, int]({
+"atk": 56,
+"def": 104,
+"hp": 110,
+"spa": 111,
+"spd": 134,
+"spe": 85
+})
+abilities = Dictionary[String, ExtResource("1_a81t8")]({
+"0": ExtResource("2_egf1g")
+})
+weight_kg = 250.0
+height_m = 2.2
+color = "Red"
+gender = "N"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Mythical")
+base_forme = "Dormant"
+other_formes = PackedStringArray("Ramnarok-Radiant")
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "CAP"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"ancientpower": PackedStringArray("9L21"),
+&"aurorabeam": PackedStringArray("9L26"),
+&"auroraveil": PackedStringArray("9L71"),
+&"avalanche": PackedStringArray("9M"),
+&"blizzard": PackedStringArray("9M"),
+&"bodypress": PackedStringArray("9M"),
+&"bodyslam": PackedStringArray("9M"),
+&"brickbreak": PackedStringArray("9M"),
+&"chargebeam": PackedStringArray("9M"),
+&"curse": PackedStringArray("9M"),
+&"dazzlinggleam": PackedStringArray("9M"),
+&"detect": PackedStringArray("9L1"),
+&"endeavor": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"falseswipe": PackedStringArray("9M"),
+&"fireblast": PackedStringArray("9M"),
+&"flamecharge": PackedStringArray("9M", "9L1"),
+&"flamethrower": PackedStringArray("9M"),
+&"flareblitz": PackedStringArray("9M"),
+&"flashcannon": PackedStringArray("9M"),
+&"freezedry": PackedStringArray("9L36"),
+&"gigaimpact": PackedStringArray("9M"),
+&"grassknot": PackedStringArray("9M"),
+&"hardpress": PackedStringArray("9M"),
+&"haze": PackedStringArray("9M"),
+&"heatcrash": PackedStringArray("9M"),
+&"heatwave": PackedStringArray("9M"),
+&"heavyslam": PackedStringArray("9M"),
+&"helpinghand": PackedStringArray("9M"),
+&"hyperbeam": PackedStringArray("9M"),
+&"icebeam": PackedStringArray("9M"),
+&"iceshard": PackedStringArray("9L1"),
+&"icespinner": PackedStringArray("9M", "9L43"),
+&"iciclespear": PackedStringArray("9M"),
+&"icywind": PackedStringArray("9M"),
+&"imprison": PackedStringArray("9M", "9L31"),
+&"inferno": PackedStringArray("9L80"),
+&"irondefense": PackedStringArray("9M", "9L1"),
+&"ironhead": PackedStringArray("9M", "9L50"),
+&"lavaplume": PackedStringArray("9L57"),
+&"lowkick": PackedStringArray("9M"),
+&"metalburst": PackedStringArray("9L89"),
+&"outrage": PackedStringArray("9M"),
+&"overheat": PackedStringArray("9M"),
+&"painsplit": PackedStringArray("9M"),
+&"phantomforce": PackedStringArray("9M", "9L64"),
+&"polarflare": PackedStringArray("9L1"),
+&"protect": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"roar": PackedStringArray("9M"),
+&"sandstorm": PackedStringArray("9M"),
+&"scaryface": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"snowscape": PackedStringArray("9M"),
+&"solarbeam": PackedStringArray("9M"),
+&"solarblade": PackedStringArray("9M"),
+&"steelbeam": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"sunnyday": PackedStringArray("9M"),
+&"swift": PackedStringArray("9M"),
+&"takedown": PackedStringArray("9M"),
+&"temperflare": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"throatchop": PackedStringArray("9M"),
+&"thunder": PackedStringArray("9M"),
+&"thunderbolt": PackedStringArray("9M"),
+&"wildcharge": PackedStringArray("9M"),
+&"willowisp": PackedStringArray("9M")
+})
+pending_callbacks = PackedStringArray()
+id = &"ramnarok"
+name = "Ramnarok"
+num = -78
+gen = 9
+is_nonstandard = "CAP"
+extra = {
+"formeOrder": ["Ramnarok", "Ramnarok-Radiant"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "tags", "otherFormes", "formeOrder", "gen")

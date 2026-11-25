@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://3b8dch8er3qe"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_kymys"]
+[ext_resource type="Script" uid="uid://crwn2itkp3eby" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/whitesmoke.gd" id="2_x62y3"]
+
+[resource]
+script = ExtResource("2_x62y3")
+rating = 2.0
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"whitesmoke"
+name = "White Smoke"
+num = 73
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

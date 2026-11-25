@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bbemo2gfjs10c"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_ll0tv"]
+[ext_resource type="Resource" uid="uid://dds5vbls1dyje" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/prankster.tres" id="2_5sia0"]
+[ext_resource type="Resource" uid="uid://c2oh7evxgd8k4" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/frisk.tres" id="3_y3ual"]
+[ext_resource type="Resource" uid="uid://ce1c2ewgku2e3" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/pickpocket.tres" id="4_k2tja"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_yr7ek"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_271qt"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_e8gce"]
+[ext_resource type="Resource" uid="uid://du5tkgs4k7mug" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dark.tres" id="8_dlpns"]
+[ext_resource type="Resource" uid="uid://b587wlmgy0mmm" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fairy.tres" id="9_nbt76"]
+
+[resource]
+script = ExtResource("6_271qt")
+types = Array[ExtResource("7_e8gce")]([ExtResource("8_dlpns"), ExtResource("9_nbt76")])
+base_stats = Dictionary[String, int]({
+"atk": 120,
+"def": 65,
+"hp": 95,
+"spa": 95,
+"spd": 75,
+"spe": 60
+})
+abilities = Dictionary[String, ExtResource("1_ll0tv")]({
+"0": ExtResource("2_5sia0"),
+"1": ExtResource("3_y3ual"),
+"H": ExtResource("4_k2tja")
+})
+height_m = 32.0
+color = "Purple"
+gender = "M"
+egg_groups = PackedStringArray("Fairy", "Human-Like")
+tags = PackedStringArray()
+base_species = "Grimmsnarl"
+forme = "Gmax"
+other_formes = PackedStringArray()
+changes_from = "Grimmsnarl"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"grimmsnarlgmax"
+name = "Grimmsnarl-Gmax"
+num = 861
+is_nonstandard = "Past"
+extra = {
+"placeholderFor": "Grimmsnarl"
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom", "placeholderFor")

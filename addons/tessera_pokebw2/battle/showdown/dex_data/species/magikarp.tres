@@ -1,0 +1,116 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://ch1i3ulwisgrf"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_ogrh3"]
+[ext_resource type="Resource" uid="uid://cekymfbn7b4xp" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/swiftswim.tres" id="2_6mutl"]
+[ext_resource type="Resource" uid="uid://ca3a7ac1t1xw5" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/rattled.tres" id="3_708md"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_6qi64"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_fxptb"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_ldjvp"]
+[ext_resource type="Resource" uid="uid://c2p8kox43ps4h" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/water.tres" id="7_30bwy"]
+
+[resource]
+script = ExtResource("5_fxptb")
+types = Array[ExtResource("6_ldjvp")]([ExtResource("7_30bwy")])
+base_stats = Dictionary[String, int]({
+"atk": 10,
+"def": 55,
+"hp": 20,
+"spa": 15,
+"spd": 20,
+"spe": 80
+})
+abilities = Dictionary[String, ExtResource("1_ogrh3")]({
+"0": ExtResource("2_6mutl"),
+"H": ExtResource("3_708md")
+})
+weight_kg = 10.0
+height_m = 0.9
+color = "Red"
+egg_groups = PackedStringArray("Water 2", "Dragon")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Gyarados")
+tier = "LC"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"bounce": PackedStringArray("8M", "7T", "7S7", "6T", "5T", "5D", "5S5", "4T"),
+&"celebrate": PackedStringArray("6S6"),
+&"flail": PackedStringArray("9L25", "8L25", "7L30", "7V", "6L30", "5L30", "5S5", "4L30", "3L30"),
+&"happyhour": PackedStringArray("6S6"),
+&"hydropump": PackedStringArray("8M", "5S5"),
+&"splash": PackedStringArray("9L1", "8L1", "8V", "7L1", "7V", "7S7", "6L1", "6S6", "5L1", "5D", "5S5", "4L1", "4S0", "4S1", "4S2", "4S3", "4S4", "3L1"),
+&"tackle": PackedStringArray("9L15", "8L15", "8V", "7L15", "7V", "6L15", "5L15", "4L15", "3L15")
+})
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 5.0
+}],
+"eventData": [{
+"gender": "M",
+"generation": 4.0,
+"level": 5.0,
+"moves": ["splash"],
+"nature": "Relaxed",
+"pokeball": "pokeball"
+}, {
+"gender": "F",
+"generation": 4.0,
+"level": 6.0,
+"moves": ["splash"],
+"nature": "Rash",
+"pokeball": "pokeball"
+}, {
+"gender": "F",
+"generation": 4.0,
+"level": 7.0,
+"moves": ["splash"],
+"nature": "Hardy",
+"pokeball": "pokeball"
+}, {
+"gender": "F",
+"generation": 4.0,
+"level": 5.0,
+"moves": ["splash"],
+"nature": "Lonely",
+"pokeball": "pokeball"
+}, {
+"gender": "M",
+"generation": 4.0,
+"level": 4.0,
+"moves": ["splash"],
+"nature": "Modest",
+"pokeball": "pokeball"
+}, {
+"gender": "M",
+"generation": 5.0,
+"level": 99.0,
+"moves": ["flail", "hydropump", "bounce", "splash"],
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 6.0,
+"level": 1.0,
+"moves": ["splash", "celebrate", "happyhour"],
+"pokeball": "cherishball",
+"shiny": 1.0
+}, {
+"generation": 7.0,
+"level": 19.0,
+"moves": ["splash", "bounce"],
+"pokeball": "cherishball",
+"shiny": true
+}]
+}
+pokemon_go = {
+"encounters": ["wild"]
+}
+pending_callbacks = PackedStringArray()
+id = &"magikarp"
+name = "Magikarp"
+num = 129
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

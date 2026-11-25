@@ -1,0 +1,48 @@
+[gd_resource type="Resource" format=3 uid="uid://dcyx0l5iygynp"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_kbajk"]
+[ext_resource type="Script" uid="uid://cnu5vtnrmfxkm" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_condition.gd" id="2_oa8br"]
+[ext_resource type="Script" uid="uid://f44p858u6v8v" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/lightscreen.gd" id="3_ni00c"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="4_xw88f"]
+[ext_resource type="Resource" uid="uid://blh3yf0emesjs" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/psychic.tres" id="5_aob1l"]
+
+[sub_resource type="Resource" id="Resource_5he7j"]
+script = ExtResource("2_oa8br")
+duration = 5
+event_priorities = Dictionary[StringName, int]({
+&"onSideResidualOrder": 26,
+&"onSideResidualSubOrder": 2
+})
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onSideResidualOrder", "onSideResidualSubOrder")
+
+[resource]
+script = ExtResource("3_ni00c")
+type = ExtResource("5_aob1l")
+accuracy = 0
+always_hits = true
+pp = 30
+target = "allySide"
+flags = PackedStringArray("snatch", "metronome")
+side_condition = "lightscreen"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_5he7j")
+z_move_boosts = Dictionary[String, int]({
+"spd": 1
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"lightscreen"
+name = "Light Screen"
+num = 113
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"condition": PackedStringArray("duration", "onSideResidualOrder", "onSideResidualSubOrder"),
+"flags": PackedStringArray("snatch", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "sideCondition", "condition", "target", "type", "zMove", "contestType")

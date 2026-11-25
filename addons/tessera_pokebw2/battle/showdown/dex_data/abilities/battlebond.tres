@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3 uid="uid://duc1dxk7bpcg8"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_ggnvq"]
+[ext_resource type="Script" uid="uid://c365yh28vf8a" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/battlebond.gd" id="2_ch40a"]
+
+[resource]
+script = ExtResource("2_ch40a")
+rating = 3.5
+flags = PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap", "cantsuppress")
+event_priorities = Dictionary[StringName, int]({
+&"onModifyMovePriority": -1
+})
+pending_callbacks = PackedStringArray()
+id = &"battlebond"
+name = "Battle Bond"
+num = 210
+key_order = {
+"flags": PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap", "cantsuppress")
+}
+raw_keys = PackedStringArray("onModifyMovePriority", "flags", "name", "rating", "num")

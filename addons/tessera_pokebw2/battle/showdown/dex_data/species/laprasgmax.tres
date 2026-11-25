@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://ds45nlesmp05a"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_fo712"]
+[ext_resource type="Resource" uid="uid://d23mey6cuqxuy" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/waterabsorb.tres" id="2_y2v5k"]
+[ext_resource type="Resource" uid="uid://dbuikspei8tcd" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/shellarmor.tres" id="3_pj23t"]
+[ext_resource type="Resource" uid="uid://7yhoa636ify" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/hydration.tres" id="4_1qar3"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_xff6y"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_l3vsm"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_yrx8h"]
+[ext_resource type="Resource" uid="uid://c2p8kox43ps4h" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/water.tres" id="8_bkqf5"]
+[ext_resource type="Resource" uid="uid://cylqdwwk6dpp5" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ice.tres" id="9_1ipyf"]
+
+[resource]
+script = ExtResource("6_l3vsm")
+types = Array[ExtResource("7_yrx8h")]([ExtResource("8_bkqf5"), ExtResource("9_1ipyf")])
+base_stats = Dictionary[String, int]({
+"atk": 85,
+"def": 80,
+"hp": 130,
+"spa": 85,
+"spd": 95,
+"spe": 60
+})
+abilities = Dictionary[String, ExtResource("1_fo712")]({
+"0": ExtResource("2_y2v5k"),
+"1": ExtResource("3_pj23t"),
+"H": ExtResource("4_1qar3")
+})
+height_m = 24.0
+color = "Blue"
+egg_groups = PackedStringArray("Monster", "Water 1")
+tags = PackedStringArray()
+base_species = "Lapras"
+forme = "Gmax"
+other_formes = PackedStringArray()
+changes_from = "Lapras"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"laprasgmax"
+name = "Lapras-Gmax"
+num = 131
+is_nonstandard = "Past"
+extra = {
+"placeholderFor": "Lapras"
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom", "placeholderFor")

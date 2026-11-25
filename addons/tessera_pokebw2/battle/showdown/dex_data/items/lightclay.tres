@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://kt11xj6vjx7m"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_jac2n"]
+[ext_resource type="Script" uid="uid://dtnwsjgivp0os" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_item.gd" id="2_macjs"]
+
+[resource]
+script = ExtResource("2_macjs")
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"lightclay"
+name = "Light Clay"
+num = 269
+gen = 4
+extra = {
+"spritenum": 252.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen")

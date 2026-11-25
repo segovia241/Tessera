@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://blwa4kadqncjn"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_gqbbk"]
+[ext_resource type="Resource" uid="uid://6hfiy71cm75m" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/overgrow.tres" id="2_84wdt"]
+[ext_resource type="Resource" uid="uid://bugqqu1u1l4mr" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/grassysurge.tres" id="3_taqts"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_iy13i"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_cv8u3"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_ivgl4"]
+[ext_resource type="Resource" uid="uid://bducu4sfhe4ni" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/grass.tres" id="7_7jbbo"]
+
+[resource]
+script = ExtResource("5_cv8u3")
+types = Array[ExtResource("6_ivgl4")]([ExtResource("7_7jbbo")])
+base_stats = Dictionary[String, int]({
+"atk": 85,
+"def": 70,
+"hp": 70,
+"spa": 55,
+"spd": 60,
+"spe": 80
+})
+abilities = Dictionary[String, ExtResource("1_gqbbk")]({
+"0": ExtResource("2_84wdt"),
+"H": ExtResource("3_taqts")
+})
+weight_kg = 14.0
+height_m = 0.7
+color = "Green"
+gender_ratio = Dictionary[String, float]({
+"F": 0.125,
+"M": 0.875
+})
+egg_groups = PackedStringArray("Field", "Grass")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Grookey"
+evos = PackedStringArray("Rillaboom")
+evo_level = 16
+tier = "NFE"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acrobatics": PackedStringArray("9M", "8M"),
+&"assurance": PackedStringArray("8M"),
+&"attract": PackedStringArray("8M"),
+&"bodyslam": PackedStringArray("9M"),
+&"branchpoke": PackedStringArray("9L1", "8L1"),
+&"bulletseed": PackedStringArray("9M"),
+&"doubleedge": PackedStringArray("9M"),
+&"doublehit": PackedStringArray("9L0", "8L0"),
+&"drainpunch": PackedStringArray("9M", "8M"),
+&"endeavor": PackedStringArray("9M", "9L48", "8L48"),
+&"endure": PackedStringArray("9M", "8M"),
+&"energyball": PackedStringArray("9M", "8M"),
+&"facade": PackedStringArray("9M", "8M"),
+&"falseswipe": PackedStringArray("9M", "8M"),
+&"fling": PackedStringArray("9M", "8M"),
+&"focusenergy": PackedStringArray("8M"),
+&"gigadrain": PackedStringArray("9M", "8M"),
+&"grassknot": PackedStringArray("9M", "8M"),
+&"grasspledge": PackedStringArray("9M", "8T"),
+&"grassyglide": PackedStringArray("9M", "8T"),
+&"grassyterrain": PackedStringArray("9M"),
+&"growl": PackedStringArray("9L1", "8L1"),
+&"knockoff": PackedStringArray("9M", "9L24", "8L24"),
+&"leafstorm": PackedStringArray("9M"),
+&"lowkick": PackedStringArray("9M", "8M"),
+&"magicalleaf": PackedStringArray("9M", "8M"),
+&"megakick": PackedStringArray("8M"),
+&"megapunch": PackedStringArray("8M"),
+&"protect": PackedStringArray("9M", "8M"),
+&"razorleaf": PackedStringArray("9L12", "8L12"),
+&"rest": PackedStringArray("9M", "8M"),
+&"round": PackedStringArray("8M"),
+&"scaryface": PackedStringArray("9M"),
+&"scratch": PackedStringArray("9L1", "8L1"),
+&"screech": PackedStringArray("9L19", "8M", "8L19"),
+&"seedbomb": PackedStringArray("9M"),
+&"slam": PackedStringArray("9L30", "8L30"),
+&"sleeptalk": PackedStringArray("9M", "8M"),
+&"snore": PackedStringArray("8M"),
+&"solarbeam": PackedStringArray("9M", "8M"),
+&"solarblade": PackedStringArray("9M", "8M"),
+&"substitute": PackedStringArray("9M", "8M"),
+&"sunnyday": PackedStringArray("9M", "8M"),
+&"swift": PackedStringArray("9M", "8M"),
+&"swordsdance": PackedStringArray("9M", "8M"),
+&"takedown": PackedStringArray("9M"),
+&"taunt": PackedStringArray("9M", "9L1", "8M", "8L1"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M"),
+&"trailblaze": PackedStringArray("9M"),
+&"uproar": PackedStringArray("9M", "9L36", "8M", "8L36"),
+&"uturn": PackedStringArray("9M", "8M"),
+&"woodhammer": PackedStringArray("9L42", "8L42"),
+&"workup": PackedStringArray("8M")
+})
+pokemon_go = {
+"encounters": ["wild", "noshiny"]
+}
+pending_callbacks = PackedStringArray()
+id = &"thwackey"
+name = "Thwackey"
+num = 811
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")

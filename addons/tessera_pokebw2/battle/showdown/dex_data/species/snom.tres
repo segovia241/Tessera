@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cf05gvv120hgm"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_lsg44"]
+[ext_resource type="Resource" uid="uid://c1dls3hui2sy2" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/shielddust.tres" id="2_8hgct"]
+[ext_resource type="Resource" uid="uid://b520a16ohr0vb" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/icescales.tres" id="3_50ujv"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_rc0cj"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_1s7r3"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_e4i2q"]
+[ext_resource type="Resource" uid="uid://cylqdwwk6dpp5" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ice.tres" id="7_negkc"]
+[ext_resource type="Resource" uid="uid://ql41jrc0kgi3" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/bug.tres" id="8_wramy"]
+
+[resource]
+script = ExtResource("5_1s7r3")
+types = Array[ExtResource("6_e4i2q")]([ExtResource("7_negkc"), ExtResource("8_wramy")])
+base_stats = Dictionary[String, int]({
+"atk": 25,
+"def": 35,
+"hp": 30,
+"spa": 45,
+"spd": 30,
+"spe": 20
+})
+abilities = Dictionary[String, ExtResource("1_lsg44")]({
+"0": ExtResource("2_8hgct"),
+"H": ExtResource("3_50ujv")
+})
+weight_kg = 3.8
+height_m = 0.3
+color = "White"
+egg_groups = PackedStringArray("Bug")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Frosmoth")
+tier = "LC"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"attract": PackedStringArray("8M"),
+&"bugbite": PackedStringArray("9M", "9E", "8E"),
+&"bugbuzz": PackedStringArray("9M", "8M"),
+&"endure": PackedStringArray("8M"),
+&"facade": PackedStringArray("9M", "8M"),
+&"fairywind": PackedStringArray("9E", "8E"),
+&"iciclespear": PackedStringArray("9M", "8M"),
+&"icywind": PackedStringArray("9M", "8M"),
+&"lunge": PackedStringArray("9M"),
+&"mirrorcoat": PackedStringArray("9E", "8E"),
+&"pounce": PackedStringArray("9M"),
+&"powdersnow": PackedStringArray("9L1", "8L1"),
+&"protect": PackedStringArray("9M", "8M"),
+&"rest": PackedStringArray("9M", "8M"),
+&"round": PackedStringArray("8M"),
+&"skittersmack": PackedStringArray("9M", "8T"),
+&"sleeptalk": PackedStringArray("9M", "8M"),
+&"snore": PackedStringArray("8M"),
+&"strugglebug": PackedStringArray("9M", "9L1", "8L1"),
+&"substitute": PackedStringArray("9M", "8M"),
+&"terablast": PackedStringArray("9M")
+})
+pending_callbacks = PackedStringArray()
+id = &"snom"
+name = "Snom"
+num = 872
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

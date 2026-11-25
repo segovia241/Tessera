@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://c1mn1nmnemcvb"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_d8tan"]
+[ext_resource type="Script" uid="uid://d4g10buirsbw3" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/passhoberry.gd" id="2_764j8"]
+
+[resource]
+script = ExtResource("2_764j8")
+is_berry = true
+natural_gift_power = 80
+natural_gift_type = "Water"
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"passhoberry"
+name = "Passho Berry"
+num = 185
+gen = 4
+extra = {
+"spritenum": 329.0
+}
+key_order = {
+"naturalGift": PackedStringArray("basePower", "type")
+}
+raw_keys = PackedStringArray("name", "spritenum", "isBerry", "naturalGift", "num", "gen")

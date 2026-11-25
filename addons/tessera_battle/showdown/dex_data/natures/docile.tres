@@ -1,9 +1,0 @@
-[gd_resource type="Resource" script_class="BattleNature" format=3 uid="uid://bufu1gb2pcqhb"]
-
-[ext_resource type="Script" uid="uid://bcrt30hgrksr7" path="res://addons/tessera_battle/showdown/data/battle_nature.gd" id="1_4mga3"]
-
-[resource]
-script = ExtResource("1_4mga3")
-id = &"docile"
-name = "Docile"
-raw_keys = PackedStringArray("name")

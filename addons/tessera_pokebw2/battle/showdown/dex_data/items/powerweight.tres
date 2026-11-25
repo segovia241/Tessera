@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://jpgc81vwn2xs"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_gjmmn"]
+[ext_resource type="Script" uid="uid://np47nkikc2qy" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/powerweight.gd" id="2_fyat8"]
+
+[resource]
+script = ExtResource("2_fyat8")
+ignore_klutz = true
+fling = {
+"basePower": 70.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"powerweight"
+name = "Power Weight"
+num = 294
+gen = 4
+extra = {
+"spritenum": 360.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "ignoreKlutz", "fling", "num", "gen")

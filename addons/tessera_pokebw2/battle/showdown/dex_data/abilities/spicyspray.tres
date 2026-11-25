@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3 uid="uid://i1p2axpli866"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_il1kd"]
+[ext_resource type="Script" uid="uid://dqnuqodn6a1bh" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/spicyspray.gd" id="2_0yori"]
+
+[resource]
+script = ExtResource("2_0yori")
+rating = 3.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"spicyspray"
+name = "Spicy Spray"
+num = 318
+is_nonstandard = "Future"
+raw_keys = PackedStringArray("isNonstandard", "flags", "name", "rating", "num")

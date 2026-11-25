@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dth3dks5t5f7t"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_sji2o"]
+[ext_resource type="Resource" uid="uid://yj54qikdo454" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/pressure.tres" id="2_635cq"]
+[ext_resource type="Resource" uid="uid://chcp83cjay2ua" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/telepathy.tres" id="3_e6jxg"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_xxdmp"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_7inlc"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_o1sl8"]
+[ext_resource type="Resource" uid="uid://c2p8kox43ps4h" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/water.tres" id="7_q5t4g"]
+[ext_resource type="Resource" uid="uid://c7ivepvvs6sf7" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dragon.tres" id="8_5gxwn"]
+
+[resource]
+script = ExtResource("5_7inlc")
+types = Array[ExtResource("6_o1sl8")]([ExtResource("7_q5t4g"), ExtResource("8_5gxwn")])
+base_stats = Dictionary[String, int]({
+"atk": 100,
+"def": 100,
+"hp": 90,
+"spa": 150,
+"spd": 120,
+"spe": 120
+})
+abilities = Dictionary[String, ExtResource("1_sji2o")]({
+"0": ExtResource("2_635cq"),
+"H": ExtResource("3_e6jxg")
+})
+weight_kg = 660.0
+height_m = 6.3
+color = "Purple"
+gender = "N"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray()
+base_species = "Palkia"
+forme = "Origin"
+other_formes = PackedStringArray()
+changes_from = "Palkia"
+required_item = "Lustrous Globe"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Uber"
+doubles_tier = "DUber"
+nat_dex_tier = "Uber"
+learnset_data = {
+"eventOnly": true
+}
+pending_callbacks = PackedStringArray()
+id = &"palkiaorigin"
+name = "Palkia-Origin"
+num = 484
+gen = 8
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "changesFrom", "gen")

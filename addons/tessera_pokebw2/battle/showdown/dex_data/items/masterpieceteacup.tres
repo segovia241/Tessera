@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://b5lio72gnws2m"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_se0ig"]
+[ext_resource type="Script" uid="uid://dtnwsjgivp0os" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_item.gd" id="2_o7ahc"]
+
+[resource]
+script = ExtResource("2_o7ahc")
+fling = {
+"basePower": 80.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"masterpieceteacup"
+name = "Masterpiece Teacup"
+num = 2404
+gen = 9
+extra = {
+"spritenum": 757.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen")

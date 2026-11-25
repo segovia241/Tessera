@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://c0ubgbwdqchqn"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_o4fvf"]
+[ext_resource type="Script" uid="uid://bv5svvpwtidv7" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/mentalherb.gd" id="2_olb3g"]
+
+[resource]
+script = ExtResource("2_olb3g")
+fling = {
+"basePower": 10.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"mentalherb"
+name = "Mental Herb"
+num = 219
+gen = 3
+extra = {
+"spritenum": 285.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen")

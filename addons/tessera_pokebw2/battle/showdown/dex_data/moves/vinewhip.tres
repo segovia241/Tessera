@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://x0kcg7n43oxb"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_is2sn"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_move.gd" id="2_v4p3a"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_b21o1"]
+[ext_resource type="Resource" uid="uid://bducu4sfhe4ni" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/grass.tres" id="4_t8wef"]
+
+[resource]
+script = ExtResource("2_v4p3a")
+type = ExtResource("4_t8wef")
+category = "Physical"
+base_power = 45
+pp = 25
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"vinewhip"
+name = "Vine Whip"
+num = 22
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

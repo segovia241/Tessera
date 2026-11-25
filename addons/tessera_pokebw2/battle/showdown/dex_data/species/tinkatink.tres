@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://lxvv5n5phq4a"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_5lvip"]
+[ext_resource type="Resource" uid="uid://dx3gs0q88nwkg" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/moldbreaker.tres" id="2_dd38u"]
+[ext_resource type="Resource" uid="uid://cpj06auu42aqe" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/owntempo.tres" id="3_xn5aj"]
+[ext_resource type="Resource" uid="uid://ce1c2ewgku2e3" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/pickpocket.tres" id="4_qpm7h"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_mbxnu"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_epnjj"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_lp1m7"]
+[ext_resource type="Resource" uid="uid://b587wlmgy0mmm" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fairy.tres" id="8_lt6k5"]
+[ext_resource type="Resource" uid="uid://cdx4kn38ce1xg" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/steel.tres" id="9_pgyyy"]
+
+[resource]
+script = ExtResource("6_epnjj")
+types = Array[ExtResource("7_lp1m7")]([ExtResource("8_lt6k5"), ExtResource("9_pgyyy")])
+base_stats = Dictionary[String, int]({
+"atk": 45,
+"def": 45,
+"hp": 50,
+"spa": 35,
+"spd": 64,
+"spe": 58
+})
+abilities = Dictionary[String, ExtResource("1_5lvip")]({
+"0": ExtResource("2_dd38u"),
+"1": ExtResource("3_xn5aj"),
+"H": ExtResource("4_qpm7h")
+})
+weight_kg = 8.9
+height_m = 0.4
+color = "Pink"
+gender = "F"
+egg_groups = PackedStringArray("Fairy")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Tinkatuff")
+tier = "LC"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"astonish": PackedStringArray("9L1"),
+&"babydolleyes": PackedStringArray("9L5"),
+&"brutalswing": PackedStringArray("9L24"),
+&"covet": PackedStringArray("9L11"),
+&"drainingkiss": PackedStringArray("9M", "9L17"),
+&"encore": PackedStringArray("9M"),
+&"endeavor": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"fairywind": PackedStringArray("9L1"),
+&"fakeout": PackedStringArray("9L39"),
+&"faketears": PackedStringArray("9M"),
+&"feint": PackedStringArray("9E"),
+&"flashcannon": PackedStringArray("9M", "9L31"),
+&"flatter": PackedStringArray("9L43"),
+&"fling": PackedStringArray("9M"),
+&"foulplay": PackedStringArray("9M"),
+&"helpinghand": PackedStringArray("9M"),
+&"icehammer": PackedStringArray("9E"),
+&"knockoff": PackedStringArray("9M", "9L52"),
+&"lightscreen": PackedStringArray("9M"),
+&"metalclaw": PackedStringArray("9M", "9L8"),
+&"metalsound": PackedStringArray("9M"),
+&"metronome": PackedStringArray("9M"),
+&"playrough": PackedStringArray("9M", "9L35"),
+&"pounce": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"quash": PackedStringArray("9E"),
+&"reflect": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"rockslide": PackedStringArray("9M"),
+&"rocksmash": PackedStringArray("9L14"),
+&"rocktomb": PackedStringArray("9M"),
+&"skillswap": PackedStringArray("9M"),
+&"skittersmack": PackedStringArray("9M", "9L47"),
+&"slam": PackedStringArray("9L27"),
+&"sleeptalk": PackedStringArray("9M"),
+&"stealthrock": PackedStringArray("9M"),
+&"steelbeam": PackedStringArray("9M"),
+&"stoneedge": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"sweetkiss": PackedStringArray("9L21"),
+&"swordsdance": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M"),
+&"thunderwave": PackedStringArray("9M")
+})
+pending_callbacks = PackedStringArray()
+id = &"tinkatink"
+name = "Tinkatink"
+num = 957
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3 uid="uid://c1eghd77b05t3"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_n6vvt"]
+[ext_resource type="Script" uid="uid://dsbp3ljfdv8hf" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/psychup.gd" id="2_0mej1"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_y6h23"]
+[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="4_4rg8o"]
+
+[resource]
+script = ExtResource("2_0mej1")
+type = ExtResource("4_4rg8o")
+accuracy = 0
+always_hits = true
+pp = 10
+flags = PackedStringArray("bypasssub", "allyanim", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_effect = "heal"
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"psychup"
+name = "Psych Up"
+num = 244
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("bypasssub", "allyanim", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

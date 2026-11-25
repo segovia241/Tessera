@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://dd1k3qsctuaxk"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_ut12x"]
+[ext_resource type="Script" uid="uid://dth6b2cuawk0s" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/simple.gd" id="2_pgxiu"]
+
+[resource]
+script = ExtResource("2_pgxiu")
+rating = 4.0
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"simple"
+name = "Simple"
+num = 86
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

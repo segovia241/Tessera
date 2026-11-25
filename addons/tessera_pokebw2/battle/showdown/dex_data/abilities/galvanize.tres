@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3 uid="uid://cmm31co4xafmx"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_yvgll"]
+[ext_resource type="Script" uid="uid://t7nhfmogmdxp" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/galvanize.gd" id="2_c7rj0"]
+
+[resource]
+script = ExtResource("2_c7rj0")
+rating = 4.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 23,
+&"onModifyTypePriority": -1
+})
+pending_callbacks = PackedStringArray()
+id = &"galvanize"
+name = "Galvanize"
+num = 206
+raw_keys = PackedStringArray("onModifyTypePriority", "onBasePowerPriority", "flags", "name", "rating", "num")

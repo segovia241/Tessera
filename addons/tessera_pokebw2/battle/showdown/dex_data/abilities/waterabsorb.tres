@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://d23mey6cuqxuy"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_rag5f"]
+[ext_resource type="Script" uid="uid://jkhauohqmj0d" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/waterabsorb.gd" id="2_315gl"]
+
+[resource]
+script = ExtResource("2_315gl")
+rating = 3.5
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"waterabsorb"
+name = "Water Absorb"
+num = 11
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

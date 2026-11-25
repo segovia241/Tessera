@@ -1,0 +1,87 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dsupo27f2tuvq"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_r084o"]
+[ext_resource type="Resource" uid="uid://p5y5qte410l6" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/innardsout.tres" id="2_v0c4g"]
+[ext_resource type="Resource" uid="uid://kv25lqjcrw23" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/unaware.tres" id="3_pctji"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_llwo2"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_3gb6p"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_boki2"]
+[ext_resource type="Resource" uid="uid://c2p8kox43ps4h" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/water.tres" id="7_gc045"]
+
+[resource]
+script = ExtResource("5_3gb6p")
+types = Array[ExtResource("6_boki2")]([ExtResource("7_gc045")])
+base_stats = Dictionary[String, int]({
+"atk": 60,
+"def": 130,
+"hp": 55,
+"spa": 30,
+"spd": 130,
+"spe": 5
+})
+abilities = Dictionary[String, ExtResource("1_r084o")]({
+"0": ExtResource("2_v0c4g"),
+"H": ExtResource("3_pctji")
+})
+weight_kg = 1.2
+height_m = 0.3
+color = "Black"
+egg_groups = PackedStringArray("Water 1")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"attract": PackedStringArray("8M", "7M"),
+&"batonpass": PackedStringArray("8M", "8L1", "7L1"),
+&"bestow": PackedStringArray("7E"),
+&"bide": PackedStringArray("7L1"),
+&"block": PackedStringArray("7T"),
+&"confide": PackedStringArray("7M"),
+&"counter": PackedStringArray("8L20", "7L17"),
+&"curse": PackedStringArray("8L30", "7L25"),
+&"doubleteam": PackedStringArray("7M"),
+&"endure": PackedStringArray("8M", "7E"),
+&"gastroacid": PackedStringArray("8L35", "7T", "7L29"),
+&"hail": PackedStringArray("8M", "7M"),
+&"harden": PackedStringArray("8L1", "7L1"),
+&"helpinghand": PackedStringArray("8M", "8L5", "7T", "7L5"),
+&"lightscreen": PackedStringArray("8M", "7M"),
+&"memento": PackedStringArray("8L60", "7L49"),
+&"mirrorcoat": PackedStringArray("8E"),
+&"mudsport": PackedStringArray("7L1"),
+&"painsplit": PackedStringArray("8L40", "7T", "7L33"),
+&"protect": PackedStringArray("8M", "7M"),
+&"psychup": PackedStringArray("7M"),
+&"purify": PackedStringArray("8L25", "7L21"),
+&"quash": PackedStringArray("7M"),
+&"raindance": PackedStringArray("8M", "7M"),
+&"recover": PackedStringArray("8L45", "7L37"),
+&"recycle": PackedStringArray("7T"),
+&"reflect": PackedStringArray("8M", "7M"),
+&"rest": PackedStringArray("8M", "7M"),
+&"safeguard": PackedStringArray("8M", "8L15", "7M", "7L13"),
+&"screech": PackedStringArray("8M"),
+&"sleeptalk": PackedStringArray("8M", "7M"),
+&"soak": PackedStringArray("8L50", "7L41"),
+&"spite": PackedStringArray("8E", "7T", "7E"),
+&"substitute": PackedStringArray("8M", "7M"),
+&"swagger": PackedStringArray("8E", "7M"),
+&"taunt": PackedStringArray("8M", "8L10", "7M", "7L9"),
+&"tickle": PackedStringArray("8E", "7E"),
+&"toxic": PackedStringArray("8L55", "7M", "7L45"),
+&"venomdrench": PackedStringArray("8M", "7E"),
+&"watersport": PackedStringArray("7L1")
+})
+pending_callbacks = PackedStringArray()
+id = &"pyukumuku"
+name = "Pyukumuku"
+num = 771
+is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

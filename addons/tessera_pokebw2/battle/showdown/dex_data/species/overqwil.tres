@@ -1,0 +1,120 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://3nldmu2dvqrf"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_fdh0d"]
+[ext_resource type="Resource" uid="uid://drlku1wce14of" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/poisonpoint.tres" id="2_8ln12"]
+[ext_resource type="Resource" uid="uid://cekymfbn7b4xp" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/swiftswim.tres" id="3_y3qtf"]
+[ext_resource type="Resource" uid="uid://iubik84ccfq8" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/intimidate.tres" id="4_w1wlo"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_s42qs"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_qfji3"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_umpb3"]
+[ext_resource type="Resource" uid="uid://du5tkgs4k7mug" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dark.tres" id="8_facke"]
+[ext_resource type="Resource" uid="uid://djv7ix2q8hu25" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/poison.tres" id="9_hd0r2"]
+
+[resource]
+script = ExtResource("6_qfji3")
+types = Array[ExtResource("7_umpb3")]([ExtResource("8_facke"), ExtResource("9_hd0r2")])
+base_stats = Dictionary[String, int]({
+"atk": 115,
+"def": 95,
+"hp": 85,
+"spa": 65,
+"spd": 65,
+"spe": 85
+})
+abilities = Dictionary[String, ExtResource("1_fdh0d")]({
+"0": ExtResource("2_8ln12"),
+"1": ExtResource("3_y3qtf"),
+"H": ExtResource("4_w1wlo")
+})
+weight_kg = 60.5
+height_m = 2.5
+color = "Black"
+egg_groups = PackedStringArray("Water 2")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Qwilfish-Hisui"
+evos = PackedStringArray()
+evo_type = "other"
+evo_condition = "Use Strong style Barb Barrage 20 times"
+tier = "NU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acidspray": PackedStringArray("9M"),
+&"acupressure": PackedStringArray("9L52"),
+&"agility": PackedStringArray("9M"),
+&"barbbarrage": PackedStringArray("9L28"),
+&"bite": PackedStringArray("9L8"),
+&"blizzard": PackedStringArray("9M"),
+&"brine": PackedStringArray("9L24"),
+&"chillingwater": PackedStringArray("9M"),
+&"crunch": PackedStringArray("9M", "9L48"),
+&"curse": PackedStringArray("9M"),
+&"darkpulse": PackedStringArray("9M"),
+&"destinybond": PackedStringArray("9L56"),
+&"doubleedge": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"fellstinger": PackedStringArray("9L12"),
+&"gigaimpact": PackedStringArray("9M"),
+&"gunkshot": PackedStringArray("9M"),
+&"gyroball": PackedStringArray("9M"),
+&"harden": PackedStringArray("9L4"),
+&"haze": PackedStringArray("9M"),
+&"hex": PackedStringArray("9M"),
+&"hydropump": PackedStringArray("9M"),
+&"hyperbeam": PackedStringArray("9M"),
+&"icebeam": PackedStringArray("9M"),
+&"icywind": PackedStringArray("9M"),
+&"lashout": PackedStringArray("9M"),
+&"liquidation": PackedStringArray("9M"),
+&"minimize": PackedStringArray("9L16"),
+&"mudshot": PackedStringArray("9M"),
+&"painsplit": PackedStringArray("9M"),
+&"pinmissile": PackedStringArray("9L32"),
+&"poisonjab": PackedStringArray("9M"),
+&"poisonsting": PackedStringArray("9L1"),
+&"poisontail": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"raindance": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"reversal": PackedStringArray("9M"),
+&"scaleshot": PackedStringArray("9M"),
+&"scaryface": PackedStringArray("9M"),
+&"shadowball": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"sludgebomb": PackedStringArray("9M"),
+&"sludgewave": PackedStringArray("9M"),
+&"smartstrike": PackedStringArray("9M"),
+&"spikes": PackedStringArray("9M", "9L20"),
+&"spite": PackedStringArray("9M"),
+&"spitup": PackedStringArray("9L40"),
+&"stockpile": PackedStringArray("9L40"),
+&"substitute": PackedStringArray("9M"),
+&"surf": PackedStringArray("9M"),
+&"swift": PackedStringArray("9M"),
+&"swordsdance": PackedStringArray("9M"),
+&"tackle": PackedStringArray("9L1"),
+&"takedown": PackedStringArray("9M"),
+&"taunt": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"throatchop": PackedStringArray("9M"),
+&"toxic": PackedStringArray("9M", "9L44"),
+&"toxicspikes": PackedStringArray("9M", "9L36"),
+&"venoshock": PackedStringArray("9M"),
+&"waterfall": PackedStringArray("9M"),
+&"waterpulse": PackedStringArray("9M")
+})
+pokemon_go = {
+"encounters": ["wild"]
+}
+pending_callbacks = PackedStringArray()
+id = &"overqwil"
+name = "Overqwil"
+num = 904
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoCondition", "eggGroups")

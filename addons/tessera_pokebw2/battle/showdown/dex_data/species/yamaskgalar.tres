@@ -1,0 +1,100 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://criyx8tmb6en1"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_w7j3u"]
+[ext_resource type="Resource" uid="uid://dougsdja1dse" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/wanderingspirit.tres" id="2_ja5x5"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_bhrdj"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_1xkks"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_ppav0"]
+[ext_resource type="Resource" uid="uid://bpooll0cndl3l" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ground.tres" id="6_yuold"]
+[ext_resource type="Resource" uid="uid://c4sneim2i7yoj" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ghost.tres" id="7_kao8e"]
+
+[resource]
+script = ExtResource("4_1xkks")
+types = Array[ExtResource("5_ppav0")]([ExtResource("6_yuold"), ExtResource("7_kao8e")])
+base_stats = Dictionary[String, int]({
+"atk": 55,
+"def": 85,
+"hp": 38,
+"spa": 30,
+"spd": 65,
+"spe": 30
+})
+abilities = Dictionary[String, ExtResource("1_w7j3u")]({
+"0": ExtResource("2_ja5x5")
+})
+weight_kg = 1.5
+height_m = 0.5
+color = "Black"
+egg_groups = PackedStringArray("Mineral", "Amorphous")
+tags = PackedStringArray()
+base_species = "Yamask"
+forme = "Galar"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Runerigus")
+tier = "Illegal"
+nat_dex_tier = "LC"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"allyswitch": PackedStringArray("8M"),
+&"astonish": PackedStringArray("8L1"),
+&"attract": PackedStringArray("8M"),
+&"brutalswing": PackedStringArray("8M", "8L16"),
+&"calmmind": PackedStringArray("8M"),
+&"craftyshield": PackedStringArray("8L20"),
+&"curse": PackedStringArray("8L36"),
+&"darkpulse": PackedStringArray("8M"),
+&"destinybond": PackedStringArray("8L52"),
+&"disable": PackedStringArray("8L12"),
+&"earthpower": PackedStringArray("8M"),
+&"earthquake": PackedStringArray("8M", "8L44"),
+&"endure": PackedStringArray("8M"),
+&"energyball": PackedStringArray("8M"),
+&"facade": PackedStringArray("8M"),
+&"faketears": PackedStringArray("8M"),
+&"guardsplit": PackedStringArray("8L48"),
+&"haze": PackedStringArray("8L4"),
+&"hex": PackedStringArray("8M", "8L24"),
+&"imprison": PackedStringArray("8M"),
+&"irondefense": PackedStringArray("8M"),
+&"meanlook": PackedStringArray("8L28"),
+&"memento": PackedStringArray("8E"),
+&"nastyplot": PackedStringArray("8M"),
+&"nightshade": PackedStringArray("8L8"),
+&"payback": PackedStringArray("8M"),
+&"poltergeist": PackedStringArray("8T"),
+&"powersplit": PackedStringArray("8L48"),
+&"protect": PackedStringArray("8M", "8L1"),
+&"psychic": PackedStringArray("8M"),
+&"raindance": PackedStringArray("8M"),
+&"rest": PackedStringArray("8M"),
+&"rockslide": PackedStringArray("8M"),
+&"rocktomb": PackedStringArray("8M"),
+&"round": PackedStringArray("8M"),
+&"safeguard": PackedStringArray("8M"),
+&"sandstorm": PackedStringArray("8M"),
+&"shadowball": PackedStringArray("8M", "8L40"),
+&"skillswap": PackedStringArray("8M"),
+&"slam": PackedStringArray("8L32"),
+&"sleeptalk": PackedStringArray("8M"),
+&"snore": PackedStringArray("8M"),
+&"substitute": PackedStringArray("8M"),
+&"thief": PackedStringArray("8M"),
+&"toxicspikes": PackedStringArray("8M"),
+&"trick": PackedStringArray("8M"),
+&"trickroom": PackedStringArray("8M"),
+&"willowisp": PackedStringArray("8M"),
+&"wonderroom": PackedStringArray("8M"),
+&"zenheadbutt": PackedStringArray("8M")
+})
+pokemon_go = {
+"encounters": ["egg", "raid", "research"]
+}
+pending_callbacks = PackedStringArray()
+id = &"yamaskgalar"
+name = "Yamask-Galar"
+num = 562
+is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

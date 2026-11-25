@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://ddyagsoew36vb"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_5jfhe"]
+[ext_resource type="Script" uid="uid://bkfg2ghj0mkmg" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/steelmemory.gd" id="2_2xlwg"]
+
+[resource]
+script = ExtResource("2_2xlwg")
+item_user = PackedStringArray("Silvally-Steel")
+forced_forme = "Silvally-Steel"
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"steelmemory"
+name = "Steel Memory"
+num = 911
+gen = 7
+is_nonstandard = "Past"
+extra = {
+"onMemory": "Steel",
+"spritenum": 675.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onMemory", "forcedForme", "itemUser", "num", "gen", "isNonstandard")

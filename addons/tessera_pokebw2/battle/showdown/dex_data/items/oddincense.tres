@@ -1,0 +1,25 @@
+[gd_resource type="Resource" format=3 uid="uid://bs0swj4n5k58x"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_t6i5d"]
+[ext_resource type="Script" uid="uid://d10tula10fbm4" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/oddincense.gd" id="2_xqq7l"]
+
+[resource]
+script = ExtResource("2_xqq7l")
+fling = {
+"basePower": 10.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 15
+})
+pending_callbacks = PackedStringArray()
+id = &"oddincense"
+name = "Odd Incense"
+num = 314
+gen = 4
+is_nonstandard = "Past"
+extra = {
+"spritenum": 312.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onBasePowerPriority", "num", "gen", "isNonstandard")

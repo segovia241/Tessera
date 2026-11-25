@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://crrlx6v40qb7y"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_5wlld"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_move.gd" id="2_adl8x"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_ahllr"]
+[ext_resource type="Resource" uid="uid://bi524mpaytgem" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fighting.tres" id="4_0nqs3"]
+
+[resource]
+script = ExtResource("2_adl8x")
+type = ExtResource("4_0nqs3")
+category = "Special"
+base_power = 60
+pp = 15
+flags = PackedStringArray("protect", "mirror")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"hiddenpowerfighting"
+name = "Hidden Power Fighting"
+num = 237
+is_nonstandard = "Past"
+extra = {
+"contestType": "Clever",
+"placeholderFor": "Hidden Power"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "placeholderFor", "isNonstandard", "name", "pp", "priority", "flags", "target", "type", "contestType")

@@ -1,0 +1,72 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://c7k3liushb6mm"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_vokg3"]
+[ext_resource type="Resource" uid="uid://cny57yqjwlklr" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/honeygather.tres" id="2_ddpj4"]
+[ext_resource type="Resource" uid="uid://gbuuj5w5w2ke" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/hustle.tres" id="3_ap0gx"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_kwxq4"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_e7ww0"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_03qy2"]
+[ext_resource type="Resource" uid="uid://ql41jrc0kgi3" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/bug.tres" id="7_qspya"]
+[ext_resource type="Resource" uid="uid://3tdpi2kmhuid" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/flying.tres" id="8_gwgn0"]
+
+[resource]
+script = ExtResource("5_e7ww0")
+types = Array[ExtResource("6_03qy2")]([ExtResource("7_qspya"), ExtResource("8_gwgn0")])
+base_stats = Dictionary[String, int]({
+"atk": 30,
+"def": 42,
+"hp": 30,
+"spa": 30,
+"spd": 42,
+"spe": 70
+})
+abilities = Dictionary[String, ExtResource("1_vokg3")]({
+"0": ExtResource("2_ddpj4"),
+"H": ExtResource("3_ap0gx")
+})
+weight_kg = 5.5
+height_m = 0.3
+color = "Yellow"
+gender_ratio = Dictionary[String, float]({
+"F": 0.125,
+"M": 0.875
+})
+egg_groups = PackedStringArray("Bug")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Vespiquen")
+tier = "LC"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"aircutter": PackedStringArray("5D", "4T"),
+&"bugbite": PackedStringArray("9M", "9L1", "8L1", "7T", "7L13", "6T", "6L13", "5T", "5L13", "4T", "4L13"),
+&"bugbuzz": PackedStringArray("9M", "8M", "7L29", "6L29", "5L29"),
+&"dualwingbeat": PackedStringArray("8T"),
+&"endeavor": PackedStringArray("9M", "7T", "6T", "5T", "4T"),
+&"gust": PackedStringArray("9L1", "8L1", "7L1", "6L1", "5L1", "5D", "4L1"),
+&"lunge": PackedStringArray("9M"),
+&"mudslap": PackedStringArray("4T"),
+&"ominouswind": PackedStringArray("4T"),
+&"skittersmack": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"snore": PackedStringArray("8M", "7T", "6T", "5T", "4T"),
+&"stringshot": PackedStringArray("4T"),
+&"strugglebug": PackedStringArray("9M", "9L1", "8L1"),
+&"sweetscent": PackedStringArray("9L1", "8L1", "7L1", "6L1", "5L1", "4L1"),
+&"swift": PackedStringArray("4T"),
+&"tailwind": PackedStringArray("7T", "6T", "5T", "5D", "4T"),
+&"terablast": PackedStringArray("9M")
+})
+pokemon_go = {
+"encounters": ["wild"]
+}
+pending_callbacks = PackedStringArray()
+id = &"combee"
+name = "Combee"
+num = 415
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

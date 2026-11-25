@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://c7n8ohhmvxgam"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_w7p01"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_move.gd" id="2_osxlg"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_ma26p"]
+[ext_resource type="Resource" uid="uid://cdx4kn38ce1xg" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/steel.tres" id="4_wo6ef"]
+
+[resource]
+script = ExtResource("2_osxlg")
+type = ExtResource("4_wo6ef")
+accuracy = 85
+pp = 40
+flags = PackedStringArray("protect", "reflectable", "mirror", "sound", "bypasssub", "allyanim", "metronome")
+boosts = Dictionary[String, int]({
+"spd": -2
+})
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"spa": 1
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"metalsound"
+name = "Metal Sound"
+num = 319
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("protect", "reflectable", "mirror", "sound", "bypasssub", "allyanim", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "boosts", "target", "type", "zMove", "contestType")

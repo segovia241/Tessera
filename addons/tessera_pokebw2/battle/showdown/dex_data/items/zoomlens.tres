@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://b4kunrxrt1wig"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_jo20k"]
+[ext_resource type="Script" uid="uid://1pcr7u3l23tq" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/zoomlens.gd" id="2_0p65v"]
+
+[resource]
+script = ExtResource("2_0p65v")
+fling = {
+"basePower": 10.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onSourceModifyAccuracyPriority": -2
+})
+pending_callbacks = PackedStringArray()
+id = &"zoomlens"
+name = "Zoom Lens"
+num = 276
+gen = 4
+extra = {
+"spritenum": 574.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onSourceModifyAccuracyPriority", "num", "gen")

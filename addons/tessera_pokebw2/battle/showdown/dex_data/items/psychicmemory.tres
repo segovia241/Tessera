@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://b7wrkncpwkfgy"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_ili12"]
+[ext_resource type="Script" uid="uid://bxj0wai3r1oye" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/psychicmemory.gd" id="2_7smmd"]
+
+[resource]
+script = ExtResource("2_7smmd")
+item_user = PackedStringArray("Silvally-Psychic")
+forced_forme = "Silvally-Psychic"
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"psychicmemory"
+name = "Psychic Memory"
+num = 916
+gen = 7
+is_nonstandard = "Past"
+extra = {
+"onMemory": "Psychic",
+"spritenum": 680.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onMemory", "forcedForme", "itemUser", "num", "gen", "isNonstandard")

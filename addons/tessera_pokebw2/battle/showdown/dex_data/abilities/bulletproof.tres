@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://cj1xlu3r51ycv"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_5450l"]
+[ext_resource type="Script" uid="uid://15s0lq6kdlrb" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/bulletproof.gd" id="2_76ciu"]
+
+[resource]
+script = ExtResource("2_76ciu")
+rating = 3.0
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"bulletproof"
+name = "Bulletproof"
+num = 171
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

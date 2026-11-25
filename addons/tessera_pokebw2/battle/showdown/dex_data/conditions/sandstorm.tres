@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://cuw2x8y7mrmr2"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_h4kb8"]
+[ext_resource type="Script" uid="uid://bsapu7xmhh6lo" path="res://addons/tessera_pokebw2/battle/showdown/dex/conditions/sandstorm.gd" id="2_a5ftw"]
+
+[resource]
+script = ExtResource("2_a5ftw")
+duration = 5
+effect_type = "Weather"
+event_priorities = Dictionary[StringName, int]({
+&"onFieldResidualOrder": 1,
+&"onModifySpDPriority": 10
+})
+pending_callbacks = PackedStringArray()
+id = &"sandstorm"
+name = "Sandstorm"
+raw_keys = PackedStringArray("name", "effectType", "duration", "onModifySpDPriority", "onFieldResidualOrder")

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3 uid="uid://bbat7j8antyiw"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_3y21k"]
+[ext_resource type="Script" uid="uid://xvoyeq7wuhtb" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/waterspout.gd" id="2_b4u6c"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_1jd0v"]
+[ext_resource type="Resource" uid="uid://c2p8kox43ps4h" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/water.tres" id="4_go8km"]
+
+[resource]
+script = ExtResource("2_b4u6c")
+type = ExtResource("4_go8km")
+category = "Special"
+base_power = 150
+target = "allAdjacentFoes"
+flags = PackedStringArray("protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"waterspout"
+name = "Water Spout"
+num = 323
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

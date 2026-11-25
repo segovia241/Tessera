@@ -1,0 +1,37 @@
+[gd_resource type="Resource" format=3 uid="uid://ce4bj54cflw85"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_4nxur"]
+[ext_resource type="Script" uid="uid://dp6rwhc1so6jw" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/freezeshock.gd" id="2_ngurf"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_o74un"]
+[ext_resource type="Resource" uid="uid://cylqdwwk6dpp5" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ice.tres" id="4_qhxad"]
+
+[sub_resource type="Resource" id="Resource_ldo6j"]
+script = ExtResource("3_o74un")
+chance = 30
+status = "par"
+
+[resource]
+script = ExtResource("2_ngurf")
+type = ExtResource("4_qhxad")
+category = "Physical"
+base_power = 140
+accuracy = 90
+flags = PackedStringArray("charge", "protect", "mirror", "nosleeptalk", "failinstruct")
+secondaries = Array[ExtResource("3_o74un")]([SubResource("Resource_ldo6j")])
+single_secondary = true
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"freezeshock"
+name = "Freeze Shock"
+num = 553
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("charge", "protect", "mirror", "nosleeptalk", "failinstruct"),
+"secondary": PackedStringArray("chance", "status")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

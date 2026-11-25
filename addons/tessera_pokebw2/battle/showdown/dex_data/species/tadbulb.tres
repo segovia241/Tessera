@@ -1,0 +1,90 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dqa2dw5jt251x"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_3fvgx"]
+[ext_resource type="Resource" uid="uid://cpj06auu42aqe" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/owntempo.tres" id="2_deylh"]
+[ext_resource type="Resource" uid="uid://b7tq4y642e0fl" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/static.tres" id="3_falhd"]
+[ext_resource type="Resource" uid="uid://b56ff2p0ddj1o" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/damp.tres" id="4_wrclw"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_uqrdh"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_5gnlo"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_idyg3"]
+[ext_resource type="Resource" uid="uid://dhsnxtccnfi7j" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/electric.tres" id="8_5ip81"]
+
+[resource]
+script = ExtResource("6_5gnlo")
+types = Array[ExtResource("7_idyg3")]([ExtResource("8_5ip81")])
+base_stats = Dictionary[String, int]({
+"atk": 31,
+"def": 41,
+"hp": 61,
+"spa": 59,
+"spd": 35,
+"spe": 45
+})
+abilities = Dictionary[String, ExtResource("1_3fvgx")]({
+"0": ExtResource("2_deylh"),
+"1": ExtResource("3_falhd"),
+"H": ExtResource("4_wrclw")
+})
+weight_kg = 0.4
+height_m = 0.3
+color = "Yellow"
+egg_groups = PackedStringArray("Water 1")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Bellibolt")
+tier = "LC"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acidspray": PackedStringArray("9M"),
+&"charge": PackedStringArray("9M", "9L17"),
+&"chargebeam": PackedStringArray("9M"),
+&"chillingwater": PackedStringArray("9M"),
+&"confuseray": PackedStringArray("9M"),
+&"discharge": PackedStringArray("9L32"),
+&"eerieimpulse": PackedStringArray("9M"),
+&"electricterrain": PackedStringArray("9M", "9L40"),
+&"electroball": PackedStringArray("9M"),
+&"electroweb": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"flail": PackedStringArray("9L25"),
+&"hypervoice": PackedStringArray("9M"),
+&"lightscreen": PackedStringArray("9M"),
+&"muddywater": PackedStringArray("9M", "9E"),
+&"mudshot": PackedStringArray("9M", "9L24"),
+&"mudslap": PackedStringArray("9M", "9L1"),
+&"paraboliccharge": PackedStringArray("9E"),
+&"protect": PackedStringArray("9M"),
+&"raindance": PackedStringArray("9M"),
+&"reflect": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"soak": PackedStringArray("9E"),
+&"spark": PackedStringArray("9L21"),
+&"substitute": PackedStringArray("9M"),
+&"suckerpunch": PackedStringArray("9L45"),
+&"swift": PackedStringArray("9M"),
+&"tackle": PackedStringArray("9L1"),
+&"terablast": PackedStringArray("9M"),
+&"thunder": PackedStringArray("9M"),
+&"thunderbolt": PackedStringArray("9M"),
+&"thundershock": PackedStringArray("9L7"),
+&"thunderwave": PackedStringArray("9M"),
+&"voltswitch": PackedStringArray("9M"),
+&"watergun": PackedStringArray("9L11"),
+&"waterpulse": PackedStringArray("9M"),
+&"weatherball": PackedStringArray("9M", "9L36"),
+&"wildcharge": PackedStringArray("9M"),
+&"zapcannon": PackedStringArray("9L50")
+})
+pokemon_go = {
+"encounters": ["wild", "noshiny"]
+}
+pending_callbacks = PackedStringArray()
+id = &"tadbulb"
+name = "Tadbulb"
+num = 938
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

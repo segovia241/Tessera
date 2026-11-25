@@ -1,0 +1,45 @@
+[gd_resource type="Resource" format=3 uid="uid://ckp87a7v5xsxc"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_i5vj2"]
+[ext_resource type="Script" uid="uid://cnu5vtnrmfxkm" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_condition.gd" id="2_34ulj"]
+[ext_resource type="Script" uid="uid://dtaqqeglnelj6" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/taunt.gd" id="3_p3ekj"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="4_ys3qb"]
+[ext_resource type="Resource" uid="uid://du5tkgs4k7mug" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dark.tres" id="5_hh0au"]
+
+[sub_resource type="Resource" id="Resource_i4n13"]
+script = ExtResource("2_34ulj")
+duration = 3
+event_priorities = Dictionary[StringName, int]({
+&"onBeforeMovePriority": 5,
+&"onResidualOrder": 15
+})
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onResidualOrder", "onBeforeMovePriority")
+
+[resource]
+script = ExtResource("3_p3ekj")
+type = ExtResource("5_hh0au")
+pp = 20
+flags = PackedStringArray("protect", "reflectable", "mirror", "bypasssub", "metronome")
+volatile_status = "taunt"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_i4n13")
+z_move_boosts = Dictionary[String, int]({
+"atk": 1
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"taunt"
+name = "Taunt"
+num = 269
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"condition": PackedStringArray("duration", "onResidualOrder", "onBeforeMovePriority"),
+"flags": PackedStringArray("protect", "reflectable", "mirror", "bypasssub", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "volatileStatus", "condition", "target", "type", "zMove", "contestType")

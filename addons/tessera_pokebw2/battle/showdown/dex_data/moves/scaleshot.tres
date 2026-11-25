@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://pfv8pikjg5qp"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_sac8b"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_move.gd" id="2_q3i3j"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_udy8w"]
+[ext_resource type="Resource" uid="uid://c7ivepvvs6sf7" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dragon.tres" id="4_bmw1x"]
+
+[resource]
+script = ExtResource("2_q3i3j")
+type = ExtResource("4_bmw1x")
+category = "Physical"
+base_power = 25
+accuracy = 90
+pp = 20
+flags = PackedStringArray("protect", "mirror", "metronome")
+self_boost = Dictionary[String, int]({
+"def": -1,
+"spe": 1
+})
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array(2, 5)
+z_move_power = 140
+has_z_move_data = true
+max_move_power = 130
+pending_callbacks = PackedStringArray()
+id = &"scaleshot"
+name = "Scale Shot"
+num = 799
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome"),
+"selfBoost.boosts": PackedStringArray("def", "spe")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "multihit", "selfBoost", "target", "type", "zMove", "maxMove")

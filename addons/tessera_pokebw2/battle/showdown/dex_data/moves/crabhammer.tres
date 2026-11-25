@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dsipeahdns6nk"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_npffh"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_move.gd" id="2_vygtu"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_t5rni"]
+[ext_resource type="Resource" uid="uid://c2p8kox43ps4h" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/water.tres" id="4_xs46r"]
+
+[resource]
+script = ExtResource("2_vygtu")
+type = ExtResource("4_xs46r")
+category = "Physical"
+base_power = 100
+accuracy = 90
+pp = 10
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+crit_ratio = 2
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"crabhammer"
+name = "Crabhammer"
+num = 152
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "critRatio", "target", "type", "contestType")

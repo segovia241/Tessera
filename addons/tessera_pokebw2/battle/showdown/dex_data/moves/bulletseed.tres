@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://c3p03dk352glr"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_qag1j"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_move.gd" id="2_y42lw"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_slq4o"]
+[ext_resource type="Resource" uid="uid://bducu4sfhe4ni" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/grass.tres" id="4_c580j"]
+
+[resource]
+script = ExtResource("2_y42lw")
+type = ExtResource("4_c580j")
+category = "Physical"
+base_power = 25
+pp = 30
+flags = PackedStringArray("protect", "mirror", "metronome", "bullet")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array(2, 5)
+z_move_power = 140
+has_z_move_data = true
+max_move_power = 130
+pending_callbacks = PackedStringArray()
+id = &"bulletseed"
+name = "Bullet Seed"
+num = 331
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome", "bullet")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "multihit", "target", "type", "zMove", "maxMove", "contestType")

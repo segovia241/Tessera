@@ -1,0 +1,195 @@
+keys,en,es
+BATTLE_FOE_NAME,the opposing {name},el {name} rival
+BATTLE_OPPONENT,the opponent,el rival
+BATTLE_LEVEL,Lv{level},Nv{level}
+BATTLE_PP,PP {pp}/{max},PP {pp}/{max}
+BATTLE_HP_TAG,HP,PS
+BATTLE_COMMAND_FIGHT,Fight,Luchar
+BATTLE_COMMAND_BAG,Bag,Mochila
+BATTLE_COMMAND_POKEMON,Pokémon,Pokémon
+BATTLE_COMMAND_RUN,Run,Huir
+BATTLE_COMMAND_RUN_CONFIRM,Forfeit?,¿Rendirse?
+BATTLE_BACK,Back,Atrás
+BATTLE_CANCEL,Cancel,Cancelar
+BATTLE_PROMPT,What will {pokemon} do?,¿Qué hará {pokemon}?
+BATTLE_WAITING,Waiting for the other side…,Esperando al rival…
+BATTLE_CHOOSE_TARGET,Choose a target,Elige un objetivo
+BATTLE_CHOOSE_SWITCH,Choose a Pokémon,Elige un Pokémon
+BATTLE_CHOOSE_FORCED,Choose a Pokémon to send out,Elige qué Pokémon sacar
+BATTLE_CHOOSE_LEAD,Choose your lead Pokémon,Elige con qué Pokémon empezar
+BATTLE_PARTY_ACTIVE,In battle,En combate
+BATTLE_PARTY_CHOSEN,Chosen,Elegido
+BATTLE_REJECTED,That choice is not allowed: {reason},Esa elección no es válida: {reason}
+BATTLE_MECH_MEGA,Mega Evolve,Megaevolucionar
+BATTLE_MECH_MEGA_X,Mega Evolve X,Megaevolucionar X
+BATTLE_MECH_MEGA_Y,Mega Evolve Y,Megaevolucionar Y
+BATTLE_MECH_ULTRA_BURST,Ultra Burst,Ultraexplosión
+BATTLE_MECH_ZMOVE,Z-Move,Movimiento Z
+BATTLE_MECH_DYNAMAX,Dynamax,Dinamax
+BATTLE_MECH_TERA,Tera {type},Tera {type}
+BATTLE_BADGE_MEGA,MEGA,MEGA
+BATTLE_BADGE_DYNAMAX,DMAX,DMAX
+BATTLE_TYPE_NORMAL,Normal,Normal
+BATTLE_TYPE_FIRE,Fire,Fuego
+BATTLE_TYPE_WATER,Water,Agua
+BATTLE_TYPE_ELECTRIC,Electric,Eléctrico
+BATTLE_TYPE_GRASS,Grass,Planta
+BATTLE_TYPE_ICE,Ice,Hielo
+BATTLE_TYPE_FIGHTING,Fighting,Lucha
+BATTLE_TYPE_POISON,Poison,Veneno
+BATTLE_TYPE_GROUND,Ground,Tierra
+BATTLE_TYPE_FLYING,Flying,Volador
+BATTLE_TYPE_PSYCHIC,Psychic,Psíquico
+BATTLE_TYPE_BUG,Bug,Bicho
+BATTLE_TYPE_ROCK,Rock,Roca
+BATTLE_TYPE_GHOST,Ghost,Fantasma
+BATTLE_TYPE_DRAGON,Dragon,Dragón
+BATTLE_TYPE_DARK,Dark,Siniestro
+BATTLE_TYPE_STEEL,Steel,Acero
+BATTLE_TYPE_FAIRY,Fairy,Hada
+BATTLE_TYPE_STELLAR,Stellar,Astral
+BATTLE_STATUS_SHORT_BRN,BRN,QUE
+BATTLE_STATUS_SHORT_PAR,PAR,PAR
+BATTLE_STATUS_SHORT_SLP,SLP,DOR
+BATTLE_STATUS_SHORT_FRZ,FRZ,CON
+BATTLE_STATUS_SHORT_PSN,PSN,ENV
+BATTLE_STATUS_SHORT_TOX,TOX,ENV
+BATTLE_STATUS_SHORT_FNT,FNT,DEB
+BATTLE_STATUS_BRN,burn,quemadura
+BATTLE_STATUS_PAR,paralysis,parálisis
+BATTLE_STATUS_SLP,sleep,sueño
+BATTLE_STATUS_FRZ,freeze,congelación
+BATTLE_STATUS_PSN,poison,envenenamiento
+BATTLE_STATUS_TOX,poison,envenenamiento
+BATTLE_STAT_ATK,Attack,Ataque
+BATTLE_STAT_DEF,Defense,Defensa
+BATTLE_STAT_SPA,Sp. Atk,At. Esp.
+BATTLE_STAT_SPD,Sp. Def,Def. Esp.
+BATTLE_STAT_SPE,Speed,Velocidad
+BATTLE_STAT_ACCURACY,accuracy,Precisión
+BATTLE_STAT_EVASION,evasiveness,Evasión
+BATTLE_MSG_GO,Go! {pokemon}!,"¡Adelante, {pokemon}!"
+BATTLE_MSG_SENT_OUT,{trainer} sent out {pokemon}!,¡{trainer} sacó a {pokemon}!
+BATTLE_MSG_DRAGGED,{pokemon} was dragged out!,¡{pokemon} fue arrastrado al combate!
+BATTLE_MSG_COME_BACK,"{pokemon}, come back!","¡{pokemon}, vuelve!"
+BATTLE_MSG_WITHDREW,{trainer} withdrew {pokemon}!,¡{trainer} retiró a {pokemon}!
+BATTLE_MSG_MOVE,{pokemon} used {move}!,¡{pokemon} usó {move}!
+BATTLE_MSG_FAINT,{pokemon} fainted!,¡{pokemon} se debilitó!
+BATTLE_MSG_SUPER,It's super effective!,¡Es muy eficaz!
+BATTLE_MSG_RESISTED,It's not very effective…,No es muy eficaz…
+BATTLE_MSG_IMMUNE,It doesn't affect {pokemon}…,No afecta a {pokemon}…
+BATTLE_MSG_CRIT,A critical hit!,¡Un golpe crítico!
+BATTLE_MSG_MISS,{pokemon} avoided the attack!,¡{pokemon} esquivó el ataque!
+BATTLE_MSG_FAIL,But it failed!,¡Pero falló!
+BATTLE_MSG_NOTHING,But nothing happened!,¡Pero no pasó nada!
+BATTLE_MSG_NO_TARGET,But there was no target…,Pero no había ningún objetivo…
+BATTLE_MSG_HIT_ONCE,The Pokémon was hit 1 time!,¡Recibió 1 golpe!
+BATTLE_MSG_HIT_COUNT,The Pokémon was hit {count} times!,¡Recibió {count} golpes!
+BATTLE_MSG_OHKO,It's a one-hit KO!,¡KO de un golpe!
+BATTLE_MSG_STATUS_BRN,{pokemon} was burned!,¡{pokemon} se quemó!
+BATTLE_MSG_STATUS_PAR,{pokemon} is paralyzed! It may be unable to move!,¡{pokemon} está paralizado! Quizás no pueda moverse.
+BATTLE_MSG_STATUS_SLP,{pokemon} fell asleep!,¡{pokemon} se durmió!
+BATTLE_MSG_STATUS_FRZ,{pokemon} was frozen solid!,¡{pokemon} se congeló!
+BATTLE_MSG_STATUS_PSN,{pokemon} was poisoned!,¡{pokemon} fue envenenado!
+BATTLE_MSG_STATUS_TOX,{pokemon} was badly poisoned!,¡{pokemon} fue gravemente envenenado!
+BATTLE_MSG_CURE,{pokemon} was cured of its {status}!,¡{pokemon} se curó de su {status}!
+BATTLE_MSG_WOKE,{pokemon} woke up!,¡{pokemon} se despertó!
+BATTLE_MSG_THAWED,{pokemon} thawed out!,¡{pokemon} se descongeló!
+BATTLE_MSG_CANT_PAR,{pokemon} is paralyzed! It can't move!,¡{pokemon} está paralizado! ¡No se puede mover!
+BATTLE_MSG_CANT_SLP,{pokemon} is fast asleep.,{pokemon} está profundamente dormido.
+BATTLE_MSG_CANT_FRZ,{pokemon} is frozen solid!,¡{pokemon} está congelado!
+BATTLE_MSG_CANT_FLINCH,{pokemon} flinched and couldn't move!,¡{pokemon} retrocedió y no se pudo mover!
+BATTLE_MSG_CANT_RECHARGE,{pokemon} must recharge!,¡{pokemon} necesita recuperarse!
+BATTLE_MSG_CANT,{pokemon} can't move!,¡{pokemon} no se puede mover!
+BATTLE_MSG_HURT_BRN,{pokemon} was hurt by its burn!,¡{pokemon} se resiente de la quemadura!
+BATTLE_MSG_HURT_PSN,{pokemon} was hurt by poison!,¡El veneno resta PS a {pokemon}!
+BATTLE_MSG_HURT_RECOIL,{pokemon} was damaged by the recoil!,¡{pokemon} también se hizo daño!
+BATTLE_MSG_HURT_ROCKS,Pointed stones dug into {pokemon}!,¡Unas piedras puntiagudas dañan a {pokemon}!
+BATTLE_MSG_HURT_SANDSTORM,{pokemon} is buffeted by the sandstorm!,¡La tormenta de arena zarandea a {pokemon}!
+BATTLE_MSG_HURT_HAIL,{pokemon} is buffeted by the hail!,¡El granizo golpea a {pokemon}!
+BATTLE_MSG_HURT_ITEM,{pokemon} was hurt by its {item}!,¡{pokemon} se hizo daño con su {item}!
+BATTLE_MSG_HEAL,{pokemon} had its HP restored.,{pokemon} recuperó PS.
+BATTLE_MSG_HEAL_ITEM,{pokemon} restored HP using its {item}!,¡{pokemon} recuperó PS con su {item}!
+BATTLE_MSG_DRAIN,{pokemon} had its energy drained!,¡{pokemon} perdió energía!
+BATTLE_MSG_ABILITY,[{pokemon}'s {ability}],[{ability} de {pokemon}]
+BATTLE_MSG_ATE,{pokemon} ate its {item}!,¡{pokemon} se comió su {item}!
+BATTLE_MSG_ENDITEM,{pokemon} lost its {item}!,¡{pokemon} perdió su {item}!
+BATTLE_MSG_PREPARE,{pokemon} is getting ready to use {move}!,¡{pokemon} se prepara para usar {move}!
+BATTLE_MSG_BOOST_0,{pokemon}'s {stat} won't go any higher!,¡{stat} de {pokemon} no puede subir más!
+BATTLE_MSG_BOOST_1,{pokemon}'s {stat} rose!,¡{stat} de {pokemon} subió!
+BATTLE_MSG_BOOST_2,{pokemon}'s {stat} rose sharply!,¡{stat} de {pokemon} subió mucho!
+BATTLE_MSG_BOOST_3,{pokemon}'s {stat} rose drastically!,¡{stat} de {pokemon} subió muchísimo!
+BATTLE_MSG_UNBOOST_0,{pokemon}'s {stat} won't go any lower!,¡{stat} de {pokemon} no puede bajar más!
+BATTLE_MSG_UNBOOST_1,{pokemon}'s {stat} fell!,¡{stat} de {pokemon} bajó!
+BATTLE_MSG_UNBOOST_2,{pokemon}'s {stat} harshly fell!,¡{stat} de {pokemon} bajó mucho!
+BATTLE_MSG_UNBOOST_3,{pokemon}'s {stat} severely fell!,¡{stat} de {pokemon} bajó muchísimo!
+BATTLE_MSG_CLEAR_BOOST,{pokemon}'s stat changes were removed!,¡Se anularon los cambios de características de {pokemon}!
+BATTLE_MSG_CLEAR_ALL_BOOST,All stat changes were eliminated!,¡Se anularon todos los cambios de características!
+BATTLE_MSG_EFFECT_START,{effect} took effect!,¡{effect} surtió efecto!
+BATTLE_MSG_EFFECT_END,{effect} wore off.,{effect} dejó de tener efecto.
+BATTLE_MSG_SIDE_START_OWN,{effect} took effect on your team!,¡{effect} afecta a tu equipo!
+BATTLE_MSG_SIDE_START_FOE,{effect} took effect on the opposing team!,¡{effect} afecta al equipo rival!
+BATTLE_MSG_SIDE_END_OWN,{effect} wore off for your team.,{effect} dejó de afectar a tu equipo.
+BATTLE_MSG_SIDE_END_FOE,{effect} wore off for the opposing team.,{effect} dejó de afectar al equipo rival.
+BATTLE_MSG_PROTECT,{pokemon} protected itself!,¡{pokemon} se protegió!
+BATTLE_MSG_CONFUSED,{pokemon} became confused!,¡{pokemon} se encuentra confuso!
+BATTLE_MSG_CONFUSION_END,{pokemon} snapped out of its confusion!,¡{pokemon} ya no está confuso!
+BATTLE_MSG_SUBSTITUTE,{pokemon} put in a substitute!,¡{pokemon} creó un sustituto!
+BATTLE_MSG_SUBSTITUTE_END,{pokemon}'s substitute faded!,¡El sustituto de {pokemon} desapareció!
+BATTLE_MSG_MEGA,{pokemon} has Mega Evolved!,¡{pokemon} ha megaevolucionado!
+BATTLE_MSG_PRIMAL,{pokemon}'s Primal Reversion! It reverted to its primal form!,¡Regresión primigenia de {pokemon}! ¡Recuperó su forma primitiva!
+BATTLE_MSG_ULTRA_BURST,Bright light is about to burst out of {pokemon}!,¡Una luz cegadora va a salir de {pokemon}!
+BATTLE_MSG_ZPOWER,{pokemon} surrounded itself with its Z-Power!,¡{pokemon} se rodea de su Poder Z!
+BATTLE_MSG_DYNAMAX,{pokemon} Dynamaxed!,¡{pokemon} se dinamaxizó!
+BATTLE_MSG_DYNAMAX_END,{pokemon} returned to its normal size!,¡{pokemon} volvió a su tamaño normal!
+BATTLE_MSG_TERA,{pokemon} has Terastallized into the {type} type!,¡{pokemon} se ha teracristalizado en el tipo {type}!
+BATTLE_MSG_TRANSFORM,{pokemon} transformed into {species}!,¡{pokemon} se transformó en {species}!
+BATTLE_MSG_WIN,{trainer} won the battle!,¡{trainer} ganó el combate!
+BATTLE_MSG_TIE,The battle ended in a tie!,¡El combate terminó en empate!
+BATTLE_WEATHER_START_RAINDANCE,It started to rain!,¡Empezó a llover!
+BATTLE_WEATHER_UPKEEP_RAINDANCE,Rain continues to fall.,Sigue lloviendo.
+BATTLE_WEATHER_END_RAINDANCE,The rain stopped.,Dejó de llover.
+BATTLE_WEATHER_START_SUNNYDAY,The sunlight turned harsh!,¡El sol pega fuerte!
+BATTLE_WEATHER_UPKEEP_SUNNYDAY,The sunlight is strong.,El sol sigue pegando fuerte.
+BATTLE_WEATHER_END_SUNNYDAY,The harsh sunlight faded.,El sol vuelve a brillar como siempre.
+BATTLE_WEATHER_START_SANDSTORM,A sandstorm kicked up!,¡Se levantó una tormenta de arena!
+BATTLE_WEATHER_UPKEEP_SANDSTORM,The sandstorm is raging.,La tormenta de arena arrecia.
+BATTLE_WEATHER_END_SANDSTORM,The sandstorm subsided.,La tormenta de arena amainó.
+BATTLE_WEATHER_START_HAIL,It started to hail!,¡Empezó a granizar!
+BATTLE_WEATHER_UPKEEP_HAIL,The hail is crashing down.,Sigue granizando.
+BATTLE_WEATHER_END_HAIL,The hail stopped.,Dejó de granizar.
+BATTLE_WEATHER_START_SNOWSCAPE,It started to snow!,¡Empezó a nevar!
+BATTLE_WEATHER_UPKEEP_SNOWSCAPE,Snow continues to fall.,Sigue nevando.
+BATTLE_WEATHER_END_SNOWSCAPE,The snow stopped.,Dejó de nevar.
+BATTLE_WEATHER_START_DESOLATELAND,The sunlight turned extremely harsh!,¡El sol abrasa!
+BATTLE_WEATHER_UPKEEP_DESOLATELAND,The sunlight is extremely harsh.,El sol sigue abrasando.
+BATTLE_WEATHER_END_DESOLATELAND,The extremely harsh sunlight faded.,El sol vuelve a la normalidad.
+BATTLE_WEATHER_START_PRIMORDIALSEA,A heavy rain began to fall!,¡Empezó a diluviar!
+BATTLE_WEATHER_UPKEEP_PRIMORDIALSEA,The heavy rain continues.,Sigue diluviando.
+BATTLE_WEATHER_END_PRIMORDIALSEA,The heavy rain has lifted!,¡El diluvio paró!
+BATTLE_WEATHER_START_DELTASTREAM,Mysterious strong winds are protecting Flying-type Pokémon!,¡Unas misteriosas turbulencias protegen a los Pokémon de tipo Volador!
+BATTLE_WEATHER_UPKEEP_DELTASTREAM,The mysterious strong winds blow on.,Las turbulencias siguen soplando.
+BATTLE_WEATHER_END_DELTASTREAM,The mysterious strong winds have dissipated!,¡Las turbulencias se disiparon!
+BATTLE_FIELD_START_ELECTRICTERRAIN,An electric current ran across the battlefield!,¡Una corriente eléctrica recorre el terreno de combate!
+BATTLE_FIELD_END_ELECTRICTERRAIN,The electricity disappeared from the battlefield.,La electricidad desapareció del terreno de combate.
+BATTLE_FIELD_START_GRASSYTERRAIN,Grass grew to cover the battlefield!,¡La hierba cubrió el terreno de combate!
+BATTLE_FIELD_END_GRASSYTERRAIN,The grass disappeared from the battlefield.,La hierba desapareció del terreno de combate.
+BATTLE_FIELD_START_MISTYTERRAIN,Mist swirled around the battlefield!,¡La niebla envolvió el terreno de combate!
+BATTLE_FIELD_END_MISTYTERRAIN,The mist disappeared from the battlefield.,La niebla desapareció del terreno de combate.
+BATTLE_FIELD_START_PSYCHICTERRAIN,The battlefield got weird!,¡El terreno de combate se volvió extraño!
+BATTLE_FIELD_END_PSYCHICTERRAIN,The weirdness disappeared from the battlefield!,¡El terreno de combate volvió a la normalidad!
+BATTLE_FIELD_START_TRICKROOM,The dimensions were twisted!,¡Se retorcieron las dimensiones!
+BATTLE_FIELD_END_TRICKROOM,The twisted dimensions returned to normal!,¡Las dimensiones volvieron a la normalidad!
+BATTLE_END_FORFEIT,A player forfeited.,Un jugador se ha rendido.
+BATTLE_END_CANCELLED,The battle was cancelled.,El combate se ha cancelado.
+BATTLE_END_TIMEOUT,A player ran out of time.,A un jugador se le acabó el tiempo.
+BATTLE_END_OPPONENT_LEFT,Your opponent left the battle.,Tu rival ha abandonado el combate.
+BATTLE_END_HOST_LEFT,The host left; the battle is over.,El anfitrión se ha ido; el combate ha terminado.
+BATTLE_CHALLENGE_DECLINED,The battle was declined.,Han rechazado el combate.
+BATTLE_CHALLENGE_CANCELLED,The challenge was cancelled.,El desafío se ha cancelado.
+BATTLE_CHALLENGE_BUSY,That player is already in a battle.,Ese jugador ya está en un combate.
+BATTLE_CHALLENGE_GONE,That player is no longer here.,Ese jugador ya no está.
+BATTLE_CHALLENGE_INVALID,The challenge is not valid.,El desafío no es válido.
+BATTLE_REJECT_STALE,That choice is no longer valid.,Esa elección ya no es válida.
+BATTLE_REJECT_MALFORMED,That choice could not be read.,No se ha podido leer esa elección.
+BATTLE_REJECT_NOT_RUNNING,The battle is not running.,El combate no está en curso.

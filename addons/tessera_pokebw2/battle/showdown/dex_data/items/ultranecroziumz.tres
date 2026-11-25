@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://io6ijtwewvcq"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_gllc6"]
+[ext_resource type="Script" uid="uid://dtnwsjgivp0os" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_item.gd" id="2_ug435"]
+
+[resource]
+script = ExtResource("2_ug435")
+item_user = PackedStringArray("Necrozma-Ultra")
+z_move = "Light That Burns the Sky"
+is_z_crystal = true
+z_move_from = "Photon Geyser"
+tags = PackedStringArray()
+event_constants = Dictionary[StringName, Variant]({
+&"onTakeItem": false
+})
+pending_callbacks = PackedStringArray()
+id = &"ultranecroziumz"
+name = "Ultranecrozium Z"
+num = 923
+gen = 7
+is_nonstandard = "Past"
+extra = {
+"spritenum": 687.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onTakeItem", "zMove", "zMoveFrom", "itemUser", "num", "gen", "isNonstandard")

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3 uid="uid://dc46la1fp4hjc"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_wgwls"]
+[ext_resource type="Script" uid="uid://ctw431gc5teka" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/ripen.gd" id="2_11yy2"]
+
+[resource]
+script = ExtResource("2_11yy2")
+rating = 2.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onSourceModifyDamagePriority": -1,
+&"onTryEatItemPriority": -1
+})
+pending_callbacks = PackedStringArray()
+id = &"ripen"
+name = "Ripen"
+num = 247
+raw_keys = PackedStringArray("onSourceModifyDamagePriority", "onTryEatItemPriority", "flags", "name", "rating", "num")

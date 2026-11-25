@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://ca3sirp7plfw2"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_r5ouv"]
+[ext_resource type="Script" uid="uid://r0gj8w0iakvc" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/quickfeet.gd" id="2_2pvby"]
+
+[resource]
+script = ExtResource("2_2pvby")
+rating = 2.5
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"quickfeet"
+name = "Quick Feet"
+num = 95
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

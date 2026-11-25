@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3 uid="uid://merroy3qbq5e"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_mcvrm"]
+[ext_resource type="Script" uid="uid://cmrkh05nn8og4" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/watergem.gd" id="2_ta0hv"]
+
+[resource]
+script = ExtResource("2_ta0hv")
+is_gem = true
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"watergem"
+name = "Water Gem"
+num = 549
+gen = 5
+is_nonstandard = "Past"
+extra = {
+"spritenum": 528.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "isGem", "num", "gen", "isNonstandard")

@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dqp3tmhckbcmg"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_k774c"]
+[ext_resource type="Resource" uid="uid://bugoahpwinoy8" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/commander.tres" id="2_pau01"]
+[ext_resource type="Resource" uid="uid://c6bjkmjkuqsle" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/stormdrain.tres" id="3_iti6o"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_dckw3"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_c8e23"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_41jrv"]
+[ext_resource type="Resource" uid="uid://c7ivepvvs6sf7" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dragon.tres" id="7_jo0fp"]
+[ext_resource type="Resource" uid="uid://c2p8kox43ps4h" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/water.tres" id="8_csuuk"]
+
+[resource]
+script = ExtResource("5_c8e23")
+types = Array[ExtResource("6_41jrv")]([ExtResource("7_jo0fp"), ExtResource("8_csuuk")])
+base_stats = Dictionary[String, int]({
+"atk": 65,
+"def": 90,
+"hp": 68,
+"spa": 135,
+"spd": 125,
+"spe": 92
+})
+abilities = Dictionary[String, ExtResource("1_k774c")]({
+"0": ExtResource("2_pau01"),
+"H": ExtResource("3_iti6o")
+})
+weight_kg = 24.0
+height_m = 0.3
+color = "Yellow"
+egg_groups = PackedStringArray("Water 2")
+tags = PackedStringArray()
+base_species = "Tatsugiri"
+forme = "Stretchy-Mega"
+other_formes = PackedStringArray()
+required_item = "Tatsugirinite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"tatsugiristretchymega"
+name = "Tatsugiri-Stretchy-Mega"
+num = 978
+is_nonstandard = "Future"
+extra = {
+"battleOnly": "Tatsugiri-Stretchy"
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "battleOnly")

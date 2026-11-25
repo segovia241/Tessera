@@ -1,0 +1,30 @@
+[gd_resource type="Resource" format=3 uid="uid://byidlhk2el1dy"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_nxp5o"]
+[ext_resource type="Script" uid="uid://u3jw0rkrp0s3" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/crushgrip.gd" id="2_4pv3m"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_njhry"]
+[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="4_1ny6o"]
+
+[resource]
+script = ExtResource("2_4pv3m")
+type = ExtResource("4_1ny6o")
+category = "Physical"
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 190
+has_z_move_data = true
+max_move_power = 140
+pending_callbacks = PackedStringArray()
+id = &"crushgrip"
+name = "Crush Grip"
+num = 462
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "maxMove", "contestType")

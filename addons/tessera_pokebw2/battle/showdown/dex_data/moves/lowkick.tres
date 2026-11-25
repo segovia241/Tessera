@@ -1,0 +1,30 @@
+[gd_resource type="Resource" format=3 uid="uid://dyfsggr7c222w"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_6oq6t"]
+[ext_resource type="Script" uid="uid://bms78p7047e0m" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/lowkick.gd" id="2_mycev"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_qixq8"]
+[ext_resource type="Resource" uid="uid://bi524mpaytgem" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fighting.tres" id="4_kiaev"]
+
+[resource]
+script = ExtResource("2_mycev")
+type = ExtResource("4_kiaev")
+category = "Physical"
+pp = 20
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 160
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"lowkick"
+name = "Low Kick"
+num = 67
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

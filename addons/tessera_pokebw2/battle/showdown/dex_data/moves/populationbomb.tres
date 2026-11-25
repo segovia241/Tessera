@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://b36dwasbdjiep"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_kelxi"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_move.gd" id="2_f0vju"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_cmfcf"]
+[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="4_6we4h"]
+
+[resource]
+script = ExtResource("2_f0vju")
+type = ExtResource("4_6we4h")
+category = "Physical"
+base_power = 20
+accuracy = 90
+pp = 10
+flags = PackedStringArray("contact", "protect", "mirror", "slicing")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array(10)
+pending_callbacks = PackedStringArray()
+id = &"populationbomb"
+name = "Population Bomb"
+num = 860
+extra = {
+"multiaccuracy": true
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "slicing")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "multihit", "multiaccuracy", "target", "type")

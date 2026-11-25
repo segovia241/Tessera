@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://b2lijxwen3vam"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_iuxen"]
+[ext_resource type="Script" uid="uid://ev5rrnii1ii4" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/tidyup.gd" id="2_6vt4t"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_tgrkk"]
+[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="4_bh3vy"]
+
+[resource]
+script = ExtResource("2_6vt4t")
+type = ExtResource("4_bh3vy")
+accuracy = 0
+always_hits = true
+pp = 10
+target = "self"
+flags = PackedStringArray()
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"tidyup"
+name = "Tidy Up"
+num = 882
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type")

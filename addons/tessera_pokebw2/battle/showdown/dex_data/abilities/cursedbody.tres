@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://deo54w5wocqe1"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_bdyk2"]
+[ext_resource type="Script" uid="uid://w7gst8ecyq67" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/cursedbody.gd" id="2_fed2b"]
+
+[resource]
+script = ExtResource("2_fed2b")
+rating = 2.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"cursedbody"
+name = "Cursed Body"
+num = 130
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

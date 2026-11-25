@@ -1,0 +1,16 @@
+[gd_resource type="Resource" format=3 uid="uid://cagxf6ne48f3"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_m5k0t"]
+[ext_resource type="Script" uid="uid://iw4fvqsb2d15" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/rivalry.gd" id="2_chovj"]
+
+[resource]
+script = ExtResource("2_chovj")
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 24
+})
+pending_callbacks = PackedStringArray()
+id = &"rivalry"
+name = "Rivalry"
+num = 79
+raw_keys = PackedStringArray("onBasePowerPriority", "flags", "name", "rating", "num")

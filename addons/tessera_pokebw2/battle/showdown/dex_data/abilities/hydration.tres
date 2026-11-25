@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3 uid="uid://7yhoa636ify"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_yihyg"]
+[ext_resource type="Script" uid="uid://bgl6nxgpvxh46" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/hydration.gd" id="2_m4aii"]
+
+[resource]
+script = ExtResource("2_m4aii")
+rating = 1.5
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onResidualOrder": 5,
+&"onResidualSubOrder": 3
+})
+pending_callbacks = PackedStringArray()
+id = &"hydration"
+name = "Hydration"
+num = 93
+raw_keys = PackedStringArray("onResidualOrder", "onResidualSubOrder", "flags", "name", "rating", "num")

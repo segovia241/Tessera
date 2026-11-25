@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://b0i6vt6687f7b"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_k3tn7"]
+[ext_resource type="Script" uid="uid://cwq1cypfaidad" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/salamencite.gd" id="2_hgqcf"]
+
+[resource]
+script = ExtResource("2_hgqcf")
+mega_stone = Dictionary[String, String]({
+"Salamence": "Salamence-Mega"
+})
+item_user = PackedStringArray("Salamence")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"salamencite"
+name = "Salamencite"
+num = 769
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"spritenum": 627.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

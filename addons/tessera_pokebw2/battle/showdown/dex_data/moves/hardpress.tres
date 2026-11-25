@@ -1,0 +1,25 @@
+[gd_resource type="Resource" format=3 uid="uid://cfkhvx0djwfja"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_6oaq1"]
+[ext_resource type="Script" uid="uid://br6jn7rx7mvq5" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/hardpress.gd" id="2_8j646"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_oxrhv"]
+[ext_resource type="Resource" uid="uid://cdx4kn38ce1xg" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/steel.tres" id="4_ilqne"]
+
+[resource]
+script = ExtResource("2_8j646")
+type = ExtResource("4_ilqne")
+category = "Physical"
+pp = 10
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"hardpress"
+name = "Hard Press"
+num = 912
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type")

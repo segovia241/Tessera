@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://b520a16ohr0vb"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_vbr4p"]
+[ext_resource type="Script" uid="uid://cs5abirflnwmd" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/icescales.gd" id="2_o0851"]
+
+[resource]
+script = ExtResource("2_o0851")
+rating = 4.0
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"icescales"
+name = "Ice Scales"
+num = 246
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

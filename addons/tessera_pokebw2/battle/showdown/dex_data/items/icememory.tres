@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://dl5jlogi7typg"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_ws08e"]
+[ext_resource type="Script" uid="uid://qrk8upx71swn" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/icememory.gd" id="2_l2aph"]
+
+[resource]
+script = ExtResource("2_l2aph")
+item_user = PackedStringArray("Silvally-Ice")
+forced_forme = "Silvally-Ice"
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"icememory"
+name = "Ice Memory"
+num = 917
+gen = 7
+is_nonstandard = "Past"
+extra = {
+"onMemory": "Ice",
+"spritenum": 681.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onMemory", "forcedForme", "itemUser", "num", "gen", "isNonstandard")

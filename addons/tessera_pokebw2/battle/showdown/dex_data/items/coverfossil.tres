@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://vscgmp61nxif"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_idunm"]
+[ext_resource type="Script" uid="uid://dtnwsjgivp0os" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_item.gd" id="2_n5h6u"]
+
+[resource]
+script = ExtResource("2_n5h6u")
+fling = {
+"basePower": 100.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"coverfossil"
+name = "Cover Fossil"
+num = 572
+gen = 5
+is_nonstandard = "Past"
+extra = {
+"spritenum": 85.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen", "isNonstandard")

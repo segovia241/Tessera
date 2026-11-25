@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bgxagrqvjuull"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_s2ry0"]
+[ext_resource type="Resource" uid="uid://p5y5qte410l6" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/innardsout.tres" id="2_53s30"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_nj44f"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_2oivr"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_umc1j"]
+[ext_resource type="Resource" uid="uid://bducu4sfhe4ni" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/grass.tres" id="6_jnur2"]
+[ext_resource type="Resource" uid="uid://djv7ix2q8hu25" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/poison.tres" id="7_ltu3x"]
+
+[resource]
+script = ExtResource("4_2oivr")
+types = Array[ExtResource("5_umc1j")]([ExtResource("6_jnur2"), ExtResource("7_ltu3x")])
+base_stats = Dictionary[String, int]({
+"atk": 125,
+"def": 85,
+"hp": 80,
+"spa": 135,
+"spd": 95,
+"spe": 70
+})
+abilities = Dictionary[String, ExtResource("1_s2ry0")]({
+"0": ExtResource("2_53s30")
+})
+weight_kg = 125.5
+height_m = 4.5
+color = "Green"
+egg_groups = PackedStringArray("Grass")
+tags = PackedStringArray()
+base_species = "Victreebel"
+forme = "Mega"
+other_formes = PackedStringArray()
+required_item = "Victreebelite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"victreebelmega"
+name = "Victreebel-Mega"
+num = 71
+gen = 9
+is_nonstandard = "Future"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "gen")

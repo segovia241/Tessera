@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://mn00nb88uutv"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_o8sj4"]
+[ext_resource type="Resource" uid="uid://de1mrtte3dmva" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/lightningrod.tres" id="2_h3gha"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_rqqho"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_skrof"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_06sid"]
+[ext_resource type="Resource" uid="uid://dhsnxtccnfi7j" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/electric.tres" id="6_3fiab"]
+
+[resource]
+script = ExtResource("4_skrof")
+types = Array[ExtResource("5_06sid")]([ExtResource("6_3fiab")])
+base_stats = Dictionary[String, int]({
+"atk": 55,
+"def": 40,
+"hp": 35,
+"spa": 50,
+"spd": 50,
+"spe": 90
+})
+abilities = Dictionary[String, ExtResource("1_o8sj4")]({
+"0": ExtResource("2_h3gha")
+})
+weight_kg = 6.0
+height_m = 0.4
+color = "Yellow"
+gender = "F"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("True Past")
+base_species = "Pikachu"
+forme = "Rock-Star"
+other_formes = PackedStringArray()
+changes_from = "Pikachu-Cosplay"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"meteormash": PackedStringArray("6R")
+})
+learnset_data = {
+"eventOnly": true
+}
+pending_callbacks = PackedStringArray()
+id = &"pikachurockstar"
+name = "Pikachu-Rock-Star"
+num = 25
+gen = 6
+is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "changesFrom", "gen")

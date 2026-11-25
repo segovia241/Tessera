@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://bjohdauvq81u4"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_g5pra"]
+[ext_resource type="Script" uid="uid://t4raxw880pir" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/deltastream.gd" id="2_l5naf"]
+
+[resource]
+script = ExtResource("2_l5naf")
+rating = 4.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"deltastream"
+name = "Delta Stream"
+num = 191
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

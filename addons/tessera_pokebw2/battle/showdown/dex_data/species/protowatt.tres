@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cfvba7tcyj15i"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_iweju"]
+[ext_resource type="Resource" uid="uid://c43aljts5bpd4" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/trace.tres" id="2_47qq5"]
+[ext_resource type="Resource" uid="uid://cew2iq7nrw4g2" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/magicguard.tres" id="3_8be0a"]
+[ext_resource type="Resource" uid="uid://dixsbtdwrelmv" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/minus.tres" id="4_n011w"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_pbwxm"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_86uyx"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_bwlb5"]
+[ext_resource type="Resource" uid="uid://dhsnxtccnfi7j" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/electric.tres" id="8_mx0ne"]
+[ext_resource type="Resource" uid="uid://c2p8kox43ps4h" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/water.tres" id="9_m41ms"]
+
+[resource]
+script = ExtResource("6_86uyx")
+types = Array[ExtResource("7_bwlb5")]([ExtResource("8_mx0ne"), ExtResource("9_m41ms")])
+base_stats = Dictionary[String, int]({
+"atk": 44,
+"def": 33,
+"hp": 51,
+"spa": 43,
+"spd": 34,
+"spe": 65
+})
+abilities = Dictionary[String, ExtResource("1_iweju")]({
+"0": ExtResource("2_47qq5"),
+"1": ExtResource("3_8be0a"),
+"H": ExtResource("4_n011w")
+})
+weight_kg = 0.1
+height_m = 0.1
+color = "Red"
+egg_groups = PackedStringArray("Water 1", "Fairy")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Krilowatt")
+tier = "CAP LC"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"bubble": PackedStringArray("7L1", "4L1"),
+&"charge": PackedStringArray("9M", "9L1", "8L1", "7L1", "4L1"),
+&"confuseray": PackedStringArray("9M", "9L10", "8L10", "7L11", "4L11"),
+&"counter": PackedStringArray("9E", "8E", "7E", "4E"),
+&"entrainment": PackedStringArray("9E", "8E", "7E"),
+&"followme": PackedStringArray("9E", "8E", "7E", "4E"),
+&"mefirst": PackedStringArray("7E", "4E"),
+&"metronome": PackedStringArray("7E", "4E"),
+&"mindreader": PackedStringArray("7E", "4E"),
+&"mirrorcoat": PackedStringArray("9E", "8E", "7E", "4E"),
+&"sheercold": PackedStringArray("9E", "8E", "7E", "4E"),
+&"speedswap": PackedStringArray("7E"),
+&"terablast": PackedStringArray("9M"),
+&"thundershock": PackedStringArray("9L5", "8L5", "7L5", "4L5"),
+&"watergun": PackedStringArray("9L1", "8L1")
+})
+pending_callbacks = PackedStringArray()
+id = &"protowatt"
+name = "Protowatt"
+num = -65
+gen = 4
+is_nonstandard = "CAP"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups", "gen")

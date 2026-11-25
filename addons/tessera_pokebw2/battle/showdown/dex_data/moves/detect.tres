@@ -1,0 +1,36 @@
+[gd_resource type="Resource" format=3 uid="uid://cnlvfyb8una5h"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_0cuuq"]
+[ext_resource type="Script" uid="uid://sg00igya0dc4" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/detect.gd" id="2_8ch87"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_dnksk"]
+[ext_resource type="Resource" uid="uid://bi524mpaytgem" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fighting.tres" id="4_1plng"]
+
+[resource]
+script = ExtResource("2_8ch87")
+type = ExtResource("4_1plng")
+accuracy = 0
+always_hits = true
+priority = 4
+target = "self"
+flags = PackedStringArray("noassist", "failcopycat")
+volatile_status = "protect"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"evasion": 1
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"detect"
+name = "Detect"
+num = 197
+extra = {
+"contestType": "Cool",
+"stallingMove": true
+}
+key_order = {
+"flags": PackedStringArray("noassist", "failcopycat")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "stallingMove", "volatileStatus", "target", "type", "zMove", "contestType")

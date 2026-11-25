@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://bmh4qysn66e1c"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_n4487"]
+[ext_resource type="Script" uid="uid://j3ixewkudkxc" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/toxicboost.gd" id="2_xacds"]
+
+[resource]
+script = ExtResource("2_xacds")
+rating = 3.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 19
+})
+pending_callbacks = PackedStringArray()
+id = &"toxicboost"
+name = "Toxic Boost"
+num = 137
+raw_keys = PackedStringArray("onBasePowerPriority", "flags", "name", "rating", "num")

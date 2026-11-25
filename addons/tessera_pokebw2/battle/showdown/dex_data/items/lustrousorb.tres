@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://cfkx8qnaxf14s"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_7iyvc"]
+[ext_resource type="Script" uid="uid://cuviupd2df7le" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/lustrousorb.gd" id="2_p7m5n"]
+
+[resource]
+script = ExtResource("2_p7m5n")
+fling = {
+"basePower": 60.0
+}
+item_user = PackedStringArray("Palkia")
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 15
+})
+pending_callbacks = PackedStringArray()
+id = &"lustrousorb"
+name = "Lustrous Orb"
+num = 136
+gen = 4
+extra = {
+"spritenum": 265.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onBasePowerPriority", "itemUser", "num", "gen")

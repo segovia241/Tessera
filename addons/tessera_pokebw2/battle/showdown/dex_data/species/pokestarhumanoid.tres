@@ -1,0 +1,108 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bl2r4m46gv5u7"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_3firv"]
+[ext_resource type="Resource" uid="uid://dgohqg8xkopjh" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/insomnia.tres" id="2_0x77t"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_a3ask"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_y4m4s"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_r0heq"]
+[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="6_qis3r"]
+
+[resource]
+script = ExtResource("4_y4m4s")
+types = Array[ExtResource("5_r0heq")]([ExtResource("6_qis3r")])
+base_stats = Dictionary[String, int]({
+"atk": 100,
+"def": 100,
+"hp": 100,
+"spa": 100,
+"spd": 100,
+"spe": 100
+})
+abilities = Dictionary[String, ExtResource("1_3firv")]({
+"0": ExtResource("2_0x77t")
+})
+weight_kg = 61.0
+height_m = 1.5
+color = "White"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Pokestar", "True Past", "Past Unobtainable")
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 5.0,
+"level": 20.0,
+"moves": ["scratch", "shadowclaw", "acid"]
+}, {
+"gender": "M",
+"generation": 5.0,
+"level": 30.0,
+"moves": ["darkpulse", "shadowclaw", "slash"]
+}, {
+"gender": "F",
+"generation": 5.0,
+"level": 20.0,
+"moves": ["acid", "nightslash"]
+}, {
+"gender": "M",
+"generation": 5.0,
+"level": 20.0,
+"moves": ["acid", "doubleedge"]
+}, {
+"gender": "F",
+"generation": 5.0,
+"level": 20.0,
+"moves": ["acid", "rockslide"]
+}, {
+"gender": "M",
+"generation": 5.0,
+"level": 20.0,
+"moves": ["acid", "thunderpunch"]
+}, {
+"gender": "F",
+"generation": 5.0,
+"level": 20.0,
+"moves": ["acid", "icepunch"]
+}, {
+"gender": "F",
+"generation": 5.0,
+"level": 40.0,
+"moves": ["explosion", "selfdestruct"]
+}, {
+"gender": "F",
+"generation": 5.0,
+"level": 40.0,
+"moves": ["shadowclaw", "scratch"]
+}, {
+"gender": "M",
+"generation": 5.0,
+"level": 40.0,
+"moves": ["nightslash", "scratch"]
+}, {
+"gender": "M",
+"generation": 5.0,
+"level": 40.0,
+"moves": ["doubleedge", "scratch"]
+}, {
+"gender": "F",
+"generation": 5.0,
+"level": 40.0,
+"moves": ["rockslide", "scratch"]
+}]
+}
+pending_callbacks = PackedStringArray()
+id = &"pokestarhumanoid"
+name = "Pokestar Humanoid"
+num = -5007
+gen = 5
+is_nonstandard = "Custom"
+extra = {
+"cosmeticFormes": ["Pokestar Humanoid-Prop"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "cosmeticFormes", "gen")

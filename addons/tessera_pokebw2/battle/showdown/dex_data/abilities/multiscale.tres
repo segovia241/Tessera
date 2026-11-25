@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://chi5i5wt0x1kt"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_mjqyt"]
+[ext_resource type="Script" uid="uid://cvm4j6621nao6" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/multiscale.gd" id="2_wvsfh"]
+
+[resource]
+script = ExtResource("2_wvsfh")
+rating = 3.5
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"multiscale"
+name = "Multiscale"
+num = 136
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

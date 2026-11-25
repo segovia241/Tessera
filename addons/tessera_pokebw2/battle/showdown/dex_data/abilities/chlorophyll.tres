@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://dgvu7mm1e1fh4"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_qbksv"]
+[ext_resource type="Script" uid="uid://d020r1xtl1rif" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/chlorophyll.gd" id="2_q6p4j"]
+
+[resource]
+script = ExtResource("2_q6p4j")
+rating = 3.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"chlorophyll"
+name = "Chlorophyll"
+num = 34
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/scene/t_battle_slot.gd" id="1_t_battle_s"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/placeholder_front.svg" id="2_placeholde"]
+
+[sub_resource type="Gradient" id="Gradient_1"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0, 0, 0, 0.35, 0, 0, 0, 0.25, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2"]
+gradient = SubResource("Gradient_1")
+width = 80
+height = 18
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Slot" type="Marker2D" node_paths=PackedStringArray("sprite", "shadow")]
+gizmo_extents = 16.0
+script = ExtResource("1_t_battle_s")
+sprite = NodePath("Sprite")
+shadow = NodePath("Shadow")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+texture = SubResource("GradientTexture2D_2")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_placeholde")
+offset = Vector2(0, -48)

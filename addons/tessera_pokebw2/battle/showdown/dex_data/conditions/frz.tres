@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3 uid="uid://bimu0qq11b5tu"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_qy0gl"]
+[ext_resource type="Script" uid="uid://osk7f663hcul" path="res://addons/tessera_pokebw2/battle/showdown/dex/conditions/frz.gd" id="2_iqfjc"]
+
+[resource]
+script = ExtResource("2_iqfjc")
+effect_type = "Status"
+event_priorities = Dictionary[StringName, int]({
+&"onBeforeMovePriority": 10
+})
+pending_callbacks = PackedStringArray()
+id = &"frz"
+name = "frz"
+raw_keys = PackedStringArray("name", "effectType", "onBeforeMovePriority")

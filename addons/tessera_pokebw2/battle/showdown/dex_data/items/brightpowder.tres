@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://bbadmxhp8ac5i"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_ctrku"]
+[ext_resource type="Script" uid="uid://bbuker46ns44k" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/brightpowder.gd" id="2_0df7f"]
+
+[resource]
+script = ExtResource("2_0df7f")
+fling = {
+"basePower": 10.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifyAccuracyPriority": -2
+})
+pending_callbacks = PackedStringArray()
+id = &"brightpowder"
+name = "Bright Powder"
+num = 213
+gen = 2
+extra = {
+"spritenum": 51.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onModifyAccuracyPriority", "num", "gen")

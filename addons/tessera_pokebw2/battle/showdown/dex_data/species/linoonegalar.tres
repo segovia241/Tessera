@@ -1,0 +1,120 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dli6oqp7wq8ji"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_cpgg6"]
+[ext_resource type="Resource" uid="uid://ws512bb04blh" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/pickup.tres" id="2_xhmwe"]
+[ext_resource type="Resource" uid="uid://c7b1wiuk45jbi" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/gluttony.tres" id="3_fr7cv"]
+[ext_resource type="Resource" uid="uid://ca3sirp7plfw2" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/quickfeet.tres" id="4_5vu8r"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_oirp8"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_d03vf"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_8qfh0"]
+[ext_resource type="Resource" uid="uid://du5tkgs4k7mug" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dark.tres" id="8_ewu8y"]
+[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="9_5qn2m"]
+
+[resource]
+script = ExtResource("6_d03vf")
+types = Array[ExtResource("7_8qfh0")]([ExtResource("8_ewu8y"), ExtResource("9_5qn2m")])
+base_stats = Dictionary[String, int]({
+"atk": 70,
+"def": 61,
+"hp": 78,
+"spa": 50,
+"spd": 61,
+"spe": 100
+})
+abilities = Dictionary[String, ExtResource("1_cpgg6")]({
+"0": ExtResource("2_xhmwe"),
+"1": ExtResource("3_fr7cv"),
+"H": ExtResource("4_5vu8r")
+})
+weight_kg = 32.5
+height_m = 0.5
+color = "White"
+egg_groups = PackedStringArray("Field")
+tags = PackedStringArray()
+base_species = "Linoone"
+forme = "Galar"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Zigzagoon-Galar"
+evos = PackedStringArray("Obstagoon")
+evo_level = 20
+tier = "Illegal"
+nat_dex_tier = "NFE"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"assurance": PackedStringArray("8M"),
+&"attract": PackedStringArray("8M"),
+&"babydolleyes": PackedStringArray("8L1"),
+&"blizzard": PackedStringArray("8M"),
+&"bodypress": PackedStringArray("8M"),
+&"bodyslam": PackedStringArray("8M"),
+&"counter": PackedStringArray("8L38"),
+&"dig": PackedStringArray("8M"),
+&"doubleedge": PackedStringArray("8L48"),
+&"endure": PackedStringArray("8M"),
+&"facade": PackedStringArray("8M"),
+&"faketears": PackedStringArray("8M"),
+&"fling": PackedStringArray("8M"),
+&"furyswipes": PackedStringArray("8L18"),
+&"gigaimpact": PackedStringArray("8M"),
+&"grassknot": PackedStringArray("8M"),
+&"gunkshot": PackedStringArray("8M"),
+&"headbutt": PackedStringArray("8L12"),
+&"helpinghand": PackedStringArray("8M"),
+&"honeclaws": PackedStringArray("8L15"),
+&"hyperbeam": PackedStringArray("8M"),
+&"hypervoice": PackedStringArray("8M"),
+&"icebeam": PackedStringArray("8M"),
+&"icywind": PackedStringArray("8M"),
+&"irontail": PackedStringArray("8M"),
+&"lashout": PackedStringArray("8T"),
+&"leer": PackedStringArray("8L1"),
+&"lick": PackedStringArray("8L1"),
+&"mudshot": PackedStringArray("8M"),
+&"nightslash": PackedStringArray("8L0"),
+&"payback": PackedStringArray("8M"),
+&"pinmissile": PackedStringArray("8M", "8L1"),
+&"protect": PackedStringArray("8M"),
+&"raindance": PackedStringArray("8M"),
+&"rest": PackedStringArray("8M", "8L23"),
+&"retaliate": PackedStringArray("8M"),
+&"round": PackedStringArray("8M"),
+&"sandattack": PackedStringArray("8L1"),
+&"scaryface": PackedStringArray("8M", "8L33"),
+&"screech": PackedStringArray("8M"),
+&"seedbomb": PackedStringArray("8M"),
+&"shadowball": PackedStringArray("8M"),
+&"shadowclaw": PackedStringArray("8M"),
+&"sleeptalk": PackedStringArray("8M"),
+&"snarl": PackedStringArray("8M", "8L9"),
+&"snore": PackedStringArray("8M"),
+&"stompingtantrum": PackedStringArray("8M"),
+&"substitute": PackedStringArray("8M"),
+&"sunnyday": PackedStringArray("8M"),
+&"surf": PackedStringArray("8M"),
+&"swift": PackedStringArray("8M"),
+&"switcheroo": PackedStringArray("8L1"),
+&"tackle": PackedStringArray("8L1"),
+&"takedown": PackedStringArray("8L28"),
+&"taunt": PackedStringArray("8M", "8L43"),
+&"thief": PackedStringArray("8M"),
+&"throatchop": PackedStringArray("8M"),
+&"thunder": PackedStringArray("8M"),
+&"thunderbolt": PackedStringArray("8M"),
+&"thunderwave": PackedStringArray("8M"),
+&"trick": PackedStringArray("8M"),
+&"whirlpool": PackedStringArray("8M"),
+&"workup": PackedStringArray("8M")
+})
+pokemon_go = {
+"encounters": ["wild"]
+}
+pending_callbacks = PackedStringArray()
+id = &"linoonegalar"
+name = "Linoone-Galar"
+num = 264
+is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://dkpmakenwx5r0"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_467mv"]
+[ext_resource type="Script" uid="uid://dtnwsjgivp0os" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_item.gd" id="2_p5p8i"]
+
+[resource]
+script = ExtResource("2_p5p8i")
+fling = {
+"basePower": 120.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"tr73"
+name = "TR73"
+num = 1203
+gen = 8
+is_nonstandard = "Past"
+extra = {
+"spritenum": 724.0
+}
+raw_keys = PackedStringArray("name", "fling", "spritenum", "num", "gen", "isNonstandard")

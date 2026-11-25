@@ -1,0 +1,35 @@
+[gd_resource type="Resource" format=3 uid="uid://bxbmu85pgdjya"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_jn2c8"]
+[ext_resource type="Script" uid="uid://c654ps8p2so1u" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/gmaxsandblast.gd" id="2_w5kcd"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_ncqc6"]
+[ext_resource type="Resource" uid="uid://bpooll0cndl3l" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ground.tres" id="4_g720n"]
+
+[sub_resource type="Resource" id="Resource_kr4qk"]
+script = ExtResource("3_ncqc6")
+
+[resource]
+script = ExtResource("2_w5kcd")
+type = ExtResource("4_g720n")
+category = "Physical"
+base_power = 10
+accuracy = 0
+always_hits = true
+target = "adjacentFoe"
+flags = PackedStringArray()
+self_effect = SubResource("Resource_kr4qk")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+is_max = true
+max_pokemon = "Sandaconda"
+pending_callbacks = PackedStringArray()
+id = &"gmaxsandblast"
+name = "G-Max Sandblast"
+num = 1000
+is_nonstandard = "Gmax"
+extra = {
+"contestType": "Cool"
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "isMax", "self", "target", "type", "contestType")

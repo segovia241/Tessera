@@ -1,0 +1,135 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://fi8b46ovjl0g"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_05ka5"]
+[ext_resource type="Resource" uid="uid://da3na2ddk3f1v" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/rockhead.tres" id="2_8ngv2"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_14dlf"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_w5nfl"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_yug04"]
+[ext_resource type="Resource" uid="uid://d2fiovyegy75i" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fire.tres" id="6_1ilui"]
+[ext_resource type="Resource" uid="uid://c4sneim2i7yoj" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ghost.tres" id="7_j7d4t"]
+
+[resource]
+script = ExtResource("4_w5nfl")
+types = Array[ExtResource("5_yug04")]([ExtResource("6_1ilui"), ExtResource("7_j7d4t")])
+base_stats = Dictionary[String, int]({
+"atk": 80,
+"def": 110,
+"hp": 60,
+"spa": 50,
+"spd": 80,
+"spe": 45
+})
+abilities = Dictionary[String, ExtResource("1_05ka5")]({
+"0": ExtResource("2_8ngv2")
+})
+weight_kg = 98.0
+height_m = 1.7
+color = "Purple"
+egg_groups = PackedStringArray("Monster")
+tags = PackedStringArray()
+base_species = "Marowak"
+forme = "Alola-Totem"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"aerialace": PackedStringArray("7M"),
+&"allyswitch": PackedStringArray("7T"),
+&"attract": PackedStringArray("7M"),
+&"blizzard": PackedStringArray("7M"),
+&"boneclub": PackedStringArray("7L1"),
+&"bonemerang": PackedStringArray("7L21", "7S0"),
+&"bonerush": PackedStringArray("7L65"),
+&"brickbreak": PackedStringArray("7M"),
+&"brutalswing": PackedStringArray("7M"),
+&"bulldoze": PackedStringArray("7M"),
+&"confide": PackedStringArray("7M"),
+&"darkpulse": PackedStringArray("7M"),
+&"doubleteam": PackedStringArray("7M"),
+&"dreameater": PackedStringArray("7M"),
+&"earthpower": PackedStringArray("7T"),
+&"earthquake": PackedStringArray("7M"),
+&"echoedvoice": PackedStringArray("7M"),
+&"endeavor": PackedStringArray("7T", "7L49"),
+&"facade": PackedStringArray("7M"),
+&"falseswipe": PackedStringArray("7M"),
+&"fireblast": PackedStringArray("7M"),
+&"firepunch": PackedStringArray("7T"),
+&"flamecharge": PackedStringArray("7M"),
+&"flamethrower": PackedStringArray("7M"),
+&"flamewheel": PackedStringArray("7L1"),
+&"flareblitz": PackedStringArray("7L53"),
+&"fling": PackedStringArray("7M", "7L37"),
+&"focusblast": PackedStringArray("7M"),
+&"focuspunch": PackedStringArray("7T"),
+&"frustration": PackedStringArray("7M"),
+&"gigaimpact": PackedStringArray("7M"),
+&"growl": PackedStringArray("7L1"),
+&"heatwave": PackedStringArray("7T"),
+&"hex": PackedStringArray("7L17", "7S0"),
+&"hiddenpower": PackedStringArray("7M"),
+&"hyperbeam": PackedStringArray("7M"),
+&"icebeam": PackedStringArray("7M"),
+&"icywind": PackedStringArray("7T"),
+&"irondefense": PackedStringArray("7T"),
+&"ironhead": PackedStringArray("7T"),
+&"irontail": PackedStringArray("7T"),
+&"knockoff": PackedStringArray("7T"),
+&"laserfocus": PackedStringArray("7T"),
+&"leer": PackedStringArray("7L13", "7S0"),
+&"lowkick": PackedStringArray("7T"),
+&"outrage": PackedStringArray("7T"),
+&"painsplit": PackedStringArray("7T"),
+&"protect": PackedStringArray("7M"),
+&"raindance": PackedStringArray("7M"),
+&"rest": PackedStringArray("7M"),
+&"retaliate": PackedStringArray("7L59"),
+&"return": PackedStringArray("7M"),
+&"rockslide": PackedStringArray("7M"),
+&"rocktomb": PackedStringArray("7M"),
+&"round": PackedStringArray("7M"),
+&"sandstorm": PackedStringArray("7M"),
+&"shadowball": PackedStringArray("7M"),
+&"shadowbone": PackedStringArray("7L27"),
+&"sleeptalk": PackedStringArray("7M"),
+&"smackdown": PackedStringArray("7M"),
+&"snore": PackedStringArray("7T"),
+&"spite": PackedStringArray("7T"),
+&"stealthrock": PackedStringArray("7T"),
+&"stompingtantrum": PackedStringArray("7T", "7L43"),
+&"stoneedge": PackedStringArray("7M"),
+&"substitute": PackedStringArray("7M"),
+&"sunnyday": PackedStringArray("7M"),
+&"swagger": PackedStringArray("7M"),
+&"swordsdance": PackedStringArray("7M"),
+&"tailwhip": PackedStringArray("7L1"),
+&"thief": PackedStringArray("7M"),
+&"thrash": PackedStringArray("7L33"),
+&"throatchop": PackedStringArray("7T"),
+&"thunder": PackedStringArray("7M"),
+&"thunderbolt": PackedStringArray("7M"),
+&"thunderpunch": PackedStringArray("7T"),
+&"toxic": PackedStringArray("7M"),
+&"uproar": PackedStringArray("7T"),
+&"willowisp": PackedStringArray("7M", "7L23", "7S0")
+})
+learnset_data = {
+"eventData": [{
+"generation": 7.0,
+"level": 25.0,
+"moves": ["leer", "hex", "bonemerang", "willowisp"],
+"perfectIVs": 3.0,
+"pokeball": "pokeball"
+}],
+"eventOnly": true
+}
+pending_callbacks = PackedStringArray()
+id = &"marowakalolatotem"
+name = "Marowak-Alola-Totem"
+num = 105
+is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

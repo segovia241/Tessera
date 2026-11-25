@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://naf68uf1nh5w"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_r05fl"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_move.gd" id="2_yckbw"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_kqpam"]
+[ext_resource type="Resource" uid="uid://dhsnxtccnfi7j" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/electric.tres" id="4_gixkn"]
+
+[sub_resource type="Resource" id="Resource_2g7w2"]
+script = ExtResource("3_kqpam")
+chance = 100
+status = "par"
+
+[resource]
+script = ExtResource("2_yckbw")
+type = ExtResource("4_gixkn")
+category = "Physical"
+base_power = 20
+pp = 20
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+secondaries = Array[ExtResource("3_kqpam")]([SubResource("Resource_2g7w2")])
+single_secondary = true
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"nuzzle"
+name = "Nuzzle"
+num = 609
+extra = {
+"contestType": "Cute"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "status")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

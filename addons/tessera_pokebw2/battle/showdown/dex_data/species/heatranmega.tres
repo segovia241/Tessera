@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dfitxfyju27bg"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_cinyc"]
+[ext_resource type="Resource" uid="uid://c7irpt1kyd44y" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/flashfire.tres" id="2_annnc"]
+[ext_resource type="Resource" uid="uid://404mdkv8s0l1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/flamebody.tres" id="3_u6uxf"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_asi3e"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_3saji"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_bg4iv"]
+[ext_resource type="Resource" uid="uid://d2fiovyegy75i" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fire.tres" id="7_y3xrp"]
+[ext_resource type="Resource" uid="uid://cdx4kn38ce1xg" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/steel.tres" id="8_5hk72"]
+
+[resource]
+script = ExtResource("5_3saji")
+types = Array[ExtResource("6_bg4iv")]([ExtResource("7_y3xrp"), ExtResource("8_5hk72")])
+base_stats = Dictionary[String, int]({
+"atk": 120,
+"def": 106,
+"hp": 91,
+"spa": 175,
+"spd": 141,
+"spe": 67
+})
+abilities = Dictionary[String, ExtResource("1_cinyc")]({
+"0": ExtResource("2_annnc"),
+"H": ExtResource("3_u6uxf")
+})
+weight_kg = 570.0
+height_m = 2.8
+color = "Brown"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Sub-Legendary")
+base_species = "Heatran"
+forme = "Mega"
+other_formes = PackedStringArray()
+required_item = "Heatranite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"heatranmega"
+name = "Heatran-Mega"
+num = 485
+gen = 9
+is_nonstandard = "Future"
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "requiredItem", "gen")

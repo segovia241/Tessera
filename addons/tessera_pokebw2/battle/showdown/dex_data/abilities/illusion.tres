@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://ey275pkmf01f"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_4foiu"]
+[ext_resource type="Script" uid="uid://csvueyc8wva4b" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/illusion.gd" id="2_frf3e"]
+
+[resource]
+script = ExtResource("2_frf3e")
+rating = 4.5
+flags = PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap")
+pending_callbacks = PackedStringArray()
+id = &"illusion"
+name = "Illusion"
+num = 149
+key_order = {
+"flags": PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap")
+}
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

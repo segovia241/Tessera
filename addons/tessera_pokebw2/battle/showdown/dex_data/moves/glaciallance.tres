@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://chjmmcwwxpsap"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_o1qej"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_move.gd" id="2_unhx8"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_tl88s"]
+[ext_resource type="Resource" uid="uid://cylqdwwk6dpp5" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ice.tres" id="4_1vwa2"]
+
+[resource]
+script = ExtResource("2_unhx8")
+type = ExtResource("4_1vwa2")
+category = "Physical"
+base_power = 120
+target = "allAdjacentFoes"
+flags = PackedStringArray("protect", "mirror")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"glaciallance"
+name = "Glacial Lance"
+num = 824
+key_order = {
+"flags": PackedStringArray("protect", "mirror")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type")

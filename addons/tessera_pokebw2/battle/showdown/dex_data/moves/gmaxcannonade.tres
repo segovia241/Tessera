@@ -1,0 +1,53 @@
+[gd_resource type="Resource" format=3 uid="uid://cjhopxt41fvh0"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_bf0sj"]
+[ext_resource type="Script" uid="uid://cnu5vtnrmfxkm" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_condition.gd" id="2_yfd87"]
+[ext_resource type="Script" uid="uid://b2p2v3f0mn7qm" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/gmaxcannonade.gd" id="3_r05wv"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="4_1qhjm"]
+[ext_resource type="Resource" uid="uid://c2p8kox43ps4h" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/water.tres" id="5_uht52"]
+
+[sub_resource type="Resource" id="Resource_frngj"]
+script = ExtResource("2_yfd87")
+duration = 4
+event_priorities = Dictionary[StringName, int]({
+&"onResidualOrder": 5,
+&"onResidualSubOrder": 1,
+&"onSideResidualOrder": 26,
+&"onSideResidualSubOrder": 11
+})
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onResidualOrder", "onResidualSubOrder", "onSideResidualOrder", "onSideResidualSubOrder")
+
+[sub_resource type="Resource" id="Resource_v2sas"]
+script = ExtResource("4_1qhjm")
+
+[resource]
+script = ExtResource("3_r05wv")
+type = ExtResource("5_uht52")
+category = "Physical"
+base_power = 10
+accuracy = 0
+always_hits = true
+pp = 10
+target = "adjacentFoe"
+flags = PackedStringArray()
+self_effect = SubResource("Resource_v2sas")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_frngj")
+is_max = true
+max_pokemon = "Blastoise"
+pending_callbacks = PackedStringArray()
+id = &"gmaxcannonade"
+name = "G-Max Cannonade"
+num = 1000
+is_nonstandard = "Gmax"
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"condition": PackedStringArray("duration", "onResidualOrder", "onResidualSubOrder", "onSideResidualOrder", "onSideResidualSubOrder")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "isMax", "self", "condition", "target", "type", "contestType")

@@ -1,0 +1,118 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cjy186l5xjbgo"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_tf8tm"]
+[ext_resource type="Resource" uid="uid://b7tq4y642e0fl" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/static.tres" id="2_8n7ea"]
+[ext_resource type="Resource" uid="uid://cadw1v4eafggt" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/motordrive.tres" id="3_11eea"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_fld0s"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_35qny"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_u5ece"]
+[ext_resource type="Resource" uid="uid://dhsnxtccnfi7j" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/electric.tres" id="7_013gy"]
+[ext_resource type="Resource" uid="uid://3tdpi2kmhuid" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/flying.tres" id="8_5ldgw"]
+
+[resource]
+script = ExtResource("5_35qny")
+types = Array[ExtResource("6_u5ece")]([ExtResource("7_013gy"), ExtResource("8_5ldgw")])
+base_stats = Dictionary[String, int]({
+"atk": 75,
+"def": 60,
+"hp": 55,
+"spa": 75,
+"spd": 60,
+"spe": 103
+})
+abilities = Dictionary[String, ExtResource("1_tf8tm")]({
+"0": ExtResource("2_8n7ea"),
+"H": ExtResource("3_11eea")
+})
+weight_kg = 5.0
+height_m = 0.4
+color = "White"
+egg_groups = PackedStringArray("Field")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acrobatics": PackedStringArray("8M", "8L25", "7M", "7L30", "6M", "6L30", "5M", "5L30"),
+&"aerialace": PackedStringArray("7M", "6M", "5M"),
+&"agility": PackedStringArray("8M", "8L55", "7L46", "6L46", "5L46"),
+&"airslash": PackedStringArray("8M", "7E", "6E", "5E", "5D"),
+&"astonish": PackedStringArray("8E", "7E", "6E", "5E"),
+&"attract": PackedStringArray("8M", "7M", "6M", "5M"),
+&"batonpass": PackedStringArray("8M", "7E", "6E", "5E"),
+&"charge": PackedStringArray("8L20", "7L10", "6L10", "5L10"),
+&"chargebeam": PackedStringArray("7M", "6M", "5M"),
+&"charm": PackedStringArray("8M", "7E", "6E", "5E", "5D"),
+&"confide": PackedStringArray("7M", "6M"),
+&"covet": PackedStringArray("8E", "7T", "7E", "6T", "6E", "5T", "5E"),
+&"cut": PackedStringArray("6M", "5M"),
+&"defog": PackedStringArray("8E", "7T"),
+&"discharge": PackedStringArray("8L50", "7L50", "6L50", "5L50"),
+&"doubleteam": PackedStringArray("8L5", "7M", "7L19", "6M", "6L19", "5M", "5L19"),
+&"dualwingbeat": PackedStringArray("8T"),
+&"eerieimpulse": PackedStringArray("8M"),
+&"electroball": PackedStringArray("8M", "7L26", "6L26", "5L26"),
+&"electroweb": PackedStringArray("8M", "7T", "6T"),
+&"encore": PackedStringArray("8M", "8L35", "7L38", "6L38", "5L38"),
+&"endure": PackedStringArray("8M"),
+&"energyball": PackedStringArray("8M"),
+&"facade": PackedStringArray("8M", "7M", "6M", "5M"),
+&"flash": PackedStringArray("6M", "5M"),
+&"fling": PackedStringArray("8M", "7M", "6M", "5M"),
+&"frustration": PackedStringArray("7M", "6M", "5M"),
+&"helpinghand": PackedStringArray("8M", "7T", "6T", "5T"),
+&"hiddenpower": PackedStringArray("7M", "6M", "5M"),
+&"iondeluge": PackedStringArray("7E", "6E"),
+&"irontail": PackedStringArray("8M", "7T", "7E", "6T", "6E", "5T", "5E"),
+&"knockoff": PackedStringArray("7T", "6T", "5T"),
+&"lastresort": PackedStringArray("7T", "6T", "5T"),
+&"lightscreen": PackedStringArray("8M", "8L45", "7M", "7L34", "6M", "6L34", "5M", "5L34"),
+&"nuzzle": PackedStringArray("8L1", "7L15", "6L15"),
+&"protect": PackedStringArray("8M", "7M", "6M", "5M"),
+&"pursuit": PackedStringArray("7L16", "6L16", "5L16"),
+&"quickattack": PackedStringArray("8L10", "7L4", "6L4", "5L4", "5D"),
+&"raindance": PackedStringArray("8M", "7M", "6M", "5M"),
+&"rest": PackedStringArray("8M", "7M", "6M", "5M"),
+&"return": PackedStringArray("7M", "6M", "5M"),
+&"risingvoltage": PackedStringArray("8T"),
+&"roost": PackedStringArray("8E", "7M", "7E", "6M", "6E", "5T", "5E"),
+&"round": PackedStringArray("8M", "7M", "6M", "5M"),
+&"secretpower": PackedStringArray("6M"),
+&"shockwave": PackedStringArray("8E", "7T", "7L22", "7E", "6T", "6L22", "6E", "5L22", "5E"),
+&"signalbeam": PackedStringArray("7T", "6T", "5T"),
+&"sleeptalk": PackedStringArray("8M", "7M", "6M", "5T"),
+&"snore": PackedStringArray("8M", "7T", "6T", "5T"),
+&"solarbeam": PackedStringArray("8M"),
+&"spark": PackedStringArray("8L30", "7L13", "6L13", "5L13"),
+&"speedswap": PackedStringArray("8M", "7E"),
+&"substitute": PackedStringArray("8M", "7M", "6M", "5M"),
+&"swagger": PackedStringArray("7M", "6M", "5M"),
+&"swift": PackedStringArray("8M"),
+&"tailwhip": PackedStringArray("8L1", "7L7", "6L7", "5L7"),
+&"tailwind": PackedStringArray("7T", "6T", "5T"),
+&"taunt": PackedStringArray("8M", "7M", "6M", "5M"),
+&"thunder": PackedStringArray("8M", "7M", "6M", "5M"),
+&"thunderbolt": PackedStringArray("8M", "7M", "6M", "5M"),
+&"thundershock": PackedStringArray("8L15", "7L1", "6L1", "5L1"),
+&"thunderwave": PackedStringArray("8M", "7M", "6M", "5M"),
+&"tickle": PackedStringArray("8E", "7E", "6E", "5E"),
+&"toxic": PackedStringArray("7M", "6M", "5M"),
+&"uturn": PackedStringArray("8M", "7M", "6M", "5M"),
+&"voltswitch": PackedStringArray("8M", "8L40", "7M", "7L42", "6M", "6L42", "5M", "5L42"),
+&"wildcharge": PackedStringArray("8M", "7M", "6M", "5M")
+})
+pokemon_go = {
+"encounters": ["wild"]
+}
+pending_callbacks = PackedStringArray()
+id = &"emolga"
+name = "Emolga"
+num = 587
+is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

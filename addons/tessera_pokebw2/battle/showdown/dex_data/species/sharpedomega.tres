@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://iet464dgrprs"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_2651r"]
+[ext_resource type="Resource" uid="uid://csj8jbbvw66fi" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/strongjaw.tres" id="2_7i3fk"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_fh35y"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_ykeq6"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_okny0"]
+[ext_resource type="Resource" uid="uid://c2p8kox43ps4h" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/water.tres" id="6_qj7jf"]
+[ext_resource type="Resource" uid="uid://du5tkgs4k7mug" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dark.tres" id="7_w0ft1"]
+
+[resource]
+script = ExtResource("4_ykeq6")
+types = Array[ExtResource("5_okny0")]([ExtResource("6_qj7jf"), ExtResource("7_w0ft1")])
+base_stats = Dictionary[String, int]({
+"atk": 140,
+"def": 70,
+"hp": 70,
+"spa": 110,
+"spd": 65,
+"spe": 105
+})
+abilities = Dictionary[String, ExtResource("1_2651r")]({
+"0": ExtResource("2_7i3fk")
+})
+weight_kg = 130.3
+height_m = 2.5
+color = "Blue"
+egg_groups = PackedStringArray("Water 2")
+tags = PackedStringArray()
+base_species = "Sharpedo"
+forme = "Mega"
+other_formes = PackedStringArray()
+required_item = "Sharpedonite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RUBL"
+pending_callbacks = PackedStringArray()
+id = &"sharpedomega"
+name = "Sharpedo-Mega"
+num = 319
+is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

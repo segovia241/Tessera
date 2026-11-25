@@ -1,0 +1,26 @@
+[gd_resource type="Resource" format=3 uid="uid://c0mrin3m8v1y7"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_evg48"]
+[ext_resource type="Script" uid="uid://djtvxfk1krxot" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/ragingbull.gd" id="2_fkji3"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_pnyvh"]
+[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="4_8gapq"]
+
+[resource]
+script = ExtResource("2_fkji3")
+type = ExtResource("4_8gapq")
+category = "Physical"
+base_power = 90
+pp = 10
+flags = PackedStringArray("contact", "protect", "mirror")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"ragingbull"
+name = "Raging Bull"
+num = 873
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type")

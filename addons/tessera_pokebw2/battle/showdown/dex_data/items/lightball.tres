@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3 uid="uid://e2cn7bo6kslj"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_1lth3"]
+[ext_resource type="Script" uid="uid://dr4dnpqgdsqpw" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/lightball.gd" id="2_mshy2"]
+
+[resource]
+script = ExtResource("2_mshy2")
+fling = {
+"basePower": 30.0,
+"status": "par"
+}
+item_user = PackedStringArray("Pikachu", "Pikachu-Cosplay", "Pikachu-Rock-Star", "Pikachu-Belle", "Pikachu-Pop-Star", "Pikachu-PhD", "Pikachu-Libre", "Pikachu-Original", "Pikachu-Hoenn", "Pikachu-Sinnoh", "Pikachu-Unova", "Pikachu-Kalos", "Pikachu-Alola", "Pikachu-Partner", "Pikachu-Starter", "Pikachu-World")
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifyAtkPriority": 1,
+&"onModifySpAPriority": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"lightball"
+name = "Light Ball"
+num = 236
+gen = 2
+extra = {
+"spritenum": 251.0
+}
+key_order = {
+"fling": PackedStringArray("basePower", "status")
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onModifyAtkPriority", "onModifySpAPriority", "itemUser", "num", "gen")

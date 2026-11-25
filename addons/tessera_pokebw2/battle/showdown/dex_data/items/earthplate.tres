@@ -1,0 +1,23 @@
+[gd_resource type="Resource" format=3 uid="uid://cl44r6hu3gi71"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_wrsel"]
+[ext_resource type="Script" uid="uid://ckkgn20nylvee" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/earthplate.gd" id="2_ec5ni"]
+
+[resource]
+script = ExtResource("2_ec5ni")
+item_user = PackedStringArray()
+forced_forme = "Arceus-Ground"
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 15
+})
+pending_callbacks = PackedStringArray()
+id = &"earthplate"
+name = "Earth Plate"
+num = 305
+gen = 4
+extra = {
+"onPlate": "Ground",
+"spritenum": 117.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onPlate", "onBasePowerPriority", "forcedForme", "num", "gen")

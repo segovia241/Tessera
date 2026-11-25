@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://dumjk1faub2ld"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_wq3uk"]
+[ext_resource type="Script" uid="uid://vob53ar4epo6" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/compoundeyes.gd" id="2_irboc"]
+
+[resource]
+script = ExtResource("2_irboc")
+rating = 3.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onSourceModifyAccuracyPriority": -1
+})
+pending_callbacks = PackedStringArray()
+id = &"compoundeyes"
+name = "Compound Eyes"
+num = 14
+raw_keys = PackedStringArray("onSourceModifyAccuracyPriority", "flags", "name", "rating", "num")

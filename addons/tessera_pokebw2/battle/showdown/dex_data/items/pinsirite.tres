@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://csr0pookix7uc"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_k25mk"]
+[ext_resource type="Script" uid="uid://bmrathjhn5rpk" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/pinsirite.gd" id="2_tlowg"]
+
+[resource]
+script = ExtResource("2_tlowg")
+mega_stone = Dictionary[String, String]({
+"Pinsir": "Pinsir-Mega"
+})
+item_user = PackedStringArray("Pinsir")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"pinsirite"
+name = "Pinsirite"
+num = 671
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"spritenum": 602.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

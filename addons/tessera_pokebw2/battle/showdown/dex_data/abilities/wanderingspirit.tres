@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://dougsdja1dse"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_4cfq5"]
+[ext_resource type="Script" uid="uid://b0aauy2e46v2v" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/wanderingspirit.gd" id="2_qja1c"]
+
+[resource]
+script = ExtResource("2_qja1c")
+rating = 2.5
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"wanderingspirit"
+name = "Wandering Spirit"
+num = 254
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

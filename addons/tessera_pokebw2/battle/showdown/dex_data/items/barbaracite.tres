@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://jqvp72lkq3on"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_lxjhs"]
+[ext_resource type="Script" uid="uid://bbrbitxq10lc" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/barbaracite.gd" id="2_dbka2"]
+
+[resource]
+script = ExtResource("2_dbka2")
+mega_stone = Dictionary[String, String]({
+"Barbaracle": "Barbaracle-Mega"
+})
+item_user = PackedStringArray("Barbaracle")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"barbaracite"
+name = "Barbaracite"
+num = 2581
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 564.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

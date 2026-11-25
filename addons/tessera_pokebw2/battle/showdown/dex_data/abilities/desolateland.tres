@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://ccxvyx7qwg27k"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_73fhl"]
+[ext_resource type="Script" uid="uid://qyeu1wuvxi45" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/desolateland.gd" id="2_gkawx"]
+
+[resource]
+script = ExtResource("2_gkawx")
+rating = 4.5
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"desolateland"
+name = "Desolate Land"
+num = 190
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

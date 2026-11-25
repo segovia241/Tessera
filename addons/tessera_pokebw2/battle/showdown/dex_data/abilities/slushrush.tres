@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://fojy5xqedclt"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_bxufd"]
+[ext_resource type="Script" uid="uid://b2q3512t2oqyk" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/slushrush.gd" id="2_ehqia"]
+
+[resource]
+script = ExtResource("2_ehqia")
+rating = 3.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"slushrush"
+name = "Slush Rush"
+num = 202
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

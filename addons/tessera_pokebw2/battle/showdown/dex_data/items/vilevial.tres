@@ -1,0 +1,26 @@
+[gd_resource type="Resource" format=3 uid="uid://ccy36ms186hhq"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_vdte3"]
+[ext_resource type="Script" uid="uid://di836eurs788m" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/vilevial.gd" id="2_74iq8"]
+
+[resource]
+script = ExtResource("2_74iq8")
+fling = {
+"basePower": 60.0
+}
+item_user = PackedStringArray("Venomicon-Epilogue")
+forced_forme = "Venomicon-Epilogue"
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 15
+})
+pending_callbacks = PackedStringArray()
+id = &"vilevial"
+name = "Vile Vial"
+num = -2
+gen = 8
+is_nonstandard = "CAP"
+extra = {
+"spritenum": 752.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onBasePowerPriority", "forcedForme", "itemUser", "num", "gen", "isNonstandard")

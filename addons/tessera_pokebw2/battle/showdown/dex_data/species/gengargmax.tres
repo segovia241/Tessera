@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bgw0mmukgef80"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_3fcyq"]
+[ext_resource type="Resource" uid="uid://deo54w5wocqe1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/cursedbody.tres" id="2_kw668"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_4gofl"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_b7ife"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_k18rt"]
+[ext_resource type="Resource" uid="uid://c4sneim2i7yoj" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ghost.tres" id="6_hm6oj"]
+[ext_resource type="Resource" uid="uid://djv7ix2q8hu25" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/poison.tres" id="7_61v46"]
+
+[resource]
+script = ExtResource("4_b7ife")
+types = Array[ExtResource("5_k18rt")]([ExtResource("6_hm6oj"), ExtResource("7_61v46")])
+base_stats = Dictionary[String, int]({
+"atk": 65,
+"def": 60,
+"hp": 60,
+"spa": 130,
+"spd": 75,
+"spe": 110
+})
+abilities = Dictionary[String, ExtResource("1_3fcyq")]({
+"0": ExtResource("2_kw668")
+})
+height_m = 20.0
+color = "Purple"
+egg_groups = PackedStringArray("Amorphous")
+tags = PackedStringArray()
+base_species = "Gengar"
+forme = "Gmax"
+other_formes = PackedStringArray()
+changes_from = "Gengar"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"gengargmax"
+name = "Gengar-Gmax"
+num = 94
+is_nonstandard = "Past"
+extra = {
+"placeholderFor": "Gengar"
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom", "placeholderFor")

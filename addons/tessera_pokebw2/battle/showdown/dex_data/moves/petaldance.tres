@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cucqtia2ohp0p"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_b863j"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_move.gd" id="2_m7wy4"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_8f20o"]
+[ext_resource type="Resource" uid="uid://bducu4sfhe4ni" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/grass.tres" id="4_puhwq"]
+
+[sub_resource type="Resource" id="Resource_v7gae"]
+script = ExtResource("3_8f20o")
+volatile_status = "lockedmove"
+
+[resource]
+script = ExtResource("2_m7wy4")
+type = ExtResource("4_puhwq")
+category = "Special"
+base_power = 120
+pp = 10
+target = "randomNormal"
+flags = PackedStringArray("contact", "protect", "mirror", "dance", "metronome", "failinstruct")
+self_effect = SubResource("Resource_v7gae")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"petaldance"
+name = "Petal Dance"
+num = 80
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "dance", "metronome", "failinstruct")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "self", "target", "type", "contestType")

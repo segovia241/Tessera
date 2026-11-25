@@ -1,0 +1,23 @@
+[gd_resource type="Resource" format=3 uid="uid://dv5b5d6us2xvx"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_rsjgs"]
+[ext_resource type="Script" uid="uid://dlqelme42odia" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/blueorb.gd" id="2_khhrm"]
+
+[resource]
+script = ExtResource("2_khhrm")
+is_primal_orb = true
+item_user = PackedStringArray("Kyogre")
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onSwitchInPriority": -1
+})
+pending_callbacks = PackedStringArray()
+id = &"blueorb"
+name = "Blue Orb"
+num = 535
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"spritenum": 41.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onSwitchInPriority", "itemUser", "isPrimalOrb", "num", "gen", "isNonstandard")

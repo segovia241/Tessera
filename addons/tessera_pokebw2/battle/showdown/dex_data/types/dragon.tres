@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="BattleType" format=3 uid="uid://c7ivepvvs6sf7"]
+
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="1_wy07v"]
+
+[resource]
+script = ExtResource("1_wy07v")
+damage_taken = Dictionary[String, int]({
+"Bug": 0,
+"Dark": 0,
+"Dragon": 1,
+"Electric": 2,
+"Fairy": 1,
+"Fighting": 0,
+"Fire": 2,
+"Flying": 0,
+"Ghost": 0,
+"Grass": 2,
+"Ground": 0,
+"Ice": 1,
+"Normal": 0,
+"Poison": 0,
+"Psychic": 0,
+"Rock": 0,
+"Steel": 0,
+"Stellar": 0,
+"Water": 2
+})
+hp_ivs = Dictionary[String, int]({
+"atk": 30
+})
+hp_dvs = Dictionary[String, int]({
+"def": 14
+})
+id = &"dragon"
+name = "Dragon"
+key_order = {
+"damageTaken": PackedStringArray("Bug", "Dark", "Dragon", "Electric", "Fairy", "Fighting", "Fire", "Flying", "Ghost", "Grass", "Ground", "Ice", "Normal", "Poison", "Psychic", "Rock", "Steel", "Stellar", "Water")
+}
+raw_keys = PackedStringArray("damageTaken", "HPivs", "HPdvs")

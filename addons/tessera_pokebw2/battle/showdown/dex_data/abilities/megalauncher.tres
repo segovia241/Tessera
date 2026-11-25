@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://d2r25b2dj44v8"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_n0mc6"]
+[ext_resource type="Script" uid="uid://b04w6dq5alt7" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/megalauncher.gd" id="2_umvj7"]
+
+[resource]
+script = ExtResource("2_umvj7")
+rating = 3.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 19
+})
+pending_callbacks = PackedStringArray()
+id = &"megalauncher"
+name = "Mega Launcher"
+num = 178
+raw_keys = PackedStringArray("onBasePowerPriority", "flags", "name", "rating", "num")

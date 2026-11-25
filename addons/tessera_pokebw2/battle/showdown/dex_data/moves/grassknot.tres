@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3 uid="uid://cjnkdo4v1trba"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_4dca2"]
+[ext_resource type="Script" uid="uid://bn3yn50554l82" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/grassknot.gd" id="2_n35td"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_y2brx"]
+[ext_resource type="Resource" uid="uid://bducu4sfhe4ni" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/grass.tres" id="4_ntpwx"]
+
+[resource]
+script = ExtResource("2_n35td")
+type = ExtResource("4_ntpwx")
+category = "Special"
+pp = 20
+flags = PackedStringArray("contact", "protect", "mirror", "nonsky", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 160
+has_z_move_data = true
+max_move_power = 130
+pending_callbacks = PackedStringArray()
+id = &"grassknot"
+name = "Grass Knot"
+num = 447
+extra = {
+"contestType": "Cute"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "nonsky", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "maxMove", "contestType")

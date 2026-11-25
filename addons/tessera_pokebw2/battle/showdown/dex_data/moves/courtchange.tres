@@ -1,0 +1,25 @@
+[gd_resource type="Resource" format=3 uid="uid://u83qs8qn5gks"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_b6w1p"]
+[ext_resource type="Script" uid="uid://ck23ibqrpqvkp" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/courtchange.gd" id="2_qsty8"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_y4hkf"]
+[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="4_87w5p"]
+
+[resource]
+script = ExtResource("2_qsty8")
+type = ExtResource("4_87w5p")
+pp = 10
+target = "all"
+flags = PackedStringArray("mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"courtchange"
+name = "Court Change"
+num = 756
+key_order = {
+"flags": PackedStringArray("mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type")

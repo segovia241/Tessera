@@ -1,0 +1,32 @@
+[gd_resource type="Resource" format=3 uid="uid://cd4tng58hhiq5"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_b7570"]
+[ext_resource type="Script" uid="uid://b44pl58d54exg" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/falseswipe.gd" id="2_nrx58"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_q8yws"]
+[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="4_smpsb"]
+
+[resource]
+script = ExtResource("2_nrx58")
+type = ExtResource("4_smpsb")
+category = "Physical"
+base_power = 40
+pp = 40
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+event_priorities = Dictionary[StringName, int]({
+&"onDamagePriority": -20
+})
+pending_callbacks = PackedStringArray()
+id = &"falseswipe"
+name = "False Swipe"
+num = 206
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "onDamagePriority", "target", "type", "contestType")

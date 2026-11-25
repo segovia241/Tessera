@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3 uid="uid://15gq01lg0r7k"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_mnfsf"]
+[ext_resource type="Script" uid="uid://dcao68xcakwys" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/aerilate.gd" id="2_s16cj"]
+
+[resource]
+script = ExtResource("2_s16cj")
+rating = 4.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 23,
+&"onModifyTypePriority": -1
+})
+pending_callbacks = PackedStringArray()
+id = &"aerilate"
+name = "Aerilate"
+num = 184
+raw_keys = PackedStringArray("onModifyTypePriority", "onBasePowerPriority", "flags", "name", "rating", "num")

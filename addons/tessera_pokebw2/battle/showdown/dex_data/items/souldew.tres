@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://c8bu1l86m8ocn"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_05mm4"]
+[ext_resource type="Script" uid="uid://c6ihprhm37xn2" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/souldew.gd" id="2_v5g6b"]
+
+[resource]
+script = ExtResource("2_v5g6b")
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray("Latios", "Latias")
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 15
+})
+pending_callbacks = PackedStringArray()
+id = &"souldew"
+name = "Soul Dew"
+num = 225
+gen = 3
+extra = {
+"spritenum": 459.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onBasePowerPriority", "itemUser", "num", "gen")

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3 uid="uid://b3p4g3ttsw"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_ypwuj"]
+[ext_resource type="Script" uid="uid://cx70racq7q30o" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/naturepower.gd" id="2_ktumk"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_hi0q0"]
+[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="4_eijh3"]
+
+[resource]
+script = ExtResource("2_ktumk")
+type = ExtResource("4_eijh3")
+accuracy = 0
+always_hits = true
+pp = 20
+flags = PackedStringArray("failencore", "nosleeptalk", "noassist", "failcopycat", "failmimic", "failinstruct")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"naturepower"
+name = "Nature Power"
+num = 267
+is_nonstandard = "Past"
+extra = {
+"callsMove": true,
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("failencore", "nosleeptalk", "noassist", "failcopycat", "failmimic", "failinstruct")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "callsMove", "target", "type", "contestType")

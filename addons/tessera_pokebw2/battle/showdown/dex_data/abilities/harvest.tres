@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3 uid="uid://bd7n84xu6em2u"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_1dbkv"]
+[ext_resource type="Script" uid="uid://drpxmii8r24rx" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/harvest.gd" id="2_tmpld"]
+
+[resource]
+script = ExtResource("2_tmpld")
+rating = 2.5
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onResidualOrder": 28,
+&"onResidualSubOrder": 2
+})
+pending_callbacks = PackedStringArray()
+id = &"harvest"
+name = "Harvest"
+num = 139
+raw_keys = PackedStringArray("onResidualOrder", "onResidualSubOrder", "flags", "name", "rating", "num")

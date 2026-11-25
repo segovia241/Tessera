@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://dysuceityxqpj"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_e0sp8"]
+[ext_resource type="Script" uid="uid://b38b56y0f002u" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/waterveil.gd" id="2_dy2eg"]
+
+[resource]
+script = ExtResource("2_dy2eg")
+rating = 2.0
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"waterveil"
+name = "Water Veil"
+num = 41
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

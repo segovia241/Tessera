@@ -1,0 +1,33 @@
+[gd_resource type="Resource" format=3 uid="uid://bcbk0y2g8ajbh"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_2pnw2"]
+[ext_resource type="Script" uid="uid://bymeek5ihxi3l" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/guardsplit.gd" id="2_q4i4s"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_dapdr"]
+[ext_resource type="Resource" uid="uid://blh3yf0emesjs" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/psychic.tres" id="4_3pstx"]
+
+[resource]
+script = ExtResource("2_q4i4s")
+type = ExtResource("4_3pstx")
+accuracy = 0
+always_hits = true
+pp = 10
+flags = PackedStringArray("protect", "allyanim", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"spe": 1
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"guardsplit"
+name = "Guard Split"
+num = 470
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("protect", "allyanim", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

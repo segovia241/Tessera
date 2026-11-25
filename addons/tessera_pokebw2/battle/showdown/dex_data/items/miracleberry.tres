@@ -1,0 +1,25 @@
+[gd_resource type="Resource" format=3 uid="uid://ui1lox3g2w4t"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_ttm66"]
+[ext_resource type="Script" uid="uid://d15sraau5qjqa" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/miracleberry.gd" id="2_kyhv3"]
+
+[resource]
+script = ExtResource("2_kyhv3")
+is_berry = true
+natural_gift_power = 80
+natural_gift_type = "Flying"
+item_user = PackedStringArray()
+tags = PackedStringArray("True Past")
+pending_callbacks = PackedStringArray()
+id = &"miracleberry"
+name = "Miracle Berry"
+num = 157
+gen = 2
+is_nonstandard = "Past"
+extra = {
+"spritenum": 262.0
+}
+key_order = {
+"naturalGift": PackedStringArray("basePower", "type")
+}
+raw_keys = PackedStringArray("name", "spritenum", "isBerry", "naturalGift", "num", "gen", "tags", "isNonstandard")

@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bg1quha6f4rnj"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_4n26k"]
+[ext_resource type="Resource" uid="uid://biq6qhyrucvgc" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/skilllink.tres" id="2_t2ncu"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_157bd"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_h8mo7"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_7kxml"]
+[ext_resource type="Resource" uid="uid://ql41jrc0kgi3" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/bug.tres" id="6_m6q0i"]
+[ext_resource type="Resource" uid="uid://bi524mpaytgem" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fighting.tres" id="7_i4ccv"]
+
+[resource]
+script = ExtResource("4_h8mo7")
+types = Array[ExtResource("5_7kxml")]([ExtResource("6_m6q0i"), ExtResource("7_i4ccv")])
+base_stats = Dictionary[String, int]({
+"atk": 185,
+"def": 115,
+"hp": 80,
+"spa": 40,
+"spd": 105,
+"spe": 75
+})
+abilities = Dictionary[String, ExtResource("1_4n26k")]({
+"0": ExtResource("2_t2ncu")
+})
+weight_kg = 62.5
+height_m = 1.7
+color = "Blue"
+egg_groups = PackedStringArray("Bug")
+tags = PackedStringArray()
+base_species = "Heracross"
+forme = "Mega"
+other_formes = PackedStringArray()
+required_item = "Heracronite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RUBL"
+pending_callbacks = PackedStringArray()
+id = &"heracrossmega"
+name = "Heracross-Mega"
+num = 214
+is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

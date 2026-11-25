@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dt8cscd5dwyv4"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_3qmqh"]
+[ext_resource type="Resource" uid="uid://dith4w4na6cbw" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/dancer.tres" id="2_2g8rl"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_wef2w"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_gamk0"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_coku2"]
+[ext_resource type="Resource" uid="uid://c4sneim2i7yoj" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ghost.tres" id="6_0tiq7"]
+[ext_resource type="Resource" uid="uid://3tdpi2kmhuid" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/flying.tres" id="7_nf4l4"]
+
+[resource]
+script = ExtResource("4_gamk0")
+types = Array[ExtResource("5_coku2")]([ExtResource("6_0tiq7"), ExtResource("7_nf4l4")])
+base_stats = Dictionary[String, int]({
+"atk": 70,
+"def": 70,
+"hp": 75,
+"spa": 98,
+"spd": 70,
+"spe": 93
+})
+abilities = Dictionary[String, ExtResource("1_3qmqh")]({
+"0": ExtResource("2_2g8rl")
+})
+weight_kg = 3.4
+height_m = 0.6
+color = "Purple"
+gender_ratio = Dictionary[String, float]({
+"F": 0.75,
+"M": 0.25
+})
+egg_groups = PackedStringArray("Flying")
+tags = PackedStringArray()
+base_species = "Oricorio"
+forme = "Sensu"
+other_formes = PackedStringArray()
+changes_from = "Oricorio"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "NUBL"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+pending_callbacks = PackedStringArray()
+id = &"oricoriosensu"
+name = "Oricorio-Sensu"
+num = 741
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom")

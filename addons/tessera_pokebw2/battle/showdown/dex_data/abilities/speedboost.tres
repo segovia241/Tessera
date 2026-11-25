@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3 uid="uid://bo51pkpw3ej5p"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_0e2c4"]
+[ext_resource type="Script" uid="uid://bitb8flgulal3" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/speedboost.gd" id="2_hc1la"]
+
+[resource]
+script = ExtResource("2_hc1la")
+rating = 4.5
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onResidualOrder": 28,
+&"onResidualSubOrder": 2
+})
+pending_callbacks = PackedStringArray()
+id = &"speedboost"
+name = "Speed Boost"
+num = 3
+raw_keys = PackedStringArray("onResidualOrder", "onResidualSubOrder", "flags", "name", "rating", "num")

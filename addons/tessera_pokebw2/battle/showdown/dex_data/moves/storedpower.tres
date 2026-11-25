@@ -1,0 +1,32 @@
+[gd_resource type="Resource" format=3 uid="uid://bgj308c0yhcxi"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_i3j0v"]
+[ext_resource type="Script" uid="uid://jkty4k8r8vis" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/storedpower.gd" id="2_c25as"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_8duk6"]
+[ext_resource type="Resource" uid="uid://blh3yf0emesjs" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/psychic.tres" id="4_bhtsn"]
+
+[resource]
+script = ExtResource("2_c25as")
+type = ExtResource("4_bhtsn")
+category = "Special"
+base_power = 20
+pp = 10
+flags = PackedStringArray("protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 160
+has_z_move_data = true
+max_move_power = 130
+pending_callbacks = PackedStringArray()
+id = &"storedpower"
+name = "Stored Power"
+num = 500
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "maxMove", "contestType")

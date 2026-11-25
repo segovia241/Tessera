@@ -1,0 +1,32 @@
+[gd_resource type="Resource" format=3 uid="uid://c4idy6i3utkju"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_812ay"]
+[ext_resource type="Script" uid="uid://dsfrn83kwjg74" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/filletaway.gd" id="2_kgtxr"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_s03im"]
+[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="4_a62mc"]
+
+[resource]
+script = ExtResource("2_kgtxr")
+type = ExtResource("4_a62mc")
+accuracy = 0
+always_hits = true
+pp = 10
+target = "self"
+flags = PackedStringArray("snatch")
+boosts = Dictionary[String, int]({
+"atk": 2,
+"spa": 2,
+"spe": 2
+})
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"filletaway"
+name = "Fillet Away"
+num = 868
+key_order = {
+"boosts": PackedStringArray("atk", "spa", "spe")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "boosts", "target", "type")

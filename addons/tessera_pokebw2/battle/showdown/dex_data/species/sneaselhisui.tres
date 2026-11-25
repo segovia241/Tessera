@@ -1,0 +1,117 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://ceipud06ouugp"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_nghcb"]
+[ext_resource type="Resource" uid="uid://4ijtmbjaspp2" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/innerfocus.tres" id="2_rh5lt"]
+[ext_resource type="Resource" uid="uid://bo2ydniestmg6" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/keeneye.tres" id="3_rii74"]
+[ext_resource type="Resource" uid="uid://ce1c2ewgku2e3" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/pickpocket.tres" id="4_l7s8o"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_uu2oi"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_pv28n"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_76egc"]
+[ext_resource type="Resource" uid="uid://bi524mpaytgem" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fighting.tres" id="8_fqxpj"]
+[ext_resource type="Resource" uid="uid://djv7ix2q8hu25" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/poison.tres" id="9_i8ib0"]
+
+[resource]
+script = ExtResource("6_pv28n")
+types = Array[ExtResource("7_76egc")]([ExtResource("8_fqxpj"), ExtResource("9_i8ib0")])
+base_stats = Dictionary[String, int]({
+"atk": 95,
+"def": 55,
+"hp": 55,
+"spa": 35,
+"spd": 75,
+"spe": 115
+})
+abilities = Dictionary[String, ExtResource("1_nghcb")]({
+"0": ExtResource("2_rh5lt"),
+"1": ExtResource("3_rii74"),
+"H": ExtResource("4_l7s8o")
+})
+weight_kg = 27.0
+height_m = 0.9
+color = "Gray"
+egg_groups = PackedStringArray("Field")
+tags = PackedStringArray()
+base_species = "Sneasel"
+forme = "Hisui"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Sneasler")
+tier = "NFE"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acidspray": PackedStringArray("9M"),
+&"aerialace": PackedStringArray("9M"),
+&"agility": PackedStringArray("9M", "9L48"),
+&"brickbreak": PackedStringArray("9M", "9L30"),
+&"bulkup": PackedStringArray("9M"),
+&"calmmind": PackedStringArray("9M"),
+&"closecombat": PackedStringArray("9M", "9L60"),
+&"coaching": PackedStringArray("9M"),
+&"counter": PackedStringArray("9E"),
+&"dig": PackedStringArray("9M"),
+&"doublehit": PackedStringArray("9E"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"fakeout": PackedStringArray("9E"),
+&"falseswipe": PackedStringArray("9M"),
+&"feint": PackedStringArray("9E"),
+&"fling": PackedStringArray("9M"),
+&"focusblast": PackedStringArray("9M"),
+&"focuspunch": PackedStringArray("9M"),
+&"gigaimpact": PackedStringArray("9M"),
+&"grassknot": PackedStringArray("9M"),
+&"gunkshot": PackedStringArray("9M"),
+&"honeclaws": PackedStringArray("9L36"),
+&"lashout": PackedStringArray("9M"),
+&"leer": PackedStringArray("9L1"),
+&"lowkick": PackedStringArray("9M"),
+&"lowsweep": PackedStringArray("9M"),
+&"metalclaw": PackedStringArray("9M", "9L18"),
+&"nastyplot": PackedStringArray("9M"),
+&"nightslash": PackedStringArray("9E"),
+&"poisonjab": PackedStringArray("9M", "9L24"),
+&"poisontail": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"quickattack": PackedStringArray("9L12"),
+&"quickguard": PackedStringArray("9E"),
+&"raindance": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"reversal": PackedStringArray("9M"),
+&"rocksmash": PackedStringArray("9L1"),
+&"scratch": PackedStringArray("9L1"),
+&"screech": PackedStringArray("9L54"),
+&"shadowball": PackedStringArray("9M"),
+&"shadowclaw": PackedStringArray("9M"),
+&"slash": PackedStringArray("9L42"),
+&"sleeptalk": PackedStringArray("9M"),
+&"sludgebomb": PackedStringArray("9M"),
+&"sludgewave": PackedStringArray("9M"),
+&"spite": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"sunnyday": PackedStringArray("9M"),
+&"swift": PackedStringArray("9M"),
+&"switcheroo": PackedStringArray("9E"),
+&"swordsdance": PackedStringArray("9M"),
+&"takedown": PackedStringArray("9M"),
+&"taunt": PackedStringArray("9M", "9L6"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M"),
+&"throatchop": PackedStringArray("9M"),
+&"toxic": PackedStringArray("9M"),
+&"toxicspikes": PackedStringArray("9M"),
+&"trailblaze": PackedStringArray("9M"),
+&"vacuumwave": PackedStringArray("9M"),
+&"venoshock": PackedStringArray("9M"),
+&"xscissor": PackedStringArray("9M")
+})
+pokemon_go = {
+"encounters": ["wild"]
+}
+pending_callbacks = PackedStringArray()
+id = &"sneaselhisui"
+name = "Sneasel-Hisui"
+num = 215
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

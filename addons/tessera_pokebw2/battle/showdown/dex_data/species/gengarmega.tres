@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://d1wm8wu2nji10"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_f5iuo"]
+[ext_resource type="Resource" uid="uid://cao84674i1q2y" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/shadowtag.tres" id="2_g5ht4"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_sr4jq"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_is8to"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_xu6yk"]
+[ext_resource type="Resource" uid="uid://c4sneim2i7yoj" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ghost.tres" id="6_c84wg"]
+[ext_resource type="Resource" uid="uid://djv7ix2q8hu25" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/poison.tres" id="7_42n3t"]
+
+[resource]
+script = ExtResource("4_is8to")
+types = Array[ExtResource("5_xu6yk")]([ExtResource("6_c84wg"), ExtResource("7_42n3t")])
+base_stats = Dictionary[String, int]({
+"atk": 65,
+"def": 80,
+"hp": 60,
+"spa": 170,
+"spd": 95,
+"spe": 130
+})
+abilities = Dictionary[String, ExtResource("1_f5iuo")]({
+"0": ExtResource("2_g5ht4")
+})
+weight_kg = 40.5
+height_m = 1.4
+color = "Purple"
+egg_groups = PackedStringArray("Amorphous")
+tags = PackedStringArray()
+base_species = "Gengar"
+forme = "Mega"
+other_formes = PackedStringArray()
+required_item = "Gengarite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "AG"
+pending_callbacks = PackedStringArray()
+id = &"gengarmega"
+name = "Gengar-Mega"
+num = 94
+is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

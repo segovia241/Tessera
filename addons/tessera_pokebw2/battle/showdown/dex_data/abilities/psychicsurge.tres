@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://dgd1e3xabemvf"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_5y563"]
+[ext_resource type="Script" uid="uid://bgxxsrobwhdg" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/psychicsurge.gd" id="2_3lnfv"]
+
+[resource]
+script = ExtResource("2_3lnfv")
+rating = 4.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"psychicsurge"
+name = "Psychic Surge"
+num = 227
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

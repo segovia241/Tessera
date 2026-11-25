@@ -1,0 +1,12 @@
+[gd_resource type="Resource" format=3 uid="uid://c7gp1vnkb04s3"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_uwx01"]
+[ext_resource type="Script" uid="uid://c3gkj32ir4skf" path="res://addons/tessera_pokebw2/battle/showdown/dex/conditions/choicelock.gd" id="2_uou2v"]
+
+[resource]
+script = ExtResource("2_uou2v")
+no_copy = true
+pending_callbacks = PackedStringArray()
+id = &"choicelock"
+name = "choicelock"
+raw_keys = PackedStringArray("name", "noCopy")

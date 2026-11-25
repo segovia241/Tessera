@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://djm3apiwr2m7o"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_60mgg"]
+[ext_resource type="Script" uid="uid://dtnwsjgivp0os" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_item.gd" id="2_r23pa"]
+
+[resource]
+script = ExtResource("2_r23pa")
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"bottlecap"
+name = "Bottle Cap"
+num = 795
+gen = 7
+extra = {
+"spritenum": 696.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen")

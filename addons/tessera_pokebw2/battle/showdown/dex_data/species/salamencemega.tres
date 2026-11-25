@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cxibqd8s65uu0"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_tbmgq"]
+[ext_resource type="Resource" uid="uid://15gq01lg0r7k" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/aerilate.tres" id="2_w0d15"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_c3r0c"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_mrqpo"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_q3juv"]
+[ext_resource type="Resource" uid="uid://c7ivepvvs6sf7" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dragon.tres" id="6_uso52"]
+[ext_resource type="Resource" uid="uid://3tdpi2kmhuid" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/flying.tres" id="7_iam0u"]
+
+[resource]
+script = ExtResource("4_mrqpo")
+types = Array[ExtResource("5_q3juv")]([ExtResource("6_uso52"), ExtResource("7_iam0u")])
+base_stats = Dictionary[String, int]({
+"atk": 145,
+"def": 130,
+"hp": 95,
+"spa": 120,
+"spd": 90,
+"spe": 120
+})
+abilities = Dictionary[String, ExtResource("1_tbmgq")]({
+"0": ExtResource("2_w0d15")
+})
+weight_kg = 112.6
+height_m = 1.8
+color = "Blue"
+egg_groups = PackedStringArray("Dragon")
+tags = PackedStringArray()
+base_species = "Salamence"
+forme = "Mega"
+other_formes = PackedStringArray()
+required_item = "Salamencite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "Uber"
+pending_callbacks = PackedStringArray()
+id = &"salamencemega"
+name = "Salamence-Mega"
+num = 373
+is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

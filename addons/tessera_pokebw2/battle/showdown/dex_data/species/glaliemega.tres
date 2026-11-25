@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dli8dpxb78gqd"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_8iwxi"]
+[ext_resource type="Resource" uid="uid://j2kfar5s6l46" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/refrigerate.tres" id="2_j6mp1"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_grj1y"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_ann5r"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_d3dej"]
+[ext_resource type="Resource" uid="uid://cylqdwwk6dpp5" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ice.tres" id="6_368bx"]
+
+[resource]
+script = ExtResource("4_ann5r")
+types = Array[ExtResource("5_d3dej")]([ExtResource("6_368bx")])
+base_stats = Dictionary[String, int]({
+"atk": 120,
+"def": 80,
+"hp": 80,
+"spa": 120,
+"spd": 80,
+"spe": 100
+})
+abilities = Dictionary[String, ExtResource("1_8iwxi")]({
+"0": ExtResource("2_j6mp1")
+})
+weight_kg = 350.2
+height_m = 2.1
+color = "Gray"
+egg_groups = PackedStringArray("Fairy", "Mineral")
+tags = PackedStringArray()
+base_species = "Glalie"
+forme = "Mega"
+other_formes = PackedStringArray()
+required_item = "Glalitite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RU"
+pending_callbacks = PackedStringArray()
+id = &"glaliemega"
+name = "Glalie-Mega"
+num = 362
+is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

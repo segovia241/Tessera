@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://chss2o8ay45ah"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_ecft7"]
+[ext_resource type="Script" uid="uid://dfvf6534c6pdp" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/jabocaberry.gd" id="2_g7gs6"]
+
+[resource]
+script = ExtResource("2_g7gs6")
+is_berry = true
+natural_gift_power = 100
+natural_gift_type = "Dragon"
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"jabocaberry"
+name = "Jaboca Berry"
+num = 211
+gen = 4
+extra = {
+"spritenum": 230.0
+}
+key_order = {
+"naturalGift": PackedStringArray("basePower", "type")
+}
+raw_keys = PackedStringArray("name", "spritenum", "isBerry", "naturalGift", "num", "gen")

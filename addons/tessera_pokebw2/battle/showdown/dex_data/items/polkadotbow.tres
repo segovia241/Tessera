@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3 uid="uid://cgxiykdejyn3b"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_g0w0i"]
+[ext_resource type="Script" uid="uid://dwt65gnshhotw" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/polkadotbow.gd" id="2_dh53s"]
+
+[resource]
+script = ExtResource("2_dh53s")
+item_user = PackedStringArray()
+tags = PackedStringArray("True Past")
+pending_callbacks = PackedStringArray()
+id = &"polkadotbow"
+name = "Polkadot Bow"
+num = 251
+gen = 2
+is_nonstandard = "Past"
+extra = {
+"spritenum": 444.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "num", "gen", "tags", "isNonstandard")

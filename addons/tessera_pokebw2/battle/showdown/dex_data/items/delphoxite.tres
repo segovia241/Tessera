@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://8gutq3y78y2r"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_eknjt"]
+[ext_resource type="Script" uid="uid://ccrolsk6l3pso" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/delphoxite.gd" id="2_hja3f"]
+
+[resource]
+script = ExtResource("2_hja3f")
+mega_stone = Dictionary[String, String]({
+"Delphox": "Delphox-Mega"
+})
+item_user = PackedStringArray("Delphox")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"delphoxite"
+name = "Delphoxite"
+num = 2576
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 559.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

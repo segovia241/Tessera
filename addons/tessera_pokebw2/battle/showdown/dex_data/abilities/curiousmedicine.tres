@@ -1,0 +1,13 @@
+[gd_resource type="Resource" format=3 uid="uid://bw4to0lfxwrsg"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_dxxk4"]
+[ext_resource type="Script" uid="uid://bgq3i6hvg7rgm" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/curiousmedicine.gd" id="2_dwb4c"]
+
+[resource]
+script = ExtResource("2_dwb4c")
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"curiousmedicine"
+name = "Curious Medicine"
+num = 261
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

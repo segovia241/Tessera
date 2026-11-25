@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://d2t8lx63u4lss"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_53j2f"]
+[ext_resource type="Script" uid="uid://bhdhjmvuhdjnk" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/cellbattery.gd" id="2_4gtp0"]
+
+[resource]
+script = ExtResource("2_4gtp0")
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray()
+boosts = Dictionary[String, int]({
+"atk": 1
+})
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"cellbattery"
+name = "Cell Battery"
+num = 546
+gen = 5
+extra = {
+"spritenum": 60.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "boosts", "num", "gen")

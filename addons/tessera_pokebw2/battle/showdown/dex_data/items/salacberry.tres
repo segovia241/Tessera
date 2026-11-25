@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://bgq3t4vr5v321"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_wu1c7"]
+[ext_resource type="Script" uid="uid://dabu3cp3f6t37" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/salacberry.gd" id="2_5ptnf"]
+
+[resource]
+script = ExtResource("2_5ptnf")
+is_berry = true
+natural_gift_power = 100
+natural_gift_type = "Fighting"
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"salacberry"
+name = "Salac Berry"
+num = 203
+gen = 3
+extra = {
+"spritenum": 426.0
+}
+key_order = {
+"naturalGift": PackedStringArray("basePower", "type")
+}
+raw_keys = PackedStringArray("name", "spritenum", "isBerry", "naturalGift", "num", "gen")

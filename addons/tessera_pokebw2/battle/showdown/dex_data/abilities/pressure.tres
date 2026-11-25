@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://yj54qikdo454"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_evstg"]
+[ext_resource type="Script" uid="uid://l0frdmyb25f6" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/pressure.gd" id="2_rn0lv"]
+
+[resource]
+script = ExtResource("2_rn0lv")
+rating = 2.5
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"pressure"
+name = "Pressure"
+num = 46
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

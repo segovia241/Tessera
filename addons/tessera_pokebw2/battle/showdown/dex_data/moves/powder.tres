@@ -1,0 +1,46 @@
+[gd_resource type="Resource" format=3 uid="uid://cva4ogh3t6pcc"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_u8yb1"]
+[ext_resource type="Script" uid="uid://cnu5vtnrmfxkm" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_condition.gd" id="2_8sqkp"]
+[ext_resource type="Script" uid="uid://ysk1vxtax1dh" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/powder.gd" id="3_8bicm"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="4_t3v25"]
+[ext_resource type="Resource" uid="uid://ql41jrc0kgi3" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/bug.tres" id="5_xn75s"]
+
+[sub_resource type="Resource" id="Resource_d40a3"]
+script = ExtResource("2_8sqkp")
+duration = 1
+event_priorities = Dictionary[StringName, int]({
+&"onTryMovePriority": -1
+})
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onTryMovePriority")
+
+[resource]
+script = ExtResource("3_8bicm")
+type = ExtResource("5_xn75s")
+pp = 20
+priority = 1
+flags = PackedStringArray("protect", "reflectable", "mirror", "bypasssub", "metronome", "powder")
+volatile_status = "powder"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_d40a3")
+z_move_boosts = Dictionary[String, int]({
+"spd": 2
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"powder"
+name = "Powder"
+num = 600
+is_nonstandard = "Past"
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"condition": PackedStringArray("duration", "onTryMovePriority"),
+"flags": PackedStringArray("protect", "reflectable", "mirror", "bypasssub", "metronome", "powder")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "volatileStatus", "condition", "target", "type", "zMove", "contestType")

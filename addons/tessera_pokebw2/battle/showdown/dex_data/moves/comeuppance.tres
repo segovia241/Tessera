@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3 uid="uid://cq33bueqyfueg"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_ko8iw"]
+[ext_resource type="Script" uid="uid://sy6mjcikcctk" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/comeuppance.gd" id="2_mv66s"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_utf6g"]
+[ext_resource type="Resource" uid="uid://du5tkgs4k7mug" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dark.tres" id="4_h8t10"]
+
+[resource]
+script = ExtResource("2_mv66s")
+type = ExtResource("4_h8t10")
+category = "Physical"
+pp = 10
+target = "scripted"
+flags = PackedStringArray("contact", "protect", "mirror", "failmefirst")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"comeuppance"
+name = "Comeuppance"
+num = 894
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "failmefirst")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

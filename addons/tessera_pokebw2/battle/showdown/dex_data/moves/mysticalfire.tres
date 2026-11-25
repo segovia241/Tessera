@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://mtky12bruvs6"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_yq6ll"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_move.gd" id="2_18o4i"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_dkkw2"]
+[ext_resource type="Resource" uid="uid://d2fiovyegy75i" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fire.tres" id="4_ljyal"]
+
+[sub_resource type="Resource" id="Resource_83efs"]
+script = ExtResource("3_dkkw2")
+chance = 100
+boosts = Dictionary[String, int]({
+"spa": -1
+})
+
+[resource]
+script = ExtResource("2_18o4i")
+type = ExtResource("4_ljyal")
+category = "Special"
+base_power = 75
+pp = 10
+flags = PackedStringArray("protect", "mirror", "metronome")
+secondaries = Array[ExtResource("3_dkkw2")]([SubResource("Resource_83efs")])
+single_secondary = true
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"mysticalfire"
+name = "Mystical Fire"
+num = 595
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "boosts")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

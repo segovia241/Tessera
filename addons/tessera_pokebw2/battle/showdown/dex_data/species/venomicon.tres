@@ -1,0 +1,124 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://b08gd1n7cycui"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_ea71x"]
+[ext_resource type="Resource" uid="uid://x2rk32jqtce" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/stamina.tres" id="2_62p6y"]
+[ext_resource type="Resource" uid="uid://cqd6re2jy0vu" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/powerofalchemy.tres" id="3_ed2je"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_eo02q"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_atqr7"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_qon3w"]
+[ext_resource type="Resource" uid="uid://djv7ix2q8hu25" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/poison.tres" id="7_urs4f"]
+[ext_resource type="Resource" uid="uid://3tdpi2kmhuid" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/flying.tres" id="8_hjttp"]
+
+[resource]
+script = ExtResource("5_atqr7")
+types = Array[ExtResource("6_qon3w")]([ExtResource("7_urs4f"), ExtResource("8_hjttp")])
+base_stats = Dictionary[String, int]({
+"atk": 50,
+"def": 113,
+"hp": 85,
+"spa": 118,
+"spd": 90,
+"spe": 64
+})
+abilities = Dictionary[String, ExtResource("1_ea71x")]({
+"0": ExtResource("2_62p6y"),
+"H": ExtResource("3_ed2je")
+})
+weight_kg = 11.5
+height_m = 0.8
+color = "Purple"
+gender = "N"
+egg_groups = PackedStringArray("Amorphous")
+tags = PackedStringArray()
+base_forme = "Prologue"
+other_formes = PackedStringArray("Venomicon-Epilogue")
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "CAP"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acidspray": PackedStringArray("9M"),
+&"aircutter": PackedStringArray("9M", "9L15", "8L15"),
+&"airslash": PackedStringArray("9M", "8M"),
+&"assurance": PackedStringArray("8M"),
+&"attract": PackedStringArray("8M"),
+&"bodypress": PackedStringArray("9M", "8M"),
+&"bodyslam": PackedStringArray("9M", "8M"),
+&"bravebird": PackedStringArray("9M", "8M"),
+&"clearsmog": PackedStringArray("9E", "8E"),
+&"coil": PackedStringArray("9L50", "8L50"),
+&"confuseray": PackedStringArray("9L10", "8L10"),
+&"darkpulse": PackedStringArray("9M", "8M"),
+&"drillpeck": PackedStringArray("9L35", "8L35"),
+&"dualwingbeat": PackedStringArray("9M", "8T"),
+&"endure": PackedStringArray("9M", "8M"),
+&"facade": PackedStringArray("9M", "8M"),
+&"fly": PackedStringArray("9M", "8M"),
+&"focusenergy": PackedStringArray("8M"),
+&"foulplay": PackedStringArray("9M", "8M"),
+&"gigaimpact": PackedStringArray("9M", "8M"),
+&"guardswap": PackedStringArray("8M"),
+&"gunkshot": PackedStringArray("9M", "8M"),
+&"hex": PackedStringArray("9M", "9L25", "8M", "8L25"),
+&"hurricane": PackedStringArray("9M", "9L55", "8M", "8L55"),
+&"hyperbeam": PackedStringArray("9M", "8M"),
+&"imprison": PackedStringArray("9M", "8M"),
+&"irondefense": PackedStringArray("9M", "8M"),
+&"knockoff": PackedStringArray("9M", "9E", "8E"),
+&"lashout": PackedStringArray("9M", "8T"),
+&"magicalleaf": PackedStringArray("9M", "8M"),
+&"magicroom": PackedStringArray("8M"),
+&"meanlook": PackedStringArray("9E", "8E"),
+&"memento": PackedStringArray("9E", "8E"),
+&"nastyplot": PackedStringArray("9M", "8M"),
+&"payback": PackedStringArray("8M"),
+&"peck": PackedStringArray("9L1", "8L1"),
+&"phantomforce": PackedStringArray("9M", "8M"),
+&"poisonjab": PackedStringArray("9M", "9L40", "8M", "8L40"),
+&"poisonsting": PackedStringArray("9L1", "8L1"),
+&"powerswap": PackedStringArray("8M"),
+&"protect": PackedStringArray("9M", "8M"),
+&"psychic": PackedStringArray("9M", "8M"),
+&"psyshock": PackedStringArray("9M", "8M"),
+&"rest": PackedStringArray("9M", "8M"),
+&"retaliate": PackedStringArray("8M"),
+&"roost": PackedStringArray("9L45", "8L45"),
+&"round": PackedStringArray("8M"),
+&"safeguard": PackedStringArray("8M"),
+&"scaryface": PackedStringArray("9M", "8M"),
+&"shadowball": PackedStringArray("9M", "8M"),
+&"skillswap": PackedStringArray("9M", "8M"),
+&"sleeptalk": PackedStringArray("9M", "8M"),
+&"sludgebomb": PackedStringArray("9M", "8M"),
+&"sludgewave": PackedStringArray("9M", "8M"),
+&"snore": PackedStringArray("8M"),
+&"stealthrock": PackedStringArray("9M", "8M"),
+&"steelwing": PackedStringArray("8M"),
+&"substitute": PackedStringArray("9M", "8M"),
+&"swift": PackedStringArray("9M", "8M"),
+&"tailwind": PackedStringArray("9M"),
+&"takedown": PackedStringArray("9M"),
+&"temperflare": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thunderwave": PackedStringArray("9M", "8M"),
+&"toxic": PackedStringArray("9L30", "8L30"),
+&"toxicspikes": PackedStringArray("9M", "8M"),
+&"trick": PackedStringArray("9M", "8M"),
+&"uturn": PackedStringArray("9M", "8M"),
+&"venomdrench": PackedStringArray("8M"),
+&"venoshock": PackedStringArray("9M", "9L20", "8M", "8L20"),
+&"withdraw": PackedStringArray("9L5", "8L5")
+})
+pending_callbacks = PackedStringArray()
+id = &"venomicon"
+name = "Venomicon"
+num = -66
+gen = 8
+is_nonstandard = "CAP"
+extra = {
+"formeOrder": ["Venomicon", "Venomicon-Epilogue"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "otherFormes", "formeOrder", "gen")

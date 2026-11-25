@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://nlwvkwdmvlts"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_l4kwn"]
+[ext_resource type="Script" uid="uid://dn180gghimhf6" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/berserk.gd" id="2_v8tbw"]
+
+[resource]
+script = ExtResource("2_v8tbw")
+rating = 2.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"berserk"
+name = "Berserk"
+num = 201
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

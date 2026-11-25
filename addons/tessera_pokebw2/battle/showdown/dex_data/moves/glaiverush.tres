@@ -1,0 +1,42 @@
+[gd_resource type="Resource" format=3 uid="uid://q3ewatfy1jco"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_0c3x3"]
+[ext_resource type="Script" uid="uid://cnu5vtnrmfxkm" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_condition.gd" id="2_bta8l"]
+[ext_resource type="Script" uid="uid://c11ku7tup0kn0" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/glaiverush.gd" id="3_v1yts"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="4_jovby"]
+[ext_resource type="Resource" uid="uid://c7ivepvvs6sf7" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dragon.tres" id="5_w0ucg"]
+
+[sub_resource type="Resource" id="Resource_311an"]
+script = ExtResource("2_bta8l")
+no_copy = true
+event_priorities = Dictionary[StringName, int]({
+&"onBeforeMovePriority": 100
+})
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("noCopy", "onBeforeMovePriority")
+
+[sub_resource type="Resource" id="Resource_eq2l6"]
+script = ExtResource("4_jovby")
+volatile_status = "glaiverush"
+
+[resource]
+script = ExtResource("3_v1yts")
+type = ExtResource("5_w0ucg")
+category = "Physical"
+base_power = 120
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+self_effect = SubResource("Resource_eq2l6")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_311an")
+pending_callbacks = PackedStringArray()
+id = &"glaiverush"
+name = "Glaive Rush"
+num = 862
+key_order = {
+"condition": PackedStringArray("noCopy", "onBeforeMovePriority"),
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "self", "condition", "target", "type")

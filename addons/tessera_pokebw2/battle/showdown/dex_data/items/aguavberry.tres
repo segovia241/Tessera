@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://bkydm24nq3bve"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_ia7c4"]
+[ext_resource type="Script" uid="uid://m2hllp8murqr" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/aguavberry.gd" id="2_ddj1e"]
+
+[resource]
+script = ExtResource("2_ddj1e")
+is_berry = true
+natural_gift_power = 80
+natural_gift_type = "Dragon"
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"aguavberry"
+name = "Aguav Berry"
+num = 162
+gen = 3
+extra = {
+"spritenum": 5.0
+}
+key_order = {
+"naturalGift": PackedStringArray("basePower", "type")
+}
+raw_keys = PackedStringArray("name", "spritenum", "isBerry", "naturalGift", "num", "gen")

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" format=3 uid="uid://c43yp2m1gi8wt"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_0r7tk"]
+[ext_resource type="Script" uid="uid://dbtxn66vrxbfw" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/skyplate.gd" id="2_7dep4"]
+
+[resource]
+script = ExtResource("2_7dep4")
+item_user = PackedStringArray()
+forced_forme = "Arceus-Flying"
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 15
+})
+pending_callbacks = PackedStringArray()
+id = &"skyplate"
+name = "Sky Plate"
+num = 306
+gen = 4
+extra = {
+"onPlate": "Flying",
+"spritenum": 450.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onPlate", "onBasePowerPriority", "forcedForme", "num", "gen")

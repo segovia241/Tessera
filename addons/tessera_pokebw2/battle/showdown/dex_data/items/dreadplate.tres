@@ -1,0 +1,23 @@
+[gd_resource type="Resource" format=3 uid="uid://duv42yeb62xi3"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_b836e"]
+[ext_resource type="Script" uid="uid://6orrbbp6k2t6" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/dreadplate.gd" id="2_s1v10"]
+
+[resource]
+script = ExtResource("2_s1v10")
+item_user = PackedStringArray()
+forced_forme = "Arceus-Dark"
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 15
+})
+pending_callbacks = PackedStringArray()
+id = &"dreadplate"
+name = "Dread Plate"
+num = 312
+gen = 4
+extra = {
+"onPlate": "Dark",
+"spritenum": 110.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onPlate", "onBasePowerPriority", "forcedForme", "num", "gen")

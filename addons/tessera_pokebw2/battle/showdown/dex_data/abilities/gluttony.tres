@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://c7b1wiuk45jbi"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_76c3x"]
+[ext_resource type="Script" uid="uid://b001g808h06vu" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/gluttony.gd" id="2_c8l5s"]
+
+[resource]
+script = ExtResource("2_c8l5s")
+rating = 1.5
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"gluttony"
+name = "Gluttony"
+num = 82
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

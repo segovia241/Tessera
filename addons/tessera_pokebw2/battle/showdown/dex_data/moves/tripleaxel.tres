@@ -1,0 +1,33 @@
+[gd_resource type="Resource" format=3 uid="uid://dmdfe40wrd6hq"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_fn5rc"]
+[ext_resource type="Script" uid="uid://yhtlvct4ghj" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/tripleaxel.gd" id="2_ey6t0"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_3oxfx"]
+[ext_resource type="Resource" uid="uid://cylqdwwk6dpp5" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ice.tres" id="4_qxo2y"]
+
+[resource]
+script = ExtResource("2_ey6t0")
+type = ExtResource("4_qxo2y")
+category = "Physical"
+base_power = 20
+accuracy = 90
+pp = 10
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array(3)
+z_move_power = 120
+has_z_move_data = true
+max_move_power = 140
+pending_callbacks = PackedStringArray()
+id = &"tripleaxel"
+name = "Triple Axel"
+num = 813
+extra = {
+"multiaccuracy": true
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "multihit", "multiaccuracy", "target", "type", "zMove", "maxMove")

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" format=3 uid="uid://c1p8fxgi30qfe"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_fb5ph"]
+[ext_resource type="Script" uid="uid://clf12rju87wj0" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/darkvoid.gd" id="2_v6wks"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_twbhp"]
+[ext_resource type="Resource" uid="uid://du5tkgs4k7mug" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dark.tres" id="4_0ythd"]
+
+[resource]
+script = ExtResource("2_v6wks")
+type = ExtResource("4_0ythd")
+accuracy = 50
+pp = 10
+target = "allAdjacentFoes"
+flags = PackedStringArray("protect", "reflectable", "mirror", "metronome", "nosketch")
+status = "slp"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_effect = "clearnegativeboost"
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"darkvoid"
+name = "Dark Void"
+num = 464
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("protect", "reflectable", "mirror", "metronome", "nosketch")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "status", "target", "type", "zMove", "contestType")

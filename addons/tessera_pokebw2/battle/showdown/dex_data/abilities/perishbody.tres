@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://dcnm2s0ak2mvp"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_ulsb5"]
+[ext_resource type="Script" uid="uid://dcm4qvxq4vxhq" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/perishbody.gd" id="2_ipfti"]
+
+[resource]
+script = ExtResource("2_ipfti")
+rating = 1.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"perishbody"
+name = "Perish Body"
+num = 253
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://xxb2ljj4f4ob"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_obdjx"]
+[ext_resource type="Resource" uid="uid://cxynsnov3jru4" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/noguard.tres" id="2_xbapf"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_svqns"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_kj4lw"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_k6dxc"]
+[ext_resource type="Resource" uid="uid://dhsnxtccnfi7j" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/electric.tres" id="6_22qtm"]
+
+[resource]
+script = ExtResource("4_kj4lw")
+types = Array[ExtResource("5_k6dxc")]([ExtResource("6_22qtm")])
+base_stats = Dictionary[String, int]({
+"atk": 100,
+"def": 55,
+"hp": 60,
+"spa": 160,
+"spd": 80,
+"spe": 130
+})
+abilities = Dictionary[String, ExtResource("1_obdjx")]({
+"0": ExtResource("2_xbapf")
+})
+weight_kg = 26.0
+height_m = 1.0
+color = "Yellow"
+egg_groups = PackedStringArray("Field", "Fairy")
+tags = PackedStringArray()
+base_species = "Raichu"
+forme = "Mega-Y"
+other_formes = PackedStringArray()
+required_item = "Raichunite Y"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"raichumegay"
+name = "Raichu-Mega-Y"
+num = 26
+gen = 9
+is_nonstandard = "Future"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "gen")

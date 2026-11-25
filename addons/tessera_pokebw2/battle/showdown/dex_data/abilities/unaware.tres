@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://kv25lqjcrw23"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_8tpx1"]
+[ext_resource type="Script" uid="uid://dec8v58sfq106" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/unaware.gd" id="2_bp14v"]
+
+[resource]
+script = ExtResource("2_bp14v")
+rating = 4.0
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"unaware"
+name = "Unaware"
+num = 109
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

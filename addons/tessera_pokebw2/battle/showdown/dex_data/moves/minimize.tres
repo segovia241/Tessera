@@ -1,0 +1,44 @@
+[gd_resource type="Resource" format=3 uid="uid://m16d30ut68ns"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_34u4r"]
+[ext_resource type="Script" uid="uid://cnu5vtnrmfxkm" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_condition.gd" id="2_lsfe4"]
+[ext_resource type="Script" uid="uid://brpifsei1ylff" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/minimize.gd" id="3_8k0so"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="4_bi535"]
+[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="5_7ja3x"]
+
+[sub_resource type="Resource" id="Resource_spt83"]
+script = ExtResource("2_lsfe4")
+no_copy = true
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("noCopy")
+
+[resource]
+script = ExtResource("3_8k0so")
+type = ExtResource("5_7ja3x")
+accuracy = 0
+always_hits = true
+pp = 10
+target = "self"
+flags = PackedStringArray("snatch", "metronome")
+boosts = Dictionary[String, int]({
+"evasion": 2
+})
+volatile_status = "minimize"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_spt83")
+z_move_effect = "clearnegativeboost"
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"minimize"
+name = "Minimize"
+num = 107
+extra = {
+"contestType": "Cute"
+}
+key_order = {
+"flags": PackedStringArray("snatch", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "volatileStatus", "condition", "boosts", "target", "type", "zMove", "contestType")

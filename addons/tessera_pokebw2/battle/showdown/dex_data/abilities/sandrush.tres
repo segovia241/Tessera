@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://b46h1h5qweuy"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_0m71y"]
+[ext_resource type="Script" uid="uid://mnsg4g4j5uok" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/sandrush.gd" id="2_imq7o"]
+
+[resource]
+script = ExtResource("2_imq7o")
+rating = 3.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"sandrush"
+name = "Sand Rush"
+num = 146
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

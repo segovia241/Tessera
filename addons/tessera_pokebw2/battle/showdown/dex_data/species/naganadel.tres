@@ -1,0 +1,129 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://4k3k2f0otdve"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_yn01e"]
+[ext_resource type="Resource" uid="uid://bmxjradygnj5f" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/beastboost.tres" id="2_2w5nd"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_kjjun"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_it47a"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_vmsb7"]
+[ext_resource type="Resource" uid="uid://djv7ix2q8hu25" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/poison.tres" id="6_1ob4w"]
+[ext_resource type="Resource" uid="uid://c7ivepvvs6sf7" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dragon.tres" id="7_64vts"]
+
+[resource]
+script = ExtResource("4_it47a")
+types = Array[ExtResource("5_vmsb7")]([ExtResource("6_1ob4w"), ExtResource("7_64vts")])
+base_stats = Dictionary[String, int]({
+"atk": 73,
+"def": 73,
+"hp": 73,
+"spa": 127,
+"spd": 73,
+"spe": 121
+})
+abilities = Dictionary[String, ExtResource("1_yn01e")]({
+"0": ExtResource("2_2w5nd")
+})
+weight_kg = 150.0
+height_m = 3.6
+color = "Purple"
+gender = "N"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Ultra Beast")
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Poipole"
+evos = PackedStringArray()
+evo_type = "levelMove"
+evo_move = "Dragon Pulse"
+tier = "Illegal"
+nat_dex_tier = "Uber"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acid": PackedStringArray("8L1", "7L1"),
+&"acrobatics": PackedStringArray("8M", "7M"),
+&"aerialace": PackedStringArray("7M"),
+&"aircutter": PackedStringArray("8L0", "7L1"),
+&"airslash": PackedStringArray("8M", "8L1", "7L53"),
+&"allyswitch": PackedStringArray("8M", "7T"),
+&"assurance": PackedStringArray("8M"),
+&"breakingswipe": PackedStringArray("8M"),
+&"charm": PackedStringArray("8M", "8L21", "7L19"),
+&"confide": PackedStringArray("7M"),
+&"crosspoison": PackedStringArray("8M"),
+&"darkpulse": PackedStringArray("8M", "7M"),
+&"doubleteam": PackedStringArray("7M"),
+&"dracometeor": PackedStringArray("8T", "7T"),
+&"dragonclaw": PackedStringArray("8M", "7M"),
+&"dragondance": PackedStringArray("8M"),
+&"dragonpulse": PackedStringArray("8M", "8L1", "7T", "7L1"),
+&"dragonrush": PackedStringArray("8L70"),
+&"dragontail": PackedStringArray("7M"),
+&"dualwingbeat": PackedStringArray("8T"),
+&"echoedvoice": PackedStringArray("7M"),
+&"endure": PackedStringArray("8M"),
+&"facade": PackedStringArray("8M", "7M"),
+&"fellstinger": PackedStringArray("8L14", "7L47"),
+&"fireblast": PackedStringArray("8M", "7M"),
+&"flamethrower": PackedStringArray("8M", "7M"),
+&"fly": PackedStringArray("8M", "7M"),
+&"frustration": PackedStringArray("7M"),
+&"furyattack": PackedStringArray("8L7", "7L7"),
+&"gastroacid": PackedStringArray("8L56", "7T"),
+&"gigaimpact": PackedStringArray("8M"),
+&"growl": PackedStringArray("8L1", "7L1"),
+&"gunkshot": PackedStringArray("8M", "7T"),
+&"heatwave": PackedStringArray("8M", "7T"),
+&"helpinghand": PackedStringArray("8M", "8L1", "7T", "7L1"),
+&"hex": PackedStringArray("8M"),
+&"hiddenpower": PackedStringArray("7M"),
+&"hyperbeam": PackedStringArray("8M", "7M"),
+&"irontail": PackedStringArray("8M", "7T"),
+&"laserfocus": PackedStringArray("7T"),
+&"leechlife": PackedStringArray("8M", "7M"),
+&"nastyplot": PackedStringArray("8M", "8L42", "7L31"),
+&"outrage": PackedStringArray("8M", "7T"),
+&"peck": PackedStringArray("8L1", "7L1"),
+&"pinmissile": PackedStringArray("8M"),
+&"poisonjab": PackedStringArray("8M", "8L49", "7M", "7L37"),
+&"protect": PackedStringArray("8M", "7M"),
+&"rest": PackedStringArray("8M", "7M"),
+&"return": PackedStringArray("7M"),
+&"round": PackedStringArray("8M", "7M"),
+&"scaleshot": PackedStringArray("8T"),
+&"shadowclaw": PackedStringArray("8M", "7M"),
+&"shockwave": PackedStringArray("7T"),
+&"signalbeam": PackedStringArray("7T"),
+&"skyattack": PackedStringArray("7T"),
+&"skydrop": PackedStringArray("7M"),
+&"sleeptalk": PackedStringArray("8M", "7M"),
+&"sludgebomb": PackedStringArray("8M", "7M"),
+&"sludgewave": PackedStringArray("8M", "7M"),
+&"smartstrike": PackedStringArray("8M", "7M"),
+&"snarl": PackedStringArray("8M", "7M"),
+&"snatch": PackedStringArray("7T"),
+&"snore": PackedStringArray("8M", "7T"),
+&"spikes": PackedStringArray("8M"),
+&"substitute": PackedStringArray("8M", "7M"),
+&"swift": PackedStringArray("8M"),
+&"tailwind": PackedStringArray("7T"),
+&"thief": PackedStringArray("8M", "7M"),
+&"throatchop": PackedStringArray("8M", "7T"),
+&"thunderbolt": PackedStringArray("8M", "7M"),
+&"toxic": PackedStringArray("8L63", "7M", "7L41"),
+&"toxicspikes": PackedStringArray("8M"),
+&"uproar": PackedStringArray("8M", "7T"),
+&"uturn": PackedStringArray("8M", "7M"),
+&"venomdrench": PackedStringArray("8M", "8L35", "7L23"),
+&"venoshock": PackedStringArray("8M", "8L28", "7M", "7L13"),
+&"xscissor": PackedStringArray("8M", "7M")
+})
+pokemon_go = {
+"encounters": ["research", "noshiny", "specialtrade"]
+}
+pending_callbacks = PackedStringArray()
+id = &"naganadel"
+name = "Naganadel"
+num = 804
+is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "prevo", "evoType", "evoMove", "eggGroups")

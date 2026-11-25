@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://bk3naeoyai4qe"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_op5jr"]
+[ext_resource type="Script" uid="uid://d112cve1i7wvy" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/lingeringaroma.gd" id="2_tiwv2"]
+
+[resource]
+script = ExtResource("2_tiwv2")
+rating = 2.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"lingeringaroma"
+name = "Lingering Aroma"
+num = 268
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

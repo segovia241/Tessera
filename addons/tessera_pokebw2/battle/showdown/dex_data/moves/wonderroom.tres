@@ -1,0 +1,48 @@
+[gd_resource type="Resource" format=3 uid="uid://dgvjwwtbmidl5"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_foiqc"]
+[ext_resource type="Script" uid="uid://cnu5vtnrmfxkm" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_condition.gd" id="2_ae564"]
+[ext_resource type="Script" uid="uid://c32rn0okv33uj" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/wonderroom.gd" id="3_6feq2"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="4_wisnh"]
+[ext_resource type="Resource" uid="uid://blh3yf0emesjs" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/psychic.tres" id="5_1hutv"]
+
+[sub_resource type="Resource" id="Resource_csjau"]
+script = ExtResource("2_ae564")
+duration = 5
+event_priorities = Dictionary[StringName, int]({
+&"onFieldResidualOrder": 27,
+&"onFieldResidualSubOrder": 5
+})
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onFieldResidualOrder", "onFieldResidualSubOrder")
+
+[resource]
+script = ExtResource("3_6feq2")
+type = ExtResource("5_1hutv")
+accuracy = 0
+always_hits = true
+pp = 10
+target = "all"
+flags = PackedStringArray("mirror", "metronome")
+pseudo_weather = "wonderroom"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_csjau")
+z_move_boosts = Dictionary[String, int]({
+"spd": 1
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"wonderroom"
+name = "Wonder Room"
+num = 472
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"condition": PackedStringArray("duration", "onFieldResidualOrder", "onFieldResidualSubOrder"),
+"flags": PackedStringArray("mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "pseudoWeather", "condition", "target", "type", "zMove", "contestType")

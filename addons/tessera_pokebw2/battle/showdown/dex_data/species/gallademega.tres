@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dp5c51fj60j5y"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_5pb14"]
+[ext_resource type="Resource" uid="uid://4ijtmbjaspp2" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/innerfocus.tres" id="2_bl7tc"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_c1unw"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_pisbn"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_f5j0w"]
+[ext_resource type="Resource" uid="uid://blh3yf0emesjs" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/psychic.tres" id="6_6bp8a"]
+[ext_resource type="Resource" uid="uid://bi524mpaytgem" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fighting.tres" id="7_n1alq"]
+
+[resource]
+script = ExtResource("4_pisbn")
+types = Array[ExtResource("5_f5j0w")]([ExtResource("6_6bp8a"), ExtResource("7_n1alq")])
+base_stats = Dictionary[String, int]({
+"atk": 165,
+"def": 95,
+"hp": 68,
+"spa": 65,
+"spd": 115,
+"spe": 110
+})
+abilities = Dictionary[String, ExtResource("1_5pb14")]({
+"0": ExtResource("2_bl7tc")
+})
+weight_kg = 56.4
+height_m = 1.6
+color = "White"
+gender = "M"
+egg_groups = PackedStringArray("Amorphous")
+tags = PackedStringArray()
+base_species = "Gallade"
+forme = "Mega"
+other_formes = PackedStringArray()
+required_item = "Galladite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "UUBL"
+pending_callbacks = PackedStringArray()
+id = &"gallademega"
+name = "Gallade-Mega"
+num = 475
+is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

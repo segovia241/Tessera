@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3 uid="uid://bthn4g2p1snoo"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_xykm0"]
+[ext_resource type="Script" uid="uid://bfxa42l8v8xx6" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/venoshock.gd" id="2_3njht"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_xpk6y"]
+[ext_resource type="Resource" uid="uid://djv7ix2q8hu25" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/poison.tres" id="4_j653b"]
+
+[resource]
+script = ExtResource("2_3njht")
+type = ExtResource("4_j653b")
+category = "Special"
+base_power = 65
+pp = 10
+flags = PackedStringArray("protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"venoshock"
+name = "Venoshock"
+num = 474
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" format=3 uid="uid://g811fd6wq21c"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_cfb54"]
+[ext_resource type="Script" uid="uid://cppfibqe5j47r" path="res://addons/tessera_pokebw2/battle/showdown/dex/conditions/trapped.gd" id="2_o0fo6"]
+
+[resource]
+script = ExtResource("2_o0fo6")
+no_copy = true
+pending_callbacks = PackedStringArray()
+id = &"trapped"
+name = "trapped"
+raw_keys = PackedStringArray("name", "noCopy")

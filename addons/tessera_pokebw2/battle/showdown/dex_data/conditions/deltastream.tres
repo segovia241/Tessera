@@ -1,0 +1,16 @@
+[gd_resource type="Resource" format=3 uid="uid://ba4vmk6d2rx1w"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_rueyr"]
+[ext_resource type="Script" uid="uid://djxcqevrbnbbk" path="res://addons/tessera_pokebw2/battle/showdown/dex/conditions/deltastream.gd" id="2_orbpq"]
+
+[resource]
+script = ExtResource("2_orbpq")
+effect_type = "Weather"
+event_priorities = Dictionary[StringName, int]({
+&"onEffectivenessPriority": -1,
+&"onFieldResidualOrder": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"deltastream"
+name = "DeltaStream"
+raw_keys = PackedStringArray("name", "effectType", "duration", "onEffectivenessPriority", "onFieldResidualOrder")

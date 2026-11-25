@@ -1,0 +1,33 @@
+[gd_resource type="Resource" format=3 uid="uid://haaw72hpqyv4"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_5qlej"]
+[ext_resource type="Script" uid="uid://bpsn13l8yq2wn" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/guardswap.gd" id="2_pco2k"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_ft2np"]
+[ext_resource type="Resource" uid="uid://blh3yf0emesjs" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/psychic.tres" id="4_gxo78"]
+
+[resource]
+script = ExtResource("2_pco2k")
+type = ExtResource("4_gxo78")
+accuracy = 0
+always_hits = true
+pp = 10
+flags = PackedStringArray("protect", "mirror", "bypasssub", "allyanim", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"spe": 1
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"guardswap"
+name = "Guard Swap"
+num = 385
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "bypasssub", "allyanim", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

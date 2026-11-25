@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://u0ff50epwced"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_wmv26"]
+[ext_resource type="Script" uid="uid://bjpgkruqmr31c" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/rockyhelmet.gd" id="2_ofj8t"]
+
+[resource]
+script = ExtResource("2_ofj8t")
+fling = {
+"basePower": 60.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onDamagingHitOrder": 2
+})
+pending_callbacks = PackedStringArray()
+id = &"rockyhelmet"
+name = "Rocky Helmet"
+num = 540
+gen = 5
+extra = {
+"spritenum": 417.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onDamagingHitOrder", "num", "gen")

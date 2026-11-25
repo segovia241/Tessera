@@ -1,0 +1,25 @@
+[gd_resource type="Resource" format=3 uid="uid://c3cdagk2ddgo"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_wmsf6"]
+[ext_resource type="Script" uid="uid://cqmk1u2afjt7c" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/shedshell.gd" id="2_dvgsv"]
+
+[resource]
+script = ExtResource("2_dvgsv")
+fling = {
+"basePower": 10.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onMaybeTrapPokemonPriority": -10,
+&"onTrapPokemonPriority": -10
+})
+pending_callbacks = PackedStringArray()
+id = &"shedshell"
+name = "Shed Shell"
+num = 295
+gen = 4
+extra = {
+"spritenum": 437.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onTrapPokemonPriority", "onMaybeTrapPokemonPriority", "num", "gen")

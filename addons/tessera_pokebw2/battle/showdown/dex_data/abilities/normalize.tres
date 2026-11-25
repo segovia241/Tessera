@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://b0pfbi0v2s4ye"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_j7y04"]
+[ext_resource type="Script" uid="uid://byncb2reifw4j" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/normalize.gd" id="2_0auxw"]
+
+[resource]
+script = ExtResource("2_0auxw")
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 23,
+&"onModifyTypePriority": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"normalize"
+name = "Normalize"
+num = 96
+raw_keys = PackedStringArray("onModifyTypePriority", "onBasePowerPriority", "flags", "name", "rating", "num")

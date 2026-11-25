@@ -1,0 +1,25 @@
+[gd_resource type="Resource" format=3 uid="uid://bcu0mkggwwve5"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_26ogm"]
+[ext_resource type="Script" uid="uid://dny25xnd7lh3e" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/bitterberry.gd" id="2_31c5j"]
+
+[resource]
+script = ExtResource("2_31c5j")
+is_berry = true
+natural_gift_power = 80
+natural_gift_type = "Ground"
+item_user = PackedStringArray()
+tags = PackedStringArray("True Past")
+pending_callbacks = PackedStringArray()
+id = &"bitterberry"
+name = "Bitter Berry"
+num = 156
+gen = 2
+is_nonstandard = "Past"
+extra = {
+"spritenum": 334.0
+}
+key_order = {
+"naturalGift": PackedStringArray("basePower", "type")
+}
+raw_keys = PackedStringArray("name", "spritenum", "isBerry", "naturalGift", "num", "gen", "tags", "isNonstandard")

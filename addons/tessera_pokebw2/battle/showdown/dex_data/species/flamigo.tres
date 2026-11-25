@@ -1,0 +1,104 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://c6ihouim4pvda"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_7mjhe"]
+[ext_resource type="Resource" uid="uid://3jqacluwin" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/scrappy.tres" id="2_h7wmv"]
+[ext_resource type="Resource" uid="uid://c8w55np1ym6fr" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/tangledfeet.tres" id="3_4l568"]
+[ext_resource type="Resource" uid="uid://cdle0vvgdydw1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/costar.tres" id="4_16nj3"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_fvwkn"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_50etf"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_dhogg"]
+[ext_resource type="Resource" uid="uid://3tdpi2kmhuid" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/flying.tres" id="8_q6s6e"]
+[ext_resource type="Resource" uid="uid://bi524mpaytgem" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fighting.tres" id="9_5tou0"]
+
+[resource]
+script = ExtResource("6_50etf")
+types = Array[ExtResource("7_dhogg")]([ExtResource("8_q6s6e"), ExtResource("9_5tou0")])
+base_stats = Dictionary[String, int]({
+"atk": 115,
+"def": 74,
+"hp": 82,
+"spa": 75,
+"spd": 64,
+"spe": 90
+})
+abilities = Dictionary[String, ExtResource("1_7mjhe")]({
+"0": ExtResource("2_h7wmv"),
+"1": ExtResource("3_4l568"),
+"H": ExtResource("4_16nj3")
+})
+weight_kg = 37.0
+height_m = 1.6
+color = "Pink"
+egg_groups = PackedStringArray("Flying")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "NU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acrobatics": PackedStringArray("9M"),
+&"aerialace": PackedStringArray("9M"),
+&"agility": PackedStringArray("9M"),
+&"aircutter": PackedStringArray("9M"),
+&"airslash": PackedStringArray("9M", "9L35"),
+&"bravebird": PackedStringArray("9M", "9L54"),
+&"bulkup": PackedStringArray("9M"),
+&"chillingwater": PackedStringArray("9M"),
+&"closecombat": PackedStringArray("9M"),
+&"copycat": PackedStringArray("9L1"),
+&"detect": PackedStringArray("9L9"),
+&"doublekick": PackedStringArray("9L5"),
+&"doubleteam": PackedStringArray("9E"),
+&"dualwingbeat": PackedStringArray("9M"),
+&"endeavor": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"featherdance": PackedStringArray("9M"),
+&"feint": PackedStringArray("9L21"),
+&"fling": PackedStringArray("9M"),
+&"fly": PackedStringArray("9M"),
+&"focusenergy": PackedStringArray("9L15"),
+&"gigaimpact": PackedStringArray("9M"),
+&"hurricane": PackedStringArray("9M"),
+&"hyperbeam": PackedStringArray("9M"),
+&"liquidation": PackedStringArray("9M"),
+&"lowkick": PackedStringArray("9M", "9L18"),
+&"lowsweep": PackedStringArray("9M"),
+&"lunge": PackedStringArray("9M"),
+&"megakick": PackedStringArray("9L39"),
+&"payback": PackedStringArray("9L27"),
+&"peck": PackedStringArray("9L1"),
+&"pounce": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"psychup": PackedStringArray("9M"),
+&"quickguard": PackedStringArray("9E"),
+&"rest": PackedStringArray("9M"),
+&"reversal": PackedStringArray("9M"),
+&"roost": PackedStringArray("9L31"),
+&"skyattack": PackedStringArray("9E"),
+&"sleeptalk": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"swordsdance": PackedStringArray("9M"),
+&"tailwind": PackedStringArray("9M"),
+&"takedown": PackedStringArray("9M"),
+&"taunt": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M"),
+&"throatchop": PackedStringArray("9M", "9L48"),
+&"upperhand": PackedStringArray("9M"),
+&"uturn": PackedStringArray("9M"),
+&"waterpulse": PackedStringArray("9M"),
+&"wideguard": PackedStringArray("9L44"),
+&"wingattack": PackedStringArray("9L12")
+})
+pending_callbacks = PackedStringArray()
+id = &"flamigo"
+name = "Flamigo"
+num = 973
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

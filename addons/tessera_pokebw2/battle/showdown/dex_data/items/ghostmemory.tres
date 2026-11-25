@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://b0o5rixmgmkd"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_716xw"]
+[ext_resource type="Script" uid="uid://cd3rdcwob8fbj" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/ghostmemory.gd" id="2_1oj0u"]
+
+[resource]
+script = ExtResource("2_1oj0u")
+item_user = PackedStringArray("Silvally-Ghost")
+forced_forme = "Silvally-Ghost"
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"ghostmemory"
+name = "Ghost Memory"
+num = 910
+gen = 7
+is_nonstandard = "Past"
+extra = {
+"onMemory": "Ghost",
+"spritenum": 674.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onMemory", "forcedForme", "itemUser", "num", "gen", "isNonstandard")

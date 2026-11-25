@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://chahvni3vhgsk"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_efdsb"]
+[ext_resource type="Resource" uid="uid://bcb6fb114wgiw" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/prismarmor.tres" id="2_avijg"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_vpmu3"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_y5lvv"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_hljer"]
+[ext_resource type="Resource" uid="uid://blh3yf0emesjs" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/psychic.tres" id="6_my8sb"]
+[ext_resource type="Resource" uid="uid://c4sneim2i7yoj" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ghost.tres" id="7_7v7j8"]
+
+[resource]
+script = ExtResource("4_y5lvv")
+types = Array[ExtResource("5_hljer")]([ExtResource("6_my8sb"), ExtResource("7_7v7j8")])
+base_stats = Dictionary[String, int]({
+"atk": 113,
+"def": 109,
+"hp": 97,
+"spa": 157,
+"spd": 127,
+"spe": 77
+})
+abilities = Dictionary[String, ExtResource("1_efdsb")]({
+"0": ExtResource("2_avijg")
+})
+weight_kg = 350.0
+height_m = 4.2
+color = "Blue"
+gender = "N"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray()
+base_species = "Necrozma"
+forme = "Dawn-Wings"
+other_formes = PackedStringArray()
+changes_from = "Necrozma"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Uber"
+doubles_tier = "DUber"
+nat_dex_tier = "Uber"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"moongeistbeam": PackedStringArray("9R", "8R", "7R")
+})
+learnset_data = {
+"eventOnly": true
+}
+pending_callbacks = PackedStringArray()
+id = &"necrozmadawnwings"
+name = "Necrozma-Dawn-Wings"
+num = 800
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom")

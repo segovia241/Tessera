@@ -1,0 +1,28 @@
+[gd_resource type="Resource" format=3 uid="uid://6k7t0jrkkfdf"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_3ixbl"]
+[ext_resource type="Script" uid="uid://bfeljcn3uawxw" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/kingsrock.gd" id="2_g1m7h"]
+
+[resource]
+script = ExtResource("2_g1m7h")
+fling = {
+"basePower": 30.0,
+"volatileStatus": "flinch"
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifyMovePriority": -1
+})
+pending_callbacks = PackedStringArray()
+id = &"kingsrock"
+name = "King's Rock"
+num = 221
+gen = 2
+extra = {
+"spritenum": 236.0
+}
+key_order = {
+"fling": PackedStringArray("basePower", "volatileStatus")
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onModifyMovePriority", "num", "gen")

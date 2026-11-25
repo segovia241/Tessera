@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://jua37xn30y73"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_ux4hw"]
+[ext_resource type="Script" uid="uid://73rojlp0x5yd" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/utilityumbrella.gd" id="2_vga7m"]
+
+[resource]
+script = ExtResource("2_vga7m")
+fling = {
+"basePower": 60.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"utilityumbrella"
+name = "Utility Umbrella"
+num = 1123
+gen = 8
+extra = {
+"spritenum": 718.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen")

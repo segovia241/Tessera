@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://c3n5n56ncepnc"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_gt4er"]
+[ext_resource type="Script" uid="uid://dtnwsjgivp0os" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_item.gd" id="2_y3me1"]
+
+[resource]
+script = ExtResource("2_y3me1")
+item_user = PackedStringArray()
+forced_forme = "Arceus-Steel"
+is_z_crystal = true
+z_move_type = "Steel"
+tags = PackedStringArray()
+event_constants = Dictionary[StringName, Variant]({
+&"onTakeItem": false
+})
+pending_callbacks = PackedStringArray()
+id = &"steeliumz"
+name = "Steelium Z"
+num = 792
+gen = 7
+is_nonstandard = "Past"
+extra = {
+"onPlate": "Steel",
+"spritenum": 647.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onPlate", "onTakeItem", "zMove", "zMoveType", "forcedForme", "num", "gen", "isNonstandard")

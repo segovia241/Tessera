@@ -1,0 +1,50 @@
+[gd_resource type="Resource" format=3 uid="uid://d0nkq0kwo1jci"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_jv12q"]
+[ext_resource type="Script" uid="uid://cnu5vtnrmfxkm" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_condition.gd" id="2_lnkj7"]
+[ext_resource type="Script" uid="uid://c0qb8dn1vyt4m" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/watersport.gd" id="3_58kbm"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="4_5gdww"]
+[ext_resource type="Resource" uid="uid://c2p8kox43ps4h" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/water.tres" id="5_jsl1w"]
+
+[sub_resource type="Resource" id="Resource_do23e"]
+script = ExtResource("2_lnkj7")
+duration = 5
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 1,
+&"onFieldResidualOrder": 27,
+&"onFieldResidualSubOrder": 3
+})
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onBasePowerPriority", "onFieldResidualOrder", "onFieldResidualSubOrder")
+
+[resource]
+script = ExtResource("3_58kbm")
+type = ExtResource("5_jsl1w")
+accuracy = 0
+always_hits = true
+pp = 15
+target = "all"
+flags = PackedStringArray("nonsky", "metronome")
+pseudo_weather = "watersport"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_do23e")
+z_move_boosts = Dictionary[String, int]({
+"spd": 1
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"watersport"
+name = "Water Sport"
+num = 346
+is_nonstandard = "Past"
+extra = {
+"contestType": "Cute"
+}
+key_order = {
+"condition": PackedStringArray("duration", "onBasePowerPriority", "onFieldResidualOrder", "onFieldResidualSubOrder"),
+"flags": PackedStringArray("nonsky", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "pseudoWeather", "condition", "target", "type", "zMove", "contestType")

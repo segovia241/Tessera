@@ -1,0 +1,112 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cvs8ks82n2hx1"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_1cqrv"]
+[ext_resource type="Resource" uid="uid://babjq64h7j7po" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/weakarmor.tres" id="2_s3dqv"]
+[ext_resource type="Resource" uid="uid://deo54w5wocqe1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/cursedbody.tres" id="3_oc0xd"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_ac6mp"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_kbehp"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_w5qoe"]
+[ext_resource type="Resource" uid="uid://c4sneim2i7yoj" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ghost.tres" id="7_eyp4u"]
+
+[resource]
+script = ExtResource("5_kbehp")
+types = Array[ExtResource("6_w5qoe")]([ExtResource("7_eyp4u")])
+base_stats = Dictionary[String, int]({
+"atk": 65,
+"def": 65,
+"hp": 60,
+"spa": 134,
+"spd": 114,
+"spe": 70
+})
+abilities = Dictionary[String, ExtResource("1_1cqrv")]({
+"0": ExtResource("2_s3dqv"),
+"H": ExtResource("3_oc0xd")
+})
+weight_kg = 0.4
+height_m = 0.2
+color = "Purple"
+gender = "N"
+egg_groups = PackedStringArray("Mineral", "Amorphous")
+tags = PackedStringArray()
+base_forme = "Phony"
+other_formes = PackedStringArray("Polteageist-Antique")
+required_items = PackedStringArray()
+prevo = "Sinistea"
+evos = PackedStringArray()
+evo_type = "useItem"
+evo_item = "Cracked Pot"
+tier = "UUBL"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RUBL"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"allyswitch": PackedStringArray("8M"),
+&"aromatherapy": PackedStringArray("8L30"),
+&"aromaticmist": PackedStringArray("9L1", "8L1"),
+&"astonish": PackedStringArray("9L1", "8L1"),
+&"batonpass": PackedStringArray("9M", "8M"),
+&"calmmind": PackedStringArray("9M"),
+&"confuseray": PackedStringArray("9M"),
+&"curse": PackedStringArray("9M", "9L66", "8L66"),
+&"darkpulse": PackedStringArray("9M", "8M"),
+&"endure": PackedStringArray("9M", "8M"),
+&"facade": PackedStringArray("9M", "8M"),
+&"foulplay": PackedStringArray("9M", "8M"),
+&"gigadrain": PackedStringArray("9M", "9L36", "8M", "8L36"),
+&"gigaimpact": PackedStringArray("9M", "8M"),
+&"hex": PackedStringArray("9M", "8M"),
+&"hyperbeam": PackedStringArray("9M", "8M"),
+&"imprison": PackedStringArray("9M", "8M"),
+&"lightscreen": PackedStringArray("9M", "8M"),
+&"magicalleaf": PackedStringArray("9M"),
+&"megadrain": PackedStringArray("9L1", "8L1"),
+&"memento": PackedStringArray("9L54", "8L54"),
+&"metronome": PackedStringArray("9M", "8M"),
+&"nastyplot": PackedStringArray("9M", "9L42", "8M", "8L42"),
+&"nightshade": PackedStringArray("9M"),
+&"painsplit": PackedStringArray("9M"),
+&"payback": PackedStringArray("8M"),
+&"phantomforce": PackedStringArray("9M", "8M"),
+&"poltergeist": PackedStringArray("9M", "8T"),
+&"protect": PackedStringArray("9M", "9L18", "8M", "8L18"),
+&"psybeam": PackedStringArray("9M"),
+&"psychic": PackedStringArray("9M", "8M"),
+&"psyshock": PackedStringArray("9M", "8M"),
+&"reflect": PackedStringArray("9M", "8M"),
+&"rest": PackedStringArray("9M", "8M"),
+&"round": PackedStringArray("8M"),
+&"selfdestruct": PackedStringArray("8M"),
+&"shadowball": PackedStringArray("9M", "9L48", "8M", "8L48"),
+&"shellsmash": PackedStringArray("9L60", "8L60"),
+&"skillswap": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M", "8M"),
+&"snore": PackedStringArray("8M"),
+&"spite": PackedStringArray("9M"),
+&"storedpower": PackedStringArray("9M", "8M"),
+&"strengthsap": PackedStringArray("9L1", "8L1"),
+&"substitute": PackedStringArray("9M", "8M"),
+&"suckerpunch": PackedStringArray("9L24", "8L24"),
+&"sweetscent": PackedStringArray("9L30"),
+&"teatime": PackedStringArray("9L0", "8L0"),
+&"terablast": PackedStringArray("9M"),
+&"trick": PackedStringArray("9M", "8M"),
+&"trickroom": PackedStringArray("9M"),
+&"willowisp": PackedStringArray("9M", "8M"),
+&"withdraw": PackedStringArray("9L1", "8L1"),
+&"wonderroom": PackedStringArray("8M")
+})
+pokemon_go = {
+"encounters": ["raid", "research", "noshiny"]
+}
+pending_callbacks = PackedStringArray()
+id = &"polteageist"
+name = "Polteageist"
+num = 855
+extra = {
+"formeOrder": ["Polteageist", "Polteageist-Antique"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups", "otherFormes", "formeOrder")

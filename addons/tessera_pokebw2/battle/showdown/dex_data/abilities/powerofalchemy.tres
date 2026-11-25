@@ -1,0 +1,16 @@
+[gd_resource type="Resource" format=3 uid="uid://cqd6re2jy0vu"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_v1ey6"]
+[ext_resource type="Script" uid="uid://bxmhyvx1w12xo" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/powerofalchemy.gd" id="2_w2yns"]
+
+[resource]
+script = ExtResource("2_w2yns")
+flags = PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace")
+pending_callbacks = PackedStringArray()
+id = &"powerofalchemy"
+name = "Power of Alchemy"
+num = 223
+key_order = {
+"flags": PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace")
+}
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

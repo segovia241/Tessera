@@ -1,0 +1,11 @@
+[gd_resource type="Resource" format=3 uid="uid://d4dnoduc6u5lj"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_2ouhi"]
+[ext_resource type="Script" uid="uid://po4r27laifpu" path="res://addons/tessera_pokebw2/battle/showdown/dex/conditions/zamazenta.gd" id="2_shbah"]
+
+[resource]
+script = ExtResource("2_shbah")
+pending_callbacks = PackedStringArray()
+id = &"zamazenta"
+name = "Zamazenta"
+raw_keys = PackedStringArray("name")

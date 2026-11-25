@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3 uid="uid://du5n5wbl77q8v"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_2n465"]
+[ext_resource type="Script" uid="uid://c1mq13q1h2wmd" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/swarm.gd" id="2_nnjf5"]
+
+[resource]
+script = ExtResource("2_nnjf5")
+rating = 2.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifyAtkPriority": 5,
+&"onModifySpAPriority": 5
+})
+pending_callbacks = PackedStringArray()
+id = &"swarm"
+name = "Swarm"
+num = 68
+raw_keys = PackedStringArray("onModifyAtkPriority", "onModifySpAPriority", "flags", "name", "rating", "num")

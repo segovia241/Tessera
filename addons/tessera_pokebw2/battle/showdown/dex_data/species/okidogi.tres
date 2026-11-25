@@ -1,0 +1,122 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bvv1uvo3jq5xj"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_f07dp"]
+[ext_resource type="Resource" uid="uid://ley7s3yootly" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/toxicchain.tres" id="2_urfnv"]
+[ext_resource type="Resource" uid="uid://dyhrhkdjqmm2n" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/guarddog.tres" id="3_fin0m"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_iu72e"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_vmdba"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_rkxtf"]
+[ext_resource type="Resource" uid="uid://djv7ix2q8hu25" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/poison.tres" id="7_fqwhl"]
+[ext_resource type="Resource" uid="uid://bi524mpaytgem" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fighting.tres" id="8_eib3e"]
+
+[resource]
+script = ExtResource("5_vmdba")
+types = Array[ExtResource("6_rkxtf")]([ExtResource("7_fqwhl"), ExtResource("8_eib3e")])
+base_stats = Dictionary[String, int]({
+"atk": 128,
+"def": 115,
+"hp": 88,
+"spa": 58,
+"spd": 86,
+"spe": 80
+})
+abilities = Dictionary[String, ExtResource("1_f07dp")]({
+"0": ExtResource("2_urfnv"),
+"H": ExtResource("3_fin0m")
+})
+weight_kg = 92.0
+height_m = 1.8
+color = "Black"
+gender = "M"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Sub-Legendary")
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "UUBL"
+doubles_tier = "DOU"
+nat_dex_tier = "UUBL"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"bite": PackedStringArray("9L1"),
+&"bodypress": PackedStringArray("9M"),
+&"bodyslam": PackedStringArray("9M"),
+&"brickbreak": PackedStringArray("9M"),
+&"brutalswing": PackedStringArray("9L48", "9S0"),
+&"bulkup": PackedStringArray("9M", "9L1"),
+&"closecombat": PackedStringArray("9M"),
+&"counter": PackedStringArray("9L32"),
+&"crunch": PackedStringArray("9M", "9L56", "9S0"),
+&"curse": PackedStringArray("9M"),
+&"dig": PackedStringArray("9M"),
+&"doubleedge": PackedStringArray("9M"),
+&"drainpunch": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"firefang": PackedStringArray("9M"),
+&"firepunch": PackedStringArray("9M"),
+&"fling": PackedStringArray("9M"),
+&"focusblast": PackedStringArray("9M"),
+&"focuspunch": PackedStringArray("9M"),
+&"forcepalm": PackedStringArray("9L24"),
+&"gigaimpact": PackedStringArray("9M", "9L72"),
+&"gunkshot": PackedStringArray("9M"),
+&"hardpress": PackedStringArray("9M"),
+&"highhorsepower": PackedStringArray("9M"),
+&"howl": PackedStringArray("9L8"),
+&"hyperbeam": PackedStringArray("9M"),
+&"icefang": PackedStringArray("9M"),
+&"icepunch": PackedStringArray("9M"),
+&"ironhead": PackedStringArray("9M"),
+&"knockoff": PackedStringArray("9M"),
+&"lashout": PackedStringArray("9M"),
+&"lowkick": PackedStringArray("9M", "9L1"),
+&"lowsweep": PackedStringArray("9M"),
+&"metalclaw": PackedStringArray("9M"),
+&"outrage": PackedStringArray("9M"),
+&"poisonfang": PackedStringArray("9L16"),
+&"poisonjab": PackedStringArray("9M", "9L40", "9S0"),
+&"poisontail": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"psychicfangs": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"reversal": PackedStringArray("9M"),
+&"roar": PackedStringArray("9M"),
+&"rocktomb": PackedStringArray("9M"),
+&"scaryface": PackedStringArray("9M"),
+&"shadowclaw": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"sludgebomb": PackedStringArray("9M"),
+&"sludgewave": PackedStringArray("9M"),
+&"snarl": PackedStringArray("9M"),
+&"spite": PackedStringArray("9M"),
+&"stompingtantrum": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"superpower": PackedStringArray("9L64", "9S0"),
+&"takedown": PackedStringArray("9M"),
+&"taunt": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M"),
+&"throatchop": PackedStringArray("9M"),
+&"thunderfang": PackedStringArray("9M"),
+&"thunderpunch": PackedStringArray("9M"),
+&"toxic": PackedStringArray("9M"),
+&"upperhand": PackedStringArray("9M"),
+&"uproar": PackedStringArray("9M")
+})
+learnset_data = {
+"eventData": [{
+"generation": 9.0,
+"level": 70.0,
+"moves": ["superpower", "crunch", "brutalswing", "poisonjab"]
+}],
+"eventOnly": true
+}
+pending_callbacks = PackedStringArray()
+id = &"okidogi"
+name = "Okidogi"
+num = 1014
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

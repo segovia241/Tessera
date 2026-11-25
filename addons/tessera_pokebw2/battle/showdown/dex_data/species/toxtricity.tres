@@ -1,0 +1,151 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://ds7db3nh3r41y"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_54hub"]
+[ext_resource type="Resource" uid="uid://dev26tmn3byad" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/punkrock.tres" id="2_0nqkt"]
+[ext_resource type="Resource" uid="uid://bc8ovlpgwmovh" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/plus.tres" id="3_n4csc"]
+[ext_resource type="Resource" uid="uid://0yqajs06pwae" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/technician.tres" id="4_ar1xf"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_lo116"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_lc3ip"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_owxio"]
+[ext_resource type="Resource" uid="uid://dhsnxtccnfi7j" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/electric.tres" id="8_74nxi"]
+[ext_resource type="Resource" uid="uid://djv7ix2q8hu25" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/poison.tres" id="9_53v4k"]
+
+[resource]
+script = ExtResource("6_lc3ip")
+types = Array[ExtResource("7_owxio")]([ExtResource("8_74nxi"), ExtResource("9_53v4k")])
+base_stats = Dictionary[String, int]({
+"atk": 98,
+"def": 70,
+"hp": 75,
+"spa": 114,
+"spd": 70,
+"spe": 75
+})
+abilities = Dictionary[String, ExtResource("1_54hub")]({
+"0": ExtResource("2_0nqkt"),
+"1": ExtResource("3_n4csc"),
+"H": ExtResource("4_ar1xf")
+})
+weight_kg = 40.0
+height_m = 1.6
+color = "Purple"
+egg_groups = PackedStringArray("Human-Like")
+tags = PackedStringArray()
+base_forme = "Amped"
+other_formes = PackedStringArray("Toxtricity-Low-Key")
+required_items = PackedStringArray()
+can_gigantamax = "G-Max Stun Shock"
+prevo = "Toxel"
+evos = PackedStringArray()
+evo_level = 30
+tier = "RU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acid": PackedStringArray("9L1", "8L1"),
+&"acidspray": PackedStringArray("9M", "9L1", "8L1"),
+&"attract": PackedStringArray("8M"),
+&"belch": PackedStringArray("9L1", "8L1"),
+&"boomburst": PackedStringArray("9L48", "8L48", "8S0"),
+&"brickbreak": PackedStringArray("9M"),
+&"charge": PackedStringArray("9M", "9L4", "8L4"),
+&"chargebeam": PackedStringArray("9M"),
+&"charm": PackedStringArray("9M"),
+&"discharge": PackedStringArray("9L36", "8L36"),
+&"drainpunch": PackedStringArray("9M", "8M"),
+&"eerieimpulse": PackedStringArray("9M", "8M", "8L1"),
+&"electricterrain": PackedStringArray("9M"),
+&"electroball": PackedStringArray("9M", "8M"),
+&"electroweb": PackedStringArray("9M"),
+&"encore": PackedStringArray("9M", "8M"),
+&"endeavor": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M", "8M"),
+&"facade": PackedStringArray("9M", "8M"),
+&"firepunch": PackedStringArray("9M", "8M"),
+&"flail": PackedStringArray("9L1", "8L1"),
+&"fling": PackedStringArray("9M", "8M"),
+&"gigaimpact": PackedStringArray("9M", "8M"),
+&"growl": PackedStringArray("9L1", "8L1"),
+&"gunkshot": PackedStringArray("9M", "8M"),
+&"helpinghand": PackedStringArray("9M"),
+&"hex": PackedStringArray("9M", "8M"),
+&"hyperbeam": PackedStringArray("9M", "8M"),
+&"hypervoice": PackedStringArray("9M", "8M"),
+&"leer": PackedStringArray("9L1", "8L1"),
+&"megakick": PackedStringArray("8M"),
+&"megapunch": PackedStringArray("8M"),
+&"metalsound": PackedStringArray("9M"),
+&"metronome": PackedStringArray("9M"),
+&"nobleroar": PackedStringArray("9L1", "8L1"),
+&"nuzzle": PackedStringArray("9L1", "8L1"),
+&"overdrive": PackedStringArray("9L44", "8L44", "8S0"),
+&"payback": PackedStringArray("8M"),
+&"poisonjab": PackedStringArray("9M", "9L40", "8M", "8L40"),
+&"poisontail": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M", "8M"),
+&"psychicnoise": PackedStringArray("9M"),
+&"raindance": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M", "8M"),
+&"risingvoltage": PackedStringArray("8T", "8S0"),
+&"round": PackedStringArray("8M"),
+&"scaryface": PackedStringArray("9M", "9L12", "8M", "8L12"),
+&"screech": PackedStringArray("9L24", "8M", "8L24"),
+&"shiftgear": PackedStringArray("9L52", "8L52"),
+&"shockwave": PackedStringArray("9L8", "8L8"),
+&"sleeptalk": PackedStringArray("9M", "8M"),
+&"sludgebomb": PackedStringArray("9M", "8M"),
+&"sludgewave": PackedStringArray("9M", "8M", "8S0"),
+&"snarl": PackedStringArray("9M", "8M"),
+&"snore": PackedStringArray("8M"),
+&"spark": PackedStringArray("9L0", "8L0"),
+&"storedpower": PackedStringArray("9M", "8M"),
+&"substitute": PackedStringArray("9M", "8M"),
+&"sunnyday": PackedStringArray("9M"),
+&"swagger": PackedStringArray("9L28", "8L28"),
+&"swift": PackedStringArray("9M", "8M"),
+&"takedown": PackedStringArray("9M"),
+&"taunt": PackedStringArray("9M", "9L16", "8M", "8L16"),
+&"tearfullook": PackedStringArray("9L1", "8L1"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M"),
+&"throatchop": PackedStringArray("9M", "8M"),
+&"thunder": PackedStringArray("9M", "8M"),
+&"thunderbolt": PackedStringArray("9M", "8M"),
+&"thunderfang": PackedStringArray("9M"),
+&"thunderpunch": PackedStringArray("9M", "8M"),
+&"thundershock": PackedStringArray("9L1", "8L1"),
+&"thunderwave": PackedStringArray("9M", "8M"),
+&"toxic": PackedStringArray("9M", "9L32", "8L32"),
+&"toxicspikes": PackedStringArray("9M"),
+&"trailblaze": PackedStringArray("9M"),
+&"uproar": PackedStringArray("9M", "8M"),
+&"venoshock": PackedStringArray("9M", "8M", "8L20"),
+&"voltswitch": PackedStringArray("9M", "8M"),
+&"wildcharge": PackedStringArray("9M", "8M")
+})
+learnset_data = {
+"eventData": [{
+"abilities": ["punkrock"],
+"generation": 8.0,
+"level": 50.0,
+"moves": ["overdrive", "sludgewave", "boomburst", "risingvoltage"],
+"nature": "Rash",
+"pokeball": "cherishball",
+"shiny": true
+}]
+}
+pokemon_go = {
+"encounters": ["egg", "raid", "research"]
+}
+pending_callbacks = PackedStringArray()
+id = &"toxtricity"
+name = "Toxtricity"
+num = 849
+extra = {
+"formeOrder": ["Toxtricity", "Toxtricity-Low-Key"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder", "canGigantamax")

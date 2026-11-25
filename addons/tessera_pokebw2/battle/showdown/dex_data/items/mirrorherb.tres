@@ -1,0 +1,25 @@
+[gd_resource type="Resource" format=3 uid="uid://hgv0mw5spbm5"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_o3118"]
+[ext_resource type="Script" uid="uid://su1fceqr16cx" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/mirrorherb.gd" id="2_42qft"]
+
+[resource]
+script = ExtResource("2_42qft")
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onAnySwitchInPriority": -3,
+&"onResidualOrder": 29
+})
+pending_callbacks = PackedStringArray()
+id = &"mirrorherb"
+name = "Mirror Herb"
+num = 1883
+gen = 9
+extra = {
+"spritenum": 748.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onAnySwitchInPriority", "onResidualOrder", "num", "gen")

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" format=3 uid="uid://c1wgvfhgjsodv"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_82vmh"]
+[ext_resource type="Script" uid="uid://8u3mafmg8n6q" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/fusionbolt.gd" id="2_fb74y"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_o7lmn"]
+[ext_resource type="Resource" uid="uid://dhsnxtccnfi7j" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/electric.tres" id="4_4rc2e"]
+
+[resource]
+script = ExtResource("2_fb74y")
+type = ExtResource("4_4rc2e")
+category = "Physical"
+base_power = 100
+flags = PackedStringArray("protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"fusionbolt"
+name = "Fusion Bolt"
+num = 559
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

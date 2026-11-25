@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cdwkflxlai75k"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_fwhoe"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_move.gd" id="2_ikmsn"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_ppjxo"]
+[ext_resource type="Resource" uid="uid://bi524mpaytgem" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fighting.tres" id="4_1t8is"]
+
+[sub_resource type="Resource" id="Resource_xajbx"]
+script = ExtResource("3_ppjxo")
+chance = 50
+boosts = Dictionary[String, int]({
+"def": -1
+})
+
+[sub_resource type="Resource" id="Resource_6g5o4"]
+script = ExtResource("3_ppjxo")
+chance = 30
+volatile_status = "flinch"
+
+[resource]
+script = ExtResource("2_ikmsn")
+type = ExtResource("4_1t8is")
+category = "Physical"
+base_power = 90
+pp = 10
+flags = PackedStringArray("protect", "mirror", "metronome")
+crit_ratio = 2
+secondaries = Array[ExtResource("3_ppjxo")]([SubResource("Resource_xajbx"), SubResource("Resource_6g5o4")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"triplearrows"
+name = "Triple Arrows"
+num = 843
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome"),
+"secondaries.0": PackedStringArray("chance", "boosts"),
+"secondaries.1": PackedStringArray("chance", "volatileStatus")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "critRatio", "secondaries", "target", "type")

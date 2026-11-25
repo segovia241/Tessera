@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://cdh6iq8fy6hnp"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_8crjo"]
+[ext_resource type="Script" uid="uid://c22kpwk2rye7w" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/muscleband.gd" id="2_e3j50"]
+
+[resource]
+script = ExtResource("2_e3j50")
+fling = {
+"basePower": 10.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 16
+})
+pending_callbacks = PackedStringArray()
+id = &"muscleband"
+name = "Muscle Band"
+num = 266
+gen = 4
+extra = {
+"spritenum": 297.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onBasePowerPriority", "num", "gen")

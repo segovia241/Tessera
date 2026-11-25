@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://c8ii6fq3velcg"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_agtsv"]
+[ext_resource type="Resource" uid="uid://c6kqhffuie6aw" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/friendguard.tres" id="2_po6b8"]
+[ext_resource type="Resource" uid="uid://citq3a2o0i0jv" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/cheekpouch.tres" id="3_vujk5"]
+[ext_resource type="Resource" uid="uid://0yqajs06pwae" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/technician.tres" id="4_syues"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_k18uf"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_qaoc0"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_hr41v"]
+[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="8_5v6bs"]
+
+[resource]
+script = ExtResource("6_qaoc0")
+types = Array[ExtResource("7_hr41v")]([ExtResource("8_5v6bs")])
+base_stats = Dictionary[String, int]({
+"atk": 75,
+"def": 70,
+"hp": 74,
+"spa": 65,
+"spd": 75,
+"spe": 111
+})
+abilities = Dictionary[String, ExtResource("1_agtsv")]({
+"0": ExtResource("2_po6b8"),
+"1": ExtResource("3_vujk5"),
+"H": ExtResource("4_syues")
+})
+weight_kg = 2.3
+height_m = 0.3
+color = "White"
+gender = "N"
+egg_groups = PackedStringArray("Field", "Fairy")
+tags = PackedStringArray()
+base_forme = "Three"
+other_formes = PackedStringArray("Maushold-Four")
+required_items = PackedStringArray()
+prevo = "Tandemaus"
+evos = PackedStringArray()
+evo_level = 25
+tier = "RU"
+doubles_tier = "DUU"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"aerialace": PackedStringArray("9M"),
+&"agility": PackedStringArray("9M"),
+&"babydolleyes": PackedStringArray("9L1"),
+&"batonpass": PackedStringArray("9M"),
+&"beatup": PackedStringArray("9L41"),
+&"bulletseed": PackedStringArray("9M", "9L18"),
+&"charm": PackedStringArray("9M", "9L37"),
+&"chillingwater": PackedStringArray("9M"),
+&"copycat": PackedStringArray("9L46"),
+&"crunch": PackedStringArray("9M"),
+&"dig": PackedStringArray("9M"),
+&"doubleedge": PackedStringArray("9M"),
+&"doublehit": PackedStringArray("9L14"),
+&"echoedvoice": PackedStringArray("9L5"),
+&"encore": PackedStringArray("9M", "9L22"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"faketears": PackedStringArray("9M"),
+&"followme": PackedStringArray("9L1"),
+&"gigaimpact": PackedStringArray("9M"),
+&"grassknot": PackedStringArray("9M"),
+&"helpinghand": PackedStringArray("9M", "9L8"),
+&"hyperbeam": PackedStringArray("9M"),
+&"hypervoice": PackedStringArray("9M", "9L33"),
+&"lowkick": PackedStringArray("9M"),
+&"lowsweep": PackedStringArray("9M"),
+&"mudshot": PackedStringArray("9M"),
+&"mudslap": PackedStringArray("9M"),
+&"playrough": PackedStringArray("9M", "9L29"),
+&"populationbomb": PackedStringArray("9L53"),
+&"pound": PackedStringArray("9L1"),
+&"protect": PackedStringArray("9M"),
+&"raindance": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"seedbomb": PackedStringArray("9M"),
+&"shadowclaw": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"sunnyday": PackedStringArray("9M"),
+&"superfang": PackedStringArray("9M", "9L11"),
+&"swift": PackedStringArray("9M"),
+&"takedown": PackedStringArray("9M"),
+&"taunt": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M"),
+&"thunderwave": PackedStringArray("9M"),
+&"tidyup": PackedStringArray("9L1"),
+&"trailblaze": PackedStringArray("9M"),
+&"uturn": PackedStringArray("9M"),
+&"waterpulse": PackedStringArray("9M")
+})
+pokemon_go = {
+"encounters": ["research", "noshiny"]
+}
+pending_callbacks = PackedStringArray()
+id = &"maushold"
+name = "Maushold"
+num = 925
+extra = {
+"formeOrder": ["Maushold", "Maushold-Four"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "otherFormes", "formeOrder", "eggGroups")

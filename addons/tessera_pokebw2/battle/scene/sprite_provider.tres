@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TBattleSpriteProvider" format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/scene/t_battle_sprite_provider.gd" id="1_provider"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/placeholder_front.svg" id="2_front"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/placeholder_back.svg" id="3_back"]
+
+[resource]
+script = ExtResource("1_provider")
+placeholder_front = ExtResource("2_front")
+placeholder_back = ExtResource("3_back")

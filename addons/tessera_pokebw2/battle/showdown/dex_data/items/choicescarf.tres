@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://dxx210t0pl0p8"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_6v8d4"]
+[ext_resource type="Script" uid="uid://c2wjga8lcxamn" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/choicescarf.gd" id="2_ljtpm"]
+
+[resource]
+script = ExtResource("2_ljtpm")
+is_choice = true
+fling = {
+"basePower": 10.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"choicescarf"
+name = "Choice Scarf"
+num = 287
+gen = 4
+extra = {
+"spritenum": 69.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "isChoice", "num", "gen")

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://cty6w21hfcunh"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_0h58h"]
+[ext_resource type="Script" uid="uid://bax8w75dkxu8d" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/wiseglasses.gd" id="2_vcy45"]
+
+[resource]
+script = ExtResource("2_vcy45")
+fling = {
+"basePower": 10.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 16
+})
+pending_callbacks = PackedStringArray()
+id = &"wiseglasses"
+name = "Wise Glasses"
+num = 267
+gen = 4
+extra = {
+"spritenum": 539.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onBasePowerPriority", "num", "gen")

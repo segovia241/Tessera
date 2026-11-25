@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3 uid="uid://d0a6wm60b2vwa"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_8cvwn"]
+[ext_resource type="Script" uid="uid://cmo81xvqc5kim" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/solarbeam.gd" id="2_g4pr1"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_qu1pg"]
+[ext_resource type="Resource" uid="uid://bducu4sfhe4ni" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/grass.tres" id="4_j26ni"]
+
+[resource]
+script = ExtResource("2_g4pr1")
+type = ExtResource("4_j26ni")
+category = "Special"
+base_power = 120
+pp = 10
+flags = PackedStringArray("charge", "protect", "mirror", "metronome", "nosleeptalk", "failinstruct")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"solarbeam"
+name = "Solar Beam"
+num = 76
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("charge", "protect", "mirror", "metronome", "nosleeptalk", "failinstruct")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

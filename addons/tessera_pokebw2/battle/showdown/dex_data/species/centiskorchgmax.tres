@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://rw2qd7kqngad"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_ec5sv"]
+[ext_resource type="Resource" uid="uid://c7irpt1kyd44y" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/flashfire.tres" id="2_575m7"]
+[ext_resource type="Resource" uid="uid://3b8dch8er3qe" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/whitesmoke.tres" id="3_435sf"]
+[ext_resource type="Resource" uid="uid://404mdkv8s0l1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/flamebody.tres" id="4_hmxwa"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_vf7rc"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_g8fo4"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_hm688"]
+[ext_resource type="Resource" uid="uid://d2fiovyegy75i" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fire.tres" id="8_mhxon"]
+[ext_resource type="Resource" uid="uid://ql41jrc0kgi3" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/bug.tres" id="9_mbv2s"]
+
+[resource]
+script = ExtResource("6_g8fo4")
+types = Array[ExtResource("7_hm688")]([ExtResource("8_mhxon"), ExtResource("9_mbv2s")])
+base_stats = Dictionary[String, int]({
+"atk": 115,
+"def": 65,
+"hp": 100,
+"spa": 90,
+"spd": 90,
+"spe": 65
+})
+abilities = Dictionary[String, ExtResource("1_ec5sv")]({
+"0": ExtResource("2_575m7"),
+"1": ExtResource("3_435sf"),
+"H": ExtResource("4_hmxwa")
+})
+height_m = 75.0
+color = "Red"
+egg_groups = PackedStringArray("Bug")
+tags = PackedStringArray()
+base_species = "Centiskorch"
+forme = "Gmax"
+other_formes = PackedStringArray()
+changes_from = "Centiskorch"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"centiskorchgmax"
+name = "Centiskorch-Gmax"
+num = 851
+is_nonstandard = "Past"
+extra = {
+"placeholderFor": "Centiskorch"
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom", "placeholderFor")

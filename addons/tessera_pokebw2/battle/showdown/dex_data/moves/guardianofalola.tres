@@ -1,0 +1,30 @@
+[gd_resource type="Resource" format=3 uid="uid://c0qvpuqpb06sn"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_a5a2w"]
+[ext_resource type="Script" uid="uid://dpaqgein2u3th" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/guardianofalola.gd" id="2_bjraf"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_rq7pp"]
+[ext_resource type="Resource" uid="uid://b587wlmgy0mmm" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fairy.tres" id="4_2nlwg"]
+
+[resource]
+script = ExtResource("2_bjraf")
+type = ExtResource("4_2nlwg")
+category = "Special"
+accuracy = 0
+always_hits = true
+pp = 1
+flags = PackedStringArray()
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+is_z = true
+z_crystal = "tapuniumz"
+pending_callbacks = PackedStringArray()
+id = &"guardianofalola"
+name = "Guardian of Alola"
+num = 698
+is_nonstandard = "Past"
+extra = {
+"contestType": "Tough"
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "isZ", "target", "type", "contestType")

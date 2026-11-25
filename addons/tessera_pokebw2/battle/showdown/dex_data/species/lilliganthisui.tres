@@ -1,0 +1,118 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://36w86mtuww2c"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_0nr04"]
+[ext_resource type="Resource" uid="uid://dgvu7mm1e1fh4" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/chlorophyll.tres" id="2_lffrp"]
+[ext_resource type="Resource" uid="uid://gbuuj5w5w2ke" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/hustle.tres" id="3_mqyld"]
+[ext_resource type="Resource" uid="uid://b02pc8kp75x3t" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/leafguard.tres" id="4_02k8w"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_ch4kx"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_0rp0m"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_weqdu"]
+[ext_resource type="Resource" uid="uid://bducu4sfhe4ni" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/grass.tres" id="8_xlw17"]
+[ext_resource type="Resource" uid="uid://bi524mpaytgem" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fighting.tres" id="9_0k7dh"]
+
+[resource]
+script = ExtResource("6_0rp0m")
+types = Array[ExtResource("7_weqdu")]([ExtResource("8_xlw17"), ExtResource("9_0k7dh")])
+base_stats = Dictionary[String, int]({
+"atk": 105,
+"def": 75,
+"hp": 70,
+"spa": 50,
+"spd": 75,
+"spe": 105
+})
+abilities = Dictionary[String, ExtResource("1_0nr04")]({
+"0": ExtResource("2_lffrp"),
+"1": ExtResource("3_mqyld"),
+"H": ExtResource("4_02k8w")
+})
+weight_kg = 19.2
+height_m = 1.2
+color = "Green"
+gender = "F"
+egg_groups = PackedStringArray("Grass")
+tags = PackedStringArray()
+base_species = "Lilligant"
+forme = "Hisui"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Petilil"
+evos = PackedStringArray()
+evo_type = "useItem"
+evo_item = "Sun Stone"
+tier = "RUBL"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RUBL"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"absorb": PackedStringArray("9L1"),
+&"acrobatics": PackedStringArray("9M"),
+&"aerialace": PackedStringArray("9M"),
+&"afteryou": PackedStringArray("9L1"),
+&"airslash": PackedStringArray("9M"),
+&"axekick": PackedStringArray("9L5"),
+&"brickbreak": PackedStringArray("9M"),
+&"bulletseed": PackedStringArray("9M"),
+&"charm": PackedStringArray("9M"),
+&"closecombat": PackedStringArray("9M"),
+&"coaching": PackedStringArray("9M"),
+&"defog": PackedStringArray("9L1"),
+&"encore": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"energyball": PackedStringArray("9M", "9L1"),
+&"entrainment": PackedStringArray("9L1"),
+&"facade": PackedStringArray("9M"),
+&"gigadrain": PackedStringArray("9M", "9L1"),
+&"gigaimpact": PackedStringArray("9M"),
+&"grassknot": PackedStringArray("9M"),
+&"grassyglide": PackedStringArray("9M"),
+&"grassyterrain": PackedStringArray("9M"),
+&"growth": PackedStringArray("9L1"),
+&"helpinghand": PackedStringArray("9M", "9L1"),
+&"hurricane": PackedStringArray("9M"),
+&"hyperbeam": PackedStringArray("9M"),
+&"icespinner": PackedStringArray("9M"),
+&"leafblade": PackedStringArray("9L1"),
+&"leafstorm": PackedStringArray("9M", "9L1"),
+&"leechseed": PackedStringArray("9L1"),
+&"lowkick": PackedStringArray("9M"),
+&"lowsweep": PackedStringArray("9M"),
+&"magicalleaf": PackedStringArray("9M", "9L1"),
+&"megadrain": PackedStringArray("9L1"),
+&"megakick": PackedStringArray("9L1"),
+&"metronome": PackedStringArray("9M"),
+&"petalblizzard": PackedStringArray("9M", "9L1"),
+&"poisonjab": PackedStringArray("9M"),
+&"pollenpuff": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"psychup": PackedStringArray("9M"),
+&"raindance": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"seedbomb": PackedStringArray("9M"),
+&"sleeppowder": PackedStringArray("9L1"),
+&"sleeptalk": PackedStringArray("9M"),
+&"solarbeam": PackedStringArray("9M"),
+&"solarblade": PackedStringArray("9M", "9L1"),
+&"stunspore": PackedStringArray("9L1"),
+&"substitute": PackedStringArray("9M"),
+&"sunnyday": PackedStringArray("9M", "9L1"),
+&"swordsdance": PackedStringArray("9M"),
+&"synthesis": PackedStringArray("9L1"),
+&"takedown": PackedStringArray("9M"),
+&"teeterdance": PackedStringArray("9L1"),
+&"terablast": PackedStringArray("9M"),
+&"trailblaze": PackedStringArray("9M"),
+&"tripleaxel": PackedStringArray("9M"),
+&"upperhand": PackedStringArray("9M"),
+&"vacuumwave": PackedStringArray("9M"),
+&"victorydance": PackedStringArray("9L0"),
+&"weatherball": PackedStringArray("9M")
+})
+pending_callbacks = PackedStringArray()
+id = &"lilliganthisui"
+name = "Lilligant-Hisui"
+num = 549
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups")

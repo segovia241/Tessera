@@ -1,0 +1,49 @@
+[gd_resource type="Resource" format=3 uid="uid://b8up135h6feaa"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_ljld5"]
+[ext_resource type="Script" uid="uid://cnu5vtnrmfxkm" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_condition.gd" id="2_rycgl"]
+[ext_resource type="Script" uid="uid://bk8254u5ppnei" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/spikyshield.gd" id="3_o1mpu"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="4_ull0l"]
+[ext_resource type="Resource" uid="uid://bducu4sfhe4ni" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/grass.tres" id="5_1fhxu"]
+
+[sub_resource type="Resource" id="Resource_724mu"]
+script = ExtResource("2_rycgl")
+duration = 1
+event_priorities = Dictionary[StringName, int]({
+&"onTryHitPriority": 3
+})
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onTryHitPriority")
+
+[resource]
+script = ExtResource("3_o1mpu")
+type = ExtResource("5_1fhxu")
+accuracy = 0
+always_hits = true
+pp = 10
+priority = 4
+target = "self"
+flags = PackedStringArray("noassist", "failcopycat")
+volatile_status = "spikyshield"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_724mu")
+z_move_boosts = Dictionary[String, int]({
+"def": 1
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"spikyshield"
+name = "Spiky Shield"
+num = 596
+extra = {
+"contestType": "Tough",
+"stallingMove": true
+}
+key_order = {
+"condition": PackedStringArray("duration", "onTryHitPriority"),
+"flags": PackedStringArray("noassist", "failcopycat")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "stallingMove", "volatileStatus", "condition", "target", "type", "zMove", "contestType")

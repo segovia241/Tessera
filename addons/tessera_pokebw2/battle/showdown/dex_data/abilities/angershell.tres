@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://d1jxox8v3ic1o"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_e817n"]
+[ext_resource type="Script" uid="uid://54mr17p01q4u" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/angershell.gd" id="2_usjrx"]
+
+[resource]
+script = ExtResource("2_usjrx")
+rating = 3.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"angershell"
+name = "Anger Shell"
+num = 271
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

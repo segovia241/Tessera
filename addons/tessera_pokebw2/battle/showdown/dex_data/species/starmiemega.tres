@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cjtqx6uaiy74k"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_s4fic"]
+[ext_resource type="Resource" uid="uid://b2kt7cq24sow7" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/hugepower.tres" id="2_5cf0n"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_umde1"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_pijpk"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_xdode"]
+[ext_resource type="Resource" uid="uid://c2p8kox43ps4h" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/water.tres" id="6_yatdj"]
+[ext_resource type="Resource" uid="uid://blh3yf0emesjs" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/psychic.tres" id="7_6k6ap"]
+
+[resource]
+script = ExtResource("4_pijpk")
+types = Array[ExtResource("5_xdode")]([ExtResource("6_yatdj"), ExtResource("7_6k6ap")])
+base_stats = Dictionary[String, int]({
+"atk": 100,
+"def": 105,
+"hp": 60,
+"spa": 130,
+"spd": 105,
+"spe": 120
+})
+abilities = Dictionary[String, ExtResource("1_s4fic")]({
+"0": ExtResource("2_5cf0n")
+})
+weight_kg = 80.0
+height_m = 2.3
+color = "Purple"
+gender = "N"
+egg_groups = PackedStringArray("Water 3")
+tags = PackedStringArray()
+base_species = "Starmie"
+forme = "Mega"
+other_formes = PackedStringArray()
+required_item = "Starminite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"starmiemega"
+name = "Starmie-Mega"
+num = 121
+gen = 9
+is_nonstandard = "Future"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "gen")

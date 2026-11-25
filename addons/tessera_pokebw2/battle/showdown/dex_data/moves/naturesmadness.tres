@@ -1,0 +1,30 @@
+[gd_resource type="Resource" format=3 uid="uid://ba3da6sfciapq"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_ccnnx"]
+[ext_resource type="Script" uid="uid://0dl4stjrof81" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/naturesmadness.gd" id="2_0p4t1"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_cl6tt"]
+[ext_resource type="Resource" uid="uid://b587wlmgy0mmm" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fairy.tres" id="4_n6srq"]
+
+[resource]
+script = ExtResource("2_0p4t1")
+type = ExtResource("4_n6srq")
+category = "Special"
+accuracy = 90
+pp = 10
+flags = PackedStringArray("protect", "mirror")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"naturesmadness"
+name = "Nature's Madness"
+num = 717
+is_nonstandard = "Past"
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "target", "type", "contestType")

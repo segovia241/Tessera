@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cpd1a81rpdeb0"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_7pwut"]
+[ext_resource type="Resource" uid="uid://nrqp6iec8xm2" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/infiltrator.tres" id="2_6x7my"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_a1eg1"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_cwvy7"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_7i3tf"]
+[ext_resource type="Resource" uid="uid://c4sneim2i7yoj" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ghost.tres" id="6_adrei"]
+[ext_resource type="Resource" uid="uid://d2fiovyegy75i" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fire.tres" id="7_yymml"]
+
+[resource]
+script = ExtResource("4_cwvy7")
+types = Array[ExtResource("5_7i3tf")]([ExtResource("6_adrei"), ExtResource("7_yymml")])
+base_stats = Dictionary[String, int]({
+"atk": 75,
+"def": 110,
+"hp": 60,
+"spa": 175,
+"spd": 110,
+"spe": 90
+})
+abilities = Dictionary[String, ExtResource("1_7pwut")]({
+"0": ExtResource("2_6x7my")
+})
+weight_kg = 69.6
+height_m = 2.5
+color = "Black"
+egg_groups = PackedStringArray("Amorphous")
+tags = PackedStringArray()
+base_species = "Chandelure"
+forme = "Mega"
+other_formes = PackedStringArray()
+required_item = "Chandelurite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"chandeluremega"
+name = "Chandelure-Mega"
+num = 609
+gen = 9
+is_nonstandard = "Future"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "gen")

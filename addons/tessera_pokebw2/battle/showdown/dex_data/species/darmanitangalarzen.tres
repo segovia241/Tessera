@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cfp0m3ktepugx"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_1jwel"]
+[ext_resource type="Resource" uid="uid://pj8px7en81pd" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/zenmode.tres" id="2_4p63y"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_bj8cv"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_hiftg"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_j6vb0"]
+[ext_resource type="Resource" uid="uid://cylqdwwk6dpp5" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ice.tres" id="6_uucg4"]
+[ext_resource type="Resource" uid="uid://d2fiovyegy75i" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fire.tres" id="7_g63lj"]
+
+[resource]
+script = ExtResource("4_hiftg")
+types = Array[ExtResource("5_j6vb0")]([ExtResource("6_uucg4"), ExtResource("7_g63lj")])
+base_stats = Dictionary[String, int]({
+"atk": 160,
+"def": 55,
+"hp": 105,
+"spa": 30,
+"spd": 55,
+"spe": 135
+})
+abilities = Dictionary[String, ExtResource("1_1jwel")]({
+"0": ExtResource("2_4p63y")
+})
+weight_kg = 120.0
+height_m = 1.7
+color = "White"
+egg_groups = PackedStringArray("Field")
+tags = PackedStringArray()
+base_species = "Darmanitan"
+forme = "Galar-Zen"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+required_ability = "Zen Mode"
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"darmanitangalarzen"
+name = "Darmanitan-Galar-Zen"
+num = 555
+is_nonstandard = "Past"
+extra = {
+"battleOnly": "Darmanitan-Galar"
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredAbility", "battleOnly")

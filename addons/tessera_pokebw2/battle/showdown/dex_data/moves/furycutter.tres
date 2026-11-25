@@ -1,0 +1,38 @@
+[gd_resource type="Resource" format=3 uid="uid://dgo8qupill70p"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_1ll6e"]
+[ext_resource type="Script" uid="uid://cnu5vtnrmfxkm" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_condition.gd" id="2_jch2r"]
+[ext_resource type="Script" uid="uid://dp44udeiekpbb" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/furycutter.gd" id="3_88j7h"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="4_nddhe"]
+[ext_resource type="Resource" uid="uid://ql41jrc0kgi3" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/bug.tres" id="5_8orob"]
+
+[sub_resource type="Resource" id="Resource_1ftnt"]
+script = ExtResource("2_jch2r")
+duration = 2
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration")
+
+[resource]
+script = ExtResource("3_88j7h")
+type = ExtResource("5_8orob")
+category = "Physical"
+base_power = 40
+accuracy = 95
+pp = 20
+flags = PackedStringArray("contact", "protect", "mirror", "metronome", "slicing")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_1ftnt")
+pending_callbacks = PackedStringArray()
+id = &"furycutter"
+name = "Fury Cutter"
+num = 210
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome", "slicing")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "condition", "target", "type", "contestType")

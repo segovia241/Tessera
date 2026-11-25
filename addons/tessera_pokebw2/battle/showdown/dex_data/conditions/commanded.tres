@@ -1,0 +1,16 @@
+[gd_resource type="Resource" format=3 uid="uid://dtusyuttkmdim"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_mrlp1"]
+[ext_resource type="Script" uid="uid://dm3kvqqcdgki3" path="res://addons/tessera_pokebw2/battle/showdown/dex/conditions/commanded.gd" id="2_50djm"]
+
+[resource]
+script = ExtResource("2_50djm")
+no_copy = true
+event_priorities = Dictionary[StringName, int]({
+&"onDragOutPriority": 2,
+&"onTrapPokemonPriority": -11
+})
+pending_callbacks = PackedStringArray()
+id = &"commanded"
+name = "Commanded"
+raw_keys = PackedStringArray("name", "noCopy", "onDragOutPriority", "onTrapPokemonPriority")

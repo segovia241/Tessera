@@ -1,0 +1,68 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://do6ub0l0ump8b"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_acp10"]
+[ext_resource type="Resource" uid="uid://cpj06auu42aqe" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/owntempo.tres" id="2_u6lck"]
+[ext_resource type="Resource" uid="uid://0yqajs06pwae" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/technician.tres" id="3_syiir"]
+[ext_resource type="Resource" uid="uid://304rrl6ot0we" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/moody.tres" id="4_5ounl"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_aquds"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_dl2yg"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_m1gv0"]
+[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="8_jm0ki"]
+
+[resource]
+script = ExtResource("6_dl2yg")
+types = Array[ExtResource("7_m1gv0")]([ExtResource("8_jm0ki")])
+base_stats = Dictionary[String, int]({
+"atk": 20,
+"def": 35,
+"hp": 55,
+"spa": 20,
+"spd": 45,
+"spe": 75
+})
+abilities = Dictionary[String, ExtResource("1_acp10")]({
+"0": ExtResource("2_u6lck"),
+"1": ExtResource("3_syiir"),
+"H": ExtResource("4_5ounl")
+})
+weight_kg = 61.0
+height_m = 1.5
+color = "White"
+egg_groups = PackedStringArray("Field")
+tags = PackedStringArray("Pokestar", "True Past", "Past Unobtainable")
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+learnset_data = {
+"eventData": [{
+"abilities": ["owntempo"],
+"gender": "M",
+"generation": 5.0,
+"level": 60.0,
+"moves": ["mindreader", "guillotine", "tailwhip", "gastroacid"]
+}, {
+"abilities": ["owntempo"],
+"gender": "M",
+"generation": 5.0,
+"level": 30.0,
+"moves": ["outrage", "magiccoat"]
+}, {
+"abilities": ["owntempo"],
+"gender": "M",
+"generation": 5.0,
+"level": 99.0,
+"moves": ["nastyplot", "sheercold", "attract", "shadowball"]
+}]
+}
+pending_callbacks = PackedStringArray()
+id = &"pokestarsmeargle"
+name = "Pokestar Smeargle"
+num = -5000
+gen = 5
+is_nonstandard = "Custom"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "gen")

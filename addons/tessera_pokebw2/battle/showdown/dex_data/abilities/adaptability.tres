@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://chk8dkqaa84f"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_7q05f"]
+[ext_resource type="Script" uid="uid://icgvjrjq6hb3" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/adaptability.gd" id="2_6vucq"]
+
+[resource]
+script = ExtResource("2_6vucq")
+rating = 4.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"adaptability"
+name = "Adaptability"
+num = 91
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

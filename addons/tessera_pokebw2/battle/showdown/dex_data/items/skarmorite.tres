@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://cl6hwqt3p38yi"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_yvjf0"]
+[ext_resource type="Script" uid="uid://dwb05vnk7snk7" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/skarmorite.gd" id="2_3i1e8"]
+
+[resource]
+script = ExtResource("2_3i1e8")
+mega_stone = Dictionary[String, String]({
+"Skarmory": "Skarmory-Mega"
+})
+item_user = PackedStringArray("Skarmory")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"skarmorite"
+name = "Skarmorite"
+num = 2565
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 550.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" format=3 uid="uid://eoo71mkxyigm"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_w4run"]
+[ext_resource type="Script" uid="uid://dievdvl1h7ukn" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/maxooze.gd" id="2_7dh2o"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_s43yq"]
+[ext_resource type="Resource" uid="uid://djv7ix2q8hu25" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/poison.tres" id="4_pfb7l"]
+
+[sub_resource type="Resource" id="Resource_s8w80"]
+script = ExtResource("3_s43yq")
+
+[resource]
+script = ExtResource("2_7dh2o")
+type = ExtResource("4_pfb7l")
+category = "Physical"
+base_power = 10
+accuracy = 0
+always_hits = true
+pp = 10
+target = "adjacentFoe"
+flags = PackedStringArray()
+self_effect = SubResource("Resource_s8w80")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+is_max = true
+pending_callbacks = PackedStringArray()
+id = &"maxooze"
+name = "Max Ooze"
+num = 764
+is_nonstandard = "Past"
+extra = {
+"contestType": "Cool"
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "isMax", "self", "target", "type", "contestType")

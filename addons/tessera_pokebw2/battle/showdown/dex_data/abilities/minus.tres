@@ -1,0 +1,16 @@
+[gd_resource type="Resource" format=3 uid="uid://dixsbtdwrelmv"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_vxbm0"]
+[ext_resource type="Script" uid="uid://bh80er3glwh4y" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/minus.gd" id="2_kfsui"]
+
+[resource]
+script = ExtResource("2_kfsui")
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifySpAPriority": 5
+})
+pending_callbacks = PackedStringArray()
+id = &"minus"
+name = "Minus"
+num = 58
+raw_keys = PackedStringArray("onModifySpAPriority", "flags", "name", "rating", "num")

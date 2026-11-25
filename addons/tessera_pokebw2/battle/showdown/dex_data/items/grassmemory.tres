@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://dq7gd6giie5ah"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_wxmfb"]
+[ext_resource type="Script" uid="uid://4g0gb882682y" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/grassmemory.gd" id="2_7rf2i"]
+
+[resource]
+script = ExtResource("2_7rf2i")
+item_user = PackedStringArray("Silvally-Grass")
+forced_forme = "Silvally-Grass"
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"grassmemory"
+name = "Grass Memory"
+num = 914
+gen = 7
+is_nonstandard = "Past"
+extra = {
+"onMemory": "Grass",
+"spritenum": 678.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onMemory", "forcedForme", "itemUser", "num", "gen", "isNonstandard")

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://dhmwyg1lnkdrn"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_i7wy1"]
+[ext_resource type="Script" uid="uid://byogm3b11ebd8" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/sharpbeak.gd" id="2_if7br"]
+
+[resource]
+script = ExtResource("2_if7br")
+fling = {
+"basePower": 50.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 15
+})
+pending_callbacks = PackedStringArray()
+id = &"sharpbeak"
+name = "Sharp Beak"
+num = 244
+gen = 2
+extra = {
+"spritenum": 436.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onBasePowerPriority", "num", "gen")

@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://w2jj7825uhd"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_l3isu"]
+[ext_resource type="Resource" uid="uid://spydb24noq4" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/forecast.tres" id="2_hfh0w"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_4q7iw"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_f3jl8"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_hsbs7"]
+[ext_resource type="Resource" uid="uid://cylqdwwk6dpp5" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ice.tres" id="6_mig7h"]
+
+[resource]
+script = ExtResource("4_f3jl8")
+types = Array[ExtResource("5_hsbs7")]([ExtResource("6_mig7h")])
+base_stats = Dictionary[String, int]({
+"atk": 70,
+"def": 70,
+"hp": 70,
+"spa": 70,
+"spd": 70,
+"spe": 70
+})
+abilities = Dictionary[String, ExtResource("1_l3isu")]({
+"0": ExtResource("2_hfh0w")
+})
+weight_kg = 0.8
+height_m = 0.3
+color = "White"
+egg_groups = PackedStringArray("Fairy", "Amorphous")
+tags = PackedStringArray()
+base_species = "Castform"
+forme = "Snowy"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+required_ability = "Forecast"
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"castformsnowy"
+name = "Castform-Snowy"
+num = 351
+is_nonstandard = "Past"
+extra = {
+"battleOnly": "Castform"
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredAbility", "battleOnly")

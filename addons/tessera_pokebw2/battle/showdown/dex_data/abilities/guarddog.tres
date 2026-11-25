@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3 uid="uid://dyhrhkdjqmm2n"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_lqovq"]
+[ext_resource type="Script" uid="uid://caiqigk860x6s" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/guarddog.gd" id="2_e4kx6"]
+
+[resource]
+script = ExtResource("2_e4kx6")
+rating = 2.0
+flags = PackedStringArray("breakable")
+event_priorities = Dictionary[StringName, int]({
+&"onDragOutPriority": 1,
+&"onTryBoostPriority": 2
+})
+pending_callbacks = PackedStringArray()
+id = &"guarddog"
+name = "Guard Dog"
+num = 275
+raw_keys = PackedStringArray("onDragOutPriority", "onTryBoostPriority", "flags", "name", "rating", "num")

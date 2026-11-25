@@ -1,0 +1,33 @@
+[gd_resource type="Resource" format=3 uid="uid://bc4n1qcx7w8qa"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_kwth2"]
+[ext_resource type="Script" uid="uid://bea5o3rw4bvmy" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/trumpcard.gd" id="2_6h37a"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_plgpq"]
+[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="4_jbt3m"]
+
+[resource]
+script = ExtResource("2_6h37a")
+type = ExtResource("4_jbt3m")
+category = "Special"
+accuracy = 0
+always_hits = true
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 160
+has_z_move_data = true
+max_move_power = 130
+pending_callbacks = PackedStringArray()
+id = &"trumpcard"
+name = "Trump Card"
+num = 376
+is_nonstandard = "Past"
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "target", "type", "zMove", "maxMove", "contestType")

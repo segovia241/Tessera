@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3 uid="uid://cny3fm12w48lt"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_idm0y"]
+[ext_resource type="Script" uid="uid://cl2rkoiyrp2wb" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/dragongem.gd" id="2_l7wa5"]
+
+[resource]
+script = ExtResource("2_l7wa5")
+is_gem = true
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"dragongem"
+name = "Dragon Gem"
+num = 561
+gen = 5
+is_nonstandard = "Past"
+extra = {
+"spritenum": 107.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "isGem", "num", "gen", "isNonstandard")

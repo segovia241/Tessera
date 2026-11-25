@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dtfynedl3kfma"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_ofds7"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_move.gd" id="2_myof5"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_3wj2m"]
+[ext_resource type="Resource" uid="uid://3tdpi2kmhuid" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/flying.tres" id="4_thfb6"]
+
+[sub_resource type="Resource" id="Resource_tk78w"]
+script = ExtResource("3_3wj2m")
+chance = 100
+volatile_status = "confusion"
+
+[resource]
+script = ExtResource("2_myof5")
+type = ExtResource("4_thfb6")
+category = "Special"
+base_power = 65
+pp = 20
+target = "any"
+flags = PackedStringArray("protect", "mirror", "sound", "distance", "bypasssub", "nosleeptalk", "noassist", "failcopycat", "failmimic", "failinstruct")
+secondaries = Array[ExtResource("3_3wj2m")]([SubResource("Resource_tk78w")])
+single_secondary = true
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"chatter"
+name = "Chatter"
+num = 448
+is_nonstandard = "Past"
+extra = {
+"contestType": "Cute"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "sound", "distance", "bypasssub", "nosleeptalk", "noassist", "failcopycat", "failmimic", "failinstruct"),
+"secondary": PackedStringArray("chance", "volatileStatus")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

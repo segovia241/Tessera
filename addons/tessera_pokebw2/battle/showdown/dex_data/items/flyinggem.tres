@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3 uid="uid://dfh2ksxs21ws7"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_w3l31"]
+[ext_resource type="Script" uid="uid://bos161q11uf1i" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/flyinggem.gd" id="2_4yjvq"]
+
+[resource]
+script = ExtResource("2_4yjvq")
+is_gem = true
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"flyinggem"
+name = "Flying Gem"
+num = 556
+gen = 5
+is_nonstandard = "Past"
+extra = {
+"spritenum": 149.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "isGem", "num", "gen", "isNonstandard")

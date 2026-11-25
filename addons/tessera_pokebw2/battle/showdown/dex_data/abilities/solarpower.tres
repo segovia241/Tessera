@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://dvrayy3r13d7p"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_u0c6e"]
+[ext_resource type="Script" uid="uid://7ogian3ovuh0" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/solarpower.gd" id="2_pk645"]
+
+[resource]
+script = ExtResource("2_pk645")
+rating = 2.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifySpAPriority": 5
+})
+pending_callbacks = PackedStringArray()
+id = &"solarpower"
+name = "Solar Power"
+num = 94
+raw_keys = PackedStringArray("onModifySpAPriority", "flags", "name", "rating", "num")

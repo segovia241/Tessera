@@ -1,0 +1,13 @@
+[gd_resource type="Resource" format=3 uid="uid://oos8a5k2aqc0"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_1ldwm"]
+[ext_resource type="Script" uid="uid://djws8gdrgen3p" path="res://addons/tessera_pokebw2/battle/showdown/dex/conditions/stall.gd" id="2_sn3ra"]
+
+[resource]
+script = ExtResource("2_sn3ra")
+duration = 2
+counter_max = 729
+pending_callbacks = PackedStringArray()
+id = &"stall"
+name = "stall"
+raw_keys = PackedStringArray("name", "duration", "counterMax")

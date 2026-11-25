@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://drlku1wce14of"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_5pnni"]
+[ext_resource type="Script" uid="uid://dc84vn0mgal7a" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/poisonpoint.gd" id="2_ruws1"]
+
+[resource]
+script = ExtResource("2_ruws1")
+rating = 1.5
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"poisonpoint"
+name = "Poison Point"
+num = 38
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

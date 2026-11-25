@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://d4mjftjsw0eob"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_y5rn1"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_move.gd" id="2_806ns"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_11lqf"]
+[ext_resource type="Resource" uid="uid://d2fiovyegy75i" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fire.tres" id="4_h6nya"]
+
+[sub_resource type="Resource" id="Resource_1370p"]
+script = ExtResource("3_11lqf")
+volatile_status = "mustrecharge"
+
+[resource]
+script = ExtResource("2_806ns")
+type = ExtResource("4_h6nya")
+category = "Special"
+base_power = 150
+accuracy = 90
+flags = PackedStringArray("recharge", "protect", "mirror", "metronome")
+self_effect = SubResource("Resource_1370p")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"blastburn"
+name = "Blast Burn"
+num = 307
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("recharge", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "self", "target", "type", "contestType")

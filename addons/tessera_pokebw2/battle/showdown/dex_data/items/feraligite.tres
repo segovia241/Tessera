@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://csfytkhdtskl0"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_6jl63"]
+[ext_resource type="Script" uid="uid://dsh3uafv7acad" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/feraligite.gd" id="2_nkaus"]
+
+[resource]
+script = ExtResource("2_nkaus")
+mega_stone = Dictionary[String, String]({
+"Feraligatr": "Feraligatr-Mega"
+})
+item_user = PackedStringArray("Feraligatr")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"feraligite"
+name = "Feraligite"
+num = 2564
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 549.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

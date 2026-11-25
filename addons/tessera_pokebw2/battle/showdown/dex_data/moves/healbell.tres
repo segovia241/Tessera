@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3 uid="uid://bh4510ddr8ws1"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_0e7fi"]
+[ext_resource type="Script" uid="uid://blm42dxmxhbfc" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/healbell.gd" id="2_lgvr5"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_p2x1u"]
+[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="4_aw4jn"]
+
+[resource]
+script = ExtResource("2_lgvr5")
+type = ExtResource("4_aw4jn")
+accuracy = 0
+always_hits = true
+target = "allyTeam"
+flags = PackedStringArray("snatch", "sound", "distance", "bypasssub", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_effect = "heal"
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"healbell"
+name = "Heal Bell"
+num = 215
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("snatch", "sound", "distance", "bypasssub", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

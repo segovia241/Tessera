@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://cpj06auu42aqe"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_he145"]
+[ext_resource type="Script" uid="uid://cojr21ctbjv30" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/owntempo.gd" id="2_w2x23"]
+
+[resource]
+script = ExtResource("2_w2x23")
+rating = 1.5
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"owntempo"
+name = "Own Tempo"
+num = 20
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

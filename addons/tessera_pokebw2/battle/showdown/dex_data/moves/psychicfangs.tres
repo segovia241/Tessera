@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3 uid="uid://c27kmsh54iqw3"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_2b2fd"]
+[ext_resource type="Script" uid="uid://bb6dtbeageps4" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/psychicfangs.gd" id="2_w6f4s"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_qe6jo"]
+[ext_resource type="Resource" uid="uid://blh3yf0emesjs" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/psychic.tres" id="4_lvw2o"]
+
+[resource]
+script = ExtResource("2_w6f4s")
+type = ExtResource("4_lvw2o")
+category = "Physical"
+base_power = 85
+pp = 10
+flags = PackedStringArray("contact", "protect", "mirror", "metronome", "bite")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"psychicfangs"
+name = "Psychic Fangs"
+num = 706
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome", "bite")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

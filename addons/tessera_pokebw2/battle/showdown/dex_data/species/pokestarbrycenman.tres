@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://gtbbgim6absv"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_utf4v"]
+[ext_resource type="Resource" uid="uid://bg65feymawne2" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/levitate.tres" id="2_gae06"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_ix1p5"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_h5c21"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_auppf"]
+[ext_resource type="Resource" uid="uid://du5tkgs4k7mug" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dark.tres" id="6_5jbpv"]
+[ext_resource type="Resource" uid="uid://blh3yf0emesjs" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/psychic.tres" id="7_fe7ke"]
+
+[resource]
+script = ExtResource("4_h5c21")
+types = Array[ExtResource("5_auppf")]([ExtResource("6_5jbpv"), ExtResource("7_fe7ke")])
+base_stats = Dictionary[String, int]({
+"atk": 100,
+"def": 100,
+"hp": 100,
+"spa": 100,
+"spd": 100,
+"spe": 100
+})
+abilities = Dictionary[String, ExtResource("1_utf4v")]({
+"0": ExtResource("2_gae06")
+})
+weight_kg = 61.0
+height_m = 1.5
+color = "White"
+gender = "M"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Pokestar", "True Past", "Past Unobtainable")
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+learnset_data = {
+"eventData": [{
+"generation": 5.0,
+"level": 56.0,
+"moves": ["icebeam", "nightshade", "psychic", "uturn"]
+}]
+}
+pending_callbacks = PackedStringArray()
+id = &"pokestarbrycenman"
+name = "Pokestar Brycen-Man"
+num = -5002
+gen = 5
+is_nonstandard = "Custom"
+extra = {
+"cosmeticFormes": ["Pokestar Brycen-Man-Prop"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "cosmeticFormes", "gen")

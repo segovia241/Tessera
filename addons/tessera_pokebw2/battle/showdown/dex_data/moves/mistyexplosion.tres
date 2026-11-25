@@ -1,0 +1,27 @@
+[gd_resource type="Resource" format=3 uid="uid://ckiqv7xu856vr"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_by3t0"]
+[ext_resource type="Script" uid="uid://c7ifbfvdfp2g4" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/mistyexplosion.gd" id="2_of6s2"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_dga8e"]
+[ext_resource type="Resource" uid="uid://b587wlmgy0mmm" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fairy.tres" id="4_of875"]
+
+[resource]
+script = ExtResource("2_of6s2")
+type = ExtResource("4_of875")
+category = "Special"
+base_power = 100
+target = "allAdjacent"
+flags = PackedStringArray("protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+selfdestruct = "always"
+pending_callbacks = PackedStringArray()
+id = &"mistyexplosion"
+name = "Misty Explosion"
+num = 802
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "selfdestruct", "target", "type")

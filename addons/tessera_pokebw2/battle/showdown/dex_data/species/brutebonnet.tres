@@ -1,0 +1,106 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://d278igcfoatma"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_iehb0"]
+[ext_resource type="Resource" uid="uid://ba0rtd8edr7hq" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/protosynthesis.tres" id="2_p48km"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_kylgl"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_p1yyi"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_2eqhg"]
+[ext_resource type="Resource" uid="uid://bducu4sfhe4ni" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/grass.tres" id="6_wixiu"]
+[ext_resource type="Resource" uid="uid://du5tkgs4k7mug" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dark.tres" id="7_l1yeg"]
+
+[resource]
+script = ExtResource("4_p1yyi")
+types = Array[ExtResource("5_2eqhg")]([ExtResource("6_wixiu"), ExtResource("7_l1yeg")])
+base_stats = Dictionary[String, int]({
+"atk": 127,
+"def": 99,
+"hp": 111,
+"spa": 79,
+"spd": 99,
+"spe": 55
+})
+abilities = Dictionary[String, ExtResource("1_iehb0")]({
+"0": ExtResource("2_p48km")
+})
+weight_kg = 21.0
+height_m = 1.2
+color = "White"
+gender = "N"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Paradox")
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "ZU"
+doubles_tier = "DUU"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"absorb": PackedStringArray("9L1"),
+&"astonish": PackedStringArray("9L1"),
+&"bodypress": PackedStringArray("9M"),
+&"bodyslam": PackedStringArray("9M"),
+&"bulletseed": PackedStringArray("9M"),
+&"clearsmog": PackedStringArray("9L28", "9S0"),
+&"closecombat": PackedStringArray("9M"),
+&"confuseray": PackedStringArray("9M"),
+&"crunch": PackedStringArray("9M"),
+&"darkpulse": PackedStringArray("9M"),
+&"doubleedge": PackedStringArray("9M"),
+&"earthpower": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"energyball": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"gigadrain": PackedStringArray("9M", "9L49", "9S0"),
+&"gigaimpact": PackedStringArray("9M"),
+&"grassknot": PackedStringArray("9M"),
+&"grassyterrain": PackedStringArray("9M"),
+&"growth": PackedStringArray("9L1"),
+&"hex": PackedStringArray("9M"),
+&"hyperbeam": PackedStringArray("9M"),
+&"ingrain": PackedStringArray("9L70"),
+&"lashout": PackedStringArray("9M"),
+&"leafstorm": PackedStringArray("9M"),
+&"magicalleaf": PackedStringArray("9M"),
+&"megadrain": PackedStringArray("9L14"),
+&"outrage": PackedStringArray("9M"),
+&"payback": PackedStringArray("9L35", "9S0"),
+&"pollenpuff": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"ragepowder": PackedStringArray("9L77"),
+&"rest": PackedStringArray("9M"),
+&"scaryface": PackedStringArray("9M"),
+&"seedbomb": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"solarbeam": PackedStringArray("9M", "9L91"),
+&"spore": PackedStringArray("9L63"),
+&"stompingtantrum": PackedStringArray("9M"),
+&"stunspore": PackedStringArray("9L7"),
+&"substitute": PackedStringArray("9M"),
+&"suckerpunch": PackedStringArray("9L56"),
+&"sunnyday": PackedStringArray("9M", "9L1"),
+&"synthesis": PackedStringArray("9L21"),
+&"taunt": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M"),
+&"thrash": PackedStringArray("9L42", "9S0"),
+&"trailblaze": PackedStringArray("9M"),
+&"venoshock": PackedStringArray("9M"),
+&"zenheadbutt": PackedStringArray("9M")
+})
+learnset_data = {
+"eventData": [{
+"generation": 9.0,
+"level": 52.0,
+"moves": ["thrash", "gigadrain", "clearsmog", "payback"],
+"shiny": 1.0
+}],
+"eventOnly": true
+}
+pending_callbacks = PackedStringArray()
+id = &"brutebonnet"
+name = "Brute Bonnet"
+num = 986
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

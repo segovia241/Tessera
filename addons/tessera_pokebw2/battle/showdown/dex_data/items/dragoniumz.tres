@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://y7p377fjoy3i"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_eeqlh"]
+[ext_resource type="Script" uid="uid://dtnwsjgivp0os" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_item.gd" id="2_2diop"]
+
+[resource]
+script = ExtResource("2_2diop")
+item_user = PackedStringArray()
+forced_forme = "Arceus-Dragon"
+is_z_crystal = true
+z_move_type = "Dragon"
+tags = PackedStringArray()
+event_constants = Dictionary[StringName, Variant]({
+&"onTakeItem": false
+})
+pending_callbacks = PackedStringArray()
+id = &"dragoniumz"
+name = "Dragonium Z"
+num = 790
+gen = 7
+is_nonstandard = "Past"
+extra = {
+"onPlate": "Dragon",
+"spritenum": 645.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onPlate", "onTakeItem", "zMove", "zMoveType", "forcedForme", "num", "gen", "isNonstandard")

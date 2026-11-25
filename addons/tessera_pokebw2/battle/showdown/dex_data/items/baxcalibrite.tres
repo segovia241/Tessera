@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://pq57lxo412h1"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_v3tnn"]
+[ext_resource type="Script" uid="uid://5htfhsbdipqo" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/baxcalibrite.gd" id="2_dmvdt"]
+
+[resource]
+script = ExtResource("2_dmvdt")
+mega_stone = Dictionary[String, String]({
+"Baxcalibur": "Baxcalibur-Mega"
+})
+item_user = PackedStringArray("Baxcalibur")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"baxcalibrite"
+name = "Baxcalibrite"
+num = 2648
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 514.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

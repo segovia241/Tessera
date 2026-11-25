@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://ih81qblrto3s"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_r8p37"]
+[ext_resource type="Resource" uid="uid://bljg2cjy5mw6w" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/toughclaws.tres" id="2_pocrf"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_h2np5"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_3w6k1"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_icmdy"]
+[ext_resource type="Resource" uid="uid://cdx4kn38ce1xg" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/steel.tres" id="6_fxkb6"]
+[ext_resource type="Resource" uid="uid://blh3yf0emesjs" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/psychic.tres" id="7_euplb"]
+
+[resource]
+script = ExtResource("4_3w6k1")
+types = Array[ExtResource("5_icmdy")]([ExtResource("6_fxkb6"), ExtResource("7_euplb")])
+base_stats = Dictionary[String, int]({
+"atk": 145,
+"def": 150,
+"hp": 80,
+"spa": 105,
+"spd": 110,
+"spe": 110
+})
+abilities = Dictionary[String, ExtResource("1_r8p37")]({
+"0": ExtResource("2_pocrf")
+})
+weight_kg = 942.9
+height_m = 2.5
+color = "Blue"
+gender = "N"
+egg_groups = PackedStringArray("Mineral")
+tags = PackedStringArray()
+base_species = "Metagross"
+forme = "Mega"
+other_formes = PackedStringArray()
+required_item = "Metagrossite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "Uber"
+pending_callbacks = PackedStringArray()
+id = &"metagrossmega"
+name = "Metagross-Mega"
+num = 376
+is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

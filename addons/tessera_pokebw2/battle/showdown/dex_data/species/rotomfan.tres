@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://c7opg8cdv7uy6"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_yawan"]
+[ext_resource type="Resource" uid="uid://bg65feymawne2" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/levitate.tres" id="2_6exfi"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_34wrt"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_pet8d"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_2144i"]
+[ext_resource type="Resource" uid="uid://dhsnxtccnfi7j" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/electric.tres" id="6_bb5a1"]
+[ext_resource type="Resource" uid="uid://3tdpi2kmhuid" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/flying.tres" id="7_piero"]
+
+[resource]
+script = ExtResource("4_pet8d")
+types = Array[ExtResource("5_2144i")]([ExtResource("6_bb5a1"), ExtResource("7_piero")])
+base_stats = Dictionary[String, int]({
+"atk": 65,
+"def": 107,
+"hp": 50,
+"spa": 105,
+"spd": 107,
+"spe": 86
+})
+abilities = Dictionary[String, ExtResource("1_yawan")]({
+"0": ExtResource("2_6exfi")
+})
+weight_kg = 0.3
+height_m = 0.3
+color = "Red"
+gender = "N"
+egg_groups = PackedStringArray("Amorphous")
+tags = PackedStringArray()
+base_species = "Rotom"
+forme = "Fan"
+other_formes = PackedStringArray()
+changes_from = "Rotom"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"airslash": PackedStringArray("9R", "8R", "7R", "6R", "5R", "4R")
+})
+pending_callbacks = PackedStringArray()
+id = &"rotomfan"
+name = "Rotom-Fan"
+num = 479
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom")

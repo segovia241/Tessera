@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://cu3icgt3wik8e"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_wtlcj"]
+[ext_resource type="Script" uid="uid://o56rqrprrn5n" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/liechiberry.gd" id="2_cili8"]
+
+[resource]
+script = ExtResource("2_cili8")
+is_berry = true
+natural_gift_power = 100
+natural_gift_type = "Grass"
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"liechiberry"
+name = "Liechi Berry"
+num = 201
+gen = 3
+extra = {
+"spritenum": 248.0
+}
+key_order = {
+"naturalGift": PackedStringArray("basePower", "type")
+}
+raw_keys = PackedStringArray("name", "spritenum", "isBerry", "naturalGift", "num", "gen")

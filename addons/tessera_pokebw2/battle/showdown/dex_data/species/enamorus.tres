@@ -1,0 +1,132 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://b3ppnebu5xpgd"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_7khtg"]
+[ext_resource type="Resource" uid="uid://bbexvqvfn3oir" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/cutecharm.tres" id="2_kayk0"]
+[ext_resource type="Resource" uid="uid://2nvxsshr44ru" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/contrary.tres" id="3_o4kk3"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_xk2rc"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_a1kgw"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_mrf34"]
+[ext_resource type="Resource" uid="uid://b587wlmgy0mmm" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fairy.tres" id="7_7m47y"]
+[ext_resource type="Resource" uid="uid://3tdpi2kmhuid" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/flying.tres" id="8_0y04u"]
+
+[resource]
+script = ExtResource("5_a1kgw")
+types = Array[ExtResource("6_mrf34")]([ExtResource("7_7m47y"), ExtResource("8_0y04u")])
+base_stats = Dictionary[String, int]({
+"atk": 115,
+"def": 70,
+"hp": 74,
+"spa": 135,
+"spd": 80,
+"spe": 106
+})
+abilities = Dictionary[String, ExtResource("1_7khtg")]({
+"0": ExtResource("2_kayk0"),
+"H": ExtResource("3_o4kk3")
+})
+weight_kg = 48.0
+height_m = 1.6
+color = "Pink"
+gender = "F"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Sub-Legendary")
+base_forme = "Incarnate"
+other_formes = PackedStringArray("Enamorus-Therian")
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "OU"
+doubles_tier = "DUU"
+nat_dex_tier = "RUBL"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"agility": PackedStringArray("9M"),
+&"alluringvoice": PackedStringArray("9M"),
+&"astonish": PackedStringArray("9L1"),
+&"bodyslam": PackedStringArray("9M"),
+&"calmmind": PackedStringArray("9M"),
+&"dazzlinggleam": PackedStringArray("9M", "9L40"),
+&"disarmingvoice": PackedStringArray("9M"),
+&"drainingkiss": PackedStringArray("9M", "9L20", "9S1"),
+&"earthpower": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"extrasensory": PackedStringArray("9L45", "9S1"),
+&"facade": PackedStringArray("9M"),
+&"fairywind": PackedStringArray("9L1"),
+&"flatter": PackedStringArray("9L10"),
+&"fly": PackedStringArray("9M"),
+&"focusblast": PackedStringArray("9M"),
+&"gigaimpact": PackedStringArray("9M"),
+&"grassknot": PackedStringArray("9M"),
+&"grassyterrain": PackedStringArray("9M"),
+&"healingwish": PackedStringArray("9L60"),
+&"hyperbeam": PackedStringArray("9M"),
+&"imprison": PackedStringArray("9M", "9L30"),
+&"irondefense": PackedStringArray("9M", "9L25"),
+&"ironhead": PackedStringArray("9M"),
+&"mistyexplosion": PackedStringArray("9M"),
+&"mistyterrain": PackedStringArray("9M"),
+&"moonblast": PackedStringArray("9L65", "9S1"),
+&"mysticalfire": PackedStringArray("9L35"),
+&"outrage": PackedStringArray("9M", "9L70"),
+&"playrough": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"psychic": PackedStringArray("9M"),
+&"psychup": PackedStringArray("9M"),
+&"raindance": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"scaryface": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"sludgebomb": PackedStringArray("9M"),
+&"springtidestorm": PackedStringArray("9L75"),
+&"substitute": PackedStringArray("9M"),
+&"sunnyday": PackedStringArray("9M"),
+&"superpower": PackedStringArray("9L55"),
+&"tailwind": PackedStringArray("9M"),
+&"takedown": PackedStringArray("9M"),
+&"taunt": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"torment": PackedStringArray("9L5"),
+&"twister": PackedStringArray("9L15"),
+&"uproar": PackedStringArray("9M", "9L50"),
+&"weatherball": PackedStringArray("9M"),
+&"zenheadbutt": PackedStringArray("9M")
+})
+learnset_data = {
+"eventData": [{
+"generation": 8.0,
+"level": 70.0,
+"moves": ["extrasensory", "crunch", "moonblast", "springtidestorm"],
+"perfectIVs": 3.0,
+"source": "gen8legends"
+}, {
+"generation": 9.0,
+"ivs": {
+"atk": 31.0,
+"def": 20.0,
+"hp": 20.0,
+"spa": 31.0,
+"spd": 20.0,
+"spe": 31.0
+},
+"level": 50.0,
+"moves": ["drainingkiss", "extrasensory", "moonblast"],
+"nature": "Naive",
+"pokeball": "cherishball",
+"shiny": true
+}],
+"eventOnly": true
+}
+pokemon_go = {
+"encounters": ["raid", "noshiny", "specialtrade"]
+}
+pending_callbacks = PackedStringArray()
+id = &"enamorus"
+name = "Enamorus"
+num = 905
+extra = {
+"formeOrder": ["Enamorus", "Enamorus-Therian"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "otherFormes", "formeOrder")

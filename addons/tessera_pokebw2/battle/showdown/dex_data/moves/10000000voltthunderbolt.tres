@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://b7v40a5cp75dk"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_grsi4"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_move.gd" id="2_lyhec"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_jwqkc"]
+[ext_resource type="Resource" uid="uid://dhsnxtccnfi7j" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/electric.tres" id="4_g335p"]
+
+[resource]
+script = ExtResource("2_lyhec")
+type = ExtResource("4_g335p")
+category = "Special"
+base_power = 195
+accuracy = 0
+always_hits = true
+pp = 1
+flags = PackedStringArray()
+crit_ratio = 3
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+is_z = true
+z_crystal = "pikashuniumz"
+pending_callbacks = PackedStringArray()
+id = &"10000000voltthunderbolt"
+name = "10,000,000 Volt Thunderbolt"
+num = 719
+is_nonstandard = "Past"
+extra = {
+"contestType": "Cool"
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "isZ", "critRatio", "target", "type", "contestType")

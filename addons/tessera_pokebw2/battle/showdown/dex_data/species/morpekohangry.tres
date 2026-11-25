@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://votfgsbpbh7x"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_hmm2w"]
+[ext_resource type="Resource" uid="uid://dswt23rvu0ka7" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/hungerswitch.tres" id="2_g7kai"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_04174"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_lr11m"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_84nti"]
+[ext_resource type="Resource" uid="uid://dhsnxtccnfi7j" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/electric.tres" id="6_bwexd"]
+[ext_resource type="Resource" uid="uid://du5tkgs4k7mug" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dark.tres" id="7_ilir8"]
+
+[resource]
+script = ExtResource("4_lr11m")
+types = Array[ExtResource("5_84nti")]([ExtResource("6_bwexd"), ExtResource("7_ilir8")])
+base_stats = Dictionary[String, int]({
+"atk": 95,
+"def": 58,
+"hp": 58,
+"spa": 70,
+"spd": 58,
+"spe": 97
+})
+abilities = Dictionary[String, ExtResource("1_hmm2w")]({
+"0": ExtResource("2_g7kai")
+})
+weight_kg = 3.0
+height_m = 0.3
+color = "Purple"
+egg_groups = PackedStringArray("Field", "Fairy")
+tags = PackedStringArray()
+base_species = "Morpeko"
+forme = "Hangry"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+required_ability = "Hunger Switch"
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"morpekohangry"
+name = "Morpeko-Hangry"
+num = 877
+extra = {
+"battleOnly": "Morpeko"
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredAbility", "battleOnly")

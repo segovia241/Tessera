@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://cgisalu2ycxxx"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_w6qtk"]
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="2_crg7e"]
+
+[resource]
+script = ExtResource("2_crg7e")
+rating = -1.0
+flags = PackedStringArray()
+event_constants = Dictionary[StringName, Variant]({
+&"onFractionalPriority": -0.1
+})
+pending_callbacks = PackedStringArray()
+id = &"stall"
+name = "Stall"
+num = 100
+raw_keys = PackedStringArray("onFractionalPriority", "flags", "name", "rating", "num")

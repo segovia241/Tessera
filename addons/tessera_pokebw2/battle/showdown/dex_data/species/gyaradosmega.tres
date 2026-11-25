@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://buoh4yt8ef5er"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_8w24w"]
+[ext_resource type="Resource" uid="uid://dx3gs0q88nwkg" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/moldbreaker.tres" id="2_on3rn"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_ilxut"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_d762c"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_2jeo2"]
+[ext_resource type="Resource" uid="uid://c2p8kox43ps4h" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/water.tres" id="6_1iopl"]
+[ext_resource type="Resource" uid="uid://du5tkgs4k7mug" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dark.tres" id="7_vgjwx"]
+
+[resource]
+script = ExtResource("4_d762c")
+types = Array[ExtResource("5_2jeo2")]([ExtResource("6_1iopl"), ExtResource("7_vgjwx")])
+base_stats = Dictionary[String, int]({
+"atk": 155,
+"def": 109,
+"hp": 95,
+"spa": 70,
+"spd": 130,
+"spe": 81
+})
+abilities = Dictionary[String, ExtResource("1_8w24w")]({
+"0": ExtResource("2_on3rn")
+})
+weight_kg = 305.0
+height_m = 6.5
+color = "Blue"
+egg_groups = PackedStringArray("Water 2", "Dragon")
+tags = PackedStringArray()
+base_species = "Gyarados"
+forme = "Mega"
+other_formes = PackedStringArray()
+required_item = "Gyaradosite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "UUBL"
+pending_callbacks = PackedStringArray()
+id = &"gyaradosmega"
+name = "Gyarados-Mega"
+num = 130
+is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

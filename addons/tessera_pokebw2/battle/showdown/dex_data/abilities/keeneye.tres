@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://bo2ydniestmg6"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_ajt4m"]
+[ext_resource type="Script" uid="uid://bv8vobkxxekoq" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/keeneye.gd" id="2_r0uf2"]
+
+[resource]
+script = ExtResource("2_r0uf2")
+rating = 0.5
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"keeneye"
+name = "Keen Eye"
+num = 51
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

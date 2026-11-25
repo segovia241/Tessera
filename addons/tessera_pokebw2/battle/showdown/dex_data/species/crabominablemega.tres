@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cdy2w6ec2joxo"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_vgok5"]
+[ext_resource type="Resource" uid="uid://ds8bb2hayu4ce" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/ironfist.tres" id="2_0f6mr"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_cwdli"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_4nfm5"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_t2xno"]
+[ext_resource type="Resource" uid="uid://bi524mpaytgem" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fighting.tres" id="6_q5foc"]
+[ext_resource type="Resource" uid="uid://cylqdwwk6dpp5" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ice.tres" id="7_vfpxa"]
+
+[resource]
+script = ExtResource("4_4nfm5")
+types = Array[ExtResource("5_t2xno")]([ExtResource("6_q5foc"), ExtResource("7_vfpxa")])
+base_stats = Dictionary[String, int]({
+"atk": 157,
+"def": 122,
+"hp": 97,
+"spa": 62,
+"spd": 107,
+"spe": 33
+})
+abilities = Dictionary[String, ExtResource("1_vgok5")]({
+"0": ExtResource("2_0f6mr")
+})
+weight_kg = 252.8
+height_m = 2.6
+color = "White"
+egg_groups = PackedStringArray("Water 3")
+tags = PackedStringArray()
+base_species = "Crabominable"
+forme = "Mega"
+other_formes = PackedStringArray()
+required_item = "Crabominite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"crabominablemega"
+name = "Crabominable-Mega"
+num = 740
+gen = 9
+is_nonstandard = "Future"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "gen")

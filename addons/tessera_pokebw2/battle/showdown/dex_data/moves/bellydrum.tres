@@ -1,0 +1,32 @@
+[gd_resource type="Resource" format=3 uid="uid://c722y18dhug0w"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_38lrw"]
+[ext_resource type="Script" uid="uid://c1ggad8aglfg5" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/bellydrum.gd" id="2_s5mld"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_rxojt"]
+[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="4_245c5"]
+
+[resource]
+script = ExtResource("2_s5mld")
+type = ExtResource("4_245c5")
+accuracy = 0
+always_hits = true
+pp = 10
+target = "self"
+flags = PackedStringArray("snatch", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_effect = "heal"
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"bellydrum"
+name = "Belly Drum"
+num = 187
+extra = {
+"contestType": "Cute"
+}
+key_order = {
+"flags": PackedStringArray("snatch", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

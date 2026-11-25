@@ -1,0 +1,30 @@
+[gd_resource type="Resource" format=3 uid="uid://bl2r88bh5elqr"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_pvafy"]
+[ext_resource type="Script" uid="uid://cn4v46n5lk5tg" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/gyroball.gd" id="2_hbb4r"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_sfjej"]
+[ext_resource type="Resource" uid="uid://cdx4kn38ce1xg" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/steel.tres" id="4_os7dr"]
+
+[resource]
+script = ExtResource("2_hbb4r")
+type = ExtResource("4_os7dr")
+category = "Physical"
+flags = PackedStringArray("contact", "protect", "mirror", "metronome", "bullet")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 160
+has_z_move_data = true
+max_move_power = 130
+pending_callbacks = PackedStringArray()
+id = &"gyroball"
+name = "Gyro Ball"
+num = 360
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome", "bullet")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "maxMove", "contestType")

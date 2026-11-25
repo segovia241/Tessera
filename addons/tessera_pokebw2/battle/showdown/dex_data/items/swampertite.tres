@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://c6tb41vbsx2pq"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_20icx"]
+[ext_resource type="Script" uid="uid://c0w56ft5e2bcd" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/swampertite.gd" id="2_lm54o"]
+
+[resource]
+script = ExtResource("2_lm54o")
+mega_stone = Dictionary[String, String]({
+"Swampert": "Swampert-Mega"
+})
+item_user = PackedStringArray("Swampert")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"swampertite"
+name = "Swampertite"
+num = 752
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"spritenum": 612.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3 uid="uid://yvttx4rnolx6"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_6vwp2"]
+[ext_resource type="Script" uid="uid://d3a5uhemy2ysp" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/asonespectrier.gd" id="2_psve1"]
+
+[resource]
+script = ExtResource("2_psve1")
+rating = 3.5
+flags = PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap", "cantsuppress")
+event_priorities = Dictionary[StringName, int]({
+&"onSwitchInPriority": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"asonespectrier"
+name = "As One (Spectrier)"
+num = 267
+key_order = {
+"flags": PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap", "cantsuppress")
+}
+raw_keys = PackedStringArray("onSwitchInPriority", "flags", "name", "rating", "num")

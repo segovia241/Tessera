@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3 uid="uid://cfehj0t4pu3fc"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_1nsp0"]
+[ext_resource type="Script" uid="uid://c3o55jl4aorno" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/baddreams.gd" id="2_5nywa"]
+
+[resource]
+script = ExtResource("2_5nywa")
+rating = 1.5
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onResidualOrder": 28,
+&"onResidualSubOrder": 2
+})
+pending_callbacks = PackedStringArray()
+id = &"baddreams"
+name = "Bad Dreams"
+num = 123
+raw_keys = PackedStringArray("onResidualOrder", "onResidualSubOrder", "flags", "name", "rating", "num")

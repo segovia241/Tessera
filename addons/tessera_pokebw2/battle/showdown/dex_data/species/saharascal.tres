@@ -1,0 +1,92 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://yq2xajklwike"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_1ic01"]
+[ext_resource type="Resource" uid="uid://d23mey6cuqxuy" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/waterabsorb.tres" id="2_ufblq"]
+[ext_resource type="Resource" uid="uid://ce1c2ewgku2e3" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/pickpocket.tres" id="3_47774"]
+[ext_resource type="Resource" uid="uid://cw5koikty0ohe" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/sandspit.tres" id="4_a5gao"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_6dqmr"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_sva80"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_pv6er"]
+[ext_resource type="Resource" uid="uid://bpooll0cndl3l" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ground.tres" id="8_nooe5"]
+
+[resource]
+script = ExtResource("6_sva80")
+types = Array[ExtResource("7_pv6er")]([ExtResource("8_nooe5")])
+base_stats = Dictionary[String, int]({
+"atk": 80,
+"def": 65,
+"hp": 50,
+"spa": 45,
+"spd": 90,
+"spe": 70
+})
+abilities = Dictionary[String, ExtResource("1_1ic01")]({
+"0": ExtResource("2_ufblq"),
+"1": ExtResource("3_47774"),
+"H": ExtResource("4_a5gao")
+})
+weight_kg = 48.0
+height_m = 1.2
+color = "Brown"
+egg_groups = PackedStringArray("Field")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Saharaja")
+tier = "CAP LC"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"ancientpower": PackedStringArray("9E", "8E"),
+&"attract": PackedStringArray("8M"),
+&"bodypress": PackedStringArray("9M", "8M"),
+&"bodyslam": PackedStringArray("9M", "8M"),
+&"bulldoze": PackedStringArray("9M", "9L16", "8M", "8L16"),
+&"doubleedge": PackedStringArray("9L36", "8L36"),
+&"earthpower": PackedStringArray("9M", "8M"),
+&"earthquake": PackedStringArray("9M", "9L32", "8M", "8L32"),
+&"endure": PackedStringArray("9M", "8M"),
+&"facade": PackedStringArray("9M", "8M"),
+&"fissure": PackedStringArray("9L44", "8L44"),
+&"heavyslam": PackedStringArray("9M", "8M"),
+&"highhorsepower": PackedStringArray("9M", "9E", "8M"),
+&"megakick": PackedStringArray("8M"),
+&"mudshot": PackedStringArray("9M", "8M"),
+&"painsplit": PackedStringArray("9E", "8E"),
+&"payback": PackedStringArray("8M"),
+&"payday": PackedStringArray("8M"),
+&"protect": PackedStringArray("9M", "8M"),
+&"rapidspin": PackedStringArray("9E", "8E"),
+&"rest": PackedStringArray("9M", "8M"),
+&"rocktomb": PackedStringArray("9M", "8M"),
+&"round": PackedStringArray("8M"),
+&"sandattack": PackedStringArray("9L1", "8L1"),
+&"sandstorm": PackedStringArray("9M", "9L20", "8M", "8L20"),
+&"sandtomb": PackedStringArray("9M", "9L14", "8M", "8L4"),
+&"scorchingsands": PackedStringArray("8T"),
+&"sleeptalk": PackedStringArray("9M", "8M"),
+&"snore": PackedStringArray("8M"),
+&"spitup": PackedStringArray("9L40", "8L40"),
+&"stealthrock": PackedStringArray("9M", "8M"),
+&"stockpile": PackedStringArray("9L40", "8L40"),
+&"stomp": PackedStringArray("9L28", "8L28"),
+&"stompingtantrum": PackedStringArray("9M", "8M"),
+&"substitute": PackedStringArray("9M", "8M"),
+&"swallow": PackedStringArray("9L40", "8L40"),
+&"swordsdance": PackedStringArray("9M", "8M"),
+&"tackle": PackedStringArray("9L1", "8L1"),
+&"taunt": PackedStringArray("9M", "9L8", "8M", "8L8"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M", "9L24", "8M", "8L24"),
+&"watergun": PackedStringArray("9L12", "8L12"),
+&"waterpulse": PackedStringArray("9M", "9E", "8E")
+})
+pending_callbacks = PackedStringArray()
+id = &"saharascal"
+name = "Saharascal"
+num = -67
+gen = 8
+is_nonstandard = "CAP"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups", "gen")

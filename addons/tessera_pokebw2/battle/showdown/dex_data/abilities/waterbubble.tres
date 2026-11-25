@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3 uid="uid://dkgqhqftli3hf"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_q8c6e"]
+[ext_resource type="Script" uid="uid://dnxy6twi5fm1k" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/waterbubble.gd" id="2_53j8s"]
+
+[resource]
+script = ExtResource("2_53j8s")
+rating = 4.5
+flags = PackedStringArray("breakable")
+event_priorities = Dictionary[StringName, int]({
+&"onSourceModifyAtkPriority": 5,
+&"onSourceModifySpAPriority": 5
+})
+pending_callbacks = PackedStringArray()
+id = &"waterbubble"
+name = "Water Bubble"
+num = 199
+raw_keys = PackedStringArray("onSourceModifyAtkPriority", "onSourceModifySpAPriority", "flags", "name", "rating", "num")

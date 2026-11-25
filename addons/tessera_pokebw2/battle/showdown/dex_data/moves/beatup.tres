@@ -1,0 +1,28 @@
+[gd_resource type="Resource" format=3 uid="uid://8uq7ch7n6nt4"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_pl27v"]
+[ext_resource type="Script" uid="uid://bll76h6p4lop6" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/beatup.gd" id="2_qu8wr"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_duahm"]
+[ext_resource type="Resource" uid="uid://du5tkgs4k7mug" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dark.tres" id="4_iiloo"]
+
+[resource]
+script = ExtResource("2_qu8wr")
+type = ExtResource("4_iiloo")
+category = "Physical"
+pp = 10
+flags = PackedStringArray("protect", "mirror", "allyanim", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"beatup"
+name = "Beat Up"
+num = 251
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "allyanim", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

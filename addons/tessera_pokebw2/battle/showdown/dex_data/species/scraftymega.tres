@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://yoqhxkdywgaj"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_mt7bs"]
+[ext_resource type="Resource" uid="uid://iubik84ccfq8" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/intimidate.tres" id="2_ayoti"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_fiw4p"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_j4xbo"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_pk1em"]
+[ext_resource type="Resource" uid="uid://du5tkgs4k7mug" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dark.tres" id="6_y2ftq"]
+[ext_resource type="Resource" uid="uid://bi524mpaytgem" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fighting.tres" id="7_pdk0k"]
+
+[resource]
+script = ExtResource("4_j4xbo")
+types = Array[ExtResource("5_pk1em")]([ExtResource("6_y2ftq"), ExtResource("7_pdk0k")])
+base_stats = Dictionary[String, int]({
+"atk": 130,
+"def": 135,
+"hp": 65,
+"spa": 55,
+"spd": 135,
+"spe": 68
+})
+abilities = Dictionary[String, ExtResource("1_mt7bs")]({
+"0": ExtResource("2_ayoti")
+})
+weight_kg = 31.0
+height_m = 1.1
+color = "Red"
+egg_groups = PackedStringArray("Field", "Dragon")
+tags = PackedStringArray()
+base_species = "Scrafty"
+forme = "Mega"
+other_formes = PackedStringArray()
+required_item = "Scraftinite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"scraftymega"
+name = "Scrafty-Mega"
+num = 560
+gen = 9
+is_nonstandard = "Future"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "gen")

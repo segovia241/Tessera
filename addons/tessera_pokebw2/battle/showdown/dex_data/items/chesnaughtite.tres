@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://klqhm0bsl0hj"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_guuoh"]
+[ext_resource type="Script" uid="uid://bf7vww3ahs6s4" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/chesnaughtite.gd" id="2_h4sii"]
+
+[resource]
+script = ExtResource("2_h4sii")
+mega_stone = Dictionary[String, String]({
+"Chesnaught": "Chesnaught-Mega"
+})
+item_user = PackedStringArray("Chesnaught")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"chesnaughtite"
+name = "Chesnaughtite"
+num = 2575
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 558.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

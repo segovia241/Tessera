@@ -1,0 +1,27 @@
+[gd_resource type="Resource" format=3 uid="uid://i2rxklrh41d0"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_omncu"]
+[ext_resource type="Script" uid="uid://bw75bvelhw0ub" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/custapberry.gd" id="2_dvgbj"]
+
+[resource]
+script = ExtResource("2_dvgbj")
+is_berry = true
+natural_gift_power = 100
+natural_gift_type = "Ghost"
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onFractionalPriorityPriority": -2
+})
+pending_callbacks = PackedStringArray()
+id = &"custapberry"
+name = "Custap Berry"
+num = 210
+gen = 4
+extra = {
+"spritenum": 86.0
+}
+key_order = {
+"naturalGift": PackedStringArray("basePower", "type")
+}
+raw_keys = PackedStringArray("name", "spritenum", "isBerry", "naturalGift", "onFractionalPriorityPriority", "num", "gen")

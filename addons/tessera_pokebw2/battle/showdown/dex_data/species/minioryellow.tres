@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://drgvvx76aohqj"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_10vbm"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="2_odhxe"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="3_26wce"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="4_pge7j"]
+
+[resource]
+script = ExtResource("3_26wce")
+color = "Yellow"
+egg_groups = PackedStringArray()
+tags = PackedStringArray()
+base_species = "Minior"
+forme = "Yellow"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"minioryellow"
+name = "Minior-Yellow"
+extra = {
+"isCosmeticForme": true
+}
+raw_keys = PackedStringArray("isCosmeticForme", "name", "baseSpecies", "forme", "color")

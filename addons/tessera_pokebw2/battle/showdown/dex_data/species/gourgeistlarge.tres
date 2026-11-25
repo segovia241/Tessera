@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bifmy2fcvggii"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_axarf"]
+[ext_resource type="Resource" uid="uid://ws512bb04blh" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/pickup.tres" id="2_p1td8"]
+[ext_resource type="Resource" uid="uid://c2oh7evxgd8k4" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/frisk.tres" id="3_j6wa4"]
+[ext_resource type="Resource" uid="uid://dgohqg8xkopjh" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/insomnia.tres" id="4_ynbl0"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_vo5il"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_f38yb"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_gt7g5"]
+[ext_resource type="Resource" uid="uid://c4sneim2i7yoj" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ghost.tres" id="8_1pov1"]
+[ext_resource type="Resource" uid="uid://bducu4sfhe4ni" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/grass.tres" id="9_d3nwx"]
+
+[resource]
+script = ExtResource("6_f38yb")
+types = Array[ExtResource("7_gt7g5")]([ExtResource("8_1pov1"), ExtResource("9_d3nwx")])
+base_stats = Dictionary[String, int]({
+"atk": 95,
+"def": 122,
+"hp": 75,
+"spa": 58,
+"spd": 75,
+"spe": 69
+})
+abilities = Dictionary[String, ExtResource("1_axarf")]({
+"0": ExtResource("2_p1td8"),
+"1": ExtResource("3_j6wa4"),
+"H": ExtResource("4_ynbl0")
+})
+weight_kg = 14.0
+height_m = 1.1
+color = "Brown"
+egg_groups = PackedStringArray("Amorphous")
+tags = PackedStringArray()
+base_species = "Gourgeist"
+forme = "Large"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Pumpkaboo-Large"
+evos = PackedStringArray()
+evo_type = "trade"
+pokemon_go = {
+"encounters": ["wild"]
+}
+pending_callbacks = PackedStringArray()
+id = &"gourgeistlarge"
+name = "Gourgeist-Large"
+num = 711
+is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "eggGroups")

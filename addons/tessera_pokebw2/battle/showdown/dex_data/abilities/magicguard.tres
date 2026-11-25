@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://cew2iq7nrw4g2"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_k2ytc"]
+[ext_resource type="Script" uid="uid://b7m30kvlssldk" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/magicguard.gd" id="2_jwsvx"]
+
+[resource]
+script = ExtResource("2_jwsvx")
+rating = 4.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"magicguard"
+name = "Magic Guard"
+num = 98
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

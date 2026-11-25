@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://3pwv5jde0f7f"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_mxo12"]
+[ext_resource type="Script" uid="uid://0nu2nqwjgxm4" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/gengarite.gd" id="2_rwts8"]
+
+[resource]
+script = ExtResource("2_rwts8")
+mega_stone = Dictionary[String, String]({
+"Gengar": "Gengar-Mega"
+})
+item_user = PackedStringArray("Gengar")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"gengarite"
+name = "Gengarite"
+num = 656
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"spritenum": 588.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

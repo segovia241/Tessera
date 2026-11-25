@@ -1,0 +1,101 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dxssusdug612p"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_4465s"]
+[ext_resource type="Resource" uid="uid://iubik84ccfq8" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/intimidate.tres" id="2_q48tx"]
+[ext_resource type="Resource" uid="uid://gbuuj5w5w2ke" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/hustle.tres" id="3_lwbof"]
+[ext_resource type="Resource" uid="uid://s20udyagdohm" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/guts.tres" id="4_y8l2l"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_02cyh"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_bexqf"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_jx67k"]
+[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="8_kmwd3"]
+[ext_resource type="Resource" uid="uid://3tdpi2kmhuid" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/flying.tres" id="9_5ee02"]
+
+[resource]
+script = ExtResource("6_bexqf")
+types = Array[ExtResource("7_jx67k")]([ExtResource("8_kmwd3"), ExtResource("9_5ee02")])
+base_stats = Dictionary[String, int]({
+"atk": 96,
+"def": 51,
+"hp": 82,
+"spa": 45,
+"spd": 51,
+"spe": 92
+})
+abilities = Dictionary[String, ExtResource("1_4465s")]({
+"0": ExtResource("2_q48tx"),
+"1": ExtResource("3_lwbof"),
+"H": ExtResource("4_y8l2l")
+})
+weight_kg = 2.4
+height_m = 0.6
+color = "Green"
+egg_groups = PackedStringArray("Flying")
+tags = PackedStringArray()
+base_forme = "Green"
+other_formes = PackedStringArray("Squawkabilly-Blue", "Squawkabilly-Yellow", "Squawkabilly-White")
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"aerialace": PackedStringArray("9M", "9L13"),
+&"aircutter": PackedStringArray("9M"),
+&"airslash": PackedStringArray("9M"),
+&"bravebird": PackedStringArray("9M", "9L42"),
+&"copycat": PackedStringArray("9L27"),
+&"doubleedge": PackedStringArray("9M", "9E"),
+&"dualwingbeat": PackedStringArray("9M"),
+&"endeavor": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M", "9L34"),
+&"faketears": PackedStringArray("9M"),
+&"featherdance": PackedStringArray("9M"),
+&"finalgambit": PackedStringArray("9E"),
+&"flatter": PackedStringArray("9E"),
+&"fly": PackedStringArray("9M", "9L30"),
+&"foulplay": PackedStringArray("9M"),
+&"furyattack": PackedStringArray("9L17"),
+&"gigaimpact": PackedStringArray("9M"),
+&"growl": PackedStringArray("9L1"),
+&"heatwave": PackedStringArray("9M"),
+&"helpinghand": PackedStringArray("9M"),
+&"hurricane": PackedStringArray("9M"),
+&"hyperbeam": PackedStringArray("9M"),
+&"hypervoice": PackedStringArray("9M"),
+&"lashout": PackedStringArray("9M"),
+&"mimic": PackedStringArray("9L1"),
+&"partingshot": PackedStringArray("9E"),
+&"peck": PackedStringArray("9L1"),
+&"pounce": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"quickattack": PackedStringArray("9L6"),
+&"rest": PackedStringArray("9M"),
+&"reversal": PackedStringArray("9M", "9L52"),
+&"roost": PackedStringArray("9L47"),
+&"scaryface": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"sunnyday": PackedStringArray("9M"),
+&"swagger": PackedStringArray("9L38"),
+&"tailwind": PackedStringArray("9M"),
+&"takedown": PackedStringArray("9M"),
+&"taunt": PackedStringArray("9M", "9L20"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M"),
+&"torment": PackedStringArray("9L10"),
+&"uproar": PackedStringArray("9M", "9L24"),
+&"uturn": PackedStringArray("9M")
+})
+pending_callbacks = PackedStringArray()
+id = &"squawkabilly"
+name = "Squawkabilly"
+num = 931
+extra = {
+"formeOrder": ["Squawkabilly", "Squawkabilly-Blue", "Squawkabilly-Yellow", "Squawkabilly-White"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "otherFormes", "formeOrder", "eggGroups")

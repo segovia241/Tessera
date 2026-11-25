@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://hlrda4fquxlu"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_g8igb"]
+[ext_resource type="Resource" uid="uid://b8jvdjlk3hch" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/serenegrace.tres" id="2_nccto"]
+[ext_resource type="Resource" uid="uid://bwb23a7rch2jp" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/runaway.tres" id="3_6qmtf"]
+[ext_resource type="Resource" uid="uid://ca3a7ac1t1xw5" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/rattled.tres" id="4_46lxq"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_3l6au"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_8anij"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_yxxlx"]
+[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="8_t35p3"]
+
+[resource]
+script = ExtResource("6_8anij")
+types = Array[ExtResource("7_yxxlx")]([ExtResource("8_t35p3")])
+base_stats = Dictionary[String, int]({
+"atk": 100,
+"def": 80,
+"hp": 125,
+"spa": 85,
+"spd": 75,
+"spe": 55
+})
+abilities = Dictionary[String, ExtResource("1_g8igb")]({
+"0": ExtResource("2_nccto"),
+"1": ExtResource("3_6qmtf"),
+"H": ExtResource("4_46lxq")
+})
+weight_kg = 47.4
+height_m = 4.5
+color = "Yellow"
+egg_groups = PackedStringArray("Field")
+tags = PackedStringArray()
+base_species = "Dudunsparce"
+forme = "Three-Segment"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Dunsparce"
+evos = PackedStringArray()
+evo_type = "levelMove"
+evo_move = "Hyper Drill"
+pending_callbacks = PackedStringArray()
+id = &"dudunsparcethreesegment"
+name = "Dudunsparce-Three-Segment"
+num = 982
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoMove", "eggGroups")

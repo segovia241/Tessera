@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dh5prtjc3evqm"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_eog7x"]
+[ext_resource type="Resource" uid="uid://bg65feymawne2" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/levitate.tres" id="2_tkf6c"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_npyb3"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_s8x4c"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_5kg6m"]
+[ext_resource type="Resource" uid="uid://dhsnxtccnfi7j" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/electric.tres" id="6_40clu"]
+[ext_resource type="Resource" uid="uid://bducu4sfhe4ni" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/grass.tres" id="7_oo2nk"]
+
+[resource]
+script = ExtResource("4_s8x4c")
+types = Array[ExtResource("5_5kg6m")]([ExtResource("6_40clu"), ExtResource("7_oo2nk")])
+base_stats = Dictionary[String, int]({
+"atk": 65,
+"def": 107,
+"hp": 50,
+"spa": 105,
+"spd": 107,
+"spe": 86
+})
+abilities = Dictionary[String, ExtResource("1_eog7x")]({
+"0": ExtResource("2_tkf6c")
+})
+weight_kg = 0.3
+height_m = 0.3
+color = "Red"
+gender = "N"
+egg_groups = PackedStringArray("Amorphous")
+tags = PackedStringArray()
+base_species = "Rotom"
+forme = "Mow"
+other_formes = PackedStringArray()
+changes_from = "Rotom"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "PU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"leafstorm": PackedStringArray("9R", "8R", "7R", "6R", "5R", "4R")
+})
+pending_callbacks = PackedStringArray()
+id = &"rotommow"
+name = "Rotom-Mow"
+num = 479
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom")

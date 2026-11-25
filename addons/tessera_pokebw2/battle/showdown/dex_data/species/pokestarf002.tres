@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cchwx6viooc1l"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_4dfc4"]
+[ext_resource type="Resource" uid="uid://cmpbsufxjmlkw" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/reckless.tres" id="2_lyois"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_1ax3m"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_5ni43"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_5gb4t"]
+[ext_resource type="Resource" uid="uid://cdx4kn38ce1xg" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/steel.tres" id="6_wokh1"]
+[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="7_wc24o"]
+
+[resource]
+script = ExtResource("4_5ni43")
+types = Array[ExtResource("5_5gb4t")]([ExtResource("6_wokh1"), ExtResource("7_wc24o")])
+base_stats = Dictionary[String, int]({
+"atk": 100,
+"def": 100,
+"hp": 100,
+"spa": 100,
+"spd": 100,
+"spe": 100
+})
+abilities = Dictionary[String, ExtResource("1_4dfc4")]({
+"0": ExtResource("2_lyois")
+})
+weight_kg = 61.0
+height_m = 1.5
+color = "White"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Pokestar", "True Past", "Past Unobtainable")
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+learnset_data = {
+"eventData": [{
+"generation": 5.0,
+"level": 52.0,
+"moves": ["flareblitz", "ironhead", "psychic", "wildcharge"]
+}]
+}
+pending_callbacks = PackedStringArray()
+id = &"pokestarf002"
+name = "Pokestar F-002"
+num = -5010
+gen = 5
+is_nonstandard = "Custom"
+extra = {
+"cosmeticFormes": ["Pokestar F-002-Prop"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "cosmeticFormes", "gen")

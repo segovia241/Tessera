@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://cbke7tijfoekb"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_jymvr"]
+[ext_resource type="Script" uid="uid://cinhdfycdrb6b" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/slowbronite.gd" id="2_6nig6"]
+
+[resource]
+script = ExtResource("2_6nig6")
+mega_stone = Dictionary[String, String]({
+"Slowbro": "Slowbro-Mega"
+})
+item_user = PackedStringArray("Slowbro")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"slowbronite"
+name = "Slowbronite"
+num = 760
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"spritenum": 620.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

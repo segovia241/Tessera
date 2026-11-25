@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://n6ljfgqgnrq7"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_k16tp"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_move.gd" id="2_daf3i"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_kf2uj"]
+[ext_resource type="Resource" uid="uid://d2fiovyegy75i" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fire.tres" id="4_o72ls"]
+
+[sub_resource type="Resource" id="Resource_7x3m4"]
+script = ExtResource("3_kf2uj")
+chance = 10
+status = "brn"
+
+[sub_resource type="Resource" id="Resource_3gyaf"]
+script = ExtResource("3_kf2uj")
+chance = 10
+volatile_status = "flinch"
+
+[resource]
+script = ExtResource("2_daf3i")
+type = ExtResource("4_o72ls")
+category = "Physical"
+base_power = 65
+accuracy = 95
+pp = 15
+flags = PackedStringArray("contact", "protect", "mirror", "metronome", "bite")
+secondaries = Array[ExtResource("3_kf2uj")]([SubResource("Resource_7x3m4"), SubResource("Resource_3gyaf")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"firefang"
+name = "Fire Fang"
+num = 424
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome", "bite"),
+"secondaries.0": PackedStringArray("chance", "status"),
+"secondaries.1": PackedStringArray("chance", "volatileStatus")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondaries", "target", "type", "contestType")

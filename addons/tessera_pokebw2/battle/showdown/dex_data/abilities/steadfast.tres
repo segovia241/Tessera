@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://duca5l0p5arsp"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_yf8d2"]
+[ext_resource type="Script" uid="uid://ch4ltc13max41" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/steadfast.gd" id="2_otwrh"]
+
+[resource]
+script = ExtResource("2_otwrh")
+rating = 1.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"steadfast"
+name = "Steadfast"
+num = 80
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

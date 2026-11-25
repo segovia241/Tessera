@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://cfel4krm5pseb"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_40upp"]
+[ext_resource type="Script" uid="uid://bbth61w7phoil" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/quickpowder.gd" id="2_f8s8h"]
+
+[resource]
+script = ExtResource("2_f8s8h")
+fling = {
+"basePower": 10.0
+}
+item_user = PackedStringArray("Ditto")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"quickpowder"
+name = "Quick Powder"
+num = 274
+gen = 4
+is_nonstandard = "Past"
+extra = {
+"spritenum": 374.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "itemUser", "num", "gen", "isNonstandard")

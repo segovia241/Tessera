@@ -1,0 +1,26 @@
+[gd_resource type="Resource" format=3 uid="uid://crf6h5fg56aq3"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_nf4xt"]
+[ext_resource type="Script" uid="uid://c1tcl4a2elq1m" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/meowsticite.gd" id="2_jupij"]
+
+[resource]
+script = ExtResource("2_jupij")
+mega_stone = Dictionary[String, String]({
+"Meowstic": "Meowstic-M-Mega",
+"Meowstic-F": "Meowstic-F-Mega"
+})
+item_user = PackedStringArray("Meowstic", "Meowstic-F")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"meowsticite"
+name = "Meowsticite"
+num = 2643
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 506.0
+}
+key_order = {
+"megaStone": PackedStringArray("Meowstic", "Meowstic-F")
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

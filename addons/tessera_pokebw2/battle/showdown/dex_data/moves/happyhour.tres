@@ -1,0 +1,38 @@
+[gd_resource type="Resource" format=3 uid="uid://cx0okyjj153j3"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_sq5i4"]
+[ext_resource type="Script" uid="uid://cbq6wv54eitf4" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/happyhour.gd" id="2_1rh4g"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_qs08t"]
+[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="4_64tne"]
+
+[resource]
+script = ExtResource("2_1rh4g")
+type = ExtResource("4_64tne")
+accuracy = 0
+always_hits = true
+pp = 30
+target = "allySide"
+flags = PackedStringArray("metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"atk": 1,
+"def": 1,
+"spa": 1,
+"spd": 1,
+"spe": 1
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"happyhour"
+name = "Happy Hour"
+num = 603
+extra = {
+"contestType": "Cute"
+}
+key_order = {
+"zMove.boost": PackedStringArray("atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bt2rjk1tew43e"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_ufkhk"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_move.gd" id="2_71r60"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_r7rf2"]
+[ext_resource type="Resource" uid="uid://c2p8kox43ps4h" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/water.tres" id="4_ucsi7"]
+
+[resource]
+script = ExtResource("2_71r60")
+type = ExtResource("4_ucsi7")
+accuracy = 0
+always_hits = true
+pp = 10
+target = "allies"
+flags = PackedStringArray("snatch", "heal", "bypasssub")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array(1, 4)
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"lifedew"
+name = "Life Dew"
+num = 791
+key_order = {
+"flags": PackedStringArray("snatch", "heal", "bypasssub")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "heal", "target", "type")

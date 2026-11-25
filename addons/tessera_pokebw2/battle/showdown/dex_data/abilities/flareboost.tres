@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://bn5hued4he26v"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_mttl5"]
+[ext_resource type="Script" uid="uid://cdbjci5ljkyfg" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/flareboost.gd" id="2_e5jjs"]
+
+[resource]
+script = ExtResource("2_e5jjs")
+rating = 2.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 19
+})
+pending_callbacks = PackedStringArray()
+id = &"flareboost"
+name = "Flare Boost"
+num = 138
+raw_keys = PackedStringArray("onBasePowerPriority", "flags", "name", "rating", "num")

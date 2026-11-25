@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://t8q2uwscdax"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_m4qq5"]
+[ext_resource type="Script" uid="uid://dimuyms7aldwj" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/scraftinite.gd" id="2_ejr6n"]
+
+[resource]
+script = ExtResource("2_ejr6n")
+mega_stone = Dictionary[String, String]({
+"Scrafty": "Scrafty-Mega"
+})
+item_user = PackedStringArray("Scrafty")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"scraftinite"
+name = "Scraftinite"
+num = 2572
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 555.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

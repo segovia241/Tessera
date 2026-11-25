@@ -1,0 +1,35 @@
+[gd_resource type="Resource" format=3 uid="uid://78iredt2baxg"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_rkjeq"]
+[ext_resource type="Script" uid="uid://brx0udp4yr50y" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/maxwyrmwind.gd" id="2_vnxy5"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_hb6tt"]
+[ext_resource type="Resource" uid="uid://c7ivepvvs6sf7" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dragon.tres" id="4_34i2b"]
+
+[sub_resource type="Resource" id="Resource_rq2h0"]
+script = ExtResource("3_hb6tt")
+
+[resource]
+script = ExtResource("2_vnxy5")
+type = ExtResource("4_34i2b")
+category = "Physical"
+base_power = 10
+accuracy = 0
+always_hits = true
+pp = 10
+target = "adjacentFoe"
+flags = PackedStringArray()
+self_effect = SubResource("Resource_rq2h0")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+is_max = true
+pending_callbacks = PackedStringArray()
+id = &"maxwyrmwind"
+name = "Max Wyrmwind"
+num = 768
+is_nonstandard = "Past"
+extra = {
+"contestType": "Cool"
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "isMax", "self", "target", "type", "contestType")

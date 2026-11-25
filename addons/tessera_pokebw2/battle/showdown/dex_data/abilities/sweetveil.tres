@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://c6bg8mmjnvecb"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_voh6n"]
+[ext_resource type="Script" uid="uid://bnef6yw3f236s" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/sweetveil.gd" id="2_0nevd"]
+
+[resource]
+script = ExtResource("2_0nevd")
+rating = 2.0
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"sweetveil"
+name = "Sweet Veil"
+num = 175
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://eodi8w3b4xa1"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_upu4k"]
+[ext_resource type="Script" uid="uid://c21m6roysy51u" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/drampanite.gd" id="2_iu0qt"]
+
+[resource]
+script = ExtResource("2_iu0qt")
+mega_stone = Dictionary[String, String]({
+"Drampa": "Drampa-Mega"
+})
+item_user = PackedStringArray("Drampa")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"drampanite"
+name = "Drampanite"
+num = 2585
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 569.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

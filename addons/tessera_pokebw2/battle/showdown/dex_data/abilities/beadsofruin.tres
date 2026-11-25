@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://c4h5f65e6oyam"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_x6321"]
+[ext_resource type="Script" uid="uid://d0oj1t6qfcglk" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/beadsofruin.gd" id="2_0go0k"]
+
+[resource]
+script = ExtResource("2_0go0k")
+rating = 4.5
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"beadsofruin"
+name = "Beads of Ruin"
+num = 284
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

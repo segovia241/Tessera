@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://dx0t47febgfoh"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_qjqe2"]
+[ext_resource type="Script" uid="uid://bk1uespbtj6pm" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/download.gd" id="2_l8sm7"]
+
+[resource]
+script = ExtResource("2_l8sm7")
+rating = 3.5
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"download"
+name = "Download"
+num = 88
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

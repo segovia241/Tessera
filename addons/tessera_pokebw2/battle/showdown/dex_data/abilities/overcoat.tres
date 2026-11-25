@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://c77hn5kljg6v0"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_of33n"]
+[ext_resource type="Script" uid="uid://dh4gpiq7mpvr3" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/overcoat.gd" id="2_ugfir"]
+
+[resource]
+script = ExtResource("2_ugfir")
+rating = 2.0
+flags = PackedStringArray("breakable")
+event_priorities = Dictionary[StringName, int]({
+&"onTryHitPriority": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"overcoat"
+name = "Overcoat"
+num = 142
+raw_keys = PackedStringArray("onTryHitPriority", "flags", "name", "rating", "num")

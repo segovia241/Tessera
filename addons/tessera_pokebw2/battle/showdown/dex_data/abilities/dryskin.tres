@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://0sc5uvbf5d"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_kidfw"]
+[ext_resource type="Script" uid="uid://r072bad536r6" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/dryskin.gd" id="2_kuw4p"]
+
+[resource]
+script = ExtResource("2_kuw4p")
+rating = 3.0
+flags = PackedStringArray("breakable")
+event_priorities = Dictionary[StringName, int]({
+&"onSourceBasePowerPriority": 17
+})
+pending_callbacks = PackedStringArray()
+id = &"dryskin"
+name = "Dry Skin"
+num = 87
+raw_keys = PackedStringArray("onSourceBasePowerPriority", "flags", "name", "rating", "num")

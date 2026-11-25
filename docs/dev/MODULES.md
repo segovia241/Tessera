@@ -29,10 +29,11 @@ collision, map and network code instead of duplicating it. A shared third module
 
 | `rpg` | `pokebw2` |
 |---|---|
-| `addons/tessera_runtime/` | `addons/tessera_pokebw2/` (game runtime: battle, party, data, behaviors) |
+| `addons/tessera_runtime/` | `addons/tessera_pokebw2/` (game runtime: `battle/` with the Showdown simulator, sessions, network battles and the battle scene (see `pokebw2/BATTLE.md`), party, data, behaviors; `i18n/pokebw2.csv` for its texts) |
 | `app/` | `app/modules/pokebw2/` (editor panels, importers, project template additions) |
 | `templates/game_base/` | `templates/pokebw2/` (files added on top of `game_base`) |
-| `tests/<area>/test_*.gd` | `tests/pokebw2/test_*.gd` |
+| `tests/<area>/test_*.gd` | `tests/pokebw2/test_*.gd`, `tests/pokebw2/battle/` |
+| `tools/` | `tools/pokebw2/` (Showdown import, benchmark) |
 | `docs/user/`, `docs/dev/` | `docs/user/pokebw2/`, `docs/dev/pokebw2/` |
 
 ## Extension points `rpg` provides

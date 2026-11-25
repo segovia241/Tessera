@@ -1,0 +1,30 @@
+[gd_resource type="Resource" format=3 uid="uid://0mtd4l1k4582"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_4sgf8"]
+[ext_resource type="Script" uid="uid://dcbim35xx0ppv" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/belch.gd" id="2_pvtwr"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_3t4ll"]
+[ext_resource type="Resource" uid="uid://djv7ix2q8hu25" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/poison.tres" id="4_tx2ta"]
+
+[resource]
+script = ExtResource("2_pvtwr")
+type = ExtResource("4_tx2ta")
+category = "Special"
+base_power = 120
+accuracy = 90
+pp = 10
+flags = PackedStringArray("protect", "failmefirst", "nosleeptalk", "noassist", "failcopycat", "failmimic", "failinstruct")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"belch"
+name = "Belch"
+num = 562
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("protect", "failmefirst", "nosleeptalk", "noassist", "failcopycat", "failmimic", "failinstruct")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

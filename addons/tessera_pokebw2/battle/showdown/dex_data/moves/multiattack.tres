@@ -1,0 +1,33 @@
+[gd_resource type="Resource" format=3 uid="uid://c4ilw6lkcnc60"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_wv5o0"]
+[ext_resource type="Script" uid="uid://dcxarrnd75rit" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/multiattack.gd" id="2_xqrne"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_eqc32"]
+[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="4_skgya"]
+
+[resource]
+script = ExtResource("2_xqrne")
+type = ExtResource("4_skgya")
+category = "Physical"
+base_power = 120
+pp = 10
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 185
+has_z_move_data = true
+max_move_power = 95
+pending_callbacks = PackedStringArray()
+id = &"multiattack"
+name = "Multi-Attack"
+num = 718
+is_nonstandard = "Past"
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "target", "type", "zMove", "maxMove", "contestType")

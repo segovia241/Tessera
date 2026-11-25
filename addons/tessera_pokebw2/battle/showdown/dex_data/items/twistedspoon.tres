@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://yu35tq6yonq6"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_54u6j"]
+[ext_resource type="Script" uid="uid://7au0ybp0xaon" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/twistedspoon.gd" id="2_lta15"]
+
+[resource]
+script = ExtResource("2_lta15")
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 15
+})
+pending_callbacks = PackedStringArray()
+id = &"twistedspoon"
+name = "Twisted Spoon"
+num = 248
+gen = 2
+extra = {
+"spritenum": 520.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onBasePowerPriority", "num", "gen")

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" format=3 uid="uid://bxawu73hmrw5j"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_57k26"]
+[ext_resource type="Script" uid="uid://bh5wirs2nqs15" path="res://addons/tessera_pokebw2/battle/showdown/dex/conditions/healreplacement.gd" id="2_eat8d"]
+
+[resource]
+script = ExtResource("2_eat8d")
+pending_callbacks = PackedStringArray()
+id = &"healreplacement"
+name = "healreplacement"
+raw_keys = PackedStringArray("name")

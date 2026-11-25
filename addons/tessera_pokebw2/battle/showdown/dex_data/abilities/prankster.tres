@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://dds5vbls1dyje"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_mqc58"]
+[ext_resource type="Script" uid="uid://o16ssbt38b54" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/prankster.gd" id="2_3q3yt"]
+
+[resource]
+script = ExtResource("2_3q3yt")
+rating = 4.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"prankster"
+name = "Prankster"
+num = 158
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://bbf630s81hh1c"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_hhx55"]
+[ext_resource type="Script" uid="uid://dx6f8tkrr1dd7" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/glalitite.gd" id="2_xob73"]
+
+[resource]
+script = ExtResource("2_xob73")
+mega_stone = Dictionary[String, String]({
+"Glalie": "Glalie-Mega"
+})
+item_user = PackedStringArray("Glalie")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"glalitite"
+name = "Glalitite"
+num = 763
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"spritenum": 623.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

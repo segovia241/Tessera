@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dtp7urxfembaw"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_bnqub"]
+[ext_resource type="Resource" uid="uid://cadw1v4eafggt" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/motordrive.tres" id="2_hedqy"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_yd60a"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_5vrx6"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_gfuwa"]
+[ext_resource type="Resource" uid="uid://cdx4kn38ce1xg" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/steel.tres" id="6_6inr3"]
+
+[resource]
+script = ExtResource("4_5vrx6")
+types = Array[ExtResource("5_gfuwa")]([ExtResource("6_6inr3")])
+base_stats = Dictionary[String, int]({
+"atk": 100,
+"def": 100,
+"hp": 100,
+"spa": 100,
+"spd": 100,
+"spe": 100
+})
+abilities = Dictionary[String, ExtResource("1_bnqub")]({
+"0": ExtResource("2_hedqy")
+})
+weight_kg = 61.0
+height_m = 1.5
+color = "White"
+gender = "N"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Pokestar", "True Past", "Past Unobtainable")
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+learnset_data = {
+"eventData": [{
+"generation": 5.0,
+"level": 20.0,
+"moves": ["clearsmog", "flameburst", "discharge"]
+}, {
+"generation": 5.0,
+"level": 50.0,
+"moves": ["iciclecrash", "overheat", "signalbeam"]
+}]
+}
+pending_callbacks = PackedStringArray()
+id = &"pokestartransport"
+name = "Pokestar Transport"
+num = -5005
+gen = 5
+is_nonstandard = "Custom"
+extra = {
+"cosmeticFormes": ["Pokestar Transport-Prop"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "cosmeticFormes", "gen")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://de1mrtte3dmva"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_55c8w"]
+[ext_resource type="Script" uid="uid://cgh3pv5ubvqq7" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/lightningrod.gd" id="2_os5qs"]
+
+[resource]
+script = ExtResource("2_os5qs")
+rating = 3.0
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"lightningrod"
+name = "Lightning Rod"
+num = 31
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

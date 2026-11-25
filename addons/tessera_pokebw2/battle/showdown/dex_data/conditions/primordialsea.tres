@@ -1,0 +1,16 @@
+[gd_resource type="Resource" format=3 uid="uid://c0dwtwt5wlopb"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_gxnqc"]
+[ext_resource type="Script" uid="uid://uyfw1glktc8c" path="res://addons/tessera_pokebw2/battle/showdown/dex/conditions/primordialsea.gd" id="2_3sxy0"]
+
+[resource]
+script = ExtResource("2_3sxy0")
+effect_type = "Weather"
+event_priorities = Dictionary[StringName, int]({
+&"onFieldResidualOrder": 1,
+&"onTryMovePriority": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"primordialsea"
+name = "PrimordialSea"
+raw_keys = PackedStringArray("name", "effectType", "duration", "onTryMovePriority", "onFieldResidualOrder")

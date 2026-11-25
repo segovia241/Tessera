@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://d34okst4vc6i0"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_2fbnk"]
+[ext_resource type="Script" uid="uid://vmgauqnmxey2" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/ironball.gd" id="2_6jo0p"]
+
+[resource]
+script = ExtResource("2_6jo0p")
+fling = {
+"basePower": 130.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"ironball"
+name = "Iron Ball"
+num = 278
+gen = 4
+extra = {
+"spritenum": 224.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen")

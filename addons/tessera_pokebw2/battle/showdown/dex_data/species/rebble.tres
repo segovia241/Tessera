@@ -1,0 +1,119 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://d4ddyfci343ky"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_ndf01"]
+[ext_resource type="Resource" uid="uid://bg65feymawne2" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/levitate.tres" id="2_7gl7o"]
+[ext_resource type="Resource" uid="uid://cuxqwalrq20lj" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/solidrock.tres" id="3_ra4y1"]
+[ext_resource type="Resource" uid="uid://bssmoehwqdswb" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/sniper.tres" id="4_4jn05"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_ojh3l"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_oujh6"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_dlie0"]
+[ext_resource type="Resource" uid="uid://qtfhbj888h38" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/rock.tres" id="8_yia43"]
+
+[resource]
+script = ExtResource("6_oujh6")
+types = Array[ExtResource("7_dlie0")]([ExtResource("8_yia43")])
+base_stats = Dictionary[String, int]({
+"atk": 25,
+"def": 65,
+"hp": 45,
+"spa": 75,
+"spd": 55,
+"spe": 80
+})
+abilities = Dictionary[String, ExtResource("1_ndf01")]({
+"0": ExtResource("2_7gl7o"),
+"1": ExtResource("3_ra4y1"),
+"H": ExtResource("4_4jn05")
+})
+weight_kg = 7.0
+height_m = 0.3
+color = "Gray"
+gender = "N"
+egg_groups = PackedStringArray("Mineral")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Tactite")
+tier = "CAP LC"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"accelerock": PackedStringArray("9L20", "8L20", "7L21"),
+&"acupressure": PackedStringArray("9L40", "8L40", "7L26", "4L20"),
+&"aerialace": PackedStringArray("9M", "7M", "4M"),
+&"ancientpower": PackedStringArray("9L29", "8L29", "7L30", "4T"),
+&"bulldoze": PackedStringArray("9M", "8M", "7M"),
+&"calmmind": PackedStringArray("9M", "8M", "7M", "4M"),
+&"confide": PackedStringArray("7M"),
+&"cut": PackedStringArray("4M"),
+&"dazzlinggleam": PackedStringArray("9M", "8M", "7M"),
+&"defensecurl": PackedStringArray("9L1", "8L1", "7L1", "4L1"),
+&"disable": PackedStringArray("9L16", "8L16", "7L17", "4L17"),
+&"doubleedge": PackedStringArray("9L44", "8L44", "7L41", "4L41"),
+&"doubleteam": PackedStringArray("7M", "4M"),
+&"earthpower": PackedStringArray("9M", "8M", "7T", "7L45", "4T"),
+&"earthquake": PackedStringArray("9M", "8M", "7M", "4M"),
+&"embargo": PackedStringArray("7M", "4M"),
+&"endure": PackedStringArray("9M", "8M", "4M"),
+&"energyball": PackedStringArray("9M", "8M", "7M", "4M"),
+&"explosion": PackedStringArray("9L56", "8L56", "7M", "6M", "5M", "4M"),
+&"facade": PackedStringArray("9M", "8M", "7M", "4M"),
+&"falseswipe": PackedStringArray("9M", "8M", "7M", "4M"),
+&"fireblast": PackedStringArray("9M", "8M", "7M", "4M"),
+&"flamethrower": PackedStringArray("9M", "8M", "7M", "4M"),
+&"flash": PackedStringArray("4M"),
+&"frustration": PackedStringArray("7M", "4M"),
+&"gigadrain": PackedStringArray("9M", "8M", "7T", "4M"),
+&"headbutt": PackedStringArray("4T"),
+&"headsmash": PackedStringArray("9L52", "8L52"),
+&"heatwave": PackedStringArray("9M", "8M", "7T", "4T"),
+&"hiddenpower": PackedStringArray("7M", "4M"),
+&"hyperbeam": PackedStringArray("9M", "8M", "7M", "4M"),
+&"incinerate": PackedStringArray("7M"),
+&"lockon": PackedStringArray("9L48", "8L48", "7L65"),
+&"metalsound": PackedStringArray("9L32", "8L32", "7L50", "4L37"),
+&"meteorbeam": PackedStringArray("8T"),
+&"mudshot": PackedStringArray("9M", "8M", "7L34", "4L25"),
+&"mudslap": PackedStringArray("9M", "9L4", "8L4", "7L8", "4T"),
+&"naturalgift": PackedStringArray("4M"),
+&"ominouswind": PackedStringArray("4T"),
+&"powergem": PackedStringArray("9M", "9L36", "8M", "8L36", "7L38", "4L29"),
+&"protect": PackedStringArray("9M", "8M", "7M", "4M"),
+&"raindance": PackedStringArray("9M", "8M", "7M", "4M"),
+&"rest": PackedStringArray("9M", "8M", "7M", "4M"),
+&"rockblast": PackedStringArray("9M", "9L12", "8M", "8L12", "7L13", "4L15"),
+&"rockpolish": PackedStringArray("9E", "8E", "7M", "6M", "5M", "4M"),
+&"rockslide": PackedStringArray("9M", "8M", "7M", "4M"),
+&"rocksmash": PackedStringArray("6M", "5M", "4M"),
+&"rocktomb": PackedStringArray("9M", "8M", "7M", "4M"),
+&"rollout": PackedStringArray("9L8", "8L8", "7L4", "4T", "4L1"),
+&"round": PackedStringArray("8M", "7M"),
+&"sandstorm": PackedStringArray("9M", "8M", "7M", "4M"),
+&"secretpower": PackedStringArray("7M", "4M"),
+&"shadowball": PackedStringArray("9M", "8M", "7M", "4M"),
+&"sleeptalk": PackedStringArray("9M", "8M", "7M", "4M"),
+&"smackdown": PackedStringArray("9M", "9L1", "8L1", "7M"),
+&"snore": PackedStringArray("8M", "7T", "4T"),
+&"speedswap": PackedStringArray("8M"),
+&"stealthrock": PackedStringArray("9M", "8M", "7T", "4M"),
+&"stoneedge": PackedStringArray("9M", "8M", "7M", "4M"),
+&"substitute": PackedStringArray("9M", "8M", "7M", "4M"),
+&"sunnyday": PackedStringArray("9M", "8M", "7M", "4M"),
+&"swagger": PackedStringArray("7M"),
+&"swift": PackedStringArray("9M", "8M", "4T"),
+&"tackle": PackedStringArray("9L1", "8L1", "7L1", "4L1"),
+&"terablast": PackedStringArray("9M"),
+&"toxic": PackedStringArray("7M", "4M"),
+&"trick": PackedStringArray("9M", "8M", "7T", "4T"),
+&"vacuumwave": PackedStringArray("9M", "9L24", "8L24", "7L60", "4T"),
+&"zenheadbutt": PackedStringArray("9M", "8M", "7T")
+})
+pending_callbacks = PackedStringArray()
+id = &"rebble"
+name = "Rebble"
+num = -9
+gen = 4
+is_nonstandard = "CAP"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups", "gen")

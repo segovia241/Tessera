@@ -1,0 +1,134 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://08i2yf3rfbug"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_xnaco"]
+[ext_resource type="Resource" uid="uid://s20udyagdohm" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/guts.tres" id="2_4dgnq"]
+[ext_resource type="Resource" uid="uid://cj1xlu3r51ycv" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/bulletproof.tres" id="3_vcs6u"]
+[ext_resource type="Resource" uid="uid://bwsydh1bc4327" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/unnerve.tres" id="4_xwnti"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_mkiw6"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_nlvel"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_5vkjt"]
+[ext_resource type="Resource" uid="uid://bpooll0cndl3l" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ground.tres" id="8_ggth5"]
+[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="9_gvwos"]
+
+[resource]
+script = ExtResource("6_nlvel")
+types = Array[ExtResource("7_5vkjt")]([ExtResource("8_ggth5"), ExtResource("9_gvwos")])
+base_stats = Dictionary[String, int]({
+"atk": 140,
+"def": 105,
+"hp": 130,
+"spa": 45,
+"spd": 80,
+"spe": 50
+})
+abilities = Dictionary[String, ExtResource("1_xnaco")]({
+"0": ExtResource("2_4dgnq"),
+"1": ExtResource("3_vcs6u"),
+"H": ExtResource("4_xwnti")
+})
+weight_kg = 290.0
+height_m = 2.4
+color = "Brown"
+egg_groups = PackedStringArray("Field")
+tags = PackedStringArray()
+other_formes = PackedStringArray("Ursaluna-Bloodmoon")
+required_items = PackedStringArray()
+prevo = "Ursaring"
+evos = PackedStringArray()
+evo_type = "useItem"
+evo_item = "Peat Block"
+evo_condition = "in Legends: Arceus when there's a full moon"
+tier = "UUBL"
+doubles_tier = "DOU"
+nat_dex_tier = "RUBL"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"aerialace": PackedStringArray("9M"),
+&"avalanche": PackedStringArray("9M"),
+&"bodypress": PackedStringArray("9M"),
+&"bodyslam": PackedStringArray("9M"),
+&"brickbreak": PackedStringArray("9M"),
+&"bulkup": PackedStringArray("9M"),
+&"bulldoze": PackedStringArray("9M"),
+&"charm": PackedStringArray("9M"),
+&"closecombat": PackedStringArray("9M"),
+&"covet": PackedStringArray("9L1"),
+&"crunch": PackedStringArray("9M"),
+&"curse": PackedStringArray("9M"),
+&"dig": PackedStringArray("9M"),
+&"doubleedge": PackedStringArray("9M"),
+&"drainpunch": PackedStringArray("9M"),
+&"earthpower": PackedStringArray("9M"),
+&"earthquake": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"faketears": PackedStringArray("9M", "9L1"),
+&"firepunch": PackedStringArray("9M"),
+&"fling": PackedStringArray("9M"),
+&"focuspunch": PackedStringArray("9M"),
+&"furyswipes": PackedStringArray("9L8"),
+&"gigaimpact": PackedStringArray("9M"),
+&"gunkshot": PackedStringArray("9M"),
+&"hammerarm": PackedStringArray("9L64"),
+&"hardpress": PackedStringArray("9M"),
+&"headlongrush": PackedStringArray("9L0"),
+&"heavyslam": PackedStringArray("9M"),
+&"helpinghand": PackedStringArray("9M"),
+&"highhorsepower": PackedStringArray("9M", "9L48"),
+&"hyperbeam": PackedStringArray("9M"),
+&"hypervoice": PackedStringArray("9M"),
+&"icepunch": PackedStringArray("9M"),
+&"leer": PackedStringArray("9L1"),
+&"lick": PackedStringArray("9L1"),
+&"lowkick": PackedStringArray("9M"),
+&"metalclaw": PackedStringArray("9M"),
+&"metronome": PackedStringArray("9M"),
+&"payback": PackedStringArray("9L13"),
+&"playnice": PackedStringArray("9L25"),
+&"playrough": PackedStringArray("9M", "9L29"),
+&"protect": PackedStringArray("9M"),
+&"raindance": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M", "9L41"),
+&"roar": PackedStringArray("9M"),
+&"rockslide": PackedStringArray("9M"),
+&"rocktomb": PackedStringArray("9M"),
+&"scaryface": PackedStringArray("9M", "9L35"),
+&"scratch": PackedStringArray("9L1"),
+&"seedbomb": PackedStringArray("9M"),
+&"shadowclaw": PackedStringArray("9M"),
+&"slash": PackedStringArray("9L22"),
+&"sleeptalk": PackedStringArray("9M"),
+&"smackdown": PackedStringArray("9M"),
+&"snore": PackedStringArray("9L41"),
+&"stompingtantrum": PackedStringArray("9M"),
+&"stoneedge": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"sunnyday": PackedStringArray("9M"),
+&"supercellslam": PackedStringArray("9M"),
+&"sweetscent": PackedStringArray("9L17"),
+&"swift": PackedStringArray("9M"),
+&"swordsdance": PackedStringArray("9M"),
+&"takedown": PackedStringArray("9M"),
+&"taunt": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M"),
+&"thrash": PackedStringArray("9L56"),
+&"throatchop": PackedStringArray("9M"),
+&"thunderpunch": PackedStringArray("9M"),
+&"trailblaze": PackedStringArray("9M"),
+&"uproar": PackedStringArray("9M")
+})
+pokemon_go = {
+"encounters": ["wild"]
+}
+pending_callbacks = PackedStringArray()
+id = &"ursaluna"
+name = "Ursaluna"
+num = 901
+extra = {
+"formeOrder": ["Ursaluna", "Ursaluna-Bloodmoon"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "evoCondition", "eggGroups", "otherFormes", "formeOrder")

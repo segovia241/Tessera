@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://dm5birktwrf10"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_tsnvk"]
+[ext_resource type="Script" uid="uid://ba34t718ocykg" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/poisontouch.gd" id="2_ndrd6"]
+
+[resource]
+script = ExtResource("2_ndrd6")
+rating = 2.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"poisontouch"
+name = "Poison Touch"
+num = 143
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

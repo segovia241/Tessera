@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://cvgi0ndg21scv"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_cvnjr"]
+[ext_resource type="Script" uid="uid://ntqfgbplruqi" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/stick.gd" id="2_w4g7m"]
+
+[resource]
+script = ExtResource("2_w4g7m")
+fling = {
+"basePower": 60.0
+}
+item_user = PackedStringArray("Farfetch’d")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"stick"
+name = "Stick"
+num = 259
+gen = 2
+is_nonstandard = "Past"
+extra = {
+"spritenum": 475.0
+}
+raw_keys = PackedStringArray("name", "fling", "spritenum", "itemUser", "num", "gen", "isNonstandard")

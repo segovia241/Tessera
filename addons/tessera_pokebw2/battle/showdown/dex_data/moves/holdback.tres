@@ -1,0 +1,33 @@
+[gd_resource type="Resource" format=3 uid="uid://180q2idx2nxe"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_wnjrx"]
+[ext_resource type="Script" uid="uid://cskl0romqdadv" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/holdback.gd" id="2_lnpp8"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_e2d1n"]
+[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="4_u0erh"]
+
+[resource]
+script = ExtResource("2_lnpp8")
+type = ExtResource("4_u0erh")
+category = "Physical"
+base_power = 40
+pp = 40
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+event_priorities = Dictionary[StringName, int]({
+&"onDamagePriority": -20
+})
+pending_callbacks = PackedStringArray()
+id = &"holdback"
+name = "Hold Back"
+num = 610
+is_nonstandard = "Unobtainable"
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "onDamagePriority", "target", "type", "contestType")

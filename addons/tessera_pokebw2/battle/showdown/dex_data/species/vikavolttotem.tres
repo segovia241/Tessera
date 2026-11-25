@@ -1,0 +1,108 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://rk3hy03rccma"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_4yoyr"]
+[ext_resource type="Resource" uid="uid://bg65feymawne2" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/levitate.tres" id="2_b3blo"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_iksbv"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_1tfmk"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_ny5n1"]
+[ext_resource type="Resource" uid="uid://ql41jrc0kgi3" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/bug.tres" id="6_jboaa"]
+[ext_resource type="Resource" uid="uid://dhsnxtccnfi7j" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/electric.tres" id="7_0t1od"]
+
+[resource]
+script = ExtResource("4_1tfmk")
+types = Array[ExtResource("5_ny5n1")]([ExtResource("6_jboaa"), ExtResource("7_0t1od")])
+base_stats = Dictionary[String, int]({
+"atk": 70,
+"def": 90,
+"hp": 77,
+"spa": 145,
+"spd": 75,
+"spe": 43
+})
+abilities = Dictionary[String, ExtResource("1_4yoyr")]({
+"0": ExtResource("2_b3blo")
+})
+weight_kg = 147.5
+height_m = 2.6
+color = "Blue"
+egg_groups = PackedStringArray("Bug")
+tags = PackedStringArray("True Past")
+base_species = "Vikavolt"
+forme = "Totem"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acrobatics": PackedStringArray("7M", "7L19", "7S0"),
+&"agility": PackedStringArray("7L49"),
+&"airslash": PackedStringArray("7L1"),
+&"attract": PackedStringArray("7M"),
+&"bite": PackedStringArray("7L1"),
+&"bugbite": PackedStringArray("7T", "7L13"),
+&"bugbuzz": PackedStringArray("7L31", "7S0"),
+&"charge": PackedStringArray("7L1"),
+&"chargebeam": PackedStringArray("7M"),
+&"confide": PackedStringArray("7M"),
+&"dig": PackedStringArray("7L37"),
+&"doubleteam": PackedStringArray("7M"),
+&"electroweb": PackedStringArray("7T"),
+&"energyball": PackedStringArray("7M"),
+&"facade": PackedStringArray("7M"),
+&"flashcannon": PackedStringArray("7M"),
+&"frustration": PackedStringArray("7M"),
+&"gigaimpact": PackedStringArray("7M"),
+&"guillotine": PackedStringArray("7L25", "7S0"),
+&"hiddenpower": PackedStringArray("7M"),
+&"hyperbeam": PackedStringArray("7M"),
+&"irondefense": PackedStringArray("7T"),
+&"laserfocus": PackedStringArray("7T"),
+&"lightscreen": PackedStringArray("7M"),
+&"magnetrise": PackedStringArray("7T"),
+&"mudslap": PackedStringArray("7L1"),
+&"poisonjab": PackedStringArray("7M"),
+&"protect": PackedStringArray("7M"),
+&"raindance": PackedStringArray("7M"),
+&"rest": PackedStringArray("7M"),
+&"return": PackedStringArray("7M"),
+&"roost": PackedStringArray("7M"),
+&"round": PackedStringArray("7M"),
+&"shockwave": PackedStringArray("7T"),
+&"signalbeam": PackedStringArray("7T"),
+&"skydrop": PackedStringArray("7M"),
+&"sleeptalk": PackedStringArray("7M"),
+&"snore": PackedStringArray("7T"),
+&"solarbeam": PackedStringArray("7M"),
+&"spark": PackedStringArray("7L16", "7S0"),
+&"stringshot": PackedStringArray("7L1"),
+&"substitute": PackedStringArray("7M"),
+&"swagger": PackedStringArray("7M"),
+&"thunder": PackedStringArray("7M"),
+&"thunderbolt": PackedStringArray("7M", "7L1"),
+&"thunderwave": PackedStringArray("7M"),
+&"toxic": PackedStringArray("7M"),
+&"visegrip": PackedStringArray("7L1"),
+&"voltswitch": PackedStringArray("7M"),
+&"wildcharge": PackedStringArray("7M"),
+&"xscissor": PackedStringArray("7M"),
+&"zapcannon": PackedStringArray("7L41")
+})
+learnset_data = {
+"eventData": [{
+"generation": 7.0,
+"level": 35.0,
+"moves": ["spark", "acrobatics", "guillotine", "bugbuzz"],
+"perfectIVs": 3.0,
+"pokeball": "pokeball"
+}],
+"eventOnly": true
+}
+pending_callbacks = PackedStringArray()
+id = &"vikavolttotem"
+name = "Vikavolt-Totem"
+num = 738
+is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

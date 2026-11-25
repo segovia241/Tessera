@@ -1,0 +1,125 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cegif4m6f3l4u"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_wm5x0"]
+[ext_resource type="Resource" uid="uid://du71nfxwvblbp" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/terashift.tres" id="2_ibhvj"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_yqbb1"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_yjnsx"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_hle5g"]
+[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="6_n1qf4"]
+
+[resource]
+script = ExtResource("4_yjnsx")
+types = Array[ExtResource("5_hle5g")]([ExtResource("6_n1qf4")])
+base_stats = Dictionary[String, int]({
+"atk": 65,
+"def": 85,
+"hp": 90,
+"spa": 65,
+"spd": 85,
+"spe": 60
+})
+abilities = Dictionary[String, ExtResource("1_wm5x0")]({
+"0": ExtResource("2_ibhvj")
+})
+weight_kg = 6.5
+height_m = 0.2
+color = "Blue"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Restricted Legendary")
+other_formes = PackedStringArray("Terapagos-Terastal", "Terapagos-Stellar")
+required_items = PackedStringArray()
+required_tera_type = "Stellar"
+evos = PackedStringArray()
+tier = "Uber"
+doubles_tier = "DUber"
+nat_dex_tier = "OU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"ancientpower": PackedStringArray("9L10"),
+&"aurasphere": PackedStringArray("9M"),
+&"bodypress": PackedStringArray("9M"),
+&"bodyslam": PackedStringArray("9M"),
+&"bugbuzz": PackedStringArray("9M"),
+&"calmmind": PackedStringArray("9M"),
+&"crunch": PackedStringArray("9M"),
+&"darkpulse": PackedStringArray("9M"),
+&"dazzlinggleam": PackedStringArray("9M"),
+&"doubleedge": PackedStringArray("9M", "9L70"),
+&"dragonpulse": PackedStringArray("9M"),
+&"earthpower": PackedStringArray("9M", "9L40", "9S0"),
+&"earthquake": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"energyball": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"flamethrower": PackedStringArray("9M"),
+&"flareblitz": PackedStringArray("9M"),
+&"flashcannon": PackedStringArray("9M"),
+&"gigaimpact": PackedStringArray("9M"),
+&"gravity": PackedStringArray("9M"),
+&"gyroball": PackedStringArray("9M", "9L90"),
+&"headbutt": PackedStringArray("9L20"),
+&"heatcrash": PackedStringArray("9M"),
+&"heavyslam": PackedStringArray("9M", "9L50"),
+&"hyperbeam": PackedStringArray("9M"),
+&"icebeam": PackedStringArray("9M"),
+&"icespinner": PackedStringArray("9M"),
+&"ironhead": PackedStringArray("9M"),
+&"meteorbeam": PackedStringArray("9M"),
+&"powergem": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M", "9L30"),
+&"raindance": PackedStringArray("9M"),
+&"rapidspin": PackedStringArray("9L1"),
+&"rest": PackedStringArray("9M"),
+&"roar": PackedStringArray("9M"),
+&"rockpolish": PackedStringArray("9L80"),
+&"rockslide": PackedStringArray("9M"),
+&"scorchingsands": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"solarbeam": PackedStringArray("9M"),
+&"stealthrock": PackedStringArray("9M"),
+&"stoneedge": PackedStringArray("9M"),
+&"storedpower": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"sunnyday": PackedStringArray("9M"),
+&"supercellslam": PackedStringArray("9M"),
+&"surf": PackedStringArray("9M"),
+&"takedown": PackedStringArray("9M"),
+&"terastarstorm": PackedStringArray("9L60", "9S0"),
+&"thunder": PackedStringArray("9M"),
+&"thunderbolt": PackedStringArray("9M"),
+&"toxic": PackedStringArray("9M"),
+&"triattack": PackedStringArray("9L1"),
+&"waterpulse": PackedStringArray("9M", "9S0"),
+&"weatherball": PackedStringArray("9M"),
+&"wildcharge": PackedStringArray("9M"),
+&"withdraw": PackedStringArray("9L1"),
+&"zenheadbutt": PackedStringArray("9M", "9S0")
+})
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 9.0,
+"ivs": {
+"atk": 15.0,
+"def": 31.0,
+"hp": 31.0,
+"spa": 31.0,
+"spd": 31.0,
+"spe": 31.0
+},
+"level": 85.0,
+"moves": ["terastarstorm", "zenheadbutt", "earthpower", "waterpulse"],
+"nature": "Hardy"
+}],
+"eventOnly": true
+}
+pending_callbacks = PackedStringArray()
+id = &"terapagos"
+name = "Terapagos"
+num = 1024
+extra = {
+"formeOrder": ["Terapagos", "Terapagos-Terastal", "Terapagos-Stellar"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "otherFormes", "formeOrder", "requiredTeraType")

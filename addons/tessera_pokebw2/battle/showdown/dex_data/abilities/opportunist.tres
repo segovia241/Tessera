@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3 uid="uid://cmgbhpgjfvpiq"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_8agpd"]
+[ext_resource type="Script" uid="uid://c7thkfs7nbnpf" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/opportunist.gd" id="2_dpy3q"]
+
+[resource]
+script = ExtResource("2_dpy3q")
+rating = 3.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onAnySwitchInPriority": -3,
+&"onResidualOrder": 29
+})
+pending_callbacks = PackedStringArray()
+id = &"opportunist"
+name = "Opportunist"
+num = 290
+raw_keys = PackedStringArray("onAnySwitchInPriority", "onResidualOrder", "flags", "name", "rating", "num")

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://d4bactsvgj4uc"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_fctrx"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_move.gd" id="2_uhvem"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_dm3ja"]
+[ext_resource type="Resource" uid="uid://djv7ix2q8hu25" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/poison.tres" id="4_0r0kg"]
+
+[sub_resource type="Resource" id="Resource_3sji7"]
+script = ExtResource("3_dm3ja")
+chance = 30
+status = "psn"
+
+[resource]
+script = ExtResource("2_uhvem")
+type = ExtResource("4_0r0kg")
+category = "Physical"
+base_power = 100
+pp = 10
+flags = PackedStringArray("protect", "failencore", "failmefirst", "nosleeptalk", "noassist", "failcopycat", "failmimic", "failinstruct", "nosketch")
+secondaries = Array[ExtResource("3_dm3ja")]([SubResource("Resource_3sji7")])
+single_secondary = true
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"noxioustorque"
+name = "Noxious Torque"
+num = 898
+is_nonstandard = "Unobtainable"
+key_order = {
+"flags": PackedStringArray("protect", "failencore", "failmefirst", "nosleeptalk", "noassist", "failcopycat", "failmimic", "failinstruct", "nosketch"),
+"secondary": PackedStringArray("chance", "status")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "secondary", "target", "type")

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://shkv6o6jfk41"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_t4pbg"]
+[ext_resource type="Script" uid="uid://diduk1ksqc30a" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/altarianite.gd" id="2_gujry"]
+
+[resource]
+script = ExtResource("2_gujry")
+mega_stone = Dictionary[String, String]({
+"Altaria": "Altaria-Mega"
+})
+item_user = PackedStringArray("Altaria")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"altarianite"
+name = "Altarianite"
+num = 755
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"spritenum": 615.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

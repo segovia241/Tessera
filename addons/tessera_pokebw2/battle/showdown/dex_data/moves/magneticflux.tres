@@ -1,0 +1,34 @@
+[gd_resource type="Resource" format=3 uid="uid://tr3aefjrws5u"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_m4bi4"]
+[ext_resource type="Script" uid="uid://yf8xtoetcwvh" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/magneticflux.gd" id="2_fsj0d"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_s5pvg"]
+[ext_resource type="Resource" uid="uid://dhsnxtccnfi7j" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/electric.tres" id="4_0ol68"]
+
+[resource]
+script = ExtResource("2_fsj0d")
+type = ExtResource("4_0ol68")
+accuracy = 0
+always_hits = true
+pp = 20
+target = "allySide"
+flags = PackedStringArray("snatch", "distance", "bypasssub", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"spd": 1
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"magneticflux"
+name = "Magnetic Flux"
+num = 602
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("snatch", "distance", "bypasssub", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

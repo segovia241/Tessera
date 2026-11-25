@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://gac0n8njk7pn"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_6oknq"]
+[ext_resource type="Script" uid="uid://bjhnqqmh8i57t" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/sandstream.gd" id="2_5vyfl"]
+
+[resource]
+script = ExtResource("2_5vyfl")
+rating = 4.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"sandstream"
+name = "Sand Stream"
+num = 45
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

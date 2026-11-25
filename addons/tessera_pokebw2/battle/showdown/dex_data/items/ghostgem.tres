@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3 uid="uid://nq8jq8jvbtrp"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_gvykq"]
+[ext_resource type="Script" uid="uid://c4oosy68kwxbn" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/ghostgem.gd" id="2_wywjy"]
+
+[resource]
+script = ExtResource("2_wywjy")
+is_gem = true
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"ghostgem"
+name = "Ghost Gem"
+num = 560
+gen = 5
+is_nonstandard = "Past"
+extra = {
+"spritenum": 161.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "isGem", "num", "gen", "isNonstandard")

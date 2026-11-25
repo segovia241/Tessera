@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://dwo66u3jclspj"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_ves7s"]
+[ext_resource type="Script" uid="uid://cr38xbh7fmth" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/triage.gd" id="2_vlme5"]
+
+[resource]
+script = ExtResource("2_vlme5")
+rating = 3.5
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"triage"
+name = "Triage"
+num = 205
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

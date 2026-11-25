@@ -1,0 +1,39 @@
+[gd_resource type="Resource" format=3 uid="uid://t7khsyy0p7xy"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_rfqnx"]
+[ext_resource type="Script" uid="uid://dbgmjwoed4qk1" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/hurricane.gd" id="2_876vm"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_44nx2"]
+[ext_resource type="Resource" uid="uid://3tdpi2kmhuid" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/flying.tres" id="4_5jtgi"]
+
+[sub_resource type="Resource" id="Resource_ilai3"]
+script = ExtResource("3_44nx2")
+chance = 30
+volatile_status = "confusion"
+
+[resource]
+script = ExtResource("2_876vm")
+type = ExtResource("4_5jtgi")
+category = "Special"
+base_power = 110
+accuracy = 70
+pp = 10
+target = "any"
+flags = PackedStringArray("protect", "mirror", "distance", "metronome", "wind")
+secondaries = Array[ExtResource("3_44nx2")]([SubResource("Resource_ilai3")])
+single_secondary = true
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"hurricane"
+name = "Hurricane"
+num = 542
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "distance", "metronome", "wind"),
+"secondary": PackedStringArray("chance", "volatileStatus")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

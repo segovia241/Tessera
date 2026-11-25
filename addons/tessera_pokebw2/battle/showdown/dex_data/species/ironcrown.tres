@@ -1,0 +1,111 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://db15sbujuvqr8"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_11ed8"]
+[ext_resource type="Resource" uid="uid://c8ax5xprvhmgn" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/quarkdrive.tres" id="2_uot38"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_4krrs"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_pyvel"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_kjbcv"]
+[ext_resource type="Resource" uid="uid://cdx4kn38ce1xg" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/steel.tres" id="6_sxst2"]
+[ext_resource type="Resource" uid="uid://blh3yf0emesjs" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/psychic.tres" id="7_qws2x"]
+
+[resource]
+script = ExtResource("4_pyvel")
+types = Array[ExtResource("5_kjbcv")]([ExtResource("6_sxst2"), ExtResource("7_qws2x")])
+base_stats = Dictionary[String, int]({
+"atk": 72,
+"def": 100,
+"hp": 90,
+"spa": 122,
+"spd": 108,
+"spe": 98
+})
+abilities = Dictionary[String, ExtResource("1_11ed8")]({
+"0": ExtResource("2_uot38")
+})
+weight_kg = 156.0
+height_m = 1.6
+color = "Blue"
+gender = "N"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "UUBL"
+doubles_tier = "DUU"
+nat_dex_tier = "UUBL"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"agility": PackedStringArray("9M"),
+&"airslash": PackedStringArray("9M"),
+&"bodyslam": PackedStringArray("9M"),
+&"brickbreak": PackedStringArray("9M"),
+&"bulldoze": PackedStringArray("9M"),
+&"calmmind": PackedStringArray("9M"),
+&"confusion": PackedStringArray("9L1"),
+&"doubleedge": PackedStringArray("9M"),
+&"electricterrain": PackedStringArray("9M", "9L1"),
+&"endure": PackedStringArray("9M"),
+&"expandingforce": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"flashcannon": PackedStringArray("9M", "9L42"),
+&"focusblast": PackedStringArray("9M"),
+&"futuresight": PackedStringArray("9M", "9L63", "9S0"),
+&"gigaimpact": PackedStringArray("9M"),
+&"gravity": PackedStringArray("9M"),
+&"heavyslam": PackedStringArray("9M"),
+&"hyperbeam": PackedStringArray("9M", "9L91"),
+&"irondefense": PackedStringArray("9M", "9L21"),
+&"ironhead": PackedStringArray("9M"),
+&"leer": PackedStringArray("9L1"),
+&"metalburst": PackedStringArray("9L84"),
+&"metalclaw": PackedStringArray("9M", "9L1"),
+&"metalsound": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"psychic": PackedStringArray("9M"),
+&"psychicnoise": PackedStringArray("9M"),
+&"psychocut": PackedStringArray("9L35"),
+&"psyshock": PackedStringArray("9M", "9L28"),
+&"quickguard": PackedStringArray("9L77"),
+&"rest": PackedStringArray("9M"),
+&"sacredsword": PackedStringArray("9L49", "9S0"),
+&"scaryface": PackedStringArray("9M"),
+&"slash": PackedStringArray("9L14"),
+&"sleeptalk": PackedStringArray("9M"),
+&"smartstrike": PackedStringArray("9M", "9L7"),
+&"solarblade": PackedStringArray("9M"),
+&"steelbeam": PackedStringArray("9M"),
+&"storedpower": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"supercellslam": PackedStringArray("9M"),
+&"swordsdance": PackedStringArray("9M"),
+&"tachyoncutter": PackedStringArray("9L56", "9S0"),
+&"takedown": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"voltswitch": PackedStringArray("9M", "9L70", "9S0"),
+&"xscissor": PackedStringArray("9M"),
+&"zenheadbutt": PackedStringArray("9M")
+})
+learnset_data = {
+"eventData": [{
+"generation": 9.0,
+"ivs": {
+"atk": 20.0,
+"def": 20.0,
+"hp": 20.0,
+"spa": 20.0,
+"spd": 20.0,
+"spe": 20.0
+},
+"level": 75.0,
+"moves": ["voltswitch", "futuresight", "tachyoncutter", "sacredsword"]
+}],
+"eventOnly": true
+}
+pending_callbacks = PackedStringArray()
+id = &"ironcrown"
+name = "Iron Crown"
+num = 1023
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

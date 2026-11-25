@@ -1,0 +1,108 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://de61xmhji6ktg"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_dww7e"]
+[ext_resource type="Resource" uid="uid://bq2tunrn8cfeh" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/thickfat.tres" id="2_3xr4c"]
+[ext_resource type="Resource" uid="uid://fojy5xqedclt" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/slushrush.tres" id="3_hmfoy"]
+[ext_resource type="Resource" uid="uid://b426fsoyha2xw" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/sheerforce.tres" id="4_0bdpq"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_07ii5"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_r7vul"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_1ple4"]
+[ext_resource type="Resource" uid="uid://cylqdwwk6dpp5" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ice.tres" id="8_0liml"]
+
+[resource]
+script = ExtResource("6_r7vul")
+types = Array[ExtResource("7_1ple4")]([ExtResource("8_0liml")])
+base_stats = Dictionary[String, int]({
+"atk": 113,
+"def": 65,
+"hp": 170,
+"spa": 45,
+"spd": 55,
+"spe": 73
+})
+abilities = Dictionary[String, ExtResource("1_dww7e")]({
+"0": ExtResource("2_3xr4c"),
+"1": ExtResource("3_hmfoy"),
+"H": ExtResource("4_0bdpq")
+})
+weight_kg = 700.0
+height_m = 4.5
+color = "White"
+egg_groups = PackedStringArray("Field")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Cetoddle"
+evos = PackedStringArray()
+evo_type = "useItem"
+evo_item = "Ice Stone"
+tier = "NUBL"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"amnesia": PackedStringArray("9M", "9L40", "9S0"),
+&"avalanche": PackedStringArray("9M", "9L27"),
+&"blizzard": PackedStringArray("9M", "9L53"),
+&"bodypress": PackedStringArray("9M"),
+&"bodyslam": PackedStringArray("9M", "9L36", "9S0"),
+&"bounce": PackedStringArray("9L31"),
+&"bulldoze": PackedStringArray("9M"),
+&"charm": PackedStringArray("9M"),
+&"chillingwater": PackedStringArray("9M"),
+&"curse": PackedStringArray("9M"),
+&"doubleedge": PackedStringArray("9M", "9L49", "9S0"),
+&"earthquake": PackedStringArray("9M"),
+&"echoedvoice": PackedStringArray("9L9"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"flail": PackedStringArray("9L25"),
+&"gigaimpact": PackedStringArray("9M"),
+&"growl": PackedStringArray("9L6"),
+&"hardpress": PackedStringArray("9M"),
+&"heavyslam": PackedStringArray("9M"),
+&"helpinghand": PackedStringArray("9M"),
+&"highhorsepower": PackedStringArray("9M"),
+&"hyperbeam": PackedStringArray("9M"),
+&"hypervoice": PackedStringArray("9M"),
+&"icebeam": PackedStringArray("9M"),
+&"icefang": PackedStringArray("9M"),
+&"icepunch": PackedStringArray("9M"),
+&"iceshard": PackedStringArray("9L12"),
+&"icespinner": PackedStringArray("9M", "9L44", "9S0"),
+&"iciclespear": PackedStringArray("9M"),
+&"icywind": PackedStringArray("9M"),
+&"knockoff": PackedStringArray("9M"),
+&"liquidation": PackedStringArray("9M"),
+&"playrough": PackedStringArray("9M"),
+&"powdersnow": PackedStringArray("9L1"),
+&"protect": PackedStringArray("9M"),
+&"raindance": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M", "9L15"),
+&"sleeptalk": PackedStringArray("9M"),
+&"snowscape": PackedStringArray("9M"),
+&"stompingtantrum": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"tackle": PackedStringArray("9L1"),
+&"takedown": PackedStringArray("9M", "9L19"),
+&"terablast": PackedStringArray("9M"),
+&"waterpulse": PackedStringArray("9M")
+})
+learnset_data = {
+"eventData": [{
+"generation": 9.0,
+"level": 50.0,
+"moves": ["bodyslam", "amnesia", "icespinner", "doubleedge"]
+}]
+}
+pokemon_go = {
+"encounters": ["wild"]
+}
+pending_callbacks = PackedStringArray()
+id = &"cetitan"
+name = "Cetitan"
+num = 975
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups")

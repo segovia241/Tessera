@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bpm860daykatc"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_kli6m"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_move.gd" id="2_v2ljs"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_rw2ki"]
+[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="4_cgkjd"]
+
+[resource]
+script = ExtResource("2_v2ljs")
+type = ExtResource("4_cgkjd")
+accuracy = 0
+always_hits = true
+pp = 20
+priority = -6
+flags = PackedStringArray("reflectable", "mirror", "bypasssub", "allyanim", "metronome", "noassist", "failcopycat", "wind")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+force_switch = true
+z_move_boosts = Dictionary[String, int]({
+"spd": 1
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"whirlwind"
+name = "Whirlwind"
+num = 18
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("reflectable", "mirror", "bypasssub", "allyanim", "metronome", "noassist", "failcopycat", "wind")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "forceSwitch", "target", "type", "zMove", "contestType")

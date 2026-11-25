@@ -1,0 +1,120 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://6fxlyi32wv3g"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_n228a"]
+[ext_resource type="Resource" uid="uid://yj54qikdo454" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/pressure.tres" id="2_k8f5w"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_wi7mi"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_n5dwm"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_s4210"]
+[ext_resource type="Resource" uid="uid://djv7ix2q8hu25" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/poison.tres" id="6_7n7w0"]
+[ext_resource type="Resource" uid="uid://c7ivepvvs6sf7" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dragon.tres" id="7_bedpw"]
+
+[resource]
+script = ExtResource("4_n5dwm")
+types = Array[ExtResource("5_s4210")]([ExtResource("6_7n7w0"), ExtResource("7_bedpw")])
+base_stats = Dictionary[String, int]({
+"atk": 85,
+"def": 95,
+"hp": 140,
+"spa": 145,
+"spd": 95,
+"spe": 130
+})
+abilities = Dictionary[String, ExtResource("1_n228a")]({
+"0": ExtResource("2_k8f5w")
+})
+weight_kg = 950.0
+height_m = 20.0
+color = "Purple"
+gender = "N"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Restricted Legendary")
+other_formes = PackedStringArray("Eternatus-Eternamax")
+required_items = PackedStringArray()
+cannot_dynamax = true
+evos = PackedStringArray()
+tier = "Uber"
+doubles_tier = "DUber"
+nat_dex_tier = "Uber"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"agility": PackedStringArray("9M", "9L1", "8M", "8L1"),
+&"assurance": PackedStringArray("8M"),
+&"bodyslam": PackedStringArray("9M"),
+&"brutalswing": PackedStringArray("8M"),
+&"confuseray": PackedStringArray("9M", "9L1", "8L1"),
+&"cosmicpower": PackedStringArray("9L64", "8M", "8L64"),
+&"crosspoison": PackedStringArray("9L32", "8M", "8L32", "8S0"),
+&"dracometeor": PackedStringArray("9M", "8T"),
+&"dragondance": PackedStringArray("9M", "9L24", "8M", "8L24"),
+&"dragonpulse": PackedStringArray("9M", "9L40", "8M", "8L40", "8S0"),
+&"dragontail": PackedStringArray("9M", "9L1", "8L1"),
+&"dynamaxcannon": PackedStringArray("9L56", "8L56", "8S1", "8S0"),
+&"endure": PackedStringArray("9M", "8M"),
+&"eternabeam": PackedStringArray("8L88", "8S1"),
+&"facade": PackedStringArray("9M", "8M"),
+&"fireblast": PackedStringArray("9M"),
+&"firespin": PackedStringArray("9M"),
+&"flamethrower": PackedStringArray("9M", "9L48", "8M", "8L48", "8S1", "8S0"),
+&"flashcannon": PackedStringArray("9M", "8M"),
+&"fly": PackedStringArray("9M", "8M"),
+&"gigaimpact": PackedStringArray("9M", "8M"),
+&"gravity": PackedStringArray("9M"),
+&"gunkshot": PackedStringArray("9M"),
+&"hyperbeam": PackedStringArray("9M", "9L80", "8M", "8L80"),
+&"lightscreen": PackedStringArray("9M", "8M"),
+&"meteorbeam": PackedStringArray("9M", "8T"),
+&"mysticalfire": PackedStringArray("8M"),
+&"outrage": PackedStringArray("9M", "9L88"),
+&"payback": PackedStringArray("8M"),
+&"poisonjab": PackedStringArray("9M", "8M"),
+&"poisontail": PackedStringArray("9M", "9L1", "8L1"),
+&"protect": PackedStringArray("9M", "8M"),
+&"raindance": PackedStringArray("9M"),
+&"recover": PackedStringArray("9L72", "8L72"),
+&"reflect": PackedStringArray("9M", "8M"),
+&"rest": PackedStringArray("9M", "8M"),
+&"round": PackedStringArray("8M"),
+&"scaryface": PackedStringArray("9M", "8M"),
+&"screech": PackedStringArray("8M"),
+&"shadowball": PackedStringArray("9M", "8M"),
+&"sleeptalk": PackedStringArray("9M", "8M"),
+&"sludgebomb": PackedStringArray("9M", "8M", "8S1"),
+&"sludgewave": PackedStringArray("9M", "8M"),
+&"snore": PackedStringArray("8M"),
+&"solarbeam": PackedStringArray("9M", "8M"),
+&"substitute": PackedStringArray("9M", "8M"),
+&"sunnyday": PackedStringArray("9M"),
+&"takedown": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"toxic": PackedStringArray("9M", "9L8", "8L8"),
+&"toxicspikes": PackedStringArray("9M", "8M"),
+&"venomdrench": PackedStringArray("8M"),
+&"venoshock": PackedStringArray("9M", "9L16", "8M", "8L16")
+})
+learnset_data = {
+"eventData": [{
+"generation": 8.0,
+"level": 60.0,
+"moves": ["crosspoison", "dragonpulse", "flamethrower", "dynamaxcannon"],
+"perfectIVs": 3.0
+}, {
+"generation": 8.0,
+"level": 100.0,
+"moves": ["eternabeam", "dynamaxcannon", "sludgebomb", "flamethrower"],
+"nature": "Timid",
+"perfectIVs": 6.0,
+"pokeball": "cherishball",
+"shiny": true
+}],
+"eventOnly": true
+}
+pending_callbacks = PackedStringArray()
+id = &"eternatus"
+name = "Eternatus"
+num = 890
+extra = {
+"formeOrder": ["Eternatus", "Eternatus-Eternamax"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "tags", "otherFormes", "formeOrder", "cannotDynamax")

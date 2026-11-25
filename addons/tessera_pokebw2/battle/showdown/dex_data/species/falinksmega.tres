@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bwqpovaajojrc"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_fdn6e"]
+[ext_resource type="Resource" uid="uid://bpdp8lnvbk04p" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/defiant.tres" id="2_n1ri4"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_2gq87"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_q5mls"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_08uab"]
+[ext_resource type="Resource" uid="uid://bi524mpaytgem" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fighting.tres" id="6_64ulr"]
+
+[resource]
+script = ExtResource("4_q5mls")
+types = Array[ExtResource("5_08uab")]([ExtResource("6_64ulr")])
+base_stats = Dictionary[String, int]({
+"atk": 135,
+"def": 135,
+"hp": 65,
+"spa": 70,
+"spd": 65,
+"spe": 100
+})
+abilities = Dictionary[String, ExtResource("1_fdn6e")]({
+"0": ExtResource("2_n1ri4")
+})
+weight_kg = 99.0
+height_m = 1.6
+color = "Yellow"
+gender = "N"
+egg_groups = PackedStringArray("Fairy", "Mineral")
+tags = PackedStringArray()
+base_species = "Falinks"
+forme = "Mega"
+other_formes = PackedStringArray()
+required_item = "Falinksite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"falinksmega"
+name = "Falinks-Mega"
+num = 870
+gen = 9
+is_nonstandard = "Future"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "gen")

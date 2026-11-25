@@ -1,0 +1,127 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cqsjypsli8oyo"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_tp8a3"]
+[ext_resource type="Resource" uid="uid://d23mey6cuqxuy" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/waterabsorb.tres" id="2_8kusb"]
+[ext_resource type="Resource" uid="uid://csj8jbbvw66fi" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/strongjaw.tres" id="3_rmwk6"]
+[ext_resource type="Resource" uid="uid://b46h1h5qweuy" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/sandrush.tres" id="4_olcuy"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_sd5e7"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_b7m3p"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_wtjj8"]
+[ext_resource type="Resource" uid="uid://c2p8kox43ps4h" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/water.tres" id="8_mu0t3"]
+[ext_resource type="Resource" uid="uid://c7ivepvvs6sf7" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dragon.tres" id="9_00bk5"]
+
+[resource]
+script = ExtResource("6_b7m3p")
+types = Array[ExtResource("7_wtjj8")]([ExtResource("8_mu0t3"), ExtResource("9_00bk5")])
+base_stats = Dictionary[String, int]({
+"atk": 90,
+"def": 100,
+"hp": 90,
+"spa": 70,
+"spd": 80,
+"spe": 75
+})
+abilities = Dictionary[String, ExtResource("1_tp8a3")]({
+"0": ExtResource("2_8kusb"),
+"1": ExtResource("3_rmwk6"),
+"H": ExtResource("4_olcuy")
+})
+weight_kg = 215.0
+height_m = 2.3
+color = "Green"
+gender = "N"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "Uber"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"ancientpower": PackedStringArray("8L21"),
+&"bite": PackedStringArray("8L28"),
+&"bodyslam": PackedStringArray("8M"),
+&"brine": PackedStringArray("8M"),
+&"brutalswing": PackedStringArray("8M", "8L14"),
+&"bulldoze": PackedStringArray("8M"),
+&"crunch": PackedStringArray("8M", "8L56"),
+&"dive": PackedStringArray("8M"),
+&"dracometeor": PackedStringArray("8T"),
+&"dragonbreath": PackedStringArray("8L35"),
+&"dragonpulse": PackedStringArray("8M", "8L70"),
+&"dragonrush": PackedStringArray("8L77", "8S1"),
+&"earthpower": PackedStringArray("8M"),
+&"earthquake": PackedStringArray("8M"),
+&"endure": PackedStringArray("8M"),
+&"facade": PackedStringArray("8M"),
+&"fishiousrend": PackedStringArray("8L63", "8S1"),
+&"gigaimpact": PackedStringArray("8M"),
+&"hydropump": PackedStringArray("8M"),
+&"hyperbeam": PackedStringArray("8M"),
+&"icefang": PackedStringArray("8M", "8S1"),
+&"ironhead": PackedStringArray("8M"),
+&"leechlife": PackedStringArray("8M"),
+&"liquidation": PackedStringArray("8M"),
+&"lowkick": PackedStringArray("8M"),
+&"megakick": PackedStringArray("8M"),
+&"meteorbeam": PackedStringArray("8T"),
+&"outrage": PackedStringArray("8M"),
+&"protect": PackedStringArray("8M", "8L7", "8S0"),
+&"psychicfangs": PackedStringArray("8M"),
+&"raindance": PackedStringArray("8M"),
+&"rest": PackedStringArray("8M"),
+&"rockblast": PackedStringArray("8M"),
+&"rockslide": PackedStringArray("8M"),
+&"rocktomb": PackedStringArray("8M"),
+&"round": PackedStringArray("8M"),
+&"scald": PackedStringArray("8M"),
+&"sleeptalk": PackedStringArray("8M"),
+&"snore": PackedStringArray("8M"),
+&"stomp": PackedStringArray("8L42"),
+&"stompingtantrum": PackedStringArray("8M"),
+&"stoneedge": PackedStringArray("8M"),
+&"substitute": PackedStringArray("8M"),
+&"superfang": PackedStringArray("8L49"),
+&"surf": PackedStringArray("8M"),
+&"tackle": PackedStringArray("8L1", "8S0"),
+&"waterfall": PackedStringArray("8M"),
+&"watergun": PackedStringArray("8L1", "8S1", "8S0"),
+&"whirlpool": PackedStringArray("8M"),
+&"zenheadbutt": PackedStringArray("8M")
+})
+learnset_data = {
+"eventData": [{
+"generation": 8.0,
+"level": 10.0,
+"moves": ["tackle", "watergun", "protect"],
+"perfectIVs": 3.0,
+"pokeball": "pokeball",
+"shiny": 1.0
+}, {
+"abilities": ["strongjaw"],
+"generation": 8.0,
+"ivs": {
+"atk": 31.0,
+"def": 31.0,
+"hp": 30.0,
+"spa": 30.0,
+"spd": 30.0,
+"spe": 31.0
+},
+"level": 80.0,
+"moves": ["fishiousrend", "dragonrush", "icefang", "watergun"],
+"nature": "Naive",
+"pokeball": "pokeball"
+}],
+"eventOnly": true
+}
+pending_callbacks = PackedStringArray()
+id = &"dracovish"
+name = "Dracovish"
+num = 882
+is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

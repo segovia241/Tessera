@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://bmxjradygnj5f"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_y62xj"]
+[ext_resource type="Script" uid="uid://bb2gccp6eyrpk" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/beastboost.gd" id="2_rhydc"]
+
+[resource]
+script = ExtResource("2_rhydc")
+rating = 3.5
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"beastboost"
+name = "Beast Boost"
+num = 224
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

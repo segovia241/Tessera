@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://c12yu2uq04wat"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_w08wp"]
+[ext_resource type="Script" uid="uid://bvxy16jsd4ql" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/dousedrive.gd" id="2_o2tv7"]
+
+[resource]
+script = ExtResource("2_o2tv7")
+item_user = PackedStringArray("Genesect-Douse")
+forced_forme = "Genesect-Douse"
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"dousedrive"
+name = "Douse Drive"
+num = 116
+gen = 5
+is_nonstandard = "Past"
+extra = {
+"onDrive": "Water",
+"spritenum": 103.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onDrive", "forcedForme", "itemUser", "num", "gen", "isNonstandard")

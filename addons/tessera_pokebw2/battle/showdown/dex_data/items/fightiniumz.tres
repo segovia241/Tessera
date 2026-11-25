@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://bs8pgrj2ykkyd"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_impca"]
+[ext_resource type="Script" uid="uid://dtnwsjgivp0os" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_item.gd" id="2_k2xy2"]
+
+[resource]
+script = ExtResource("2_k2xy2")
+item_user = PackedStringArray()
+forced_forme = "Arceus-Fighting"
+is_z_crystal = true
+z_move_type = "Fighting"
+tags = PackedStringArray()
+event_constants = Dictionary[StringName, Variant]({
+&"onTakeItem": false
+})
+pending_callbacks = PackedStringArray()
+id = &"fightiniumz"
+name = "Fightinium Z"
+num = 782
+gen = 7
+is_nonstandard = "Past"
+extra = {
+"onPlate": "Fighting",
+"spritenum": 637.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onPlate", "onTakeItem", "zMove", "zMoveType", "forcedForme", "num", "gen", "isNonstandard")

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://nrarhly5euer"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_7b1fs"]
+[ext_resource type="Script" uid="uid://e0p6hng5t1u" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/teraformzero.gd" id="2_ytmfv"]
+
+[resource]
+script = ExtResource("2_ytmfv")
+rating = 3.0
+flags = PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap")
+pending_callbacks = PackedStringArray()
+id = &"teraformzero"
+name = "Teraform Zero"
+num = 309
+key_order = {
+"flags": PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap")
+}
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

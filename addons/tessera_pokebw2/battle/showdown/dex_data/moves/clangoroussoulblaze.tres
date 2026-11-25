@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cfn1glsav8hd7"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_k3ffr"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_move.gd" id="2_yycnq"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_dv4b5"]
+[ext_resource type="Resource" uid="uid://c7ivepvvs6sf7" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dragon.tres" id="4_vriyn"]
+
+[sub_resource type="Resource" id="Resource_jgurn"]
+script = ExtResource("3_dv4b5")
+
+[resource]
+script = ExtResource("2_yycnq")
+type = ExtResource("4_vriyn")
+category = "Special"
+base_power = 185
+accuracy = 0
+always_hits = true
+pp = 1
+target = "allAdjacentFoes"
+flags = PackedStringArray("sound", "bypasssub")
+secondaries = Array[ExtResource("3_dv4b5")]([SubResource("Resource_jgurn")])
+single_secondary = true
+self_boost = Dictionary[String, int]({
+"atk": 1,
+"def": 1,
+"spa": 1,
+"spd": 1,
+"spe": 1
+})
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+is_z = true
+z_crystal = "kommoniumz"
+pending_callbacks = PackedStringArray()
+id = &"clangoroussoulblaze"
+name = "Clangorous Soulblaze"
+num = 728
+is_nonstandard = "Past"
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("sound", "bypasssub"),
+"selfBoost.boosts": PackedStringArray("atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "selfBoost", "isZ", "secondary", "target", "type", "contestType")

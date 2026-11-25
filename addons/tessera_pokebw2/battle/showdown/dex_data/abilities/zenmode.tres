@@ -1,0 +1,26 @@
+[gd_resource type="Resource" format=3 uid="uid://pj8px7en81pd"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_mxtol"]
+[ext_resource type="Script" uid="uid://cnu5vtnrmfxkm" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_condition.gd" id="2_mawrf"]
+[ext_resource type="Script" uid="uid://pwnjxn8xuti7" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/zenmode.gd" id="3_wyw3x"]
+
+[sub_resource type="Resource" id="Resource_fcan1"]
+script = ExtResource("2_mawrf")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray()
+
+[resource]
+script = ExtResource("3_wyw3x")
+flags = PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap", "cantsuppress")
+condition = SubResource("Resource_fcan1")
+event_priorities = Dictionary[StringName, int]({
+&"onResidualOrder": 29
+})
+pending_callbacks = PackedStringArray()
+id = &"zenmode"
+name = "Zen Mode"
+num = 161
+key_order = {
+"flags": PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap", "cantsuppress")
+}
+raw_keys = PackedStringArray("onResidualOrder", "condition", "flags", "name", "rating", "num")

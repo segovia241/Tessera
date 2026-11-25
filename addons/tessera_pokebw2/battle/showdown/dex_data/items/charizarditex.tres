@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://e12qeyxskdhd"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_ehtjt"]
+[ext_resource type="Script" uid="uid://dphneov4mevpi" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/charizarditex.gd" id="2_bjq28"]
+
+[resource]
+script = ExtResource("2_bjq28")
+mega_stone = Dictionary[String, String]({
+"Charizard": "Charizard-Mega-X"
+})
+item_user = PackedStringArray("Charizard")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"charizarditex"
+name = "Charizardite X"
+num = 660
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"spritenum": 585.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

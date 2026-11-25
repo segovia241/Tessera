@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3 uid="uid://c3rehx3p16aau"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_4esum"]
+[ext_resource type="Script" uid="uid://hl6432k3hwgv" path="res://addons/tessera_pokebw2/battle/showdown/dex/conditions/tox.gd" id="2_edyu0"]
+
+[resource]
+script = ExtResource("2_edyu0")
+effect_type = "Status"
+event_priorities = Dictionary[StringName, int]({
+&"onResidualOrder": 9
+})
+pending_callbacks = PackedStringArray()
+id = &"tox"
+name = "tox"
+raw_keys = PackedStringArray("name", "effectType", "onResidualOrder")

@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://b4i0eixlk8vys"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_h211m"]
+[ext_resource type="Resource" uid="uid://bljg2cjy5mw6w" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/toughclaws.tres" id="2_no87w"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_nsuyv"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_rvurx"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_4q7sb"]
+[ext_resource type="Resource" uid="uid://ql41jrc0kgi3" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/bug.tres" id="6_hlite"]
+[ext_resource type="Resource" uid="uid://cdx4kn38ce1xg" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/steel.tres" id="7_gcy5q"]
+
+[resource]
+script = ExtResource("4_rvurx")
+types = Array[ExtResource("5_4q7sb")]([ExtResource("6_hlite"), ExtResource("7_gcy5q")])
+base_stats = Dictionary[String, int]({
+"atk": 150,
+"def": 175,
+"hp": 75,
+"spa": 70,
+"spd": 120,
+"spe": 40
+})
+abilities = Dictionary[String, ExtResource("1_h211m")]({
+"0": ExtResource("2_no87w")
+})
+weight_kg = 148.0
+height_m = 2.3
+color = "Gray"
+egg_groups = PackedStringArray("Bug", "Water 3")
+tags = PackedStringArray()
+base_species = "Golisopod"
+forme = "Mega"
+other_formes = PackedStringArray()
+required_item = "Golisopite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"golisopodmega"
+name = "Golisopod-Mega"
+num = 768
+gen = 9
+is_nonstandard = "Future"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "gen")

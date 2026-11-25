@@ -1,0 +1,38 @@
+[gd_resource type="Resource" format=3 uid="uid://b7k61nkejkbpo"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_mjlir"]
+[ext_resource type="Script" uid="uid://cnu5vtnrmfxkm" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_condition.gd" id="2_l7gi4"]
+[ext_resource type="Script" uid="uid://dceb71f8ntahb" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/pursuit.gd" id="3_ea8sf"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="4_gmlyp"]
+[ext_resource type="Resource" uid="uid://du5tkgs4k7mug" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dark.tres" id="5_nqjow"]
+
+[sub_resource type="Resource" id="Resource_8soyn"]
+script = ExtResource("2_l7gi4")
+duration = 1
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration")
+
+[resource]
+script = ExtResource("3_ea8sf")
+type = ExtResource("5_nqjow")
+category = "Physical"
+base_power = 40
+pp = 20
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_8soyn")
+pending_callbacks = PackedStringArray()
+id = &"pursuit"
+name = "Pursuit"
+num = 228
+is_nonstandard = "Past"
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "condition", "target", "type", "contestType")

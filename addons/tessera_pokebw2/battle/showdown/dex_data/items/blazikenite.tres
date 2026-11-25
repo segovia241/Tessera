@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://bhsuam3yen7jp"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_pqf0f"]
+[ext_resource type="Script" uid="uid://cwbavqafyau0k" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/blazikenite.gd" id="2_shlfh"]
+
+[resource]
+script = ExtResource("2_shlfh")
+mega_stone = Dictionary[String, String]({
+"Blaziken": "Blaziken-Mega"
+})
+item_user = PackedStringArray("Blaziken")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"blazikenite"
+name = "Blazikenite"
+num = 664
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"spritenum": 584.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

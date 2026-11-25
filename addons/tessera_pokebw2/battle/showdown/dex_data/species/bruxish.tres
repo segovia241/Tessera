@@ -1,0 +1,137 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://c6ulbw6ovcpn8"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_y12bk"]
+[ext_resource type="Resource" uid="uid://cp6ycdobbsgns" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/dazzling.tres" id="2_injqi"]
+[ext_resource type="Resource" uid="uid://csj8jbbvw66fi" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/strongjaw.tres" id="3_cnwva"]
+[ext_resource type="Resource" uid="uid://bss214igsc3qa" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/wonderskin.tres" id="4_ksbtu"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_sdkxn"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_nvqtf"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_krvdl"]
+[ext_resource type="Resource" uid="uid://c2p8kox43ps4h" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/water.tres" id="8_bc50h"]
+[ext_resource type="Resource" uid="uid://blh3yf0emesjs" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/psychic.tres" id="9_fj1pi"]
+
+[resource]
+script = ExtResource("6_nvqtf")
+types = Array[ExtResource("7_krvdl")]([ExtResource("8_bc50h"), ExtResource("9_fj1pi")])
+base_stats = Dictionary[String, int]({
+"atk": 105,
+"def": 70,
+"hp": 68,
+"spa": 70,
+"spd": 70,
+"spe": 92
+})
+abilities = Dictionary[String, ExtResource("1_y12bk")]({
+"0": ExtResource("2_injqi"),
+"1": ExtResource("3_cnwva"),
+"H": ExtResource("4_ksbtu")
+})
+weight_kg = 19.0
+height_m = 0.9
+color = "Pink"
+egg_groups = PackedStringArray("Water 2")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "PU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"aerialace": PackedStringArray("7M"),
+&"afteryou": PackedStringArray("7T"),
+&"agility": PackedStringArray("9M"),
+&"allyswitch": PackedStringArray("7T"),
+&"aquajet": PackedStringArray("9L17", "7L17"),
+&"aquatail": PackedStringArray("9L33", "7T", "7L33"),
+&"astonish": PackedStringArray("9L4", "7L4"),
+&"attract": PackedStringArray("7M"),
+&"bite": PackedStringArray("9L12", "7L12"),
+&"blizzard": PackedStringArray("9M", "7M"),
+&"bulkup": PackedStringArray("9M", "7M"),
+&"calmmind": PackedStringArray("9M", "7M"),
+&"chillingwater": PackedStringArray("9M"),
+&"confide": PackedStringArray("7M"),
+&"confusion": PackedStringArray("9L9", "7L9"),
+&"crunch": PackedStringArray("9M", "9L28", "7L28"),
+&"disable": PackedStringArray("9L20", "7L20"),
+&"doubleteam": PackedStringArray("7M"),
+&"dreameater": PackedStringArray("7M"),
+&"embargo": PackedStringArray("7M"),
+&"endure": PackedStringArray("9M"),
+&"expandingforce": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M", "7M"),
+&"fling": PackedStringArray("7M"),
+&"flipturn": PackedStringArray("9M"),
+&"frostbreath": PackedStringArray("7M"),
+&"frustration": PackedStringArray("7M"),
+&"gigaimpact": PackedStringArray("9M", "7M"),
+&"hiddenpower": PackedStringArray("7M"),
+&"hydropump": PackedStringArray("9M"),
+&"hyperbeam": PackedStringArray("9M"),
+&"icebeam": PackedStringArray("9M", "7M"),
+&"icefang": PackedStringArray("9M", "9E", "7E"),
+&"icywind": PackedStringArray("9M"),
+&"irontail": PackedStringArray("7T"),
+&"lightscreen": PackedStringArray("9M", "7M"),
+&"liquidation": PackedStringArray("9M", "7T"),
+&"magiccoat": PackedStringArray("7T"),
+&"magicroom": PackedStringArray("7T"),
+&"painsplit": PackedStringArray("9M", "7T"),
+&"payback": PackedStringArray("7M"),
+&"poisonfang": PackedStringArray("9E", "7E"),
+&"protect": PackedStringArray("9M", "7M"),
+&"psychic": PackedStringArray("9M", "7M"),
+&"psychicfangs": PackedStringArray("9M", "9L41", "7L41"),
+&"psychicnoise": PackedStringArray("9M"),
+&"psychicterrain": PackedStringArray("9M"),
+&"psyshock": PackedStringArray("9M", "9L25"),
+&"psywave": PackedStringArray("7L25"),
+&"rage": PackedStringArray("7E"),
+&"raindance": PackedStringArray("9M", "7M"),
+&"reflect": PackedStringArray("9M", "7M"),
+&"rest": PackedStringArray("9M", "7M"),
+&"return": PackedStringArray("7M"),
+&"round": PackedStringArray("7M"),
+&"safeguard": PackedStringArray("7M"),
+&"scald": PackedStringArray("7M"),
+&"scaryface": PackedStringArray("9M"),
+&"screech": PackedStringArray("9L36", "7L36"),
+&"signalbeam": PackedStringArray("7T"),
+&"sleeptalk": PackedStringArray("9M", "7M"),
+&"snatch": PackedStringArray("7T"),
+&"snore": PackedStringArray("7T"),
+&"substitute": PackedStringArray("9M", "7M"),
+&"superfang": PackedStringArray("9M", "9E"),
+&"surf": PackedStringArray("9M", "7M"),
+&"swagger": PackedStringArray("7M"),
+&"swordsdance": PackedStringArray("9M", "7M"),
+&"synchronoise": PackedStringArray("7L44"),
+&"takedown": PackedStringArray("9M"),
+&"taunt": PackedStringArray("9M", "7M"),
+&"telekinesis": PackedStringArray("7T"),
+&"terablast": PackedStringArray("9M"),
+&"torment": PackedStringArray("7M"),
+&"toxic": PackedStringArray("7M"),
+&"trickroom": PackedStringArray("9M", "7M"),
+&"uproar": PackedStringArray("7T"),
+&"venoshock": PackedStringArray("9M", "7M"),
+&"waterfall": PackedStringArray("9M", "7M"),
+&"watergun": PackedStringArray("9L1", "7L1"),
+&"waterpulse": PackedStringArray("9M", "9E", "7T", "7E"),
+&"wavecrash": PackedStringArray("9L44"),
+&"whirlpool": PackedStringArray("9M"),
+&"wonderroom": PackedStringArray("7T")
+})
+pokemon_go = {
+"encounters": ["wild", "noshiny"]
+}
+pending_callbacks = PackedStringArray()
+id = &"bruxish"
+name = "Bruxish"
+num = 779
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

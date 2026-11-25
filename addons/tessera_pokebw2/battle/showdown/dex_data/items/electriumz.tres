@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://drjkgncqtu1v8"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_r5n4b"]
+[ext_resource type="Script" uid="uid://dtnwsjgivp0os" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_item.gd" id="2_mw2k0"]
+
+[resource]
+script = ExtResource("2_mw2k0")
+item_user = PackedStringArray()
+forced_forme = "Arceus-Electric"
+is_z_crystal = true
+z_move_type = "Electric"
+tags = PackedStringArray()
+event_constants = Dictionary[StringName, Variant]({
+&"onTakeItem": false
+})
+pending_callbacks = PackedStringArray()
+id = &"electriumz"
+name = "Electrium Z"
+num = 779
+gen = 7
+is_nonstandard = "Past"
+extra = {
+"onPlate": "Electric",
+"spritenum": 634.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onPlate", "onTakeItem", "zMove", "zMoveType", "forcedForme", "num", "gen", "isNonstandard")

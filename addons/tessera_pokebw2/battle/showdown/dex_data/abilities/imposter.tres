@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://c1aqggt5y1atv"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_usslr"]
+[ext_resource type="Script" uid="uid://761blysfhsbv" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/imposter.gd" id="2_vaowy"]
+
+[resource]
+script = ExtResource("2_vaowy")
+rating = 5.0
+flags = PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace")
+pending_callbacks = PackedStringArray()
+id = &"imposter"
+name = "Imposter"
+num = 150
+key_order = {
+"flags": PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace")
+}
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

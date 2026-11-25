@@ -1,0 +1,112 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bkenms1qla1fg"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_e1rr4"]
+[ext_resource type="Resource" uid="uid://b4crbv6u0xofl" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/torrent.tres" id="2_iut81"]
+[ext_resource type="Resource" uid="uid://dppl0wq40uypx" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/moxie.tres" id="3_ttn6n"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_denl2"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_5vrth"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_1xwgx"]
+[ext_resource type="Resource" uid="uid://c2p8kox43ps4h" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/water.tres" id="7_srjr8"]
+
+[resource]
+script = ExtResource("5_5vrth")
+types = Array[ExtResource("6_1xwgx")]([ExtResource("7_srjr8")])
+base_stats = Dictionary[String, int]({
+"atk": 65,
+"def": 45,
+"hp": 55,
+"spa": 50,
+"spd": 45,
+"spe": 50
+})
+abilities = Dictionary[String, ExtResource("1_e1rr4")]({
+"0": ExtResource("2_iut81"),
+"H": ExtResource("3_ttn6n")
+})
+weight_kg = 6.1
+height_m = 0.5
+color = "Blue"
+gender_ratio = Dictionary[String, float]({
+"F": 0.125,
+"M": 0.875
+})
+egg_groups = PackedStringArray("Flying", "Water 1")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Quaxwell")
+tier = "LC"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acrobatics": PackedStringArray("9M", "9L31"),
+&"aerialace": PackedStringArray("9M"),
+&"aircutter": PackedStringArray("9M"),
+&"airslash": PackedStringArray("9M", "9L24"),
+&"aquacutter": PackedStringArray("9L21"),
+&"aquajet": PackedStringArray("9L13"),
+&"batonpass": PackedStringArray("9M"),
+&"bravebird": PackedStringArray("9M"),
+&"chillingwater": PackedStringArray("9M"),
+&"detect": PackedStringArray("9E"),
+&"disarmingvoice": PackedStringArray("9M"),
+&"doublehit": PackedStringArray("9L17"),
+&"encore": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"focusenergy": PackedStringArray("9L28"),
+&"growl": PackedStringArray("9L1"),
+&"helpinghand": PackedStringArray("9M"),
+&"hydropump": PackedStringArray("9M"),
+&"lastresort": PackedStringArray("9E"),
+&"liquidation": PackedStringArray("9M", "9L35"),
+&"lowkick": PackedStringArray("9M"),
+&"mistyterrain": PackedStringArray("9M"),
+&"pound": PackedStringArray("9L1", "9S0"),
+&"protect": PackedStringArray("9M"),
+&"psychup": PackedStringArray("9M"),
+&"raindance": PackedStringArray("9M"),
+&"rapidspin": PackedStringArray("9E"),
+&"rest": PackedStringArray("9M"),
+&"roost": PackedStringArray("9E"),
+&"sleeptalk": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"surf": PackedStringArray("9M"),
+&"swift": PackedStringArray("9M"),
+&"takedown": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"watergun": PackedStringArray("9L1", "9S0"),
+&"waterpledge": PackedStringArray("9M"),
+&"whirlpool": PackedStringArray("9M"),
+&"wingattack": PackedStringArray("9L10"),
+&"workup": PackedStringArray("9L7")
+})
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 9.0,
+"ivs": {
+"atk": 20.0,
+"def": 20.0,
+"hp": 20.0,
+"spa": 29.0,
+"spd": 20.0,
+"spe": 20.0
+},
+"level": 5.0,
+"moves": ["pound", "watergun"],
+"nature": "Serious",
+"pokeball": "pokeball"
+}]
+}
+pokemon_go = {
+"encounters": ["wild", "noshiny"]
+}
+pending_callbacks = PackedStringArray()
+id = &"quaxly"
+name = "Quaxly"
+num = 912
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

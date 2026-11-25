@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://bcrgddyuv03ll"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_ipbbt"]
+[ext_resource type="Script" uid="uid://dq51yamjwd5in" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/ganlonberry.gd" id="2_723rv"]
+
+[resource]
+script = ExtResource("2_723rv")
+is_berry = true
+natural_gift_power = 100
+natural_gift_type = "Ice"
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"ganlonberry"
+name = "Ganlon Berry"
+num = 202
+gen = 3
+extra = {
+"spritenum": 158.0
+}
+key_order = {
+"naturalGift": PackedStringArray("basePower", "type")
+}
+raw_keys = PackedStringArray("name", "spritenum", "isBerry", "naturalGift", "num", "gen")

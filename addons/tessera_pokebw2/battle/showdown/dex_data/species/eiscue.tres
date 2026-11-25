@@ -1,0 +1,103 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://c68ldvplvjb27"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_37jyk"]
+[ext_resource type="Resource" uid="uid://8ug60q4lfth3" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/iceface.tres" id="2_gr83w"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_ivfvu"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_m760y"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_8qg3d"]
+[ext_resource type="Resource" uid="uid://cylqdwwk6dpp5" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ice.tres" id="6_msibw"]
+
+[resource]
+script = ExtResource("4_m760y")
+types = Array[ExtResource("5_8qg3d")]([ExtResource("6_msibw")])
+base_stats = Dictionary[String, int]({
+"atk": 80,
+"def": 110,
+"hp": 75,
+"spa": 65,
+"spd": 90,
+"spe": 50
+})
+abilities = Dictionary[String, ExtResource("1_37jyk")]({
+"0": ExtResource("2_gr83w")
+})
+weight_kg = 89.0
+height_m = 1.4
+color = "Blue"
+egg_groups = PackedStringArray("Water 1", "Field")
+tags = PackedStringArray()
+base_forme = "Ice"
+other_formes = PackedStringArray("Eiscue-Noice")
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"agility": PackedStringArray("9M", "8M"),
+&"amnesia": PackedStringArray("9M", "9L30", "8M", "8L30"),
+&"aquaring": PackedStringArray("9E", "8E"),
+&"attract": PackedStringArray("8M"),
+&"auroraveil": PackedStringArray("9L48", "8L48"),
+&"avalanche": PackedStringArray("9M", "8M"),
+&"bellydrum": PackedStringArray("9E", "8E"),
+&"blizzard": PackedStringArray("9M", "9L60", "8M", "8L60"),
+&"bodyslam": PackedStringArray("9M"),
+&"brine": PackedStringArray("8M"),
+&"chillingwater": PackedStringArray("9M"),
+&"dive": PackedStringArray("8M"),
+&"doubleedge": PackedStringArray("9M", "9E", "8E"),
+&"endure": PackedStringArray("9M", "8M"),
+&"facade": PackedStringArray("9M", "8M"),
+&"featherdance": PackedStringArray("9M"),
+&"flipturn": PackedStringArray("9M"),
+&"freezedry": PackedStringArray("9L36", "8L36"),
+&"gigaimpact": PackedStringArray("9M"),
+&"hail": PackedStringArray("8M", "8L42"),
+&"headbutt": PackedStringArray("9L24", "8L24"),
+&"headsmash": PackedStringArray("9E", "8E"),
+&"hydropump": PackedStringArray("9M", "8M"),
+&"hyperbeam": PackedStringArray("9M"),
+&"icebeam": PackedStringArray("9M", "8M"),
+&"icepunch": PackedStringArray("9M", "8M"),
+&"icespinner": PackedStringArray("9M"),
+&"iciclecrash": PackedStringArray("9E", "8E"),
+&"iciclespear": PackedStringArray("9M", "8M"),
+&"icywind": PackedStringArray("9M", "9L18", "8M", "8L18"),
+&"irondefense": PackedStringArray("9M", "8M"),
+&"ironhead": PackedStringArray("9M", "8M"),
+&"liquidation": PackedStringArray("9M", "8M"),
+&"mist": PackedStringArray("9L6", "8L6"),
+&"powdersnow": PackedStringArray("9L1", "8L1"),
+&"protect": PackedStringArray("9M", "8M"),
+&"raindance": PackedStringArray("9M"),
+&"reflect": PackedStringArray("9M", "8M"),
+&"rest": PackedStringArray("9M", "8M"),
+&"reversal": PackedStringArray("9M", "8M"),
+&"round": PackedStringArray("8M"),
+&"sleeptalk": PackedStringArray("9M", "8M"),
+&"snore": PackedStringArray("8M"),
+&"snowscape": PackedStringArray("9M", "9L42"),
+&"soak": PackedStringArray("9E", "8E"),
+&"substitute": PackedStringArray("9M", "8M"),
+&"surf": PackedStringArray("9M", "9L54", "8M", "8L54"),
+&"tackle": PackedStringArray("9L1", "8L1"),
+&"takedown": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"waterfall": PackedStringArray("9M", "8M"),
+&"waterpulse": PackedStringArray("9M"),
+&"weatherball": PackedStringArray("9M", "9L12", "8M", "8L12"),
+&"whirlpool": PackedStringArray("9M", "8M"),
+&"zenheadbutt": PackedStringArray("9M", "8M")
+})
+pending_callbacks = PackedStringArray()
+id = &"eiscue"
+name = "Eiscue"
+num = 875
+extra = {
+"formeOrder": ["Eiscue", "Eiscue-Noice"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "otherFormes", "formeOrder")

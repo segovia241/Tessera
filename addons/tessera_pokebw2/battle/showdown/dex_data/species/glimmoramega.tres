@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://b27kpk45u8au6"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_jx05g"]
+[ext_resource type="Resource" uid="uid://chk8dkqaa84f" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/adaptability.tres" id="2_0gqd7"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_md5de"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_04jk7"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_owuko"]
+[ext_resource type="Resource" uid="uid://qtfhbj888h38" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/rock.tres" id="6_qesdv"]
+[ext_resource type="Resource" uid="uid://djv7ix2q8hu25" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/poison.tres" id="7_5eipa"]
+
+[resource]
+script = ExtResource("4_04jk7")
+types = Array[ExtResource("5_owuko")]([ExtResource("6_qesdv"), ExtResource("7_5eipa")])
+base_stats = Dictionary[String, int]({
+"atk": 90,
+"def": 105,
+"hp": 83,
+"spa": 150,
+"spd": 96,
+"spe": 101
+})
+abilities = Dictionary[String, ExtResource("1_jx05g")]({
+"0": ExtResource("2_0gqd7")
+})
+weight_kg = 77.0
+height_m = 2.8
+color = "Blue"
+egg_groups = PackedStringArray("Mineral")
+tags = PackedStringArray()
+base_species = "Glimmora"
+forme = "Mega"
+other_formes = PackedStringArray()
+required_item = "Glimmoranite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"glimmoramega"
+name = "Glimmora-Mega"
+num = 970
+is_nonstandard = "Future"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

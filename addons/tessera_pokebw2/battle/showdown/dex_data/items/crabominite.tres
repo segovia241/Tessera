@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://dblju7c1n5kfw"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_j1a5c"]
+[ext_resource type="Script" uid="uid://cqku57wfqs6b6" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/crabominite.gd" id="2_w2qy3"]
+
+[resource]
+script = ExtResource("2_w2qy3")
+mega_stone = Dictionary[String, String]({
+"Crabominable": "Crabominable-Mega"
+})
+item_user = PackedStringArray("Crabominable")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"crabominite"
+name = "Crabominite"
+num = 2644
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 507.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

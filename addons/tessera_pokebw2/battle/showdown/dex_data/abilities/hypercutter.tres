@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://dvhwp016t56a2"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_atkxm"]
+[ext_resource type="Script" uid="uid://upvv2cki2wj3" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/hypercutter.gd" id="2_r1jwi"]
+
+[resource]
+script = ExtResource("2_r1jwi")
+rating = 1.5
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"hypercutter"
+name = "Hyper Cutter"
+num = 52
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

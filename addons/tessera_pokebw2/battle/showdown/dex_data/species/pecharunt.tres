@@ -1,0 +1,90 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dsr27v7u6qgwp"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_5er2x"]
+[ext_resource type="Resource" uid="uid://fx3ewwy551wv" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/poisonpuppeteer.tres" id="2_52adr"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_l0u27"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_uerni"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_mfmfq"]
+[ext_resource type="Resource" uid="uid://djv7ix2q8hu25" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/poison.tres" id="6_d3aqo"]
+[ext_resource type="Resource" uid="uid://c4sneim2i7yoj" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ghost.tres" id="7_m1m3x"]
+
+[resource]
+script = ExtResource("4_uerni")
+types = Array[ExtResource("5_mfmfq")]([ExtResource("6_d3aqo"), ExtResource("7_m1m3x")])
+base_stats = Dictionary[String, int]({
+"atk": 88,
+"def": 160,
+"hp": 88,
+"spa": 88,
+"spd": 88,
+"spe": 88
+})
+abilities = Dictionary[String, ExtResource("1_5er2x")]({
+"0": ExtResource("2_52adr")
+})
+weight_kg = 0.3
+height_m = 0.3
+color = "Purple"
+gender = "N"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Mythical")
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "OU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "UUBL"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acidspray": PackedStringArray("9M"),
+&"astonish": PackedStringArray("9L1"),
+&"curse": PackedStringArray("9M"),
+&"defensecurl": PackedStringArray("9L1"),
+&"destinybond": PackedStringArray("9L16"),
+&"endure": PackedStringArray("9M"),
+&"faketears": PackedStringArray("9M", "9L24"),
+&"foulplay": PackedStringArray("9M"),
+&"gunkshot": PackedStringArray("9M"),
+&"hex": PackedStringArray("9M"),
+&"imprison": PackedStringArray("9M"),
+&"malignantchain": PackedStringArray("9L48", "9S0"),
+&"meanlook": PackedStringArray("9L1"),
+&"memento": PackedStringArray("9L1"),
+&"nastyplot": PackedStringArray("9M", "9L64", "9S0"),
+&"nightshade": PackedStringArray("9M"),
+&"partingshot": PackedStringArray("9L32"),
+&"phantomforce": PackedStringArray("9M"),
+&"poisongas": PackedStringArray("9L1"),
+&"poltergeist": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"recover": PackedStringArray("9L72"),
+&"rest": PackedStringArray("9M"),
+&"rollout": PackedStringArray("9L1"),
+&"shadowball": PackedStringArray("9M", "9L40", "9S0"),
+&"sleeptalk": PackedStringArray("9M"),
+&"sludgebomb": PackedStringArray("9M"),
+&"sludgewave": PackedStringArray("9M"),
+&"smog": PackedStringArray("9L1"),
+&"spite": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"toxic": PackedStringArray("9M", "9L56", "9S0"),
+&"venoshock": PackedStringArray("9M"),
+&"withdraw": PackedStringArray("9L8")
+})
+learnset_data = {
+"eventData": [{
+"generation": 9.0,
+"level": 88.0,
+"moves": ["nastyplot", "toxic", "malignantchain", "shadowball"],
+"nature": "Timid"
+}],
+"eventOnly": true
+}
+pending_callbacks = PackedStringArray()
+id = &"pecharunt"
+name = "Pecharunt"
+num = 1025
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

@@ -1,0 +1,51 @@
+[gd_resource type="Resource" format=3 uid="uid://c3pdrvvvmckj3"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_ytv8p"]
+[ext_resource type="Script" uid="uid://cnu5vtnrmfxkm" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_condition.gd" id="2_nicdj"]
+[ext_resource type="Script" uid="uid://da2kgaxhfnksj" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/uproar.gd" id="3_kahc6"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="4_5ulql"]
+[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="5_b3pmp"]
+
+[sub_resource type="Resource" id="Resource_7bw1k"]
+script = ExtResource("2_nicdj")
+duration = 3
+event_priorities = Dictionary[StringName, int]({
+&"onResidualOrder": 28,
+&"onResidualSubOrder": 1
+})
+event_constants = Dictionary[StringName, Variant]({
+&"onLockMove": "uproar"
+})
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onResidualOrder", "onResidualSubOrder", "onLockMove")
+
+[sub_resource type="Resource" id="Resource_n0crb"]
+script = ExtResource("4_5ulql")
+volatile_status = "uproar"
+
+[resource]
+script = ExtResource("3_kahc6")
+type = ExtResource("5_b3pmp")
+category = "Special"
+base_power = 90
+pp = 10
+target = "randomNormal"
+flags = PackedStringArray("protect", "mirror", "sound", "bypasssub", "metronome", "nosleeptalk", "failinstruct")
+self_effect = SubResource("Resource_n0crb")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_7bw1k")
+pending_callbacks = PackedStringArray()
+id = &"uproar"
+name = "Uproar"
+num = 253
+extra = {
+"contestType": "Cute"
+}
+key_order = {
+"condition": PackedStringArray("duration", "onResidualOrder", "onResidualSubOrder", "onLockMove"),
+"flags": PackedStringArray("protect", "mirror", "sound", "bypasssub", "metronome", "nosleeptalk", "failinstruct")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "self", "condition", "target", "type", "contestType")

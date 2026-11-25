@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dx8fy5p7owpk0"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_fmybi"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_move.gd" id="2_3gq2l"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_8vbqb"]
+[ext_resource type="Resource" uid="uid://bi524mpaytgem" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fighting.tres" id="4_h0k2m"]
+
+[resource]
+script = ExtResource("2_3gq2l")
+type = ExtResource("4_h0k2m")
+category = "Physical"
+pp = 20
+flags = PackedStringArray("contact", "protect", "mirror", "nonsky", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+max_move_power = 75
+pending_callbacks = PackedStringArray()
+id = &"seismictoss"
+name = "Seismic Toss"
+num = 69
+extra = {
+"contestType": "Tough",
+"damage": "level"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "nonsky", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "damage", "category", "name", "pp", "priority", "flags", "target", "type", "maxMove", "contestType")

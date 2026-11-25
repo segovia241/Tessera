@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://dkj4k2ig7lf0p"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_uj1vt"]
+[ext_resource type="Script" uid="uid://cbsnr7fhwa1xn" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/electricmemory.gd" id="2_6rxpm"]
+
+[resource]
+script = ExtResource("2_6rxpm")
+item_user = PackedStringArray("Silvally-Electric")
+forced_forme = "Silvally-Electric"
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"electricmemory"
+name = "Electric Memory"
+num = 915
+gen = 7
+is_nonstandard = "Past"
+extra = {
+"onMemory": "Electric",
+"spritenum": 679.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onMemory", "forcedForme", "itemUser", "num", "gen", "isNonstandard")

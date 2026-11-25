@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dp0nhmewj4jn3"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_a5i8y"]
+[ext_resource type="Resource" uid="uid://du5n5wbl77q8v" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/swarm.tres" id="2_78262"]
+[ext_resource type="Resource" uid="uid://dumjk1faub2ld" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/compoundeyes.tres" id="3_y1uqf"]
+[ext_resource type="Resource" uid="uid://chcp83cjay2ua" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/telepathy.tres" id="4_r60nr"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_a7hc1"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_u7yky"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_xmsab"]
+[ext_resource type="Resource" uid="uid://ql41jrc0kgi3" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/bug.tres" id="8_lk8we"]
+
+[resource]
+script = ExtResource("6_u7yky")
+types = Array[ExtResource("7_xmsab")]([ExtResource("8_lk8we")])
+base_stats = Dictionary[String, int]({
+"atk": 20,
+"def": 20,
+"hp": 25,
+"spa": 25,
+"spd": 45,
+"spe": 45
+})
+abilities = Dictionary[String, ExtResource("1_a5i8y")]({
+"0": ExtResource("2_78262"),
+"1": ExtResource("3_y1uqf"),
+"H": ExtResource("4_r60nr")
+})
+weight_kg = 8.0
+height_m = 0.4
+color = "Blue"
+egg_groups = PackedStringArray("Bug")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Dottler")
+tier = "Illegal"
+nat_dex_tier = "LC"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"infestation": PackedStringArray("8E"),
+&"recover": PackedStringArray("8E"),
+&"stickyweb": PackedStringArray("8E"),
+&"strugglebug": PackedStringArray("8L1"),
+&"supersonic": PackedStringArray("8E")
+})
+pending_callbacks = PackedStringArray()
+id = &"blipbug"
+name = "Blipbug"
+num = 824
+is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3 uid="uid://dot1xms3ggwf6"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_logvh"]
+[ext_resource type="Script" uid="uid://dy8irmf7kg1xy" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/eruption.gd" id="2_0f2wm"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_qldn8"]
+[ext_resource type="Resource" uid="uid://d2fiovyegy75i" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fire.tres" id="4_avr7d"]
+
+[resource]
+script = ExtResource("2_0f2wm")
+type = ExtResource("4_avr7d")
+category = "Special"
+base_power = 150
+target = "allAdjacentFoes"
+flags = PackedStringArray("protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"eruption"
+name = "Eruption"
+num = 284
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

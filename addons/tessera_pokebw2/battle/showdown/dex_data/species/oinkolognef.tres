@@ -1,0 +1,104 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://b87it4mbm1r0p"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_6v1db"]
+[ext_resource type="Resource" uid="uid://c623y0t72anvt" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/aromaveil.tres" id="2_b0vr5"]
+[ext_resource type="Resource" uid="uid://c7b1wiuk45jbi" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/gluttony.tres" id="3_1vmxm"]
+[ext_resource type="Resource" uid="uid://bq2tunrn8cfeh" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/thickfat.tres" id="4_3eem3"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_5u0au"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_64843"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_eu46x"]
+[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="8_8u4b3"]
+
+[resource]
+script = ExtResource("6_64843")
+types = Array[ExtResource("7_eu46x")]([ExtResource("8_8u4b3")])
+base_stats = Dictionary[String, int]({
+"atk": 90,
+"def": 70,
+"hp": 115,
+"spa": 59,
+"spd": 90,
+"spe": 65
+})
+abilities = Dictionary[String, ExtResource("1_6v1db")]({
+"0": ExtResource("2_b0vr5"),
+"1": ExtResource("3_1vmxm"),
+"H": ExtResource("4_3eem3")
+})
+weight_kg = 120.0
+height_m = 1.0
+color = "Brown"
+gender = "F"
+egg_groups = PackedStringArray("Field")
+tags = PackedStringArray()
+base_species = "Oinkologne"
+forme = "F"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Lechonk"
+evos = PackedStringArray()
+evo_level = 18
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"belch": PackedStringArray("9L51"),
+&"bodypress": PackedStringArray("9M"),
+&"bodyslam": PackedStringArray("9M"),
+&"bulldoze": PackedStringArray("9M"),
+&"bulletseed": PackedStringArray("9M"),
+&"chillingwater": PackedStringArray("9M"),
+&"covet": PackedStringArray("9L12"),
+&"curse": PackedStringArray("9M"),
+&"dig": PackedStringArray("9M", "9L15"),
+&"disarmingvoice": PackedStringArray("9M", "9L3"),
+&"doubleedge": PackedStringArray("9M", "9L39"),
+&"earthpower": PackedStringArray("9M", "9L45"),
+&"echoedvoice": PackedStringArray("9L6"),
+&"endeavor": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"energyball": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"gigaimpact": PackedStringArray("9M"),
+&"headbutt": PackedStringArray("9L17"),
+&"helpinghand": PackedStringArray("9M"),
+&"highhorsepower": PackedStringArray("9M"),
+&"hyperbeam": PackedStringArray("9M"),
+&"hypervoice": PackedStringArray("9M"),
+&"ironhead": PackedStringArray("9M"),
+&"lashout": PackedStringArray("9M"),
+&"mudshot": PackedStringArray("9M", "9L9"),
+&"mudslap": PackedStringArray("9M"),
+&"playrough": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"raindance": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"seedbomb": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"stompingtantrum": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"sunnyday": PackedStringArray("9M"),
+&"superfang": PackedStringArray("9M"),
+&"tackle": PackedStringArray("9L1"),
+&"tailwhip": PackedStringArray("9L1"),
+&"takedown": PackedStringArray("9M", "9L28"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M"),
+&"trailblaze": PackedStringArray("9M"),
+&"uproar": PackedStringArray("9M", "9L34"),
+&"workup": PackedStringArray("9L30"),
+&"yawn": PackedStringArray("9L23"),
+&"zenheadbutt": PackedStringArray("9M")
+})
+pokemon_go = {
+"encounters": ["wild"]
+}
+pending_callbacks = PackedStringArray()
+id = &"oinkolognef"
+name = "Oinkologne-F"
+num = 916
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

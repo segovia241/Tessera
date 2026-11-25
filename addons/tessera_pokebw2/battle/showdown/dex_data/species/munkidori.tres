@@ -1,0 +1,113 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://c1ed26k64ip7y"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_mrwrq"]
+[ext_resource type="Resource" uid="uid://ley7s3yootly" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/toxicchain.tres" id="2_bdwng"]
+[ext_resource type="Resource" uid="uid://c2oh7evxgd8k4" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/frisk.tres" id="3_nmcv2"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_siomg"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_aplrx"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_ayvtq"]
+[ext_resource type="Resource" uid="uid://djv7ix2q8hu25" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/poison.tres" id="7_6x8xt"]
+[ext_resource type="Resource" uid="uid://blh3yf0emesjs" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/psychic.tres" id="8_1prq7"]
+
+[resource]
+script = ExtResource("5_aplrx")
+types = Array[ExtResource("6_ayvtq")]([ExtResource("7_6x8xt"), ExtResource("8_1prq7")])
+base_stats = Dictionary[String, int]({
+"atk": 75,
+"def": 66,
+"hp": 88,
+"spa": 130,
+"spd": 90,
+"spe": 106
+})
+abilities = Dictionary[String, ExtResource("1_mrwrq")]({
+"0": ExtResource("2_bdwng"),
+"H": ExtResource("3_nmcv2")
+})
+weight_kg = 12.2
+height_m = 1.0
+color = "Black"
+gender = "M"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Sub-Legendary")
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "NU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acidspray": PackedStringArray("9M"),
+&"batonpass": PackedStringArray("9M"),
+&"calmmind": PackedStringArray("9M"),
+&"clearsmog": PackedStringArray("9L24"),
+&"confuseray": PackedStringArray("9M"),
+&"confusion": PackedStringArray("9L1"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"fakeout": PackedStringArray("9L1"),
+&"flatter": PackedStringArray("9L1"),
+&"fling": PackedStringArray("9M"),
+&"focusblast": PackedStringArray("9M"),
+&"futuresight": PackedStringArray("9M", "9L64", "9S0"),
+&"gigaimpact": PackedStringArray("9M"),
+&"grassknot": PackedStringArray("9M"),
+&"gunkshot": PackedStringArray("9M"),
+&"helpinghand": PackedStringArray("9M", "9L8"),
+&"hex": PackedStringArray("9M"),
+&"hyperbeam": PackedStringArray("9M"),
+&"imprison": PackedStringArray("9M"),
+&"lashout": PackedStringArray("9M"),
+&"lightscreen": PackedStringArray("9M"),
+&"metronome": PackedStringArray("9M"),
+&"mudslap": PackedStringArray("9M"),
+&"nastyplot": PackedStringArray("9M", "9L56", "9S0"),
+&"nightshade": PackedStringArray("9M"),
+&"partingshot": PackedStringArray("9L72"),
+&"poisonjab": PackedStringArray("9M", "9L32"),
+&"poltergeist": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"psybeam": PackedStringArray("9M", "9L16"),
+&"psychic": PackedStringArray("9M", "9L40", "9S0"),
+&"psychicnoise": PackedStringArray("9M"),
+&"psychicterrain": PackedStringArray("9M"),
+&"psychup": PackedStringArray("9M"),
+&"psyshock": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"scratch": PackedStringArray("9L1"),
+&"shadowball": PackedStringArray("9M"),
+&"shadowclaw": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"sludgebomb": PackedStringArray("9M"),
+&"sludgewave": PackedStringArray("9M", "9L48", "9S0"),
+&"spite": PackedStringArray("9M"),
+&"storedpower": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"swift": PackedStringArray("9M"),
+&"taunt": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M"),
+&"toxic": PackedStringArray("9M"),
+&"trailblaze": PackedStringArray("9M"),
+&"trick": PackedStringArray("9M"),
+&"uproar": PackedStringArray("9M"),
+&"uturn": PackedStringArray("9M"),
+&"venoshock": PackedStringArray("9M")
+})
+learnset_data = {
+"eventData": [{
+"generation": 9.0,
+"level": 70.0,
+"moves": ["futuresight", "nastyplot", "sludgewave", "psychic"]
+}],
+"eventOnly": true
+}
+pending_callbacks = PackedStringArray()
+id = &"munkidori"
+name = "Munkidori"
+num = 1015
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

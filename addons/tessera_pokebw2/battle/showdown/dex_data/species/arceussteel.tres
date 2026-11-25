@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://kl7hup3n43x2"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_fsjtt"]
+[ext_resource type="Resource" uid="uid://djehrs8t5lspw" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/multitype.tres" id="2_xink4"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_o7747"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_iht6k"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_bvjq2"]
+[ext_resource type="Resource" uid="uid://cdx4kn38ce1xg" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/steel.tres" id="6_bmqcl"]
+
+[resource]
+script = ExtResource("4_iht6k")
+types = Array[ExtResource("5_bvjq2")]([ExtResource("6_bmqcl")])
+base_stats = Dictionary[String, int]({
+"atk": 120,
+"def": 120,
+"hp": 120,
+"spa": 120,
+"spd": 120,
+"spe": 120
+})
+abilities = Dictionary[String, ExtResource("1_fsjtt")]({
+"0": ExtResource("2_xink4")
+})
+weight_kg = 320.0
+height_m = 3.2
+color = "White"
+gender = "N"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray()
+base_species = "Arceus"
+forme = "Steel"
+other_formes = PackedStringArray()
+changes_from = "Arceus"
+required_items = PackedStringArray("Iron Plate", "Steelium Z")
+evos = PackedStringArray()
+learnset_data = {
+"eventOnly": true
+}
+pending_callbacks = PackedStringArray()
+id = &"arceussteel"
+name = "Arceus-Steel"
+num = 493
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItems", "changesFrom")

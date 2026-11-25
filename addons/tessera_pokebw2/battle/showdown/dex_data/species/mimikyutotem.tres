@@ -1,0 +1,122 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bdye6o536fse3"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_6u5dd"]
+[ext_resource type="Resource" uid="uid://moav2goilctb" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/disguise.tres" id="2_1ad5s"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_ynfuv"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_1vb0h"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_hhsre"]
+[ext_resource type="Resource" uid="uid://c4sneim2i7yoj" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ghost.tres" id="6_7bpof"]
+[ext_resource type="Resource" uid="uid://b587wlmgy0mmm" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fairy.tres" id="7_337w5"]
+
+[resource]
+script = ExtResource("4_1vb0h")
+types = Array[ExtResource("5_hhsre")]([ExtResource("6_7bpof"), ExtResource("7_337w5")])
+base_stats = Dictionary[String, int]({
+"atk": 90,
+"def": 80,
+"hp": 55,
+"spa": 50,
+"spd": 105,
+"spe": 96
+})
+abilities = Dictionary[String, ExtResource("1_6u5dd")]({
+"0": ExtResource("2_1ad5s")
+})
+weight_kg = 2.8
+height_m = 0.4
+color = "Yellow"
+egg_groups = PackedStringArray("Amorphous")
+tags = PackedStringArray("True Past")
+base_species = "Mimikyu"
+forme = "Totem"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"afteryou": PackedStringArray("7T"),
+&"astonish": PackedStringArray("7L1"),
+&"attract": PackedStringArray("7M"),
+&"babydolleyes": PackedStringArray("7L10"),
+&"bulkup": PackedStringArray("7M"),
+&"chargebeam": PackedStringArray("7M"),
+&"charm": PackedStringArray("7L28", "7S0"),
+&"confide": PackedStringArray("7M"),
+&"copycat": PackedStringArray("7L1"),
+&"covet": PackedStringArray("7T"),
+&"darkpulse": PackedStringArray("7M"),
+&"dazzlinggleam": PackedStringArray("7M"),
+&"doubleteam": PackedStringArray("7M", "7L5"),
+&"drainpunch": PackedStringArray("7T"),
+&"dreameater": PackedStringArray("7M"),
+&"embargo": PackedStringArray("7M"),
+&"facade": PackedStringArray("7M"),
+&"feintattack": PackedStringArray("7L23", "7S0"),
+&"fling": PackedStringArray("7M"),
+&"frustration": PackedStringArray("7M"),
+&"gigadrain": PackedStringArray("7T"),
+&"hiddenpower": PackedStringArray("7M"),
+&"honeclaws": PackedStringArray("7L41"),
+&"hyperbeam": PackedStringArray("7M"),
+&"infestation": PackedStringArray("7M"),
+&"lastresort": PackedStringArray("7T"),
+&"leechlife": PackedStringArray("7M"),
+&"lightscreen": PackedStringArray("7M"),
+&"magicroom": PackedStringArray("7T"),
+&"mimic": PackedStringArray("7L19"),
+&"painsplit": PackedStringArray("7T", "7L50"),
+&"payback": PackedStringArray("7M"),
+&"playrough": PackedStringArray("7L46"),
+&"protect": PackedStringArray("7M"),
+&"psychic": PackedStringArray("7M"),
+&"psychup": PackedStringArray("7M"),
+&"rest": PackedStringArray("7M"),
+&"return": PackedStringArray("7M"),
+&"round": PackedStringArray("7M"),
+&"safeguard": PackedStringArray("7M"),
+&"scratch": PackedStringArray("7L1"),
+&"shadowball": PackedStringArray("7M"),
+&"shadowclaw": PackedStringArray("7M", "7L37", "7S0"),
+&"shadowsneak": PackedStringArray("7L14"),
+&"slash": PackedStringArray("7L32", "7S0"),
+&"sleeptalk": PackedStringArray("7M"),
+&"snatch": PackedStringArray("7T"),
+&"snore": PackedStringArray("7T"),
+&"spite": PackedStringArray("7T"),
+&"splash": PackedStringArray("7L1"),
+&"substitute": PackedStringArray("7M"),
+&"swagger": PackedStringArray("7M"),
+&"swordsdance": PackedStringArray("7M"),
+&"taunt": PackedStringArray("7M"),
+&"telekinesis": PackedStringArray("7T"),
+&"thief": PackedStringArray("7M"),
+&"thunder": PackedStringArray("7M"),
+&"thunderbolt": PackedStringArray("7M"),
+&"thunderwave": PackedStringArray("7M"),
+&"toxic": PackedStringArray("7M"),
+&"trick": PackedStringArray("7T"),
+&"trickroom": PackedStringArray("7M"),
+&"willowisp": PackedStringArray("7M"),
+&"woodhammer": PackedStringArray("7L1"),
+&"workup": PackedStringArray("7M"),
+&"xscissor": PackedStringArray("7M")
+})
+learnset_data = {
+"eventData": [{
+"generation": 7.0,
+"level": 40.0,
+"moves": ["feintattack", "charm", "slash", "shadowclaw"],
+"perfectIVs": 3.0,
+"pokeball": "pokeball"
+}],
+"eventOnly": true
+}
+pending_callbacks = PackedStringArray()
+id = &"mimikyutotem"
+name = "Mimikyu-Totem"
+num = 778
+is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

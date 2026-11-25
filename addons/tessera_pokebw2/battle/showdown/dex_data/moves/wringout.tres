@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3 uid="uid://ctve16u3oy8lm"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_64qhi"]
+[ext_resource type="Script" uid="uid://x0nm6oo4n0a8" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/wringout.gd" id="2_2cjju"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_ayvlw"]
+[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="4_yelly"]
+
+[resource]
+script = ExtResource("2_2cjju")
+type = ExtResource("4_yelly")
+category = "Special"
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 190
+has_z_move_data = true
+max_move_power = 140
+pending_callbacks = PackedStringArray()
+id = &"wringout"
+name = "Wring Out"
+num = 378
+is_nonstandard = "Past"
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "target", "type", "zMove", "maxMove", "contestType")

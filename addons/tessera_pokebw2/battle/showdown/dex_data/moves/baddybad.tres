@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cq82itxjg6hd4"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_7hbge"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_move.gd" id="2_1rqyj"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_be421"]
+[ext_resource type="Resource" uid="uid://du5tkgs4k7mug" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dark.tres" id="4_ts0f5"]
+
+[sub_resource type="Resource" id="Resource_58n6q"]
+script = ExtResource("3_be421")
+side_condition = "reflect"
+
+[resource]
+script = ExtResource("2_1rqyj")
+type = ExtResource("4_ts0f5")
+category = "Special"
+base_power = 80
+accuracy = 95
+pp = 15
+flags = PackedStringArray("protect", "mirror")
+self_effect = SubResource("Resource_58n6q")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"baddybad"
+name = "Baddy Bad"
+num = 737
+is_nonstandard = "LGPE"
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "self", "target", "type", "contestType")

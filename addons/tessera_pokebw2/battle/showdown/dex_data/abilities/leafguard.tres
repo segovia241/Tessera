@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://b02pc8kp75x3t"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_dnjyp"]
+[ext_resource type="Script" uid="uid://ccjl4hvj5dqkp" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/leafguard.gd" id="2_k1v25"]
+
+[resource]
+script = ExtResource("2_k1v25")
+rating = 0.5
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"leafguard"
+name = "Leaf Guard"
+num = 102
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://b64u1fc6df1m8"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_qihg0"]
+[ext_resource type="Script" uid="uid://thlbkscwgb3u" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/sandveil.gd" id="2_tayvl"]
+
+[resource]
+script = ExtResource("2_tayvl")
+rating = 1.5
+flags = PackedStringArray("breakable")
+event_priorities = Dictionary[StringName, int]({
+&"onModifyAccuracyPriority": -1
+})
+pending_callbacks = PackedStringArray()
+id = &"sandveil"
+name = "Sand Veil"
+num = 8
+raw_keys = PackedStringArray("onModifyAccuracyPriority", "flags", "name", "rating", "num")

@@ -1,0 +1,33 @@
+[gd_resource type="Resource" format=3 uid="uid://ba1rqo3br5w8n"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_ve5yi"]
+[ext_resource type="Script" uid="uid://rvfdjkfukm8k" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/magnitude.gd" id="2_rm8c2"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_8topo"]
+[ext_resource type="Resource" uid="uid://bpooll0cndl3l" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ground.tres" id="4_k85if"]
+
+[resource]
+script = ExtResource("2_rm8c2")
+type = ExtResource("4_k85if")
+category = "Physical"
+pp = 30
+target = "allAdjacent"
+flags = PackedStringArray("protect", "mirror", "nonsky", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 140
+has_z_move_data = true
+max_move_power = 140
+pending_callbacks = PackedStringArray()
+id = &"magnitude"
+name = "Magnitude"
+num = 222
+is_nonstandard = "Past"
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "nonsky", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "target", "type", "zMove", "maxMove", "contestType")

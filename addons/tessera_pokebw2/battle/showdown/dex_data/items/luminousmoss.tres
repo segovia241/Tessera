@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://772kiat8f5x3"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_5i7vj"]
+[ext_resource type="Script" uid="uid://bkdil3xluv7n2" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/luminousmoss.gd" id="2_le24g"]
+
+[resource]
+script = ExtResource("2_le24g")
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray()
+boosts = Dictionary[String, int]({
+"spd": 1
+})
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"luminousmoss"
+name = "Luminous Moss"
+num = 648
+gen = 6
+extra = {
+"spritenum": 595.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "boosts", "num", "gen")

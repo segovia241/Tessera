@@ -1,0 +1,25 @@
+[gd_resource type="Resource" format=3 uid="uid://dtu1j2weiyqgw"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_mc1dq"]
+[ext_resource type="Script" uid="uid://r8oeywsxn86l" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/lashout.gd" id="2_kiton"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_vjgl7"]
+[ext_resource type="Resource" uid="uid://du5tkgs4k7mug" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dark.tres" id="4_hrhb3"]
+
+[resource]
+script = ExtResource("2_kiton")
+type = ExtResource("4_hrhb3")
+category = "Physical"
+base_power = 75
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"lashout"
+name = "Lash Out"
+num = 808
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type")

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3 uid="uid://6hfiy71cm75m"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_bb2ad"]
+[ext_resource type="Script" uid="uid://cg338f6hfayv8" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/overgrow.gd" id="2_63dc0"]
+
+[resource]
+script = ExtResource("2_63dc0")
+rating = 2.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifyAtkPriority": 5,
+&"onModifySpAPriority": 5
+})
+pending_callbacks = PackedStringArray()
+id = &"overgrow"
+name = "Overgrow"
+num = 65
+raw_keys = PackedStringArray("onModifyAtkPriority", "onModifySpAPriority", "flags", "name", "rating", "num")

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://c4v10712f1ire"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_ya12x"]
+[ext_resource type="Script" uid="uid://q4ulw83fbg0k" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/lustrousglobe.gd" id="2_w50bp"]
+
+[resource]
+script = ExtResource("2_w50bp")
+item_user = PackedStringArray("Palkia-Origin")
+forced_forme = "Palkia-Origin"
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 15
+})
+pending_callbacks = PackedStringArray()
+id = &"lustrousglobe"
+name = "Lustrous Globe"
+num = 1778
+gen = 8
+extra = {
+"spritenum": 742.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onBasePowerPriority", "forcedForme", "itemUser", "num", "gen")

@@ -3,8 +3,9 @@ extends TTest
 const APP_CSV: String = "res://app/i18n/app.csv"
 const RUNTIME_CSV: String = "res://addons/tessera_runtime/i18n/runtime.csv"
 const GAME_CSV: String = "res://templates/game_base/i18n/game.csv"
+const MODULE_CSVS: PackedStringArray = ["res://addons/tessera_pokebw2/i18n/pokebw2.csv"]
 const GAME_PROJECT: String = "res://templates/game_base/project.godot"
-const SCAN_ROOTS: PackedStringArray = ["res://app", "res://addons/tessera_runtime", "res://addons/tessera_ui", "res://templates"]
+const SCAN_ROOTS: PackedStringArray = ["res://app", "res://addons/tessera_runtime", "res://addons/tessera_ui", "res://templates", "res://addons/tessera_pokebw2"]
 
 var tables: Dictionary[String, Dictionary] = {}
 var headers: Dictionary[String, PackedStringArray] = {}
@@ -21,6 +22,8 @@ func run() -> void:
 	TProjectService.delete_dir(base_dir)
 	DirAccess.make_dir_recursive_absolute(base_dir)
 	for path: String in [APP_CSV, RUNTIME_CSV, GAME_CSV]:
+		_check_csv(path)
+	for path: String in _module_csvs():
 		_check_csv(path)
 	_check_cross_tables()
 	_check_registration()
@@ -78,6 +81,21 @@ func _placeholders(text: String) -> PackedStringArray:
 	return out
 
 
+func _module_csvs() -> PackedStringArray:
+	var out: PackedStringArray = PackedStringArray()
+	for path: String in MODULE_CSVS:
+		if FileAccess.file_exists(path):
+			out.append(path)
+	return out
+
+
+func _module_csv_for(path: String) -> String:
+	for csv: String in _module_csvs():
+		if path.begins_with(csv.get_base_dir().get_base_dir()):
+			return csv
+	return ""
+
+
 func _check_cross_tables() -> void:
 	var app_rows: Dictionary = tables.get(APP_CSV, {})
 	var runtime_rows: Dictionary = tables.get(RUNTIME_CSV, {})
@@ -90,11 +108,18 @@ func _check_cross_tables() -> void:
 	for key: String in game_rows:
 		check(key.begins_with("GAME_"), "game key %s uses GAME_" % key)
 	check_eq(headers.get(APP_CSV, PackedStringArray()), headers.get(RUNTIME_CSV, PackedStringArray()), "app and runtime have the same languages")
+	for csv: String in _module_csvs():
+		for key: String in tables.get(csv, {}):
+			check(not runtime_rows.has(key) and not app_rows.has(key) and not game_rows.has(key), "module key %s is only in %s" % [key, csv.get_file()])
+			check(not (key.begins_with("APP_") or key.begins_with("UI_") or key.begins_with("GAME_")), "module key %s has a module prefix" % key)
+		check_eq(headers.get(csv, PackedStringArray()), headers.get(RUNTIME_CSV, PackedStringArray()), "%s has the runtime's languages" % csv.get_file())
 
 
 func _check_registration() -> void:
 	var listed: PackedStringArray = ProjectSettings.get_setting(TLocale.SETTINGS_KEY, PackedStringArray())
-	for csv: String in [APP_CSV, RUNTIME_CSV, GAME_CSV]:
+	var all_csvs: PackedStringArray = PackedStringArray([APP_CSV, RUNTIME_CSV, GAME_CSV])
+	all_csvs.append_array(_module_csvs())
+	for csv: String in all_csvs:
 		var cfg: ConfigFile = ConfigFile.new()
 		check_eq(cfg.load(csv + ".import"), OK, "%s.import exists" % csv)
 		var dest: Array = cfg.get_value("deps", "dest_files", [])
@@ -107,6 +132,9 @@ func _check_registration() -> void:
 				check(ResourceLoader.exists(str(path)), "%s exists" % path)
 	for path: String in ["res://app/i18n/app.en.translation", "res://addons/tessera_runtime/i18n/runtime.en.translation"]:
 		check(listed.has(path), "project.godot registers %s" % path)
+	for csv: String in _module_csvs():
+		var module_translation: String = csv.get_basename() + ".en.translation"
+		check(listed.has(module_translation), "project.godot registers %s" % module_translation)
 	for path: String in listed:
 		check(not path.begins_with("res://templates/"), "the app does not register game translations (%s)" % path)
 	var game_project: ConfigFile = ConfigFile.new()
@@ -119,6 +147,9 @@ func _check_registration() -> void:
 
 
 func _allowed_tables(path: String) -> PackedStringArray:
+	var module_csv: String = _module_csv_for(path)
+	if not module_csv.is_empty():
+		return PackedStringArray([RUNTIME_CSV, module_csv])
 	if path.begins_with("res://addons/tessera_runtime/"):
 		return PackedStringArray([RUNTIME_CSV])
 	if path.begins_with("res://templates/"):

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://bc830cc1krfqa"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_30wx7"]
+[ext_resource type="Script" uid="uid://blianurbysogu" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/golurkite.gd" id="2_32k7l"]
+
+[resource]
+script = ExtResource("2_32k7l")
+mega_stone = Dictionary[String, String]({
+"Golurk": "Golurk-Mega"
+})
+item_user = PackedStringArray("Golurk")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"golurkite"
+name = "Golurkite"
+num = 2642
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 505.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

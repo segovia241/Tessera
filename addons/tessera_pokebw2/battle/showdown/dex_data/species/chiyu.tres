@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bxxewcrr8bimr"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_pylus"]
+[ext_resource type="Resource" uid="uid://c4h5f65e6oyam" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/beadsofruin.tres" id="2_afch8"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_bhewa"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_by3oa"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_xfw07"]
+[ext_resource type="Resource" uid="uid://du5tkgs4k7mug" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dark.tres" id="6_3p06r"]
+[ext_resource type="Resource" uid="uid://d2fiovyegy75i" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fire.tres" id="7_sapx4"]
+
+[resource]
+script = ExtResource("4_by3oa")
+types = Array[ExtResource("5_xfw07")]([ExtResource("6_3p06r"), ExtResource("7_sapx4")])
+base_stats = Dictionary[String, int]({
+"atk": 80,
+"def": 80,
+"hp": 55,
+"spa": 135,
+"spd": 120,
+"spe": 100
+})
+abilities = Dictionary[String, ExtResource("1_pylus")]({
+"0": ExtResource("2_afch8")
+})
+weight_kg = 4.9
+height_m = 0.4
+color = "Red"
+gender = "N"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Sub-Legendary")
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Uber"
+doubles_tier = "DOU"
+nat_dex_tier = "Uber"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"bounce": PackedStringArray("9L55", "9S0"),
+&"burningjealousy": PackedStringArray("9M"),
+&"confuseray": PackedStringArray("9M", "9L30"),
+&"crunch": PackedStringArray("9M"),
+&"darkpulse": PackedStringArray("9M", "9L40", "9S1"),
+&"ember": PackedStringArray("9L1"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"fireblast": PackedStringArray("9M"),
+&"firespin": PackedStringArray("9M"),
+&"flamecharge": PackedStringArray("9M", "9L20"),
+&"flamethrower": PackedStringArray("9M", "9S1"),
+&"flamewheel": PackedStringArray("9L5"),
+&"flareblitz": PackedStringArray("9M"),
+&"gigaimpact": PackedStringArray("9M"),
+&"heatwave": PackedStringArray("9M", "9S1"),
+&"hex": PackedStringArray("9M"),
+&"hyperbeam": PackedStringArray("9M"),
+&"incinerate": PackedStringArray("9L25"),
+&"inferno": PackedStringArray("9L65"),
+&"lashout": PackedStringArray("9M"),
+&"lavaplume": PackedStringArray("9L45", "9S0"),
+&"lightscreen": PackedStringArray("9M"),
+&"meanlook": PackedStringArray("9L1"),
+&"memento": PackedStringArray("9L70"),
+&"nastyplot": PackedStringArray("9M", "9L35"),
+&"overheat": PackedStringArray("9M", "9L75"),
+&"payback": PackedStringArray("9L10"),
+&"protect": PackedStringArray("9M"),
+&"psychic": PackedStringArray("9M"),
+&"reflect": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"ruination": PackedStringArray("9L50", "9S0"),
+&"scaryface": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"snarl": PackedStringArray("9M", "9S1"),
+&"spite": PackedStringArray("9M", "9L1"),
+&"substitute": PackedStringArray("9M"),
+&"sunnyday": PackedStringArray("9M"),
+&"swagger": PackedStringArray("9L60", "9S0"),
+&"takedown": PackedStringArray("9M"),
+&"taunt": PackedStringArray("9M"),
+&"temperflare": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"willowisp": PackedStringArray("9M", "9L15"),
+&"zenheadbutt": PackedStringArray("9M")
+})
+learnset_data = {
+"eventData": [{
+"generation": 9.0,
+"level": 60.0,
+"moves": ["lavaplume", "ruination", "bounce", "swagger"]
+}, {
+"generation": 9.0,
+"ivs": {
+"atk": 20.0,
+"def": 31.0,
+"hp": 31.0,
+"spa": 31.0,
+"spd": 31.0,
+"spe": 31.0
+},
+"level": 75.0,
+"moves": ["heatwave", "darkpulse", "snarl", "flamethrower"],
+"nature": "Modest",
+"pokeball": "cherishball",
+"shiny": true
+}],
+"eventOnly": true
+}
+pending_callbacks = PackedStringArray()
+id = &"chiyu"
+name = "Chi-Yu"
+num = 1004
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

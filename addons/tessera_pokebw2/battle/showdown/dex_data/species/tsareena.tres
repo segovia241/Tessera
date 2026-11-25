@@ -1,0 +1,133 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://2u0awwsewmeh"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_4ocqe"]
+[ext_resource type="Resource" uid="uid://b02pc8kp75x3t" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/leafguard.tres" id="2_e6bee"]
+[ext_resource type="Resource" uid="uid://enprwlivrbol" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/queenlymajesty.tres" id="3_pg440"]
+[ext_resource type="Resource" uid="uid://c6bg8mmjnvecb" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/sweetveil.tres" id="4_amvtl"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_dnsq3"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_al87w"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_tsrgb"]
+[ext_resource type="Resource" uid="uid://bducu4sfhe4ni" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/grass.tres" id="8_bag0y"]
+
+[resource]
+script = ExtResource("6_al87w")
+types = Array[ExtResource("7_tsrgb")]([ExtResource("8_bag0y")])
+base_stats = Dictionary[String, int]({
+"atk": 120,
+"def": 98,
+"hp": 72,
+"spa": 50,
+"spd": 98,
+"spe": 72
+})
+abilities = Dictionary[String, ExtResource("1_4ocqe")]({
+"0": ExtResource("2_e6bee"),
+"1": ExtResource("3_pg440"),
+"H": ExtResource("4_amvtl")
+})
+weight_kg = 21.4
+height_m = 1.2
+color = "Purple"
+gender = "F"
+egg_groups = PackedStringArray("Grass")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Steenee"
+evos = PackedStringArray()
+evo_type = "levelMove"
+evo_move = "Stomp"
+tier = "NU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acrobatics": PackedStringArray("9M", "8M", "7M"),
+&"aromatherapy": PackedStringArray("8L46", "7L41"),
+&"aromaticmist": PackedStringArray("9L40", "8L40", "7L33"),
+&"attract": PackedStringArray("8M", "7M"),
+&"bounce": PackedStringArray("8M", "7T"),
+&"bulletseed": PackedStringArray("9M"),
+&"captivate": PackedStringArray("7L37"),
+&"charm": PackedStringArray("9M", "8M"),
+&"confide": PackedStringArray("7M"),
+&"covet": PackedStringArray("7T"),
+&"dazzlinggleam": PackedStringArray("9M", "8M", "7M"),
+&"doubleslap": PackedStringArray("7L1"),
+&"doubleteam": PackedStringArray("7M"),
+&"drainingkiss": PackedStringArray("9M", "8M"),
+&"endeavor": PackedStringArray("9M", "7T"),
+&"endure": PackedStringArray("9M", "8M"),
+&"energyball": PackedStringArray("9M", "8M", "7M"),
+&"facade": PackedStringArray("9M", "8M", "7M"),
+&"flail": PackedStringArray("9L1", "8L1"),
+&"fling": PackedStringArray("9M", "8M", "7M"),
+&"frustration": PackedStringArray("7M"),
+&"gigadrain": PackedStringArray("9M", "8M", "7T"),
+&"gigaimpact": PackedStringArray("9M", "8M", "7M"),
+&"grassknot": PackedStringArray("9M", "8M", "7M"),
+&"grassyglide": PackedStringArray("9M", "8T"),
+&"grassyterrain": PackedStringArray("9M"),
+&"helpinghand": PackedStringArray("9M", "8M", "7T"),
+&"hiddenpower": PackedStringArray("7M"),
+&"highjumpkick": PackedStringArray("9L58", "8L58", "7L49"),
+&"hyperbeam": PackedStringArray("9M", "8M"),
+&"knockoff": PackedStringArray("9M", "7T"),
+&"laserfocus": PackedStringArray("7T"),
+&"leafstorm": PackedStringArray("9M", "9L46", "8M", "8L52", "7L45"),
+&"lightscreen": PackedStringArray("9M", "8M", "7M"),
+&"lowkick": PackedStringArray("9M", "8M", "7T"),
+&"lowsweep": PackedStringArray("9M", "8M", "7M"),
+&"magicalleaf": PackedStringArray("9M", "9L22", "8M", "8L22", "7L21"),
+&"megakick": PackedStringArray("8M"),
+&"naturepower": PackedStringArray("7M"),
+&"payback": PackedStringArray("8M", "7M"),
+&"petalblizzard": PackedStringArray("9M"),
+&"playnice": PackedStringArray("9L1", "8L1"),
+&"playrough": PackedStringArray("9M", "8M"),
+&"powerwhip": PackedStringArray("9L1", "8M", "8L1", "7L53"),
+&"protect": PackedStringArray("9M", "8M", "7M"),
+&"punishment": PackedStringArray("7L1"),
+&"rapidspin": PackedStringArray("9L1", "8L1", "7L1"),
+&"razorleaf": PackedStringArray("9L1", "8L1", "7L1"),
+&"reflect": PackedStringArray("9M", "8M", "7M"),
+&"rest": PackedStringArray("9M", "8M", "7M"),
+&"return": PackedStringArray("7M"),
+&"round": PackedStringArray("8M", "7M"),
+&"safeguard": PackedStringArray("8M", "7M"),
+&"seedbomb": PackedStringArray("9M", "8M", "7T"),
+&"sleeptalk": PackedStringArray("9M", "8M", "7M"),
+&"snore": PackedStringArray("8M", "7T"),
+&"solarbeam": PackedStringArray("9M", "8M", "7M"),
+&"solarblade": PackedStringArray("9M", "8M"),
+&"splash": PackedStringArray("9L1", "8L1", "7L1"),
+&"stomp": PackedStringArray("9L28", "8L28", "7L29"),
+&"substitute": PackedStringArray("9M", "8M", "7M"),
+&"sunnyday": PackedStringArray("9M", "8M", "7M"),
+&"swagger": PackedStringArray("9L1", "8L1", "7M", "7L1"),
+&"sweetscent": PackedStringArray("9L16", "8L16", "7L17"),
+&"swift": PackedStringArray("9M"),
+&"synthesis": PackedStringArray("7T"),
+&"takedown": PackedStringArray("9M"),
+&"taunt": PackedStringArray("9M", "8M"),
+&"teeterdance": PackedStringArray("9L34", "8L34", "7L25"),
+&"terablast": PackedStringArray("9M"),
+&"toxic": PackedStringArray("7M"),
+&"trailblaze": PackedStringArray("9M"),
+&"tripleaxel": PackedStringArray("9M", "8T"),
+&"tropkick": PackedStringArray("9L0", "8L0", "7L1"),
+&"uturn": PackedStringArray("9M", "8M", "7M"),
+&"worryseed": PackedStringArray("7T"),
+&"zenheadbutt": PackedStringArray("9M", "8M", "7T")
+})
+pokemon_go = {
+"encounters": ["wild"]
+}
+pending_callbacks = PackedStringArray()
+id = &"tsareena"
+name = "Tsareena"
+num = 763
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoMove", "eggGroups")

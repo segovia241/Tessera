@@ -1,0 +1,25 @@
+[gd_resource type="Resource" format=3 uid="uid://bqm5rxux0swwo"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_vjtck"]
+[ext_resource type="Script" uid="uid://6ir6v61qdo50" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/metalpowder.gd" id="2_g1q2w"]
+
+[resource]
+script = ExtResource("2_g1q2w")
+fling = {
+"basePower": 10.0
+}
+item_user = PackedStringArray("Ditto")
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifyDefPriority": 2
+})
+pending_callbacks = PackedStringArray()
+id = &"metalpowder"
+name = "Metal Powder"
+num = 257
+gen = 2
+is_nonstandard = "Past"
+extra = {
+"spritenum": 287.0
+}
+raw_keys = PackedStringArray("name", "fling", "spritenum", "onModifyDefPriority", "itemUser", "num", "gen", "isNonstandard")

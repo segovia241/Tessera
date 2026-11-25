@@ -1,0 +1,120 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://vuuki8pwehwh"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_71oyu"]
+[ext_resource type="Resource" uid="uid://bwb23a7rch2jp" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/runaway.tres" id="2_j1uhv"]
+[ext_resource type="Resource" uid="uid://chk8dkqaa84f" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/adaptability.tres" id="3_bwwu7"]
+[ext_resource type="Resource" uid="uid://bslfb0hjkk8p2" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/anticipation.tres" id="4_rpym7"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_sq1ij"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_su2xn"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_18xrr"]
+[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="8_xo17k"]
+
+[resource]
+script = ExtResource("6_su2xn")
+types = Array[ExtResource("7_18xrr")]([ExtResource("8_xo17k")])
+base_stats = Dictionary[String, int]({
+"atk": 75,
+"def": 70,
+"hp": 65,
+"spa": 65,
+"spd": 85,
+"spe": 75
+})
+abilities = Dictionary[String, ExtResource("1_71oyu")]({
+"0": ExtResource("2_j1uhv"),
+"1": ExtResource("3_bwwu7"),
+"H": ExtResource("4_rpym7")
+})
+weight_kg = 6.5
+height_m = 0.3
+color = "Brown"
+gender_ratio = Dictionary[String, float]({
+"F": 0.125,
+"M": 0.875
+})
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray()
+base_species = "Eevee"
+forme = "Starter"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"alluringvoice": PackedStringArray("9M"),
+&"babydolleyes": PackedStringArray("9L15"),
+&"baddybad": PackedStringArray("8V", "7T"),
+&"batonpass": PackedStringArray("9M", "9L35"),
+&"bite": PackedStringArray("9L25", "8V", "7L17"),
+&"bodyslam": PackedStringArray("9M"),
+&"bouncybubble": PackedStringArray("8V", "7T"),
+&"buzzybuzz": PackedStringArray("8V", "7T"),
+&"charm": PackedStringArray("9M", "9L45"),
+&"copycat": PackedStringArray("9L30"),
+&"covet": PackedStringArray("9L1"),
+&"curse": PackedStringArray("9M", "9E"),
+&"detect": PackedStringArray("9E"),
+&"dig": PackedStringArray("9M", "8V", "7M"),
+&"doubleedge": PackedStringArray("9M", "9L50", "8V", "7L28"),
+&"doublekick": PackedStringArray("9E", "8V", "7L10"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M", "8V", "7M"),
+&"faketears": PackedStringArray("9M"),
+&"flail": PackedStringArray("9E"),
+&"freezyfrost": PackedStringArray("8V", "7T"),
+&"glitzyglow": PackedStringArray("8V", "7T"),
+&"growl": PackedStringArray("9L1", "8V", "7L1", "7S0"),
+&"headbutt": PackedStringArray("8V", "7M"),
+&"helpinghand": PackedStringArray("9M", "9L1", "8V", "7M", "7L31"),
+&"hypervoice": PackedStringArray("9M"),
+&"irontail": PackedStringArray("8V", "7M"),
+&"lastresort": PackedStringArray("9L55"),
+&"mudslap": PackedStringArray("9M", "9E"),
+&"payday": PackedStringArray("8V", "7M"),
+&"protect": PackedStringArray("9M", "8V", "7M"),
+&"quickattack": PackedStringArray("9L10", "8V", "7L6"),
+&"raindance": PackedStringArray("9M"),
+&"reflect": PackedStringArray("8V", "7M"),
+&"rest": PackedStringArray("9M", "8V", "7M"),
+&"roar": PackedStringArray("9M"),
+&"sandattack": PackedStringArray("9L5", "8V", "7L14"),
+&"sappyseed": PackedStringArray("8V", "7T"),
+&"shadowball": PackedStringArray("9M", "8V", "7M"),
+&"sizzlyslide": PackedStringArray("8V", "7T"),
+&"sleeptalk": PackedStringArray("9M"),
+&"sparklyswirl": PackedStringArray("8V", "7T"),
+&"storedpower": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M", "8V", "7M"),
+&"sunnyday": PackedStringArray("9M"),
+&"swift": PackedStringArray("9M", "9L20", "8V", "7L21"),
+&"tackle": PackedStringArray("9L1", "8V", "7L1", "7S0"),
+&"tailwhip": PackedStringArray("9L1", "8V", "7L3", "7S0"),
+&"takedown": PackedStringArray("9M", "9L40", "8V", "7L24"),
+&"tickle": PackedStringArray("9E"),
+&"toxic": PackedStringArray("8V", "7M"),
+&"veeveevolley": PackedStringArray("8V", "7T"),
+&"weatherball": PackedStringArray("9M"),
+&"wish": PackedStringArray("9E"),
+&"yawn": PackedStringArray("9E")
+})
+learnset_data = {
+"eventData": [{
+"generation": 7.0,
+"level": 5.0,
+"moves": ["tackle", "tailwhip", "growl"],
+"perfectIVs": 6.0,
+"pokeball": "pokeball"
+}],
+"eventOnly": true
+}
+pending_callbacks = PackedStringArray()
+id = &"eeveestarter"
+name = "Eevee-Starter"
+num = 133
+is_nonstandard = "LGPE"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

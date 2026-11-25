@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dcc4i47flo4xj"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_o8eqj"]
+[ext_resource type="Resource" uid="uid://cw5koikty0ohe" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/sandspit.tres" id="2_3rrvp"]
+[ext_resource type="Resource" uid="uid://b6eph1win7esh" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/shedskin.tres" id="3_fklpa"]
+[ext_resource type="Resource" uid="uid://b64u1fc6df1m8" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/sandveil.tres" id="4_bfswi"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_d5qu0"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_34xif"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_c7nlc"]
+[ext_resource type="Resource" uid="uid://bpooll0cndl3l" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ground.tres" id="8_kw6cd"]
+
+[resource]
+script = ExtResource("6_34xif")
+types = Array[ExtResource("7_c7nlc")]([ExtResource("8_kw6cd")])
+base_stats = Dictionary[String, int]({
+"atk": 107,
+"def": 125,
+"hp": 72,
+"spa": 65,
+"spd": 70,
+"spe": 71
+})
+abilities = Dictionary[String, ExtResource("1_o8eqj")]({
+"0": ExtResource("2_3rrvp"),
+"1": ExtResource("3_fklpa"),
+"H": ExtResource("4_bfswi")
+})
+height_m = 22.0
+color = "Green"
+egg_groups = PackedStringArray("Field", "Dragon")
+tags = PackedStringArray()
+base_species = "Sandaconda"
+forme = "Gmax"
+other_formes = PackedStringArray()
+changes_from = "Sandaconda"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"sandacondagmax"
+name = "Sandaconda-Gmax"
+num = 844
+is_nonstandard = "Past"
+extra = {
+"placeholderFor": "Sandaconda"
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom", "placeholderFor")

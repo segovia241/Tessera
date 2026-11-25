@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://bslfb0hjkk8p2"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_xlf7s"]
+[ext_resource type="Script" uid="uid://4bwc7v0a2df3" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/anticipation.gd" id="2_e2qjl"]
+
+[resource]
+script = ExtResource("2_e2qjl")
+rating = 0.5
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"anticipation"
+name = "Anticipation"
+num = 107
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

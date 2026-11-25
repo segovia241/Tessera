@@ -1,0 +1,34 @@
+[gd_resource type="Resource" format=3 uid="uid://c3annr5o8vstl"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_0hmhe"]
+[ext_resource type="Script" uid="uid://c6j3so7na877o" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/recycle.gd" id="2_yive6"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_kyj6o"]
+[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="4_ps2v2"]
+
+[resource]
+script = ExtResource("2_yive6")
+type = ExtResource("4_ps2v2")
+accuracy = 0
+always_hits = true
+pp = 10
+target = "self"
+flags = PackedStringArray("snatch", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"spe": 2
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"recycle"
+name = "Recycle"
+num = 278
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("snatch", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

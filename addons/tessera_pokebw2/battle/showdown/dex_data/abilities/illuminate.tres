@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://buv4oplfrj520"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_qb281"]
+[ext_resource type="Script" uid="uid://jjvevcrslq3" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/illuminate.gd" id="2_r6mlb"]
+
+[resource]
+script = ExtResource("2_r6mlb")
+rating = 0.5
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"illuminate"
+name = "Illuminate"
+num = 35
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

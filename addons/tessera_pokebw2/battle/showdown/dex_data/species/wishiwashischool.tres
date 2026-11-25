@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dfluv73fq0au6"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_ro00b"]
+[ext_resource type="Resource" uid="uid://cbrbgx380pm2j" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/schooling.tres" id="2_8a0gq"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_xmuwt"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_dqs6h"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_wshtp"]
+[ext_resource type="Resource" uid="uid://c2p8kox43ps4h" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/water.tres" id="6_h07f8"]
+
+[resource]
+script = ExtResource("4_dqs6h")
+types = Array[ExtResource("5_wshtp")]([ExtResource("6_h07f8")])
+base_stats = Dictionary[String, int]({
+"atk": 140,
+"def": 130,
+"hp": 45,
+"spa": 140,
+"spd": 135,
+"spe": 30
+})
+abilities = Dictionary[String, ExtResource("1_ro00b")]({
+"0": ExtResource("2_8a0gq")
+})
+weight_kg = 78.6
+height_m = 8.2
+color = "Blue"
+egg_groups = PackedStringArray("Water 2")
+tags = PackedStringArray()
+base_species = "Wishiwashi"
+forme = "School"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+required_ability = "Schooling"
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"wishiwashischool"
+name = "Wishiwashi-School"
+num = 746
+is_nonstandard = "Past"
+extra = {
+"battleOnly": "Wishiwashi"
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredAbility", "battleOnly")

@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://c070xlpko1kpe"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_tjenl"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_move.gd" id="2_mxcn6"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_bggec"]
+[ext_resource type="Resource" uid="uid://blh3yf0emesjs" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/psychic.tres" id="4_jm2w7"]
+
+[sub_resource type="Resource" id="Resource_l3uet"]
+script = ExtResource("3_bggec")
+chance = 100
+self_boosts = Dictionary[String, int]({
+"spe": 1
+})
+
+[resource]
+script = ExtResource("2_mxcn6")
+type = ExtResource("4_jm2w7")
+category = "Special"
+base_power = 80
+pp = 10
+flags = PackedStringArray("protect", "mirror", "metronome")
+crit_ratio = 2
+secondaries = Array[ExtResource("3_bggec")]([SubResource("Resource_l3uet")])
+single_secondary = true
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"esperwing"
+name = "Esper Wing"
+num = 840
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "self")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "critRatio", "secondary", "target", "type")

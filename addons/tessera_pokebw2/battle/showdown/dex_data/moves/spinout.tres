@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://42m3qsouj16i"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_ivknp"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_move.gd" id="2_2yg2x"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_s0g32"]
+[ext_resource type="Resource" uid="uid://cdx4kn38ce1xg" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/steel.tres" id="4_m4so7"]
+
+[sub_resource type="Resource" id="Resource_y6r8q"]
+script = ExtResource("3_s0g32")
+boosts = Dictionary[String, int]({
+"spe": -2
+})
+
+[resource]
+script = ExtResource("2_2yg2x")
+type = ExtResource("4_m4so7")
+category = "Physical"
+base_power = 100
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+self_effect = SubResource("Resource_y6r8q")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"spinout"
+name = "Spin Out"
+num = 859
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "self", "target", "type")

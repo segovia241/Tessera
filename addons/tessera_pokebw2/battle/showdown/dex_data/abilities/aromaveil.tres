@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://c623y0t72anvt"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_i5ow8"]
+[ext_resource type="Script" uid="uid://se1tsm8dv081" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/aromaveil.gd" id="2_xlul6"]
+
+[resource]
+script = ExtResource("2_xlul6")
+rating = 2.0
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"aromaveil"
+name = "Aroma Veil"
+num = 165
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

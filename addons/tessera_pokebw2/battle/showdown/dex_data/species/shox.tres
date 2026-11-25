@@ -1,0 +1,122 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://b2eqog6lpjfbd"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_6rnwj"]
+[ext_resource type="Resource" uid="uid://ff6xhlvgdc21" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/electromorphosis.tres" id="2_ftld0"]
+[ext_resource type="Resource" uid="uid://dcx4guo58j4km" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/stickyhold.tres" id="3_fjycb"]
+[ext_resource type="Resource" uid="uid://bdxqjejf3delo" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/cudchew.tres" id="4_eej65"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_842ut"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_yu57e"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_vokbs"]
+[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="8_8ismd"]
+[ext_resource type="Resource" uid="uid://dhsnxtccnfi7j" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/electric.tres" id="9_mgjph"]
+
+[resource]
+script = ExtResource("6_yu57e")
+types = Array[ExtResource("7_vokbs")]([ExtResource("8_8ismd"), ExtResource("9_mgjph")])
+base_stats = Dictionary[String, int]({
+"atk": 55,
+"def": 87,
+"hp": 136,
+"spa": 108,
+"spd": 108,
+"spe": 56
+})
+abilities = Dictionary[String, ExtResource("1_6rnwj")]({
+"0": ExtResource("2_ftld0"),
+"1": ExtResource("3_fjycb"),
+"H": ExtResource("4_eej65")
+})
+weight_kg = 99.9
+height_m = 3.0
+color = "Brown"
+egg_groups = PackedStringArray("Field")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Flox"
+evos = PackedStringArray()
+evo_level = 34
+tier = "CAP"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"blizzard": PackedStringArray("9M"),
+&"bodyslam": PackedStringArray("9M"),
+&"bulldoze": PackedStringArray("9M"),
+&"charge": PackedStringArray("9M", "9L15"),
+&"chargebeam": PackedStringArray("9M"),
+&"charm": PackedStringArray("9M", "9L1"),
+&"dig": PackedStringArray("9M"),
+&"disarmingvoice": PackedStringArray("9M"),
+&"discharge": PackedStringArray("9L44"),
+&"doubleedge": PackedStringArray("9M", "9L58"),
+&"earthpower": PackedStringArray("9M"),
+&"earthquake": PackedStringArray("9M"),
+&"eerieimpulse": PackedStringArray("9M"),
+&"electricterrain": PackedStringArray("9M"),
+&"electroball": PackedStringArray("9M"),
+&"electroweb": PackedStringArray("9M"),
+&"endeavor": PackedStringArray("9M", "9E"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"gigaimpact": PackedStringArray("9M"),
+&"glare": PackedStringArray("9E"),
+&"growl": PackedStringArray("9L1"),
+&"headbutt": PackedStringArray("9L20"),
+&"helpinghand": PackedStringArray("9M"),
+&"highhorsepower": PackedStringArray("9M"),
+&"hornattack": PackedStringArray("9L1"),
+&"hyperbeam": PackedStringArray("9M"),
+&"hypervoice": PackedStringArray("9M"),
+&"icebeam": PackedStringArray("9M"),
+&"icywind": PackedStringArray("9M"),
+&"ironhead": PackedStringArray("9M"),
+&"knockoff": PackedStringArray("9M"),
+&"milkdrink": PackedStringArray("9L30"),
+&"mudshot": PackedStringArray("9M"),
+&"mudslap": PackedStringArray("9M"),
+&"nuzzle": PackedStringArray("9E"),
+&"playrough": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"raindance": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"rockslide": PackedStringArray("9M"),
+&"rocktomb": PackedStringArray("9M"),
+&"scaryface": PackedStringArray("9M", "9L51"),
+&"seedbomb": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"smartstrike": PackedStringArray("9M"),
+&"spark": PackedStringArray("9L25"),
+&"spitup": PackedStringArray("9E"),
+&"stockpile": PackedStringArray("9E"),
+&"stompingtantrum": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"sunnyday": PackedStringArray("9M"),
+&"supercellslam": PackedStringArray("9M"),
+&"superfang": PackedStringArray("9M"),
+&"swallow": PackedStringArray("9E"),
+&"tackle": PackedStringArray("9L1"),
+&"takedown": PackedStringArray("9M", "9L37"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M"),
+&"throatchop": PackedStringArray("9M"),
+&"thunder": PackedStringArray("9M"),
+&"thunderbolt": PackedStringArray("9M"),
+&"thundershock": PackedStringArray("9L1"),
+&"thunderwave": PackedStringArray("9M", "9L1"),
+&"trailblaze": PackedStringArray("9M"),
+&"uproar": PackedStringArray("9M"),
+&"voltswitch": PackedStringArray("9M"),
+&"wildcharge": PackedStringArray("9M"),
+&"zapcannon": PackedStringArray("9L65"),
+&"zenheadbutt": PackedStringArray("9M")
+})
+pending_callbacks = PackedStringArray()
+id = &"shox"
+name = "Shox"
+num = -77
+gen = 9
+is_nonstandard = "CAP"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "gen")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://dpgaakvp4magx"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_lbxn8"]
+[ext_resource type="Script" uid="uid://735md11c1wc8" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/mirrorarmor.gd" id="2_r15h6"]
+
+[resource]
+script = ExtResource("2_r15h6")
+rating = 2.0
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"mirrorarmor"
+name = "Mirror Armor"
+num = 240
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

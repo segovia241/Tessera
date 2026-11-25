@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3 uid="uid://j2kfar5s6l46"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_tcaca"]
+[ext_resource type="Script" uid="uid://c6y3h046gwdus" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/refrigerate.gd" id="2_cl0jf"]
+
+[resource]
+script = ExtResource("2_cl0jf")
+rating = 4.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 23,
+&"onModifyTypePriority": -1
+})
+pending_callbacks = PackedStringArray()
+id = &"refrigerate"
+name = "Refrigerate"
+num = 174
+raw_keys = PackedStringArray("onModifyTypePriority", "onBasePowerPriority", "flags", "name", "rating", "num")

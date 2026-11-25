@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://cjwe1h26loevb"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_bpt5u"]
+[ext_resource type="Script" uid="uid://dtnwsjgivp0os" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_item.gd" id="2_mbo22"]
+
+[resource]
+script = ExtResource("2_mbo22")
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"syrupyapple"
+name = "Syrupy Apple"
+num = 2402
+gen = 9
+extra = {
+"spritenum": 755.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen")

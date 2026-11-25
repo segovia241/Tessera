@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://b0j4a7bv2h5gh"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_14bc6"]
+[ext_resource type="Script" uid="uid://dleeftwj6t1sb" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/windrider.gd" id="2_movtp"]
+
+[resource]
+script = ExtResource("2_movtp")
+rating = 3.5
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"windrider"
+name = "Wind Rider"
+num = 274
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

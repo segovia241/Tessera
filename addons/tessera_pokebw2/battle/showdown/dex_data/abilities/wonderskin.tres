@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://bss214igsc3qa"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_msmp3"]
+[ext_resource type="Script" uid="uid://cgda3ckmhfbaj" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/wonderskin.gd" id="2_mdcxb"]
+
+[resource]
+script = ExtResource("2_mdcxb")
+rating = 2.0
+flags = PackedStringArray("breakable")
+event_priorities = Dictionary[StringName, int]({
+&"onModifyAccuracyPriority": 10
+})
+pending_callbacks = PackedStringArray()
+id = &"wonderskin"
+name = "Wonder Skin"
+num = 147
+raw_keys = PackedStringArray("onModifyAccuracyPriority", "flags", "name", "rating", "num")

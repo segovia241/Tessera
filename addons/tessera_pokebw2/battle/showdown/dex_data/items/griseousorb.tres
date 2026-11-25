@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://wjo3nx7s4vq1"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_p6jh8"]
+[ext_resource type="Script" uid="uid://ct0aaslj2sijy" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/griseousorb.gd" id="2_3a4iy"]
+
+[resource]
+script = ExtResource("2_3a4iy")
+fling = {
+"basePower": 60.0
+}
+item_user = PackedStringArray("Giratina")
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 15
+})
+pending_callbacks = PackedStringArray()
+id = &"griseousorb"
+name = "Griseous Orb"
+num = 112
+gen = 4
+extra = {
+"spritenum": 180.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onBasePowerPriority", "itemUser", "num", "gen")

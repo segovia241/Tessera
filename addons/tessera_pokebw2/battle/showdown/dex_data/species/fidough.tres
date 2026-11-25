@@ -1,0 +1,104 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dfjmjapkgyp3c"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_f42fv"]
+[ext_resource type="Resource" uid="uid://cpj06auu42aqe" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/owntempo.tres" id="2_etbpy"]
+[ext_resource type="Resource" uid="uid://c75puf8ebsa00" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/klutz.tres" id="3_q2des"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_sn1o4"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_7qsqc"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_ap4mh"]
+[ext_resource type="Resource" uid="uid://b587wlmgy0mmm" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fairy.tres" id="7_ugpej"]
+
+[resource]
+script = ExtResource("5_7qsqc")
+types = Array[ExtResource("6_ap4mh")]([ExtResource("7_ugpej")])
+base_stats = Dictionary[String, int]({
+"atk": 55,
+"def": 70,
+"hp": 37,
+"spa": 30,
+"spd": 55,
+"spe": 65
+})
+abilities = Dictionary[String, ExtResource("1_f42fv")]({
+"0": ExtResource("2_etbpy"),
+"H": ExtResource("3_q2des")
+})
+weight_kg = 10.9
+height_m = 0.3
+color = "Yellow"
+egg_groups = PackedStringArray("Field", "Mineral")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Dachsbun")
+tier = "LC"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"agility": PackedStringArray("9M"),
+&"alluringvoice": PackedStringArray("9M"),
+&"babydolleyes": PackedStringArray("9L15"),
+&"batonpass": PackedStringArray("9M", "9L26"),
+&"bite": PackedStringArray("9L11"),
+&"bodyslam": PackedStringArray("9M"),
+&"charm": PackedStringArray("9M", "9L36", "9S0"),
+&"copycat": PackedStringArray("9E"),
+&"covet": PackedStringArray("9L8"),
+&"crunch": PackedStringArray("9M", "9L40"),
+&"dazzlinggleam": PackedStringArray("9M"),
+&"dig": PackedStringArray("9M"),
+&"doubleedge": PackedStringArray("9M", "9L33"),
+&"endeavor": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"firefang": PackedStringArray("9M"),
+&"growl": PackedStringArray("9L1"),
+&"helpinghand": PackedStringArray("9M"),
+&"howl": PackedStringArray("9E"),
+&"icefang": PackedStringArray("9M"),
+&"lastresort": PackedStringArray("9L45"),
+&"lick": PackedStringArray("9L3", "9S0"),
+&"mistyterrain": PackedStringArray("9M"),
+&"mudshot": PackedStringArray("9M"),
+&"mudslap": PackedStringArray("9M"),
+&"playrough": PackedStringArray("9M", "9L18", "9S0"),
+&"protect": PackedStringArray("9M"),
+&"psychicfangs": PackedStringArray("9M"),
+&"psychup": PackedStringArray("9M"),
+&"raindance": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"roar": PackedStringArray("9M", "9L30"),
+&"sleeptalk": PackedStringArray("9M"),
+&"snarl": PackedStringArray("9M"),
+&"stompingtantrum": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"sunnyday": PackedStringArray("9M"),
+&"sweetscent": PackedStringArray("9E"),
+&"tackle": PackedStringArray("9L1"),
+&"tailwhip": PackedStringArray("9L6", "9S0"),
+&"takedown": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thunderfang": PackedStringArray("9M"),
+&"trailblaze": PackedStringArray("9M"),
+&"wish": PackedStringArray("9E"),
+&"workup": PackedStringArray("9L22"),
+&"yawn": PackedStringArray("9E")
+})
+learnset_data = {
+"eventData": [{
+"generation": 9.0,
+"level": 5.0,
+"moves": ["playrough", "charm", "lick", "tailwhip"],
+"pokeball": "cherishball"
+}]
+}
+pokemon_go = {
+"encounters": ["wild", "noshiny"]
+}
+pending_callbacks = PackedStringArray()
+id = &"fidough"
+name = "Fidough"
+num = 926
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

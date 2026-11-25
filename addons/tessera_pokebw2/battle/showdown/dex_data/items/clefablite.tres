@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://c8st6sbwse8q5"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_12u8j"]
+[ext_resource type="Script" uid="uid://bcip361dknjus" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/clefablite.gd" id="2_yhsem"]
+
+[resource]
+script = ExtResource("2_yhsem")
+mega_stone = Dictionary[String, String]({
+"Clefable": "Clefable-Mega"
+})
+item_user = PackedStringArray("Clefable")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"clefablite"
+name = "Clefablite"
+num = 2559
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 544.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

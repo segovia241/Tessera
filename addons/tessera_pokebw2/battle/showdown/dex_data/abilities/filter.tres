@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://dq56k1wvhrplw"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_j72eb"]
+[ext_resource type="Script" uid="uid://qmnlgpcegxie" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/filter.gd" id="2_cehiq"]
+
+[resource]
+script = ExtResource("2_cehiq")
+rating = 3.0
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"filter"
+name = "Filter"
+num = 111
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://cfe5h88xxhg4p"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_rfxxi"]
+[ext_resource type="Script" uid="uid://cwfaxudb7wkfj" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/scopelens.gd" id="2_57jkf"]
+
+[resource]
+script = ExtResource("2_57jkf")
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"scopelens"
+name = "Scope Lens"
+num = 232
+gen = 2
+extra = {
+"spritenum": 429.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen")

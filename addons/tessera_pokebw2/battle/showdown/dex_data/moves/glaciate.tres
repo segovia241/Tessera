@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://djsj1v0b4nc4k"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_ew8cc"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_move.gd" id="2_6jvu4"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_nytnr"]
+[ext_resource type="Resource" uid="uid://cylqdwwk6dpp5" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ice.tres" id="4_gl1xm"]
+
+[sub_resource type="Resource" id="Resource_yy8rb"]
+script = ExtResource("3_nytnr")
+chance = 100
+boosts = Dictionary[String, int]({
+"spe": -1
+})
+
+[resource]
+script = ExtResource("2_6jvu4")
+type = ExtResource("4_gl1xm")
+category = "Special"
+base_power = 65
+accuracy = 95
+pp = 10
+target = "allAdjacentFoes"
+flags = PackedStringArray("protect", "mirror", "metronome")
+secondaries = Array[ExtResource("3_nytnr")]([SubResource("Resource_yy8rb")])
+single_secondary = true
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"glaciate"
+name = "Glaciate"
+num = 549
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "boosts")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

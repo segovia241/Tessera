@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3 uid="uid://dimmb21rbbg7d"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_h6et7"]
+[ext_resource type="Script" uid="uid://c0qweuhe45id3" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/stancechange.gd" id="2_fmc3d"]
+
+[resource]
+script = ExtResource("2_fmc3d")
+rating = 4.0
+flags = PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap", "cantsuppress")
+event_priorities = Dictionary[StringName, int]({
+&"onModifyMovePriority": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"stancechange"
+name = "Stance Change"
+num = 176
+key_order = {
+"flags": PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap", "cantsuppress")
+}
+raw_keys = PackedStringArray("onModifyMovePriority", "flags", "name", "rating", "num")

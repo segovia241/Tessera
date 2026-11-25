@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://ley7s3yootly"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_31ulw"]
+[ext_resource type="Script" uid="uid://552tf32d3v1k" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/toxicchain.gd" id="2_kunab"]
+
+[resource]
+script = ExtResource("2_kunab")
+rating = 4.5
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"toxicchain"
+name = "Toxic Chain"
+num = 305
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

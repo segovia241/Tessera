@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3 uid="uid://biav5hinqjqpj"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_nwtqt"]
+[ext_resource type="Script" uid="uid://dtq1al7vdusdt" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/grassgem.gd" id="2_lteiq"]
+
+[resource]
+script = ExtResource("2_lteiq")
+is_gem = true
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"grassgem"
+name = "Grass Gem"
+num = 551
+gen = 5
+is_nonstandard = "Past"
+extra = {
+"spritenum": 172.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "isGem", "num", "gen", "isNonstandard")

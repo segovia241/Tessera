@@ -1,0 +1,97 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://b8s0ram4k2o5d"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_miet1"]
+[ext_resource type="Resource" uid="uid://djcje71yfre6o" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/hospitality.tres" id="2_hoqt4"]
+[ext_resource type="Resource" uid="uid://341mot3nmvpa" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/heatproof.tres" id="3_7208a"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_ic8rv"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_qab3e"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_gn7fu"]
+[ext_resource type="Resource" uid="uid://bducu4sfhe4ni" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/grass.tres" id="7_tyore"]
+[ext_resource type="Resource" uid="uid://c4sneim2i7yoj" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ghost.tres" id="8_1g6iw"]
+
+[resource]
+script = ExtResource("5_qab3e")
+types = Array[ExtResource("6_gn7fu")]([ExtResource("7_tyore"), ExtResource("8_1g6iw")])
+base_stats = Dictionary[String, int]({
+"atk": 60,
+"def": 106,
+"hp": 71,
+"spa": 121,
+"spd": 80,
+"spe": 70
+})
+abilities = Dictionary[String, ExtResource("1_miet1")]({
+"0": ExtResource("2_hoqt4"),
+"H": ExtResource("3_7208a")
+})
+weight_kg = 2.2
+height_m = 0.2
+color = "Green"
+gender = "N"
+egg_groups = PackedStringArray("Mineral", "Amorphous")
+tags = PackedStringArray()
+base_forme = "Unremarkable"
+other_formes = PackedStringArray("Sinistcha-Masterpiece")
+required_items = PackedStringArray()
+prevo = "Poltchageist"
+evos = PackedStringArray()
+evo_type = "useItem"
+evo_item = "Unremarkable Teacup"
+tier = "UU"
+doubles_tier = "DOU"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"absorb": PackedStringArray("9L6"),
+&"astonish": PackedStringArray("9L1"),
+&"calmmind": PackedStringArray("9M"),
+&"curse": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"energyball": PackedStringArray("9M"),
+&"foulplay": PackedStringArray("9M", "9L18"),
+&"gigadrain": PackedStringArray("9M"),
+&"grassyterrain": PackedStringArray("9M"),
+&"hex": PackedStringArray("9M", "9L30"),
+&"hyperbeam": PackedStringArray("9M"),
+&"imprison": PackedStringArray("9M"),
+&"irondefense": PackedStringArray("9M"),
+&"leafstorm": PackedStringArray("9M", "9L60"),
+&"lifedew": PackedStringArray("9L12"),
+&"magicalleaf": PackedStringArray("9M"),
+&"matchagotcha": PackedStringArray("9L0"),
+&"megadrain": PackedStringArray("9L24"),
+&"memento": PackedStringArray("9L54"),
+&"nastyplot": PackedStringArray("9M"),
+&"nightshade": PackedStringArray("9M"),
+&"painsplit": PackedStringArray("9M"),
+&"phantomforce": PackedStringArray("9M"),
+&"poltergeist": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"psychup": PackedStringArray("9M"),
+&"ragepowder": PackedStringArray("9L36"),
+&"reflect": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"scald": PackedStringArray("9M"),
+&"shadowball": PackedStringArray("9M", "9L48"),
+&"sleeptalk": PackedStringArray("9M"),
+&"solarbeam": PackedStringArray("9M"),
+&"spite": PackedStringArray("9M"),
+&"strengthsap": PackedStringArray("9L42"),
+&"stunspore": PackedStringArray("9L1"),
+&"substitute": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"trickroom": PackedStringArray("9M"),
+&"uproar": PackedStringArray("9M"),
+&"withdraw": PackedStringArray("9L1")
+})
+pending_callbacks = PackedStringArray()
+id = &"sinistcha"
+name = "Sinistcha"
+num = 1013
+extra = {
+"formeOrder": ["Sinistcha", "Sinistcha-Masterpiece"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups", "otherFormes", "formeOrder")

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://cjmf2gqofbj27"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_iverf"]
+[ext_resource type="Script" uid="uid://tly1r718vt0m" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/softsand.gd" id="2_fe4fj"]
+
+[resource]
+script = ExtResource("2_fe4fj")
+fling = {
+"basePower": 10.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 15
+})
+pending_callbacks = PackedStringArray()
+id = &"softsand"
+name = "Soft Sand"
+num = 237
+gen = 2
+extra = {
+"spritenum": 456.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onBasePowerPriority", "num", "gen")

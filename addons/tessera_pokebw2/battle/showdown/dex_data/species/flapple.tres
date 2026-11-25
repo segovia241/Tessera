@@ -1,0 +1,106 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cioofsf2yc2o6"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_de0n2"]
+[ext_resource type="Resource" uid="uid://dc46la1fp4hjc" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/ripen.tres" id="2_ecqfr"]
+[ext_resource type="Resource" uid="uid://c7b1wiuk45jbi" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/gluttony.tres" id="3_uxw5v"]
+[ext_resource type="Resource" uid="uid://gbuuj5w5w2ke" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/hustle.tres" id="4_kius0"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_xq2ll"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_5yje0"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_ya442"]
+[ext_resource type="Resource" uid="uid://bducu4sfhe4ni" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/grass.tres" id="8_k5326"]
+[ext_resource type="Resource" uid="uid://c7ivepvvs6sf7" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dragon.tres" id="9_qxn5b"]
+
+[resource]
+script = ExtResource("6_5yje0")
+types = Array[ExtResource("7_ya442")]([ExtResource("8_k5326"), ExtResource("9_qxn5b")])
+base_stats = Dictionary[String, int]({
+"atk": 110,
+"def": 80,
+"hp": 70,
+"spa": 95,
+"spd": 60,
+"spe": 70
+})
+abilities = Dictionary[String, ExtResource("1_de0n2")]({
+"0": ExtResource("2_ecqfr"),
+"1": ExtResource("3_uxw5v"),
+"H": ExtResource("4_kius0")
+})
+weight_kg = 1.0
+height_m = 0.3
+color = "Green"
+egg_groups = PackedStringArray("Grass", "Dragon")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+can_gigantamax = "G-Max Tartness"
+prevo = "Applin"
+evos = PackedStringArray()
+evo_type = "useItem"
+evo_item = "Tart Apple"
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acidspray": PackedStringArray("9M", "9L4", "8L4"),
+&"acrobatics": PackedStringArray("9M", "9L8", "8M", "8L8"),
+&"aerialace": PackedStringArray("9M"),
+&"airslash": PackedStringArray("9M", "8M"),
+&"astonish": PackedStringArray("9L1", "8L1"),
+&"attract": PackedStringArray("8M"),
+&"bulletseed": PackedStringArray("9M", "8M"),
+&"dracometeor": PackedStringArray("9M", "8T"),
+&"dragonbreath": PackedStringArray("9L20", "8L20"),
+&"dragondance": PackedStringArray("9M", "9L24", "8M", "8L24"),
+&"dragonpulse": PackedStringArray("9M", "9L28", "8M", "8L28"),
+&"dragonrush": PackedStringArray("9L44", "8L44"),
+&"dualwingbeat": PackedStringArray("9M", "8T"),
+&"endeavor": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M", "8M"),
+&"energyball": PackedStringArray("9M", "8M"),
+&"facade": PackedStringArray("9M", "8M"),
+&"fly": PackedStringArray("9M", "9L40", "8M", "8L40"),
+&"focusenergy": PackedStringArray("8M"),
+&"gigadrain": PackedStringArray("9M", "8M"),
+&"gigaimpact": PackedStringArray("9M", "8M"),
+&"grassknot": PackedStringArray("9M", "8M"),
+&"grassyglide": PackedStringArray("9M", "8T"),
+&"grassyterrain": PackedStringArray("9M"),
+&"gravapple": PackedStringArray("9L32", "8L32"),
+&"growth": PackedStringArray("9L1", "8L1"),
+&"heavyslam": PackedStringArray("9M", "8M"),
+&"hyperbeam": PackedStringArray("9M", "8M"),
+&"irondefense": PackedStringArray("9M", "9L36", "8M", "8L36"),
+&"leafstorm": PackedStringArray("9M"),
+&"leechseed": PackedStringArray("9L12", "8L12"),
+&"magicalleaf": PackedStringArray("9M"),
+&"outrage": PackedStringArray("9M", "8M"),
+&"pounce": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M", "9L16", "8M", "8L16"),
+&"recycle": PackedStringArray("9L1", "8L1"),
+&"rest": PackedStringArray("9M", "8M"),
+&"round": PackedStringArray("8M"),
+&"scaryface": PackedStringArray("9M", "8M"),
+&"seedbomb": PackedStringArray("9M", "8M"),
+&"sleeptalk": PackedStringArray("9M", "8M"),
+&"snore": PackedStringArray("8M"),
+&"solarbeam": PackedStringArray("9M", "8M"),
+&"substitute": PackedStringArray("9M", "8M"),
+&"sunnyday": PackedStringArray("9M", "8M"),
+&"takedown": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"trailblaze": PackedStringArray("9M"),
+&"twister": PackedStringArray("9L1", "8L1"),
+&"uturn": PackedStringArray("9M", "8M"),
+&"wingattack": PackedStringArray("9L0", "8L0"),
+&"withdraw": PackedStringArray("9L1", "8L1")
+})
+pending_callbacks = PackedStringArray()
+id = &"flapple"
+name = "Flapple"
+num = 841
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups", "canGigantamax")

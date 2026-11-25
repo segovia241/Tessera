@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://b4nosf4f7gw6o"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_efexw"]
+[ext_resource type="Script" uid="uid://dkye0ykj4gqoc" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/emboarite.gd" id="2_6ms3y"]
+
+[resource]
+script = ExtResource("2_6ms3y")
+mega_stone = Dictionary[String, String]({
+"Emboar": "Emboar-Mega"
+})
+item_user = PackedStringArray("Emboar")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"emboarite"
+name = "Emboarite"
+num = 2569
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 552.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

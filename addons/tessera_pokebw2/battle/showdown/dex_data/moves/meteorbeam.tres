@@ -1,0 +1,27 @@
+[gd_resource type="Resource" format=3 uid="uid://dd6y74t12u13r"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_w0jam"]
+[ext_resource type="Script" uid="uid://dqr88ai7nflj5" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/meteorbeam.gd" id="2_aoiig"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_b6v1v"]
+[ext_resource type="Resource" uid="uid://qtfhbj888h38" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/rock.tres" id="4_lvf70"]
+
+[resource]
+script = ExtResource("2_aoiig")
+type = ExtResource("4_lvf70")
+category = "Special"
+base_power = 120
+accuracy = 90
+pp = 10
+flags = PackedStringArray("charge", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"meteorbeam"
+name = "Meteor Beam"
+num = 800
+key_order = {
+"flags": PackedStringArray("charge", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type")

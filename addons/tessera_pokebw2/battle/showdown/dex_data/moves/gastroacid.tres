@@ -1,0 +1,39 @@
+[gd_resource type="Resource" format=3 uid="uid://b0t2jxoe78cso"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_r5ffe"]
+[ext_resource type="Script" uid="uid://cnu5vtnrmfxkm" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_condition.gd" id="2_0hi1m"]
+[ext_resource type="Script" uid="uid://diiov5cmu31bu" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/gastroacid.gd" id="3_awc2h"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="4_2qsxq"]
+[ext_resource type="Resource" uid="uid://djv7ix2q8hu25" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/poison.tres" id="5_64at6"]
+
+[sub_resource type="Resource" id="Resource_tceb1"]
+script = ExtResource("2_0hi1m")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray()
+
+[resource]
+script = ExtResource("3_awc2h")
+type = ExtResource("5_64at6")
+pp = 10
+flags = PackedStringArray("protect", "reflectable", "mirror", "allyanim", "metronome")
+volatile_status = "gastroacid"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_tceb1")
+z_move_boosts = Dictionary[String, int]({
+"spe": 1
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"gastroacid"
+name = "Gastro Acid"
+num = 380
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("protect", "reflectable", "mirror", "allyanim", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "volatileStatus", "condition", "target", "type", "zMove", "contestType")

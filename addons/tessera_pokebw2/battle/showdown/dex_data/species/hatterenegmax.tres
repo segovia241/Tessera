@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://ca1crt2d8hefx"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_3v6n5"]
+[ext_resource type="Resource" uid="uid://dfjqjy48st61d" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/healer.tres" id="2_rsxca"]
+[ext_resource type="Resource" uid="uid://bslfb0hjkk8p2" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/anticipation.tres" id="3_n0ehx"]
+[ext_resource type="Resource" uid="uid://owf7am43ehys" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/magicbounce.tres" id="4_jsw06"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_ul7sm"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_jgoyp"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_inyb8"]
+[ext_resource type="Resource" uid="uid://blh3yf0emesjs" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/psychic.tres" id="8_68who"]
+[ext_resource type="Resource" uid="uid://b587wlmgy0mmm" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fairy.tres" id="9_0k2b0"]
+
+[resource]
+script = ExtResource("6_jgoyp")
+types = Array[ExtResource("7_inyb8")]([ExtResource("8_68who"), ExtResource("9_0k2b0")])
+base_stats = Dictionary[String, int]({
+"atk": 90,
+"def": 95,
+"hp": 57,
+"spa": 136,
+"spd": 103,
+"spe": 29
+})
+abilities = Dictionary[String, ExtResource("1_3v6n5")]({
+"0": ExtResource("2_rsxca"),
+"1": ExtResource("3_n0ehx"),
+"H": ExtResource("4_jsw06")
+})
+height_m = 26.0
+color = "Pink"
+gender = "F"
+egg_groups = PackedStringArray("Fairy")
+tags = PackedStringArray()
+base_species = "Hatterene"
+forme = "Gmax"
+other_formes = PackedStringArray()
+changes_from = "Hatterene"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"hatterenegmax"
+name = "Hatterene-Gmax"
+num = 858
+is_nonstandard = "Past"
+extra = {
+"placeholderFor": "Hatterene"
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom", "placeholderFor")

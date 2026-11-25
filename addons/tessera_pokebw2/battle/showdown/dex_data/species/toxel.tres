@@ -1,0 +1,84 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bxlu3l7d6xhyr"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_22tdb"]
+[ext_resource type="Resource" uid="uid://ca3a7ac1t1xw5" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/rattled.tres" id="2_bv8v7"]
+[ext_resource type="Resource" uid="uid://b7tq4y642e0fl" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/static.tres" id="3_lofrl"]
+[ext_resource type="Resource" uid="uid://c75puf8ebsa00" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/klutz.tres" id="4_n5vpa"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_ydoju"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_eslon"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_ch5eq"]
+[ext_resource type="Resource" uid="uid://dhsnxtccnfi7j" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/electric.tres" id="8_xl5bc"]
+[ext_resource type="Resource" uid="uid://djv7ix2q8hu25" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/poison.tres" id="9_vddyg"]
+
+[resource]
+script = ExtResource("6_eslon")
+types = Array[ExtResource("7_ch5eq")]([ExtResource("8_xl5bc"), ExtResource("9_vddyg")])
+base_stats = Dictionary[String, int]({
+"atk": 38,
+"def": 35,
+"hp": 40,
+"spa": 54,
+"spd": 35,
+"spe": 40
+})
+abilities = Dictionary[String, ExtResource("1_22tdb")]({
+"0": ExtResource("2_bv8v7"),
+"1": ExtResource("3_lofrl"),
+"H": ExtResource("4_n5vpa")
+})
+weight_kg = 11.0
+height_m = 0.4
+color = "Purple"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Toxtricity", "Toxtricity-Low-Key")
+tier = "LC"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acid": PackedStringArray("9L1", "8L1", "8S0"),
+&"attract": PackedStringArray("8M"),
+&"belch": PackedStringArray("9L1", "8L1"),
+&"charm": PackedStringArray("9M"),
+&"encore": PackedStringArray("9M", "8M"),
+&"endeavor": PackedStringArray("9M", "9E", "8E"),
+&"endure": PackedStringArray("9M", "8M"),
+&"facade": PackedStringArray("9M", "8M"),
+&"flail": PackedStringArray("9L1", "8L1", "8S0"),
+&"growl": PackedStringArray("9L1", "8L1", "8S0"),
+&"metalsound": PackedStringArray("9M", "9E", "8E"),
+&"nuzzle": PackedStringArray("9L1", "8L1", "8S0"),
+&"poweruppunch": PackedStringArray("8E"),
+&"protect": PackedStringArray("9M", "8M"),
+&"rest": PackedStringArray("9M", "8M"),
+&"round": PackedStringArray("8M"),
+&"sleeptalk": PackedStringArray("9M", "8M"),
+&"snore": PackedStringArray("8M"),
+&"substitute": PackedStringArray("9M", "8M"),
+&"tearfullook": PackedStringArray("9L1", "8L1"),
+&"terablast": PackedStringArray("9M")
+})
+learnset_data = {
+"eventData": [{
+"generation": 8.0,
+"isHidden": true,
+"level": 1.0,
+"moves": ["nuzzle", "growl", "flail", "acid"],
+"pokeball": "luxuryball"
+}]
+}
+pokemon_go = {
+"encounters": ["egg"]
+}
+pending_callbacks = PackedStringArray()
+id = &"toxel"
+name = "Toxel"
+num = 848
+extra = {
+"canHatch": true
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups", "canHatch")

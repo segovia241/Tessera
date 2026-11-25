@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3 uid="uid://djssvm13hhaum"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_d4niy"]
+[ext_resource type="Script" uid="uid://d3nkmh64iud7n" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/pixilate.gd" id="2_tiyyk"]
+
+[resource]
+script = ExtResource("2_tiyyk")
+rating = 4.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 23,
+&"onModifyTypePriority": -1
+})
+pending_callbacks = PackedStringArray()
+id = &"pixilate"
+name = "Pixilate"
+num = 182
+raw_keys = PackedStringArray("onModifyTypePriority", "onBasePowerPriority", "flags", "name", "rating", "num")

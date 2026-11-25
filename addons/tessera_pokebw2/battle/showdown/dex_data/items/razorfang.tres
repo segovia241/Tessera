@@ -1,0 +1,28 @@
+[gd_resource type="Resource" format=3 uid="uid://lpufe1nbcu0j"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_lw130"]
+[ext_resource type="Script" uid="uid://r8vkctkg7um5" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/razorfang.gd" id="2_5owto"]
+
+[resource]
+script = ExtResource("2_5owto")
+fling = {
+"basePower": 30.0,
+"volatileStatus": "flinch"
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifyMovePriority": -1
+})
+pending_callbacks = PackedStringArray()
+id = &"razorfang"
+name = "Razor Fang"
+num = 327
+gen = 4
+extra = {
+"spritenum": 383.0
+}
+key_order = {
+"fling": PackedStringArray("basePower", "volatileStatus")
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onModifyMovePriority", "num", "gen")

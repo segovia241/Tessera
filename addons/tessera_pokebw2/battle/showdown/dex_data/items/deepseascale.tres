@@ -1,0 +1,25 @@
+[gd_resource type="Resource" format=3 uid="uid://b0nd6ssorhjj2"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_ek5kg"]
+[ext_resource type="Script" uid="uid://bjrci0adbfbkg" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/deepseascale.gd" id="2_kf5dl"]
+
+[resource]
+script = ExtResource("2_kf5dl")
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray("Clamperl")
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifySpDPriority": 2
+})
+pending_callbacks = PackedStringArray()
+id = &"deepseascale"
+name = "Deep Sea Scale"
+num = 227
+gen = 3
+is_nonstandard = "Past"
+extra = {
+"spritenum": 93.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onModifySpDPriority", "itemUser", "num", "gen", "isNonstandard")

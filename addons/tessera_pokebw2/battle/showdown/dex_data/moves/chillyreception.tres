@@ -1,0 +1,40 @@
+[gd_resource type="Resource" format=3 uid="uid://cvonnhwnlg4u5"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_1imx8"]
+[ext_resource type="Script" uid="uid://cnu5vtnrmfxkm" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_condition.gd" id="2_w5hb2"]
+[ext_resource type="Script" uid="uid://deqtxjxaj87c6" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/chillyreception.gd" id="3_77bij"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="4_yuood"]
+[ext_resource type="Resource" uid="uid://cylqdwwk6dpp5" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ice.tres" id="5_lowsj"]
+
+[sub_resource type="Resource" id="Resource_62nv6"]
+script = ExtResource("2_w5hb2")
+duration = 1
+event_priorities = Dictionary[StringName, int]({
+&"onBeforeMovePriority": 100
+})
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onBeforeMovePriority")
+
+[resource]
+script = ExtResource("3_77bij")
+type = ExtResource("5_lowsj")
+accuracy = 0
+always_hits = true
+pp = 10
+target = "all"
+flags = PackedStringArray()
+weather = "snowscape"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+self_switch = "true"
+condition = SubResource("Resource_62nv6")
+pending_callbacks = PackedStringArray()
+id = &"chillyreception"
+name = "Chilly Reception"
+num = 881
+key_order = {
+"condition": PackedStringArray("duration", "onBeforeMovePriority")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "weather", "selfSwitch", "condition", "target", "type")

@@ -1,0 +1,146 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://ctrc1o0co0ty"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_qr30t"]
+[ext_resource type="Resource" uid="uid://3ivjx55qshyi" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/soulheart.tres" id="2_545vp"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_u1ik4"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_xgslw"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_qt8j0"]
+[ext_resource type="Resource" uid="uid://cdx4kn38ce1xg" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/steel.tres" id="6_tkelq"]
+[ext_resource type="Resource" uid="uid://b587wlmgy0mmm" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fairy.tres" id="7_t3y0e"]
+
+[resource]
+script = ExtResource("4_xgslw")
+types = Array[ExtResource("5_qt8j0")]([ExtResource("6_tkelq"), ExtResource("7_t3y0e")])
+base_stats = Dictionary[String, int]({
+"atk": 95,
+"def": 115,
+"hp": 80,
+"spa": 130,
+"spd": 115,
+"spe": 65
+})
+abilities = Dictionary[String, ExtResource("1_qr30t")]({
+"0": ExtResource("2_545vp")
+})
+weight_kg = 80.5
+height_m = 1.0
+color = "Red"
+gender = "N"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray()
+base_species = "Magearna"
+forme = "Original"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+learnset = Dictionary[StringName, PackedStringArray]({
+&"agility": PackedStringArray("9M", "8M"),
+&"aurasphere": PackedStringArray("9M", "9L66", "8M", "8L66"),
+&"aurorabeam": PackedStringArray("9L36", "8L36"),
+&"batonpass": PackedStringArray("9M", "8M"),
+&"bodyslam": PackedStringArray("9M"),
+&"brickbreak": PackedStringArray("9M", "8M"),
+&"calmmind": PackedStringArray("9M", "8M"),
+&"chargebeam": PackedStringArray("9M"),
+&"confuseray": PackedStringArray("9M"),
+&"craftyshield": PackedStringArray("8L54"),
+&"dazzlinggleam": PackedStringArray("9M", "8M"),
+&"defensecurl": PackedStringArray("9L6", "8L6", "8S0"),
+&"disarmingvoice": PackedStringArray("9M"),
+&"drainingkiss": PackedStringArray("9M", "8M"),
+&"eerieimpulse": PackedStringArray("9M", "8M"),
+&"electroball": PackedStringArray("9M", "8M"),
+&"electroweb": PackedStringArray("9M", "8M"),
+&"encore": PackedStringArray("9M", "8M"),
+&"endure": PackedStringArray("9M", "8M"),
+&"energyball": PackedStringArray("9M", "8M"),
+&"facade": PackedStringArray("9M"),
+&"falseswipe": PackedStringArray("9M", "8M"),
+&"flashcannon": PackedStringArray("9M", "9L72", "8M", "8L72", "8S0"),
+&"fleurcannon": PackedStringArray("9L90", "8L90", "8S0"),
+&"focusblast": PackedStringArray("9M", "8M"),
+&"gearup": PackedStringArray("8L24"),
+&"gigaimpact": PackedStringArray("9M", "8M"),
+&"grassknot": PackedStringArray("9M", "8M"),
+&"gravity": PackedStringArray("9M"),
+&"guardswap": PackedStringArray("8M"),
+&"gyroball": PackedStringArray("9M", "9L1", "8M", "8L1"),
+&"heavyslam": PackedStringArray("9M"),
+&"helpinghand": PackedStringArray("9M", "9L1", "8M", "8L1"),
+&"hyperbeam": PackedStringArray("9M", "8M"),
+&"icebeam": PackedStringArray("9M", "8M"),
+&"icespinner": PackedStringArray("9M"),
+&"imprison": PackedStringArray("9M", "8M"),
+&"irondefense": PackedStringArray("9M", "9L18", "8M", "8L18"),
+&"ironhead": PackedStringArray("9M", "9L60", "8M", "8L60"),
+&"lightscreen": PackedStringArray("9M", "8M"),
+&"lockon": PackedStringArray("9L42"),
+&"magneticflux": PackedStringArray("9L24"),
+&"metalsound": PackedStringArray("9M"),
+&"mindreader": PackedStringArray("8L42"),
+&"mistyexplosion": PackedStringArray("9M", "8T"),
+&"mistyterrain": PackedStringArray("9M"),
+&"painsplit": PackedStringArray("9M", "9L78", "8L78"),
+&"playrough": PackedStringArray("9M"),
+&"powerswap": PackedStringArray("8M"),
+&"protect": PackedStringArray("9M", "8M"),
+&"psybeam": PackedStringArray("9M", "9L30", "8L30"),
+&"psychic": PackedStringArray("9M"),
+&"psyshock": PackedStringArray("9M"),
+&"reflect": PackedStringArray("9M", "8M"),
+&"rest": PackedStringArray("9M", "8M", "8S0"),
+&"rollout": PackedStringArray("9L12", "8L12"),
+&"round": PackedStringArray("8M"),
+&"selfdestruct": PackedStringArray("8M"),
+&"shadowball": PackedStringArray("9M", "8M"),
+&"shiftgear": PackedStringArray("9L48", "8L48"),
+&"skillswap": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"snore": PackedStringArray("8M"),
+&"snowscape": PackedStringArray("9M"),
+&"solarbeam": PackedStringArray("9M", "8M"),
+&"speedswap": PackedStringArray("8M"),
+&"spikes": PackedStringArray("9M"),
+&"steelbeam": PackedStringArray("9M", "8T"),
+&"steelroller": PackedStringArray("8T"),
+&"storedpower": PackedStringArray("9M", "8M"),
+&"substitute": PackedStringArray("9M", "8M"),
+&"sunnyday": PackedStringArray("9M"),
+&"swift": PackedStringArray("9M"),
+&"takedown": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thunderbolt": PackedStringArray("9M", "8M"),
+&"thunderwave": PackedStringArray("9M", "8M"),
+&"triattack": PackedStringArray("8M"),
+&"trick": PackedStringArray("9M", "9L54", "8M"),
+&"trickroom": PackedStringArray("9M", "8M"),
+&"voltswitch": PackedStringArray("9M", "8M"),
+&"zapcannon": PackedStringArray("9L84", "8L84"),
+&"zenheadbutt": PackedStringArray("9M", "8M")
+})
+learnset_data = {
+"eventData": [{
+"generation": 8.0,
+"ivs": {
+"atk": 30.0,
+"def": 30.0,
+"hp": 31.0,
+"spa": 31.0,
+"spd": 31.0,
+"spe": 0.0
+},
+"level": 50.0,
+"moves": ["fleurcannon", "flashcannon", "defensecurl", "rest"],
+"nature": "Mild",
+"pokeball": "cherishball"
+}],
+"eventOnly": true
+}
+pending_callbacks = PackedStringArray()
+id = &"magearnaoriginal"
+name = "Magearna-Original"
+num = 801
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

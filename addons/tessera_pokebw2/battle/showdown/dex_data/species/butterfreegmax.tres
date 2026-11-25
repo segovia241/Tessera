@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dvoq42cm6tepj"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_n448e"]
+[ext_resource type="Resource" uid="uid://dumjk1faub2ld" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/compoundeyes.tres" id="2_12aug"]
+[ext_resource type="Resource" uid="uid://c2runkte3nhql" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/tintedlens.tres" id="3_37ru2"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_p5slw"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_vtb3o"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_f6ue5"]
+[ext_resource type="Resource" uid="uid://ql41jrc0kgi3" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/bug.tres" id="7_26av0"]
+[ext_resource type="Resource" uid="uid://3tdpi2kmhuid" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/flying.tres" id="8_ilqmm"]
+
+[resource]
+script = ExtResource("5_vtb3o")
+types = Array[ExtResource("6_f6ue5")]([ExtResource("7_26av0"), ExtResource("8_ilqmm")])
+base_stats = Dictionary[String, int]({
+"atk": 45,
+"def": 50,
+"hp": 60,
+"spa": 90,
+"spd": 80,
+"spe": 70
+})
+abilities = Dictionary[String, ExtResource("1_n448e")]({
+"0": ExtResource("2_12aug"),
+"H": ExtResource("3_37ru2")
+})
+height_m = 17.0
+color = "White"
+egg_groups = PackedStringArray("Bug")
+tags = PackedStringArray()
+base_species = "Butterfree"
+forme = "Gmax"
+other_formes = PackedStringArray()
+changes_from = "Butterfree"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"butterfreegmax"
+name = "Butterfree-Gmax"
+num = 12
+is_nonstandard = "Past"
+extra = {
+"placeholderFor": "Butterfree"
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom", "placeholderFor")

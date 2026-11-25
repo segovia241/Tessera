@@ -1,0 +1,23 @@
+[gd_resource type="Resource" format=3 uid="uid://d3efqhha5p1j1"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_yuywg"]
+[ext_resource type="Script" uid="uid://d1f6cnhbsg304" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/zapplate.gd" id="2_ool74"]
+
+[resource]
+script = ExtResource("2_ool74")
+item_user = PackedStringArray()
+forced_forme = "Arceus-Electric"
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 15
+})
+pending_callbacks = PackedStringArray()
+id = &"zapplate"
+name = "Zap Plate"
+num = 300
+gen = 4
+extra = {
+"onPlate": "Electric",
+"spritenum": 572.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onPlate", "onBasePowerPriority", "forcedForme", "num", "gen")

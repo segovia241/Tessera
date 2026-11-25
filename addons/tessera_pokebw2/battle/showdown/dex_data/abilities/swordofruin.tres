@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://te1xoyjcfnrc"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_m23vv"]
+[ext_resource type="Script" uid="uid://bn80corfvqr6u" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/swordofruin.gd" id="2_taoko"]
+
+[resource]
+script = ExtResource("2_taoko")
+rating = 4.5
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"swordofruin"
+name = "Sword of Ruin"
+num = 285
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

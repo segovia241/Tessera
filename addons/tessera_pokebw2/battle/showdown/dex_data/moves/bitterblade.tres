@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bgx8r40svjeox"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_kq67w"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_move.gd" id="2_f8yb2"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_ggbm1"]
+[ext_resource type="Resource" uid="uid://d2fiovyegy75i" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fire.tres" id="4_7bnev"]
+
+[resource]
+script = ExtResource("2_f8yb2")
+type = ExtResource("4_7bnev")
+category = "Physical"
+base_power = 90
+pp = 10
+flags = PackedStringArray("contact", "protect", "mirror", "heal", "metronome", "slicing")
+drain = PackedInt32Array(1, 2)
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"bitterblade"
+name = "Bitter Blade"
+num = 891
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "heal", "metronome", "slicing")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "drain", "target", "type")

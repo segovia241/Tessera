@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://bhh17lopvyhit"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_lratx"]
+[ext_resource type="Script" uid="uid://gk13yqi54xin" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/chilanberry.gd" id="2_rofmv"]
+
+[resource]
+script = ExtResource("2_rofmv")
+is_berry = true
+natural_gift_power = 80
+natural_gift_type = "Normal"
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"chilanberry"
+name = "Chilan Berry"
+num = 200
+gen = 4
+extra = {
+"spritenum": 66.0
+}
+key_order = {
+"naturalGift": PackedStringArray("basePower", "type")
+}
+raw_keys = PackedStringArray("name", "spritenum", "isBerry", "naturalGift", "num", "gen")

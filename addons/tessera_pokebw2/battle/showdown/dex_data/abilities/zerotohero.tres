@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://bukbc6r2lr75y"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_opnel"]
+[ext_resource type="Script" uid="uid://bvl4rlnp2w0wk" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/zerotohero.gd" id="2_0570v"]
+
+[resource]
+script = ExtResource("2_0570v")
+rating = 5.0
+flags = PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap", "cantsuppress", "notransform")
+pending_callbacks = PackedStringArray()
+id = &"zerotohero"
+name = "Zero to Hero"
+num = 278
+key_order = {
+"flags": PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap", "cantsuppress", "notransform")
+}
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

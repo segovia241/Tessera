@@ -1,0 +1,30 @@
+[gd_resource type="Resource" format=3 uid="uid://bvfocololrkt8"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_ev68q"]
+[ext_resource type="Script" uid="uid://cumvlj6incy3i" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/wakeupslap.gd" id="2_gfyxk"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_thre8"]
+[ext_resource type="Resource" uid="uid://bi524mpaytgem" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fighting.tres" id="4_bj4ti"]
+
+[resource]
+script = ExtResource("2_gfyxk")
+type = ExtResource("4_bj4ti")
+category = "Physical"
+base_power = 70
+pp = 10
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"wakeupslap"
+name = "Wake-Up Slap"
+num = 358
+is_nonstandard = "Past"
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "target", "type", "contestType")

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3 uid="uid://ct1n04ys2vh3p"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_bpr0n"]
+[ext_resource type="Script" uid="uid://dhu5hjuxj57gx" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/splinteredstormshards.gd" id="2_axv58"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_afkx4"]
+[ext_resource type="Resource" uid="uid://qtfhbj888h38" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/rock.tres" id="4_djar2"]
+
+[resource]
+script = ExtResource("2_axv58")
+type = ExtResource("4_djar2")
+category = "Physical"
+base_power = 190
+accuracy = 0
+always_hits = true
+pp = 1
+flags = PackedStringArray()
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+is_z = true
+z_crystal = "lycaniumz"
+pending_callbacks = PackedStringArray()
+id = &"splinteredstormshards"
+name = "Splintered Stormshards"
+num = 727
+is_nonstandard = "Past"
+extra = {
+"contestType": "Cool"
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "isZ", "target", "type", "contestType")

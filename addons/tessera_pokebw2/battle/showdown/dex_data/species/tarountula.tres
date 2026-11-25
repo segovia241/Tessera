@@ -1,0 +1,89 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://qufyd1uxrvti"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_wmjae"]
+[ext_resource type="Resource" uid="uid://dgohqg8xkopjh" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/insomnia.tres" id="2_hdvcr"]
+[ext_resource type="Resource" uid="uid://bbhtkbr1f8usj" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/stakeout.tres" id="3_y3bhx"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_2djmv"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_lo7sj"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_mcvcl"]
+[ext_resource type="Resource" uid="uid://ql41jrc0kgi3" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/bug.tres" id="7_hx2w8"]
+
+[resource]
+script = ExtResource("5_lo7sj")
+types = Array[ExtResource("6_mcvcl")]([ExtResource("7_hx2w8")])
+base_stats = Dictionary[String, int]({
+"atk": 41,
+"def": 45,
+"hp": 35,
+"spa": 29,
+"spd": 40,
+"spe": 20
+})
+abilities = Dictionary[String, ExtResource("1_wmjae")]({
+"0": ExtResource("2_hdvcr"),
+"H": ExtResource("3_y3bhx")
+})
+weight_kg = 4.0
+height_m = 0.3
+color = "White"
+egg_groups = PackedStringArray("Bug")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Spidops")
+tier = "LC"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"assurance": PackedStringArray("9L8"),
+&"block": PackedStringArray("9L18"),
+&"bodyslam": PackedStringArray("9M"),
+&"bugbite": PackedStringArray("9M", "9L14"),
+&"bugbuzz": PackedStringArray("9M"),
+&"bulletseed": PackedStringArray("9M"),
+&"circlethrow": PackedStringArray("9L36"),
+&"counter": PackedStringArray("9L22"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"falseswipe": PackedStringArray("9M"),
+&"feint": PackedStringArray("9L11"),
+&"firstimpression": PackedStringArray("9E"),
+&"gastroacid": PackedStringArray("9L33"),
+&"gigadrain": PackedStringArray("9M"),
+&"grassknot": PackedStringArray("9M"),
+&"headbutt": PackedStringArray("9L25"),
+&"knockoff": PackedStringArray("9M"),
+&"leechlife": PackedStringArray("9M"),
+&"lunge": PackedStringArray("9M", "9E"),
+&"memento": PackedStringArray("9E"),
+&"poisonjab": PackedStringArray("9M"),
+&"pounce": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"raindance": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"shadowclaw": PackedStringArray("9M"),
+&"skittersmack": PackedStringArray("9M", "9L44"),
+&"sleeptalk": PackedStringArray("9M"),
+&"spikes": PackedStringArray("9M"),
+&"stickyweb": PackedStringArray("9L29"),
+&"stringshot": PackedStringArray("9L1"),
+&"strugglebug": PackedStringArray("9M", "9L5"),
+&"substitute": PackedStringArray("9M"),
+&"suckerpunch": PackedStringArray("9E"),
+&"sunnyday": PackedStringArray("9M"),
+&"tackle": PackedStringArray("9L1"),
+&"takedown": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M"),
+&"throatchop": PackedStringArray("9M", "9L40"),
+&"toxicspikes": PackedStringArray("9M"),
+&"trailblaze": PackedStringArray("9M"),
+&"xscissor": PackedStringArray("9M")
+})
+pending_callbacks = PackedStringArray()
+id = &"tarountula"
+name = "Tarountula"
+num = 917
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

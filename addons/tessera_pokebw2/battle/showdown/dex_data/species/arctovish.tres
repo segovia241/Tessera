@@ -1,0 +1,107 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://nqkbqcp2fauf"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_dr0xx"]
+[ext_resource type="Resource" uid="uid://d23mey6cuqxuy" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/waterabsorb.tres" id="2_v5yb0"]
+[ext_resource type="Resource" uid="uid://bgjyt1hl8rcrs" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/icebody.tres" id="3_kky5s"]
+[ext_resource type="Resource" uid="uid://fojy5xqedclt" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/slushrush.tres" id="4_vifj5"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_3r468"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_134wr"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_04dck"]
+[ext_resource type="Resource" uid="uid://c2p8kox43ps4h" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/water.tres" id="8_u668l"]
+[ext_resource type="Resource" uid="uid://cylqdwwk6dpp5" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ice.tres" id="9_s78on"]
+
+[resource]
+script = ExtResource("6_134wr")
+types = Array[ExtResource("7_04dck")]([ExtResource("8_u668l"), ExtResource("9_s78on")])
+base_stats = Dictionary[String, int]({
+"atk": 90,
+"def": 100,
+"hp": 90,
+"spa": 80,
+"spd": 90,
+"spe": 55
+})
+abilities = Dictionary[String, ExtResource("1_dr0xx")]({
+"0": ExtResource("2_v5yb0"),
+"1": ExtResource("3_kky5s"),
+"H": ExtResource("4_vifj5")
+})
+weight_kg = 175.0
+height_m = 2.0
+color = "Blue"
+gender = "N"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"ancientpower": PackedStringArray("8L21"),
+&"auroraveil": PackedStringArray("8L35"),
+&"avalanche": PackedStringArray("8M"),
+&"bite": PackedStringArray("8L28"),
+&"blizzard": PackedStringArray("8M", "8L77"),
+&"bodyslam": PackedStringArray("8M"),
+&"brine": PackedStringArray("8M"),
+&"crunch": PackedStringArray("8M", "8L56"),
+&"dive": PackedStringArray("8M"),
+&"endure": PackedStringArray("8M"),
+&"facade": PackedStringArray("8M"),
+&"fishiousrend": PackedStringArray("8L63"),
+&"freezedry": PackedStringArray("8L42"),
+&"gigaimpact": PackedStringArray("8M"),
+&"hail": PackedStringArray("8M"),
+&"hydropump": PackedStringArray("8M"),
+&"hyperbeam": PackedStringArray("8M"),
+&"icebeam": PackedStringArray("8M"),
+&"icefang": PackedStringArray("8M"),
+&"iciclecrash": PackedStringArray("8L70"),
+&"iciclespear": PackedStringArray("8M"),
+&"icywind": PackedStringArray("8M", "8L14"),
+&"irondefense": PackedStringArray("8M"),
+&"ironhead": PackedStringArray("8M"),
+&"liquidation": PackedStringArray("8M"),
+&"meteorbeam": PackedStringArray("8T"),
+&"powdersnow": PackedStringArray("8L1", "8S0"),
+&"protect": PackedStringArray("8M", "8L7", "8S0"),
+&"psychicfangs": PackedStringArray("8M"),
+&"raindance": PackedStringArray("8M"),
+&"rest": PackedStringArray("8M"),
+&"rockblast": PackedStringArray("8M"),
+&"rockslide": PackedStringArray("8M"),
+&"rocktomb": PackedStringArray("8M"),
+&"round": PackedStringArray("8M"),
+&"sleeptalk": PackedStringArray("8M"),
+&"snore": PackedStringArray("8M"),
+&"stoneedge": PackedStringArray("8M"),
+&"substitute": PackedStringArray("8M"),
+&"superfang": PackedStringArray("8L49"),
+&"surf": PackedStringArray("8M"),
+&"waterfall": PackedStringArray("8M"),
+&"watergun": PackedStringArray("8L1", "8S0"),
+&"whirlpool": PackedStringArray("8M"),
+&"zenheadbutt": PackedStringArray("8M")
+})
+learnset_data = {
+"eventData": [{
+"generation": 8.0,
+"level": 10.0,
+"moves": ["powdersnow", "watergun", "protect"],
+"perfectIVs": 3.0,
+"pokeball": "pokeball",
+"shiny": 1.0
+}],
+"eventOnly": true
+}
+pending_callbacks = PackedStringArray()
+id = &"arctovish"
+name = "Arctovish"
+num = 883
+is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

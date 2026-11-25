@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3 uid="uid://0d5iv1eh0lp1"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_kxi1c"]
+[ext_resource type="Script" uid="uid://df2y7wc2bswac" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/terrainpulse.gd" id="2_fty5u"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_x3t8a"]
+[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="4_o76k0"]
+
+[resource]
+script = ExtResource("2_fty5u")
+type = ExtResource("4_o76k0")
+category = "Special"
+base_power = 50
+pp = 10
+flags = PackedStringArray("protect", "mirror", "metronome", "pulse")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 160
+has_z_move_data = true
+max_move_power = 130
+pending_callbacks = PackedStringArray()
+id = &"terrainpulse"
+name = "Terrain Pulse"
+num = 805
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome", "pulse")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "maxMove")

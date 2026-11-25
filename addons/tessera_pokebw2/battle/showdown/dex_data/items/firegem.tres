@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3 uid="uid://dyuu36naf52tb"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_ba2fh"]
+[ext_resource type="Script" uid="uid://bon4mw3x87s4x" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/firegem.gd" id="2_2ewxm"]
+
+[resource]
+script = ExtResource("2_2ewxm")
+is_gem = true
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"firegem"
+name = "Fire Gem"
+num = 548
+gen = 5
+is_nonstandard = "Past"
+extra = {
+"spritenum": 141.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "isGem", "num", "gen", "isNonstandard")

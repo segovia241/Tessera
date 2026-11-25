@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://dcx4guo58j4km"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_osx1b"]
+[ext_resource type="Script" uid="uid://72g2hlfc1tao" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/stickyhold.gd" id="2_3y2vm"]
+
+[resource]
+script = ExtResource("2_3y2vm")
+rating = 1.5
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"stickyhold"
+name = "Sticky Hold"
+num = 60
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

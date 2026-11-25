@@ -1,0 +1,140 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cjyn7okobhm6j"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_773ch"]
+[ext_resource type="Resource" uid="uid://b64u1fc6df1m8" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/sandveil.tres" id="2_elb7y"]
+[ext_resource type="Resource" uid="uid://byuuooysbfk2x" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/tanglinghair.tres" id="3_rr2lc"]
+[ext_resource type="Resource" uid="uid://b31nrq25g3hl8" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/sandforce.tres" id="4_dgb4v"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_jl0h6"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_trwcl"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_w4to4"]
+[ext_resource type="Resource" uid="uid://bpooll0cndl3l" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ground.tres" id="8_ioecm"]
+[ext_resource type="Resource" uid="uid://cdx4kn38ce1xg" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/steel.tres" id="9_6orqq"]
+
+[resource]
+script = ExtResource("6_trwcl")
+types = Array[ExtResource("7_w4to4")]([ExtResource("8_ioecm"), ExtResource("9_6orqq")])
+base_stats = Dictionary[String, int]({
+"atk": 55,
+"def": 30,
+"hp": 10,
+"spa": 35,
+"spd": 45,
+"spe": 90
+})
+abilities = Dictionary[String, ExtResource("1_773ch")]({
+"0": ExtResource("2_elb7y"),
+"1": ExtResource("3_rr2lc"),
+"H": ExtResource("4_dgb4v")
+})
+weight_kg = 1.0
+height_m = 0.2
+color = "Brown"
+egg_groups = PackedStringArray("Field")
+tags = PackedStringArray()
+base_species = "Diglett"
+forme = "Alola"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Dugtrio-Alola")
+tier = "LC"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"aerialace": PackedStringArray("7M"),
+&"agility": PackedStringArray("9M", "8M", "8V"),
+&"allyswitch": PackedStringArray("8M"),
+&"ancientpower": PackedStringArray("9E", "8E", "7E"),
+&"assurance": PackedStringArray("8M"),
+&"astonish": PackedStringArray("9L8", "8L8", "7L7", "7S0"),
+&"attract": PackedStringArray("8M", "7M"),
+&"beatup": PackedStringArray("8M", "7E"),
+&"bodyslam": PackedStringArray("9M", "8M"),
+&"bulldoze": PackedStringArray("9M", "9L16", "8M", "8L16", "7M", "7L18"),
+&"charm": PackedStringArray("9M"),
+&"confide": PackedStringArray("7M"),
+&"dig": PackedStringArray("9M", "9L32", "8M", "8L32", "8V", "7L31"),
+&"doubleteam": PackedStringArray("7M"),
+&"earthpower": PackedStringArray("9M", "9L36", "8M", "8L36", "7T", "7L28"),
+&"earthquake": PackedStringArray("9M", "9L40", "8M", "8L40", "8V", "7M", "7L39"),
+&"echoedvoice": PackedStringArray("7M"),
+&"endure": PackedStringArray("9M", "8M", "7E"),
+&"facade": PackedStringArray("9M", "8M", "8V", "7M"),
+&"feintattack": PackedStringArray("7E"),
+&"finalgambit": PackedStringArray("9E", "8E", "7E"),
+&"fissure": PackedStringArray("9L44", "8L44", "8V", "7L43"),
+&"flashcannon": PackedStringArray("9M", "8M", "8V", "7M"),
+&"foulplay": PackedStringArray("9M"),
+&"frustration": PackedStringArray("7M"),
+&"furyswipes": PackedStringArray("8V"),
+&"growl": PackedStringArray("9L4", "8L4", "8V", "7L4", "7S0"),
+&"headbutt": PackedStringArray("9E", "8E", "8V", "7E"),
+&"helpinghand": PackedStringArray("9M"),
+&"hiddenpower": PackedStringArray("7M"),
+&"honeclaws": PackedStringArray("9E", "8E"),
+&"irondefense": PackedStringArray("9M", "8M", "7T"),
+&"ironhead": PackedStringArray("9M", "9L24", "8M", "8L24", "7T", "7L35"),
+&"magnitude": PackedStringArray("7L14"),
+&"memento": PackedStringArray("9E", "8E", "7E"),
+&"metalclaw": PackedStringArray("9M", "9L1", "8L1", "7L1", "7S0"),
+&"metalsound": PackedStringArray("9M", "9E", "8E", "7E"),
+&"mudbomb": PackedStringArray("7L25"),
+&"mudshot": PackedStringArray("9M"),
+&"mudslap": PackedStringArray("9M", "9L12", "8L12", "7L10", "7S0"),
+&"protect": PackedStringArray("9M", "8M", "8V", "7M"),
+&"pursuit": PackedStringArray("7E"),
+&"rest": PackedStringArray("9M", "8M", "8V", "7M"),
+&"return": PackedStringArray("7M"),
+&"reversal": PackedStringArray("9M", "8M", "7E"),
+&"rockblast": PackedStringArray("9M"),
+&"rockslide": PackedStringArray("9M", "8M", "8V", "7M"),
+&"rocktomb": PackedStringArray("9M", "8M", "7M"),
+&"round": PackedStringArray("8M", "7M"),
+&"sandattack": PackedStringArray("9L1", "8L1", "8V", "7L1"),
+&"sandstorm": PackedStringArray("9M", "9L28", "8M", "8L28", "7M"),
+&"sandtomb": PackedStringArray("9M"),
+&"scaryface": PackedStringArray("9M"),
+&"scorchingsands": PackedStringArray("9M", "8T"),
+&"scratch": PackedStringArray("8V"),
+&"screech": PackedStringArray("8M"),
+&"shadowclaw": PackedStringArray("9M", "8M", "7M"),
+&"slash": PackedStringArray("8V"),
+&"sleeptalk": PackedStringArray("9M", "8M", "7M"),
+&"sludgebomb": PackedStringArray("9M", "8M", "8V", "7M"),
+&"smackdown": PackedStringArray("9M"),
+&"snore": PackedStringArray("8M", "7T"),
+&"stealthrock": PackedStringArray("9M", "8V", "7T"),
+&"steelbeam": PackedStringArray("9M", "8T"),
+&"stompingtantrum": PackedStringArray("9M", "8M", "7T"),
+&"stoneedge": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M", "8M", "8V", "7M"),
+&"suckerpunch": PackedStringArray("9L20", "8L20", "8V", "7L22"),
+&"sunnyday": PackedStringArray("9M", "8M", "7M"),
+&"swagger": PackedStringArray("7M"),
+&"swordsdance": PackedStringArray("9M"),
+&"takedown": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M", "8M", "7M"),
+&"thrash": PackedStringArray("9E", "8E", "7E"),
+&"toxic": PackedStringArray("8V", "7M"),
+&"uproar": PackedStringArray("8M"),
+&"workup": PackedStringArray("8M", "7M")
+})
+learnset_data = {
+"eventData": [{
+"abilities": ["tanglinghair"],
+"generation": 7.0,
+"level": 10.0,
+"moves": ["mudslap", "astonish", "growl", "metalclaw"],
+"pokeball": "cherishball"
+}]
+}
+pokemon_go = {
+"encounters": ["wild"]
+}
+pending_callbacks = PackedStringArray()
+id = &"diglettalola"
+name = "Diglett-Alola"
+num = 50
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

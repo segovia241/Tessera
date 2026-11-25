@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://dyw5i7m8dyhtf"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_87k7b"]
+[ext_resource type="Script" uid="uid://dtnwsjgivp0os" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_item.gd" id="2_pjes7"]
+
+[resource]
+script = ExtResource("2_pjes7")
+is_pokeball = true
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"sportball"
+name = "Sport Ball"
+num = 499
+gen = 2
+extra = {
+"spritenum": 465.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "num", "gen", "isPokeball")

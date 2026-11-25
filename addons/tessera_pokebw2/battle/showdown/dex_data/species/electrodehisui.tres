@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://1rlp8y1pfw3g"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_wkuih"]
+[ext_resource type="Resource" uid="uid://b5orwdo4wcg40" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/soundproof.tres" id="2_ymfm8"]
+[ext_resource type="Resource" uid="uid://b7tq4y642e0fl" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/static.tres" id="3_1i15e"]
+[ext_resource type="Resource" uid="uid://d02a6wgec74dj" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/aftermath.tres" id="4_ao4xg"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_uxj2y"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_dkg0u"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_cvj1q"]
+[ext_resource type="Resource" uid="uid://dhsnxtccnfi7j" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/electric.tres" id="8_2htmp"]
+[ext_resource type="Resource" uid="uid://bducu4sfhe4ni" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/grass.tres" id="9_5jq7b"]
+
+[resource]
+script = ExtResource("6_dkg0u")
+types = Array[ExtResource("7_cvj1q")]([ExtResource("8_2htmp"), ExtResource("9_5jq7b")])
+base_stats = Dictionary[String, int]({
+"atk": 50,
+"def": 70,
+"hp": 60,
+"spa": 80,
+"spd": 80,
+"spe": 150
+})
+abilities = Dictionary[String, ExtResource("1_wkuih")]({
+"0": ExtResource("2_ymfm8"),
+"1": ExtResource("3_1i15e"),
+"H": ExtResource("4_ao4xg")
+})
+weight_kg = 71.0
+height_m = 1.2
+color = "Red"
+gender = "N"
+egg_groups = PackedStringArray("Mineral")
+tags = PackedStringArray()
+base_species = "Electrode"
+forme = "Hisui"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Voltorb-Hisui"
+evos = PackedStringArray()
+evo_type = "useItem"
+evo_item = "Leaf Stone"
+tier = "ZUBL"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"agility": PackedStringArray("9M"),
+&"bulletseed": PackedStringArray("9M", "9L9"),
+&"charge": PackedStringArray("9M", "9L1"),
+&"chargebeam": PackedStringArray("9M", "9L16"),
+&"chloroblast": PackedStringArray("9L0"),
+&"curse": PackedStringArray("9M"),
+&"discharge": PackedStringArray("9L34"),
+&"doubleedge": PackedStringArray("9M"),
+&"electricterrain": PackedStringArray("9M"),
+&"electroball": PackedStringArray("9M", "9L22"),
+&"electroweb": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"energyball": PackedStringArray("9M", "9L29"),
+&"explosion": PackedStringArray("9L41"),
+&"facade": PackedStringArray("9M"),
+&"foulplay": PackedStringArray("9M"),
+&"gigadrain": PackedStringArray("9M"),
+&"gigaimpact": PackedStringArray("9M"),
+&"grassknot": PackedStringArray("9M"),
+&"grassyglide": PackedStringArray("9M"),
+&"grassyterrain": PackedStringArray("9M", "9L50"),
+&"gyroball": PackedStringArray("9M", "9L46"),
+&"hyperbeam": PackedStringArray("9M"),
+&"leafstorm": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"raindance": PackedStringArray("9M"),
+&"reflect": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"rollout": PackedStringArray("9L11"),
+&"scaryface": PackedStringArray("9M"),
+&"screech": PackedStringArray("9L13"),
+&"seedbomb": PackedStringArray("9M", "9L34"),
+&"selfdestruct": PackedStringArray("9L26"),
+&"sleeptalk": PackedStringArray("9M"),
+&"solarbeam": PackedStringArray("9M"),
+&"stunspore": PackedStringArray("9L6"),
+&"substitute": PackedStringArray("9M"),
+&"supercellslam": PackedStringArray("9M"),
+&"swift": PackedStringArray("9M", "9L20"),
+&"tackle": PackedStringArray("9L1"),
+&"takedown": PackedStringArray("9M"),
+&"taunt": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M"),
+&"thunder": PackedStringArray("9M"),
+&"thunderbolt": PackedStringArray("9M"),
+&"thundershock": PackedStringArray("9L4"),
+&"thunderwave": PackedStringArray("9M"),
+&"voltswitch": PackedStringArray("9M"),
+&"wildcharge": PackedStringArray("9M")
+})
+pokemon_go = {
+"encounters": ["wild"]
+}
+pending_callbacks = PackedStringArray()
+id = &"electrodehisui"
+name = "Electrode-Hisui"
+num = 101
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups")

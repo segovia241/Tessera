@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://dppe1lfapawa7"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_q5vhj"]
+[ext_resource type="Script" uid="uid://dylgecjra36xx" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/chopleberry.gd" id="2_78b0u"]
+
+[resource]
+script = ExtResource("2_78b0u")
+is_berry = true
+natural_gift_power = 80
+natural_gift_type = "Fighting"
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"chopleberry"
+name = "Chople Berry"
+num = 189
+gen = 4
+extra = {
+"spritenum": 71.0
+}
+key_order = {
+"naturalGift": PackedStringArray("basePower", "type")
+}
+raw_keys = PackedStringArray("name", "spritenum", "isBerry", "naturalGift", "num", "gen")

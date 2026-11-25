@@ -1,0 +1,138 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dle7y7243djto"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_ehrpq"]
+[ext_resource type="Resource" uid="uid://bcjr6qnur8f7f" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/flowerveil.tres" id="2_hbusa"]
+[ext_resource type="Resource" uid="uid://cdeofmqxd8n35" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/symbiosis.tres" id="3_abk3o"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_1aotq"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_vf8pf"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_80vvc"]
+[ext_resource type="Resource" uid="uid://b587wlmgy0mmm" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fairy.tres" id="7_knhl1"]
+
+[resource]
+script = ExtResource("5_vf8pf")
+types = Array[ExtResource("6_80vvc")]([ExtResource("7_knhl1")])
+base_stats = Dictionary[String, int]({
+"atk": 45,
+"def": 47,
+"hp": 54,
+"spa": 75,
+"spd": 98,
+"spe": 52
+})
+abilities = Dictionary[String, ExtResource("1_ehrpq")]({
+"0": ExtResource("2_hbusa"),
+"H": ExtResource("3_abk3o")
+})
+weight_kg = 0.9
+height_m = 0.2
+color = "White"
+gender = "F"
+egg_groups = PackedStringArray("Fairy")
+tags = PackedStringArray()
+base_forme = "Red"
+other_formes = PackedStringArray("Floette-Eternal", "Floette-Mega")
+required_items = PackedStringArray()
+prevo = "Flabébé"
+evos = PackedStringArray("Florges")
+evo_level = 19
+tier = "NFE"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"afteryou": PackedStringArray("7T", "6T"),
+&"alluringvoice": PackedStringArray("9M"),
+&"allyswitch": PackedStringArray("7T"),
+&"aromatherapy": PackedStringArray("7L38", "6L38"),
+&"attract": PackedStringArray("7M", "6M"),
+&"batonpass": PackedStringArray("9M"),
+&"calmmind": PackedStringArray("9M", "7M", "6M"),
+&"charm": PackedStringArray("9M"),
+&"chillingwater": PackedStringArray("9M"),
+&"confide": PackedStringArray("7M", "6M"),
+&"covet": PackedStringArray("7T", "6T"),
+&"dazzlinggleam": PackedStringArray("9M", "7M", "6M"),
+&"disarmingvoice": PackedStringArray("9M"),
+&"doubleteam": PackedStringArray("7M", "6M"),
+&"drainingkiss": PackedStringArray("9M"),
+&"echoedvoice": PackedStringArray("7M", "6M"),
+&"endeavor": PackedStringArray("9M", "7T", "6T"),
+&"endure": PackedStringArray("9M"),
+&"energyball": PackedStringArray("9M", "7M", "6M"),
+&"facade": PackedStringArray("9M", "7M", "6M"),
+&"fairywind": PackedStringArray("9L1", "7L1", "6L6"),
+&"flash": PackedStringArray("6M"),
+&"frustration": PackedStringArray("7M", "6M"),
+&"gigadrain": PackedStringArray("9M", "7T", "6T"),
+&"grassknot": PackedStringArray("9M", "7M", "6M"),
+&"grassyterrain": PackedStringArray("9M", "9L27", "7L27", "6L27"),
+&"healbell": PackedStringArray("7T", "6T"),
+&"helpinghand": PackedStringArray("9M", "7T", "6T"),
+&"hiddenpower": PackedStringArray("7M", "6M"),
+&"lightscreen": PackedStringArray("9M"),
+&"luckychant": PackedStringArray("7L10", "6L10"),
+&"magicalleaf": PackedStringArray("9M", "9L25", "7L25", "6L25"),
+&"magiccoat": PackedStringArray("7T", "6T"),
+&"metronome": PackedStringArray("9M"),
+&"mistyterrain": PackedStringArray("9M", "9L43", "7L43", "6L43"),
+&"moonblast": PackedStringArray("9L46", "7L46", "6L46"),
+&"naturepower": PackedStringArray("7M", "6M"),
+&"petalblizzard": PackedStringArray("9M", "9L33", "7L33", "6L33"),
+&"petaldance": PackedStringArray("9L51", "7L51", "6L51"),
+&"pollenpuff": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M", "7M", "6M"),
+&"psychic": PackedStringArray("9M", "7M", "6M"),
+&"raindance": PackedStringArray("9M", "7M", "6M"),
+&"razorleaf": PackedStringArray("9L15", "7L15", "6L15"),
+&"rest": PackedStringArray("9M", "7M", "6M"),
+&"return": PackedStringArray("7M", "6M"),
+&"round": PackedStringArray("7M", "6M"),
+&"safeguard": PackedStringArray("9L10", "7M", "6M"),
+&"secretpower": PackedStringArray("6M"),
+&"seedbomb": PackedStringArray("9M", "7T", "6T"),
+&"skillswap": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M", "7M", "6M"),
+&"snore": PackedStringArray("7T", "6T"),
+&"solarbeam": PackedStringArray("9M", "9L58", "7M", "7L58", "6M", "6L58"),
+&"storedpower": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M", "7M", "6M"),
+&"sunnyday": PackedStringArray("9M", "7M", "6M"),
+&"swagger": PackedStringArray("7M", "6M"),
+&"swift": PackedStringArray("9M"),
+&"synthesis": PackedStringArray("9L38", "7T", "6T"),
+&"tackle": PackedStringArray("9L1", "7L1", "6L1"),
+&"terablast": PackedStringArray("9M"),
+&"toxic": PackedStringArray("7M", "6M"),
+&"trailblaze": PackedStringArray("9M"),
+&"trick": PackedStringArray("9M"),
+&"vinewhip": PackedStringArray("9L1", "7L1", "6L1"),
+&"wish": PackedStringArray("9L20", "7L20", "6L20"),
+&"worryseed": PackedStringArray("7T", "6T")
+})
+pokemon_go = {
+"encounters": ["wild"]
+}
+pokemon_go_cosmetic = {
+"floetteblue": {
+"encounters": ["wild"]
+},
+"floetteorange": {
+"encounters": ["wild"]
+},
+"floettewhite": {
+"encounters": ["wild"]
+},
+"floetteyellow": {
+"encounters": ["wild"]
+}
+}
+pending_callbacks = PackedStringArray()
+id = &"floette"
+name = "Floette"
+num = 670
+extra = {
+"cosmeticFormes": ["Floette-Blue", "Floette-Orange", "Floette-White", "Floette-Yellow"],
+"formeOrder": ["Floette", "Floette-Yellow", "Floette-Orange", "Floette-Blue", "Floette-White", "Floette-Eternal", "Floette-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups", "otherFormes", "cosmeticFormes", "formeOrder")

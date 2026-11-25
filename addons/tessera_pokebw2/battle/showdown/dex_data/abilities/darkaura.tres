@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://dr73wi8vsgf3h"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_211lk"]
+[ext_resource type="Script" uid="uid://8aberyxvr1j8" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/darkaura.gd" id="2_gcmsr"]
+
+[resource]
+script = ExtResource("2_gcmsr")
+rating = 3.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onAnyBasePowerPriority": 20
+})
+pending_callbacks = PackedStringArray()
+id = &"darkaura"
+name = "Dark Aura"
+num = 186
+raw_keys = PackedStringArray("onAnyBasePowerPriority", "flags", "name", "rating", "num")

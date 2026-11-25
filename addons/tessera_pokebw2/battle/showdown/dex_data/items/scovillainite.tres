@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://cwpo07g246dvr"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_x4i4x"]
+[ext_resource type="Script" uid="uid://o43w64sgtlqh" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/scovillainite.gd" id="2_6vxxm"]
+
+[resource]
+script = ExtResource("2_6vxxm")
+mega_stone = Dictionary[String, String]({
+"Scovillain": "Scovillain-Mega"
+})
+item_user = PackedStringArray("Scovillain")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"scovillainite"
+name = "Scovillainite"
+num = 2647
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 511.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

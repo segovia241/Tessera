@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://cdum32uh4lyje"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_be657"]
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="2_jcgf0"]
+
+[resource]
+script = ExtResource("2_jcgf0")
+rating = 0.1
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"noability"
+name = "No Ability"
+is_nonstandard = "Past"
+raw_keys = PackedStringArray("isNonstandard", "flags", "name", "rating", "num")

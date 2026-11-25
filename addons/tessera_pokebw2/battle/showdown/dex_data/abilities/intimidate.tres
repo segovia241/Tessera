@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://iubik84ccfq8"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_hbt2e"]
+[ext_resource type="Script" uid="uid://bjtfpajesevlc" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/intimidate.gd" id="2_d2l2h"]
+
+[resource]
+script = ExtResource("2_d2l2h")
+rating = 3.5
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"intimidate"
+name = "Intimidate"
+num = 22
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://dn51viijaohmn"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_3nl20"]
+[ext_resource type="Script" uid="uid://bc0w1s068xb7d" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/mysticwater.gd" id="2_d1sxh"]
+
+[resource]
+script = ExtResource("2_d1sxh")
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 15
+})
+pending_callbacks = PackedStringArray()
+id = &"mysticwater"
+name = "Mystic Water"
+num = 243
+gen = 2
+extra = {
+"spritenum": 300.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onBasePowerPriority", "num", "gen")

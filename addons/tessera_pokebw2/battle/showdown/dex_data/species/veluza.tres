@@ -1,0 +1,96 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dcypw0fevsa0m"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_v222b"]
+[ext_resource type="Resource" uid="uid://dx3gs0q88nwkg" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/moldbreaker.tres" id="2_np41d"]
+[ext_resource type="Resource" uid="uid://bhr0uudlnmo1c" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/sharpness.tres" id="3_76k8e"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_ms5qe"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_cqsyo"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_io8m1"]
+[ext_resource type="Resource" uid="uid://c2p8kox43ps4h" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/water.tres" id="7_4ebcf"]
+[ext_resource type="Resource" uid="uid://blh3yf0emesjs" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/psychic.tres" id="8_f1enu"]
+
+[resource]
+script = ExtResource("5_cqsyo")
+types = Array[ExtResource("6_io8m1")]([ExtResource("7_4ebcf"), ExtResource("8_f1enu")])
+base_stats = Dictionary[String, int]({
+"atk": 102,
+"def": 73,
+"hp": 90,
+"spa": 78,
+"spd": 65,
+"spe": 70
+})
+abilities = Dictionary[String, ExtResource("1_v222b")]({
+"0": ExtResource("2_np41d"),
+"H": ExtResource("3_76k8e")
+})
+weight_kg = 90.0
+height_m = 2.5
+color = "Gray"
+egg_groups = PackedStringArray("Water 2")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"agility": PackedStringArray("9M"),
+&"aquacutter": PackedStringArray("9L25"),
+&"aquajet": PackedStringArray("9L1"),
+&"blizzard": PackedStringArray("9M"),
+&"bodyslam": PackedStringArray("9M"),
+&"chillingwater": PackedStringArray("9M"),
+&"crunch": PackedStringArray("9M", "9L50"),
+&"doubleedge": PackedStringArray("9M"),
+&"drillrun": PackedStringArray("9M"),
+&"endeavor": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"expandingforce": PackedStringArray("9M"),
+&"filletaway": PackedStringArray("9L30"),
+&"finalgambit": PackedStringArray("9L55"),
+&"flipturn": PackedStringArray("9M"),
+&"focusenergy": PackedStringArray("9L15"),
+&"gigaimpact": PackedStringArray("9M"),
+&"hydropump": PackedStringArray("9M"),
+&"hyperbeam": PackedStringArray("9M"),
+&"icebeam": PackedStringArray("9M"),
+&"icefang": PackedStringArray("9M"),
+&"icywind": PackedStringArray("9M"),
+&"liquidation": PackedStringArray("9M", "9L45"),
+&"nightslash": PackedStringArray("9L35"),
+&"painsplit": PackedStringArray("9M"),
+&"pluck": PackedStringArray("9L7"),
+&"protect": PackedStringArray("9M"),
+&"psychic": PackedStringArray("9M"),
+&"psychicfangs": PackedStringArray("9M"),
+&"psychicterrain": PackedStringArray("9M"),
+&"psychocut": PackedStringArray("9L40"),
+&"raindance": PackedStringArray("9M"),
+&"recover": PackedStringArray("9E"),
+&"rest": PackedStringArray("9M"),
+&"scaleshot": PackedStringArray("9M"),
+&"slash": PackedStringArray("9L20"),
+&"sleeptalk": PackedStringArray("9M"),
+&"snowscape": PackedStringArray("9M"),
+&"storedpower": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"surf": PackedStringArray("9M"),
+&"tackle": PackedStringArray("9L1"),
+&"takedown": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thrash": PackedStringArray("9E"),
+&"waterfall": PackedStringArray("9M"),
+&"waterpulse": PackedStringArray("9M", "9L11"),
+&"zenheadbutt": PackedStringArray("9M")
+})
+pending_callbacks = PackedStringArray()
+id = &"veluza"
+name = "Veluza"
+num = 976
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

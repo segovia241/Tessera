@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://dp5b0150df0jh"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_4y3bt"]
+[ext_resource type="Script" uid="uid://c6uhs1lkuntdq" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/toxicdebris.gd" id="2_gs1rv"]
+
+[resource]
+script = ExtResource("2_gs1rv")
+rating = 3.5
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"toxicdebris"
+name = "Toxic Debris"
+num = 295
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://deuks3ftrtn0i"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_klbpm"]
+[ext_resource type="Script" uid="uid://bnol6q2d4tb5e" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/fluffy.gd" id="2_cu5cu"]
+
+[resource]
+script = ExtResource("2_cu5cu")
+rating = 3.5
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"fluffy"
+name = "Fluffy"
+num = 218
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://qxcu20f3hhex"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_ddbea"]
+[ext_resource type="Script" uid="uid://bjoot5fw75c6f" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/vitalspirit.gd" id="2_3t3lm"]
+
+[resource]
+script = ExtResource("2_3t3lm")
+rating = 1.5
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"vitalspirit"
+name = "Vital Spirit"
+num = 72
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

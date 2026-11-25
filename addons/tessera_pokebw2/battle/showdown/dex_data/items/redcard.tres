@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://b7ae73l5qhgha"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_pts54"]
+[ext_resource type="Script" uid="uid://dsd52dorp1bxv" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/redcard.gd" id="2_wu5s3"]
+
+[resource]
+script = ExtResource("2_wu5s3")
+fling = {
+"basePower": 10.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"redcard"
+name = "Red Card"
+num = 542
+gen = 5
+extra = {
+"spritenum": 387.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen")

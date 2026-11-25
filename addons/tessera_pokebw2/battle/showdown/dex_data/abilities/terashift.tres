@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3 uid="uid://du71nfxwvblbp"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_eqo42"]
+[ext_resource type="Script" uid="uid://dpnxux7o3c7og" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/terashift.gd" id="2_t68oq"]
+
+[resource]
+script = ExtResource("2_t68oq")
+rating = 3.0
+flags = PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap", "cantsuppress", "notransform")
+event_priorities = Dictionary[StringName, int]({
+&"onSwitchInPriority": 2
+})
+pending_callbacks = PackedStringArray()
+id = &"terashift"
+name = "Tera Shift"
+num = 307
+key_order = {
+"flags": PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap", "cantsuppress", "notransform")
+}
+raw_keys = PackedStringArray("onSwitchInPriority", "flags", "name", "rating", "num")

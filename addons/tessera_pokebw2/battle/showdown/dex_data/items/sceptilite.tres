@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://dg1p0m1qhq8ul"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_eoddw"]
+[ext_resource type="Script" uid="uid://cuepsgxj32a4n" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/sceptilite.gd" id="2_jdjjr"]
+
+[resource]
+script = ExtResource("2_jdjjr")
+mega_stone = Dictionary[String, String]({
+"Sceptile": "Sceptile-Mega"
+})
+item_user = PackedStringArray("Sceptile")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"sceptilite"
+name = "Sceptilite"
+num = 753
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"spritenum": 613.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

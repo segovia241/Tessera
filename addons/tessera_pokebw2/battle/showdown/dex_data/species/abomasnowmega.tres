@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://do1j5okhrgyys"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_ii1t8"]
+[ext_resource type="Resource" uid="uid://cu7xmmdbix1y7" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/snowwarning.tres" id="2_ovb00"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_ivpx5"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_uimhq"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_hxuvk"]
+[ext_resource type="Resource" uid="uid://bducu4sfhe4ni" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/grass.tres" id="6_ydhr8"]
+[ext_resource type="Resource" uid="uid://cylqdwwk6dpp5" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ice.tres" id="7_fpl28"]
+
+[resource]
+script = ExtResource("4_uimhq")
+types = Array[ExtResource("5_hxuvk")]([ExtResource("6_ydhr8"), ExtResource("7_fpl28")])
+base_stats = Dictionary[String, int]({
+"atk": 132,
+"def": 105,
+"hp": 90,
+"spa": 132,
+"spd": 105,
+"spe": 30
+})
+abilities = Dictionary[String, ExtResource("1_ii1t8")]({
+"0": ExtResource("2_ovb00")
+})
+weight_kg = 185.0
+height_m = 2.7
+color = "White"
+egg_groups = PackedStringArray("Monster", "Grass")
+tags = PackedStringArray()
+base_species = "Abomasnow"
+forme = "Mega"
+other_formes = PackedStringArray()
+required_item = "Abomasite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RU"
+pending_callbacks = PackedStringArray()
+id = &"abomasnowmega"
+name = "Abomasnow-Mega"
+num = 460
+is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" format=3 uid="uid://b2f02gdni7ips"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_w5uxy"]
+[ext_resource type="Script" uid="uid://dlp8i0030118f" path="res://addons/tessera_pokebw2/battle/showdown/dex/moves/teatime.gd" id="2_s04cl"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_secondary.gd" id="3_5reqq"]
+[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="4_nbgm1"]
+
+[resource]
+script = ExtResource("2_s04cl")
+type = ExtResource("4_nbgm1")
+accuracy = 0
+always_hits = true
+pp = 10
+target = "all"
+flags = PackedStringArray("bypasssub", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"teatime"
+name = "Teatime"
+num = 752
+key_order = {
+"flags": PackedStringArray("bypasssub", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type")

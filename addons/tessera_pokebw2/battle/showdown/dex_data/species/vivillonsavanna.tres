@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cnuy3256c5ngk"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_h3map"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="2_s28m8"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="3_gc3r2"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="4_87am1"]
+
+[resource]
+script = ExtResource("3_gc3r2")
+color = "Green"
+egg_groups = PackedStringArray()
+tags = PackedStringArray()
+base_species = "Vivillon"
+forme = "Savanna"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+pokemon_go = {
+"encounters": ["research"]
+}
+pending_callbacks = PackedStringArray()
+id = &"vivillonsavanna"
+name = "Vivillon-Savanna"
+extra = {
+"isCosmeticForme": true
+}
+raw_keys = PackedStringArray("isCosmeticForme", "name", "baseSpecies", "forme", "color")

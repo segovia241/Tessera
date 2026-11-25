@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://c1dls3hui2sy2"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_fj2xl"]
+[ext_resource type="Script" uid="uid://bp0a77sx4ggoe" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/shielddust.gd" id="2_vxrgu"]
+
+[resource]
+script = ExtResource("2_vxrgu")
+rating = 2.0
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"shielddust"
+name = "Shield Dust"
+num = 19
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

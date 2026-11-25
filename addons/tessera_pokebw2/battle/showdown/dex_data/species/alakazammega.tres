@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://di1uifor22wtt"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_kvner"]
+[ext_resource type="Resource" uid="uid://c43aljts5bpd4" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/trace.tres" id="2_1mcid"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_ca0ku"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_bjent"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_jmw0l"]
+[ext_resource type="Resource" uid="uid://blh3yf0emesjs" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/psychic.tres" id="6_vtgvd"]
+
+[resource]
+script = ExtResource("4_bjent")
+types = Array[ExtResource("5_jmw0l")]([ExtResource("6_vtgvd")])
+base_stats = Dictionary[String, int]({
+"atk": 50,
+"def": 65,
+"hp": 55,
+"spa": 175,
+"spd": 105,
+"spe": 150
+})
+abilities = Dictionary[String, ExtResource("1_kvner")]({
+"0": ExtResource("2_1mcid")
+})
+weight_kg = 48.0
+height_m = 1.2
+color = "Brown"
+gender_ratio = Dictionary[String, float]({
+"F": 0.25,
+"M": 0.75
+})
+egg_groups = PackedStringArray("Human-Like")
+tags = PackedStringArray()
+base_species = "Alakazam"
+forme = "Mega"
+other_formes = PackedStringArray()
+required_item = "Alakazite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "Uber"
+pending_callbacks = PackedStringArray()
+id = &"alakazammega"
+name = "Alakazam-Mega"
+num = 65
+is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://bgxnnwn6uoci4"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_yh44d"]
+[ext_resource type="Script" uid="uid://ixcfkk60ng3l" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/glimmoranite.gd" id="2_hbbh5"]
+
+[resource]
+script = ExtResource("2_hbbh5")
+mega_stone = Dictionary[String, String]({
+"Glimmora": "Glimmora-Mega"
+})
+item_user = PackedStringArray("Glimmora")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"glimmoranite"
+name = "Glimmoranite"
+num = 2650
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 512.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

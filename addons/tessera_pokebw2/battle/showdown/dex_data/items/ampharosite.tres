@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://ddqtqds1uhtan"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_we60f"]
+[ext_resource type="Script" uid="uid://bt4s44u1au2fw" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/ampharosite.gd" id="2_sf1dl"]
+
+[resource]
+script = ExtResource("2_sf1dl")
+mega_stone = Dictionary[String, String]({
+"Ampharos": "Ampharos-Mega"
+})
+item_user = PackedStringArray("Ampharos")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"ampharosite"
+name = "Ampharosite"
+num = 658
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"spritenum": 580.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

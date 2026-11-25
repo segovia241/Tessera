@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://bde4rhpjx8w60"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_os784"]
+[ext_resource type="Script" uid="uid://dk6h30gvb5ubj" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/immunity.gd" id="2_itkpu"]
+
+[resource]
+script = ExtResource("2_itkpu")
+rating = 2.0
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"immunity"
+name = "Immunity"
+num = 17
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

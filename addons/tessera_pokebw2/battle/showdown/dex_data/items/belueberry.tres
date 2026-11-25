@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://d343sw6sodr6c"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_qwcqy"]
+[ext_resource type="Script" uid="uid://dtnwsjgivp0os" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_item.gd" id="2_a3jel"]
+
+[resource]
+script = ExtResource("2_a3jel")
+is_berry = true
+natural_gift_power = 100
+natural_gift_type = "Electric"
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_constants = Dictionary[StringName, Variant]({
+&"onEat": false
+})
+pending_callbacks = PackedStringArray()
+id = &"belueberry"
+name = "Belue Berry"
+num = 183
+gen = 3
+is_nonstandard = "Past"
+extra = {
+"spritenum": 21.0
+}
+key_order = {
+"naturalGift": PackedStringArray("basePower", "type")
+}
+raw_keys = PackedStringArray("name", "spritenum", "isBerry", "naturalGift", "onEat", "num", "gen", "isNonstandard")

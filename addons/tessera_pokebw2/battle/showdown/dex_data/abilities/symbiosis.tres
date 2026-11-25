@@ -1,0 +1,13 @@
+[gd_resource type="Resource" format=3 uid="uid://cdeofmqxd8n35"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_eow4k"]
+[ext_resource type="Script" uid="uid://dvvpk30rlsv7i" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/symbiosis.gd" id="2_qvjex"]
+
+[resource]
+script = ExtResource("2_qvjex")
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"symbiosis"
+name = "Symbiosis"
+num = 180
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://dwlgr7sj4dfc4"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_jyhhf"]
+[ext_resource type="Script" uid="uid://bc6clkd0i2xjt" path="res://addons/tessera_pokebw2/battle/showdown/dex/items/lucarionite.gd" id="2_npl2s"]
+
+[resource]
+script = ExtResource("2_npl2s")
+mega_stone = Dictionary[String, String]({
+"Lucario": "Lucario-Mega"
+})
+item_user = PackedStringArray("Lucario")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"lucarionite"
+name = "Lucarionite"
+num = 673
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"spritenum": 594.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

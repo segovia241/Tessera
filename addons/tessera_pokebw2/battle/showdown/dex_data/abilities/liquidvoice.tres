@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://vydg704bd2lr"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="1_lx2mi"]
+[ext_resource type="Script" uid="uid://ffmis16udfhx" path="res://addons/tessera_pokebw2/battle/showdown/dex/abilities/liquidvoice.gd" id="2_ljgr5"]
+
+[resource]
+script = ExtResource("2_ljgr5")
+rating = 1.5
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifyTypePriority": -1
+})
+pending_callbacks = PackedStringArray()
+id = &"liquidvoice"
+name = "Liquid Voice"
+num = 204
+raw_keys = PackedStringArray("onModifyTypePriority", "flags", "name", "rating", "num")
