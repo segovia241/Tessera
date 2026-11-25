@@ -1,0 +1,73 @@
+[gd_resource type="Resource" script_class="TBattleCameraShots" format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/camera/t_battle_camera_frame.gd" id="1_h2mtc"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/camera/t_battle_camera_shots.gd" id="2_q1ohj"]
+
+[sub_resource type="Resource" id="Resource_h2mtc"]
+script = ExtResource("1_h2mtc")
+
+[sub_resource type="Resource" id="Resource_q1ohj"]
+script = ExtResource("1_h2mtc")
+focus = Vector2(260.13, 248.79999)
+zoom = 0.8884000000000001
+
+[sub_resource type="Resource" id="Resource_mgafa"]
+script = ExtResource("1_h2mtc")
+focus = Vector2(387.9, 125.71999)
+zoom = 1.5074
+
+[sub_resource type="Resource" id="Resource_fxyay"]
+script = ExtResource("1_h2mtc")
+focus = Vector2(164.89, 239.08)
+zoom = 1.1384
+
+[sub_resource type="Resource" id="Resource_6un1c"]
+script = ExtResource("1_h2mtc")
+focus = Vector2(432.49, 129.31999)
+zoom = 1.4519
+
+[sub_resource type="Resource" id="Resource_ei6fx"]
+script = ExtResource("1_h2mtc")
+focus = Vector2(311.28, 212.45)
+zoom = 1.0286
+
+[sub_resource type="Resource" id="Resource_7x636"]
+script = ExtResource("1_h2mtc")
+focus = Vector2(329.4, 129.62)
+zoom = 1.4922
+
+[sub_resource type="Resource" id="Resource_fslye"]
+script = ExtResource("1_h2mtc")
+focus = Vector2(316.11, 211.95)
+zoom = 0.7321000000000001
+
+[sub_resource type="Resource" id="Resource_uvnpj"]
+script = ExtResource("1_h2mtc")
+
+[sub_resource type="Resource" id="Resource_bpf0a"]
+script = ExtResource("1_h2mtc")
+focus = Vector2(181.23999, 228.86)
+zoom = 0.8783000000000001
+
+[sub_resource type="Resource" id="Resource_ajby4"]
+script = ExtResource("1_h2mtc")
+focus = Vector2(454.03, 126.59)
+zoom = 1.4965000000000002
+
+[resource]
+script = ExtResource("2_q1ohj")
+singles = Dictionary[StringName, ExtResource("1_h2mtc")]({
+&"default": SubResource("Resource_uvnpj"),
+&"single_enemy": SubResource("Resource_ajby4"),
+&"single_player": SubResource("Resource_bpf0a")
+})
+doubles = Dictionary[StringName, ExtResource("1_h2mtc")]({
+&"default": SubResource("Resource_h2mtc"),
+&"enemy_1": SubResource("Resource_6un1c"),
+&"enemy_2": SubResource("Resource_7x636"),
+&"player_1": SubResource("Resource_fxyay"),
+&"player_2": SubResource("Resource_ei6fx"),
+&"single_enemy": SubResource("Resource_mgafa"),
+&"single_player": SubResource("Resource_q1ohj"),
+&"wide": SubResource("Resource_fslye")
+})

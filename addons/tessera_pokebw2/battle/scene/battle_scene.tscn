@@ -17,6 +17,9 @@
 [ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/battle/scene/move_menu.tscn" id="15_move_menu"]
 [ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/battle/scene/target_menu.tscn" id="16_target_men"]
 [ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/battle/scene/party_menu.tscn" id="17_party_menu"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/camera/t_battle_camera.gd" id="18_camera"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/camera/camera_shots.tres" id="19_camera_sh"]
+[ext_resource type="JSON" path="res://addons/tessera_pokebw2/battle/camera/camera_tracks.json" id="20_camera_tr"]
 
 [sub_resource type="Gradient" id="Gradient_1"]
 offsets = PackedFloat32Array(0, 0.7, 1)
@@ -58,7 +61,7 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
-[node name="BattleScene" type="Control" node_paths=PackedStringArray("presenter", "message_box", "command_menu", "move_menu", "target_menu", "party_menu", "wait_panel", "wait_cancel_button", "layouts")]
+[node name="BattleScene" type="Control" node_paths=PackedStringArray("presenter", "camera", "message_box", "command_menu", "move_menu", "target_menu", "party_menu", "wait_panel", "wait_cancel_button", "layouts")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -68,6 +71,7 @@ grow_vertical = 2
 theme = ExtResource("8_battle_the")
 script = ExtResource("1_t_battle_s")
 presenter = NodePath("Presenter")
+camera = NodePath("Camera")
 message_box = NodePath("Hud/MessageBox")
 command_menu = NodePath("Hud/CommandMenu")
 move_menu = NodePath("Hud/MoveMenu")
@@ -312,10 +316,11 @@ grow_vertical = 2
 theme_type_variation = &"BattleSmallButton"
 text = "BATTLE_CANCEL"
 
-[node name="Presenter" type="Node" parent="." node_paths=PackedStringArray("scene", "effects", "message_box", "clock")]
+[node name="Presenter" type="Node" parent="." node_paths=PackedStringArray("scene", "effects", "camera", "message_box", "clock")]
 script = ExtResource("2_t_battle_p")
 scene = NodePath("..")
 effects = NodePath("../Effects")
+camera = NodePath("../Camera")
 message_box = NodePath("../Hud/MessageBox")
 clock = NodePath("Clock")
 
@@ -324,3 +329,9 @@ one_shot = true
 
 [node name="Effects" type="Node" parent="."]
 script = ExtResource("3_t_battle_e")
+
+[node name="Camera" type="Node" parent="." node_paths=PackedStringArray("stage")]
+script = ExtResource("18_camera")
+stage = NodePath("../Stage")
+shots = ExtResource("19_camera_sh")
+tracks = ExtResource("20_camera_tr")

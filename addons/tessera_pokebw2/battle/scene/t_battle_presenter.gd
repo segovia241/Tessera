@@ -4,6 +4,12 @@ extends Node
 ## built from translation keys, an HP bar tween, a switch, a faint, an effect) and the next one waits
 ## until it is done. `speed` scales every duration; 0 plays everything at once (tests, replays).
 ## Events that arrive while playing are queued. `idle` is emitted when the queue runs out.
+## With a `camera`, it follows Black 2 / White 2: a move animation fades the message box out and
+## hides every HP box while the camera plays the move's B2W2 track, then shows them again; a stat
+## change effect is played once per run of stat-ups (or stat-downs) of one Pokémon (one "last
+## effect + Pokémon" pair: messages do not break the run, an ability does); a fainting Pokémon's HP
+## box goes before its faint, a switched-in one's after its entrance, a withdrawn one's after it
+## leaves.
 
 signal idle
 signal event_played(event: TBattleEvent)
@@ -13,6 +19,7 @@ signal layout_needed(per_side: int)
 
 @export var scene: TBattleScene
 @export var effects: TBattleEffects
+@export var camera: TBattleCamera
 @export var message_box: TBattleMessageBox
 @export var clock: Timer
 @export var message_time: float = 1.1
@@ -24,6 +31,8 @@ signal layout_needed(per_side: int)
 		speed = value
 		if effects != null:
 			effects.speed = value
+		if camera != null:
+			camera.speed = value
 
 var state: TBattleState = TBattleState.new()
 var messages: PackedStringArray = PackedStringArray()
@@ -31,11 +40,18 @@ var messages: PackedStringArray = PackedStringArray()
 var _queue: Array[TBattleEvent] = []
 var _head: int = 0
 var _running: bool = false
+var _last_effect: StringName = &""
+var _last_effect_actor: String = ""
+var _prepared: Dictionary[String, String] = {}
+var _ui_hidden: bool = false
+var _fade: Tween = null
 
 
 func _ready() -> void:
 	if effects != null:
 		effects.speed = speed
+	if camera != null:
+		camera.speed = speed
 
 
 func reset(viewer: String) -> void:
@@ -43,6 +59,9 @@ func reset(viewer: String) -> void:
 	messages.clear()
 	_queue.clear()
 	_head = 0
+	_last_effect = &""
+	_last_effect_actor = ""
+	_prepared.clear()
 
 
 func enqueue(events: Array[TBattleEvent]) -> void:
@@ -94,6 +113,8 @@ func _run() -> void:
 
 ## Shows one event. Override in a subclass to change how an event plays; call `super` for the rest.
 func play(event: TBattleEvent) -> void:
+	if event.type == "-ability" or event.from.begins_with("ability:"):
+		clear_last_effect()
 	match event.type:
 		"gametype":
 			state.apply(event)
@@ -105,7 +126,10 @@ func play(event: TBattleEvent) -> void:
 			var user: TBattleSlot = _slot(event.actor)
 			await say(_text(&"BATTLE_MSG_MOVE", {"pokemon": name_of(event.actor), "move": event.arg(1)}), short_message_time)
 			if user != null and not event.has_tag("still"):
-				await effects.move_used(user, TBattleSpriteProvider.to_id(event.arg(1)))
+				var move_id: String = TBattleSpriteProvider.to_id(event.arg(1))
+				var variant: int = 1 if _prepared.get(event.actor, "") == move_id else 0
+				_prepared.erase(event.actor)
+				await play_move_animation(user, _slot(event.arg(2)), move_id, variant)
 		"-damage":
 			await _play_damage(event)
 		"-heal":
@@ -120,6 +144,10 @@ func play(event: TBattleEvent) -> void:
 		"-status":
 			state.apply(event)
 			_refresh_box(event.actor)
+			var afflicted: TBattleSlot = _slot(event.actor)
+			if afflicted != null and camera != null:
+				_note_effect(&"status", event.actor)
+				await camera.play_effect("status_" + event.arg(1), afflicted)
 			await say(_text(StringName("BATTLE_MSG_STATUS_" + event.arg(1).to_upper()), {"pokemon": name_of(event.actor)}))
 		"-curestatus":
 			var status: String = event.arg(1)
@@ -195,39 +223,44 @@ func play(event: TBattleEvent) -> void:
 			elif not event.has_tag("silent"):
 				await say(_text(&"BATTLE_MSG_ENDITEM", {"pokemon": name_of(event.actor), "item": event.arg(1)}))
 		"-prepare":
+			var charging: TBattleSlot = _slot(event.actor)
+			var charge_id: String = TBattleSpriteProvider.to_id(event.arg(1))
+			_prepared[event.actor] = charge_id
+			if charging != null:
+				await play_move_animation(charging, _slot(event.arg(2)), charge_id, 0)
 			await say(_text(&"BATTLE_MSG_PREPARE", {"pokemon": name_of(event.actor), "move": event.arg(1)}))
 		"-mega":
 			state.apply(event)
 			_refresh_box(event.actor)
 			var mega_slot: TBattleSlot = _slot(event.actor)
 			if mega_slot != null:
-				await effects.mega(mega_slot)
+				await _focused(mega_slot, effects.mega.bind(mega_slot))
 			await say(_text(&"BATTLE_MSG_MEGA", {"pokemon": name_of(event.actor)}))
 		"-primal":
 			state.apply(event)
 			_refresh_box(event.actor)
 			var primal_slot: TBattleSlot = _slot(event.actor)
 			if primal_slot != null:
-				await effects.primal(primal_slot)
+				await _focused(primal_slot, effects.primal.bind(primal_slot))
 			await say(_text(&"BATTLE_MSG_PRIMAL", {"pokemon": name_of(event.actor)}))
 		"-burst":
 			state.apply(event)
 			_refresh_box(event.actor)
 			var burst_slot: TBattleSlot = _slot(event.actor)
 			if burst_slot != null:
-				await effects.ultra_burst(burst_slot)
+				await _focused(burst_slot, effects.ultra_burst.bind(burst_slot))
 			await say(_text(&"BATTLE_MSG_ULTRA_BURST", {"pokemon": name_of(event.actor)}))
 		"-zpower":
 			var z_slot: TBattleSlot = _slot(event.actor)
 			if z_slot != null:
-				await effects.z_power(z_slot)
+				await _focused(z_slot, effects.z_power.bind(z_slot))
 			await say(_text(&"BATTLE_MSG_ZPOWER", {"pokemon": name_of(event.actor)}))
 		"-terastallize":
 			state.apply(event)
 			_refresh_box(event.actor)
 			var tera_slot: TBattleSlot = _slot(event.actor)
 			if tera_slot != null:
-				await effects.terastallize(tera_slot, scene.type_color(event.arg(1)))
+				await _focused(tera_slot, effects.terastallize.bind(tera_slot, scene.type_color(event.arg(1))))
 			await say(_text(&"BATTLE_MSG_TERA", {"pokemon": name_of(event.actor), "type": tr(StringName("BATTLE_TYPE_" + event.arg(1).to_upper()))}))
 		"message", "-message":
 			await say(event.arg(0))
@@ -259,6 +292,8 @@ func _play_switch(event: TBattleEvent) -> void:
 			await say(_text(&"BATTLE_MSG_WITHDREW", {"trainer": trainer_name(side), "pokemon": before.name}), short_message_time)
 		if slot != null:
 			await effects.switch_out(slot)
+			if slot.hp_box != null:
+				slot.hp_box.visible = false
 	var mon: TBattleState.Mon = state.apply(event)
 	if event.type == "switch":
 		if own:
@@ -269,7 +304,15 @@ func _play_switch(event: TBattleEvent) -> void:
 		var sheet: TSpeciesSheet = scene.sheet_for(mon, slot.near)
 		slot.show_mon(mon, sheet, scene.tint_for(mon, sheet.texture if sheet != null else null))
 		if event.type != "replace":
+			if slot.hp_box != null:
+				slot.hp_box.visible = false
+			_note_effect(&"switch_in", event.actor)
+			if camera != null:
+				camera.play_effect("switch_in", slot)
 			await effects.switch_in(slot)
+			await _camera_done()
+			if slot.hp_box != null and slot.mon == mon:
+				slot.hp_box.visible = true
 	if event.type == "drag":
 		await say(_text(&"BATTLE_MSG_DRAGGED", {"pokemon": name_of(event.actor)}))
 
@@ -321,6 +364,9 @@ func _play_faint(event: TBattleEvent) -> void:
 	var name: String = name_of(event.actor)
 	state.apply(event)
 	if slot != null:
+		if slot.hp_box != null:
+			slot.hp_box.visible = false
+		_note_effect(&"faint", event.actor)
 		await effects.faint(slot)
 		slot.clear()
 	await say(_text(&"BATTLE_MSG_FAINT", {"pokemon": name}))
@@ -344,12 +390,104 @@ func _play_boost(event: TBattleEvent) -> void:
 	var up: bool = event.type == "-boost"
 	var amount: int = int(event.arg(2, "1"))
 	var slot: TBattleSlot = _slot(event.actor)
-	if slot != null and amount > 0:
+	if slot != null and amount > 0 and stat_effect_allowed(up, event.actor):
+		if camera != null:
+			camera.play_effect("stat_up" if up else "stat_down", slot)
 		await effects.stat_change(slot, up)
+		await _camera_done()
 	var level: String = str(clampi(amount, 0, 3))
 	var key: String = ("BATTLE_MSG_BOOST_" if up else "BATTLE_MSG_UNBOOST_") + level
 	var stat: String = tr(StringName("BATTLE_STAT_" + event.arg(1).to_upper()))
 	await say(_text(StringName(key), {"pokemon": name_of(event.actor), "stat": stat}))
+
+
+## Plays a move's animation as B2W2 does: the message box fades out and every HP box is hidden
+## (not for Transform, Mirror Move and Nature Power, which keep the HP boxes), the camera plays the
+## move's track with the placeholder animation, then the UI comes back.
+func play_move_animation(user: TBattleSlot, target: TBattleSlot, move_id: String, variant: int) -> void:
+	_note_effect(&"move", user.mon.key if user.mon != null else "")
+	await hide_ui(TBattleCamera.hides_gauges(move_id))
+	if camera != null:
+		camera.play_move(move_id, user, target, variant)
+	await effects.move_used(user, move_id)
+	await _camera_done()
+	show_ui()
+
+
+## Fades the message box out over B2W2's 6 frames and hides the HP boxes (`gauges`).
+func hide_ui(gauges: bool) -> void:
+	_ui_hidden = true
+	if gauges and scene.layout != null and scene.layout.hud != null:
+		scene.layout.hud.visible = false
+	if message_box == null or not message_box.visible:
+		return
+	_stop_fade()
+	if speed > 0.0:
+		_fade = create_tween()
+		_fade.tween_property(message_box, "modulate:a", 0.0, 6.0 / 60.0 / speed)
+		await _fade.finished
+		_fade = null
+	message_box.visible = false
+	message_box.modulate.a = 1.0
+	message_box.show_text("")
+
+
+func show_ui() -> void:
+	_ui_hidden = false
+	_stop_fade()
+	if scene.layout != null and scene.layout.hud != null:
+		scene.layout.hud.visible = true
+	if message_box != null:
+		message_box.modulate.a = 1.0
+		message_box.visible = true
+
+
+func is_ui_hidden() -> bool:
+	return _ui_hidden
+
+
+## B2W2's de-duplication (`btlv_effvm.c:612`): a stat-up (or stat-down) effect on the Pokémon of
+## the last effect, when that effect was the same, is skipped.
+func stat_effect_allowed(up: bool, ident: String) -> bool:
+	var kind: StringName = &"stat_up" if up else &"stat_down"
+	var key: String = TBattleState.key_of(ident)
+	if _last_effect == kind and _last_effect_actor == key:
+		return false
+	_note_effect(kind, ident)
+	return true
+
+
+## An ability popup clears the last effect (`BtlvEffect_ClearVoices`).
+func clear_last_effect() -> void:
+	_last_effect = &""
+	_last_effect_actor = ""
+
+
+func _note_effect(kind: StringName, ident: String) -> void:
+	_last_effect = kind
+	_last_effect_actor = TBattleState.key_of(ident) if ident.contains(":") else ident
+
+
+func _focused(slot: TBattleSlot, effect: Callable) -> void:
+	_note_effect(&"mechanic", slot.mon.key if slot.mon != null else "")
+	if camera != null:
+		await camera.focus(slot)
+	await effect.call()
+	if camera != null:
+		await camera.release()
+
+
+func _camera_done() -> void:
+	if camera != null and camera.is_busy() and speed > 0.0:
+		while camera.is_busy():
+			await get_tree().process_frame
+
+
+func _stop_fade() -> void:
+	if _fade != null:
+		var running: Tween = _fade
+		_fade = null
+		running.kill()
 
 
 func _play_weather(event: TBattleEvent) -> void:

@@ -1,0 +1,647 @@
+class_name TBattleCamera
+extends Node
+## Black 2 / White 2's battle camera on Tessera's 2D stage. It only moves `stage` (position and
+## scale) and the size of the slots; the HUD never moves. Moves and effects play B2W2's camera
+## commands from `tracks` (built from the decompilation by `tools/pokebw2/battle/build_battle_camera.gd`)
+## with B2W2's presets (`TBattleCameraPresets`), the frames of `shots` and the step and brake of
+## `TBattleCameraMover`, at a fixed 60 ticks per second scaled by `speed` (0 plays everything at
+## once). While the player chooses, the camera frames the active Pokémon and, after `idle_ticks`,
+## wanders as B2W2 does. At rest it does not process. In the editor the stage keeps its saved
+## (default) framing: nothing here runs there.
+
+signal shot_started(shot: StringName)
+signal track_finished
+
+const TICK: float = 1.0 / 60.0
+const MCSS_FLAT: int = 0
+const MCSS_DEPTH: int = 1
+const VAR_ATTACKER_VANISH: int = 18
+const VAR_ATTACKER_SIDE: int = 19
+const VAR_BATTLE_STYLE: int = 39
+const VAR_MCSS_SCALED: int = 53
+const VAR_CAMERA_SAVED: int = 54
+const VAR_CAMERA_LOCKED: int = 56
+## B2W2's sprite scales on the wide shot (`ScaleAllMcss(0xa66, 0xb9a)`): player side, foe side.
+const WIDE_SCALE_PLAYER: float = 0xa66 / 4096.0
+const WIDE_SCALE_FOE: float = 0xb9a / 4096.0
+const IDLE_EFFECTS: PackedStringArray = ["idle_0", "idle_1", "idle_2", "idle_3", "idle_4", "idle_5"]
+## Moves whose animation keeps the HP boxes (`btlv_effvm.c:618`).
+const KEEP_GAUGES: PackedStringArray = ["transform", "mirrormove", "naturepower"]
+
+@export var stage: Node2D
+@export var shots: TBattleCameraShots
+@export var tracks: JSON
+@export var enabled: bool = true
+## Ticks without a screen change before the camera starts wandering in the command menus.
+@export var idle_ticks: int = 900
+## Camera of moves that have no B2W2 track (newer than Gen 5): in for `fallback_frames` with
+## brake `fallback_brake`, `fallback_hold` ticks on the shot, back to the default framing.
+@export var fallback_frames: int = 16
+@export var fallback_brake: int = 8
+@export var fallback_hold: int = 30
+
+var speed: float = 1.0
+var per_side: int = 1
+var layout: TBattleLayout = null
+var rig: TBattleCameraRig = null
+var mover: TBattleCameraMover = TBattleCameraMover.new()
+var camera_saved: bool = false
+var camera_locked: bool = false
+var camera_reset: bool = false
+var mcss_scaled: bool = false
+var mcss_mode: int = MCSS_DEPTH
+var saved_state: Vector3 = Vector3(320.0, 180.0, 1.0)
+
+var _slots: Array[TBattleSlot] = []
+var _views: PackedInt32Array = PackedInt32Array()
+var _flat: Array[bool] = []
+var _side_scale: PackedFloat64Array = PackedFloat64Array([1.0, 1.0])
+var _side_goal: PackedFloat64Array = PackedFloat64Array([1.0, 1.0])
+var _side_step: PackedFloat64Array = PackedFloat64Array([0.0, 0.0])
+var _scale_wait: PackedInt32Array = PackedInt32Array([0, 0])
+var _scale_wait_reset: PackedInt32Array = PackedInt32Array([0, 0])
+var _shake_x: Vector2 = Vector2.ZERO
+var _shake_y: Vector2 = Vector2.ZERO
+var _default_state: Vector3 = Vector3(320.0, 180.0, 1.0)
+var _rig_default: Vector3 = Vector3(320.0, 180.0, 1.0)
+var _moves: Dictionary = {}
+var _effects: Dictionary = {}
+var _targets: Dictionary = {}
+
+var _ops: Array = []
+var _pc: int = 0
+var _running: bool = false
+var _wait_ticks: int = 0
+var _wait_camera: bool = false
+var _attacker: int = TBattleCameraRig.POS_NONE
+var _defender: int = TBattleCameraRig.POS_NONE
+var _target: int = TBattleCameraPresets.TARGET_SELECTED
+var _attacker_slot: TBattleSlot = null
+var _accumulated: float = 0.0
+var _idle_on: bool = false
+var _idle_timer: int = 0
+var _idle_last: int = -1
+var _idle_playing: bool = false
+var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+
+
+func _ready() -> void:
+	set_process(false)
+	if tracks != null and tracks.data is Dictionary:
+		var data: Dictionary = tracks.data
+		_moves = data.get("moves", {})
+		_effects = data.get("effects", {})
+		_targets = data.get("targets", {})
+
+
+## The rig of a layout: its slot markers (stage coordinates) on B2W2's anchors.
+static func rig_for(value: TBattleLayout) -> TBattleCameraRig:
+	if value == null:
+		return null
+	var near: Array[Vector2] = [Vector2.ZERO, Vector2.ZERO]
+	var far: Array[Vector2] = [Vector2.ZERO, Vector2.ZERO]
+	for slot: TBattleSlot in value.slots():
+		var at: Vector2 = value.position + slot.position
+		if slot.index > 1:
+			continue
+		if slot.near:
+			near[slot.index] = at
+		else:
+			far[slot.index] = at
+	if value.per_side <= 1:
+		return TBattleCameraRig.for_singles(near[0], far[0])
+	return TBattleCameraRig.for_doubles(near[0], far[0], near[1], far[1])
+
+
+## B2W2's view position of a slot (`TBattleCameraRig.POS_*`).
+static func view_of(slot: TBattleSlot, slots_per_side: int) -> int:
+	if slot == null:
+		return TBattleCameraRig.POS_NONE
+	if slots_per_side <= 1:
+		return TBattleCameraRig.POS_SINGLE_PLAYER if slot.near else TBattleCameraRig.POS_SINGLE_ENEMY
+	var base: int = TBattleCameraRig.POS_PLAYER_1 if slot.near else TBattleCameraRig.POS_ENEMY_1
+	return base + 2 * mini(slot.index, 1)
+
+
+## Frames the stage for `value` and puts the camera on its default framing at once.
+func setup(value: TBattleLayout) -> void:
+	_stop_track()
+	layout = value
+	per_side = value.per_side if value != null else 1
+	rig = rig_for(value)
+	_slots.clear()
+	_views.clear()
+	_flat.clear()
+	if value != null:
+		for slot: TBattleSlot in value.slots():
+			_slots.append(slot)
+			_views.append(view_of(slot, per_side))
+			_flat.append(true)
+	if rig != null:
+		_shake_x = rig.shake_pixels(1)
+		_shake_y = rig.shake_pixels(0)
+		_rig_default = rig.shot_frame(TBattleCameraRig.SHOT_DEFAULT).to_state()
+	_default_state = frame(TBattleCameraRig.SHOT_DEFAULT).to_state()
+	mover.stop()
+	mover.cut(_default_state)
+	camera_saved = false
+	camera_locked = false
+	camera_reset = false
+	mcss_scaled = false
+	mcss_mode = MCSS_DEPTH
+	for i: int in 2:
+		_side_scale[i] = 1.0
+		_side_goal[i] = 1.0
+		_side_step[i] = 0.0
+	_idle_on = false
+	_idle_playing = false
+	_apply()
+	_update_processing()
+
+
+func frame(shot: StringName) -> TBattleCameraFrame:
+	var found: TBattleCameraFrame = shots.frame(per_side, shot) if shots != null else null
+	if found != null:
+		return found
+	if rig != null:
+		return rig.shot_frame(shot)
+	return TBattleCameraFrame.new()
+
+
+func is_busy() -> bool:
+	return _running or mover.is_moving()
+
+
+func is_at_default() -> bool:
+	return not mover.is_moving() and mover.state().is_equal_approx(_default_state)
+
+
+func has_track(move_id: String) -> bool:
+	return _moves.has(move_id)
+
+
+func target_of(move_id: String) -> String:
+	return str(_targets.get(move_id, "normal"))
+
+
+## Whether a move's animation hides the HP boxes (all but Transform, Mirror Move, Nature Power).
+static func hides_gauges(move_id: String) -> bool:
+	return not KEEP_GAUGES.has(move_id)
+
+
+## Plays the camera of a move animation and returns when it ends. `variant` picks the script's
+## variant (two-turn moves: 0 charges, 1 strikes). Moves without a track use the fallback.
+func play_move(move_id: String, attacker: TBattleSlot, defender: TBattleSlot, variant: int = 0) -> void:
+	_stop_idle()
+	await _wait_free()
+	var target_name: String = target_of(move_id)
+	_prepare(attacker, defender, TBattleCameraPresets.target_of(target_name))
+	var track: Dictionary = _moves.get(move_id, {})
+	if track.is_empty():
+		_start(_fallback_ops(target_name), 0)
+	else:
+		_start_track(track, variant)
+	if _running:
+		await track_finished
+
+
+## Plays a per-slot effect's camera (`stat_up`, `stat_down`, `switch_in`, `status_par`...).
+func play_effect(key: String, slot: TBattleSlot) -> void:
+	_stop_idle()
+	await _wait_free()
+	_prepare(slot, null, TBattleCameraPresets.TARGET_SELECTED)
+	var track: Dictionary = _effects.get(key, {})
+	if track.is_empty():
+		return
+	_start_track(track, 0)
+	if _running:
+		await track_finished
+
+
+## A short focus on a Pokémon for effects B2W2 does not have (Mega Evolution, Primal Reversion,
+## Dynamax, Terastallization): a Tessera choice. `focus` goes to the attacker shot, `release`
+## goes back to the default framing.
+func focus(slot: TBattleSlot) -> void:
+	_stop_idle()
+	await _wait_free()
+	_prepare(slot, null, TBattleCameraPresets.TARGET_USER)
+	_start([["p", 1, TBattleCameraPresets.ATTACKER, fallback_frames, 0, fallback_brake], ["w", 0], ["e"]], 0)
+	if _running:
+		await track_finished
+
+
+func release() -> void:
+	await _wait_free()
+	_start([["p", 1, TBattleCameraPresets.DEFAULT, fallback_frames, 0, fallback_brake], ["w", 0], ["e"]], 0)
+	if _running:
+		await track_finished
+
+
+## The command menu opened for `slot`: B2W2's 0x23f (singles) or 0x240 / 0x241 (doubles), a short
+## pan to the active Pokémon that is then saved; the idle wander starts counting.
+func command_select(slot: TBattleSlot) -> void:
+	_stop_idle()
+	var key: String = "command_single"
+	if per_side > 1:
+		key = "command_double_b" if slot != null and slot.index > 0 else "command_double_a"
+	_prepare(slot, null, TBattleCameraPresets.TARGET_SELECTED)
+	_start_track(_effects.get(key, {}), 0)
+	_idle_on = true
+	_update_processing()
+
+
+## The move menu opened: in doubles, B2W2's 0x244 (wide over 16 frames, sprites scaled down).
+func move_menu() -> void:
+	_stop_idle()
+	_idle_on = true
+	if per_side > 1:
+		_prepare(null, null, TBattleCameraPresets.TARGET_SELECTED)
+		_start_track(_effects.get("move_menu_wide", {}), 0)
+	_update_processing()
+
+
+## Another choosing screen opened (party, targets): the wander stops and counts again.
+func menu_changed() -> void:
+	_stop_idle()
+	_idle_on = true
+	_update_processing()
+
+
+## The player chose: B2W2's 0x236, back to the default framing over 16 frames, sprite scale reset.
+func leave_menu() -> void:
+	var was_idle: bool = _idle_on
+	_stop_idle()
+	_idle_on = false
+	if not was_idle and is_at_default() and not mcss_scaled and not camera_saved:
+		_update_processing()
+		return
+	_prepare(null, null, TBattleCameraPresets.TARGET_SELECTED)
+	_start_track(_effects.get("leave_menu", {}), 0)
+	_update_processing()
+
+
+## Effects wait for the one playing, as B2W2 queues them (`BtlvEffect_DelayedMoveTask`).
+func _wait_free() -> void:
+	while _running:
+		await track_finished
+
+
+## Advances the camera by `count` ticks (tests and manual stepping).
+func step_ticks(count: int) -> void:
+	for i: int in count:
+		_tick()
+
+
+func _process(delta: float) -> void:
+	_accumulated += delta * maxf(speed, 0.0)
+	while _accumulated >= TICK:
+		_accumulated -= TICK
+		_tick()
+	_update_processing()
+
+
+func _tick() -> void:
+	mover.tick()
+	_tick_scales()
+	if _running:
+		_run()
+	elif _idle_on:
+		if _idle_playing:
+			_next_idle()
+		elif _idle_timer < idle_ticks:
+			_idle_timer += 1
+		else:
+			_next_idle()
+	_apply()
+
+
+func _update_processing() -> void:
+	var active: bool = enabled and speed > 0.0 and (_running or mover.is_moving() or _scaling() or _idle_on)
+	if not active:
+		_accumulated = 0.0
+	set_process(active)
+
+
+func _scaling() -> bool:
+	return _side_scale[0] != _side_goal[0] or _side_scale[1] != _side_goal[1]
+
+
+func _prepare(attacker: TBattleSlot, defender: TBattleSlot, target: int) -> void:
+	_attacker_slot = attacker
+	_attacker = view_of(attacker, per_side)
+	_defender = view_of(defender, per_side)
+	_target = target
+	mcss_mode = MCSS_DEPTH
+
+
+func _fallback_ops(target_name: String) -> Array:
+	var preset: int = TBattleCameraPresets.DEFENDER
+	match target_name:
+		"self", "allySide", "allyTeam", "allies", "adjacentAllyOrSelf":
+			preset = TBattleCameraPresets.ATTACKER
+		"allAdjacent", "allAdjacentFoes", "all":
+			preset = TBattleCameraPresets.WIDE if per_side > 1 else TBattleCameraPresets.DEFENDER
+	return [
+		["p", 1, preset, fallback_frames, 0, fallback_brake], ["w", 0], ["f", fallback_hold],
+		["p", 1, TBattleCameraPresets.DEFAULT, fallback_frames, 0, fallback_brake], ["w", 0], ["e"],
+	]
+
+
+func _start_track(track: Dictionary, variant: int) -> void:
+	if track.is_empty():
+		return
+	var entries: Array = track.get("entries", [0])
+	var entry: int = int(entries[variant]) if variant >= 0 and variant < entries.size() else int(entries[0]) if not entries.is_empty() else 0
+	_start(track.get("ops", []), entry)
+
+
+func _start(ops: Array, entry: int) -> void:
+	if not enabled or rig == null:
+		return
+	_stop_track()
+	_ops = ops
+	_pc = entry
+	_wait_ticks = 0
+	_wait_camera = false
+	_running = true
+	if speed <= 0.0:
+		_run_instant()
+		return
+	_run()
+	_update_processing()
+
+
+func _stop_track() -> void:
+	if _running:
+		_running = false
+		_ops = []
+		track_finished.emit()
+
+
+func _stop_idle() -> void:
+	_idle_timer = 0
+	if _idle_playing:
+		_idle_playing = false
+		if _running:
+			_running = false
+			_ops = []
+		mover.stop()
+
+
+func _next_idle() -> void:
+	if _effects.is_empty():
+		_idle_on = false
+		return
+	var pick: int = _rng.randi_range(0, IDLE_EFFECTS.size() - 1)
+	while pick == _idle_last:
+		pick = _rng.randi_range(0, IDLE_EFFECTS.size() - 1)
+	_idle_last = pick
+	_prepare(null, null, TBattleCameraPresets.TARGET_SELECTED)
+	_start_track(_effects.get(IDLE_EFFECTS[pick], {}), 0)
+	_idle_playing = _running
+
+
+func _run_instant() -> void:
+	var guard: int = 0
+	while _running and guard < 100000:
+		guard += 1
+		_wait_ticks = 0
+		if _wait_camera:
+			mover.finish()
+			_finish_scales()
+			_wait_camera = false
+			_camera_stopped()
+		if _pc >= _ops.size():
+			_end()
+			break
+		var op: Array = _ops[_pc]
+		_pc += 1
+		_exec(op)
+	mover.finish()
+	_finish_scales()
+	_apply()
+
+
+func _run() -> void:
+	while _running:
+		if _wait_ticks > 0:
+			_wait_ticks -= 1
+			return
+		if _wait_camera:
+			if mover.is_moving():
+				return
+			_wait_camera = false
+			_camera_stopped()
+		if _pc >= _ops.size():
+			_end()
+			return
+		var op: Array = _ops[_pc]
+		_pc += 1
+		_exec(op)
+
+
+func _end() -> void:
+	_running = false
+	_ops = []
+	_idle_playing = false
+	track_finished.emit()
+
+
+func _camera_stopped() -> void:
+	if camera_reset:
+		camera_reset = false
+		mcss_mode = MCSS_DEPTH
+		_set_flat_all(true)
+
+
+func _exec(op: Array) -> void:
+	match str(op[0]):
+		"p":
+			_preset(int(op[1]), int(op[2]), int(op[3]), int(op[4]), int(op[5]))
+		"m":
+			_custom_move(int(op[1]), Vector3(op[2], op[3], op[4]), Vector3(op[5], op[6], op[7]), int(op[8]), int(op[9]), int(op[10]))
+		"s":
+			mover.shake(int(op[1]), float(op[2]), int(op[3]), int(op[4]), int(op[5]))
+		"save":
+			camera_saved = true
+			saved_state = mover.state()
+		"cm":
+			if int(op[2]) == 0:
+				mcss_mode = int(op[1])
+				_reset_mcss()
+			else:
+				_set_flat(_attacker_slot, int(op[1]) == MCSS_FLAT)
+		"sc":
+			_scale_code(int(op[1]), float(op[2]), int(op[3]), int(op[4]))
+		"w":
+			_wait_ticks = int(op[1])
+			_wait_camera = true
+		"f":
+			_wait_ticks = int(op[1])
+		"v":
+			match int(op[1]):
+				VAR_MCSS_SCALED:
+					mcss_scaled = int(op[2]) != 0
+				VAR_CAMERA_SAVED:
+					camera_saved = int(op[2]) != 0
+				VAR_CAMERA_LOCKED:
+					camera_locked = int(op[2]) != 0
+		"if":
+			if _compare(_variable(int(op[1])), int(op[2]), int(op[3])):
+				_pc = int(op[4])
+		"j":
+			_pc = int(op[1])
+		"cs":
+			var track: Dictionary = _moves.get(str(op[1]), {})
+			var entries: Array = track.get("entries", [0])
+			_ops = track.get("ops", [["e"]])
+			_pc = int(entries[0]) if not entries.is_empty() else 0
+		"e":
+			_pc = _ops.size()
+
+
+func _preset(move_type: int, preset: int, frames: int, step_wait: int, brake: int) -> void:
+	if camera_locked:
+		return
+	var kind: int = preset
+	if kind == TBattleCameraPresets.SAVED_PRESET and not camera_saved:
+		kind = TBattleCameraPresets.DEFAULT
+	if TBattleCameraPresets.is_reset(kind):
+		camera_reset = true
+	else:
+		_reset_mcss()
+	var shot: StringName = TBattleCameraPresets.resolve(kind, _attacker, _defender, _target, per_side > 1, camera_saved)
+	if shot == TBattleCameraPresets.NONE:
+		return
+	if shot == TBattleCameraPresets.FLAT:
+		_set_flat_all(true)
+		return
+	var goal: Vector3 = saved_state if shot == TBattleCameraPresets.SAVED else frame(shot).to_state()
+	if shot == TBattleCameraRig.SHOT_WIDE:
+		if camera_reset:
+			_scale_side(0, WIDE_SCALE_PLAYER, frames, step_wait)
+			_scale_side(1, WIDE_SCALE_FOE, frames, step_wait)
+			mcss_scaled = true
+	elif shot != TBattleCameraPresets.SAVED and mcss_scaled:
+		_scale_side(0, 1.0, frames, step_wait)
+		_scale_side(1, 1.0, frames, step_wait)
+		mcss_scaled = false
+	_go(shot, goal, move_type, frames, step_wait, brake)
+
+
+func _custom_move(mode: int, pos: Vector3, target: Vector3, frames: int, step_wait: int, brake: int) -> void:
+	_reset_mcss()
+	var goal: Vector3 = Vector3.ZERO
+	if mode == 2:
+		var moved: Vector3 = rig.frame_for(TBattleCameraRig.DEFAULT_POS + pos, TBattleCameraRig.DEFAULT_TARGET + target).to_state()
+		goal = mover.state() + (moved - _rig_default)
+	else:
+		goal = rig.frame_for(pos, target).to_state()
+	_go(&"custom", goal, 0 if mode == 0 else 1, frames, step_wait, brake)
+
+
+func _go(shot: StringName, goal: Vector3, move_type: int, frames: int, step_wait: int, brake: int) -> void:
+	var moving: bool = not goal.is_equal_approx(mover.goal() if mover.is_moving() else mover.state())
+	if move_type == 0:
+		mover.cut(goal)
+	else:
+		mover.move_to(goal, frames, step_wait, brake)
+	if moving:
+		shot_started.emit(shot)
+
+
+func _variable(id: int) -> int:
+	match id:
+		VAR_ATTACKER_VANISH:
+			return 1 if _attacker_slot != null and _attacker_slot.sprite != null and not _attacker_slot.sprite.visible else 0
+		VAR_ATTACKER_SIDE:
+			return _attacker & 1 if _attacker != TBattleCameraRig.POS_NONE else 0
+		VAR_BATTLE_STYLE:
+			return 0 if per_side <= 1 else 1
+		VAR_MCSS_SCALED:
+			return 1 if mcss_scaled else 0
+		VAR_CAMERA_SAVED:
+			return 1 if camera_saved else 0
+		VAR_CAMERA_LOCKED:
+			return 1 if camera_locked else 0
+	return 0
+
+
+static func _compare(value: int, cmp: int, constant: int) -> bool:
+	match cmp:
+		0:
+			return value == constant
+		1:
+			return value != constant
+		2:
+			return value < constant
+		3:
+			return value > constant
+		4:
+			return value <= constant
+		5:
+			return value >= constant
+	return false
+
+
+func _reset_mcss() -> void:
+	_set_flat_all(mcss_mode != MCSS_DEPTH)
+
+
+func _set_flat_all(on: bool) -> void:
+	for i: int in _flat.size():
+		_flat[i] = on
+
+
+func _set_flat(slot: TBattleSlot, on: bool) -> void:
+	var at: int = _slots.find(slot)
+	if at >= 0:
+		_flat[at] = on
+
+
+## `McssScale` of the whole field (`code` 0), the player's side (1) or the foe's (2).
+func _scale_code(code: int, value: float, frames: int, step_wait: int) -> void:
+	if code == 0 or code == 1:
+		_scale_side(0, value, frames, step_wait)
+	if code == 0 or code == 2:
+		_scale_side(1, value, frames, step_wait)
+
+
+func _scale_side(side: int, value: float, frames: int, step_wait: int) -> void:
+	_side_goal[side] = value
+	_side_step[side] = (value - _side_scale[side]) / float(maxi(frames, 1))
+	_scale_wait[side] = step_wait
+	_scale_wait_reset[side] = step_wait
+
+
+func _tick_scales() -> void:
+	for s: int in 2:
+		if _side_scale[s] == _side_goal[s]:
+			continue
+		if _scale_wait[s] > 0:
+			_scale_wait[s] -= 1
+			continue
+		_scale_wait[s] = _scale_wait_reset[s]
+		_side_scale[s] += _side_step[s]
+		if (_side_step[s] >= 0.0 and _side_scale[s] >= _side_goal[s] - 0.000001) or (_side_step[s] < 0.0 and _side_scale[s] <= _side_goal[s] + 0.000001):
+			_side_scale[s] = _side_goal[s]
+
+
+func _finish_scales() -> void:
+	for s: int in 2:
+		_side_scale[s] = _side_goal[s]
+
+
+func _apply() -> void:
+	if stage == null:
+		return
+	var value: Vector3 = mover.state()
+	var zoom: float = maxf(value.z, 0.01)
+	var shake: Vector2 = _shake_x * mover.shake_offset.x + _shake_y * mover.shake_offset.y
+	stage.scale = Vector2(zoom, zoom)
+	stage.position = TBattleCameraRig.STAGE_CENTER - Vector2(value.x, value.y) * zoom - shake
+	for i: int in _slots.size():
+		var slot: TBattleSlot = _slots[i]
+		var side_scale: float = _side_scale[0] if slot.near else _side_scale[1]
+		var size: float = side_scale / zoom if _flat[i] else side_scale
+		slot.scale = Vector2(size, size)

@@ -10,6 +10,8 @@ signal choice_sent(choice: String)
 signal finished(winner: String)
 
 @export var presenter: TBattlePresenter
+## Black 2 / White 2's camera: moves only the `Stage` node; the HUD never moves.
+@export var camera: TBattleCamera
 @export var message_box: TBattleMessageBox
 @export var command_menu: TBattleCommandMenu
 @export var move_menu: TBattleMoveMenu
@@ -123,6 +125,8 @@ func set_layout(per_side: int) -> void:
 	_slots.clear()
 	for candidate: TBattleLayout in layouts:
 		candidate.set_shown(candidate == layout)
+	if camera != null:
+		camera.setup(layout)
 	if layout == null:
 		return
 	var viewer: String = client.side if client != null else "p1"
@@ -135,6 +139,10 @@ func set_layout(per_side: int) -> void:
 
 func per_side() -> int:
 	return layout.per_side if layout != null else 1
+
+
+func _viewer() -> String:
+	return client.side if client != null else "p1"
 
 
 func foe_side() -> String:
@@ -248,6 +256,8 @@ func _finish() -> void:
 	_end_pending = false
 	_pending = null
 	_close_menus()
+	if camera != null:
+		camera.leave_menu()
 	if wait_panel != null:
 		wait_panel.visible = false
 	if not end_reason.is_empty():
@@ -288,6 +298,8 @@ func back() -> void:
 	if target_menu.visible:
 		target_menu.close()
 		move_menu.open(request.active[_slot_index], _blocked_mechanics(), _move_mechanic)
+		if camera != null:
+			camera.move_menu()
 		return
 	if move_menu.visible or (party_menu.visible and request.kind == TBattleRequest.Kind.MOVE):
 		_close_menus()
@@ -364,6 +376,8 @@ func _open_command() -> void:
 	message_box.show_text(tr(&"BATTLE_PROMPT").format({"pokemon": _active_name(_slot_index)}))
 	message_box.reserve_menu_space(true)
 	command_menu.open(can_switch, allow_run, _can_go_back(), allow_bag)
+	if camera != null:
+		camera.command_select(slot_for(_viewer() + char(97 + _slot_index)))
 
 
 func _can_go_back() -> bool:
@@ -397,12 +411,16 @@ func _on_fight() -> void:
 	_close_menus()
 	_move_mechanic = ""
 	move_menu.open(request.active[_slot_index], _blocked_mechanics())
+	if camera != null:
+		camera.move_menu()
 
 
 func _on_party() -> void:
 	_close_menus()
 	var trapped: bool = request.active[_slot_index].trapped
 	party_menu.open(request.team, TBattlePartyMenu.Mode.SWITCH, _picks, true, "BATTLE_CHOOSE_SWITCH", sprite_provider, style, trapped)
+	if camera != null:
+		camera.menu_changed()
 
 
 func _on_run() -> void:
@@ -421,6 +439,8 @@ func _on_move_chosen(index: int, mechanic: String) -> void:
 		move_menu.close()
 		target_menu.open(presenter.state, foe_side(), per_side(), _slot_index, target_type)
 		message_box.show_text(tr(&"BATTLE_CHOOSE_TARGET"))
+		if camera != null:
+			camera.menu_changed()
 		return
 	_commit(move_choice(index, 0, mechanic), mechanic)
 
@@ -473,6 +493,8 @@ func _send() -> void:
 
 func _dispatch(choice: String) -> void:
 	_close_menus()
+	if camera != null:
+		camera.leave_menu()
 	_show_waiting(not request.no_cancel)
 	choice_sent.emit(choice)
 	if client != null:
