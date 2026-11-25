@@ -1,12 +1,12 @@
 extends SceneTree
 
-const LIB: String = "res://tilesets/bw2_tiles3d.res"
-const COLLISION_LIB: String = "res://tilesets/collision_3d.tres"
-const CHARACTERS: String = "res://assets/bw2/characters/"
+const LIB: String = "tilesets/bw2_tiles3d.res"
+const COLLISION_LIB: String = "tilesets/collision_3d.tres"
+const CHARACTERS: String = "assets/bw2/characters/"
 const SIDE: int = 20
 const MARGIN: int = 6
-const TOWN_MAP: String = "res://maps/villa_raiz.tscn"
-const ROUTE_MAP: String = "res://maps/ruta_101.tscn"
+const TOWN_MAP: String = "maps/villa_raiz.tscn"
+const ROUTE_MAP: String = "maps/ruta_101.tscn"
 const SKY: Color = Color(0.5161, 0.7742, 0.9677)
 const M_FLOWERS: int = 0x004
 const M_SAND: int = 0x201
@@ -50,6 +50,8 @@ const ROUTE_OBJECTS: Array = [["crag", Vector2i(10, 12)], ["stone", Vector2i(15,
 const ROUTE_PEOPLE: Array = [["Youngster", "youngster", Vector2i(15, 8), TDir.UP, 0], ["Lass", "lass", Vector2i(2, 13), TDir.DOWN, 2]]
 
 var _lib: MeshLibrary
+var _assets_root: String = "res://"
+var _out_root: String = "res://"
 var _land: TTerrain3D
 
 
@@ -58,16 +60,20 @@ func _init() -> void:
 	if args.size() >= 2 and args[0] == "characters":
 		_convert_characters(args[1])
 	elif args.size() >= 2 and args[0] == "maps":
-		_lib = load(LIB)
-		_save(_town(_layout(args[1], "LittlerootTown")), TOWN_MAP)
-		_save(_route(_layout(args[1], "Route101")), ROUTE_MAP)
+		if args.size() >= 4:
+			_assets_root = args[2]
+			_out_root = args[3]
+		_lib = load(_out_root.path_join(LIB))
+		DirAccess.make_dir_recursive_absolute(_out_root.path_join(TOWN_MAP).get_base_dir())
+		_save(_town(_layout(args[1], "LittlerootTown")), _out_root.path_join(TOWN_MAP))
+		_save(_route(_layout(args[1], "Route101")), _out_root.path_join(ROUTE_MAP))
 	else:
-		push_error("usage: -- characters <dir with BW2 sheets> | -- maps <pokeemerald dir>")
+		push_error("usage: -- characters <dir with BW2 sheets> | -- maps <pokeemerald dir> [<assets root> <output root>]")
 	quit()
 
 
 func _convert_characters(dir: String) -> void:
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(CHARACTERS))
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(_assets_root.path_join(CHARACTERS)))
 	for pair: Array in [["nate", "nate/andar_correr.png"], ["lass", "lass/andar.png"], ["hiker", "hiker/andar.png"],
 			["youngster", "youngster/andar.png"]]:
 		var src: Image = Image.load_from_file(dir.path_join(pair[1]))
@@ -76,7 +82,7 @@ func _convert_characters(dir: String) -> void:
 		var out: Image = Image.create_empty(frame * 3, frame * 4, false, Image.FORMAT_RGBA8)
 		for row: int in 4:
 			out.blit_rect(src, Rect2i(0, SHEET_ROWS[row] * frame, frame * 3, frame), Vector2i(0, row * frame))
-		out.save_png(ProjectSettings.globalize_path(CHARACTERS + pair[0] + ".png"))
+		out.save_png(ProjectSettings.globalize_path(_assets_root.path_join(CHARACTERS) + pair[0] + ".png"))
 		print("sheet ", pair[0])
 
 
@@ -157,7 +163,7 @@ func _town(bytes: PackedByteArray) -> TesseraMap3D:
 		_land.set_object((s[0] as Vector2i) + m, s[1])
 	var map: TesseraMap3D = _build_map("VillaRaiz")
 	_add_people(map, TOWN_PEOPLE, TOWN_ARRIVAL + m, TDir.DOWN)
-	_warp(map, "North", Vector2i(TOWN_EXIT[0] + MARGIN, 0), TOWN_EXIT.size(), ROUTE_MAP, "South", TDir.DOWN)
+	_warp(map, "North", Vector2i(TOWN_EXIT[0] + MARGIN, 0), TOWN_EXIT.size(), _out_root.path_join(ROUTE_MAP), "South", TDir.DOWN)
 	return map
 
 
@@ -215,7 +221,7 @@ func _route(bytes: PackedByteArray) -> TesseraMap3D:
 		_land.set_object(c, "hiun_tree")
 	var map: TesseraMap3D = _build_map("Ruta101")
 	_add_people(map, ROUTE_PEOPLE, Vector2i(ROUTE_SOUTH_EXIT[0] + MARGIN, side - 3), TDir.UP)
-	_warp(map, "South", Vector2i(ROUTE_SOUTH_EXIT[0] + MARGIN, side - 1), ROUTE_SOUTH_EXIT.size(), TOWN_MAP, "North", TDir.UP)
+	_warp(map, "South", Vector2i(ROUTE_SOUTH_EXIT[0] + MARGIN, side - 1), ROUTE_SOUTH_EXIT.size(), _out_root.path_join(TOWN_MAP), "North", TDir.UP)
 	return map
 
 
@@ -231,7 +237,7 @@ func _build_map(map_name: String) -> TesseraMap3D:
 	gm.owner = map
 	var col: GridMap = GridMap.new()
 	col.name = TesseraMap3D.COLLISION_MAP_NAME
-	col.mesh_library = load(COLLISION_LIB)
+	col.mesh_library = load(_out_root.path_join(COLLISION_LIB))
 	col.cell_size = Vector3.ONE
 	col.cell_center_y = false
 	map.add_child(col)
@@ -248,6 +254,15 @@ func _build_map(map_name: String) -> TesseraMap3D:
 	actors.name = "Actors"
 	map.add_child(actors)
 	actors.owner = map
+	var ui: CanvasLayer = CanvasLayer.new()
+	ui.name = "UI"
+	map.add_child(ui)
+	ui.owner = map
+	var pad: TesseraTouchPad = TesseraTouchPad.new()
+	pad.name = "TouchPad"
+	pad.set_anchors_preset(Control.PRESET_FULL_RECT)
+	ui.add_child(pad)
+	pad.owner = map
 	return map
 
 
@@ -262,7 +277,7 @@ func _actor(map: Node, parent: Node, actor_name: String, sheet: String, cell: Ve
 		player: bool, code: int) -> void:
 	var a: TesseraActor3D = TesseraActor3D.new()
 	a.name = actor_name
-	a.sheet = load(CHARACTERS + sheet + ".png")
+	a.sheet = load(_assets_root.path_join(CHARACTERS) + sheet + ".png")
 	a.facing = facing
 	a.is_player = player
 	a.move_code = code

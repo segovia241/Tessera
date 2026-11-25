@@ -1,6 +1,6 @@
 {
-	"folder": "res://assets/bw2/tiles3d",
-	"models": "res://assets/bw2/campo/props",
+	"folder": "assets/bw2/tiles3d",
+	"models": "assets/bw2/campo/props",
 	"wall": "_pared.png",
 	"lip": "_cornisa.png",
 	"low_wall": "_pared_baja.png",

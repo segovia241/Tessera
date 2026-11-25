@@ -4,6 +4,10 @@ extends Resource
 ## them. TTileLibrary3D turns it into the MeshLibrary a GridMap paints with, one item per tile piece.
 ## It is usually written as a JSON file next to the textures, so it can be edited without the engine.
 ##
+## `folder` and `models` may be relative: they are then read from `root`, the folder of the project the
+## tileset is used in (res:// by default), so the same tileset serves a game project and any folder
+## that holds a copy of its assets.
+##
 ## Ground tiles (`ground`): `key`, `name` (with its tags in brackets), `top` (PNG that repeats over the
 ## world), and optionally `group` (tiles of one group join without an edge), `wall` and `lip` (the side
 ## and its strip, when not the tileset's), `border` (an atlas of 47 edge pieces), `steps` (a lower
@@ -17,6 +21,7 @@ extends Resource
 
 const FORMS: Array[String] = ["cross", "plane", "block", "model"]
 
+@export var root: String = "res://"
 @export var folder: String = ""
 @export var models: String = ""
 @export var wall: String = ""
@@ -29,12 +34,14 @@ const FORMS: Array[String] = ["cross", "plane", "block", "model"]
 var _textures: Dictionary[String, Texture2D] = {}
 
 
-static func load_json(path: String) -> TTileset3D:
+static func load_json(path: String, p_root: String = "res://") -> TTileset3D:
 	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if not data is Dictionary:
 		push_error("TTileset3D: %s is not a tileset" % path)
 		return null
-	return from_dictionary(data)
+	var ts: TTileset3D = from_dictionary(data)
+	ts.root = p_root
+	return ts
 
 
 static func from_dictionary(data: Dictionary) -> TTileset3D:
@@ -74,7 +81,7 @@ func find(key: String) -> Dictionary:
 func texture(png: String) -> Texture2D:
 	if _textures.has(png):
 		return _textures[png]
-	var path: String = folder.path_join(png)
+	var path: String = resolve(folder).path_join(png)
 	var tex: Texture2D = null
 	if ResourceLoader.exists(path):
 		tex = load(path)
@@ -89,7 +96,13 @@ func texture(png: String) -> Texture2D:
 
 
 func model_path(model: String) -> String:
-	return models.path_join(model)
+	return resolve(models).path_join(model)
+
+
+func resolve(path: String) -> String:
+	if path.is_empty() or path.contains("://") or path.is_absolute_path():
+		return path
+	return root.path_join(path)
 
 
 func wall_of(def: Dictionary) -> String:

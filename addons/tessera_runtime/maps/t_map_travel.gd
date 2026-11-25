@@ -42,6 +42,13 @@ static func is_traveling() -> bool:
 	return active != null
 
 
+static func cancel() -> void:
+	arrival = {}
+	if active != null:
+		active.queue_free()
+		active = null
+
+
 func _ready() -> void:
 	layer = LAYER
 	process_mode = Node.PROCESS_MODE_ALWAYS

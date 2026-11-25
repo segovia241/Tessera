@@ -149,5 +149,21 @@ In a project made from the pokebw2 template:
 3. `godot --headless -s res://tools/make_emerald_bw2_maps.gd -- maps <pokeemerald>` builds the two
    maps from the pokeemerald layouts.
 
+Both tools also take the folders to read from and write to, which is how Tessera makes the copy of
+the demo it plays itself (`app/modules/pokebw2/demo/`), using the template's assets in place:
+
+```
+godot --headless --path . -s res://tools/demo/make_bw2_tiles3d.gd -- res://templates/pokebw2 res://app/modules/pokebw2/demo/tilesets
+godot --headless --path . -s res://tools/demo/make_emerald_bw2_maps.gd -- maps <pokeemerald> res://templates/pokebw2 res://app/modules/pokebw2/demo
+```
+
+The tileset JSON names its texture and model folders relative to that root (`assets/bw2/tiles3d`), so
+one JSON serves both. Inside Tessera, `templates/pokebw2/maps` and `templates/pokebw2/tilesets` carry a
+`.gdignore` (their paths only work in a game project); the assets are imported by Tessera and used by
+the demo copy. The `.gdignore` files are never copied into a game project.
+
+Every map has a `UI` layer with a `TesseraTouchPad`, shown on touch screens, so it can be played on a
+phone.
+
 The textures, models and sheets come from NoomEngine's template. They are BW2 resources, so they belong
 only to the pokebw2 module.

@@ -143,11 +143,21 @@ func _create(dialog: TCreateProjectDialog, project_name: String, parent_dir: Str
 
 func show_demos() -> TDemoDialog:
 	var dialog: TDemoDialog = TDemoDialog.new(app.modules.demos())
-	dialog.play_requested.connect(func(demo: Dictionary, scene: String) -> void:
+	dialog.play_requested.connect(func(_demo: Dictionary, scene: Dictionary) -> void:
 		dialog.close()
-		play_demo(demo, scene))
+		play_inside(String(scene.get("play", ""))))
+	dialog.project_requested.connect(func(demo: Dictionary, scene: Dictionary) -> void:
+		dialog.close()
+		play_demo(demo, String(scene.get("scene", ""))))
 	dialog.open(self)
 	return dialog
+
+
+func play_inside(scene: String) -> TDemoSession:
+	var session: TDemoSession = TDemoSession.start(get_tree(), scene)
+	if session == null:
+		TToast.show_message(self, tr("APP_DEMOS_FAILED").format({"error": scene}), TToast.KIND_ERROR)
+	return session
 
 
 func play_demo(demo: Dictionary, scene: String) -> bool:

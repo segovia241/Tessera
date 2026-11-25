@@ -152,7 +152,7 @@ static func bundle_path_for(res_dir: String) -> String:
 	return BUNDLES_DIR.path_join(res_dir.trim_prefix("res://").trim_suffix("/").replace("/", "__") + ".zip")
 
 
-static func copy_dir(from_dir: String, to_dir: String, skip_at_root: Array[String] = []) -> Error:
+static func copy_dir(from_dir: String, to_dir: String, skip_files: Array[String] = []) -> Error:
 	var dir: DirAccess = DirAccess.open(from_dir)
 	if dir == null:
 		return DirAccess.get_open_error()
@@ -161,7 +161,7 @@ static func copy_dir(from_dir: String, to_dir: String, skip_at_root: Array[Strin
 	if err != OK:
 		return err
 	for file: String in dir.get_files():
-		if dir.is_link(file) or file in skip_at_root:
+		if dir.is_link(file) or file in skip_files:
 			continue
 		var bytes: PackedByteArray = FileAccess.get_file_as_bytes(from_dir.path_join(file))
 		if bytes.is_empty() and FileAccess.get_open_error() != OK:
@@ -174,7 +174,7 @@ static func copy_dir(from_dir: String, to_dir: String, skip_at_root: Array[Strin
 	for sub: String in dir.get_directories():
 		if sub in SKIPPED_DIRS or dir.is_link(sub):
 			continue
-		err = copy_dir(from_dir.path_join(sub), to_dir.path_join(sub))
+		err = copy_dir(from_dir.path_join(sub), to_dir.path_join(sub), skip_files)
 		if err != OK:
 			return err
 	return OK
@@ -393,23 +393,23 @@ func default_zip_path(project_path: String) -> String:
 	return candidate
 
 
-static func zip_dir(source_dir: String, zip_path: String, root_name: String = "", skip_at_root: Array[String] = []) -> Error:
+static func zip_dir(source_dir: String, zip_path: String, root_name: String = "", skip_files: Array[String] = []) -> Error:
 	var packer: ZIPPacker = ZIPPacker.new()
 	var err: Error = packer.open(zip_path)
 	if err != OK:
 		return err
-	err = _zip_add(packer, source_dir, root_name, skip_at_root)
+	err = _zip_add(packer, source_dir, root_name, skip_files)
 	packer.close()
 	return err
 
 
-static func _zip_add(packer: ZIPPacker, dir_path: String, prefix: String, skip_at_root: Array[String] = []) -> Error:
+static func _zip_add(packer: ZIPPacker, dir_path: String, prefix: String, skip_files: Array[String] = []) -> Error:
 	var dir: DirAccess = DirAccess.open(dir_path)
 	if dir == null:
 		return DirAccess.get_open_error()
 	dir.include_hidden = true
 	for file: String in dir.get_files():
-		if dir.is_link(file) or file in skip_at_root:
+		if dir.is_link(file) or file in skip_files:
 			continue
 		var source: FileAccess = FileAccess.open(dir_path.path_join(file), FileAccess.READ)
 		if source == null:
@@ -429,7 +429,7 @@ static func _zip_add(packer: ZIPPacker, dir_path: String, prefix: String, skip_a
 	for sub: String in dir.get_directories():
 		if sub in SKIPPED_DIRS or dir.is_link(sub):
 			continue
-		var err: Error = _zip_add(packer, dir_path.path_join(sub), prefix.path_join(sub) if not prefix.is_empty() else sub)
+		var err: Error = _zip_add(packer, dir_path.path_join(sub), prefix.path_join(sub) if not prefix.is_empty() else sub, skip_files)
 		if err != OK:
 			return err
 	return OK
@@ -441,7 +441,7 @@ static func extract_zip(zip_path: String, target_dir: String) -> Error:
 	if err != OK:
 		return err
 	for entry: String in reader.get_files():
-		if entry.ends_with("/") or entry.begins_with("/") or ".." in entry.split("/") or entry in TEMPLATE_MARKERS:
+		if entry.ends_with("/") or entry.begins_with("/") or ".." in entry.split("/") or entry.get_file() in TEMPLATE_MARKERS:
 			continue
 		var out_path: String = target_dir.path_join(entry)
 		DirAccess.make_dir_recursive_absolute(out_path.get_base_dir())

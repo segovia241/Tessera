@@ -38,13 +38,62 @@ func run() -> void:
 		scenes += (demo.get("scenes", []) as Array).size()
 	check_eq(dialog.scene_buttons.size(), scenes, "the dialog has one button per scene")
 	var asked: Array = []
-	dialog.play_requested.connect(func(demo: Dictionary, scene: String) -> void: asked.append([demo, scene]))
+	var as_project: Array = []
+	dialog.play_requested.connect(func(demo: Dictionary, scene: Dictionary) -> void: asked.append([demo, scene]))
+	dialog.project_requested.connect(func(demo: Dictionary, scene: Dictionary) -> void: as_project.append([demo, scene]))
 	dialog.scene_buttons[0].pressed.emit()
-	check(asked.size() == 1 and asked[0][1] == String((demos[0].scenes as Array)[0].scene), "pressing it asks to play that scene")
+	check(asked.size() == 1 and asked[0][1] == (demos[0].scenes as Array)[0], "pressing it asks to play that scene inside Tessera")
+	check_eq(dialog.project_buttons.size(), demos.size(), "each demo can also be opened as a project")
+	dialog.project_buttons[0].pressed.emit()
+	check(as_project.size() == 1 and as_project[0][1] == (demos[0].scenes as Array)[0], "which uses its first scene")
 	dialog.free()
 	_test_runner_main_scene(runner, demos, registry)
+	_test_playable_copies(demos)
+	await _test_session()
 	await _test_export_on_devices_that_cannot_launch()
 	TProjectService.delete_dir(base_dir)
+
+
+func _test_playable_copies(demos: Array[Dictionary]) -> void:
+	for demo: Dictionary in demos:
+		for entry: Dictionary in demo.get("scenes", []):
+			if not entry.has("play"):
+				continue
+			var path: String = String(entry.play)
+			check(ResourceLoader.exists(path), "the playable copy of %s is part of Tessera" % String(entry.name))
+			var scene: PackedScene = load(path) as PackedScene
+			var map: TesseraMap3D = scene.instantiate() as TesseraMap3D if scene != null else null
+			check(map != null, "and is a 3D map")
+			if map == null:
+				continue
+			check(map.get_node_or_null("UI/TouchPad") is TesseraTouchPad, "with a touch pad for phones")
+			for warp: Node in map.find_children("*", "TesseraWarp3D", true, false):
+				var target: String = (warp as TesseraWarp3D).target_map
+				check(target.is_empty() or ResourceLoader.exists(target), "whose warps lead to maps Tessera has (%s)" % target)
+			for dep: String in _dependencies(ProjectSettings.globalize_path(path)):
+				check(ResourceLoader.exists(dep), "%s needs %s, which Tessera has" % [String(entry.name), dep])
+			map.free()
+
+
+func _test_session() -> void:
+	var demos: Array[Dictionary] = TModuleRegistry.new().demos()
+	var path: String = String((demos[0].scenes as Array)[0].play)
+	check(TDemoSession.start(self, "res://does/not/exist.tscn") == null, "a missing demo scene is refused")
+	var session: TDemoSession = TDemoSession.start(self, path, "res://tests/fixtures/demo_return.tscn")
+	check(session != null and TDemoSession.active == session, "a demo session starts")
+	check(TDemoSession.start(self, path) == null, "and only one at a time")
+	for i: int in 4:
+		await process_frame
+	check(current_scene is TesseraMap3D, "the demo map replaces the current scene")
+	check(session.exit_button != null and session.exit_button.is_visible_in_tree(), "with a button to leave on top")
+	check(not quit_on_go_back, "back on Android leaves the demo instead of quitting")
+	session.leave()
+	for i: int in 4:
+		await process_frame
+	check(TDemoSession.active == null, "leaving ends the session")
+	check(current_scene != null and current_scene.name == &"DemoReturn", "and goes back to the app")
+	check(not is_instance_valid(session), "without leaving the layer behind")
+	check(not TMapTravel.is_traveling(), "or a travel in progress")
 
 
 func _test_runner_main_scene(runner: TDemoRunner, demos: Array[Dictionary], registry: TModuleRegistry) -> void:

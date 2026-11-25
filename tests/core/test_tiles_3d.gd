@@ -51,6 +51,10 @@ func _test_tileset(tileset: TTileset3D) -> void:
 	check(loaded.find("nothing").is_empty(), "an unknown key finds nothing")
 	check(tileset.texture("grass.png") != null, "textures load from a folder outside the project")
 	check_eq(tileset.lip_of(tileset.find("grass")), "lip.png", "a tile without its own lip uses the tileset's")
+	var relative: TTileset3D = TTileset3D.from_dictionary({"folder": "assets/tiles", "models": "res://models"})
+	relative.root = "res://some/template"
+	check_eq(relative.resolve(relative.folder), "res://some/template/assets/tiles", "a relative folder is read from the tileset's root")
+	check_eq(relative.model_path("tree.glb"), "res://models/tree.glb", "an absolute one is kept")
 
 
 func _test_library(lib: MeshLibrary) -> void:

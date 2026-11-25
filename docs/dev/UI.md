@@ -134,7 +134,7 @@ and `DisplayServer.screen_get_scale()` elsewhere. It runs on start, on `size_cha
 | `app/screens/t_screen.gd` | `TScreen` base (`app`, `handle_back()`, `on_shown()`, `retranslate()`, `is_phone()`) |
 | `app/screens/t_project_manager_screen.gd` | Project list, create, export, delete |
 | `app/screens/t_create_project_dialog.gd` | Name, location (folder picker on desktop), game resolution (640x360 by default), template picker when modules add templates |
-| `app/screens/t_demo_dialog.gd` | The demos the modules offer, one button per scene; opened from the Demos button of the main screen |
+| `app/screens/t_demo_dialog.gd` | The demos the modules offer: one button per scene to play it inside Tessera, and Open as project; opened from the Demos button of the main screen |
 | `app/screens/t_demo_exported_dialog.gd` | Where the demo project was copied and how to open it, on devices that cannot launch it |
 | `app/screens/t_editor_screen.gd`, `t_map_canvas.gd` | Placeholder editor: app bar, map area, side panel tabs (built-in plus module tabs) |
 | `app/screens/t_settings_screen.gd` | Language (System plus `TLocale.available()`, by native name), theme (system/light/dark) and interface size |
@@ -219,14 +219,19 @@ specific module. A module overrides:
   is an array of `[res_dir, dest_rel]` copied over `game_base`. The create dialog shows a template
   picker only when at least one exists; without modules projects come from `game_base` only.
 - `demos() -> Array[Dictionary]`: `{id, name, description, template, scenes}`, playable examples of
-  one of its templates; `scenes` is `[{name, scene}]`. When a module offers one, the main screen shows
-  a Demos button that opens `TDemoDialog`. `TDemoRunner` (`app/services/t_demo_runner.gd`) copies the
-  template into a project of its own with the chosen scene as its main scene. Where the engine binary
-  can run other projects (the editor on a desktop, `TDemoRunner.can_launch()`), the copy goes to
-  `user://demos/<id>` and it imports it and starts the game, each in its own process. Elsewhere
-  (Android, iOS, an exported app) it goes to `Documents/TesseraProjects/<demo name>` (or the projects
-  folder when Documents cannot be written), is added to the project list, and `TDemoExportedDialog`
-  shows the path and how to open it from the Godot project manager.
+  one of its templates; `scenes` is `[{name, scene, play}]`: `scene` is the scene in a project made
+  from the template and `play`, when the module ships one, a copy that works inside Tessera itself.
+  When a module offers demos, the main screen shows a Demos button that opens `TDemoDialog`:
+  - A scene button with `play` runs it right inside Tessera, on every platform: `TDemoSession`
+    (`app/services/t_demo_session.gd`) swaps the app scene for the map and keeps a layer on top with a
+    Leave demo button (back on Android too), which returns to `app/main.tscn`.
+  - Open as project copies the template with `TDemoRunner` (`app/services/t_demo_runner.gd`) into a
+    project of its own, with the chosen scene as its main scene. Where the engine binary can run other
+    projects (the editor on a desktop, `TDemoRunner.can_launch()`), the copy goes to
+    `user://demos/<id>` and it imports it and starts the game, each in its own process. Elsewhere
+    (Android, iOS, an exported app) it goes to `Documents/TesseraProjects/<demo name>` (or the
+    projects folder when Documents cannot be written), is added to the project list, and
+    `TDemoExportedDialog` shows the path and how to open it from the Godot project manager.
 - `export_exclude_filters() -> PackedStringArray`: globs for exports that leave the module out.
 
 `tests/fixtures/modules/sample/` is a minimal example used by the tests.

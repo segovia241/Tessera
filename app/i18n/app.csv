@@ -46,7 +46,9 @@ APP_DEMOS_EXPORTED_MESSAGE,"This device cannot start another game from Tessera, 
 APP_DEMOS_EXPORTED_STEPS,"To play it, open the Godot project manager, choose Import, select this folder and press Play. Choosing a demo again updates the same folder.","Para jugarla, abre el gestor de proyectos de Godot, elige Importar, selecciona esta carpeta y pulsa Ejecutar. Si vuelves a elegir una demo, se actualiza la misma carpeta."
 APP_DEMOS_EXPORTED_TITLE,Demo ready to open,Demo lista para abrir
 APP_DEMOS_FAILED,Could not start the demo ({error}).,No se ha podido iniciar la demo ({error}).
-APP_DEMOS_HINT,"Playable examples, each copied to a project of its own that is rebuilt from the templates every time. On a computer it opens in its own window.","Ejemplos jugables, cada uno copiado a un proyecto propio que se rehace desde las plantillas cada vez. En un ordenador se abre en su propia ventana."
+APP_DEMOS_HINT,"Playable examples. A map opens right here; leave it with the button at the top. Open as project copies it as a game project of your own.","Ejemplos jugables. Un mapa se abre aquí mismo; sal con el botón de arriba. Abrir como proyecto lo copia como un proyecto de juego tuyo."
+APP_DEMOS_LEAVE,Leave demo,Salir de la demo
+APP_DEMOS_OPEN_PROJECT,Open as project,Abrir como proyecto
 APP_DEMOS_PATH_COPIED,Path copied.,Ruta copiada.
 APP_DEMOS_PREPARING,"Preparing {name}. The game opens when its files are imported.","Preparando {name}. El juego se abre cuando terminan de importarse sus archivos."
 APP_DEMOS_TITLE,Demos,Demos
