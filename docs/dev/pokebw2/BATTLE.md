@@ -277,7 +277,7 @@ silently recreated by code. Here the positions are the nodes.
   left stick become `ui_*` focus moves pushed to the scene's viewport. Each menu focuses its first
   enabled button when it opens. Pad actions are checked with `InputMap.has_action`, so the scene
   also runs in projects without them.
-- Cost: no `_process` anywhere; idle costs nothing. Allocation happens only when an event plays
+- Cost: no `_process` except the animated sprites (see Sprites); idle costs nothing else. Allocation happens only when an event plays
   (message strings, a `Tween` per animation).
 
 ### Sprites (`addons/tessera_pokebw2/battle/sprites/`)
