@@ -2,7 +2,8 @@ class_name TProjectInput
 extends RefCounted
 ## Input defaults of a game project, read from and written to its project.godot: two keyboard and
 ## two gamepad inputs for each virtual controller button (the [code][input][/code] section), the
-## game action to button table and the on-screen buttons shown by default. Everything else in the
+## game action to button table, the on-screen buttons shown by default, the gamepad layout and how
+## the in-game menus are drawn (HD or pixel art). Everything else in the
 ## file is kept. Saving validates first and writes a temporary file that replaces the original.
 
 const FILE_NAME := "project.godot"
@@ -11,12 +12,17 @@ const INPUT_SECTION := "input"
 const SETTINGS_SECTION := "tessera"
 const GAME_ACTION_PREFIX := "input/game_actions/"
 const TOUCH_VISIBLE_KEY := "input/touch/visible_buttons"
+const LAYOUT_KEY := "input/joypad_layout"
+const RENDER_MODE_KEY := "ui/render_mode"
+const LAYOUT_NAMES: PackedStringArray = ["NINTENDO", "POSITIONAL_XBOX"]
 const SLOTS := 2
 
 var project_path: String = ""
 var last_error: String = ""
 var game_actions: Dictionary[StringName, PackedInt32Array] = {}
 var touch_visible: PackedInt32Array = PackedInt32Array()
+var joypad_layout: int = TInputBindings.NINTENDO
+var render_mode: String = TesseraWorldView.HD
 
 static var _builtin: TInputBindings
 
@@ -68,7 +74,29 @@ func load_project(path: String) -> Error:
 	if _cfg.has_section_key(SETTINGS_SECTION, TOUCH_VISIBLE_KEY):
 		var value: Variant = _cfg.get_value(SETTINGS_SECTION, TOUCH_VISIBLE_KEY)
 		touch_visible = ids_of_mask(int(value)) if value is int else TGameInput.parse_buttons(value)
+	joypad_layout = parse_layout(_cfg.get_value(SETTINGS_SECTION, LAYOUT_KEY, LAYOUT_NAMES[TInputBindings.NINTENDO]))
+	render_mode = parse_render_mode(_cfg.get_value(SETTINGS_SECTION, RENDER_MODE_KEY, TesseraWorldView.HD))
 	return OK
+
+
+static func parse_layout(value: Variant) -> int:
+	if value is int:
+		return clampi(value, TInputBindings.NINTENDO, TInputBindings.POSITIONAL_XBOX)
+	var i: int = LAYOUT_NAMES.find(str(value).strip_edges().to_upper())
+	return i if i >= 0 else TInputBindings.NINTENDO
+
+
+static func parse_render_mode(value: Variant) -> String:
+	var text: String = str(value).strip_edges().to_lower()
+	return text if TesseraWorldView.MODES.has(text) else TesseraWorldView.HD
+
+
+func set_joypad_layout(value: int) -> void:
+	joypad_layout = clampi(value, TInputBindings.NINTENDO, TInputBindings.POSITIONAL_XBOX)
+
+
+func set_render_mode(value: String) -> void:
+	render_mode = parse_render_mode(value)
 
 
 static func default_events(id: int, kind: int) -> Array[InputEvent]:
@@ -276,6 +304,8 @@ func save() -> Error:
 	for action: StringName in game_actions:
 		_cfg.set_value(SETTINGS_SECTION, GAME_ACTION_PREFIX + String(action), _names_of(game_actions[action]))
 	_cfg.set_value(SETTINGS_SECTION, TOUCH_VISIBLE_KEY, mask_of(touch_visible))
+	_cfg.set_value(SETTINGS_SECTION, LAYOUT_KEY, LAYOUT_NAMES[joypad_layout])
+	_cfg.set_value(SETTINGS_SECTION, RENDER_MODE_KEY, render_mode)
 	var target: String = file_of(project_path)
 	var temp: String = target + TEMP_SUFFIX
 	var err: Error = _cfg.save(temp)

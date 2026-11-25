@@ -134,16 +134,19 @@ everything is released when the game loses focus.
 
 **Visible Buttons** chooses what it shows. The default is the d-pad, A, B, X, + and −. Tick a stick
 direction to show that stick (for example the L stick instead of the d-pad), or L, R, ZL, ZR, Y and
-the stick clicks when your game uses them. **Pad Radius**, **Stick Radius**, **Button Radius**,
-**Small Button Radius**, **Margin**, **Spacing** and **Opacity** set its size and look.
+the stick clicks when your game uses them; the project's **On-screen** page in Tessera sets the
+default for every map. **Touch Scale** sizes everything at once (0.75, 1 or 1.35 are the S, M and L
+sizes players pick in the settings menu). **Pad Radius**, **Stick Radius**, **Button Radius**,
+**Small Button Radius**, **Margin**, **Spacing** and **Opacity** set its shape and look; with HD menus
+they count in density-independent pixels times 2, in pixel mode in pixels of the game.
 
 ## Changing controls
 
-### In the game: the Controls menu
+### In the game: the settings menu
 
 Add a `TesseraControlsMenu` node to the map scene (the demo map already has one). Players open it
 with the **pause** action (+ on the controller: Escape on a keyboard, + / Start on a gamepad) or
-with the small **Controls** button in the top-left corner on touch screens. Close it with Escape,
+with the small **Settings** button in the top-left corner on touch screens. Close it with Escape,
 B on a gamepad (back), the pause action again or **Close**. The player stands still while it is
 open.
 
@@ -157,8 +160,8 @@ open.
 - **Reset** brings the selected button back to the game's default, **Reset all** every button.
 - **Layout** (Gamepad tab) switches between Nintendo (A on the right face button) and Xbox-style
   positions (A on the bottom face button).
-- The **Touch** tab sets **Show on-screen controls** (Auto: only on touch screens, Always, Never) and
-  their **Size** (S, M, L). Which buttons the on-screen controller shows is your choice as the game
+- The **Options** tab sets the **Language** (System follows the device), **Show on-screen controls**
+  (Auto: only on touch screens, Always, Never) and their **Size** (S, M, L). Which buttons the on-screen controller shows is your choice as the game
   maker, not the player's.
 
 Changes apply and save at once: bindings in `user://tessera_input.cfg`, touch options in
@@ -173,8 +176,20 @@ In the editor, the **Controls** button (gamepad icon) in the top bar opens the p
 - **Buttons**: the default keys and gamepad inputs of every controller button. Click a slot and press
   the input, **Clear** empties the slot, the round arrow restores the built-in default.
 - **Game actions**: which controller buttons trigger each game action (up to two).
-- **On-screen**: which buttons the on-screen controller shows by default
-  (`tessera/input/touch/visible_buttons`, a bit mask like the pad's **Visible Buttons**).
+- **Buttons**, Gamepad tab: the **Gamepad layout** players start with, Nintendo or Xbox-style
+  (`tessera/input/joypad_layout`).
+- **On-screen**: **In-game menus**, HD or Pixel art (`tessera/ui/render_mode`, see below), and which
+  buttons the on-screen controller shows by default (`tessera/input/touch/visible_buttons`, a bit
+  mask like the pad's **Visible Buttons**).
+
+### HD or pixel-art menus
+
+With **HD** (the default) the map still renders pixel-perfect at the game's resolution, scaled by a
+whole number with no blur, while the settings and multiplayer menus and the touch pad use the full
+screen resolution with sharp text and room for longer languages. On phones the touch pad sits in the
+space beside (landscape) or below (portrait) the map. Your own CanvasLayer HUDs also draw at screen
+resolution in HD, so size them with anchors. **Pixel art** draws everything, menus included, at the
+game's resolution, like a classic handheld. Nothing in your maps needs to change either way.
 
 **Save** checks that no input is used by two buttons, then writes the `pad_*` actions of
 `project.godot`'s `[input]` section and the `tessera/input/...` settings. Everything else in the file

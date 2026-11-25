@@ -61,6 +61,8 @@ var _status_is_error: bool = false
 var _names: Dictionary[int, String] = {}
 var _locked_controller: TPlayerController
 var _previous_focus: Control
+var _keyed: Array[Control] = []
+var _keys: PackedStringArray = PackedStringArray()
 
 
 func _init() -> void:
@@ -69,8 +71,9 @@ func _init() -> void:
 	root_control.name = "Root"
 	root_control.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root_control.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root_control.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	add_child(root_control, false, Node.INTERNAL_MODE_FRONT)
-	open_button = _button("Multiplayer", &"")
+	open_button = _keyed_button("MP_OPEN", &"")
 	open_button.focus_mode = Control.FOCUS_NONE
 	open_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	open_button.grow_horizontal = Control.GROW_DIRECTION_BEGIN
@@ -96,11 +99,11 @@ func _init() -> void:
 	panel.add_child(column)
 	var header := HBoxContainer.new()
 	column.add_child(header)
-	var title := _label("Multiplayer", TRuntimeTheme.TITLE)
+	var title := _keyed_label("MP_TITLE", TRuntimeTheme.TITLE)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	header.add_child(title)
-	close_button = _button("Close", &"")
+	close_button = _keyed_button("MP_CLOSE", &"")
 	close_button.pressed.connect(close)
 	header.add_child(close_button)
 	var scroll := ScrollContainer.new()
@@ -115,8 +118,8 @@ func _init() -> void:
 	status_label = _label("", &"")
 	status_label.visible = false
 	content.add_child(status_label)
-	content.add_child(_label("Your name", TRuntimeTheme.HINT))
-	name_field = _field("Player")
+	content.add_child(_keyed_label("MP_YOUR_NAME", TRuntimeTheme.HINT))
+	name_field = _keyed_field("MP_NAME_PLACEHOLDER")
 	name_field.max_length = MAX_NAME_LENGTH
 	name_field.text_changed.connect(_on_name_changed)
 	content.add_child(name_field)
@@ -127,11 +130,11 @@ func _init() -> void:
 func _build_offline(content: VBoxContainer) -> void:
 	_offline_box = VBoxContainer.new()
 	content.add_child(_offline_box)
-	_offline_box.add_child(_label("Direct connection", TRuntimeTheme.SECTION))
-	_offline_box.add_child(_label("Same network, or internet by public address.", TRuntimeTheme.HINT))
+	_offline_box.add_child(_keyed_label("MP_DIRECT", TRuntimeTheme.SECTION))
+	_offline_box.add_child(_keyed_label("MP_DIRECT_HINT", TRuntimeTheme.HINT))
 	var port_row := HBoxContainer.new()
 	_offline_box.add_child(port_row)
-	var port_label := _label("Port", &"")
+	var port_label := _keyed_label("MP_PORT", &"")
 	port_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	port_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	port_label.custom_minimum_size.x = 0
@@ -140,23 +143,27 @@ func _build_offline(content: VBoxContainer) -> void:
 	port_field.max_length = 5
 	port_field.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_NUMBER
 	port_row.add_child(port_field)
-	host_button = _button("Host", TRuntimeTheme.PRIMARY)
+	host_button = _keyed_button("MP_HOST", TRuntimeTheme.PRIMARY)
+	_ellipsis(host_button)
 	host_button.pressed.connect(host_direct)
 	_offline_box.add_child(host_button)
-	address_field = _field("Host address, e.g. 192.168.1.20")
+	address_field = _keyed_field("MP_ADDRESS_PLACEHOLDER")
 	address_field.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_URL
 	address_field.text_submitted.connect(func(_t: String) -> void: join_direct())
 	_offline_box.add_child(address_field)
-	join_button = _button("Join", &"")
+	join_button = _keyed_button("MP_JOIN", &"")
+	_ellipsis(join_button)
 	join_button.pressed.connect(join_direct)
 	_offline_box.add_child(join_button)
-	_offline_box.add_child(_label("Invite codes", TRuntimeTheme.SECTION))
-	webrtc_note = _label("Invite codes need the webrtc-native plugin in this game. Direct connections still work.", TRuntimeTheme.HINT)
+	_offline_box.add_child(_keyed_label("MP_INVITES", TRuntimeTheme.SECTION))
+	webrtc_note = _keyed_label("MP_WEBRTC_MISSING", TRuntimeTheme.HINT)
 	_offline_box.add_child(webrtc_note)
-	invite_host_button = _button("Host with invite codes", &"")
+	invite_host_button = _keyed_button("MP_HOST_INVITE", &"")
+	_ellipsis(invite_host_button)
 	invite_host_button.pressed.connect(host_invite)
 	_offline_box.add_child(invite_host_button)
-	invite_join_button = _button("Join with an invite code", &"")
+	invite_join_button = _keyed_button("MP_JOIN_INVITE", &"")
+	_ellipsis(invite_join_button)
 	invite_join_button.pressed.connect(join_invite)
 	_offline_box.add_child(invite_join_button)
 
@@ -170,7 +177,8 @@ func _build_online(content: VBoxContainer) -> void:
 	_online_box.add_child(host_info_label)
 	_invite_box = VBoxContainer.new()
 	_online_box.add_child(_invite_box)
-	create_invite_button = _button("Create an invite code", TRuntimeTheme.PRIMARY)
+	create_invite_button = _keyed_button("MP_CREATE_INVITE", TRuntimeTheme.PRIMARY)
+	_ellipsis(create_invite_button)
 	create_invite_button.pressed.connect(create_invite)
 	_invite_box.add_child(create_invite_button)
 	_out_box = VBoxContainer.new()
@@ -181,27 +189,31 @@ func _build_online(content: VBoxContainer) -> void:
 	out_field.editable = false
 	out_field.select_all_on_focus = true
 	_out_box.add_child(out_field)
-	copy_button = _button("Copy", TRuntimeTheme.PRIMARY)
+	copy_button = _keyed_button("MP_COPY", TRuntimeTheme.PRIMARY)
+	_ellipsis(copy_button)
 	copy_button.pressed.connect(copy_code)
 	_out_box.add_child(copy_button)
 	_in_box = VBoxContainer.new()
 	_invite_box.add_child(_in_box)
 	in_title = _label("", TRuntimeTheme.HINT)
 	_in_box.add_child(in_title)
-	in_field = _field("Paste the code here")
+	in_field = _keyed_field("MP_PASTE_PLACEHOLDER")
 	in_field.text_submitted.connect(func(_t: String) -> void: submit_code())
 	_in_box.add_child(in_field)
 	var row := HBoxContainer.new()
 	_in_box.add_child(row)
-	paste_button = _button("Paste", &"")
+	paste_button = _keyed_button("MP_PASTE", &"")
+	_ellipsis(paste_button)
 	paste_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	paste_button.pressed.connect(paste_code)
 	row.add_child(paste_button)
-	submit_button = _button("Submit", TRuntimeTheme.PRIMARY)
+	submit_button = _keyed_button("MP_SUBMIT", TRuntimeTheme.PRIMARY)
+	_ellipsis(submit_button)
 	submit_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	submit_button.pressed.connect(submit_code)
 	row.add_child(submit_button)
-	leave_button = _button("Leave", TRuntimeTheme.DANGER)
+	leave_button = _button(tr("MP_LEAVE"), TRuntimeTheme.DANGER)
+	_ellipsis(leave_button)
 	leave_button.pressed.connect(leave)
 	_online_box.add_child(leave_button)
 
@@ -232,6 +244,27 @@ func _ready() -> void:
 
 func _exit_tree() -> void:
 	_unlock_player()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		retranslate()
+
+
+func retranslate() -> void:
+	for i: int in _keyed.size():
+		var c: Control = _keyed[i]
+		if c is Label:
+			(c as Label).text = tr(_keys[i])
+		elif c is Button:
+			(c as Button).text = tr(_keys[i])
+		elif c is LineEdit:
+			(c as LineEdit).placeholder_text = tr(_keys[i])
+	refresh()
+
+
+func _is_left(_reason: String) -> bool:
+	return network != null and network.last_reason == TNetSession.REASON_LEFT
 
 
 func _input(event: InputEvent) -> void:
@@ -324,7 +357,7 @@ func join_direct() -> Error:
 		return ERR_UNCONFIGURED
 	var address: String = address_field.text.strip_edges()
 	if address.is_empty():
-		_show_status("Enter the host's address first.", true)
+		_show_status(tr("MP_ENTER_ADDRESS"), true)
 		return ERR_INVALID_PARAMETER
 	var p: int = _read_port()
 	if p == 0:
@@ -358,7 +391,7 @@ func create_invite() -> void:
 		return
 	out_field.text = ""
 	if network.create_invite() == 0:
-		_show_status("Could not create an invite code.", true)
+		_show_status(tr("MP_INVITE_FAILED"), true)
 	refresh()
 
 
@@ -366,13 +399,13 @@ func copy_code() -> void:
 	if out_field.text.is_empty():
 		return
 	DisplayServer.clipboard_set(out_field.text)
-	_show_status("Code copied. Send it with any chat app.", false)
+	_show_status(tr("MP_CODE_COPIED"), false)
 
 
 func paste_code() -> void:
 	var text: String = DisplayServer.clipboard_get().strip_edges()
 	if text.is_empty():
-		_show_status("The clipboard is empty.", true)
+		_show_status(tr("MP_CLIPBOARD_EMPTY"), true)
 		return
 	in_field.text = text
 
@@ -382,15 +415,15 @@ func submit_code() -> Error:
 		return ERR_UNCONFIGURED
 	var code: String = in_field.text.strip_edges()
 	if code.is_empty():
-		_show_status("Paste a code first.", true)
+		_show_status(tr("MP_PASTE_FIRST"), true)
 		return ERR_INVALID_PARAMETER
 	var err: Error = network.submit_code(code)
 	if err == OK:
 		in_field.text = ""
 	elif err == ERR_UNAVAILABLE:
-		_show_status("Start hosting or joining with invite codes first.", true)
+		_show_status(tr("MP_START_INVITES_FIRST"), true)
 	else:
-		_mark_error("The code was not accepted (%s)." % error_string(err))
+		_mark_error(tr("MP_CODE_REFUSED").format({"error": error_string(err)}))
 	refresh()
 	return err
 
@@ -401,7 +434,7 @@ func leave() -> void:
 	var was_active: bool = network.session.is_active()
 	network.leave()
 	if not was_active:
-		_show_status("Offline.", false)
+		_show_status(tr("MP_OFFLINE"), false)
 	refresh()
 
 
@@ -416,8 +449,8 @@ func refresh() -> void:
 	invite_host_button.visible = rtc
 	invite_join_button.visible = rtc
 	var online: bool = network != null and network.is_online()
-	open_button.text = "Players: %d" % _player_count() if online else "Multiplayer"
-	leave_button.text = "Leave" if online else "Cancel"
+	open_button.text = tr("MP_PLAYERS_BUTTON").format({"count": _player_count()}) if online else tr("MP_OPEN")
+	leave_button.text = tr("MP_LEAVE") if online else tr("MP_CANCEL")
 	players_label.visible = online
 	players_label.text = _players_text() if online else ""
 	host_info_label.visible = m == Mode.HOST_DIRECT
@@ -426,10 +459,8 @@ func refresh() -> void:
 	_invite_box.visible = hosting_invites or m == Mode.JOIN_INVITE
 	create_invite_button.visible = hosting_invites
 	_out_box.visible = _invite_box.visible and not out_field.text.is_empty()
-	out_title.text = "Invite code: send it to one friend." if hosting_invites \
-		else "Answer code: send it back to the host."
-	in_title.text = "Paste your friend's answer code." if hosting_invites \
-		else "Paste the host's invite code."
+	out_title.text = tr("MP_INVITE_TITLE") if hosting_invites else tr("MP_ANSWER_TITLE")
+	in_title.text = tr("MP_PASTE_ANSWER") if hosting_invites else tr("MP_PASTE_INVITE")
 	_in_box.visible = hosting_invites or (m == Mode.JOIN_INVITE and not online)
 	_ensure_focus()
 
@@ -457,23 +488,23 @@ func _players_text() -> String:
 	var names := PackedStringArray()
 	for id: int in ids:
 		var n: String = TesseraNameTags.display_name(network, id)
-		names.append(n + " (you)" if id == local_id else n)
+		names.append(tr("MP_YOU").format({"name": n}) if id == local_id else n)
 	if names.is_empty():
-		names.append(network.player_name + " (you)")
-	return "Players (%d): %s" % [names.size(), ", ".join(names)]
+		names.append(tr("MP_YOU").format({"name": network.player_name}))
+	return tr("MP_PLAYERS_LIST").format({"count": names.size(), "names": ", ".join(names)})
 
 
 func _host_info() -> String:
 	var addresses: PackedStringArray = network.local_addresses()
 	var lines := PackedStringArray()
-	lines.append("Port: %d (UDP)" % network.port)
-	lines.append("This device: %s" % (", ".join(addresses) if not addresses.is_empty() else "no network found"))
+	lines.append(tr("MP_HOST_PORT").format({"port": network.port}))
+	lines.append(tr("MP_THIS_DEVICE").format({"addresses": ", ".join(addresses) if not addresses.is_empty() else tr("MP_NO_NETWORK")}))
 	if not _upnp_text.is_empty():
 		lines.append(_upnp_text)
 	elif network.use_upnp:
-		lines.append("Asking the router to open the port...")
+		lines.append(tr("MP_ASKING_ROUTER"))
 	else:
-		lines.append("Internet players need UDP port %d forwarded to this device." % network.port)
+		lines.append(tr("MP_FORWARD_PORT").format({"port": network.port}))
 	return "\n".join(lines)
 
 
@@ -481,7 +512,7 @@ func _read_port() -> int:
 	var text: String = port_field.text.strip_edges()
 	var p: int = text.to_int() if text.is_valid_int() else 0
 	if p < 1024 or p > 65535:
-		_show_status("The port must be a number from 1024 to 65535.", true)
+		_show_status(tr("MP_BAD_PORT"), true)
 		return 0
 	network.port = p
 	return p
@@ -500,7 +531,7 @@ func _before_start() -> void:
 
 func _after_start(err: Error) -> void:
 	if err != OK:
-		_mark_error("Could not start (%s)." % error_string(err))
+		_mark_error(tr("MP_START_FAILED").format({"error": error_string(err)}))
 	refresh()
 
 
@@ -512,7 +543,7 @@ func _apply_name() -> void:
 	if network == null:
 		return
 	var n: String = name_field.text.strip_edges()
-	network.player_name = n if not n.is_empty() else "Player"
+	network.player_name = n if not n.is_empty() else tr("MP_NAME_PLACEHOLDER")
 
 
 func _on_name_changed(_text: String) -> void:
@@ -556,57 +587,57 @@ func _on_status_changed(text: String) -> void:
 
 func _on_session_started() -> void:
 	if network.is_host():
-		_show_status("Hosting. Waiting for other players.", false)
+		_show_status(tr("MP_HOSTING"), false)
 	else:
-		_show_status("Connected.", false)
+		_show_status(tr("MP_CONNECTED"), false)
 	refresh()
 
 
 func _on_session_ended(reason: String) -> void:
-	if reason == "left":
-		_show_status("You left the session.", false)
+	if _is_left(reason):
+		_show_status(tr("MP_YOU_LEFT"), false)
 	else:
-		_show_status("Session ended: %s." % reason, true)
+		_show_status(tr("MP_SESSION_ENDED").format({"reason": reason}), true)
 	_names.clear()
 	refresh()
 
 
 func _on_session_failed(reason: String) -> void:
-	if reason == "left":
-		_show_status("Cancelled.", false)
+	if _is_left(reason):
+		_show_status(tr("MP_CANCELLED"), false)
 	else:
-		_show_status("Could not connect: %s." % reason, true)
+		_show_status(tr("MP_COULD_NOT_CONNECT").format({"reason": reason}), true)
 	refresh()
 
 
 func _on_player_joined(peer_id: int, player_name: String) -> void:
 	_names[peer_id] = player_name
 	if peer_id != network.local_peer_id():
-		_show_status("%s joined." % TesseraNameTags.display_name(network, peer_id), false)
+		_show_status(tr("MP_JOINED").format({"name": TesseraNameTags.display_name(network, peer_id)}), false)
 	refresh()
 
 
 func _on_player_left(peer_id: int) -> void:
-	var n: String = _names.get(peer_id, "A player")
+	var n: String = _names.get(peer_id, tr("MP_A_PLAYER"))
 	_names.erase(peer_id)
-	_show_status("%s left." % n, false)
+	_show_status(tr("MP_LEFT").format({"name": n}), false)
 	refresh()
 
 
 func _on_upnp_finished(mapped: bool, public_address: String, message: String) -> void:
 	if mapped and not public_address.is_empty():
-		_upnp_text = "Internet address: %s:%d" % [public_address, network.port]
+		_upnp_text = tr("MP_INTERNET_ADDRESS").format({"address": public_address, "port": network.port})
 	else:
-		_upnp_text = "Router: %s" % _sentence(message)
+		_upnp_text = tr("MP_ROUTER").format({"message": _sentence(message)})
 	refresh()
 
 
 func _on_invite_code_ready(code: String) -> void:
 	out_field.text = code
 	if mode() == Mode.HOST_INVITE:
-		_show_status("Invite code ready. Copy it and send it to your friend.", false)
+		_show_status(tr("MP_INVITE_READY"), false)
 	else:
-		_show_status("Answer code ready. Copy it and send it to the host.", false)
+		_show_status(tr("MP_ANSWER_READY"), false)
 	refresh()
 
 
@@ -674,6 +705,32 @@ func _button(text: String, variation: StringName) -> Button:
 	b.custom_minimum_size.y = 48
 	_sized.append(b)
 	return b
+
+
+func _keyed_button(key: String, variation: StringName) -> Button:
+	var b := _button(tr(key), variation)
+	_keyed.append(b)
+	_keys.append(key)
+	return b
+
+
+func _ellipsis(b: Button) -> void:
+	b.clip_text = true
+	b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+
+
+func _keyed_label(key: String, variation: StringName) -> Label:
+	var l := _label(tr(key), variation)
+	_keyed.append(l)
+	_keys.append(key)
+	return l
+
+
+func _keyed_field(key: String) -> LineEdit:
+	var f := _field(tr(key))
+	_keyed.append(f)
+	_keys.append(key)
+	return f
 
 
 func _field(placeholder: String) -> LineEdit:

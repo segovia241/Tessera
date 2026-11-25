@@ -46,9 +46,10 @@ CONTROLS_BOUND,{button}: {input}.,{button}: {input}.
 CONTROLS_CANCEL,Cancel,Cancelar
 CONTROLS_CLOSE,Close,Cerrar
 CONTROLS_CONFLICT,{input} is already used by {buttons}. Swap them?,{input} ya está asignado a {buttons}. ¿Quieres intercambiarlos?
+CONTROLS_LANGUAGE,Language,Idioma
 CONTROLS_LAYOUT_NINTENDO,Layout: Nintendo,Distribución: Nintendo
 CONTROLS_LAYOUT_XBOX,Layout: Xbox,Distribución: Xbox
-CONTROLS_OPEN,Controls,Controles
+CONTROLS_OPEN,Settings,Ajustes
 CONTROLS_PRESS_BUTTON,Press a button or move a stick for {button}. Escape cancels.,Pulsa un botón o mueve un stick para {button}. Escape cancela.
 CONTROLS_PRESS_KEY,Press a key for {button}. Escape cancels.,Pulsa una tecla para {button}. Escape cancela.
 CONTROLS_RESET_ALL,Reset all,Restablecer todo
@@ -59,9 +60,9 @@ CONTROLS_SWAP,Swap,Intercambiar
 CONTROLS_SWAPPED,Swapped with {buttons}.,Intercambiado con {buttons}.
 CONTROLS_TAB_GAMEPAD,Gamepad,Mando
 CONTROLS_TAB_KEYBOARD,Keyboard,Teclado
-CONTROLS_TAB_TOUCH,Touch,Táctil
+CONTROLS_TAB_OPTIONS,Options,Opciones
 CONTROLS_TIMEOUT,Nothing was pressed. No change.,No se ha pulsado nada. No hay cambios.
-CONTROLS_TITLE,Controls,Controles
+CONTROLS_TITLE,Settings,Ajustes
 CONTROLS_TOUCH_ALWAYS,Always,Siempre
 CONTROLS_TOUCH_AUTO,Auto,Automático
 CONTROLS_TOUCH_AUTO_HINT,Auto shows them on touch screens only.,En automático solo se muestran en pantallas táctiles.
@@ -74,6 +75,64 @@ CONTROLS_TOUCH_SIZE_M,M,M
 CONTROLS_TOUCH_SIZE_S,S,P
 LOCALE_NATIVE_NAME,English,Español
 LOCALE_SYSTEM,System,Sistema
+MP_ADDRESS_PLACEHOLDER,"Host address, e.g. 192.168.1.20","Dirección del anfitrión, p. ej. 192.168.1.20"
+MP_ANSWER_READY,Answer code ready. Copy it and send it to the host.,Código de respuesta listo. Cópialo y envíaselo al anfitrión.
+MP_ANSWER_TITLE,Answer code: send it back to the host.,Código de respuesta: devuélveselo al anfitrión.
+MP_ASKING_ROUTER,Asking the router to open the port...,Pidiendo al router que abra el puerto...
+MP_A_PLAYER,A player,Un jugador
+MP_BAD_PORT,The port must be a number from 1024 to 65535.,El puerto debe ser un número entre 1024 y 65535.
+MP_CANCEL,Cancel,Cancelar
+MP_CANCELLED,Cancelled.,Cancelado.
+MP_CLIPBOARD_EMPTY,The clipboard is empty.,El portapapeles está vacío.
+MP_CLOSE,Close,Cerrar
+MP_CODE_COPIED,Code copied. Send it with any chat app.,Código copiado. Envíalo por cualquier app de mensajería.
+MP_CODE_REFUSED,The code was not accepted ({error}).,No se ha aceptado el código ({error}).
+MP_CONNECTED,Connected.,Conectado.
+MP_COPY,Copy,Copiar
+MP_COULD_NOT_CONNECT,Could not connect: {reason}.,No se ha podido conectar: {reason}.
+MP_CREATE_INVITE,Create an invite code,Crear un código de invitación
+MP_DIRECT,Direct connection,Conexión directa
+MP_DIRECT_HINT,"Same network, or internet by public address.","En la misma red, o por internet con la dirección pública."
+MP_ENTER_ADDRESS,Enter the host's address first.,Escribe primero la dirección del anfitrión.
+MP_FORWARD_PORT,Internet players need UDP port {port} forwarded to this device.,Para jugar por internet hay que redirigir el puerto UDP {port} a este dispositivo.
+MP_HOST,Host,Crear partida
+MP_HOSTING,Hosting. Waiting for other players.,Partida creada. Esperando a otros jugadores.
+MP_HOST_INVITE,Host with invite codes,Crear partida con códigos de invitación
+MP_HOST_PORT,Port: {port} (UDP),Puerto: {port} (UDP)
+MP_INTERNET_ADDRESS,Internet address: {address}:{port},Dirección de internet: {address}:{port}
+MP_INVITES,Invite codes,Códigos de invitación
+MP_INVITE_FAILED,Could not create an invite code.,No se ha podido crear un código de invitación.
+MP_INVITE_READY,Invite code ready. Copy it and send it to your friend.,Código de invitación listo. Cópialo y envíaselo a tu amigo.
+MP_INVITE_TITLE,Invite code: send it to one friend.,Código de invitación: envíaselo a un amigo.
+MP_JOIN,Join,Unirse
+MP_JOINED,{name} joined.,{name} se ha unido.
+MP_JOIN_INVITE,Join with an invite code,Unirse con un código de invitación
+MP_LEAVE,Leave,Salir
+MP_LEFT,{name} left.,{name} se ha ido.
+MP_NAME_PLACEHOLDER,Player,Jugador
+MP_NO_NETWORK,no network found,no se ha encontrado ninguna red
+MP_OFFLINE,Offline.,Sin conexión.
+MP_OPEN,Multiplayer,Multijugador
+MP_PASTE,Paste,Pegar
+MP_PASTE_ANSWER,Paste your friend's answer code.,Pega el código de respuesta de tu amigo.
+MP_PASTE_FIRST,Paste a code first.,Pega primero un código.
+MP_PASTE_INVITE,Paste the host's invite code.,Pega el código de invitación del anfitrión.
+MP_PASTE_PLACEHOLDER,Paste the code here,Pega el código aquí
+MP_PLAYERS_BUTTON,Players: {count},Jugadores: {count}
+MP_PLAYERS_LIST,Players ({count}): {names},Jugadores ({count}): {names}
+MP_PLAYER_NUMBER,Player {number},Jugador {number}
+MP_PORT,Port,Puerto
+MP_ROUTER,Router: {message},Router: {message}
+MP_SESSION_ENDED,Session ended: {reason}.,La sesión ha terminado: {reason}.
+MP_START_FAILED,Could not start ({error}).,No se ha podido iniciar ({error}).
+MP_START_INVITES_FIRST,Start hosting or joining with invite codes first.,Primero crea una partida o únete con códigos de invitación.
+MP_SUBMIT,Submit,Enviar
+MP_THIS_DEVICE,This device: {addresses},Este dispositivo: {addresses}
+MP_TITLE,Multiplayer,Multijugador
+MP_WEBRTC_MISSING,Invite codes need the webrtc-native plugin in this game. Direct connections still work.,Los códigos de invitación necesitan el plugin webrtc-native en este juego. Las conexiones directas siguen funcionando.
+MP_YOU,{name} (you),{name} (tú)
+MP_YOUR_NAME,Your name,Tu nombre
+MP_YOU_LEFT,You left the session.,Has salido de la sesión.
 NET_ENET_CONNECT_FAILED,could not connect to {address}:{port} ({error}),no se ha podido conectar a {address}:{port} ({error})
 NET_ENET_CONNECTING,connecting to {address}:{port},conectando con {address}:{port}
 NET_ENET_HOST_FAILED,could not open UDP port {port} ({error}),no se ha podido abrir el puerto UDP {port} ({error})

@@ -33,7 +33,7 @@ Godot editor.
 | `addons/tessera_runtime/net/sync/` | Multiplayer above the transport: `TNetSession`, `TNetWorldSync` (actor replication), `TNetCodec` | yes |
 | `addons/tessera_runtime/net/transport/` | Transports and what they need: `TNetTransport`, ENet, WebRTC, the in-memory loopback, invite codes, signaling, port mappers | yes |
 | `addons/tessera_runtime/nodes/` | Scene nodes that wrap the core: `TesseraMap`, `TesseraActor`, `TesseraPlayer`, `TesseraNetwork` | yes |
-| `addons/tessera_runtime/ui/` | In-game UI built from plain controls: runtime theme (`TRuntimeTheme`), `TesseraMultiplayerMenu`, `TesseraNameTags`, `TesseraControlsMenu` and its `TControllerDiagram` | yes |
+| `addons/tessera_runtime/ui/` | In-game UI built from plain controls: runtime theme (`TRuntimeTheme`), HD render mode (`TesseraWorldView`), `TesseraMultiplayerMenu`, `TesseraNameTags`, `TesseraControlsMenu` and its `TControllerDiagram` | yes |
 | `addons/tessera_ui/` | UI component library and theme of the app (`components/`, `theme/`, `icons/`, `fonts/`, `t_ui.gd`) | no |
 | `app/` | The Tessera application: project manager and editor shell | no |
 | `app/screens/t_project_controls_screen.gd`, `app/services/t_project_input.gd` | Project controls page: default bindings, game actions and on-screen buttons written to the game's `project.godot` | no |
@@ -54,7 +54,7 @@ addons/tessera_runtime/
   net/sync/        session, world sync, codec
   net/transport/   transport base, ENet, WebRTC, loopback, invite codes, signaling, port mappers
   nodes/           scene nodes: TesseraMap, TesseraActor, TesseraPlayer, TesseraNetwork
-  ui/              in-game menus, name tags, controller diagram, runtime theme
+  ui/              in-game menus, name tags, controller diagram, runtime theme, HD world view
 addons/tessera_ui/
   components/      app UI components (script + scene each)
   theme/           tokens, palette, theme builder and the generated themes
@@ -190,7 +190,17 @@ Every device feeds one fixed virtual controller; games read game actions, never 
   `multiplayer_menu` (−). Project override: `tessera/input/game_actions/<name>` = array of labels or ids.
 - `TesseraTouchPad` presses the same `pad_*` actions with `InputEventAction` (stick strength
   computed like a gamepad axis past the action deadzone); `TActionInput` and `TesseraPlayer` read
-  `TGameInput`. Details: `docs/dev/CORE.md` (Input), player guide `docs/user/CONTROLS.md`.
+  `TGameInput`. Size: `touch_scale: float` (`SIZE_SCALES` = 0.75 / 1 / 1.35 for S / M / L,
+  `set_size_preset(index)`, `scale_for_size(index)`); `visible_buttons` defaults to the project
+  setting `tessera/input/touch/visible_buttons` (`project_buttons()`, bit mask or button list). Details: `docs/dev/CORE.md` (Input), player guide `docs/user/CONTROLS.md`.
+
+### Render mode (`ui/tessera_world_view.gd`)
+Project setting `tessera/ui/render_mode` = `"hd"` (default) or `"pixel"`
+(`TesseraWorldView.SETTING`, `HD`, `PIXEL`, `render_mode()`). In HD the current scene's
+`TesseraMap` calls `TesseraWorldView.attach(map)` / `detach(map)`: the map renders in a SubViewport of
+the base size at a whole-number scale and the root window runs in dp for the runtime UI.
+`TesseraWorldView.is_hd(node)` tells runtime UI which mode it is drawing in; `active(tree)` returns
+the view. Map scenes need no changes. Details: `docs/dev/UI.md` (Render modes).
 
 ### `TLocale` (`i18n/t_locale.gd`)
 Static, no signals. `available() -> PackedStringArray` (languages of the loaded translations, i.e.

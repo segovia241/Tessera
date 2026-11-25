@@ -16,6 +16,10 @@ APP_CONTROLS_ERR_UNKNOWN_TOUCH,An unknown on-screen button is listed.,La lista i
 APP_CONTROLS_ERR_WRONG_KIND,{button} has an input of the wrong kind.,{button} tiene una entrada de un tipo incorrecto.
 APP_CONTROLS_GAMEPAD,Gamepad,Mando
 APP_CONTROLS_KEYBOARD,Keyboard,Teclado
+APP_CONTROLS_LAYOUT,Gamepad layout,Distribución del mando
+APP_CONTROLS_LAYOUT_HINT,Where the A button sits on gamepads. Players can change it in the game.,Dónde está el botón A en los mandos. Los jugadores pueden cambiarlo en el juego.
+APP_CONTROLS_LAYOUT_NINTENDO,Nintendo,Nintendo
+APP_CONTROLS_LAYOUT_XBOX,Xbox-style,Estilo Xbox
 APP_CONTROLS_NONE,None,Ninguno
 APP_CONTROLS_NOT_SAVED,Not saved yet.,Aún sin guardar.
 APP_CONTROLS_OPEN,Controls,Controles
@@ -24,6 +28,10 @@ APP_CONTROLS_PAGE_BUTTONS,Buttons,Botones
 APP_CONTROLS_PAGE_TOUCH,On-screen,En pantalla
 APP_CONTROLS_PRESS_BUTTON,Press a gamepad button or move a stick for this button. Escape cancels.,Pulsa un botón del mando o mueve un stick para este botón. Escape cancela.
 APP_CONTROLS_PRESS_KEY,Press a key for this button. Escape cancels.,Pulsa una tecla para este botón. Escape cancela.
+APP_CONTROLS_RENDER,In-game menus,Menús del juego
+APP_CONTROLS_RENDER_HD,HD,HD
+APP_CONTROLS_RENDER_HINT,HD draws menus and the on-screen controller at the screen resolution with sharp text; the map stays pixel art. Pixel art draws everything at the game resolution.,"HD dibuja los menús y el mando en pantalla a la resolución de la pantalla, con texto nítido; el mapa sigue en pixel art. Pixel art lo dibuja todo a la resolución del juego."
+APP_CONTROLS_RENDER_PIXEL,Pixel art,Pixel art
 APP_CONTROLS_RESET_TOOLTIP,Back to the default,Volver al valor predeterminado
 APP_CONTROLS_REVERT,Revert,Deshacer cambios
 APP_CONTROLS_SAVE,Save,Guardar
@@ -31,6 +39,7 @@ APP_CONTROLS_SAVED,Saved to project.godot.,Guardado en project.godot.
 APP_CONTROLS_SAVED_TOAST,Controls saved,Controles guardados
 APP_CONTROLS_SWAPPED,{input} was used by {buttons}; they now swap.,{input} estaba asignado a {buttons}; ahora se intercambian.
 APP_CONTROLS_TITLE,Controls,Controles
+APP_CONTROLS_TOUCH_BUTTONS,On-screen buttons,Botones en pantalla
 APP_CONTROLS_TOUCH_HINT,"Buttons shown by the on-screen controller on touch screens. Players can hide it or change its size, but not pick buttons.","Botones que muestra el mando en pantalla en las pantallas táctiles. Los jugadores pueden ocultarlo o cambiar su tamaño, pero no elegir los botones."
 APP_EDITOR_MAP_SOON,The map editor is coming soon.,El editor de mapas llegará pronto.
 APP_EDITOR_NEW_MAP,New map,Nuevo mapa

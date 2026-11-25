@@ -1,8 +1,8 @@
 class_name TRuntimeTheme
 extends RefCounted
-## Small theme for in-game menus, sized for the game's viewport. Pixel-art games render the UI at
-## their low base resolution, so sizes come from how many window pixels one viewport pixel covers:
-## touch targets stay at least 48 density-independent pixels and text stays readable.
+## Small theme for in-game menus, sized in density-independent pixels of the viewport they draw in:
+## the window with HD menus, the game's low base resolution in pixel mode. Sizes come from how many
+## window pixels one viewport pixel covers, so touch targets stay at least 48 dp and text readable.
 
 const TITLE := &"MenuTitle"
 const SECTION := &"MenuSection"
@@ -51,16 +51,33 @@ static func configured_window_size() -> Vector2:
 	return Vector2(w, h)
 
 
+static func physical_size(viewport: Viewport) -> Vector2:
+	var logical: Vector2 = viewport.get_visible_rect().size
+	var window: Window = viewport.get_window()
+	if DisplayServer.get_name() == "headless" and not TesseraWorldView.is_hd(viewport):
+		return configured_window_size()
+	return Vector2(window.size) if window != null else logical
+
+
+static func stretch_of(viewport: Viewport) -> float:
+	var logical: Vector2 = viewport.get_visible_rect().size
+	var physical: Vector2 = physical_size(viewport)
+	if logical.x > 0.0 and logical.y > 0.0 and physical.x > 0.0 and physical.y > 0.0:
+		return maxf(minf(physical.x / logical.x, physical.y / logical.y), 0.01)
+	return 1.0
+
+
+static func dp_of(viewport: Viewport) -> float:
+	var view: TesseraWorldView = TesseraWorldView.active(viewport.get_tree()) if viewport.is_inside_tree() else null
+	var device: float = view.device_scale() if view != null and TesseraWorldView.is_hd(viewport) else device_scale()
+	return device / stretch_of(viewport)
+
+
 static func for_viewport(viewport: Viewport, min_font_size: int = 8) -> TRuntimeTheme:
 	var t := TRuntimeTheme.new()
-	var logical: Vector2 = viewport.get_visible_rect().size
-	var physical := Vector2(viewport.get_window().size) if viewport.get_window() != null else logical
-	if DisplayServer.get_name() == "headless":
-		physical = configured_window_size()
-	var stretch: float = 1.0
-	if logical.x > 0.0 and logical.y > 0.0 and physical.x > 0.0 and physical.y > 0.0:
-		stretch = maxf(minf(physical.x / logical.x, physical.y / logical.y), 0.01)
-	t.dp = device_scale() / stretch
+	var physical: Vector2 = physical_size(viewport)
+	var stretch: float = stretch_of(viewport)
+	t.dp = dp_of(viewport)
 	t.font_size = maxi(min_font_size, roundi(16.0 * t.dp))
 	t.unit = t.font_size / 16.0
 	t.spacing = maxi(2, roundi(8.0 * t.unit))
@@ -97,9 +114,9 @@ func build() -> Theme:
 	th.set_color(&"font_color", HINT, TEXT_MUTED)
 	th.set_type_variation(ERROR, &"Label")
 	th.set_color(&"font_color", ERROR, ERROR_TEXT)
-	_button(th, &"Button", SURFACE, SURFACE_HOVER, SURFACE_PRESSED, radius, pad)
+	_button(th, &"Button", SURFACE, SURFACE_HOVER, ACCENT.darkened(0.55), radius, pad)
 	th.set_type_variation(PRIMARY, &"Button")
-	_button(th, PRIMARY, ACCENT, ACCENT.lightened(0.12), ACCENT.darkened(0.2), radius, pad)
+	_button(th, PRIMARY, ACCENT, ACCENT.lightened(0.12), ACCENT.darkened(0.3), radius, pad)
 	th.set_type_variation(DANGER, &"Button")
 	_button(th, DANGER, DANGER_COLOR, DANGER_COLOR.lightened(0.12), DANGER_COLOR.darkened(0.2), radius, pad)
 	var field: StyleBoxFlat = _box(SURFACE_PRESSED, radius, pad, BORDER)
@@ -124,8 +141,8 @@ func _button(th: Theme, type: StringName, normal: Color, hover: Color, pressed: 
 	var n: StyleBoxFlat = _box(normal, radius, pad, Color.TRANSPARENT)
 	th.set_stylebox(&"normal", type, n)
 	th.set_stylebox(&"hover", type, _box(hover, radius, pad, Color.TRANSPARENT))
-	th.set_stylebox(&"pressed", type, _box(pressed, radius, pad, Color.TRANSPARENT))
-	th.set_stylebox(&"hover_pressed", type, _box(pressed, radius, pad, Color.TRANSPARENT))
+	th.set_stylebox(&"pressed", type, _box(pressed, radius, pad, ACCENT))
+	th.set_stylebox(&"hover_pressed", type, _box(pressed, radius, pad, ACCENT))
 	var disabled: StyleBoxFlat = _box(normal.darkened(0.45), radius, pad, Color.TRANSPARENT)
 	th.set_stylebox(&"disabled", type, disabled)
 	th.set_stylebox(&"focus", type, _box(Color.TRANSPARENT, radius, pad, ACCENT))

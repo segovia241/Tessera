@@ -31,6 +31,32 @@ func run() -> void:
 	_check_invite_flow(host_menu)
 	holder.queue_free()
 	await process_frame
+	await _check_fit()
+
+
+func _check_fit() -> void:
+	TLocale.register_csv("res://addons/tessera_runtime/i18n/runtime.csv")
+	for locale: String in ["en", "es"]:
+		TLocale.set_locale(locale)
+		for s: Vector2i in [Vector2i(256, 192), Vector2i(144, 256), Vector2i(960, 540)]:
+			var vp := SubViewport.new()
+			vp.size = s
+			root.add_child(vp)
+			var menu := TesseraMultiplayerMenu.new()
+			menu.remember_name = false
+			vp.add_child(menu)
+			await process_frame
+			menu.open()
+			await process_frame
+			await process_frame
+			var tag: String = "%s %dx%d" % [locale, s.x, s.y]
+			if locale == "es":
+				check_eq(menu.host_button.text, "Crear partida", "%s: menu translated" % tag)
+			var issues: PackedStringArray = TUiFit.problems(menu.overlay, Rect2(Vector2.ZERO, Vector2(s)))
+			check(issues.is_empty(), "%s: nothing cut or outside: %s" % [tag, "; ".join(issues)])
+			vp.queue_free()
+			await process_frame
+	TLocale.set_locale("en")
 
 
 func _make_tileset() -> TileSet:

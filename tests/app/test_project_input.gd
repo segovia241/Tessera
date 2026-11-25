@@ -60,6 +60,8 @@ func _check_load(dir: String) -> void:
 	check_eq(input.game_actions.get(&"interact", PackedInt32Array()), PackedInt32Array([TPad.A]), "interact defaults to A")
 	check_eq(input.game_actions.get(&"pause", PackedInt32Array()), PackedInt32Array([TPad.PLUS]), "pause defaults to +")
 	check_eq(TProjectInput.mask_of(input.touch_visible), TesseraTouchPad.DEFAULT_BUTTONS, "on-screen defaults match the pad")
+	check_eq(input.joypad_layout, TInputBindings.NINTENDO, "Nintendo layout by default")
+	check_eq(input.render_mode, TesseraWorldView.HD, "HD menus by default")
 	check(input.validate().is_empty(), "template defaults are valid: %s" % ", ".join(input.validate()))
 
 
@@ -78,6 +80,8 @@ func _check_round_trip(dir: String, file: String, original: ConfigFile) -> void:
 	input.set_action_buttons(&"jump", PackedInt32Array([TPad.Y]))
 	input.set_touch_visible(TPad.Y, true)
 	input.set_touch_visible(TPad.MINUS, false)
+	input.set_joypad_layout(TInputBindings.POSITIONAL_XBOX)
+	input.set_render_mode("pixel")
 	check_eq(input.save(), OK, "save works: %s" % input.last_error)
 	check(not FileAccess.file_exists(file + TProjectInput.TEMP_SUFFIX), "no temporary file left")
 	var again := TProjectInput.new()
@@ -88,10 +92,14 @@ func _check_round_trip(dir: String, file: String, original: ConfigFile) -> void:
 	check_eq(again.game_actions.get(&"interact", PackedInt32Array()), PackedInt32Array([TPad.A, TPad.X]), "action table round trip")
 	check_eq(again.game_actions.get(&"jump", PackedInt32Array()), PackedInt32Array([TPad.Y]), "new action kept")
 	check(again.touch_visible.has(TPad.Y) and not again.touch_visible.has(TPad.MINUS), "on-screen buttons round trip")
+	check_eq(again.joypad_layout, TInputBindings.POSITIONAL_XBOX, "gamepad layout round trip")
+	check_eq(again.render_mode, TesseraWorldView.PIXEL, "render mode round trip")
 	var saved := ConfigFile.new()
 	check_eq(saved.load(file), OK, "saved file parses")
 	check_eq(TGameInput.parse_buttons(saved.get_value("tessera", "input/game_actions/interact")), PackedInt32Array([TPad.A, TPad.X]), "action stored as a list TGameInput reads")
 	check_eq(int(saved.get_value("tessera", "input/touch/visible_buttons", 0)), TProjectInput.mask_of(again.touch_visible), "on-screen buttons stored as the pad's bit mask")
+	check_eq(str(saved.get_value("tessera", "input/joypad_layout", "")), "POSITIONAL_XBOX", "layout stored as TInputBindings reads it")
+	check_eq(str(saved.get_value("tessera", "ui/render_mode", "")), "pixel", "render mode stored as the runtime reads it")
 	var a_entry: Dictionary = saved.get_value("input", "pad_a")
 	var has_mouse: bool = false
 	for e: Variant in a_entry.get("events", []):
@@ -102,7 +110,7 @@ func _check_round_trip(dir: String, file: String, original: ConfigFile) -> void:
 		for key: String in original.get_section_keys(section):
 			if section == "input" and TPad.from_action(StringName(key)) >= 0:
 				continue
-			if section == "tessera" and key.begins_with("input/"):
+			if section == "tessera" and (key.begins_with("input/") or key.begins_with("ui/")):
 				continue
 			check(saved.has_section_key(section, key), "%s/%s kept" % [section, key])
 			if saved.has_section_key(section, key):
@@ -181,7 +189,29 @@ func _check_screen(dir: String, file: String) -> void:
 		picker.select(TPad.B + 1)
 		picker.item_selected.emit(TPad.B + 1)
 		check(screen.input.game_actions[&"interact"].has(TPad.B), "%s: picker edits the action" % tag)
+		screen.show_page(0)
+		screen.kind_tabs.selected = 1
+		screen.kind_tabs.selected_changed.emit(1)
+		await process_frame
+		check(screen.layout_box.is_visible_in_tree(), "%s: layout choice on the gamepad tab" % tag)
+		check_eq(screen.layout_tabs.selected, TInputBindings.POSITIONAL_XBOX, "%s: saved layout shown" % tag)
+		screen.layout_tabs.selected = TInputBindings.NINTENDO
+		screen.layout_tabs.selected_changed.emit(TInputBindings.NINTENDO)
+		check_eq(screen.input.joypad_layout, TInputBindings.NINTENDO, "%s: layout edited" % tag)
+		screen.kind_tabs.selected = 0
+		screen.kind_tabs.selected_changed.emit(0)
+		var backspace := InputEventKey.new()
+		backspace.physical_keycode = KEY_BACKSPACE
+		screen.assign(TPad.Y, TInputBindings.KEYBOARD, 0, backspace)
+		await process_frame
+		var slot: Button = screen.slot_buttons[TPad.Y * 2]
+		check_eq(slot.text, TInputBindings.event_text(backspace), "%s: slot shows Backspace" % tag)
+		check(TUiFit.text_fits(slot), "%s: Backspace fits its slot (%d px)" % [tag, slot.size.x])
 		screen.show_page(2)
+		check_eq(screen.render_tabs.selected, 1, "%s: saved render mode shown" % tag)
+		screen.render_tabs.selected = 0
+		screen.render_tabs.selected_changed.emit(0)
+		check_eq(screen.input.render_mode, TesseraWorldView.HD, "%s: render mode edited" % tag)
 		screen.touch_checks[TPad.L].button_pressed = true
 		check(screen.input.touch_visible.has(TPad.L), "%s: checkbox edits on-screen buttons" % tag)
 		for b: Control in [screen.save_button, screen.slot_buttons[0], screen.reset_buttons[0]]:
@@ -192,6 +222,10 @@ func _check_screen(dir: String, file: String) -> void:
 		again.load_project(dir)
 		check_eq(_code(again.event_at(TPad.X, TInputBindings.KEYBOARD, 1)), "key:%d" % KEY_U, "%s: saved from the page" % tag)
 		check(again.touch_visible.has(TPad.L), "%s: on-screen buttons saved from the page" % tag)
+		check(again.joypad_layout == TInputBindings.NINTENDO and again.render_mode == TesseraWorldView.HD, "%s: layout and render mode saved from the page" % tag)
+		again.set_joypad_layout(TInputBindings.POSITIONAL_XBOX)
+		again.set_render_mode(TesseraWorldView.PIXEL)
+		again.save()
 		check(screen.handle_back() == false, "%s: back leaves when saved" % tag)
 		vp.queue_free()
 		await process_frame

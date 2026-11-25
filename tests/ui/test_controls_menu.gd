@@ -24,10 +24,9 @@ var sniffer: Sniffer
 
 func run() -> void:
 	var english := load("res://addons/tessera_runtime/i18n/runtime.en.translation") as Translation
-	check(english != null and english.get_message(&"CONTROLS_TITLE") == &"Controls", "English strings exist")
-	if english != null:
-		TranslationServer.add_translation(english)
-	TranslationServer.set_locale("en")
+	check(english != null and english.get_message(&"CONTROLS_TITLE") == &"Settings", "English strings exist")
+	TLocale.register_csv("res://addons/tessera_runtime/i18n/runtime.csv")
+	TLocale.set_locale("en")
 	dir = OS.get_environment("HOME").path_join(".cache/tessera_tests/controls_menu")
 	DirAccess.make_dir_recursive_absolute(dir)
 	for f: String in ["input.cfg", "touch.cfg"]:
@@ -49,9 +48,11 @@ func run() -> void:
 	_check_layout(menu)
 	_check_save_load(menu)
 	_check_touch(menu, map)
+	await _check_language(menu)
 	_check_tabs_and_diagram(menu)
 	await _check_screen_sizes(menu)
 	menu.close()
+	await _check_hd(map, menu)
 	map.queue_free()
 	sniffer.queue_free()
 	await process_frame
@@ -288,16 +289,19 @@ func _check_touch(menu: TesseraControlsMenu, map: TesseraMap) -> void:
 	var pad := map.find_child("TouchPad", true, false) as TesseraTouchPad
 	check(menu.touch_pad == pad, "menu finds the touch pad")
 	var base: float = pad.button_radius
-	menu.select_tab(TesseraControlsMenu.Tab.TOUCH)
-	check(menu.touch_box.visible and not menu.diagram.is_visible_in_tree(), "touch tab shows the touch options")
+	menu.select_tab(TesseraControlsMenu.Tab.OPTIONS)
+	check(menu.options_box.visible and not menu.diagram.is_visible_in_tree(), "options tab shows the touch options")
 	menu.touch_mode_buttons[TesseraControlsMenu.TouchMode.ALWAYS].pressed.emit()
 	check(pad.visible, "always shows the pad")
 	menu.touch_mode_buttons[TesseraControlsMenu.TouchMode.NEVER].pressed.emit()
 	check(not pad.visible, "never hides the pad")
+	var a_before: Vector2 = pad.button_position(TPad.A)
 	menu.touch_size_buttons[2].pressed.emit()
-	check(is_equal_approx(pad.button_radius, base * TesseraControlsMenu.TOUCH_SCALES[2]), "large size scales the pad")
+	check(is_equal_approx(pad.touch_scale, TesseraTouchPad.SIZE_SCALES[2]), "large size sets the pad scale")
+	check(is_equal_approx(pad.button_radius, base), "the menu no longer rewrites the pad radii")
+	check(pad.button_position(TPad.A) != a_before, "the pad relayouts with the new scale")
 	menu.touch_size_buttons[0].pressed.emit()
-	check(is_equal_approx(pad.button_radius, base * TesseraControlsMenu.TOUCH_SCALES[0]), "sizes do not compound")
+	check(is_equal_approx(pad.touch_scale, TesseraTouchPad.SIZE_SCALES[0]), "sizes do not compound")
 	var cfg := ConfigFile.new()
 	check_eq(cfg.load(menu.touch_config_path), OK, "touch options saved")
 	check_eq(int(cfg.get_value("touch", "mode", -1)), TesseraControlsMenu.TouchMode.NEVER, "mode saved")
@@ -310,12 +314,83 @@ func _check_touch(menu: TesseraControlsMenu, map: TesseraMap) -> void:
 	menu.set_touch_size(1)
 
 
+func _check_language(menu: TesseraControlsMenu) -> void:
+	menu.select_tab(TesseraControlsMenu.Tab.OPTIONS)
+	check(menu.language_codes.size() >= 3 and menu.language_codes[0] == TLocale.SYSTEM, "language list starts with the system language")
+	check(menu.language_codes.has("en") and menu.language_codes.has("es"), "English and Spanish listed: %s" % ", ".join(menu.language_codes))
+	var es: int = menu.language_codes.find("es")
+	if es < 0:
+		return
+	check_eq(menu.language_buttons[es].text, TLocale.language_name("es"), "languages use their own names")
+	menu.language_buttons[es].pressed.emit()
+	await process_frame
+	check_eq(TLocale.current(), "es", "the selector calls TLocale")
+	check(TranslationServer.get_locale().begins_with("es"), "Spanish is active")
+	check_eq(menu.close_button.text, "Cerrar", "the menu retranslates at once")
+	check_eq(menu.tab_buttons[TesseraControlsMenu.Tab.OPTIONS].text, "Opciones", "tabs retranslate")
+	check(menu.language_buttons[es].button_pressed, "the chosen language is marked")
+	var cfg := ConfigFile.new()
+	check(cfg.load(TLocale.user_path) == OK and cfg.get_value("locale", "code", "") == "es", "the choice is saved by TLocale")
+	menu.language_buttons[0].pressed.emit()
+	check_eq(TLocale.current(), TLocale.SYSTEM, "system language can be chosen again")
+	TLocale.set_locale("en")
+	menu.retranslate()
+	check_eq(menu.close_button.text, "Close", "back to English")
+
+
+func _check_hd(map: TesseraMap, menu: TesseraControlsMenu) -> void:
+	var previous_size: Vector2i = root.size
+	root.size = Vector2i(1920, 1080)
+	current_scene = map
+	var view: TesseraWorldView = TesseraWorldView.attach(map)
+	check(view != null, "HD view attaches to the current map")
+	if view == null:
+		return
+	view.device_scale_override = 2.0
+	view.base_size = Vector2i(256, 192)
+	view.relayout()
+	await process_frame
+	await process_frame
+	check_eq(view.viewport.size, Vector2i(256, 192), "the world keeps its base resolution")
+	check_eq(view.world_scale, 5, "the world scales by a whole number")
+	check_eq(view.world_rect, Rect2i(320, 60, 1280, 960), "the world is centered in landscape")
+	check_eq(root.get_visible_rect().size, Vector2(960, 540), "the UI root is the window in dp")
+	check(TesseraWorldView.is_hd(menu), "menus know they are HD")
+	check(is_equal_approx(menu.metrics.dp, 1.0), "HD menus are sized in dp (%f)" % menu.metrics.dp)
+	check_eq(menu.metrics.font_size, 16, "HD text is 16 dp")
+	check_eq(menu.root_control.size, Vector2(960, 540), "the menu covers the whole window")
+	menu.open()
+	await process_frame
+	await process_frame
+	var screen := Rect2(Vector2.ZERO, root.get_visible_rect().size)
+	var issues: PackedStringArray = TUiFit.problems(menu.overlay, screen)
+	check(issues.is_empty(), "HD: nothing cut or outside: %s" % "; ".join(issues))
+	for b: Button in [menu.close_button, menu.slot_buttons[0], menu.tab_buttons[0]]:
+		check(b.size.y >= 48.0, "HD: touch target is 48 dp")
+	menu.close()
+	root.size = Vector2i(1080, 1920)
+	await process_frame
+	check_eq(view.world_scale, 4, "portrait scale")
+	check_eq(view.world_rect.position.y, 0, "portrait keeps the world at the top")
+	ProjectSettings.set_setting(TesseraWorldView.SETTING, TesseraWorldView.PIXEL)
+	check(not TesseraWorldView.can_attach(map), "pixel mode never attaches")
+	ProjectSettings.set_setting(TesseraWorldView.SETTING, null)
+	TesseraWorldView.detach(map)
+	await process_frame
+	check(TesseraWorldView.active(self) == null, "detach removes the view")
+	check(not TesseraWorldView.is_hd(menu), "menus are back in pixel mode")
+	check_eq(map.visibility_layer, 1, "the map's visibility layer is restored")
+	current_scene = null
+	root.size = previous_size
+
+
 func _check_tabs_and_diagram(menu: TesseraControlsMenu) -> void:
 	menu.select_tab(TesseraControlsMenu.Tab.KEYBOARD)
 	root.push_input(_action(TPad.action(TPad.R)))
 	check_eq(menu.current_tab, TesseraControlsMenu.Tab.GAMEPAD, "R moves to the next tab")
 	root.push_input(_action(TPad.action(TPad.L)))
 	check_eq(menu.current_tab, TesseraControlsMenu.Tab.KEYBOARD, "L moves back")
+	check(menu.tab_buttons[0].button_pressed and not menu.tab_buttons[1].button_pressed and not menu.tab_buttons[2].button_pressed, "only the current tab is marked")
 	var d: TControllerDiagram = menu.diagram
 	for id: int in [TPad.A, TPad.ZR, TPad.DPAD_LEFT, TPad.PLUS, TPad.LSTICK_CLICK]:
 		check_eq(d.button_at(d.button_center(id)), id, "diagram hit test finds %s" % TPad.label(id))
@@ -347,6 +422,12 @@ func _check_screen_sizes(_menu: TesseraControlsMenu) -> void:
 		check(menu.diagram.size.x > 0.0 and menu.diagram.size.y > 0.0, "%s: diagram drawn" % tag)
 		for b: Button in [menu.close_button, menu.slot_buttons[0], menu.tab_buttons[0], menu.reset_all_button]:
 			check(b.size.y >= menu.metrics.touch, "%s: touch target height" % tag)
+		for tab: int in [TesseraControlsMenu.Tab.KEYBOARD, TesseraControlsMenu.Tab.GAMEPAD, TesseraControlsMenu.Tab.OPTIONS]:
+			menu.select_tab(tab)
+			await process_frame
+			var issues: PackedStringArray = TUiFit.problems(menu.overlay, Rect2(Vector2.ZERO, Vector2(s)))
+			check(issues.is_empty(), "%s tab %d: nothing cut or outside: %s" % [tag, tab, "; ".join(issues)])
+		menu.select_tab(TesseraControlsMenu.Tab.KEYBOARD)
 		check_eq(menu._body.vertical, s.x <= s.y, "%s: diagram beside the list in landscape" % tag)
 		menu.close()
 		vp.queue_free()

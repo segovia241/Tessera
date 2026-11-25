@@ -19,6 +19,8 @@ func run() -> void:
 	_check_game_input()
 	_check_template()
 	await _check_touch_pad()
+	await _check_touch_scale()
+	await _check_touch_hd()
 	for t: Translation in _translations:
 		TranslationServer.remove_translation(t)
 
@@ -475,3 +477,100 @@ func _check_touch_pad() -> void:
 	check(not Input.is_action_pressed(&"pad_x"), "hiding the pad releases")
 	layer.queue_free()
 	await process_frame
+
+
+func _check_touch_scale() -> void:
+	ProjectSettings.set_setting(TesseraTouchPad.VISIBLE_SETTING, (1 << TPad.A) | (1 << TPad.Y) | (0xF << TPad.DPAD_UP))
+	var from_project := TesseraTouchPad.new()
+	check_eq(from_project.visible_buttons, (1 << TPad.A) | (1 << TPad.Y) | (0xF << TPad.DPAD_UP), "the pad reads the project's visible buttons")
+	from_project.free()
+	ProjectSettings.set_setting(TesseraTouchPad.VISIBLE_SETTING, PackedStringArray(["B", "X"]))
+	var from_labels := TesseraTouchPad.new()
+	check_eq(from_labels.visible_buttons, (1 << TPad.B) | (1 << TPad.X), "button lists work too")
+	from_labels.free()
+	ProjectSettings.set_setting(TesseraTouchPad.VISIBLE_SETTING, null)
+	var layer := CanvasLayer.new()
+	root.add_child(layer)
+	var pad := TesseraTouchPad.new()
+	pad.show_without_touchscreen = true
+	pad.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(pad)
+	await process_frame
+	check_eq(pad.visible_buttons, TesseraTouchPad.DEFAULT_BUTTONS, "built-in buttons without a project setting")
+	var a: Vector2 = pad.button_position(TPad.A)
+	var corner := Vector2(pad.size)
+	pad.set_size_preset(2)
+	check(is_equal_approx(pad.touch_scale, TesseraTouchPad.SIZE_SCALES[2]), "size preset sets the scale")
+	check(is_equal_approx(pad.button_radius, 11.0), "radii stay as exported")
+	var a_large: Vector2 = pad.button_position(TPad.A)
+	check(a_large.distance_to(corner) > a.distance_to(corner) * 1.2, "a large pad sits further from the corner")
+	_touch(0, a_large, true)
+	check(pad.is_held(TPad.A), "the large pad maps touches")
+	_touch(0, a_large, false)
+	check(not Input.is_action_pressed(&"pad_a"), "released")
+	pad.touch_scale = 1.0
+	check(pad.button_position(TPad.A).is_equal_approx(a), "back to the medium layout")
+	layer.queue_free()
+	await process_frame
+
+
+func _check_touch_hd() -> void:
+	var previous: Vector2i = root.size
+	root.size = Vector2i(1920, 1080)
+	var world := Node2D.new()
+	root.add_child(world)
+	var marker := Node2D.new()
+	world.add_child(marker)
+	var camera := Camera2D.new()
+	camera.position = Vector2(128, 96)
+	world.add_child(camera)
+	camera.make_current()
+	current_scene = world
+	var view: TesseraWorldView = TesseraWorldView.attach(world)
+	check(view != null, "HD view attaches")
+	if view == null:
+		return
+	view.device_scale_override = 2.0
+	view.base_size = Vector2i(256, 192)
+	view.relayout()
+	await process_frame
+	check(camera.custom_viewport == view.viewport, "cameras draw into the world viewport")
+	var layer := CanvasLayer.new()
+	root.add_child(layer)
+	var pad := TesseraTouchPad.new()
+	pad.show_without_touchscreen = true
+	pad.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(pad)
+	await process_frame
+	await process_frame
+	check_eq(pad.size, Vector2(960, 540), "the HD pad covers the window in dp")
+	check(is_equal_approx(pad.unit(), TesseraTouchPad.HD_UNIT), "HD sizes count in dp")
+	var a: Vector2 = pad.button_position(TPad.A)
+	check(a.x > view.screen_rect().end.x, "in landscape the buttons sit beside the map")
+	var physical: Vector2 = a * 2.0
+	var e := InputEventScreenTouch.new()
+	e.index = 0
+	e.position = physical
+	e.pressed = true
+	root.push_input(e)
+	_flush()
+	check(pad.is_held(TPad.A), "a touch at window pixels reaches the HD pad")
+	e = e.duplicate()
+	e.pressed = false
+	root.push_input(e)
+	_flush()
+	check(not pad.is_held(TPad.A), "released at window pixels")
+	check_eq(view.viewport.canvas_transform.origin, Vector2.ZERO, "the camera frames the base resolution")
+	var mouse := InputEventMouseButton.new()
+	var world_point := Vector2(40, 30)
+	mouse.position = (Vector2(view.world_rect.position) + world_point * view.world_scale) / 2.0
+	var local := marker.make_input_local(mouse) as InputEventMouseButton
+	check(local.position.is_equal_approx(world_point), "mouse picking maps the window to the map (%s)" % local.position)
+	check(view.world_to_screen(world_point).is_equal_approx(mouse.position), "world_to_screen is the inverse")
+	TesseraWorldView.detach(world)
+	current_scene = null
+	layer.queue_free()
+	world.queue_free()
+	root.size = previous
+	await process_frame
+	check(not is_instance_valid(camera), "cameras freed with the map")

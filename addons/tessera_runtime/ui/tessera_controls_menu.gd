@@ -1,12 +1,12 @@
 class_name TesseraControlsMenu
 extends CanvasLayer
-## In-game menu where players change their controls: two keys and two gamepad inputs for each
-## button of the virtual controller, the gamepad layout, and the on-screen controls (when they
-## show and how big they are). The pause action (+ on the controller) or the small corner button
-## opens it; Escape or Close hides it. While it is open the local player stands still. Changes are
-## saved at once.
+## In-game settings menu: two keys and two gamepad inputs for each button of the virtual
+## controller, the gamepad layout, the language and the on-screen controls (when they show and how
+## big they are). The pause action (+ on the controller) or the small corner button opens it;
+## Escape or Close hides it. While it is open the local player stands still. Changes are saved at
+## once.
 
-enum Tab { KEYBOARD, GAMEPAD, TOUCH }
+enum Tab { KEYBOARD, GAMEPAD, OPTIONS }
 enum TouchMode { AUTO, ALWAYS, NEVER }
 
 signal opened
@@ -15,11 +15,9 @@ signal bindings_changed
 
 const TOUCH_CONFIG_PATH := "user://tessera_touch.cfg"
 const TOUCH_SECTION := "touch"
-const TOUCH_VISIBLE_SETTING := "tessera/input/touch/visible_buttons"
 const TOUCH_MODE_NAMES: PackedStringArray = ["CONTROLS_TOUCH_AUTO", "CONTROLS_TOUCH_ALWAYS", "CONTROLS_TOUCH_NEVER"]
 const TOUCH_SIZE_NAMES: PackedStringArray = ["CONTROLS_TOUCH_SIZE_S", "CONTROLS_TOUCH_SIZE_M", "CONTROLS_TOUCH_SIZE_L"]
-const TOUCH_SCALES: PackedFloat32Array = [0.75, 1.0, 1.35]
-const TAB_NAMES: PackedStringArray = ["CONTROLS_TAB_KEYBOARD", "CONTROLS_TAB_GAMEPAD", "CONTROLS_TAB_TOUCH"]
+const TAB_NAMES: PackedStringArray = ["CONTROLS_TAB_KEYBOARD", "CONTROLS_TAB_GAMEPAD", "CONTROLS_TAB_OPTIONS"]
 const CAPTURE_SECONDS := 5.0
 const AXIS_THRESHOLD := 0.6
 const EMPTY_SLOT := "-"
@@ -55,7 +53,10 @@ var action_labels: Array[Label] = []
 var layout_button: Button
 var reset_button: Button
 var reset_all_button: Button
-var touch_box: VBoxContainer
+var options_box: ScrollContainer
+var language_box: HFlowContainer
+var language_buttons: Array[Button] = []
+var language_codes: PackedStringArray = PackedStringArray()
 var touch_mode_buttons: Array[Button] = []
 var touch_size_buttons: Array[Button] = []
 var prompt: Control
@@ -79,7 +80,9 @@ var _capture_kind: int = 0
 var _capture_serial: int = 0
 var _pending: InputEvent
 var _pending_conflicts: PackedInt32Array = PackedInt32Array()
-var _pad_base: PackedFloat32Array = PackedFloat32Array()
+var _keyed: Array[Control] = []
+var _keys: PackedStringArray = PackedStringArray()
+var _language_group: ButtonGroup = ButtonGroup.new()
 
 
 func _init() -> void:
@@ -88,8 +91,9 @@ func _init() -> void:
 	root_control.name = "Root"
 	root_control.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root_control.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root_control.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	add_child(root_control, false, Node.INTERNAL_MODE_FRONT)
-	open_button = _button(tr("CONTROLS_OPEN"), &"")
+	open_button = _keyed_button("CONTROLS_OPEN", &"")
 	open_button.focus_mode = Control.FOCUS_NONE
 	open_button.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	open_button.pressed.connect(open)
@@ -114,18 +118,20 @@ func _init() -> void:
 	panel.add_child(column)
 	var header := HBoxContainer.new()
 	column.add_child(header)
-	var title := _label(tr("CONTROLS_TITLE"), TRuntimeTheme.TITLE)
+	var title := _keyed_label("CONTROLS_TITLE", TRuntimeTheme.TITLE)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	title.autowrap_mode = TextServer.AUTOWRAP_OFF
+	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	header.add_child(title)
-	close_button = _button(tr("CONTROLS_CLOSE"), &"")
+	close_button = _keyed_button("CONTROLS_CLOSE", &"")
 	close_button.pressed.connect(close)
 	header.add_child(close_button)
 	var tabs := HBoxContainer.new()
 	column.add_child(tabs)
 	var group := ButtonGroup.new()
 	for i: int in TAB_NAMES.size():
-		var b := _button(tr(TAB_NAMES[i]), &"")
+		var b := _keyed_button(TAB_NAMES[i], &"")
 		b.toggle_mode = true
 		b.button_group = group
 		b.clip_text = true
@@ -143,7 +149,7 @@ func _init() -> void:
 	diagram = TControllerDiagram.new()
 	diagram.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	diagram.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	diagram.size_flags_stretch_ratio = 0.55
+	diagram.size_flags_stretch_ratio = 0.8
 	diagram.button_tapped.connect(_on_diagram_tapped)
 	_body.add_child(diagram)
 	list_scroll = ScrollContainer.new()
@@ -158,22 +164,22 @@ func _init() -> void:
 	list_scroll.add_child(_list)
 	for id: int in TPad.COUNT:
 		_build_row(id)
-	_build_touch(column)
+	_build_options(column)
 	_footer = HBoxContainer.new()
 	column.add_child(_footer)
 	layout_button = _button(tr("CONTROLS_LAYOUT_NINTENDO"), &"")
 	layout_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	layout_button.clip_text = true
+	_ellipsis(layout_button)
 	layout_button.pressed.connect(toggle_joypad_layout)
 	_footer.add_child(layout_button)
 	reset_button = _button(tr("CONTROLS_RESET_BUTTON").format({"button": TPad.label(TPad.A)}), &"")
 	reset_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	reset_button.clip_text = true
+	_ellipsis(reset_button)
 	reset_button.pressed.connect(func() -> void: reset_button_bindings(selected_id))
 	_footer.add_child(reset_button)
-	reset_all_button = _button(tr("CONTROLS_RESET_ALL"), TRuntimeTheme.DANGER)
+	reset_all_button = _keyed_button("CONTROLS_RESET_ALL", TRuntimeTheme.DANGER)
+	_ellipsis(reset_all_button)
 	reset_all_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	reset_all_button.clip_text = true
 	reset_all_button.pressed.connect(reset_all)
 	_footer.add_child(reset_all_button)
 	_build_prompt()
@@ -211,37 +217,62 @@ func _build_row(id: int) -> void:
 		slot_buttons.append(b)
 
 
-func _build_touch(column: VBoxContainer) -> void:
-	touch_box = VBoxContainer.new()
-	touch_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	touch_box.visible = false
-	column.add_child(touch_box)
-	touch_box.add_child(_label(tr("CONTROLS_TOUCH_SHOW"), TRuntimeTheme.SECTION))
+func _build_options(column: VBoxContainer) -> void:
+	options_box = ScrollContainer.new()
+	options_box.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	options_box.follow_focus = true
+	options_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	options_box.visible = false
+	column.add_child(options_box)
+	var box := VBoxContainer.new()
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	options_box.add_child(box)
+	box.add_child(_keyed_label("CONTROLS_LANGUAGE", TRuntimeTheme.SECTION))
+	language_box = HFlowContainer.new()
+	box.add_child(language_box)
+	_build_languages()
+	box.add_child(_keyed_label("CONTROLS_TOUCH_SHOW", TRuntimeTheme.SECTION))
 	var mode_row := HBoxContainer.new()
-	touch_box.add_child(mode_row)
+	box.add_child(mode_row)
 	var mode_group := ButtonGroup.new()
 	for i: int in TOUCH_MODE_NAMES.size():
-		var b := _button(tr(TOUCH_MODE_NAMES[i]), &"")
+		var b := _keyed_button(TOUCH_MODE_NAMES[i], &"")
 		b.toggle_mode = true
 		b.button_group = mode_group
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_ellipsis(b)
 		b.pressed.connect(set_touch_mode.bind(i))
 		mode_row.add_child(b)
 		touch_mode_buttons.append(b)
-	touch_box.add_child(_label(tr("CONTROLS_TOUCH_AUTO_HINT"), TRuntimeTheme.HINT))
-	touch_box.add_child(_label(tr("CONTROLS_TOUCH_SIZE"), TRuntimeTheme.SECTION))
+	box.add_child(_keyed_label("CONTROLS_TOUCH_AUTO_HINT", TRuntimeTheme.HINT))
+	box.add_child(_keyed_label("CONTROLS_TOUCH_SIZE", TRuntimeTheme.SECTION))
 	var size_row := HBoxContainer.new()
-	touch_box.add_child(size_row)
+	box.add_child(size_row)
 	var size_group := ButtonGroup.new()
 	for i: int in TOUCH_SIZE_NAMES.size():
-		var b := _button(tr(TOUCH_SIZE_NAMES[i]), &"")
+		var b := _keyed_button(TOUCH_SIZE_NAMES[i], &"")
 		b.toggle_mode = true
 		b.button_group = size_group
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_ellipsis(b)
 		b.pressed.connect(set_touch_size.bind(i))
 		size_row.add_child(b)
 		touch_size_buttons.append(b)
-	touch_box.add_child(_label(tr("CONTROLS_TOUCH_GAME_HINT"), TRuntimeTheme.HINT))
+	box.add_child(_keyed_label("CONTROLS_TOUCH_GAME_HINT", TRuntimeTheme.HINT))
+
+
+func _build_languages() -> void:
+	language_codes = PackedStringArray([TLocale.SYSTEM])
+	language_codes.append_array(TLocale.available())
+	for i: int in language_codes.size():
+		var b := _button(TLocale.language_name(language_codes[i]), &"")
+		b.toggle_mode = true
+		b.button_group = _language_group
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_ellipsis(b)
+		b.pressed.connect(set_language.bind(language_codes[i]))
+		language_box.add_child(b)
+		language_buttons.append(b)
 
 
 func _build_prompt() -> void:
@@ -269,11 +300,13 @@ func _build_prompt() -> void:
 	box.add_child(prompt_label)
 	var actions := HBoxContainer.new()
 	box.add_child(actions)
-	prompt_confirm = _button(tr("CONTROLS_SWAP"), TRuntimeTheme.PRIMARY)
+	prompt_confirm = _keyed_button("CONTROLS_SWAP", TRuntimeTheme.PRIMARY)
+	_ellipsis(prompt_confirm)
 	prompt_confirm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	prompt_confirm.pressed.connect(confirm_swap)
 	actions.add_child(prompt_confirm)
-	prompt_cancel = _button(tr("CONTROLS_CANCEL"), &"")
+	prompt_cancel = _keyed_button("CONTROLS_CANCEL", &"")
+	_ellipsis(prompt_cancel)
 	prompt_cancel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	prompt_cancel.pressed.connect(cancel_capture)
 	actions.add_child(prompt_cancel)
@@ -294,6 +327,7 @@ func _ready() -> void:
 	bindings.changed.connect(_on_bindings_changed)
 	_setup_touch.call_deferred()
 	get_viewport().size_changed.connect(_apply_metrics)
+	_refresh_languages()
 	root_control.resized.connect(_layout)
 	_apply_metrics()
 	select_tab(Tab.KEYBOARD)
@@ -302,6 +336,23 @@ func _ready() -> void:
 
 func _exit_tree() -> void:
 	_unlock_player()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		retranslate()
+
+
+func retranslate() -> void:
+	for i: int in _keyed.size():
+		var c: Control = _keyed[i]
+		if c is Label:
+			(c as Label).text = tr(_keys[i])
+		elif c is Button:
+			(c as Button).text = tr(_keys[i])
+	_refresh_languages()
+	_show_status("")
+	refresh()
 
 
 func _input(event: InputEvent) -> void:
@@ -395,11 +446,12 @@ func kind() -> int:
 func select_tab(tab: int) -> void:
 	_end_capture()
 	current_tab = clampi(tab, 0, TAB_NAMES.size() - 1) as Tab
-	tab_buttons[current_tab].set_pressed_no_signal(true)
-	var touch: bool = current_tab == Tab.TOUCH
-	_body.visible = not touch
-	_footer.visible = not touch
-	touch_box.visible = touch
+	for i: int in tab_buttons.size():
+		tab_buttons[i].set_pressed_no_signal(i == current_tab)
+	var options: bool = current_tab == Tab.OPTIONS
+	_body.visible = not options
+	_footer.visible = not options
+	options_box.visible = options
 	layout_button.visible = current_tab == Tab.GAMEPAD
 	_show_status("")
 	refresh()
@@ -439,6 +491,9 @@ func refresh() -> void:
 		touch_mode_buttons[i].set_pressed_no_signal(i == touch_mode)
 	for i: int in touch_size_buttons.size():
 		touch_size_buttons[i].set_pressed_no_signal(i == touch_size)
+	var chosen: String = TLocale.current()
+	for i: int in language_buttons.size():
+		language_buttons[i].set_pressed_no_signal(language_codes[i] == chosen)
 
 
 func short_text(text: String) -> String:
@@ -461,7 +516,7 @@ func pending_conflicts() -> PackedInt32Array:
 
 
 func start_capture(id: int, slot: int) -> void:
-	if current_tab == Tab.TOUCH or id < 0 or id >= TPad.COUNT:
+	if current_tab == Tab.OPTIONS or id < 0 or id >= TPad.COUNT:
 		return
 	_select(id)
 	_capture_id = id
@@ -583,10 +638,15 @@ func set_touch_mode(mode: int) -> void:
 
 
 func set_touch_size(index: int) -> void:
-	touch_size = clampi(index, 0, TOUCH_SCALES.size() - 1)
+	touch_size = clampi(index, 0, TesseraTouchPad.SIZE_SCALES.size() - 1)
 	save_touch_settings()
 	apply_touch_settings()
 	refresh()
+
+
+func set_language(code: String) -> void:
+	TLocale.set_locale(code)
+	retranslate()
 
 
 func action_name(action: String) -> String:
@@ -596,7 +656,7 @@ func action_name(action: String) -> String:
 
 
 func touch_scale() -> float:
-	return TOUCH_SCALES[touch_size]
+	return TesseraTouchPad.scale_for_size(touch_size)
 
 
 func touch_should_show() -> bool:
@@ -613,7 +673,7 @@ func load_touch_settings() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(touch_config_path) == OK:
 		touch_mode = clampi(int(cfg.get_value(TOUCH_SECTION, "mode", TouchMode.AUTO)), 0, TOUCH_MODE_NAMES.size() - 1) as TouchMode
-		touch_size = clampi(int(cfg.get_value(TOUCH_SECTION, "size", 1)), 0, TOUCH_SCALES.size() - 1)
+		touch_size = clampi(int(cfg.get_value(TOUCH_SECTION, "size", 1)), 0, TesseraTouchPad.SIZE_SCALES.size() - 1)
 	apply_touch_settings()
 
 
@@ -628,19 +688,7 @@ func save_touch_settings() -> Error:
 func apply_touch_settings() -> void:
 	if touch_pad == null:
 		return
-	if _pad_base.is_empty():
-		_pad_base = PackedFloat32Array([touch_pad.pad_radius, touch_pad.stick_radius, touch_pad.button_radius,
-			touch_pad.small_button_radius, touch_pad.margin, touch_pad.spacing])
-		if ProjectSettings.has_setting(TOUCH_VISIBLE_SETTING) and touch_pad.visible_buttons == TesseraTouchPad.DEFAULT_BUTTONS:
-			touch_pad.visible_buttons = int(ProjectSettings.get_setting(TOUCH_VISIBLE_SETTING))
-	var f: float = touch_scale()
-	touch_pad.pad_radius = _pad_base[0] * f
-	touch_pad.stick_radius = _pad_base[1] * f
-	touch_pad.button_radius = _pad_base[2] * f
-	touch_pad.small_button_radius = _pad_base[3] * f
-	touch_pad.margin = _pad_base[4] * f
-	touch_pad.spacing = _pad_base[5] * f
-	touch_pad.visible_buttons = touch_pad.visible_buttons
+	touch_pad.touch_scale = touch_scale()
 	touch_pad.visible = touch_should_show()
 
 
@@ -745,7 +793,7 @@ func _select(id: int) -> void:
 
 
 func _on_diagram_tapped(id: int) -> void:
-	if current_tab == Tab.TOUCH:
+	if current_tab == Tab.OPTIONS:
 		return
 	_select(id)
 	var b: Button = slot_buttons[id * 2]
@@ -761,7 +809,7 @@ func _on_bindings_changed() -> void:
 func _focus_first() -> void:
 	if not is_inside_tree():
 		return
-	if current_tab == Tab.TOUCH:
+	if current_tab == Tab.OPTIONS:
 		touch_mode_buttons[touch_mode].grab_focus()
 	else:
 		slot_buttons[selected_id * 2].grab_focus()
@@ -850,3 +898,28 @@ func _button(text: String, variation: StringName) -> Button:
 	b.custom_minimum_size.y = 48
 	_sized.append(b)
 	return b
+
+
+func _keyed_button(key: String, variation: StringName) -> Button:
+	var b := _button(tr(key), variation)
+	_keyed.append(b)
+	_keys.append(key)
+	return b
+
+
+func _keyed_label(key: String, variation: StringName) -> Label:
+	var l := _label(tr(key), variation)
+	_keyed.append(l)
+	_keys.append(key)
+	return l
+
+
+func _ellipsis(b: Button) -> void:
+	b.clip_text = true
+	b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+
+
+func _refresh_languages() -> void:
+	for i: int in language_buttons.size():
+		language_buttons[i].text = TLocale.language_name(language_codes[i])
+		language_buttons[i].set_pressed_no_signal(language_codes[i] == TLocale.current())

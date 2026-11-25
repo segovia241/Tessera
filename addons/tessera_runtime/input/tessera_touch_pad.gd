@@ -3,11 +3,18 @@ extends Control
 ## On-screen Switch-style controller for touch screens. Each control presses the same pad_* input
 ## actions as the keyboard and gamepads (TPad), so the game cannot tell them apart. Place it in a
 ## CanvasLayer with full-rect anchors; it keeps clear of the screen's safe area in both orientations.
+## With HD menus (tessera/ui/render_mode "hd") it covers the whole window and its sizes count in
+## density-independent pixels times HD_UNIT; in pixel mode they count in pixels of the game.
 
 const GROUP := &"tessera_touch_pad"
 const DEFAULT_BUTTONS := (1 << TPad.A) | (1 << TPad.B) | (1 << TPad.X) | (1 << TPad.PLUS) \
 		| (1 << TPad.MINUS) | (1 << TPad.DPAD_UP) | (1 << TPad.DPAD_DOWN) | (1 << TPad.DPAD_LEFT) \
 		| (1 << TPad.DPAD_RIGHT)
+
+const VISIBLE_SETTING := "tessera/input/touch/visible_buttons"
+const SIZE_SCALES: PackedFloat32Array = [0.75, 1.0, 1.35]
+const HD_UNIT := 2.0
+const MIN_TOUCH_DP := 48.0
 
 const _BUTTON := 0
 const _DPAD := 1
@@ -16,24 +23,31 @@ const _STRENGTH_STEP := 1.0 / 32.0
 
 ## Show the pad even without a touch screen (for testing on desktop).
 @export var show_without_touchscreen: bool = false
-## Buttons shown on screen. Any d-pad or stick direction shows that whole d-pad or stick.
+## Buttons shown on screen. Any d-pad or stick direction shows that whole d-pad or stick. Scenes that
+## keep the default use the project setting tessera/input/touch/visible_buttons when it exists.
 @export_flags("A", "B", "X", "Y", "L", "R", "ZL", "ZR", "+", "−", "L stick click", "R stick click",
 		"D-pad ↑", "D-pad ↓", "D-pad ←", "D-pad →", "L stick ↑", "L stick ↓", "L stick ←", "L stick →",
 		"R stick ↑", "R stick ↓", "R stick ←", "R stick →") var visible_buttons: int = DEFAULT_BUTTONS:
 	set(value):
 		visible_buttons = value
 		_relayout()
-## Radius of the d-pad in pixels.
+## Size of every control: 0.75 small, 1 medium, 1.35 large (SIZE_SCALES); players pick it in the
+## controls menu.
+@export_range(0.5, 2.0, 0.05) var touch_scale: float = 1.0:
+	set(value):
+		touch_scale = clampf(value, 0.25, 4.0)
+		_relayout()
+## Radius of the d-pad, before touch_scale.
 @export var pad_radius: float = 26.0
-## Radius of each stick in pixels.
+## Radius of each stick, before touch_scale.
 @export var stick_radius: float = 22.0
-## Radius of the face and shoulder buttons in pixels.
+## Radius of the face and shoulder buttons, before touch_scale.
 @export var button_radius: float = 11.0
-## Radius of +, − and the stick clicks in pixels.
+## Radius of +, − and the stick clicks, before touch_scale.
 @export var small_button_radius: float = 7.0
-## Distance from the edges of the safe area in pixels.
+## Distance from the edges of the safe area, before touch_scale.
 @export var margin: float = 8.0
-## Space between controls in pixels.
+## Space between controls, before touch_scale.
 @export var spacing: float = 4.0
 ## Opacity of the controls at rest; held controls draw twice as opaque.
 @export_range(0.0, 1.0) var opacity: float = 0.25
@@ -46,11 +60,37 @@ var _touch := PackedInt32Array()
 var _knob := PackedVector2Array()
 var _pressed := PackedByteArray()
 var _strength := PackedFloat32Array()
+var _min_hit: float = 0.0
+
+
+static func project_buttons() -> int:
+	if ProjectSettings.has_setting(VISIBLE_SETTING):
+		var value: Variant = ProjectSettings.get_setting(VISIBLE_SETTING)
+		if value is int:
+			return value
+		var mask: int = 0
+		for id: int in TGameInput.parse_buttons(value):
+			mask |= 1 << id
+		return mask
+	return DEFAULT_BUTTONS
+
+
+static func scale_for_size(index: int) -> float:
+	return SIZE_SCALES[clampi(index, 0, SIZE_SCALES.size() - 1)]
 
 
 func _init() -> void:
 	_pressed.resize(TPad.COUNT)
 	_strength.resize(TPad.COUNT)
+	visible_buttons = project_buttons()
+
+
+func set_size_preset(index: int) -> void:
+	touch_scale = scale_for_size(index)
+
+
+func unit() -> float:
+	return touch_scale * (HD_UNIT if TesseraWorldView.is_hd(self) else 1.0)
 
 
 func _ready() -> void:
@@ -133,9 +173,9 @@ func _hit(p: Vector2) -> int:
 	var best: int = -1
 	var best_score: float = INF
 	for w: int in _kind.size():
-		var reach: float = 1.3 if _kind[w] == _BUTTON else 1.5
-		var score: float = p.distance_to(_center[w]) / _radius[w]
-		if score <= reach and score < best_score and _touch[w] < 0:
+		var reach: float = maxf(_radius[w] * (1.3 if _kind[w] == _BUTTON else 1.5), _min_hit)
+		var score: float = p.distance_to(_center[w]) / reach
+		if score <= 1.0 and score < best_score and _touch[w] < 0:
 			best = w
 			best_score = score
 	return best
@@ -262,10 +302,14 @@ func _relayout() -> void:
 	if size.x <= 0.0 or size.y <= 0.0:
 		_sync_state()
 		return
-	var area: Rect2 = _safe_rect().grow(-margin)
-	var gap: float = spacing
-	var br: float = button_radius
-	var sr: float = small_button_radius
+	var u: float = unit()
+	_min_hit = MIN_TOUCH_DP * 0.5 * TRuntimeTheme.dp_of(get_viewport()) if is_inside_tree() else 0.0
+	var area: Rect2 = _safe_rect().grow(-margin * u)
+	var gap: float = spacing * u
+	var br: float = button_radius * u
+	var sr: float = small_button_radius * u
+	var pr: float = pad_radius * u
+	var str_r: float = stick_radius * u
 	var left_x: float = area.position.x
 	var right_x: float = area.end.x
 	var bottom: float = area.end.y
@@ -273,14 +317,14 @@ func _relayout() -> void:
 	var column: float = 0.0
 	var lstick_center := Vector2.INF
 	if _group_shown(TPad.DPAD_UP):
-		_add(_DPAD, TPad.DPAD_UP, Vector2(left_x + pad_radius, y - pad_radius), pad_radius)
-		y -= pad_radius * 2.0 + gap
-		column = pad_radius * 2.0
+		_add(_DPAD, TPad.DPAD_UP, Vector2(left_x + pr, y - pr), pr)
+		y -= pr * 2.0 + gap
+		column = pr * 2.0
 	if _group_shown(TPad.LSTICK_UP):
-		lstick_center = Vector2(left_x + maxf(stick_radius, column * 0.5), y - stick_radius)
-		_add(_STICK, TPad.LSTICK_UP, lstick_center, stick_radius)
-		y -= stick_radius * 2.0 + gap
-		column = maxf(column, stick_radius * 2.0)
+		lstick_center = Vector2(left_x + maxf(str_r, column * 0.5), y - str_r)
+		_add(_STICK, TPad.LSTICK_UP, lstick_center, str_r)
+		y -= str_r * 2.0 + gap
+		column = maxf(column, str_r * 2.0)
 	if column <= 0.0:
 		column = br * 2.0
 	var inner_left: float = left_x + column + gap + sr
@@ -291,7 +335,7 @@ func _relayout() -> void:
 	if _has(TPad.MINUS):
 		_add(_BUTTON, TPad.MINUS, Vector2(inner_left, bottom - sr), sr)
 	if _has(TPad.LSTICK_CLICK):
-		var cy: float = lstick_center.y - stick_radius + sr if lstick_center != Vector2.INF else bottom - sr * 3.0 - gap
+		var cy: float = lstick_center.y - str_r + sr if lstick_center != Vector2.INF else bottom - sr * 3.0 - gap
 		_add(_BUTTON, TPad.LSTICK_CLICK, Vector2(inner_left, cy), sr)
 	y = bottom
 	column = 0.0
@@ -310,10 +354,10 @@ func _relayout() -> void:
 		column = (spread + br) * 2.0
 	var rstick_center := Vector2.INF
 	if _group_shown(TPad.RSTICK_UP):
-		rstick_center = Vector2(right_x - maxf(stick_radius, column * 0.5), y - stick_radius)
-		_add(_STICK, TPad.RSTICK_UP, rstick_center, stick_radius)
-		y -= stick_radius * 2.0 + gap
-		column = maxf(column, stick_radius * 2.0)
+		rstick_center = Vector2(right_x - maxf(str_r, column * 0.5), y - str_r)
+		_add(_STICK, TPad.RSTICK_UP, rstick_center, str_r)
+		y -= str_r * 2.0 + gap
+		column = maxf(column, str_r * 2.0)
 	if column <= 0.0:
 		column = br * 2.0
 	var inner_right: float = right_x - column - gap - sr
@@ -324,7 +368,7 @@ func _relayout() -> void:
 	if _has(TPad.PLUS):
 		_add(_BUTTON, TPad.PLUS, Vector2(inner_right, bottom - sr), sr)
 	if _has(TPad.RSTICK_CLICK):
-		var cy: float = rstick_center.y - stick_radius + sr if rstick_center != Vector2.INF else bottom - sr * 3.0 - gap
+		var cy: float = rstick_center.y - str_r + sr if rstick_center != Vector2.INF else bottom - sr * 3.0 - gap
 		_add(_BUTTON, TPad.RSTICK_CLICK, Vector2(inner_right, cy), sr)
 	_sync_state()
 	queue_redraw()

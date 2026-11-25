@@ -77,7 +77,7 @@ static func _find_network_in(node: Node) -> TesseraNetwork:
 
 static func display_name(net: TesseraNetwork, peer_id: int) -> String:
 	var n: String = net.player_display_name(peer_id)
-	return n if not n.is_empty() else "Player %d" % peer_id
+	return n if not n.is_empty() else String(TranslationServer.translate(&"MP_PLAYER_NUMBER")).format({"number": peer_id})
 
 
 func _label_settings() -> LabelSettings:

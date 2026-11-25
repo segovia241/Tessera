@@ -46,6 +46,16 @@ func _ready() -> void:
 		return
 	TLocale.load_once()
 	build()
+	_attach_world_view.call_deferred()
+
+
+func _exit_tree() -> void:
+	if not Engine.is_editor_hint():
+		TesseraWorldView.detach(self)
+
+
+func _attach_world_view() -> void:
+	TesseraWorldView.attach(self)
 
 
 func build() -> void:

@@ -151,14 +151,22 @@ func _draw() -> void:
 		else:
 			var dir: Vector2 = (center - (s[TPad.LSTICK_CLICK if id <= TPad.LSTICK_RIGHT else TPad.RSTICK_CLICK][0] as Vector2)).normalized()
 			_arrow(center, dir, HIGHLIGHT if on else KEY_TEXT.darkened(0.4))
-		if font != null and kind != 2:
-			var text: String = _short_label(id)
-			if not text.is_empty():
-				var fs: int = 6 if kind == 0 or text.length() > 1 else 7
-				var w: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-				var color: Color = Color.BLACK if on else KEY_TEXT
-				draw_string(font, center + Vector2(-w / 2.0, fs * 0.36), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, color)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	if font == null:
+		return
+	for id: int in s:
+		var spec: Array = s[id]
+		var kind: int = int(spec[2])
+		var text: String = _short_label(id)
+		if kind == 2 or text.is_empty():
+			continue
+		var fs: int = roundi((6.0 if kind == 0 or text.length() > 1 else 7.0) * _scale)
+		if fs < 5:
+			continue
+		var w: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		var color: Color = Color.BLACK if id == highlighted else KEY_TEXT
+		var at: Vector2 = _origin + (spec[0] as Vector2) * _scale
+		draw_string(font, at + Vector2(-w / 2.0, fs * 0.36), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, color)
 
 
 func _short_label(id: int) -> String:
@@ -188,5 +196,5 @@ func _rounded(rect: Rect2, radius: float, color: Color) -> void:
 	box.bg_color = color
 	box.set_corner_radius_all(int(radius))
 	box.corner_detail = 6
-	box.anti_aliasing = false
+	box.anti_aliasing = _scale >= 2.0
 	draw_style_box(box, rect)

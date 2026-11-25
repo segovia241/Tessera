@@ -178,15 +178,20 @@ and `DisplayServer.screen_get_scale()` elsewhere. It runs on start, on `size_cha
 
 `TEditorScreen` has a gamepad action in its app bar (`open_controls()`) that pushes
 `TProjectControlsScreen`. It is a core page, not a module tab. Pages (`TSegmented`): Buttons
-(Keyboard / Gamepad, 24 rows with two slots and a reset icon), Game actions (two `OptionButton`s per
-action) and On-screen (a `CheckBox` per button in a `TAdaptiveGrid`). A slot opens a `TDialog` and the
+(Keyboard / Gamepad, 24 rows with two slots and a reset icon; the Gamepad tab adds the gamepad layout,
+Nintendo / Xbox-style), Game actions (two `OptionButton`s per action) and On-screen (the render mode
+of the in-game menus, HD / Pixel art, and a `CheckBox` per button in a `TAdaptiveGrid`). Button rows
+are `TResponsiveContainer`s: under 520 px the name sits above the slots, so slots keep at least
+`SLOT_WIDTH` and expand, and a long key name such as "Backspace" is not cut. A slot opens a `TDialog` and the
 screen's `_input` captures the next key or joypad event (Escape cancels, Clear empties the slot); an
 input already used elsewhere is swapped. A toolbar at the bottom holds the status line, Revert and
 Save. Back with unsaved changes asks first.
 
 `TProjectInput` reads the game's `project.godot` with `ConfigFile`: the `pad_*` entries of `[input]`
 (missing ones fall back to the built-in `TInputBindings` defaults), `tessera/input/game_actions/*`
-(defaults from `TGameInput.default_buttons`) and `tessera/input/touch/visible_buttons`. It keeps
+(defaults from `TGameInput.default_buttons`), `tessera/input/touch/visible_buttons`,
+`tessera/input/joypad_layout` (`joypad_layout`, saved as `"NINTENDO"` / `"POSITIONAL_XBOX"`) and
+`tessera/ui/render_mode` (`render_mode`, `"hd"` or `"pixel"`). It keeps
 events of other kinds and each deadzone. `validate()` rejects an input used by two buttons, a wrong
 kind, unknown buttons and invalid action names. `save()` writes `project.godot.tessera_tmp`, parses it
 back and renames it over the original, so the app never calls `ProjectSettings.save()`; actions are
@@ -240,18 +245,58 @@ touch target tall.
 
 | Path | Class | Purpose |
 |---|---|---|
+| `ui/tessera_world_view.gd` | `TesseraWorldView` | HD render mode: the map in a base-resolution `SubViewport`, the window in dp (see Render modes) |
 | `ui/t_runtime_theme.gd` | `TRuntimeTheme` | Metrics and `Theme` for in-game menus; variations `MenuTitle`, `MenuSection`, `MenuHint`, `MenuError` (Label), `MenuPrimaryButton`, `MenuDangerButton` (Button) |
 | `ui/tessera_multiplayer_menu.gd` | `TesseraMultiplayerMenu` | `CanvasLayer` (layer 20) with the host / join menu over a `TesseraNetwork` |
 | `ui/tessera_name_tags.gd` | `TesseraNameTags` | Name labels above player characters |
-| `ui/tessera_controls_menu.gd` | `TesseraControlsMenu` | `CanvasLayer` (layer 21) where players rebind keys and gamepad inputs and set the on-screen controls |
+| `ui/tessera_controls_menu.gd` | `TesseraControlsMenu` | `CanvasLayer` (layer 21), the in-game settings: rebind keys and gamepad inputs, language, on-screen controls |
 | `ui/t_controller_diagram.gd` | `TControllerDiagram` | Switch-style controller drawn with `_draw`; highlights a button, reports taps |
+
+### Render modes
+
+Each game picks how its in-game UI is drawn with the project setting `tessera/ui/render_mode`
+(`"hd"` by default, or `"pixel"`; the app's Controls page edits it).
+
+- **Pixel**: the project's own stretch (`viewport` mode, 256x192 in the template, integer scale)
+  draws everything, menus included, at the base resolution. Menus use `min_font_size` (8) and every
+  text either wraps or ends in an ellipsis, so nothing is cut; the diagram drops labels too small to
+  read. No pixel font ships yet (none under OFL was available); the theme's default font is used.
+- **HD**: when the current scene's `TesseraMap` is ready it calls `TesseraWorldView.attach(map)`
+  (deferred, before the first frame is drawn). The view, an internal child of the root window:
+  - switches the root window to `canvas_items` stretch, `expand` aspect, `content_scale_size` =
+    window / device scale, so the window's own canvas is the screen in dp;
+  - renders the map in a `SubViewport` of the base size (`display/window/size/viewport_*`) that
+    shares the root's `World2D`, with the project's nearest filter and 2D snapping, and shows its
+    texture in a `TextureRect` on a `CanvasLayer` (layer -128) whose transform cancels the stretch,
+    so the map lands on whole window pixels: scale `floor(min(window / base))`, centered in
+    landscape, at the top (below the safe area) in portrait, black around it;
+  - sets the map's `visibility_layer` to `WORLD_LAYER` (bit 20) and removes that bit from the root's
+    `canvas_cull_mask`, so the window does not draw the world a second time;
+  - points every `Camera2D` under the map (now and when added) at the SubViewport with
+    `custom_viewport`, so cameras frame the base resolution exactly as before;
+  - keeps the root's `canvas_transform` equal to display transform x world camera transform (one
+    `Transform2D` compare per frame, no allocation), so `get_global_mouse_position`,
+    `make_input_local` and physics picking still map window coordinates to the map.
+
+  Nothing moves in the scene tree: the map, its CanvasLayers, input order and focus stay as they
+  were, so existing map scenes work unchanged. Every `CanvasLayer` draws in the window, in dp:
+  the runtime menus, the touch pad and the game's own HUD layers (build those with anchors and dp
+  sizes, or pick pixel mode). Name tags stay in the world (labels under each actor, drawn with the
+  map at the base resolution, so they cost nothing per frame). `TesseraMap` leaving the tree calls
+  `detach`, which restores the root's settings. Only the current scene in the root viewport attaches;
+  maps inside SubViewports, in tests or in the editor never do. Trade-offs: one extra render target
+  of the base size; game HUDs designed for 256x192 must be adapted to dp; shaders reading
+  `SCREEN_TEXTURE` in the world see the base-resolution buffer, as in pixel mode.
+
+`TesseraWorldView`: `render_mode()`, `active(tree)`, `is_hd(node)`, `can_attach(map)`, `attach(map)`,
+`detach(map)`, `relayout()`, `world_to_screen(point)`, `screen_rect()`, fields `viewport`,
+`base_size`, `world_scale`, `world_rect` (window pixels), `device_scale_override` (tests).
 
 ### Sizing
 
-Games usually stretch a small viewport (`viewport` stretch mode, 256x192 in the template), so the UI
-is drawn in viewport pixels. `TRuntimeTheme.for_viewport(viewport, min_font_size)` computes
+`TRuntimeTheme.for_viewport(viewport, min_font_size)` computes
 `stretch = min(window / visible rect)` (in headless runs the window comes from the project's window
-size settings), `dp = device_scale / stretch` (viewport pixels per density-independent pixel;
+size settings, unless an HD view owns the window), `dp = device_scale / stretch` (viewport pixels per density-independent pixel;
 `device_scale` is `dpi / 160` on Android, the screen scale elsewhere), then:
 `font_size = max(min_font_size, 16 dp)`, `unit = font_size / 16`, `spacing = 8 unit`,
 `touch = max(48 dp, font_size + 2 spacing)`, `gutter = 16 unit`, `max_width = 520 unit`. On mobile
@@ -311,7 +356,7 @@ Test: `tests/run.sh test_multiplayer_menu` (two maps hosting and joining over EN
   default) or the corner button; `ui_cancel` in `_input` closes it in one press (or cancels the open
   prompt first). Opening locks the local player with `lock(menu)` and focuses the selected
   button's first slot; closing unlocks and restores focus. L / ZL and R / ZR switch tabs.
-- Tabs Keyboard / Gamepad / Touch. The body is a `BoxContainer`: diagram beside the list when the
+- Tabs Keyboard / Gamepad / Options (the title reads "Settings"; the class keeps its name). The body is a `BoxContainer`: diagram beside the list when the
   root is wider than tall, above it otherwise; the list scrolls with `follow_focus`. Each of the 24
   rows has the button label, the game actions using it (from `TGameInput`, names through
   `CONTROLS_ACTION_<NAME>` with a capitalized fallback) and two slot buttons. Footer: layout toggle
@@ -328,16 +373,34 @@ Test: `tests/run.sh test_multiplayer_menu` (two maps hosting and joining over EN
   old event, or clears it. The same event in this button's other slot just swaps the two slots.
 - Every change goes through `TInputBindings` (`bind`, `unbind`, `reset`, `reset_all`,
   `joypad_layout`) and `save_user()` right away; `bindings` and `bindings.user_path` are injectable.
-- Touch options live in `touch_config_path` (`user://tessera_touch.cfg`, section `touch`, keys
-  `mode` 0 auto / 1 always / 2 never and `size` 0..2 for scales 0.75 / 1 / 1.35). They are applied to
-  the `TesseraTouchPad` (radii, margin, spacing scaled from the values found at start, then
-  `visible`). The project setting `tessera/input/touch/visible_buttons` (bit mask, written by the
-  app) replaces the pad's `visible_buttons` when the scene keeps the default.
-- Strings use `tr()` with `CONTROLS_*` keys in `i18n/runtime.csv`.
+- Options tab (scrollable): **Language** (one toggle per `TLocale.available()` code after
+  System, named with `TLocale.language_name`; `set_language(code)` calls `TLocale.set_locale`, which
+  saves the choice), then the touch options. Touch options live in `touch_config_path`
+  (`user://tessera_touch.cfg`, section `touch`, keys `mode` 0 auto / 1 always / 2 never and `size`
+  0..2). They are applied to the `TesseraTouchPad` as `touch_scale` (`TesseraTouchPad.SIZE_SCALES`)
+  and `visible`; the menu no longer touches radii or `visible_buttons`.
+- Strings use `tr()` with `CONTROLS_*` keys in `i18n/runtime.csv`. Static texts are remembered with
+  their keys and `retranslate()` runs on `NOTIFICATION_TRANSLATION_CHANGED`, so a language change
+  shows at once. The multiplayer menu does the same with `MP_*` keys; name tags use
+  `MP_PLAYER_NUMBER`.
+
+### TesseraTouchPad sizes
+
+Lengths (`pad_radius`, `stick_radius`, `button_radius`, `small_button_radius`, `margin`, `spacing`)
+are multiplied by `unit() = touch_scale x (HD_UNIT (2) in HD, 1 in pixel mode)`: canvas pixels of the
+game in pixel mode, dp in HD, where the pad covers the whole window (on a wide phone the controls sit
+beside the map). `touch_scale` is a float (0.75 / 1 / 1.35 for S / M / L, `set_size_preset(index)`);
+the hit area of every control is at least 48 dp across. `visible_buttons` starts from the project
+setting `tessera/input/touch/visible_buttons` (bit mask or list of buttons) when it exists, read in
+`_init`, so a value saved in the scene still wins.
 
 Test: `tests/run.sh test_controls_menu` (key and joypad capture with pushed events, conflict and
-swap, timeout, reset, layout, save and reload from a scratch path, touch options, tabs, diagram hit
-test, layout at 256x192, 144x256 and 1280x720).
+swap, timeout, reset, layout, save and reload from a scratch path, touch options, language selector,
+tabs, diagram hit test, layout at 256x192, 144x256 and 1280x720 with no text cut or outside the
+screen (`tests/lib/t_ui_fit.gd`), and HD mode: base-size world, whole-number scale, dp root, portrait
+placement, detach). `test_input` covers the pad scale, the project's visible buttons and touch and
+mouse mapping in HD with a 2x device scale; `test_multiplayer_menu` checks fit in English and
+Spanish.
 through the menu buttons, name tags, invite flow with a fake WebRTC transport).
 
 ## Visual review

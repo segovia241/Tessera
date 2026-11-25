@@ -1,12 +1,16 @@
 class_name TProjectControlsScreen
 extends TScreen
 ## Default controls of the open project: the keys and gamepad inputs of every virtual controller
-## button, which button each game action uses and which buttons the on-screen controller shows.
+## button, the gamepad layout, which button each game action uses, which buttons the on-screen
+## controller shows and how the in-game menus are drawn.
 ## Edits stay in memory until Save writes them to the project's project.godot.
 
 const PAGE_NAMES: PackedStringArray = ["APP_CONTROLS_PAGE_BUTTONS", "APP_CONTROLS_PAGE_ACTIONS", "APP_CONTROLS_PAGE_TOUCH"]
 const KIND_NAMES: PackedStringArray = ["APP_CONTROLS_KEYBOARD", "APP_CONTROLS_GAMEPAD"]
-const SLOT_WIDTH := 140
+const LAYOUT_NAMES: PackedStringArray = ["APP_CONTROLS_LAYOUT_NINTENDO", "APP_CONTROLS_LAYOUT_XBOX"]
+const RENDER_MODE_NAMES: PackedStringArray = ["APP_CONTROLS_RENDER_HD", "APP_CONTROLS_RENDER_PIXEL"]
+const SLOT_WIDTH := 120
+const ROW_STACK_BELOW := 520
 const AXIS_THRESHOLD := 0.6
 
 var project: Dictionary = {}
@@ -15,6 +19,9 @@ var dirty: bool = false
 var app_bar: TAppBar
 var page_tabs: TSegmented
 var kind_tabs: TSegmented
+var layout_tabs: TSegmented
+var render_tabs: TSegmented
+var layout_box: VBoxContainer
 var slot_buttons: Array[Button] = []
 var reset_buttons: Array[TIconButton] = []
 var action_pickers: Dictionary[StringName, Array] = {}
@@ -87,6 +94,14 @@ func _build_buttons_page(body: VBoxContainer) -> Control:
 	kind_tabs.options = KIND_NAMES
 	kind_tabs.selected_changed.connect(func(_i: int) -> void: refresh())
 	box.add_child(kind_tabs)
+	layout_box = TUi.vbox(TTokens.SPACE_S)
+	box.add_child(layout_box)
+	layout_box.add_child(TUi.label("APP_CONTROLS_LAYOUT", TTokens.BODY_STRONG))
+	layout_box.add_child(TUi.wrapped_label("APP_CONTROLS_LAYOUT_HINT", TTokens.SECONDARY_TEXT))
+	layout_tabs = TSegmented.new()
+	layout_tabs.options = LAYOUT_NAMES
+	layout_tabs.selected_changed.connect(set_joypad_layout)
+	layout_box.add_child(layout_tabs)
 	var card := TCard.new()
 	card.set_variations(TTokens.CARD_FLUSH, TTokens.CARD_FLUSH, TTokens.CARD_FLUSH)
 	box.add_child(card)
@@ -95,30 +110,38 @@ func _build_buttons_page(body: VBoxContainer) -> Control:
 	for id: int in TPad.COUNT:
 		if id > 0:
 			rows.add_child(HSeparator.new())
-		var row := TUi.hbox(TTokens.SPACE_S)
+		var row := TResponsiveContainer.new()
+		row.stack_below = ROW_STACK_BELOW
+		row.separation = TTokens.SPACE_XS
 		var pad := TUi.margin(TTokens.SPACE_S)
 		pad.add_child(row)
 		rows.add_child(pad)
 		var name_label := TUi.label(TPad.label(id), TTokens.BODY_STRONG)
 		name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		name_label.size_flags_stretch_ratio = 0.7
+		name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		name_label.clip_text = true
 		name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		name_label.custom_minimum_size.x = 1
 		name_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		row.add_child(name_label)
 		name_labels.append(name_label)
+		var slots := TUi.hbox(TTokens.SPACE_S)
+		slots.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(slots)
 		for slot: int in TProjectInput.SLOTS:
 			var b := TUi.button("-", TTokens.SECONDARY_BUTTON)
 			b.custom_minimum_size.x = SLOT_WIDTH
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			b.clip_text = true
 			b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 			b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 			b.pressed.connect(start_capture.bind(id, slot))
-			row.add_child(b)
+			slots.add_child(b)
 			slot_buttons.append(b)
 		var reset := TIconButton.new(&"reset", "APP_CONTROLS_RESET_TOOLTIP")
 		reset.pressed.connect(reset_button_defaults.bind(id))
-		row.add_child(reset)
+		slots.add_child(reset)
 		reset_buttons.append(reset)
 	return box
 
@@ -138,6 +161,13 @@ func _build_actions_page(body: VBoxContainer) -> Control:
 func _build_touch_page(body: VBoxContainer) -> Control:
 	var box := TUi.vbox(TTokens.SPACE_M)
 	body.add_child(box)
+	box.add_child(TUi.label("APP_CONTROLS_RENDER", TTokens.BODY_STRONG))
+	box.add_child(TUi.wrapped_label("APP_CONTROLS_RENDER_HINT", TTokens.SECONDARY_TEXT))
+	render_tabs = TSegmented.new()
+	render_tabs.options = RENDER_MODE_NAMES
+	render_tabs.selected_changed.connect(func(i: int) -> void: set_render_mode(TesseraWorldView.MODES[i]))
+	box.add_child(render_tabs)
+	box.add_child(TUi.label("APP_CONTROLS_TOUCH_BUTTONS", TTokens.BODY_STRONG))
 	box.add_child(TUi.wrapped_label("APP_CONTROLS_TOUCH_HINT", TTokens.SECONDARY_TEXT))
 	var card := TCard.new()
 	box.add_child(card)
@@ -205,6 +235,9 @@ func refresh() -> void:
 		for s: int in pickers.size():
 			var picker := pickers[s] as OptionButton
 			picker.select(ids[s] + 1 if s < ids.size() else 0)
+	layout_box.visible = k == TInputBindings.JOYPAD
+	layout_tabs.selected = input.joypad_layout
+	render_tabs.selected = maxi(0, TesseraWorldView.MODES.find(input.render_mode))
 	save_button.disabled = not dirty or not loaded
 	revert_button.disabled = not dirty
 
@@ -266,6 +299,20 @@ func _on_action_picked(action: StringName) -> void:
 
 func set_action_buttons(action: StringName, ids: PackedInt32Array) -> void:
 	input.set_action_buttons(action, ids)
+	_mark_dirty()
+
+
+func set_joypad_layout(value: int) -> void:
+	if not input.is_loaded() or input.joypad_layout == value:
+		return
+	input.set_joypad_layout(value)
+	_mark_dirty()
+
+
+func set_render_mode(value: String) -> void:
+	if not input.is_loaded() or input.render_mode == value:
+		return
+	input.set_render_mode(value)
 	_mark_dirty()
 
 
