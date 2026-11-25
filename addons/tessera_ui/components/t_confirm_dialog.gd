@@ -9,9 +9,9 @@ signal cancelled
 ## Explanation shown under the title.
 @export var message: String = "": set = set_message
 ## Label of the confirm button.
-@export var confirm_text: String = "Confirm": set = set_confirm_text
+@export var confirm_text: String = "UI_CONFIRM": set = set_confirm_text
 ## Label of the cancel button.
-@export var cancel_text: String = "Cancel": set = set_cancel_text
+@export var cancel_text: String = "UI_CANCEL": set = set_cancel_text
 ## Styles the confirm button as destructive.
 @export var danger: bool = false: set = set_danger
 
@@ -36,7 +36,7 @@ func _init() -> void:
 			cancelled.emit())
 
 
-static func ask(from: Node, p_title: String, p_message: String, p_confirm: String = "Confirm",
+static func ask(from: Node, p_title: String, p_message: String, p_confirm: String = "UI_CONFIRM",
 		p_danger: bool = false) -> TConfirmDialog:
 	var d := TConfirmDialog.new()
 	d.title = p_title

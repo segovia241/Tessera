@@ -35,6 +35,13 @@ func _test_create_list_delete(registry: String, projects_dir: String) -> void:
 	check(not DirAccess.dir_exists_absolute(path.path_join(".godot")), "no .godot cache copied")
 	_check_copied("res://templates/game_base", path)
 	_check_copied("res://addons/tessera_runtime", path.path_join("addons/tessera_runtime"))
+	var game_project := ConfigFile.new()
+	check_eq(game_project.load(path.path_join("project.godot")), OK, "new project.godot parses")
+	var translations: PackedStringArray = game_project.get_value("internationalization", "locale/translations", PackedStringArray())
+	check(translations.has("res://addons/tessera_runtime/i18n/runtime.en.translation"), "new project registers the runtime translations")
+	check(translations.has("res://i18n/game.en.translation"), "new project registers the game translations")
+	for file: String in ["addons/tessera_runtime/i18n/runtime.csv", "addons/tessera_runtime/i18n/runtime.csv.import", "i18n/game.csv", "i18n/game.csv.import"]:
+		check(FileAccess.file_exists(path.path_join(file)), "new project has %s" % file)
 	check(not service.validate_destination("Hero's Quest", projects_dir).is_empty(), "existing folder rejected")
 	check(service.create_project("Hero's Quest", projects_dir).is_empty(), "second create fails")
 	service.create_project("Second", projects_dir)

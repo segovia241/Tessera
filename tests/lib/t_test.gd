@@ -38,6 +38,8 @@ class ScriptErrorCounter:
 func _initialize() -> void:
 	_errors = ScriptErrorCounter.new()
 	OS.add_logger(_errors)
+	TLocale.user_path = OS.get_environment("HOME").path_join(".cache/tessera_tests/locale/tessera_locale.cfg")
+	TLocale.set_locale("en")
 	var env_limit: String = OS.get_environment(TIME_LIMIT_ENV)
 	if env_limit.is_valid_float() and env_limit.to_float() > 0.0:
 		time_limit = env_limit.to_float()

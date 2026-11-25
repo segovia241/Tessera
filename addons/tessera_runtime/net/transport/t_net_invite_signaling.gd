@@ -17,7 +17,7 @@ func send(peer_id: int, blob: Dictionary) -> void:
 func submit(code: String) -> Error:
 	var blob: Dictionary = TNetInviteCode.decode(code)
 	if blob.is_empty():
-		status_changed.emit("that code is not valid")
+		status_changed.emit(String(TranslationServer.translate("NET_INVITE_INVALID")))
 		return ERR_INVALID_DATA
 	received.emit(blob)
 	return OK

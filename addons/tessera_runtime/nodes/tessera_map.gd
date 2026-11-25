@@ -44,6 +44,7 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		_update_overlay()
 		return
+	TLocale.load_once()
 	build()
 
 

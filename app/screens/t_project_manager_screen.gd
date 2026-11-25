@@ -18,9 +18,9 @@ func _init(p_app: TesseraApp = null) -> void:
 	add_child(column)
 	app_bar = TAppBar.new()
 	app_bar.title = "Tessera"
-	app_bar.subtitle = "Grid RPG maker"
+	app_bar.subtitle = "APP_TAGLINE"
 	app_bar.show_logo = true
-	app_bar.add_action(&"settings", "Settings").pressed.connect(func() -> void: app.open_settings())
+	app_bar.add_action(&"settings", "APP_SETTINGS_TITLE").pressed.connect(func() -> void: app.open_settings())
 	column.add_child(app_bar)
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -36,10 +36,10 @@ func _init(p_app: TesseraApp = null) -> void:
 	var titles := TUi.vbox(2)
 	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_header.add_child(titles)
-	titles.add_child(TUi.label("Your projects", TTokens.TITLE))
+	titles.add_child(TUi.label("APP_PROJECTS_TITLE", TTokens.TITLE))
 	count_label = TUi.label("", TTokens.SECONDARY_TEXT)
 	titles.add_child(count_label)
-	new_button = TUi.button("New project", TTokens.PRIMARY_BUTTON, &"plus")
+	new_button = TUi.button("APP_PROJECTS_NEW", TTokens.PRIMARY_BUTTON, &"plus")
 	new_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	new_button.pressed.connect(show_create_dialog)
 	_header.add_child(new_button)
@@ -48,20 +48,20 @@ func _init(p_app: TesseraApp = null) -> void:
 	body.add_child(grid)
 	empty_state = TEmptyState.new()
 	empty_state.icon_name = &"tiles"
-	empty_state.title = "No projects yet"
-	empty_state.message = "Create your first game project. It is a normal Godot project you can also open in the Godot editor."
-	empty_state.action_text = "Create project"
+	empty_state.title = "APP_PROJECTS_EMPTY_TITLE"
+	empty_state.message = "APP_PROJECTS_EMPTY_MESSAGE"
+	empty_state.action_text = "APP_PROJECTS_CREATE"
 	empty_state.custom_minimum_size.y = 360
 	empty_state.action_pressed.connect(show_create_dialog)
 	body.add_child(empty_state)
-	fab = TUi.button("New", TTokens.FAB_BUTTON, &"plus")
+	fab = TUi.button("APP_PROJECTS_NEW_SHORT", TTokens.FAB_BUTTON, &"plus")
 	fab.custom_minimum_size = Vector2(TTokens.TOUCH_COMFORT + 8, TTokens.TOUCH_COMFORT + 8)
 	fab.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	fab.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	fab.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	fab.offset_right = -TTokens.SPACE_L
 	fab.offset_bottom = -TTokens.SPACE_L
-	fab.tooltip_text = "New project"
+	fab.tooltip_text = "APP_PROJECTS_NEW"
 	fab.pressed.connect(show_create_dialog)
 	add_child(fab)
 	resized.connect(_update_responsive)
@@ -87,8 +87,18 @@ func refresh() -> void:
 	var has_projects := not projects.is_empty()
 	grid.visible = has_projects
 	empty_state.visible = not has_projects
-	count_label.text = ("1 project" if projects.size() == 1 else "%d projects" % projects.size()) if has_projects else "Start something new"
+	if not has_projects:
+		count_label.text = tr("APP_PROJECTS_START")
+	elif projects.size() == 1:
+		count_label.text = tr("APP_PROJECTS_COUNT_ONE")
+	else:
+		count_label.text = tr("APP_PROJECTS_COUNT").format({"count": projects.size()})
 	_update_responsive()
+
+
+func retranslate() -> void:
+	if app != null and app.service != null:
+		refresh()
 
 
 func _update_responsive() -> void:
@@ -96,7 +106,7 @@ func _update_responsive() -> void:
 	var has_projects := grid.visible
 	new_button.visible = not phone and has_projects
 	fab.visible = phone and has_projects
-	fab.text = "" if phone else "New"
+	fab.text = "" if phone else "APP_PROJECTS_NEW_SHORT"
 
 
 func show_create_dialog() -> TCreateProjectDialog:
@@ -117,19 +127,18 @@ func _create(dialog: TCreateProjectDialog, project_name: String, parent_dir: Str
 		dialog.folder_field.error = app.service.last_error
 		return
 	dialog.close()
-	TToast.show_message(self, "Created “%s”" % project_name, TToast.KIND_SUCCESS)
+	TToast.show_message(self, tr("APP_PROJECTS_CREATED").format({"name": project_name}), TToast.KIND_SUCCESS)
 	app.open_project(String(info["path"]))
 
 
 func confirm_delete(path: String) -> TConfirmDialog:
 	var info := app.service.find_project(path)
 	var project_name := String(info.get("name", path.get_file()))
-	var dialog := TConfirmDialog.ask(self, "Delete “%s”?" % project_name,
-		"This permanently deletes the folder %s and everything in it. Export a .zip first if you want a backup." % TUi.pretty_path(path),
-		"Delete", true)
+	var dialog := TConfirmDialog.ask(self, tr("APP_PROJECTS_DELETE_TITLE").format({"name": project_name}),
+		tr("APP_PROJECTS_DELETE_MESSAGE").format({"path": TUi.pretty_path(path)}), "APP_PROJECTS_DELETE", true)
 	dialog.confirmed.connect(func() -> void:
 		if app.service.delete_project(path) == OK:
-			TToast.show_message(self, "Deleted “%s”" % project_name)
+			TToast.show_message(self, tr("APP_PROJECTS_DELETED").format({"name": project_name}))
 		else:
 			TToast.show_message(self, app.service.last_error, TToast.KIND_ERROR)
 		refresh())
@@ -142,10 +151,11 @@ func export_project(path: String) -> String:
 	if app.service.export_zip(path, zip_path) != OK:
 		TToast.show_message(self, app.service.last_error, TToast.KIND_ERROR)
 		return ""
-	var text := "Exported %s" % zip_path.get_file()
+	var file := zip_path.get_file()
 	if TProjectService.is_mobile():
-		TToast.show_message(self, text, TToast.KIND_SUCCESS)
+		TToast.show_message(self, tr("APP_PROJECTS_EXPORTED").format({"file": file}), TToast.KIND_SUCCESS)
 	else:
-		TToast.show_message(self, "%s to %s" % [text, TUi.pretty_path(zip_path.get_base_dir())], TToast.KIND_SUCCESS, "Show",
+		var text := tr("APP_PROJECTS_EXPORTED_TO").format({"file": file, "folder": TUi.pretty_path(zip_path.get_base_dir())})
+		TToast.show_message(self, text, TToast.KIND_SUCCESS, "APP_PROJECTS_SHOW",
 			func() -> void: OS.shell_show_in_file_manager(zip_path), 6.0)
 	return zip_path

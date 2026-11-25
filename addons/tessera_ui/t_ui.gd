@@ -110,21 +110,27 @@ static func relative_time(unix_seconds: int, now: int = -1) -> String:
 	var current := now if now >= 0 else int(Time.get_unix_time_from_system())
 	var delta := maxi(0, current - unix_seconds)
 	if delta < 60:
-		return "just now"
+		return _tr(&"UI_TIME_NOW")
 	if delta < 3600:
 		var m := int(delta / 60.0)
-		return "1 minute ago" if m == 1 else "%d minutes ago" % m
+		return _tr(&"UI_TIME_MINUTE") if m == 1 else _tr(&"UI_TIME_MINUTES").format({"count": m})
 	if delta < 86400:
 		var h := int(delta / 3600.0)
-		return "1 hour ago" if h == 1 else "%d hours ago" % h
+		return _tr(&"UI_TIME_HOUR") if h == 1 else _tr(&"UI_TIME_HOURS").format({"count": h})
 	var d := int(delta / 86400.0)
 	if d == 1:
-		return "yesterday"
+		return _tr(&"UI_TIME_YESTERDAY")
 	if d < 30:
-		return "%d days ago" % d
+		return _tr(&"UI_TIME_DAYS").format({"count": d})
 	var date := Time.get_date_dict_from_unix_time(unix_seconds)
-	const MONTHS: Array[String] = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-	return "on %s %d, %d" % [MONTHS[int(date["month"]) - 1], int(date["day"]), int(date["year"])]
+	const MONTHS: Array[StringName] = [&"UI_MONTH_JAN", &"UI_MONTH_FEB", &"UI_MONTH_MAR", &"UI_MONTH_APR", &"UI_MONTH_MAY",
+		&"UI_MONTH_JUN", &"UI_MONTH_JUL", &"UI_MONTH_AUG", &"UI_MONTH_SEP", &"UI_MONTH_OCT", &"UI_MONTH_NOV", &"UI_MONTH_DEC"]
+	return _tr(&"UI_TIME_DATE").format({"month": _tr(MONTHS[int(date["month"]) - 1]), "day": int(date["day"]),
+		"year": int(date["year"])})
+
+
+static func _tr(key: StringName) -> String:
+	return String(TranslationServer.translate(key))
 
 
 static func pretty_path(path: String) -> String:

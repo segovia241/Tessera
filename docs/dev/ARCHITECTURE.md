@@ -10,6 +10,9 @@ Godot editor.
 - No comments in code. Explain behavior in `docs/dev/` instead. `##` doc comments are allowed only on
   public classes and exported properties that the Godot inspector shows to game makers.
 - Static typing everywhere (`var x: int`, typed arrays, return types).
+- Every user-visible string is a translation key in the CSV of its area (`app.csv`, `runtime.csv`,
+  the game's `game.csv`), with named `{placeholders}`; nothing translated travels over the network.
+  Details and the validation test: `docs/dev/I18N.md`.
 - Low runtime cost: no per-frame allocations in hot paths, no physics bodies for grid logic, packed
   arrays for map data, O(1) tile occupancy lookups.
 - Renderer: GL Compatibility on every platform.
@@ -26,7 +29,7 @@ Godot editor.
 |---|---|---|
 | `addons/tessera_runtime/core/` | Pure grid logic (`RefCounted`, no nodes): directions, map grid, collision rules, actors, motion tables, world tick | yes |
 | `addons/tessera_runtime/input/` | Virtual Switch-style controller every device feeds: `TPad` buttons, `TInputBindings` (device bindings, player overrides), `TGameInput` (game actions), and the input nodes `TesseraTouchPad`, `TInputSource`, `TActionInput` | yes |
-| `addons/tessera_runtime/i18n/` | Runtime translations (`runtime.csv`: `keys,en,es`) | yes |
+| `addons/tessera_runtime/i18n/` | Runtime translations (`runtime.csv`: `keys,en,es`) and `TLocale` (language choice) | yes |
 | `addons/tessera_runtime/net/sync/` | Multiplayer above the transport: `TNetSession`, `TNetWorldSync` (actor replication), `TNetCodec` | yes |
 | `addons/tessera_runtime/net/transport/` | Transports and what they need: `TNetTransport`, ENet, WebRTC, the in-memory loopback, invite codes, signaling, port mappers | yes |
 | `addons/tessera_runtime/nodes/` | Scene nodes that wrap the core: `TesseraMap`, `TesseraActor`, `TesseraPlayer`, `TesseraNetwork` | yes |
@@ -47,7 +50,7 @@ Godot editor.
 addons/tessera_runtime/
   core/            pure grid logic, no nodes
   input/           TPad, TInputBindings, TGameInput, touch pad and input source nodes
-  i18n/            runtime translations
+  i18n/            runtime translations and TLocale
   net/sync/        session, world sync, codec
   net/transport/   transport base, ENet, WebRTC, loopback, invite codes, signaling, port mappers
   nodes/           scene nodes: TesseraMap, TesseraActor, TesseraPlayer, TesseraNetwork
@@ -65,6 +68,7 @@ app/
 templates/game_base/
   assets/characters/  player and NPC sprite sheets
   assets/tiles/       tile and collision images
+  i18n/            the demo game's translations (game.csv)
   maps/            demo map
   tilesets/        TileSets
 tests/
@@ -188,6 +192,16 @@ Every device feeds one fixed virtual controller; games read game actions, never 
   computed like a gamepad axis past the action deadzone); `TActionInput` and `TesseraPlayer` read
   `TGameInput`. Details: `docs/dev/CORE.md` (Input), player guide `docs/user/CONTROLS.md`.
 
+### `TLocale` (`i18n/t_locale.gd`)
+Static, no signals. `available() -> PackedStringArray` (languages of the loaded translations, i.e.
+the CSV columns, `en` first), `current() -> String` (the saved choice, `""` = system),
+`active() -> String` (the language in use), `set_locale(code)` (`""` = system; applies and saves to
+`user_path`, default `user://tessera_locale.cfg`), `load_user()` (saved choice, else the system
+language, else `en`), `load_once()`, `language_name(code) -> String` (native name from
+`LOCALE_NATIVE_NAME`; `""` gives the translated "System"). Switching emits
+`NOTIFICATION_TRANSLATION_CHANGED` through `TranslationServer.set_locale`. Games load it from
+`TesseraMap._ready()` (`load_once`), the app from `TesseraApp._ready()`. Details: `docs/dev/I18N.md`.
+
 ## Multiplayer model
 
 Every peer runs the same `TWorld`. Remote players are ordinary `TActor`s, so collisions between
@@ -205,7 +219,8 @@ in the map scene: `host_enet(port)`, `join_enet(address)`, `host_webrtc()`, `cre
 `session_ended`, `session_failed` (connection, handshake, map refused by the host, or no map state
 in time), `player_joined(peer_id, player_name)`, `player_left`,
 `remote_player_spawned(peer_id, node)`, `remote_player_despawned`, `invite_code_ready`,
-`upnp_finished`. Names and appearances are sanitized on every peer (`TNetSession.sanitize_name`,
+`upnp_finished`. The strings these signals carry are translated text; `last_reason` holds the
+language-independent key of the last ending or failure (`TNetSession.REASON_LEFT`, ...). Names and appearances are sanitized on every peer (`TNetSession.sanitize_name`,
 `sanitize_appearance`); remote nodes wear their player's appearance when it loads as a
 `Texture2D`, else `remote_sheet`. The host only loads maps for clients from this map and the exported `shared_maps`. Arrivals from another map land on entry points: `Node2D` markers in the group `tessera_entry`. Remote player nodes are bound to existing actors with
 `TesseraMap.attach_actor_node(node, actor)` / `detach_actor_node(node)`.

@@ -8,7 +8,7 @@ const MODE_LIGHT := &"light"
 const MODE_DARK := &"dark"
 const MODES: Array[StringName] = [MODE_SYSTEM, MODE_LIGHT, MODE_DARK]
 const SCALES: Array[float] = [0.85, 1.0, 1.15, 1.3]
-const SCALE_NAMES: Array[String] = ["Small", "Default", "Large", "Larger"]
+const SCALE_NAMES: Array[String] = ["APP_SETTINGS_SCALE_SMALL", "APP_SETTINGS_SCALE_DEFAULT", "APP_SETTINGS_SCALE_LARGE", "APP_SETTINGS_SCALE_LARGER"]
 
 var path: String = DEFAULT_PATH
 var theme_mode: StringName = MODE_SYSTEM

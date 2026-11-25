@@ -13,6 +13,7 @@ const RUNTIME_DEST := "addons/tessera_runtime"
 const BUNDLES_DIR := "res://app/bundles"
 const SKIPPED_DIRS: Array[String] = [".godot", ".import", ".git"]
 const FOLDER_NAME := "TesseraProjects"
+const NAME_MAX_LENGTH := 64
 
 var registry_path: String = DEFAULT_REGISTRY
 var base_sources: Array = [[BASE_TEMPLATE, "."], [RUNTIME_ADDON, RUNTIME_DEST]]
@@ -65,11 +66,11 @@ static func folder_name_for(project_name: String) -> String:
 func validate_name(project_name: String) -> String:
 	var clean := project_name.strip_edges()
 	if clean.is_empty():
-		return "Give your project a name."
-	if clean.length() > 64:
-		return "Use 64 characters or fewer."
+		return tr("APP_ERR_NAME_EMPTY")
+	if clean.length() > NAME_MAX_LENGTH:
+		return tr("APP_ERR_NAME_LONG").format({"max": NAME_MAX_LENGTH})
 	if folder_name_for(clean).is_empty() or folder_name_for(clean).begins_with("."):
-		return "Use letters or numbers in the name."
+		return tr("APP_ERR_NAME_CHARS")
 	return ""
 
 
@@ -79,10 +80,10 @@ func destination_for(project_name: String, parent_dir: String) -> String:
 
 func validate_destination(project_name: String, parent_dir: String) -> String:
 	if parent_dir.strip_edges().is_empty():
-		return "Choose a folder."
+		return tr("APP_ERR_FOLDER_EMPTY")
 	var dest := destination_for(project_name, parent_dir)
 	if DirAccess.dir_exists_absolute(dest) and not _is_dir_empty(dest):
-		return "A folder with this name already exists here."
+		return tr("APP_ERR_FOLDER_EXISTS")
 	return ""
 
 
@@ -96,7 +97,7 @@ func create_project(project_name: String, parent_dir: String, overlays: Array = 
 	var created := not DirAccess.dir_exists_absolute(dest)
 	var err := DirAccess.make_dir_recursive_absolute(dest)
 	if err != OK:
-		last_error = "Could not create the folder (%s)." % error_string(err)
+		last_error = tr("APP_ERR_MAKE_FOLDER").format({"error": error_string(err)})
 		return {}
 	var sources: Array = base_sources.duplicate()
 	sources.append_array(overlays)
@@ -104,12 +105,12 @@ func create_project(project_name: String, parent_dir: String, overlays: Array = 
 		var target := dest if String(pair[1]) in [".", ""] else dest.path_join(String(pair[1]))
 		err = copy_source(String(pair[0]), target)
 		if err != OK:
-			last_error = "Could not copy %s (%s)." % [pair[0], error_string(err)]
+			last_error = tr("APP_ERR_COPY").format({"path": String(pair[0]), "error": error_string(err)})
 			_discard_partial(dest, created)
 			return {}
 	err = write_project_name(dest.path_join("project.godot"), project_name.strip_edges())
 	if err != OK:
-		last_error = "Could not write project.godot (%s)." % error_string(err)
+		last_error = tr("APP_ERR_WRITE_PROJECT").format({"error": error_string(err)})
 		_discard_partial(dest, created)
 		return {}
 	return register(dest, project_name.strip_edges())
@@ -284,11 +285,11 @@ func forget(path: String) -> void:
 func delete_project(path: String) -> Error:
 	if not is_project_dir(path):
 		forget(path)
-		last_error = "This folder is not a Godot project."
+		last_error = tr("APP_ERR_NOT_PROJECT")
 		return ERR_FILE_NOT_FOUND
 	var err := delete_dir(path)
 	if err != OK:
-		last_error = "Could not delete the folder (%s)." % error_string(err)
+		last_error = tr("APP_ERR_DELETE").format({"error": error_string(err)})
 		return err
 	forget(path)
 	return OK
@@ -323,12 +324,12 @@ static func clear_dir(path: String) -> Error:
 
 func export_zip(project_path: String, zip_path: String) -> Error:
 	if not DirAccess.dir_exists_absolute(project_path):
-		last_error = "The project folder does not exist."
+		last_error = tr("APP_ERR_NO_PROJECT_FOLDER")
 		return ERR_FILE_NOT_FOUND
 	DirAccess.make_dir_recursive_absolute(zip_path.get_base_dir())
 	var err := zip_dir(project_path, zip_path, project_path.get_file())
 	if err != OK:
-		last_error = "Could not write the zip (%s)." % error_string(err)
+		last_error = tr("APP_ERR_ZIP").format({"error": error_string(err)})
 	return err
 
 

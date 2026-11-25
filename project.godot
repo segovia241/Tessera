@@ -24,6 +24,10 @@ theme/custom="res://addons/tessera_ui/theme/tessera_theme.tres"
 
 pointing/emulate_touch_from_mouse=true
 
+[internationalization]
+
+locale/translations=PackedStringArray("res://app/i18n/app.en.translation", "res://app/i18n/app.es.translation", "res://addons/tessera_runtime/i18n/runtime.en.translation", "res://addons/tessera_runtime/i18n/runtime.es.translation")
+
 [physics]
 
 common/physics_ticks_per_second=60

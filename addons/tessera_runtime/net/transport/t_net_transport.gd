@@ -9,6 +9,7 @@ signal peer_created(peer: MultiplayerPeer)
 
 var peer: MultiplayerPeer
 var status: String = ""
+var status_key: String = ""
 
 
 func kind() -> StringName:
@@ -34,5 +35,12 @@ func close() -> void:
 
 
 func set_status(text: String) -> void:
+	status_key = ""
 	status = text
 	status_changed.emit(text)
+
+
+func set_status_key(key: String, args: Dictionary = {}) -> void:
+	status_key = key
+	status = String(TranslationServer.translate(key)).format(args)
+	status_changed.emit(status)

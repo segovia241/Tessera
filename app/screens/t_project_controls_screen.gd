@@ -19,6 +19,7 @@ var slot_buttons: Array[Button] = []
 var reset_buttons: Array[TIconButton] = []
 var action_pickers: Dictionary[StringName, Array] = {}
 var touch_checks: Array[CheckBox] = []
+var name_labels: Array[Label] = []
 var message_label: Label
 var save_button: Button
 var revert_button: Button
@@ -38,7 +39,7 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 	add_child(column)
 	app_bar = TAppBar.new()
 	app_bar.show_back = true
-	app_bar.title = tr("APP_CONTROLS_TITLE")
+	app_bar.title = "APP_CONTROLS_TITLE"
 	app_bar.subtitle = String(project.get("name", ""))
 	app_bar.back_pressed.connect(_on_back)
 	column.add_child(app_bar)
@@ -53,7 +54,7 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 	var body := TUi.vbox(TTokens.SPACE_L)
 	page.add_child(body)
 	page_tabs = TSegmented.new()
-	page_tabs.options = _translated(PAGE_NAMES)
+	page_tabs.options = PAGE_NAMES
 	page_tabs.selected_changed.connect(show_page)
 	body.add_child(page_tabs)
 	_pages.append(_build_buttons_page(body))
@@ -68,10 +69,10 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 	message_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	message_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	footer.add_child(message_label)
-	revert_button = TUi.button(tr("APP_CONTROLS_REVERT"), TTokens.SECONDARY_BUTTON)
+	revert_button = TUi.button("APP_CONTROLS_REVERT", TTokens.SECONDARY_BUTTON)
 	revert_button.pressed.connect(revert)
 	footer.add_child(revert_button)
-	save_button = TUi.button(tr("APP_CONTROLS_SAVE"), TTokens.PRIMARY_BUTTON)
+	save_button = TUi.button("APP_CONTROLS_SAVE", TTokens.PRIMARY_BUTTON)
 	save_button.pressed.connect(save)
 	footer.add_child(save_button)
 	load_project()
@@ -81,9 +82,9 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 func _build_buttons_page(body: VBoxContainer) -> Control:
 	var box := TUi.vbox(TTokens.SPACE_M)
 	body.add_child(box)
-	box.add_child(TUi.wrapped_label(tr("APP_CONTROLS_BUTTONS_HINT"), TTokens.SECONDARY_TEXT))
+	box.add_child(TUi.wrapped_label("APP_CONTROLS_BUTTONS_HINT", TTokens.SECONDARY_TEXT))
 	kind_tabs = TSegmented.new()
-	kind_tabs.options = _translated(KIND_NAMES)
+	kind_tabs.options = KIND_NAMES
 	kind_tabs.selected_changed.connect(func(_i: int) -> void: refresh())
 	box.add_child(kind_tabs)
 	var card := TCard.new()
@@ -103,16 +104,19 @@ func _build_buttons_page(body: VBoxContainer) -> Control:
 		name_label.clip_text = true
 		name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		name_label.custom_minimum_size.x = 1
+		name_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		row.add_child(name_label)
+		name_labels.append(name_label)
 		for slot: int in TProjectInput.SLOTS:
 			var b := TUi.button("-", TTokens.SECONDARY_BUTTON)
 			b.custom_minimum_size.x = SLOT_WIDTH
 			b.clip_text = true
 			b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 			b.pressed.connect(start_capture.bind(id, slot))
 			row.add_child(b)
 			slot_buttons.append(b)
-		var reset := TIconButton.new(&"reset", tr("APP_CONTROLS_RESET_TOOLTIP"))
+		var reset := TIconButton.new(&"reset", "APP_CONTROLS_RESET_TOOLTIP")
 		reset.pressed.connect(reset_button_defaults.bind(id))
 		row.add_child(reset)
 		reset_buttons.append(reset)
@@ -122,7 +126,7 @@ func _build_buttons_page(body: VBoxContainer) -> Control:
 func _build_actions_page(body: VBoxContainer) -> Control:
 	var box := TUi.vbox(TTokens.SPACE_M)
 	body.add_child(box)
-	box.add_child(TUi.wrapped_label(tr("APP_CONTROLS_ACTIONS_HINT"), TTokens.SECONDARY_TEXT))
+	box.add_child(TUi.wrapped_label("APP_CONTROLS_ACTIONS_HINT", TTokens.SECONDARY_TEXT))
 	var card := TCard.new()
 	card.set_variations(TTokens.CARD_FLUSH, TTokens.CARD_FLUSH, TTokens.CARD_FLUSH)
 	box.add_child(card)
@@ -134,7 +138,7 @@ func _build_actions_page(body: VBoxContainer) -> Control:
 func _build_touch_page(body: VBoxContainer) -> Control:
 	var box := TUi.vbox(TTokens.SPACE_M)
 	body.add_child(box)
-	box.add_child(TUi.wrapped_label(tr("APP_CONTROLS_TOUCH_HINT"), TTokens.SECONDARY_TEXT))
+	box.add_child(TUi.wrapped_label("APP_CONTROLS_TOUCH_HINT", TTokens.SECONDARY_TEXT))
 	var card := TCard.new()
 	box.add_child(card)
 	var grid := TAdaptiveGrid.new()
@@ -145,6 +149,7 @@ func _build_touch_page(body: VBoxContainer) -> Control:
 	for id: int in TPad.COUNT:
 		var check := CheckBox.new()
 		check.text = TPad.label(id)
+		check.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		check.custom_minimum_size.y = TTokens.TOUCH_MIN
 		check.toggled.connect(func(on: bool) -> void:
 			input.set_touch_visible(id, on)
@@ -222,7 +227,8 @@ func _rebuild_actions() -> void:
 		row.stack_below = 480
 		row.separation = TTokens.SPACE_S
 		pad.add_child(row)
-		var title := TUi.label(String(action).capitalize(), TTokens.BODY_STRONG)
+		var title := TUi.label(action_title(action), TTokens.BODY_STRONG)
+		title.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		row.add_child(title)
@@ -232,13 +238,20 @@ func _rebuild_actions() -> void:
 		for s: int in TProjectInput.SLOTS:
 			var picker := OptionButton.new()
 			picker.custom_minimum_size = Vector2(150, TTokens.TOUCH_MIN)
-			picker.add_item(tr("APP_CONTROLS_NONE"), 0)
+			picker.add_item("APP_CONTROLS_NONE", 0)
 			for id: int in TPad.COUNT:
 				picker.add_item(TPad.label(id), id + 1)
+				picker.set_item_auto_translate_mode(id + 1, Node.AUTO_TRANSLATE_MODE_DISABLED)
 			picker.item_selected.connect(func(_index: int) -> void: _on_action_picked(action))
 			pickers_row.add_child(picker)
 			pickers.append(picker)
 		action_pickers[action] = pickers
+
+
+func action_title(action: StringName) -> String:
+	var key: String = "CONTROLS_ACTION_" + String(action).to_upper()
+	var text: String = tr(key)
+	return text if text != key else String(action).capitalize()
 
 
 func _on_action_picked(action: StringName) -> void:
@@ -397,18 +410,26 @@ func _close_capture() -> void:
 
 func _mark_dirty() -> void:
 	dirty = true
+	_show_validation()
+	refresh()
+
+
+func _show_validation() -> void:
 	var errors: PackedStringArray = input.validate()
 	_show_message(errors[0] if not errors.is_empty() else tr("APP_CONTROLS_NOT_SAVED"), not errors.is_empty())
+
+
+func retranslate() -> void:
+	for id: int in TPad.COUNT:
+		name_labels[id].text = TPad.label(id)
+		touch_checks[id].text = TPad.label(id)
+	_rebuild_actions()
 	refresh()
+	if dirty:
+		_show_validation()
 
 
 func _show_message(text: String, is_error: bool) -> void:
 	message_label.text = text
 	message_label.theme_type_variation = TTokens.ERROR_TEXT if is_error else TTokens.SECONDARY_TEXT
 
-
-func _translated(keys: PackedStringArray) -> PackedStringArray:
-	var out := PackedStringArray()
-	for k: String in keys:
-		out.append(tr(k))
-	return out

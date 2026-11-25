@@ -26,7 +26,7 @@ func _init() -> void:
 	custom_minimum_size.y = 60
 	var row := TUi.hbox(TTokens.SPACE_S)
 	add_child(row)
-	back_button = TIconButton.new(&"back", "Back")
+	back_button = TIconButton.new(&"back", "UI_BACK")
 	back_button.visible = false
 	back_button.pressed.connect(func() -> void: back_pressed.emit())
 	row.add_child(back_button)

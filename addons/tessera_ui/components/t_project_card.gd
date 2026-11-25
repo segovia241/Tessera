@@ -42,10 +42,12 @@ func _init() -> void:
 	_name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_name_label.max_lines_visible = 2
 	_name_label.custom_minimum_size.x = 60
+	_name_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	texts.add_child(_name_label)
 	_path_label = TUi.label("", TTokens.CAPTION)
 	_path_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_path_label.custom_minimum_size.x = 60
+	_path_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	texts.add_child(_path_label)
 	_time_label = TUi.label("", TTokens.CAPTION)
 	_time_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -54,10 +56,10 @@ func _init() -> void:
 	var actions := TUi.hbox(0)
 	actions.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(actions)
-	_export_button = TIconButton.new(&"export", "Export as .zip")
+	_export_button = TIconButton.new(&"export", "UI_PROJECT_EXPORT")
 	_export_button.pressed.connect(func() -> void: export_requested.emit(project_path))
 	actions.add_child(_export_button)
-	_delete_button = TIconButton.new(&"trash", "Delete project")
+	_delete_button = TIconButton.new(&"trash", "UI_PROJECT_DELETE")
 	_delete_button.pressed.connect(func() -> void: delete_requested.emit(project_path))
 	actions.add_child(_delete_button)
 	pressed.connect(func() -> void: open_requested.emit(project_path))
@@ -78,4 +80,5 @@ func set_project(p_name: String, p_path: String, p_last_opened: int) -> void:
 	_name_label.text = p_name
 	_path_label.text = TUi.pretty_path(p_path)
 	_path_label.tooltip_text = p_path
-	_time_label.text = "Opened " + TUi.relative_time(p_last_opened) if p_last_opened > 0 else "Never opened"
+	_time_label.text = tr("UI_PROJECT_OPENED").format({"time": TUi.relative_time(p_last_opened)}) if p_last_opened > 0 \
+		else tr("UI_PROJECT_NEVER_OPENED")

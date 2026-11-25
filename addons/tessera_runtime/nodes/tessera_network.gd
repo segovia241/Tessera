@@ -54,6 +54,7 @@ var session: TNetSession
 var sync: TNetWorldSync
 var transport: TNetTransport
 var port_mapper: TNetPortMapper
+var last_reason: String = ""
 
 var _hosting: bool = false
 var _announced: bool = false
@@ -153,7 +154,7 @@ func start_with_peer(peer: MultiplayerPeer, hosting: bool) -> Error:
 	return session.host(peer) if hosting else session.join(peer)
 
 
-func leave(reason: String = "left") -> void:
+func leave(reason: String = TNetSession.REASON_LEFT) -> void:
 	_pending_failure = ""
 	if session.is_active():
 		session.leave(reason)
@@ -293,7 +294,7 @@ func _on_peer_created(peer: MultiplayerPeer) -> void:
 		return
 	var err: Error = session.host(peer) if _hosting else session.join(peer)
 	if err != OK:
-		_set_status("could not start the session (%s)" % error_string(err))
+		_set_status(String(tr("NET_SESSION_START_FAILED")).format({"error": error_string(err)}))
 
 
 func _close_transport() -> void:
@@ -332,13 +333,16 @@ func _on_entered_map(_map_id: String) -> void:
 
 
 func _on_enter_failed(_map_id: String, reason: String) -> void:
+	last_reason = sync.last_enter_failure
 	_pending_failure = reason
 
 
 func _fail_session(reason: String) -> void:
+	var key: String = last_reason
 	_failing = true
 	if session.is_active():
 		session.leave(reason)
+	last_reason = key
 	_failing = false
 	_close_transport()
 	_free_remote_nodes()
@@ -348,6 +352,7 @@ func _fail_session(reason: String) -> void:
 
 
 func _on_ended(reason: String) -> void:
+	last_reason = session.last_reason
 	_close_transport()
 	_free_remote_nodes()
 	_announced = false
@@ -356,6 +361,7 @@ func _on_ended(reason: String) -> void:
 
 
 func _on_failed(reason: String) -> void:
+	last_reason = session.last_reason
 	_close_transport()
 	_set_status(reason)
 	session_failed.emit(reason)

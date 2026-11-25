@@ -32,3 +32,104 @@ APP_CONTROLS_SAVED_TOAST,Controls saved,Controles guardados
 APP_CONTROLS_SWAPPED,{input} was used by {buttons}; they now swap.,{input} estaba asignado a {buttons}; ahora se intercambian.
 APP_CONTROLS_TITLE,Controls,Controles
 APP_CONTROLS_TOUCH_HINT,"Buttons shown by the on-screen controller on touch screens. Players can hide it or change its size, but not pick buttons.","Botones que muestra el mando en pantalla en las pantallas táctiles. Los jugadores pueden ocultarlo o cambiar su tamaño, pero no elegir los botones."
+APP_EDITOR_MAP_SOON,The map editor is coming soon.,El editor de mapas llegará pronto.
+APP_EDITOR_NEW_MAP,New map,Nuevo mapa
+APP_EDITOR_NOTHING,Nothing here yet.,Aún no hay nada aquí.
+APP_EDITOR_NO_MAPS,No maps yet,Aún no hay mapas
+APP_EDITOR_NO_MAPS_MESSAGE,Maps you create for this project will show up here.,Aquí aparecerán los mapas que crees para este proyecto.
+APP_EDITOR_PLAY,Play (coming soon),Jugar (próximamente)
+APP_EDITOR_PROJECT,Project,Proyecto
+APP_EDITOR_SHOW_FOLDER,Show in file manager,Mostrar en el gestor de archivos
+APP_EDITOR_TAB_LAYERS,Layers,Capas
+APP_EDITOR_TAB_TILES,Tiles,Teselas
+APP_EDITOR_TOGGLE_PANEL,Toggle panel,Mostrar u ocultar el panel
+APP_ERR_COPY,Could not copy {path} ({error}).,No se ha podido copiar {path} ({error}).
+APP_ERR_DELETE,Could not delete the folder ({error}).,No se ha podido eliminar la carpeta ({error}).
+APP_ERR_FOLDER_EMPTY,Choose a folder.,Elige una carpeta.
+APP_ERR_FOLDER_EXISTS,A folder with this name already exists here.,Ya existe una carpeta con este nombre aquí.
+APP_ERR_MAKE_FOLDER,Could not create the folder ({error}).,No se ha podido crear la carpeta ({error}).
+APP_ERR_NAME_CHARS,Use letters or numbers in the name.,Usa letras o números en el nombre.
+APP_ERR_NAME_EMPTY,Give your project a name.,Ponle un nombre a tu proyecto.
+APP_ERR_NAME_LONG,Use {max} characters or fewer.,Usa {max} caracteres como máximo.
+APP_ERR_NOT_PROJECT,This folder is not a Godot project.,Esta carpeta no es un proyecto de Godot.
+APP_ERR_NO_PROJECT_FOLDER,The project folder does not exist.,La carpeta del proyecto no existe.
+APP_ERR_WRITE_PROJECT,Could not write project.godot ({error}).,No se ha podido escribir project.godot ({error}).
+APP_ERR_ZIP,Could not write the zip ({error}).,No se ha podido escribir el zip ({error}).
+APP_NEW_CHOOSE_FOLDER,Choose folder,Elegir carpeta
+APP_NEW_DEFAULT_NAME,My RPG,Mi RPG
+APP_NEW_LOCATION,Location,Ubicación
+APP_NEW_NAME,Project name,Nombre del proyecto
+APP_NEW_PICK_TITLE,Choose where to create the project,Elige dónde crear el proyecto
+APP_NEW_PREVIEW,Will be created in {path},Se creará en {path}
+APP_NEW_TEMPLATE,Template,Plantilla
+APP_NEW_TEMPLATE_BASIC,Basic RPG,RPG básico
+APP_NEW_TEMPLATE_BASIC_HINT,An empty grid RPG with the Tessera runtime.,Un RPG de cuadrícula vacío con el motor de Tessera.
+APP_PROJECTS_COUNT,{count} projects,{count} proyectos
+APP_PROJECTS_COUNT_ONE,1 project,1 proyecto
+APP_PROJECTS_CREATE,Create project,Crear proyecto
+APP_PROJECTS_CREATED,Created “{name}”,Se ha creado «{name}»
+APP_PROJECTS_DELETE,Delete,Eliminar
+APP_PROJECTS_DELETED,Deleted “{name}”,Se ha eliminado «{name}»
+APP_PROJECTS_DELETE_MESSAGE,This permanently deletes the folder {path} and everything in it. Export a .zip first if you want a backup.,"Se eliminará para siempre la carpeta {path} con todo su contenido. Si quieres una copia de seguridad, exporta antes un .zip."
+APP_PROJECTS_DELETE_TITLE,Delete “{name}”?,¿Eliminar «{name}»?
+APP_PROJECTS_EMPTY_MESSAGE,Create your first game project. It is a normal Godot project you can also open in the Godot editor.,Crea tu primer proyecto de juego. Es un proyecto normal de Godot que también puedes abrir en el editor de Godot.
+APP_PROJECTS_EMPTY_TITLE,No projects yet,Aún no hay proyectos
+APP_PROJECTS_EXPORTED,Exported {file},Se ha exportado {file}
+APP_PROJECTS_EXPORTED_TO,Exported {file} to {folder},Se ha exportado {file} en {folder}
+APP_PROJECTS_NEW,New project,Nuevo proyecto
+APP_PROJECTS_NEW_SHORT,New,Nuevo
+APP_PROJECTS_SHOW,Show,Mostrar
+APP_PROJECTS_START,Start something new,Empieza algo nuevo
+APP_PROJECTS_TITLE,Your projects,Tus proyectos
+APP_PROJECT_MISSING,This project folder is missing.,No se encuentra la carpeta de este proyecto.
+APP_SETTINGS_ABOUT,About,Acerca de
+APP_SETTINGS_ABOUT_SUBTITLE,Grid RPG maker · Godot {version},Creador de RPG de cuadrícula · Godot {version}
+APP_SETTINGS_APPEARANCE,Appearance,Apariencia
+APP_SETTINGS_GENERAL,General,General
+APP_SETTINGS_LANGUAGE,Language,Idioma
+APP_SETTINGS_LANGUAGE_HINT,"“System” follows your device, if Tessera has its language.","«Sistema» sigue a tu dispositivo, si Tessera tiene su idioma."
+APP_SETTINGS_MODULE_INCLUDED,Module included in this build,Módulo incluido en esta versión
+APP_SETTINGS_PROJECTS,Projects,Proyectos
+APP_SETTINGS_PROJECTS_FOLDER,New projects folder,Carpeta de proyectos nuevos
+APP_SETTINGS_SCALE,Interface size,Tamaño de la interfaz
+APP_SETTINGS_SCALE_DEFAULT,Default,Normal
+APP_SETTINGS_SCALE_HINT,Makes text and buttons bigger or smaller.,Agranda o reduce el texto y los botones.
+APP_SETTINGS_SCALE_LARGE,Large,Grande
+APP_SETTINGS_SCALE_LARGER,Larger,Enorme
+APP_SETTINGS_SCALE_SMALL,Small,Pequeño
+APP_SETTINGS_THEME,Theme,Tema
+APP_SETTINGS_THEME_DARK,Dark,Oscuro
+APP_SETTINGS_THEME_HINT,Follow your device or pick light or dark.,Sigue a tu dispositivo o elige claro u oscuro.
+APP_SETTINGS_THEME_LIGHT,Light,Claro
+APP_SETTINGS_THEME_SYSTEM,System,Sistema
+APP_SETTINGS_TITLE,Settings,Ajustes
+APP_TAGLINE,Grid RPG maker,Creador de RPG de cuadrícula
+UI_BACK,Back,Atrás
+UI_CANCEL,Cancel,Cancelar
+UI_CLOSE,Close,Cerrar
+UI_CONFIRM,Confirm,Confirmar
+UI_HIDE_PANEL,Hide panel,Ocultar panel
+UI_MONTH_APR,Apr,abr
+UI_MONTH_AUG,Aug,ago
+UI_MONTH_DEC,Dec,dic
+UI_MONTH_FEB,Feb,feb
+UI_MONTH_JAN,Jan,ene
+UI_MONTH_JUL,Jul,jul
+UI_MONTH_JUN,Jun,jun
+UI_MONTH_MAR,Mar,mar
+UI_MONTH_MAY,May,may
+UI_MONTH_NOV,Nov,nov
+UI_MONTH_OCT,Oct,oct
+UI_MONTH_SEP,Sep,sept
+UI_PROJECT_DELETE,Delete project,Eliminar proyecto
+UI_PROJECT_EXPORT,Export as .zip,Exportar como .zip
+UI_PROJECT_NEVER_OPENED,Never opened,Nunca abierto
+UI_PROJECT_OPENED,Opened {time},Abierto {time}
+UI_TIME_DATE,"on {month} {day}, {year}",el {day} de {month} de {year}
+UI_TIME_DAYS,{count} days ago,hace {count} días
+UI_TIME_HOUR,1 hour ago,hace 1 hora
+UI_TIME_HOURS,{count} hours ago,hace {count} horas
+UI_TIME_MINUTE,1 minute ago,hace 1 minuto
+UI_TIME_MINUTES,{count} minutes ago,hace {count} minutos
+UI_TIME_NOW,just now,ahora mismo
+UI_TIME_YESTERDAY,yesterday,ayer

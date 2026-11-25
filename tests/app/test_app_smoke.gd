@@ -33,6 +33,7 @@ func _run_at(view_size: Vector2i) -> void:
 	var app := (load("res://app/main.tscn") as PackedScene).instantiate() as TesseraApp
 	app.registry_path = dir.path_join("projects.json")
 	app.settings_path = dir.path_join("settings.cfg")
+	app.locale_path = dir.path_join("locale.cfg")
 	app.projects_dir = dir.path_join("projects")
 	app.exports_dir = dir.path_join("exports")
 	app.modules_dir = "res://tests/fixtures/modules"

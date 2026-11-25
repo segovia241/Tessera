@@ -55,7 +55,7 @@ func _init() -> void:
 	_title_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_title_label.custom_minimum_size.x = 80
 	header.add_child(_title_label)
-	_close_button = TIconButton.new(&"close", "Close")
+	_close_button = TIconButton.new(&"close", "UI_CLOSE")
 	_close_button.pressed.connect(close)
 	header.add_child(_close_button)
 	_scroll = ScrollContainer.new()

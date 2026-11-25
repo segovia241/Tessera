@@ -103,6 +103,20 @@ the screen's `handle_back()`, then pops the screen, then quits.
 - Tablet and desktop: dialogs are centered cards up to 520 px; grids add columns of at least 340 px;
   pages are centered in a column up to 1120 px.
 - Text that can overflow uses `OVERRUN_TRIM_ELLIPSIS` or autowrap with `custom_minimum_size.x = 1`.
+  Spanish runs about 25 % longer than English: check new rows in both (`docs/dev/I18N.md`).
+
+## Text
+
+Every user-visible string of the app and of `addons/tessera_ui/` is a key in `app/i18n/app.csv`
+(`APP_*` for the app, `UI_*` for components; runtime keys such as `CONTROLS_ACTION_*` and
+`LOCALE_SYSTEM` come from `runtime.csv`). Static text is assigned as the key itself (`label.text =
+"APP_SETTINGS_TITLE"`, `TSegmented.options`, tooltips, `OptionButton` items): Godot's auto-translate
+renders it and re-renders it when the language changes. Text with placeholders is built with
+`tr(key).format({...})`; screens rebuild it in `TScreen.retranslate()`, which runs on
+`NOTIFICATION_TRANSLATION_CHANGED` once the screen is ready. Labels that show user data (project
+names, paths, input names) set `auto_translate_mode = AUTO_TRANSLATE_MODE_DISABLED`. Section titles
+use `Label.uppercase` instead of `to_upper()` so the key stays a key. Toasts and dialog messages
+are translated when they are created.
 
 ## Scaling
 
@@ -117,15 +131,15 @@ and `DisplayServer.screen_get_scale()` elsewhere. It runs on start, on `size_cha
 | Path | Purpose |
 |---|---|
 | `app/main.tscn`, `app/tessera_app.gd` | `TesseraApp`: services, theme and scale, screen stack (`push_screen`, `pop_screen`, `go_back`), overlay layer, `open_project`, `open_settings` |
-| `app/screens/t_screen.gd` | `TScreen` base (`app`, `handle_back()`, `on_shown()`, `is_phone()`) |
+| `app/screens/t_screen.gd` | `TScreen` base (`app`, `handle_back()`, `on_shown()`, `retranslate()`, `is_phone()`) |
 | `app/screens/t_project_manager_screen.gd` | Project list, create, export, delete |
 | `app/screens/t_create_project_dialog.gd` | Name, location (folder picker on desktop), template picker when modules add templates |
 | `app/screens/t_editor_screen.gd`, `t_map_canvas.gd` | Placeholder editor: app bar, map area, side panel tabs (built-in plus module tabs) |
-| `app/screens/t_settings_screen.gd` | Theme (system/light/dark) and interface size |
+| `app/screens/t_settings_screen.gd` | Language (System plus `TLocale.available()`, by native name), theme (system/light/dark) and interface size |
 | `app/screens/t_project_controls_screen.gd` | `TProjectControlsScreen`: the open project's default controls (opened from the editor app bar) |
 | `app/services/t_project_input.gd` | `TProjectInput` (no UI): reads, validates and writes the project's input defaults |
 | `app/services/t_project_service.gd` | `TProjectService` (no UI) |
-| `app/services/t_app_settings.gd` | `TAppSettings`: `user://settings.cfg`, section `ui`, keys `theme_mode`, `scale` |
+| `app/services/t_app_settings.gd` | `TAppSettings`: `user://settings.cfg`, section `ui`, keys `theme_mode`, `scale`. The language is saved by `TLocale` (`TesseraApp.locale_path`, default `user://tessera_locale.cfg`) and applied with `TesseraApp.set_locale(code)` |
 | `app/modules/` | Module registry (below) |
 
 ### TProjectService

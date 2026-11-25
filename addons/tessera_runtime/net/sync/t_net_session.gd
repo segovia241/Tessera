@@ -43,6 +43,21 @@ const NAME_MAX_LENGTH := 24
 const APPEARANCE_MAX_LENGTH := 200
 const DEFAULT_NAME := "Player"
 
+const REASON_LEFT := "NET_REASON_LEFT"
+const REASON_HOST_DISCONNECTED := "NET_REASON_HOST_DISCONNECTED"
+const REASON_CONNECTION_LOST := "NET_REASON_CONNECTION_LOST"
+const REASON_COULD_NOT_CONNECT := "NET_REASON_COULD_NOT_CONNECT"
+const REASON_CONNECTION_TIMED_OUT := "NET_REASON_CONNECTION_TIMED_OUT"
+const REASON_HANDSHAKE_TIMED_OUT := "NET_REASON_HANDSHAKE_TIMED_OUT"
+const AUTH_REASONS: Dictionary[int, String] = {
+	AUTH_VERSION: "NET_REASON_VERSION",
+	AUTH_GAME: "NET_REASON_GAME",
+	AUTH_FULL: "NET_REASON_FULL",
+	AUTH_MALFORMED: "NET_REASON_MALFORMED",
+	AUTH_CLOSED: "NET_REASON_CLOSED",
+}
+const REASON_REJECTED := "NET_REASON_REJECTED"
+
 var game_id: String = ""
 var player_name: String = DEFAULT_NAME
 var player_appearance: String = ""
@@ -56,6 +71,7 @@ var state: int = IDLE
 var is_host: bool = false
 var dedicated: bool = false
 var tick: int = 0
+var last_reason: String = ""
 var packets_sent: int = 0
 var packets_received: int = 0
 var bytes_sent: int = 0
@@ -75,19 +91,12 @@ var _ping_packet := PackedByteArray([CHANNEL_SESSION, MSG_PING])
 var _expired: Array[int] = []
 
 
+static func reason_key(code: int) -> String:
+	return AUTH_REASONS.get(code, REASON_REJECTED)
+
+
 static func reason_text(code: int) -> String:
-	match code:
-		AUTH_VERSION:
-			return "protocol version mismatch"
-		AUTH_GAME:
-			return "different game"
-		AUTH_FULL:
-			return "session full"
-		AUTH_MALFORMED:
-			return "malformed handshake"
-		AUTH_CLOSED:
-			return "session closed to new players"
-	return "rejected"
+	return String(TranslationServer.translate(reason_key(code)))
 
 
 static func sanitize_name(text: String, fallback: String = DEFAULT_NAME) -> String:
@@ -145,7 +154,7 @@ func join(peer: MultiplayerPeer) -> Error:
 	return OK
 
 
-func leave(reason: String = "left") -> void:
+func leave(reason: String = REASON_LEFT) -> void:
 	if state == IDLE:
 		return
 	if _polling:
@@ -236,7 +245,7 @@ func poll() -> void:
 		_fail(reason)
 		return
 	if state == CONNECTING and connect_timeout_ticks > 0 and tick - _connect_tick > connect_timeout_ticks:
-		_fail("connection timed out")
+		_fail(REASON_CONNECTION_TIMED_OUT)
 		return
 	if state != ONLINE:
 		return
@@ -261,7 +270,7 @@ func poll() -> void:
 		if not _expired.is_empty():
 			if not is_host:
 				_expired.clear()
-				leave("connection lost")
+				leave(REASON_CONNECTION_LOST)
 				return
 			for id: int in _expired:
 				_drop_peer(id)
@@ -317,10 +326,12 @@ func _end(reason: String) -> void:
 	_pending_appearances.clear()
 	_last_heard.clear()
 	_kicks.clear()
+	last_reason = reason
+	var text: String = String(TranslationServer.translate(reason))
 	if was_online:
-		ended.emit(reason)
+		ended.emit(text)
 	else:
-		failed.emit(reason)
+		failed.emit(text)
 
 
 func _fail(reason: String) -> void:
@@ -411,7 +422,7 @@ func _on_auth(id: int, data: PackedByteArray) -> void:
 	if host_result == AUTH_OK:
 		api.complete_auth(AUTHORITY)
 	else:
-		_fail(reason_text(host_result))
+		_fail(reason_key(host_result))
 
 
 func _on_authentication_failed(id: int) -> void:
@@ -422,7 +433,7 @@ func _on_authentication_failed(id: int) -> void:
 		_last_heard.erase(id)
 		return
 	if id == AUTHORITY and state == CONNECTING:
-		_fail("handshake timed out")
+		_fail(REASON_HANDSHAKE_TIMED_OUT)
 
 
 func _on_peer_connected(id: int) -> void:
@@ -470,14 +481,14 @@ func _on_connected_to_server() -> void:
 
 func _on_connection_failed() -> void:
 	if state == CONNECTING:
-		_end("could not connect")
+		_end(REASON_COULD_NOT_CONNECT)
 
 
 func _on_server_disconnected() -> void:
 	if state == CONNECTING:
-		_end("could not connect")
+		_end(REASON_COULD_NOT_CONNECT)
 	elif state == ONLINE:
-		_end("host disconnected")
+		_end(REASON_HOST_DISCONNECTED)
 
 
 func _on_peer_packet(id: int, packet: PackedByteArray) -> void:

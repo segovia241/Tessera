@@ -52,8 +52,10 @@ the session tick counter, polls the `SceneMultiplayer` and runs timeouts and pin
    forgotten, freeing its slot). `AUTH_OK` completes authentication; any other result is
    sent back and the peer is disconnected `KICK_DELAY_TICKS` (30) ticks later, so the reason
    arrives first. The client double-checks version and game id in the host's answer and fails with
-   `reason_text(result)` ("protocol version mismatch", "different game", "session full",
-   "malformed handshake", "session closed to new players").
+   the key `reason_key(result)` (`NET_REASON_VERSION`, `NET_REASON_GAME`, `NET_REASON_FULL`,
+   `NET_REASON_MALFORMED`, `NET_REASON_CLOSED`, else `NET_REASON_REJECTED`); `reason_text(result)`
+   is its translation ("protocol version mismatch", "different game", ...). Only the result code
+   travels; each peer translates it.
 4. **Online**: the host sends the newcomer `MSG_PEER_LIST`, tells everyone else `MSG_PEER_JOINED`
    and emits `player_joined`. The client emits `started` when `connected_to_server` fires.
 5. **Keepalive**: every `ping_interval_ticks` (60) the host pings each client and each client
@@ -62,11 +64,14 @@ the session tick counter, polls the `SceneMultiplayer` and runs timeouts and pin
    seconds = ticks / 60); `peer_timeout_ticks` (600) of silence drops a client on the host
    (`MSG_PEER_LEFT` to the others, `player_left`) or ends the session on a client
    ("connection lost").
-7. **End**: `leave()` closes the peer. A session that was online emits `ended(reason)`
-   ("left", "host disconnected", "connection lost"); one that never got online emits
-   `failed(reason)` ("could not connect", "connection timed out", "handshake timed out", or a
-   handshake reason). Endings that happen inside `SceneMultiplayer.poll()` are deferred to the end
-   of `poll()`.
+7. **End**: `leave(reason = REASON_LEFT)` closes the peer. Reasons are `runtime.csv` keys
+   (`REASON_LEFT`, `REASON_HOST_DISCONNECTED`, `REASON_CONNECTION_LOST`, `REASON_COULD_NOT_CONNECT`,
+   `REASON_CONNECTION_TIMED_OUT`, `REASON_HANDSHAKE_TIMED_OUT` or a handshake key). The key is kept
+   in `last_reason` and the signal carries its translation: a session that was online emits
+   `ended(text)` ("left", "host disconnected", "connection lost"); one that never got online emits
+   `failed(text)` ("could not connect", "connection timed out", "handshake timed out", or a
+   handshake reason). A reason that is not a key passes through unchanged. Endings that happen
+   inside `SceneMultiplayer.poll()` are deferred to the end of `poll()`.
 
 ### Player identity
 
@@ -212,8 +217,10 @@ answers `MSG_REFUSE` with the client's serial and `REFUSE_UNKNOWN_MAP`, spawns n
 room. As a safety net, a client still waiting `snapshot_timeout_ticks` (600, 0 disables it) after
 `MSG_ENTER` gives up on its own. Either way the client stops waiting, unpauses its player,
 disconnects from the world it tried to enter (`local_world()` becomes null, later world messages
-are ignored) and emits `enter_failed(map_id, reason)`: `refuse_text(code, map_id)` ("the host does
-not have the map res://maps/cave.tscn") or "the host did not send the map state in time". The
+are ignored) and emits `enter_failed(map_id, reason)` with translated text: the key
+`refuse_key(code)` (`NET_REFUSE_UNKNOWN_MAP`, `NET_REFUSE_NO_SPACE`, `NET_REFUSE_MAP`, formatted with
+`{map}`: "the host does not have the map res://maps/cave.tscn") or `NET_REASON_NO_MAP_STATE` ("the
+host did not send the map state in time"). The key is kept in `last_enter_failure`. The
 session itself stays online; `set_local` can try another map. `TesseraNetwork` turns
 `enter_failed` into `session_failed(reason)` (see below). A refusal or snapshot with an old serial
 is ignored.
@@ -272,7 +279,8 @@ player in the room. ENet adds its own headers and range-coder compression.
 | Member | Meaning |
 |---|---|
 | `peer: MultiplayerPeer` | the peer to give to `TNetSession.host` / `join`, once created |
-| `status: String`, `status_changed(text)` | human-readable progress and errors |
+| `status: String`, `status_changed(text)` | translated progress and errors |
+| `status_key: String`, `set_status_key(key, args = {})` | the `runtime.csv` key of `status` (empty for free text); sets `status` to the formatted translation |
 | `peer_created(peer)` | emitted when `peer` exists (synchronously for ENet, after the invite exchange for a WebRTC joiner) |
 | `kind() -> StringName` | `&"enet"`, `&"webrtc"` |
 | `is_available()`, `unavailable_reason()` | false and a reason when the platform lacks support |
@@ -429,7 +437,8 @@ API for the app or game UI:
 | `join_webrtc() -> Error`, `submit_code(code) -> Error` | paste a code (the joiner pastes the invite, the host pastes each answer) |
 | `webrtc_available() -> bool` | false without `webrtc-native` |
 | `start_with_peer(peer, hosting) -> Error` | any other `MultiplayerPeer` (loopback, relay) |
-| `leave(reason = "left")` | end the session and close the transport |
+| `leave(reason = TNetSession.REASON_LEFT)` | end the session and close the transport |
+| `last_reason: String` | key of the last ending or failure (`TNetSession.REASON_*`, a handshake key or an `enter_failed` key), to compare without depending on the language |
 | `is_online()`, `is_host()`, `local_addresses()`, `map_id()`, `remote_node(peer)` | queries |
 | `local_peer_id() -> int` | this peer's id while online (1 on the host), 0 offline |
 | `player_display_name(peer) -> String` | sanitized display name of any player, the local one included; `""` if unknown |
@@ -522,3 +531,15 @@ Run with `tests/run.sh test_net_sync test_net_transports`.
   module that receives it.
 - Name and appearance are fixed when joining; changing them needs a rejoin (or a module message).
   An appearance is only a path: every copy of the game must ship that sheet.
+
+## Text and translation
+
+Everything the network code shows to players is a `runtime.csv` key with the `NET_` prefix
+(`NET_REASON_*`, `NET_REFUSE_*`, `NET_ENET_*`, `NET_UPNP_*`, `NET_WEBRTC_*`, `NET_INVITE_*`,
+`NET_SESSION_*`), translated on the peer that shows it with `TranslationServer.translate(key)` and
+named placeholders (`{port}`, `{address}`, `{error}`, `{map}`). Nothing translated travels: the
+handshake result and `MSG_REFUSE` carry numeric codes and each peer turns them into its own
+language. The UPnP worker thread only picks the key; the text is built on the main thread when the
+result is collected. Player names (and the `"Player <id>"` fallback the host may send) are names,
+never translated. `TesseraNetwork` keeps its signals: they carry translated text, and
+`last_reason` / `transport.status_key` give the language-independent key. See `docs/dev/I18N.md`.

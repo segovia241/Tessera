@@ -72,3 +72,53 @@ CONTROLS_TOUCH_SIZE,Size,Tamaño
 CONTROLS_TOUCH_SIZE_L,L,G
 CONTROLS_TOUCH_SIZE_M,M,M
 CONTROLS_TOUCH_SIZE_S,S,P
+LOCALE_NATIVE_NAME,English,Español
+LOCALE_SYSTEM,System,Sistema
+NET_ENET_CONNECT_FAILED,could not connect to {address}:{port} ({error}),no se ha podido conectar a {address}:{port} ({error})
+NET_ENET_CONNECTING,connecting to {address}:{port},conectando con {address}:{port}
+NET_ENET_HOST_FAILED,could not open UDP port {port} ({error}),no se ha podido abrir el puerto UDP {port} ({error})
+NET_ENET_HOSTING,hosting on UDP port {port},alojando la partida en el puerto UDP {port}
+NET_ENET_NO_ADDRESS,no address,falta la dirección
+NET_INVITE_INVALID,that code is not valid,ese código no es válido
+NET_REASON_CLOSED,session closed to new players,la sesión no admite más jugadores
+NET_REASON_CONNECTION_LOST,connection lost,se ha perdido la conexión
+NET_REASON_CONNECTION_TIMED_OUT,connection timed out,se ha agotado el tiempo de conexión
+NET_REASON_COULD_NOT_CONNECT,could not connect,no se ha podido conectar
+NET_REASON_FULL,session full,la sesión está llena
+NET_REASON_GAME,different game,es otro juego
+NET_REASON_HANDSHAKE_TIMED_OUT,handshake timed out,el anfitrión no ha completado la conexión a tiempo
+NET_REASON_HOST_DISCONNECTED,host disconnected,el anfitrión se ha desconectado
+NET_REASON_LEFT,left,has salido
+NET_REASON_MALFORMED,malformed handshake,datos de conexión no válidos
+NET_REASON_NO_MAP_STATE,the host did not send the map state in time,el anfitrión no ha enviado el estado del mapa a tiempo
+NET_REASON_REJECTED,rejected,rechazado
+NET_REASON_VERSION,protocol version mismatch,las versiones del protocolo no coinciden
+NET_REFUSE_MAP,the host refused the map {map},el anfitrión ha rechazado el mapa {map}
+NET_REFUSE_NO_SPACE,there is no free place to stand on the map {map},no hay ningún sitio libre en el mapa {map}
+NET_REFUSE_UNKNOWN_MAP,the host does not have the map {map},el anfitrión no tiene el mapa {map}
+NET_SESSION_START_FAILED,could not start the session ({error}),no se ha podido iniciar la sesión ({error})
+NET_UPNP_ASKING,asking the router to open UDP port {port},pidiendo al router que abra el puerto UDP {port}
+NET_UPNP_CGNAT,"port opened, but the router's own address {address} is private (carrier-grade NAT): internet players cannot reach it directly","puerto abierto, pero la dirección del propio router ({address}) es privada (CG-NAT): los jugadores de internet no pueden llegar a ella directamente"
+NET_UPNP_NO_PUBLIC,"UDP port {port} open, but the router did not tell its public address","puerto UDP {port} abierto, pero el router no ha indicado su dirección pública"
+NET_UPNP_NO_ROUTER,no UPnP router answered; forward UDP port {port} by hand,ningún router UPnP ha respondido; redirige el puerto UDP {port} a mano
+NET_UPNP_NOT_ALLOWED,the router does not allow UPnP; forward UDP port {port} by hand,el router no permite UPnP; redirige el puerto UDP {port} a mano
+NET_UPNP_OPEN,UDP port {port} open; players join {address}:{port},puerto UDP {port} abierto; los jugadores se unen a {address}:{port}
+NET_UPNP_REFUSED,the router refused to open UDP port {port}; forward it by hand,el router se ha negado a abrir el puerto UDP {port}; redirígelo a mano
+NET_UPNP_TIMEOUT,the router did not answer in time; forward UDP port {port} by hand,el router no ha respondido a tiempo; redirige el puerto UDP {port} a mano
+NET_WEBRTC_ALREADY_JOINING,already joining,ya te estás uniendo
+NET_WEBRTC_ANSWER_READY,answer code ready; send it to the host,código de respuesta listo; envíaselo al anfitrión
+NET_WEBRTC_CONNECTING_PLAYER,connecting to the player,conectando con el jugador
+NET_WEBRTC_CREATE_FAILED,could not create a WebRTC connection,no se ha podido crear una conexión WebRTC
+NET_WEBRTC_EXPECTED_ANSWER,"paste the player's answer code, not an invite code","pega el código de respuesta del jugador, no un código de invitación"
+NET_WEBRTC_EXPECTED_INVITE,"paste the host's invite code, not an answer code","pega el código de invitación del anfitrión, no un código de respuesta"
+NET_WEBRTC_HOSTING,hosting with WebRTC; create an invite for each player,alojando la partida con WebRTC; crea una invitación para cada jugador
+NET_WEBRTC_INVITE_READY,invite code ready,código de invitación listo
+NET_WEBRTC_NAT_FAILED,a WebRTC connection failed (NAT traversal did not work),ha fallado una conexión WebRTC (no se ha podido atravesar el NAT)
+NET_WEBRTC_OTHER_GAME,that code is for another game,ese código es de otro juego
+NET_WEBRTC_PASTE_INVITE,paste the host's invite code,pega el código de invitación del anfitrión
+NET_WEBRTC_PREPARING_ANSWER,preparing the answer code,preparando el código de respuesta
+NET_WEBRTC_PREPARING_INVITE,preparing an invite code,preparando un código de invitación
+NET_WEBRTC_START_FAILED,could not start WebRTC,no se ha podido iniciar WebRTC
+NET_WEBRTC_START_FAILED_ERROR,could not start WebRTC ({error}),no se ha podido iniciar WebRTC ({error})
+NET_WEBRTC_UNAVAILABLE,WebRTC needs the webrtc-native GDExtension in the game's addons folder (see docs/user/MULTIPLAYER.md),WebRTC necesita la GDExtension webrtc-native en la carpeta addons del juego (consulta docs/user/MULTIPLAYER.md)
+NET_WEBRTC_UNKNOWN_ANSWER,that answer does not match an open invite,esa respuesta no corresponde a ninguna invitación abierta

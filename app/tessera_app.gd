@@ -8,6 +8,7 @@ signal screen_changed(screen: TScreen)
 
 var registry_path: String = TProjectService.DEFAULT_REGISTRY
 var settings_path: String = TAppSettings.DEFAULT_PATH
+var locale_path: String = TLocale.DEFAULT_PATH
 var modules_dir: String = TModuleRegistry.DEFAULT_DIR
 var projects_dir: String = ""
 var exports_dir: String = ""
@@ -25,6 +26,8 @@ var _stack: Array[TScreen] = []
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	TLocale.user_path = locale_path
+	TLocale.load_user()
 	if service == null:
 		service = TProjectService.new(registry_path)
 	if settings == null:
@@ -71,6 +74,10 @@ func set_theme_mode(mode: StringName) -> void:
 	apply_settings()
 
 
+func set_locale(code: String) -> void:
+	TLocale.set_locale(code)
+
+
 func set_ui_scale(value: float) -> void:
 	settings.ui_scale = value
 	settings.save()
@@ -104,7 +111,7 @@ func pop_screen() -> void:
 
 func open_project(path: String) -> void:
 	if not TProjectService.is_project_dir(path):
-		TToast.show_message(self, "This project folder is missing.", TToast.KIND_ERROR)
+		TToast.show_message(self, tr("APP_PROJECT_MISSING"), TToast.KIND_ERROR)
 		return
 	var info := service.register(path)
 	push_screen(TEditorScreen.new(self, info))

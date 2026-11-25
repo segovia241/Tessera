@@ -71,7 +71,7 @@ func set_message(value: String) -> void:
 	message = value
 	_message_label.text = value
 	_message_label.visible = not value.is_empty()
-	_message_label.custom_minimum_size.x = minf(360.0, maxf(200.0, value.length() * 7.5))
+	_message_label.custom_minimum_size.x = minf(360.0, maxf(200.0, tr(value).length() * 7.5))
 
 
 func set_action_text(value: String) -> void:
@@ -83,3 +83,5 @@ func set_action_text(value: String) -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_THEME_CHANGED and _icon != null:
 		_icon.self_modulate = get_theme_color(&"accent_text", TTokens.COLORS_TYPE)
+	elif what == NOTIFICATION_TRANSLATION_CHANGED and _message_label != null:
+		set_message(message)

@@ -44,13 +44,13 @@ func host(p_port: int = DEFAULT_PORT, max_clients: int = 16, bind_address: Strin
 	var err: Error = _enet.create_server(p_port, max_clients)
 	if err != OK:
 		_enet = null
-		set_status("could not open UDP port %d (%s)" % [p_port, error_string(err)])
+		set_status_key("NET_ENET_HOST_FAILED", {"port": p_port, "error": error_string(err)})
 		return err
 	port = p_port
 	_configure_host()
 	_enet.peer_connected.connect(_on_enet_peer_connected)
 	peer = _enet
-	set_status("hosting on UDP port %d" % port)
+	set_status_key("NET_ENET_HOSTING", {"port": port})
 	peer_created.emit(peer)
 	if use_upnp:
 		start_upnp()
@@ -62,13 +62,13 @@ func join(address: String, p_port: int = DEFAULT_PORT) -> Error:
 	var parsed: Array = parse_address(address, p_port)
 	var host_name: String = parsed[0]
 	if host_name.is_empty():
-		set_status("no address")
+		set_status_key("NET_ENET_NO_ADDRESS")
 		return ERR_INVALID_PARAMETER
 	_enet = ENetMultiplayerPeer.new()
 	var err: Error = _enet.create_client(host_name, parsed[1])
 	if err != OK:
 		_enet = null
-		set_status("could not connect to %s:%d (%s)" % [host_name, parsed[1], error_string(err)])
+		set_status_key("NET_ENET_CONNECT_FAILED", {"address": host_name, "port": parsed[1], "error": error_string(err)})
 		return err
 	port = parsed[1]
 	_configure_host()
@@ -76,7 +76,7 @@ func join(address: String, p_port: int = DEFAULT_PORT) -> Error:
 	if server != null:
 		server.set_timeout(32, peer_timeout_ms / 2, peer_timeout_ms)
 	peer = _enet
-	set_status("connecting to %s:%d" % [host_name, port])
+	set_status_key("NET_ENET_CONNECTING", {"address": host_name, "port": port})
 	peer_created.emit(peer)
 	return OK
 
@@ -88,7 +88,7 @@ func start_upnp() -> void:
 	var gen: int = _next_generation()
 	upnp_busy = true
 	_deadline = Time.get_ticks_msec() + upnp_deadline_ms
-	set_status("asking the router to open UDP port %d" % port)
+	set_status_key("NET_UPNP_ASKING", {"port": port})
 	var mapper: TNetPortMapper = port_mapper if port_mapper != null else TNetUpnpPortMapper.new()
 	var thread := Thread.new()
 	_workers[gen] = thread
@@ -102,7 +102,7 @@ func poll() -> void:
 	if upnp_busy and Time.get_ticks_msec() > _deadline:
 		_next_generation()
 		upnp_busy = false
-		_finish_upnp(false, "", "the router did not answer in time; forward UDP port %d by hand" % port)
+		_finish_upnp(false, "", "NET_UPNP_TIMEOUT", {"port": port})
 	for i: int in range(_cleanups.size() - 1, -1, -1):
 		if not _cleanups[i].is_alive():
 			_cleanups[i].wait_to_finish()
@@ -178,20 +178,20 @@ func _upnp_work(mapper: TNetPortMapper, gen: int, p_port: int, timeout_ms: int) 
 	var message: String = ""
 	var found: int = mapper.discover(timeout_ms)
 	if found == TNetPortMapper.NO_ROUTER:
-		message = "no UPnP router answered; forward UDP port %d by hand" % p_port
+		message = "NET_UPNP_NO_ROUTER"
 	elif found != TNetPortMapper.FOUND:
-		message = "the router does not allow UPnP; forward UDP port %d by hand" % p_port
+		message = "NET_UPNP_NOT_ALLOWED"
 	else:
 		mapped = mapper.add_mapping(p_port, UPNP_DESCRIPTION)
 		ip = mapper.external_address() if mapped else ""
 		if not mapped:
-			message = "the router refused to open UDP port %d; forward it by hand" % p_port
+			message = "NET_UPNP_REFUSED"
 		elif is_private_address(ip):
-			message = "port opened, but the router's own address %s is private (carrier-grade NAT): internet players cannot reach it directly" % ip
+			message = "NET_UPNP_CGNAT"
 		elif ip.is_empty():
-			message = "UDP port %d open, but the router did not tell its public address" % p_port
+			message = "NET_UPNP_NO_PUBLIC"
 		else:
-			message = "UDP port %d open; players join %s:%d" % [p_port, ip, p_port]
+			message = "NET_UPNP_OPEN"
 	_mutex.lock()
 	var stale: bool = gen != _generation
 	_mutex.unlock()
@@ -224,16 +224,16 @@ func _collect_upnp_results() -> void:
 			if mapped:
 				_mapper = r["mapper"]
 				_mapped_port = r["port"]
-			_finish_upnp(mapped, r["ip"], r["message"])
+			_finish_upnp(mapped, r["ip"], r["message"], {"port": r["port"], "address": r["ip"]})
 		elif mapped:
 			_start_cleanup(r["mapper"], r["port"])
 
 
-func _finish_upnp(mapped: bool, ip: String, message: String) -> void:
+func _finish_upnp(mapped: bool, ip: String, key: String, args: Dictionary) -> void:
 	upnp_mapped = mapped
 	public_address = ip
-	set_status(message)
-	upnp_finished.emit(mapped, ip, message)
+	set_status_key(key, args)
+	upnp_finished.emit(mapped, ip, status)
 
 
 func _next_generation() -> int:

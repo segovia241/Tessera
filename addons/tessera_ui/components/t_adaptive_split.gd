@@ -38,7 +38,7 @@ func _init() -> void:
 	_handle.theme_type_variation = TTokens.FLAT_BUTTON
 	_handle.icon = TIcons.texture(&"chevron_down")
 	_handle.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_handle.tooltip_text = "Hide panel"
+	_handle.tooltip_text = "UI_HIDE_PANEL"
 	_handle.custom_minimum_size.y = 32
 	_handle.pressed.connect(set_side_open.bind(false))
 	column.add_child(_handle)

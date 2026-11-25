@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://binw7m1jd0rmj"
+
+[deps]
+
+files=["res://addons/tessera_runtime/i18n/runtime.en.translation", "res://addons/tessera_runtime/i18n/runtime.es.translation"]
+
+source_file="res://addons/tessera_runtime/i18n/runtime.csv"
+dest_files=["res://addons/tessera_runtime/i18n/runtime.en.translation", "res://addons/tessera_runtime/i18n/runtime.es.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

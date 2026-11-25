@@ -4,8 +4,8 @@ extends TScreen
 ## sheet on phones. Module tabs from [TModuleRegistry] are appended to the panel tabs.
 
 const BUILTIN_TABS: Array[Dictionary] = [
-	{"id": &"tiles", "title": "Tiles", "icon": &"grid"},
-	{"id": &"layers", "title": "Layers", "icon": &"layers"},
+	{"id": &"tiles", "title": "APP_EDITOR_TAB_TILES", "icon": &"grid"},
+	{"id": &"layers", "title": "APP_EDITOR_TAB_LAYERS", "icon": &"layers"},
 ]
 
 var project: Dictionary = {}
@@ -26,16 +26,16 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 	add_child(column)
 	app_bar = TAppBar.new()
 	app_bar.show_back = true
-	app_bar.title = String(project.get("name", "Project"))
+	app_bar.title = String(project.get("name", "APP_EDITOR_PROJECT"))
 	app_bar.subtitle = TUi.pretty_path(String(project.get("path", "")))
 	app_bar.back_pressed.connect(func() -> void: app.pop_screen())
-	var play := app_bar.add_action(&"play", "Play (coming soon)")
+	var play := app_bar.add_action(&"play", "APP_EDITOR_PLAY")
 	play.disabled = true
 	if not TProjectService.is_mobile():
-		app_bar.add_action(&"folder", "Show in file manager").pressed.connect(func() -> void:
+		app_bar.add_action(&"folder", "APP_EDITOR_SHOW_FOLDER").pressed.connect(func() -> void:
 			OS.shell_show_in_file_manager(String(project.get("path", ""))))
-	app_bar.add_action(&"gamepad", tr("APP_CONTROLS_OPEN")).pressed.connect(open_controls)
-	panel_toggle = app_bar.add_action(&"panel", "Toggle panel")
+	app_bar.add_action(&"gamepad", "APP_CONTROLS_OPEN").pressed.connect(open_controls)
+	panel_toggle = app_bar.add_action(&"panel", "APP_EDITOR_TOGGLE_PANEL")
 	column.add_child(app_bar)
 	split = TAdaptiveSplit.new()
 	split.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -46,11 +46,11 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 	split.main_area.add_child(map_canvas)
 	var empty := TEmptyState.new()
 	empty.icon_name = &"map"
-	empty.title = "No maps yet"
-	empty.message = "Maps you create for this project will show up here."
-	empty.action_text = "New map"
+	empty.title = "APP_EDITOR_NO_MAPS"
+	empty.message = "APP_EDITOR_NO_MAPS_MESSAGE"
+	empty.action_text = "APP_EDITOR_NEW_MAP"
 	empty.action_pressed.connect(func() -> void:
-		TToast.show_message(self, "The map editor is coming soon."))
+		TToast.show_message(self, tr("APP_EDITOR_MAP_SOON")))
 	map_canvas.add_child(empty)
 	tab_entries.assign(BUILTIN_TABS)
 	if app != null and app.modules != null:
@@ -81,7 +81,7 @@ func _show_tab(index: int) -> void:
 		var empty := TEmptyState.new()
 		empty.icon_name = StringName(entry.get("icon", &"tiles"))
 		empty.title = String(entry.get("title", ""))
-		empty.message = "Nothing here yet."
+		empty.message = "APP_EDITOR_NOTHING"
 		empty.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		panel = empty
 	_tab_body.add_child(panel)

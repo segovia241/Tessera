@@ -44,7 +44,7 @@ func is_available() -> bool:
 func unavailable_reason() -> String:
 	if is_supported():
 		return ""
-	return "WebRTC needs the webrtc-native GDExtension in the game's addons folder (see docs/user/MULTIPLAYER.md)"
+	return String(TranslationServer.translate("NET_WEBRTC_UNAVAILABLE"))
 
 
 func set_signaling(p_signaling: TNetSignaling) -> void:
@@ -70,7 +70,7 @@ func ice_configuration() -> Dictionary:
 
 func host() -> Error:
 	if not is_supported():
-		set_status(unavailable_reason())
+		set_status_key("NET_WEBRTC_UNAVAILABLE")
 		return ERR_UNAVAILABLE
 	close()
 	is_host = true
@@ -78,10 +78,10 @@ func host() -> Error:
 	var err: Error = _rtc.create_server()
 	if err != OK:
 		_rtc = null
-		set_status("could not start WebRTC (%s)" % error_string(err))
+		set_status_key("NET_WEBRTC_START_FAILED_ERROR", {"error": error_string(err)})
 		return err
 	peer = _rtc
-	set_status("hosting with WebRTC; create an invite for each player")
+	set_status_key("NET_WEBRTC_HOSTING")
 	peer_created.emit(peer)
 	return OK
 
@@ -95,17 +95,17 @@ func invite() -> int:
 		return 0
 	_rtc.add_peer(conn, id)
 	conn.create_offer()
-	set_status("preparing an invite code")
+	set_status_key("NET_WEBRTC_PREPARING_INVITE")
 	return id
 
 
 func join() -> Error:
 	if not is_supported():
-		set_status(unavailable_reason())
+		set_status_key("NET_WEBRTC_UNAVAILABLE")
 		return ERR_UNAVAILABLE
 	close()
 	is_host = false
-	set_status("paste the host's invite code")
+	set_status_key("NET_WEBRTC_PASTE_INVITE")
 	return OK
 
 
@@ -145,7 +145,7 @@ func poll() -> void:
 					"sdp": p["sdp"],
 					"candidates": p["candidates"],
 				})
-			set_status("invite code ready" if is_host else "answer code ready; send it to the host")
+			set_status_key("NET_WEBRTC_INVITE_READY" if is_host else "NET_WEBRTC_ANSWER_READY")
 	if _done.is_empty():
 		return
 	for entry: int in _done:
@@ -154,7 +154,7 @@ func poll() -> void:
 		if entry < 0:
 			if is_host and _rtc != null and _rtc.has_peer(id):
 				_rtc.remove_peer(id)
-			set_status("a WebRTC connection failed (NAT traversal did not work)")
+			set_status_key("NET_WEBRTC_NAT_FAILED")
 	_done.clear()
 
 
@@ -177,7 +177,7 @@ func _new_peer_id() -> int:
 func _make_connection(id: int) -> WebRTCPeerConnection:
 	var conn := WebRTCPeerConnection.new()
 	if conn.initialize(ice_configuration()) != OK:
-		set_status("could not create a WebRTC connection")
+		set_status_key("NET_WEBRTC_CREATE_FAILED")
 		return null
 	conn.session_description_created.connect(_on_description.bind(id))
 	conn.ice_candidate_created.connect(_on_candidate.bind(id))
@@ -203,37 +203,37 @@ func _on_candidate(mid: String, index: int, candidate: String, id: int) -> void:
 func _on_blob(blob: Dictionary) -> void:
 	var game: String = blob.get("game", "")
 	if not game_id.is_empty() and not game.is_empty() and game != game_id:
-		set_status("that code is for another game")
+		set_status_key("NET_WEBRTC_OTHER_GAME")
 		return
 	var id: int = blob.get("peer_id", 0)
 	var type: String = blob.get("type", "")
 	if is_host:
 		if type != "answer":
-			set_status("paste the player's answer code, not an invite code")
+			set_status_key("NET_WEBRTC_EXPECTED_ANSWER")
 			return
 		var p: Dictionary = _pending.get(id, {})
 		if p.is_empty():
-			set_status("that answer does not match an open invite")
+			set_status_key("NET_WEBRTC_UNKNOWN_ANSWER")
 			return
 		var conn: WebRTCPeerConnection = p["conn"]
 		conn.set_remote_description("answer", blob["sdp"])
 		for c: Array in blob.get("candidates", []):
 			conn.add_ice_candidate(c[0], c[1], c[2])
-		set_status("connecting to the player")
+		set_status_key("NET_WEBRTC_CONNECTING_PLAYER")
 		return
 	if type != "offer":
-		set_status("paste the host's invite code, not an answer code")
+		set_status_key("NET_WEBRTC_EXPECTED_INVITE")
 		return
 	if _rtc != null:
-		set_status("already joining")
+		set_status_key("NET_WEBRTC_ALREADY_JOINING")
 		return
 	if not is_supported():
-		set_status(unavailable_reason())
+		set_status_key("NET_WEBRTC_UNAVAILABLE")
 		return
 	_rtc = WebRTCMultiplayerPeer.new()
 	if _rtc.create_client(id) != OK:
 		_rtc = null
-		set_status("could not start WebRTC")
+		set_status_key("NET_WEBRTC_START_FAILED")
 		return
 	var conn: WebRTCPeerConnection = _make_connection(TNetSession.AUTHORITY)
 	if conn == null:
@@ -244,5 +244,5 @@ func _on_blob(blob: Dictionary) -> void:
 	for c: Array in blob.get("candidates", []):
 		conn.add_ice_candidate(c[0], c[1], c[2])
 	peer = _rtc
-	set_status("preparing the answer code")
+	set_status_key("NET_WEBRTC_PREPARING_ANSWER")
 	peer_created.emit(peer)

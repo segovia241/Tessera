@@ -13,38 +13,38 @@ var create_button: Button
 var service: TProjectService
 var template_ids: Array[StringName] = [BASE_TEMPLATE_ID]
 var _template_caption: Label
-var _template_descriptions: Array[String] = ["An empty grid RPG with the Tessera runtime."]
+var _template_descriptions: Array[String] = ["APP_NEW_TEMPLATE_BASIC_HINT"]
 var _preview: Label
 
 
 func _init(p_service: TProjectService = null, default_dir: String = "", templates: Array[Dictionary] = []) -> void:
 	super()
 	service = p_service if p_service != null else TProjectService.new()
-	title = "New project"
+	title = "APP_PROJECTS_NEW"
 	name_field = TTextField.new()
-	name_field.label_text = "Project name"
-	name_field.placeholder = "My RPG"
-	name_field.text = _unique_name("My RPG", default_dir)
+	name_field.label_text = "APP_NEW_NAME"
+	name_field.placeholder = "APP_NEW_DEFAULT_NAME"
+	name_field.text = _unique_name(tr("APP_NEW_DEFAULT_NAME"), default_dir)
 	name_field.text_changed.connect(_on_changed.unbind(1))
 	name_field.text_submitted.connect(_on_submit.unbind(1))
 	content.add_child(name_field)
 	folder_field = TTextField.new()
-	folder_field.label_text = "Location"
+	folder_field.label_text = "APP_NEW_LOCATION"
 	folder_field.text = default_dir
 	folder_field.text_changed.connect(_on_changed.unbind(1))
 	if not TProjectService.is_mobile():
-		var browse := TIconButton.new(&"folder", "Choose folder")
+		var browse := TIconButton.new(&"folder", "APP_NEW_CHOOSE_FOLDER")
 		browse.theme_type_variation = TTokens.ICON_BUTTON
 		browse.pressed.connect(_browse)
 		folder_field.add_trailing(browse)
 	content.add_child(folder_field)
 	if not templates.is_empty():
 		var box := TUi.vbox(6)
-		box.add_child(TUi.label("Template", TTokens.FIELD_LABEL))
-		var names := PackedStringArray(["Basic RPG"])
+		box.add_child(TUi.label("APP_NEW_TEMPLATE", TTokens.FIELD_LABEL))
+		var names := PackedStringArray(["APP_NEW_TEMPLATE_BASIC"])
 		for t: Dictionary in templates:
 			template_ids.append(StringName(t.get("id", "")))
-			names.append(String(t.get("name", "Template")))
+			names.append(String(t.get("name", "APP_NEW_TEMPLATE")))
 			_template_descriptions.append(String(t.get("description", "")))
 		template_picker = TSegmented.new()
 		template_picker.options = names
@@ -55,8 +55,8 @@ func _init(p_service: TProjectService = null, default_dir: String = "", template
 		content.add_child(box)
 	_preview = TUi.wrapped_label("", TTokens.CAPTION)
 	content.add_child(_preview)
-	add_action("Cancel", TTokens.FLAT_BUTTON, true)
-	create_button = add_action("Create project", TTokens.PRIMARY_BUTTON)
+	add_action("UI_CANCEL", TTokens.FLAT_BUTTON, true)
+	create_button = add_action("APP_PROJECTS_CREATE", TTokens.PRIMARY_BUTTON)
 	create_button.pressed.connect(_on_submit)
 	initial_focus = name_field.line_edit
 	_on_changed()
@@ -86,7 +86,7 @@ func _on_changed() -> void:
 	if project_name.is_empty() or folder_field.text.strip_edges().is_empty():
 		_preview.text = ""
 	else:
-		_preview.text = "Will be created in " + TUi.pretty_path(service.destination_for(project_name, folder_field.text.strip_edges()))
+		_preview.text = tr("APP_NEW_PREVIEW").format({"path": TUi.pretty_path(service.destination_for(project_name, folder_field.text.strip_edges()))})
 
 
 func validate() -> bool:
@@ -108,7 +108,7 @@ func _browse() -> void:
 	picker.file_mode = FileDialog.FILE_MODE_OPEN_DIR
 	picker.access = FileDialog.ACCESS_FILESYSTEM
 	picker.use_native_dialog = true
-	picker.title = "Choose where to create the project"
+	picker.title = tr("APP_NEW_PICK_TITLE")
 	var start := folder_field.text.strip_edges()
 	if DirAccess.dir_exists_absolute(start):
 		picker.current_dir = start

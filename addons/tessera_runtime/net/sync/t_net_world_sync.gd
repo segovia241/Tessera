@@ -71,6 +71,7 @@ var replicate_npcs: bool = true
 var spawn_search_radius: int = 8
 var map_loader: Callable
 var snapshot_timeout_ticks: int = 600
+var last_enter_failure: String = ""
 var player_speeds: PackedInt32Array = DEFAULT_PLAYER_SPEEDS.duplicate()
 var max_held_intents: int = 4
 var room_keep_ticks: int = 1800
@@ -214,13 +215,17 @@ func set_local(world: TWorld, p_map_id: String, actor: TActor) -> void:
 		_set_local_client(world, p_map_id, actor)
 
 
-static func refuse_text(code: int, p_map_id: String) -> String:
+static func refuse_key(code: int) -> String:
 	match code:
 		REFUSE_UNKNOWN_MAP:
-			return "the host does not have the map %s" % p_map_id
+			return "NET_REFUSE_UNKNOWN_MAP"
 		REFUSE_NO_SPACE:
-			return "there is no free place to stand on the map %s" % p_map_id
-	return "the host refused the map %s" % p_map_id
+			return "NET_REFUSE_NO_SPACE"
+	return "NET_REFUSE_MAP"
+
+
+static func refuse_text(code: int, p_map_id: String) -> String:
+	return String(TranslationServer.translate(refuse_key(code))).format({"map": p_map_id})
 
 
 func set_entry_points(p_map_id: String, cells: Array[Vector2i]) -> void:
@@ -250,7 +255,7 @@ func pre_tick() -> void:
 	if not is_authority():
 		if _waiting and snapshot_timeout_ticks > 0 and session.is_online() \
 				and session.tick - _wait_start > snapshot_timeout_ticks:
-			_abandon_enter("the host did not send the map state in time")
+			_abandon_enter("NET_REASON_NO_MAP_STATE")
 		return
 	if not _intent_queue.is_empty():
 		_process_intents()
@@ -557,7 +562,7 @@ func _on_packet(from: int, packet: PackedByteArray) -> void:
 				_on_face(packet)
 		MSG_REFUSE:
 			if _waiting and packet.size() >= SIZE_REFUSE and packet[2] == _serial:
-				_abandon_enter(refuse_text(packet[3], _map_id))
+				_abandon_enter(refuse_key(packet[3]), {"map": _map_id})
 		MSG_STEP:
 			if not _waiting and packet.size() >= SIZE_STEP:
 				var actor: TActor = _remote.get(packet.decode_u32(2))
@@ -673,8 +678,9 @@ func _on_snapshot(packet: PackedByteArray) -> void:
 	entered_map.emit(_map_id)
 
 
-func _abandon_enter(reason: String) -> void:
+func _abandon_enter(reason_key: String, args: Dictionary = {}) -> void:
 	var failed_map: String = _map_id
+	last_enter_failure = reason_key
 	_waiting = false
 	if _world != null and _world.step_started.is_connected(_on_local_step):
 		_world.step_started.disconnect(_on_local_step)
@@ -684,7 +690,7 @@ func _abandon_enter(reason: String) -> void:
 	_world = null
 	_local_actor = null
 	_map_id = ""
-	enter_failed.emit(failed_map, reason)
+	enter_failed.emit(failed_map, String(TranslationServer.translate(reason_key)).format(args))
 
 
 func _on_reject(packet: PackedByteArray) -> void:

@@ -148,6 +148,10 @@ Object(InputEventJoypadMotion,"resource_local_to_scene":false,"resource_name":""
 
 pointing/emulate_touch_from_mouse=true
 
+[internationalization]
+
+locale/translations=PackedStringArray("res://addons/tessera_runtime/i18n/runtime.en.translation", "res://addons/tessera_runtime/i18n/runtime.es.translation", "res://i18n/game.en.translation", "res://i18n/game.es.translation")
+
 [physics]
 
 common/physics_ticks_per_second=60

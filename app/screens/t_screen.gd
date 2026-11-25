@@ -19,5 +19,14 @@ func on_shown() -> void:
 	pass
 
 
+func retranslate() -> void:
+	pass
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		retranslate()
+
+
 func is_phone() -> bool:
 	return size.x < TTokens.PHONE_MAX_WIDTH

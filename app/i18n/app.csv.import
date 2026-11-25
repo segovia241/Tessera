@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://c1ihepsc2r0ya"
+
+[deps]
+
+files=["res://app/i18n/app.en.translation", "res://app/i18n/app.es.translation"]
+
+source_file="res://app/i18n/app.csv"
+dest_files=["res://app/i18n/app.en.translation", "res://app/i18n/app.es.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true
