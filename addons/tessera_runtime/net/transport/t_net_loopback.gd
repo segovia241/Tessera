@@ -1,13 +1,22 @@
 class_name TNetLoopback
 extends RefCounted
 ## In-memory network for tests and offline play. Peers created from one hub exchange packets with a
-## latency counted in hub ticks: call advance() once per game tick. Clients talk only to the server
-## (peer 1), like every Tessera transport.
+## latency counted in hub ticks, plus an optional random jitter that never reorders the packets
+## between two peers: call advance() once per game tick. Clients talk only to the server (peer 1),
+## like every Tessera transport.
 
 var latency: int = 0
+var jitter: int = 0
 var tick: int = 0
 
 var _peers: Dictionary[int, TNetLoopbackPeer] = {}
+var _rng := RandomNumberGenerator.new()
+var _last_due: Dictionary[int, int] = {}
+
+
+func set_jitter(ticks: int, rng_seed: int = 0) -> void:
+	jitter = maxi(ticks, 0)
+	_rng.seed = rng_seed
 
 
 func create_server() -> TNetLoopbackPeer:
@@ -42,16 +51,28 @@ func deliver(from: int, to: int, packet: PackedByteArray, channel: int, mode: in
 	var target: TNetLoopbackPeer = _peers.get(to)
 	if target == null or target.is_closed():
 		return
-	target.schedule_packet(tick + latency, from, packet, channel, mode)
+	target.schedule_packet(_due(from, to), from, packet, channel, mode)
 
 
 func notify_disconnect(from: int, to: int) -> void:
 	var target: TNetLoopbackPeer = _peers.get(to)
 	if target != null and not target.is_closed():
-		target.schedule_event(tick + latency, TNetLoopbackPeer.EVENT_DISCONNECTED, from)
+		target.schedule_event(_due(from, to), TNetLoopbackPeer.EVENT_DISCONNECTED, from)
 
 
 func drop(peer_id: int) -> void:
 	var peer: TNetLoopbackPeer = _peers.get(peer_id)
 	if peer != null:
 		peer.cut()
+
+
+func _due(from: int, to: int) -> int:
+	var due: int = tick + latency
+	if jitter > 0:
+		due += _rng.randi_range(0, jitter)
+	var key: int = (from << 32) | to
+	var last: int = _last_due.get(key, 0)
+	if due < last:
+		due = last
+	_last_due[key] = due
+	return due

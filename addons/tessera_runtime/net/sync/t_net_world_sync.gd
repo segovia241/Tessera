@@ -30,10 +30,10 @@ const MSG_TURN := 12
 
 const SIZE_INTENT := 13
 const SIZE_STEP := 12
-const SIZE_REJECT := 12
+const SIZE_REJECT := 13
 const SIZE_SPAWN := 14
 const SIZE_LEAVE := 6
-const SIZE_PLACE := 12
+const SIZE_PLACE := 13
 const SIZE_REFUSE := 4
 const SIZE_FACE := 8
 const SIZE_TURN := 4
@@ -44,6 +44,8 @@ const DEFAULT_PLAYER_SPEEDS: PackedInt32Array = [TMotion.WALK_SLOW, TMotion.WALK
 	TMotion.JUMP_FAR, TMotion.HOP, TMotion.IN_PLACE_SLOW, TMotion.IN_PLACE, TMotion.IN_PLACE_FAST]
 
 const FLAG_SWIMMING := 1
+const ELEVATION_SHIFT := 4
+const ELEVATION_MASK := 0xF0
 
 const PLACE_PLAYER := 0
 const PLACE_ACTOR := 1
@@ -290,6 +292,7 @@ func teleport_actor(actor: TActor, cell: Vector2i, facing: int = TDir.NONE) -> v
 	_place_buf.encode_s16(7, actor.cell.x)
 	_place_buf.encode_s16(9, actor.cell.y)
 	_place_buf[11] = actor.facing
+	_place_buf[12] = state_flags(actor)
 	_broadcast_room(room, _place_buf, owner)
 
 
@@ -393,6 +396,7 @@ func _adopt_world(room: Room, world: TWorld) -> void:
 		var a := TActor.new(old_actor.cell if not old_actor.is_moving() else old_actor.motion_to, old_actor.facing)
 		a.size = old_actor.size
 		a.swimming = old_actor.swimming
+		a.elevation = old_actor.elevation
 		moved[peer] = a
 	for peer: int in room.players:
 		if peer != TNetSession.AUTHORITY:
@@ -530,7 +534,7 @@ func _set_local_client(world: TWorld, p_map_id: String, actor: TActor) -> void:
 	b.put_u8(actor.facing if actor != null else TDir.DOWN)
 	b.put_u8(actor.size.x if actor != null else 1)
 	b.put_u8(actor.size.y if actor != null else 1)
-	b.put_u8(FLAG_SWIMMING if actor != null and actor.swimming else 0)
+	b.put_u8(state_flags(actor) if actor != null else 0)
 	TNetCodec.put_str8(b, p_map_id)
 	session.send_to_authority(b.data_array)
 
@@ -591,6 +595,20 @@ func _is_remote(actor: TActor) -> bool:
 	return _remote_ids.has(actor.id)
 
 
+static func state_flags(actor: TActor) -> int:
+	var flags: int = FLAG_SWIMMING if actor.swimming else 0
+	return flags | (clampi(actor.elevation, 0, 15) << ELEVATION_SHIFT)
+
+
+func _apply_state(world: TWorld, actor: TActor, flags: int) -> void:
+	actor.swimming = (flags & FLAG_SWIMMING) != 0
+	if world.grid.elevation_at(actor.cell) != TMapGrid.ELEVATION_MULTI_LEVEL:
+		return
+	actor.elevation = (flags & ELEVATION_MASK) >> ELEVATION_SHIFT
+	if actor.elevation != TMapGrid.ELEVATION_TRANSITION:
+		actor.draw_elevation = actor.elevation
+
+
 func _apply_step(world: TWorld, actor: TActor, packet: PackedByteArray) -> void:
 	var from := Vector2i(packet.decode_s16(6), packet.decode_s16(8))
 	var dir: int = packet[10]
@@ -647,10 +665,10 @@ func _on_snapshot(packet: PackedByteArray) -> void:
 	_epoch = b.get_u8()
 	var cell := Vector2i(b.get_16(), b.get_16())
 	var facing: int = b.get_u8()
-	var swim: int = b.get_u8()
+	var state: int = b.get_u8()
 	if _local_actor != null:
-		_local_actor.swimming = (swim & FLAG_SWIMMING) != 0
 		_world.place_actor(_local_actor, cell, facing)
+		_apply_state(_world, _local_actor, state)
 	var players: int = b.get_u16()
 	for i: int in players:
 		var peer: int = b.get_u32()
@@ -700,6 +718,7 @@ func _on_reject(packet: PackedByteArray) -> void:
 	var flags: int = packet.decode_u16(10)
 	if _local_actor != null:
 		_world.place_actor(_local_actor, cell, facing)
+		_apply_state(_world, _local_actor, packet[12])
 	local_rejected.emit(cell, flags)
 
 
@@ -713,6 +732,7 @@ func _on_spawn(packet: PackedByteArray) -> void:
 	var existing: TActor = _remote.get(peer)
 	if existing != null:
 		_world.place_actor(existing, cell, facing)
+		_apply_state(_world, existing, packet[13])
 		return
 	_spawn_remote(peer, cell, facing, size, packet[13])
 
@@ -725,6 +745,7 @@ func _on_place(packet: PackedByteArray) -> void:
 	var actor: TActor = _remote.get(id) if kind == PLACE_PLAYER else _world.get_actor(id)
 	if actor != null and actor != _local_actor:
 		_world.place_actor(actor, cell, facing)
+		_apply_state(_world, actor, packet[12])
 
 
 func _spawn_remote(peer: int, cell: Vector2i, facing: int, size: Vector2i, flags: int) -> void:
@@ -732,8 +753,8 @@ func _spawn_remote(peer: int, cell: Vector2i, facing: int, size: Vector2i, flags
 		return
 	var a := TActor.new(cell, facing)
 	a.size = Vector2i(maxi(size.x, 1), maxi(size.y, 1))
-	a.swimming = (flags & FLAG_SWIMMING) != 0
 	_world.add_actor(a)
+	_apply_state(_world, a, flags)
 	_remote[peer] = a
 	_remote_ids[a.id] = peer
 	player_spawned.emit(peer, a, _world)
@@ -801,6 +822,8 @@ func _on_enter(peer: int, packet: PackedByteArray) -> void:
 	actor = TActor.new(spawn, facing if TDir.is_valid(facing) else TDir.DOWN)
 	actor.size = size
 	actor.swimming = (flags & FLAG_SWIMMING) != 0 and room.world.grid.is_water(spawn)
+	if spawn == cell and room.world.grid.elevation_at(spawn) == TMapGrid.ELEVATION_MULTI_LEVEL:
+		actor.elevation = (flags & ELEVATION_MASK) >> ELEVATION_SHIFT
 	room.world.add_actor(actor)
 	room.players[peer] = actor
 	room.owners[actor.id] = peer
@@ -830,7 +853,7 @@ func _send_spawn_to_room(room: Room, peer: int, actor: TActor) -> void:
 	_spawn_buf[10] = actor.facing
 	_spawn_buf[11] = actor.size.x
 	_spawn_buf[12] = actor.size.y
-	_spawn_buf[13] = FLAG_SWIMMING if actor.swimming else 0
+	_spawn_buf[13] = state_flags(actor)
 	_broadcast_room(room, _spawn_buf, peer)
 
 
@@ -849,7 +872,7 @@ func _send_snapshot(peer: int, room: Room) -> void:
 	b.put_16(own.x)
 	b.put_16(own.y)
 	b.put_u8(actor.facing)
-	b.put_u8(FLAG_SWIMMING if actor.swimming else 0)
+	b.put_u8(state_flags(actor))
 	b.put_u16(room.players.size() - 1)
 	for id: int in room.players:
 		if id == peer:
@@ -862,7 +885,7 @@ func _send_snapshot(peer: int, room: Room) -> void:
 		b.put_u8(p.facing)
 		b.put_u8(p.size.x)
 		b.put_u8(p.size.y)
-		b.put_u8(FLAG_SWIMMING if p.swimming else 0)
+		b.put_u8(state_flags(p))
 	var npcs: Array[TActor] = []
 	if replicate_npcs:
 		for a: TActor in room.world.get_actors():
@@ -985,6 +1008,7 @@ func _process_intent(peer: int, packet: PackedByteArray) -> bool:
 		room.world.cancel_motion(actor)
 	var r: int = room.world.check_step(actor, dir, speed)
 	if r != TCollision.NONE:
+		room.world.bump(actor, dir, r, TMotion.IN_PLACE_SLOW)
 		_reject(peer, actor, seq, r)
 		return true
 	intents_accepted += 1
@@ -1013,6 +1037,7 @@ func _send_reject(peer: int, actor: TActor, seq: int, flags: int) -> void:
 	_reject_buf.encode_s16(7, c.y)
 	_reject_buf[9] = actor.facing
 	_reject_buf.encode_u16(10, flags & 0xFFFF)
+	_reject_buf[12] = state_flags(actor)
 	session.send(peer, _reject_buf)
 
 

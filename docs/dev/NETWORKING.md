@@ -46,7 +46,8 @@ the session tick counter, polls the `SceneMultiplayer` and runs timeouts and pin
 3. **Handshake** (through `SceneMultiplayer.auth_callback`, before the peer counts as connected):
    - client → host: `u8 0x54, u16 PROTOCOL_VERSION, str8 game_id, str8 player_name, str8 appearance`;
    - host → client: `u8 0x54, u16 PROTOCOL_VERSION, str8 game_id, u8 result`.
-   `PROTOCOL_VERSION` is 2 (version 1 had no appearance).
+   `PROTOCOL_VERSION` is 3 (version 1 had no appearance; version 2 had no elevation in the state
+   flags and 12-byte `MSG_REJECT` / `MSG_PLACE`).
    The host checks, in order: header, protocol version, game id, `accept_new_players`,
    `max_players` (pending joins count; a pending join whose handshake times out or fails is
    forgotten, freeing its slot). `AUTH_OK` completes authentication; any other result is
@@ -152,9 +153,13 @@ included, so replicating that signal replicates everything an actor does.
    to every other player in that room. Receivers apply it with `force_step` after placing the
    actor on the origin cell if it is elsewhere; `force_step` completes a motion still in progress,
    so peers that lag behind converge.
-6. **Rejected**: the authority bumps the peer's epoch and sends `MSG_REJECT` (12 bytes) with the
-   new epoch, the sequence number, the authoritative cell, facing and the collision flags. The
-   client places its actor there (`place_actor`, rollback) and emits `local_rejected(cell, flags)`.
+6. **Rejected**: when `check_step` refused the step, the authority first plays the bump the player
+   would have played offline (`TWorld.bump`, `IN_PLACE_SLOW`, facing the refused direction), which
+   the others receive as an in-place `MSG_STEP`. Then it bumps the peer's epoch and sends
+   `MSG_REJECT` (13 bytes) with the new epoch, the sequence number, the authoritative cell, facing,
+   the collision flags and the state flags. The client places its actor there (`place_actor`,
+   rollback), restores swimming and the bridge elevation from the state flags and emits
+   `local_rejected(cell, flags)`.
    Intents already in flight carry the old epoch and are ignored, so one reject undoes a whole run
    of optimistic steps. The other players never saw the rejected steps.
 
@@ -258,14 +263,19 @@ into buffers allocated once in `TNetWorldSync._init`, so steady-state play alloc
 | `MSG_SPAWN` (4) | A→C | 14 | `u32 peer, s16 x, s16 y, u8 facing, u8 size_x, u8 size_y, u8 flags` |
 | `MSG_STEP` (5) | A→C | 12 | `u32 peer, s16 from_x, s16 from_y, u8 dir, u8 speed` |
 | `MSG_ACTOR_STEP` (6) | A→C | 12 | `u32 actor_id, s16 from_x, s16 from_y, u8 dir, u8 speed` |
-| `MSG_REJECT` (7) | A→C | 12 | `u8 epoch, u16 seq, s16 x, s16 y, u8 facing, u16 flags` |
+| `MSG_REJECT` (7) | A→C | 13 | `u8 epoch, u16 seq, s16 x, s16 y, u8 facing, u16 collision, u8 flags` |
 | `MSG_LEAVE` (8) | A→C | 6 | `u32 peer` |
-| `MSG_PLACE` (9) | A→C | 12 | `u8 kind (0 player, 1 actor), u32 id, s16 x, s16 y, u8 facing` |
+| `MSG_PLACE` (9) | A→C | 13 | `u8 kind (0 player, 1 actor), u32 id, s16 x, s16 y, u8 facing, u8 flags` |
 | `MSG_REFUSE` (10) | A→C | 4 | `u8 serial, u8 reason (1 unknown map, 2 no free cell)` |
 | `MSG_FACE` (11) | A→C | 8 | `u8 kind (0 player, 1 actor), u32 id, u8 facing` |
 | `MSG_TURN` (12) | C→A | 4 | `u8 epoch, u8 dir` |
 
-`flags` bit 0 is swimming. `dir` is a `TDir`, `speed` a `TMotion` id. `str8` is a one-byte length
+`flags` are the state flags (`TNetWorldSync.state_flags(actor)`): bit 0 is swimming, bits 4..7 the
+actor's elevation. A receiver takes the elevation only when the actor stands on a multi-level
+(bridge) cell, the only place where it cannot be derived from the map, so a late joiner sees a
+player on top of a bridge at the same elevation as the authority. `MSG_ENTER` sends the same
+flags; the authority keeps the claimed elevation only when the player spawns on the requested
+multi-level cell. `dir` is a `TDir`, `speed` a `TMotion` id. `str8` is a one-byte length
 and UTF-8 bytes (cut at 255), `str16` the same with a `u16` length (`TNetCodec`).
 
 Bandwidth: a walking player sends one 13-byte intent per tile (16 frames at walking speed, 8
@@ -289,6 +299,8 @@ player in the room. ENet adds its own headers and range-coder compression.
 
 `TNetLoopback` is not a transport but a hub that creates `TNetLoopbackPeer`s (a
 `MultiplayerPeerExtension`) with a latency in ticks; tests call `advance()` once per tick.
+`set_jitter(ticks, seed)` adds a seeded random delay of 0..ticks to every packet, never reordering
+the packets (or the disconnect) between two peers, like an ordered reliable channel.
 
 ### ENet
 
@@ -493,6 +505,16 @@ Without a UI, the node reads the user arguments after `--` once the map is ready
   handshake, enter validation (short packets, re-enter, footprint, swimming, no free cell),
   disallowed speeds, held intents and bursts, idle room reuse and expiry, client scripted turns
   and their order with steps, entry points on map change and on join).
+- `tests/net/test_net_collision.gd`: collisions between players, NPCs and the map across peers,
+  checking on every peer that the authority's state is reached, no actor overlaps and the
+  occupancy holds no ghost: player blocks player (host and guest, previous cell mid-step, bump
+  replicated, no rollback), contested free cells (guest over host, host over guest, guest against
+  guest: one winner, the loser bumps facing the cell), head-on swaps compared with an offline
+  world, players walking at each other under latency never passing, NPCs (visible blocker, NPC
+  taking a predicted cell, NPC blocked by a player, non-solid NPC, walk area), ledge jumps
+  (landing occupancy, occupied landing, landing taken on the authority), bridge elevation for
+  late joiners, swimming restored by a rollback, a fuzz of five players with latency and jitter,
+  and leaving or dropping mid-step.
 - `tests/net/test_net_transports.gd`: invite code round trip and rejection of garbage and wrong-type
   codes, WebRTC unavailable without the extension (skipped when it is installed), a real ENet
   host and client on 127.0.0.1 (handshake, one accepted step, leave) with UPnP off, the UPnP logic
@@ -520,7 +542,7 @@ Without a UI, the node reads the user arguments after `--` once the map is ready
   TESSERA_REAL_UPNP=1 TESSERA_TEST_IMPORT=1 tests/run.sh test_net_upnp_real
   ```
 
-Run with `tests/run.sh test_net_sync test_net_transports`.
+Run with `tests/run.sh test_net_sync test_net_transports test_net_collision`.
 
 ## Limits
 

@@ -13,7 +13,7 @@ signal ended(reason: String)
 signal player_joined(peer_id: int, player_name: String)
 signal player_left(peer_id: int)
 
-const PROTOCOL_VERSION := 2
+const PROTOCOL_VERSION := 3
 const MAGIC := 0x54
 const AUTHORITY := 1
 
