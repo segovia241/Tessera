@@ -122,6 +122,8 @@ and `DisplayServer.screen_get_scale()` elsewhere. It runs on start, on `size_cha
 | `app/screens/t_create_project_dialog.gd` | Name, location (folder picker on desktop), template picker when modules add templates |
 | `app/screens/t_editor_screen.gd`, `t_map_canvas.gd` | Placeholder editor: app bar, map area, side panel tabs (built-in plus module tabs) |
 | `app/screens/t_settings_screen.gd` | Theme (system/light/dark) and interface size |
+| `app/screens/t_project_controls_screen.gd` | `TProjectControlsScreen`: the open project's default controls (opened from the editor app bar) |
+| `app/services/t_project_input.gd` | `TProjectInput` (no UI): reads, validates and writes the project's input defaults |
 | `app/services/t_project_service.gd` | `TProjectService` (no UI) |
 | `app/services/t_app_settings.gd` | `TAppSettings`: `user://settings.cfg`, section `ui`, keys `theme_mode`, `scale` |
 | `app/modules/` | Module registry (below) |
@@ -157,6 +159,28 @@ and `DisplayServer.screen_get_scale()` elsewhere. It runs on start, on `size_cha
 - `export_zip(project, zip)` writes the project under a top folder named after it, without `.godot`.
   `default_zip_path` uses Downloads on desktop and `user://exports` on mobile.
 - `default_projects_dir()`: `Documents/TesseraProjects` on desktop, `user://projects` on Android/iOS.
+
+### Project controls page
+
+`TEditorScreen` has a gamepad action in its app bar (`open_controls()`) that pushes
+`TProjectControlsScreen`. It is a core page, not a module tab. Pages (`TSegmented`): Buttons
+(Keyboard / Gamepad, 24 rows with two slots and a reset icon), Game actions (two `OptionButton`s per
+action) and On-screen (a `CheckBox` per button in a `TAdaptiveGrid`). A slot opens a `TDialog` and the
+screen's `_input` captures the next key or joypad event (Escape cancels, Clear empties the slot); an
+input already used elsewhere is swapped. A toolbar at the bottom holds the status line, Revert and
+Save. Back with unsaved changes asks first.
+
+`TProjectInput` reads the game's `project.godot` with `ConfigFile`: the `pad_*` entries of `[input]`
+(missing ones fall back to the built-in `TInputBindings` defaults), `tessera/input/game_actions/*`
+(defaults from `TGameInput.default_buttons`) and `tessera/input/touch/visible_buttons`. It keeps
+events of other kinds and each deadzone. `validate()` rejects an input used by two buttons, a wrong
+kind, unknown buttons and invalid action names. `save()` writes `project.godot.tessera_tmp`, parses it
+back and renames it over the original, so the app never calls `ProjectSettings.save()`; actions are
+saved as `TPad` constant names. Strings use `APP_CONTROLS_*` keys in `app/i18n/app.csv`.
+
+Test: `tests/run.sh test_project_input` (round trip on a copy of the template under
+`~/.cache/tessera_tests`, unrelated keys preserved, refused saves leave the file untouched, the page
+at phone and desktop sizes, the app's own `project.godot` unchanged).
 
 ### App modules
 
@@ -205,6 +229,8 @@ touch target tall.
 | `ui/t_runtime_theme.gd` | `TRuntimeTheme` | Metrics and `Theme` for in-game menus; variations `MenuTitle`, `MenuSection`, `MenuHint`, `MenuError` (Label), `MenuPrimaryButton`, `MenuDangerButton` (Button) |
 | `ui/tessera_multiplayer_menu.gd` | `TesseraMultiplayerMenu` | `CanvasLayer` (layer 20) with the host / join menu over a `TesseraNetwork` |
 | `ui/tessera_name_tags.gd` | `TesseraNameTags` | Name labels above player characters |
+| `ui/tessera_controls_menu.gd` | `TesseraControlsMenu` | `CanvasLayer` (layer 21) where players rebind keys and gamepad inputs and set the on-screen controls |
+| `ui/t_controller_diagram.gd` | `TControllerDiagram` | Switch-style controller drawn with `_draw`; highlights a button, reports taps |
 
 ### Sizing
 
@@ -262,6 +288,42 @@ appearance is fixed for the session and `TesseraNetwork` sets the sheet before e
 `TesseraNameTags.find_network(node)` (search under the closest `TesseraMap`) is shared with the menu.
 
 Test: `tests/run.sh test_multiplayer_menu` (two maps hosting and joining over ENet on 127.0.0.1
+
+### TesseraControlsMenu
+
+- Same shell as the multiplayer menu: internal `Root` (`MOUSE_FILTER_IGNORE`), a top-left
+  `open_button` (`FOCUS_NONE`) and the `overlay` (scrim, panel up to 1.5 `max_width`). Opens with
+  the `pause` game action (`TGameInput.is_event_pressed` in `_unhandled_input`, + / Escape by
+  default) or the corner button; `ui_cancel` in `_input` closes it in one press (or cancels the open
+  prompt first). Opening locks the local player with `lock(menu)` and focuses the selected
+  button's first slot; closing unlocks and restores focus. L / ZL and R / ZR switch tabs.
+- Tabs Keyboard / Gamepad / Touch. The body is a `BoxContainer`: diagram beside the list when the
+  root is wider than tall, above it otherwise; the list scrolls with `follow_focus`. Each of the 24
+  rows has the button label, the game actions using it (from `TGameInput`, names through
+  `CONTROLS_ACTION_<NAME>` with a capitalized fallback) and two slot buttons. Footer: layout toggle
+  (Gamepad tab), `Reset <selected>`, `Reset all`. Focusing a slot selects its button (diagram
+  highlight); tapping the diagram focuses the row.
+- Capture: `start_capture(id, slot)` shows a modal prompt and starts a 5 s timer (a
+  `SceneTreeTimer`, never per-frame work). While capturing, every key / joypad event is consumed in
+  `_input` (`set_input_as_handled`), so nothing reaches `_unhandled_input` handlers of the game;
+  pointer events still reach the prompt's Cancel. Keyboard tab takes key presses, Gamepad tab joypad
+  buttons and axes past `AXIS_THRESHOLD` (0.6, stored as the sign). Escape (or `ui_cancel` from the
+  other device) cancels. `capture_event(event)` is the same entry for tests.
+- Conflicts come from `TInputBindings.conflicts`. Another button using the event opens a Swap /
+  Cancel prompt (focus trapped between the two); `confirm_swap()` gives the other button the slot's
+  old event, or clears it. The same event in this button's other slot just swaps the two slots.
+- Every change goes through `TInputBindings` (`bind`, `unbind`, `reset`, `reset_all`,
+  `joypad_layout`) and `save_user()` right away; `bindings` and `bindings.user_path` are injectable.
+- Touch options live in `touch_config_path` (`user://tessera_touch.cfg`, section `touch`, keys
+  `mode` 0 auto / 1 always / 2 never and `size` 0..2 for scales 0.75 / 1 / 1.35). They are applied to
+  the `TesseraTouchPad` (radii, margin, spacing scaled from the values found at start, then
+  `visible`). The project setting `tessera/input/touch/visible_buttons` (bit mask, written by the
+  app) replaces the pad's `visible_buttons` when the scene keeps the default.
+- Strings use `tr()` with `CONTROLS_*` keys in `i18n/runtime.csv`.
+
+Test: `tests/run.sh test_controls_menu` (key and joypad capture with pushed events, conflict and
+swap, timeout, reset, layout, save and reload from a scratch path, touch options, tabs, diagram hit
+test, layout at 256x192, 144x256 and 1280x720).
 through the menu buttons, name tags, invite flow with a fake WebRTC transport).
 
 ## Visual review

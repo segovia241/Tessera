@@ -32,3 +32,43 @@ INPUT_RIGHT_STICK_DOWN,Right stick ↓,Stick derecho ↓
 INPUT_RIGHT_STICK_LEFT,Right stick ←,Stick derecho ←
 INPUT_RIGHT_STICK_RIGHT,Right stick →,Stick derecho →
 INPUT_RIGHT_STICK_UP,Right stick ↑,Stick derecho ↑
+CONTROLS_ACTION_CANCEL,Cancel,Cancelar
+CONTROLS_ACTION_INTERACT,Interact,Interactuar
+CONTROLS_ACTION_MENU,Menu,Menú
+CONTROLS_ACTION_MOVE_DOWN,Move down,Mover abajo
+CONTROLS_ACTION_MOVE_LEFT,Move left,Mover a la izquierda
+CONTROLS_ACTION_MOVE_RIGHT,Move right,Mover a la derecha
+CONTROLS_ACTION_MOVE_UP,Move up,Mover arriba
+CONTROLS_ACTION_MULTIPLAYER_MENU,Multiplayer,Multijugador
+CONTROLS_ACTION_PAUSE,Pause,Pausa
+CONTROLS_ACTION_RUN,Run,Correr
+CONTROLS_BOUND,{button}: {input}.,{button}: {input}.
+CONTROLS_CANCEL,Cancel,Cancelar
+CONTROLS_CLOSE,Close,Cerrar
+CONTROLS_CONFLICT,{input} is already used by {buttons}. Swap them?,{input} ya está asignado a {buttons}. ¿Quieres intercambiarlos?
+CONTROLS_LAYOUT_NINTENDO,Layout: Nintendo,Distribución: Nintendo
+CONTROLS_LAYOUT_XBOX,Layout: Xbox,Distribución: Xbox
+CONTROLS_OPEN,Controls,Controles
+CONTROLS_PRESS_BUTTON,Press a button or move a stick for {button}. Escape cancels.,Pulsa un botón o mueve un stick para {button}. Escape cancela.
+CONTROLS_PRESS_KEY,Press a key for {button}. Escape cancels.,Pulsa una tecla para {button}. Escape cancela.
+CONTROLS_RESET_ALL,Reset all,Restablecer todo
+CONTROLS_RESET_ALL_DONE,Every control is back to its default.,Todos los controles vuelven a sus valores predeterminados.
+CONTROLS_RESET_BUTTON,Reset {button},Restablecer {button}
+CONTROLS_RESET_DONE,{button} is back to its default.,{button} vuelve a su valor predeterminado.
+CONTROLS_SWAP,Swap,Intercambiar
+CONTROLS_SWAPPED,Swapped with {buttons}.,Intercambiado con {buttons}.
+CONTROLS_TAB_GAMEPAD,Gamepad,Mando
+CONTROLS_TAB_KEYBOARD,Keyboard,Teclado
+CONTROLS_TAB_TOUCH,Touch,Táctil
+CONTROLS_TIMEOUT,Nothing was pressed. No change.,No se ha pulsado nada. No hay cambios.
+CONTROLS_TITLE,Controls,Controles
+CONTROLS_TOUCH_ALWAYS,Always,Siempre
+CONTROLS_TOUCH_AUTO,Auto,Automático
+CONTROLS_TOUCH_AUTO_HINT,Auto shows them on touch screens only.,En automático solo se muestran en pantallas táctiles.
+CONTROLS_TOUCH_GAME_HINT,The game decides which buttons are on screen.,El juego decide qué botones aparecen en pantalla.
+CONTROLS_TOUCH_NEVER,Never,Nunca
+CONTROLS_TOUCH_SHOW,Show on-screen controls,Mostrar controles en pantalla
+CONTROLS_TOUCH_SIZE,Size,Tamaño
+CONTROLS_TOUCH_SIZE_L,L,G
+CONTROLS_TOUCH_SIZE_M,M,M
+CONTROLS_TOUCH_SIZE_S,S,P

@@ -282,6 +282,7 @@ func _make_tilesets_and_scene() -> void:
 	var network_script: Script = load("res://addons/tessera_runtime/nodes/tessera_network.gd")
 	var menu_script: Script = load("res://addons/tessera_runtime/ui/tessera_multiplayer_menu.gd")
 	var tags_script: Script = load("res://addons/tessera_runtime/ui/tessera_name_tags.gd")
+	var controls_script: Script = load("res://addons/tessera_runtime/ui/tessera_controls_menu.gd")
 	var map: Node2D = map_script.new()
 	map.name = "DemoMap"
 	var ground := TileMapLayer.new()
@@ -346,6 +347,10 @@ func _make_tilesets_and_scene() -> void:
 	menu.name = "MultiplayerMenu"
 	map.add_child(menu)
 	nodes.append(menu)
+	var controls: CanvasLayer = controls_script.new()
+	controls.name = "ControlsMenu"
+	map.add_child(controls)
+	nodes.append(controls)
 	for node: Node in nodes:
 		node.owner = map
 	var packed := PackedScene.new()

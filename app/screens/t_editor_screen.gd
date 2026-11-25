@@ -34,6 +34,7 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 	if not TProjectService.is_mobile():
 		app_bar.add_action(&"folder", "Show in file manager").pressed.connect(func() -> void:
 			OS.shell_show_in_file_manager(String(project.get("path", ""))))
+	app_bar.add_action(&"gamepad", tr("APP_CONTROLS_OPEN")).pressed.connect(open_controls)
 	panel_toggle = app_bar.add_action(&"panel", "Toggle panel")
 	column.add_child(app_bar)
 	split = TAdaptiveSplit.new()
@@ -84,6 +85,13 @@ func _show_tab(index: int) -> void:
 		empty.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		panel = empty
 	_tab_body.add_child(panel)
+
+
+func open_controls() -> TProjectControlsScreen:
+	var screen := TProjectControlsScreen.new(app, project)
+	if app != null:
+		app.push_screen(screen)
+	return screen
 
 
 func handle_back() -> bool:

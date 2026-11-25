@@ -13,6 +13,7 @@
 [ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_network.gd" id="11_netw1"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/ui/tessera_multiplayer_menu.gd" id="12_mpmen"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/ui/tessera_name_tags.gd" id="13_ntags"]
+[ext_resource type="Script" path="res://addons/tessera_runtime/ui/tessera_controls_menu.gd" id="14_ctrls"]
 
 [node name="DemoMap" type="Node2D" unique_id=338050307]
 script = ExtResource("1_oeo4n")
@@ -72,3 +73,7 @@ script = ExtResource("13_ntags")
 [node name="MultiplayerMenu" type="CanvasLayer" parent="." unique_id=871203554]
 layer = 20
 script = ExtResource("12_mpmen")
+
+[node name="ControlsMenu" type="CanvasLayer" parent="." unique_id=1268391757]
+layer = 21
+script = ExtResource("14_ctrls")

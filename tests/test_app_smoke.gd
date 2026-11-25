@@ -6,6 +6,7 @@ var base_dir: String = ""
 
 
 func run() -> void:
+	var own_project: PackedByteArray = FileAccess.get_file_as_bytes("res://project.godot")
 	base_dir = OS.get_environment("HOME").path_join(".cache/tessera_tests/app_smoke")
 	TProjectService.delete_dir(base_dir)
 	DirAccess.make_dir_recursive_absolute(base_dir)
@@ -14,6 +15,7 @@ func run() -> void:
 	for s: Vector2i in SIZES:
 		await _run_at(s)
 	TProjectService.delete_dir(base_dir)
+	check(FileAccess.get_file_as_bytes("res://project.godot") == own_project, "the app never rewrites its own project.godot")
 
 
 func _frames(n: int = 3) -> void:
@@ -67,6 +69,14 @@ func _run_at(view_size: Vector2i) -> void:
 	check_eq(editor.split.is_side_visible(), phone, "%s: side panel toggles" % tag)
 	editor.tabs.buttons[2].emit_signal(&"pressed")
 	await _frames()
+	var controls := editor.open_controls()
+	await _frames()
+	check(app.current_screen() == controls, "%s: controls page opens from the editor" % tag)
+	check(controls.input.is_loaded(), "%s: controls page reads the new project" % tag)
+	check(controls.input.validate().is_empty(), "%s: new project controls are valid" % tag)
+	app.go_back()
+	await _frames()
+	check(app.current_screen() == editor, "%s: back from controls" % tag)
 	app.go_back()
 	await _frames()
 	if phone:

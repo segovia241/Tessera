@@ -136,3 +136,47 @@ everything is released when the game loses focus.
 direction to show that stick (for example the L stick instead of the d-pad), or L, R, ZL, ZR, Y and
 the stick clicks when your game uses them. **Pad Radius**, **Stick Radius**, **Button Radius**,
 **Small Button Radius**, **Margin**, **Spacing** and **Opacity** set its size and look.
+
+## Changing controls
+
+### In the game: the Controls menu
+
+Add a `TesseraControlsMenu` node to the map scene (the demo map already has one). Players open it
+with the **pause** action (+ on the controller: Escape on a keyboard, + / Start on a gamepad) or
+with the small **Controls** button in the top-left corner on touch screens. Close it with Escape,
+B on a gamepad (back), the pause action again or **Close**. The player stands still while it is
+open.
+
+- **Keyboard** and **Gamepad** tabs list the 24 controller buttons, each with two slots. The drawing
+  of the controller highlights the selected button; tap a button in the drawing to jump to it. L and
+  R on a gamepad switch tabs.
+- Choose a slot and press the new key (or gamepad button, or push a stick or trigger). Escape
+  cancels; after five seconds without input nothing changes. The key you press never reaches the
+  game.
+- If another button already uses that key, the menu asks before **swapping** the two.
+- **Reset** brings the selected button back to the game's default, **Reset all** every button.
+- **Layout** (Gamepad tab) switches between Nintendo (A on the right face button) and Xbox-style
+  positions (A on the bottom face button).
+- The **Touch** tab sets **Show on-screen controls** (Auto: only on touch screens, Always, Never) and
+  their **Size** (S, M, L). Which buttons the on-screen controller shows is your choice as the game
+  maker, not the player's.
+
+Changes apply and save at once: bindings in `user://tessera_input.cfg`, touch options in
+`user://tessera_touch.cfg`. Exported properties: **Toggle Action** (game action that opens the menu,
+`pause`), **Show Open Button**, **Min Font Size** and **Touch Pad** (empty finds the first
+`TesseraTouchPad`).
+
+### In Tessera: the project's defaults
+
+In the editor, the **Controls** button (gamepad icon) in the top bar opens the project's controls:
+
+- **Buttons**: the default keys and gamepad inputs of every controller button. Click a slot and press
+  the input, **Clear** empties the slot, the round arrow restores the built-in default.
+- **Game actions**: which controller buttons trigger each game action (up to two).
+- **On-screen**: which buttons the on-screen controller shows by default
+  (`tessera/input/touch/visible_buttons`, a bit mask like the pad's **Visible Buttons**).
+
+**Save** checks that no input is used by two buttons, then writes the `pad_*` actions of
+`project.godot`'s `[input]` section and the `tessera/input/...` settings. Everything else in the file
+is kept. The file is written to a temporary copy first and then swapped in, so a failed save never
+leaves a broken `project.godot`. **Revert** reloads the file.

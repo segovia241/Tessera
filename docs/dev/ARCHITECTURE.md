@@ -28,9 +28,11 @@ Godot editor.
 | `addons/tessera_runtime/input/` | Virtual Switch-style controller every device feeds: `TPad` buttons, `TInputBindings` (device bindings, player overrides), `TGameInput` (game actions) | yes |
 | `addons/tessera_runtime/i18n/` | Runtime translations (`runtime.csv`: `keys,en,es`) | yes |
 | `addons/tessera_runtime/net/` | Multiplayer: transports, session, actor replication | yes |
-| `addons/tessera_runtime/ui/` | In-game UI built from plain controls: runtime theme (`TRuntimeTheme`), `TesseraMultiplayerMenu`, `TesseraNameTags` | yes |
+| `addons/tessera_runtime/ui/` | In-game UI built from plain controls: runtime theme (`TRuntimeTheme`), `TesseraMultiplayerMenu`, `TesseraNameTags`, `TesseraControlsMenu` and its `TControllerDiagram` | yes |
 | `addons/tessera_ui/` | UI component library and theme of the app | no |
 | `app/` | The Tessera application: project manager and editor shell | no |
+| `app/screens/t_project_controls_screen.gd`, `app/services/t_project_input.gd` | Project controls page: default bindings, game actions and on-screen buttons written to the game's `project.godot` | no |
+| `app/i18n/` | App translations (`app.csv`: `keys,en,es`) | no |
 | `templates/game_base/` | Files copied into each new game project | is the project |
 | `tests/` | Headless tests | no |
 | `docs/user/` | Guides for game makers | no |

@@ -1,0 +1,34 @@
+keys,en,es
+APP_CONTROLS_ACTIONS_HINT,"Pick the controller buttons that trigger each game action. Players change keys per button, so the actions follow.","Elige los botones del mando que activan cada acción del juego. Los jugadores cambian las teclas de cada botón, así que las acciones las siguen."
+APP_CONTROLS_BUTTONS_HINT,Each button of the virtual controller has two keys and two gamepad inputs. Players can change them in the game.,Cada botón del mando virtual tiene dos teclas y dos entradas de mando. Los jugadores pueden cambiarlas en el juego.
+APP_CONTROLS_CANCEL,Cancel,Cancelar
+APP_CONTROLS_CLEAR,Clear,Quitar
+APP_CONTROLS_DISCARD,Discard,Descartar
+APP_CONTROLS_DISCARD_MESSAGE,Your changes to the controls are not saved.,Tus cambios en los controles no se han guardado.
+APP_CONTROLS_DISCARD_TITLE,Discard changes?,¿Descartar los cambios?
+APP_CONTROLS_ERR_ACTION_NAME,"""{action}"" is not a valid action name.","""{action}"" no es un nombre de acción válido."
+APP_CONTROLS_ERR_DUPLICATE,{input} is used by both {first} and {second}.,{input} está asignado a {first} y a {second} a la vez.
+APP_CONTROLS_ERR_NOT_LOADED,No project is loaded.,No hay ningún proyecto cargado.
+APP_CONTROLS_ERR_READ,Could not read {path} ({error}).,No se ha podido leer {path} ({error}).
+APP_CONTROLS_ERR_SAVE,Could not save {path} ({error}).,No se ha podido guardar {path} ({error}).
+APP_CONTROLS_ERR_UNKNOWN_BUTTON,{action} uses an unknown button.,{action} usa un botón desconocido.
+APP_CONTROLS_ERR_UNKNOWN_TOUCH,An unknown on-screen button is listed.,La lista incluye un botón en pantalla desconocido.
+APP_CONTROLS_ERR_WRONG_KIND,{button} has an input of the wrong kind.,{button} tiene una entrada de un tipo incorrecto.
+APP_CONTROLS_GAMEPAD,Gamepad,Mando
+APP_CONTROLS_KEYBOARD,Keyboard,Teclado
+APP_CONTROLS_NONE,None,Ninguno
+APP_CONTROLS_NOT_SAVED,Not saved yet.,Aún sin guardar.
+APP_CONTROLS_OPEN,Controls,Controles
+APP_CONTROLS_PAGE_ACTIONS,Game actions,Acciones del juego
+APP_CONTROLS_PAGE_BUTTONS,Buttons,Botones
+APP_CONTROLS_PAGE_TOUCH,On-screen,En pantalla
+APP_CONTROLS_PRESS_BUTTON,Press a gamepad button or move a stick for this button. Escape cancels.,Pulsa un botón del mando o mueve un stick para este botón. Escape cancela.
+APP_CONTROLS_PRESS_KEY,Press a key for this button. Escape cancels.,Pulsa una tecla para este botón. Escape cancela.
+APP_CONTROLS_RESET_TOOLTIP,Back to the default,Volver al valor predeterminado
+APP_CONTROLS_REVERT,Revert,Deshacer cambios
+APP_CONTROLS_SAVE,Save,Guardar
+APP_CONTROLS_SAVED,Saved to project.godot.,Guardado en project.godot.
+APP_CONTROLS_SAVED_TOAST,Controls saved,Controles guardados
+APP_CONTROLS_SWAPPED,{input} was used by {buttons}; they now swap.,{input} estaba asignado a {buttons}; ahora se intercambian.
+APP_CONTROLS_TITLE,Controls,Controles
+APP_CONTROLS_TOUCH_HINT,"Buttons shown by the on-screen controller on touch screens. Players can hide it or change its size, but not pick buttons.","Botones que muestra el mando en pantalla en las pantallas táctiles. Los jugadores pueden ocultarlo o cambiar su tamaño, pero no elegir los botones."
