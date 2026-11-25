@@ -78,6 +78,7 @@ Re-importing a new export:
 
 ```
 godot --headless --path . -s res://tools/pokebw2/battle/import_showdown_export.gd -- ~/Documents/GitHub/NoomEngine/export/combate
+rm -f .godot/uid_cache.bin .godot/editor/filesystem_cache*   # the tool rewrites .uid files; drop the stale cache
 godot --headless --path . --import        # registers new classes and UIDs
 bash tests/run.sh test_battle_showdown    # 30 battles; TESSERA_BATTLE_FULL=1 TESSERA_TEST_TIMEOUT=1200 for all 524
 ```
