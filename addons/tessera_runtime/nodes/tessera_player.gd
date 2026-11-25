@@ -71,6 +71,7 @@ func poll_input() -> void:
 func _create_camera() -> void:
 	camera = Camera2D.new()
 	camera.position = Vector2(0, -tile_size() / 2.0)
+	camera.zoom = Vector2.ONE * map.camera_zoom
 	var g: TMapGrid = map.grid
 	if g != null:
 		var drawn: Rect2i = map.drawn_rect()

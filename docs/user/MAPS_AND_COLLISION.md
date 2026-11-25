@@ -25,6 +25,10 @@ anything is drawn.
 
 Every map uses one grid size, taken from the TileSet's tile size (16 px in the template).
 
+**Camera Zoom** on the map (1 to 4) brings the camera closer by a whole number, so pixels stay sharp:
+at the template's 640x360, zoom 1 shows 40 by 22 tiles of 16 px and zoom 2 shows 20 by 11, about what
+Pokémon Emerald shows.
+
 ## Painting walls, heights and special tiles
 
 Open your TileSet (for example `tilesets/demo_tiles.tres`) and look at **Custom Data Layers**. A

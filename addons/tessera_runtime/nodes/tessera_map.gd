@@ -27,6 +27,9 @@ const DATA_BEHAVIOR: String = "behavior"
 @export_range(0, 15) var default_elevation: int = TMapGrid.ELEVATION_DEFAULT
 ## Name, music, weather, rules and neighbours of the map, usually a .tres next to the scene.
 @export var properties: TMapProperties
+## Whole-number zoom of the player's camera: 2 shows half as many tiles, each pixel still drawn as a
+## square of screen pixels.
+@export_range(1, 4) var camera_zoom: int = 1
 ## Seed for NPC randomness. Equal seeds give equal NPC movement on every peer.
 @export var world_seed: int = 0
 ## Advance the world every physics tick. Turn off to drive TWorld.tick yourself.

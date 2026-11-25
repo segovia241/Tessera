@@ -8,6 +8,7 @@ const COLLISION_OUT: String = "tilesets/collision_2d.tres"
 const MAPS_OUT: String = "maps"
 const TILE: int = 16
 const BORDER: int = 12
+const CAMERA_ZOOM: int = 2
 const FRAME: Vector2i = Vector2i(16, 32)
 const SHEET_FRAMES: Array = [[0, 3, 4], [1, 5, 6], [2, 7, 8], [2, 7, 8]]
 const PLAYER_SHEET: String = "brendan"
@@ -158,6 +159,7 @@ func _map(map_name: String) -> TesseraMap:
 	var metatiles: Dictionary = _metatiles()
 	var map: TesseraMap = TesseraMap.new()
 	map.name = map_name
+	map.camera_zoom = CAMERA_ZOOM
 	var ts: TileSet = load(_out.path_join(TILESET_OUT))
 	var edge: Node2D = Node2D.new()
 	edge.name = "Border"

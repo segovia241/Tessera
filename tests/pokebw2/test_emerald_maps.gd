@@ -13,6 +13,7 @@ func run() -> void:
 			continue
 		var ground: TileMapLayer = map.get_node("Ground") as TileMapLayer
 		check_eq(ground.tile_set.tile_size, Vector2i(16, 16), "%s: its tiles are 16 by 16" % label)
+		check_eq(map.camera_zoom, 2, "%s: seen at twice the size, about as many tiles as the GBA shows" % label)
 		var grid: TMapGrid = map.build_grid()
 		check_eq(grid.rect, Rect2i(Vector2i.ZERO, entry[1]), "%s: the grid is the Emerald layout, without the border around it" % label)
 		var border: TileMapLayer = map.get_node("Border/BorderGround") as TileMapLayer

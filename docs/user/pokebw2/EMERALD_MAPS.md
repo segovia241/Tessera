@@ -34,6 +34,7 @@ This follows how NoomEngine converts Emerald maps:
   `MB_NON_ANIMATED_DOOR`) are taken by walking into them, the rest by stepping on them. Interiors are
   not converted yet, so they are places to arrive only.
 - **Animated tiles** (flowers, water edges, waterfalls) play their Emerald frames.
+- **Camera Zoom** is 2: about 20 by 11 tiles on screen, close to the GBA's 15 by 10.
 
 Not converted yet: interiors, connections to the neighbouring routes, coord events (triggers) and
 hidden items.
