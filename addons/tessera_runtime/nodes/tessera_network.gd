@@ -2,7 +2,9 @@ class_name TesseraNetwork
 extends Node
 ## Multiplayer for one TesseraMap. Host or join with ENet (LAN or internet by address) or WebRTC
 ## (invite codes); other players appear on the map as ordinary actors and collide with the same
-## rules as NPCs. Place it anywhere in the map scene. It runs before the map every physics tick.
+## rules as NPCs, wearing their own sprite sheet and name. Place it anywhere in the map scene. It
+## runs before the map every physics tick. session_started fires once the map state has arrived;
+## a map the host cannot load, or no answer in time, ends with session_failed.
 ## Without a UI it reads the command line: --host[=port], --join=address[:port], --name=Player.
 
 signal status_changed(text: String)
@@ -19,6 +21,7 @@ signal upnp_finished(mapped: bool, public_address: String, message: String)
 const ARG_HOST := "--host"
 const ARG_JOIN := "--join="
 const ARG_NAME := "--name="
+const APPEARANCE_EXTENSIONS: PackedStringArray = ["png", "webp", "jpg", "jpeg", "svg", "tga", "bmp", "tres", "res"]
 
 ## Map to synchronize. Empty uses the closest TesseraMap above this node.
 @export var map: TesseraMap
@@ -26,8 +29,11 @@ const ARG_NAME := "--name="
 @export var player: TesseraPlayer
 ## Only games with the same id can join each other. Empty uses the project name.
 @export var game_id: String = ""
-## Name shown to other players.
+## Name shown to other players (control characters are removed, at most 24 characters).
 @export var player_name: String = "Player"
+## How other players see you: a res:// sprite sheet path (3 columns by 4 rows) that exists in every
+## copy of the game. Empty uses their Remote Sheet.
+@export var player_appearance: String = ""
 ## Players allowed in a session, the host included.
 @export_range(2, 64) var max_players: int = 8
 ## UDP port used when hosting or joining with ENet.
@@ -42,8 +48,12 @@ const ARG_NAME := "--name="
 var session: TNetSession
 var sync: TNetWorldSync
 var transport: TNetTransport
+var port_mapper: TNetPortMapper
 
 var _hosting: bool = false
+var _announced: bool = false
+var _failing: bool = false
+var _pending_failure: String = ""
 var _remote_nodes: Dictionary[int, TesseraActor] = {}
 
 
@@ -59,6 +69,8 @@ func _init() -> void:
 	session.player_left.connect(_on_player_left)
 	sync.player_spawned.connect(_on_player_spawned)
 	sync.player_despawned.connect(_on_player_despawned)
+	sync.entered_map.connect(_on_entered_map)
+	sync.enter_failed.connect(_on_enter_failed)
 
 
 func _ready() -> void:
@@ -84,11 +96,16 @@ func _physics_process(_delta: float) -> void:
 	if session.is_active():
 		session.poll()
 		sync.pre_tick()
+	if not _pending_failure.is_empty():
+		var reason: String = _pending_failure
+		_pending_failure = ""
+		_fail_session(reason)
 
 
 func host_enet(p_port: int = -1) -> Error:
 	var t := TNetEnetTransport.new()
 	t.use_upnp = use_upnp
+	t.port_mapper = port_mapper
 	t.upnp_finished.connect(_on_upnp_finished)
 	return _start(t, true, func() -> Error: return t.host(p_port if p_port > 0 else port, max_players))
 
@@ -132,6 +149,7 @@ func start_with_peer(peer: MultiplayerPeer, hosting: bool) -> Error:
 
 
 func leave(reason: String = "left") -> void:
+	_pending_failure = ""
 	if session.is_active():
 		session.leave(reason)
 	_close_transport()
@@ -143,6 +161,27 @@ func is_online() -> bool:
 
 func is_host() -> bool:
 	return session.is_online() and session.is_host
+
+
+func local_peer_id() -> int:
+	return session.local_peer_id() if session.is_online() else 0
+
+
+func player_display_name(peer_id: int) -> String:
+	return session.player_name_of(peer_id)
+
+
+func player_appearance_of(peer_id: int) -> String:
+	return session.appearance_of(peer_id)
+
+
+func appearance_texture(path: String) -> Texture2D:
+	var clean: String = TNetSession.sanitize_appearance(path)
+	if clean.is_empty() or not APPEARANCE_EXTENSIONS.has(clean.get_extension().to_lower()):
+		return null
+	if not ResourceLoader.exists(clean, "Texture2D"):
+		return null
+	return load(clean) as Texture2D
 
 
 func local_addresses() -> PackedStringArray:
@@ -207,7 +246,10 @@ func _prepare_session() -> void:
 	session.game_id = game_id if not game_id.is_empty() \
 		else String(ProjectSettings.get_setting("application/config/name", "tessera"))
 	session.player_name = player_name
+	session.player_appearance = player_appearance
 	session.max_players = max_players
+	_announced = false
+	_pending_failure = ""
 
 
 func _on_peer_created(peer: MultiplayerPeer) -> void:
@@ -243,13 +285,37 @@ func _on_started() -> void:
 		return
 	var p: TesseraPlayer = _local_player()
 	sync.set_local(map.world, map_id(), p.actor if p != null else null)
+
+
+func _on_entered_map(_map_id: String) -> void:
+	if _announced or not session.is_online():
+		return
+	_announced = true
 	session_started.emit()
+
+
+func _on_enter_failed(_map_id: String, reason: String) -> void:
+	_pending_failure = reason
+
+
+func _fail_session(reason: String) -> void:
+	_failing = true
+	if session.is_active():
+		session.leave(reason)
+	_failing = false
+	_close_transport()
+	_free_remote_nodes()
+	_announced = false
+	_set_status(reason)
+	session_failed.emit(reason)
 
 
 func _on_ended(reason: String) -> void:
 	_close_transport()
 	_free_remote_nodes()
-	session_ended.emit(reason)
+	_announced = false
+	if not _failing:
+		session_ended.emit(reason)
 
 
 func _on_failed(reason: String) -> void:
@@ -273,7 +339,10 @@ func _on_player_spawned(peer_id: int, actor: TActor, world: TWorld) -> void:
 	node.name = "Remote%d" % peer_id
 	node.footprint = actor.size
 	var p: TesseraPlayer = _local_player()
-	node.sheet = remote_sheet if remote_sheet != null else (p.sheet if p != null else null)
+	var look: Texture2D = appearance_texture(session.appearance_of(peer_id))
+	if look == null:
+		look = remote_sheet if remote_sheet != null else (p.sheet if p != null else null)
+	node.sheet = look
 	var parent: Node = p.get_parent() if p != null else map
 	parent.add_child(node)
 	map.attach_actor_node(node, actor)

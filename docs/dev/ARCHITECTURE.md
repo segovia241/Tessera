@@ -114,9 +114,16 @@ network, not per-frame positions. Details in `docs/dev/NETWORKING.md`.
 
 The app and games reach multiplayer through `TesseraNetwork` (`nodes/tessera_network.gd`), a node
 in the map scene: `host_enet(port)`, `join_enet(address)`, `host_webrtc()`, `create_invite()`,
-`join_webrtc()`, `submit_code(code)`, `leave()`, with signals `status_changed`, `session_started`,
-`session_ended`, `session_failed`, `player_joined`, `player_left`, `remote_player_spawned`,
-`invite_code_ready`, `upnp_finished`. Remote player nodes are bound to existing actors with
+`join_webrtc()`, `submit_code(code)`, `leave()`, `local_peer_id() -> int`,
+`player_display_name(peer_id) -> String`, `player_appearance_of(peer_id) -> String`, exported
+`player_name` and `player_appearance` (a `res://` sprite sheet path, empty = default), with signals
+`status_changed`, `session_started` (once the local player is in the shared map),
+`session_ended`, `session_failed` (connection, handshake, map refused by the host, or no map state
+in time), `player_joined(peer_id, player_name)`, `player_left`,
+`remote_player_spawned(peer_id, node)`, `remote_player_despawned`, `invite_code_ready`,
+`upnp_finished`. Names and appearances are sanitized on every peer (`TNetSession.sanitize_name`,
+`sanitize_appearance`); remote nodes wear their player's appearance when it loads as a
+`Texture2D`, else `remote_sheet`. Remote player nodes are bound to existing actors with
 `TesseraMap.attach_actor_node(node, actor)` / `detach_actor_node(node)`.
 
 Multiplayer must work over the internet, not only on a LAN. Transports sit behind one interface:

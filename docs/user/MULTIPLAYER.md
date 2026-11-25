@@ -18,11 +18,12 @@ map scene. Its settings in the inspector:
 | **Map** | The map to share. Empty: the map the node is in |
 | **Player** | The local player. Empty: the map's first `TesseraPlayer` |
 | **Game Id** | Only copies of the same game can play together. Empty: your project's name |
-| **Player Name** | The name other players see |
+| **Player Name** | The name other players see (up to 24 characters; invisible and control characters are removed) |
+| **Player Appearance** | How other players see you: the path of a character sheet in your game, for example `res://assets/hero_red.png`. Empty: they use their **Remote Sheet** |
 | **Max Players** | How many people fit in one session, the host included (default 8) |
 | **Port** | The network port for direct connections (default 47800) |
 | **Use Upnp** | Ask the host's router to open the port automatically |
-| **Remote Sheet** | How other players look. Empty: the same sheet as your player |
+| **Remote Sheet** | How other players look when they have no **Player Appearance** (or it is not in your copy of the game). Empty: the same sheet as your player |
 | **Command Line** | Allow hosting and joining from the command line (see below) |
 
 Everyone must play the same version of the game: a different game id or an older Tessera version is
@@ -67,12 +68,16 @@ The host starts hosting and its game asks the router to open the port (UPnP). Th
 ### Invite codes
 
 Invite codes work behind most routers without opening any port. They use WebRTC, which needs the
-free `webrtc-native` plugin: download it from the Godot Asset Library ("WebRTC plugin") and put it
-in your game's `addons/webrtc/` folder. Without it, the game says that invite codes are not
-available; direct connections still work. Web exports do not need the plugin.
+free `webrtc-native` plugin: download it from the Godot Asset Library ("WebRTC plugin") or the
+godot-webrtc-native releases on GitHub, and put its `webrtc_native` folder (the one with
+`webrtc_native.gdextension` and `lib`) in your game's `addons/` folder, so you get
+`addons/webrtc_native/webrtc_native.gdextension`. Open the project in Godot once so it notices the
+plugin. Exported games include it automatically for each platform; don't exclude that folder in
+the export settings. Without it, the game says that invite codes are not available; direct
+connections still work. Web exports do not need the plugin.
 
 1. The host creates an invite. After a few seconds a code appears, starting with `T1.`. It is long
-   (around 700 characters); send it by any chat app or the share button.
+   (around 650 to 800 characters); send it by any chat app or the share button.
 2. The friend pastes the invite code. Their game answers with its own code: they send it back.
 3. The host pastes the answer code. The friend joins.
 
@@ -100,9 +105,11 @@ player's game runs those on its own.
 - A player who does not answer for 10 seconds is dropped.
 - Up to 8 players by default (**Max Players** up to 64). Movement uses very little data, but the
   host's connection carries everybody.
-- All players look the same (**Remote Sheet**).
-- Everybody must have the same maps: a player entering a map the host's game does not have waits
-  forever.
+- Each player chooses a name and an appearance before joining; they stay the same until the player
+  joins again. An appearance only works if the other copies of the game have that sheet too.
+- Everybody must have the same maps: a player whose map the host's game does not have is told so
+  ("the host does not have the map ...") and goes back to playing alone. If the host does not send
+  the map within 10 seconds, the join fails with a message too.
 
 ## The in-game multiplayer menu
 

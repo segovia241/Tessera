@@ -45,6 +45,9 @@ func run() -> void:
 	_test_turns_and_bumps()
 	_test_message_sizes()
 	_test_channels()
+	_test_unknown_map_refused()
+	_test_snapshot_timeout()
+	_test_player_identity()
 	_teardown()
 
 
@@ -71,7 +74,7 @@ func _setup(latency: int, npc: bool = false) -> void:
 	hub.latency = latency
 	host = _make_peer(npc)
 	host.session.host(hub.create_server())
-	host.sync.map_loader = func(_id: String) -> TWorld: return _make_world()
+	host.sync.map_loader = func(id: String) -> TWorld: return _make_world() if id != "nowhere" else null
 	host.actor.cell = Vector2i(1, 1)
 	_add_local(host)
 	host.sync.set_local(host.world, host.map_id, host.actor)
@@ -440,3 +443,83 @@ func _test_channels() -> void:
 	check_eq(got.size(), 1, "module message delivered")
 	if got.size() == 1:
 		check_eq(got[0], PackedByteArray([TNetSession.CHANNEL_CUSTOM_START, 7, 8]), "payload intact")
+
+
+func _test_unknown_map_refused() -> void:
+	_setup(2)
+	var a: Peer = _join(2, Vector2i(3, 3), "nowhere")
+	var failures: Array[String] = []
+	a.sync.enter_failed.connect(func(m: String, r: String) -> void: failures.append(m + "|" + r))
+	_tick(20)
+	check_eq(failures.size(), 1, "the client gets one refusal for a map the host cannot load")
+	if failures.size() == 1:
+		check(failures[0].begins_with("nowhere|") and failures[0].contains("does not have the map nowhere"),
+			"the refusal names the map (%s)" % failures[0])
+	check(not a.sync.is_waiting_snapshot(), "the client stops waiting for a snapshot")
+	check(not a.controller.paused, "the client's player can move again")
+	check(a.sync.local_world() == null, "the client left the map it could not enter")
+	check(host.sync.remote_actor(2) == null, "the authority spawned nothing for the refused map")
+	check(not host.sync.room_ids().has("nowhere"), "the authority opened no room for it")
+	a.sync.set_local(a.world, "a", a.actor)
+	_tick(20)
+	check(not a.sync.is_waiting_snapshot() and host.sync.remote_actor(2) != null, "the client can still enter a known map")
+	check_eq(failures.size(), 1, "no further refusal")
+
+
+func _test_snapshot_timeout() -> void:
+	_setup(1)
+	host.session.unregister_channel(TNetSession.CHANNEL_WORLD)
+	var a: Peer = _join(2, Vector2i(3, 3))
+	a.sync.snapshot_timeout_ticks = 30
+	var failures: Array[String] = []
+	a.sync.enter_failed.connect(func(_m: String, r: String) -> void: failures.append(r))
+	_tick(20)
+	check(a.sync.is_waiting_snapshot(), "the client waits while the authority is silent")
+	check(failures.is_empty(), "no failure before the timeout")
+	_tick(30)
+	check_eq(failures.size(), 1, "the client gives up after the snapshot timeout")
+	if failures.size() == 1:
+		check(failures[0].contains("in time"), "the reason says the host did not answer in time")
+	check(not a.sync.is_waiting_snapshot() and not a.controller.paused, "the client plays on after the timeout")
+	_tick(60)
+	check_eq(failures.size(), 1, "the timeout fires once")
+
+
+func _test_player_identity() -> void:
+	check_eq(TNetSession.sanitize_name("  Ash\u0007\nKetchum\u202e  "), "AshKetchum", "control and bidi characters are removed")
+	check_eq(TNetSession.sanitize_name("x".repeat(100)).length(), TNetSession.NAME_MAX_LENGTH, "names are cut to the limit")
+	check_eq(TNetSession.sanitize_name("\t\n", "Player 7"), "Player 7", "an empty name falls back")
+	check_eq(TNetSession.sanitize_appearance("res://chars/red.png"), "res://chars/red.png", "a res:// sheet is kept")
+	for bad: String in ["user://red.png", "/etc/passwd", "res://", "res://../x.png", "res://a\nb.png",
+			"res://" + "a".repeat(TNetSession.APPEARANCE_MAX_LENGTH) + ".png", "http://x/y.png"]:
+		check_eq(TNetSession.sanitize_appearance(bad), "", "appearance %s is refused" % bad.left(30).c_escape())
+	_setup(2)
+	host.session.leave()
+	host.session.player_name = "Host\u0001Name"
+	host.session.player_appearance = "res://chars/host.png"
+	host.session.host(hub.create_server())
+	host.sync.set_local(host.world, host.map_id, host.actor)
+	var a: Peer = _join(2, Vector2i(3, 3))
+	a.session.player_name = "  Gu\nest  "
+	a.session.player_appearance = "res://chars/guest.png"
+	var b: Peer = _join(3, Vector2i(6, 3))
+	b.session.player_name = "B".repeat(60)
+	b.session.player_appearance = "user://cheat.png"
+	_tick(30)
+	check_eq(host.session.player_name_of(1), "HostName", "the host sanitizes its own name")
+	check_eq(host.session.player_name_of(2), "Guest", "the host sanitizes a client's name")
+	check_eq(host.session.player_name_of(3), "B".repeat(TNetSession.NAME_MAX_LENGTH), "a long name is cut")
+	check_eq(host.session.appearance_of(2), "res://chars/guest.png", "the host knows a client's appearance")
+	check_eq(host.session.appearance_of(3), "", "a non res:// appearance is dropped")
+	for p: Peer in [a, b]:
+		check_eq(p.session.player_name_of(1), "HostName", "clients see the host's name")
+		check_eq(p.session.appearance_of(1), "res://chars/host.png", "clients see the host's appearance")
+	check_eq(b.session.player_name_of(2), "Guest", "a later client gets earlier names from the peer list")
+	check_eq(b.session.appearance_of(2), "res://chars/guest.png", "and their appearance")
+	check_eq(a.session.player_name_of(3), "B".repeat(TNetSession.NAME_MAX_LENGTH), "an earlier client learns a newcomer's name")
+	check_eq(a.session.appearance_of(3), "", "and its empty appearance")
+	check_eq(a.session.appearance_of(2), "res://chars/guest.png", "a client knows its own appearance")
+	b.session.leave()
+	_tick(10)
+	check_eq(a.session.appearance_of(3), "", "a leaver's appearance is forgotten")
+	check_eq(a.session.player_name_of(3), "", "and its name")

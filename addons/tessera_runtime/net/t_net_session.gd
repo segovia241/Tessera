@@ -2,7 +2,8 @@ class_name TNetSession
 extends RefCounted
 ## A lobby-less multiplayer session over any MultiplayerPeer. The host (peer 1) is the authority;
 ## clients only talk to it. A handshake checks the protocol version and the game id before a peer
-## counts as joined. Messages are raw byte packets whose first byte is a channel id: 0 is the
+## counts as joined; it also carries the player's display name and appearance (a res:// sprite
+## sheet path), both sanitized on every peer. Messages are raw byte packets whose first byte is a channel id: 0 is the
 ## session itself, 1..31 are reserved for the runtime (1 is TNetWorldSync) and modules register
 ## their own channels from CHANNEL_CUSTOM_START. Call poll() once per 60 Hz tick.
 
@@ -12,7 +13,7 @@ signal ended(reason: String)
 signal player_joined(peer_id: int, player_name: String)
 signal player_left(peer_id: int)
 
-const PROTOCOL_VERSION := 1
+const PROTOCOL_VERSION := 2
 const MAGIC := 0x54
 const AUTHORITY := 1
 
@@ -38,9 +39,13 @@ const MSG_PEER_LEFT := 3
 const MSG_PING := 4
 
 const KICK_DELAY_TICKS := 30
+const NAME_MAX_LENGTH := 24
+const APPEARANCE_MAX_LENGTH := 200
+const DEFAULT_NAME := "Player"
 
 var game_id: String = ""
-var player_name: String = "Player"
+var player_name: String = DEFAULT_NAME
+var player_appearance: String = ""
 var max_players: int = 8
 var accept_new_players: bool = true
 var connect_timeout_ticks: int = 600
@@ -58,6 +63,8 @@ var bytes_received: int = 0
 
 var _players: Dictionary[int, String] = {}
 var _pending_names: Dictionary[int, String] = {}
+var _appearances: Dictionary[int, String] = {}
+var _pending_appearances: Dictionary[int, String] = {}
 var _channels: Dictionary[int, Callable] = {}
 var _last_heard: Dictionary[int, int] = {}
 var _kicks: Dictionary[int, int] = {}
@@ -82,6 +89,32 @@ static func reason_text(code: int) -> String:
 	return "rejected"
 
 
+static func sanitize_name(text: String, fallback: String = DEFAULT_NAME) -> String:
+	var source: String = text.left(NAME_MAX_LENGTH * 4)
+	var out := PackedStringArray()
+	for i: int in source.length():
+		if not _is_hidden_char(source.unicode_at(i)):
+			out.append(source[i])
+	var clean: String = "".join(out).strip_edges().left(NAME_MAX_LENGTH).strip_edges()
+	return clean if not clean.is_empty() else fallback
+
+
+static func sanitize_appearance(path: String) -> String:
+	if path.length() > APPEARANCE_MAX_LENGTH or not path.begins_with("res://"):
+		return ""
+	if path.get_file().is_empty() or path.contains("..") or path.contains("\\"):
+		return ""
+	for i: int in path.length():
+		if _is_hidden_char(path.unicode_at(i)):
+			return ""
+	return path
+
+
+static func _is_hidden_char(c: int) -> bool:
+	return c < 32 or (c >= 127 and c < 160) or (c >= 0x200B and c <= 0x200F) or (c >= 0x2028 and c <= 0x202E) \
+		or (c >= 0x2060 and c <= 0x206F) or c == 0xFEFF
+
+
 func host(peer: MultiplayerPeer, p_dedicated: bool = false) -> Error:
 	if state != IDLE:
 		return ERR_ALREADY_IN_USE
@@ -91,7 +124,8 @@ func host(peer: MultiplayerPeer, p_dedicated: bool = false) -> Error:
 	dedicated = p_dedicated
 	_setup(peer)
 	if not dedicated:
-		_players[AUTHORITY] = player_name
+		_players[AUTHORITY] = sanitize_name(player_name)
+		_appearances[AUTHORITY] = sanitize_appearance(player_appearance)
 	state = ONLINE
 	started.emit()
 	return OK
@@ -145,6 +179,10 @@ func players() -> Dictionary[int, String]:
 
 func player_name_of(peer_id: int) -> String:
 	return _players.get(peer_id, "")
+
+
+func appearance_of(peer_id: int) -> String:
+	return _appearances.get(peer_id, "")
 
 
 func register_channel(channel: int, handler: Callable) -> Error:
@@ -240,6 +278,8 @@ func _setup(peer: MultiplayerPeer) -> void:
 	api.multiplayer_peer = peer
 	_players.clear()
 	_pending_names.clear()
+	_appearances.clear()
+	_pending_appearances.clear()
 	_last_heard.clear()
 	_kicks.clear()
 
@@ -265,6 +305,8 @@ func _end(reason: String) -> void:
 		old.multiplayer_peer = null
 	_players.clear()
 	_pending_names.clear()
+	_appearances.clear()
+	_pending_appearances.clear()
 	_last_heard.clear()
 	_kicks.clear()
 	if was_online:
@@ -293,6 +335,8 @@ func _drop_peer(id: int) -> void:
 func _remove_player(id: int) -> void:
 	_last_heard.erase(id)
 	_pending_names.erase(id)
+	_pending_appearances.erase(id)
+	_appearances.erase(id)
 	if _players.erase(id):
 		if is_host:
 			var packet := StreamPeerBuffer.new()
@@ -311,7 +355,8 @@ func _handshake(result: int) -> PackedByteArray:
 	if is_host:
 		b.put_u8(result)
 	else:
-		TNetCodec.put_str8(b, player_name)
+		TNetCodec.put_str8(b, sanitize_name(player_name))
+		TNetCodec.put_str8(b, sanitize_appearance(player_appearance))
 	return b.data_array
 
 
@@ -329,6 +374,7 @@ func _on_auth(id: int, data: PackedByteArray) -> void:
 	if is_host:
 		var result: int = AUTH_OK
 		var remote_name: String = TNetCodec.get_str8(b) if ok_header else ""
+		var remote_appearance: String = TNetCodec.get_str8(b) if ok_header else ""
 		if not ok_header:
 			result = AUTH_MALFORMED
 		elif version != PROTOCOL_VERSION:
@@ -341,7 +387,8 @@ func _on_auth(id: int, data: PackedByteArray) -> void:
 			result = AUTH_FULL
 		api.send_auth(id, _handshake(result))
 		if result == AUTH_OK:
-			_pending_names[id] = remote_name if not remote_name.is_empty() else "Player %d" % id
+			_pending_names[id] = sanitize_name(remote_name, "%s %d" % [DEFAULT_NAME, id])
+			_pending_appearances[id] = sanitize_appearance(remote_appearance)
 			api.complete_auth(id)
 		else:
 			_kicks[id] = tick + KICK_DELAY_TICKS
@@ -368,9 +415,12 @@ func _on_peer_connected(id: int) -> void:
 	_last_heard[id] = tick
 	if not is_host:
 		return
-	var player: String = _pending_names.get(id, "Player %d" % id)
+	var player: String = _pending_names.get(id, "%s %d" % [DEFAULT_NAME, id])
+	var look: String = _pending_appearances.get(id, "")
 	_pending_names.erase(id)
+	_pending_appearances.erase(id)
 	_players[id] = player
+	_appearances[id] = look
 	var list := StreamPeerBuffer.new()
 	list.put_u8(CHANNEL_SESSION)
 	list.put_u8(MSG_PEER_LIST)
@@ -378,12 +428,14 @@ func _on_peer_connected(id: int) -> void:
 	for pid: int in _players:
 		list.put_u32(pid)
 		TNetCodec.put_str8(list, _players[pid])
+		TNetCodec.put_str8(list, _appearances.get(pid, ""))
 	send(id, list.data_array)
 	var joined := StreamPeerBuffer.new()
 	joined.put_u8(CHANNEL_SESSION)
 	joined.put_u8(MSG_PEER_JOINED)
 	joined.put_u32(id)
 	TNetCodec.put_str8(joined, player)
+	TNetCodec.put_str8(joined, look)
 	broadcast(joined.data_array, id)
 	player_joined.emit(id, player)
 
@@ -397,7 +449,8 @@ func _on_connected_to_server() -> void:
 	if state != CONNECTING:
 		return
 	state = ONLINE
-	_players[local_peer_id()] = player_name
+	_players[local_peer_id()] = sanitize_name(player_name)
+	_appearances[local_peer_id()] = sanitize_appearance(player_appearance)
 	started.emit()
 
 
@@ -439,19 +492,25 @@ func _on_session_message(packet: PackedByteArray) -> void:
 		MSG_PEER_LIST:
 			var count: int = b.get_u16()
 			for i: int in count:
-				var id: int = b.get_u32()
-				var player: String = TNetCodec.get_str8(b)
-				if id == me or _players.has(id):
-					continue
-				_players[id] = player
-				player_joined.emit(id, player)
+				if b.get_available_bytes() < 4:
+					return
+				_add_remote_player(b, me)
 		MSG_PEER_JOINED:
-			var id: int = b.get_u32()
-			var player: String = TNetCodec.get_str8(b)
-			if id != me and not _players.has(id):
-				_players[id] = player
-				player_joined.emit(id, player)
+			if b.get_available_bytes() >= 4:
+				_add_remote_player(b, me)
 		MSG_PEER_LEFT:
 			var id: int = b.get_u32()
+			_appearances.erase(id)
 			if _players.erase(id):
 				player_left.emit(id)
+
+
+func _add_remote_player(b: StreamPeerBuffer, me: int) -> void:
+	var id: int = b.get_u32()
+	var player: String = sanitize_name(TNetCodec.get_str8(b), "%s %d" % [DEFAULT_NAME, id])
+	var look: String = sanitize_appearance(TNetCodec.get_str8(b))
+	if id == me or id == 0 or _players.has(id):
+		return
+	_players[id] = player
+	_appearances[id] = look
+	player_joined.emit(id, player)

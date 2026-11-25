@@ -43,7 +43,7 @@ func is_available() -> bool:
 func unavailable_reason() -> String:
 	if is_supported():
 		return ""
-	return "WebRTC needs the webrtc-native GDExtension in addons/webrtc (see docs/user/MULTIPLAYER.md)"
+	return "WebRTC needs the webrtc-native GDExtension in the game's addons folder (see docs/user/MULTIPLAYER.md)"
 
 
 func set_signaling(p_signaling: TNetSignaling) -> void:

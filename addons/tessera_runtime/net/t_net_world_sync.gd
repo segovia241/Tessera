@@ -4,7 +4,8 @@ extends RefCounted
 ## server) keeps one TWorld per map that has players (a room) and validates every step intent with
 ## TWorld.check_step, so players collide with each other with the same rules as NPCs. Clients start
 ## their own steps at once and send an intent; a rejected intent rolls the local player back to the
-## authoritative cell. Remote players are TActors without a controller driven by force_step. Call
+## authoritative cell. A map the authority cannot load is refused with MSG_REFUSE, and a client
+## that gets no snapshot within snapshot_timeout_ticks gives up; both emit enter_failed. Remote players are TActors without a controller driven by force_step. Call
 ## pre_tick() once per tick before the worlds tick. Messages are fixed little-endian byte layouts,
 ## see docs/dev/NETWORKING.md.
 
@@ -12,6 +13,7 @@ signal player_spawned(peer_id: int, actor: TActor, world: TWorld)
 signal player_despawned(peer_id: int, actor: TActor, world: TWorld)
 signal local_rejected(cell: Vector2i, flags: int)
 signal entered_map(map_id: String)
+signal enter_failed(map_id: String, reason: String)
 
 const MSG_ENTER := 1
 const MSG_INTENT := 2
@@ -22,6 +24,7 @@ const MSG_ACTOR_STEP := 6
 const MSG_REJECT := 7
 const MSG_LEAVE := 8
 const MSG_PLACE := 9
+const MSG_REFUSE := 10
 
 const SIZE_INTENT := 13
 const SIZE_STEP := 12
@@ -29,11 +32,14 @@ const SIZE_REJECT := 12
 const SIZE_SPAWN := 14
 const SIZE_LEAVE := 6
 const SIZE_PLACE := 12
+const SIZE_REFUSE := 4
 
 const FLAG_SWIMMING := 1
 
 const PLACE_PLAYER := 0
 const PLACE_ACTOR := 1
+
+const REFUSE_UNKNOWN_MAP := 1
 
 
 class Room:
@@ -50,6 +56,7 @@ var session: TNetSession
 var replicate_npcs: bool = true
 var spawn_search_radius: int = 8
 var map_loader: Callable
+var snapshot_timeout_ticks: int = 600
 var intents_accepted: int = 0
 var intents_rejected: int = 0
 
@@ -72,6 +79,7 @@ var _serial: int = 0
 var _epoch: int = 0
 var _seq: int = 0
 var _waiting: bool = false
+var _wait_start: int = 0
 var _applying: bool = false
 
 var _intent_buf := PackedByteArray()
@@ -80,6 +88,7 @@ var _reject_buf := PackedByteArray()
 var _spawn_buf := PackedByteArray()
 var _leave_buf := PackedByteArray()
 var _place_buf := PackedByteArray()
+var _refuse_buf := PackedByteArray()
 
 
 func _init(p_session: TNetSession) -> void:
@@ -90,13 +99,15 @@ func _init(p_session: TNetSession) -> void:
 	_spawn_buf.resize(SIZE_SPAWN)
 	_leave_buf.resize(SIZE_LEAVE)
 	_place_buf.resize(SIZE_PLACE)
-	for b: PackedByteArray in [_intent_buf, _step_buf, _reject_buf, _spawn_buf, _leave_buf, _place_buf]:
+	_refuse_buf.resize(SIZE_REFUSE)
+	for b: PackedByteArray in [_intent_buf, _step_buf, _reject_buf, _spawn_buf, _leave_buf, _place_buf, _refuse_buf]:
 		b[0] = TNetSession.CHANNEL_WORLD
 	_intent_buf[1] = MSG_INTENT
 	_reject_buf[1] = MSG_REJECT
 	_spawn_buf[1] = MSG_SPAWN
 	_leave_buf[1] = MSG_LEAVE
 	_place_buf[1] = MSG_PLACE
+	_refuse_buf[1] = MSG_REFUSE
 	session.register_channel(TNetSession.CHANNEL_WORLD, _on_packet)
 	session.player_left.connect(_on_player_left)
 	session.ended.connect(_on_session_ended)
@@ -172,8 +183,18 @@ func set_local(world: TWorld, p_map_id: String, actor: TActor) -> void:
 		_set_local_client(world, p_map_id, actor)
 
 
+static func refuse_text(code: int, p_map_id: String) -> String:
+	match code:
+		REFUSE_UNKNOWN_MAP:
+			return "the host does not have the map %s" % p_map_id
+	return "the host refused the map %s" % p_map_id
+
+
 func pre_tick() -> void:
 	if not is_authority():
+		if _waiting and snapshot_timeout_ticks > 0 and session.is_online() \
+				and session.tick - _wait_start > snapshot_timeout_ticks:
+			_abandon_enter("the host did not send the map state in time")
 		return
 	if not _intent_queue.is_empty():
 		_process_intents()
@@ -378,6 +399,7 @@ func _set_local_client(world: TWorld, p_map_id: String, actor: TActor) -> void:
 		world.step_started.connect(_on_local_step)
 	_serial = (_serial + 1) & 0xFF
 	_waiting = true
+	_wait_start = session.tick
 	if actor != null and actor.controller != null:
 		actor.controller.paused = true
 	var b := StreamPeerBuffer.new()
@@ -413,6 +435,9 @@ func _on_packet(from: int, packet: PackedByteArray) -> void:
 	match kind:
 		MSG_SNAPSHOT:
 			_on_snapshot(packet)
+		MSG_REFUSE:
+			if _waiting and packet.size() >= SIZE_REFUSE and packet[2] == _serial:
+				_abandon_enter(refuse_text(packet[3], _map_id))
 		MSG_STEP:
 			if not _waiting and packet.size() >= SIZE_STEP:
 				var actor: TActor = _remote.get(packet.decode_u32(2))
@@ -510,6 +535,19 @@ func _on_snapshot(packet: PackedByteArray) -> void:
 	entered_map.emit(_map_id)
 
 
+func _abandon_enter(reason: String) -> void:
+	var failed_map: String = _map_id
+	_waiting = false
+	if _world != null and _world.step_started.is_connected(_on_local_step):
+		_world.step_started.disconnect(_on_local_step)
+	if _local_actor != null and _local_actor.controller != null:
+		_local_actor.controller.paused = false
+	_world = null
+	_local_actor = null
+	_map_id = ""
+	enter_failed.emit(failed_map, reason)
+
+
 func _on_reject(packet: PackedByteArray) -> void:
 	_epoch = packet[2]
 	var cell := Vector2i(packet.decode_s16(5), packet.decode_s16(7))
@@ -595,6 +633,9 @@ func _on_enter(peer: int, packet: PackedByteArray) -> void:
 			_close_room(old)
 	if room == null:
 		_peer_room.erase(peer)
+		_refuse_buf[2] = serial
+		_refuse_buf[3] = REFUSE_UNKNOWN_MAP
+		session.send(peer, _refuse_buf)
 		return
 	_bump_epoch(peer)
 	var actor: TActor = room.players.get(peer)

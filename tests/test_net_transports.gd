@@ -12,6 +12,52 @@ const GAME := "net_transport_test"
 const TIMEOUT_MS := 5000
 const PORT_MIN := 41000
 const PORT_MAX := 60000
+const SHEET := "res://tests/fixtures/net/remote_sheet.tres"
+const WEBRTC_ENV := "TESSERA_WEBRTC_EXTENSION_DIR"
+const WEBRTC_SCRIPT := "net_webrtc_peers.gd"
+
+
+class FakeMapper:
+	extends TNetPortMapper
+	var found: int = FOUND
+	var accept: bool = true
+	var address: String = "203.0.113.7"
+	var delay_ms: int = 0
+	var _mutex := Mutex.new()
+	var _added: Array[int] = []
+	var _deleted: Array[int] = []
+
+	func discover(_timeout_ms: int) -> int:
+		if delay_ms > 0:
+			OS.delay_msec(delay_ms)
+		return found
+
+	func add_mapping(port: int, _description: String) -> bool:
+		if accept:
+			_mutex.lock()
+			_added.append(port)
+			_mutex.unlock()
+		return accept
+
+	func external_address() -> String:
+		return address
+
+	func delete_mapping(port: int) -> void:
+		_mutex.lock()
+		_deleted.append(port)
+		_mutex.unlock()
+
+	func added() -> Array[int]:
+		_mutex.lock()
+		var out: Array[int] = _added.duplicate()
+		_mutex.unlock()
+		return out
+
+	func deleted() -> Array[int]:
+		_mutex.lock()
+		var out: Array[int] = _deleted.duplicate()
+		_mutex.unlock()
+		return out
 
 
 class EnetEnd:
@@ -30,7 +76,9 @@ func run() -> void:
 	_test_signaling_wrong_type()
 	_test_webrtc_unavailable()
 	_test_enet_session()
+	_test_upnp_fake()
 	await _test_network_node()
+	_test_webrtc_real()
 
 
 func _offer() -> Dictionary:
@@ -187,6 +235,7 @@ func _make_side() -> EnetEnd:
 	s.session.connect_timeout_ticks = 100000
 	s.session.peer_timeout_ticks = 100000
 	s.sync = TNetWorldSync.new(s.session)
+	s.sync.snapshot_timeout_ticks = 0
 	s.world = TWorld.new(TCoreFixtures.grid_from_rows(ROWS), 1)
 	s.controller = TPlayerController.new()
 	s.actor = TActor.new(Vector2i(1, 1), TDir.DOWN)
@@ -270,6 +319,187 @@ func _test_enet_session() -> void:
 	check(left, "host notices the client leaving")
 	check(host.sync.remote_actor(id) == null, "host removed the client's actor")
 	_close(sides)
+
+
+func _host_with_mapper(fake: FakeMapper, deadline_ms: int = 15000) -> TNetEnetTransport:
+	var t := TNetEnetTransport.new()
+	t.port_mapper = fake
+	t.upnp_deadline_ms = deadline_ms
+	for attempt: int in 10:
+		if t.host(_random_port(), 4, "127.0.0.1") == OK:
+			return t
+	return null
+
+
+func _upnp_result(t: TNetEnetTransport) -> Array:
+	var got: Array = []
+	t.upnp_finished.connect(func(mapped: bool, ip: String, message: String) -> void: got.append([mapped, ip, message]))
+	var deadline: int = Time.get_ticks_msec() + TIMEOUT_MS
+	while got.is_empty() and Time.get_ticks_msec() < deadline:
+		t.poll()
+		OS.delay_msec(1)
+	return got[0] if not got.is_empty() else [false, "", "no result"]
+
+
+func _drain(t: TNetEnetTransport) -> bool:
+	var deadline: int = Time.get_ticks_msec() + TIMEOUT_MS
+	while t.background_work_pending() and Time.get_ticks_msec() < deadline:
+		t.poll()
+		OS.delay_msec(1)
+	return not t.background_work_pending()
+
+
+func _test_upnp_fake() -> void:
+	var fake := FakeMapper.new()
+	var t: TNetEnetTransport = _host_with_mapper(fake)
+	check(t != null, "ENet hosts with a fake port mapper")
+	if t == null:
+		return
+	check(t.upnp_busy, "UPnP starts right after hosting")
+	var r: Array = _upnp_result(t)
+	check_eq(r[0], true, "a router that accepts maps the port")
+	check_eq(r[1], "203.0.113.7", "the public address is reported")
+	check(String(r[2]).contains("203.0.113.7:%d" % t.port), "the message tells players where to join")
+	check(t.upnp_mapped and t.public_address == "203.0.113.7" and not t.upnp_busy, "the transport keeps the result")
+	check_eq(fake.added(), [t.port] as Array[int], "one mapping for the hosted port")
+	var mapped_port: int = t.port
+	t.close()
+	check(_drain(t), "cleanup finishes after leaving")
+	check_eq(fake.deleted(), [mapped_port] as Array[int], "leaving removes the mapping")
+	check(not t.upnp_mapped, "no mapping is left after leaving")
+
+	var cgnat := FakeMapper.new()
+	cgnat.address = "100.64.3.4"
+	t = _host_with_mapper(cgnat)
+	r = _upnp_result(t)
+	check(r[0] == true and String(r[2]).contains("carrier-grade NAT"), "a private router address is reported as carrier-grade NAT")
+	t.close()
+	_drain(t)
+
+	var refusing := FakeMapper.new()
+	refusing.accept = false
+	t = _host_with_mapper(refusing)
+	r = _upnp_result(t)
+	check(r[0] == false and String(r[2]).contains("refused"), "a router that refuses the mapping is reported")
+	t.close()
+	check(_drain(t) and refusing.deleted().is_empty(), "nothing to remove after a refusal")
+
+	var none := FakeMapper.new()
+	none.found = TNetPortMapper.NO_ROUTER
+	t = _host_with_mapper(none)
+	r = _upnp_result(t)
+	check(r[0] == false and String(r[2]).contains("no UPnP router"), "no router is reported")
+	check(none.added().is_empty(), "no mapping without a router")
+	t.close()
+	_drain(t)
+
+	var closed := FakeMapper.new()
+	closed.found = TNetPortMapper.NOT_ALLOWED
+	t = _host_with_mapper(closed)
+	r = _upnp_result(t)
+	check(r[0] == false and String(r[2]).contains("does not allow"), "a router without UPnP enabled is reported")
+	t.close()
+	_drain(t)
+
+	var slow := FakeMapper.new()
+	slow.delay_ms = 600
+	t = _host_with_mapper(slow, 100)
+	var started: int = Time.get_ticks_msec()
+	r = _upnp_result(t)
+	check(r[0] == false and String(r[2]).contains("in time"), "a router that answers too late times out")
+	check(Time.get_ticks_msec() - started < 500, "the timeout does not wait for the router")
+	check(_drain(t), "the late attempt finishes in the background")
+	check_eq(slow.deleted(), slow.added(), "a mapping made after the timeout is removed")
+	check(not slow.added().is_empty() and not t.upnp_mapped, "the late mapping never counts")
+	t.close()
+	_drain(t)
+
+	var leaving := FakeMapper.new()
+	leaving.delay_ms = 200
+	t = _host_with_mapper(leaving)
+	var finished: Array[bool] = []
+	t.upnp_finished.connect(func(m: bool, _ip: String, _msg: String) -> void: finished.append(m))
+	var leaving_port: int = t.port
+	t.close()
+	check(_drain(t), "leaving during discovery finishes in the background")
+	check(finished.is_empty(), "no result is reported after leaving")
+	check_eq(leaving.deleted(), [leaving_port] as Array[int], "a mapping made after leaving is removed")
+
+
+func _test_webrtc_real() -> void:
+	var source: String = OS.get_environment(WEBRTC_ENV)
+	if source.is_empty():
+		print("test_net_transports: %s is not set, skipping the real WebRTC peers" % WEBRTC_ENV)
+		return
+	var ext_dir: String = _find_extension_dir(source, 4)
+	check(not ext_dir.is_empty(), "%s holds a .gdextension" % WEBRTC_ENV)
+	if ext_dir.is_empty():
+		return
+	var cache: String = OS.get_environment("XDG_CACHE_HOME")
+	if cache.is_empty():
+		cache = OS.get_environment("HOME").path_join(".cache")
+	var project: String = cache.path_join("tessera_tests").path_join("webrtc_project")
+	_remove_tree(project)
+	DirAccess.make_dir_recursive_absolute(project.path_join("tests"))
+	var settings := FileAccess.open(project.path_join("project.godot"), FileAccess.WRITE)
+	settings.store_string("config_version=5\n\n[application]\n\nconfig/name=\"tessera_webrtc_test\"\n\n" \
+		+ "[rendering]\n\nrenderer/rendering_method=\"gl_compatibility\"\n")
+	settings.close()
+	_copy_tree(ProjectSettings.globalize_path("res://addons/tessera_runtime"), project.path_join("addons/tessera_runtime"))
+	_copy_tree(ext_dir, project.path_join("addons").path_join(ext_dir.get_file()))
+	for file: String in ["t_test.gd", "t_core_fixtures.gd", WEBRTC_SCRIPT]:
+		DirAccess.copy_absolute(ProjectSettings.globalize_path("res://tests/" + file), project.path_join("tests/" + file))
+	var godot: String = OS.get_executable_path()
+	var output: Array = []
+	OS.execute(godot, ["--headless", "--path", project, "--import"], output, true)
+	output.clear()
+	var code: int = OS.execute(godot, ["--headless", "--path", project, "-s", "res://tests/" + WEBRTC_SCRIPT], output, true)
+	var text: String = "\n".join(PackedStringArray(output))
+	for line: String in text.split("\n"):
+		if line.begins_with("net_webrtc_peers") or line.contains("FAIL") or line.contains("ERROR"):
+			print(line)
+	check_eq(code, 0, "two real WebRTC peers connect, sync and step (exit code)")
+	check(text.contains(WEBRTC_SCRIPT + ": ") and text.contains(" 0 failures"), "the WebRTC peers script reports no failures")
+	_remove_tree(project)
+
+
+func _find_extension_dir(path: String, depth: int) -> String:
+	var dir := DirAccess.open(path)
+	if dir == null:
+		return ""
+	for file: String in dir.get_files():
+		if file.get_extension() == "gdextension":
+			return path.simplify_path()
+	if depth <= 0:
+		return ""
+	for sub: String in dir.get_directories():
+		var found: String = _find_extension_dir(path.path_join(sub), depth - 1)
+		if not found.is_empty():
+			return found
+	return ""
+
+
+func _copy_tree(from: String, to: String) -> void:
+	DirAccess.make_dir_recursive_absolute(to)
+	var dir := DirAccess.open(from)
+	if dir == null:
+		return
+	for file: String in dir.get_files():
+		DirAccess.copy_absolute(from.path_join(file), to.path_join(file))
+	for sub: String in dir.get_directories():
+		_copy_tree(from.path_join(sub), to.path_join(sub))
+
+
+func _remove_tree(path: String) -> void:
+	if not path.contains("tessera_tests") or not DirAccess.dir_exists_absolute(path):
+		return
+	var dir := DirAccess.open(path)
+	dir.include_hidden = true
+	for file: String in dir.get_files():
+		DirAccess.remove_absolute(path.path_join(file))
+	for sub: String in dir.get_directories():
+		_remove_tree(path.path_join(sub))
+	DirAccess.remove_absolute(path)
 
 
 func _close(sides: Array[EnetEnd]) -> void:
@@ -363,7 +593,11 @@ func _test_network_node() -> void:
 		holder.queue_free()
 		return
 	client_net.port = port
-	client_net.player_name = "Guest"
+	client_net.player_name = "Gu\u0007est"
+	client_net.player_appearance = SHEET
+	var client_started: Array[int] = []
+	client_net.session_started.connect(func() -> void:
+		client_started.append(1 if not client_net.sync.is_waiting_snapshot() else 0))
 	check_eq(client_net.join_enet("127.0.0.1"), OK, "network node starts joining")
 	var joined: bool = await _wait_until(func() -> bool:
 		return client_net.is_online() and not client_net.sync.is_waiting_snapshot() and spawned.size() == 1)
@@ -378,6 +612,17 @@ func _test_network_node() -> void:
 	check(on_host != null and on_host.get_parent() == host_map.get_node("Actors"), "remote player node sits beside the player")
 	check(on_host != null and host_map.node_for_actor(on_host.actor) == on_host, "remote node is bound to the map")
 	check_eq(host_net.session.player_name_of(id), "Guest", "host shows the client's name")
+	check_eq(host_net.player_display_name(id), "Guest", "player_display_name sanitizes the name")
+	check_eq(client_net.player_display_name(TNetSession.AUTHORITY), "Player", "the client knows the host's name")
+	check_eq(host_net.player_appearance_of(id), SHEET, "host knows the client's appearance")
+	check_eq(client_net.local_peer_id(), id, "local_peer_id on the client")
+	check_eq(host_net.local_peer_id(), TNetSession.AUTHORITY, "local_peer_id on the host")
+	check(on_host != null and on_host.sheet == load(SHEET), "the remote node wears the client's sheet")
+	var host_on_client: TesseraActor = client_net.remote_node(TNetSession.AUTHORITY)
+	check(host_on_client != null and host_on_client.sheet == null, "without an appearance the remote node uses the fallback sheet")
+	check_eq(client_started, [1] as Array[int], "session_started fires once, after the snapshot")
+	check(host_net.appearance_texture("res://tests/test_net_sync.gd") == null, "a script is not a sheet")
+	check(host_net.appearance_texture("user://x.png") == null, "only res:// sheets load")
 	check(client_net.remote_node(TNetSession.AUTHORITY) != null, "client shows the host as a remote node")
 	var client_player: TesseraPlayer = client_map.get_players()[0]
 	check_eq(client_map.world.try_step(client_player.actor, TDir.RIGHT, TMotion.WALK), TCollision.NONE, "client steps")
@@ -386,6 +631,28 @@ func _test_network_node() -> void:
 		return on_host.actor.cell == Vector2i(5, 3) and not on_host.actor.is_moving() \
 			and on_host.global_position == target)
 	check(moved, "the host's remote node walks to the accepted cell")
+	var lost_map: TesseraMap = _make_map("Elsewhere", Vector2i(2, 2))
+	var lost_side := Node.new()
+	holder.add_child(lost_side)
+	lost_side.add_child(lost_map)
+	await process_frame
+	var lost_net := lost_map.get_node("Network") as TesseraNetwork
+	var lost_failed: Array[String] = []
+	var lost_events: Array[String] = []
+	lost_net.session_failed.connect(func(r: String) -> void: lost_failed.append(r))
+	lost_net.session_started.connect(func() -> void: lost_events.append("started"))
+	lost_net.session_ended.connect(func(_r: String) -> void: lost_events.append("ended"))
+	lost_net.port = port
+	check_eq(lost_net.join_enet("127.0.0.1"), OK, "a client on a map the host lacks starts joining")
+	var refused: bool = await _wait_until(func() -> bool: return not lost_failed.is_empty())
+	check(refused, "a map the host cannot load fails the session")
+	if refused:
+		check(lost_failed[0].contains("does not have the map Elsewhere"), "the failure names the map (%s)" % lost_failed[0])
+	check(lost_events.is_empty(), "the refused client never started nor ended")
+	check(not lost_net.session.is_active() and lost_net.transport == null, "the refused client is back offline")
+	check(lost_map.get_players()[0].actor.controller.paused == false, "the refused client's player moves again")
+	var host_clean: bool = await _wait_until(func() -> bool: return host_net.session.players().size() == 2)
+	check(host_clean, "the host drops the refused client")
 	client_net.leave()
 	var gone: bool = await _wait_until(func() -> bool: return host_net.remote_node(id) == null)
 	check(gone, "host removes the node when the client leaves")

@@ -3,7 +3,8 @@ extends TNetTransport
 ## Direct UDP connection with ENet: LAN, or internet by public address. When hosting it can ask the
 ## router to forward the port with UPnP, on a background thread; upnp_finished reports whether the
 ## mapping worked and the router's public address. Without UPnP the host forwards the UDP port by
-## hand.
+## hand. The router is reached through a TNetPortMapper (UPnP by default; tests inject a fake), and
+## results are collected in poll().
 
 signal upnp_finished(mapped: bool, public_address: String, message: String)
 
@@ -12,6 +13,8 @@ const UPNP_DESCRIPTION := "Tessera game"
 
 var use_upnp: bool = true
 var upnp_timeout_ms: int = 2000
+var upnp_deadline_ms: int = 15000
+var port_mapper: TNetPortMapper
 var peer_timeout_ms: int = 10000
 var compress: bool = true
 var port: int = DEFAULT_PORT
@@ -20,12 +23,14 @@ var upnp_mapped: bool = false
 var upnp_busy: bool = false
 
 var _enet: ENetMultiplayerPeer
-var _thread: Thread
-var _cleanup_thread: Thread
-var _mapped_port: int = 0
-var _upnp: UPNP
 var _mutex := Mutex.new()
-var _cancelled: bool = false
+var _generation: int = 0
+var _workers: Dictionary[int, Thread] = {}
+var _results: Array[Dictionary] = []
+var _cleanups: Array[Thread] = []
+var _deadline: int = 0
+var _mapper: TNetPortMapper
+var _mapped_port: int = 0
 
 
 func kind() -> StringName:
@@ -79,13 +84,29 @@ func join(address: String, p_port: int = DEFAULT_PORT) -> Error:
 func start_upnp() -> void:
 	if upnp_busy or _enet == null:
 		return
-	if _thread != null and _thread.is_started():
-		_thread.wait_to_finish()
-	_set_cancelled(false)
+	_remove_mapping()
+	var gen: int = _next_generation()
 	upnp_busy = true
+	_deadline = Time.get_ticks_msec() + upnp_deadline_ms
 	set_status("asking the router to open UDP port %d" % port)
-	_thread = Thread.new()
-	_thread.start(_upnp_work.bind(port, upnp_timeout_ms))
+	var mapper: TNetPortMapper = port_mapper if port_mapper != null else TNetUpnpPortMapper.new()
+	var thread := Thread.new()
+	_workers[gen] = thread
+	thread.start(_upnp_work.bind(mapper, gen, port, upnp_timeout_ms))
+
+
+func poll() -> void:
+	if _workers.is_empty() and _cleanups.is_empty():
+		return
+	_collect_upnp_results()
+	if upnp_busy and Time.get_ticks_msec() > _deadline:
+		_next_generation()
+		upnp_busy = false
+		_finish_upnp(false, "", "the router did not answer in time; forward UDP port %d by hand" % port)
+	for i: int in range(_cleanups.size() - 1, -1, -1):
+		if not _cleanups[i].is_alive():
+			_cleanups[i].wait_to_finish()
+			_cleanups.remove_at(i)
 
 
 func close() -> void:
@@ -93,9 +114,13 @@ func close() -> void:
 		_enet.peer_connected.disconnect(_on_enet_peer_connected)
 	super.close()
 	_enet = null
-	_set_cancelled(true)
+	_next_generation()
 	upnp_busy = false
 	_remove_mapping()
+
+
+func background_work_pending() -> bool:
+	return not _workers.is_empty() or not _cleanups.is_empty()
 
 
 static func local_addresses() -> PackedStringArray:
@@ -147,87 +172,107 @@ func _on_enet_peer_connected(id: int) -> void:
 		p.set_timeout(32, peer_timeout_ms / 2, peer_timeout_ms)
 
 
-func _upnp_work(p_port: int, timeout_ms: int) -> void:
-	var u := UPNP.new()
+func _upnp_work(mapper: TNetPortMapper, gen: int, p_port: int, timeout_ms: int) -> void:
 	var mapped: bool = false
 	var ip: String = ""
 	var message: String = ""
-	var err: int = u.discover(timeout_ms, 2, "InternetGatewayDevice")
-	if err != UPNP.UPNP_RESULT_SUCCESS:
+	var found: int = mapper.discover(timeout_ms)
+	if found == TNetPortMapper.NO_ROUTER:
 		message = "no UPnP router answered; forward UDP port %d by hand" % p_port
-	elif u.get_gateway() == null or not u.get_gateway().is_valid_gateway():
+	elif found != TNetPortMapper.FOUND:
 		message = "the router does not allow UPnP; forward UDP port %d by hand" % p_port
 	else:
-		var r: int = u.add_port_mapping(p_port, p_port, UPNP_DESCRIPTION, "UDP", 0)
-		mapped = r == UPNP.UPNP_RESULT_SUCCESS
-		ip = u.query_external_address()
+		mapped = mapper.add_mapping(p_port, UPNP_DESCRIPTION)
+		ip = mapper.external_address() if mapped else ""
 		if not mapped:
 			message = "the router refused to open UDP port %d; forward it by hand" % p_port
 		elif is_private_address(ip):
 			message = "port opened, but the router's own address %s is private (carrier-grade NAT): internet players cannot reach it directly" % ip
+		elif ip.is_empty():
+			message = "UDP port %d open, but the router did not tell its public address" % p_port
 		else:
 			message = "UDP port %d open; players join %s:%d" % [p_port, ip, p_port]
-	if mapped and _is_cancelled():
-		u.delete_port_mapping(p_port, "UDP")
+	_mutex.lock()
+	var stale: bool = gen != _generation
+	_mutex.unlock()
+	if mapped and stale:
+		mapper.delete_mapping(p_port)
 		mapped = false
-	_upnp_done.call_deferred(u if mapped else null, p_port, mapped, ip, message)
+	_mutex.lock()
+	_results.append({"gen": gen, "mapper": mapper, "port": p_port, "mapped": mapped, "ip": ip, "message": message})
+	_mutex.unlock()
 
 
-func _upnp_done(u: UPNP, p_port: int, mapped: bool, ip: String, message: String) -> void:
-	if _thread != null:
-		_thread.wait_to_finish()
-		_thread = null
-	if _is_cancelled():
-		if u != null:
-			_upnp = u
-			_mapped_port = p_port
-			_remove_mapping()
+func _collect_upnp_results() -> void:
+	_mutex.lock()
+	if _results.is_empty():
+		_mutex.unlock()
 		return
-	upnp_busy = false
-	if u != null:
-		_upnp = u
-		_mapped_port = p_port
+	var done: Array[Dictionary] = _results
+	_results = []
+	var current: int = _generation
+	_mutex.unlock()
+	for r: Dictionary in done:
+		var gen: int = r["gen"]
+		var thread: Thread = _workers.get(gen)
+		if thread != null:
+			thread.wait_to_finish()
+			_workers.erase(gen)
+		var mapped: bool = r["mapped"]
+		if gen == current and upnp_busy:
+			upnp_busy = false
+			if mapped:
+				_mapper = r["mapper"]
+				_mapped_port = r["port"]
+			_finish_upnp(mapped, r["ip"], r["message"])
+		elif mapped:
+			_start_cleanup(r["mapper"], r["port"])
+
+
+func _finish_upnp(mapped: bool, ip: String, message: String) -> void:
 	upnp_mapped = mapped
 	public_address = ip
 	set_status(message)
 	upnp_finished.emit(mapped, ip, message)
 
 
-func _set_cancelled(value: bool) -> void:
+func _next_generation() -> int:
 	_mutex.lock()
-	_cancelled = value
+	_generation += 1
+	var gen: int = _generation
 	_mutex.unlock()
-
-
-func _is_cancelled() -> bool:
-	_mutex.lock()
-	var value: bool = _cancelled
-	_mutex.unlock()
-	return value
+	return gen
 
 
 func _remove_mapping() -> void:
-	if _upnp == null or _mapped_port == 0:
-		return
-	if _cleanup_thread != null and _cleanup_thread.is_started():
-		_cleanup_thread.wait_to_finish()
-	_cleanup_thread = Thread.new()
-	_cleanup_thread.start(_delete_mapping.bind(_upnp, _mapped_port))
-	_upnp = null
+	if _mapper != null and _mapped_port != 0:
+		_start_cleanup(_mapper, _mapped_port)
+	_mapper = null
 	_mapped_port = 0
 	upnp_mapped = false
 
 
-static func _delete_mapping(u: UPNP, p_port: int) -> void:
-	u.delete_port_mapping(p_port, "UDP")
+func _start_cleanup(mapper: TNetPortMapper, p_port: int) -> void:
+	var thread := Thread.new()
+	_cleanups.append(thread)
+	thread.start(mapper.delete_mapping.bind(p_port))
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_PREDELETE:
-		_mutex.lock()
-		_cancelled = true
-		_mutex.unlock()
-		if _thread != null and _thread.is_started():
-			_thread.wait_to_finish()
-		if _cleanup_thread != null and _cleanup_thread.is_started():
-			_cleanup_thread.wait_to_finish()
+	if what != NOTIFICATION_PREDELETE:
+		return
+	_mutex.lock()
+	_generation += 1
+	_mutex.unlock()
+	for gen: int in _workers:
+		_workers[gen].wait_to_finish()
+	_workers.clear()
+	for r: Dictionary in _results:
+		if r["mapped"]:
+			(r["mapper"] as TNetPortMapper).delete_mapping(r["port"])
+	_results.clear()
+	if _mapper != null and _mapped_port != 0:
+		_mapper.delete_mapping(_mapped_port)
+	for thread: Thread in _cleanups:
+		thread.wait_to_finish()
+	_cleanups.clear()

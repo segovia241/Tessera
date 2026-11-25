@@ -14,6 +14,7 @@ describes how the code implements it.
 | `t_net_codec.gd` | `TNetCodec` | Length-prefixed strings and base64url |
 | `t_net_transport.gd` | `TNetTransport` | Base of every transport |
 | `t_net_enet_transport.gd` | `TNetEnetTransport` | ENet over UDP, with UPnP |
+| `t_net_port_mapper.gd`, `t_net_upnp_port_mapper.gd` | `TNetPortMapper`, `TNetUpnpPortMapper` | Router port forwarding behind a small interface (UPnP by default, fakes in tests) |
 | `t_net_webrtc_transport.gd` | `TNetWebRtcTransport` | WebRTC data channels, STUN / TURN |
 | `t_net_signaling.gd` | `TNetSignaling` | Base of every signaling provider for WebRTC |
 | `t_net_invite_signaling.gd` | `TNetInviteSignaling` | Manual signaling with invite codes |
@@ -42,8 +43,9 @@ the session tick counter, polls the `SceneMultiplayer` and runs timeouts and pin
 2. **Join**: `join(peer)` enters `CONNECTING`. When the transport reports the connection,
    `SceneMultiplayer` starts authentication and the client sends its handshake.
 3. **Handshake** (through `SceneMultiplayer.auth_callback`, before the peer counts as connected):
-   - client → host: `u8 0x54, u16 PROTOCOL_VERSION, str8 game_id, str8 player_name`;
+   - client → host: `u8 0x54, u16 PROTOCOL_VERSION, str8 game_id, str8 player_name, str8 appearance`;
    - host → client: `u8 0x54, u16 PROTOCOL_VERSION, str8 game_id, u8 result`.
+   `PROTOCOL_VERSION` is 2 (version 1 had no appearance).
    The host checks, in order: header, protocol version, game id, `accept_new_players`,
    `max_players` (pending joins count). `AUTH_OK` completes authentication; any other result is
    sent back and the peer is disconnected `KICK_DELAY_TICKS` (30) ticks later, so the reason
@@ -63,6 +65,24 @@ the session tick counter, polls the `SceneMultiplayer` and runs timeouts and pin
    `failed(reason)` ("could not connect", "connection timed out", "handshake timed out", or a
    handshake reason). Endings that happen inside `SceneMultiplayer.poll()` are deferred to the end
    of `poll()`.
+
+### Player identity
+
+Every player has a display name (`player_name`) and an appearance (`player_appearance`, a
+`res://` sprite sheet path; empty means "use the default"). Both are sanitized where they are
+produced and again on every peer that receives them, since the host relays what clients claim:
+
+- `TNetSession.sanitize_name(text, fallback = "Player")` removes C0/C1 control characters, zero-width
+  and bidi control characters (U+200B..U+200F, U+2028..U+202E, U+2060..U+206F, U+FEFF), strips the
+  edges and cuts to `NAME_MAX_LENGTH` (24) characters. An empty result becomes the fallback
+  (`"Player <peer id>"` for remote players).
+- `TNetSession.sanitize_appearance(path)` keeps the path only if it starts with `res://`, is at most
+  `APPEARANCE_MAX_LENGTH` (200) characters, names a file, and has no `..`, backslash or hidden
+  character; anything else becomes `""`.
+
+The host stores them from the handshake, sends them in `MSG_PEER_LIST` / `MSG_PEER_JOINED`, and
+everyone reads them with `player_name_of(peer)` / `appearance_of(peer)` (the local player's own
+values included). They are fixed for the session.
 
 Counters `packets_sent`, `packets_received`, `bytes_sent`, `bytes_received` count channel payloads
 (transport headers excluded).
@@ -87,8 +107,8 @@ Session messages on channel 0 (host → client):
 
 | Message | Layout |
 |---|---|
-| `MSG_PEER_LIST` (1) | `0, 1, u16 count, count × (u32 peer, str8 name)` |
-| `MSG_PEER_JOINED` (2) | `0, 2, u32 peer, str8 name` |
+| `MSG_PEER_LIST` (1) | `0, 1, u16 count, count × (u32 peer, str8 name, str8 appearance)` |
+| `MSG_PEER_JOINED` (2) | `0, 2, u32 peer, str8 name, str8 appearance` |
 | `MSG_PEER_LEFT` (3) | `0, 3, u32 peer` (6 bytes) |
 | `MSG_PING` (4) | `0, 4` (2 bytes, both directions) |
 
@@ -147,6 +167,17 @@ of every non-player actor. The others in the room get `MSG_SPAWN`. The client dr
 actors, places itself, spawns the remote players, places the NPCs, pauses their controllers and
 resumes its own. A late joiner therefore sees players and NPCs exactly where the authority has them.
 
+If the authority cannot get a world for the map id (`map_loader` returns null or is unset), it
+answers `MSG_REFUSE` with the client's serial and `REFUSE_UNKNOWN_MAP`, spawns nothing and opens no
+room. As a safety net, a client still waiting `snapshot_timeout_ticks` (600, 0 disables it) after
+`MSG_ENTER` gives up on its own. Either way the client stops waiting, unpauses its player,
+disconnects from the world it tried to enter (`local_world()` becomes null, later world messages
+are ignored) and emits `enter_failed(map_id, reason)`: `refuse_text(code, map_id)` ("the host does
+not have the map res://maps/cave.tscn") or "the host did not send the map state in time". The
+session itself stays online; `set_local` can try another map. `TesseraNetwork` turns
+`enter_failed` into `session_failed(reason)` (see below). A refusal or snapshot with an old serial
+is ignored.
+
 ### Rooms
 
 The authority keeps one `Room` per map id that has players: its `TWorld`, the player actors by peer
@@ -155,8 +186,8 @@ loop. Other rooms are built with `map_loader: Callable(map_id) -> TWorld` and ti
 `pre_tick()`. A room closes when its last player leaves (never the local one). When the host
 itself changes map, its old room gets a fresh world from `map_loader` if players remain there,
 and those players get new snapshots. Players on different maps never block each other. A client
-whose map id the authority cannot load gets no snapshot and keeps waiting; give the map loader
-every map a client can enter.
+whose map id the authority cannot load is refused (see above); give the map loader every map a
+client can enter.
 
 ### Leaving
 
@@ -180,6 +211,7 @@ into buffers allocated once in `TNetWorldSync._init`, so steady-state play alloc
 | `MSG_REJECT` (7) | A→C | 12 | `u8 epoch, u16 seq, s16 x, s16 y, u8 facing, u16 flags` |
 | `MSG_LEAVE` (8) | A→C | 6 | `u32 peer` |
 | `MSG_PLACE` (9) | A→C | 12 | `u8 kind (0 player, 1 actor), u32 id, s16 x, s16 y, u8 facing` |
+| `MSG_REFUSE` (10) | A→C | 4 | `u8 serial, u8 reason (1 unknown map)` |
 
 `flags` bit 0 is swimming. `dir` is a `TDir`, `speed` a `TMotion` id. `str8` is a one-byte length
 and UTF-8 bytes (cut at 255), `str16` the same with a `u16` length (`TNetCodec`).
@@ -213,21 +245,58 @@ player in the room. ENet adds its own headers and range-coder compression.
 `peer_timeout_ms` (10 s). `local_addresses()` (static) lists the machine's IPv4 LAN addresses for
 the host to show.
 
-UPnP, when `use_upnp` is true (default), starts after hosting on a background thread:
-`UPNP.discover(upnp_timeout_ms = 2000, 2, "InternetGatewayDevice")`, `add_port_mapping` for the UDP
-port and `query_external_address`. The result comes back on the main thread through
-`upnp_finished(mapped, public_address, message)` and `status`. A private external address (10/8,
-172.16/12, 192.168/16, 100.64/10, 127/8) means carrier-grade NAT: the port is mapped on the router
-but internet players still cannot reach it, and the message says so. `close()` cancels a running
-discovery and deletes the mapping on another thread. Set `use_upnp = false` to skip it (tests do).
+UPnP, when `use_upnp` is true (default), starts after hosting on a background thread. The router is
+reached through `TNetPortMapper`, whose blocking methods run on that thread:
+
+| Method | Meaning |
+|---|---|
+| `discover(timeout_ms) -> int` | `FOUND`, `NO_ROUTER` or `NOT_ALLOWED` (a device answered but is not a usable gateway) |
+| `add_mapping(port, description) -> bool` | forward the UDP port to this machine |
+| `external_address() -> String` | the router's public address |
+| `delete_mapping(port)` | remove the forward |
+
+`TNetUpnpPortMapper` (default) wraps Godot's `UPNP`: `discover(upnp_timeout_ms = 2000, 2,
+"InternetGatewayDevice")`, `add_port_mapping`, `query_external_address`, `delete_port_mapping`. Set
+`port_mapper` (on the transport, or on `TesseraNetwork` before `host_enet`) to inject another one;
+the tests use a fake.
+
+Each attempt has a generation number. The worker pushes its result into a mutex-guarded list and
+`poll()` (once per tick) applies it on the main thread: `upnp_finished(mapped, public_address,
+message)` and `status`. Outcomes: mapped ("UDP port N open; players join IP:N"), mapped behind
+carrier-grade NAT (a private external address, 10/8, 172.16/12, 192.168/16, 100.64/10, 127/8: the
+port is open on the router but internet players still cannot reach it), refused by the router, no
+router, router without UPnP, and timed out: if no result arrives within `upnp_deadline_ms` (15 s)
+`poll()` reports failure ("did not answer in time") at once and the attempt is abandoned. A result
+from an abandoned or closed attempt is never reported; if it had mapped the port, the mapping is
+deleted (by the worker itself, or on a cleanup thread). `close()` abandons a running attempt and
+deletes an active mapping on a cleanup thread; `background_work_pending()` is true until those
+threads are joined by `poll()`. Freeing the transport waits for its threads. Set `use_upnp = false`
+to skip UPnP (most tests do).
 
 ### WebRTC
 
 `TNetWebRtcTransport` uses `WebRTCMultiplayerPeer`. `is_supported()` is true on web exports and
 when the `webrtc-native` GDExtension registered `WebRTCLibPeerConnection`; otherwise
 `is_available()` is false, `unavailable_reason()` explains it, and `host()` / `join()` return
-`ERR_UNAVAILABLE` without creating any WebRTC object. The extension goes in the game project's
-`addons/webrtc/`; Tessera does not ship it.
+`ERR_UNAVAILABLE` without creating any WebRTC object. Tessera does not ship the extension.
+
+#### Adding webrtc-native to a game
+
+1. Download the official `webrtc-native` release (tested with 1.2.2-stable, the
+   `godot-extension-webrtc` archive) from the godot-webrtc-native GitHub releases or the Asset
+   Library, and copy its `webrtc_native/` folder (the one holding `webrtc_native.gdextension` and
+   `lib/`) to the game's `addons/webrtc_native/`. Library paths inside the `.gdextension` file are
+   relative, so another folder under `res://` also works.
+2. Open the project in the Godot editor once (or run `godot --headless --path game --import`): the
+   editor registers the extension in `.godot/extension_list.cfg`.
+3. Exports include GDExtension libraries automatically: the exporter copies the library matching
+   each preset's platform and architecture (`linux.release.x86_64`, `android.release.arm64`,
+   `windows.release.x86_64`, `macos.release`, `ios.release.arm64`, ...). Export templates must be
+   the release ones for release builds. Do not exclude `addons/webrtc_native/` in the export
+   filters. Web exports skip it (`exclude_tags = ["web"]`) and use the browser's WebRTC.
+4. On Android the INTERNET permission is needed (it is for any multiplayer).
+
+`TNetWebRtcTransport.is_supported()` then returns true and the invite code flow works.
 
 ICE servers: `stun_servers` (Google and Cloudflare public STUN by default) plus
 `add_turn_server(url, username, credential)`; `ice_configuration()` builds the dictionary.
@@ -263,8 +332,11 @@ raw    = u8 kind (1 offer, 2 answer), u32 peer_id, str8 game, str16 sdp,
 `decode` finds the prefix anywhere in the text, ignores spaces and line breaks (chat apps wrap
 long text), rejects any other character, checks the size limit (64 KiB raw), the checksum and the
 exact decompressed size, and parses defensively. It returns an empty `Dictionary` for anything
-invalid, without printing errors. A typical offer with three candidates is about 740 characters;
-SDP is mostly random fingerprints and keys, so compression saves little.
+invalid, without printing errors. Measured with webrtc-native 1.2.2 between two peers on one
+machine with host candidates only (no STUN), an invite code is about 625-635 characters and an
+answer code about 625-630; each STUN (server reflexive) candidate adds roughly 60-80 more, so
+expect about 700-800 over the internet. SDP is mostly random fingerprints and keys, so compression
+saves little.
 
 ### Signaling
 
@@ -297,8 +369,10 @@ current transport, and sets `process_physics_priority = -1` so that every physic
 order: `transport.poll()`, `session.poll()`, `sync.pre_tick()`, then the map's own tick.
 
 Exported: `map` (default: closest `TesseraMap` ancestor), `player` (default: the map's first
-`TesseraPlayer`), `game_id` (default: the project name), `player_name`, `max_players`, `port`,
-`use_upnp`, `remote_sheet` (default: the local player's sheet), `command_line`.
+`TesseraPlayer`), `game_id` (default: the project name), `player_name`, `player_appearance` (a `res://` sprite sheet
+path; empty uses the others' fallback), `max_players`, `port`, `use_upnp`, `remote_sheet`
+(fallback sheet for remote players; default: the local player's sheet), `command_line`. Plain
+property `port_mapper` replaces the UPnP mapper for `host_enet`.
 
 API for the app or game UI:
 
@@ -312,6 +386,10 @@ API for the app or game UI:
 | `start_with_peer(peer, hosting) -> Error` | any other `MultiplayerPeer` (loopback, relay) |
 | `leave(reason = "left")` | end the session and close the transport |
 | `is_online()`, `is_host()`, `local_addresses()`, `map_id()`, `remote_node(peer)` | queries |
+| `local_peer_id() -> int` | this peer's id while online (1 on the host), 0 offline |
+| `player_display_name(peer) -> String` | sanitized display name of any player, the local one included; `""` if unknown |
+| `player_appearance_of(peer) -> String` | sanitized appearance path of any player; `""` for default or unknown |
+| `appearance_texture(path) -> Texture2D` | the sheet for an appearance path, or null |
 | `session`, `sync`, `transport` | the underlying objects (player list, counters, module channels) |
 
 Signals: `status_changed(text)`, `session_started`, `session_ended(reason)`,
@@ -319,12 +397,27 @@ Signals: `status_changed(text)`, `session_started`, `session_ended(reason)`,
 `remote_player_spawned(peer, node)`, `remote_player_despawned(peer)`, `invite_code_ready(code)`,
 `upnp_finished(mapped, public_address, message)`.
 
+`session_started` fires once the local player is in the shared map: at once on the host, and on a
+client after its first snapshot (not when the connection opens). `session_failed(reason)` fires
+when the connection or handshake fails, and also when the authority refuses the map or the
+snapshot times out: the node then leaves the session (outside `SceneMultiplayer.poll`, at the end
+of its physics tick), closes the transport, frees remote nodes, sets the status to the reason and
+emits `session_failed` without `session_ended`. A client therefore sees either `session_started`
+... `session_ended`, or only `session_failed`.
+
 When `TNetWorldSync` spawns a remote player in the map's world, the node creates a plain
-`TesseraActor` (footprint from the actor, `remote_sheet`), adds it next to the local player (so the
+`TesseraActor` (footprint from the actor; sheet: the player's appearance if
+`appearance_texture` loads it, else `remote_sheet`, else the local player's sheet), adds it next to the local player (so the
 y-sorted parent orders it) and binds it with `TesseraMap.attach_actor_node(node, actor)`: the
 actor already lives in the world, has no controller and moves only through replicated
 `force_step`s. Despawn calls `TesseraMap.detach_actor_node(node)` and frees the node. UIs can
-decorate remote nodes (name labels) from `remote_player_spawned`.
+decorate remote nodes (name labels) from `remote_player_spawned`, reading
+`player_display_name(peer)`.
+
+`appearance_texture(path)` only loads sanitized `res://` paths whose extension is an image or a
+resource file (`png`, `webp`, `jpg`, `jpeg`, `svg`, `tga`, `bmp`, `tres`, `res`), that
+`ResourceLoader.exists`, and that load as `Texture2D`; scenes and scripts are never loaded from a
+remote claim. A missing sheet (an older or modded copy of the game) silently falls back.
 
 Map ids are the map scene's `scene_file_path` (or the node name when it has none). The authority's
 `map_loader` is `load_map_world`: it instantiates the scene at that path outside the tree, turns
@@ -338,12 +431,34 @@ Without a UI, the node reads the user arguments after `--` once the map is ready
 
 - `tests/test_net_sync.gd`: session and world sync over `TNetLoopback` with latency (handshake,
   accept, reject and rollback, contested cells, mid-step occupancy, late join, rooms, disconnects,
-  timeouts, NPCs, turns and bumps, message sizes, channels).
+  timeouts, NPCs, turns and bumps, message sizes, channels, refused map, snapshot timeout, name and
+  appearance sanitizing and replication).
 - `tests/test_net_transports.gd`: invite code round trip and rejection of garbage and wrong-type
   codes, WebRTC unavailable without the extension (skipped when it is installed), a real ENet
-  host and client on 127.0.0.1 (handshake, one accepted step, leave) with UPnP off, and two
-  `TesseraNetwork` nodes on two maps over ENet. Every network wait is a polling loop with a
-  5 second deadline.
+  host and client on 127.0.0.1 (handshake, one accepted step, leave) with UPnP off, the UPnP logic
+  with a fake `TNetPortMapper` (mapped, carrier-grade NAT, refused, no router, not allowed,
+  timeout with a late mapping removed, leaving during discovery, cleanup on leave), and
+  `TesseraNetwork` nodes on maps over ENet (remote node with the client's appearance sheet, display
+  names, `local_peer_id`, `session_started` after the snapshot, a client on a map the host lacks
+  getting `session_failed`). Every network wait is a polling loop with a 5 second deadline.
+- Real WebRTC (opt-in): with `TESSERA_WEBRTC_EXTENSION_DIR` pointing at a folder that holds the
+  webrtc-native `.gdextension` (or a parent of it, up to 4 levels), `test_net_transports` builds a
+  throwaway project in `~/.cache/tessera_tests/webrtc_project` (minimal `project.godot`, a copy of
+  `addons/tessera_runtime`, the extension folder under `addons/`, `tests/t_test.gd`,
+  `tests/t_core_fixtures.gd`, `tests/net_webrtc_peers.gd`), imports it and runs
+  `net_webrtc_peers.gd` in a child Godot (same lock and caps, since it runs inside the test).
+  That script runs two real WebRTC peers in one process over localhost without STUN, exchanging
+  invite and answer codes: handshake, snapshot, one accepted step, leave. It prints the measured
+  code lengths. The copy is deleted afterwards. Without the variable the test prints a skip line.
+  ```
+  TESSERA_WEBRTC_EXTENSION_DIR=~/path/to/addons/webrtc_native tests/run.sh test_net_transports
+  ```
+- Real UPnP (opt-in, touches the router): `tests/test_net_upnp_real.gd` hosts ENet on a random
+  port, asks the real router for a mapping, prints the outcome and removes it. It only does so with
+  `TESSERA_REAL_UPNP=1` (otherwise it prints a skip line) and is not in `run_all.sh`:
+  ```
+  TESSERA_REAL_UPNP=1 TESSERA_TEST_IMPORT=1 tests/run.sh test_net_upnp_real
+  ```
 
 Run with `tests/run.sh test_net_sync test_net_transports`.
 
@@ -354,5 +469,5 @@ Run with `tests/run.sh test_net_sync test_net_transports`.
   inventory and anything modules add travel on their own channels.
 - The authority validates movement only; anything else a client claims must be validated by the
   module that receives it.
-- Clients see other players with one sheet (`remote_sheet`); per-player appearance needs a module
-  message.
+- Name and appearance are fixed when joining; changing them needs a rejoin (or a module message).
+  An appearance is only a path: every copy of the game must ship that sheet.
