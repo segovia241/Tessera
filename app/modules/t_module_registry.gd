@@ -67,6 +67,16 @@ func project_templates() -> Array[Dictionary]:
 	return result
 
 
+func demos() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for m: TAppModule in modules:
+		for d: Dictionary in m.demos():
+			var entry := d.duplicate()
+			entry["module"] = m.id
+			result.append(entry)
+	return result
+
+
 func find_template(template_id: StringName) -> Dictionary:
 	for t: Dictionary in project_templates():
 		if StringName(t.get("id", "")) == template_id:

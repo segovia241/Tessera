@@ -14,10 +14,35 @@ func run() -> void:
 	_test_overlay_and_modules(registry, projects_dir)
 	_test_bundles(registry, projects_dir)
 	_test_defaults()
+	_test_size(registry, projects_dir)
 	_test_links(registry, projects_dir)
 	_test_partial_failure(registry, projects_dir)
 	TProjectService.delete_dir(base_dir)
 	check(not DirAccess.dir_exists_absolute(base_dir), "test folder cleaned up")
+
+
+func _test_size(registry: String, projects_dir: String) -> void:
+	var service := TProjectService.new(registry)
+	var base: Vector2i = TProjectService.read_project_size("res://templates/game_base/project.godot")
+	check_eq(base, TProjectService.DEFAULT_SIZE, "the base template uses the default resolution")
+	check(not service.validate_size(Vector2i(10, 10)).is_empty(), "a tiny resolution is rejected")
+	check(service.validate_size(Vector2i(256, 192)).is_empty(), "a small pixel-art resolution is accepted")
+	check(service.create_project("Tiny", projects_dir, [], Vector2i(10, 10)).is_empty(), "and stops the project from being created")
+	check(not DirAccess.dir_exists_absolute(projects_dir.path_join("Tiny")), "without leaving a folder")
+	var info := service.create_project("Sized", projects_dir, [], Vector2i(256, 192))
+	check(not info.is_empty(), "a project is created with its own resolution: " + service.last_error)
+	var file: String = projects_dir.path_join("Sized/project.godot")
+	check_eq(TProjectService.read_project_size(file), Vector2i(256, 192), "the resolution is in its project.godot")
+	var cfg := ConfigFile.new()
+	check_eq(cfg.load(file), OK, "which still parses")
+	check_eq(int(cfg.get_value("display", "window/size/window_width_override", 0)), 1024, "the window is a whole multiple of it")
+	check_eq(int(cfg.get_value("display", "window/size/window_height_override", 0)), 768, "in both axes")
+	check_eq(String(cfg.get_value("application", "config/name", "")), "Sized", "and the name is still there")
+	check_eq(TProjectService.window_size_for(Vector2i(640, 360)), Vector2i(1280, 720), "640x360 opens at twice its size")
+	var plain := service.create_project("Plain", projects_dir)
+	check_eq(TProjectService.read_project_size(String(plain.get("path", "")).path_join("project.godot")), base, "without a resolution the template's stays")
+	service.delete_project(projects_dir.path_join("Sized"))
+	service.delete_project(projects_dir.path_join("Plain"))
 
 
 func _test_create_list_delete(registry: String, projects_dir: String) -> void:

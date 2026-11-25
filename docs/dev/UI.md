@@ -133,7 +133,8 @@ and `DisplayServer.screen_get_scale()` elsewhere. It runs on start, on `size_cha
 | `app/main.tscn`, `app/tessera_app.gd` | `TesseraApp`: services, theme and scale, screen stack (`push_screen`, `pop_screen`, `go_back`), overlay layer, `open_project`, `open_settings` |
 | `app/screens/t_screen.gd` | `TScreen` base (`app`, `handle_back()`, `on_shown()`, `retranslate()`, `is_phone()`) |
 | `app/screens/t_project_manager_screen.gd` | Project list, create, export, delete |
-| `app/screens/t_create_project_dialog.gd` | Name, location (folder picker on desktop), template picker when modules add templates |
+| `app/screens/t_create_project_dialog.gd` | Name, location (folder picker on desktop), game resolution (640x360 by default), template picker when modules add templates |
+| `app/screens/t_demo_dialog.gd` | The demos the modules offer, one button per scene; opened from the play action of the main screen |
 | `app/screens/t_editor_screen.gd`, `t_map_canvas.gd` | Placeholder editor: app bar, map area, side panel tabs (built-in plus module tabs) |
 | `app/screens/t_settings_screen.gd` | Language (System plus `TLocale.available()`, by native name), theme (system/light/dark) and interface size |
 | `app/screens/t_project_controls_screen.gd` | `TProjectControlsScreen`: the open project's default controls (opened from the editor app bar) |
@@ -144,7 +145,9 @@ and `DisplayServer.screen_get_scale()` elsewhere. It runs on start, on `size_cha
 
 ### TProjectService
 
-- `create_project(name, parent_dir, overlays = []) -> Dictionary` copies `base_sources`
+- `create_project(name, parent_dir, overlays = [], size = Vector2i.ZERO) -> Dictionary` writes the game
+  resolution `size` (and a window that is a whole multiple of it) into the new `project.godot` when
+  given, after it copies `base_sources`
   (`res://templates/game_base` -> project root, `res://addons/tessera_runtime` ->
   `addons/tessera_runtime`) and then each overlay `[res_dir, dest_rel]`, recursively, skipping
   `.godot`, `.import` and `.git`. Missing or empty sources are fine. Then it writes `config/name` into
@@ -214,6 +217,11 @@ specific module. A module overrides:
 - `project_templates() -> Array[Dictionary]`: `{id, name, description, overlays}`, where `overlays`
   is an array of `[res_dir, dest_rel]` copied over `game_base`. The create dialog shows a template
   picker only when at least one exists; without modules projects come from `game_base` only.
+- `demos() -> Array[Dictionary]`: `{id, name, description, template, scenes}`, playable examples of
+  one of its templates; `scenes` is `[{name, scene}]`. When a module offers one and the engine binary
+  can run projects (not in an exported app), the main screen shows a play action that opens
+  `TDemoDialog`. `TDemoRunner` (`app/services/t_demo_runner.gd`) copies the template into
+  `user://demos/<id>`, imports it and starts the game on the chosen scene, each in its own process.
 - `export_exclude_filters() -> PackedStringArray`: globs for exports that leave the module out.
 
 `tests/fixtures/modules/sample/` is a minimal example used by the tests.

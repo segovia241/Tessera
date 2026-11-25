@@ -22,6 +22,10 @@ extends Node3D
 
 signal map_ready
 
+## WINDOW draws at the full window resolution with 4x antialiasing, and gives the window back as it was
+## when the map leaves the tree. GAME draws at the project's own resolution, scaled up unfiltered.
+enum Resolution { WINDOW, GAME }
+
 const CAMERA_AIM := 0.25
 const COLLISION_MAP_NAME := "Collision"
 
@@ -53,9 +57,11 @@ const COLLISION_MAP_NAME := "Collision"
 @export_range(0.1, 4.0) var sprite_texel: float = 0.875
 ## Narrow the field of view a little so each sheet pixel covers a whole number of screen pixels.
 @export var sprite_pixel_perfect: bool = true
-## Draw the map at the full window resolution with 4x antialiasing instead of at the game's pixel
-## resolution. The window goes back to how it was when the map leaves the tree.
-@export var window_resolution: bool = true
+## Screen pixels per sheet pixel when `sprite_pixel_perfect` is on. 0 picks the whole number closest
+## to the size the characters have with `camera_fov`.
+@export_range(0, 12) var sprite_scale: int = 0
+## Resolution the map is drawn at.
+@export var resolution: Resolution = Resolution.WINDOW
 
 var grid: TMapGrid
 var world: TWorld
@@ -76,7 +82,7 @@ func _ready() -> void:
 		build_water()
 		return
 	TLocale.load_once()
-	if window_resolution:
+	if resolution == Resolution.WINDOW:
 		var root: Window = get_tree().root
 		_window_before = [root.content_scale_mode, root.msaa_3d]
 		root.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
@@ -203,7 +209,7 @@ func build_water() -> void:
 	if _ponds.is_empty():
 		return
 	var gm: GridMap = find_grid_map()
-	var info: Dictionary = gm.mesh_library.get_meta(&"tessera_pond", {}) if gm.mesh_library != null else {}
+	var info: Dictionary = gm.mesh_library.get_meta(TTileLibrary3D.POND, {}) if gm.mesh_library != null else {}
 	var radius: float = info.get("radius", TPondWater3D.RADIUS)
 	var mat: ShaderMaterial = TPondWater3D.material(info.get("ground") as Texture2D, radius)
 	_water = MeshInstance3D.new()
@@ -358,6 +364,8 @@ func _snapped_fov(lines: float) -> float:
 		return camera_fov
 	var low: int = maxi(1, floori(exact))
 	var k: int = low if absf(log(exact / low)) <= absf(log((low + 1) / exact)) else low + 1
+	if sprite_scale > 0:
+		k = sprite_scale
 	return rad_to_deg(2.0 * atan(texel * lines / (2.0 * depth * k)))
 
 

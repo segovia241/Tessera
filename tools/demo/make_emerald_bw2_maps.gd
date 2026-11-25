@@ -11,7 +11,6 @@ const M_SAND := 0x201
 const M_TALL_GRASS := 0x00D
 const M_TREES: Array[int] = [0x1D4, 0x1D6]
 const M_CLEARING: Array[int] = [0x1D0, 0x1D1, 0x1D2, 0x1D8, 0x1D9, 0x1DA, 0x1E0, 0x1E1, 0x1E2]
-const GROUPS := {"grass": "green", "flowers": "green", "tall_grass": "green", "mountain": "green"}
 const SHEET_ROWS: Array[int] = [1, 0, 2, 3]
 
 const TOWN_EXIT: Array[int] = [10, 11]
@@ -49,15 +48,7 @@ const ROUTE_OBJECTS := [["crag", Vector2i(10, 12)], ["stone", Vector2i(15, 9)], 
 const ROUTE_PEOPLE := [["Youngster", "youngster", Vector2i(15, 8), TDir.UP, 0], ["Lass", "lass", Vector2i(2, 13), TDir.DOWN, 2]]
 
 var _lib: MeshLibrary
-var _items: Dictionary
-var _autotile: Dictionary
-var _steps: Dictionary
-var _ground: Dictionary[Vector2i, String] = {}
-var _height: Dictionary[Vector2i, int] = {}
-var _objects: Dictionary[Vector2i, String] = {}
-var _free: Dictionary[Vector2i, bool] = {}
-var _blocked: Dictionary[Vector2i, bool] = {}
-var _ramps: Dictionary[Vector2i, String] = {}
+var _land: TTerrain3D
 
 
 func _init() -> void:
@@ -66,9 +57,6 @@ func _init() -> void:
 		_convert_characters(args[1])
 	elif args.size() >= 2 and args[0] == "maps":
 		_lib = load(LIB)
-		_items = _lib.get_meta(&"tessera_items")
-		_autotile = _lib.get_meta(&"tessera_autotile")
-		_steps = _lib.get_meta(&"tessera_steps")
 		_save(_town(_layout(args[1], "LittlerootTown")), "res://maps/villa_raiz.tscn")
 		_save(_route(_layout(args[1], "Route101")), "res://maps/ruta_101.tscn")
 	else:
@@ -102,26 +90,14 @@ func _metatile(bytes: PackedByteArray, x: int, y: int) -> int:
 
 
 func _reset() -> void:
-	_ground.clear()
-	_height.clear()
-	_objects.clear()
-	_free.clear()
-	_blocked.clear()
-	_ramps.clear()
+	_land = TTerrain3D.new(_lib)
 	var side: int = SIDE + 2 * MARGIN
-	for y: int in side:
-		for x: int in side:
-			_ground[Vector2i(x, y)] = "grass"
-			_height[Vector2i(x, y)] = 0
+	_land.fill(Rect2i(0, 0, side, side), "grass", 0)
 
 
 func _rect(a: Vector2i, b: Vector2i, key: String) -> void:
-	var m := Vector2i(MARGIN, MARGIN)
-	for y: int in range(mini(a.y, b.y), maxi(a.y, b.y) + 1):
-		for x: int in range(mini(a.x, b.x), maxi(a.x, b.x) + 1):
-			var c := Vector2i(x, y) + m
-			if _ground.has(c):
-				_ground[c] = key
+	var area := Rect2i(a.min(b) + Vector2i(MARGIN, MARGIN), (a - b).abs() + Vector2i.ONE)
+	_land.fill(area, key, -1, true)
 
 
 func _inside(c: Vector2i) -> bool:
@@ -139,9 +115,9 @@ func _town(bytes: PackedByteArray) -> TesseraMap3D:
 			var tile: int = _metatile(bytes, x, y)
 			var c := Vector2i(x, y) + m
 			if tile == M_FLOWERS:
-				_ground[c] = "flowers"
+				_land.paint(c, "flowers")
 			elif tile == M_SAND:
-				_ground[c] = "path"
+				_land.paint(c, "path")
 			elif tile in M_TREES:
 				trees.append(c)
 	for y: int in range(0, side, 2):
@@ -150,7 +126,7 @@ func _town(bytes: PackedByteArray) -> TesseraMap3D:
 			if not _inside(c) and not (y < MARGIN and (x - MARGIN) in TOWN_EXIT):
 				trees.append(c)
 	for c: Vector2i in trees:
-		_objects[c] = "hiun_tree"
+		_land.set_object(c, "hiun_tree")
 	for pair: Array in TOWN_ROADS:
 		_rect(pair[0], pair[1], "path")
 	for pair: Array in TOWN_POND:
@@ -159,24 +135,24 @@ func _town(bytes: PackedByteArray) -> TesseraMap3D:
 	for pair: Array in TOWN_BEDS:
 		_rect(pair[0], pair[1], "flowers")
 	for o: Array in TOWN_OBJECTS:
-		_objects[(o[1] as Vector2i) + m] = o[0]
-	for c: Vector2i in _height:
+		_land.set_object((o[1] as Vector2i) + m, o[0])
+	for c: Vector2i in _land.ground.keys():
 		if not _inside(c) and not (c.y < MARGIN and (c.x - MARGIN) in TOWN_EXIT):
-			_height[c] = 1
+			_land.set_level(c, 1)
 	for b: Dictionary in BUILDINGS:
 		var door: Vector2i = (b.door as Vector2i) + m
 		var anchor: Vector2i = door + Vector2i(int(b.dx) - 1, -2)
 		var origin := Vector2((anchor.x + 1) * 16.0, (anchor.y + 1) * 16.0)
 		var box: Array = b.box
-		for c: Vector2i in _height:
+		for c: Vector2i in _land.ground.keys():
 			var cx: float = (c.x + 0.5) * 16.0 - origin.x
 			var cz: float = (c.y + 0.5) * 16.0 - origin.y
 			if cx > box[0] and cx < box[2] and cz > box[1] and cz < box[3] and c.x == door.x and c.y > door.y:
-				_free[c] = true
-		_objects[anchor] = b.item
-		_objects[door] = b.leaf
+				_land.allow(c)
+		_land.set_object(anchor, b.item)
+		_land.set_object(door, b.leaf)
 	for s: Array in TOWN_SIGNS:
-		_objects[(s[0] as Vector2i) + m] = s[1]
+		_land.set_object((s[0] as Vector2i) + m, s[1])
 	var map: TesseraMap3D = _build_map("VillaRaiz")
 	_add_people(map, TOWN_PEOPLE, TOWN_ARRIVAL + m, TDir.DOWN)
 	return map
@@ -191,7 +167,7 @@ func _route(bytes: PackedByteArray) -> TesseraMap3D:
 	var m := Vector2i(MARGIN, MARGIN)
 	var side: int = SIDE + 2 * MARGIN
 	var trees: Array[Vector2i] = []
-	for c: Vector2i in _height.keys():
+	for c: Vector2i in _land.ground.keys():
 		var e: Vector2i = c - m
 		var north: bool = e.y < 0 and e.x in ROUTE_NORTH_EXIT
 		var south: bool = e.y >= SIDE and e.x in ROUTE_SOUTH_EXIT
@@ -200,68 +176,43 @@ func _route(bytes: PackedByteArray) -> TesseraMap3D:
 			level += 1
 			if c.x % 2 == 0 and c.y % 2 == 0:
 				trees.append(c)
-		_height[c] = level
+		_land.set_level(c, level)
 	for y: int in SIDE:
 		for x: int in SIDE:
 			var tile: int = _metatile(bytes, x, y)
 			var c := Vector2i(x, y) + m
 			if tile == M_TALL_GRASS:
-				_ground[c] = "tall_grass"
+				_land.paint(c, "tall_grass")
 			elif tile in M_TREES:
 				trees.append(c)
 			elif tile in M_CLEARING:
-				_ground[c] = "path" if y <= 1 else "pond"
+				_land.paint(c, "path" if y <= 1 else "pond")
 	for x: int in range(ROUTE_SLOPE[0], ROUTE_SLOPE[1] + 1):
 		var c := Vector2i(x, ROUTE_SLOPE_ROW) + m
-		_ground[c] = "grass"
-		_height[c] = 0
-		_ramps[c] = "grass_slope"
+		_land.paint(c, "grass")
+		_land.set_level(c, 0)
+		_land.set_ramp(c, "grass_slope")
 	for x: int in range(ROUTE_HILL[0], ROUTE_HILL[1] + 1):
 		var c := Vector2i(x, ROUTE_HILL_ROW) + m
-		_ground[c] = "mountain"
-		_height[c] = 1
-		_blocked[c] = true
+		_land.paint(c, "mountain")
+		_land.set_level(c, 1)
+		_land.block(c)
 	for y: int in MARGIN:
 		for x: int in [8, 9, 10]:
-			_ground[Vector2i(x + MARGIN, y)] = "path"
+			_land.paint(Vector2i(x + MARGIN, y), "path")
 	for y: int in range(MARGIN + 17, side):
 		for x: int in ROUTE_SOUTH_EXIT:
-			_ground[Vector2i(x + MARGIN, y)] = "path"
+			_land.paint(Vector2i(x + MARGIN, y), "path")
 	for c: Vector2i in ROUTE_FLOWERS:
-		_ground[c + m] = "flowers"
+		_land.paint(c + m, "flowers")
 	for o: Array in ROUTE_OBJECTS:
-		_objects[(o[1] as Vector2i) + m] = o[0]
-	_objects[ROUTE_SIGN + m] = "wood_sign"
+		_land.set_object((o[1] as Vector2i) + m, o[0])
+	_land.set_object(ROUTE_SIGN + m, "wood_sign")
 	for c: Vector2i in trees:
-		_objects[c] = "hiun_tree"
+		_land.set_object(c, "hiun_tree")
 	var map: TesseraMap3D = _build_map("Ruta101")
 	_add_people(map, ROUTE_PEOPLE, Vector2i(ROUTE_SOUTH_EXIT[0] + MARGIN, side - 3), TDir.UP)
 	return map
-
-
-func _joins(c: Vector2i, key: String, level: int) -> bool:
-	if not _ground.has(c):
-		return true
-	var other: String = _ground[c]
-	return GROUPS.get(other, other) == GROUPS.get(key, key) and _height[c] == level
-
-
-func _ground_item(c: Vector2i) -> int:
-	var key: String = _ground[c]
-	var level: int = _height[c]
-	if _steps.has(key):
-		var high: int = TAutotile47.mask_of(c, func(n: Vector2i) -> bool: return _as_high(n, c) >= level)
-		return (_steps[key] as PackedInt32Array)[TAutotile47.piece(high)]
-	if not _autotile.has(key):
-		return _items[key]
-	var mask: int = TAutotile47.mask_of(c, func(n: Vector2i) -> bool: return _joins(n, key, level))
-	return (_autotile[key] as PackedInt32Array)[TAutotile47.piece(mask)]
-
-
-func _as_high(n: Vector2i, c: Vector2i) -> int:
-	if not _height.has(n):
-		return -1
-	return _height[n] + (1 if _ramps.has(n) and n.y == c.y + 1 else 0)
 
 
 func _build_map(map_name: String) -> TesseraMap3D:
@@ -281,19 +232,7 @@ func _build_map(map_name: String) -> TesseraMap3D:
 	col.cell_center_y = false
 	map.add_child(col)
 	col.owner = map
-	for c: Vector2i in _ground:
-		var level: int = _height[c]
-		for y: int in level:
-			gm.set_cell_item(Vector3i(c.x, y, c.y), _items["wall"])
-		gm.set_cell_item(Vector3i(c.x, level, c.y), _ground_item(c))
-		if _ramps.has(c):
-			gm.set_cell_item(Vector3i(c.x, level + 1, c.y), _items[_ramps[c]])
-	for c: Vector2i in _objects:
-		gm.set_cell_item(Vector3i(c.x, _height[c] + 1, c.y), _items[_objects[c]])
-	for c: Vector2i in _blocked:
-		col.set_cell_item(Vector3i(c.x, _height[c] + 1, c.y), 0)
-	for c: Vector2i in _free:
-		col.set_cell_item(Vector3i(c.x, _height[c] + 1, c.y), 1)
+	_land.apply(gm, col)
 	var env := WorldEnvironment.new()
 	env.name = "Environment"
 	env.environment = Environment.new()
@@ -323,7 +262,7 @@ func _actor(map: Node, parent: Node, actor_name: String, sheet: String, cell: Ve
 	a.facing = facing
 	a.is_player = player
 	a.move_code = code
-	a.position = Vector3(cell.x + 0.5, _height.get(cell, 0) + 1.0, cell.y + 0.5)
+	a.position = Vector3(cell.x + 0.5, _land.level_of(cell) + 1.0, cell.y + 0.5)
 	parent.add_child(a)
 	a.owner = map
 

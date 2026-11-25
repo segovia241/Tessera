@@ -7,6 +7,8 @@ var grid: TAdaptiveGrid
 var empty_state: TEmptyState
 var new_button: Button
 var fab: Button
+var demos_button: TIconButton
+var demo_runner: TDemoRunner
 var count_label: Label
 var _header: HBoxContainer
 
@@ -20,6 +22,9 @@ func _init(p_app: TesseraApp = null) -> void:
 	app_bar.title = "Tessera"
 	app_bar.subtitle = "APP_TAGLINE"
 	app_bar.show_logo = true
+	if app != null and TDemoRunner.can_run() and not app.modules.demos().is_empty():
+		demos_button = app_bar.add_action(&"play", "APP_DEMOS_TITLE")
+		demos_button.pressed.connect(show_demos)
 	app_bar.add_action(&"settings", "APP_SETTINGS_TITLE").pressed.connect(func() -> void: app.open_settings())
 	column.add_child(app_bar)
 	var scroll := ScrollContainer.new()
@@ -111,24 +116,52 @@ func _update_responsive() -> void:
 
 func show_create_dialog() -> TCreateProjectDialog:
 	var dialog := TCreateProjectDialog.new(app.service, app.projects_dir, app.modules.project_templates())
-	dialog.create_requested.connect(func(project_name: String, parent_dir: String, template_id: StringName) -> void:
-		_create(dialog, project_name, parent_dir, template_id))
+	dialog.create_requested.connect(func(project_name: String, parent_dir: String, template_id: StringName, size: Vector2i) -> void:
+		_create(dialog, project_name, parent_dir, template_id, size))
 	dialog.open(self)
 	return dialog
 
 
-func _create(dialog: TCreateProjectDialog, project_name: String, parent_dir: String, template_id: StringName) -> void:
+func _create(dialog: TCreateProjectDialog, project_name: String, parent_dir: String, template_id: StringName,
+		size: Vector2i = Vector2i.ZERO) -> void:
 	var overlays: Array = []
 	var template := app.modules.find_template(template_id)
 	if not template.is_empty():
 		overlays = template.get("overlays", [])
-	var info := app.service.create_project(project_name, parent_dir, overlays)
+	var info := app.service.create_project(project_name, parent_dir, overlays, size)
 	if info.is_empty():
 		dialog.folder_field.error = app.service.last_error
 		return
 	dialog.close()
 	TToast.show_message(self, tr("APP_PROJECTS_CREATED").format({"name": project_name}), TToast.KIND_SUCCESS)
 	app.open_project(String(info["path"]))
+
+
+func show_demos() -> TDemoDialog:
+	var dialog := TDemoDialog.new(app.modules.demos())
+	dialog.play_requested.connect(func(demo: Dictionary, scene: String) -> void:
+		dialog.close()
+		play_demo(demo, scene))
+	dialog.open(self)
+	return dialog
+
+
+func play_demo(demo: Dictionary, scene: String) -> bool:
+	if demo_runner == null:
+		demo_runner = TDemoRunner.new(app.service)
+	var template := app.modules.find_template(StringName(demo.get("template", "")))
+	var project := demo_runner.prepare(demo, template.get("overlays", []))
+	if project.is_empty() or not demo_runner.start(project, scene):
+		TToast.show_message(self, tr("APP_DEMOS_FAILED").format({"error": demo_runner.last_error}), TToast.KIND_ERROR)
+		return false
+	TToast.show_message(self, tr("APP_DEMOS_PREPARING").format({"name": String(demo.get("name", ""))}))
+	set_process(true)
+	return true
+
+
+func _process(_delta: float) -> void:
+	if demo_runner == null or demo_runner.poll() != TDemoRunner.State.IMPORTING:
+		set_process(false)
 
 
 func confirm_delete(path: String) -> TConfirmDialog:

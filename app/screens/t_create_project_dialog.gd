@@ -1,13 +1,16 @@
 class_name TCreateProjectDialog
 extends TDialog
-## Asks for the name, folder and (when modules add templates) the template of a new project.
+## Asks for the name, folder, game resolution and (when modules add templates) the template of a new
+## project.
 
-signal create_requested(project_name: String, parent_dir: String, template_id: StringName)
+signal create_requested(project_name: String, parent_dir: String, template_id: StringName, size: Vector2i)
 
 const BASE_TEMPLATE_ID := &"basic"
 
 var name_field: TTextField
 var folder_field: TTextField
+var width_field: TTextField
+var height_field: TTextField
 var template_picker: TSegmented
 var create_button: Button
 var service: TProjectService
@@ -38,6 +41,13 @@ func _init(p_service: TProjectService = null, default_dir: String = "", template
 		browse.pressed.connect(_browse)
 		folder_field.add_trailing(browse)
 	content.add_child(folder_field)
+	var size_row := TUi.hbox()
+	width_field = _size_field("APP_NEW_WIDTH", TProjectService.DEFAULT_SIZE.x)
+	height_field = _size_field("APP_NEW_HEIGHT", TProjectService.DEFAULT_SIZE.y)
+	size_row.add_child(width_field)
+	size_row.add_child(height_field)
+	content.add_child(size_row)
+	content.add_child(TUi.wrapped_label("APP_NEW_SIZE_HINT", TTokens.CAPTION))
 	if not templates.is_empty():
 		var box := TUi.vbox(6)
 		box.add_child(TUi.label("APP_NEW_TEMPLATE", TTokens.FIELD_LABEL))
@@ -66,6 +76,20 @@ func selected_template() -> StringName:
 	return template_ids[template_picker.selected] if template_picker != null else BASE_TEMPLATE_ID
 
 
+func selected_size() -> Vector2i:
+	return Vector2i(width_field.text.strip_edges().to_int(), height_field.text.strip_edges().to_int())
+
+
+func _size_field(label: String, value: int) -> TTextField:
+	var field := TTextField.new()
+	field.label_text = label
+	field.text = str(value)
+	field.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	field.text_changed.connect(_on_changed.unbind(1))
+	field.text_submitted.connect(_on_submit.unbind(1))
+	return field
+
+
 func _unique_name(base: String, dir: String) -> String:
 	if dir.is_empty() or not DirAccess.dir_exists_absolute(dir.path_join(base)):
 		return base
@@ -82,6 +106,7 @@ func _on_template_changed(index: int) -> void:
 func _on_changed() -> void:
 	name_field.error = ""
 	folder_field.error = ""
+	width_field.error = ""
 	var project_name := name_field.text.strip_edges()
 	if project_name.is_empty() or folder_field.text.strip_edges().is_empty():
 		_preview.text = ""
@@ -94,13 +119,16 @@ func validate() -> bool:
 	if name_field.has_error():
 		return false
 	folder_field.error = service.validate_destination(name_field.text, folder_field.text.strip_edges())
-	return not folder_field.has_error()
+	if folder_field.has_error():
+		return false
+	width_field.error = service.validate_size(selected_size())
+	return not width_field.has_error()
 
 
 func _on_submit() -> void:
 	if not validate():
 		return
-	create_requested.emit(name_field.text.strip_edges(), folder_field.text.strip_edges(), selected_template())
+	create_requested.emit(name_field.text.strip_edges(), folder_field.text.strip_edges(), selected_template(), selected_size())
 
 
 func _browse() -> void:

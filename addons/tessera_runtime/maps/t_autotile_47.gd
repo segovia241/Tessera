@@ -14,6 +14,7 @@ const SW := 32
 const W := 64
 const NW := 128
 const PLAIN := 46
+const FULL := 255
 const NEIGHBORS: Array[Vector2i] = [Vector2i(0, -1), Vector2i(1, -1), Vector2i(1, 0), Vector2i(1, 1),
 	Vector2i(0, 1), Vector2i(-1, 1), Vector2i(-1, 0), Vector2i(-1, -1)]
 

@@ -14,6 +14,10 @@ const BUNDLES_DIR := "res://app/bundles"
 const SKIPPED_DIRS: Array[String] = [".godot", ".import", ".git"]
 const FOLDER_NAME := "TesseraProjects"
 const NAME_MAX_LENGTH := 64
+const DEFAULT_SIZE := Vector2i(640, 360)
+const MIN_SIZE := Vector2i(160, 120)
+const MAX_SIZE := Vector2i(3840, 2160)
+const WINDOW_FIT := Vector2i(1280, 768)
 
 var registry_path: String = DEFAULT_REGISTRY
 var base_sources: Array = [[BASE_TEMPLATE, "."], [RUNTIME_ADDON, RUNTIME_DEST]]
@@ -87,10 +91,18 @@ func validate_destination(project_name: String, parent_dir: String) -> String:
 	return ""
 
 
-func create_project(project_name: String, parent_dir: String, overlays: Array = []) -> Dictionary:
+func validate_size(size: Vector2i) -> String:
+	if size.x < MIN_SIZE.x or size.y < MIN_SIZE.y or size.x > MAX_SIZE.x or size.y > MAX_SIZE.y:
+		return tr("APP_ERR_SIZE").format({"min": "%d x %d" % [MIN_SIZE.x, MIN_SIZE.y], "max": "%d x %d" % [MAX_SIZE.x, MAX_SIZE.y]})
+	return ""
+
+
+func create_project(project_name: String, parent_dir: String, overlays: Array = [], size: Vector2i = Vector2i.ZERO) -> Dictionary:
 	last_error = validate_name(project_name)
 	if last_error.is_empty():
 		last_error = validate_destination(project_name, parent_dir)
+	if last_error.is_empty() and size != Vector2i.ZERO:
+		last_error = validate_size(size)
 	if not last_error.is_empty():
 		return {}
 	var dest := destination_for(project_name, parent_dir)
@@ -109,6 +121,8 @@ func create_project(project_name: String, parent_dir: String, overlays: Array = 
 			_discard_partial(dest, created)
 			return {}
 	err = write_project_name(dest.path_join("project.godot"), project_name.strip_edges())
+	if err == OK and size != Vector2i.ZERO:
+		err = write_project_size(dest.path_join("project.godot"), size)
 	if err != OK:
 		last_error = tr("APP_ERR_WRITE_PROJECT").format({"error": error_string(err)})
 		_discard_partial(dest, created)
@@ -167,30 +181,65 @@ static func copy_dir(from_dir: String, to_dir: String) -> Error:
 
 static func write_project_name(project_file: String, project_name: String) -> Error:
 	var escaped := project_name.replace("\\", "\\\\").replace("\"", "\\\"")
-	var line := "config/name=\"%s\"" % escaped
 	if not FileAccess.file_exists(project_file):
-		var text := "config_version=5\n\n[application]\n\n%s\nconfig/features=PackedStringArray(\"4.7\", \"GL Compatibility\")\n\n[rendering]\n\nrenderer/rendering_method=\"gl_compatibility\"\nrenderer/rendering_method.mobile=\"gl_compatibility\"\n" % line
+		var text := "config_version=5\n\n[application]\n\nconfig/name=\"%s\"\nconfig/features=PackedStringArray(\"4.7\", \"GL Compatibility\")\n\n[rendering]\n\nrenderer/rendering_method=\"gl_compatibility\"\nrenderer/rendering_method.mobile=\"gl_compatibility\"\n" % escaped
 		return _write_text(project_file, text)
-	var lines := FileAccess.get_file_as_string(project_file).split("\n")
+	return write_project_settings(project_file, "application", {"config/name": "\"%s\"" % escaped})
+
+
+static func write_project_size(project_file: String, size: Vector2i) -> Error:
+	var window: Vector2i = window_size_for(size)
+	return write_project_settings(project_file, "display", {
+		"window/size/viewport_width": str(size.x), "window/size/viewport_height": str(size.y),
+		"window/size/window_width_override": str(window.x), "window/size/window_height_override": str(window.y)})
+
+
+static func window_size_for(size: Vector2i) -> Vector2i:
+	return size * maxi(1, mini(WINDOW_FIT.x / maxi(size.x, 1), WINDOW_FIT.y / maxi(size.y, 1)))
+
+
+static func read_project_size(project_file: String) -> Vector2i:
+	var size := Vector2i.ZERO
 	var section := ""
-	var app_index := -1
-	for i: int in lines.size():
-		var l := lines[i].strip_edges()
+	for raw: String in FileAccess.get_file_as_string(project_file).split("\n"):
+		var l := raw.strip_edges()
 		if l.begins_with("[") and l.ends_with("]"):
 			section = l
-			if section == "[application]":
-				app_index = i
-		elif section == "[application]" and l.begins_with("config/name="):
-			lines[i] = line
-			return _write_text(project_file, "\n".join(lines))
-	if app_index >= 0:
-		lines.insert(app_index + 1, line)
-		lines.insert(app_index + 1, "")
-	else:
-		lines.append("")
-		lines.append("[application]")
-		lines.append("")
-		lines.append(line)
+		elif section == "[display]" and l.begins_with("window/size/viewport_width="):
+			size.x = int(l.get_slice("=", 1))
+		elif section == "[display]" and l.begins_with("window/size/viewport_height="):
+			size.y = int(l.get_slice("=", 1))
+	return size
+
+
+static func write_project_settings(project_file: String, section: String, values: Dictionary) -> Error:
+	var lines := FileAccess.get_file_as_string(project_file).split("\n")
+	var header := "[%s]" % section
+	for key: String in values:
+		var line := "%s=%s" % [key, values[key]]
+		var current := ""
+		var header_index := -1
+		var done := false
+		for i: int in lines.size():
+			var l := lines[i].strip_edges()
+			if l.begins_with("[") and l.ends_with("]"):
+				current = l
+				if current == header:
+					header_index = i
+			elif current == header and l.begins_with(key + "="):
+				lines[i] = line
+				done = true
+				break
+		if done:
+			continue
+		if header_index < 0:
+			lines.append("")
+			lines.append(header)
+			lines.append("")
+			lines.append(line)
+		else:
+			lines.insert(header_index + 1, line)
+			lines.insert(header_index + 1, "")
 	return _write_text(project_file, "\n".join(lines))
 
 

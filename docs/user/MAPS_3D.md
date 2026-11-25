@@ -41,11 +41,30 @@ maps yet.
    [NPCS.md](NPCS.md)).
 4. The camera starts as the BW2 field camera (40° field of view, 53° tilt, 14.8 cells away). Change it
    on the map with `camera_fov`, `camera_pitch` and `camera_distance`.
-5. The map is drawn at the full window resolution with antialiasing, not at the game's pixel resolution
-   (640x360 in the template). Turn `window_resolution` off to draw it at the game's resolution.
+5. `resolution` chooses how the map is drawn: `WINDOW` (the default) at the full window resolution
+   with antialiasing, or `GAME` at the project's own resolution (640x360 in the template), scaled up
+   unfiltered.
 6. Characters are BW2 size: one pixel of their sheet is `sprite_texel` sixteenths of a cell (0.875).
    With `sprite_pixel_perfect` on, the field of view narrows a little so each sheet pixel covers a
-   whole number of screen pixels.
+   whole number of screen pixels; `sprite_scale` fixes that number instead of taking the closest one.
+
+## Tilesets, libraries and terrain
+
+A tile library is not drawn by hand: it is built from a tileset, which is data.
+
+- `TTileset3D` is the tileset: a folder of PNG textures, a folder of models and the list of tiles made
+  from them (ground, ramps and objects, each with a `key`). It is written as a JSON file, so tiles are
+  added by editing text. The fields are listed at the top of
+  `addons/tessera_runtime/maps/t_tileset_3d.gd`.
+- `TTileLibrary3D.build(tileset)` makes the `MeshLibrary`: one item per tile, 47 per tile with a
+  `border` and 46 more per tile with `steps`. `TTileMesh3D` makes each piece's mesh. Tags in the tile
+  name (`[water]`, `[ramp]`, `[pond]`...) stay in the item names, which is what the map reads.
+- `TTerrain3D` is the terrain of a map before it becomes GridMap cells: `paint(cell, key, level)`,
+  `fill`, `set_level`, `set_ramp`, `set_object`, `block` and `allow`, and then `apply(grid_map,
+  collision_map)`, which chooses the piece of every cell from its neighbors. Map generators use it,
+  and so will the editor brush.
+
+The pieces are still ordinary GridMap items: a map painted by hand in the Godot editor works the same.
 
 Tiles are drawn with `addons/tessera_runtime/maps/t_tile_3d.gdshader` (and its two-sided variant for
 crossed sprites), the look of the DS: exact texels, no lighting, animated strips for water. Like BW2, all
@@ -58,20 +77,21 @@ texture does not repeat on every cell) or on the world walls.
 
 ## The BW2 tiles of the pokebw2 template
 
-The pokebw2 template has a tile library with BW2 resources, `tilesets/bw2_tiles3d.res` (560 items):
+The pokebw2 template has a tileset with BW2 resources, `tilesets/bw2_tiles3d.json`, and the library
+built from it, `tilesets/bw2_tiles3d.res` (560 items):
 
 - Ground: grass, tall grass, flowers, forest grass, mountain, dirt, sand, rock, several kinds of
   tiles, bridge and river. Each ground block has its wall and its cornice on the sides.
 - Ground with edges: path, stone path, trail, tiles, lake and sea. Each has 47 items, one per edge
   piece, like the tiles of a 2D autotile set: the plain one and one per combination of edges and inner
   corners (`Path edge N E`, `Lake edge in SW`...). The library lists them in its metadata
-  (`tessera_autotile`: for each tile, the 47 item ids in the order of `TAutotile47`), and
-  `tessera_items` maps every tile key to its item id.
+  (`TTileLibrary3D.AUTOTILE`: for each tile, the 47 item ids in the order of `TAutotile47`), and
+  `TTileLibrary3D.ITEMS` maps every tile key to its item id.
 - Steps: grass, tall grass, flowers, forest grass and mountain also have 46 step pieces each, for
   ground one level above a neighbour, made like the low steps of BW2 in NoomEngine: the top ends 10 units
   before the edge, a grass lip drops 4 and a bank slopes down to the foot at the edge of the cell, with
   the outer corners cut and the inner corners closed in diagonal. Like edges, the piece follows which
-  neighbours are lower (`tessera_steps` metadata, in `TAutotile47` order).
+  neighbours are lower (`TTileLibrary3D.STEPS` metadata, in `TAutotile47` order).
 - Pond (sunk sand under the pond water), cliff wall (for the hidden levels of a tall cliff), stairs,
   tile stairs, and grass and path slopes.
 - Objects: trees, pines, bush, flowers, fence, rocks, sign, boulder, house wall and door, and the BW2
@@ -107,7 +127,8 @@ youngster.
 In a project made from the pokebw2 template:
 
 1. `godot --headless -s res://tools/make_bw2_tiles3d.gd` builds `tilesets/bw2_tiles3d.res` and
-   `tilesets/collision_3d.tres` from `assets/bw2/tiles3d/` and `assets/bw2/campo/`.
+   `tilesets/collision_3d.tres` from `tilesets/bw2_tiles3d.json`, `assets/bw2/tiles3d/` and
+   `assets/bw2/campo/`. To add a tile, add it to the JSON and run this again.
 2. `godot --headless -s res://tools/make_emerald_bw2_maps.gd -- characters <dir>` converts BW2 walking
    sheets (NoomEngine's `graphics/characters/bw2/`) to Tessera sheets in `assets/bw2/characters/`.
 3. `godot --headless -s res://tools/make_emerald_bw2_maps.gd -- maps <pokeemerald>` builds the two
