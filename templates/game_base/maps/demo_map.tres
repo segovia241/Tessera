@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="TMapProperties" format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/maps/t_map_properties.gd" id="1_props"]
+
+[resource]
+script = ExtResource("1_props")
+place_name_key = &"GAME_PLACE_DEMO_MEADOW"
+kind = 3
+weather = 1

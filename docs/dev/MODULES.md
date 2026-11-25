@@ -1,6 +1,6 @@
 # Modules
 
-Status: planned. Nothing of the B2W2 port is integrated yet. This document fixes the separation every
+Status: started. Only `TBw2MapProperties` and the isolation test (`tests/app/test_modules_isolation.gd`) exist. This document fixes the separation every
 future change must respect.
 
 Tessera is split into two modules:
@@ -18,8 +18,8 @@ Tessera is split into two modules:
   `templates/game_base/` may reference a `pokebw2` class, path, constant or asset.
 - `pokebw2` extends `rpg` only through the extension points below.
 - Removing every `pokebw2` folder must leave a project that builds, runs, passes the `rpg` tests and
-  exports. This is checked by a test (`tests/app/test_modules_isolation.gd`, to be written with the first
-  `pokebw2` integration) that scans `rpg` sources for references to `pokebw2`.
+  exports. This is checked by `tests/app/test_modules_isolation.gd`, which scans `rpg` sources for
+  references to `pokebw2`.
 
 Why this direction: the RPG maker must be useful without Pokémon, and the port reuses the movement,
 collision, map and network code instead of duplicating it. A shared third module is not needed while
@@ -73,6 +73,19 @@ The module is a build-time choice, never a runtime switch. An exported build eit
 - Tessera ships no ROM extractor and no Nintendo assets. Game makers bring their own art and data
   through the generic importers; module data is never committed to `rpg` folders and never included
   in a build that does not enable the module.
+
+## Map properties
+
+- `rpg` map properties are a `TMapProperties` .tres assigned to `TesseraMap.properties`.
+- A module keeps its own per-map properties in `<map scene>.<module id>.tres`, for `pokebw2`
+  `town.pokebw2.tres` (`TBw2MapProperties`, `addons/tessera_pokebw2/maps/`). Nothing in the map
+  or its `TMapProperties` points to it, so `rpg` builds never load a module script. The module
+  reads it with `TBw2MapProperties.of(map)`.
+- Split, following porymap and the BW2 zone header: name, show name, kind, floor, music, weather,
+  dark, running, connections and custom values are `rpg`; seasonal music, bike/surf music,
+  cycling, Escape Rope, Fly (from, landing), encounter table, battle background and dive/emerge
+  maps are `pokebw2`.
+- A module chooses the music (for example by season) through `TMapMusic.resolver`.
 
 ## Saves
 

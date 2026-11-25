@@ -172,7 +172,7 @@ static func capture_location(map: TesseraMap, player: TesseraPlayer = null) -> b
 		player = players[0] if not players.is_empty() else null
 	if player == null or player.actor == null:
 		return false
-	_state.map_path = _scene_path(map)
+	_state.map_path = map.scene_path()
 	_state.cell = player.actor.cell
 	_state.facing = player.actor.facing
 	_state.elevation = player.actor.elevation
@@ -197,7 +197,7 @@ static func continue_game(tree: SceneTree, slot: int = 0) -> Error:
 static func map_started(map: TesseraMap) -> void:
 	_ensure_state()
 	_state.clear_map_flags()
-	if not _pending_location or _scene_path(map) != _state.map_path:
+	if not _pending_location or map.scene_path() != _state.map_path:
 		return
 	_pending_location = false
 	var players: Array[TesseraPlayer] = map.get_players()
@@ -237,9 +237,3 @@ static func _entry_data(entry: Dictionary, section: TSaveSection) -> Variant:
 	if version < section.version:
 		return section.migrate((data as Dictionary).duplicate(true), version)
 	return data
-
-
-static func _scene_path(map: TesseraMap) -> String:
-	if map.scene_file_path != "":
-		return map.scene_file_path
-	return map.owner.scene_file_path if map.owner != null else ""

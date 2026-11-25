@@ -17,6 +17,8 @@ const DATA_BEHAVIOR := "behavior"
 
 ## Elevation of cells whose tiles define none. 3 is the usual ground level.
 @export_range(0, 15) var default_elevation: int = TMapGrid.ELEVATION_DEFAULT
+## Name, music, weather, rules and neighbours of the map, usually a .tres next to the scene.
+@export var properties: TMapProperties
 ## Seed for NPC randomness. Equal seeds give equal NPC movement on every peer.
 @export var world_seed: int = 0
 ## Advance the world every physics tick. Turn off to drive TWorld.tick yourself.
@@ -38,6 +40,8 @@ var _actor_nodes: Array[TesseraActor] = []
 var _players: Array[TesseraPlayer] = []
 var _nodes_by_id: Dictionary[int, TesseraActor] = {}
 var _overlay: Node2D
+
+static var _default_properties: TMapProperties
 
 
 func _ready() -> void:
@@ -70,8 +74,41 @@ func build() -> void:
 	_collect_actor_nodes(self, nodes)
 	for node: TesseraActor in nodes:
 		register_actor_node(node)
-	TSave.map_started(self)
+	var allow_running: bool = get_properties().allow_running
+	for player: TesseraPlayer in _players:
+		player.map_allows_running = allow_running
+	if is_inside_tree():
+		TSave.map_started(self)
+		TMapMusic.play_for(self)
 	map_ready.emit()
+
+
+func get_properties() -> TMapProperties:
+	if properties != null:
+		return properties
+	if _default_properties == null:
+		_default_properties = TMapProperties.new()
+	return _default_properties
+
+
+func scene_path() -> String:
+	if scene_file_path != "":
+		return scene_file_path
+	return owner.scene_file_path if owner != null else ""
+
+
+func module_properties_path(module_id: StringName) -> String:
+	var path: String = scene_path()
+	if path == "" or module_id == &"":
+		return ""
+	return "%s.%s.tres" % [path.get_basename(), module_id]
+
+
+func load_module_properties(module_id: StringName) -> Resource:
+	var path: String = module_properties_path(module_id)
+	if path == "" or not ResourceLoader.exists(path):
+		return null
+	return load(path)
 
 
 func get_tile_size() -> int:

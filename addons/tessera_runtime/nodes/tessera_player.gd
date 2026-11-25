@@ -9,11 +9,14 @@ extends TesseraActor
 @export var can_run: bool = true:
 	set(value):
 		can_run = value
-		if player_controller != null:
-			player_controller.can_run = value
+		_apply_running()
 ## Create a Camera2D that follows the player, limited to the map.
 @export var camera_follow: bool = true
 
+var map_allows_running: bool = true:
+	set(value):
+		map_allows_running = value
+		_apply_running()
 var player_controller: TPlayerController
 var input_sources: Array[TInputSource] = []
 var camera: Camera2D
@@ -27,8 +30,13 @@ func create_actor(p_map: TesseraMap) -> TActor:
 
 func _make_controller(_seed: int) -> TController:
 	player_controller = TPlayerController.new()
-	player_controller.can_run = can_run
+	_apply_running()
 	return player_controller
+
+
+func _apply_running() -> void:
+	if player_controller != null:
+		player_controller.can_run = can_run and map_allows_running
 
 
 func bind(p_map: TesseraMap, p_actor: TActor) -> void:

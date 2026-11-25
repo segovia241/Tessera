@@ -427,7 +427,7 @@ Out of scope (no Tessera equivalent or depends on Nintendo services): GTS, Wi-Fi
   - Tile layers, collision layer, elevation painting (0, 1–14, 15), behavior painting by name, autotile, fill and select, undo/redo, zoom/pan, touch gestures; reads and writes TileMapLayers as `TesseraMap.build_grid` expects.
   - bw2: `src/ov036/map_attr.c` (per-cell attributes) · Nova: `main/Tool/editor_mapas/` (`nucleo/herramientas`, `nucleo/historial/comandos`, `nucleo/tileset`, `ui/paleta`, `ui/lienzo`), `docs/EDITOR_MAPAS.md` · deps: none · area: app · size: XL
   - test: an edited map builds the same `TMapGrid` as the Godot editor; 256×256 map stays responsive on mobile.
-- [ ] **E-02 Map properties** `rpg`+`bw2`: music (per season), weather, place name, camera, flags (run, bike, Escape Rope, fly-from, fly landing); `bw2` adds encounter table and battle background.
+- [ ] **E-02 Map properties** `rpg`+`bw2` (data done 2026-11-25: `TMapProperties` .tres and `TBw2MapProperties` `<map>.pokebw2.tres`, edited in the Godot inspector; app editor panel remains): music (per season), weather, place name, camera, flags (run, bike, Escape Rope, fly-from, fly landing); `bw2` adds encounter table and battle background.
   - bw2: `res/field/zones/zone.schema.json` fields · Nova: inspector metadata · deps: E-01 · area: app · size: M
   - test: values round-trip into the map scene.
 - [ ] **E-03 Event editor** `rpg` `MUST`: place and edit NPCs (sprite, movement type with preview, event type, sight range, spawn flag, script), signs, warps (pick the destination visually and auto-pair), triggers, map scripts.

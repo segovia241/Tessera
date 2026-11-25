@@ -32,6 +32,7 @@ Godot editor.
 | `addons/tessera_runtime/i18n/` | Runtime translations (`runtime.csv`: `keys,en,es`) and `TLocale` (language choice) | yes |
 | `addons/tessera_runtime/net/sync/` | Multiplayer above the transport: `TNetSession`, `TNetWorldSync` (actor replication), `TNetCodec` | yes |
 | `addons/tessera_runtime/net/transport/` | Transports and what they need: `TNetTransport`, ENet, WebRTC, the in-memory loopback, invite codes, signaling, port mappers | yes |
+| `addons/tessera_runtime/maps/` | Map data resources: `TMapProperties` (.tres per map: name, music, weather, rules, connections), `TMapConnection`, `TMapMusic` (map music player) | yes |
 | `addons/tessera_runtime/save/` | Save slots: `TSave`, `TSaveSection`, `TGameState` (flags, vars, play time, location), `TSaveFile` | yes |
 | `addons/tessera_runtime/nodes/` | Scene nodes that wrap the core: `TesseraMap`, `TesseraActor`, `TesseraPlayer`, `TesseraNetwork` | yes |
 | `addons/tessera_runtime/ui/` | In-game UI built from plain controls: runtime theme (`TRuntimeTheme`), HD render mode (`TesseraWorldView`), `TesseraMultiplayerMenu`, `TesseraNameTags`, `TesseraControlsMenu` and its `TControllerDiagram` | yes |
@@ -54,9 +55,11 @@ addons/tessera_runtime/
   i18n/            runtime translations and TLocale
   net/sync/        session, world sync, codec
   net/transport/   transport base, ENet, WebRTC, loopback, invite codes, signaling, port mappers
+  maps/            TMapProperties, TMapConnection, TMapMusic
   save/            TSave, TSaveSection, TGameState, TSaveFile
   nodes/           scene nodes: TesseraMap, TesseraActor, TesseraPlayer, TesseraNetwork
   ui/              in-game menus, name tags, controller diagram, runtime theme, HD world view
+addons/tessera_pokebw2/  optional pokebw2 module runtime (maps/: TBw2MapProperties)
 addons/tessera_ui/
   components/      app UI components (script + scene each)
   theme/           tokens, palette, theme builder and the generated themes
@@ -73,8 +76,10 @@ templates/game_base/
   i18n/            the demo game's translations (game.csv)
   maps/            demo map
   tilesets/        TileSets
+templates/pokebw2/   files added on top of game_base for Pokémon projects
 tests/
   core/ input/ net/ save/ ui/ app/   test_*.gd of each area
+  pokebw2/         tests of the pokebw2 module
   lib/             TTest, core fixtures, helper scripts run by tests
   fixtures/        test data
   manual/          opt-in tests that run_all.sh skips
@@ -228,6 +233,16 @@ language, else `en`), `load_once()`, `language_name(code) -> String` (native nam
 `LOCALE_NATIVE_NAME`; `""` gives the translated "System"). Switching emits
 `NOTIFICATION_TRANSLATION_CHANGED` through `TranslationServer.set_locale`. Games load it from
 `TesseraMap._ready()` (`load_once`), the app from `TesseraApp._ready()`. Details: `docs/dev/I18N.md`.
+
+### Map properties (`maps/`)
+`TesseraMap.properties: TMapProperties` (a .tres; `get_properties()` returns a shared default when
+empty). Fields follow the porymap map header: place name key, show name, kind, floor, music and
+volume, weather, dark, allow running, connections (`TMapConnection`: side as `TDir`, offset, map),
+custom. `build()` applies `allow_running` to players (`TesseraPlayer.map_allows_running`); when the
+map is in the tree it calls `TSave.map_started` and `TMapMusic.play_for`. Off-tree builds (network
+previews) do neither. Module properties live in `<scene>.<module>.tres`
+(`module_properties_path(id)`, `load_module_properties(id)`); `rpg` never loads them itself.
+`TMapMusic.resolver` lets a module pick the track. Details: `docs/user/MAP_PROPERTIES.md`.
 
 ### Save (`save/`)
 Static `TSave`, no autoload. Systems register a `TSaveSection` (`id`, `version`, `reset`, `write`,
