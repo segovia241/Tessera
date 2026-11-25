@@ -45,8 +45,8 @@ collision, map and network code instead of duplicating it. A shared third module
 - **Field hooks**: signals on step finished, tile entered, interaction, so encounters and trainer
   sight live in `pokebw2`.
 - **App module registry**: `app/modules/` entries declare id, name, editor tabs, inspector panels,
-  project template overlay and export filters. The app shows a module only when it is installed and
-  enabled.
+  project template overlay and export filters. The app shows a module only when its folder is in the
+  build.
 - **Network message channels**: modules register their own message types (trades, battles) on the
   session without changing the step sync protocol.
 
