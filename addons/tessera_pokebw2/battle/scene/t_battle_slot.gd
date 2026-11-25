@@ -13,10 +13,6 @@ extends Marker2D
 @export var shadow: Node2D
 ## Keep the bottom of every sprite on the marker whatever its size.
 @export var feet_on_marker: bool = true
-## Largest on-screen size of a Pokémon at rest: the box it uses over its whole animation, at the
-## sprite's scale times the sheet's. Bigger ones are scaled down to fit (Dynamax grows on top of
-## that). Zero: no limit.
-@export var fit_size: Vector2 = Vector2.ZERO
 
 var mon: TBattleState.Mon = null
 var rest_position: Vector2 = Vector2.ZERO
@@ -72,7 +68,6 @@ func set_sheet(value: TSpeciesSheet, tint: Color) -> void:
 		if feet_on_marker and sprite.texture != null:
 			sprite.centered = true
 			sprite.offset = Vector2(0.0, -sprite.texture.get_height() * 0.5)
-	_sheet_scale *= _fit_factor(value)
 	sprite.self_modulate = tint
 	sprite.scale = full_scale()
 
@@ -92,15 +87,6 @@ func visible_rect() -> Rect2:
 	if animated != null and animated.sheet != null and not sprite.region_enabled:
 		local = animated.used_rect()
 	return sprite.get_global_transform() * local
-
-
-func _fit_factor(value: TSpeciesSheet) -> float:
-	if value == null or fit_size.x <= 0.0 or fit_size.y <= 0.0:
-		return 1.0
-	var size: Vector2 = Vector2(value.used.size) * (rest_scale * _sheet_scale).abs()
-	if size.x <= 0.0 or size.y <= 0.0:
-		return 1.0
-	return minf(1.0, minf(fit_size.x / size.x, fit_size.y / size.y))
 
 
 func reset_sprite() -> void:

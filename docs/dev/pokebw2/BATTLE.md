@@ -234,7 +234,7 @@ silently recreated by code. Here the positions are the nodes.
 | `t_battle_state.gd` | `TBattleState` | The battle as this side sees it (mons, active positions, HP, status, boosts, mechanics, weather, terrain, turn) |
 | `t_battle_effects.gd` | `TBattleEffects` (Node `Effects`) | Placeholder animations; every method is an override point |
 | `t_battle_layout.gd` | `TBattleLayout` (Node2D `Stage/Singles`, `Stage/Doubles`) | A battle size: `per_side`, its `TBattleSlot` children and the `hud` with their HP boxes |
-| `slot.tscn`, `t_battle_slot.gd` | `TBattleSlot` (Marker2D) | One field position: `near`, `index` (a/b/c), `hp_box`, `fit_size`, `Sprite` (`TAnimatedSpeciesSprite`) and its `Shadow` child (`TSpeciesShadow`); the marker is the feet point |
+| `slot.tscn`, `t_battle_slot.gd` | `TBattleSlot` (Marker2D) | One field position: `near`, `index` (a/b/c), `hp_box`, `Sprite` (`TAnimatedSpeciesSprite`) and its `Shadow` child (`TSpeciesShadow`); the marker is the feet point |
 | `hp_box_foe.tscn`, `hp_box_player.tscn`, `t_battle_hp_box.gd` | `TBattleHpBox` | Name, gender, level, HP bar, HP numbers (player box only), status and Mega / Dynamax / Tera badges |
 | `message_box.tscn`, `t_battle_message_box.gd` | `TBattleMessageBox` | Message line; `MenuSpace` keeps text clear of the command menu; tap emits `advanced` |
 | `command_menu.tscn`, `t_battle_command_menu.gd` | `TBattleCommandMenu` | Fight / Bag / Pokémon / Run (Run asks twice) and Back (doubles) |
@@ -324,9 +324,10 @@ Battle Pokémon are animated exactly as in NoomEngine (`addons/nova_battle/stage
   1.5 near and 1 far, but puts the player's feet 34 px lower, mostly under the message box; here
   the whole sprite is visible, so the scales are the largest that keep Charizard (the biggest
   regular sheet) clear of the foes, the other near Pokémon and the foe HP boxes. Species keep
-  their native relative sizes. Each slot's `fit_size` only scales a sprite down when it would
-  overflow at that scale (the 160 px Mega and Gigantamax cells); it never scales one up. Dynamax
-  grows on top of it.
+  their native relative sizes and the same pixel size: every sheet (with or without `.json`, Mega
+  and Gigantamax cells included) is drawn at x2 times that scale, and nothing is ever resized per
+  species. Gigantamax forms and Dynamax (x1.6 on top) are giant on purpose and may cover the foe's
+  HP box, as in the games; the placement test checks every other species and Mega form.
 - **In battle.** Back sheets for the near side, front for the far side; shiny and female from the
   details. Switch-in shows the sheet from frame 0. Form changes (`detailschange`,
   `-formechange`, Mega, Primal, Tera forms) swap the sheet. Gigantamax (`-start|...|Dynamax|Gmax`,

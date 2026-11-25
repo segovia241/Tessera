@@ -70,10 +70,9 @@ To add a species, create its folder with at least `front.png` and `back.png` (an
 if you have them). Forms use the form's id (`rotomwash`, `charizardmegay`); when a form has no
 folder, the base species is used. Species without any sheet show a neutral silhouette, tinted so
 different species can be told apart. The Pokémon's feet go on the slot marker whatever the size of
-the sheet; sheets are shown at twice their size times the scale of the slot's `Sprite` node, the
-same for every species of that side, so big Pokémon stay bigger than small ones. Only a sheet
-that would be bigger than the slot's `fit_size` (select `FarA`, `NearA`... to change it) is
-shrunk to fit. Each Pokémon has a
+the sheet; every sheet is shown at twice its size times the scale of the slot's `Sprite` node, the
+same for every species of that side, so big Pokémon stay bigger than small ones and every pixel
+has the same size. No sprite is ever resized to fit. Each Pokémon has a
 shadow (the `Shadow` child of `Sprite`): change its `scale`, `skew` or color there.
 
 Party icons come from `assets/bw2/pokemon/icons/<species>.png` (two square frames side by side).

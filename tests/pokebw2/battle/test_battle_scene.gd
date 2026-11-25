@@ -186,11 +186,14 @@ func _test_sprite_placement() -> void:
 				slot.reset_sprite()
 				var rect: Rect2 = slot.visible_rect()
 				list.append(rect)
-				check(rect.position.y >= 0.0 and rect.position.x >= 0.0 and rect.end.x <= 640.0, "%s/%s: %s inside the screen (%s)" % [layout.name, slot.name, name, str(rect)])
+				if not name.ends_with("-Gmax"):
+					check(rect.position.y >= 0.0 and rect.position.x >= 0.0 and rect.end.x <= 640.0, "%s/%s: %s inside the screen (%s)" % [layout.name, slot.name, name, str(rect)])
 			rects[slot] = list
 		for slot: TBattleSlot in layout.slots():
 			for i: int in species.size():
 				var rect: Rect2 = rects[slot][i]
+				if species[i].ends_with("-Gmax"):
+					continue
 				for other: TBattleSlot in layout.slots():
 					var box: Rect2 = other.hp_box.get_global_rect()
 					if not (slot.near and other.near):
@@ -200,6 +203,8 @@ func _test_sprite_placement() -> void:
 						continue
 					var worst: float = 0.0
 					for j: int in species.size():
+						if species[j].ends_with("-Gmax"):
+							continue
 						var against: Rect2 = rects[other][j]
 						worst = maxf(worst, _overlap(rect, against) / minf(rect.get_area(), against.get_area()))
 					var limit: float = 0.12 if other.near else 0.08
@@ -208,6 +213,9 @@ func _test_sprite_placement() -> void:
 			for name: String in ["Pikachu", "Charizard", "Lucario", "Eevee"]:
 				slot.set_sheet(scene.sprite_provider.sheet(name, slot.near), Color.WHITE)
 				check(slot.full_scale().is_equal_approx(slot.rest_scale * TSpeciesSheet.ANIMATED_SCALE), "%s/%s: %s at the layout scale, not fitted" % [layout.name, slot.name, name])
+			for name: String in ["Charizard-Mega-X", "Charizard-Gmax", "Lucario-Mega"]:
+				slot.set_sheet(scene.sprite_provider.sheet(name, slot.near), Color.WHITE)
+				check(slot.full_scale().is_equal_approx(slot.rest_scale * TSpeciesSheet.ANIMATED_SCALE), "%s/%s: %s at the same pixel size as every sheet, never resized" % [layout.name, slot.name, name])
 			var charizard: float = rects[slot][species.find("Charizard")].size.y
 			var pikachu: float = rects[slot][species.find("Pikachu")].size.y
 			check(charizard > pikachu, "%s/%s: Charizard taller than Pikachu (%.0f, %.0f)" % [layout.name, slot.name, charizard, pikachu])
