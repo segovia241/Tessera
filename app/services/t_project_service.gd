@@ -12,6 +12,7 @@ const RUNTIME_ADDON: String = "res://addons/tessera_runtime"
 const RUNTIME_DEST: String = "addons/tessera_runtime"
 const BUNDLES_DIR: String = "res://app/bundles"
 const SKIPPED_DIRS: Array[String] = [".godot", ".import", ".git"]
+const TEMPLATE_MARKERS: Array[String] = [".gdignore"]
 const FOLDER_NAME: String = "TesseraProjects"
 const NAME_MAX_LENGTH: int = 64
 const DEFAULT_SIZE: Vector2i = Vector2i(640, 360)
@@ -144,14 +145,14 @@ func copy_source(res_dir: String, target_dir: String) -> Error:
 			return extract_zip(bundle, target_dir)
 	if not DirAccess.dir_exists_absolute(res_dir):
 		return OK
-	return copy_dir(res_dir, target_dir)
+	return copy_dir(res_dir, target_dir, TEMPLATE_MARKERS)
 
 
 static func bundle_path_for(res_dir: String) -> String:
 	return BUNDLES_DIR.path_join(res_dir.trim_prefix("res://").trim_suffix("/").replace("/", "__") + ".zip")
 
 
-static func copy_dir(from_dir: String, to_dir: String) -> Error:
+static func copy_dir(from_dir: String, to_dir: String, skip_at_root: Array[String] = []) -> Error:
 	var dir: DirAccess = DirAccess.open(from_dir)
 	if dir == null:
 		return DirAccess.get_open_error()
@@ -160,7 +161,7 @@ static func copy_dir(from_dir: String, to_dir: String) -> Error:
 	if err != OK:
 		return err
 	for file: String in dir.get_files():
-		if dir.is_link(file):
+		if dir.is_link(file) or file in skip_at_root:
 			continue
 		var bytes: PackedByteArray = FileAccess.get_file_as_bytes(from_dir.path_join(file))
 		if bytes.is_empty() and FileAccess.get_open_error() != OK:
@@ -392,23 +393,23 @@ func default_zip_path(project_path: String) -> String:
 	return candidate
 
 
-static func zip_dir(source_dir: String, zip_path: String, root_name: String = "") -> Error:
+static func zip_dir(source_dir: String, zip_path: String, root_name: String = "", skip_at_root: Array[String] = []) -> Error:
 	var packer: ZIPPacker = ZIPPacker.new()
 	var err: Error = packer.open(zip_path)
 	if err != OK:
 		return err
-	err = _zip_add(packer, source_dir, root_name)
+	err = _zip_add(packer, source_dir, root_name, skip_at_root)
 	packer.close()
 	return err
 
 
-static func _zip_add(packer: ZIPPacker, dir_path: String, prefix: String) -> Error:
+static func _zip_add(packer: ZIPPacker, dir_path: String, prefix: String, skip_at_root: Array[String] = []) -> Error:
 	var dir: DirAccess = DirAccess.open(dir_path)
 	if dir == null:
 		return DirAccess.get_open_error()
 	dir.include_hidden = true
 	for file: String in dir.get_files():
-		if dir.is_link(file):
+		if dir.is_link(file) or file in skip_at_root:
 			continue
 		var source: FileAccess = FileAccess.open(dir_path.path_join(file), FileAccess.READ)
 		if source == null:
@@ -440,7 +441,7 @@ static func extract_zip(zip_path: String, target_dir: String) -> Error:
 	if err != OK:
 		return err
 	for entry: String in reader.get_files():
-		if entry.ends_with("/") or entry.begins_with("/") or ".." in entry.split("/"):
+		if entry.ends_with("/") or entry.begins_with("/") or ".." in entry.split("/") or entry in TEMPLATE_MARKERS:
 			continue
 		var out_path: String = target_dir.path_join(entry)
 		DirAccess.make_dir_recursive_absolute(out_path.get_base_dir())
@@ -458,7 +459,7 @@ static func write_bundles(sources: Array, bundles_dir: String) -> Error:
 	DirAccess.make_dir_recursive_absolute(bundles_dir)
 	for res_dir: String in sources:
 		var name: String = bundle_path_for(res_dir).get_file()
-		var err: Error = zip_dir(res_dir, bundles_dir.path_join(name))
+		var err: Error = zip_dir(res_dir, bundles_dir.path_join(name), "", TEMPLATE_MARKERS)
 		if err != OK:
 			return err
 	return OK

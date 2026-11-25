@@ -98,7 +98,11 @@ func _check_copied(res_dir: String, dest: String) -> void:
 	var dir: DirAccess = DirAccess.open(res_dir)
 	if dir == null:
 		return
+	dir.include_hidden = true
 	for file: String in dir.get_files():
+		if file in TProjectService.TEMPLATE_MARKERS and res_dir.begins_with("res://templates/") and res_dir.count("/") == 3:
+			check(not FileAccess.file_exists(dest.path_join(file)), "%s marks the template for Tessera but is not copied" % file)
+			continue
 		check(FileAccess.file_exists(dest.path_join(file)), "copied %s/%s" % [res_dir, file])
 	for sub: String in dir.get_directories():
 		if sub not in TProjectService.SKIPPED_DIRS:
