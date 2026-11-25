@@ -306,6 +306,7 @@ func _check_session(host_map: TesseraMap, client_map: TesseraMap, host_menu: Tes
 		client_map.world.place_actor(mine, back)
 		await process_frame
 		check_eq(client_tags.stack_rank(id), 0, "the tag drops back once the cell is not shared")
+	_check_remote_order(host_net, host_map, id)
 	check(host_menu.players_label.text.contains("Guest"), "host player list has the guest")
 	check(client_menu.players_label.text.contains("Guest (you)") and client_menu.players_label.text.contains("Host"), "guest player list")
 	check_eq(client_menu.leave_button.text, "Leave", "leave once connected")
@@ -323,6 +324,25 @@ func _check_session(host_map: TesseraMap, client_map: TesseraMap, host_menu: Tes
 	host_menu.leave_button.pressed.emit()
 	check_eq(host_menu.mode(), TesseraMultiplayerMenu.Mode.OFFLINE, "host back offline")
 	check_eq(host_menu.open_button.text, "Multiplayer", "open button back to its label")
+
+
+func _check_remote_order(net: TesseraNetwork, map: TesseraMap, guest: int) -> void:
+	var late := TActor.new(Vector2i(7, 4))
+	var early := TActor.new(Vector2i(8, 4))
+	map.world.add_actor(late)
+	map.world.add_actor(early)
+	net._on_player_spawned(4, late, map.world)
+	net._on_player_spawned(3, early, map.world)
+	var n3: TesseraActor = net.remote_node(3)
+	var n4: TesseraActor = net.remote_node(4)
+	var real: TesseraActor = net.remote_node(guest)
+	check(n3 != null and n4 != null and n3.get_index() < n4.get_index(), "remote nodes spawned out of order are kept in peer id order")
+	if n3 != null and n4 != null and real != null:
+		check_eq(real.get_index() > n4.get_index(), guest > 4, "the real guest sits by peer id among them")
+	net._on_player_despawned(3, early, map.world)
+	net._on_player_despawned(4, late, map.world)
+	map.world.remove_actor(late.id)
+	map.world.remove_actor(early.id)
 
 
 func _check_invite_flow(menu: TesseraMultiplayerMenu) -> void:

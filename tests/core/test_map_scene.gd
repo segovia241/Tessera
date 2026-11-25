@@ -13,6 +13,14 @@ func run() -> void:
 	await _check_player(map)
 	map.queue_free()
 	await process_frame
+	ProjectSettings.set_setting(TWorld.PLAYERS_PASS_THROUGH_SETTING, false)
+	var off := packed.instantiate() as TesseraMap
+	root.add_child(off)
+	await process_frame
+	check(off.world != null and not off.world.players_pass_through, "a map built with the setting off keeps players solid")
+	off.queue_free()
+	await process_frame
+	ProjectSettings.set_setting(TWorld.PLAYERS_PASS_THROUGH_SETTING, null)
 
 
 func _make_tileset(tile_size: int) -> TileSet:

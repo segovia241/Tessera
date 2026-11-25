@@ -50,6 +50,7 @@ func run() -> void:
 	_test_player_identity()
 	_test_npc_turns()
 	_test_auth_slot_released()
+	_test_host_world_flags()
 	_test_enter_validation()
 	_test_intent_speeds_and_holding()
 	_test_idle_room_reuse()
@@ -649,6 +650,51 @@ func _test_auth_slot_released() -> void:
 	var b: Peer = _join(4, Vector2i(5, 3))
 	_tick(20)
 	check(b.session.is_online() and not b.sync.is_waiting_snapshot(), "the freed slot can be used by another player")
+
+
+func _host_answer(flags: int) -> Array:
+	var link := TNetLoopback.new()
+	var answer := StreamPeerBuffer.new()
+	answer.put_u8(TNetSession.MAGIC)
+	answer.put_u16(TNetSession.PROTOCOL_VERSION)
+	TNetCodec.put_str8(answer, GAME)
+	answer.put_u8(TNetSession.AUTH_OK)
+	if flags >= 0:
+		answer.put_u8(flags)
+	var fake := SceneMultiplayer.new()
+	fake.auth_callback = func(id: int, _data: PackedByteArray) -> void:
+		fake.send_auth(id, answer.data_array)
+		fake.complete_auth(id)
+	fake.multiplayer_peer = link.create_server()
+	var joiner := TNetSession.new()
+	joiner.game_id = GAME
+	joiner.players_pass_through = flags != 0
+	var reasons: Array[String] = []
+	joiner.failed.connect(func(r: String) -> void: reasons.append(r))
+	joiner.join(link.create_client(2))
+	for i: int in 20:
+		link.advance()
+		fake.poll()
+		if joiner.is_active():
+			joiner.poll()
+	var through: bool = joiner.players_pass_through
+	var got: Array[String] = reasons.duplicate()
+	joiner.leave()
+	fake.multiplayer_peer = null
+	fake.auth_callback = Callable()
+	return [got, through]
+
+
+func _test_host_world_flags() -> void:
+	var malformed: String = String(TranslationServer.translate(TNetSession.reason_key(TNetSession.AUTH_MALFORMED)))
+	var short: Array = _host_answer(-1)
+	check_eq(short[0], [malformed] as Array[String], "an OK answer without the world flags byte fails as malformed")
+	var off: Array = _host_answer(0)
+	check_eq(off[0], [] as Array[String], "a flags byte of 0 is accepted")
+	check(not off[1], "a flags byte of 0 turns pass-through off")
+	var on: Array = _host_answer(TNetSession.WORLD_FLAG_PLAYERS_PASS_THROUGH)
+	check_eq(on[0], [] as Array[String], "the pass-through bit is accepted")
+	check(on[1], "the pass-through bit turns pass-through on")
 
 
 func _test_enter_validation() -> void:

@@ -31,6 +31,8 @@ func run() -> void:
 	_test_rule_npc_blocked_by_player_stack()
 	_test_rule_stacked_occupancy_integrity()
 	_test_rule_stacked_actor_at_and_interact()
+	_test_rule_first_landing_reservation_decides()
+	_test_rule_interact_skips_asker()
 
 
 func _world(rows: PackedStringArray) -> TWorld:
@@ -589,3 +591,33 @@ func _test_rule_stacked_actor_at_and_interact() -> void:
 	world.remove_actor(left.id)
 	check_eq(world.interact(me), null, "nobody in front")
 	check_eq(world.actor_at(c, -1, me) != me, true, "actor_at can skip the asking actor")
+
+
+func _test_rule_first_landing_reservation_decides() -> void:
+	var world := _world(["....", "..v.", "....", "...."])
+	world.players_pass_through = false
+	var ghost: TActor = _npc_at(world, Vector2i(2, 0), false)
+	ghost.facing = TDir.DOWN
+	check_eq(world.try_step(ghost, TDir.DOWN, TMotion.JUMP_FAR), TCollision.NONE, "a non-solid actor jumps the ledge")
+	var solid: TActor = _npc_at(world, Vector2i(0, 0))
+	world.place_actor(solid, Vector2i(2, 0), TDir.DOWN)
+	check_eq(world.try_step(solid, TDir.DOWN, TMotion.JUMP_FAR), TCollision.NONE, "the non-solid reservation lets a solid jumper target the same landing")
+	var walker: TActor = _npc_at(world, Vector2i(1, 2))
+	check_eq(world.jumper_landing_at(Vector2i(2, 2)), ghost, "the first reservation is the non-solid one")
+	check_eq(world.check_move(walker, TDir.RIGHT), TCollision.NONE, "the first matching reservation decides, as before pass-through")
+
+
+func _test_rule_interact_skips_asker() -> void:
+	var world := _world(["....", "....", "...."])
+	var big := TActor.new(Vector2i(1, 2), TDir.UP)
+	big.size = Vector2i(2, 2)
+	big.is_player = true
+	world.add_actor(big)
+	check(world.occupants(Vector2i(1, 1)).has(big), "a 2x2 player covers the cell it faces")
+	check_eq(world.actor_at(Vector2i(1, 1), -1, big), null, "actor_at skips the asker when it is alone")
+	check_eq(world.interact(big), null, "a player never talks to itself")
+	var other: TActor = _pp(world, Vector2i(3, 0))
+	world.place_actor(other, Vector2i(1, 1))
+	check_eq(world.occupants(Vector2i(1, 1))[0], big, "the asker is listed first on the faced cell")
+	check_eq(world.actor_at(Vector2i(1, 1), -1, big), other, "actor_at returns the other player")
+	check_eq(world.interact(big), other, "interact talks to the other player")

@@ -442,13 +442,13 @@ func _actor_collides(actor: TActor, dest: Vector2i) -> bool:
 
 func _landing_reserved(actor: TActor, c: Vector2i) -> bool:
 	for other: TActor in _landing_reservations:
-		if other == actor or not other.solid or not other.is_moving() or other.cell == other.motion_to:
+		if other == actor or not other.is_moving() or other.cell == other.motion_to:
 			continue
 		if passes_through(actor, other) or not other.footprint_has(other.motion_to, c):
 			continue
 		if elevations_compatible(actor.elevation, other.elevation) \
 				or elevations_compatible(actor.elevation, grid.elevation_at(other.motion_to)):
-			return true
+			return other.solid
 	return false
 
 

@@ -103,8 +103,9 @@ needed.
    compatible elevation (equal, or either is 0). Only the occupant's `solid` counts: a non-solid
    actor is no obstacle but is still stopped by solid ones (B2W2's `CheckActorNewPosOtherActorCollision`
    skips others whose collision is off and never looks at the mover's own flag). The landing cell
-   of a solid actor in the first half of a far jump counts as occupied (see Steps and occupancy).
-   With `players_pass_through`, an `is_player` mover skips `is_player` occupants and their landing
+   of a solid actor in the first half of a far jump counts as occupied (see Steps and occupancy);
+   when several jumps reserve the same cell, the first matching reservation (in reservation order)
+   decides, the same rule `jumper_landing_at` uses for spawn placement. With `players_pass_through`, an `is_player` mover skips `is_player` occupants and their landing
    reservations (see below).
 
 ### Players passing through players
