@@ -17,20 +17,13 @@ extends Node3D
 ## Direction the player faces when coming in at this warp. The player appears one cell that way from
 ## the warp, so walking back takes them out again. None leaves them on the warp.
 @export_enum("None:0", "Down:1", "Up:2", "Left:3", "Right:4") var arrival_facing: int = TDir.NONE
+## Lead back to the map and warp the player came from, like pokeemerald's dynamic warps; `target_map`
+## and `target_warp` are used when the player did not come from another map.
+@export var back: bool = false
 
 
-func cells(map: TesseraMap3D) -> Array[Vector2i]:
-	var first: Vector2i = map.local_to_cell(map.to_local(global_position))
-	var out: Array[Vector2i] = []
-	for y: int in size.y:
-		for x: int in size.x:
-			out.append(first + Vector2i(x, y))
-	return out
-
-
-func arrival_cell(map: TesseraMap3D, offset: Vector2i) -> Vector2i:
-	var first: Vector2i = map.local_to_cell(map.to_local(global_position))
-	return first + offset.clamp(Vector2i.ZERO, size - Vector2i.ONE) + TDir.vector(arrival_facing)
+func to_warp(map: TesseraMap3D) -> TWarp:
+	return TWarp.new(self, map.local_to_cell(map.to_local(global_position)), size, target_map, target_warp, arrival_facing, back)
 
 
 func destination_warp() -> StringName:

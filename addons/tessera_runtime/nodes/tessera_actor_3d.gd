@@ -2,7 +2,13 @@
 class_name TesseraActor3D
 extends Node3D
 ## A character on a TesseraMap3D, drawn as a pixel sprite that always faces the camera. It uses the
-## same 3 by 4 sheet as TesseraActor. Place it on the cell it starts on; the map snaps it to the grid.
+## same 3 by 4 sheet and the same settings as TesseraActor (SETTINGS lists them), so a 2D map's
+## characters become 3D ones without losing anything. Place it on the cell it starts on; the map snaps
+## it to the grid.
+
+## The settings a TesseraActor and a TesseraActor3D share, with the same names and meanings.
+const SETTINGS: Array[StringName] = [&"sheet", &"facing", &"elevation", &"solid", &"turns_to_talker", &"actor_id",
+	&"movement", &"walk_area", &"directions", &"bump", &"route", &"clockwise", &"patrol", &"speed"]
 
 ## Character sheet: 3 columns by 4 rows of equal frames.
 @export var sheet: Texture2D:
@@ -16,13 +22,35 @@ extends Node3D
 		_refresh_editor()
 ## Controlled by the local player through the game actions.
 @export var is_player: bool = false
-## BW2 move code of the character: 0 stands still, 2 looks around, 3 wanders, 18 and 19 rotate,
-## 20 paces back and forth, 21 to 44 patrol. See docs/user/NPCS.md.
-@export_range(0, 67) var move_code: int = 0
-## How far it may go from its starting cell on each axis. -1 means no limit, 0 locks the axis.
-@export var walk_area: Vector2i = Vector2i(-1, -1)
+## Starting elevation. -1 takes it from the map cell.
+@export_range(-1, 15) var elevation: int = -1
+## Solid actors block others and are blocked by them.
+@export var solid: bool = true
+## Turn to face whoever talks to it.
+@export var turns_to_talker: bool = true
 ## Fixed actor id. 0 assigns one automatically.
 @export var actor_id: int = 0
+
+@export_group("Movement")
+## How the character moves on its own, as in TesseraActor: Face stays, Look around turns at random,
+## Wander steps at random, Back and forth paces from its start, Rotate spins, Route walks a list of
+## steps, Swing turns a full circle one way then the other, Patrol walks a BW2 route.
+@export var movement: TesseraActor.Movement = TesseraActor.Movement.FACE
+## How far it may go from its starting cell on each axis. -1 means no limit, 0 locks the axis.
+@export var walk_area: Vector2i = Vector2i(-1, -1)
+## Directions Look around turns to and Wander steps in.
+@export_flags("Down", "Up", "Left", "Right") var directions: int = 15
+## Wander steps into walls and other characters and stops only at the walk area edge.
+@export var bump: bool = false
+## Route steps as letters U, D, L, R (for Route), or the first letter is the starting direction for
+## Back and forth.
+@export var route: String = ""
+## Rotate turns clockwise when on, counterclockwise when off.
+@export var clockwise: bool = true
+## The BW2 route of Patrol (14 to 37), as in TesseraActor.
+@export_range(14, 37) var patrol: int = 14
+## Step speed for its own movement.
+@export_enum("Walk slow:0", "Walk:1", "Run:2") var speed: int = TMotion.WALK
 
 var actor: TActor
 var map: TesseraMap3D
@@ -51,14 +79,19 @@ func create_actor(p_map: TesseraMap3D) -> TActor:
 	map = p_map
 	var a: TActor = TActor.new(p_map.local_to_cell(p_map.to_local(global_position)), facing)
 	a.id = actor_id
+	a.elevation = elevation
 	a.walk_area = walk_area
+	a.solid = solid
 	a.is_player = is_player
 	if is_player:
 		player_controller = TPlayerController.new()
 		input_source = TActionInput.new()
 		a.controller = player_controller
 	else:
-		a.controller = TNpcController.from_move_code(move_code, p_map.world_seed * 7919 + a.cell.x * 1031 + a.cell.y)
+		a.controller = TNpcController.from_settings(movement, p_map.world_seed * 7919 + actor_id * 31 + a.cell.x * 1031 + a.cell.y,
+			facing, directions, bump, route, clockwise, patrol, speed)
+	if not turns_to_talker:
+		a.add_component(TTalkTarget.NAME, TTalkTarget.new(false))
 	return a
 
 

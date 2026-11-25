@@ -6,7 +6,8 @@ extends CanvasLayer
 ## calls `take_arrival` to learn where its player comes in.
 ##
 ## The arrival is {`warp`: the name of the warp in the new map, `offset`: the cell of the warp the
-## player stepped on, so a wide exit is left by the same column it was entered}.
+## player stepped on, so a wide exit is left by the same column it was entered}. `origin` remembers the
+## map and warp the player last left by, for warps that lead back where the player came from.
 
 signal arrived(map_path: String)
 
@@ -14,6 +15,7 @@ const FADE_SECONDS: float = 0.25
 const LAYER: int = 100
 
 static var arrival: Dictionary = {}
+static var origin: Dictionary = {}
 static var active: TMapTravel
 static var change_scenes: bool = true
 
@@ -22,10 +24,13 @@ var map_path: String = ""
 var _shade: ColorRect
 
 
-static func travel(from: Node, to_map: String, to_warp: StringName, offset: Vector2i = Vector2i.ZERO) -> TMapTravel:
+static func travel(from: Node, to_map: String, to_warp: StringName, offset: Vector2i = Vector2i.ZERO,
+		from_warp: StringName = &"") -> TMapTravel:
 	if active != null or to_map.is_empty() or not from.is_inside_tree():
 		return null
 	arrival = {"warp": to_warp, "offset": offset}
+	var scene: Node = from.get_tree().current_scene
+	origin = {"map": scene.scene_file_path, "warp": from_warp} if scene != null and from_warp != &"" else {}
 	active = TMapTravel.new()
 	active.map_path = to_map
 	from.get_tree().root.add_child(active)
@@ -44,6 +49,7 @@ static func is_traveling() -> bool:
 
 static func cancel() -> void:
 	arrival = {}
+	origin = {}
 	if active != null:
 		active.queue_free()
 		active = null

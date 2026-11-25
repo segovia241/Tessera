@@ -53,6 +53,20 @@ func run() -> void:
 	loose.size = Vector2i(0, -3)
 	check_eq(loose.size, Vector2i.ONE, "a warp covers at least its own cell")
 	loose.free()
+	TMapTravel.origin = {"map": "res://addons/tessera_runtime/nodes/tessera_map_3d.gd", "warp": &"North"}
+	var back: TWarp = TWarp.new(null, Vector2i(0, 0), Vector2i(2, 1), "res://fallback.tscn", &"In", TDir.DOWN, true)
+	check(back.leads_out(), "a back warp leads out even without a target map")
+	var warps: TMapWarps = TMapWarps.new()
+	warps.add(back)
+	TMapTravel.change_scenes = false
+	var trip: TMapTravel = warps.travel(third, back, Vector2i(1, 0))
+	check(trip != null and trip.map_path == "res://addons/tessera_runtime/nodes/tessera_map_3d.gd", "a back warp goes to the map the player came from")
+	check_eq(TMapTravel.arrival.get("warp", &""), &"North", "at the warp the player left it by")
+	await trip.tree_exited
+	TMapTravel.origin = {}
+	trip = warps.travel(third, back, Vector2i.ZERO)
+	check(trip != null and trip.map_path == "res://fallback.tscn", "without an origin it uses its own target")
+	await trip.tree_exited
 	second.queue_free()
 	third.queue_free()
 	TMapTravel.change_scenes = true

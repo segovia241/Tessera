@@ -221,7 +221,7 @@ func _route(bytes: PackedByteArray) -> TesseraMap3D:
 		_land.set_object(c, "hiun_tree")
 	var map: TesseraMap3D = _build_map("Ruta101")
 	_add_people(map, ROUTE_PEOPLE, Vector2i(ROUTE_SOUTH_EXIT[0] + MARGIN, side - 3), TDir.UP)
-	_warp(map, "South", Vector2i(ROUTE_SOUTH_EXIT[0] + MARGIN, side - 1), ROUTE_SOUTH_EXIT.size(), _out_root.path_join(TOWN_MAP), "North", TDir.UP)
+	_warp(map, "South", Vector2i(ROUTE_SOUTH_EXIT[0] + MARGIN, side - 1), ROUTE_SOUTH_EXIT.size(), _out_root.path_join(TOWN_MAP), "North", TDir.UP, true)
 	return map
 
 
@@ -280,19 +280,21 @@ func _actor(map: Node, parent: Node, actor_name: String, sheet: String, cell: Ve
 	a.sheet = load(_assets_root.path_join(CHARACTERS) + sheet + ".png")
 	a.facing = facing
 	a.is_player = player
-	a.move_code = code
+	a.movement = TesseraActor.Movement.LOOK_AROUND if code == 2 else TesseraActor.Movement.FACE
 	a.position = Vector3(cell.x + 0.5, _land.level_of(cell) + 1.0, cell.y + 0.5)
 	parent.add_child(a)
 	a.owner = map
 
 
-func _warp(map: TesseraMap3D, warp_name: String, cell: Vector2i, width: int, to_map: String, to_warp: String, facing: int) -> void:
+func _warp(map: TesseraMap3D, warp_name: String, cell: Vector2i, width: int, to_map: String, to_warp: String, facing: int,
+		back: bool = false) -> void:
 	var warp: TesseraWarp3D = TesseraWarp3D.new()
 	warp.name = warp_name
 	warp.target_map = to_map
 	warp.target_warp = to_warp
 	warp.size = Vector2i(width, 1)
 	warp.arrival_facing = facing
+	warp.back = back
 	warp.position = Vector3(cell.x + 0.5, _land.level_of(cell) + 1.0, cell.y + 0.5)
 	map.add_child(warp)
 	warp.owner = map

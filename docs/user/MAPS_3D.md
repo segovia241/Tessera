@@ -63,6 +63,37 @@ When the player finishes a step on a warp, the map emits `warp_entered` and the 
 screen fades to black, the scene changes and it fades back in (`TMapTravel`). Villa Raíz and Ruta 101
 are joined this way, by the north exit of the town and the south exit of the route.
 
+## From a 2D map to a 3D map
+
+A map can be laid out in 2D, which is quick, and turned into 3D later without losing its events or how
+it plays. `TMapConverter3D` takes a `TesseraMap` and gives a `TesseraMap3D`:
+
+- Terrain: each cell's 2D tile picks its 3D tile through a rule file (`TTileRules3D`, JSON). A tile is
+  named by a custom data layer of the 2D tileset (`data`, such as `metatile`) or by its atlas cell.
+  `tiles` maps tile names to a `ground` key and optional `object`/`objects` placed `at` an offset,
+  `behaviors` gives a ground for a 2D behavior (tall grass, water), `default` covers the rest and
+  `cells` fixes single cells. Cells go at the level of their 2D elevation.
+- Collision, elevation and behavior stay exactly as in 2D: where the 3D pieces would differ, the
+  converter writes an item in the 3D "Collision" GridMap that sets the 2D values back (its tags:
+  `free`, `elevation:N` and a behavior name). `mismatches` lists any cell that still differs; it is
+  empty when the conversion worked.
+- Events: characters keep every setting (`TesseraActor3D.SETTINGS`, the same as `TesseraActor`), the
+  player stays the player, warps keep their targets, and UI layers, menus and the touch pad are
+  copied. The map keeps its properties and seed.
+
+From the command line: `godot --headless -s res://tools/maps/convert_2d_to_3d.gd -- <2D scene> <rules
+json> <3D tile library> <3D scene>`. It fails when any cell differs.
+
+2D and 3D maps can lead into each other: `TesseraWarp` (2D) and `TesseraWarp3D` (3D) both travel with
+`TMapTravel`. A warp with `back` on returns to the map and warp the player came from, like the
+dynamic warps of pokeemerald, and uses its own target when the player did not come from another map.
+
+The pokebw2 template shows it with Littleroot Town: `maps/villa_raiz_2d.tscn` is the Emerald layout in
+2D with the Emerald tiles (16 by 16, from `assets/emerald/tilesets/general_petalburg`), its characters,
+signs, doors and the exit to Ruta 101; `maps/villa_raiz_from_2d.tscn` is the same map converted with
+`tilesets/emerald_to_bw2.json`. Ruta 101's south exit leads back to whichever one the player came from.
+`tools/demo/make_emerald_map2d.gd` builds the 2D tileset and map from pokeemerald.
+
 ## Tilesets, libraries and terrain
 
 A tile library is not drawn by hand: it is built from a tileset, which is data.

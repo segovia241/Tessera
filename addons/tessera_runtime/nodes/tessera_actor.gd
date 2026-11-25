@@ -104,7 +104,10 @@ func tile_size() -> int:
 
 func cell_from_position() -> Vector2i:
 	var m: TesseraMap = map if map != null else find_map()
-	var p: Vector2 = m.to_local(global_position) if m != null else position
+	return cell_for_local(m.to_local(global_position) if m != null else position)
+
+
+func cell_for_local(p: Vector2) -> Vector2i:
 	var t: int = tile_size()
 	var left: float = p.x - (footprint.x * t) / 2.0
 	return Vector2i(floori((left + t / 2.0) / t), floori((p.y - 1.0) / t))
@@ -153,36 +156,7 @@ static func z_for_elevation(e: int) -> int:
 
 
 func _make_controller(seed: int) -> TController:
-	var steps: PackedInt32Array = PackedInt32Array()
-	for i: int in route.length():
-		var d: int = TDir.from_letter(route[i])
-		if d != TDir.NONE:
-			steps.append(d)
-	var c: TNpcController
-	match movement:
-		Movement.FACE:
-			return null
-		Movement.LOOK_AROUND:
-			c = TNpcController.new(TNpcController.LOOK_AROUND, seed, TNpcController.directions_for_mask(directions, false))
-		Movement.WANDER:
-			c = TNpcController.new(TNpcController.WANDER, seed, TNpcController.directions_for_mask(directions, true))
-			c.bump = bump
-		Movement.BACK_AND_FORTH:
-			var first: int = steps[0] if not steps.is_empty() else facing
-			c = TNpcController.new(TNpcController.BACK_AND_FORTH, seed, PackedInt32Array([first]))
-		Movement.ROTATE:
-			c = TNpcController.new(TNpcController.ROTATE, seed)
-			c.clockwise = clockwise
-		Movement.ROUTE:
-			c = TNpcController.new(TNpcController.ROUTE, seed, steps)
-		Movement.SWING:
-			c = TNpcController.new(TNpcController.SWING, seed)
-		Movement.PATROL:
-			c = TNpcController.new(TNpcController.PATROL, seed)
-			c.patrol_set = patrol
-	if c != null:
-		c.speed = speed
-	return c
+	return TNpcController.from_settings(movement, seed, facing, directions, bump, route, clockwise, patrol, speed)
 
 
 func _validate_property(property: Dictionary) -> void:

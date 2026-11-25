@@ -13,6 +13,10 @@ const WORLD_LAYER: int = 1 << 19
 const DISPLAY_LAYER: int = -128
 const BACKGROUND: Color = Color(0.0, 0.0, 0.0, 1.0)
 
+## Game settings to use instead of this project's, for a map that runs inside another project (an app
+## playing a game's demo): "size" (Vector2i, the game's base resolution) and "texture_filter" (int).
+static var game_override: Dictionary = {}
+
 var map: Node2D
 var base_size: Vector2i = Vector2i(256, 192)
 var viewport: SubViewport
@@ -93,7 +97,7 @@ func _enter_tree() -> void:
 	_root = get_tree().root
 	base_size = Vector2i(int(ProjectSettings.get_setting("display/window/size/viewport_width", 256)),
 		int(ProjectSettings.get_setting("display/window/size/viewport_height", 192)))
-	base_size = base_size.max(Vector2i.ONE)
+	base_size = (game_override.get("size", base_size) as Vector2i).max(Vector2i.ONE)
 	viewport = SubViewport.new()
 	viewport.name = "World"
 	viewport.size = base_size
@@ -102,7 +106,8 @@ func _enter_tree() -> void:
 	viewport.audio_listener_enable_2d = false
 	viewport.physics_object_picking = false
 	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-	viewport.canvas_item_default_texture_filter = int(ProjectSettings.get_setting("rendering/textures/canvas_textures/default_texture_filter", 0)) as Viewport.DefaultCanvasItemTextureFilter
+	var filter: int = int(ProjectSettings.get_setting("rendering/textures/canvas_textures/default_texture_filter", 0))
+	viewport.canvas_item_default_texture_filter = int(game_override.get("texture_filter", filter)) as Viewport.DefaultCanvasItemTextureFilter
 	viewport.snap_2d_transforms_to_pixel = bool(ProjectSettings.get_setting("rendering/2d/snap/snap_2d_transforms_to_pixel", true))
 	viewport.snap_2d_vertices_to_pixel = bool(ProjectSettings.get_setting("rendering/2d/snap/snap_2d_vertices_to_pixel", true))
 	add_child(viewport)

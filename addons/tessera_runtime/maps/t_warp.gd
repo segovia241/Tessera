@@ -1,0 +1,43 @@
+class_name TWarp
+extends RefCounted
+## A warp placed on a map's cells, whatever node it came from (TesseraWarp on 2D maps, TesseraWarp3D
+## on 3D ones): the cells it covers from `first`, where it leads and how the player comes in at it.
+## A `back` warp leads to the map and warp the player last came from, like pokeemerald's dynamic warps,
+## and to `target_map` when there is none.
+
+var node: Node
+var name: StringName = &""
+var first: Vector2i = Vector2i.ZERO
+var size: Vector2i = Vector2i.ONE
+var target_map: String = ""
+var target_warp: StringName = &""
+var arrival_facing: int = TDir.NONE
+var back: bool = false
+
+
+func _init(p_node: Node = null, p_first: Vector2i = Vector2i.ZERO, p_size: Vector2i = Vector2i.ONE, p_target_map: String = "",
+		p_target_warp: StringName = &"", p_arrival_facing: int = TDir.NONE, p_back: bool = false) -> void:
+	node = p_node
+	name = p_node.name if p_node != null else &""
+	first = p_first
+	size = p_size.max(Vector2i.ONE)
+	target_map = p_target_map
+	target_warp = p_target_warp if p_target_warp != &"" else name
+	arrival_facing = p_arrival_facing
+	back = p_back
+
+
+func cells() -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	for y: int in size.y:
+		for x: int in size.x:
+			out.append(first + Vector2i(x, y))
+	return out
+
+
+func leads_out() -> bool:
+	return not target_map.is_empty() or back
+
+
+func arrival_cell(offset: Vector2i) -> Vector2i:
+	return first + offset.clamp(Vector2i.ZERO, size - Vector2i.ONE) + TDir.vector(arrival_facing)

@@ -21,5 +21,11 @@ func project_templates() -> Array[Dictionary]:
 func demos() -> Array[Dictionary]:
 	return [{"id": &"pokebw2_maps_3d", "name": "B2W2 3D maps", "template": TEMPLATE_ID,
 		"description": "Walk around two GridMap maps in the Black 2 / White 2 style: movement, collisions, steps, a slope and ponds.",
-		"scenes": [{"name": "Villa Raíz", "scene": "res://maps/villa_raiz.tscn", "play": DEMO.path_join("maps/villa_raiz.tscn")},
-			{"name": "Ruta 101", "scene": "res://maps/ruta_101.tscn", "play": DEMO.path_join("maps/ruta_101.tscn")}]}]
+		"scenes": [_scene("Villa Raíz", "maps/villa_raiz.tscn"), _scene("Ruta 101", "maps/ruta_101.tscn")]},
+		{"id": &"pokebw2_maps_2d_to_3d", "name": "From 2D to 3D", "template": TEMPLATE_ID,
+		"description": "Littleroot Town made in 2D with the Emerald tiles, and the same map turned into 3D with its characters, signs, doors and collisions. Both lead north to Ruta 101 in 3D and back.",
+		"scenes": [_scene("Villa Raíz 2D", "maps/villa_raiz_2d.tscn"), _scene("Villa Raíz 3D (from 2D)", "maps/villa_raiz_from_2d.tscn")]}]
+
+
+func _scene(scene_name: String, path: String) -> Dictionary:
+	return {"name": scene_name, "scene": "res://" + path, "play": DEMO.path_join(path)}

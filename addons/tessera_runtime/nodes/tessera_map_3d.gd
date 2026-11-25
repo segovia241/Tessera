@@ -12,8 +12,9 @@ extends Node3D
 ##   ledge_down...) gives the cell that behavior, and "ramp" makes the cell a slope that joins the level
 ##   below with the level above. Example: "Pond [water]", "Stairs [ramp]".
 ## - Collision: an optional second GridMap named "Collision" overrides the terrain, like the Collision
-##   layer of 2D maps: any item in a column blocks the cell, and an item tagged "free" clears it. It is
-##   hidden while the game runs.
+##   layer of 2D maps: any item in a column blocks the cell, an item tagged "free" clears it, a tag
+##   "elevation:N" sets the cell's elevation and a behavior tag its behavior. It is hidden while the
+##   game runs.
 ## Obstacles block the cells whose centers are inside their shapes.
 ## - Ponds: ground items tagged "pond" are drawn over by pond water (TPondWater3D): one mesh with a round
 ##   shore, waves and, in game, the reflection of the scene. The terrain library's "tessera_pond" metadata
@@ -30,6 +31,7 @@ enum Resolution { WINDOW, GAME }
 
 const CAMERA_AIM: float = 0.25
 const COLLISION_MAP_NAME: String = "Collision"
+const ELEVATION_TAG: String = "elevation:"
 
 ## GridMap with the terrain. Empty uses the first GridMap child that is not the collision map.
 @export var grid_map: GridMap
@@ -68,6 +70,7 @@ const COLLISION_MAP_NAME: String = "Collision"
 var grid: TMapGrid
 var world: TWorld
 var camera: Camera3D
+var warps: TMapWarps = TMapWarps.new()
 
 var _heights: PackedFloat32Array = PackedFloat32Array()
 var _ponds: Dictionary[Vector2i, Vector2] = {}
@@ -75,8 +78,6 @@ var _water: MeshInstance3D
 var _reflection: TWaterReflection3D
 var _actor_nodes: Array[TesseraActor3D] = []
 var _window_before: Array = []
-var _warps: Dictionary[Vector2i, TesseraWarp3D] = {}
-var _warp_nodes: Array[TesseraWarp3D] = []
 var _players: Array[TesseraActor3D] = []
 
 
@@ -127,51 +128,50 @@ func build() -> void:
 
 
 func get_warps() -> Array[TesseraWarp3D]:
-	return _warp_nodes
+	var out: Array[TesseraWarp3D] = []
+	for warp: TWarp in warps.all():
+		out.append(warp.node as TesseraWarp3D)
+	return out
 
 
 func find_warp(warp_name: StringName) -> TesseraWarp3D:
-	for warp: TesseraWarp3D in _warp_nodes:
-		if warp.name == warp_name:
-			return warp
-	return null
+	var warp: TWarp = warps.named(warp_name)
+	return warp.node as TesseraWarp3D if warp != null else null
 
 
 func warp_at(cell: Vector2i) -> TesseraWarp3D:
-	return _warps.get(cell)
+	var warp: TWarp = warps.at(cell)
+	return warp.node as TesseraWarp3D if warp != null else null
 
 
 func _collect_warps(node: Node) -> void:
 	for child: Node in node.get_children():
 		if child is TesseraWarp3D:
-			_warp_nodes.append(child)
-			for cell: Vector2i in (child as TesseraWarp3D).cells(self):
-				_warps[cell] = child
+			warps.add((child as TesseraWarp3D).to_warp(self))
 		_collect_warps(child)
 
 
 func _place_arrival(nodes: Array[TesseraActor3D], arrival: Dictionary) -> void:
-	var warp: TesseraWarp3D = find_warp(arrival.get("warp", &""))
+	var warp: TWarp = warps.arrival(arrival)
 	if warp == null:
 		return
 	for node: TesseraActor3D in nodes:
 		if node.is_player:
-			node.global_position = to_global(cell_to_local(warp.arrival_cell(self, arrival.get("offset", Vector2i.ZERO))))
+			node.global_position = to_global(cell_to_local(warp.arrival_cell(arrival.get("offset", Vector2i.ZERO))))
 			if warp.arrival_facing != TDir.NONE:
 				node.facing = warp.arrival_facing
 			return
 
 
 func _check_warp(actor: TActor) -> void:
-	var warp: TesseraWarp3D = _warps.get(actor.cell)
-	if warp == null or not actor.is_player or warp.target_map.is_empty() or TMapTravel.is_traveling():
+	var warp: TWarp = warps.should_travel(actor)
+	if warp == null:
 		return
 	for player: TesseraActor3D in _players:
 		if player.actor == actor and player.player_controller != null:
 			player.player_controller.lock(self)
-	warp_entered.emit(warp)
-	var first: Vector2i = local_to_cell(to_local(warp.global_position))
-	TMapTravel.travel(self, warp.target_map, warp.destination_warp(), actor.cell - first)
+	warp_entered.emit(warp.node as TesseraWarp3D)
+	warps.travel(self, warp, actor.cell)
 
 
 func get_properties() -> TMapProperties:
@@ -305,10 +305,22 @@ func _apply_collision_map(g: TMapGrid, blocked: PackedByteArray) -> void:
 	if col == null or col.mesh_library == null:
 		return
 	for cell: Vector3i in col.get_used_cells():
-		var i: int = g.index_of(Vector2i(cell.x, cell.z))
-		if i >= 0:
-			var free: bool = item_tags(col.mesh_library.get_item_name(col.get_cell_item(cell))).has("free")
-			blocked[i] = 0 if free else 1
+		var c: Vector2i = Vector2i(cell.x, cell.z)
+		var i: int = g.index_of(c)
+		if i < 0:
+			continue
+		var elevation: int = g.elevation_at(c)
+		var behavior: int = g.behavior_at(c)
+		var free: bool = false
+		for tag: String in item_tags(col.mesh_library.get_item_name(col.get_cell_item(cell))):
+			if tag == "free":
+				free = true
+			elif tag.begins_with(ELEVATION_TAG):
+				elevation = clampi(tag.trim_prefix(ELEVATION_TAG).to_int(), 0, 15)
+			elif tag == TBehavior.name_of(TBehavior.NORMAL) or TBehavior.from_value(tag) != TBehavior.NORMAL:
+				behavior = TBehavior.from_value(tag)
+		blocked[i] = 0 if free else 1
+		g.set_cell(c, g.is_blocked(c), elevation, behavior)
 
 
 func height_at(cell: Vector2i) -> float:

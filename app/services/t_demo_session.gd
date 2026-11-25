@@ -2,7 +2,9 @@ class_name TDemoSession
 extends CanvasLayer
 ## Plays a module demo inside Tessera itself: the app scene is swapped for the demo's map, and this
 ## layer, a child of the root, stays on top through every map change with a button to leave. Leaving
-## (the button, or back on Android) returns to `return_scene`, which rebuilds the app.
+## (the button, or back on Android) returns to `return_scene`, which rebuilds the app. While it runs,
+## 2D maps are drawn at a game's resolution (`game_size`, the size of a new project by default) with
+## unfiltered textures, as they would be in the game, not at the app's.
 
 signal left
 
@@ -18,9 +20,12 @@ var _scene: String = ""
 var _quit_on_back: bool = false
 
 
-static func start(tree: SceneTree, scene: String, p_return_scene: String = MAIN_SCENE) -> TDemoSession:
+static func start(tree: SceneTree, scene: String, p_return_scene: String = MAIN_SCENE,
+		game_size: Vector2i = TProjectService.DEFAULT_SIZE) -> TDemoSession:
 	if active != null or not ResourceLoader.exists(scene):
 		return null
+	TMapTravel.cancel()
+	TesseraWorldView.game_override = {"size": game_size, "texture_filter": Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST}
 	active = TDemoSession.new()
 	active._scene = scene
 	active.return_scene = p_return_scene
@@ -53,6 +58,7 @@ func leave() -> void:
 		return
 	active = null
 	TMapTravel.cancel()
+	TesseraWorldView.game_override = {}
 	get_tree().quit_on_go_back = _quit_on_back
 	get_tree().change_scene_to_file(return_scene)
 	left.emit()

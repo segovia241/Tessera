@@ -5,12 +5,15 @@ extends Node2D
 ## `blocked` (bool), `elevation` (int) and `behavior` (String or int). An optional TileMapLayer named
 ## "Collision" overrides blocked and elevation per cell and is hidden in game. TileMapLayers with a z_index
 ## above 0 are treated as decoration drawn over actors and do not affect the grid. TesseraActor
-## nodes anywhere below this node are registered when the map starts.
+## nodes anywhere below this node are registered when the map starts. TesseraWarp nodes lead to other
+## maps, 2D or 3D, through TMapTravel.
 
 signal map_ready
 signal actor_interacted(actor_node: TesseraActor, target_node: TesseraActor, cell: Vector2i)
 signal talk_started(session: TTalkSession, talker_node: TesseraActor, target_node: TesseraActor)
 signal talk_ended(session: TTalkSession, talker_node: TesseraActor, target_node: TesseraActor)
+## The player stepped on a warp that leads to another map, before the game travels there.
+signal warp_entered(warp: TesseraWarp)
 
 const COLLISION_LAYER_NAME: String = "Collision"
 const DATA_BLOCKED: String = "blocked"
@@ -38,6 +41,7 @@ const DATA_BEHAVIOR: String = "behavior"
 var grid: TMapGrid
 var world: TWorld
 var talks: TTalk
+var warps: TMapWarps = TMapWarps.new()
 
 var _actor_nodes: Array[TesseraActor] = []
 var _players: Array[TesseraPlayer] = []
@@ -78,8 +82,11 @@ func build() -> void:
 		col.visible = false
 	var nodes: Array[TesseraActor] = []
 	_collect_actor_nodes(self, nodes)
+	_collect_warps(self)
+	_place_arrival(nodes, TMapTravel.take_arrival())
 	for node: TesseraActor in nodes:
 		register_actor_node(node)
+	world.step_finished.connect(_check_warp)
 	var allow_running: bool = get_properties().allow_running
 	for player: TesseraPlayer in _players:
 		player.map_allows_running = allow_running
@@ -87,6 +94,48 @@ func build() -> void:
 		TSave.map_started(self)
 		TMapMusic.play_for(self)
 	map_ready.emit()
+
+
+func find_warp(warp_name: StringName) -> TesseraWarp:
+	var warp: TWarp = warps.named(warp_name)
+	return warp.node as TesseraWarp if warp != null else null
+
+
+func warp_at(cell: Vector2i) -> TesseraWarp:
+	var warp: TWarp = warps.at(cell)
+	return warp.node as TesseraWarp if warp != null else null
+
+
+func _collect_warps(node: Node) -> void:
+	for child: Node in node.get_children():
+		if child is TesseraWarp:
+			warps.add((child as TesseraWarp).to_warp(self))
+		if not (child is TesseraMap):
+			_collect_warps(child)
+
+
+func _place_arrival(nodes: Array[TesseraActor], arrival: Dictionary) -> void:
+	var warp: TWarp = warps.arrival(arrival)
+	if warp == null:
+		return
+	var cell: Vector2i = warp.arrival_cell(arrival.get("offset", Vector2i.ZERO))
+	for node: TesseraActor in nodes:
+		if node is TesseraPlayer:
+			node.global_position = to_global(node.position_for_pixel(cell * get_tile_size()))
+			if warp.arrival_facing != TDir.NONE:
+				node.facing = warp.arrival_facing
+			return
+
+
+func _check_warp(actor: TActor) -> void:
+	var warp: TWarp = warps.should_travel(actor)
+	if warp == null:
+		return
+	var node: TesseraPlayer = node_for_actor(actor) as TesseraPlayer
+	if node != null and node.player_controller != null:
+		node.player_controller.lock(self)
+	warp_entered.emit(warp.node as TesseraWarp)
+	warps.travel(self, warp, actor.cell)
 
 
 func get_properties() -> TMapProperties:

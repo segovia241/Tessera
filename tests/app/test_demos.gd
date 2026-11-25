@@ -62,14 +62,15 @@ func _test_playable_copies(demos: Array[Dictionary]) -> void:
 			var path: String = String(entry.play)
 			check(ResourceLoader.exists(path), "the playable copy of %s is part of Tessera" % String(entry.name))
 			var scene: PackedScene = load(path) as PackedScene
-			var map: TesseraMap3D = scene.instantiate() as TesseraMap3D if scene != null else null
-			check(map != null, "and is a 3D map")
+			var map: Node = scene.instantiate() if scene != null else null
+			check(map is TesseraMap or map is TesseraMap3D, "and is a 2D or 3D map")
 			if map == null:
 				continue
 			check(map.get_node_or_null("UI/TouchPad") is TesseraTouchPad, "with a touch pad for phones")
-			for warp: Node in map.find_children("*", "TesseraWarp3D", true, false):
-				var target: String = (warp as TesseraWarp3D).target_map
-				check(target.is_empty() or ResourceLoader.exists(target), "whose warps lead to maps Tessera has (%s)" % target)
+			for warp: Node in map.find_children("*", "", true, false):
+				if warp is TesseraWarp3D or warp is TesseraWarp:
+					var target: String = String(warp.get("target_map"))
+					check(target.is_empty() or ResourceLoader.exists(target), "whose warps lead to maps Tessera has (%s)" % target)
 			for dep: String in _dependencies(ProjectSettings.globalize_path(path)):
 				check(ResourceLoader.exists(dep), "%s needs %s, which Tessera has" % [String(entry.name), dep])
 			map.free()
