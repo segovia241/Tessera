@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://yb2rivtm0hyd"
-path="res://.godot/imported/boy_2.png-42ad32d200a57f4d6fc345650c3586b6.ctex"
+uid="uid://b5f5akiw3k3yi"
+path="res://.godot/imported/youngster.png-f7bb1b9dbb79e165d01c87da21a25497.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://templates/pokebw2/assets/emerald/characters/boy_2.png"
-dest_files=["res://.godot/imported/boy_2.png-42ad32d200a57f4d6fc345650c3586b6.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/characters/youngster.png"
+dest_files=["res://.godot/imported/youngster.png-f7bb1b9dbb79e165d01c87da21a25497.ctex"]
 
 [params]
 

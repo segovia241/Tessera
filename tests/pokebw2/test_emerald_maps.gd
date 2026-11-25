@@ -44,4 +44,28 @@ func run() -> void:
 	var gentleman: TesseraActor = petalburg.find_child("Gentleman", true, false) as TesseraActor
 	check(gentleman != null and gentleman.movement == TesseraActor.Movement.WANDER and gentleman.directions == 3 and gentleman.walk_area == Vector2i(0, 1),
 		"a character keeps its Emerald movement and range")
+	var nate: Texture2D = (petalburg.find_child("Player", true, false) as TesseraActor).sheet
+	check_eq(nate.get_size(), Vector2(96, 256), "the player is Nate, 32x32 frames with walking and running rows")
+	check_eq(TesseraActor.sheet_rows(nate), TesseraActor.RUN_ROWS, "so the sheet has 8 rows")
+	check_eq(TesseraActor.sheet_rows(gentleman.sheet), TesseraActor.WALK_ROWS, "and a walking-only character 4")
 	petalburg.free()
+	await _test_running()
+
+
+func _test_running() -> void:
+	var map: TesseraMap = (load(DEMO.path_join("maps/petalburg_city.tscn")) as PackedScene).instantiate() as TesseraMap
+	root.add_child(map)
+	await process_frame
+	var player: TesseraPlayer = map.get_players()[0]
+	var sprite: Sprite2D = player.get("_sprite") as Sprite2D
+	check(sprite.frame < 3 and sprite.vframes == TesseraActor.RUN_ROWS, "standing faces down on the first row")
+	Input.action_press(TPad.action(TPad.B))
+	Input.action_press(TPad.action(TPad.DPAD_RIGHT))
+	var rows: Dictionary = {}
+	for i: int in 12:
+		map.tick()
+		rows[sprite.frame / TesseraActor.SHEET_COLUMNS] = true
+	Input.action_release(TPad.action(TPad.DPAD_RIGHT))
+	Input.action_release(TPad.action(TPad.B))
+	check(rows.has(7), "running right uses the running row for right (%s)" % str(rows.keys()))
+	map.free()

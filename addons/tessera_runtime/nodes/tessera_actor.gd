@@ -2,12 +2,17 @@
 class_name TesseraActor
 extends Node2D
 ## A character on a TesseraMap. Its origin sits on the bottom center of its anchor cell, so a
-## y-sorted parent draws actors in the right order. The sheet has 3 columns (idle, step 1, step 2)
-## and 4 rows (down, up, left, right).
+## y-sorted parent draws actors in the right order. The sheet follows Tessera's character sheet layout
+## (docs/user/CHARACTER_SHEETS.md): square frames in 3 columns (idle, step 1, step 2) and 4 rows (down,
+## up, left, right), plus 4 more rows in the same order for running.
+
+const SHEET_COLUMNS: int = 3
+const WALK_ROWS: int = 4
+const RUN_ROWS: int = 8
 
 enum Movement { FACE, LOOK_AROUND, WANDER, BACK_AND_FORTH, ROTATE, ROUTE, SWING, PATROL }
 
-## Character sheet: 3 columns by 4 rows of equal frames.
+## Character sheet: 3 columns of square frames, 4 rows (walk) or 8 rows (walk, then run).
 @export var sheet: Texture2D:
 	set(value):
 		sheet = value
@@ -195,8 +200,8 @@ func _ensure_sprite() -> void:
 		return
 	_sprite = Sprite2D.new()
 	_sprite.centered = false
-	_sprite.hframes = 3
-	_sprite.vframes = 4
+	_sprite.hframes = SHEET_COLUMNS
+	_sprite.vframes = WALK_ROWS
 	add_child(_sprite, false, Node.INTERNAL_MODE_FRONT)
 
 
@@ -204,10 +209,20 @@ func _apply_frame(dir: int, column: int, jump: int) -> void:
 	_sprite.texture = sheet
 	if sheet == null:
 		return
-	var frame_size: Vector2i = Vector2i(sheet.get_width() / 3, sheet.get_height() / 4)
+	var rows: int = sheet_rows(sheet)
+	var frame_size: Vector2i = Vector2i(sheet.get_width() / SHEET_COLUMNS, sheet.get_height() / rows)
 	var row: int = clampi(dir - 1, 0, 3)
-	_sprite.frame = row * 3 + column
+	if rows >= RUN_ROWS and actor != null and actor.is_moving() and actor.motion == TMotion.RUN:
+		row += 4
+	_sprite.vframes = rows
+	_sprite.frame = row * SHEET_COLUMNS + column
 	_sprite.position = Vector2(-frame_size.x / 2, -frame_size.y + jump)
+
+
+## Rows of a character sheet: its frames are square, so 8 when it is twice as tall as a walk-only sheet.
+static func sheet_rows(texture: Texture2D) -> int:
+	var frame: int = maxi(1, texture.get_width() / SHEET_COLUMNS)
+	return RUN_ROWS if texture.get_height() / frame >= RUN_ROWS else WALK_ROWS
 
 
 func _refresh_editor() -> void:

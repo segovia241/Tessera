@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d2v3dlcql1pdg"
-path="res://.godot/imported/gentleman.png-29f6a84f9392cee879b9387f2ce30867.ctex"
+uid="uid://baq4fis0eghcd"
+path="res://.godot/imported/clerk_m.png-45e9ed9a4b00bce80e85f1a90fa76e66.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://templates/pokebw2/assets/emerald/characters/gentleman.png"
-dest_files=["res://.godot/imported/gentleman.png-29f6a84f9392cee879b9387f2ce30867.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/characters/clerk_m.png"
+dest_files=["res://.godot/imported/clerk_m.png-45e9ed9a4b00bce80e85f1a90fa76e66.ctex"]
 
 [params]
 

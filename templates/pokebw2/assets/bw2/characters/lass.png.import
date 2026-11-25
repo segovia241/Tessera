@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cyvhxlf2d5c3v"
-path="res://.godot/imported/brendan.png-2248d3f4464eddad398d30b997dcf94a.ctex"
+uid="uid://bcbahfre1lb8a"
+path="res://.godot/imported/lass.png-b15acd882981ae0df29b160f5e5c6d67.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://templates/pokebw2/assets/emerald/characters/brendan.png"
-dest_files=["res://.godot/imported/brendan.png-2248d3f4464eddad398d30b997dcf94a.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/characters/lass.png"
+dest_files=["res://.godot/imported/lass.png-b15acd882981ae0df29b160f5e5c6d67.ctex"]
 
 [params]
 

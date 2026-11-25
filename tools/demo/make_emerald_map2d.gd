@@ -1,18 +1,32 @@
 extends SceneTree
 
 const TILESET_DIR: String = "assets/emerald/tilesets/general_petalburg"
-const CHARACTERS_DIR: String = "assets/emerald/characters"
+const CHARACTERS_DIR: String = "assets/bw2/characters"
 const ATLASES: Array[String] = ["bottom.png", "top.png", "anim_bottom.png", "anim_top.png"]
 const TILESET_OUT: String = "tilesets/emerald_general_petalburg.tres"
-const COLLISION_OUT: String = "tilesets/collision_2d.tres"
+const COLLISION_OUT: String = "tilesets/collision_tiles.tres"
 const MAPS_OUT: String = "maps"
 const TILE: int = 16
 const BORDER: int = 12
 const CAMERA_ZOOM: int = 2
-const FRAME: Vector2i = Vector2i(16, 32)
-const SHEET_FRAMES: Array = [[0, 3, 4], [1, 5, 6], [2, 7, 8], [2, 7, 8]]
-const PLAYER_SHEET: String = "brendan"
-const PLAYER_PIC: String = "graphics/object_events/pics/people/brendan/walking.png"
+const PLAYER_SHEET: String = "nate"
+const DEFAULT_SHEET: String = "youngster"
+const SHEETS: Dictionary = {
+	"youngster": ["BOY_1", "BOY_2", "BOY_3", "LITTLE_BOY", "RS_LITTLE_BOY", "SCHOOL_KID_M", "RICH_BOY", "YOUNGSTER", "BUG_CATCHER",
+		"NINJA_BOY", "CAMPER", "TUBER_M", "GAMEBOY_KID", "SWIMMER_M"],
+	"lass": ["TWIN", "GIRL_1", "GIRL_2", "GIRL_3", "LITTLE_GIRL", "LASS", "PICNICKER", "BEAUTY", "WOMAN_1", "WOMAN_2", "WOMAN_3",
+		"WOMAN_4", "WOMAN_5", "POKEFAN_F", "OLD_WOMAN", "TUBER_F", "SWIMMER_F", "EXPERT_F", "REPORTER_F"],
+	"hiker": ["FAT_MAN", "HIKER", "MAN_1", "MAN_2", "MAN_3", "MAN_4", "MAN_5", "BLACK_BELT", "FISHERMAN", "SAILOR", "POKEFAN_M",
+		"OLD_MAN", "GENTLEMAN", "EXPERT_M", "CAMERAMAN", "COOK"],
+	"scientist_m": ["SCIENTIST_1", "SCIENTIST_2", "PROF_BIRCH", "DEVON_EMPLOYEE", "REPORTER_M"],
+	"nurse": ["NURSE"],
+	"clerk_m": ["MART_EMPLOYEE"],
+	"clerk_f": ["TEALA", "LINK_RECEPTIONIST"],
+	"rival": ["WALLY", "STEVEN"],
+	"bianca": ["MOM", "MAY_NORMAL"],
+	"nate": ["BRENDAN_NORMAL"],
+	"item_ball": ["ITEM_BALL"],
+}
 const ARRIVALS: Dictionary = {"LittlerootTown": Vector2i(5, 9), "PetalburgCity": Vector2i(20, 17)}
 const BEHAVIORS: Dictionary = {
 	"MB_TALL_GRASS": "tall_grass", "MB_LONG_GRASS": "tall_grass", "MB_POND_WATER": "water", "MB_DEEP_WATER": "water",
@@ -44,7 +58,8 @@ func _init() -> void:
 	_mb = _behavior_indices()
 	if args[0] == "tileset":
 		_save(_tileset(), _out.path_join(TILESET_OUT))
-		_save(_collision_tileset(), _out.path_join(COLLISION_OUT))
+		if not ResourceLoader.exists(_out.path_join(COLLISION_OUT)):
+			_save(_collision_tileset(), _out.path_join(COLLISION_OUT))
 	elif args[0] == "map":
 		var map: TesseraMap = _map(args[2])
 		var packed: PackedScene = PackedScene.new()
@@ -186,17 +201,15 @@ func _map(map_name: String) -> TesseraMap:
 				high.set_cell(cell, int(m.top[0]), Vector2i(int(m.top[1]), int(m.top[2])))
 			if inside:
 				collision.set_cell(cell, 0, Vector2i((value >> 12) & 15, 1 if (value >> 10) & 3 != 0 else 0))
-	var pics: Dictionary = _pic_paths()
-	_actor(map, TesseraPlayer.new(), "Player", _sheet(PLAYER_SHEET, PLAYER_PIC), ARRIVALS.get(map_name, Vector2i.ZERO), TDir.DOWN)
+	_actor(map, TesseraPlayer.new(), "Player", _sheet(PLAYER_SHEET), ARRIVALS.get(map_name, Vector2i.ZERO), TDir.DOWN)
 	for o: Dictionary in info.get("object_events", []):
 		var flag: String = str(o.get("flag", "0"))
-		var gfx: String = str(o.get("graphics_id", ""))
-		if flag.begins_with("FLAG_HIDE_") or not pics.has(gfx):
+		var gfx: String = str(o.get("graphics_id", "")).trim_prefix("OBJ_EVENT_GFX_")
+		if flag.begins_with("FLAG_HIDE_") or gfx.begins_with("VAR_"):
 			continue
 		var a: TesseraActor = TesseraActor.new()
 		_movement(a, str(o.get("movement_type", "")), Vector2i(int(o.get("movement_range_x", 0)), int(o.get("movement_range_y", 0))))
-		var sheet_name: String = gfx.trim_prefix("OBJ_EVENT_GFX_").to_lower()
-		_actor(map, a, sheet_name.to_pascal_case(), _sheet(sheet_name, pics[gfx]), Vector2i(int(o.x), int(o.y)), a.facing)
+		_actor(map, a, gfx.to_lower().to_pascal_case(), _sheet(_sheet_for(gfx)), Vector2i(int(o.x), int(o.y)), a.facing)
 	var signs: int = 0
 	for b: Dictionary in info.get("bg_events", []):
 		if b.get("type", "") != "sign":
@@ -249,63 +262,15 @@ func _movement(a: TesseraActor, movement: String, area: Vector2i) -> void:
 		a.clockwise = kind == "ROTATE_CLOCKWISE"
 
 
-func _pic_paths() -> Dictionary:
-	var pointers: String = FileAccess.get_file_as_string(_emerald.path_join("src/data/object_events/object_event_graphics_info_pointers.h"))
-	var infos: String = FileAccess.get_file_as_string(_emerald.path_join("src/data/object_events/object_event_graphics_info.h"))
-	var tables: String = FileAccess.get_file_as_string(_emerald.path_join("src/data/object_events/object_event_pic_tables.h"))
-	var graphics: String = FileAccess.get_file_as_string(_emerald.path_join("src/data/object_events/object_event_graphics.h"))
-	var out: Dictionary = {}
-	var re: RegEx = RegEx.create_from_string("\\[(OBJ_EVENT_GFX_\\w+)\\]\\s*=\\s*&(\\w+)")
-	for m: RegExMatch in re.search_all(pointers):
-		var info: RegExMatch = RegEx.create_from_string(m.get_string(2) + " = \\{[^}]*?\\.images = (\\w+)").search(infos)
-		if info == null:
-			continue
-		var table: RegExMatch = RegEx.create_from_string(info.get_string(1) + "\\[\\] = \\{\\s*overworld_frame\\((\\w+), 2, 4,").search(tables)
-		if table == null:
-			continue
-		var pic: RegExMatch = RegEx.create_from_string(table.get_string(1) + "\\[\\] = INCGFX_U32\\(\"([^\"]+)\"").search(graphics)
-		if pic != null:
-			out[m.get_string(1)] = pic.get_string(1)
-	out["OBJ_EVENT_GFX_ITEM_BALL"] = "graphics/object_events/pics/misc/item_ball.png"
-	return out
+func _sheet_for(gfx: String) -> String:
+	for sheet: String in SHEETS:
+		if gfx in SHEETS[sheet]:
+			return sheet
+	return DEFAULT_SHEET
 
 
-func _sheet(sheet_name: String, pic: String) -> Texture2D:
-	var path: String = _root.path_join(CHARACTERS_DIR).path_join(sheet_name + ".png")
-	if not FileAccess.file_exists(path):
-		var source: String = _emerald.path_join(pic)
-		var img: Image = Image.load_from_file(source)
-		var clear: Color = _palette_zero(source)
-		img.convert(Image.FORMAT_RGBA8)
-		var frame: Vector2i = FRAME if img.get_height() >= FRAME.y else Vector2i(img.get_height(), img.get_height())
-		var sheet: Image = Image.create(frame.x * 3, frame.y * 4, false, Image.FORMAT_RGBA8)
-		var count: int = img.get_width() / frame.x
-		for row: int in 4:
-			for col: int in 3:
-				var index: int = SHEET_FRAMES[row][col] if count >= 9 else 0
-				var part: Image = img.get_region(Rect2i(index * frame.x, 0, frame.x, frame.y))
-				if row == 3:
-					part.flip_x()
-				sheet.blit_rect(part, Rect2i(Vector2i.ZERO, frame), Vector2i(col * frame.x, row * frame.y))
-		for y: int in sheet.get_height():
-			for x: int in sheet.get_width():
-				if sheet.get_pixel(x, y).is_equal_approx(clear):
-					sheet.set_pixel(x, y, Color(0, 0, 0, 0))
-		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(path.get_base_dir()))
-		sheet.save_png(ProjectSettings.globalize_path(path))
-		print("sheet ", path)
-	return load(path) if ResourceLoader.exists(path) else ImageTexture.create_from_image(Image.load_from_file(ProjectSettings.globalize_path(path)))
-
-
-func _palette_zero(path: String) -> Color:
-	var b: PackedByteArray = FileAccess.get_file_as_bytes(path)
-	var i: int = 8
-	while i + 8 <= b.size():
-		var n: int = (b[i] << 24) | (b[i + 1] << 16) | (b[i + 2] << 8) | b[i + 3]
-		if b.slice(i + 4, i + 8).get_string_from_ascii() == "PLTE":
-			return Color8(b[i + 8], b[i + 9], b[i + 10])
-		i += 12 + n
-	return Color(0, 0, 0, 0)
+func _sheet(sheet_name: String) -> Texture2D:
+	return load(_root.path_join(CHARACTERS_DIR).path_join(sheet_name + ".png"))
 
 
 func _layer(map: TesseraMap, parent: Node, layer_name: String, ts: TileSet, z: int) -> TileMapLayer:

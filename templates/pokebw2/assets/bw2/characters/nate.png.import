@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://yxqgvi8w53cr"
-path="res://.godot/imported/twin.png-f6763fbd1047ae9864df54450ea99e98.ctex"
+uid="uid://bwe2xo7dacltt"
+path="res://.godot/imported/nate.png-f84f56b9beef996c252ee5487c3ac03a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://templates/pokebw2/assets/emerald/characters/twin.png"
-dest_files=["res://.godot/imported/twin.png-f6763fbd1047ae9864df54450ea99e98.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/characters/nate.png"
+dest_files=["res://.godot/imported/nate.png-f84f56b9beef996c252ee5487c3ac03a.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://umvj4q4w3lg"
-path="res://.godot/imported/item_ball.png-e679b0cdc638dfa53ab3b768303ea159.ctex"
+uid="uid://cmv1isrdygm07"
+path="res://.godot/imported/nurse.png-cb7e47a0232ca3f77be5b8c988ed1f00.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://templates/pokebw2/assets/emerald/characters/item_ball.png"
-dest_files=["res://.godot/imported/item_ball.png-e679b0cdc638dfa53ab3b768303ea159.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/characters/nurse.png"
+dest_files=["res://.godot/imported/nurse.png-cb7e47a0232ca3f77be5b8c988ed1f00.ctex"]
 
 [params]
 

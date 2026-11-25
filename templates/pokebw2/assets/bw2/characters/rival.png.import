@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0gkj5kc1fi2s"
-path="res://.godot/imported/boy_1.png-4e3f04fb8b2308a7391c9ec22cdc8da6.ctex"
+uid="uid://dvethow7m1dol"
+path="res://.godot/imported/rival.png-bdcc3c02b50cc10b24bddc4f5f46ed03.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://templates/pokebw2/assets/emerald/characters/boy_1.png"
-dest_files=["res://.godot/imported/boy_1.png-4e3f04fb8b2308a7391c9ec22cdc8da6.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/characters/rival.png"
+dest_files=["res://.godot/imported/rival.png-bdcc3c02b50cc10b24bddc4f5f46ed03.ctex"]
 
 [params]
 

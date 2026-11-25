@@ -107,13 +107,9 @@ removed.
 ## Characters
 
 Add a **TesseraActor** under `Actors` for each character and a **TesseraPlayer** for the player.
-Place them anywhere: they snap to the grid. Set **Sheet** to a character image with 3 columns and
-4 rows:
-
-- rows, from top: facing down, up, left, right;
-- columns: standing, step with one foot, step with the other foot.
-
-Any frame size works (the template uses 16x16).
+Place them anywhere: they snap to the grid. Set **Sheet** to a character sheet in Tessera's layout
+(`CHARACTER_SHEETS.md`): square frames in 3 columns (standing, one foot, the other foot) and 4 rows
+(down, up, left, right), plus 4 more rows in the same order for running.
 
 Inspector options:
 
