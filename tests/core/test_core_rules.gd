@@ -10,6 +10,7 @@ func run() -> void:
 	_test_rule_player_blocked_by_previous_cell()
 	_test_rule_wall_corner()
 	_test_rule_ledge_into_wall()
+	_test_rule_far_jump_reserves_landing()
 	_test_rule_no_ledge_jump_while_swimming()
 	_test_rule_leave_water_blocked_by_actor()
 	_test_rule_swim_speed()
@@ -142,6 +143,43 @@ func _test_rule_ledge_into_wall() -> void:
 	check_eq(world.check_step(p, TDir.DOWN, TMotion.JUMP_FAR), TCollision.NONE, "authority accepts a free ledge jump")
 	world.place_actor(p, Vector2i(1, 0))
 	check_eq(world.check_step(p, TDir.DOWN, TMotion.JUMP_FAR), TCollision.BLOCKED, "authority refuses the jump into a wall")
+
+
+func _test_rule_far_jump_reserves_landing() -> void:
+	var world := _world(["...", "vvv", "...", ".^.", "..."])
+	var jumper := TActor.new(Vector2i(1, 0), TDir.DOWN)
+	world.add_actor(jumper)
+	var npc := TActor.new(Vector2i(0, 2), TDir.RIGHT)
+	npc.controller = TNpcController.new(TNpcController.ROUTE, 0, PackedInt32Array([TDir.RIGHT]))
+	world.add_actor(npc)
+	var other := TActor.new(Vector2i(1, 4), TDir.UP)
+	world.add_actor(other)
+	check_eq(world.try_step(jumper, TDir.DOWN, TMotion.JUMP_FAR), TCollision.NONE, "far jump starts")
+	check_eq(jumper.cell, Vector2i(1, 1), "first half occupies the ledge cell only (InitJump / FieldAcmdTCB_JumpInit)")
+	check(not world.occupants(Vector2i(1, 2)).has(jumper), "occupancy keeps the original timing")
+	check_eq(world.jumper_landing_at(Vector2i(1, 2)), jumper, "landing cell reserved during the first half")
+	check_eq(world.check_move(npc, TDir.RIGHT), TCollision.ACTOR, "nobody can take the landing cell during the first half (Tessera deviation)")
+	check_eq(world.resolve_move(other, TDir.UP), TCollision.ACTOR, "a second jumper cannot target the same landing")
+	check_eq(world.check_step(other, TDir.UP, TMotion.JUMP_FAR), TCollision.ACTOR, "authority refuses the second jump")
+	var shared: bool = false
+	for i: int in 40:
+		world.tick()
+		if npc.occupies(jumper.cell) or jumper.occupies(npc.cell):
+			shared = true
+		if i == 10:
+			check_eq(world.check_move(npc, TDir.RIGHT), TCollision.ACTOR, "still reserved before halfway")
+	check(not shared, "jumper and npc never share a cell")
+	check_eq(jumper.cell, Vector2i(1, 2), "jumper landed")
+	check_eq(npc.cell, Vector2i(0, 2), "npc waited")
+	check_eq(world.jumper_landing_at(Vector2i(1, 2)), null, "reservation ends at halfway")
+	world.place_actor(jumper, Vector2i(2, 0))
+	world.try_step(jumper, TDir.DOWN, TMotion.JUMP_FAR)
+	check_eq(world.check_cell(npc, Vector2i(2, 2), TDir.RIGHT), TCollision.ACTOR, "reserved again on a new jump")
+	world.place_actor(jumper, Vector2i(2, 0))
+	check_eq(world.check_cell(npc, Vector2i(2, 2), TDir.RIGHT), TCollision.NONE, "placing the jumper drops the reservation")
+	world.try_step(jumper, TDir.DOWN, TMotion.JUMP_FAR)
+	world.remove_actor(jumper.id)
+	check_eq(world.check_cell(npc, Vector2i(2, 2), TDir.RIGHT), TCollision.NONE, "removing the jumper drops the reservation")
 
 
 func _test_rule_no_ledge_jump_while_swimming() -> void:

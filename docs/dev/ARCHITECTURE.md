@@ -150,7 +150,9 @@ any motion with `check_step` and starts it when the result is `NONE`), `force_st
 instantly first), `tick()` (advances every actor one 60 Hz frame).
 Also: `check_step(actor, dir, speed)` (the authority's validation), `resolve_move(actor, dir)` (flags
 or a special result), `register_move_resolver(callable)`, `face(actor, dir)`, `bump(...)`,
-`cancel_motion(actor)`, `place_actor(actor, cell)`, `actor_at(cell)`, `interact(actor)` (the
+`cancel_motion(actor)`, `place_actor(actor, cell)`, `actor_at(cell)`,
+`jumper_landing_at(cell, elevation = -1, ignore = null)` (the actor whose far jump will land on
+`cell` and has not shifted there yet; collision treats that cell as occupied), `interact(actor)` (the
 facing cell, or the cell behind it when the facing cell is a `counter`).
 Occupancy is a `Dictionary` keyed by cell, updated when steps start and end; it holds every actor,
 solid or not (only solid ones are obstacles; a non-solid mover is still stopped by solid ones), so

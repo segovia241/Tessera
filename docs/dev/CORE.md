@@ -64,6 +64,17 @@ removes the footprint of the old `previous_cell` except cells still covered by t
 occupies both cells (B2W2 checks both `gPos` and `initGPos`; emerald checks `currentCoords` and
 `previousCoords`). Arrays are reused once created, so steady-state ticks allocate nothing.
 
+A far jump (`JUMP_FAR`, ledges) occupies the ledge cell during its first half and shifts to the
+landing at frame 16, like pokeemerald (`InitJump`, then `UpdateJumpAnim`) and B2W2
+(`FieldAcmdTCB_JumpInit`, then the second `FldAct_StepGPosInDir` in `FieldAcmdTCB_JumpMove`); neither
+reserves the landing. Tessera does, without changing occupancy or timing: from the start of the jump
+until the halfway shift the actor is listed as a landing reservation, and collision treats its
+`motion_to` footprint as taken (`jumper_landing_at(cell, elevation, ignore)`, elevation compatible
+with the jumper's current level or the landing cell's). Otherwise another actor could step onto the
+landing during the first half and share the cell after the shift, which breaks the one-actor-per-cell
+invariant the network authority relies on. The reservation ends at the shift, on `place_actor`, on
+`remove_actor` and when the motion is completed early.
+
 Footprints grow right and up from the anchor cell (B2W2 `collisionWidth/Height`): an actor at
 `cell` with `size = (2, 2)` covers `cell`, `cell + (1, 0)`, `cell + (0, -1)`, `cell + (1, -1)`.
 
@@ -90,7 +101,8 @@ needed.
 5. `ACTOR`: any solid actor in the destination footprint (current or previous cells) with a
    compatible elevation (equal, or either is 0). Only the occupant's `solid` counts: a non-solid
    actor is no obstacle but is still stopped by solid ones (B2W2's `CheckActorNewPosOtherActorCollision`
-   skips others whose collision is off and never looks at the mover's own flag).
+   skips others whose collision is off and never looks at the mover's own flag). The landing cell
+   of a solid actor in the first half of a far jump counts as occupied (see Steps and occupancy).
 
 Why this order and combination: out-of-range comes first in pokeemerald so NPC patrols turn around
 instead of bumping; map collision beats elevation, elevation beats actors, so a wall is reported as a

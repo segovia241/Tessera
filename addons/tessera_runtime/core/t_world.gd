@@ -24,6 +24,7 @@ var _next_id: int = 1
 var _ticking: bool = false
 var _pending_removals: Array[int] = []
 var _move_resolvers: Array[Callable] = []
+var _landing_reservations: Array[TActor] = []
 
 
 func _init(p_grid: TMapGrid = null, p_seed: int = 0) -> void:
@@ -89,6 +90,7 @@ func remove_actor(id: int) -> void:
 	_vacate(actor, actor.cell, actor.cell, actor.cell, true)
 	_vacate(actor, actor.previous_cell, actor.previous_cell, actor.previous_cell, true)
 	actor.motion = -1
+	_landing_reservations.erase(actor)
 	_actors.erase(actor)
 	_by_id.erase(id)
 	actor_removed.emit(actor)
@@ -123,6 +125,7 @@ func place_actor(actor: TActor, cell: Vector2i, facing: int = TDir.NONE) -> void
 	_vacate(actor, actor.cell, actor.cell, actor.cell, true)
 	_vacate(actor, actor.previous_cell, actor.previous_cell, actor.previous_cell, true)
 	actor.motion = -1
+	_landing_reservations.erase(actor)
 	actor.jump_offset = 0
 	actor.cell = cell
 	actor.previous_cell = cell
@@ -258,6 +261,8 @@ func force_step(actor: TActor, dir: int, speed: int) -> void:
 	actor.step_count += 1
 	if speed == TMotion.HOP:
 		actor.swimming = grid.is_water(actor.motion_to)
+	if TMotion.halfway(speed) > 0 and not _landing_reservations.has(actor):
+		_landing_reservations.append(actor)
 	var start: int = TMotion.start_cells(speed)
 	if start > 0:
 		_shift(actor, from + v * start)
@@ -368,6 +373,8 @@ func _shift(actor: TActor, new_cell: Vector2i) -> void:
 	actor.cell = new_cell
 	_occupy(actor, new_cell)
 	_vacate(actor, old_previous, actor.previous_cell, actor.cell, false)
+	if new_cell == actor.motion_to and not _landing_reservations.is_empty():
+		_landing_reservations.erase(actor)
 	_update_elevation(actor)
 	cell_entered.emit(actor, new_cell, grid.behavior_at(new_cell))
 
@@ -389,14 +396,30 @@ func _update_elevation(actor: TActor) -> void:
 		actor.draw_elevation = current
 
 
+func jumper_landing_at(cell: Vector2i, elevation: int = -1, ignore: TActor = null) -> TActor:
+	for other: TActor in _landing_reservations:
+		if other == ignore or not other.is_moving() or other.cell == other.motion_to:
+			continue
+		if not other.footprint_has(other.motion_to, cell):
+			continue
+		if elevation < 0 or elevations_compatible(elevation, other.elevation) \
+				or elevations_compatible(elevation, grid.elevation_at(other.motion_to)):
+			return other
+	return null
+
+
 func _actor_collides(actor: TActor, dest: Vector2i) -> bool:
 	for dy: int in actor.size.y:
 		for dx: int in actor.size.x:
-			var list: Variant = _occupancy.get(Vector2i(dest.x + dx, dest.y - dy))
-			if list == null:
-				continue
-			for other: TActor in list:
-				if other != actor and other.solid and elevations_compatible(actor.elevation, other.elevation):
+			var c := Vector2i(dest.x + dx, dest.y - dy)
+			var list: Variant = _occupancy.get(c)
+			if list != null:
+				for other: TActor in list:
+					if other != actor and other.solid and elevations_compatible(actor.elevation, other.elevation):
+						return true
+			if not _landing_reservations.is_empty():
+				var jumper: TActor = jumper_landing_at(c, actor.elevation, actor)
+				if jumper != null and jumper.solid:
 					return true
 	return false
 
