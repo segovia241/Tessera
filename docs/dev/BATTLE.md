@@ -27,7 +27,11 @@ except `##` documentation, visible text through translation keys.
   `choice_rejected(message)`, `ended(winner)`, always on the main thread; `side`, `format`,
   `last_request`; `choose(choice)`, `undo()`, `forfeit()`, `is_active()`.
 
-The scene depends only on these three. The session provides the clients: local (a session on this
+- `TBattleBackend`: the simulator as the session drives it (synchronous `start` / `choose`, signals
+  `update`, `request`, `choice_rejected`, `ended`). `TShowdownEngine` (engine) extends it; tests use
+  scripted ones.
+
+The scene depends only on the first three; the session on the four. The session provides the clients: local (a session on this
 machine, the other seats being AI or other local clients) and network (a seat whose battle runs on
 the host).
 
