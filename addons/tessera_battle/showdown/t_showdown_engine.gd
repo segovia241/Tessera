@@ -22,6 +22,7 @@ var _dynamax: bool = true
 var _ended_emitted: bool = false
 var _closed_log: PackedStringArray = PackedStringArray()
 var _player_sides: Dictionary[String, String] = {}
+var _rqid: int = 0
 
 
 static func warm_up() -> void:
@@ -105,6 +106,7 @@ func start(battle_format: String, teams: Dictionary[String, String], seed_text: 
 	_log_position = 0
 	_closed_log = PackedStringArray()
 	_player_sides.clear()
+	_rqid = 0
 	_stream = PSBattleStream.new()
 	_stream.message.connect(_on_message)
 	var names: Dictionary = options.get("names", {})
@@ -121,6 +123,13 @@ func choose(side: String, choice: String) -> void:
 	if is_ended or _stream == null:
 		return
 	_queue.append(">%s %s" % [side, choice])
+	_run()
+
+
+func forfeit(side: String) -> void:
+	if is_ended or _stream == null:
+		return
+	_queue.append(">forcelose " + side)
 	_run()
 
 
@@ -233,6 +242,8 @@ func _on_message(type: String, data: String) -> void:
 				if line.begins_with("|request|"):
 					var parsed: Variant = JS.json_parse(line.substr(9))
 					if parsed is Dictionary:
+						_rqid += 1
+						(parsed as Dictionary)["rqid"] = _rqid
 						var battle_request: TBattleRequest = TBattleRequest.from_dict(side, parsed as Dictionary)
 						requests[side] = battle_request
 						request.emit(side, battle_request)

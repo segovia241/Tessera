@@ -41,7 +41,33 @@ func run() -> void:
 	check_eq(passed, files.size(), "battles identical to Showdown")
 	check(_requests > 0, "requests emitted")
 	check(_private_pairs > 0, "split lines paired")
+	_check_forfeit_and_requests()
 	TShowdownEngine.release_caches()
+
+
+func _check_forfeit_and_requests() -> void:
+	var team: String = "Pikachu||lightball|static|thunderbolt,quickattack||||||50|]Eevee||||tackle||||||50|"
+	var engine: TShowdownEngine = TShowdownEngine.new()
+	var rqids: Dictionary[String, int] = {}
+	var increasing: Array[bool] = [true]
+	engine.request.connect(func(side: String, battle_request: TBattleRequest) -> void:
+		if rqids.has(side) and battle_request.rqid <= rqids[side]:
+			increasing[0] = false
+		rqids[side] = battle_request.rqid)
+	var winners: Array[String] = []
+	engine.ended.connect(func(winner: String) -> void: winners.append(winner))
+	engine.start(TBattleBackend.SINGLES, {"p1": team, "p2": team}, "sodium," + "0123456789abcdef".repeat(2))
+	check(engine.is_waiting_for("p1") and engine.is_waiting_for("p2"), "both sides asked at team preview")
+	engine.choose("p1", "default")
+	engine.choose("p2", "default")
+	engine.choose("p1", "move 1")
+	engine.choose("p2", "move 2")
+	check(engine.turn() >= 1, "battle with a sodium seed runs")
+	check(increasing[0], "rqid increases")
+	engine.forfeit("p1")
+	check(engine.is_ended, "forfeit ends the battle")
+	check_eq(winners, ["p2"] as Array[String], "forfeit winner")
+	check(not engine.is_waiting_for("p2"), "no requests after the end")
 
 
 func _fixture_files() -> PackedStringArray:
