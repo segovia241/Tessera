@@ -19,7 +19,7 @@ map scene. Its settings in the inspector:
 | **Player** | The local player. Empty: the map's first `TesseraPlayer` |
 | **Game Id** | Only copies of the same game can play together. Empty: your project's name |
 | **Player Name** | The name other players see (up to 24 characters; invisible and control characters are removed) |
-| **Player Appearance** | How other players see you: the path of a character sheet in your game, for example `res://assets/hero_red.png`. Empty: they use their **Remote Sheet** |
+| **Player Appearance** | How other players see you: the path of a character sheet in your game, for example `res://assets/characters/hero_red.png`. Empty: they use their **Remote Sheet** |
 | **Max Players** | How many people fit in one session, the host included (default 8) |
 | **Port** | The network port for direct connections (default 47800) |
 | **Use Upnp** | Ask the host's router to open the port automatically |

@@ -2,10 +2,10 @@ extends SceneTree
 
 const T := 16
 const ROOT := "res://"
-const TILES_PNG := "res://assets/tiles.png"
-const COLLISION_PNG := "res://assets/collision.png"
-const HERO_PNG := "res://assets/hero.png"
-const NPC_PNGS: PackedStringArray = ["res://assets/npc_blue.png", "res://assets/npc_green.png", "res://assets/npc_purple.png"]
+const TILES_PNG := "res://assets/tiles/tiles.png"
+const COLLISION_PNG := "res://assets/tiles/collision.png"
+const HERO_PNG := "res://assets/characters/hero.png"
+const NPC_PNGS: PackedStringArray = ["res://assets/characters/npc_blue.png", "res://assets/characters/npc_green.png", "res://assets/characters/npc_purple.png"]
 const TILESET_PATH := "res://tilesets/demo_tiles.tres"
 const COLLISION_TILESET_PATH := "res://tilesets/collision_tiles.tres"
 const MAP_PATH := "res://maps/demo_map.tscn"
@@ -68,7 +68,8 @@ func _initialize() -> void:
 
 
 func _make_images() -> void:
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://assets"))
+	for dir: String in ["res://assets/characters", "res://assets/tiles"]:
+		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dir))
 	_save(_tiles_image(), TILES_PNG)
 	_save(_collision_image(), COLLISION_PNG)
 	_save(_character_image(Color("c8402f"), Color("3a2a1e")), HERO_PNG)
@@ -278,7 +279,7 @@ func _make_tilesets_and_scene() -> void:
 	var map_script: Script = load("res://addons/tessera_runtime/nodes/tessera_map.gd")
 	var actor_script: Script = load("res://addons/tessera_runtime/nodes/tessera_actor.gd")
 	var player_script: Script = load("res://addons/tessera_runtime/nodes/tessera_player.gd")
-	var pad_script: Script = load("res://addons/tessera_runtime/nodes/tessera_touch_pad.gd")
+	var pad_script: Script = load("res://addons/tessera_runtime/input/tessera_touch_pad.gd")
 	var network_script: Script = load("res://addons/tessera_runtime/nodes/tessera_network.gd")
 	var menu_script: Script = load("res://addons/tessera_runtime/ui/tessera_multiplayer_menu.gd")
 	var tags_script: Script = load("res://addons/tessera_runtime/ui/tessera_name_tags.gd")

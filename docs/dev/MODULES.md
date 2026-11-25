@@ -18,7 +18,7 @@ Tessera is split into two modules:
   `templates/game_base/` may reference a `pokebw2` class, path, constant or asset.
 - `pokebw2` extends `rpg` only through the extension points below.
 - Removing every `pokebw2` folder must leave a project that builds, runs, passes the `rpg` tests and
-  exports. This is checked by a test (`tests/test_modules_isolation.gd`, to be written with the first
+  exports. This is checked by a test (`tests/app/test_modules_isolation.gd`, to be written with the first
   `pokebw2` integration) that scans `rpg` sources for references to `pokebw2`.
 
 Why this direction: the RPG maker must be useful without Pokémon, and the port reuses the movement,
@@ -32,7 +32,7 @@ collision, map and network code instead of duplicating it. A shared third module
 | `addons/tessera_runtime/` | `addons/tessera_pokebw2/` (game runtime: battle, party, data, behaviors) |
 | `app/` | `app/modules/pokebw2/` (editor panels, importers, project template additions) |
 | `templates/game_base/` | `templates/pokebw2/` (files added on top of `game_base`) |
-| `tests/test_*.gd` | `tests/pokebw2/test_*.gd` |
+| `tests/<area>/test_*.gd` | `tests/pokebw2/test_*.gd` |
 | `docs/user/`, `docs/dev/` | `docs/user/pokebw2/`, `docs/dev/pokebw2/` |
 
 ## Extension points `rpg` provides

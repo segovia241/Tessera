@@ -19,7 +19,13 @@ if [ "${TESSERA_TEST_IMPORT:-0}" = "1" ]; then
 	run_capped godot --headless --path . --import >/dev/null 2>&1
 fi
 for name in "$@"; do
-	if ! run_capped godot --headless --path . -s "res://tests/$name.gd"; then
+	file="$(find tests -name "$name.gd" -not -path "tests/fixtures/*" -print -quit)"
+	if [ -z "$file" ]; then
+		echo "tests/run.sh: no test named $name" >&2
+		status=1
+		continue
+	fi
+	if ! run_capped godot --headless --path . -s "res://$file"; then
 		status=1
 	fi
 done

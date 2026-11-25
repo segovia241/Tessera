@@ -1,6 +1,7 @@
 # Networking
 
-`addons/tessera_runtime/net/` holds the multiplayer runtime. It is pure `RefCounted` code on top
+`addons/tessera_runtime/net/` holds the multiplayer runtime: `net/transport/` (transports, signaling,
+port mappers, invite codes, the loopback network) and `net/sync/` (session, world sync, codec). It is pure `RefCounted` code on top
 of Godot's `MultiplayerPeer`; the only node is `TesseraNetwork` in `nodes/`, which wires it to a
 `TesseraMap`. The binding model is in `docs/dev/ARCHITECTURE.md` (Multiplayer model); this file
 describes how the code implements it.
@@ -9,18 +10,18 @@ describes how the code implements it.
 
 | File | Class | Role |
 |---|---|---|
-| `t_net_session.gd` | `TNetSession` | Connection lifecycle, handshake, player list, channels, keepalive |
-| `t_net_world_sync.gd` | `TNetWorldSync` | Step replication on channel 1: intents, validation, rollback, snapshots, rooms |
-| `t_net_codec.gd` | `TNetCodec` | Length-prefixed strings and base64url |
-| `t_net_transport.gd` | `TNetTransport` | Base of every transport |
-| `t_net_enet_transport.gd` | `TNetEnetTransport` | ENet over UDP, with UPnP |
-| `t_net_port_mapper.gd`, `t_net_upnp_port_mapper.gd` | `TNetPortMapper`, `TNetUpnpPortMapper` | Router port forwarding behind a small interface (UPnP by default, fakes in tests) |
-| `t_net_webrtc_transport.gd` | `TNetWebRtcTransport` | WebRTC data channels, STUN / TURN |
-| `t_net_signaling.gd` | `TNetSignaling` | Base of every signaling provider for WebRTC |
-| `t_net_invite_signaling.gd` | `TNetInviteSignaling` | Manual signaling with invite codes |
-| `t_net_invite_code.gd` | `TNetInviteCode` | Invite code format |
-| `t_net_loopback.gd`, `t_net_loopback_peer.gd` | `TNetLoopback`, `TNetLoopbackPeer` | In-memory network with latency in ticks, for tests |
-| `nodes/tessera_network.gd` | `TesseraNetwork` | Scene node: host / join, remote player nodes |
+| `sync/t_net_session.gd` | `TNetSession` | Connection lifecycle, handshake, player list, channels, keepalive |
+| `sync/t_net_world_sync.gd` | `TNetWorldSync` | Step replication on channel 1: intents, validation, rollback, snapshots, rooms |
+| `sync/t_net_codec.gd` | `TNetCodec` | Length-prefixed strings and base64url |
+| `transport/t_net_transport.gd` | `TNetTransport` | Base of every transport |
+| `transport/t_net_enet_transport.gd` | `TNetEnetTransport` | ENet over UDP, with UPnP |
+| `transport/t_net_port_mapper.gd`, `transport/t_net_upnp_port_mapper.gd` | `TNetPortMapper`, `TNetUpnpPortMapper` | Router port forwarding behind a small interface (UPnP by default, fakes in tests) |
+| `transport/t_net_webrtc_transport.gd` | `TNetWebRtcTransport` | WebRTC data channels, STUN / TURN |
+| `transport/t_net_signaling.gd` | `TNetSignaling` | Base of every signaling provider for WebRTC |
+| `transport/t_net_invite_signaling.gd` | `TNetInviteSignaling` | Manual signaling with invite codes |
+| `transport/t_net_invite_code.gd` | `TNetInviteCode` | Invite code format |
+| `transport/t_net_loopback.gd`, `transport/t_net_loopback_peer.gd` | `TNetLoopback`, `TNetLoopbackPeer` | In-memory network with latency in ticks, for tests |
+| `../nodes/tessera_network.gd` | `TesseraNetwork` | Scene node: host / join, remote player nodes |
 
 Layers, bottom to top: a transport builds a `MultiplayerPeer`; `TNetSession` runs on any peer;
 `TNetWorldSync` and module channels run on the session. Nothing above the transport knows which
@@ -476,14 +477,14 @@ Without a UI, the node reads the user arguments after `--` once the map is ready
 
 ## Tests
 
-- `tests/test_net_sync.gd`: session and world sync over `TNetLoopback` with latency (handshake,
+- `tests/net/test_net_sync.gd`: session and world sync over `TNetLoopback` with latency (handshake,
   accept, reject and rollback, contested cells, mid-step occupancy, late join, rooms, disconnects,
   timeouts, NPCs, turns and bumps, message sizes, channels, refused map, snapshot timeout, name and
   appearance sanitizing and replication, NPC turns without steps, slots freed after a stuck
   handshake, enter validation (short packets, re-enter, footprint, swimming, no free cell),
   disallowed speeds, held intents and bursts, idle room reuse and expiry, client scripted turns
   and their order with steps, entry points on map change and on join).
-- `tests/test_net_transports.gd`: invite code round trip and rejection of garbage and wrong-type
+- `tests/net/test_net_transports.gd`: invite code round trip and rejection of garbage and wrong-type
   codes, WebRTC unavailable without the extension (skipped when it is installed), a real ENet
   host and client on 127.0.0.1 (handshake, one accepted step, leave) with UPnP off, the UPnP logic
   with a fake `TNetPortMapper` (mapped, carrier-grade NAT, refused, no router, not allowed,
@@ -494,8 +495,8 @@ Without a UI, the node reads the user arguments after `--` once the map is ready
 - Real WebRTC (opt-in): with `TESSERA_WEBRTC_EXTENSION_DIR` pointing at a folder that holds the
   webrtc-native `.gdextension` (or a parent of it, up to 4 levels), `test_net_transports` builds a
   throwaway project in `~/.cache/tessera_tests/webrtc_project` (minimal `project.godot`, a copy of
-  `addons/tessera_runtime`, the extension folder under `addons/`, `tests/t_test.gd`,
-  `tests/t_core_fixtures.gd`, `tests/net_webrtc_peers.gd`), imports it and runs
+  `addons/tessera_runtime`, the extension folder under `addons/`, `tests/lib/t_test.gd`,
+  `tests/lib/t_core_fixtures.gd`, `tests/lib/net_webrtc_peers.gd`), imports it and runs
   `net_webrtc_peers.gd` in a child Godot (same lock and caps, since it runs inside the test).
   That script runs two real WebRTC peers in one process over localhost without STUN, exchanging
   invite and answer codes: handshake, snapshot, one accepted step, leave. It prints the measured
@@ -503,9 +504,9 @@ Without a UI, the node reads the user arguments after `--` once the map is ready
   ```
   TESSERA_WEBRTC_EXTENSION_DIR=~/path/to/addons/webrtc_native tests/run.sh test_net_transports
   ```
-- Real UPnP (opt-in, touches the router): `tests/test_net_upnp_real.gd` hosts ENet on a random
+- Real UPnP (opt-in, touches the router): `tests/manual/test_net_upnp_real.gd` hosts ENet on a random
   port, asks the real router for a mapping, prints the outcome and removes it. It only does so with
-  `TESSERA_REAL_UPNP=1` (otherwise it prints a skip line) and is not in `run_all.sh`:
+  `TESSERA_REAL_UPNP=1` (otherwise it prints a skip line) and is not in `run_all.sh` (it skips `tests/manual/`):
   ```
   TESSERA_REAL_UPNP=1 TESSERA_TEST_IMPORT=1 tests/run.sh test_net_upnp_real
   ```

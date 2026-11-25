@@ -10,7 +10,7 @@ created with it are regular Godot projects.
 
 1. Install Godot 4.7 and make sure `godot` is on your `PATH`.
 2. Import once so Godot rebuilds its cache: `godot --headless --path . --import`.
-3. Optional, for WebRTC multiplayer: `tools/fetch_webrtc_native.sh` downloads the official
+3. Optional, for WebRTC multiplayer: `tools/build/fetch_webrtc_native.sh` downloads the official
    webrtc-native extension (checksum verified) into `addons/webrtc_native/`, which git ignores.
    Pass a game project folder as the first argument to install it there instead.
 

@@ -3,7 +3,7 @@ set -euo pipefail
 version="1.2.2-stable"
 sha256="98e9446921740d995bd9ca1be48798dc3c2ceed51e044a25ce18b3cff11f56e5"
 url="https://github.com/godotengine/webrtc-native/releases/download/${version}/godot-extension-webrtc_native.zip"
-target="${1:-$(cd "$(dirname "$0")/.." && pwd)}"
+target="${1:-$(cd "$(dirname "$0")/../.." && pwd)}"
 cache="${XDG_CACHE_HOME:-$HOME/.cache}/tessera_tests/webrtc-native"
 mkdir -p "$cache"
 zip="$cache/webrtc_native-${version}.zip"

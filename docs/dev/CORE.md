@@ -23,8 +23,8 @@ holds no game-specific rules: modules add them through the registries described 
 | `t_npc_controller.gd` | `TNpcController` | Data-driven NPC movement types |
 | `t_world.gd` | `TWorld` | Actors, occupancy, collision checks, tick |
 
-Nodes: `TesseraMap`, `TesseraActor`, `TesseraPlayer`, `TesseraTouchPad`, and the input sources
-`TInputSource`, `TActionInput`. Input itself lives in `addons/tessera_runtime/input/` (see Input
+Nodes (`nodes/`): `TesseraMap`, `TesseraActor`, `TesseraPlayer`. `TesseraTouchPad` and the input sources
+`TInputSource`, `TActionInput` live with the rest of input in `addons/tessera_runtime/input/` (see Input
 below). `TesseraNetwork` (multiplayer) is described in `docs/dev/NETWORKING.md`.
 
 ## Tick order
@@ -218,13 +218,13 @@ movement on every peer.
 1. Add the constant in `TBehavior` and register it in `_ensure_builtin` with a name and flags.
 2. If it needs a new rule, add a flag and handle it in `TWorld.check_cell` (passability) or in
    `TPlayerController._try_forced_movement` / `_moving` (player reaction).
-3. Add a case to `tests/test_core_collision.gd` or `tests/test_core_motion.gd` and document it in
+3. Add a case to `tests/core/test_core_collision.gd` or `tests/core/test_core_motion.gd` and document it in
    `docs/user/MAPS_AND_COLLISION.md`.
 
 ### Adding a movement type
 
 Add a `kind` constant to `TNpcController`, a branch in `update`, the matching entry in
-`TesseraActor.Movement` and `_make_controller`, and a test in `tests/test_core_motion.gd`. Use only
+`TesseraActor.Movement` and `_make_controller`, and a test in `tests/core/test_core_motion.gd`. Use only
 `random()` for randomness.
 
 ## Networking notes
@@ -308,20 +308,20 @@ release everything. Touches it uses are marked handled.
 
 ## Demo assets
 
-`tools/make_demo_assets.gd` draws the template's placeholder art with the Image API and builds its
+`tools/demo/make_demo_assets.gd` draws the template's placeholder art (characters in `assets/characters/`, tiles in `assets/tiles/`) with the Image API and builds its
 tilesets and demo map. With `addons/tessera_runtime` linked into `templates/game_base/addons/`:
 
 ```
-godot --headless --path templates/game_base -s "$PWD/tools/make_demo_assets.gd" -- images
+godot --headless --path templates/game_base -s "$PWD/tools/demo/make_demo_assets.gd" -- images
 godot --headless --path templates/game_base --import
-godot --headless --path templates/game_base -s "$PWD/tools/make_demo_assets.gd" -- scene
+godot --headless --path templates/game_base -s "$PWD/tools/demo/make_demo_assets.gd" -- scene
 ```
 
 Remove the link and `templates/game_base/.godot/` afterwards.
 
 ## Tests
 
-`tests/test_core_collision.gd`, `tests/test_core_motion.gd`, `tests/test_map_scene.gd`, with helpers in
-`tests/t_core_fixtures.gd` (ASCII grids). Run with `tests/run.sh test_core_collision` etc.
-Input: `tests/test_input.gd` (bindings, layouts, save/load to a scratch path under
+`tests/core/test_core_collision.gd`, `tests/core/test_core_motion.gd`, `tests/core/test_map_scene.gd`, with helpers in
+`tests/lib/t_core_fixtures.gd` (ASCII grids). Run with `tests/run.sh test_core_collision` etc.
+Input: `tests/input/test_input.gd` (bindings, layouts, save/load to a scratch path under
 `~/.cache/tessera_tests`, game actions, template defaults, touch pad against key presses).

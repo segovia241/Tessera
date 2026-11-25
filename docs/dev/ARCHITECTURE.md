@@ -14,7 +14,8 @@ Godot editor.
   arrays for map data, O(1) tile occupancy lookups.
 - Renderer: GL Compatibility on every platform.
 - Logic runs in fixed 60 Hz ticks (`_physics_process`), positions are integer pixels.
-- Each system has a headless test `tests/test_*.gd` (picked up by `tests/run_all.sh`). Run only the
+- Each system has a headless test `tests/<area>/test_*.gd` (picked up by `tests/run_all.sh`, which skips
+  `tests/manual/`). Run only the
   tests of the system you changed, with `tests/run.sh <names>`. A test (a `TTest`) fails on a failed
   check, on any script error, and when `run()` does not finish within `time_limit` (120 s, or
   `TESSERA_TEST_TIME_LIMIT`).
@@ -24,19 +25,61 @@ Godot editor.
 | Path | Purpose | Shipped in game projects |
 |---|---|---|
 | `addons/tessera_runtime/core/` | Pure grid logic (`RefCounted`, no nodes): directions, map grid, collision rules, actors, motion tables, world tick | yes |
-| `addons/tessera_runtime/nodes/` | Scene nodes that wrap the core: `TesseraMap`, `TesseraActor`, `TesseraPlayer`, `TesseraNetwork`, `TesseraTouchPad`, input sources | yes |
-| `addons/tessera_runtime/input/` | Virtual Switch-style controller every device feeds: `TPad` buttons, `TInputBindings` (device bindings, player overrides), `TGameInput` (game actions) | yes |
+| `addons/tessera_runtime/input/` | Virtual Switch-style controller every device feeds: `TPad` buttons, `TInputBindings` (device bindings, player overrides), `TGameInput` (game actions), and the input nodes `TesseraTouchPad`, `TInputSource`, `TActionInput` | yes |
 | `addons/tessera_runtime/i18n/` | Runtime translations (`runtime.csv`: `keys,en,es`) | yes |
-| `addons/tessera_runtime/net/` | Multiplayer: transports, session, actor replication | yes |
+| `addons/tessera_runtime/net/sync/` | Multiplayer above the transport: `TNetSession`, `TNetWorldSync` (actor replication), `TNetCodec` | yes |
+| `addons/tessera_runtime/net/transport/` | Transports and what they need: `TNetTransport`, ENet, WebRTC, the in-memory loopback, invite codes, signaling, port mappers | yes |
+| `addons/tessera_runtime/nodes/` | Scene nodes that wrap the core: `TesseraMap`, `TesseraActor`, `TesseraPlayer`, `TesseraNetwork` | yes |
 | `addons/tessera_runtime/ui/` | In-game UI built from plain controls: runtime theme (`TRuntimeTheme`), `TesseraMultiplayerMenu`, `TesseraNameTags`, `TesseraControlsMenu` and its `TControllerDiagram` | yes |
-| `addons/tessera_ui/` | UI component library and theme of the app | no |
+| `addons/tessera_ui/` | UI component library and theme of the app (`components/`, `theme/`, `icons/`, `fonts/`, `t_ui.gd`) | no |
 | `app/` | The Tessera application: project manager and editor shell | no |
 | `app/screens/t_project_controls_screen.gd`, `app/services/t_project_input.gd` | Project controls page: default bindings, game actions and on-screen buttons written to the game's `project.godot` | no |
 | `app/i18n/` | App translations (`app.csv`: `keys,en,es`) | no |
 | `templates/game_base/` | Files copied into each new game project | is the project |
-| `tests/` | Headless tests | no |
+| `tests/` | Headless tests, grouped by area | no |
+| `tools/` | Developer scripts: bundle builder, extension download, demo assets, theme and screenshots | no |
 | `docs/user/` | Guides for game makers | no |
 | `docs/dev/` | Guides for Tessera developers | no |
+
+## Folder structure
+
+```
+addons/tessera_runtime/
+  core/            pure grid logic, no nodes
+  input/           TPad, TInputBindings, TGameInput, touch pad and input source nodes
+  i18n/            runtime translations
+  net/sync/        session, world sync, codec
+  net/transport/   transport base, ENet, WebRTC, loopback, invite codes, signaling, port mappers
+  nodes/           scene nodes: TesseraMap, TesseraActor, TesseraPlayer, TesseraNetwork
+  ui/              in-game menus, name tags, controller diagram, runtime theme
+addons/tessera_ui/
+  components/      app UI components (script + scene each)
+  theme/           tokens, palette, theme builder and the generated themes
+  icons/           TIcons
+  fonts/           app font and its license
+app/
+  i18n/            app translations
+  modules/         module registry and module base
+  screens/         app screens
+  services/        settings, project service, project input
+templates/game_base/
+  assets/characters/  player and NPC sprite sheets
+  assets/tiles/       tile and collision images
+  maps/            demo map
+  tilesets/        TileSets
+tests/
+  core/ input/ net/ ui/ app/   test_*.gd of each area
+  lib/             TTest, core fixtures, helper scripts run by tests
+  fixtures/        test data
+  manual/          opt-in tests that run_all.sh skips
+tools/
+  build/           bundle builder, webrtc-native download
+  demo/            demo asset generator
+  ui/              theme builder, screen capture
+```
+
+New files go in the folder of their system. Tests mirror the runtime and app areas
+(`tests/<area>/test_*.gd`); `tests/run.sh <name>` finds a test by name in any of them.
 
 ## Modules
 

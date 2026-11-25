@@ -8,10 +8,10 @@ look comes from **one global Theme generated from a palette**; nodes pick a look
 
 | Path | Purpose |
 |---|---|
-| `addons/tessera_ui/t_tokens.gd` | `TTokens`: spacing, radii, font sizes and weights, touch targets, breakpoints, theme paths, every variation name (`VARIATIONS` maps each to its base type) |
-| `addons/tessera_ui/t_palette.gd` | `TPalette`: colors; `TPalette.light()` and `TPalette.dark()` |
-| `addons/tessera_ui/t_theme_builder.gd` | `TThemeBuilder`: palette + tokens -> `Theme` |
-| `addons/tessera_ui/t_icons.gd` | `TIcons`: hand-written 24x24 stroke SVG icons, rendered at 2x and cached |
+| `addons/tessera_ui/theme/t_tokens.gd` | `TTokens`: spacing, radii, font sizes and weights, touch targets, breakpoints, theme paths, every variation name (`VARIATIONS` maps each to its base type) |
+| `addons/tessera_ui/theme/t_palette.gd` | `TPalette`: colors; `TPalette.light()` and `TPalette.dark()` |
+| `addons/tessera_ui/theme/t_theme_builder.gd` | `TThemeBuilder`: palette + tokens -> `Theme` |
+| `addons/tessera_ui/icons/t_icons.gd` | `TIcons`: hand-written 24x24 stroke SVG icons, rendered at 2x and cached |
 | `addons/tessera_ui/t_ui.gd` | `TUi`: control factories, overlay host lookup, theme loading, window scaling, `relative_time`, `pretty_path` |
 | `addons/tessera_ui/theme/tessera_theme.tres`, `tessera_theme_dark.tres` | Generated themes. Never edit by hand |
 | `addons/tessera_ui/fonts/` | Adwaita Sans (Inter-based variable font, SIL OFL 1.1, license in `OFL.txt`) |
@@ -27,7 +27,7 @@ look comes from **one global Theme generated from a palette**; nodes pick a look
   through `FontVariation` on the variable font.
 - Touch: every interactive control is at least `TOUCH_MIN = 44` px tall (`TOUCH_COMFORT = 48` for
   list rows and the FAB). The builder computes vertical content margins from the real font height so
-  this holds whatever the font; `tests/test_ui_theme.gd` measures it.
+  this holds whatever the font; `tests/ui/test_ui_theme.gd` measures it.
 - Breakpoints by **the width of the control itself**, not the window: phone `< 600`, tablet `< 1024`,
   desktop otherwise (`TTokens.breakpoint_for_width`).
 
@@ -38,7 +38,7 @@ godot --headless --path . -s res://tools/ui/build_theme.gd
 ```
 
 Change a color in `TPalette`, a size in `TTokens` or a style in `TThemeBuilder`, then regenerate.
-`tests/test_ui_theme.gd` fails if the saved theme no longer matches the palette.
+`tests/ui/test_ui_theme.gd` fails if the saved theme no longer matches the palette.
 
 The light theme is also `gui/theme/custom` in `project.godot`, so scenes preview with it in the Godot
 editor. At runtime `TesseraApp` sets `theme` on its root control to the light or dark file; every
@@ -138,8 +138,8 @@ and `DisplayServer.screen_get_scale()` elsewhere. It runs on start, on `size_cha
   returns `{}` and sets `last_error` (a sentence for the user).
 - Copies go through `DirAccess` + `FileAccess`, never OS commands, so they read from a `.pck`. In an
   exported build Godot converts and remaps resources (`.gd`, `.tscn`, images), so the original files
-  are not in the pack. For that case `app/tools/build_bundles.gd` packs every source folder into
-  `res://app/bundles/<path>.zip` (`godot --headless --path . -s res://app/tools/build_bundles.gd`
+  are not in the pack. For that case `tools/build/build_bundles.gd` packs every source folder into
+  `res://app/bundles/<path>.zip` (`godot --headless --path . -s res://tools/build/build_bundles.gd`
   before exporting), the export preset must add `app/bundles/*.zip` to its include filter, and the
   service extracts those zips when `prefer_bundles` is on (default: not running in the editor).
 - Registry `user://projects.json`: `{"version": 1, "projects": [{name, path, last_opened}]}`.
@@ -208,7 +208,7 @@ specific module. A module overrides:
    `NOTIFICATION_RESIZED` and to theme changes in `NOTIFICATION_THEME_CHANGED`. Interactive parts must
    be at least `TOUCH_MIN` tall.
 3. Add a `t_<name>.tscn` whose root has the script.
-4. Cover it in `tests/test_ui_theme.gd` or `tests/test_app_smoke.gd`, and add it to the table above.
+4. Cover it in `tests/ui/test_ui_theme.gd` or `tests/app/test_app_smoke.gd`, and add it to the table above.
 
 ## Adding a screen
 

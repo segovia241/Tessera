@@ -440,7 +440,7 @@ func _test_webrtc_real() -> void:
 		cache = OS.get_environment("HOME").path_join(".cache")
 	var project: String = cache.path_join("tessera_tests").path_join("webrtc_project")
 	_remove_tree(project)
-	DirAccess.make_dir_recursive_absolute(project.path_join("tests"))
+	DirAccess.make_dir_recursive_absolute(project.path_join("tests/lib"))
 	var settings := FileAccess.open(project.path_join("project.godot"), FileAccess.WRITE)
 	settings.store_string("config_version=5\n\n[application]\n\nconfig/name=\"tessera_webrtc_test\"\n\n" \
 		+ "[rendering]\n\nrenderer/rendering_method=\"gl_compatibility\"\n")
@@ -448,12 +448,12 @@ func _test_webrtc_real() -> void:
 	_copy_tree(ProjectSettings.globalize_path("res://addons/tessera_runtime"), project.path_join("addons/tessera_runtime"))
 	_copy_tree(ext_dir, project.path_join("addons").path_join(ext_dir.get_file()))
 	for file: String in ["t_test.gd", "t_core_fixtures.gd", WEBRTC_SCRIPT]:
-		DirAccess.copy_absolute(ProjectSettings.globalize_path("res://tests/" + file), project.path_join("tests/" + file))
+		DirAccess.copy_absolute(ProjectSettings.globalize_path("res://tests/lib/" + file), project.path_join("tests/lib/" + file))
 	var godot: String = OS.get_executable_path()
 	var output: Array = []
 	OS.execute(godot, ["--headless", "--path", project, "--import"], output, true)
 	output.clear()
-	var code: int = OS.execute(godot, ["--headless", "--path", project, "-s", "res://tests/" + WEBRTC_SCRIPT], output, true)
+	var code: int = OS.execute(godot, ["--headless", "--path", project, "-s", "res://tests/lib/" + WEBRTC_SCRIPT], output, true)
 	var text: String = "\n".join(PackedStringArray(output))
 	for line: String in text.split("\n"):
 		if line.begins_with("net_webrtc_peers") or line.contains("FAIL") or line.contains("ERROR"):
@@ -625,7 +625,7 @@ func _test_network_node() -> void:
 	var host_on_client: TesseraActor = client_net.remote_node(TNetSession.AUTHORITY)
 	check(host_on_client != null and host_on_client.sheet == null, "without an appearance the remote node uses the fallback sheet")
 	check_eq(client_started, [1] as Array[int], "session_started fires once, after the snapshot")
-	check(host_net.appearance_texture("res://tests/test_net_sync.gd") == null, "a script is not a sheet")
+	check(host_net.appearance_texture("res://tests/net/test_net_sync.gd") == null, "a script is not a sheet")
 	check(host_net.appearance_texture("user://x.png") == null, "only res:// sheets load")
 	check_eq(host_net.entry_cells(host_map), [Vector2i(6, 3)] as Array[Vector2i], "entry markers give their cell")
 	check_eq(host_net.sync.entry_points.get(host_net.map_id(), []), [Vector2i(6, 3)], "the host registers its map's entry points")

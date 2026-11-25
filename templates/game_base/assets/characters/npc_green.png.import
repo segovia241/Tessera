@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bcw51vsa8ad4y"
-path="res://.godot/imported/npc_blue.png-29a29ca58b0b22ea5ad6b96b0158b794.ctex"
+uid="uid://crpfdjhkyjqoo"
+path="res://.godot/imported/npc_green.png-1a68967f670bac488ac27a590bb17d7d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/npc_blue.png"
-dest_files=["res://.godot/imported/npc_blue.png-29a29ca58b0b22ea5ad6b96b0158b794.ctex"]
+source_file="res://assets/characters/npc_green.png"
+dest_files=["res://.godot/imported/npc_green.png-1a68967f670bac488ac27a590bb17d7d.ctex"]
 
 [params]
 
