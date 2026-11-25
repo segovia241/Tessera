@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://dsb0upysjoy0f"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_fn0lq"]
+[ext_resource type="Script" uid="uid://m26n8mg0ev4o" path="res://addons/tessera_battle/showdown/dex/abilities/intrepidsword.gd" id="2_qwhip"]
+
+[resource]
+script = ExtResource("2_qwhip")
+rating = 4.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"intrepidsword"
+name = "Intrepid Sword"
+num = 234
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

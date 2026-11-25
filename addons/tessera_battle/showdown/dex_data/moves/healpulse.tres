@@ -1,0 +1,32 @@
+[gd_resource type="Resource" format=3 uid="uid://camlgxcmw1srn"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_ssd3q"]
+[ext_resource type="Script" uid="uid://dvd73pmeke8po" path="res://addons/tessera_battle/showdown/dex/moves/healpulse.gd" id="2_msjnw"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_qy3yi"]
+[ext_resource type="Resource" uid="uid://b0hvavg5d4c3w" path="res://addons/tessera_battle/showdown/dex_data/types/psychic.tres" id="4_5mjrr"]
+
+[resource]
+script = ExtResource("2_msjnw")
+type = ExtResource("4_5mjrr")
+accuracy = 0
+always_hits = true
+pp = 10
+target = "any"
+flags = PackedStringArray("protect", "reflectable", "distance", "heal", "allyanim", "metronome", "pulse")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_effect = "clearnegativeboost"
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"healpulse"
+name = "Heal Pulse"
+num = 505
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "reflectable", "distance", "heal", "allyanim", "metronome", "pulse")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

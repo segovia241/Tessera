@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://np1cmy8b1bof"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_lfa6p"]
+[ext_resource type="Script" uid="uid://t3c4gkqi3q2t" path="res://addons/tessera_battle/showdown/dex/items/flyingmemory.gd" id="2_grrvn"]
+
+[resource]
+script = ExtResource("2_grrvn")
+item_user = PackedStringArray("Silvally-Flying")
+forced_forme = "Silvally-Flying"
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"flyingmemory"
+name = "Flying Memory"
+num = 905
+gen = 7
+is_nonstandard = "Past"
+extra = {
+"onMemory": "Flying",
+"spritenum": 669.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onMemory", "forcedForme", "itemUser", "num", "gen", "isNonstandard")

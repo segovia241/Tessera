@@ -1,0 +1,164 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dpashwoqefqnf"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_ttyc2"]
+[ext_resource type="Resource" uid="uid://c47u64qsm5ky7" path="res://addons/tessera_battle/showdown/dex_data/abilities/orichalcumpulse.tres" id="2_d36ny"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_8xeia"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_ujjne"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_5orea"]
+[ext_resource type="Resource" uid="uid://sowapgscpsoy" path="res://addons/tessera_battle/showdown/dex_data/types/fighting.tres" id="6_1wcd5"]
+[ext_resource type="Resource" uid="uid://cjn3vc6m66oge" path="res://addons/tessera_battle/showdown/dex_data/types/dragon.tres" id="7_o6f8w"]
+
+[resource]
+script = ExtResource("4_ujjne")
+types = Array[ExtResource("5_5orea")]([ExtResource("6_1wcd5"), ExtResource("7_o6f8w")])
+base_stats = Dictionary[String, int]({
+"atk": 135,
+"def": 115,
+"hp": 100,
+"spa": 85,
+"spd": 100,
+"spe": 135
+})
+abilities = Dictionary[String, ExtResource("1_ttyc2")]({
+"0": ExtResource("2_d36ny")
+})
+weight_kg = 303.0
+height_m = 2.5
+color = "Red"
+gender = "N"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Restricted Legendary")
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Uber"
+doubles_tier = "DUber"
+nat_dex_tier = "AG"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acrobatics": PackedStringArray("9M"),
+&"agility": PackedStringArray("9M", "9L35"),
+&"ancientpower": PackedStringArray("9L14"),
+&"bodypress": PackedStringArray("9M"),
+&"bodyslam": PackedStringArray("9M"),
+&"breakingswipe": PackedStringArray("9M", "9L1"),
+&"brickbreak": PackedStringArray("9M", "9L28"),
+&"bulkup": PackedStringArray("9M", "9S1"),
+&"bulldoze": PackedStringArray("9M"),
+&"closecombat": PackedStringArray("9M", "9L84", "9S2"),
+&"collisioncourse": PackedStringArray("9L56", "9S0", "9S1", "9S2"),
+&"counter": PackedStringArray("9L70"),
+&"crunch": PackedStringArray("9M"),
+&"dig": PackedStringArray("9M"),
+&"doubleedge": PackedStringArray("9M"),
+&"dracometeor": PackedStringArray("9M"),
+&"dragoncheer": PackedStringArray("9M"),
+&"dragonclaw": PackedStringArray("9M", "9L42"),
+&"dragonpulse": PackedStringArray("9M"),
+&"dragontail": PackedStringArray("9M"),
+&"drainpunch": PackedStringArray("9M", "9L21"),
+&"dualwingbeat": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M", "9S0"),
+&"facade": PackedStringArray("9M"),
+&"fireblast": PackedStringArray("9M"),
+&"firefang": PackedStringArray("9M"),
+&"firespin": PackedStringArray("9M"),
+&"flamecharge": PackedStringArray("9M"),
+&"flamethrower": PackedStringArray("9M", "9L49", "9S0", "9S1"),
+&"flareblitz": PackedStringArray("9M", "9L91", "9S2"),
+&"focusblast": PackedStringArray("9M"),
+&"focuspunch": PackedStringArray("9M"),
+&"gigaimpact": PackedStringArray("9M", "9L98", "9S1", "9S2"),
+&"heatcrash": PackedStringArray("9M"),
+&"heatwave": PackedStringArray("9M"),
+&"heavyslam": PackedStringArray("9M"),
+&"helpinghand": PackedStringArray("9M"),
+&"hyperbeam": PackedStringArray("9M"),
+&"icefang": PackedStringArray("9M"),
+&"ironhead": PackedStringArray("9M"),
+&"lowkick": PackedStringArray("9M"),
+&"lowsweep": PackedStringArray("9M"),
+&"meteorbeam": PackedStringArray("9M"),
+&"mudshot": PackedStringArray("9M"),
+&"mudslap": PackedStringArray("9M"),
+&"outrage": PackedStringArray("9M", "9L77"),
+&"overheat": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"reversal": PackedStringArray("9M"),
+&"roar": PackedStringArray("9M"),
+&"rocksmash": PackedStringArray("9L7"),
+&"scaleshot": PackedStringArray("9M"),
+&"scaryface": PackedStringArray("9M"),
+&"screech": PackedStringArray("9L63"),
+&"shadowclaw": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"snarl": PackedStringArray("9M"),
+&"solarbeam": PackedStringArray("9M"),
+&"stompingtantrum": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"sunnyday": PackedStringArray("9M", "9L1"),
+&"swordsdance": PackedStringArray("9M"),
+&"takedown": PackedStringArray("9M"),
+&"taunt": PackedStringArray("9M"),
+&"temperflare": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M", "9S0"),
+&"thunderfang": PackedStringArray("9M"),
+&"uproar": PackedStringArray("9M"),
+&"uturn": PackedStringArray("9M"),
+&"wildcharge": PackedStringArray("9M"),
+&"zenheadbutt": PackedStringArray("9M")
+})
+learnset_data = {
+"eventData": [{
+"generation": 9.0,
+"ivs": {
+"atk": 31.0,
+"def": 28.0,
+"hp": 31.0,
+"spa": 31.0,
+"spd": 28.0,
+"spe": 31.0
+},
+"level": 68.0,
+"moves": ["flamethrower", "collisioncourse", "endure", "terablast"],
+"nature": "Quirky",
+"pokeball": "pokeball"
+}, {
+"generation": 9.0,
+"ivs": {
+"atk": 31.0,
+"def": 25.0,
+"hp": 25.0,
+"spa": 31.0,
+"spd": 25.0,
+"spe": 31.0
+},
+"level": 72.0,
+"moves": ["gigaimpact", "bulkup", "collisioncourse", "flamethrower"],
+"nature": "Adamant"
+}, {
+"generation": 9.0,
+"ivs": {
+"atk": 31.0,
+"def": 31.0,
+"hp": 31.0,
+"spa": 20.0,
+"spd": 31.0,
+"spe": 31.0
+},
+"level": 100.0,
+"moves": ["collisioncourse", "closecombat", "flareblitz", "gigaimpact"],
+"nature": "Adamant",
+"pokeball": "cherishball",
+"shiny": true
+}],
+"eventOnly": true
+}
+pending_callbacks = PackedStringArray()
+id = &"koraidon"
+name = "Koraidon"
+num = 1007
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://b8pbvcrtvx15v"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_el156"]
+[ext_resource type="Script" uid="uid://blgrsfnhlbjj3" path="res://addons/tessera_battle/showdown/dex/items/darkranite.gd" id="2_pfjog"]
+
+[resource]
+script = ExtResource("2_pfjog")
+mega_stone = Dictionary[String, String]({
+"Darkrai": "Darkrai-Mega"
+})
+item_user = PackedStringArray("Darkrai")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"darkranite"
+name = "Darkranite"
+num = 2568
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 504.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

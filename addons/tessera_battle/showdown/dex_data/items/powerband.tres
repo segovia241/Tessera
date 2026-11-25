@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://cq2g0sue6nn17"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_e6njy"]
+[ext_resource type="Script" uid="uid://cupeiv8s1uhfu" path="res://addons/tessera_battle/showdown/dex/items/powerband.gd" id="2_tpm2l"]
+
+[resource]
+script = ExtResource("2_tpm2l")
+ignore_klutz = true
+fling = {
+"basePower": 70.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"powerband"
+name = "Power Band"
+num = 292
+gen = 4
+extra = {
+"spritenum": 355.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "ignoreKlutz", "fling", "num", "gen")

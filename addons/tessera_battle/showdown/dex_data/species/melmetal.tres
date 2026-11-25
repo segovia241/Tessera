@@ -1,0 +1,113 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://d31hbqd3u33fh"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_da2bk"]
+[ext_resource type="Resource" uid="uid://njpu16atpofa" path="res://addons/tessera_battle/showdown/dex_data/abilities/ironfist.tres" id="2_0goa6"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_ahev0"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_76bfk"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_lvxe5"]
+[ext_resource type="Resource" uid="uid://csfkh2dk5o424" path="res://addons/tessera_battle/showdown/dex_data/types/steel.tres" id="6_kxtpw"]
+
+[resource]
+script = ExtResource("4_76bfk")
+types = Array[ExtResource("5_lvxe5")]([ExtResource("6_kxtpw")])
+base_stats = Dictionary[String, int]({
+"atk": 143,
+"def": 143,
+"hp": 135,
+"spa": 80,
+"spd": 65,
+"spe": 34
+})
+abilities = Dictionary[String, ExtResource("1_da2bk")]({
+"0": ExtResource("2_0goa6")
+})
+weight_kg = 800.0
+height_m = 2.5
+color = "Gray"
+gender = "N"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Mythical")
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+can_gigantamax = "G-Max Meltdown"
+evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "OU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acidarmor": PackedStringArray("8L32", "8V", "7L36"),
+&"bodypress": PackedStringArray("8M"),
+&"bodyslam": PackedStringArray("8M"),
+&"brickbreak": PackedStringArray("8M", "8V", "7M"),
+&"brutalswing": PackedStringArray("8M"),
+&"darkestlariat": PackedStringArray("8M"),
+&"discharge": PackedStringArray("8L64"),
+&"doubleironbash": PackedStringArray("8L88", "8V", "8S0", "7L72"),
+&"dynamicpunch": PackedStringArray("8L72", "8S0"),
+&"earthquake": PackedStringArray("8M", "8V", "7M"),
+&"electricterrain": PackedStringArray("8M"),
+&"endure": PackedStringArray("8M"),
+&"facade": PackedStringArray("8M", "8V", "7M"),
+&"flashcannon": PackedStringArray("8M", "8L40", "8V", "7M", "7L45"),
+&"gigaimpact": PackedStringArray("8M"),
+&"gyroball": PackedStringArray("8M"),
+&"harden": PackedStringArray("8L1", "8V", "7L1"),
+&"headbutt": PackedStringArray("8L1", "8V", "7M", "7L1"),
+&"heavyslam": PackedStringArray("8M"),
+&"highhorsepower": PackedStringArray("8M"),
+&"hyperbeam": PackedStringArray("8M", "8L96", "8V", "8S0", "7M", "7L90"),
+&"icebeam": PackedStringArray("8M", "8V", "7M"),
+&"icepunch": PackedStringArray("8M", "8V", "7M"),
+&"irondefense": PackedStringArray("8M"),
+&"ironhead": PackedStringArray("8M"),
+&"megakick": PackedStringArray("8M"),
+&"megapunch": PackedStringArray("8M", "8L48", "8V", "7L54"),
+&"protect": PackedStringArray("8M", "8L56", "8V", "7M", "7L63"),
+&"rest": PackedStringArray("8M", "8V", "7M"),
+&"rockslide": PackedStringArray("8M", "8V", "7M"),
+&"rocktomb": PackedStringArray("8M"),
+&"round": PackedStringArray("8M"),
+&"selfdestruct": PackedStringArray("8M", "8V", "7M"),
+&"sleeptalk": PackedStringArray("8M"),
+&"snore": PackedStringArray("8M"),
+&"solarbeam": PackedStringArray("8M", "8V", "7M"),
+&"steelbeam": PackedStringArray("8T"),
+&"steelroller": PackedStringArray("8T"),
+&"substitute": PackedStringArray("8M", "8V", "7M"),
+&"superpower": PackedStringArray("8M", "8L80", "8V", "7M", "7L81"),
+&"tailwhip": PackedStringArray("8L1", "8V", "7L1"),
+&"thunder": PackedStringArray("8M", "8V", "7M"),
+&"thunderbolt": PackedStringArray("8M", "8V", "7M"),
+&"thunderpunch": PackedStringArray("8M", "8L0", "8V", "8S0", "7M", "7L0"),
+&"thundershock": PackedStringArray("8L1", "8V", "7L27"),
+&"thunderwave": PackedStringArray("8M", "8L24", "8V", "7M", "7L1"),
+&"toxic": PackedStringArray("8V", "7M")
+})
+learnset_data = {
+"eventData": [{
+"generation": 8.0,
+"ivs": {
+"atk": 31.0,
+"def": 31.0,
+"hp": 31.0,
+"spa": 31.0,
+"spd": 31.0,
+"spe": 0.0
+},
+"level": 100.0,
+"moves": ["doubleironbash", "hyperbeam", "dynamicpunch", "thunderpunch"],
+"nature": "Brave",
+"pokeball": "cherishball"
+}]
+}
+pokemon_go = {
+"encounters": ["wild"]
+}
+pending_callbacks = PackedStringArray()
+id = &"melmetal"
+name = "Melmetal"
+num = 809
+is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "canGigantamax")

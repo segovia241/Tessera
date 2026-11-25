@@ -1,0 +1,39 @@
+[gd_resource type="Resource" format=3 uid="uid://dypci7cfubb2r"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_iaubb"]
+[ext_resource type="Script" uid="uid://cnu5vtnrmfxkm" path="res://addons/tessera_battle/showdown/data/battle_condition.gd" id="2_8kafy"]
+[ext_resource type="Script" uid="uid://bmhlua0dc0klu" path="res://addons/tessera_battle/showdown/dex/moves/healingwish.gd" id="3_2hxah"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="4_22808"]
+[ext_resource type="Resource" uid="uid://b0hvavg5d4c3w" path="res://addons/tessera_battle/showdown/dex_data/types/psychic.tres" id="5_j13a4"]
+
+[sub_resource type="Resource" id="Resource_c6hrr"]
+script = ExtResource("2_8kafy")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray()
+
+[resource]
+script = ExtResource("3_2hxah")
+type = ExtResource("5_j13a4")
+accuracy = 0
+always_hits = true
+pp = 10
+target = "self"
+flags = PackedStringArray("snatch", "heal", "metronome")
+slot_condition = "healingwish"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+selfdestruct = "ifHit"
+condition = SubResource("Resource_c6hrr")
+pending_callbacks = PackedStringArray()
+id = &"healingwish"
+name = "Healing Wish"
+num = 361
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("snatch", "heal", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "selfdestruct", "slotCondition", "condition", "target", "type", "contestType")

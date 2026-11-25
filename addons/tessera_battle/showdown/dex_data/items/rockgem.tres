@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3 uid="uid://fhyynaqqpojt"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_xavsj"]
+[ext_resource type="Script" uid="uid://d05qww70tp47p" path="res://addons/tessera_battle/showdown/dex/items/rockgem.gd" id="2_fp6oq"]
+
+[resource]
+script = ExtResource("2_fp6oq")
+is_gem = true
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"rockgem"
+name = "Rock Gem"
+num = 559
+gen = 5
+is_nonstandard = "Past"
+extra = {
+"spritenum": 415.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "isGem", "num", "gen", "isNonstandard")

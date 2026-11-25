@@ -1,0 +1,105 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dn361064rm1sd"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_brpnt"]
+[ext_resource type="Resource" uid="uid://d7oo7alrm6yr" path="res://addons/tessera_battle/showdown/dex_data/abilities/sandspit.tres" id="2_hj0b1"]
+[ext_resource type="Resource" uid="uid://c1syb23yw45tp" path="res://addons/tessera_battle/showdown/dex_data/abilities/shedskin.tres" id="3_cnb60"]
+[ext_resource type="Resource" uid="uid://drxstw8vkdyg4" path="res://addons/tessera_battle/showdown/dex_data/abilities/sandveil.tres" id="4_ydi10"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="5_5a5ai"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="6_0j3cx"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="7_oollq"]
+[ext_resource type="Resource" uid="uid://dvaw3x76rd70d" path="res://addons/tessera_battle/showdown/dex_data/types/ground.tres" id="8_j63wp"]
+
+[resource]
+script = ExtResource("6_0j3cx")
+types = Array[ExtResource("7_oollq")]([ExtResource("8_j63wp")])
+base_stats = Dictionary[String, int]({
+"atk": 107,
+"def": 125,
+"hp": 72,
+"spa": 65,
+"spd": 70,
+"spe": 71
+})
+abilities = Dictionary[String, ExtResource("1_brpnt")]({
+"0": ExtResource("2_hj0b1"),
+"1": ExtResource("3_cnb60"),
+"H": ExtResource("4_ydi10")
+})
+weight_kg = 65.5
+height_m = 3.8
+color = "Green"
+egg_groups = PackedStringArray("Field", "Dragon")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+can_gigantamax = "G-Max Sandblast"
+prevo = "Silicobra"
+evos = PackedStringArray()
+evo_level = 36
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"attract": PackedStringArray("8M"),
+&"bodypress": PackedStringArray("9M", "8M"),
+&"bodyslam": PackedStringArray("9M"),
+&"brutalswing": PackedStringArray("9L1", "8M", "8L1"),
+&"bulldoze": PackedStringArray("9M", "9L15", "8M", "8L15"),
+&"coil": PackedStringArray("9L49", "8L49"),
+&"dig": PackedStringArray("9M", "9L30", "8M", "8L30"),
+&"drillrun": PackedStringArray("9M", "8M"),
+&"earthpower": PackedStringArray("9M", "8M"),
+&"earthquake": PackedStringArray("9M", "8M"),
+&"endeavor": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M", "8M"),
+&"facade": PackedStringArray("9M", "8M"),
+&"firefang": PackedStringArray("9M", "8M"),
+&"gigaimpact": PackedStringArray("9M", "8M"),
+&"glare": PackedStringArray("9L25", "8L25"),
+&"headbutt": PackedStringArray("9L20", "8L20"),
+&"highhorsepower": PackedStringArray("9M", "8M"),
+&"hurricane": PackedStringArray("9M", "8M"),
+&"hyperbeam": PackedStringArray("9M", "8M"),
+&"irondefense": PackedStringArray("9M", "8M"),
+&"ironhead": PackedStringArray("9M", "8M"),
+&"minimize": PackedStringArray("9L1", "8L1"),
+&"mudshot": PackedStringArray("9M", "8M"),
+&"mudslap": PackedStringArray("9M"),
+&"outrage": PackedStringArray("9M", "8M"),
+&"poisontail": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M", "8M"),
+&"rest": PackedStringArray("9M", "8M"),
+&"rockblast": PackedStringArray("9M", "8M"),
+&"rockslide": PackedStringArray("9M", "8M"),
+&"rocktomb": PackedStringArray("9M", "8M"),
+&"round": PackedStringArray("8M"),
+&"sandattack": PackedStringArray("9L1", "8L1"),
+&"sandstorm": PackedStringArray("9M", "9L35", "8M", "8L35"),
+&"sandtomb": PackedStringArray("9M", "9L51", "8M", "8L51"),
+&"scaleshot": PackedStringArray("9M", "8T"),
+&"scaryface": PackedStringArray("9M"),
+&"scorchingsands": PackedStringArray("9M", "8T"),
+&"screech": PackedStringArray("8M"),
+&"skittersmack": PackedStringArray("9M", "8T"),
+&"skullbash": PackedStringArray("8L1"),
+&"slam": PackedStringArray("9L42", "8L42"),
+&"sleeptalk": PackedStringArray("9M", "8M"),
+&"snore": PackedStringArray("8M"),
+&"stealthrock": PackedStringArray("9M", "8M"),
+&"stoneedge": PackedStringArray("9M", "8M"),
+&"substitute": PackedStringArray("9M", "8M"),
+&"takedown": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thunderfang": PackedStringArray("9M"),
+&"wrap": PackedStringArray("9L1", "8L1"),
+&"zenheadbutt": PackedStringArray("9M", "8M")
+})
+pending_callbacks = PackedStringArray()
+id = &"sandaconda"
+name = "Sandaconda"
+num = 844
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "canGigantamax")

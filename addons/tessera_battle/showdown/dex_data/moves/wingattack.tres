@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://ctvrdvqy7hg4o"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_fsug6"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_battle/showdown/data/battle_move.gd" id="2_iovlo"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_0mt2r"]
+[ext_resource type="Resource" uid="uid://ciwhwgky17n2c" path="res://addons/tessera_battle/showdown/dex_data/types/flying.tres" id="4_j3q6e"]
+
+[resource]
+script = ExtResource("2_iovlo")
+type = ExtResource("4_j3q6e")
+category = "Physical"
+base_power = 60
+pp = 35
+target = "any"
+flags = PackedStringArray("contact", "protect", "mirror", "distance", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"wingattack"
+name = "Wing Attack"
+num = 17
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "distance", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

@@ -1,0 +1,124 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bm7kfvche27tt"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_vtbsc"]
+[ext_resource type="Resource" uid="uid://i3tb6mwylsf1" path="res://addons/tessera_battle/showdown/dex_data/abilities/protosynthesis.tres" id="2_1yqqb"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_uwmtu"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_0eq08"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_e1dc4"]
+[ext_resource type="Resource" uid="uid://3dxosc4orqvr" path="res://addons/tessera_battle/showdown/dex_data/types/ghost.tres" id="6_tbe2g"]
+[ext_resource type="Resource" uid="uid://ca1prwjiiaeye" path="res://addons/tessera_battle/showdown/dex_data/types/fairy.tres" id="7_7yv0f"]
+
+[resource]
+script = ExtResource("4_0eq08")
+types = Array[ExtResource("5_e1dc4")]([ExtResource("6_tbe2g"), ExtResource("7_7yv0f")])
+base_stats = Dictionary[String, int]({
+"atk": 55,
+"def": 55,
+"hp": 55,
+"spa": 135,
+"spd": 135,
+"spe": 135
+})
+abilities = Dictionary[String, ExtResource("1_vtbsc")]({
+"0": ExtResource("2_1yqqb")
+})
+weight_kg = 4.0
+height_m = 1.4
+color = "Gray"
+gender = "N"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Paradox")
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Uber"
+doubles_tier = "DUber"
+nat_dex_tier = "Uber"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"astonish": PackedStringArray("9L1"),
+&"calmmind": PackedStringArray("9M"),
+&"chargebeam": PackedStringArray("9M"),
+&"charm": PackedStringArray("9M"),
+&"confuseray": PackedStringArray("9M", "9L1"),
+&"darkpulse": PackedStringArray("9M"),
+&"dazzlinggleam": PackedStringArray("9M", "9L35", "9S0", "9S2"),
+&"disarmingvoice": PackedStringArray("9M"),
+&"drainingkiss": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"energyball": PackedStringArray("9M"),
+&"faketears": PackedStringArray("9M"),
+&"gigaimpact": PackedStringArray("9M"),
+&"helpinghand": PackedStringArray("9M"),
+&"hex": PackedStringArray("9M"),
+&"hyperbeam": PackedStringArray("9M"),
+&"hypervoice": PackedStringArray("9M"),
+&"icywind": PackedStringArray("9M", "9S1"),
+&"imprison": PackedStringArray("9M"),
+&"magicalleaf": PackedStringArray("9M"),
+&"meanlook": PackedStringArray("9L14"),
+&"memento": PackedStringArray("9L21"),
+&"mistyterrain": PackedStringArray("9M"),
+&"moonblast": PackedStringArray("9L84", "9S1", "9S2"),
+&"mysticalfire": PackedStringArray("9L49", "9S0"),
+&"nightshade": PackedStringArray("9M"),
+&"painsplit": PackedStringArray("9M", "9L77"),
+&"perishsong": PackedStringArray("9L91"),
+&"phantomforce": PackedStringArray("9M", "9L70"),
+&"poltergeist": PackedStringArray("9M"),
+&"powergem": PackedStringArray("9M", "9L56", "9S1"),
+&"protect": PackedStringArray("9M"),
+&"psybeam": PackedStringArray("9M", "9L7"),
+&"psyshock": PackedStringArray("9M", "9L63"),
+&"rest": PackedStringArray("9M"),
+&"shadowball": PackedStringArray("9M", "9L42", "9S0", "9S1", "9S2"),
+&"sleeptalk": PackedStringArray("9M"),
+&"spite": PackedStringArray("9M", "9L1"),
+&"storedpower": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"sunnyday": PackedStringArray("9M", "9L1"),
+&"swift": PackedStringArray("9M"),
+&"taunt": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thunder": PackedStringArray("9M"),
+&"thunderbolt": PackedStringArray("9M", "9S2"),
+&"thunderwave": PackedStringArray("9M"),
+&"trickroom": PackedStringArray("9M"),
+&"wish": PackedStringArray("9L28", "9S0")
+})
+learnset_data = {
+"eventData": [{
+"generation": 9.0,
+"level": 52.0,
+"moves": ["shadowball", "mysticalfire", "wish", "dazzlinggleam"],
+"shiny": 1.0
+}, {
+"generation": 9.0,
+"level": 75.0,
+"moves": ["shadowball", "moonblast", "powergem", "icywind"],
+"perfectIVs": 4.0,
+"shiny": 1.0
+}, {
+"generation": 9.0,
+"ivs": {
+"atk": 0.0,
+"def": 31.0,
+"hp": 31.0,
+"spa": 31.0,
+"spd": 31.0,
+"spe": 31.0
+},
+"level": 50.0,
+"moves": ["shadowball", "dazzlinggleam", "moonblast", "thunderbolt"],
+"nature": "Timid",
+"pokeball": "cherishball"
+}],
+"eventOnly": true
+}
+pending_callbacks = PackedStringArray()
+id = &"fluttermane"
+name = "Flutter Mane"
+num = 987
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

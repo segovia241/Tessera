@@ -1,0 +1,41 @@
+[gd_resource type="Resource" format=3 uid="uid://tjs3wle0q8l2"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_eutrd"]
+[ext_resource type="Script" uid="uid://cnu5vtnrmfxkm" path="res://addons/tessera_battle/showdown/data/battle_condition.gd" id="2_is7kn"]
+[ext_resource type="Script" uid="uid://0jyour3b8137" path="res://addons/tessera_battle/showdown/dex/moves/shadowforce.gd" id="3_yjn0f"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="4_povjd"]
+[ext_resource type="Resource" uid="uid://3dxosc4orqvr" path="res://addons/tessera_battle/showdown/dex_data/types/ghost.tres" id="5_4vjs8"]
+
+[sub_resource type="Resource" id="Resource_ubfnf"]
+script = ExtResource("2_is7kn")
+duration = 2
+event_constants = Dictionary[StringName, Variant]({
+&"onInvulnerability": false
+})
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onInvulnerability")
+
+[resource]
+script = ExtResource("3_yjn0f")
+type = ExtResource("5_4vjs8")
+category = "Physical"
+base_power = 120
+flags = PackedStringArray("contact", "charge", "mirror", "metronome", "nosleeptalk", "noassist", "failinstruct")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_ubfnf")
+pending_callbacks = PackedStringArray()
+id = &"shadowforce"
+name = "Shadow Force"
+num = 467
+extra = {
+"breaksProtect": true,
+"contestType": "Cool"
+}
+key_order = {
+"condition": PackedStringArray("duration", "onInvulnerability"),
+"flags": PackedStringArray("contact", "charge", "mirror", "metronome", "nosleeptalk", "noassist", "failinstruct")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "breaksProtect", "condition", "target", "type", "contestType")

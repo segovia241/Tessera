@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://blta5432shfco"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_x8xew"]
+[ext_resource type="Script" uid="uid://b1sy400lnxsg5" path="res://addons/tessera_battle/showdown/dex/items/firememory.gd" id="2_16qq3"]
+
+[resource]
+script = ExtResource("2_16qq3")
+item_user = PackedStringArray("Silvally-Fire")
+forced_forme = "Silvally-Fire"
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"firememory"
+name = "Fire Memory"
+num = 912
+gen = 7
+is_nonstandard = "Past"
+extra = {
+"onMemory": "Fire",
+"spritenum": 676.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onMemory", "forcedForme", "itemUser", "num", "gen", "isNonstandard")

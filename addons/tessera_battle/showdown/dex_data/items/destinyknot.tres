@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://bg51ojyj6ldon"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_i1fo2"]
+[ext_resource type="Script" uid="uid://cioacwejqy0fi" path="res://addons/tessera_battle/showdown/dex/items/destinyknot.gd" id="2_6hn22"]
+
+[resource]
+script = ExtResource("2_6hn22")
+fling = {
+"basePower": 10.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onAttractPriority": -100
+})
+pending_callbacks = PackedStringArray()
+id = &"destinyknot"
+name = "Destiny Knot"
+num = 280
+gen = 4
+extra = {
+"spritenum": 95.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onAttractPriority", "num", "gen")

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://cgvpvp8sw1inu"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_ipv1f"]
+[ext_resource type="Script" uid="uid://dtnwsjgivp0os" path="res://addons/tessera_battle/showdown/data/battle_item.gd" id="2_ttlr7"]
+
+[resource]
+script = ExtResource("2_ttlr7")
+fling = {
+"basePower": 10.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"ribbonsweet"
+name = "Ribbon Sweet"
+num = 1115
+gen = 8
+extra = {
+"spritenum": 710.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen")

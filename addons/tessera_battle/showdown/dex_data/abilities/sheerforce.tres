@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://bl1r1pknsclyn"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_a4nsn"]
+[ext_resource type="Script" uid="uid://dncjkfmvtk6y1" path="res://addons/tessera_battle/showdown/dex/abilities/sheerforce.gd" id="2_2ag03"]
+
+[resource]
+script = ExtResource("2_2ag03")
+rating = 3.5
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 21
+})
+pending_callbacks = PackedStringArray()
+id = &"sheerforce"
+name = "Sheer Force"
+num = 125
+raw_keys = PackedStringArray("onBasePowerPriority", "flags", "name", "rating", "num")

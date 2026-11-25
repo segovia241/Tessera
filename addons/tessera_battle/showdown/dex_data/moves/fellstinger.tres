@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3 uid="uid://hudrk6pw1x8j"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_ifuo3"]
+[ext_resource type="Script" uid="uid://cp6j1pq5118ui" path="res://addons/tessera_battle/showdown/dex/moves/fellstinger.gd" id="2_5hwvq"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_ei7oy"]
+[ext_resource type="Resource" uid="uid://h6ebuoy7kye5" path="res://addons/tessera_battle/showdown/dex_data/types/bug.tres" id="4_t1xld"]
+
+[resource]
+script = ExtResource("2_5hwvq")
+type = ExtResource("4_t1xld")
+category = "Physical"
+base_power = 50
+pp = 25
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"fellstinger"
+name = "Fell Stinger"
+num = 565
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

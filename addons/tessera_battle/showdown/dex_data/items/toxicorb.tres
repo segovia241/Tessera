@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3 uid="uid://dfwdqqfnjdxue"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_o3hg8"]
+[ext_resource type="Script" uid="uid://b1jfyhaacb0ds" path="res://addons/tessera_battle/showdown/dex/items/toxicorb.gd" id="2_j1gh4"]
+
+[resource]
+script = ExtResource("2_j1gh4")
+fling = {
+"basePower": 30.0,
+"status": "tox"
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onResidualOrder": 28,
+&"onResidualSubOrder": 3
+})
+pending_callbacks = PackedStringArray()
+id = &"toxicorb"
+name = "Toxic Orb"
+num = 272
+gen = 4
+extra = {
+"spritenum": 515.0
+}
+key_order = {
+"fling": PackedStringArray("basePower", "status")
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onResidualOrder", "onResidualSubOrder", "num", "gen")

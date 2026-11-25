@@ -1,0 +1,25 @@
+[gd_resource type="Resource" format=3 uid="uid://oxgg420jqj8e"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_eduyx"]
+[ext_resource type="Script" uid="uid://lgeqts7s53ft" path="res://addons/tessera_battle/showdown/dex/items/roseincense.gd" id="2_qaafn"]
+
+[resource]
+script = ExtResource("2_qaafn")
+fling = {
+"basePower": 10.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 15
+})
+pending_callbacks = PackedStringArray()
+id = &"roseincense"
+name = "Rose Incense"
+num = 318
+gen = 4
+is_nonstandard = "Past"
+extra = {
+"spritenum": 419.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onBasePowerPriority", "num", "gen", "isNonstandard")

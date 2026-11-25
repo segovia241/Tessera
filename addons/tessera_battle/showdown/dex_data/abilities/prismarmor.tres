@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://ydhgn4egqfrp"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_cp6mq"]
+[ext_resource type="Script" uid="uid://dd172jgjfu0u" path="res://addons/tessera_battle/showdown/dex/abilities/prismarmor.gd" id="2_w8blg"]
+
+[resource]
+script = ExtResource("2_w8blg")
+rating = 3.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"prismarmor"
+name = "Prism Armor"
+num = 232
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

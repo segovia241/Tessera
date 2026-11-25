@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dqt2klmin1qap"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_40n3n"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_battle/showdown/data/battle_move.gd" id="2_78oc0"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_7iroe"]
+[ext_resource type="Resource" uid="uid://3dxosc4orqvr" path="res://addons/tessera_battle/showdown/dex_data/types/ghost.tres" id="4_0v78t"]
+
+[resource]
+script = ExtResource("2_78oc0")
+type = ExtResource("4_0v78t")
+category = "Special"
+pp = 15
+flags = PackedStringArray("protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"nightshade"
+name = "Night Shade"
+num = 101
+extra = {
+"contestType": "Clever",
+"damage": "level"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "damage", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

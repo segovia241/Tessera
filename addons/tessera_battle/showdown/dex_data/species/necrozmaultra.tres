@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://c3dc083a33k6m"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_v5brs"]
+[ext_resource type="Resource" uid="uid://3y5mbv40qah0" path="res://addons/tessera_battle/showdown/dex_data/abilities/neuroforce.tres" id="2_g3orv"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_376jb"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_3uy5s"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_mvl87"]
+[ext_resource type="Resource" uid="uid://b0hvavg5d4c3w" path="res://addons/tessera_battle/showdown/dex_data/types/psychic.tres" id="6_05ibb"]
+[ext_resource type="Resource" uid="uid://cjn3vc6m66oge" path="res://addons/tessera_battle/showdown/dex_data/types/dragon.tres" id="7_lsnac"]
+
+[resource]
+script = ExtResource("4_3uy5s")
+types = Array[ExtResource("5_mvl87")]([ExtResource("6_05ibb"), ExtResource("7_lsnac")])
+base_stats = Dictionary[String, int]({
+"atk": 167,
+"def": 97,
+"hp": 97,
+"spa": 167,
+"spd": 97,
+"spe": 129
+})
+abilities = Dictionary[String, ExtResource("1_v5brs")]({
+"0": ExtResource("2_g3orv")
+})
+weight_kg = 230.0
+height_m = 7.5
+color = "Yellow"
+gender = "N"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray()
+base_species = "Necrozma"
+forme = "Ultra"
+other_formes = PackedStringArray()
+required_item = "Ultranecrozium Z"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "Uber"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"moongeistbeam": PackedStringArray("9R", "8R", "7R"),
+&"sunsteelstrike": PackedStringArray("9R", "8R", "7R")
+})
+pending_callbacks = PackedStringArray()
+id = &"necrozmaultra"
+name = "Necrozma-Ultra"
+num = 800
+is_nonstandard = "Past"
+extra = {
+"battleOnly": ["Necrozma-Dawn-Wings", "Necrozma-Dusk-Mane"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "battleOnly")

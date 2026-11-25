@@ -1,0 +1,129 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dr08bjetbwipr"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_cmorw"]
+[ext_resource type="Resource" uid="uid://gdcu4gg8ohy2" path="res://addons/tessera_battle/showdown/dex_data/abilities/bigpecks.tres" id="2_56gdt"]
+[ext_resource type="Resource" uid="uid://gi3i5k3avmrq" path="res://addons/tessera_battle/showdown/dex_data/abilities/keeneye.tres" id="3_re80h"]
+[ext_resource type="Resource" uid="uid://sbu6o0u0oa3j" path="res://addons/tessera_battle/showdown/dex_data/abilities/rockypayload.tres" id="4_1y1os"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="5_7axn2"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="6_vl1u1"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="7_xjyi7"]
+[ext_resource type="Resource" uid="uid://ciwhwgky17n2c" path="res://addons/tessera_battle/showdown/dex_data/types/flying.tres" id="8_htocv"]
+[ext_resource type="Resource" uid="uid://b1es4k5rxact1" path="res://addons/tessera_battle/showdown/dex_data/types/dark.tres" id="9_dyv6f"]
+
+[resource]
+script = ExtResource("6_vl1u1")
+types = Array[ExtResource("7_xjyi7")]([ExtResource("8_htocv"), ExtResource("9_dyv6f")])
+base_stats = Dictionary[String, int]({
+"atk": 103,
+"def": 85,
+"hp": 70,
+"spa": 60,
+"spd": 85,
+"spe": 82
+})
+abilities = Dictionary[String, ExtResource("1_cmorw")]({
+"0": ExtResource("2_56gdt"),
+"1": ExtResource("3_re80h"),
+"H": ExtResource("4_1y1os")
+})
+weight_kg = 42.9
+height_m = 1.5
+color = "White"
+egg_groups = PackedStringArray("Flying")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "PU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acrobatics": PackedStringArray("9M"),
+&"aerialace": PackedStringArray("9M"),
+&"aircutter": PackedStringArray("9M"),
+&"airslash": PackedStringArray("9M"),
+&"bravebird": PackedStringArray("9M"),
+&"curse": PackedStringArray("9M"),
+&"darkpulse": PackedStringArray("9M"),
+&"drillrun": PackedStringArray("9M"),
+&"dualwingbeat": PackedStringArray("9M", "9L42"),
+&"endeavor": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"featherdance": PackedStringArray("9M", "9E"),
+&"fly": PackedStringArray("9M"),
+&"foulplay": PackedStringArray("9M"),
+&"gigaimpact": PackedStringArray("9M"),
+&"heatwave": PackedStringArray("9M"),
+&"honeclaws": PackedStringArray("9L1"),
+&"hurricane": PackedStringArray("9M"),
+&"hyperbeam": PackedStringArray("9M"),
+&"hypervoice": PackedStringArray("9M"),
+&"icywind": PackedStringArray("9M"),
+&"knockoff": PackedStringArray("9M", "9L53"),
+&"lashout": PackedStringArray("9M"),
+&"leer": PackedStringArray("9L1"),
+&"memento": PackedStringArray("9L1"),
+&"nastyplot": PackedStringArray("9M"),
+&"partingshot": PackedStringArray("9L60"),
+&"payback": PackedStringArray("9L36"),
+&"peck": PackedStringArray("9L1"),
+&"pluck": PackedStringArray("9L20", "9S0"),
+&"powergem": PackedStringArray("9M"),
+&"powertrip": PackedStringArray("9E"),
+&"protect": PackedStringArray("9M"),
+&"psychup": PackedStringArray("9M"),
+&"raindance": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"rockblast": PackedStringArray("9M"),
+&"rockslide": PackedStringArray("9M", "9L47"),
+&"rockthrow": PackedStringArray("9L11", "9S0"),
+&"rocktomb": PackedStringArray("9M", "9L29"),
+&"roost": PackedStringArray("9E"),
+&"sandstorm": PackedStringArray("9M"),
+&"scaryface": PackedStringArray("9M"),
+&"skyattack": PackedStringArray("9E"),
+&"sleeptalk": PackedStringArray("9M"),
+&"snarl": PackedStringArray("9M"),
+&"stealthrock": PackedStringArray("9M"),
+&"stoneedge": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"suckerpunch": PackedStringArray("9E"),
+&"sunnyday": PackedStringArray("9M"),
+&"tailwind": PackedStringArray("9M"),
+&"takedown": PackedStringArray("9M"),
+&"taunt": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M", "9L7"),
+&"torment": PackedStringArray("9L24", "9S0"),
+&"uturn": PackedStringArray("9M"),
+&"whirlwind": PackedStringArray("9L16"),
+&"wingattack": PackedStringArray("9L1", "9S0")
+})
+learnset_data = {
+"eventData": [{
+"gender": "F",
+"generation": 9.0,
+"isHidden": true,
+"ivs": {
+"atk": 30.0,
+"def": 30.0,
+"hp": 30.0,
+"spa": 30.0,
+"spd": 30.0,
+"spe": 30.0
+},
+"level": 20.0,
+"moves": ["rockthrow", "wingattack", "pluck", "torment"],
+"nature": "Jolly"
+}]
+}
+pending_callbacks = PackedStringArray()
+id = &"bombirdier"
+name = "Bombirdier"
+num = 962
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

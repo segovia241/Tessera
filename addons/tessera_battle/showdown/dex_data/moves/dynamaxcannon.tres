@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://kdaaollwjv44"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_6lv6a"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_battle/showdown/data/battle_move.gd" id="2_074ms"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_1p6eo"]
+[ext_resource type="Resource" uid="uid://cjn3vc6m66oge" path="res://addons/tessera_battle/showdown/dex_data/types/dragon.tres" id="4_1i0cb"]
+
+[resource]
+script = ExtResource("2_074ms")
+type = ExtResource("4_1i0cb")
+category = "Special"
+base_power = 100
+flags = PackedStringArray("protect", "failencore", "nosleeptalk", "failcopycat", "failmimic", "failinstruct", "noparentalbond")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"dynamaxcannon"
+name = "Dynamax Cannon"
+num = 744
+key_order = {
+"flags": PackedStringArray("protect", "failencore", "nosleeptalk", "failcopycat", "failmimic", "failinstruct", "noparentalbond")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type")

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://d1j8prub4q2pn"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_arcov"]
+[ext_resource type="Script" uid="uid://cnmvw02kjdn2v" path="res://addons/tessera_battle/showdown/dex/items/habanberry.gd" id="2_h3k5s"]
+
+[resource]
+script = ExtResource("2_h3k5s")
+is_berry = true
+natural_gift_power = 80
+natural_gift_type = "Dragon"
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"habanberry"
+name = "Haban Berry"
+num = 197
+gen = 4
+extra = {
+"spritenum": 185.0
+}
+key_order = {
+"naturalGift": PackedStringArray("basePower", "type")
+}
+raw_keys = PackedStringArray("name", "spritenum", "isBerry", "naturalGift", "num", "gen")

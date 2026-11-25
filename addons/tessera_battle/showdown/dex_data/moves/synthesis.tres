@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3 uid="uid://dpr26artyfg8s"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_4hol4"]
+[ext_resource type="Script" uid="uid://dhvj87rxq0luj" path="res://addons/tessera_battle/showdown/dex/moves/synthesis.gd" id="2_pmd1h"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_4aqe8"]
+[ext_resource type="Resource" uid="uid://ygi7sjc5pkpo" path="res://addons/tessera_battle/showdown/dex_data/types/grass.tres" id="4_56esk"]
+
+[resource]
+script = ExtResource("2_pmd1h")
+type = ExtResource("4_56esk")
+accuracy = 0
+always_hits = true
+target = "self"
+flags = PackedStringArray("snatch", "heal", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_effect = "clearnegativeboost"
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"synthesis"
+name = "Synthesis"
+num = 235
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("snatch", "heal", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

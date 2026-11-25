@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://gnv6keveq3xe"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_6jk7k"]
+[ext_resource type="Resource" uid="uid://iru23qo7egtc" path="res://addons/tessera_battle/showdown/dex_data/abilities/intimidate.tres" id="2_2ew21"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_k32qv"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_7xwxb"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_dklth"]
+[ext_resource type="Resource" uid="uid://dvaw3x76rd70d" path="res://addons/tessera_battle/showdown/dex_data/types/ground.tres" id="6_kgbj5"]
+[ext_resource type="Resource" uid="uid://ciwhwgky17n2c" path="res://addons/tessera_battle/showdown/dex_data/types/flying.tres" id="7_xd31n"]
+
+[resource]
+script = ExtResource("4_7xwxb")
+types = Array[ExtResource("5_dklth")]([ExtResource("6_kgbj5"), ExtResource("7_xd31n")])
+base_stats = Dictionary[String, int]({
+"atk": 145,
+"def": 90,
+"hp": 89,
+"spa": 105,
+"spd": 80,
+"spe": 91
+})
+abilities = Dictionary[String, ExtResource("1_6jk7k")]({
+"0": ExtResource("2_2ew21")
+})
+weight_kg = 68.0
+height_m = 1.3
+color = "Brown"
+gender = "M"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray()
+base_species = "Landorus"
+forme = "Therian"
+other_formes = PackedStringArray()
+changes_from = "Landorus"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "OU"
+doubles_tier = "DOU"
+nat_dex_tier = "OU"
+learnset_data = {
+"eventOnly": true
+}
+pending_callbacks = PackedStringArray()
+id = &"landorustherian"
+name = "Landorus-Therian"
+num = 645
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom")

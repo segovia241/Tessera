@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://chmvaro4xmddi"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_31y0a"]
+[ext_resource type="Script" uid="uid://jfvf4fqrnttg" path="res://addons/tessera_battle/showdown/dex/items/steelixite.gd" id="2_1bbdj"]
+
+[resource]
+script = ExtResource("2_1bbdj")
+mega_stone = Dictionary[String, String]({
+"Steelix": "Steelix-Mega"
+})
+item_user = PackedStringArray("Steelix")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"steelixite"
+name = "Steelixite"
+num = 761
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"spritenum": 621.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

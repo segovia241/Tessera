@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://2mem67r0pt8b"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_keqmu"]
+[ext_resource type="Script" uid="uid://byruwfvv5j3gi" path="res://addons/tessera_battle/showdown/dex/abilities/gulpmissile.gd" id="2_3tcu5"]
+
+[resource]
+script = ExtResource("2_3tcu5")
+rating = 2.5
+flags = PackedStringArray("cantsuppress", "notransform")
+pending_callbacks = PackedStringArray()
+id = &"gulpmissile"
+name = "Gulp Missile"
+num = 241
+key_order = {
+"flags": PackedStringArray("cantsuppress", "notransform")
+}
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

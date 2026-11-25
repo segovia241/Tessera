@@ -1,0 +1,28 @@
+[gd_resource type="Resource" format=3 uid="uid://xr51s0nl4sy5"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_wscjj"]
+[ext_resource type="Script" uid="uid://cdcawem7xndo2" path="res://addons/tessera_battle/showdown/dex/items/goldberry.gd" id="2_kk7j5"]
+
+[resource]
+script = ExtResource("2_kk7j5")
+is_berry = true
+natural_gift_power = 80
+natural_gift_type = "Psychic"
+item_user = PackedStringArray()
+tags = PackedStringArray("True Past")
+event_priorities = Dictionary[StringName, int]({
+&"onResidualOrder": 10
+})
+pending_callbacks = PackedStringArray()
+id = &"goldberry"
+name = "Gold Berry"
+num = 158
+gen = 2
+is_nonstandard = "Past"
+extra = {
+"spritenum": 448.0
+}
+key_order = {
+"naturalGift": PackedStringArray("basePower", "type")
+}
+raw_keys = PackedStringArray("name", "spritenum", "isBerry", "naturalGift", "onResidualOrder", "num", "gen", "tags", "isNonstandard")

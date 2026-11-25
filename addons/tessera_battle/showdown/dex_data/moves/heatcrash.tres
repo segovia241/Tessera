@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3 uid="uid://c2j226rkuedcq"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_penrt"]
+[ext_resource type="Script" uid="uid://cunfvn7t4ns0s" path="res://addons/tessera_battle/showdown/dex/moves/heatcrash.gd" id="2_k0llx"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_ivlws"]
+[ext_resource type="Resource" uid="uid://bwj8n2aq2gqol" path="res://addons/tessera_battle/showdown/dex_data/types/fire.tres" id="4_pv0cg"]
+
+[resource]
+script = ExtResource("2_k0llx")
+type = ExtResource("4_pv0cg")
+category = "Physical"
+pp = 10
+flags = PackedStringArray("contact", "protect", "mirror", "nonsky", "metronome", "minimize")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 160
+has_z_move_data = true
+max_move_power = 130
+pending_callbacks = PackedStringArray()
+id = &"heatcrash"
+name = "Heat Crash"
+num = 535
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "nonsky", "metronome", "minimize")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "maxMove", "contestType")

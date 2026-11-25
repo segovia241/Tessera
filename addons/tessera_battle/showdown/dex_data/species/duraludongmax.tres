@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://deloberp7lppe"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_e51iy"]
+[ext_resource type="Resource" uid="uid://c16xu8ydmqeih" path="res://addons/tessera_battle/showdown/dex_data/abilities/lightmetal.tres" id="2_lfdw3"]
+[ext_resource type="Resource" uid="uid://g6elo71s2sv1" path="res://addons/tessera_battle/showdown/dex_data/abilities/heavymetal.tres" id="3_jhs8x"]
+[ext_resource type="Resource" uid="uid://cbnijms6pikxe" path="res://addons/tessera_battle/showdown/dex_data/abilities/stalwart.tres" id="4_kkql0"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="5_y4tmw"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="6_syipg"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="7_ota45"]
+[ext_resource type="Resource" uid="uid://csfkh2dk5o424" path="res://addons/tessera_battle/showdown/dex_data/types/steel.tres" id="8_nly1c"]
+[ext_resource type="Resource" uid="uid://cjn3vc6m66oge" path="res://addons/tessera_battle/showdown/dex_data/types/dragon.tres" id="9_3syi5"]
+
+[resource]
+script = ExtResource("6_syipg")
+types = Array[ExtResource("7_ota45")]([ExtResource("8_nly1c"), ExtResource("9_3syi5")])
+base_stats = Dictionary[String, int]({
+"atk": 95,
+"def": 115,
+"hp": 70,
+"spa": 120,
+"spd": 50,
+"spe": 85
+})
+abilities = Dictionary[String, ExtResource("1_e51iy")]({
+"0": ExtResource("2_lfdw3"),
+"1": ExtResource("3_jhs8x"),
+"H": ExtResource("4_kkql0")
+})
+height_m = 43.0
+color = "White"
+egg_groups = PackedStringArray("Mineral", "Dragon")
+tags = PackedStringArray()
+base_species = "Duraludon"
+forme = "Gmax"
+other_formes = PackedStringArray()
+changes_from = "Duraludon"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"duraludongmax"
+name = "Duraludon-Gmax"
+num = 884
+is_nonstandard = "Past"
+extra = {
+"placeholderFor": "Duraludon"
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom", "placeholderFor")

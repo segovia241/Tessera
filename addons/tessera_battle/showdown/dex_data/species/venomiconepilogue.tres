@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dmlsu6rhp7l8n"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_spbrk"]
+[ext_resource type="Resource" uid="uid://bse3nau84ma0x" path="res://addons/tessera_battle/showdown/dex_data/abilities/tintedlens.tres" id="2_3vvhs"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_i5kpb"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_v6gsl"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_8i0na"]
+[ext_resource type="Resource" uid="uid://bvsysf6edgi1q" path="res://addons/tessera_battle/showdown/dex_data/types/poison.tres" id="6_pwxby"]
+[ext_resource type="Resource" uid="uid://ciwhwgky17n2c" path="res://addons/tessera_battle/showdown/dex_data/types/flying.tres" id="7_v1j88"]
+
+[resource]
+script = ExtResource("4_v6gsl")
+types = Array[ExtResource("5_8i0na")]([ExtResource("6_pwxby"), ExtResource("7_v1j88")])
+base_stats = Dictionary[String, int]({
+"atk": 102,
+"def": 85,
+"hp": 85,
+"spa": 62,
+"spd": 85,
+"spe": 101
+})
+abilities = Dictionary[String, ExtResource("1_spbrk")]({
+"0": ExtResource("2_3vvhs")
+})
+weight_kg = 12.4
+height_m = 0.8
+color = "Purple"
+gender = "N"
+egg_groups = PackedStringArray("Amorphous")
+tags = PackedStringArray()
+base_species = "Venomicon"
+forme = "Epilogue"
+other_formes = PackedStringArray()
+changes_from = "Venomicon"
+required_item = "Vile Vial"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "CAP"
+pending_callbacks = PackedStringArray()
+id = &"venomiconepilogue"
+name = "Venomicon-Epilogue"
+num = -66
+gen = 8
+is_nonstandard = "CAP"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "changesFrom", "gen")

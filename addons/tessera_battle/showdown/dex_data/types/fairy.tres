@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="BattleType" format=3 uid="uid://ca1prwjiiaeye"]
+
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="1_gahyr"]
+
+[resource]
+script = ExtResource("1_gahyr")
+damage_taken = Dictionary[String, int]({
+"Bug": 2,
+"Dark": 2,
+"Dragon": 3,
+"Electric": 0,
+"Fairy": 0,
+"Fighting": 2,
+"Fire": 0,
+"Flying": 0,
+"Ghost": 0,
+"Grass": 0,
+"Ground": 0,
+"Ice": 0,
+"Normal": 0,
+"Poison": 1,
+"Psychic": 0,
+"Rock": 0,
+"Steel": 1,
+"Stellar": 0,
+"Water": 0
+})
+id = &"fairy"
+name = "Fairy"
+key_order = {
+"damageTaken": PackedStringArray("Bug", "Dark", "Dragon", "Electric", "Fairy", "Fighting", "Fire", "Flying", "Ghost", "Grass", "Ground", "Ice", "Normal", "Poison", "Psychic", "Rock", "Steel", "Stellar", "Water")
+}
+raw_keys = PackedStringArray("damageTaken")

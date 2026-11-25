@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://uid3vvg18aod"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_fg6q1"]
+[ext_resource type="Script" uid="uid://dyafn80xqn4mr" path="res://addons/tessera_battle/showdown/dex/items/galladite.gd" id="2_abbtp"]
+
+[resource]
+script = ExtResource("2_abbtp")
+mega_stone = Dictionary[String, String]({
+"Gallade": "Gallade-Mega"
+})
+item_user = PackedStringArray("Gallade")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"galladite"
+name = "Galladite"
+num = 756
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"spritenum": 616.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

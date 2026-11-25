@@ -1,0 +1,12 @@
+[gd_resource type="Resource" format=3 uid="uid://bk7o3qr3nq6xt"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_nwh43"]
+[ext_resource type="Script" uid="uid://mkcviwswc6e6" path="res://addons/tessera_battle/showdown/dex/conditions/lockedmove.gd" id="2_jqlxo"]
+
+[resource]
+script = ExtResource("2_jqlxo")
+duration = 2
+pending_callbacks = PackedStringArray()
+id = &"lockedmove"
+name = "lockedmove"
+raw_keys = PackedStringArray("name", "duration")

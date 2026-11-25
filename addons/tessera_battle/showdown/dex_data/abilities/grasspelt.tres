@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://br7lmjad43rb2"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_gqqrw"]
+[ext_resource type="Script" uid="uid://8j6ijgtt42vc" path="res://addons/tessera_battle/showdown/dex/abilities/grasspelt.gd" id="2_nnh6v"]
+
+[resource]
+script = ExtResource("2_nnh6v")
+rating = 0.5
+flags = PackedStringArray("breakable")
+event_priorities = Dictionary[StringName, int]({
+&"onModifyDefPriority": 6
+})
+pending_callbacks = PackedStringArray()
+id = &"grasspelt"
+name = "Grass Pelt"
+num = 179
+raw_keys = PackedStringArray("onModifyDefPriority", "flags", "name", "rating", "num")

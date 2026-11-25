@@ -1,0 +1,135 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://df0n7xi2uwr4i"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_p5gcn"]
+[ext_resource type="Resource" uid="uid://bjl252rr7krn0" path="res://addons/tessera_battle/showdown/dex_data/abilities/magnetpull.tres" id="2_1xc21"]
+[ext_resource type="Resource" uid="uid://cd6apuu8sfmoy" path="res://addons/tessera_battle/showdown/dex_data/abilities/sturdy.tres" id="3_7px7x"]
+[ext_resource type="Resource" uid="uid://du0deewkwjbuj" path="res://addons/tessera_battle/showdown/dex_data/abilities/galvanize.tres" id="4_dhxui"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="5_aptns"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="6_lnuu5"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="7_m8l38"]
+[ext_resource type="Resource" uid="uid://cq8yjojf4ydts" path="res://addons/tessera_battle/showdown/dex_data/types/rock.tres" id="8_pqnpr"]
+[ext_resource type="Resource" uid="uid://ceg650odm4exf" path="res://addons/tessera_battle/showdown/dex_data/types/electric.tres" id="9_g82vh"]
+
+[resource]
+script = ExtResource("6_lnuu5")
+types = Array[ExtResource("7_m8l38")]([ExtResource("8_pqnpr"), ExtResource("9_g82vh")])
+base_stats = Dictionary[String, int]({
+"atk": 95,
+"def": 115,
+"hp": 55,
+"spa": 45,
+"spd": 45,
+"spe": 35
+})
+abilities = Dictionary[String, ExtResource("1_p5gcn")]({
+"0": ExtResource("2_1xc21"),
+"1": ExtResource("3_7px7x"),
+"H": ExtResource("4_dhxui")
+})
+weight_kg = 110.0
+height_m = 1.0
+color = "Gray"
+egg_groups = PackedStringArray("Mineral")
+tags = PackedStringArray()
+base_species = "Graveler"
+forme = "Alola"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Geodude-Alola"
+evos = PackedStringArray("Golem-Alola")
+evo_level = 25
+tier = "NFE"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"allyswitch": PackedStringArray("7T"),
+&"attract": PackedStringArray("7M"),
+&"bide": PackedStringArray("8V"),
+&"block": PackedStringArray("7T"),
+&"bodyslam": PackedStringArray("9M"),
+&"brickbreak": PackedStringArray("9M", "8V", "7M"),
+&"brutalswing": PackedStringArray("7M"),
+&"bulldoze": PackedStringArray("9M", "7M"),
+&"charge": PackedStringArray("9M", "9L1", "7L1"),
+&"chargebeam": PackedStringArray("9M", "7M"),
+&"confide": PackedStringArray("7M"),
+&"curse": PackedStringArray("9M"),
+&"defensecurl": PackedStringArray("9L1", "8V", "7L1"),
+&"dig": PackedStringArray("9M", "8V"),
+&"discharge": PackedStringArray("9L40", "7L40"),
+&"doubleedge": PackedStringArray("9M", "9L50", "8V", "7L50"),
+&"doubleteam": PackedStringArray("7M"),
+&"earthpower": PackedStringArray("9M", "7T"),
+&"earthquake": PackedStringArray("9M", "8V", "7M"),
+&"electricterrain": PackedStringArray("9M"),
+&"electroweb": PackedStringArray("9M", "7T"),
+&"endure": PackedStringArray("9M"),
+&"explosion": PackedStringArray("9L44", "8V", "7M", "7L44"),
+&"facade": PackedStringArray("9M", "8V", "7M"),
+&"fireblast": PackedStringArray("9M", "8V", "7M"),
+&"firepunch": PackedStringArray("9M", "8V", "7T"),
+&"flamethrower": PackedStringArray("9M", "8V", "7M"),
+&"fling": PackedStringArray("9M", "7M"),
+&"focusblast": PackedStringArray("9M"),
+&"focuspunch": PackedStringArray("9M", "7T"),
+&"frustration": PackedStringArray("7M"),
+&"gyroball": PackedStringArray("9M", "7M"),
+&"hardpress": PackedStringArray("9M"),
+&"headbutt": PackedStringArray("8V"),
+&"hiddenpower": PackedStringArray("7M"),
+&"highhorsepower": PackedStringArray("9M"),
+&"irondefense": PackedStringArray("9M", "7T"),
+&"magnetrise": PackedStringArray("7T"),
+&"metronome": PackedStringArray("9M"),
+&"mudshot": PackedStringArray("9M"),
+&"mudslap": PackedStringArray("9M"),
+&"naturepower": PackedStringArray("7M"),
+&"protect": PackedStringArray("9M", "8V", "7M"),
+&"rest": PackedStringArray("9M", "8V", "7M"),
+&"return": PackedStringArray("7M"),
+&"rockblast": PackedStringArray("9M", "9L34", "7L34"),
+&"rockpolish": PackedStringArray("9L1", "7M", "7L1"),
+&"rockslide": PackedStringArray("9M", "8V", "7M"),
+&"rockthrow": PackedStringArray("9L16", "8V", "7L16"),
+&"rocktomb": PackedStringArray("9M", "7M"),
+&"rollout": PackedStringArray("9L10", "7L10"),
+&"round": PackedStringArray("7M"),
+&"sandstorm": PackedStringArray("9M", "7M"),
+&"scaryface": PackedStringArray("9M"),
+&"seismictoss": PackedStringArray("8V"),
+&"selfdestruct": PackedStringArray("9L24", "8V", "7L24"),
+&"shockwave": PackedStringArray("7T"),
+&"sleeptalk": PackedStringArray("9M", "7M"),
+&"smackdown": PackedStringArray("9M", "9L18", "7M", "7L18"),
+&"snore": PackedStringArray("7T"),
+&"spark": PackedStringArray("9L12", "7L12"),
+&"stealthrock": PackedStringArray("9M", "9L30", "8V", "7T", "7L30"),
+&"stompingtantrum": PackedStringArray("9M", "7T"),
+&"stoneedge": PackedStringArray("9M", "9L54", "7M", "7L54"),
+&"substitute": PackedStringArray("9M", "8V", "7M"),
+&"sunnyday": PackedStringArray("9M", "7M"),
+&"supercellslam": PackedStringArray("9M"),
+&"superpower": PackedStringArray("8V", "7T"),
+&"swagger": PackedStringArray("7M"),
+&"tackle": PackedStringArray("9L1", "8V", "7L1"),
+&"takedown": PackedStringArray("9M", "8V"),
+&"terablast": PackedStringArray("9M"),
+&"thunder": PackedStringArray("9M", "8V", "7M"),
+&"thunderbolt": PackedStringArray("9M", "8V", "7M"),
+&"thunderpunch": PackedStringArray("9M", "9L22", "8V", "7T", "7L22"),
+&"thundershock": PackedStringArray("8V"),
+&"thunderwave": PackedStringArray("9M", "8V"),
+&"toxic": PackedStringArray("8V", "7M"),
+&"voltswitch": PackedStringArray("9M", "7M"),
+&"wildcharge": PackedStringArray("9M")
+})
+pokemon_go = {
+"encounters": ["wild"]
+}
+pending_callbacks = PackedStringArray()
+id = &"graveleralola"
+name = "Graveler-Alola"
+num = 75
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")

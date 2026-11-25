@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://cmnvndhxjhi83"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_0t6t6"]
+[ext_resource type="Script" uid="uid://dtnwsjgivp0os" path="res://addons/tessera_battle/showdown/data/battle_item.gd" id="2_6qjpl"]
+
+[resource]
+script = ExtResource("2_6qjpl")
+is_berry = true
+natural_gift_power = 90
+natural_gift_type = "Flying"
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_constants = Dictionary[StringName, Variant]({
+&"onEat": false
+})
+pending_callbacks = PackedStringArray()
+id = &"grepaberry"
+name = "Grepa Berry"
+num = 173
+gen = 3
+extra = {
+"spritenum": 178.0
+}
+key_order = {
+"naturalGift": PackedStringArray("basePower", "type")
+}
+raw_keys = PackedStringArray("name", "spritenum", "isBerry", "naturalGift", "onEat", "num", "gen")

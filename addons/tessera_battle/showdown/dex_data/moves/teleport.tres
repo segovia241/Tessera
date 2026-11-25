@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3 uid="uid://dfnss1cfpscu8"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_07rgj"]
+[ext_resource type="Script" uid="uid://hwoa785mp28u" path="res://addons/tessera_battle/showdown/dex/moves/teleport.gd" id="2_1k0jd"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_0flnm"]
+[ext_resource type="Resource" uid="uid://b0hvavg5d4c3w" path="res://addons/tessera_battle/showdown/dex_data/types/psychic.tres" id="4_hjkx2"]
+
+[resource]
+script = ExtResource("2_1k0jd")
+type = ExtResource("4_hjkx2")
+accuracy = 0
+always_hits = true
+pp = 20
+priority = -6
+target = "self"
+flags = PackedStringArray("metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+self_switch = "true"
+z_move_effect = "heal"
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"teleport"
+name = "Teleport"
+num = 100
+extra = {
+"contestType": "Cool"
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "selfSwitch", "target", "type", "zMove", "contestType")

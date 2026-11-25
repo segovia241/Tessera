@@ -1,0 +1,12 @@
+[gd_resource type="Resource" format=3 uid="uid://c863481ngs1ku"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_nxbcw"]
+[ext_resource type="Script" uid="uid://dyqlpi3cayxwu" path="res://addons/tessera_battle/showdown/dex/conditions/twoturnmove.gd" id="2_oy3ds"]
+
+[resource]
+script = ExtResource("2_oy3ds")
+duration = 2
+pending_callbacks = PackedStringArray()
+id = &"twoturnmove"
+name = "twoturnmove"
+raw_keys = PackedStringArray("name", "duration")

@@ -1,0 +1,126 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dru56hmn87wjt"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_8x6kh"]
+[ext_resource type="Resource" uid="uid://iru23qo7egtc" path="res://addons/tessera_battle/showdown/dex_data/abilities/intimidate.tres" id="2_kobxx"]
+[ext_resource type="Resource" uid="uid://d2ris8rkblan5" path="res://addons/tessera_battle/showdown/dex_data/abilities/flashfire.tres" id="3_hahqb"]
+[ext_resource type="Resource" uid="uid://bplvk40eghuvn" path="res://addons/tessera_battle/showdown/dex_data/abilities/rockhead.tres" id="4_j0ptu"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="5_0458v"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="6_si6fo"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="7_uqmar"]
+[ext_resource type="Resource" uid="uid://bwj8n2aq2gqol" path="res://addons/tessera_battle/showdown/dex_data/types/fire.tres" id="8_vrwiu"]
+[ext_resource type="Resource" uid="uid://cq8yjojf4ydts" path="res://addons/tessera_battle/showdown/dex_data/types/rock.tres" id="9_b63xa"]
+
+[resource]
+script = ExtResource("6_si6fo")
+types = Array[ExtResource("7_uqmar")]([ExtResource("8_vrwiu"), ExtResource("9_b63xa")])
+base_stats = Dictionary[String, int]({
+"atk": 115,
+"def": 80,
+"hp": 95,
+"spa": 95,
+"spd": 80,
+"spe": 90
+})
+abilities = Dictionary[String, ExtResource("1_8x6kh")]({
+"0": ExtResource("2_kobxx"),
+"1": ExtResource("3_hahqb"),
+"H": ExtResource("4_j0ptu")
+})
+weight_kg = 168.0
+height_m = 2.0
+color = "Brown"
+gender_ratio = Dictionary[String, float]({
+"F": 0.25,
+"M": 0.75
+})
+egg_groups = PackedStringArray("Field")
+tags = PackedStringArray()
+base_species = "Arcanine"
+forme = "Hisui"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Growlithe-Hisui"
+evos = PackedStringArray()
+evo_type = "useItem"
+evo_item = "Fire Stone"
+tier = "UU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"aerialace": PackedStringArray("9M"),
+&"agility": PackedStringArray("9M", "9L1"),
+&"bite": PackedStringArray("9L1"),
+&"bodyslam": PackedStringArray("9M"),
+&"bulldoze": PackedStringArray("9M"),
+&"closecombat": PackedStringArray("9M"),
+&"crunch": PackedStringArray("9M", "9L1"),
+&"dig": PackedStringArray("9M"),
+&"doubleedge": PackedStringArray("9M"),
+&"dragonpulse": PackedStringArray("9M"),
+&"ember": PackedStringArray("9L1"),
+&"endure": PackedStringArray("9M"),
+&"extremespeed": PackedStringArray("9L0"),
+&"facade": PackedStringArray("9M"),
+&"fireblast": PackedStringArray("9M"),
+&"firefang": PackedStringArray("9M", "9L1"),
+&"firespin": PackedStringArray("9M"),
+&"flamecharge": PackedStringArray("9M"),
+&"flamethrower": PackedStringArray("9M", "9L5"),
+&"flamewheel": PackedStringArray("9L1"),
+&"flareblitz": PackedStringArray("9M", "9L1"),
+&"gigaimpact": PackedStringArray("9M"),
+&"heatcrash": PackedStringArray("9M"),
+&"heatwave": PackedStringArray("9M"),
+&"helpinghand": PackedStringArray("9M", "9L1"),
+&"howl": PackedStringArray("9L1"),
+&"hyperbeam": PackedStringArray("9M"),
+&"hypervoice": PackedStringArray("9M"),
+&"ironhead": PackedStringArray("9M"),
+&"leer": PackedStringArray("9L1"),
+&"outrage": PackedStringArray("9M"),
+&"overheat": PackedStringArray("9M"),
+&"powergem": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"psychicfangs": PackedStringArray("9M"),
+&"ragingfury": PackedStringArray("9L64"),
+&"rest": PackedStringArray("9M"),
+&"retaliate": PackedStringArray("9L1"),
+&"reversal": PackedStringArray("9M", "9L1"),
+&"roar": PackedStringArray("9M", "9L1"),
+&"rockblast": PackedStringArray("9M"),
+&"rockslide": PackedStringArray("9M", "9L1"),
+&"rockthrow": PackedStringArray("9L1"),
+&"rocktomb": PackedStringArray("9M"),
+&"sandstorm": PackedStringArray("9M"),
+&"scaryface": PackedStringArray("9M"),
+&"scorchingsands": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"smackdown": PackedStringArray("9M"),
+&"smartstrike": PackedStringArray("9M"),
+&"snarl": PackedStringArray("9M"),
+&"solarbeam": PackedStringArray("9M"),
+&"stealthrock": PackedStringArray("9M"),
+&"stoneedge": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"sunnyday": PackedStringArray("9M"),
+&"takedown": PackedStringArray("9M", "9L1"),
+&"temperflare": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M"),
+&"thunderfang": PackedStringArray("9M"),
+&"wildcharge": PackedStringArray("9M"),
+&"willowisp": PackedStringArray("9M")
+})
+pokemon_go = {
+"encounters": ["wild"]
+}
+pending_callbacks = PackedStringArray()
+id = &"arcaninehisui"
+name = "Arcanine-Hisui"
+num = 59
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups")

@@ -1,0 +1,37 @@
+[gd_resource type="Resource" format=3 uid="uid://ctjnhjkq567ot"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_1ctyw"]
+[ext_resource type="Script" uid="uid://c2p078mau4g7n" path="res://addons/tessera_battle/showdown/dex/moves/thousandarrows.gd" id="2_62cde"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_yxucq"]
+[ext_resource type="Resource" uid="uid://dvaw3x76rd70d" path="res://addons/tessera_battle/showdown/dex_data/types/ground.tres" id="4_5ll21"]
+
+[resource]
+script = ExtResource("2_62cde")
+type = ExtResource("4_5ll21")
+category = "Physical"
+base_power = 90
+pp = 10
+target = "allAdjacentFoes"
+flags = PackedStringArray("protect", "mirror", "nonsky")
+volatile_status = "smackdown"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 180
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"thousandarrows"
+name = "Thousand Arrows"
+num = 614
+is_nonstandard = "Past"
+extra = {
+"contestType": "Beautiful",
+"ignoreImmunity": {
+"Ground": true
+}
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "nonsky")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "volatileStatus", "ignoreImmunity", "target", "type", "zMove", "contestType")

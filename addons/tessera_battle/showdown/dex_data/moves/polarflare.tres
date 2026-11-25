@@ -1,0 +1,39 @@
+[gd_resource type="Resource" format=3 uid="uid://wkokrcloep0i"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_idjeh"]
+[ext_resource type="Script" uid="uid://fsmeutfoci6r" path="res://addons/tessera_battle/showdown/dex/moves/polarflare.gd" id="2_xfrsa"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_255mv"]
+[ext_resource type="Resource" uid="uid://bwj8n2aq2gqol" path="res://addons/tessera_battle/showdown/dex_data/types/fire.tres" id="4_25ege"]
+
+[sub_resource type="Resource" id="Resource_jxshl"]
+script = ExtResource("3_255mv")
+chance = 10
+status = "frz"
+
+[resource]
+script = ExtResource("2_xfrsa")
+type = ExtResource("4_25ege")
+category = "Special"
+base_power = 75
+pp = 10
+target = "allAdjacentFoes"
+flags = PackedStringArray("protect", "mirror", "defrost", "nosketch")
+secondaries = Array[ExtResource("3_255mv")]([SubResource("Resource_jxshl")])
+single_secondary = true
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"polarflare"
+name = "Polar Flare"
+num = -3
+is_nonstandard = "CAP"
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "defrost", "nosketch"),
+"secondary": PackedStringArray("chance", "status")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

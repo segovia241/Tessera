@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3 uid="uid://ly5yx1v0hqgn"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_ssut2"]
+[ext_resource type="Script" uid="uid://c842lmli0umed" path="res://addons/tessera_battle/showdown/dex/conditions/gem.gd" id="2_pube8"]
+
+[resource]
+script = ExtResource("2_pube8")
+duration = 1
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 14
+})
+pending_callbacks = PackedStringArray()
+id = &"gem"
+name = "gem"
+extra = {
+"affectsFainted": true
+}
+raw_keys = PackedStringArray("name", "duration", "affectsFainted", "onBasePowerPriority")

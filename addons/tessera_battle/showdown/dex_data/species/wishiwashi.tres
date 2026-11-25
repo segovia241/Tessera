@@ -1,0 +1,100 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dx4e8a43bud7p"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_qeqs3"]
+[ext_resource type="Resource" uid="uid://d2aog3su458ut" path="res://addons/tessera_battle/showdown/dex_data/abilities/schooling.tres" id="2_vs6qk"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_jqlhs"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_dh2fs"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_jibk0"]
+[ext_resource type="Resource" uid="uid://w8kyict6fhp0" path="res://addons/tessera_battle/showdown/dex_data/types/water.tres" id="6_0gr75"]
+
+[resource]
+script = ExtResource("4_dh2fs")
+types = Array[ExtResource("5_jibk0")]([ExtResource("6_0gr75")])
+base_stats = Dictionary[String, int]({
+"atk": 20,
+"def": 20,
+"hp": 45,
+"spa": 25,
+"spd": 25,
+"spe": 40
+})
+abilities = Dictionary[String, ExtResource("1_qeqs3")]({
+"0": ExtResource("2_vs6qk")
+})
+weight_kg = 0.3
+height_m = 0.2
+color = "Blue"
+egg_groups = PackedStringArray("Water 2")
+tags = PackedStringArray()
+base_forme = "Solo"
+other_formes = PackedStringArray("Wishiwashi-School")
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"aquaring": PackedStringArray("8L36", "7L17"),
+&"aquatail": PackedStringArray("8L32", "7T", "7L38"),
+&"attract": PackedStringArray("8M", "7M"),
+&"beatup": PackedStringArray("8M", "8L8", "7L33"),
+&"brine": PackedStringArray("8M", "8L12", "7L14"),
+&"bulldoze": PackedStringArray("8M", "7M"),
+&"confide": PackedStringArray("7M"),
+&"covet": PackedStringArray("7T"),
+&"dive": PackedStringArray("8M", "8L20", "7L30"),
+&"doubleedge": PackedStringArray("8L48", "7L41"),
+&"doubleteam": PackedStringArray("7M"),
+&"earthquake": PackedStringArray("8M", "7M"),
+&"endeavor": PackedStringArray("8L40", "7T", "7L49"),
+&"endure": PackedStringArray("8M"),
+&"facade": PackedStringArray("8M", "7M"),
+&"feintattack": PackedStringArray("7L9"),
+&"flipturn": PackedStringArray("8T"),
+&"frustration": PackedStringArray("7M"),
+&"growl": PackedStringArray("8L1", "7L1"),
+&"hail": PackedStringArray("8M", "7M"),
+&"helpinghand": PackedStringArray("8M", "8L4", "7T", "7L6"),
+&"hiddenpower": PackedStringArray("7M"),
+&"hydropump": PackedStringArray("8M", "8L44", "7L54"),
+&"icebeam": PackedStringArray("8M", "7M"),
+&"irontail": PackedStringArray("8M", "7T"),
+&"liquidation": PackedStringArray("8M"),
+&"mist": PackedStringArray("8E", "7E"),
+&"muddywater": PackedStringArray("8M", "7E"),
+&"mudshot": PackedStringArray("8M"),
+&"protect": PackedStringArray("8M", "7M"),
+&"raindance": PackedStringArray("8M", "7M"),
+&"rest": PackedStringArray("8M", "7M"),
+&"return": PackedStringArray("7M"),
+&"round": PackedStringArray("8M", "7M"),
+&"scald": PackedStringArray("8M", "7M"),
+&"scaleshot": PackedStringArray("8T"),
+&"sleeptalk": PackedStringArray("8M", "7M"),
+&"snore": PackedStringArray("8M", "7T"),
+&"soak": PackedStringArray("8L24", "7L46"),
+&"substitute": PackedStringArray("8M", "7M"),
+&"surf": PackedStringArray("8M", "7M"),
+&"swagger": PackedStringArray("7M"),
+&"takedown": PackedStringArray("8E", "7L25"),
+&"tearfullook": PackedStringArray("8L16", "7L22"),
+&"toxic": PackedStringArray("7M"),
+&"uproar": PackedStringArray("8M", "8L28"),
+&"uturn": PackedStringArray("8M", "7M"),
+&"waterfall": PackedStringArray("8M", "7M"),
+&"watergun": PackedStringArray("8L1", "7L1"),
+&"waterpulse": PackedStringArray("8E", "7T", "7E"),
+&"watersport": PackedStringArray("7E"),
+&"whirlpool": PackedStringArray("8M", "7E")
+})
+pending_callbacks = PackedStringArray()
+id = &"wishiwashi"
+name = "Wishiwashi"
+num = 746
+is_nonstandard = "Past"
+extra = {
+"formeOrder": ["Wishiwashi", "Wishiwashi-School"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "otherFormes", "formeOrder")

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://dy0cmy1tcjj1w"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_5exn7"]
+[ext_resource type="Script" uid="uid://6oe2rfq7ef55" path="res://addons/tessera_battle/showdown/dex/items/eelektrossite.gd" id="2_r0auy"]
+
+[resource]
+script = ExtResource("2_r0auy")
+mega_stone = Dictionary[String, String]({
+"Eelektross": "Eelektross-Mega"
+})
+item_user = PackedStringArray("Eelektross")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"eelektrossite"
+name = "Eelektrossite"
+num = 2573
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 556.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

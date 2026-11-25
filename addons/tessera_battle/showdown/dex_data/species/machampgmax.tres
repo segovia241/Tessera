@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://criuedpr3hr4m"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_u2j4x"]
+[ext_resource type="Resource" uid="uid://d3btnd5atyexe" path="res://addons/tessera_battle/showdown/dex_data/abilities/guts.tres" id="2_ee0il"]
+[ext_resource type="Resource" uid="uid://kg32fahrdruw" path="res://addons/tessera_battle/showdown/dex_data/abilities/noguard.tres" id="3_plp1m"]
+[ext_resource type="Resource" uid="uid://ddiv6wq5u5gn6" path="res://addons/tessera_battle/showdown/dex_data/abilities/steadfast.tres" id="4_eeqp8"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="5_1i887"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="6_cehg4"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="7_ts24f"]
+[ext_resource type="Resource" uid="uid://sowapgscpsoy" path="res://addons/tessera_battle/showdown/dex_data/types/fighting.tres" id="8_6a0g0"]
+
+[resource]
+script = ExtResource("6_cehg4")
+types = Array[ExtResource("7_ts24f")]([ExtResource("8_6a0g0")])
+base_stats = Dictionary[String, int]({
+"atk": 130,
+"def": 80,
+"hp": 90,
+"spa": 65,
+"spd": 85,
+"spe": 55
+})
+abilities = Dictionary[String, ExtResource("1_u2j4x")]({
+"0": ExtResource("2_ee0il"),
+"1": ExtResource("3_plp1m"),
+"H": ExtResource("4_eeqp8")
+})
+height_m = 25.0
+color = "Gray"
+gender_ratio = Dictionary[String, float]({
+"F": 0.25,
+"M": 0.75
+})
+egg_groups = PackedStringArray("Human-Like")
+tags = PackedStringArray()
+base_species = "Machamp"
+forme = "Gmax"
+other_formes = PackedStringArray()
+changes_from = "Machamp"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"machampgmax"
+name = "Machamp-Gmax"
+num = 68
+is_nonstandard = "Past"
+extra = {
+"placeholderFor": "Machamp"
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom", "placeholderFor")

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://u5x6hr4j60gy"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_aa7j0"]
+[ext_resource type="Script" uid="uid://q48x3k2j5ydl" path="res://addons/tessera_battle/showdown/dex/items/cobaberry.gd" id="2_1b0cv"]
+
+[resource]
+script = ExtResource("2_1b0cv")
+is_berry = true
+natural_gift_power = 80
+natural_gift_type = "Flying"
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"cobaberry"
+name = "Coba Berry"
+num = 192
+gen = 4
+extra = {
+"spritenum": 76.0
+}
+key_order = {
+"naturalGift": PackedStringArray("basePower", "type")
+}
+raw_keys = PackedStringArray("name", "spritenum", "isBerry", "naturalGift", "num", "gen")

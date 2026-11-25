@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://hq77c3fl7cr6"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_3mcgg"]
+[ext_resource type="Script" uid="uid://cmxn6moexl1st" path="res://addons/tessera_battle/showdown/dex/abilities/justified.gd" id="2_xtmrk"]
+
+[resource]
+script = ExtResource("2_xtmrk")
+rating = 2.5
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"justified"
+name = "Justified"
+num = 154
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

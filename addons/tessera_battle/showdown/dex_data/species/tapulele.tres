@@ -1,0 +1,142 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dldxe4ba73iuy"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_v1yxt"]
+[ext_resource type="Resource" uid="uid://dmi6ccuhm8h7x" path="res://addons/tessera_battle/showdown/dex_data/abilities/psychicsurge.tres" id="2_84wv0"]
+[ext_resource type="Resource" uid="uid://btsjriaigplhs" path="res://addons/tessera_battle/showdown/dex_data/abilities/telepathy.tres" id="3_ohagq"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="4_raqki"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="5_uev0n"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="6_djgnk"]
+[ext_resource type="Resource" uid="uid://b0hvavg5d4c3w" path="res://addons/tessera_battle/showdown/dex_data/types/psychic.tres" id="7_6xiht"]
+[ext_resource type="Resource" uid="uid://ca1prwjiiaeye" path="res://addons/tessera_battle/showdown/dex_data/types/fairy.tres" id="8_ulee6"]
+
+[resource]
+script = ExtResource("5_uev0n")
+types = Array[ExtResource("6_djgnk")]([ExtResource("7_6xiht"), ExtResource("8_ulee6")])
+base_stats = Dictionary[String, int]({
+"atk": 85,
+"def": 75,
+"hp": 70,
+"spa": 130,
+"spd": 115,
+"spe": 95
+})
+abilities = Dictionary[String, ExtResource("1_v1yxt")]({
+"0": ExtResource("2_84wv0"),
+"H": ExtResource("3_ohagq")
+})
+weight_kg = 18.6
+height_m = 1.2
+color = "Pink"
+gender = "N"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Sub-Legendary")
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "OU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"allyswitch": PackedStringArray("8M", "7T"),
+&"aromatherapy": PackedStringArray("8L10", "7L1"),
+&"aromaticmist": PackedStringArray("8L30", "7L1"),
+&"astonish": PackedStringArray("8L1", "7L1"),
+&"calmmind": PackedStringArray("8M", "7M"),
+&"chargebeam": PackedStringArray("7M"),
+&"charm": PackedStringArray("8M", "8S2"),
+&"confide": PackedStringArray("7M"),
+&"confusion": PackedStringArray("8L1", "7L1"),
+&"dazzlinggleam": PackedStringArray("8M", "7M"),
+&"doubleteam": PackedStringArray("7M"),
+&"drainingkiss": PackedStringArray("8M", "8L15", "7L1"),
+&"echoedvoice": PackedStringArray("7M"),
+&"endure": PackedStringArray("8M"),
+&"energyball": PackedStringArray("8M", "7M"),
+&"extrasensory": PackedStringArray("8L40", "7L48", "7S0", "7S1"),
+&"facade": PackedStringArray("8M", "7M"),
+&"flatter": PackedStringArray("8L25", "7L53", "7S0", "7S1"),
+&"fling": PackedStringArray("8M", "7M"),
+&"focusblast": PackedStringArray("8M", "7M"),
+&"frustration": PackedStringArray("7M"),
+&"futuresight": PackedStringArray("8M"),
+&"gigaimpact": PackedStringArray("8M", "7M"),
+&"grassknot": PackedStringArray("8M", "7M"),
+&"gravity": PackedStringArray("7T"),
+&"guardswap": PackedStringArray("8M"),
+&"hiddenpower": PackedStringArray("7M"),
+&"hyperbeam": PackedStringArray("8M", "7M"),
+&"irondefense": PackedStringArray("8M", "7T"),
+&"lightscreen": PackedStringArray("8M", "7M"),
+&"magiccoat": PackedStringArray("7T"),
+&"magicroom": PackedStringArray("8M", "8S2", "7T"),
+&"meanlook": PackedStringArray("8L50", "7L1"),
+&"moonblast": PackedStringArray("8L60", "7L58", "7S0", "7S1"),
+&"naturepower": PackedStringArray("7M"),
+&"naturesmadness": PackedStringArray("8L55", "7L43", "7S0", "7S1"),
+&"playrough": PackedStringArray("8M", "8S2"),
+&"powerswap": PackedStringArray("8M"),
+&"protect": PackedStringArray("8M", "7M"),
+&"psybeam": PackedStringArray("8L20", "7L14"),
+&"psychic": PackedStringArray("8M", "8S2", "7M"),
+&"psychicterrain": PackedStringArray("8M", "8L75", "7L1"),
+&"psychocut": PackedStringArray("8M"),
+&"psychup": PackedStringArray("7M"),
+&"psyshock": PackedStringArray("8M", "8L45", "7M", "7L32"),
+&"psywave": PackedStringArray("7L8"),
+&"reflect": PackedStringArray("8M", "7M"),
+&"rest": PackedStringArray("8M"),
+&"return": PackedStringArray("7M"),
+&"round": PackedStringArray("8M", "7M"),
+&"safeguard": PackedStringArray("8M", "7M"),
+&"shadowball": PackedStringArray("8M", "7M"),
+&"skillswap": PackedStringArray("8M", "8L70", "7T", "7L26"),
+&"sleeptalk": PackedStringArray("8M", "7M"),
+&"snore": PackedStringArray("8M", "7T"),
+&"speedswap": PackedStringArray("8M"),
+&"storedpower": PackedStringArray("8M"),
+&"substitute": PackedStringArray("8M", "7M"),
+&"sunnyday": PackedStringArray("8M", "7M"),
+&"swagger": PackedStringArray("7M"),
+&"sweetscent": PackedStringArray("8L35", "7L20"),
+&"taunt": PackedStringArray("8M", "7M"),
+&"telekinesis": PackedStringArray("7T"),
+&"thief": PackedStringArray("8M", "7M"),
+&"thunder": PackedStringArray("8M", "7M"),
+&"thunderbolt": PackedStringArray("8M", "7M"),
+&"tickle": PackedStringArray("8L65", "7L38"),
+&"torment": PackedStringArray("7M"),
+&"toxic": PackedStringArray("7M"),
+&"withdraw": PackedStringArray("8L5", "7L1"),
+&"wonderroom": PackedStringArray("8M", "7T")
+})
+learnset_data = {
+"eventData": [{
+"generation": 7.0,
+"level": 60.0,
+"moves": ["naturesmadness", "extrasensory", "flatter", "moonblast"]
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["naturesmadness", "extrasensory", "flatter", "moonblast"],
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["psychic", "playrough", "magicroom", "charm"],
+"shiny": 1.0
+}],
+"eventOnly": true
+}
+pokemon_go = {
+"encounters": ["raid"]
+}
+pending_callbacks = PackedStringArray()
+id = &"tapulele"
+name = "Tapu Lele"
+num = 786
+is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

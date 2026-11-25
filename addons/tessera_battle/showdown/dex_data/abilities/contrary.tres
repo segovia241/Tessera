@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://dw7hciqhulau1"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_erchr"]
+[ext_resource type="Script" uid="uid://wi1swho1c3lv" path="res://addons/tessera_battle/showdown/dex/abilities/contrary.gd" id="2_tqvtt"]
+
+[resource]
+script = ExtResource("2_tqvtt")
+rating = 4.5
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"contrary"
+name = "Contrary"
+num = 126
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

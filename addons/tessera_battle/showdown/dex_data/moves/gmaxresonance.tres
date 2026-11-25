@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://w8wyueat77g3"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_ubddo"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_battle/showdown/data/battle_move.gd" id="2_bj20i"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_fj81s"]
+[ext_resource type="Resource" uid="uid://bk6hd2do7uuom" path="res://addons/tessera_battle/showdown/dex_data/types/ice.tres" id="4_ug66v"]
+
+[sub_resource type="Resource" id="Resource_ccw5j"]
+script = ExtResource("3_fj81s")
+side_condition = "auroraveil"
+
+[resource]
+script = ExtResource("2_bj20i")
+type = ExtResource("4_ug66v")
+category = "Physical"
+base_power = 10
+accuracy = 0
+always_hits = true
+target = "adjacentFoe"
+flags = PackedStringArray()
+self_effect = SubResource("Resource_ccw5j")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+is_max = true
+max_pokemon = "Lapras"
+pending_callbacks = PackedStringArray()
+id = &"gmaxresonance"
+name = "G-Max Resonance"
+num = 1000
+is_nonstandard = "Gmax"
+extra = {
+"contestType": "Cool"
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "isMax", "self", "target", "type", "contestType")

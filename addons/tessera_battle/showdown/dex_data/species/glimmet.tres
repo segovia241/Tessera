@@ -1,0 +1,87 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cwg5pd4ovsmd"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_x3128"]
+[ext_resource type="Resource" uid="uid://c10eywwcfpcvy" path="res://addons/tessera_battle/showdown/dex_data/abilities/toxicdebris.tres" id="2_0ik3c"]
+[ext_resource type="Resource" uid="uid://ireyjbw1pews" path="res://addons/tessera_battle/showdown/dex_data/abilities/corrosion.tres" id="3_6f6ru"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="4_yinxe"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="5_qxtty"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="6_ww0sd"]
+[ext_resource type="Resource" uid="uid://cq8yjojf4ydts" path="res://addons/tessera_battle/showdown/dex_data/types/rock.tres" id="7_6dwad"]
+[ext_resource type="Resource" uid="uid://bvsysf6edgi1q" path="res://addons/tessera_battle/showdown/dex_data/types/poison.tres" id="8_fpm22"]
+
+[resource]
+script = ExtResource("5_qxtty")
+types = Array[ExtResource("6_ww0sd")]([ExtResource("7_6dwad"), ExtResource("8_fpm22")])
+base_stats = Dictionary[String, int]({
+"atk": 35,
+"def": 42,
+"hp": 48,
+"spa": 105,
+"spd": 60,
+"spe": 60
+})
+abilities = Dictionary[String, ExtResource("1_x3128")]({
+"0": ExtResource("2_0ik3c"),
+"H": ExtResource("3_6f6ru")
+})
+weight_kg = 8.0
+height_m = 0.7
+color = "Blue"
+egg_groups = PackedStringArray("Mineral")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Glimmora")
+tier = "LC"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acidarmor": PackedStringArray("9L41"),
+&"acidspray": PackedStringArray("9M", "9L7"),
+&"ancientpower": PackedStringArray("9L11"),
+&"confuseray": PackedStringArray("9M"),
+&"dazzlinggleam": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"explosion": PackedStringArray("9E"),
+&"facade": PackedStringArray("9M"),
+&"gunkshot": PackedStringArray("9M"),
+&"harden": PackedStringArray("9L1"),
+&"irondefense": PackedStringArray("9M"),
+&"lightscreen": PackedStringArray("9M"),
+&"memento": PackedStringArray("9E"),
+&"meteorbeam": PackedStringArray("9M"),
+&"mudshot": PackedStringArray("9M"),
+&"powergem": PackedStringArray("9M", "9L37"),
+&"protect": PackedStringArray("9M"),
+&"raindance": PackedStringArray("9M"),
+&"reflect": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"rockblast": PackedStringArray("9M"),
+&"rockpolish": PackedStringArray("9L15"),
+&"rockslide": PackedStringArray("9M", "9L33"),
+&"rockthrow": PackedStringArray("9L1"),
+&"rocktomb": PackedStringArray("9M"),
+&"sandstorm": PackedStringArray("9M", "9L26"),
+&"sandtomb": PackedStringArray("9M"),
+&"selfdestruct": PackedStringArray("9L29"),
+&"sleeptalk": PackedStringArray("9M"),
+&"sludgebomb": PackedStringArray("9M"),
+&"sludgewave": PackedStringArray("9M", "9L46"),
+&"smackdown": PackedStringArray("9M", "9L1"),
+&"spikes": PackedStringArray("9M"),
+&"stealthrock": PackedStringArray("9M", "9L18"),
+&"stoneedge": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"sunnyday": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"toxic": PackedStringArray("9M", "9E"),
+&"toxicspikes": PackedStringArray("9M"),
+&"venoshock": PackedStringArray("9M", "9L22")
+})
+pending_callbacks = PackedStringArray()
+id = &"glimmet"
+name = "Glimmet"
+num = 969
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

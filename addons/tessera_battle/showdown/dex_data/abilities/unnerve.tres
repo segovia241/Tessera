@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://bupcf7l73hylh"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_14g7p"]
+[ext_resource type="Script" uid="uid://ds4g4e57xlr1w" path="res://addons/tessera_battle/showdown/dex/abilities/unnerve.gd" id="2_82qth"]
+
+[resource]
+script = ExtResource("2_82qth")
+rating = 1.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onSwitchInPriority": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"unnerve"
+name = "Unnerve"
+num = 127
+raw_keys = PackedStringArray("onSwitchInPriority", "flags", "name", "rating", "num")

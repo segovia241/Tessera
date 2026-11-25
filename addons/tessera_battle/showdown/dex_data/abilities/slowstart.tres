@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3 uid="uid://b04cs8mp1kc3a"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_sskpb"]
+[ext_resource type="Script" uid="uid://b4kltdgnhkdi8" path="res://addons/tessera_battle/showdown/dex/abilities/slowstart.gd" id="2_tnp68"]
+
+[resource]
+script = ExtResource("2_tnp68")
+rating = -1.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifyAtkPriority": 5,
+&"onResidualOrder": 28,
+&"onResidualSubOrder": 2
+})
+pending_callbacks = PackedStringArray()
+id = &"slowstart"
+name = "Slow Start"
+num = 112
+raw_keys = PackedStringArray("onResidualOrder", "onResidualSubOrder", "onModifyAtkPriority", "flags", "name", "rating", "num")

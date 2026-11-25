@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://61dlfyrpsox4"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_yrf7p"]
+[ext_resource type="Script" uid="uid://b3nugrw60wo3j" path="res://addons/tessera_battle/showdown/dex/items/lansatberry.gd" id="2_0577u"]
+
+[resource]
+script = ExtResource("2_0577u")
+is_berry = true
+natural_gift_power = 100
+natural_gift_type = "Flying"
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"lansatberry"
+name = "Lansat Berry"
+num = 206
+gen = 3
+extra = {
+"spritenum": 238.0
+}
+key_order = {
+"naturalGift": PackedStringArray("basePower", "type")
+}
+raw_keys = PackedStringArray("name", "spritenum", "isBerry", "naturalGift", "num", "gen")

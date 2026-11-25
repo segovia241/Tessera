@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dvpdahkokfbv0"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_4odwm"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_battle/showdown/data/battle_move.gd" id="2_aswnr"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_7ha3f"]
+[ext_resource type="Resource" uid="uid://l3a2mns5bpd1" path="res://addons/tessera_battle/showdown/dex_data/types/normal.tres" id="4_74w7m"]
+
+[resource]
+script = ExtResource("2_aswnr")
+type = ExtResource("4_74w7m")
+category = "Physical"
+base_power = 18
+accuracy = 85
+pp = 15
+flags = PackedStringArray("contact", "protect", "mirror", "punch", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array(2, 5)
+max_move_power = 100
+pending_callbacks = PackedStringArray()
+id = &"cometpunch"
+name = "Comet Punch"
+num = 4
+is_nonstandard = "Past"
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "punch", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "multihit", "target", "type", "maxMove", "contestType")

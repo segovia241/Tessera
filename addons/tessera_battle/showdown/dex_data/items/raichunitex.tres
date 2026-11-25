@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://b4m5vrx853o12"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_56yjb"]
+[ext_resource type="Script" uid="uid://dgphlqadk4hwf" path="res://addons/tessera_battle/showdown/dex/items/raichunitex.gd" id="2_xdg8y"]
+
+[resource]
+script = ExtResource("2_xdg8y")
+mega_stone = Dictionary[String, String]({
+"Raichu": "Raichu-Mega-X"
+})
+item_user = PackedStringArray("Raichu")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"raichunitex"
+name = "Raichunite X"
+num = 2635
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 496.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

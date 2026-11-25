@@ -1,0 +1,126 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://4el15n4s66bi"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_w1m71"]
+[ext_resource type="Resource" uid="uid://cv2qt1ocggs0n" path="res://addons/tessera_battle/showdown/dex_data/abilities/strongjaw.tres" id="2_nn6rh"]
+[ext_resource type="Resource" uid="uid://dkayd14aqcut5" path="res://addons/tessera_battle/showdown/dex_data/abilities/shellarmor.tres" id="3_agbhn"]
+[ext_resource type="Resource" uid="uid://brq3xyq8xn1av" path="res://addons/tessera_battle/showdown/dex_data/abilities/swiftswim.tres" id="4_bnwdh"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="5_dx4jg"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="6_do0d1"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="7_oprfq"]
+[ext_resource type="Resource" uid="uid://w8kyict6fhp0" path="res://addons/tessera_battle/showdown/dex_data/types/water.tres" id="8_touc7"]
+[ext_resource type="Resource" uid="uid://cq8yjojf4ydts" path="res://addons/tessera_battle/showdown/dex_data/types/rock.tres" id="9_0f8eo"]
+
+[resource]
+script = ExtResource("6_do0d1")
+types = Array[ExtResource("7_oprfq")]([ExtResource("8_touc7"), ExtResource("9_0f8eo")])
+base_stats = Dictionary[String, int]({
+"atk": 115,
+"def": 90,
+"hp": 90,
+"spa": 48,
+"spd": 68,
+"spe": 74
+})
+abilities = Dictionary[String, ExtResource("1_w1m71")]({
+"0": ExtResource("2_nn6rh"),
+"1": ExtResource("3_agbhn"),
+"H": ExtResource("4_bnwdh")
+})
+weight_kg = 115.5
+height_m = 1.0
+color = "Green"
+egg_groups = PackedStringArray("Monster", "Water 1")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+can_gigantamax = "G-Max Stonesurge"
+prevo = "Chewtle"
+evos = PackedStringArray()
+evo_level = 22
+tier = "NUBL"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"assurance": PackedStringArray("8M"),
+&"attract": PackedStringArray("8M"),
+&"bite": PackedStringArray("9L1", "8L1"),
+&"blizzard": PackedStringArray("9M", "8M"),
+&"bodypress": PackedStringArray("9M", "8M"),
+&"bodyslam": PackedStringArray("9M", "9L57", "8M", "8L57"),
+&"bulldoze": PackedStringArray("9M", "8M"),
+&"chillingwater": PackedStringArray("9M"),
+&"counter": PackedStringArray("9L30", "8L30"),
+&"crunch": PackedStringArray("9M", "9L1", "8M", "8L1"),
+&"dig": PackedStringArray("9M", "8M"),
+&"dive": PackedStringArray("8M"),
+&"doubleedge": PackedStringArray("9M"),
+&"dragontail": PackedStringArray("9M"),
+&"earthpower": PackedStringArray("9M", "8M"),
+&"earthquake": PackedStringArray("9M", "8M"),
+&"endure": PackedStringArray("9M", "8M"),
+&"facade": PackedStringArray("9M", "8M"),
+&"falseswipe": PackedStringArray("9M", "8M"),
+&"gigaimpact": PackedStringArray("9M", "8M"),
+&"headbutt": PackedStringArray("9L21", "8L21"),
+&"headsmash": PackedStringArray("9L66", "8L66"),
+&"highhorsepower": PackedStringArray("9M", "8M"),
+&"hydropump": PackedStringArray("9M", "8M"),
+&"hyperbeam": PackedStringArray("9M", "8M"),
+&"icebeam": PackedStringArray("9M", "8M"),
+&"icefang": PackedStringArray("9M", "8M"),
+&"icespinner": PackedStringArray("9M"),
+&"irondefense": PackedStringArray("9M", "8M"),
+&"irontail": PackedStringArray("8M"),
+&"jawlock": PackedStringArray("9L39", "8L39"),
+&"liquidation": PackedStringArray("9M", "9L48", "8M", "8L48"),
+&"megahorn": PackedStringArray("8M"),
+&"meteorbeam": PackedStringArray("9M", "8T"),
+&"muddywater": PackedStringArray("9M", "8M"),
+&"mudshot": PackedStringArray("9M", "8M"),
+&"payback": PackedStringArray("8M"),
+&"poisonjab": PackedStringArray("9M", "8M"),
+&"protect": PackedStringArray("9M", "9L1", "8M", "8L1"),
+&"raindance": PackedStringArray("9M", "8M"),
+&"razorshell": PackedStringArray("9L1", "8M", "8L1"),
+&"rest": PackedStringArray("9M", "8M"),
+&"revenge": PackedStringArray("8M"),
+&"rockblast": PackedStringArray("9M", "8M"),
+&"rockpolish": PackedStringArray("9L1", "8L1"),
+&"rockslide": PackedStringArray("9M", "8M"),
+&"rocktomb": PackedStringArray("9M", "9L0", "8M", "8L0"),
+&"round": PackedStringArray("8M"),
+&"sandstorm": PackedStringArray("9M", "8M"),
+&"sandtomb": PackedStringArray("9M", "8M"),
+&"scald": PackedStringArray("8M"),
+&"scaleshot": PackedStringArray("8T"),
+&"scaryface": PackedStringArray("9M", "8M"),
+&"skittersmack": PackedStringArray("9M", "8T"),
+&"sleeptalk": PackedStringArray("9M", "8M"),
+&"smartstrike": PackedStringArray("9M", "8M"),
+&"snore": PackedStringArray("8M"),
+&"stealthrock": PackedStringArray("9M", "8M"),
+&"stompingtantrum": PackedStringArray("9M", "8M"),
+&"stoneedge": PackedStringArray("9M", "8M"),
+&"substitute": PackedStringArray("9M", "8M"),
+&"superfang": PackedStringArray("9M"),
+&"superpower": PackedStringArray("8M"),
+&"surf": PackedStringArray("9M", "8M"),
+&"swordsdance": PackedStringArray("9M", "8M"),
+&"tackle": PackedStringArray("9L1", "8L1"),
+&"takedown": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"throatchop": PackedStringArray("9M", "8M"),
+&"waterfall": PackedStringArray("9M", "8M"),
+&"watergun": PackedStringArray("9L1", "8L1"),
+&"waterpulse": PackedStringArray("9M"),
+&"whirlpool": PackedStringArray("9M", "8M")
+})
+pending_callbacks = PackedStringArray()
+id = &"drednaw"
+name = "Drednaw"
+num = 834
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "canGigantamax")

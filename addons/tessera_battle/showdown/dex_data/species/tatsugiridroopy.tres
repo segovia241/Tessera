@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dck4sfy7wadth"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_w1cv4"]
+[ext_resource type="Resource" uid="uid://btljdj1gyfnc8" path="res://addons/tessera_battle/showdown/dex_data/abilities/commander.tres" id="2_hdjdn"]
+[ext_resource type="Resource" uid="uid://cvgmplm7t5fhk" path="res://addons/tessera_battle/showdown/dex_data/abilities/stormdrain.tres" id="3_yruo0"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="4_7upls"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="5_xujn4"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="6_5pg2t"]
+[ext_resource type="Resource" uid="uid://cjn3vc6m66oge" path="res://addons/tessera_battle/showdown/dex_data/types/dragon.tres" id="7_w58qa"]
+[ext_resource type="Resource" uid="uid://w8kyict6fhp0" path="res://addons/tessera_battle/showdown/dex_data/types/water.tres" id="8_yp3p6"]
+
+[resource]
+script = ExtResource("5_xujn4")
+types = Array[ExtResource("6_5pg2t")]([ExtResource("7_w58qa"), ExtResource("8_yp3p6")])
+base_stats = Dictionary[String, int]({
+"atk": 50,
+"def": 60,
+"hp": 68,
+"spa": 120,
+"spd": 95,
+"spe": 82
+})
+abilities = Dictionary[String, ExtResource("1_w1cv4")]({
+"0": ExtResource("2_hdjdn"),
+"H": ExtResource("3_yruo0")
+})
+weight_kg = 8.0
+height_m = 0.3
+color = "Pink"
+egg_groups = PackedStringArray("Water 2")
+tags = PackedStringArray()
+base_species = "Tatsugiri"
+forme = "Droopy"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"tatsugiridroopy"
+name = "Tatsugiri-Droopy"
+num = 978
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

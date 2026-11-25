@@ -1,0 +1,68 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://btdw78yie0j0a"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_e0sr5"]
+[ext_resource type="Resource" uid="uid://djjuhglucfty6" path="res://addons/tessera_battle/showdown/dex_data/abilities/clearbody.tres" id="2_27jim"]
+[ext_resource type="Resource" uid="uid://c16xu8ydmqeih" path="res://addons/tessera_battle/showdown/dex_data/abilities/lightmetal.tres" id="3_aekwl"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="4_hc6s3"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="5_o61gc"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="6_1xciu"]
+[ext_resource type="Resource" uid="uid://csfkh2dk5o424" path="res://addons/tessera_battle/showdown/dex_data/types/steel.tres" id="7_4581p"]
+[ext_resource type="Resource" uid="uid://b0hvavg5d4c3w" path="res://addons/tessera_battle/showdown/dex_data/types/psychic.tres" id="8_krg5y"]
+
+[resource]
+script = ExtResource("5_o61gc")
+types = Array[ExtResource("6_1xciu")]([ExtResource("7_4581p"), ExtResource("8_krg5y")])
+base_stats = Dictionary[String, int]({
+"atk": 55,
+"def": 80,
+"hp": 40,
+"spa": 35,
+"spd": 60,
+"spe": 30
+})
+abilities = Dictionary[String, ExtResource("1_e0sr5")]({
+"0": ExtResource("2_27jim"),
+"H": ExtResource("3_aekwl")
+})
+weight_kg = 95.2
+height_m = 0.6
+color = "Blue"
+gender = "N"
+egg_groups = PackedStringArray("Mineral")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Metang")
+tier = "LC"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"headbutt": PackedStringArray("4T"),
+&"holdback": PackedStringArray("6S0"),
+&"irondefense": PackedStringArray("9M", "8M", "7T", "6T", "6S0", "5T", "4T"),
+&"ironhead": PackedStringArray("9M", "8M", "7T", "6T", "6S0", "5T", "5D", "4T"),
+&"steelbeam": PackedStringArray("9M", "8T"),
+&"tackle": PackedStringArray("9L1", "8L1"),
+&"takedown": PackedStringArray("9M", "7L1", "6L1", "5L1", "5D", "4L1", "3L1"),
+&"terablast": PackedStringArray("9M"),
+&"zenheadbutt": PackedStringArray("9M", "8M", "7T", "6T", "6S0", "5T", "5D", "4T")
+})
+learnset_data = {
+"eventData": [{
+"generation": 6.0,
+"level": 5.0,
+"moves": ["holdback", "ironhead", "zenheadbutt", "irondefense"],
+"pokeball": "cherishball",
+"shiny": true
+}]
+}
+pokemon_go = {
+"encounters": ["wild"]
+}
+pending_callbacks = PackedStringArray()
+id = &"beldum"
+name = "Beldum"
+num = 374
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://ca8aimneytv4p"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_mqv27"]
+[ext_resource type="Script" uid="uid://bvhvl2n8v12mh" path="res://addons/tessera_battle/showdown/dex/abilities/drizzle.gd" id="2_fgwmj"]
+
+[resource]
+script = ExtResource("2_fgwmj")
+rating = 4.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"drizzle"
+name = "Drizzle"
+num = 2
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

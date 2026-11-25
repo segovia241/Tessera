@@ -1,0 +1,25 @@
+[gd_resource type="Resource" format=3 uid="uid://c3jwwfauy3aw8"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_ldsld"]
+[ext_resource type="Script" uid="uid://d8oahsligguq" path="res://addons/tessera_battle/showdown/dex/items/ejectpack.gd" id="2_0y4qs"]
+
+[resource]
+script = ExtResource("2_0y4qs")
+fling = {
+"basePower": 50.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onAnySwitchInPriority": -4,
+&"onResidualOrder": 29
+})
+pending_callbacks = PackedStringArray()
+id = &"ejectpack"
+name = "Eject Pack"
+num = 1119
+gen = 8
+extra = {
+"spritenum": 714.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onAnySwitchInPriority", "onResidualOrder", "num", "gen")

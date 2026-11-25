@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://cb7de5ao71lxr"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_xoucy"]
+[ext_resource type="Script" uid="uid://dehxpcfwdq6m2" path="res://addons/tessera_battle/showdown/dex/items/zeraorite.gd" id="2_n0l0q"]
+
+[resource]
+script = ExtResource("2_n0l0q")
+mega_stone = Dictionary[String, String]({
+"Zeraora": "Zeraora-Mega"
+})
+item_user = PackedStringArray("Zeraora")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"zeraorite"
+name = "Zeraorite"
+num = 2586
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 510.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bnapv1731kaax"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_jeddj"]
+[ext_resource type="Resource" uid="uid://hky7pp6dih3k" path="res://addons/tessera_battle/showdown/dex_data/abilities/voltabsorb.tres" id="2_0oquo"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_bym3w"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_kb5td"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_0djwc"]
+[ext_resource type="Resource" uid="uid://ceg650odm4exf" path="res://addons/tessera_battle/showdown/dex_data/types/electric.tres" id="6_w2555"]
+[ext_resource type="Resource" uid="uid://ciwhwgky17n2c" path="res://addons/tessera_battle/showdown/dex_data/types/flying.tres" id="7_rbwo2"]
+
+[resource]
+script = ExtResource("4_kb5td")
+types = Array[ExtResource("5_0djwc")]([ExtResource("6_w2555"), ExtResource("7_rbwo2")])
+base_stats = Dictionary[String, int]({
+"atk": 105,
+"def": 70,
+"hp": 79,
+"spa": 145,
+"spd": 80,
+"spe": 101
+})
+abilities = Dictionary[String, ExtResource("1_jeddj")]({
+"0": ExtResource("2_0oquo")
+})
+weight_kg = 61.0
+height_m = 3.0
+color = "Blue"
+gender = "M"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray()
+base_species = "Thundurus"
+forme = "Therian"
+other_formes = PackedStringArray()
+changes_from = "Thundurus"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "UU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "UUBL"
+learnset_data = {
+"eventOnly": true
+}
+pending_callbacks = PackedStringArray()
+id = &"thundurustherian"
+name = "Thundurus-Therian"
+num = 642
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom")

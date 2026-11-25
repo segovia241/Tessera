@@ -1,0 +1,38 @@
+[gd_resource type="Resource" format=3 uid="uid://cliamofg3pmvb"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_k0q06"]
+[ext_resource type="Script" uid="uid://cnu5vtnrmfxkm" path="res://addons/tessera_battle/showdown/data/battle_condition.gd" id="2_lssh6"]
+[ext_resource type="Script" uid="uid://dixwr12bec670" path="res://addons/tessera_battle/showdown/dex/moves/tarshot.gd" id="3_q65bg"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="4_c1173"]
+[ext_resource type="Resource" uid="uid://cq8yjojf4ydts" path="res://addons/tessera_battle/showdown/dex_data/types/rock.tres" id="5_e5myc"]
+
+[sub_resource type="Resource" id="Resource_qp6kp"]
+script = ExtResource("2_lssh6")
+event_priorities = Dictionary[StringName, int]({
+&"onEffectivenessPriority": -2
+})
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("onEffectivenessPriority")
+
+[resource]
+script = ExtResource("3_q65bg")
+type = ExtResource("5_e5myc")
+pp = 15
+flags = PackedStringArray("protect", "reflectable", "mirror", "metronome")
+boosts = Dictionary[String, int]({
+"spe": -1
+})
+volatile_status = "tarshot"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_qp6kp")
+pending_callbacks = PackedStringArray()
+id = &"tarshot"
+name = "Tar Shot"
+num = 749
+key_order = {
+"flags": PackedStringArray("protect", "reflectable", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "volatileStatus", "condition", "boosts", "target", "type")

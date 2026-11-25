@@ -1,0 +1,34 @@
+[gd_resource type="Resource" format=3 uid="uid://cqoukss3rsob7"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_lahng"]
+[ext_resource type="Script" uid="uid://ufbbx6l5nogs" path="res://addons/tessera_battle/showdown/dex/moves/infernalparade.gd" id="2_5dx7x"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_xkd8p"]
+[ext_resource type="Resource" uid="uid://3dxosc4orqvr" path="res://addons/tessera_battle/showdown/dex_data/types/ghost.tres" id="4_rmh8a"]
+
+[sub_resource type="Resource" id="Resource_f7wna"]
+script = ExtResource("3_xkd8p")
+chance = 30
+status = "brn"
+
+[resource]
+script = ExtResource("2_5dx7x")
+type = ExtResource("4_rmh8a")
+category = "Special"
+base_power = 60
+pp = 15
+flags = PackedStringArray("protect", "mirror", "metronome")
+secondaries = Array[ExtResource("3_xkd8p")]([SubResource("Resource_f7wna")])
+single_secondary = true
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"infernalparade"
+name = "Infernal Parade"
+num = 844
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "status")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type")

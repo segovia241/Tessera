@@ -1,0 +1,149 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://das6oho7j21p1"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_xgii6"]
+[ext_resource type="Resource" uid="uid://bplvk40eghuvn" path="res://addons/tessera_battle/showdown/dex_data/abilities/rockhead.tres" id="2_o7lhu"]
+[ext_resource type="Resource" uid="uid://cd6apuu8sfmoy" path="res://addons/tessera_battle/showdown/dex_data/abilities/sturdy.tres" id="3_oo2x2"]
+[ext_resource type="Resource" uid="uid://drxstw8vkdyg4" path="res://addons/tessera_battle/showdown/dex_data/abilities/sandveil.tres" id="4_kcsk3"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="5_2dcux"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="6_dxnac"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="7_e0hjw"]
+[ext_resource type="Resource" uid="uid://cq8yjojf4ydts" path="res://addons/tessera_battle/showdown/dex_data/types/rock.tres" id="8_ljtgn"]
+[ext_resource type="Resource" uid="uid://dvaw3x76rd70d" path="res://addons/tessera_battle/showdown/dex_data/types/ground.tres" id="9_y71xi"]
+
+[resource]
+script = ExtResource("6_dxnac")
+types = Array[ExtResource("7_e0hjw")]([ExtResource("8_ljtgn"), ExtResource("9_y71xi")])
+base_stats = Dictionary[String, int]({
+"atk": 80,
+"def": 100,
+"hp": 40,
+"spa": 30,
+"spd": 30,
+"spe": 20
+})
+abilities = Dictionary[String, ExtResource("1_xgii6")]({
+"0": ExtResource("2_o7lhu"),
+"1": ExtResource("3_oo2x2"),
+"H": ExtResource("4_kcsk3")
+})
+weight_kg = 20.0
+height_m = 0.4
+color = "Brown"
+egg_groups = PackedStringArray("Mineral")
+tags = PackedStringArray()
+other_formes = PackedStringArray("Geodude-Alola")
+required_items = PackedStringArray()
+evos = PackedStringArray("Graveler")
+tier = "LC"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"ancientpower": PackedStringArray("4T"),
+&"attract": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3M"),
+&"autotomize": PackedStringArray("7E", "6E", "5E"),
+&"bide": PackedStringArray("8V", "7V"),
+&"block": PackedStringArray("9E", "7T", "7E", "6T", "6E", "5T", "5E", "4T", "4E", "3E"),
+&"bodyslam": PackedStringArray("9M", "7V", "3T"),
+&"brickbreak": PackedStringArray("9M", "8V", "7M", "6M", "5M", "4M", "3M"),
+&"bulldoze": PackedStringArray("9M", "9L12", "7M", "7L22", "6M", "6L22", "5M", "5L32"),
+&"captivate": PackedStringArray("4M"),
+&"confide": PackedStringArray("7M", "6M"),
+&"counter": PackedStringArray("7V", "3T"),
+&"curse": PackedStringArray("9M", "9E", "7E", "7V", "6E", "5E", "4E"),
+&"defensecurl": PackedStringArray("9L1", "8V", "7L1", "7V", "6L1", "5L1", "5D", "4L1", "3T", "3L1"),
+&"dig": PackedStringArray("9M", "8V", "7V", "6M", "5M", "4M", "3M"),
+&"doubleedge": PackedStringArray("9M", "9L40", "8V", "7L40", "7V", "6L40", "5L46", "4L36", "3T", "3L46"),
+&"doubleteam": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3M"),
+&"dynamicpunch": PackedStringArray("9E", "7V", "3T"),
+&"earthpower": PackedStringArray("9M", "7T", "6T", "5T", "4T"),
+&"earthquake": PackedStringArray("9M", "9L34", "8V", "7M", "7L34", "7V", "6M", "6L34", "5M", "5L39", "4M", "4L29", "3M", "3L36"),
+&"endure": PackedStringArray("9M", "7E", "7V", "6E", "5E", "4M", "3T"),
+&"explosion": PackedStringArray("9L36", "8V", "7M", "7L36", "7V", "6M", "6L36", "5M", "5L43", "4M", "4L32", "3T", "3L41"),
+&"facade": PackedStringArray("9M", "8V", "7M", "6M", "5M", "4M", "3M"),
+&"fireblast": PackedStringArray("9M", "8V", "7M", "7V", "6M", "5M", "4M", "3M"),
+&"firepunch": PackedStringArray("9M", "8V", "7T", "7V", "6T", "5T", "4T", "3T"),
+&"fissure": PackedStringArray("7V"),
+&"flail": PackedStringArray("9E", "7E", "6E", "5E", "4E"),
+&"flamethrower": PackedStringArray("9M", "8V", "7M", "6M", "5M", "4M", "3M"),
+&"fling": PackedStringArray("9M", "7M", "6M", "5M", "4M"),
+&"focuspunch": PackedStringArray("9M", "7T", "7E", "6T", "6E", "5E", "4M", "3M"),
+&"frustration": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3M"),
+&"gyroball": PackedStringArray("9M", "7M", "6M", "5M", "4M"),
+&"hammerarm": PackedStringArray("9E", "7E", "6E", "5E", "4E"),
+&"harden": PackedStringArray("7V"),
+&"headbutt": PackedStringArray("8V", "7V", "4T"),
+&"hiddenpower": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3M"),
+&"highhorsepower": PackedStringArray("9M"),
+&"incinerate": PackedStringArray("6M", "5M"),
+&"irondefense": PackedStringArray("9M", "7T", "6T", "5T"),
+&"magnitude": PackedStringArray("7L12", "7V", "6L12", "5L15", "4L15", "3L16"),
+&"megapunch": PackedStringArray("9M", "9E", "7E", "7V", "6E", "5E", "4E", "3T", "3E"),
+&"metronome": PackedStringArray("9M", "7V", "3T"),
+&"mimic": PackedStringArray("7V", "3T"),
+&"mudshot": PackedStringArray("9M"),
+&"mudslap": PackedStringArray("9M", "7V", "4T", "3T"),
+&"mudsport": PackedStringArray("7L4", "6L4", "5L4", "4L4", "3L6"),
+&"naturalgift": PackedStringArray("4M"),
+&"naturepower": PackedStringArray("7M", "6M"),
+&"poweruppunch": PackedStringArray("6M"),
+&"protect": PackedStringArray("9M", "8V", "7M", "7V", "6M", "5M", "4M", "3M"),
+&"rage": PackedStringArray("7V"),
+&"rest": PackedStringArray("9M", "8V", "7M", "7V", "6M", "5M", "4M", "3M"),
+&"return": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3M"),
+&"rockblast": PackedStringArray("9M", "9L30", "7L30", "6L22", "5L22", "4L25", "3L31"),
+&"rockclimb": PackedStringArray("7E", "6E", "5E", "5D", "4M"),
+&"rockpolish": PackedStringArray("9L6", "7M", "7L6", "6M", "6L6", "5M", "5L8", "4M", "4L8"),
+&"rockslide": PackedStringArray("9M", "8V", "7M", "7V", "6M", "5M", "4M", "4E", "3T", "3E"),
+&"rocksmash": PackedStringArray("7V", "6M", "5M", "4M", "3M"),
+&"rockthrow": PackedStringArray("9L16", "8V", "7L16", "7V", "6L16", "5L11", "4L11", "3L11"),
+&"rocktomb": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
+&"rollout": PackedStringArray("9L10", "7L10", "7V", "6L10", "5L18", "4T", "4L22", "3T", "3L26"),
+&"round": PackedStringArray("7M", "6M", "5M"),
+&"sandattack": PackedStringArray("8V"),
+&"sandstorm": PackedStringArray("9M", "7M", "7V", "6M", "5M", "4M", "3M"),
+&"scaryface": PackedStringArray("9M"),
+&"secretpower": PackedStringArray("6M", "4M", "3M"),
+&"seismictoss": PackedStringArray("8V", "7V", "3T"),
+&"selfdestruct": PackedStringArray("9L24", "8V", "7L24", "7V", "6L24", "5L29", "4L18", "3T", "3L21"),
+&"sleeptalk": PackedStringArray("9M", "7M", "7V", "6M", "5T", "4M", "3T"),
+&"smackdown": PackedStringArray("9M", "9L18", "7M", "7L18", "6M", "6L18", "5M", "5L25"),
+&"snore": PackedStringArray("7T", "7V", "6T", "5T", "4T", "3T"),
+&"stealthrock": PackedStringArray("9M", "9L28", "8V", "7T", "7L28", "6T", "6L28", "5T", "5L36", "5D", "4M"),
+&"stompingtantrum": PackedStringArray("9M"),
+&"stoneedge": PackedStringArray("9M", "9L42", "7M", "7L42", "6M", "6L42", "5M", "5L50", "4M", "4L39"),
+&"strength": PackedStringArray("7V", "6M", "5M", "4M", "3M"),
+&"submission": PackedStringArray("7V"),
+&"substitute": PackedStringArray("9M", "8V", "7M", "7V", "6M", "5M", "4M", "3T"),
+&"suckerpunch": PackedStringArray("4T"),
+&"sunnyday": PackedStringArray("9M", "7M", "7V", "6M", "5M", "4M", "3M"),
+&"superpower": PackedStringArray("8V", "7T", "6T", "5T", "4T"),
+&"swagger": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3T"),
+&"tackle": PackedStringArray("9L1", "8V", "7L1", "7V", "6L1", "5L1", "4L1", "3L1"),
+&"takedown": PackedStringArray("9M", "8V", "7V"),
+&"terablast": PackedStringArray("9M"),
+&"thunderpunch": PackedStringArray("9M", "8V", "7T", "6T", "5T", "4T"),
+&"toxic": PackedStringArray("8V", "7M", "7V", "6M", "5M", "4M", "3M"),
+&"wideguard": PackedStringArray("9E", "7E", "6E")
+})
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 7.0
+}, {
+"generation": 2.0,
+"level": 2.0
+}]
+}
+pokemon_go = {
+"encounters": ["wild"]
+}
+pending_callbacks = PackedStringArray()
+id = &"geodude"
+name = "Geodude"
+num = 74
+extra = {
+"formeOrder": ["Geodude", "Geodude-Alola"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups", "otherFormes", "formeOrder")

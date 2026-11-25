@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://crm1p4dt727ul"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_1lusr"]
+[ext_resource type="Script" uid="uid://cquuuforxwnx1" path="res://addons/tessera_battle/showdown/dex/abilities/synchronize.gd" id="2_o4nim"]
+
+[resource]
+script = ExtResource("2_o4nim")
+rating = 2.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"synchronize"
+name = "Synchronize"
+num = 28
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

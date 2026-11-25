@@ -1,0 +1,152 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cghas27e87vxy"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_040xr"]
+[ext_resource type="Resource" uid="uid://1b220g55owqh" path="res://addons/tessera_battle/showdown/dex_data/abilities/electricsurge.tres" id="2_schc4"]
+[ext_resource type="Resource" uid="uid://btsjriaigplhs" path="res://addons/tessera_battle/showdown/dex_data/abilities/telepathy.tres" id="3_gynyu"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="4_7f83t"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="5_bpktl"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="6_l56fd"]
+[ext_resource type="Resource" uid="uid://ceg650odm4exf" path="res://addons/tessera_battle/showdown/dex_data/types/electric.tres" id="7_6tiq7"]
+[ext_resource type="Resource" uid="uid://ca1prwjiiaeye" path="res://addons/tessera_battle/showdown/dex_data/types/fairy.tres" id="8_ek7sy"]
+
+[resource]
+script = ExtResource("5_bpktl")
+types = Array[ExtResource("6_l56fd")]([ExtResource("7_6tiq7"), ExtResource("8_ek7sy")])
+base_stats = Dictionary[String, int]({
+"atk": 115,
+"def": 85,
+"hp": 70,
+"spa": 95,
+"spd": 75,
+"spe": 130
+})
+abilities = Dictionary[String, ExtResource("1_040xr")]({
+"0": ExtResource("2_schc4"),
+"H": ExtResource("3_gynyu")
+})
+weight_kg = 20.5
+height_m = 1.8
+color = "Yellow"
+gender = "N"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Sub-Legendary")
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "OU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acrobatics": PackedStringArray("8M", "7M"),
+&"aerialace": PackedStringArray("7M"),
+&"agility": PackedStringArray("8M", "8L35", "7L53", "7S0", "7S1"),
+&"assurance": PackedStringArray("8M"),
+&"bravebird": PackedStringArray("8M", "8L65", "8S3", "7L1"),
+&"calmmind": PackedStringArray("8M", "7M"),
+&"charge": PackedStringArray("8L30", "7L26"),
+&"confide": PackedStringArray("7M"),
+&"dazzlinggleam": PackedStringArray("8M", "7M", "7S2"),
+&"defog": PackedStringArray("7T"),
+&"discharge": PackedStringArray("8L45", "7L48", "7S0", "7S1"),
+&"doubleteam": PackedStringArray("7M"),
+&"echoedvoice": PackedStringArray("7M"),
+&"eerieimpulse": PackedStringArray("8M"),
+&"electricterrain": PackedStringArray("8M", "8L75", "7L1"),
+&"electroball": PackedStringArray("8M", "7L58", "7S0", "7S1"),
+&"electroweb": PackedStringArray("8M", "7T"),
+&"endure": PackedStringArray("8M"),
+&"facade": PackedStringArray("8M", "7M"),
+&"fairywind": PackedStringArray("8L10"),
+&"falseswipe": PackedStringArray("8M", "8L15", "7M", "7L1"),
+&"fly": PackedStringArray("8M", "7M"),
+&"frustration": PackedStringArray("7M"),
+&"gigaimpact": PackedStringArray("8M", "7M"),
+&"grassknot": PackedStringArray("8M", "7M"),
+&"hiddenpower": PackedStringArray("7M"),
+&"hyperbeam": PackedStringArray("8M", "7M"),
+&"hypervoice": PackedStringArray("8M", "7T"),
+&"irondefense": PackedStringArray("8M", "7T"),
+&"ironhead": PackedStringArray("8M", "7T"),
+&"lightscreen": PackedStringArray("8M", "7M"),
+&"meanlook": PackedStringArray("8L50", "7L1"),
+&"mirrormove": PackedStringArray("7L38"),
+&"naturepower": PackedStringArray("7M"),
+&"naturesmadness": PackedStringArray("8L55", "7L43", "7S0", "7S1", "7S2"),
+&"powerswap": PackedStringArray("8M", "8L70", "7L1"),
+&"protect": PackedStringArray("8M", "7M"),
+&"psychup": PackedStringArray("7M"),
+&"quickattack": PackedStringArray("8L1", "8S3", "7L1"),
+&"raindance": PackedStringArray("8M", "7M"),
+&"reflect": PackedStringArray("8M", "7M"),
+&"rest": PackedStringArray("8M"),
+&"return": PackedStringArray("7M"),
+&"roar": PackedStringArray("7M"),
+&"roost": PackedStringArray("7M"),
+&"round": PackedStringArray("8M", "7M"),
+&"safeguard": PackedStringArray("8M", "7M"),
+&"screech": PackedStringArray("8M", "8L40", "7L20"),
+&"shockwave": PackedStringArray("8L25", "7T", "7L14"),
+&"skyattack": PackedStringArray("7T"),
+&"skydrop": PackedStringArray("7M"),
+&"sleeptalk": PackedStringArray("8M", "7M"),
+&"snore": PackedStringArray("8M", "7T"),
+&"spark": PackedStringArray("8L20", "7L8"),
+&"steelwing": PackedStringArray("8M", "7M"),
+&"storedpower": PackedStringArray("8M"),
+&"substitute": PackedStringArray("8M", "7M"),
+&"swagger": PackedStringArray("7M"),
+&"swift": PackedStringArray("8M"),
+&"taunt": PackedStringArray("8M", "8S3", "7M"),
+&"telekinesis": PackedStringArray("7T"),
+&"thief": PackedStringArray("8M", "7M"),
+&"thunder": PackedStringArray("8M", "7M"),
+&"thunderbolt": PackedStringArray("8M", "8S3", "7M", "7S2"),
+&"thunderpunch": PackedStringArray("8M", "7T"),
+&"thundershock": PackedStringArray("8L1", "7L1"),
+&"thunderwave": PackedStringArray("8M", "7M"),
+&"torment": PackedStringArray("7M"),
+&"toxic": PackedStringArray("7M"),
+&"uturn": PackedStringArray("8M", "7M"),
+&"voltswitch": PackedStringArray("8M", "7M", "7S2"),
+&"wildcharge": PackedStringArray("8M", "8L60", "7M", "7L32"),
+&"withdraw": PackedStringArray("8L5", "7L1"),
+&"workup": PackedStringArray("8M", "7M")
+})
+learnset_data = {
+"eventData": [{
+"generation": 7.0,
+"level": 60.0,
+"moves": ["naturesmadness", "discharge", "agility", "electroball"]
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["naturesmadness", "discharge", "agility", "electroball"],
+"nature": "Timid",
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["thunderbolt", "dazzlinggleam", "voltswitch", "naturesmadness"],
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["thunderbolt", "quickattack", "bravebird", "taunt"],
+"shiny": 1.0
+}],
+"eventOnly": true
+}
+pokemon_go = {
+"encounters": ["raid"]
+}
+pending_callbacks = PackedStringArray()
+id = &"tapukoko"
+name = "Tapu Koko"
+num = 785
+is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

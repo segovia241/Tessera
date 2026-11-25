@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dowruu2onxbn1"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_y6abv"]
+[ext_resource type="Resource" uid="uid://cwk48if0t1sjv" path="res://addons/tessera_battle/showdown/dex_data/abilities/forecast.tres" id="2_ia0nt"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_hn0m1"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_fjby1"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_hpbu8"]
+[ext_resource type="Resource" uid="uid://bwj8n2aq2gqol" path="res://addons/tessera_battle/showdown/dex_data/types/fire.tres" id="6_rqeq2"]
+
+[resource]
+script = ExtResource("4_fjby1")
+types = Array[ExtResource("5_hpbu8")]([ExtResource("6_rqeq2")])
+base_stats = Dictionary[String, int]({
+"atk": 70,
+"def": 70,
+"hp": 70,
+"spa": 70,
+"spd": 70,
+"spe": 70
+})
+abilities = Dictionary[String, ExtResource("1_y6abv")]({
+"0": ExtResource("2_ia0nt")
+})
+weight_kg = 0.8
+height_m = 0.3
+color = "Red"
+egg_groups = PackedStringArray("Fairy", "Amorphous")
+tags = PackedStringArray()
+base_species = "Castform"
+forme = "Sunny"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+required_ability = "Forecast"
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"castformsunny"
+name = "Castform-Sunny"
+num = 351
+is_nonstandard = "Past"
+extra = {
+"battleOnly": "Castform"
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredAbility", "battleOnly")

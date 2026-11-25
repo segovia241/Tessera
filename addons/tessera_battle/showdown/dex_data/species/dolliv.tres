@@ -1,0 +1,84 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://30tqfnp32weu"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_t0pnf"]
+[ext_resource type="Resource" uid="uid://b27j58y8l1exl" path="res://addons/tessera_battle/showdown/dex_data/abilities/earlybird.tres" id="2_o554b"]
+[ext_resource type="Resource" uid="uid://cei33rtdb6wml" path="res://addons/tessera_battle/showdown/dex_data/abilities/harvest.tres" id="3_divkn"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="4_kpxxh"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="5_a5eev"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="6_1f6ai"]
+[ext_resource type="Resource" uid="uid://ygi7sjc5pkpo" path="res://addons/tessera_battle/showdown/dex_data/types/grass.tres" id="7_tt35c"]
+[ext_resource type="Resource" uid="uid://l3a2mns5bpd1" path="res://addons/tessera_battle/showdown/dex_data/types/normal.tres" id="8_cygcc"]
+
+[resource]
+script = ExtResource("5_a5eev")
+types = Array[ExtResource("6_1f6ai")]([ExtResource("7_tt35c"), ExtResource("8_cygcc")])
+base_stats = Dictionary[String, int]({
+"atk": 53,
+"def": 60,
+"hp": 52,
+"spa": 78,
+"spd": 78,
+"spe": 33
+})
+abilities = Dictionary[String, ExtResource("1_t0pnf")]({
+"0": ExtResource("2_o554b"),
+"H": ExtResource("3_divkn")
+})
+weight_kg = 11.9
+height_m = 0.6
+color = "Green"
+egg_groups = PackedStringArray("Grass")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Smoliv"
+evos = PackedStringArray("Arboliva")
+evo_level = 25
+tier = "NFE"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"absorb": PackedStringArray("9L5"),
+&"bulletseed": PackedStringArray("9M"),
+&"charm": PackedStringArray("9M"),
+&"earthpower": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"energyball": PackedStringArray("9M", "9L34"),
+&"facade": PackedStringArray("9M"),
+&"flail": PackedStringArray("9L16"),
+&"gigadrain": PackedStringArray("9M"),
+&"grassknot": PackedStringArray("9M"),
+&"grassyterrain": PackedStringArray("9M", "9L23"),
+&"growth": PackedStringArray("9L7"),
+&"helpinghand": PackedStringArray("9M", "9L13"),
+&"leafstorm": PackedStringArray("9M"),
+&"leechseed": PackedStringArray("9L37"),
+&"magicalleaf": PackedStringArray("9M"),
+&"megadrain": PackedStringArray("9L20"),
+&"protect": PackedStringArray("9M"),
+&"razorleaf": PackedStringArray("9L10"),
+&"rest": PackedStringArray("9M"),
+&"seedbomb": PackedStringArray("9M", "9L29"),
+&"sleeptalk": PackedStringArray("9M"),
+&"solarbeam": PackedStringArray("9M"),
+&"solarblade": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"sunnyday": PackedStringArray("9M"),
+&"sweetscent": PackedStringArray("9L1"),
+&"swift": PackedStringArray("9M"),
+&"tackle": PackedStringArray("9L1"),
+&"terablast": PackedStringArray("9M"),
+&"terrainpulse": PackedStringArray("9L42"),
+&"trailblaze": PackedStringArray("9M"),
+&"weatherball": PackedStringArray("9M")
+})
+pokemon_go = {
+"encounters": ["wild"]
+}
+pending_callbacks = PackedStringArray()
+id = &"dolliv"
+name = "Dolliv"
+num = 929
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")

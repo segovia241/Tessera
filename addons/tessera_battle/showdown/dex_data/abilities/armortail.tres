@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://bissseunhj3hs"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_hbugx"]
+[ext_resource type="Script" uid="uid://svjyyc7tfslf" path="res://addons/tessera_battle/showdown/dex/abilities/armortail.gd" id="2_06yny"]
+
+[resource]
+script = ExtResource("2_06yny")
+rating = 2.5
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"armortail"
+name = "Armor Tail"
+num = 296
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

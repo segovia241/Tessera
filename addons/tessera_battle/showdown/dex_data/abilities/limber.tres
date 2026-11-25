@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://cyeyxqplkryc0"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_h5k1j"]
+[ext_resource type="Script" uid="uid://m0mw8npidnml" path="res://addons/tessera_battle/showdown/dex/abilities/limber.gd" id="2_wgn5d"]
+
+[resource]
+script = ExtResource("2_wgn5d")
+rating = 2.0
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"limber"
+name = "Limber"
+num = 7
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

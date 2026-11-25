@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://v2lxbr7e35rm"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_d1rrg"]
+[ext_resource type="Script" uid="uid://cwt5eallyk37f" path="res://addons/tessera_battle/showdown/dex/items/shockdrive.gd" id="2_g0ftp"]
+
+[resource]
+script = ExtResource("2_g0ftp")
+item_user = PackedStringArray("Genesect-Shock")
+forced_forme = "Genesect-Shock"
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"shockdrive"
+name = "Shock Drive"
+num = 117
+gen = 5
+is_nonstandard = "Past"
+extra = {
+"onDrive": "Electric",
+"spritenum": 442.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onDrive", "forcedForme", "itemUser", "num", "gen", "isNonstandard")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://c6exwphr0b0rw"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_rluww"]
+[ext_resource type="Script" uid="uid://ch5xj3rglepn3" path="res://addons/tessera_battle/showdown/dex/abilities/chillingneigh.gd" id="2_nc0od"]
+
+[resource]
+script = ExtResource("2_nc0od")
+rating = 3.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"chillingneigh"
+name = "Chilling Neigh"
+num = 264
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

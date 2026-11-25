@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://suggrqjnip2r"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_n5wpo"]
+[ext_resource type="Script" uid="uid://b3ot7adgnhcng" path="res://addons/tessera_battle/showdown/dex/abilities/stench.gd" id="2_pxsfo"]
+
+[resource]
+script = ExtResource("2_pxsfo")
+rating = 0.5
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifyMovePriority": -1
+})
+pending_callbacks = PackedStringArray()
+id = &"stench"
+name = "Stench"
+num = 1
+raw_keys = PackedStringArray("onModifyMovePriority", "flags", "name", "rating", "num")

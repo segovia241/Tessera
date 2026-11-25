@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://b3kslgfpv3hbd"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_5284s"]
+[ext_resource type="Resource" uid="uid://binrj2ypsmqv8" path="res://addons/tessera_battle/showdown/dex_data/abilities/shielddust.tres" id="2_ucpgj"]
+[ext_resource type="Resource" uid="uid://caxlp2qbn0hh" path="res://addons/tessera_battle/showdown/dex_data/abilities/runaway.tres" id="3_q8x3i"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="4_v5548"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="5_w4ab5"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="6_6h8nw"]
+[ext_resource type="Resource" uid="uid://h6ebuoy7kye5" path="res://addons/tessera_battle/showdown/dex_data/types/bug.tres" id="7_n1kjc"]
+
+[resource]
+script = ExtResource("5_w4ab5")
+types = Array[ExtResource("6_6h8nw")]([ExtResource("7_n1kjc")])
+base_stats = Dictionary[String, int]({
+"atk": 30,
+"def": 35,
+"hp": 45,
+"spa": 20,
+"spd": 20,
+"spe": 45
+})
+abilities = Dictionary[String, ExtResource("1_5284s")]({
+"0": ExtResource("2_ucpgj"),
+"H": ExtResource("3_q8x3i")
+})
+weight_kg = 2.9
+height_m = 0.3
+color = "Green"
+egg_groups = PackedStringArray("Bug")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Metapod")
+tier = "Illegal"
+nat_dex_tier = "LC"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"bugbite": PackedStringArray("8L9", "7T", "7L9", "6T", "6L15", "5T", "5L15", "4T", "4L15"),
+&"electroweb": PackedStringArray("8M", "7T", "6T", "5T"),
+&"snore": PackedStringArray("7T", "6T", "5T", "4T"),
+&"stringshot": PackedStringArray("8L1", "8V", "7L1", "7V", "6L1", "5L1", "4T", "4L1", "3L1"),
+&"tackle": PackedStringArray("8L1", "8V", "7L1", "7V", "6L1", "5L1", "4L1", "3L1")
+})
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 3.0
+}, {
+"generation": 2.0,
+"level": 3.0
+}, {
+"generation": 3.0,
+"level": 3.0
+}]
+}
+pokemon_go = {
+"encounters": ["wild"]
+}
+pending_callbacks = PackedStringArray()
+id = &"caterpie"
+name = "Caterpie"
+num = 10
+is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

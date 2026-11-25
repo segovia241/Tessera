@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://nmkroms6bo24"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_m65nu"]
+[ext_resource type="Resource" uid="uid://dvjbjf4fwfa5m" path="res://addons/tessera_battle/showdown/dex_data/abilities/primordialsea.tres" id="2_liuct"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_kcy6p"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_o7jm2"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_jycn5"]
+[ext_resource type="Resource" uid="uid://w8kyict6fhp0" path="res://addons/tessera_battle/showdown/dex_data/types/water.tres" id="6_erh06"]
+
+[resource]
+script = ExtResource("4_o7jm2")
+types = Array[ExtResource("5_jycn5")]([ExtResource("6_erh06")])
+base_stats = Dictionary[String, int]({
+"atk": 150,
+"def": 90,
+"hp": 100,
+"spa": 180,
+"spd": 160,
+"spe": 90
+})
+abilities = Dictionary[String, ExtResource("1_m65nu")]({
+"0": ExtResource("2_liuct")
+})
+weight_kg = 430.0
+height_m = 9.8
+color = "Blue"
+gender = "N"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray()
+base_species = "Kyogre"
+forme = "Primal"
+other_formes = PackedStringArray()
+required_item = "Blue Orb"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "Uber"
+pending_callbacks = PackedStringArray()
+id = &"kyogreprimal"
+name = "Kyogre-Primal"
+num = 382
+is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

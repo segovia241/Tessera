@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://if4rknkhg0c7"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_au3pu"]
+[ext_resource type="Script" uid="uid://curyojipc44ly" path="res://addons/tessera_battle/showdown/dex/abilities/aftermath.gd" id="2_x6kqs"]
+
+[resource]
+script = ExtResource("2_x6kqs")
+rating = 2.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onDamagingHitOrder": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"aftermath"
+name = "Aftermath"
+num = 106
+raw_keys = PackedStringArray("onDamagingHitOrder", "flags", "name", "rating", "num")

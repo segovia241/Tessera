@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3 uid="uid://c5ag6mmhtn026"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_le0wt"]
+[ext_resource type="Script" uid="uid://ccljipnabv604" path="res://addons/tessera_battle/showdown/dex/conditions/brn.gd" id="2_iaa7m"]
+
+[resource]
+script = ExtResource("2_iaa7m")
+effect_type = "Status"
+event_priorities = Dictionary[StringName, int]({
+&"onResidualOrder": 10
+})
+pending_callbacks = PackedStringArray()
+id = &"brn"
+name = "brn"
+raw_keys = PackedStringArray("name", "effectType", "onResidualOrder")

@@ -1,0 +1,50 @@
+[gd_resource type="Resource" format=3 uid="uid://cpnxkddxvfi7p"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_mec7q"]
+[ext_resource type="Script" uid="uid://cnu5vtnrmfxkm" path="res://addons/tessera_battle/showdown/data/battle_condition.gd" id="2_0qyia"]
+[ext_resource type="Script" uid="uid://6uqs4so1tnxs" path="res://addons/tessera_battle/showdown/dex/moves/mistyterrain.gd" id="3_3rtju"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="4_wl5on"]
+[ext_resource type="Resource" uid="uid://ca1prwjiiaeye" path="res://addons/tessera_battle/showdown/dex_data/types/fairy.tres" id="5_fnb3m"]
+
+[sub_resource type="Resource" id="Resource_6uhjm"]
+script = ExtResource("2_0qyia")
+duration = 5
+effect_type = "Terrain"
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 6,
+&"onFieldResidualOrder": 27,
+&"onFieldResidualSubOrder": 7
+})
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("effectType", "duration", "onBasePowerPriority", "onFieldResidualOrder", "onFieldResidualSubOrder")
+
+[resource]
+script = ExtResource("3_3rtju")
+type = ExtResource("5_fnb3m")
+accuracy = 0
+always_hits = true
+pp = 10
+target = "all"
+flags = PackedStringArray("nonsky", "metronome")
+terrain = "mistyterrain"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_6uhjm")
+z_move_boosts = Dictionary[String, int]({
+"spd": 1
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"mistyterrain"
+name = "Misty Terrain"
+num = 581
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"condition": PackedStringArray("effectType", "duration", "onBasePowerPriority", "onFieldResidualOrder", "onFieldResidualSubOrder"),
+"flags": PackedStringArray("nonsky", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "terrain", "condition", "target", "type", "zMove", "contestType")

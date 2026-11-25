@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://capwj16ahtj06"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_mdigo"]
+[ext_resource type="Script" uid="uid://dtnwsjgivp0os" path="res://addons/tessera_battle/showdown/data/battle_item.gd" id="2_s7n7t"]
+
+[resource]
+script = ExtResource("2_s7n7t")
+item_user = PackedStringArray()
+forced_forme = "Arceus-Ground"
+is_z_crystal = true
+z_move_type = "Ground"
+tags = PackedStringArray()
+event_constants = Dictionary[StringName, Variant]({
+&"onTakeItem": false
+})
+pending_callbacks = PackedStringArray()
+id = &"groundiumz"
+name = "Groundium Z"
+num = 784
+gen = 7
+is_nonstandard = "Past"
+extra = {
+"onPlate": "Ground",
+"spritenum": 639.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onPlate", "onTakeItem", "zMove", "zMoveType", "forcedForme", "num", "gen", "isNonstandard")

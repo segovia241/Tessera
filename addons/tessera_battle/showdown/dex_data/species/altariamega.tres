@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://b3swxenq1jshx"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_bhcka"]
+[ext_resource type="Resource" uid="uid://5bkc3ivtosg6" path="res://addons/tessera_battle/showdown/dex_data/abilities/pixilate.tres" id="2_be2bi"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_aqbmd"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_far6r"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_audrq"]
+[ext_resource type="Resource" uid="uid://cjn3vc6m66oge" path="res://addons/tessera_battle/showdown/dex_data/types/dragon.tres" id="6_dptfe"]
+[ext_resource type="Resource" uid="uid://ca1prwjiiaeye" path="res://addons/tessera_battle/showdown/dex_data/types/fairy.tres" id="7_yc8st"]
+
+[resource]
+script = ExtResource("4_far6r")
+types = Array[ExtResource("5_audrq")]([ExtResource("6_dptfe"), ExtResource("7_yc8st")])
+base_stats = Dictionary[String, int]({
+"atk": 110,
+"def": 110,
+"hp": 75,
+"spa": 110,
+"spd": 105,
+"spe": 80
+})
+abilities = Dictionary[String, ExtResource("1_bhcka")]({
+"0": ExtResource("2_be2bi")
+})
+weight_kg = 20.6
+height_m = 1.5
+color = "Blue"
+egg_groups = PackedStringArray("Flying", "Dragon")
+tags = PackedStringArray()
+base_species = "Altaria"
+forme = "Mega"
+other_formes = PackedStringArray()
+required_item = "Altarianite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RUBL"
+pending_callbacks = PackedStringArray()
+id = &"altariamega"
+name = "Altaria-Mega"
+num = 334
+is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

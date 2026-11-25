@@ -1,0 +1,117 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://c6au4bvdr7i4t"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_xucn3"]
+[ext_resource type="Resource" uid="uid://bso5xisww4jrq" path="res://addons/tessera_battle/showdown/dex_data/abilities/thermalexchange.tres" id="2_hqb6l"]
+[ext_resource type="Resource" uid="uid://c4ox5pbaxnynt" path="res://addons/tessera_battle/showdown/dex_data/abilities/icebody.tres" id="3_n02k7"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="4_m01wf"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="5_ptx01"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="6_tgsrf"]
+[ext_resource type="Resource" uid="uid://cjn3vc6m66oge" path="res://addons/tessera_battle/showdown/dex_data/types/dragon.tres" id="7_xsbw4"]
+[ext_resource type="Resource" uid="uid://bk6hd2do7uuom" path="res://addons/tessera_battle/showdown/dex_data/types/ice.tres" id="8_7axsc"]
+
+[resource]
+script = ExtResource("5_ptx01")
+types = Array[ExtResource("6_tgsrf")]([ExtResource("7_xsbw4"), ExtResource("8_7axsc")])
+base_stats = Dictionary[String, int]({
+"atk": 145,
+"def": 92,
+"hp": 115,
+"spa": 75,
+"spd": 86,
+"spe": 87
+})
+abilities = Dictionary[String, ExtResource("1_xucn3")]({
+"0": ExtResource("2_hqb6l"),
+"H": ExtResource("3_n02k7")
+})
+weight_kg = 210.0
+height_m = 2.1
+color = "Blue"
+egg_groups = PackedStringArray("Dragon", "Mineral")
+tags = PackedStringArray()
+other_formes = PackedStringArray("Baxcalibur-Mega")
+required_items = PackedStringArray()
+prevo = "Arctibax"
+evos = PackedStringArray()
+evo_level = 54
+tier = "Uber"
+doubles_tier = "DUU"
+nat_dex_tier = "Uber"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"aerialace": PackedStringArray("9M"),
+&"avalanche": PackedStringArray("9M"),
+&"bite": PackedStringArray("9L24"),
+&"blizzard": PackedStringArray("9M"),
+&"bodypress": PackedStringArray("9M"),
+&"bodyslam": PackedStringArray("9M"),
+&"breakingswipe": PackedStringArray("9M", "9L1"),
+&"brickbreak": PackedStringArray("9M"),
+&"bulldoze": PackedStringArray("9M"),
+&"crunch": PackedStringArray("9M", "9L55"),
+&"dig": PackedStringArray("9M"),
+&"doubleedge": PackedStringArray("9M"),
+&"dracometeor": PackedStringArray("9M"),
+&"dragonbreath": PackedStringArray("9L12"),
+&"dragoncheer": PackedStringArray("9M"),
+&"dragonclaw": PackedStringArray("9M", "9L35"),
+&"dragondance": PackedStringArray("9M"),
+&"dragonpulse": PackedStringArray("9M"),
+&"dragontail": PackedStringArray("9M", "9L1"),
+&"earthquake": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"falseswipe": PackedStringArray("9M"),
+&"focusenergy": PackedStringArray("9L18"),
+&"gigaimpact": PackedStringArray("9M"),
+&"glaiverush": PackedStringArray("9L0", "9S0"),
+&"helpinghand": PackedStringArray("9M"),
+&"highhorsepower": PackedStringArray("9M"),
+&"hyperbeam": PackedStringArray("9M"),
+&"icebeam": PackedStringArray("9M", "9L48"),
+&"icefang": PackedStringArray("9M", "9L29"),
+&"iceshard": PackedStringArray("9L1", "9S0"),
+&"iciclecrash": PackedStringArray("9L62"),
+&"iciclespear": PackedStringArray("9M", "9S0"),
+&"icywind": PackedStringArray("9M", "9L6"),
+&"ironhead": PackedStringArray("9M"),
+&"leer": PackedStringArray("9L1"),
+&"outrage": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"raindance": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"scaleshot": PackedStringArray("9M", "9S0"),
+&"scaryface": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"snowscape": PackedStringArray("9M", "9L1"),
+&"stompingtantrum": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"swordsdance": PackedStringArray("9M"),
+&"tackle": PackedStringArray("9L1"),
+&"takedown": PackedStringArray("9M", "9L42"),
+&"terablast": PackedStringArray("9M"),
+&"thunderfang": PackedStringArray("9M"),
+&"zenheadbutt": PackedStringArray("9M")
+})
+learnset_data = {
+"eventData": [{
+"generation": 9.0,
+"level": 54.0,
+"moves": ["glaiverush", "scaleshot", "iciclespear", "iceshard"],
+"pokeball": "cherishball"
+}]
+}
+pokemon_go = {
+"encounters": ["wild", "noshiny"]
+}
+pending_callbacks = PackedStringArray()
+id = &"baxcalibur"
+name = "Baxcalibur"
+num = 998
+extra = {
+"formeOrder": ["Baxcalibur", "Baxcalibur-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bv5384kuhwf23"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_xsku6"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_battle/showdown/data/battle_move.gd" id="2_r3yls"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_b7045"]
+[ext_resource type="Resource" uid="uid://sowapgscpsoy" path="res://addons/tessera_battle/showdown/dex_data/types/fighting.tres" id="4_ep8ht"]
+
+[sub_resource type="Resource" id="Resource_patxs"]
+script = ExtResource("3_b7045")
+boosts = Dictionary[String, int]({
+"spe": -1
+})
+
+[resource]
+script = ExtResource("2_r3yls")
+type = ExtResource("4_ep8ht")
+category = "Physical"
+base_power = 100
+accuracy = 90
+pp = 10
+flags = PackedStringArray("contact", "protect", "mirror", "punch", "metronome")
+self_effect = SubResource("Resource_patxs")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"hammerarm"
+name = "Hammer Arm"
+num = 359
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "punch", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "self", "target", "type", "contestType")

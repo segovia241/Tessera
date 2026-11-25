@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dahgwu2acw5ic"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_p0q4m"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="2_gy5ra"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="3_0j870"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="4_vhojr"]
+
+[resource]
+script = ExtResource("3_0j870")
+color = "Brown"
+egg_groups = PackedStringArray()
+tags = PackedStringArray()
+base_species = "Burmy"
+forme = "Sandy"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"burmysandy"
+name = "Burmy-Sandy"
+extra = {
+"isCosmeticForme": true
+}
+raw_keys = PackedStringArray("isCosmeticForme", "name", "baseSpecies", "forme", "color")

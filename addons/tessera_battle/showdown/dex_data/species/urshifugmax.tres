@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://ik3p7lhe8l5o"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_dc7l8"]
+[ext_resource type="Resource" uid="uid://b0fmbnnxn2tda" path="res://addons/tessera_battle/showdown/dex_data/abilities/unseenfist.tres" id="2_4yfqh"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_yi0qp"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_7sv6m"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_m7ag4"]
+[ext_resource type="Resource" uid="uid://sowapgscpsoy" path="res://addons/tessera_battle/showdown/dex_data/types/fighting.tres" id="6_vesvv"]
+[ext_resource type="Resource" uid="uid://b1es4k5rxact1" path="res://addons/tessera_battle/showdown/dex_data/types/dark.tres" id="7_bcah5"]
+
+[resource]
+script = ExtResource("4_7sv6m")
+types = Array[ExtResource("5_m7ag4")]([ExtResource("6_vesvv"), ExtResource("7_bcah5")])
+base_stats = Dictionary[String, int]({
+"atk": 130,
+"def": 100,
+"hp": 100,
+"spa": 63,
+"spd": 60,
+"spe": 97
+})
+abilities = Dictionary[String, ExtResource("1_dc7l8")]({
+"0": ExtResource("2_4yfqh")
+})
+height_m = 29.0
+color = "Gray"
+gender_ratio = Dictionary[String, float]({
+"F": 0.125,
+"M": 0.875
+})
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray()
+base_species = "Urshifu"
+forme = "Gmax"
+other_formes = PackedStringArray()
+changes_from = "Urshifu"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"urshifugmax"
+name = "Urshifu-Gmax"
+num = 892
+is_nonstandard = "Past"
+extra = {
+"placeholderFor": "Urshifu"
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom", "placeholderFor")

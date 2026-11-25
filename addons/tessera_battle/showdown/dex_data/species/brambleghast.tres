@@ -1,0 +1,93 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cb3e7044bwobo"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_wdgsb"]
+[ext_resource type="Resource" uid="uid://bqtovg1m3akoy" path="res://addons/tessera_battle/showdown/dex_data/abilities/windrider.tres" id="2_q4p0d"]
+[ext_resource type="Resource" uid="uid://dsl5pyasrffjy" path="res://addons/tessera_battle/showdown/dex_data/abilities/infiltrator.tres" id="3_nhiw2"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="4_25tbo"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="5_b6gki"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="6_3hhh0"]
+[ext_resource type="Resource" uid="uid://ygi7sjc5pkpo" path="res://addons/tessera_battle/showdown/dex_data/types/grass.tres" id="7_7bj83"]
+[ext_resource type="Resource" uid="uid://3dxosc4orqvr" path="res://addons/tessera_battle/showdown/dex_data/types/ghost.tres" id="8_y1tvp"]
+
+[resource]
+script = ExtResource("5_b6gki")
+types = Array[ExtResource("6_3hhh0")]([ExtResource("7_7bj83"), ExtResource("8_y1tvp")])
+base_stats = Dictionary[String, int]({
+"atk": 115,
+"def": 70,
+"hp": 55,
+"spa": 80,
+"spd": 70,
+"spe": 90
+})
+abilities = Dictionary[String, ExtResource("1_wdgsb")]({
+"0": ExtResource("2_q4p0d"),
+"H": ExtResource("3_nhiw2")
+})
+weight_kg = 6.0
+height_m = 1.2
+color = "Brown"
+egg_groups = PackedStringArray("Grass")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Bramblin"
+evos = PackedStringArray()
+evo_type = "other"
+evo_condition = "Walk 1000 steps in Let's Go"
+tier = "NU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"absorb": PackedStringArray("9L5"),
+&"astonish": PackedStringArray("9L1"),
+&"bulletseed": PackedStringArray("9M", "9L13"),
+&"confuseray": PackedStringArray("9M"),
+&"curse": PackedStringArray("9M", "9L45"),
+&"defensecurl": PackedStringArray("9L1"),
+&"disable": PackedStringArray("9L29"),
+&"endure": PackedStringArray("9M"),
+&"energyball": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"gigadrain": PackedStringArray("9M", "9L40"),
+&"gigaimpact": PackedStringArray("9M"),
+&"grassknot": PackedStringArray("9M"),
+&"grassyglide": PackedStringArray("9M"),
+&"grassyterrain": PackedStringArray("9M"),
+&"hex": PackedStringArray("9M", "9L21"),
+&"hyperbeam": PackedStringArray("9M"),
+&"infestation": PackedStringArray("9L17"),
+&"leafstorm": PackedStringArray("9M"),
+&"megadrain": PackedStringArray("9L25"),
+&"nightshade": PackedStringArray("9M"),
+&"painsplit": PackedStringArray("9M", "9L50"),
+&"phantomforce": PackedStringArray("9M", "9L35"),
+&"poltergeist": PackedStringArray("9M"),
+&"pounce": PackedStringArray("9M"),
+&"powerwhip": PackedStringArray("9L55"),
+&"protect": PackedStringArray("9M"),
+&"rapidspin": PackedStringArray("9L9"),
+&"rest": PackedStringArray("9M"),
+&"rollout": PackedStringArray("9L1"),
+&"scaryface": PackedStringArray("9M"),
+&"seedbomb": PackedStringArray("9M"),
+&"shadowball": PackedStringArray("9M"),
+&"skittersmack": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"solarbeam": PackedStringArray("9M"),
+&"spikes": PackedStringArray("9M"),
+&"spite": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M"),
+&"trailblaze": PackedStringArray("9M")
+})
+pending_callbacks = PackedStringArray()
+id = &"brambleghast"
+name = "Brambleghast"
+num = 947
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoCondition", "eggGroups")

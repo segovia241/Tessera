@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://dgftn0vhqboj"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_o717a"]
+[ext_resource type="Script" uid="uid://ckx2u3ko2dojb" path="res://addons/tessera_battle/showdown/dex/abilities/stamina.gd" id="2_gxldw"]
+
+[resource]
+script = ExtResource("2_gxldw")
+rating = 4.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"stamina"
+name = "Stamina"
+num = 192
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

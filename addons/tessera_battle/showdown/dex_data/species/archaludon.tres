@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dp7dbwsd73a24"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_pd37n"]
+[ext_resource type="Resource" uid="uid://dgftn0vhqboj" path="res://addons/tessera_battle/showdown/dex_data/abilities/stamina.tres" id="2_kki5t"]
+[ext_resource type="Resource" uid="uid://cd6apuu8sfmoy" path="res://addons/tessera_battle/showdown/dex_data/abilities/sturdy.tres" id="3_g8n8p"]
+[ext_resource type="Resource" uid="uid://cbnijms6pikxe" path="res://addons/tessera_battle/showdown/dex_data/abilities/stalwart.tres" id="4_u6o4v"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="5_rs3mp"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="6_q20iu"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="7_0l3kw"]
+[ext_resource type="Resource" uid="uid://csfkh2dk5o424" path="res://addons/tessera_battle/showdown/dex_data/types/steel.tres" id="8_jljg0"]
+[ext_resource type="Resource" uid="uid://cjn3vc6m66oge" path="res://addons/tessera_battle/showdown/dex_data/types/dragon.tres" id="9_rv8e5"]
+
+[resource]
+script = ExtResource("6_q20iu")
+types = Array[ExtResource("7_0l3kw")]([ExtResource("8_jljg0"), ExtResource("9_rv8e5")])
+base_stats = Dictionary[String, int]({
+"atk": 105,
+"def": 130,
+"hp": 90,
+"spa": 125,
+"spd": 65,
+"spe": 85
+})
+abilities = Dictionary[String, ExtResource("1_pd37n")]({
+"0": ExtResource("2_kki5t"),
+"1": ExtResource("3_g8n8p"),
+"H": ExtResource("4_u6o4v")
+})
+weight_kg = 60.0
+height_m = 2.0
+color = "White"
+egg_groups = PackedStringArray("Mineral", "Dragon")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Duraludon"
+evos = PackedStringArray()
+evo_type = "useItem"
+evo_item = "Metal Alloy"
+tier = "Uber"
+doubles_tier = "DUber"
+nat_dex_tier = "RUBL"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"aurasphere": PackedStringArray("9M"),
+&"bodypress": PackedStringArray("9M"),
+&"bodyslam": PackedStringArray("9M"),
+&"breakingswipe": PackedStringArray("9M", "9L24"),
+&"brickbreak": PackedStringArray("9M"),
+&"darkpulse": PackedStringArray("9M"),
+&"doubleedge": PackedStringArray("9M"),
+&"dracometeor": PackedStringArray("9M"),
+&"dragoncheer": PackedStringArray("9M"),
+&"dragonclaw": PackedStringArray("9M", "9L48"),
+&"dragonpulse": PackedStringArray("9M"),
+&"dragontail": PackedStringArray("9M", "9L30"),
+&"earthquake": PackedStringArray("9M"),
+&"electroshot": PackedStringArray("9L0"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"flashcannon": PackedStringArray("9M", "9L54"),
+&"focusenergy": PackedStringArray("9L42"),
+&"foulplay": PackedStringArray("9M"),
+&"gigaimpact": PackedStringArray("9M"),
+&"gyroball": PackedStringArray("9M"),
+&"hardpress": PackedStringArray("9M"),
+&"heavyslam": PackedStringArray("9M"),
+&"honeclaws": PackedStringArray("9L12"),
+&"hyperbeam": PackedStringArray("9M", "9L66"),
+&"irondefense": PackedStringArray("9M", "9L36"),
+&"ironhead": PackedStringArray("9M"),
+&"leer": PackedStringArray("9L1"),
+&"lightscreen": PackedStringArray("9M"),
+&"metalburst": PackedStringArray("9L60"),
+&"metalclaw": PackedStringArray("9M", "9L1"),
+&"metalsound": PackedStringArray("9M", "9L18"),
+&"meteorbeam": PackedStringArray("9M"),
+&"outrage": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"reflect": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"roar": PackedStringArray("9M"),
+&"rockslide": PackedStringArray("9M"),
+&"rocksmash": PackedStringArray("9L6"),
+&"rocktomb": PackedStringArray("9M"),
+&"scaryface": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"smackdown": PackedStringArray("9M"),
+&"snarl": PackedStringArray("9M"),
+&"solarbeam": PackedStringArray("9M"),
+&"stealthrock": PackedStringArray("9M"),
+&"steelbeam": PackedStringArray("9M"),
+&"stoneedge": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"swordsdance": PackedStringArray("9M"),
+&"takedown": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thunder": PackedStringArray("9M"),
+&"thunderbolt": PackedStringArray("9M"),
+&"thunderwave": PackedStringArray("9M")
+})
+pending_callbacks = PackedStringArray()
+id = &"archaludon"
+name = "Archaludon"
+num = 1018
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups")

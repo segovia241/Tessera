@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3 uid="uid://dcj671u6x0cnv"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_ahsrd"]
+[ext_resource type="Script" uid="uid://chp7mnsrpkmcy" path="res://addons/tessera_battle/showdown/dex/abilities/eelevate.gd" id="2_c1vxh"]
+
+[resource]
+script = ExtResource("2_c1vxh")
+rating = 4.0
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"eelevate"
+name = "Eelevate"
+num = 313
+is_nonstandard = "Future"
+raw_keys = PackedStringArray("isNonstandard", "flags", "name", "rating", "num")

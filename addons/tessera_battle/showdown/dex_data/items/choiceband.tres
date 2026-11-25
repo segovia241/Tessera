@@ -1,0 +1,25 @@
+[gd_resource type="Resource" format=3 uid="uid://dgf8g7npf0xu7"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_dbxfu"]
+[ext_resource type="Script" uid="uid://blcwqsppis6tm" path="res://addons/tessera_battle/showdown/dex/items/choiceband.gd" id="2_f1aij"]
+
+[resource]
+script = ExtResource("2_f1aij")
+is_choice = true
+fling = {
+"basePower": 10.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifyAtkPriority": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"choiceband"
+name = "Choice Band"
+num = 220
+gen = 3
+extra = {
+"spritenum": 68.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onModifyAtkPriority", "isChoice", "num", "gen")

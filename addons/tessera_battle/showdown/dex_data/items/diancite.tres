@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://cbsv3ncrjvwm1"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_shhdi"]
+[ext_resource type="Script" uid="uid://cce85sc5cdje1" path="res://addons/tessera_battle/showdown/dex/items/diancite.gd" id="2_4hp5s"]
+
+[resource]
+script = ExtResource("2_4hp5s")
+mega_stone = Dictionary[String, String]({
+"Diancie": "Diancie-Mega"
+})
+item_user = PackedStringArray("Diancie")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"diancite"
+name = "Diancite"
+num = 764
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"spritenum": 624.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

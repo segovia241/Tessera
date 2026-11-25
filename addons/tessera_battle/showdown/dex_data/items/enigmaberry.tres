@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://bp7djcfa8ck4r"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_ufo7m"]
+[ext_resource type="Script" uid="uid://digauq5chrqup" path="res://addons/tessera_battle/showdown/dex/items/enigmaberry.gd" id="2_4tx5p"]
+
+[resource]
+script = ExtResource("2_4tx5p")
+is_berry = true
+natural_gift_power = 100
+natural_gift_type = "Bug"
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"enigmaberry"
+name = "Enigma Berry"
+num = 208
+gen = 3
+extra = {
+"spritenum": 124.0
+}
+key_order = {
+"naturalGift": PackedStringArray("basePower", "type")
+}
+raw_keys = PackedStringArray("name", "spritenum", "isBerry", "naturalGift", "num", "gen")

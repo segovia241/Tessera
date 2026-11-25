@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://c82876xdy2xth"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_yh0el"]
+[ext_resource type="Script" uid="uid://dt0qs837fc7lo" path="res://addons/tessera_battle/showdown/dex/abilities/myceliummight.gd" id="2_sxi47"]
+
+[resource]
+script = ExtResource("2_sxi47")
+rating = 2.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onFractionalPriorityPriority": -1
+})
+pending_callbacks = PackedStringArray()
+id = &"myceliummight"
+name = "Mycelium Might"
+num = 298
+raw_keys = PackedStringArray("onFractionalPriorityPriority", "flags", "name", "rating", "num")

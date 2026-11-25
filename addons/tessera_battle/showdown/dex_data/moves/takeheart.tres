@@ -1,0 +1,27 @@
+[gd_resource type="Resource" format=3 uid="uid://c4hq6wtrqsmt2"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_50pht"]
+[ext_resource type="Script" uid="uid://bimmkd17sl7vc" path="res://addons/tessera_battle/showdown/dex/moves/takeheart.gd" id="2_42cgh"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_4l6v0"]
+[ext_resource type="Resource" uid="uid://b0hvavg5d4c3w" path="res://addons/tessera_battle/showdown/dex_data/types/psychic.tres" id="4_88c6d"]
+
+[resource]
+script = ExtResource("2_42cgh")
+type = ExtResource("4_88c6d")
+accuracy = 0
+always_hits = true
+pp = 15
+target = "self"
+flags = PackedStringArray("snatch", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"takeheart"
+name = "Take Heart"
+num = 850
+key_order = {
+"flags": PackedStringArray("snatch", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type")

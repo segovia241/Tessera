@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://cgd4piclec3mc"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_4lt07"]
+[ext_resource type="Script" uid="uid://naxexnqh4fnu" path="res://addons/tessera_battle/showdown/dex/abilities/victorystar.gd" id="2_6y737"]
+
+[resource]
+script = ExtResource("2_6y737")
+rating = 2.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onAnyModifyAccuracyPriority": -1
+})
+pending_callbacks = PackedStringArray()
+id = &"victorystar"
+name = "Victory Star"
+num = 162
+raw_keys = PackedStringArray("onAnyModifyAccuracyPriority", "flags", "name", "rating", "num")

@@ -1,0 +1,110 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cqtscg6fwr4am"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_5snjg"]
+[ext_resource type="Resource" uid="uid://b8vsgyw5vikfr" path="res://addons/tessera_battle/showdown/dex_data/abilities/leafguard.tres" id="2_oaj17"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_7ejct"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_48nw0"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_1vujn"]
+[ext_resource type="Resource" uid="uid://ygi7sjc5pkpo" path="res://addons/tessera_battle/showdown/dex_data/types/grass.tres" id="6_6iosf"]
+
+[resource]
+script = ExtResource("4_48nw0")
+types = Array[ExtResource("5_1vujn")]([ExtResource("6_6iosf")])
+base_stats = Dictionary[String, int]({
+"atk": 105,
+"def": 90,
+"hp": 70,
+"spa": 80,
+"spd": 90,
+"spe": 45
+})
+abilities = Dictionary[String, ExtResource("1_5snjg")]({
+"0": ExtResource("2_oaj17")
+})
+weight_kg = 58.0
+height_m = 1.5
+color = "Pink"
+egg_groups = PackedStringArray("Grass")
+tags = PackedStringArray("True Past")
+base_species = "Lurantis"
+forme = "Totem"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"aerialace": PackedStringArray("7M"),
+&"attract": PackedStringArray("7M"),
+&"brickbreak": PackedStringArray("7M"),
+&"bugbite": PackedStringArray("7T"),
+&"confide": PackedStringArray("7M"),
+&"defog": PackedStringArray("7T"),
+&"doubleteam": PackedStringArray("7M"),
+&"dualchop": PackedStringArray("7T"),
+&"energyball": PackedStringArray("7M"),
+&"facade": PackedStringArray("7M"),
+&"falseswipe": PackedStringArray("7M"),
+&"fling": PackedStringArray("7M"),
+&"frustration": PackedStringArray("7M"),
+&"furycutter": PackedStringArray("7L1"),
+&"gigadrain": PackedStringArray("7T"),
+&"gigaimpact": PackedStringArray("7M"),
+&"grassknot": PackedStringArray("7M"),
+&"growth": PackedStringArray("7L1", "7S0"),
+&"hiddenpower": PackedStringArray("7M"),
+&"hyperbeam": PackedStringArray("7M"),
+&"ingrain": PackedStringArray("7L19", "7S0"),
+&"knockoff": PackedStringArray("7T"),
+&"laserfocus": PackedStringArray("7T"),
+&"leafage": PackedStringArray("7L1"),
+&"leafblade": PackedStringArray("7L23", "7S0"),
+&"leechlife": PackedStringArray("7M"),
+&"lowsweep": PackedStringArray("7M"),
+&"naturepower": PackedStringArray("7M"),
+&"nightslash": PackedStringArray("7L1"),
+&"payback": PackedStringArray("7M"),
+&"petalblizzard": PackedStringArray("7L1"),
+&"poisonjab": PackedStringArray("7M"),
+&"protect": PackedStringArray("7M"),
+&"razorleaf": PackedStringArray("7L1"),
+&"rest": PackedStringArray("7M"),
+&"return": PackedStringArray("7M"),
+&"round": PackedStringArray("7M"),
+&"safeguard": PackedStringArray("7M"),
+&"seedbomb": PackedStringArray("7T"),
+&"signalbeam": PackedStringArray("7T"),
+&"slash": PackedStringArray("7L32"),
+&"sleeptalk": PackedStringArray("7M"),
+&"snore": PackedStringArray("7T"),
+&"solarbeam": PackedStringArray("7M"),
+&"solarblade": PackedStringArray("7L47"),
+&"substitute": PackedStringArray("7M"),
+&"sunnyday": PackedStringArray("7M", "7L55"),
+&"superpower": PackedStringArray("7T"),
+&"swagger": PackedStringArray("7M"),
+&"sweetscent": PackedStringArray("7L40"),
+&"swordsdance": PackedStringArray("7M"),
+&"synthesis": PackedStringArray("7T", "7L28", "7S0"),
+&"toxic": PackedStringArray("7M"),
+&"worryseed": PackedStringArray("7T"),
+&"xscissor": PackedStringArray("7M", "7L1")
+})
+learnset_data = {
+"eventData": [{
+"generation": 7.0,
+"level": 30.0,
+"moves": ["growth", "ingrain", "leafblade", "synthesis"],
+"perfectIVs": 3.0,
+"pokeball": "pokeball"
+}],
+"eventOnly": true
+}
+pending_callbacks = PackedStringArray()
+id = &"lurantistotem"
+name = "Lurantis-Totem"
+num = 754
+is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

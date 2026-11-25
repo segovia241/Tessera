@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://bft2igerkmxv5"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_dwpdm"]
+[ext_resource type="Script" uid="uid://bxpyjvgnr5kom" path="res://addons/tessera_battle/showdown/dex/abilities/motordrive.gd" id="2_2g8a5"]
+
+[resource]
+script = ExtResource("2_2g8a5")
+rating = 3.0
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"motordrive"
+name = "Motor Drive"
+num = 78
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

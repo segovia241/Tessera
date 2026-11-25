@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://dak6lbbx4ulcj"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_ttb2f"]
+[ext_resource type="Script" uid="uid://c4668owesf54j" path="res://addons/tessera_battle/showdown/dex/abilities/purepower.gd" id="2_tjelv"]
+
+[resource]
+script = ExtResource("2_tjelv")
+rating = 5.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifyAtkPriority": 5
+})
+pending_callbacks = PackedStringArray()
+id = &"purepower"
+name = "Pure Power"
+num = 74
+raw_keys = PackedStringArray("onModifyAtkPriority", "flags", "name", "rating", "num")

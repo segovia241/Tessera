@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3 uid="uid://cf8aonjbdpagn"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_cp1ta"]
+[ext_resource type="Script" uid="uid://dpktyecx7vfh6" path="res://addons/tessera_battle/showdown/dex/moves/steelbeam.gd" id="2_tcd8j"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_3657j"]
+[ext_resource type="Resource" uid="uid://csfkh2dk5o424" path="res://addons/tessera_battle/showdown/dex_data/types/steel.tres" id="4_2ub85"]
+
+[resource]
+script = ExtResource("2_tcd8j")
+type = ExtResource("4_2ub85")
+category = "Special"
+base_power = 140
+accuracy = 95
+flags = PackedStringArray("protect", "mirror")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"steelbeam"
+name = "Steel Beam"
+num = 796
+extra = {
+"mindBlownRecoil": true
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "mindBlownRecoil", "target", "type")

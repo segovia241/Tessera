@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://6i8q24vo1sel"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_vi10p"]
+[ext_resource type="Resource" uid="uid://bl1r1pknsclyn" path="res://addons/tessera_battle/showdown/dex_data/abilities/sheerforce.tres" id="2_f330p"]
+[ext_resource type="Resource" uid="uid://g6elo71s2sv1" path="res://addons/tessera_battle/showdown/dex_data/abilities/heavymetal.tres" id="3_f3py4"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="4_mksgv"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="5_8pkqn"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="6_1y1qh"]
+[ext_resource type="Resource" uid="uid://csfkh2dk5o424" path="res://addons/tessera_battle/showdown/dex_data/types/steel.tres" id="7_eihke"]
+
+[resource]
+script = ExtResource("5_8pkqn")
+types = Array[ExtResource("6_1y1qh")]([ExtResource("7_eihke")])
+base_stats = Dictionary[String, int]({
+"atk": 130,
+"def": 69,
+"hp": 122,
+"spa": 80,
+"spd": 69,
+"spe": 30
+})
+abilities = Dictionary[String, ExtResource("1_vi10p")]({
+"0": ExtResource("2_f330p"),
+"H": ExtResource("3_f3py4")
+})
+height_m = 23.0
+color = "Green"
+egg_groups = PackedStringArray("Field", "Mineral")
+tags = PackedStringArray()
+base_species = "Copperajah"
+forme = "Gmax"
+other_formes = PackedStringArray()
+changes_from = "Copperajah"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"copperajahgmax"
+name = "Copperajah-Gmax"
+num = 879
+is_nonstandard = "Past"
+extra = {
+"placeholderFor": "Copperajah"
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom", "placeholderFor")

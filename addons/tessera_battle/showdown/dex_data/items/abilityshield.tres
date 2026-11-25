@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://do24sl3aeiu53"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_2yruw"]
+[ext_resource type="Script" uid="uid://dy8ooxw5n6b76" path="res://addons/tessera_battle/showdown/dex/items/abilityshield.gd" id="2_bjobb"]
+
+[resource]
+script = ExtResource("2_bjobb")
+ignore_klutz = true
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"abilityshield"
+name = "Ability Shield"
+num = 1881
+gen = 9
+extra = {
+"spritenum": 746.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "ignoreKlutz", "num", "gen")

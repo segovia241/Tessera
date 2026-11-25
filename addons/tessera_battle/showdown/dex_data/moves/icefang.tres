@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://b77mpxxm7pf6t"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_1mamw"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_battle/showdown/data/battle_move.gd" id="2_ljkon"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_1yq5c"]
+[ext_resource type="Resource" uid="uid://bk6hd2do7uuom" path="res://addons/tessera_battle/showdown/dex_data/types/ice.tres" id="4_ykxx6"]
+
+[sub_resource type="Resource" id="Resource_2qik0"]
+script = ExtResource("3_1yq5c")
+chance = 10
+status = "frz"
+
+[sub_resource type="Resource" id="Resource_pverf"]
+script = ExtResource("3_1yq5c")
+chance = 10
+volatile_status = "flinch"
+
+[resource]
+script = ExtResource("2_ljkon")
+type = ExtResource("4_ykxx6")
+category = "Physical"
+base_power = 65
+accuracy = 95
+pp = 15
+flags = PackedStringArray("contact", "protect", "mirror", "metronome", "bite")
+secondaries = Array[ExtResource("3_1yq5c")]([SubResource("Resource_2qik0"), SubResource("Resource_pverf")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"icefang"
+name = "Ice Fang"
+num = 423
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome", "bite"),
+"secondaries.0": PackedStringArray("chance", "status"),
+"secondaries.1": PackedStringArray("chance", "volatileStatus")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondaries", "target", "type", "contestType")

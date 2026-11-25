@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://bgdr5xva5gbwq"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_0kthr"]
+[ext_resource type="Script" uid="uid://4bls4uhj5cm2" path="res://addons/tessera_battle/showdown/dex/abilities/mummy.gd" id="2_ly5hw"]
+
+[resource]
+script = ExtResource("2_ly5hw")
+rating = 2.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"mummy"
+name = "Mummy"
+num = 152
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

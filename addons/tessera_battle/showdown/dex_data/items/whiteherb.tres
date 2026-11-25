@@ -1,0 +1,25 @@
+[gd_resource type="Resource" format=3 uid="uid://dss3klcfjndcu"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_cpwae"]
+[ext_resource type="Script" uid="uid://ryq2ixrh0xx0" path="res://addons/tessera_battle/showdown/dex/items/whiteherb.gd" id="2_6lk80"]
+
+[resource]
+script = ExtResource("2_6lk80")
+fling = {
+"basePower": 10.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onAnySwitchInPriority": -2,
+&"onResidualOrder": 29
+})
+pending_callbacks = PackedStringArray()
+id = &"whiteherb"
+name = "White Herb"
+num = 214
+gen = 3
+extra = {
+"spritenum": 535.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onAnySwitchInPriority", "onResidualOrder", "num", "gen")

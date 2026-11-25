@@ -1,0 +1,30 @@
+[gd_resource type="Resource" format=3 uid="uid://c2wdplpurwhif"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_74fox"]
+[ext_resource type="Script" uid="uid://kg3x5lp6u8fl" path="res://addons/tessera_battle/showdown/dex/moves/supercellslam.gd" id="2_5r7ff"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_k57im"]
+[ext_resource type="Resource" uid="uid://ceg650odm4exf" path="res://addons/tessera_battle/showdown/dex_data/types/electric.tres" id="4_0pks5"]
+
+[resource]
+script = ExtResource("2_5r7ff")
+type = ExtResource("4_0pks5")
+category = "Physical"
+base_power = 100
+accuracy = 95
+pp = 15
+flags = PackedStringArray("contact", "protect", "mirror", "metronome", "minimize")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"supercellslam"
+name = "Supercell Slam"
+num = 916
+extra = {
+"hasCrashDamage": true
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome", "minimize")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "hasCrashDamage", "target", "type")

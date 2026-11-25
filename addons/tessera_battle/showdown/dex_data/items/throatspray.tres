@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://b1e4rwoayu2ce"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_4xnv8"]
+[ext_resource type="Script" uid="uid://bjokogedjiqby" path="res://addons/tessera_battle/showdown/dex/items/throatspray.gd" id="2_0hv11"]
+
+[resource]
+script = ExtResource("2_0hv11")
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray()
+boosts = Dictionary[String, int]({
+"spa": 1
+})
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"throatspray"
+name = "Throat Spray"
+num = 1118
+gen = 8
+extra = {
+"spritenum": 713.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "boosts", "num", "gen")

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://c4wbebuw50txk"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_e8ven"]
+[ext_resource type="Script" uid="uid://c74nymbgistk4" path="res://addons/tessera_battle/showdown/dex/items/absolitez.gd" id="2_7clxc"]
+
+[resource]
+script = ExtResource("2_7clxc")
+mega_stone = Dictionary[String, String]({
+"Absol": "Absol-Mega-Z"
+})
+item_user = PackedStringArray("Absol")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"absolitez"
+name = "Absolite Z"
+num = 2638
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 499.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

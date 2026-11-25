@@ -1,0 +1,84 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://d26dcrx7t56en"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_hu00x"]
+[ext_resource type="Resource" uid="uid://dsneocok72x2q" path="res://addons/tessera_battle/showdown/dex_data/abilities/sweetveil.tres" id="2_bmc47"]
+[ext_resource type="Resource" uid="uid://dcm4vf41a6h81" path="res://addons/tessera_battle/showdown/dex_data/abilities/aromaveil.tres" id="3_6f4qy"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="4_rj3gp"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="5_qok8t"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="6_8521h"]
+[ext_resource type="Resource" uid="uid://ca1prwjiiaeye" path="res://addons/tessera_battle/showdown/dex_data/types/fairy.tres" id="7_iiada"]
+
+[resource]
+script = ExtResource("5_qok8t")
+types = Array[ExtResource("6_8521h")]([ExtResource("7_iiada")])
+base_stats = Dictionary[String, int]({
+"atk": 40,
+"def": 40,
+"hp": 45,
+"spa": 50,
+"spd": 61,
+"spe": 34
+})
+abilities = Dictionary[String, ExtResource("1_hu00x")]({
+"0": ExtResource("2_bmc47"),
+"H": ExtResource("3_6f4qy")
+})
+weight_kg = 0.3
+height_m = 0.2
+color = "White"
+gender = "F"
+egg_groups = PackedStringArray("Fairy", "Amorphous")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Alcremie")
+tier = "LC"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acidarmor": PackedStringArray("9L30", "8L30"),
+&"aromatherapy": PackedStringArray("8L20"),
+&"aromaticmist": PackedStringArray("9L1", "8L1"),
+&"attract": PackedStringArray("9L25", "8M", "8L25", "8S0"),
+&"babydolleyes": PackedStringArray("9E", "8E"),
+&"celebrate": PackedStringArray("8S0"),
+&"charm": PackedStringArray("9M", "9L20", "8M"),
+&"dazzlinggleam": PackedStringArray("9M", "9L35", "8M", "8L35"),
+&"drainingkiss": PackedStringArray("9M", "9L15", "8M", "8L15"),
+&"endure": PackedStringArray("9M", "8M"),
+&"entrainment": PackedStringArray("9L50", "8L50", "8S0"),
+&"facade": PackedStringArray("9M", "8M"),
+&"fling": PackedStringArray("8M"),
+&"helpinghand": PackedStringArray("9M", "8M"),
+&"lastresort": PackedStringArray("9E", "8E", "8S0"),
+&"mistyterrain": PackedStringArray("9M", "9L45", "8M", "8L45"),
+&"protect": PackedStringArray("9M", "8M"),
+&"recover": PackedStringArray("9L40", "8L40"),
+&"rest": PackedStringArray("9M", "8M"),
+&"round": PackedStringArray("8M"),
+&"sleeptalk": PackedStringArray("9M", "8M"),
+&"snore": PackedStringArray("8M"),
+&"storedpower": PackedStringArray("9M", "8M"),
+&"substitute": PackedStringArray("9M", "8M"),
+&"sweetkiss": PackedStringArray("9L5", "8L5"),
+&"sweetscent": PackedStringArray("9L10", "8L10"),
+&"tackle": PackedStringArray("9L1", "8L1"),
+&"terablast": PackedStringArray("9M")
+})
+learnset_data = {
+"eventData": [{
+"generation": 8.0,
+"isHidden": true,
+"level": 5.0,
+"moves": ["celebrate", "lastresort", "entrainment", "attract"],
+"nature": "Hardy",
+"pokeball": "cherishball"
+}]
+}
+pending_callbacks = PackedStringArray()
+id = &"milcery"
+name = "Milcery"
+num = 868
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

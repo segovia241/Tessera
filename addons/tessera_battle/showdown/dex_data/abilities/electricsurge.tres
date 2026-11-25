@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://1b220g55owqh"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_ede20"]
+[ext_resource type="Script" uid="uid://cg42vq75ax8j4" path="res://addons/tessera_battle/showdown/dex/abilities/electricsurge.gd" id="2_wp4ri"]
+
+[resource]
+script = ExtResource("2_wp4ri")
+rating = 4.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"electricsurge"
+name = "Electric Surge"
+num = 226
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

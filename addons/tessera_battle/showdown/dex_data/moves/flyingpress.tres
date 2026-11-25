@@ -1,0 +1,33 @@
+[gd_resource type="Resource" format=3 uid="uid://bshkodi6tngdb"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_juixo"]
+[ext_resource type="Script" uid="uid://b0r4mik30f5p0" path="res://addons/tessera_battle/showdown/dex/moves/flyingpress.gd" id="2_6w3kl"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_8ayox"]
+[ext_resource type="Resource" uid="uid://sowapgscpsoy" path="res://addons/tessera_battle/showdown/dex_data/types/fighting.tres" id="4_u2upm"]
+
+[resource]
+script = ExtResource("2_6w3kl")
+type = ExtResource("4_u2upm")
+category = "Physical"
+base_power = 100
+accuracy = 95
+pp = 10
+target = "any"
+flags = PackedStringArray("contact", "protect", "mirror", "gravity", "distance", "nonsky", "metronome", "minimize")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 170
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"flyingpress"
+name = "Flying Press"
+num = 560
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "gravity", "distance", "nonsky", "metronome", "minimize")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "flags", "priority", "target", "type", "zMove", "contestType")

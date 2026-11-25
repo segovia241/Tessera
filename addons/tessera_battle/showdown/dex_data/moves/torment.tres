@@ -1,0 +1,40 @@
+[gd_resource type="Resource" format=3 uid="uid://dshvbhdhgiboj"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_gkr8e"]
+[ext_resource type="Script" uid="uid://cnu5vtnrmfxkm" path="res://addons/tessera_battle/showdown/data/battle_condition.gd" id="2_amxe4"]
+[ext_resource type="Script" uid="uid://c7e4rsrtsqd0o" path="res://addons/tessera_battle/showdown/dex/moves/torment.gd" id="3_uvptv"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="4_sxfcu"]
+[ext_resource type="Resource" uid="uid://b1es4k5rxact1" path="res://addons/tessera_battle/showdown/dex_data/types/dark.tres" id="5_88r3n"]
+
+[sub_resource type="Resource" id="Resource_qodam"]
+script = ExtResource("2_amxe4")
+no_copy = true
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("noCopy")
+
+[resource]
+script = ExtResource("3_uvptv")
+type = ExtResource("5_88r3n")
+pp = 15
+flags = PackedStringArray("protect", "reflectable", "mirror", "bypasssub", "metronome")
+volatile_status = "torment"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_qodam")
+z_move_boosts = Dictionary[String, int]({
+"def": 1
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"torment"
+name = "Torment"
+num = 259
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("protect", "reflectable", "mirror", "bypasssub", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "volatileStatus", "condition", "target", "type", "zMove", "contestType")

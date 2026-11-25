@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cko5v7je77nnk"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_nsnpl"]
+[ext_resource type="Script" uid="uid://du7mdldacffrn" path="res://addons/tessera_battle/showdown/data/battle_move.gd" id="2_1k0gx"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_65w7v"]
+[ext_resource type="Resource" uid="uid://w8kyict6fhp0" path="res://addons/tessera_battle/showdown/dex_data/types/water.tres" id="4_it54y"]
+
+[resource]
+script = ExtResource("2_1k0gx")
+type = ExtResource("4_it54y")
+category = "Special"
+base_power = 60
+pp = 15
+flags = PackedStringArray("protect", "mirror")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"hiddenpowerwater"
+name = "Hidden Power Water"
+num = 237
+is_nonstandard = "Past"
+extra = {
+"contestType": "Clever",
+"placeholderFor": "Hidden Power"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "placeholderFor", "isNonstandard", "name", "pp", "priority", "flags", "target", "type", "contestType")

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://cyudbw0n0myow"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_2xsn6"]
+[ext_resource type="Script" uid="uid://ch3yep8iquvns" path="res://addons/tessera_battle/showdown/dex/items/victreebelite.gd" id="2_xqrc2"]
+
+[resource]
+script = ExtResource("2_xqrc2")
+mega_stone = Dictionary[String, String]({
+"Victreebel": "Victreebel-Mega"
+})
+item_user = PackedStringArray("Victreebel")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"victreebelite"
+name = "Victreebelite"
+num = 2560
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 545.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

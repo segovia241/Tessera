@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://x62y1n8mxa2y"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_nf4c8"]
+[ext_resource type="Script" uid="uid://ce4dndv8bj5u7" path="res://addons/tessera_battle/showdown/dex/items/clearamulet.gd" id="2_saxgs"]
+
+[resource]
+script = ExtResource("2_saxgs")
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onTryBoostPriority": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"clearamulet"
+name = "Clear Amulet"
+num = 1882
+gen = 9
+extra = {
+"spritenum": 747.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onTryBoostPriority", "num", "gen")

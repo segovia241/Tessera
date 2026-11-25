@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3 uid="uid://cgu8rg61getkt"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_nic5x"]
+[ext_resource type="Script" uid="uid://dy2jos05wyf82" path="res://addons/tessera_battle/showdown/dex/items/rustedsword.gd" id="2_0ldap"]
+
+[resource]
+script = ExtResource("2_0ldap")
+item_user = PackedStringArray("Zacian-Crowned")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"rustedsword"
+name = "Rusted Sword"
+num = 1103
+gen = 8
+extra = {
+"spritenum": 698.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "itemUser", "num", "gen")

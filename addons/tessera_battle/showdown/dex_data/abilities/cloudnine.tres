@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3 uid="uid://bpoye7k84smm3"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_4nnx2"]
+[ext_resource type="Script" uid="uid://dytxv5sgaa8qj" path="res://addons/tessera_battle/showdown/dex/abilities/cloudnine.gd" id="2_tbyi5"]
+
+[resource]
+script = ExtResource("2_tbyi5")
+rating = 1.5
+flags = PackedStringArray()
+suppress_weather = true
+pending_callbacks = PackedStringArray()
+id = &"cloudnine"
+name = "Cloud Nine"
+num = 13
+raw_keys = PackedStringArray("suppressWeather", "flags", "name", "rating", "num")

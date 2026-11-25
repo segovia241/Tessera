@@ -1,0 +1,123 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://6ilv3chcmns2"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_qku0c"]
+[ext_resource type="Resource" uid="uid://fy4vkccc5xo0" path="res://addons/tessera_battle/showdown/dex_data/abilities/forewarn.tres" id="2_26r4a"]
+[ext_resource type="Resource" uid="uid://btsjriaigplhs" path="res://addons/tessera_battle/showdown/dex_data/abilities/telepathy.tres" id="3_g1vvv"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="4_2sgo0"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="5_xjmfg"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="6_7klde"]
+[ext_resource type="Resource" uid="uid://ygi7sjc5pkpo" path="res://addons/tessera_battle/showdown/dex_data/types/grass.tres" id="7_hhxx4"]
+[ext_resource type="Resource" uid="uid://3dxosc4orqvr" path="res://addons/tessera_battle/showdown/dex_data/types/ghost.tres" id="8_lumt6"]
+
+[resource]
+script = ExtResource("5_xjmfg")
+types = Array[ExtResource("6_7klde")]([ExtResource("7_hhxx4"), ExtResource("8_lumt6")])
+base_stats = Dictionary[String, int]({
+"atk": 120,
+"def": 100,
+"hp": 64,
+"spa": 85,
+"spd": 120,
+"spe": 58
+})
+abilities = Dictionary[String, ExtResource("1_qku0c")]({
+"0": ExtResource("2_26r4a"),
+"H": ExtResource("3_g1vvv")
+})
+weight_kg = 49.6
+height_m = 1.65
+color = "Black"
+gender = "F"
+egg_groups = PackedStringArray("Grass", "Field")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Necturine"
+evos = PackedStringArray()
+evo_level = 31
+tier = "CAP"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"attract": PackedStringArray("8M", "7M", "5M"),
+&"calmmind": PackedStringArray("9M", "8M", "7M", "5M"),
+&"confide": PackedStringArray("7M"),
+&"confuseray": PackedStringArray("9M"),
+&"crunch": PackedStringArray("9M", "8M"),
+&"cut": PackedStringArray("7M", "5M"),
+&"darkpulse": PackedStringArray("9M", "8M", "7M"),
+&"doubleteam": PackedStringArray("7M", "5M"),
+&"dreameater": PackedStringArray("7M", "5M"),
+&"endure": PackedStringArray("9M", "8M"),
+&"energyball": PackedStringArray("9M", "8M", "7M", "5M"),
+&"facade": PackedStringArray("9M", "8M", "7M", "5M"),
+&"flash": PackedStringArray("6M", "5M"),
+&"frustration": PackedStringArray("7M", "5M"),
+&"futuresight": PackedStringArray("9M", "8M"),
+&"gigadrain": PackedStringArray("8M", "6T"),
+&"gigaimpact": PackedStringArray("9M", "8M", "7M", "5M"),
+&"grassknot": PackedStringArray("9M", "8M", "7M", "5M"),
+&"grassyglide": PackedStringArray("8T"),
+&"grassyterrain": PackedStringArray("9M", "9L34", "8M", "8L34", "7L34"),
+&"gravity": PackedStringArray("9M", "7T", "6T", "5T"),
+&"hex": PackedStringArray("9M", "9L16", "8M", "8L16", "7L28", "5L25"),
+&"hiddenpower": PackedStringArray("7M", "5M"),
+&"hornleech": PackedStringArray("9L0", "8L0", "7L1", "5L31"),
+&"hyperbeam": PackedStringArray("9M", "8M", "7M", "5M"),
+&"leafblade": PackedStringArray("8M"),
+&"leafstorm": PackedStringArray("9M", "8M"),
+&"leechlife": PackedStringArray("9M", "8M", "7M"),
+&"leechseed": PackedStringArray("9L1", "8L1", "7L12"),
+&"leer": PackedStringArray("9L1", "8L1", "7L1", "5L1"),
+&"magicalleaf": PackedStringArray("9M", "9L12", "8M", "8L12", "7L17"),
+&"naturepower": PackedStringArray("7M"),
+&"nightshade": PackedStringArray("9M", "9L28", "8L28", "7L39"),
+&"ominouswind": PackedStringArray("5L7"),
+&"painsplit": PackedStringArray("9L46", "8L46", "7L45", "6T", "5L40"),
+&"payback": PackedStringArray("8M", "7M", "5M"),
+&"poisonfang": PackedStringArray("9L1", "8L1", "7L1", "5L1"),
+&"powerwhip": PackedStringArray("9L52", "8M", "8L52", "7L56", "5L60"),
+&"protect": PackedStringArray("9M", "8M", "7M", "5M"),
+&"psychic": PackedStringArray("9M", "8M", "7M", "5M"),
+&"psychicnoise": PackedStringArray("9M"),
+&"psychup": PackedStringArray("9M", "7M", "5M"),
+&"rest": PackedStringArray("9M", "8M", "7M", "5M"),
+&"return": PackedStringArray("7M", "5M"),
+&"round": PackedStringArray("8M", "7M", "5M"),
+&"secretpower": PackedStringArray("7M"),
+&"seedbomb": PackedStringArray("9M", "9L24", "8M", "8L24", "7T"),
+&"shadowball": PackedStringArray("9M", "9L40", "8M", "8L40", "7M", "7L50", "5M", "5L50"),
+&"shadowclaw": PackedStringArray("9M", "8M", "7M", "5M"),
+&"shadowsneak": PackedStringArray("9L1", "8L1", "7L6", "5L13"),
+&"skittersmack": PackedStringArray("9M", "8T"),
+&"sleeptalk": PackedStringArray("9M", "8M", "7M"),
+&"snore": PackedStringArray("8M", "7T"),
+&"solarbeam": PackedStringArray("9M", "8M", "7M", "5M"),
+&"solarblade": PackedStringArray("9M", "8M"),
+&"spite": PackedStringArray("9M", "7T", "6T", "5T"),
+&"stoneedge": PackedStringArray("9M", "8M", "7M", "5M"),
+&"substitute": PackedStringArray("9M", "8M", "7M", "5M"),
+&"sunnyday": PackedStringArray("9M", "8M", "7M", "5M"),
+&"superfang": PackedStringArray("9M", "9L1", "8L1", "7T", "7L1", "6T", "5T", "5L1"),
+&"swagger": PackedStringArray("7M", "5M"),
+&"telekinesis": PackedStringArray("6M", "5M"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M", "8M", "7M", "5M"),
+&"thunderfang": PackedStringArray("9M", "9L1", "8M", "8L1", "7L1", "5L1"),
+&"torment": PackedStringArray("7M", "5M"),
+&"toxic": PackedStringArray("7M", "5M"),
+&"toxicspikes": PackedStringArray("9M", "9L20", "8M", "8L20", "7L23", "5L19"),
+&"trailblaze": PackedStringArray("9M"),
+&"vinewhip": PackedStringArray("9L1", "8L1", "7L1", "5L1"),
+&"willowisp": PackedStringArray("9M", "9L20", "8M", "8L20", "7M", "7L23", "5M", "5L19"),
+&"worryseed": PackedStringArray("7T")
+})
+pending_callbacks = PackedStringArray()
+id = &"necturna"
+name = "Necturna"
+num = -23
+gen = 5
+is_nonstandard = "CAP"
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "gen")

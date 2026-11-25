@@ -1,0 +1,84 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bayyyjaa1y1ie"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_2qxja"]
+[ext_resource type="Resource" uid="uid://caxlp2qbn0hh" path="res://addons/tessera_battle/showdown/dex_data/abilities/runaway.tres" id="2_ancop"]
+[ext_resource type="Resource" uid="uid://mnjrxf2h67t0" path="res://addons/tessera_battle/showdown/dex_data/abilities/unburden.tres" id="3_50k17"]
+[ext_resource type="Resource" uid="uid://orbaxfw4q82e" path="res://addons/tessera_battle/showdown/dex_data/abilities/stakeout.tres" id="4_gk54g"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="5_bwrkw"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="6_g7pbj"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="7_nmdut"]
+[ext_resource type="Resource" uid="uid://b1es4k5rxact1" path="res://addons/tessera_battle/showdown/dex_data/types/dark.tres" id="8_arrqm"]
+
+[resource]
+script = ExtResource("6_g7pbj")
+types = Array[ExtResource("7_nmdut")]([ExtResource("8_arrqm")])
+base_stats = Dictionary[String, int]({
+"atk": 28,
+"def": 28,
+"hp": 40,
+"spa": 47,
+"spd": 52,
+"spe": 50
+})
+abilities = Dictionary[String, ExtResource("1_2qxja")]({
+"0": ExtResource("2_ancop"),
+"1": ExtResource("3_50k17"),
+"H": ExtResource("4_gk54g")
+})
+weight_kg = 8.9
+height_m = 0.6
+color = "Brown"
+egg_groups = PackedStringArray("Field")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Thievul")
+tier = "Illegal"
+nat_dex_tier = "LC"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"agility": PackedStringArray("8M"),
+&"assurance": PackedStringArray("8M", "8L16"),
+&"attract": PackedStringArray("8M"),
+&"batonpass": PackedStringArray("8M"),
+&"beatup": PackedStringArray("8M", "8L4"),
+&"dig": PackedStringArray("8M"),
+&"endure": PackedStringArray("8M"),
+&"facade": PackedStringArray("8M"),
+&"faketears": PackedStringArray("8M"),
+&"foulplay": PackedStringArray("8M", "8L36"),
+&"honeclaws": PackedStringArray("8L8"),
+&"howl": PackedStringArray("8E"),
+&"knockoff": PackedStringArray("8E"),
+&"lashout": PackedStringArray("8T"),
+&"mudshot": PackedStringArray("8M"),
+&"nastyplot": PackedStringArray("8M", "8L20"),
+&"nightslash": PackedStringArray("8L28"),
+&"playrough": PackedStringArray("8M"),
+&"protect": PackedStringArray("8M"),
+&"quickattack": PackedStringArray("8L1"),
+&"quickguard": PackedStringArray("8E"),
+&"rest": PackedStringArray("8M"),
+&"round": PackedStringArray("8M"),
+&"screech": PackedStringArray("8M"),
+&"sleeptalk": PackedStringArray("8M"),
+&"snarl": PackedStringArray("8M", "8L12"),
+&"snore": PackedStringArray("8M"),
+&"substitute": PackedStringArray("8M"),
+&"suckerpunch": PackedStringArray("8L24"),
+&"swift": PackedStringArray("8M"),
+&"tailslap": PackedStringArray("8M", "8L32"),
+&"tailwhip": PackedStringArray("8L1"),
+&"taunt": PackedStringArray("8M"),
+&"thief": PackedStringArray("8M"),
+&"torment": PackedStringArray("8E")
+})
+pending_callbacks = PackedStringArray()
+id = &"nickit"
+name = "Nickit"
+num = 827
+is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

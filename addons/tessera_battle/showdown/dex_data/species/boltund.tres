@@ -1,0 +1,92 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://v4ewe1u2ia6m"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_4qdy3"]
+[ext_resource type="Resource" uid="uid://cv2qt1ocggs0n" path="res://addons/tessera_battle/showdown/dex_data/abilities/strongjaw.tres" id="2_jk64j"]
+[ext_resource type="Resource" uid="uid://dx65whwtesi" path="res://addons/tessera_battle/showdown/dex_data/abilities/competitive.tres" id="3_bjp1u"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="4_pxrqp"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="5_jcp1m"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="6_gms6f"]
+[ext_resource type="Resource" uid="uid://ceg650odm4exf" path="res://addons/tessera_battle/showdown/dex_data/types/electric.tres" id="7_3ykfw"]
+
+[resource]
+script = ExtResource("5_jcp1m")
+types = Array[ExtResource("6_gms6f")]([ExtResource("7_3ykfw")])
+base_stats = Dictionary[String, int]({
+"atk": 90,
+"def": 60,
+"hp": 69,
+"spa": 90,
+"spd": 60,
+"spe": 121
+})
+abilities = Dictionary[String, ExtResource("1_4qdy3")]({
+"0": ExtResource("2_jk64j"),
+"H": ExtResource("3_bjp1u")
+})
+weight_kg = 34.0
+height_m = 1.0
+color = "Yellow"
+egg_groups = PackedStringArray("Field")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Yamper"
+evos = PackedStringArray()
+evo_level = 25
+tier = "Illegal"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"agility": PackedStringArray("8M"),
+&"attract": PackedStringArray("8M"),
+&"bite": PackedStringArray("8L1"),
+&"bulkup": PackedStringArray("8M"),
+&"charge": PackedStringArray("8L41"),
+&"charm": PackedStringArray("8M", "8L28"),
+&"crunch": PackedStringArray("8M", "8L34"),
+&"dig": PackedStringArray("8M"),
+&"eerieimpulse": PackedStringArray("8M"),
+&"electricterrain": PackedStringArray("8M", "8L62"),
+&"electrify": PackedStringArray("8L1"),
+&"electroball": PackedStringArray("8M"),
+&"endure": PackedStringArray("8M"),
+&"facade": PackedStringArray("8M"),
+&"firefang": PackedStringArray("8M"),
+&"focusenergy": PackedStringArray("8M"),
+&"gigaimpact": PackedStringArray("8M"),
+&"helpinghand": PackedStringArray("8M"),
+&"hyperbeam": PackedStringArray("8M"),
+&"hypervoice": PackedStringArray("8M"),
+&"nuzzle": PackedStringArray("8L1"),
+&"playrough": PackedStringArray("8M", "8L55"),
+&"protect": PackedStringArray("8M"),
+&"psychicfangs": PackedStringArray("8M"),
+&"rest": PackedStringArray("8M"),
+&"risingvoltage": PackedStringArray("8T"),
+&"roar": PackedStringArray("8L15"),
+&"round": PackedStringArray("8M"),
+&"sleeptalk": PackedStringArray("8M"),
+&"snarl": PackedStringArray("8M"),
+&"snore": PackedStringArray("8M"),
+&"spark": PackedStringArray("8L20"),
+&"substitute": PackedStringArray("8M"),
+&"swift": PackedStringArray("8M"),
+&"tackle": PackedStringArray("8L1"),
+&"tailwhip": PackedStringArray("8L1"),
+&"thunder": PackedStringArray("8M"),
+&"thunderbolt": PackedStringArray("8M"),
+&"thunderfang": PackedStringArray("8M"),
+&"thunderwave": PackedStringArray("8M"),
+&"uproar": PackedStringArray("8M"),
+&"voltswitch": PackedStringArray("8M"),
+&"wildcharge": PackedStringArray("8M", "8L48")
+})
+pending_callbacks = PackedStringArray()
+id = &"boltund"
+name = "Boltund"
+num = 836
+is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

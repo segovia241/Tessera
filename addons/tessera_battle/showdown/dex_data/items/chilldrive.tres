@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://df5fc30oes7i7"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_2nlql"]
+[ext_resource type="Script" uid="uid://d18pwtq1ky2he" path="res://addons/tessera_battle/showdown/dex/items/chilldrive.gd" id="2_ssiwd"]
+
+[resource]
+script = ExtResource("2_ssiwd")
+item_user = PackedStringArray("Genesect-Chill")
+forced_forme = "Genesect-Chill"
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"chilldrive"
+name = "Chill Drive"
+num = 119
+gen = 5
+is_nonstandard = "Past"
+extra = {
+"onDrive": "Ice",
+"spritenum": 67.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onDrive", "forcedForme", "itemUser", "num", "gen", "isNonstandard")

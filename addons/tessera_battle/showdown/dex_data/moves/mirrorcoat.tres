@@ -1,0 +1,43 @@
+[gd_resource type="Resource" format=3 uid="uid://b31c85jb1rglo"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_4jnas"]
+[ext_resource type="Script" uid="uid://cnu5vtnrmfxkm" path="res://addons/tessera_battle/showdown/data/battle_condition.gd" id="2_hnwvf"]
+[ext_resource type="Script" uid="uid://28c7ugj5rlrh" path="res://addons/tessera_battle/showdown/dex/moves/mirrorcoat.gd" id="3_vs4yc"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="4_d485f"]
+[ext_resource type="Resource" uid="uid://b0hvavg5d4c3w" path="res://addons/tessera_battle/showdown/dex_data/types/psychic.tres" id="5_nho5r"]
+
+[sub_resource type="Resource" id="Resource_82cf0"]
+script = ExtResource("2_hnwvf")
+duration = 1
+no_copy = true
+event_priorities = Dictionary[StringName, int]({
+&"onRedirectTargetPriority": -1
+})
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "noCopy", "onRedirectTargetPriority")
+
+[resource]
+script = ExtResource("3_vs4yc")
+type = ExtResource("5_nho5r")
+category = "Special"
+pp = 20
+priority = -5
+target = "scripted"
+flags = PackedStringArray("protect", "failmefirst", "noassist")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_82cf0")
+pending_callbacks = PackedStringArray()
+id = &"mirrorcoat"
+name = "Mirror Coat"
+num = 243
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"condition": PackedStringArray("duration", "noCopy", "onRedirectTargetPriority"),
+"flags": PackedStringArray("protect", "failmefirst", "noassist")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "condition", "target", "type", "contestType")

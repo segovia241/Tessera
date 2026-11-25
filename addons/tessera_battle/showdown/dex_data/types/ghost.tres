@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="BattleType" format=3 uid="uid://3dxosc4orqvr"]
+
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="1_roqv6"]
+
+[resource]
+script = ExtResource("1_roqv6")
+damage_taken = Dictionary[String, int]({
+"Bug": 2,
+"Dark": 1,
+"Dragon": 0,
+"Electric": 0,
+"Fairy": 0,
+"Fighting": 3,
+"Fire": 0,
+"Flying": 0,
+"Ghost": 1,
+"Grass": 0,
+"Ground": 0,
+"Ice": 0,
+"Normal": 3,
+"Poison": 2,
+"Psychic": 0,
+"Rock": 0,
+"Steel": 0,
+"Stellar": 0,
+"Water": 0,
+"trapped": 3
+})
+hp_ivs = Dictionary[String, int]({
+"def": 30,
+"spd": 30
+})
+hp_dvs = Dictionary[String, int]({
+"atk": 13,
+"def": 14
+})
+id = &"ghost"
+name = "Ghost"
+key_order = {
+"HPdvs": PackedStringArray("atk", "def"),
+"HPivs": PackedStringArray("def", "spd"),
+"damageTaken": PackedStringArray("trapped", "Bug", "Dark", "Dragon", "Electric", "Fairy", "Fighting", "Fire", "Flying", "Ghost", "Grass", "Ground", "Ice", "Normal", "Poison", "Psychic", "Rock", "Steel", "Stellar", "Water")
+}
+raw_keys = PackedStringArray("damageTaken", "HPivs", "HPdvs")

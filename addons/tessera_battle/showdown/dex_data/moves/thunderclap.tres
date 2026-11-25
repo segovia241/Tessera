@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3 uid="uid://c8pwd0nbpgp4w"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_1e4uu"]
+[ext_resource type="Script" uid="uid://dow4rnmlsrb47" path="res://addons/tessera_battle/showdown/dex/moves/thunderclap.gd" id="2_thwjk"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_378yc"]
+[ext_resource type="Resource" uid="uid://ceg650odm4exf" path="res://addons/tessera_battle/showdown/dex_data/types/electric.tres" id="4_66vi8"]
+
+[resource]
+script = ExtResource("2_thwjk")
+type = ExtResource("4_66vi8")
+category = "Special"
+base_power = 70
+priority = 1
+flags = PackedStringArray("protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"thunderclap"
+name = "Thunderclap"
+num = 909
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

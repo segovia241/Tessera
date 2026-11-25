@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://fy4vkccc5xo0"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_52qq3"]
+[ext_resource type="Script" uid="uid://b8cvvyv1nq5bw" path="res://addons/tessera_battle/showdown/dex/abilities/forewarn.gd" id="2_q8u71"]
+
+[resource]
+script = ExtResource("2_q8u71")
+rating = 0.5
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"forewarn"
+name = "Forewarn"
+num = 108
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

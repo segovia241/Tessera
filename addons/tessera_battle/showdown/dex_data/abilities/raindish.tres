@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://dver6wxy726u1"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_xemgf"]
+[ext_resource type="Script" uid="uid://ckw8lskd03cmn" path="res://addons/tessera_battle/showdown/dex/abilities/raindish.gd" id="2_1l5dg"]
+
+[resource]
+script = ExtResource("2_1l5dg")
+rating = 1.5
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"raindish"
+name = "Rain Dish"
+num = 44
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

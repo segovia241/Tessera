@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://76xgbc8j331p"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_le6g5"]
+[ext_resource type="Resource" uid="uid://xcemjsi8g30g" path="res://addons/tessera_battle/showdown/dex_data/abilities/shieldsdown.tres" id="2_8sadf"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_gu1hn"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_13rfi"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_6aqoh"]
+[ext_resource type="Resource" uid="uid://cq8yjojf4ydts" path="res://addons/tessera_battle/showdown/dex_data/types/rock.tres" id="6_suqpe"]
+[ext_resource type="Resource" uid="uid://ciwhwgky17n2c" path="res://addons/tessera_battle/showdown/dex_data/types/flying.tres" id="7_5vkdj"]
+
+[resource]
+script = ExtResource("4_13rfi")
+types = Array[ExtResource("5_6aqoh")]([ExtResource("6_suqpe"), ExtResource("7_5vkdj")])
+base_stats = Dictionary[String, int]({
+"atk": 100,
+"def": 60,
+"hp": 60,
+"spa": 100,
+"spd": 60,
+"spe": 120
+})
+abilities = Dictionary[String, ExtResource("1_le6g5")]({
+"0": ExtResource("2_8sadf")
+})
+weight_kg = 0.3
+height_m = 0.3
+color = "Red"
+gender = "N"
+egg_groups = PackedStringArray("Mineral")
+tags = PackedStringArray()
+base_forme = "Red"
+other_formes = PackedStringArray("Minior-Meteor")
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acrobatics": PackedStringArray("9M", "7M"),
+&"ancientpower": PackedStringArray("9L17", "7L17"),
+&"attract": PackedStringArray("7M"),
+&"autotomize": PackedStringArray("7L31"),
+&"bulldoze": PackedStringArray("9M", "7M"),
+&"calmmind": PackedStringArray("9M", "7M"),
+&"chargebeam": PackedStringArray("9M", "7M"),
+&"confide": PackedStringArray("7M"),
+&"confuseray": PackedStringArray("9M", "9L10", "7L10"),
+&"cosmicpower": PackedStringArray("9L36", "7L36"),
+&"dazzlinggleam": PackedStringArray("9M", "7M"),
+&"defensecurl": PackedStringArray("9L3", "7L3"),
+&"doubleedge": PackedStringArray("9M", "9L43", "7L43"),
+&"doubleteam": PackedStringArray("7M"),
+&"earthpower": PackedStringArray("9M"),
+&"earthquake": PackedStringArray("9M", "7M"),
+&"endeavor": PackedStringArray("9M", "7T"),
+&"endure": PackedStringArray("9M"),
+&"explosion": PackedStringArray("9L50", "7M", "7L50"),
+&"facade": PackedStringArray("9M", "7M"),
+&"frustration": PackedStringArray("7M"),
+&"gigaimpact": PackedStringArray("9M", "7M"),
+&"gravity": PackedStringArray("9M", "7T"),
+&"gyroball": PackedStringArray("9M", "7M"),
+&"hiddenpower": PackedStringArray("7M"),
+&"hyperbeam": PackedStringArray("9M", "7M"),
+&"ironhead": PackedStringArray("9M", "7T"),
+&"lastresort": PackedStringArray("7T"),
+&"lightscreen": PackedStringArray("9M", "7M"),
+&"magnetrise": PackedStringArray("7T"),
+&"meteorbeam": PackedStringArray("9M"),
+&"powergem": PackedStringArray("9M", "9L38", "7L38"),
+&"protect": PackedStringArray("9M", "7M"),
+&"psychic": PackedStringArray("9M", "7M"),
+&"psychup": PackedStringArray("7M"),
+&"reflect": PackedStringArray("9M", "7M"),
+&"rest": PackedStringArray("9M", "7M"),
+&"return": PackedStringArray("7M"),
+&"rockblast": PackedStringArray("9M"),
+&"rockpolish": PackedStringArray("9L31", "7M"),
+&"rockslide": PackedStringArray("9M", "7M"),
+&"rocktomb": PackedStringArray("9M", "7M"),
+&"rollout": PackedStringArray("9L8", "7L8"),
+&"round": PackedStringArray("7M"),
+&"safeguard": PackedStringArray("7M"),
+&"sandstorm": PackedStringArray("9M", "7M"),
+&"scorchingsands": PackedStringArray("9M"),
+&"selfdestruct": PackedStringArray("9L22", "7L22"),
+&"shellsmash": PackedStringArray("9L45", "7L45"),
+&"sleeptalk": PackedStringArray("9M", "7M"),
+&"snore": PackedStringArray("7T"),
+&"solarbeam": PackedStringArray("9M", "7M"),
+&"stealthrock": PackedStringArray("9M", "9L24", "7T", "7L24"),
+&"stoneedge": PackedStringArray("9M", "7M"),
+&"substitute": PackedStringArray("9M", "7M"),
+&"swagger": PackedStringArray("7M"),
+&"swift": PackedStringArray("9M", "9L15", "7L15"),
+&"tackle": PackedStringArray("9L1", "7L1"),
+&"takedown": PackedStringArray("9M", "9L29", "7L29"),
+&"telekinesis": PackedStringArray("7T"),
+&"terablast": PackedStringArray("9M"),
+&"toxic": PackedStringArray("7M"),
+&"uturn": PackedStringArray("9M", "7M"),
+&"zenheadbutt": PackedStringArray("9M", "7T")
+})
+pending_callbacks = PackedStringArray()
+id = &"minior"
+name = "Minior"
+num = 774
+extra = {
+"cosmeticFormes": ["Minior-Orange", "Minior-Yellow", "Minior-Green", "Minior-Blue", "Minior-Indigo", "Minior-Violet"],
+"formeOrder": ["Minior-Meteor", "Minior-Meteor", "Minior-Meteor", "Minior-Meteor", "Minior-Meteor", "Minior-Meteor", "Minior-Meteor", "Minior", "Minior-Orange", "Minior-Yellow", "Minior-Green", "Minior-Blue", "Minior-Indigo", "Minior-Violet"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "otherFormes", "cosmeticFormes", "formeOrder")

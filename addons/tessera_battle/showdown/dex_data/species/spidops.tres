@@ -1,0 +1,104 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://osp4uar73dib"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_4qqbl"]
+[ext_resource type="Resource" uid="uid://brlqbcxscp0si" path="res://addons/tessera_battle/showdown/dex_data/abilities/insomnia.tres" id="2_0o3bs"]
+[ext_resource type="Resource" uid="uid://orbaxfw4q82e" path="res://addons/tessera_battle/showdown/dex_data/abilities/stakeout.tres" id="3_bbgrp"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="4_w35ej"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="5_60h1i"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="6_rlgeg"]
+[ext_resource type="Resource" uid="uid://h6ebuoy7kye5" path="res://addons/tessera_battle/showdown/dex_data/types/bug.tres" id="7_m3b20"]
+
+[resource]
+script = ExtResource("5_60h1i")
+types = Array[ExtResource("6_rlgeg")]([ExtResource("7_m3b20")])
+base_stats = Dictionary[String, int]({
+"atk": 79,
+"def": 92,
+"hp": 60,
+"spa": 52,
+"spd": 86,
+"spe": 35
+})
+abilities = Dictionary[String, ExtResource("1_4qqbl")]({
+"0": ExtResource("2_0o3bs"),
+"H": ExtResource("3_bbgrp")
+})
+weight_kg = 16.5
+height_m = 1.0
+color = "Green"
+egg_groups = PackedStringArray("Bug")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Tarountula"
+evos = PackedStringArray()
+evo_level = 15
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"aerialace": PackedStringArray("9M"),
+&"assurance": PackedStringArray("9L8"),
+&"block": PackedStringArray("9L19"),
+&"bodyslam": PackedStringArray("9M"),
+&"brickbreak": PackedStringArray("9M"),
+&"bugbite": PackedStringArray("9M", "9L14"),
+&"bugbuzz": PackedStringArray("9M"),
+&"bulletseed": PackedStringArray("9M"),
+&"circlethrow": PackedStringArray("9L41"),
+&"counter": PackedStringArray("9L24"),
+&"electroweb": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"falseswipe": PackedStringArray("9M"),
+&"feint": PackedStringArray("9L11"),
+&"fling": PackedStringArray("9M"),
+&"gastroacid": PackedStringArray("9L37"),
+&"gigadrain": PackedStringArray("9M"),
+&"gigaimpact": PackedStringArray("9M"),
+&"grassknot": PackedStringArray("9M"),
+&"headbutt": PackedStringArray("9L28"),
+&"knockoff": PackedStringArray("9M"),
+&"leechlife": PackedStringArray("9M"),
+&"lowkick": PackedStringArray("9M"),
+&"lunge": PackedStringArray("9M"),
+&"painsplit": PackedStringArray("9M"),
+&"poisonjab": PackedStringArray("9M"),
+&"pounce": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"raindance": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"reversal": PackedStringArray("9M"),
+&"rocktomb": PackedStringArray("9M"),
+&"scaryface": PackedStringArray("9M"),
+&"shadowclaw": PackedStringArray("9M"),
+&"silktrap": PackedStringArray("9L0"),
+&"skittersmack": PackedStringArray("9M", "9L49"),
+&"sleeptalk": PackedStringArray("9M"),
+&"spikes": PackedStringArray("9M"),
+&"stickyweb": PackedStringArray("9L33"),
+&"stringshot": PackedStringArray("9L1"),
+&"strugglebug": PackedStringArray("9M", "9L5"),
+&"substitute": PackedStringArray("9M"),
+&"sunnyday": PackedStringArray("9M"),
+&"tackle": PackedStringArray("9L1"),
+&"takedown": PackedStringArray("9M"),
+&"taunt": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M"),
+&"throatchop": PackedStringArray("9M", "9L45"),
+&"toxicspikes": PackedStringArray("9M"),
+&"trailblaze": PackedStringArray("9M"),
+&"upperhand": PackedStringArray("9M"),
+&"uturn": PackedStringArray("9M"),
+&"xscissor": PackedStringArray("9M")
+})
+pending_callbacks = PackedStringArray()
+id = &"spidops"
+name = "Spidops"
+num = 918
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cdy1i4onk8fmv"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_dwty7"]
+[ext_resource type="Resource" uid="uid://dg3xi21mk8f5j" path="res://addons/tessera_battle/showdown/dex_data/abilities/aurabreak.tres" id="2_fiphb"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_dgrjr"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_2cefx"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_7yqhj"]
+[ext_resource type="Resource" uid="uid://cjn3vc6m66oge" path="res://addons/tessera_battle/showdown/dex_data/types/dragon.tres" id="6_65dgr"]
+[ext_resource type="Resource" uid="uid://dvaw3x76rd70d" path="res://addons/tessera_battle/showdown/dex_data/types/ground.tres" id="7_vk8mx"]
+
+[resource]
+script = ExtResource("4_2cefx")
+types = Array[ExtResource("5_7yqhj")]([ExtResource("6_65dgr"), ExtResource("7_vk8mx")])
+base_stats = Dictionary[String, int]({
+"atk": 70,
+"def": 91,
+"hp": 216,
+"spa": 216,
+"spd": 85,
+"spe": 100
+})
+abilities = Dictionary[String, ExtResource("1_dwty7")]({
+"0": ExtResource("2_fiphb")
+})
+weight_kg = 610.0
+height_m = 7.7
+color = "Green"
+gender = "N"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray()
+base_species = "Zygarde"
+forme = "Mega"
+other_formes = PackedStringArray()
+required_item = "Zygardite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"zygardemega"
+name = "Zygarde-Mega"
+num = 718
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"battleOnly": ["Zygarde", "Zygarde-10%"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "battleOnly", "gen")

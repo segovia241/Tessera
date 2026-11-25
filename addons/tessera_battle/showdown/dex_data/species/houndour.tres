@@ -1,0 +1,159 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://5vsw3d3fqd12"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_i3y7p"]
+[ext_resource type="Resource" uid="uid://b27j58y8l1exl" path="res://addons/tessera_battle/showdown/dex_data/abilities/earlybird.tres" id="2_utd3u"]
+[ext_resource type="Resource" uid="uid://d2ris8rkblan5" path="res://addons/tessera_battle/showdown/dex_data/abilities/flashfire.tres" id="3_occh3"]
+[ext_resource type="Resource" uid="uid://bupcf7l73hylh" path="res://addons/tessera_battle/showdown/dex_data/abilities/unnerve.tres" id="4_yxobv"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="5_5lg5x"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="6_k84pf"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="7_glrc7"]
+[ext_resource type="Resource" uid="uid://b1es4k5rxact1" path="res://addons/tessera_battle/showdown/dex_data/types/dark.tres" id="8_60bhq"]
+[ext_resource type="Resource" uid="uid://bwj8n2aq2gqol" path="res://addons/tessera_battle/showdown/dex_data/types/fire.tres" id="9_lt31q"]
+
+[resource]
+script = ExtResource("6_k84pf")
+types = Array[ExtResource("7_glrc7")]([ExtResource("8_60bhq"), ExtResource("9_lt31q")])
+base_stats = Dictionary[String, int]({
+"atk": 60,
+"def": 30,
+"hp": 45,
+"spa": 80,
+"spd": 50,
+"spe": 65
+})
+abilities = Dictionary[String, ExtResource("1_i3y7p")]({
+"0": ExtResource("2_utd3u"),
+"1": ExtResource("3_occh3"),
+"H": ExtResource("4_yxobv")
+})
+weight_kg = 10.8
+height_m = 0.6
+color = "Black"
+egg_groups = PackedStringArray("Field")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Houndoom")
+tier = "LC"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"attract": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3M"),
+&"beatup": PackedStringArray("9L25", "7L25", "7E", "7V", "6L25", "6E", "5L25", "5E", "4L27", "4E", "3E"),
+&"bite": PackedStringArray("9L16", "7L16", "7V", "6L16", "5L16", "4L17", "3L25"),
+&"bodyslam": PackedStringArray("9M", "3T"),
+&"burningjealousy": PackedStringArray("9M"),
+&"captivate": PackedStringArray("4M"),
+&"charm": PackedStringArray("3S1"),
+&"comeuppance": PackedStringArray("9L37"),
+&"confide": PackedStringArray("7M", "6M"),
+&"counter": PackedStringArray("9E", "7E", "7V", "6E", "5E", "4E", "3T", "3E"),
+&"crunch": PackedStringArray("9M", "9L49", "7L49", "7V", "6L49", "5L49", "4L48", "3L49"),
+&"curse": PackedStringArray("7V"),
+&"darkpulse": PackedStringArray("9M", "7M", "6M", "5T", "5D", "4M"),
+&"destinybond": PackedStringArray("9E", "7E", "6E"),
+&"detect": PackedStringArray("7V"),
+&"doubleedge": PackedStringArray("9M", "3T"),
+&"doubleteam": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3M"),
+&"dreameater": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3T"),
+&"embargo": PackedStringArray("7M", "7L37", "6M", "6L37", "5M", "5L37", "4M", "4L40"),
+&"ember": PackedStringArray("9L1", "7L1", "7V", "6L1", "5L1", "4L1", "3L1", "3S0", "3S1"),
+&"endure": PackedStringArray("9M", "7V", "4M", "3T"),
+&"facade": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
+&"feint": PackedStringArray("9E", "7E", "6E", "5E", "5D", "4E"),
+&"feintattack": PackedStringArray("7L32", "7V", "6L32", "5L32", "4L35", "3L37", "3S1"),
+&"fireblast": PackedStringArray("9M", "7M", "7V", "6M", "5M", "4M", "3M"),
+&"firefang": PackedStringArray("9M", "9L28", "7L28", "7E", "6L28", "6E", "5L28", "5E", "4L30", "4E"),
+&"firespin": PackedStringArray("9M", "9E", "7E", "7V", "6E", "5E", "4E", "3E"),
+&"flamecharge": PackedStringArray("9M", "7M", "6M", "5M"),
+&"flamethrower": PackedStringArray("9M", "9L44", "7M", "7L44", "7V", "6M", "6L44", "5M", "5L44", "4M", "4L43", "3M", "3L43"),
+&"flareblitz": PackedStringArray("9M"),
+&"foulplay": PackedStringArray("9M", "9L40", "7T", "7L40", "6T", "6L40", "5T", "5L40"),
+&"frustration": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3M"),
+&"headbutt": PackedStringArray("7V", "4T"),
+&"heatwave": PackedStringArray("9M", "7T", "6T", "5T", "4T"),
+&"helpinghand": PackedStringArray("9M"),
+&"hiddenpower": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3M"),
+&"howl": PackedStringArray("9L4", "7L4", "6L4", "5L4", "5D", "4L4", "3L7", "3S0"),
+&"hypervoice": PackedStringArray("9M", "7T", "6T", "5T"),
+&"incinerate": PackedStringArray("9L20", "6M", "5M"),
+&"inferno": PackedStringArray("9L56", "7L56", "6L56", "5L56"),
+&"irontail": PackedStringArray("7T", "7V", "6T", "5T", "4M", "3M"),
+&"lashout": PackedStringArray("9M"),
+&"leer": PackedStringArray("9L1", "7L1", "7V", "6L1", "5L1", "4L1", "3L1", "3S0"),
+&"mimic": PackedStringArray("3T"),
+&"mudshot": PackedStringArray("9M"),
+&"mudslap": PackedStringArray("9M", "7V", "4T", "3T"),
+&"nastyplot": PackedStringArray("9M", "9L52", "7L52", "7E", "6L52", "6E", "5L52", "5E", "4L53", "4E"),
+&"naturalgift": PackedStringArray("4M"),
+&"nightmare": PackedStringArray("7V", "3T"),
+&"odorsleuth": PackedStringArray("7L20", "6L20", "5L20", "4L22", "3L31"),
+&"overheat": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
+&"painsplit": PackedStringArray("9M"),
+&"payback": PackedStringArray("7M", "6M", "5M", "4M"),
+&"protect": PackedStringArray("9M", "7M", "7V", "6M", "5M", "4M", "3M"),
+&"psychicfangs": PackedStringArray("9M"),
+&"punishment": PackedStringArray("7E", "6E", "5E", "4E"),
+&"pursuit": PackedStringArray("7E", "7V", "6E", "5E", "4E", "3E"),
+&"rage": PackedStringArray("7E", "7V", "6E", "5E", "4E", "3E"),
+&"raindance": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M", "7M", "7V", "6M", "5M", "4M", "3M"),
+&"retaliate": PackedStringArray("6M", "5M"),
+&"return": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3M"),
+&"reversal": PackedStringArray("9M", "9E", "7E", "7V", "6E", "5E", "4E", "3E"),
+&"roar": PackedStringArray("9M", "9L13", "7M", "7L13", "7V", "6M", "6L13", "5M", "5L13", "4M", "4L14", "3M", "3L19", "3S1"),
+&"rocksmash": PackedStringArray("7V", "6M", "5M", "4M", "3M"),
+&"roleplay": PackedStringArray("7T", "6T", "5T", "4T"),
+&"round": PackedStringArray("7M", "6M", "5M"),
+&"scaryface": PackedStringArray("9M"),
+&"secretpower": PackedStringArray("6M", "4M", "3M"),
+&"shadowball": PackedStringArray("9M", "7M", "7V", "6M", "5M", "4M", "3M"),
+&"sleeptalk": PackedStringArray("9M", "7M", "7V", "6M", "5T", "4M", "3T"),
+&"sludgebomb": PackedStringArray("9M", "7M", "7V", "6M", "5M", "4M", "3M"),
+&"smog": PackedStringArray("9L8", "7L8", "7V", "6L8", "5L8", "4L9", "3L13"),
+&"snarl": PackedStringArray("9M", "7M", "6M", "5M"),
+&"snatch": PackedStringArray("7T", "6T", "5T", "4M", "3M"),
+&"snore": PackedStringArray("7T", "7V", "6T", "5T", "4T", "3T"),
+&"solarbeam": PackedStringArray("9M", "7M", "7V", "6M", "5M", "4M", "3M"),
+&"spite": PackedStringArray("9M", "9E", "7T", "7E", "7V", "6T", "6E", "5T", "5E", "4T", "4E", "3E"),
+&"substitute": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3T"),
+&"suckerpunch": PackedStringArray("9E", "7E", "6E", "5E", "4T"),
+&"sunnyday": PackedStringArray("9M", "7M", "7V", "6M", "5M", "4M", "3M"),
+&"superfang": PackedStringArray("9M", "7T", "6T", "5T", "4T"),
+&"swagger": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3T"),
+&"swift": PackedStringArray("7V", "4T", "3T"),
+&"takedown": PackedStringArray("9M"),
+&"taunt": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
+&"temperflare": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M", "7M", "7V", "6M", "5M", "4M", "3M"),
+&"thunderfang": PackedStringArray("9M", "9E", "7E", "6E", "5E", "4E"),
+&"torment": PackedStringArray("9L32", "7M", "6M", "5M", "4M", "3M"),
+&"toxic": PackedStringArray("9M", "7M", "7V", "6M", "5M", "4M", "3M"),
+&"trailblaze": PackedStringArray("9M"),
+&"uproar": PackedStringArray("7T", "6T", "5T", "4T"),
+&"willowisp": PackedStringArray("9M", "7M", "6M", "5M", "4M", "4E", "3E")
+})
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 3.0,
+"level": 10.0,
+"moves": ["leer", "ember", "howl"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 17.0,
+"moves": ["charm", "feintattack", "ember", "roar"]
+}]
+}
+pokemon_go = {
+"encounters": ["wild"]
+}
+pending_callbacks = PackedStringArray()
+id = &"houndour"
+name = "Houndour"
+num = 228
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

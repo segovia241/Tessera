@@ -1,0 +1,7 @@
+extends BattleMove
+
+func base_power_callback(battle: Variant, pokemon: Variant = null, target: Variant = null, move: Variant = null) -> Variant:
+	if not (JS.truthy(pokemon.item)):
+		battle.debug("BP doubled for no item")
+		return (JS.getp(move, "basePower") * 2)
+	return JS.getp(move, "basePower")

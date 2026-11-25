@@ -1,0 +1,10 @@
+extends BattleAbility
+
+func on_try_boost(battle: Variant, boost: Variant = null, target: Variant = null, source: Variant = null, effect: Variant = null) -> Variant:
+	if ((source) and (JS.seq(target, source))):
+		return null
+	if ((JS.truthy(JS.getp(boost, "atk"))) and ((JS.to_num(JS.getp(boost, "atk")) < 0))):
+		JS.del(boost, "atk")
+		if not (JS.truthy(JS.getp((effect), "secondaries"))):
+			battle.add("-fail", target, "unboost", "atk", "[from] ability: Hyper Cutter", ("[of] " + JS.string(target)))
+	return null

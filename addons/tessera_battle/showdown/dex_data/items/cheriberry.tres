@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://b68p1eqnhsd3w"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_f007v"]
+[ext_resource type="Script" uid="uid://dr2474exefj3n" path="res://addons/tessera_battle/showdown/dex/items/cheriberry.gd" id="2_lw8uy"]
+
+[resource]
+script = ExtResource("2_lw8uy")
+is_berry = true
+natural_gift_power = 80
+natural_gift_type = "Fire"
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"cheriberry"
+name = "Cheri Berry"
+num = 149
+gen = 3
+extra = {
+"spritenum": 63.0
+}
+key_order = {
+"naturalGift": PackedStringArray("basePower", "type")
+}
+raw_keys = PackedStringArray("name", "spritenum", "isBerry", "naturalGift", "num", "gen")

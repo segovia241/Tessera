@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://n8fb7ttpl3g4"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_8yf0n"]
+[ext_resource type="Script" uid="uid://h10256rnhfwv" path="res://addons/tessera_battle/showdown/dex/items/audinite.gd" id="2_7i25u"]
+
+[resource]
+script = ExtResource("2_7i25u")
+mega_stone = Dictionary[String, String]({
+"Audino": "Audino-Mega"
+})
+item_user = PackedStringArray("Audino")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"audinite"
+name = "Audinite"
+num = 757
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"spritenum": 617.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

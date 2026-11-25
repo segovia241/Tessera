@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3 uid="uid://bs5hqo55l4bq"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_dv6ci"]
+[ext_resource type="Script" uid="uid://cqdm83aahwxq3" path="res://addons/tessera_battle/showdown/dex/abilities/neutralizinggas.gd" id="2_2htrt"]
+
+[resource]
+script = ExtResource("2_2htrt")
+rating = 3.5
+flags = PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap", "notransform")
+event_priorities = Dictionary[StringName, int]({
+&"onSwitchInPriority": 2
+})
+pending_callbacks = PackedStringArray()
+id = &"neutralizinggas"
+name = "Neutralizing Gas"
+num = 256
+key_order = {
+"flags": PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap", "notransform")
+}
+raw_keys = PackedStringArray("onSwitchInPriority", "flags", "name", "rating", "num")

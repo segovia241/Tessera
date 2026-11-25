@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://bycdf4xyful7h"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_ahwer"]
+[ext_resource type="Script" uid="uid://dtnwsjgivp0os" path="res://addons/tessera_battle/showdown/data/battle_item.gd" id="2_88x4y"]
+
+[resource]
+script = ExtResource("2_88x4y")
+is_pokeball = true
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"cherishball"
+name = "Cherish Ball"
+num = 16
+gen = 4
+is_nonstandard = "Unobtainable"
+extra = {
+"spritenum": 64.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "num", "gen", "isPokeball", "isNonstandard")

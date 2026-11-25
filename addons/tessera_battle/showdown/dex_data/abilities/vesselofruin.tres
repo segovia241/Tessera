@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://dc734r5gj0dya"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_lrswv"]
+[ext_resource type="Script" uid="uid://b4vv72ykrbw8t" path="res://addons/tessera_battle/showdown/dex/abilities/vesselofruin.gd" id="2_td2xi"]
+
+[resource]
+script = ExtResource("2_td2xi")
+rating = 4.5
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"vesselofruin"
+name = "Vessel of Ruin"
+num = 284
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

@@ -1,0 +1,100 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cedk60q4gjex4"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_gwcnp"]
+[ext_resource type="Resource" uid="uid://dxwwxl1ovk22j" path="res://addons/tessera_battle/showdown/dex_data/abilities/owntempo.tres" id="2_bg0mk"]
+[ext_resource type="Resource" uid="uid://br6sffwfl6dma" path="res://addons/tessera_battle/showdown/dex_data/abilities/technician.tres" id="3_r5fcu"]
+[ext_resource type="Resource" uid="uid://ch734u3tlv8qr" path="res://addons/tessera_battle/showdown/dex_data/abilities/moody.tres" id="4_82h21"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="5_1wsq0"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="6_otjnx"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="7_6lbpf"]
+[ext_resource type="Resource" uid="uid://l3a2mns5bpd1" path="res://addons/tessera_battle/showdown/dex_data/types/normal.tres" id="8_fce07"]
+
+[resource]
+script = ExtResource("6_otjnx")
+types = Array[ExtResource("7_6lbpf")]([ExtResource("8_fce07")])
+base_stats = Dictionary[String, int]({
+"atk": 20,
+"def": 35,
+"hp": 55,
+"spa": 20,
+"spd": 45,
+"spe": 75
+})
+abilities = Dictionary[String, ExtResource("1_gwcnp")]({
+"0": ExtResource("2_bg0mk"),
+"1": ExtResource("3_r5fcu"),
+"H": ExtResource("4_82h21")
+})
+weight_kg = 58.0
+height_m = 1.2
+color = "White"
+egg_groups = PackedStringArray("Field")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"captivate": PackedStringArray("5D"),
+&"doubleslap": PackedStringArray("3S1"),
+&"falseswipe": PackedStringArray("5S2"),
+&"flamethrower": PackedStringArray("6S3"),
+&"furyswipes": PackedStringArray("6S3"),
+&"irontail": PackedStringArray("3S1"),
+&"meanlook": PackedStringArray("5S2"),
+&"odorsleuth": PackedStringArray("5S2"),
+&"seismictoss": PackedStringArray("6S3"),
+&"sketch": PackedStringArray("9L1", "7L1", "7V", "6L1", "6S3", "5L1", "5D", "4L1", "3L1", "3S1", "3S0"),
+&"sleeptalk": PackedStringArray("5D"),
+&"spore": PackedStringArray("5S2"),
+&"tailwhip": PackedStringArray("3S1")
+})
+learnset_data = {
+"eventData": [{
+"abilities": ["owntempo"],
+"gender": "M",
+"generation": 3.0,
+"level": 10.0,
+"moves": ["sketch"],
+"pokeball": "pokeball"
+}, {
+"abilities": ["owntempo"],
+"generation": 3.0,
+"level": 45.0,
+"moves": ["sketch", "tailwhip", "doubleslap", "irontail"]
+}, {
+"abilities": ["technician"],
+"gender": "F",
+"generation": 5.0,
+"ivs": {
+"atk": 31.0,
+"spe": 31.0
+},
+"level": 50.0,
+"moves": ["falseswipe", "spore", "odorsleuth", "meanlook"],
+"nature": "Jolly",
+"pokeball": "cherishball"
+}, {
+"abilities": ["owntempo"],
+"gender": "M",
+"generation": 6.0,
+"level": 40.0,
+"moves": ["sketch", "furyswipes", "seismictoss", "flamethrower"],
+"nature": "Jolly",
+"pokeball": "cherishball"
+}]
+}
+pokemon_go = {
+"encounters": ["wild"]
+}
+pending_callbacks = PackedStringArray()
+id = &"smeargle"
+name = "Smeargle"
+num = 235
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

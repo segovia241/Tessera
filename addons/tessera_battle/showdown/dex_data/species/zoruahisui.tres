@@ -1,0 +1,106 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://01wuq8q37ut"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_61b1d"]
+[ext_resource type="Resource" uid="uid://di3gqmjxgtvgn" path="res://addons/tessera_battle/showdown/dex_data/abilities/illusion.tres" id="2_v6ubp"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_gbvvm"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_ku72x"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_qwow4"]
+[ext_resource type="Resource" uid="uid://l3a2mns5bpd1" path="res://addons/tessera_battle/showdown/dex_data/types/normal.tres" id="6_g6tqe"]
+[ext_resource type="Resource" uid="uid://3dxosc4orqvr" path="res://addons/tessera_battle/showdown/dex_data/types/ghost.tres" id="7_u03t6"]
+
+[resource]
+script = ExtResource("4_ku72x")
+types = Array[ExtResource("5_qwow4")]([ExtResource("6_g6tqe"), ExtResource("7_u03t6")])
+base_stats = Dictionary[String, int]({
+"atk": 60,
+"def": 40,
+"hp": 35,
+"spa": 85,
+"spd": 40,
+"spe": 70
+})
+abilities = Dictionary[String, ExtResource("1_61b1d")]({
+"0": ExtResource("2_v6ubp")
+})
+weight_kg = 12.5
+height_m = 0.7
+color = "Gray"
+gender_ratio = Dictionary[String, float]({
+"F": 0.125,
+"M": 0.875
+})
+egg_groups = PackedStringArray("Field")
+tags = PackedStringArray()
+base_species = "Zorua"
+forme = "Hisui"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Zoroark-Hisui")
+tier = "LC"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"agility": PackedStringArray("9M", "9L32"),
+&"bittermalice": PackedStringArray("9L40"),
+&"burningjealousy": PackedStringArray("9M"),
+&"calmmind": PackedStringArray("9M"),
+&"comeuppance": PackedStringArray("9E"),
+&"confuseray": PackedStringArray("9M"),
+&"curse": PackedStringArray("9M", "9L16"),
+&"darkpulse": PackedStringArray("9M"),
+&"detect": PackedStringArray("9E"),
+&"dig": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"extrasensory": PackedStringArray("9E"),
+&"facade": PackedStringArray("9M"),
+&"faketears": PackedStringArray("9M"),
+&"fling": PackedStringArray("9M"),
+&"focuspunch": PackedStringArray("9M"),
+&"foulplay": PackedStringArray("9M", "9L48"),
+&"gigaimpact": PackedStringArray("9M"),
+&"hex": PackedStringArray("9M"),
+&"honeclaws": PackedStringArray("9L8"),
+&"hyperbeam": PackedStringArray("9M"),
+&"icywind": PackedStringArray("9M"),
+&"imprison": PackedStringArray("9M"),
+&"knockoff": PackedStringArray("9M", "9L24"),
+&"lashout": PackedStringArray("9M"),
+&"leer": PackedStringArray("9L1"),
+&"memento": PackedStringArray("9E"),
+&"nastyplot": PackedStringArray("9M", "9L44"),
+&"nightshade": PackedStringArray("9M"),
+&"painsplit": PackedStringArray("9M"),
+&"phantomforce": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"psychup": PackedStringArray("9M"),
+&"raindance": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"roar": PackedStringArray("9M"),
+&"scratch": PackedStringArray("9L1"),
+&"shadowball": PackedStringArray("9M", "9L36"),
+&"shadowclaw": PackedStringArray("9M"),
+&"shadowsneak": PackedStringArray("9L12"),
+&"skittersmack": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"sludgebomb": PackedStringArray("9M"),
+&"snarl": PackedStringArray("9M"),
+&"snowscape": PackedStringArray("9M"),
+&"spite": PackedStringArray("9M", "9L28"),
+&"substitute": PackedStringArray("9M"),
+&"swift": PackedStringArray("9M"),
+&"takedown": PackedStringArray("9M"),
+&"taunt": PackedStringArray("9M", "9L20"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M"),
+&"torment": PackedStringArray("9L4"),
+&"trick": PackedStringArray("9M"),
+&"uturn": PackedStringArray("9M"),
+&"willowisp": PackedStringArray("9M")
+})
+pending_callbacks = PackedStringArray()
+id = &"zoruahisui"
+name = "Zorua-Hisui"
+num = 570
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

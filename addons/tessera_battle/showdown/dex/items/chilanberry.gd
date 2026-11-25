@@ -1,0 +1,13 @@
+extends BattleItem
+
+func on_source_modify_damage(battle: Variant, damage: Variant = null, source: Variant = null, target: Variant = null, move: Variant = null) -> Variant:
+	if (((JS.getp(move, "type") == "Normal")) and (((((not (JS.truthy(JS.getp(target.volatiles, "substitute")))) or (JS.truthy(JS.getp(JS.getp(move, "flags"), "bypasssub"))))) or (((JS.getp(move, "infiltrates")) and ((JS.to_num(battle.gen) >= 6))))))):
+		if target.eatItem():
+			battle.debug("-50% reduction")
+			battle.add("-enditem", target, battle.effect, "[weaken]")
+			return battle.chainModify(0.5)
+	return null
+
+func on_eat(battle: Variant) -> Variant:
+	pass
+	return null

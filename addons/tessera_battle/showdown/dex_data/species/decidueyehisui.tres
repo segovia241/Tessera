@@ -1,0 +1,131 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://clw7yojppep15"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_ta0qh"]
+[ext_resource type="Resource" uid="uid://c3rfdoqmn0mbc" path="res://addons/tessera_battle/showdown/dex_data/abilities/overgrow.tres" id="2_dilgy"]
+[ext_resource type="Resource" uid="uid://d0lb2lbt1o6k3" path="res://addons/tessera_battle/showdown/dex_data/abilities/scrappy.tres" id="3_jrdab"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="4_gckw0"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="5_yfiis"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="6_x0oqg"]
+[ext_resource type="Resource" uid="uid://ygi7sjc5pkpo" path="res://addons/tessera_battle/showdown/dex_data/types/grass.tres" id="7_h64hj"]
+[ext_resource type="Resource" uid="uid://sowapgscpsoy" path="res://addons/tessera_battle/showdown/dex_data/types/fighting.tres" id="8_uuwtu"]
+
+[resource]
+script = ExtResource("5_yfiis")
+types = Array[ExtResource("6_x0oqg")]([ExtResource("7_h64hj"), ExtResource("8_uuwtu")])
+base_stats = Dictionary[String, int]({
+"atk": 112,
+"def": 80,
+"hp": 88,
+"spa": 95,
+"spd": 95,
+"spe": 60
+})
+abilities = Dictionary[String, ExtResource("1_ta0qh")]({
+"0": ExtResource("2_dilgy"),
+"H": ExtResource("3_jrdab")
+})
+weight_kg = 37.0
+height_m = 1.6
+color = "Brown"
+gender_ratio = Dictionary[String, float]({
+"F": 0.125,
+"M": 0.875
+})
+egg_groups = PackedStringArray("Flying")
+tags = PackedStringArray()
+base_species = "Decidueye"
+forme = "Hisui"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Dartrix"
+evos = PackedStringArray()
+evo_level = 36
+tier = "PU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"aerialace": PackedStringArray("9M"),
+&"aircutter": PackedStringArray("9M"),
+&"airslash": PackedStringArray("9M"),
+&"aurasphere": PackedStringArray("9M"),
+&"batonpass": PackedStringArray("9M"),
+&"bravebird": PackedStringArray("9M", "9L58"),
+&"brickbreak": PackedStringArray("9M"),
+&"bulkup": PackedStringArray("9M", "9L30"),
+&"bulletseed": PackedStringArray("9M"),
+&"closecombat": PackedStringArray("9M"),
+&"coaching": PackedStringArray("9M"),
+&"confuseray": PackedStringArray("9M"),
+&"dualwingbeat": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"energyball": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"falseswipe": PackedStringArray("9M"),
+&"featherdance": PackedStringArray("9M", "9L51"),
+&"focusblast": PackedStringArray("9M"),
+&"focuspunch": PackedStringArray("9M"),
+&"frenzyplant": PackedStringArray("9M"),
+&"gigadrain": PackedStringArray("9M"),
+&"gigaimpact": PackedStringArray("9M"),
+&"grassknot": PackedStringArray("9M"),
+&"grasspledge": PackedStringArray("9M"),
+&"grassyglide": PackedStringArray("9M"),
+&"grassyterrain": PackedStringArray("9M"),
+&"growl": PackedStringArray("9L1"),
+&"haze": PackedStringArray("9M"),
+&"helpinghand": PackedStringArray("9M"),
+&"hyperbeam": PackedStringArray("9M"),
+&"knockoff": PackedStringArray("9M"),
+&"leafage": PackedStringArray("9L1"),
+&"leafblade": PackedStringArray("9L44"),
+&"leafstorm": PackedStringArray("9M", "9L1"),
+&"lightscreen": PackedStringArray("9M"),
+&"lowkick": PackedStringArray("9M"),
+&"lowsweep": PackedStringArray("9M"),
+&"magicalleaf": PackedStringArray("9M"),
+&"nastyplot": PackedStringArray("9M"),
+&"nightshade": PackedStringArray("9M"),
+&"peck": PackedStringArray("9L9"),
+&"pluck": PackedStringArray("9L25"),
+&"protect": PackedStringArray("9M"),
+&"raindance": PackedStringArray("9M"),
+&"razorleaf": PackedStringArray("9L15"),
+&"rest": PackedStringArray("9M"),
+&"reversal": PackedStringArray("9M"),
+&"rocktomb": PackedStringArray("9M"),
+&"scaryface": PackedStringArray("9M"),
+&"seedbomb": PackedStringArray("9M"),
+&"shadowclaw": PackedStringArray("9M"),
+&"shadowsneak": PackedStringArray("9L12"),
+&"sleeptalk": PackedStringArray("9M"),
+&"smackdown": PackedStringArray("9M"),
+&"solarbeam": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"suckerpunch": PackedStringArray("9L37"),
+&"sunnyday": PackedStringArray("9M"),
+&"swift": PackedStringArray("9M"),
+&"swordsdance": PackedStringArray("9M"),
+&"synthesis": PackedStringArray("9L20"),
+&"tackle": PackedStringArray("9L1"),
+&"tailwind": PackedStringArray("9M"),
+&"takedown": PackedStringArray("9M"),
+&"taunt": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"trailblaze": PackedStringArray("9M"),
+&"triplearrows": PackedStringArray("9L0"),
+&"upperhand": PackedStringArray("9M"),
+&"uturn": PackedStringArray("9M", "9L1")
+})
+pokemon_go = {
+"encounters": ["raid"]
+}
+pending_callbacks = PackedStringArray()
+id = &"decidueyehisui"
+name = "Decidueye-Hisui"
+num = 724
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

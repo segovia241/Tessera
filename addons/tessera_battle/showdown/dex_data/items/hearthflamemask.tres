@@ -1,0 +1,25 @@
+[gd_resource type="Resource" format=3 uid="uid://boc45v8kphapq"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_q2n66"]
+[ext_resource type="Script" uid="uid://bpvmn7d8log06" path="res://addons/tessera_battle/showdown/dex/items/hearthflamemask.gd" id="2_fpg23"]
+
+[resource]
+script = ExtResource("2_fpg23")
+fling = {
+"basePower": 60.0
+}
+item_user = PackedStringArray("Ogerpon-Hearthflame")
+forced_forme = "Ogerpon-Hearthflame"
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 15
+})
+pending_callbacks = PackedStringArray()
+id = &"hearthflamemask"
+name = "Hearthflame Mask"
+num = 2408
+gen = 9
+extra = {
+"spritenum": 760.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onBasePowerPriority", "forcedForme", "itemUser", "num", "gen")

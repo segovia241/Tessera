@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://od1u6inaclu7"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_k3bwg"]
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="2_m3l4h"]
+
+[resource]
+script = ExtResource("2_m3l4h")
+rating = 3.5
+flags = PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap", "breakable")
+pending_callbacks = PackedStringArray()
+id = &"terashell"
+name = "Tera Shell"
+num = 308
+key_order = {
+"flags": PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap", "breakable")
+}
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

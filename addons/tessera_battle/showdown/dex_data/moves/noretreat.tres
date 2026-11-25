@@ -1,0 +1,42 @@
+[gd_resource type="Resource" format=3 uid="uid://bm04p6f8behlk"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_f8yta"]
+[ext_resource type="Script" uid="uid://cnu5vtnrmfxkm" path="res://addons/tessera_battle/showdown/data/battle_condition.gd" id="2_7wq1n"]
+[ext_resource type="Script" uid="uid://c6j2jj2d28ffo" path="res://addons/tessera_battle/showdown/dex/moves/noretreat.gd" id="3_rcnk6"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="4_3kalo"]
+[ext_resource type="Resource" uid="uid://sowapgscpsoy" path="res://addons/tessera_battle/showdown/dex_data/types/fighting.tres" id="5_exmul"]
+
+[sub_resource type="Resource" id="Resource_fadde"]
+script = ExtResource("2_7wq1n")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray()
+
+[resource]
+script = ExtResource("3_rcnk6")
+type = ExtResource("5_exmul")
+accuracy = 0
+always_hits = true
+target = "self"
+flags = PackedStringArray("snatch", "metronome")
+boosts = Dictionary[String, int]({
+"atk": 1,
+"def": 1,
+"spa": 1,
+"spd": 1,
+"spe": 1
+})
+volatile_status = "noretreat"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_fadde")
+pending_callbacks = PackedStringArray()
+id = &"noretreat"
+name = "No Retreat"
+num = 748
+key_order = {
+"boosts": PackedStringArray("atk", "def", "spa", "spd", "spe"),
+"flags": PackedStringArray("snatch", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "volatileStatus", "condition", "boosts", "target", "type")

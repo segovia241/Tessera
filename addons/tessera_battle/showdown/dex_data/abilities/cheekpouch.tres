@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://cqnww3wt5eo3"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_ucqny"]
+[ext_resource type="Script" uid="uid://ff4cc18nwxni" path="res://addons/tessera_battle/showdown/dex/abilities/cheekpouch.gd" id="2_6pxh3"]
+
+[resource]
+script = ExtResource("2_6pxh3")
+rating = 2.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"cheekpouch"
+name = "Cheek Pouch"
+num = 167
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

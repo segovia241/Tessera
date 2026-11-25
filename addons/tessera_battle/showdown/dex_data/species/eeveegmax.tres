@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://drm77aspkbqwd"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_r6k1k"]
+[ext_resource type="Resource" uid="uid://caxlp2qbn0hh" path="res://addons/tessera_battle/showdown/dex_data/abilities/runaway.tres" id="2_2lbgu"]
+[ext_resource type="Resource" uid="uid://suln7qehhfim" path="res://addons/tessera_battle/showdown/dex_data/abilities/adaptability.tres" id="3_3ow4s"]
+[ext_resource type="Resource" uid="uid://b123ee4yia58m" path="res://addons/tessera_battle/showdown/dex_data/abilities/anticipation.tres" id="4_kgfw5"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="5_5872g"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="6_lk4a5"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="7_ile2r"]
+[ext_resource type="Resource" uid="uid://l3a2mns5bpd1" path="res://addons/tessera_battle/showdown/dex_data/types/normal.tres" id="8_ntex4"]
+
+[resource]
+script = ExtResource("6_lk4a5")
+types = Array[ExtResource("7_ile2r")]([ExtResource("8_ntex4")])
+base_stats = Dictionary[String, int]({
+"atk": 55,
+"def": 50,
+"hp": 55,
+"spa": 45,
+"spd": 65,
+"spe": 55
+})
+abilities = Dictionary[String, ExtResource("1_r6k1k")]({
+"0": ExtResource("2_2lbgu"),
+"1": ExtResource("3_3ow4s"),
+"H": ExtResource("4_kgfw5")
+})
+height_m = 18.0
+color = "Brown"
+gender_ratio = Dictionary[String, float]({
+"F": 0.125,
+"M": 0.875
+})
+egg_groups = PackedStringArray("Field")
+tags = PackedStringArray()
+base_species = "Eevee"
+forme = "Gmax"
+other_formes = PackedStringArray()
+changes_from = "Eevee"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"eeveegmax"
+name = "Eevee-Gmax"
+num = 133
+is_nonstandard = "Past"
+extra = {
+"placeholderFor": "Eevee"
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom", "placeholderFor")

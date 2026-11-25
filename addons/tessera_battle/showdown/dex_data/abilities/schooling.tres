@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://d2aog3su458ut"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_mg6ki"]
+[ext_resource type="Script" uid="uid://bu8v6tw2urs4g" path="res://addons/tessera_battle/showdown/dex/abilities/schooling.gd" id="2_5yevs"]
+
+[resource]
+script = ExtResource("2_5yevs")
+rating = 3.0
+flags = PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap", "cantsuppress")
+event_priorities = Dictionary[StringName, int]({
+&"onResidualOrder": 29,
+&"onSwitchInPriority": -1
+})
+pending_callbacks = PackedStringArray()
+id = &"schooling"
+name = "Schooling"
+num = 208
+key_order = {
+"flags": PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap", "cantsuppress")
+}
+raw_keys = PackedStringArray("onSwitchInPriority", "onResidualOrder", "flags", "name", "rating", "num")

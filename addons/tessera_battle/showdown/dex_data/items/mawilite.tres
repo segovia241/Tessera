@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://cfky38g1js52c"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_nbfbu"]
+[ext_resource type="Script" uid="uid://d3w5mma8acyb1" path="res://addons/tessera_battle/showdown/dex/items/mawilite.gd" id="2_lrrma"]
+
+[resource]
+script = ExtResource("2_lrrma")
+mega_stone = Dictionary[String, String]({
+"Mawile": "Mawile-Mega"
+})
+item_user = PackedStringArray("Mawile")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"mawilite"
+name = "Mawilite"
+num = 681
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"spritenum": 598.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

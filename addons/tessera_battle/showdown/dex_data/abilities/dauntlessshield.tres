@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://bv7uq2dua4yiu"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_hb8rn"]
+[ext_resource type="Script" uid="uid://decjj3wxng7j8" path="res://addons/tessera_battle/showdown/dex/abilities/dauntlessshield.gd" id="2_aclfa"]
+
+[resource]
+script = ExtResource("2_aclfa")
+rating = 3.5
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"dauntlessshield"
+name = "Dauntless Shield"
+num = 235
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

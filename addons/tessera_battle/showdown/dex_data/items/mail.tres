@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3 uid="uid://ccvsaw1gj6l17"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_hlc8q"]
+[ext_resource type="Script" uid="uid://clbt2s0axp4rd" path="res://addons/tessera_battle/showdown/dex/items/mail.gd" id="2_6hqfm"]
+
+[resource]
+script = ExtResource("2_6hqfm")
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"mail"
+name = "Mail"
+num = 137
+gen = 2
+is_nonstandard = "Past"
+extra = {
+"spritenum": 403.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "num", "gen", "isNonstandard")

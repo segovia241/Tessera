@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://k17agexoywpa"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_lod5t"]
+[ext_resource type="Script" uid="uid://dga0iptgq5ffo" path="res://addons/tessera_battle/showdown/dex/abilities/emergencyexit.gd" id="2_xboqg"]
+
+[resource]
+script = ExtResource("2_xboqg")
+rating = 1.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"emergencyexit"
+name = "Emergency Exit"
+num = 194
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

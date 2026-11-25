@@ -1,0 +1,46 @@
+[gd_resource type="Resource" format=3 uid="uid://cnwe7itj8w1fy"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_u6u07"]
+[ext_resource type="Script" uid="uid://cnu5vtnrmfxkm" path="res://addons/tessera_battle/showdown/data/battle_condition.gd" id="2_gi1dx"]
+[ext_resource type="Script" uid="uid://dhv0yycvn1wf3" path="res://addons/tessera_battle/showdown/dex/moves/maxguard.gd" id="3_6sfni"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="4_aybcl"]
+[ext_resource type="Resource" uid="uid://l3a2mns5bpd1" path="res://addons/tessera_battle/showdown/dex_data/types/normal.tres" id="5_sr4d4"]
+
+[sub_resource type="Resource" id="Resource_jxj3c"]
+script = ExtResource("2_gi1dx")
+duration = 1
+event_priorities = Dictionary[StringName, int]({
+&"onTryHitPriority": 3
+})
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onTryHitPriority")
+
+[resource]
+script = ExtResource("3_6sfni")
+type = ExtResource("5_sr4d4")
+accuracy = 0
+always_hits = true
+pp = 10
+priority = 4
+target = "self"
+flags = PackedStringArray()
+volatile_status = "maxguard"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_jxj3c")
+is_max = true
+pending_callbacks = PackedStringArray()
+id = &"maxguard"
+name = "Max Guard"
+num = 743
+is_nonstandard = "Past"
+extra = {
+"contestType": "Cool",
+"stallingMove": true
+}
+key_order = {
+"condition": PackedStringArray("duration", "onTryHitPriority")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "isMax", "stallingMove", "volatileStatus", "condition", "target", "type", "contestType")

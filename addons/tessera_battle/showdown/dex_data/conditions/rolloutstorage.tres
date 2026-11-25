@@ -1,0 +1,12 @@
+[gd_resource type="Resource" format=3 uid="uid://dv35ypy4onfeg"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_otblf"]
+[ext_resource type="Script" uid="uid://bveajrxoludf8" path="res://addons/tessera_battle/showdown/dex/conditions/rolloutstorage.gd" id="2_j7fo2"]
+
+[resource]
+script = ExtResource("2_j7fo2")
+duration = 2
+pending_callbacks = PackedStringArray()
+id = &"rolloutstorage"
+name = "rolloutstorage"
+raw_keys = PackedStringArray("name", "duration")

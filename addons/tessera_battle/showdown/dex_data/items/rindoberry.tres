@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://ufahiyfhiy5s"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_daafp"]
+[ext_resource type="Script" uid="uid://c102rrh7dk6yi" path="res://addons/tessera_battle/showdown/dex/items/rindoberry.gd" id="2_fqj44"]
+
+[resource]
+script = ExtResource("2_fqj44")
+is_berry = true
+natural_gift_power = 80
+natural_gift_type = "Grass"
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"rindoberry"
+name = "Rindo Berry"
+num = 187
+gen = 4
+extra = {
+"spritenum": 409.0
+}
+key_order = {
+"naturalGift": PackedStringArray("basePower", "type")
+}
+raw_keys = PackedStringArray("name", "spritenum", "isBerry", "naturalGift", "num", "gen")

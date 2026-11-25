@@ -1,0 +1,33 @@
+[gd_resource type="Resource" format=3 uid="uid://d2xc1aiaxeo3i"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_jltww"]
+[ext_resource type="Script" uid="uid://8k1p3pid0n30" path="res://addons/tessera_battle/showdown/dex/moves/defog.gd" id="2_4rv6n"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_isof8"]
+[ext_resource type="Resource" uid="uid://ciwhwgky17n2c" path="res://addons/tessera_battle/showdown/dex_data/types/flying.tres" id="4_1pgtr"]
+
+[resource]
+script = ExtResource("2_4rv6n")
+type = ExtResource("4_1pgtr")
+accuracy = 0
+always_hits = true
+pp = 15
+flags = PackedStringArray("protect", "reflectable", "mirror", "bypasssub", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"accuracy": 1
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"defog"
+name = "Defog"
+num = 432
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("protect", "reflectable", "mirror", "bypasssub", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

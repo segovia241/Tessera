@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bbxdvqp0g2thm"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_ipkwy"]
+[ext_resource type="Resource" uid="uid://dsb4ximbfrnyl" path="res://addons/tessera_battle/showdown/dex_data/abilities/pickup.tres" id="2_gtq7a"]
+[ext_resource type="Resource" uid="uid://c8kvhpl71qd6x" path="res://addons/tessera_battle/showdown/dex_data/abilities/frisk.tres" id="3_2wm67"]
+[ext_resource type="Resource" uid="uid://brlqbcxscp0si" path="res://addons/tessera_battle/showdown/dex_data/abilities/insomnia.tres" id="4_mij1u"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="5_6bl8f"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="6_6lfgt"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="7_q8kb5"]
+[ext_resource type="Resource" uid="uid://3dxosc4orqvr" path="res://addons/tessera_battle/showdown/dex_data/types/ghost.tres" id="8_tk1fg"]
+[ext_resource type="Resource" uid="uid://ygi7sjc5pkpo" path="res://addons/tessera_battle/showdown/dex_data/types/grass.tres" id="9_bsyji"]
+
+[resource]
+script = ExtResource("6_6lfgt")
+types = Array[ExtResource("7_q8kb5")]([ExtResource("8_tk1fg"), ExtResource("9_bsyji")])
+base_stats = Dictionary[String, int]({
+"atk": 85,
+"def": 122,
+"hp": 55,
+"spa": 58,
+"spd": 75,
+"spe": 99
+})
+abilities = Dictionary[String, ExtResource("1_ipkwy")]({
+"0": ExtResource("2_gtq7a"),
+"1": ExtResource("3_2wm67"),
+"H": ExtResource("4_mij1u")
+})
+weight_kg = 9.5
+height_m = 0.7
+color = "Brown"
+egg_groups = PackedStringArray("Amorphous")
+tags = PackedStringArray()
+base_species = "Gourgeist"
+forme = "Small"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Pumpkaboo-Small"
+evos = PackedStringArray()
+evo_type = "trade"
+pokemon_go = {
+"encounters": ["wild"]
+}
+pending_callbacks = PackedStringArray()
+id = &"gourgeistsmall"
+name = "Gourgeist-Small"
+num = 711
+is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "eggGroups")

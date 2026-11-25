@@ -1,0 +1,23 @@
+[gd_resource type="Resource" format=3 uid="uid://umip87acv6j"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_8x0i2"]
+[ext_resource type="Script" uid="uid://dgob47dcf215d" path="res://addons/tessera_battle/showdown/dex/items/icicleplate.gd" id="2_7qtbs"]
+
+[resource]
+script = ExtResource("2_7qtbs")
+item_user = PackedStringArray()
+forced_forme = "Arceus-Ice"
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 15
+})
+pending_callbacks = PackedStringArray()
+id = &"icicleplate"
+name = "Icicle Plate"
+num = 302
+gen = 4
+extra = {
+"onPlate": "Ice",
+"spritenum": 220.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onPlate", "onBasePowerPriority", "forcedForme", "num", "gen")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://beknj5i2epn6o"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_iuygj"]
+[ext_resource type="Script" uid="uid://cbcekxef8r21h" path="res://addons/tessera_battle/showdown/dex/abilities/cottondown.gd" id="2_5nkwc"]
+
+[resource]
+script = ExtResource("2_5nkwc")
+rating = 2.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"cottondown"
+name = "Cotton Down"
+num = 238
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

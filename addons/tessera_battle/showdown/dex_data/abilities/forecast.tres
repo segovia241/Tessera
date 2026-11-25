@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3 uid="uid://cwk48if0t1sjv"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_0ebkr"]
+[ext_resource type="Script" uid="uid://du54a1jmkfncf" path="res://addons/tessera_battle/showdown/dex/abilities/forecast.gd" id="2_wbgid"]
+
+[resource]
+script = ExtResource("2_wbgid")
+rating = 2.0
+flags = PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace")
+event_priorities = Dictionary[StringName, int]({
+&"onSwitchInPriority": -2
+})
+pending_callbacks = PackedStringArray()
+id = &"forecast"
+name = "Forecast"
+num = 59
+key_order = {
+"flags": PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace")
+}
+raw_keys = PackedStringArray("onSwitchInPriority", "flags", "name", "rating", "num")

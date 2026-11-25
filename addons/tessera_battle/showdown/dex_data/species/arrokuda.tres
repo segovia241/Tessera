@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dtgo1i7kylnwp"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_1rf5n"]
+[ext_resource type="Resource" uid="uid://brq3xyq8xn1av" path="res://addons/tessera_battle/showdown/dex_data/abilities/swiftswim.tres" id="2_bufyw"]
+[ext_resource type="Resource" uid="uid://bw3mu6c5iva11" path="res://addons/tessera_battle/showdown/dex_data/abilities/propellertail.tres" id="3_i4bc2"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="4_2myyh"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="5_e54bt"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="6_pin20"]
+[ext_resource type="Resource" uid="uid://w8kyict6fhp0" path="res://addons/tessera_battle/showdown/dex_data/types/water.tres" id="7_kt2od"]
+
+[resource]
+script = ExtResource("5_e54bt")
+types = Array[ExtResource("6_pin20")]([ExtResource("7_kt2od")])
+base_stats = Dictionary[String, int]({
+"atk": 63,
+"def": 40,
+"hp": 41,
+"spa": 40,
+"spd": 30,
+"spe": 66
+})
+abilities = Dictionary[String, ExtResource("1_1rf5n")]({
+"0": ExtResource("2_bufyw"),
+"H": ExtResource("3_i4bc2")
+})
+weight_kg = 1.0
+height_m = 0.5
+color = "Brown"
+egg_groups = PackedStringArray("Water 2")
+tags = PackedStringArray()
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Barraskewda")
+tier = "LC"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acupressure": PackedStringArray("9E", "8E"),
+&"agility": PackedStringArray("9M", "9L18", "8M", "8L18"),
+&"aquajet": PackedStringArray("9L1", "8L1"),
+&"assurance": PackedStringArray("8M"),
+&"attract": PackedStringArray("8M"),
+&"bite": PackedStringArray("9L12", "8L12"),
+&"bounce": PackedStringArray("8M"),
+&"brickbreak": PackedStringArray("9M", "8M"),
+&"chillingwater": PackedStringArray("9M"),
+&"closecombat": PackedStringArray("9M", "8M"),
+&"crunch": PackedStringArray("9M", "9L36", "8M", "8L36"),
+&"dive": PackedStringArray("9L24", "8M", "8L24"),
+&"doubleedge": PackedStringArray("9M", "9L48", "8L48"),
+&"drillrun": PackedStringArray("9M", "8M"),
+&"endure": PackedStringArray("9M", "8M"),
+&"facade": PackedStringArray("9M", "8M"),
+&"flipturn": PackedStringArray("9M"),
+&"focusenergy": PackedStringArray("9L30", "8M"),
+&"furyattack": PackedStringArray("9L6", "8L6"),
+&"hydropump": PackedStringArray("9M"),
+&"icefang": PackedStringArray("9M", "8M"),
+&"laserfocus": PackedStringArray("8L30"),
+&"liquidation": PackedStringArray("9M", "9L42", "8M", "8L42"),
+&"nightslash": PackedStringArray("9E", "8E"),
+&"peck": PackedStringArray("9L1", "8L1"),
+&"poisonjab": PackedStringArray("8M"),
+&"protect": PackedStringArray("9M", "8M"),
+&"psychicfangs": PackedStringArray("9M", "8M"),
+&"raindance": PackedStringArray("9M", "8M"),
+&"rest": PackedStringArray("9M", "8M"),
+&"round": PackedStringArray("8M"),
+&"scald": PackedStringArray("8M"),
+&"scaleshot": PackedStringArray("9M", "8T"),
+&"slash": PackedStringArray("9E", "8E"),
+&"sleeptalk": PackedStringArray("9M", "8M"),
+&"snore": PackedStringArray("8M"),
+&"substitute": PackedStringArray("9M", "8M"),
+&"surf": PackedStringArray("9M"),
+&"swift": PackedStringArray("9M", "8M"),
+&"takedown": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thrash": PackedStringArray("9E", "8E"),
+&"throatchop": PackedStringArray("9M", "8M"),
+&"waterfall": PackedStringArray("9M", "8M"),
+&"waterpulse": PackedStringArray("9M"),
+&"whirlpool": PackedStringArray("9M", "8M")
+})
+pending_callbacks = PackedStringArray()
+id = &"arrokuda"
+name = "Arrokuda"
+num = 846
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

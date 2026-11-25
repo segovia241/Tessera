@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://brvykfxl888ri"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_4txhs"]
+[ext_resource type="Script" uid="uid://gn1es7t7o461" path="res://addons/tessera_battle/showdown/dex/abilities/pickpocket.gd" id="2_wb5oq"]
+
+[resource]
+script = ExtResource("2_wb5oq")
+rating = 1.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"pickpocket"
+name = "Pickpocket"
+num = 124
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

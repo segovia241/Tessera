@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BattleNature" format=3 uid="uid://ud6kp7sydgtd"]
+
+[ext_resource type="Script" uid="uid://bcrt30hgrksr7" path="res://addons/tessera_battle/showdown/data/battle_nature.gd" id="1_7ycva"]
+
+[resource]
+script = ExtResource("1_7ycva")
+plus = "spa"
+minus = "spd"
+id = &"rash"
+name = "Rash"
+raw_keys = PackedStringArray("name", "plus", "minus")

@@ -1,0 +1,111 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cgpf478e3sfff"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_l756y"]
+[ext_resource type="Resource" uid="uid://suln7qehhfim" path="res://addons/tessera_battle/showdown/dex_data/abilities/adaptability.tres" id="2_ulsdw"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_3deok"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_hwcog"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_ale58"]
+[ext_resource type="Resource" uid="uid://l3a2mns5bpd1" path="res://addons/tessera_battle/showdown/dex_data/types/normal.tres" id="6_8uuxr"]
+
+[resource]
+script = ExtResource("4_hwcog")
+types = Array[ExtResource("5_ale58")]([ExtResource("6_8uuxr")])
+base_stats = Dictionary[String, int]({
+"atk": 110,
+"def": 60,
+"hp": 88,
+"spa": 55,
+"spd": 60,
+"spe": 45
+})
+abilities = Dictionary[String, ExtResource("1_l756y")]({
+"0": ExtResource("2_ulsdw")
+})
+weight_kg = 60.0
+height_m = 1.4
+color = "Brown"
+egg_groups = PackedStringArray("Field")
+tags = PackedStringArray("True Past")
+base_species = "Gumshoos"
+forme = "Totem"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"attract": PackedStringArray("7M"),
+&"bide": PackedStringArray("7L16", "7S0"),
+&"bite": PackedStringArray("7L19", "7S0"),
+&"block": PackedStringArray("7T"),
+&"bulldoze": PackedStringArray("7M"),
+&"confide": PackedStringArray("7M"),
+&"crunch": PackedStringArray("7L39"),
+&"doubleteam": PackedStringArray("7M"),
+&"dualchop": PackedStringArray("7T"),
+&"earthquake": PackedStringArray("7M"),
+&"echoedvoice": PackedStringArray("7M"),
+&"endeavor": PackedStringArray("7T"),
+&"facade": PackedStringArray("7M"),
+&"firepunch": PackedStringArray("7T"),
+&"fling": PackedStringArray("7M"),
+&"frustration": PackedStringArray("7M"),
+&"hiddenpower": PackedStringArray("7M"),
+&"hyperfang": PackedStringArray("7L43"),
+&"icepunch": PackedStringArray("7T"),
+&"ironhead": PackedStringArray("7T"),
+&"irontail": PackedStringArray("7T"),
+&"lastresort": PackedStringArray("7T"),
+&"leer": PackedStringArray("7L1"),
+&"mudslap": PackedStringArray("7L23"),
+&"odorsleuth": PackedStringArray("7L13", "7S0"),
+&"payback": PackedStringArray("7M"),
+&"protect": PackedStringArray("7M"),
+&"pursuit": PackedStringArray("7L1"),
+&"rest": PackedStringArray("7M", "7L55"),
+&"return": PackedStringArray("7M"),
+&"roar": PackedStringArray("7M"),
+&"rocktomb": PackedStringArray("7M"),
+&"round": PackedStringArray("7M"),
+&"sandattack": PackedStringArray("7L1", "7S0"),
+&"sandstorm": PackedStringArray("7M"),
+&"scaryface": PackedStringArray("7L35"),
+&"shockwave": PackedStringArray("7T"),
+&"sleeptalk": PackedStringArray("7M"),
+&"snore": PackedStringArray("7T"),
+&"stompingtantrum": PackedStringArray("7T"),
+&"substitute": PackedStringArray("7M"),
+&"superfang": PackedStringArray("7T", "7L27"),
+&"swagger": PackedStringArray("7M"),
+&"tackle": PackedStringArray("7L1"),
+&"takedown": PackedStringArray("7L31"),
+&"taunt": PackedStringArray("7M"),
+&"thief": PackedStringArray("7M"),
+&"thrash": PackedStringArray("7L51"),
+&"thunderpunch": PackedStringArray("7T"),
+&"torment": PackedStringArray("7M"),
+&"toxic": PackedStringArray("7M"),
+&"uproar": PackedStringArray("7T"),
+&"uturn": PackedStringArray("7M"),
+&"workup": PackedStringArray("7M"),
+&"yawn": PackedStringArray("7L47"),
+&"zenheadbutt": PackedStringArray("7T")
+})
+learnset_data = {
+"eventData": [{
+"generation": 7.0,
+"level": 20.0,
+"moves": ["sandattack", "odorsleuth", "bide", "bite"],
+"perfectIVs": 3.0,
+"pokeball": "pokeball"
+}],
+"eventOnly": true
+}
+pending_callbacks = PackedStringArray()
+id = &"gumshoostotem"
+name = "Gumshoos-Totem"
+num = 735
+is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://c4ox5pbaxnynt"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_0wiov"]
+[ext_resource type="Script" uid="uid://cnbwsd47p7nd3" path="res://addons/tessera_battle/showdown/dex/abilities/icebody.gd" id="2_v7edv"]
+
+[resource]
+script = ExtResource("2_v7edv")
+rating = 1.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"icebody"
+name = "Ice Body"
+num = 115
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://c0foovui2xy6o"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_s6qkc"]
+[ext_resource type="Resource" uid="uid://kg32fahrdruw" path="res://addons/tessera_battle/showdown/dex_data/abilities/noguard.tres" id="2_c55wh"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_jiwam"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_dxcuw"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_hydjd"]
+[ext_resource type="Resource" uid="uid://bwj8n2aq2gqol" path="res://addons/tessera_battle/showdown/dex_data/types/fire.tres" id="6_hmsf3"]
+[ext_resource type="Resource" uid="uid://bk6hd2do7uuom" path="res://addons/tessera_battle/showdown/dex_data/types/ice.tres" id="7_e44il"]
+
+[resource]
+script = ExtResource("4_dxcuw")
+types = Array[ExtResource("5_hydjd")]([ExtResource("6_hmsf3"), ExtResource("7_e44il")])
+base_stats = Dictionary[String, int]({
+"atk": 56,
+"def": 85,
+"hp": 110,
+"spa": 141,
+"spd": 54,
+"spe": 154
+})
+abilities = Dictionary[String, ExtResource("1_s6qkc")]({
+"0": ExtResource("2_c55wh")
+})
+weight_kg = 182.0
+height_m = 2.2
+color = "White"
+gender = "N"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray()
+base_species = "Ramnarok"
+forme = "Radiant"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+required_move = "Polar Flare"
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"ramnarokradiant"
+name = "Ramnarok-Radiant"
+num = -78
+gen = 9
+is_nonstandard = "CAP"
+extra = {
+"battleOnly": "Ramnarok"
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredMove", "battleOnly", "gen")

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://rl2iw2ul81j0"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_7hcd3"]
+[ext_resource type="Script" uid="uid://dtnwsjgivp0os" path="res://addons/tessera_battle/showdown/data/battle_item.gd" id="2_g82y1"]
+
+[resource]
+script = ExtResource("2_g82y1")
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"galaricacuff"
+name = "Galarica Cuff"
+num = 1582
+gen = 8
+extra = {
+"spritenum": 739.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen")

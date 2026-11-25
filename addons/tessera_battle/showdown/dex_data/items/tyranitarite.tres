@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://ce0c4hvy6snip"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_4nbp4"]
+[ext_resource type="Script" uid="uid://w2b48dayg6jv" path="res://addons/tessera_battle/showdown/dex/items/tyranitarite.gd" id="2_v8tkk"]
+
+[resource]
+script = ExtResource("2_v8tkk")
+mega_stone = Dictionary[String, String]({
+"Tyranitar": "Tyranitar-Mega"
+})
+item_user = PackedStringArray("Tyranitar")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"tyranitarite"
+name = "Tyranitarite"
+num = 669
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"spritenum": 607.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

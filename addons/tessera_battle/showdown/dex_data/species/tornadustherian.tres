@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cwglx3442s0js"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_knlrn"]
+[ext_resource type="Resource" uid="uid://ngr08al5r34j" path="res://addons/tessera_battle/showdown/dex_data/abilities/regenerator.tres" id="2_cakbi"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_4105w"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_wor6q"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_x606p"]
+[ext_resource type="Resource" uid="uid://ciwhwgky17n2c" path="res://addons/tessera_battle/showdown/dex_data/types/flying.tres" id="6_n2ewj"]
+
+[resource]
+script = ExtResource("4_wor6q")
+types = Array[ExtResource("5_x606p")]([ExtResource("6_n2ewj")])
+base_stats = Dictionary[String, int]({
+"atk": 100,
+"def": 80,
+"hp": 79,
+"spa": 110,
+"spd": 90,
+"spe": 121
+})
+abilities = Dictionary[String, ExtResource("1_knlrn")]({
+"0": ExtResource("2_cakbi")
+})
+weight_kg = 63.0
+height_m = 1.4
+color = "Green"
+gender = "M"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray()
+base_species = "Tornadus"
+forme = "Therian"
+other_formes = PackedStringArray()
+changes_from = "Tornadus"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "OU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "OU"
+learnset_data = {
+"eventOnly": true
+}
+pending_callbacks = PackedStringArray()
+id = &"tornadustherian"
+name = "Tornadus-Therian"
+num = 641
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom")

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://dvry2ing12e7e"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_sb7nd"]
+[ext_resource type="Script" uid="uid://nhdj7i0e11p5" path="res://addons/tessera_battle/showdown/dex/items/mewtwonitex.gd" id="2_lprqn"]
+
+[resource]
+script = ExtResource("2_lprqn")
+mega_stone = Dictionary[String, String]({
+"Mewtwo": "Mewtwo-Mega-X"
+})
+item_user = PackedStringArray("Mewtwo")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"mewtwonitex"
+name = "Mewtwonite X"
+num = 662
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"spritenum": 600.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

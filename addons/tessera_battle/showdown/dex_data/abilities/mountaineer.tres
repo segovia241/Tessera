@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3 uid="uid://bmbfnxlmrceki"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_824wm"]
+[ext_resource type="Script" uid="uid://drtmwh682dre6" path="res://addons/tessera_battle/showdown/dex/abilities/mountaineer.gd" id="2_wk31i"]
+
+[resource]
+script = ExtResource("2_wk31i")
+rating = 3.0
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"mountaineer"
+name = "Mountaineer"
+num = -1
+is_nonstandard = "CAP"
+raw_keys = PackedStringArray("isNonstandard", "flags", "name", "rating", "num")

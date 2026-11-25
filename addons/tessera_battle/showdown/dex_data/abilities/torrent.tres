@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3 uid="uid://ctqxbhfo55xos"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_citow"]
+[ext_resource type="Script" uid="uid://cr5ly6h2u1hjx" path="res://addons/tessera_battle/showdown/dex/abilities/torrent.gd" id="2_ruxf4"]
+
+[resource]
+script = ExtResource("2_ruxf4")
+rating = 2.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifyAtkPriority": 5,
+&"onModifySpAPriority": 5
+})
+pending_callbacks = PackedStringArray()
+id = &"torrent"
+name = "Torrent"
+num = 67
+raw_keys = PackedStringArray("onModifyAtkPriority", "onModifySpAPriority", "flags", "name", "rating", "num")

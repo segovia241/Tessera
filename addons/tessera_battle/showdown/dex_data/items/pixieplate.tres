@@ -1,0 +1,23 @@
+[gd_resource type="Resource" format=3 uid="uid://hg2kpeb75avk"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_7m8gv"]
+[ext_resource type="Script" uid="uid://bvauyib3l0tsh" path="res://addons/tessera_battle/showdown/dex/items/pixieplate.gd" id="2_4b71f"]
+
+[resource]
+script = ExtResource("2_4b71f")
+item_user = PackedStringArray()
+forced_forme = "Arceus-Fairy"
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 15
+})
+pending_callbacks = PackedStringArray()
+id = &"pixieplate"
+name = "Pixie Plate"
+num = 644
+gen = 6
+extra = {
+"onPlate": "Fairy",
+"spritenum": 610.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onPlate", "onBasePowerPriority", "forcedForme", "num", "gen")

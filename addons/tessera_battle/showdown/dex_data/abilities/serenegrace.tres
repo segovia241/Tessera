@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://00knddps00f"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_bgxn3"]
+[ext_resource type="Script" uid="uid://cg3e2xyhs1qgl" path="res://addons/tessera_battle/showdown/dex/abilities/serenegrace.gd" id="2_7u5px"]
+
+[resource]
+script = ExtResource("2_7u5px")
+rating = 3.5
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifyMovePriority": -2
+})
+pending_callbacks = PackedStringArray()
+id = &"serenegrace"
+name = "Serene Grace"
+num = 32
+raw_keys = PackedStringArray("onModifyMovePriority", "flags", "name", "rating", "num")

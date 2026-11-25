@@ -1,0 +1,33 @@
+[gd_resource type="Resource" format=3 uid="uid://cfx3yli45m052"]
+
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="1_vstvl"]
+[ext_resource type="Script" uid="uid://cran3xmvwdikr" path="res://addons/tessera_battle/showdown/dex/moves/powerswap.gd" id="2_j84dc"]
+[ext_resource type="Script" uid="uid://08v667upbl4u" path="res://addons/tessera_battle/showdown/data/battle_secondary.gd" id="3_hb1ig"]
+[ext_resource type="Resource" uid="uid://b0hvavg5d4c3w" path="res://addons/tessera_battle/showdown/dex_data/types/psychic.tres" id="4_2j1gj"]
+
+[resource]
+script = ExtResource("2_j84dc")
+type = ExtResource("4_2j1gj")
+accuracy = 0
+always_hits = true
+pp = 10
+flags = PackedStringArray("protect", "mirror", "bypasssub", "allyanim", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"spe": 1
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"powerswap"
+name = "Power Swap"
+num = 384
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "bypasssub", "allyanim", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

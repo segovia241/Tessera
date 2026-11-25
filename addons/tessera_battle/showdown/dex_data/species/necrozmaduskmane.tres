@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bp8k4oojc6vcf"]
+
+[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_battle/showdown/data/battle_ability.gd" id="1_72uk6"]
+[ext_resource type="Resource" uid="uid://ydhgn4egqfrp" path="res://addons/tessera_battle/showdown/dex_data/abilities/prismarmor.tres" id="2_m8rpu"]
+[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_battle/showdown/effects/battle_effect.gd" id="3_oy0nt"]
+[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_battle/showdown/data/battle_species.gd" id="4_cp452"]
+[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_battle/showdown/data/battle_type.gd" id="5_b2w8n"]
+[ext_resource type="Resource" uid="uid://b0hvavg5d4c3w" path="res://addons/tessera_battle/showdown/dex_data/types/psychic.tres" id="6_yy60k"]
+[ext_resource type="Resource" uid="uid://csfkh2dk5o424" path="res://addons/tessera_battle/showdown/dex_data/types/steel.tres" id="7_yduv6"]
+
+[resource]
+script = ExtResource("4_cp452")
+types = Array[ExtResource("5_b2w8n")]([ExtResource("6_yy60k"), ExtResource("7_yduv6")])
+base_stats = Dictionary[String, int]({
+"atk": 157,
+"def": 127,
+"hp": 97,
+"spa": 113,
+"spd": 109,
+"spe": 77
+})
+abilities = Dictionary[String, ExtResource("1_72uk6")]({
+"0": ExtResource("2_m8rpu")
+})
+weight_kg = 460.0
+height_m = 3.8
+color = "Yellow"
+gender = "N"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray()
+base_species = "Necrozma"
+forme = "Dusk-Mane"
+other_formes = PackedStringArray()
+changes_from = "Necrozma"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Uber"
+doubles_tier = "DUber"
+nat_dex_tier = "Uber"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"sunsteelstrike": PackedStringArray("9R", "8R", "7R")
+})
+learnset_data = {
+"eventOnly": true
+}
+pending_callbacks = PackedStringArray()
+id = &"necrozmaduskmane"
+name = "Necrozma-Dusk-Mane"
+num = 800
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom")
