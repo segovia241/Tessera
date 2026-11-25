@@ -12,47 +12,6 @@ class ForfeitBackend:
 		scripted_forfeit(side)
 
 
-class Seat:
-	extends RefCounted
-	var client: TBattleClient
-	var bot: TBattleRandomAI
-	var events: Array[TBattleEvent] = []
-	var requests: Array[TBattleRequest] = []
-	var rejections: PackedStringArray = PackedStringArray()
-	var winner: String = ""
-	var ended: int = 0
-	var autoplay: bool = true
-
-	func _init(p_client: TBattleClient, bot_seed: String) -> void:
-		client = p_client
-		bot = TBattleRandomAI.new(bot_seed)
-		client.events_received.connect(_on_events)
-		client.request_received.connect(_on_request)
-		client.choice_rejected.connect(_on_rejected)
-		client.ended.connect(_on_ended)
-
-	func _on_events(list: Array[TBattleEvent]) -> void:
-		events.append_array(list)
-
-	func _on_rejected(message: String) -> void:
-		rejections.append(message)
-
-	func _on_ended(name: String) -> void:
-		winner = name
-		ended += 1
-
-	func _on_request(request: TBattleRequest) -> void:
-		requests.append(request)
-		if autoplay and not request.is_wait():
-			client.choose(bot.choose(request))
-
-	func text() -> String:
-		var lines: PackedStringArray = PackedStringArray()
-		for event: TBattleEvent in events:
-			lines.append(event.line)
-		return "\n".join(lines)
-
-
 func run() -> void:
 	await _test_vs_ai()
 	await _test_hot_seat()
@@ -81,7 +40,7 @@ func _backend(delay: int = 2) -> TScriptedBattleBackend:
 	return backend
 
 
-func _check_private(seat: Seat, side: String, label: String) -> void:
+func _check_private(seat: TBattleTestSeat, side: String, label: String) -> void:
 	var other: String = "p2" if side == "p1" else "p1"
 	var leak: String = TBattleFixtures.find_any(seat.text(), TBattleFixtures.secrets_of(other))
 	check(leak.is_empty(), "%s: %s never sees %s's private data (found '%s')" % [label, side, other, leak])
@@ -102,7 +61,7 @@ func _test_vs_ai() -> void:
 	var session: TBattleSession = TBattleSession.new(setup, backend)
 	var requests_for: PackedStringArray = PackedStringArray()
 	session.side_request.connect(func(side: String, _r: TBattleRequest) -> void: requests_for.append(side))
-	var seat: Seat = Seat.new(session.client("p1"), "player")
+	var seat: TBattleTestSeat = TBattleTestSeat.new(session.client("p1"), "player")
 	check(session.client("p2") == null, "an AI seat has no local client")
 	check(session.client("p1") == seat.client, "client() returns the same live client")
 	check_eq(session.start(), OK, "vs AI: starts")
@@ -128,8 +87,8 @@ func _test_hot_seat() -> void:
 	var setup: TBattleSetup = TBattleSetup.hot_seat(TBattleFixtures.TEAM_A, TBattleFixtures.TEAM_B)
 	var session: TBattleSession = TBattleSession.new(setup, backend)
 	check(not session.setup.battle_seed.is_empty(), "hot-seat: a seed is picked when none is given")
-	var one: Seat = Seat.new(session.client("p1"), "one")
-	var two: Seat = Seat.new(session.client("p2"), "two")
+	var one: TBattleTestSeat = TBattleTestSeat.new(session.client("p1"), "one")
+	var two: TBattleTestSeat = TBattleTestSeat.new(session.client("p2"), "two")
 	session.start()
 	check(await _wait(func() -> bool: return one.ended > 0 and two.ended > 0), "hot-seat: the battle ends for both")
 	check_eq(one.winner, two.winner, "hot-seat: both see the same winner")
@@ -171,7 +130,7 @@ func _test_doubles() -> void:
 	var backend: TScriptedBattleBackend = _backend()
 	var setup: TBattleSetup = TBattleSetup.vs_ai(TBattleFixtures.TEAM_A, TBattleFixtures.TEAM_B, TBattleBackend.DOUBLES)
 	var session: TBattleSession = TBattleSession.new(setup, backend)
-	var seat: Seat = Seat.new(session.client("p1"), "doubles")
+	var seat: TBattleTestSeat = TBattleTestSeat.new(session.client("p1"), "doubles")
 	session.start()
 	check(await _wait(func() -> bool: return seat.ended > 0), "doubles: ends")
 	check(seat.requests[0].active.size() == 2, "doubles: requests have two active slots")
@@ -187,7 +146,7 @@ func _test_team_preview() -> void:
 	var backend: TScriptedBattleBackend = _backend()
 	backend.team_preview = true
 	var session: TBattleSession = TBattleSession.new(TBattleSetup.vs_ai(TBattleFixtures.TEAM_A, TBattleFixtures.TEAM_B), backend)
-	var seat: Seat = Seat.new(session.client("p1"), "preview")
+	var seat: TBattleTestSeat = TBattleTestSeat.new(session.client("p1"), "preview")
 	session.start()
 	check(await _wait(func() -> bool: return seat.ended > 0), "team preview: ends")
 	check_eq(seat.requests[0].kind, TBattleRequest.Kind.TEAM_PREVIEW, "team preview: first request is team preview")
@@ -198,8 +157,8 @@ func _test_team_preview() -> void:
 func _test_rejections_and_undo() -> void:
 	var backend: TScriptedBattleBackend = _backend()
 	var session: TBattleSession = TBattleSession.new(TBattleSetup.hot_seat(TBattleFixtures.TEAM_A, TBattleFixtures.TEAM_B), backend)
-	var one: Seat = Seat.new(session.client("p1"), "one")
-	var two: Seat = Seat.new(session.client("p2"), "two")
+	var one: TBattleTestSeat = TBattleTestSeat.new(session.client("p1"), "one")
+	var two: TBattleTestSeat = TBattleTestSeat.new(session.client("p2"), "two")
 	one.autoplay = false
 	two.autoplay = false
 	var waiting: Array[String] = []
@@ -236,7 +195,7 @@ func _test_rejections_and_undo() -> void:
 
 func _test_forfeit() -> void:
 	var session: TBattleSession = TBattleSession.new(TBattleSetup.vs_ai(TBattleFixtures.TEAM_A, TBattleFixtures.TEAM_B, TBattleBackend.SINGLES, "Ann", "Rival"), _backend())
-	var seat: Seat = Seat.new(session.client("p1"), "ff")
+	var seat: TBattleTestSeat = TBattleTestSeat.new(session.client("p1"), "ff")
 	seat.autoplay = false
 	session.start()
 	check(await _wait(func() -> bool: return seat.requests.size() == 1), "forfeit: first request")
@@ -248,7 +207,7 @@ func _test_forfeit() -> void:
 	check(session.record.inputs.has(">forfeit p1"), "forfeit: recorded")
 	var backend: ForfeitBackend = ForfeitBackend.new()
 	var with_backend: TBattleSession = TBattleSession.new(TBattleSetup.vs_ai(TBattleFixtures.TEAM_A, TBattleFixtures.TEAM_B, TBattleBackend.SINGLES, "Ann", "Rival"), backend)
-	var seat2: Seat = Seat.new(with_backend.client("p1"), "ff2")
+	var seat2: TBattleTestSeat = TBattleTestSeat.new(with_backend.client("p1"), "ff2")
 	seat2.autoplay = false
 	with_backend.start()
 	check(await _wait(func() -> bool: return seat2.requests.size() == 1), "forfeit (backend): first request")
@@ -261,7 +220,7 @@ func _test_forfeit() -> void:
 func _test_cancel_mid_turn() -> void:
 	var backend: TScriptedBattleBackend = _backend(600)
 	var session: TBattleSession = TBattleSession.new(TBattleSetup.vs_ai(TBattleFixtures.TEAM_A, TBattleFixtures.TEAM_B), backend)
-	var seat: Seat = Seat.new(session.client("p1"), "cancel")
+	var seat: TBattleTestSeat = TBattleTestSeat.new(session.client("p1"), "cancel")
 	seat.autoplay = false
 	session.start()
 	check(await _wait(func() -> bool: return seat.requests.size() == 1), "cancel: first request")
@@ -291,7 +250,7 @@ func _test_cancel_mid_turn() -> void:
 func _test_dropped_mid_battle() -> void:
 	var backend: TScriptedBattleBackend = _backend(150)
 	var session: TBattleSession = TBattleSession.new(TBattleSetup.vs_ai(TBattleFixtures.TEAM_A, TBattleFixtures.TEAM_B), backend)
-	var seat: Seat = Seat.new(session.client("p1"), "drop")
+	var seat: TBattleTestSeat = TBattleTestSeat.new(session.client("p1"), "drop")
 	session.start()
 	check(await _wait(func() -> bool: return seat.requests.size() >= 2), "drop: the battle is under way")
 	var watch: WeakRef = weakref(session)
@@ -318,6 +277,6 @@ func _test_no_leaks() -> void:
 
 func _one_battle() -> void:
 	var session: TBattleSession = TBattleSession.new(TBattleSetup.vs_ai(TBattleFixtures.TEAM_A, TBattleFixtures.TEAM_B), _backend(0))
-	var seat: Seat = Seat.new(session.client("p1"), "leak")
+	var seat: TBattleTestSeat = TBattleTestSeat.new(session.client("p1"), "leak")
 	session.start()
 	await _wait(func() -> bool: return seat.ended > 0 and not session.has_thread())
