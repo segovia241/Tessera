@@ -178,8 +178,7 @@ class Core:
 			return
 		_batch.inputs.append(">forfeit " + side)
 		_batch.reason = reason
-		if backend.has_method("forfeit"):
-			backend.call("forfeit", side)
+		backend.forfeit(side)
 		if _ended:
 			return
 		var lines: Array[TBattleEvent] = [
@@ -453,6 +452,7 @@ func _finish(battle_winner: String, reason: String) -> void:
 	for side: String in TBattleSetup.SIDES:
 		var local: TBattleLocalClient = _client_of(side)
 		if local != null:
+			local.end_reason = reason
 			local.ended.emit(battle_winner)
 
 

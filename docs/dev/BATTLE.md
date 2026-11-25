@@ -25,10 +25,10 @@ except `##` documentation, visible text through translation keys.
   moves and mechanics; `force_switch[]`; `team[]`; `raw`).
 - `TBattleClient`: a seat. Signals `events_received(events)`, `request_received(request)`,
   `choice_rejected(message)`, `ended(winner)`, always on the main thread; `side`, `format`,
-  `last_request`; `choose(choice)`, `undo()`, `forfeit()`, `is_active()`.
-
-- `TBattleBackend`: the simulator as the session drives it (synchronous `start` / `choose`, signals
-  `update`, `request`, `choice_rejected`, `ended`). `TShowdownEngine` (engine) extends it; tests use
+  `last_request`, `end_reason` (set before `ended`: "" for a normal win, else a reason key);
+  `choose(choice)`, `undo()`, `forfeit()`, `is_active()`.
+- `TBattleBackend`: the simulator as the session drives it (synchronous `start` / `choose` /
+  `forfeit`, signals `update`, `request`, `choice_rejected`, `ended`). `TShowdownEngine` (engine) extends it; tests use
   scripted ones.
 
 The scene depends only on the first three; the session on the four. The session provides the clients: local (a session on this

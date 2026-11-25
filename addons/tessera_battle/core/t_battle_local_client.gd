@@ -27,6 +27,3 @@ func forfeit() -> void:
 func is_active() -> bool:
 	return session.is_running()
 
-
-func end_reason() -> String:
-	return session.end_reason

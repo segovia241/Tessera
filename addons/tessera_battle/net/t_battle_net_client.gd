@@ -6,7 +6,6 @@ extends TBattleClient
 
 var battle_id: int = 0
 var opponent_peer: int = 0
-var end_reason: String = ""
 
 var _net: WeakRef
 var _active: bool = true
