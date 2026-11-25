@@ -32,6 +32,9 @@ In the menus, send the player's choice with `client.choose("move 1")`, `client.c
 `client.choose("move 1 2, move 3 1")`. `client.undo()` takes the choice back before the turn starts,
 `client.forfeit()` gives up. If a choice is not allowed, `choice_rejected` tells why.
 
+Until the Showdown engine is wired in (`TBattleSession.backend_factory`), pass the simulator as the
+second argument: `TBattleSession.new(setup, TShowdownEngine.new())`.
+
 The computer picks random legal moves by default. To give it another brain, pass any `TBattleAI`
 before starting: `battle.set_ai("p2", my_ai)`. Use `TBattleBackend.DOUBLES` for double battles.
 
