@@ -250,12 +250,18 @@ func _ground_item(c: Vector2i) -> int:
 	var key: String = _ground[c]
 	var level: int = _height[c]
 	if _steps.has(key):
-		var high: int = TAutotile47.mask_of(c, func(n: Vector2i) -> bool: return _height.has(n) and _height[n] >= level)
+		var high: int = TAutotile47.mask_of(c, func(n: Vector2i) -> bool: return _as_high(n, c) >= level)
 		return (_steps[key] as PackedInt32Array)[TAutotile47.piece(high)]
 	if not _autotile.has(key):
 		return _items[key]
 	var mask: int = TAutotile47.mask_of(c, func(n: Vector2i) -> bool: return _joins(n, key, level))
 	return (_autotile[key] as PackedInt32Array)[TAutotile47.piece(mask)]
+
+
+func _as_high(n: Vector2i, c: Vector2i) -> int:
+	if not _height.has(n):
+		return -1
+	return _height[n] + (1 if _ramps.has(n) and n.y == c.y + 1 else 0)
 
 
 func _build_map(map_name: String) -> TesseraMap3D:

@@ -22,6 +22,7 @@ extends Node3D
 
 signal map_ready
 
+const CAMERA_AIM := 0.25
 const COLLISION_MAP_NAME := "Collision"
 
 ## GridMap with the terrain. Empty uses the first GridMap child that is not the collision map.
@@ -48,6 +49,13 @@ const COLLISION_MAP_NAME := "Collision"
 @export_range(10.0, 89.0) var camera_pitch: float = 53.2
 ## Distance from the player to the camera, in cells. The default is the BW2 field camera.
 @export_range(2.0, 60.0) var camera_distance: float = 14.8
+## Size of one pixel of the character sheets, in sixteenths of a cell. The default is BW2's.
+@export_range(0.1, 4.0) var sprite_texel: float = 0.875
+## Narrow the field of view a little so each sheet pixel covers a whole number of screen pixels.
+@export var sprite_pixel_perfect: bool = true
+## Draw the map at the full window resolution with 4x antialiasing instead of at the game's pixel
+## resolution. The window goes back to how it was when the map leaves the tree.
+@export var window_resolution: bool = true
 
 var grid: TMapGrid
 var world: TWorld
@@ -58,6 +66,7 @@ var _ponds: Dictionary[Vector2i, Vector2] = {}
 var _water: MeshInstance3D
 var _reflection: TWaterReflection3D
 var _actor_nodes: Array[TesseraActor3D] = []
+var _window_before: Array = []
 var _players: Array[TesseraActor3D] = []
 
 
@@ -67,7 +76,21 @@ func _ready() -> void:
 		build_water()
 		return
 	TLocale.load_once()
+	if window_resolution:
+		var root: Window = get_tree().root
+		_window_before = [root.content_scale_mode, root.msaa_3d]
+		root.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+		root.msaa_3d = Viewport.MSAA_4X
 	build()
+
+
+func _exit_tree() -> void:
+	if _window_before.is_empty() or Engine.is_editor_hint():
+		return
+	var root: Window = get_tree().root
+	root.content_scale_mode = _window_before[0]
+	root.msaa_3d = _window_before[1]
+	_window_before = []
 
 
 func build() -> void:
@@ -312,8 +335,30 @@ func _create_camera() -> void:
 
 func _follow(target: TesseraActor3D) -> void:
 	var pitch: float = deg_to_rad(camera_pitch)
-	var aim: Vector3 = target.position + Vector3(0.0, 0.25, 0.0)
+	var aim: Vector3 = target.position + Vector3(0.0, CAMERA_AIM, 0.0)
 	camera.position = aim + Vector3(0.0, sin(pitch), cos(pitch)) * camera_distance
+	camera.fov = _snapped_fov(_screen_lines())
+
+
+func _screen_lines() -> float:
+	var vp: Viewport = camera.get_viewport()
+	if vp is Window:
+		var w: Window = vp as Window
+		if w.content_scale_mode == Window.CONTENT_SCALE_MODE_VIEWPORT and w.content_scale_size.y > 0:
+			return w.content_scale_size.y
+		return w.size.y
+	return vp.get_visible_rect().size.y
+
+
+func _snapped_fov(lines: float) -> float:
+	var texel: float = sprite_texel / 16.0
+	var depth: float = camera_distance + CAMERA_AIM * sin(deg_to_rad(camera_pitch))
+	var exact: float = texel * lines / (2.0 * depth * tan(deg_to_rad(camera_fov) / 2.0))
+	if not sprite_pixel_perfect or lines <= 0.0 or exact <= 0.0:
+		return camera_fov
+	var low: int = maxi(1, floori(exact))
+	var k: int = low if absf(log(exact / low)) <= absf(log((low + 1) / exact)) else low + 1
+	return rad_to_deg(2.0 * atan(texel * lines / (2.0 * depth * k)))
 
 
 func _unit() -> Vector3:

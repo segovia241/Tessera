@@ -257,7 +257,7 @@ touch target tall.
 Each game picks how its in-game UI is drawn with the project setting `tessera/ui/render_mode`
 (`"hd"` by default, or `"pixel"`; the app's Controls page edits it).
 
-- **Pixel**: the project's own stretch (`viewport` mode, 256x192 in the template, integer scale)
+- **Pixel**: the project's own stretch (`viewport` mode, 640x360 in the template, integer scale)
   draws everything, menus included, at the base resolution. Menus use `min_font_size` (8) and every
   text either wraps or ends in an ellipsis, so nothing is cut; the diagram drops labels too small to
   read. No pixel font ships yet (none under OFL was available); the theme's default font is used.

@@ -29,7 +29,10 @@ var map: TesseraMap3D
 var player_controller: TPlayerController
 var input_source: TActionInput
 
-var _sprite: Sprite3D
+const SHADER := preload("res://addons/tessera_runtime/maps/t_actor_3d.gdshader")
+
+var _sprite: MeshInstance3D
+var _material: ShaderMaterial
 
 static var _shadow_mesh: QuadMesh
 
@@ -63,7 +66,8 @@ func bind(p_map: TesseraMap3D, p_actor: TActor) -> void:
 	map = p_map
 	actor = p_actor
 	_ensure_sprite()
-	_sprite.scale = Vector3(1.0, 1.0 / cos(deg_to_rad(p_map.camera_pitch)), 1.0)
+	_material.set_shader_parameter("texel", p_map.sprite_texel / 16.0)
+	_material.set_shader_parameter("snap", p_map.sprite_pixel_perfect)
 
 
 func poll_input() -> void:
@@ -92,20 +96,19 @@ func _step_column() -> int:
 func _ensure_sprite() -> void:
 	if _sprite != null:
 		return
-	_sprite = Sprite3D.new()
-	_sprite.hframes = 3
-	_sprite.vframes = 4
-	_sprite.pixel_size = 1.0 / 16.0
-	_sprite.centered = true
-	_sprite.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
-	_sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	_sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
-	_sprite.shaded = false
+	var quad := QuadMesh.new()
+	quad.size = Vector2.ONE
+	_material = ShaderMaterial.new()
+	_material.shader = SHADER
+	_sprite = MeshInstance3D.new()
+	_sprite.mesh = quad
+	_sprite.material_override = _material
+	_sprite.extra_cull_margin = 4.0
 	_sprite.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(_sprite, false, Node.INTERNAL_MODE_FRONT)
 	var shadow := MeshInstance3D.new()
 	shadow.mesh = _shadow()
-	shadow.position = Vector3(0.0, 0.02, 0.0)
+	shadow.position = Vector3(0.0, 1.0 / 16.0, -2.5 / 16.0)
 	shadow.rotation_degrees = Vector3(-90.0, 0.0, 0.0)
 	shadow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(shadow, false, Node.INTERNAL_MODE_FRONT)
@@ -114,34 +117,29 @@ func _ensure_sprite() -> void:
 static func _shadow() -> QuadMesh:
 	if _shadow_mesh != null:
 		return _shadow_mesh
-	var gradient := Gradient.new()
-	gradient.set_color(0, Color(0.0, 0.0, 0.0, 0.4))
-	gradient.set_color(1, Color(0.0, 0.0, 0.0, 0.0))
-	gradient.set_offset(0, 0.55)
-	var tex := GradientTexture2D.new()
-	tex.gradient = gradient
-	tex.fill = GradientTexture2D.FILL_RADIAL
-	tex.fill_from = Vector2(0.5, 0.5)
-	tex.fill_to = Vector2(1.0, 0.5)
-	tex.width = 32
-	tex.height = 16
+	var img: Image = Image.create(16, 16, false, Image.FORMAT_RGBA8)
+	var half: PackedInt32Array = [3, 5, 6, 7, 7, 7, 6, 5, 3]
+	for row: int in half.size():
+		for x: int in range(8 - half[row], 8 + half[row]):
+			img.set_pixel(x, 4 + row, Color(0.26, 0.26, 0.26, 19.0 / 31.0))
 	var mat := StandardMaterial3D.new()
-	mat.albedo_texture = tex
+	mat.albedo_texture = ImageTexture.create_from_image(img)
+	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_shadow_mesh = QuadMesh.new()
-	_shadow_mesh.size = Vector2(0.8, 0.45)
+	_shadow_mesh.size = Vector2.ONE
 	_shadow_mesh.material = mat
 	return _shadow_mesh
 
 
 func _apply_frame(dir: int, column: int) -> void:
-	_sprite.texture = sheet
+	_material.set_shader_parameter("sheet", sheet)
+	_sprite.visible = sheet != null
 	if sheet == null:
 		return
-	var frame_h: float = sheet.get_height() / 4.0
-	_sprite.frame = clampi(dir - 1, 0, 3) * 3 + column
-	_sprite.offset = Vector2(0.0, frame_h / 2.0)
+	var frame := Vector2(sheet.get_width() / 3.0, sheet.get_height() / 4.0)
+	_material.set_shader_parameter("region", Vector4(column * frame.x, clampi(dir - 1, 0, 3) * frame.y, frame.x, frame.y))
 
 
 func _refresh_editor() -> void:

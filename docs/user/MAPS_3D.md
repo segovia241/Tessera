@@ -41,6 +41,11 @@ maps yet.
    [NPCS.md](NPCS.md)).
 4. The camera starts as the BW2 field camera (40° field of view, 53° tilt, 14.8 cells away). Change it
    on the map with `camera_fov`, `camera_pitch` and `camera_distance`.
+5. The map is drawn at the full window resolution with antialiasing, not at the game's pixel resolution
+   (640x360 in the template). Turn `window_resolution` off to draw it at the game's resolution.
+6. Characters are BW2 size: one pixel of their sheet is `sprite_texel` sixteenths of a cell (0.875).
+   With `sprite_pixel_perfect` on, the field of view narrows a little so each sheet pixel covers a
+   whole number of screen pixels.
 
 Tiles are drawn with `addons/tessera_runtime/maps/t_tile_3d.gdshader` (and its two-sided variant for
 crossed sprites), the look of the DS: exact texels, no lighting, animated strips for water. Like BW2, all
