@@ -1,0 +1,74 @@
+class_name TModuleRegistry
+extends RefCounted
+## Discovers the optional modules present in this build: every folder under
+## [member modules_dir] with a [code]module.gd[/code] extending [TAppModule]. A build without a
+## module folder shows no trace of it.
+
+const DEFAULT_DIR := "res://app/modules"
+const ENTRY_SCRIPT := "module.gd"
+
+var modules_dir: String = DEFAULT_DIR
+var modules: Array[TAppModule] = []
+
+
+func _init(p_modules_dir: String = DEFAULT_DIR) -> void:
+	modules_dir = p_modules_dir
+	scan()
+
+
+func scan() -> void:
+	modules.clear()
+	var dir := DirAccess.open(modules_dir)
+	if dir == null:
+		return
+	var names := Array(dir.get_directories())
+	names.sort()
+	for folder: String in names:
+		var path := modules_dir.path_join(folder).path_join(ENTRY_SCRIPT)
+		if not ResourceLoader.exists(path):
+			continue
+		var script := load(path) as Script
+		if script == null or not script.can_instantiate():
+			continue
+		var module := script.new() as TAppModule
+		if module == null:
+			continue
+		if module.id == &"":
+			module.id = StringName(folder)
+		if module.display_name.is_empty():
+			module.display_name = folder.capitalize()
+		modules.append(module)
+
+
+func get_module(module_id: StringName) -> TAppModule:
+	for m: TAppModule in modules:
+		if m.id == module_id:
+			return m
+	return null
+
+
+func editor_tabs() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for m: TAppModule in modules:
+		for tab: Dictionary in m.editor_tabs():
+			var entry := tab.duplicate()
+			entry["module"] = m.id
+			result.append(entry)
+	return result
+
+
+func project_templates() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for m: TAppModule in modules:
+		for t: Dictionary in m.project_templates():
+			var entry := t.duplicate()
+			entry["module"] = m.id
+			result.append(entry)
+	return result
+
+
+func find_template(template_id: StringName) -> Dictionary:
+	for t: Dictionary in project_templates():
+		if StringName(t.get("id", "")) == template_id:
+			return t
+	return {}

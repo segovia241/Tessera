@@ -1,0 +1,114 @@
+extends TTest
+
+const SIZES: Array[Vector2i] = [Vector2i(360, 800), Vector2i(1280, 720)]
+
+var base_dir: String = ""
+
+
+func run() -> void:
+	base_dir = OS.get_environment("HOME").path_join(".cache/tessera_tests/app_smoke")
+	TProjectService.delete_dir(base_dir)
+	DirAccess.make_dir_recursive_absolute(base_dir)
+	var main_scene: String = ProjectSettings.get_setting("application/run/main_scene", "")
+	check_eq(main_scene, "res://app/main.tscn", "main scene configured")
+	for s: Vector2i in SIZES:
+		await _run_at(s)
+	TProjectService.delete_dir(base_dir)
+
+
+func _frames(n: int = 3) -> void:
+	for i: int in n:
+		await process_frame
+
+
+func _run_at(view_size: Vector2i) -> void:
+	var tag := "%dx%d" % [view_size.x, view_size.y]
+	var phone := view_size.x < TTokens.PHONE_MAX_WIDTH
+	var dir := base_dir.path_join(tag)
+	var viewport := SubViewport.new()
+	viewport.size = view_size
+	root.add_child(viewport)
+	var app := (load("res://app/main.tscn") as PackedScene).instantiate() as TesseraApp
+	app.registry_path = dir.path_join("projects.json")
+	app.settings_path = dir.path_join("settings.cfg")
+	app.projects_dir = dir.path_join("projects")
+	app.exports_dir = dir.path_join("exports")
+	app.modules_dir = "res://tests/fixtures/modules"
+	app.manage_window = false
+	viewport.add_child(app)
+	await _frames()
+	check_eq(app.size, Vector2(view_size), "%s: app fills the viewport" % tag)
+	var manager := app.current_screen() as TProjectManagerScreen
+	check(manager != null, "%s: project manager is the first screen" % tag)
+	check(manager.empty_state.visible, "%s: empty state without projects" % tag)
+
+	var dialog := manager.show_create_dialog()
+	await _frames()
+	check(dialog.is_open, "%s: create dialog open" % tag)
+	check_eq(dialog.is_sheet, phone, "%s: create dialog sheet mode" % tag)
+	check(dialog.template_picker != null, "%s: module template offered" % tag)
+	if not phone:
+		check(dialog.panel.size.x <= TTokens.DIALOG_MAX_WIDTH, "%s: dialog width capped" % tag)
+		check(Rect2(Vector2.ZERO, app.size).encloses(dialog.panel.get_rect()), "%s: dialog inside the screen" % tag)
+	dialog.name_field.text = ""
+	dialog._on_submit()
+	check(dialog.name_field.has_error(), "%s: empty name shows an error" % tag)
+	dialog.name_field.text = "Smoke Game"
+	dialog._on_submit()
+	await _frames()
+	var editor := app.current_screen() as TEditorScreen
+	check(editor != null, "%s: editor opened after create" % tag)
+	check(FileAccess.file_exists(dir.path_join("projects/Smoke Game/project.godot")), "%s: project on disk" % tag)
+	check_eq(editor.tab_entries.size(), 3, "%s: built-in tabs plus module tab" % tag)
+	check_eq(editor.split.is_phone, phone, "%s: editor split mode" % tag)
+	check_eq(editor.split.is_side_visible(), not phone, "%s: side panel default visibility" % tag)
+	editor.split.toggle_side()
+	await _frames()
+	check_eq(editor.split.is_side_visible(), phone, "%s: side panel toggles" % tag)
+	editor.tabs.buttons[2].emit_signal(&"pressed")
+	await _frames()
+	app.go_back()
+	await _frames()
+	if phone:
+		app.go_back()
+		await _frames()
+	check(app.current_screen() is TProjectManagerScreen, "%s: back returns to projects" % tag)
+	check_eq(manager.grid.get_child_count(), 1, "%s: one project card" % tag)
+	check_eq(manager.fab.visible, phone, "%s: FAB only on phone" % tag)
+	check_eq(manager.new_button.visible, not phone, "%s: header button only on wide screens" % tag)
+
+	var path := dir.path_join("projects/Smoke Game")
+	var zip := manager.export_project(path)
+	check(FileAccess.file_exists(zip), "%s: zip exported" % tag)
+	await _frames()
+	var toasts := app.overlay.get_children().filter(func(n: Node) -> bool: return n is TToast)
+	check(not toasts.is_empty(), "%s: toast shown" % tag)
+
+	var confirm := manager.confirm_delete(path)
+	await _frames()
+	check(confirm.is_open, "%s: confirm dialog open" % tag)
+	check_eq(confirm.is_sheet, phone, "%s: confirm sheet mode" % tag)
+	confirm.confirm_button.emit_signal(&"pressed")
+	await _frames()
+	check(not DirAccess.dir_exists_absolute(path), "%s: project deleted" % tag)
+	check(manager.empty_state.visible, "%s: empty state again" % tag)
+
+	app.open_settings()
+	await _frames()
+	var settings := app.current_screen() as TSettingsScreen
+	check(settings != null, "%s: settings open" % tag)
+	var light_accent := app.get_theme_color(&"accent", TTokens.COLORS_TYPE)
+	settings.theme_picker.buttons[2].emit_signal(&"pressed")
+	await _frames()
+	check(app.is_dark, "%s: dark theme applied" % tag)
+	check(app.get_theme_color(&"accent", TTokens.COLORS_TYPE) != light_accent, "%s: theme colors changed" % tag)
+	settings.scale_picker.buttons[2].emit_signal(&"pressed")
+	var cfg := ConfigFile.new()
+	check_eq(cfg.load(app.settings_path), OK, "%s: settings saved" % tag)
+	check_eq(String(cfg.get_value("ui", "theme_mode", "")), "dark", "%s: theme persisted" % tag)
+	check_eq(float(cfg.get_value("ui", "scale", 0.0)), TAppSettings.SCALES[2], "%s: scale persisted" % tag)
+	app.go_back()
+	await _frames()
+	check(app.current_screen() is TProjectManagerScreen, "%s: back from settings" % tag)
+	viewport.queue_free()
+	await _frames()

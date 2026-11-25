@@ -1,0 +1,134 @@
+class_name TUi
+extends RefCounted
+## Helpers shared by Tessera UI components and screens: themed control factories, the overlay host
+## lookup used by dialogs and toasts, theme loading and density-aware window scaling.
+
+const OVERLAY_GROUP := &"t_overlay_host"
+
+
+static func load_theme(dark: bool) -> Theme:
+	var path := TTokens.THEME_DARK_PATH if dark else TTokens.THEME_LIGHT_PATH
+	if ResourceLoader.exists(path):
+		var t: Theme = load(path) as Theme
+		if t != null:
+			return t
+	return TThemeBuilder.build_dark() if dark else TThemeBuilder.build_light()
+
+
+static func label(text: String, variation: StringName = &"") -> Label:
+	var l := Label.new()
+	l.text = text
+	l.theme_type_variation = variation
+	return l
+
+
+static func wrapped_label(text: String, variation: StringName = &"") -> Label:
+	var l := label(text, variation)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size.x = 1
+	return l
+
+
+static func button(text: String, variation: StringName = &"", icon_name: StringName = &"") -> Button:
+	var b := Button.new()
+	b.text = text
+	b.theme_type_variation = variation
+	if icon_name != &"":
+		b.icon = TIcons.texture(icon_name)
+	b.custom_minimum_size.y = TTokens.TOUCH_MIN
+	return b
+
+
+static func spacer(vertical: bool = false) -> Control:
+	var c := Control.new()
+	if vertical:
+		c.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	else:
+		c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return c
+
+
+static func hbox(separation: int = TTokens.SPACE_S) -> HBoxContainer:
+	var b := HBoxContainer.new()
+	b.add_theme_constant_override(&"separation", separation)
+	return b
+
+
+static func vbox(separation: int = TTokens.SPACE_S) -> VBoxContainer:
+	var b := VBoxContainer.new()
+	b.add_theme_constant_override(&"separation", separation)
+	return b
+
+
+static func margin(all: int) -> MarginContainer:
+	var m := MarginContainer.new()
+	for side: StringName in [&"margin_left", &"margin_right", &"margin_top", &"margin_bottom"]:
+		m.add_theme_constant_override(side, all)
+	return m
+
+
+static func color(control: Control, color_name: StringName) -> Color:
+	return control.get_theme_color(color_name, TTokens.COLORS_TYPE)
+
+
+static func overlay_host(from: Node) -> Control:
+	var n: Node = from
+	while n != null:
+		if n is Control and n.is_in_group(OVERLAY_GROUP):
+			return n as Control
+		n = n.get_parent()
+	if from != null and from.is_inside_tree():
+		var hosts := from.get_tree().get_nodes_in_group(OVERLAY_GROUP)
+		if not hosts.is_empty():
+			return hosts[hosts.size() - 1] as Control
+	return null
+
+
+static func device_scale() -> float:
+	if DisplayServer.get_name() == "headless":
+		return 1.0
+	if OS.has_feature("android"):
+		return clampf(DisplayServer.screen_get_dpi() / 160.0, 1.0, 4.0)
+	return clampf(DisplayServer.screen_get_scale(), 1.0, 4.0)
+
+
+static func apply_window_scale(window: Window, user_scale: float) -> void:
+	var factor := maxf(0.5, device_scale() * user_scale)
+	var physical := window.size
+	if physical.x <= 0 or physical.y <= 0:
+		return
+	window.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+	window.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
+	window.content_scale_factor = 1.0
+	var logical := Vector2i(maxi(1, roundi(physical.x / factor)), maxi(1, roundi(physical.y / factor)))
+	if window.content_scale_size != logical:
+		window.content_scale_size = logical
+
+
+static func relative_time(unix_seconds: int, now: int = -1) -> String:
+	var current := now if now >= 0 else int(Time.get_unix_time_from_system())
+	var delta := maxi(0, current - unix_seconds)
+	if delta < 60:
+		return "just now"
+	if delta < 3600:
+		var m := int(delta / 60.0)
+		return "1 minute ago" if m == 1 else "%d minutes ago" % m
+	if delta < 86400:
+		var h := int(delta / 3600.0)
+		return "1 hour ago" if h == 1 else "%d hours ago" % h
+	var d := int(delta / 86400.0)
+	if d == 1:
+		return "yesterday"
+	if d < 30:
+		return "%d days ago" % d
+	var date := Time.get_date_dict_from_unix_time(unix_seconds)
+	const MONTHS: Array[String] = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+	return "on %s %d, %d" % [MONTHS[int(date["month"]) - 1], int(date["day"]), int(date["year"])]
+
+
+static func pretty_path(path: String) -> String:
+	var home := OS.get_environment("HOME")
+	if not home.is_empty() and path.begins_with(home):
+		return "~" + path.substr(home.length())
+	return path

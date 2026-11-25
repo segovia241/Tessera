@@ -1,0 +1,379 @@
+class_name TProjectService
+extends RefCounted
+## Creates, lists, deletes and zips Tessera game projects, and keeps the recent-projects registry.
+## A new project is templates/game_base plus addons/tessera_runtime, plus the overlays of a module
+## template when one is chosen. Sources are read through DirAccess/FileAccess so they work from a
+## .pck; in exported builds pre-packed zips under res://app/bundles/ are used when present.
+## See docs/dev/UI.md.
+
+const DEFAULT_REGISTRY := "user://projects.json"
+const BASE_TEMPLATE := "res://templates/game_base"
+const RUNTIME_ADDON := "res://addons/tessera_runtime"
+const RUNTIME_DEST := "addons/tessera_runtime"
+const BUNDLES_DIR := "res://app/bundles"
+const SKIPPED_DIRS: Array[String] = [".godot", ".import", ".git"]
+const FOLDER_NAME := "TesseraProjects"
+
+var registry_path: String = DEFAULT_REGISTRY
+var base_sources: Array = [[BASE_TEMPLATE, "."], [RUNTIME_ADDON, RUNTIME_DEST]]
+var prefer_bundles: bool = not OS.has_feature("editor")
+var last_error: String = ""
+
+var _projects: Array[Dictionary] = []
+
+
+func _init(p_registry_path: String = DEFAULT_REGISTRY) -> void:
+	registry_path = p_registry_path
+	load_registry()
+
+
+static func is_mobile() -> bool:
+	return OS.has_feature("android") or OS.has_feature("ios") or OS.has_feature("web_android") or OS.has_feature("web_ios")
+
+
+static func default_projects_dir() -> String:
+	if is_mobile():
+		return ProjectSettings.globalize_path("user://projects")
+	var docs := OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS)
+	if docs.is_empty():
+		docs = OS.get_environment("HOME")
+	if docs.is_empty():
+		return ProjectSettings.globalize_path("user://projects")
+	return docs.path_join(FOLDER_NAME)
+
+
+static func default_exports_dir() -> String:
+	if is_mobile():
+		return ProjectSettings.globalize_path("user://exports")
+	var downloads := OS.get_system_dir(OS.SYSTEM_DIR_DOWNLOADS)
+	if downloads.is_empty():
+		return default_projects_dir().path_join("Exports")
+	return downloads
+
+
+static func folder_name_for(project_name: String) -> String:
+	var out := ""
+	for ch: String in project_name.strip_edges():
+		if ch in ["/", "\\", ":", "*", "?", "\"", "<", ">", "|"] or ch.unicode_at(0) < 32:
+			out += "_"
+		else:
+			out += ch
+	out = out.strip_edges().trim_suffix(".")
+	return out
+
+
+func validate_name(project_name: String) -> String:
+	var clean := project_name.strip_edges()
+	if clean.is_empty():
+		return "Give your project a name."
+	if clean.length() > 64:
+		return "Use 64 characters or fewer."
+	if folder_name_for(clean).is_empty() or folder_name_for(clean).begins_with("."):
+		return "Use letters or numbers in the name."
+	return ""
+
+
+func destination_for(project_name: String, parent_dir: String) -> String:
+	return parent_dir.path_join(folder_name_for(project_name))
+
+
+func validate_destination(project_name: String, parent_dir: String) -> String:
+	if parent_dir.strip_edges().is_empty():
+		return "Choose a folder."
+	var dest := destination_for(project_name, parent_dir)
+	if DirAccess.dir_exists_absolute(dest) and not _is_dir_empty(dest):
+		return "A folder with this name already exists here."
+	return ""
+
+
+func create_project(project_name: String, parent_dir: String, overlays: Array = []) -> Dictionary:
+	last_error = validate_name(project_name)
+	if last_error.is_empty():
+		last_error = validate_destination(project_name, parent_dir)
+	if not last_error.is_empty():
+		return {}
+	var dest := destination_for(project_name, parent_dir)
+	var err := DirAccess.make_dir_recursive_absolute(dest)
+	if err != OK:
+		last_error = "Could not create the folder (%s)." % error_string(err)
+		return {}
+	var sources: Array = base_sources.duplicate()
+	sources.append_array(overlays)
+	for pair: Array in sources:
+		var target := dest if String(pair[1]) in [".", ""] else dest.path_join(String(pair[1]))
+		err = copy_source(String(pair[0]), target)
+		if err != OK:
+			last_error = "Could not copy %s (%s)." % [pair[0], error_string(err)]
+			return {}
+	err = write_project_name(dest.path_join("project.godot"), project_name.strip_edges())
+	if err != OK:
+		last_error = "Could not write project.godot (%s)." % error_string(err)
+		return {}
+	return register(dest, project_name.strip_edges())
+
+
+func copy_source(res_dir: String, target_dir: String) -> Error:
+	if prefer_bundles:
+		var bundle := bundle_path_for(res_dir)
+		if FileAccess.file_exists(bundle):
+			return extract_zip(bundle, target_dir)
+	if not DirAccess.dir_exists_absolute(res_dir):
+		return OK
+	return copy_dir(res_dir, target_dir)
+
+
+static func bundle_path_for(res_dir: String) -> String:
+	return BUNDLES_DIR.path_join(res_dir.trim_prefix("res://").trim_suffix("/").replace("/", "__") + ".zip")
+
+
+static func copy_dir(from_dir: String, to_dir: String) -> Error:
+	var dir := DirAccess.open(from_dir)
+	if dir == null:
+		return DirAccess.get_open_error()
+	dir.include_hidden = true
+	var err := DirAccess.make_dir_recursive_absolute(to_dir)
+	if err != OK:
+		return err
+	for file: String in dir.get_files():
+		var bytes := FileAccess.get_file_as_bytes(from_dir.path_join(file))
+		if bytes.is_empty() and FileAccess.get_open_error() != OK:
+			return FileAccess.get_open_error()
+		var out := FileAccess.open(to_dir.path_join(file), FileAccess.WRITE)
+		if out == null:
+			return FileAccess.get_open_error()
+		out.store_buffer(bytes)
+		out.close()
+	for sub: String in dir.get_directories():
+		if sub in SKIPPED_DIRS:
+			continue
+		err = copy_dir(from_dir.path_join(sub), to_dir.path_join(sub))
+		if err != OK:
+			return err
+	return OK
+
+
+static func write_project_name(project_file: String, project_name: String) -> Error:
+	var escaped := project_name.replace("\\", "\\\\").replace("\"", "\\\"")
+	var line := "config/name=\"%s\"" % escaped
+	if not FileAccess.file_exists(project_file):
+		var text := "config_version=5\n\n[application]\n\n%s\nconfig/features=PackedStringArray(\"4.7\", \"GL Compatibility\")\n\n[rendering]\n\nrenderer/rendering_method=\"gl_compatibility\"\nrenderer/rendering_method.mobile=\"gl_compatibility\"\n" % line
+		return _write_text(project_file, text)
+	var lines := FileAccess.get_file_as_string(project_file).split("\n")
+	var section := ""
+	var app_index := -1
+	for i: int in lines.size():
+		var l := lines[i].strip_edges()
+		if l.begins_with("[") and l.ends_with("]"):
+			section = l
+			if section == "[application]":
+				app_index = i
+		elif section == "[application]" and l.begins_with("config/name="):
+			lines[i] = line
+			return _write_text(project_file, "\n".join(lines))
+	if app_index >= 0:
+		lines.insert(app_index + 1, line)
+		lines.insert(app_index + 1, "")
+	else:
+		lines.append("")
+		lines.append("[application]")
+		lines.append("")
+		lines.append(line)
+	return _write_text(project_file, "\n".join(lines))
+
+
+static func _write_text(path: String, text: String) -> Error:
+	var f := FileAccess.open(path, FileAccess.WRITE)
+	if f == null:
+		return FileAccess.get_open_error()
+	f.store_string(text)
+	f.close()
+	return OK
+
+
+static func _is_dir_empty(path: String) -> bool:
+	var dir := DirAccess.open(path)
+	if dir == null:
+		return true
+	dir.include_hidden = true
+	return dir.get_files().is_empty() and dir.get_directories().is_empty()
+
+
+static func is_project_dir(path: String) -> bool:
+	return FileAccess.file_exists(path.path_join("project.godot"))
+
+
+func load_registry() -> void:
+	_projects.clear()
+	if not FileAccess.file_exists(registry_path):
+		return
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(registry_path))
+	if not data is Dictionary:
+		return
+	var list: Variant = (data as Dictionary).get("projects", [])
+	if not list is Array:
+		return
+	for entry: Variant in list:
+		if entry is Dictionary and (entry as Dictionary).has("path"):
+			var e := entry as Dictionary
+			_projects.append({
+				"name": String(e.get("name", String(e["path"]).get_file())),
+				"path": String(e["path"]),
+				"last_opened": int(e.get("last_opened", 0)),
+			})
+
+
+func save_registry() -> Error:
+	DirAccess.make_dir_recursive_absolute(registry_path.get_base_dir())
+	return _write_text(registry_path, JSON.stringify({"version": 1, "projects": _projects}, "\t"))
+
+
+func list_projects(include_missing: bool = false) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for p: Dictionary in _projects:
+		if include_missing or is_project_dir(p["path"]):
+			result.append(p.duplicate())
+	result.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["last_opened"]) > int(b["last_opened"]))
+	return result
+
+
+func find_project(path: String) -> Dictionary:
+	for p: Dictionary in _projects:
+		if p["path"] == path:
+			return p.duplicate()
+	return {}
+
+
+func register(path: String, project_name: String = "") -> Dictionary:
+	var now := int(Time.get_unix_time_from_system())
+	for p: Dictionary in _projects:
+		if p["path"] == path:
+			if not project_name.is_empty():
+				p["name"] = project_name
+			p["last_opened"] = now
+			save_registry()
+			return p.duplicate()
+	var entry := {"name": project_name if not project_name.is_empty() else path.get_file(), "path": path, "last_opened": now}
+	_projects.append(entry)
+	save_registry()
+	return entry.duplicate()
+
+
+func touch(path: String) -> void:
+	register(path)
+
+
+func forget(path: String) -> void:
+	for i: int in range(_projects.size() - 1, -1, -1):
+		if _projects[i]["path"] == path:
+			_projects.remove_at(i)
+	save_registry()
+
+
+func delete_project(path: String) -> Error:
+	if not is_project_dir(path):
+		forget(path)
+		last_error = "This folder is not a Godot project."
+		return ERR_FILE_NOT_FOUND
+	var err := delete_dir(path)
+	if err != OK:
+		last_error = "Could not delete the folder (%s)." % error_string(err)
+		return err
+	forget(path)
+	return OK
+
+
+static func delete_dir(path: String) -> Error:
+	var dir := DirAccess.open(path)
+	if dir == null:
+		return DirAccess.get_open_error()
+	dir.include_hidden = true
+	for file: String in dir.get_files():
+		var err := DirAccess.remove_absolute(path.path_join(file))
+		if err != OK:
+			return err
+	for sub: String in dir.get_directories():
+		var err := delete_dir(path.path_join(sub))
+		if err != OK:
+			return err
+	return DirAccess.remove_absolute(path)
+
+
+func export_zip(project_path: String, zip_path: String) -> Error:
+	if not DirAccess.dir_exists_absolute(project_path):
+		last_error = "The project folder does not exist."
+		return ERR_FILE_NOT_FOUND
+	DirAccess.make_dir_recursive_absolute(zip_path.get_base_dir())
+	var err := zip_dir(project_path, zip_path, project_path.get_file())
+	if err != OK:
+		last_error = "Could not write the zip (%s)." % error_string(err)
+	return err
+
+
+func default_zip_path(project_path: String) -> String:
+	var base := default_exports_dir().path_join(project_path.get_file())
+	var candidate := base + ".zip"
+	var n := 2
+	while FileAccess.file_exists(candidate):
+		candidate = "%s (%d).zip" % [base, n]
+		n += 1
+	return candidate
+
+
+static func zip_dir(source_dir: String, zip_path: String, root_name: String = "") -> Error:
+	var packer := ZIPPacker.new()
+	var err := packer.open(zip_path)
+	if err != OK:
+		return err
+	err = _zip_add(packer, source_dir, root_name)
+	packer.close()
+	return err
+
+
+static func _zip_add(packer: ZIPPacker, dir_path: String, prefix: String) -> Error:
+	var dir := DirAccess.open(dir_path)
+	if dir == null:
+		return DirAccess.get_open_error()
+	dir.include_hidden = true
+	for file: String in dir.get_files():
+		var err := packer.start_file(prefix.path_join(file) if not prefix.is_empty() else file)
+		if err != OK:
+			return err
+		packer.write_file(FileAccess.get_file_as_bytes(dir_path.path_join(file)))
+		packer.close_file()
+	for sub: String in dir.get_directories():
+		if sub in SKIPPED_DIRS:
+			continue
+		var err := _zip_add(packer, dir_path.path_join(sub), prefix.path_join(sub) if not prefix.is_empty() else sub)
+		if err != OK:
+			return err
+	return OK
+
+
+static func extract_zip(zip_path: String, target_dir: String) -> Error:
+	var reader := ZIPReader.new()
+	var err := reader.open(zip_path)
+	if err != OK:
+		return err
+	for entry: String in reader.get_files():
+		if entry.ends_with("/") or entry.begins_with("/") or ".." in entry.split("/"):
+			continue
+		var out_path := target_dir.path_join(entry)
+		DirAccess.make_dir_recursive_absolute(out_path.get_base_dir())
+		var f := FileAccess.open(out_path, FileAccess.WRITE)
+		if f == null:
+			reader.close()
+			return FileAccess.get_open_error()
+		f.store_buffer(reader.read_file(entry))
+		f.close()
+	reader.close()
+	return OK
+
+
+static func write_bundles(sources: Array, bundles_dir: String) -> Error:
+	DirAccess.make_dir_recursive_absolute(bundles_dir)
+	for res_dir: String in sources:
+		var name := bundle_path_for(res_dir).get_file()
+		var err := zip_dir(res_dir, bundles_dir.path_join(name))
+		if err != OK:
+			return err
+	return OK

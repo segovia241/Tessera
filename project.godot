@@ -4,6 +4,8 @@ config_version=5
 
 config/name="Tessera"
 config/description="Grid RPG maker for desktop and mobile."
+run/main_scene="res://app/main.tscn"
+config/quit_on_go_back=false
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [display]
@@ -13,6 +15,10 @@ window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=6
+
+[gui]
+
+theme/custom="res://addons/tessera_ui/theme/tessera_theme.tres"
 
 [input_devices]
 

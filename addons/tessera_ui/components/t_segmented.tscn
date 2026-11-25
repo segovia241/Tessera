@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_ui/components/t_segmented.gd" id="1"]
+
+[node name="TSegmented" type="PanelContainer"]
+script = ExtResource("1")
