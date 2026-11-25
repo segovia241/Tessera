@@ -1,0 +1,293 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_battle/scene/t_battle_scene.gd" id="1_t_battle_s"]
+[ext_resource type="Script" path="res://addons/tessera_battle/scene/t_battle_presenter.gd" id="2_t_battle_p"]
+[ext_resource type="Script" path="res://addons/tessera_battle/scene/t_battle_effects.gd" id="3_t_battle_e"]
+[ext_resource type="Script" path="res://addons/tessera_battle/scene/t_battle_layout.gd" id="4_t_battle_l"]
+[ext_resource type="Resource" path="res://addons/tessera_battle/scene/sprite_provider.tres" id="5_sprite_pro"]
+[ext_resource type="Resource" path="res://addons/tessera_battle/scene/battle_data.tres" id="6_battle_dat"]
+[ext_resource type="Resource" path="res://addons/tessera_battle/scene/battle_style.tres" id="7_battle_sty"]
+[ext_resource type="Theme" path="res://addons/tessera_battle/scene/battle_theme.tres" id="8_battle_the"]
+[ext_resource type="PackedScene" path="res://addons/tessera_battle/scene/slot.tscn" id="9_slot"]
+[ext_resource type="Texture2D" path="res://addons/tessera_battle/scene/art/placeholder_back.svg" id="10_placeholde"]
+[ext_resource type="PackedScene" path="res://addons/tessera_battle/scene/hp_box_foe.tscn" id="11_hp_box_foe"]
+[ext_resource type="PackedScene" path="res://addons/tessera_battle/scene/hp_box_player.tscn" id="12_hp_box_pla"]
+[ext_resource type="PackedScene" path="res://addons/tessera_battle/scene/message_box.tscn" id="13_message_bo"]
+[ext_resource type="PackedScene" path="res://addons/tessera_battle/scene/command_menu.tscn" id="14_command_me"]
+[ext_resource type="PackedScene" path="res://addons/tessera_battle/scene/move_menu.tscn" id="15_move_menu"]
+[ext_resource type="PackedScene" path="res://addons/tessera_battle/scene/target_menu.tscn" id="16_target_men"]
+[ext_resource type="PackedScene" path="res://addons/tessera_battle/scene/party_menu.tscn" id="17_party_menu"]
+
+[sub_resource type="Gradient" id="Gradient_1"]
+offsets = PackedFloat32Array(0, 0.7, 1)
+colors = PackedColorArray(0.55, 0.68, 0.82, 1, 0.78, 0.85, 0.9, 1, 0.88, 0.9, 0.88, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2"]
+gradient = SubResource("Gradient_1")
+width = 640
+height = 200
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_3"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(0.62, 0.7, 0.55, 1, 0.45, 0.55, 0.42, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4"]
+gradient = SubResource("Gradient_3")
+width = 640
+height = 160
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_5"]
+offsets = PackedFloat32Array(0, 0.82, 0.9, 1)
+colors = PackedColorArray(0.72, 0.76, 0.62, 1, 0.66, 0.7, 0.56, 1, 0.5, 0.56, 0.44, 1, 0.5, 0.56, 0.44, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6"]
+gradient = SubResource("Gradient_5")
+width = 240
+height = 56
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7"]
+gradient = SubResource("Gradient_5")
+width = 320
+height = 72
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="BattleScene" type="Control" node_paths=PackedStringArray("presenter", "message_box", "command_menu", "move_menu", "target_menu", "party_menu", "wait_panel", "wait_cancel_button", "layouts")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("8_battle_the")
+script = ExtResource("1_t_battle_s")
+presenter = NodePath("Presenter")
+message_box = NodePath("Hud/MessageBox")
+command_menu = NodePath("Hud/CommandMenu")
+move_menu = NodePath("Hud/MoveMenu")
+target_menu = NodePath("Hud/TargetMenu")
+party_menu = NodePath("Hud/PartyMenu")
+wait_panel = NodePath("Hud/WaitPanel")
+wait_cancel_button = NodePath("Hud/WaitPanel/Cancel")
+layouts = [NodePath("Stage/Singles"), NodePath("Stage/Doubles")]
+sprite_provider = ExtResource("5_sprite_pro")
+data = ExtResource("6_battle_dat")
+style = ExtResource("7_battle_sty")
+
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="Sky" type="Sprite2D" parent="Stage"]
+texture = SubResource("GradientTexture2D_2")
+centered = false
+
+[node name="Ground" type="Sprite2D" parent="Stage"]
+position = Vector2(0, 200)
+texture = SubResource("GradientTexture2D_4")
+centered = false
+
+[node name="FarPlatform" type="Sprite2D" parent="Stage"]
+position = Vector2(470, 150)
+texture = SubResource("GradientTexture2D_6")
+
+[node name="NearPlatform" type="Sprite2D" parent="Stage"]
+position = Vector2(170, 266)
+texture = SubResource("GradientTexture2D_7")
+
+[node name="Singles" type="Node2D" parent="Stage" node_paths=PackedStringArray("hud")]
+script = ExtResource("4_t_battle_l")
+per_side = 1
+hud = NodePath("../../Hud/Singles")
+
+[node name="FarA" parent="Stage/Singles" node_paths=PackedStringArray("hp_box") instance=ExtResource("9_slot")]
+position = Vector2(470, 152)
+near = false
+index = 0
+hp_box = NodePath("../../../Hud/Singles/FarABox")
+
+[node name="NearA" parent="Stage/Singles" node_paths=PackedStringArray("hp_box") instance=ExtResource("9_slot")]
+position = Vector2(170, 270)
+near = true
+index = 0
+hp_box = NodePath("../../../Hud/Singles/NearABox")
+
+[node name="Sprite" parent="Stage/Singles/NearA"]
+texture = ExtResource("10_placeholde")
+scale = Vector2(1.5, 1.5)
+
+[node name="Doubles" type="Node2D" parent="Stage" node_paths=PackedStringArray("hud")]
+visible = false
+script = ExtResource("4_t_battle_l")
+per_side = 2
+hud = NodePath("../../Hud/Doubles")
+
+[node name="FarB" parent="Stage/Doubles" node_paths=PackedStringArray("hp_box") instance=ExtResource("9_slot")]
+position = Vector2(418, 146)
+near = false
+index = 1
+hp_box = NodePath("../../../Hud/Doubles/FarBBox")
+
+[node name="FarA" parent="Stage/Doubles" node_paths=PackedStringArray("hp_box") instance=ExtResource("9_slot")]
+position = Vector2(522, 152)
+near = false
+index = 0
+hp_box = NodePath("../../../Hud/Doubles/FarABox")
+
+[node name="NearA" parent="Stage/Doubles" node_paths=PackedStringArray("hp_box") instance=ExtResource("9_slot")]
+position = Vector2(112, 270)
+near = true
+index = 0
+hp_box = NodePath("../../../Hud/Doubles/NearABox")
+
+[node name="Sprite" parent="Stage/Doubles/NearA"]
+texture = ExtResource("10_placeholde")
+scale = Vector2(1.35, 1.35)
+
+[node name="NearB" parent="Stage/Doubles" node_paths=PackedStringArray("hp_box") instance=ExtResource("9_slot")]
+position = Vector2(238, 264)
+near = true
+index = 1
+hp_box = NodePath("../../../Hud/Doubles/NearBBox")
+
+[node name="Sprite" parent="Stage/Doubles/NearB"]
+texture = ExtResource("10_placeholde")
+scale = Vector2(1.35, 1.35)
+
+[node name="Hud" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Singles" type="Control" parent="Hud"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="FarABox" parent="Hud/Singles" instance=ExtResource("11_hp_box_foe")]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 14.0
+offset_right = 208.0
+offset_bottom = 58.0
+
+[node name="NearABox" parent="Hud/Singles" instance=ExtResource("12_hp_box_pla")]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -208.0
+offset_top = 148.0
+offset_right = -12.0
+offset_bottom = 198.0
+grow_horizontal = 0
+
+[node name="Doubles" type="Control" parent="Hud"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+visible = false
+mouse_filter = 2
+
+[node name="FarBBox" parent="Hud/Doubles" instance=ExtResource("11_hp_box_foe")]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 208.0
+offset_bottom = 52.0
+
+[node name="FarABox" parent="Hud/Doubles" instance=ExtResource("11_hp_box_foe")]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 56.0
+offset_right = 208.0
+offset_bottom = 100.0
+
+[node name="NearABox" parent="Hud/Doubles" instance=ExtResource("12_hp_box_pla")]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -208.0
+offset_top = 94.0
+offset_right = -12.0
+offset_bottom = 144.0
+grow_horizontal = 0
+
+[node name="NearBBox" parent="Hud/Doubles" instance=ExtResource("12_hp_box_pla")]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -208.0
+offset_top = 148.0
+offset_right = -12.0
+offset_bottom = 198.0
+grow_horizontal = 0
+
+[node name="MessageBox" parent="Hud" instance=ExtResource("13_message_bo")]
+
+[node name="CommandMenu" parent="Hud" instance=ExtResource("14_command_me")]
+
+[node name="MoveMenu" parent="Hud" instance=ExtResource("15_move_menu")]
+visible = false
+
+[node name="TargetMenu" parent="Hud" instance=ExtResource("16_target_men")]
+visible = false
+
+[node name="PartyMenu" parent="Hud" instance=ExtResource("17_party_menu")]
+visible = false
+
+[node name="WaitPanel" type="Control" parent="Hud"]
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -132.0
+offset_top = -52.0
+offset_right = -18.0
+offset_bottom = -18.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Cancel" type="Button" parent="Hud/WaitPanel"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"BattleSmallButton"
+text = "BATTLE_CANCEL"
+
+[node name="Presenter" type="Node" parent="." node_paths=PackedStringArray("scene", "effects", "message_box", "clock")]
+script = ExtResource("2_t_battle_p")
+scene = NodePath("..")
+effects = NodePath("../Effects")
+message_box = NodePath("../Hud/MessageBox")
+clock = NodePath("Clock")
+
+[node name="Clock" type="Timer" parent="Presenter"]
+one_shot = true
+
+[node name="Effects" type="Node" parent="."]
+script = ExtResource("3_t_battle_e")

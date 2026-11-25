@@ -1,0 +1,484 @@
+{
+	"source": "mech_tera_bug.json",
+	"format": "gen9customgame@@@+Past",
+	"winner": "P1",
+	"sides": {
+		"p1": [
+			{
+				"events": [
+					"|t:|1795645425",
+					"|gametype|singles"
+				]
+			},
+			{
+				"events": [
+					"|player|p1|P1||"
+				]
+			},
+			{
+				"events": [
+					"|player|p2|P2||",
+					"|gen|9",
+					"|tier|[Gen 9] Custom Game",
+					"|raw|<div class=\"infobox\"><details class=\"readmore\" open><summary><strong>1 custom rule:</strong></summary> +Past</details></div>",
+					"|clearpoke",
+					"|poke|p1|Garchomp, F|",
+					"|poke|p2|Blissey, F|",
+					"|teampreview"
+				]
+			},
+			{
+				"request": {
+					"teamPreview": true,
+					"side": {
+						"name": "P1",
+						"id": "p1",
+						"pokemon": [
+							{
+								"ident": "p1: Garchomp",
+								"details": "Garchomp, F",
+								"condition": "357/357",
+								"active": true,
+								"stats": {
+									"atk": 296,
+									"def": 226,
+									"spa": 196,
+									"spd": 206,
+									"spe": 240
+								},
+								"moves": [
+									"earthquake",
+									"terablast"
+								],
+								"baseAbility": "roughskin",
+								"item": "",
+								"pokeball": "pokeball",
+								"ability": "roughskin",
+								"commanding": false,
+								"reviving": false,
+								"teraType": "Bug",
+								"terastallized": ""
+							}
+						]
+					}
+				}
+			},
+			{
+				"events": [
+					"|",
+					"|t:|1795645425",
+					"|teamsize|p1|1",
+					"|teamsize|p2|1",
+					"|start",
+					"|switch|p1a: Garchomp|Garchomp, F|357/357",
+					"|switch|p2a: Blissey|Blissey, F|651/651",
+					"|turn|1"
+				]
+			},
+			{
+				"request": {
+					"active": [
+						{
+							"moves": [
+								{
+									"move": "Earthquake",
+									"id": "earthquake",
+									"pp": 16,
+									"maxpp": 16,
+									"target": "allAdjacent",
+									"disabled": false
+								},
+								{
+									"move": "Tera Blast",
+									"id": "terablast",
+									"pp": 16,
+									"maxpp": 16,
+									"target": "normal",
+									"disabled": false
+								}
+							],
+							"canTerastallize": "Bug"
+						}
+					],
+					"side": {
+						"name": "P1",
+						"id": "p1",
+						"pokemon": [
+							{
+								"ident": "p1: Garchomp",
+								"details": "Garchomp, F",
+								"condition": "357/357",
+								"active": true,
+								"stats": {
+									"atk": 296,
+									"def": 226,
+									"spa": 196,
+									"spd": 206,
+									"spe": 240
+								},
+								"moves": [
+									"earthquake",
+									"terablast"
+								],
+								"baseAbility": "roughskin",
+								"item": "",
+								"pokeball": "pokeball",
+								"ability": "roughskin",
+								"commanding": false,
+								"reviving": false,
+								"teraType": "Bug",
+								"terastallized": ""
+							}
+						]
+					}
+				}
+			},
+			{
+				"events": [
+					"|",
+					"|t:|1795645425",
+					"|-terastallize|p1a: Garchomp|Bug",
+					"|move|p1a: Garchomp|Tera Blast|p2a: Blissey|[anim] Tera Blast Bug",
+					"|-damage|p2a: Blissey|128/651",
+					"|move|p2a: Blissey|Soft-Boiled|p2a: Blissey",
+					"|-heal|p2a: Blissey|454/651",
+					"|",
+					"|upkeep",
+					"|turn|2"
+				]
+			},
+			{
+				"request": {
+					"active": [
+						{
+							"moves": [
+								{
+									"move": "Earthquake",
+									"id": "earthquake",
+									"pp": 16,
+									"maxpp": 16,
+									"target": "allAdjacent",
+									"disabled": false
+								},
+								{
+									"move": "Tera Blast",
+									"id": "terablast",
+									"pp": 15,
+									"maxpp": 16,
+									"target": "normal",
+									"disabled": false
+								}
+							]
+						}
+					],
+					"side": {
+						"name": "P1",
+						"id": "p1",
+						"pokemon": [
+							{
+								"ident": "p1: Garchomp",
+								"details": "Garchomp, F",
+								"condition": "357/357",
+								"active": true,
+								"stats": {
+									"atk": 296,
+									"def": 226,
+									"spa": 196,
+									"spd": 206,
+									"spe": 240
+								},
+								"moves": [
+									"earthquake",
+									"terablast"
+								],
+								"baseAbility": "roughskin",
+								"item": "",
+								"pokeball": "pokeball",
+								"ability": "roughskin",
+								"commanding": false,
+								"reviving": false,
+								"teraType": "Bug",
+								"terastallized": "Bug"
+							}
+						]
+					}
+				}
+			},
+			{
+				"events": [
+					"|",
+					"|t:|1795645425",
+					"|move|p1a: Garchomp|Earthquake|p2a: Blissey",
+					"|-damage|p2a: Blissey|0 fnt",
+					"|faint|p2a: Blissey",
+					"|",
+					"|win|P1"
+				]
+			}
+		],
+		"p2": [
+			{
+				"events": [
+					"|t:|1795645425",
+					"|gametype|singles"
+				]
+			},
+			{
+				"events": [
+					"|player|p1|P1||"
+				]
+			},
+			{
+				"events": [
+					"|player|p2|P2||",
+					"|gen|9",
+					"|tier|[Gen 9] Custom Game",
+					"|raw|<div class=\"infobox\"><details class=\"readmore\" open><summary><strong>1 custom rule:</strong></summary> +Past</details></div>",
+					"|clearpoke",
+					"|poke|p1|Garchomp, F|",
+					"|poke|p2|Blissey, F|",
+					"|teampreview"
+				]
+			},
+			{
+				"request": {
+					"teamPreview": true,
+					"side": {
+						"name": "P2",
+						"id": "p2",
+						"pokemon": [
+							{
+								"ident": "p2: Blissey",
+								"details": "Blissey, F",
+								"condition": "651/651",
+								"active": true,
+								"stats": {
+									"atk": 56,
+									"def": 56,
+									"spa": 186,
+									"spd": 306,
+									"spe": 146
+								},
+								"moves": [
+									"softboiled",
+									"seismictoss",
+									"toxic",
+									"protect"
+								],
+								"baseAbility": "naturalcure",
+								"item": "",
+								"pokeball": "pokeball",
+								"ability": "naturalcure",
+								"commanding": false,
+								"reviving": false,
+								"teraType": "Normal",
+								"terastallized": ""
+							}
+						]
+					}
+				}
+			},
+			{
+				"events": [
+					"|",
+					"|t:|1795645425",
+					"|teamsize|p1|1",
+					"|teamsize|p2|1",
+					"|start",
+					"|switch|p1a: Garchomp|Garchomp, F|357/357",
+					"|switch|p2a: Blissey|Blissey, F|651/651",
+					"|turn|1"
+				]
+			},
+			{
+				"request": {
+					"active": [
+						{
+							"moves": [
+								{
+									"move": "Soft-Boiled",
+									"id": "softboiled",
+									"pp": 8,
+									"maxpp": 8,
+									"target": "self",
+									"disabled": false
+								},
+								{
+									"move": "Seismic Toss",
+									"id": "seismictoss",
+									"pp": 32,
+									"maxpp": 32,
+									"target": "normal",
+									"disabled": false
+								},
+								{
+									"move": "Toxic",
+									"id": "toxic",
+									"pp": 16,
+									"maxpp": 16,
+									"target": "normal",
+									"disabled": false
+								},
+								{
+									"move": "Protect",
+									"id": "protect",
+									"pp": 16,
+									"maxpp": 16,
+									"target": "self",
+									"disabled": false
+								}
+							],
+							"canTerastallize": "Normal"
+						}
+					],
+					"side": {
+						"name": "P2",
+						"id": "p2",
+						"pokemon": [
+							{
+								"ident": "p2: Blissey",
+								"details": "Blissey, F",
+								"condition": "651/651",
+								"active": true,
+								"stats": {
+									"atk": 56,
+									"def": 56,
+									"spa": 186,
+									"spd": 306,
+									"spe": 146
+								},
+								"moves": [
+									"softboiled",
+									"seismictoss",
+									"toxic",
+									"protect"
+								],
+								"baseAbility": "naturalcure",
+								"item": "",
+								"pokeball": "pokeball",
+								"ability": "naturalcure",
+								"commanding": false,
+								"reviving": false,
+								"teraType": "Normal",
+								"terastallized": ""
+							}
+						]
+					}
+				}
+			},
+			{
+				"events": [
+					"|",
+					"|t:|1795645425",
+					"|-terastallize|p1a: Garchomp|Bug",
+					"|move|p1a: Garchomp|Tera Blast|p2a: Blissey|[anim] Tera Blast Bug",
+					"|-damage|p2a: Blissey|128/651",
+					"|move|p2a: Blissey|Soft-Boiled|p2a: Blissey",
+					"|-heal|p2a: Blissey|454/651",
+					"|",
+					"|upkeep",
+					"|turn|2"
+				]
+			},
+			{
+				"request": {
+					"active": [
+						{
+							"moves": [
+								{
+									"move": "Soft-Boiled",
+									"id": "softboiled",
+									"pp": 7,
+									"maxpp": 8,
+									"target": "self",
+									"disabled": false
+								},
+								{
+									"move": "Seismic Toss",
+									"id": "seismictoss",
+									"pp": 32,
+									"maxpp": 32,
+									"target": "normal",
+									"disabled": false
+								},
+								{
+									"move": "Toxic",
+									"id": "toxic",
+									"pp": 16,
+									"maxpp": 16,
+									"target": "normal",
+									"disabled": false
+								},
+								{
+									"move": "Protect",
+									"id": "protect",
+									"pp": 16,
+									"maxpp": 16,
+									"target": "self",
+									"disabled": false
+								}
+							],
+							"canTerastallize": "Normal"
+						}
+					],
+					"side": {
+						"name": "P2",
+						"id": "p2",
+						"pokemon": [
+							{
+								"ident": "p2: Blissey",
+								"details": "Blissey, F",
+								"condition": "454/651",
+								"active": true,
+								"stats": {
+									"atk": 56,
+									"def": 56,
+									"spa": 186,
+									"spd": 306,
+									"spe": 146
+								},
+								"moves": [
+									"softboiled",
+									"seismictoss",
+									"toxic",
+									"protect"
+								],
+								"baseAbility": "naturalcure",
+								"item": "",
+								"pokeball": "pokeball",
+								"ability": "naturalcure",
+								"commanding": false,
+								"reviving": false,
+								"teraType": "Normal",
+								"terastallized": ""
+							}
+						]
+					}
+				}
+			},
+			{
+				"events": [
+					"|",
+					"|t:|1795645425",
+					"|move|p1a: Garchomp|Earthquake|p2a: Blissey",
+					"|-damage|p2a: Blissey|0 fnt",
+					"|faint|p2a: Blissey",
+					"|",
+					"|win|P1"
+				]
+			}
+		]
+	},
+	"choices": {
+		"p1": [
+			"default",
+			"move 2 terastallize",
+			"default"
+		],
+		"p2": [
+			"default",
+			"default",
+			"default"
+		]
+	}
+}
