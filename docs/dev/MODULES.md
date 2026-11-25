@@ -70,5 +70,6 @@ The module is a build-time choice, never a runtime switch. An exported build eit
   the preset's `exclude_filter` lists them.
 - The Tessera app has two export presets: `Tessera RPG` (excludes every `pokebw2` folder) and
   `Tessera RPG + pokebw2`. The same split applies to game projects created with the Pokémon template.
-- B2W2 assets are extracted from the user's own data, never committed to `rpg` folders and never
-  included in a build that does not enable the module.
+- Tessera ships no ROM extractor and no Nintendo assets. Game makers bring their own art and data
+  through the generic importers; module data is never committed to `rpg` folders and never included
+  in a build that does not enable the module.

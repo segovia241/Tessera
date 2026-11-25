@@ -566,10 +566,16 @@ Out of scope (no Tessera equivalent or depends on Nintendo services): GTS, Wi-Fi
 - Nova's battle engine is a Showdown transpile (`addons/nova_battle/sim/ps/`, 249 mod files). It is accurate to Showdown's gen5 mod, not to `btl_server_flow.c` event order (Q2).
 - Work exists on unmerged Nova branches (`seguimiento_claude/RAMAS_PENDIENTES.md`: trainer sight, gym, badges, trainer card, Data tab, 3D editor phase 2). Check those before reimplementing M3-02 and M3-10.
 
+## Decisions
+
+- **Assets (2026-11-25).** Tessera ships no ROM extractor and no ROM tooling. Assets and data enter a project only through the generic importers (E-16), run by the game maker on their own files.
+- **Battle engine (2026-11-25).** Tessera has no battle engine yet. The choice in Q2 stays open; M2-06 and later battle tasks wait for it.
+
 ## Open questions for the user
 
-1. **Assets.** MODULES.md says "B2W2 assets are extracted from the user's own data". Should Tessera ship any extractor at all, or only generic importers (E-16) with no ROM tooling, so the project never touches Nintendo assets?
-2. **Battle engine.** Write a new BW2-faithful engine following `btl_server_flow.c` and its handlers (recommended, matches the "faithful to BW2" goal and the host-authority model), or port Nova's Showdown transpile (multi-gen, Mega/Z/Dynamax/Tera, already working, but not BW2's event order)? If new: allow later-generation mechanics (Fairy type, gen 6+ crit multiplier, abilities) as opt-in rule profiles?
+Answers are deferred; the numbering is kept stable.
+
+2. **Battle engine.** (No engine exists yet.) Write a new BW2-faithful engine following `btl_server_flow.c` and its handlers (recommended, matches the "faithful to BW2" goal and the host-authority model), or port Nova's Showdown transpile (multi-gen, Mega/Z/Dynamax/Tera, already working, but not BW2's event order)? If new: allow later-generation mechanics (Fairy type, gen 6+ crit multiplier, abilities) as opt-in rule profiles?
 3. **Script language.** Keep Poryscript-like text (Nova `.pks`), a Tessera-specific text DSL, or a visual event editor that compiles to the same VM? Mobile editing argues for visual plus text.
 4. **Field fidelity.** BW2's field is 3D and its logic tick rate needs checking against Tessera's 60 Hz. Is 2D only (no rails, approximate camera) acceptable for v1? Is a 3D field (Nova has one) ever in scope?
 5. **Battle animations.** Ship an animation system and editor (M4-19, XL), or only generic per-type/category effects that makers can replace?
