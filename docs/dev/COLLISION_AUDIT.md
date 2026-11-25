@@ -72,19 +72,22 @@ Verdicts: **matches**; **fixed** (changed in this audit); **kept** (differs on p
 | 50 | Camera bounds block the player | EOM `GetCollisionAtCoords` (`trackedByCamera`, `CanCameraMoveInDirection`) | none | OE | none: the camera stops at the map edge, which is already out of bounds | n/a | none |
 | 51 | Slower walk uphill | none | FPG `UpdateNormalMove` (`ACMD_WALK_UPHILL_*`) | none | none | n/a (3D heights) | none |
 | 52 | Landing cell during the first half of a far jump | EOM `InitJump` shifts one cell, `UpdateJumpAnim` the second at halfway; the landing is neither reserved nor re-checked | `src/ov036/field_actor_acmd.c` `FieldAcmdTCB_JumpInit` steps one cell, `FieldAcmdTCB_JumpMove` steps the second when `progress` reaches one tile; no reservation or re-check | as pokeemerald | W `force_step` adds a landing reservation, W `_shift` drops it, W `jumper_landing_at`, W `_actor_collides` | kept on purpose (deviation): occupancy and timing stay as in both originals, but collision treats the landing as taken until the shift, because otherwise another actor can step onto it during the first half and share the cell after the shift, which breaks the one-actor-per-cell invariant of the network authority | rules `_test_rule_far_jump_reserves_landing` |
+| 53 | Players walk through other players | every object event collides (`DoesObjectCollideWithObjectAt`), linked players included | `src/ov036/field_comm_actor.c` creates the other players (comm actors) with `SetActorCollisionEnabled(actor, FALSE)` (flag 0x80 in `src/ov012/field_actor.c`, skipped by FAT `CheckActorNewPosOtherActorCollision`), so the player walks through them while NPCs, which keep collision, block it; `FldCommActSys_FindActor` (through `src/ov012/comm_player.c` `CommPlayer_FindActor`, used by `src/ov034/union_oneself.c` on A) still finds a comm actor on the cell in front | none | W `players_pass_through` (project setting `tessera/multiplayer/players_pass_through`, default on), W `passes_through`, W `_actor_collides`, W `_landing_reserved`, W `actor_at` (non-players first) | kept on purpose (deviation), default on: pokebw2's comm actor behavior, applied only between players (`TActor.is_player`), so NPCs and players still block each other both ways. Unlike a comm actor with collision off, a player still blocks NPCs. Off gives exactly the old player-vs-player blocking | rules `_test_rule_players_pass_through_*`, `_test_rule_npc_blocked_by_player_stack`, `_test_rule_stacked_occupancy_integrity`, `_test_rule_stacked_actor_at_and_interact` |
 
 ## Summary
 
-- 52 rules: 35 match, 8 fixed (14, 20, 25, 26, 34, 37, 39, 46), 5 kept on purpose (2, 19, 28, 41,
-  52), 2 missing and left to modules (48, 49), 2 not applicable (50, 51).
+- 53 rules: 35 match, 8 fixed (14, 20, 25, 26, 34, 37, 39, 46), 6 kept on purpose (2, 19, 28, 41,
+  52, 53), 2 missing and left to modules (48, 49), 2 not applicable (50, 51).
 - pokeemerald and pokebw2 disagree in rules 4, 14, 20, 25, 26, 34, 37 and 39: Tessera follows pokebw2
   in all of them. Rule 2 also differs from pokebw2 (no height bit outside the map) because Tessera
-  documents pokeemerald's elevation model; rules 19 and 52 differ from both for multiplayer.
+  documents pokeemerald's elevation model; rules 19 and 52 differ from both for multiplayer; rule 53
+follows pokebw2's comm actors (pokeemerald has none) but only between players.
 
 ## Changes that reach the network layer
 
 `TWorld.check_step` (the authority's validation) now refuses ledge jumps for swimmers, stops
 non-solid actors at solid ones, treats `counter` cells as blocked, and treats the landing cell of
 a far jump in its first half as occupied (rule 52, also seen by `jumper_landing_at`; `occupants`
-does not include it). Occupancy, `force_step` timing and the signals did not change. The player controller changes (turns, bumps, slides) only change which
+does not include it). With `players_pass_through` (rule 53, default on) it lets a player step onto
+cells, previous cells, footprints and reserved landings of other players; NPCs are unaffected. Occupancy, `force_step` timing and the signals did not change. The player controller changes (turns, bumps, slides) only change which
 steps a local player starts; they reach peers as ordinary `step_started` events.

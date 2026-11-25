@@ -22,6 +22,15 @@ func run() -> void:
 	_test_rule_running_disabled()
 	_test_rule_counter_interact()
 	_test_rule_interact_elevation()
+	_test_rule_players_pass_through_flag()
+	_test_rule_players_pass_through_head_on()
+	_test_rule_players_pass_through_same_target()
+	_test_rule_players_pass_through_previous_cell()
+	_test_rule_players_pass_through_jump_landing()
+	_test_rule_players_pass_through_footprint()
+	_test_rule_npc_blocked_by_player_stack()
+	_test_rule_stacked_occupancy_integrity()
+	_test_rule_stacked_actor_at_and_interact()
 
 
 func _world(rows: PackedStringArray) -> TWorld:
@@ -340,3 +349,243 @@ func _test_rule_interact_elevation() -> void:
 	check_eq(world.interact(a), null, "interact ignores actors on another level (GetObjectEventIdByPosition)")
 	high.elevation = 0
 	check_eq(world.interact(a), high, "elevation 0 actors are reachable from any level")
+
+
+func _pp(world: TWorld, cell: Vector2i, facing: int = TDir.DOWN) -> TActor:
+	var a := TActor.new(cell, facing)
+	a.is_player = true
+	a.controller = TPlayerController.new()
+	world.add_actor(a)
+	return a
+
+
+func _npc_at(world: TWorld, cell: Vector2i, solid: bool = true) -> TActor:
+	var n := TActor.new(cell, TDir.DOWN)
+	n.solid = solid
+	world.add_actor(n)
+	return n
+
+
+func _test_rule_players_pass_through_flag() -> void:
+	var world := _world(["....."])
+	check(world.players_pass_through, "players pass through each other by default")
+	var a: TActor = _pp(world, Vector2i(0, 0))
+	var b: TActor = _pp(world, Vector2i(1, 0))
+	var n: TActor = _npc_at(world, Vector2i(2, 0))
+	check_eq(world.check_move(a, TDir.RIGHT), TCollision.NONE, "on: a player walks onto another player (comm actors, flag 0x80)")
+	check_eq(world.check_step(a, TDir.RIGHT, TMotion.WALK), TCollision.NONE, "on: the authority accepts it")
+	check_eq(world.check_move(b, TDir.RIGHT), TCollision.ACTOR, "on: an NPC still blocks a player")
+	check_eq(world.check_move(n, TDir.LEFT), TCollision.ACTOR, "on: a player still blocks an NPC")
+	world.players_pass_through = false
+	check_eq(world.check_move(a, TDir.RIGHT), TCollision.ACTOR, "off: players block each other")
+	check_eq(world.check_move(b, TDir.RIGHT), TCollision.ACTOR, "off: an NPC blocks a player")
+	check_eq(world.check_move(n, TDir.LEFT), TCollision.ACTOR, "off: a player blocks an NPC")
+	check_eq(TWorld.PLAYERS_PASS_THROUGH_SETTING, "tessera/multiplayer/players_pass_through", "setting name")
+	check(TWorld.project_players_pass_through(), "a missing project setting means on")
+
+
+func _head_on(pass_through: bool) -> Array:
+	var world := _world(["......"])
+	world.players_pass_through = pass_through
+	var a: TActor = _pp(world, Vector2i(2, 0))
+	var b: TActor = _pp(world, Vector2i(3, 0))
+	world.face(a, TDir.RIGHT)
+	world.face(b, TDir.LEFT)
+	var bumps: Array[int] = []
+	world.bumped.connect(func(_x: TActor, _d: int, _f: int) -> void: bumps.append(1))
+	(a.controller as TPlayerController).set_input(TDir.RIGHT, false)
+	(b.controller as TPlayerController).set_input(TDir.LEFT, false)
+	TCoreFixtures.run_ticks(world, 16)
+	(a.controller as TPlayerController).set_input(TDir.NONE, false)
+	(b.controller as TPlayerController).set_input(TDir.NONE, false)
+	TCoreFixtures.run_ticks(world, 40)
+	return [a.cell, b.cell, bumps.size(), world.occupants(Vector2i(2, 0)).size(), world.occupants(Vector2i(3, 0)).size()]
+
+
+func _test_rule_players_pass_through_head_on() -> void:
+	var on: Array = _head_on(true)
+	check_eq(on[0], Vector2i(3, 0), "on: head-on swap, a passes through b")
+	check_eq(on[1], Vector2i(2, 0), "on: head-on swap, b passes through a")
+	check_eq(on[2], 0, "on: nobody bumps in a head-on swap")
+	check(on[3] == 1 and on[4] == 1, "on: each cell holds exactly one player after the swap")
+	var off: Array = _head_on(false)
+	check(off[0] == Vector2i(2, 0) and off[1] == Vector2i(3, 0), "off: head-on players stay put")
+	check(off[2] >= 2, "off: both bump")
+
+
+func _test_rule_players_pass_through_same_target() -> void:
+	var world := _world(["....."])
+	var a: TActor = _pp(world, Vector2i(1, 0), TDir.RIGHT)
+	var b: TActor = _pp(world, Vector2i(3, 0), TDir.LEFT)
+	var target := Vector2i(2, 0)
+	check_eq(world.try_step(a, TDir.RIGHT, TMotion.WALK), TCollision.NONE, "a steps onto the free cell")
+	check_eq(world.try_step(b, TDir.LEFT, TMotion.WALK), TCollision.NONE, "b steps onto the same cell in the same tick")
+	TCoreFixtures.run_ticks(world, 20)
+	check(a.cell == target and b.cell == target, "both players end on the shared cell")
+	var occ: Array = world.occupants(target)
+	check(occ.size() == 2 and occ.has(a) and occ.has(b), "the shared cell lists both players")
+	check_eq(world.occupants(Vector2i(1, 0)).size() + world.occupants(Vector2i(3, 0)).size(), 0, "both origins are free")
+	world.players_pass_through = false
+	world.place_actor(a, Vector2i(1, 0))
+	world.place_actor(b, Vector2i(3, 0))
+	check_eq(world.try_step(a, TDir.RIGHT, TMotion.WALK), TCollision.NONE, "off: a takes the cell")
+	check_eq(world.try_step(b, TDir.LEFT, TMotion.WALK), TCollision.ACTOR, "off: b is refused the same cell")
+
+
+func _test_rule_players_pass_through_previous_cell() -> void:
+	var world := _world(["....", "...."])
+	var a: TActor = _pp(world, Vector2i(1, 1), TDir.RIGHT)
+	var b: TActor = _pp(world, Vector2i(1, 0), TDir.DOWN)
+	var n: TActor = _npc_at(world, Vector2i(0, 1))
+	world.try_step(a, TDir.RIGHT, TMotion.WALK)
+	TCoreFixtures.run_ticks(world, 4)
+	check(a.is_moving() and a.occupies(Vector2i(1, 1)), "a still holds its previous cell mid-step")
+	check_eq(world.check_move(b, TDir.DOWN), TCollision.NONE, "on: a player enters another player's previous cell")
+	check_eq(world.check_move(n, TDir.RIGHT), TCollision.ACTOR, "on: an NPC cannot enter a player's previous cell")
+	world.players_pass_through = false
+	check_eq(world.check_move(b, TDir.DOWN), TCollision.ACTOR, "off: the previous cell blocks players")
+	world.players_pass_through = true
+	world.try_step(b, TDir.DOWN, TMotion.WALK)
+	TCoreFixtures.run_ticks(world, 20)
+	check_eq(b.cell, Vector2i(1, 1), "b walked through a's previous cell")
+	check_eq(world.occupants(Vector2i(1, 1)), [b], "a's step end leaves b's occupancy intact")
+
+
+func _test_rule_players_pass_through_jump_landing() -> void:
+	var world := _world(["...", "vvv", "...", "..."])
+	var jumper: TActor = _pp(world, Vector2i(1, 0), TDir.DOWN)
+	var b: TActor = _pp(world, Vector2i(0, 2), TDir.RIGHT)
+	var n: TActor = _npc_at(world, Vector2i(2, 2))
+	var under: TActor = _pp(world, Vector2i(1, 3), TDir.UP)
+	check_eq(world.try_step(jumper, TDir.DOWN, TMotion.JUMP_FAR), TCollision.NONE, "a player jumps the ledge")
+	check_eq(world.jumper_landing_at(Vector2i(1, 2)), jumper, "the landing is reserved")
+	check_eq(world.check_move(b, TDir.RIGHT), TCollision.NONE, "on: a player may enter a landing a player reserved")
+	check_eq(world.check_move(n, TDir.LEFT), TCollision.ACTOR, "on: an NPC may not")
+	check_eq(world.check_move(under, TDir.UP), TCollision.NONE, "on: a player below the landing walks up onto it")
+	world.players_pass_through = false
+	check_eq(world.check_move(b, TDir.RIGHT), TCollision.ACTOR, "off: the reservation blocks players")
+	world.players_pass_through = true
+	world.try_step(b, TDir.RIGHT, TMotion.WALK)
+	TCoreFixtures.run_ticks(world, 40)
+	check(jumper.cell == Vector2i(1, 2) and b.cell == Vector2i(1, 2), "jumper and walker share the landing")
+	check_eq(world.occupants(Vector2i(1, 2)).size(), 2, "both are listed on the landing")
+	check_eq(world.check_move(n, TDir.LEFT), TCollision.ACTOR, "the NPC is still blocked by the stack")
+	world.place_actor(jumper, Vector2i(1, 0))
+	world.place_actor(b, Vector2i(0, 0))
+	world.try_step(jumper, TDir.DOWN, TMotion.JUMP_FAR)
+	var stacked: TActor = _pp(world, Vector2i(0, 3))
+	world.place_actor(stacked, Vector2i(1, 2))
+	check(world.occupants(Vector2i(1, 2)).has(stacked), "a player can stand on a reserved landing when placed")
+	TCoreFixtures.run_ticks(world, 40)
+	check_eq(world.resolve_move(under, TDir.UP), TCollision.NONE, "on: two players on the landing do not block a third")
+
+
+func _test_rule_players_pass_through_footprint() -> void:
+	var world := _world(["....", "....", "...."])
+	var big: TActor = _pp(world, Vector2i(0, 2))
+	big.size = Vector2i(2, 2)
+	world.place_actor(big, Vector2i(0, 2))
+	var small: TActor = _pp(world, Vector2i(2, 1))
+	check_eq(world.check_move(small, TDir.LEFT), TCollision.NONE, "on: a player walks into a big player's footprint")
+	check_eq(world.check_move(big, TDir.RIGHT), TCollision.NONE, "on: a big player walks over a small one")
+	var n: TActor = _npc_at(world, Vector2i(2, 0))
+	check_eq(world.check_move(n, TDir.LEFT), TCollision.NONE, "the NPC's target is outside the footprint")
+	check_eq(world.check_move(n, TDir.DOWN), TCollision.ACTOR, "an NPC cannot enter a player's cell")
+	world.place_actor(n, Vector2i(3, 2))
+	check_eq(world.check_move(n, TDir.LEFT), TCollision.NONE, "free cell")
+	world.place_actor(n, Vector2i(2, 2))
+	check_eq(world.check_move(n, TDir.LEFT), TCollision.ACTOR, "an NPC cannot enter a big player's footprint")
+	check_eq(world.check_move(big, TDir.RIGHT), TCollision.ACTOR, "a big player is blocked by an NPC under its new footprint")
+	world.players_pass_through = false
+	check_eq(world.check_move(small, TDir.LEFT), TCollision.ACTOR, "off: footprints block players")
+
+
+func _test_rule_npc_blocked_by_player_stack() -> void:
+	var world := _world(["....."])
+	var a: TActor = _pp(world, Vector2i(2, 0))
+	var b: TActor = _pp(world, Vector2i(3, 0))
+	var n := TActor.new(Vector2i(0, 0), TDir.RIGHT)
+	n.controller = TNpcController.new(TNpcController.ROUTE, 0, PackedInt32Array([TDir.RIGHT]))
+	world.add_actor(n)
+	world.try_step(b, TDir.LEFT, TMotion.WALK)
+	TCoreFixtures.run_ticks(world, 120)
+	check(a.cell == Vector2i(2, 0) and b.cell == Vector2i(2, 0), "two players stand on one cell")
+	check_eq(n.cell, Vector2i(1, 0), "the NPC walks up to the stack and stops")
+	check_eq(world.check_move(n, TDir.RIGHT), TCollision.ACTOR, "a stack of two players blocks an NPC")
+	world.try_step(b, TDir.RIGHT, TMotion.WALK)
+	check_eq(world.check_move(n, TDir.RIGHT), TCollision.ACTOR, "still blocked while one of them steps off")
+	TCoreFixtures.run_ticks(world, 20)
+	check_eq(world.check_move(n, TDir.RIGHT), TCollision.ACTOR, "still blocked by the one left")
+	check_eq(n.cell, Vector2i(1, 0), "the NPC never entered")
+	check_eq(world.check_move(a, TDir.LEFT), TCollision.ACTOR, "an NPC blocks a player")
+
+
+func _stack(world: TWorld, cell: Vector2i) -> Array[TActor]:
+	var a: TActor = _pp(world, cell)
+	var b: TActor = _pp(world, cell + Vector2i(1, 0))
+	world.place_actor(b, cell)
+	return [a, b]
+
+
+func _test_rule_stacked_occupancy_integrity() -> void:
+	var world := _world(["....", "...."])
+	var c := Vector2i(1, 1)
+	var n: TActor = _npc_at(world, Vector2i(0, 0))
+	var s: Array[TActor] = _stack(world, c)
+	var a: TActor = s[0]
+	var b: TActor = s[1]
+	check_eq(world.occupants(c).size(), 2, "stack: both listed")
+	world.try_step(b, TDir.RIGHT, TMotion.WALK)
+	check(world.occupants(c).has(a) and world.occupants(c).has(b), "mid-step: the cell lists both")
+	TCoreFixtures.run_ticks(world, 20)
+	check_eq(world.occupants(c), [a], "b stepping off leaves a on the cell")
+	world.place_actor(b, c)
+	world.remove_actor(b.id)
+	check_eq(world.occupants(c), [a], "removing b leaves a")
+	b = _pp(world, Vector2i(3, 1))
+	world.place_actor(b, c)
+	world.place_actor(b, Vector2i(3, 0))
+	check_eq(world.occupants(c), [a], "placing b elsewhere (rollback) leaves a")
+	world.place_actor(b, c)
+	world.try_step(b, TDir.UP, TMotion.WALK)
+	TCoreFixtures.run_ticks(world, 3)
+	world.place_actor(b, Vector2i(3, 0))
+	check_eq(world.occupants(c), [a], "rolling b back mid-step leaves a")
+	check_eq(world.occupants(Vector2i(1, 0)).size(), 0, "and frees b's destination")
+	world.place_actor(b, c)
+	world.try_step(b, TDir.UP, TMotion.WALK)
+	world.cancel_motion(b)
+	check_eq(world.occupants(c), [a], "completing b's step early leaves a")
+	world.place_actor(b, c)
+	world.try_step(a, TDir.LEFT, TMotion.WALK)
+	TCoreFixtures.run_ticks(world, 2)
+	world.remove_actor(a.id)
+	check_eq(world.occupants(c), [b], "removing a mid-step leaves b")
+	check_eq(world.occupants(Vector2i(0, 1)).size(), 0, "removing a mid-step frees its destination")
+	world.try_step(n, TDir.DOWN, TMotion.WALK)
+	TCoreFixtures.run_ticks(world, 20)
+	check_eq(world.check_move(n, TDir.RIGHT), TCollision.ACTOR, "the NPC still sees b on the cell")
+	world.remove_actor(b.id)
+	check_eq(world.occupants(c).size(), 0, "the cell is empty once both are gone")
+	check_eq(world.check_move(n, TDir.RIGHT), TCollision.NONE, "and the NPC may enter")
+
+
+func _test_rule_stacked_actor_at_and_interact() -> void:
+	var world := _world(["....", "...."])
+	var c := Vector2i(2, 0)
+	var s: Array[TActor] = _stack(world, c)
+	var found: TActor = world.actor_at(c)
+	check(found == s[0] or found == s[1], "actor_at finds a player on a stacked cell")
+	var ghost: TActor = _npc_at(world, Vector2i(3, 1), false)
+	world.place_actor(ghost, c)
+	check_eq(world.actor_at(c), ghost, "actor_at prefers a non-player (FldCommActSys_FindActor comes after actors)")
+	world.remove_actor(ghost.id)
+	var me: TActor = _pp(world, Vector2i(1, 0), TDir.RIGHT)
+	var target: TActor = world.interact(me)
+	check(target == s[0] or target == s[1], "interact talks to a player standing on the faced cell")
+	world.place_actor(me, c, TDir.LEFT)
+	var left: TActor = _npc_at(world, Vector2i(1, 0))
+	check_eq(world.interact(me), left, "a stacked player talks to the NPC it faces")
+	world.remove_actor(left.id)
+	check_eq(world.interact(me), null, "nobody in front")
+	check_eq(world.actor_at(c, -1, me) != me, true, "actor_at can skip the asking actor")

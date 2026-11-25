@@ -72,7 +72,8 @@ until the halfway shift the actor is listed as a landing reservation, and collis
 `motion_to` footprint as taken (`jumper_landing_at(cell, elevation, ignore)`, elevation compatible
 with the jumper's current level or the landing cell's). Otherwise another actor could step onto the
 landing during the first half and share the cell after the shift, which breaks the one-actor-per-cell
-invariant the network authority relies on. The reservation ends at the shift, on `place_actor`, on
+invariant the network authority relies on (players passing through each other are the only actors
+allowed to share a cell, see Players passing through players). The reservation ends at the shift, on `place_actor`, on
 `remove_actor` and when the motion is completed early.
 
 Footprints grow right and up from the anchor cell (B2W2 `collisionWidth/Height`): an actor at
@@ -103,6 +104,34 @@ needed.
    actor is no obstacle but is still stopped by solid ones (B2W2's `CheckActorNewPosOtherActorCollision`
    skips others whose collision is off and never looks at the mover's own flag). The landing cell
    of a solid actor in the first half of a far jump counts as occupied (see Steps and occupancy).
+   With `players_pass_through`, an `is_player` mover skips `is_player` occupants and their landing
+   reservations (see below).
+
+### Players passing through players
+
+`TWorld.players_pass_through` (default true; `TesseraMap` takes it from the project setting
+`tessera/multiplayer/players_pass_through`, a session from the host) mirrors B2W2's comm actors:
+`src/ov036/field_comm_actor.c` creates the other players with collision disabled (flag 0x80), which
+`CheckActorNewPosOtherActorCollision` skips. Tessera applies it only between actors that both have
+`TActor.is_player`: when the mover and the occupant are players, the occupant is ignored on its
+current cell, its previous cell during a step, every cell of its footprint and the landing its far
+jump reserves. Everything else is unchanged in both directions: NPCs block players, players (one
+or several on a cell) block NPCs, NPCs block NPCs, map collision, elevation and ledges apply as
+usual. With the flag off, players block each other as before. The rule lives only in
+`_actor_collides` / `_landing_reserved`, so `check_cell`, `resolve_move` (ledge landings, leaving
+water) and `check_step` (the authority's validation) all agree.
+
+Occupancy needs no special case: a cell's array lists every actor covering it, `_occupy` adds the
+actor only if absent and `_vacate`, `place_actor`, `remove_actor`, `_shift`, `_shift_still` and
+`cancel_motion` only remove that actor, so a player leaving, stepping off, being placed back
+(rollback), removed or disconnected never clears another player listed on the same cell, and an NPC
+keeps seeing the cell as occupied while any solid actor stays there. Lookups stay O(1) per cell plus
+the (short) occupant list and allocate nothing.
+
+`actor_at(cell, elevation, ignore)` returns the first non-player covering the cell, otherwise the
+first player, skipping `ignore`: a game object on a cell wins over players standing on it, and a
+player can still be found and talked to (B2W2 looks up comm actors in front of the player with
+`FldCommActSys_FindActor`). `interact` passes the interacting actor as `ignore`.
 
 Why this order and combination: out-of-range comes first in pokeemerald so NPC patrols turn around
 instead of bumping; map collision beats elevation, elevation beats actors, so a wall is reported as a
@@ -210,9 +239,9 @@ new direction runs off without turning.
 `TWorld.interact(actor)` looks at the facing cell; when that cell's behavior is `counter`, it looks
 one cell further (B2W2 `FindActorForInteraction` with `MapTile_IsReceptionCounter`; pokeemerald's
 `GetInteractedObjectEventScript` does the same when nobody stands on the counter, which a blocked
-counter makes the same thing). It finds the first actor whose current footprint covers the cell
-with a compatible elevation, solid or not, and emits `interacted(actor, target, cell)` with the cell
-it looked at.
+counter makes the same thing). It finds an actor whose current footprint covers the cell
+with a compatible elevation, solid or not (a non-player before a player, never the interacting
+actor itself), and emits `interacted(actor, target, cell)` with the cell it looked at.
 
 ## NPC movement types
 

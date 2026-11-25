@@ -91,6 +91,7 @@ func _make_peer(npc: bool) -> Peer:
 	var p := Peer.new()
 	p.session = TNetSession.new()
 	p.session.game_id = GAME
+	p.session.players_pass_through = false
 	p.sync = TNetWorldSync.new(p.session)
 	p.sync.local_rejected.connect(p.on_reject)
 	p.world = _make_world()

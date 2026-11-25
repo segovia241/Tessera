@@ -1,11 +1,14 @@
 # Multiplayer
 
 Tessera games can be played together: one player hosts, the others join, and everybody walks the
-same maps at the same time. Other players are ordinary characters on the map, so you bump into
-them like you bump into anyone else.
+same maps at the same time. Other players are characters on the map. By default players walk
+through each other (like the other players in the union rooms and online plazas of the DS games),
+so nobody can block a doorway; characters of the game (NPCs) still block players and players still
+block them. You can turn this off so players bump into each other like into anyone else (see
+Players walking through each other below).
 
-No server is needed. The host's game is the referee: it checks every step, and when two players try
-to enter the same tile at the same moment, only one gets it.
+No server is needed. The host's game is the referee: it checks every step. When players block each
+other and two of them try to enter the same tile at the same moment, only one gets it.
 
 ## What you need in your game
 
@@ -23,12 +26,36 @@ map scene. Its settings in the inspector:
 | **Max Players** | How many people fit in one session, the host included (default 8) |
 | **Port** | The network port for direct connections (default 47800) |
 | **Use Upnp** | Ask the host's router to open the port automatically |
+| **Players Pass Through Mode** | **Project Setting** (default): follow the project setting below. **On** or **Off**: override it for sessions this game hosts |
 | **Shared Maps** | If your game has several maps, list the other map scenes here (on every map's Network node) so players can be on different maps at once. The host refuses maps that are not listed |
 | **Remote Sheet** | How other players look when they have no **Player Appearance** (or it is not in your copy of the game). Empty: the same sheet as your player |
 | **Command Line** | Allow hosting and joining from the command line (see below) |
 
 Everyone must play the same version of the game: a different game id or an older Tessera version is
 refused with a message.
+
+## Players walking through each other
+
+The project setting **tessera/multiplayer/players_pass_through** (Project Settings > General, with
+Advanced Settings on, section Tessera > Multiplayer) is on in new projects, and also when the
+setting is missing. While it is on:
+
+- A player can walk onto, through and stand on the same tile as other players, from any side, also
+  while they are stepping or landing from a ledge jump, and nobody bumps or is sent back.
+- Characters of the game (NPCs) are not affected: they still block players, and a player (or
+  several players on one tile) still blocks them.
+- Facing a tile where another player stands and pressing the interact button still finds that
+  player (a character of the game on that tile is found first), for games that add trading or
+  battles.
+- Players arriving on a map are placed on a free tile when there is one, and only share a tile
+  with another player when nothing else is free nearby. They never arrive on a wall, a ledge or
+  water (unless they are swimming).
+- When two names would overlap, the name tags stack one above the other.
+
+To turn it off, untick the setting: players then block each other like any other character. To
+change it only for multiplayer sessions, set **Players Pass Through Mode** on the Network node to
+**On** or **Off**. The host decides for everybody: players who join use the host's choice, whatever
+their own copy says, and go back to their own setting when they leave.
 
 ## Try it on one computer
 

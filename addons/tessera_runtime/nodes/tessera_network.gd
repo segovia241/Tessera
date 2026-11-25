@@ -2,7 +2,8 @@ class_name TesseraNetwork
 extends Node
 ## Multiplayer for one TesseraMap. Host or join with ENet (LAN or internet by address) or WebRTC
 ## (invite codes); other players appear on the map as ordinary actors and collide with the same
-## rules as NPCs, wearing their own sprite sheet and name. Place it anywhere in the map scene. It
+## rules as NPCs (except that players walk through each other when players_pass_through is on,
+## the default), wearing their own sprite sheet and name. Place it anywhere in the map scene. It
 ## runs before the map every physics tick. session_started fires once the map state has arrived;
 ## a map the host cannot load, or no answer in time, ends with session_failed. Node2D markers in
 ## the group "tessera_entry" mark where players may arrive when they come from another map.
@@ -23,6 +24,8 @@ const ARG_HOST := "--host"
 const ARG_JOIN := "--join="
 const ARG_NAME := "--name="
 const ENTRY_GROUP := &"tessera_entry"
+enum PassThrough { PROJECT_SETTING, ON, OFF }
+
 const APPEARANCE_EXTENSIONS: PackedStringArray = ["png", "webp", "jpg", "jpeg", "svg", "tga", "bmp", "tres", "res"]
 
 ## Map to synchronize. Empty uses the closest TesseraMap above this node.
@@ -47,6 +50,9 @@ const APPEARANCE_EXTENSIONS: PackedStringArray = ["png", "webp", "jpg", "jpeg", 
 ## Other map scenes players may be on while this one hosts. The host only loads maps listed here
 ## (this map is always allowed); a player entering any other map is refused.
 @export_file("*.tscn", "*.scn") var shared_maps: PackedStringArray = PackedStringArray()
+## Whether players walk through each other while this peer hosts. Project Setting reads
+## tessera/multiplayer/players_pass_through (on when missing). Clients always follow the host.
+@export var players_pass_through_mode: PassThrough = PassThrough.PROJECT_SETTING
 ## Host or join from the command line arguments after "--" when the map starts.
 @export var command_line: bool = true
 
@@ -173,6 +179,19 @@ func local_peer_id() -> int:
 	return session.local_peer_id() if session.is_online() else 0
 
 
+func configured_players_pass_through() -> bool:
+	match players_pass_through_mode:
+		PassThrough.ON:
+			return true
+		PassThrough.OFF:
+			return false
+	return TWorld.project_players_pass_through()
+
+
+func players_pass_through() -> bool:
+	return session.players_pass_through if session.is_online() else configured_players_pass_through()
+
+
 func player_display_name(peer_id: int) -> String:
 	return session.player_name_of(peer_id)
 
@@ -285,6 +304,7 @@ func _prepare_session() -> void:
 	session.player_name = player_name
 	session.player_appearance = player_appearance
 	session.max_players = max_players
+	session.players_pass_through = configured_players_pass_through()
 	_announced = false
 	_pending_failure = ""
 
@@ -388,6 +408,13 @@ func _on_player_spawned(peer_id: int, actor: TActor, world: TWorld) -> void:
 	node.sheet = look
 	var parent: Node = p.get_parent() if p != null else map
 	parent.add_child(node)
+	var before: TesseraActor = null
+	for id: int in _remote_nodes:
+		var other: TesseraActor = _remote_nodes[id]
+		if id > peer_id and other.get_parent() == parent and (before == null or other.get_index() < before.get_index()):
+			before = other
+	if before != null:
+		parent.move_child(node, before.get_index())
 	map.attach_actor_node(node, actor)
 	_remote_nodes[peer_id] = node
 	remote_player_spawned.emit(peer_id, node)

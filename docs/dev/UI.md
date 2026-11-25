@@ -342,8 +342,13 @@ tag) and `session_ended` / `session_failed` (remove every tag; a failure can fol
 appearance is fixed for the session and `TesseraNetwork` sets the sheet before emitting
 `remote_player_spawned`, so the height is computed once; a game that changes a sheet later calls
 `refresh_tag(peer_id)` (name and position). Names come from `TesseraNetwork.player_display_name`
-("Player N" when empty), the local id from `local_peer_id()`. `tag_for(peer_id)`, `local_tag()` and
-`tag_count()` are for tests.
+("Player N" when empty), the local id from `local_peer_id()`. `tag_for(peer_id)`, `local_tag()`,
+`tag_count()` and `stack_rank(peer_id)` are for tests.
+Players can share a cell (`players_pass_through`). Every `_process` the node counts, for each tag,
+the tags of lower peer ids whose actors have the same `cell` (a loop over the few tags, no
+allocation) and lifts the tag by that rank times `font_size + outline_size`; the position is only
+written when the rank changes. The rank depends only on cells and peer ids, so stacked tags never
+swap or flicker, and they change only when a step starts or ends.
 `TesseraNameTags.find_network(node)` (search under the closest `TesseraMap`) is shared with the menu.
 
 Test: `tests/run.sh test_multiplayer_menu` (two maps hosting and joining over ENet on 127.0.0.1

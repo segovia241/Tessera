@@ -109,6 +109,8 @@ var _seq: int = 0
 var _waiting: bool = false
 var _wait_start: int = 0
 var _applying: bool = false
+var _rule_world: TWorld
+var _rule_saved: bool = true
 
 var _intent_buf := PackedByteArray()
 var _step_buf := PackedByteArray()
@@ -211,6 +213,8 @@ func is_waiting_snapshot() -> bool:
 
 
 func set_local(world: TWorld, p_map_id: String, actor: TActor) -> void:
+	if actor != null:
+		actor.is_player = true
 	if is_authority():
 		_set_local_authority(world, p_map_id, actor)
 	else:
@@ -324,10 +328,27 @@ func stop() -> void:
 		_world.turned.disconnect(_on_local_turn)
 	if _local_actor != null and _local_actor.controller != null:
 		_local_actor.controller.paused = false
+	_restore_rules()
 	_world = null
 	_local_actor = null
 	_map_id = ""
 	_waiting = false
+
+
+func _apply_rules(world: TWorld, local: bool) -> void:
+	if world == null:
+		return
+	if local and _rule_world != world:
+		_restore_rules()
+		_rule_world = world
+		_rule_saved = world.players_pass_through
+	world.players_pass_through = session.players_pass_through
+
+
+func _restore_rules() -> void:
+	if _rule_world != null:
+		_rule_world.players_pass_through = _rule_saved
+	_rule_world = null
 
 
 func _set_local_authority(world: TWorld, p_map_id: String, actor: TActor) -> void:
@@ -376,6 +397,7 @@ func _release_local_room(room: Room) -> void:
 		_broadcast_room(room, _leave_buf, 0)
 	room.local = false
 	_local_room = null
+	_restore_rules()
 	_world = null
 	_local_actor = null
 	if room.players.is_empty():
@@ -394,6 +416,7 @@ func _adopt_world(room: Room, world: TWorld) -> void:
 	for peer: int in room.players:
 		var old_actor: TActor = room.players[peer]
 		var a := TActor.new(old_actor.cell if not old_actor.is_moving() else old_actor.motion_to, old_actor.facing)
+		a.is_player = true
 		a.size = old_actor.size
 		a.swimming = old_actor.swimming
 		a.elevation = old_actor.elevation
@@ -413,7 +436,7 @@ func _adopt_world(room: Room, world: TWorld) -> void:
 		if peer == TNetSession.AUTHORITY:
 			continue
 		var a: TActor = moved[peer]
-		a.cell = _find_free(world, a.cell, a.size, null)
+		a.cell = _find_free(world, a.cell, a.size, null, a.swimming, a.elevation)
 		if a.cell == NO_CELL:
 			refused.append(peer)
 			continue
@@ -441,6 +464,7 @@ func _make_room(p_map_id: String, world: TWorld) -> Room:
 
 
 func _attach_room(room: Room) -> void:
+	_apply_rules(room.world, room.world == _world)
 	room.step_handler = _on_room_step.bind(room)
 	room.turn_handler = _on_room_turn.bind(room)
 	room.world.step_started.connect(room.step_handler)
@@ -519,6 +543,7 @@ func _set_local_client(world: TWorld, p_map_id: String, actor: TActor) -> void:
 	if not world.step_started.is_connected(_on_local_step):
 		world.step_started.connect(_on_local_step)
 		world.turned.connect(_on_local_turn)
+	_apply_rules(world, true)
 	_serial = (_serial + 1) & 0xFF
 	_waiting = true
 	_wait_start = session.tick
@@ -708,6 +733,7 @@ func _abandon_enter(reason_key: String, args: Dictionary = {}) -> void:
 		_world.turned.disconnect(_on_local_turn)
 	if _local_actor != null and _local_actor.controller != null:
 		_local_actor.controller.paused = false
+	_restore_rules()
 	_world = null
 	_local_actor = null
 	_map_id = ""
@@ -755,6 +781,7 @@ func _spawn_remote(peer: int, cell: Vector2i, facing: int, size: Vector2i, flags
 	if peer == session.local_peer_id() or _world == null:
 		return
 	var a := TActor.new(cell, facing)
+	a.is_player = true
 	a.size = Vector2i(maxi(size.x, 1), maxi(size.y, 1))
 	_world.add_actor(a)
 	_apply_state(_world, a, flags)
@@ -814,7 +841,11 @@ func _on_enter(peer: int, packet: PackedByteArray) -> void:
 		return
 	if _entered.has(peer) or restrict_join_entry:
 		cell = entry_cell_for(target_map, cell)
-	var spawn: Vector2i = _find_free(room.world, cell, size, null)
+	var claimed_elevation: int = (flags & ELEVATION_MASK) >> ELEVATION_SHIFT
+	var reference: int = room.world.grid.elevation_at(cell)
+	if reference == TMapGrid.ELEVATION_MULTI_LEVEL:
+		reference = claimed_elevation
+	var spawn: Vector2i = _find_free(room.world, cell, size, null, (flags & FLAG_SWIMMING) != 0, reference)
 	if spawn == NO_CELL:
 		_peer_room.erase(peer)
 		if room.players.is_empty() and not room.local:
@@ -823,10 +854,11 @@ func _on_enter(peer: int, packet: PackedByteArray) -> void:
 		return
 	_bump_epoch(peer)
 	actor = TActor.new(spawn, facing if TDir.is_valid(facing) else TDir.DOWN)
+	actor.is_player = true
 	actor.size = size
 	actor.swimming = (flags & FLAG_SWIMMING) != 0 and room.world.grid.is_water(spawn)
 	if spawn == cell and room.world.grid.elevation_at(spawn) == TMapGrid.ELEVATION_MULTI_LEVEL:
-		actor.elevation = (flags & ELEVATION_MASK) >> ELEVATION_SHIFT
+		actor.elevation = claimed_elevation
 	room.world.add_actor(actor)
 	room.players[peer] = actor
 	room.owners[actor.id] = peer
@@ -1075,8 +1107,17 @@ func _broadcast_room(room: Room, packet: PackedByteArray, exclude: int) -> void:
 			session.send(id, packet)
 
 
-func _find_free(world: TWorld, cell: Vector2i, size: Vector2i, ignore: TActor) -> Vector2i:
-	if _cell_free(world, cell, size, ignore):
+func _find_free(world: TWorld, cell: Vector2i, size: Vector2i, ignore: TActor, swimming: bool = false,
+		elevation: int = TMapGrid.ELEVATION_TRANSITION) -> Vector2i:
+	var found: Vector2i = _search_free(world, cell, size, ignore, swimming, elevation, false)
+	if found == NO_CELL and world.players_pass_through:
+		found = _search_free(world, cell, size, ignore, swimming, elevation, true)
+	return found
+
+
+func _search_free(world: TWorld, cell: Vector2i, size: Vector2i, ignore: TActor, swimming: bool,
+		elevation: int, share_players: bool) -> Vector2i:
+	if _cell_free(world, cell, size, ignore, swimming, elevation, share_players):
 		return cell
 	for r: int in range(1, spawn_search_radius + 1):
 		for dy: int in range(-r, r + 1):
@@ -1084,19 +1125,28 @@ func _find_free(world: TWorld, cell: Vector2i, size: Vector2i, ignore: TActor) -
 				if absi(dx) != r and absi(dy) != r:
 					continue
 				var c := Vector2i(cell.x + dx, cell.y + dy)
-				if _cell_free(world, c, size, ignore):
+				if _cell_free(world, c, size, ignore, swimming, elevation, share_players):
 					return c
 	return NO_CELL
 
 
-func _cell_free(world: TWorld, cell: Vector2i, size: Vector2i, ignore: TActor) -> bool:
+func _cell_free(world: TWorld, cell: Vector2i, size: Vector2i, ignore: TActor, swimming: bool, elevation: int,
+		share_players: bool) -> bool:
+	var g: TMapGrid = world.grid
+	if world.is_elevation_mismatch(elevation, cell):
+		return false
 	for dy: int in size.y:
 		for dx: int in size.x:
 			var c := Vector2i(cell.x + dx, cell.y - dy)
-			if not world.grid.is_inside(c) or world.grid.is_blocked(c):
+			if not g.is_inside(c) or g.is_blocked(c):
+				return false
+			var f: int = g.behavior_flags_at(c)
+			if f & (TBehavior.F_LEDGE | TBehavior.F_COUNTER):
+				return false
+			if f & TBehavior.F_WATER and not swimming and g.elevation_at(c) != TMapGrid.ELEVATION_MULTI_LEVEL:
 				return false
 			for other: TActor in world.occupants(c):
-				if other != ignore and other.solid:
+				if other != ignore and other.solid and not (share_players and other.is_player):
 					return false
 			var jumper: TActor = world.jumper_landing_at(c, -1, ignore)
 			if jumper != null and jumper.solid:

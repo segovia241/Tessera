@@ -2,7 +2,8 @@ class_name TesseraNameTags
 extends Node
 ## Shows each player's name above their character during a multiplayer session. Tags are labels
 ## added as children of the character nodes when TesseraNetwork spawns them, so they follow the
-## character for free. Place it anywhere in the map scene.
+## character for free. Tags of players sharing a cell stack upward in peer id order, so they never
+## overlap. Place it anywhere in the map scene.
 
 ## Network to follow. Empty uses the first TesseraNetwork of the map.
 @export var network: TesseraNetwork
@@ -24,6 +25,7 @@ extends Node
 var _settings: LabelSettings
 var _tags: Dictionary[int, Label] = {}
 var _local_tag: Label
+var _ranks: Dictionary[int, int] = {}
 
 
 func _ready() -> void:
@@ -112,13 +114,51 @@ func refresh_tag(peer_id: int) -> void:
 	if tag == null:
 		return
 	tag.text = TesseraNameTags.display_name(network, peer_id)
-	_place(tag, tag.get_parent() as TesseraActor)
+	_place(tag, tag.get_parent() as TesseraActor, stack_rank(peer_id))
 
 
-func _place(tag: Label, node: TesseraActor) -> void:
+func _place(tag: Label, node: TesseraActor, rank: int = 0) -> void:
 	var height: int = font_size + outline_size * 2 + 2
 	tag.size = Vector2(max_width, height)
-	tag.position = Vector2(-max_width / 2.0, -_character_height(node) - gap - height)
+	tag.position = Vector2(-max_width / 2.0, -_character_height(node) - gap - height - rank * (font_size + outline_size))
+
+
+func stack_rank(peer_id: int) -> int:
+	return _ranks.get(peer_id, 0)
+
+
+func _process(_delta: float) -> void:
+	if network == null or _tags.is_empty():
+		return
+	var local_id: int = network.local_peer_id()
+	for peer_id: int in _tags:
+		_update_rank(peer_id, _tags[peer_id], local_id)
+	if is_instance_valid(_local_tag):
+		_update_rank(local_id, _local_tag, local_id)
+
+
+func _update_rank(peer_id: int, tag: Label, local_id: int) -> void:
+	if not is_instance_valid(tag):
+		return
+	var node := tag.get_parent() as TesseraActor
+	if node == null or node.actor == null:
+		return
+	var rank: int = 0
+	for other_id: int in _tags:
+		if other_id < peer_id and _shares_cell(_tags[other_id], node.actor):
+			rank += 1
+	if local_id < peer_id and is_instance_valid(_local_tag) and _local_tag != tag and _shares_cell(_local_tag, node.actor):
+		rank += 1
+	if _ranks.get(peer_id, 0) != rank:
+		_ranks[peer_id] = rank
+		_place(tag, node, rank)
+
+
+func _shares_cell(tag: Label, actor: TActor) -> bool:
+	if not is_instance_valid(tag):
+		return false
+	var node := tag.get_parent() as TesseraActor
+	return node != null and node.actor != null and node.actor != actor and node.actor.cell == actor.cell
 
 
 func _character_height(node: TesseraActor) -> int:
@@ -159,11 +199,13 @@ func _on_session_ended(_reason: String) -> void:
 	for peer_id: int in _tags.keys():
 		_remove(peer_id)
 	_remove_local()
+	_ranks.clear()
 
 
 func _remove(peer_id: int) -> void:
 	var tag: Label = _tags.get(peer_id)
 	_tags.erase(peer_id)
+	_ranks.erase(peer_id)
 	if is_instance_valid(tag):
 		tag.queue_free()
 
@@ -172,3 +214,5 @@ func _remove_local() -> void:
 	if is_instance_valid(_local_tag):
 		_local_tag.queue_free()
 	_local_tag = null
+	if network != null:
+		_ranks.erase(network.local_peer_id())

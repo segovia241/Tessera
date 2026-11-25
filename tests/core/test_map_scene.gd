@@ -160,6 +160,13 @@ func _check_actors(map: TesseraMap) -> void:
 	check(player.camera != null, "camera created")
 	check_eq(player.camera.limit_right, 128, "camera limited to map")
 	check_eq(map.node_for_actor(npc.actor), npc, "node lookup")
+	check(player.actor.is_player, "the player node's actor is a player")
+	check(not npc.actor.is_player, "an NPC node's actor is not a player")
+	check_eq(map.world.players_pass_through, TWorld.project_players_pass_through(), "the map world reads the project setting")
+	ProjectSettings.set_setting(TWorld.PLAYERS_PASS_THROUGH_SETTING, false)
+	check(not TWorld.project_players_pass_through(), "the project setting turns pass-through off")
+	ProjectSettings.set_setting(TWorld.PLAYERS_PASS_THROUGH_SETTING, null)
+	check(TWorld.project_players_pass_through(), "a missing setting means on")
 
 
 class FakeInput:

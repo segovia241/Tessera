@@ -19,6 +19,12 @@ var input_sources: Array[TInputSource] = []
 var camera: Camera2D
 
 
+func create_actor(p_map: TesseraMap) -> TActor:
+	var a: TActor = super.create_actor(p_map)
+	a.is_player = true
+	return a
+
+
 func _make_controller(_seed: int) -> TController:
 	player_controller = TPlayerController.new()
 	player_controller.can_run = can_run

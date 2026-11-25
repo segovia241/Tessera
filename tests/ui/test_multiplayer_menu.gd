@@ -253,6 +253,9 @@ func _check_session(host_map: TesseraMap, client_map: TesseraMap, host_menu: Tes
 	check(host_menu.host_info_label.text.contains("203.0.113.7:%d" % port), "UPnP result shows the public address")
 	host_net.upnp_finished.emit(false, "", "the router does not support UPnP")
 	check(host_menu.host_info_label.text.contains("Router: The router does not support UPnP."), "UPnP failure shown")
+	client_net.players_pass_through_mode = TesseraNetwork.PassThrough.OFF
+	check(not client_net.players_pass_through(), "offline the network reports its own setting")
+	check(host_net.players_pass_through(), "the project setting is on by default")
 	client_menu.open()
 	client_menu.name_field.text = "Guest"
 	client_menu.name_field.text_changed.emit("Guest")
@@ -286,6 +289,23 @@ func _check_session(host_map: TesseraMap, client_map: TesseraMap, host_menu: Tes
 		remote.sheet = ImageTexture.create_from_image(img)
 		host_tags.refresh_tag(id)
 		check_eq(tag.position.y, -24.0 - host_tags.gap - (host_tags.font_size + host_tags.outline_size * 2 + 2), "tag moves above a taller sheet")
+	check(client_net.players_pass_through() and client_map.world.players_pass_through, "the guest follows the host's pass-through")
+	var mine: TActor = client_net.player.actor if client_net.player != null else null
+	var host_copy: TActor = client_net.sync.remote_actor(TNetSession.AUTHORITY)
+	if mine != null and host_copy != null and own != null and host_tag != null:
+		var back: Vector2i = mine.cell
+		client_map.world.place_actor(mine, host_copy.cell)
+		await process_frame
+		await process_frame
+		check_eq(client_tags.stack_rank(TNetSession.AUTHORITY), 0, "the lower peer id keeps the bottom tag")
+		check_eq(client_tags.stack_rank(id), 1, "a player sharing the cell stacks its tag above")
+		check(own.position.y < host_tag.position.y, "stacked tags do not overlap")
+		var y: float = own.position.y
+		await process_frame
+		check_eq(own.position.y, y, "stacked tags stay still")
+		client_map.world.place_actor(mine, back)
+		await process_frame
+		check_eq(client_tags.stack_rank(id), 0, "the tag drops back once the cell is not shared")
 	check(host_menu.players_label.text.contains("Guest"), "host player list has the guest")
 	check(client_menu.players_label.text.contains("Guest (you)") and client_menu.players_label.text.contains("Host"), "guest player list")
 	check_eq(client_menu.leave_button.text, "Leave", "leave once connected")

@@ -3,7 +3,8 @@ extends RefCounted
 ## A lobby-less multiplayer session over any MultiplayerPeer. The host (peer 1) is the authority;
 ## clients only talk to it. A handshake checks the protocol version and the game id before a peer
 ## counts as joined; it also carries the player's display name and appearance (a res:// sprite
-## sheet path), both sanitized on every peer. Messages are raw byte packets whose first byte is a channel id: 0 is the
+## sheet path), both sanitized on every peer, and the host's answer carries its world rules
+## (players_pass_through), which clients adopt. Messages are raw byte packets whose first byte is a channel id: 0 is the
 ## session itself, 1..31 are reserved for the runtime (1 is TNetWorldSync) and modules register
 ## their own channels from CHANNEL_CUSTOM_START. Call poll() once per 60 Hz tick.
 
@@ -13,7 +14,7 @@ signal ended(reason: String)
 signal player_joined(peer_id: int, player_name: String)
 signal player_left(peer_id: int)
 
-const PROTOCOL_VERSION := 4
+const PROTOCOL_VERSION := 5
 const MAGIC := 0x54
 const AUTHORITY := 1
 
@@ -37,6 +38,8 @@ const MSG_PEER_LIST := 1
 const MSG_PEER_JOINED := 2
 const MSG_PEER_LEFT := 3
 const MSG_PING := 4
+
+const WORLD_FLAG_PLAYERS_PASS_THROUGH := 1
 
 const KICK_DELAY_TICKS := 30
 const NAME_MAX_LENGTH := 24
@@ -63,6 +66,7 @@ var player_name: String = DEFAULT_NAME
 var player_appearance: String = ""
 var max_players: int = 8
 var accept_new_players: bool = true
+var players_pass_through: bool = true
 var connect_timeout_ticks: int = 600
 var peer_timeout_ticks: int = 600
 var ping_interval_ticks: int = 60
@@ -373,6 +377,7 @@ func _handshake(result: int) -> PackedByteArray:
 	TNetCodec.put_str8(b, game_id)
 	if is_host:
 		b.put_u8(result)
+		b.put_u8(WORLD_FLAG_PLAYERS_PASS_THROUGH if players_pass_through else 0)
 	else:
 		TNetCodec.put_str8(b, sanitize_name(player_name))
 		TNetCodec.put_str8(b, sanitize_appearance(player_appearance))
@@ -419,7 +424,10 @@ func _on_auth(id: int, data: PackedByteArray) -> void:
 		host_result = AUTH_VERSION
 	elif ok_header and remote_game != game_id:
 		host_result = AUTH_GAME
+	elif host_result == AUTH_OK and b.get_available_bytes() < 1:
+		host_result = AUTH_MALFORMED
 	if host_result == AUTH_OK:
+		players_pass_through = (b.get_u8() & WORLD_FLAG_PLAYERS_PASS_THROUGH) != 0
 		api.complete_auth(AUTHORITY)
 	else:
 		_fail(reason_key(host_result))

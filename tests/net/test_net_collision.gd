@@ -23,6 +23,14 @@ const FUZZ: PackedStringArray = [
 	"#........#",
 	"##########",
 ]
+const SPAWN: PackedStringArray = [
+	"#########",
+	"#.~~v~~.#",
+	"#.~#.#~.#",
+	"#.~HHH~.#",
+	"#.......#",
+	"#########",
+]
 const GAME := "net_collision"
 
 
@@ -61,6 +69,7 @@ var peers: Array[Peer] = []
 var host: Peer
 var rows: PackedStringArray = OPEN
 var npc_specs: Array[NpcSpec] = []
+var pass_through: bool = false
 
 
 func run() -> void:
@@ -88,6 +97,14 @@ func run() -> void:
 	_test_latency_jitter()
 	_test_leave_mid_step()
 	_test_drop_mid_step()
+	_test_pass_same_cell()
+	_test_pass_head_on()
+	_test_pass_npc_still_blocked()
+	_test_pass_disconnect_stacked()
+	_test_pass_adopts_host_value()
+	_test_spawn_legal_cells()
+	_test_spawn_prefers_cell_without_players()
+	_test_pass_latency_jitter()
 	_teardown()
 
 
@@ -104,6 +121,7 @@ func _teardown() -> void:
 	hub = null
 	rows = OPEN
 	npc_specs.clear()
+	pass_through = false
 
 
 func _npc(id: int, cell: Vector2i, kind: int = -1, solid: bool = true) -> NpcSpec:
@@ -146,6 +164,7 @@ func _make_peer() -> Peer:
 	var p := Peer.new()
 	p.session = TNetSession.new()
 	p.session.game_id = GAME
+	p.session.players_pass_through = pass_through
 	p.sync = TNetWorldSync.new(p.session)
 	p.sync.local_rejected.connect(p.on_reject)
 	p.world = _make_world()
@@ -264,7 +283,8 @@ func _check_world(p: Peer, label: String) -> void:
 			continue
 		for j: int in range(i + 1, actors.size()):
 			var b: TActor = actors[j]
-			if b.solid and a.cell == b.cell and TWorld.elevations_compatible(a.elevation, b.elevation):
+			if b.solid and a.cell == b.cell and TWorld.elevations_compatible(a.elevation, b.elevation) \
+					and not w.passes_through(a, b):
 				overlaps += 1
 	check_eq(missing, 0, "%s: peer %d occupancy holds every actor" % [label, id])
 	check_eq(overlaps, 0, "%s: peer %d has no overlapping actors" % [label, id])
@@ -916,3 +936,311 @@ func _test_drop_mid_step() -> void:
 	b.sync.dispose()
 	b.session.leave()
 	_teardown()
+
+
+func _no_slow_bumps(group: Array[Peer], peer_ids: Array[int]) -> Array[int]:
+	var log: Array[int] = []
+	for p: Peer in group:
+		for id: int in peer_ids:
+			if id != p.session.local_peer_id():
+				_count_remote_speed(p, id, TMotion.IN_PLACE_SLOW, log)
+	return log
+
+
+func _test_pass_same_cell() -> void:
+	pass_through = true
+	_setup(5)
+	var a: Peer = _join(2, Vector2i(4, 3))
+	var b: Peer = _join(3, Vector2i(6, 3))
+	_tick(40)
+	check(host.world.players_pass_through and a.world.players_pass_through and b.world.players_pass_through,
+		"pass-through is on in every world")
+	var seen: Array[int] = _no_slow_bumps([host, a, b], [2, 3])
+	_walk(a, TDir.RIGHT)
+	_walk(b, TDir.LEFT)
+	_tick(1)
+	_stop(a)
+	_stop(b)
+	_settle()
+	var target := Vector2i(5, 3)
+	for p: Peer in [host, a, b]:
+		var id: int = p.session.local_peer_id()
+		check(_actor_of(p, 2).cell == target and _actor_of(p, 3).cell == target, "same cell: both players on it on peer %d" % id)
+		var occ: Array = p.world.occupants(target)
+		check(occ.size() == 2 and occ.has(_actor_of(p, 2)) and occ.has(_actor_of(p, 3)), "same cell: both listed on peer %d" % id)
+	check_eq(_total_rejects(), 0, "same cell: no rollback")
+	check_eq(a.bumps + b.bumps, 0, "same cell: nobody bumps locally")
+	check_eq(seen.size(), 0, "same cell: no bump is replicated")
+	check_eq(host.sync.intents_rejected, 0, "same cell: the authority accepts both")
+	_converged("pass same cell")
+	_walk(a, TDir.UP)
+	_tick(1)
+	_stop(a)
+	_settle()
+	check_eq(host.sync.remote_actor(2).cell, Vector2i(5, 2), "the stacked player walks off")
+	for p: Peer in [host, a, b]:
+		check_eq(p.world.occupants(target), [_actor_of(p, 3)], "the other stays listed on peer %d" % p.session.local_peer_id())
+	_converged("pass same cell, one walks off")
+	_teardown()
+	pass_through = true
+	_setup(4, Vector2i(4, 3))
+	var g: Peer = _join(2, Vector2i(6, 3))
+	_tick(40)
+	_walk(g, TDir.LEFT)
+	_tick(1)
+	_stop(g)
+	_tick(2)
+	_walk(host, TDir.RIGHT)
+	_tick(1)
+	_stop(host)
+	_settle()
+	check(host.actor.cell == target and host.sync.remote_actor(2).cell == target, "host and guest claim the same cell and both get it")
+	check_eq(_total_rejects() + host.bumps + g.bumps, 0, "host and guest: no rollback and no bump")
+	_converged("pass host and guest same cell")
+	_teardown()
+
+
+func _test_pass_head_on() -> void:
+	pass_through = true
+	_setup(4, Vector2i(9, 1))
+	var a: Peer = _join(2, Vector2i(4, 3))
+	var b: Peer = _join(3, Vector2i(5, 3))
+	_tick(40)
+	var seen: Array[int] = _no_slow_bumps([host, a, b], [2, 3])
+	_walk(a, TDir.RIGHT)
+	_walk(b, TDir.LEFT)
+	_tick(16)
+	_settle()
+	check_eq(host.sync.remote_actor(2).cell, Vector2i(5, 3), "head-on: a passes through b")
+	check_eq(host.sync.remote_actor(3).cell, Vector2i(4, 3), "head-on: b passes through a")
+	check_eq(_total_rejects() + a.bumps + b.bumps + seen.size(), 0, "head-on: no rollback and no bump")
+	_converged("pass head-on")
+	_teardown()
+	for latency: int in [2, 7]:
+		pass_through = true
+		_setup(latency, Vector2i(1, 5))
+		var c: Peer = _join(2, Vector2i(2, 3))
+		var d: Peer = _join(3, Vector2i(13, 3))
+		_tick(50)
+		_walk(c, TDir.RIGHT)
+		_walk(d, TDir.LEFT)
+		_tick(11 * 16)
+		_settle(120)
+		check_eq(host.sync.remote_actor(2).cell, Vector2i(13, 3), "latency %d: c walks through d to the far side" % latency)
+		check_eq(host.sync.remote_actor(3).cell, Vector2i(2, 3), "latency %d: d walks through c to the far side" % latency)
+		check_eq(_total_rejects(), 0, "latency %d: walking through needs no rollback" % latency)
+		_converged("pass walking head-on latency %d" % latency)
+		_teardown()
+
+
+func _test_pass_npc_still_blocked() -> void:
+	pass_through = true
+	_npc(50, Vector2i(8, 5), TNpcController.FACE)
+	var s: NpcSpec = _npc(52, Vector2i(10, 3), TNpcController.ROUTE)
+	s.directions = PackedInt32Array([TDir.UP, TDir.DOWN])
+	s.facing = TDir.UP
+	_setup(3, Vector2i(11, 2))
+	host.world.get_actor(52).controller.paused = true
+	var a: Peer = _join(2, Vector2i(6, 5))
+	var b: Peer = _join(3, Vector2i(10, 2))
+	_tick(40)
+	_walk(a, TDir.RIGHT)
+	_tick(50)
+	_settle()
+	check_eq(a.actor.cell, Vector2i(7, 5), "an NPC still blocks a player")
+	check(a.bumps >= 1, "the player bumps into the NPC")
+	check_eq(host.sync.intents_rejected, 0, "a visible NPC needs no rollback")
+	_walk(host, TDir.LEFT)
+	_tick(1)
+	_stop(host)
+	_settle()
+	check_eq(host.actor.cell, Vector2i(10, 2), "the host stacks on b")
+	host.world.get_actor(52).controller.paused = false
+	_tick(300)
+	for p: Peer in [host, a, b]:
+		check_eq(p.world.get_actor(52).cell, Vector2i(10, 3), "a stack of players blocks the NPC on peer %d" % p.session.local_peer_id())
+	_converged("pass npc blocked")
+	_teardown()
+
+
+func _stack_two(a: Peer, b: Peer, cell: Vector2i) -> void:
+	var from: Vector2i = b.actor.cell
+	_walk(b, TDir.from_vector(cell - from))
+	_tick(1)
+	_stop(b)
+	_settle()
+	check_eq(host.sync.remote_actor(3).cell, cell, "b stacks on a")
+	check_eq(host.sync.remote_actor(2).cell, cell, "a is under b")
+
+
+func _test_pass_disconnect_stacked() -> void:
+	for drop: bool in [false, true]:
+		pass_through = true
+		_npc(57, Vector2i(5, 2), TNpcController.FACE)
+		_setup(3)
+		if drop:
+			host.session.peer_timeout_ticks = 90
+		var a: Peer = _join(2, Vector2i(5, 3))
+		var b: Peer = _join(3, Vector2i(6, 3))
+		var c: Peer = _join(4, Vector2i(10, 1))
+		_tick(40)
+		var cell := Vector2i(5, 3)
+		_stack_two(a, b, cell)
+		var label: String = "drop" if drop else "leave"
+		if drop:
+			hub.drop(3)
+			_tick(150)
+			peers.erase(b)
+		else:
+			b.session.leave()
+			_tick(20)
+		for p: Peer in [host, a, c]:
+			var id: int = p.session.local_peer_id()
+			check(p.sync.remote_actor(3) == null, "%s: peer %d dropped b" % [label, id])
+			check_eq(p.world.occupants(cell), [_actor_of(p, 2)], "%s: a keeps its occupancy on peer %d" % [label, id])
+			var npc: TActor = p.world.get_actor(57)
+			check_eq(p.world.check_move(npc, TDir.DOWN) & TCollision.ACTOR, TCollision.ACTOR, "%s: the NPC still sees a on peer %d" % [label, id])
+		_converged("%s stacked" % label)
+		if drop:
+			b.sync.dispose()
+			b.session.leave()
+		_teardown()
+
+
+func _test_pass_adopts_host_value() -> void:
+	for host_value: bool in [true, false]:
+		pass_through = host_value
+		_setup(3, Vector2i(4, 3))
+		pass_through = not host_value
+		var a: Peer = _join(2, Vector2i(5, 3))
+		var label: String = "host %s" % ("on" if host_value else "off")
+		check_eq(a.world.players_pass_through, true, "%s: the client's world starts with its own default" % label)
+		a.world.players_pass_through = not host_value
+		_tick(40)
+		check_eq(a.session.players_pass_through, host_value, "%s: the client adopts the host's value" % label)
+		check_eq(a.world.players_pass_through, host_value, "%s: the client's world follows the host" % label)
+		check_eq(host.world.players_pass_through, host_value, "%s: the host's world uses its own value" % label)
+		_walk(a, TDir.LEFT)
+		_tick(1)
+		_stop(a)
+		_settle()
+		check_eq(a.actor.cell, Vector2i(4, 3) if host_value else Vector2i(5, 3), "%s: the client walks as the host rules" % label)
+		check_eq(a.rejects, 0, "%s: prediction matches validation, no rollback" % label)
+		_converged("adopt %s" % label)
+		a.session.leave()
+		_tick(5)
+		check_eq(a.world.players_pass_through, not host_value, "%s: leaving restores the client's own value" % label)
+		_teardown()
+
+
+func _test_spawn_legal_cells() -> void:
+	rows = SPAWN
+	_npc(60, Vector2i(4, 2))
+	_setup(2, Vector2i(7, 4))
+	var a: Peer = _join(2, Vector2i(4, 2))
+	_tick(40)
+	var cell: Vector2i = host.sync.remote_actor(2).cell
+	check_eq(cell, Vector2i(2, 4), "the spawn skips water, the ledge, walls and the raised level")
+	var g: TMapGrid = host.world.grid
+	check(not g.is_water(cell) and not g.is_blocked(cell) and TBehavior.ledge_dir(g.behavior_at(cell)) == TDir.NONE,
+		"the spawn cell is plain ground")
+	check_eq(a.actor.cell, cell, "the client is placed there too")
+	var w: Peer = _join(3, Vector2i(4, 2), true)
+	_tick(40)
+	var wc: Vector2i = host.sync.remote_actor(3).cell
+	check(g.is_water(wc), "a swimmer may spawn on water (%s)" % str(wc))
+	check(host.sync.remote_actor(3).swimming, "and keeps swimming there")
+	check(w.actor.swimming and w.actor.cell == wc, "the swimmer agrees")
+	var l: Peer = _join(4, Vector2i(4, 1))
+	_tick(40)
+	var lc: Vector2i = host.sync.remote_actor(4).cell
+	check(TBehavior.ledge_dir(g.behavior_at(lc)) == TDir.NONE and not g.is_water(lc), "a claim on a ledge never spawns on a ledge or water (%s)" % str(lc))
+	check(not host.world.is_elevation_mismatch(3, lc), "the spawn keeps the ground level (%s)" % str(lc))
+	var q: Peer = _join(5, Vector2i(4, 3))
+	_tick(40)
+	var qc: Vector2i = host.sync.remote_actor(5).cell
+	check_eq(qc, Vector2i(4, 3), "a claim on the raised level is kept")
+	check_eq(host.sync.remote_actor(5).elevation, 4, "at its level")
+	_converged("legal spawns")
+	_teardown()
+
+
+func _test_spawn_prefers_cell_without_players() -> void:
+	for value: bool in [true, false]:
+		pass_through = value
+		_setup(2, Vector2i(5, 3))
+		host.sync.spawn_search_radius = 1
+		var a: Peer = _join(2, Vector2i(5, 3))
+		_tick(40)
+		var label: String = "on" if value else "off"
+		var ac: Vector2i = host.sync.remote_actor(2).cell
+		check(ac != Vector2i(5, 3) and maxi(absi(ac.x - 5), absi(ac.y - 3)) == 1, "%s: a cell without a player is preferred" % label)
+		host.sync.spawn_search_radius = 0
+		var refused: Array[String] = []
+		var b: Peer = _join(3, Vector2i(5, 3))
+		b.sync.enter_failed.connect(func(_m: String, r: String) -> void: refused.append(r))
+		_tick(40)
+		if value:
+			check_eq(host.sync.remote_actor(3).cell if host.sync.remote_actor(3) != null else Vector2i(-1, -1), Vector2i(5, 3),
+				"on: with nothing else free the player spawns on another player")
+			check_eq(b.actor.cell, Vector2i(5, 3), "on: the client agrees")
+		else:
+			check(host.sync.remote_actor(3) == null and refused.size() == 1, "off: a player-occupied cell is never a spawn")
+		_teardown()
+	pass_through = true
+	_npc(62, Vector2i(5, 3))
+	_setup(2, Vector2i(10, 1))
+	host.sync.spawn_search_radius = 0
+	var refused2: Array[String] = []
+	var c: Peer = _join(2, Vector2i(5, 3))
+	c.sync.enter_failed.connect(func(_m: String, r: String) -> void: refused2.append(r))
+	_tick(40)
+	check(host.sync.remote_actor(2) == null and refused2.size() == 1, "on: an NPC's cell is never a spawn")
+	_teardown()
+
+
+func _test_pass_latency_jitter() -> void:
+	for round: int in 2:
+		pass_through = true
+		rows = FUZZ
+		var n1: NpcSpec = _npc(70, Vector2i(5, 1), TNpcController.WANDER)
+		n1.walk_area = Vector2i(2, 1)
+		var n2: NpcSpec = _npc(71, Vector2i(3, 5), TNpcController.WANDER)
+		n2.walk_area = Vector2i(2, 0)
+		_setup(3 + round * 3, Vector2i(1, 1), 5 + round * 4)
+		var guests: Array[Peer] = [_join(2, Vector2i(8, 1)), _join(3, Vector2i(1, 5)), _join(4, Vector2i(8, 5)),
+			_join(5, Vector2i(4, 3))]
+		_tick(80)
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 4321 + round
+		var dirs: PackedInt32Array = [TDir.NONE, TDir.UP, TDir.DOWN, TDir.LEFT, TDir.RIGHT]
+		var npc_overlaps: int = 0
+		var player_overlaps: int = 0
+		var jumps: Array[int] = []
+		host.world.step_started.connect(func(_a: TActor, _from: Vector2i, _dir: int, speed: int) -> void:
+			if speed == TMotion.JUMP_FAR:
+				jumps.append(speed))
+		for i: int in 1200:
+			for p: Peer in peers:
+				if rng.randi_range(0, 9) == 0:
+					_walk(p, dirs[rng.randi_range(0, 4)], rng.randi_range(0, 1) == 1)
+			_tick(1)
+			var actors: Array[TActor] = host.world.get_actors()
+			for x: int in actors.size():
+				for y: int in range(x + 1, actors.size()):
+					var ax: TActor = actors[x]
+					var ay: TActor = actors[y]
+					if ax.occupies(ay.cell) or ay.occupies(ax.cell):
+						if ax.is_player and ay.is_player:
+							player_overlaps += 1
+						else:
+							npc_overlaps += 1
+		for id: int in [70, 71]:
+			host.world.get_actor(id).controller.paused = true
+		_settle(240)
+		check_eq(npc_overlaps, 0, "pass round %d: an NPC never shares a cell with anyone on the authority" % round)
+		check(player_overlaps > 0, "pass round %d: players walked through each other (%d)" % [round, player_overlaps])
+		check(host.sync.intents_accepted > 100, "pass round %d: players kept moving" % round)
+		check(jumps.size() > 0, "pass round %d: players jumped ledges" % round)
+		_converged("pass jitter round %d" % round)
+		_teardown()

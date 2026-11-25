@@ -12,10 +12,13 @@ signal interacted(actor: TActor, target: TActor, cell: Vector2i)
 signal actor_added(actor: TActor)
 signal actor_removed(actor: TActor)
 
+const PLAYERS_PASS_THROUGH_SETTING := "tessera/multiplayer/players_pass_through"
+
 var grid: TMapGrid
 var motion_table: TMotion
 var seed: int = 0
 var frame: int = 0
+var players_pass_through: bool = true
 
 var _actors: Array[TActor] = []
 var _by_id: Dictionary[int, TActor] = {}
@@ -31,6 +34,14 @@ func _init(p_grid: TMapGrid = null, p_seed: int = 0) -> void:
 	grid = p_grid if p_grid != null else TMapGrid.new()
 	motion_table = TMotion.for_tile_size(grid.tile_size)
 	seed = p_seed
+
+
+static func project_players_pass_through() -> bool:
+	return bool(ProjectSettings.get_setting(PLAYERS_PASS_THROUGH_SETTING, true))
+
+
+func passes_through(actor: TActor, other: TActor) -> bool:
+	return players_pass_through and actor.is_player and other.is_player
 
 
 static func elevations_compatible(a: int, b: int) -> bool:
@@ -112,13 +123,21 @@ func occupants(cell: Vector2i) -> Array:
 	return _occupancy.get(cell, [])
 
 
-func actor_at(cell: Vector2i, elevation: int = -1) -> TActor:
-	var list: Array = _occupancy.get(cell, [])
+func actor_at(cell: Vector2i, elevation: int = -1, ignore: TActor = null) -> TActor:
+	var list: Variant = _occupancy.get(cell)
+	if list == null:
+		return null
+	var player: TActor = null
 	for other: TActor in list:
-		if other.footprint_has(other.cell, cell):
-			if elevation < 0 or elevations_compatible(elevation, other.elevation):
-				return other
-	return null
+		if other == ignore or not other.footprint_has(other.cell, cell):
+			continue
+		if elevation >= 0 and not elevations_compatible(elevation, other.elevation):
+			continue
+		if not other.is_player:
+			return other
+		if player == null:
+			player = other
+	return player
 
 
 func place_actor(actor: TActor, cell: Vector2i, facing: int = TDir.NONE) -> void:
@@ -294,9 +313,7 @@ func interact(actor: TActor) -> TActor:
 	var cell: Vector2i = actor.front_cell()
 	if grid.behavior_flags_at(cell) & TBehavior.F_COUNTER:
 		cell += TDir.vector(actor.facing)
-	var target: TActor = actor_at(cell, actor.elevation)
-	if target == actor:
-		target = null
+	var target: TActor = actor_at(cell, actor.elevation, actor)
 	interacted.emit(actor, target, cell)
 	return target
 
@@ -415,12 +432,23 @@ func _actor_collides(actor: TActor, dest: Vector2i) -> bool:
 			var list: Variant = _occupancy.get(c)
 			if list != null:
 				for other: TActor in list:
-					if other != actor and other.solid and elevations_compatible(actor.elevation, other.elevation):
+					if other != actor and other.solid and elevations_compatible(actor.elevation, other.elevation) \
+							and not passes_through(actor, other):
 						return true
-			if not _landing_reservations.is_empty():
-				var jumper: TActor = jumper_landing_at(c, actor.elevation, actor)
-				if jumper != null and jumper.solid:
-					return true
+			if not _landing_reservations.is_empty() and _landing_reserved(actor, c):
+				return true
+	return false
+
+
+func _landing_reserved(actor: TActor, c: Vector2i) -> bool:
+	for other: TActor in _landing_reservations:
+		if other == actor or not other.solid or not other.is_moving() or other.cell == other.motion_to:
+			continue
+		if passes_through(actor, other) or not other.footprint_has(other.motion_to, c):
+			continue
+		if elevations_compatible(actor.elevation, other.elevation) \
+				or elevations_compatible(actor.elevation, grid.elevation_at(other.motion_to)):
+			return true
 	return false
 
 

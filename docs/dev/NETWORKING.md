@@ -45,10 +45,14 @@ the session tick counter, polls the `SceneMultiplayer` and runs timeouts and pin
    `SceneMultiplayer` starts authentication and the client sends its handshake.
 3. **Handshake** (through `SceneMultiplayer.auth_callback`, before the peer counts as connected):
    - client → host: `u8 0x54, u16 PROTOCOL_VERSION, str8 game_id, str8 player_name, str8 appearance`;
-   - host → client: `u8 0x54, u16 PROTOCOL_VERSION, str8 game_id, u8 result`.
-   `PROTOCOL_VERSION` is 4 (version 1 had no appearance; version 2 had no elevation in the state
+   - host → client: `u8 0x54, u16 PROTOCOL_VERSION, str8 game_id, u8 result, u8 world_flags`.
+   `world_flags` bit 0 (`WORLD_FLAG_PLAYERS_PASS_THROUGH`) is the host's
+   `TNetSession.players_pass_through`; other bits are 0. A client stores it in its own
+   `players_pass_through` before completing authentication; an `AUTH_OK` answer without the byte
+   fails as `AUTH_MALFORMED`.
+   `PROTOCOL_VERSION` is 5 (version 1 had no appearance; version 2 had no elevation in the state
    flags and 12-byte `MSG_REJECT` / `MSG_PLACE`; version 3 had 12-byte `MSG_STEP` /
-   `MSG_ACTOR_STEP` and 9-byte snapshot NPC entries).
+   `MSG_ACTOR_STEP` and 9-byte snapshot NPC entries; version 4 had no `world_flags`).
    The host checks, in order: header, protocol version, game id, `accept_new_players`,
    `max_players` (pending joins count; a pending join whose handshake times out or fails is
    forgotten, freeing its slot). `AUTH_OK` completes authentication; any other result is
@@ -135,7 +139,8 @@ included, so replicating that signal replicates everything an actor does.
    direction and the motion id.
 3. The authority queues intents as they arrive and processes them in `pre_tick()`, before its
    worlds tick, sorted by peer id and then arrival order. Two players claiming the same cell in the
-   same tick: the lower peer id wins.
+   same tick: the lower peer id wins when players block each other; with `players_pass_through`
+   both get it (see Players passing through).
 4. Validation of one intent:
    - a stale epoch (sent before the client learned of a rollback) is dropped silently;
    - the origin must be the actor's authoritative cell (its destination if a motion is in
@@ -196,8 +201,16 @@ finds or creates the room for that map id and moves the player out of its previo
 (`MSG_LEAVE` there). Entering the room the player is already in again changes nothing on the
 authority (no teleport, no swimming change): it only bumps the epoch and resends the snapshot.
 Otherwise it spawns the actor at the nearest free cell within `spawn_search_radius` (8) of the
-requested one (free: inside the map, not blocked, no solid occupant and not the landing a solid
-far jump still reserves, `TWorld.jumper_landing_at`), with the host player's footprint (on a dedicated server the claimed footprint
+requested one, with `_find_free`. A cell is free when the actor could legally stand on it with its
+whole footprint: inside the map, not blocked, not a ledge or counter, not water unless the client
+says it swims (a bridge over water, elevation 15, is fine), no elevation mismatch on the anchor
+with the reference level (the requested cell's elevation, or the claimed elevation when that cell
+is a bridge), no solid occupant and not the landing a solid far jump still reserves
+(`TWorld.jumper_landing_at`, any actor). With `players_pass_through` the search first looks for a
+cell with no player either; only when the radius has none does a second pass accept cells whose
+solid occupants are all players, so players share a cell only as a last resort. Moving players
+to a fresh world when the host changes map (`_adopt_world`) uses the same search. It spawns
+with the host player's footprint (on a dedicated server the claimed footprint
 clamped to `MAX_PLAYER_SIZE`, 4x4) and swimming only if the client says so and the spawn cell is
 water. When no cell in that radius is free and inside the map, the client gets `MSG_REFUSE` with
 `REFUSE_NO_SPACE`.
@@ -246,6 +259,28 @@ itself changes map, its old room gets a fresh world from `map_loader` if players
 and those players get new snapshots. Players on different maps never block each other. A client
 whose map id the authority cannot load is refused (see above); give the map loader every map a
 client can enter.
+
+### Players passing through
+
+`TNetSession.players_pass_through` (default true) is the host's choice; `TesseraNetwork` fills it
+before hosting or joining from `configured_players_pass_through()` (its `players_pass_through_mode`,
+or the project setting `tessera/multiplayer/players_pass_through`), and a client overwrites it with
+the host's `world_flags`. `TNetWorldSync` writes it into every world it runs: each room world on the
+authority when the room is attached (local room included), the client's local world in `set_local`.
+The local world's own value is saved and restored when the session stops, the client gives up
+entering, or the host leaves that room, so each peer goes back to its project setting offline.
+`set_local` marks the local actor `is_player`, and every player actor the sync creates (spawns,
+snapshots, `MSG_SPAWN`, rooms moved to a fresh world) is `is_player` too, so prediction on the
+client and validation with `check_step` on the authority use the same rule: two players stepping
+onto one cell in the same tick are both accepted, head-on swaps pass, and nobody is bumped or
+rolled back; NPCs still block players and players still block NPCs on every peer. A player
+leaving, timing out or being rolled back only removes its own actor from the occupancy, so a player
+it was stacked with stays listed on every peer.
+
+Remote player nodes are kept in peer id order among their siblings (`_on_player_spawned` moves the
+new node before the first remote node with a higher id). Godot's y-sort breaks ties by child index,
+so players sharing a cell (same y) always draw in the same order on a peer; name tags stack (see
+`docs/dev/UI.md`, TesseraNameTags).
 
 ### Leaving
 
@@ -442,7 +477,9 @@ order: `transport.poll()`, `session.poll()`, `sync.pre_tick()`, then the map's o
 Exported: `map` (default: closest `TesseraMap` ancestor), `player` (default: the map's first
 `TesseraPlayer`), `game_id` (default: the project name), `player_name`, `player_appearance` (a `res://` sprite sheet
 path; empty uses the others' fallback), `max_players`, `port`, `use_upnp`, `remote_sheet`
-(fallback sheet for remote players; default: the local player's sheet), `command_line`. Plain
+(fallback sheet for remote players; default: the local player's sheet),
+`players_pass_through_mode` (`PassThrough.PROJECT_SETTING`, `ON`, `OFF`; what this peer uses when
+it hosts), `command_line`. Plain
 property `port_mapper` replaces the UPnP mapper for `host_enet`.
 
 API for the app or game UI:
@@ -461,6 +498,7 @@ API for the app or game UI:
 | `local_peer_id() -> int` | this peer's id while online (1 on the host), 0 offline |
 | `player_display_name(peer) -> String` | sanitized display name of any player, the local one included; `""` if unknown |
 | `player_appearance_of(peer) -> String` | sanitized appearance path of any player; `""` for default or unknown |
+| `players_pass_through() -> bool`, `configured_players_pass_through() -> bool` | the rule in force (the host's while online) and what this peer would host with |
 | `appearance_texture(path) -> Texture2D` | the sheet for an appearance path, or null |
 | `session`, `sync`, `transport` | the underlying objects (player list, counters, module channels) |
 
@@ -521,7 +559,16 @@ Without a UI, the node reads the user arguments after `--` once the map is ready
   (landing occupancy, occupied landing, landing taken on the authority), bridge elevation for
   late joiners (players and NPCs) and for a lagging copy placed back on a bridge origin, swimming
   restored by a rollback, no spawn on a reserved jump landing, a fuzz of five players with latency,
-  jitter and ledges, and leaving or dropping mid-step.
+  jitter and ledges, and leaving or dropping mid-step. All of these run with `players_pass_through`
+  off. With it on: two players (guests, or host and guest) claiming one cell both get it with no
+  rollback and no bump on any peer, head-on swaps (adjacent and walking under latency) pass, NPCs
+  still block players and a stack of players blocks an NPC route, leaving or dropping one of two
+  stacked players keeps the other's occupancy on every peer, a client configured with the opposite
+  value adopts the host's (and gets its own back after leaving), spawns never land on water, ledges,
+  walls or another level (swimmers may land on water), a player-occupied cell is a spawn only when
+  nothing else is free (never with the flag off, never an NPC's cell), and a fuzz of five players
+  and two wandering NPCs with latency and jitter keeps NPCs off everyone while players overlap.
+  `test_net_sync` runs with the flag off.
 - `tests/net/test_net_transports.gd`: invite code round trip and rejection of garbage and wrong-type
   codes, WebRTC unavailable without the extension (skipped when it is installed), a real ENet
   host and client on 127.0.0.1 (handshake, one accepted step, leave) with UPnP off, the UPnP logic

@@ -128,7 +128,9 @@ Built from a scene by `TesseraMap`, or by code in tests.
 ### `TActor` (`core/t_actor.gd`)
 Grid state of one character: `id: int`, `cell`, `previous_cell`, `home_cell`, `facing`, `elevation`,
 `size: Vector2i` (collision footprint growing right and up from `cell`, default 1x1), `walk_area`
-(range around `home_cell` per axis, -1 = no limit), `solid`, `swimming`, `controller`,
+(range around `home_cell` per axis, -1 = no limit), `solid`, `is_player` (true for the local
+`TesseraPlayer` actor, for every actor `TNetWorldSync.set_local` is given and for every replicated
+remote player; false for NPCs), `swimming`, `controller`,
 `components`, `is_moving()`, `pixel` (top-left of the anchor cell plus motion offset),
 `jump_offset`, current `motion`, `motion_frame`, `motion_from`, `motion_to`. Occupies `cell` and
 `previous_cell` while a step is in progress.
@@ -150,13 +152,22 @@ any motion with `check_step` and starts it when the result is `NONE`), `force_st
 instantly first), `tick()` (advances every actor one 60 Hz frame).
 Also: `check_step(actor, dir, speed)` (the authority's validation), `resolve_move(actor, dir)` (flags
 or a special result), `register_move_resolver(callable)`, `face(actor, dir)`, `bump(...)`,
-`cancel_motion(actor)`, `place_actor(actor, cell)`, `actor_at(cell)`,
+`cancel_motion(actor)`, `place_actor(actor, cell)`, `actor_at(cell, elevation = -1, ignore = null)`
+(an actor whose current footprint covers `cell`: a non-player first, otherwise a player),
 `jumper_landing_at(cell, elevation = -1, ignore = null)` (the actor whose far jump will land on
 `cell` and has not shifted there yet; collision treats that cell as occupied), `interact(actor)` (the
-facing cell, or the cell behind it when the facing cell is a `counter`).
+facing cell, or the cell behind it when the facing cell is a `counter`; the interacting actor is
+skipped, so a player standing on another player's cell still finds the actor it faces).
+`players_pass_through: bool = true`: when on, an actor with `is_player` ignores other `is_player`
+actors for actor collision (current and previous cells, footprints, far-jump landing reservations);
+player-NPC and NPC-NPC collisions never change. `passes_through(a, b)` tells whether that applies
+to a pair. `PLAYERS_PASS_THROUGH_SETTING` = `"tessera/multiplayer/players_pass_through"` (bool,
+true when missing), read by static `project_players_pass_through()`; `TesseraMap.build` copies it
+into its world, and a multiplayer session overrides every world it runs with the host's value.
 Occupancy is a `Dictionary` keyed by cell, updated when steps start and end; it holds every actor,
 solid or not (only solid ones are obstacles; a non-solid mover is still stopped by solid ones), so
-`actor_at` and `interact` find non-solid actors too.
+`actor_at` and `interact` find non-solid actors too. A cell can list several players at once; each
+actor only ever removes itself from a cell.
 Signals: `step_started(actor, from_cell, dir, speed)` (every motion, including turns and bumps in
 place), `step_finished(actor)`, `bumped(actor, dir, flags)`, `turned(actor, dir)`,
 `cell_entered(actor, cell, behavior)`, `interacted(actor, target, cell)`, `actor_added(actor)`,
@@ -218,8 +229,11 @@ language, else `en`), `load_once()`, `language_name(code) -> String` (native nam
 
 ## Multiplayer model
 
-Every peer runs the same `TWorld`. Remote players are ordinary `TActor`s, so collisions between
-players use the same rules as NPCs. One peer is the authority (the host). A local player checks
+Every peer runs the same `TWorld`. Remote players are ordinary `TActor`s with `is_player`, so they
+collide with NPCs under the same rules as everyone, and with each other unless
+`players_pass_through` is on (the default), in which case players walk through players. The host's
+value is authoritative: it travels in the handshake and every peer applies it to the worlds it
+runs. One peer is the authority (the host). A local player checks
 the move locally, starts it, and sends a step intent; the authority validates it against its own
 world and broadcasts the accepted step, or tells the sender to roll back. Only step events travel the
 network, not per-frame positions. Details in `docs/dev/NETWORKING.md`.
@@ -227,7 +241,11 @@ network, not per-frame positions. Details in `docs/dev/NETWORKING.md`.
 The app and games reach multiplayer through `TesseraNetwork` (`nodes/tessera_network.gd`), a node
 in the map scene: `host_enet(port)`, `join_enet(address)`, `host_webrtc()`, `create_invite()`,
 `join_webrtc()`, `submit_code(code)`, `leave()`, `local_peer_id() -> int`,
-`player_display_name(peer_id) -> String`, `player_appearance_of(peer_id) -> String`, exported
+`player_display_name(peer_id) -> String`, `player_appearance_of(peer_id) -> String`,
+`players_pass_through() -> bool` (the session's value while online, else
+`configured_players_pass_through()`), exported `players_pass_through_mode`
+(`TesseraNetwork.PassThrough`: `PROJECT_SETTING` (default, reads the project setting), `ON`, `OFF`;
+what this peer sends when it hosts), exported
 `player_name` and `player_appearance` (a `res://` sprite sheet path, empty = default), with signals
 `status_changed`, `session_started` (once the local player is in the shared map),
 `session_ended`, `session_failed` (connection, handshake, map refused by the host, or no map state

@@ -61,6 +61,7 @@ func _attach_world_view() -> void:
 func build() -> void:
 	grid = build_grid()
 	world = TWorld.new(grid, world_seed)
+	world.players_pass_through = TWorld.project_players_pass_through()
 	world.interacted.connect(_on_interacted)
 	var col: TileMapLayer = find_collision_layer()
 	if col != null and not show_collision_in_game:
