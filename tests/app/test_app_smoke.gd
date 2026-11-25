@@ -44,7 +44,7 @@ func _run_at(view_size: Vector2i) -> void:
 	var manager: TProjectManagerScreen = app.current_screen() as TProjectManagerScreen
 	check(manager != null, "%s: project manager is the first screen" % tag)
 	check(manager.empty_state.visible, "%s: empty state without projects" % tag)
-	if TDemoRunner.can_run() and not app.modules.demos().is_empty():
+	if not app.modules.demos().is_empty():
 		check(manager.demos_button != null and manager.demos_button.is_visible_in_tree(), "%s: the demos button shows on the main screen" % tag)
 		check(manager.demos_button != null and not manager.demos_button.text.is_empty(), "%s: with its label" % tag)
 

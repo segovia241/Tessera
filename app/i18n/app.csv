@@ -41,8 +41,13 @@ APP_CONTROLS_SWAPPED,{input} was used by {buttons}; they now swap.,{input} estab
 APP_CONTROLS_TITLE,Controls,Controles
 APP_CONTROLS_TOUCH_BUTTONS,On-screen buttons,Botones en pantalla
 APP_CONTROLS_TOUCH_HINT,"Buttons shown by the on-screen controller on touch screens. Players can hide it or change its size, but not pick buttons.","Botones que muestra el mando en pantalla en las pantallas táctiles. Los jugadores pueden ocultarlo o cambiar su tamaño, pero no elegir los botones."
+APP_DEMOS_COPY_PATH,Copy path,Copiar ruta
+APP_DEMOS_EXPORTED_MESSAGE,"This device cannot start another game from Tessera, so the demo was copied as a project, with the map you chose as its main scene:","Este dispositivo no puede abrir otro juego desde Tessera, así que la demo se ha copiado como proyecto, con el mapa que elegiste como escena principal:"
+APP_DEMOS_EXPORTED_STEPS,"To play it, open the Godot project manager, choose Import, select this folder and press Play. Choosing a demo again updates the same folder.","Para jugarla, abre el gestor de proyectos de Godot, elige Importar, selecciona esta carpeta y pulsa Ejecutar. Si vuelves a elegir una demo, se actualiza la misma carpeta."
+APP_DEMOS_EXPORTED_TITLE,Demo ready to open,Demo lista para abrir
 APP_DEMOS_FAILED,Could not start the demo ({error}).,No se ha podido iniciar la demo ({error}).
-APP_DEMOS_HINT,"Playable examples. Each one opens in its own window, in a project of its own that is rebuilt from the templates every time.","Ejemplos jugables. Cada uno se abre en su propia ventana, en un proyecto propio que se rehace desde las plantillas cada vez."
+APP_DEMOS_HINT,"Playable examples, each copied to a project of its own that is rebuilt from the templates every time. On a computer it opens in its own window.","Ejemplos jugables, cada uno copiado a un proyecto propio que se rehace desde las plantillas cada vez. En un ordenador se abre en su propia ventana."
+APP_DEMOS_PATH_COPIED,Path copied.,Ruta copiada.
 APP_DEMOS_PREPARING,"Preparing {name}. The game opens when its files are imported.","Preparando {name}. El juego se abre cuando terminan de importarse sus archivos."
 APP_DEMOS_TITLE,Demos,Demos
 APP_EDITOR_MAP_SOON,The map editor is coming soon.,El editor de mapas llegará pronto.

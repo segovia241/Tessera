@@ -9,6 +9,8 @@ var new_button: Button
 var fab: Button
 var demos_button: Button
 var demo_runner: TDemoRunner
+var demo_launch: bool = TDemoRunner.can_launch()
+var demo_export_dir: String = ""
 var count_label: Label
 var _header: HBoxContainer
 
@@ -42,7 +44,7 @@ func _init(p_app: TesseraApp = null) -> void:
 	count_label = TUi.label("", TTokens.SECONDARY_TEXT)
 	titles.add_child(count_label)
 	new_button = TUi.button("APP_PROJECTS_NEW", TTokens.PRIMARY_BUTTON, &"plus")
-	if app != null and TDemoRunner.can_run() and not app.modules.demos().is_empty():
+	if app != null and not app.modules.demos().is_empty():
 		demos_button = TUi.button("APP_DEMOS_TITLE", TTokens.SECONDARY_BUTTON, &"play")
 		demos_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		demos_button.pressed.connect(show_demos)
@@ -151,14 +153,29 @@ func show_demos() -> TDemoDialog:
 func play_demo(demo: Dictionary, scene: String) -> bool:
 	if demo_runner == null:
 		demo_runner = TDemoRunner.new(app.service)
-	var template: Dictionary = app.modules.find_template(StringName(demo.get("template", "")))
-	var project: String = demo_runner.prepare(demo, template.get("overlays", []))
+	var overlays: Array = app.modules.find_template(StringName(demo.get("template", ""))).get("overlays", [])
+	if not demo_launch:
+		return export_demo(demo, overlays, scene) != null
+	var project: String = demo_runner.prepare(demo, overlays, scene)
 	if project.is_empty() or not demo_runner.start(project, scene):
 		TToast.show_message(self, tr("APP_DEMOS_FAILED").format({"error": demo_runner.last_error}), TToast.KIND_ERROR)
 		return false
 	TToast.show_message(self, tr("APP_DEMOS_PREPARING").format({"name": String(demo.get("name", ""))}))
 	set_process(true)
 	return true
+
+
+func export_demo(demo: Dictionary, overlays: Array, scene: String) -> TDemoExportedDialog:
+	var parent: String = demo_export_dir if not demo_export_dir.is_empty() else TDemoRunner.shared_dir(app.projects_dir)
+	var project: String = demo_runner.export_to(parent, demo, overlays, scene)
+	if project.is_empty():
+		TToast.show_message(self, tr("APP_DEMOS_FAILED").format({"error": demo_runner.last_error}), TToast.KIND_ERROR)
+		return null
+	app.service.register(project, String(demo.get("name", "")))
+	refresh()
+	var dialog: TDemoExportedDialog = TDemoExportedDialog.new(project)
+	dialog.open(self)
+	return dialog
 
 
 func _process(_delta: float) -> void:

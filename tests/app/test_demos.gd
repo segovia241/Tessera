@@ -42,7 +42,63 @@ func run() -> void:
 	dialog.scene_buttons[0].pressed.emit()
 	check(asked.size() == 1 and asked[0][1] == String((demos[0].scenes as Array)[0].scene), "pressing it asks to play that scene")
 	dialog.free()
+	_test_runner_main_scene(runner, demos, registry)
+	await _test_export_on_devices_that_cannot_launch()
 	TProjectService.delete_dir(base_dir)
+
+
+func _test_runner_main_scene(runner: TDemoRunner, demos: Array[Dictionary], registry: TModuleRegistry) -> void:
+	var demo: Dictionary = demos[0]
+	var overlays: Array = registry.find_template(StringName(demo.get("template", ""))).get("overlays", [])
+	var scene: String = String((demo.scenes as Array)[-1].scene)
+	var project: String = runner.export_to(base_dir.path_join("shared"), demo, overlays, scene)
+	check_eq(project, base_dir.path_join("shared").path_join(TProjectService.folder_name_for(String(demo.name))), "an exported demo is a folder named after it")
+	var cfg: ConfigFile = ConfigFile.new()
+	check_eq(cfg.load(project.path_join("project.godot")), OK, "with a project.godot")
+	check_eq(String(cfg.get_value("application", "run/main_scene", "")), scene, "whose main scene is the chosen map")
+	check(not FileAccess.file_exists(project.path_join(".gdignore")), "and nothing that hides it from Godot")
+	var first: String = String((demo.scenes as Array)[0].scene)
+	runner.export_to(base_dir.path_join("shared"), demo, overlays, first)
+	check_eq(cfg.load(project.path_join("project.godot")), OK, "exporting again reuses the folder")
+	check_eq(String(cfg.get_value("application", "run/main_scene", "")), first, "with the new map as main scene")
+	check(TDemoRunner.shared_dir(base_dir.path_join("fallback")) != "", "there is always a folder to export to")
+
+
+func _test_export_on_devices_that_cannot_launch() -> void:
+	var viewport: SubViewport = SubViewport.new()
+	viewport.size = Vector2i(360, 800)
+	root.add_child(viewport)
+	var app: TesseraApp = (load("res://app/main.tscn") as PackedScene).instantiate() as TesseraApp
+	app.registry_path = base_dir.path_join("app/projects.json")
+	app.settings_path = base_dir.path_join("app/settings.cfg")
+	app.locale_path = base_dir.path_join("app/locale.cfg")
+	app.projects_dir = base_dir.path_join("app/projects")
+	app.manage_window = false
+	viewport.add_child(app)
+	for i: int in 3:
+		await process_frame
+	var screen: TProjectManagerScreen = app.current_screen() as TProjectManagerScreen
+	check(screen.demos_button != null and screen.demos_button.is_visible_in_tree(), "the demos button shows even where demos cannot be launched")
+	screen.demo_launch = false
+	screen.demo_export_dir = base_dir.path_join("device")
+	var demo: Dictionary = app.modules.demos()[0]
+	var scene: String = String((demo.scenes as Array)[0].scene)
+	check(screen.play_demo(demo, scene), "choosing a demo there copies it instead of launching it")
+	for i: int in 3:
+		await process_frame
+	var project: String = base_dir.path_join("device").path_join(TProjectService.folder_name_for(String(demo.name)))
+	check(FileAccess.file_exists(project.path_join("project.godot")), "the demo project is in the export folder")
+	check(not app.service.find_project(project).is_empty(), "and in the list of projects")
+	check(screen.demo_runner.state == TDemoRunner.State.IDLE, "no engine process was started")
+	var shown: Array[Node] = app.overlay.find_children("*", "TDemoExportedDialog", true, false)
+	check(shown.size() == 1, "a dialog tells where the project is")
+	if shown.size() == 1:
+		var exported: TDemoExportedDialog = shown[0] as TDemoExportedDialog
+		check_eq(exported.path_label.text, project, "with its path")
+		var problems: PackedStringArray = TUiFit.problems(exported.panel, Rect2(Vector2.ZERO, Vector2(viewport.size)))
+		check(problems.is_empty(), "and fits a phone screen: %s" % ", ".join(problems))
+	viewport.queue_free()
+	await process_frame
 
 
 func _dependencies(scene_file: String) -> PackedStringArray:
