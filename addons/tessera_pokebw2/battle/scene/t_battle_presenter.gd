@@ -266,8 +266,8 @@ func _play_switch(event: TBattleEvent) -> void:
 		else:
 			await say(_text(&"BATTLE_MSG_SENT_OUT", {"trainer": trainer_name(side), "pokemon": mon.name}), short_message_time)
 	if slot != null:
-		var texture: Texture2D = scene.texture_for(mon, slot.near)
-		slot.show_mon(mon, texture, scene.tint_for(mon, texture))
+		var sheet: TSpeciesSheet = scene.sheet_for(mon, slot.near)
+		slot.show_mon(mon, sheet, scene.tint_for(mon, sheet.texture if sheet != null else null))
 		if event.type != "replace":
 			await effects.switch_in(slot)
 	if event.type == "drag":
@@ -330,8 +330,9 @@ func _play_form(event: TBattleEvent) -> void:
 	var mon: TBattleState.Mon = state.apply(event)
 	var slot: TBattleSlot = _slot(event.actor)
 	if mon != null and slot != null and slot.mon == mon:
-		var texture: Texture2D = scene.texture_for(mon, slot.near)
-		await effects.form_change(slot, texture, scene.tint_for(mon, texture))
+		slot.form_species = ""
+		var sheet: TSpeciesSheet = scene.sheet_for(mon, slot.near)
+		await effects.form_change(slot, sheet, scene.tint_for(mon, sheet.texture if sheet != null else null))
 		if slot.hp_box != null:
 			slot.hp_box.refresh(mon)
 	if event.type == "-transform" and mon != null:
@@ -376,7 +377,7 @@ func _play_volatile(event: TBattleEvent) -> void:
 	match effect:
 		"Dynamax":
 			if slot != null:
-				await effects.dynamax(slot, start)
+				await _play_dynamax(slot, start, event.arg(2) == "Gmax")
 				if slot.hp_box != null and slot.mon != null:
 					slot.hp_box.refresh(slot.mon)
 			await say(_text(&"BATTLE_MSG_DYNAMAX" if start else &"BATTLE_MSG_DYNAMAX_END", {"pokemon": name}))
@@ -385,6 +386,26 @@ func _play_volatile(event: TBattleEvent) -> void:
 				await say(_text(&"BATTLE_MSG_CONFUSED" if start else &"BATTLE_MSG_CONFUSION_END", {"pokemon": name}))
 		"Substitute":
 			await say(_text(&"BATTLE_MSG_SUBSTITUTE" if start else &"BATTLE_MSG_SUBSTITUTE_END", {"pokemon": name}))
+
+
+## Dynamax grows the Pokémon; Gigantamax (`-start|...|Dynamax|Gmax`, Showdown sends no
+## `detailschange`) also shows the `<species>-Gmax` sheet until the Dynamax ends, as NoomEngine does.
+func _play_dynamax(slot: TBattleSlot, start: bool, gigantamax: bool) -> void:
+	var mon: TBattleState.Mon = slot.mon
+	if start and gigantamax and mon != null:
+		var base: String = mon.display_species if not mon.display_species.is_empty() else mon.species
+		if not base.ends_with("-Gmax"):
+			var form: String = base + "-Gmax"
+			var sheet: TSpeciesSheet = scene.sheet_for(mon, slot.near, form)
+			await effects.dynamax(slot, true, sheet, scene.tint_for(mon, sheet.texture if sheet != null else null))
+			slot.form_species = form
+			return
+	if not start and mon != null and not slot.form_species.is_empty():
+		slot.form_species = ""
+		var own: TSpeciesSheet = scene.sheet_for(mon, slot.near)
+		await effects.dynamax(slot, false, own, scene.tint_for(mon, own.texture if own != null else null))
+		return
+	await effects.dynamax(slot, start)
 
 
 func _update_hp(ident: String) -> void:
