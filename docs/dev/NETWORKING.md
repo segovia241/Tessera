@@ -569,6 +569,22 @@ tree, turns off player cameras, builds it, removes its `TesseraPlayer` actors an
 world. Every peer must therefore run the same map scenes, and a game with several maps lists them
 in `shared_maps` on each map's network node.
 
+When the map changes through `TMapTravel` (a warp's fade or a seamless connection), the session
+is not ended. In `_exit_tree`, an online node that leaves while `TMapTravel.switching` or
+`TMapTravel.is_traveling()` unbinds its signals and parks the session, the sync, the transport and a
+`duplicate()` of itself in a static slot (`is_carrying()`); its remote nodes go with the old map. The
+next map's `TesseraNetwork` adopts them in `_ready` (its own fresh session is dropped) or, when that
+map has none, `TesseraMap.build` calls `follow_into(map)`, which adds the parked copy. Once the map
+is built, the adopter calls `_on_started()`: entry points and `sync.set_local(world, map_id, actor)`,
+so the player moves to the new map's room like any map change of `TNetWorldSync`, and
+`session_started` fires again for the new node when its state has arrived (UIs of the new map
+connect to it). `TMapTravel.cancel()` ends a parked session (`drop_carried`).
+
+Seamless connections need the authority to accept a step off a map's edge: the map's `TWorld`
+carries a `TMapEdges` (in its metadata, so it outlives the scene) whose move resolver lets players
+onto free cells of connected maps; `load_map_world` attaches one to the worlds it loads for other
+players' rooms.
+
 Without a UI, the node reads the user arguments after `--` once the map is ready: `--host`,
 `--host=PORT`, `--join=ADDRESS[:PORT]`, `--name=NAME`. Turn off `command_line` to ignore them.
 
@@ -635,7 +651,14 @@ Without a UI, the node reads the user arguments after `--` once the map is ready
   authority resumes the NPC, the client keeps the talk locally), the host's own talks and
   `pause_all` restored offline.
 
-Run with `tests/run.sh test_net_sync test_net_transports test_net_collision test_net_talk`.
+- `tests/net/test_net_map_change.gd`: two real games over ENet on 127.0.0.1. The test hosts on the
+  pokebw2 demo's Petalburg and starts a second Godot process as the guest
+  (`tests/lib/net_map_change_guest.gd`, read through `OS.execute_with_pipe`). They run to opposite
+  routes through seamless connections and back; it checks that the session goes on, the rooms per
+  map, that they do not see each other apart and that the host sees the guest on the cell the guest
+  reports.
+
+Run with `tests/run.sh test_net_sync test_net_transports test_net_collision test_net_talk test_net_map_change`.
 
 ## Limits
 

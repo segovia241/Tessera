@@ -241,7 +241,22 @@ func _map(map_name: String) -> TesseraMap:
 	pad.name = "TouchPad"
 	pad.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_own(map, ui, pad)
+	var net: TesseraNetwork = TesseraNetwork.new()
+	net.name = "Network"
+	net.shared_maps = _shared_maps(map_name)
+	_own(map, map, net)
+	var tags: TesseraNameTags = TesseraNameTags.new()
+	tags.name = "NameTags"
+	_own(map, map, tags)
 	return map
+
+
+func _shared_maps(map_name: String) -> PackedStringArray:
+	var out: PackedStringArray = PackedStringArray()
+	for other: String in MAPS:
+		if other != map_name:
+			out.append(_out.path_join(MAPS_OUT).path_join(other.to_snake_case() + ".tscn"))
+	return out
 
 
 func _border_image(pair: String, metatiles: Dictionary, border: PackedByteArray) -> Image:

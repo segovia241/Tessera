@@ -85,6 +85,7 @@ static func cancel() -> void:
 	arrival = {}
 	origin = {}
 	connection = {}
+	TesseraNetwork.drop_carried()
 	if active != null:
 		active.queue_free()
 		active = null

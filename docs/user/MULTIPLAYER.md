@@ -123,6 +123,10 @@ the side that can open a port.
 - Characters (NPCs) on the map: the host moves them and everybody sees the same.
 - Joining late: you see everybody where they are at that moment.
 - Different maps: players on other maps do not block you; you see them when you enter their map.
+- Changing maps: going through a warp or walking into a connected map keeps you online. The Network
+  node of the new map takes over the session (a map without one gets a copy of the previous map's),
+  so give every map the same **Shared Maps** list. In the pokebw2 demo two players can run off to
+  Route 102 and Route 104 and meet again in Petalburg.
 - Talking to characters: the host stops the character a player talks to and turns it toward that
   player for everybody (see "Talking to characters" in `MAPS_AND_COLLISION.md`). The dialogue
   itself is shown only to the player who talks.

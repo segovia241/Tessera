@@ -8,6 +8,10 @@ extends Node
 ## a map the host cannot load, or no answer in time, ends with session_failed. Node2D markers in
 ## the group "tessera_entry" mark where players may arrive when they come from another map.
 ## Without a UI it reads the command line: --host[=port], --join=address[:port], --name=Player.
+## The session goes on across maps: when the map changes through a warp or a connection
+## (TMapTravel), the online session is handed to the next map's TesseraNetwork, or to a copy of this
+## node when that map has none, which moves the local player to the new map's room and emits
+## session_started again once its state has arrived.
 
 signal status_changed(text: String)
 signal session_started
@@ -67,12 +71,19 @@ var _announced: bool = false
 var _failing: bool = false
 var _pending_failure: String = ""
 var _remote_nodes: Dictionary[int, TesseraActor] = {}
+var _resuming: bool = false
+
+static var _carried: Dictionary = {}
 
 
 func _init() -> void:
 	process_physics_priority = -1
 	session = TNetSession.new()
 	sync = TNetWorldSync.new(session)
+	_bind()
+
+
+func _bind() -> void:
 	sync.map_loader = load_map_world
 	session.started.connect(_on_started)
 	session.ended.connect(_on_ended)
@@ -83,6 +94,92 @@ func _init() -> void:
 	sync.player_despawned.connect(_on_player_despawned)
 	sync.entered_map.connect(_on_entered_map)
 	sync.enter_failed.connect(_on_enter_failed)
+	if transport != null:
+		transport.status_changed.connect(_set_status)
+		transport.peer_created.connect(_on_peer_created)
+
+
+func _unbind() -> void:
+	for pair: Array in [[session.started, _on_started], [session.ended, _on_ended], [session.failed, _on_failed],
+			[session.player_joined, _on_player_joined], [session.player_left, _on_player_left],
+			[sync.player_spawned, _on_player_spawned], [sync.player_despawned, _on_player_despawned],
+			[sync.entered_map, _on_entered_map], [sync.enter_failed, _on_enter_failed]]:
+		var sig: Signal = pair[0]
+		if sig.is_connected(pair[1]):
+			sig.disconnect(pair[1])
+	if transport != null:
+		if transport.status_changed.is_connected(_set_status):
+			transport.status_changed.disconnect(_set_status)
+		if transport.peer_created.is_connected(_on_peer_created):
+			transport.peer_created.disconnect(_on_peer_created)
+
+
+## Whether an online session is waiting for the next map (see TMapTravel).
+static func is_carrying() -> bool:
+	return not _carried.is_empty()
+
+
+## Called when `map_node` is ready: a session carried from the previous map goes on there, in the
+## map's own TesseraNetwork or, when it has none, in a copy of the previous one.
+static func follow_into(map_node: TesseraMap) -> void:
+	if _carried.is_empty() or TesseraNameTags.find_network(map_node) != null:
+		return
+	var copy: TesseraNetwork = _carried.get("copy")
+	_carried.erase("copy")
+	if copy != null:
+		copy.map = null
+		copy.player = null
+		map_node.add_child(copy)
+
+
+static func drop_carried() -> void:
+	var copy: TesseraNetwork = _carried.get("copy")
+	if copy != null:
+		copy.free()
+	var session_left: TNetSession = _carried.get("session")
+	if session_left != null and session_left.is_active():
+		session_left.leave(TNetSession.REASON_LEFT)
+	var t: TNetTransport = _carried.get("transport")
+	if t != null:
+		t.close()
+	_carried = {}
+
+
+func _carry() -> void:
+	_unbind()
+	_free_remote_nodes()
+	var copy: TesseraNetwork = duplicate() as TesseraNetwork
+	_carried = {"session": session, "sync": sync, "transport": transport, "port_mapper": port_mapper,
+		"hosting": _hosting, "copy": copy}
+	transport = null
+	session = TNetSession.new()
+	sync = TNetWorldSync.new(session)
+
+
+func _adopt() -> void:
+	_unbind()
+	var copy: TesseraNetwork = _carried.get("copy")
+	if copy != null:
+		copy.free()
+	session = _carried["session"]
+	sync = _carried["sync"]
+	transport = _carried["transport"]
+	port_mapper = _carried["port_mapper"]
+	_hosting = _carried["hosting"]
+	_carried = {}
+	_announced = false
+	_bind()
+	_resuming = true
+	if map.world != null:
+		_resume()
+	else:
+		map.map_ready.connect(_resume, CONNECT_ONE_SHOT)
+
+
+func _resume() -> void:
+	_resuming = false
+	if session.is_active():
+		_on_started()
 
 
 func _ready() -> void:
@@ -91,6 +188,9 @@ func _ready() -> void:
 		while node != null and not (node is TesseraMap):
 			node = node.get_parent()
 		map = node as TesseraMap
+	if is_carrying() and map != null:
+		_adopt()
+		return
 	if command_line and map != null:
 		if map.world != null:
 			_start_from_command_line.call_deferred()
@@ -99,6 +199,9 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	if is_online() and (TMapTravel.switching or TMapTravel.is_traveling()):
+		_carry()
+		return
 	leave()
 
 
@@ -268,6 +371,8 @@ func load_map_world(p_map_id: String) -> TWorld:
 		if node is TesseraPlayer:
 			(node as TesseraPlayer).camera_follow = false
 	loaded.build()
+	if not loaded.get_properties().connections.is_empty():
+		TMapEdges.for_map(loaded).attach(loaded.world)
 	for p: TesseraPlayer in loaded.get_players():
 		if p.actor != null:
 			loaded.world.remove_actor(p.actor.id)

@@ -113,8 +113,8 @@ func build() -> void:
 		neighbors = TMapNeighbors.new()
 		add_child(neighbors, false, Node.INTERNAL_MODE_FRONT)
 		neighbors.setup(self)
+		neighbors.edges.attach(world)
 		neighbors.changed.connect(_refresh_cameras)
-		world.register_move_resolver(_walk_off_edge)
 	var allow_running: bool = get_properties().allow_running
 	for player: TesseraPlayer in _players:
 		player.map_allows_running = allow_running
@@ -122,6 +122,8 @@ func build() -> void:
 		TSave.map_started(self)
 		TMapMusic.play_for(self)
 	map_ready.emit()
+	if is_inside_tree():
+		TesseraNetwork.follow_into(self)
 
 
 func find_warp(warp_name: StringName) -> TesseraWarp:
@@ -168,15 +170,6 @@ func _check_warp(actor: TActor) -> void:
 		_cross(actor)
 		return
 	_take_warp(actor, warps.should_travel(actor), actor.cell)
-
-
-func _walk_off_edge(_world: TWorld, actor: TActor, _dir: int, dest: Vector2i, flags: int) -> int:
-	if flags & TCollision.OUT_OF_BOUNDS == 0 or not actor.is_player or neighbors == null:
-		return flags
-	var span: TMapNeighbors.Span = neighbors.span_at(dest)
-	if span == null or span.grid.is_blocked(span.to_neighbor(dest)):
-		return flags
-	return TCollision.NONE
 
 
 func _cross(actor: TActor) -> void:

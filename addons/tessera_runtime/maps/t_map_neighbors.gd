@@ -54,7 +54,10 @@ static var _grids: Dictionary[String, TMapGrid] = {}
 
 var map: TesseraMap
 var stream: TMapStream
-var spans: Array[Span] = []
+var edges: TMapEdges = TMapEdges.new()
+var spans: Array[Span]:
+	get:
+		return edges.spans
 
 var _jobs: Array[Job] = []
 var _own_task: int = -1
@@ -121,10 +124,7 @@ func is_ready() -> bool:
 
 
 func span_at(cell: Vector2i) -> Span:
-	for s: Span in spans:
-		if s.rect.has_point(cell):
-			return s
-	return null
+	return edges.span_at(cell)
 
 
 ## Never waits for a worker here: a scene loading on a worker may need the main thread, so waiting
@@ -224,25 +224,8 @@ func _process(_delta: float) -> void:
 
 func _attach(job: Job) -> void:
 	var c: TMapConnection = job.connection
-	var s: Span = Span.new()
-	s.map = c.map
-	s.side = c.side
-	s.grid = job.grid
+	var s: Span = TMapEdges.make_span(map.grid.rect, c, job.grid)
 	s.packed = job.packed
-	var own: Rect2i = map.grid.rect
-	var size: Vector2i = s.grid.rect.size
-	var at: Vector2i = Vector2i.ZERO
-	match c.side:
-		TDir.RIGHT:
-			at = Vector2i(own.end.x, own.position.y + c.offset)
-		TDir.LEFT:
-			at = Vector2i(own.position.x - size.x, own.position.y + c.offset)
-		TDir.UP:
-			at = Vector2i(own.position.x + c.offset, own.position.y - size.y)
-		_:
-			at = Vector2i(own.position.x + c.offset, own.end.y)
-	s.origin = at - s.grid.rect.position
-	s.rect = Rect2i(at, size)
 	spans.append(s)
 	if stream.has_view(c.map):
 		stream.place(c.map, s.origin, map.get_tile_size())
