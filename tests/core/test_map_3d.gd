@@ -17,6 +17,11 @@ func run() -> void:
 	check(g.is_blocked(Vector2i(3, 2)), "the cell under a collision shape is blocked")
 	check(g.is_blocked(Vector2i(4, 2)), "a wide shape blocks every cell it covers")
 	check(not g.is_blocked(Vector2i(3, 3)), "cells outside the shape stay free")
+	check_eq(map.height_at(Vector2i(3, 2)), 1.0, "an obstacle keeps the ground under it")
+	check(g.is_water(Vector2i(1, 3)), "a tag in square brackets gives the behavior")
+	check_eq(g.elevation_at(Vector2i(4, 0)), TMapGrid.ELEVATION_TRANSITION, "a ramp joins two levels")
+	check_eq(map.height_at(Vector2i(4, 0)), 1.5, "and stands halfway up")
+	check_eq(TesseraMap3D.item_tags("Lake edge N [water ramp]"), PackedStringArray(["water", "ramp"]), "tags are read from the brackets")
 	var player: TesseraActor3D = map.get_players()[0]
 	check_eq(player.actor.cell, Vector2i(0, 1), "the actor starts on the cell under it")
 	check(player.position.is_equal_approx(Vector3(0.5, 1.0, 1.5)), "and is snapped to its center on the floor")
@@ -26,8 +31,20 @@ func run() -> void:
 		map.tick()
 	check_eq(player.actor.cell, Vector2i(1, 1), "the step lands on the next cell")
 	check(player.position.is_equal_approx(Vector3(1.5, 1.0, 1.5)), "and the view follows it")
-	map.world.place_actor(player.actor, Vector2i(4, 0), TDir.RIGHT)
-	check(map.world.try_step(player.actor, TDir.RIGHT, TMotion.WALK) != TCollision.NONE, "a cliff blocks the step up")
+	map.world.place_actor(player.actor, Vector2i(5, 1), TDir.UP)
+	check(map.world.try_step(player.actor, TDir.UP, TMotion.WALK) != TCollision.NONE, "a cliff blocks the step up")
+	map.world.place_actor(player.actor, Vector2i(3, 0), TDir.RIGHT)
+	check_eq(map.world.try_step(player.actor, TDir.RIGHT, TMotion.WALK), TCollision.NONE, "the ramp can be walked onto")
+	for i: int in 20:
+		map.tick()
+	check(is_equal_approx(player.position.y, 1.5), "halfway up the ramp")
+	check_eq(map.world.try_step(player.actor, TDir.RIGHT, TMotion.WALK), TCollision.NONE, "and leads to the upper level")
+	for i: int in 8:
+		map.tick()
+	check(player.position.y > 1.5 and player.position.y < 2.0, "the view climbs smoothly")
+	for i: int in 12:
+		map.tick()
+	check_eq(player.actor.elevation, 4, "the player ends on the upper level")
 	map.queue_free()
 	await process_frame
 
@@ -55,6 +72,12 @@ func _make_map() -> TesseraMap3D:
 	lib.create_item(1)
 	lib.set_item_name(1, "tall_grass")
 	lib.set_item_mesh(1, _block(0.4))
+	lib.create_item(3)
+	lib.set_item_name(3, "Pond [water]")
+	lib.set_item_mesh(3, _block(1.0))
+	lib.create_item(4)
+	lib.set_item_name(4, "Stairs [ramp]")
+	lib.set_item_mesh(4, _block(1.0))
 	var shape := BoxShape3D.new()
 	shape.size = Vector3(2.0, 1.0, 1.0)
 	lib.create_item(2)
@@ -73,6 +96,8 @@ func _make_map() -> TesseraMap3D:
 	gm.set_cell_item(Vector3i(5, 1, 0), 0)
 	gm.set_cell_item(Vector3i(2, 1, 1), 1)
 	gm.set_cell_item(Vector3i(3, 1, 2), 2)
+	gm.set_cell_item(Vector3i(1, 0, 3), 3)
+	gm.set_cell_item(Vector3i(4, 1, 0), 4)
 	var player := TesseraActor3D.new()
 	player.is_player = true
 	player.position = Vector3(0.5, 1.0, 1.5)

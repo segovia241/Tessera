@@ -2,12 +2,16 @@
 class_name TesseraMap3D
 extends Node3D
 ## A grid map drawn in 3D with a GridMap, in the style of the DS games. Each GridMap column (x, z) is
-## one map cell and its highest item decides it. An item as tall as the cell is ground: characters
-## stand on its top. A shorter item, like tall grass, is something they stand in, at the bottom of its
-## level. Each level above floor_height raises the elevation by one, so cliffs block like elevation
-## changes. Cells under an item's collision shapes are blocked. An item named after a behavior
-## (tall_grass, water...) gives its cell that behavior. TesseraActor3D nodes below this node are
-## registered when the map starts.
+## one map cell. Paint it tile by tile, like a 2D tile map:
+## - Ground: its highest item without collision shapes. An item as tall as the cell is floor and
+##   characters stand on its top; a shorter one, like a layer of tall grass, is stood in. Each level
+##   above floor_height raises the elevation by one, so cliffs block like elevation changes.
+## - Obstacles: items with collision shapes block every cell their shapes cover and leave the ground
+##   under them as it was.
+## - Tags: text in square brackets in the item name, or the whole name without brackets. A behavior name (tall_grass, water, ice,
+##   ledge_down...) gives the cell that behavior, and "ramp" makes the cell a slope that joins the level
+##   below with the level above. Example: "Pond [water]", "Stairs [ramp]".
+## TesseraActor3D nodes below this node are registered when the map starts.
 
 signal map_ready
 
@@ -25,12 +29,12 @@ signal map_ready
 @export_group("Camera")
 ## Create a camera that follows the first player.
 @export var camera_follow: bool = true
-## Vertical field of view in degrees. The DS games use a narrow lens.
-@export_range(5.0, 90.0) var camera_fov: float = 30.0
-## Downward tilt of the camera in degrees.
-@export_range(10.0, 89.0) var camera_pitch: float = 42.0
-## Distance from the player to the camera, in cells.
-@export_range(2.0, 60.0) var camera_distance: float = 15.0
+## Vertical field of view in degrees. The default is the BW2 field camera.
+@export_range(5.0, 90.0) var camera_fov: float = 40.0
+## Downward tilt of the camera in degrees. The default is the BW2 field camera.
+@export_range(10.0, 89.0) var camera_pitch: float = 53.2
+## Distance from the player to the camera, in cells. The default is the BW2 field camera.
+@export_range(2.0, 60.0) var camera_distance: float = 14.8
 
 var grid: TMapGrid
 var world: TWorld
@@ -106,19 +110,45 @@ func build_grid() -> TMapGrid:
 		var i: int = g.index_of(c)
 		if not lib.get_item_shapes(item).is_empty():
 			_mark_shapes(g, blocked, gm, cell, item)
+			continue
 		if cell.y < top_level[i]:
 			continue
 		top_level[i] = cell.y
 		var mesh: Mesh = lib.get_item_mesh(item)
 		var top: float = mesh.get_aabb().end.y if mesh != null else 0.0
-		_heights[i] = cell.y * unit.y + (top if top >= unit.y * 0.95 else 0.0)
-		var behavior: int = TBehavior.from_value(lib.get_item_name(item))
+		var behavior: int = TBehavior.NORMAL
+		var ramp: bool = false
+		for tag: String in item_tags(lib.get_item_name(item)):
+			if tag == "ramp":
+				ramp = true
+			elif TBehavior.from_value(tag) != TBehavior.NORMAL:
+				behavior = TBehavior.from_value(tag)
+		if ramp:
+			_heights[i] = (cell.y + 0.5) * unit.y
+			g.set_cell(c, false, TMapGrid.ELEVATION_TRANSITION, behavior)
+			continue
+		_heights[i] = cell.y * unit.y + (unit.y if top >= unit.y * 0.95 else 0.0)
 		g.set_cell(c, false, _elevation_for_height(_heights[i] / unit.y), behavior)
 	for i: int in blocked.size():
 		if blocked[i] != 0:
 			var c := Vector2i(i % area.size.x, i / area.size.x) + area.position
 			g.set_cell(c, true, g.elevation_at(c), g.behavior_at(c))
 	return g
+
+
+static func item_tags(item_name: String) -> PackedStringArray:
+	var out := PackedStringArray()
+	var from: int = item_name.find("[")
+	while from >= 0:
+		var to: int = item_name.find("]", from)
+		if to < 0:
+			break
+		for tag: String in item_name.substr(from + 1, to - from - 1).split(" ", false):
+			out.append(tag.to_lower())
+		from = item_name.find("[", to)
+	if out.is_empty() and not item_name.contains("["):
+		out.append(item_name.strip_edges().to_lower())
+	return out
 
 
 func height_at(cell: Vector2i) -> float:
@@ -141,8 +171,15 @@ func pixel_to_local(pixel: Vector2i, size: Vector2i) -> Vector3:
 	var t: float = grid.tile_size
 	var x: float = (pixel.x / t + size.x * 0.5) * unit.x
 	var z: float = (pixel.y / t + 0.5) * unit.z
-	var near := Vector2i(floori(pixel.x / t + 0.5), floori(pixel.y / t + 0.5))
-	return Vector3(x, height_at(near), z)
+	var fx: float = pixel.x / t
+	var fz: float = pixel.y / t
+	var base := Vector2i(floori(fx), floori(fz))
+	var h: float = height_at(base)
+	if fx > base.x:
+		h = lerpf(h, height_at(base + Vector2i.RIGHT), fx - base.x)
+	elif fz > base.y:
+		h = lerpf(h, height_at(base + Vector2i.DOWN), fz - base.y)
+	return Vector3(x, h, z)
 
 
 func register_actor_node(node: TesseraActor3D) -> TActor:
