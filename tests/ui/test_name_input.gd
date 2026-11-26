@@ -4,7 +4,7 @@ const MODULE_BOOT: String = "res://addons/tessera_pokebw2/screens/name_input/tes
 const MODULE_SCENE: String = "res://addons/tessera_pokebw2/screens/name_input/bw2_name_input_screen.tscn"
 const GENERIC_SCENE: String = "res://addons/tessera_runtime/screens/name_input/name_input_screen.tscn"
 const SCRIPT: String = "res://addons/tessera_runtime/screens/name_input/t_name_input_screen.gd"
-const BOX_ICON: String = "res://templates/pokebw2/assets/bw2/ui/name_input/icon_box.png"
+const BOX_ICON: String = "res://addons/tessera_pokebw2/art/bw2/ui/name_input/icon_box.png"
 
 var results: Array = []
 var closed_count: int = 0

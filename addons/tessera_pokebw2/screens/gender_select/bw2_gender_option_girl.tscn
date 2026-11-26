@@ -1,8 +1,8 @@
 [gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://addons/tessera_runtime/screens/gender_select/t_gender_select_option.gd" id="1"]
-[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/gender_select/band_girl_b2.png" id="2"]
-[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/gender_select/band_girl_dim_b2.png" id="3"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/gender_select/band_girl_b2.png" id="2"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/gender_select/band_girl_dim_b2.png" id="3"]
 [ext_resource type="AnimationLibrary" path="res://addons/tessera_pokebw2/screens/gender_select/bw2_gender_option_girl_animations.tres" id="4"]
 
 [node name="Bw2GenderOptionGirl" type="Control" node_paths=PackedStringArray("picture_rect", "dim_picture_rect", "button", "animation_player")]

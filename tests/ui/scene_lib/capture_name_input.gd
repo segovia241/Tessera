@@ -7,7 +7,7 @@ extends SceneTree
 
 const PLAIN_NAME: String = "res://addons/tessera_runtime/screens/name_input/name_input_screen.tscn"
 const PLAIN_GENDER: String = "res://addons/tessera_runtime/screens/gender_select/gender_select_screen.tscn"
-const BOX_ICON: String = "res://templates/pokebw2/assets/bw2/ui/name_input/icon_box.png"
+const BOX_ICON: String = "res://addons/tessera_pokebw2/art/bw2/ui/name_input/icon_box.png"
 
 var out: String = ""
 

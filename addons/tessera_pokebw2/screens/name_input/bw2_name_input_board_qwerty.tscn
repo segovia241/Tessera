@@ -3,8 +3,8 @@
 [ext_resource type="Script" path="res://addons/tessera_runtime/screens/name_input/t_name_input_board.gd" id="1"]
 [ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/name_input/bw2_name_input_key.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/name_input/bw2_name_input_button.tscn" id="3"]
-[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/name_input/frame_qwerty.png" id="4"]
-[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/name_input/enter_arrow.png" id="5"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/name_input/frame_qwerty.png" id="4"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/name_input/enter_arrow.png" id="5"]
 
 [node name="Bw2NameInputBoardQwerty" type="Control" node_paths=PackedStringArray("rows", "special_keys", "sliding")]
 layout_mode = 3

@@ -4,7 +4,7 @@ extends RefCounted
 ## characteristic, the Judge's rating of an IV, dates, and the B2W2 descriptions of moves and
 ## abilities (`texts_<language>.json` in `TEXT_DIRS`, English when the language has no file).
 
-const TEXT_DIRS: PackedStringArray = ["res://assets/bw2/ui/summary", "res://templates/pokebw2/assets/bw2/ui/summary"]
+const TEXT_DIRS: PackedStringArray = ["res://assets/bw2/ui/summary", "res://addons/tessera_pokebw2/art/bw2/ui/summary"]
 const STAT_KEYS: Dictionary[String, String] = {"hp": "POKEMON_STAT_HP", "atk": "BATTLE_STAT_ATK", "def": "BATTLE_STAT_DEF",
 	"spa": "BATTLE_STAT_SPA", "spd": "BATTLE_STAT_SPD", "spe": "BATTLE_STAT_SPE"}
 const JUDGE_KEYS: PackedStringArray = ["POKEMON_JUDGE_0", "POKEMON_JUDGE_1", "POKEMON_JUDGE_2", "POKEMON_JUDGE_3",

@@ -1,8 +1,8 @@
 [gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://addons/tessera_runtime/screens/name_input/t_name_input_key.gd" id="1"]
-[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/name_input/button.png" id="2"]
-[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/name_input/button_lit.png" id="3"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/name_input/button.png" id="2"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/name_input/button_lit.png" id="3"]
 
 [node name="Bw2NameInputTab" type="TextureButton" node_paths=PackedStringArray("label", "lit")]
 custom_minimum_size = Vector2(48, 48)

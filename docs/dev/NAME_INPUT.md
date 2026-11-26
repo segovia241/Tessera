@@ -160,7 +160,7 @@ them). It forces a draw before reading the window, so it works in a locked sessi
 
 ## Art credits
 
-`templates/pokebw2/assets/bw2/ui/name_input/`:
+`addons/tessera_pokebw2/art/bw2/ui/name_input/`:
 
 | Files | Source |
 |---|---|
@@ -172,7 +172,7 @@ them). It forces a draw before reading the window, so it works in a locked sessi
 The H.G09 sheet was also the reference for the layout of both boards; it should be listed in the
 project's credits.
 
-`templates/pokebw2/assets/bw2/ui/gender_select/`:
+`addons/tessera_pokebw2/art/bw2/ui/gender_select/`:
 
 | Files | Source |
 |---|---|

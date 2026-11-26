@@ -3,8 +3,8 @@
 [ext_resource type="Theme" path="res://addons/tessera_pokebw2/party/ui/party_theme.tres" id="1"]
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/summary/t_summary_types.gd" id="2"]
 [ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/party/ui/type_badge.tscn" id="3"]
-[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/row_label.png" id="4"]
-[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/row_value.png" id="5"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/summary/row_label.png" id="4"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/summary/row_value.png" id="5"]
 
 [node name="SummaryTypes" type="Control" node_paths=PackedStringArray("row")]
 layout_mode = 0
