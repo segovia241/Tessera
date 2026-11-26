@@ -100,6 +100,22 @@ build. `TGameBoot.booted()` lists what ran.
   (cries), created at run time when the layout lacks them; `set_volume(bus, 0..1)`, `volume(bus)`.
   Every player node sets `bus` to one of them.
 
+## Art and created projects
+
+A project created by Tessera gets `templates/game_base` (and a module's template) copied to its
+root and the addons copied to `addons/`. So a path under `res://templates/...` exists in this
+repository but not in a created project. Art that a screen or any addon file references by path
+lives inside the addon (`addons/tessera_pokebw2/art/...`), never under `templates/`. Game content
+looked up at run time (Pokémon sheets, item icons, message frames) may stay in the template only
+when the code searches both `res://assets/...` and `res://templates/<module>/assets/...`.
+
+- `tests/app/test_addon_paths.gd` fails when an addon line names `res://templates/` without the
+  `res://assets/` alternative.
+- `tools/check_project_screens.sh` creates a Pokémon project as Tessera does (in
+  `~/.cache/tessera_tests/project_check/`), imports it, and opens every registered screen inside it,
+  failing on any error (a missing image shows as "Resource file not found"). Run it after adding a
+  screen.
+
 ## Fonts
 
 Pixel fonts for Pokémon screens, in `addons/tessera_pokebw2/fonts/`. They are the TrueType fonts
