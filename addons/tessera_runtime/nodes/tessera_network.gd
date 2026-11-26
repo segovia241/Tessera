@@ -63,6 +63,7 @@ const APPEARANCE_EXTENSIONS: PackedStringArray = ["png", "webp", "jpg", "jpeg", 
 
 var session: TNetSession
 var sync: TNetWorldSync
+var followers: TNetFollowers
 var transport: TNetTransport
 var port_mapper: TNetPortMapper
 var last_reason: String = ""
@@ -72,6 +73,7 @@ var _announced: bool = false
 var _failing: bool = false
 var _pending_failure: String = ""
 var _remote_nodes: Dictionary[int, TesseraActor] = {}
+var _remote_lines: Dictionary[int, TFollowers] = {}
 
 static var _carried: Dictionary = {}
 static var _worn: String = ""
@@ -81,6 +83,7 @@ func _init() -> void:
 	process_physics_priority = -1
 	session = TNetSession.new()
 	sync = TNetWorldSync.new(session)
+	followers = TNetFollowers.new(session)
 	_bind()
 
 
@@ -95,6 +98,7 @@ func _bind() -> void:
 	sync.player_despawned.connect(_on_player_despawned)
 	sync.entered_map.connect(_on_entered_map)
 	sync.enter_failed.connect(_on_enter_failed)
+	followers.looks_changed.connect(_on_looks_changed)
 	if transport != null:
 		transport.status_changed.connect(_set_status)
 		transport.peer_created.connect(_on_peer_created)
@@ -104,7 +108,8 @@ func _unbind() -> void:
 	for pair: Array in [[session.started, _on_started], [session.ended, _on_ended], [session.failed, _on_failed],
 			[session.player_joined, _on_player_joined], [session.player_left, _on_player_left],
 			[sync.player_spawned, _on_player_spawned], [sync.player_despawned, _on_player_despawned],
-			[sync.entered_map, _on_entered_map], [sync.enter_failed, _on_enter_failed]]:
+			[sync.entered_map, _on_entered_map], [sync.enter_failed, _on_enter_failed],
+			[followers.looks_changed, _on_looks_changed]]:
 		var sig: Signal = pair[0]
 		if sig.is_connected(pair[1]):
 			sig.disconnect(pair[1])
@@ -143,6 +148,9 @@ static func drop_carried() -> void:
 	var t: TNetTransport = _carried.get("transport")
 	if t != null:
 		t.close()
+	var carried_followers: TNetFollowers = _carried.get("followers")
+	if carried_followers != null:
+		carried_followers.dispose()
 	_carried = {}
 
 
@@ -151,10 +159,11 @@ func _carry() -> void:
 	_free_remote_nodes()
 	var copy: TesseraNetwork = duplicate() as TesseraNetwork
 	_carried = {"session": session, "sync": sync, "transport": transport, "port_mapper": port_mapper,
-		"hosting": _hosting, "copy": copy}
+		"hosting": _hosting, "copy": copy, "followers": followers}
 	transport = null
 	session = TNetSession.new()
 	sync = TNetWorldSync.new(session)
+	followers = TNetFollowers.new(session)
 
 
 func _adopt() -> void:
@@ -162,8 +171,10 @@ func _adopt() -> void:
 	var copy: TesseraNetwork = _carried.get("copy")
 	if copy != null:
 		copy.free()
+	followers.dispose()
 	session = _carried["session"]
 	sync = _carried["sync"]
+	followers = _carried["followers"]
 	transport = _carried["transport"]
 	port_mapper = _carried["port_mapper"]
 	_hosting = _carried["hosting"]
@@ -212,6 +223,8 @@ func _physics_process(_delta: float) -> void:
 	if session.is_active():
 		session.poll()
 		sync.pre_tick()
+		if session.is_online():
+			followers.set_local(_local_looks())
 	if not _pending_failure.is_empty():
 		var reason: String = _pending_failure
 		_pending_failure = ""
@@ -462,6 +475,7 @@ func _on_started() -> void:
 	if map == null or map.world == null:
 		return
 	var p: TesseraPlayer = _local_player()
+	followers.resend()
 	sync.set_entry_points(map_id(), entry_cells(map))
 	sync.set_local(map.world, map_id(), p.actor if p != null else null)
 
@@ -540,6 +554,9 @@ func _on_player_spawned(peer_id: int, actor: TActor, world: TWorld) -> void:
 		parent.move_child(node, before.get_index())
 	map.attach_actor_node(node, actor)
 	_remote_nodes[peer_id] = node
+	var line: TFollowers = TFollowers.attach_remote(map, node, peer_id, followers.looks_of(peer_id))
+	if line != null:
+		_remote_lines[peer_id] = line
 	remote_player_spawned.emit(peer_id, node)
 
 
@@ -548,9 +565,30 @@ func _on_player_despawned(peer_id: int, _actor: TActor, _world: TWorld) -> void:
 	if node == null:
 		return
 	_remote_nodes.erase(peer_id)
+	var line: TFollowers = _remote_lines.get(peer_id)
+	_remote_lines.erase(peer_id)
+	if line != null and is_instance_valid(line):
+		line.dispose()
 	map.detach_actor_node(node)
 	node.queue_free()
 	remote_player_despawned.emit(peer_id)
+
+
+## The line of followers shown behind another player, or null.
+func remote_followers(peer_id: int) -> TFollowers:
+	var line: TFollowers = _remote_lines.get(peer_id)
+	return line if line != null and is_instance_valid(line) else null
+
+
+func _local_looks() -> Array[Dictionary]:
+	var line: TFollowers = TFollowers.of(map)
+	return line.looks() if line != null else []
+
+
+func _on_looks_changed(peer_id: int) -> void:
+	var line: TFollowers = remote_followers(peer_id)
+	if line != null:
+		line.set_looks(followers.looks_of(peer_id))
 
 
 func _free_remote_nodes() -> void:

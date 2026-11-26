@@ -33,7 +33,7 @@ static var season: Season = Season.SPRING
 @export var allow_fly_from: bool = false
 ## Where flying to this place lands.
 @export var fly_landing: Vector2i = Vector2i.ZERO
-## The party Pokémon and a companion follow the player here.
+## The party Pokémon follow the player here (the companion depends on Allow Followers only).
 @export var party_followers: bool = true
 ## Location marks for evolutions: "Magnetic", "MossRock", "IceRock" (B2W2's evolution zones).
 @export var evolution_flags: PackedStringArray = PackedStringArray()

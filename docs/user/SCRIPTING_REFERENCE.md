@@ -106,6 +106,10 @@ Variables wrap at 16 bits: 65535 + 1 is 0.
 | `approachplayer` | CHARACTER[, SPEED] | yes | Tessera: walks next to the player and looks at them. Does not wait |
 | `faceobject` | A, B | yes | Tessera: A looks at B |
 | `faceeachother` | A, B | yes | Tessera: they look at each other |
+| `actorpairset` (`ActorPairSet`) | CHARACTER[, PERSISTENT[, TRAINER]] | yes | The character becomes the companion and follows the player from where it stands. PERSISTENT (`TRUE` by default) keeps it after a warp. TRAINER names who battles at the player's side. Fails when a companion already follows (`docs/user/FOLLOWERS.md`) |
+| `actorpairend` (`ActorPairEnd`) | [DIR_X] | yes | The companion stops following and stays where it is, looking that way and standing still; without a direction it moves again as before it followed |
+| `actorpairsetmoveenable` (`ActorPairSetMoveEnable`) | TRUE or FALSE | yes | FALSE: the companion stands still (for a cutscene); TRUE: it catches up |
+| `actorpairgettrid` (`ActorPairGetTrID`) | [VAR] | yes | Puts the companion's trainer in VAR (`VAR_RESULT`): its number, or the value of its constant; 0 without a companion or for a name that is no constant |
 | `emote` | CHARACTER, EMOTE_X[, WAIT] | stub | Emotion bubble |
 
 ### Movement steps

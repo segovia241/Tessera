@@ -106,7 +106,8 @@ Counters `packets_sent`, `packets_received`, `bytes_sent`, `bytes_received` coun
 |---|---|
 | 0 | `TNetSession` (handshake follow-up, player list, pings) |
 | 1 | `TNetWorldSync` |
-| 2..31 | reserved for the runtime |
+| 2 | `TNetFollowers` (the followers each player has, `docs/dev/FOLLOWERS.md`) |
+| 3..31 | reserved for the runtime |
 | 32..255 | modules (`CHANNEL_CUSTOM_START = 32`) |
 
 `register_channel(id, handler)` binds `handler(from_peer: int, packet: PackedByteArray)`; the

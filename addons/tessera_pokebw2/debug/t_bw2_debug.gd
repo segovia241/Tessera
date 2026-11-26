@@ -10,12 +10,14 @@ const PARTY: StringName = &"pokebw2.party"
 const BAG: StringName = &"pokebw2.bag"
 const MONEY: StringName = &"pokebw2.money"
 const HEAL: StringName = &"pokebw2.heal"
+const FOLLOWERS: StringName = &"pokebw2.followers"
+const FOLLOWERS_ORDER: int = 240
 const PARTY_ORDER: int = 200
 const BAG_ORDER: int = 210
 const MONEY_ORDER: int = 220
 const HEAL_ORDER: int = 230
 const SURF: StringName = &"pokebw2.surf"
-const SURF_ORDER: int = 240
+const SURF_ORDER: int = 250
 const NEW_LEVEL: int = 50
 const LETTER_SPLIT: int = 40
 const QUANTITIES: PackedInt32Array = [1, 10, 99]
@@ -35,6 +37,8 @@ static func register() -> void:
 	TDebugMenu.register(HEAL, "DEBUG_BW2_HEAL_ALL", SECTION, heal_all, HEAL_ORDER)
 	var surf: TDebugMenu.Entry = TDebugMenu.register(SURF, "DEBUG_BW2_SURF", SECTION, toggle_surf, SURF_ORDER)
 	surf.status = surf_status
+	var followers: TDebugMenu.Entry = TDebugMenu.register_menu(FOLLOWERS, "DEBUG_BW2_FOLLOWERS", SECTION, follower_entries, FOLLOWERS_ORDER)
+	followers.status = follower_status
 	register_samples()
 
 
@@ -557,6 +561,22 @@ static func clear_bag() -> String:
 	bag.clear()
 	bag.set_money(money)
 	return text("DEBUG_BW2_BAG_CLEARED")
+
+
+static func follower_status() -> String:
+	return str(TBw2Followers.count())
+
+
+static func follower_entries() -> Array[TDebugMenu.Entry]:
+	var list: Array[TDebugMenu.Entry] = []
+	for n: int in range(0, TBw2Followers.MAX_COUNT + 1):
+		list.append(TDebugMenu.make("DEBUG_BW2_FOLLOWERS_SET", set_followers.bind(n), {"count": n}))
+	return list
+
+
+static func set_followers(n: int) -> String:
+	TBw2Followers.set_count(n)
+	return text("DEBUG_BW2_FOLLOWERS_DONE", {"count": n})
 
 
 static func money_entries() -> Array[TDebugMenu.Entry]:

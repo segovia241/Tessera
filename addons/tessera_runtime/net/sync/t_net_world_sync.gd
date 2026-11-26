@@ -647,7 +647,7 @@ func _on_packet(from: int, packet: PackedByteArray) -> void:
 		MSG_ACTOR_STEP:
 			if not _waiting and packet.size() >= SIZE_STEP:
 				var actor: TActor = _world.get_actor(packet.decode_u32(2))
-				if actor != null and actor != _local_actor and not _is_remote(actor):
+				if actor != null and actor != _local_actor and not _is_remote(actor) and not actor.follower:
 					_apply_step(_world, actor, packet)
 		MSG_REJECT:
 			if not _waiting and packet.size() >= SIZE_REJECT:
@@ -760,7 +760,7 @@ func _on_snapshot(packet: PackedByteArray) -> void:
 		var af: int = b.get_u8()
 		var astate: int = b.get_u8()
 		var a: TActor = _world.get_actor(id)
-		if a != null and a != _local_actor and not _is_remote(a):
+		if a != null and a != _local_actor and not _is_remote(a) and not a.follower:
 			_world.place_actor(a, ac, af)
 			_apply_state(_world, a, astate)
 	if replicate_npcs:
@@ -978,7 +978,7 @@ func _send_snapshot(peer: int, room: Room) -> void:
 	var npcs: Array[TActor] = []
 	if replicate_npcs:
 		for a: TActor in room.world.get_actors():
-			if not room.owners.has(a.id) and not a.removed:
+			if not room.owners.has(a.id) and not a.removed and not a.follower:
 				npcs.append(a)
 	b.put_u16(npcs.size())
 	for a: TActor in npcs:
@@ -1139,7 +1139,7 @@ func _send_reject(peer: int, actor: TActor, seq: int, flags: int) -> void:
 
 func _on_room_step(actor: TActor, from: Vector2i, dir: int, speed: int, room: Room) -> void:
 	var owner: int = room.owners.get(actor.id, 0)
-	if owner == 0 and not replicate_npcs:
+	if owner == 0 and (not replicate_npcs or actor.follower):
 		return
 	_step_buf[1] = MSG_STEP if owner > 0 else MSG_ACTOR_STEP
 	_step_buf.encode_u32(2, owner if owner > 0 else actor.id)
@@ -1153,7 +1153,7 @@ func _on_room_step(actor: TActor, from: Vector2i, dir: int, speed: int, room: Ro
 
 func _on_room_turn(actor: TActor, dir: int, room: Room) -> void:
 	var owner: int = room.owners.get(actor.id, 0)
-	if owner == 0 and not replicate_npcs:
+	if owner == 0 and (not replicate_npcs or actor.follower):
 		return
 	_face_buf[2] = PLACE_PLAYER if owner > 0 else PLACE_ACTOR
 	_face_buf.encode_u32(3, owner if owner > 0 else actor.id)
@@ -1218,6 +1218,10 @@ func _send_talk(op: int, actor_id: int) -> void:
 
 func _on_talk_request(talk: TTalkSession, begin: bool) -> void:
 	if talk.talker != _local_actor or is_authority():
+		return
+	if talk.target.follower:
+		if begin:
+			_world.get_talks().confirm.call_deferred(talk)
 		return
 	if begin and _waiting:
 		return

@@ -419,3 +419,10 @@ DEBUG_BW2_SURF_ON,Surfing on the nearest water.,Haciendo Surf en el agua más ce
 DEBUG_BW2_SURF_LANDED,Back on the nearest land.,De vuelta en la tierra más cercana.
 DEBUG_BW2_SURF_NO_WATER,No water nearby.,No hay agua cerca.
 DEBUG_BW2_SURF_NO_LAND,No land nearby.,No hay tierra cerca.
+OPTIONS_FOLLOWERS,Pokémon following,Pokémon que te siguen
+OPTIONS_HINT_FOLLOWERS,How many party Pokémon walk behind you.,Cuántos Pokémon del equipo van detrás de ti.
+OPTIONS_FOLLOWERS_NONE,None,Ninguno
+FOLLOWER_POKEMON_HAPPY,{name} seems happy to be with you.,{name} parece contento de ir contigo.
+DEBUG_BW2_FOLLOWERS,Pokémon following,Pokémon que te siguen
+DEBUG_BW2_FOLLOWERS_SET,{count} following,{count} te siguen
+DEBUG_BW2_FOLLOWERS_DONE,{count} Pokémon follow you now.,Ahora te siguen {count} Pokémon.

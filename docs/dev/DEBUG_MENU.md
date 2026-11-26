@@ -87,6 +87,7 @@ uses `options_theme.tres`.
 | `pokebw2.bag` | One entry per pocket with how many items it holds. A pocket lists its items (status: quantity), each with add 1 / 10 / 99, remove 1 / 10 / 99, remove all; "Add an item" lists every item of that pocket by first letter. "Empty the bag" keeps the money. |
 | `pokebw2.money` | +1000, +100000, -1000, set to 0 (never below 0). |
 | `pokebw2.heal` | Heals the whole party. |
+| `pokebw2.followers` | How many party Pokémon follow (status: the option); entries set it to 0..6. |
 
 Every list is built when its submenu opens, and a submenu rebuilds when the one above it closes
 (`TDebugScreen._resumed`), so it always shows the current party and bag. Changes go through

@@ -31,7 +31,7 @@ behaviour are kept; the new fields were added after them.
 | `post_fx_material` | not ported | | a material belongs to the effects system when it exists |
 | `b2w2_camera`, `camera_settings` | not ported | | Tessera has no B2W2 perspective camera; `TesseraMap.camera_zoom` and `camera_margin` are the camera of a map |
 | `sound_effects` | `sound_effects` (new), `sound(name)` | rpg | |
-| `party_followers` | `allow_followers` (new, rpg) and `party_followers` (new, pokebw2) | both | a following companion is generic, party Pokémon are not |
+| `party_followers` | `allow_followers` (new, rpg) and `party_followers` (new, pokebw2) | both | a following companion is generic, party Pokémon are not. `allow_followers` off: no line at all; `party_followers` off: no Pokémon, the companion still follows (`FOLLOWERS.md`) |
 | `start_menu_items` | not ported | | the in-game menu is `TStartMenu`, per game, not per map |
 | `connections` (`RpgMapConnection`: direction, map, offset) | `connections` (`TMapConnection`: side, map, offset) | rpg | same values (down 1, up 2, left 3, right 4) |
 | `encounter_table` (`EncounterTable`) | `encounter_table` (id) | pokebw2 | |

@@ -18,6 +18,7 @@ const SURF_MOUNT_FRAMES: int = 3
 const SURF_MOUNT_RISE: int = 8
 const SURF_BOB_MIN: int = 4
 const SURF_BOB_MAX: int = 16
+const IDLE_TICKS: int = 16
 
 static var _shadows: Dictionary[int, ImageTexture] = {}
 ## What characters ride on while they surf when they have no `surf_mount` of their own. Modules set it.
@@ -54,6 +55,9 @@ enum Movement { FACE, LOOK_AROUND, WANDER, BACK_AND_FORTH, ROTATE, ROUTE, SWING,
 		_refresh_editor()
 ## Fixed actor id, useful for scripts and networking. 0 assigns one automatically.
 @export var actor_id: int = 0
+## While standing, alternate the standing frame and the first step frame every IDLE_TICKS ticks,
+## like the Pokémon that follow the player in HeartGold and SoulSilver.
+@export var idle_animation: bool = false
 
 @export_group("Movement")
 ## How the character moves on its own, after the BW2 move codes: Face stays, Look around turns at
@@ -106,6 +110,7 @@ var _still_ticks: int = RUN_GRACE_TICKS + 1
 var _shadow: Sprite2D
 var _mount: Sprite2D
 var _riding: bool = false
+var _was_swimming: bool = false
 var _bob: int = SURF_BOB_MIN
 var _bob_speed: int = 1
 var _mount_pinned: bool = false
@@ -235,6 +240,8 @@ func _validate_property(property: Dictionary) -> void:
 
 
 func _step_column() -> int:
+	if actor != null and idle_animation and not actor.is_moving() and map != null and map.world != null:
+		return (map.world.frame / IDLE_TICKS) % 2
 	if actor == null or not actor.is_moving() or actor.sliding:
 		return 0
 	var length: int = actor.motion_length()
@@ -371,7 +378,9 @@ func is_surf_mount_shown() -> bool:
 
 
 func _update_surf() -> void:
-	set_surfing(actor.swimming)
+	if actor.swimming != _was_swimming:
+		_was_swimming = actor.swimming
+		set_surfing(actor.swimming)
 	var hopping: bool = actor.is_moving() and actor.motion == TMotion.HOP
 	var from_water: bool = hopping and map.grid != null and map.grid.is_water(actor.motion_from)
 	if hopping:

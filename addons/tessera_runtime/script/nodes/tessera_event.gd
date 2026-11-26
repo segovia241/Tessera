@@ -24,7 +24,7 @@ func _ready() -> void:
 		return
 	var map: TesseraMap = TesseraMapScripts.map_of(self)
 	if map != null:
-		TesseraMapScripts.of(map, true)
+		TesseraMapScripts.of(map, true).add_event(self)
 
 
 func has_script() -> bool:

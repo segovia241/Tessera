@@ -399,8 +399,9 @@ peer from the seed alone. Draw order is BW2's (wait before direction).
   `IN_PLACE_SLOW`, `IN_PLACE`, `IN_PLACE_FAST`).
 - `bump` really walks into walls and characters as BW2 does, so it can share a cell with another
   actor. Use it only where the original would.
-- Not implemented: `FOLLOW_PLAYER` and `FOLLOW_PAIRED_TRAINER` (`field_actor_movecode_pair.c`),
-  `HIDE_*`, `TURN_WITH_PLAYER_*`, `WALL_WALK_*`, `COMM_ACTOR` (multiplayer has its own sync) and the
+- `FOLLOW_PLAYER` is `TFollow` (`core/t_follow.gd`), an actor component, with the line of
+  followers in `TFollowers` (`docs/dev/FOLLOWERS.md`). Not implemented: `FOLLOW_PAIRED_TRAINER`
+  (`field_actor_movecode_pair.c`), `HIDE_*`, `TURN_WITH_PLAYER_*`, `WALL_WALK_*`, `COMM_ACTOR` (multiplayer has its own sync) and the
   `RAIL_*` codes.
 
 Tests: `tests/core/test_npc_movement.gd` checks each kind against the decompiled timings, turn

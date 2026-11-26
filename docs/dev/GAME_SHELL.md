@@ -96,7 +96,7 @@ build. `TGameBoot.booted()` lists what ran.
   `reset(key)`, `reset_all()`, `keys()`, `events().changed(key, value)`, file `user_path`
   (`user://tessera_settings.cfg`). Built in: `AUDIO_MASTER`, `AUDIO_MUSIC`, `AUDIO_SFX`,
   `AUDIO_AMBIENCE`, `AUDIO_UI`, `AUDIO_VOICE` (0..1), `DISPLAY_FULLSCREEN` (bool), `DISPLAY_SCALE`
-  (`TesseraScreenHost.ScaleMode`), `TEXT_SPEED` (int). Options belong to the player and the
+  (`TesseraScreenHost.ScaleMode`), `TEXT_SPEED` (int); the Pokémon module adds `pokebw2/followers` (0..6, `FOLLOWERS.md`). Options belong to the player and the
   device, not to a save.
 - `TAudio` (static): buses `MUSIC`, `SFX`, `AMBIENCE` (weather and map loops), `UI`, `VOICE`
   (cries), created at run time when the layout lacks them; `set_volume(bus, 0..1)`, `volume(bus)`.

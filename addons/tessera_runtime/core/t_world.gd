@@ -42,6 +42,8 @@ static func project_players_pass_through() -> bool:
 
 
 func passes_through(actor: TActor, other: TActor) -> bool:
+	if other.follower and (actor.is_player or actor.follower):
+		return true
 	return players_pass_through and actor.is_player and other.is_player
 
 
@@ -114,6 +116,14 @@ func get_actor(id: int) -> TActor:
 
 func get_actors() -> Array[TActor]:
 	return _actors
+
+
+func order_after(actor: TActor, leader: TActor) -> void:
+	var index: int = _actors.find(actor)
+	if index < 0 or not _actors.has(leader) or actor == leader:
+		return
+	_actors.remove_at(index)
+	_actors.insert(_actors.find(leader) + 1, actor)
 
 
 func actor_count() -> int:

@@ -30,6 +30,10 @@ Added for PC and mobile, all runtime: one volume per kind of sound (`AUDIO_MASTE
 leaves the window alone and is the default), `DISPLAY_SCALE` (`TesseraScreenHost.ScaleMode`:
 whole-number scales or fit) and `LANGUAGE`.
 
+Not in B2W2, added by the module: `TBw2Followers.COUNT` (`pokebw2/followers`, 0..6, default 1),
+how many party Pokémon follow the player (NoomEngine's `followers` flag), a choice row in the game
+section (order 40). Changing it rebuilds the line at once (`docs/dev/FOLLOWERS.md`).
+
 The module's options are defined and readable (`TBw2Options.battle_animations()`,
 `TBw2Options.battle_style()`), and `TEXT_SPEED` is stored, but nothing reads them yet: the battle
 scene and the message box have to.
