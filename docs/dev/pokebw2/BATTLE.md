@@ -197,6 +197,32 @@ Flow:
 5. Spectators: `spectate(player_peer)` gives a client with `side == ""` that receives the public log
    from the start (the host keeps it) and the public events after; `stop_spectating(client)`.
 
+6. Team battles (two players against the computer, `TBattleSetup.team_vs_ai`): `invite_partner(peer,
+   team) -> id` sends the inviter's team to the host only; the target gets `partner_invited(inviter,
+   id)` and answers with `accept_partner(inviter, id, team)` or `decline_partner(inviter, id)`; the
+   inviter may `cancel_partner(id)`. Refusals and endings arrive as `challenge_closed` with the same
+   reasons as challenges (`_INVALID` also when the host has no `partner_ai_team` or a team has more
+   than `partner_team_size` members, `_BUSY` when either player is in a battle). `accept` and
+   `accept_partner` only answer their own kind of invitation. On accept the host builds the setup
+   (inviter "p1a", invited "p1b", both `REMOTE`, p2 the computer with `partner_ai_team` /
+   `partner_ai_name`, made by `partner_ai_factory` or a `TBattleRandomAI`; seed from the host) and
+   runs it like any battle; the computer always plays on the host. Each partner gets
+   `battle_started` with a `TBattleNetClient` whose `seat` is "p1a" / "p1b", `slots` its starting
+   slot, `partner_peer` the other player and `opponent_peer` 0. It works the same when the host is
+   one of the partners (inviter or invited) and with a dedicated host. Each partner receives the
+   side's events (`seen_by("p1")`: exact HP of both partners' Pokémon, percentages of the
+   computer's) and only its own reduced request; rejections (`BATTLE_REJECT_NOT_YOUR_SLOT`,
+   `_NOT_YOUR_POKEMON`, stale, malformed, Showdown's) go to the partner who chose. The seat is taken
+   from the sending peer, so a partner cannot choose as the other.
+   - **A partner leaves**: the computer takes that partner's seat for the rest of the battle
+     (`TBattleSession.hand_to_ai`); the other partner gets `TBattleNetClient.partner_left`
+     (`partner_peer` becomes 0; the scene shows `BATTLE_PARTNER_LEFT`) and keeps playing its own
+     Pokémon to a normal end. The one who left ends with `BATTLE_END_HOST_LEFT` on its own peer, as
+     in a 1v1 battle. If both partners are gone the host cancels the battle.
+   - **Timeout**: a partner who does not answer within `choice_timeout_ticks` has that one request
+     answered by the computer (`choose_for`); nobody forfeits.
+   - **Forfeit**: a partner's forfeit gives up the whole side (the battle ends for both).
+
 Messages (channel byte, message byte, little-endian; `blob` = `u8 flags` + the rest of the packet,
 deflated when it saves bytes and the text has 160 bytes or more):
 
@@ -210,20 +236,24 @@ deflated when it saves bytes and the text has 160 bytes or more):
 | `MSG_UNDO` (6) | player → host | `u16 battle, u32 rqid` | 8 |
 | `MSG_FORFEIT` (7) | player → host | `u16 battle` | 4 |
 | `MSG_SPECTATE` (8) / `MSG_STOP_SPECTATING` (9) | player → host | `u32 player` / `u16 battle` | 6 / 4 |
+| `MSG_INVITE` (10) | player → host | `u32 target, u16 id, blob team` | like `MSG_CHALLENGE` less one byte |
 | `MSG_CHALLENGED` (20) | host → player | `u32 challenger, u16 id, u8 format` | 9 |
 | `MSG_CHALLENGE_CLOSED` (21) | host → player | `u32 challenger, u16 id, u32 target, u8 reason` | 13 |
-| `MSG_BATTLE_START` (22) | host → player | `u16 battle, u8 format, u8 side (255 spectator), u32 opponent, u32 challenger, u16 id` | 16 |
+| `MSG_BATTLE_START` (22) | host → player | `u16 battle, u8 format, u8 side (255 spectator), u32 opponent, u32 challenger, u16 id`; in team battles also `u8 slot, u32 partner` | 16; 21 in team battles |
 | `MSG_EVENTS` (23) | host → player | `u16 battle, blob lines joined by \n` | up to 159 per batch (scripted) |
 | `MSG_REQUEST` (24) | host → player | `u16 battle, blob request JSON` | 457 (1,345 bytes of JSON) |
 | `MSG_REJECTED` (25) | host → player | `u16 battle, blob message` | |
 | `MSG_END` (26) | host → player | `u16 battle, u8 reason, str8 winner` | 9 + name |
+| `MSG_INVITED` (27) | host → player | `u32 inviter, u16 id` | 8 |
+| `MSG_PARTNER_LEFT` (28) | host → player | `u16 battle` | 4 |
 
 A whole scripted singles battle (3 against 3) costs a player about 8.7 KB received. Sizes with the
 real engine will be larger per turn (more lines, 6-member requests) and should be measured again at
 integration.
 
 What never travels: the opponent's team text, its requests, the private versions of its `|split|`
-lines and the host's raw log. `test_battle_net` checks it byte by byte on what each peer's
+lines and the host's raw log; in team battles also the partner's team text, its requests (moves,
+items, abilities, stats) and the computer's team and requests. `test_battle_net` checks it byte by byte on what each peer's
 `SceneMultiplayer` received (raw bytes and inflated blobs), for clients and for the host's own seat.
 
 Reason and rejection keys (`BATTLE_END_*`, `BATTLE_CHALLENGE_*`, `BATTLE_REJECT_*`) travel as
@@ -257,7 +287,19 @@ numeric codes or are produced on the receiving peer; their rows are in the modul
   (other slot, other's Pokémon, whole side, malformed), undo per partner, forced switches asking
   only the partner concerned, `choose_for` / `hand_to_ai`, exact replay, leaks, Dex released.
 
-Run with `tests/run.sh test_battle_session test_battle_net test_battle_partners`.
+- `tests/pokebw2/battle/test_battle_partners_net.gd`: team battles over `TNetLoopback` (3 ticks of
+  latency and 3 of jitter): invitation without an AI team or with a team too big (invalid), decline,
+  cancel, busy; a dedicated host, the host as inviter and as invited partner; byte-level privacy on
+  each partner's wire (raw packets and inflated blobs: never the partner's sets or requests, never
+  the AI's sets or exact HP, the ally's exact HP, no whole-side request, no moves for the other
+  slot); choosing for the other slot or switching in the other's Pokémon rejected (by number and by
+  name) for both partners, a forged choice from outside the battle ignored; a partner leaving (the
+  computer plays its slot, the other plays on to the end), both leaving (cancelled), a partner
+  timing out (the computer answers once); and a whole battle with `TShowdownEngine` (about 3 s,
+  about 22 KB received per partner) checking the same privacy and exact HP for every Pokémon of
+  the side against the requests' max HP.
+
+Run with `tests/run.sh test_battle_session test_battle_net test_battle_partners test_battle_partners_net`.
 
 ## Real simulator
 
