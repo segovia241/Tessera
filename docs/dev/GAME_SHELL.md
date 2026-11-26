@@ -20,6 +20,8 @@ the Tessera app (a 1280x720 `canvas_items` project) all show the same picture.
   in a window it stays in the top-left corner when the window grows, which is the misalignment
   seen when maximizing. It must always be shown through a host (or opened as a screen).
   `tests/ui/scene_lib/capture_screen_host.gd` shows it in the window as it is.
+- While no opaque screen is open (only a message box, for instance) the host is `see_through`:
+  no letterbox and a transparent content background, so the map stays visible under it.
 - Nearest filtering and 2D snapping are set on the host's viewport, so pixel art is sharp whatever
   the project's defaults are.
 - DS art is 256x192 per screen and the base is 16:9 (320x180 DS pixels at 2x): a B2W2 screen does
@@ -59,6 +61,17 @@ exported properties of that part.
 
 Screen ids in use: `title`, `title_menu`, `save`, `options`, `debug`, `start_menu`, `party`,
 `summary`, `bag`, `message`, `name_input`, `gender_select`.
+
+## The in-game menu
+
+`TesseraPlayer` opens the screen `start_menu` when the `menu` game action (X by default) is
+pressed while the player stands free (`can_open_menu()`: not moving, not locked, no screen open,
+not in the two frames after the last screen closed, so the press that closed a screen does not
+reopen it). Turn it off per player with `menu_on_action`. The plain default
+(`addons/tessera_runtime/screens/start_menu/`, `TStartMenuScreen` on `TCursorScreen`) lists
+`TStartMenu.entries()`, one `start_menu_entry.tscn` each; pad or click opens the entry's screen,
+which returns to the menu when it closes; X or B closes it. It is not opaque, so the map stays
+visible. Test: `tests/ui/test_start_menu.gd`.
 
 ## Boot
 

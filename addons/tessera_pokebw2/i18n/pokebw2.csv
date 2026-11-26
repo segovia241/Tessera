@@ -344,3 +344,65 @@ SUMMARY_MEMO_HATCHED_DATE,Born {value},Nació {value}
 POKEMON_CATEGORY_PHYSICAL,Physical,Físico
 POKEMON_CATEGORY_SPECIAL,Special,Especial
 POKEMON_CATEGORY_STATUS,Status,Estado
+BW2BAG_POCKET_MEDICINE,Medicine,Medicinas
+BW2BAG_POCKET_TMS_HMS,TMs & HMs,MT y MO
+BW2BAG_POCKET_BERRIES,Berries,Bayas
+BW2BAG_PROMPT_USE_ON,Use on which Pokémon?,¿En qué Pokémon lo usas?
+BW2BAG_MSG_NO_POKEMON,There is no Pokémon to use it on.,No hay ningún Pokémon en el que usarlo.
+BW2BAG_MSG_NO_EFFECT,It won't have any effect.,No tendría ningún efecto.
+BW2BAG_MSG_HP_RESTORED,{name}'s HP was restored by {amount} points.,{name} ha recuperado {amount} PS.
+BW2BAG_MSG_CURED,{name} became healthy.,{name} se ha curado.
+BW2BAG_MSG_REVIVED,{name} recovered from fainting!,¡{name} se ha recuperado del debilitamiento!
+DEBUG_SECTION_POKEMON,Pokémon,Pokémon
+DEBUG_BW2_PARTY,Party,Equipo
+DEBUG_BW2_BAG,Bag,Mochila
+DEBUG_BW2_MONEY,Money,Dinero
+DEBUG_BW2_HEAL_ALL,Heal the party,Curar al equipo
+DEBUG_BW2_HEALED,Healed.,Curado.
+DEBUG_BW2_ADD_POKEMON,Add a Pokémon,Añadir un Pokémon
+DEBUG_BW2_CLEAR_PARTY,Empty the party,Vaciar el equipo
+DEBUG_BW2_PARTY_CLEARED,The party is empty.,El equipo está vacío.
+DEBUG_BW2_PARTY_FULL,The party is full.,El equipo está lleno.
+DEBUG_BW2_UNKNOWN,Unknown: {id},Desconocido: {id}
+DEBUG_BW2_OT,Debug,Debug
+DEBUG_BW2_ADDED,{name} Lv.{level},{name} Nv.{level}
+DEBUG_BW2_INFO,Species and stats,Especie y estadísticas
+DEBUG_BW2_LEVEL_STEP,Level {step},Nivel {step}
+DEBUG_BW2_LEVEL_SET,Set level {level},Poner nivel {level}
+DEBUG_BW2_LEVEL_NOW,{name} is now level {level}.,{name} ahora es de nivel {level}.
+DEBUG_BW2_HEAL,Heal,Curar
+DEBUG_BW2_FAINT,Faint,Debilitar
+DEBUG_BW2_FAINTED,{name} fainted.,{name} se ha debilitado.
+DEBUG_BW2_STATUS,Status problem,Problema de estado
+DEBUG_BW2_SHINY,Shiny,Variocolor
+DEBUG_BW2_GENDER,Gender,Sexo
+DEBUG_BW2_NATURE,Nature,Naturaleza
+DEBUG_BW2_HELD_ITEM,Held item,Objeto equipado
+DEBUG_BW2_NO_ITEM,No item,Sin objeto
+DEBUG_BW2_MOVES,Moves,Movimientos
+DEBUG_BW2_RESTORE_PP,Restore PP,Restaurar PP
+DEBUG_BW2_FORGET_MOVE,Forget this move,Olvidar este movimiento
+DEBUG_BW2_KNOWS_MOVE,It already knows that move.,Ya conoce ese movimiento.
+DEBUG_BW2_LEARNED,{name} learned {move}.,{name} ha aprendido {move}.
+DEBUG_BW2_LAST_MOVE,It cannot forget its only move.,No puede olvidar su único movimiento.
+DEBUG_BW2_FORGOT,Forgotten.,Olvidado.
+DEBUG_BW2_IVS_MAX,All IVs to 31,Todos los IV a 31
+DEBUG_BW2_IVS_ZERO,All IVs to 0,Todos los IV a 0
+DEBUG_BW2_EVS_ZERO,Clear EVs,Borrar los EV
+DEBUG_BW2_SPECIES,Change species,Cambiar de especie
+DEBUG_BW2_MOVE_UP,Move up,Subir
+DEBUG_BW2_MOVE_DOWN,Move down,Bajar
+DEBUG_BW2_MOVED,Moved.,Movido.
+DEBUG_BW2_DUPLICATE,Duplicate,Duplicar
+DEBUG_BW2_DELETE,Delete,Borrar
+DEBUG_BW2_DELETED,{name} was removed.,{name} se ha quitado.
+DEBUG_BW2_CLEAR_BAG,Empty the bag,Vaciar la mochila
+DEBUG_BW2_BAG_CLEARED,The bag is empty.,La mochila está vacía.
+DEBUG_BW2_ADD_ITEM,Add an item,Añadir un objeto
+DEBUG_BW2_ADD_N,Add {n},Añadir {n}
+DEBUG_BW2_REMOVE_N,Remove {n},Quitar {n}
+DEBUG_BW2_REMOVE_ALL,Remove all,Quitar todos
+DEBUG_BW2_NO_ROOM,There is no room.,No hay sitio.
+DEBUG_BW2_ITEM_COUNT,{item}: {count},{item}: {count}
+DEBUG_BW2_MONEY_STEP,Money {step},Dinero {step}
+DEBUG_BW2_MONEY_ZERO,Money to 0,Dinero a 0

@@ -1,0 +1,72 @@
+class_name TStartMenuScreen
+extends TCursorScreen
+## The in-game menu (screen id `start_menu`), opened with the `menu` game action on the map. It
+## lists `TStartMenu.entries()`, one `entry_scene` each, under `rows`; choosing one opens its screen
+## (the menu stays under it and comes back when it closes) or runs its action. `menu` and cancel
+## close it. The map stays visible: the screen is not opaque.
+
+@export var rows: Container
+@export var entry_scene: PackedScene
+
+var entry_rows: Array[TStartMenuEntryRow] = []
+
+
+func _init() -> void:
+	opaque = false
+
+
+func _opened() -> void:
+	TGameBoot.ensure()
+	rebuild()
+
+
+func _resumed(_child: TGameScreen, _child_result: Variant) -> void:
+	var keep: int = selected
+	rebuild()
+	if not items.is_empty():
+		select(clampi(keep, 0, items.size() - 1))
+
+
+func rebuild() -> void:
+	entry_rows.clear()
+	var list: Array[Control] = []
+	if rows != null and entry_scene != null:
+		for child: Node in rows.get_children():
+			rows.remove_child(child)
+			child.queue_free()
+		for entry: TStartMenu.Entry in TStartMenu.entries():
+			var row: TStartMenuEntryRow = entry_scene.instantiate() as TStartMenuEntryRow
+			if row == null:
+				continue
+			rows.add_child(row)
+			row.setup(entry)
+			row.chosen.connect(_on_row_chosen)
+			entry_rows.append(row)
+			list.append(row)
+	set_items(list, 0)
+
+
+func choose(entry: TStartMenu.Entry) -> void:
+	if entry.action.is_valid():
+		entry.action.call()
+		return
+	if entry.screen_id != &"" and TGameScreens.has(entry.screen_id):
+		open(entry.screen_id)
+
+
+func _item_activate(item: Control) -> void:
+	var row: TStartMenuEntryRow = item as TStartMenuEntryRow
+	if row != null and row.entry != null:
+		choose(row.entry)
+
+
+func _on_row_chosen(row: TStartMenuEntryRow) -> void:
+	select(entry_rows.find(row), false)
+	choose(row.entry)
+
+
+func _action(action_name: StringName) -> bool:
+	if action_name == &"menu":
+		close()
+		return true
+	return super._action(action_name)

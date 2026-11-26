@@ -26,6 +26,14 @@ const DEFAULT_SIZE: Vector2i = Vector2i(640, 360)
 		scale_mode = value
 		relayout()
 @export var letterbox_color: Color = Color.BLACK
+## Lets what is behind the host show through: no letterbox and a transparent content background.
+## `TGameScreens` turns it on while no opaque screen is open (a message box over the map).
+@export var see_through: bool = false:
+	set(value):
+		see_through = value
+		if viewport != null:
+			viewport.transparent_bg = value
+		queue_redraw()
 
 var container: SubViewportContainer = null
 var viewport: SubViewport = null
@@ -63,7 +71,8 @@ func _notification(what: int) -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, size), letterbox_color)
+	if not see_through:
+		draw_rect(Rect2(Vector2.ZERO, size), letterbox_color)
 
 
 ## The base resolution of the project (`tessera/ui/screen_size`), 640x360 when unset.

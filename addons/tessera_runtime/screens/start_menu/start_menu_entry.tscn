@@ -1,0 +1,38 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/start_menu/t_start_menu_entry_row.gd" id="1"]
+
+[sub_resource type="StyleBoxEmpty" id="flat"]
+
+[node name="StartMenuEntry" type="PanelContainer" node_paths=PackedStringArray("button", "title_label", "icon_rect")]
+custom_minimum_size = Vector2(0, 28)
+theme_type_variation = &"OptionsRow"
+script = ExtResource("1")
+button = NodePath("Button")
+title_label = NodePath("Box/Title")
+icon_rect = NodePath("Box/Icon")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("flat")
+theme_override_styles/hover = SubResource("flat")
+theme_override_styles/pressed = SubResource("flat")
+
+[node name="Box" type="HBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Icon" type="TextureRect" parent="Box"]
+visible = false
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Box"]
+layout_mode = 2
+size_flags_horizontal = 3
+clip_text = true

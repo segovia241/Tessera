@@ -63,5 +63,6 @@ func _settle(screen: TMessageScreen) -> void:
 func _save(out: String, file: String) -> void:
 	for i: int in 6:
 		await process_frame
+	RenderingServer.force_draw()
 	root.get_texture().get_image().save_png(out.path_join(file))
 	print("saved ", out.path_join(file))

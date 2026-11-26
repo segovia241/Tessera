@@ -98,6 +98,18 @@ func _test_stack() -> void:
 	TGameScreens.push(self, lower, &"lower")
 	TGameScreens.push(self, upper, &"upper")
 	check(lower.visible and upper.visible, "stack: a screen that is not opaque keeps the one under visible")
+	check(not TGameScreens.host().see_through, "stack: with an opaque screen open the host covers the window")
+	var overlay: Probe = Probe.new()
+	overlay.opaque = false
+	TGameScreens.close(lower)
+	TGameScreens.push(self, overlay, &"overlay")
+	check(TGameScreens.host().see_through and TGameScreens.host().viewport.transparent_bg, "stack: with only a screen that is not opaque, the map shows through the host")
+	TGameScreens.close(overlay)
+	lower = Probe.new()
+	upper = Probe.new()
+	upper.opaque = false
+	TGameScreens.push(self, lower, &"lower")
+	TGameScreens.push(self, upper, &"upper")
 	TGameScreens.close(lower, 7)
 	check(not TGameScreens.any_open() and upper.is_closing, "stack: closing a screen closes those above it")
 	TGameScreens.events().screen_opened.disconnect(on_opened)
