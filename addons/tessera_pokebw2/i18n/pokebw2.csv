@@ -198,3 +198,4 @@ BATTLE_REJECT_NOT_YOUR_POKEMON,You can only send out your own Pokémon.,Solo pue
 BATTLE_WAITING_PARTNER,Waiting for your partner…,Esperando a tu compañero…
 BATTLE_PARTY_PARTNER,Partner's,De tu compañero
 BATTLE_PARTNER_LEFT,Your partner left; the computer plays their Pokémon.,Tu compañero se ha ido; el ordenador dirige sus Pokémon.
+BATTLE_REJECT_MECHANIC_TAKEN,Your partner is already using that this turn.,Tu compañero ya lo usa en este turno.

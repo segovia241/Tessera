@@ -11,6 +11,7 @@ extends RefCounted
 ## worker thread.
 
 const PUBLIC_KEYS: PackedStringArray = ["ident", "details", "condition", "active"]
+const MECHANICS: PackedStringArray = ["mega", "megax", "megay", "ultra", "zmove", "dynamax", "terastallize"]
 
 var side: String = ""
 var seats: PackedStringArray = PackedStringArray()
@@ -130,6 +131,10 @@ func submit(seat: String, choice: String) -> String:
 		if owner_at(target - 1) != seat:
 			return TBattleSession.REJECT_NOT_YOUR_POKEMON
 		full[slot] = "switch %d" % target
+	for mechanic: String in _mechanics_of(full):
+		for other: String in seats:
+			if other != seat and parts.has(other) and _mechanics_of(parts[other]).has(mechanic):
+				return TBattleSession.REJECT_MECHANIC_TAKEN
 	parts[seat] = full
 	return ""
 
@@ -372,6 +377,18 @@ func _default_parts(seat: String) -> PackedStringArray:
 		else:
 			taken.append(pick)
 			result.append("switch %d" % pick)
+	return result
+
+
+func _mechanics_of(choice_parts: PackedStringArray) -> PackedStringArray:
+	var result: PackedStringArray = PackedStringArray()
+	for part: String in choice_parts:
+		var words: PackedStringArray = part.split(" ", false)
+		if words.is_empty() or words[0] != "move":
+			continue
+		for word: String in words:
+			if MECHANICS.has(word):
+				result.append("mega" if word.begins_with("mega") else word)
 	return result
 
 

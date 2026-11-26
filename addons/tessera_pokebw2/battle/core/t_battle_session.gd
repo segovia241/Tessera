@@ -34,6 +34,7 @@ const REJECT_MALFORMED: String = "BATTLE_REJECT_MALFORMED"
 const REJECT_NOT_RUNNING: String = "BATTLE_REJECT_NOT_RUNNING"
 const REJECT_NOT_YOUR_SLOT: String = "BATTLE_REJECT_NOT_YOUR_SLOT"
 const REJECT_NOT_YOUR_POKEMON: String = "BATTLE_REJECT_NOT_YOUR_POKEMON"
+const REJECT_MECHANIC_TAKEN: String = "BATTLE_REJECT_MECHANIC_TAKEN"
 const MAX_CHOICE_LENGTH: int = 128
 
 ## Builds the backend when none is given to the constructor; when not set, a `TShowdownEngine`.

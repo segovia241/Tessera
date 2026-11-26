@@ -98,6 +98,13 @@ func _test_delegated_switch() -> void:
 	check(not JSON.stringify(group.reduced["p1b"].raw["side"]["pokemon"][2]).contains("secretitem"), "delegated switch: b gets no set of a's members")
 	check_eq(group.submit("p1b", "move 1 1, move 1 2"), "", "delegated switch: b answers for both slots")
 	check_eq(group.merged(), "move 1 1, move 1 2", "delegated switch: b's full choice is the side's")
+	var both: TBattlePartners = TBattlePartners.new("p1", PackedStringArray(["p1a", "p1b"]), PackedStringArray(["p1a", "p1b"]))
+	var slot_data: Dictionary = {"moves": [{"move": "Tackle", "id": "tackle", "target": "normal"}], "canTerastallize": "Normal"}
+	both.update(TBattleRequest.from_dict("p1", {"rqid": 1, "active": [slot_data, slot_data.duplicate(true)], "side": {"id": "p1", "pokemon": [_mon("Volt", "10/10", true), _mon("Mind", "10/10", true)]}}))
+	check_eq(both.submit("p1a", "move 1 1 terastallize"), "", "mechanic: a terastallizes")
+	check_eq(both.submit("p1b", "move 1 2 terastallize"), TBattleSession.REJECT_MECHANIC_TAKEN, "mechanic: b cannot terastallize in the same turn (one per side)")
+	check_eq(both.submit("p1b", "move 1 2"), "", "mechanic: b moves without it")
+	check_eq(both.merged(), "move 1 1 terastallize, move 1 2", "mechanic: merged")
 
 
 func _seats(session: TBattleSession) -> Array[TBattleTestSeat]:

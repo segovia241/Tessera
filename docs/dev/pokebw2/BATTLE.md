@@ -136,7 +136,8 @@ the `side_*` / `waiting_changed` signals carry the seat id. A side with partners
   ("move 1 2"); team preview `team N...` with its own positions; positions are always Showdown's
   in the side's team. Refused at once: a non-pass part for a slot it does not own or a whole-side
   choice (`REJECT_NOT_YOUR_SLOT`), switching in the partner's Pokémon (`REJECT_NOT_YOUR_POKEMON`),
-  the wrong number of parts (`REJECT_MALFORMED`). An accepted part only clears that seat's
+  the wrong number of parts (`REJECT_MALFORMED`), a mechanic (Tera, Mega, Z-Move, Dynamax) its
+  partner already chose this turn, since Showdown allows one per side (`REJECT_MECHANIC_TAKEN`). An accepted part only clears that seat's
   waiting flag; once every seat that owes a choice has chosen, the merged choice
   (`>p1 move 1 1, switch 5`, `>p1 team 2134`) goes to Showdown and to the record, so replay needs
   nothing new. When Showdown refuses the merged choice, every contributing partner gets its
@@ -165,7 +166,7 @@ For a partner seat it only chooses for the request's `slots` and never picks par
 
 Translation keys used: `BATTLE_END_FORFEIT`, `BATTLE_END_CANCELLED`, `BATTLE_REJECT_STALE`,
 `BATTLE_REJECT_MALFORMED`, `BATTLE_REJECT_NOT_RUNNING`, `BATTLE_REJECT_NOT_YOUR_SLOT`,
-`BATTLE_REJECT_NOT_YOUR_POKEMON`.
+`BATTLE_REJECT_NOT_YOUR_POKEMON`, `BATTLE_REJECT_MECHANIC_TAKEN`.
 
 ## Network (`net/`)
 
