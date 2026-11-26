@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -u
 cd "$(dirname "$0")/.."
-parent="${XDG_CACHE_HOME:-$HOME/.cache}/tessera_tests/project_check"
+parent="${TESSERA_PROJECT_CHECK_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/tessera_tests/project_check_$$}"
 rm -rf "$parent"
 mkdir -p "$parent"
 godot_run() {
@@ -14,4 +14,7 @@ cp tests/fixtures/project_check/check_screens.gd "$project/check/"
 godot_run --headless --path "$project" --import > /dev/null 2>&1
 output="$(godot_run --headless --path "$project" -s res://check/check_screens.gd 2>&1)"
 echo "$output" | grep -E "^(OK|FAIL|DONE|SCREENS|BOOT|    )|SCRIPT ERROR|Parse Error"
-echo "$output" | grep -q "^DONE bad=0" || exit 1
+status=0
+echo "$output" | grep -q "^DONE bad=0" || status=1
+if [ -z "${TESSERA_PROJECT_CHECK_DIR:-}" ]; then rm -rf "$parent"; fi
+exit $status
