@@ -1,0 +1,163 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://addons/tessera_pokebw2/party/ui/bw2_theme.tres" id="1"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/party/t_party_screen.gd" id="2"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/party/party_plate.tscn" id="3"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/background.png" id="4"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/bar.png" id="5"]
+[ext_resource type="ShaderMaterial" path="res://addons/tessera_pokebw2/party/ui/text_light.tres" id="6"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/close.png" id="7"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/close_pressed.png" id="8"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/back.png" id="9"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/back_pressed.png" id="10"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/party/party_menu.tscn" id="11"]
+
+[node name="PartyScreen" type="Control" node_paths=PackedStringArray("plate_slots", "menu", "message_label", "dim", "back_button", "close_button", "background")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1")
+script = ExtResource("2")
+plate_scene = ExtResource("3")
+plate_slots = [NodePath("Stage/Plates/Slot0"), NodePath("Stage/Plates/Slot1"), NodePath("Stage/Plates/Slot2"), NodePath("Stage/Plates/Slot3"), NodePath("Stage/Plates/Slot4"), NodePath("Stage/Plates/Slot5")]
+menu = NodePath("Stage/Menu")
+message_label = NodePath("Stage/Message")
+dim = NodePath("Stage/Dim")
+back_button = NodePath("Stage/Back")
+close_button = NodePath("Stage/Close")
+background = NodePath("Stage/Background")
+
+[node name="Stage" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 320.0
+offset_bottom = 180.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+clip_contents = true
+
+[node name="Background" type="TextureRect" parent="Stage"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 576.0
+offset_bottom = 436.0
+mouse_filter = 2
+texture = ExtResource("4")
+stretch_mode = 1
+
+[node name="Plates" type="Control" parent="Stage"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+
+[node name="Slot0" type="Control" parent="Stage/Plates"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 2.0
+offset_right = 160.0
+offset_bottom = 50.0
+mouse_filter = 2
+
+[node name="Slot1" type="Control" parent="Stage/Plates"]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 10.0
+offset_right = 288.0
+offset_bottom = 58.0
+mouse_filter = 2
+
+[node name="Slot2" type="Control" parent="Stage/Plates"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 50.0
+offset_right = 160.0
+offset_bottom = 98.0
+mouse_filter = 2
+
+[node name="Slot3" type="Control" parent="Stage/Plates"]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 58.0
+offset_right = 288.0
+offset_bottom = 106.0
+mouse_filter = 2
+
+[node name="Slot4" type="Control" parent="Stage/Plates"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 98.0
+offset_right = 160.0
+offset_bottom = 146.0
+mouse_filter = 2
+
+[node name="Slot5" type="Control" parent="Stage/Plates"]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 106.0
+offset_right = 288.0
+offset_bottom = 154.0
+mouse_filter = 2
+
+[node name="Dim" type="ColorRect" parent="Stage"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 320.0
+offset_bottom = 180.0
+visible = false
+color = Color(0, 0, 0, 0.5)
+
+[node name="Bar" type="TextureRect" parent="Stage"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 156.0
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+texture = ExtResource("5")
+
+[node name="Message" type="Label" parent="Stage"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 160.0
+offset_right = 248.0
+offset_bottom = 176.0
+material = ExtResource("6")
+text = "PARTY_PROMPT_CHOOSE"
+auto_translate_mode = 2
+clip_text = true
+
+[node name="Close" type="TextureButton" parent="Stage"]
+layout_mode = 0
+offset_left = 260.0
+offset_top = 152.0
+offset_right = 292.0
+offset_bottom = 184.0
+focus_mode = 0
+texture_normal = ExtResource("7")
+texture_pressed = ExtResource("8")
+
+[node name="Back" type="TextureButton" parent="Stage"]
+layout_mode = 0
+offset_left = 288.0
+offset_top = 152.0
+offset_right = 320.0
+offset_bottom = 184.0
+focus_mode = 0
+texture_normal = ExtResource("9")
+texture_pressed = ExtResource("10")
+
+[node name="Menu" parent="Stage" instance=ExtResource("11")]
+layout_mode = 0
+offset_left = 216.0
+offset_top = 36.0
+offset_right = 320.0
+offset_bottom = 180.0

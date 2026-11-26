@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://addons/tessera_pokebw2/party/ui/bw2_theme.tres" id="1"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/summary/t_summary_types.gd" id="2"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/party/ui/type_badge.tscn" id="3"]
+[ext_resource type="ShaderMaterial" path="res://addons/tessera_pokebw2/party/ui/text_label.tres" id="4"]
+
+[node name="SummaryTypes" type="Control" node_paths=PackedStringArray("row")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 184.0
+offset_bottom = 16.0
+custom_minimum_size = Vector2(0, 16)
+mouse_filter = 2
+theme = ExtResource("1")
+script = ExtResource("2")
+badge_scene = ExtResource("3")
+row = NodePath("Row")
+
+[node name="Line" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -1.0
+offset_right = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.765, 0.8, 0.839, 1)
+
+[node name="Name" type="Label" parent="."]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 0.0
+offset_right = 84.0
+offset_bottom = 16.0
+material = ExtResource("4")
+text = "SUMMARY_TYPE"
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_right = -4.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 2

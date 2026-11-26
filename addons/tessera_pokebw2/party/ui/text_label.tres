@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://addons/tessera_pokebw2/party/ui/bw2_text.gdshader" id="1"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/letter = Color(0.3, 0.4, 0.55, 1)
+shader_parameter/shadow = Color(0.8, 0.83, 0.87, 1)
+shader_parameter/extra = Color(0, 0, 0, 0)

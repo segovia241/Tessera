@@ -1,0 +1,126 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://addons/tessera_pokebw2/party/ui/bw2_theme.tres" id="1"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/summary/t_summary_page.gd" id="2"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/summary/summary_row.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/summary/summary_picture.tscn" id="4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0.949, 0.961, 0.973, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.765, 0.8, 0.839, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(0.949, 0.961, 0.973, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.765, 0.8, 0.839, 1)
+
+[node name="Page" type="Control" node_paths=PackedStringArray("parts")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 304.0
+offset_bottom = 118.0
+mouse_filter = 2
+theme = ExtResource("1")
+script = ExtResource("2")
+title_key = "SUMMARY_PAGE_ORIGIN"
+parts = [NodePath("Right/Picture"), NodePath("Right/Trainer"), NodePath("Right/Id"), NodePath("Left/Rows/Nature"), NodePath("Left/Rows/EggDate"), NodePath("Left/Rows/EggPlace"), NodePath("Left/Rows/Date"), NodePath("Left/Rows/Place"), NodePath("Left/Rows/MetLevel"), NodePath("Left/Rows/Characteristic")]
+
+[node name="Left" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 184.0
+offset_bottom = 118.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="Rows" type="VBoxContainer" parent="Left"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 3.0
+offset_right = 184.0
+offset_bottom = 115.0
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Nature" parent="Left/Rows" instance=ExtResource("3")]
+field = 6
+name_key = "SUMMARY_NATURE"
+layout_mode = 2
+
+[node name="EggDate" parent="Left/Rows" instance=ExtResource("3")]
+field = 17
+name_key = "SUMMARY_EGG_DATE"
+layout_mode = 2
+hide_when_empty = true
+
+[node name="EggPlace" parent="Left/Rows" instance=ExtResource("3")]
+field = 18
+name_key = "SUMMARY_EGG_PLACE"
+layout_mode = 2
+hide_when_empty = true
+
+[node name="Date" parent="Left/Rows" instance=ExtResource("3")]
+field = 14
+name_key = "SUMMARY_MET_DATE"
+layout_mode = 2
+hatched_name_key = "SUMMARY_HATCHED_DATE"
+
+[node name="Place" parent="Left/Rows" instance=ExtResource("3")]
+field = 15
+name_key = "SUMMARY_MET_PLACE"
+layout_mode = 2
+hatched_name_key = "SUMMARY_HATCHED_PLACE"
+
+[node name="MetLevel" parent="Left/Rows" instance=ExtResource("3")]
+field = 16
+name_key = "SUMMARY_MET_LEVEL"
+layout_mode = 2
+hide_when_hatched = true
+
+[node name="Characteristic" parent="Left/Rows" instance=ExtResource("3")]
+field = 19
+name_key = ""
+layout_mode = 2
+
+[node name="Right" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 188.0
+offset_top = 0.0
+offset_right = 304.0
+offset_bottom = 118.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+
+[node name="Picture" parent="Right" instance=ExtResource("4")]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 114.0
+offset_bottom = 82.0
+
+[node name="Trainer" parent="Right" instance=ExtResource("3")]
+field = 12
+name_key = "SUMMARY_OT"
+layout_mode = 0
+offset_left = 0.0
+offset_top = 83.0
+offset_right = 116.0
+offset_bottom = 99.0
+
+[node name="Id" parent="Right" instance=ExtResource("3")]
+field = 13
+name_key = "SUMMARY_ID"
+layout_mode = 0
+offset_left = 0.0
+offset_top = 99.0
+offset_right = 116.0
+offset_bottom = 115.0

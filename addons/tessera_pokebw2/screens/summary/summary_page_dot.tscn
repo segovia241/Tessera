@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/summary/t_summary_page_dot.gd" id="1"]
+
+[node name="SummaryPageDot" type="TextureButton" node_paths=PackedStringArray("current_mark")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 10.0
+offset_bottom = 10.0
+custom_minimum_size = Vector2(10, 10)
+focus_mode = 0
+script = ExtResource("1")
+current_mark = NodePath("On")
+
+[node name="Off" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 9.0
+offset_bottom = 9.0
+mouse_filter = 2
+color = Color(0.3, 0.36, 0.45, 1)
+
+[node name="On" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 8.0
+offset_bottom = 8.0
+visible = false
+mouse_filter = 2
+color = Color(0.5, 0.83, 1, 1)

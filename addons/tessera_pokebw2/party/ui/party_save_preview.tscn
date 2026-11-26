@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://addons/tessera_pokebw2/party/ui/bw2_theme.tres" id="1"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/party/ui/t_party_save_preview.gd" id="2"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/party/ui/pokemon_picture_large.tscn" id="3"]
+[ext_resource type="ShaderMaterial" path="res://addons/tessera_pokebw2/party/ui/text_light.tres" id="4"]
+
+[node name="PartySavePreview" type="Control" node_paths=PackedStringArray("row", "empty_label")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 344.0
+offset_bottom = 64.0
+custom_minimum_size = Vector2(344, 64)
+mouse_filter = 2
+theme = ExtResource("1")
+script = ExtResource("2")
+picture_scene = ExtResource("3")
+row = NodePath("Row")
+empty_label = NodePath("Empty")
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = -8
+
+[node name="Empty" type="Label" parent="."]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 24.0
+offset_right = 340.0
+offset_bottom = 40.0
+material = ExtResource("4")
+text = "PARTY_PREVIEW_EMPTY"
+clip_text = true

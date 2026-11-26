@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://addons/tessera_pokebw2/party/ui/bw2_theme.tres" id="1"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/party/t_party_menu_button.gd" id="2"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/menu_button.png" id="3"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/menu_button_active_dim.png" id="4"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/menu_button_active_bright.png" id="5"]
+[ext_resource type="ShaderMaterial" path="res://addons/tessera_pokebw2/party/ui/text_light.tres" id="6"]
+
+[node name="PartyMenuButton" type="TextureButton" node_paths=PackedStringArray("frame", "glow", "label")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 104.0
+offset_bottom = 24.0
+custom_minimum_size = Vector2(104, 24)
+focus_mode = 0
+theme = ExtResource("1")
+script = ExtResource("2")
+frame = NodePath("Frame")
+glow = NodePath("Glow")
+label = NodePath("Label")
+idle_texture = ExtResource("3")
+active_texture = ExtResource("4")
+
+[node name="Frame" type="NinePatchRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+texture = ExtResource("3")
+
+[node name="Glow" type="NinePatchRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+visible = false
+texture = ExtResource("5")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 4.0
+offset_right = 98.0
+offset_bottom = 20.0
+material = ExtResource("6")
+text = "PARTY_MENU_CANCEL"
+clip_text = true

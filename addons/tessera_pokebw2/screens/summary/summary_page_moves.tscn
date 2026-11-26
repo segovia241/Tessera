@@ -1,0 +1,141 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/summary/summary_move_slot.tscn" id="1"]
+[ext_resource type="Theme" path="res://addons/tessera_pokebw2/party/ui/bw2_theme.tres" id="2"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/summary/t_summary_page_moves.gd" id="3"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/summary/t_summary_move_detail.gd" id="4"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/party/ui/category_badge.tscn" id="5"]
+[ext_resource type="ShaderMaterial" path="res://addons/tessera_pokebw2/party/ui/text_label.tres" id="6"]
+[ext_resource type="ShaderMaterial" path="res://addons/tessera_pokebw2/party/ui/text_dark.tres" id="7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0.949, 0.961, 0.973, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.765, 0.8, 0.839, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(0.949, 0.961, 0.973, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.765, 0.8, 0.839, 1)
+
+[node name="Page" type="Control" node_paths=PackedStringArray("parts", "list", "detail")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 304.0
+offset_bottom = 118.0
+mouse_filter = 2
+theme = ExtResource("2")
+script = ExtResource("3")
+title_key = "SUMMARY_PAGE_MOVES"
+parts = []
+enter_key = "SUMMARY_BUTTON_MOVES"
+extra_key = "SUMMARY_BUTTON_REORDER"
+slot_scene = ExtResource("1")
+list = NodePath("Left/List")
+detail = NodePath("Detail")
+
+[node name="Left" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 156.0
+offset_bottom = 118.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="List" type="VBoxContainer" parent="Left"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 152.0
+offset_bottom = 90.0
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Right" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 0.0
+offset_right = 304.0
+offset_bottom = 118.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+
+[node name="Detail" type="Control" parent="." node_paths=PackedStringArray("category_badge", "power_label", "accuracy_label", "description_label")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 304.0
+offset_bottom = 118.0
+mouse_filter = 2
+script = ExtResource("4")
+category_badge = NodePath("Category")
+power_label = NodePath("Power")
+accuracy_label = NodePath("Accuracy")
+description_label = NodePath("Description")
+
+[node name="Category" parent="Detail" instance=ExtResource("5")]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 97.0
+offset_right = 36.0
+offset_bottom = 113.0
+
+[node name="PowerName" type="Label" parent="Detail"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 97.0
+offset_right = 70.0
+offset_bottom = 113.0
+material = ExtResource("6")
+text = "SUMMARY_POWER"
+
+[node name="Power" type="Label" parent="Detail"]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 97.0
+offset_right = 92.0
+offset_bottom = 113.0
+material = ExtResource("7")
+text = "-"
+auto_translate_mode = 2
+horizontal_alignment = 2
+clip_text = true
+
+[node name="AccuracyName" type="Label" parent="Detail"]
+layout_mode = 0
+offset_left = 98.0
+offset_top = 97.0
+offset_right = 130.0
+offset_bottom = 113.0
+material = ExtResource("6")
+text = "SUMMARY_ACCURACY"
+
+[node name="Accuracy" type="Label" parent="Detail"]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 97.0
+offset_right = 152.0
+offset_bottom = 113.0
+material = ExtResource("7")
+text = "-"
+auto_translate_mode = 2
+horizontal_alignment = 2
+clip_text = true
+
+[node name="Description" type="Label" parent="Detail"]
+layout_mode = 0
+offset_left = 165.0
+offset_top = 3.0
+offset_right = 300.0
+offset_bottom = 115.0
+material = ExtResource("7")
+auto_translate_mode = 2
+autowrap_mode = 3

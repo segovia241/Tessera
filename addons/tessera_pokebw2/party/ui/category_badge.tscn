@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://addons/tessera_pokebw2/party/ui/bw2_theme.tres" id="1"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/party/ui/t_pokemon_badge.gd" id="2"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/party/ui/category_icons.tres" id="3"]
+[ext_resource type="ShaderMaterial" path="res://addons/tessera_pokebw2/party/ui/text_light.tres" id="4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+anti_aliasing = false
+
+[node name="Badge" type="Control" node_paths=PackedStringArray("texture_rect", "fallback", "fallback_label")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 32.0
+offset_bottom = 16.0
+custom_minimum_size = Vector2(32, 16)
+mouse_filter = 2
+theme = ExtResource("1")
+script = ExtResource("2")
+textures = ExtResource("3")
+texture_rect = NodePath("Texture")
+fallback = NodePath("Fallback")
+fallback_label = NodePath("Fallback/Label")
+
+[node name="Texture" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+
+[node name="Fallback" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 1.0
+offset_right = 32.0
+offset_bottom = 15.0
+visible = false
+mouse_filter = 2
+clip_contents = true
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="Label" type="Label" parent="Fallback"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 31.0
+offset_bottom = 15.0
+material = ExtResource("4")
+auto_translate_mode = 2
+horizontal_alignment = 1
+clip_text = true

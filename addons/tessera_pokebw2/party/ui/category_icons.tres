@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TPartyTextureSet" format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/party/ui/t_party_texture_set.gd" id="1"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/categories/physical.png" id="2"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/categories/special.png" id="3"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/categories/status.png" id="4"]
+
+[resource]
+script = ExtResource("1")
+textures = Dictionary[String, Texture2D]({
+"physical": ExtResource("2"),
+"special": ExtResource("3"),
+"status": ExtResource("4")
+})

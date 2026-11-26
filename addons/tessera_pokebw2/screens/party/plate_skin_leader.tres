@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="TPartyPlateSkin" format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/party/t_party_plate_skin.gd" id="1"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/plate_empty.png" id="2"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/plate_leader_normal.png" id="3"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/plate_leader_fainted.png" id="4"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/plate_leader_marked.png" id="5"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/plate_leader_selected_dim.png" id="6"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/plate_leader_selected_bright.png" id="7"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/plate_leader_selected_fainted_dim.png" id="8"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/plate_leader_selected_fainted_bright.png" id="9"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/plate_leader_marked_selected_dim.png" id="10"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/plate_leader_marked_selected_bright.png" id="11"]
+
+[resource]
+script = ExtResource("1")
+empty = ExtResource("2")
+normal = ExtResource("3")
+fainted = ExtResource("4")
+marked = ExtResource("5")
+selected_dim = ExtResource("6")
+selected_bright = ExtResource("7")
+selected_fainted_dim = ExtResource("8")
+selected_fainted_bright = ExtResource("9")
+marked_selected_dim = ExtResource("10")
+marked_selected_bright = ExtResource("11")

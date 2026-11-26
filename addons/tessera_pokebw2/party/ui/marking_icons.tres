@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="TPartyTextureSet" format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/party/ui/t_party_texture_set.gd" id="1"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/markings/circle_on.png" id="2"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/markings/circle_off.png" id="3"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/markings/triangle_on.png" id="4"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/markings/triangle_off.png" id="5"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/markings/square_on.png" id="6"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/markings/square_off.png" id="7"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/markings/heart_on.png" id="8"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/markings/heart_off.png" id="9"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/markings/star_on.png" id="10"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/markings/star_off.png" id="11"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/markings/diamond_on.png" id="12"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/markings/diamond_off.png" id="13"]
+
+[resource]
+script = ExtResource("1")
+textures = Dictionary[String, Texture2D]({
+"circle_on": ExtResource("2"),
+"circle_off": ExtResource("3"),
+"triangle_on": ExtResource("4"),
+"triangle_off": ExtResource("5"),
+"square_on": ExtResource("6"),
+"square_off": ExtResource("7"),
+"heart_on": ExtResource("8"),
+"heart_off": ExtResource("9"),
+"star_on": ExtResource("10"),
+"star_off": ExtResource("11"),
+"diamond_on": ExtResource("12"),
+"diamond_off": ExtResource("13")
+})

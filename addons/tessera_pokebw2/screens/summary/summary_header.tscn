@@ -1,0 +1,150 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://addons/tessera_pokebw2/party/ui/bw2_theme.tres" id="1"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/summary/t_summary_header.gd" id="2"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/party/ui/ball_icons.tres" id="3"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/party/ui/status_icons.tres" id="4"]
+[ext_resource type="ShaderMaterial" path="res://addons/tessera_pokebw2/party/ui/text_male.tres" id="5"]
+[ext_resource type="ShaderMaterial" path="res://addons/tessera_pokebw2/party/ui/text_female.tres" id="6"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/balls/pokeball.png" id="7"]
+[ext_resource type="ShaderMaterial" path="res://addons/tessera_pokebw2/party/ui/text_light.tres" id="8"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/shiny.png" id="9"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/pokerus_cured.png" id="10"]
+[ext_resource type="ShaderMaterial" path="res://addons/tessera_pokebw2/party/ui/text_dark.tres" id="11"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0.122, 0.165, 0.239, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.184, 0.659, 0.941, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(0.949, 0.961, 0.973, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.765, 0.8, 0.839, 1)
+
+[node name="SummaryHeader" type="Control" node_paths=PackedStringArray("ball_icon", "name_label", "shiny_icon", "cured_icon", "gender_label", "level_label", "status_icon", "number_label")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 304.0
+offset_bottom = 24.0
+mouse_filter = 2
+theme = ExtResource("1")
+script = ExtResource("2")
+ball_icon = NodePath("Ball")
+name_label = NodePath("Name")
+shiny_icon = NodePath("Shiny")
+cured_icon = NodePath("Cured")
+gender_label = NodePath("Gender")
+level_label = NodePath("Level")
+status_icon = NodePath("Status")
+number_label = NodePath("Number")
+balls = ExtResource("3")
+status_icons = ExtResource("4")
+male_material = ExtResource("5")
+female_material = ExtResource("6")
+
+[node name="Bar" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 240.0
+offset_bottom = 24.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="NumberBox" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 242.0
+offset_top = 0.0
+offset_right = 304.0
+offset_bottom = 24.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+
+[node name="Ball" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 20.0
+offset_bottom = 20.0
+mouse_filter = 2
+texture = ExtResource("7")
+
+[node name="Name" type="Label" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 4.0
+offset_right = 106.0
+offset_bottom = 20.0
+material = ExtResource("8")
+text = "Pokémon"
+auto_translate_mode = 2
+clip_text = true
+
+[node name="Shiny" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 108.0
+offset_top = 8.0
+offset_right = 116.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("9")
+
+[node name="Cured" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 118.0
+offset_top = 8.0
+offset_right = 126.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("10")
+
+[node name="Gender" type="Label" parent="."]
+layout_mode = 0
+offset_left = 130.0
+offset_top = 4.0
+offset_right = 142.0
+offset_bottom = 20.0
+material = ExtResource("5")
+text = "♂"
+auto_translate_mode = 2
+clip_text = true
+
+[node name="Level" type="Label" parent="."]
+layout_mode = 0
+offset_left = 144.0
+offset_top = 4.0
+offset_right = 194.0
+offset_bottom = 20.0
+material = ExtResource("8")
+text = "Lv.50"
+auto_translate_mode = 2
+clip_text = true
+
+[node name="Status" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 196.0
+offset_top = 4.0
+offset_right = 236.0
+offset_bottom = 20.0
+mouse_filter = 2
+stretch_mode = 3
+
+[node name="Number" type="Label" parent="."]
+layout_mode = 0
+offset_left = 244.0
+offset_top = 4.0
+offset_right = 302.0
+offset_bottom = 20.0
+material = ExtResource("11")
+text = "No.000"
+auto_translate_mode = 2
+horizontal_alignment = 1
+clip_text = true

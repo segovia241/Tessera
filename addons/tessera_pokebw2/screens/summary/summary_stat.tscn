@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://addons/tessera_pokebw2/party/ui/bw2_theme.tres" id="1"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/summary/t_summary_stat.gd" id="2"]
+[ext_resource type="ShaderMaterial" path="res://addons/tessera_pokebw2/party/ui/text_label.tres" id="3"]
+[ext_resource type="ShaderMaterial" path="res://addons/tessera_pokebw2/party/ui/text_red.tres" id="4"]
+[ext_resource type="ShaderMaterial" path="res://addons/tessera_pokebw2/party/ui/text_blue.tres" id="5"]
+[ext_resource type="ShaderMaterial" path="res://addons/tessera_pokebw2/party/ui/text_dark.tres" id="6"]
+
+[node name="SummaryStat" type="Control" node_paths=PackedStringArray("name_label", "value_label", "judge_label")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 136.0
+offset_bottom = 16.0
+custom_minimum_size = Vector2(0, 16)
+mouse_filter = 2
+theme = ExtResource("1")
+script = ExtResource("2")
+name_label = NodePath("Name")
+value_label = NodePath("Value")
+judge_label = NodePath("Judge")
+normal_material = ExtResource("3")
+plus_material = ExtResource("4")
+minus_material = ExtResource("5")
+
+[node name="Line" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -1.0
+offset_right = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.765, 0.8, 0.839, 1)
+
+[node name="Name" type="Label" parent="."]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 0.0
+offset_right = 48.0
+offset_bottom = 16.0
+material = ExtResource("3")
+text = "POKEMON_STAT_HP"
+
+[node name="Judge" type="Label" parent="."]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 0.0
+offset_right = 116.0
+offset_bottom = 16.0
+material = ExtResource("6")
+auto_translate_mode = 2
+horizontal_alignment = 2
+clip_text = true
+
+[node name="Value" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_right = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+material = ExtResource("6")
+text = "0"
+auto_translate_mode = 2
+horizontal_alignment = 2

@@ -1,0 +1,107 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://addons/tessera_pokebw2/party/ui/bw2_theme.tres" id="1"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/summary/t_summary_move_slot.gd" id="2"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/party/ui/type_badge.tscn" id="3"]
+[ext_resource type="ShaderMaterial" path="res://addons/tessera_pokebw2/party/ui/text_dark.tres" id="4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0.89, 0.91, 0.933, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.765, 0.8, 0.839, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(0.282, 0.753, 0.282, 0.25)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.282, 0.753, 0.282, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.184, 0.659, 0.941, 1)
+
+[node name="SummaryMoveSlot" type="TextureButton" node_paths=PackedStringArray("type_badge", "name_label", "pp_label", "cursor_frame", "marked_frame")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 148.0
+offset_bottom = 20.0
+custom_minimum_size = Vector2(148, 20)
+focus_mode = 0
+theme = ExtResource("1")
+script = ExtResource("2")
+type_badge = NodePath("Type")
+name_label = NodePath("Name")
+pp_label = NodePath("Pp")
+cursor_frame = NodePath("Cursor")
+marked_frame = NodePath("Marked")
+
+[node name="Back" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="Marked" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+visible = false
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+
+[node name="Cursor" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+visible = false
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3")
+
+[node name="Type" parent="." instance=ExtResource("3")]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 2.0
+offset_right = 35.0
+offset_bottom = 18.0
+
+[node name="Name" type="Label" parent="."]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 2.0
+offset_right = 114.0
+offset_bottom = 18.0
+material = ExtResource("4")
+text = "-"
+auto_translate_mode = 2
+clip_text = true
+
+[node name="Pp" type="Label" parent="."]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 2.0
+offset_right = 145.0
+offset_bottom = 18.0
+material = ExtResource("4")
+auto_translate_mode = 2
+horizontal_alignment = 2
+clip_text = true

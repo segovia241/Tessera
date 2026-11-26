@@ -208,3 +208,129 @@ BATTLE_PARTNER_LEFT,Your partner left; the computer plays their Pokémon.,Tu com
 BATTLE_REJECT_MECHANIC_TAKEN,Your partner is already using that this turn.,Tu compañero ya lo usa en este turno.
 BATTLE_MSG_WIN_TEAM,{trainer} won the battle!,¡{trainer} ganaron el combate!
 BATTLE_TEAM_NAMES,{a} & {b},{a} y {b}
+PARTY_MENU_TITLE,Pokémon,Pokémon
+PARTY_EGG,Egg,Huevo
+PARTY_PROMPT_CHOOSE,Choose a Pokémon.,Elige a un Pokémon.
+PARTY_PROMPT_WHAT,Do what with {name}?,¿Qué hacer con {name}?
+PARTY_PROMPT_SWITCH,Move to where?,¿Con quién lo cambias?
+PARTY_PROMPT_ITEM,Do what with an item?,¿Qué hacer con el objeto?
+PARTY_MSG_CANNOT_CHOOSE,{name} can't be chosen.,No puedes elegir a {name}.
+PARTY_MSG_NO_ITEM,{name} isn't holding anything.,{name} no lleva ningún objeto.
+PARTY_MSG_ITEM_TAKEN,Put the {item} in the Bag.,Has guardado {item} en la Mochila.
+PARTY_MSG_ITEM_GIVEN,{name} is now holding the {item}.,{name} lleva ahora {item}.
+PARTY_MSG_BAG_FULL,The Bag has no room for the {item}.,No queda sitio en la Mochila para {item}.
+PARTY_MSG_NO_BAG,There is no Bag to use.,No hay Mochila que usar.
+PARTY_MENU_SUMMARY,SUMMARY,DATOS
+PARTY_MENU_SWITCH,SWITCH,CAMBIAR
+PARTY_MENU_ITEM,ITEM,OBJETO
+PARTY_MENU_CANCEL,CANCEL,SALIR
+PARTY_MENU_GIVE,GIVE,DAR
+PARTY_MENU_TAKE,TAKE,QUITAR
+PARTY_PREVIEW_EMPTY,No Pokémon,Sin Pokémon
+SUMMARY_LEVEL,Lv.{level},Nv.{level}
+SUMMARY_NUMBER,No.{number},N.{number}
+SUMMARY_YES,Yes,Sí
+SUMMARY_NO,No,No
+SUMMARY_NONE,None,Ninguno
+SUMMARY_POKERUS_ACTIVE,Infected,Infectado
+SUMMARY_POKERUS_CURED,Cured,Curado
+SUMMARY_PP,{pp}/{max},{pp}/{max}
+SUMMARY_VIEW_STATS,STATS,ESTADÍSTICAS
+SUMMARY_VIEW_IVS,IVs,IVs
+SUMMARY_VIEW_EVS,EVs,EVs
+SUMMARY_BUTTON_DONE,Done,Listo
+SUMMARY_BUTTON_MARKINGS,Markings,Marcas
+SUMMARY_BUTTON_VIEW,IVs / EVs,IVs / EVs
+SUMMARY_BUTTON_MOVES,Pick a move,Elegir mov.
+SUMMARY_BUTTON_REORDER,Reorder,Reordenar
+SUMMARY_BUTTON_BACK,Back,Volver
+SUMMARY_PAGE_INFO,POKéMON INFO,INFORMACIÓN
+SUMMARY_PAGE_STATS,POKéMON STATS,ESTADÍSTICAS
+SUMMARY_PAGE_MOVES,POKéMON MOVES,MOVIMIENTOS
+SUMMARY_PAGE_ORIGIN,TRAINER MEMO,ORIGEN
+SUMMARY_SPECIES,Species,Especie
+SUMMARY_TYPE,Type,Tipo
+SUMMARY_ABILITY,Ability,Habilidad
+SUMMARY_NATURE,Nature,Naturaleza
+SUMMARY_ITEM,Item,Objeto
+SUMMARY_TERA_TYPE,Tera Type,Teratipo
+SUMMARY_EXPERIENCE,Exp. Points,Puntos Exp.
+SUMMARY_TO_NEXT,To Next Lv.,Sig. nivel
+SUMMARY_POWER,Pow.,Pot.
+SUMMARY_ACCURACY,Acc.,Prec.
+SUMMARY_OT,OT,EO
+SUMMARY_ID,ID No.,N.º ID
+SUMMARY_EGG_DATE,Egg received,Huevo recibido
+SUMMARY_EGG_PLACE,Egg from,Huevo de
+SUMMARY_MET_DATE,Met on,Fecha
+SUMMARY_MET_PLACE,Met at,Lugar
+SUMMARY_MET_LEVEL,Met at Lv.,Nivel inicial
+SUMMARY_HATCHED_DATE,Hatched on,Eclosión
+SUMMARY_HATCHED_PLACE,Hatched at,Eclosionó en
+POKEMON_STAT_HP,HP,PS
+POKEMON_CATEGORY_PHYSICAL,Physical,Físico
+POKEMON_CATEGORY_SPECIAL,Special,Especial
+POKEMON_CATEGORY_STATUS,Status,Estado
+POKEMON_DATE,{month}/{day}/{year},{day}/{month}/{year}
+POKEMON_THOUSANDS,",",.
+POKEMON_JUDGE_0,No good,Fatal
+POKEMON_JUDGE_1,Decent,Normal
+POKEMON_JUDGE_2,Pretty good,Bien
+POKEMON_JUDGE_3,Very good,Muy bien
+POKEMON_JUDGE_4,Fantastic,Fantástico
+POKEMON_JUDGE_5,Best,Inmejorable
+POKEMON_NATURE_HARDY,Hardy,Fuerte
+POKEMON_NATURE_LONELY,Lonely,Huraña
+POKEMON_NATURE_BRAVE,Brave,Audaz
+POKEMON_NATURE_ADAMANT,Adamant,Firme
+POKEMON_NATURE_NAUGHTY,Naughty,Pícara
+POKEMON_NATURE_BOLD,Bold,Osada
+POKEMON_NATURE_DOCILE,Docile,Dócil
+POKEMON_NATURE_RELAXED,Relaxed,Plácida
+POKEMON_NATURE_IMPISH,Impish,Agitada
+POKEMON_NATURE_LAX,Lax,Floja
+POKEMON_NATURE_TIMID,Timid,Miedosa
+POKEMON_NATURE_HASTY,Hasty,Activa
+POKEMON_NATURE_SERIOUS,Serious,Seria
+POKEMON_NATURE_JOLLY,Jolly,Alegre
+POKEMON_NATURE_NAIVE,Naive,Ingenua
+POKEMON_NATURE_MODEST,Modest,Modesta
+POKEMON_NATURE_MILD,Mild,Afable
+POKEMON_NATURE_QUIET,Quiet,Mansa
+POKEMON_NATURE_BASHFUL,Bashful,Tímida
+POKEMON_NATURE_RASH,Rash,Alocada
+POKEMON_NATURE_CALM,Calm,Serena
+POKEMON_NATURE_GENTLE,Gentle,Amable
+POKEMON_NATURE_SASSY,Sassy,Grosera
+POKEMON_NATURE_CAREFUL,Careful,Cauta
+POKEMON_NATURE_QUIRKY,Quirky,Rara
+POKEMON_CHARACTERISTIC_HP_0,Loves to eat.,Le encanta comer.
+POKEMON_CHARACTERISTIC_HP_1,Takes plenty of siestas.,A menudo se duerme.
+POKEMON_CHARACTERISTIC_HP_2,Nods off a lot.,Duerme mucho.
+POKEMON_CHARACTERISTIC_HP_3,Scatters things often.,Suele desordenar cosas.
+POKEMON_CHARACTERISTIC_HP_4,Likes to relax.,Le gusta relajarse.
+POKEMON_CHARACTERISTIC_ATK_0,Proud of its power.,Orgulloso de su fuerza.
+POKEMON_CHARACTERISTIC_ATK_1,Likes to thrash about.,Le gusta revolverse.
+POKEMON_CHARACTERISTIC_ATK_2,A little quick tempered.,A veces se enfada.
+POKEMON_CHARACTERISTIC_ATK_3,Likes to fight.,Le gusta luchar.
+POKEMON_CHARACTERISTIC_ATK_4,Quick tempered.,Tiene mal genio.
+POKEMON_CHARACTERISTIC_DEF_0,Sturdy body.,Cuerpo resistente.
+POKEMON_CHARACTERISTIC_DEF_1,Capable of taking hits.,Aguanta bien los golpes.
+POKEMON_CHARACTERISTIC_DEF_2,Highly persistent.,Muy persistente.
+POKEMON_CHARACTERISTIC_DEF_3,Good endurance.,Muy resistente.
+POKEMON_CHARACTERISTIC_DEF_4,Good perseverance.,Muy perseverante.
+POKEMON_CHARACTERISTIC_SPE_0,Likes to run.,Le gusta correr.
+POKEMON_CHARACTERISTIC_SPE_1,Alert to sounds.,Alerta a los sonidos.
+POKEMON_CHARACTERISTIC_SPE_2,Impetuous and silly.,Impetuoso y bobo.
+POKEMON_CHARACTERISTIC_SPE_3,Somewhat of a clown.,Le gusta hacer el tonto.
+POKEMON_CHARACTERISTIC_SPE_4,Quick to flee.,Huye rápido.
+POKEMON_CHARACTERISTIC_SPA_0,Highly curious.,Muy curioso.
+POKEMON_CHARACTERISTIC_SPA_1,Mischievous.,Le gusta hacer travesuras.
+POKEMON_CHARACTERISTIC_SPA_2,Thoroughly cunning.,Muy astuto.
+POKEMON_CHARACTERISTIC_SPA_3,Often lost in thought.,Suele estar en Babia.
+POKEMON_CHARACTERISTIC_SPA_4,Very finicky.,Muy melindroso.
+POKEMON_CHARACTERISTIC_SPD_0,Strong willed.,De voluntad firme.
+POKEMON_CHARACTERISTIC_SPD_1,Somewhat vain.,Algo orgulloso.
+POKEMON_CHARACTERISTIC_SPD_2,Strongly defiant.,Muy insolente.
+POKEMON_CHARACTERISTIC_SPD_3,Hates to lose.,Odia perder.
+POKEMON_CHARACTERISTIC_SPD_4,Somewhat stubborn.,Algo cabezota.
