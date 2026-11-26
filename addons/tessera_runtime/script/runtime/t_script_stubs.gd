@@ -1,6 +1,6 @@
 class_name TScriptStubs
 extends RefCounted
-## Script commands and specials that need a system the runtime does not have (items, party,
+## Script commands and specials that need a system the runtime does not have (party,
 ## battles, shops, weather, the event camera...). Each is registered as a stub: running it reports
 ## that the command is not available, sets VAR_RESULT to 0 and the script goes on. A module makes
 ## one real with `TScript.register(name, handler)` (or `TScript.register_special`).
@@ -9,8 +9,7 @@ const COMMANDS: PackedStringArray = [
 	"trainerbattle_single", "trainerbattle_two_trainers", "trainerbattle_no_intro", "setwildbattle", "dowildbattle",
 	"givemon", "getpartysize", "setmonexp", "setmonexpleft", "teachmove", "choosestarter", "checkpartymove",
 	"bufferspeciesname", "playmoncry", "waitmoncry",
-	"giveitem", "finditem", "additem", "removeitem", "checkitem", "checkitemspace", "bufferitemname", "pokemart",
-	"addmoney", "removemoney", "checkmoney",
+	"pokemart",
 	"setweather", "doweather", "resetweather",
 	"getseason", "setseason", "resetseason", "seasonbanner",
 	"setrespawn", "dofieldeffect", "waitfieldeffect", "emote",

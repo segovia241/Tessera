@@ -76,10 +76,14 @@ Nothing is declared: a flag or a variable exists as soon as a script names it.
 | `FLAG_TEMP_*`, `VAR_TEMP_*` | Until the map changes |
 | `VAR_RESULT`, `VAR_0x8000`..`VAR_0x8015`, `VAR_FACING`, `VAR_LAST_TALKED` | In memory (results of commands) |
 | `STR_VAR_1`..`STR_VAR_3` | In memory (text for `{STR_VAR_1}`) |
+| `TEXT_*` (`setstringvar`) | Forever: texts saved with the game, `{TEXT_X}` in messages |
 | `defeated(TRAINER_X)` | Forever |
 
 From GDScript: `TScript.get_flag("FLAG_X")`, `TScript.set_flag("FLAG_X", true)`,
 `TScript.get_var("VAR_X")`, `TScript.set_var("VAR_X", 3)`.
+
+Some flags come defined with a default, a label and a place in the debug menu (the Running Shoes,
+badges, Surf), and you can define yours: `FLAGS.md`.
 
 ### Text and translations
 
@@ -134,9 +138,9 @@ itself.
 
 ## Commands that are not there yet
 
-Items, Pokémon, battles, shops, money, weather, the event camera and a few more are commands of
+Pokémon, battles, shops, weather, the event camera and a few more are commands of
 systems Tessera does not have in the runtime. They compile, and when a script runs one it reports
-`the command 'giveitem' is not available` in the output, leaves 0 in `VAR_RESULT` and goes on. A
+`the command 'camerafree' is not available` in the output, leaves 0 in `VAR_RESULT` and goes on. A
 module that brings the system makes them work. The list is in `SCRIPTING_REFERENCE.md`.
 
 ## Adding your own commands

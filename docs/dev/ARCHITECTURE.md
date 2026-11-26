@@ -39,7 +39,8 @@ Godot editor.
 | `addons/tessera_runtime/net/transport/` | Transports and what they need: `TNetTransport`, ENet, WebRTC, the in-memory loopback, invite codes, signaling, port mappers | yes |
 | `addons/tessera_runtime/maps/` | Map data resources: `TMapProperties` (.tres per map: name, music, weather, rules, connections), `TMapConnection`, `TMapMusic` (map music player), `TMapTravel` (fade, scene change, arrival at a warp, arrival events), `TWarp`/`TMapWarps` (the warps of a map), `TDataTiles` (the data tile set of the Collision and Behavior layers) | yes |
 | `addons/tessera_runtime/followers/` | The line that walks behind a player: `TFollowers` (companion, module sources, surf, connections, remote players), `TFollowersSection` (save), `TFollowersScript` (`actorpair*` commands) | yes |
-| `addons/tessera_runtime/save/` | Save slots: `TSave`, `TSaveSection`, `TGameState` (flags, vars, play time, location), `TSaveFile` | yes |
+| `addons/tessera_runtime/save/` | Save slots: `TSave`, `TSaveSection`, `TGameState` (flags, vars, texts, play time, location), `TSaveFile` | yes |
+| `addons/tessera_runtime/flags/` | Game flags: `TGameFlags` (definitions, defaults, sections over the save's values), `TDebugFlags` (debug menu "Flags") | yes |
 | `addons/tessera_runtime/field/` | Field moves on the map: `TSurf` (start Surf, the module's asker, debug placement; `docs/dev/SURF.md`) | yes |
 | `addons/tessera_runtime/nodes/` | Scene nodes that wrap the core: `TesseraMap`, `TesseraActor`, `TesseraPlayer`, `TesseraNetwork` | yes |
 | `addons/tessera_runtime/screens/` | Game screens: `TGameScreen`, `TGameScreens` (stack and scene registry), `TGameBoot`, `TStartMenu`; one folder per screen | yes |
@@ -66,6 +67,7 @@ addons/tessera_runtime/
   net/transport/   transport base, ENet, WebRTC, loopback, invite codes, signaling, port mappers
   maps/            TMapProperties, TMapConnection, TMapMusic
   save/            TSave, TSaveSection, TGameState, TSaveFile
+  flags/           TGameFlags, TDebugFlags
   field/           field moves: TSurf
   nodes/           scene nodes: TesseraMap, TesseraActor, TesseraPlayer, TesseraNetwork
   ui/              in-game menus, name tags, controller diagram, runtime theme, HD world view
@@ -313,6 +315,15 @@ Static `TSave`, no autoload. Systems register a `TSaveSection` (`id`, `version`,
 system claims are kept and written back, so module saves load in builds without the module.
 `TesseraMap.build()` calls `TSave.map_started(map)` before `map_ready` (clears map flags, applies a
 pending Continue location). Details: `docs/dev/SAVE.md`.
+
+### Game flags (`flags/`)
+`TGameFlags` (static) describes values of `TGameState` by their script names: kinds `SWITCH`
+(flag), `NUMBER` and `CHOICE` (variable), `TEXT` (text); `define_switch`, `define_number`,
+`define_choice`, `define_text`, `define_section`; a default per definition that the project setting
+`tessera/flags/<name>` overrides and that `TGameState` returns while the save has no value of its
+own; `flag`, `number`, `text`, `value`, `set_value`, `reset`; `events()` (`changed(name, value)`,
+`reloaded`). Runtime flag `FLAG_SYS_B_DASH` (running, on); modules add theirs from their boot
+scripts. `TDebugFlags` is the debug menu entry. Details: `docs/dev/FLAGS.md`.
 
 ### Game shell (`screens/`, `settings/`, `audio/`, `ui/tessera_screen_host.gd`)
 Game screens are scenes designed at 640x360 and shown through `TesseraScreenHost`, which scales

@@ -105,6 +105,9 @@ Kept in `TSave.state()` (`TGameState`), so they are saved with the game:
 | `0x4000`..`0x40FF` | `TGameState` variable `VAR_0x40XX` |
 | `defeated(TRAINER_X)` | `TGameState` flag `trainer:TRAINER_X` |
 | `STR_VAR_1`..`3` | `TMessage` text buffers, memory |
+| `TEXT_X` (`setstringvar`, `bufferstringvar`, `{TEXT_X}`) | `TGameState` text `TEXT_X` |
+
+A name defined in `TGameFlags` that the save never set reads as its default (`docs/dev/FLAGS.md`).
 
 ## Map integration
 

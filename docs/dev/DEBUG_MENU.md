@@ -59,6 +59,7 @@ TDebugMenu.register(&"party.heal", "DEBUG_PARTY_HEAL", "DEBUG_SECTION_PARTY", TP
 | `save` | `DEBUG_SECTION_GAME` | `TSave.save_game(map, slot)` with the current `TesseraMap`, or `TSave.save_slot(slot)` without one. A submenu of slots when `tessera/save/slots` is above 1 |
 | `load` | `DEBUG_SECTION_GAME` | Loads the slot and travels to its map (`TSave.continue_game`), closing every screen. Stays in the menu with a message when the slot is empty or its map is missing |
 | `language` | `DEBUG_SECTION_GAME` | Submenu: system and every available language; shows the current one |
+| `flags` | `DEBUG_SECTION_GAME` | `TDebugFlags` (`addons/tessera_runtime/flags/`): every `TGameFlags` section and the flags scripts set, to see, change and reset them (`FLAGS.md`) |
 | `screens` | `DEBUG_SECTION_SCREENS` | Submenu: every id registered with `TGameScreens.register` (except `debug`); closes the menu and opens it with no arguments |
 | `title` | `DEBUG_SECTION_SCREENS` | Closes every screen and opens `title`. Hidden until a `title` screen is registered |
 | `fullscreen` | `DEBUG_SECTION_DISPLAY` | Flips `TSettings.DISPLAY_FULLSCREEN`; desktop only |

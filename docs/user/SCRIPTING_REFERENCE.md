@@ -66,7 +66,18 @@ You rarely write these: `if`, `while`, `switch` and `break` become them.
 | `checktrainerflag` | TRAINER | yes | For `goto_if` (equal when defeated) |
 | `settrainerflag`, `cleartrainerflag` | TRAINER | yes | Marks defeated, not defeated |
 
-Variables wrap at 16 bits: 65535 + 1 is 0.
+| `setstringvar` | TEXT_X, TEXT | yes | Tessera: stores a text in the save (`{TEXT_X}` in messages shows it) |
+| `bufferstringvar` | STR_VAR_N, TEXT_X | yes | Tessera: copies a saved text to `{STR_VAR_N}` |
+
+Variables wrap at 16 bits: 65535 + 1 is 0. A flag, variable or text defined in `TGameFlags` that
+the save never set reads as its default (some start on, such as `FLAG_SYS_B_DASH` and
+`FLAG_CAN_SURF`); see `FLAGS.md`.
+
+## Items and money
+
+| Command | Arguments | Status | What it does |
+|---|---|---|---|
+| `giveitem`, `finditem`, `additem`, `removeitem`, `checkitem`, `checkitemspace`, `addmoney`, `removemoney`, `checkmoney` | ITEM[, N] or AMOUNT | yes | The bag and the money; arguments and messages in `INVENTORY.md` |
 
 ## Messages and choices
 
@@ -84,7 +95,7 @@ Variables wrap at 16 bits: 65535 + 1 is 0.
 | `buffernumberstring` | STR_VAR_N, NUMBER | yes | Stores a number as text |
 | `msgstyle` | NAME | yes | Tessera: the next messages of the script use the style registered with that name (`""` goes back) |
 | `bufferspeciesname` | STR_VAR_N, SPECIES | stub | Name of a species |
-| `bufferitemname` | STR_VAR_N, ITEM | stub | Name of an item |
+| `bufferitemname` | STR_VAR_N, ITEM | yes | Name of an item (`INVENTORY.md`) |
 
 ## Characters
 
@@ -182,7 +193,8 @@ camera object is not available.
 | Special | Status | What it does |
 |---|---|---|
 | `GetPlayerFacingDirection` | yes | Returns `DIR_*` |
-| `HealPlayerParty`, `RecargarTeraorbe`, `ShowPokemonStorageSystemPC`, `GetBadgeCount`, `GetBattleOutcome` | stub | Party, PC, badges, battles |
+| `GetBadgeCount` | Pokémon projects | How many of `FLAG_BADGE01_GET`..`FLAG_BADGE08_GET` are set (`FLAGS.md`); a stub without the module |
+| `HealPlayerParty`, `RecargarTeraorbe`, `ShowPokemonStorageSystemPC`, `GetBattleOutcome` | stub | Party, PC, battles |
 | `SpawnCameraObject`, `RemoveCameraObject` | stub | pokeemerald's camera object |
 
 Add yours with `TScript.register_special`.
@@ -193,7 +205,7 @@ Add yours with `TScript.register_special`.
 |---|---|
 | Battles | `trainerbattle_single`, `trainerbattle_two_trainers`, `trainerbattle_no_intro`, `setwildbattle`, `dowildbattle` |
 | Pokémon | `givemon`, `getpartysize`, `setmonexp`, `setmonexpleft`, `teachmove`, `choosestarter`, `checkpartymove`, `bufferspeciesname`, `playmoncry`, `waitmoncry` |
-| Items and money | `giveitem`, `finditem`, `additem`, `removeitem`, `checkitem`, `checkitemspace`, `bufferitemname`, `pokemart`, `addmoney`, `removemoney`, `checkmoney` |
+| Shops | `pokemart` |
 | Weather | `setweather`, `doweather`, `resetweather` |
 | Seasons | `getseason`, `setseason`, `resetseason`, `seasonbanner` |
 | Cutscenes | `emote`, `camerafree`, `cameramoveto`, `cameramovetoxy`, `cameramoveby`, `camerawait`, `camerareturn`, `camerabind`, `camerashake` |
@@ -215,7 +227,8 @@ normal scripts. The other pokeemerald types (`ON_RESUME`, `ON_WARP_INTO_MAP_TABL
 |---|---|
 | `TScript.load_program(path, reload = false) -> TPksProgram` | Compiles a file (once); `error` holds a compile error |
 | `TScript.run(map, path, label, target = null) -> TScriptContext` | Runs a script on a map |
-| `TScript.get_flag` / `set_flag`, `get_var` / `set_var`, `trainer_defeated` / `set_trainer_defeated` | Flags, variables, trainers |
+| `TScript.get_flag` / `set_flag`, `get_var` / `set_var`, `get_text` / `set_text`, `trainer_defeated` / `set_trainer_defeated` | Flags, variables, texts, trainers |
+| `TGameFlags.define_switch`, `define_number`, `define_choice`, `define_text` | Names, defaults, labels and debug menu sections of flags (`FLAGS.md`) |
 | `TScript.value(text)`, `raw_value(text)` | Reads an argument as a number |
 | `TScript.register(name, handler)`, `register_stub(name)`, `unregister(name)`, `is_stub(name)`, `command_names()`, `stub_names()` | Commands |
 | `TScript.register_special(name, handler)`, `register_constant(name, value)`, `register_var(name, getter, setter)` | Specials, constants, variables backed by code |

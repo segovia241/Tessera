@@ -8,8 +8,10 @@ nobody walks into it, and a surfing player only moves on it.
 Stand in front of water and press the interact button (A). If a Pokémon in the party knows Surf (an
 Egg does not count), the game asks "The water is a deep blue... Would you like to surf on it?". Yes:
 "<Pokémon> used Surf!", a Pokémon appears on the water and the player hops on. Walk toward land to
-hop off. As in Black 2 and White 2 no badge is needed; to ask for one, set
-`TBw2Surf.required_flag` to a game flag from a script of your game.
+hop off. As in Black 2 and White 2 no badge is needed: the game flag `FLAG_CAN_SURF` starts on.
+To make Surf wait for a badge or an event, turn its default off with the project setting
+`tessera/flags/FLAG_CAN_SURF` and `setflag(FLAG_CAN_SURF)` from the script that gives it (example
+in `FLAGS.md`).
 
 While surfing the player moves at running speed, cannot run or jump ledges, and the Pokémon that
 follow the player hide until it lands.

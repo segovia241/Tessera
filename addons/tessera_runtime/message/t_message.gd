@@ -15,6 +15,7 @@ const SCENE: String = "res://addons/tessera_runtime/message/message_screen.tscn"
 const DEFAULT_STYLE: String = "res://addons/tessera_runtime/message/default_style.tres"
 const STYLE_SETTING: String = "tessera/message/style"
 const PLAYER: String = "PLAYER"
+const TEXT_PREFIX: String = "TEXT_"
 
 ## The player's name for {PLAYER}. Empty uses the translated default.
 static var player_name: String = ""
@@ -204,4 +205,6 @@ static func _placeholder(placeholder: String, original: String) -> String:
 		return player_name if not player_name.is_empty() else str(TranslationServer.translate(&"MESSAGE_PLAYER_NAME"))
 	if placeholder.begins_with("STR_VAR_"):
 		return ""
+	if placeholder.begins_with(TEXT_PREFIX):
+		return TSave.state().get_text(StringName(placeholder))
 	return original

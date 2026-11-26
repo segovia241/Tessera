@@ -426,3 +426,16 @@ FOLLOWER_POKEMON_HAPPY,{name} seems happy to be with you.,{name} parece contento
 DEBUG_BW2_FOLLOWERS,Pokémon following,Pokémon que te siguen
 DEBUG_BW2_FOLLOWERS_SET,{count} following,{count} te siguen
 DEBUG_BW2_FOLLOWERS_DONE,{count} Pokémon follow you now.,Ahora te siguen {count} Pokémon.
+BW2_FLAGS_SECTION_BADGES,Badges,Medallas
+BW2_FLAGS_SECTION_FIELD,Field,Campo
+BW2_FLAG_BADGE_01,Basic Badge,Medalla Base
+BW2_FLAG_BADGE_02,Toxic Badge,Medalla Toxina
+BW2_FLAG_BADGE_03,Insect Badge,Medalla Élitro
+BW2_FLAG_BADGE_04,Bolt Badge,Medalla Voltio
+BW2_FLAG_BADGE_05,Quake Badge,Medalla Temblor
+BW2_FLAG_BADGE_06,Jet Badge,Medalla Jet
+BW2_FLAG_BADGE_07,Legend Badge,Medalla Leyenda
+BW2_FLAG_BADGE_08,Wave Badge,Medalla Ola
+BW2_FLAG_BADGE_INFO,A gym badge. Scripts give it with setflag and read it with checkflag or GetBadgeCount.,Una medalla de gimnasio. Los scripts la dan con setflag y la leen con checkflag o GetBadgeCount.
+BW2_FLAG_CAN_SURF,Surf allowed,Surf permitido
+BW2_FLAG_CAN_SURF_INFO,FLAG_CAN_SURF: Surf can be used on the map. On by default (B2W2 asks for no badge).,FLAG_CAN_SURF: se puede usar Surf en el mapa. Activado por defecto (B2W2 no pide medalla).

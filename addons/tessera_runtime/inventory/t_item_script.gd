@@ -1,6 +1,6 @@
 class_name TItemScript
 extends RefCounted
-## The script commands for items and money, registered over the runtime's stubs: `giveitem`,
+## The script commands for items and money, registered by the inventory boot: `giveitem`,
 ## `finditem`, `additem`, `removeitem`, `checkitem`, `checkitemspace`, `bufferitemname`,
 ## `addmoney`, `removemoney`, `checkmoney`. They act on `TBag.current()`. When an item is found or
 ## obtained the player holds it up (`TFieldPose.start_item`, when a module registered the pose) until

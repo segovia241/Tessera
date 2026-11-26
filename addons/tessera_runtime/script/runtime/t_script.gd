@@ -323,6 +323,16 @@ static func set_flag(flag_name: String, on: bool) -> void:
 		TSave.state().set_flag(StringName(flag_name), on)
 
 
+## A text of the save (`setstringvar`), or its default in `TGameFlags`.
+static func get_text(text_name: String) -> String:
+	return TSave.state().get_text(StringName(text_name))
+
+
+static func set_text(text_name: String, text: String) -> void:
+	if not text_name.is_empty():
+		TSave.state().set_text(StringName(text_name), text)
+
+
 ## Forgets the VAR_TEMP_* variables. The map scripts node does it when its map starts.
 static func clear_temp() -> void:
 	_temp_vars.clear()

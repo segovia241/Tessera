@@ -322,3 +322,30 @@ NAME_INPUT_TOO_MANY_DIGITS,A name can have at most {count} digits.,Un nombre pue
 PLACE_NAME_SAMPLE,Place name,Nombre del lugar
 DEBUG_SAMPLE_MESSAGE,"This is a sample message, shown from the debug menu.","Este es un mensaje de ejemplo, abierto desde el menú debug."
 DEBUG_SAMPLE_BOX,Box 1,Caja 1
+FLAGS_SECTION_PLAYER,Player,Jugador
+FLAGS_RUNNING,Running Shoes,Deportivas
+FLAGS_RUNNING_INFO,FLAG_SYS_B_DASH: the player can run while holding the run button.,FLAG_SYS_B_DASH: el jugador puede correr manteniendo el botón de correr.
+FLAGS_EMPTY_TEXT,(empty),(vacío)
+DEBUG_FLAGS,Flags,Flags
+DEBUG_FLAGS_DEFINED,Game flags,Flags del juego
+DEBUG_FLAGS_SCRIPTS,Set by scripts,Puestos por scripts
+DEBUG_FLAGS_SCRIPT_VALUES,Script flags,Flags de scripts
+DEBUG_FLAGS_RAW_FLAGS,Flags,Flags
+DEBUG_FLAGS_RAW_VARS,Variables,Variables
+DEBUG_FLAGS_RAW_TEXTS,Texts,Textos
+DEBUG_FLAGS_NO_SCRIPT_VALUES,No flag set by scripts yet,Ningún script ha puesto flags todavía
+DEBUG_FLAGS_RESET,Reset to default,Volver al valor por defecto
+DEBUG_FLAGS_RESET_ONE,Reset {name},Restablecer {name}
+DEBUG_FLAGS_RESET_SECTION,Reset the whole section,Restablecer toda la sección
+DEBUG_FLAGS_SECTION_RESET,Every flag of the section is back to its default.,Todos los flags de la sección vuelven a su valor por defecto.
+DEBUG_FLAGS_ALL_DEFAULT,Everything is at its default,Todo está en su valor por defecto
+DEBUG_FLAGS_NOW,{name} = {value},{name} = {value}
+DEBUG_FLAGS_NO_INFO,{name} has no description.,{name} no tiene descripción.
+DEBUG_FLAGS_DEFAULT_IS,default: {value},por defecto: {value}
+DEBUG_FLAGS_STEP,{step},{step}
+DEBUG_FLAGS_MIN,Minimum ({value}),Mínimo ({value})
+DEBUG_FLAGS_MAX,Maximum ({value}),Máximo ({value})
+DEBUG_FLAGS_SET_TO,Set to {value},Poner a {value}
+DEBUG_FLAGS_RESET_TO,Reset to default ({value}),Valor por defecto ({value})
+DEBUG_FLAGS_CURRENT,current,actual
+DEBUG_FLAGS_TEXT_PROMPT,{name}?,¿{name}?

@@ -12,8 +12,8 @@ const MOUNT: String = "res://addons/tessera_pokebw2/art/emerald/field/surf_blob.
 const KEY_ASK: StringName = &"BW2_SURF_ASK"
 const KEY_USED: StringName = &"BW2_SURF_USED"
 
-## A game flag (`TSave.state()`) that must be set before Surf can be used out of battle. Empty: no
-## flag, as in B2W2, which asks for no badge.
+## Another game flag that must also be on before Surf can be used out of battle (a badge, for
+## instance), besides `TBw2Flags.CAN_SURF`. Empty: none, as in B2W2, which asks for no badge.
 static var required_flag: String = ""
 
 static var _asking: bool = false
@@ -35,8 +35,11 @@ static func surfer(party: TParty) -> TPokemon:
 	return null
 
 
-## Whether the game lets the player surf: a Pokémon with Surf, and `required_flag` when there is one.
+## Whether the game lets the player surf: the flag `FLAG_CAN_SURF` (on by default), `required_flag`
+## when there is one, and a Pokémon with Surf.
 static func allowed(party: TParty) -> bool:
+	if not TBw2Flags.can_surf():
+		return false
 	if not required_flag.is_empty() and not TSave.state().flag(StringName(required_flag)):
 		return false
 	return surfer(party) != null

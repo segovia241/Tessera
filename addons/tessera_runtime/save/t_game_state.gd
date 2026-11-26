@@ -1,7 +1,9 @@
 class_name TGameState
 extends TSaveSection
-## Progress every Tessera game keeps: story flags, variables, flags that reset each time a map
-## starts, play time and where the player stands. Get it with [method TSave.state].
+## Progress every Tessera game keeps: story flags, variables, texts, flags that reset each time a
+## map starts, play time and where the player stands. Get it with [method TSave.state]. A flag,
+## variable or text the save never set reads as its default in `TGameFlags` (off, 0, empty when it
+## is not defined there); every change is reported through `TGameFlags.events()`.
 
 const ID: StringName = &"tessera.state"
 const PLAYTIME_MAX_MS: int = ((999 * 60 + 59) * 60 + 59) * 1000
@@ -19,6 +21,7 @@ var from_save: bool = false
 var _flags: Dictionary[StringName, bool] = {}
 var _map_flags: Dictionary[StringName, bool] = {}
 var _vars: Dictionary[StringName, int] = {}
+var _texts: Dictionary[StringName, String] = {}
 var _playtime_ms: int = 0
 var _clock_ms: int = 0
 
@@ -29,9 +32,15 @@ func _init() -> void:
 
 
 func reset() -> void:
+	_clear()
+	TGameFlags.notify_reloaded()
+
+
+func _clear() -> void:
 	_flags.clear()
 	_map_flags.clear()
 	_vars.clear()
+	_texts.clear()
 	map_path = ""
 	cell = Vector2i.ZERO
 	facing = TDir.DOWN
@@ -45,19 +54,43 @@ func reset() -> void:
 
 
 func flag(flag_name: StringName) -> bool:
+	if _flags.has(flag_name):
+		return _flags[flag_name]
+	return TGameFlags.default_flag(flag_name)
+
+
+## Turns a flag on or off. Off is stored only when the flag is on by default.
+func set_flag(flag_name: StringName, on: bool = true) -> void:
+	var before: bool = flag(flag_name)
+	if on:
+		_flags[flag_name] = true
+	elif TGameFlags.default_flag(flag_name):
+		_flags[flag_name] = false
+	else:
+		_flags.erase(flag_name)
+	if before != on:
+		TGameFlags.notify_changed(flag_name, on)
+
+
+## Whether the save holds a value of its own for the flag (on, or off over a default that is on).
+func has_flag(flag_name: StringName) -> bool:
 	return _flags.has(flag_name)
 
 
-func set_flag(flag_name: StringName, on: bool = true) -> void:
-	if on:
-		_flags[flag_name] = true
-	else:
-		_flags.erase(flag_name)
+## Forgets the flag's value, so it reads as its default.
+func forget_flag(flag_name: StringName) -> void:
+	var before: bool = flag(flag_name)
+	_flags.erase(flag_name)
+	if flag(flag_name) != before:
+		TGameFlags.notify_changed(flag_name, not before)
 
 
+## The flags that are on in the save.
 func flag_names() -> Array[StringName]:
 	var out: Array[StringName] = []
-	out.assign(_flags.keys())
+	for flag_name: StringName in _flags:
+		if _flags[flag_name]:
+			out.append(flag_name)
 	return out
 
 
@@ -77,19 +110,74 @@ func clear_map_flags() -> void:
 
 
 func get_var(var_name: StringName, default: int = 0) -> int:
-	return _vars.get(var_name, default)
+	if _vars.has(var_name):
+		return _vars[var_name]
+	return TGameFlags.default_number(var_name, default)
 
 
+## Sets a variable. 0 is stored only when the variable's default is not 0.
 func set_var(var_name: StringName, value: int) -> void:
-	if value == 0:
+	var before: int = get_var(var_name)
+	if value == 0 and TGameFlags.default_number(var_name, 0) == 0:
 		_vars.erase(var_name)
 	else:
 		_vars[var_name] = value
+	if before != value:
+		TGameFlags.notify_changed(var_name, value)
+
+
+func has_var(var_name: StringName) -> bool:
+	return _vars.has(var_name)
+
+
+## Forgets the variable's value, so it reads as its default.
+func forget_var(var_name: StringName) -> void:
+	var before: int = get_var(var_name)
+	_vars.erase(var_name)
+	var after: int = get_var(var_name)
+	if after != before:
+		TGameFlags.notify_changed(var_name, after)
 
 
 func var_names() -> Array[StringName]:
 	var out: Array[StringName] = []
 	out.assign(_vars.keys())
+	return out
+
+
+func get_text(text_name: StringName, default: String = "") -> String:
+	if _texts.has(text_name):
+		return _texts[text_name]
+	return TGameFlags.default_text(text_name, default)
+
+
+## Sets a text. An empty text is stored only when the text's default is not empty.
+func set_text(text_name: StringName, value: String) -> void:
+	var before: String = get_text(text_name)
+	if value.is_empty() and TGameFlags.default_text(text_name, "").is_empty():
+		_texts.erase(text_name)
+	else:
+		_texts[text_name] = value
+	if before != value:
+		TGameFlags.notify_changed(text_name, value)
+
+
+func has_text(text_name: StringName) -> bool:
+	return _texts.has(text_name)
+
+
+## Forgets the text, so it reads as its default.
+func forget_text(text_name: StringName) -> void:
+	var before: String = get_text(text_name)
+	_texts.erase(text_name)
+	var after: String = get_text(text_name)
+	if after != before:
+		TGameFlags.notify_changed(text_name, after)
+
+
+func text_names() -> Array[StringName]:
+	var out: Array[StringName] = []
+	out.assign(_texts.keys())
 	return out
 
 
@@ -104,14 +192,23 @@ func set_playtime_ms(ms: int) -> void:
 
 func write() -> Dictionary:
 	var flags: PackedStringArray = PackedStringArray()
+	var flags_off: PackedStringArray = PackedStringArray()
 	for flag_name: StringName in _flags:
-		flags.append(String(flag_name))
+		if _flags[flag_name]:
+			flags.append(String(flag_name))
+		else:
+			flags_off.append(String(flag_name))
 	var vars: Dictionary = {}
 	for var_name: StringName in _vars:
 		vars[String(var_name)] = _vars[var_name]
+	var texts: Dictionary = {}
+	for text_name: StringName in _texts:
+		texts[String(text_name)] = _texts[text_name]
 	return {
 		"flags": flags,
+		"flags_off": flags_off,
 		"vars": vars,
+		"texts": texts,
 		"playtime_ms": playtime_ms(),
 		"map": map_path,
 		"cell": cell,
@@ -125,18 +222,21 @@ func write() -> Dictionary:
 
 
 func read(data: Dictionary) -> void:
-	reset()
-	var flags: Variant = data.get("flags")
-	if flags is PackedStringArray or flags is Array:
-		for flag_name: Variant in flags:
-			if flag_name is String or flag_name is StringName:
-				_flags[StringName(flag_name)] = true
+	_clear()
+	_read_flags(data.get("flags_off"), false)
+	_read_flags(data.get("flags"), true)
 	var vars: Variant = data.get("vars")
 	if vars is Dictionary:
 		for var_name: Variant in vars:
 			var value: Variant = vars[var_name]
 			if (var_name is String or var_name is StringName) and value is int:
-				set_var(StringName(var_name), value)
+				_vars[StringName(var_name)] = value
+	var texts: Variant = data.get("texts")
+	if texts is Dictionary:
+		for text_name: Variant in texts:
+			var said: Variant = texts[text_name]
+			if (text_name is String or text_name is StringName) and said is String:
+				_texts[StringName(text_name)] = said
 	var played: Variant = data.get("playtime_ms")
 	set_playtime_ms(played if played is int else 0)
 	var path: Variant = data.get("map")
@@ -156,6 +256,15 @@ func read(data: Dictionary) -> void:
 	var saved_place: Variant = data.get("place")
 	place_key = saved_place if saved_place is String else ""
 	from_save = true
+	TGameFlags.notify_reloaded()
+
+
+func _read_flags(names: Variant, on: bool) -> void:
+	if not (names is PackedStringArray or names is Array):
+		return
+	for flag_name: Variant in names:
+		if flag_name is String or flag_name is StringName:
+			_flags[StringName(flag_name)] = on
 
 
 func summary() -> Dictionary:

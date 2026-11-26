@@ -22,8 +22,9 @@ Pokémon part (who can surf, the question, the Pokémon ridden) is `pokebw2`.
 1. `TesseraPlayer.poll_input`: interact finds no character → `TSurf.on_interact(player)`. When an
    asker is registered and `TSurf.water_ahead` gives a cell (not already swimming, standing still on
    a free cell, the facing cell is water and `check_step(HOP)` passes), the asker is called.
-2. `TBw2Surf.ask`: does nothing unless a party Pokémon that is not an Egg knows Surf (and
-   `required_flag`, empty by default, is set). It locks the player, asks `BW2_SURF_ASK` with Yes/No,
+2. `TBw2Surf.ask`: does nothing unless the game flag `FLAG_CAN_SURF` (`TBw2Flags.CAN_SURF`, on by
+   default, `FLAGS.md`) is on, `required_flag` (empty by default) is set when there is one, and a
+   party Pokémon that is not an Egg knows Surf. It locks the player, asks `BW2_SURF_ASK` with Yes/No,
    on Yes says `BW2_SURF_USED` with the Pokémon's name and calls `TSurf.start`.
 3. `TSurf.start`: locks the controller, shows the mount on the water cell
    (`TesseraActor.show_surf_mount_at`), waits `WAIT_TICKS` (15, pokebw2's `SURF_STATE_WAIT`), then
@@ -62,7 +63,7 @@ hosts, Rosa joins) and the guest of `test_net_map_change` (Rosa) use it.
 |---|---|---|---|
 | Start condition | `FieldInteract_GetTileScript`: `CheckSurfHeightAllow` + `GameData_FindPartyPkmByMove(MOVE_SURF)` (first non-Egg) | `try_start_surf`, `is_facing_surfable_water` (Emerald) | `TSurf.water_ahead` + `TBw2Surf.allowed` |
 | Tiles | `CheckSurfBeginTiles`: current tile not blocking, front water and not blocking (or a surf edge) | collision `ELEVATION_MISMATCH`, player at elevation 3, surfable behavior | `check_step(HOP)`: water, not blocked, no character at the water's level, actor at 3 or at the water's elevation |
-| Badge | none in field (`EventSurfCall_Check`) | `can_surf` | none; optional `TBw2Surf.required_flag` |
+| Badge | none in field (`EventSurfCall_Check`) | `can_surf` | game flag `FLAG_CAN_SURF`, on by default (`tessera/flags/FLAG_CAN_SURF` turns it off); optional `TBw2Surf.required_flag` |
 | Question | `global_10000` Script_3: "The water is a deep blue... Would you like to surf on it?" | asked by the game's script | `BW2_SURF_ASK`, Yes/No, cancel = No |
 | Used message | "{0} used Surf!" then the HM cut-in | none | `BW2_SURF_USED`; no cut-in |
 | Start sequence | `FieldSurfTCB_Callback`: Pokémon on the water, wait 15, `ACMD_JUMP_1`, form change | `SurfTask` (Emerald: field move pose, blob, jump) | mount at the cell, 15 ticks, `HOP` |
@@ -101,6 +102,8 @@ hosts, Rosa joins) and the guest of `test_net_map_change` (Rosa) use it.
 - `tests/core/test_surf.gd`: Emerald elevations (in from 3, not from 4, landing on 3, not on 4,
   nobody on the shore), detection, asker, the start (mount waiting, lock, busy), surf sheet, mount,
   bobbing, speed, landing, blocked starts, debug placement.
+- `tests/pokebw2/test_bw2_flags.gd`: `FLAG_CAN_SURF` off by the project setting, a script gives
+  the badge and the flag, and Surf is offered only afterwards.
 - `tests/pokebw2/test_bw2_surf.gd`: the condition (Egg, first Pokémon, flag), the question on Route
   104 (No stays, Yes surfs as Nate), the debug entry.
 - `tests/net/test_net_surf.gd`: Nate hosts surfing (snapshot), Rosa joins and surfs and lands
