@@ -59,6 +59,8 @@ TDebugMenu.register(&"party.heal", "DEBUG_PARTY_HEAL", "DEBUG_SECTION_PARTY", TP
 | `save` | `DEBUG_SECTION_GAME` | `TSave.save_game(map, slot)` with the current `TesseraMap`, or `TSave.save_slot(slot)` without one. A submenu of slots when `tessera/save/slots` is above 1 |
 | `load` | `DEBUG_SECTION_GAME` | Loads the slot and travels to its map (`TSave.continue_game`), closing every screen. Stays in the menu with a message when the slot is empty or its map is missing |
 | `language` | `DEBUG_SECTION_GAME` | Submenu: system and every available language; shows the current one |
+| `test_map` | `DEBUG_SECTION_GAME` | "Go to the test map": travels to `test_map.tscn` beside the current map, else `res://maps/test_map.tscn` (`TDebugBuiltin.test_map_path()`), where the scene places its player. Hidden when there is none (`docs/user/TEST_MAP.md`) |
+| `maps` | `DEBUG_SECTION_GAME` | "Go to a map": a submenu of the scenes in the current map's folder and in `res://maps`; each travels there (`TMapTravel.travel` with no warp; a scene change when no map is playing) |
 | `flags` | `DEBUG_SECTION_GAME` | `TDebugFlags` (`addons/tessera_runtime/flags/`): every `TGameFlags` section and the flags scripts set, to see, change and reset them (`FLAGS.md`) |
 | `screens` | `DEBUG_SECTION_SCREENS` | Submenu: every id registered with `TGameScreens.register` (except `debug`); closes the menu and opens it with no arguments |
 | `title` | `DEBUG_SECTION_SCREENS` | Closes every screen and opens `title`. Hidden until a `title` screen is registered |

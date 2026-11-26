@@ -22,7 +22,7 @@ var player: TesseraPlayer = null
 
 
 func run() -> void:
-	time_limit = 420.0
+	time_limit = 600.0
 	var scratch: String = OS.get_environment("HOME").path_join(".cache/tessera_tests/test_map")
 	TSettings.user_path = scratch.path_join("settings.cfg")
 	TSave.directory = scratch.path_join("saves")
@@ -41,6 +41,7 @@ func run() -> void:
 	await _frames(10)
 	_take_map()
 	_test_structure()
+	await _test_signs()
 	await _test_followers()
 	await _test_surf()
 	await _test_companion_and_warp()
@@ -118,9 +119,9 @@ func _drive(done: Callable, choices: Array[int] = [], limit: int = 1500) -> bool
 			box._action(&"interact")
 			await _frames(4)
 			frames += 8
-		elif box != null and box.is_printed():
+		elif box != null and (box.is_printed() or box.text.is_prompting()):
 			await _frames(6)
-			if TMessage.box() == box and box.is_printed() and not box.is_choosing():
+			if TMessage.box() == box and (box.is_printed() or box.text.is_prompting()) and not box.is_choosing():
 				await _press(TPad.A)
 			frames += 10
 		else:
@@ -138,8 +139,10 @@ func _talk(node_name: String, choices: Array[int] = [], done: Callable = Callabl
 	await _until(_idle, 300)
 	map.world.place_actor(player.actor, node.actor.cell + Vector2i(0, 1), TDir.UP)
 	await _frames(3)
-	await _press(TPad.A)
-	await _until(func() -> bool: return runner.is_running(), 60)
+	for attempt: int in 3:
+		await _press(TPad.A)
+		if await _until(func() -> bool: return runner.is_running(), 30):
+			break
 	var started: bool = runner.is_running()
 	var finished: bool = await _drive(done if done.is_valid() else _idle, choices)
 	check(started and finished, "talk: %s's script ran and ended" % node_name)
@@ -185,6 +188,16 @@ func _test_structure() -> void:
 	check(back.target_map == TEST_MAP and back.target_warp == &"door", "map: Petalburg's house door leads back")
 	check((petalburg.get_node("Network") as TesseraNetwork).shared_maps.has(TEST_MAP) and (map.get_node("Network") as TesseraNetwork).shared_maps.has(PETALBURG), "map: shared maps for multiplayer")
 	petalburg.free()
+
+
+func _test_signs() -> void:
+	for node: Node in map.get_children():
+		if node is TesseraActor and String(node.name).begins_with("Sign"):
+			var seen: Array[bool] = [false]
+			var watch: Callable = func() -> bool:
+				seen[0] = seen[0] or TMessage.is_open()
+				return seen[0] and _idle()
+			check(await _talk(String(node.name), [], watch) and seen[0], "signs: %s says its text" % node.name)
 
 
 func _shore() -> Vector2i:
@@ -281,7 +294,7 @@ func _test_companion_and_warp() -> void:
 	check(current_scene != null and current_scene.scene_file_path == TEST_MAP, "warp: and back to the test map")
 	var banner: bool = await _until(func() -> bool: return TBw2Season.banner() != null, 120)
 	check(banner, "warp: the season banner shows on entry after the season went back")
-	var place: bool = await _until(func() -> bool: return TPlaceName.popup() != null and TPlaceName.popup().visible, 900)
+	var place: bool = await _until(func() -> bool: return TPlaceName.popup() != null and TPlaceName.popup().is_showing(), 900)
 	check(place, "warp: then the place name banner")
 	check_eq(TBw2Season.current(), TBw2Season.target(), "warp: the world's season is the clock's again")
 	check(TFollowers.is_paired(), "companion: still following on the test map")
@@ -365,15 +378,15 @@ func _test_messages() -> void:
 
 
 func _test_banners() -> void:
-	await _until(func() -> bool: return TPlaceName.popup() == null or not TPlaceName.popup().visible, 600)
+	await _until(func() -> bool: return TPlaceName.popup() == null or not TPlaceName.popup().is_showing(), 600)
 	var place: Array[bool] = [false]
 	var watch: Callable = func() -> bool:
 		var popup: TPlaceNamePopup = TPlaceName.popup()
-		place[0] = place[0] or (popup != null and popup.visible)
+		place[0] = place[0] or (popup != null and popup.is_showing())
 		return _idle()
 	await _talk("PlaceName", [], watch)
-	await _until(func() -> bool: return TPlaceName.popup() != null and TPlaceName.popup().visible, 120)
-	check(place[0] or (TPlaceName.popup() != null and TPlaceName.popup().visible), "banners: placename shows the place name banner")
+	await _until(func() -> bool: return TPlaceName.popup() != null and TPlaceName.popup().is_showing(), 120)
+	check(place[0] or (TPlaceName.popup() != null and TPlaceName.popup().is_showing()), "banners: placename shows the place name banner")
 	var season: Array[bool] = [false]
 	var watch_season: Callable = func() -> bool:
 		season[0] = season[0] or TBw2Season.banner() != null

@@ -2,10 +2,10 @@ class_name TBw2PartyScript
 extends RefCounted
 ## The party's script commands, with NoomEngine's arguments (`nova_script/runtime/pks_commands.gd`):
 ## `givemon(SPECIES, LEVEL[, ITEM])` (VAR_RESULT 0 when it joined the party, 2 when there was no
-## room: there is no PC yet), `getpartysize`, `teachmove(SLOT, MOVE[, FORGET])` (learns it when there is room,
-## or in place of the move FORGET (0..3) when it knows four, a Tessera addition until there is a
-## screen to choose; VAR_RESULT 1 when learned) and the special `ChangePokemonNickname` (the nickname of the party
-## Pokémon in VAR_0x8004, as pokeemerald). They replace the runtime's stubs.
+## room: there is no PC yet), `getpartysize`, `teachmove(SLOT, MOVE[, FORGET])` (learns it when there
+## is room, or in place of the move FORGET (0..3) when it knows four, a Tessera addition until there
+## is a screen to choose; VAR_RESULT 1 when learned) and the special `ChangePokemonNickname` (the
+## nickname of the party Pokémon in VAR_0x8004, as pokeemerald). They replace the runtime's stubs.
 
 const GIVEN_TO_PARTY: int = 0
 const CANT_GIVE: int = 2
