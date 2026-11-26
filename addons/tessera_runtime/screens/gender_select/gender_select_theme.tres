@@ -1,0 +1,57 @@
+[gd_resource type="Theme" format=3]
+
+[sub_resource type="StyleBoxFlat" id="button_normal"]
+content_margin_left = 10.0
+content_margin_right = 10.0
+bg_color = Color(0.21, 0.24, 0.3, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="button_hover"]
+content_margin_left = 10.0
+content_margin_right = 10.0
+bg_color = Color(0.27, 0.31, 0.39, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[sub_resource type="StyleBoxFlat" id="option"]
+bg_color = Color(0.14, 0.16, 0.21, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="cursor"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.82, 0.3, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[resource]
+default_font_size = 16
+Label/colors/font_color = Color(0.94, 0.95, 0.97, 1)
+Button/colors/font_color = Color(0.94, 0.95, 0.97, 1)
+Button/styles/normal = SubResource("button_normal")
+Button/styles/hover = SubResource("button_hover")
+Button/styles/pressed = SubResource("button_hover")
+Button/styles/focus = SubResource("empty")
+GenderSelectPrompt/base_type = &"Label"
+GenderSelectPrompt/font_sizes/font_size = 18
+GenderSelectTitle/base_type = &"Label"
+GenderSelectTitle/font_sizes/font_size = 22
+GenderSelectOption/base_type = &"Panel"
+GenderSelectOption/styles/panel = SubResource("option")
+GenderSelectCursor/base_type = &"Panel"
+GenderSelectCursor/styles/panel = SubResource("cursor")

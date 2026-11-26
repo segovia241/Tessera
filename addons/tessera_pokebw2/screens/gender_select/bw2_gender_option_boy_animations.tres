@@ -1,0 +1,257 @@
+[gd_resource type="AnimationLibrary" load_steps=3 format=3]
+
+[sub_resource type="Animation" id="choose"]
+resource_name = "choose"
+length = 2
+step = 0.0167
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Stage/Band:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3333, 0.35, 0.3667, 0.3833, 0.4, 0.4167, 0.4333, 0.45, 0.4667, 0.4833, 0.5, 0.5167, 0.5333, 0.55, 0.5667, 0.5833, 0.6, 0.6167, 0.6333, 0.65, 0.6667, 0.6833, 0.7, 0.7167, 0.7333, 0.75, 0.7667, 0.7833, 0.8, 0.8167, 0.8333, 0.85, 0.8667, 0.8833, 0.9, 0.9167, 0.9333, 0.95, 0.9667, 0.9833, 1, 1.0167, 1.0333, 1.05, 1.0667, 1.0833, 1.1, 1.1167, 1.1333, 1.15, 1.1667, 1.1833, 1.2, 1.2167, 1.2333, 1.25, 1.2667, 1.2833, 1.3, 1.3167, 1.3333, 1.35, 1.3667, 1.3833, 1.4, 1.4167, 1.4333, 1.45, 1.4667, 1.4833, 1.5, 1.5167, 1.5333, 1.55, 1.5667, 1.5833, 1.6, 1.6167, 1.6333, 1.65, 1.6667, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(224, 64), Vector2(224, 64), Vector2(219.457, 64), Vector2(214.891, 64), Vector2(210.309, 64), Vector2(205.711, 64), Vector2(201.102, 64), Vector2(196.48, 64), Vector2(191.848, 64), Vector2(187.211, 64), Vector2(182.57, 64), Vector2(177.926, 64), Vector2(173.281, 64), Vector2(168.641, 64), Vector2(164.004, 64), Vector2(159.371, 64), Vector2(154.75, 64), Vector2(150.141, 64), Vector2(145.543, 64), Vector2(140.961, 64), Vector2(136.395, 64), Vector2(131.852, 64), Vector2(127.328, 64), Vector2(122.832, 64), Vector2(118.363, 64), Vector2(113.922, 64), Vector2(109.508, 64), Vector2(105.133, 64), Vector2(100.789, 64), Vector2(96.484, 64), Vector2(92.223, 64), Vector2(88, 64), Vector2(83.953, 64), Vector2(80.191, 64), Vector2(76.68, 64), Vector2(73.375, 64), Vector2(70.25, 64), Vector2(67.266, 64), Vector2(64.383, 64), Vector2(61.566, 64), Vector2(58.785, 64), Vector2(56, 64), Vector2(53.547, 64), Vector2(51.648, 64), Vector2(50.102, 64), Vector2(48.703, 64), Vector2(47.25, 64), Vector2(45.535, 64), Vector2(43.359, 64), Vector2(40.512, 64), Vector2(36.793, 64), Vector2(32, 64), Vector2(26.535, 64), Vector2(20.941, 64), Vector2(15.23, 64), Vector2(9.406, 64), Vector2(3.473, 64), Vector2(-2.559, 64), Vector2(-8.688, 64), Vector2(-14.898, 64), Vector2(-21.191, 64), Vector2(-27.555, 64), Vector2(-33.988, 64), Vector2(-40.48, 64), Vector2(-47.027, 64), Vector2(-53.617, 64), Vector2(-60.25, 64), Vector2(-66.914, 64), Vector2(-73.609, 64), Vector2(-80.32, 64), Vector2(-87.047, 64), Vector2(-93.777, 64), Vector2(-100.512, 64), Vector2(-107.234, 64), Vector2(-113.949, 64), Vector2(-120.641, 64), Vector2(-127.305, 64), Vector2(-133.938, 64), Vector2(-140.531, 64), Vector2(-147.074, 64), Vector2(-153.566, 64), Vector2(-160, 64), Vector2(-160, 64)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Stage/Band:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3333, 0.35, 0.3667, 0.3833, 0.4, 0.4167, 0.4333, 0.45, 0.4667, 0.4833, 0.5, 0.5167, 0.5333, 0.55, 0.5667, 0.5833, 0.6, 0.6167, 0.6333, 0.65, 0.6667, 0.6833, 0.7, 0.7167, 0.7333, 0.75, 0.7667, 0.7833, 0.8, 0.8167, 0.8333, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 0.8501), Vector2(1, 0.8501), Vector2(1, 0.8552), Vector2(1, 0.8606), Vector2(1, 0.8665), Vector2(1, 0.8723), Vector2(1, 0.8784), Vector2(1, 0.8848), Vector2(1, 0.8914), Vector2(1, 0.8977), Vector2(1, 0.9045), Vector2(1, 0.9111), Vector2(1, 0.9177), Vector2(1, 0.9243), Vector2(1, 0.9309), Vector2(1, 0.9375), Vector2(1, 0.9438), Vector2(1, 0.95), Vector2(1, 0.9558), Vector2(1, 0.9617), Vector2(1, 0.967), Vector2(1, 0.9722), Vector2(1, 0.9771), Vector2(1, 0.9814), Vector2(1, 0.9856), Vector2(1, 0.9893), Vector2(1, 0.9924), Vector2(1, 0.9951), Vector2(1, 0.9971), Vector2(1, 0.9988), Vector2(1, 0.9998), Vector2(1, 1), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Stage/Band:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Stage/Band/Lit:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.0667, 1.0833, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [true, true, false, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Stage/Band/Dim:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.0667, 1.0833, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [false, false, true, true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Stage/Body:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.3333, 0.35, 0.3667, 0.3833, 0.4, 0.4167, 0.4333, 0.45, 0.4667, 0.4833, 0.5, 0.5167, 0.5333, 0.55, 0.5667, 0.5833, 0.6, 0.6167, 0.6333, 0.65, 0.6667, 0.6833, 0.7, 0.7167, 0.7333, 0.75, 0.7667, 0.7833, 0.8, 0.8167, 0.8333, 0.85, 0.8667, 0.8833, 0.9, 0.9167, 0.9333, 0.95, 0.9667, 0.9833, 1, 1.0167, 1.0333, 1.05, 1.0667, 1.0833, 1.1, 1.1167, 1.1333, 1.15, 1.1667, 1.1833, 1.2, 1.2167, 1.2333, 1.25, 1.2667, 1.2833, 1.3, 1.3167, 1.3333, 1.35, 1.3667, 1.3833, 1.4, 1.4167, 1.4333, 1.45, 1.4667, 1.4833, 1.5, 1.5167, 1.5333, 1.55, 1.5667, 1.5833, 1.6, 1.6167, 1.6333, 1.65, 1.6667, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(160, 128), Vector2(160, 128), Vector2(158.398, 128), Vector2(156.801, 128), Vector2(155.199, 128), Vector2(153.602, 128), Vector2(152, 128), Vector2(150.398, 128), Vector2(148.801, 128), Vector2(147.199, 128), Vector2(145.602, 128), Vector2(144, 128), Vector2(142.398, 128), Vector2(140.801, 128), Vector2(139.199, 128), Vector2(137.602, 128), Vector2(136, 128), Vector2(134.398, 128), Vector2(132.801, 128), Vector2(131.199, 128), Vector2(129.602, 128), Vector2(128, 128), Vector2(126.398, 128), Vector2(124.801, 128), Vector2(123.199, 128), Vector2(121.602, 128), Vector2(120, 128), Vector2(118.398, 128), Vector2(116.801, 128), Vector2(115.199, 128), Vector2(113.602, 128), Vector2(112, 128), Vector2(110.398, 128), Vector2(108.801, 128), Vector2(107.199, 128), Vector2(105.602, 128), Vector2(104, 128), Vector2(102.398, 128), Vector2(100.801, 128), Vector2(99.199, 128), Vector2(97.602, 128), Vector2(96, 128), Vector2(94.688, 127.105), Vector2(93.824, 124.672), Vector2(93.215, 121.09), Vector2(92.672, 116.734), Vector2(92, 112), Vector2(91.008, 107.266), Vector2(89.504, 102.91), Vector2(87.297, 99.328), Vector2(84.191, 96.895), Vector2(80, 96), Vector2(75.129, 96), Vector2(70.125, 96), Vector2(64.992, 96), Vector2(59.738, 96), Vector2(54.371, 96), Vector2(48.895, 96), Vector2(43.32, 96), Vector2(37.656, 96), Vector2(31.902, 96), Vector2(26.074, 96), Vector2(20.172, 96), Vector2(14.207, 96), Vector2(8.188, 96), Vector2(2.113, 96), Vector2(-4, 96), Vector2(-10.148, 96), Vector2(-16.328, 96), Vector2(-22.527, 96), Vector2(-28.742, 96), Vector2(-34.965, 96), Vector2(-41.184, 96), Vector2(-47.398, 96), Vector2(-53.598, 96), Vector2(-59.777, 96), Vector2(-65.926, 96), Vector2(-72.039, 96), Vector2(-78.113, 96), Vector2(-84.133, 96), Vector2(-90.098, 96), Vector2(-96, 96), Vector2(-96, 96)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Stage/Body:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1, 1.0167, 1.0333, 1.05, 1.0667, 1.0833, 1.1, 1.1167, 1.1333, 1.15, 1.1667, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(0.9929, 0.9929), Vector2(0.9741, 0.9741), Vector2(0.946, 0.946), Vector2(0.9121, 0.9121), Vector2(0.875, 0.875), Vector2(0.8379, 0.8379), Vector2(0.804, 0.804), Vector2(0.7759, 0.7759), Vector2(0.7571, 0.7571), Vector2(0.75, 0.75), Vector2(0.75, 0.75)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Stage/Body:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.2167, 1.2333, 1.25, 1.2667, 1.2833, 1.3, 1.3167, 1.3333, 1.35, 1.3667, 1.3833, 1.4, 1.4167, 1.4333, 1.45, 1.4667, 1.4833, 1.5, 1.5167, 1.5333, 1.55, 1.5667, 1.5833, 1.6, 1.6167, 1.6333, 1.65, 1.6667, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0.9677), Color(1, 1, 1, 0.9677), Color(1, 1, 1, 0.9355), Color(1, 1, 1, 0.9355), Color(1, 1, 1, 0.9032), Color(1, 1, 1, 0.871), Color(1, 1, 1, 0.8387), Color(1, 1, 1, 0.8065), Color(1, 1, 1, 0.7742), Color(1, 1, 1, 0.7419), Color(1, 1, 1, 0.7097), Color(1, 1, 1, 0.6774), Color(1, 1, 1, 0.6129), Color(1, 1, 1, 0.5806), Color(1, 1, 1, 0.5484), Color(1, 1, 1, 0.4839), Color(1, 1, 1, 0.4516), Color(1, 1, 1, 0.4194), Color(1, 1, 1, 0.3548), Color(1, 1, 1, 0.3226), Color(1, 1, 1, 0.2903), Color(1, 1, 1, 0.2258), Color(1, 1, 1, 0.1935), Color(1, 1, 1, 0.1613), Color(1, 1, 1, 0.0968), Color(1, 1, 1, 0.0645), Color(1, 1, 1, 0.0323), Color(1, 1, 1, 0), Color(1, 1, 1, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Stage/Body/Lit:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 1.0833, 1.1, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [true, true, false, false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Stage/Body/Dim:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 1.0833, 1.1, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [false, false, true, true]
+}
+
+[sub_resource type="Animation" id="open"]
+resource_name = "open"
+length = 0.6667
+step = 0.0167
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Stage/Band:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0167, 0.0333, 0.05, 0.0667, 0.0833, 0.1, 0.1167, 0.1333, 0.15, 0.1667, 0.1833, 0.2, 0.2167, 0.2333, 0.25, 0.2667, 0.2833, 0.3, 0.3167, 0.3333, 0.6667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-160, 64), Vector2(-149.199, 64), Vector2(-138.398, 64), Vector2(-127.602, 64), Vector2(-116.801, 64), Vector2(-106, 64), Vector2(-95.199, 64), Vector2(-84.398, 64), Vector2(-73.602, 64), Vector2(-62.801, 64), Vector2(-52, 64), Vector2(-41.199, 64), Vector2(-30.398, 64), Vector2(-19.602, 64), Vector2(-8.801, 64), Vector2(2, 64), Vector2(12.801, 64), Vector2(23.602, 64), Vector2(34.398, 64), Vector2(45.199, 64), Vector2(56, 64), Vector2(56, 64)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Stage/Band:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Stage/Band:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.6667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Stage/Band/Lit:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.6667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [true, true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Stage/Band/Dim:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.6667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [false, false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Stage/Body:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.0167, 0.0333, 0.05, 0.0667, 0.0833, 0.1, 0.1167, 0.1333, 0.15, 0.1667, 0.1833, 0.2, 0.2167, 0.2333, 0.25, 0.2667, 0.2833, 0.3, 0.3167, 0.3333, 0.35, 0.3667, 0.3833, 0.4, 0.4167, 0.4333, 0.45, 0.4667, 0.4833, 0.5, 0.5167, 0.5333, 0.55, 0.5667, 0.5833, 0.6667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-48, 96), Vector2(-43.887, 96.914), Vector2(-39.77, 97.828), Vector2(-35.656, 98.742), Vector2(-31.543, 99.656), Vector2(-27.43, 100.57), Vector2(-23.312, 101.484), Vector2(-19.199, 102.398), Vector2(-15.086, 103.312), Vector2(-10.973, 104.23), Vector2(-6.855, 105.145), Vector2(-2.742, 106.059), Vector2(1.371, 106.973), Vector2(5.484, 107.887), Vector2(9.602, 108.801), Vector2(13.715, 109.715), Vector2(17.828, 110.629), Vector2(21.941, 111.543), Vector2(26.059, 112.457), Vector2(30.172, 113.371), Vector2(34.285, 114.285), Vector2(38.398, 115.199), Vector2(42.516, 116.113), Vector2(46.629, 117.027), Vector2(50.742, 117.941), Vector2(54.855, 118.855), Vector2(58.973, 119.77), Vector2(63.086, 120.688), Vector2(67.199, 121.602), Vector2(71.312, 122.516), Vector2(75.43, 123.43), Vector2(79.543, 124.344), Vector2(83.656, 125.258), Vector2(87.77, 126.172), Vector2(91.887, 127.086), Vector2(96, 128), Vector2(96, 128)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Stage/Body:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.6667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Stage/Body:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.0167, 0.0333, 0.05, 0.0667, 0.0833, 0.1, 0.1167, 0.1333, 0.15, 0.1667, 0.1833, 0.2, 0.2167, 0.2333, 0.25, 0.2667, 0.2833, 0.3, 0.3167, 0.3333, 0.35, 0.3667, 0.3833, 0.4, 0.4167, 0.4333, 0.45, 0.4667, 0.4833, 0.5, 0.5167, 0.5333, 0.55, 0.5667, 0.5833, 0.6, 0.6167, 0.6333, 0.65, 0.6667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.0323), Color(1, 1, 1, 0.0645), Color(1, 1, 1, 0.0645), Color(1, 1, 1, 0.0968), Color(1, 1, 1, 0.129), Color(1, 1, 1, 0.1613), Color(1, 1, 1, 0.1613), Color(1, 1, 1, 0.1935), Color(1, 1, 1, 0.2258), Color(1, 1, 1, 0.2581), Color(1, 1, 1, 0.2903), Color(1, 1, 1, 0.2903), Color(1, 1, 1, 0.3226), Color(1, 1, 1, 0.3548), Color(1, 1, 1, 0.3871), Color(1, 1, 1, 0.3871), Color(1, 1, 1, 0.4194), Color(1, 1, 1, 0.4516), Color(1, 1, 1, 0.4839), Color(1, 1, 1, 0.5161), Color(1, 1, 1, 0.5161), Color(1, 1, 1, 0.5484), Color(1, 1, 1, 0.5806), Color(1, 1, 1, 0.6129), Color(1, 1, 1, 0.6129), Color(1, 1, 1, 0.6452), Color(1, 1, 1, 0.6774), Color(1, 1, 1, 0.7097), Color(1, 1, 1, 0.7097), Color(1, 1, 1, 0.7419), Color(1, 1, 1, 0.7742), Color(1, 1, 1, 0.8065), Color(1, 1, 1, 0.8387), Color(1, 1, 1, 0.8387), Color(1, 1, 1, 0.871), Color(1, 1, 1, 0.9032), Color(1, 1, 1, 0.9355), Color(1, 1, 1, 0.9355), Color(1, 1, 1, 0.9677), Color(1, 1, 1, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Stage/Body/Lit:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.6667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [true, true]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Stage/Body/Dim:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.6667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [false, false]
+}
+
+[resource]
+_data = {
+&"choose": SubResource("choose"),
+&"open": SubResource("open")
+}

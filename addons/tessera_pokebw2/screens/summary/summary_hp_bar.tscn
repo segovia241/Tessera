@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/summary/t_summary_bar.gd" id="1"]
-[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/hp_bar.png" id="2"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/party/hp_bar.png" id="2"]
 
 [node name="SummaryBar" type="Control" node_paths=PackedStringArray("track", "fill")]
 layout_mode = 0

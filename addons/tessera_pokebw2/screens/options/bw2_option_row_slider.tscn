@@ -1,8 +1,8 @@
 [gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://addons/tessera_runtime/screens/options/t_option_row_slider.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://cqk4wymtquh1j" path="res://templates/pokebw2/assets/bw2/ui/options/row.png" id="2"]
-[ext_resource type="Texture2D" uid="uid://bn5oggulcxsgk" path="res://templates/pokebw2/assets/bw2/ui/options/row_selected.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://cqk4wymtquh1j" path="res://addons/tessera_pokebw2/art/bw2/ui/options/row.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://bn5oggulcxsgk" path="res://addons/tessera_pokebw2/art/bw2/ui/options/row_selected.png" id="3"]
 
 [node name="Bw2OptionRowSlider" type="Control" node_paths=PackedStringArray("slider", "value_label", "title_label", "selected_frame", "recolored")]
 custom_minimum_size = Vector2(512, 48)

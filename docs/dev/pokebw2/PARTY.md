@@ -2,7 +2,7 @@
 
 The Pokémon the player carries, how they are saved, and the two screens that show them. Code:
 `addons/tessera_pokebw2/party/` (data, save, shared parts), `addons/tessera_pokebw2/screens/party/`,
-`addons/tessera_pokebw2/screens/summary/`. Art: `templates/pokebw2/assets/bw2/ui/party/`,
+`addons/tessera_pokebw2/screens/summary/`. Art: `addons/tessera_pokebw2/art/bw2/ui/party/`,
 `ui/summary/`, `ui/common/status/`. Tests: `tests/pokebw2/party/`. Guide for game makers:
 `docs/user/pokebw2/PARTY.md`.
 

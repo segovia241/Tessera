@@ -1,0 +1,176 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/name_input/t_name_input_screen.gd" id="1"]
+[ext_resource type="Theme" path="res://addons/tessera_runtime/screens/name_input/name_input_theme.tres" id="2"]
+[ext_resource type="PackedScene" path="res://addons/tessera_runtime/screens/name_input/name_input_slot.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://addons/tessera_runtime/screens/name_input/name_input_button.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://addons/tessera_runtime/screens/name_input/name_input_board_grid.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://addons/tessera_runtime/screens/name_input/name_input_board_qwerty.tscn" id="6"]
+[ext_resource type="Resource" path="res://addons/tessera_runtime/screens/name_input/pages/upper.tres" id="7"]
+[ext_resource type="Resource" path="res://addons/tessera_runtime/screens/name_input/pages/lower.tres" id="8"]
+[ext_resource type="Resource" path="res://addons/tessera_runtime/screens/name_input/pages/symbols.tres" id="9"]
+[ext_resource type="Resource" path="res://addons/tessera_runtime/screens/name_input/pages/qwerty.tres" id="10"]
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/name_input/t_name_input_page.gd" id="11"]
+
+[node name="NameInputScreen" type="Control" node_paths=PackedStringArray("prompt_label", "counter_label", "slots", "field", "field_label", "field_caret", "field_overflow", "picture_rect", "picture_holder", "picture_button", "board_holder", "tabs", "sound_player", "cursor")]
+custom_minimum_size = Vector2(640, 360)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2")
+script = ExtResource("1")
+prompt_label = NodePath("Prompt")
+counter_label = NodePath("Counter")
+slots = NodePath("Slots")
+slot_scene = ExtResource("3")
+field = NodePath("Field")
+field_label = NodePath("Field/Text")
+field_caret = NodePath("Field/Caret")
+field_overflow = NodePath("Field/Overflow")
+picture_rect = NodePath("PictureHolder/Picture")
+picture_holder = NodePath("PictureHolder")
+picture_button = NodePath("PictureHolder/Button")
+pages = Array[ExtResource("11")]([ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10")])
+board_holder = NodePath("Boards")
+boards = Dictionary[StringName, PackedScene]({
+&"grid": ExtResource("5"),
+&"qwerty": ExtResource("6")
+})
+tabs = NodePath("Tabs")
+tab_scene = ExtResource("4")
+sound_player = NodePath("Sounds")
+cursor = NodePath("Cursor")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.09, 0.12, 1)
+
+[node name="PictureHolder" type="Control" parent="."]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 12.0
+offset_right = 112.0
+offset_bottom = 76.0
+mouse_filter = 2
+
+[node name="Picture" type="TextureRect" parent="PictureHolder"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Button" type="Button" parent="PictureHolder"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+flat = true
+
+[node name="Prompt" type="Label" parent="."]
+layout_mode = 0
+offset_left = 124.0
+offset_top = 8.0
+offset_right = 520.0
+offset_bottom = 34.0
+theme_type_variation = &"NameInputPrompt"
+vertical_alignment = 1
+clip_text = true
+
+[node name="Counter" type="Label" parent="."]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 520.0
+offset_top = 8.0
+offset_right = 592.0
+offset_bottom = 34.0
+theme_type_variation = &"NameInputCounter"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Slots" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 124.0
+offset_top = 36.0
+offset_right = 404.0
+offset_bottom = 76.0
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Field" type="Panel" parent="."]
+clip_contents = true
+layout_mode = 0
+offset_left = 124.0
+offset_top = 38.0
+offset_right = 592.0
+offset_bottom = 76.0
+mouse_filter = 2
+theme_type_variation = &"NameInputField"
+
+[node name="Text" type="Label" parent="Field"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_top = 2.0
+offset_right = 10.0
+offset_bottom = 36.0
+theme_type_variation = &"NameInputCharacter"
+vertical_alignment = 1
+
+[node name="Caret" type="ColorRect" parent="Field"]
+layout_mode = 0
+offset_top = 6.0
+offset_right = 3.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.3, 1)
+
+[node name="Overflow" type="ColorRect" parent="Field"]
+visible = false
+layout_mode = 0
+offset_right = 3.0
+offset_bottom = 38.0
+mouse_filter = 2
+color = Color(0.31, 0.55, 0.95, 1)
+
+[node name="Boards" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Tabs" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 300.0
+offset_right = 264.0
+offset_bottom = 340.0
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Cursor" type="Panel" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme_type_variation = &"NameInputCursor"
+
+[node name="Sounds" type="AudioStreamPlayer" parent="."]

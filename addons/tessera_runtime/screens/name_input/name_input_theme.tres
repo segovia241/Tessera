@@ -1,0 +1,73 @@
+[gd_resource type="Theme" format=3]
+
+[sub_resource type="StyleBoxFlat" id="button_normal"]
+bg_color = Color(0.21, 0.24, 0.3, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="button_hover"]
+bg_color = Color(0.27, 0.31, 0.39, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="button_pressed"]
+bg_color = Color(0.31, 0.55, 0.95, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[sub_resource type="StyleBoxFlat" id="lit"]
+bg_color = Color(0.31, 0.55, 0.95, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="cursor"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.82, 0.3, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="field"]
+bg_color = Color(0.14, 0.16, 0.21, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[resource]
+default_font_size = 16
+Label/colors/font_color = Color(0.94, 0.95, 0.97, 1)
+Button/colors/font_color = Color(0.94, 0.95, 0.97, 1)
+Button/styles/normal = SubResource("button_normal")
+Button/styles/hover = SubResource("button_hover")
+Button/styles/pressed = SubResource("button_pressed")
+Button/styles/focus = SubResource("empty")
+NameInputPrompt/base_type = &"Label"
+NameInputPrompt/font_sizes/font_size = 18
+NameInputCounter/base_type = &"Label"
+NameInputCounter/colors/font_color = Color(0.66, 0.7, 0.78, 1)
+NameInputCharacter/base_type = &"Label"
+NameInputCharacter/font_sizes/font_size = 22
+NameInputKeyLabel/base_type = &"Label"
+NameInputKeyLabel/font_sizes/font_size = 20
+NameInputLit/base_type = &"Panel"
+NameInputLit/styles/panel = SubResource("lit")
+NameInputCursor/base_type = &"Panel"
+NameInputCursor/styles/panel = SubResource("cursor")
+NameInputField/base_type = &"Panel"
+NameInputField/styles/panel = SubResource("field")
