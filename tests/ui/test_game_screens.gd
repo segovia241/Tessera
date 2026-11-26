@@ -112,6 +112,18 @@ func _test_stack() -> void:
 	TGameScreens.push(self, upper, &"upper")
 	TGameScreens.close(lower, 7)
 	check(not TGameScreens.any_open() and upper.is_closing, "stack: closing a screen closes those above it")
+	var chooser: Probe = Probe.new()
+	TGameScreens.push(self, chooser, &"chooser")
+	var follow: Array[Probe] = []
+	chooser.closed.connect(func(_value: Variant) -> void:
+		var next: Probe = Probe.new()
+		follow.append(next)
+		TGameScreens.push(self, next, &"follow"))
+	chooser.close(1)
+	check(follow.size() == 1 and TGameScreens.top() == follow[0], "stack: a screen opened when another closes stays open")
+	if not follow.is_empty():
+		follow[0].close()
+	check(not TGameScreens.any_open(), "stack: and closes normally")
 	TGameScreens.events().screen_opened.disconnect(on_opened)
 	TGameScreens.events().screen_closed.disconnect(on_closed)
 	await process_frame

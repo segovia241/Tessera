@@ -127,15 +127,22 @@ static func close(screen: TGameScreen, value: Variant = null) -> void:
 	var index: int = _stack.find(screen)
 	if index < 0:
 		return
-	while _stack.size() > index:
-		var leaving: TGameScreen = _stack[_stack.size() - 1]
-		_stack.remove_at(_stack.size() - 1)
+	var leaving_list: Array[TGameScreen] = _stack.slice(index)
+	_stack.resize(index)
+	for i: int in range(leaving_list.size() - 1, -1, -1):
+		var leaving: TGameScreen = leaving_list[i]
 		leaving.is_closing = true
 		leaving.result = value if leaving == screen else null
 		leaving._closing()
+	for i: int in range(leaving_list.size() - 1, -1, -1):
+		var leaving: TGameScreen = leaving_list[i]
 		leaving.closed.emit(leaving.result)
 		_events.screen_closed.emit(leaving, leaving.result)
 		leaving.queue_free()
+	_prune()
+	if _stack.size() > index:
+		_refresh_visibility()
+		return
 	_refresh_visibility()
 	if _stack.is_empty():
 		_closed_frame = Engine.get_process_frames()
