@@ -1,7 +1,8 @@
 class_name TBattlePartyMenu
 extends Control
 ## The team: switching, forced switches after a faint and choosing leads at team preview.
-## `member_chosen` gives the 1-based team position Showdown uses ("switch 3", "team 312").
+## `member_chosen` gives the 1-based team position Showdown uses ("switch 3", "team 312"). A
+## partner's Pokémon (two players sharing a side) is shown, tagged and never choosable.
 
 signal member_chosen(position: int)
 signal back_pressed
@@ -49,7 +50,10 @@ func open(team: Array[TBattleRequest.TeamMember], open_mode: Mode, chosen: Array
 			tint = provider.tint(species_id, texture)
 		var tag: String = ""
 		var pick: int = chosen.find(i + 1)
-		if mode == Mode.PREVIEW:
+		if member.partner:
+			tag = tr(&"BATTLE_PARTY_PARTNER")
+			button.disabled = true
+		elif mode == Mode.PREVIEW:
 			tag = str(pick + 1) if pick >= 0 else ""
 			button.disabled = pick >= 0
 		else:

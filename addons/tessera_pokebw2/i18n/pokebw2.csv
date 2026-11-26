@@ -193,3 +193,8 @@ BATTLE_CHALLENGE_INVALID,The challenge is not valid.,El desafío no es válido.
 BATTLE_REJECT_STALE,That choice is no longer valid.,Esa elección ya no es válida.
 BATTLE_REJECT_MALFORMED,That choice could not be read.,No se ha podido leer esa elección.
 BATTLE_REJECT_NOT_RUNNING,The battle is not running.,El combate no está en curso.
+BATTLE_REJECT_NOT_YOUR_SLOT,That Pokémon is your partner's to command.,Ese Pokémon lo dirige tu compañero.
+BATTLE_REJECT_NOT_YOUR_POKEMON,You can only send out your own Pokémon.,Solo puedes sacar tus propios Pokémon.
+BATTLE_WAITING_PARTNER,Waiting for your partner…,Esperando a tu compañero…
+BATTLE_PARTY_PARTNER,Partner's,De tu compañero
+BATTLE_PARTNER_LEFT,Your partner left; the computer plays their Pokémon.,Tu compañero se ha ido; el ordenador dirige sus Pokémon.

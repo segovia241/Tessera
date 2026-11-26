@@ -26,7 +26,7 @@ func perform(expected: String) -> void:
 	var request: TBattleRequest = scene.request
 	if request.kind == TBattleRequest.Kind.TEAM_PREVIEW:
 		var order: String = expected.substr(5) if expected.begins_with("team ") else ""
-		var leads: int = mini(scene.per_side(), request.team.size())
+		var leads: int = scene.preview_leads()
 		for i: int in leads:
 			var position: int = int(order[i]) if i < order.length() else _first_free_preview()
 			scene.party_menu.buttons[position - 1].pressed.emit()

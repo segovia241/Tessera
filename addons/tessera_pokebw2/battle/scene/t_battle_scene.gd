@@ -5,6 +5,12 @@ extends Control
 ## player's taps, clicks or pad presses into a Showdown choice sent with `client.choose`. Every
 ## visible part is a node of `battle_scene.tscn` (or of the sub-scenes it instances); this script
 ## only shows, hides and fills them.
+##
+## Bound to a partner seat (two players sharing a doubles side, `client.slots` not empty) it shows
+## the whole field but opens the menus only for the slots of the request (`TBattleRequest.slots`),
+## passes the partner's slots, shows `BATTLE_WAITING_PARTNER` while the partner still chooses and
+## lists the partner's Pokémon in the party menu as not choosable. On one machine each partner
+## gets its own scene bound to its own client.
 
 signal choice_sent(choice: String)
 signal finished(winner: String)
@@ -205,7 +211,7 @@ func _on_choice_rejected(message: String) -> void:
 		return
 	if _pending == null:
 		_pending = request
-	_notice = tr(&"BATTLE_REJECTED").format({"reason": message})
+	_notice = tr(&"BATTLE_REJECTED").format({"reason": tr(StringName(message))})
 	_queue_open()
 
 
@@ -351,6 +357,8 @@ func _next_slot() -> void:
 
 
 func _auto_pass(index: int) -> bool:
+	if not request.owns(index):
+		return true
 	if request.kind == TBattleRequest.Kind.SWITCH:
 		if not request.must_switch(index):
 			return true
@@ -452,8 +460,8 @@ func _on_target_chosen(target: int) -> void:
 func _on_member_chosen(position: int) -> void:
 	if request.kind == TBattleRequest.Kind.TEAM_PREVIEW:
 		_picks.append(position)
-		var leads: int = mini(per_side(), request.team.size())
-		if _picks.size() >= leads:
+		if _picks.size() >= preview_leads():
+
 			_send_team()
 		else:
 			_open_preview()
@@ -470,6 +478,15 @@ func _commit(choice: String, mechanic: String) -> void:
 	_next_slot()
 
 
+## How many leads this seat picks at team preview: one per slot it owns.
+func preview_leads() -> int:
+	if request == null:
+		return 0
+	if not request.slots.is_empty():
+		return request.slots.size()
+	return mini(per_side(), request.team.size())
+
+
 func _open_preview() -> void:
 	_close_menus()
 	party_menu.open(request.team, TBattlePartyMenu.Mode.PREVIEW, _picks, not _picks.is_empty(), "BATTLE_CHOOSE_LEAD", sprite_provider, style)
@@ -481,7 +498,7 @@ func _send_team() -> void:
 	for position: int in _picks:
 		order += str(position)
 	for i: int in request.team.size():
-		if not _picks.has(i + 1):
+		if not _picks.has(i + 1) and not request.team[i].partner:
 			order += str(i + 1)
 	_close_menus()
 	_dispatch("team " + order)
@@ -502,9 +519,14 @@ func _dispatch(choice: String) -> void:
 
 
 func _show_waiting(can_cancel: bool) -> void:
-	message_box.show_text(tr(&"BATTLE_WAITING"))
+	message_box.show_text(tr(&"BATTLE_WAITING_PARTNER" if is_waiting_for_partner() else &"BATTLE_WAITING"))
 	if wait_panel != null:
 		wait_panel.visible = can_cancel
+
+
+## True when the current request leaves slots to this seat's partner (partner seats only).
+func is_waiting_for_partner() -> bool:
+	return request != null and not request.partner_slots.is_empty()
 
 
 func _close_menus() -> void:
