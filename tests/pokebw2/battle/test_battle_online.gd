@@ -1,5 +1,5 @@
 extends TTest
-## A real online battle between two games on this machine: two Godot processes run
+## Real online battles (singles, then doubles) between two games on this machine: two Godot processes run
 ## scene_lib/capture_net_battle.gd over ENet, the host challenges and runs TShowdownEngine, each
 ## game plays its seat through its battle scene. Checks from what each process prints: the battle
 ## ends with the same winner on both, each side gets its own Pokémon's exact HP and only
@@ -11,12 +11,18 @@ var _lines: Dictionary[String, PackedStringArray] = {}
 
 
 func run() -> void:
-	time_limit = 240.0
+	time_limit = 420.0
 	OS.set_environment("TESSERA_NET_TRACE", "1")
 	var port: int = 27700 + OS.get_process_id() % 1000
-	var host: Dictionary = _launch("host", port)
+	for battle_format: String in ["singles", "doubles"]:
+		await _battle(battle_format, port)
+		port += 1
+
+
+func _battle(battle_format: String, port: int) -> void:
+	var host: Dictionary = _launch("host", port, battle_format)
 	await create_timer(2.0).timeout
-	var guest: Dictionary = _launch("guest", port)
+	var guest: Dictionary = _launch("guest", port, battle_format)
 	var waited: float = 0.0
 	while (OS.is_process_running(int(host.get("pid", -1))) or OS.is_process_running(int(guest.get("pid", -1)))) and waited < 200.0:
 		_read("host", host)
@@ -27,16 +33,16 @@ func run() -> void:
 	_read("guest", guest)
 	var host_end: String = _first("host", "[net-end]")
 	var guest_end: String = _first("guest", "[net-end]")
-	check(not host_end.is_empty() and not guest_end.is_empty(), "both games finish the battle (%s / %s)" % [host_end, guest_end])
-	check_eq(host_end.get_slice("winner=", 1).get_slice(" ", 0), guest_end.get_slice("winner=", 1).get_slice(" ", 0), "both see the same winner")
+	check(not host_end.is_empty() and not guest_end.is_empty(), "%s: both games finish the battle (%s / %s)" % [battle_format, host_end, guest_end])
+	check_eq(host_end.get_slice("winner=", 1).get_slice(" ", 0), guest_end.get_slice("winner=", 1).get_slice(" ", 0), "%s: both see the same winner" % battle_format)
 	_check_privacy("host", "p1")
 	_check_privacy("guest", "p2")
 	_check_same_hp()
 
 
-func _launch(role: String, port: int) -> Dictionary:
+func _launch(role: String, port: int, battle_format: String) -> Dictionary:
 	var info: Dictionary = OS.execute_with_pipe(OS.get_executable_path(),
-		["--headless", "--path", ProjectSettings.globalize_path("res://"), "-s", SCRIPT, "--", "role=" + role, "port=%d" % port], false)
+		["--headless", "--path", ProjectSettings.globalize_path("res://"), "-s", SCRIPT, "--", "role=" + role, "port=%d" % port, "format=" + battle_format], false)
 	check(int(info.get("pid", -1)) > 0, "%s game starts" % role)
 	_lines[role] = PackedStringArray()
 	return info
@@ -93,10 +99,10 @@ func _check_same_hp() -> void:
 	var host_hp: Array[String] = []
 	var guest_hp: Array[String] = []
 	for line: String in _lines["host"]:
-		if line.begins_with("[net-line]") and line.contains("|p1a:") and line.contains("|-damage|"):
+		if line.begins_with("[net-line]") and (line.contains("|p1a:") or line.contains("|p1b:")) and line.contains("|-damage|"):
 			host_hp.append(_hp_of(line.substr(line.find("|"))))
 	for line: String in _lines["guest"]:
-		if line.begins_with("[net-line]") and line.contains("|p1a:") and line.contains("|-damage|"):
+		if line.begins_with("[net-line]") and (line.contains("|p1a:") or line.contains("|p1b:")) and line.contains("|-damage|"):
 			guest_hp.append(_hp_of(line.substr(line.find("|"))))
 	var matches: bool = host_hp.size() == guest_hp.size() and not host_hp.is_empty()
 	for i: int in mini(host_hp.size(), guest_hp.size()):
