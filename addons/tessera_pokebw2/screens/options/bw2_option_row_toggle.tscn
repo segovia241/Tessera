@@ -1,22 +1,24 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
-[ext_resource type="Material" path="res://addons/tessera_pokebw2/screens/options/bw2_text.tres" id="90"]
-[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/options/t_bw2_option_row_toggle.gd" id="1"]
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/options/t_option_row_toggle.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://cqk4wymtquh1j" path="res://templates/pokebw2/assets/bw2/ui/options/row.png" id="2"]
-[ext_resource type="Texture2D" uid="uid://b2alvhvuclgn1" path="res://templates/pokebw2/assets/bw2/ui/options/row_cursor.png" id="3"]
-[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/options/bw2_option_choice.tscn" id="4"]
+[ext_resource type="Texture2D" uid="uid://bn5oggulcxsgk" path="res://templates/pokebw2/assets/bw2/ui/options/row_selected.png" id="3"]
+[ext_resource type="Material" path="res://addons/tessera_pokebw2/screens/options/bw2_text_cyan.tres" id="4"]
+[ext_resource type="Material" path="res://addons/tessera_pokebw2/screens/options/bw2_text_white.tres" id="5"]
 
-[node name="Bw2OptionRowToggle" type="Control" node_paths=PackedStringArray("on_choice", "off_choice", "title_label", "selected_frame")]
+[node name="Bw2OptionRowToggle" type="Control" node_paths=PackedStringArray("toggle", "value_label", "title_label", "selected_frame", "recolored")]
 custom_minimum_size = Vector2(512, 48)
 layout_mode = 3
 anchors_preset = 0
 offset_right = 512.0
 offset_bottom = 48.0
 script = ExtResource("1")
-on_choice = NodePath("Choices/On")
-off_choice = NodePath("Choices/Off")
+toggle = NodePath("Toggle")
+value_label = NodePath("Value/Text")
 title_label = NodePath("Name")
 selected_frame = NodePath("SelectedFrame")
+recolored = [NodePath("Name"), NodePath("Value/Text"), NodePath("Value/Left"), NodePath("Value/Right")]
+selected_material = ExtResource("5")
 
 [node name="Frame" type="TextureRect" parent="."]
 layout_mode = 1
@@ -42,36 +44,51 @@ texture = ExtResource("3")
 expand_mode = 1
 
 [node name="Name" type="Label" parent="."]
-material = ExtResource("90")
+material = ExtResource("4")
 layout_mode = 0
-offset_left = 16.0
-offset_right = 212.0
+offset_left = 14.0
+offset_right = 300.0
 offset_bottom = 48.0
 vertical_alignment = 1
-clip_text = true
 uppercase = true
 
-[node name="Choices" type="HBoxContainer" parent="."]
+[node name="Toggle" type="Button" parent="."]
 layout_mode = 0
 offset_left = 228.0
-offset_top = 8.0
 offset_right = 500.0
-offset_bottom = 40.0
+offset_bottom = 48.0
+focus_mode = 0
+toggle_mode = true
+
+[node name="Value" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 228.0
+offset_right = 500.0
+offset_bottom = 48.0
 mouse_filter = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 6
 alignment = 1
 
-[node name="On" parent="Choices" instance=ExtResource("4")]
+[node name="Left" type="Label" parent="Value"]
+material = ExtResource("4")
+auto_translate_mode = 2
+custom_minimum_size = Vector2(28, 0)
 layout_mode = 2
+text = "〈"
+horizontal_alignment = 2
+vertical_alignment = 1
 
-[node name="Label" parent="Choices/On/Text" index="0"]
-text = "OPTIONS_ON"
-
-[node name="Off" parent="Choices" instance=ExtResource("4")]
+[node name="Text" type="Label" parent="Value"]
+material = ExtResource("4")
 layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
 
-[node name="Label" parent="Choices/Off/Text" index="0"]
-text = "OPTIONS_OFF"
-
-[editable path="Choices/On"]
-[editable path="Choices/Off"]
+[node name="Right" type="Label" parent="Value"]
+material = ExtResource("4")
+auto_translate_mode = 2
+custom_minimum_size = Vector2(28, 0)
+layout_mode = 2
+text = "〉"
+vertical_alignment = 1

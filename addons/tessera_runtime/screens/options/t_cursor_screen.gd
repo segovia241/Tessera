@@ -37,6 +37,12 @@ func _item_selected(_item: Control, _on: bool) -> void:
 	pass
 
 
+## Whether `cursor` is placed over this item when it is selected. False for an item that shows
+## the selection itself.
+func _shows_cursor(_item: Control) -> bool:
+	return true
+
+
 ## Left (-1) or right (1) on an item. Return true when the item used it.
 func _item_adjust(_item: Control, _direction: int) -> bool:
 	return false
@@ -175,7 +181,7 @@ func _place_cursor() -> void:
 	if cursor == null:
 		return
 	var item: Control = selected_item()
-	if item == null or not is_instance_valid(item) or not item.is_visible_in_tree():
+	if item == null or not is_instance_valid(item) or not item.is_visible_in_tree() or not _shows_cursor(item):
 		cursor.visible = false
 		return
 	var rect: Rect2 = item.get_global_rect().grow(cursor_margin)

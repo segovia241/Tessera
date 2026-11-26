@@ -14,6 +14,12 @@ const SCREEN_ID: StringName = &"options"
 @export var reset_button: BaseButton
 ## Closes the screen.
 @export var back_button: BaseButton
+## Closes every open screen, back to the game. The `menu` action does the same when it is set.
+@export var exit_button: BaseButton
+## Shown only while the reset button is the selected item, instead of the cursor.
+@export var reset_selected_frame: CanvasItem
+## Shown only while the back button is the selected item, instead of the cursor.
+@export var back_selected_frame: CanvasItem
 ## The header of a section; its root is a `TOptionSectionHeader`.
 @export var section_scene: PackedScene
 ## The row of a `SLIDER` option; its root is a `TOptionRow`.
@@ -34,7 +40,16 @@ func _opened() -> void:
 		reset_button.pressed.connect(reset_options)
 	if back_button != null:
 		back_button.pressed.connect(close)
+	if exit_button != null:
+		exit_button.pressed.connect(TGameScreens.close_all)
 	rebuild()
+
+
+func _action(action_name: StringName) -> bool:
+	if action_name == &"menu" and exit_button != null:
+		TGameScreens.close_all()
+		return true
+	return super._action(action_name)
 
 
 func _closing() -> void:
@@ -88,6 +103,21 @@ func _item_selected(item: Control, on: bool) -> void:
 	var row: TOptionRow = item as TOptionRow
 	if row != null:
 		row.set_selected(on)
+	elif item == reset_button and reset_selected_frame != null:
+		reset_selected_frame.visible = on
+	elif item == back_button and back_selected_frame != null:
+		back_selected_frame.visible = on
+
+
+func _shows_cursor(item: Control) -> bool:
+	var row: TOptionRow = item as TOptionRow
+	if row != null:
+		return row.selected_frame == null
+	if item == reset_button:
+		return reset_selected_frame == null
+	if item == back_button:
+		return back_selected_frame == null
+	return true
 
 
 func _item_adjust(item: Control, direction: int) -> bool:

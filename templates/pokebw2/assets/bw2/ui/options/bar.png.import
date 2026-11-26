@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b2alvhvuclgn1"
-path="res://.godot/imported/row_cursor.png-1db91abd5385b201bd8db595ccd9601a.ctex"
+uid="uid://beu7hj26c5rwh"
+path="res://.godot/imported/bar.png-d1123a2fcf69eb65cd2209e9e6852282.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://templates/pokebw2/assets/bw2/ui/options/row_cursor.png"
-dest_files=["res://.godot/imported/row_cursor.png-1db91abd5385b201bd8db595ccd9601a.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/ui/options/bar.png"
+dest_files=["res://.godot/imported/bar.png-d1123a2fcf69eb65cd2209e9e6852282.ctex"]
 
 [params]
 

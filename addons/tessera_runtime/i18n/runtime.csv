@@ -192,7 +192,7 @@ OPTIONS_SECTION_DISPLAY,Display,Pantalla
 OPTIONS_SECTION_GAME,Game,Juego
 OPTIONS_AUDIO_MASTER,Master volume,Volumen general
 OPTIONS_AUDIO_MUSIC,Music,Música
-OPTIONS_AUDIO_SFX,Sound effects,Efectos de sonido
+OPTIONS_AUDIO_SFX,Sound effects,Efectos
 OPTIONS_AUDIO_AMBIENCE,Ambience,Ambiente
 OPTIONS_AUDIO_UI,Interface,Interfaz
 OPTIONS_AUDIO_VOICE,Voices,Voces
@@ -200,8 +200,8 @@ OPTIONS_AUDIO_OUTPUT,Sound output,Salida de sonido
 OPTIONS_AUDIO_STEREO,Stereo,Estéreo
 OPTIONS_AUDIO_MONO,Mono,Mono
 OPTIONS_DISPLAY_FULLSCREEN,Fullscreen,Pantalla completa
-OPTIONS_DISPLAY_WINDOW_SCALE,Window size,Tamaño de la ventana
-OPTIONS_DISPLAY_SCALE,Screen scale,Escala de la pantalla
+OPTIONS_DISPLAY_WINDOW_SCALE,Window size,Tamaño ventana
+OPTIONS_DISPLAY_SCALE,Screen scale,Escala
 OPTIONS_WINDOW_SCALE_AUTO,Automatic,Automático
 OPTIONS_WINDOW_SCALE_VALUE,x{scale},x{scale}
 OPTIONS_SCALE_INTEGER,Sharp pixels,Píxeles nítidos

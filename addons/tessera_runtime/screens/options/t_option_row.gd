@@ -9,15 +9,30 @@ extends Control
 ## Shown only while the row is the selected one (a highlighted frame). Optional: the screen's
 ## cursor already marks the selection.
 @export var selected_frame: CanvasItem
+## Nodes that take `selected_material` while the row is selected and their own material
+## otherwise, for text whose colours come from a shader.
+@export var recolored: Array[CanvasItem] = []
+## The material of the `recolored` nodes while the row is selected.
+@export var selected_material: Material
 
 var option: TSettings.Option = null
 var is_selected: bool = false
+
+var _materials: Dictionary[CanvasItem, Material] = {}
 
 
 func set_selected(on: bool) -> void:
 	is_selected = on
 	if selected_frame != null:
 		selected_frame.visible = on
+	if selected_material == null:
+		return
+	for node: CanvasItem in recolored:
+		if node == null:
+			continue
+		if not _materials.has(node):
+			_materials[node] = node.material
+		node.material = selected_material if on else _materials[node]
 
 
 ## The row shows the current value of `option`.

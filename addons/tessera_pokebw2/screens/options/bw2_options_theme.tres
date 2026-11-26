@@ -1,84 +1,17 @@
 [gd_resource type="Theme" format=3]
 
-[ext_resource type="FontFile" uid="uid://fqvaytxfyfda" path="res://addons/tessera_pokebw2/fonts/bw2.fnt" id="1"]
+[ext_resource type="FontFile" uid="uid://d1he40k2wo0f" path="res://addons/tessera_pokebw2/fonts/bw2_menu.fnt" id="1"]
+[ext_resource type="FontFile" uid="uid://cb73srbgsaoha" path="res://addons/tessera_pokebw2/fonts/bw2_menu_small.fnt" id="2"]
 
-[sub_resource type="StyleBoxFlat" id="button_normal"]
-bg_color = Color(0.160784, 0.192157, 0.192157, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.384314, 0.705882, 0.705882, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+[sub_resource type="FontVariation" id="menu_font"]
+base_font = ExtResource("1")
+spacing_glyph = 2
 
-[sub_resource type="StyleBoxFlat" id="button_hover"]
-bg_color = Color(0.2, 0.27, 0.27, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.384314, 0.705882, 0.705882, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxFlat" id="button_pressed"]
-bg_color = Color(0.094, 0.188, 0.188, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.6, 1, 1, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+[sub_resource type="FontVariation" id="small_font"]
+base_font = ExtResource("2")
+spacing_glyph = 2
 
 [sub_resource type="StyleBoxEmpty" id="empty"]
-
-[sub_resource type="StyleBoxFlat" id="panel"]
-content_margin_left = 12.0
-content_margin_top = 6.0
-content_margin_right = 12.0
-content_margin_bottom = 6.0
-bg_color = Color(0.0627451, 0.0627451, 0.0627451, 0.92)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.384314, 0.705882, 0.705882, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxFlat" id="chosen"]
-bg_color = Color(0.094, 0.188, 0.188, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.384314, 0.705882, 0.705882, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxFlat" id="cursor"]
-draw_center = false
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.72, 1, 1, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
 
 [sub_resource type="Gradient" id="knob_colors"]
 offsets = PackedFloat32Array(0)
@@ -90,8 +23,8 @@ width = 4
 height = 20
 
 [sub_resource type="StyleBoxFlat" id="slider_track"]
-content_margin_top = 10.0
-content_margin_bottom = 10.0
+content_margin_top = 8.0
+content_margin_bottom = 8.0
 bg_color = Color(0.0941176, 0.0941176, 0.0941176, 1)
 border_width_left = 2
 border_width_top = 2
@@ -100,9 +33,9 @@ border_width_bottom = 2
 border_color = Color(0.0941176, 0.0941176, 0.0941176, 1)
 
 [sub_resource type="StyleBoxFlat" id="slider_fill"]
-content_margin_top = 10.0
-content_margin_bottom = 10.0
-bg_color = Color(0.384314, 0.705882, 0.705882, 1)
+content_margin_top = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.254902, 0.870588, 0.901961, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
@@ -112,19 +45,18 @@ border_color = Color(0.0941176, 0.0941176, 0.0941176, 1)
 [sub_resource type="StyleBoxFlat" id="scroll_track"]
 content_margin_left = 3.0
 content_margin_right = 3.0
-bg_color = Color(0.0627451, 0.0627451, 0.0627451, 0.92)
+bg_color = Color(0.0941176, 0.0941176, 0.0941176, 1)
 
 [sub_resource type="StyleBoxFlat" id="scroll_grabber"]
 bg_color = Color(0.384314, 0.705882, 0.705882, 1)
 
 [resource]
-default_font = ExtResource("1")
-default_font_size = 16
-Label/colors/font_color = Color(1, 1, 1, 1)
-Button/colors/font_color = Color(1, 1, 1, 1)
-Button/styles/normal = SubResource("button_normal")
-Button/styles/hover = SubResource("button_hover")
-Button/styles/pressed = SubResource("button_pressed")
+default_font = SubResource("menu_font")
+default_font_size = 26
+Button/styles/normal = SubResource("empty")
+Button/styles/hover = SubResource("empty")
+Button/styles/pressed = SubResource("empty")
+Button/styles/disabled = SubResource("empty")
 Button/styles/focus = SubResource("empty")
 HSlider/icons/grabber = SubResource("knob")
 HSlider/icons/grabber_highlight = SubResource("knob")
@@ -136,18 +68,7 @@ VScrollBar/styles/scroll = SubResource("scroll_track")
 VScrollBar/styles/grabber = SubResource("scroll_grabber")
 VScrollBar/styles/grabber_highlight = SubResource("scroll_grabber")
 VScrollBar/styles/grabber_pressed = SubResource("scroll_grabber")
-Bw2OptionsTitle/base_type = &"Label"
-Bw2OptionsTitle/font_sizes/font_size = 32
-Bw2OptionsSection/base_type = &"Label"
-Bw2OptionsSection/colors/font_color = Color(0.6, 1, 1, 1)
-Bw2OptionsPanel/base_type = &"PanelContainer"
-Bw2OptionsPanel/styles/panel = SubResource("panel")
-Bw2OptionsChosen/base_type = &"Panel"
-Bw2OptionsChosen/styles/panel = SubResource("chosen")
-Bw2OptionsCursor/base_type = &"Panel"
-Bw2OptionsCursor/styles/panel = SubResource("cursor")
-Bw2OptionsFlat/base_type = &"Button"
-Bw2OptionsFlat/styles/normal = SubResource("empty")
-Bw2OptionsFlat/styles/hover = SubResource("empty")
-Bw2OptionsFlat/styles/pressed = SubResource("empty")
-Bw2OptionsFlat/styles/focus = SubResource("empty")
+Bw2OptionsSmall/base_type = &"Label"
+Bw2OptionsSmall/fonts/font = SubResource("small_font")
+Bw2OptionsSmall/font_sizes/font_size = 20
+Bw2OptionsSmall/constants/line_spacing = 0
