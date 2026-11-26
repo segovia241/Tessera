@@ -1,0 +1,270 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/bag/t_bag_screen.gd" id="1"]
+[ext_resource type="Theme" path="res://addons/tessera_runtime/screens/options/options_theme.tres" id="2"]
+[ext_resource type="PackedScene" path="res://addons/tessera_runtime/screens/bag/bag_pocket_tab.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://addons/tessera_runtime/screens/bag/bag_item_row.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://addons/tessera_runtime/screens/bag/bag_action_button.tscn" id="5"]
+
+[node name="BagScreen" type="Control" node_paths=PackedStringArray("pocket_tabs", "pocket_label", "bag_picture", "previous_pocket_button", "next_pocket_button", "rows", "empty_label", "item_icon", "item_name_label", "description_label", "money_label", "prompt_label", "close_button", "action_panel", "action_list", "quantity_panel", "quantity_label", "quantity_less", "quantity_more", "quantity_ok", "cursor", "scroll")]
+custom_minimum_size = Vector2(640, 360)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2")
+script = ExtResource("1")
+pocket_tabs = NodePath("Tabs")
+pocket_tab_scene = ExtResource("3")
+pocket_label = NodePath("PocketName")
+bag_picture = NodePath("Picture")
+previous_pocket_button = NodePath("Previous")
+next_pocket_button = NodePath("Next")
+rows = NodePath("Scroll/Rows")
+item_row_scene = ExtResource("4")
+empty_label = NodePath("Empty")
+item_icon = NodePath("Info/Box/Icon")
+item_name_label = NodePath("Info/Box/Texts/Name")
+description_label = NodePath("Info/Box/Texts/Description")
+money_label = NodePath("Money")
+prompt_label = NodePath("Prompt")
+close_button = NodePath("Close")
+action_panel = NodePath("Actions")
+action_list = NodePath("Actions/List")
+action_button_scene = ExtResource("5")
+quantity_panel = NodePath("Quantity")
+quantity_label = NodePath("Quantity/Box/Row/Value")
+quantity_less = NodePath("Quantity/Box/Row/Less")
+quantity_more = NodePath("Quantity/Box/Row/More")
+quantity_ok = NodePath("Quantity/Box/Ok")
+cursor = NodePath("Cursor")
+scroll = NodePath("Scroll")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.09, 0.12, 1)
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 6.0
+offset_right = 180.0
+offset_bottom = 34.0
+theme_type_variation = &"OptionsTitle"
+text = "BAG_TITLE"
+vertical_alignment = 1
+
+[node name="Prompt" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 184.0
+offset_top = 6.0
+offset_right = 420.0
+offset_bottom = 34.0
+theme_type_variation = &"OptionsValue"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Money" type="Label" parent="."]
+layout_mode = 0
+offset_left = 424.0
+offset_top = 6.0
+offset_right = 540.0
+offset_bottom = 34.0
+theme_type_variation = &"OptionsValue"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Close" type="Button" parent="."]
+layout_mode = 0
+offset_left = 548.0
+offset_top = 6.0
+offset_right = 624.0
+offset_bottom = 34.0
+focus_mode = 0
+text = "BAG_CLOSE"
+
+[node name="Tabs" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 42.0
+offset_right = 624.0
+offset_bottom = 70.0
+theme_override_constants/separation = 4
+
+[node name="Picture" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 82.0
+offset_right = 176.0
+offset_bottom = 222.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PocketName" type="Label" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 226.0
+offset_right = 176.0
+offset_bottom = 250.0
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Previous" type="Button" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 252.0
+offset_right = 92.0
+offset_bottom = 276.0
+focus_mode = 0
+text = "<"
+
+[node name="Next" type="Button" parent="."]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 252.0
+offset_right = 176.0
+offset_bottom = 276.0
+focus_mode = 0
+text = ">"
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+layout_mode = 0
+offset_left = 192.0
+offset_top = 82.0
+offset_right = 624.0
+offset_bottom = 276.0
+focus_mode = 0
+horizontal_scroll_mode = 0
+
+[node name="Rows" type="VBoxContainer" parent="Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Empty" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 192.0
+offset_top = 82.0
+offset_right = 624.0
+offset_bottom = 120.0
+theme_type_variation = &"OptionsHint"
+text = "BAG_EMPTY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Info" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 284.0
+offset_right = 624.0
+offset_bottom = 352.0
+mouse_filter = 2
+theme_type_variation = &"OptionsRow"
+
+[node name="Box" type="HBoxContainer" parent="Info"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Icon" type="TextureRect" parent="Info/Box"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Texts" type="VBoxContainer" parent="Info/Box"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Name" type="Label" parent="Info/Box/Texts"]
+layout_mode = 2
+theme_type_variation = &"OptionsValue"
+
+[node name="Description" type="Label" parent="Info/Box/Texts"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_type_variation = &"OptionsHint"
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+text_overrun_behavior = 3
+
+[node name="Actions" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+offset_left = 464.0
+offset_top = 276.0
+offset_right = 624.0
+offset_bottom = 276.0
+grow_vertical = 0
+theme_type_variation = &"OptionsRow"
+
+[node name="List" type="VBoxContainer" parent="Actions"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Quantity" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+offset_left = 464.0
+offset_top = 276.0
+offset_right = 624.0
+offset_bottom = 276.0
+grow_vertical = 0
+theme_type_variation = &"OptionsRow"
+
+[node name="Box" type="VBoxContainer" parent="Quantity"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Quantity/Box"]
+layout_mode = 2
+text = "BAG_TOSS_HOW_MANY"
+horizontal_alignment = 1
+
+[node name="Row" type="HBoxContainer" parent="Quantity/Box"]
+layout_mode = 2
+alignment = 1
+
+[node name="Less" type="Button" parent="Quantity/Box/Row"]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+focus_mode = 0
+text = "-"
+
+[node name="Value" type="Label" parent="Quantity/Box/Row"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+theme_type_variation = &"OptionsValue"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="More" type="Button" parent="Quantity/Box/Row"]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+focus_mode = 0
+text = "+"
+
+[node name="Ok" type="Button" parent="Quantity/Box"]
+layout_mode = 2
+focus_mode = 0
+text = "BAG_OK"
+
+[node name="Cursor" type="Panel" parent="."]
+layout_mode = 0
+mouse_filter = 2
+theme_type_variation = &"OptionsCursor"

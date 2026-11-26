@@ -258,3 +258,23 @@ BAG_MSG_FOUND,{PLAYER} found {item}!,¡{PLAYER} ha encontrado {item}!
 BAG_MSG_FOUND_MANY,{PLAYER} found {count} {item}!,¡{PLAYER} ha encontrado {count} {item}!
 BAG_MSG_FOUND_NO_ROOM,"{PLAYER} found {item}, but the Bag is full...","{PLAYER} ha encontrado {item}, pero no queda sitio en la mochila..."
 BAG_MSG_FOUND_MANY_NO_ROOM,"{PLAYER} found {count} {item}, but the Bag is full...","{PLAYER} ha encontrado {count} {item}, pero no queda sitio en la mochila..."
+BAG_COUNT,×{count},×{count}
+BAG_MONEY,${money},{money} $
+BAG_PROMPT_GIVE,Give which item?,¿Qué objeto le das?
+BAG_PROMPT_CHOOSE,Choose an item.,Elige un objeto.
+BAG_MSG_CANNOT_USE,There's a time and place for everything! But not now.,¡Hay un momento y un lugar para todo! Pero ahora no.
+BAG_MSG_CANNOT_HOLD,The {item} can't be held.,No se puede llevar {item}.
+BAG_MSG_TOSS_ASK,Throw away {count} {item}?,¿Quieres tirar {count} {item}?
+BAG_MSG_TOSSED,Threw away {count} {item}.,Has tirado {count} {item}.
+BAG_MSG_REGISTERED,{item} was registered.,Has registrado {item}.
+BAG_MSG_DESELECTED,{item} was deselected.,{item} ya no está registrado.
+BAG_ACTION_USE,Use,Usar
+BAG_ACTION_GIVE,Give,Dar
+BAG_ACTION_TOSS,Toss,Tirar
+BAG_ACTION_REGISTER,Register,Registrar
+BAG_ACTION_DESELECT,Deselect,Quitar
+BAG_ACTION_CANCEL,Cancel,Cancelar
+BAG_EMPTY,There are no items here.,Aquí no hay objetos.
+BAG_CLOSE,Close,Cerrar
+BAG_TOSS_HOW_MANY,Toss how many?,¿Cuántos tiras?
+BAG_OK,OK,Aceptar
