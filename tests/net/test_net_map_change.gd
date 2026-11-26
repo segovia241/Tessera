@@ -44,6 +44,8 @@ func run() -> void:
 	await _until(func() -> bool: return map.neighbors.is_ready() and map.neighbors.spans.size() == 2, 10.0)
 	await _until(func() -> bool: return _network().remote_node(guest) != null, 5.0)
 	check(_network().remote_node(guest) != null, "and the host sees it there")
+	var first_look: TesseraActor = _network().remote_node(guest)
+	check(first_look != null and first_look.sheet != null and first_look.sheet.resource_path.ends_with("rosa.png"), "the second player is Rosa")
 	Input.action_press(TPad.action(TPad.B))
 	Input.action_press(TPad.action(TPad.DPAD_LEFT))
 	await create_timer(2.0).timeout
@@ -73,6 +75,8 @@ func run() -> void:
 	var node: TesseraActor = _network().remote_node(guest)
 	var cell: Vector2i = Vector2i(back[3].to_int(), back[4].to_int()) if back.size() >= 5 else Vector2i(-1, -1)
 	check(node != null and node.is_inside_tree(), "they meet again: the host sees the guest on the map")
+	check(node != null and node.sheet != null and node.sheet.resource_path.ends_with("rosa.png"), "still as Rosa")
+	check(back.size() >= 8 and back[7] == "rosa.png", "the guest still wears Rosa after two map changes (%s)" % " ".join(back))
 	check_eq(_network().sync.remote_actor(guest).cell, cell, "on the cell the guest says it is on")
 	corrections_sent = _network().sync.intents_rejected - rejected_before
 	process_frame.disconnect(_watch_guest)
