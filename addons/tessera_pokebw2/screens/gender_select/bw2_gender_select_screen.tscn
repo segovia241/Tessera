@@ -60,6 +60,7 @@ layout_mode = 1
 layout_mode = 1
 
 [node name="PromptBar" type="ColorRect" parent="."]
+z_index = 2
 layout_mode = 0
 offset_top = 300.0
 offset_right = 640.0
@@ -77,6 +78,7 @@ clip_text = true
 
 [node name="ConfirmBox" type="ColorRect" parent="."]
 visible = false
+z_index = 2
 layout_mode = 0
 offset_top = 300.0
 offset_right = 640.0
@@ -86,31 +88,32 @@ color = Color(0.031373, 0.094118, 0.160784, 1)
 [node name="Question" type="Label" parent="ConfirmBox"]
 layout_mode = 0
 offset_left = 16.0
-offset_right = 440.0
+offset_right = 624.0
 offset_bottom = 60.0
 vertical_alignment = 1
 clip_text = true
 
 [node name="Yes" type="Button" parent="ConfirmBox"]
 layout_mode = 0
-offset_left = 448.0
-offset_top = 10.0
-offset_right = 532.0
-offset_bottom = 50.0
+offset_left = 512.0
+offset_top = -100.0
+offset_right = 624.0
+offset_bottom = -56.0
 focus_mode = 0
 text = "GENDER_SELECT_YES"
 
 [node name="No" type="Button" parent="ConfirmBox"]
 layout_mode = 0
-offset_left = 540.0
-offset_top = 10.0
+offset_left = 512.0
+offset_top = -52.0
 offset_right = 624.0
-offset_bottom = 50.0
+offset_bottom = -8.0
 focus_mode = 0
 text = "GENDER_SELECT_NO"
 
 [node name="ConfirmCursor" type="Panel" parent="."]
 visible = false
+z_index = 2
 layout_mode = 0
 offset_right = 84.0
 offset_bottom = 44.0
