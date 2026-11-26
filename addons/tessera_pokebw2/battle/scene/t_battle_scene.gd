@@ -60,6 +60,7 @@ var _move_mechanic: String = ""
 var _open_queued: bool = false
 var _end_pending: bool = false
 var _notice: String = ""
+var _waiting_shown: bool = false
 
 
 func _ready() -> void:
@@ -104,6 +105,7 @@ func bind(value: TBattleClient) -> void:
 	client.request_received.connect(_on_request)
 	client.choice_rejected.connect(_on_choice_rejected)
 	client.ended.connect(_on_ended)
+	client.partner_waiting_changed.connect(_on_partner_waiting)
 	presenter.reset(client.side)
 	set_layout(_per_side_of(client.format))
 	for slot: TBattleSlot in _slots.values():
@@ -140,6 +142,7 @@ func unbind() -> void:
 		client.request_received.disconnect(_on_request)
 		client.choice_rejected.disconnect(_on_choice_rejected)
 		client.ended.disconnect(_on_ended)
+		client.partner_waiting_changed.disconnect(_on_partner_waiting)
 	client = null
 	controller = null
 
@@ -222,6 +225,7 @@ func is_choosing() -> bool:
 
 
 func _on_events(events: Array[TBattleEvent]) -> void:
+	_waiting_shown = false
 	if wait_panel != null:
 		wait_panel.visible = false
 	presenter.enqueue(events)
@@ -585,18 +589,25 @@ func _dispatch(choice: String) -> void:
 
 
 func _show_waiting(can_cancel: bool) -> void:
+	_waiting_shown = true
 	message_box.show_text(tr(&"BATTLE_WAITING_PARTNER" if is_waiting_for_partner() else &"BATTLE_WAITING"))
 	if wait_panel != null:
 		wait_panel.visible = can_cancel
 
 
-## True when the current request leaves slots to this seat's partner on another scene (partner
-## seats only; with both partners in this scene the next one simply gets the menus).
+## True while this seat's partner, on another scene or machine, still owes a choice (partner seats
+## only; with both partners in this scene the next one simply gets the menus).
 func is_waiting_for_partner() -> bool:
-	return partner_client == null and request != null and not request.partner_slots.is_empty()
+	return partner_client == null and client != null and client.is_partner() and client.partner_waiting
+
+
+func _on_partner_waiting(_waiting: bool) -> void:
+	if _waiting_shown and not ended and not is_choosing() and not presenter.is_busy():
+		message_box.show_text(tr(&"BATTLE_WAITING_PARTNER" if is_waiting_for_partner() else &"BATTLE_WAITING"))
 
 
 func _close_menus() -> void:
+	_waiting_shown = false
 	command_menu.close()
 	move_menu.close()
 	target_menu.close()

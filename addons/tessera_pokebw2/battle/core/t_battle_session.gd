@@ -603,6 +603,11 @@ func _set_waiting(side: String, waiting: bool) -> void:
 		return
 	_waiting[side] = waiting
 	waiting_changed.emit(side, waiting)
+	if side.length() == 3:
+		for other: String in setup.partner_seats(TBattleSetup.side_of(side)):
+			var local: TBattleLocalClient = _client_of(other) if other != side else null
+			if local != null:
+				local.set_partner_waiting(waiting)
 
 
 func _finish(battle_winner: String, reason: String) -> void:

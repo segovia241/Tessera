@@ -41,6 +41,7 @@ const MSG_REJECTED: int = 25
 const MSG_END: int = 26
 const MSG_INVITED: int = 27
 const MSG_PARTNER_LEFT: int = 28
+const MSG_PARTNER_WAITING: int = 29
 
 const FLAG_DEFLATE: int = 1
 const COMPRESS_FROM: int = 160
@@ -641,6 +642,14 @@ func _on_waiting_changed(side: String, waiting: bool, battle_id: int) -> void:
 		hosted.deadlines[side] = session.tick + choice_timeout_ticks
 	else:
 		hosted.deadlines.erase(side)
+	if side.length() != 3:
+		return
+	var b: StreamPeerBuffer = _begin(MSG_PARTNER_WAITING)
+	b.put_u16(battle_id)
+	b.put_u8(1 if waiting else 0)
+	for other: String in hosted.peers.keys():
+		if other != side and other.length() == 3:
+			_to_peer(hosted.peers[other], b.data_array)
 
 
 func _on_battle_ended(winner: String, reason: String, battle_id: int) -> void:
@@ -687,7 +696,12 @@ func _on_client_packet(packet: PackedByteArray) -> void:
 			var client: TBattleNetClient = _client_for(b)
 			if client != null:
 				client.partner_peer = 0
+				client.set_partner_waiting(false)
 				client.partner_left.emit()
+		MSG_PARTNER_WAITING:
+			var client: TBattleNetClient = _client_for(b)
+			if client != null and b.get_available_bytes() >= 1:
+				client.set_partner_waiting(b.get_u8() == 1)
 		MSG_CHALLENGE_CLOSED:
 			if b.get_available_bytes() < 11:
 				return

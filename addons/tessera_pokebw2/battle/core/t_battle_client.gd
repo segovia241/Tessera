@@ -15,6 +15,8 @@ signal events_received(events: Array[TBattleEvent])
 signal request_received(request: TBattleRequest)
 signal choice_rejected(message: String)
 signal ended(winner: String)
+## Partner seats: the partner started or stopped owing a choice.
+signal partner_waiting_changed(waiting: bool)
 
 var side: String = ""
 ## The seat id: `side` for a whole side, `side` plus the slot letter for a partner ("p1a").
@@ -26,6 +28,8 @@ var last_request: TBattleRequest
 ## Why the battle ended, set before `ended`: "" for a normal win, or a TBattleSession reason
 ## (forfeit, cancelled, timeout, opponent left, host left).
 var end_reason: String = ""
+## Partner seats: true while the partner still owes a choice for the current request.
+var partner_waiting: bool = false
 
 
 func choose(_choice: String) -> void:
@@ -42,6 +46,13 @@ func forfeit() -> void:
 
 func is_active() -> bool:
 	return false
+
+
+func set_partner_waiting(value: bool) -> void:
+	if partner_waiting == value:
+		return
+	partner_waiting = value
+	partner_waiting_changed.emit(value)
 
 
 func is_partner() -> bool:

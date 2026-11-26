@@ -49,6 +49,7 @@ class FakeClient:
 
 	func send(data: Dictionary) -> void:
 		last_request = TBattleRequest.from_dict(side, data)
+		set_partner_waiting(not last_request.partner_slots.is_empty())
 		request_received.emit(last_request)
 
 
@@ -212,6 +213,10 @@ func _test_reduced_requests() -> void:
 	await _frames(2)
 	check(not scene.is_choosing(), "partner's forced switch: no menu opens")
 	check_eq(scene.message_box.text(), _waiting_partner(), "partner's forced switch: waiting for the partner")
+	client.set_partner_waiting(false)
+	check_eq(scene.message_box.text(), tr(&"BATTLE_WAITING"), "partner chose: the waiting text no longer names the partner")
+	client.set_partner_waiting(true)
+	check_eq(scene.message_box.text(), _waiting_partner(), "partner owes again: waiting for the partner")
 	var before: int = client.choices.size()
 	client.send({"rqid": 7, "forceSwitch": [false, true], "side": _team_b(true), "slots": [1], "partnerSlots": []})
 	await _frames(2)
@@ -323,6 +328,7 @@ func _test_real_split() -> void:
 	var wrong_choice: int = 0
 	var choices: Array[int] = [0, 0]
 	var waiting_partner: int = 0
+	var stale_partner_text: int = 0
 	var partner_switch_idle: int = 0
 	var party_checked: bool = false
 	var deadline: int = Time.get_ticks_msec() + 200000
@@ -353,11 +359,14 @@ func _test_real_split() -> void:
 					push_error("split %s sent %s" % [seats[i].client.seat, rigs[i].sent[-1]])
 				if not other.ended and not request.partner_slots.is_empty() and scene.message_box.text() == _waiting_partner():
 					waiting_partner += 1
+				if not seats[i].client.partner_waiting and scene.message_box.text() == _waiting_partner():
+					stale_partner_text += 1
 	check(rigs[0].scene.ended and rigs[1].scene.ended, "split: both scenes see the battle end")
 	check(rigs[0].finished.size() == 1 and rigs[0].finished == rigs[1].finished, "split: same winner on both scenes (%s / %s)" % [str(rigs[0].finished), str(rigs[1].finished)])
 	check(rigs[0].finished.size() == 1 and (rigs[0].finished[0] == "Nate & Rosa" or rigs[0].finished[0] == "Colress"), "split: the team or the AI wins")
 	check(choices[0] > 2 and choices[1] > 2, "split: each partner chose through its menus (%d, %d)" % [choices[0], choices[1]])
 	check_eq(wrong_slot, 0, "split: menus open only for the scene's own slot")
+	check_eq(stale_partner_text, 0, "split: 'waiting for your partner' only while the partner still owes a choice")
 	check_eq(wrong_choice, 0, "split: every choice is for the scene's own slot and Pokémon")
 	check(waiting_partner > 0, "split: the waiting-for-partner text shows (%d times)" % waiting_partner)
 	check(party_checked, "split: the party menu was checked mid-battle")

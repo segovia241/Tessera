@@ -27,6 +27,7 @@ class Peer:
 	var clients: Array[TBattleNetClient] = []
 	var seats: Array[TBattleTestSeat] = []
 	var partner_left: int = 0
+	var partner_waiting: Array[bool] = []
 	var autoplay: bool = true
 
 	func on_wire(_from: int, packet: PackedByteArray) -> void:
@@ -41,6 +42,7 @@ class Peer:
 	func on_started(client: TBattleNetClient) -> void:
 		clients.append(client)
 		client.partner_left.connect(func() -> void: partner_left += 1)
+		client.partner_waiting_changed.connect(func(waiting: bool) -> void: partner_waiting.append(waiting))
 		var seat: TBattleTestSeat = TBattleTestSeat.new(client, "net-%d-%s" % [session.local_peer_id(), client.seat])
 		seat.autoplay = autoplay
 		seats.append(seat)
@@ -164,7 +166,7 @@ func _team_up(from: Peer, to: Peer, team_a: String = TBattleFixtures.PARTNER_A, 
 func _finish_battle(seats: Array[TBattleTestSeat], label: String) -> void:
 	check(_run_until(func() -> bool: return seats[0].ended > 0 and seats[1].ended > 0), "%s: the battle ends for both partners" % label)
 	check_eq(seats[0].winner, seats[1].winner, "%s: both see the same winner (%s)" % [label, seats[0].winner])
-	check(seats[0].winner == "Ann & Bob" or seats[0].winner == "Host & Ann" or seats[0].winner == "Ann & Host" or seats[0].winner == "Rival", "%s: the team or the computer wins (%s)" % [label, seats[0].winner])
+	check(seats[0].winner in ["Ann & Bob", "Ann & Cy", "Host & Ann", "Ann & Host", "Rival"], "%s: the team or the computer wins (%s)" % [label, seats[0].winner])
 	check(seats[0].rejections.is_empty() and seats[1].rejections.is_empty(), "%s: no choice rejected (%s %s)" % [label, seats[0].rejections, seats[1].rejections])
 	check(seats[0].requests.size() >= 2 and seats[1].requests.size() >= 2, "%s: requests reach both partners" % label)
 
@@ -295,6 +297,9 @@ func _test_dedicated() -> void:
 	_finish_battle(seats, "dedicated")
 	_check_wire(ann.wire, "p1a", "dedicated")
 	_check_wire(bob.wire, "p1b", "dedicated")
+	check(ann.partner_waiting.has(true) and ann.partner_waiting.has(false), "dedicated: Ann hears when Bob owes a choice and when he made it (%d changes)" % ann.partner_waiting.size())
+	check(bob.partner_waiting.has(true) and bob.partner_waiting.has(false), "dedicated: Bob hears the same about Ann (%d changes)" % bob.partner_waiting.size())
+	check(not (seats[0].client as TBattleNetClient).partner_waiting, "dedicated: nobody owes a choice at the end")
 	check(seats[0].text().contains("|player|p1|Ann & Bob"), "dedicated: the side is named after both partners")
 	check(seats[0].text().contains("|player|p2|Rival"), "dedicated: the computer uses partner_ai_name")
 

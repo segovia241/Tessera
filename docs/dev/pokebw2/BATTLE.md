@@ -148,8 +148,12 @@ the `side_*` / `waiting_changed` signals carry the seat id. A side with partners
 - **Computer stand-ins**: `hand_to_ai(seat, ai = null)` gives the seat to the computer for the rest
   of the battle (no more events, requests or waiting for it; used when a partner leaves);
   `choose_for(seat)` answers its pending request once (used on a partner timeout).
-- **Hot-seat**: one `TBattleLocalClient` per partner (`client("p1a")`, `client("p1b")`), each bound
-  to its own battle scene.
+- **Hot-seat**: one `TBattleLocalClient` per partner (`client("p1a")`, `client("p1b")`), both bound
+  to one battle scene with `TBattleScene.bind_partners(a, b)` (or each to its own scene with `bind`).
+- **Partner waiting**: `TBattleClient.partner_waiting` and `partner_waiting_changed(waiting)` say
+  whether the seat's partner still owes a choice; local clients get it from the session's waiting
+  state, network clients from `MSG_PARTNER_WAITING`. The scene shows "waiting for your partner"
+  only while it is true, else the usual waiting text.
 
 `TBattleRandomAI.new(seed, move_chance = 0.9, mechanics_chance = 0.0)` follows Showdown's random
 player: a usable move (with a foe target in doubles, `-ally` for `adjacentAlly`), sometimes a switch
@@ -246,6 +250,7 @@ deflated when it saves bytes and the text has 160 bytes or more):
 | `MSG_END` (26) | host → player | `u16 battle, u8 reason, str8 winner` | 9 + name |
 | `MSG_INVITED` (27) | host → player | `u32 inviter, u16 id` | 8 |
 | `MSG_PARTNER_LEFT` (28) | host → player | `u16 battle` | 4 |
+| `MSG_PARTNER_WAITING` (29) | host → partner | `u16 battle, u8 waiting`: the other partner started (1) or stopped (0) owing a choice | 5 |
 
 A whole scripted singles battle (3 against 3) costs a player about 8.7 KB received. Sizes with the
 real engine will be larger per turn (more lines, 6-member requests) and should be measured again at
