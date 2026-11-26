@@ -10,6 +10,8 @@ extends TCursorScreen
 
 var entry_rows: Array[TStartMenuEntryRow] = []
 
+var _choosing: bool = false
+
 
 func _init() -> void:
 	opaque = false
@@ -47,6 +49,15 @@ func rebuild() -> void:
 
 
 func choose(entry: TStartMenu.Entry) -> void:
+	if _choosing:
+		return
+	var row: TStartMenuEntryRow = _row_of(entry)
+	if row != null and row.blink_frame != null:
+		_choosing = true
+		await row.blink()
+		_choosing = false
+		if is_closing or not is_top():
+			return
 	if entry.action.is_valid():
 		entry.action.call()
 		return
@@ -60,12 +71,32 @@ func _item_activate(item: Control) -> void:
 		choose(row.entry)
 
 
+func _item_selected(item: Control, on: bool) -> void:
+	var row: TStartMenuEntryRow = item as TStartMenuEntryRow
+	if row != null:
+		row.set_selected(on)
+
+
+func _shows_cursor(item: Control) -> bool:
+	var row: TStartMenuEntryRow = item as TStartMenuEntryRow
+	return row == null or row.selected_frame == null
+
+
+func _row_of(entry: TStartMenu.Entry) -> TStartMenuEntryRow:
+	for row: TStartMenuEntryRow in entry_rows:
+		if row.entry == entry:
+			return row
+	return null
+
+
 func _on_row_chosen(row: TStartMenuEntryRow) -> void:
 	select(entry_rows.find(row), false)
 	choose(row.entry)
 
 
 func _action(action_name: StringName) -> bool:
+	if _choosing:
+		return true
 	if action_name == &"menu":
 		close()
 		return true

@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/bag/t_bag_pocket_tab.gd" id="1"]
+
+[sub_resource type="StyleBoxEmpty" id="flat"]
+
+[node name="Bw2BagPocketTab" type="Control" node_paths=PackedStringArray("button", "picture", "current_frame")]
+custom_minimum_size = Vector2(28, 40)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 28.0
+offset_bottom = 40.0
+script = ExtResource("1")
+button = NodePath("Button")
+picture = NodePath("Picture")
+current_frame = NodePath("Current")
+
+[node name="Picture" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 56.0
+offset_bottom = 76.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 3
+
+[node name="Current" type="ColorRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 6.0
+offset_top = 38.0
+offset_right = 22.0
+offset_bottom = 40.0
+mouse_filter = 2
+color = Color(0.254902, 0.870588, 0.901961, 1)
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 28
+offset_bottom = 40
+focus_mode = 0
+theme_override_styles/normal = SubResource("flat")
+theme_override_styles/hover = SubResource("flat")
+theme_override_styles/pressed = SubResource("flat")
+theme_override_styles/focus = SubResource("flat")

@@ -1,0 +1,365 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/bag/t_bag_screen.gd" id="1"]
+[ext_resource type="Theme" path="res://addons/tessera_pokebw2/screens/bag/bw2_bag_theme.tres" id="2"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/bag/bw2_bag_pocket_tab.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/bag/bw2_bag_item_row.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/bag/bw2_bag_action_button.tscn" id="5"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/screens/bag/bw2_bag_boy.tres" id="6"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/screens/bag/bw2_bag_girl.tres" id="7"]
+[ext_resource type="Texture2D" uid="uid://dx1j0jkqlnfj7" path="res://addons/tessera_pokebw2/art/bw2/ui/options/grid.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://c03qlqwjcn7eb" path="res://addons/tessera_pokebw2/art/bw2/ui/options/title_bar.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://py7ol7yovasa" path="res://addons/tessera_pokebw2/art/bw2/ui/party/bar.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://b08uv1hqxaoao" path="res://addons/tessera_pokebw2/art/bw2/ui/party/back.png" id="11"]
+[ext_resource type="Texture2D" uid="uid://cqdpmmblu7ywd" path="res://addons/tessera_pokebw2/art/bw2/ui/party/back_pressed.png" id="12"]
+[ext_resource type="Texture2D" uid="uid://da34e6872iwya" path="res://addons/tessera_pokebw2/art/bw2/ui/party/menu_button.png" id="13"]
+
+[sub_resource type="StyleBoxEmpty" id="flat"]
+
+[node name="Bw2BagScreen" type="Control" node_paths=PackedStringArray("pocket_tabs", "pocket_label", "bag_picture", "previous_pocket_button", "next_pocket_button", "rows", "empty_label", "item_icon", "description_label", "money_label", "prompt_label", "close_button", "action_panel", "action_list", "quantity_panel", "quantity_label", "quantity_less", "quantity_more", "quantity_ok", "scroll")]
+custom_minimum_size = Vector2(640, 360)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2")
+script = ExtResource("1")
+pocket_tabs = NodePath("Stage/Tabs")
+pocket_tab_scene = ExtResource("3")
+pocket_label = NodePath("Stage/TitleBar/Pocket")
+bag_picture = NodePath("Stage/Picture")
+previous_pocket_button = NodePath("Stage/Previous")
+next_pocket_button = NodePath("Stage/Next")
+art = ExtResource("6")
+second_art = ExtResource("7")
+rows = NodePath("Stage/Scroll/Rows")
+item_row_scene = ExtResource("4")
+empty_label = NodePath("Stage/Empty")
+item_icon = NodePath("Stage/Info/Icon")
+description_label = NodePath("Stage/Info/Description")
+money_label = NodePath("Stage/TitleBar/Money")
+prompt_label = NodePath("Stage/TitleBar/Prompt")
+close_button = NodePath("Stage/Info/Close")
+action_panel = NodePath("Stage/Actions")
+action_list = NodePath("Stage/Actions")
+action_button_scene = ExtResource("5")
+quantity_panel = NodePath("Stage/Quantity")
+quantity_label = NodePath("Stage/Quantity/Value")
+quantity_less = NodePath("Stage/Quantity/Less")
+quantity_more = NodePath("Stage/Quantity/More")
+quantity_ok = NodePath("Stage/Quantity/Ok")
+scroll = NodePath("Stage/Scroll")
+
+[node name="Stage" type="Control" parent="."]
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 180.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+
+[node name="Grid" type="TextureRect" parent="Stage"]
+texture_repeat = 2
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+texture = ExtResource("8")
+stretch_mode = 1
+
+[node name="TitleBar" type="TextureRect" parent="Stage"]
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 24.0
+mouse_filter = 2
+texture = ExtResource("9")
+expand_mode = 1
+
+[node name="Pocket" type="Label" parent="Stage/TitleBar"]
+layout_mode = 0
+offset_left = 8
+offset_top = 0
+offset_right = 228
+offset_bottom = 48
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="Prompt" type="Label" parent="Stage/TitleBar"]
+layout_mode = 0
+offset_left = 120
+offset_top = 0
+offset_right = 336
+offset_bottom = 48
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+visible = false
+theme_type_variation = &"Bw2BagCyan"
+clip_text = true
+
+[node name="Money" type="Label" parent="Stage/TitleBar"]
+layout_mode = 0
+offset_left = 230
+offset_top = 0
+offset_right = 398
+offset_bottom = 48
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Picture" type="TextureRect" parent="Stage"]
+layout_mode = 0
+offset_top = 24.0
+offset_right = 140.0
+offset_bottom = 100.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 3
+
+[node name="Previous" type="Button" parent="Stage"]
+layout_mode = 0
+offset_left = 2
+offset_top = 50
+offset_right = 20
+offset_bottom = 74
+focus_mode = 0
+theme_override_styles/normal = SubResource("flat")
+theme_override_styles/hover = SubResource("flat")
+theme_override_styles/pressed = SubResource("flat")
+theme_override_styles/focus = SubResource("flat")
+
+[node name="Arrow" type="Label" parent="Stage/Previous"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 36
+offset_bottom = 48
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+text = "<"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_type_variation = &"Bw2BagCyan"
+
+[node name="Next" type="Button" parent="Stage"]
+layout_mode = 0
+offset_left = 120
+offset_top = 50
+offset_right = 138
+offset_bottom = 74
+focus_mode = 0
+theme_override_styles/normal = SubResource("flat")
+theme_override_styles/hover = SubResource("flat")
+theme_override_styles/pressed = SubResource("flat")
+theme_override_styles/focus = SubResource("flat")
+
+[node name="Arrow" type="Label" parent="Stage/Next"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 36
+offset_bottom = 48
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+text = ">"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_type_variation = &"Bw2BagCyan"
+
+[node name="Tabs" type="HBoxContainer" parent="Stage"]
+layout_mode = 0
+offset_top = 98.0
+offset_right = 140.0
+offset_bottom = 138.0
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="Stage"]
+layout_mode = 0
+offset_left = 144.0
+offset_top = 27.0
+offset_right = 318.0
+offset_bottom = 132.0
+focus_mode = 0
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="Rows" type="VBoxContainer" parent="Stage/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="Empty" type="Label" parent="Stage"]
+layout_mode = 0
+offset_left = 144
+offset_top = 27
+offset_right = 492
+offset_bottom = 75
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+text = "BAG_EMPTY"
+horizontal_alignment = 1
+vertical_alignment = 1
+visible = false
+theme_type_variation = &"Bw2BagCyan"
+
+[node name="Info" type="NinePatchRect" parent="Stage"]
+layout_mode = 0
+offset_left = 0
+offset_top = 138
+offset_right = 320
+offset_bottom = 180
+mouse_filter = 2
+texture = ExtResource("10")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Icon" type="TextureRect" parent="Stage/Info"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 5.0
+offset_right = 36.0
+offset_bottom = 37.0
+mouse_filter = 2
+
+[node name="Description" type="Label" parent="Stage/Info"]
+layout_mode = 0
+offset_left = 40
+offset_top = 2
+offset_right = 524
+offset_bottom = 78
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 3
+text_overrun_behavior = 3
+theme_override_constants/line_spacing = -6
+
+[node name="Close" type="TextureButton" parent="Stage/Info"]
+layout_mode = 0
+offset_left = 286.0
+offset_top = 5.0
+offset_right = 318.0
+offset_bottom = 37.0
+focus_mode = 0
+texture_normal = ExtResource("11")
+texture_pressed = ExtResource("12")
+
+[node name="Actions" type="VBoxContainer" parent="Stage"]
+visible = false
+layout_mode = 1
+offset_left = 214.0
+offset_top = 134.0
+offset_right = 318.0
+offset_bottom = 134.0
+grow_vertical = 0
+theme_override_constants/separation = 1
+
+[node name="Quantity" type="Control" parent="Stage"]
+visible = false
+layout_mode = 0
+offset_left = 234.0
+offset_top = 106.0
+offset_right = 318.0
+offset_bottom = 132.0
+
+[node name="Frame" type="NinePatchRect" parent="Stage/Quantity"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("13")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="Value" type="Label" parent="Stage/Quantity"]
+layout_mode = 0
+offset_left = 20
+offset_top = 0
+offset_right = 108
+offset_bottom = 52
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Less" type="Button" parent="Stage/Quantity"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 20
+offset_bottom = 26
+focus_mode = 0
+theme_override_styles/normal = SubResource("flat")
+theme_override_styles/hover = SubResource("flat")
+theme_override_styles/pressed = SubResource("flat")
+theme_override_styles/focus = SubResource("flat")
+
+[node name="Arrow" type="Label" parent="Stage/Quantity/Less"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 40
+offset_bottom = 52
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+text = "<"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_type_variation = &"Bw2BagCyan"
+
+[node name="More" type="Button" parent="Stage/Quantity"]
+layout_mode = 0
+offset_left = 64
+offset_top = 0
+offset_right = 84
+offset_bottom = 26
+focus_mode = 0
+theme_override_styles/normal = SubResource("flat")
+theme_override_styles/hover = SubResource("flat")
+theme_override_styles/pressed = SubResource("flat")
+theme_override_styles/focus = SubResource("flat")
+
+[node name="Arrow" type="Label" parent="Stage/Quantity/More"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 40
+offset_bottom = 52
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+text = ">"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_type_variation = &"Bw2BagCyan"
+
+[node name="Ok" type="Button" parent="Stage/Quantity"]
+layout_mode = 0
+offset_left = 20
+offset_top = 0
+offset_right = 64
+offset_bottom = 26
+focus_mode = 0
+theme_override_styles/normal = SubResource("flat")
+theme_override_styles/hover = SubResource("flat")
+theme_override_styles/pressed = SubResource("flat")
+theme_override_styles/focus = SubResource("flat")
