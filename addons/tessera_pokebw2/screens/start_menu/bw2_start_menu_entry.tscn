@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://addons/tessera_runtime/screens/start_menu/t_start_menu_entry_row.gd" id="1"]
-[ext_resource type="Theme" path="res://addons/tessera_pokebw2/screens/bag/bw2_bag_theme.tres" id="2"]
+[ext_resource type="Theme" path="res://addons/tessera_pokebw2/screens/start_menu/bw2_start_menu_theme.tres" id="2"]
 [ext_resource type="Texture2D" uid="uid://cuosjin2i54qt" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/item.png" id="3"]
 [ext_resource type="Texture2D" uid="uid://bug2ou0kky4cj" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/item_cursor.png" id="4"]
 [ext_resource type="Texture2D" uid="uid://cng6thfecjts6" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/item_blink.png" id="5"]

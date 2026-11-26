@@ -15,6 +15,8 @@ const SCREENS: Dictionary[String, String] = {
 	"title": "res://addons/tessera_pokebw2/screens/title/emerald_title_screen.tscn",
 	"title_menu": "res://addons/tessera_pokebw2/screens/title_menu/bw2_title_menu_screen.tscn",
 	"save": "res://addons/tessera_pokebw2/screens/save/bw2_save_screen.tscn",
+	"start_menu": "res://addons/tessera_pokebw2/screens/start_menu/bw2_start_menu_screen.tscn",
+	"bag": "res://addons/tessera_pokebw2/screens/bag/bw2_bag_screen.tscn",
 }
 ## Art folders copied with them, to `res://screens/art/`.
 const ART: PackedStringArray = ["res://addons/tessera_pokebw2/art/bw2", "res://addons/tessera_pokebw2/art/emerald"]
