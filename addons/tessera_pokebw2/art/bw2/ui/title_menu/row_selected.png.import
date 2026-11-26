@@ -10,7 +10,7 @@ metadata={
 
 [deps]
 
-source_file="res://templates/pokebw2/assets/bw2/ui/title_menu/row_selected.png"
+source_file="res://addons/tessera_pokebw2/art/bw2/ui/title_menu/row_selected.png"
 dest_files=["res://.godot/imported/row_selected.png-898d913e436d1c7241b010175f19e67a.ctex"]
 
 [params]

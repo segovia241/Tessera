@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ce041miue82gl"
-path="res://.godot/imported/background.png-2007d86c9da2739a553c0be0c153a38d.ctex"
+uid="uid://degdkphsm0r5e"
+path="res://.godot/imported/continue.png-34fb1a4601c59ff8b38fe1e9ef023116.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://templates/pokebw2/assets/bw2/ui/title_menu/background.png"
-dest_files=["res://.godot/imported/background.png-2007d86c9da2739a553c0be0c153a38d.ctex"]
+source_file="res://addons/tessera_pokebw2/art/bw2/ui/title_menu/continue.png"
+dest_files=["res://.godot/imported/continue.png-34fb1a4601c59ff8b38fe1e9ef023116.ctex"]
 
 [params]
 

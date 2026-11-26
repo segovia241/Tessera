@@ -10,7 +10,7 @@ metadata={
 
 [deps]
 
-source_file="res://templates/pokebw2/assets/bw2/ui/save/panel.png"
+source_file="res://addons/tessera_pokebw2/art/bw2/ui/save/panel.png"
 dest_files=["res://.godot/imported/panel.png-8ccaafc7e8720115f715230ad2d0cb50.ctex"]
 
 [params]

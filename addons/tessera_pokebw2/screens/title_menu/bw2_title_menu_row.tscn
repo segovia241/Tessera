@@ -1,9 +1,9 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://addons/tessera_runtime/screens/title_menu/t_title_menu_row.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://digjbqhpv08xn" path="res://templates/pokebw2/assets/bw2/ui/title_menu/row.png" id="2"]
-[ext_resource type="Texture2D" uid="uid://dvc3pdkltwij0" path="res://templates/pokebw2/assets/bw2/ui/title_menu/row_selected.png" id="3"]
-[ext_resource type="Texture2D" uid="uid://dkkcwdd81ixdb" path="res://templates/pokebw2/assets/bw2/ui/title_menu/new.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://digjbqhpv08xn" path="res://addons/tessera_pokebw2/art/bw2/ui/title_menu/row.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://dvc3pdkltwij0" path="res://addons/tessera_pokebw2/art/bw2/ui/title_menu/row_selected.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://dkkcwdd81ixdb" path="res://addons/tessera_pokebw2/art/bw2/ui/title_menu/new.png" id="4"]
 
 [node name="Bw2TitleMenuRow" type="Control" node_paths=PackedStringArray("title_label", "selected_frame", "new_mark")]
 custom_minimum_size = Vector2(416, 48)
