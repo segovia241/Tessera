@@ -49,8 +49,16 @@ exported properties of that part.
   `events()` (`screen_opened`, `screen_closed`). Local players are locked while any screen is open.
   The stack lives on a `CanvasLayer` named `TesseraScreens` (layer 60) under the root.
 
+- `TCursorScreen` (`screens/t_cursor_screen.gd`, extends `TGameScreen`): the base for a screen
+  that is a list of rows with a cursor: pad selection with hold-to-repeat, selection by pointer,
+  scrolling the selected row into view and an optional cursor node. The options screen and the
+  debug menu use it; use it for any list screen instead of writing the cursor again.
+- Callables kept in a static registry (`TStartMenu` actions, `TSettings` appliers, `TDebugMenu`
+  entries) must be named static functions, not lambdas: a lambda created in one script and held by
+  another script's static variable crashed Godot 4.7.2 at exit (a double free).
+
 Screen ids in use: `title`, `title_menu`, `save`, `options`, `debug`, `start_menu`, `party`,
-`summary`, `bag`, `message`.
+`summary`, `bag`, `message`, `name_input`, `gender_select`.
 
 ## Boot
 
