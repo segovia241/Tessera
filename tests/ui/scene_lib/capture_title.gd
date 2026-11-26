@@ -101,7 +101,7 @@ func _playing(player_name: String) -> void:
 	if party_class != null:
 		var party: Object = (party_class as GDScript).call(&"current")
 		var pokemon_class: GDScript = _global_class(&"TPokemon") as GDScript
-		for species: String in ["Snivy", "Pikachu", "Zorua"]:
+		for species: String in ["Snivy", "Pikachu", "Zorua", "Charizard", "Lucario", "Kyogre"]:
 			party.call(&"add", pokemon_class.call(&"create", species, 12))
 
 
