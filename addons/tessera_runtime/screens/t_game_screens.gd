@@ -172,6 +172,8 @@ static func _refresh_visibility() -> void:
 	for i: int in range(_stack.size() - 1, -1, -1):
 		_stack[i].visible = not covered
 		covered = covered or _stack[i].opaque
+	if _host != null and is_instance_valid(_host):
+		_host.see_through = not covered
 
 
 static func _lock_players(tree: SceneTree) -> void:

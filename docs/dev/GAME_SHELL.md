@@ -20,6 +20,8 @@ the Tessera app (a 1280x720 `canvas_items` project) all show the same picture.
   in a window it stays in the top-left corner when the window grows, which is the misalignment
   seen when maximizing. It must always be shown through a host (or opened as a screen).
   `tests/ui/scene_lib/capture_screen_host.gd` shows it in the window as it is.
+- While no opaque screen is open (only a message box, for instance) the host is `see_through`:
+  no letterbox and a transparent content background, so the map stays visible under it.
 - Nearest filtering and 2D snapping are set on the host's viewport, so pixel art is sharp whatever
   the project's defaults are.
 - DS art is 256x192 per screen and the base is 16:9 (320x180 DS pixels at 2x): a B2W2 screen does
