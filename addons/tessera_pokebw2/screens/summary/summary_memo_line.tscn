@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://addons/tessera_pokebw2/party/ui/party_theme.tres" id="1"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/summary/t_summary_memo_line.gd" id="2"]
+
+[node name="SummaryMemoLine" type="HBoxContainer" node_paths=PackedStringArray("prefix_label", "value_label", "suffix_label")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 160.0
+offset_bottom = 32.0
+custom_minimum_size = Vector2(0, 32)
+mouse_filter = 2
+theme = ExtResource("1")
+theme_override_constants/separation = 0
+script = ExtResource("2")
+prefix_label = NodePath("Prefix")
+value_label = NodePath("Value")
+suffix_label = NodePath("Suffix")
+
+[node name="Prefix" type="Label" parent="."]
+layout_mode = 2
+auto_translate_mode = 2
+text = ""
+theme_override_colors/font_color = Color(0.29, 0.29, 0.32, 1)
+theme_override_colors/font_shadow_color = Color(0.78, 0.78, 0.8, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 26
+
+[node name="Value" type="Label" parent="."]
+layout_mode = 2
+auto_translate_mode = 2
+text = "-"
+theme_override_colors/font_color = Color(0.05, 0.2, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.78, 0.78, 0.8, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 26
+
+[node name="Suffix" type="Label" parent="."]
+layout_mode = 2
+auto_translate_mode = 2
+text = ""
+theme_override_colors/font_color = Color(0.29, 0.29, 0.32, 1)
+theme_override_colors/font_shadow_color = Color(0.78, 0.78, 0.8, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 26

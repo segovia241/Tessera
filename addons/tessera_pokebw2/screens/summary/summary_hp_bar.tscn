@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/summary/t_summary_bar.gd" id="1"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/hp_bar.png" id="2"]
+
+[node name="SummaryBar" type="Control" node_paths=PackedStringArray("track", "fill")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 64.0
+offset_bottom = 8.0
+mouse_filter = 2
+script = ExtResource("1")
+source = 0
+track = NodePath("Track")
+fill = NodePath("Track/Fill")
+
+[node name="Back" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 64.0
+offset_bottom = 8.0
+mouse_filter = 2
+texture = ExtResource("2")
+
+[node name="Track" type="Control" parent="."]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 3.0
+offset_right = 63.0
+offset_bottom = 5.0
+mouse_filter = 2
+
+[node name="Fill" type="ColorRect" parent="Track"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 24.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.094, 0.773, 0.125, 1)

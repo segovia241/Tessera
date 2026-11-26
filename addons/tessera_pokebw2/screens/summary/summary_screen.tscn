@@ -1,0 +1,376 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://addons/tessera_pokebw2/party/ui/party_theme.tres" id="1"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/summary/t_summary_screen.gd" id="2"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/summary/summary_page_status.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/summary/summary_page_stats.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/summary/summary_page_moves.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/summary/summary_page_training.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/summary/summary_page_dot.tscn" id="7"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/background.png" id="8"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/summary/summary_markings.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/summary/summary_item_box.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/summary/summary_picture.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/summary/summary_header.tscn" id="12"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/bar.png" id="13"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/close.png" id="14"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/close_pressed.png" id="15"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/back.png" id="16"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/back_pressed.png" id="17"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0.04, 0.04, 0.06, 1)
+anti_aliasing = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8, 0.8, 0.82, 1)
+
+[node name="SummaryScreen" type="Control" node_paths=PackedStringArray("page_holder", "parts", "markings", "title_label", "tabs", "position_label", "previous_button", "next_button", "enter_button", "enter_label", "extra_button", "extra_label", "back_button", "close_button")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1")
+script = ExtResource("2")
+pages = Array[PackedScene]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])
+page_holder = NodePath("Stage/Pages")
+parts = [NodePath("Stage/Side/Picture"), NodePath("Stage/Side/Header"), NodePath("Stage/Side/ItemBox")]
+markings = NodePath("Stage/Side/Markings")
+title_label = NodePath("Stage/PageName")
+tab_scene = ExtResource("7")
+tabs = NodePath("Stage/Tabs")
+position_label = NodePath("Stage/Position")
+previous_button = NodePath("Stage/Previous")
+next_button = NodePath("Stage/Next")
+enter_button = NodePath("Stage/Enter")
+enter_label = NodePath("Stage/Enter/Label")
+extra_button = NodePath("Stage/Extra")
+extra_label = NodePath("Stage/Extra/Label")
+back_button = NodePath("Stage/Back")
+close_button = NodePath("Stage/Close")
+
+[node name="Stage" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 320.0
+offset_bottom = 180.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+clip_contents = true
+
+[node name="Background" type="TextureRect" parent="Stage"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+texture = ExtResource("8")
+stretch_mode = 1
+
+[node name="TitleBar" type="ColorRect" parent="Stage"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 320.0
+offset_bottom = 15.0
+mouse_filter = 2
+color = Color(0.0, 0.6, 0.92, 1)
+
+[node name="TitleLine" type="ColorRect" parent="Stage"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 15.0
+offset_right = 320.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.05, 0.1, 0.2, 1)
+
+[node name="Title" type="Label" parent="Stage"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 0.0
+offset_right = 268.0
+offset_bottom = 32.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.08, 0.12, 0.26, 1)
+theme_override_colors/font_shadow_color = Color(0, 0.42, 0.7, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 26
+text = "SUMMARY_TITLE"
+clip_text = true
+vertical_alignment = 1
+
+[node name="Position" type="Label" parent="Stage"]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 0.0
+offset_right = 220.0
+offset_bottom = 32.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.08, 0.12, 0.26, 1)
+theme_override_colors/font_shadow_color = Color(0, 0.42, 0.7, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 26
+text = "1/6"
+auto_translate_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="PageName" type="Label" parent="Stage"]
+layout_mode = 0
+offset_left = 184.0
+offset_top = 0.0
+offset_right = 440.0
+offset_bottom = 32.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.08, 0.12, 0.26, 1)
+theme_override_colors/font_shadow_color = Color(0, 0.42, 0.7, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 26
+text = "« STATUS »"
+auto_translate_mode = 2
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+
+[node name="Pages" type="Control" parent="Stage"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 16.0
+offset_right = 224.0
+offset_bottom = 156.0
+mouse_filter = 2
+
+[node name="Side" type="Control" parent="Stage"]
+layout_mode = 0
+offset_left = 224.0
+offset_top = 16.0
+offset_right = 320.0
+offset_bottom = 156.0
+mouse_filter = 2
+clip_contents = true
+
+[node name="Markings" parent="Stage/Side" instance=ExtResource("9")]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 90.0
+offset_right = 96.0
+offset_bottom = 106.0
+
+[node name="ItemBox" parent="Stage/Side" instance=ExtResource("10")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 106.0
+offset_right = 96.0
+offset_bottom = 138.0
+
+[node name="Picture" parent="Stage/Side" instance=ExtResource("11")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 8.0
+offset_right = 96.0
+offset_bottom = 108.0
+
+[node name="Header" parent="Stage/Side" instance=ExtResource("12")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 2.0
+offset_right = 96.0
+offset_bottom = 34.0
+
+[node name="Bar" type="TextureRect" parent="Stage"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 156.0
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+texture = ExtResource("13")
+
+[node name="Tabs" type="HBoxContainer" parent="Stage"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 160.0
+offset_right = 84.0
+offset_bottom = 176.0
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Enter" type="TextureButton" parent="Stage"]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 160.0
+offset_right = 148.0
+offset_bottom = 176.0
+focus_mode = 0
+
+[node name="Back" type="Panel" parent="Stage/Enter"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="Label" type="Label" parent="Stage/Enter"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 120.0
+offset_bottom = 32.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.2, 0.2, 0.26, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 26
+text = "SUMMARY_BUTTON_MARKINGS"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Extra" type="TextureButton" parent="Stage"]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 160.0
+offset_right = 210.0
+offset_bottom = 176.0
+focus_mode = 0
+
+[node name="Back" type="Panel" parent="Stage/Extra"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="Label" type="Label" parent="Stage/Extra"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 120.0
+offset_bottom = 32.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.2, 0.2, 0.26, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 26
+text = "SUMMARY_BUTTON_VIEW"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Previous" type="TextureButton" parent="Stage"]
+layout_mode = 0
+offset_left = 214.0
+offset_top = 160.0
+offset_right = 232.0
+offset_bottom = 176.0
+focus_mode = 0
+
+[node name="Back" type="Panel" parent="Stage/Previous"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="Label" type="Label" parent="Stage/Previous"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 36.0
+offset_bottom = 32.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.2, 0.2, 0.26, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 26
+text = "↑"
+auto_translate_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Next" type="TextureButton" parent="Stage"]
+layout_mode = 0
+offset_left = 234.0
+offset_top = 160.0
+offset_right = 252.0
+offset_bottom = 176.0
+focus_mode = 0
+
+[node name="Back" type="Panel" parent="Stage/Next"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="Label" type="Label" parent="Stage/Next"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 36.0
+offset_bottom = 32.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.2, 0.2, 0.26, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 26
+text = "↓"
+auto_translate_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Close" type="TextureButton" parent="Stage"]
+layout_mode = 0
+offset_left = 256.0
+offset_top = 152.0
+offset_right = 288.0
+offset_bottom = 184.0
+focus_mode = 0
+texture_normal = ExtResource("14")
+texture_pressed = ExtResource("15")
+
+[node name="Back" type="TextureButton" parent="Stage"]
+layout_mode = 0
+offset_left = 288.0
+offset_top = 152.0
+offset_right = 320.0
+offset_bottom = 184.0
+focus_mode = 0
+texture_normal = ExtResource("16")
+texture_pressed = ExtResource("17")

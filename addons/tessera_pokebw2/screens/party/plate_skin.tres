@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="TPartyPlateSkin" format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/party/t_party_plate_skin.gd" id="1"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/plate_empty.png" id="2"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/plate_other_normal.png" id="3"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/plate_other_selected.png" id="4"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/plate_other_fainted.png" id="5"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/plate_other_fainted_selected.png" id="6"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/plate_other_marked.png" id="7"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/plate_other_marked_selected.png" id="8"]
+
+[resource]
+script = ExtResource("1")
+empty = ExtResource("2")
+normal = ExtResource("3")
+selected = ExtResource("4")
+fainted = ExtResource("5")
+fainted_selected = ExtResource("6")
+marked = ExtResource("7")
+marked_selected = ExtResource("8")

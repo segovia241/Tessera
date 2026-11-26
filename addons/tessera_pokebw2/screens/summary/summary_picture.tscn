@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/party/ui/t_pokemon_picture.gd" id="1"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/scene/sprite_provider.tres" id="2"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/sprites/t_animated_species_sprite.gd" id="3"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/sprites/t_species_shadow.gd" id="4"]
+
+[node name="PokemonPicture" type="Control" node_paths=PackedStringArray("icon_rect", "sprite")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 96.0
+offset_bottom = 96.0
+mouse_filter = 0
+script = ExtResource("1")
+kind = 1
+provider = ExtResource("2")
+icon_rect = NodePath("Icon")
+sprite = NodePath("Feet/Sprite")
+clip_contents = true
+clickable = true
+
+[node name="Icon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 54.0
+offset_right = 64.0
+offset_bottom = 86.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Feet" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Sprite" type="Sprite2D" parent="Feet" node_paths=PackedStringArray("shadow")]
+centered = false
+script = ExtResource("3")
+shadow = NodePath("Shadow")
+
+[node name="Shadow" type="Sprite2D" parent="Feet/Sprite"]
+show_behind_parent = true
+self_modulate = Color(0, 0, 0, 0.4)
+scale = Vector2(1, 0.36)
+skew = 0.663225
+centered = false
+script = ExtResource("4")

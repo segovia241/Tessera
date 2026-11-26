@@ -1,0 +1,143 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://addons/tessera_pokebw2/party/ui/party_theme.tres" id="1"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/summary/t_summary_page_stats.gd" id="2"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/summary/t_summary_hexagon.gd" id="3"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/summary/summary_stat_plain.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/summary/summary_tera_type.tscn" id="5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0.96, 0.96, 0.96, 0.92)
+anti_aliasing = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.3, 0.36, 1)
+
+[node name="Page" type="Control" node_paths=PackedStringArray("parts", "hexagon", "stats", "view_label", "view_button")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 224.0
+offset_bottom = 140.0
+mouse_filter = 2
+theme = ExtResource("1")
+script = ExtResource("2")
+title_key = "SUMMARY_PAGE_TRAINING"
+parts = [NodePath("Panel/Tera")]
+extra_key = "SUMMARY_BUTTON_VIEW"
+hexagon = NodePath("Panel/Hexagon")
+stats = [NodePath("Panel/Hp"), NodePath("Panel/Atk"), NodePath("Panel/Def"), NodePath("Panel/Spa"), NodePath("Panel/Spd"), NodePath("Panel/Spe")]
+view_label = NodePath("Panel/View")
+view_button = NodePath("Panel/ViewButton")
+view = 1
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 3.0
+offset_right = 223.0
+offset_bottom = 137.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="Hexagon" type="Control" parent="Panel"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 24.0
+offset_right = 68.0
+offset_bottom = 94.0
+mouse_filter = 2
+script = ExtResource("3")
+radius = 30.0
+
+[node name="ViewButton" type="TextureButton" parent="Panel"]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 2.0
+offset_right = 220.0
+offset_bottom = 18.0
+focus_mode = 0
+
+[node name="ViewBack" type="ColorRect" parent="Panel"]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 2.0
+offset_right = 220.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(0.106, 0.106, 0.169, 1)
+
+[node name="View" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 2.0
+offset_right = 364.0
+offset_bottom = 34.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.2, 0.2, 0.26, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 26
+text = "SUMMARY_VIEW_IVS"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Hp" parent="Panel" instance=ExtResource("4")]
+layout_mode = 0
+offset_left = 71.0
+offset_top = 19.0
+offset_right = 219.0
+offset_bottom = 35.0
+stat = "hp"
+
+[node name="Atk" parent="Panel" instance=ExtResource("4")]
+layout_mode = 0
+offset_left = 71.0
+offset_top = 35.0
+offset_right = 219.0
+offset_bottom = 51.0
+stat = "atk"
+
+[node name="Def" parent="Panel" instance=ExtResource("4")]
+layout_mode = 0
+offset_left = 71.0
+offset_top = 51.0
+offset_right = 219.0
+offset_bottom = 67.0
+stat = "def"
+
+[node name="Spa" parent="Panel" instance=ExtResource("4")]
+layout_mode = 0
+offset_left = 71.0
+offset_top = 67.0
+offset_right = 219.0
+offset_bottom = 83.0
+stat = "spa"
+
+[node name="Spd" parent="Panel" instance=ExtResource("4")]
+layout_mode = 0
+offset_left = 71.0
+offset_top = 83.0
+offset_right = 219.0
+offset_bottom = 99.0
+stat = "spd"
+
+[node name="Spe" parent="Panel" instance=ExtResource("4")]
+layout_mode = 0
+offset_left = 71.0
+offset_top = 99.0
+offset_right = 219.0
+offset_bottom = 115.0
+stat = "spe"
+
+[node name="Tera" parent="Panel" instance=ExtResource("5")]
+layout_mode = 0
+offset_left = 71.0
+offset_top = 115.0
+offset_right = 219.0
+offset_bottom = 131.0

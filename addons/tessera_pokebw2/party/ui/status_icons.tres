@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="TPartyTextureSet" format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/party/ui/t_party_texture_set.gd" id="1"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/common/status/brn.png" id="2"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/common/status/fnt.png" id="3"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/common/status/frz.png" id="4"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/common/status/par.png" id="5"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/common/status/psn.png" id="6"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/common/status/slp.png" id="7"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/common/status/tox.png" id="8"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/pokerus.png" id="9"]
+
+[resource]
+script = ExtResource("1")
+textures = Dictionary[String, Texture2D]({
+"brn": ExtResource("2"),
+"fnt": ExtResource("3"),
+"frz": ExtResource("4"),
+"par": ExtResource("5"),
+"psn": ExtResource("6"),
+"slp": ExtResource("7"),
+"tox": ExtResource("8"),
+"pkrs": ExtResource("9")
+})
