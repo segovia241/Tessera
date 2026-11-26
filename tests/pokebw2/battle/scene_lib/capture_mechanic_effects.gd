@@ -1,10 +1,14 @@
 extends SceneTree
-## Renders the Mega Evolution and Dynamax transitions to PNG files, one every `STEP` frames at
+## Renders the Mega Evolution and Dynamax transitions (scripted fixtures), and Mega Rayquaza and the
+## Primal Reversions of Kyogre and Groudon (a real battle), to PNG files, one every `STEP` frames at
 ## normal speed (needs a display):
 ## godot --path . -s res://tests/pokebw2/battle/scene_lib/capture_mechanic_effects.gd -- <output dir>
 
 const FIXTURES: String = "res://tests/pokebw2/battle/fixtures/scene/"
 const STEP: int = 12
+const LEGENDS_TEAM: String = "Rayquaza||LifeOrb|AirLock|dragondance,extremespeed,earthquake,dragonascent||85,85,85,85,85,85||||100|]Kyogre||BlueOrb|Drizzle|calmmind,icebeam,thunder,surf||85,85,85,85,85,85||||100|]Groudon||RedOrb|Drought|swordsdance,stoneedge,rockpolish,earthquake||85,85,85,85,85,85||||100|"
+const WALL_TEAM: String = "Blissey||Leftovers|NaturalCure|softboiled,protect,healbell,lightscreen||85,85,85,85,85,85||||100|"
+const LEGENDS_CHOICES: PackedStringArray = ["move 1 mega", "switch 2", "switch 3"]
 
 var out_dir: String = ""
 var packed: PackedScene
@@ -45,7 +49,34 @@ func _run() -> void:
 			frame += 1
 			if frame % STEP == 0:
 				_shot("%s-%04d" % [String(entry[1]), frame])
+	await _legends()
 	quit()
+
+
+func _legends() -> void:
+	var scene: TBattleScene = _fresh()
+	scene.presenter.speed = 0.0
+	var session: TBattleSession = TBattleSession.new(TBattleSetup.vs_ai(LEGENDS_TEAM, WALL_TEAM, TBattleBackend.SINGLES, "Nate", "Rival"))
+	var client: TBattleLocalClient = session.client("p1")
+	scene.bind(client)
+	var driver: TSceneDriver = TSceneDriver.new(self, scene)
+	session.start()
+	var frame: int = 0
+	var choices: int = -1
+	while choices < LEGENDS_CHOICES.size() and not scene.ended and frame < 9000:
+		if scene.is_choosing() and not scene.presenter.is_busy():
+			if client.last_request != null and client.last_request.kind == TBattleRequest.Kind.TEAM_PREVIEW:
+				driver.perform("default")
+			else:
+				choices += 1
+				if choices < LEGENDS_CHOICES.size():
+					scene.presenter.speed = 1.0
+					driver.perform(LEGENDS_CHOICES[choices])
+		await process_frame
+		frame += 1
+		if choices >= 0 and frame % STEP == 0:
+			_shot("legends-%04d" % frame)
+	session.close()
 
 
 func _fresh() -> TBattleScene:

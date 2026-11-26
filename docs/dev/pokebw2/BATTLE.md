@@ -389,6 +389,22 @@ Ports of NoomEngine's `MegaEvolutionEffect`, `DynamaxEffect` and `MegaCutin`.
   lines (own side: `mega_cutin_scene` and `mega_call_keys`; other side: `BATTLE_MSG_MEGA_REACT`),
   camera focus, `darken`, `envelop(swap)`, HP box refresh (the Mega badge), `BATTLE_MSG_MEGA`,
   `mega_end` (`restore`), camera release.
+- **Mega Rayquaza**: it holds no Mega Stone (it only needs Dragon Ascent), so `-mega` comes with
+  an empty item. The Key Stone lines and the Mega Stone line are replaced by
+  `BATTLE_MSG_MEGA_WISH` ("{trainer}'s fervent wish has reached {pokemon}!", Showdown's text): in
+  the trainer's band on the own side, as a plain message on the other.
+- **Primal Reversion** (`-primal`, Kyogre with the Blue Orb and Groudon with the Red Orb): it
+  happens by itself when the Pokémon enters, with no Key Stone and no trainer, so there are no
+  lines before it. `switch`, `detailschange`, `-primal` arrive in a row; the sprite change is kept
+  like a Mega Evolution's and `TBattleEffects.primal(slot, swap)` plays it, then
+  `BATTLE_MSG_PRIMAL`. `_play_transition` is the shared part of both.
+- **Scenes per species**: `TBattleEffects.species_scenes` maps a base species id to its own
+  transition, used for its Mega Evolution or Primal Reversion instead of `mega_scene`:
+  `primal_kyogre_effect.tscn` (blues, α), `primal_groudon_effect.tscn` (reds, ω) and
+  `mega_rayquaza_effect.tscn` (greens and gold, δ). They are `TBattleMegaEffect` with other
+  colours and a `symbol`, a character drawn with `symbol_font` (the fallback font when empty) over
+  the Pokémon when the light bursts. The colours and symbols are a Tessera choice: the games play
+  Omega Ruby / Alpha Sapphire's 3D sequences, which are not reproduced.
 - **Dynamax** (`-start|...|Dynamax[|Gmax]`): the trainer's lines (own side: `dynamax_cutin_scene`
   and `dynamax_call_keys`, or `gigantamax_call_keys`), `TBattleEffects.dynamax(slot, true, ...)`
   (`begin`: darken, recall into the Ball, charge; `burst(grow)`: the slot gets `dynamax_scale`,
@@ -405,7 +421,10 @@ Ports of NoomEngine's `MegaEvolutionEffect`, `DynamaxEffect` and `MegaCutin`.
 
 `tests/pokebw2/battle/test_battle_mechanic_effects.gd` plays both at 8x: order of the lines, badge
 only after the Mega Evolution, every Dynamax phase, the aura and that sprite, stage and layers are
-restored. `scene_lib/capture_mechanic_effects.gd` saves a frame every 12 (needs a display).
+restored; then a real battle (Rayquaza, Kyogre with the Blue Orb, Groudon with the Red Orb): the
+wish line, no trainer lines for the Primal Reversions, each species' scene and symbol, and the
+form sheets. `scene_lib/capture_mechanic_effects.gd` saves a frame every 12 of all of them (needs
+a display).
 
 ### Flow
 
@@ -471,7 +490,12 @@ Battle Pokémon are animated exactly as in NoomEngine (`addons/nova_battle/stage
   `front.png`, `back.png`, `_shiny`, `_female`, `_female_shiny`, and `front.json` / `back.json`
   shared by all variants of a side. Species: Pikachu, Charizard, Lucario, Eevee, and the forms
   `charizardmegax`, `lucariomega`, `charizardgmax`, `pikachugmax`, `eeveegmax`, `gengargmax`,
-  `laprasgmax`, `snorlaxgmax`. Icons: `templates/pokebw2/assets/bw2/pokemon/icons/<id>.png`.
+  `laprasgmax`, `snorlaxgmax`. Kyogre, Groudon and Rayquaza are baked from `pokebw2` with the same
+  tool (`python3 tools/extract/extract_bw2.py pokemon --sprites kyogre,groudon,rayquaza --destino
+  <dir>` in NoomEngine, then `<dir>/graphics/pokemon/{animated,icons}` copied here); their forms
+  `kyogreprimal`, `groudonprimal` and `rayquazamega` are not in B2W2 and have no animated sheet
+  in PokemonGodotPersonal either, so they are the still 96x96 Essentials sprites
+  (`Pokemon_data_from_essentials/{Front,Back}[ shiny]/<species>/<species>_1/`), as `lucariomega`. Icons: `templates/pokebw2/assets/bw2/pokemon/icons/<id>.png`.
   In a game project the template lands at `res://assets/bw2/pokemon/...`; `sprite_provider.tres`
   lists both that folder and Tessera's own (`res://templates/pokebw2/...`) in `animated_dirs` /
   `icon_dirs`, so the same scene works in both.

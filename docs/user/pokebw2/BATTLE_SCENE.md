@@ -100,6 +100,13 @@ Dynamaxes, a band with the trainer's portrait slides in and the trainer says two
 stage goes dark and the transition plays. A Dynamaxed Pokémon keeps a red outline and small
 electric clouds over its head until it returns to its normal size.
 
+Kyogre and Groudon revert to their primal forms by themselves when they enter holding their orb,
+and Rayquaza Mega Evolves without a Mega Stone, so none of them shows the Key Stone lines: the
+Primal Reversions play straight away and Rayquaza's trainer only says the wish line. Each of the
+three has its own colours and a symbol (`effects/primal_kyogre_effect.tscn`,
+`effects/primal_groudon_effect.tscn`, `effects/mega_rayquaza_effect.tscn`). `Effects` lists them in
+`species_scenes` by species id; add an entry to give another species its own transition.
+
 - **Change the look**: open `effects/mega_effect.tscn` or `effects/dynamax_effect.tscn` and edit
   the colours, times, counts and sounds in the inspector. `Effects` points to them in
   `mega_scene` and `dynamax_scene`; clear one to get the short placeholder back.

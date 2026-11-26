@@ -250,33 +250,21 @@ func play(event: TBattleEvent) -> void:
 			await say(_text(&"BATTLE_MSG_PREPARE", {"pokemon": name_of(event.actor), "move": event.arg(1)}))
 		"-mega":
 			state.apply(event)
-			var mega_slot: TBattleSlot = _slot(event.actor)
-			var mega_swap: Callable = _pending_forms.get(event.actor, Callable())
-			_pending_forms.erase(event.actor)
-			if state.is_own(event.actor_side()):
-				await _trainer_call(mega_cutin_scene, mega_call_keys)
+			var mega_name: String = name_of(event.actor)
+			if event.arg(2).is_empty():
+				var wish: String = _text(&"BATTLE_MSG_MEGA_WISH", {"trainer": trainer_name(event.actor_side()), "pokemon": mega_name})
+				if state.is_own(event.actor_side()):
+					await _trainer_call(mega_cutin_scene, PackedStringArray([wish]))
+				else:
+					await say(wish)
+			elif state.is_own(event.actor_side()):
+				await _trainer_call(mega_cutin_scene, _lines(mega_call_keys))
 			else:
-				await say(_text(&"BATTLE_MSG_MEGA_REACT", {"pokemon": name_of(event.actor)}))
-			if mega_slot != null:
-				_note_effect(&"mechanic", mega_slot.mon.key if mega_slot.mon != null else "")
-				if camera != null:
-					await camera.focus(mega_slot)
-				await effects.mega(mega_slot, mega_swap)
-			elif mega_swap.is_valid():
-				mega_swap.call()
-			_refresh_box(event.actor)
-			await say(_text(&"BATTLE_MSG_MEGA", {"pokemon": name_of(event.actor)}))
-			if mega_slot != null:
-				await effects.mega_end(mega_slot)
-				if camera != null:
-					await camera.release()
+				await say(_text(&"BATTLE_MSG_MEGA_REACT", {"pokemon": mega_name}))
+			await _play_transition(event, effects.mega, &"BATTLE_MSG_MEGA")
 		"-primal":
 			state.apply(event)
-			_refresh_box(event.actor)
-			var primal_slot: TBattleSlot = _slot(event.actor)
-			if primal_slot != null:
-				await _focused(primal_slot, effects.primal.bind(primal_slot))
-			await say(_text(&"BATTLE_MSG_PRIMAL", {"pokemon": name_of(event.actor)}))
+			await _play_transition(event, effects.primal, &"BATTLE_MSG_PRIMAL")
 		"-burst":
 			state.apply(event)
 			_refresh_box(event.actor)
@@ -560,7 +548,7 @@ func _play_volatile(event: TBattleEvent) -> void:
 		"Dynamax":
 			var gigantamax: bool = event.arg(2) == "Gmax"
 			if start and state.is_own(event.actor_side()):
-				await _trainer_call(dynamax_cutin_scene, gigantamax_call_keys if gigantamax and not gigantamax_call_keys.is_empty() else dynamax_call_keys)
+				await _trainer_call(dynamax_cutin_scene, _lines(gigantamax_call_keys if gigantamax and not gigantamax_call_keys.is_empty() else dynamax_call_keys))
 			if slot != null:
 				await _play_dynamax(slot, start, gigantamax)
 				if slot.hp_box != null and slot.mon != null:
@@ -597,8 +585,8 @@ func _play_dynamax(slot: TBattleSlot, start: bool, gigantamax: bool) -> void:
 
 ## The trainer's band slides in under the message box, the trainer says each line and the band
 ## leaves. At speed 0 only the messages are recorded.
-func _trainer_call(cutin_scene: PackedScene, keys: Array[StringName]) -> void:
-	if keys.is_empty():
+func _trainer_call(cutin_scene: PackedScene, lines: PackedStringArray) -> void:
+	if lines.is_empty():
 		return
 	var cutin: TBattleCutin = null
 	if cutin_scene != null and speed > 0.0 and message_box != null:
@@ -609,19 +597,48 @@ func _trainer_call(cutin_scene: PackedScene, keys: Array[StringName]) -> void:
 		hud.move_child(cutin, message_box.get_index())
 		cutin.speed = speed
 		await cutin.show_in()
-	for key: StringName in keys:
-		await say(tr(key))
+	for line: String in lines:
+		await say(line)
 	if cutin != null:
 		await cutin.hide_out()
 
 
-## Showdown sends a Mega Evolution as `detailschange` followed by `-mega`: the sprite change then
-## waits for the transition, which makes it under its light.
+func _lines(keys: Array[StringName]) -> PackedStringArray:
+	var lines: PackedStringArray = PackedStringArray()
+	for key: StringName in keys:
+		lines.append(tr(key))
+	return lines
+
+
+## A Mega Evolution or a Primal Reversion: camera on the Pokémon, the transition (`effect` is
+## `effects.mega` or `effects.primal`) with the kept sprite change, the HP box, the message, and
+## the light back.
+func _play_transition(event: TBattleEvent, effect: Callable, message: StringName) -> void:
+	var slot: TBattleSlot = _slot(event.actor)
+	var swap: Callable = _pending_forms.get(event.actor, Callable())
+	_pending_forms.erase(event.actor)
+	if slot != null:
+		_note_effect(&"mechanic", slot.mon.key if slot.mon != null else "")
+		if camera != null:
+			await camera.focus(slot)
+		await effect.call(slot, swap)
+	elif swap.is_valid():
+		swap.call()
+	_refresh_box(event.actor)
+	await say(_text(message, {"pokemon": name_of(event.actor)}))
+	if slot != null:
+		await effects.mega_end(slot)
+		if camera != null:
+			await camera.release()
+
+
+## Showdown sends a Mega Evolution or a Primal Reversion as `detailschange` followed by `-mega` or
+## `-primal`: the sprite change then waits for the transition, which makes it under its light.
 func _mega_follows(actor: String) -> bool:
 	if _head >= _queue.size():
 		return false
 	var next: TBattleEvent = _queue[_head]
-	return next.type == "-mega" and next.actor == actor
+	return (next.type == "-mega" or next.type == "-primal") and next.actor == actor
 
 
 func _update_hp(ident: String) -> void:

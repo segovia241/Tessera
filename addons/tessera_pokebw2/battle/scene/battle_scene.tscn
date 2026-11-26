@@ -24,6 +24,9 @@
 [ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/battle/scene/effects/dynamax_effect.tscn" id="22_dynamax_effect"]
 [ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/battle/scene/effects/mega_cutin.tscn" id="23_mega_cutin"]
 [ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/battle/scene/effects/dynamax_cutin.tscn" id="24_dynamax_cutin"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/battle/scene/effects/primal_kyogre_effect.tscn" id="25_primal_kyogre"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/battle/scene/effects/primal_groudon_effect.tscn" id="26_primal_groudon"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/battle/scene/effects/mega_rayquaza_effect.tscn" id="27_mega_rayquaza"]
 
 [sub_resource type="Gradient" id="Gradient_1"]
 offsets = PackedFloat32Array(0, 0.375, 0.8125, 1)
@@ -337,6 +340,11 @@ one_shot = true
 [node name="Effects" type="Node" parent="."]
 script = ExtResource("3_t_battle_e")
 mega_scene = ExtResource("21_mega_effect")
+species_scenes = Dictionary[String, PackedScene]({
+"groudon": ExtResource("26_primal_groudon"),
+"kyogre": ExtResource("25_primal_kyogre"),
+"rayquaza": ExtResource("27_mega_rayquaza")
+})
 dynamax_scene = ExtResource("22_dynamax_effect")
 
 [node name="Camera" type="Node" parent="." node_paths=PackedStringArray("stage")]

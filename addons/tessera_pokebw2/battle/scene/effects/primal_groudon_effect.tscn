@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/scene/effects/t_battle_mega_effect.gd" id="1_script"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/battle/scene/effects/sfx/mega_charge.wav" id="2_charge"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/battle/scene/effects/sfx/mega_burst.wav" id="3_burst"]
+
+[sub_resource type="Gradient" id="Colors"]
+offsets = PackedFloat32Array(0, 0.3, 0.6, 1)
+colors = PackedColorArray(1, 0.25, 0.1, 1, 1, 0.6, 0.15, 1, 1, 0.9, 0.5, 1, 0.85, 0.1, 0.1, 1)
+
+[node name="PrimalGroudonEffect" type="Node2D"]
+script = ExtResource("1_script")
+dim_color = Color(0.2, 0.03, 0.01, 1)
+others_modulate = Color(0.5, 0.28, 0.22, 1)
+tint_color = Color(1, 0.55, 0.35, 1)
+outline_color = Color(1, 0.85, 0.6, 1)
+orb_color = Color(1, 0.92, 0.82, 1)
+halo_color = Color(1, 0.45, 0.2, 1)
+flash_color = Color(1, 0.9, 0.8, 1)
+symbol = "ω"
+symbol_color = Color(1, 0.8, 0.35, 1)
+symbol_glow = Color(0.75, 0.12, 0.04, 1)
+colors = SubResource("Colors")
+sound_charge = ExtResource("2_charge")
+sound_burst = ExtResource("3_burst")

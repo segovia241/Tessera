@@ -3,6 +3,9 @@ extends TTest
 const FIXTURES: String = "res://tests/pokebw2/battle/fixtures/scene/"
 const SCENE_PATH: String = "res://addons/tessera_pokebw2/battle/scene/battle_scene.tscn"
 const SPEED: float = 8.0
+const ANIMATED: String = "res://templates/pokebw2/assets/bw2/pokemon/animated"
+const LEGENDS_TEAM: String = "Rayquaza||LifeOrb|AirLock|dragondance,extremespeed,earthquake,dragonascent||85,85,85,85,85,85||||100|]Kyogre||BlueOrb|Drizzle|calmmind,icebeam,thunder,surf||85,85,85,85,85,85||||100|]Groudon||RedOrb|Drought|swordsdance,stoneedge,rockpolish,earthquake||85,85,85,85,85,85||||100|"
+const WALL_TEAM: String = "Blissey||Leftovers|NaturalCure|softboiled,protect,healbell,lightscreen||85,85,85,85,85,85||||100|"
 
 var packed: PackedScene
 var viewport: SubViewport
@@ -14,6 +17,8 @@ var badge_at_message: bool = false
 var mega_effect_at_call: bool = false
 var phases: Array[StringName] = []
 var ball_frames: int = 0
+var symbols: PackedStringArray = PackedStringArray()
+var symbols_shown: int = 0
 
 
 func run() -> void:
@@ -23,6 +28,7 @@ func run() -> void:
 	await _test_mega()
 	await _test_foe_mega()
 	await _test_dynamax()
+	await _test_legends()
 	for i: int in 4:
 		await process_frame
 	check_eq(int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT)), orphans_before, "no orphan nodes after freeing every scene")
@@ -205,3 +211,98 @@ func _test_dynamax() -> void:
 		check(is_equal_approx(slot.size_factor, 1.0) and slot.form_species.is_empty(), "dynamax: normal size and form again")
 		check(slot.sprite.material == null, "dynamax: silhouette material removed")
 	await _close()
+
+
+func _on_legend_effect(effect: StringName, slot: TBattleSlot) -> void:
+	if effect == &"mega" or effect == &"primal":
+		_watch_symbol.call_deferred(slot)
+
+
+func _watch_symbol(slot: TBattleSlot) -> void:
+	var noted: bool = false
+	var shown: bool = false
+	while is_instance_valid(slot):
+		var running: Array[TBattleMechanicEffect] = _effects_in(slot)
+		var effect: TBattleMegaEffect = running[0] as TBattleMegaEffect if not running.is_empty() else null
+		if effect == null:
+			return
+		if not noted:
+			noted = true
+			symbols.append(effect.symbol)
+		if not shown and effect.symbol_shown():
+			shown = true
+			symbols_shown += 1
+		await process_frame
+
+
+func _settle_live(live: TBattleLocalClient) -> bool:
+	var limit: int = Time.get_ticks_msec() + 60000
+	while Time.get_ticks_msec() < limit:
+		await process_frame
+		if scene.ended:
+			return true
+		if scene.is_choosing() and not scene.presenter.is_busy():
+			if live.last_request != null and live.last_request.kind == TBattleRequest.Kind.TEAM_PREVIEW:
+				driver.perform("default")
+				continue
+			return true
+	return false
+
+
+func _test_legends() -> void:
+	viewport = SubViewport.new()
+	viewport.size = Vector2i(640, 360)
+	root.add_child(viewport)
+	scene = packed.instantiate() as TBattleScene
+	viewport.add_child(scene)
+	scene.presenter.speed = SPEED
+	scene.presenter.effects.effect_started.connect(_on_legend_effect)
+	var session: TBattleSession = TBattleSession.new(TBattleSetup.vs_ai(LEGENDS_TEAM, WALL_TEAM, TBattleBackend.SINGLES, "Nate", "Rival"))
+	var live: TBattleLocalClient = session.client("p1")
+	scene.bind(live)
+	driver = TSceneDriver.new(self, scene)
+	session.start()
+	check(await _settle_live(live), "legends: first request")
+	var slot: TBattleSlot = scene.slot_for("p1a")
+	check(slot.sprite.texture.resource_path.begins_with(ANIMATED + "/rayquaza/back"), "legends: Rayquaza's B2W2 sheet")
+	var animated: TAnimatedSpeciesSprite = slot.sprite as TAnimatedSpeciesSprite
+	check(animated != null and animated.sheet != null and animated.sheet.has_timeline(), "legends: Rayquaza is animated")
+	driver.perform("move 1 mega")
+	check(await _settle_live(live), "rayquaza: the turn ends")
+	var messages: PackedStringArray = scene.presenter.messages
+	var wish: int = _index_of(messages, "Nate's fervent wish has reached Rayquaza!")
+	var done: int = _index_of(messages, "Rayquaza has Mega Evolved!")
+	check(wish >= 0 and wish < done, "rayquaza: the wish line comes before the Mega Evolution")
+	check_eq(_index_of(messages, "Heed the call of my heart"), -1, "rayquaza: no Key Stone lines")
+	check_eq(_index_of(messages, "is reacting to its Mega Stone"), -1, "rayquaza: no Mega Stone line")
+	check(slot.sprite.texture.resource_path.begins_with(ANIMATED + "/rayquazamega/back"), "rayquaza: Mega sheet shown")
+	check(slot.hp_box.mega_badge.visible, "rayquaza: badge shown")
+	driver.perform("switch 2")
+	check(await _settle_live(live), "kyogre: the turn ends")
+	check(_index_of(messages, "Kyogre's Primal Reversion!") >= 0, "kyogre: Primal Reversion message")
+	check(slot.mon != null and slot.mon.species == "Kyogre-Primal", "kyogre: primal form")
+	check(slot.sprite.texture.resource_path.begins_with(ANIMATED + "/kyogreprimal/back"), "kyogre: primal sheet shown")
+	driver.perform("switch 3")
+	check(await _settle_live(live), "groudon: the turn ends")
+	check(_index_of(messages, "Groudon's Primal Reversion!") >= 0, "groudon: Primal Reversion message")
+	check(slot.sprite.texture.resource_path.begins_with(ANIMATED + "/groudonprimal/back"), "groudon: primal sheet shown")
+	check_eq(symbols, PackedStringArray(["δ", "α", "ω"]), "legends: each one plays its own transition")
+	check_eq(symbols_shown, 3, "legends: every symbol was drawn")
+	var calls: int = 0
+	for message: String in messages:
+		if message.contains("fervent wish"):
+			calls += 1
+	check_eq(calls, 1, "legends: no trainer line for the Primal Reversions")
+	await process_frame
+	check(_effects_in(slot).is_empty() and _layers_in(slot) == 0, "legends: effects and layers freed")
+	check(slot.sprite.material == null and scene.slot_for("p2a").modulate.is_equal_approx(Color.WHITE), "legends: stage restored")
+	live.forfeit()
+	var limit: int = Time.get_ticks_msec() + 20000
+	while Time.get_ticks_msec() < limit and (not scene.ended or session.has_thread()):
+		await process_frame
+	check(scene.ended, "legends: the battle ends on a forfeit")
+	session.close()
+	await _close()
+	for i: int in 10:
+		await process_frame
+	check_eq(TShowdownEngine.open_battles(), 0, "legends: no battle is left open")

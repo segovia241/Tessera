@@ -20,6 +20,9 @@ signal effect_started(effect: StringName, slot: TBattleSlot)
 @export var shadow_fade_time: float = 0.12
 ## The Mega Evolution transition (`effects/mega_effect.tscn`); empty plays a short pulse.
 @export var mega_scene: PackedScene
+## Transitions of their own for a species' Mega Evolution or Primal Reversion, by the base species
+## id (`kyogre`, `groudon`, `rayquaza`); the others play `mega_scene`.
+@export var species_scenes: Dictionary[String, PackedScene] = {}
 ## The Dynamax and Gigantamax transition (`effects/dynamax_effect.tscn`); empty plays a red flash
 ## while growing.
 @export var dynamax_scene: PackedScene
@@ -155,17 +158,7 @@ func form_change(slot: TBattleSlot, sheet: TSpeciesSheet, tint: Color) -> void:
 ## Mega form) is called under the light. `mega_end` brings the light back, after the message.
 func mega(slot: TBattleSlot, swap: Callable = Callable()) -> void:
 	effect_started.emit(&"mega", slot)
-	if not _can_play(slot, mega_scene):
-		if swap.is_valid():
-			swap.call()
-		await _pulse(slot, mega_tint)
-		return
-	var effect: TBattleMegaEffect = mega_scene.instantiate() as TBattleMegaEffect
-	slot.get_parent().add_child(effect)
-	effect.setup(slot, speed)
-	_mega_effects[slot] = effect
-	await effect.darken()
-	await effect.envelop(swap)
+	await _transition(slot, swap)
 
 
 func mega_end(slot: TBattleSlot) -> void:
@@ -175,9 +168,34 @@ func mega_end(slot: TBattleSlot) -> void:
 		await effect.restore()
 
 
-func primal(slot: TBattleSlot) -> void:
+## Primal Reversion: as `mega`, with the species' own scene; `mega_end` ends it too.
+func primal(slot: TBattleSlot, swap: Callable = Callable()) -> void:
 	effect_started.emit(&"primal", slot)
-	await _pulse(slot, mega_tint)
+	await _transition(slot, swap)
+
+
+func transition_scene(slot: TBattleSlot) -> PackedScene:
+	if slot.mon != null:
+		var base: String = TBattleSpriteProvider.to_id(slot.mon.species.get_slice("-", 0))
+		var own: PackedScene = species_scenes.get(base)
+		if own != null:
+			return own
+	return mega_scene
+
+
+func _transition(slot: TBattleSlot, swap: Callable) -> void:
+	var scene: PackedScene = transition_scene(slot)
+	if not _can_play(slot, scene):
+		if swap.is_valid():
+			swap.call()
+		await _pulse(slot, mega_tint)
+		return
+	var effect: TBattleMegaEffect = scene.instantiate() as TBattleMegaEffect
+	slot.get_parent().add_child(effect)
+	effect.setup(slot, speed)
+	_mega_effects[slot] = effect
+	await effect.darken()
+	await effect.envelop(swap)
 
 
 func ultra_burst(slot: TBattleSlot) -> void:

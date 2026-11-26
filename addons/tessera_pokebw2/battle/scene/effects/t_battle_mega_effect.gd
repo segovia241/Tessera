@@ -7,6 +7,8 @@ extends TBattleMechanicEffect
 ##      gets a light outline, turns white and a sphere of light covers it; `swap` (the change to
 ##      the Mega form) is called under the light, then a flash, a shockwave and rays outwards.
 ##   3. `restore()`: the light comes back and the effect frees itself.
+## The same script plays Primal Reversion and Mega Rayquaza from their own scenes: other colours
+## and a `symbol` (alpha, omega, delta) that shines over the Pokémon when the light bursts.
 
 @export_group("Wrap")
 @export var charge_time: float = 2.4
@@ -25,6 +27,7 @@ extends TBattleMechanicEffect
 ## Radius of the sphere of light at the end, in Pokémon sizes (1 = it just covers it).
 @export var orb_cover: float = 2.3
 @export var orb_color: Color = Color(1.0, 1.0, 1.0, 1.0)
+@export var halo_color: Color = Color(1.0, 1.0, 1.0, 1.0)
 
 @export_group("Burst")
 @export var burst_rays: int = 40
@@ -32,6 +35,17 @@ extends TBattleMechanicEffect
 @export var shockwave_time: float = 0.6
 @export var reveal_time: float = 0.65
 @export var burst_time: float = 0.7
+@export var flash_color: Color = Color(1.0, 1.0, 1.0)
+
+@export_group("Symbol")
+## A character drawn over the Pokémon when the light bursts (empty: none).
+@export var symbol: String = ""
+@export var symbol_font: Font
+@export var symbol_color: Color = Color(1.0, 1.0, 1.0)
+@export var symbol_glow: Color = Color(0.4, 0.7, 1.0)
+## Height of the symbol in Pokémon sizes.
+@export var symbol_size: float = 1.1
+@export var symbol_time: float = 1.0
 
 @export_group("Sounds")
 @export var sound_charge: AudioStream
@@ -46,6 +60,8 @@ var _flash: float = 0.0
 var _shock: float = -1.0
 var _tint: float = 0.0
 var _outline: float = 0.0
+var _symbol: float = 0.0
+var _symbol_grow: float = 0.0
 var _ghost: Sprite2D = null
 var _orb: Sprite2D = null
 var _orb_halo: Sprite2D = null
@@ -85,6 +101,7 @@ func envelop(swap: Callable) -> void:
 	_orb_halo = Sprite2D.new()
 	_orb_halo.texture = radial_texture(PackedFloat32Array([0.0, 0.35, 1.0]), PackedFloat32Array([1.0, 0.75, 0.0]), 128)
 	_orb_halo.material = additive()
+	_orb_halo.modulate = halo_color
 	_orb_halo.position = center
 	_orb_halo.scale = Vector2.ZERO
 	add_child(_orb_halo)
@@ -127,7 +144,13 @@ func envelop(swap: Callable) -> void:
 	burst.tween_property(self, "_tint", 0.0, reveal)
 	burst.tween_property(self, "_outline", 0.0, reveal * 1.3)
 	burst.tween_method(white, 1.0, 0.0, reveal)
+	if not symbol.is_empty():
+		var shown: float = maxf(0.2, symbol_time)
+		burst.tween_property(self, "_symbol", 1.0, shown * 0.2)
+		burst.tween_property(self, "_symbol_grow", 1.0, shown).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		burst.tween_property(self, "_symbol", 0.0, shown * 0.35).set_delay(shown * 0.65)
 	await burst.finished
+	_symbol = 0.0
 	set_silhouette(0.0, Color.WHITE)
 	_ghost.visible = false
 	_comet_time = -1.0
@@ -200,7 +223,26 @@ func _draw_layer(layer: Node2D, front: bool) -> void:
 		layer.draw_arc(center, radius, 0.0, TAU, 72, ring, 14.0 * (1.0 - _shock) + 2.0, true)
 		layer.draw_arc(center, radius * 0.8, 0.0, TAU, 72, Color(1.0, 1.0, 1.0, (1.0 - _shock) * 0.8), 6.0 * (1.0 - _shock) + 1.0, true)
 	if _flash > 0.0:
-		layer.draw_rect(Rect2(center - Vector2(4000.0, 4000.0), Vector2(8000.0, 8000.0)), Color(1.0, 1.0, 1.0, _flash * 0.85))
+		layer.draw_rect(Rect2(center - Vector2(4000.0, 4000.0), Vector2(8000.0, 8000.0)), Color(flash_color.r, flash_color.g, flash_color.b, _flash * 0.85))
+	if _symbol > 0.0:
+		_draw_symbol(layer, center, size)
+
+
+func symbol_shown() -> bool:
+	return _symbol > 0.0
+
+
+func _draw_symbol(layer: Node2D, center: Vector2, size: float) -> void:
+	var font: Font = symbol_font if symbol_font != null else ThemeDB.fallback_font
+	if font == null:
+		return
+	var font_size: int = maxi(8, int(size * symbol_size * (0.7 + 0.3 * _symbol_grow)))
+	var text_size: Vector2 = font.get_string_size(symbol, HORIZONTAL_ALIGNMENT_LEFT, -1.0, font_size)
+	var origin: Vector2 = center + Vector2(-text_size.x * 0.5, -text_size.y * 0.5 + font.get_ascent(font_size))
+	var outline: int = maxi(2, font_size / 8)
+	layer.draw_string_outline(font, origin, symbol, HORIZONTAL_ALIGNMENT_LEFT, -1.0, font_size, outline * 2, Color(symbol_glow.r, symbol_glow.g, symbol_glow.b, _symbol * 0.35))
+	layer.draw_string_outline(font, origin, symbol, HORIZONTAL_ALIGNMENT_LEFT, -1.0, font_size, outline, Color(symbol_glow.r, symbol_glow.g, symbol_glow.b, _symbol))
+	layer.draw_string(font, origin, symbol, HORIZONTAL_ALIGNMENT_LEFT, -1.0, font_size, Color(symbol_color.r, symbol_color.g, symbol_color.b, _symbol))
 
 
 func _draw_trails(layer: Node2D, front: bool, center: Vector2, size: float) -> void:
