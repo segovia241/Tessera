@@ -1,0 +1,632 @@
+class_name TBw2WildEngine
+extends TShowdownEngine
+## Showdown's simulator for a wild battle of Black 2 / White 2: the player's party enters with its
+## current HP, status and PP, the wild Pokémon have their moves' PP without PP Ups (as B2W2 gives
+## wild and trainer Pokémon), and what Showdown does not have is played here, on the battle's own
+## random numbers so a battle replays from its setup and inputs:
+##
+## - Player choices (side "p1") that Showdown does not know: `run`, `ball <item id>` and
+##   `item <item id> <member>` (a medicine on a member, 1 for the first of the team as it started).
+##   In a double battle they take one slot's part ("run, move 1 2"); that slot then passes.
+## - Running (`TBw2Escape`), throwing a Ball (`TBw2Capture`) and medicines are written to the log
+##   as `|-bw2run|<ident>|escaped or failed|[item or ability]`, `|-bw2ball|<target>|<ball>|<shakes>|
+##   <1 caught>|<1 critical>` and `|-bw2item|<player>|<item>` then `|-bw2healed|<ident>|<hp>/<max>`,
+##   `|-bw2cured|<ident>|<status>` or `|-bw2revived|<ident>|<hp>/<max>`. A failed run or Ball, or a
+##   medicine, spends the turn (the slot passes) and the wild Pokémon acts.
+## - When a wild Pokémon faints, the experience (`TBw2Experience`) of each member that faced it is
+##   written after its `|faint|`: `|-bw2exp|<ident>|<amount>|<1 boosted>`, `|-bw2level|<ident>|<level>|
+##   <hp>/<max>` per level (the stats in the simulator grow), `|-bw2learn|<ident>|<move>` for a move
+##   learned in an empty slot and `|-bw2nolearn|<ident>|<move>` when four are known.
+## - A caught Pokémon or an escape ends the battle (`|win|` of the player, `|tie|`).
+##
+## Options (`TBattleSetup.options`, key "wild"): `party` (per member of the player's team, in team
+## order: `hp`, `status`, `pp`, `max_pp`, `level`, `experience`, `exp_table` (experience for levels
+## 0..100), `learnset` (level as text to move ids), `item`, `evs`, `traded`, `foreign`, `pokerus`),
+## `foes` (per wild Pokémon: `hp`, `status`), `items` (medicine id to its effect parameters) and
+## `context` (`can_run`, `dark_grass`, `fishing`, `dark_place`, `night`, `dex_caught`,
+## `caught_species`). After the end, `outcome`, `caught` and `results` say what happened.
+
+const PLAYER: String = "p1"
+const WILD: String = "p2"
+const OUTCOME_WON: String = "won"
+const OUTCOME_RAN: String = "ran"
+const OUTCOME_CAUGHT: String = "caught"
+const OUTCOME_LOST: String = "lost"
+const RUN_CHOICE: String = "run"
+const BALL_CHOICE: String = "ball"
+const ITEM_CHOICE: String = "item"
+const EVENT_RUN: String = "-bw2run"
+const EVENT_BALL: String = "-bw2ball"
+const EVENT_ITEM: String = "-bw2item"
+const EVENT_HEALED: String = "-bw2healed"
+const EVENT_CURED: String = "-bw2cured"
+const EVENT_REVIVED: String = "-bw2revived"
+const EVENT_EXP: String = "-bw2exp"
+const EVENT_LEVEL: String = "-bw2level"
+const EVENT_LEARN: String = "-bw2learn"
+const EVENT_NO_LEARN: String = "-bw2nolearn"
+const REJECT_NO_RUN: String = "BW2_BATTLE_NO_RUNNING"
+const REJECT_TRAPPED: String = "BW2_BATTLE_CANT_ESCAPE"
+const REJECT_TWO_TARGETS: String = "BW2_BATTLE_BALL_TWO_TARGETS"
+const REJECT_HIDDEN: String = "BW2_BATTLE_BALL_HIDDEN"
+const REJECT_NO_EFFECT: String = "BW2BAG_MSG_NO_EFFECT"
+const REJECT_INVALID: String = "BATTLE_REJECT_MALFORMED"
+const RULES: PackedStringArray = ["!Team Preview", "Terastal Clause"]
+const MAX_MOVES: int = 4
+const MAX_LEVEL: int = 100
+const MAX_EV: int = 252
+const MAX_EV_TOTAL: int = 510
+const AMOUNT_FULL: int = 255
+const AMOUNT_HALF: int = 254
+const AMOUNT_QUARTER: int = 253
+const STATUS_HEALS: Dictionary[String, PackedStringArray] = {
+	"sleep_heal": ["slp"],
+	"poison_heal": ["psn", "tox"],
+	"burn_heal": ["brn"],
+	"freeze_heal": ["frz"],
+	"paralysis_heal": ["par"],
+}
+
+## How the battle ended: `OUTCOME_WON`, `OUTCOME_RAN`, `OUTCOME_CAUGHT`, `OUTCOME_LOST`, "" while it runs.
+var outcome: String = ""
+## The caught Pokémon: `index` (in the wild team), `hp`, `status`, `pp`, `ball`; empty when none.
+var caught: Dictionary = {}
+## Per member of the player's team at the end: `hp`, `status`, `fainted`, `pp`, `item`, `level`,
+## `experience`, `evs`, `moves`, `learned`, `gained`.
+var results: Array[Dictionary] = []
+## Failed escapes so far (`flow->escapeAttempts`).
+var escape_attempts: int = 0
+
+var _party: Array = []
+var _foes: Array = []
+var _items: Dictionary = {}
+var _context: Dictionary = {}
+var _player_team: Array = []
+var _wild_team: Array = []
+var _faced: Dictionary[int, Dictionary] = {}
+var _awarded: Dictionary[int, bool] = {}
+var _passing: bool = false
+
+
+func start(battle_format: String, teams: Dictionary[String, String], seed_text: String = "", options: Dictionary = {}) -> void:
+	var wild: Dictionary = options.get("wild", {})
+	_party = wild.get("party", [])
+	_foes = wild.get("foes", [])
+	_items = wild.get("items", {})
+	_context = wild.get("context", {})
+	outcome = ""
+	caught = {}
+	results.clear()
+	escape_attempts = 0
+	_faced.clear()
+	_awarded.clear()
+	for member: Variant in _party:
+		results.append((member as Dictionary).duplicate(true) if member is Dictionary else {})
+	var adjusted: Dictionary = options.duplicate(true)
+	var rules: PackedStringArray = PackedStringArray(adjusted.get("rules", PackedStringArray()))
+	for rule: String in RULES:
+		if not rules.has(rule):
+			rules.append(rule)
+	adjusted["rules"] = rules
+	adjusted["dynamax"] = false
+	adjusted.erase("wild")
+	super.start(battle_format, teams, seed_text, adjusted)
+
+
+func choose(side: String, choice: String) -> void:
+	var index: int = custom_part(choice) if side == PLAYER else -1
+	if index < 0:
+		super.choose(side, choice)
+		return
+	_lock.lock()
+	if not is_ended and _stream != null and _stream.battle != null:
+		_play_custom(choice, index)
+	_lock.unlock()
+
+
+## The part (0-based, parts split by ",") of `choice` that is a wild battle action, or -1.
+static func custom_part(choice: String) -> int:
+	var parts: PackedStringArray = choice.split(",")
+	for i: int in parts.size():
+		var part: String = parts[i].strip_edges()
+		if part == RUN_CHOICE or part.begins_with(BALL_CHOICE + " ") or part.begins_with(ITEM_CHOICE + " "):
+			return i
+	return -1
+
+
+func _run() -> void:
+	if _running or _stream == null:
+		return
+	_running = true
+	while not _queue.is_empty() and _stream != null:
+		var input: String = _queue.pop_front()
+		if input.begins_with(">player p2 ") and _stream.battle != null:
+			_stream.battle._dyn["start"] = _hold_start
+		_stream.write(input)
+		if _stream == null:
+			break
+		if input.begins_with(">start ") and _stream.battle != null:
+			if not _exact_hp:
+				_stream.battle.reportExactHP = false
+			_stream.battle._dyn["calculatePP"] = _base_pp
+		if input.begins_with(">player p2 ") and _stream.battle != null:
+			_apply_options()
+			_begin()
+	_running = false
+	if is_ended:
+		_queue.clear()
+		_close()
+
+
+func _hold_start() -> Variant:
+	return null
+
+
+## B2W2 gives wild and trainer Pokémon their moves' own PP (no PP Ups).
+func _base_pp(move: Variant, _pp_ups: Variant = null) -> Variant:
+	return JS.getp(move, "pp")
+
+
+func _begin() -> void:
+	var battle: PSBattle = _stream.battle
+	battle._dyn.erase("start")
+	var player: PSSide = battle.getSide(PLAYER)
+	var wild: PSSide = battle.getSide(WILD)
+	_player_team = Array(player.pokemon).duplicate()
+	_wild_team = Array(wild.pokemon).duplicate()
+	for i: int in mini(_player_team.size(), _party.size()):
+		_apply_state(_player_team[i] as PSPokemon, _party[i] as Dictionary, true)
+	for i: int in mini(_wild_team.size(), _foes.size()):
+		_apply_state(_wild_team[i] as PSPokemon, _foes[i] as Dictionary, false)
+	battle.start()
+	_note_faced()
+	battle.sendUpdates()
+
+
+func _apply_state(mon: PSPokemon, state: Dictionary, own_pp: bool) -> void:
+	if state.has("hp"):
+		var hp: int = clampi(int(state["hp"]), 0, int(mon.maxhp))
+		mon.hp = hp
+		if hp == 0:
+			mon.fainted = true
+			mon.status = "fnt"
+			mon.side.pokemonLeft = int(mon.side.pokemonLeft) - 1
+			return
+	var status: String = String(state.get("status", ""))
+	if not status.is_empty():
+		mon.status = status
+		var effect_state: Variant = _stream.battle.initEffectState({"id": status, "target": mon})
+		if status == "slp":
+			var turns: int = int(_stream.battle.random(1, 4))
+			JS.setp(effect_state, "startTime", turns)
+			JS.setp(effect_state, "time", turns)
+		elif status == "tox":
+			JS.setp(effect_state, "stage", 0)
+		mon.statusState = effect_state
+	if not own_pp:
+		return
+	var pp: Array = state.get("pp", [])
+	var max_pp: Array = state.get("max_pp", [])
+	var slots: Array = mon.baseMoveSlots
+	for i: int in slots.size():
+		var slot: Variant = slots[i]
+		if i < max_pp.size() and int(max_pp[i]) > 0:
+			JS.setp(slot, "maxpp", int(max_pp[i]))
+		if i < pp.size():
+			JS.setp(slot, "pp", clampi(int(pp[i]), 0, int(JS.getp(slot, "maxpp"))))
+
+
+func _play_custom(choice: String, index: int) -> void:
+	var request_now: TBattleRequest = requests.get(PLAYER)
+	if request_now == null or request_now.kind != TBattleRequest.Kind.MOVE:
+		choice_rejected.emit(PLAYER, REJECT_INVALID)
+		return
+	var parts: PackedStringArray = choice.split(",")
+	for i: int in parts.size():
+		parts[i] = parts[i].strip_edges()
+	var action: PackedStringArray = parts[index].split(" ", false)
+	var battle: PSBattle = _stream.battle
+	var player: PSSide = battle.getSide(PLAYER)
+	var user: PSPokemon = player.active[index] if index < player.active.size() else null
+	if user == null:
+		choice_rejected.emit(PLAYER, REJECT_INVALID)
+		return
+	var ended_now: bool = false
+	match action[0]:
+		RUN_CHOICE:
+			var refusal: String = _run_refusal(user)
+			if not refusal.is_empty():
+				choice_rejected.emit(PLAYER, refusal)
+				return
+			ended_now = _run_away(user)
+		BALL_CHOICE:
+			var target: PSPokemon = capture_target()
+			var refusal: String = _ball_refusal(target)
+			if not refusal.is_empty() or action.size() < 2:
+				choice_rejected.emit(PLAYER, refusal if not refusal.is_empty() else REJECT_INVALID)
+				return
+			ended_now = _throw_ball(target, action[1])
+		ITEM_CHOICE:
+			if action.size() < 3 or not _items.has(action[1]) or not action[2].is_valid_int():
+				choice_rejected.emit(PLAYER, REJECT_INVALID)
+				return
+			var position: int = int(action[2]) - 1
+			if position < 0 or position >= _player_team.size():
+				choice_rejected.emit(PLAYER, REJECT_INVALID)
+				return
+			if not _use_medicine(_player_team[position] as PSPokemon, action[1]):
+				choice_rejected.emit(PLAYER, REJECT_NO_EFFECT)
+				return
+	if ended_now:
+		battle.sendUpdates()
+		if is_ended:
+			_queue.clear()
+			_close()
+		return
+	parts[index] = "pass"
+	_passing = true
+	player._dyn["choosePass"] = _pass_anyway
+	_queue.append(">%s %s" % [PLAYER, ", ".join(parts)])
+	_run()
+	_passing = false
+	if _stream != null and _stream.battle != null:
+		(_stream.battle.getSide(PLAYER) as PSSide)._dyn.erase("choosePass")
+
+
+func _pass_anyway() -> Variant:
+	var side: PSSide = _stream.battle.getSide(PLAYER)
+	var actions: Variant = JS.getp(side.choice, "actions")
+	(actions as Array).append({"choice": "pass"})
+	return true
+
+
+func _run_refusal(user: PSPokemon) -> String:
+	if not bool(_context.get("can_run", true)):
+		return REJECT_NO_RUN
+	if not TBw2Escape.sure(_item_of(user), _ability_of(user)).is_empty():
+		return ""
+	if JS.truthy(user.trapped):
+		return REJECT_TRAPPED
+	return ""
+
+
+func _run_away(user: PSPokemon) -> bool:
+	var battle: PSBattle = _stream.battle
+	var sure: String = TBw2Escape.sure(_item_of(user), _ability_of(user))
+	var escaped: bool = not sure.is_empty()
+	if not escaped:
+		var foes: Array = (battle.getSide(WILD) as PSSide).active
+		var foe: PSPokemon = foes[0] as PSPokemon if not foes.is_empty() else null
+		var foe_speed: int = int(JS.getp(foe.storedStats, "spe")) if foe != null else 0
+		escaped = TBw2Escape.roll(int(JS.getp(user.storedStats, "spe")), foe_speed, escape_attempts, _random)
+	var ident: String = String(user.toString())
+	if not escaped:
+		escape_attempts = mini(escape_attempts + 1, TBw2Escape.MAX_ATTEMPTS)
+		battle.add(EVENT_RUN, ident, TBw2Escape.RESULT_FAILED)
+		return false
+	if sure == "item":
+		battle.add(EVENT_RUN, ident, TBw2Escape.RESULT_ESCAPED, "item", _item_of(user))
+	elif sure == "ability":
+		battle.add(EVENT_RUN, ident, TBw2Escape.RESULT_ESCAPED, "ability", _ability_of(user))
+	else:
+		battle.add(EVENT_RUN, ident, TBw2Escape.RESULT_ESCAPED)
+	outcome = OUTCOME_RAN
+	battle.tie()
+	return true
+
+
+## The foe a Ball is thrown at: the first wild Pokémon standing (`ThrowBall`).
+func capture_target() -> PSPokemon:
+	if _stream == null or _stream.battle == null:
+		return null
+	for mon: Variant in (_stream.battle.getSide(WILD) as PSSide).active:
+		if mon != null and not JS.truthy((mon as PSPokemon).fainted):
+			return mon as PSPokemon
+	return null
+
+
+func _ball_refusal(target: PSPokemon) -> String:
+	if target == null:
+		return REJECT_INVALID
+	var standing: int = 0
+	for mon: Variant in (_stream.battle.getSide(WILD) as PSSide).active:
+		if mon != null and not JS.truthy((mon as PSPokemon).fainted):
+			standing += 1
+	if standing > 1:
+		return REJECT_TWO_TARGETS
+	if JS.truthy(target.isSemiInvulnerable()):
+		return REJECT_HIDDEN
+	return ""
+
+
+func _throw_ball(target: PSPokemon, ball: String) -> bool:
+	var battle: PSBattle = _stream.battle
+	var species: String = String(JS.getp(target.species, "name"))
+	var caught_species: Array = _context.get("caught_species", [])
+	var types: PackedStringArray = PackedStringArray()
+	for type_name: Variant in target.getTypes():
+		types.append(String(type_name))
+	var ctx: Dictionary = {
+		"ball": ball,
+		"species": species,
+		"max_hp": int(target.maxhp),
+		"hp": int(target.hp),
+		"status": String(target.status) if target.status != null else "",
+		"level": int(target.level),
+		"types": types,
+		"turn": maxi(0, int(battle.turn) - 1),
+		"already_caught": caught_species.has(BattleUtils.to_id(String(JS.getp(target.species, "baseSpecies")))),
+		"dex_caught": int(_context.get("dex_caught", 0)),
+		"dark_grass": bool(_context.get("dark_grass", false)),
+		"fishing": bool(_context.get("fishing", false)),
+		"dark_place": bool(_context.get("dark_place", false)),
+		"night": bool(_context.get("night", false)),
+	}
+	var result: Dictionary = TBw2Capture.attempt(ctx, _random)
+	var is_caught: bool = bool(result["caught"])
+	battle.add(EVENT_BALL, String(target.toString()), ball, str(int(result["shakes"])), "1" if is_caught else "0",
+		"1" if bool(result["critical"]) else "0")
+	if not is_caught:
+		return false
+	caught = _state_of(target)
+	caught["index"] = _wild_team.find(target)
+	caught["ball"] = ball
+	outcome = OUTCOME_CAUGHT
+	battle.win(PLAYER)
+	return true
+
+
+func _use_medicine(mon: PSPokemon, item_id: String) -> bool:
+	var params: Dictionary = _items.get(item_id, {})
+	var battle: PSBattle = _stream.battle
+	var max_hp: int = int(mon.maxhp)
+	var fainted: bool = JS.truthy(mon.fainted)
+	var ident: String = String(mon.toString())
+	if bool(params.get("revive", false)):
+		if not fainted:
+			return false
+		battle.add(EVENT_ITEM, String((battle.getSide(PLAYER) as PSSide).name), item_id)
+		mon.fainted = false
+		mon.faintQueued = false
+		mon.status = ""
+		mon.hp = clampi(_amount(int(params.get("hp_restore_amount", AMOUNT_FULL)), max_hp), 1, max_hp)
+		mon.side.pokemonLeft = int(mon.side.pokemonLeft) + 1
+		battle.add(EVENT_REVIVED, ident, "%d/%d" % [int(mon.hp), max_hp])
+		return true
+	if fainted:
+		return false
+	var heals: bool = bool(params.get("hp_restore", false)) and int(mon.hp) < max_hp
+	var status: String = String(mon.status) if mon.status != null else ""
+	var cures: bool = false
+	for effect: String in STATUS_HEALS:
+		if bool(params.get(effect, false)) and STATUS_HEALS[effect].has(status):
+			cures = true
+	if not heals and not cures:
+		return false
+	battle.add(EVENT_ITEM, String((battle.getSide(PLAYER) as PSSide).name), item_id)
+	if heals:
+		mon.hp = mini(max_hp, int(mon.hp) + _amount(int(params.get("hp_restore_amount", 0)), max_hp))
+		if JS.truthy(mon.isActive):
+			battle.add("-heal", ident, mon.getHealth, "[silent]")
+		battle.add(EVENT_HEALED, ident, "%d/%d" % [int(mon.hp), max_hp])
+	if cures:
+		mon.clearStatus()
+		battle.add(EVENT_CURED, ident, status)
+	return true
+
+
+static func _amount(value: int, max_hp: int) -> int:
+	match value:
+		AMOUNT_FULL:
+			return max_hp
+		AMOUNT_HALF:
+			return maxi(1, max_hp / 2)
+		AMOUNT_QUARTER:
+			return maxi(1, max_hp / 4)
+	return value
+
+
+func _random(n: int) -> int:
+	return int(_stream.battle.random(n))
+
+
+func _item_of(mon: PSPokemon) -> String:
+	if mon.item == null or JS.truthy(mon.ignoringItem()):
+		return ""
+	return String(mon.item)
+
+
+func _ability_of(mon: PSPokemon) -> String:
+	if mon.ability == null or JS.truthy(mon.ignoringAbility()):
+		return ""
+	return String(mon.ability)
+
+
+## Who faced whom (`BattleMon_AddConfrontRec`): every wild Pokémon on the field records the
+## player's Pokémon on the field with it.
+func _note_faced() -> void:
+	if _stream == null or _stream.battle == null:
+		return
+	var player: PSSide = _stream.battle.getSide(PLAYER)
+	var wild: PSSide = _stream.battle.getSide(WILD)
+	for foe: Variant in wild.active:
+		var foe_index: int = _wild_team.find(foe)
+		if foe == null or foe_index < 0:
+			continue
+		var faced: Dictionary = _faced.get(foe_index, {})
+		for mon: Variant in player.active:
+			var index: int = _player_team.find(mon)
+			if mon != null and index >= 0 and not JS.truthy((mon as PSPokemon).fainted):
+				faced[index] = true
+		_faced[foe_index] = faced
+
+
+func _flush_log() -> void:
+	if _stream != null and _stream.battle != null and not _party.is_empty() and _player_team.size() > 0:
+		_note_faced()
+		_insert_experience()
+	super._flush_log()
+
+
+func _insert_experience() -> void:
+	var lines: Array = _stream.battle.log
+	var i: int = _log_position
+	while i < lines.size():
+		var text: String = String(lines[i])
+		i += 1
+		if not text.begins_with("|faint|" + WILD):
+			continue
+		var foe_index: int = _fainted_foe(text.get_slice("|", 2))
+		if foe_index < 0:
+			continue
+		_awarded[foe_index] = true
+		var added: PackedStringArray = _award(foe_index)
+		for j: int in added.size():
+			lines.insert(i + j, added[j])
+		i += added.size()
+
+
+func _fainted_foe(ident: String) -> int:
+	var name: String = ident.substr(ident.find(": ") + 2)
+	for index: int in _wild_team.size():
+		var mon: PSPokemon = _wild_team[index] as PSPokemon
+		if _awarded.has(index) or (not JS.truthy(mon.fainted) and int(mon.hp) > 0):
+			continue
+		if String(mon.name) == name:
+			return index
+	return -1
+
+
+func _award(foe_index: int) -> PackedStringArray:
+	var foe: PSPokemon = _wild_team[foe_index] as PSPokemon
+	var species: String = String(JS.getp(foe.species, "name"))
+	var faced: Dictionary = _faced.get(foe_index, {})
+	var members: Array[Dictionary] = []
+	for i: int in _player_team.size():
+		var mon: PSPokemon = _player_team[i] as PSPokemon
+		var record: Dictionary = results[i] if i < results.size() else {}
+		var table: Array = record.get("exp_table", [])
+		members.append({
+			"fainted": JS.truthy(mon.fainted) or int(mon.hp) <= 0,
+			"faced": faced.has(i),
+			"item": _item_of(mon),
+			"level": int(mon.level),
+			"max_total": int(table[MAX_LEVEL]) if table.size() > MAX_LEVEL else 0,
+			"traded": bool(record.get("traded", false)),
+			"foreign": bool(record.get("foreign", false)),
+		})
+	var gains: PackedInt32Array = TBw2Experience.award(TBw2SpeciesData.base_exp(species), int(foe.level), members)
+	var added: PackedStringArray = PackedStringArray()
+	var species_yield: Dictionary[String, int] = TBw2SpeciesData.ev_yield(species)
+	for i: int in gains.size():
+		if gains[i] <= 0 or i >= results.size():
+			continue
+		var mon: PSPokemon = _player_team[i] as PSPokemon
+		var record: Dictionary = results[i]
+		var evs: Dictionary[String, int] = {}
+		var stored: Dictionary = record.get("evs", {})
+		for stat: String in TBw2SpeciesData.EV_STATS:
+			evs[stat] = int(stored.get(stat, 0))
+		TBw2Experience.add_evs(evs, species_yield, _item_of(mon), bool(record.get("pokerus", false)), MAX_EV, MAX_EV_TOTAL)
+		record["evs"] = evs
+		var boosted: bool = TBw2Experience.is_boosted(members[i])
+		added.append("|%s|%s|%d|%s" % [EVENT_EXP, String(mon.toString()), gains[i], "1" if boosted else "0"])
+		record["gained"] = int(record.get("gained", 0)) + gains[i]
+		added.append_array(_gain(mon, record, gains[i]))
+	return added
+
+
+func _gain(mon: PSPokemon, record: Dictionary, amount: int) -> PackedStringArray:
+	var lines: PackedStringArray = PackedStringArray()
+	var table: Array = record.get("exp_table", [])
+	var level: int = int(record.get("level", int(mon.level)))
+	var top: int = int(table[MAX_LEVEL]) if table.size() > MAX_LEVEL else 0
+	var experience: int = mini(int(record.get("experience", 0)) + amount, top) if top > 0 else int(record.get("experience", 0)) + amount
+	record["experience"] = experience
+	while level < MAX_LEVEL and table.size() > level + 1 and experience >= int(table[level + 1]):
+		level += 1
+		record["level"] = level
+		_level_up(mon, record, level)
+		lines.append("|%s|%s|%d|%d/%d" % [EVENT_LEVEL, String(mon.toString()), level, int(mon.hp), int(mon.maxhp)])
+		var learnset: Dictionary = record.get("learnset", {})
+		for move_id: Variant in learnset.get(str(level), []):
+			lines.append_array(_learn(mon, record, String(move_id)))
+	return lines
+
+
+## A level gained in battle: the simulator's Pokémon takes the level and the new EVs, its stats are
+## recalculated and its HP grows by as much as its maximum.
+func _level_up(mon: PSPokemon, record: Dictionary, level: int) -> void:
+	var battle: PSBattle = _stream.battle
+	mon.level = level
+	JS.setp(mon.set_, "level", level)
+	var evs: Variant = JS.getp(mon.set_, "evs")
+	var gained: Dictionary = record.get("evs", {})
+	if evs != null:
+		for stat: String in TBw2SpeciesData.EV_STATS:
+			JS.setp(evs, stat, int(gained.get(stat, 0)))
+	var stats: Variant = battle.spreadModify(JS.getp(mon.species, "baseStats"), mon.set_)
+	var new_max: int = int(JS.getp(stats, "hp"))
+	var grow: int = new_max - int(mon.baseMaxhp)
+	mon.setSpecies(mon.species)
+	if not JS.truthy(mon.fainted):
+		mon.baseMaxhp = new_max
+		mon.maxhp = new_max
+		mon.hp = clampi(int(mon.hp) + maxi(0, grow), 1, new_max)
+	mon.details = mon.getUpdatedDetails()
+
+
+func _learn(mon: PSPokemon, record: Dictionary, move_id: String) -> PackedStringArray:
+	var moves: Array = record.get("moves", [])
+	var move: Variant = _stream.battle.dex.moves.get_(move_id)
+	var move_name: String = String(JS.getp(move, "name")) if JS.truthy(move) else move_id
+	if moves.has(move_id):
+		return PackedStringArray()
+	var ident: String = String(mon.toString())
+	if moves.size() >= MAX_MOVES:
+		return PackedStringArray(["|%s|%s|%s" % [EVENT_NO_LEARN, ident, move_name]])
+	moves.append(move_id)
+	record["moves"] = moves
+	var learned: Array = record.get("learned", [])
+	learned.append(move_id)
+	record["learned"] = learned
+	if JS.truthy(move):
+		var pp: int = int(JS.getp(move, "pp"))
+		var slot: Dictionary = {"move": move_name, "id": move_id, "pp": pp, "maxpp": pp, "target": JS.getp(move, "target"),
+			"disabled": false, "disabledSource": "", "used": false}
+		(mon.baseMoveSlots as Array).append(slot)
+		if not is_same(mon.moveSlots, mon.baseMoveSlots):
+			(mon.moveSlots as Array).append(slot)
+	return PackedStringArray(["|%s|%s|%s" % [EVENT_LEARN, ident, move_name]])
+
+
+func _close() -> void:
+	if _stream != null and _stream.battle != null:
+		_snapshot()
+	super._close()
+
+
+func _snapshot() -> void:
+	var battle: PSBattle = _stream.battle
+	if outcome.is_empty():
+		var player: PSSide = battle.getSide(PLAYER)
+		outcome = OUTCOME_LOST if int(player.pokemonLeft) <= 0 or winner_side == WILD else OUTCOME_WON
+	for i: int in mini(_player_team.size(), results.size()):
+		var state: Dictionary = _state_of(_player_team[i] as PSPokemon)
+		var record: Dictionary = results[i]
+		for key: String in state:
+			record[key] = state[key]
+
+
+func _state_of(mon: PSPokemon) -> Dictionary:
+	var fainted: bool = JS.truthy(mon.fainted) or int(mon.hp) <= 0
+	var status: String = String(mon.status) if mon.status != null else ""
+	var pp: Array = []
+	var ids: Array = []
+	for slot: Variant in mon.baseMoveSlots:
+		pp.append(int(JS.getp(slot, "pp")))
+		ids.append(String(JS.getp(slot, "id")))
+	var hp: int = 0 if fainted else int(mon.getUndynamaxedHP())
+	var item: String = String(mon.item) if mon.item != null else ""
+	return {"hp": hp, "status": "" if fainted or status == "fnt" else status, "fainted": fainted, "pp": pp, "pp_moves": ids,
+		"item": item, "item_knocked_off": JS.truthy(mon.itemKnockedOff)}

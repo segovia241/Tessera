@@ -2,8 +2,9 @@ class_name TShowdownEngine
 extends TBattleBackend
 ## Pokémon Showdown's simulator behind `TBattleBackend`. SINGLES and DOUBLES are gen 9 custom games
 ## (`gen9customgame`, `gen9doublescustomgame`) with every mechanic; a Showdown format id is also
-## accepted. Options: "names", "dynamax" (Dynamax in gen 9, default true) and "mega_rayquaza" (adds
-## `+Past`, default true). `warm_up()` compiles and loads the simulator; `release_caches()` frees the
+## accepted. Options: "names", "dynamax" (Dynamax in gen 9, default true), "mega_rayquaza" (adds
+## `+Past`, default true) and "rules" (more Showdown rules for the format, as "!Team Preview").
+## `warm_up()` compiles and loads the simulator; `release_caches()` frees the
 ## Dex caches when no battle runs.
 
 const SINGLES_FORMAT: String = "gen9customgame"
@@ -85,15 +86,18 @@ static func random_seed() -> String:
 	return PSPRNG.generateSeed()
 
 
-static func showdown_format_id(battle_format: String, mega_rayquaza: bool = true) -> String:
+static func showdown_format_id(battle_format: String, mega_rayquaza: bool = true, rules: PackedStringArray = PackedStringArray()) -> String:
 	var base: String = battle_format
 	if battle_format == SINGLES:
 		base = SINGLES_FORMAT
 	elif battle_format == DOUBLES:
 		base = DOUBLES_FORMAT
-	if not mega_rayquaza:
+	var added: PackedStringArray = rules.duplicate()
+	if mega_rayquaza:
+		added.append(MEGA_RAYQUAZA_RULE)
+	if added.is_empty():
 		return base
-	return base + ("," if base.contains("@@@") else "@@@") + MEGA_RAYQUAZA_RULE
+	return base + ("," if base.contains("@@@") else "@@@") + ",".join(added)
 
 
 static func pack_team(team: String) -> String:
@@ -128,7 +132,7 @@ func _start(battle_format: String, teams: Dictionary[String, String], seed_text:
 	_close()
 	_ensure_dex()
 	format = battle_format
-	showdown_format = showdown_format_id(battle_format, bool(options.get("mega_rayquaza", true)))
+	showdown_format = showdown_format_id(battle_format, bool(options.get("mega_rayquaza", true)), PackedStringArray(options.get("rules", PackedStringArray())))
 	battle_seed = seed_text if not seed_text.is_empty() else random_seed()
 	_dynamax = bool(options.get("dynamax", true))
 	_exact_hp = bool(options.get("exact_hp", false))

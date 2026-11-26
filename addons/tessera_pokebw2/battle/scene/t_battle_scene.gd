@@ -16,6 +16,10 @@ extends Control
 
 signal choice_sent(choice: String)
 signal finished(winner: String)
+## With `external_actions`, Bag and Run are left to whoever shows the battle: it answers with
+## `commit_action(choice)` for the slot being chosen, or `reopen_command()`.
+signal bag_requested(slot: int)
+signal run_requested(slot: int)
 
 @export var presenter: TBattlePresenter
 ## Black 2 / White 2's camera: moves only the `Stage` node; the HUD never moves.
@@ -35,6 +39,11 @@ signal finished(winner: String)
 @export var allow_bag: bool = false
 ## Let the player forfeit with Run.
 @export var allow_run: bool = true
+## Bag and Run emit `bag_requested` and `run_requested` instead of acting (a wild battle).
+@export var external_actions: bool = false
+## Choices that cannot be taken back once sent (their slot's part starts with one of these): the
+## wait panel offers no Cancel for them.
+@export var final_choices: PackedStringArray = PackedStringArray()
 
 var client: TBattleClient = null
 ## The second partner of `bind_partners` (both partners on this machine), else null.
@@ -71,6 +80,7 @@ func _ready() -> void:
 		message_box.advanced.connect(_on_message_advanced)
 	if command_menu != null:
 		command_menu.fight_pressed.connect(_on_fight)
+		command_menu.bag_pressed.connect(_on_bag)
 		command_menu.party_pressed.connect(_on_party)
 		command_menu.run_pressed.connect(_on_run)
 		command_menu.back_pressed.connect(back)
@@ -506,8 +516,38 @@ func _on_run() -> void:
 	if client == null:
 		return
 	_close_menus()
+	if external_actions:
+		run_requested.emit(_slot_index)
+		return
 	client.forfeit()
 	_show_waiting(false)
+
+
+func _on_bag() -> void:
+	if not external_actions or request == null:
+		return
+	_close_menus()
+	bag_requested.emit(_slot_index)
+
+
+## Takes `choice` as the current slot's part (a Bag item, Run) and goes on to the next slot.
+func commit_action(choice: String) -> void:
+	if request == null or ended:
+		return
+	_commit(choice, "")
+
+
+## Shows the command menu of the current slot again (a Bag closed without using anything).
+func reopen_command() -> void:
+	if request == null or ended:
+		return
+	_close_menus()
+	_open_command()
+
+
+## The slot whose choice is being made (0 = a).
+func current_slot() -> int:
+	return _slot_index
 
 
 func _on_move_chosen(index: int, mechanic: String) -> void:
@@ -582,12 +622,20 @@ func _dispatch(choice: String) -> void:
 	_close_menus()
 	if camera != null:
 		camera.leave_menu()
-	_show_waiting(not request.no_cancel)
+	_show_waiting(not request.no_cancel and not _is_final(choice))
 	choice_sent.emit(choice)
 	if controller != null:
 		controller.choose(choice)
 	if _partner_pending != null or (partner_client != null and _pending != null):
 		_queue_open()
+
+
+func _is_final(choice: String) -> bool:
+	for part: String in choice.split(","):
+		for prefix: String in final_choices:
+			if part.strip_edges().begins_with(prefix):
+				return true
+	return false
 
 
 func _show_waiting(can_cancel: bool) -> void:

@@ -18,6 +18,11 @@ const MONEY_ORDER: int = 220
 const HEAL_ORDER: int = 230
 const SURF: StringName = &"pokebw2.surf"
 const SURF_ORDER: int = 250
+const WILD_BATTLE: StringName = &"pokebw2.wild_battle"
+const WILD_BATTLE_ORDER: int = 260
+const WILD_LEVELS: PackedInt32Array = [2, 5, 10, 20, 50, 100]
+const SAMPLE_WILD_SPECIES: String = "Patrat"
+const SAMPLE_WILD_LEVEL: int = 3
 const NEW_LEVEL: int = 50
 const LETTER_SPLIT: int = 40
 const QUANTITIES: PackedInt32Array = [1, 10, 99]
@@ -37,6 +42,7 @@ static func register() -> void:
 	TDebugMenu.register(HEAL, "DEBUG_BW2_HEAL_ALL", SECTION, heal_all, HEAL_ORDER)
 	var surf: TDebugMenu.Entry = TDebugMenu.register(SURF, "DEBUG_BW2_SURF", SECTION, toggle_surf, SURF_ORDER)
 	surf.status = surf_status
+	TDebugMenu.register_menu(WILD_BATTLE, "DEBUG_BW2_WILD_BATTLE", SECTION, wild_battle_entries, WILD_BATTLE_ORDER)
 	var followers: TDebugMenu.Entry = TDebugMenu.register_menu(FOLLOWERS, "DEBUG_BW2_FOLLOWERS", SECTION, follower_entries, FOLLOWERS_ORDER)
 	followers.status = follower_status
 	register_samples()
@@ -50,6 +56,7 @@ static func register_samples() -> void:
 	TDebugBuiltin.register_sample("name_input · nickname", &"name_input", sample_nickname)
 	TDebugBuiltin.register_sample("season_banner", TBw2Season.SCREEN_ID, sample_season)
 	TDebugBuiltin.register_sample("field_move_cut_in", TBw2FieldMove.SCREEN_ID, sample_cut_in)
+	TDebugBuiltin.register_sample("battle · wild", TBw2WildBattle.SCREEN_ID, sample_wild_battle)
 
 
 ## The party, with one Pokémon added first when it is empty, so its screens have something to show.
@@ -85,6 +92,42 @@ static func sample_season(_tree: SceneTree) -> Variant:
 	var now: int = TBw2Season.current()
 	TBw2Season.show_banner(map, TBw2Season.next(now), TBw2Season.next(now))
 	return null
+
+
+## A wild battle against a Patrat of level 3 on the current map (or over the screen without one).
+static func sample_wild_battle(_tree: SceneTree) -> Variant:
+	sample_party_members()
+	return start_wild_battle(SAMPLE_WILD_SPECIES, SAMPLE_WILD_LEVEL)
+
+
+## Species (by letter), then a level: a wild battle against it on the current map.
+static func wild_battle_entries() -> Array[TDebugMenu.Entry]:
+	return letter_entries(species_ids(), wild_species_leaf)
+
+
+static func wild_species_leaf(id: String) -> TDebugMenu.Entry:
+	var species: BattleSpecies = BattleDex.get_species(id)
+	return menu_named(species.name if species != null else id, wild_level_entries.bind(id))
+
+
+static func wild_level_entries(species_id: String) -> Array[TDebugMenu.Entry]:
+	var list: Array[TDebugMenu.Entry] = []
+	for level: int in WILD_LEVELS:
+		list.append(TDebugMenu.make("DEBUG_BW2_WILD_LEVEL", start_wild_battle.bind(species_id, level), {"level": level}))
+	return list
+
+
+static func start_wild_battle(species_id: String, level: int) -> String:
+	if TParty.current().first_able() < 0:
+		return text("DEBUG_BW2_WILD_NO_PARTY")
+	var wild: TPokemon = TPokemon.create(species_id, level)
+	if wild == null:
+		return text("DEBUG_BW2_UNKNOWN", {"id": species_id})
+	var map: TesseraMap = TDebugBuiltin.current_map()
+	var by: TesseraActor = map.get_players()[0] if map != null and not map.get_players().is_empty() else null
+	TGameScreens.close_all()
+	TBw2WildBattle.start(map, by, [wild] as Array[TPokemon], {"terrain": TBw2WildBattle.TERRAIN_GRASS})
+	return text("DEBUG_BW2_WILD_STARTED", {"name": wild.species_name(), "level": level})
 
 
 static func sample_cut_in(tree: SceneTree) -> Variant:

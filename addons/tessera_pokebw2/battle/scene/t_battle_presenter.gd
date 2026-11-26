@@ -50,6 +50,18 @@ const TEAM_JOINER: String = " & "
 
 var state: TBattleState = TBattleState.new()
 var messages: PackedStringArray = PackedStringArray()
+## Players of events Showdown does not send (a wild battle's Ball, experience...): event type to
+## `func(event: TBattleEvent) -> void`, awaited in the timeline instead of the default.
+var custom_events: Dictionary[String, Callable] = {}
+## The name of the other side's Pokémon in messages ("the opposing {name}", "the wild {name}").
+var foe_name_key: StringName = &"BATTLE_FOE_NAME"
+## When set, the other side's Pokémon come in with this message ({pokemon}) instead of being sent
+## out by a trainer (a wild Pokémon appears).
+var foe_appear_key: StringName = &""
+## The other side's first Pokémon appear before this side sends out its own (a wild battle).
+var foes_first: bool = false
+## Say who won or that it was a tie when the battle ends (a wild battle does not).
+var announce_end: bool = true
 ## Sides played by two partners (set by the scene): their win message is the plural one.
 var team_sides: PackedStringArray = PackedStringArray()
 
@@ -84,9 +96,34 @@ func reset(viewer: String) -> void:
 
 
 func enqueue(events: Array[TBattleEvent]) -> void:
-	_queue.append_array(events)
+	_queue.append_array(_foes_first(events) if foes_first else events)
 	if not _running:
 		_run()
+
+
+## The battle's opening with the other side's switch-ins moved before this side's.
+func _foes_first(events: Array[TBattleEvent]) -> Array[TBattleEvent]:
+	var start: int = -1
+	for i: int in events.size():
+		if events[i].type == "start":
+			start = i
+			break
+	if start < 0:
+		return events
+	var own: Array[TBattleEvent] = []
+	var foes: Array[TBattleEvent] = []
+	var end: int = start + 1
+	while end < events.size() and events[end].type == "switch":
+		if state.is_own(events[end].actor_side()):
+			own.append(events[end])
+		else:
+			foes.append(events[end])
+		end += 1
+	var ordered: Array[TBattleEvent] = events.slice(0, start + 1)
+	ordered.append_array(foes)
+	ordered.append_array(own)
+	ordered.append_array(events.slice(end))
+	return ordered
 
 
 func is_busy() -> bool:
@@ -132,6 +169,9 @@ func _run() -> void:
 
 ## Shows one event. Override in a subclass to change how an event plays; call `super` for the rest.
 func play(event: TBattleEvent) -> void:
+	if custom_events.has(event.type):
+		await custom_events[event.type].call(event)
+		return
 	if event.type == "-ability" or event.from.begins_with("ability:"):
 		clear_last_effect()
 	match event.type:
@@ -291,6 +331,8 @@ func play(event: TBattleEvent) -> void:
 			turn_started.emit(state.turn)
 		"win":
 			state.apply(event)
+			if not announce_end:
+				return
 			var winner_side: String = state.players.find_key(event.arg(0)) if state.players.values().has(event.arg(0)) else ""
 			if team_sides.has(winner_side):
 				await say(_text(&"BATTLE_MSG_WIN_TEAM", {"trainer": team_name(event.arg(0))}))
@@ -298,6 +340,8 @@ func play(event: TBattleEvent) -> void:
 				await say(_text(&"BATTLE_MSG_WIN", {"trainer": event.arg(0)}))
 		"tie":
 			state.apply(event)
+			if not announce_end:
+				return
 			await say(_text(&"BATTLE_MSG_TIE", {}))
 		"player":
 			state.apply(event)
@@ -324,6 +368,8 @@ func _play_switch(event: TBattleEvent) -> void:
 	if event.type == "switch":
 		if own:
 			await say(_text(&"BATTLE_MSG_GO", {"pokemon": mon.name}), short_message_time)
+		elif foe_appear_key != &"":
+			await say(_text(foe_appear_key, {"pokemon": mon.name}), short_message_time)
 		else:
 			await say(_text(&"BATTLE_MSG_SENT_OUT", {"trainer": trainer_name(side), "pokemon": mon.name}), short_message_time)
 	if slot != null:
@@ -703,7 +749,7 @@ func name_of(ident: String) -> String:
 	var name: String = mon.name if mon != null else (ident.substr(colon + 2) if colon >= 0 else ident)
 	if state.is_own(ident.substr(0, 2)):
 		return name
-	return tr(&"BATTLE_FOE_NAME").format({"name": name})
+	return tr(foe_name_key).format({"name": name})
 
 
 ## A shared side's player name ("Nate & Rosa", as Showdown has it) with the translated connector

@@ -1,0 +1,111 @@
+# Wild battles
+
+The battle half of a wild encounter: the field side (`docs/dev/WILD_ENCOUNTERS.md`) decides that a
+wild Pokémon appears and calls `TBw2WildBattle.start(map, player, wild, context)`; this part plays
+the battle with the player's real party on the existing battle scene and writes the results back.
+Code: `addons/tessera_pokebw2/battle/wild/`, the screen `addons/tessera_pokebw2/screens/battle/`.
+Test: `tests/pokebw2/battle/test_wild_battle.gd`. Captures: `tests/ui/scene_lib/capture_wild_battle.gd`.
+Guide for game makers: `docs/user/pokebw2/WILD_BATTLE.md`.
+
+## Files
+
+| File | Class | Role |
+|---|---|---|
+| `t_bw2_wild_battle.gd` | `TBw2WildBattle` | The public API (`start`, `finished(outcome)`, `WON` / `RAN` / `CAUGHT` / `BLACKED_OUT`, `active`, `is_running`) and the controller: screen, session, Bag and Run, the `-bw2*` events, results, capture, blackout, return |
+| `t_bw2_wild_setup.gd` | `TBw2WildSetup` | `TBattleSetup` from the party as it is now, plus the engine's "wild" option |
+| `t_bw2_wild_engine.gd` | `TBw2WildEngine` | `TShowdownEngine` with the party's state, base PP for the wild side, `run` / `ball` / `item` choices, experience and levels |
+| `t_bw2_wild_ai.gd` | `TBw2WildAI` | B2W2's wild AI: a random usable move |
+| `t_bw2_capture.gd` | `TBw2Capture` | Capture formula and shakes |
+| `t_bw2_escape.gd` | `TBw2Escape` | Escape formula |
+| `t_bw2_experience.gd` | `TBw2Experience` | Experience, Exp. Share, boosts, EVs |
+| `t_bw2_fx.gd` | `TBw2Fx` | The DS fixed point (`fx32`) the formulas use |
+| `t_bw2_species_data.gd`, `data/species.json` | `TBw2SpeciesData` | Catch rate, base experience, EV yield (from pokebw2, `tools/pokebw2/battle/build_wild_species.gd`) |
+| `t_bw2_heal_point.gd` | `TBw2HealPoint` | The blackout's destination in the game state; script special `HealPlayerParty`, command `setrespawn` |
+| `tessera_boot.gd` | | Registers the screen `battle`, the boxes section and the script commands |
+| `../../party/t_pokemon_boxes.gd` | `TPokemonBoxes` | Minimal PC boxes (save section `pokebw2.boxes`, 24 x 30), where a catch goes with a full party |
+| `../../screens/battle/` | `TBw2BattleScreen` | The battle scene as a game screen, in its own 640x360 viewport, with a fade and the environment tint |
+
+## Flow
+
+1. `start` sets `active` and defers `run`. `run` builds the setup (`TBw2WildSetup.build`): eggs
+   out, the first member able to fight leads, the others follow in party order (`indices`), each
+   with its packed entry (nickname, item, ability, moves, nature, EVs, IVs, level, shininess) and
+   the state a packed team cannot carry (HP, status, PP and their maximum with PP Ups, experience
+   curve, learnset after its level, EVs, Pokérus, another trainer's).
+2. The map stops ticking (`auto_tick`), the battle music (`context.music` or `default_music`)
+   replaces the map's, and the screen `battle` opens black; the encounter transition is released
+   under it, the screen fades in. Players are locked by the screen stack.
+3. `TBattleSession` runs `TBw2WildEngine` on its worker thread; p2 is `TBw2WildAI`. The scene is
+   bound to p1 with `external_actions` (Bag and Run come back to `TBw2WildBattle`), `final_choices`
+   (no Cancel after a Ball, an item or Run), the presenter's wild settings (`foe_name_key` "the
+   wild {name}", `foe_appear_key` "A wild {name} appeared!", `foes_first`, `announce_end` off) and
+   its `custom_events` for the engine's `-bw2*` lines.
+4. Bag opens the bag screen (`choose` mode, pockets items / medicine / berries). A Ball is refused
+   with two foes standing or no room in party and boxes, else it leaves the bag and the choice is
+   `ball <id>`. A medicine asks for a party member (party screen, `choose`, with a `validate` that
+   applies it to a copy), leaves the bag, and the choice is `item <id> <member>`. Anything else
+   gets Juniper's "not now". Run is refused at once when `can_run` is false or the Pokémon is
+   trapped (without Smoke Ball or Run Away), else the choice is `run`.
+5. The engine plays them on Showdown's PRNG (deterministic, recorded, replayable), writes its
+   lines and spends the turn with a forced `pass` for that slot.
+6. At the end (`scene.finished`, then the thread is joined): results back to the party; then by
+   outcome: caught (nickname, party or box, "transferred to BOX 1"), lost (blackout), else leave.
+7. Leave: fade to black, close the screen, map ticking and music back, `session.close()`,
+   `finished(outcome)`, `active` cleared. Followers rebuild themselves (party `changed`, screen
+   closed).
+
+## Formulas and sources (pokebw2)
+
+| What | Source | Notes |
+|---|---|---|
+| Capture value, ball multipliers, dark grass, status, critical capture, shakes | `src/ov167/btl_server_flow_sub.c`: `CheckBallCapture`, `GetBallCaptureMod`, `GetDarkGrassCaptureMod`, `CheckCriticalCapture`, `ThrowBall` | fx32 exactly (`TBw2Fx`), the s32/u32 wraps kept. Balls: Poké, Great, Ultra, Master, Net, Dive, Nest, Repeat, Timer, Dusk, Quick; the rest x1 as in B2W2. Heal Ball heals and Friend Ball sets friendship 200 after the catch. Turn count = Showdown's turn - 1 |
+| Escape | `src/ov167/btl_server_flow.c`: `ServerControl_Escape`, `ServerControl_EscapeSub`, `ServerEvent_CheckSureEscape` | Raw Speed (`storedStats`), `((s << 12) / f * 128 >> 12) + 30 * attempts` vs `BattleRandom(256)`, attempts capped at 30; Smoke Ball / Run Away sure. Trapping from Showdown's `trapped` |
+| Experience | `btl_server_flow_sub.c`: `AddExpAndEVs`, `ScaleExpGainedByLevel`, `AddEVs`; `btl_calc.c`: `CalcBaseExpGain`, `fixed_round` | Exp. Share half split among holders, the rest among those that faced it and stand; `^2.5` scaling in fx32 with `FX_Sqrt`; traded and Lucky Egg x1.5; cap 100000 and the level 100 total. "Faced" is sampled after every simulator step |
+| EVs | `AddEVs` | Macho Brace x2, Power items +4, Pokérus x2, in `sEVParams` order; caps are Tessera's `TPokemon` (252 / 510; B2W2 255 / 510) |
+| Lost money | `src/ov167/btl_calc.c`: `BtlCalc_GetLostMoney`, `LOST_MONEY_MULTIPLIERS`; `btl_main.c`: `CalcLossMoney` | highest level x 4 x multiplier by badges (flags `FLAG_BADGE0N_GET`), at most the money carried |
+| Blackout texts and order | `btl_client.c`: `BattleClient_ExitWildBattleLose`; `src/ov012/event_battle_lose.c`; `res/text/system/battle_lose_message.txt` | out of usable Pokémon, dropped money, blacked out, then on black "scurried to a Pokémon Center..." |
+| Wild AI | `src/ov167/btl_main.c`: `GetClientAIFlags`; `src/ov170/tr_ai.c`: `TrAI_ChooseMove` | no AI flags in singles: equal scores, random usable move |
+| Night (Dusk Ball) | `src/system/rtc.c`: `day_part`, `LIGHT_CHANGE_HOURS` | night or midnight by season and the clock |
+| Wild PP | `PokeParty_CreatePkm` | Showdown's `calculatePP` replaced so the wild side has no PP Ups; the player's maximum comes from its PP Ups |
+| Texts | `res/text/system/0017.txt`, `0018.txt`, `battle_bag.txt`, `pokedex_detail.txt`, `move_learning.txt` | English as in B2W2; Spanish written for Tessera |
+
+## Engine protocol
+
+Choices of p1 besides Showdown's: `run`, `ball <item>`, `item <item> <member>` (member 1-based in
+the team as it started); in a double battle one slot's part ("run, move 1 2"). Lines:
+`|-bw2run|<ident>|escaped|[item|<id> or ability|<id>]` or `failed`, `|-bw2ball|<target>|<ball>|<shakes>|<1 caught>|<1 critical>`,
+`|-bw2item|<player>|<item>`, `|-bw2healed|<ident>|<hp>/<max>`, `|-bw2cured|<ident>|<status>`,
+`|-bw2revived|<ident>|<hp>/<max>`, `|-bw2exp|<ident>|<amount>|<1 boosted>` (right after the wild
+Pokémon's `|faint|`), `|-bw2level|<ident>|<level>|<hp>/<max>`, `|-bw2learn|<ident>|<move>`,
+`|-bw2nolearn|<ident>|<move>`. Catching ends with `|win|<player>`, escaping with `|tie|`.
+The start is held after `>player p2` so the party's HP, status and PP are set before the
+switch-ins; the format adds `!Team Preview` and `Terastal Clause`, Dynamax off.
+
+## Port table
+
+| B2W2 | Here |
+|---|---|
+| `BtlSetup_SetWildNormal` | `TBw2WildSetup.build` |
+| Battle server's ball, escape, item actions | `TBw2WildEngine` choices, Showdown's turn with a forced pass |
+| `BattleMon_WriteToSrc` | `TBw2WildBattle.apply_results` (held items: consumed stay consumed, knocked off come back) |
+| Ball animation (3D) | `TBattleEffects.throw_ball`: arc, Pokémon drawn in, drop, one wiggle per shake, darkened or breaking open |
+| Exp. gauge | not drawn (the HP box has no gauge); the messages and the level in the box |
+| Level up stats window | not shown |
+| Move learning with four moves | B2W2 asks; here "wants to learn ... already knows four moves" then "did not learn" |
+| PC boxes | `TPokemonBoxes`, no screen |
+| Respawn point (`respawn_zone.c`, by Pokémon Center) | `TBw2HealPoint`, set by `HealPlayerParty` / `setrespawn`; without one, the place of the battle |
+
+## Not done
+
+- Pokédex registration (seen / caught), so the Repeat Ball, critical capture and dark grass use
+  `context.caught_species` / `dex_caught` (empty / 0 by default).
+- Evolution after battle (no evolution system yet); the move-learn screen; the EXP bar; the
+  stats window; the fanfares and battle music (no assets; `context.music` / `default_music`).
+- The companion's partner battle (`context.partner`): there is no trainer data for the companion's
+  team, so it runs as an ordinary double battle against two wild Pokémon.
+- Multiplayer: the battle runs on the player's own peer; other peers do not see the player as
+  busy (there is no busy state to show yet, roadmap M2-20).
+- Wild double battles use a random foe target, not the double AI script (flag 0x80).
+- Revive in battle works on fainted members (they enter the battle fainted); PP items and battle
+  items (X Attack...) are not supported, as on the field.
+- Forms' own personal data (Deoxys, Rotom...): they use the base species' catch rate and experience.

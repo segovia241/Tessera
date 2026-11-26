@@ -34,6 +34,7 @@
 [ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/battle/scene/effects/field/grassy_terrain.tscn" id="34_grassy_terrain"]
 [ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/battle/scene/effects/field/misty_terrain.tscn" id="35_misty_terrain"]
 [ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/battle/scene/effects/field/psychic_terrain.tscn" id="36_psychic_terrain"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/effects/ball.png" id="37_ball"]
 
 [sub_resource type="Gradient" id="Gradient_1"]
 offsets = PackedFloat32Array(0, 0.375, 0.8125, 1)
@@ -346,6 +347,7 @@ one_shot = true
 
 [node name="Effects" type="Node" parent="."]
 script = ExtResource("3_t_battle_e")
+ball_texture = ExtResource("37_ball")
 mega_scene = ExtResource("21_mega_effect")
 species_scenes = Dictionary[String, PackedScene]({
 "groudon": ExtResource("26_primal_groudon"),

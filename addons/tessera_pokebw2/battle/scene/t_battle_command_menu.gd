@@ -17,6 +17,8 @@ signal back_pressed
 @export var back_button: Button
 @export var run_text: String = "BATTLE_COMMAND_RUN"
 @export var run_confirm_text: String = "BATTLE_COMMAND_RUN_CONFIRM"
+## Run asks once more before acting (a forfeit); off, it acts at once (running from a wild Pokémon).
+@export var confirm_run: bool = true
 
 var _run_armed: bool = false
 
@@ -54,7 +56,7 @@ func is_run_armed() -> bool:
 
 
 func _on_run() -> void:
-	if not _run_armed:
+	if confirm_run and not _run_armed:
 		_run_armed = true
 		run_button.text = run_confirm_text
 		return

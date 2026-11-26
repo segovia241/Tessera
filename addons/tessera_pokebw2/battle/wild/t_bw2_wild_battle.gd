@@ -5,7 +5,22 @@ extends RefCounted
 ## party already holds the results and `finished` gives the outcome. One at a time (`active`).
 ##
 ## `context` keys: `terrain` (`TERRAIN_*`), `double` (bool), `environment` (a battle background
-## id), `table` (the encounter table id), `can_run` (bool, default true).
+## id), `table` (the encounter table id), `can_run` (bool, default true). Optional: `music` (an
+## AudioStream played during the battle), `dark_grass`, `fishing`, `night` (else the clock and
+## the season), `seed` (the battle seed), `speed` (the presenter's speed).
+##
+## What `run` does, as Black 2 / White 2's wild battle (`BtlSetup_SetWildNormal`, the battle's
+## server and client, `EventBattleLose`):
+## 1. Builds the setup from the party as it is now (`TBw2WildSetup`) and runs it on a
+##    `TBw2WildEngine` in a `TBattleSession` (worker thread) with the wild AI (`TBw2WildAI`).
+## 2. Pauses the map (players are locked by the screen) and opens the screen `battle`
+##    (`TBw2BattleScreen`) over the field with the battle scene bound to the player's seat.
+## 3. Bag (the bag screen: Poké Balls, medicines) and Run come back here and become the engine's
+##    `ball`, `item` and `run` choices; their events (`-bw2*`) are played by this object.
+## 4. At the end it writes HP, status, PP, held items, experience, EVs, levels and new moves back
+##    to the party, adds a caught Pokémon (nickname, party or box) and, after a loss, blacks out:
+##    money lost, the party healed, the player taken to the last heal point (`TBw2HealPoint`).
+## 5. Fades back to the field, restores music and map, emits `finished`, clears `active`.
 
 signal finished(outcome: StringName)
 
@@ -18,13 +33,62 @@ const TERRAIN_DARK_GRASS: StringName = &"dark_grass"
 const TERRAIN_WATER: StringName = &"water"
 const TERRAIN_CAVE: StringName = &"cave"
 
+const SCREEN_ID: StringName = &"battle"
+const BAG_SCREEN: StringName = &"bag"
+const PARTY_SCREEN: StringName = &"party"
+const BAG_POCKETS: PackedStringArray = ["items", "medicine", "berries"]
+const FINAL_CHOICES: PackedStringArray = ["run", "ball ", "item "]
+## The money lost by badge count (`LOST_MONEY_MULTIPLIERS`, btl_calc.c), times 4 and the highest level.
+const LOST_MONEY_MULTIPLIERS: PackedInt32Array = [2, 4, 6, 9, 12, 16, 20, 25, 30]
+const BADGE_FLAGS: PackedStringArray = ["FLAG_BADGE01_GET", "FLAG_BADGE02_GET", "FLAG_BADGE03_GET", "FLAG_BADGE04_GET",
+	"FLAG_BADGE05_GET", "FLAG_BADGE06_GET", "FLAG_BADGE07_GET", "FLAG_BADGE08_GET"]
+## Where a day becomes night and night becomes morning, by season (`LIGHT_CHANGE_HOURS`, rtc.c).
+const NIGHT_START: PackedInt32Array = [20, 21, 20, 19]
+const MORNING_START: PackedInt32Array = [5, 4, 6, 7]
+const BALL_MESSAGES: Array[StringName] = [&"BW2_BATTLE_BALL_BROKE_FREE", &"BW2_BATTLE_BALL_APPEARED_CAUGHT",
+	&"BW2_BATTLE_BALL_ALMOST", &"BW2_BATTLE_BALL_SO_CLOSE"]
+const CURE_MESSAGES: Dictionary[String, StringName] = {
+	"psn": &"BW2_BATTLE_CURED_POISON", "tox": &"BW2_BATTLE_CURED_POISON", "brn": &"BW2_BATTLE_CURED_BURN",
+	"par": &"BW2_BATTLE_CURED_PARALYSIS", "frz": &"BW2_BATTLE_CURED_FREEZE", "slp": &"BW2_BATTLE_CURED_SLEEP",
+}
+
 static var active: TBw2WildBattle = null
+## Played during every wild battle that brings no `music` of its own (none by default).
+static var default_music: AudioStream = null
 
 var map: TesseraMap = null
 var player: TesseraActor = null
 var wild: Array[TPokemon] = []
 var context: Dictionary = {}
 var outcome: StringName = &""
+
+## The pieces of the running battle (null before `run` and after the end).
+var screen: TBw2BattleScreen = null
+var scene: TBattleScene = null
+var session: TBattleSession = null
+var engine: TBw2WildEngine = null
+var built: TBw2WildSetup = null
+var client: TBattleLocalClient = null
+## The caught Pokémon once added (null otherwise) and the box it went to (-1: the party).
+var caught_pokemon: TPokemon = null
+var caught_box: int = -1
+## Money lost when blacking out.
+var money_lost: int = 0
+## The battle background's environment (`environment_of(context)`).
+var environment: String = ""
+## Every message the battle showed, kept after the screen is gone.
+var messages: PackedStringArray = PackedStringArray()
+## Called once the battle shows (`func(battle: TBw2WildBattle) -> void`): tests drive the menus.
+var on_ready: Callable = Callable()
+## False skips every question and message box after the battle (tests): no nickname unless
+## `nickname_answer` is set, and the texts only go to the presenter's `messages`.
+var interactive: bool = true
+var nickname_answer: String = ""
+
+var _tree: SceneTree = null
+var _map_ticked: bool = true
+var _music_before: AudioStream = null
+var _ended: bool = false
 
 
 ## Starts a wild battle; null when one is already running.
@@ -45,12 +109,531 @@ static func is_running() -> bool:
 	return active != null
 
 
-## Plays the battle and ends it. Placeholder until the battle bridge exists: ends as `RAN`.
+## Black 2 / White 2's day period: true at night or midnight for `season` (0 spring) and `hour`.
+static func is_night(season: int, hour: int) -> bool:
+	var s: int = clampi(season, 0, 3)
+	return hour >= NIGHT_START[s] or hour < MORNING_START[s]
+
+
+## `BtlCalc_GetLostMoney`: four times the highest level in the party times the multiplier of the
+## badge count; never more than the money carried (`CalcLossMoney`).
+static func lost_money(badges: int, highest_level: int, money: int) -> int:
+	var index: int = clampi(badges, 0, LOST_MONEY_MULTIPLIERS.size() - 1)
+	return mini(maxi(1, highest_level) * 4 * LOST_MONEY_MULTIPLIERS[index], maxi(0, money))
+
+
+static func badge_count() -> int:
+	var count: int = 0
+	for flag: String in BADGE_FLAGS:
+		if TSave.state().flag(StringName(flag)):
+			count += 1
+	return count
+
+
+## The battle environment for a terrain: `context.environment` when set, else the terrain's.
+static func environment_of(battle_context: Dictionary) -> String:
+	var given: String = String(battle_context.get("environment", ""))
+	if not given.is_empty():
+		return given
+	match StringName(battle_context.get("terrain", TERRAIN_GRASS)):
+		TERRAIN_WATER:
+			return "water"
+		TERRAIN_CAVE:
+			return "cave"
+		TERRAIN_DARK_GRASS:
+			return "dark_grass"
+	return "grass"
+
+
+## Plays the battle and ends it.
 func run() -> void:
-	end(RAN)
+	_tree = Engine.get_main_loop() as SceneTree
+	TGameBoot.ensure()
+	TBw2SpeciesData.row("")
+	built = TBw2WildSetup.build(TParty.current(), wild, engine_context(), TBag.current(), TSave.state().player_name)
+	if built == null or _tree == null:
+		push_warning("TBw2WildBattle: no Pokémon able to fight or no wild Pokémon; the battle does not start")
+		end(RAN)
+		return
+	if context.has("seed"):
+		built.setup.battle_seed = String(context["seed"])
+	if map != null and is_instance_valid(map):
+		_map_ticked = map.auto_tick
+		map.auto_tick = false
+	_music_before = TMapMusic.current()
+	var music: AudioStream = context.get("music", default_music) as AudioStream
+	if music != null:
+		TMapMusic.play(_tree, music)
+	environment = environment_of(context)
+	screen = TGameScreens.open(_tree, SCREEN_ID, {"environment": environment}) as TBw2BattleScreen
+	if screen == null or screen.battle_scene == null:
+		push_warning("TBw2WildBattle: the screen '%s' is not a TBw2BattleScreen" % SCREEN_ID)
+		_restore_field()
+		end(RAN)
+		return
+	scene = screen.battle_scene
+	screen.fade.color.a = 1.0
+	_prepare_scene()
+	engine = built.make_engine()
+	session = TBattleSession.new(built.setup, engine)
+	session.set_ai("p2", TBw2WildAI.new(built.setup.battle_seed + "wild"))
+	if session.start() != OK:
+		push_warning("TBw2WildBattle: the battle session did not start")
+		await _leave(RAN)
+		return
+	client = session.client("p1")
+	scene.bind(client)
+	await screen.fade_to(0.0)
+	if on_ready.is_valid():
+		on_ready.call(self)
+	await scene.finished
+	await _wait_thread()
+	await _after_battle()
+
+
+## The context the engine needs (capture and running), with the clock's night when not given.
+func engine_context() -> Dictionary:
+	var result: Dictionary = context.duplicate()
+	var terrain: StringName = StringName(context.get("terrain", TERRAIN_GRASS))
+	if not result.has("dark_grass"):
+		result["dark_grass"] = terrain == TERRAIN_DARK_GRASS
+	if not result.has("dark_place"):
+		result["dark_place"] = terrain == TERRAIN_CAVE
+	if not result.has("night"):
+		result["night"] = is_night(TBw2Season.current(), int(Time.get_time_dict_from_system()["hour"]))
+	if not result.has("dex_caught"):
+		result["dex_caught"] = 0
+	if not result.has("caught_species"):
+		result["caught_species"] = []
+	return result
+
+
+func player_name() -> String:
+	var name: String = TSave.state().player_name
+	return name if not name.is_empty() else str(TranslationServer.translate(&"BW2_BATTLE_PLAYER"))
+
+
+func _prepare_scene() -> void:
+	scene.external_actions = true
+	scene.allow_bag = true
+	scene.allow_run = bool(context.get("can_run", true))
+	scene.final_choices = FINAL_CHOICES
+	if scene.command_menu != null:
+		scene.command_menu.confirm_run = false
+	var presenter: TBattlePresenter = scene.presenter
+	presenter.foe_name_key = &"BW2_BATTLE_WILD_NAME"
+	presenter.foe_appear_key = &"BW2_BATTLE_WILD_APPEARED"
+	presenter.foes_first = true
+	presenter.announce_end = false
+	if context.has("speed"):
+		presenter.speed = float(context["speed"])
+	presenter.custom_events = {
+		TBw2WildEngine.EVENT_BALL: _play_ball,
+		TBw2WildEngine.EVENT_RUN: _play_run,
+		TBw2WildEngine.EVENT_ITEM: _play_item,
+		TBw2WildEngine.EVENT_HEALED: _play_healed,
+		TBw2WildEngine.EVENT_CURED: _play_cured,
+		TBw2WildEngine.EVENT_REVIVED: _play_healed,
+		TBw2WildEngine.EVENT_EXP: _play_exp,
+		TBw2WildEngine.EVENT_LEVEL: _play_level,
+		TBw2WildEngine.EVENT_LEARN: _play_learn,
+		TBw2WildEngine.EVENT_NO_LEARN: _play_no_learn,
+	}
+	scene.bag_requested.connect(_on_bag)
+	scene.run_requested.connect(_on_run)
+
+
+func _text(key: StringName, values: Dictionary = {}) -> String:
+	return str(TranslationServer.translate(key)).format(values)
+
+
+func _say(key: StringName, values: Dictionary = {}) -> void:
+	await scene.presenter.say(_text(key, values))
+
+
+func _item_name(id: String) -> String:
+	var item: TItem = TItems.item(StringName(id))
+	return item.display_name() if item != null else id
+
+
+func _play_ball(event: TBattleEvent) -> void:
+	var presenter: TBattlePresenter = scene.presenter
+	await _say(&"BW2_BATTLE_USED_ITEM", {"player": player_name(), "item": _item_name(event.arg(1))})
+	var shakes: int = int(event.arg(2, "0"))
+	var is_caught: bool = event.arg(3) == "1"
+	var slot: TBattleSlot = scene.slot_for(TBattleState.position_of(event.actor))
+	if slot != null and slot.hp_box != null and is_caught:
+		slot.hp_box.visible = false
+	if slot != null:
+		await scene.presenter.effects.throw_ball(slot, shakes, is_caught)
+	if not is_caught:
+		await _say(BALL_MESSAGES[clampi(shakes, 0, BALL_MESSAGES.size() - 1)])
+		return
+	var mon: TBattleState.Mon = presenter.state.mon_of(event.actor)
+	await _say(&"BW2_BATTLE_GOTCHA", {"pokemon": mon.name if mon != null else event.actor_name()})
+
+
+func _play_run(event: TBattleEvent) -> void:
+	if event.arg(1) == TBw2Escape.RESULT_FAILED:
+		await _say(&"BW2_BATTLE_COULDNT_ESCAPE")
+		return
+	if event.arg(2) == "item":
+		await _say(&"BW2_BATTLE_FLED_USING", {"pokemon": scene.presenter.name_of(event.actor), "item": _item_name(event.arg(3))})
+		return
+	await _say(&"BW2_BATTLE_GOT_AWAY")
+
+
+func _play_item(event: TBattleEvent) -> void:
+	await _say(&"BW2_BATTLE_USED_ITEM", {"player": player_name(), "item": _item_name(event.arg(1))})
+
+
+func _play_healed(event: TBattleEvent) -> void:
+	await _set_condition(event.actor, event.arg(1))
+	await _say(&"BW2_BATTLE_HP_RESTORED", {"pokemon": scene.presenter.name_of(event.actor)})
+
+
+func _play_cured(event: TBattleEvent) -> void:
+	var mon: TBattleState.Mon = scene.presenter.state.mon_of(event.actor)
+	if mon != null:
+		mon.status = ""
+		_refresh(event.actor)
+	await _say(CURE_MESSAGES.get(event.arg(1), &"BW2_BATTLE_CURED_POISON"), {"pokemon": scene.presenter.name_of(event.actor)})
+
+
+func _play_exp(event: TBattleEvent) -> void:
+	var key: StringName = &"BW2_BATTLE_GAINED_BOOSTED_EXP" if event.arg(2) == "1" else &"BW2_BATTLE_GAINED_EXP"
+	await _say(key, {"pokemon": scene.presenter.name_of(event.actor), "amount": int(event.arg(1))})
+
+
+func _play_level(event: TBattleEvent) -> void:
+	var mon: TBattleState.Mon = scene.presenter.state.mon_of(event.actor)
+	if mon != null:
+		mon.level = int(event.arg(1))
+		mon.set_condition(event.arg(2) + (" " + mon.status if not mon.status.is_empty() else ""))
+		_refresh(event.actor)
+		var slot: TBattleSlot = scene.slot_for(TBattleState.position_of(event.actor))
+		if slot != null and slot.hp_box != null and slot.mon == mon:
+			await slot.hp_box.set_hp(mon.hp, mon.max_hp, 0.0)
+	await _say(&"BW2_BATTLE_GREW_LEVEL", {"pokemon": scene.presenter.name_of(event.actor), "level": int(event.arg(1))})
+
+
+func _play_learn(event: TBattleEvent) -> void:
+	await _say(&"BW2_BATTLE_LEARNED", {"pokemon": scene.presenter.name_of(event.actor), "move": event.arg(1)})
+
+
+func _play_no_learn(event: TBattleEvent) -> void:
+	var values: Dictionary = {"pokemon": scene.presenter.name_of(event.actor), "move": event.arg(1)}
+	await _say(&"BW2_BATTLE_WANTS_TO_LEARN", values)
+	await _say(&"BW2_BATTLE_DID_NOT_LEARN", values)
+
+
+func _set_condition(ident: String, condition: String) -> void:
+	var mon: TBattleState.Mon = scene.presenter.state.mon_of(ident)
+	if mon == null:
+		return
+	var status: String = mon.status
+	mon.set_condition(condition + (" " + status if not status.is_empty() else ""))
+	_refresh(ident)
+	var slot: TBattleSlot = scene.slot_for(TBattleState.position_of(ident))
+	if slot != null and slot.hp_box != null and slot.mon == mon:
+		await slot.hp_box.set_hp(mon.hp, mon.max_hp, scene.presenter.hp_time / scene.presenter.speed if scene.presenter.speed > 0.0 else 0.0)
+
+
+func _refresh(ident: String) -> void:
+	var mon: TBattleState.Mon = scene.presenter.state.mon_of(ident)
+	var slot: TBattleSlot = scene.slot_for(TBattleState.position_of(ident))
+	if mon != null and slot != null and slot.hp_box != null and slot.mon == mon:
+		slot.hp_box.refresh(mon)
+
+
+## Run: refused at once when the battle does not allow it or the Pokémon is trapped (without a
+## Smoke Ball or Run Away), as `BattleClient_ActionSelectEscape`; otherwise the engine rolls it.
+func _on_run(slot: int) -> void:
+	var request: TBattleRequest = scene.request
+	if not bool(context.get("can_run", true)):
+		await _say(&"BW2_BATTLE_NO_RUNNING")
+		scene.reopen_command()
+		return
+	if request != null and slot < request.active.size() and request.active[slot].trapped:
+		var member: TBattleRequest.TeamMember = request.team[slot] if slot < request.team.size() else null
+		var sure: String = TBw2Escape.sure(member.item if member != null else "", member.ability if member != null else "")
+		if sure.is_empty():
+			await _say(&"BW2_BATTLE_CANT_ESCAPE")
+			scene.reopen_command()
+			return
+	scene.commit_action(TBw2WildEngine.RUN_CHOICE)
+
+
+## Bag: the bag screen in choose mode; a Ball is thrown, a medicine asks for a Pokémon, anything
+## else cannot be used now.
+func _on_bag(_slot: int) -> void:
+	var bag_screen: TGameScreen = screen.open(BAG_SCREEN, {"mode": "choose", "pockets": BAG_POCKETS, "prompt": "BW2_BATTLE_BAG_PROMPT"})
+	if bag_screen == null:
+		scene.reopen_command()
+		return
+	var chosen: Variant = await bag_screen.closed
+	await _tree.process_frame
+	if chosen == null:
+		scene.reopen_command()
+		return
+	var choice: String = await use_item(String(chosen))
+	if choice.is_empty():
+		scene.reopen_command()
+		return
+	scene.commit_action(choice)
+
+
+## The choice for using `item_id` from the bag now, after asking what it needs; "" when it cannot
+## be used (the reason was said). The item leaves the bag here.
+func use_item(item_id: String) -> String:
+	var item: TItem = TItems.item(StringName(item_id))
+	if item == null:
+		return ""
+	var bag: TBag = TBag.current()
+	if item.tags.has(TBw2Items.TAG_BALL):
+		var refusal: StringName = ball_refusal()
+		if refusal != &"":
+			await _say(refusal)
+			return ""
+		bag.remove(StringName(item_id))
+		return "%s %s" % [TBw2WildEngine.BALL_CHOICE, item_id]
+	if item.field_effect == TBw2Items.EFFECT_MEDICINE:
+		var position: int = await _choose_member(item)
+		if position < 0:
+			return ""
+		bag.remove(StringName(item_id))
+		return "%s %s %d" % [TBw2WildEngine.ITEM_CHOICE, item_id, position + 1]
+	await _say(&"BW2_BATTLE_BAG_NOT_NOW")
+	return ""
+
+
+## Why a Ball cannot be thrown now (`BtlvCore_StartItemSelect`, `BBagMain_CheckUse`), or &"".
+func ball_refusal() -> StringName:
+	if TParty.current().is_full() and TPokemonBoxes.shared().is_full():
+		return &"BW2_BATTLE_BALL_NO_ROOM"
+	var standing: int = 0
+	var state: TBattleState = scene.presenter.state
+	for position: String in state.active:
+		var mon: TBattleState.Mon = state.active[position]
+		if mon != null and not state.is_own(mon.side) and not mon.fainted:
+			standing += 1
+	if standing > 1:
+		return TBw2WildEngine.REJECT_TWO_TARGETS
+	return &""
+
+
+## Asks for the party member a medicine is used on; returns its position in the battle team, or -1.
+func _choose_member(item: TItem) -> int:
+	_sync_party()
+	var chooser: TGameScreen = screen.open(PARTY_SCREEN, {"mode": "choose", "prompt": TBw2ItemEffects.KEY_PROMPT,
+		"validate": medicine_reason.bind(item)})
+	if chooser == null:
+		return -1
+	var chosen: Variant = await chooser.closed
+	await _tree.process_frame
+	if not chosen is int:
+		return -1
+	return built.indices.find(int(chosen))
+
+
+## The reason (a translation key) `item` would do nothing for `pokemon`, or "".
+func medicine_reason(pokemon: TPokemon, index: int, item: TItem) -> String:
+	if not built.indices.has(index) or pokemon == null:
+		return String(TBw2WildEngine.REJECT_NO_EFFECT)
+	var copy: TPokemon = pokemon.duplicate_pokemon()
+	return "" if not TBw2ItemEffects.apply(copy, item.effect_params).is_empty() else String(TBw2WildEngine.REJECT_NO_EFFECT)
+
+
+## The party's HP, status and PP as the battle has them now (from the player's last request).
+func _sync_party() -> void:
+	if client != null and client.last_request != null:
+		TParty.current().apply_battle_request(client.last_request, built.indices)
+
+
+func _wait_thread() -> void:
+	var waited: int = 0
+	while session != null and session.has_thread() and waited < 600:
+		await _tree.process_frame
+		waited += 1
+
+
+func _after_battle() -> void:
+	var result: String = engine.outcome
+	apply_results()
+	match result:
+		TBw2WildEngine.OUTCOME_CAUGHT:
+			await _take_caught()
+			await _leave(CAUGHT)
+		TBw2WildEngine.OUTCOME_RAN:
+			await _leave(RAN)
+		TBw2WildEngine.OUTCOME_LOST:
+			await _black_out()
+		_:
+			await _leave(WON)
+
+
+## Writes the battle's results to the party: HP, status, PP, held items, experience, EVs, level and
+## the moves learned (`BattleMon_WriteToSrc`).
+func apply_results() -> void:
+	var party: TParty = TParty.current()
+	for position: int in mini(built.indices.size(), engine.results.size()):
+		var pokemon: TPokemon = party.at(built.indices[position])
+		if pokemon == null:
+			continue
+		var record: Dictionary = engine.results[position]
+		if int(record.get("gained", 0)) > 0:
+			pokemon.level = clampi(int(record.get("level", pokemon.level)), 1, TPokemon.MAX_LEVEL)
+			pokemon.experience = int(record.get("experience", pokemon.experience))
+			var evs: Dictionary = record.get("evs", {})
+			for stat: String in TPokemon.STATS:
+				pokemon.evs[stat] = clampi(int(evs.get(stat, pokemon.evs[stat])), 0, TPokemon.MAX_EV)
+		for move_id: Variant in record.get("learned", []):
+			pokemon.learn_move(String(move_id))
+		var ids: Array = record.get("pp_moves", [])
+		var pp: Array = record.get("pp", [])
+		for i: int in mini(ids.size(), pp.size()):
+			var index: int = pokemon.moves.find(String(ids[i]))
+			if index >= 0 and index < pokemon.move_pp.size():
+				pokemon.move_pp[index] = clampi(int(pp[i]), 0, pokemon.move_max_pp(index))
+		pokemon.hp = 0 if bool(record.get("fainted", false)) else clampi(int(record.get("hp", pokemon.hp)), 0, pokemon.max_hp())
+		pokemon.status = "" if pokemon.hp == 0 else String(record.get("status", ""))
+		if not bool(record.get("item_knocked_off", false)):
+			pokemon.item = String(record.get("item", pokemon.item))
+	party.changed.emit()
+
+
+## The caught Pokémon as the player keeps it: the wild one with its HP, status and PP from the
+## battle, the Ball, the player as trainer and today's date.
+func caught_from_battle() -> TPokemon:
+	var data: Dictionary = engine.caught
+	var index: int = int(data.get("index", 0))
+	if index < 0 or index >= wild.size():
+		return null
+	var pokemon: TPokemon = wild[index].duplicate_pokemon()
+	pokemon.hp = clampi(int(data.get("hp", pokemon.hp)), 0, pokemon.max_hp())
+	pokemon.status = String(data.get("status", ""))
+	var ids: Array = data.get("pp_moves", [])
+	var pp: Array = data.get("pp", [])
+	for i: int in mini(ids.size(), pp.size()):
+		var move_index: int = pokemon.moves.find(String(ids[i]))
+		if move_index >= 0 and move_index < pokemon.move_pp.size():
+			pokemon.move_pp[move_index] = clampi(int(pp[i]), 0, pokemon.move_max_pp(move_index))
+	pokemon.ball = String(data.get("ball", "pokeball"))
+	pokemon.ot_name = player_name()
+	pokemon.met_level = pokemon.level
+	pokemon.met_date = Time.get_date_string_from_system()
+	if map != null and is_instance_valid(map):
+		pokemon.met_location = String(map.get_properties().place_name_key)
+	match pokemon.ball:
+		"healball":
+			pokemon.heal()
+		"friendball":
+			pokemon.friendship = 200
+	return pokemon
+
+
+func _take_caught() -> void:
+	caught_pokemon = caught_from_battle()
+	if caught_pokemon == null:
+		return
+	var party: TParty = TParty.current()
+	var ask: String = _text(&"BW2_BATTLE_ASK_NICKNAME", {"pokemon": caught_pokemon.species_name()})
+	scene.presenter.messages.append(ask)
+	var given: Variant = nickname_answer if not nickname_answer.is_empty() else null
+	if interactive and await TMessage.ask(_tree, ask):
+		var input: TGameScreen = TBw2NameInput.ask_nickname(_tree, caught_pokemon)
+		if input != null:
+			given = await input.closed
+		await _tree.process_frame
+	if given is String and not String(given).is_empty() and String(given) != caught_pokemon.species_name():
+		caught_pokemon.nickname = String(given)
+	if party.add(caught_pokemon):
+		caught_box = -1
+		party.changed.emit()
+		return
+	var boxes: TPokemonBoxes = TPokemonBoxes.shared()
+	caught_box = boxes.deposit(caught_pokemon)
+	if caught_box >= 0:
+		var told: String = _text(&"BW2_BATTLE_SENT_TO_BOX", {"pokemon": caught_pokemon.display_name(), "box": boxes.box_name(caught_box)})
+		scene.presenter.messages.append(told)
+		if interactive:
+			await TMessage.show(_tree, told)
+
+
+## `BattleClient_ExitWildBattleLose` then `EventBattleLose`: out of Pokémon, the money dropped, the
+## blackout; the screen goes black, the party is healed and the player wakes at the last heal point.
+func _black_out() -> void:
+	var name: String = player_name()
+	var bag: TBag = TBag.current()
+	var highest: int = 1
+	for pokemon: TPokemon in TParty.current().members:
+		highest = maxi(highest, pokemon.level)
+	money_lost = lost_money(badge_count(), highest, bag.money)
+	await _say(&"BW2_BATTLE_OUT_OF_POKEMON", {"player": name})
+	if money_lost > 0:
+		bag.spend(money_lost)
+		await _say(&"BW2_BATTLE_DROPPED_MONEY", {"player": name, "money": money_lost})
+	await _say(&"BW2_BATTLE_BLACKED_OUT", {"player": name})
+	await screen.fade_to(1.0)
+	TParty.current().heal_all()
+	TParty.current().changed.emit()
+	var told: String = _text(&"BW2_BATTLE_SCURRIED", {"player": name})
+	scene.presenter.messages.append(told)
+	if interactive:
+		await TMessage.show(_tree, told)
+	await _warp_to_heal_point()
+	await _leave(BLACKED_OUT, false)
+
+
+func _warp_to_heal_point() -> void:
+	var path: String = TBw2HealPoint.map_path()
+	var cell: Vector2i = TBw2HealPoint.cell()
+	var facing: int = TBw2HealPoint.facing()
+	if path.is_empty() or not ResourceLoader.exists(path):
+		if map == null or not is_instance_valid(map) or player == null or player.actor == null:
+			return
+		path = map.scene_path()
+		cell = player.actor.cell
+		facing = player.actor.facing
+	if not TMapTravel.change_scenes:
+		map = null
+		return
+	TMapTravel.connection = {"map": path, "cell": cell, "facing": facing}
+	map = null
+	_tree.change_scene_to_file(path)
+	await _tree.process_frame
+	await _tree.process_frame
+
+
+## Fades out, closes the screen, gives back the field and ends.
+func _leave(result: StringName, fade_out: bool = true) -> void:
+	if scene != null and is_instance_valid(scene):
+		messages = scene.presenter.messages.duplicate()
+	if screen != null and is_instance_valid(screen):
+		if fade_out:
+			await screen.fade_to(1.0)
+		if scene != null and scene.presenter != null:
+			scene.presenter.effects.clear_ball()
+		screen.close()
+	screen = null
+	scene = null
+	_restore_field()
+	if session != null:
+		session.close()
+	end(result)
+
+
+func _restore_field() -> void:
+	if map != null and is_instance_valid(map):
+		map.auto_tick = _map_ticked
+	if _music_before != null and _tree != null:
+		TMapMusic.play(_tree, _music_before)
 
 
 func end(result: StringName) -> void:
+	if _ended:
+		return
+	_ended = true
 	outcome = result
 	if active == self:
 		active = null
