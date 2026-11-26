@@ -22,5 +22,6 @@ func _run() -> void:
 		await process_frame
 	print("window %s content %s scale %s" % [root.size, host.content_rect(), host.content_scale])
 	DirAccess.make_dir_recursive_absolute(out.get_base_dir())
+	RenderingServer.force_draw()
 	root.get_texture().get_image().save_png(out)
 	quit()
