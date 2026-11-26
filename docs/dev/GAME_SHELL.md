@@ -104,6 +104,10 @@ colour, outline and shadow from the theme or a `LabelSettings` like any other:
   screen pixel); screens are 640x360 with DS art at 2x, so the 2x sizes are the usual ones.
 - Their import settings turn off antialiasing, hinting and subpixel positioning, so they stay
   sharp. Keep that when adding a font.
+- `power_green_narrow.ttf` and `power_green_small.ttf` draw the lowercase "m" like "n" and "w"
+  like "u" (it is how the files are drawn, at every size and with any hinting): use them only
+  for capitals and digits (the options screen, "Lv." and HP numbers). Text with lowercase
+  letters uses `power_clear.ttf` or `power_green.ttf`.
 - A shadow is a `LabelSettings` shadow (offset of one font pixel: 2 at 2x), not a second label.
 - Black 2 / White 2's own fonts were extracted first as bitmap fonts whose glyphs are stored in
   key colours (letter red, shadow green) and need a shader to be painted; the user found them
