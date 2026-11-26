@@ -67,7 +67,12 @@ godot --path my_game -- --join=127.0.0.1 --name=Friend
 ```
 
 The first window hosts, the second joins it. `--host=48000` and `--join=address:48000` pick another
-port. This is meant for testing; the menus of your game (or of Tessera) call the same functions.
+port. `--look=res://...` dresses that window's player in another character sheet and shows it to the
+others; in a Pokémon project the second player can be Rosa:
+
+```
+godot --path my_game -- --join=127.0.0.1 --name=Rosa --look=res://assets/bw2/characters/rosa.png
+``` This is meant for testing; the menus of your game (or of Tessera) call the same functions.
 
 ## Playing on the same network (LAN)
 

@@ -265,7 +265,7 @@
 - [ ] **M3-19 Gym scripting sample** `bw2` `MUST`: leader battle, badge, TM gift, gym guide; a puzzle kit comes later (M6-13).
   - bw2: `src/ov036/scrcmd_gym.c`; gym overlays ov091–101 for reference · Nova: unmerged gym branch · deps: M3-03, M3-10 · area: data/tools (template) · size: S
   - test: the template's sample gym is beatable headless with a scripted input run.
-- [ ] **M3-20 Field moves** `bw2` `MUST`: Cut tree, Strength boulder (pushable actor), Surf (start from a facing water tile; uses Tessera `swimming` and `LEAVE_WATER`), Waterfall, Dive (map change). Requirements (badge/flag) are configurable.
+- [ ] **M3-20 Field moves** `bw2` `MUST`: Cut tree, Strength boulder (pushable actor), Surf (start from a facing water tile; uses Tessera `swimming` and `LEAVE_WATER`; field Surf done, see `docs/dev/SURF.md`), Waterfall, Dive (map change). Requirements (badge/flag) are configurable.
   - bw2: `src/ov012/hm_event.c` (`CalcPlayerActionPossibilities`, `CheckAllowHMEvent`, `EventCutCall_*`), `src/ov033/scrcmd_field_move.c`, `src/ov036/fldeff_cut.c`, `fldeff_rock_smash.c`, `fldeff_surf_pokemon.c`, `include/field/field_surf.h`, `src/ov033/event_dive.c`, `EventMapChangeDiveIn_Create` · Nova: Surf without the requirement (MVP.md item 13 pending) · deps: M2-05, M1-06, TCollision custom results · area: core, nodes · size: L
   - test: action-possibility list equals `CalcPlayerActionPossibilities` for fixture states; boulders replicate through the host in multiplayer.
 - [ ] **M3-21 Trainers and items in multiplayer** `rpg`+`bw2` `MUST`: per-player defeated flags and picked-up items; a trainer busy with one player waits for the others.

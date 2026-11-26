@@ -34,3 +34,12 @@ row 7      right stand  right run A     right run B
 - Transparent pixels are transparent; there is no key color.
 
 An object that does not walk (a Poké Ball, a sign with a picture) can use the same frame in every cell.
+
+## Surfing sheet
+
+A character that surfs wears a second sheet with the same layout and only the 4 walking rows (one
+frame per direction is enough: repeat it in the 3 columns). Name it like the walking sheet plus
+`_surf` and put it beside it (`nate.png` and `nate_surf.png`), or set **Surf Sheet** on the character.
+Without one, the character surfs in its walking sheet. What it rides on is **Surf Mount**: 3 square
+frames side by side (down, up, left; right is left flipped); Pokémon projects give everyone the
+Pokémon of Black 2 and White 2. See `SURF.md`.

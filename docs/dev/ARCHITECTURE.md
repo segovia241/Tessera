@@ -40,6 +40,7 @@ Godot editor.
 | `addons/tessera_runtime/maps/` | Map data resources: `TMapProperties` (.tres per map: name, music, weather, rules, connections), `TMapConnection`, `TMapMusic` (map music player), `TMapTravel` (fade, scene change, arrival at a warp, arrival events), `TWarp`/`TMapWarps` (the warps of a map), `TDataTiles` (the data tile set of the Collision and Behavior layers) | yes |
 | `addons/tessera_runtime/followers/` | The line that walks behind a player: `TFollowers` (companion, module sources, surf, connections, remote players), `TFollowersSection` (save), `TFollowersScript` (`actorpair*` commands) | yes |
 | `addons/tessera_runtime/save/` | Save slots: `TSave`, `TSaveSection`, `TGameState` (flags, vars, play time, location), `TSaveFile` | yes |
+| `addons/tessera_runtime/field/` | Field moves on the map: `TSurf` (start Surf, the module's asker, debug placement; `docs/dev/SURF.md`) | yes |
 | `addons/tessera_runtime/nodes/` | Scene nodes that wrap the core: `TesseraMap`, `TesseraActor`, `TesseraPlayer`, `TesseraNetwork` | yes |
 | `addons/tessera_runtime/screens/` | Game screens: `TGameScreen`, `TGameScreens` (stack and scene registry), `TGameBoot`, `TStartMenu`; one folder per screen | yes |
 | `addons/tessera_runtime/settings/`, `audio/` | The player's options (`TSettings`) and the audio buses (`TAudio`) | yes |
@@ -65,6 +66,7 @@ addons/tessera_runtime/
   net/transport/   transport base, ENet, WebRTC, loopback, invite codes, signaling, port mappers
   maps/            TMapProperties, TMapConnection, TMapMusic
   save/            TSave, TSaveSection, TGameState, TSaveFile
+  field/           field moves: TSurf
   nodes/           scene nodes: TesseraMap, TesseraActor, TesseraPlayer, TesseraNetwork
   ui/              in-game menus, name tags, controller diagram, runtime theme, HD world view
 addons/tessera_pokebw2/  optional pokebw2 module runtime (maps/: TBw2MapProperties)
@@ -152,6 +154,19 @@ remote player; false for NPCs), `follower` (walks behind a leader, see `TFollow`
 `components`, `is_moving()`, `pixel` (top-left of the anchor cell plus motion offset),
 `jump_offset`, current `motion`, `motion_frame`, `motion_from`, `motion_to`. Occupies `cell` and
 `previous_cell` while a step is in progress.
+
+### Surf (`field/t_surf.gd`, `TesseraActor`)
+`TSurf` (static): `set_asker(callable)` / `asker()` (a module's `asker.call(player)` runs when
+interact finds nobody and the player faces surfable water), `water_ahead(world, actor) -> Vector2i`,
+`faces_water`, `on_interact(player)`, `start(player) -> bool` (coroutine: mount on the water,
+`WAIT_TICKS`, the `HOP`), `is_busy`, `place_on_water`, `place_on_land`, `nearest(world, actor,
+water)`. The surfing state is `TActor.swimming` (replicated by the network); every `TesseraActor`
+reports a change of it through `set_surfing(on)` / `surfing_changed` and draws it: exports
+`surf_sheet` (empty: the `<sheet>_surf.png` beside the sheet, `surf_sheet_beside`) and `surf_mount`
+(empty: static `default_surf_mount`, which modules set), `resolved_surf_sheet()`,
+`resolved_surf_mount()`, `is_riding()`, `surf_bob_pixels()`, `show_surf_mount_at(cell)`,
+`clear_surf_mount()`, `is_surf_mount_shown()`. `TesseraNetwork.wear(path)` (and `--look=`) dresses
+the local player in a sheet and sends it as the appearance. Details: `docs/dev/SURF.md`.
 
 ### `TController` (`core/t_controller.gd`), `TActorComponent` (`core/t_actor_component.gd`)
 `TController.update(world, actor)` runs once per tick before the actor's motion advances.

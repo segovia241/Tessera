@@ -151,7 +151,11 @@ B2W2 information available to modules.
   (two cells away) is not blocked, out of bounds or occupied. Deviation from pokeemerald and B2W2:
   neither checks the landing cell; Tessera does because peers can stand there in multiplayer. A
   swimmer never jumps ledges (B2W2's surf commands have no jump).
-- `LEAVE_WATER` when a swimming actor faces land whose only problem is the water/land change.
+- `LEAVE_WATER` when a swimming actor faces land whose only problem is the water/land change, the
+  land is at the swimmer's elevation or at 3 (`can_land_at`, Emerald's `CanStopSurfing`) and nobody
+  stands there at the land's level. Emerald puts water at elevation 1 and land at 3, so hopping in
+  (`check_step(HOP)`) likewise accepts water at another elevation from an actor at 3
+  (`can_enter_water_at`) and checks characters at the water's level. Field Surf: `docs/dev/SURF.md`.
 
 `check_step(actor, dir, speed)` validates any motion: in-place motions always pass; `JUMP_FAR`
 needs `LEDGE_JUMP`; `HOP` needs `LEAVE_WATER` or a free water cell (entering water); walking speeds
