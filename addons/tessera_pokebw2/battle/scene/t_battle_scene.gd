@@ -107,6 +107,8 @@ func bind(value: TBattleClient) -> void:
 	client.ended.connect(_on_ended)
 	client.partner_waiting_changed.connect(_on_partner_waiting)
 	presenter.reset(client.side)
+	if client.is_partner():
+		presenter.team_sides.append(client.side)
 	set_layout(_per_side_of(client.format))
 	for slot: TBattleSlot in _slots.values():
 		slot.clear()

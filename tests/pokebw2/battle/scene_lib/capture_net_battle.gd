@@ -208,7 +208,7 @@ func _play() -> void:
 		driver.perform(choice if not choice.is_empty() else "default")
 		if _partners:
 			print("[net-choice] %s seat=%s kind=%d slots=%s own=%d choice=%s" % [_role, _client.seat, asked.kind, str(Array(asked.slots)), 1 if _own_only(asked, choice) else 0, choice])
-			if not waiting_shot and _scene.is_waiting_for_partner():
+			if not waiting_shot and turn >= 1 and _scene.is_waiting_for_partner():
 				waiting_shot = true
 				await _shot("waiting")
 		turn += 1

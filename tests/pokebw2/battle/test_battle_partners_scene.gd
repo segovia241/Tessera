@@ -97,6 +97,7 @@ func run() -> void:
 	await process_frame
 	var orphans_before: int = int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
 	await _test_reduced_requests()
+	await _test_team_win()
 	await _test_hot_seat_order()
 	await _test_real_split()
 	await _test_real_hot_seat()
@@ -105,6 +106,32 @@ func run() -> void:
 	check_eq(TShowdownEngine.open_battles(), 0, "no battle is left open")
 	var orphans_after: int = int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
 	check_eq(orphans_after, orphans_before, "no orphan nodes after freeing every scene")
+
+
+func _win_message(client: TBattleClient, winner: String) -> String:
+	var rig: Rig = _rig()
+	rig.scene.bind(client)
+	var events: Array[TBattleEvent] = []
+	for text: String in ["|player|p1|Nate & Rosa||", "|player|p2|Colress||", "|win|" + winner]:
+		events.append(TBattleEvent.parse(text))
+	client.events_received.emit(events)
+	await _frames(4)
+	var shown: String = rig.scene.presenter.messages[-1] if not rig.scene.presenter.messages.is_empty() else ""
+	await _free(rig)
+	return shown
+
+
+func _test_team_win() -> void:
+	var locale: String = TranslationServer.get_locale()
+	TranslationServer.set_locale("es")
+	check_eq(await _win_message(FakeClient.new("p1a", 0), "Nate & Rosa"), "¡Nate y Rosa ganaron el combate!", "team win: plural verb and the translated connector")
+	check_eq(await _win_message(FakeClient.new("p1b", 1), "Colress"), "¡Colress ganó el combate!", "team win: the computer's win stays singular")
+	var single: TBattleClient = FakeClient.new("p1", 0)
+	single.slots = PackedInt32Array()
+	check_eq(await _win_message(single, "Nate & Rosa"), "¡Nate & Rosa ganó el combate!", "team win: a 1v1 player whose name has '&' keeps its name")
+	TranslationServer.set_locale("en")
+	check_eq(await _win_message(FakeClient.new("p1a", 0), "Nate & Rosa"), "Nate & Rosa won the battle!", "team win: English")
+	TranslationServer.set_locale(locale)
 
 
 func _rig() -> Rig:

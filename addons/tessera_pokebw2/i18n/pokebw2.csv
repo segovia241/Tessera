@@ -199,3 +199,5 @@ BATTLE_WAITING_PARTNER,Waiting for your partner…,Esperando a tu compañero…
 BATTLE_PARTY_PARTNER,Partner's,De tu compañero
 BATTLE_PARTNER_LEFT,Your partner left; the computer plays their Pokémon.,Tu compañero se ha ido; el ordenador dirige sus Pokémon.
 BATTLE_REJECT_MECHANIC_TAKEN,Your partner is already using that this turn.,Tu compañero ya lo usa en este turno.
+BATTLE_MSG_WIN_TEAM,{trainer} won the battle!,¡{trainer} ganaron el combate!
+BATTLE_TEAM_NAMES,{a} & {b},{a} y {b}

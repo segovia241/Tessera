@@ -20,6 +20,9 @@ signal layout_needed(per_side: int)
 signal animation_started(move_id: String)
 signal animation_finished(move_id: String)
 
+## How `TBattleSetup` joins the two partners' names into the side's player name.
+const TEAM_JOINER: String = " & "
+
 @export var scene: TBattleScene
 @export var effects: TBattleEffects
 @export var camera: TBattleCamera
@@ -39,6 +42,8 @@ signal animation_finished(move_id: String)
 
 var state: TBattleState = TBattleState.new()
 var messages: PackedStringArray = PackedStringArray()
+## Sides played by two partners (set by the scene): their win message is the plural one.
+var team_sides: PackedStringArray = PackedStringArray()
 
 var _queue: Array[TBattleEvent] = []
 var _head: int = 0
@@ -59,6 +64,7 @@ func _ready() -> void:
 
 func reset(viewer: String) -> void:
 	state = TBattleState.new(viewer)
+	team_sides.clear()
 	messages.clear()
 	_queue.clear()
 	_head = 0
@@ -272,7 +278,11 @@ func play(event: TBattleEvent) -> void:
 			turn_started.emit(state.turn)
 		"win":
 			state.apply(event)
-			await say(_text(&"BATTLE_MSG_WIN", {"trainer": event.arg(0)}))
+			var winner_side: String = state.players.find_key(event.arg(0)) if state.players.values().has(event.arg(0)) else ""
+			if team_sides.has(winner_side):
+				await say(_text(&"BATTLE_MSG_WIN_TEAM", {"trainer": team_name(event.arg(0))}))
+			else:
+				await say(_text(&"BATTLE_MSG_WIN", {"trainer": event.arg(0)}))
 		"tie":
 			state.apply(event)
 			await say(_text(&"BATTLE_MSG_TIE", {}))
@@ -608,6 +618,15 @@ func name_of(ident: String) -> String:
 	if state.is_own(ident.substr(0, 2)):
 		return name
 	return tr(&"BATTLE_FOE_NAME").format({"name": name})
+
+
+## A shared side's player name ("Nate & Rosa", as Showdown has it) with the translated connector
+## (`BATTLE_TEAM_NAMES`: "Nate y Rosa").
+func team_name(player: String) -> String:
+	var names: PackedStringArray = player.split(TEAM_JOINER)
+	if names.size() != 2:
+		return player
+	return _text(&"BATTLE_TEAM_NAMES", {"a": names[0], "b": names[1]})
 
 
 func trainer_name(side: String) -> String:

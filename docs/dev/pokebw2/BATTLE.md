@@ -155,6 +155,9 @@ the `side_*` / `waiting_changed` signals carry the seat id. A side with partners
   whether the seat's partner still owes a choice; local clients get it from the session's waiting
   state, network clients from `MSG_PARTNER_WAITING`. The scene shows "waiting for your partner"
   only while it is true, else the usual waiting text.
+- **Team win**: Showdown's player name of a shared side stays "Nate & Rosa"; a scene bound to a
+  partner seat shows its side's win as `BATTLE_MSG_WIN_TEAM` (plural verb) with the names joined by
+  `BATTLE_TEAM_NAMES` ("Nate y Rosa"), via `TBattlePresenter.team_sides` / `team_name()`.
 
 `TBattleRandomAI.new(seed, move_chance = 0.9, mechanics_chance = 0.0)` follows Showdown's random
 player: a usable move (with a foe target in doubles, `-ally` for `adjacentAlly`), sometimes a switch
