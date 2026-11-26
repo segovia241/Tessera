@@ -98,7 +98,7 @@ func validate_size(size: Vector2i) -> String:
 	return ""
 
 
-func create_project(project_name: String, parent_dir: String, overlays: Array = [], size: Vector2i = Vector2i.ZERO) -> Dictionary:
+func create_project(project_name: String, parent_dir: String, overlays: Array = [], size: Vector2i = Vector2i.ZERO, screens: Dictionary = {}, art: PackedStringArray = PackedStringArray()) -> Dictionary:
 	last_error = validate_name(project_name)
 	if last_error.is_empty():
 		last_error = validate_destination(project_name, parent_dir)
@@ -124,6 +124,8 @@ func create_project(project_name: String, parent_dir: String, overlays: Array = 
 	err = write_project_name(dest.path_join("project.godot"), project_name.strip_edges())
 	if err == OK and size != Vector2i.ZERO:
 		err = write_project_size(dest.path_join("project.godot"), size)
+	if err == OK:
+		TScreenEject.eject(dest, TScreenEject.screens_for(screens), art)
 	if err != OK:
 		last_error = tr("APP_ERR_WRITE_PROJECT").format({"error": error_string(err)})
 		_discard_partial(dest, created)

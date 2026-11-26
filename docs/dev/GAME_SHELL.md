@@ -116,6 +116,27 @@ when the code searches both `res://assets/...` and `res://templates/<module>/ass
   failing on any error (a missing image shows as "Resource file not found"). Run it after adding a
   screen.
 
+## The game owns its screens
+
+Screens are final systems, not samples, and a game redesigns them. So a project created by
+Tessera (or a demo project) gets its own copy of every screen: `TScreenEject` (`app/services/`)
+copies each screen's scene folder from the project's addons to `res://screens/<id>/`, with its
+scenes, resources and art, but without its scripts, which stay in the addon so the behaviour keeps
+coming from Tessera. Module art folders go to `res://screens/art/`. Inside the copies every path to
+a copied file points at the copy and the UIDs of the originals are dropped. The project setting
+`tessera/screens/<id>` makes the game open its copy. The game edits `res://screens/` freely;
+updating the addon never touches it.
+
+- Which screens: `TScreenEject.RUNTIME_SCREENS` (options, start_menu, message, name_input,
+  gender_select) and a module's `SCREENS` / `ART` in its `app/modules/<module>/module.gd`
+  (template and demos), the module's replacing the runtime's with the same id. The debug menu is
+  not copied.
+- **Adding a screen**: register it in its boot script AND add it to `RUNTIME_SCREENS` or the
+  module's `SCREENS`. `tests/app/test_screen_eject.gd` fails when a registered screen is missing
+  from them or points at another scene.
+- A screen's scene and its own parts live in one folder (that folder is what is copied); shared
+  components used by several screens (the Pokémon picture, theme resources) stay in the addon.
+
 ## Fonts
 
 Pixel fonts for Pokémon screens, in `addons/tessera_pokebw2/fonts/`. They are the TrueType fonts
