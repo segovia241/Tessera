@@ -15,6 +15,7 @@ removing an option never means editing the screen.
 | Display | Screen scale | Sharp pixels (whole-number scales) or fill the window |
 | Game | Text speed | Slow, mid, fast |
 | Game | Language | System, or any language your translations have |
+| Game | Pokémon following | None to 6 party Pokémon walking behind the player (`FOLLOWERS.md`). Only in Pokémon projects |
 | Battle | Battle scene, Battle style | Only in Pokémon projects |
 
 Changes apply at once and are saved for the player on that device (not inside a save slot).

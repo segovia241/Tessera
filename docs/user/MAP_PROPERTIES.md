@@ -31,14 +31,14 @@ Several maps can share one file, for example the floors of a building.
 | **Weather Fade Time** | Seconds the weather takes to change when you walk in from a connected map |
 | **Screen Effects** | Screen effects (colour, light) are drawn on this map |
 | **Allow Running** | The player may run here. Turned off, the run button does nothing on this map |
-| **Allow Followers** | A character following the player walks behind them here |
+| **Allow Followers** | Followers walk behind the player here: the companion and, in Pokémon projects, the party Pokémon. Off, nobody follows on this map (a persistent companion comes back on the next map) |
 | **Sound Effects** | Sounds of this map by name (`wall_hit`, `ledge`, `door`…), for your scripts and systems |
 | **Connections** | Neighbouring maps: which side (down, up, left, right), how many tiles they are shifted along that side, and the map scene |
 | **Custom** | Free values for your own scripts |
 
-Today the game uses **Music**, **Allow Running**, **Connections** and the place name fields. The
-other fields are stored for the systems that come next (weather effects, screen effects,
-followers).
+Today the game uses **Music**, **Allow Running**, **Allow Followers**, **Connections** and the
+place name fields. The other fields are stored for the systems that come next (weather effects,
+screen effects). Followers: `docs/user/FOLLOWERS.md`.
 
 ## The place name banner
 

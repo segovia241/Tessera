@@ -319,7 +319,7 @@
 - [ ] **M4-14 Escape Rope, Dig, Teleport** `bw2` `MUST`.
   - bw2: `src/ov035/event_mapchange.c` (`EventMapChangeEscapeRope_Create`, `EventMapChangeDig_Create`, `EventMapChangeTeleport_Create`) · Nova: Escape Rope in `itemuse_event`-like code · deps: M1-01 · area: core · size: S
   - test: last-entrance tracking equals BW2 rules.
-- [ ] **M4-15 Partner follower** `bw2` `NICE`: an NPC ally who walks behind the player and joins tag battles. BW2 has no Pokémon followers; those are a non-BW2 option (Q6).
+- [x] **M4-15 Partner follower** (done: `docs/dev/FOLLOWERS.md`; the tag battle itself waits for M4-01) `bw2` `NICE`: an NPC ally who walks behind the player and joins tag battles. BW2 has no Pokémon followers; those are a non-BW2 option (Q6).
   - bw2: `src/ov012/pair_sys.c` (`TryRespawnFollowActor`, `Scrcmd_PairSys_ActorPairSet`) · Nova: `addons/nova_rpg/rpg_followers.gd`, `docs/FOLLOWERS.md` · deps: M1-06, M4-04 · area: core, nodes · size: M
   - test: follower uses `previous_cell` of the leader; doesn't block peers in multiplayer.
 - [ ] **M4-16 Rails (off-grid paths)** `rpg` `EXTRA`: actors moving along curves (bridges, some caves), with rail warps.
@@ -579,7 +579,7 @@ Answers are deferred; the numbering is kept stable.
 3. **Script language.** Keep Poryscript-like text (Nova `.pks`), a Tessera-specific text DSL, or a visual event editor that compiles to the same VM? Mobile editing argues for visual plus text.
 4. **Field fidelity.** BW2's field is 3D and its logic tick rate needs checking against Tessera's 60 Hz. Is 2D only (no rails, approximate camera) acceptable for v1? Is a 3D field (Nova has one) ever in scope?
 5. **Battle animations.** Ship an animation system and editor (M4-19, XL), or only generic per-type/category effects that makers can replace?
-6. **Pokémon followers** (not in BW2): allow as a non-BW2 option?
+6. **Pokémon followers** (not in BW2): answered, yes: option `pokebw2/followers` (0..6, default 1), `docs/dev/FOLLOWERS.md`.
 7. **Clock.** Real clock for seasons/day periods (BW2) or an in-game clock option; protect against clock cheating?
 8. **Multiplayer trust.** Is co-op trusted (wild battles and progress client-side), or must there be a "competitive server" mode where the host validates everything (much larger scope)? Is there a dedicated server later?
 9. **Big data text.** Species/move/item names and descriptions in `game.csv` (thousands of keys) or per-language columns inside the data files?

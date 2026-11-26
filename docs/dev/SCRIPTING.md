@@ -133,6 +133,8 @@ No change was made to `TesseraMap` or `TesseraActor`: the three nodes hook onto 
 - A map whose events exist but that has no `TesseraMapScripts` gets one (added deferred by
   `TesseraEvent._ready`), with no script file: its events must name their file
   (`res://file.pks:Label`).
+- A character added while the map runs (a follower) gives its `TesseraEvent` to the map's scripts
+  itself (`TesseraMapScripts.add_event`), so talking to it works.
 - `removeobject` unregisters the actor node from the map (`unregister_actor_node`), hides it and
   sets its flag; `addobject` registers it again where it stands.
 

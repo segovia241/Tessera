@@ -15,7 +15,7 @@ every field of the normal map properties (`docs/user/MAP_PROPERTIES.md`) and the
 | **Encounter Table** | Id of the wild encounter table. Empty: no wild Pokémon |
 | **Battle Background** | Id of the battle background |
 | **Dive Map** / **Emerge Map** | The map reached by diving or surfacing here |
-| **Party Followers** | The party Pokémon and a companion follow the player here |
+| **Party Followers** | The party Pokémon follow the player here (the companion depends on **Allow Followers** only) |
 | **Evolution Flags** | Marks of this place for evolutions: `Magnetic`, `MossRock`, `IceRock` |
 | **Dynamax Zone** | Dynamax can be used here |
 | **Wild Encounters** | Walking in grass or water can start wild battles (off: only fishing) |

@@ -38,6 +38,7 @@ Godot editor.
 | `addons/tessera_runtime/net/sync/` | Multiplayer above the transport: `TNetSession`, `TNetWorldSync` (actor replication), `TNetCodec` | yes |
 | `addons/tessera_runtime/net/transport/` | Transports and what they need: `TNetTransport`, ENet, WebRTC, the in-memory loopback, invite codes, signaling, port mappers | yes |
 | `addons/tessera_runtime/maps/` | Map data resources: `TMapProperties` (.tres per map: name, music, weather, rules, connections), `TMapConnection`, `TMapMusic` (map music player), `TMapTravel` (fade, scene change, arrival at a warp, arrival events), `TWarp`/`TMapWarps` (the warps of a map), `TDataTiles` (the data tile set of the Collision and Behavior layers) | yes |
+| `addons/tessera_runtime/followers/` | The line that walks behind a player: `TFollowers` (companion, module sources, surf, connections, remote players), `TFollowersSection` (save), `TFollowersScript` (`actorpair*` commands) | yes |
 | `addons/tessera_runtime/save/` | Save slots: `TSave`, `TSaveSection`, `TGameState` (flags, vars, play time, location), `TSaveFile` | yes |
 | `addons/tessera_runtime/nodes/` | Scene nodes that wrap the core: `TesseraMap`, `TesseraActor`, `TesseraPlayer`, `TesseraNetwork` | yes |
 | `addons/tessera_runtime/screens/` | Game screens: `TGameScreen`, `TGameScreens` (stack and scene registry), `TGameBoot`, `TStartMenu`; one folder per screen | yes |
@@ -147,7 +148,7 @@ Grid state of one character: `id: int`, `cell`, `previous_cell`, `home_cell`, `f
 `size: Vector2i` (collision footprint growing right and up from `cell`, default 1x1), `walk_area`
 (range around `home_cell` per axis, -1 = no limit), `solid`, `is_player` (true for the local
 `TesseraPlayer` actor, for every actor `TNetWorldSync.set_local` is given and for every replicated
-remote player; false for NPCs), `swimming`, `controller`,
+remote player; false for NPCs), `follower` (walks behind a leader, see `TFollow`), `swimming`, `controller`,
 `components`, `is_moving()`, `pixel` (top-left of the anchor cell plus motion offset),
 `jump_offset`, current `motion`, `motion_frame`, `motion_from`, `motion_to`. Occupies `cell` and
 `previous_cell` while a step is in progress.
@@ -160,6 +161,12 @@ flag, or any owner holding `lock(owner)` until `unlock(owner)` (`is_locked_by(ow
 and cutscenes lock independently. An actor without a controller only moves through `try_step` /
 `force_step`: that is how remote (replicated) actors work. Components add per-actor data and
 hooks (`tick`, `on_step_started`, `on_step_finished`) without subclassing `TActor`.
+
+`TFollow` (`core/t_follow.gd`, component `TFollow.NAME`): B2W2's `MOVE_CODE_FOLLOW_PLAYER`. Each
+tick it records the leader's new cell and steps onto the one the leader left at the leader's speed
+(`step_motion`: run becomes `FAST`, one speed faster two steps behind), jumps two straight cells,
+appears on a far cell. `leader`, `enabled`, `hidden`, `suspended` (kept on the leader's cell,
+hidden), `start(leader)`, `reset()`. Details: `docs/dev/FOLLOWERS.md`.
 
 ### `TWorld` (`core/t_world.gd`)
 Owns one `TMapGrid` and its actors. `add_actor(actor)`, `remove_actor(id)`, `get_actor(id)`,
@@ -177,6 +184,9 @@ facing cell, or the cell behind it when the facing cell is a `counter`; the inte
 skipped, so a player standing on another player's cell still finds the actor it faces),
 `interaction_cell(actor)` and `find_interaction_target(actor)` (the same lookup without the
 signal), `get_talks() -> TTalk` (the world's talk sessions, created on first use).
+`order_after(actor, leader)` moves `actor` right after `leader` in the tick order (followers step on
+the leader's tick; call it outside `tick()`). An actor whose `follower` is set never blocks a player
+or another follower (`passes_through`), whatever `players_pass_through` says.
 `players_pass_through: bool = true`: when on, an actor with `is_player` ignores other `is_player`
 actors for actor collision (current and previous cells, footprints, far-jump landing reservations);
 player-NPC and NPC-NPC collisions never change. `passes_through(a, b)` tells whether that applies
