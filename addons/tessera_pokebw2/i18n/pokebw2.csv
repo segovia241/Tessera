@@ -344,3 +344,12 @@ SUMMARY_MEMO_HATCHED_DATE,Born {value},Nació {value}
 POKEMON_CATEGORY_PHYSICAL,Physical,Físico
 POKEMON_CATEGORY_SPECIAL,Special,Especial
 POKEMON_CATEGORY_STATUS,Status,Estado
+BW2BAG_POCKET_MEDICINE,Medicine,Medicinas
+BW2BAG_POCKET_TMS_HMS,TMs & HMs,MT y MO
+BW2BAG_POCKET_BERRIES,Berries,Bayas
+BW2BAG_PROMPT_USE_ON,Use on which Pokémon?,¿En qué Pokémon lo usas?
+BW2BAG_MSG_NO_POKEMON,There is no Pokémon to use it on.,No hay ningún Pokémon en el que usarlo.
+BW2BAG_MSG_NO_EFFECT,It won't have any effect.,No tendría ningún efecto.
+BW2BAG_MSG_HP_RESTORED,{name}'s HP was restored by {amount} points.,{name} ha recuperado {amount} PS.
+BW2BAG_MSG_CURED,{name} became healthy.,{name} se ha curado.
+BW2BAG_MSG_REVIVED,{name} recovered from fainting!,¡{name} se ha recuperado del debilitamiento!
