@@ -1,0 +1,118 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/name_input/t_name_input_board.gd" id="1"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/name_input/bw2_name_input_key.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/name_input/bw2_name_input_button.tscn" id="3"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/name_input/frame_grid.png" id="4"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/name_input/enter_arrow.png" id="5"]
+
+[node name="Bw2NameInputBoardGrid" type="Control" node_paths=PackedStringArray("rows", "special_keys", "sliding")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1")
+rows = [NodePath("Keys/Row1"), NodePath("Keys/Row2"), NodePath("Keys/Row3"), NodePath("Keys/Row4"), NodePath("Keys/Row5")]
+key_scene = ExtResource("2")
+special_keys = [NodePath("Delete"), NodePath("Confirm")]
+sliding = NodePath("Keys")
+
+[node name="Frame" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 92.0
+offset_right = 558.0
+offset_bottom = 340.0
+mouse_filter = 2
+texture = ExtResource("4")
+expand_mode = 1
+
+[node name="Keys" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Row1" type="HBoxContainer" parent="Keys"]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 72.0
+offset_right = 144.0
+offset_bottom = 120.0
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Row2" type="HBoxContainer" parent="Keys"]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 120.0
+offset_right = 144.0
+offset_bottom = 168.0
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Row3" type="HBoxContainer" parent="Keys"]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 168.0
+offset_right = 144.0
+offset_bottom = 216.0
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Row4" type="HBoxContainer" parent="Keys"]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 216.0
+offset_right = 144.0
+offset_bottom = 264.0
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Row5" type="HBoxContainer" parent="Keys"]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 264.0
+offset_right = 144.0
+offset_bottom = 312.0
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Delete" parent="." instance=ExtResource("3")]
+layout_mode = 0
+offset_left = 304.0
+offset_top = 312.0
+offset_right = 416.0
+offset_bottom = 360.0
+kind = 1
+title = "NAME_INPUT_DELETE"
+
+[node name="Confirm" parent="." instance=ExtResource("3")]
+layout_mode = 0
+offset_left = 416.0
+offset_top = 312.0
+offset_right = 528.0
+offset_bottom = 360.0
+kind = 2
+title = "NAME_INPUT_CONFIRM"
+
+[node name="Arrow" type="TextureRect" parent="Confirm"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -36.0
+offset_top = -8.0
+offset_right = -10.0
+offset_bottom = 8.0
+mouse_filter = 2
+texture = ExtResource("5")
+expand_mode = 1

@@ -245,3 +245,20 @@ DEBUG_TITLE_SCREEN,Back to the title,Volver al título
 DEBUG_FULLSCREEN,Fullscreen,Pantalla completa
 DEBUG_FPS,Show FPS,Mostrar FPS
 DEBUG_FPS_VALUE,{fps} FPS,{fps} FPS
+NAME_INPUT_PROMPT,What is your name?,¿Cómo te llamas?
+NAME_INPUT_EMPTY,Please enter a name.,Escribe un nombre.
+NAME_INPUT_DELETE,Delete,Borrar
+NAME_INPUT_CONFIRM,OK,OK
+NAME_INPUT_SHIFT,Shift,Mayús
+NAME_INPUT_SPACE,Space,Espacio
+NAME_INPUT_PROMPT_NICKNAME,{name}'s nickname?,¿Qué mote le pones a {name}?
+NAME_INPUT_PROMPT_BOX,Box name?,¿Qué nombre le pones a la caja?
+NAME_INPUT_PROMPT_TEXT,Enter the text.,Escribe el texto.
+GENDER_SELECT_PROMPT,Are you a boy? Or are you a girl?,¿Eres un chico o una chica?
+GENDER_SELECT_CONFIRM,{choice}: is that right?,{choice}: ¿es correcto?
+GENDER_SELECT_BOY,Boy,Chico
+GENDER_SELECT_GIRL,Girl,Chica
+GENDER_SELECT_CONFIRM_BOY,"So, you're a boy, are you?","Entonces, eres un chico, ¿verdad?"
+GENDER_SELECT_CONFIRM_GIRL,"So, you're a girl, are you?","Entonces, eres una chica, ¿verdad?"
+GENDER_SELECT_YES,Yes,Sí
+GENDER_SELECT_NO,No,No

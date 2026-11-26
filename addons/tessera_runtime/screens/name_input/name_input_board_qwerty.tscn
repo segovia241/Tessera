@@ -1,0 +1,100 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/name_input/t_name_input_board.gd" id="1"]
+[ext_resource type="PackedScene" path="res://addons/tessera_runtime/screens/name_input/name_input_key.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://addons/tessera_runtime/screens/name_input/name_input_button.tscn" id="3"]
+
+[node name="NameInputBoardQwerty" type="Control" node_paths=PackedStringArray("rows", "special_keys", "sliding")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1")
+rows = [NodePath("Keys/Row1"), NodePath("Keys/Row2"), NodePath("Keys/Row3")]
+key_scene = ExtResource("2")
+special_keys = [NodePath("Delete"), NodePath("Confirm"), NodePath("ShiftLeft"), NodePath("ShiftRight"), NodePath("Space")]
+sliding = NodePath("Keys")
+
+[node name="Keys" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Row1" type="HBoxContainer" parent="Keys"]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 126.0
+offset_right = 130.0
+offset_bottom = 166.0
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Row2" type="HBoxContainer" parent="Keys"]
+layout_mode = 0
+offset_left = 111.0
+offset_top = 168.0
+offset_right = 151.0
+offset_bottom = 208.0
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Row3" type="HBoxContainer" parent="Keys"]
+layout_mode = 0
+offset_left = 132.0
+offset_top = 210.0
+offset_right = 172.0
+offset_bottom = 250.0
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Delete" parent="." instance=ExtResource("3")]
+layout_mode = 0
+offset_left = 510.0
+offset_top = 126.0
+offset_right = 592.0
+offset_bottom = 166.0
+kind = 1
+title = "NAME_INPUT_DELETE"
+
+[node name="Confirm" parent="." instance=ExtResource("3")]
+layout_mode = 0
+offset_left = 489.0
+offset_top = 168.0
+offset_right = 592.0
+offset_bottom = 208.0
+kind = 2
+title = "NAME_INPUT_CONFIRM"
+
+[node name="ShiftLeft" parent="." instance=ExtResource("3")]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 210.0
+offset_right = 130.0
+offset_bottom = 250.0
+kind = 3
+title = "NAME_INPUT_SHIFT"
+
+[node name="ShiftRight" parent="." instance=ExtResource("3")]
+layout_mode = 0
+offset_left = 468.0
+offset_top = 210.0
+offset_right = 550.0
+offset_bottom = 250.0
+kind = 3
+title = "NAME_INPUT_SHIFT"
+
+[node name="Space" parent="." instance=ExtResource("3")]
+layout_mode = 0
+offset_left = 272.0
+offset_top = 300.0
+offset_right = 592.0
+offset_bottom = 340.0
+kind = 4
+title = "NAME_INPUT_SPACE"
