@@ -12,6 +12,7 @@ const PLAIN_SAVE: String = "res://addons/tessera_runtime/screens/save/save_scree
 const HERO_SHEET: String = "res://templates/pokebw2/assets/bw2/characters/rosa.png"
 const INTRO_TIMES: Array[float] = [0.5, 2.5, 5.0, 7.0, 9.0, 11.0, 13.0, 15.0, 17.0, 19.0, 21.0, 23.0, 25.0, 27.0, 29.0, 31.0, 33.0, 35.0, 37.0]
 const TITLE_TIMES: Array[float] = [0.2, 0.8, 1.6, 2.4]
+const ENTER_PARTS: Array[float] = [0.1, 0.15, 0.3, 0.32, 0.35, 0.6, 0.75, 0.9]
 
 var out: String = ""
 
@@ -64,13 +65,15 @@ func _title(prefix: String, screen: TTitleScreen, times: Array[float]) -> void:
 		player.seek(at, true)
 		player.pause()
 		await _shot("%s_intro_%05.1f" % [prefix, at])
-	screen.show_title()
-	await _frames(1)
-	var enter_length: float = player.current_animation_length if player.is_playing() else 0.0
-	if enter_length > 0.0:
-		player.seek(enter_length * 0.5, true)
+	for part: float in ENTER_PARTS:
+		screen.show_title()
+		await _frames(1)
+		var enter_length: float = player.current_animation_length if player.is_playing() else 0.0
+		if enter_length <= 0.0:
+			break
+		player.seek(enter_length * part, true)
 		player.pause()
-		await _shot("%s_enter" % prefix)
+		await _shot("%s_enter_%03d" % [prefix, int(part * 100)])
 	for at: float in TITLE_TIMES:
 		screen.loop_title()
 		player.seek(at, true)
