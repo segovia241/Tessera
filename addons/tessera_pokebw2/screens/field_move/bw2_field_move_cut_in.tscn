@@ -1,0 +1,97 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/field_move/t_bw2_field_move_cut_in.gd" id="1_cut"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/party/ui/t_pokemon_picture.gd" id="2_pic"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/scene/sprite_provider.tres" id="3_prov"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/sprites/t_animated_species_sprite.gd" id="4_spr"]
+
+[node name="FieldMoveCutIn" type="Control" node_paths=PackedStringArray("flash", "dim", "band", "picture", "cry_player")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+script = ExtResource("1_cut")
+flash = NodePath("Flash")
+dim = NodePath("Dim")
+band = NodePath("Band")
+picture = NodePath("Picture")
+cry_player = NodePath("Cry")
+
+[node name="Dim" type="ColorRect" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="Band" type="ColorRect" parent="."]
+visible = false
+layout_mode = 0
+offset_top = 92.0
+offset_right = 640.0
+offset_bottom = 268.0
+mouse_filter = 2
+color = Color(0.105882, 0.164706, 0.227451, 1)
+
+[node name="EdgeTop" type="ColorRect" parent="Band"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 4.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.862745, 0.909804, 0.972549, 1)
+
+[node name="EdgeBottom" type="ColorRect" parent="Band"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.862745, 0.909804, 0.972549, 1)
+
+[node name="Picture" type="Control" parent="." node_paths=PackedStringArray("sprite")]
+visible = false
+layout_mode = 0
+offset_left = 760.0
+offset_top = 68.0
+offset_right = 952.0
+offset_bottom = 260.0
+mouse_filter = 2
+script = ExtResource("2_pic")
+kind = 1
+provider = ExtResource("3_prov")
+sprite = NodePath("Feet/Sprite")
+pixel_scale = 2.0
+
+[node name="Feet" type="Control" parent="Picture"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Sprite" type="Sprite2D" parent="Picture/Feet"]
+centered = false
+script = ExtResource("4_spr")
+
+[node name="Flash" type="ColorRect" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Cry" type="AudioStreamPlayer" parent="."]
+bus = &"Voice"

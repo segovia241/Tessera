@@ -111,7 +111,8 @@ without opens with no arguments. Labels are `<screen id>` or `<screen id> · <va
 - Runtime samples (`TDebugBuiltin.register_samples`): `message`, `name_input · player`,
   `name_input · box`, `place_name` (the current map's name).
 - Pokémon samples (`TBw2Debug.register_samples`): `party · field`, `party · choose`, `summary`,
-  `name_input · nickname` (these add a Snivy when the party is empty) and `season_banner` (on a map).
+  `name_input · nickname` (these add a Snivy when the party is empty), `season_banner` (on a map) and
+`field_move_cut_in` (the cut-in with the first party Pokémon).
 - **Adding a screen**: if it needs arguments, or is not a `TGameScreen` (an overlay such as the
   banners), register a sample next to it. `tests/pokebw2/test_debug_screens.gd` opens every entry on
   a map and fails when one shows nothing; `tools/check_project_screens.sh` does the same inside a

@@ -3,8 +3,9 @@ extends RefCounted
 ## Surf in Pokémon projects, after B2W2's field interaction (`FieldInteract_GetTileScript`:
 ## `CheckSurfHeightAllow` and `GameData_FindPartyPkmByMove(MOVE_SURF)`) and its script
 ## (`global_10000` Script_3): facing surfable water with a party Pokémon that knows Surf, interact
-## asks "The water is a deep blue... Would you like to surf on it?"; Yes says "<Pokémon> used Surf!"
-## and starts `TSurf`. The Pokémon ridden is `MOUNT`, set as `TesseraActor.default_surf_mount`.
+## asks "The water is a deep blue... Would you like to surf on it?"; Yes says "<Pokémon> used Surf!",
+## plays the field move pose and cut-in ([TBw2FieldMove], `L_005C` and `PlayHMCutInEffect`) and
+## starts `TSurf`. The Pokémon ridden is `MOUNT`, set as `TesseraActor.default_surf_mount`.
 
 const MOVE: String = "surf"
 const MOUNT: String = "res://addons/tessera_pokebw2/art/emerald/field/surf_blob.png"
@@ -56,6 +57,8 @@ static func ask(player: TesseraPlayer) -> void:
 	var yes: bool = await TMessage.ask(tree, str(TranslationServer.translate(KEY_ASK)))
 	if yes and is_instance_valid(player):
 		await TMessage.show(tree, str(TranslationServer.translate(KEY_USED)).format({"pokemon": pokemon.display_name()}))
+		if is_instance_valid(player):
+			await TBw2FieldMove.use(player, pokemon)
 		if is_instance_valid(player):
 			player.player_controller.unlock(owner)
 			await TSurf.start(player)

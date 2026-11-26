@@ -41,7 +41,7 @@ Godot editor.
 | `addons/tessera_runtime/followers/` | The line that walks behind a player: `TFollowers` (companion, module sources, surf, connections, remote players), `TFollowersSection` (save), `TFollowersScript` (`actorpair*` commands) | yes |
 | `addons/tessera_runtime/save/` | Save slots: `TSave`, `TSaveSection`, `TGameState` (flags, vars, texts, play time, location), `TSaveFile` | yes |
 | `addons/tessera_runtime/flags/` | Game flags: `TGameFlags` (definitions, defaults, sections over the save's values), `TDebugFlags` (debug menu "Flags") | yes |
-| `addons/tessera_runtime/field/` | Field moves on the map: `TSurf` (start Surf, the module's asker, debug placement; `docs/dev/SURF.md`) | yes |
+| `addons/tessera_runtime/field/` | Field moves on the map: `TSurf` (start Surf, the module's asker, debug placement; `docs/dev/SURF.md`), `TPose` / `TFieldPose` / `TFieldPoseScript` (player poses, the picture over the head; `docs/dev/FIELD_ANIMATIONS.md`) | yes |
 | `addons/tessera_runtime/nodes/` | Scene nodes that wrap the core: `TesseraMap`, `TesseraActor`, `TesseraPlayer`, `TesseraNetwork` | yes |
 | `addons/tessera_runtime/screens/` | Game screens: `TGameScreen`, `TGameScreens` (stack and scene registry), `TGameBoot`, `TStartMenu`; one folder per screen | yes |
 | `addons/tessera_runtime/settings/`, `audio/` | The player's options (`TSettings`) and the audio buses (`TAudio`) | yes |
@@ -68,7 +68,7 @@ addons/tessera_runtime/
   maps/            TMapProperties, TMapConnection, TMapMusic
   save/            TSave, TSaveSection, TGameState, TSaveFile
   flags/           TGameFlags, TDebugFlags
-  field/           field moves: TSurf
+  field/           field moves: TSurf, TPose, TFieldPose, TFieldPoseScript
   nodes/           scene nodes: TesseraMap, TesseraActor, TesseraPlayer, TesseraNetwork
   ui/              in-game menus, name tags, controller diagram, runtime theme, HD world view
 addons/tessera_pokebw2/  optional pokebw2 module runtime (maps/: TBw2MapProperties)
@@ -167,7 +167,10 @@ reports a change of it through `set_surfing(on)` / `surfing_changed` and draws i
 `surf_sheet` (empty: the `<sheet>_surf.png` beside the sheet, `surf_sheet_beside`) and `surf_mount`
 (empty: static `default_surf_mount`, which modules set), `resolved_surf_sheet()`,
 `resolved_surf_mount()`, `is_riding()`, `surf_bob_pixels()`, `show_surf_mount_at(cell)`,
-`clear_surf_mount()`, `is_surf_mount_shown()`. `TesseraNetwork.wear(path)` (and `--look=`) dresses
+`clear_surf_mount()`, `is_surf_mount_shown()`. Poses: `set_pose_frame(texture, frame, frame_size,
+lift)`, `clear_pose()`, `is_posing()`, `pose_frame()`, `pose_lift()`; a picture over the head:
+`show_overhead(texture, start, rise, rise_ticks)`, `clear_overhead()` (`TFieldPose` plays registered
+`TPose`s, `docs/dev/FIELD_ANIMATIONS.md`). `TSave` keeps `swimming` across save and Continue. `TesseraNetwork.wear(path)` (and `--look=`) dresses
 the local player in a sheet and sends it as the appearance. Details: `docs/dev/SURF.md`.
 
 ### `TController` (`core/t_controller.gd`), `TActorComponent` (`core/t_actor_component.gd`)

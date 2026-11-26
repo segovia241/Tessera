@@ -8,6 +8,7 @@ const SOURCE_ROWS: Array[int] = [1, 0, 2, 3, 5, 4, 6, 7]
 const SURF_SOURCE: String = "surf.png"
 const SURF_SUFFIX: String = "_surf"
 const ITEM_BALL: String = "item_ball.png"
+const POSES: Dictionary[String, String] = {"pose_mo.png": "_field_move", "pose_objeto.png": "_item_use"}
 
 
 func _init() -> void:
@@ -30,6 +31,12 @@ func _init() -> void:
 		var surf: String = bw2.path_join(name).path_join(SURF_SOURCE)
 		if FileAccess.file_exists(surf):
 			_save(_surf_sheet(Image.load_from_file(surf)), out.path_join(name + SURF_SUFFIX + ".png"))
+		for pose: String in POSES:
+			var pose_path: String = bw2.path_join(name).path_join(pose)
+			if FileAccess.file_exists(pose_path):
+				var strip: Image = Image.load_from_file(pose_path)
+				strip.convert(Image.FORMAT_RGBA8)
+				_save(strip, out.path_join(name + POSES[pose] + ".png"))
 	var ball: Image = Image.load_from_file(source.path_join(ITEM_BALL))
 	ball.convert(Image.FORMAT_RGBA8)
 	_clear(ball, _palette_zero(source.path_join(ITEM_BALL)))

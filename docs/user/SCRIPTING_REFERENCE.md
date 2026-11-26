@@ -77,7 +77,7 @@ the save never set reads as its default (some start on, such as `FLAG_SYS_B_DASH
 
 | Command | Arguments | Status | What it does |
 |---|---|---|---|
-| `giveitem`, `finditem`, `additem`, `removeitem`, `checkitem`, `checkitemspace`, `addmoney`, `removemoney`, `checkmoney` | ITEM[, N] or AMOUNT | yes | The bag and the money; arguments and messages in `INVENTORY.md` |
+| `giveitem`, `finditem`, `additem`, `removeitem`, `checkitem`, `checkitemspace`, `addmoney`, `removemoney`, `checkmoney` | ITEM[, N] or AMOUNT | yes | The bag and the money; arguments and messages in `INVENTORY.md`. `giveitem` and `finditem` make the player hold the item up while the message prints, when the game has an item pose (`FIELD_ANIMATIONS.md`) |
 
 ## Messages and choices
 
@@ -121,6 +121,11 @@ the save never set reads as its default (some start on, such as `FLAG_SYS_B_DASH
 | `actorpairend` (`ActorPairEnd`) | [DIR_X] | yes | The companion stops following and stays where it is, looking that way and standing still; without a direction it moves again as before it followed |
 | `actorpairsetmoveenable` (`ActorPairSetMoveEnable`) | TRUE or FALSE | yes | FALSE: the companion stands still (for a cutscene); TRUE: it catches up |
 | `actorpairgettrid` (`ActorPairGetTrID`) | [VAR] | yes | Puts the companion's trainer in VAR (`VAR_RESULT`): its number, or the value of its constant; 0 without a companion or for a name that is no constant |
+| `playerpose` | NAME | yes | Tessera: the player plays the pose NAME (`field_move`, `item_use`) and the script waits until it holds its last frame. Skipped when the player has no sheet for it (`FIELD_ANIMATIONS.md`) |
+| `itemuseanim` | ITEM | yes | Tessera: the player holds ITEM up with its icon over the head; waits until the pose holds |
+| `playerposeend` | | yes | Tessera: the walking frames come back and the icon goes |
+| `fieldmoveanim` | SLOT | Pokémon | Tessera: the whole field move animation with the party Pokémon in SLOT (0 first): the player's pose, the cut-in with the Pokémon, the walking frames again. Waits |
+| `playhmcutineffect` (`PlayHMCutInEffect`) | SLOT | Pokémon | Only the cut-in with the party Pokémon in SLOT, as B2W2's command. Waits |
 | `emote` | CHARACTER, EMOTE_X[, WAIT] | stub | Emotion bubble |
 
 ### Movement steps

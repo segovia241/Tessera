@@ -54,9 +54,9 @@ func summary() -> Dictionary: ...
 | `new_game()` | Resets every section and drops kept data. |
 | `save_slot(slot) -> Error` | Writes every section plus kept data. |
 | `load_slot(slot) -> Error` | `ERR_FILE_NOT_FOUND`, `ERR_FILE_CORRUPT`, `ERR_FILE_UNRECOGNIZED` (a section from a newer version), `ERR_PARAMETER_RANGE_ERROR`. On any error nothing changes. |
-| `capture_location(map, player = null) -> bool` | Records map scene, cell, facing and elevation of the player (the map's first `TesseraPlayer` by default). |
+| `capture_location(map, player = null) -> bool` | Records map scene, cell, facing, elevation and whether it surfs (`TActor.swimming`, saved as `swimming`) of the player (the map's first `TesseraPlayer` by default). |
 | `save_game(map, slot)` | `capture_location` + `save_slot`. |
-| `continue_game(tree, slot) -> Error` | `load_slot`, then changes to the saved map scene. When that map starts, the player is placed on the saved cell and facing (once; skipped if the cell is now outside the map or blocked). |
+| `continue_game(tree, slot) -> Error` | `load_slot`, then changes to the saved map scene. When that map starts, the player is placed on the saved cell and facing (once; skipped if the cell is now outside the map or blocked), surfing again when it was saved surfing and the cell is still water (B2W2 saves `PlayerState.exState`; `docs/dev/SURF.md`). |
 | `map_started(map)` | Called by `TesseraMap`: clears map flags and applies a pending location. |
 
 ## Module data without the module

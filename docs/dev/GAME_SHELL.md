@@ -62,6 +62,7 @@ exported properties of that part.
 Screen ids in use: `title`, `title_menu`, `save`, `options`, `debug`, `start_menu`, `party`,
 `summary`, `bag`, `message`, `name_input`, `gender_select`. Registered the same way but shown on
 their own overlay instead of the stack (they take no input and lock nobody): `place_name`,
+`field_move_cut_in` (`docs/dev/FIELD_ANIMATIONS.md`),
 `season_banner` (`docs/dev/PLACE_NAME.md`).
 
 ## The in-game menu
