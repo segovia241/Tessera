@@ -184,8 +184,10 @@ func invite_partner(peer: int, team: String) -> int:
 	return _challenge_counter
 
 
+## Accepts a partner invitation, bringing `team` (seen by the host only).
 func accept_partner(inviter: int, invite_id: int, team: String) -> void:
-	accept(inviter, invite_id, team)
+	if _incoming.get(challenge_key(inviter, invite_id), -1) == PARTNER_FORMAT:
+		_send_accept(inviter, invite_id, team)
 
 
 func decline_partner(inviter: int, invite_id: int) -> void:
@@ -197,8 +199,13 @@ func cancel_partner(invite_id: int) -> void:
 
 
 func accept(challenger: int, challenge_id: int, team: String) -> void:
-	if not _incoming.erase(challenge_key(challenger, challenge_id)):
-		return
+	var format: int = _incoming.get(challenge_key(challenger, challenge_id), -1)
+	if format >= 0 and format < FORMATS.size():
+		_send_accept(challenger, challenge_id, team)
+
+
+func _send_accept(challenger: int, challenge_id: int, team: String) -> void:
+	_incoming.erase(challenge_key(challenger, challenge_id))
 	var b: StreamPeerBuffer = _begin(MSG_ACCEPT)
 	b.put_u32(challenger)
 	b.put_u16(challenge_id)
@@ -570,8 +577,9 @@ func _send_start(peer: int, hosted: HostBattle, side_index: int, opponent: int, 
 	b.put_u32(opponent)
 	b.put_u32(challenger)
 	b.put_u16(counter)
-	b.put_u8(slot)
-	b.put_u32(partner)
+	if slot != WHOLE_SIDE:
+		b.put_u8(slot)
+		b.put_u32(partner)
 	_to_peer(peer, b.data_array)
 
 
