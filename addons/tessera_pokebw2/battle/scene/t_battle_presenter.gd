@@ -16,6 +16,9 @@ signal event_played(event: TBattleEvent)
 signal message_shown(text: String)
 signal turn_started(turn: int)
 signal layout_needed(per_side: int)
+## A move's animation starts (after the UI is hidden) and ends (before the UI comes back).
+signal animation_started(move_id: String)
+signal animation_finished(move_id: String)
 
 @export var scene: TBattleScene
 @export var effects: TBattleEffects
@@ -407,10 +410,12 @@ func _play_boost(event: TBattleEvent) -> void:
 func play_move_animation(user: TBattleSlot, target: TBattleSlot, move_id: String, variant: int) -> void:
 	_note_effect(&"move", user.mon.key if user.mon != null else "")
 	await hide_ui(TBattleCamera.hides_gauges(move_id))
+	animation_started.emit(move_id)
 	if camera != null:
 		camera.play_move(move_id, user, target, variant)
 	await effects.move_used(user, move_id)
 	await _camera_done()
+	animation_finished.emit(move_id)
 	show_ui()
 
 
