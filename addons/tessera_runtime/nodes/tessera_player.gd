@@ -15,6 +15,9 @@ extends TesseraActor
 ## Start a talk session (TesseraMap.talk_started) when interact faces a character and something
 ## listens to talk_started. The session locks this player until TesseraMap.end_talk.
 @export var talk_on_interact: bool = true
+## Open the in-game menu (screen id `start_menu`) when the `menu` game action is pressed while
+## the player stands free: not moving, not locked, no screen open.
+@export var menu_on_action: bool = true
 
 var map_allows_running: bool = true:
 	set(value):
@@ -62,10 +65,19 @@ func poll_input() -> void:
 		run = run or source.run_held()
 		interact = source.interact_pressed() or interact
 	player_controller.set_input(dir, run)
+	if menu_on_action and TGameInput.is_just_pressed(&"menu") and can_open_menu():
+		TGameScreens.open(get_tree(), TStartMenu.SCREEN_ID)
+		return
 	if interact and actor != null and not actor.is_moving() and not player_controller.is_locked():
 		var target: TActor = map.world.interact(actor)
 		if target != null and talk_on_interact and map.handles_talk():
 			map.begin_talk(actor, target)
+
+
+func can_open_menu() -> bool:
+	return actor != null and not actor.is_moving() and player_controller != null \
+		and not player_controller.is_locked() and not TGameScreens.any_open() and not TGameScreens.just_closed() \
+		and TGameScreens.has(TStartMenu.SCREEN_ID)
 
 
 ## Keeps the camera inside everything the map draws, its connected neighbours included.

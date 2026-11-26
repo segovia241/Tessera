@@ -62,6 +62,17 @@ exported properties of that part.
 Screen ids in use: `title`, `title_menu`, `save`, `options`, `debug`, `start_menu`, `party`,
 `summary`, `bag`, `message`, `name_input`, `gender_select`.
 
+## The in-game menu
+
+`TesseraPlayer` opens the screen `start_menu` when the `menu` game action (X by default) is
+pressed while the player stands free (`can_open_menu()`: not moving, not locked, no screen open,
+not in the two frames after the last screen closed, so the press that closed a screen does not
+reopen it). Turn it off per player with `menu_on_action`. The plain default
+(`addons/tessera_runtime/screens/start_menu/`, `TStartMenuScreen` on `TCursorScreen`) lists
+`TStartMenu.entries()`, one `start_menu_entry.tscn` each; pad or click opens the entry's screen,
+which returns to the menu when it closes; X or B closes it. It is not opaque, so the map stays
+visible. Test: `tests/ui/test_start_menu.gd`.
+
 ## Boot
 
 `TGameBoot.ensure()` runs once per run (called by `TesseraMap` and by the first game screen). It

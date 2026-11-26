@@ -72,3 +72,23 @@ them.
 `TDebugEntryRow`: `button`, `title_label`, `status_label`, `submenu_mark`). A submenu is the same
 screen opened with `args.menu` set to the entry. `run(entry)` is what a row does when chosen. It
 uses `options_theme.tres`.
+
+## Pokémon entries (`addons/tessera_pokebw2/debug/`)
+
+`TBw2Debug`, registered by the module's boot script, adds the section `DEBUG_SECTION_POKEMON`:
+
+| Id | What it does |
+|---|---|
+| `pokebw2.party` | The party (status: size). Each member opens its own menu: species and stats, level +1 / +10 / -1 / -10 and set to 5 / 50 / 100, heal, faint, status problem, shiny, gender, nature, held item, moves (per slot: any move of the dex, or forget it; restore PP), IVs to 31 or 0, clear EVs, change species, move up / down, duplicate, delete. "Add a Pokémon" lists every species of the dex by first letter and adds it at level 50. "Empty the party". |
+| `pokebw2.bag` | One entry per pocket with how many items it holds. A pocket lists its items (status: quantity), each with add 1 / 10 / 99, remove 1 / 10 / 99, remove all; "Add an item" lists every item of that pocket by first letter. "Empty the bag" keeps the money. |
+| `pokebw2.money` | +1000, +100000, -1000, set to 0 (never below 0). |
+| `pokebw2.heal` | Heals the whole party. |
+
+Every list is built when its submenu opens, and a submenu rebuilds when the one above it closes
+(`TDebugScreen._resumed`), so it always shows the current party and bag. Changes go through
+`TParty.current()` / `TBag.current()` and emit their `changed` signals, so open screens update.
+Long lists (more than 40) are split by first letter. Test: `tests/pokebw2/test_bw2_debug.gd`.
+
+Note for anyone adding entries: do not name a static function of a registry class `duplicate`
+(or any other `Resource` method). `MyClass.duplicate` is then the script resource's own
+`duplicate()`, which copies the script and fails with "hides a global script class".
