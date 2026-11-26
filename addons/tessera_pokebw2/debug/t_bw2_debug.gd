@@ -14,6 +14,8 @@ const PARTY_ORDER: int = 200
 const BAG_ORDER: int = 210
 const MONEY_ORDER: int = 220
 const HEAL_ORDER: int = 230
+const SURF: StringName = &"pokebw2.surf"
+const SURF_ORDER: int = 240
 const NEW_LEVEL: int = 50
 const LETTER_SPLIT: int = 40
 const QUANTITIES: PackedInt32Array = [1, 10, 99]
@@ -31,6 +33,8 @@ static func register() -> void:
 	var money: TDebugMenu.Entry = TDebugMenu.register_menu(MONEY, "DEBUG_BW2_MONEY", SECTION, money_entries, MONEY_ORDER)
 	money.status = money_status
 	TDebugMenu.register(HEAL, "DEBUG_BW2_HEAL_ALL", SECTION, heal_all, HEAL_ORDER)
+	var surf: TDebugMenu.Entry = TDebugMenu.register(SURF, "DEBUG_BW2_SURF", SECTION, toggle_surf, SURF_ORDER)
+	surf.status = surf_status
 	register_samples()
 
 
@@ -76,6 +80,28 @@ static func sample_season(_tree: SceneTree) -> Variant:
 	var now: int = TBw2Season.current()
 	TBw2Season.show_banner(map, TBw2Season.next(now), TBw2Season.next(now))
 	return null
+
+
+static func surf_player() -> TesseraPlayer:
+	var map: TesseraMap = TDebugBuiltin.current_map()
+	if map == null or map.get_players().is_empty():
+		return null
+	return map.get_players()[0]
+
+
+static func surf_status() -> String:
+	var player: TesseraPlayer = surf_player()
+	return TDebugBuiltin.on_off(player != null and player.actor != null and player.actor.swimming)
+
+
+## Puts the player on the nearest water, surfing, or back on the nearest land.
+static func toggle_surf() -> String:
+	var player: TesseraPlayer = surf_player()
+	if player == null or player.actor == null:
+		return text("DEBUG_BW2_SAMPLE_NEEDS_MAP")
+	if player.actor.swimming:
+		return text("DEBUG_BW2_SURF_LANDED") if TSurf.place_on_land(player) else text("DEBUG_BW2_SURF_NO_LAND")
+	return text("DEBUG_BW2_SURF_ON") if TSurf.place_on_water(player) else text("DEBUG_BW2_SURF_NO_WATER")
 
 
 static func text(key: String, values: Dictionary = {}) -> String:

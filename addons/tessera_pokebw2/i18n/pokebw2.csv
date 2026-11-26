@@ -412,3 +412,10 @@ BW2BAG_MSG_SWAP_ASK,{name} is already holding the {previous}. Would you like to 
 BW2BAG_MSG_SWAPPED,The {previous} was taken and replaced with the {item}.,Has cambiado {previous} por {item}.
 BW2BAG_MSG_EGG_CANNOT_HOLD,An Egg can't hold items.,Un Huevo no puede llevar objetos.
 DEBUG_BW2_SAMPLE_NEEDS_MAP,Open it on a map.,Ábrelo en un mapa.
+BW2_SURF_ASK,The water is a deep blue... Would you like to surf on it?,El agua es de un azul intenso... ¿Quieres hacer Surf?
+BW2_SURF_USED,{pokemon} used Surf!,¡{pokemon} usó Surf!
+DEBUG_BW2_SURF,Surf here,Hacer Surf aquí
+DEBUG_BW2_SURF_ON,Surfing on the nearest water.,Haciendo Surf en el agua más cercana.
+DEBUG_BW2_SURF_LANDED,Back on the nearest land.,De vuelta en la tierra más cercana.
+DEBUG_BW2_SURF_NO_WATER,No water nearby.,No hay agua cerca.
+DEBUG_BW2_SURF_NO_LAND,No land nearby.,No hay tierra cerca.

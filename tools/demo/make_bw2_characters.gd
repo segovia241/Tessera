@@ -5,6 +5,8 @@ const FRAME: int = 32
 const COLUMNS: int = 3
 const SOURCES: Array[String] = ["andar_correr.png", "andar.png"]
 const SOURCE_ROWS: Array[int] = [1, 0, 2, 3, 5, 4, 6, 7]
+const SURF_SOURCE: String = "surf.png"
+const SURF_SUFFIX: String = "_surf"
 const ITEM_BALL: String = "item_ball.png"
 
 
@@ -25,6 +27,9 @@ func _init() -> void:
 			if FileAccess.file_exists(path):
 				_save(_walk_sheet(Image.load_from_file(path)), out.path_join(name + ".png"))
 				break
+		var surf: String = bw2.path_join(name).path_join(SURF_SOURCE)
+		if FileAccess.file_exists(surf):
+			_save(_surf_sheet(Image.load_from_file(surf)), out.path_join(name + SURF_SUFFIX + ".png"))
 	var ball: Image = Image.load_from_file(source.path_join(ITEM_BALL))
 	ball.convert(Image.FORMAT_RGBA8)
 	_clear(ball, _palette_zero(source.path_join(ITEM_BALL)))
@@ -39,6 +44,15 @@ func _walk_sheet(img: Image) -> Image:
 	var sheet: Image = Image.create(FRAME * COLUMNS, FRAME * out_rows, false, Image.FORMAT_RGBA8)
 	for row: int in out_rows:
 		sheet.blit_rect(img, Rect2i(0, SOURCE_ROWS[row] * FRAME, FRAME * COLUMNS, FRAME), Vector2i(0, row * FRAME))
+	return sheet
+
+
+func _surf_sheet(img: Image) -> Image:
+	img.convert(Image.FORMAT_RGBA8)
+	var sheet: Image = Image.create(FRAME * COLUMNS, FRAME * 4, false, Image.FORMAT_RGBA8)
+	for row: int in 4:
+		for col: int in COLUMNS:
+			sheet.blit_rect(img, Rect2i(0, SOURCE_ROWS[row] * FRAME, FRAME, FRAME), Vector2i(col * FRAME, row * FRAME))
 	return sheet
 
 
