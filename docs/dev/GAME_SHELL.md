@@ -81,7 +81,22 @@ build. `TGameBoot.booted()` lists what ran.
 
 ## Fonts
 
-`addons/tessera_pokebw2/fonts/bw2.fnt` (12x15 glyphs, 16-pixel lines) and `bw2_small.fnt` are Black
-2 / White 2's fonts as bitmap fonts (from pokebw2 `res/fonts`, baked by NoomEngine). Pokémon
-screens use them at whole-number sizes (16, 32). Runtime (`rpg`) screens take their font from the
-theme, so a module or a game sets it without the runtime naming a Pokémon asset.
+Black 2 / White 2's fonts as bitmap fonts, in `addons/tessera_pokebw2/fonts/` (from pokebw2
+`res/fonts/font/NN`, baked as NoomEngine does):
+
+| File | B2W2 font | Glyph | Line | Used for |
+|---|---|---|---|---|
+| `bw2.fnt` | 00 | 12x15 | 16 | messages and dialogue |
+| `bw2_menu.fnt` | 02 | 11x13 | 14 | menus: options, summary, party, bag (the tall narrow one) |
+| `bw2_menu_small.fnt` | 01 | 10x10 | 11 | small menu text |
+| `bw2_small.fnt` | 03 | 13x8 | 8 | the few small symbols and digits it has |
+
+The glyph images are not the final colours: the letter is pure red, its shadow pure green and the
+third colour pure blue, as the DS prints them from a palette. A `Label` (or `RichTextLabel`) that
+uses one of these fonts must have a `ShaderMaterial` with `bw2_text.gdshader`, whose `text_color`,
+`shadow_color` and `extra_color` paint them; without it the text shows in red and green. Use the
+fonts at their own size or whole multiples (at 640x360 the DS pixel is 2x: sizes 30 / 26 / 20 for
+`bw2` / `bw2_menu` / `bw2_menu_small`), never in between.
+
+Runtime (`rpg`) screens take their font from the theme, so a module or a game sets it without the
+runtime naming a Pokémon asset.

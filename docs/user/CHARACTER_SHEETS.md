@@ -22,6 +22,12 @@ row 7      right stand  right run A     right run B
 - **Step A and step B** alternate on every step; the standing frame is shown between steps and while
   still.
 - **Running rows** are used while the character runs. A sheet without them runs with its walking rows.
+  Column 0 of a running row is the passing frame between two strides (not the standing pose): each
+  tile shows the stride for five eighths of the step and the passing frame for the rest, as Pokémon
+  Emerald and NoomEngine do (5 and 3 ticks of the 8 a tile takes), and the running row stays on
+  between one tile and the next, so the standing pose only appears when the character stops.
+- **Depth**: characters are sorted by their feet, so one standing further down the screen is drawn
+  in front of one standing above it. The map turns on Y sorting on the node that holds them.
 - The character's feet go at the bottom center of the frame: the frame is drawn standing on the bottom
   center of its cell, so a 32x32 frame on 16x16 tiles overhangs by half a tile on each side and a tile
   and a half upwards.

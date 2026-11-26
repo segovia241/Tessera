@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://cb73srbgsaoha"
+path="res://.godot/imported/bw2_menu_small.fnt-462fb4ebcb82b978cde35810fd8f81f6.fontdata"
+
+[deps]
+
+source_file="res://addons/tessera_pokebw2/fonts/bw2_menu_small.fnt"
+dest_files=["res://.godot/imported/bw2_menu_small.fnt-462fb4ebcb82b978cde35810fd8f81f6.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2
