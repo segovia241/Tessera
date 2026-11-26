@@ -382,11 +382,11 @@ func _test_api() -> void:
 func _test_module_style() -> void:
 	var style: TMessageStyle = TBw2MessageStyle.build()
 	check(style.frame != null and style.choice_frame != null and style.arrow != null and style.cursor != null, "module: the Emerald graphics load")
-	check(style.font != null and style.font_channels, "module: the BW2 font is used")
+	check(style.font != null and style.font_size == 24 and style.shadow_offset == Vector2i(2, 2), "module: the Power Green font at twice its size, with a shadow of one font pixel")
 	check_eq(Vector2i(style.frame.get_size()), Vector2i(40, 24), "module: the dialogue frame sheet")
 	TMessage.set_style(style)
 	var screen: TMessageScreen = TMessage.open(self, "Hello there!\\nSecond line.\\lThird line.", {"speed": FAST})
-	check(screen.frame.texture == style.frame and screen.text.material != null, "module: the screen wears the style")
+	check(screen.frame.texture == style.frame and screen.text.text_font() == style.font, "module: the screen wears the style")
 	check_eq(screen.text.visible_lines(), 2, "module: two lines, as in Emerald")
 	check_eq(screen.frame.content_rect(), Rect2(32, 16, 576, 64), "module: the text area inside the frame")
 	await _until_printed(screen)

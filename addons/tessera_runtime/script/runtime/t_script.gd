@@ -123,6 +123,10 @@ static func register_special(special: String, handler: Callable) -> void:
 	_specials[special] = handler
 
 
+static func unregister_special(special: String) -> void:
+	_specials.erase(special)
+
+
 static func special(special_name: String) -> Callable:
 	ensure()
 	return _specials.get(special_name, Callable())
@@ -155,6 +159,11 @@ static func constant(constant_name: String, default_value: int = 0) -> int:
 static func register_var(var_name: String, getter: Callable, setter: Callable) -> void:
 	_var_getters[var_name] = getter
 	_var_setters[var_name] = setter
+
+
+static func unregister_var(var_name: String) -> void:
+	_var_getters.erase(var_name)
+	_var_setters.erase(var_name)
 
 
 static func is_movement_name(movement: String) -> bool:

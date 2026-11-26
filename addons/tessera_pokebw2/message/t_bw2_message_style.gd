@@ -1,10 +1,10 @@
 class_name TBw2MessageStyle
 extends RefCounted
 ## The message box of the Pokémon module: the dialogue frame, window frame, arrow and cursor of
-## Pokémon Emerald with the Black 2 / White 2 font, at twice their size. The graphics come from
+## Pokémon Emerald with the Power Green font (Emerald's text), at twice their size. The graphics come from
 ## the game's `assets/emerald/message` folder (the template's, inside the Tessera repository).
 
-const FONT: String = "res://addons/tessera_pokebw2/fonts/bw2.fnt"
+const FONT: String = "res://addons/tessera_pokebw2/fonts/power_green.ttf"
 const ASSET_DIRS: PackedStringArray = ["res://assets/emerald/message", "res://templates/pokebw2/assets/emerald/message"]
 const DARK_GRAY: Color = Color8(96, 96, 96)
 const LIGHT_GRAY: Color = Color8(208, 208, 200)
@@ -23,8 +23,7 @@ static func build() -> TMessageStyle:
 	style.cursor = _texture("cursor.png")
 	if ResourceLoader.exists(FONT):
 		style.font = load(FONT) as Font
-		style.font_channels = style.font != null
-	style.font_size = 32
+	style.font_size = 24
 	style.line_height = 32
 	style.text_offset = Vector2i(0, 2)
 	style.text_color = DARK_GRAY

@@ -23,8 +23,6 @@ const EVENT_LETTER: int = 1
 const EVENT_ADVANCED: int = 2
 const EVENT_FINISHED: int = 4
 
-const CHANNEL_SHADER: Shader = preload("res://addons/tessera_runtime/message/message_text.gdshader")
-
 ## Show the whole text at once and take its size, instead of printing it letter by letter.
 @export var instant: bool = false
 
@@ -46,24 +44,14 @@ var _scroll_pixels: int = 0
 var _delay: int = 0
 var _text_size: Vector2i = Vector2i.ZERO
 var _cursor: Vector2i = Vector2i.ZERO
-var _shadow_layer: Control = null
 
 
 func _ready() -> void:
 	clip_contents = not instant
-	_shadow_layer = Control.new()
-	_shadow_layer.show_behind_parent = true
-	_shadow_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_shadow_layer.draw.connect(_draw_shadows)
-	add_child(_shadow_layer, false, Node.INTERNAL_MODE_FRONT)
 
 
 func apply_style(new_style: TMessageStyle) -> void:
 	style = new_style
-	var channels: bool = style != null and style.font_channels
-	material = _channel_material(0) if channels else null
-	if _shadow_layer != null:
-		_shadow_layer.material = _channel_material(1) if channels else null
 	_redraw()
 
 
@@ -340,39 +328,25 @@ func _push(kind: int, code: int, x: int, line: int, color: Color, shadow: Color)
 	_shadows.append(shadow)
 
 
-func _channel_material(channel: int) -> ShaderMaterial:
-	var shader_material: ShaderMaterial = ShaderMaterial.new()
-	shader_material.shader = CHANNEL_SHADER
-	shader_material.set_shader_parameter(&"channel", channel)
-	return shader_material
-
-
 func _redraw() -> void:
 	queue_redraw()
-	if _shadow_layer != null:
-		_shadow_layer.queue_redraw()
 
 
 func _draw() -> void:
+	if style != null and style.shadow_offset != Vector2i.ZERO:
+		_draw_glyphs(get_canvas_item(), true)
 	_draw_glyphs(get_canvas_item(), false)
-
-
-func _draw_shadows() -> void:
-	if style == null:
-		return
-	_draw_glyphs(_shadow_layer.get_canvas_item(), true)
 
 
 func _draw_glyphs(canvas: RID, shadows: bool) -> void:
 	var font: Font = text_font()
 	if font == null:
 		return
-	var channels: bool = style != null and style.font_channels
 	var size_px: int = font_size()
 	var height: int = line_height()
 	var origin: Vector2 = Vector2(style.text_offset) if style != null else Vector2.ZERO
 	origin.y += font.get_ascent(size_px) - _scroll_pixels
-	if shadows and not channels:
+	if shadows:
 		origin += Vector2(style.shadow_offset)
 	for i: int in range(_page_start, mini(_index, _kinds.size())):
 		if _kinds[i] != GLYPH or _lines[i] < _scrolled or _codes[i] == 32:

@@ -168,6 +168,7 @@ func _test_values() -> void:
 	TScript.register_var("VAR_HOOKED", func() -> int: return held[0], func(v: int) -> void: held[0] = v)
 	TScript.set_var("VAR_HOOKED", 8)
 	check(held[0] == 8 and TScript.get_var("VAR_HOOKED") == 8, "vars: a registered variable goes through its getter and setter")
+	TScript.unregister_var("VAR_HOOKED")
 
 
 func _test_flow() -> void:
@@ -342,6 +343,7 @@ func _test_registered_commands() -> void:
 	await _run("specialvar(VAR_STEPS, CountSteps)\nspecialvar(VAR_FACE, GetPlayerFacingDirection)")
 	check_eq(_var("VAR_STEPS"), 321, "specials: specialvar stores what the special returns")
 	check_eq(_var("VAR_FACE"), player.actor.facing, "specials: GetPlayerFacingDirection")
+	TScript.unregister_special("CountSteps")
 	TScript.register_stub("giveitem")
 	TScript.unregister("stophere")
 	check(TScript.is_stub("giveitem") and not TScript.has_command("stophere"), "register: stubs and removals")

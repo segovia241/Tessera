@@ -33,12 +33,9 @@ extends Resource
 @export var letter_spacing: int = 0
 ## Where the first line starts inside the text area.
 @export var text_offset: Vector2i = Vector2i.ZERO
-## The font texture holds the letter in its red channel and its shadow in the green one (DS
-## fonts); the box paints them with the text and shadow colours.
-@export var font_channels: bool = false
 @export var text_color: Color = Color(0.16, 0.19, 0.26)
 @export var shadow_color: Color = Color(0.82, 0.82, 0.78)
-## Offset of the shadow drawn under each letter. Not used with `font_channels`.
+## Offset of the shadow drawn under each letter. Zero draws no shadow.
 @export var shadow_offset: Vector2i = Vector2i(1, 1)
 ## Colours a text can switch to with {COLOR NAME} and {SHADOW NAME}.
 @export var colors: Dictionary[String, Color] = {
