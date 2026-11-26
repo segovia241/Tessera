@@ -120,7 +120,7 @@ vertical_alignment = 1
 layout_mode = 0
 offset_top = 24.0
 offset_right = 140.0
-offset_bottom = 100.0
+offset_bottom = 94.0
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 3
@@ -128,9 +128,9 @@ stretch_mode = 3
 [node name="Previous" type="Button" parent="Stage"]
 layout_mode = 0
 offset_left = 2
-offset_top = 50
+offset_top = 47
 offset_right = 20
-offset_bottom = 74
+offset_bottom = 71
 focus_mode = 0
 theme_override_styles/normal = SubResource("flat")
 theme_override_styles/hover = SubResource("flat")
@@ -153,9 +153,9 @@ theme_type_variation = &"Bw2BagCyan"
 [node name="Next" type="Button" parent="Stage"]
 layout_mode = 0
 offset_left = 120
-offset_top = 50
+offset_top = 47
 offset_right = 138
-offset_bottom = 74
+offset_bottom = 71
 focus_mode = 0
 theme_override_styles/normal = SubResource("flat")
 theme_override_styles/hover = SubResource("flat")
@@ -177,9 +177,9 @@ theme_type_variation = &"Bw2BagCyan"
 
 [node name="Tabs" type="HBoxContainer" parent="Stage"]
 layout_mode = 0
-offset_top = 98.0
+offset_top = 94.0
 offset_right = 140.0
-offset_bottom = 138.0
+offset_bottom = 134.0
 theme_override_constants/separation = 0
 alignment = 1
 
@@ -215,7 +215,7 @@ theme_type_variation = &"Bw2BagCyan"
 [node name="Info" type="NinePatchRect" parent="Stage"]
 layout_mode = 0
 offset_left = 0
-offset_top = 138
+offset_top = 134
 offset_right = 320
 offset_bottom = 180
 mouse_filter = 2
@@ -228,17 +228,17 @@ patch_margin_bottom = 4
 [node name="Icon" type="TextureRect" parent="Stage/Info"]
 layout_mode = 0
 offset_left = 4.0
-offset_top = 5.0
+offset_top = 7.0
 offset_right = 36.0
-offset_bottom = 37.0
+offset_bottom = 39.0
 mouse_filter = 2
 
 [node name="Description" type="Label" parent="Stage/Info"]
 layout_mode = 0
 offset_left = 40
-offset_top = 2
+offset_top = 1
 offset_right = 524
-offset_bottom = 78
+offset_bottom = 89
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 text = ""
@@ -246,14 +246,14 @@ horizontal_alignment = 0
 vertical_alignment = 1
 autowrap_mode = 3
 text_overrun_behavior = 3
-theme_override_constants/line_spacing = -6
+theme_override_constants/line_spacing = -3
 
 [node name="Close" type="TextureButton" parent="Stage/Info"]
 layout_mode = 0
 offset_left = 286.0
-offset_top = 5.0
+offset_top = 7.0
 offset_right = 318.0
-offset_bottom = 37.0
+offset_bottom = 39.0
 focus_mode = 0
 texture_normal = ExtResource("11")
 texture_pressed = ExtResource("12")
