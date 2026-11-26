@@ -7,6 +7,9 @@ extends Control
 enum Kind { ANIMATED, ICON, OVERWORLD }
 
 const ICON_FRAME_TICKS: int = 12
+## Space around a sprite shown at its own size (icon and overworld).
+const PADDING: int = 6
+const WALK_GAP: int = 6
 const WALK_FRAME_TICKS: int = 8
 const CHECKER: int = 8
 const CHECKER_LIGHT: Color = Color(0.22, 0.22, 0.25, 1)
@@ -16,6 +19,8 @@ var kind: Kind = Kind.ANIMATED
 var texture: Texture2D = null
 var sheet: TSpeciesSheet = null
 var playing: bool = true
+## Icon and overworld are shown at their real size, in a box just around them.
+var native_size: bool = false
 var time: float = 0.0
 
 
@@ -33,7 +38,17 @@ func show_art(image: Image, meta: Dictionary, p_kind: Kind) -> void:
 	sheet = null
 	if texture != null and kind == Kind.ANIMATED:
 		sheet = TSpeciesSheet.from_animated(texture, meta)
+	if native_size:
+		custom_minimum_size = natural_size()
 	queue_redraw()
+
+
+## The box an icon or overworld needs at its real size, with a little room around.
+func natural_size() -> Vector2:
+	var cell: float = 32.0 if texture == null else float(texture.get_height())
+	if kind == Kind.OVERWORLD:
+		return Vector2(cell * 4.0 + WALK_GAP * 3.0 + PADDING * 2.0, cell + PADDING * 2.0)
+	return Vector2(cell + PADDING * 2.0, cell + PADDING * 2.0)
 
 
 func has_art() -> bool:
@@ -83,13 +98,14 @@ func _draw_icon() -> void:
 func _draw_overworld() -> void:
 	var cell: float = texture.get_height()
 	var step: int = int(time * 60.0 / WALK_FRAME_TICKS) % 2
-	var scale_value: int = maxi(1, int(minf(size.x / (cell * 4.0 + 12.0), size.y / cell)))
+	var scale_value: int = 1 if native_size else maxi(1, int(minf(size.x / (cell * 4.0 + 12.0), size.y / cell)))
 	var drawn: float = cell * scale_value
-	var gap: float = (size.x - drawn * 4.0) / 5.0
+	var gap: float = WALK_GAP if native_size else (size.x - drawn * 4.0) / 5.0
+	var left: float = (size.x - drawn * 4.0 - gap * 3.0) / 2.0 if native_size else gap
 	var top: float = (size.y - drawn) / 2.0
 	for direction: int in 4:
 		var column: int = mini(direction, 2) * 2 + step
-		var target: Rect2 = Rect2(gap + direction * (drawn + gap), top, drawn, drawn)
+		var target: Rect2 = Rect2(left + direction * (drawn + gap), top, drawn, drawn)
 		if direction == 3:
 			draw_set_transform(Vector2(target.end.x, target.position.y), 0.0, Vector2(-1, 1))
 			draw_texture_rect_region(texture, Rect2(Vector2.ZERO, target.size), Rect2(column * cell, 0, cell, cell))
@@ -101,6 +117,8 @@ func _draw_overworld() -> void:
 func _draw_fitted(region: Rect2) -> void:
 	var fit: float = minf(size.x / region.size.x, size.y / region.size.y)
 	var scale_value: float = float(maxi(1, int(fit))) if fit >= 1.0 else fit
+	if native_size:
+		scale_value = minf(1.0, fit)
 	var drawn: Vector2 = region.size * scale_value
 	var target: Rect2 = Rect2((size - drawn) / 2.0, drawn)
 	draw_texture_rect_region(texture, target, region)

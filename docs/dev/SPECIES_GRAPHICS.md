@@ -8,7 +8,7 @@ of it goes into game projects.
 |---|---|
 | `t_species_art.gd` (`TSpeciesArt`) | Paths of each graphic in a project (the same the game reads: `TSpeciesSheets`, `TBw2Followers.sheet_path`, the field move cut-in's `cry_stream`), what a slot shows now with the game's fallback order (`current`, `fallbacks`: variant, then normal, then the base species; project, then Tessera's template/module art), `prepare` (GIF, sheet or single PNG → sheet + B2W2 timeline JSON; icon and overworld strips), `save`, `remove`, `save_cry`, `timeline_conflict` (variants of a side share one JSON) |
 | `t_gif_decoder.gd` (`TGifDecoder`) | GIF 87a/89a: palettes, transparency, interlacing, disposal; frames on the full canvas with delays in hundredths |
-| `t_species_preview.gd` (`TSpeciesPreview`) | Draws a slot as the game plays it: `TSpeciesSheet` timeline for front/back, two icon frames every 12 ticks, the overworld walking in four directions; largest whole scale that fits |
+| `t_species_preview.gd` (`TSpeciesPreview`) | Draws a slot as the game plays it: `TSpeciesSheet` timeline for front/back (largest whole scale that fits), two icon frames every 12 ticks and the overworld walking in four directions, these two at their real size (`native_size`) |
 | `t_species_graphics_screen.gd` (`TSpeciesGraphicsScreen`) | The screen: search list, form / sex / shiny, four cards and the cry; changes wait in `pending` until `save()` |
 | `species_index.json` | Every species with a National Dex number and its forms (with Gigantamax), from the battle dex; regenerate with `tools/pokebw2/make_species_index.gd` |
 

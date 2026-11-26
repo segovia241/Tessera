@@ -214,7 +214,9 @@ func _build_card(slot: TSpeciesArt.Slot) -> SlotCard:
 	slot_card.body.add_theme_constant_override("separation", TTokens.SPACE_M)
 	slot_card.card.add_child(slot_card.body)
 	slot_card.preview = TSpeciesPreview.new()
-	slot_card.preview.custom_minimum_size = PREVIEW_SIZE
+	slot_card.preview.native_size = slot == TSpeciesArt.Slot.ICON or slot == TSpeciesArt.Slot.OVERWORLD
+	slot_card.preview.custom_minimum_size = PREVIEW_SIZE if not slot_card.preview.native_size else Vector2.ZERO
+	slot_card.preview.size_flags_vertical = Control.SIZE_SHRINK_CENTER if slot_card.preview.native_size else Control.SIZE_FILL
 	slot_card.body.add_child(slot_card.preview)
 	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_S)
 	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
