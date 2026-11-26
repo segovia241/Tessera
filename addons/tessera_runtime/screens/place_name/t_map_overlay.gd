@@ -1,6 +1,7 @@
 class_name TMapOverlay
 extends RefCounted
-## Layers drawn over the map that are not game screens: the place name banner, the season banner.
+## Layers drawn over the map that are not game screens: the place name banner, field effects (a
+## module's field move cut-in), the season banner.
 ## Each is a `CanvasLayer` under the root with a see-through [TesseraScreenHost], so its content is
 ## designed at the base resolution (640x360) and scaled like every screen, and nothing in it takes
 ## input: the player keeps walking while a banner shows (a screen would lock the players).
@@ -8,6 +9,7 @@ extends RefCounted
 
 const NAME_PREFIX: String = "TesseraOverlay"
 const PLACE_NAME_LAYER: int = 50
+const FIELD_EFFECT_LAYER: int = 55
 const SEASON_LAYER: int = 110
 
 

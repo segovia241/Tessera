@@ -10,6 +10,7 @@ var map_path: String = ""
 var cell: Vector2i = Vector2i.ZERO
 var facing: int = TDir.DOWN
 var elevation: int = -1
+var swimming: bool = false
 var player_name: String = ""
 var player_sheet: String = ""
 var place_key: String = ""
@@ -35,6 +36,7 @@ func reset() -> void:
 	cell = Vector2i.ZERO
 	facing = TDir.DOWN
 	elevation = -1
+	swimming = false
 	player_name = ""
 	player_sheet = ""
 	place_key = ""
@@ -115,6 +117,7 @@ func write() -> Dictionary:
 		"cell": cell,
 		"facing": facing,
 		"elevation": elevation,
+		"swimming": swimming,
 		"name": player_name,
 		"sheet": player_sheet,
 		"place": place_key,
@@ -144,6 +147,8 @@ func read(data: Dictionary) -> void:
 	facing = saved_facing if saved_facing is int and TDir.is_valid(saved_facing) else TDir.DOWN
 	var saved_elevation: Variant = data.get("elevation")
 	elevation = clampi(saved_elevation, -1, 15) if saved_elevation is int else -1
+	var saved_swimming: Variant = data.get("swimming")
+	swimming = saved_swimming if saved_swimming is bool else false
 	var saved_name: Variant = data.get("name")
 	player_name = saved_name if saved_name is String else ""
 	var saved_sheet: Variant = data.get("sheet")

@@ -109,7 +109,7 @@ func _test_on_route() -> void:
 	check(accepted.x == 1 and accepted.y >= 1, "route: Yes, then the message of who used Surf (%s)" % str(accepted))
 	check_eq(tr(TBw2Surf.KEY_USED).format({"pokemon": "Oshawott"}), "Oshawott used Surf!", "route: the used Surf text")
 	var surfed: bool = false
-	for i: int in 120:
+	for i: int in 400:
 		if actor.swimming and not actor.is_moving():
 			surfed = true
 			break

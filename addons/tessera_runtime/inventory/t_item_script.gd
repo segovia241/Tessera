@@ -2,7 +2,9 @@ class_name TItemScript
 extends RefCounted
 ## The script commands for items and money, registered over the runtime's stubs: `giveitem`,
 ## `finditem`, `additem`, `removeitem`, `checkitem`, `checkitemspace`, `bufferitemname`,
-## `addmoney`, `removemoney`, `checkmoney`. They act on `TBag.current()`.
+## `addmoney`, `removemoney`, `checkmoney`. They act on `TBag.current()`. When an item is found or
+## obtained the player holds it up (`TFieldPose.start_item`, when a module registered the pose) until
+## the fanfare is over and the message is printed, as B2W2's item scripts.
 
 const KEY_OBTAINED: StringName = &"BAG_MSG_OBTAINED"
 const KEY_OBTAINED_MANY: StringName = &"BAG_MSG_OBTAINED_MANY"
@@ -85,7 +87,7 @@ static func give_item(ctx: TScriptContext, a: PackedStringArray) -> Variant:
 		text = str(TranslationServer.translate(KEY_OBTAINED_MANY)).format({"count": quantity, "item": item_text(id, argument, quantity)})
 	if TScriptCommands.show_message(ctx, text, false) == null:
 		return null
-	return TScriptCommands.wait_closed()
+	return hold_up(ctx, id if added else &"", -1)
 
 
 static func find_item(ctx: TScriptContext, a: PackedStringArray) -> Variant:
@@ -104,7 +106,25 @@ static func find_item(ctx: TScriptContext, a: PackedStringArray) -> Variant:
 		ctx.runner.remove_object(ctx.target, true)
 	if TScriptCommands.show_message(ctx, text, false) == null:
 		return null
-	return TScriptCommands.wait_closed()
+	return hold_up(ctx, id if added else &"", 0)
+
+
+## Starts the player's item pose with the icon of `id` after `delay_ticks` (nothing for an empty
+## id) and gives the wait of the message: the pose ends once it has played, no fanfare plays and the
+## text is printed; the wait ends when the message closes. B2W2: `global_2800` (obtained, 4 frames
+## after the fanfare starts) and `global_7000` Script_401 (an item ball, at once).
+static func hold_up(ctx: TScriptContext, id: StringName, delay_ticks: int) -> Callable:
+	var node: TesseraPlayer = ctx.player()
+	var item: TItem = TItems.item(id) if id != &"" else null
+	if item == null or node == null or not TFieldPose.start_item(node, item.get_icon(), delay_ticks):
+		return TScriptCommands.wait_closed()
+	var runner: TesseraMapScripts = ctx.runner
+	return func() -> bool:
+		var box: TMessageScreen = TMessage.box()
+		var fanfare: bool = runner != null and is_instance_valid(runner) and runner.fanfare_playing()
+		if box == null or (box.is_printed() and not fanfare and not TFieldPose.is_item_starting(node)):
+			TFieldPose.end_item(node)
+		return not TMessage.is_open()
 
 
 static func add_money(_ctx: TScriptContext, a: PackedStringArray) -> Variant:

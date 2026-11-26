@@ -27,7 +27,7 @@ func run() -> void:
 	for entry: TDebugMenu.Entry in entries:
 		var said: Variant = entry.action.call()
 		await _frames(6)
-		var shown: bool = TGameScreens.any_open() or TPlaceName.popup() != null or TBw2Season.banner() != null
+		var shown: bool = TGameScreens.any_open() or TPlaceName.popup() != null or TBw2Season.banner() != null or TBw2FieldMove.cut_in() != null
 		check(shown, "%s shows something (%s)" % [entry.text(), str(said)])
 		await _settle()
 	map.queue_free()
@@ -37,7 +37,7 @@ func run() -> void:
 func _settle() -> void:
 	TGameScreens.close_all()
 	var waited: int = 0
-	while (TPlaceName.popup() != null or TBw2Season.banner() != null) and waited < 400:
+	while (TPlaceName.popup() != null or TBw2Season.banner() != null or TBw2FieldMove.cut_in() != null) and waited < 400:
 		await _frames(1)
 		waited += 1
 	await _frames(3)

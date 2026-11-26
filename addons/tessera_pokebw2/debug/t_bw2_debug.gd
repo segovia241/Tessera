@@ -49,6 +49,7 @@ static func register_samples() -> void:
 	TDebugBuiltin.register_sample("summary", &"summary", sample_summary)
 	TDebugBuiltin.register_sample("name_input · nickname", &"name_input", sample_nickname)
 	TDebugBuiltin.register_sample("season_banner", TBw2Season.SCREEN_ID, sample_season)
+	TDebugBuiltin.register_sample("field_move_cut_in", TBw2FieldMove.SCREEN_ID, sample_cut_in)
 
 
 ## The party, with one Pokémon added first when it is empty, so its screens have something to show.
@@ -83,6 +84,12 @@ static func sample_season(_tree: SceneTree) -> Variant:
 		return text("DEBUG_BW2_SAMPLE_NEEDS_MAP")
 	var now: int = TBw2Season.current()
 	TBw2Season.show_banner(map, TBw2Season.next(now), TBw2Season.next(now))
+	return null
+
+
+static func sample_cut_in(tree: SceneTree) -> Variant:
+	TGameScreens.close_all()
+	TBw2FieldMove.show_cut_in(tree, sample_party_members().at(0))
 	return null
 
 

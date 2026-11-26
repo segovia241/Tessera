@@ -117,10 +117,20 @@ var _mount_pinned: bool = false
 var _mount_cell: Vector2i = Vector2i.ZERO
 var _surf_sheet_for: Texture2D
 var _found_surf_sheet: Texture2D
+var _pose_texture: Texture2D
+var _pose_frame: int = 0
+var _pose_size: Vector2i = Vector2i.ZERO
+var _pose_lift: int = 0
+var _overhead: Sprite2D
+var _overhead_rise: int = 0
+var _overhead_ticks: int = 0
+var _overhead_age: int = 0
+var _overhead_start: int = 0
 
 
 func _ready() -> void:
 	_ensure_sprite()
+	set_physics_process(is_overhead_shown())
 	if Engine.is_editor_hint():
 		set_notify_transform(true)
 		_refresh_editor()
@@ -277,6 +287,9 @@ func _ensure_sprite() -> void:
 
 
 func _apply_frame(dir: int, column: int, jump: int) -> void:
+	if _pose_texture != null:
+		_apply_pose_frame(jump)
+		return
 	var drawn: Texture2D = sheet
 	if _riding and resolved_surf_sheet() != null:
 		drawn = resolved_surf_sheet()
@@ -291,6 +304,7 @@ func _apply_frame(dir: int, column: int, jump: int) -> void:
 	var row: int = clampi(dir - 1, 0, 3)
 	if rows >= RUN_ROWS and actor != null and _shows_run_row():
 		row += 4
+	_sprite.hframes = SHEET_COLUMNS
 	_sprite.vframes = rows
 	_sprite.frame = row * SHEET_COLUMNS + column
 	_sprite.position = Vector2(-frame_size.x / 2, -frame_size.y + jump - surf_bob_pixels())
@@ -459,3 +473,120 @@ func set_surfing(on: bool) -> void:
 		return
 	surfing = on
 	surfing_changed.emit(on)
+
+
+## Draws frame `frame` of `texture` (a pose strip or grid of `frame_size` frames; zero: square frames
+## as tall as the texture) instead of the walking frames, lifted `lift` pixels, until `clear_pose`.
+## A field pose, such as the player raising a Poké Ball or an item ([TFieldPose]).
+func set_pose_frame(texture: Texture2D, frame: int, frame_size: Vector2i = Vector2i.ZERO, lift: int = 0) -> void:
+	_pose_texture = texture
+	_pose_frame = maxi(frame, 0)
+	_pose_size = frame_size
+	_pose_lift = lift
+	if actor != null:
+		sync_view()
+	elif is_inside_tree():
+		_ensure_sprite()
+		_apply_frame(facing, 0, 0)
+
+
+func clear_pose() -> void:
+	if _pose_texture == null:
+		return
+	_pose_texture = null
+	_pose_frame = 0
+	_pose_lift = 0
+	if actor != null:
+		sync_view()
+
+
+func is_posing() -> bool:
+	return _pose_texture != null
+
+
+func pose_texture() -> Texture2D:
+	return _pose_texture
+
+
+func pose_frame() -> int:
+	return _pose_frame
+
+
+func pose_lift() -> int:
+	return _pose_lift
+
+
+## The size of one frame of the pose `texture` drawn with `frame_size` (zero: square, as tall as it).
+static func pose_frame_size(texture: Texture2D, frame_size: Vector2i = Vector2i.ZERO) -> Vector2i:
+	if texture == null:
+		return Vector2i.ZERO
+	if frame_size.x > 0 and frame_size.y > 0:
+		return frame_size
+	return Vector2i(texture.get_height(), texture.get_height())
+
+
+func _apply_pose_frame(jump: int) -> void:
+	var size: Vector2i = pose_frame_size(_pose_texture, _pose_size)
+	var columns: int = maxi(1, _pose_texture.get_width() / maxi(1, size.x))
+	var rows: int = maxi(1, _pose_texture.get_height() / maxi(1, size.y))
+	_sprite.texture = _pose_texture
+	_sprite.hframes = columns
+	_sprite.vframes = rows
+	_sprite.frame = mini(_pose_frame, columns * rows - 1)
+	_sprite.position = Vector2(-size.x / 2, -size.y + jump - surf_bob_pixels() - _pose_lift)
+	_shadow.visible = shadow and not _riding and not (actor != null and actor.swimming)
+	_shadow.texture = shadow_texture(size.x)
+	_shadow.position = Vector2(0, -_shadow.texture.get_height() / 2.0)
+
+
+## Shows `texture` over the character's head (an item held up), its centre rising `rise` pixels in
+## `rise_ticks` ticks from `start_height` pixels above the feet, until `clear_overhead`.
+func show_overhead(texture: Texture2D, start_height: int, rise: int, rise_ticks: int) -> void:
+	if _overhead == null:
+		_overhead = Sprite2D.new()
+		_overhead.centered = true
+		_overhead.z_index = 1
+		add_child(_overhead, false, Node.INTERNAL_MODE_BACK)
+	_overhead.texture = texture
+	_overhead.visible = texture != null
+	_overhead_rise = rise
+	_overhead_ticks = maxi(rise_ticks, 0)
+	_overhead_age = 0
+	_overhead_start = start_height
+	_place_overhead()
+	set_physics_process(true)
+
+
+func clear_overhead() -> void:
+	if _overhead != null:
+		_overhead.visible = false
+		_overhead.texture = null
+
+
+func is_overhead_shown() -> bool:
+	return _overhead != null and _overhead.visible
+
+
+func overhead_sprite() -> Sprite2D:
+	return _overhead
+
+
+## Pixels the overhead picture has risen so far (its whole `rise` once `rise_ticks` have passed).
+func overhead_risen() -> int:
+	if _overhead_ticks <= 0:
+		return _overhead_rise
+	var t: float = clampf(float(_overhead_age) / float(_overhead_ticks), 0.0, 1.0)
+	return roundi(_overhead_rise * (1.0 - (1.0 - t) * (1.0 - t)))
+
+
+func _physics_process(_delta: float) -> void:
+	if _overhead == null or not _overhead.visible:
+		set_physics_process(false)
+		return
+	if _overhead_age < _overhead_ticks:
+		_overhead_age += 1
+		_place_overhead()
+
+
+func _place_overhead() -> void:
+	_overhead.position = Vector2(0, -_overhead_start - overhead_risen())

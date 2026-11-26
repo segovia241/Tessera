@@ -176,6 +176,7 @@ static func capture_location(map: TesseraMap, player: TesseraPlayer = null) -> b
 	_state.cell = player.actor.cell
 	_state.facing = player.actor.facing
 	_state.elevation = player.actor.elevation
+	_state.swimming = player.actor.swimming
 	return true
 
 
@@ -216,6 +217,7 @@ static func map_started(map: TesseraMap) -> void:
 	if _state.elevation >= 0 and map.grid.elevation_at(cell) == TMapGrid.ELEVATION_MULTI_LEVEL:
 		player.actor.elevation = _state.elevation
 		player.actor.draw_elevation = _state.elevation
+	player.actor.swimming = _state.swimming and map.grid.is_water(cell)
 	player.sync_view()
 
 
