@@ -14,8 +14,7 @@ const LEGENDS_CHOICES: PackedStringArray = ["move 1 mega", "switch 2", "switch 3
 
 var out_dir: String = ""
 var packed: PackedScene
-var container: SubViewportContainer
-var viewport: SubViewport
+var host: TesseraScreenHost
 
 
 func _initialize() -> void:
@@ -171,20 +170,12 @@ func _legends() -> void:
 
 
 func _fresh() -> TBattleScene:
-	if container != null:
-		container.free()
-	container = SubViewportContainer.new()
-	container.stretch = true
-	container.stretch_shrink = 2
-	container.size = Vector2(1280, 720)
-	container.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	root.add_child(container)
-	viewport = SubViewport.new()
-	viewport.size = Vector2i(640, 360)
-	viewport.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
-	container.add_child(viewport)
+	if host != null:
+		host.free()
+	host = TesseraScreenHost.new()
+	root.add_child(host)
 	var scene: TBattleScene = packed.instantiate() as TBattleScene
-	viewport.add_child(scene)
+	host.viewport.add_child(scene)
 	return scene
 
 

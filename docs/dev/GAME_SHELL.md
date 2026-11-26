@@ -1,0 +1,87 @@
+# Game shell
+
+What a game is around its maps and battles: screens (title, menus, bag, summary, options), the
+player's options, audio buses, and how the systems find each other. Code:
+`addons/tessera_runtime/screens/`, `settings/`, `audio/`, `ui/tessera_screen_host.gd`. Test:
+`tests/ui/test_game_screens.gd`.
+
+## Screens never depend on the window
+
+Every game screen is designed at one base resolution, 640x360 (`tessera/ui/screen_size`), and shown
+through `TesseraScreenHost`: the content renders in a `SubViewport` of the base size, scaled as a
+whole and centred, black around it. Nothing inside is anchored to the window, so a maximized
+window, fullscreen, another aspect ratio, the HD render mode (where the root window is in dp) and
+the Tessera app (a 1280x720 `canvas_items` project) all show the same picture.
+
+- `ScaleMode.INTEGER` (default): whole-number scales, square equal pixels; below 1x it fits.
+  `ScaleMode.FIT`: as large as the aspect ratio allows. The player's choice is
+  `TSettings.DISPLAY_SCALE`.
+- The battle scene is such a content: its `Stage` and `Hud` are fixed 640x360 nodes. Placed directly
+  in a window it stays in the top-left corner when the window grows, which is the misalignment
+  seen when maximizing. It must always be shown through a host (or opened as a screen).
+  `tests/ui/scene_lib/capture_screen_host.gd` shows it in the window as it is.
+- Nearest filtering and 2D snapping are set on the host's viewport, so pixel art is sharp whatever
+  the project's defaults are.
+- DS art is 256x192 per screen and the base is 16:9 (320x180 DS pixels at 2x): a B2W2 screen does
+  not fit as it is. Screens are recomposed for 640x360 from the extracted pieces, drawn at 2x.
+
+## `TGameScreen` and `TGameScreens`
+
+A screen is a scene whose root has a script extending `TGameScreen` (a `Control`). The rule that
+keeps screens customizable: **the scene is the design, the script is the behaviour**. Scripts reach
+nodes only through exported properties (`@export var title_label: Label`), never by path or name,
+and never build their layout in code, so a game maker can move, restyle, replace or remove any
+node, or duplicate the scene and point the screen id at the copy, without touching code. Repeated
+parts (a party slot, a menu row, an item row) are their own small scenes, exported as
+`PackedScene` on the screen. What a part shows (icon or front sprite, which fields) is chosen by
+exported properties of that part.
+
+- `TGameScreen`: `screen_id`, `args`, `result`; override `_opened()`, `_closing()`,
+  `_action(action) -> bool` (a `TGameInput` action pressed while on top: `interact`, `cancel`,
+  `menu`, `pause`, `move_*`), `_resumed(child, child_result)`; `close(result)`, `open(id, args)`,
+  `is_top()`, signal `closed(result)`. Exports: `opaque` (hides the screens under it),
+  `close_on_cancel`. Everything a pad can do must also work by click or tap: use `Button`s (or
+  controls with `gui_input`) for anything selectable and move focus with the pad.
+- `TGameScreens` (static): `register(id, scene_path)` sets the default scene of an id (a later
+  call replaces it: a module's version), the project setting `tessera/screens/<id>` overrides
+  both; `open(tree, id, args) -> TGameScreen`, `push(tree, screen, id, args)`, `close(screen,
+  result)`, `close_all()`, `top()`, `stack()`, `is_open(id)`, `any_open()`, `host()`,
+  `events()` (`screen_opened`, `screen_closed`). Local players are locked while any screen is open.
+  The stack lives on a `CanvasLayer` named `TesseraScreens` (layer 60) under the root.
+
+Screen ids in use: `title`, `title_menu`, `save`, `options`, `debug`, `start_menu`, `party`,
+`summary`, `bag`, `message`.
+
+## Boot
+
+`TGameBoot.ensure()` runs once per run (called by `TesseraMap` and by the first game screen). It
+defines the built-in options and then calls `static func boot() -> void` of every
+`tessera_boot.gd` found under `res://addons/` (the runtime's first, then modules'). Each area
+ships its own boot script, in its own folder, that registers its screens, options, save sections,
+menu entries and save previews. No shared list is edited and a module boots only if it is in the
+build. `TGameBoot.booted()` lists what ran.
+
+## Registries systems share
+
+- `TStartMenu` (static): `register(id, title_key, screen_id, order, icon) -> Entry`; an `Entry`
+  may also carry `action` and `visible_when`. `entries()` gives the visible ones by `order`.
+  Orders: Pokédex 10 (later), party 20, bag 30, player card 40, save 80, options 90, debug 100.
+- `TSavePreviews` (static): `register(id, scene_path, order)`; the root of a preview scene has
+  `show_save(slot_info)`, where `slot_info` is `TSave.slot_info(slot)` (`{saved_at, sections:
+  {id: summary}}`). The title menu and the save screen place what `build(slot_info)` returns.
+- `TSettings` (static): `define(key, default, apply)`, `value(key)`, `set_value(key, value)`,
+  `reset(key)`, `reset_all()`, `keys()`, `events().changed(key, value)`, file `user_path`
+  (`user://tessera_settings.cfg`). Built in: `AUDIO_MASTER`, `AUDIO_MUSIC`, `AUDIO_SFX`,
+  `AUDIO_AMBIENCE`, `AUDIO_UI`, `AUDIO_VOICE` (0..1), `DISPLAY_FULLSCREEN` (bool), `DISPLAY_SCALE`
+  (`TesseraScreenHost.ScaleMode`), `TEXT_SPEED` (int). Options belong to the player and the
+  device, not to a save.
+- `TAudio` (static): buses `MUSIC`, `SFX`, `AMBIENCE` (weather and map loops), `UI`, `VOICE`
+  (cries), created at run time when the layout lacks them; `set_volume(bus, 0..1)`, `volume(bus)`.
+  Every player node sets `bus` to one of them.
+
+## Fonts
+
+`addons/tessera_pokebw2/fonts/bw2.fnt` (12x15 glyphs, 16-pixel lines) and `bw2_small.fnt` are Black
+2 / White 2's fonts as bitmap fonts (from pokebw2 `res/fonts`, baked by NoomEngine). Pokémon
+screens use them at whole-number sizes (16, 32). Runtime (`rpg`) screens take their font from the
+theme, so a module or a game sets it without the runtime naming a Pokémon asset.

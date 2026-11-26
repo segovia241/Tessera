@@ -1,0 +1,193 @@
+class_name TGameScreens
+extends RefCounted
+## The stack of game screens. Static, no autoload. A screen id maps to a scene: systems register a
+## default (`register`), and a game replaces any of them with the project setting
+## `tessera/screens/<id>` without touching code. `open` shows the scene in one shared
+## `TesseraScreenHost` on a `CanvasLayer`, over the map; the local players cannot move while a
+## screen is open.
+
+const SETTING_PREFIX: String = "tessera/screens/"
+const LAYER: int = 60
+const LAYER_NAME: StringName = &"TesseraScreens"
+
+
+class Events:
+	extends RefCounted
+	signal screen_opened(screen: TGameScreen)
+	signal screen_closed(screen: TGameScreen, result: Variant)
+
+
+static var _defaults: Dictionary[StringName, String] = {}
+static var _stack: Array[TGameScreen] = []
+static var _layer: CanvasLayer = null
+static var _host: TesseraScreenHost = null
+static var _locked: Array[TPlayerController] = []
+static var _events: Events = Events.new()
+
+
+static func events() -> Events:
+	return _events
+
+
+## Sets the default scene of a screen id. A later call replaces it (a module's own version).
+static func register(id: StringName, scene_path: String) -> void:
+	_defaults[id] = scene_path
+
+
+static func unregister(id: StringName) -> void:
+	_defaults.erase(id)
+
+
+static func ids() -> Array[StringName]:
+	return _defaults.keys()
+
+
+static func has(id: StringName) -> bool:
+	return not scene_path(id).is_empty()
+
+
+## The scene a screen id opens: the project's override, else the registered default.
+static func scene_path(id: StringName) -> String:
+	var override: String = str(ProjectSettings.get_setting(SETTING_PREFIX + String(id), ""))
+	if not override.is_empty():
+		return override
+	return _defaults.get(id, "")
+
+
+static func stack() -> Array[TGameScreen]:
+	_prune()
+	return _stack.duplicate()
+
+
+static func top() -> TGameScreen:
+	_prune()
+	return _stack[_stack.size() - 1] if not _stack.is_empty() else null
+
+
+static func is_open(id: StringName) -> bool:
+	_prune()
+	for screen: TGameScreen in _stack:
+		if screen.screen_id == id:
+			return true
+	return false
+
+
+static func any_open() -> bool:
+	_prune()
+	return not _stack.is_empty()
+
+
+static func host() -> TesseraScreenHost:
+	return _host if _host != null and is_instance_valid(_host) else null
+
+
+## Opens the screen `id` on top of the stack. Null when the id has no scene or the scene's root is
+## not a `TGameScreen`.
+static func open(tree: SceneTree, id: StringName, screen_args: Dictionary = {}) -> TGameScreen:
+	var path: String = scene_path(id)
+	if path.is_empty() or not ResourceLoader.exists(path):
+		push_warning("TGameScreens: no scene for screen '%s'" % id)
+		return null
+	var packed: PackedScene = load(path) as PackedScene
+	var screen: TGameScreen = packed.instantiate() as TGameScreen if packed != null else null
+	if screen == null:
+		push_warning("TGameScreens: the root of %s is not a TGameScreen" % path)
+		return null
+	return push(tree, screen, id, screen_args)
+
+
+## Puts an already built screen on the stack (tests, screens made in code).
+static func push(tree: SceneTree, screen: TGameScreen, id: StringName = &"", screen_args: Dictionary = {}) -> TGameScreen:
+	_prune()
+	_ensure_host(tree)
+	if _stack.is_empty():
+		_lock_players(tree)
+	screen.screen_id = id
+	screen.args = screen_args
+	_stack.append(screen)
+	_host.viewport.add_child(screen)
+	screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_layer.visible = true
+	_refresh_visibility()
+	screen._opened()
+	_events.screen_opened.emit(screen)
+	return screen
+
+
+## Closes `screen` and every screen above it. `closed(result)` is emitted on each.
+static func close(screen: TGameScreen, value: Variant = null) -> void:
+	_prune()
+	var index: int = _stack.find(screen)
+	if index < 0:
+		return
+	while _stack.size() > index:
+		var leaving: TGameScreen = _stack[_stack.size() - 1]
+		_stack.remove_at(_stack.size() - 1)
+		leaving.is_closing = true
+		leaving.result = value if leaving == screen else null
+		leaving._closing()
+		leaving.closed.emit(leaving.result)
+		_events.screen_closed.emit(leaving, leaving.result)
+		leaving.queue_free()
+	_refresh_visibility()
+	if _stack.is_empty():
+		_unlock_players()
+		if _layer != null and is_instance_valid(_layer):
+			_layer.visible = false
+	else:
+		_stack[_stack.size() - 1]._resumed(screen, value)
+
+
+static func close_all() -> void:
+	_prune()
+	if not _stack.is_empty():
+		close(_stack[0])
+
+
+static func _prune() -> void:
+	var kept: Array[TGameScreen] = []
+	for screen: TGameScreen in _stack:
+		if is_instance_valid(screen) and not screen.is_queued_for_deletion():
+			kept.append(screen)
+	_stack = kept
+
+
+static func _ensure_host(tree: SceneTree) -> void:
+	if _layer != null and is_instance_valid(_layer) and _layer.is_inside_tree() and _layer.get_tree() == tree:
+		return
+	_layer = CanvasLayer.new()
+	_layer.name = LAYER_NAME
+	_layer.layer = LAYER
+	tree.root.add_child(_layer)
+	_host = TesseraScreenHost.new()
+	_host.name = &"Host"
+	_host.base_size = TesseraScreenHost.project_size()
+	if TSettings.is_defined(TSettings.DISPLAY_SCALE):
+		_host.scale_mode = int(TSettings.value(TSettings.DISPLAY_SCALE)) as TesseraScreenHost.ScaleMode
+	_layer.add_child(_host)
+
+
+static func _refresh_visibility() -> void:
+	var covered: bool = false
+	for i: int in range(_stack.size() - 1, -1, -1):
+		_stack[i].visible = not covered
+		covered = covered or _stack[i].opaque
+
+
+static func _lock_players(tree: SceneTree) -> void:
+	_locked.clear()
+	var scene: Node = tree.current_scene
+	if scene == null:
+		return
+	for node: Node in scene.find_children("*", "TesseraPlayer", true, false):
+		var player: TesseraPlayer = node as TesseraPlayer
+		if player != null and player.player_controller != null:
+			player.player_controller.lock(_events)
+			_locked.append(player.player_controller)
+
+
+static func _unlock_players() -> void:
+	for controller: TPlayerController in _locked:
+		if controller != null:
+			controller.unlock(_events)
+	_locked.clear()

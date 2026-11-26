@@ -67,6 +67,7 @@ func _ready() -> void:
 		_update_overlay()
 		return
 	TLocale.load_once()
+	TGameBoot.ensure()
 	build()
 	_ready_view()
 

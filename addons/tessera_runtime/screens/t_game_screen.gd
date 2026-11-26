@@ -1,0 +1,70 @@
+class_name TGameScreen
+extends Control
+## Base of every game screen (title, menus, bag, summary, options...): a scene designed at the base
+## resolution and opened through `TGameScreens`. A screen is its scene plus this script: game makers
+## restyle it by editing or replacing the scene (nodes are reached through exported properties,
+## never by path), and the logic stays in the script.
+## Override `_opened`, `_closing` and `_action`; call `close(result)` to leave and `open(id, args)`
+## to put another screen on top.
+
+signal closed(result: Variant)
+
+const ACTIONS: Array[StringName] = [&"interact", &"cancel", &"menu", &"pause", &"move_up", &"move_down", &"move_left", &"move_right"]
+
+## A screen that fills the view hides the screens under it while it is on top.
+@export var opaque: bool = true
+## Cancel (B) closes the screen with a null result.
+@export var close_on_cancel: bool = true
+
+var screen_id: StringName = &""
+var args: Dictionary = {}
+var result: Variant = null
+var is_closing: bool = false
+
+
+## The screen is in the tree with `args` set.
+func _opened() -> void:
+	pass
+
+
+## The screen is about to leave the tree; `result` is set.
+func _closing() -> void:
+	pass
+
+
+## A game action (`TGameInput`) was pressed while this is the top screen. Return true when used.
+func _action(_action_name: StringName) -> bool:
+	return false
+
+
+## This screen is on top again after the one above closed with `child_result`.
+func _resumed(_child: TGameScreen, _child_result: Variant) -> void:
+	pass
+
+
+func is_top() -> bool:
+	return TGameScreens.top() == self
+
+
+func close(value: Variant = null) -> void:
+	TGameScreens.close(self, value)
+
+
+## Opens another screen on top of this one. Await its `closed` signal for the result.
+func open(id: StringName, screen_args: Dictionary = {}) -> TGameScreen:
+	return TGameScreens.open(get_tree(), id, screen_args)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if is_closing or not is_top():
+		return
+	for action: StringName in ACTIONS:
+		if not TGameInput.is_event_pressed(action, event):
+			continue
+		if _action(action):
+			accept_event()
+			return
+		if action == &"cancel" and close_on_cancel:
+			accept_event()
+			close()
+			return

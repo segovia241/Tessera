@@ -40,6 +40,8 @@ Godot editor.
 | `addons/tessera_runtime/maps/` | Map data resources: `TMapProperties` (.tres per map: name, music, weather, rules, connections), `TMapConnection`, `TMapMusic` (map music player), `TMapTravel` (fade, scene change and arrival at a warp), `TWarp`/`TMapWarps` (the warps of a map) | yes |
 | `addons/tessera_runtime/save/` | Save slots: `TSave`, `TSaveSection`, `TGameState` (flags, vars, play time, location), `TSaveFile` | yes |
 | `addons/tessera_runtime/nodes/` | Scene nodes that wrap the core: `TesseraMap`, `TesseraActor`, `TesseraPlayer`, `TesseraNetwork` | yes |
+| `addons/tessera_runtime/screens/` | Game screens: `TGameScreen`, `TGameScreens` (stack and scene registry), `TGameBoot`, `TStartMenu`; one folder per screen | yes |
+| `addons/tessera_runtime/settings/`, `audio/` | The player's options (`TSettings`) and the audio buses (`TAudio`) | yes |
 | `addons/tessera_runtime/ui/` | In-game UI built from plain controls: runtime theme (`TRuntimeTheme`), HD render mode (`TesseraWorldView`), `TesseraMultiplayerMenu`, `TesseraNameTags`, `TesseraControlsMenu` and its `TControllerDiagram` | yes |
 | `addons/tessera_ui/` | UI component library and theme of the app (`components/`, `theme/`, `icons/`, `fonts/`, `t_ui.gd`) | no |
 | `app/` | The Tessera application: project manager and editor shell | no |
@@ -277,6 +279,14 @@ Static `TSave`, no autoload. Systems register a `TSaveSection` (`id`, `version`,
 system claims are kept and written back, so module saves load in builds without the module.
 `TesseraMap.build()` calls `TSave.map_started(map)` before `map_ready` (clears map flags, applies a
 pending Continue location). Details: `docs/dev/SAVE.md`.
+
+### Game shell (`screens/`, `settings/`, `audio/`, `ui/tessera_screen_host.gd`)
+Game screens are scenes designed at 640x360 and shown through `TesseraScreenHost`, which scales
+and centres them in any window. `TGameScreen` is their base, `TGameScreens` the stack and the
+registry of the scene each screen id opens (`tessera/screens/<id>` overrides it per game).
+`TGameBoot.ensure()` calls the `tessera_boot.gd` of every area and module. `TStartMenu` holds the
+entries of the in-game menu, `TSavePreviews` what a save shows before loading, `TSettings` the
+player's options and `TAudio` the buses. Names and rules: `docs/dev/GAME_SHELL.md`.
 
 ## Multiplayer model
 
