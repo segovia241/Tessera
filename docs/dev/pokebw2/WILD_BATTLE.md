@@ -100,6 +100,23 @@ switch-ins; the format adds `!Team Preview` and `Terastal Clause`, Dynamax off.
 | PC boxes | `TPokemonBoxes`, no screen |
 | Respawn point (`respawn_zone.c`, by Pokémon Center) | `TBw2HealPoint`, set by `HealPlayerParty` / `setrespawn`; without one, the place of the battle |
 
+## NoomEngine
+
+NoomEngine (`addons/nova_rpg/game/`, `_templates/project_base/scripts/battle/battle_scene.gd`)
+already played wild battles on the same Showdown port; this part follows it and keeps Tessera's
+rules. Compared file by file:
+
+| NoomEngine | Here | Kept / changed |
+|---|---|---|
+| `capture_calc.gd` (`CaptureCalc`) | `TBw2Capture`, `TBw2Fx` | Same pokebw2 functions and order of draws; here the s32 / u32 wraps of the C are kept, `FX_Sqrt` is an exact integer root, and catch rates come from pokebw2's personal data (NoomEngine: Essentials' `catch_rates.json`) |
+| `battle_escape.gd` (`BattleEscape`) | `TBw2Escape` + the engine | Same chance and Smoke Ball / Run Away; trapping is read from Showdown's `trapped` (which already applies Shadow Tag, Arena Trap, Magnet Pull and the trapping volatiles) instead of re-checking them |
+| `exp_rules.gd` (Gen 7+ by default: all participants get everything, share 50 %) | `TBw2Experience` | B2W2's `AddExpAndEVs` instead: split among those that faced it, Exp. Share half, fx32 scaling |
+| `battle_bag_bridge.gd` (`choose_with_pass`, `apply_party_state`, `sync_to_party`, `base_pp`, `_set_status`, `apply_level_up`) | `TBw2WildEngine` | The same tricks (the `choosePass` override, `calculatePP` without PP Ups, status set without a message, stats recalculated in battle) moved to the worker thread behind `TBattleSession`, with the choices recorded so a battle replays |
+| `pc_storage.gd` | `TPokemonBoxes` | Minimal: boxes, deposit, names, save |
+| `battle_scene.gd` wild intro, capture texts, blackout | `TBw2WildBattle` | Same B2W2 texts and order |
+| `evolution/evolutions.gd`, the evolution scene | not ported | see Not done |
+| `battle_level_up_window.gd`, `stage/ball_burst.gd` | not ported | the level is shown in the HP box; the Ball is `TBattleEffects.throw_ball` |
+
 ## Test map
 
 The breeder (the nurse sprite) runs `special(HealPlayerParty)` each time she is spoken to, so she
@@ -126,7 +143,8 @@ up and the return to the map.
 
 - Pokédex registration (seen / caught), so the Repeat Ball, critical capture and dark grass use
   `context.caught_species` / `dex_caught` (empty / 0 by default).
-- Evolution after battle (no evolution system yet); the move-learn screen; the EXP bar; the
+- Evolution after battle: NoomEngine has it (`addons/nova_rpg/evolution/`, about 600 lines with
+  its data and scene, roadmap M3-13); not ported here; the move-learn screen; the EXP bar; the
   stats window; the capture fanfare and the cries.
 - The companion's partner battle (`context.partner`): there is no trainer data for the companion's
   team, so it runs as an ordinary double battle against two wild Pokémon.
