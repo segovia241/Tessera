@@ -1,0 +1,120 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/gender_select/t_gender_select_screen.gd" id="1"]
+[ext_resource type="Theme" path="res://addons/tessera_pokebw2/screens/gender_select/bw2_gender_select_theme.tres" id="2"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/gender_select/bw2_gender_option_boy.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/gender_select/bw2_gender_option_girl.tscn" id="4"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/screens/gender_select/options/bw2_boy.tres" id="5"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/screens/gender_select/options/bw2_girl.tres" id="6"]
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/gender_select/t_gender_option.gd" id="7"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/gender_select/background_b2.png" id="8"]
+[ext_resource type="AudioStream" path="res://templates/pokebw2/assets/bw2/ui/gender_select/open.ogg" id="9"]
+[ext_resource type="AudioStream" path="res://templates/pokebw2/assets/bw2/ui/gender_select/select.ogg" id="10"]
+[ext_resource type="AudioStream" path="res://templates/pokebw2/assets/bw2/ui/gender_select/decide.ogg" id="11"]
+
+[node name="Bw2GenderSelectScreen" type="Control" node_paths=PackedStringArray("option_nodes", "prompt_label", "confirm_box", "confirm_label", "yes_button", "no_button", "confirm_cursor", "sound_player")]
+custom_minimum_size = Vector2(640, 360)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2")
+script = ExtResource("1")
+options = Array[ExtResource("7")]([ExtResource("5"), ExtResource("6")])
+option_nodes = [NodePath("Options/Boy"), NodePath("Options/Girl")]
+prompt_label = NodePath("PromptBar/Prompt")
+confirm_box = NodePath("ConfirmBox")
+confirm_label = NodePath("ConfirmBox/Question")
+yes_button = NodePath("ConfirmBox/Yes")
+no_button = NodePath("ConfirmBox/No")
+confirm_cursor = NodePath("ConfirmCursor")
+sound_player = NodePath("Sounds")
+sound_open = ExtResource("9")
+sound_move = ExtResource("10")
+sound_decide = ExtResource("11")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 180.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("8")
+
+[node name="Options" type="Control" parent="."]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Boy" parent="Options" instance=ExtResource("3")]
+layout_mode = 1
+
+[node name="Girl" parent="Options" instance=ExtResource("4")]
+layout_mode = 1
+
+[node name="PromptBar" type="ColorRect" parent="."]
+layout_mode = 0
+offset_top = 300.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.031373, 0.094118, 0.160784, 0.8)
+
+[node name="Prompt" type="Label" parent="PromptBar"]
+layout_mode = 0
+offset_left = 16.0
+offset_right = 624.0
+offset_bottom = 60.0
+vertical_alignment = 1
+clip_text = true
+
+[node name="ConfirmBox" type="ColorRect" parent="."]
+visible = false
+layout_mode = 0
+offset_top = 300.0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.031373, 0.094118, 0.160784, 1)
+
+[node name="Question" type="Label" parent="ConfirmBox"]
+layout_mode = 0
+offset_left = 16.0
+offset_right = 440.0
+offset_bottom = 60.0
+vertical_alignment = 1
+clip_text = true
+
+[node name="Yes" type="Button" parent="ConfirmBox"]
+layout_mode = 0
+offset_left = 448.0
+offset_top = 10.0
+offset_right = 532.0
+offset_bottom = 50.0
+focus_mode = 0
+text = "GENDER_SELECT_YES"
+
+[node name="No" type="Button" parent="ConfirmBox"]
+layout_mode = 0
+offset_left = 540.0
+offset_top = 10.0
+offset_right = 624.0
+offset_bottom = 50.0
+focus_mode = 0
+text = "GENDER_SELECT_NO"
+
+[node name="ConfirmCursor" type="Panel" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 84.0
+offset_bottom = 44.0
+mouse_filter = 2
+theme_type_variation = &"Bw2GenderCursor"
+
+[node name="Sounds" type="AudioStreamPlayer" parent="."]

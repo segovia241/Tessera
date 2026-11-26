@@ -1,0 +1,73 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/gender_select/t_gender_select_option.gd" id="1"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/gender_select/band_boy_b2.png" id="2"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/gender_select/band_boy_dim_b2.png" id="3"]
+[ext_resource type="AnimationLibrary" path="res://addons/tessera_pokebw2/screens/gender_select/bw2_gender_option_boy_animations.tres" id="4"]
+
+[node name="Bw2GenderOptionBoy" type="Control" node_paths=PackedStringArray("picture_rect", "dim_picture_rect", "button", "animation_player")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1")
+picture_rect = NodePath("Stage/Body/Lit")
+dim_picture_rect = NodePath("Stage/Body/Dim")
+button = NodePath("Stage/Body/Button")
+animation_player = NodePath("Animations")
+idle_time = 1
+front_time = 0.8333
+back_time = 1.1667
+chosen_time = 0
+dismissed_time = 2
+
+[node name="Stage" type="Node2D" parent="."]
+scale = Vector2(2, 2)
+
+[node name="Band" type="Node2D" parent="Stage"]
+position = Vector2(56, 64)
+
+[node name="Lit" type="Sprite2D" parent="Stage/Band"]
+texture = ExtResource("2")
+centered = false
+offset = Vector2(-257, -50)
+
+[node name="Dim" type="Sprite2D" parent="Stage/Band"]
+visible = false
+texture = ExtResource("3")
+centered = false
+offset = Vector2(-257, -50)
+
+[node name="Body" type="Node2D" parent="Stage"]
+z_index = 1
+position = Vector2(96, 128)
+
+[node name="Lit" type="TextureRect" parent="Stage/Body"]
+offset_left = -64.0
+offset_top = -128.0
+offset_right = 64.0
+offset_bottom = 128.0
+mouse_filter = 2
+
+[node name="Dim" type="TextureRect" parent="Stage/Body"]
+visible = false
+offset_left = -64.0
+offset_top = -128.0
+offset_right = 64.0
+offset_bottom = 128.0
+mouse_filter = 2
+
+[node name="Button" type="TextureButton" parent="Stage/Body"]
+offset_left = -36.0
+offset_top = -128.0
+offset_right = 36.0
+offset_bottom = 20.0
+focus_mode = 0
+
+[node name="Animations" type="AnimationPlayer" parent="."]
+libraries = {
+&"": ExtResource("4")
+}
