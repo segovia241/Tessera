@@ -1,3 +1,11 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
 config_version=5
 
 [application]
@@ -36,12 +44,8 @@ pointing/emulate_touch_from_mouse=true
 
 locale/translations=PackedStringArray("res://app/i18n/app.en.translation", "res://app/i18n/app.es.translation", "res://addons/tessera_runtime/i18n/runtime.en.translation", "res://addons/tessera_runtime/i18n/runtime.es.translation", "res://addons/tessera_pokebw2/i18n/pokebw2.en.translation", "res://addons/tessera_pokebw2/i18n/pokebw2.es.translation")
 
-[physics]
-
-common/physics_ticks_per_second=60
-
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
-textures/canvas_textures/default_texture_filter=0
