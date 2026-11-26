@@ -2,7 +2,8 @@ class_name TBw2Flags
 extends RefCounted
 ## The game flags of Pokémon projects (`TGameFlags`): the eight Unova gym badges, with
 ## pokeemerald's names (`FLAG_BADGE01_GET`..`FLAG_BADGE08_GET`, all off), and what the field lets
-## the player do (`FLAG_CAN_SURF`, on: B2W2 asks for no badge to surf). The special
+## the player do (`FLAG_CAN_SURF`, on: B2W2 asks for no badge to surf; `FLAG_NO_ENCOUNTERS`, off:
+## no wild Pokémon while walking when on; `VAR_REPEL_STEP_COUNT`, the steps Repel lasts). The special
 ## `GetBadgeCount` counts the badges. A game turns a default around with the project setting
 ## `tessera/flags/<name>` and changes the values from scripts (`setflag`, `clearflag`).
 
@@ -15,6 +16,9 @@ const BADGE_COUNT: int = 8
 const BADGE_FORMAT: String = "FLAG_BADGE%02d_GET"
 const BADGE_LABEL_FORMAT: String = "BW2_FLAG_BADGE_%02d"
 const CAN_SURF: StringName = &"FLAG_CAN_SURF"
+const NO_ENCOUNTERS: StringName = &"FLAG_NO_ENCOUNTERS"
+const REPEL_STEPS: StringName = &"VAR_REPEL_STEP_COUNT"
+const REPEL_MAX: int = 255
 
 
 static func register() -> void:
@@ -25,6 +29,11 @@ static func register() -> void:
 		badge.description_key = "BW2_FLAG_BADGE_INFO"
 	var surf: TGameFlags.Definition = TGameFlags.define_switch(CAN_SURF, true, "BW2_FLAG_CAN_SURF", SECTION_FIELD, OWNER)
 	surf.description_key = "BW2_FLAG_CAN_SURF_INFO"
+	var no_encounters: TGameFlags.Definition = TGameFlags.define_switch(NO_ENCOUNTERS, false, "BW2_FLAG_NO_ENCOUNTERS", SECTION_FIELD, OWNER)
+	no_encounters.description_key = "BW2_FLAG_NO_ENCOUNTERS_INFO"
+	var repel: TGameFlags.Definition = TGameFlags.define_number(REPEL_STEPS, 0, 0, REPEL_MAX, "BW2_FLAG_REPEL_STEPS", SECTION_FIELD, OWNER)
+	repel.description_key = "BW2_FLAG_REPEL_STEPS_INFO"
+	repel.presets = PackedInt32Array([100, 200, 250])
 	TScript.register_special("GetBadgeCount", badge_count_special)
 
 
@@ -52,3 +61,17 @@ static func badge_count_special(_ctx: TScriptContext) -> Variant:
 ## Whether the game lets the player surf out of battle.
 static func can_surf() -> bool:
 	return TGameFlags.flag(CAN_SURF)
+
+
+## Whether walking never meets wild Pokémon (`FLAG_NO_ENCOUNTERS`, the debug menu's switch).
+static func no_encounters() -> bool:
+	return TGameFlags.flag(NO_ENCOUNTERS)
+
+
+## The steps Repel still lasts (`VAR_REPEL_STEP_COUNT`; B2W2 keeps them in its encounter save).
+static func repel_steps() -> int:
+	return TGameFlags.number(REPEL_STEPS)
+
+
+static func set_repel_steps(steps: int) -> void:
+	TGameFlags.set_value(REPEL_STEPS, clampi(steps, 0, REPEL_MAX))

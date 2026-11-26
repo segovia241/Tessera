@@ -3,7 +3,10 @@ extends SceneTree
 ## Emerald tiles of Petalburg City and Route 102: the pokebw2 demo's copy
 ## (`app/modules/pokebw2/demo/maps/test_map.tscn`, Tessera's paths) and the template's
 ## (`templates/pokebw2/maps/test_map.tscn`, a project's paths). It also points a Petalburg house
-## door at the test map and adds the test map to every Emerald map's shared maps, in both copies.
+## door at the test map and adds the test map to every Emerald map's shared maps, in both copies,
+## and gives Route 102 and Route 104 Pokémon map properties with their wild encounter tables
+## (`ENCOUNTER_TABLES`; the tables are `templates/pokebw2/assets/encounters/*.tres`, written by
+## `tools/pokebw2/import_encounters.gd --demo`).
 ## Its scripts are `templates/pokebw2/maps/test_map.pks`, written by hand. Run it again after
 ## regenerating the Emerald maps:
 ## godot --headless --path . -s res://tools/maps/make_test_map.gd
@@ -34,6 +37,11 @@ const LEDGE: Array = ["route", Rect2i(20, 6, 6, 1), Vector2i(31, 17)]
 const GRASS_PATCH: Rect2i = Rect2i(24, 15, 6, 6)
 const ICE: Rect2i = Rect2i(24, 25, 14, 2)
 const PLAYER_SHEET: String = "nate"
+const MAP_PROPERTIES_SCRIPT: String = "res://addons/tessera_runtime/maps/t_map_properties.gd"
+const BW2_PROPERTIES_SCRIPT: String = "res://addons/tessera_pokebw2/maps/t_bw2_map_properties.gd"
+const TEST_MAP_TABLE: StringName = &"test_map"
+## The Emerald maps that get a wild encounter table, by file.
+const ENCOUNTER_TABLES: Dictionary[String, String] = {"route_102.tscn": "route_102", "route_104.tscn": "route_104"}
 
 ## Each station: node name, sheet (empty for a sign), cell, script label, local id, event flag.
 const STATIONS: Array = [
@@ -96,6 +104,8 @@ func _initialize() -> void:
 			text = _share(text, prefix.path_join(OUT))
 			if file == "petalburg_city.tscn":
 				text = _door_to_test_map(text, prefix.path_join(OUT))
+			if ENCOUNTER_TABLES.has(file):
+				text = _encounter_table(text, ENCOUNTER_TABLES[file])
 			_write(path, text)
 	for key: String in _sources:
 		_sources[key].free()
@@ -148,6 +158,28 @@ func _door_to_test_map(text: String, map_path: String) -> String:
 			lines.append("target_map = \"%s\"" % map_path)
 			lines.append("target_warp = &\"%s\"" % DOOR)
 	return text.substr(0, start) + "\n".join(lines) + text.substr(end)
+
+
+## Makes a map scene's properties Pokémon map properties and names its encounter table.
+func _encounter_table(text: String, table: String) -> String:
+	var lines: PackedStringArray = text.split("\n")
+	var script_id: String = ""
+	for i: int in lines.size():
+		var line: String = lines[i]
+		if line.begins_with("[ext_resource") and (line.contains("\"%s\"" % MAP_PROPERTIES_SCRIPT) or line.contains("\"%s\"" % BW2_PROPERTIES_SCRIPT)):
+			var at: int = line.find(" id=\"") + 5
+			script_id = line.substr(at, line.find("\"", at) - at)
+			lines[i] = "[ext_resource type=\"Script\" path=\"%s\" id=\"%s\"]" % [BW2_PROPERTIES_SCRIPT, script_id]
+	if script_id.is_empty():
+		return text
+	var out: PackedStringArray = PackedStringArray()
+	for line: String in lines:
+		if line.begins_with("encounter_table = "):
+			continue
+		out.append(line)
+		if line == "script = ExtResource(\"%s\")" % script_id:
+			out.append("encounter_table = &\"%s\"" % table)
+	return "\n".join(out)
 
 
 func _build(data_tiles: TileSet) -> TesseraMap:
@@ -208,6 +240,7 @@ func _properties() -> TBw2MapProperties:
 	props.allow_followers = true
 	props.party_followers = true
 	props.allow_running = true
+	props.encounter_table = TEST_MAP_TABLE
 	return props
 
 

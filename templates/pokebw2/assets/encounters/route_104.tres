@@ -1,0 +1,179 @@
+[gd_resource type="Resource" script_class="TBw2EncounterTable" format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/encounters/t_bw2_encounter_slot.gd" id="1_viiet"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/encounters/t_bw2_encounter_table.gd" id="2_wdwiw"]
+
+[sub_resource type="Resource" id="Resource_xw80x"]
+script = ExtResource("1_viiet")
+species = "Magikarp"
+min_level = 25
+max_level = 30
+
+[sub_resource type="Resource" id="Resource_qj03n"]
+script = ExtResource("1_viiet")
+species = "Magikarp"
+min_level = 30
+max_level = 35
+
+[sub_resource type="Resource" id="Resource_6iaac"]
+script = ExtResource("1_viiet")
+species = "Magikarp"
+min_level = 20
+max_level = 25
+
+[sub_resource type="Resource" id="Resource_brbvc"]
+script = ExtResource("1_viiet")
+species = "Magikarp"
+min_level = 35
+max_level = 40
+
+[sub_resource type="Resource" id="Resource_a2gpy"]
+script = ExtResource("1_viiet")
+species = "Magikarp"
+min_level = 40
+max_level = 45
+
+[sub_resource type="Resource" id="Resource_b2fda"]
+script = ExtResource("1_viiet")
+species = "Magikarp"
+min_level = 10
+max_level = 30
+
+[sub_resource type="Resource" id="Resource_k1c2t"]
+script = ExtResource("1_viiet")
+species = "Magikarp"
+min_level = 10
+max_level = 30
+
+[sub_resource type="Resource" id="Resource_agygk"]
+script = ExtResource("1_viiet")
+species = "Magikarp"
+min_level = 10
+max_level = 30
+
+[sub_resource type="Resource" id="Resource_8ich2"]
+script = ExtResource("1_viiet")
+species = "Poochyena"
+min_level = 4
+max_level = 4
+
+[sub_resource type="Resource" id="Resource_hs6h7"]
+script = ExtResource("1_viiet")
+species = "Wurmple"
+min_level = 4
+max_level = 4
+
+[sub_resource type="Resource" id="Resource_rgia2"]
+script = ExtResource("1_viiet")
+species = "Poochyena"
+min_level = 5
+max_level = 5
+
+[sub_resource type="Resource" id="Resource_w1fuy"]
+script = ExtResource("1_viiet")
+species = "Marill"
+min_level = 5
+max_level = 5
+
+[sub_resource type="Resource" id="Resource_r0f8k"]
+script = ExtResource("1_viiet")
+species = "Marill"
+min_level = 4
+max_level = 4
+
+[sub_resource type="Resource" id="Resource_8xi5h"]
+script = ExtResource("1_viiet")
+species = "Poochyena"
+min_level = 5
+max_level = 5
+
+[sub_resource type="Resource" id="Resource_v0xxb"]
+script = ExtResource("1_viiet")
+species = "Taillow"
+min_level = 4
+max_level = 4
+
+[sub_resource type="Resource" id="Resource_7kge8"]
+script = ExtResource("1_viiet")
+species = "Taillow"
+min_level = 5
+max_level = 5
+
+[sub_resource type="Resource" id="Resource_ncpwm"]
+script = ExtResource("1_viiet")
+species = "Wingull"
+min_level = 4
+max_level = 4
+
+[sub_resource type="Resource" id="Resource_3y0x4"]
+script = ExtResource("1_viiet")
+species = "Wingull"
+min_level = 4
+max_level = 4
+
+[sub_resource type="Resource" id="Resource_abdms"]
+script = ExtResource("1_viiet")
+species = "Wingull"
+min_level = 3
+max_level = 3
+
+[sub_resource type="Resource" id="Resource_yep45"]
+script = ExtResource("1_viiet")
+species = "Wingull"
+min_level = 5
+max_level = 5
+
+[sub_resource type="Resource" id="Resource_xiaqx"]
+script = ExtResource("1_viiet")
+species = "Magikarp"
+min_level = 5
+max_level = 10
+
+[sub_resource type="Resource" id="Resource_bol5j"]
+script = ExtResource("1_viiet")
+species = "Magikarp"
+min_level = 5
+max_level = 10
+
+[sub_resource type="Resource" id="Resource_8g3re"]
+script = ExtResource("1_viiet")
+species = "Wingull"
+min_level = 10
+max_level = 30
+
+[sub_resource type="Resource" id="Resource_jrrn3"]
+script = ExtResource("1_viiet")
+species = "Wingull"
+min_level = 15
+max_level = 25
+
+[sub_resource type="Resource" id="Resource_0u4gy"]
+script = ExtResource("1_viiet")
+species = "Wingull"
+min_level = 15
+max_level = 25
+
+[sub_resource type="Resource" id="Resource_cxqcr"]
+script = ExtResource("1_viiet")
+species = "Pelipper"
+min_level = 25
+max_level = 30
+
+[sub_resource type="Resource" id="Resource_c82b5"]
+script = ExtResource("1_viiet")
+species = "Pelipper"
+min_level = 25
+max_level = 30
+
+[resource]
+script = ExtResource("2_wdwiw")
+grass_rate = 1
+surf_rate = 10
+fishing_rate = 50
+grass = Array[ExtResource("1_viiet")]([SubResource("Resource_8ich2"), SubResource("Resource_hs6h7"), SubResource("Resource_rgia2"), SubResource("Resource_w1fuy"), SubResource("Resource_r0f8k"), SubResource("Resource_8xi5h"), SubResource("Resource_v0xxb"), SubResource("Resource_7kge8"), SubResource("Resource_ncpwm"), SubResource("Resource_3y0x4"), SubResource("Resource_abdms"), SubResource("Resource_yep45")])
+surf = Array[ExtResource("1_viiet")]([SubResource("Resource_8g3re"), SubResource("Resource_jrrn3"), SubResource("Resource_0u4gy"), SubResource("Resource_cxqcr"), SubResource("Resource_c82b5")])
+fishing = Array[ExtResource("1_viiet")]([SubResource("Resource_xw80x"), SubResource("Resource_qj03n"), SubResource("Resource_6iaac"), SubResource("Resource_brbvc"), SubResource("Resource_a2gpy")])
+old_rod = Array[ExtResource("1_viiet")]([SubResource("Resource_xiaqx"), SubResource("Resource_bol5j")])
+good_rod = Array[ExtResource("1_viiet")]([SubResource("Resource_b2fda"), SubResource("Resource_k1c2t"), SubResource("Resource_agygk")])
+super_rod = Array[ExtResource("1_viiet")]([SubResource("Resource_xw80x"), SubResource("Resource_qj03n"), SubResource("Resource_6iaac"), SubResource("Resource_brbvc"), SubResource("Resource_a2gpy")])
+source = "pokeemerald MAP_ROUTE104"

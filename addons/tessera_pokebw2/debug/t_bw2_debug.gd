@@ -45,6 +45,7 @@ static func register() -> void:
 	TDebugMenu.register_menu(WILD_BATTLE, "DEBUG_BW2_WILD_BATTLE", SECTION, wild_battle_entries, WILD_BATTLE_ORDER)
 	var followers: TDebugMenu.Entry = TDebugMenu.register_menu(FOLLOWERS, "DEBUG_BW2_FOLLOWERS", SECTION, follower_entries, FOLLOWERS_ORDER)
 	followers.status = follower_status
+	TBw2EncounterDebug.register()
 	register_samples()
 
 
@@ -57,6 +58,10 @@ static func register_samples() -> void:
 	TDebugBuiltin.register_sample("season_banner", TBw2Season.SCREEN_ID, sample_season)
 	TDebugBuiltin.register_sample("field_move_cut_in", TBw2FieldMove.SCREEN_ID, sample_cut_in)
 	TDebugBuiltin.register_sample("battle · wild", TBw2WildBattle.SCREEN_ID, sample_wild_battle)
+	TDebugBuiltin.register_sample("encounter_transition · grass", TBw2Encounters.SCREEN_ID, sample_transition.bind(TBw2EncounterTransition.Effect.GRASS))
+	TDebugBuiltin.register_sample("encounter_transition · dark grass", TBw2Encounters.SCREEN_ID, sample_transition.bind(TBw2EncounterTransition.Effect.DARK_GRASS))
+	TDebugBuiltin.register_sample("encounter_transition · water", TBw2Encounters.SCREEN_ID, sample_transition.bind(TBw2EncounterTransition.Effect.WATER))
+	TDebugBuiltin.register_sample("encounter_transition · cave", TBw2Encounters.SCREEN_ID, sample_transition.bind(TBw2EncounterTransition.Effect.CAVE))
 
 
 ## The party, with one Pokémon added first when it is empty, so its screens have something to show.
@@ -133,6 +138,16 @@ static func start_wild_battle(species_id: String, level: int) -> String:
 static func sample_cut_in(tree: SceneTree) -> Variant:
 	TGameScreens.close_all()
 	TBw2FieldMove.show_cut_in(tree, sample_party_members().at(0))
+	return null
+
+
+## The wild battle transition over whatever is shown; it fades away again once it has covered the
+## screen.
+static func sample_transition(tree: SceneTree, effect: TBw2EncounterTransition.Effect) -> Variant:
+	TGameScreens.close_all()
+	var transition: TBw2EncounterTransition = TBw2EncounterTransition.start(tree, effect)
+	if transition != null:
+		transition.covered.connect(transition.release)
 	return null
 
 

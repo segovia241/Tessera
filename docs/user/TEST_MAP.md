@@ -47,8 +47,8 @@ East side:
 
 | Station | What it shows |
 |---|---|
-| Pond and the gym leader | The first time the map starts, its map script turns `FLAG_CAN_SURF` off: face the water and press A, nothing happens. The leader gives the Basic Badge and turns it on; then Surf is offered, with the HM pose and the cut-in. Talk to him again to give the badge back |
-| Sign: tall grass | The tall grass patch (wild battles are not in Tessera yet) |
+| Pond and the gym leader | The first time the map starts, its map script turns `FLAG_CAN_SURF` off: face the water and press A, nothing happens. The leader gives the Basic Badge and turns it on; then Surf is offered, with the HM pose and the cut-in. Talk to him again to give the badge back. Surfing on the pond meets Petalburg City's water Pokémon (Marill), with the water transition |
+| Sign: tall grass | The tall grass patch: walking in it meets Route 102's wild Pokémon (table `test_map`, rate 1), with B2W2's transition. The battle is a placeholder for now: it ends at once. F6 → **Wild encounters** starts one now, turns them off or lists the table (`WILD_ENCOUNTERS.md`) |
 | Sign: ledge | Walk down over the ledge to jump |
 | Sign: data layers | The pale strip is ice painted only on the `Behavior` layer; walls and heights are the `Collision` layer. Turn on *Show Collision Overlay* on the map node in the editor to see both |
 

@@ -91,6 +91,7 @@ uses `options_theme.tres`.
 | `pokebw2.money` | +1000, +100000, -1000, set to 0 (never below 0). |
 | `pokebw2.heal` | Heals the whole party. |
 | `pokebw2.followers` | How many party Pokémon follow (status: the option); entries set it to 0..6. |
+| `pokebw2.encounters` | Wild encounters (status: on/off): a wild battle now, the switch `FLAG_NO_ENCOUNTERS`, the current map's table (a section per kind with its rate, a row per slot with its chance) and the current chance (`TBw2EncounterDebug`, `WILD_ENCOUNTERS.md`). |
 
 Every list is built when its submenu opens, and a submenu rebuilds when the one above it closes
 (`TDebugScreen._resumed`), so it always shows the current party and bag. Changes go through
@@ -114,7 +115,7 @@ without opens with no arguments. Labels are `<screen id>` or `<screen id> · <va
   `name_input · box`, `place_name` (the current map's name).
 - Pokémon samples (`TBw2Debug.register_samples`): `party · field`, `party · choose`, `summary`,
   `name_input · nickname` (these add a Snivy when the party is empty), `season_banner` (on a map) and
-`field_move_cut_in` (the cut-in with the first party Pokémon).
+`field_move_cut_in` (the cut-in with the first party Pokémon), `encounter_transition · grass / dark grass / water / cave` (the wild battle transition over the screen, then it fades away).
 - **Adding a screen**: if it needs arguments, or is not a `TGameScreen` (an overlay such as the
   banners), register a sample next to it. `tests/pokebw2/test_debug_screens.gd` opens every entry on
   a map and fails when one shows nothing; `tools/check_project_screens.sh` does the same inside a

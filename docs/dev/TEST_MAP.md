@@ -37,6 +37,8 @@ The stations use only real commands; what was missing was added where it belongs
 Debug menu (runtime, `TDebugBuiltin`): `test_map` ("Go to the test map") and `maps` ("Go to a
 map"), see `DEBUG_MENU.md`.
 
+Wild encounters: the generator sets the test map's `encounter_table` to `test_map` and gives Route 102 and Route 104 `TBw2MapProperties` with their tables (`WILD_ENCOUNTERS.md`); the grass and Surf signs say how to try them.
+
 The map script turns `FLAG_CAN_SURF` off once (`FLAG_TESTMAP_READY`), so Surf is refused until the
 leader's badge, without changing the project setting every Pokémon game shares.
 

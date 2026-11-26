@@ -77,6 +77,8 @@ before.
 | `FLAG_SYS_B_DASH` (`TGameFlags.RUNNING`) | runtime | `FLAGS_SECTION_PLAYER` | on | `TesseraPlayer._apply_running`: the controller may run only with `can_run`, the map's `allow_running` and this flag; it listens to `changed` and `reloaded`, so it applies at once |
 | `FLAG_BADGE01_GET`..`FLAG_BADGE08_GET` | pokebw2 | `BW2_FLAGS_SECTION_BADGES` | off | `TBw2Flags.has_badge(n)`, `badge_count()`, the special `GetBadgeCount` |
 | `FLAG_CAN_SURF` (`TBw2Flags.CAN_SURF`) | pokebw2 | `BW2_FLAGS_SECTION_FIELD` | on | `TBw2Surf.allowed` (with `required_flag`, still supported) |
+| `FLAG_NO_ENCOUNTERS` (`TBw2Flags.NO_ENCOUNTERS`) | pokebw2 | `BW2_FLAGS_SECTION_FIELD` | off | `TBw2Encounters.is_active`: on, walking never meets wild Pokémon (the debug menu's Wild encounters switch) |
+| `VAR_REPEL_STEP_COUNT` (`TBw2Flags.REPEL_STEPS`, number 0..255) | pokebw2 | `BW2_FLAGS_SECTION_FIELD` | 0 | `TBw2Encounters`: Repel's steps, one less each step (`WILD_ENCOUNTERS.md`) |
 
 The runtime's definitions are made by `TGameFlags.ensure_builtin()`, which every lookup calls, so
 the running gate works even in code that never ran `TGameBoot` (tests that build maps by hand).
