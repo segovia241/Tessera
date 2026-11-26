@@ -1,0 +1,26 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_green.ttf" id="1"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="2"]
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[resource]
+default_font = ExtResource("1")
+default_font_size = 24
+Label/colors/font_color = Color(0.376, 0.376, 0.376, 1)
+Label/colors/font_shadow_color = Color(0.816, 0.816, 0.784, 1)
+Label/constants/shadow_offset_x = 2
+Label/constants/shadow_offset_y = 2
+Label/constants/shadow_outline_size = 0
+Label/constants/line_spacing = 8
+Button/styles/normal = SubResource("empty")
+Button/styles/hover = SubResource("empty")
+Button/styles/pressed = SubResource("empty")
+Button/styles/focus = SubResource("empty")
+Button/styles/disabled = SubResource("empty")
+Bw2SavePanelTitle/base_type = &"Label"
+Bw2SavePanelTitle/fonts/font = ExtResource("2")
+Bw2SavePanelTitle/font_sizes/font_size = 26
+Bw2SavePanelTitle/colors/font_color = Color(1, 1, 1, 1)
+Bw2SavePanelTitle/colors/font_shadow_color = Color(0.2, 0.2, 0.26, 1)

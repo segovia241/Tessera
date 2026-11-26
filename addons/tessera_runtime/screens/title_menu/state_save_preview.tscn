@@ -1,0 +1,51 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/title_menu/t_state_save_preview.gd" id="1"]
+
+[node name="StateSavePreview" type="HBoxContainer" node_paths=PackedStringArray("name_label", "place_label", "time_label", "picture")]
+custom_minimum_size = Vector2(0, 72)
+mouse_filter = 2
+theme_override_constants/separation = 12
+script = ExtResource("1")
+name_label = NodePath("Text/Name")
+place_label = NodePath("Text/Place")
+time_label = NodePath("Text/TimeRow/Time")
+picture = NodePath("Picture")
+
+[node name="Picture" type="TextureRect" parent="."]
+texture_filter = 1
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="Name" type="Label" parent="Text"]
+layout_mode = 2
+theme_type_variation = &"OptionsValue"
+clip_text = true
+
+[node name="Place" type="Label" parent="Text"]
+layout_mode = 2
+clip_text = true
+
+[node name="TimeRow" type="HBoxContainer" parent="Text"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="TimeTitle" type="Label" parent="Text/TimeRow"]
+layout_mode = 2
+theme_type_variation = &"OptionsHint"
+text = "SAVE_PREVIEW_TIME"
+
+[node name="Time" type="Label" parent="Text/TimeRow"]
+layout_mode = 2

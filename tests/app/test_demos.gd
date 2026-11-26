@@ -108,6 +108,7 @@ func _test_runner_main_scene(runner: TDemoRunner, demos: Array[Dictionary], regi
 	var cfg: ConfigFile = ConfigFile.new()
 	check_eq(cfg.load(project.path_join("project.godot")), OK, "with a project.godot")
 	check_eq(String(cfg.get_value("application", "run/main_scene", "")), scene, "whose main scene is the chosen map")
+	check(scene != "res://addons/tessera_runtime/screens/title/title_boot.tscn", "a demo opens its own scene, not the title new projects start on")
 	check(not FileAccess.file_exists(project.path_join(".gdignore")), "and nothing that hides it from Godot")
 	var first: String = String((demo.scenes as Array)[0].scene)
 	runner.export_to(base_dir.path_join("shared"), demo, overlays, first)

@@ -1,0 +1,30 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="1"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_green_narrow.ttf" id="2"]
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[resource]
+default_font = ExtResource("1")
+default_font_size = 26
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_shadow_color = Color(0.2, 0.2, 0.26, 1)
+Label/constants/shadow_offset_x = 2
+Label/constants/shadow_offset_y = 2
+Label/constants/shadow_outline_size = 0
+Label/constants/line_spacing = 0
+Button/styles/normal = SubResource("empty")
+Button/styles/hover = SubResource("empty")
+Button/styles/pressed = SubResource("empty")
+Button/styles/focus = SubResource("empty")
+Button/styles/disabled = SubResource("empty")
+Bw2MenuCaps/base_type = &"Label"
+Bw2MenuCaps/fonts/font = ExtResource("2")
+Bw2MenuCaps/font_sizes/font_size = 24
+Bw2MenuName/base_type = &"Label"
+Bw2MenuName/colors/font_color = Color(0.55, 0.8, 1, 1)
+Bw2MenuName/colors/font_shadow_color = Color(0.16, 0.26, 0.42, 1)
+Bw2MenuWarning/base_type = &"Label"
+Bw2MenuWarning/colors/font_color = Color(1, 0.45, 0.4, 1)
+Bw2MenuWarning/colors/font_shadow_color = Color(0.4, 0.12, 0.12, 1)

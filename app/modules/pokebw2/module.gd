@@ -5,6 +5,19 @@ extends TAppModule
 
 const TEMPLATE_ID: StringName = &"pokebw2"
 const DEMO: String = "res://app/modules/pokebw2/demo"
+## The module's game screens, copied into a new project's `res://screens/` (`TScreenEject`).
+const SCREENS: Dictionary[String, String] = {
+	"party": "res://addons/tessera_pokebw2/screens/party/party_screen.tscn",
+	"summary": "res://addons/tessera_pokebw2/screens/summary/summary_screen.tscn",
+	"options": "res://addons/tessera_pokebw2/screens/options/bw2_options_screen.tscn",
+	"name_input": "res://addons/tessera_pokebw2/screens/name_input/bw2_name_input_screen.tscn",
+	"gender_select": "res://addons/tessera_pokebw2/screens/gender_select/bw2_gender_select_screen.tscn",
+	"title": "res://addons/tessera_pokebw2/screens/title/emerald_title_screen.tscn",
+	"title_menu": "res://addons/tessera_pokebw2/screens/title_menu/bw2_title_menu_screen.tscn",
+	"save": "res://addons/tessera_pokebw2/screens/save/bw2_save_screen.tscn",
+}
+## Art folders copied with them, to `res://screens/art/`.
+const ART: PackedStringArray = ["res://addons/tessera_pokebw2/art/bw2", "res://addons/tessera_pokebw2/art/emerald"]
 
 
 func _init() -> void:
@@ -15,11 +28,12 @@ func _init() -> void:
 
 func project_templates() -> Array[Dictionary]:
 	return [{"id": TEMPLATE_ID, "name": "Pokémon B2W2", "description": description,
-		"overlays": [["res://templates/pokebw2", "."], ["res://addons/tessera_pokebw2", "addons/tessera_pokebw2"]]}]
+		"overlays": [["res://templates/pokebw2", "."], ["res://addons/tessera_pokebw2", "addons/tessera_pokebw2"]],
+		"screens": SCREENS, "art": ART}]
 
 
 func demos() -> Array[Dictionary]:
-	return [{"id": &"pokebw2_maps_2d", "name": "Emerald maps in 2D", "template": TEMPLATE_ID,
+	return [{"id": &"pokebw2_maps_2d", "name": "Emerald maps in 2D", "template": TEMPLATE_ID, "screens": SCREENS, "art": ART,
 		"description": "Littleroot Town, Petalburg City and the two routes on either side of it, converted from pokeemerald with their 16x16 tiles: collisions, elevations, characters, signs and doors as in Emerald, and walking from Petalburg into each route without a fade.",
 		"scenes": [_scene("Villa Raíz", "maps/littleroot_town.tscn"), _scene("Ciudad Petalia", "maps/petalburg_city.tscn"),
 			_scene("Ruta 102", "maps/route_102.tscn"), _scene("Ruta 104", "maps/route_104.tscn")]}]

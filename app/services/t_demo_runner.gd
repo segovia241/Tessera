@@ -66,6 +66,8 @@ func build(dest: String, demo: Dictionary, overlays: Array, scene: String) -> St
 		err = TProjectService.write_project_name(dest.path_join("project.godot"), String(demo.get("name", "Demo")))
 	if err == OK:
 		err = TProjectService.write_project_settings(dest.path_join("project.godot"), "tessera", {"debug/menu": "true"})
+	if err == OK:
+		TScreenEject.eject(dest, TScreenEject.screens_for(demo.get("screens", {}) as Dictionary), PackedStringArray(demo.get("art", [])))
 	if err == OK and not scene.is_empty():
 		err = TProjectService.write_project_settings(dest.path_join("project.godot"), "application", {"run/main_scene": "\"%s\"" % scene})
 	if err != OK:

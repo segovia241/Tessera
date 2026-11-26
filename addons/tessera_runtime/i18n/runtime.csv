@@ -265,6 +265,29 @@ GENDER_SELECT_NO,No,No
 MESSAGE_YES,Yes,Sí
 MESSAGE_NO,No,No
 MESSAGE_PLAYER_NAME,Player,Jugador
+TITLE_GAME_NAME,My Game,Mi juego
+TITLE_PRESS_START,Press any button,Pulsa cualquier botón
+TITLE_MENU_CONTINUE,Continue,Continuar
+TITLE_MENU_NEW_GAME,New Game,Nueva partida
+TITLE_MENU_OPTIONS,Options,Opciones
+TITLE_MENU_CONTINUE_FAILED,The saved game could not be loaded.,No se ha podido cargar la partida guardada.
+TITLE_MENU_NO_START,This game has no start yet. Set tessera/game/start in the project settings.,Este juego aún no tiene comienzo. Define tessera/game/start en los ajustes del proyecto.
+TITLE_MENU_NO_SCREEN,That screen is not available.,Esa pantalla no está disponible.
+TITLE_MENU_WARNING,Warning!,¡Atención!
+TITLE_MENU_OVERWRITE,"There's already a saved game file. If you start a new adventure and save, the old one will be erased. Are you sure you want to start anyway?","Ya hay una partida guardada. Si empiezas una aventura nueva y guardas, se borrará la anterior. ¿Quieres empezar de todos modos?"
+TITLE_MENU_BEGIN,Begin adventure,Empezar la aventura
+TITLE_MENU_BACK,Return to the menu,Volver al menú
+SAVE_MENU_TITLE,Save,Guardar
+SAVE_ASK,Would you like to save the game?,¿Quieres guardar la partida?
+SAVE_OVERWRITE,There is already a saved game file. Is it OK to overwrite it?,Ya hay una partida guardada. ¿Quieres sobrescribirla?
+SAVE_SAVING,Saving... Don't turn off the power.,Guardando... No apagues la consola.
+SAVE_DONE,{player} saved the game.,{player} ha guardado la partida.
+SAVE_FAILED,Save error.,Error al guardar.
+SAVE_YES,Yes,Sí
+SAVE_NO,No,No
+SAVE_PREVIEW_UNNAMED,Player,Jugador
+SAVE_PREVIEW_TIME,Time,Tiempo
+SAVE_PREVIEW_TITLE,Saved Game,Partida guardada
 BAG_TITLE,Bag,Mochila
 BAG_POCKET_ITEMS,Items,Objetos
 BAG_POCKET_KEY_ITEMS,Key Items,Objetos clave

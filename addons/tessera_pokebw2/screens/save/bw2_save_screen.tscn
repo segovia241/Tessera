@@ -1,0 +1,187 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/save/t_save_screen.gd" id="1"]
+[ext_resource type="Theme" path="res://addons/tessera_pokebw2/screens/save/bw2_save_theme.tres" id="2"]
+[ext_resource type="Texture2D" uid="uid://cxddnq2g7wafm" path="res://addons/tessera_pokebw2/art/bw2/ui/save/panel.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://du5xxbe5hdbuo" path="res://addons/tessera_pokebw2/art/bw2/ui/save/dialog_frame.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://cbxu6dprfvg0o" path="res://addons/tessera_pokebw2/art/bw2/ui/save/window_frame.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://qx5ums6ett4s" path="res://addons/tessera_pokebw2/art/bw2/ui/save/cursor.png" id="6"]
+
+[node name="Bw2SaveScreen" type="Control" node_paths=PackedStringArray("previews", "message_label", "choices", "yes_button", "no_button", "yes_selected_frame", "no_selected_frame")]
+custom_minimum_size = Vector2(640, 360)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2")
+script = ExtResource("1")
+previews = NodePath("Panel/Previews")
+message_label = NodePath("MessageBox/Message")
+choices = NodePath("Choices")
+yes_button = NodePath("Choices/Yes")
+no_button = NodePath("Choices/No")
+yes_selected_frame = NodePath("Choices/Yes/Cursor")
+no_selected_frame = NodePath("Choices/No/Cursor")
+opaque = false
+close_on_cancel = false
+
+[node name="Panel" type="Control" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 8.0
+offset_right = 436.0
+offset_bottom = 240.0
+mouse_filter = 2
+
+[node name="Art" type="Control" parent="Panel"]
+layout_mode = 0
+offset_right = 210.0
+offset_bottom = 116.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+
+[node name="Frame" type="NinePatchRect" parent="Panel/Art"]
+layout_mode = 0
+offset_right = 210.0
+offset_bottom = 116.0
+mouse_filter = 2
+texture = ExtResource("3")
+patch_margin_left = 6
+patch_margin_top = 28
+patch_margin_right = 6
+patch_margin_bottom = 44
+
+[node name="Title" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 4.0
+offset_right = 396.0
+offset_bottom = 48.0
+theme_type_variation = &"Bw2SavePanelTitle"
+text = "SAVE_PREVIEW_TITLE"
+vertical_alignment = 1
+
+[node name="Previews" type="VBoxContainer" parent="Panel"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 54.0
+offset_right = 398.0
+offset_bottom = 226.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="MessageBox" type="Control" parent="."]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 256.0
+offset_right = 632.0
+offset_bottom = 352.0
+mouse_filter = 2
+
+[node name="Art" type="Control" parent="MessageBox"]
+layout_mode = 0
+offset_right = 312.0
+offset_bottom = 48.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+
+[node name="Frame" type="NinePatchRect" parent="MessageBox/Art"]
+layout_mode = 0
+offset_right = 312.0
+offset_bottom = 48.0
+mouse_filter = 2
+texture = ExtResource("4")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="Message" type="Label" parent="MessageBox"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 14.0
+offset_right = 600.0
+offset_bottom = 84.0
+autowrap_mode = 3
+
+[node name="Choices" type="Control" parent="."]
+layout_mode = 0
+offset_left = 480.0
+offset_top = 148.0
+offset_right = 632.0
+offset_bottom = 252.0
+
+[node name="Art" type="Control" parent="Choices"]
+layout_mode = 0
+offset_right = 76.0
+offset_bottom = 52.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+
+[node name="Frame" type="NinePatchRect" parent="Choices/Art"]
+layout_mode = 0
+offset_right = 76.0
+offset_bottom = 52.0
+mouse_filter = 2
+texture = ExtResource("5")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="Yes" type="Button" parent="Choices"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 18.0
+offset_right = 132.0
+offset_bottom = 50.0
+focus_mode = 0
+
+[node name="Cursor" type="TextureRect" parent="Choices/Yes"]
+visible = false
+layout_mode = 0
+offset_left = 2.0
+offset_right = 18.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("6")
+expand_mode = 1
+
+[node name="Text" type="Label" parent="Choices/Yes"]
+layout_mode = 0
+offset_left = 24.0
+offset_right = 112.0
+offset_bottom = 32.0
+text = "SAVE_YES"
+uppercase = true
+vertical_alignment = 1
+
+[node name="No" type="Button" parent="Choices"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 54.0
+offset_right = 132.0
+offset_bottom = 86.0
+focus_mode = 0
+
+[node name="Cursor" type="TextureRect" parent="Choices/No"]
+visible = false
+layout_mode = 0
+offset_left = 2.0
+offset_right = 18.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("6")
+expand_mode = 1
+
+[node name="Text" type="Label" parent="Choices/No"]
+layout_mode = 0
+offset_left = 24.0
+offset_right = 112.0
+offset_bottom = 32.0
+text = "SAVE_NO"
+uppercase = true
+vertical_alignment = 1
