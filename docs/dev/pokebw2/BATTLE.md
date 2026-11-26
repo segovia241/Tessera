@@ -374,6 +374,15 @@ silently recreated by code. Here the positions are the nodes.
 
 Ports of NoomEngine's `MegaEvolutionEffect`, `DynamaxEffect` and `MegaCutin`.
 
+- **Drawing**: lights are bands built point by point (`_draw_ribbon`: a width and a colour per
+  point, drawn as quads), so they can end in fine points: `_draw_glow_ribbon` (soft band, band and
+  white core) for the rings and sweeps, `_draw_ray` (a needle) for the falling and bursting rays
+  of both effects. The Mega Evolution was redrawn after the user's references and no longer
+  matches NoomEngine's: rings whose far half goes behind the Pokémon, sweeps across the screen,
+  beams rising from the ground, four-point sparkles and diamonds, and a white silhouette inside a
+  halo instead of an opaque sphere (`orb_solid` brings the sphere back). Its own drawing uses an
+  additive material.
+
 - **Layers**: the effect node is added to the slot's layout as its last child and draws in front of
   every Pokémon. `setup` adds sibling nodes named `Effect*` inside the layout: `EffectFade` before
   the first slot (the stage fade, over the platforms and under every Pokémon), `EffectBack` right

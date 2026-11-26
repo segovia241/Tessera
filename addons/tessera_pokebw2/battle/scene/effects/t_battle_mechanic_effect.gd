@@ -224,13 +224,75 @@ func _sync_ghost(ghost: Sprite2D) -> ShaderMaterial:
 	return material
 
 
+## A band along `points` with a width and a colour per point: widths that go to zero at the ends
+## give fine tips instead of square cuts.
+func _draw_ribbon(layer: Node2D, points: PackedVector2Array, widths: PackedFloat32Array, colors: PackedColorArray) -> void:
+	var count: int = points.size()
+	if count < 2:
+		return
+	var left: PackedVector2Array = PackedVector2Array()
+	var right: PackedVector2Array = PackedVector2Array()
+	for i: int in count:
+		var along: Vector2 = points[mini(i + 1, count - 1)] - points[maxi(i - 1, 0)]
+		var side: Vector2 = along.orthogonal().normalized() * widths[i] * 0.5
+		left.append(points[i] + side)
+		right.append(points[i] - side)
+	var no_uvs: PackedVector2Array = PackedVector2Array()
+	for i: int in count - 1:
+		if colors[i].a <= 0.004 and colors[i + 1].a <= 0.004:
+			continue
+		layer.draw_primitive(PackedVector2Array([left[i], left[i + 1], right[i + 1], right[i]]), PackedColorArray([colors[i], colors[i + 1], colors[i + 1], colors[i]]), no_uvs)
+
+
+## A ribbon of light: a wide soft band, the band and a white core.
+func _draw_glow_ribbon(layer: Node2D, points: PackedVector2Array, widths: PackedFloat32Array, colors: PackedColorArray, core: float = 0.35) -> void:
+	var count: int = points.size()
+	var wide: PackedFloat32Array = PackedFloat32Array()
+	var thin: PackedFloat32Array = PackedFloat32Array()
+	var soft: PackedColorArray = PackedColorArray()
+	var white: PackedColorArray = PackedColorArray()
+	for i: int in count:
+		wide.append(widths[i] * 2.6)
+		thin.append(widths[i] * core)
+		soft.append(Color(colors[i].r, colors[i].g, colors[i].b, colors[i].a * 0.28))
+		white.append(Color(1.0, 1.0, 1.0, colors[i].a))
+	_draw_ribbon(layer, points, wide, soft)
+	_draw_ribbon(layer, points, widths, colors)
+	_draw_ribbon(layer, points, thin, white)
+
+
+## A needle of light from `tail` to `head`: thin at the tail, widest past the middle and a fine
+## point at the head.
 func _draw_ray(layer: Node2D, tail: Vector2, head: Vector2, color: Color, width: float) -> void:
-	var steps: int = 8
-	for j: int in steps:
-		var from: float = float(j) / steps
-		var to: float = float(j + 1) / steps
-		layer.draw_line(tail.lerp(head, from), tail.lerp(head, to), Color(color.r, color.g, color.b, color.a * to), width * (0.3 + 0.9 * to), true)
-	layer.draw_line(tail.lerp(head, 0.7), head, Color(1.0, 1.0, 1.0, color.a * 0.9), width * 0.45, true)
+	var steps: int = 6
+	var points: PackedVector2Array = PackedVector2Array()
+	var widths: PackedFloat32Array = PackedFloat32Array()
+	var colors: PackedColorArray = PackedColorArray()
+	for j: int in steps + 1:
+		var f: float = float(j) / steps
+		var shape: float = sin(PI * pow(f, 1.6))
+		points.append(tail.lerp(head, f))
+		widths.append(width * 1.3 * shape)
+		colors.append(Color(color.r, color.g, color.b, color.a * minf(1.0, f * 2.0)))
+	_draw_ribbon(layer, points, widths, colors)
+	layer.draw_line(tail.lerp(head, 0.45), tail.lerp(head, 0.97), Color(1.0, 1.0, 1.0, color.a * 0.85), 1.0, true)
+
+
+## A four-point sparkle: two thin rhombi.
+func _draw_sparkle(layer: Node2D, center: Vector2, radius: float, color: Color) -> void:
+	if radius <= 0.3 or color.a <= 0.004:
+		return
+	var thin: float = radius * 0.16
+	layer.draw_colored_polygon(PackedVector2Array([center + Vector2(0.0, -radius), center + Vector2(thin, 0.0), center + Vector2(0.0, radius), center + Vector2(-thin, 0.0)]), color)
+	layer.draw_colored_polygon(PackedVector2Array([center + Vector2(-radius * 0.75, 0.0), center + Vector2(0.0, -thin), center + Vector2(radius * 0.75, 0.0), center + Vector2(0.0, thin)]), color)
+
+
+func _draw_diamond(layer: Node2D, center: Vector2, radius: float, turn: float, color: Color) -> void:
+	if radius <= 0.3 or color.a <= 0.004:
+		return
+	var long: Vector2 = Vector2.from_angle(turn) * radius
+	var short: Vector2 = long.orthogonal() * 0.5
+	layer.draw_colored_polygon(PackedVector2Array([center + long, center + short, center - long, center - short]), color)
 
 
 func _draw_falling_rays(layer: Node2D, target: Vector2, size: float, amount: float, colors: Gradient, count: int, fall_time: float, length: float, width: float, spin: float, far_factor: float, near_factor: float) -> void:
