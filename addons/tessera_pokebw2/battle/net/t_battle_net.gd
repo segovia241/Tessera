@@ -8,10 +8,17 @@ extends RefCounted
 ## not choose within `choice_timeout_ticks`, forfeits; when the host leaves every battle ends.
 ## Spectators get the public events. Create one on every peer and call `poll()` every tick after
 ## `TNetSession.poll()`.
+##
+## Team battles: `invite_partner` asks another player to team up against the computer. On accept
+## the host runs a doubles battle with the inviter as "p1a", the invited player as "p1b" (each with
+## its own team) and an AI on p2 with `partner_ai_team`. A partner who leaves is replaced by the
+## computer for the rest of the battle (the other partner gets `partner_left`); one who runs out of
+## time has that one request answered by the computer.
 
 signal challenged(challenger: int, challenge_id: int, format: String)
 signal challenge_closed(peer: int, challenge_id: int, reason: String)
 signal battle_started(client: TBattleNetClient)
+signal partner_invited(inviter: int, invite_id: int)
 
 const CHANNEL: int = TNetSession.CHANNEL_CUSTOM_START + 8
 
@@ -24,6 +31,7 @@ const MSG_UNDO: int = 6
 const MSG_FORFEIT: int = 7
 const MSG_SPECTATE: int = 8
 const MSG_STOP_SPECTATING: int = 9
+const MSG_INVITE: int = 10
 const MSG_CHALLENGED: int = 20
 const MSG_CHALLENGE_CLOSED: int = 21
 const MSG_BATTLE_START: int = 22
@@ -31,11 +39,15 @@ const MSG_EVENTS: int = 23
 const MSG_REQUEST: int = 24
 const MSG_REJECTED: int = 25
 const MSG_END: int = 26
+const MSG_INVITED: int = 27
+const MSG_PARTNER_LEFT: int = 28
 
 const FLAG_DEFLATE: int = 1
 const COMPRESS_FROM: int = 160
 const MAX_BLOB: int = 1 << 20
 const SPECTATOR: int = 255
+const WHOLE_SIDE: int = 255
+const PARTNER_FORMAT: int = 254
 
 const CLOSED_DECLINED: int = 0
 const CLOSED_CANCELLED: int = 1
@@ -68,6 +80,13 @@ var channel: int = CHANNEL
 ## Ticks a player may take to answer a request before forfeiting; 0 waits forever.
 var choice_timeout_ticks: int = 60 * 120
 var max_team_bytes: int = 8192
+## Host: the computer's team in team battles; invitations are refused while it is empty.
+var partner_ai_team: String = ""
+var partner_ai_name: String = ""
+## Host: makes the computer player of a team battle (a `TBattleAI`); by default a `TBattleRandomAI`.
+var partner_ai_factory: Callable = Callable()
+## Host: how many Pokémon each partner may bring.
+var partner_team_size: int = 3
 ## Makes the host's simulators; by default `TBattleSession.backend_factory`.
 var backend_factory: Callable = Callable()
 ## Sizes of the largest packet sent per message id, for measuring.
@@ -95,6 +114,7 @@ class HostChallenge:
 	var counter: int = 0
 	var format: int = 0
 	var team: String = ""
+	var partners: bool = false
 
 
 class HostBattle:
@@ -147,6 +167,33 @@ func challenge(peer: int, format: String, team: String) -> int:
 	_put_blob(b, team.to_utf8_buffer())
 	_to_host(b.data_array)
 	return _challenge_counter
+
+
+## Asks `peer` to team up against the computer, bringing `team` (seen by the host only). Returns
+## the invitation id, or -1. The answer comes as `battle_started` or `challenge_closed`.
+func invite_partner(peer: int, team: String) -> int:
+	if not session.is_online() or team.is_empty():
+		return -1
+	_challenge_counter = (_challenge_counter + 1) & 0xffff
+	_outgoing[_challenge_counter] = peer
+	var b: StreamPeerBuffer = _begin(MSG_INVITE)
+	b.put_u32(peer)
+	b.put_u16(_challenge_counter)
+	_put_blob(b, team.to_utf8_buffer())
+	_to_host(b.data_array)
+	return _challenge_counter
+
+
+func accept_partner(inviter: int, invite_id: int, team: String) -> void:
+	accept(inviter, invite_id, team)
+
+
+func decline_partner(inviter: int, invite_id: int) -> void:
+	decline(inviter, invite_id)
+
+
+func cancel_partner(invite_id: int) -> void:
+	cancel_challenge(invite_id)
 
 
 func accept(challenger: int, challenge_id: int, team: String) -> void:
@@ -224,10 +271,13 @@ func poll() -> void:
 		if hosted == null:
 			continue
 		hosted.battle.poll()
-		for side: String in hosted.deadlines.keys():
-			if session.tick > hosted.deadlines[side]:
-				hosted.deadlines.erase(side)
-				hosted.battle.forfeit(side, REASON_TIMEOUT)
+		for seat: String in hosted.deadlines.keys():
+			if session.tick > hosted.deadlines[seat]:
+				hosted.deadlines.erase(seat)
+				if seat.length() == 3:
+					hosted.battle.choose_for(seat)
+				else:
+					hosted.battle.forfeit(seat, REASON_TIMEOUT)
 
 
 func send_choice(client: TBattleNetClient, choice: String) -> void:
@@ -336,6 +386,12 @@ func _on_host_packet(from: int, packet: PackedByteArray) -> void:
 			var counter: int = b.get_u16()
 			var format: int = b.get_u8()
 			_host_challenge(from, to, counter, format, read_blob(b).get_string_from_utf8())
+		MSG_INVITE:
+			if b.get_available_bytes() < 7:
+				return
+			var to: int = b.get_u32()
+			var counter: int = b.get_u16()
+			_host_challenge(from, to, counter, PARTNER_FORMAT, read_blob(b).get_string_from_utf8())
 		MSG_ACCEPT:
 			if b.get_available_bytes() < 7:
 				return
@@ -407,18 +463,21 @@ func _host_challenge(from: int, to: int, counter: int, format: int, team: String
 	open.counter = counter
 	open.format = format
 	open.team = team
+	open.partners = format == PARTNER_FORMAT
 	var key: int = challenge_key(from, counter)
-	if to == from or not _is_player(to) or format >= FORMATS.size() or not _team_ok(team) or _challenges.has(key):
+	var format_ok: bool = (open.partners and not partner_ai_team.strip_edges().is_empty()) or format < FORMATS.size()
+	if to == from or not _is_player(to) or not format_ok or not _team_ok(team, open.partners) or _challenges.has(key):
 		_send_closed(from, open, CLOSED_INVALID)
 		return
 	if _player_battle.has(from) or _player_battle.has(to):
 		_send_closed(from, open, CLOSED_BUSY)
 		return
 	_challenges[key] = open
-	var b: StreamPeerBuffer = _begin(MSG_CHALLENGED)
+	var b: StreamPeerBuffer = _begin(MSG_INVITED if open.partners else MSG_CHALLENGED)
 	b.put_u32(from)
 	b.put_u16(counter)
-	b.put_u8(format)
+	if not open.partners:
+		b.put_u8(format)
 	_to_peer(to, b.data_array)
 
 
@@ -428,7 +487,7 @@ func _host_accept(by: int, challenger: int, counter: int, team: String) -> void:
 	if open == null or open.to != by:
 		return
 	_challenges.erase(key)
-	if not _team_ok(team):
+	if not _team_ok(team, open.partners):
 		_send_closed(by, open, CLOSED_INVALID)
 		_send_closed(challenger, open, CLOSED_INVALID)
 		return
@@ -437,18 +496,29 @@ func _host_accept(by: int, challenger: int, counter: int, team: String) -> void:
 		_send_closed(challenger, open, CLOSED_BUSY)
 		return
 	var setup: TBattleSetup = TBattleSetup.new()
-	setup.format = FORMATS[open.format]
-	setup.teams = {"p1": open.team, "p2": team}
-	setup.names = {"p1": session.player_name_of(challenger), "p2": session.player_name_of(by)}
-	setup.seats = {"p1": TBattleSetup.Seat.REMOTE, "p2": TBattleSetup.Seat.REMOTE}
+	var peers: Dictionary[String, int] = {}
+	if open.partners:
+		setup = TBattleSetup.team_vs_ai(open.team, team, partner_ai_team, session.player_name_of(challenger),
+			session.player_name_of(by), partner_ai_name)
+		setup.partner_team_size = partner_team_size
+		setup.seats = {"p1a": TBattleSetup.Seat.REMOTE, "p1b": TBattleSetup.Seat.REMOTE, "p2": TBattleSetup.Seat.AI}
+		peers = {"p1a": challenger, "p1b": by}
+	else:
+		setup.format = FORMATS[open.format]
+		setup.teams = {"p1": open.team, "p2": team}
+		setup.names = {"p1": session.player_name_of(challenger), "p2": session.player_name_of(by)}
+		setup.seats = {"p1": TBattleSetup.Seat.REMOTE, "p2": TBattleSetup.Seat.REMOTE}
+		peers = {"p1": challenger, "p2": by}
 	var factory: Callable = backend_factory if backend_factory.is_valid() else TBattleSession.backend_factory
 	var backend: TBattleBackend = factory.call() as TBattleBackend if factory.is_valid() else null
 	var battle: TBattleSession = TBattleSession.new(setup, backend)
+	if open.partners and partner_ai_factory.is_valid():
+		battle.set_ai("p2", partner_ai_factory.call() as TBattleAI)
 	_battle_counter = (_battle_counter % 0xffff) + 1
 	var hosted: HostBattle = HostBattle.new()
 	hosted.id = _battle_counter
 	hosted.battle = battle
-	hosted.peers = {"p1": challenger, "p2": by}
+	hosted.peers = peers
 	battle.side_events.connect(_on_side_events.bind(hosted.id))
 	battle.public_events.connect(_on_public_events.bind(hosted.id))
 	battle.side_request.connect(_on_side_request.bind(hosted.id))
@@ -468,12 +538,18 @@ func _host_accept(by: int, challenger: int, counter: int, team: String) -> void:
 			_challenges.erase(other_key)
 			_send_closed(other.from, other, CLOSED_BUSY)
 			_send_closed(other.to, other, CLOSED_BUSY)
+	if open.partners:
+		_send_start(challenger, hosted, 0, 0, challenger, counter, 0, by)
+		_send_start(by, hosted, 0, 0, challenger, counter, 1, challenger)
+		return
 	_send_start(challenger, hosted, 0, by, challenger, counter)
 	_send_start(by, hosted, 1, challenger, challenger, counter)
 
 
-func _team_ok(team: String) -> bool:
-	return not team.strip_edges().is_empty() and team.to_utf8_buffer().size() <= max_team_bytes
+func _team_ok(team: String, partner: bool = false) -> bool:
+	if team.strip_edges().is_empty() or team.to_utf8_buffer().size() > max_team_bytes:
+		return false
+	return not partner or TBattleSetup.team_members(team).size() <= partner_team_size
 
 
 func _send_closed(peer: int, open: HostChallenge, reason: int) -> void:
@@ -485,7 +561,8 @@ func _send_closed(peer: int, open: HostChallenge, reason: int) -> void:
 	_to_peer(peer, b.data_array)
 
 
-func _send_start(peer: int, hosted: HostBattle, side_index: int, opponent: int, challenger: int, counter: int) -> void:
+func _send_start(peer: int, hosted: HostBattle, side_index: int, opponent: int, challenger: int, counter: int,
+		slot: int = WHOLE_SIDE, partner: int = 0) -> void:
 	var b: StreamPeerBuffer = _begin(MSG_BATTLE_START)
 	b.put_u16(hosted.id)
 	b.put_u8(FORMATS.find(hosted.battle.setup.format))
@@ -493,6 +570,8 @@ func _send_start(peer: int, hosted: HostBattle, side_index: int, opponent: int, 
 	b.put_u32(opponent)
 	b.put_u32(challenger)
 	b.put_u16(counter)
+	b.put_u8(slot)
+	b.put_u32(partner)
 	_to_peer(peer, b.data_array)
 
 
@@ -512,7 +591,7 @@ func _lines(events: Array[TBattleEvent]) -> PackedStringArray:
 
 func _on_side_events(side: String, events: Array[TBattleEvent], battle_id: int) -> void:
 	var hosted: HostBattle = _battles.get(battle_id)
-	if hosted != null and not events.is_empty():
+	if hosted != null and not events.is_empty() and hosted.peers.has(side):
 		_send_events(hosted.peers[side], battle_id, _lines(events))
 
 
@@ -528,7 +607,7 @@ func _on_public_events(events: Array[TBattleEvent], battle_id: int) -> void:
 
 func _on_side_request(side: String, request: TBattleRequest, battle_id: int) -> void:
 	var hosted: HostBattle = _battles.get(battle_id)
-	if hosted == null:
+	if hosted == null or not hosted.peers.has(side):
 		return
 	var b: StreamPeerBuffer = _begin(MSG_REQUEST)
 	b.put_u16(battle_id)
@@ -538,7 +617,7 @@ func _on_side_request(side: String, request: TBattleRequest, battle_id: int) -> 
 
 func _on_side_rejected(side: String, message: String, battle_id: int) -> void:
 	var hosted: HostBattle = _battles.get(battle_id)
-	if hosted == null:
+	if hosted == null or not hosted.peers.has(side):
 		return
 	var b: StreamPeerBuffer = _begin(MSG_REJECTED)
 	b.put_u16(battle_id)
@@ -589,6 +668,18 @@ func _on_client_packet(packet: PackedByteArray) -> void:
 				return
 			_incoming[challenge_key(challenger, counter)] = format
 			challenged.emit(challenger, counter, FORMATS[format])
+		MSG_INVITED:
+			if b.get_available_bytes() < 6:
+				return
+			var inviter: int = b.get_u32()
+			var counter: int = b.get_u16()
+			_incoming[challenge_key(inviter, counter)] = PARTNER_FORMAT
+			partner_invited.emit(inviter, counter)
+		MSG_PARTNER_LEFT:
+			var client: TBattleNetClient = _client_for(b)
+			if client != null:
+				client.partner_peer = 0
+				client.partner_left.emit()
 		MSG_CHALLENGE_CLOSED:
 			if b.get_available_bytes() < 11:
 				return
@@ -611,6 +702,8 @@ func _on_client_packet(packet: PackedByteArray) -> void:
 			var opponent: int = b.get_u32()
 			var challenger: int = b.get_u32()
 			var counter: int = b.get_u16()
+			var slot: int = b.get_u8() if b.get_available_bytes() >= 1 else WHOLE_SIDE
+			var partner: int = b.get_u32() if b.get_available_bytes() >= 4 else 0
 			if format >= FORMATS.size() or _clients.has(battle_id):
 				return
 			if challenger == session.local_peer_id():
@@ -618,7 +711,10 @@ func _on_client_packet(packet: PackedByteArray) -> void:
 			else:
 				_incoming.erase(challenge_key(challenger, counter))
 			var side: String = TBattleSetup.SIDES[side_index] if side_index < TBattleSetup.SIDES.size() else ""
+			if not side.is_empty() and slot < TBattleSetup.PARTNER_LETTERS.length():
+				side += TBattleSetup.PARTNER_LETTERS[slot]
 			var client: TBattleNetClient = TBattleNetClient.new(self, battle_id, side, FORMATS[format], opponent)
+			client.partner_peer = partner
 			_clients[battle_id] = client
 			battle_started.emit(client)
 		MSG_EVENTS:
@@ -670,8 +766,26 @@ func _on_player_left(peer: int) -> void:
 	for hosted: HostBattle in _battles.values():
 		hosted.spectators.erase(peer)
 		var side: String = hosted.peers.find_key(peer) if hosted.peers.values().has(peer) else ""
-		if not side.is_empty():
+		if side.is_empty():
+			continue
+		if side.length() == 3:
+			_partner_left(hosted, side, peer)
+		else:
 			hosted.battle.forfeit(side, REASON_OPPONENT_LEFT)
+
+
+func _partner_left(hosted: HostBattle, seat: String, peer: int) -> void:
+	hosted.peers.erase(seat)
+	hosted.deadlines.erase(seat)
+	_player_battle.erase(peer)
+	if hosted.peers.is_empty():
+		hosted.battle.cancel()
+		return
+	hosted.battle.hand_to_ai(seat)
+	var b: StreamPeerBuffer = _begin(MSG_PARTNER_LEFT)
+	b.put_u16(hosted.id)
+	for other: int in hosted.peers.values():
+		_to_peer(other, b.data_array)
 
 
 func _on_session_ended(_reason: String) -> void:
