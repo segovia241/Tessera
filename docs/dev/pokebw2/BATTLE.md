@@ -407,6 +407,18 @@ Ports of NoomEngine's `MegaEvolutionEffect`, `DynamaxEffect` and `MegaCutin`.
   lines before it. `switch`, `detailschange`, `-primal` arrive in a row; the sprite change is kept
   like a Mega Evolution's and `TBattleEffects.primal(slot, swap)` plays it, then
   `BATTLE_MSG_PRIMAL`. `_play_transition` is the shared part of both.
+- **When they trigger** (the simulator's rules, checked against the real engine by
+  `tests/pokebw2/battle/test_battle_legend_conditions.gd`):
+  - Rayquaza gets the Mega option (`canMegaEvo` in its request) when it knows Dragon Ascent, holds
+    anything but a Z-Crystal (or nothing) and the battle has `mega_rayquaza` on (the default; it
+    adds the `+Past` rule). The player chooses it with a move (`move N mega`); it Mega Evolves
+    during that turn, before its move. It is the side's one Mega Evolution: after it no other
+    Pokémon of the side can Mega Evolve, and after another one Rayquaza cannot.
+  - Kyogre with the Blue Orb and Groudon with the Red Orb revert when they enter the field (also
+    as leads, before turn 1), with nothing to choose. On the bench they stay normal. It happens
+    once: they come back in already primal. The other's orb, no orb, or another species holding
+    the orb do nothing, and the orb cannot be removed from its owner (Knock Off leaves it). A
+    Primal Reversion does not use up the Mega Evolution, and both can revert in one battle.
 - **Scenes per species**: `TBattleEffects.species_scenes` maps a base species id to its own
   transition, used for its Mega Evolution or Primal Reversion instead of `mega_scene`:
   `primal_kyogre_effect.tscn` (blues), `primal_groudon_effect.tscn` (reds) and
