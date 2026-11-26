@@ -132,7 +132,9 @@ func _create(dialog: TCreateProjectDialog, project_name: String, parent_dir: Str
 	var template: Dictionary = app.modules.find_template(template_id)
 	if not template.is_empty():
 		overlays = template.get("overlays", [])
-	var info: Dictionary = app.service.create_project(project_name, parent_dir, overlays, size)
+	var screens: Dictionary = template.get("screens", {}) as Dictionary
+	var art: PackedStringArray = PackedStringArray(template.get("art", []))
+	var info: Dictionary = app.service.create_project(project_name, parent_dir, overlays, size, screens, art)
 	if info.is_empty():
 		dialog.folder_field.error = app.service.last_error
 		return
