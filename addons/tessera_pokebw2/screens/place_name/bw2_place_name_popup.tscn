@@ -1,0 +1,127 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/place_name/t_bw2_place_name_popup.gd" id="1_popup"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/place_name/plate_top_b2.png" id="2_ptb2"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/place_name/plate_top_w2.png" id="3_ptw2"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/place_name/plate_bottom_b2.png" id="4_pbb2"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/place_name/plate_bottom_w2.png" id="5_pbw2"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/place_name/season_spring.png" id="6_spring"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/place_name/season_summer.png" id="7_summer"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/place_name/season_autumn.png" id="8_autumn"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/place_name/season_winter.png" id="9_winter"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/place_name/band_top_shape.png" id="10_top"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/place_name/band_bottom_shape.png" id="11_bottom"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/place_name/icon_none.png" id="12_none"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="13_font"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_name"]
+font = ExtResource("13_font")
+font_size = 13
+font_color = Color(1, 1, 1, 1)
+shadow_size = 0
+shadow_color = Color(0.4509804, 0.4509804, 0.4509804, 1)
+shadow_offset = Vector2(1, 1)
+
+[node name="PlaceNamePopup" type="Control" node_paths=PackedStringArray("name_label", "icon_rect", "band", "band_plate", "bottom_band", "bottom_plate", "season_icon")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+script = ExtResource("1_popup")
+name_label = NodePath("Stage/Top/Name")
+icon_rect = NodePath("Stage/Top/Icon")
+default_icon = ExtResource("12_none")
+band = NodePath("Stage/Top")
+band_plate = NodePath("Stage/Top/Shape/Plate")
+bottom_band = NodePath("Stage/Bottom")
+bottom_plate = NodePath("Stage/Bottom/Shape/Plate")
+season_icon = NodePath("Stage/Bottom/Season")
+plate_top_b2 = ExtResource("2_ptb2")
+plate_top_w2 = ExtResource("3_ptw2")
+plate_bottom_b2 = ExtResource("4_pbb2")
+plate_bottom_w2 = ExtResource("5_pbw2")
+season_textures = Array[Texture2D]([ExtResource("6_spring"), ExtResource("7_summer"), ExtResource("8_autumn"), ExtResource("9_winter")])
+
+[node name="Stage" type="Control" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 180.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+
+[node name="Top" type="Control" parent="Stage"]
+visible = false
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="Shape" type="TextureRect" parent="Stage/Top"]
+clip_children = 1
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("10_top")
+
+[node name="Plate" type="TextureRect" parent="Stage/Top/Shape"]
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("2_ptb2")
+
+[node name="Icon" type="TextureRect" parent="Stage/Top"]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("12_none")
+
+[node name="Name" type="Label" parent="Stage/Top"]
+clip_contents = true
+layout_mode = 0
+offset_left = 30.0
+offset_top = 3.0
+offset_right = 230.0
+offset_bottom = 19.0
+mouse_filter = 2
+text = "PLACE_NAME_SAMPLE"
+label_settings = SubResource("LabelSettings_name")
+clip_text = true
+
+[node name="Bottom" type="Control" parent="Stage"]
+visible = false
+layout_mode = 0
+offset_top = -12.0
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+
+[node name="Shape" type="TextureRect" parent="Stage/Bottom"]
+clip_children = 1
+layout_mode = 0
+offset_top = 160.0
+offset_right = 320.0
+offset_bottom = 192.0
+mouse_filter = 2
+texture = ExtResource("11_bottom")
+
+[node name="Plate" type="TextureRect" parent="Stage/Bottom/Shape"]
+layout_mode = 0
+offset_top = -8.0
+offset_right = 320.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("4_pbb2")
+
+[node name="Season" type="TextureRect" parent="Stage/Bottom"]
+layout_mode = 0
+offset_left = 258.0
+offset_top = 172.0
+offset_right = 306.0
+offset_bottom = 188.0
+mouse_filter = 2
+texture = ExtResource("6_spring")

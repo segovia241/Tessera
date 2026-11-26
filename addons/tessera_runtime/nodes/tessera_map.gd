@@ -111,7 +111,7 @@ func build() -> void:
 	var nodes: Array[TesseraActor] = []
 	_collect_actor_nodes(self, nodes)
 	_collect_warps(self)
-	_place_arrival(nodes, TMapTravel.take_arrival())
+	var entry: int = _place_arrival(nodes, TMapTravel.take_arrival())
 	for node: TesseraActor in nodes:
 		register_actor_node(node)
 	world.step_finished.connect(_check_warp)
@@ -126,10 +126,13 @@ func build() -> void:
 	for player: TesseraPlayer in _players:
 		player.map_allows_running = allow_running
 	if is_inside_tree():
+		if entry == TMapTravel.Entry.START and TSave.is_continuing(self):
+			entry = TMapTravel.Entry.CONTINUE
 		TSave.map_started(self)
 		TMapMusic.play_for(self)
 	map_ready.emit()
 	if is_inside_tree():
+		TMapTravel.enter(self, entry)
 		TesseraNetwork.follow_into(self)
 
 
@@ -151,25 +154,28 @@ func _collect_warps(node: Node) -> void:
 			_collect_warps(child)
 
 
-func _place_arrival(nodes: Array[TesseraActor], arrival: Dictionary) -> void:
+func _place_arrival(nodes: Array[TesseraActor], arrival: Dictionary) -> int:
 	var connection: Dictionary = TMapTravel.take_connection(scene_path())
 	var cell: Vector2i = Vector2i.ZERO
 	var facing: int = TDir.NONE
+	var entry: int = TMapTravel.Entry.CONNECTION
 	if not connection.is_empty():
 		cell = connection.cell
 		facing = connection.facing
 	else:
 		var warp: TWarp = warps.arrival(arrival)
 		if warp == null:
-			return
+			return TMapTravel.Entry.START
 		cell = warp.arrival_cell(arrival.get("offset", Vector2i.ZERO))
 		facing = warp.arrival_facing
+		entry = TMapTravel.Entry.WARP
 	for node: TesseraActor in nodes:
 		if node is TesseraPlayer:
 			node.global_position = to_global(node.position_for_pixel(cell * get_tile_size()))
 			if facing != TDir.NONE:
 				node.facing = facing
-			return
+			break
+	return entry
 
 
 func _check_warp(actor: TActor) -> void:
@@ -511,7 +517,7 @@ func _draw_overlay() -> void:
 static func draw_data_overlay(canvas: CanvasItem, g: TMapGrid, base_elevation: int) -> void:
 	var t: int = g.tile_size
 	var font: Font = ThemeDB.fallback_font
-	var font_size: int = maxi(t / 3, 5)
+	var font_size: int = maxi(t * 7 / 16, 6)
 	for y: int in range(g.rect.position.y, g.rect.end.y):
 		for x: int in range(g.rect.position.x, g.rect.end.x):
 			var c: Vector2i = Vector2i(x, y)
