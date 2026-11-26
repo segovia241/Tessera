@@ -3,10 +3,11 @@ extends TBattleRoomEffect
 ## A terrain starting (Electric, Grassy, Misty, Psychic), made for Tessera since Black 2 / White 2
 ## has none. It plays like the rooms (`TBattleRoomEffect`): everything fades to black, the stage is
 ## replaced by a full-screen background with the Pokémon standing on it, it is held, and the same
-## fades bring the stage back. The background is not a picture but `terrain.gdshader`: a wall and
-## a floor in perspective, as Trick Room's grid, drawn by `mode` (0 a crackling grid, 1 swaying
-## grass, 2 drifting fog, 3 ripples) in the terrain's colours. It uses nothing of the backdrop and
-## leaves nothing behind.
+## fades bring the stage back. The background is not a picture but `terrain.gdshader`, after the
+## user's references (the terrains of the 3DS games): a bright, hazy field of the terrain's colour
+## with a glowing band on the horizon and a soft light on the floor, plus a detail by `mode`: 0
+## flickering bolts along the band, 1 faint vines and leaves on the wall, 2 drifting fog, 3
+## ripples. It uses nothing of the backdrop and leaves nothing behind.
 
 const SHADER: Shader = preload("res://addons/tessera_pokebw2/battle/scene/effects/field/terrain.gdshader")
 

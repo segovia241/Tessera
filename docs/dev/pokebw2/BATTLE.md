@@ -526,9 +526,11 @@ replace each other).
   `grassy_terrain.tscn`, `misty_terrain.tscn`, `psychic_terrain.tscn`): made for Tessera, B2W2 has
   none. They play like the rooms: the same fades through black, a full-screen background with the
   Pokémon standing on it, held for 80 frames, and back. The background is not a picture:
-  `_make_background` returns a `ColorRect` over `area` with `terrain.gdshader`, which draws a wall
-  and a floor in perspective (as Trick Room's grid, `horizon` is where they meet) by `mode`: a
-  crackling grid, swaying grass, drifting fog, ripples, in `color_a` / `color_b`. They use nothing
+  `_make_background` returns a `ColorRect` over `area` with `terrain.gdshader`, drawn after the
+  user's references (the terrains of the 3DS games): a bright, hazy field of the terrain's colour
+  (`color_a` / `color_b`), a glowing band at `horizon` and a soft light on the floor, plus a detail
+  by `mode`: flickering bolts along the band, faint vines and leaves on the wall, drifting fog,
+  ripples. They use nothing
   of the stage's backdrop (a placeholder that will be replaced) and leave nothing on it. Sound:
   `field/sfx/<terrain>.wav`, Essentials' `PRSFX- <Terrain>.wav`.
 - **Not animated**: Gravity, Mud Sport and Water Sport have B2W2 animations of another kind (3D

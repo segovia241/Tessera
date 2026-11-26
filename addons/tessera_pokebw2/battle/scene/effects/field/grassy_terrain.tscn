@@ -8,5 +8,5 @@ script = ExtResource("1_script")
 hold_frames = 80
 sounds = Array[AudioStream]([ExtResource("2_se")])
 mode = 1
-color_a = Color(0.1, 0.45, 0.15, 1)
-color_b = Color(0.55, 1, 0.4, 1)
+color_a = Color(0.35, 0.78, 0.45, 1)
+color_b = Color(0.75, 0.98, 0.8, 1)
