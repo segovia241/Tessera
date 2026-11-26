@@ -163,6 +163,8 @@ turns_to_talker = false
 position = Vector2(168, 312)
 script = ExtResource("12_7qfa8")
 kind = 1
+target_map = "res://maps/test_map.tscn"
+target_warp = &"door"
 arrival_facing = 1
 
 [node name="warp_1" type="Node2D" parent="." unique_id=60087628]
@@ -207,7 +209,7 @@ script = ExtResource("13_s73xd")
 [node name="Network" type="Node" parent="." unique_id=1927131125]
 process_physics_priority = -1
 script = ExtResource("14_8bop2")
-shared_maps = PackedStringArray("res://maps/littleroot_town.tscn", "res://maps/route_102.tscn", "res://maps/route_104.tscn")
+shared_maps = PackedStringArray("res://maps/littleroot_town.tscn", "res://maps/route_102.tscn", "res://maps/route_104.tscn", "res://maps/test_map.tscn")
 
 [node name="NameTags" type="Node" parent="." unique_id=518789564]
 script = ExtResource("15_lfa7k")

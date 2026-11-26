@@ -136,7 +136,7 @@ script = ExtResource("12_xoopo")
 [node name="Network" type="Node" parent="." unique_id=1351275794]
 process_physics_priority = -1
 script = ExtResource("13_l746j")
-shared_maps = PackedStringArray("res://app/modules/pokebw2/demo/maps/petalburg_city.tscn", "res://app/modules/pokebw2/demo/maps/route_102.tscn", "res://app/modules/pokebw2/demo/maps/route_104.tscn")
+shared_maps = PackedStringArray("res://app/modules/pokebw2/demo/maps/petalburg_city.tscn", "res://app/modules/pokebw2/demo/maps/route_102.tscn", "res://app/modules/pokebw2/demo/maps/route_104.tscn", "res://app/modules/pokebw2/demo/maps/test_map.tscn")
 
 [node name="NameTags" type="Node" parent="." unique_id=786455716]
 script = ExtResource("14_hwh3e")

@@ -1,5 +1,6 @@
 extends TTest
 
+const EMERALD_MAP: String = "res://app/modules/pokebw2/demo/maps/petalburg_city.tscn"
 const TITLE_FIXTURE: String = "res://addons/tessera_runtime/screens/options/options_screen.tscn"
 
 static var calls: PackedStringArray = PackedStringArray()
@@ -28,6 +29,7 @@ func run() -> void:
 	await _test_actions()
 	await _test_hotkey()
 	await _test_unavailable_screen()
+	await _test_maps()
 	TGameScreens.close_all()
 	TDebugMenu.set_fps_visible(false)
 	TDebugMenu.ignore_debug_build = false
@@ -334,3 +336,32 @@ func _test_unavailable_screen() -> void:
 	await _frames(3)
 	check(not is_instance_valid(screen) and not TGameScreens.any_open(), "unavailable: the screen opened by id closes itself in a release build")
 	TDebugMenu.ignore_debug_build = false
+
+
+func _test_maps() -> void:
+	TDebugMenu.ignore_debug_build = false
+	var maps: TDebugMenu.Entry = TDebugMenu.entry(TDebugBuiltin.MAPS)
+	var test_map: TDebugMenu.Entry = TDebugMenu.entry(TDebugBuiltin.TEST_MAP)
+	check(maps != null and maps.is_menu() and test_map != null, "maps: go to a map and go to the test map are built in")
+	check(not TDebugMenu.entries().has(test_map) and TDebugBuiltin.map_entries().is_empty(), "maps: nothing to go to without a map or a res://maps folder")
+	change_scene_to_file(EMERALD_MAP)
+	await _frames(20)
+	var names: PackedStringArray = PackedStringArray()
+	for entry: TDebugMenu.Entry in TDebugBuiltin.map_entries():
+		names.append(entry.text())
+	check(names.has("route_102") and names.has("test_map"), "maps: the maps beside the current one are listed (%s)" % ", ".join(names))
+	check(TDebugMenu.entries().has(test_map) and TDebugBuiltin.test_map_path() == EMERALD_MAP.get_base_dir().path_join(TDebugBuiltin.TEST_MAP_FILE), "maps: the test map entry shows when there is one")
+	check_eq(TDebugBuiltin.go_to_map("res://no/such_map.tscn"), "There is no map res://no/such_map.tscn.", "maps: a missing map is refused")
+	TDebugMenu.open(self)
+	await _frames(2)
+	check_eq(TDebugBuiltin.go_to_test_map(), "", "maps: going to the test map")
+	check(not TDebugMenu.is_open(), "maps: closes the menu")
+	for i: int in 120:
+		if current_scene != null and current_scene.scene_file_path == TDebugBuiltin.test_map_path() and not TMapTravel.is_traveling():
+			break
+		await physics_frame
+	check(current_scene != null and current_scene.scene_file_path == EMERALD_MAP.get_base_dir().path_join(TDebugBuiltin.TEST_MAP_FILE), "maps: and travels there")
+	TMapTravel.cancel()
+	unload_current_scene()
+	await _frames(2)
+

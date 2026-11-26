@@ -163,6 +163,8 @@ turns_to_talker = false
 position = Vector2(168, 312)
 script = ExtResource("12_rh8sq")
 kind = 1
+target_map = "res://app/modules/pokebw2/demo/maps/test_map.tscn"
+target_warp = &"door"
 arrival_facing = 1
 
 [node name="warp_1" type="Node2D" parent="." unique_id=932231210]
@@ -207,7 +209,7 @@ script = ExtResource("13_dqw3a")
 [node name="Network" type="Node" parent="." unique_id=637777059]
 process_physics_priority = -1
 script = ExtResource("14_qiwt8")
-shared_maps = PackedStringArray("res://app/modules/pokebw2/demo/maps/littleroot_town.tscn", "res://app/modules/pokebw2/demo/maps/route_102.tscn", "res://app/modules/pokebw2/demo/maps/route_104.tscn")
+shared_maps = PackedStringArray("res://app/modules/pokebw2/demo/maps/littleroot_town.tscn", "res://app/modules/pokebw2/demo/maps/route_102.tscn", "res://app/modules/pokebw2/demo/maps/route_104.tscn", "res://app/modules/pokebw2/demo/maps/test_map.tscn")
 
 [node name="NameTags" type="Node" parent="." unique_id=82383190]
 script = ExtResource("15_csnvm")

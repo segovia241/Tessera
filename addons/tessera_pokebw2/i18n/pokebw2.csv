@@ -439,3 +439,62 @@ BW2_FLAG_BADGE_08,Wave Badge,Medalla Ola
 BW2_FLAG_BADGE_INFO,A gym badge. Scripts give it with setflag and read it with checkflag or GetBadgeCount.,Una medalla de gimnasio. Los scripts la dan con setflag y la leen con checkflag o GetBadgeCount.
 BW2_FLAG_CAN_SURF,Surf allowed,Surf permitido
 BW2_FLAG_CAN_SURF_INFO,FLAG_CAN_SURF: Surf can be used on the map. On by default (B2W2 asks for no badge).,FLAG_CAN_SURF: se puede usar Surf en el mapa. Activado por defecto (B2W2 no pide medalla).
+TESTMAP_PLACE,Test Map,Mapa de pruebas
+TESTMAP_SIGN_WELCOME,TEST MAP: every system in one place. Talk to each sign and person. The house door leads to Petalburg City.,MAPA DE PRUEBAS: todos los sistemas en un sitio. Habla con cada cartel y persona. La puerta de la casa lleva a Ciudad Petalia.
+TESTMAP_SIGN_DEBUG,"DEBUG KEYS: F6 opens the debug menu anywhere (Open a screen, Flags, party, bag, Go to a map). X opens the in-game menu.","TECLAS DE DEPURACIÓN: F6 abre el menú de depuración en cualquier sitio (Abrir pantalla, Flags, equipo, mochila, Ir a un mapa). X abre el menú del juego."
+TESTMAP_SIGN_MULTIPLAYER,"MULTIPLAYER: run the game twice, one with -- --host, the other with -- --join=127.0.0.1 --look=res://assets/bw2/characters/rosa.png to play as Rosa.","MULTIJUGADOR: abre el juego dos veces, uno con -- --host y otro con -- --join=127.0.0.1 --look=res://assets/bw2/characters/rosa.png para jugar como Rosa."
+TESTMAP_SIGN_FOLLOWERS,"FOLLOWERS: your first Pokémon walks behind you. X > Options > Pokémon following sets how many follow, from 0 to 6.","SEGUIDORES: tu primer Pokémon camina detrás de ti. X > Opciones > Pokémon que te siguen elige cuántos siguen, de 0 a 6."
+TESTMAP_SIGN_SCREENS,SCREENS: each person in this row opens one screen through a script (openscreen).,PANTALLAS: cada persona de esta fila abre una pantalla desde un script (openscreen).
+TESTMAP_SIGN_NAMES,"NAMES AND MESSAGES: name entry, choices, saved texts and the banners.","NOMBRES Y MENSAJES: escribir nombres, elecciones, textos guardados y los carteles."
+TESTMAP_SIGN_ITEMS,ITEMS: pick up the item balls (finditem). The clerk at the end of the row above gives items (giveitem).,OBJETOS: recoge las Poké Balls del suelo (finditem). El dependiente al final de la fila de arriba da objetos (giveitem).
+TESTMAP_SIGN_SURF,SURF: face the water and press A. Before the badge nothing happens; after it you are asked to surf.,SURF: mira al agua y pulsa A. Sin la medalla no pasa nada; con ella se te pregunta si quieres surfear.
+TESTMAP_SIGN_LEDGE,LEDGE: walk down over it to jump. It cannot be climbed back.,SALIENTE: baja por él para saltar. No se puede subir de vuelta.
+TESTMAP_SIGN_GRASS,TALL GRASS: the tall grass is painted with Emerald tiles; wild battles are not in Tessera yet.,HIERBA ALTA: la hierba alta está pintada con tiles de Esmeralda; los combates salvajes aún no están en Tessera.
+TESTMAP_SIGN_DATA,DATA LAYERS: the pale strip below is ice painted only on the Behavior layer. Walls and heights come from the Collision layer.,CAPAS DE DATOS: la franja clara de abajo es hielo pintado solo en la capa Behavior. Muros y alturas vienen de la capa Collision.
+TESTMAP_RESET_ASK,"Reset the test map? The badge, Surf, the gifts and the item balls start over.","¿Reiniciar el mapa de pruebas? La medalla, Surf, los regalos y las Poké Balls vuelven a empezar."
+TESTMAP_RESET_DONE,Done. Leave through the door and come back.,Hecho. Sal por la puerta y vuelve.
+TESTMAP_BREEDER_GIVE,Here are three Pokémon for your tests! Marill knows Surf.,¡Aquí tienes tres Pokémon para tus pruebas! Marill sabe Surf.
+TESTMAP_BREEDER_AFTER,Your first Pokémon follows you. Change how many in the options.,Tu primer Pokémon te sigue. Cambia cuántos en las opciones.
+TESTMAP_BREEDER_FULL,Your party has no room for three more.,Tu equipo no tiene sitio para tres más.
+TESTMAP_LEADER_GIVE,"Try Surf at the pond first: without a badge it is not offered. Here, take the Basic Badge!","Prueba Surf en el estanque antes: sin medalla no se ofrece. ¡Toma, la Medalla Base!"
+TESTMAP_LEADER_GOT,FLAG_CAN_SURF is on. Face the water and press A.,FLAG_CAN_SURF está activado. Mira al agua y pulsa A.
+TESTMAP_LEADER_AGAIN,Give the badge back to try Surf without it again?,¿Devolver la medalla para probar Surf sin ella otra vez?
+TESTMAP_LEADER_TAKEN,Surf is off again.,Surf vuelve a estar desactivado.
+TESTMAP_COMPANION_ASK,Shall I come with you? I stay with you through doors and across maps.,¿Voy contigo? Te sigo al cruzar puertas y entre mapas.
+TESTMAP_COMPANION_COME,Let's go!,¡Vamos!
+TESTMAP_COMPANION_LATER,Maybe later.,Quizás luego.
+TESTMAP_COMPANION_FOLLOWING,I'm following you. The hiker next to me ends it.,Te estoy siguiendo. El montañero de al lado lo termina.
+TESTMAP_REST_END,You two can part here. She stays where she stands.,Podéis separaros aquí. Ella se queda donde está.
+TESTMAP_REST_INFO,Bring the companion here to end the pairing (actorpairend).,Trae aquí a la acompañante para separaros (actorpairend).
+TESTMAP_NEED_PARTY,You have no Pokémon. The nurse in the first row gives you three.,No tienes Pokémon. La enfermera de la primera fila te da tres.
+TESTMAP_SCREEN_PARTY,The party screen.,La pantalla del equipo.
+TESTMAP_SCREEN_SUMMARY,The summary of your first Pokémon.,El resumen de tu primer Pokémon.
+TESTMAP_SCREEN_BAG,The bag.,La mochila.
+TESTMAP_SCREEN_OPTIONS,The options. Pokémon following sets how many Pokémon walk behind you.,Las opciones. Pokémon que te siguen elige cuántos Pokémon caminan detrás de ti.
+TESTMAP_SCREEN_SAVE,The save screen.,La pantalla de guardar.
+TESTMAP_SCREEN_TITLE_MENU,Open the title menu? Continue loads your save and New Game starts over.,¿Abrir el menú del título? Continuar carga tu partida y Nueva partida empieza de cero.
+TESTMAP_SCREEN_GENDER,Are you a boy or a girl?,¿Eres chico o chica?
+TESTMAP_NAME_PLAYER,What is your name?,¿Cómo te llamas?
+TESTMAP_NAME_PLAYER_DONE,"Nice to meet you, {PLAYER}!","¡Encantado, {PLAYER}!"
+TESTMAP_NAME_NICKNAME,Give your first Pokémon a nickname.,Ponle un mote a tu primer Pokémon.
+TESTMAP_NAME_NICKNAME_DONE,A good name.,Buen nombre.
+TESTMAP_BOX_DEFAULT,BOX 1,CAJA 1
+TESTMAP_NAME_BOX,Name a PC box. It is kept in the saved text TEXT_TESTMAP_BOX.,Ponle nombre a una caja del PC. Se guarda en el texto TEXT_TESTMAP_BOX.
+TESTMAP_NAME_BOX_DONE,The box is called {TEXT_TESTMAP_BOX}.,La caja se llama {TEXT_TESTMAP_BOX}.
+TESTMAP_MESSAGES_ASK,Do you like Yes/No questions?,¿Te gustan las preguntas de Sí/No?
+TESTMAP_MESSAGES_YES,Me too!,¡A mí también!
+TESTMAP_MESSAGES_NO,"Oh, too bad.","Vaya, qué pena."
+TESTMAP_MESSAGES_PICK,Which colour do you like?,¿Qué color te gusta?
+TESTMAP_MESSAGES_COLORS,Red|Green|Blue,Rojo|Verde|Azul
+TESTMAP_COLOR_RED,red,el rojo
+TESTMAP_COLOR_GREEN,green,el verde
+TESTMAP_COLOR_BLUE,blue,el azul
+TESTMAP_COLOR_NONE,no colour,ningún color
+TESTMAP_MESSAGES_TEXT_VAR,You like {TEXT_TESTMAP_COLOR}. It is saved in TEXT_TESTMAP_COLOR (setstringvar).,Te gusta {TEXT_TESTMAP_COLOR}. Se guarda en TEXT_TESTMAP_COLOR (setstringvar).
+TESTMAP_PLACE_NAME,Here is the place name banner of this map.,Este es el cartel con el nombre de este mapa.
+TESTMAP_SEASON_ASK,Seasons! What shall I do?,¡Estaciones! ¿Qué hago?
+TESTMAP_SEASON_CHOICES,Show the banner|Go back a season|Clock's season,Enseñar el cartel|Retroceder una estación|Estación del reloj
+TESTMAP_SEASON_BACK,The world went back a season. Go through the door and come back to see the season banner.,El mundo retrocedió una estación. Cruza la puerta y vuelve para ver el cartel de la estación.
+TESTMAP_SEASON_CLOCK,The world's season follows the clock again.,La estación del mundo vuelve a seguir al reloj.
+TESTMAP_GIFTS_HELLO,Gifts for every pocket of your bag!,¡Regalos para cada bolsillo de tu mochila!
+TESTMAP_GIFTS_BYE,"Look in your bag: TMs, Key Items and Medicine.","Mira en tu mochila: MTs, objetos clave y medicinas."
