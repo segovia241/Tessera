@@ -27,6 +27,12 @@ Godot editor.
   tests of the system you changed, with `tests/run.sh <names>`. A test (a `TTest`) fails on a failed
   check, on any script error, and when `run()` does not finish within `time_limit` (120 s, or
   `TESSERA_TEST_TIME_LIMIT`).
+- `tests/run.sh` runs tests with `--fixed-fps 60`: every frame advances one 60 Hz tick without
+  waiting for real time, so a test that waits 400 frames takes a fraction of a second instead of
+  7 s (same results; logic is tick-based). Tests that need the real clock (network latency, a
+  second Godot process, timers measured in milliseconds) are listed in `realtime_tests` in
+  `tests/run.sh`; `TESSERA_TEST_REALTIME=1` runs everything in real time. Capture scripts can
+  pass `--fixed-fps 60` too.
 
 ## Layout
 

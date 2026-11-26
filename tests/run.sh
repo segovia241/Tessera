@@ -12,6 +12,7 @@ run_capped() {
 		tests/godot_slot.sh timeout "$test_timeout" "$@"
 	fi
 }
+realtime_tests="test_net_latency test_net_map_change test_place_name"
 status=0
 if [ "${TESSERA_TEST_IMPORT:-0}" = "1" ]; then
 	run_capped godot --headless --path . --import >/dev/null 2>&1
@@ -23,7 +24,11 @@ for name in "$@"; do
 		status=1
 		continue
 	fi
-	if ! run_capped godot --headless --path . -s "res://$file"; then
+	speed=(--fixed-fps 60)
+	if [ "${TESSERA_TEST_REALTIME:-0}" = "1" ] || [[ " $realtime_tests " == *" $name "* ]]; then
+		speed=()
+	fi
+	if ! run_capped godot --headless "${speed[@]}" --path . -s "res://$file"; then
 		status=1
 	fi
 done
