@@ -5,9 +5,11 @@ extends RefCounted
 ## party already holds the results and `finished` gives the outcome. One at a time (`active`).
 ##
 ## `context` keys: `terrain` (`TERRAIN_*`), `double` (bool), `environment` (a battle background
-## id), `table` (the encounter table id), `can_run` (bool, default true). Optional: `music` (an
-## AudioStream played during the battle), `dark_grass`, `fishing`, `night` (else the clock and
-## the season), `seed` (the battle seed), `speed` (the presenter's speed).
+## id), `table` (the encounter table id), `can_run` (bool, default true), `kind` (the encounter
+## kind), `partner` (the paired companion's trainer: B2W2 makes it a double battle with the
+## companion as partner; there is no trainer data for its team yet, so it is an ordinary double
+## battle). Optional: `music` (an AudioStream instead of `default_music`), `dark_grass`, `fishing`,
+## `night` (else the clock and the season), `seed` (the battle seed), `speed` (the presenter's speed).
 ##
 ## What `run` does, as Black 2 / White 2's wild battle (`BtlSetup_SetWildNormal`, the battle's
 ## server and client, `EventBattleLose`):
@@ -53,8 +55,12 @@ const CURE_MESSAGES: Dictionary[String, StringName] = {
 }
 
 static var active: TBw2WildBattle = null
-## Played during every wild battle that brings no `music` of its own (none by default).
-static var default_music: AudioStream = null
+## The wild battle music (`SEQ_BGM_VS_NORAPOKE`) and the victory (`SEQ_BGM_WIN1`), from NoomEngine's
+## renders; every wild battle that brings no `music` of its own plays `default_music`.
+static var default_music: AudioStream = preload("res://addons/tessera_pokebw2/battle/wild/music/battle_wild.ogg")
+static var victory_music: AudioStream = preload("res://addons/tessera_pokebw2/battle/wild/music/win_wild.ogg")
+static var _field_music: AudioStream = null
+static var _music_started: bool = false
 
 var map: TesseraMap = null
 var player: TesseraActor = null
@@ -109,6 +115,25 @@ static func is_running() -> bool:
 	return active != null
 
 
+## Starts the battle music at the encounter, before the transition (B2W2 starts it with the
+## encounter effect); the battle keeps it and gives the field's back at the end.
+static func start_music(tree: SceneTree, music: AudioStream = null) -> void:
+	var stream: AudioStream = music if music != null else default_music
+	if stream == null or tree == null:
+		return
+	if not _music_started:
+		_field_music = TMapMusic.current()
+	_music_started = true
+	_loop(stream)
+	TMapMusic.play(tree, stream)
+
+
+static func _loop(stream: AudioStream) -> void:
+	var ogg: AudioStreamOggVorbis = stream as AudioStreamOggVorbis
+	if ogg != null:
+		ogg.loop = true
+
+
 ## Black 2 / White 2's day period: true at night or midnight for `season` (0 spring) and `hour`.
 static func is_night(season: int, hour: int) -> bool:
 	var s: int = clampi(season, 0, 3)
@@ -148,11 +173,13 @@ static func environment_of(battle_context: Dictionary) -> String:
 ## Plays the battle and ends it.
 func run() -> void:
 	_tree = Engine.get_main_loop() as SceneTree
+	_music_before = _field_music if _music_started else TMapMusic.current()
 	TGameBoot.ensure()
 	TBw2SpeciesData.row("")
 	built = TBw2WildSetup.build(TParty.current(), wild, engine_context(), TBag.current(), TSave.state().player_name)
 	if built == null or _tree == null:
 		push_warning("TBw2WildBattle: no Pokémon able to fight or no wild Pokémon; the battle does not start")
+		_restore_field()
 		end(RAN)
 		return
 	if context.has("seed"):
@@ -160,10 +187,7 @@ func run() -> void:
 	if map != null and is_instance_valid(map):
 		_map_ticked = map.auto_tick
 		map.auto_tick = false
-	_music_before = TMapMusic.current()
-	var music: AudioStream = context.get("music", default_music) as AudioStream
-	if music != null:
-		TMapMusic.play(_tree, music)
+	start_music(_tree, context.get("music") as AudioStream)
 	environment = environment_of(context)
 	screen = TGameScreens.open(_tree, SCREEN_ID, {"environment": environment}) as TBw2BattleScreen
 	if screen == null or screen.battle_scene == null:
@@ -173,6 +197,9 @@ func run() -> void:
 		return
 	scene = screen.battle_scene
 	screen.fade.color.a = 1.0
+	var transition: TBw2EncounterTransition = TBw2EncounterTransition.current()
+	if transition != null:
+		transition.release()
 	_prepare_scene()
 	engine = built.make_engine()
 	session = TBattleSession.new(built.setup, engine)
@@ -186,7 +213,8 @@ func run() -> void:
 	await screen.fade_to(0.0)
 	if on_ready.is_valid():
 		on_ready.call(self)
-	await scene.finished
+	if not scene.ended:
+		await scene.finished
 	await _wait_thread()
 	await _after_battle()
 
@@ -460,6 +488,8 @@ func _wait_thread() -> void:
 func _after_battle() -> void:
 	var result: String = engine.outcome
 	apply_results()
+	if (result == TBw2WildEngine.OUTCOME_WON or result == TBw2WildEngine.OUTCOME_CAUGHT) and victory_music != null:
+		TMapMusic.play(_tree, victory_music)
 	match result:
 		TBw2WildEngine.OUTCOME_CAUGHT:
 			await _take_caught()
@@ -581,28 +611,34 @@ func _black_out() -> void:
 	scene.presenter.messages.append(told)
 	if interactive:
 		await TMessage.show(_tree, told)
-	await _warp_to_heal_point()
+	var warped: bool = await _warp_to_heal_point()
+	if warped:
+		_music_before = null
+		if TMapMusic.current() == default_music or TMapMusic.current() == victory_music:
+			TMapMusic.stop()
 	await _leave(BLACKED_OUT, false)
 
 
-func _warp_to_heal_point() -> void:
+## Takes the player to the heal point (or back to the battle's place); true when the scene changed.
+func _warp_to_heal_point() -> bool:
 	var path: String = TBw2HealPoint.map_path()
 	var cell: Vector2i = TBw2HealPoint.cell()
 	var facing: int = TBw2HealPoint.facing()
 	if path.is_empty() or not ResourceLoader.exists(path):
 		if map == null or not is_instance_valid(map) or player == null or player.actor == null:
-			return
+			return false
 		path = map.scene_path()
 		cell = player.actor.cell
 		facing = player.actor.facing
 	if not TMapTravel.change_scenes:
 		map = null
-		return
+		return false
 	TMapTravel.connection = {"map": path, "cell": cell, "facing": facing}
 	map = null
 	_tree.change_scene_to_file(path)
 	await _tree.process_frame
 	await _tree.process_frame
+	return true
 
 
 ## Fades out, closes the screen, gives back the field and ends.
@@ -626,8 +662,12 @@ func _leave(result: StringName, fade_out: bool = true) -> void:
 func _restore_field() -> void:
 	if map != null and is_instance_valid(map):
 		map.auto_tick = _map_ticked
+	_music_started = false
+	_field_music = null
 	if _music_before != null and _tree != null:
 		TMapMusic.play(_tree, _music_before)
+	elif _tree != null and map != null and is_instance_valid(map):
+		TMapMusic.play_for(map)
 
 
 func end(result: StringName) -> void:

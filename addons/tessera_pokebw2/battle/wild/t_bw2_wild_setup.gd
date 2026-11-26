@@ -38,7 +38,7 @@ static func build(from_party: TParty, opponents: Array[TPokemon], context: Dicti
 	for pokemon: TPokemon in opponents:
 		foe_entries.append(pokemon.to_packed())
 		foes.append({"hp": pokemon.hp, "status": pokemon.status})
-	var double: bool = bool(context.get("double", false)) and opponents.size() > 1
+	var double: bool = (bool(context.get("double", false)) or not String(context.get("partner", "")).is_empty()) and opponents.size() > 1
 	var battle_format: String = TBattleBackend.DOUBLES if double else TBattleBackend.SINGLES
 	var name: String = player_name if not player_name.is_empty() else "Player"
 	made.setup = TBattleSetup.vs_ai("]".join(entries), "]".join(foe_entries), battle_format, name, AI_NAME)

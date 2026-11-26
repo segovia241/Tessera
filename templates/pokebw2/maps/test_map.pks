@@ -86,6 +86,7 @@ script TestMap_Reset {
 script TestMap_Breeder {
     lock
     faceplayer
+    special(HealPlayerParty)
     if (flag(FLAG_TESTMAP_GOT_MONS)) {
         msgbox("TESTMAP_BREEDER_AFTER")
     } else {

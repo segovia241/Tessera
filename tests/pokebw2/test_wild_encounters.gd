@@ -25,7 +25,7 @@ var _locked_in_battle: bool = false
 
 
 func run() -> void:
-	time_limit = 110.0
+	time_limit = 240.0
 	TSettings.user_path = OS.get_environment("HOME").path_join(".cache/tessera_tests/encounters/settings.cfg")
 	TGameBoot.ensure()
 	TSave.new_game()
@@ -395,6 +395,21 @@ func _water_row(map: TesseraMap) -> Vector2i:
 	return Vector2i(-1, -1)
 
 
+## Waits for the encounter to end, running from the wild battle it starts (the lead is faster).
+func _finish_encounter(limit: int = 3600) -> int:
+	var waited: int = 0
+	while TBw2Encounters.is_busy() and waited < limit:
+		var battle: TBw2WildBattle = TBw2WildBattle.active
+		if battle != null and battle.scene != null:
+			battle.interactive = false
+			battle.scene.presenter.speed = 0.0
+			if battle.scene.command_menu.visible:
+				battle.scene.command_menu.run_button.pressed.emit()
+		await physics_frame
+		waited += 1
+	return waited
+
+
 func _on_covered(player: TesseraPlayer) -> void:
 	var battle: TBw2WildBattle = TBw2WildBattle.active
 	if battle != null:
@@ -462,10 +477,7 @@ func _test_on_map() -> void:
 	check(player.player_controller.is_locked(), "grass: the player is locked during the transition")
 	check_eq(transition_seen[0].effect, TBw2EncounterTransition.Effect.GRASS, "grass: the grass transition")
 	check(not TBw2Encounters.on_motion_ended(map, player, true), "busy: no other encounter while one runs")
-	var waited: int = 0
-	while TBw2Encounters.is_busy() and waited < 600:
-		await physics_frame
-		waited += 1
+	var waited: int = await _finish_encounter()
 	check(not TBw2Encounters.is_busy(), "grass: the encounter ends (%d ticks)" % waited)
 	check(waited > 40, "grass: the transition takes its time (%d ticks)" % waited)
 	check_eq(_battle_context.get("terrain"), TBw2WildBattle.TERRAIN_GRASS, "battle: TBw2WildBattle.start gets the grass terrain")
@@ -498,17 +510,11 @@ func _test_on_map() -> void:
 	if surf_seen == null:
 		return
 	check_eq(surf_seen.effect, TBw2EncounterTransition.Effect.WATER, "surf: the water transition")
-	waited = 0
-	while TBw2Encounters.is_busy() and waited < 600:
-		await physics_frame
-		waited += 1
+	waited = await _finish_encounter()
 	check_eq(_battle_context.get("terrain"), TBw2WildBattle.TERRAIN_WATER, "surf: the battle's terrain is water")
 	check(not _battle_wild.is_empty() and _battle_wild[0].species in ["Marill"], "surf: a Pokémon of the pond")
 	check(TBw2Encounters.force(map), "debug: an encounter now, whatever the rate")
-	waited = 0
-	while TBw2Encounters.is_busy() and waited < 600:
-		await physics_frame
-		waited += 1
+	waited = await _finish_encounter()
 	check(TDebugMenu.entry(TBw2EncounterDebug.ENTRY) != null, "debug: the menu has Wild encounters")
 	var rows: Array[TDebugMenu.Entry] = TBw2EncounterDebug.table_entries()
 	check_eq(rows.size(), 12 + 5 + 5 + 2 + 3 + 5, "debug: the table lists grass, Surf, fishing and the three rods")

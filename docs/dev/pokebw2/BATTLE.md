@@ -706,6 +706,21 @@ choices only for each scene's slot, waiting text, party menu mid-battle, same wi
 and one with both partners in one scene; no orphan nodes. `scene_lib/capture_partners_battle.gd`
 renders the partner views stacked (a on top) and the shared scene (needs a display).
 
+### Hooks for other battles (wild battles)
+
+- `TBattleScene.external_actions`: Bag and Run emit `bag_requested(slot)` / `run_requested(slot)`;
+  the owner answers with `commit_action(choice)` or `reopen_command()`. `final_choices`: choice
+  prefixes after which the wait panel offers no Cancel. `TBattleCommandMenu.confirm_run` off makes
+  Run act at once.
+- `TBattlePresenter.custom_events` (event type to an awaited player), `foe_name_key`,
+  `foe_appear_key`, `foes_first` (the other side's switch-ins before this side's at the start) and
+  `announce_end`.
+- `TBattleEffects.throw_ball(slot, shakes, caught)` and `clear_ball()`; `ball_texture` is
+  `effects/ball.png`.
+- `TShowdownEngine` option `rules` (more Showdown rules, as "!Team Preview").
+
+See `WILD_BATTLE.md`.
+
 ## Pending, to validate later
 
 - **Dex names in the player's language**: move, species, ability and item names, and Showdown's

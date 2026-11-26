@@ -419,6 +419,7 @@ static func play(map: TesseraMap, player: TesseraPlayer, wild: Array[TPokemon], 
 	_busy = true
 	var tree: SceneTree = map.get_tree()
 	player.player_controller.lock(_lock)
+	TBw2WildBattle.start_music(tree, context.get("music") as AudioStream)
 	var transition: TBw2EncounterTransition = TBw2EncounterTransition.start(tree, effect)
 	if transition != null:
 		await transition.covered

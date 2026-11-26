@@ -193,9 +193,8 @@ at 2x; `plate_slots` are six nodes where `plate_scene` is added.
 
 ## Not done
 
-- Starting a battle with the party's current HP, status and PP: the packed team cannot carry
-  them and the battle code is not this area's. Until the battle accepts them, heal before or
-  apply them inside the battle.
+- A plain `TBattleSetup` from `to_packed()` still starts every Pokémon healthy; wild battles
+  (`TBw2WildSetup`, `docs/dev/pokebw2/WILD_BATTLE.md`) start with the current HP, status and PP.
 - Sounds, fades, the forget-a-move mode, ribbons, the Pokérus spreading or ending.
 - B2W2 descriptions exist only in English (`ui/summary/texts_en.json`); `texts_<language>.json`
   next to it is picked up when present.

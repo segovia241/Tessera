@@ -2,16 +2,16 @@ class_name TBw2HealPoint
 extends RefCounted
 ## Where the player wakes up after blacking out: the place of the last heal (Black 2 / White 2
 ## returns to the last Pokémon Center the player used, `respawn_zone.c`). Kept in the game state
-## (`TSave.state()`), so it is saved with the game: the text `BW2_HEAL_MAP` and the variables
-## `BW2_HEAL_X`, `BW2_HEAL_Y`, `BW2_HEAL_FACING`.
+## (`TSave.state()`), so it is saved with the game: the text `pokebw2_heal_map` and the variables
+## `pokebw2_heal_x`, `pokebw2_heal_y`, `pokebw2_heal_facing`.
 ##
 ## Scripts: the special `HealPlayerParty` heals the party and records the player's place; the
 ## command `setrespawn` only records it (its argument, a heal location of pokeemerald, is ignored).
 
-const MAP_TEXT: StringName = &"BW2_HEAL_MAP"
-const X_VAR: StringName = &"BW2_HEAL_X"
-const Y_VAR: StringName = &"BW2_HEAL_Y"
-const FACING_VAR: StringName = &"BW2_HEAL_FACING"
+const MAP_TEXT: StringName = &"pokebw2_heal_map"
+const X_VAR: StringName = &"pokebw2_heal_x"
+const Y_VAR: StringName = &"pokebw2_heal_y"
+const FACING_VAR: StringName = &"pokebw2_heal_facing"
 
 
 static func register_script() -> void:

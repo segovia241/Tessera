@@ -32,9 +32,12 @@ Guide for game makers: `docs/user/pokebw2/WILD_BATTLE.md`.
    with its packed entry (nickname, item, ability, moves, nature, EVs, IVs, level, shininess) and
    the state a packed team cannot carry (HP, status, PP and their maximum with PP Ups, experience
    curve, learnset after its level, EVs, Pokérus, another trainer's).
-2. The map stops ticking (`auto_tick`), the battle music (`context.music` or `default_music`)
-   replaces the map's, and the screen `battle` opens black; the encounter transition is released
-   under it, the screen fades in. Players are locked by the screen stack.
+2. The battle music (`SEQ_BGM_VS_NORAPOKE`, `music/battle_wild.ogg`, or `context.music`) starts at
+   the encounter: `TBw2Encounters.play` calls `TBw2WildBattle.start_music` before the transition,
+   which remembers the field's music. The map stops ticking (`auto_tick`) and the screen `battle`
+   (layer 60, over the transition's 55) opens black; the encounter transition
+   (`TBw2EncounterTransition.current().release()`) is released under it and the screen fades in.
+   Players are locked by the screen stack.
 3. `TBattleSession` runs `TBw2WildEngine` on its worker thread; p2 is `TBw2WildAI`. The scene is
    bound to p1 with `external_actions` (Bag and Run come back to `TBw2WildBattle`), `final_choices`
    (no Cancel after a Ball, an item or Run), the presenter's wild settings (`foe_name_key` "the
@@ -48,9 +51,11 @@ Guide for game makers: `docs/user/pokebw2/WILD_BATTLE.md`.
    trapped (without Smoke Ball or Run Away), else the choice is `run`.
 5. The engine plays them on Showdown's PRNG (deterministic, recorded, replayable), writes its
    lines and spends the turn with a forced `pass` for that slot.
-6. At the end (`scene.finished`, then the thread is joined): results back to the party; then by
-   outcome: caught (nickname, party or box, "transferred to BOX 1"), lost (blackout), else leave.
-7. Leave: fade to black, close the screen, map ticking and music back, `session.close()`,
+6. At the end (`scene.finished`, then the thread is joined): results back to the party, the
+   victory music (`SEQ_BGM_WIN1`, `music/win_wild.ogg`) when won or caught; then by outcome: caught
+   (nickname, party or box, "transferred to BOX 1"), lost (blackout), else leave.
+7. Leave: fade to black, close the screen, map ticking and the field's music back (after a
+   blackout, the heal point's map plays its own), `session.close()`,
    `finished(outcome)`, `active` cleared. Followers rebuild themselves (party `changed`, screen
    closed).
 
@@ -95,12 +100,34 @@ switch-ins; the format adds `!Team Preview` and `Terastal Clause`, Dynamax off.
 | PC boxes | `TPokemonBoxes`, no screen |
 | Respawn point (`respawn_zone.c`, by Pokémon Center) | `TBw2HealPoint`, set by `HealPlayerParty` / `setrespawn`; without one, the place of the battle |
 
+## Test map
+
+The breeder (the nurse sprite) runs `special(HealPlayerParty)` each time she is spoken to, so she
+heals the party and records the place to wake up after a blackout.
+
+## Tests and pictures
+
+`tests/run.sh test_wild_battle` (and `test_wild_encounters`, which now runs from the real battle).
+Both are in `run.sh`'s real-time list with `test_party_battle` and `test_battle_real`: under
+`--fixed-fps 60` a `TBattleSession` started from a `TTest` never gets its first request (the
+worker thread starts but nothing comes back); in real time they pass. Not investigated further.
+
+`godot --fixed-fps 60 --path . --resolution 1280x720 -s res://tests/ui/scene_lib/capture_wild_battle.gd -- <folder>`
+saves the battle over the field, the command menu, the Ball, "Gotcha!", the experience, the level
+up and the return to the map.
+
+## Music credits
+
+`music/battle_wild.ogg` and `music/win_wild.ogg`: Black 2 / White 2's `SEQ_BGM_VS_NORAPOKE` and
+`SEQ_BGM_WIN1`, NoomEngine's renders (`_templates/project_base/audio/bgm/battle/wild_b2w2.ogg`,
+`win_wild.ogg`).
+
 ## Not done
 
 - Pokédex registration (seen / caught), so the Repeat Ball, critical capture and dark grass use
   `context.caught_species` / `dex_caught` (empty / 0 by default).
 - Evolution after battle (no evolution system yet); the move-learn screen; the EXP bar; the
-  stats window; the fanfares and battle music (no assets; `context.music` / `default_music`).
+  stats window; the capture fanfare and the cries.
 - The companion's partner battle (`context.partner`): there is no trainer data for the companion's
   team, so it runs as an ordinary double battle against two wild Pokémon.
 - Multiplayer: the battle runs on the player's own peer; other peers do not see the player as
