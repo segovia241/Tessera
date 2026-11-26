@@ -28,6 +28,10 @@ tile_set = ExtResource("2_peyr1")
 modulate = Color(1, 1, 1, 0.8)
 tile_set = ExtResource("3_v35ok")
 
+[node name="Behavior" type="TileMapLayer" parent="." unique_id=1530736211]
+modulate = Color(1, 1, 1, 0.8)
+tile_set = ExtResource("3_v35ok")
+
 [node name="Actors" type="Node2D" parent="." unique_id=290567625]
 y_sort_enabled = true
 

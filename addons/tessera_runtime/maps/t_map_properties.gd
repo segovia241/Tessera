@@ -11,6 +11,7 @@ enum Weather {
 	NONE, CLEAR, CLOUDY, OVERCAST, RAIN, DOWNPOUR, THUNDERSTORM, SNOW, BLIZZARD, FOG, SANDSTORM, ASH,
 	HARSH_SUN, UNDERWATER_BUBBLES,
 }
+enum PlaceDisplay { NEVER, ALWAYS, ONLY_ON_CONTINUE, NOT_ON_CONTINUE }
 
 ## Translation key of the place name (in game.csv). Maps of one place share it.
 @export var place_name_key: StringName = &""
@@ -20,6 +21,13 @@ enum Weather {
 @export var kind: Kind = Kind.NONE
 ## Floor shown for buildings (0 = none, negative = basement).
 @export_range(-128, 127) var floor_number: int = 0
+## Icon shown with the place name (a town crest, a route sign). Empty: the banner's own default.
+@export var place_icon: Texture2D
+## When the place name banner shows: never, every time the name changes, only when a saved game
+## continues here, or every time except when continuing. Continuing shows it even if the name is the same.
+@export var place_display: PlaceDisplay = PlaceDisplay.ALWAYS
+## Scene of the place name banner for this map. Empty: the game's banner (screen id `place_name`).
+@export var place_name_scene: PackedScene
 
 @export_group("Music")
 ## Music of the map. Empty keeps playing whatever plays when the player arrives.
@@ -32,10 +40,20 @@ enum Weather {
 @export var weather: Weather = Weather.NONE
 ## The map is dark (a cave that needs light).
 @export var dark: bool = false
+## Seconds the weather takes to change when the player walks in from a connected map.
+@export_range(0.0, 10.0, 0.1, "suffix:s") var weather_fade_time: float = 1.5
+## Screen effects (colour grading, light) are drawn on this map.
+@export var screen_effects: bool = true
 
 @export_group("Rules")
 ## The player may run here.
 @export var allow_running: bool = true
+## Companions (a following character) walk behind the player here.
+@export var allow_followers: bool = true
+
+@export_group("Sounds")
+## Sound effects of this map by name (wall_hit, ledge, door...): StringName to AudioStream.
+@export var sound_effects: Dictionary = {}
 
 @export_group("World")
 ## Neighbouring maps reached by walking off an edge.
@@ -53,3 +71,33 @@ func connection_on(side: int) -> TMapConnection:
 
 func resolve_music() -> AudioStream:
 	return music
+
+
+## The place name in the current language, empty when the map has none.
+func place_name() -> String:
+	if place_name_key == &"":
+		return ""
+	return TranslationServer.translate(place_name_key)
+
+
+## Whether the place name banner may show on arrival, by [member show_place_name] and
+## [member place_display]. `continuing` is true when a saved game continues on this map.
+func place_name_allowed(continuing: bool) -> bool:
+	if not show_place_name or place_name_key == &"":
+		return false
+	return display_allows(place_display, continuing)
+
+
+func sound(sound_name: StringName) -> AudioStream:
+	return sound_effects.get(sound_name) as AudioStream
+
+
+static func display_allows(display: PlaceDisplay, continuing: bool) -> bool:
+	match display:
+		PlaceDisplay.ALWAYS:
+			return true
+		PlaceDisplay.ONLY_ON_CONTINUE:
+			return continuing
+		PlaceDisplay.NOT_ON_CONTINUE:
+			return not continuing
+	return false

@@ -6,6 +6,7 @@ extends TMapProperties
 ## properties file.
 
 enum Season { SPRING, SUMMER, AUTUMN, WINTER }
+enum BattleEnvironment { AUTO, GROUND, CAVE, INDOOR }
 
 static var season: Season = Season.SPRING
 
@@ -32,12 +33,32 @@ static var season: Season = Season.SPRING
 @export var allow_fly_from: bool = false
 ## Where flying to this place lands.
 @export var fly_landing: Vector2i = Vector2i.ZERO
+## The party Pokémon and a companion follow the player here.
+@export var party_followers: bool = true
+## Location marks for evolutions: "Magnetic", "MossRock", "IceRock" (B2W2's evolution zones).
+@export var evolution_flags: PackedStringArray = PackedStringArray()
+## Dynamax is allowed here (stadiums, dens), when the Dynamax mechanic is in its normal mode.
+@export var dynamax_zone: bool = false
 
 @export_group("Battle")
 ## Id of the wild encounter table. Empty: no wild Pokémon.
 @export var encounter_table: StringName = &""
 ## Id of the battle background.
 @export var battle_background: StringName = &""
+## Walking in grass or water can start wild battles. Off: only fishing does.
+@export var wild_encounters: bool = true
+## Surroundings used by the battle transition when the player is not on water, grass or sand.
+## Auto: indoor and underground maps are indoor and cave, the rest ground.
+@export var battle_environment: BattleEnvironment = BattleEnvironment.AUTO
+
+@export_group("Seasons")
+## The map changes with the seasons: arriving here through a warp moves the world to the current
+## season and shows the season banner. Indoor maps never change.
+@export var seasonal: bool = true
+## Wild encounter table of each season (spring, summer, autumn, winter). Empty: [member encounter_table].
+@export var season_encounter_tables: Array[StringName] = []
+## Season variants of the tileset textures: texture path to [spring, summer, autumn, winter].
+@export var season_textures: Dictionary = {}
 
 @export_group("Water")
 ## Map reached by diving here. Empty: no diving.
@@ -63,6 +84,28 @@ func music_for(season: Season) -> AudioStream:
 func resolve_music() -> AudioStream:
 	var seasonal: AudioStream = music_for(season)
 	return seasonal if seasonal != null else music
+
+
+func is_seasonal() -> bool:
+	return seasonal and kind != Kind.INDOOR
+
+
+func encounter_table_for(p_season: Season) -> StringName:
+	var i: int = int(p_season)
+	if i < season_encounter_tables.size() and season_encounter_tables[i] != &"":
+		return season_encounter_tables[i]
+	return encounter_table
+
+
+func environment() -> BattleEnvironment:
+	if battle_environment != BattleEnvironment.AUTO:
+		return battle_environment
+	match kind:
+		Kind.INDOOR:
+			return BattleEnvironment.INDOOR
+		Kind.UNDERGROUND:
+			return BattleEnvironment.CAVE
+	return BattleEnvironment.GROUND
 
 
 static func of(map: TesseraMap) -> TBw2MapProperties:
