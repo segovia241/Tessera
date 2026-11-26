@@ -23,6 +23,8 @@ enum Field { SPECIES, DEX_NUMBER, NICKNAME, LEVEL, HP, ABILITY, NATURE, ITEM, EX
 @export var name_label: Label
 @export var value_label: Label
 @export_group("Look")
+## Material of the value (its color); empty keeps the one the label has in the scene.
+@export var value_material: Material
 ## Material of the value for an original trainer who is a boy, and a girl (`OT_NAME`).
 @export var male_material: Material
 @export var female_material: Material
@@ -33,6 +35,8 @@ var value_text: String = ""
 func _ready() -> void:
 	if name_label != null:
 		name_label.text = name_key
+	if value_label != null and value_material != null:
+		value_label.material = value_material
 
 
 func show_pokemon(pokemon: TPokemon) -> void:

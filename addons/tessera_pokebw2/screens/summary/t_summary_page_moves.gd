@@ -1,8 +1,10 @@
 class_name TSummaryPageMoves
 extends TSummaryPage
-## The moves page: the list of moves and the details of the selected one. A click on a move shows
-## its details. With the pad, Interact enters the list: up and down pick a move, Menu (X) marks it
-## to change places (Menu or Interact on another one swaps them), Cancel unmarks or leaves.
+## A page with the list of moves and, when `detail` is set, the details of the selected one. A
+## click on a move selects it. With the pad, Interact enters the list: up and down pick a move,
+## Menu (X) marks it to change places (Menu or Interact on another one swaps them), Cancel unmarks
+## or leaves. A page without `detail` asks the screen to show the details elsewhere
+## (`move_selected`, `move_chosen`).
 
 ## One move of the list (a `TSummaryMoveSlot`), added `TPokemon.MAX_MOVES` times to `list`.
 @export var slot_scene: PackedScene
@@ -34,6 +36,10 @@ func _shown() -> void:
 
 func can_enter() -> bool:
 	return _count() > 0
+
+
+func has_detail() -> bool:
+	return detail != null
 
 
 func enter() -> void:
@@ -106,7 +112,7 @@ func _count() -> int:
 func _paint() -> void:
 	for i: int in slots.size():
 		slots[i].show_move(pokemon, i)
-		slots[i].set_selected(i == cursor and i < _count())
+		slots[i].set_selected(i == cursor and i < _count() and (entered or detail != null))
 		slots[i].set_marked(i == marked)
 	if detail != null:
 		detail.show_move(pokemon, cursor)

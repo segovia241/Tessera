@@ -38,9 +38,7 @@ const SUMMARY_SCREEN: StringName = &"summary"
 @export_group("Behaviour")
 ## Pixels per second the background drifts; it wraps every `background_tile` pixels.
 @export var background_scroll: Vector2 = Vector2(-8, 6)
-@export var background_tile: Vector2 = Vector2(256, 256)
-## Ticks of one pulse of the selected plate's border.
-@export var pulse_ticks: int = 64
+@export var background_tile: Vector2 = Vector2(256, 192)
 ## Steps (8 pixels each, one per tick) the plates slide out when two Pokémon switch places.
 @export var switch_steps: int = 16
 ## Ticks a held direction waits before repeating, and between repeats.
@@ -70,7 +68,6 @@ var filter: Callable = Callable()
 var validate: Callable = Callable()
 var menu_entries: Callable = Callable()
 
-var _tick: int = 0
 var _step: int = 0
 var _leaving: bool = true
 var _held: int = 0
@@ -399,10 +396,6 @@ func _physics_process(delta: float) -> void:
 		_drift = Vector2(fposmod(_drift.x, background_tile.x), fposmod(_drift.y, background_tile.y))
 		background.position = _background_rest + _drift.floor() - background_tile
 	var frozen: bool = state == State.MENU or state == State.ITEM_MENU
-	_tick = pulse_ticks * 3 / 4 if frozen else (_tick + 1) % maxi(1, pulse_ticks)
-	var amount: float = (sin(TAU * float(_tick) / float(maxi(1, pulse_ticks))) + 1.0) / 2.0
-	for plate: TPartyPlate in plates:
-		plate.set_pulse(amount)
 	if state == State.SWITCHING:
 		_advance_switch()
 		return

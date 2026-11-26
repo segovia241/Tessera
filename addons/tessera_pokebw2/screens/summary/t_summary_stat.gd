@@ -15,6 +15,8 @@ enum View { STATS, IVS, EVS }
 @export var normal_material: Material
 @export var plus_material: Material
 @export var minus_material: Material
+## What `show_pokemon` shows (a stats page changes it with `show_view`).
+@export var view: View = View.STATS
 ## The HP shows what is left too ("113/153") in the stat view.
 @export var show_current_hp: bool = true
 
@@ -26,9 +28,14 @@ func _ready() -> void:
 		name_label.text = TPokemonText.STAT_KEYS.get(stat, stat)
 
 
-func show_view(pokemon: TPokemon, view: View) -> void:
+func show_pokemon(pokemon: TPokemon) -> void:
+	show_view(pokemon, view)
+
+
+func show_view(pokemon: TPokemon, which: View) -> void:
 	if pokemon == null:
 		return
+	view = which
 	var text: String = ""
 	var rating: String = ""
 	if view == View.IVS:

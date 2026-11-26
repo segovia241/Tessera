@@ -1,12 +1,15 @@
 class_name TSummaryScreen
 extends TGameScreen
-## The summary of a Pokémon (screen id `summary`), a port of NoomEngine's: the identity header and
-## one page at a time (information, stats, moves, origin), each its own scene listed in `pages`.
+## The summary of a Pokémon (screen id `summary`), after Black 2 / White 2's and NoomEngine's: the
+## title bar, the plate with the ball, name, gender and level, the sprite, the markings and the
+## held item on the right, and one page at a time on the left, each its own scene listed in
+## `pages`.
 ##
-## Overview: left and right (or L and R, or the page marks) change page, up and down change
-## Pokémon (eggs are skipped), Interact enters the page when it has something to operate, Menu (X)
-## is the page's own action, Cancel closes. Inside a page the actions go to the page and Cancel
-## comes back to the overview. Every action has a button for the mouse or the touch screen.
+## Overview: left and right (or L and R, or the tabs) change page, up and down (or the arrows)
+## change Pokémon (eggs are skipped), Interact enters the page when it has something to operate
+## (the moves) and otherwise the markings, Menu (X) is the page's own action, Cancel closes. Inside
+## a page the actions go to the page and Cancel comes back to the overview. Every action has a
+## button for the mouse or the touch screen.
 ##
 ## `args`: `party` (a `TParty`, default `TParty.current()`) or `pokemon` (an `Array[TPokemon]`),
 ## `index` (which one to show first), `page` (which page). Closes with the index last shown.
@@ -24,35 +27,44 @@ const PAGE_NEXT: StringName = &"page_next"
 @export_group("Nodes")
 ## Where the pages are added.
 @export var page_holder: Control
-@export var header: TSummaryHeader
+## Parts outside the pages filled with the Pokémon (anything with `show_pokemon`): the name
+## plate, the picture, the item box.
+@export var parts: Array[Node] = []
+@export var markings: TSummaryMarkings
 ## The name of the current page.
 @export var title_label: Label
-## One mark per page (a `TSummaryPageDot`) is added to `dots`.
-@export var dot_scene: PackedScene
-@export var dots: Container
+## One tab per page (a `TSummaryPageDot`) is added to `tabs`.
+@export var tab_scene: PackedScene
+@export var tabs: Container
 ## "2/6": which Pokémon of the list is shown.
 @export var position_label: Label
 @export var previous_button: BaseButton
 @export var next_button: BaseButton
-@export var page_previous_button: BaseButton
-@export var page_next_button: BaseButton
-## Does what Interact does: enters the page. Hidden when the page has nothing to enter.
+## Does what Interact does. Hidden when there is nothing to enter.
 @export var enter_button: BaseButton
 @export var enter_label: Label
 ## Does what Menu (X) does on the page. Hidden when the page has no such action.
 @export var extra_button: BaseButton
 @export var extra_label: Label
 @export var back_button: BaseButton
+## Closes every open screen.
+@export var close_button: BaseButton
 @export_group("Texts")
-## Translation key of the enter button while inside a page.
+## Translation key of the page name in the title bar, with `{page}`.
+@export var title_key: String = "SUMMARY_TITLE_PAGE"
+## Translation key of the enter button for the markings, and while inside something.
+@export var markings_key: String = "SUMMARY_BUTTON_MARKINGS"
 @export var leave_key: String = "SUMMARY_BUTTON_DONE"
 
 var list: Array[TPokemon] = []
 var index: int = 0
 var page_index: int = 0
 var live_pages: Array[TSummaryPage] = []
-var page_dots: Array[TSummaryPageDot] = []
+var page_tabs: Array[TSummaryPageDot] = []
+## The pad is operating the current page.
 var inside: bool = false
+## The pad is operating the markings.
+var marking: bool = false
 
 
 func _opened() -> void:
@@ -87,8 +99,7 @@ func change_page(to: int) -> void:
 	var target: int = posmod(to, live_pages.size())
 	if target == page_index:
 		return
-	if inside:
-		leave_page()
+	leave_page()
 	page_index = target
 	_show_page()
 	current_page().show_pokemon(current())
@@ -111,32 +122,51 @@ func change_pokemon(step: int) -> void:
 func go_to_pokemon(target: int) -> void:
 	if target == index or target < 0 or target >= list.size() or list[target] == null:
 		return
-	if inside:
-		leave_page()
+	leave_page()
 	index = target
 	_show_pokemon()
 	pokemon_changed.emit(index)
 
 
+## Interact in the overview: enters the page, or the markings when the page has nothing to enter.
 func enter_page() -> void:
 	var page: TSummaryPage = current_page()
-	if page == null or inside or not page.can_enter():
+	if page == null or inside or marking:
 		return
-	inside = true
-	page.enter()
+	if page.can_enter():
+		inside = true
+		page.enter()
+	elif markings != null and current() != null and not current().egg:
+		marking = true
+		markings.editing = true
+	else:
+		return
 	_update_buttons()
 	entered_changed.emit(true)
 
 
 func leave_page() -> void:
-	var page: TSummaryPage = current_page()
-	if not inside:
+	if not inside and not marking:
 		return
-	inside = false
-	if page != null:
+	var page: TSummaryPage = current_page()
+	if inside and page != null:
 		page.leave()
+	if marking and markings != null:
+		markings.editing = false
+	inside = false
+	marking = false
 	_update_buttons()
 	entered_changed.emit(false)
+
+
+## Shows the details of move `move_index` on the first page that has them.
+func show_move_details(move_index: int) -> void:
+	for i: int in live_pages.size():
+		var page: TSummaryPageMoves = live_pages[i] as TSummaryPageMoves
+		if page != null and page.has_detail():
+			change_page(i)
+			page.select(move_index)
+			return
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -152,6 +182,17 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _action(action_name: StringName) -> bool:
 	var page: TSummaryPage = current_page()
+	if marking:
+		match action_name:
+			&"move_up", &"move_left":
+				markings.move(-1)
+			&"move_down", &"move_right":
+				markings.move(1)
+			&"interact":
+				markings.toggle()
+			&"cancel":
+				leave_page()
+		return true
 	if inside and page != null:
 		if not page.page_action(action_name):
 			leave_page()
@@ -184,15 +225,17 @@ func _build_pages() -> void:
 		page_holder.add_child(page)
 		page.action_done.connect(_on_page_action.bind(page))
 		live_pages.append(page)
-	if dot_scene == null or dots == null:
+	if markings != null:
+		markings.changed.connect(_on_markings_changed)
+	if tab_scene == null or tabs == null:
 		return
 	for i: int in live_pages.size():
-		var dot: TSummaryPageDot = dot_scene.instantiate() as TSummaryPageDot
-		if dot == null:
+		var tab: TSummaryPageDot = tab_scene.instantiate() as TSummaryPageDot
+		if tab == null:
 			break
-		dots.add_child(dot)
-		dot.pressed.connect(change_page.bind(i))
-		page_dots.append(dot)
+		tabs.add_child(tab)
+		tab.pressed.connect(change_page.bind(i))
+		page_tabs.append(tab)
 
 
 func _connect_buttons() -> void:
@@ -200,33 +243,34 @@ func _connect_buttons() -> void:
 		previous_button.pressed.connect(change_pokemon.bind(-1))
 	if next_button != null:
 		next_button.pressed.connect(change_pokemon.bind(1))
-	if page_previous_button != null:
-		page_previous_button.pressed.connect(_on_page_step.bind(-1))
-	if page_next_button != null:
-		page_next_button.pressed.connect(_on_page_step.bind(1))
 	if enter_button != null:
 		enter_button.pressed.connect(_on_enter_pressed)
 	if extra_button != null:
 		extra_button.pressed.connect(_on_extra_pressed)
 	if back_button != null:
 		back_button.pressed.connect(_on_back_pressed)
+	if close_button != null:
+		close_button.pressed.connect(TGameScreens.close_all)
 
 
 func _show_page() -> void:
 	for i: int in live_pages.size():
 		live_pages[i].visible = i == page_index
-	for i: int in page_dots.size():
-		page_dots[i].set_current(i == page_index)
+	for i: int in page_tabs.size():
+		page_tabs[i].set_current(i == page_index)
 	var page: TSummaryPage = current_page()
 	if title_label != null:
-		title_label.text = page.title_key if page != null else ""
+		title_label.text = tr(title_key).format({"page": tr(page.title_key) if page != null else ""})
 	_update_buttons()
 
 
 func _show_pokemon() -> void:
 	var pokemon: TPokemon = current()
-	if header != null:
-		header.show_pokemon(pokemon)
+	for part: Node in parts:
+		if part != null and part.has_method(&"show_pokemon"):
+			part.call(&"show_pokemon", pokemon)
+	if markings != null:
+		markings.show_pokemon(pokemon)
 	var page: TSummaryPage = current_page()
 	if page != null:
 		page.show_pokemon(pokemon)
@@ -238,26 +282,24 @@ func _show_pokemon() -> void:
 func _update_buttons() -> void:
 	var page: TSummaryPage = current_page()
 	var several: bool = list.size() > 1
+	var busy: bool = inside or marking
 	if previous_button != null:
-		previous_button.visible = several and not inside
+		previous_button.visible = several and not busy
 	if next_button != null:
-		next_button.visible = several and not inside
+		next_button.visible = several and not busy
+	var enters_page: bool = page != null and page.can_enter() and not page.enter_key.is_empty()
 	if enter_button != null:
-		enter_button.visible = page != null and (inside or (page.can_enter() and not page.enter_key.is_empty()))
+		enter_button.visible = busy or enters_page or markings != null
 	if enter_label != null and page != null:
-		enter_label.text = leave_key if inside else page.enter_key
+		enter_label.text = leave_key if busy else (page.enter_key if enters_page else markings_key)
 	if extra_button != null:
-		extra_button.visible = page != null and not page.extra_key.is_empty() and (inside or page.enter_key.is_empty())
+		extra_button.visible = page != null and not page.extra_key.is_empty() and not marking and (inside or not enters_page)
 	if extra_label != null and page != null:
 		extra_label.text = page.extra_key
 
 
-func _on_page_step(step: int) -> void:
-	change_page(page_index + step)
-
-
 func _on_enter_pressed() -> void:
-	if inside:
+	if inside or marking:
 		leave_page()
 	else:
 		enter_page()
@@ -274,11 +316,18 @@ func _on_extra_pressed() -> void:
 
 
 func _on_back_pressed() -> void:
-	if inside:
+	if inside or marking:
 		leave_page()
 	else:
 		close(index)
 
 
+func _on_markings_changed(value: int) -> void:
+	action_done.emit(current_page(), &"markings_changed", value)
+
+
 func _on_page_action(id: StringName, data: Variant, page: TSummaryPage) -> void:
 	action_done.emit(page, id, data)
+	var moves: TSummaryPageMoves = page as TSummaryPageMoves
+	if moves != null and not moves.has_detail() and (id == &"move_selected" or id == &"move_chosen") and data is int:
+		show_move_details(int(data))

@@ -4,6 +4,7 @@ extends Control
 ## that hops while selected, name and gender, level, HP bar and numbers, the held item mark and the
 ## status icon. Without status and with HP it shows the level; otherwise the status icon. A plate
 ## without a Pokémon shows the empty background. Sizes are DS pixels: the screen draws it at 2x.
+## The backgrounds are Black / White's plates (`TPartyPlateSkin`).
 
 signal pressed(plate: TPartyPlate)
 
@@ -15,8 +16,6 @@ enum State { NORMAL, SELECTED, MARKED, MARKED_SELECTED }
 @export var leader_skin: TPartyPlateSkin
 @export_group("Nodes")
 @export var background: TextureRect
-## Drawn over the background with the bright border; its opacity is the pulse.
-@export var glow: TextureRect
 ## Everything that is hidden on an empty plate.
 @export var content: Control
 @export var picture: TPokemonPicture
@@ -39,15 +38,17 @@ enum State { NORMAL, SELECTED, MARKED, MARKED_SELECTED }
 @export var female_material: Material
 ## Text before the level number. In the small B2W2 font the glyph "L" is "Lv.".
 @export var level_prefix: String = "L"
+## Translation key of the HP numbers, with `{hp}` and `{max}`.
+@export var hp_key: String = "PARTY_HP"
 @export var hp_fill_width: float = 48.0
 @export var hp_colors_top: Dictionary[String, Color] = {"green": Color8(98, 255, 98), "yellow": Color8(255, 222, 0), "red": Color8(255, 156, 156)}
 @export var hp_colors_bottom: Dictionary[String, Color] = {"green": Color8(24, 197, 32), "yellow": Color8(238, 172, 0), "red": Color8(255, 74, 57)}
 @export_group("Picture motion")
 ## Where the picture sits, and where while the plate is selected.
-@export var picture_position: Vector2 = Vector2(8, 0)
-@export var picture_selected_position: Vector2 = Vector2(10, 3)
+@export var picture_position: Vector2 = Vector2(2, -2)
+@export var picture_selected_position: Vector2 = Vector2(2, -2)
 ## While selected the picture hops this many pixels every `hop_ticks` ticks.
-@export var hop_height: float = 6.0
+@export var hop_height: float = 3.0
 @export var hop_ticks: int = 10
 ## Ticks of each icon frame by HP color: the healthier, the faster.
 @export var icon_ticks: Dictionary[String, int] = {"green": 12, "yellow": 24, "red": 40}
@@ -114,16 +115,6 @@ func status_key() -> String:
 	return pokemon.status if TPokemon.STATUSES.has(pokemon.status) else ""
 
 
-func has_glow() -> bool:
-	return pokemon != null and is_selected()
-
-
-## The pulse of the selected border: 0 is the bright color, 1 the dim one.
-func set_pulse(amount: float) -> void:
-	if glow != null and has_glow():
-		glow.modulate.a = 1.0 - clampf(amount, 0.0, 1.0)
-
-
 func active_skin() -> TPartyPlateSkin:
 	return leader_skin if leader and leader_skin != null else skin
 
@@ -147,7 +138,7 @@ func _fill(value: TPokemon) -> void:
 	if level_label != null:
 		level_label.text = "" if value.egg or not key.is_empty() else "%s%d" % [level_prefix, value.level]
 	if hp_label != null:
-		hp_label.text = "" if value.egg else "%3d/%3d" % [left, top]
+		hp_label.text = "" if value.egg else tr(hp_key).format({"hp": left, "max": top})
 	if hp_bar != null:
 		hp_bar.visible = not value.egg
 	var color: String = hp_color()
@@ -182,22 +173,16 @@ func _update_background() -> void:
 	var look: TPartyPlateSkin = active_skin()
 	if look == null:
 		return
-	var bright: Texture2D = null
 	if pokemon == null:
 		background.texture = look.empty
 	elif state == State.MARKED_SELECTED:
-		background.texture = look.marked_selected_dim
-		bright = look.marked_selected_bright
+		background.texture = look.marked_selected
 	elif state == State.SELECTED:
-		background.texture = look.selected_fainted_dim if is_fainted() else look.selected_dim
-		bright = look.selected_fainted_bright if is_fainted() else look.selected_bright
+		background.texture = look.fainted_selected if is_fainted() else look.selected
 	elif state == State.MARKED:
 		background.texture = look.marked
 	else:
 		background.texture = look.fainted if is_fainted() else look.normal
-	if glow != null:
-		glow.texture = bright
-		glow.visible = bright != null
 	if picture != null:
 		picture.position = picture_selected_position if is_selected() else picture_position
 
