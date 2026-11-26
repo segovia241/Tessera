@@ -12,9 +12,12 @@ const SCREENS: Dictionary[String, String] = {
 	"options": "res://addons/tessera_pokebw2/screens/options/bw2_options_screen.tscn",
 	"name_input": "res://addons/tessera_pokebw2/screens/name_input/bw2_name_input_screen.tscn",
 	"gender_select": "res://addons/tessera_pokebw2/screens/gender_select/bw2_gender_select_screen.tscn",
+	"title": "res://addons/tessera_pokebw2/screens/title/emerald_title_screen.tscn",
+	"title_menu": "res://addons/tessera_pokebw2/screens/title_menu/bw2_title_menu_screen.tscn",
+	"save": "res://addons/tessera_pokebw2/screens/save/bw2_save_screen.tscn",
 }
 ## Art folders copied with them, to `res://screens/art/`.
-const ART: PackedStringArray = ["res://addons/tessera_pokebw2/art/bw2"]
+const ART: PackedStringArray = ["res://addons/tessera_pokebw2/art/bw2", "res://addons/tessera_pokebw2/art/emerald"]
 
 
 func _init() -> void:

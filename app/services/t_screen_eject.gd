@@ -21,6 +21,9 @@ const RUNTIME_SCREENS: Dictionary[String, String] = {
 	"message": "res://addons/tessera_runtime/message/message_screen.tscn",
 	"name_input": "res://addons/tessera_runtime/screens/name_input/name_input_screen.tscn",
 	"gender_select": "res://addons/tessera_runtime/screens/gender_select/gender_select_screen.tscn",
+	"title": "res://addons/tessera_runtime/screens/title/title_screen.tscn",
+	"title_menu": "res://addons/tessera_runtime/screens/title_menu/title_menu_screen.tscn",
+	"save": "res://addons/tessera_runtime/screens/save/save_screen.tscn",
 }
 
 
