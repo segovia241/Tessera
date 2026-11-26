@@ -32,6 +32,8 @@ func run() -> void:
 			for dep: String in _dependencies(file):
 				check(FileAccess.file_exists(project.path_join(dep.trim_prefix("res://"))), "%s is in the demo project" % dep)
 		check(not runner.prepare(demo, template.get("overlays", [])).is_empty(), "preparing it again over itself works")
+		var settings: ConfigFile = ConfigFile.new()
+		check(settings.load(project.path_join("project.godot")) == OK and settings.get_value("tessera", "debug/menu", false) == true, "the demo project keeps the debug menu in any build")
 	var dialog: TDemoDialog = TDemoDialog.new(demos)
 	var scenes: int = 0
 	for demo: Dictionary in demos:
