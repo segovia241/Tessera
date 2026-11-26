@@ -471,8 +471,8 @@ func _test_command_menu_doubles() -> void:
 	var camera: TBattleCamera = scene.camera
 	var stage: Node2D = camera.stage
 	check(scene.command_menu.visible and camera.camera_saved, "command select: the camera pans to the active Pokémon and saves (0x240)")
-	check(stage.scale.x > 1.0 and stage.scale.x < 1.2, "command select: a slight zoom (%.3f)" % stage.scale.x)
-	check(stage.position.x > 0.0, "command select: pans toward the near left Pokémon")
+	check(is_equal_approx(stage.scale.x, 1.0), "command select: no zoom while the menu is over the stage (%.3f)" % stage.scale.x)
+	check(is_zero_approx(stage.position.x) and is_zero_approx(stage.position.y), "command select in doubles: the stage stays put, so no near Pokémon slides under the HP boxes")
 	var near: TBattleSlot = scene.slot_for("p1a")
 	var far: TBattleSlot = scene.slot_for("p2a")
 	check(is_equal_approx(near.scale.x * stage.scale.x, 1.0), "command select: sprites keep their size (flat)")
@@ -485,7 +485,11 @@ func _test_command_menu_doubles() -> void:
 	check(scene.slot_for("p1a").hp_box.is_visible_in_tree(), "the HUD stays while choosing")
 	var hud_before: Vector2 = scene.slot_for("p1a").hp_box.global_position
 	scene.move_menu.back_button.pressed.emit()
-	check(scene.command_menu.visible and stage.scale.x < 1.2 and stage.scale.x > 1.0, "back to the command framing")
+	check(scene.command_menu.visible and is_equal_approx(stage.scale.x, 1.0) and is_zero_approx(stage.position.x), "back to the command menu: default framing in doubles")
+	camera.menu_zoom_in = true
+	camera.step_ticks(2)
+	check(stage.scale.x > 1.0 and stage.scale.x < 1.2, "with menu_zoom_in, B2W2's slight zoom (%.3f)" % stage.scale.x)
+	camera.menu_zoom_in = false
 	check(scene.slot_for("p1a").hp_box.global_position == hud_before, "the HUD never moves with the camera")
 	driver.perform(rig.client.expected_choices[1])
 	check(camera.is_at_default(), "after choosing: back to the default framing (0x236)")
@@ -518,6 +522,8 @@ func _test_idle_wander() -> void:
 	camera.speed = 1.0
 	var saved: Vector3 = camera.mover.state()
 	check(camera.camera_saved, "singles command select saved (0x23f)")
+	var singles_stage: Node2D = camera.stage
+	check(not is_zero_approx(singles_stage.position.x) and is_equal_approx(singles_stage.scale.x, 1.0), "singles command select: the sideways pan stays, without zoom (x %.1f, zoom %.3f)" % [singles_stage.position.x, singles_stage.scale.x])
 	camera.step_ticks(camera.idle_ticks - 1)
 	check(camera.mover.state() == saved and not camera.mover.is_moving(), "no wander before 900 ticks")
 	camera.step_ticks(3)

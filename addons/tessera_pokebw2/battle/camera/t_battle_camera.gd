@@ -43,6 +43,12 @@ const KEEP_GAUGES: PackedStringArray = ["transform", "mirrormove", "naturepower"
 @export var fallback_frames: int = 16
 @export var fallback_brake: int = 8
 @export var fallback_hold: int = 30
+## B2W2 zooms in a little on the active Pokémon while the player chooses (its menus are on the other
+## screen). Tessera shows the menus over the stage, where that zoom hides the Pokémon behind its HP
+## box and cuts big foes, so by default, while a menu is open, it neither zooms in nor raises the
+## stage; it keeps the sideways pan in singles only (in doubles that pan slides the other near
+## Pokémon under the HP boxes).
+@export var menu_zoom_in: bool = false
 
 var speed: float = 1.0
 var per_side: int = 1
@@ -248,9 +254,9 @@ func command_select(slot: TBattleSlot) -> void:
 	var key: String = "command_single"
 	if per_side > 1:
 		key = "command_double_b" if slot != null and slot.index > 0 else "command_double_a"
+	_idle_on = true
 	_prepare(slot, null, TBattleCameraPresets.TARGET_SELECTED)
 	_start_track(_effects.get(key, {}), 0)
-	_idle_on = true
 	_update_processing()
 
 
@@ -641,6 +647,11 @@ func _apply() -> void:
 		return
 	var value: Vector3 = mover.state()
 	var zoom: float = maxf(value.z, 0.01)
+	if _idle_on and not menu_zoom_in:
+		zoom = minf(zoom, 1.0)
+		value.y = TBattleCameraRig.STAGE_CENTER.y
+		if per_side > 1:
+			value.x = TBattleCameraRig.STAGE_CENTER.x
 	var shake: Vector2 = _shake_x * mover.shake_offset.x + _shake_y * mover.shake_offset.y
 	var screen: Vector2 = TBattleCameraRig.STAGE_CENTER * 2.0
 	if bounds.has_area():

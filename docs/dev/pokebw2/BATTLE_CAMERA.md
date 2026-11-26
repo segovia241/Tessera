@@ -107,3 +107,13 @@ Growl from Showdown's own protocol; Growl in doubles; HP box rules over the whol
 and the fallback of Torch Song; doubles command framing, wide move menu, back, choice; idle wander;
 timed playback ending at rest without processing or allocating; no orphan nodes.
 `tests/pokebw2/battle/scene_lib/capture_battle_camera.gd` saves screenshots (needs a display).
+
+## Menus over the stage (a Tessera choice)
+
+B2W2 shows its menus on the bottom screen, so its command framing (0x23f, 0x240 / 0x241: a pan and a
+slight zoom toward the active Pokémon) never hides anything. Tessera draws the menus and HP boxes over
+the stage, where that zoom hid the Pokémon behind its HP box and cut big foes (a far Mega Charizard
+X), and in doubles the sideways pan slid the other near Pokémon under the HP boxes. So by default
+(`TBattleCamera.menu_zoom_in = false`), while a menu is open the camera never zooms in nor raises
+the stage, keeps the sideways pan in singles and stays on the default framing in doubles. Set
+`menu_zoom_in` to get B2W2's exact framing.
