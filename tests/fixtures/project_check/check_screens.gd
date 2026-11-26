@@ -88,11 +88,42 @@ func _run() -> void:
 					break
 				await process_frame
 			errors.take()
+		bad += await _check_flags(errors)
 	else:
 		print("FAIL no start map (", start, ")")
 		bad += 1
 	print("DONE bad=", bad)
 	quit()
+
+
+func _check_flags(errors: Errors) -> int:
+	var flags: TDebugMenu.Entry = TDebugMenu.entry(&"flags")
+	if flags == null:
+		print("FAIL debug 'Flags' is not registered")
+		return 1
+	var bad: int = 0
+	var menus: Array[TDebugMenu.Entry] = [flags]
+	var seen: int = 0
+	while not menus.is_empty() and seen < 60:
+		var menu: TDebugMenu.Entry = menus.pop_front()
+		seen += 1
+		var screen: TGameScreen = TGameScreens.open(self, TDebugMenu.SCREEN_ID, {TDebugMenu.ARG_MENU: menu})
+		for i: int in 4:
+			await process_frame
+		for child: TDebugMenu.Entry in menu.children():
+			child.status_text()
+			if child.is_menu():
+				menus.append(child)
+		var found: PackedStringArray = errors.take()
+		if screen == null or not found.is_empty():
+			print("FAIL debug flags '", menu.text(), "' ", found)
+			bad += 1
+		TGameScreens.close_all()
+		for i: int in 2:
+			await process_frame
+	if bad == 0:
+		print("OK   debug flags (", seen, " menus)")
+	return bad
 
 
 func _overlay_count() -> int:

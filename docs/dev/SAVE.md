@@ -7,7 +7,7 @@ Code: `addons/tessera_runtime/save/`. Tests: `tests/save/test_save.gd`.
 | Class | Role |
 |---|---|
 | `TSaveSection` | Base class of one part of a save. A system subclasses it and registers it. |
-| `TGameState` | The section every game has (`tessera.state`): flags, variables, map flags, play time, location. |
+| `TGameState` | The section every game has (`tessera.state`): flags (with `flags_off` for flags cleared over a default that is on), variables, texts, map flags, play time, location. Values never set read as their `TGameFlags` default (`FLAGS.md`). |
 | `TSaveFile` | Encodes, checks and writes one file; keeps a backup. |
 | `TSave` | Static API: section registry, slots, save, load, continue. |
 

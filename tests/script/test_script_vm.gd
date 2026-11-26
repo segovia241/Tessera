@@ -117,8 +117,15 @@ func _var(var_name: String) -> int:
 
 func _test_registry() -> void:
 	check(TScript.has_command("msgbox") and TScript.has_command("goto_if_ge") and TScript.has_command("warp"), "registry: the core commands are registered")
-	check(TScript.has_command("giveitem") and TScript.is_stub("giveitem") and not TScript.is_stub("msgbox"), "registry: commands of other systems are stubs")
-	check_eq(TScript.stub_names().size(), TScriptStubs.COMMANDS.size(), "registry: every stub is listed")
+	check(TScript.has_command("camerafree") and TScript.is_stub("camerafree") and not TScript.is_stub("msgbox"), "registry: commands of other systems are stubs")
+	check(TScript.has_command("giveitem") and not TScript.is_stub("giveitem"), "registry: the runtime's inventory implements the item commands")
+	var unlisted: PackedStringArray = PackedStringArray()
+	for stub: String in TScript.stub_names():
+		if not TScriptStubs.COMMANDS.has(stub):
+			unlisted.append(stub)
+	check(unlisted.is_empty() and not TScript.stub_names().is_empty(), "registry: every stub is one of TScriptStubs.COMMANDS (%s)" % ", ".join(unlisted))
+	for command: String in TScriptStubs.COMMANDS:
+		check(TScript.has_command(command), "registry: %s is registered (a stub or a system's)" % command)
 	for command: String in ["end", "return", "goto", "call", "compare", "setflag", "setvar", "random", "lock", "release", "faceplayer",
 			"applymovement", "waitmovement", "delay", "playse", "playbgm", "fadescreen", "warp", "special", "multichoice", "yesnobox"]:
 		check(TScript.has_command(command) and not TScript.is_stub(command), "registry: %s is implemented" % command)
@@ -273,7 +280,15 @@ func _test_flags_and_vars() -> void:
 	if (defeated(TRAINER_ANA) && !defeated(TRAINER_LEO)) {
 		setvar(VAR_T, 1)
 	}
+	setstringvar(TEXT_RIVAL, "Hugh")
+	bufferstringvar(STR_VAR_2, TEXT_RIVAL)
+	bufferstringvar(STR_VAR_3, TEXT_NOBODY)
 """)
+	check_eq(TScript.get_text("TEXT_RIVAL"), "Hugh", "texts: setstringvar stores a text in the save")
+	check_eq(TSave.state().get_text(&"TEXT_RIVAL"), "Hugh", "texts: kept by TGameState")
+	check_eq(TMessage.text_var("STR_VAR_2"), "Hugh", "texts: bufferstringvar copies it to a buffer")
+	check_eq(TMessage.text_var("STR_VAR_3"), "", "texts: a text never set is empty")
+	check_eq(TMessage.format("{TEXT_RIVAL} waits."), "Hugh waits.", "texts: {TEXT_X} in a message shows the text")
 	check_eq(_var("VAR_A"), 3, "vars: setvar and subvar")
 	check_eq(_var("VAR_B"), 0, "vars: setvar takes its value as a literal, a variable name counts as 0")
 	check_eq(_var("VAR_C"), 65532, "vars: subvar reads a variable and wraps below zero")
@@ -298,8 +313,8 @@ func _test_waits_and_errors() -> void:
 	check_eq(context.error, "%s:3: unknown command 'notacommand' (TScript.register)" % PATH, "errors: reported with file and line")
 	context = await _run("goto(Nowhere)\nsetvar(VAR_W, 5)")
 	check(context.error.contains(":2: there is no label 'Nowhere'") and _var("VAR_W") == 5, "errors: a missing label is reported and the script goes on")
-	context = await _run("giveitem(ITEM_POTION, 2)\ncopyvar(VAR_W, VAR_RESULT)\naddvar(VAR_W, 6)")
-	check(context.error.contains("the command 'giveitem' is not available"), "stubs: a stub reports that it is not available")
+	context = await _run("camerafree()\ncopyvar(VAR_W, VAR_RESULT)\naddvar(VAR_W, 6)")
+	check(context.error.contains("the command 'camerafree' is not available"), "stubs: a stub reports that it is not available")
 	check_eq(_var("VAR_W"), 6, "stubs: the script goes on with VAR_RESULT 0")
 	context = await _run("special(HealPlayerParty)\nspecial(NoSuchSpecial)")
 	check(context.error.contains("unknown special 'NoSuchSpecial'"), "specials: unknown ones are reported")

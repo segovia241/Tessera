@@ -5,7 +5,8 @@ extends TesseraActor
 ## actions through TGameInput (keyboard, gamepads and TesseraTouchPad alike), and can follow it with
 ## a camera.
 
-## Allow running while the run action is held.
+## Allow running while the run action is held (also needs the map to allow it and the game flag
+## `FLAG_SYS_B_DASH`, the Running Shoes, which is on by default).
 @export var can_run: bool = true:
 	set(value):
 		can_run = value
@@ -36,13 +37,22 @@ func create_actor(p_map: TesseraMap) -> TActor:
 
 func _make_controller(_seed: int) -> TController:
 	player_controller = TPlayerController.new()
+	var flag_events: TGameFlags.Events = TGameFlags.events()
+	if not flag_events.changed.is_connected(_on_game_flag_changed):
+		flag_events.changed.connect(_on_game_flag_changed)
+		flag_events.reloaded.connect(_apply_running)
 	_apply_running()
 	return player_controller
 
 
 func _apply_running() -> void:
 	if player_controller != null:
-		player_controller.can_run = can_run and map_allows_running
+		player_controller.can_run = can_run and map_allows_running and TGameFlags.flag(TGameFlags.RUNNING)
+
+
+func _on_game_flag_changed(flag_name: StringName, _value: Variant) -> void:
+	if flag_name == TGameFlags.RUNNING:
+		_apply_running()
 
 
 func bind(p_map: TesseraMap, p_actor: TActor) -> void:

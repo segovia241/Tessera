@@ -40,6 +40,7 @@ static func register_all() -> void:
 		"closemessage": _closemessage, "waitbuttonpress": _waitbuttonpress, "yesnobox": _yesnobox,
 		"multichoice": _multichoice.bind(false), "multichoicedefault": _multichoice.bind(true),
 		"bufferstring": _bufferstring, "buffernumberstring": _buffernumberstring,
+		"setstringvar": _setstringvar, "bufferstringvar": _bufferstringvar,
 		"lock": _lock_command.bind(false), "lockall": _lock_command.bind(true),
 		"release": _release, "releaseall": _release, "faceplayer": _faceplayer,
 		"applymovement": _applymovement, "waitmovement": _waitmovement, "turnobject": _turnobject,
@@ -445,6 +446,19 @@ static func _bufferstring(ctx: TScriptContext, a: PackedStringArray) -> Variant:
 
 static func _buffernumberstring(_ctx: TScriptContext, a: PackedStringArray) -> Variant:
 	TScript.set_string_var(arg(a, 0), str(TScript.value(arg(a, 1))))
+	return null
+
+
+static func _setstringvar(ctx: TScriptContext, a: PackedStringArray) -> Variant:
+	if arg(a, 0).is_empty():
+		ctx.fail("setstringvar needs the name of a text (TEXT_X)")
+		return null
+	TScript.set_text(arg(a, 0), TScript.format_text(text_of(ctx, arg(a, 1))))
+	return null
+
+
+static func _bufferstringvar(_ctx: TScriptContext, a: PackedStringArray) -> Variant:
+	TScript.set_string_var(arg(a, 0), TScript.get_text(arg(a, 1)))
 	return null
 
 

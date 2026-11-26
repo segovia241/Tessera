@@ -1,6 +1,6 @@
 class_name TItemScript
 extends RefCounted
-## The script commands for items and money, registered over the runtime's stubs: `giveitem`,
+## The script commands for items and money, registered by the inventory boot: `giveitem`,
 ## `finditem`, `additem`, `removeitem`, `checkitem`, `checkitemspace`, `bufferitemname`,
 ## `addmoney`, `removemoney`, `checkmoney`. They act on `TBag.current()`.
 
