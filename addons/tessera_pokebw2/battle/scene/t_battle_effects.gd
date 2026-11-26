@@ -1,8 +1,9 @@
 class_name TBattleEffects
 extends Node
-## Animations of the battle: switch in and out, faint, move use, hits, stat changes, form changes
-## and the mechanics (Mega Evolution, Z-Power, Dynamax, Terastallization). Mega Evolution and
-## Dynamax play NoomEngine's transitions (`mega_scene`, `dynamax_scene`); the rest are placeholders.
+## Animations of the battle: switch in and out, faint, move use, hits, stat changes, form changes,
+## the mechanics (Mega Evolution, Z-Power, Dynamax, Terastallization) and weather. Mega Evolution
+## and Dynamax play their transitions (`mega_scene`, `dynamax_scene`) and a starting weather plays
+## Black 2 / White 2's effect; the rest are placeholders.
 ## Each method is a hook point: extend this class and override any of them (the presenter awaits
 ## them, so the timeline waits for whatever they play), or connect to `effect_started`.
 
@@ -26,6 +27,21 @@ signal effect_started(effect: StringName, slot: TBattleSlot)
 ## The Dynamax and Gigantamax transition (`effects/dynamax_effect.tscn`); empty plays a red flash
 ## while growing.
 @export var dynamax_scene: PackedScene
+## Black 2 / White 2's effect (`TBw2EffectPlayer`: `rain`, `sun`, `sandstorm`, `hail`) played when a
+## weather starts, by Showdown weather id. B2W2 has those four; the rest are Tessera's choice.
+@export var weather_effects: Dictionary[String, String] = {
+	"raindance": "rain",
+	"primordialsea": "rain",
+	"sunnyday": "sun",
+	"desolateland": "sun",
+	"sandstorm": "sandstorm",
+	"hail": "hail",
+	"snowscape": "hail",
+}
+## Where the middle of the DS screen goes on the stage, and the size of a DS particle unit (32 DS
+## pixels): 80 fills the 640 pixels of the stage with the 8 units of the DS screen.
+@export var weather_center: Vector2 = Vector2(320.0, 180.0)
+@export var weather_px_per_unit: float = 80.0
 ## A Dynamaxed Pokémon is shown at `dynamax_scale` with `dynamax_tint`.
 @export var dynamax_scale: float = 1.6
 @export var dynamax_tint: Color = Color(1.0, 0.82, 0.86)
@@ -263,8 +279,23 @@ func _can_play(slot: TBattleSlot, scene: PackedScene) -> bool:
 	return scene != null and speed > 0.0 and slot.sprite != null and slot.sprite.visible and slot.get_parent() is Node2D
 
 
-func weather(_weather_id: String, _upkeep: bool) -> void:
+## A weather starts (or goes on, `upkeep`): as in B2W2, only the start has an animation, played
+## on `space` (the layout shown) before the message.
+func weather(weather_id: String, upkeep: bool, space: Node2D = null) -> void:
 	effect_started.emit(&"weather", null)
+	if upkeep or space == null or speed <= 0.0:
+		return
+	var effect_id: String = weather_effects.get(weather_id, "")
+	if effect_id.is_empty() or not TBw2EffectPlayer.has_effect(effect_id):
+		return
+	var player: TBw2EffectPlayer = TBw2EffectPlayer.new()
+	player.name = "Weather_" + effect_id
+	player.center = weather_center
+	player.px_per_unit = weather_px_per_unit
+	space.add_child(player)
+	player.setup(effect_id, speed)
+	if not player.is_done():
+		await player.finished
 
 
 func field(_effect_id: String, _started: bool) -> void:

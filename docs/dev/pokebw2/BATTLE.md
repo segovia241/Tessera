@@ -461,6 +461,42 @@ wish line, no trainer lines for the Primal Reversions, each species' scene and s
 form sheets. `scene_lib/capture_mechanic_effects.gd` saves a frame every 12 of all of them (needs
 a display).
 
+### Weather (`effects/bw2/`)
+
+A weather that starts plays Black 2 / White 2's effect, with its particles, fades, sounds and
+timing. B2W2 has four (`sWeatherStartTable` in pokebw2's `btl_client.c`): sun, rain, hail and
+sandstorm, played when the weather starts and never on the turns it goes on.
+
+- **Source**: NoomEngine's `tools/battle/build_bw2_effects.py` reads pokebw2's effect scripts
+  (`res/battle/animations/effects/055.s` rain, `056` hail, `057` sandstorm, `058` sun) and their
+  SPL particles (`res/particles/btlv_effvm_particles/`: 411 rain, 428 hail, 371 sand, 412 sun).
+  Copied here from NoomEngine's template: `bw2_effects.json` (those four entries),
+  `particles/<N>/particles.json` with its textures, and `sfx/be_se_017..020.ogg`.
+- **`TSplEmitter`** (Node2D): typed port of NoomEngine's `SplEmitter`, a translation of pokebw2's
+  `lib/spl`: emission shapes, the DS random generator, scale / colour / alpha / texture
+  animations, child particles, billboards and polygons, 60 steps per second. Particles are a
+  typed inner class instead of dictionaries.
+- **`TBw2EffectPlayer`** (Node2D): typed port of `Bw2EffectPlayer`. Runs the script's commands:
+  `palette_fade` (the stage fades towards a BGR555 colour, `evy` out of 16: a layer named
+  `EffectFade` drawn before the first slot), `mcss_pal_fade` (every Pokémon, with
+  `silhouette.gdshader`), `se`, `emitter`, `wait_frames`, `wait`. Rain and hail darken the stage to
+  10/16; sun and sandstorm tint stage and Pokémon yellow to 6/16. Camera commands are not handled
+  (the weather scripts have none).
+- **Placement**: these particles are screen effects (`EmitterAddOrtho`: x from -4 to 4 and y from
+  -3 to 3 on the DS screen). `TBattleEffects.weather_center` is where the middle of the DS screen
+  goes and `weather_px_per_unit` the size of a unit: 80, so the 8 units fill the 640 pixels of the
+  stage (NoomEngine uses 64, twice the DS pixel). The player is the last child of the layout, over
+  the Pokémon and under the HUD.
+- **Flow**: `-weather|X` → `TBattleEffects.weather(id, upkeep, layout)` (awaited) → the message.
+  `weather_effects` maps Showdown ids to effects. `snowscape` → `hail`, `primordialsea` → `rain`
+  and `desolateland` → `sun` are Tessera's choice (B2W2 has none of them); `deltastream` has no
+  effect. Nothing plays with `[upkeep]`, at speed 0 or for a weather that ends.
+- **Damage** (the simulator's rules, `tests/pokebw2/battle/test_battle_weather.gd`): at the end of
+  each turn sandstorm takes 1/16 of the max HP from every Pokémon that is not Rock, Ground or
+  Steel, and hail from every one that is not Ice; one immune type is enough. Magic Guard,
+  Overcoat, Safety Goggles and the weather's own abilities (Sand Veil, Sand Rush, Sand Force; Ice
+  Body, Snow Cloak) protect too. Rain, sun and snow hurt nobody.
+
 ### Flow
 
 - `bind(client)` resets the presenter's state for `client.side`, picks the layout from

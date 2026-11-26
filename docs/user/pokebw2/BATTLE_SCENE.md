@@ -108,6 +108,11 @@ three has its own colours (`effects/primal_kyogre_effect.tscn`,
 show their primal icon when the light bursts (`symbol_texture`). `Effects` lists them in
 `species_scenes` by species id; add an entry to give another species its own transition.
 
+When rain, harsh sunlight, a sandstorm or hail starts, the battle plays Black 2 / White 2's
+animation for it before the message. Snow uses hail's, and the primal weathers use rain's and
+sun's. `Effects` lists which animation each weather plays in `weather_effects` (remove an entry to
+play none) and where and how big it is drawn in `weather_center` and `weather_px_per_unit`.
+
 - **Change the look**: open `effects/mega_effect.tscn` or `effects/dynamax_effect.tscn` and edit
   the colours, times, counts and sounds in the inspector. `Effects` points to them in
   `mega_scene` and `dynamax_scene`; clear one to get the short placeholder back.

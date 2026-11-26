@@ -18,7 +18,7 @@ var viewport: SubViewport
 
 func _initialize() -> void:
 	var args: PackedStringArray = OS.get_cmdline_user_args()
-	out_dir = args[0] if not args.is_empty() else OS.get_environment("HOME").path_join(".cache/tessera_tests/mechanic_captures")
+	out_dir = args[0] if not args.is_empty() and args[0] != "weather" else OS.get_environment("HOME").path_join(".cache/tessera_tests/mechanic_captures")
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	TLocale.user_path = OS.get_environment("HOME").path_join(".cache/tessera_tests/locale/tessera_locale.cfg")
 	TLocale.set_locale("en")
@@ -51,10 +51,45 @@ func _run() -> void:
 			frame += 1
 			if frame % STEP == 0:
 				_shot("%s-%04d" % [String(entry[1]), frame])
+	if OS.get_cmdline_user_args().has("weather"):
+		await _weather()
+		quit()
+		return
 	await _legends()
 	await _ditto("limber", "ditto-move")
 	await _ditto("imposter", "ditto-imposter")
 	quit()
+
+
+## The four weathers of B2W2 starting, one per turn (`-- <output dir> weather` plays only this).
+func _weather() -> void:
+	var scene: TBattleScene = _fresh()
+	scene.presenter.speed = 1.0
+	var caster: String = "Castform||leftovers|forecast|raindance,sunnyday,sandstorm,hail||85,85,85,85,85,85||||100|"
+	var wall: String = "Blissey||leftovers|naturalcure|softboiled||85,85,85,85,85,85||||1|"
+	var session: TBattleSession = TBattleSession.new(TBattleSetup.vs_ai(caster, wall, TBattleBackend.SINGLES, "Nate", "Rival"))
+	var client: TBattleLocalClient = session.client("p1")
+	scene.bind(client)
+	var driver: TSceneDriver = TSceneDriver.new(self, scene)
+	session.start()
+	var frame: int = 0
+	var choices: int = 0
+	while choices < 5 and not scene.ended and frame < 9000:
+		if scene.is_choosing() and not scene.presenter.is_busy():
+			if client.last_request != null and client.last_request.kind == TBattleRequest.Kind.TEAM_PREVIEW:
+				driver.perform("default")
+			else:
+				choices += 1
+				if choices < 5:
+					driver.perform("move %d" % choices)
+		await process_frame
+		frame += 1
+		if frame % STEP == 0:
+			_shot("weather-%04d" % frame)
+	client.forfeit()
+	for i: int in 120:
+		await process_frame
+	session.close()
 
 
 func _ditto(ability: String, tag: String) -> void:

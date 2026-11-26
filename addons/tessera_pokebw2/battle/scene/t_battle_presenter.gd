@@ -533,9 +533,15 @@ func _play_weather(event: TBattleEvent) -> void:
 		effects.weather("", false)
 		await say(_maybe("BATTLE_WEATHER_END_" + TBattleSpriteProvider.to_id(previous).to_upper(), {}))
 		return
-	effects.weather(TBattleSpriteProvider.to_id(weather), upkeep)
+	await effects.weather(TBattleSpriteProvider.to_id(weather), upkeep, _stage_space())
 	var prefix: String = "BATTLE_WEATHER_UPKEEP_" if upkeep else "BATTLE_WEATHER_START_"
 	await say(_maybe(prefix + TBattleSpriteProvider.to_id(weather).to_upper(), {}))
+
+
+## The layout on screen, where stage-wide effects are added.
+func _stage_space() -> Node2D:
+	var slots: Array[TBattleSlot] = scene.active_slots()
+	return slots[0].get_parent() as Node2D if not slots.is_empty() else null
 
 
 func _play_volatile(event: TBattleEvent) -> void:

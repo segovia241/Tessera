@@ -132,9 +132,12 @@ func slot_box() -> Rect2:
 
 
 func set_silhouette(amount: float, color: Color) -> void:
-	var sprite: Sprite2D = slot.sprite
-	if sprite == null:
-		return
+	if slot.sprite != null:
+		apply_silhouette(slot.sprite, amount, color)
+
+
+## Flattens `sprite` towards `color` (0 removes the material).
+static func apply_silhouette(sprite: Sprite2D, amount: float, color: Color) -> void:
 	var material: ShaderMaterial = sprite.material as ShaderMaterial
 	if amount <= 0.0:
 		if material != null and material.shader == SILHOUETTE_SHADER:
