@@ -391,6 +391,18 @@ silently recreated by code. Here the positions are the nodes.
   left stick become `ui_*` focus moves pushed to the scene's viewport. Each menu focuses its first
   enabled button when it opens. Pad actions are checked with `InputMap.has_action`, so the scene
   also runs in projects without them.
+- Partners: bound to a partner seat (`client.is_partner()`), the scene shows the whole field but
+  opens menus only for the request's `slots` (the partner's slots are sent as `pass`, never opened,
+  so a forced switch of the partner's slot opens nothing); Back never goes into the partner's slot;
+  targets may still be the ally. While the request leaves slots to the partner (`partner_slots`,
+  also the WAIT a partner gets when only the other must switch) the waiting text is
+  `BATTLE_WAITING_PARTNER`. The party menu lists the partner's Pokémon tagged
+  `BATTLE_PARTY_PARTNER` and disabled; team preview picks one lead (`preview_leads()`) and sends
+  only the seat's own positions. Both partners on one machine share one scene:
+  `bind_partners(client_a, client_b)` plays events and the end from `client_a` and opens each
+  partner's request in turn (`controller` is the client choosing now: a first when both choose,
+  a WAIT dropped while the other partner chooses); choices, Cancel (undo) and rejections go to and
+  come from that partner's own client, and the waiting text is the plain `BATTLE_WAITING`.
 - Cost: no `_process` except the animated sprites (see Sprites) and the camera while it moves or
   the player is choosing (see `BATTLE_CAMERA.md`); idle costs nothing else. Allocation happens only when an event plays
   (message strings, a `Tween` per animation).
@@ -493,6 +505,15 @@ Z-Move (Z names, moves without one disabled), Dynamax (G-Max and Max Move names)
 and doubles; cancel, rejected choice, Run; mouse click, pad A / B / D-pad; timed playback (tweens
 reach the exact HP); playing as p2; no orphan nodes after freeing every scene.
 `tests/pokebw2/battle/scene_lib/capture_battle_scene.gd` renders screenshots (needs a display).
+
+`tests/run.sh test_battle_partners_scene`: a partner-b scene on reduced requests (team preview with
+one lead, menus only for slot b, `pass, switch 4`, the partner's Pokémon shown but disabled,
+targeting the ally, the partner's forced switch opening nothing, the waiting texts, cancel and a
+translated rejection); `bind_partners` order (a, then b, Cancel undoes b, a WAIT dropped for b's
+forced switch); then with the real simulator a whole battle with one scene per partner (menus and
+choices only for each scene's slot, waiting text, party menu mid-battle, same winner, no rejection)
+and one with both partners in one scene; no orphan nodes. `scene_lib/capture_partners_battle.gd`
+renders the partner views stacked (a on top) and the shared scene (needs a display).
 
 ## Pending, to validate later
 

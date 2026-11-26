@@ -9,8 +9,10 @@ extends Control
 ## Bound to a partner seat (two players sharing a doubles side, `client.slots` not empty) it shows
 ## the whole field but opens the menus only for the slots of the request (`TBattleRequest.slots`),
 ## passes the partner's slots, shows `BATTLE_WAITING_PARTNER` while the partner still chooses and
-## lists the partner's Pokémon in the party menu as not choosable. On one machine each partner
-## gets its own scene bound to its own client.
+## lists the partner's Pokémon in the party menu as not choosable. Each partner on its own machine
+## (or its own scene) binds its own client. Both partners on one machine share one scene with
+## `bind_partners(client_a, client_b)`: the field is played from `client_a`, and the menus follow
+## whichever partner still has to choose (`controller`), one after the other.
 
 signal choice_sent(choice: String)
 signal finished(winner: String)
@@ -35,6 +37,10 @@ signal finished(winner: String)
 @export var allow_run: bool = true
 
 var client: TBattleClient = null
+## The second partner of `bind_partners` (both partners on this machine), else null.
+var partner_client: TBattleClient = null
+## The client the open request belongs to and the choice goes to: `client` or `partner_client`.
+var controller: TBattleClient = null
 var layout: TBattleLayout = null
 var request: TBattleRequest = null
 var ended: bool = false
@@ -44,6 +50,7 @@ var end_reason: String = ""
 
 var _slots: Dictionary[String, TBattleSlot] = {}
 var _pending: TBattleRequest = null
+var _partner_pending: TBattleRequest = null
 var _slot_index: int = 0
 var _choices: PackedStringArray = PackedStringArray()
 var _mechanics: PackedStringArray = PackedStringArray()
@@ -86,6 +93,7 @@ func _exit_tree() -> void:
 func bind(value: TBattleClient) -> void:
 	unbind()
 	client = value
+	controller = value
 	ended = false
 	winner = ""
 	end_reason = ""
@@ -106,7 +114,25 @@ func bind(value: TBattleClient) -> void:
 		_on_request(client.last_request)
 
 
+## Binds both partners of one side playing on this machine: events and the end come from `first`;
+## each partner's requests open the menus in turn, and its choices go to its own client.
+func bind_partners(first: TBattleClient, second: TBattleClient) -> void:
+	bind(first)
+	partner_client = second
+	_partner_pending = null
+	second.request_received.connect(_on_partner_request)
+	second.choice_rejected.connect(_on_partner_rejected)
+	if second.last_request != null:
+		_on_partner_request(second.last_request)
+
+
 func unbind() -> void:
+	if partner_client != null:
+		if partner_client.request_received.is_connected(_on_partner_request):
+			partner_client.request_received.disconnect(_on_partner_request)
+			partner_client.choice_rejected.disconnect(_on_partner_rejected)
+		partner_client = null
+		_partner_pending = null
 	if client == null:
 		return
 	if client.events_received.is_connected(_on_events):
@@ -115,6 +141,7 @@ func unbind() -> void:
 		client.choice_rejected.disconnect(_on_choice_rejected)
 		client.ended.disconnect(_on_ended)
 	client = null
+	controller = null
 
 
 func set_layout(per_side: int) -> void:
@@ -205,12 +232,26 @@ func _on_request(value: TBattleRequest) -> void:
 	_queue_open()
 
 
+func _on_partner_request(value: TBattleRequest) -> void:
+	_partner_pending = value
+	_queue_open()
+
+
 func _on_choice_rejected(message: String) -> void:
 	presenter.messages.append(message)
 	if request == null:
 		return
 	if _pending == null:
-		_pending = request
+		_pending = request if controller == client else client.last_request
+	_notice = tr(&"BATTLE_REJECTED").format({"reason": tr(StringName(message))})
+	_queue_open()
+
+
+func _on_partner_rejected(message: String) -> void:
+	if request == null or partner_client == null:
+		return
+	if _partner_pending == null:
+		_partner_pending = request if controller == partner_client else partner_client.last_request
 	_notice = tr(&"BATTLE_REJECTED").format({"reason": tr(StringName(message))})
 	_queue_open()
 
@@ -227,7 +268,7 @@ func _on_idle() -> void:
 	if _end_pending:
 		_finish()
 		return
-	if _pending != null:
+	if _pending != null or _partner_pending != null:
 		_queue_open()
 
 
@@ -245,14 +286,37 @@ func _queue_open() -> void:
 
 func _open_pending() -> void:
 	_open_queued = false
-	if _pending == null or presenter.is_busy() or ended or _end_pending:
+	if (_pending == null and _partner_pending == null) or presenter.is_busy() or ended or _end_pending:
 		return
-	request = _pending
-	_pending = null
+	if partner_client != null and is_choosing() and not _has_pending(controller):
+		return
+	_take_pending()
 	begin_request()
 	if not _notice.is_empty():
 		message_box.show_text(_notice)
 		_notice = ""
+
+
+func _has_pending(from: TBattleClient) -> bool:
+	return (from == client and _pending != null) or (from == partner_client and _partner_pending != null)
+
+
+## Picks the request to open: the only one pending, or with both partners on this machine the
+## first one that has something to choose (a wait is dropped while the other partner chooses).
+func _take_pending() -> void:
+	var partner_first: bool = _partner_pending != null and (_pending == null or (_pending.is_wait() and not _partner_pending.is_wait()))
+	if partner_first:
+		request = _partner_pending
+		controller = partner_client
+		_partner_pending = null
+		if _pending != null and _pending.is_wait():
+			_pending = null
+		return
+	request = _pending
+	controller = client
+	_pending = null
+	if _partner_pending != null and _partner_pending.is_wait() and not request.is_wait():
+		_partner_pending = null
 
 
 func _finish() -> void:
@@ -261,6 +325,7 @@ func _finish() -> void:
 	ended = true
 	_end_pending = false
 	_pending = null
+	_partner_pending = null
 	_close_menus()
 	if camera != null:
 		camera.leave_menu()
@@ -291,9 +356,9 @@ func begin_request() -> void:
 
 
 func cancel_choice() -> void:
-	if client == null or request == null or request.no_cancel:
+	if controller == null or request == null or request.no_cancel:
 		return
-	client.undo()
+	controller.undo()
 	begin_request()
 
 
@@ -461,7 +526,6 @@ func _on_member_chosen(position: int) -> void:
 	if request.kind == TBattleRequest.Kind.TEAM_PREVIEW:
 		_picks.append(position)
 		if _picks.size() >= preview_leads():
-
 			_send_team()
 		else:
 			_open_preview()
@@ -514,8 +578,10 @@ func _dispatch(choice: String) -> void:
 		camera.leave_menu()
 	_show_waiting(not request.no_cancel)
 	choice_sent.emit(choice)
-	if client != null:
-		client.choose(choice)
+	if controller != null:
+		controller.choose(choice)
+	if _partner_pending != null or (partner_client != null and _pending != null):
+		_queue_open()
 
 
 func _show_waiting(can_cancel: bool) -> void:
@@ -524,9 +590,10 @@ func _show_waiting(can_cancel: bool) -> void:
 		wait_panel.visible = can_cancel
 
 
-## True when the current request leaves slots to this seat's partner (partner seats only).
+## True when the current request leaves slots to this seat's partner on another scene (partner
+## seats only; with both partners in this scene the next one simply gets the menus).
 func is_waiting_for_partner() -> bool:
-	return request != null and not request.partner_slots.is_empty()
+	return partner_client == null and request != null and not request.partner_slots.is_empty()
 
 
 func _close_menus() -> void:
