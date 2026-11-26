@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/scene/effects/t_battle_dynamax_effect.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/effects/ball.png" id="2_ball"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/battle/scene/effects/sfx/dynamax_recall.ogg" id="3_recall"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/battle/scene/effects/sfx/dynamax_charge.wav" id="4_charge"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/battle/scene/effects/sfx/dynamax_burst.wav" id="5_burst"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/battle/scene/effects/sfx/dynamax_thunder.wav" id="6_thunder"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/battle/scene/effects/sfx/dynamax_shrink.wav" id="7_shrink"]
+
+[sub_resource type="Gradient" id="Energy"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 0.2, 0.25, 1, 1, 0.45, 0.4, 1, 0.85, 0.1, 0.3, 1)
+
+[node name="DynamaxEffect" type="Node2D"]
+script = ExtResource("1_script")
+ball_texture = ExtResource("2_ball")
+energy_colors = SubResource("Energy")
+sound_recall = ExtResource("3_recall")
+sound_charge = ExtResource("4_charge")
+sound_burst = ExtResource("5_burst")
+sound_thunder = ExtResource("6_thunder")
+sound_shrink = ExtResource("7_shrink")

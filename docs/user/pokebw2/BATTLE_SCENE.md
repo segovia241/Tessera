@@ -91,9 +91,24 @@ Move types and Max Move names that the battle does not send come from `battle_da
 ## Speed and animations
 
 Select `Presenter` to change how long messages stay (`message_time`), how fast HP bars move
-(`hp_time`) or the overall `speed`. The animations (Pokémon coming out, fainting, getting hit,
-Mega Evolution, Dynamax, Terastallization...) are simple placeholders in the `Effects` node; to use
-your own, give `Effects` a script that extends `TBattleEffects` and override the ones you want.
+(`hp_time`) or the overall `speed`. Most animations (Pokémon coming out, fainting, getting hit,
+Terastallization...) are simple placeholders in the `Effects` node; to use your own, give `Effects`
+a script that extends `TBattleEffects` and override the ones you want.
+
+Mega Evolution and Dynamax have full transitions. Before your own Pokémon Mega Evolves or
+Dynamaxes, a band with the trainer's portrait slides in and the trainer says two lines; then the
+stage goes dark and the transition plays. A Dynamaxed Pokémon keeps a red outline and small
+electric clouds over its head until it returns to its normal size.
+
+- **Change the look**: open `effects/mega_effect.tscn` or `effects/dynamax_effect.tscn` and edit
+  the colours, times, counts and sounds in the inspector. `Effects` points to them in
+  `mega_scene` and `dynamax_scene`; clear one to get the short placeholder back.
+- **Change the trainer's band**: open `effects/mega_cutin.tscn` or `effects/dynamax_cutin.tscn`,
+  move `Band` and set `trainer_texture` (tick `upper_half` to use a whole trainer sprite).
+  `Presenter` points to them in `mega_cutin_scene` and `dynamax_cutin_scene`.
+- **Change what the trainer says**: `Presenter` lists translation keys in `mega_call_keys`,
+  `dynamax_call_keys` and `gigantamax_call_keys` (one message each). Empty a list to skip the
+  presentation.
 
 ## Camera
 

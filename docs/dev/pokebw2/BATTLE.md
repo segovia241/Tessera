@@ -354,7 +354,8 @@ silently recreated by code. Here the positions are the nodes.
 | `battle_scene.tscn`, `t_battle_scene.gd` | `TBattleScene` (Control) | Root. `bind(client)`, request flow, menus to choice strings, pad input |
 | `t_battle_presenter.gd` | `TBattlePresenter` (Node, child `Presenter` with a `Clock` Timer) | Plays events as a queued timeline |
 | `t_battle_state.gd` | `TBattleState` | The battle as this side sees it (mons, active positions, HP, status, boosts, mechanics, weather, terrain, turn) |
-| `t_battle_effects.gd` | `TBattleEffects` (Node `Effects`) | Placeholder animations; every method is an override point |
+| `t_battle_effects.gd` | `TBattleEffects` (Node `Effects`) | The battle's animations; every method is an override point. Mega Evolution and Dynamax play `mega_scene` and `dynamax_scene`, the rest are placeholders |
+| `effects/` | `TBattleMechanicEffect`, `TBattleMegaEffect`, `TBattleDynamaxEffect`, `TBattleCutin` | NoomEngine's Mega Evolution and Dynamax / Gigantamax transitions and the trainer's band before them (see Mechanic transitions) |
 | `t_battle_layout.gd` | `TBattleLayout` (Node2D `Stage/Singles`, `Stage/Doubles`) | A battle size: `per_side`, its `TBattleSlot` children and the `hud` with their HP boxes |
 | `slot.tscn`, `t_battle_slot.gd` | `TBattleSlot` (Marker2D) | One field position: `near`, `index` (a/b/c), `hp_box`, `Sprite` (`TAnimatedSpeciesSprite`) and its `Shadow` child (`TSpeciesShadow`); the marker is the feet point |
 | `hp_box_foe.tscn`, `hp_box_player.tscn`, `t_battle_hp_box.gd` | `TBattleHpBox` | Name, gender, level, HP bar, HP numbers (player box only), status and Mega / Dynamax / Tera badges |
@@ -368,6 +369,43 @@ silently recreated by code. Here the positions are the nodes.
 | `battle_data.tres` | `TBattleData` | Move types and Max Move names (requests carry neither); override `move_type` / `move_name` to read a Dex |
 | `sprite_provider.tres`, `art/placeholder_*.svg` | `TBattleSpriteProvider` | Animated sheets from `animated_dirs`, else `<front_dir or back_dir>/<species id>.png` (and `_shiny`), else the neutral silhouette tinted per species; icons from `icon_dirs` (see Sprites) |
 | `../camera/` | `TBattleCamera` (node `Camera`) and its parts | Black 2 / White 2's camera: moves only `Stage`, hides the HUD during move animations, de-duplicates stat effects; see `BATTLE_CAMERA.md` |
+
+### Mechanic transitions (`effects/`)
+
+Ports of NoomEngine's `MegaEvolutionEffect`, `DynamaxEffect` and `MegaCutin`.
+
+- **Layers**: the effect node is added to the slot's layout as its last child and draws in front of
+  every Pokémon. `setup` adds sibling nodes named `Effect*` inside the layout: `EffectFade` before
+  the first slot (the stage fade, over the platforms and under every Pokémon), `EffectBack` right
+  before the Pokémon's slot and, for Dynamax, `EffectAura` right after it. Draw order is tree
+  order (nothing uses `z_index`), and everything is in the layout's coordinates, so the camera
+  moves it with the stage. The effect frees its layers when it leaves the tree.
+- **Sprite**: the Pokémon is flattened to one colour with `silhouette.gdshader` (a material set on
+  the slot's sprite only while it is needed); the light outline and the Dynamax aura are a copy of
+  the sprite with `outline.gdshader`, which reads only inside the sheet cell on screen.
+- **Mega Evolution** (`-mega`): Showdown sends `detailschange` first; when `-mega` for the same
+  Pokémon is next in the queue the presenter keeps the sprite change (`_pending_forms`) and hands
+  it to `TBattleEffects.mega(slot, swap)`, which calls it under the light. Order: the trainer's
+  lines (own side: `mega_cutin_scene` and `mega_call_keys`; other side: `BATTLE_MSG_MEGA_REACT`),
+  camera focus, `darken`, `envelop(swap)`, HP box refresh (the Mega badge), `BATTLE_MSG_MEGA`,
+  `mega_end` (`restore`), camera release.
+- **Dynamax** (`-start|...|Dynamax[|Gmax]`): the trainer's lines (own side: `dynamax_cutin_scene`
+  and `dynamax_call_keys`, or `gigantamax_call_keys`), `TBattleEffects.dynamax(slot, true, ...)`
+  (`begin`: darken, recall into the Ball, charge; `burst(grow)`: the slot gets `dynamax_scale`,
+  `dynamax_tint` and the Gigantamax sheet), HP box refresh, `BATTLE_MSG_DYNAMAX`,
+  `dynamax_settle`. The effect then stays as the aura; `-end` plays `shrink(restore)`. The aura
+  frees itself when the slot shows another Pokémon, its size is reset or the sprite is hidden (a
+  faint or a switch without an end event).
+- **Speed**: every tween and the effects' clock use the presenter's `speed`. At speed 0, without
+  the scene, or with a hidden sprite, `TBattleEffects` applies the change at once (the old pulse
+  and red flash) and the presenter only records the trainer's lines.
+- **Assets**: `effects/ball.png` (eight 32x64 frames, the first is shown), `effects/sfx/` and the
+  provisional portrait `effects/cutin_trainer.png` come from NoomEngine. Sounds play on the `SFX`
+  bus when the project has one.
+
+`tests/pokebw2/battle/test_battle_mechanic_effects.gd` plays both at 8x: order of the lines, badge
+only after the Mega Evolution, every Dynamax phase, the aura and that sprite, stage and layers are
+restored. `scene_lib/capture_mechanic_effects.gd` saves a frame every 12 (needs a display).
 
 ### Flow
 

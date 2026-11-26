@@ -1,0 +1,258 @@
+class_name TBattleMegaEffect
+extends TBattleMechanicEffect
+## Mega Evolution transition, a port of NoomEngine's `MegaEvolutionEffect`, in three steps the
+## presenter calls around its message:
+##   1. `darken()`: the stage and the other Pokémon go dark.
+##   2. `envelop(swap)`: coloured trails orbit the Pokémon, comets and ordered rays fall on it, it
+##      gets a light outline, turns white and a sphere of light covers it; `swap` (the change to
+##      the Mega form) is called under the light, then a flash, a shockwave and rays outwards.
+##   3. `restore()`: the light comes back and the effect frees itself.
+
+@export_group("Wrap")
+@export var charge_time: float = 2.4
+@export var colors: Gradient
+@export var ray_count: int = 28
+@export var ray_time: float = 0.55
+@export var ray_length: float = 1.6
+@export var ray_width: float = 3.0
+@export var ray_spin: float = 0.6
+@export var comet_count: int = 6
+@export var trail_count: int = 4
+@export var trail_width: float = 5.0
+@export var tint_color: Color = Color(0.75, 0.7, 1.0)
+@export var outline_color: Color = Color(1.0, 1.0, 1.0)
+@export var outline_width: float = 2.0
+## Radius of the sphere of light at the end, in Pokémon sizes (1 = it just covers it).
+@export var orb_cover: float = 2.3
+@export var orb_color: Color = Color(1.0, 1.0, 1.0, 1.0)
+
+@export_group("Burst")
+@export var burst_rays: int = 40
+@export var flash_time: float = 0.4
+@export var shockwave_time: float = 0.6
+@export var reveal_time: float = 0.65
+@export var burst_time: float = 0.7
+
+@export_group("Sounds")
+@export var sound_charge: AudioStream
+@export var sound_burst: AudioStream
+
+var _progress: float = 0.0
+var _trail_alpha: float = 0.0
+var _comet_time: float = -1.0
+var _rays: float = 0.0
+var _burst: float = -1.0
+var _flash: float = 0.0
+var _shock: float = -1.0
+var _tint: float = 0.0
+var _outline: float = 0.0
+var _ghost: Sprite2D = null
+var _orb: Sprite2D = null
+var _orb_halo: Sprite2D = null
+var _comet_starts: PackedVector2Array = PackedVector2Array()
+
+
+func setup(target: TBattleSlot, play_speed: float) -> void:
+	_setup_base(target, play_speed)
+	if colors == null:
+		colors = default_colors()
+	_ghost = _make_ghost(self)
+
+
+static func default_colors() -> Gradient:
+	var gradient: Gradient = Gradient.new()
+	gradient.offsets = PackedFloat32Array([0.0, 0.25, 0.5, 0.75, 1.0])
+	gradient.colors = PackedColorArray([Color(0.35, 1.0, 0.95), Color(0.3, 0.55, 1.0), Color(0.75, 0.35, 1.0), Color(1.0, 0.4, 0.8), Color(1.0, 0.95, 0.45)])
+	return gradient
+
+
+func envelop(swap: Callable) -> void:
+	box = slot_box()
+	var size: float = maxf(box.size.x, box.size.y)
+	var center: Vector2 = box.get_center()
+	_play_sound(sound_charge)
+	_comet_starts.clear()
+	var comets: int = maxi(0, comet_count)
+	for i: int in comets:
+		_comet_starts.append(center + Vector2.from_angle(TAU * float(i) / maxi(1, comets) + 0.3) * size * 5.0)
+	_comet_time = 0.0
+	_orb = Sprite2D.new()
+	_orb.texture = radial_texture(PackedFloat32Array([0.0, 0.62, 0.8, 1.0]), PackedFloat32Array([1.0, 1.0, 0.6, 0.0]), 128)
+	_orb.modulate = orb_color
+	_orb.position = center
+	_orb.scale = Vector2.ZERO
+	add_child(_orb)
+	_orb_halo = Sprite2D.new()
+	_orb_halo.texture = radial_texture(PackedFloat32Array([0.0, 0.35, 1.0]), PackedFloat32Array([1.0, 0.75, 0.0]), 128)
+	_orb_halo.material = additive()
+	_orb_halo.position = center
+	_orb_halo.scale = Vector2.ZERO
+	add_child(_orb_halo)
+	_ghost.visible = true
+	var charge: float = maxf(0.1, charge_time)
+	var cover: float = size * orb_cover / 128.0
+	var white: Callable = _silhouette_step(Color.WHITE)
+	var tween: Tween = _tween()
+	tween.set_parallel(true)
+	tween.tween_property(self, "_progress", 1.0, charge).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	tween.tween_property(self, "_comet_time", charge, charge)
+	tween.tween_property(self, "_trail_alpha", 1.0, charge * 0.25)
+	tween.tween_property(self, "_rays", 1.0, charge * 0.3)
+	tween.tween_property(self, "_tint", 0.55, charge * 0.4).set_delay(charge * 0.1)
+	tween.tween_property(self, "_outline", 1.0, charge * 0.3).set_delay(charge * 0.1)
+	tween.tween_method(white, 0.0, 1.0, charge * 0.4).set_delay(charge * 0.45)
+	tween.tween_property(_orb_halo, "scale", Vector2(cover, cover) * 1.6, charge * 0.6).set_delay(charge * 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tween.tween_property(_orb, "scale", Vector2(cover, cover), charge * 0.45).set_delay(charge * 0.55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await tween.finished
+	if swap.is_valid():
+		swap.call()
+	set_silhouette(1.0, Color.WHITE)
+	box = slot_box()
+	_play_sound(sound_burst)
+	_burst = 0.0
+	_rays = 0.0
+	_flash = 1.0
+	_shock = 0.0
+	var reveal: float = maxf(0.05, reveal_time)
+	var burst: Tween = _tween()
+	burst.set_parallel(true)
+	burst.tween_property(_orb, "scale", _orb.scale * 2.2, burst_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	burst.tween_property(_orb, "modulate:a", 0.0, burst_time)
+	burst.tween_property(_orb_halo, "scale", _orb_halo.scale * 2.5, burst_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	burst.tween_property(_orb_halo, "modulate:a", 0.0, burst_time)
+	burst.tween_property(self, "_flash", 0.0, maxf(0.05, flash_time))
+	burst.tween_property(self, "_shock", 1.0, maxf(0.05, shockwave_time)).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	burst.tween_property(self, "_trail_alpha", 0.0, burst_time * 0.6)
+	burst.tween_property(self, "_burst", 1.0, burst_time).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	burst.tween_property(self, "_tint", 0.0, reveal)
+	burst.tween_property(self, "_outline", 0.0, reveal * 1.3)
+	burst.tween_method(white, 1.0, 0.0, reveal)
+	await burst.finished
+	set_silhouette(0.0, Color.WHITE)
+	_ghost.visible = false
+	_comet_time = -1.0
+	_shock = -1.0
+	_burst = -1.0
+
+
+func restore() -> void:
+	var tween: Tween = _tween()
+	tween.set_parallel(true)
+	_undim(tween)
+	await tween.finished
+	finished.emit()
+	queue_free()
+
+
+func play(swap: Callable) -> void:
+	await darken()
+	await envelop(swap)
+	await restore()
+
+
+func rays_active() -> bool:
+	return _rays > 0.0 or (_burst >= 0.0 and _burst < 1.0)
+
+
+func _process(delta: float) -> void:
+	if slot == null:
+		return
+	_time += delta * speed
+	if _ghost.visible:
+		var material: ShaderMaterial = _sync_ghost(_ghost)
+		if material != null:
+			material.set_shader_parameter(&"tint", tint_color)
+			material.set_shader_parameter(&"tint_amount", _tint)
+			material.set_shader_parameter(&"glow", outline_color)
+			material.set_shader_parameter(&"amount", _outline)
+			material.set_shader_parameter(&"width", outline_width)
+	_redraw()
+
+
+func _draw_layer(layer: Node2D, front: bool) -> void:
+	if box.size == Vector2.ZERO:
+		return
+	var size: float = maxf(box.size.x, box.size.y)
+	var center: Vector2 = box.get_center()
+	if _trail_alpha > 0.0:
+		_draw_trails(layer, front, center, size)
+	if not front:
+		return
+	if _comet_time >= 0.0:
+		_draw_comets(layer, center, size)
+	if _rays > 0.0:
+		_draw_falling_rays(layer, center, size, _rays, colors, ray_count, ray_time, ray_length, ray_width, ray_spin, 3.2, 0.25)
+	if _burst >= 0.0 and _burst < 1.0:
+		var total: int = maxi(4, burst_rays)
+		for i: int in total:
+			var k: float = float(i) / total
+			var direction: Vector2 = Vector2.from_angle(TAU * k)
+			direction.y *= 0.75
+			var head: float = size * (0.3 + 4.0 * _burst)
+			var tail: float = maxf(size * 0.2, head - size * 2.0 * (1.0 - _burst * 0.5))
+			var color: Color = colors.sample(k)
+			color.a = 1.0 - _burst
+			_draw_ray(layer, center + direction * tail, center + direction * head, color, ray_width * 1.5)
+	if _shock >= 0.0 and _shock < 1.0:
+		var radius: float = size * (0.4 + 3.2 * _shock)
+		var ring: Color = colors.sample(fposmod(_shock * 1.5, 1.0))
+		ring.a = 1.0 - _shock
+		layer.draw_arc(center, radius, 0.0, TAU, 72, ring, 14.0 * (1.0 - _shock) + 2.0, true)
+		layer.draw_arc(center, radius * 0.8, 0.0, TAU, 72, Color(1.0, 1.0, 1.0, (1.0 - _shock) * 0.8), 6.0 * (1.0 - _shock) + 1.0, true)
+	if _flash > 0.0:
+		layer.draw_rect(Rect2(center - Vector2(4000.0, 4000.0), Vector2(8000.0, 8000.0)), Color(1.0, 1.0, 1.0, _flash * 0.85))
+
+
+func _draw_trails(layer: Node2D, front: bool, center: Vector2, size: float) -> void:
+	var total: int = maxi(1, trail_count)
+	var steps: int = 40
+	for i: int in total:
+		var k: float = float(i) / total
+		var radius_x: float = size * (1.25 - 0.55 * _progress) * (1.0 - 0.1 * k)
+		var radius_y: float = radius_x * (0.28 + 0.12 * k)
+		var tilt: float = -0.45 + 0.3 * k
+		var spin: float = _time * (3.5 + 2.5 * k) + k * TAU
+		var arc: float = PI * (1.1 + 0.7 * _progress)
+		for j: int in steps:
+			var from: float = float(j) / steps
+			var to: float = float(j + 1) / steps
+			var angle_from: float = spin + arc * from
+			var angle_to: float = spin + arc * to
+			if (sin((angle_from + angle_to) * 0.5) > 0.0) != front:
+				continue
+			var point_from: Vector2 = center + Vector2(cos(angle_from) * radius_x, sin(angle_from) * radius_y).rotated(tilt)
+			var point_to: Vector2 = center + Vector2(cos(angle_to) * radius_x, sin(angle_to) * radius_y).rotated(tilt)
+			var color: Color = colors.sample(fposmod(k + from * 0.7 + _time * 0.2, 1.0))
+			color.a = _trail_alpha * from
+			var width: float = trail_width * (0.3 + 1.2 * from) * (1.0 - 0.3 * k)
+			layer.draw_line(point_from, point_to, color, width, true)
+			if from > 0.75:
+				layer.draw_line(point_from, point_to, Color(1.0, 1.0, 1.0, _trail_alpha * (from - 0.75) * 4.0), width * 0.4, true)
+
+
+func _draw_comets(layer: Node2D, center: Vector2, size: float) -> void:
+	var total: int = _comet_starts.size()
+	var steps: int = 24
+	for i: int in total:
+		var life: float = (_comet_time - 0.08 * i) / maxf(0.1, charge_time * 0.55)
+		if life <= 0.0 or life >= 1.6:
+			continue
+		var head: float = clampf(life, 0.0, 1.0)
+		var tail: float = clampf(life - 0.45, 0.0, 1.0)
+		var hue: float = float(i) / maxi(1, total)
+		for j: int in steps:
+			var point_from: Vector2 = _comet_point(_comet_starts[i], lerpf(tail, head, float(j) / steps), center, size)
+			var point_to: Vector2 = _comet_point(_comet_starts[i], lerpf(tail, head, float(j + 1) / steps), center, size)
+			var f: float = float(j + 1) / steps
+			var color: Color = colors.sample(fposmod(hue + f * 0.3, 1.0))
+			color.a = f * (1.0 - clampf(life - 1.0, 0.0, 0.6) / 0.6)
+			layer.draw_line(point_from, point_to, color, 2.0 + 9.0 * f, true)
+			if f > 0.7:
+				layer.draw_line(point_from, point_to, Color(1.0, 1.0, 1.0, color.a), 2.0 + 3.0 * f, true)
+
+
+func _comet_point(start: Vector2, u: float, center: Vector2, size: float) -> Vector2:
+	var eased: float = 1.0 - pow(1.0 - u, 2.0)
+	var angle: float = (start - center).angle() + 2.0 * eased
+	var distance: float = lerpf((start - center).length(), size * 1.1, eased)
+	return center + Vector2(cos(angle) * distance, sin(angle) * distance * 0.55)

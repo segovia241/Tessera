@@ -20,6 +20,10 @@
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/camera/t_battle_camera.gd" id="18_camera"]
 [ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/camera/camera_shots.tres" id="19_camera_sh"]
 [ext_resource type="JSON" path="res://addons/tessera_pokebw2/battle/camera/camera_tracks.json" id="20_camera_tr"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/battle/scene/effects/mega_effect.tscn" id="21_mega_effect"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/battle/scene/effects/dynamax_effect.tscn" id="22_dynamax_effect"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/battle/scene/effects/mega_cutin.tscn" id="23_mega_cutin"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/battle/scene/effects/dynamax_cutin.tscn" id="24_dynamax_cutin"]
 
 [sub_resource type="Gradient" id="Gradient_1"]
 offsets = PackedFloat32Array(0, 0.375, 0.8125, 1)
@@ -324,12 +328,16 @@ effects = NodePath("../Effects")
 camera = NodePath("../Camera")
 message_box = NodePath("../Ui/Hud/MessageBox")
 clock = NodePath("Clock")
+mega_cutin_scene = ExtResource("23_mega_cutin")
+dynamax_cutin_scene = ExtResource("24_dynamax_cutin")
 
 [node name="Clock" type="Timer" parent="Presenter"]
 one_shot = true
 
 [node name="Effects" type="Node" parent="."]
 script = ExtResource("3_t_battle_e")
+mega_scene = ExtResource("21_mega_effect")
+dynamax_scene = ExtResource("22_dynamax_effect")
 
 [node name="Camera" type="Node" parent="." node_paths=PackedStringArray("stage")]
 script = ExtResource("18_camera")

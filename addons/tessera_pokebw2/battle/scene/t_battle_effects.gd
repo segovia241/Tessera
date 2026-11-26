@@ -1,9 +1,10 @@
 class_name TBattleEffects
 extends Node
-## Placeholder animations of the battle: switch in and out, faint, move use, hits, stat changes,
-## form changes and the mechanics (Mega Evolution, Z-Power, Dynamax, Terastallization). Each method
-## is a hook point: extend this class and override any of them with real animations (the presenter
-## awaits them, so the timeline waits for whatever they play), or connect to `effect_started`.
+## Animations of the battle: switch in and out, faint, move use, hits, stat changes, form changes
+## and the mechanics (Mega Evolution, Z-Power, Dynamax, Terastallization). Mega Evolution and
+## Dynamax play NoomEngine's transitions (`mega_scene`, `dynamax_scene`); the rest are placeholders.
+## Each method is a hook point: extend this class and override any of them (the presenter awaits
+## them, so the timeline waits for whatever they play), or connect to `effect_started`.
 
 signal effect_started(effect: StringName, slot: TBattleSlot)
 
@@ -17,7 +18,12 @@ signal effect_started(effect: StringName, slot: TBattleSlot)
 @export var faint_speed: float = 160.0
 @export var faint_cut: float = 8.0
 @export var shadow_fade_time: float = 0.12
-## Dynamax as in NoomEngine: a red flash while growing to `dynamax_scale`, then `dynamax_tint`.
+## The Mega Evolution transition (`effects/mega_effect.tscn`); empty plays a short pulse.
+@export var mega_scene: PackedScene
+## The Dynamax and Gigantamax transition (`effects/dynamax_effect.tscn`); empty plays a red flash
+## while growing.
+@export var dynamax_scene: PackedScene
+## A Dynamaxed Pokémon is shown at `dynamax_scale` with `dynamax_tint`.
 @export var dynamax_scale: float = 1.6
 @export var dynamax_tint: Color = Color(1.0, 0.82, 0.86)
 @export var dynamax_flash: Color = Color(2.0, 0.6, 0.6)
@@ -27,6 +33,9 @@ signal effect_started(effect: StringName, slot: TBattleSlot)
 @export var z_tint: Color = Color(2.2, 1.9, 0.9)
 
 var speed: float = 1.0
+
+var _mega_effects: Dictionary[TBattleSlot, TBattleMegaEffect] = {}
+var _dynamax_effects: Dictionary[TBattleSlot, TBattleDynamaxEffect] = {}
 
 
 func switch_in(slot: TBattleSlot) -> void:
@@ -142,9 +151,28 @@ func form_change(slot: TBattleSlot, sheet: TSpeciesSheet, tint: Color) -> void:
 	await _play(back)
 
 
-func mega(slot: TBattleSlot) -> void:
+## Mega Evolution: the stage goes dark and light wraps the Pokémon; `swap` (the change to the
+## Mega form) is called under the light. `mega_end` brings the light back, after the message.
+func mega(slot: TBattleSlot, swap: Callable = Callable()) -> void:
 	effect_started.emit(&"mega", slot)
-	await _pulse(slot, mega_tint)
+	if not _can_play(slot, mega_scene):
+		if swap.is_valid():
+			swap.call()
+		await _pulse(slot, mega_tint)
+		return
+	var effect: TBattleMegaEffect = mega_scene.instantiate() as TBattleMegaEffect
+	slot.get_parent().add_child(effect)
+	effect.setup(slot, speed)
+	_mega_effects[slot] = effect
+	await effect.darken()
+	await effect.envelop(swap)
+
+
+func mega_end(slot: TBattleSlot) -> void:
+	var effect: TBattleMegaEffect = _mega_effects.get(slot)
+	_mega_effects.erase(slot)
+	if effect != null and is_instance_valid(effect):
+		await effect.restore()
 
 
 func primal(slot: TBattleSlot) -> void:
@@ -167,14 +195,36 @@ func terastallize(slot: TBattleSlot, color: Color) -> void:
 	await _pulse(slot, Color(color.r * 2.0, color.g * 2.0, color.b * 2.0, 1.0))
 
 
-## Grows (or shrinks back) with a red flash, as NoomEngine's `set_dynamax`. `sheet`, when given,
-## replaces the sprite first (the Gigantamax form, or the normal one when it ends).
-func dynamax(slot: TBattleSlot, on: bool, sheet: TSpeciesSheet = null, tint: Color = Color.WHITE) -> void:
+## Dynamax starts (`on`) or ends. `sheet`, when given, replaces the sprite (the Gigantamax form, or
+## the normal one when it ends). Starting recalls the Pokémon into its Ball and brings it out
+## giant; `dynamax_settle` brings the light back, after the message, and leaves the aura until the
+## Dynamax ends.
+func dynamax(slot: TBattleSlot, on: bool, sheet: TSpeciesSheet = null, tint: Color = Color.WHITE, gigantamax: bool = false) -> void:
 	effect_started.emit(&"dynamax" if on else &"dynamax_end", slot)
-	if sheet != null:
-		slot.set_sheet(sheet, tint)
-	slot.size_factor = dynamax_scale if on else 1.0
-	slot.body_tint = dynamax_tint if on else Color.WHITE
+	var resize: Callable = func() -> void:
+		slot.size_factor = dynamax_scale if on else 1.0
+		slot.body_tint = dynamax_tint if on else Color.WHITE
+		if sheet != null:
+			slot.set_sheet(sheet, tint)
+	var running: TBattleDynamaxEffect = _dynamax_effects.get(slot)
+	_dynamax_effects.erase(slot)
+	var alive: bool = running != null and is_instance_valid(running) and not running.is_queued_for_deletion()
+	if on and _can_play(slot, dynamax_scene):
+		if alive:
+			running.queue_free()
+		var effect: TBattleDynamaxEffect = dynamax_scene.instantiate() as TBattleDynamaxEffect
+		slot.get_parent().add_child(effect)
+		effect.setup(slot, speed, gigantamax)
+		_dynamax_effects[slot] = effect
+		await effect.begin()
+		await effect.burst(resize)
+		return
+	if not on and alive and _can_play(slot, dynamax_scene):
+		await running.shrink(resize)
+		return
+	if alive:
+		running.queue_free()
+	resize.call()
 	var sprite: Sprite2D = slot.sprite
 	if sprite == null or not sprite.visible:
 		return
@@ -183,6 +233,16 @@ func dynamax(slot: TBattleSlot, on: bool, sheet: TSpeciesSheet = null, tint: Col
 	tween.parallel().tween_property(sprite, "scale", slot.full_scale(), pulse_time).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tween.tween_property(sprite, "modulate", slot.body_tint, 0.25)
 	await _play(tween)
+
+
+func dynamax_settle(slot: TBattleSlot) -> void:
+	var effect: TBattleDynamaxEffect = _dynamax_effects.get(slot)
+	if effect != null and is_instance_valid(effect) and effect.phase() == TBattleDynamaxEffect.PHASE_GIANT:
+		await effect.settle()
+
+
+func _can_play(slot: TBattleSlot, scene: PackedScene) -> bool:
+	return scene != null and speed > 0.0 and slot.sprite != null and slot.sprite.visible and slot.get_parent() is Node2D
 
 
 func weather(_weather_id: String, _upkeep: bool) -> void:

@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/scene/effects/t_battle_cutin.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/effects/cutin_trainer.png" id="2_trainer"]
+
+[node name="DynamaxCutin" type="Control" node_paths=PackedStringArray("band", "portrait")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+band = NodePath("Band")
+portrait = NodePath("Band/Portrait")
+trainer_texture = ExtResource("2_trainer")
+
+[node name="Band" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_top = 104.0
+offset_right = 400.0
+offset_bottom = 250.0
+mouse_filter = 2
+
+[node name="Background" type="Polygon2D" parent="Band"]
+color = Color(0.2, 0.03, 0.06, 0.9)
+polygon = PackedVector2Array(0, 0, 400, 0, 352, 146, 0, 146)
+
+[node name="TopLine" type="Line2D" parent="Band"]
+points = PackedVector2Array(0, 1, 400, 1)
+width = 3.0
+default_color = Color(1, 0.3, 0.35, 1)
+
+[node name="BottomLine" type="Line2D" parent="Band"]
+points = PackedVector2Array(0, 145, 352, 145)
+width = 3.0
+default_color = Color(1, 0.55, 0.8, 1)
+
+[node name="Portrait" type="TextureRect" parent="Band"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 48.0
+offset_top = 9.0
+offset_right = 176.0
+offset_bottom = 137.0
+mouse_filter = 2
+texture = ExtResource("2_trainer")
+expand_mode = 1
+stretch_mode = 5

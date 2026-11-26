@@ -31,6 +31,14 @@ const TEAM_JOINER: String = " & "
 @export var message_time: float = 1.1
 @export var short_message_time: float = 0.7
 @export var hp_time: float = 0.6
+## The trainer's presentation before this client's side Mega Evolves or Dynamaxes
+## (`effects/mega_cutin.tscn`, `effects/dynamax_cutin.tscn`) and what the trainer says, one message
+## per translation key. Without keys there is no presentation; the other side never has one.
+@export var mega_cutin_scene: PackedScene
+@export var mega_call_keys: Array[StringName] = [&"BATTLE_MSG_MEGA_CALL_1", &"BATTLE_MSG_MEGA_CALL_2"]
+@export var dynamax_cutin_scene: PackedScene
+@export var dynamax_call_keys: Array[StringName] = [&"BATTLE_MSG_DYNAMAX_CALL_1", &"BATTLE_MSG_DYNAMAX_CALL_2"]
+@export var gigantamax_call_keys: Array[StringName] = [&"BATTLE_MSG_DYNAMAX_CALL_1", &"BATTLE_MSG_GIGANTAMAX_CALL_2"]
 ## Duration multiplier: 2 plays twice as fast, 0 skips every wait.
 @export var speed: float = 1.0:
 	set(value):
@@ -51,6 +59,7 @@ var _running: bool = false
 var _last_effect: StringName = &""
 var _last_effect_actor: String = ""
 var _prepared: Dictionary[String, String] = {}
+var _pending_forms: Dictionary[String, Callable] = {}
 var _ui_hidden: bool = false
 var _fade: Tween = null
 
@@ -71,6 +80,7 @@ func reset(viewer: String) -> void:
 	_last_effect = &""
 	_last_effect_actor = ""
 	_prepared.clear()
+	_pending_forms.clear()
 
 
 func enqueue(events: Array[TBattleEvent]) -> void:
@@ -240,11 +250,26 @@ func play(event: TBattleEvent) -> void:
 			await say(_text(&"BATTLE_MSG_PREPARE", {"pokemon": name_of(event.actor), "move": event.arg(1)}))
 		"-mega":
 			state.apply(event)
-			_refresh_box(event.actor)
 			var mega_slot: TBattleSlot = _slot(event.actor)
+			var mega_swap: Callable = _pending_forms.get(event.actor, Callable())
+			_pending_forms.erase(event.actor)
+			if state.is_own(event.actor_side()):
+				await _trainer_call(mega_cutin_scene, mega_call_keys)
+			else:
+				await say(_text(&"BATTLE_MSG_MEGA_REACT", {"pokemon": name_of(event.actor)}))
 			if mega_slot != null:
-				await _focused(mega_slot, effects.mega.bind(mega_slot))
+				_note_effect(&"mechanic", mega_slot.mon.key if mega_slot.mon != null else "")
+				if camera != null:
+					await camera.focus(mega_slot)
+				await effects.mega(mega_slot, mega_swap)
+			elif mega_swap.is_valid():
+				mega_swap.call()
+			_refresh_box(event.actor)
 			await say(_text(&"BATTLE_MSG_MEGA", {"pokemon": name_of(event.actor)}))
+			if mega_slot != null:
+				await effects.mega_end(mega_slot)
+				if camera != null:
+					await camera.release()
 		"-primal":
 			state.apply(event)
 			_refresh_box(event.actor)
@@ -391,7 +416,11 @@ func _play_form(event: TBattleEvent) -> void:
 	if mon != null and slot != null and slot.mon == mon:
 		slot.form_species = ""
 		var sheet: TSpeciesSheet = scene.sheet_for(mon, slot.near)
-		await effects.form_change(slot, sheet, scene.tint_for(mon, sheet.texture if sheet != null else null))
+		var tint: Color = scene.tint_for(mon, sheet.texture if sheet != null else null)
+		if event.type == "detailschange" and _mega_follows(event.actor):
+			_pending_forms[event.actor] = func() -> void: slot.set_sheet(sheet, tint)
+			return
+		await effects.form_change(slot, sheet, tint)
 		if slot.hp_box != null:
 			slot.hp_box.refresh(mon)
 	if event.type == "-transform" and mon != null:
@@ -529,11 +558,16 @@ func _play_volatile(event: TBattleEvent) -> void:
 	var name: String = name_of(event.actor)
 	match effect:
 		"Dynamax":
+			var gigantamax: bool = event.arg(2) == "Gmax"
+			if start and state.is_own(event.actor_side()):
+				await _trainer_call(dynamax_cutin_scene, gigantamax_call_keys if gigantamax and not gigantamax_call_keys.is_empty() else dynamax_call_keys)
 			if slot != null:
-				await _play_dynamax(slot, start, event.arg(2) == "Gmax")
+				await _play_dynamax(slot, start, gigantamax)
 				if slot.hp_box != null and slot.mon != null:
 					slot.hp_box.refresh(slot.mon)
 			await say(_text(&"BATTLE_MSG_DYNAMAX" if start else &"BATTLE_MSG_DYNAMAX_END", {"pokemon": name}))
+			if start and slot != null:
+				await effects.dynamax_settle(slot)
 		"confusion":
 			if start or not event.has_tag("silent"):
 				await say(_text(&"BATTLE_MSG_CONFUSED" if start else &"BATTLE_MSG_CONFUSION_END", {"pokemon": name}))
@@ -550,7 +584,7 @@ func _play_dynamax(slot: TBattleSlot, start: bool, gigantamax: bool) -> void:
 		if not base.ends_with("-Gmax"):
 			var form: String = base + "-Gmax"
 			var sheet: TSpeciesSheet = scene.sheet_for(mon, slot.near, form)
-			await effects.dynamax(slot, true, sheet, scene.tint_for(mon, sheet.texture if sheet != null else null))
+			await effects.dynamax(slot, true, sheet, scene.tint_for(mon, sheet.texture if sheet != null else null), true)
 			slot.form_species = form
 			return
 	if not start and mon != null and not slot.form_species.is_empty():
@@ -559,6 +593,35 @@ func _play_dynamax(slot: TBattleSlot, start: bool, gigantamax: bool) -> void:
 		await effects.dynamax(slot, false, own, scene.tint_for(mon, own.texture if own != null else null))
 		return
 	await effects.dynamax(slot, start)
+
+
+## The trainer's band slides in under the message box, the trainer says each line and the band
+## leaves. At speed 0 only the messages are recorded.
+func _trainer_call(cutin_scene: PackedScene, keys: Array[StringName]) -> void:
+	if keys.is_empty():
+		return
+	var cutin: TBattleCutin = null
+	if cutin_scene != null and speed > 0.0 and message_box != null:
+		cutin = cutin_scene.instantiate() as TBattleCutin
+	if cutin != null:
+		var hud: Node = message_box.get_parent()
+		hud.add_child(cutin)
+		hud.move_child(cutin, message_box.get_index())
+		cutin.speed = speed
+		await cutin.show_in()
+	for key: StringName in keys:
+		await say(tr(key))
+	if cutin != null:
+		await cutin.hide_out()
+
+
+## Showdown sends a Mega Evolution as `detailschange` followed by `-mega`: the sprite change then
+## waits for the transition, which makes it under its light.
+func _mega_follows(actor: String) -> bool:
+	if _head >= _queue.size():
+		return false
+	var next: TBattleEvent = _queue[_head]
+	return next.type == "-mega" and next.actor == actor
 
 
 func _update_hp(ident: String) -> void:
