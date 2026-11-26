@@ -181,3 +181,6 @@ NET_WEBRTC_START_FAILED,could not start WebRTC,no se ha podido iniciar WebRTC
 NET_WEBRTC_START_FAILED_ERROR,could not start WebRTC ({error}),no se ha podido iniciar WebRTC ({error})
 NET_WEBRTC_UNAVAILABLE,WebRTC needs the webrtc-native GDExtension in the game's addons folder (see docs/user/MULTIPLAYER.md),WebRTC necesita la GDExtension webrtc-native en la carpeta addons del juego (consulta docs/user/MULTIPLAYER.md)
 NET_WEBRTC_UNKNOWN_ANSWER,that answer does not match an open invite,esa respuesta no corresponde a ninguna invitación abierta
+MESSAGE_YES,Yes,Sí
+MESSAGE_NO,No,No
+MESSAGE_PLAYER_NAME,Player,Jugador
