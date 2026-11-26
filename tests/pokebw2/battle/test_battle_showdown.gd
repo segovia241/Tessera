@@ -56,6 +56,11 @@ func _check_forfeit_and_requests() -> void:
 		rqids[side] = battle_request.rqid)
 	var winners: Array[String] = []
 	engine.ended.connect(func(winner: String) -> void: winners.append(winner))
+	var switches: Array[TBattleEvent] = []
+	engine.update.connect(func(events: Array[TBattleEvent]) -> void:
+		for e: TBattleEvent in events:
+			if e.type == "switch":
+				switches.append(e))
 	engine.start(TBattleBackend.SINGLES, {"p1": team, "p2": team}, "sodium," + "0123456789abcdef".repeat(2))
 	check(engine.is_waiting_for("p1") and engine.is_waiting_for("p2"), "both sides asked at team preview")
 	engine.choose("p1", "default")
@@ -63,6 +68,13 @@ func _check_forfeit_and_requests() -> void:
 	engine.choose("p1", "move 1")
 	engine.choose("p2", "move 2")
 	check(engine.turn() >= 1, "battle with a sodium seed runs")
+	var hidden: bool = not switches.is_empty()
+	for e: TBattleEvent in switches:
+		var own: String = e.arg(2)
+		var foe: String = e.seen_by("p2" if e.private_side == "p1" else "p1").arg(2)
+		hidden = hidden and e.is_private() and own != foe and foe.ends_with("/100")
+	check(hidden, "the other side sees HP as a percentage, only the owner the exact HP (Showdown's custom game reports it exactly)")
+	switches.clear()
 	check(increasing[0], "rqid increases")
 	engine.forfeit("p1")
 	check(engine.is_ended, "forfeit ends the battle")
@@ -115,7 +127,7 @@ func _replay(path: String) -> bool:
 	engine.update.connect(_on_update)
 	_input_index = 0
 	engine.start(battle_format, teams, String(start["seed"]), {"names": names, "dynamax": bool(options.get("dynamax", false)),
-		"mega_rayquaza": bool(options.get("mega_rayquaza", false))})
+		"mega_rayquaza": bool(options.get("mega_rayquaza", false)), "exact_hp": true})
 	if engine.showdown_format != full_format:
 		print("  FAIL %s: format %s instead of %s" % [name, engine.showdown_format, full_format])
 		return false

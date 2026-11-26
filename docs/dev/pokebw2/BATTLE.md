@@ -201,6 +201,12 @@ Run with `tests/run.sh test_battle_session test_battle_net`.
 
 ## Real simulator
 
+Online check: `tests/pokebw2/battle/test_battle_online.gd` runs two games
+(`scene_lib/capture_net_battle.gd`, host and guest over ENet on this machine) with the real engine
+and the battle scene: same winner on both, each side gets its own exact HP and only percentages for
+the other's, and the guest's percentages match the host's exact HP. Run the capture script with a
+display and `out=<prefix>` for screenshots of both views.
+
 `TBattleSession` builds a `TShowdownEngine` when no backend or `backend_factory` is given, and
 `TShowdownRandomAI` is a `TBattleAI`. The engine's static Dex and JS caches are shared by the
 process, so a process-wide lock lets one battle simulate at a time (sessions on several threads
@@ -394,6 +400,8 @@ reach the exact HP); playing as p2; no orphan nodes after freeing every scene.
   `tr()`, falling back to the English name; Spanish names could be generated from NoomEngine's
   `data/text/*_es.json` (built from Pokémon Essentials' PBS). Not started: the user wants it
   validated first.
+- **Command framing cuts big far sprites**: with the same framing, a far Mega Charizard X is cut at
+  the top of the screen (seen in an online battle, guest side). Decide together with the next point.
 - **Doubles command framing over the HP boxes**: B2W2's command-select pan (x1.11 toward the active
   near Pokémon) slides that Pokémon under its own HP box, because Tessera shows the HUD on the same
   screen (B2W2 has the menus on the bottom screen). To decide: move the near HP boxes while a menu is

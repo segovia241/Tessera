@@ -89,7 +89,11 @@ the export changes a hand-written file, port that change by hand to the Tessera 
 ### TShowdownEngine
 
 `start(format, teams, seed, options)` maps `SINGLES` / `DOUBLES` to `gen9customgame` /
-`gen9doublescustomgame` (a Showdown format id is also accepted), adds `+Past` when
+`gen9doublescustomgame` (a Showdown format id is also accepted). Showdown's custom game is a debug
+format, so it reports exact HP to every side (`battle.reportExactHP` from `format.debug`); the
+engine turns that off unless `options.exact_hp` is true, so the other side only sees percentages,
+as in a normal battle. The differential tests pass `exact_hp: true` to match Showdown's logs. It
+adds `+Past` when
 `options.mega_rayquaza` (default true) and enables Dynamax in gen 9 like the export when
 `options.dynamax` (default true). Teams are export text or packed text. `|split|` lines become one
 `TBattleEvent` with the private version and its `public_event`. Requests get an increasing `rqid`

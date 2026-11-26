@@ -19,6 +19,7 @@ var _queue: Array[String] = []
 var _log_position: int = 0
 var _running: bool = false
 var _dynamax: bool = true
+var _exact_hp: bool = false
 var _ended_emitted: bool = false
 var _closed_log: PackedStringArray = PackedStringArray()
 var _player_sides: Dictionary[String, String] = {}
@@ -130,6 +131,7 @@ func _start(battle_format: String, teams: Dictionary[String, String], seed_text:
 	showdown_format = showdown_format_id(battle_format, bool(options.get("mega_rayquaza", true)))
 	battle_seed = seed_text if not seed_text.is_empty() else random_seed()
 	_dynamax = bool(options.get("dynamax", true))
+	_exact_hp = bool(options.get("exact_hp", false))
 	winner = ""
 	winner_side = ""
 	is_ended = false
@@ -258,6 +260,8 @@ func _run() -> void:
 	while not _queue.is_empty() and _stream != null:
 		var input: String = _queue.pop_front()
 		_stream.write(input)
+		if input.begins_with(">start ") and _stream.battle != null and not _exact_hp:
+			_stream.battle.reportExactHP = false
 		if input.begins_with(">player p2 "):
 			_apply_options()
 	_running = false
