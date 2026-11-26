@@ -23,6 +23,10 @@ node is optional.
 - The boot scene lives in the runtime's title folder. When a project gets its own copy of the
   title folder (`TScreenEject`), the main scene keeps pointing at the addon's boot scene, which
   keeps working: it only names a script and a screen id, never the title scene.
+- Projects get copies of the three screens (`TScreenEject.RUNTIME_SCREENS`, the module's
+  `SCREENS`, and `art/emerald` in its `ART`). The copied runtime folders also carry
+  `title_boot.tscn` and `state_save_preview.tscn`; those copies are unused (the main scene and the
+  preview registration name the addon's files) and can be deleted or edited without effect.
 - `tessera/game/start` (project setting) is what New Game starts: a scene path (`res://`,
   `uid://`) to change to, or the id of a screen to open (so it can later be `gender_select`, whose
   end opens `name_input` and then the map). New projects set it to `res://maps/demo_map.tscn`.
