@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_map.gd" id="1_nakuh"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/maps/t_map_connection.gd" id="2_enmix"]
-[ext_resource type="Script" path="res://addons/tessera_runtime/maps/t_map_properties.gd" id="3_6xuc6"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/maps/t_bw2_map_properties.gd" id="3_6xuc6"]
 [ext_resource type="TileSet" path="res://app/modules/pokebw2/demo/tilesets/emerald_general_petalburg.tres" id="4_atmqu"]
 [ext_resource type="TileSet" path="res://app/modules/pokebw2/demo/tilesets/collision_tiles.tres" id="5_s4peg"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_player.gd" id="6_kqpr7"]
@@ -23,6 +23,7 @@ map = "res://app/modules/pokebw2/demo/maps/petalburg_city.tscn"
 
 [sub_resource type="Resource" id="Resource_caxe1"]
 script = ExtResource("3_6xuc6")
+encounter_table = &"route_102"
 kind = 3
 connections = Array[ExtResource("2_enmix")]([SubResource("Resource_pbrrk")])
 

@@ -447,9 +447,9 @@ TESTMAP_SIGN_FOLLOWERS,"FOLLOWERS: your first Pokémon walks behind you. X > Opt
 TESTMAP_SIGN_SCREENS,SCREENS: each person in this row opens one screen through a script (openscreen).,PANTALLAS: cada persona de esta fila abre una pantalla desde un script (openscreen).
 TESTMAP_SIGN_NAMES,"NAMES AND MESSAGES: name entry, choices, saved texts and the banners.","NOMBRES Y MENSAJES: escribir nombres, elecciones, textos guardados y los carteles."
 TESTMAP_SIGN_ITEMS,ITEMS: pick up the item balls (finditem). The clerk at the end of the row above gives items (giveitem).,OBJETOS: recoge las Poké Balls del suelo (finditem). El dependiente al final de la fila de arriba da objetos (giveitem).
-TESTMAP_SIGN_SURF,SURF: face the water and press A. Before the badge nothing happens; after it you are asked to surf.,SURF: mira al agua y pulsa A. Sin la medalla no pasa nada; con ella se te pregunta si quieres surfear.
+TESTMAP_SIGN_SURF,"SURF: face the water and press A. Before the badge nothing happens; after it you are asked to surf, and surfing meets the pond's wild Pokémon.","SURF: mira al agua y pulsa A. Sin la medalla no pasa nada; con ella se te pregunta si quieres surfear, y surfeando aparecen los Pokémon salvajes del estanque."
 TESTMAP_SIGN_LEDGE,LEDGE: walk down over it to jump. It cannot be climbed back.,SALIENTE: baja por él para saltar. No se puede subir de vuelta.
-TESTMAP_SIGN_GRASS,TALL GRASS: the tall grass is painted with Emerald tiles; wild battles are not in Tessera yet.,HIERBA ALTA: la hierba alta está pintada con tiles de Esmeralda; los combates salvajes aún no están en Tessera.
+TESTMAP_SIGN_GRASS,"TALL GRASS: walk in it to meet wild Pokémon of Route 102 (B2W2's rate: none for 2 steps, then it climbs). F6 → Wild encounters starts one at once, turns them off or shows the table.","HIERBA ALTA: anda por ella para encontrar Pokémon salvajes de la Ruta 102 (la probabilidad de B2W2: ninguno los 2 primeros pasos, luego sube). F6 → Encuentros salvajes empieza uno ya, los quita o enseña la tabla."
 TESTMAP_SIGN_DATA,DATA LAYERS: the pale strip below is ice painted only on the Behavior layer. Walls and heights come from the Collision layer.,CAPAS DE DATOS: la franja clara de abajo es hielo pintado solo en la capa Behavior. Muros y alturas vienen de la capa Collision.
 TESTMAP_RESET_ASK,"Reset the test map? The badge, Surf, the gifts and the item balls start over.","¿Reiniciar el mapa de pruebas? La medalla, Surf, los regalos y las Poké Balls vuelven a empezar."
 TESTMAP_RESET_DONE,Done. Leave through the door and come back.,Hecho. Sal por la puerta y vuelve.
@@ -498,3 +498,32 @@ TESTMAP_SEASON_BACK,The world went back a season. Go through the door and come b
 TESTMAP_SEASON_CLOCK,The world's season follows the clock again.,La estación del mundo vuelve a seguir al reloj.
 TESTMAP_GIFTS_HELLO,Gifts for every pocket of your bag!,¡Regalos para cada bolsillo de tu mochila!
 TESTMAP_GIFTS_BYE,"Look in your bag: TMs, Key Items and Medicine.","Mira en tu mochila: MTs, objetos clave y medicinas."
+DEBUG_BW2_ENCOUNTERS,Wild encounters,Encuentros salvajes
+DEBUG_BW2_ENC_NOW,Wild battle now,Combate salvaje ahora
+DEBUG_BW2_ENC_SWITCH,Wild Pokémon appear,Aparecen Pokémon salvajes
+DEBUG_BW2_ENC_TABLE,This map's table,Tabla de este mapa
+DEBUG_BW2_ENC_RATE,Encounter chance now,Probabilidad de encuentro ahora
+DEBUG_BW2_ENC_RATE_STATUS,"{rate} %, step {steps}","{rate} %, paso {steps}"
+DEBUG_BW2_ENC_NO_TABLE,This map has no encounter table.,Este mapa no tiene tabla de encuentros.
+DEBUG_BW2_ENC_NO_PARTY,The party has no Pokémon that can fight.,El equipo no tiene Pokémon que puedan luchar.
+DEBUG_BW2_ENC_NONE,No wild Pokémon appeared.,No ha aparecido ningún Pokémon salvaje.
+DEBUG_BW2_ENC_ON,Wild Pokémon appear again.,Vuelven a aparecer Pokémon salvajes.
+DEBUG_BW2_ENC_OFF,No more wild Pokémon.,Ya no aparecen Pokémon salvajes.
+DEBUG_BW2_ENC_GRASS,Tall grass,Hierba alta
+DEBUG_BW2_ENC_DARK_GRASS,Dark grass,Hierba oscura
+DEBUG_BW2_ENC_SHAKING_GRASS,"Shaking grass, dust, shadows","Hierba que se mueve, polvo, sombras"
+DEBUG_BW2_ENC_SURF,Surf,Surf
+DEBUG_BW2_ENC_RIPPLING_SURF,Rippling water,Agua que burbujea
+DEBUG_BW2_ENC_FISHING,Fishing,Pesca
+DEBUG_BW2_ENC_RIPPLING_FISHING,Fishing in rippling water,Pesca en agua que burbujea
+DEBUG_BW2_ENC_OLD_ROD,Old Rod,Caña Vieja
+DEBUG_BW2_ENC_GOOD_ROD,Good Rod,Caña Buena
+DEBUG_BW2_ENC_SUPER_ROD,Super Rod,Supercaña
+DEBUG_BW2_ENC_SECTION,{kind} · rate {rate},{kind} · tasa {rate}
+DEBUG_BW2_ENC_SECTION_CLIMB,{kind} · rate {rate}: up to {max} % after {steps} steps,{kind} · tasa {rate}: hasta {max} % tras {steps} pasos
+DEBUG_BW2_ENC_SLOT,{species} Lv. {level},{species} Nv. {level}
+BW2_FLAG_NO_ENCOUNTERS,No wild encounters,Sin encuentros salvajes
+BW2_FLAG_NO_ENCOUNTERS_INFO,"FLAG_NO_ENCOUNTERS: when on, walking in grass or surfing never meets wild Pokémon. Off by default.","FLAG_NO_ENCOUNTERS: activado, andar por la hierba o hacer Surf nunca encuentra Pokémon salvajes. Desactivado por defecto."
+BW2_FLAG_REPEL_STEPS,Repel steps left,Pasos de Repelente
+BW2_FLAG_REPEL_STEPS_INFO,"VAR_REPEL_STEP_COUNT: steps the Repel still lasts. While above 0, wild Pokémon weaker than the first healthy party Pokémon do not appear.","VAR_REPEL_STEP_COUNT: pasos que aún dura el Repelente. Mientras sea mayor que 0, no aparecen Pokémon salvajes más débiles que el primer Pokémon sano del equipo."
+BW2_REPEL_WORE_OFF,Repel's effect wore off...,Se acabó el efecto del Repelente...

@@ -34,8 +34,8 @@ behaviour are kept; the new fields were added after them.
 | `party_followers` | `allow_followers` (new, rpg) and `party_followers` (new, pokebw2) | both | a following companion is generic, party Pokémon are not. `allow_followers` off: no line at all; `party_followers` off: no Pokémon, the companion still follows (`FOLLOWERS.md`) |
 | `start_menu_items` | not ported | | the in-game menu is `TStartMenu`, per game, not per map |
 | `connections` (`RpgMapConnection`: direction, map, offset) | `connections` (`TMapConnection`: side, map, offset) | rpg | same values (down 1, up 2, left 3, right 4) |
-| `encounter_table` (`EncounterTable`) | `encounter_table` (id) | pokebw2 | |
-| `wild_encounters` | `wild_encounters` (new) | pokebw2 | |
+| `encounter_table` (`EncounterTable`) | `encounter_table` (id) | pokebw2 | the file `res://assets/encounters/<id>.tres`, read by `TBw2Encounters` (`WILD_ENCOUNTERS.md`) |
+| `wild_encounters` | `wild_encounters` (new) | pokebw2 | off: no walking encounters |
 | `season_encounter_tables` | `season_encounter_tables` (new, ids), `encounter_table_for(season)` | pokebw2 | |
 | `seasonal` | `seasonal` (new), `is_seasonal()` | pokebw2 | indoor maps never change, as `RpgMap.is_seasonal` |
 | `season_textures` | `season_textures` (new) | pokebw2 | stored; tiles do not change with the season yet |

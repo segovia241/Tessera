@@ -167,16 +167,16 @@
 - [ ] **M2-10 Battle presentation, minimal** `bw2` `MUST`: backdrop, sprites, send-out, faint, hit flash, simple per-category move animation (the full animation VM is M4-19).
   - bw2: `src/ov168/btlv_effect.c`, `btlv_mcss.c`, `btlv_stage.c`, `btlv_field.c` · Nova: `addons/nova_battle/stage/` (`battle_stage.gd`, `bw2_effect_player.gd`, `battle_trainer_sprite.gd`) · deps: M2-09 · area: ui, nodes · size: L
   - test: runs at 60 fps on the mobile budget (X-03); the battle can be skipped or sped up.
-- [ ] **M2-11 Wild encounter checks** `bw2` `MUST`: per-step rate climb, roll, reset on terrain change.
+- [x] **M2-11 Wild encounter checks** (done: `docs/dev/WILD_ENCOUNTERS.md`; tall grass, dark grass, Surf, cave floors; seeded vectors against the C) `bw2` `MUST`: per-step rate climb, roll, reset on terrain change.
   - Uses `ENCOUNT_RATE_CONFIGS[12]` `{step, every, max, steps}` and `GFL_RandomLC(100) <= rate`.
   - Also: party-ability modifiers and repel by level.
   - bw2: `src/ov036/field_encount.c` (`EncSys_UpdateEncountRate`, `EncSys_CheckRNGEncounter`, `FieldEncount_DecideTypeByTerrain`, `EventWildBattleCall_CreateRandom`), `src/ov036/enc_pokeset.c` (`FieldEncount_CalcEncountRate`, `SetupEncountFlagsByPartyPokeAbil`, `FieldEncount_CheckLevelRepelled`) · Nova: `addons/nova_rpg/encounters/rpg_encounters.gd`, `docs/WILD_ENCOUNTERS.md` · deps: M2-02, M0-04, TBehavior `F_GRASS` · area: core · size: M
   - test: per-seed step-by-step outcome equals vectors; a Monte-Carlo rate per config row within ±1 % of the analytic value.
-- [ ] **M2-12 Wild Pokémon generation and tables** `bw2` `MUST`: slot by odds (12 grass slots; 5 water/fishing slots; Lucky Encounter rows), level in range, PID, held item.
+- [x] **M2-12 Wild Pokémon generation and tables** (done: `docs/dev/WILD_ENCOUNTERS.md`; `TBw2EncounterTable`, pokebw2 and pokeemerald importers; no Pass Powers, swarms or trainer ID yet) `bw2` `MUST`: slot by odds (12 grass slots; 5 water/fishing slots; Lucky Encounter rows), level in range, PID, held item.
   - Table format: grass, dark grass, shaking grass, surf, rippling surf, fishing, rippling fishing; all-year or four seasons; version variants.
   - bw2: `src/ov036/enc_pokeset.c` (`GetEncountSlotByProbability`, `ENCOUNT_SLOT_RANDOMIZE_FUNCS`, `ENCOUNTRATE_RND5T2`, `FieldEncount_GenWildPokeParam`, `FieldEncount_GenPID`, `FieldEncount_SetRandomHeldItem`, `FieldEncount_CreateWildPkm`); `res/field/encounters/encounters.schema.json` · Nova: `encounters/encounter_table.gd` · deps: M2-11 · area: core, data/tools · size: M
   - test: slot histogram matches odds; a "variant" key generalizes black2/white2.
-- [ ] **M2-13 Encounter transition** `bw2` `MUST` (simple fade) / `NICE` (BW2 effects): flash, wipe by terrain/trainer type, battle BGM starts at the encounter.
+- [x] **M2-13 Encounter transition** (done: `TBw2EncounterTransition`; the water ripple ported, grass and cave approximated in 2D; the battle music waits for the battle side) `bw2` `MUST` (simple fade) / `NICE` (BW2 effects): flash, wipe by terrain/trainer type, battle BGM starts at the encounter.
   - bw2: `src/ov036/enceff.c`, `enceff_data.c`; ov148–154 (`encounter_effect_*`) · Nova: `tpl/scripts/encounter/encounter_transition.gd`, `docs/ENCOUNTER.md` · deps: M2-11 · area: ui · size: M
   - test: transition length in ticks fixed; no input during transition.
 - [ ] **M2-14 Capture** `bw2` `MUST`: ball modifiers (incl. dark grass), status bonus, shake checks, critical capture, then nickname, party or box, Pokédex.
@@ -301,10 +301,10 @@
 - [ ] **M4-08 Clock, day periods, lighting** `bw2` `NICE`: five day periods whose start hours depend on the season; lighting per period (a 2D tint/shader); time-based evolutions and events.
   - bw2: `src/system/rtc.c` (`LIGHT_CHANGE_HOURS`, `day_part`, `GetDayPeriod`), `src/ov012/ev_time.c` (`EvTime_Update`), `src/ov036/field_light.c`, `res/lighting/field` format · Nova: `docs/SHADERS.md`, `addons/nova_rpg/rpg_post_fx.gd` · deps: X-02 (clock source) · area: core, nodes · size: M
   - test: period table identical; clock-cheat policy (Q7).
-- [ ] **M4-09 Fishing** `bw2` `MUST`: rod use, bite timing and reaction window, rippling spots always bite, fishing tables.
+- [ ] **M4-09 Fishing** `bw2` `MUST`: rod use, bite timing and reaction window, rippling spots always bite, fishing tables (`fishing`, `rippling_fishing`; Emerald's `old_rod`, `good_rod`, `super_rod` are kept in the tables for Gen 3 style games).
   - bw2: `src/ov033/event_fishing.c`, `src/ov036/fldeff_fishing.c`, `field_encount.c` (`BtlSetup_CreateFishing`) · Nova: `addons/nova_rpg/encounters/rpg_fishing.gd` · deps: M2-12 · area: core, nodes · size: M
   - test: bite timing in ticks matches `event_fishing.c`; touch works for the reaction.
-- [ ] **M4-10 Special encounters** `bw2` `NICE`: shaking grass, rippling water, dust clouds, flying shadows; swarms; roaming Pokémon; static/legendary battles; Sweet Scent; special Pokémon (`NPoke`).
+- [ ] **M4-10 Special encounters** `bw2` `NICE`: shaking grass, rippling water, dust clouds, flying shadows; swarms; roaming Pokémon; static/legendary battles; Sweet Scent; special Pokémon (`NPoke`). Split into M4-22..M4-28 (the list of kinds: `docs/dev/WILD_ENCOUNTERS.md`, "Other encounter kinds").
   - bw2: `src/ov036/effect_encount.c`, `fldeff_dust.c`, `fldeff_shadow.c`, `enc_pokeset.c` (`createSwarm`, `FieldEncount_RndCheckRoaming`, `FieldEncount_RndCheckNPoke`), `field_encount.c` (`EventWildBattleCall_CreateStatic`), `src/ov033/event_sweet_scent.c` · Nova: effect encounters in `docs/WILD_ENCOUNTERS.md` · deps: M2-12 · area: core, nodes · size: M
   - test: spawn chance per step matches `effect_encount.c`; roamer location update vectors.
 - [ ] **M4-11 Daycare and eggs** `bw2` `NICE`: deposit/withdraw, compatibility, egg creation (it has its own LCG), inheritance of IVs/moves/ability/ball, hatch steps, hatch scene.
@@ -340,6 +340,24 @@
 - [ ] **M4-21 Pokérus, friendship events, misc** `bw2` `NICE`.
   - bw2: `src/system/pokerus.c`, `poke_friendship.c`, `src/ov012/scrcmd_pedometer.c` · Nova: none · deps: M2-02 · area: core · size: S
   - test: spread/expiry vectors; friendship deltas per event.
+- [ ] **M4-22 Phenomena: shaking grass, rippling water, dust clouds, flying shadows** `bw2` `NICE`: a phenomenon near the player every 20 steps at 10 % (5 steps at 15 % for setting 2), on a land or water tile around; stepping in starts a battle from `shaking_grass` / `rippling_surf` (`ENCOUNT_MODE_EFFECT`, strong battle music and transition) or gives an item; the effects shaking, rippling, dust and shadow.
+  - bw2: `src/ov036/effect_encount.c` (`sPhenomenonStepChances`, `CreateRandomPhenomenonEvent`, `RareEncountSpot`), `fldeff_encount.c`, `field_encount.c` (`FieldEncount_DecideTypeByTerrain` effect mode) · Nova: phenomena in `docs/WILD_ENCOUNTERS.md` · deps: M2-12 · area: core, nodes · size: M
+  - test: spawn chance per step matches `effect_encount.c`; the tables' `shaking_grass` and `rippling_surf` slots are used.
+- [ ] **M4-23 Swarms** `bw2` `NICE`: after the swarm flag, one zone a day; 40 % of its grass encounters are the swarm species at 40-55, every slot alike (Black 2 / White 2 lists differ).
+  - bw2: `src/ov036/enc_pokeset.c` (`createSwarm`, `SWARM_DATA`, `getSwarmDataPtr`, `FLAG_SWARMS`) · deps: M2-12, M4-08 · area: core · size: S
+  - test: the roll order of `FieldEncount_PrepareActiveSlots` with a swarm.
+- [ ] **M4-24 Roaming Pokémon** `bw2` `NICE`: roamers move along `ROAMING_POKEMON_ZONES` on a clock; any encounter in their zone has a 50 % chance to be one; their HP, status and IVs persist in the save.
+  - bw2: `src/ov036/enc_pokeset.c` (`FieldEncount_RndCheckRoaming`, `FieldEncount_GenRoamingPkm`), `src/ov012/field_encount_st.c` · deps: M2-12 · area: core · size: M
+  - test: zone update vectors; HP kept between battles.
+- [ ] **M4-25 Static and legendary encounters** `bw2` `MUST`: script command for a fixed wild battle (species, level, form, shiny lock, hidden ability, gender, no item, special background), with the species' own music and transition.
+  - bw2: `src/ov036/field_encount.c` (`EventWildBattleCall_CreateStatic`, `STATIC_ENC_FLAG_*`), `enceff.c` (`EventBattleCall_DecideEnvWild` species cases) · deps: M2-12, M2-13 · area: core, scripting · size: S
+  - test: the flags give the PID rules of `FieldEncount_GenPID`.
+- [ ] **M4-26 Sweet Scent and Honey** `bw2` `NICE`: from the party menu or the bag, an encounter on the current tile at once (`ENCOUNT_MODE_SWEET_SCENT`: no rate roll, Repel ignored).
+  - bw2: `src/ov033/event_sweet_scent.c`, `src/ov142/itemmenu.c` (`ItemMenu_UseHoney`), `enc_pokeset.c` (`CreateEncountManager` forced) · deps: M2-12, M2-16 · area: core, ui · size: S
+- [ ] **M4-27 N's Pokémon** `bw2` `EXTRA`: after its flag, 40/20/10/5 % by how many were caught, in fixed zones, with fixed natures.
+  - bw2: `src/ov036/enc_pokeset.c` (`FieldEncount_RndCheckNPoke`, `N_POKEMON_INFO`, `createNPkm`) · deps: M2-12 · area: core · size: S
+- [ ] **M4-28 Repel items** `bw2` `MUST`: Repel, Super Repel and Max Repel set `VAR_REPEL_STEP_COUNT` (100, 200, 250) from the bag; when it wears off, offer another of the same (B2W2's script and `Scrcmd_Encount_RepelRearm`). The step count and its effect on encounters exist already.
+  - bw2: `src/ov036/fieldmap_event.c` (`CheckRepelEvent`), `src/ov036/scrcmd_encount.c` (`Scrcmd_Encount_RepelRearm`), item effects · deps: M3-05 · area: core, ui · size: S
 
 ## M5 Link play over Tessera multiplayer
 

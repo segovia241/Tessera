@@ -31,7 +31,7 @@ and White 2, but only when you arrive through a door at a seasonal outdoor map; 
 shows each season that went by. The place name banner shows the current season at the bottom.
 Project settings: `tessera/pokebw2/season/mode` (0 every month as B2W2, 1 meteorological seasons,
 2 fixed), `tessera/pokebw2/season/fixed` and `tessera/pokebw2/season/banner`. The other fields are
-stored now and used as the Pokémon systems arrive (bike, Fly, encounters, battles).
+stored now and used as the Pokémon systems arrive (bike, Fly, battles). The encounter fields are used: `WILD_ENCOUNTERS.md`.
 
 To turn an existing map file into a Pokémon one, or back, change its script in the inspector
 (`t_bw2_map_properties.gd` or `t_map_properties.gd`): the shared fields keep their values. Do this
