@@ -74,6 +74,8 @@ func _run() -> void:
 	var guest_net: TesseraNetwork = guest_map.get_node("Network") as TesseraNetwork
 	host_net.wear(NATE)
 	guest_net.wear(ROSA)
+	host_net.player_name = "Nate"
+	guest_net.player_name = "Rosa"
 	host_net.start_with_peer(hub.create_server(), true)
 	guest_net.start_with_peer(hub.create_client(2), false)
 	await _until(func() -> bool:

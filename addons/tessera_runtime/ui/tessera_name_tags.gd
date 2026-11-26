@@ -163,7 +163,7 @@ func _shares_cell(tag: Label, actor: TActor) -> bool:
 
 func _character_height(node: TesseraActor) -> int:
 	if node.sheet != null:
-		return node.sheet.get_height() / 4
+		return node.sheet.get_height() / TesseraActor.sheet_rows(node.sheet)
 	return node.tile_size()
 
 
