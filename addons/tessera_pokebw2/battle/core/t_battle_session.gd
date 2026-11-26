@@ -229,11 +229,14 @@ class Core:
 			return
 		var choice: String = group.merged()
 		var seats: PackedStringArray = group.contributors()
+		var asked: TBattleRequest = group.request
+		var saved: Array = group.save_order()
+		group.on_accepted(choice)
 		if _play(group.side, choice):
-			group.on_accepted(choice)
 			return
 		var message: String = _rejected_now.get(group.side, "")
-		if group.request != null and not group.sent:
+		if group.request == asked:
+			group.restore_order(saved)
 			group.on_rejected()
 		for seat: String in seats:
 			if ais.has(seat):

@@ -158,7 +158,8 @@ func merged() -> String:
 	return ", ".join(result)
 
 
-## The simulator took `choice`: follow the switches it makes and the team preview order.
+## `choice` goes to the simulator: follow the switches it makes and the team preview order. Called
+## before sending it, since the simulator answers with the next request during the call.
 func on_accepted(choice: String) -> void:
 	sent = true
 	if request.kind == TBattleRequest.Kind.TEAM_PREVIEW:
@@ -193,6 +194,17 @@ func on_accepted(choice: String) -> void:
 			var ident: String = _idents[slot]
 			_idents[slot] = _idents[to]
 			_idents[to] = ident
+
+
+## The ownership state, to put back with `restore_order` when the simulator refuses a choice
+## `on_accepted` was applied for.
+func save_order() -> Array:
+	return [owners.duplicate(), _idents.duplicate()]
+
+
+func restore_order(saved: Array) -> void:
+	owners = saved[0]
+	_idents = saved[1]
 
 
 ## The simulator refused the merged choice: every seat chooses again.

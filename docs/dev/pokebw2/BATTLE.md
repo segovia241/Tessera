@@ -22,11 +22,17 @@ except `##` documentation, visible text through translation keys.
 - `TBattleEvent`: one protocol line split into `type`, `args`, `actor`, `from`, `of`, `tags`;
   `private_side` / `public_event` for `|split|` lines; `seen_by(side)`.
 - `TBattleRequest`: a side's request, typed (`kind` MOVE, SWITCH, TEAM_PREVIEW, WAIT; `active[]` with
-  moves and mechanics; `force_switch[]`; `team[]`; `raw`).
+  moves and mechanics; `force_switch[]`; `team[]`; `raw`). For a partner seat it is already reduced
+  to that seat: `slots` (active slots it chooses for in this request; empty = all), `partner_slots`
+  (the ones its partner still chooses), `owns(slot)`, `TeamMember.partner` (the partner's members,
+  with ident, details, condition and active only, never switch targets). They come from the JSON
+  keys `slots`, `partnerSlots` and `side.pokemon[i].partner`, so they survive the network.
 - `TBattleClient`: a seat. Signals `events_received(events)`, `request_received(request)`,
-  `choice_rejected(message)`, `ended(winner)`, always on the main thread; `side`, `format`,
-  `last_request`, `end_reason` (set before `ended`: "" for a normal win, else a reason key);
-  `choose(choice)`, `undo()`, `forfeit()`, `is_active()`.
+  `choice_rejected(message)`, `ended(winner)`, always on the main thread; `side`, `seat`, `slots`,
+  `format`, `last_request`, `end_reason` (set before `ended`: "" for a normal win, else a reason key);
+  `choose(choice)`, `undo()`, `forfeit()`, `is_active()`, `is_partner()`. A seat is a whole side
+  (`seat == side`, `slots` empty) or one partner of a shared doubles side (`seat` "p1a" / "p1b",
+  `side` "p1", `slots` the slot it starts with).
 - `TBattleBackend`: the simulator as the session drives it (synchronous `start` / `choose` /
   `forfeit`, signals `update`, `request`, `choice_rejected`, `ended`). `TShowdownEngine` (engine) extends it; tests use
   scripted ones.
@@ -54,7 +60,8 @@ the host).
 
 | File | Class | Role |
 |---|---|---|
-| `t_battle_setup.gd` | `TBattleSetup` | Resource: `format`, `teams` / `names` per side, `seats` (`LOCAL`, `AI`, `REMOTE`), `battle_seed`, `options`; `vs_ai()`, `hot_seat()`, `random_seed()` |
+| `t_battle_setup.gd` | `TBattleSetup` | Resource: `format`, `teams` per side, `names` / `seats` (`LOCAL`, `AI`, `REMOTE`) per seat, `battle_seed`, `options`, `partner_teams` / `partner_team_size`; `vs_ai()`, `hot_seat()`, `team_vs_ai()`, `random_seed()`, `seat_ids()` |
+| `t_battle_partners.gd` | `TBattlePartners` | Worker-side state of a side shared by two partners: ownership, reduced requests, validation and merging of their choices |
 | `t_battle_session.gd` | `TBattleSession` | One battle on this machine: the backend on a worker thread, seats, filtering, record |
 | `t_battle_local_client.gd` | `TBattleLocalClient` | `TBattleClient` of a local seat |
 | `t_battle_ai.gd`, `t_battle_random_ai.gd` | `TBattleAI`, `TBattleRandomAI` | Computer players: `choose(request) -> String` |
@@ -101,14 +108,60 @@ command list and a `Semaphore`). The main thread never waits for a turn.
   (`client(side)` returns the live one or makes a new one), so dropping the scene's client frees
   the battle. No cycles: three battles in a row leave the object and resource counts unchanged.
 
+### Partners (two players against the computer)
+
+`TBattleSetup.team_vs_ai(team_a, team_b, ai_team, name_a, name_b, ai_name)` makes a doubles battle
+whose p1 is shared by two seats, "p1a" and "p1b", each with its own team (`partner_teams`, at most
+`partner_team_size` = 3 members each), and p2 an AI seat. Showdown sees one side: its team is
+built by `merge_partner_teams()` as a's first member, b's first member (the two leads, with or
+without team preview), then a's other members, then b's. The side's name defaults to "Ann & Bea"
+(also the winner string). Seats replace sides everywhere: `client(seat)`, `choose(seat, ...)`,
+`undo(seat)`, `forfeit(seat)`, `is_waiting_for(seat)`, `last_request(seat)`, `set_ai(seat, ai)` and
+the `side_*` / `waiting_changed` signals carry the seat id. A side with partners has no "p1" seat.
+1v1 setups are unchanged (`seat_ids()` is `["p1", "p2"]`).
+
+- **Ownership**: every Pokémon belongs to the partner who brought it; `TBattlePartners` follows it
+  through Showdown's position swaps by ident (the switches of each accepted choice, the team
+  preview order, then matching each new request's idents). A slot is played by the owner of the
+  Pokémon in it. Forced switch: the owner of the Pokémon that left the slot chooses when it still
+  has a healthy benched member; otherwise the other partner fills the slot (Showdown does not let a
+  slot stay empty while the side can fill it) and owns it from then on. Team preview: each partner
+  picks one lead among its own. Limitation: two Pokémon with the same name on the shared side can
+  be confused when one directly replaces the other outside a choice (Roar, Dragon Tail).
+- **Requests**: each partner gets the side's request reduced to it (same `rqid`): `slots`, the
+  partner's slots blanked (`active[i] = {}`, `forceSwitch[i] = false`), the partner's members
+  without their set. A partner that owes nothing (only the other must switch) gets a WAIT with
+  `partnerSlots`, so the scene shows "waiting for your partner".
+- **Choices**: a partner sends every slot ("pass, move 1 2") or only its own slots in order
+  ("move 1 2"); team preview `team N...` with its own positions; positions are always Showdown's
+  in the side's team. Refused at once: a non-pass part for a slot it does not own or a whole-side
+  choice (`REJECT_NOT_YOUR_SLOT`), switching in the partner's Pokémon (`REJECT_NOT_YOUR_POKEMON`),
+  the wrong number of parts (`REJECT_MALFORMED`). An accepted part only clears that seat's
+  waiting flag; once every seat that owes a choice has chosen, the merged choice
+  (`>p1 move 1 1, switch 5`, `>p1 team 2134`) goes to Showdown and to the record, so replay needs
+  nothing new. When Showdown refuses the merged choice, every contributing partner gets its
+  message and both choose again.
+- **Undo**: before the merge it only drops that partner's part (nothing recorded); after it,
+  `>p1 undo` reaches Showdown and the other partner's part is kept.
+- **Events**: both partners get `seen_by(side)`: exact HP of the whole side (they are allies), only
+  percentages of the AI's. **Forfeit** by a partner forfeits the side.
+- **Computer stand-ins**: `hand_to_ai(seat, ai = null)` gives the seat to the computer for the rest
+  of the battle (no more events, requests or waiting for it; used when a partner leaves);
+  `choose_for(seat)` answers its pending request once (used on a partner timeout).
+- **Hot-seat**: one `TBattleLocalClient` per partner (`client("p1a")`, `client("p1b")`), each bound
+  to its own battle scene.
+
 `TBattleRandomAI.new(seed, move_chance = 0.9, mechanics_chance = 0.0)` follows Showdown's random
 player: a usable move (with a foe target in doubles, `-ally` for `adjacentAlly`), sometimes a switch
 when not trapped, `pass` for fainted or commanding slots, distinct replacements on forced switches
 (fainted members for Revival Blessing), a shuffled `team` order at team preview, at most one
 mechanic (Tera, Mega, Dynamax) per turn. Same seed and requests, same choices.
 
-Translation keys used (not yet in a CSV; see below): `BATTLE_END_FORFEIT`, `BATTLE_END_CANCELLED`,
-`BATTLE_REJECT_STALE`, `BATTLE_REJECT_MALFORMED`, `BATTLE_REJECT_NOT_RUNNING`.
+For a partner seat it only chooses for the request's `slots` and never picks partner members.
+
+Translation keys used: `BATTLE_END_FORFEIT`, `BATTLE_END_CANCELLED`, `BATTLE_REJECT_STALE`,
+`BATTLE_REJECT_MALFORMED`, `BATTLE_REJECT_NOT_RUNNING`, `BATTLE_REJECT_NOT_YOUR_SLOT`,
+`BATTLE_REJECT_NOT_YOUR_POKEMON`.
 
 ## Network (`net/`)
 
@@ -197,7 +250,14 @@ numeric codes or are produced on the receiving peer; their rows are in the modul
   playing; doubles; illegal, malformed and stale choices and a forged forfeit from outside the
   battle; a player leaving; the turn timeout; the host leaving; a spectator; message sizes (printed).
 
-Run with `tests/run.sh test_battle_session test_battle_net`.
+- `tests/pokebw2/battle/test_battle_partners.gd`: partners against the AI with the scripted backend
+  (with and without team preview) and with `TShowdownEngine` to the end: setup and merged team
+  order, reduced requests (no other slot's moves, no partner sets, no partner switch targets, no
+  slot asked of both), privacy (ally exact HP, AI percentages only), merged inputs, rejections
+  (other slot, other's Pokémon, whole side, malformed), undo per partner, forced switches asking
+  only the partner concerned, `choose_for` / `hand_to_ai`, exact replay, leaks, Dex released.
+
+Run with `tests/run.sh test_battle_session test_battle_net test_battle_partners`.
 
 ## Real simulator
 

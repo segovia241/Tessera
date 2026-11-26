@@ -14,6 +14,7 @@ const REAL_AI: String = "Garchomp @ Choice Scarf\nAbility: Rough Skin\nLevel: 50
 func run() -> void:
 	time_limit = 300.0
 	_test_setup()
+	_test_delegated_switch()
 	await _test_hot_seat(false)
 	await _test_hot_seat(true)
 	await _test_rejections_and_undo()
@@ -71,6 +72,32 @@ func _test_setup() -> void:
 	singles.format = TBattleBackend.SINGLES
 	check(not singles.is_valid(), "setup: partners need doubles")
 	check(TBattleSetup.vs_ai("a", "b").seat_ids() == PackedStringArray(["p1", "p2"]), "setup: a 1v1 battle keeps one seat per side")
+
+
+func _mon(name: String, condition: String, active: bool) -> Dictionary:
+	return {"ident": "p1: " + name, "details": name + ", L50", "condition": condition, "active": active,
+		"moves": ["tackle"], "item": "secretitem"}
+
+
+func _test_delegated_switch() -> void:
+	var group: TBattlePartners = TBattlePartners.new("p1", PackedStringArray(["p1a", "p1b"]), PackedStringArray(["p1a", "p1b", "p1a", "p1b"]))
+	var team: Array = [_mon("Volt", "0 fnt", true), _mon("Mind", "100/200", true), _mon("Flare", "0 fnt", false), _mon("Pebble", "50/100", false)]
+	group.update(TBattleRequest.from_dict("p1", {"rqid": 7, "forceSwitch": [true, false], "side": {"id": "p1", "pokemon": team}}))
+	check(not group.owes("p1a"), "delegated switch: a has nobody left, so it is not asked")
+	check_eq(group.owed["p1b"], PackedInt32Array([0]), "delegated switch: b fills a's empty slot from its own bench")
+	check(group.reduced["p1a"].is_wait() and group.reduced["p1a"].partner_slots == PackedInt32Array([0]), "delegated switch: a waits for its partner")
+	check_eq(group.submit("p1b", "switch 3"), TBattleSession.REJECT_NOT_YOUR_POKEMON, "delegated switch: b cannot bring a's Pokémon")
+	check_eq(group.submit("p1b", "switch Pebble"), "", "delegated switch: b brings its own (by name)")
+	check_eq(group.merged(), "switch 4, pass", "delegated switch: merged choice")
+	group.on_accepted(group.merged())
+	check_eq(group.owners, PackedStringArray(["p1b", "p1b", "p1a", "p1a"]), "delegated switch: b now owns both slots")
+	var after: Array = [_mon("Pebble", "50/100", true), _mon("Mind", "100/200", true), _mon("Flare", "0 fnt", false), _mon("Volt", "0 fnt", false)]
+	group.update(TBattleRequest.from_dict("p1", {"rqid": 8, "active": [{"moves": [{"move": "Tackle", "id": "tackle", "target": "normal"}]}, {"moves": [{"move": "Tackle", "id": "tackle", "target": "normal"}]}], "side": {"id": "p1", "pokemon": after}}))
+	check_eq(group.owed["p1b"], PackedInt32Array([0, 1]), "delegated switch: b chooses for both slots next turn")
+	check(not JSON.stringify(group.reduced["p1a"].raw).contains("secretitem") or group.reduced["p1a"].team[2].partner == false, "delegated switch: a still gets its own members' sets only")
+	check(not JSON.stringify(group.reduced["p1b"].raw["side"]["pokemon"][2]).contains("secretitem"), "delegated switch: b gets no set of a's members")
+	check_eq(group.submit("p1b", "move 1 1, move 1 2"), "", "delegated switch: b answers for both slots")
+	check_eq(group.merged(), "move 1 1, move 1 2", "delegated switch: b's full choice is the side's")
 
 
 func _seats(session: TBattleSession) -> Array[TBattleTestSeat]:
