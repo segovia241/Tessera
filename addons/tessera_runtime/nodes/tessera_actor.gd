@@ -13,6 +13,7 @@ const RUN_STEP_EIGHTHS: int = 5
 const RUN_GRACE_TICKS: int = 1
 const SHADOW_ALPHA: float = 19.0 / 31.0
 const SHADOW_COLOR: Color = Color(0.1, 0.1, 0.12)
+const IDLE_TICKS: int = 16
 
 static var _shadows: Dictionary[int, ImageTexture] = {}
 
@@ -47,6 +48,9 @@ enum Movement { FACE, LOOK_AROUND, WANDER, BACK_AND_FORTH, ROTATE, ROUTE, SWING,
 		_refresh_editor()
 ## Fixed actor id, useful for scripts and networking. 0 assigns one automatically.
 @export var actor_id: int = 0
+## While standing, alternate the standing frame and the first step frame every IDLE_TICKS ticks,
+## like the Pokémon that follow the player in HeartGold and SoulSilver.
+@export var idle_animation: bool = false
 
 @export_group("Movement")
 ## How the character moves on its own, after the BW2 move codes: Face stays, Look around turns at
@@ -210,6 +214,8 @@ func _validate_property(property: Dictionary) -> void:
 
 
 func _step_column() -> int:
+	if actor != null and idle_animation and not actor.is_moving() and map != null and map.world != null:
+		return (map.world.frame / IDLE_TICKS) % 2
 	if actor == null or not actor.is_moving() or actor.sliding:
 		return 0
 	var length: int = actor.motion_length()

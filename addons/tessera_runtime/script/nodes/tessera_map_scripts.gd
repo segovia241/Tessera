@@ -139,6 +139,13 @@ func event_of(node: TesseraActor) -> TesseraEvent:
 	return _events.get(node)
 
 
+## Gives the map a character's event after the map started (a character added while playing).
+func add_event(event: TesseraEvent) -> void:
+	var actor_node: TesseraActor = event.get_parent() as TesseraActor
+	if _started and actor_node != null and map_of(event) == map:
+		_events[actor_node] = event
+
+
 ## Runs a script named as an event names it: a label of the map's file, or "res://file.pks:Label".
 func run(script_label: String, target: TesseraActor = null, talk: TTalkSession = null) -> TScriptContext:
 	var label: String = script_label.strip_edges()

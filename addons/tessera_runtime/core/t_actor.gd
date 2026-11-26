@@ -15,6 +15,7 @@ var size: Vector2i = Vector2i.ONE
 var walk_area: Vector2i = Vector2i(-1, -1)
 var solid: bool = true
 var is_player: bool = false
+var follower: bool = false
 var swimming: bool = false
 var sliding: bool = false
 var controller: TController = null

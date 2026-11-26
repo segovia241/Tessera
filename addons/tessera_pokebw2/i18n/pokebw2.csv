@@ -412,3 +412,10 @@ BW2BAG_MSG_SWAP_ASK,{name} is already holding the {previous}. Would you like to 
 BW2BAG_MSG_SWAPPED,The {previous} was taken and replaced with the {item}.,Has cambiado {previous} por {item}.
 BW2BAG_MSG_EGG_CANNOT_HOLD,An Egg can't hold items.,Un Huevo no puede llevar objetos.
 DEBUG_BW2_SAMPLE_NEEDS_MAP,Open it on a map.,Ábrelo en un mapa.
+OPTIONS_FOLLOWERS,Pokémon following,Pokémon que te siguen
+OPTIONS_HINT_FOLLOWERS,How many party Pokémon walk behind you.,Cuántos Pokémon del equipo van detrás de ti.
+OPTIONS_FOLLOWERS_NONE,None,Ninguno
+FOLLOWER_POKEMON_HAPPY,{name} seems happy to be with you.,{name} parece contento de ir contigo.
+DEBUG_BW2_FOLLOWERS,Pokémon following,Pokémon que te siguen
+DEBUG_BW2_FOLLOWERS_SET,{count} following,{count} te siguen
+DEBUG_BW2_FOLLOWERS_DONE,{count} Pokémon follow you now.,Ahora te siguen {count} Pokémon.
