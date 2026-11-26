@@ -6,6 +6,7 @@ extends TAppModule
 
 const TEMPLATE_ID: StringName = &"pokebw2"
 const DEMO: String = "res://app/modules/pokebw2/demo"
+const SPECIES_TAB: StringName = &"species_graphics"
 ## The module's game screens, copied into a new project's `res://screens/` (`TScreenEject`).
 const SCREENS: Dictionary[String, String] = {
 	"party": "res://addons/tessera_pokebw2/screens/party/party_screen.tscn",
@@ -32,6 +33,35 @@ func _init() -> void:
 	id = &"pokebw2"
 	display_name = "Pokémon B2W2"
 	description = "Pokémon fangames: Emerald tiles and characters, maps converted from pokeemerald."
+
+
+func editor_tabs() -> Array[Dictionary]:
+	return [{"id": SPECIES_TAB, "title": "APP_SPECIES_ART_TAB", "icon": &"pencil"}]
+
+
+## The species tab: what the editor does and the button that opens it over the project.
+func create_editor_panel(tab_id: StringName, project_path: String) -> Control:
+	if tab_id != SPECIES_TAB:
+		return null
+	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_M)
+	box.add_child(TUi.wrapped_label("APP_SPECIES_ART_TAB_MESSAGE", TTokens.SECONDARY_TEXT))
+	var open: Button = TUi.button("APP_SPECIES_ART_OPEN", TTokens.PRIMARY_BUTTON, &"pencil")
+	open.pressed.connect(open_species_graphics.bind(open, project_path))
+	box.add_child(open)
+	return box
+
+
+## Opens the species graphics editor of the project from a control inside an app screen.
+static func open_species_graphics(from: Control, project_path: String) -> TSpeciesGraphicsScreen:
+	var node: Node = from
+	while node != null and not node is TScreen:
+		node = node.get_parent()
+	var host: TScreen = node as TScreen
+	if host == null or host.app == null:
+		return null
+	var screen: TSpeciesGraphicsScreen = TSpeciesGraphicsScreen.new(host.app, project_path)
+	host.app.push_screen(screen)
+	return screen
 
 
 func project_templates() -> Array[Dictionary]:

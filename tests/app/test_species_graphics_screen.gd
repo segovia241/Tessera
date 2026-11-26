@@ -1,0 +1,131 @@
+extends TTest
+
+const FIXTURES: String = "res://tests/fixtures/species_art"
+
+var base_dir: String = ""
+var project_dir: String = ""
+var app: TesseraApp = null
+
+
+func run() -> void:
+	base_dir = OS.get_environment("HOME").path_join(".cache/tessera_tests/species_graphics")
+	project_dir = base_dir.path_join("project")
+	TProjectService.delete_dir(base_dir)
+	DirAccess.make_dir_recursive_absolute(project_dir)
+	var viewport: SubViewport = SubViewport.new()
+	viewport.size = Vector2i(1280, 720)
+	root.add_child(viewport)
+	app = (load("res://app/main.tscn") as PackedScene).instantiate() as TesseraApp
+	app.registry_path = base_dir.path_join("projects.json")
+	app.settings_path = base_dir.path_join("settings.cfg")
+	app.locale_path = base_dir.path_join("locale.cfg")
+	app.projects_dir = base_dir.path_join("projects")
+	app.exports_dir = base_dir.path_join("exports")
+	app.manage_window = false
+	viewport.add_child(app)
+	await _frames(3)
+	await _test_tab()
+	await _test_screen()
+	viewport.queue_free()
+	await _frames(2)
+	TProjectService.delete_dir(base_dir)
+
+
+func _frames(n: int) -> void:
+	for i: int in n:
+		await process_frame
+
+
+func _fixture(file: String) -> String:
+	return ProjectSettings.globalize_path(FIXTURES.path_join(file))
+
+
+func _test_tab() -> void:
+	var editor: TEditorScreen = TEditorScreen.new(app, {"name": "Test", "path": project_dir})
+	app.push_screen(editor)
+	await _frames(3)
+	var index: int = -1
+	for i: int in editor.tab_entries.size():
+		if editor.tab_entries[i].get("id") == &"species_graphics":
+			index = i
+	check(index >= 0, "the Pokémon module adds the Species tab to the editor")
+	if index < 0:
+		return
+	editor.tabs.selected = index
+	editor._show_tab(index)
+	await _frames(2)
+	var buttons: Array[Node] = editor.find_children("*", "Button", true, false)
+	var open: Button = null
+	for node: Node in buttons:
+		if (node as Button).text == "APP_SPECIES_ART_OPEN":
+			open = node as Button
+	check(open != null, "the tab has the button that opens the editor")
+	if open != null:
+		open.pressed.emit()
+		await _frames(3)
+		check(app.current_screen() is TSpeciesGraphicsScreen, "the button opens the species graphics editor")
+		app.pop_screen()
+		await _frames(2)
+	app.pop_screen()
+	await _frames(2)
+
+
+func _test_screen() -> void:
+	var screen: TSpeciesGraphicsScreen = TSpeciesGraphicsScreen.new(app, project_dir)
+	app.push_screen(screen)
+	await _frames(3)
+	check(screen.empty_state.visible and not screen.editor_column.visible, "before a species: the empty state")
+	check(screen.species_list.item_count >= 1000, "every species is listed")
+	screen.search.text = "pika"
+	screen._filter("pika")
+	check(screen.species_list.item_count >= 1 and screen.species_list.get_item_text(0).contains("Pikachu"), "search by name")
+	screen._filter("6")
+	check(screen.species_list.get_item_text(0).contains("Charizard"), "search by number")
+	screen._choose_row(0)
+	await _frames(2)
+	check_eq(screen.title_label.text, "Charizard", "choosing a row shows the species")
+	check_eq(screen.form_picker.item_count, 4, "its four forms")
+	check(screen.cards[0].preview.has_art() and screen.cards[2].preview.has_art(), "Tessera's front sprite and icon are shown by default")
+	check(screen.cards[0].preview.sheet != null and screen.cards[0].preview.sheet.animated, "the front sprite plays its timeline")
+	screen.form_picker.select(1)
+	screen._choose_form(1)
+	check_eq(screen.art.species, "Charizard-Mega-X", "picking a form")
+	check(screen.sex_tabs.visible, "a species with sexes shows male / female")
+	check(screen.select_species("Magnemite") and not screen.sex_tabs.visible, "a genderless species hides it")
+	check(screen.select_species("Pikachu"), "select by name")
+	screen.shiny_toggle.button_pressed = true
+	await _frames(1)
+	check(screen.shiny, "the shiny toggle")
+	check_eq(screen.choose_file(TSpeciesArt.Slot.FRONT, _fixture("anim.gif")), "", "a GIF for the front sprite")
+	check(screen.cards[0].preview.sheet != null and screen.cards[0].preview.sheet.frames == 3, "the preview plays the GIF's frames")
+	check(not screen.cards[0].sheet_box.visible, "a GIF needs no frame size")
+	check_eq(screen.choose_file(TSpeciesArt.Slot.BACK, _fixture("sheet_3_of_4.png")), "", "a sprite sheet for the back sprite")
+	check(screen.cards[1].sheet_box.visible and int(screen.cards[1].frame_width.value) == 32, "a sheet shows its frame size to adjust (square guess)")
+	screen.cards[1].frame_width.value = 40
+	screen.cards[1].frame_height.value = 32
+	screen._reslice(TSpeciesArt.Slot.BACK)
+	check(screen.cards[1].preview.sheet.frames == 3, "cutting again with 40x32 gives three frames")
+	check_eq(screen.choose_file(TSpeciesArt.Slot.OVERWORLD, _fixture("single.png")), "APP_SPECIES_ART_ERROR_OVERWORLD", "a wrong overworld file is refused with a reason")
+	check_eq(screen.choose_file(TSpeciesArt.Slot.OVERWORLD, _fixture("overworld_strip.png")), "", "an overworld strip")
+	check_eq(screen.choose_file(TSpeciesArt.Slot.ICON, _fixture("icon.png")), "", "an icon")
+	check_eq(screen.choose_cry(_fixture("cry.wav")), "", "a cry")
+	check(screen.has_changes() and not screen.save_button.disabled, "changes wait for Save")
+	check_eq(screen.save(), 0, "save")
+	var art: TSpeciesArt = TSpeciesArt.new(project_dir, "Pikachu")
+	for slot: TSpeciesArt.Slot in [TSpeciesArt.Slot.FRONT, TSpeciesArt.Slot.BACK, TSpeciesArt.Slot.ICON, TSpeciesArt.Slot.OVERWORLD]:
+		check(FileAccess.file_exists(art.project_path(slot, true, false)), "saved where the game reads it: %s" % art.relative_path(slot, true, false))
+	check(FileAccess.file_exists(art.meta_project_path(TSpeciesArt.Slot.FRONT)) and FileAccess.file_exists(art.meta_project_path(TSpeciesArt.Slot.BACK)), "front.json and back.json written")
+	check(not FileAccess.file_exists(project_dir.path_join("assets/pokemon/overworld/pikachu/overworld.json")), "the overworld needs no timeline")
+	check_eq(art.existing_cry().get_file(), "pikachu.wav", "the cry is in the project")
+	check(not screen.has_changes() and screen.save_button.disabled, "nothing left to save")
+	check(screen.cards[0].status.text.contains("assets/bw2/pokemon/animated/pikachu/front_shiny.png"), "the card says where it is")
+	screen._remove_slot(TSpeciesArt.Slot.ICON)
+	check(screen.has_changes(), "removing waits for Save too")
+	screen.discard()
+	check(FileAccess.file_exists(art.project_path(TSpeciesArt.Slot.ICON, true, false)), "discard keeps the file")
+	screen._remove_slot(TSpeciesArt.Slot.ICON)
+	screen.save()
+	check(not FileAccess.file_exists(art.project_path(TSpeciesArt.Slot.ICON, true, false)), "remove + save deletes it")
+	check_eq(screen.cards[2].preview.has_art(), true, "and the card goes back to Tessera's icon")
+	app.pop_screen()
+	await _frames(2)

@@ -1,0 +1,21 @@
+# Species graphics editor (app)
+
+`app/modules/pokebw2/species_graphics/`, opened from the Pokémon module's editor tab
+(`module.gd`: `editor_tabs`, `create_editor_panel`, `open_species_graphics`). App code only: none
+of it goes into game projects.
+
+| File | Role |
+|---|---|
+| `t_species_art.gd` (`TSpeciesArt`) | Paths of each graphic in a project (the same the game reads: `TSpeciesSheets`, `TBw2Followers.sheet_path`, the field move cut-in's `cry_stream`), what a slot shows now with the game's fallback order (`current`, `fallbacks`: variant, then normal, then the base species; project, then Tessera's template/module art), `prepare` (GIF, sheet or single PNG → sheet + B2W2 timeline JSON; icon and overworld strips), `save`, `remove`, `save_cry`, `timeline_conflict` (variants of a side share one JSON) |
+| `t_gif_decoder.gd` (`TGifDecoder`) | GIF 87a/89a: palettes, transparency, interlacing, disposal; frames on the full canvas with delays in hundredths |
+| `t_species_preview.gd` (`TSpeciesPreview`) | Draws a slot as the game plays it: `TSpeciesSheet` timeline for front/back, two icon frames every 12 ticks, the overworld walking in four directions; largest whole scale that fits |
+| `t_species_graphics_screen.gd` (`TSpeciesGraphicsScreen`) | The screen: search list, form / sex / shiny, four cards and the cry; changes wait in `pending` until `save()` |
+| `species_index.json` | Every species with a National Dex number and its forms (with Gigantamax), from the battle dex; regenerate with `tools/pokebw2/make_species_index.gd` |
+
+- GIF delays become 60 Hz ticks (`cs * 60 / 100`, at least 1; a delay of 0 or 1 is read as 10 cs,
+  as browsers do). Sheets are packed in one row up to 12 frames, else a square-ish grid.
+- A single PNG also gets a one-frame timeline, so a large still image is never cut into 160 px cells.
+- Saved PNGs have no `.import` yet: Godot imports them the next time the project opens.
+- Tests: `tests/app/test_species_art.gd` (decoder, conversions, paths, save/remove, cry, index) and
+  `tests/app/test_species_graphics_screen.gd` (the tab, search, forms, shiny, choosing, save,
+  discard, remove). Capture: `tests/ui/scene_lib/capture_species_graphics.gd`.

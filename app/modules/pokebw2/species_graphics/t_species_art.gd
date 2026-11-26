@@ -1,0 +1,383 @@
+class_name TSpeciesArt
+extends RefCounted
+## The graphics and cry of one species form in a project, as the game reads them, for the species
+## graphics editor. Paths follow the game's lookups (`TSpeciesSheets`, `TBw2Followers`, the field
+## move cut-in): inside the project
+## - front / back: `assets/bw2/pokemon/animated/<id>/front.png` (`_female`, `_shiny`,
+##   `_female_shiny`) with the timeline `front.json` that every variant of that side shares;
+## - icon: `assets/bw2/pokemon/icons/<id>.png` (same suffixes), two square frames in a row;
+## - overworld: `assets/pokemon/overworld/<id>/normal.png` (`shiny`, `female`, `female_shiny`),
+##   six square frames in a row (down, down, up, up, left, left);
+## - cry: `assets/pokemon/cries/<id>.ogg` (or `.wav`, `.mp3`).
+## Where the project has nothing, the art Tessera ships (the same folders a new project gets) is
+## shown as the default. `prepare` turns a chosen file into what the game reads; `save` writes it.
+
+enum Slot { FRONT, BACK, ICON, OVERWORLD }
+
+const ANIMATED_DIR: String = "assets/bw2/pokemon/animated"
+const ICON_DIR: String = "assets/bw2/pokemon/icons"
+const OVERWORLD_DIR: String = "assets/pokemon/overworld"
+const CRY_DIR: String = "assets/pokemon/cries"
+const DEFAULT_OVERWORLD: String = "res://addons/tessera_pokebw2/art/pokemon/overworld"
+const CRY_EXTENSIONS: PackedStringArray = ["ogg", "wav", "mp3"]
+const IMAGE_EXTENSIONS: PackedStringArray = ["png", "gif", "webp", "jpg", "jpeg"]
+const AUDIO_EXTENSIONS: PackedStringArray = ["ogg", "wav", "mp3"]
+const TICKS_PER_SECOND: int = 60
+const DEFAULT_TICKS: int = 6
+const GIF_DEFAULT_DELAY_CS: int = 10
+const OVERWORLD_FRAMES: int = 6
+const ICON_FRAMES: int = 2
+
+## What a chosen file becomes: the sheet to write and, for front and back, its timeline.
+class Prepared:
+	extends RefCounted
+	var image: Image = null
+	var meta: Dictionary = {}
+	var frame_count: int = 1
+	var error: String = ""
+	var source: String = ""
+
+var project_dir: String = ""
+var species: String = ""
+var base_species: String = ""
+var id: String = ""
+
+
+func _init(p_project_dir: String = "", p_species: String = "") -> void:
+	project_dir = p_project_dir
+	set_species(p_species)
+
+
+## `base` is the species a form falls back to ("" for a base species).
+func set_species(value: String, base: String = "") -> void:
+	species = value
+	base_species = base
+	id = TSpeciesSheets.sprite_id(value)
+
+
+## The file a slot uses in the project (absolute), whether it exists or not.
+func project_path(slot: Slot, shiny: bool, female: bool) -> String:
+	return project_dir.path_join(relative_path(slot, shiny, female))
+
+
+## The path of a slot inside a game (`res://` + this).
+func relative_path(slot: Slot, shiny: bool, female: bool) -> String:
+	match slot:
+		Slot.FRONT, Slot.BACK:
+			var side: String = "front" if slot == Slot.FRONT else "back"
+			return ANIMATED_DIR.path_join(id).path_join(side + _suffix(shiny, female) + ".png")
+		Slot.ICON:
+			return ICON_DIR.path_join(id + _suffix(shiny, female) + ".png")
+	return OVERWORLD_DIR.path_join(id).path_join(_overworld_name(shiny, female))
+
+
+## The timeline of a front or back side in the project (absolute), shared by its variants.
+func meta_project_path(slot: Slot) -> String:
+	var side: String = "front" if slot == Slot.FRONT else "back"
+	return project_dir.path_join(ANIMATED_DIR).path_join(id).path_join(side + ".json")
+
+
+func cry_project_path(extension: String = "ogg") -> String:
+	return project_dir.path_join(CRY_DIR).path_join(id + "." + extension)
+
+
+## The cry file the project has (absolute), or "".
+func existing_cry() -> String:
+	for extension: String in CRY_EXTENSIONS:
+		var path: String = cry_project_path(extension)
+		if FileAccess.file_exists(path):
+			return path
+	return ""
+
+
+## What a slot shows now, found the way the game finds it: the variant, then the ones the game
+## falls back to (`fallbacks`), for this form and then its base species, in the project and then in
+## Tessera's art. {image, meta, source ("project", "default" or ""), path (relative), exact (bool)}.
+## `skip_own` leaves out the project's own file for this exact variant (what shows once it is removed).
+func current(slot: Slot, shiny: bool, female: bool, skip_own: bool = false) -> Dictionary:
+	var ids: PackedStringArray = [id]
+	var base_id: String = TSpeciesSheets.sprite_id(base_species)
+	if not base_id.is_empty() and base_id != id:
+		ids.append(base_id)
+	var own_id: String = id
+	for candidate: String in ids:
+		id = candidate
+		for variant: Vector2i in fallbacks(slot, shiny, female):
+			var variant_shiny: bool = variant.x == 1
+			var variant_female: bool = variant.y == 1
+			var exact: bool = candidate == own_id and variant_shiny == shiny and variant_female == female
+			var path: String = project_path(slot, variant_shiny, variant_female)
+			if FileAccess.file_exists(path) and not (skip_own and exact):
+				var image: Image = Image.load_from_file(path)
+				if image != null:
+					var found: Dictionary = {"image": image, "meta": _read_json(_meta_for(slot, path)), "source": "project",
+						"path": relative_path(slot, variant_shiny, variant_female), "exact": exact}
+					id = own_id
+					return found
+			var fallback: String = default_path(slot, variant_shiny, variant_female)
+			if not fallback.is_empty():
+				var texture: Texture2D = load(fallback) as Texture2D
+				if texture != null:
+					var found_default: Dictionary = {"image": texture.get_image(), "meta": _read_json(_meta_for(slot, fallback)),
+						"source": "default", "path": relative_path(slot, variant_shiny, variant_female), "exact": exact}
+					id = own_id
+					return found_default
+	id = own_id
+	return {"image": null, "meta": {}, "source": "", "path": "", "exact": false}
+
+
+## The variants the game tries for one, in order, as (shiny, female) pairs.
+static func fallbacks(slot: Slot, shiny: bool, female: bool) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	if female:
+		out.append(Vector2i(int(shiny), 1))
+		if shiny and slot == Slot.OVERWORLD:
+			out.append(Vector2i(0, 1))
+	if shiny:
+		out.append(Vector2i(1, 0))
+	out.append(Vector2i(0, 0))
+	return out
+
+
+## The art Tessera ships for a slot, or "" when it has none.
+func default_path(slot: Slot, shiny: bool, female: bool) -> String:
+	var path: String = ""
+	if slot == Slot.OVERWORLD:
+		path = DEFAULT_OVERWORLD.path_join(id).path_join(_overworld_name(shiny, female))
+	else:
+		path = "res://templates/pokebw2".path_join(relative_path(slot, shiny, female))
+	return path if ResourceLoader.exists(path) else ""
+
+
+## Turns a chosen file into the sheet of `slot`. For a sheet image (PNG with several frames),
+## `frame_size` gives the cell size (ZERO: square cells as tall as the image, or one frame);
+## `ticks` is how long each of its frames shows (GIFs keep their own delays).
+static func prepare(slot: Slot, file: String, frame_size: Vector2i = Vector2i.ZERO, ticks: int = DEFAULT_TICKS) -> Prepared:
+	var result: Prepared = Prepared.new()
+	result.source = file
+	var extension: String = file.get_extension().to_lower()
+	if not extension in IMAGE_EXTENSIONS:
+		result.error = "APP_SPECIES_ART_ERROR_FORMAT"
+		return result
+	var frames: Array[Image] = []
+	var delays: PackedInt32Array = PackedInt32Array()
+	if extension == "gif":
+		var gif: TGifDecoder = TGifDecoder.new()
+		if not gif.decode_file(file):
+			result.error = "APP_SPECIES_ART_ERROR_GIF"
+			return result
+		for frame: TGifDecoder.Frame in gif.frames:
+			frames.append(frame.image)
+			var cs: int = frame.delay_cs if frame.delay_cs > 1 else GIF_DEFAULT_DELAY_CS
+			delays.append(maxi(1, roundi(cs * TICKS_PER_SECOND / 100.0)))
+	else:
+		var image: Image = Image.load_from_file(file)
+		if image == null or image.is_empty():
+			result.error = "APP_SPECIES_ART_ERROR_READ"
+			return result
+		image.convert(Image.FORMAT_RGBA8)
+		frames = split(image, frame_size, slot)
+		for i: int in frames.size():
+			delays.append(maxi(1, ticks))
+	match slot:
+		Slot.ICON:
+			return _prepare_strip(result, frames, ICON_FRAMES, "APP_SPECIES_ART_ERROR_ICON")
+		Slot.OVERWORLD:
+			return _prepare_strip(result, frames, OVERWORLD_FRAMES, "APP_SPECIES_ART_ERROR_OVERWORLD")
+	return _prepare_animated(result, frames, delays)
+
+
+## Cuts a sheet into frames. ZERO size: an image wider than tall whose width is a multiple of its
+## height is a row of square frames; anything else is one frame. Empty cells at the end are dropped.
+static func split(image: Image, frame_size: Vector2i, slot: Slot = Slot.FRONT) -> Array[Image]:
+	var size: Vector2i = frame_size
+	var w: int = image.get_width()
+	var h: int = image.get_height()
+	if size.x <= 0 or size.y <= 0:
+		if w > h and h > 0 and w % h == 0:
+			size = Vector2i(h, h)
+		else:
+			size = Vector2i(w, h)
+	size = Vector2i(mini(size.x, w), mini(size.y, h))
+	var columns: int = maxi(1, w / size.x)
+	var rows: int = maxi(1, h / size.y)
+	var out: Array[Image] = []
+	for row: int in rows:
+		for column: int in columns:
+			out.append(image.get_region(Rect2i(column * size.x, row * size.y, size.x, size.y)))
+	if slot == Slot.FRONT or slot == Slot.BACK:
+		while out.size() > 1 and out[out.size() - 1].is_invisible():
+			out.remove_at(out.size() - 1)
+	return out
+
+
+static func _prepare_animated(result: Prepared, frames: Array[Image], delays: PackedInt32Array) -> Prepared:
+	if frames.is_empty():
+		result.error = "APP_SPECIES_ART_ERROR_READ"
+		return result
+	var size: Vector2i = frames[0].get_size()
+	var count: int = frames.size()
+	var columns: int = count if count <= 12 else ceili(sqrt(float(count)))
+	var rows: int = ceili(float(count) / columns)
+	var sheet: Image = Image.create_empty(size.x * columns, size.y * rows, false, Image.FORMAT_RGBA8)
+	var timeline: Array = []
+	for i: int in count:
+		var frame: Image = frames[i]
+		if frame.get_size() != size:
+			frame = frame.duplicate() as Image
+			frame.crop(size.x, size.y)
+		sheet.blit_rect(frame, Rect2i(Vector2i.ZERO, size), Vector2i((i % columns) * size.x, (i / columns) * size.y))
+		timeline.append([i, delays[i] if i < delays.size() else DEFAULT_TICKS])
+	result.image = sheet
+	result.frame_count = count
+	result.meta = {"fps": TICKS_PER_SECOND, "frame_size": [size.x, size.y], "columns": columns,
+		"frame_count": count, "sequences": [{"loop": true, "loop_start": 0, "frames": timeline}]}
+	return result
+
+
+static func _prepare_strip(result: Prepared, frames: Array[Image], wanted: int, error_key: String) -> Prepared:
+	if frames.size() == 1 and wanted == ICON_FRAMES and frames[0].get_width() == frames[0].get_height():
+		frames.append(frames[0])
+	if frames.size() < wanted:
+		result.error = error_key
+		return result
+	var size: Vector2i = frames[0].get_size()
+	if size.x != size.y:
+		result.error = error_key
+		return result
+	var strip: Image = Image.create_empty(size.x * wanted, size.y, false, Image.FORMAT_RGBA8)
+	for i: int in wanted:
+		strip.blit_rect(frames[i], Rect2i(Vector2i.ZERO, size), Vector2i(i * size.x, 0))
+	result.image = strip
+	result.frame_count = wanted
+	return result
+
+
+## Whether saving `prepared` as this variant would change the timeline the other variants of the
+## side use: they share one JSON, so their frames must keep the same size, columns and count.
+func timeline_conflict(slot: Slot, shiny: bool, female: bool, prepared: Prepared) -> bool:
+	if slot != Slot.FRONT and slot != Slot.BACK:
+		return false
+	var current_meta: Dictionary = _read_json(meta_project_path(slot))
+	if current_meta.is_empty():
+		return false
+	for variant: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1)]:
+		var other_shiny: bool = variant.x == 1
+		var other_female: bool = variant.y == 1
+		if other_shiny == shiny and other_female == female:
+			continue
+		if FileAccess.file_exists(project_path(slot, other_shiny, other_female)):
+			return not _same_layout(current_meta, prepared.meta)
+	return false
+
+
+## Writes a prepared sheet (and its timeline) as this variant. Returns an error key or "".
+func save(slot: Slot, shiny: bool, female: bool, prepared: Prepared) -> String:
+	if prepared == null or prepared.image == null:
+		return "APP_SPECIES_ART_ERROR_READ"
+	var path: String = project_path(slot, shiny, female)
+	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
+	if prepared.image.save_png(path) != OK:
+		return "APP_SPECIES_ART_ERROR_WRITE"
+	if not prepared.meta.is_empty():
+		var file: FileAccess = FileAccess.open(meta_project_path(slot), FileAccess.WRITE)
+		if file == null:
+			return "APP_SPECIES_ART_ERROR_WRITE"
+		file.store_string(JSON.stringify(prepared.meta))
+		file.close()
+	return ""
+
+
+## Removes this variant from the project (the game then uses its default or the next variant);
+## the timeline goes with the last variant of its side.
+func remove(slot: Slot, shiny: bool, female: bool) -> void:
+	var path: String = project_path(slot, shiny, female)
+	if FileAccess.file_exists(path):
+		DirAccess.remove_absolute(path)
+		if FileAccess.file_exists(path + ".import"):
+			DirAccess.remove_absolute(path + ".import")
+	if slot != Slot.FRONT and slot != Slot.BACK:
+		return
+	for variant: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1)]:
+		if FileAccess.file_exists(project_path(slot, variant.x == 1, variant.y == 1)):
+			return
+	if FileAccess.file_exists(meta_project_path(slot)):
+		DirAccess.remove_absolute(meta_project_path(slot))
+
+
+## Copies a cry into the project, replacing one with another extension. Returns an error key or "".
+func save_cry(file: String) -> String:
+	var extension: String = file.get_extension().to_lower()
+	if not extension in AUDIO_EXTENSIONS:
+		return "APP_SPECIES_ART_ERROR_FORMAT"
+	if load_audio(file) == null:
+		return "APP_SPECIES_ART_ERROR_AUDIO"
+	remove_cry()
+	var target: String = cry_project_path(extension)
+	DirAccess.make_dir_recursive_absolute(target.get_base_dir())
+	if DirAccess.copy_absolute(file, target) != OK:
+		return "APP_SPECIES_ART_ERROR_WRITE"
+	return ""
+
+
+func remove_cry() -> void:
+	for extension: String in CRY_EXTENSIONS:
+		var path: String = cry_project_path(extension)
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(path)
+			if FileAccess.file_exists(path + ".import"):
+				DirAccess.remove_absolute(path + ".import")
+
+
+## Loads an audio file from disk to play it, or null.
+static func load_audio(file: String) -> AudioStream:
+	if not FileAccess.file_exists(file):
+		return null
+	match file.get_extension().to_lower():
+		"ogg":
+			return AudioStreamOggVorbis.load_from_file(file)
+		"wav":
+			return AudioStreamWAV.load_from_file(file)
+		"mp3":
+			return AudioStreamMP3.load_from_file(file)
+	return null
+
+
+## The species index (`species_index.json`): [{name, num, forms: [{name, forme, gender}]}].
+static func species_index() -> Array:
+	var path: String = "res://app/modules/pokebw2/species_graphics/species_index.json"
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path)) if FileAccess.file_exists(path) else null
+	return data as Array if data is Array else []
+
+
+static func _same_layout(a: Dictionary, b: Dictionary) -> bool:
+	return _size_of(a) == _size_of(b) and int(a.get("columns", 0)) == int(b.get("columns", 0)) \
+		and int(a.get("frame_count", 0)) == int(b.get("frame_count", 0))
+
+
+static func _size_of(meta: Dictionary) -> Vector2i:
+	var value: Array = meta.get("frame_size", []) as Array
+	return Vector2i(int(value[0]), int(value[1])) if value.size() == 2 else Vector2i.ZERO
+
+
+static func _meta_for(slot: Slot, sheet: String) -> String:
+	if slot != Slot.FRONT and slot != Slot.BACK:
+		return ""
+	return TSpeciesSheets.meta_path(sheet)
+
+
+static func _read_json(path: String) -> Dictionary:
+	if path.is_empty() or not FileAccess.file_exists(path):
+		return {}
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	return data as Dictionary if data is Dictionary else {}
+
+
+static func _suffix(shiny: bool, female: bool) -> String:
+	return ("_female" if female else "") + ("_shiny" if shiny else "")
+
+
+static func _overworld_name(shiny: bool, female: bool) -> String:
+	if female:
+		return "female_shiny.png" if shiny else "female.png"
+	return "shiny.png" if shiny else "normal.png"

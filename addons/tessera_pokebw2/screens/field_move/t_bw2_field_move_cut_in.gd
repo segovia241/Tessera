@@ -197,7 +197,7 @@ func _fade_cry(fading: int) -> void:
 func cry_stream(species_name: String) -> AudioStream:
 	var id: String = TSpeciesSheets.sprite_id(species_name)
 	for dir: String in cry_dirs:
-		for extension: String in ["ogg", "wav"]:
+		for extension: String in ["ogg", "wav", "mp3"]:
 			var path: String = dir.path_join(id + "." + extension)
 			if ResourceLoader.exists(path):
 				return load(path) as AudioStream
