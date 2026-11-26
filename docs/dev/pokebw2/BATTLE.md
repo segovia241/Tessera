@@ -497,6 +497,41 @@ sandstorm, played when the weather starts and never on the turns it goes on.
   Overcoat, Safety Goggles and the weather's own abilities (Sand Veil, Sand Rush, Sand Force; Ice
   Body, Snow Cloak) protect too. Rain, sun and snow hurt nobody.
 
+### Field effects (`effects/field/`)
+
+`-fieldstart` plays the scene `TBattleEffects.field_scenes` has for the effect's Showdown id, on the
+layout shown and before the message; `-fieldend` ends a persistent one. `TBattleFieldEffect` is
+the base: `setup`, `start` (awaited), `stop`, `persistent` and `group` (effects of one group
+replace each other).
+
+- **Rooms** (`TBattleRoomEffect`; `trick_room.tscn`, `wonder_room.tscn`, `magic_room.tscn`): Black
+  2 / White 2's move animations (pokebw2 `res/battle/animations/moves/trick_room.s`,
+  `wonder_room.s`, `magic_room.s`). All three are the same kind: everything fades to black
+  (`PaletteFade`, 16 levels, one every 2 frames), the stage is replaced by a full-screen background
+  (`LoadBg`), it fades back in, the room is held (Trick Room 50 frames, still; the others 100 and
+  80 frames while the background scrolls, `BgMove`), and the same fades bring the stage back.
+  - Backgrounds: `bw2/bg/*.png`, composed from `res/graphics/btlv_effvm_bg` screens 165, 195 and
+    198 (`N.nscr` tile map read 32 tiles wide, `N+1.png` tiles, `N+2.pal` palette whose six banks
+    start at bank 8), 256 pixels wide, drawn at 2.5x so they fill the 640-pixel stage.
+  - Sounds: `bw2/sfx/w295_02.ogg` (Trick Room), `w470_wa.ogg` and `w054_01.ogg` (the other two),
+    rendered with NoomEngine's `tools/rpg/nds_sseq.py`.
+  - The background is a layer before the first slot, so the Pokémon are drawn over it and stay in
+    view. B2W2 hides them in Trick Room and blinks them in the other two; here they stay
+    (`hide_pokemon`) and shimmer at `flicker_alpha` while drifting sideways.
+  - The moves' camera commands are not run here: the move's own camera track plays before.
+- **Terrains** (`TBattleTerrainEffect`; `electric_terrain.tscn`, `grassy_terrain.tscn`,
+  `misty_terrain.tscn`, `psychic_terrain.tscn`): made for Tessera, B2W2 has none.
+  `terrain.gdshader` draws the ground in perspective on a rectangle from the horizon down
+  (`ground`), by `mode`: a crackling grid, swaying grass, drifting fog, ripples. Starting flares
+  it, sends a wave across the field and raises motes (`CPUParticles2D`); it then stays at
+  `rest_amount` until the terrain ends, when it fades out. A new terrain frees the old one.
+- **Not animated**: Gravity, Mud Sport and Water Sport have B2W2 animations of another kind (3D
+  and per-Pokémon particles) that are not ported; they only show their message.
+
+`tests/pokebw2/battle/test_battle_fields.gd` plays them in real battles: order, the fades, that
+the Pokémon stay in view over each room and come back in place, one terrain at a time, its rest
+level and its end. `scene_lib/capture_mechanic_effects.gd -- fields` saves the frames.
+
 ### Flow
 
 - `bind(client)` resets the presenter's state for `client.side`, picks the layout from

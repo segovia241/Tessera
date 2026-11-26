@@ -218,7 +218,7 @@ func play(event: TBattleEvent) -> void:
 		"-fieldstart", "-fieldend":
 			state.apply(event)
 			var field: String = TBattleState.effect_name(event.arg(0))
-			effects.field(TBattleSpriteProvider.to_id(field), event.type == "-fieldstart")
+			await effects.field(TBattleSpriteProvider.to_id(field), event.type == "-fieldstart", _stage_space())
 			var prefix: String = "BATTLE_FIELD_START_" if event.type == "-fieldstart" else "BATTLE_FIELD_END_"
 			var known: String = _maybe(prefix + TBattleSpriteProvider.to_id(field).to_upper(), {})
 			if known.is_empty():

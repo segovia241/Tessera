@@ -42,6 +42,9 @@ signal effect_started(effect: StringName, slot: TBattleSlot)
 ## pixels): 80 fills the 640 pixels of the stage with the 8 units of the DS screen.
 @export var weather_center: Vector2 = Vector2(320.0, 180.0)
 @export var weather_px_per_unit: float = 80.0
+## The animation of each field effect, by Showdown id (`TBattleFieldEffect` scenes in
+## `effects/field/`): Black 2 / White 2's rooms and Tessera's terrains.
+@export var field_scenes: Dictionary[String, PackedScene] = {}
 ## A Dynamaxed Pokémon is shown at `dynamax_scale` with `dynamax_tint`.
 @export var dynamax_scale: float = 1.6
 @export var dynamax_tint: Color = Color(1.0, 0.82, 0.86)
@@ -55,6 +58,7 @@ var speed: float = 1.0
 
 var _mega_effects: Dictionary[TBattleSlot, TBattleMegaEffect] = {}
 var _dynamax_effects: Dictionary[TBattleSlot, TBattleDynamaxEffect] = {}
+var _field_effects: Dictionary[String, TBattleFieldEffect] = {}
 
 
 func switch_in(slot: TBattleSlot) -> void:
@@ -298,8 +302,40 @@ func weather(weather_id: String, upkeep: bool, space: Node2D = null) -> void:
 		await player.finished
 
 
-func field(_effect_id: String, _started: bool) -> void:
+## A field effect starts or ends. Starting plays its scene on `space` (the layout shown); a
+## persistent one (a terrain) stays until it ends or another of its group replaces it.
+func field(effect_id: String, started: bool, space: Node2D = null) -> void:
 	effect_started.emit(&"field", null)
+	if not started:
+		var ending: TBattleFieldEffect = _field_effects.get(effect_id)
+		_field_effects.erase(effect_id)
+		if ending != null and is_instance_valid(ending) and not ending.is_queued_for_deletion():
+			if speed > 0.0:
+				await ending.stop()
+			else:
+				ending.queue_free()
+		return
+	var scene: PackedScene = field_scenes.get(effect_id)
+	if scene == null or space == null or speed <= 0.0:
+		return
+	var effect: TBattleFieldEffect = scene.instantiate() as TBattleFieldEffect
+	for id: String in _field_effects.keys():
+		var other: TBattleFieldEffect = _field_effects[id]
+		var same: bool = id == effect_id or (other != null and is_instance_valid(other) and other.group != &"" and other.group == effect.group)
+		if other == null or not is_instance_valid(other) or same:
+			if other != null and is_instance_valid(other):
+				other.queue_free()
+			_field_effects.erase(id)
+	space.add_child(effect)
+	effect.setup(speed)
+	if effect.persistent:
+		_field_effects[effect_id] = effect
+	await effect.start()
+
+
+func field_effect(effect_id: String) -> TBattleFieldEffect:
+	var effect: TBattleFieldEffect = _field_effects.get(effect_id)
+	return effect if effect != null and is_instance_valid(effect) else null
 
 
 func _pulse(slot: TBattleSlot, tint: Color) -> void:

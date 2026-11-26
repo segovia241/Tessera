@@ -113,6 +113,12 @@ animation for it before the message. Snow uses hail's, and the primal weathers u
 sun's. `Effects` lists which animation each weather plays in `weather_effects` (remove an entry to
 play none) and where and how big it is drawn in `weather_center` and `weather_px_per_unit`.
 
+Trick Room, Wonder Room and Magic Room play Black 2 / White 2's animation: the stage turns into
+the room's grid for a moment, with the Pokémon standing on it. Electric, Grassy, Misty and Psychic
+Terrain light up the ground and stay on it, dimmer, until the terrain ends. `Effects` lists the
+scene of each in `field_scenes` (`effects/field/*.tscn`): open one to change its background,
+colours, times or sounds, or add an entry to give another field effect its own scene.
+
 - **Change the look**: open `effects/mega_effect.tscn` or `effects/dynamax_effect.tscn` and edit
   the colours, times, counts and sounds in the inspector. `Effects` points to them in
   `mega_scene` and `dynamax_scene`; clear one to get the short placeholder back.

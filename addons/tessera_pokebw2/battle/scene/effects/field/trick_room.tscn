@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/scene/effects/field/t_battle_room_effect.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/effects/bw2/bg/trick_room.png" id="2_bg"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/battle/scene/effects/bw2/sfx/w295_02.ogg" id="3_se"]
+
+[node name="TrickRoom" type="Node2D"]
+script = ExtResource("1_script")
+background = ExtResource("2_bg")
+sounds = Array[AudioStream]([ExtResource("3_se")])
