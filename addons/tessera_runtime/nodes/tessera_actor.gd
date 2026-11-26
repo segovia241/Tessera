@@ -298,3 +298,21 @@ func _snap_to_grid() -> void:
 		set_notify_transform(false)
 		global_position = snapped
 		set_notify_transform(true)
+
+
+## Emitted when the actor starts or stops surfing.
+signal surfing_changed(surfing: bool)
+
+## True while the actor rides on water (field Surf). Followers hide while it is true.
+var surfing: bool = false
+
+
+func is_surfing() -> bool:
+	return surfing
+
+
+func set_surfing(on: bool) -> void:
+	if surfing == on:
+		return
+	surfing = on
+	surfing_changed.emit(on)
