@@ -14,8 +14,10 @@ Pokémon part (who can surf, the question, the Pokémon ridden) is `pokebw2`.
 | `addons/tessera_runtime/nodes/tessera_player.gd` | Interact that finds nobody calls `TSurf.on_interact` |
 | `addons/tessera_runtime/nodes/tessera_network.gd` | `wear(path)`, `--look=`, the surf sheet of remote nodes |
 | `addons/tessera_pokebw2/field/t_bw2_surf.gd`, `tessera_boot.gd` | `TBw2Surf`: condition, question, mount |
+| `addons/tessera_pokebw2/field/t_bw2_field_move.gd` | `TBw2FieldMove`: the HM pose and cut-in between "used Surf!" and the start (`FIELD_ANIMATIONS.md`) |
+| `addons/tessera_runtime/save/t_save.gd`, `t_game_state.gd` | `swimming` saved with the location and restored on Continue |
 | `addons/tessera_pokebw2/debug/t_bw2_debug.gd` | Debug entry "Surf here" (`TBw2Debug.SURF`) |
-| `tools/demo/make_bw2_characters.gd` | Also writes `<name>_surf.png` from NoomEngine's `surf.png` |
+| `tools/demo/make_bw2_characters.gd` | Also writes `<name>_surf.png` from NoomEngine's `surf.png`, and the pose strips `<name>_field_move.png`, `<name>_item_use.png` |
 
 ## How it runs
 
@@ -25,7 +27,9 @@ Pokémon part (who can surf, the question, the Pokémon ridden) is `pokebw2`.
 2. `TBw2Surf.ask`: does nothing unless the game flag `FLAG_CAN_SURF` (`TBw2Flags.CAN_SURF`, on by
    default, `FLAGS.md`) is on, `required_flag` (empty by default) is set when there is one, and a
    party Pokémon that is not an Egg knows Surf. It locks the player, asks `BW2_SURF_ASK` with Yes/No,
-   on Yes says `BW2_SURF_USED` with the Pokémon's name and calls `TSurf.start`.
+   on Yes says `BW2_SURF_USED` with the Pokémon's name, plays `TBw2FieldMove.use` (the HM pose, the
+   cut-in, the walking frames again: `global_10000` `L_005C`, `PlayHMCutInEffect`,
+   `PlayerSetSpecialSequence 1`) and calls `TSurf.start`.
 3. `TSurf.start`: locks the controller, shows the mount on the water cell
    (`TesseraActor.show_surf_mount_at`), waits `WAIT_TICKS` (15, pokebw2's `SURF_STATE_WAIT`), then
    `try_step(facing, HOP)`. The hop sets `TActor.swimming` when it starts; the player is unlocked when
@@ -65,7 +69,8 @@ hosts, Rosa joins) and the guest of `test_net_map_change` (Rosa) use it.
 | Tiles | `CheckSurfBeginTiles`: current tile not blocking, front water and not blocking (or a surf edge) | collision `ELEVATION_MISMATCH`, player at elevation 3, surfable behavior | `check_step(HOP)`: water, not blocked, no character at the water's level, actor at 3 or at the water's elevation |
 | Badge | none in field (`EventSurfCall_Check`) | `can_surf` | game flag `FLAG_CAN_SURF`, on by default (`tessera/flags/FLAG_CAN_SURF` turns it off); optional `TBw2Surf.required_flag` |
 | Question | `global_10000` Script_3: "The water is a deep blue... Would you like to surf on it?" | asked by the game's script | `BW2_SURF_ASK`, Yes/No, cancel = No |
-| Used message | "{0} used Surf!" then the HM cut-in | none | `BW2_SURF_USED`; no cut-in |
+| Used message | "{0} used Surf!" (`Global10000_Text_UsedSurf`), the window closes, then the HM pose and cut-in | `TEXTO_USA_SURF`, then `usar_mo` (pose, `CorteMOBW2`) | `BW2_SURF_USED`, then `TBw2FieldMove.use` |
+| Save and Continue | `PlayerState.exState` saved in `SaveLocation` (`player_savedata.c`); `FieldPlayerGrid_Create` runs sequence 4 (surf form, `FldeffSurfPokemon_Start` with BOB follow, surf BGM) | `ponerse_a_surfear` on its 3D map | `TGameState.swimming`; `TSave.map_started` sets `TActor.swimming` again when the saved cell is still water |
 | Start sequence | `FieldSurfTCB_Callback`: Pokémon on the water, wait 15, `ACMD_JUMP_1`, form change | `SurfTask` (Emerald: field move pose, blob, jump) | mount at the cell, 15 ticks, `HOP` |
 | Speed | `FieldPlayerGrid_UpdateSurfMove` `ACMD_WALK_4F` | `PLAYER_SPEED_FAST` | `swim_speed = FAST` |
 | Bobbing | `FldeffSurfPokemon_UpdateGrid`: 1..4 by 0.25 a frame, player and Pokémon together | `UpdateBobbingEffect` | `SURF_BOB_MIN`..`MAX` in quarters, 0..3 px |
@@ -78,16 +83,19 @@ hosts, Rosa joins) and the guest of `test_net_map_change` (Rosa) use it.
 
 - Surf edges (`MapTile_IsSurfEdge`, jumping two cells over a shore strip, `ACMD_JUMP_2`): Tessera
   has no such behavior yet; a module can add one with a move resolver.
-- The HM cut-in, the Pokémon's cry, the wake and the splashes (`FLDEFF_SURF_POKEMON_SPLASH`), the
-  3D Pokémon model.
+- The wake and the splashes (`FLDEFF_SURF_POKEMON_SPLASH`), the 3D Pokémon model. The HM cut-in is
+  a 2D approximation of the 3D one and plays a cry only when the game adds cry files
+  (`FIELD_ANIMATIONS.md`).
+- The surf music (`SEQ_BGM_NAMINORI`, also chosen on Continue): Tessera does not change the music
+  while surfing yet (`TBw2MapProperties.bike_surf_music` is only a field).
 - "Surf can't be used if you have someone with you" (partner) and Dive, Waterfall, rails.
 - Pausing every NPC while the question is open (`ActorsPauseAll`); only the player is locked.
 - Using Surf from the party menu (`EventSurfCall_*`): there is no field-move entry in the party
   screen yet.
 - Bike sheets (`bici.png`, `bici_quieto.png`) were not converted: Tessera has no bike.
 - The hop is the core's `HOP` (32 frames, Emerald's jump special), not pokebw2's `ACMD_JUMP_1`.
-- Saving while surfing: the surfing state is not saved; a Continue on a water cell would leave the
-  player there on foot (NoomEngine's 3D map restores it with `ponerse_a_surfear`). Not handled yet.
+- Continue checks that the saved cell is still water; pokebw2 restores the form without looking at
+  the tile (a map edited after the save leaves the player on foot in Tessera).
 
 ## Art credits
 
@@ -108,4 +116,8 @@ hosts, Rosa joins) and the guest of `test_net_map_change` (Rosa) use it.
   104 (No stays, Yes surfs as Nate), the debug entry.
 - `tests/net/test_net_surf.gd`: Nate hosts surfing (snapshot), Rosa joins and surfs and lands
   (steps), each drawn with their own surf sheet.
-- Capture: `tests/ui/scene_lib/capture_surf.gd`.
+- `tests/pokebw2/test_continue_surfing.gd`: save on the water of Route 104 with two followers,
+  Continue surfing (cell, facing, surf sheet, mount, bobbing, followers hidden), swim and land
+  (followers out); a save on land and an old save continue on foot.
+- `tests/pokebw2/test_bw2_field_move.gd`: the order of the start (message, pose, cut-in, mount, hop).
+- Captures: `tests/ui/scene_lib/capture_surf.gd`, `capture_field_moves.gd` (`continue_surfing.png`).
