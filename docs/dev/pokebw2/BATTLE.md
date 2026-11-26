@@ -389,6 +389,10 @@ reach the exact HP); playing as p2; no orphan nodes after freeing every scene.
   `tr()`, falling back to the English name; Spanish names could be generated from NoomEngine's
   `data/text/*_es.json` (built from Pokémon Essentials' PBS). Not started: the user wants it
   validated first.
+- **Doubles command framing over the HP boxes**: B2W2's command-select pan (x1.11 toward the active
+  near Pokémon) slides that Pokémon under its own HP box, because Tessera shows the HUD on the same
+  screen (B2W2 has the menus on the bottom screen). To decide: move the near HP boxes while a menu is
+  open, or soften that framing.
 - **Game projects**: Pokémon game projects made from the template must register
   `pokebw2.csv`'s translations in their `project.godot` (today only the Tessera app does).
 

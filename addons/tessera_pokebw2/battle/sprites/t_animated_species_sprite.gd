@@ -4,6 +4,9 @@ extends Sprite2D
 ## `TSpeciesSheet` frame by frame with its timeline and keeps the Pokémon's feet on the node origin.
 ## With a still sheet it is a plain sprite. It only processes while an animation can advance
 ## (playing, visible, more than one frame). In the editor it shows its saved sample texture.
+## Each frame is shown as a region clipped to its cell (`region_filter_clip_enabled`): sheet cells
+## touch each other, and at non-integer scales a plain hframes/vframes sprite samples a row of the
+## neighbouring cell (a stray line above the head).
 
 @export var playing: bool = true:
 	set(value):
@@ -17,6 +20,8 @@ extends Sprite2D
 var sheet: TSpeciesSheet = null
 ## Complete loops of the animation since the last `setup` or `restart`.
 var loops: int = 0
+## The sheet cell on screen.
+var shown_frame: int = 0
 
 var _time: float = 0.0
 var _cycle: float = 0.0
@@ -36,21 +41,22 @@ func _notification(what: int) -> void:
 func setup(value: TSpeciesSheet, extra_offset: Vector2 = Vector2.ZERO) -> void:
 	sheet = value
 	frame = 0
-	region_enabled = false
+	hframes = 1
+	vframes = 1
 	centered = false
+	region_filter_clip_enabled = true
 	_time = 0.0
 	loops = 0
 	if sheet == null:
 		texture = null
-		hframes = 1
-		vframes = 1
+		region_enabled = false
 		_cycle = 0.0
 	else:
 		texture = sheet.texture
-		hframes = sheet.hframes
-		vframes = sheet.vframes
+		region_enabled = true
 		offset = sheet.feet_offset() + (Vector2.ZERO if sheet.animated else extra_offset)
 		_cycle = maxf(0.001, sheet.cycle_time())
+	_show(0)
 	playing = true
 	sync_shadow()
 
@@ -89,10 +95,10 @@ func visible_center() -> Vector2:
 func _process(delta: float) -> void:
 	_time += delta * speed
 	var shown: int = sheet.frame_at(_time)
-	if shown != frame:
-		frame = shown
+	if shown != shown_frame:
+		_show(shown)
 		if shadow != null:
-			shadow.frame = shown
+			shadow.region_rect = region_rect
 	loops = int(_time / _cycle)
 
 
@@ -100,22 +106,20 @@ func _process(delta: float) -> void:
 func restart() -> void:
 	_time = 0.0
 	loops = 0
-	frame = 0
+	_show(0)
 	sync_shadow()
 
 
-## Stops the animation and keeps the current frame as the whole image (a region), so it can be
-## cropped while fainting.
+## Stops the animation on the current frame (its region can then be cropped while fainting).
 func freeze() -> void:
 	playing = false
-	if is_animated() and not region_enabled:
-		var cell: Rect2 = sheet.frame_rect(frame)
-		frame = 0
-		hframes = 1
-		vframes = 1
-		region_enabled = true
-		region_rect = cell
 	sync_shadow()
+
+
+func _show(index: int) -> void:
+	shown_frame = index
+	if sheet != null:
+		region_rect = sheet.frame_rect(index)
 
 
 ## Makes `shadow` copy this sprite again (after changing texture, region or offset by hand).

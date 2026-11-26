@@ -18,6 +18,7 @@ func copy_from(source: Sprite2D) -> void:
 	frame = source.frame
 	region_enabled = source.region_enabled
 	region_rect = source.region_rect
+	region_filter_clip_enabled = source.region_filter_clip_enabled
 	flip_h = source.flip_h
 	flip_v = source.flip_v
 	visible = texture != null

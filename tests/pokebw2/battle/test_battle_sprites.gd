@@ -157,30 +157,30 @@ func _test_sprite(provider: TBattleSpriteProvider) -> void:
 	holder.add_child(sprite)
 	var sheet: TSpeciesSheet = provider.sheet("Pikachu", false)
 	sprite.setup(sheet)
-	check(not sprite.centered and sprite.hframes == 7 and sprite.vframes == 7 and sprite.frame == 0, "setup lays out the sheet")
+	check(not sprite.centered and sprite.region_enabled and sprite.region_filter_clip_enabled and sprite.shown_frame == 0 and sprite.region_rect == sheet.frame_rect(0), "setup shows the first cell as a region clipped to it")
 	var box: Rect2i = sheet.used
 	check(is_equal_approx(sprite.offset.y + float(box.position.y + box.size.y), 0.0), "feet (bottom of the used box) on the origin")
 	check(is_equal_approx(sprite.offset.x + float(box.position.x) + float(box.size.x) / 2.0, 0.0), "used box centered on the origin")
 	check(sprite.is_processing(), "processes while animating")
-	check(shadow.texture == sprite.texture and shadow.hframes == 7 and shadow.offset == sprite.offset, "shadow copies the sheet")
+	check(shadow.texture == sprite.texture and shadow.region_rect == sprite.region_rect and shadow.region_filter_clip_enabled and shadow.offset == sprite.offset, "shadow copies the sheet")
 	sprite._process(1.0)
-	check_eq(sprite.frame, 10, "one second in, frame 10 as NoomEngine")
-	check_eq(shadow.frame, 10, "shadow follows the frame")
+	check_eq(sprite.shown_frame, 10, "one second in, frame 10 as NoomEngine")
+	check_eq(shadow.region_rect, sheet.frame_rect(10), "shadow follows the frame")
 	sprite._process(5.0)
 	check_eq(sprite.loops, 1, "loops counts full cycles")
 	sprite.restart()
-	check(sprite.frame == 0 and sprite.loops == 0, "restart goes back to the first frame")
+	check(sprite.shown_frame == 0 and sprite.loops == 0, "restart goes back to the first frame")
 	sprite.speed = 2.0
 	sprite._process(0.5)
-	check_eq(sprite.frame, 10, "speed doubles the pace")
+	check_eq(sprite.shown_frame, 10, "speed doubles the pace")
 	sprite.speed = 1.0
 	var cell: Rect2 = sheet.frame_rect(10)
 	sprite.freeze()
 	check(not sprite.playing and not sprite.is_processing(), "freeze stops the animation")
-	check(sprite.region_enabled and sprite.region_rect == cell and sprite.hframes == 1 and sprite.vframes == 1, "freeze keeps the current frame as a region")
+	check(sprite.region_enabled and sprite.region_rect == cell, "freeze keeps the current frame as a region")
 	check(shadow.region_enabled and shadow.region_rect == cell, "shadow keeps the frozen frame")
 	sprite.setup(sheet)
-	check(not sprite.region_enabled and sprite.playing and sprite.is_processing(), "setup again plays from the start")
+	check(sprite.region_rect == sheet.frame_rect(0) and sprite.playing and sprite.is_processing(), "setup again plays from the start")
 	sprite.visible = false
 	check(not sprite.is_processing(), "hidden sprites do not process")
 	sprite.visible = true
@@ -237,7 +237,7 @@ func _test_scene() -> void:
 	scene.presenter.enqueue(_events(["|detailschange|p2a: Charizard|Charizard-Mega-X, M, shiny", "|-mega|p2a: Charizard|Charizard|Charizardite X"]))
 	await process_frame
 	check(far_sprite.texture.resource_path.ends_with("charizardmegax/front_shiny.png"), "mega evolution shows the mega sheet")
-	check_eq(far_sprite.hframes, 37, "mega sheet laid out")
+	check(far_sprite.sheet.hframes == 37 and far_sprite.region_rect == far_sprite.sheet.frame_rect(0), "mega sheet laid out")
 	scene.presenter.enqueue(_events(["|-start|p1a: Pikachu|Dynamax|Gmax"]))
 	await process_frame
 	check(near_sprite.texture.resource_path.ends_with("pikachugmax/back.png"), "Gigantamax shows the -Gmax sheet")
@@ -254,7 +254,7 @@ func _test_scene() -> void:
 	await process_frame
 	check(not far_sprite.is_animated() and far_sprite.texture == scene.sprite_provider.placeholder_front, "species without a sheet shows the silhouette")
 	check(far_sprite.self_modulate != Color.WHITE, "tinted per species")
-	check(far_sprite.visible and not far_sprite.region_enabled and far_sprite.modulate.a == 1.0, "a new Pokémon after a faint is fully shown")
+	check(far_sprite.visible and far_sprite.region_rect == Rect2(Vector2.ZERO, far_sprite.texture.get_size()) and far_sprite.modulate.a == 1.0, "a new Pokémon after a faint is fully shown")
 	viewport.queue_free()
 	await process_frame
 	await process_frame

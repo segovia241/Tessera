@@ -84,7 +84,7 @@ func visible_rect() -> Rect2:
 		return Rect2()
 	var local: Rect2 = sprite.get_rect()
 	var animated: TAnimatedSpeciesSprite = sprite as TAnimatedSpeciesSprite
-	if animated != null and animated.sheet != null and not sprite.region_enabled:
+	if animated != null and animated.sheet != null and animated.playing:
 		local = animated.used_rect()
 	return sprite.get_global_transform() * local
 
