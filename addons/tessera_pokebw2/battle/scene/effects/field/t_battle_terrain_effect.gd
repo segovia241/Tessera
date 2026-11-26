@@ -1,17 +1,19 @@
 class_name TBattleTerrainEffect
 extends TBattleFieldEffect
-## A terrain (Electric, Grassy, Misty, Psychic), made for Tessera since Black 2 / White 2 has none:
-## `terrain.gdshader` lights the ground in perspective (`mode`: 0 a crackling grid, 1 swaying grass,
-## 2 drifting fog, 3 ripples), with a wave that crosses the field and motes rising when it starts.
-## It then stays on the ground at `rest_amount` until the terrain ends.
+## A terrain (Electric, Grassy, Misty, Psychic), made for Tessera since Black 2 / White 2 has none.
+## It does not use the backdrop: every position of the field gets a patch under the Pokémon's feet
+## (an ellipse centred on the slot), drawn by `terrain.gdshader` (`mode`: 0 a crackling grid, 1
+## swaying grass, 2 drifting fog, 3 ripples). Starting flares the patches, sends a ring out from
+## each and raises motes; they then stay at `rest_amount` until the terrain ends.
 
 const SHADER: Shader = preload("res://addons/tessera_pokebw2/battle/scene/effects/field/terrain.gdshader")
 
 @export_range(0, 3) var mode: int = 0
 @export var color_a: Color = Color(1.0, 0.9, 0.3)
 @export var color_b: Color = Color(1.0, 1.0, 0.85)
-## The ground the shader covers, in the layout's coordinates (the top edge is the horizon).
-@export var ground: Rect2 = Rect2(-320.0, 200.0, 1280.0, 320.0)
+## Size of the patch under a near Pokémon, and how much smaller the far ones are.
+@export var patch_size: Vector2 = Vector2(300.0, 120.0)
+@export var far_scale: float = 0.72
 @export var rise_time: float = 0.5
 @export var hold_time: float = 1.1
 @export var settle_time: float = 0.6
@@ -23,9 +25,9 @@ const SHADER: Shader = preload("res://addons/tessera_pokebw2/battle/scene/effect
 @export var mote_speed: float = 70.0
 @export var sound: AudioStream
 
-var _rect: ColorRect = null
+var _patches: Array[ColorRect] = []
 var _material: ShaderMaterial = null
-var _motes: CPUParticles2D = null
+var _motes: Array[CPUParticles2D] = []
 var _clock: float = 0.0
 var _amount: float = 0.0
 var _pulse: float = 0.0
@@ -45,6 +47,14 @@ func pulse() -> float:
 	return _pulse
 
 
+func patch_count() -> int:
+	return _patches.size()
+
+
+func patch_center(index: int) -> Vector2:
+	return _patches[index].position + _patches[index].size * 0.5
+
+
 func setup(play_speed: float) -> void:
 	super.setup(play_speed)
 	var layer: Node2D = Node2D.new()
@@ -55,37 +65,43 @@ func setup(play_speed: float) -> void:
 	_material.set_shader_parameter(&"mode", mode)
 	_material.set_shader_parameter(&"color_a", color_a)
 	_material.set_shader_parameter(&"color_b", color_b)
-	_rect = ColorRect.new()
-	_rect.material = _material
-	_rect.position = ground.position
-	_rect.size = ground.size
-	_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	layer.add_child(_rect)
-	_motes = CPUParticles2D.new()
-	_motes.emitting = false
-	_motes.one_shot = true
-	_motes.amount = maxi(1, mote_count)
-	_motes.lifetime = 1.3
-	_motes.explosiveness = 0.25
-	_motes.speed_scale = speed
-	_motes.texture = TBattleMechanicEffect.radial_texture(PackedFloat32Array([0.0, 0.4, 1.0]), PackedFloat32Array([1.0, 0.7, 0.0]), 16)
-	_motes.material = TBattleMechanicEffect.additive()
-	_motes.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	_motes.emission_rect_extents = Vector2(300.0, 55.0)
-	_motes.position = Vector2(320.0, 280.0)
-	_motes.direction = Vector2(0.0, -1.0)
-	_motes.spread = 18.0
-	_motes.gravity = Vector2.ZERO
-	_motes.initial_velocity_min = mote_speed * 0.5
-	_motes.initial_velocity_max = mote_speed
-	_motes.scale_amount_min = 0.5
-	_motes.scale_amount_max = 1.3
-	_motes.color = mote_color
 	var fade: Gradient = Gradient.new()
 	fade.offsets = PackedFloat32Array([0.0, 0.2, 1.0])
 	fade.colors = PackedColorArray([Color(1.0, 1.0, 1.0, 0.0), Color(1.0, 1.0, 1.0, 1.0), Color(1.0, 1.0, 1.0, 0.0)])
-	_motes.color_ramp = fade
-	add_child(_motes)
+	var dot: Texture2D = TBattleMechanicEffect.radial_texture(PackedFloat32Array([0.0, 0.4, 1.0]), PackedFloat32Array([1.0, 0.7, 0.0]), 16)
+	var slots: Array[TBattleSlot] = _slots()
+	for slot: TBattleSlot in slots:
+		var size: Vector2 = patch_size * (1.0 if slot.near else far_scale)
+		var patch: ColorRect = ColorRect.new()
+		patch.material = _material
+		patch.size = size
+		patch.position = slot.position - size * 0.5
+		patch.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		layer.add_child(patch)
+		_patches.append(patch)
+		var motes: CPUParticles2D = CPUParticles2D.new()
+		motes.emitting = false
+		motes.one_shot = true
+		motes.amount = maxi(1, mote_count / maxi(1, slots.size()))
+		motes.lifetime = 1.3
+		motes.explosiveness = 0.25
+		motes.speed_scale = speed
+		motes.texture = dot
+		motes.material = TBattleMechanicEffect.additive()
+		motes.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+		motes.emission_rect_extents = size * Vector2(0.4, 0.25)
+		motes.position = slot.position
+		motes.direction = Vector2(0.0, -1.0)
+		motes.spread = 18.0
+		motes.gravity = Vector2.ZERO
+		motes.initial_velocity_min = mote_speed * 0.5
+		motes.initial_velocity_max = mote_speed
+		motes.scale_amount_min = 0.5
+		motes.scale_amount_max = 1.3
+		motes.color = mote_color
+		motes.color_ramp = fade
+		add_child(motes)
+		_motes.append(motes)
 
 
 func _process(delta: float) -> void:
@@ -100,8 +116,9 @@ func _process(delta: float) -> void:
 
 func start() -> void:
 	_play_sound(sound)
-	_motes.restart()
-	_motes.emitting = true
+	for motes: CPUParticles2D in _motes:
+		motes.restart()
+		motes.emitting = true
 	var rise: Tween = _tween()
 	rise.set_parallel(true)
 	rise.tween_property(self, "_amount", 1.0, rise_time)

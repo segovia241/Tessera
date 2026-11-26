@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/scene/effects/field/t_battle_terrain_effect.gd" id="1_script"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/battle/scene/effects/field/sfx/grassy_terrain.wav" id="2_se"]
 
 [node name="GrassyTerrain" type="Node2D"]
 script = ExtResource("1_script")
@@ -9,3 +10,4 @@ color_a = Color(0.1, 0.5, 0.15, 1)
 color_b = Color(0.55, 1, 0.4, 1)
 mote_color = Color(0.6, 1, 0.5, 1)
 mote_speed = 45.0
+sound = ExtResource("2_se")

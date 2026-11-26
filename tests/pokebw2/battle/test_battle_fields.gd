@@ -155,6 +155,8 @@ func _test_terrains() -> void:
 	if psychic != null:
 		check(is_equal_approx(psychic.amount(), psychic.rest_amount), "terrains: it stays on the ground, dimmer")
 		check_eq(_children_of("TerrainGround").size(), 1, "terrains: one ground layer")
+		check_eq(psychic.patch_count(), 2, "terrains: one patch per position of the field")
+		check(psychic.patch_center(0).is_equal_approx(scene.slot_for("p2a").position) and psychic.patch_center(1).is_equal_approx(scene.slot_for("p1a").position), "terrains: each patch is centred on a Pokémon's feet, whatever the backdrop is")
 		check(psychic.get_index() > scene.slot_for("p1a").get_index() and _children_of("TerrainGround")[0].get_index() < scene.slot_for("p2a").get_index(), "terrains: the ground is drawn under the Pokémon")
 	for text: String in ["An electric current ran across the battlefield!", "Grass grew to cover the battlefield!", "Mist swirled around the battlefield!", "The battlefield got weird!"]:
 		check(scene.presenter.messages.has(text), "terrains: message shown (%s)" % text)

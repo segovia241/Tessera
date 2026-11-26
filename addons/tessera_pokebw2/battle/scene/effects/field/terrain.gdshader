@@ -31,36 +31,34 @@ float fbm(vec2 p) {
 }
 
 void fragment() {
-	float depth = UV.y;
-	float z = 1.0 / (0.12 + depth);
-	vec2 ground = vec2((UV.x - 0.5) * z * 5.0, z * 3.0);
+	vec2 p = (UV - 0.5) * 2.0;
+	float radius = length(p);
+	vec2 ground = p * 4.0;
 	float value = 0.0;
 	if (mode == 0) {
-		vec2 q = ground + vec2(0.0, clock * 0.7);
+		vec2 q = ground + vec2(0.0, clock * 0.5);
 		vec2 cell = abs(fract(q) - 0.5);
-		float lines = smoothstep(0.07, 0.0, min(cell.x, cell.y));
-		float arc = smoothstep(0.09, 0.0, abs(fract(q.y * 0.5 + noise(vec2(q.x * 3.0, clock * 7.0)) * 0.7) - 0.5));
-		float spark = step(0.8, hash(floor(q) + floor(clock * 10.0)));
+		float lines = smoothstep(0.09, 0.0, min(cell.x, cell.y));
+		float arc = smoothstep(0.1, 0.0, abs(fract(q.y * 0.5 + noise(vec2(q.x * 3.0, clock * 7.0)) * 0.7) - 0.5));
+		float spark = step(0.75, hash(floor(q) + floor(clock * 10.0)));
 		value = lines * (0.55 + 0.45 * spark) + arc * 0.6 * noise(q * 0.7 + clock);
 	} else if (mode == 1) {
 		float sway = sin(clock * 2.2 + ground.y * 2.0) * 0.18;
-		float column = (ground.x + sway) * 3.0 + hash(vec2(floor(ground.y * 4.0), 3.0)) * 3.0;
-		float blade = smoothstep(0.4, 0.0, abs(fract(column) - 0.5)) * step(0.35, hash(floor(vec2(column, ground.y * 4.0))));
+		float column = (ground.x + sway) * 3.0 + hash(vec2(floor(ground.y * 3.0), 3.0)) * 3.0;
+		float blade = smoothstep(0.4, 0.0, abs(fract(column) - 0.5)) * step(0.35, hash(floor(vec2(column, ground.y * 3.0))));
 		value = 0.3 + blade * 0.6 + 0.18 * sin(ground.y * 2.0 - clock * 2.0);
 	} else if (mode == 2) {
-		float fog = fbm(ground * 0.55 + vec2(clock * 0.3, clock * 0.12));
+		float fog = fbm(ground * 0.7 + vec2(clock * 0.3, clock * 0.12));
 		value = smoothstep(0.22, 0.8, fog) * 1.1 + 0.12;
 	} else {
-		float radius = length(vec2(ground.x, ground.y - 5.0));
-		float ripple = pow(0.5 + 0.5 * sin(radius * 3.5 - clock * 4.5), 5.0);
+		float ripple = pow(0.5 + 0.5 * sin(radius * 14.0 - clock * 4.5), 5.0);
 		value = 0.22 + ripple * 0.7 + 0.22 * noise(ground * 1.7 + clock * 0.6);
 	}
 	value = clamp(value, 0.0, 1.2);
-	float ring = smoothstep(0.1, 0.0, abs(length(vec2((UV.x - 0.5) * 2.2, (depth - 0.5) * 2.6)) - wave * 1.8));
-	float far = smoothstep(0.0, 0.22, depth);
-	float sides = smoothstep(0.0, 0.08, UV.x) * smoothstep(1.0, 0.92, UV.x) * smoothstep(1.0, 0.9, depth);
+	float ring = smoothstep(0.12, 0.0, abs(radius - wave));
+	float edge = smoothstep(1.0, 0.55, radius);
 	vec3 tone = mix(color_a.rgb, color_b.rgb, clamp(value, 0.0, 1.0));
-	float light = (value * (amount + pulse * 0.8) + ring * pulse * 1.4) * far * sides;
 	vec3 lit = mix(tone, vec3(1.0), clamp(ring * pulse * 0.6, 0.0, 1.0));
+	float light = (value * (amount + pulse * 0.8) + ring * pulse * 1.4) * edge;
 	COLOR = vec4(lit, clamp(light, 0.0, 0.9));
 }

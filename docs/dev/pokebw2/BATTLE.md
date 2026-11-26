@@ -458,8 +458,9 @@ Ports of NoomEngine's `MegaEvolutionEffect`, `DynamaxEffect` and `MegaCutin`.
 only after the Mega Evolution, every Dynamax phase, the aura and that sprite, stage and layers are
 restored; then a real battle (Rayquaza, Kyogre with the Blue Orb, Groudon with the Red Orb): the
 wish line, no trainer lines for the Primal Reversions, each species' scene and symbol, and the
-form sheets. `scene_lib/capture_mechanic_effects.gd` saves a frame every 12 of all of them (needs
-a display).
+form sheets. `scene_lib/capture_mechanic_effects.gd` plays the sections named after `--` (`mega`,
+`dynamax`, `legends`, `ditto`, `weather`, `rooms`, `terrains`) and saves a frame every 12 (needs a
+display); with no section it lists them and plays nothing.
 
 ### Weather (`effects/bw2/`)
 
@@ -513,24 +514,29 @@ replace each other).
   - Backgrounds: `bw2/bg/*.png`, composed from `res/graphics/btlv_effvm_bg` screens 165, 195 and
     198 (`N.nscr` tile map read 32 tiles wide, `N+1.png` tiles, `N+2.pal` palette whose six banks
     start at bank 8), 256 pixels wide, drawn at 2.5x so they fill the 640-pixel stage.
-  - Sounds: `bw2/sfx/w295_02.ogg` (Trick Room), `w470_wa.ogg` and `w054_01.ogg` (the other two),
-    rendered with NoomEngine's `tools/rpg/nds_sseq.py`.
+  - Sound: `field/sfx/trick_room.wav`, `wonder_room.wav`, `magic_room.wav`, Pokémon Essentials'
+    (`Audio/SE/Anim/PRSFX- <move>.wav` of the user's Essentials base), at the user's request in
+    place of B2W2's `SEQ_SE_W295_02`, `SEQ_SE_W470_WA` and `SEQ_SE_W054_01`.
   - The background is a layer before the first slot, so the Pokémon are drawn over it and stay in
     view. B2W2 hides them in Trick Room and blinks them in the other two; here they stay
     (`hide_pokemon`) and shimmer at `flicker_alpha` while drifting sideways.
   - The moves' camera commands are not run here: the move's own camera track plays before.
 - **Terrains** (`TBattleTerrainEffect`; `electric_terrain.tscn`, `grassy_terrain.tscn`,
-  `misty_terrain.tscn`, `psychic_terrain.tscn`): made for Tessera, B2W2 has none.
-  `terrain.gdshader` draws the ground in perspective on a rectangle from the horizon down
-  (`ground`), by `mode`: a crackling grid, swaying grass, drifting fog, ripples. Starting flares
-  it, sends a wave across the field and raises motes (`CPUParticles2D`); it then stays at
-  `rest_amount` until the terrain ends, when it fades out. A new terrain frees the old one.
+  `misty_terrain.tscn`, `psychic_terrain.tscn`): made for Tessera, B2W2 has none. They do not
+  use the backdrop (it is a placeholder that will be replaced): every slot of the layout gets a
+  patch under the Pokémon's feet, an ellipse of `patch_size` centred on the slot (`far_scale`
+  smaller on the far side), drawn by `terrain.gdshader` by `mode`: a crackling grid, swaying
+  grass, drifting fog, ripples. Starting flares the patches, sends a ring out from each centre and
+  raises motes (`CPUParticles2D`); they then stay at `rest_amount` until the terrain ends, when
+  they fade out. A new terrain frees the old one. Sound: `field/sfx/<terrain>.wav`, Essentials'
+  `PRSFX- <Terrain>.wav`.
 - **Not animated**: Gravity, Mud Sport and Water Sport have B2W2 animations of another kind (3D
   and per-Pokémon particles) that are not ported; they only show their message.
 
 `tests/pokebw2/battle/test_battle_fields.gd` plays them in real battles: order, the fades, that
 the Pokémon stay in view over each room and come back in place, one terrain at a time, its rest
-level and its end. `scene_lib/capture_mechanic_effects.gd -- fields` saves the frames.
+level, its patches and its end. `scene_lib/capture_mechanic_effects.gd -- rooms terrains` saves the
+frames.
 
 ### Flow
 

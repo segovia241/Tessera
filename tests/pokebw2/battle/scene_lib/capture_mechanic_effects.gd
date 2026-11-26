@@ -1,12 +1,13 @@
 extends SceneTree
-## Renders the Mega Evolution and Dynamax transitions (scripted fixtures), and Mega Rayquaza and the
-## Primal Reversions of Kyogre and Groudon (a real battle), to PNG files, one every `STEP` frames at
-## normal speed (needs a display). With `weather` or `fields` as an argument it plays only the four
-## weathers, or the rooms and terrains:
-## godot --path . -s res://tests/pokebw2/battle/scene_lib/capture_mechanic_effects.gd -- <output dir>
+## Plays battle effects at normal speed and saves a PNG every `STEP` frames (needs a display). It
+## plays only the sections named after `--`: mega, dynamax, legends (Mega Rayquaza and the Primal
+## Reversions), ditto, weather, rooms, terrains. With none it lists them and quits.
+## godot --path . -s res://tests/pokebw2/battle/scene_lib/capture_mechanic_effects.gd -- rooms terrains
+## The frames go to `~/.cache/tessera_tests/mechanic_captures`, or to `out=<dir>`.
 
 const FIXTURES: String = "res://tests/pokebw2/battle/fixtures/scene/"
 const STEP: int = 12
+const SECTIONS: PackedStringArray = ["mega", "dynamax", "legends", "ditto", "weather", "rooms", "terrains"]
 const LEGENDS_TEAM: String = "Rayquaza||LifeOrb|AirLock|dragondance,extremespeed,earthquake,dragonascent||85,85,85,85,85,85||||100|]Kyogre||BlueOrb|Drizzle|calmmind,icebeam,thunder,surf||85,85,85,85,85,85||||100|]Groudon||RedOrb|Drought|swordsdance,stoneedge,rockpolish,earthquake||85,85,85,85,85,85||||100|"
 const WALL_TEAM: String = "Blissey||Leftovers|NaturalCure|softboiled,protect,healbell,lightscreen||85,85,85,85,85,85||||1|"
 const LEGENDS_CHOICES: PackedStringArray = ["move 1 mega", "switch 2", "switch 3"]
@@ -18,8 +19,10 @@ var viewport: SubViewport
 
 
 func _initialize() -> void:
-	var args: PackedStringArray = OS.get_cmdline_user_args()
-	out_dir = args[0] if not args.is_empty() and args[0] != "weather" and args[0] != "fields" else OS.get_environment("HOME").path_join(".cache/tessera_tests/mechanic_captures")
+	out_dir = OS.get_environment("HOME").path_join(".cache/tessera_tests/mechanic_captures")
+	for arg: String in OS.get_cmdline_user_args():
+		if arg.begins_with("out="):
+			out_dir = arg.substr(4)
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	TLocale.user_path = OS.get_environment("HOME").path_join(".cache/tessera_tests/locale/tessera_locale.cfg")
 	TLocale.set_locale("en")
@@ -29,42 +32,55 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	for entry: Array in [["mech_mega_abomasite", "mega", "move 1 mega", 1], ["mech_dynamax_gen8", "dynamax", "move 1 dynamax", 3]]:
-		var scene: TBattleScene = _fresh()
-		scene.presenter.speed = 0.0
-		var client: TSceneScriptClient = TSceneScriptClient.from_fixture(FIXTURES + String(entry[0]) + ".scene.json", "p1")
-		scene.bind(client)
-		client.start()
-		var driver: TSceneDriver = TSceneDriver.new(self, scene)
-		await driver.settle()
-		driver.perform("default")
-		await driver.settle()
-		scene.presenter.speed = 1.0
-		var frame: int = 0
-		var choices: int = 0
-		var turns: int = int(entry[3])
-		while choices <= turns and not scene.ended and frame < 6000:
-			if scene.is_choosing() and not scene.presenter.is_busy():
-				if choices < turns:
-					driver.perform(String(entry[2]) if choices == 0 else "move 1")
-				choices += 1
-			await process_frame
-			frame += 1
-			if frame % STEP == 0:
-				_shot("%s-%04d" % [String(entry[1]), frame])
-	var only: PackedStringArray = OS.get_cmdline_user_args()
-	if only.has("weather") or only.has("fields"):
-		if only.has("weather"):
-			await _cast("weather", "raindance,sunnyday,sandstorm,hail")
-		if only.has("fields"):
-			await _cast("rooms", "trickroom,wonderroom,magicroom,gravity")
-			await _cast("terrains", "electricterrain,grassyterrain,mistyterrain,psychicterrain")
-		quit()
-		return
-	await _legends()
-	await _ditto("limber", "ditto-move")
-	await _ditto("imposter", "ditto-imposter")
+	var asked: PackedStringArray = OS.get_cmdline_user_args()
+	var played: bool = false
+	for section: String in SECTIONS:
+		if not asked.has(section):
+			continue
+		played = true
+		match section:
+			"mega":
+				await _fixture("mech_mega_abomasite", "mega", "move 1 mega", 1)
+			"dynamax":
+				await _fixture("mech_dynamax_gen8", "dynamax", "move 1 dynamax", 3)
+			"legends":
+				await _legends()
+			"ditto":
+				await _ditto("limber", "ditto-move")
+				await _ditto("imposter", "ditto-imposter")
+			"weather":
+				await _cast("weather", "raindance,sunnyday,sandstorm,hail")
+			"rooms":
+				await _cast("rooms", "trickroom,wonderroom,magicroom,gravity")
+			"terrains":
+				await _cast("terrains", "electricterrain,grassyterrain,mistyterrain,psychicterrain")
+	if not played:
+		print("Name what to play: ", ", ".join(SECTIONS))
 	quit()
+
+
+func _fixture(fixture: String, tag: String, first_choice: String, turns: int) -> void:
+	var scene: TBattleScene = _fresh()
+	scene.presenter.speed = 0.0
+	var client: TSceneScriptClient = TSceneScriptClient.from_fixture(FIXTURES + fixture + ".scene.json", "p1")
+	scene.bind(client)
+	client.start()
+	var driver: TSceneDriver = TSceneDriver.new(self, scene)
+	await driver.settle()
+	driver.perform("default")
+	await driver.settle()
+	scene.presenter.speed = 1.0
+	var frame: int = 0
+	var choices: int = 0
+	while choices <= turns and not scene.ended and frame < 6000:
+		if scene.is_choosing() and not scene.presenter.is_busy():
+			if choices < turns:
+				driver.perform(first_choice if choices == 0 else "move 1")
+			choices += 1
+		await process_frame
+		frame += 1
+		if frame % STEP == 0:
+			_shot("%s-%04d" % [tag, frame])
 
 
 ## One Pokémon uses its four moves, one per turn, against a wall.

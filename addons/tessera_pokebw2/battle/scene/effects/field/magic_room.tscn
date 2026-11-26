@@ -1,9 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/scene/effects/field/t_battle_room_effect.gd" id="1_script"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/battle/scene/effects/field/sfx/magic_room.wav" id="3_se"]
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/effects/bw2/bg/magic_room.png" id="2_bg"]
-[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/battle/scene/effects/bw2/sfx/w470_wa.ogg" id="3_se"]
-[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/battle/scene/effects/bw2/sfx/w054_01.ogg" id="4_se"]
 
 [node name="MagicRoom" type="Node2D"]
 script = ExtResource("1_script")
@@ -13,4 +12,4 @@ scroll_pixels = 16.0
 scroll_frames = 80
 flicker_frames = 40
 drift = 16.0
-sounds = Array[AudioStream]([ExtResource("3_se"), ExtResource("4_se")])
+sounds = Array[AudioStream]([ExtResource("3_se")])
