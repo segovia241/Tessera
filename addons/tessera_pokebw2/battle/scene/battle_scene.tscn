@@ -22,23 +22,23 @@
 [ext_resource type="JSON" path="res://addons/tessera_pokebw2/battle/camera/camera_tracks.json" id="20_camera_tr"]
 
 [sub_resource type="Gradient" id="Gradient_1"]
-offsets = PackedFloat32Array(0, 0.7, 1)
-colors = PackedColorArray(0.55, 0.68, 0.82, 1, 0.78, 0.85, 0.9, 1, 0.88, 0.9, 0.88, 1)
+offsets = PackedFloat32Array(0, 0.375, 0.8125, 1)
+colors = PackedColorArray(0.55, 0.68, 0.82, 1, 0.55, 0.68, 0.82, 1, 0.78, 0.85, 0.9, 1, 0.88, 0.9, 0.88, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_2"]
 gradient = SubResource("Gradient_1")
-width = 640
-height = 200
+width = 1280
+height = 320
 fill_to = Vector2(0, 1)
 
 [sub_resource type="Gradient" id="Gradient_3"]
-offsets = PackedFloat32Array(0, 1)
-colors = PackedColorArray(0.62, 0.7, 0.55, 1, 0.45, 0.55, 0.42, 1)
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.62, 0.7, 0.55, 1, 0.45, 0.55, 0.42, 1, 0.45, 0.55, 0.42, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_4"]
 gradient = SubResource("Gradient_3")
-width = 640
-height = 160
+width = 1280
+height = 320
 fill_to = Vector2(0, 1)
 
 [sub_resource type="Gradient" id="Gradient_5"]
@@ -87,11 +87,12 @@ style = ExtResource("7_battle_sty")
 [node name="Stage" type="Node2D" parent="."]
 
 [node name="Sky" type="Sprite2D" parent="Stage"]
+position = Vector2(-320, -120)
 texture = SubResource("GradientTexture2D_2")
 centered = false
 
 [node name="Ground" type="Sprite2D" parent="Stage"]
-position = Vector2(0, 200)
+position = Vector2(-320, 200)
 texture = SubResource("GradientTexture2D_4")
 centered = false
 
@@ -333,5 +334,6 @@ script = ExtResource("3_t_battle_e")
 [node name="Camera" type="Node" parent="." node_paths=PackedStringArray("stage")]
 script = ExtResource("18_camera")
 stage = NodePath("../Stage")
+bounds = Rect2(-320, -120, 1280, 640)
 shots = ExtResource("19_camera_sh")
 tracks = ExtResource("20_camera_tr")

@@ -29,6 +29,10 @@ const IDLE_EFFECTS: PackedStringArray = ["idle_0", "idle_1", "idle_2", "idle_3",
 const KEEP_GAUGES: PackedStringArray = ["transform", "mirrormove", "naturepower"]
 
 @export var stage: Node2D
+## The stage area its art covers (backdrop and ground, stage coordinates). The view never shows
+## beyond it: B2W2's preset shots, the command framing and the idle wanders all fit in the
+## default art; moves whose own camera moves go further are held at its edge. Empty: no limit.
+@export var bounds: Rect2 = Rect2()
 @export var shots: TBattleCameraShots
 @export var tracks: JSON
 @export var enabled: bool = true
@@ -638,8 +642,15 @@ func _apply() -> void:
 	var value: Vector3 = mover.state()
 	var zoom: float = maxf(value.z, 0.01)
 	var shake: Vector2 = _shake_x * mover.shake_offset.x + _shake_y * mover.shake_offset.y
+	var screen: Vector2 = TBattleCameraRig.STAGE_CENTER * 2.0
+	if bounds.has_area():
+		zoom = maxf(zoom, maxf(screen.x / bounds.size.x, screen.y / bounds.size.y))
+	var at: Vector2 = TBattleCameraRig.STAGE_CENTER - Vector2(value.x, value.y) * zoom - shake
+	if bounds.has_area():
+		at.x = clampf(at.x, screen.x - bounds.end.x * zoom, -bounds.position.x * zoom)
+		at.y = clampf(at.y, screen.y - bounds.end.y * zoom, -bounds.position.y * zoom)
 	stage.scale = Vector2(zoom, zoom)
-	stage.position = TBattleCameraRig.STAGE_CENTER - Vector2(value.x, value.y) * zoom - shake
+	stage.position = at
 	for i: int in _slots.size():
 		var slot: TBattleSlot = _slots[i]
 		var side_scale: float = _side_scale[0] if slot.near else _side_scale[1]

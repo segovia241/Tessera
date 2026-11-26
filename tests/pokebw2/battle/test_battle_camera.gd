@@ -105,6 +105,7 @@ func run() -> void:
 	_test_resolver()
 	_test_data()
 	await _test_editor_framing()
+	await _test_backdrop_coverage()
 	await _test_work_up_singles()
 	await _test_doubles_growl()
 	await _test_fallback_and_faint_rules()
@@ -313,6 +314,52 @@ func _test_editor_framing() -> void:
 	check(scene.camera != null and scene.camera.stage == stage, "the camera moves the Stage node")
 	check(not scene.get_node("Hud").is_ancestor_of(stage) and not stage.is_ancestor_of(scene.get_node("Hud")), "the HUD is not under the stage")
 	scene.free()
+
+
+func _visible(frame: TBattleCameraFrame) -> Rect2:
+	return Rect2(frame.focus - Vector2(320.0, 180.0) / frame.zoom, Vector2(640.0, 360.0) / frame.zoom)
+
+
+func _covers(outer: Rect2, inner: Rect2) -> bool:
+	return outer.grow(0.01).encloses(inner)
+
+
+func _test_backdrop_coverage() -> void:
+	var viewport: SubViewport = SubViewport.new()
+	viewport.size = Vector2i(640, 360)
+	root.add_child(viewport)
+	var scene: TBattleScene = packed.instantiate() as TBattleScene
+	viewport.add_child(scene)
+	await process_frame
+	var art: Rect2 = Rect2()
+	for name: String in ["Sky", "Ground"]:
+		var sprite: Sprite2D = scene.get_node("Stage/" + name) as Sprite2D
+		var rect: Rect2 = Rect2(sprite.position, sprite.texture.get_size() * sprite.scale)
+		art = rect if not art.has_area() else art.merge(rect)
+	var camera: TBattleCamera = scene.camera
+	check(_covers(art, camera.bounds), "the camera bounds are covered by the backdrop and ground")
+	var data: Dictionary = (load(CAMERA_DIR + "camera_tracks.json") as JSON).data
+	var effects: Dictionary = data["effects"]
+	for layout: TBattleLayout in scene.layouts:
+		camera.setup(layout)
+		var size: String = "singles" if layout.per_side <= 1 else "doubles"
+		var names: Array[StringName] = TBattleCameraRig.SINGLES_SHOTS if layout.per_side <= 1 else TBattleCameraRig.DOUBLES_SHOTS
+		for shot: StringName in names:
+			var frame: TBattleCameraFrame = camera.frame(shot)
+			check(_covers(camera.bounds, _visible(frame)), "%s %s: the screen is covered by the backdrop" % [size, shot])
+		for key: String in effects:
+			for op: Array in (effects[key] as Dictionary)["ops"]:
+				if str(op[0]) == "m" and int(op[1]) == 1:
+					var frame: TBattleCameraFrame = camera.rig.frame_for(Vector3(op[2], op[3], op[4]), Vector3(op[5], op[6], op[7]))
+					check(_covers(camera.bounds, _visible(frame)), "%s %s: the screen is covered by the backdrop" % [size, key])
+		camera.mover.cut(Vector3(-3000.0, 2500.0, 0.2))
+		camera.step_ticks(1)
+		var stage: Node2D = camera.stage
+		var seen: Rect2 = Rect2(-stage.position / stage.scale.x, Vector2(640.0, 360.0) / stage.scale.x)
+		check(_covers(camera.bounds, seen), "%s: a camera move beyond the art is held at its edge" % size)
+		camera.setup(layout)
+	viewport.queue_free()
+	await process_frame
 
 
 func _test_work_up_singles() -> void:
