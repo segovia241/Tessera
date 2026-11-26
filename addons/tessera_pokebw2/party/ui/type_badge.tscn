@@ -1,16 +1,17 @@
 [gd_scene format=3]
 
-[ext_resource type="Theme" path="res://addons/tessera_pokebw2/party/ui/bw2_theme.tres" id="1"]
+[ext_resource type="Theme" path="res://addons/tessera_pokebw2/party/ui/party_theme.tres" id="1"]
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/party/ui/t_pokemon_badge.gd" id="2"]
 [ext_resource type="Resource" path="res://addons/tessera_pokebw2/party/ui/type_icons.tres" id="3"]
-[ext_resource type="ShaderMaterial" path="res://addons/tessera_pokebw2/party/ui/text_light.tres" id="4"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_green_small.ttf" id="4"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.25, 0.25, 0.3, 1)
 anti_aliasing = false
 
 [node name="Badge" type="Control" node_paths=PackedStringArray("texture_rect", "fallback", "fallback_label")]
@@ -18,8 +19,8 @@ layout_mode = 0
 offset_left = 0.0
 offset_top = 0.0
 offset_right = 32.0
-offset_bottom = 16.0
-custom_minimum_size = Vector2(32, 16)
+offset_bottom = 12.0
+custom_minimum_size = Vector2(32, 12)
 mouse_filter = 2
 theme = ExtResource("1")
 script = ExtResource("2")
@@ -34,15 +35,15 @@ layout_mode = 0
 offset_left = 0.0
 offset_top = 0.0
 offset_right = 32.0
-offset_bottom = 16.0
+offset_bottom = 12.0
 mouse_filter = 2
 
 [node name="Fallback" type="Panel" parent="."]
 layout_mode = 0
 offset_left = 0.0
-offset_top = 1.0
+offset_top = 0.0
 offset_right = 32.0
-offset_bottom = 15.0
+offset_bottom = 12.0
 visible = false
 mouse_filter = 2
 clip_contents = true
@@ -51,10 +52,18 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_1")
 [node name="Label" type="Label" parent="Fallback"]
 layout_mode = 0
 offset_left = 1.0
-offset_top = -1.0
-offset_right = 31.0
-offset_bottom = 15.0
-material = ExtResource("4")
+offset_top = 0.0
+offset_right = 61.0
+offset_bottom = 24.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.2, 0.2, 0.26, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 18
+theme_override_fonts/font = ExtResource("4")
 auto_translate_mode = 2
 horizontal_alignment = 1
+vertical_alignment = 1
 clip_text = true

@@ -34,10 +34,11 @@ enum State { NORMAL, SELECTED, MARKED, MARKED_SELECTED }
 @export var status_icons: TPartyTextureSet
 @export var item_texture: Texture2D
 @export var mail_texture: Texture2D
-@export var male_material: Material
-@export var female_material: Material
-## Text before the level number. In the small B2W2 font the glyph "L" is "Lv.".
-@export var level_prefix: String = "L"
+## Color of the gender symbol.
+@export var male_color: Color = Color8(0, 204, 255)
+@export var female_color: Color = Color8(255, 77, 90)
+## Translation key of the level, with `{level}`.
+@export var level_key: String = "PARTY_LEVEL"
 ## Translation key of the HP numbers, with `{hp}` and `{max}`.
 @export var hp_key: String = "PARTY_HP"
 @export var hp_fill_width: float = 48.0
@@ -130,13 +131,13 @@ func _fill(value: TPokemon) -> void:
 		var symbol: String = ""
 		if not value.egg and value.gender == "M":
 			symbol = "♂"
-			gender_label.material = male_material
+			gender_label.add_theme_color_override(&"font_color", male_color)
 		elif not value.egg and value.gender == "F":
 			symbol = "♀"
-			gender_label.material = female_material
+			gender_label.add_theme_color_override(&"font_color", female_color)
 		gender_label.text = symbol
 	if level_label != null:
-		level_label.text = "" if value.egg or not key.is_empty() else "%s%d" % [level_prefix, value.level]
+		level_label.text = "" if value.egg or not key.is_empty() else tr(level_key).format({"level": value.level})
 	if hp_label != null:
 		hp_label.text = "" if value.egg else tr(hp_key).format({"hp": left, "max": top})
 	if hp_bar != null:

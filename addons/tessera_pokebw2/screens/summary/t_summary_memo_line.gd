@@ -14,11 +14,18 @@ extends Control
 @export var hide_when_empty: bool = true
 ## Hide the line for a Pokémon hatched from an egg.
 @export var hide_when_hatched: bool = false
+## Color of the value; transparent keeps the one the label has in the scene.
+@export var value_color: Color = Color(0, 0, 0, 0)
 @export var prefix_label: Label
 @export var value_label: Label
 @export var suffix_label: Label
 
 var value_text: String = ""
+
+
+func _ready() -> void:
+	if value_label != null and value_color.a > 0.0:
+		value_label.add_theme_color_override(&"font_color", value_color)
 
 
 func show_pokemon(pokemon: TPokemon) -> void:

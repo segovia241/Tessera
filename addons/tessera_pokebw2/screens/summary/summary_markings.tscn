@@ -2,86 +2,97 @@
 
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/summary/t_summary_markings.gd" id="1"]
 [ext_resource type="Resource" path="res://addons/tessera_pokebw2/party/ui/marking_icons.tres" id="2"]
-[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/markings/circle_off.png" id="3"]
-[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/markings/triangle_off.png" id="4"]
-[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/markings/square_off.png" id="5"]
-[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/markings/heart_off.png" id="6"]
-[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/markings/star_off.png" id="7"]
-[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/markings/diamond_off.png" id="8"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/markings_band.png" id="3"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/markings/circle_off.png" id="4"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/markings/triangle_off.png" id="5"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/markings/square_off.png" id="6"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/markings/heart_off.png" id="7"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/markings/star_off.png" id="8"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/markings/diamond_off.png" id="9"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(0, 0, 0, 0)
+anti_aliasing = false
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.184, 0.659, 0.941, 1)
+border_color = Color(0.95, 0.1, 0.1, 1)
 
 [node name="SummaryMarkings" type="Control" node_paths=PackedStringArray("buttons", "cursor")]
 layout_mode = 0
 offset_left = 0.0
 offset_top = 0.0
-offset_right = 10.0
-offset_bottom = 62.0
+offset_right = 88.0
+offset_bottom = 16.0
 mouse_filter = 2
 script = ExtResource("1")
 buttons = [NodePath("Mark0"), NodePath("Mark1"), NodePath("Mark2"), NodePath("Mark3"), NodePath("Mark4"), NodePath("Mark5")]
 icons = ExtResource("2")
 cursor = NodePath("Cursor")
 
+[node name="Band" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 88.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("3")
+
 [node name="Mark0" type="TextureButton" parent="."]
 layout_mode = 0
-offset_left = 1.0
-offset_top = 1.0
-offset_right = 9.0
-offset_bottom = 9.0
-focus_mode = 0
-texture_normal = ExtResource("3")
-
-[node name="Mark1" type="TextureButton" parent="."]
-layout_mode = 0
-offset_left = 1.0
-offset_top = 11.0
-offset_right = 9.0
-offset_bottom = 19.0
+offset_left = 15.0
+offset_top = 6.0
+offset_right = 23.0
+offset_bottom = 14.0
 focus_mode = 0
 texture_normal = ExtResource("4")
 
-[node name="Mark2" type="TextureButton" parent="."]
+[node name="Mark1" type="TextureButton" parent="."]
 layout_mode = 0
-offset_left = 1.0
-offset_top = 21.0
-offset_right = 9.0
-offset_bottom = 29.0
+offset_left = 26.0
+offset_top = 6.0
+offset_right = 34.0
+offset_bottom = 14.0
 focus_mode = 0
 texture_normal = ExtResource("5")
 
-[node name="Mark3" type="TextureButton" parent="."]
+[node name="Mark2" type="TextureButton" parent="."]
 layout_mode = 0
-offset_left = 1.0
-offset_top = 31.0
-offset_right = 9.0
-offset_bottom = 39.0
+offset_left = 37.0
+offset_top = 6.0
+offset_right = 45.0
+offset_bottom = 14.0
 focus_mode = 0
 texture_normal = ExtResource("6")
 
-[node name="Mark4" type="TextureButton" parent="."]
+[node name="Mark3" type="TextureButton" parent="."]
 layout_mode = 0
-offset_left = 1.0
-offset_top = 41.0
-offset_right = 9.0
-offset_bottom = 49.0
+offset_left = 48.0
+offset_top = 6.0
+offset_right = 56.0
+offset_bottom = 14.0
 focus_mode = 0
 texture_normal = ExtResource("7")
 
-[node name="Mark5" type="TextureButton" parent="."]
+[node name="Mark4" type="TextureButton" parent="."]
 layout_mode = 0
-offset_left = 1.0
-offset_top = 51.0
-offset_right = 9.0
-offset_bottom = 59.0
+offset_left = 59.0
+offset_top = 6.0
+offset_right = 67.0
+offset_bottom = 14.0
 focus_mode = 0
 texture_normal = ExtResource("8")
+
+[node name="Mark5" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 6.0
+offset_right = 78.0
+offset_bottom = 14.0
+focus_mode = 0
+texture_normal = ExtResource("9")
 
 [node name="Cursor" type="Panel" parent="."]
 layout_mode = 0
@@ -89,6 +100,6 @@ offset_left = 0.0
 offset_top = 0.0
 offset_right = 10.0
 offset_bottom = 10.0
-visible = false
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+visible = false

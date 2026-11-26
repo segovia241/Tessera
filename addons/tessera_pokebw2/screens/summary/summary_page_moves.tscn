@@ -1,35 +1,26 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/summary/summary_move_slot.tscn" id="1"]
-[ext_resource type="Theme" path="res://addons/tessera_pokebw2/party/ui/bw2_theme.tres" id="2"]
+[ext_resource type="Theme" path="res://addons/tessera_pokebw2/party/ui/party_theme.tres" id="2"]
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/summary/t_summary_page_moves.gd" id="3"]
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/summary/t_summary_move_detail.gd" id="4"]
 [ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/party/ui/category_badge.tscn" id="5"]
-[ext_resource type="ShaderMaterial" path="res://addons/tessera_pokebw2/party/ui/text_label.tres" id="6"]
-[ext_resource type="ShaderMaterial" path="res://addons/tessera_pokebw2/party/ui/text_dark.tres" id="7"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
-bg_color = Color(0.949, 0.961, 0.973, 1)
+bg_color = Color(0.96, 0.96, 0.96, 0.92)
+anti_aliasing = false
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.765, 0.8, 0.839, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
-bg_color = Color(0.949, 0.961, 0.973, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.765, 0.8, 0.839, 1)
+border_color = Color(0.3, 0.3, 0.36, 1)
 
 [node name="Page" type="Control" node_paths=PackedStringArray("parts", "list", "detail")]
 layout_mode = 0
 offset_left = 0.0
 offset_top = 0.0
-offset_right = 304.0
-offset_bottom = 118.0
+offset_right = 224.0
+offset_bottom = 140.0
 mouse_filter = 2
 theme = ExtResource("2")
 script = ExtResource("3")
@@ -38,42 +29,33 @@ parts = []
 enter_key = "SUMMARY_BUTTON_MOVES"
 extra_key = "SUMMARY_BUTTON_REORDER"
 slot_scene = ExtResource("1")
-list = NodePath("Left/List")
+list = NodePath("List")
 detail = NodePath("Detail")
 
-[node name="Left" type="Panel" parent="."]
+[node name="List" type="VBoxContainer" parent="."]
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 156.0
-offset_bottom = 118.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_1")
-
-[node name="List" type="VBoxContainer" parent="Left"]
-layout_mode = 0
-offset_left = 4.0
+offset_left = 2.0
 offset_top = 4.0
-offset_right = 152.0
-offset_bottom = 90.0
+offset_right = 98.0
+offset_bottom = 114.0
 mouse_filter = 2
 theme_override_constants/separation = 2
 
-[node name="Right" type="Panel" parent="."]
+[node name="Panel" type="Panel" parent="."]
 layout_mode = 0
-offset_left = 160.0
-offset_top = 0.0
-offset_right = 304.0
-offset_bottom = 118.0
+offset_left = 101.0
+offset_top = 4.0
+offset_right = 223.0
+offset_bottom = 136.0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
 
 [node name="Detail" type="Control" parent="." node_paths=PackedStringArray("category_badge", "power_label", "accuracy_label", "description_label")]
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 304.0
-offset_bottom = 118.0
+offset_left = 101.0
+offset_top = 4.0
+offset_right = 223.0
+offset_bottom = 136.0
 mouse_filter = 2
 script = ExtResource("4")
 category_badge = NodePath("Category")
@@ -84,58 +66,102 @@ description_label = NodePath("Description")
 [node name="Category" parent="Detail" instance=ExtResource("5")]
 layout_mode = 0
 offset_left = 4.0
-offset_top = 97.0
-offset_right = 36.0
-offset_bottom = 113.0
+offset_top = 3.0
+offset_right = 32.0
+offset_bottom = 17.0
 
 [node name="PowerName" type="Label" parent="Detail"]
 layout_mode = 0
-offset_left = 40.0
-offset_top = 97.0
-offset_right = 70.0
-offset_bottom = 113.0
-material = ExtResource("6")
+offset_left = 36.0
+offset_top = 2.0
+offset_right = 84.0
+offset_bottom = 34.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.05, 0.2, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.78, 0.78, 0.8, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 26
 text = "SUMMARY_POWER"
+clip_text = true
+vertical_alignment = 1
 
 [node name="Power" type="Label" parent="Detail"]
 layout_mode = 0
-offset_left = 68.0
-offset_top = 97.0
-offset_right = 92.0
-offset_bottom = 113.0
-material = ExtResource("7")
+offset_left = 58.0
+offset_top = 2.0
+offset_right = 94.0
+offset_bottom = 34.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.29, 0.29, 0.32, 1)
+theme_override_colors/font_shadow_color = Color(0.78, 0.78, 0.8, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 26
 text = "-"
 auto_translate_mode = 2
 horizontal_alignment = 2
-clip_text = true
+vertical_alignment = 1
 
 [node name="AccuracyName" type="Label" parent="Detail"]
 layout_mode = 0
-offset_left = 98.0
-offset_top = 97.0
-offset_right = 130.0
-offset_bottom = 113.0
-material = ExtResource("6")
+offset_left = 79.0
+offset_top = 2.0
+offset_right = 127.0
+offset_bottom = 34.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.05, 0.2, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.78, 0.78, 0.8, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 26
 text = "SUMMARY_ACCURACY"
+clip_text = true
+vertical_alignment = 1
 
 [node name="Accuracy" type="Label" parent="Detail"]
 layout_mode = 0
-offset_left = 128.0
-offset_top = 97.0
-offset_right = 152.0
-offset_bottom = 113.0
-material = ExtResource("7")
+offset_left = 100.0
+offset_top = 2.0
+offset_right = 136.0
+offset_bottom = 34.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.29, 0.29, 0.32, 1)
+theme_override_colors/font_shadow_color = Color(0.78, 0.78, 0.8, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 26
 text = "-"
 auto_translate_mode = 2
 horizontal_alignment = 2
-clip_text = true
+vertical_alignment = 1
+
+[node name="Line" type="ColorRect" parent="Detail"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 19.0
+offset_right = 119.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0.765, 0.78, 0.8, 1)
 
 [node name="Description" type="Label" parent="Detail"]
 layout_mode = 0
-offset_left = 165.0
-offset_top = 3.0
-offset_right = 300.0
-offset_bottom = 115.0
-material = ExtResource("7")
+offset_left = 5.0
+offset_top = 21.0
+offset_right = 231.0
+offset_bottom = 237.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.29, 0.29, 0.32, 1)
+theme_override_colors/font_shadow_color = Color(0.78, 0.78, 0.8, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 26
 auto_translate_mode = 2
+vertical_alignment = 0
 autowrap_mode = 3

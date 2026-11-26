@@ -1,197 +1,208 @@
 [gd_scene format=3]
 
-[ext_resource type="Theme" path="res://addons/tessera_pokebw2/party/ui/bw2_theme.tres" id="1"]
-[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/summary/t_summary_page_stats.gd" id="2"]
-[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/summary/t_summary_hexagon.gd" id="3"]
-[ext_resource type="ShaderMaterial" path="res://addons/tessera_pokebw2/party/ui/text_light.tres" id="4"]
-[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/summary/summary_stat.tscn" id="5"]
-[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/summary/summary_picture.tscn" id="6"]
-[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/summary/summary_row.tscn" id="7"]
-[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/summary/summary_bar.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/summary/summary_move_slot.tscn" id="1"]
+[ext_resource type="Theme" path="res://addons/tessera_pokebw2/party/ui/party_theme.tres" id="2"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/summary/t_summary_page_moves.gd" id="3"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/summary/summary_stat.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/summary/summary_hp_bar.tscn" id="5"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/ability_header.png" id="6"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/ability_body.png" id="7"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/summary/t_summary_row.gd" id="8"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
-bg_color = Color(0.949, 0.961, 0.973, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.765, 0.8, 0.839, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
-bg_color = Color(0.949, 0.961, 0.973, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.765, 0.8, 0.839, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
-bg_color = Color(0.949, 0.961, 0.973, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.765, 0.8, 0.839, 1)
-
-[node name="Page" type="Control" node_paths=PackedStringArray("parts", "hexagon", "stats", "view_label", "view_button")]
+[node name="Page" type="Control" node_paths=PackedStringArray("parts", "list")]
 layout_mode = 0
 offset_left = 0.0
 offset_top = 0.0
-offset_right = 304.0
-offset_bottom = 118.0
+offset_right = 224.0
+offset_bottom = 140.0
 mouse_filter = 2
-theme = ExtResource("1")
-script = ExtResource("2")
-title_key = "SUMMARY_PAGE_STATS"
-parts = [NodePath("Right/Picture"), NodePath("Right/Experience"), NodePath("Right/Next"), NodePath("Right/ExpBar")]
-extra_key = "SUMMARY_BUTTON_VIEW"
-hexagon = NodePath("Chart/Hexagon")
-stats = [NodePath("Middle/Hp"), NodePath("Middle/Atk"), NodePath("Middle/Def"), NodePath("Middle/Spa"), NodePath("Middle/Spd"), NodePath("Middle/Spe")]
-view_label = NodePath("Middle/View")
-view_button = NodePath("Middle/ViewButton")
-
-[node name="Chart" type="Panel" parent="."]
-layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 52.0
-offset_bottom = 118.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_1")
-
-[node name="Hexagon" type="Control" parent="Chart"]
-layout_mode = 0
-offset_left = 2.0
-offset_top = 30.0
-offset_right = 50.0
-offset_bottom = 88.0
-mouse_filter = 2
+theme = ExtResource("2")
 script = ExtResource("3")
-radius = 23.0
+title_key = "SUMMARY_PAGE_STATS"
+parts = [NodePath("Stats/Hp"), NodePath("Stats/Atk"), NodePath("Stats/Def"), NodePath("Stats/Spa"), NodePath("Stats/Spd"), NodePath("Stats/Spe"), NodePath("Stats/HpBar"), NodePath("Ability/Name"), NodePath("Ability/Description")]
+enter_key = "SUMMARY_BUTTON_MOVES"
+extra_key = "SUMMARY_BUTTON_REORDER"
+slot_scene = ExtResource("1")
+list = NodePath("Moves")
 
-[node name="Middle" type="Panel" parent="."]
+[node name="Stats" type="Control" parent="."]
 layout_mode = 0
-offset_left = 56.0
-offset_top = 0.0
-offset_right = 192.0
-offset_bottom = 118.0
+offset_left = 0.0
+offset_top = 2.0
+offset_right = 124.0
+offset_bottom = 106.0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_2")
 
-[node name="ViewButton" type="TextureButton" parent="Middle"]
+[node name="BarBack" type="ColorRect" parent="Stats"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 16.0
+offset_right = 124.0
+offset_bottom = 24.0
+mouse_filter = 2
+color = Color(0.106, 0.106, 0.169, 1)
+
+[node name="Hp" parent="Stats" instance=ExtResource("4")]
 layout_mode = 0
 offset_left = 0.0
 offset_top = 0.0
-offset_right = 136.0
-offset_bottom = 18.0
-focus_mode = 0
-
-[node name="ViewBack" type="ColorRect" parent="Middle"]
-layout_mode = 0
-offset_left = 1.0
-offset_top = 1.0
-offset_right = 135.0
-offset_bottom = 18.0
-mouse_filter = 2
-color = Color(0.122, 0.165, 0.239, 1)
-
-[node name="View" type="Label" parent="Middle"]
-layout_mode = 0
-offset_left = 4.0
-offset_top = 1.0
-offset_right = 132.0
-offset_bottom = 17.0
-material = ExtResource("4")
-text = "SUMMARY_VIEW_STATS"
-horizontal_alignment = 1
-clip_text = true
-
-[node name="Hp" parent="Middle" instance=ExtResource("5")]
-layout_mode = 0
-offset_left = 0.0
-offset_top = 20.0
-offset_right = 136.0
-offset_bottom = 36.0
+offset_right = 124.0
+offset_bottom = 16.0
 stat = "hp"
 
-[node name="Atk" parent="Middle" instance=ExtResource("5")]
+[node name="Atk" parent="Stats" instance=ExtResource("4")]
 layout_mode = 0
 offset_left = 0.0
-offset_top = 36.0
-offset_right = 136.0
-offset_bottom = 52.0
+offset_top = 24.0
+offset_right = 124.0
+offset_bottom = 40.0
 stat = "atk"
 
-[node name="Def" parent="Middle" instance=ExtResource("5")]
+[node name="Def" parent="Stats" instance=ExtResource("4")]
 layout_mode = 0
 offset_left = 0.0
-offset_top = 52.0
-offset_right = 136.0
-offset_bottom = 68.0
+offset_top = 40.0
+offset_right = 124.0
+offset_bottom = 56.0
 stat = "def"
 
-[node name="Spa" parent="Middle" instance=ExtResource("5")]
+[node name="Spa" parent="Stats" instance=ExtResource("4")]
 layout_mode = 0
 offset_left = 0.0
-offset_top = 68.0
-offset_right = 136.0
-offset_bottom = 84.0
+offset_top = 56.0
+offset_right = 124.0
+offset_bottom = 72.0
 stat = "spa"
 
-[node name="Spd" parent="Middle" instance=ExtResource("5")]
+[node name="Spd" parent="Stats" instance=ExtResource("4")]
 layout_mode = 0
 offset_left = 0.0
-offset_top = 84.0
-offset_right = 136.0
-offset_bottom = 100.0
+offset_top = 72.0
+offset_right = 124.0
+offset_bottom = 88.0
 stat = "spd"
 
-[node name="Spe" parent="Middle" instance=ExtResource("5")]
+[node name="Spe" parent="Stats" instance=ExtResource("4")]
 layout_mode = 0
 offset_left = 0.0
-offset_top = 100.0
-offset_right = 136.0
-offset_bottom = 116.0
+offset_top = 88.0
+offset_right = 124.0
+offset_bottom = 104.0
 stat = "spe"
 
-[node name="Right" type="Panel" parent="."]
+[node name="HpBar" parent="Stats" instance=ExtResource("5")]
 layout_mode = 0
-offset_left = 196.0
-offset_top = 0.0
-offset_right = 304.0
-offset_bottom = 118.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_3")
+offset_left = 58.0
+offset_top = 16.0
+offset_right = 122.0
+offset_bottom = 24.0
 
-[node name="Picture" parent="Right" instance=ExtResource("6")]
+[node name="Ability" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 106.0
+offset_right = 224.0
+offset_bottom = 140.0
+mouse_filter = 2
+
+[node name="Header" type="TextureRect" parent="Ability"]
 layout_mode = 0
 offset_left = 2.0
+offset_top = 0.0
+offset_right = 182.0
+offset_bottom = 18.0
+mouse_filter = 2
+texture = ExtResource("6")
+
+[node name="Body" type="TextureRect" parent="Ability"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 17.0
+offset_right = 220.0
+offset_bottom = 33.0
+mouse_filter = 2
+texture = ExtResource("7")
+
+[node name="Label" type="Label" parent="Ability"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 1.0
+offset_right = 134.0
+offset_bottom = 33.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.2, 0.2, 0.26, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 26
+text = "SUMMARY_ABILITY"
+clip_text = true
+vertical_alignment = 1
+
+[node name="Name" type="Control" parent="Ability" node_paths=PackedStringArray("value_label")]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 1.0
+offset_right = 178.0
+offset_bottom = 17.0
+mouse_filter = 2
+script = ExtResource("8")
+field = 5
+value_label = NodePath("Value")
+
+[node name="Value" type="Label" parent="Ability/Name"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 184.0
+offset_bottom = 32.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.29, 0.29, 0.32, 1)
+theme_override_colors/font_shadow_color = Color(0.78, 0.78, 0.8, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 26
+text = "-"
+auto_translate_mode = 2
+vertical_alignment = 1
+clip_text = true
+
+[node name="Description" type="Control" parent="Ability" node_paths=PackedStringArray("value_label")]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 17.0
+offset_right = 218.0
+offset_bottom = 33.0
+mouse_filter = 2
+script = ExtResource("8")
+field = 26
+empty_text = ""
+value_label = NodePath("Value")
+
+[node name="Value" type="Label" parent="Ability/Description"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 416.0
+offset_bottom = 32.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.29, 0.29, 0.32, 1)
+theme_override_colors/font_shadow_color = Color(0.78, 0.78, 0.8, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 26
+auto_translate_mode = 2
+vertical_alignment = 1
+clip_text = true
+
+[node name="Moves" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 127.0
 offset_top = 2.0
-offset_right = 106.0
-offset_bottom = 78.0
-
-[node name="Experience" parent="Right" instance=ExtResource("7")]
-field = 8
-name_key = "SUMMARY_EXPERIENCE"
-layout_mode = 0
-offset_left = 0.0
-offset_top = 78.0
-offset_right = 108.0
-offset_bottom = 94.0
-
-[node name="Next" parent="Right" instance=ExtResource("7")]
-field = 9
-name_key = "SUMMARY_TO_NEXT"
-layout_mode = 0
-offset_left = 0.0
-offset_top = 94.0
-offset_right = 108.0
-offset_bottom = 110.0
-
-[node name="ExpBar" parent="Right" instance=ExtResource("8")]
-layout_mode = 0
-offset_left = 4.0
-offset_top = 111.0
-offset_right = 104.0
-offset_bottom = 116.0
-source = 1
+offset_right = 223.0
+offset_bottom = 106.0
+mouse_filter = 2
+theme_override_constants/separation = 0

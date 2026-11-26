@@ -1,9 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="Theme" path="res://addons/tessera_pokebw2/party/ui/bw2_theme.tres" id="1"]
+[ext_resource type="Theme" path="res://addons/tessera_pokebw2/party/ui/party_theme.tres" id="1"]
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/party/ui/t_party_save_preview.gd" id="2"]
 [ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/party/ui/pokemon_picture_large.tscn" id="3"]
-[ext_resource type="ShaderMaterial" path="res://addons/tessera_pokebw2/party/ui/text_light.tres" id="4"]
 
 [node name="PartySavePreview" type="Control" node_paths=PackedStringArray("row", "empty_label")]
 layout_mode = 0
@@ -32,9 +31,16 @@ theme_override_constants/separation = -8
 [node name="Empty" type="Label" parent="."]
 layout_mode = 0
 offset_left = 4.0
-offset_top = 24.0
+offset_top = 16.0
 offset_right = 340.0
-offset_bottom = 40.0
-material = ExtResource("4")
+offset_bottom = 48.0
+scale = Vector2(1, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.2, 0.2, 0.26, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 26
 text = "PARTY_PREVIEW_EMPTY"
+vertical_alignment = 1
 clip_text = true

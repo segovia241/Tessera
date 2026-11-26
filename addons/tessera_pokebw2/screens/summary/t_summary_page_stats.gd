@@ -1,8 +1,7 @@
 class_name TSummaryPageStats
 extends TSummaryPage
-## The stats page: the six stats around the radar chart, the experience and its bar. Menu (X), or
-## a click on `view_button`, changes what the chart and the numbers show: stats, IVs with the
-## Judge's rating, EVs.
+## A page with the six stats and the radar chart. Menu (X), or a click on `view_button`, changes
+## what the chart and the numbers show: stats, IVs with the Judge's rating, EVs.
 
 @export var hexagon: TSummaryHexagon
 @export var stats: Array[TSummaryStat] = []
@@ -11,7 +10,8 @@ extends TSummaryPage
 @export var view_button: BaseButton
 @export var view_keys: PackedStringArray = ["SUMMARY_VIEW_STATS", "SUMMARY_VIEW_IVS", "SUMMARY_VIEW_EVS"]
 
-var view: TSummaryStat.View = TSummaryStat.View.STATS
+## What is shown first.
+@export var view: TSummaryStat.View = TSummaryStat.View.STATS
 
 
 func _ready() -> void:

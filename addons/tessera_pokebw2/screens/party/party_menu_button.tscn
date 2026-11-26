@@ -1,11 +1,10 @@
 [gd_scene format=3]
 
-[ext_resource type="Theme" path="res://addons/tessera_pokebw2/party/ui/bw2_theme.tres" id="1"]
+[ext_resource type="Theme" path="res://addons/tessera_pokebw2/party/ui/party_theme.tres" id="1"]
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/party/t_party_menu_button.gd" id="2"]
 [ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/menu_button.png" id="3"]
 [ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/menu_button_active_dim.png" id="4"]
 [ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/menu_button_active_bright.png" id="5"]
-[ext_resource type="ShaderMaterial" path="res://addons/tessera_pokebw2/party/ui/text_light.tres" id="6"]
 
 [node name="PartyMenuButton" type="TextureButton" node_paths=PackedStringArray("frame", "glow", "label")]
 layout_mode = 0
@@ -54,10 +53,17 @@ texture = ExtResource("5")
 
 [node name="Label" type="Label" parent="."]
 layout_mode = 0
-offset_left = 10.0
+offset_left = 12.0
 offset_top = 4.0
-offset_right = 98.0
-offset_bottom = 20.0
-material = ExtResource("6")
+offset_right = 184.0
+offset_bottom = 36.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.2, 0.2, 0.26, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 26
 text = "PARTY_MENU_CANCEL"
+vertical_alignment = 1
 clip_text = true

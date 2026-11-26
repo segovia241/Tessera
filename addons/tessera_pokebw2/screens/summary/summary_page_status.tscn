@@ -1,0 +1,168 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://addons/tessera_pokebw2/party/ui/party_theme.tres" id="1"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/summary/t_summary_page.gd" id="2"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/summary/summary_row.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/summary/summary_types.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/summary/summary_row_dark.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/summary/summary_exp_bar.tscn" id="6"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/memo_line.png" id="7"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/summary/summary_memo_line.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/summary/summary_memo_text.tscn" id="9"]
+
+[node name="Page" type="Control" node_paths=PackedStringArray("parts")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 224.0
+offset_bottom = 140.0
+mouse_filter = 2
+theme = ExtResource("1")
+script = ExtResource("2")
+title_key = "SUMMARY_PAGE_STATUS"
+parts = [NodePath("Rows/Dex"), NodePath("Rows/Name"), NodePath("Rows/Types"), NodePath("Rows/Trainer"), NodePath("Rows/Id"), NodePath("Rows/Experience"), NodePath("Rows/Next"), NodePath("Rows/ExpBar"), NodePath("Memo/Lines/Nature"), NodePath("Memo/Lines/EggDate"), NodePath("Memo/Lines/EggPlace"), NodePath("Memo/Lines/Date"), NodePath("Memo/Lines/Place"), NodePath("Memo/Lines/MetLevel"), NodePath("Memo/Lines/Characteristic")]
+
+[node name="Rows" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 4.0
+offset_right = 136.0
+offset_bottom = 132.0
+mouse_filter = 2
+
+[node name="Dex" parent="Rows" instance=ExtResource("3")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 136.0
+offset_bottom = 16.0
+field = 1
+name_key = "SUMMARY_DEX_NUMBER"
+value_color = Color(0.95, 0.1, 0.1, 1)
+
+[node name="Name" parent="Rows" instance=ExtResource("3")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 16.0
+offset_right = 136.0
+offset_bottom = 32.0
+field = 0
+name_key = "SUMMARY_NAME"
+
+[node name="Types" parent="Rows" instance=ExtResource("4")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 32.0
+offset_right = 136.0
+offset_bottom = 48.0
+
+[node name="Trainer" parent="Rows" instance=ExtResource("3")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 48.0
+offset_right = 136.0
+offset_bottom = 64.0
+field = 12
+name_key = "SUMMARY_OT"
+color_by_trainer_gender = true
+
+[node name="Id" parent="Rows" instance=ExtResource("3")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 64.0
+offset_right = 136.0
+offset_bottom = 80.0
+field = 13
+name_key = "SUMMARY_ID"
+
+[node name="Experience" parent="Rows" instance=ExtResource("5")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 80.0
+offset_right = 136.0
+offset_bottom = 96.0
+field = 8
+name_key = "SUMMARY_EXPERIENCE"
+
+[node name="Next" parent="Rows" instance=ExtResource("5")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 96.0
+offset_right = 136.0
+offset_bottom = 112.0
+field = 9
+name_key = "SUMMARY_TO_NEXT"
+
+[node name="ExpBar" parent="Rows" instance=ExtResource("6")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 112.0
+offset_right = 136.0
+offset_bottom = 128.0
+
+[node name="Memo" type="Control" parent="."]
+layout_mode = 0
+offset_left = 137.0
+offset_top = 4.0
+offset_right = 224.0
+offset_bottom = 132.0
+mouse_filter = 2
+clip_contents = true
+
+[node name="Back" type="TextureRect" parent="Memo"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 87.0
+offset_bottom = 128.0
+mouse_filter = 2
+texture = ExtResource("7")
+stretch_mode = 1
+
+[node name="Lines" type="VBoxContainer" parent="Memo"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 0.0
+offset_right = 172.0
+offset_bottom = 252.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Nature" parent="Memo/Lines" instance=ExtResource("8")]
+layout_mode = 2
+field = 6
+sentence_key = "SUMMARY_MEMO_NATURE"
+
+[node name="EggDate" parent="Memo/Lines" instance=ExtResource("8")]
+layout_mode = 2
+field = 17
+sentence_key = "SUMMARY_MEMO_EGG_DATE"
+value_color = Color(0.29, 0.29, 0.32, 1)
+
+[node name="EggPlace" parent="Memo/Lines" instance=ExtResource("8")]
+layout_mode = 2
+field = 18
+sentence_key = ""
+
+[node name="Date" parent="Memo/Lines" instance=ExtResource("8")]
+layout_mode = 2
+field = 14
+sentence_key = "SUMMARY_MEMO_MET_DATE"
+hatched_sentence_key = "SUMMARY_MEMO_HATCHED_DATE"
+value_color = Color(0.29, 0.29, 0.32, 1)
+
+[node name="Place" parent="Memo/Lines" instance=ExtResource("8")]
+layout_mode = 2
+field = 15
+sentence_key = ""
+
+[node name="MetLevel" parent="Memo/Lines" instance=ExtResource("8")]
+layout_mode = 2
+field = 16
+sentence_key = "SUMMARY_MEMO_MET_LEVEL"
+hide_when_hatched = true
+value_color = Color(0.29, 0.29, 0.32, 1)
+
+[node name="Characteristic" parent="Memo/Lines" instance=ExtResource("9")]
+layout_mode = 2
