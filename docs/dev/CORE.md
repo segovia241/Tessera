@@ -175,8 +175,10 @@ requires a cell of the actor's level.
 `z_index <= 0` in tree order, then the Collision layer. On normal layers `blocked` is ORed, while an
 elevation of 0 and the behavior `normal` count as unset and keep the value below: a TileSet with an
 `elevation` layer reads 0 for every tile nobody painted, so letting 0 through would turn decoration
-over a platform into stairs. The Collision layer overrides `blocked` and elevation, 0 included; its
-TileSet has no behavior layer. This matches pokeemerald, where elevation is per-cell map data painted
+over a platform into stairs. Then the data layers (`Collision`, `Behavior`, the group
+`tessera_data`) override, 0 and `normal` included, the fields their tile names in `data_fields`
+(`TDataTiles`); a tile set without `data_fields` overrides `blocked` and elevation, as the old
+collision tile set did. See `docs/dev/MAP_PROPERTIES.md`. This matches pokeemerald, where elevation is per-cell map data painted
 apart from the metatile graphics (Porymap's collision layer), and behaviors come from the metatiles.
 
 ## Motion tables

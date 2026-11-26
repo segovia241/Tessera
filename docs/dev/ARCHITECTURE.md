@@ -37,7 +37,7 @@ Godot editor.
 | `addons/tessera_runtime/i18n/` | Runtime translations (`runtime.csv`: `keys,en,es`) and `TLocale` (language choice) | yes |
 | `addons/tessera_runtime/net/sync/` | Multiplayer above the transport: `TNetSession`, `TNetWorldSync` (actor replication), `TNetCodec` | yes |
 | `addons/tessera_runtime/net/transport/` | Transports and what they need: `TNetTransport`, ENet, WebRTC, the in-memory loopback, invite codes, signaling, port mappers | yes |
-| `addons/tessera_runtime/maps/` | Map data resources: `TMapProperties` (.tres per map: name, music, weather, rules, connections), `TMapConnection`, `TMapMusic` (map music player), `TMapTravel` (fade, scene change and arrival at a warp), `TWarp`/`TMapWarps` (the warps of a map) | yes |
+| `addons/tessera_runtime/maps/` | Map data resources: `TMapProperties` (.tres per map: name, music, weather, rules, connections), `TMapConnection`, `TMapMusic` (map music player), `TMapTravel` (fade, scene change, arrival at a warp, arrival events), `TWarp`/`TMapWarps` (the warps of a map), `TDataTiles` (the data tile set of the Collision and Behavior layers) | yes |
 | `addons/tessera_runtime/save/` | Save slots: `TSave`, `TSaveSection`, `TGameState` (flags, vars, play time, location), `TSaveFile` | yes |
 | `addons/tessera_runtime/nodes/` | Scene nodes that wrap the core: `TesseraMap`, `TesseraActor`, `TesseraPlayer`, `TesseraNetwork` | yes |
 | `addons/tessera_runtime/screens/` | Game screens: `TGameScreen`, `TGameScreens` (stack and scene registry), `TGameBoot`, `TStartMenu`; one folder per screen | yes |
@@ -137,7 +137,10 @@ IN_PLACE_FASTER`. Static `length`, `cells`, `is_in_place`, `is_jump`; per tile s
 `rect` (cells, may start at a negative origin), `size`, `tile_size`, and per-cell packed data:
 blocked flag, elevation (0 transition, 1..14 levels, 15 multi-level bridge), behavior id.
 `is_inside(cell)`, `is_blocked(cell)`, `elevation_at(cell)`, `behavior_at(cell)`, `set_cell(...)`.
-Built from a scene by `TesseraMap`, or by code in tests.
+Built from a scene by `TesseraMap`, or by code in tests: graphic layers first, then the data
+layers (`find_data_layers()`: `Collision`, `Behavior`, group `tessera_data`) painted with the
+`TDataTiles` tile set, which override blocked, elevation and behavior per the tile's
+`data_fields`. Details: `docs/dev/MAP_PROPERTIES.md`.
 
 ### `TActor` (`core/t_actor.gd`)
 Grid state of one character: `id: int`, `cell`, `previous_cell`, `home_cell`, `facing`, `elevation`,
@@ -271,7 +274,13 @@ volume, weather, dark, allow running, connections (`TMapConnection`: side as `TD
 custom. `build()` applies `allow_running` to players (`TesseraPlayer.map_allows_running`); when the
 map is in the tree it calls `TSave.map_started` and `TMapMusic.play_for`. Off-tree builds (network
 previews) do neither. Modules extend `TMapProperties` for their own fields (one file per map) and
-may override `resolve_music()`. Details: `docs/user/MAP_PROPERTIES.md`, `docs/dev/MODULES.md`.
+may override `resolve_music()`. Also place icon, place display mode, banner scene, weather fade,
+screen effects, followers, sound effects (NoomEngine's map fields, mapping in
+`docs/dev/MAP_PROPERTIES.md`). A map in the tree calls `TMapTravel.enter(map, entry)` after
+`map_ready` (`TMapTravel.Entry`: `START`, `WARP`, `CONNECTION`, `CONTINUE`;
+`TMapTravel.events().map_entered`); `TPlaceName` shows the place name banner from it and modules
+hook their own arrivals (seasons). Details: `docs/user/MAP_PROPERTIES.md`, `docs/dev/MODULES.md`,
+`docs/dev/PLACE_NAME.md`.
 
 ### Save (`save/`)
 Static `TSave`, no autoload. Systems register a `TSaveSection` (`id`, `version`, `reset`, `write`,

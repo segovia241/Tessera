@@ -8,7 +8,8 @@ can walk. Open `maps/demo_map.tscn` in a new project to see every feature below 
 ```
 DemoMap            (TesseraMap)
 ├── Ground         (TileMapLayer)   the tiles you paint
-├── Collision      (TileMapLayer)   optional per-cell overrides, hidden in game
+├── Collision      (TileMapLayer)   data layer: walls and heights per cell, hidden in game
+├── Behavior       (TileMapLayer)   data layer: special tiles per cell, hidden in game
 ├── Actors         (Node2D, Y Sort Enabled on)
 │   ├── Player     (TesseraPlayer)
 │   └── Wanderer   (TesseraActor)
@@ -51,21 +52,39 @@ behavior `normal` (or an empty behavior) count as "not defined", because a tile 
 reads as 0 and empty: a flower layer over a level 4 platform keeps it at level 4. To make a transition
 cell (stairs, elevation 0), paint it on the Collision layer.
 
-## The Collision layer
+## The data layers: Collision and Behavior
 
 Sometimes one particular cell needs an exception: an invisible wall, a gap you can walk through, a
-different height. Paint it on the `Collision` layer with `tilesets/collision_tiles.tres`:
+different height, a ledge or ice on a tile that is not like that everywhere. Paint it on a **data
+layer**. A map has two, both painted with the data tile set `tilesets/collision_tiles.tres`, whose
+tiles say what they mean instead of looking like the map:
 
-- top row: walkable, with the elevation shown by the number (0 to 15);
-- bottom row (red with a cross): blocked.
+- **Collision**: in the TileSet panel at the bottom, the first atlas. Top row: walkable, with the
+  elevation as the number (0 to 15). Bottom row, red with a cross: blocked, at that elevation.
+- **Behavior**: the second atlas. One tile per special tile, with a colour and a short label:
+  `NORM` (normal, removes a behavior), `GRAS` tall grass, `WATR` water, `NO RUN`, `ICE`, `LDG` and an
+  arrow for ledges, `WL` and arrows (yellow bars on the blocked edges) for thin walls, `FRC` and an
+  arrow for force tiles, `CNTR` counter. Add-ons such as the Pokémon module add their own tiles.
 
-Whatever you paint there replaces the blocked flag and the elevation of the normal tiles on that cell,
-including elevation 0. It cannot change a behavior: the collision tiles have none, so water, ledges and
-other behaviors painted on the normal layers stay. The layer is hidden when the game runs.
+Select the layer in the scene tree, pick the tile in the TileSet panel and paint. Whatever you paint
+on a data layer wins over the normal tiles of that cell: the Collision layer sets blocked and the
+elevation (0 included), the Behavior layer sets the behavior (`normal` included). A collision tile
+never changes the behavior and a behavior tile never changes walls or heights, so one cell can
+have both, one on each layer. Both layers are hidden when the game runs; turn on **Show Collision
+In Game** on the map to see them while playing.
 
-To check your work, select the map's root node and turn on **Show Collision Overlay**: blocked cells
-turn red, cells with a behavior turn blue, and cells whose elevation differs from the map's default
-show the number.
+Why two layers: a layer holds one tile per cell, and a cell often needs both a height and a
+behavior (water at elevation 1, a ledge at level 3). One layer would need a tile for every
+combination, hundreds of them.
+
+To check your work, select the map's root node and turn on **Show Collision Overlay**: it draws what
+the game will use, from every layer together: blocked cells red with a cross, behaviors in their
+tile colour with their label, and elevations that differ from the map's default as yellow numbers.
+
+If your project has an older `collision_tiles.tres` (two rows of numbers, no behaviors), it keeps
+working. To get the new one, run `tools/maps/make_data_tiles.gd` from the Tessera folder (see
+`docs/dev/MAP_PROPERTIES.md`); the collision tiles are in the same places, so painted maps do not
+change.
 
 ## Elevation: platforms, stairs and bridges
 
@@ -83,12 +102,16 @@ Recipe for a raised platform: paint its top with elevation 4, its front face as 
 stair cell where people should climb with the 0 tile of the Collision layer (elevation 0 painted on
 normal tiles counts as unset, see above).
 
+Recipe for a ledge on a cliff drawn with ordinary tiles: paint `LDG ↓` on the Behavior layer along
+the edge.
+
 Recipe for a bridge over water: the bridge tiles have elevation 15 and behavior `water`; the ground
 at both ends of the bridge has elevation 4. Walkers cross on top, swimmers pass underneath.
 
 ## Behaviors
 
-Type the name in the tile's `behavior` field:
+Paint them on the Behavior layer, or type the name in a tile's `behavior` field in the TileSet so
+every cell with that tile has it:
 
 | Name | Effect |
 |---|---|
@@ -228,7 +251,8 @@ Towns and routes join without a fade, as in Pokémon Emerald: in the map's **Pro
 
 While you play, the neighbours are loaded and prepared in the background and drawn beside the map,
 where the border would be. Walking off an edge onto a free cell of a neighbour switches to it at once,
-keeping the step, the facing and running; the camera never jumps. How it stays smooth:
+keeping the step, the facing and running; the camera never jumps. When the neighbour has another
+place name, its name banner comes down (see `MAP_PROPERTIES.md`). How it stays smooth:
 
 - The drawn layers of the current map and its neighbours live in one node that outlives the map scenes
   (`TMapStream`, under the root). Godot rebuilds a TileMapLayer's drawing whenever it enters the tree,

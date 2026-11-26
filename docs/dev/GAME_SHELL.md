@@ -60,7 +60,9 @@ exported properties of that part.
   another script's static variable crashed Godot 4.7.2 at exit (a double free).
 
 Screen ids in use: `title`, `title_menu`, `save`, `options`, `debug`, `start_menu`, `party`,
-`summary`, `bag`, `message`, `name_input`, `gender_select`.
+`summary`, `bag`, `message`, `name_input`, `gender_select`. Registered the same way but shown on
+their own overlay instead of the stack (they take no input and lock nobody): `place_name`,
+`season_banner` (`docs/dev/PLACE_NAME.md`).
 
 ## The in-game menu
 

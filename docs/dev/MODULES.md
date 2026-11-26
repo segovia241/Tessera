@@ -85,7 +85,13 @@ The module is a build-time choice, never a runtime switch. An exported build eit
 - Split, following porymap and the BW2 zone header: name, show name, kind, floor, music, weather,
   dark, running, connections and custom values are `rpg`; seasonal music, bike/surf music,
   cycling, Escape Rope, Fly (from, landing), encounter table, battle background and dive/emerge
-  maps are `pokebw2`.
+  maps are `pokebw2`. From NoomEngine: place icon, place display, banner scene, weather fade,
+  screen effects, followers and sound effects are `rpg`; party followers, evolution marks, Dynamax
+  zone, wild encounters, battle environment, seasonal, season encounter tables and season textures
+  are `pokebw2` (`docs/dev/MAP_PROPERTIES.md`).
+- The place name banner is `rpg` (`TPlaceName`, a plain banner); `pokebw2` registers the B2W2
+  banner for the screen id `place_name`. Seasons and the season banner are `pokebw2`
+  (`TBw2Season`), hooked on `TMapTravel.events().map_entered` (`docs/dev/PLACE_NAME.md`).
 - Music goes through `TMapProperties.resolve_music()`; subclasses override it (seasons).
 - `templates/pokebw2/maps/demo_map.tres` replaces the generic one in Pokémon projects.
 - Removing the module from a Pokémon project: map files saved as `TBw2MapProperties` no longer

@@ -512,32 +512,33 @@ func _draw_overlay() -> void:
 	draw_data_overlay(_overlay, build_grid(), default_elevation)
 
 
-## Draws the grid the way the editor overlay shows it: blocked cells red with a cross, behaviors in
-## their data tile colour with their label, and elevations other than `default_elevation` as numbers.
+## Draws the grid the way the editor overlay shows it, with the pictures of the data tiles: a cell
+## with a behavior shows its behavior tile (with a red cross when it is also blocked and its
+## elevation when it is not `base_elevation`), any other blocked cell or cell off the base elevation
+## shows its collision tile.
 static func draw_data_overlay(canvas: CanvasItem, g: TMapGrid, base_elevation: int) -> void:
 	var t: int = g.tile_size
+	var behaviors: Texture2D = TDataTiles.atlas(t, TDataTiles.SOURCE_BEHAVIOR)
+	var collision: Texture2D = TDataTiles.atlas(t, TDataTiles.SOURCE_COLLISION)
 	var font: Font = ThemeDB.fallback_font
 	var font_size: int = maxi(t * 7 / 16, 6)
+	var size: Vector2 = Vector2(t, t)
 	for y: int in range(g.rect.position.y, g.rect.end.y):
 		for x: int in range(g.rect.position.x, g.rect.end.x):
 			var c: Vector2i = Vector2i(x, y)
-			var r: Rect2 = Rect2(Vector2(c * t), Vector2(t, t))
+			var r: Rect2 = Rect2(Vector2(c * t), size)
 			var behavior: int = g.behavior_at(c)
-			if g.is_blocked(c):
-				canvas.draw_rect(r, Color(TDataTiles.BLOCKED_COLOR, 0.4))
-				canvas.draw_line(r.position, r.end, Color(0.4, 0, 0, 0.7))
-				canvas.draw_line(Vector2(r.end.x, r.position.y), Vector2(r.position.x, r.end.y), Color(0.4, 0, 0, 0.7))
-			elif behavior != TBehavior.NORMAL:
-				canvas.draw_rect(r, Color(TDataTiles.color_of(behavior), 0.4))
-			if behavior != TBehavior.NORMAL:
-				var label: String = TDataTiles.overlay_label(behavior)
-				canvas.draw_string_outline(font, r.position + Vector2(1, t - 2), label, HORIZONTAL_ALIGNMENT_LEFT, t - 1,
-					font_size, 2, Color.BLACK)
-				canvas.draw_string(font, r.position + Vector2(1, t - 2), label, HORIZONTAL_ALIGNMENT_LEFT, t - 1,
-					font_size, Color.WHITE)
+			var blocked: bool = g.is_blocked(c)
 			var e: int = g.elevation_at(c)
-			if e != base_elevation:
-				canvas.draw_string_outline(font, r.position + Vector2(1, font_size), str(e), HORIZONTAL_ALIGNMENT_LEFT,
-					-1, font_size, 2, Color.BLACK)
-				canvas.draw_string(font, r.position + Vector2(1, font_size), str(e), HORIZONTAL_ALIGNMENT_LEFT, -1,
-					font_size, Color.YELLOW)
+			if behavior != TBehavior.NORMAL and TBehavior.is_registered(behavior):
+				canvas.draw_texture_rect_region(behaviors, r, Rect2(Vector2(TDataTiles.behavior_coords(behavior) * t), size))
+				if blocked:
+					canvas.draw_line(r.position, r.end, TDataTiles.BLOCKED_COLOR)
+					canvas.draw_line(Vector2(r.end.x, r.position.y), Vector2(r.position.x, r.end.y), TDataTiles.BLOCKED_COLOR)
+				if e != base_elevation:
+					var number: String = str(e)
+					var at: Vector2 = r.end - Vector2(font.get_string_size(number, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x + 1, 1)
+					canvas.draw_string_outline(font, at, number, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, 2, Color.BLACK)
+					canvas.draw_string(font, at, number, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color.YELLOW)
+			elif blocked or e != base_elevation:
+				canvas.draw_texture_rect_region(collision, r, Rect2(Vector2(TDataTiles.collision_coords(blocked, e) * t), size))

@@ -44,6 +44,7 @@ const GLYPHS: Dictionary[String, String] = {
 const ARROWS: Dictionary[String, String] = {"down": "v", "up": "^", "left": "<", "right": ">"}
 
 static var _labels: Dictionary[String, String] = {}
+static var _atlases: Dictionary[String, Texture2D] = {}
 static var _colors: Dictionary[String, Color] = {}
 
 
@@ -91,11 +92,6 @@ static func label_of(id: int) -> String:
 	if letters.length() <= 4:
 		return letters
 	return letters.substr(0, 4) + "\n" + letters.substr(4, 4)
-
-
-## The label as one line, with arrows, for the editor overlay.
-static func overlay_label(id: int) -> String:
-	return label_of(id).replace("\n", "").replace("^", "↑").replace("v", "↓").replace("<", "←").replace(">", "→")
 
 
 static func color_of(id: int) -> Color:
@@ -184,6 +180,17 @@ static func texture_of(img: Image) -> Texture2D:
 	tex.keep_compressed_buffer = true
 	tex.create_from_image(img, PortableCompressedTexture2D.COMPRESSION_MODE_LOSSLESS)
 	return tex
+
+
+## The picture of a source of the data tile set at `tile_size`, with every registered behavior,
+## cached (the editor overlay draws from it).
+static func atlas(tile_size: int, source: int) -> Texture2D:
+	var ids: PackedInt32Array = behavior_ids()
+	var key: String = "%d:%d:%d:%d" % [tile_size, source, ids.size(), ids[ids.size() - 1] if not ids.is_empty() else 0]
+	if not _atlases.has(key):
+		var img: Image = collision_image(tile_size) if source == SOURCE_COLLISION else behavior_image(tile_size, ids)
+		_atlases[key] = ImageTexture.create_from_image(img)
+	return _atlases[key]
 
 
 static func add_data_layers(ts: TileSet) -> void:
