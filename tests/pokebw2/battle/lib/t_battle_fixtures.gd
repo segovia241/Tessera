@@ -69,3 +69,35 @@ static func find_any(haystack: String, needles: PackedStringArray) -> String:
 		if haystack.contains(needle):
 			return needle
 	return ""
+
+
+const PARTNER_A: String = """Volt (Raichu) @ Expert Belt
+Ability: Static
+Level: 50
+EVs: 252 Atk / 4 SpD / 252 Spe
+- Thunderbolt
+- Brick Break
+
+Flare (Arcanine) @ Muscle Band
+Ability: Intimidate
+Level: 50
+- Flare Blitz
+- Extreme Speed
+"""
+
+const PARTNER_B: String = """Mind (Alakazam) @ Wise Glasses
+Ability: Synchronize
+Level: 50
+EVs: 4 Def / 252 SpA / 252 SpD
+- Psychic
+- Shadow Ball
+
+Pebble (Onix) @ Silk Scarf
+Ability: Sturdy
+Level: 50
+- Rock Slide
+- Iron Tail
+"""
+
+const SECRETS_PARTNER_A: PackedStringArray = ["Expert Belt", "expertbelt", "Muscle Band", "muscleband", "brickbreak", "flareblitz", "intimidate"]
+const SECRETS_PARTNER_B: PackedStringArray = ["Wise Glasses", "wiseglasses", "Silk Scarf", "silkscarf", "shadowball", "rockslide", "synchronize"]

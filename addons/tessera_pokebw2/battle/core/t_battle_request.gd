@@ -2,6 +2,9 @@ class_name TBattleRequest
 extends RefCounted
 ## A Showdown request for one side, typed: what it may choose this turn (moves and mechanics of each
 ## active slot, forced switches, team preview) or that it must wait. `raw` keeps the original JSON.
+## A partner seat (two players sharing a doubles side) gets the side's request reduced to it:
+## `slots` lists the active slots it chooses for now, `partner_slots` the ones its partner still
+## chooses, and the partner's team members are marked `partner` (shown, never choosable).
 
 enum Kind { MOVE, SWITCH, TEAM_PREVIEW, WAIT }
 
@@ -14,6 +17,10 @@ var force_switch: Array[bool] = []
 var team: Array[TeamMember] = []
 var max_team_size: int = 0
 var no_cancel: bool = false
+## Active slots (0-based) this seat chooses for in this request; empty means every slot of the side.
+var slots: PackedInt32Array = PackedInt32Array()
+## Active slots the partner of this seat chooses for in this request (partner seats only).
+var partner_slots: PackedInt32Array = PackedInt32Array()
 
 
 class MoveOption:
@@ -117,6 +124,8 @@ class TeamMember:
 	var terastallized: String = ""
 	var commanding: bool = false
 	var reviving: bool = false
+	## Belongs to this seat's partner: visible, but never a switch target or a lead for this seat.
+	var partner: bool = false
 
 	static func from_dict(data: Dictionary) -> TeamMember:
 		var member: TeamMember = TeamMember.new()
@@ -158,6 +167,7 @@ class TeamMember:
 		member.terastallized = TBattleRequest._text(data.get("terastallized", ""))
 		member.commanding = data.get("commanding", false) == true
 		member.reviving = data.get("reviving", false) == true
+		member.partner = data.get("partner", false) == true
 		return member
 
 
@@ -181,6 +191,10 @@ static func from_dict(side_id: String, data: Dictionary) -> TBattleRequest:
 			request.active.append(ActiveSlot.from_dict(entry as Dictionary))
 	for entry: Variant in data.get("forceSwitch", []):
 		request.force_switch.append(entry == true)
+	for entry: Variant in data.get("slots", []):
+		request.slots.append(int(entry))
+	for entry: Variant in data.get("partnerSlots", []):
+		request.partner_slots.append(int(entry))
 	var side_data: Variant = data.get("side", {})
 	if side_data is Dictionary:
 		for entry: Variant in (side_data as Dictionary).get("pokemon", []):
@@ -205,9 +219,14 @@ func must_switch(slot: int) -> bool:
 	return slot < force_switch.size() and force_switch[slot]
 
 
+## True when this seat chooses for active slot `slot` (always, unless it is a partner seat).
+func owns(slot: int) -> bool:
+	return slots.is_empty() or slots.has(slot)
+
+
 func switch_targets() -> Array[int]:
 	var result: Array[int] = []
 	for i: int in team.size():
-		if not team[i].active and not team[i].fainted:
+		if not team[i].active and not team[i].fainted and not team[i].partner:
 			result.append(i + 1)
 	return result

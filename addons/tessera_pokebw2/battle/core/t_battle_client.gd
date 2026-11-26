@@ -5,6 +5,11 @@ extends RefCounted
 ## choices in Showdown's syntax ("move 1 terastallize", "switch 3", "move 2 1, move 1 -1" in
 ## doubles). The battle may run on this machine (a local session, on a worker thread) or on the
 ## multiplayer host; signals always arrive on the main thread.
+##
+## A seat is a whole side ("p1") or, when two players team up on one doubles side, one partner of it
+## ("p1a", "p1b"): `side` is still the side ("p1"), `seat` names the partner and `slots` the active
+## slot it starts with. A partner sees everything its side sees and gets the side's requests
+## already reduced to the slots it chooses for (`TBattleRequest.slots`).
 
 signal events_received(events: Array[TBattleEvent])
 signal request_received(request: TBattleRequest)
@@ -12,6 +17,10 @@ signal choice_rejected(message: String)
 signal ended(winner: String)
 
 var side: String = ""
+## The seat id: `side` for a whole side, `side` plus the slot letter for a partner ("p1a").
+var seat: String = ""
+## Active slots this seat starts with (0 = a, 1 = b); empty means the whole side.
+var slots: PackedInt32Array = PackedInt32Array()
 var format: String = ""
 var last_request: TBattleRequest
 ## Why the battle ended, set before `ended`: "" for a normal win, or a TBattleSession reason
@@ -33,3 +42,7 @@ func forfeit() -> void:
 
 func is_active() -> bool:
 	return false
+
+
+func is_partner() -> bool:
+	return not slots.is_empty()

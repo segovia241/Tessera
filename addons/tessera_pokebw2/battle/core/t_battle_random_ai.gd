@@ -3,7 +3,8 @@ extends TBattleAI
 ## Picks a random legal option of the request, like Showdown's random player: usable moves with a
 ## target when doubles needs one, switches to healthy benched members (fainted ones for Revival
 ## Blessing), "pass" for empty slots and a shuffled order at team preview. The same seed and
-## requests give the same choices.
+## requests give the same choices. For a partner seat it chooses only for the request's `slots`
+## ("pass" for the partner's) and never picks the partner's Pokémon.
 
 const FOE_TARGETS: PackedStringArray = ["normal", "any", "adjacentFoe"]
 
@@ -33,31 +34,34 @@ func choose(request: TBattleRequest) -> String:
 func _team_order(request: TBattleRequest) -> String:
 	var order: Array[int] = []
 	for i: int in request.team.size():
-		order.append(i + 1)
+		if not request.team[i].partner:
+			order.append(i + 1)
 	for i: int in range(order.size() - 1, 0, -1):
 		var j: int = _rng.randi_range(0, i)
 		var swap: int = order[i]
 		order[i] = order[j]
 		order[j] = swap
 	var size: int = request.max_team_size if request.max_team_size > 0 else order.size()
-	var text: String = ""
+	var picked: PackedStringArray = PackedStringArray()
 	for i: int in mini(size, order.size()):
-		text += str(order[i])
-	return "team " + text if not text.is_empty() else "default"
+		picked.append(str(order[i]))
+	if picked.is_empty():
+		return "default"
+	return "team " + (",".join(picked) if request.team.size() > 9 else "".join(picked))
 
 
 func _forced_switches(request: TBattleRequest) -> String:
 	var chosen: Array[int] = []
 	var parts: PackedStringArray = PackedStringArray()
 	for slot: int in request.force_switch.size():
-		if not request.force_switch[slot]:
+		if not request.force_switch[slot] or not request.owns(slot):
 			parts.append("pass")
 			continue
 		var reviving: bool = slot < request.team.size() and request.team[slot].reviving
 		var options: Array[int] = []
 		for j: int in range(request.force_switch.size(), request.team.size()):
 			var member: TBattleRequest.TeamMember = request.team[j]
-			if member.fainted == reviving and not chosen.has(j + 1):
+			if member.fainted == reviving and not chosen.has(j + 1) and not member.partner:
 				options.append(j + 1)
 		if options.is_empty():
 			parts.append("pass")
@@ -76,7 +80,7 @@ func _moves(request: TBattleRequest) -> String:
 	for slot: int in request.active.size():
 		var active: TBattleRequest.ActiveSlot = request.active[slot]
 		var member: TBattleRequest.TeamMember = request.team[slot] if slot < request.team.size() else null
-		if member != null and (member.fainted or member.commanding):
+		if member != null and (member.fainted or member.commanding) or not request.owns(slot):
 			parts.append("pass")
 			continue
 		var usable: Array[int] = []
@@ -86,7 +90,7 @@ func _moves(request: TBattleRequest) -> String:
 		var switches: Array[int] = []
 		if not active.trapped and not active.maybe_trapped:
 			for j: int in range(request.active.size(), request.team.size()):
-				if not request.team[j].fainted and not chosen.has(j + 1):
+				if not request.team[j].fainted and not chosen.has(j + 1) and not request.team[j].partner:
 					switches.append(j + 1)
 		if not switches.is_empty() and (usable.is_empty() or _rng.randf() >= move_chance):
 			var pick: int = switches[_rng.randi_range(0, switches.size() - 1)]
