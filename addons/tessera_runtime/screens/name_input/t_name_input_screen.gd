@@ -4,10 +4,11 @@ extends TCursorScreen
 ## message. An on-screen keyboard of pages of characters, used with the pad, the pointer or a
 ## physical keyboard. What is asked comes in `args`: `prompt`, `prompt_args`, `max_length`,
 ## `text`, `default`, `allow_empty`, `allow_cancel`, `picture`, `picture_text`, `pages`, `page`,
-## `remember`. The result is the text written, or null when it was cancelled. The scene is the
+## `remember`, `max_digits`. The result is the text written, or null when it was cancelled. The scene is the
 ## design: keys, tabs, boards and character slots are scenes of their own.
 
 const SCREEN_ID: StringName = &"name_input"
+const CASE_ACTION: StringName = &"name_input_case"
 const UNLIMITED: int = 0
 const ROW_TOLERANCE: float = 10.0
 const BLINK_SPEED: float = 1.2
@@ -64,6 +65,11 @@ const BOUNCE_TIME: float = 0.07
 @export var keyboard_typing: bool = true
 ## The maximum length when `args.max_length` is not given. 0 is no limit.
 @export var default_max_length: int = 10
+## The most digits a text may have when `args.max_digits` is not given (Black 2 / White 2 accepts
+## 4). 0 is no limit.
+@export var default_max_digits: int = 0
+## Texts that are not accepted, compared without case with the whole text.
+@export var blocked_words: PackedStringArray = PackedStringArray()
 ## Seconds the keys take to slide away, and again to come back, when the page changes.
 @export var slide_time: float = 0.117
 ## Pixels the keys slide up when the page changes.
@@ -74,6 +80,8 @@ const BOUNCE_TIME: float = 0.07
 @export var default_prompt: String = "NAME_INPUT_PROMPT"
 ## Shown when an empty text is confirmed and it is neither allowed nor has a default.
 @export var empty_message: String = "NAME_INPUT_EMPTY"
+## Shown when the text has more digits than allowed; `{count}` is the most allowed.
+@export var digits_message: String = "NAME_INPUT_TOO_MANY_DIGITS"
 
 @export_group("Sounds")
 ## Plays the sounds below.
@@ -92,6 +100,7 @@ var max_length: int = 10
 var default_text: String = ""
 var allow_empty: bool = false
 var allow_cancel: bool = false
+var max_digits: int = 0
 var offered: Array[TNameInputPage] = []
 var page_index: int = -1
 var shifted: bool = false
@@ -103,6 +112,7 @@ var is_switching: bool = false
 
 var _prompt: String = ""
 var _prompt_args: Dictionary = {}
+var _message_args: Dictionary = {}
 var _picture_text: String = ""
 var _remember: StringName = &""
 var _boards: Dictionary[StringName, TNameInputBoard] = {}
@@ -201,6 +211,7 @@ func _read_args() -> void:
 	default_text = str(args.get("default", ""))
 	allow_empty = bool(args.get("allow_empty", false))
 	allow_cancel = bool(args.get("allow_cancel", false))
+	max_digits = int(args.get("max_digits", default_max_digits))
 	_picture_text = str(args.get("picture_text", text))
 	_remember = StringName(str(args.get("remember", "")))
 	offered.clear()
@@ -422,8 +433,48 @@ func confirm() -> bool:
 			_play(sound_error)
 			_show_message(empty_message)
 			return false
+	if max_digits > 0 and digit_count(value) > max_digits:
+		_play(sound_error)
+		_show_message(digits_message, {"count": max_digits})
+		return false
+	if is_blocked(value):
+		_play(sound_error)
+		return false
 	_play(sound_accept)
 	close(value)
+	return true
+
+
+func digit_count(value: String) -> int:
+	var count: int = 0
+	for character: String in value:
+		if character >= "0" and character <= "9":
+			count += 1
+	return count
+
+
+func is_blocked(value: String) -> bool:
+	var wanted: String = value.strip_edges().to_upper()
+	for word: String in blocked_words:
+		if not word.is_empty() and word.to_upper() == wanted:
+			return true
+	return false
+
+
+## Changes the last character from capital to small letter or back, when the other one can be
+## written. False when there is nothing to change.
+func toggle_last_case() -> bool:
+	if is_closing or is_switching:
+		return false
+	_clear_message()
+	var last: String = text.right(1)
+	var other: String = last.to_lower() if last != last.to_lower() else last.to_upper()
+	if last.is_empty() or other == last or not offers(other):
+		_play(sound_error)
+		return false
+	text = text.left(text.length() - 1) + other
+	_play(sound_type)
+	_refresh_text()
 	return true
 
 
@@ -548,6 +599,15 @@ func _item_selected(item: Control, on: bool) -> void:
 	var key: TNameInputKey = item as TNameInputKey
 	if key != null and not on:
 		key.set_glow(_base_glow(key))
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	super._unhandled_input(event)
+	if is_closing or not is_top():
+		return
+	if TGameInput.is_event_pressed(CASE_ACTION, event):
+		accept_event()
+		toggle_last_case()
 
 
 func _input(event: InputEvent) -> void:
@@ -693,8 +753,9 @@ func _nearest(line: Array, x: float) -> Control:
 	return best
 
 
-func _show_message(key: String) -> void:
+func _show_message(key: String, message_args: Dictionary = {}) -> void:
 	message = key
+	_message_args = message_args
 	_refresh_prompt()
 
 
@@ -708,7 +769,7 @@ func _clear_message() -> void:
 func _refresh_prompt() -> void:
 	if prompt_label == null:
 		return
-	prompt_label.text = tr(message) if not message.is_empty() else tr(_prompt).format(_prompt_args)
+	prompt_label.text = tr(message).format(_message_args) if not message.is_empty() else tr(_prompt).format(_prompt_args)
 
 
 func _refresh_text() -> void:

@@ -40,6 +40,20 @@ func _press(screen: TGameScreen, button: int) -> void:
 	screen._unhandled_input(press)
 
 
+func _key_press(screen: TGameScreen, button: int) -> bool:
+	for event: InputEvent in InputMap.action_get_events(TPad.action(button)):
+		var bound: InputEventKey = event as InputEventKey
+		if bound == null:
+			continue
+		var key: InputEventKey = InputEventKey.new()
+		key.keycode = bound.keycode
+		key.physical_keycode = bound.physical_keycode
+		key.pressed = true
+		screen._unhandled_input(key)
+		return true
+	return false
+
+
 func _frames(count: int) -> void:
 	for i: int in count:
 		await process_frame
@@ -212,6 +226,17 @@ func _test_screen(generic: bool) -> void:
 	_press(screen, TPad.A)
 	await _frames(2)
 	check_eq(_last_result(), &"b", "%s: and its id is the result" % tag)
+	screen = await _open(generic, {})
+	await _until(screen, TGenderSelectScreen.State.CHOOSING)
+	check(_key_press(screen, TPad.DPAD_RIGHT), "%s: the right key of the d-pad has a keyboard key" % tag)
+	check_eq(screen.front, 1, "%s: that key brings the second choice to the front" % tag)
+	await _until(screen, TGenderSelectScreen.State.CHOOSING)
+	check(_key_press(screen, TPad.A), "%s: A has a keyboard key" % tag)
+	check_eq(screen.state, TGenderSelectScreen.State.DECIDING, "%s: that key chooses" % tag)
+	await _until(screen, TGenderSelectScreen.State.CONFIRMING)
+	_key_press(screen, TPad.A)
+	await _frames(2)
+	check_eq(_last_result(), &"girl", "%s: and answers yes from the keyboard" % tag)
 	if generic:
 		screen = await _open(generic, {"options": custom, "confirm": false})
 		check_eq((screen.shown[2].title_label.text), "GENDER_SELECT_YES", "plain: an added option shows its title key")

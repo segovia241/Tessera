@@ -275,3 +275,4 @@ BAG_MSG_FOUND,{PLAYER} found {item}!,¡{PLAYER} ha encontrado {item}!
 BAG_MSG_FOUND_MANY,{PLAYER} found {count} {item}!,¡{PLAYER} ha encontrado {count} {item}!
 BAG_MSG_FOUND_NO_ROOM,"{PLAYER} found {item}, but the Bag is full...","{PLAYER} ha encontrado {item}, pero no queda sitio en la mochila..."
 BAG_MSG_FOUND_MANY_NO_ROOM,"{PLAYER} found {count} {item}, but the Bag is full...","{PLAYER} ha encontrado {count} {item}, pero no queda sitio en la mochila..."
+NAME_INPUT_TOO_MANY_DIGITS,A name can have at most {count} digits.,Un nombre puede tener {count} números como mucho.

@@ -138,6 +138,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2")
 script = ExtResource("1")
+default_max_digits = 4
 prompt_label = NodePath("Prompt")
 counter_label = NodePath("Counter")
 slots = NodePath("Slots")
