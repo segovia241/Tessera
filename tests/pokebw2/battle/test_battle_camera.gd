@@ -312,7 +312,8 @@ func _test_editor_framing() -> void:
 	var stage: Node2D = scene.get_node("Stage") as Node2D
 	check(stage.position == Vector2.ZERO and stage.scale == Vector2.ONE, "the saved stage is the default framing")
 	check(scene.camera != null and scene.camera.stage == stage, "the camera moves the Stage node")
-	check(not scene.get_node("Hud").is_ancestor_of(stage) and not stage.is_ancestor_of(scene.get_node("Hud")), "the HUD is not under the stage")
+	check(not scene.get_node("Ui/Hud").is_ancestor_of(stage) and not stage.is_ancestor_of(scene.get_node("Ui/Hud")), "the HUD is not under the stage")
+	check(scene.get_node("Ui") is CanvasLayer and scene.get_node("Ui/Hud").get_rect() == Rect2(0, 0, 640, 360), "the HUD is a 640x360 control on its own CanvasLayer")
 	scene.free()
 
 

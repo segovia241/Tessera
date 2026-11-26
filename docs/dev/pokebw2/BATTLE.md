@@ -213,6 +213,11 @@ caches are released and nothing leaks.
 
 ## Battle scene (`addons/tessera_pokebw2/battle/scene/`)
 
+Layout: `BattleScene` (Control, `TBattleScene`) holds `Stage` (Node2D: backdrop, platforms, slots;
+the only thing the camera transforms), `Ui` (CanvasLayer) with `Ui/Hud` (a 640x360 Control, not
+anchored to the window: HP boxes per layout, message box, command, move, target and party menus,
+wait panel), and the logic nodes `Presenter`, `Effects` and `Camera`.
+
 The scene talks only to `TBattleClient`, `TBattleEvent` and `TBattleRequest`. No script in the
 folder is `@tool`, and no script creates layout: every visible part is a node of a `.tscn` with
 sample content, so the scene shows complete in the editor (and when instantiated without a battle)

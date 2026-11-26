@@ -72,13 +72,13 @@ theme = ExtResource("8_battle_the")
 script = ExtResource("1_t_battle_s")
 presenter = NodePath("Presenter")
 camera = NodePath("Camera")
-message_box = NodePath("Hud/MessageBox")
-command_menu = NodePath("Hud/CommandMenu")
-move_menu = NodePath("Hud/MoveMenu")
-target_menu = NodePath("Hud/TargetMenu")
-party_menu = NodePath("Hud/PartyMenu")
-wait_panel = NodePath("Hud/WaitPanel")
-wait_cancel_button = NodePath("Hud/WaitPanel/Cancel")
+message_box = NodePath("Ui/Hud/MessageBox")
+command_menu = NodePath("Ui/Hud/CommandMenu")
+move_menu = NodePath("Ui/Hud/MoveMenu")
+target_menu = NodePath("Ui/Hud/TargetMenu")
+party_menu = NodePath("Ui/Hud/PartyMenu")
+wait_panel = NodePath("Ui/Hud/WaitPanel")
+wait_cancel_button = NodePath("Ui/Hud/WaitPanel/Cancel")
 layouts = [NodePath("Stage/Singles"), NodePath("Stage/Doubles")]
 sprite_provider = ExtResource("5_sprite_pro")
 data = ExtResource("6_battle_dat")
@@ -99,7 +99,7 @@ centered = false
 [node name="Singles" type="Node2D" parent="Stage" node_paths=PackedStringArray("hud")]
 script = ExtResource("4_t_battle_l")
 per_side = 1
-hud = NodePath("../../Hud/Singles")
+hud = NodePath("../../Ui/Hud/Singles")
 
 [node name="FarPlatform" type="Sprite2D" parent="Stage/Singles"]
 position = Vector2(470, 138)
@@ -113,7 +113,7 @@ texture = SubResource("GradientTexture2D_7")
 position = Vector2(470, 140)
 near = false
 index = 0
-hp_box = NodePath("../../../Hud/Singles/FarABox")
+hp_box = NodePath("../../../Ui/Hud/Singles/FarABox")
 
 [node name="Sprite" parent="Stage/Singles/FarA"]
 scale = Vector2(0.74, 0.74)
@@ -122,7 +122,7 @@ scale = Vector2(0.74, 0.74)
 position = Vector2(170, 270)
 near = true
 index = 0
-hp_box = NodePath("../../../Hud/Singles/NearABox")
+hp_box = NodePath("../../../Ui/Hud/Singles/NearABox")
 
 [node name="Sprite" parent="Stage/Singles/NearA"]
 texture = ExtResource("10_placeholde")
@@ -137,7 +137,7 @@ texture = ExtResource("10_placeholde")
 visible = false
 script = ExtResource("4_t_battle_l")
 per_side = 2
-hud = NodePath("../../Hud/Doubles")
+hud = NodePath("../../Ui/Hud/Doubles")
 
 [node name="FarPlatform" type="Sprite2D" parent="Stage/Doubles"]
 position = Vector2(352, 136)
@@ -152,7 +152,7 @@ texture = SubResource("GradientTexture2D_7")
 position = Vector2(300, 134)
 near = false
 index = 1
-hp_box = NodePath("../../../Hud/Doubles/FarBBox")
+hp_box = NodePath("../../../Ui/Hud/Doubles/FarBBox")
 
 [node name="Sprite" parent="Stage/Doubles/FarB"]
 scale = Vector2(0.7, 0.7)
@@ -161,7 +161,7 @@ scale = Vector2(0.7, 0.7)
 position = Vector2(402, 140)
 near = false
 index = 0
-hp_box = NodePath("../../../Hud/Doubles/FarABox")
+hp_box = NodePath("../../../Ui/Hud/Doubles/FarABox")
 
 [node name="Sprite" parent="Stage/Doubles/FarA"]
 scale = Vector2(0.7, 0.7)
@@ -170,7 +170,7 @@ scale = Vector2(0.7, 0.7)
 position = Vector2(112, 270)
 near = true
 index = 0
-hp_box = NodePath("../../../Hud/Doubles/NearABox")
+hp_box = NodePath("../../../Ui/Hud/Doubles/NearABox")
 
 [node name="Sprite" parent="Stage/Doubles/NearA"]
 texture = ExtResource("10_placeholde")
@@ -185,7 +185,7 @@ texture = ExtResource("10_placeholde")
 position = Vector2(238, 264)
 near = true
 index = 1
-hp_box = NodePath("../../../Hud/Doubles/NearBBox")
+hp_box = NodePath("../../../Ui/Hud/Doubles/NearBBox")
 
 [node name="Sprite" parent="Stage/Doubles/NearB"]
 texture = ExtResource("10_placeholde")
@@ -196,7 +196,16 @@ scale = Vector2(1, 0.65)
 skew = 0.733038
 texture = ExtResource("10_placeholde")
 
-[node name="Hud" type="Control" parent="."]
+[node name="Ui" type="CanvasLayer" parent="."]
+
+[node name="Hud" type="Control" parent="Ui"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Singles" type="Control" parent="Ui/Hud"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -205,23 +214,14 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Singles" type="Control" parent="Hud"]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="FarABox" parent="Hud/Singles" instance=ExtResource("11_hp_box_foe")]
+[node name="FarABox" parent="Ui/Hud/Singles" instance=ExtResource("11_hp_box_foe")]
 layout_mode = 0
 offset_left = 12.0
 offset_top = 14.0
 offset_right = 208.0
 offset_bottom = 64.0
 
-[node name="NearABox" parent="Hud/Singles" instance=ExtResource("12_hp_box_pla")]
+[node name="NearABox" parent="Ui/Hud/Singles" instance=ExtResource("12_hp_box_pla")]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -232,7 +232,7 @@ offset_top = 156.0
 offset_bottom = 206.0
 grow_horizontal = 0
 
-[node name="Doubles" type="Control" parent="Hud"]
+[node name="Doubles" type="Control" parent="Ui/Hud"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -242,21 +242,21 @@ grow_vertical = 2
 visible = false
 mouse_filter = 2
 
-[node name="FarBBox" parent="Hud/Doubles" instance=ExtResource("11_hp_box_foe")]
+[node name="FarBBox" parent="Ui/Hud/Doubles" instance=ExtResource("11_hp_box_foe")]
 layout_mode = 0
 offset_left = 12.0
 offset_top = 8.0
 offset_right = 208.0
 offset_bottom = 58.0
 
-[node name="FarABox" parent="Hud/Doubles" instance=ExtResource("11_hp_box_foe")]
+[node name="FarABox" parent="Ui/Hud/Doubles" instance=ExtResource("11_hp_box_foe")]
 layout_mode = 0
 offset_left = 12.0
 offset_top = 64.0
 offset_right = 208.0
 offset_bottom = 114.0
 
-[node name="NearABox" parent="Hud/Doubles" instance=ExtResource("12_hp_box_pla")]
+[node name="NearABox" parent="Ui/Hud/Doubles" instance=ExtResource("12_hp_box_pla")]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -267,7 +267,7 @@ offset_top = 156.0
 offset_bottom = 206.0
 grow_horizontal = 0
 
-[node name="NearBBox" parent="Hud/Doubles" instance=ExtResource("12_hp_box_pla")]
+[node name="NearBBox" parent="Ui/Hud/Doubles" instance=ExtResource("12_hp_box_pla")]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -278,20 +278,20 @@ offset_top = 156.0
 offset_bottom = 206.0
 grow_horizontal = 0
 
-[node name="MessageBox" parent="Hud" instance=ExtResource("13_message_bo")]
+[node name="MessageBox" parent="Ui/Hud" instance=ExtResource("13_message_bo")]
 
-[node name="CommandMenu" parent="Hud" instance=ExtResource("14_command_me")]
+[node name="CommandMenu" parent="Ui/Hud" instance=ExtResource("14_command_me")]
 
-[node name="MoveMenu" parent="Hud" instance=ExtResource("15_move_menu")]
+[node name="MoveMenu" parent="Ui/Hud" instance=ExtResource("15_move_menu")]
 visible = false
 
-[node name="TargetMenu" parent="Hud" instance=ExtResource("16_target_men")]
+[node name="TargetMenu" parent="Ui/Hud" instance=ExtResource("16_target_men")]
 visible = false
 
-[node name="PartyMenu" parent="Hud" instance=ExtResource("17_party_menu")]
+[node name="PartyMenu" parent="Ui/Hud" instance=ExtResource("17_party_menu")]
 visible = false
 
-[node name="WaitPanel" type="Control" parent="Hud"]
+[node name="WaitPanel" type="Control" parent="Ui/Hud"]
 visible = false
 layout_mode = 1
 anchors_preset = 3
@@ -307,7 +307,7 @@ grow_horizontal = 0
 grow_vertical = 0
 mouse_filter = 2
 
-[node name="Cancel" type="Button" parent="Hud/WaitPanel"]
+[node name="Cancel" type="Button" parent="Ui/Hud/WaitPanel"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -322,7 +322,7 @@ script = ExtResource("2_t_battle_p")
 scene = NodePath("..")
 effects = NodePath("../Effects")
 camera = NodePath("../Camera")
-message_box = NodePath("../Hud/MessageBox")
+message_box = NodePath("../Ui/Hud/MessageBox")
 clock = NodePath("Clock")
 
 [node name="Clock" type="Timer" parent="Presenter"]

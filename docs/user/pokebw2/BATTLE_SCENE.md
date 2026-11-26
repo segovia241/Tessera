@@ -8,19 +8,24 @@ original intact, duplicate the scene (or make an inherited scene) and edit the c
 
 ## What is where
 
+The scene has two parts. `Stage` is the battlefield (backdrop, platforms, Pokémon): the battle camera
+pans and zooms it. `Ui` is a `CanvasLayer` with all the interface in `Ui/Hud`, a 640x360 control:
+HP boxes, message box and menus. It never moves with the camera and does not depend on the
+project's window size, so what you see in the editor is what the game shows.
+
 | Node | What it is |
 |---|---|
 | `Stage/Sky`, `Stage/Ground` | The backdrop (two gradients; give them any texture) |
 | `Stage/FarPlatform`, `Stage/NearPlatform` | The two platforms |
 | `Stage/Singles/FarA`, `Stage/Singles/NearA` | Where the Pokémon stand in a single battle |
 | `Stage/Doubles/FarA`, `FarB`, `NearA`, `NearB` | Doubles positions (the `Doubles` node is hidden: click its eye to see and edit it, then hide it again) |
-| `Hud/Singles/...Box`, `Hud/Doubles/...Box` | The HP boxes of each position |
-| `Hud/MessageBox` | The message line |
-| `Hud/CommandMenu` | Fight, Bag, Pokémon, Run (and Back in doubles) |
-| `Hud/MoveMenu` | The four moves and the Mega / Z-Move / Dynamax / Tera buttons (hidden; show it to edit) |
-| `Hud/TargetMenu` | Target choice in doubles (hidden) |
-| `Hud/PartyMenu` | The team, for switching and choosing leads (hidden) |
-| `Hud/WaitPanel` | The Cancel button shown while waiting for the other side (hidden) |
+| `Ui/Hud/Singles/...Box`, `Ui/Hud/Doubles/...Box` | The HP boxes of each position |
+| `Ui/Hud/MessageBox` | The message line |
+| `Ui/Hud/CommandMenu` | Fight, Bag, Pokémon, Run (and Back in doubles) |
+| `Ui/Hud/MoveMenu` | The four moves and the Mega / Z-Move / Dynamax / Tera buttons (hidden; show it to edit) |
+| `Ui/Hud/TargetMenu` | Target choice in doubles (hidden) |
+| `Ui/Hud/PartyMenu` | The team, for switching and choosing leads (hidden) |
+| `Ui/Hud/WaitPanel` | The Cancel button shown while waiting for the other side (hidden) |
 
 "Near" is always the player's own side, "Far" the opponent, whichever seat the player has.
 
