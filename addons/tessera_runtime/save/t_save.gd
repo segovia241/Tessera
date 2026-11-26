@@ -194,6 +194,11 @@ static func continue_game(tree: SceneTree, slot: int = 0) -> Error:
 	return tree.change_scene_to_file(_state.map_path)
 
 
+## Whether `map` is where a game being continued puts the player (before `map_started` applies it).
+static func is_continuing(map: TesseraMap) -> bool:
+	return _pending_location and _state != null and map.scene_path() == _state.map_path
+
+
 static func map_started(map: TesseraMap) -> void:
 	_ensure_state()
 	_state.clear_map_flags()

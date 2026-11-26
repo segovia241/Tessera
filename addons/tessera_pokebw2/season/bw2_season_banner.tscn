@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/season/t_bw2_season_banner.gd" id="1_banner"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/season/spring.png" id="2_spring"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/season/summer.png" id="3_summer"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/season/autumn.png" id="4_autumn"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/season/winter.png" id="5_winter"]
+
+[node name="SeasonBanner" type="Control" node_paths=PackedStringArray("fade_target", "picture")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+script = ExtResource("1_banner")
+fade_target = NodePath("Content")
+picture = NodePath("Content/Picture")
+pictures = Array[Texture2D]([ExtResource("2_spring"), ExtResource("3_summer"), ExtResource("4_autumn"), ExtResource("5_winter")])
+
+[node name="Content" type="Control" parent="."]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Black" type="ColorRect" parent="Content"]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Picture" type="TextureRect" parent="Content"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 64.0
+offset_top = -12.0
+offset_right = 576.0
+offset_bottom = 372.0
+mouse_filter = 2
+texture = ExtResource("2_spring")
+expand_mode = 1

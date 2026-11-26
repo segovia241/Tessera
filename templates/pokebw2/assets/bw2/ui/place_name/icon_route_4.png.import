@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://2qix1mpy3e7m"
-path="res://.godot/imported/collision.png-ec15e7783807970ede6d0a79781fede1.ctex"
+uid="uid://d0skrxbeew0d5"
+path="res://.godot/imported/icon_route_4.png-f16357c97c26a11f499c7e2bcfa9dffd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tiles/collision.png"
-dest_files=["res://.godot/imported/collision.png-ec15e7783807970ede6d0a79781fede1.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/ui/place_name/icon_route_4.png"
+dest_files=["res://.godot/imported/icon_route_4.png-f16357c97c26a11f499c7e2bcfa9dffd.ctex"]
 
 [params]
 

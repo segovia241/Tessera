@@ -319,3 +319,4 @@ BAG_CLOSE,Close,Cerrar
 BAG_TOSS_HOW_MANY,Toss how many?,¿Cuántos tiras?
 BAG_OK,OK,Aceptar
 NAME_INPUT_TOO_MANY_DIGITS,A name can have at most {count} digits.,Un nombre puede tener {count} números como mucho.
+PLACE_NAME_SAMPLE,Place name,Nombre del lugar

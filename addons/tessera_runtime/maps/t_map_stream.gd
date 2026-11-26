@@ -45,13 +45,13 @@ static func strip(map_scene: TesseraMap) -> void:
 		layer.free()
 
 
-## Takes out of `map_scene` the layers the stream draws: every TileMapLayer except the collision layer
-## and decoration.
+## Takes out of `map_scene` the layers the stream draws: every TileMapLayer except the data layers
+## (collision, behavior) and decoration.
 static func _take_drawn(map_scene: TesseraMap) -> Array[TileMapLayer]:
 	var out: Array[TileMapLayer] = []
-	var collision: TileMapLayer = map_scene.find_collision_layer()
+	var data_layers: Array[TileMapLayer] = map_scene.find_data_layers()
 	for layer: TileMapLayer in map_scene.find_children("*", "TileMapLayer", true, false):
-		if layer != collision and not layer.is_in_group(TesseraMap.DECORATION_GROUP):
+		if not data_layers.has(layer) and not layer.is_in_group(TesseraMap.DECORATION_GROUP):
 			layer.get_parent().remove_child(layer)
 			layer.owner = null
 			out.append(layer)

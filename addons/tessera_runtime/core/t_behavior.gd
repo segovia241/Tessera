@@ -62,6 +62,15 @@ static func is_registered(id: int) -> bool:
 	return _names.has(id)
 
 
+static func ids() -> PackedInt32Array:
+	_ensure_builtin()
+	var out: PackedInt32Array = PackedInt32Array()
+	for id: int in _names:
+		out.append(id)
+	out.sort()
+	return out
+
+
 static func flags(id: int) -> int:
 	if _flags.is_empty():
 		_ensure_builtin()

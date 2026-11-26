@@ -2,8 +2,9 @@
 class_name TesseraMap
 extends Node2D
 ## A grid map. Paint it with child TileMapLayer nodes whose TileSet has the custom data layers
-## `blocked` (bool), `elevation` (int) and `behavior` (String or int). An optional TileMapLayer named
-## "Collision" overrides blocked and elevation per cell and is hidden in game. TileMapLayers with a z_index
+## `blocked` (bool), `elevation` (int) and `behavior` (String or int). Data layers, the TileMapLayers
+## named "Collision" and "Behavior" (or in the group DATA_GROUP), painted with the data tile set
+## ([TDataTiles]), override blocked, elevation and behavior per cell and are hidden in game. TileMapLayers with a z_index
 ## above 0 are treated as decoration drawn over actors and do not affect the grid, and so are layers in
 ## the group DECORATION_GROUP (the border drawn around a map, as in pokeemerald). The camera reaches as
 ## far as anything is drawn. TesseraActor
@@ -19,10 +20,13 @@ signal talk_ended(session: TTalkSession, talker_node: TesseraActor, target_node:
 signal warp_entered(warp: TesseraWarp)
 
 const COLLISION_LAYER_NAME: String = "Collision"
+const BEHAVIOR_LAYER_NAME: String = "Behavior"
 const DECORATION_GROUP: StringName = &"tessera_decoration"
+const DATA_GROUP: StringName = &"tessera_data"
 const DATA_BLOCKED: String = "blocked"
 const DATA_ELEVATION: String = "elevation"
 const DATA_BEHAVIOR: String = "behavior"
+const DATA_FIELDS: String = "data_fields"
 
 ## Elevation of cells whose tiles define none. 3 is the usual ground level.
 @export_range(0, 15) var default_elevation: int = TMapGrid.ELEVATION_DEFAULT
@@ -40,7 +44,9 @@ const DATA_BEHAVIOR: String = "behavior"
 @export var auto_tick: bool = true
 ## Layer that overrides collision data. Empty uses a child TileMapLayer named "Collision".
 @export var collision_layer: TileMapLayer
-## Keep the collision override layer visible while the game runs.
+## Data layer for behaviors. Empty uses a child TileMapLayer named "Behavior".
+@export var behavior_layer: TileMapLayer
+## Keep the data layers (collision, behavior) visible while the game runs.
 @export var show_collision_in_game: bool = false
 ## Draw blocked cells, elevations and behaviors over the map in the editor.
 @export var show_collision_overlay: bool = false:
@@ -99,13 +105,13 @@ func build() -> void:
 	talks = world.get_talks()
 	talks.started.connect(_on_talk_started)
 	talks.ended.connect(_on_talk_ended)
-	var col: TileMapLayer = find_collision_layer()
-	if col != null and not show_collision_in_game:
-		col.visible = false
+	if not show_collision_in_game:
+		for data_layer: TileMapLayer in find_data_layers():
+			data_layer.visible = false
 	var nodes: Array[TesseraActor] = []
 	_collect_actor_nodes(self, nodes)
 	_collect_warps(self)
-	_place_arrival(nodes, TMapTravel.take_arrival())
+	var entry: int = _place_arrival(nodes, TMapTravel.take_arrival())
 	for node: TesseraActor in nodes:
 		register_actor_node(node)
 	world.step_finished.connect(_check_warp)
@@ -120,10 +126,13 @@ func build() -> void:
 	for player: TesseraPlayer in _players:
 		player.map_allows_running = allow_running
 	if is_inside_tree():
+		if entry == TMapTravel.Entry.START and TSave.is_continuing(self):
+			entry = TMapTravel.Entry.CONTINUE
 		TSave.map_started(self)
 		TMapMusic.play_for(self)
 	map_ready.emit()
 	if is_inside_tree():
+		TMapTravel.enter(self, entry)
 		TesseraNetwork.follow_into(self)
 
 
@@ -145,25 +154,28 @@ func _collect_warps(node: Node) -> void:
 			_collect_warps(child)
 
 
-func _place_arrival(nodes: Array[TesseraActor], arrival: Dictionary) -> void:
+func _place_arrival(nodes: Array[TesseraActor], arrival: Dictionary) -> int:
 	var connection: Dictionary = TMapTravel.take_connection(scene_path())
 	var cell: Vector2i = Vector2i.ZERO
 	var facing: int = TDir.NONE
+	var entry: int = TMapTravel.Entry.CONNECTION
 	if not connection.is_empty():
 		cell = connection.cell
 		facing = connection.facing
 	else:
 		var warp: TWarp = warps.arrival(arrival)
 		if warp == null:
-			return
+			return TMapTravel.Entry.START
 		cell = warp.arrival_cell(arrival.get("offset", Vector2i.ZERO))
 		facing = warp.arrival_facing
+		entry = TMapTravel.Entry.WARP
 	for node: TesseraActor in nodes:
 		if node is TesseraPlayer:
 			node.global_position = to_global(node.position_for_pixel(cell * get_tile_size()))
 			if facing != TDir.NONE:
 				node.facing = facing
-			return
+			break
+	return entry
 
 
 func _check_warp(actor: TActor) -> void:
@@ -246,9 +258,10 @@ func drawn_rect() -> Rect2i:
 		for s: TMapNeighbors.Span in neighbors.spans:
 			area = area.merge(s.rect)
 	area = area.grow(camera_margin)
+	var data_layers: Array[TileMapLayer] = find_data_layers()
 	for layer: TileMapLayer in layers:
 		var used: Rect2i = layer.get_used_rect()
-		if used.size != Vector2i.ZERO and layer != find_collision_layer():
+		if used.size != Vector2i.ZERO and not data_layers.has(layer):
 			area = used if area.size == Vector2i.ZERO else area.merge(used)
 	return area
 
@@ -259,10 +272,35 @@ func find_collision_layer() -> TileMapLayer:
 	return find_child(COLLISION_LAYER_NAME, true, false) as TileMapLayer
 
 
+func find_behavior_layer() -> TileMapLayer:
+	if behavior_layer != null:
+		return behavior_layer
+	return find_child(BEHAVIOR_LAYER_NAME, true, false) as TileMapLayer
+
+
+## The data layers in the order they apply: the collision layer, the behavior layer, then the layers
+## in the group DATA_GROUP in tree order.
+func find_data_layers() -> Array[TileMapLayer]:
+	var out: Array[TileMapLayer] = []
+	for layer: TileMapLayer in [find_collision_layer(), find_behavior_layer()]:
+		if layer != null and not out.has(layer):
+			out.append(layer)
+	var layers: Array[TileMapLayer] = []
+	_collect_layers(self, layers, true)
+	for layer: TileMapLayer in layers:
+		if layer.is_in_group(DATA_GROUP) and not out.has(layer):
+			out.append(layer)
+	return out
+
+
+func is_data_layer(layer: TileMapLayer) -> bool:
+	return find_data_layers().has(layer)
+
+
 func build_grid() -> TMapGrid:
 	var layers: Array[TileMapLayer] = []
 	_collect_layers(self, layers)
-	var col: TileMapLayer = find_collision_layer()
+	var data_layers: Array[TileMapLayer] = find_data_layers()
 	var area: Rect2i = Rect2i()
 	var first: bool = true
 	for layer: TileMapLayer in layers:
@@ -275,10 +313,10 @@ func build_grid() -> TMapGrid:
 		area = Rect2i(0, 0, 1, 1)
 	var g: TMapGrid = TMapGrid.new(area.size, get_tile_size_from(layers), area.position, default_elevation)
 	for layer: TileMapLayer in layers:
-		if layer != col and layer.z_index <= 0:
+		if not data_layers.has(layer) and layer.z_index <= 0:
 			_apply_layer(g, layer, false)
-	if col != null:
-		_apply_layer(g, col, true)
+	for layer: TileMapLayer in data_layers:
+		_apply_layer(g, layer, true)
 	return g
 
 
@@ -411,6 +449,16 @@ static func _apply_layer(g: TMapGrid, layer: TileMapLayer, override: bool) -> vo
 		var blocked: bool = g.is_blocked(cell)
 		var elevation: int = g.elevation_at(cell)
 		var behavior: int = g.behavior_at(cell)
+		if override and data.has_custom_data(DATA_FIELDS):
+			var fields: int = int(data.get_custom_data(DATA_FIELDS))
+			if fields & TDataTiles.FIELD_BLOCKED and data.has_custom_data(DATA_BLOCKED):
+				blocked = bool(data.get_custom_data(DATA_BLOCKED))
+			if fields & TDataTiles.FIELD_ELEVATION and data.has_custom_data(DATA_ELEVATION):
+				elevation = clampi(int(data.get_custom_data(DATA_ELEVATION)), 0, 15)
+			if fields & TDataTiles.FIELD_BEHAVIOR and data.has_custom_data(DATA_BEHAVIOR):
+				behavior = TBehavior.from_value(data.get_custom_data(DATA_BEHAVIOR))
+			g.set_cell(cell, blocked, elevation, behavior)
+			continue
 		if data.has_custom_data(DATA_BLOCKED):
 			var b: bool = bool(data.get_custom_data(DATA_BLOCKED))
 			blocked = b if override else (blocked or b)
@@ -450,7 +498,7 @@ func _update_overlay() -> void:
 		_overlay.draw.connect(_draw_overlay)
 		add_child(_overlay, false, Node.INTERNAL_MODE_BACK)
 		var layers: Array[TileMapLayer] = []
-		_collect_layers(self, layers)
+		_collect_layers(self, layers, true)
 		for layer: TileMapLayer in layers:
 			if not layer.changed.is_connected(_overlay.queue_redraw):
 				layer.changed.connect(_overlay.queue_redraw)
@@ -461,18 +509,36 @@ func _update_overlay() -> void:
 func _draw_overlay() -> void:
 	if not show_collision_overlay:
 		return
-	var g: TMapGrid = build_grid()
+	draw_data_overlay(_overlay, build_grid(), default_elevation)
+
+
+## Draws the grid the way the editor overlay shows it, with the pictures of the data tiles: a cell
+## with a behavior shows its behavior tile (with a red cross when it is also blocked and its
+## elevation when it is not `base_elevation`), any other blocked cell or cell off the base elevation
+## shows its collision tile.
+static func draw_data_overlay(canvas: CanvasItem, g: TMapGrid, base_elevation: int) -> void:
 	var t: int = g.tile_size
+	var behaviors: Texture2D = TDataTiles.atlas(t, TDataTiles.SOURCE_BEHAVIOR)
+	var collision: Texture2D = TDataTiles.atlas(t, TDataTiles.SOURCE_COLLISION)
 	var font: Font = ThemeDB.fallback_font
+	var font_size: int = maxi(t * 7 / 16, 6)
+	var size: Vector2 = Vector2(t, t)
 	for y: int in range(g.rect.position.y, g.rect.end.y):
 		for x: int in range(g.rect.position.x, g.rect.end.x):
 			var c: Vector2i = Vector2i(x, y)
-			var r: Rect2 = Rect2(Vector2(c * t), Vector2(t, t))
-			if g.is_blocked(c):
-				_overlay.draw_rect(r, Color(1, 0, 0, 0.35))
-			elif g.behavior_at(c) != TBehavior.NORMAL:
-				_overlay.draw_rect(r, Color(0, 0.6, 1, 0.3))
+			var r: Rect2 = Rect2(Vector2(c * t), size)
+			var behavior: int = g.behavior_at(c)
+			var blocked: bool = g.is_blocked(c)
 			var e: int = g.elevation_at(c)
-			if e != default_elevation:
-				_overlay.draw_string(font, r.position + Vector2(2, t - 3), str(e), HORIZONTAL_ALIGNMENT_LEFT,
-					-1, maxi(t / 2, 6), Color.YELLOW)
+			if behavior != TBehavior.NORMAL and TBehavior.is_registered(behavior):
+				canvas.draw_texture_rect_region(behaviors, r, Rect2(Vector2(TDataTiles.behavior_coords(behavior) * t), size))
+				if blocked:
+					canvas.draw_line(r.position, r.end, TDataTiles.BLOCKED_COLOR)
+					canvas.draw_line(Vector2(r.end.x, r.position.y), Vector2(r.position.x, r.end.y), TDataTiles.BLOCKED_COLOR)
+				if e != base_elevation:
+					var number: String = str(e)
+					var at: Vector2 = r.end - Vector2(font.get_string_size(number, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x + 1, 1)
+					canvas.draw_string_outline(font, at, number, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, 2, Color.BLACK)
+					canvas.draw_string(font, at, number, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color.YELLOW)
+			elif blocked or e != base_elevation:
+				canvas.draw_texture_rect_region(collision, r, Rect2(Vector2(TDataTiles.collision_coords(blocked, e) * t), size))

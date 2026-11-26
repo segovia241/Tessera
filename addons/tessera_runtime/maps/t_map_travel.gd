@@ -8,8 +8,19 @@ extends CanvasLayer
 ## The arrival is {`warp`: the name of the warp in the new map, `offset`: the cell of the warp the
 ## player stepped on, so a wide exit is left by the same column it was entered}. `origin` remembers the
 ## map and warp the player last left by, for warps that lead back where the player came from.
+##
+## Every map that starts in the tree reports how the player came in with [method enter]:
+## `events().map_entered(map, entry)` lets systems react to arrivals (the place name banner, seasons)
+## without the map knowing them.
 
 signal arrived(map_path: String)
+
+enum Entry { START, WARP, CONNECTION, CONTINUE }
+
+
+class Events:
+	extends RefCounted
+	signal map_entered(map: TesseraMap, entry: int)
 
 const FADE_SECONDS: float = 0.25
 const LAYER: int = 100
@@ -20,6 +31,8 @@ static var connection: Dictionary = {}
 static var switching: bool = false
 static var active: TMapTravel
 static var change_scenes: bool = true
+static var last_entry: int = Entry.START
+static var _events: Events = Events.new()
 
 var map_path: String = ""
 
@@ -37,6 +50,16 @@ static func travel(from: Node, to_map: String, to_warp: StringName, offset: Vect
 	active.map_path = to_map
 	from.get_tree().root.add_child(active)
 	return active
+
+
+static func events() -> Events:
+	return _events
+
+
+## Called by a map that started in the tree, after its player is placed: emits `map_entered`.
+static func enter(map: TesseraMap, entry: int) -> void:
+	last_entry = entry
+	_events.map_entered.emit(map, entry)
 
 
 static func take_arrival() -> Dictionary:

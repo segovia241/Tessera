@@ -3,7 +3,6 @@ extends SceneTree
 const T: int = 16
 const ROOT: String = "res://"
 const TILES_PNG: String = "res://assets/tiles/tiles.png"
-const COLLISION_PNG: String = "res://assets/tiles/collision.png"
 const HERO_PNG: String = "res://assets/characters/hero.png"
 const NPC_PNGS: PackedStringArray = ["res://assets/characters/npc_blue.png", "res://assets/characters/npc_green.png", "res://assets/characters/npc_purple.png"]
 const TILESET_PATH: String = "res://tilesets/demo_tiles.tres"
@@ -50,11 +49,6 @@ const LEGEND: Dictionary = {
 	"B": [Vector2i(7, 1), true, 3, ""],
 }
 
-const DIGITS: PackedStringArray = [
-	"111101101101111", "010110010010111", "111001111100111", "111001111001111", "101101111001001",
-	"111100111001111", "111100111101111", "111001001001001", "111101111101111", "111101111001111",
-]
-
 
 func _initialize() -> void:
 	var args: PackedStringArray = OS.get_cmdline_user_args()
@@ -71,7 +65,6 @@ func _make_images() -> void:
 	for dir: String in ["res://assets/characters", "res://assets/tiles"]:
 		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dir))
 	_save(_tiles_image(), TILES_PNG)
-	_save(_collision_image(), COLLISION_PNG)
 	_save(_character_image(Color("c8402f"), Color("3a2a1e")), HERO_PNG)
 	var colors: Array[Color] = [Color("3f6fc8"), Color("3f9a52"), Color("8a4fb0")]
 	var hair: Array[Color] = [Color("1e1e1e"), Color("c89a3a"), Color("6b3a1e")]
@@ -164,30 +157,6 @@ func _tiles_image() -> Image:
 	return img
 
 
-func _digit(img: Image, origin: Vector2i, value: int, color: Color) -> void:
-	var text: String = str(value)
-	for i: int in text.length():
-		var pattern: String = DIGITS[text.unicode_at(i) - 48]
-		for k: int in 15:
-			if pattern[k] == "1":
-				img.set_pixel(origin.x + i * 4 + k % 3, origin.y + k / 3, color)
-
-
-func _collision_image() -> Image:
-	var img: Image = Image.create(T * 16, T * 2, false, Image.FORMAT_RGBA8)
-	for e: int in 16:
-		var hue: float = float(e) / 16.0
-		var pass_color: Color = Color.from_hsv(hue, 0.6, 0.9, 0.45)
-		_tile_fill(img, Vector2i(e, 0), pass_color, pass_color, 0, 0)
-		_digit(img, Vector2i(e * T + 2, 2), e, Color.BLACK)
-		_tile_fill(img, Vector2i(e, 1), Color(0.85, 0.1, 0.1, 0.55), Color(0.85, 0.1, 0.1, 0.55), 0, 0)
-		for d: int in T:
-			img.set_pixel(e * T + d, T + d, Color(0.4, 0, 0, 0.8))
-			img.set_pixel(e * T + T - 1 - d, T + d, Color(0.4, 0, 0, 0.8))
-		_digit(img, Vector2i(e * T + 2, T + 2), e, Color.WHITE)
-	return img
-
-
 func _character_image(body: Color, hair: Color) -> Image:
 	var img: Image = Image.create(T * 3, T * 4, false, Image.FORMAT_RGBA8)
 	var skin: Color = Color("f0c8a0")
@@ -260,19 +229,7 @@ func _make_tilesets_and_scene() -> void:
 		data.set_custom_data("elevation", spec[2])
 		data.set_custom_data("behavior", spec[3])
 	ResourceSaver.save(tiles, TILESET_PATH)
-	var collision: TileSet = TileSet.new()
-	collision.tile_size = Vector2i(T, T)
-	_add_layers(collision, false)
-	var csrc: TileSetAtlasSource = TileSetAtlasSource.new()
-	csrc.texture = load(COLLISION_PNG)
-	csrc.texture_region_size = Vector2i(T, T)
-	collision.add_source(csrc, 0)
-	for row: int in 2:
-		for e: int in 16:
-			var coords: Vector2i = Vector2i(e, row)
-			csrc.create_tile(coords)
-			csrc.get_tile_data(coords, 0).set_custom_data("blocked", row == 1)
-			csrc.get_tile_data(coords, 0).set_custom_data("elevation", e)
+	var collision: TileSet = TDataTiles.build(T)
 	ResourceSaver.save(collision, COLLISION_TILESET_PATH)
 	tiles = load(TILESET_PATH)
 	collision = load(COLLISION_TILESET_PATH)
@@ -301,6 +258,11 @@ func _make_tilesets_and_scene() -> void:
 	col.tile_set = collision
 	col.modulate = Color(1, 1, 1, 0.8)
 	map.add_child(col)
+	var behavior_layer: TileMapLayer = TileMapLayer.new()
+	behavior_layer.name = "Behavior"
+	behavior_layer.tile_set = collision
+	behavior_layer.modulate = Color(1, 1, 1, 0.8)
+	map.add_child(behavior_layer)
 	var actors: Node2D = Node2D.new()
 	actors.name = "Actors"
 	actors.y_sort_enabled = true
@@ -316,7 +278,7 @@ func _make_tilesets_and_scene() -> void:
 		["Watcher", Vector2i(20, 2), 1, Vector2i(-1, -1), "", NPC_PNGS[1]],
 		["Walker", Vector2i(12, 9), 3, Vector2i(2, 0), "R", NPC_PNGS[2]],
 	]
-	var nodes: Array[Node] = [ground, col, actors, player]
+	var nodes: Array[Node] = [ground, col, behavior_layer, actors, player]
 	for spec: Array in npcs:
 		var npc: Node2D = actor_script.new()
 		npc.name = spec[0]
