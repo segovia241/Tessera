@@ -96,3 +96,23 @@ Both screens are scenes. Do not edit the copies inside the addons:
 
 Texts are in the translations (`NAME_INPUT_*`, `GENDER_SELECT_*`); add your own keys to your
 `game.csv`.
+
+## Who is being named
+
+The text entry shows who or what is being named next to the text, chosen with one argument:
+
+| Argument | Shows | Pressing it writes |
+|---|---|---|
+| `character` | A character sheet (texture or path) walking in place, facing down. `true` uses the player on the current map. | nothing |
+| `pokemon` | That Pokémon's menu icon (shiny and gender respected), animated | its species name |
+| `species` | The icon of a species (name or id) | the species name |
+| `picture` | Any texture, scene or node you give | `picture_text` |
+
+Shortcuts: `TNameInput.ask_player_name(tree, current, sheet)` (7 letters, the player walking),
+`TNameInput.ask_box_name(tree, current)` and, in Pokémon projects,
+`TBw2NameInput.ask_nickname(tree, pokemon)` (10 letters, its icon, the prompt names it). Await the
+returned screen's `closed` signal for the text.
+
+A module or a game adds its own kind of picture with
+`TNameInput.register_picture_source("arg", builder)`, where `builder` is a named static function
+`func(value) -> Dictionary` returning `{"node": Node}` and optionally `"text"` and `"name"`.

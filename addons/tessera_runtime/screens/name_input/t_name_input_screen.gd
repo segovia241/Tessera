@@ -4,7 +4,8 @@ extends TCursorScreen
 ## message. An on-screen keyboard of pages of characters, used with the pad, the pointer or a
 ## physical keyboard. What is asked comes in `args`: `prompt`, `prompt_args`, `max_length`,
 ## `text`, `default`, `allow_empty`, `allow_cancel`, `picture`, `picture_text`, `pages`, `page`,
-## `remember`, `max_digits`. The result is the text written, or null when it was cancelled. The scene is the
+## `remember`, `max_digits`, and any picture source of `TNameInput` (`character`; modules add
+## `pokemon`, `species`). The result is the text written, or null when it was cancelled. The scene is the
 ## design: keys, tabs, boards and character slots are scenes of their own.
 
 const SCREEN_ID: StringName = &"name_input"
@@ -181,7 +182,15 @@ func _opened() -> void:
 	_read_args()
 	_build_tabs()
 	_build_slots()
-	_show_picture(args.get("picture"))
+	var sourced: Dictionary = TNameInput.picture_for(args)
+	if not sourced.is_empty():
+		if not args.has("picture_text") and sourced.has("text"):
+			_picture_text = str(sourced["text"])
+		if not args.has("prompt_args") and sourced.has("name"):
+			_prompt_args = {"name": str(sourced["name"])}
+		_show_picture(sourced["node"])
+	else:
+		_show_picture(args.get("picture"))
 	if picture_button != null:
 		picture_button.pressed.connect(fill_from_picture)
 	_apply_page(_start_page())
