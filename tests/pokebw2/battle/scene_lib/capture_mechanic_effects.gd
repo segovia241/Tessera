@@ -52,7 +52,39 @@ func _run() -> void:
 			if frame % STEP == 0:
 				_shot("%s-%04d" % [String(entry[1]), frame])
 	await _legends()
+	await _ditto("limber", "ditto-move")
+	await _ditto("imposter", "ditto-imposter")
 	quit()
+
+
+func _ditto(ability: String, tag: String) -> void:
+	var scene: TBattleScene = _fresh()
+	scene.presenter.speed = 1.0
+	var ditto: String = "Ditto||redorb|%s|transform||85,85,85,85,85,85||||100|" % ability
+	var groudon: String = "Groudon||redorb|drought|swordsdance||85,85,85,85,85,85||||100|"
+	var session: TBattleSession = TBattleSession.new(TBattleSetup.vs_ai(ditto, groudon, TBattleBackend.SINGLES, "Nate", "Rival"))
+	var client: TBattleLocalClient = session.client("p1")
+	scene.bind(client)
+	var driver: TSceneDriver = TSceneDriver.new(self, scene)
+	session.start()
+	var frame: int = 0
+	var choices: int = 0
+	while choices < 2 and not scene.ended and frame < 6000:
+		if scene.is_choosing() and not scene.presenter.is_busy():
+			if client.last_request != null and client.last_request.kind == TBattleRequest.Kind.TEAM_PREVIEW:
+				driver.perform("default")
+			else:
+				choices += 1
+				if choices < 2:
+					driver.perform("move 1")
+		await process_frame
+		frame += 1
+		if frame % STEP == 0:
+			_shot("%s-%04d" % [tag, frame])
+	client.forfeit()
+	for i: int in 120:
+		await process_frame
+	session.close()
 
 
 func _legends() -> void:

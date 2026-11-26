@@ -19,6 +19,7 @@ var phases: Array[StringName] = []
 var ball_frames: int = 0
 var symbols: PackedStringArray = PackedStringArray()
 var symbols_shown: int = 0
+var transitions: Array[bool] = []
 
 
 func run() -> void:
@@ -29,6 +30,8 @@ func run() -> void:
 	await _test_foe_mega()
 	await _test_dynamax()
 	await _test_legends()
+	await _test_ditto("limber", "groudonprimal", "ditto move")
+	await _test_ditto("imposter", "groudon", "ditto imposter")
 	for i: int in 4:
 		await process_frame
 	check_eq(int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT)), orphans_before, "no orphan nodes after freeing every scene")
@@ -306,3 +309,47 @@ func _test_legends() -> void:
 	for i: int in 10:
 		await process_frame
 	check_eq(TShowdownEngine.open_battles(), 0, "legends: no battle is left open")
+
+
+func _on_ditto_effect(effect: StringName, slot: TBattleSlot) -> void:
+	if effect == &"mega" or effect == &"primal":
+		transitions.append(slot.near)
+
+
+## Ditto holding the Red Orb against Groudon holding its own: with Transform it copies the primal
+## Groudon, with Imposter (as a lead) the normal one, and its own sprite never plays a transition.
+func _test_ditto(ability: String, sheet_id: String, label: String) -> void:
+	viewport = SubViewport.new()
+	viewport.size = Vector2i(640, 360)
+	root.add_child(viewport)
+	scene = packed.instantiate() as TBattleScene
+	viewport.add_child(scene)
+	scene.presenter.speed = SPEED
+	transitions.clear()
+	scene.presenter.effects.effect_started.connect(_on_ditto_effect)
+	var ditto: String = "Ditto||redorb|%s|transform||85,85,85,85,85,85||||100|" % ability
+	var groudon: String = "Groudon||redorb|drought|swordsdance||85,85,85,85,85,85||||100|"
+	var session: TBattleSession = TBattleSession.new(TBattleSetup.vs_ai(ditto, groudon, TBattleBackend.SINGLES, "Nate", "Rival"))
+	var live: TBattleLocalClient = session.client("p1")
+	scene.bind(live)
+	driver = TSceneDriver.new(self, scene)
+	session.start()
+	check(await _settle_live(live), label + ": first request")
+	var slot: TBattleSlot = scene.slot_for("p1a")
+	if ability == "limber":
+		check(slot.sprite.texture.resource_path.begins_with(ANIMATED + "/ditto/back"), label + ": Ditto's own sheet before Transform")
+		driver.perform("move 1")
+		check(await _settle_live(live), label + ": the turn ends")
+	check(slot.sprite.texture.resource_path.begins_with(ANIMATED + "/" + sheet_id + "/back"), label + ": shows the copied form (%s)" % slot.sprite.texture.resource_path)
+	check(scene.slot_for("p2a").sprite.texture.resource_path.begins_with(ANIMATED + "/groudonprimal/front"), label + ": Groudon is primal")
+	check(_index_of(scene.presenter.messages, "Ditto transformed into Groudon") >= 0, label + ": transform message")
+	check_eq(transitions, [false] as Array[bool], label + ": only Groudon plays the Primal Reversion")
+	check(not slot.hp_box.mega_badge.visible, label + ": no badge on Ditto")
+	check_eq(slot.hp_box.name_label.text, "Ditto", label + ": the HP box still says Ditto")
+	live.forfeit()
+	var limit: int = Time.get_ticks_msec() + 20000
+	while Time.get_ticks_msec() < limit and (not scene.ended or session.has_thread()):
+		await process_frame
+	scene.presenter.effects.effect_started.disconnect(_on_ditto_effect)
+	session.close()
+	await _close()

@@ -10,11 +10,8 @@ uniform vec4 frame_uv = vec4(0.0, 0.0, 1.0, 1.0);
 uniform vec2 quad_center = vec2(0.0);
 uniform float flip_x = 1.0;
 
-float alpha_in_frame(sampler2D tex, vec2 uv) {
-	if (uv.x < frame_uv.x || uv.y < frame_uv.y || uv.x > frame_uv.z || uv.y > frame_uv.w) {
-		return 0.0;
-	}
-	return texture(tex, uv).a;
+float in_frame(vec2 uv) {
+	return (uv.x < frame_uv.x || uv.y < frame_uv.y || uv.x > frame_uv.z || uv.y > frame_uv.w) ? 0.0 : 1.0;
 }
 
 void vertex() {
@@ -25,12 +22,13 @@ void vertex() {
 }
 
 void fragment() {
-	float body = alpha_in_frame(TEXTURE, UV);
+	float body = texture(TEXTURE, UV).a * in_frame(UV);
 	vec2 px = TEXTURE_PIXEL_SIZE * width;
 	float around = 0.0;
 	for (int i = 0; i < 12; i++) {
 		float angle = float(i) * 0.5236;
-		around = max(around, alpha_in_frame(TEXTURE, UV + vec2(cos(angle), sin(angle)) * px));
+		vec2 near = UV + vec2(cos(angle), sin(angle)) * px;
+		around = max(around, texture(TEXTURE, near).a * in_frame(near));
 	}
 	float edge = clamp(around - body, 0.0, 1.0);
 	COLOR = vec4(glow.rgb * edge * amount + tint.rgb * body * tint_amount, 1.0);

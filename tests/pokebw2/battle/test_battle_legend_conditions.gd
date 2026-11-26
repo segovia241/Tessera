@@ -59,6 +59,7 @@ func run() -> void:
 	await _test_rayquaza()
 	await _test_primal()
 	await _test_sharing()
+	await _test_ditto()
 	for i: int in 10:
 		await process_frame
 	check_eq(TShowdownEngine.open_battles(), 0, "no battle is left open")
@@ -168,3 +169,29 @@ func _test_sharing() -> void:
 	var second: Result = await _play(abomasnow + "]" + _rayquaza("lifeorb"), WALL, PackedStringArray(["move 1 mega", "switch 2", "move 1"]))
 	check_eq(second.active_names[second.active_names.size() - 1], "Rayquaza", "sharing: Rayquaza is out")
 	check(not second.mega_flags[second.mega_flags.size() - 1], "sharing: Rayquaza cannot Mega Evolve after another Mega Evolution")
+
+
+func _test_ditto() -> void:
+	var groudon: String = _mon("Groudon", "redorb", "drought", "swordsdance")
+	var moved: Result = await _play(_mon("Ditto", "redorb", "limber", "transform"), groudon, PackedStringArray(["move 1", "move 1"]))
+	var used: int = moved.index_of("|move|p1a: Ditto|Transform|p2a: Groudon")
+	check(used > moved.index_of("|-primal|p2a: Groudon"), "ditto move: Groudon is already primal when Transform is used")
+	check_eq(moved.lines[used + 1] if used >= 0 else "", "|-transform|p1a: Ditto|p2a: Groudon", "ditto move: -transform right after the move")
+	check_eq(moved.count_of("|-primal|p1a"), 0, "ditto move: the copy does not revert, even holding the Red Orb")
+	check_eq(moved.count_of("|detailschange|p1a"), 0, "ditto move: no form change of its own")
+	check(moved.index_of("|move|p1a: Ditto|Swords Dance") > used, "ditto move: it uses the copied moves")
+	check(not moved.mega_flags.has(true), "ditto move: no Mega option")
+	var lead: Result = await _play(_mon("Ditto", "redorb", "imposter", "transform"), groudon, PackedStringArray(["move 1"]))
+	var copied: int = lead.index_of("|-transform|p1a: Ditto|p2a: Groudon|[from] ability: Imposter")
+	check(copied >= 0 and copied < lead.index_of("|turn|1"), "ditto imposter: it transforms by itself when it enters, before the first turn")
+	check(copied < lead.index_of("|-primal|p2a: Groudon"), "ditto imposter: as a lead it copies Groudon before Groudon reverts")
+	check_eq(lead.count_of("|-primal|p1a"), 0, "ditto imposter: the copy does not revert, even holding the Red Orb")
+	check(lead.index_of("|move|p1a: Ditto|Swords Dance") > copied, "ditto imposter: it uses the copied moves from the first turn")
+	var later: Result = await _play(WALL + "]" + _mon("Ditto", "redorb", "imposter", "transform"), groudon, PackedStringArray(["switch 2", "move 1"]))
+	var entered: int = later.index_of("|switch|p1a: Ditto")
+	check(entered > later.index_of("|-primal|p2a: Groudon"), "ditto imposter later: Groudon is already primal when Ditto enters")
+	check(later.index_of("|-transform|p1a: Ditto|p2a: Groudon|[from] ability: Imposter") == entered + 1, "ditto imposter later: it transforms as it enters")
+	check_eq(later.count_of("|-primal|p1a"), 0, "ditto imposter later: the copy does not revert")
+	var dragon: Result = await _play(_mon("Ditto", "lifeorb", "imposter", "transform"), _rayquaza("lifeorb", "dragondance,dragonascent"), PackedStringArray(["move 1"]))
+	check(dragon.index_of("|-transform|p1a: Ditto|p2a: Rayquaza") >= 0, "ditto imposter: it copies Rayquaza and Dragon Ascent")
+	check(not dragon.mega_flags.has(true), "ditto imposter: a copy of Rayquaza cannot Mega Evolve")

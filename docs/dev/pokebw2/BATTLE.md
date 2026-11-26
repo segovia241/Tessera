@@ -419,6 +419,14 @@ Ports of NoomEngine's `MegaEvolutionEffect`, `DynamaxEffect` and `MegaCutin`.
     once: they come back in already primal. The other's orb, no orb, or another species holding
     the orb do nothing, and the orb cannot be removed from its owner (Knock Off leaves it). A
     Primal Reversion does not use up the Mega Evolution, and both can revert in one battle.
+  - Ditto never reverts or Mega Evolves as a copy, even holding the orb: the orb looks at the
+    holder's own species and a transformed Pokémon is left out, and the Mega option needs the
+    holder's own species and moves. With the move Transform it copies whatever the target is then
+    (a primal Groudon gives `Groudon-Primal`). With Imposter it transforms as it enters; when both
+    lead, that is before the other's Primal Reversion, so it stays a normal Groudon facing a
+    primal one, and when it enters later it copies the primal form. The scene shows the copied
+    sheet, keeps Ditto's name in the HP box and plays no transition on it (checked in
+    `test_battle_mechanic_effects.gd`).
 - **Scenes per species**: `TBattleEffects.species_scenes` maps a base species id to its own
   transition, used for its Mega Evolution or Primal Reversion instead of `mega_scene`:
   `primal_kyogre_effect.tscn` (blues), `primal_groudon_effect.tscn` (reds) and
@@ -517,8 +525,8 @@ Battle Pokémon are animated exactly as in NoomEngine (`addons/nova_battle/stage
   `front.png`, `back.png`, `_shiny`, `_female`, `_female_shiny`, and `front.json` / `back.json`
   shared by all variants of a side. Species: Pikachu, Charizard, Lucario, Eevee, and the forms
   `charizardmegax`, `lucariomega`, `charizardgmax`, `pikachugmax`, `eeveegmax`, `gengargmax`,
-  `laprasgmax`, `snorlaxgmax`. Kyogre, Groudon and Rayquaza are baked from `pokebw2` with the same
-  tool (`python3 tools/extract/extract_bw2.py pokemon --sprites kyogre,groudon,rayquaza --destino
+  `laprasgmax`, `snorlaxgmax`. Kyogre, Groudon, Rayquaza and Ditto are baked from `pokebw2` with the same
+  tool (`python3 tools/extract/extract_bw2.py pokemon --sprites kyogre,groudon,rayquaza,ditto --destino
   <dir>` in NoomEngine, then `<dir>/graphics/pokemon/{animated,icons}` copied here); their forms
   `kyogreprimal`, `groudonprimal` and `rayquazamega` are not in B2W2 and have no animated sheet
   in PokemonGodotPersonal either, so they are the still 96x96 Essentials sprites
