@@ -1,0 +1,66 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/title_menu/t_state_save_preview.gd" id="1"]
+[ext_resource type="Theme" path="res://addons/tessera_pokebw2/screens/title_menu/bw2_title_menu_theme.tres" id="2"]
+
+[node name="Bw2StateSavePreview" type="Control" node_paths=PackedStringArray("name_label", "place_label", "time_label", "picture")]
+custom_minimum_size = Vector2(376, 100)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 376.0
+offset_bottom = 100.0
+mouse_filter = 2
+theme = ExtResource("2")
+script = ExtResource("1")
+name_label = NodePath("Name")
+place_label = NodePath("Place")
+time_label = NodePath("Time")
+picture = NodePath("Picture")
+
+[node name="Picture" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 68.0
+offset_bottom = 66.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="."]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 0.0
+offset_right = 372.0
+offset_bottom = 34.0
+theme_type_variation = &"Bw2MenuName"
+vertical_alignment = 1
+clip_text = true
+
+[node name="Place" type="Label" parent="."]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 32.0
+offset_right = 372.0
+offset_bottom = 66.0
+vertical_alignment = 1
+clip_text = true
+
+[node name="TimeTitle" type="Label" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 66.0
+offset_right = 132.0
+offset_bottom = 100.0
+text = "SAVE_PREVIEW_TIME"
+vertical_alignment = 1
+clip_text = true
+
+[node name="Time" type="Label" parent="."]
+layout_mode = 0
+offset_left = 136.0
+offset_top = 66.0
+offset_right = 372.0
+offset_bottom = 100.0
+vertical_alignment = 1
+clip_text = true

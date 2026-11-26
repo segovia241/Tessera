@@ -1,0 +1,168 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/title_menu/t_title_menu_screen.gd" id="1"]
+[ext_resource type="Theme" path="res://addons/tessera_pokebw2/screens/title_menu/bw2_title_menu_theme.tres" id="2"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/title_menu/bw2_title_menu_row.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/title_menu/bw2_title_menu_continue_row.tscn" id="4"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/title_menu/row.png" id="5"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/title_menu/row_selected.png" id="6"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/title_menu/background.png" id="7"]
+
+[node name="Bw2TitleMenuScreen" type="Control" node_paths=PackedStringArray("rows", "message_label", "warning", "warning_confirm_button", "warning_back_button", "warning_confirm_frame", "warning_back_frame", "scroll")]
+custom_minimum_size = Vector2(640, 360)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2")
+script = ExtResource("1")
+rows = NodePath("Scroll/Rows")
+row_scene = ExtResource("3")
+continue_row_scene = ExtResource("4")
+message_label = NodePath("Message")
+warning = NodePath("Warning")
+warning_confirm_button = NodePath("Warning/Confirm")
+warning_back_button = NodePath("Warning/Back")
+warning_confirm_frame = NodePath("Warning/Confirm/SelectedFrame")
+warning_back_frame = NodePath("Warning/Back/SelectedFrame")
+scroll = NodePath("Scroll")
+wrap = false
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+texture = ExtResource("7")
+expand_mode = 1
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 8.0
+offset_right = 528.0
+offset_bottom = 352.0
+focus_mode = 0
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="Rows" type="VBoxContainer" parent="Scroll"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Message" type="Label" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 296.0
+offset_right = 624.0
+offset_bottom = 356.0
+horizontal_alignment = 1
+vertical_alignment = 2
+autowrap_mode = 3
+
+[node name="Warning" type="ColorRect" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.07, 0.07, 0.09, 0.94)
+
+[node name="Title" type="Label" parent="Warning"]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 16.0
+offset_right = 576.0
+offset_bottom = 52.0
+theme_type_variation = &"Bw2MenuWarning"
+text = "TITLE_MENU_WARNING"
+
+[node name="Text" type="Label" parent="Warning"]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 60.0
+offset_right = 576.0
+offset_bottom = 228.0
+text = "TITLE_MENU_OVERWRITE"
+autowrap_mode = 3
+
+[node name="Confirm" type="Button" parent="Warning"]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 240.0
+offset_right = 528.0
+offset_bottom = 288.0
+focus_mode = 0
+
+[node name="Frame" type="TextureRect" parent="Warning/Confirm"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 416.0
+offset_bottom = 48.0
+mouse_filter = 2
+texture = ExtResource("5")
+expand_mode = 1
+
+[node name="SelectedFrame" type="TextureRect" parent="Warning/Confirm"]
+visible = false
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 416.0
+offset_bottom = 48.0
+mouse_filter = 2
+texture = ExtResource("6")
+expand_mode = 1
+
+[node name="Text" type="Label" parent="Warning/Confirm"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 0.0
+offset_right = 400.0
+offset_bottom = 48.0
+text = "TITLE_MENU_BEGIN"
+vertical_alignment = 1
+clip_text = true
+
+[node name="Back" type="Button" parent="Warning"]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 296.0
+offset_right = 528.0
+offset_bottom = 344.0
+focus_mode = 0
+
+[node name="Frame" type="TextureRect" parent="Warning/Back"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 416.0
+offset_bottom = 48.0
+mouse_filter = 2
+texture = ExtResource("5")
+expand_mode = 1
+
+[node name="SelectedFrame" type="TextureRect" parent="Warning/Back"]
+visible = false
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 416.0
+offset_bottom = 48.0
+mouse_filter = 2
+texture = ExtResource("6")
+expand_mode = 1
+
+[node name="Text" type="Label" parent="Warning/Back"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 0.0
+offset_right = 400.0
+offset_bottom = 48.0
+text = "TITLE_MENU_BACK"
+vertical_alignment = 1
+clip_text = true
