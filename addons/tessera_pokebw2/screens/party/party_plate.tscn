@@ -1,0 +1,190 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://addons/tessera_pokebw2/party/ui/party_theme.tres" id="1"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/party/t_party_plate.gd" id="2"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/screens/party/plate_skin.tres" id="3"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/screens/party/plate_skin_leader.tres" id="4"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/party/ui/status_icons.tres" id="5"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/item.png" id="6"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/mail.png" id="7"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/plate_other_normal.png" id="8"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/hp_bar.png" id="9"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/party/ui/pokemon_picture.tscn" id="10"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_green_small.ttf" id="11"]
+
+[node name="PartyPlate" type="Control" node_paths=PackedStringArray("background", "content", "picture", "name_label", "gender_label", "level_label", "hp_label", "hp_bar", "hp_fill_top", "hp_fill_bottom", "item_mark", "status_icon")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 126.0
+offset_bottom = 46.0
+custom_minimum_size = Vector2(126, 46)
+theme = ExtResource("1")
+script = ExtResource("2")
+skin = ExtResource("3")
+leader_skin = ExtResource("4")
+background = NodePath("Background")
+content = NodePath("Content")
+picture = NodePath("Content/Picture")
+name_label = NodePath("Content/Name")
+gender_label = NodePath("Content/Gender")
+level_label = NodePath("Content/Level")
+hp_label = NodePath("Content/Hp")
+hp_bar = NodePath("Content/HpBar")
+hp_fill_top = NodePath("Content/HpBar/Fill/Top")
+hp_fill_bottom = NodePath("Content/HpBar/Fill/Bottom")
+item_mark = NodePath("Content/Item")
+status_icon = NodePath("Content/Status")
+status_icons = ExtResource("5")
+item_texture = ExtResource("6")
+mail_texture = ExtResource("7")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 126.0
+offset_bottom = 46.0
+mouse_filter = 2
+texture = ExtResource("8")
+
+[node name="Content" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 126.0
+offset_bottom = 46.0
+mouse_filter = 2
+
+[node name="HpBar" type="TextureRect" parent="Content"]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 22.0
+offset_right = 112.0
+offset_bottom = 30.0
+mouse_filter = 2
+texture = ExtResource("9")
+
+[node name="Fill" type="Control" parent="Content/HpBar"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 3.0
+offset_right = 63.0
+offset_bottom = 5.0
+mouse_filter = 2
+
+[node name="Top" type="ColorRect" parent="Content/HpBar/Fill"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 48.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0.384, 1, 0.384, 1)
+
+[node name="Bottom" type="ColorRect" parent="Content/HpBar/Fill"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 1.0
+offset_right = 48.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.094, 0.773, 0.125, 1)
+
+[node name="Picture" parent="Content" instance=ExtResource("10")]
+layout_mode = 0
+offset_left = 2.0
+offset_top = -2.0
+offset_right = 34.0
+offset_bottom = 30.0
+
+[node name="Item" type="TextureRect" parent="Content"]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 22.0
+offset_right = 34.0
+offset_bottom = 30.0
+mouse_filter = 2
+texture = ExtResource("6")
+visible = false
+stretch_mode = 3
+
+[node name="Status" type="TextureRect" parent="Content"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 34.0
+offset_right = 38.0
+offset_bottom = 42.0
+mouse_filter = 2
+visible = false
+stretch_mode = 2
+
+[node name="Name" type="Label" parent="Content"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 5.0
+offset_right = 176.0
+offset_bottom = 37.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.2, 0.2, 0.26, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 26
+text = "Pokémon"
+auto_translate_mode = 2
+vertical_alignment = 1
+clip_text = true
+
+[node name="Gender" type="Label" parent="Content"]
+layout_mode = 0
+offset_left = 108.0
+offset_top = 5.0
+offset_right = 132.0
+offset_bottom = 37.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0, 0.8, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0.25, 0.38, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 26
+auto_translate_mode = 2
+vertical_alignment = 1
+clip_text = true
+
+[node name="Level" type="Label" parent="Content"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 31.0
+offset_right = 86.0
+offset_bottom = 55.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.2, 0.2, 0.26, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 18
+theme_override_fonts/font = ExtResource("11")
+auto_translate_mode = 2
+vertical_alignment = 1
+
+[node name="Hp" type="Label" parent="Content"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 31.0
+offset_right = 186.0
+offset_bottom = 55.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.2, 0.2, 0.26, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 18
+theme_override_fonts/font = ExtResource("11")
+auto_translate_mode = 2
+horizontal_alignment = 2
+vertical_alignment = 1

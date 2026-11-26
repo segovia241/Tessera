@@ -4,7 +4,8 @@ extends CanvasLayer
 ## layer, a child of the root, stays on top through every map change with a button to leave. Leaving
 ## (the button, or back on Android) returns to `return_scene`, which rebuilds the app. While it runs,
 ## 2D maps are drawn at a game's resolution (`game_size`, the size of a new project by default) with
-## unfiltered textures, as they would be in the game, not at the app's.
+## unfiltered textures, as they would be in the game, not at the app's. The debug menu (F6, and
+## the entry of the in-game menu) is available while a demo runs, in any build.
 
 signal left
 
@@ -26,6 +27,8 @@ static func start(tree: SceneTree, scene: String, p_return_scene: String = MAIN_
 		return null
 	TMapTravel.cancel()
 	TesseraWorldView.game_override = {"size": game_size, "texture_filter": Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST}
+	ProjectSettings.set_setting(TDebugMenu.SETTING, true)
+	TDebugMenu.install(tree)
 	active = TDemoSession.new()
 	active._scene = scene
 	active.return_scene = p_return_scene
@@ -59,6 +62,8 @@ func leave() -> void:
 	active = null
 	TMapTravel.cancel()
 	TesseraWorldView.game_override = {}
+	TDebugMenu.close()
+	ProjectSettings.set_setting(TDebugMenu.SETTING, null)
 	get_tree().quit_on_go_back = _quit_on_back
 	get_tree().change_scene_to_file(return_scene)
 	left.emit()

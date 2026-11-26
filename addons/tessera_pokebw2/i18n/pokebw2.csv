@@ -216,3 +216,193 @@ OPTIONS_BATTLE_STYLE_SET,Set,Mantener
 OPTIONS_HINT_BATTLE_SCENE,You can choose whether to view move animations.,Puedes elegir si quieres ver las animaciones de los movimientos.
 OPTIONS_HINT_BATTLE_STYLE,You can choose to switch Pokémon when an opponent's Pokémon faints.,Puedes elegir si cambias de Pokémon cuando se debilita uno del rival.
 OPTIONS_RESET_SHORT,Reset,Reiniciar
+PARTY_MENU_TITLE,Pokémon,Pokémon
+PARTY_EGG,Egg,Huevo
+PARTY_PROMPT_CHOOSE,Choose a Pokémon.,Elige a un Pokémon.
+PARTY_PROMPT_WHAT,Do what with {name}?,¿Qué hacer con {name}?
+PARTY_PROMPT_SWITCH,Move to where?,¿Con quién lo cambias?
+PARTY_PROMPT_ITEM,Do what with an item?,¿Qué hacer con el objeto?
+PARTY_MSG_CANNOT_CHOOSE,{name} can't be chosen.,No puedes elegir a {name}.
+PARTY_MSG_NO_ITEM,{name} isn't holding anything.,{name} no lleva ningún objeto.
+PARTY_MSG_ITEM_TAKEN,Put the {item} in the Bag.,Has guardado {item} en la Mochila.
+PARTY_MSG_ITEM_GIVEN,{name} is now holding the {item}.,{name} lleva ahora {item}.
+PARTY_MSG_BAG_FULL,The Bag has no room for the {item}.,No queda sitio en la Mochila para {item}.
+PARTY_MSG_NO_BAG,There is no Bag to use.,No hay Mochila que usar.
+PARTY_MENU_SUMMARY,SUMMARY,DATOS
+PARTY_MENU_SWITCH,SWITCH,CAMBIAR
+PARTY_MENU_ITEM,ITEM,OBJETO
+PARTY_MENU_CANCEL,CANCEL,SALIR
+PARTY_MENU_GIVE,GIVE,DAR
+PARTY_MENU_TAKE,TAKE,QUITAR
+PARTY_PREVIEW_EMPTY,No Pokémon,Sin Pokémon
+SUMMARY_NONE,None,Ninguno
+SUMMARY_PP,{pp}/{max},{pp}/{max}
+SUMMARY_VIEW_IVS,IVs,IVs
+SUMMARY_VIEW_EVS,EVs,EVs
+SUMMARY_BUTTON_DONE,Done,Listo
+SUMMARY_BUTTON_MARKINGS,Markings,Marcas
+SUMMARY_BUTTON_VIEW,IVs / EVs,IVs / EVs
+SUMMARY_BUTTON_REORDER,Reorder,Reordenar
+SUMMARY_TYPE,Type,Tipo
+SUMMARY_ABILITY,Ability,Habilidad
+SUMMARY_ITEM,Item,Objeto
+SUMMARY_TERA_TYPE,Tera Type,Teratipo
+SUMMARY_EXPERIENCE,Exp. Points,Puntos Exp.
+SUMMARY_TO_NEXT,To Next Lv.,Sig. nivel
+SUMMARY_POWER,Pow.,Pot.
+SUMMARY_ACCURACY,Acc.,Prec.
+SUMMARY_OT,OT,EO
+SUMMARY_ID,ID No.,N.º ID
+POKEMON_STAT_HP,HP,PS
+POKEMON_DATE,{month}/{day}/{year},{day}/{month}/{year}
+POKEMON_THOUSANDS,",",.
+POKEMON_JUDGE_0,No good,Fatal
+POKEMON_JUDGE_1,Decent,Normal
+POKEMON_JUDGE_2,Pretty good,Bien
+POKEMON_JUDGE_3,Very good,Muy bien
+POKEMON_JUDGE_4,Fantastic,Fantástico
+POKEMON_JUDGE_5,Best,Inmejorable
+POKEMON_NATURE_HARDY,Hardy,Fuerte
+POKEMON_NATURE_LONELY,Lonely,Huraña
+POKEMON_NATURE_BRAVE,Brave,Audaz
+POKEMON_NATURE_ADAMANT,Adamant,Firme
+POKEMON_NATURE_NAUGHTY,Naughty,Pícara
+POKEMON_NATURE_BOLD,Bold,Osada
+POKEMON_NATURE_DOCILE,Docile,Dócil
+POKEMON_NATURE_RELAXED,Relaxed,Plácida
+POKEMON_NATURE_IMPISH,Impish,Agitada
+POKEMON_NATURE_LAX,Lax,Floja
+POKEMON_NATURE_TIMID,Timid,Miedosa
+POKEMON_NATURE_HASTY,Hasty,Activa
+POKEMON_NATURE_SERIOUS,Serious,Seria
+POKEMON_NATURE_JOLLY,Jolly,Alegre
+POKEMON_NATURE_NAIVE,Naive,Ingenua
+POKEMON_NATURE_MODEST,Modest,Modesta
+POKEMON_NATURE_MILD,Mild,Afable
+POKEMON_NATURE_QUIET,Quiet,Mansa
+POKEMON_NATURE_BASHFUL,Bashful,Tímida
+POKEMON_NATURE_RASH,Rash,Alocada
+POKEMON_NATURE_CALM,Calm,Serena
+POKEMON_NATURE_GENTLE,Gentle,Amable
+POKEMON_NATURE_SASSY,Sassy,Grosera
+POKEMON_NATURE_CAREFUL,Careful,Cauta
+POKEMON_NATURE_QUIRKY,Quirky,Rara
+POKEMON_CHARACTERISTIC_HP_0,Loves to eat.,Le encanta comer.
+POKEMON_CHARACTERISTIC_HP_1,Takes plenty of siestas.,A menudo se duerme.
+POKEMON_CHARACTERISTIC_HP_2,Nods off a lot.,Duerme mucho.
+POKEMON_CHARACTERISTIC_HP_3,Scatters things often.,Suele desordenar cosas.
+POKEMON_CHARACTERISTIC_HP_4,Likes to relax.,Le gusta relajarse.
+POKEMON_CHARACTERISTIC_ATK_0,Proud of its power.,Orgulloso de su fuerza.
+POKEMON_CHARACTERISTIC_ATK_1,Likes to thrash about.,Le gusta revolverse.
+POKEMON_CHARACTERISTIC_ATK_2,A little quick tempered.,A veces se enfada.
+POKEMON_CHARACTERISTIC_ATK_3,Likes to fight.,Le gusta luchar.
+POKEMON_CHARACTERISTIC_ATK_4,Quick tempered.,Tiene mal genio.
+POKEMON_CHARACTERISTIC_DEF_0,Sturdy body.,Cuerpo resistente.
+POKEMON_CHARACTERISTIC_DEF_1,Capable of taking hits.,Aguanta bien los golpes.
+POKEMON_CHARACTERISTIC_DEF_2,Highly persistent.,Muy persistente.
+POKEMON_CHARACTERISTIC_DEF_3,Good endurance.,Muy resistente.
+POKEMON_CHARACTERISTIC_DEF_4,Good perseverance.,Muy perseverante.
+POKEMON_CHARACTERISTIC_SPE_0,Likes to run.,Le gusta correr.
+POKEMON_CHARACTERISTIC_SPE_1,Alert to sounds.,Alerta a los sonidos.
+POKEMON_CHARACTERISTIC_SPE_2,Impetuous and silly.,Impetuoso y bobo.
+POKEMON_CHARACTERISTIC_SPE_3,Somewhat of a clown.,Le gusta hacer el tonto.
+POKEMON_CHARACTERISTIC_SPE_4,Quick to flee.,Huye rápido.
+POKEMON_CHARACTERISTIC_SPA_0,Highly curious.,Muy curioso.
+POKEMON_CHARACTERISTIC_SPA_1,Mischievous.,Le gusta hacer travesuras.
+POKEMON_CHARACTERISTIC_SPA_2,Thoroughly cunning.,Muy astuto.
+POKEMON_CHARACTERISTIC_SPA_3,Often lost in thought.,Suele estar en Babia.
+POKEMON_CHARACTERISTIC_SPA_4,Very finicky.,Muy melindroso.
+POKEMON_CHARACTERISTIC_SPD_0,Strong willed.,De voluntad firme.
+POKEMON_CHARACTERISTIC_SPD_1,Somewhat vain.,Algo orgulloso.
+POKEMON_CHARACTERISTIC_SPD_2,Strongly defiant.,Muy insolente.
+POKEMON_CHARACTERISTIC_SPD_3,Hates to lose.,Odia perder.
+POKEMON_CHARACTERISTIC_SPD_4,Somewhat stubborn.,Algo cabezota.
+PARTY_LEVEL,Lv.{level},Nv.{level}
+PARTY_HP,{hp} / {max},{hp} / {max}
+PARTY_BUTTON_CANCEL,CANCEL,SALIR
+SUMMARY_TITLE,POKéMON INFO,DATOS POKéMON
+SUMMARY_TITLE_PAGE,« {page} »,« {page} »
+SUMMARY_PAGE_STATUS,STATUS,ESTADO
+SUMMARY_PAGE_STATS,STATS,CARACTERÍSTICAS
+SUMMARY_PAGE_MOVES,MOVES,MOVIMIENTOS
+SUMMARY_PAGE_TRAINING,TRAINING,ENTRENAMIENTO
+SUMMARY_LEVEL,Lv. {level},Nv. {level}
+SUMMARY_DEX_NUMBER,Dex No.,N.º Dex
+SUMMARY_NAME,Name,Nombre
+SUMMARY_PP_NAME,PP,PP
+SUMMARY_BUTTON_MOVES,Moves,Movimientos
+SUMMARY_VIEW_STATS,STATS,CARACTERÍSTICAS
+SUMMARY_YES,Yes,Sí
+SUMMARY_NO,No,No
+SUMMARY_POKERUS_ACTIVE,Infected,Infectado
+SUMMARY_POKERUS_CURED,Cured,Curado
+SUMMARY_MEMO_NATURE,{value} nature.,Natur. {value}.
+SUMMARY_MEMO_MET_DATE,{value},{value}
+SUMMARY_MEMO_MET_LEVEL,Met at Lv. {value}.,Hallado al Nv. {value}.
+SUMMARY_MEMO_EGG_DATE,Egg {value},Huevo {value}
+SUMMARY_MEMO_HATCHED_DATE,Born {value},Nació {value}
+POKEMON_CATEGORY_PHYSICAL,Physical,Físico
+POKEMON_CATEGORY_SPECIAL,Special,Especial
+POKEMON_CATEGORY_STATUS,Status,Estado
+BW2BAG_POCKET_MEDICINE,Medicine,Medicinas
+BW2BAG_POCKET_TMS_HMS,TMs & HMs,MT y MO
+BW2BAG_POCKET_BERRIES,Berries,Bayas
+BW2BAG_PROMPT_USE_ON,Use on which Pokémon?,¿En qué Pokémon lo usas?
+BW2BAG_MSG_NO_POKEMON,There is no Pokémon to use it on.,No hay ningún Pokémon en el que usarlo.
+BW2BAG_MSG_NO_EFFECT,It won't have any effect.,No tendría ningún efecto.
+BW2BAG_MSG_HP_RESTORED,{name}'s HP was restored by {amount} points.,{name} ha recuperado {amount} PS.
+BW2BAG_MSG_CURED,{name} became healthy.,{name} se ha curado.
+BW2BAG_MSG_REVIVED,{name} recovered from fainting!,¡{name} se ha recuperado del debilitamiento!
+DEBUG_SECTION_POKEMON,Pokémon,Pokémon
+DEBUG_BW2_PARTY,Party,Equipo
+DEBUG_BW2_BAG,Bag,Mochila
+DEBUG_BW2_MONEY,Money,Dinero
+DEBUG_BW2_HEAL_ALL,Heal the party,Curar al equipo
+DEBUG_BW2_HEALED,Healed.,Curado.
+DEBUG_BW2_ADD_POKEMON,Add a Pokémon,Añadir un Pokémon
+DEBUG_BW2_CLEAR_PARTY,Empty the party,Vaciar el equipo
+DEBUG_BW2_PARTY_CLEARED,The party is empty.,El equipo está vacío.
+DEBUG_BW2_PARTY_FULL,The party is full.,El equipo está lleno.
+DEBUG_BW2_UNKNOWN,Unknown: {id},Desconocido: {id}
+DEBUG_BW2_OT,Debug,Debug
+DEBUG_BW2_ADDED,{name} Lv.{level},{name} Nv.{level}
+DEBUG_BW2_INFO,Species and stats,Especie y estadísticas
+DEBUG_BW2_LEVEL_STEP,Level {step},Nivel {step}
+DEBUG_BW2_LEVEL_SET,Set level {level},Poner nivel {level}
+DEBUG_BW2_LEVEL_NOW,{name} is now level {level}.,{name} ahora es de nivel {level}.
+DEBUG_BW2_HEAL,Heal,Curar
+DEBUG_BW2_FAINT,Faint,Debilitar
+DEBUG_BW2_FAINTED,{name} fainted.,{name} se ha debilitado.
+DEBUG_BW2_STATUS,Status problem,Problema de estado
+DEBUG_BW2_SHINY,Shiny,Variocolor
+DEBUG_BW2_GENDER,Gender,Sexo
+DEBUG_BW2_NATURE,Nature,Naturaleza
+DEBUG_BW2_HELD_ITEM,Held item,Objeto equipado
+DEBUG_BW2_NO_ITEM,No item,Sin objeto
+DEBUG_BW2_MOVES,Moves,Movimientos
+DEBUG_BW2_RESTORE_PP,Restore PP,Restaurar PP
+DEBUG_BW2_FORGET_MOVE,Forget this move,Olvidar este movimiento
+DEBUG_BW2_KNOWS_MOVE,It already knows that move.,Ya conoce ese movimiento.
+DEBUG_BW2_LEARNED,{name} learned {move}.,{name} ha aprendido {move}.
+DEBUG_BW2_LAST_MOVE,It cannot forget its only move.,No puede olvidar su único movimiento.
+DEBUG_BW2_FORGOT,Forgotten.,Olvidado.
+DEBUG_BW2_IVS_MAX,All IVs to 31,Todos los IV a 31
+DEBUG_BW2_IVS_ZERO,All IVs to 0,Todos los IV a 0
+DEBUG_BW2_EVS_ZERO,Clear EVs,Borrar los EV
+DEBUG_BW2_SPECIES,Change species,Cambiar de especie
+DEBUG_BW2_MOVE_UP,Move up,Subir
+DEBUG_BW2_MOVE_DOWN,Move down,Bajar
+DEBUG_BW2_MOVED,Moved.,Movido.
+DEBUG_BW2_DUPLICATE,Duplicate,Duplicar
+DEBUG_BW2_DELETE,Delete,Borrar
+DEBUG_BW2_DELETED,{name} was removed.,{name} se ha quitado.
+DEBUG_BW2_CLEAR_BAG,Empty the bag,Vaciar la mochila
+DEBUG_BW2_BAG_CLEARED,The bag is empty.,La mochila está vacía.
+DEBUG_BW2_ADD_ITEM,Add an item,Añadir un objeto
+DEBUG_BW2_ADD_N,Add {n},Añadir {n}
+DEBUG_BW2_REMOVE_N,Remove {n},Quitar {n}
+DEBUG_BW2_REMOVE_ALL,Remove all,Quitar todos
+DEBUG_BW2_NO_ROOM,There is no room.,No hay sitio.
+DEBUG_BW2_ITEM_COUNT,{item}: {count},{item}: {count}
+DEBUG_BW2_MONEY_STEP,Money {step},Dinero {step}
+DEBUG_BW2_MONEY_ZERO,Money to 0,Dinero a 0

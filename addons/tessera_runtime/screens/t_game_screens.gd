@@ -23,6 +23,7 @@ static var _layer: CanvasLayer = null
 static var _host: TesseraScreenHost = null
 static var _locked: Array[TPlayerController] = []
 static var _events: Events = Events.new()
+static var _closed_frame: int = -100
 
 
 static func events() -> Events:
@@ -75,6 +76,12 @@ static func is_open(id: StringName) -> bool:
 static func any_open() -> bool:
 	_prune()
 	return not _stack.is_empty()
+
+
+## True for a couple of frames after the last screen closed, so the press that closed it does not
+## also act on the map (reopen the menu, start a talk).
+static func just_closed() -> bool:
+	return Engine.get_process_frames() - _closed_frame <= 2
 
 
 static func host() -> TesseraScreenHost:
@@ -131,6 +138,7 @@ static func close(screen: TGameScreen, value: Variant = null) -> void:
 		leaving.queue_free()
 	_refresh_visibility()
 	if _stack.is_empty():
+		_closed_frame = Engine.get_process_frames()
 		_unlock_players()
 		if _layer != null and is_instance_valid(_layer):
 			_layer.visible = false
@@ -172,6 +180,8 @@ static func _refresh_visibility() -> void:
 	for i: int in range(_stack.size() - 1, -1, -1):
 		_stack[i].visible = not covered
 		covered = covered or _stack[i].opaque
+	if _host != null and is_instance_valid(_host):
+		_host.see_through = not covered
 
 
 static func _lock_players(tree: SceneTree) -> void:

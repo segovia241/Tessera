@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://addons/tessera_pokebw2/party/ui/party_theme.tres" id="1"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/summary/t_summary_memo_line.gd" id="2"]
+
+[node name="SummaryMemoText" type="Control" node_paths=PackedStringArray("value_label")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 170.0
+offset_bottom = 64.0
+custom_minimum_size = Vector2(0, 64)
+mouse_filter = 2
+theme = ExtResource("1")
+script = ExtResource("2")
+field = 19
+value_label = NodePath("Value")
+
+[node name="Value" type="Label" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 170.0
+offset_bottom = 64.0
+scale = Vector2(1, 1)
+theme_override_colors/font_color = Color(0.29, 0.29, 0.32, 1)
+theme_override_colors/font_shadow_color = Color(0.78, 0.78, 0.8, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 26
+text = "-"
+auto_translate_mode = 2
+vertical_alignment = 0
+autowrap_mode = 3
+theme_override_constants/line_spacing = 0

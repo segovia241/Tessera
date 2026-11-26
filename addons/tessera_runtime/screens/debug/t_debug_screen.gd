@@ -35,7 +35,13 @@ func _opened() -> void:
 
 
 func _resumed(_child: TGameScreen, _child_result: Variant) -> void:
-	refresh()
+	if menu == null:
+		refresh()
+		return
+	var keep: int = selected
+	rebuild()
+	if not items.is_empty():
+		select(clampi(keep, 0, items.size() - 1))
 
 
 ## Builds the headers and entries again.

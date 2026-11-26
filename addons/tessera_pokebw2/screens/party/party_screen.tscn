@@ -1,0 +1,215 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://addons/tessera_pokebw2/party/ui/party_theme.tres" id="1"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/party/t_party_screen.gd" id="2"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/party/party_plate.tscn" id="3"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/background.png" id="4"]
+[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/party/close.png" id="5"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/party/party_menu.tscn" id="6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 1)
+anti_aliasing = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.25, 0.27, 0.33, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(0.09, 0.1, 0.14, 1)
+anti_aliasing = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.75, 0.77, 0.8, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 1
+
+[node name="PartyScreen" type="Control" node_paths=PackedStringArray("plate_slots", "menu", "message_label", "dim", "back_button", "background")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1")
+script = ExtResource("2")
+plate_scene = ExtResource("3")
+plate_slots = [NodePath("Stage/Plates/Slot0"), NodePath("Stage/Plates/Slot1"), NodePath("Stage/Plates/Slot2"), NodePath("Stage/Plates/Slot3"), NodePath("Stage/Plates/Slot4"), NodePath("Stage/Plates/Slot5")]
+menu = NodePath("Stage/Menu")
+message_label = NodePath("Stage/MessageBox/Message")
+dim = NodePath("Stage/Dim")
+back_button = NodePath("Stage/Cancel")
+background = NodePath("Stage/Background")
+
+[node name="Stage" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 320.0
+offset_bottom = 180.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+clip_contents = true
+
+[node name="Background" type="TextureRect" parent="Stage"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 576.0
+offset_bottom = 372.0
+mouse_filter = 2
+texture = ExtResource("4")
+stretch_mode = 1
+
+[node name="Plates" type="Control" parent="Stage"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+
+[node name="Slot0" type="Control" parent="Stage/Plates"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 3.0
+offset_right = 159.0
+offset_bottom = 49.0
+mouse_filter = 2
+
+[node name="Slot1" type="Control" parent="Stage/Plates"]
+layout_mode = 0
+offset_left = 161.0
+offset_top = 11.0
+offset_right = 287.0
+offset_bottom = 57.0
+mouse_filter = 2
+
+[node name="Slot2" type="Control" parent="Stage/Plates"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 51.0
+offset_right = 159.0
+offset_bottom = 97.0
+mouse_filter = 2
+
+[node name="Slot3" type="Control" parent="Stage/Plates"]
+layout_mode = 0
+offset_left = 161.0
+offset_top = 59.0
+offset_right = 287.0
+offset_bottom = 105.0
+mouse_filter = 2
+
+[node name="Slot4" type="Control" parent="Stage/Plates"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 99.0
+offset_right = 159.0
+offset_bottom = 145.0
+mouse_filter = 2
+
+[node name="Slot5" type="Control" parent="Stage/Plates"]
+layout_mode = 0
+offset_left = 161.0
+offset_top = 107.0
+offset_right = 287.0
+offset_bottom = 153.0
+mouse_filter = 2
+
+[node name="Dim" type="ColorRect" parent="Stage"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 320.0
+offset_bottom = 180.0
+visible = false
+color = Color(0, 0, 0, 0.5)
+
+[node name="MessageBox" type="Panel" parent="Stage"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 155.0
+offset_right = 229.0
+offset_bottom = 178.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="Message" type="Label" parent="Stage/MessageBox"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 3.0
+offset_right = 431.0
+offset_bottom = 35.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.29, 0.29, 0.32, 1)
+theme_override_colors/font_shadow_color = Color(0.78, 0.78, 0.8, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 26
+text = "PARTY_PROMPT_CHOOSE"
+auto_translate_mode = 2
+vertical_alignment = 1
+clip_text = true
+
+[node name="Cancel" type="TextureButton" parent="Stage"]
+layout_mode = 0
+offset_left = 233.0
+offset_top = 155.0
+offset_right = 317.0
+offset_bottom = 178.0
+focus_mode = 0
+
+[node name="Back" type="Panel" parent="Stage/Cancel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 84.0
+offset_bottom = 23.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+
+[node name="Label" type="Label" parent="Stage/Cancel"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 3.0
+offset_right = 104.0
+offset_bottom = 35.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.2, 0.2, 0.26, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 26
+text = "PARTY_BUTTON_CANCEL"
+vertical_alignment = 1
+clip_text = true
+
+[node name="Icon" type="TextureRect" parent="Stage/Cancel"]
+layout_mode = 0
+offset_left = 54.0
+offset_top = -4.0
+offset_right = 86.0
+offset_bottom = 28.0
+mouse_filter = 2
+texture = ExtResource("5")
+
+[node name="Menu" parent="Stage" instance=ExtResource("6")]
+layout_mode = 0
+offset_left = 216.0
+offset_top = 36.0
+offset_right = 320.0
+offset_bottom = 180.0

@@ -262,3 +262,16 @@ GENDER_SELECT_CONFIRM_BOY,"So, you're a boy, are you?","Entonces, eres un chico,
 GENDER_SELECT_CONFIRM_GIRL,"So, you're a girl, are you?","Entonces, eres una chica, ¿verdad?"
 GENDER_SELECT_YES,Yes,Sí
 GENDER_SELECT_NO,No,No
+MESSAGE_YES,Yes,Sí
+MESSAGE_NO,No,No
+MESSAGE_PLAYER_NAME,Player,Jugador
+BAG_TITLE,Bag,Mochila
+BAG_POCKET_ITEMS,Items,Objetos
+BAG_POCKET_KEY_ITEMS,Key Items,Objetos clave
+BAG_MSG_OBTAINED,{PLAYER} obtained {item}!,¡{PLAYER} ha obtenido {item}!
+BAG_MSG_OBTAINED_MANY,{PLAYER} obtained {count} {item}!,¡{PLAYER} ha obtenido {count} {item}!
+BAG_MSG_NO_ROOM,The Bag is full...,No queda sitio en la mochila...
+BAG_MSG_FOUND,{PLAYER} found {item}!,¡{PLAYER} ha encontrado {item}!
+BAG_MSG_FOUND_MANY,{PLAYER} found {count} {item}!,¡{PLAYER} ha encontrado {count} {item}!
+BAG_MSG_FOUND_NO_ROOM,"{PLAYER} found {item}, but the Bag is full...","{PLAYER} ha encontrado {item}, pero no queda sitio en la mochila..."
+BAG_MSG_FOUND_MANY_NO_ROOM,"{PLAYER} found {count} {item}, but the Bag is full...","{PLAYER} ha encontrado {count} {item}, pero no queda sitio en la mochila..."
