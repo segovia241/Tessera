@@ -58,7 +58,7 @@ func _children_of(type_name: String) -> Array[Node]:
 	for child: Node in layout.get_children():
 		if child.is_queued_for_deletion():
 			continue
-		if (type_name == "room" and child is TBattleRoomEffect) or (type_name == "terrain" and child is TBattleTerrainEffect) or String(child.name).begins_with(type_name):
+		if (type_name == "room" and child is TBattleRoomEffect and not child is TBattleTerrainEffect) or (type_name == "terrain" and child is TBattleTerrainEffect) or String(child.name).begins_with(type_name):
 			found.append(child)
 	return found
 
@@ -134,33 +134,36 @@ func _has_part(messages: PackedStringArray, part: String) -> bool:
 func _test_terrains() -> void:
 	await _open("electricterrain,grassyterrain,mistyterrain,psychicterrain")
 	var modes: PackedInt32Array = PackedInt32Array()
-	var pulses: Dictionary[int, float] = {}
-	var most: Array[int] = [0]
+	var shown: Dictionary[int, bool] = {}
+	var black: Dictionary[int, float] = {}
+	var hidden: Dictionary[int, bool] = {}
+	var under: Dictionary[int, bool] = {}
+	var shaded: Dictionary[int, bool] = {}
 	var watch: Callable = func() -> void:
-		var running: Array[Node] = _children_of("terrain")
-		most[0] = maxi(most[0], running.size())
-		for node: Node in running:
+		for node: Node in _children_of("terrain"):
 			var terrain: TBattleTerrainEffect = node as TBattleTerrainEffect
-			if modes.is_empty() or modes[modes.size() - 1] != terrain.mode:
-				modes.append(terrain.mode)
-			pulses[terrain.mode] = maxf(pulses.get(terrain.mode, 0.0), terrain.pulse())
+			var mode: int = terrain.mode
+			if modes.is_empty() or modes[modes.size() - 1] != mode:
+				modes.append(mode)
+			black[mode] = maxf(black.get(mode, 0.0), terrain.blackness())
+			if terrain.showing_room():
+				shown[mode] = true
+				var near: TBattleSlot = scene.slot_for("p1a")
+				var far: TBattleSlot = scene.slot_for("p2a")
+				hidden[mode] = hidden.get(mode, false) or not near.is_visible_in_tree() or not far.is_visible_in_tree() or not near.sprite.visible or not far.sprite.visible
+				var layer: Node = _children_of("RoomBackground")[0]
+				under[mode] = under.get(mode, true) and layer.get_index() < near.get_index() and layer.get_index() < far.get_index()
+				var rect: ColorRect = layer.get_child(0) as ColorRect
+				shaded[mode] = rect != null and rect.material is ShaderMaterial and rect.get_rect().encloses(Rect2(0.0, 0.0, 640.0, 360.0))
 	await _play(4, watch)
 	check_eq(modes, PackedInt32Array([0, 1, 2, 3]), "terrains: electric, grassy, misty and psychic play in order")
-	check_eq(most[0], 1, "terrains: a new terrain replaces the one on the ground")
 	for mode: int in 4:
-		check(pulses.get(mode, 0.0) > 0.9, "terrains: mode %d flares when it starts" % mode)
-	var effects: TBattleEffects = scene.presenter.effects
-	var psychic: TBattleTerrainEffect = effects.field_effect("psychicterrain") as TBattleTerrainEffect
-	check(psychic != null and effects.field_effect("electricterrain") == null, "terrains: only the last terrain is kept")
-	if psychic != null:
-		check(is_equal_approx(psychic.amount(), psychic.rest_amount), "terrains: it stays on the ground, dimmer")
-		check_eq(_children_of("TerrainGround").size(), 1, "terrains: one ground layer")
-		check_eq(psychic.patch_count(), 2, "terrains: one patch per position of the field")
-		check(psychic.patch_center(0).is_equal_approx(scene.slot_for("p2a").position) and psychic.patch_center(1).is_equal_approx(scene.slot_for("p1a").position), "terrains: each patch is centred on a Pokémon's feet, whatever the backdrop is")
-		check(psychic.get_index() > scene.slot_for("p1a").get_index() and _children_of("TerrainGround")[0].get_index() < scene.slot_for("p2a").get_index(), "terrains: the ground is drawn under the Pokémon")
+		check(shown.get(mode, false) and is_equal_approx(black.get(mode, 0.0), 1.0), "terrains: mode %d fades through black to its background, as the rooms" % mode)
+		check(shaded.get(mode, false), "terrains: mode %d fills the screen with its shader, not the backdrop" % mode)
+		check(not hidden.get(mode, true) and under.get(mode, false), "terrains: the Pokémon stay in view over mode %d" % mode)
 	for text: String in ["An electric current ran across the battlefield!", "Grass grew to cover the battlefield!", "Mist swirled around the battlefield!", "The battlefield got weird!"]:
 		check(scene.presenter.messages.has(text), "terrains: message shown (%s)" % text)
-	await effects.field("psychicterrain", false, _layout() as Node2D)
-	await process_frame
-	check(effects.field_effect("psychicterrain") == null and _children_of("terrain").is_empty() and _children_of("TerrainGround").is_empty(), "terrains: it fades out and leaves nothing when the terrain ends")
+	check(_children_of("terrain").is_empty() and _children_of("RoomBackground").is_empty(), "terrains: nothing left on the stage")
+	var near_slot: TBattleSlot = scene.slot_for("p1a")
+	check(near_slot.visible and scene.slot_for("p2a").visible and is_equal_approx(near_slot.modulate.a, 1.0), "terrains: the Pokémon are back to normal")
 	await _close()

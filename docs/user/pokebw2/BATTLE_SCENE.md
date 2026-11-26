@@ -115,7 +115,7 @@ play none) and where and how big it is drawn in `weather_center` and `weather_px
 
 Trick Room, Wonder Room and Magic Room play Black 2 / White 2's animation: the stage turns into
 the room's grid for a moment, with the Pokémon standing on it. Electric, Grassy, Misty and Psychic
-Terrain light up the ground and stay on it, dimmer, until the terrain ends. `Effects` lists the
+Terrain play the same way, each with its own animated background. `Effects` lists the
 scene of each in `field_scenes` (`effects/field/*.tscn`): open one to change its background,
 colours, times or sounds, or add an entry to give another field effect its own scene.
 

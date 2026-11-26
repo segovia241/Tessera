@@ -34,7 +34,8 @@ const FRAME: float = 1.0 / 60.0
 @export var sound_volume_db: float = 0.0
 
 var _black: float = 0.0
-var _sprite: Sprite2D = null
+var _room: Node2D = null
+var _background: CanvasItem = null
 var _flicker_left: float = 0.0
 var _flicker_on: bool = false
 var _moved: Dictionary[TBattleSlot, Vector2] = {}
@@ -62,7 +63,7 @@ func _exit_tree() -> void:
 
 
 func showing_room() -> bool:
-	return _sprite != null and is_instance_valid(_sprite) and _sprite.is_visible_in_tree()
+	return _room != null and is_instance_valid(_room) and _room.is_visible_in_tree()
 
 
 func blackness() -> float:
@@ -78,8 +79,9 @@ func start() -> void:
 	var hold: Tween = _tween()
 	hold.set_parallel(true)
 	hold.tween_interval(maxf(1.0, float(hold_frames)) * FRAME)
-	if scroll_frames > 0 and _sprite != null:
-		hold.tween_property(_sprite, "position:y", _sprite.position.y - scroll_pixels * pixel_scale, scroll_frames * FRAME)
+	var picture: Sprite2D = _background as Sprite2D
+	if scroll_frames > 0 and picture != null:
+		hold.tween_property(picture, "position:y", picture.position.y - scroll_pixels * pixel_scale, scroll_frames * FRAME)
 	if not hide_pokemon:
 		_flicker_left = flicker_frames * FRAME
 		for slot: TBattleSlot in _moved:
@@ -87,8 +89,8 @@ func start() -> void:
 	await hold.finished
 	await _fade(1.0)
 	_flicker_left = 0.0
-	if _sprite != null:
-		_sprite.get_parent().visible = false
+	if _room != null:
+		_room.visible = false
 	_restore_pokemon()
 	await _fade(0.0)
 	finished.emit()
@@ -107,22 +109,33 @@ func _set_black(value: float) -> void:
 
 
 func _show_room() -> void:
-	var room: Node2D = Node2D.new()
-	room.name = &"RoomBackground"
-	_ground_layer(room)
-	room.draw.connect(func() -> void: room.draw_rect(Rect2(screen_center - Vector2(4000.0, 4000.0), Vector2(8000.0, 8000.0)), Color.BLACK))
-	_sprite = Sprite2D.new()
-	_sprite.texture = background
-	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	_sprite.centered = false
-	_sprite.scale = Vector2(pixel_scale, pixel_scale)
-	var width: float = background.get_width() * pixel_scale if background != null else 0.0
-	_sprite.position = Vector2(screen_center.x - width * 0.5, screen_center.y - 96.0 * pixel_scale)
-	room.add_child(_sprite)
+	_room = Node2D.new()
+	_room.name = &"RoomBackground"
+	_ground_layer(_room)
+	_room.draw.connect(_draw_room_backdrop)
+	_background = _make_background()
+	if _background != null:
+		_room.add_child(_background)
 	for slot: TBattleSlot in _slots():
 		_moved[slot] = slot.position
 		if hide_pokemon:
 			slot.visible = false
+
+
+func _draw_room_backdrop() -> void:
+	_room.draw_rect(Rect2(screen_center - Vector2(4000.0, 4000.0), Vector2(8000.0, 8000.0)), Color.BLACK)
+
+
+## What replaces the stage: the room's picture, 256 DS pixels wide and centred on the screen.
+func _make_background() -> CanvasItem:
+	var picture: Sprite2D = Sprite2D.new()
+	picture.texture = background
+	picture.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	picture.centered = false
+	picture.scale = Vector2(pixel_scale, pixel_scale)
+	var width: float = background.get_width() * pixel_scale if background != null else 0.0
+	picture.position = Vector2(screen_center.x - width * 0.5, screen_center.y - 96.0 * pixel_scale)
+	return picture
 
 
 func _restore_pokemon() -> void:

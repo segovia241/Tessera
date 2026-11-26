@@ -514,28 +514,29 @@ replace each other).
   - Backgrounds: `bw2/bg/*.png`, composed from `res/graphics/btlv_effvm_bg` screens 165, 195 and
     198 (`N.nscr` tile map read 32 tiles wide, `N+1.png` tiles, `N+2.pal` palette whose six banks
     start at bank 8), 256 pixels wide, drawn at 2.5x so they fill the 640-pixel stage.
-  - Sound: `field/sfx/trick_room.wav`, `wonder_room.wav`, `magic_room.wav`, Pokémon Essentials'
-    (`Audio/SE/Anim/PRSFX- <move>.wav` of the user's Essentials base), at the user's request in
-    place of B2W2's `SEQ_SE_W295_02`, `SEQ_SE_W470_WA` and `SEQ_SE_W054_01`.
+  - Sound: Trick Room plays B2W2's own (`bw2/sfx/w295_02.ogg`, `SEQ_SE_W295_02` rendered with
+    NoomEngine's `tools/rpg/nds_sseq.py`). Wonder Room and Magic Room play Pokémon Essentials'
+    (`field/sfx/wonder_room.wav`, `magic_room.wav`, from `Audio/SE/Anim/PRSFX- <move>.wav` of the
+    user's Essentials base) in place of B2W2's `SEQ_SE_W470_WA` and `SEQ_SE_W054_01`.
   - The background is a layer before the first slot, so the Pokémon are drawn over it and stay in
     view. B2W2 hides them in Trick Room and blinks them in the other two; here they stay
     (`hide_pokemon`) and shimmer at `flicker_alpha` while drifting sideways.
   - The moves' camera commands are not run here: the move's own camera track plays before.
-- **Terrains** (`TBattleTerrainEffect`; `electric_terrain.tscn`, `grassy_terrain.tscn`,
-  `misty_terrain.tscn`, `psychic_terrain.tscn`): made for Tessera, B2W2 has none. They do not
-  use the backdrop (it is a placeholder that will be replaced): every slot of the layout gets a
-  patch under the Pokémon's feet, an ellipse of `patch_size` centred on the slot (`far_scale`
-  smaller on the far side), drawn by `terrain.gdshader` by `mode`: a crackling grid, swaying
-  grass, drifting fog, ripples. Starting flares the patches, sends a ring out from each centre and
-  raises motes (`CPUParticles2D`); they then stay at `rest_amount` until the terrain ends, when
-  they fade out. A new terrain frees the old one. Sound: `field/sfx/<terrain>.wav`, Essentials'
-  `PRSFX- <Terrain>.wav`.
+- **Terrains** (`TBattleTerrainEffect`, which extends `TBattleRoomEffect`; `electric_terrain.tscn`,
+  `grassy_terrain.tscn`, `misty_terrain.tscn`, `psychic_terrain.tscn`): made for Tessera, B2W2 has
+  none. They play like the rooms: the same fades through black, a full-screen background with the
+  Pokémon standing on it, held for 80 frames, and back. The background is not a picture:
+  `_make_background` returns a `ColorRect` over `area` with `terrain.gdshader`, which draws a wall
+  and a floor in perspective (as Trick Room's grid, `horizon` is where they meet) by `mode`: a
+  crackling grid, swaying grass, drifting fog, ripples, in `color_a` / `color_b`. They use nothing
+  of the stage's backdrop (a placeholder that will be replaced) and leave nothing on it. Sound:
+  `field/sfx/<terrain>.wav`, Essentials' `PRSFX- <Terrain>.wav`.
 - **Not animated**: Gravity, Mud Sport and Water Sport have B2W2 animations of another kind (3D
   and per-Pokémon particles) that are not ported; they only show their message.
 
 `tests/pokebw2/battle/test_battle_fields.gd` plays them in real battles: order, the fades, that
-the Pokémon stay in view over each room and come back in place, one terrain at a time, its rest
-level, its patches and its end. `scene_lib/capture_mechanic_effects.gd -- rooms terrains` saves the
+the Pokémon stay in view over each room and terrain and come back in place, that each terrain
+fills the screen with its shader, and that nothing is left on the stage. `scene_lib/capture_mechanic_effects.gd -- rooms terrains` saves the
 frames.
 
 ### Flow

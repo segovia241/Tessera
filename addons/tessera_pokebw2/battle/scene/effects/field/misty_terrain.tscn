@@ -5,9 +5,8 @@
 
 [node name="MistyTerrain" type="Node2D"]
 script = ExtResource("1_script")
+hold_frames = 80
+sounds = Array[AudioStream]([ExtResource("2_se")])
 mode = 2
-color_a = Color(0.75, 0.3, 0.6, 1)
-color_b = Color(1, 0.75, 0.95, 1)
-mote_color = Color(1, 0.8, 0.95, 1)
-mote_speed = 30.0
-sound = ExtResource("2_se")
+color_a = Color(0.7, 0.3, 0.55, 1)
+color_b = Color(1, 0.8, 0.95, 1)
