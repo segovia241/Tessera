@@ -1,0 +1,103 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/start_menu/t_start_menu_entry_row.gd" id="1"]
+[ext_resource type="Theme" path="res://addons/tessera_pokebw2/screens/start_menu/bw2_start_menu_theme.tres" id="2"]
+[ext_resource type="Texture2D" uid="uid://cuosjin2i54qt" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/item.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://bug2ou0kky4cj" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/item_cursor.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://cng6thfecjts6" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/item_blink.png" id="5"]
+
+[sub_resource type="StyleBoxEmpty" id="flat"]
+
+[node name="Bw2StartMenuEntry" type="Control" node_paths=PackedStringArray("button", "title_label", "icon_rect", "selected_frame", "blink_frame")]
+custom_minimum_size = Vector2(104, 24)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 104.0
+offset_bottom = 24.0
+theme = ExtResource("2")
+script = ExtResource("1")
+button = NodePath("Button")
+title_label = NodePath("Title")
+icon_rect = NodePath("Icon")
+selected_frame = NodePath("Selected")
+blink_frame = NodePath("Blink")
+
+[node name="Frame" type="NinePatchRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3")
+patch_margin_left = 12
+patch_margin_top = 8
+patch_margin_right = 12
+patch_margin_bottom = 8
+
+[node name="Selected" type="NinePatchRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4")
+patch_margin_left = 12
+patch_margin_top = 8
+patch_margin_right = 12
+patch_margin_bottom = 8
+
+[node name="Blink" type="NinePatchRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5")
+patch_margin_left = 12
+patch_margin_top = 8
+patch_margin_right = 12
+patch_margin_bottom = 8
+
+[node name="Icon" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 82.0
+offset_top = 4.0
+offset_right = 98.0
+offset_bottom = 20.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 14
+offset_top = 0
+offset_right = 182
+offset_bottom = 48
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 24
+focus_mode = 0
+theme_override_styles/normal = SubResource("flat")
+theme_override_styles/hover = SubResource("flat")
+theme_override_styles/pressed = SubResource("flat")
+theme_override_styles/focus = SubResource("flat")

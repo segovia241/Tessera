@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="TBagArt" format=3]
+
+[ext_resource type="Texture2D" uid="uid://crsn8sdjkigsm" path="res://addons/tessera_pokebw2/art/bw2/ui/bag/boy/items_normal.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://cmetjbglsqqx7" path="res://addons/tessera_pokebw2/art/bw2/ui/bag/boy/items_selected.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://m6st5ne5851h" path="res://addons/tessera_pokebw2/art/bw2/ui/bag/boy/items_open.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://dy0jjxc71b1wv" path="res://addons/tessera_pokebw2/art/bw2/ui/bag/boy/medicine_normal.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://d1yislyo2yogj" path="res://addons/tessera_pokebw2/art/bw2/ui/bag/boy/medicine_selected.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://d07hoqa2om42q" path="res://addons/tessera_pokebw2/art/bw2/ui/bag/boy/medicine_open.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://jhe1jw1kbv7t" path="res://addons/tessera_pokebw2/art/bw2/ui/bag/boy/tms_hms_normal.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://cfdu2k021a8pg" path="res://addons/tessera_pokebw2/art/bw2/ui/bag/boy/tms_hms_selected.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://b81hoksqwrj2b" path="res://addons/tessera_pokebw2/art/bw2/ui/bag/boy/tms_hms_open.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://bcvsaccsjaj4e" path="res://addons/tessera_pokebw2/art/bw2/ui/bag/boy/berries_normal.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://dm8fbe7jlxo8c" path="res://addons/tessera_pokebw2/art/bw2/ui/bag/boy/berries_selected.png" id="11"]
+[ext_resource type="Texture2D" uid="uid://cnqfrgwmafwjc" path="res://addons/tessera_pokebw2/art/bw2/ui/bag/boy/berries_open.png" id="12"]
+[ext_resource type="Texture2D" uid="uid://dhyu8cgllej31" path="res://addons/tessera_pokebw2/art/bw2/ui/bag/boy/key_items_normal.png" id="13"]
+[ext_resource type="Texture2D" uid="uid://dxhn1c0ox10rp" path="res://addons/tessera_pokebw2/art/bw2/ui/bag/boy/key_items_selected.png" id="14"]
+[ext_resource type="Texture2D" uid="uid://b2pgp6gopqjmx" path="res://addons/tessera_pokebw2/art/bw2/ui/bag/boy/key_items_open.png" id="15"]
+[ext_resource type="Texture2D" uid="uid://bpp75ajq2ilu2" path="res://addons/tessera_pokebw2/art/bw2/ui/bag/boy/free_space_normal.png" id="16"]
+[ext_resource type="Texture2D" uid="uid://c71q41wj01yk7" path="res://addons/tessera_pokebw2/art/bw2/ui/bag/boy/free_space_selected.png" id="17"]
+[ext_resource type="Texture2D" uid="uid://ug32ex85xbbu" path="res://addons/tessera_pokebw2/art/bw2/ui/bag/boy/free_space_open.png" id="18"]
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/bag/t_bag_art.gd" id="19"]
+
+[resource]
+script = ExtResource("19")
+normal = Dictionary[StringName, Texture2D]({&"items": ExtResource("1"), &"medicine": ExtResource("4"), &"tms_hms": ExtResource("7"), &"berries": ExtResource("10"), &"key_items": ExtResource("13"), &"free_space": ExtResource("16")})
+hovered = Dictionary[StringName, Texture2D]({&"items": ExtResource("2"), &"medicine": ExtResource("5"), &"tms_hms": ExtResource("8"), &"berries": ExtResource("11"), &"key_items": ExtResource("14"), &"free_space": ExtResource("17")})
+open = Dictionary[StringName, Texture2D]({&"items": ExtResource("3"), &"medicine": ExtResource("6"), &"tms_hms": ExtResource("9"), &"berries": ExtResource("12"), &"key_items": ExtResource("15"), &"free_space": ExtResource("18")})

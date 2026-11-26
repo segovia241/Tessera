@@ -240,10 +240,14 @@ func _test_party_items() -> void:
 	screen.menu.choose(2)
 	screen.menu.choose(1)
 	check_eq(screen.message_label.text, "Charizard isn't holding anything.", "party items: nothing to take")
+	var bag_scene: String = TGameScreens.scene_path(TPartyItems.GIVE_SCREEN)
+	TGameScreens.unregister(TPartyItems.GIVE_SCREEN)
 	_press(screen, TPad.A)
 	screen.menu.choose(2)
 	screen.menu.choose(0)
 	check_eq(screen.message_label.text, "There is no Bag to use.", "party items: Give needs the bag screen")
+	if not bag_scene.is_empty():
+		TGameScreens.register(TPartyItems.GIVE_SCREEN, bag_scene)
 	var bag: TGameScreen = TGameScreen.new()
 	bag.screen_id = TPartyItems.GIVE_SCREEN
 	party.at(4).item = "lucarionite"

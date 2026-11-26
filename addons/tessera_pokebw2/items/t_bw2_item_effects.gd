@@ -23,10 +23,56 @@ const KEY_NO_EFFECT: StringName = &"BW2BAG_MSG_NO_EFFECT"
 const KEY_HP: StringName = &"BW2BAG_MSG_HP_RESTORED"
 const KEY_CURED: StringName = &"BW2BAG_MSG_CURED"
 const KEY_REVIVED: StringName = &"BW2BAG_MSG_REVIVED"
+const KEY_GIVE_PROMPT: String = "BW2BAG_PROMPT_GIVE_TO"
+const KEY_GIVEN: StringName = &"BW2BAG_MSG_GIVEN"
+const KEY_SWAP_ASK: StringName = &"BW2BAG_MSG_SWAP_ASK"
+const KEY_SWAPPED: StringName = &"BW2BAG_MSG_SWAPPED"
+const KEY_EGG: StringName = &"BW2BAG_MSG_EGG_CANNOT_HOLD"
+const KEY_BAG_FULL: StringName = &"PARTY_MSG_BAG_FULL"
 
 
 static func register() -> void:
 	TItemUse.register(TBw2Items.EFFECT_MEDICINE, use_medicine)
+	TItemUse.set_give_handler(give_to_pokemon)
+
+
+## `TItemUse` give handler (Give in the bag): asks for a Pokémon on the party screen and gives it
+## the item, switching with the one it holds when the player agrees. True when it was given.
+static func give_to_pokemon(screen: TGameScreen, item: TItem) -> bool:
+	var tree: SceneTree = screen.get_tree()
+	var party: TParty = TParty.current()
+	if party.is_empty():
+		await TMessage.show(tree, str(TranslationServer.translate(KEY_NO_POKEMON)))
+		return false
+	var chooser: TGameScreen = screen.open(PARTY_SCREEN, {"mode": "choose", "prompt": KEY_GIVE_PROMPT})
+	if chooser == null:
+		return false
+	var chosen: Variant = await chooser.closed
+	await tree.process_frame
+	if not chosen is int:
+		return false
+	var pokemon: TPokemon = party.at(int(chosen))
+	if pokemon == null:
+		return false
+	if pokemon.egg:
+		await TMessage.show(tree, str(TranslationServer.translate(KEY_EGG)))
+		return false
+	var values: Dictionary = {"name": pokemon.display_name(), "item": item.display_name(), "previous": pokemon.item_name()}
+	if pokemon.item.is_empty():
+		pokemon.item = String(item.id)
+		party.changed.emit()
+		await TMessage.show(tree, str(TranslationServer.translate(KEY_GIVEN)).format(values))
+		return true
+	var swap: bool = await TMessage.ask(tree, str(TranslationServer.translate(KEY_SWAP_ASK)).format(values))
+	if not swap:
+		return false
+	if not TBw2Items.store(pokemon.item):
+		await TMessage.show(tree, str(TranslationServer.translate(KEY_BAG_FULL)).format({"item": values["previous"]}))
+		return false
+	pokemon.item = String(item.id)
+	party.changed.emit()
+	await TMessage.show(tree, str(TranslationServer.translate(KEY_SWAPPED)).format(values))
+	return true
 
 
 ## `TItemUse` handler: asks for a Pokémon and applies the medicine. True when it did something.
@@ -40,6 +86,7 @@ static func use_medicine(screen: TGameScreen, item: TItem) -> bool:
 	if chooser == null:
 		return false
 	var chosen: Variant = await chooser.closed
+	await tree.process_frame
 	if not chosen is int:
 		return false
 	var pokemon: TPokemon = party.at(int(chosen))

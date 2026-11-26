@@ -36,7 +36,10 @@ func run() -> void:
 				debug_row = row
 		if debug_row != null:
 			debug_row.button.pressed.emit()
-			await _frames(2)
+			var waited: int = 0
+			while not (TGameScreens.top() is TDebugScreen) and waited < 120:
+				await _frames(1)
+				waited += 1
 			check(TGameScreens.top() is TDebugScreen, "clicking an entry opens its screen")
 			await _press(TPad.B)
 			check(TGameScreens.top() == menu, "closing it comes back to the menu")

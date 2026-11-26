@@ -406,3 +406,8 @@ DEBUG_BW2_NO_ROOM,There is no room.,No hay sitio.
 DEBUG_BW2_ITEM_COUNT,{item}: {count},{item}: {count}
 DEBUG_BW2_MONEY_STEP,Money {step},Dinero {step}
 DEBUG_BW2_MONEY_ZERO,Money to 0,Dinero a 0
+BW2BAG_PROMPT_GIVE_TO,Give to which Pokémon?,¿A qué Pokémon se lo das?
+BW2BAG_MSG_GIVEN,{name} was given the {item} to hold.,{name} lleva ahora {item}.
+BW2BAG_MSG_SWAP_ASK,{name} is already holding the {previous}. Would you like to switch the two items?,{name} ya lleva {previous}. ¿Quieres cambiar los objetos?
+BW2BAG_MSG_SWAPPED,The {previous} was taken and replaced with the {item}.,Has cambiado {previous} por {item}.
+BW2BAG_MSG_EGG_CANNOT_HOLD,An Egg can't hold items.,Un Huevo no puede llevar objetos.

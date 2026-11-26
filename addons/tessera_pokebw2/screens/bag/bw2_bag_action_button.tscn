@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/bag/t_bag_action_button.gd" id="1"]
+[ext_resource type="Theme" path="res://addons/tessera_pokebw2/screens/bag/bw2_bag_theme.tres" id="2"]
+[ext_resource type="Texture2D" uid="uid://da34e6872iwya" path="res://addons/tessera_pokebw2/art/bw2/ui/party/menu_button.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://dpfx0ft3t26dh" path="res://addons/tessera_pokebw2/art/bw2/ui/party/menu_button_active_bright.png" id="4"]
+
+[sub_resource type="StyleBoxEmpty" id="flat"]
+
+[node name="Bw2BagActionButton" type="Control" node_paths=PackedStringArray("button", "title_label", "selected_frame")]
+custom_minimum_size = Vector2(104, 24)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 104.0
+offset_bottom = 24.0
+theme = ExtResource("2")
+script = ExtResource("1")
+button = NodePath("Button")
+title_label = NodePath("Title")
+selected_frame = NodePath("Glow")
+
+[node name="Frame" type="NinePatchRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="Glow" type="NinePatchRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 12
+offset_top = 0
+offset_right = 188
+offset_bottom = 48
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 24
+focus_mode = 0
+theme_override_styles/normal = SubResource("flat")
+theme_override_styles/hover = SubResource("flat")
+theme_override_styles/pressed = SubResource("flat")
+theme_override_styles/focus = SubResource("flat")
