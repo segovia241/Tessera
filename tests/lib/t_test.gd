@@ -10,6 +10,7 @@ var _failures: int = 0
 var _checks: int = 0
 var _done: bool = false
 var _errors: ScriptErrorCounter
+var _started_ms: int = 0
 
 
 class ScriptErrorCounter:
@@ -43,7 +44,8 @@ func _initialize() -> void:
 	var env_limit: String = OS.get_environment(TIME_LIMIT_ENV)
 	if env_limit.is_valid_float() and env_limit.to_float() > 0.0:
 		time_limit = env_limit.to_float()
-	create_timer(time_limit, true, false, true).timeout.connect(_on_time_limit)
+	_started_ms = Time.get_ticks_msec()
+	process_frame.connect(_watch_time_limit)
 	await process_frame
 	await run()
 	_finish(true)
@@ -62,6 +64,13 @@ func check(condition: bool, label: String) -> void:
 
 func check_eq(actual: Variant, expected: Variant, label: String) -> void:
 	check(actual == expected, "%s (expected %s, got %s)" % [label, str(expected), str(actual)])
+
+
+## The limit counts real time, so it holds under `--fixed-fps`, where game time runs ahead of the
+## clock while a worker thread (the battle simulator) computes; `time_limit` may be raised in `run()`.
+func _watch_time_limit() -> void:
+	if not _done and Time.get_ticks_msec() - _started_ms > int(time_limit * 1000.0):
+		_on_time_limit()
 
 
 func _on_time_limit() -> void:

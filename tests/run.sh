@@ -12,7 +12,7 @@ run_capped() {
 		tests/godot_slot.sh timeout "$test_timeout" "$@"
 	fi
 }
-realtime_tests="test_net_latency test_net_map_change test_place_name test_emerald_maps test_script_vm test_wild_battle test_wild_encounters test_party_battle test_battle_real"
+realtime_tests="test_net_latency test_net_map_change test_place_name test_emerald_maps test_script_vm test_wild_encounters test_party_battle test_battle_real test_battle_online test_battle_online_partners"
 status=0
 if [ "${TESSERA_TEST_IMPORT:-0}" = "1" ]; then
 	run_capped godot --headless --path . --import >/dev/null 2>&1

@@ -497,6 +497,8 @@ func _blocked_mechanics() -> PackedStringArray:
 
 
 func _on_fight() -> void:
+	if request == null or _slot_index >= request.active.size():
+		return
 	_close_menus()
 	_move_mechanic = ""
 	move_menu.open(request.active[_slot_index], _blocked_mechanics())
@@ -505,6 +507,8 @@ func _on_fight() -> void:
 
 
 func _on_party() -> void:
+	if request == null or _slot_index >= request.active.size():
+		return
 	_close_menus()
 	var trapped: bool = request.active[_slot_index].trapped
 	party_menu.open(request.team, TBattlePartyMenu.Mode.SWITCH, _picks, true, "BATTLE_CHOOSE_SWITCH", sprite_provider, style, trapped)

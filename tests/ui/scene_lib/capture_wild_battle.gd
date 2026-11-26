@@ -64,7 +64,7 @@ func _run() -> void:
 	foe.status = "slp"
 	battle = TBw2WildBattle.start(map, player, [foe] as Array[TPokemon], {"terrain": TBw2WildBattle.TERRAIN_GRASS})
 	battle.interactive = false
-	await _until(func() -> bool: return battle.scene != null and battle.scene.command_menu.visible, 1200)
+	await _until(func() -> bool: return battle.scene != null and battle.scene.request != null and battle.scene.command_menu.visible, 6000)
 	battle.scene.command_menu.fight_button.pressed.emit()
 	await _frames(10)
 	battle.scene.move_menu.move_chosen.emit(_attack(snivy) - 1, "")

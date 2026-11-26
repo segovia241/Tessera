@@ -33,6 +33,11 @@ Godot editor.
   second Godot process, timers measured in milliseconds) are listed in `realtime_tests` in
   `tests/run.sh`; `TESSERA_TEST_REALTIME=1` runs everything in real time. Capture scripts can
   pass `--fixed-fps 60` too.
+- The test time limit (`time_limit`) counts real time, not game time: under `--fixed-fps` game time
+  runs ahead of the clock while a worker thread (the battle simulator) computes.
+- Battle tests: `tests/battle_quick.sh` runs the six that cover the battle after a change (session,
+  scene, wild battle, mechanic effects, camera, sprites) in about 15 s; `--full` runs every test in
+  `tests/pokebw2/battle/` (about 1.5 min); `--list` prints both lists.
 
 ## Layout
 
