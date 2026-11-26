@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ce041miue82gl"
-path="res://.godot/imported/background.png-2007d86c9da2739a553c0be0c153a38d.ctex"
+path="res://.godot/imported/background.png-c6c3e81208a7659ec6222c9d1ccab2ac.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://addons/tessera_pokebw2/art/bw2/ui/title_menu/background.png"
-dest_files=["res://.godot/imported/background.png-2007d86c9da2739a553c0be0c153a38d.ctex"]
+dest_files=["res://.godot/imported/background.png-c6c3e81208a7659ec6222c9d1ccab2ac.ctex"]
 
 [params]
 

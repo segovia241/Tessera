@@ -3,9 +3,9 @@
 [ext_resource type="Script" path="res://addons/tessera_runtime/screens/save/t_save_screen.gd" id="1"]
 [ext_resource type="Theme" path="res://addons/tessera_pokebw2/screens/save/bw2_save_theme.tres" id="2"]
 [ext_resource type="Texture2D" uid="uid://cxddnq2g7wafm" path="res://addons/tessera_pokebw2/art/bw2/ui/save/panel.png" id="3"]
-[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/save/dialog_frame.png" id="4"]
-[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/save/window_frame.png" id="5"]
-[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/save/cursor.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://du5xxbe5hdbuo" path="res://addons/tessera_pokebw2/art/bw2/ui/save/dialog_frame.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://cbxu6dprfvg0o" path="res://addons/tessera_pokebw2/art/bw2/ui/save/window_frame.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://qx5ums6ett4s" path="res://addons/tessera_pokebw2/art/bw2/ui/save/cursor.png" id="6"]
 
 [node name="Bw2SaveScreen" type="Control" node_paths=PackedStringArray("previews", "message_label", "choices", "yes_button", "no_button", "yes_selected_frame", "no_selected_frame")]
 custom_minimum_size = Vector2(640, 360)
