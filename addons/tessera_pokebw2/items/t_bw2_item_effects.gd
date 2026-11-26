@@ -48,6 +48,7 @@ static func give_to_pokemon(screen: TGameScreen, item: TItem) -> bool:
 	if chooser == null:
 		return false
 	var chosen: Variant = await chooser.closed
+	await tree.process_frame
 	if not chosen is int:
 		return false
 	var pokemon: TPokemon = party.at(int(chosen))
@@ -85,6 +86,7 @@ static func use_medicine(screen: TGameScreen, item: TItem) -> bool:
 	if chooser == null:
 		return false
 	var chosen: Variant = await chooser.closed
+	await tree.process_frame
 	if not chosen is int:
 		return false
 	var pokemon: TPokemon = party.at(int(chosen))
