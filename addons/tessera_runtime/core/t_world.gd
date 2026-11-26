@@ -200,6 +200,14 @@ func check_cell(actor: TActor, dest: Vector2i, dir: int) -> int:
 	return result
 
 
+func can_enter_water_at(actor: TActor, dest: Vector2i) -> bool:
+	return not is_elevation_mismatch(actor.elevation, dest) or actor.elevation == TMapGrid.ELEVATION_DEFAULT
+
+
+func can_land_at(actor: TActor, dest: Vector2i) -> bool:
+	return not is_elevation_mismatch(actor.elevation, dest) or grid.elevation_at(dest) == TMapGrid.ELEVATION_DEFAULT
+
+
 func register_move_resolver(resolver: Callable) -> void:
 	if not _move_resolvers.has(resolver):
 		_move_resolvers.append(resolver)
@@ -219,8 +227,9 @@ func resolve_move(actor: TActor, dir: int) -> int:
 	if not actor.swimming and TBehavior.ledge_dir(grid.behavior_at(dest)) == dir:
 		var landing_flags: int = _landing_flags(actor, dest + TDir.vector(dir), dir)
 		return TCollision.LEDGE_JUMP if landing_flags == TCollision.NONE else landing_flags
-	if actor.swimming and flags == TCollision.HEIGHT and not grid.is_water(dest) \
-			and not is_elevation_mismatch(actor.elevation, dest):
+	if actor.swimming and flags == TCollision.HEIGHT and not grid.is_water(dest) and can_land_at(actor, dest):
+		if _actor_collides_at(actor, dest, _level_at(actor, dest)):
+			return flags | TCollision.ACTOR
 		return TCollision.LEAVE_WATER
 	return flags
 
@@ -245,6 +254,10 @@ func check_step(actor: TActor, dir: int, speed: int) -> int:
 				actor.swimming = true
 				var swim_flags: int = check_cell(actor, dest, dir)
 				actor.swimming = false
+				if swim_flags & TCollision.HEIGHT and can_enter_water_at(actor, dest):
+					swim_flags &= ~TCollision.HEIGHT
+					if _actor_collides_at(actor, dest, _level_at(actor, dest)):
+						swim_flags |= TCollision.ACTOR
 				return swim_flags
 		_:
 			if not TCollision.is_special(r):
@@ -454,6 +467,19 @@ func _actor_collides(actor: TActor, dest: Vector2i) -> bool:
 			if not _landing_reservations.is_empty() and _landing_reserved(actor, c):
 				return true
 	return false
+
+
+func _actor_collides_at(actor: TActor, dest: Vector2i, elevation: int) -> bool:
+	var own: int = actor.elevation
+	actor.elevation = elevation
+	var hit: bool = _actor_collides(actor, dest)
+	actor.elevation = own
+	return hit
+
+
+func _level_at(actor: TActor, cell: Vector2i) -> int:
+	var e: int = grid.elevation_at(cell)
+	return actor.elevation if e == TMapGrid.ELEVATION_MULTI_LEVEL else e
 
 
 func _landing_reserved(actor: TActor, c: Vector2i) -> bool:

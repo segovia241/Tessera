@@ -72,6 +72,8 @@ func poll_input() -> void:
 		var target: TActor = map.world.interact(actor)
 		if target != null and talk_on_interact and map.handles_talk():
 			map.begin_talk(actor, target)
+		elif target == null:
+			TSurf.on_interact(self)
 
 
 func can_open_menu() -> bool:

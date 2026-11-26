@@ -13,8 +13,15 @@ const RUN_STEP_EIGHTHS: int = 5
 const RUN_GRACE_TICKS: int = 1
 const SHADOW_ALPHA: float = 19.0 / 31.0
 const SHADOW_COLOR: Color = Color(0.1, 0.1, 0.12)
+const SURF_SHEET_SUFFIX: String = "_surf"
+const SURF_MOUNT_FRAMES: int = 3
+const SURF_MOUNT_RISE: int = 8
+const SURF_BOB_MIN: int = 4
+const SURF_BOB_MAX: int = 16
 
 static var _shadows: Dictionary[int, ImageTexture] = {}
+## What characters ride on while they surf when they have no `surf_mount` of their own. Modules set it.
+static var default_surf_mount: Texture2D
 
 enum Movement { FACE, LOOK_AROUND, WANDER, BACK_AND_FORTH, ROTATE, ROUTE, SWING, PATROL }
 
@@ -82,6 +89,14 @@ enum Movement { FACE, LOOK_AROUND, WANDER, BACK_AND_FORTH, ROTATE, ROUTE, SWING,
 ## Step speed for its own movement. BW2 walks every pattern at Walk.
 @export_enum("Walk slow:0", "Walk:1", "Run:2") var speed: int = TMotion.WALK
 
+@export_group("Surf")
+## Sheet worn while surfing, laid out like the walking rows (3 columns, rows down, up, left, right).
+## Empty uses the PNG named like the sheet plus `_surf` next to it, when there is one.
+@export var surf_sheet: Texture2D
+## What the character rides on the water, drawn under it: 3 square frames side by side (down, up,
+## left; right is left flipped). Empty uses `default_surf_mount`.
+@export var surf_mount: Texture2D
+
 var actor: TActor
 var map: TesseraMap
 
@@ -89,6 +104,14 @@ var _sprite: Sprite2D
 var _was_running: bool = false
 var _still_ticks: int = RUN_GRACE_TICKS + 1
 var _shadow: Sprite2D
+var _mount: Sprite2D
+var _riding: bool = false
+var _bob: int = SURF_BOB_MIN
+var _bob_speed: int = 1
+var _mount_pinned: bool = false
+var _mount_cell: Vector2i = Vector2i.ZERO
+var _surf_sheet_for: Texture2D
+var _found_surf_sheet: Texture2D
 
 
 func _ready() -> void:
@@ -171,7 +194,9 @@ func sync_view() -> void:
 		_still_ticks = 0
 	elif _still_ticks < RUN_GRACE_TICKS + 1:
 		_still_ticks += 1
+	_update_surf()
 	_apply_frame(actor.facing, _step_column(), actor.jump_offset)
+	_place_mount()
 	z_index = z_for_elevation(actor.draw_elevation)
 
 
@@ -232,6 +257,11 @@ func _ensure_sprite() -> void:
 		return
 	_shadow = Sprite2D.new()
 	add_child(_shadow, false, Node.INTERNAL_MODE_FRONT)
+	_mount = Sprite2D.new()
+	_mount.centered = false
+	_mount.hframes = SURF_MOUNT_FRAMES
+	_mount.visible = false
+	add_child(_mount, false, Node.INTERNAL_MODE_FRONT)
 	_sprite = Sprite2D.new()
 	_sprite.centered = false
 	_sprite.hframes = SHEET_COLUMNS
@@ -240,12 +270,15 @@ func _ensure_sprite() -> void:
 
 
 func _apply_frame(dir: int, column: int, jump: int) -> void:
-	_sprite.texture = sheet
-	_shadow.visible = shadow and sheet != null
-	if sheet == null:
+	var drawn: Texture2D = sheet
+	if _riding and resolved_surf_sheet() != null:
+		drawn = resolved_surf_sheet()
+	_sprite.texture = drawn
+	_shadow.visible = shadow and drawn != null and not _riding and not (actor != null and actor.swimming)
+	if drawn == null:
 		return
-	var rows: int = sheet_rows(sheet)
-	var frame_size: Vector2i = Vector2i(sheet.get_width() / SHEET_COLUMNS, sheet.get_height() / rows)
+	var rows: int = sheet_rows(drawn)
+	var frame_size: Vector2i = Vector2i(drawn.get_width() / SHEET_COLUMNS, drawn.get_height() / rows)
 	_shadow.texture = shadow_texture(frame_size.x)
 	_shadow.position = Vector2(0, -_shadow.texture.get_height() / 2.0)
 	var row: int = clampi(dir - 1, 0, 3)
@@ -253,7 +286,7 @@ func _apply_frame(dir: int, column: int, jump: int) -> void:
 		row += 4
 	_sprite.vframes = rows
 	_sprite.frame = row * SHEET_COLUMNS + column
-	_sprite.position = Vector2(-frame_size.x / 2, -frame_size.y + jump)
+	_sprite.position = Vector2(-frame_size.x / 2, -frame_size.y + jump - surf_bob_pixels())
 
 
 ## The shadow for a character whose frames are `frame_width` pixels wide: a pixel oval a bit under half
@@ -279,6 +312,107 @@ static func shadow_texture(frame_width: int) -> ImageTexture:
 static func sheet_rows(texture: Texture2D) -> int:
 	var frame: int = maxi(1, texture.get_width() / SHEET_COLUMNS)
 	return RUN_ROWS if texture.get_height() / frame >= RUN_ROWS else WALK_ROWS
+
+
+## The sheet worn while surfing: `surf_sheet`, else the sheet's `_surf` sibling, else null.
+func resolved_surf_sheet() -> Texture2D:
+	if surf_sheet != null:
+		return surf_sheet
+	if _surf_sheet_for != sheet:
+		_surf_sheet_for = sheet
+		_found_surf_sheet = surf_sheet_beside(sheet)
+	return _found_surf_sheet
+
+
+## The `_surf` sheet next to `texture` (`nate.png` gives `nate_surf.png`), or null.
+static func surf_sheet_beside(texture: Texture2D) -> Texture2D:
+	if texture == null or texture.resource_path.is_empty() or not texture.resource_path.begins_with("res://"):
+		return null
+	var path: String = texture.resource_path
+	var candidate: String = path.get_basename() + SURF_SHEET_SUFFIX + "." + path.get_extension()
+	if not ResourceLoader.exists(candidate, "Texture2D"):
+		return null
+	return load(candidate) as Texture2D
+
+
+## What the character rides on the water: `surf_mount`, else `default_surf_mount`.
+func resolved_surf_mount() -> Texture2D:
+	return surf_mount if surf_mount != null else default_surf_mount
+
+
+## True while the character sits on its mount: on the water, and during the hop back to land.
+func is_riding() -> bool:
+	return _riding
+
+
+## How many pixels the bobbing lifts the character and its mount right now.
+func surf_bob_pixels() -> int:
+	if not _riding or (actor != null and actor.is_moving() and actor.motion == TMotion.HOP):
+		return 0
+	return _bob / 4 - 1
+
+
+## Shows the mount on `cell` before the character hops onto it (the start of Surf).
+func show_surf_mount_at(cell: Vector2i) -> void:
+	_mount_pinned = true
+	_mount_cell = cell
+	if actor != null:
+		sync_view()
+
+
+func clear_surf_mount() -> void:
+	_mount_pinned = false
+	if actor != null:
+		sync_view()
+
+
+func is_surf_mount_shown() -> bool:
+	return _mount != null and _mount.visible
+
+
+func _update_surf() -> void:
+	set_surfing(actor.swimming)
+	var hopping: bool = actor.is_moving() and actor.motion == TMotion.HOP
+	var from_water: bool = hopping and map.grid != null and map.grid.is_water(actor.motion_from)
+	if hopping:
+		_riding = not actor.swimming and from_water
+	else:
+		_riding = actor.swimming
+	if _riding:
+		_bob += _bob_speed
+		if _bob >= SURF_BOB_MAX:
+			_bob = SURF_BOB_MAX
+			_bob_speed = -1
+		elif _bob <= SURF_BOB_MIN:
+			_bob = SURF_BOB_MIN
+			_bob_speed = 1
+	else:
+		_bob = SURF_BOB_MIN
+		_bob_speed = 1
+
+
+func _place_mount() -> void:
+	var texture: Texture2D = resolved_surf_mount()
+	var hopping: bool = actor.is_moving() and actor.motion == TMotion.HOP
+	var shown: bool = _riding or _mount_pinned or (hopping and actor.swimming)
+	_mount.visible = shown and texture != null
+	if not _mount.visible:
+		return
+	_mount.texture = texture
+	var pixel: Vector2i = actor.pixel
+	if _mount_pinned:
+		pixel = map.grid.cell_to_pixel(_mount_cell)
+	elif hopping and actor.swimming:
+		pixel = map.grid.cell_to_pixel(actor.motion_to)
+	elif hopping:
+		pixel = map.grid.cell_to_pixel(actor.motion_from)
+	var frame: int = texture.get_width() / SURF_MOUNT_FRAMES
+	var size: Vector2i = Vector2i(frame, texture.get_height())
+	var dir: int = actor.facing
+	_mount.frame = 0 if dir == TDir.DOWN else (1 if dir == TDir.UP else 2)
+	_mount.flip_h = dir == TDir.RIGHT
+	var offset: Vector2 = Vector2(pixel - actor.pixel)
+	_mount.position = offset + Vector2(-size.x / 2, -SURF_MOUNT_RISE - size.y / 2 - surf_bob_pixels())
 
 
 func _refresh_editor() -> void:

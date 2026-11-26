@@ -27,6 +27,7 @@ signal upnp_finished(mapped: bool, public_address: String, message: String)
 const ARG_HOST: String = "--host"
 const ARG_JOIN: String = "--join="
 const ARG_NAME: String = "--name="
+const ARG_LOOK: String = "--look="
 const ENTRY_GROUP: StringName = &"tessera_entry"
 enum PassThrough { PROJECT_SETTING, ON, OFF }
 
@@ -73,6 +74,7 @@ var _pending_failure: String = ""
 var _remote_nodes: Dictionary[int, TesseraActor] = {}
 
 static var _carried: Dictionary = {}
+static var _worn: String = ""
 
 
 func _init() -> void:
@@ -175,6 +177,8 @@ func _adopt() -> void:
 
 
 func _resume() -> void:
+	if not _worn.is_empty():
+		wear(_worn)
 	if session.is_active():
 		_on_started()
 
@@ -307,6 +311,21 @@ func appearance_texture(path: String) -> Texture2D:
 	if not ResourceLoader.exists(clean, "Texture2D"):
 		return null
 	return load(clean) as Texture2D
+
+
+## Sets `player_appearance` to the sheet at `path` and dresses the local player in it (its surf
+## sheet follows: the one named like it plus `_surf`). False when the path is not a sheet.
+func wear(path: String) -> bool:
+	var look: Texture2D = appearance_texture(path)
+	if look == null:
+		return false
+	player_appearance = TNetSession.sanitize_appearance(path)
+	_worn = player_appearance
+	var p: TesseraPlayer = _local_player()
+	if p != null:
+		p.sheet = look
+		p.surf_sheet = null
+	return true
 
 
 func local_addresses() -> PackedStringArray:
@@ -508,6 +527,8 @@ func _on_player_spawned(peer_id: int, actor: TActor, world: TWorld) -> void:
 	if look == null:
 		look = remote_sheet if remote_sheet != null else (p.sheet if p != null else null)
 	node.sheet = look
+	if p != null and look == p.sheet:
+		node.surf_sheet = p.surf_sheet
 	var parent: Node = p.get_parent() if p != null else map
 	parent.add_child(node)
 	var before: TesseraActor = null
@@ -555,6 +576,8 @@ func _start_from_command_line() -> void:
 	for arg: String in OS.get_cmdline_user_args():
 		if arg.begins_with(ARG_NAME):
 			player_name = arg.substr(ARG_NAME.length())
+		elif arg.begins_with(ARG_LOOK):
+			wear(arg.substr(ARG_LOOK.length()))
 		elif arg.begins_with(ARG_JOIN):
 			join_address = arg.substr(ARG_JOIN.length())
 		elif arg == ARG_HOST:
