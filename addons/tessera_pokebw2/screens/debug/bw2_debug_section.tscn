@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/debug/t_debug_section_header.gd" id="1"]
+
+[node name="Bw2DebugSection" type="MarginContainer" node_paths=PackedStringArray("title_label")]
+custom_minimum_size = Vector2(512, 32)
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+script = ExtResource("1")
+title_label = NodePath("Title")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 2
+theme_type_variation = &"Bw2OptionsSmall"
+vertical_alignment = 2
+uppercase = true

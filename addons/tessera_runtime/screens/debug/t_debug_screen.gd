@@ -15,6 +15,8 @@ extends TCursorScreen
 @export var section_scene: PackedScene
 ## One entry; its root is a `TDebugEntryRow`.
 @export var entry_scene: PackedScene
+## Shown while the back button is selected; with it the screen draws no cursor over the button.
+@export var back_selected_frame: CanvasItem
 
 var menu: TDebugMenu.Entry = null
 var entry_rows: Array[TDebugEntryRow] = []
@@ -100,6 +102,21 @@ func run(entry: TDebugMenu.Entry) -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSLATION_CHANGED and menu != null and title_label != null and is_node_ready():
 		title_label.text = menu.text()
+
+
+func _item_selected(item: Control, on: bool) -> void:
+	var row: TDebugEntryRow = item as TDebugEntryRow
+	if row != null:
+		row.set_selected(on)
+	elif item == back_button and back_selected_frame != null:
+		back_selected_frame.visible = on
+
+
+func _shows_cursor(item: Control) -> bool:
+	var row: TDebugEntryRow = item as TDebugEntryRow
+	if row != null:
+		return row.selected_frame == null
+	return not (item == back_button and back_selected_frame != null)
 
 
 func _item_activate(item: Control) -> void:

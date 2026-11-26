@@ -13,6 +13,14 @@ signal chosen(entry: TDebugMenu.Entry)
 @export var status_label: Label
 ## Shown only for entries that open a submenu.
 @export var submenu_mark: Control
+## Shown while the row is the selected one; with it the screen draws no cursor over the row.
+@export var selected_frame: CanvasItem
+## Theme type variation the `recolored` labels take while the row is selected (empty: unchanged).
+@export var selected_variation: StringName = &""
+## Labels that change to `selected_variation` while the row is selected.
+@export var recolored: Array[Label] = []
+
+var _variations: Dictionary[Label, StringName] = {}
 
 var entry: TDebugMenu.Entry = null
 
@@ -38,6 +46,19 @@ func refresh() -> void:
 	if status_label != null:
 		status_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		status_label.text = entry.status_text()
+
+
+func set_selected(on: bool) -> void:
+	if selected_frame != null:
+		selected_frame.visible = on
+	if selected_variation == &"":
+		return
+	for label: Label in recolored:
+		if label == null:
+			continue
+		if not _variations.has(label):
+			_variations[label] = label.theme_type_variation
+		label.theme_type_variation = selected_variation if on else _variations[label]
 
 
 func choose() -> void:

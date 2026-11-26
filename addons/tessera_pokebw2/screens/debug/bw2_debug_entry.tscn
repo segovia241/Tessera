@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/debug/t_debug_entry_row.gd" id="1"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/options/row.png" id="2"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/options/row_selected.png" id="3"]
+
+[node name="Bw2DebugEntry" type="Control" node_paths=PackedStringArray("button", "title_label", "status_label", "submenu_mark", "selected_frame", "recolored")]
+custom_minimum_size = Vector2(512, 48)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 512.0
+offset_bottom = 48.0
+script = ExtResource("1")
+button = NodePath("Button")
+title_label = NodePath("Title")
+status_label = NodePath("Status")
+submenu_mark = NodePath("Mark")
+selected_frame = NodePath("SelectedFrame")
+selected_variation = &"Bw2OptionsWhite"
+recolored = [NodePath("Title"), NodePath("Mark")]
+
+[node name="Frame" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1
+
+[node name="SelectedFrame" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3")
+expand_mode = 1
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 14.0
+offset_top = -4.0
+offset_right = 300.0
+offset_bottom = 44.0
+mouse_filter = 2
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Status" type="Label" parent="."]
+layout_mode = 0
+offset_left = 300.0
+offset_top = -4.0
+offset_right = 472.0
+offset_bottom = 44.0
+mouse_filter = 2
+theme_type_variation = &"Bw2DebugValue"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Mark" type="Label" parent="."]
+layout_mode = 0
+offset_left = 478.0
+offset_top = -4.0
+offset_right = 500.0
+offset_bottom = 44.0
+mouse_filter = 2
+auto_translate_mode = 2
+text = ">"
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0

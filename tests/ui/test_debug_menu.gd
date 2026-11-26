@@ -168,7 +168,10 @@ func _test_screen() -> void:
 	var row_a: TDebugEntryRow = screen.row_of(&"test.a")
 	screen.select_item(row_a)
 	await _frames(3)
-	check(screen.cursor.visible and screen.cursor.get_global_rect().encloses(row_a.get_global_rect()), "screen: the cursor frames the selected entry")
+	if row_a.selected_frame != null:
+		check(row_a.selected_frame.visible and not first.selected_frame.visible, "screen: the selected entry shows its own frame")
+	else:
+		check(screen.cursor.visible and screen.cursor.get_global_rect().encloses(row_a.get_global_rect()), "screen: the cursor frames the selected entry")
 	check(screen.scroll.get_global_rect().grow(1.0).encloses(row_a.get_global_rect()), "screen: the list scrolls to it")
 	_press(screen, TPad.A)
 	check_eq(calls, PackedStringArray(["a"]), "screen: interact runs the entry")

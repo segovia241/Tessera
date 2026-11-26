@@ -1,0 +1,134 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/debug/t_debug_screen.gd" id="1"]
+[ext_resource type="Theme" path="res://addons/tessera_pokebw2/screens/debug/bw2_debug_theme.tres" id="2"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/debug/bw2_debug_section.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/debug/bw2_debug_entry.tscn" id="4"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/options/grid.png" id="5"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/options/title_bar.png" id="6"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/options/bar.png" id="7"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/options/button_return.png" id="8"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/options/button_return_selected.png" id="9"]
+
+[node name="Bw2DebugScreen" type="Control" node_paths=PackedStringArray("title_label", "rows", "status_label", "back_button", "back_selected_frame", "scroll")]
+custom_minimum_size = Vector2(640, 360)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2")
+script = ExtResource("1")
+title_label = NodePath("TitleBar/Title")
+rows = NodePath("Scroll/Rows")
+status_label = NodePath("TitleBar/Status")
+back_button = NodePath("Bar/Back")
+section_scene = ExtResource("3")
+entry_scene = ExtResource("4")
+back_selected_frame = NodePath("Bar/Back/SelectedFrame")
+scroll = NodePath("Scroll")
+
+[node name="Grid" type="TextureRect" parent="."]
+texture_repeat = 2
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 180.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("5")
+stretch_mode = 1
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 48.0
+offset_right = 592.0
+offset_bottom = 312.0
+focus_mode = 0
+horizontal_scroll_mode = 0
+
+[node name="Rows" type="VBoxContainer" parent="Scroll"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleBar" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 48.0
+mouse_filter = 2
+texture = ExtResource("6")
+expand_mode = 1
+
+[node name="Title" type="Label" parent="TitleBar"]
+layout_mode = 0
+offset_left = 84.0
+offset_top = -4.0
+offset_right = 300.0
+offset_bottom = 44.0
+theme_type_variation = &"Bw2DebugHeading"
+text = "DEBUG_TITLE"
+vertical_alignment = 1
+uppercase = true
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Status" type="Label" parent="TitleBar"]
+layout_mode = 0
+offset_left = 304.0
+offset_top = -4.0
+offset_right = 632.0
+offset_bottom = 44.0
+theme_type_variation = &"Bw2OptionsWhite"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Bar" type="TextureRect" parent="."]
+layout_mode = 0
+offset_top = 312.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+texture = ExtResource("7")
+expand_mode = 1
+
+[node name="Back" type="Button" parent="Bar"]
+layout_mode = 0
+offset_left = 496.0
+offset_right = 636.0
+offset_bottom = 48.0
+focus_mode = 0
+
+[node name="Frame" type="NinePatchRect" parent="Bar/Back"]
+layout_mode = 0
+offset_right = 70.0
+offset_bottom = 24.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("8")
+patch_margin_left = 12
+patch_margin_right = 30
+
+[node name="SelectedFrame" type="NinePatchRect" parent="Bar/Back"]
+visible = false
+layout_mode = 0
+offset_right = 70.0
+offset_bottom = 24.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("9")
+patch_margin_left = 12
+patch_margin_right = 30
+
+[node name="Label" type="Label" parent="Bar/Back"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = -4.0
+offset_right = 96.0
+offset_bottom = 44.0
+theme_type_variation = &"Bw2DebugHeading"
+text = "DEBUG_BACK"
+vertical_alignment = 1
+uppercase = true

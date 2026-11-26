@@ -1,0 +1,49 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="1"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_green_narrow.ttf" id="2"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_green_small.ttf" id="3"]
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[sub_resource type="StyleBoxFlat" id="scroll_track"]
+content_margin_left = 3.0
+content_margin_right = 3.0
+bg_color = Color(0.0941176, 0.0941176, 0.0941176, 1)
+
+[sub_resource type="StyleBoxFlat" id="scroll_grabber"]
+bg_color = Color(0.384314, 0.705882, 0.705882, 1)
+
+[resource]
+default_font = ExtResource("1")
+default_font_size = 26
+Label/colors/font_color = Color(0.254902, 0.870588, 0.901961, 1)
+Label/colors/font_shadow_color = Color(0.192157, 0.513725, 0.580392, 1)
+Label/constants/shadow_offset_x = 2
+Label/constants/shadow_offset_y = 2
+Button/styles/normal = SubResource("empty")
+Button/styles/hover = SubResource("empty")
+Button/styles/pressed = SubResource("empty")
+Button/styles/disabled = SubResource("empty")
+Button/styles/focus = SubResource("empty")
+VScrollBar/styles/scroll = SubResource("scroll_track")
+VScrollBar/styles/grabber = SubResource("scroll_grabber")
+VScrollBar/styles/grabber_highlight = SubResource("scroll_grabber")
+VScrollBar/styles/grabber_pressed = SubResource("scroll_grabber")
+Bw2OptionsWhite/base_type = &"Label"
+Bw2OptionsWhite/colors/font_color = Color(1, 1, 1, 1)
+Bw2OptionsWhite/colors/font_shadow_color = Color(0.29, 0.29, 0.33, 1)
+Bw2DebugHeading/base_type = &"Label"
+Bw2DebugHeading/fonts/font = ExtResource("2")
+Bw2DebugHeading/font_sizes/font_size = 24
+Bw2DebugHeading/colors/font_color = Color(1, 1, 1, 1)
+Bw2DebugHeading/colors/font_shadow_color = Color(0.29, 0.29, 0.33, 1)
+Bw2DebugValue/base_type = &"Label"
+Bw2DebugValue/colors/font_color = Color(1, 0.87, 0.45, 1)
+Bw2DebugValue/colors/font_shadow_color = Color(0.45, 0.33, 0.1, 1)
+Bw2OptionsSmall/base_type = &"Label"
+Bw2OptionsSmall/fonts/font = ExtResource("3")
+Bw2OptionsSmall/font_sizes/font_size = 18
+Bw2OptionsSmall/colors/font_color = Color(0.82, 0.86, 0.86, 1)
+Bw2OptionsSmall/colors/font_shadow_color = Color(0.2, 0.2, 0.22, 1)
+Bw2OptionsSmall/constants/line_spacing = 0

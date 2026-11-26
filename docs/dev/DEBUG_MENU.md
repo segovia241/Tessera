@@ -116,3 +116,12 @@ without opens with no arguments. Labels are `<screen id>` or `<screen id> · <va
   banners), register a sample next to it. `tests/pokebw2/test_debug_screens.gd` opens every entry on
   a map and fails when one shows nothing; `tools/check_project_screens.sh` does the same inside a
   created project.
+
+## Look
+
+The runtime's `debug_screen.tscn` is plain (it takes its font from the theme). The Pokémon module
+registers its own scene for `debug` (`addons/tessera_pokebw2/screens/debug/`), drawn like the
+B2W2 options screen: the grid, the title bar (title on the left, the last action's text on the
+right), the options rows at 2x with their selected art (rows set `selected_frame`, so the screen
+draws no cursor over them) and the return button. Row text uses Power Clear 26, because entries
+show names with lowercase letters; headings use the narrow capitals font like the options screen.
