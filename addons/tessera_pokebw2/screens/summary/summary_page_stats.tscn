@@ -5,8 +5,8 @@
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/summary/t_summary_page_moves.gd" id="3"]
 [ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/summary/summary_stat.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/summary/summary_hp_bar.tscn" id="5"]
-[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/ability_header.png" id="6"]
-[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/ability_body.png" id="7"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/summary/ability_header.png" id="6"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/summary/ability_body.png" id="7"]
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/summary/t_summary_row.gd" id="8"]
 
 [node name="Page" type="Control" node_paths=PackedStringArray("parts", "list")]

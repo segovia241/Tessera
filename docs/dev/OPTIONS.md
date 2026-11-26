@@ -167,7 +167,7 @@ Layout (target: the B2W2 options screen, bottom screen):
 
 ## Art credits
 
-`templates/pokebw2/assets/bw2/ui/options/`:
+`addons/tessera_pokebw2/art/bw2/ui/options/`:
 
 | Files | Source |
 |---|---|

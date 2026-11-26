@@ -2,13 +2,13 @@
 
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/summary/t_summary_markings.gd" id="1"]
 [ext_resource type="Resource" path="res://addons/tessera_pokebw2/party/ui/marking_icons.tres" id="2"]
-[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/markings_band.png" id="3"]
-[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/markings/circle_off.png" id="4"]
-[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/markings/triangle_off.png" id="5"]
-[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/markings/square_off.png" id="6"]
-[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/markings/heart_off.png" id="7"]
-[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/markings/star_off.png" id="8"]
-[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/markings/diamond_off.png" id="9"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/summary/markings_band.png" id="3"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/summary/markings/circle_off.png" id="4"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/summary/markings/triangle_off.png" id="5"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/summary/markings/square_off.png" id="6"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/summary/markings/heart_off.png" id="7"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/summary/markings/star_off.png" id="8"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/summary/markings/diamond_off.png" id="9"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(0, 0, 0, 0)

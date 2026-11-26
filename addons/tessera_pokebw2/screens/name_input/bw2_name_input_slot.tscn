@@ -1,0 +1,82 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/name_input/t_name_input_slot.gd" id="1"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/name_input/name_bar.png" id="2"]
+
+[sub_resource type="AtlasTexture" id="bar0"]
+atlas = ExtResource("2")
+region = Rect2(0, 0, 16, 8)
+
+[sub_resource type="AtlasTexture" id="bar1"]
+atlas = ExtResource("2")
+region = Rect2(16, 0, 16, 8)
+
+[sub_resource type="AtlasTexture" id="bar2"]
+atlas = ExtResource("2")
+region = Rect2(32, 0, 16, 8)
+
+[sub_resource type="AtlasTexture" id="bar3"]
+atlas = ExtResource("2")
+region = Rect2(48, 0, 16, 8)
+
+[sub_resource type="SpriteFrames" id="barframes"]
+animations = [{
+"frames": [{
+"duration": 32.0,
+"texture": SubResource("bar3")
+}, {
+"duration": 6.0,
+"texture": SubResource("bar2")
+}, {
+"duration": 6.0,
+"texture": SubResource("bar1")
+}, {
+"duration": 6.0,
+"texture": SubResource("bar0")
+}, {
+"duration": 6.0,
+"texture": SubResource("bar1")
+}, {
+"duration": 6.0,
+"texture": SubResource("bar2")
+}],
+"loop": true,
+"name": &"default",
+"speed": 60.0
+}]
+
+[node name="Bw2NameInputSlot" type="Control" node_paths=PackedStringArray("character_label", "bar", "caret")]
+custom_minimum_size = Vector2(28, 44)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 28.0
+offset_bottom = 44.0
+mouse_filter = 2
+script = ExtResource("1")
+character_label = NodePath("Character")
+bar = NodePath("Bar")
+caret = NodePath("Caret")
+
+[node name="Bar" type="Sprite2D" parent="."]
+position = Vector2(0, 26)
+scale = Vector2(2, 2)
+texture = SubResource("bar0")
+centered = false
+
+[node name="Caret" type="AnimatedSprite2D" parent="."]
+visible = false
+position = Vector2(0, 26)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("barframes")
+autoplay = "default"
+centered = false
+
+[node name="Character" type="Label" parent="."]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = -8.0
+offset_top = -2.0
+offset_right = 40.0
+offset_bottom = 32.0
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,127 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/name_input/t_name_input_board.gd" id="1"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/name_input/bw2_name_input_key.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/name_input/bw2_name_input_button.tscn" id="3"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/name_input/frame_qwerty.png" id="4"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/name_input/enter_arrow.png" id="5"]
+
+[node name="Bw2NameInputBoardQwerty" type="Control" node_paths=PackedStringArray("rows", "special_keys", "sliding")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1")
+rows = [NodePath("Keys/Row1"), NodePath("Keys/Row2"), NodePath("Keys/Row3")]
+key_scene = ExtResource("2")
+special_keys = [NodePath("Delete"), NodePath("Confirm"), NodePath("ShiftLeft"), NodePath("ShiftRight"), NodePath("Space")]
+sliding = NodePath("Keys")
+
+[node name="Frame" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 140.0
+offset_right = 558.0
+offset_bottom = 340.0
+mouse_filter = 2
+texture = ExtResource("4")
+expand_mode = 1
+
+[node name="Keys" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Row1" type="HBoxContainer" parent="Keys"]
+layout_mode = 0
+offset_left = 144.0
+offset_top = 120.0
+offset_right = 176.0
+offset_bottom = 168.0
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Row2" type="HBoxContainer" parent="Keys"]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 184.0
+offset_right = 192.0
+offset_bottom = 232.0
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Row3" type="HBoxContainer" parent="Keys"]
+layout_mode = 0
+offset_left = 176.0
+offset_top = 248.0
+offset_right = 208.0
+offset_bottom = 296.0
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Delete" parent="." instance=ExtResource("3")]
+layout_mode = 0
+offset_left = 464.0
+offset_top = 120.0
+offset_right = 528.0
+offset_bottom = 168.0
+kind = 1
+title = "NAME_INPUT_DELETE"
+
+[node name="Confirm" parent="." instance=ExtResource("3")]
+layout_mode = 0
+offset_left = 448.0
+offset_top = 184.0
+offset_right = 528.0
+offset_bottom = 232.0
+kind = 2
+title = "NAME_INPUT_CONFIRM"
+
+[node name="ShiftLeft" parent="." instance=ExtResource("3")]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 248.0
+offset_right = 176.0
+offset_bottom = 296.0
+kind = 3
+title = "NAME_INPUT_SHIFT"
+
+[node name="ShiftRight" parent="." instance=ExtResource("3")]
+layout_mode = 0
+offset_left = 432.0
+offset_top = 248.0
+offset_right = 496.0
+offset_bottom = 296.0
+kind = 3
+title = "NAME_INPUT_SHIFT"
+
+[node name="Space" parent="." instance=ExtResource("3")]
+layout_mode = 0
+offset_left = 304.0
+offset_top = 312.0
+offset_right = 496.0
+offset_bottom = 360.0
+kind = 4
+title = "NAME_INPUT_SPACE"
+
+[node name="Arrow" type="TextureRect" parent="Confirm"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -8.0
+offset_right = -4.0
+offset_bottom = 8.0
+mouse_filter = 2
+texture = ExtResource("5")
+expand_mode = 1

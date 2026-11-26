@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TNameInputPage" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/name_input/t_name_input_page.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"symbols"
+tab_label = "!?♪"
+rows = PackedStringArray(",.:;!?¡¿ ♂♀  ", "“”‘’()«»'\"   ", "…·~#%+-*/=&@ ", "♠♣♥♦★○□△◇♪$  ", "_<>[]        ")
+layout = &"grid"

@@ -1,0 +1,43 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/name_input/t_name_input_slot.gd" id="1"]
+
+[node name="NameInputSlot" type="Control" node_paths=PackedStringArray("character_label", "bar", "caret")]
+custom_minimum_size = Vector2(28, 40)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 28.0
+offset_bottom = 40.0
+mouse_filter = 2
+script = ExtResource("1")
+character_label = NodePath("Character")
+bar = NodePath("Bar")
+caret = NodePath("Caret")
+
+[node name="Character" type="Label" parent="."]
+auto_translate_mode = 2
+layout_mode = 0
+offset_right = 28.0
+offset_bottom = 34.0
+theme_type_variation = &"NameInputCharacter"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Bar" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 36.0
+offset_right = 25.0
+offset_bottom = 38.0
+mouse_filter = 2
+color = Color(0.45, 0.5, 0.6, 1)
+
+[node name="Caret" type="ColorRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 3.0
+offset_top = 35.0
+offset_right = 25.0
+offset_bottom = 39.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.3, 1)

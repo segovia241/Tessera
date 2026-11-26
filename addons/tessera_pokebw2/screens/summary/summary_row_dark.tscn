@@ -2,7 +2,7 @@
 
 [ext_resource type="Theme" path="res://addons/tessera_pokebw2/party/ui/party_theme.tres" id="1"]
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/summary/t_summary_row.gd" id="2"]
-[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/summary/row_dark.png" id="3"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/summary/row_dark.png" id="3"]
 
 [node name="SummaryRow" type="Control" node_paths=PackedStringArray("name_label", "value_label")]
 layout_mode = 0

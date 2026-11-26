@@ -1,0 +1,107 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/gender_select/t_gender_select_screen.gd" id="1"]
+[ext_resource type="Theme" path="res://addons/tessera_runtime/screens/gender_select/gender_select_theme.tres" id="2"]
+[ext_resource type="PackedScene" path="res://addons/tessera_runtime/screens/gender_select/gender_select_option.tscn" id="3"]
+[ext_resource type="Resource" path="res://addons/tessera_runtime/screens/gender_select/options/boy.tres" id="5"]
+[ext_resource type="Resource" path="res://addons/tessera_runtime/screens/gender_select/options/girl.tres" id="6"]
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/gender_select/t_gender_option.gd" id="7"]
+
+[node name="GenderSelectScreen" type="Control" node_paths=PackedStringArray("option_holder", "prompt_label", "confirm_box", "confirm_label", "yes_button", "no_button", "confirm_cursor", "sound_player")]
+custom_minimum_size = Vector2(640, 360)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2")
+script = ExtResource("1")
+options = Array[ExtResource("7")]([ExtResource("5"), ExtResource("6")])
+option_holder = NodePath("Options")
+option_scene = ExtResource("3")
+prompt_label = NodePath("PromptBar/Prompt")
+confirm_box = NodePath("ConfirmBox")
+confirm_label = NodePath("ConfirmBox/Question")
+yes_button = NodePath("ConfirmBox/Yes")
+no_button = NodePath("ConfirmBox/No")
+confirm_cursor = NodePath("ConfirmCursor")
+sound_player = NodePath("Sounds")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.09, 0.12, 1)
+
+[node name="Options" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 40.0
+offset_right = 620.0
+offset_bottom = 260.0
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="PromptBar" type="ColorRect" parent="."]
+layout_mode = 0
+offset_top = 300.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.031373, 0.094118, 0.160784, 0.8)
+
+[node name="Prompt" type="Label" parent="PromptBar"]
+layout_mode = 0
+offset_left = 16.0
+offset_right = 624.0
+offset_bottom = 60.0
+vertical_alignment = 1
+clip_text = true
+
+[node name="ConfirmBox" type="ColorRect" parent="."]
+visible = false
+layout_mode = 0
+offset_top = 300.0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.031373, 0.094118, 0.160784, 1)
+
+[node name="Question" type="Label" parent="ConfirmBox"]
+layout_mode = 0
+offset_left = 16.0
+offset_right = 440.0
+offset_bottom = 60.0
+vertical_alignment = 1
+clip_text = true
+
+[node name="Yes" type="Button" parent="ConfirmBox"]
+layout_mode = 0
+offset_left = 448.0
+offset_top = 10.0
+offset_right = 532.0
+offset_bottom = 50.0
+focus_mode = 0
+text = "GENDER_SELECT_YES"
+
+[node name="No" type="Button" parent="ConfirmBox"]
+layout_mode = 0
+offset_left = 540.0
+offset_top = 10.0
+offset_right = 624.0
+offset_bottom = 50.0
+focus_mode = 0
+text = "GENDER_SELECT_NO"
+
+[node name="ConfirmCursor" type="Panel" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 84.0
+offset_bottom = 44.0
+mouse_filter = 2
+theme_type_variation = &"GenderSelectCursor"
+
+[node name="Sounds" type="AudioStreamPlayer" parent="."]
