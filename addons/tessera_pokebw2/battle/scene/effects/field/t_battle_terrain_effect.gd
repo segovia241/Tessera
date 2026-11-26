@@ -9,7 +9,8 @@ extends TBattleRoomEffect
 ## a crackling grid on the floor in perspective, 1 grass swaying on the floor and faint vines on
 ## the wall, 2 drifting fog, 3 ripples. Over the Pokémon, a layer of light (`TerrainFront`, additive, under the black of the
 ## fades) plays the terrain's own effects: 0 and 1 motes rising from the floor, 2 banks of fog
-## crossing and sparkles, 3 rings widening on the floor and diamonds floating up. It uses nothing of the backdrop and leaves nothing behind.
+## crossing and sparkles, 3 diamonds floating up. What lies on the floor is drawn under the
+## Pokémon instead (`TerrainFloor`, inside the room's layer): the rings of 3. It uses nothing of the backdrop and leaves nothing behind.
 
 const SHADER: Shader = preload("res://addons/tessera_pokebw2/battle/scene/effects/field/terrain.gdshader")
 
@@ -31,6 +32,7 @@ const SHADER: Shader = preload("res://addons/tessera_pokebw2/battle/scene/effect
 var _material: ShaderMaterial = null
 var _clock: float = 0.0
 var _front: Node2D = null
+var _floor: Node2D = null
 var _pieces: PackedVector3Array = PackedVector3Array()
 var _phases: PackedFloat32Array = PackedFloat32Array()
 var _dot: Texture2D = null
@@ -64,6 +66,8 @@ func _process(delta: float) -> void:
 	_clock += step
 	_material.set_shader_parameter(&"clock", _clock)
 	_front.queue_redraw()
+	if _floor != null:
+		_floor.queue_redraw()
 
 
 func _piece_point(index: int, fall: float, sway: float) -> Vector2:
@@ -119,15 +123,6 @@ func _draw_misty(strength: float) -> void:
 
 
 func _draw_psychic(strength: float) -> void:
-	var middle: Vector2 = screen.position + screen.size * Vector2(0.5, 0.72)
-	for ring: int in 4:
-		var grow: float = fposmod(_clock * 0.45 + ring * 0.25, 1.0)
-		var radius: float = 30.0 + grow * 330.0
-		var alpha: float = (1.0 - grow) * 0.7 * strength
-		_front.draw_set_transform(middle, 0.0, Vector2(1.0, 0.32))
-		_front.draw_arc(Vector2.ZERO, radius, 0.0, TAU, 72, Color(0.9, 0.55, 1.0, alpha * 0.4), 9.0, true)
-		_front.draw_arc(Vector2.ZERO, radius, 0.0, TAU, 72, Color(1.0, 0.85, 1.0, alpha), 2.5, true)
-	_front.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	for i: int in _pieces.size():
 		if i % 2 == 1:
 			continue
@@ -140,6 +135,33 @@ func _draw_psychic(strength: float) -> void:
 		var alpha: float = sin(PI * life) * strength
 		_front.draw_texture_rect(_dot, Rect2(spot - Vector2(14.0, 14.0) * z, Vector2(28.0, 28.0) * z), false, Color(0.8, 0.4, 1.0, alpha * 0.6))
 		_front.draw_colored_polygon(PackedVector2Array([spot + long, spot + wide, spot - long, spot - wide]), Color(1.0, 0.85, 1.0, alpha))
+
+
+func _show_room() -> void:
+	super._show_room()
+	_floor = Node2D.new()
+	_floor.name = &"TerrainFloor"
+	_floor.material = TBattleMechanicEffect.additive()
+	_floor.draw.connect(_draw_floor)
+	_room.add_child(_floor)
+
+
+func floor_layer() -> Node2D:
+	return _floor
+
+
+func _draw_floor() -> void:
+	if mode != 3 or not showing_room():
+		return
+	var middle: Vector2 = screen.position + screen.size * Vector2(0.5, 0.72)
+	for ring: int in 4:
+		var grow: float = fposmod(_clock * 0.45 + ring * 0.25, 1.0)
+		var radius: float = 30.0 + grow * 330.0
+		var alpha: float = (1.0 - grow) * 0.7 * effect_strength
+		_floor.draw_set_transform(middle, 0.0, Vector2(1.0, 0.32))
+		_floor.draw_arc(Vector2.ZERO, radius, 0.0, TAU, 72, Color(0.9, 0.55, 1.0, alpha * 0.4), 9.0, true)
+		_floor.draw_arc(Vector2.ZERO, radius, 0.0, TAU, 72, Color(1.0, 0.85, 1.0, alpha), 2.5, true)
+	_floor.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
 func _make_background() -> CanvasItem:

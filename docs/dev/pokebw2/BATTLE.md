@@ -533,8 +533,9 @@ replace each other).
   vines on the wall, drifting fog, ripples. Over the Pokémon, the child `TerrainFront` (additive,
   `show_behind_parent` so the black of the fades covers it) draws the terrain's own effects,
   spread over `screen`: motes rising from the floor for Electric and Grassy (`mote_color`,
-  `mote_speed`), banks of fog crossing and sparkles for Misty, rings widening on the floor and
-  diamonds floating up for Psychic (`piece_count`, `effect_strength`). They use nothing
+  `mote_speed`), banks of fog crossing and sparkles for Misty, diamonds floating up for Psychic
+  (`piece_count`, `effect_strength`). What lies on the floor goes under the Pokémon instead: the
+  rings of Psychic Terrain are drawn by `TerrainFloor`, a child of the room's layer. They use nothing
   of the stage's backdrop (a placeholder that will be replaced) and leave nothing on it. Sound:
   `field/sfx/<terrain>.wav`, Essentials' `PRSFX- <Terrain>.wav`.
 - **Not animated**: Gravity, Mud Sport and Water Sport have B2W2 animations of another kind (3D

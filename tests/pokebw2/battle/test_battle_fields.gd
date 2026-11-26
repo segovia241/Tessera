@@ -139,6 +139,7 @@ func _test_terrains() -> void:
 	var hidden: Dictionary[int, bool] = {}
 	var under: Dictionary[int, bool] = {}
 	var shaded: Dictionary[int, bool] = {}
+	var floor_under: Dictionary[int, bool] = {}
 	var front: Dictionary[int, bool] = {}
 	var watch: Callable = func() -> void:
 		for node: Node in _children_of("terrain"):
@@ -157,6 +158,8 @@ func _test_terrains() -> void:
 				var rect: ColorRect = layer.get_child(0) as ColorRect
 				var light: Node2D = terrain.get_node_or_null("TerrainFront") as Node2D
 				front[mode] = terrain.front_active() and light != null and light.show_behind_parent and terrain.get_index() > near.get_index()
+				var floor_layer: Node2D = terrain.floor_layer()
+				floor_under[mode] = floor_layer != null and floor_layer.get_parent() == layer
 				shaded[mode] = rect != null and rect.material is ShaderMaterial and rect.get_rect().encloses(Rect2(0.0, 0.0, 640.0, 360.0))
 	await _play(4, watch)
 	check_eq(modes, PackedInt32Array([0, 1, 2, 3]), "terrains: electric, grassy, misty and psychic play in order")
@@ -166,6 +169,7 @@ func _test_terrains() -> void:
 		check(not hidden.get(mode, true) and under.get(mode, false), "terrains: the Pokémon stay in view over mode %d" % mode)
 	for mode: int in 4:
 		check(front.get(mode, false), "terrains: mode %d plays its own effects over the Pokémon, under the fade" % mode)
+	check(floor_under.get(3, false), "terrains: Psychic Terrain's rings are in the room's layer, under the Pokémon")
 	for text: String in ["An electric current ran across the battlefield!", "Grass grew to cover the battlefield!", "Mist swirled around the battlefield!", "The battlefield got weird!"]:
 		check(scene.presenter.messages.has(text), "terrains: message shown (%s)" % text)
 	check(_children_of("terrain").is_empty() and _children_of("RoomBackground").is_empty(), "terrains: nothing left on the stage")
