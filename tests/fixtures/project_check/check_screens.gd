@@ -92,6 +92,7 @@ func _run() -> void:
 	else:
 		print("FAIL no start map (", start, ")")
 		bad += 1
+	bad += await _check_test_map(errors)
 	print("DONE bad=", bad)
 	quit()
 
@@ -124,6 +125,53 @@ func _check_flags(errors: Errors) -> int:
 	if bad == 0:
 		print("OK   debug flags (", seen, " menus)")
 	return bad
+
+
+func _check_test_map(errors: Errors) -> int:
+	var path: String = "res://maps/test_map.tscn"
+	TGameScreens.close_all()
+	var reachable: bool = TDebugBuiltin.test_map_path() == path
+	if current_scene != null:
+		current_scene.queue_free()
+		current_scene = null
+	for i: int in 3:
+		await process_frame
+	errors.take()
+	var packed: PackedScene = load(path) as PackedScene
+	var map: TesseraMap = packed.instantiate() as TesseraMap if packed != null else null
+	if map == null:
+		print("FAIL test map does not load (", path, ") ", errors.take())
+		return 1
+	root.add_child(map)
+	current_scene = map
+	for i: int in 20:
+		await process_frame
+	var runner: TesseraMapScripts = TesseraMapScripts.of(map)
+	var program: TPksProgram = TScript.load_program(runner.script_file) if runner != null else null
+	var problems: PackedStringArray = errors.take()
+	if program == null or not program.error.is_empty():
+		problems.append("scripts: %s" % (program.error if program != null else "no scripts node"))
+	var events: int = 0
+	for node: Node in map.find_children("*", "TesseraEvent", true, false):
+		var event: TesseraEvent = node as TesseraEvent
+		events += 1
+		if program != null and not program.has_label(event.script_label):
+			problems.append("no script %s" % event.script_label)
+	if not reachable:
+		problems.append("the debug menu's Go to the test map does not find it from the start map")
+	if not TScript.get_flag("FLAG_TESTMAP_READY"):
+		problems.append("its map script did not run")
+	TGameScreens.close_all()
+	map.queue_free()
+	current_scene = null
+	for i: int in 3:
+		await process_frame
+	errors.take()
+	if not problems.is_empty():
+		print("FAIL test map: ", "\n    ".join(problems))
+		return 1
+	print("OK   test map (", events, " stations)")
+	return 0
 
 
 func _overlay_count() -> int:

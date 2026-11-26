@@ -161,6 +161,32 @@ Accepted and ignored (no counterpart yet): `emote_*`, `walk_diag_*`, `walk_slow_
 Any other name is reported and skipped. `applymovement(OBJ_EVENT_ID_CAMERA, ...)` reports that the
 camera object is not available.
 
+## Screens
+
+| Command | Arguments | Status | What it does |
+|---|---|---|---|
+| `openscreen` | SCREEN | yes | Tessera: opens the game screen registered as SCREEN (`"party"`, `"bag"`, `"options"`, `"save"`...; `docs/dev/GAME_SHELL.md`) with the map in `args.map`, and waits until it closes. `VAR_RESULT`: the screen's result when it is a number, 1 for another result, 0 when cancelled |
+| `nameplayer` | | yes | Tessera: the text entry for the player's name; keeps what is written (`{PLAYER}`). Waits. `VAR_RESULT` 1 when a name was given |
+| `namebox` | TEXT_X | yes | Tessera: the text entry for a PC box name, starting from the saved text TEXT_X, and keeps it there. Waits |
+| `placename` | [TEXT] | yes | Tessera: the place name banner with TEXT, or with the map's place name. Does not wait |
+
+## Pokémon
+
+In Pokémon projects (the `pokebw2` module); stubs without it.
+
+| Command | Arguments | Status | What it does |
+|---|---|---|---|
+| `givemon` | SPECIES, LEVEL[, ITEM] | Pokémon | Adds a new Pokémon (`SPECIES_MARILL`, `marill` or `"Marill"`) holding ITEM to the party. `VAR_RESULT` 0 when it joined, 2 when there was no room (there is no PC yet) |
+| `getpartysize` | | Pokémon | `VAR_RESULT` = how many Pokémon the party has |
+| `teachmove` | SLOT, MOVE[, FORGET] | Pokémon | The party Pokémon in SLOT (0 first) learns MOVE (`MOVE_SURF`) when it has room; with four moves it forgets the move in FORGET (0..3) when given, else learns nothing. `VAR_RESULT` 1 when learned |
+| `getseason` | [VAR] | Pokémon | The world's season (0 spring, 1 summer, 2 autumn, 3 winter; `SEASON_SPRING`...) into VAR (`VAR_RESULT`) |
+| `setseason` | SEASON | Pokémon | Makes it the world's season at once, without a banner; the next arrival through a warp at a seasonal map moves it to the clock's with the season banner |
+| `resetseason` | | Pokémon | The world's season becomes the clock's |
+| `seasonbanner` | | Pokémon | Shows the season banner of the world's season and waits until it ends |
+
+Special `ChangePokemonNickname` (Pokémon): the text entry for the nickname of the party Pokémon in
+`VAR_0x8004`; waits.
+
 ## Sound, music, screen
 
 | Command | Arguments | Status | What it does |
@@ -209,10 +235,10 @@ Add yours with `TScript.register_special`.
 | System | Commands |
 |---|---|
 | Battles | `trainerbattle_single`, `trainerbattle_two_trainers`, `trainerbattle_no_intro`, `setwildbattle`, `dowildbattle` |
-| Pokémon | `givemon`, `getpartysize`, `setmonexp`, `setmonexpleft`, `teachmove`, `choosestarter`, `checkpartymove`, `bufferspeciesname`, `playmoncry`, `waitmoncry` |
+| Pokémon | `setmonexp`, `setmonexpleft`, `choosestarter`, `checkpartymove`, `bufferspeciesname`, `playmoncry`, `waitmoncry` (and `givemon`, `getpartysize`, `teachmove` without the Pokémon module) |
 | Shops | `pokemart` |
 | Weather | `setweather`, `doweather`, `resetweather` |
-| Seasons | `getseason`, `setseason`, `resetseason`, `seasonbanner` |
+| Seasons | `getseason`, `setseason`, `resetseason`, `seasonbanner` without the Pokémon module |
 | Cutscenes | `emote`, `camerafree`, `cameramoveto`, `cameramovetoxy`, `cameramoveby`, `camerawait`, `camerareturn`, `camerabind`, `camerashake` |
 | Other | `setrespawn`, `dofieldeffect`, `waitfieldeffect` |
 

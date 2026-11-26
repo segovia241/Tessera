@@ -136,7 +136,7 @@ script = ExtResource("12_gkwmw")
 [node name="Network" type="Node" parent="." unique_id=927273373]
 process_physics_priority = -1
 script = ExtResource("13_ckscg")
-shared_maps = PackedStringArray("res://maps/petalburg_city.tscn", "res://maps/route_102.tscn", "res://maps/route_104.tscn")
+shared_maps = PackedStringArray("res://maps/petalburg_city.tscn", "res://maps/route_102.tscn", "res://maps/route_104.tscn", "res://maps/test_map.tscn")
 
 [node name="NameTags" type="Node" parent="." unique_id=891450890]
 script = ExtResource("14_ys6is")

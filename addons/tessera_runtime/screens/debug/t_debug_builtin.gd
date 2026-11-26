@@ -1,7 +1,8 @@
 class_name TDebugBuiltin
 extends RefCounted
-## The entries the debug menu always has: save and load a slot, change language, open any
-## registered screen, go back to the title, toggle fullscreen and show the FPS counter.
+## The entries the debug menu always has: save and load a slot, change language, go to the test
+## map or any map, open any registered screen, go back to the title, toggle fullscreen and show the
+## FPS counter.
 
 const SECTION_GAME: String = "DEBUG_SECTION_GAME"
 const SECTION_SCREENS: String = "DEBUG_SECTION_SCREENS"
@@ -14,6 +15,11 @@ const SCREENS: StringName = &"screens"
 const TITLE: StringName = &"title"
 const FULLSCREEN: StringName = &"fullscreen"
 const FPS: StringName = &"fps"
+const TEST_MAP: StringName = &"test_map"
+const MAPS: StringName = &"maps"
+## The scene "Go to the test map" looks for, beside the current map and in `MAPS_DIR`.
+const TEST_MAP_FILE: String = "test_map.tscn"
+const MAPS_DIR: String = "res://maps"
 
 ## A way to show a screen from the debug menu with sample data (`register_sample`).
 class Sample:
@@ -35,6 +41,9 @@ static func register() -> void:
 		TDebugMenu.register(LOAD, "DEBUG_LOAD", SECTION_GAME, load_game.bind(0), 20)
 	var language: TDebugMenu.Entry = TDebugMenu.register_menu(LANGUAGE, "DEBUG_LANGUAGE", SECTION_GAME, language_entries, 30)
 	language.status = language_status
+	var test_map: TDebugMenu.Entry = TDebugMenu.register(TEST_MAP, "DEBUG_TEST_MAP", SECTION_GAME, go_to_test_map, 32)
+	test_map.visible_when = has_test_map
+	TDebugMenu.register_menu(MAPS, "DEBUG_GO_TO_MAP", SECTION_GAME, map_entries, 34)
 	TDebugMenu.register_menu(SCREENS, "DEBUG_OPEN_SCREEN", SECTION_SCREENS, screen_entries, 40)
 	var title: TDebugMenu.Entry = TDebugMenu.register(TITLE, "DEBUG_TITLE_SCREEN", SECTION_SCREENS, to_title, 50)
 	title.visible_when = has_title
@@ -202,6 +211,75 @@ static func open_screen(id: StringName) -> String:
 	var tree: SceneTree = TDebugMenu.tree()
 	TDebugMenu.close()
 	TGameScreens.open(tree, id)
+	return ""
+
+
+## The folders whose scenes "Go to a map" lists: the current map's, then `MAPS_DIR`.
+static func map_dirs() -> PackedStringArray:
+	var dirs: PackedStringArray = PackedStringArray()
+	var map: TesseraMap = current_map()
+	if map != null and not map.scene_file_path.is_empty():
+		dirs.append(map.scene_file_path.get_base_dir())
+	if not dirs.has(MAPS_DIR) and DirAccess.dir_exists_absolute(MAPS_DIR):
+		dirs.append(MAPS_DIR)
+	return dirs
+
+
+## Every map scene of `map_dirs()`, sorted by file name within each folder.
+static func map_paths() -> PackedStringArray:
+	var paths: PackedStringArray = PackedStringArray()
+	for dir: String in map_dirs():
+		var files: PackedStringArray = PackedStringArray()
+		for file: String in ResourceLoader.list_directory(dir):
+			if file.get_extension() == "tscn":
+				files.append(file)
+		files.sort()
+		for file: String in files:
+			if not paths.has(dir.path_join(file)):
+				paths.append(dir.path_join(file))
+	return paths
+
+
+## The test map of the game (`TEST_MAP_FILE` beside the current map or in `MAPS_DIR`), or "".
+static func test_map_path() -> String:
+	for dir: String in map_dirs():
+		if ResourceLoader.exists(dir.path_join(TEST_MAP_FILE)):
+			return dir.path_join(TEST_MAP_FILE)
+	return ""
+
+
+static func has_test_map() -> bool:
+	return not test_map_path().is_empty()
+
+
+static func go_to_test_map() -> String:
+	var path: String = test_map_path()
+	if path.is_empty():
+		return text("DEBUG_NO_TEST_MAP")
+	return go_to_map(path)
+
+
+static func map_entries() -> Array[TDebugMenu.Entry]:
+	var list: Array[TDebugMenu.Entry] = []
+	for path: String in map_paths():
+		list.append(TDebugMenu.make_named(path.get_file().get_basename(), go_to_map.bind(path)))
+	return list
+
+
+## Closes the menu and travels to `path`, where the player starts as the scene places them.
+static func go_to_map(path: String) -> String:
+	var tree: SceneTree = TDebugMenu.tree()
+	if tree == null or not ResourceLoader.exists(path):
+		return text("DEBUG_NO_MAP", {"map": path})
+	var map: TesseraMap = current_map()
+	if TMapTravel.is_traveling():
+		return text("DEBUG_MAP_BUSY")
+	TDebugMenu.close()
+	TGameScreens.close_all()
+	if map == null:
+		tree.change_scene_to_file(path)
+	elif TMapTravel.travel(map, path, &"") == null:
+		return text("DEBUG_MAP_BUSY")
 	return ""
 
 

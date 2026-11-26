@@ -71,3 +71,7 @@ Any map that uses the General and Petalburg tilesets works (LittlerootTown, Olda
 PetalburgCity...). Tessera makes the copy it plays itself the same way, with two more arguments: the
 folder that holds the assets and the folder to write to (`res://templates/pokebw2` and
 `res://app/modules/pokebw2/demo`).
+
+In Petalburg City the door of the house beside the big west pond leads to the test map
+(`docs/user/TEST_MAP.md`), and every Emerald map lists the test map in its shared maps. Converting the
+maps again drops both: run `tools/maps/make_test_map.gd` afterwards in Tessera to put them back.

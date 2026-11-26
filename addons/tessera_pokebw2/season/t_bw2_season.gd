@@ -31,6 +31,7 @@ static var month_override: int = 0
 static var _events: Events = Events.new()
 static var _banner: TBw2SeasonBanner
 static var _locked: Array[TPlayerController] = []
+static var _pending: bool = false
 
 
 static func events() -> Events:
@@ -130,6 +131,7 @@ static func show_banner(map: TesseraMap, first: int, last: int) -> void:
 			_locked.append(player.player_controller)
 	var tree: SceneTree = map.get_tree()
 	var create: Callable = _create_banner.bind(tree, first, last)
+	_pending = true
 	if not tree.process_frame.is_connected(create):
 		tree.process_frame.connect(create, CONNECT_ONE_SHOT)
 
@@ -138,7 +140,13 @@ static func banner() -> TBw2SeasonBanner:
 	return _banner if is_instance_valid(_banner) and not _banner.done else null
 
 
+## Whether no season banner is showing or about to show.
+static func banner_done() -> bool:
+	return not _pending and banner() == null
+
+
 static func _create_banner(tree: SceneTree, first: int, last: int) -> void:
+	_pending = false
 	var path: String = TGameScreens.scene_path(SCREEN_ID)
 	var packed: PackedScene = load(path if not path.is_empty() else SCENE) as PackedScene
 	var node: TBw2SeasonBanner = packed.instantiate() as TBw2SeasonBanner if packed != null else null
@@ -160,6 +168,7 @@ static func _on_banner_finished(node: TBw2SeasonBanner) -> void:
 
 
 static func _end_banner() -> void:
+	_pending = false
 	if is_instance_valid(_banner):
 		_banner.queue_free()
 	_banner = null

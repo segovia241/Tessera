@@ -19,6 +19,7 @@ static func boot() -> void:
 	TStartMenu.register(&"party", "PARTY_MENU_TITLE", PARTY_SCREEN, MENU_ORDER)
 	TSavePreviews.register(PREVIEW_ID, PREVIEW_SCENE, PREVIEW_ORDER)
 	register_actions()
+	TBw2PartyScript.register()
 
 
 static func register_actions() -> void:

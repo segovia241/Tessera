@@ -91,8 +91,10 @@ func _module_csvs() -> PackedStringArray:
 
 func _module_csv_for(path: String) -> String:
 	for csv: String in _module_csvs():
-		if path.begins_with(csv.get_base_dir().get_base_dir()):
-			return csv
+		var module_id: String = csv.get_file().get_basename()
+		for root: String in [csv.get_base_dir().get_base_dir(), "res://templates/" + module_id, "res://app/modules/" + module_id]:
+			if path.begins_with(root + "/"):
+				return csv
 	return ""
 
 
@@ -148,6 +150,8 @@ func _check_registration() -> void:
 
 func _allowed_tables(path: String) -> PackedStringArray:
 	var module_csv: String = _module_csv_for(path)
+	if not module_csv.is_empty() and path.begins_with("res://app/"):
+		return PackedStringArray([APP_CSV, RUNTIME_CSV, module_csv])
 	if not module_csv.is_empty():
 		return PackedStringArray([RUNTIME_CSV, module_csv])
 	if path.begins_with("res://addons/tessera_runtime/"):

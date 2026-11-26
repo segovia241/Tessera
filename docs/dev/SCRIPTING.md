@@ -33,6 +33,7 @@ town.pks --TPksCompiler--> pokeemerald script assembly --TPksProgram--> instruct
 | `nodes/tessera_map_scripts.gd` | `TesseraMapScripts` | Runs the scripts of a map |
 | `nodes/tessera_event.gd` | `TesseraEvent` | Gives a character its script |
 | `nodes/tessera_script_trigger.gd` | `TesseraScriptTrigger` | Cells that start a script |
+| `screens/t_screen_script.gd` (runtime) | `TScreenScript` | `openscreen`, `nameplayer`, `namebox`, `placename`; registered by the script boot |
 | `LICENSE_poryscript.md` | | Poryscript's MIT license (the compiler is a port) |
 
 ## Compiler
