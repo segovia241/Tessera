@@ -209,7 +209,7 @@ BATTLE_REJECT_MECHANIC_TAKEN,Your partner is already using that this turn.,Tu co
 BATTLE_MSG_WIN_TEAM,{trainer} won the battle!,¡{trainer} ganaron el combate!
 BATTLE_TEAM_NAMES,{a} & {b},{a} y {b}
 OPTIONS_SECTION_BATTLE,Battle,Combate
-OPTIONS_BATTLE_SCENE,Battle scene,Anim. de combate
+OPTIONS_BATTLE_SCENE,Battle scene,Animaciones de combate
 OPTIONS_BATTLE_STYLE,Battle style,Estilo de combate
 OPTIONS_BATTLE_STYLE_SHIFT,Shift,Cambio
 OPTIONS_BATTLE_STYLE_SET,Set,Mantener

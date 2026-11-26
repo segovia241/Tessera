@@ -1,15 +1,7 @@
 [gd_resource type="Theme" format=3]
 
-[ext_resource type="FontFile" uid="uid://d1he40k2wo0f" path="res://addons/tessera_pokebw2/fonts/bw2_menu.fnt" id="1"]
-[ext_resource type="FontFile" uid="uid://cb73srbgsaoha" path="res://addons/tessera_pokebw2/fonts/bw2_menu_small.fnt" id="2"]
-
-[sub_resource type="FontVariation" id="menu_font"]
-base_font = ExtResource("1")
-spacing_glyph = 2
-
-[sub_resource type="FontVariation" id="small_font"]
-base_font = ExtResource("2")
-spacing_glyph = 2
+[ext_resource type="FontFile" uid="uid://b8luogfi2axs8" path="res://addons/tessera_pokebw2/fonts/power_green_narrow.ttf" id="1"]
+[ext_resource type="FontFile" uid="uid://l0q4vj28bxna" path="res://addons/tessera_pokebw2/fonts/power_green_small.ttf" id="2"]
 
 [sub_resource type="StyleBoxEmpty" id="empty"]
 
@@ -51,8 +43,12 @@ bg_color = Color(0.0941176, 0.0941176, 0.0941176, 1)
 bg_color = Color(0.384314, 0.705882, 0.705882, 1)
 
 [resource]
-default_font = SubResource("menu_font")
-default_font_size = 26
+default_font = ExtResource("1")
+default_font_size = 24
+Label/colors/font_color = Color(0.254902, 0.870588, 0.901961, 1)
+Label/colors/font_shadow_color = Color(0.192157, 0.513725, 0.580392, 1)
+Label/constants/shadow_offset_x = 2
+Label/constants/shadow_offset_y = 2
 Button/styles/normal = SubResource("empty")
 Button/styles/hover = SubResource("empty")
 Button/styles/pressed = SubResource("empty")
@@ -68,7 +64,12 @@ VScrollBar/styles/scroll = SubResource("scroll_track")
 VScrollBar/styles/grabber = SubResource("scroll_grabber")
 VScrollBar/styles/grabber_highlight = SubResource("scroll_grabber")
 VScrollBar/styles/grabber_pressed = SubResource("scroll_grabber")
+Bw2OptionsWhite/base_type = &"Label"
+Bw2OptionsWhite/colors/font_color = Color(1, 1, 1, 1)
+Bw2OptionsWhite/colors/font_shadow_color = Color(0.29, 0.29, 0.33, 1)
 Bw2OptionsSmall/base_type = &"Label"
-Bw2OptionsSmall/fonts/font = SubResource("small_font")
-Bw2OptionsSmall/font_sizes/font_size = 20
+Bw2OptionsSmall/fonts/font = ExtResource("2")
+Bw2OptionsSmall/font_sizes/font_size = 18
+Bw2OptionsSmall/colors/font_color = Color(0.82, 0.86, 0.86, 1)
+Bw2OptionsSmall/colors/font_shadow_color = Color(0.2, 0.2, 0.22, 1)
 Bw2OptionsSmall/constants/line_spacing = 0

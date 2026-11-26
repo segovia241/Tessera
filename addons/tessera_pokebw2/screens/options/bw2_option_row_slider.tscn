@@ -3,8 +3,6 @@
 [ext_resource type="Script" path="res://addons/tessera_runtime/screens/options/t_option_row_slider.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://cqk4wymtquh1j" path="res://templates/pokebw2/assets/bw2/ui/options/row.png" id="2"]
 [ext_resource type="Texture2D" uid="uid://bn5oggulcxsgk" path="res://templates/pokebw2/assets/bw2/ui/options/row_selected.png" id="3"]
-[ext_resource type="Material" path="res://addons/tessera_pokebw2/screens/options/bw2_text_cyan.tres" id="4"]
-[ext_resource type="Material" path="res://addons/tessera_pokebw2/screens/options/bw2_text_white.tres" id="5"]
 
 [node name="Bw2OptionRowSlider" type="Control" node_paths=PackedStringArray("slider", "value_label", "title_label", "selected_frame", "recolored")]
 custom_minimum_size = Vector2(512, 48)
@@ -13,12 +11,12 @@ anchors_preset = 0
 offset_right = 512.0
 offset_bottom = 48.0
 script = ExtResource("1")
+selected_variation = &"Bw2OptionsWhite"
 slider = NodePath("Slider")
 value_label = NodePath("Amount")
 title_label = NodePath("Name")
 selected_frame = NodePath("SelectedFrame")
 recolored = [NodePath("Name"), NodePath("Amount")]
-selected_material = ExtResource("5")
 
 [node name="Frame" type="TextureRect" parent="."]
 layout_mode = 1
@@ -44,11 +42,11 @@ texture = ExtResource("3")
 expand_mode = 1
 
 [node name="Name" type="Label" parent="."]
-material = ExtResource("4")
 layout_mode = 0
 offset_left = 14.0
 offset_right = 300.0
-offset_bottom = 48.0
+offset_top = -4.0
+offset_bottom = 44.0
 vertical_alignment = 1
 uppercase = true
 
@@ -63,10 +61,10 @@ max_value = 1.0
 step = 0.1
 
 [node name="Amount" type="Label" parent="."]
-material = ExtResource("4")
 layout_mode = 0
 offset_left = 420.0
 offset_right = 496.0
-offset_bottom = 48.0
+offset_top = -4.0
+offset_bottom = 44.0
 horizontal_alignment = 2
 vertical_alignment = 1

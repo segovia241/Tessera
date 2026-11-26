@@ -75,20 +75,19 @@ func _test_module_screen() -> void:
 	var music: TOptionRowSlider = screen.row_of(TSettings.AUDIO_MUSIC) as TOptionRowSlider
 	check(music != null and music.size == Vector2(512, 48), "module screen: rows are B2W2 rows at 2x (%s)" % (music.size if music != null else Vector2.ZERO))
 	var font: Font = music.title_label.get_theme_font(&"font")
-	var variation: FontVariation = font as FontVariation
-	check(variation != null and variation.base_font.resource_path.ends_with("bw2_menu.fnt"), "module screen: text uses the B2W2 menu font")
-	check_eq(music.title_label.get_theme_font_size(&"font_size"), 26, "module screen: at twice its size")
-	var normal: ShaderMaterial = music.title_label.material as ShaderMaterial
-	check(normal != null and normal.shader.resource_path.ends_with("fonts/bw2_text.gdshader"), "module screen: labels paint the font with the shared shader")
+	check(font != null and font.resource_path.ends_with("power_green_narrow.ttf"), "module screen: text uses the narrow menu font (%s)" % (font.resource_path if font != null else ""))
+	check_eq(music.title_label.get_theme_font_size(&"font_size"), 24, "module screen: at twice its native size")
+	check(music.title_label.material == null and music.title_label.uppercase, "module screen: plain labels in capitals, no shader")
+	var cyan: Color = music.title_label.get_theme_color(&"font_color")
 	check(music.get_script() == load("res://addons/tessera_runtime/screens/options/t_option_row_slider.gd"), "module screen: rows run the generic row scripts")
 	music.slider.value = 0.6
 	check(is_equal_approx(TAudio.volume(TAudio.MUSIC), 0.6) and music.value_label.text == "60%", "module screen: sliders work the same")
 	var master: TOptionRow = screen.row_of(TSettings.AUDIO_MASTER)
 	check(master.selected_frame.visible and not music.selected_frame.visible, "module screen: the selected row is the blue one")
-	check(master.title_label.material == master.selected_material and music.title_label.material == normal, "module screen: its text turns white")
+	check(master.title_label.get_theme_color(&"font_color") == Color.WHITE and cyan != Color.WHITE, "module screen: its text turns white")
 	_press(screen, TPad.DPAD_DOWN)
 	check(music.selected_frame.visible and not master.selected_frame.visible, "module screen: the blue row follows the selection")
-	check(music.title_label.material == music.selected_material and master.title_label.material == normal, "module screen: and so do the text colours")
+	check(music.title_label.get_theme_color(&"font_color") == Color.WHITE and master.title_label.get_theme_color(&"font_color") == cyan, "module screen: and so do the text colours")
 	var output: TOptionRowChoice = screen.row_of(TSettings.AUDIO_MONO) as TOptionRowChoice
 	screen.select_item(output)
 	await _frames(3)

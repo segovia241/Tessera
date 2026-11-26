@@ -84,4 +84,11 @@ func _shot(name: String) -> void:
 		await process_frame
 	var host: TesseraScreenHost = TGameScreens.host()
 	print("%s: window %s content %s scale %s" % [name, root.size, host.content_rect(), host.content_scale])
-	root.get_texture().get_image().save_png(out.path_join(name + ".png"))
+	RenderingServer.force_draw()
+	var image: Image = root.get_texture().get_image()
+	if image == null or image.is_invisible():
+		print("%s: the window is not being drawn (locked or hidden session); saving the host's content scaled instead" % name)
+		image = host.viewport.get_texture().get_image()
+		var shown: Vector2i = Vector2i(host.content_rect().size)
+		image.resize(shown.x, shown.y, Image.INTERPOLATE_NEAREST)
+	image.save_png(out.path_join(name + ".png"))

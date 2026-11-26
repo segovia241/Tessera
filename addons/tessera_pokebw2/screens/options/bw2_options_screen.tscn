@@ -13,8 +13,6 @@
 [ext_resource type="Texture2D" uid="uid://d0kh45fjrgndw" path="res://templates/pokebw2/assets/bw2/ui/options/button_return.png" id="12"]
 [ext_resource type="Texture2D" uid="uid://dqyk4vh7mgcm4" path="res://templates/pokebw2/assets/bw2/ui/options/button_return_selected.png" id="13"]
 [ext_resource type="Texture2D" uid="uid://c6aeo81o1bc47" path="res://templates/pokebw2/assets/bw2/ui/options/icon_close.png" id="14"]
-[ext_resource type="Material" path="res://addons/tessera_pokebw2/screens/options/bw2_text_white.tres" id="15"]
-[ext_resource type="Material" path="res://addons/tessera_pokebw2/screens/options/bw2_text_grey.tres" id="16"]
 
 [node name="Bw2OptionsScreen" type="Control" node_paths=PackedStringArray("rows", "hint_label", "reset_button", "back_button", "exit_button", "reset_selected_frame", "back_selected_frame", "scroll")]
 custom_minimum_size = Vector2(640, 360)
@@ -69,22 +67,22 @@ texture = ExtResource("8")
 expand_mode = 1
 
 [node name="Title" type="Label" parent="TitleBar"]
-material = ExtResource("15")
 layout_mode = 0
 offset_left = 84.0
 offset_right = 250.0
-offset_bottom = 48.0
+offset_top = -4.0
+offset_bottom = 44.0
+theme_type_variation = &"Bw2OptionsWhite"
 text = "OPTIONS_TITLE"
 vertical_alignment = 1
 uppercase = true
 
 [node name="Hint" type="Label" parent="TitleBar"]
-material = ExtResource("16")
 layout_mode = 0
 offset_left = 256.0
-offset_top = 2.0
+offset_top = -2.0
 offset_right = 632.0
-offset_bottom = 46.0
+offset_bottom = 42.0
 theme_type_variation = &"Bw2OptionsSmall"
 horizontal_alignment = 2
 vertical_alignment = 1
@@ -145,13 +143,15 @@ patch_margin_left = 12
 patch_margin_right = 12
 
 [node name="Label" type="Label" parent="Bar/Reset"]
-material = ExtResource("15")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+offset_top = -4.0
+offset_bottom = -4.0
+theme_type_variation = &"Bw2OptionsWhite"
 text = "OPTIONS_RESET_SHORT"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -186,11 +186,12 @@ patch_margin_left = 12
 patch_margin_right = 30
 
 [node name="Label" type="Label" parent="Bar/Back"]
-material = ExtResource("15")
 layout_mode = 0
 offset_left = 18.0
 offset_right = 96.0
-offset_bottom = 48.0
+offset_top = -4.0
+offset_bottom = 44.0
+theme_type_variation = &"Bw2OptionsWhite"
 text = "OPTIONS_BACK"
 vertical_alignment = 1
 uppercase = true

@@ -62,9 +62,13 @@ Projects with the `pokebw2` module get a Black 2 / White 2 styled screen
   `tessera/screens/options` at your copy.
 - To go back to the plain screen, set `tessera/screens/options` to
   `res://addons/tessera_runtime/screens/options/options_screen.tscn`.
-- Its text uses the Black 2 / White 2 font, which needs the material `bw2_text.tres` on each
-  label (it paints the letter and its shadow). A label you add needs that material too, or a
-  normal font of your own.
+- Its font, colours and text shadow come from `bw2_options_theme.tres`: cyan text by default,
+  the variation `Bw2OptionsWhite` for white text (the selected row, the title, the buttons) and
+  `Bw2OptionsSmall` for the small hint. Labels have `Uppercase` on, as in the original.
+- A row turns blue when selected because its `Selected Frame` is shown, and its texts turn white
+  because they are listed in `Recolored` with `Selected Variation` set to `Bw2OptionsWhite`.
+- The cross in the bottom bar (`Exit Button`) closes every menu at once; the pad's menu button
+  does the same.
 
 ## Adding or removing options
 

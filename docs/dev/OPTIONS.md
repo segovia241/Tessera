@@ -92,9 +92,9 @@ the screen to some section ids.
 
 | Scene | Script | Exported nodes |
 |---|---|---|
-| `options_screen.tscn` | `TOptionsScreen` | `rows`, `hint_label`, `reset_button`, `back_button`, `cursor`, `scroll`, the four scenes |
+| `options_screen.tscn` | `TOptionsScreen` | `rows`, `hint_label`, `reset_button`, `back_button`, `exit_button`, `reset_selected_frame`, `back_selected_frame`, `cursor`, `scroll`, the four scenes |
 | `option_section.tscn` | `TOptionSectionHeader` | `title_label` |
-| `option_row_slider.tscn` | `TOptionRowSlider` | `title_label`, `slider` (any `Range`), `value_label`, `selected_frame` |
+| `option_row_slider.tscn` | `TOptionRowSlider` | `title_label`, `slider` (any `Range`), `value_label`, `selected_frame`, `recolored`, `selected_variation` |
 | `option_row_toggle.tscn` | `TOptionRowToggle` | `title_label`, `toggle` (any `BaseButton`), `value_label`, `on_key`, `off_key`, `selected_frame` |
 | `option_row_choice.tscn` | `TOptionRowChoice` | `title_label`, `previous_button`, `next_button`, `value_label`, `selected_frame` |
 
@@ -119,37 +119,70 @@ are the only keyboard and gamepad path and every device behaves the same:
   item, which is how a row shows its `selected_frame`.
 - `set_items(list)`, `select(index)`, `select_item(item)`, `selected_item()`.
 
+- `_shows_cursor(item)`: false for an item that shows the selection itself. The options screen
+  returns false for a row with a `selected_frame` and for a button with its
+  `reset_selected_frame` / `back_selected_frame`, so a design can do without the `cursor` node.
+
 It lives in `screens/options/` because that is the folder of the first screen that needed it; the
 debug menu depends on it and on `options_theme.tres`.
+
+A row can also change the colour of its texts while selected: the controls in `recolored` take
+the theme type variation `selected_variation` and get their own back afterwards.
+`exit_button` closes every open screen (`TGameScreens.close_all()`); when it is set, the `menu`
+action does the same.
 
 ## The module's screen
 
 `addons/tessera_pokebw2/screens/options/tessera_boot.gd` registers `bw2_options_screen.tscn` for
 the id `options`; module boots run after the runtime's, so a build with the module opens it. It is
-the same `TOptionsScreen` script on another design, recomposed for 640x360 with B2W2's options art
-at 2x (`templates/pokebw2/assets/bw2/ui/options/`: `grid.png`, `title_bar.png`, `row.png`,
-`row_cursor.png`, taken from NoomEngine, which extracted them from pokebw2
-`res/graphics/config_panel`) and the B2W2 font.
+the same `TOptionsScreen` script and the same row scripts on another design: Black 2 / White 2's
+options screen recomposed for 640x360 with its art at 2x. Nothing in the module's folder is code
+except the boot script.
 
-- Rows are 512x48 (the 256x24 row at 2x): `bw2_option_row_slider.tscn` uses the runtime's
-  `TOptionRowSlider`; `bw2_option_row_choice.tscn` uses `TBw2OptionRowChoice` (extends
-  `TOptionRowChoice`), which shows every value side by side with the current one framed, as B2W2
-  does, and falls back to previous / value / next when an option has more than `max_inline` (3)
-  values; `bw2_option_row_toggle.tscn` uses `TBw2OptionRowToggle` (extends `TOptionRowToggle`) with
-  ON and OFF side by side. One value is `bw2_option_choice.tscn` (`TBw2OptionChoice`).
-- The selected row shows `row_cursor.png` through `selected_frame`; the screen's `cursor` is a
-  thin frame that also marks the two buttons.
-- B2W2 has no section headers and five rows; here the list scrolls and keeps the headers.
-- Font: `bw2.fnt` at 16 and 32. Its atlas stores the letter in red and the shadow in green, so
-  every label has the material `bw2_text.tres` (`bw2_text.gdshader`: `letter`, `shadow`, `extra`
-  colours, multiplied by the label's font colour and modulate). Buttons hold a `Label` child
-  instead of their own text for that reason. The shader sits in the options folder; other B2W2
-  screens need the same one.
+Layout (target: the B2W2 options screen, bottom screen):
+
+- Title bar (640x48) with the title in white at the left. The hint of the selected option is on
+  its right in the small font; in B2W2 it is on the top screen.
+- Rows of 512x48 (the 256x24 row at 2x) with no gap: the name on the lighter tab, the value
+  centred on the right between `<` and `>`. The selected row is the blue one (`selected_frame`)
+  and its texts turn white (`recolored`, `selected_variation = Bw2OptionsWhite`).
+  `bw2_option_row_choice.tscn`: the brackets are the previous and next buttons.
+  `bw2_option_row_toggle.tscn`: the whole value area is the toggle button, the brackets are
+  labels. `bw2_option_row_slider.tscn`: a bar and the percentage in place of the bracketed value.
+- No section headers (`section_scene` is empty), as in B2W2; the list scrolls, five and a half
+  rows show at once (B2W2 shows its five options without scrolling).
+- Bottom bar (640x48): the red cross (`exit_button`), and two hexagon buttons, "Reset"
+  (`OPTIONS_RESET_SHORT`; B2W2 has CONFIRM there, but options apply at once here) and "Back" with
+  the return arrow (B2W2's QUIT). The selected button is the blue hexagon
+  (`reset_selected_frame`, `back_selected_frame`). There is no `cursor` node.
+- Font and colours: `bw2_options_theme.tres`. `power_green_narrow.ttf` at 24 (twice its native
+  12) for everything, `power_green_small.ttf` at 18 for the hint (`Bw2OptionsSmall`); cyan text
+  with a darker cyan shadow of one font pixel by default, `Bw2OptionsWhite` for white. Labels
+  have `uppercase` on. Buttons hold a `Label` child instead of their own text so that it can be
+  in capitals and placed freely.
+- The hexagons are `NinePatchRect`s of 70x24 pieces inside a node scaled by 2, so they can be
+  wider than the original without the ends stretching.
 - Textures are referenced with their UIDs, so the scenes still load in a game project, where the
   template folder is copied to `res://assets/...`.
+
+## Art credits
+
+`templates/pokebw2/assets/bw2/ui/options/`:
+
+| Files | Source |
+|---|---|
+| `row.png`, `bar.png`, `button.png`, `button_selected.png`, `button_return.png`, `button_return_selected.png`, `icon_close.png`, `icon_close_dim.png` | Cut from the Black 2 / White 2 options sheet `132978.png`, "Ripped by PikachuMazzinga, credits not needed (but appreciated)". The credit box of the sheet is not in the game art |
+| `row_selected.png` | Made from `row.png` of that sheet by replacing five colours (tab, body and outline) with blues, to match the selected row of the reference screenshot. The sheet has no blue row: its second row is a dark, unselected one, not used |
+| `grid.png`, `title_bar.png` | From NoomEngine (`graphics/ui/options/`), which renders them from pokebw2 `res/graphics/config_panel` |
+
+A second sheet by the same ripper, `133051.png` (the same pieces with purple rows), was the
+fallback and ended up unused. Both sheets should be listed in the project's credits. The cutting
+script is a one-off kept outside the repo (`~/.cache/tessera_tests/options/cut_sheet.gd`).
 
 ## Captures
 
 `godot --path . --resolution 1280x720 -s res://tests/ui/scene_lib/capture_options.gd -- <folder>`
 (needs a display) saves `options*.png` (what the id opens), `plain*.png` (the runtime's scene when
-a module replaced it) and `debug*.png`.
+a module replaced it) and `debug*.png`. It forces a draw before reading the window, because a
+window that is not shown (a locked session) is not drawn and would be saved empty.
+
