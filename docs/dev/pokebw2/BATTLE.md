@@ -11,7 +11,7 @@ except `##` documentation, visible text through translation keys.
 | Folder | What | Owner |
 |---|---|---|
 | `addons/tessera_pokebw2/battle/showdown/` | The simulator: JS runtime, Showdown's battle code, the Dex (scripts, `.tres`, index) and `TShowdownEngine`, the adapter that turns its streams into `TBattleEvent` / `TBattleRequest` | engine |
-| `tools/pokebw2/battle/` | `import_showdown_export.gd`: converts NoomEngine's `export/combate` into `showdown/` (types, comments, paths, index). Generated parts are only changed through this tool | engine |
+| `tools/pokebw2/battle/` | `build_battle_camera.gd`: B2W2 camera tracks and shots from `../pokebw2` (`BATTLE_CAMERA.md`). `import_showdown_export.gd`: converts NoomEngine's `export/combate` into `showdown/` (types, comments, paths, index). Generated parts are only changed through this tool | engine |
 | `addons/tessera_pokebw2/battle/core/` | `TBattleEvent`, `TBattleRequest`, `TBattleClient` (contract, below), `TBattleSetup`, `TBattleSession` (one battle on a worker thread), AI, local clients | session |
 | `addons/tessera_pokebw2/battle/net/` | Battles over `TNetSession`: the host runs the simulation, clients send choices and receive only what their side may see | session |
 | `addons/tessera_pokebw2/battle/scene/` | The battle scene and its parts as real nodes in `.tscn` files, and the presenter that plays events | scene |
@@ -245,6 +245,7 @@ silently recreated by code. Here the positions are the nodes.
 | `battle_style.tres` | `TBattleStyle` | Type and status colors, HP thresholds for the bar variations |
 | `battle_data.tres` | `TBattleData` | Move types and Max Move names (requests carry neither); override `move_type` / `move_name` to read a Dex |
 | `sprite_provider.tres`, `art/placeholder_*.svg` | `TBattleSpriteProvider` | Animated sheets from `animated_dirs`, else `<front_dir or back_dir>/<species id>.png` (and `_shiny`), else the neutral silhouette tinted per species; icons from `icon_dirs` (see Sprites) |
+| `../camera/` | `TBattleCamera` (node `Camera`) and its parts | Black 2 / White 2's camera: moves only `Stage`, hides the HUD during move animations, de-duplicates stat effects; see `BATTLE_CAMERA.md` |
 
 ### Flow
 
@@ -277,7 +278,8 @@ silently recreated by code. Here the positions are the nodes.
   left stick become `ui_*` focus moves pushed to the scene's viewport. Each menu focuses its first
   enabled button when it opens. Pad actions are checked with `InputMap.has_action`, so the scene
   also runs in projects without them.
-- Cost: no `_process` except the animated sprites (see Sprites); idle costs nothing else. Allocation happens only when an event plays
+- Cost: no `_process` except the animated sprites (see Sprites) and the camera while it moves or
+  the player is choosing (see `BATTLE_CAMERA.md`); idle costs nothing else. Allocation happens only when an event plays
   (message strings, a `Tween` per animation).
 
 ### Sprites (`addons/tessera_pokebw2/battle/sprites/`)

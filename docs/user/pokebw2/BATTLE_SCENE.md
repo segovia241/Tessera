@@ -90,6 +90,17 @@ Select `Presenter` to change how long messages stay (`message_time`), how fast H
 Mega Evolution, Dynamax, Terastallization...) are simple placeholders in the `Effects` node; to use
 your own, give `Effects` a script that extends `TBattleEffects` and override the ones you want.
 
+## Camera
+
+The `Camera` node moves the stage like Black 2 / White 2's battle camera: each move zooms and pans
+as in the game (to the attacker for Work Up, to the target for Tackle, wide for Surf in doubles),
+the HP boxes and the message line hide while a move's animation plays, the command menu frames the
+active Pokémon and, if the player waits, the camera slowly wanders. Only the stage moves; the HP
+boxes, menus and message line never do. The framings are in `camera/camera_shots.tres`: open it and
+change a shot's `focus` (the stage point at the centre of the screen) or `zoom`. `Camera`'s
+`bounds` is the area the backdrop covers: if you replace `Sky` and `Ground` with your own art, make
+it cover that rectangle (or change `bounds`). Untick `enabled` to keep the stage still.
+
 ## Using it
 
 A battle scene is driven by a battle client (see `BATTLES.md`): instance the scene, call
