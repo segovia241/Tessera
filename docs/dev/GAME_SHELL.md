@@ -81,7 +81,25 @@ build. `TGameBoot.booted()` lists what ran.
 
 ## Fonts
 
-`addons/tessera_pokebw2/fonts/bw2.fnt` (12x15 glyphs, 16-pixel lines) and `bw2_small.fnt` are Black
-2 / White 2's fonts as bitmap fonts (from pokebw2 `res/fonts`, baked by NoomEngine). Pokémon
-screens use them at whole-number sizes (16, 32). Runtime (`rpg`) screens take their font from the
-theme, so a module or a game sets it without the runtime naming a Pokémon asset.
+Pixel fonts for Pokémon screens, in `addons/tessera_pokebw2/fonts/`. They are the TrueType fonts
+of Pokémon Essentials (from the user's Essentials base, `Fonts/`), ordinary fonts that take their
+colour, outline and shadow from the theme or a `LabelSettings` like any other:
+
+| File | Looks like | Native size | At 2x | Used for |
+|---|---|---|---|---|
+| `power_clear.ttf`, `power_clear_bold.ttf` | the DS games' text | 13 | 26 | dialogue, general text |
+| `power_green.ttf` | Emerald / FireRed text | 12 | 24 | the Emerald message box |
+| `power_green_narrow.ttf` | tall and narrow | 12 | 24 | menus: options, summary, party, bag |
+| `power_green_small.ttf` | small and wide | 9 | 18 | small labels |
+
+- Use them only at whole multiples of the native size (the size at which one font pixel is one
+  screen pixel); screens are 640x360 with DS art at 2x, so the 2x sizes are the usual ones.
+- Their import settings turn off antialiasing, hinting and subpixel positioning, so they stay
+  sharp. Keep that when adding a font.
+- A shadow is a `LabelSettings` shadow (offset of one font pixel: 2 at 2x), not a second label.
+- Black 2 / White 2's own fonts were extracted first as bitmap fonts whose glyphs are stored in
+  key colours (letter red, shadow green) and need a shader to be painted; the user found them
+  fragile and asked for these instead. They are no longer in the repo.
+
+Runtime (`rpg`) screens take their font from the theme, so a module or a game sets it without the
+runtime naming a Pokémon asset.

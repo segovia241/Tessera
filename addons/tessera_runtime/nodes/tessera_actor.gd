@@ -9,6 +9,8 @@ extends Node2D
 const SHEET_COLUMNS: int = 3
 const WALK_ROWS: int = 4
 const RUN_ROWS: int = 8
+const RUN_STEP_EIGHTHS: int = 5
+const RUN_GRACE_TICKS: int = 1
 const SHADOW_ALPHA: float = 19.0 / 31.0
 const SHADOW_COLOR: Color = Color(0.1, 0.1, 0.12)
 
@@ -84,6 +86,8 @@ var actor: TActor
 var map: TesseraMap
 
 var _sprite: Sprite2D
+var _was_running: bool = false
+var _still_ticks: int = RUN_GRACE_TICKS + 1
 var _shadow: Sprite2D
 
 
@@ -151,6 +155,9 @@ func create_actor(p_map: TesseraMap) -> TActor:
 func bind(p_map: TesseraMap, p_actor: TActor) -> void:
 	map = p_map
 	actor = p_actor
+	var holder: CanvasItem = get_parent() as CanvasItem
+	if holder != null and not holder.y_sort_enabled:
+		holder.y_sort_enabled = true
 
 
 func sync_view() -> void:
@@ -159,6 +166,11 @@ func sync_view() -> void:
 	var p: Vector2 = position_for_pixel(actor.pixel)
 	global_position = map.to_global(p)
 	_ensure_sprite()
+	if actor.is_moving():
+		_was_running = actor.motion == TMotion.RUN
+		_still_ticks = 0
+	elif _still_ticks < RUN_GRACE_TICKS + 1:
+		_still_ticks += 1
 	_apply_frame(actor.facing, _step_column(), actor.jump_offset)
 	z_index = z_for_elevation(actor.draw_elevation)
 
@@ -201,9 +213,18 @@ func _step_column() -> int:
 	if actor == null or not actor.is_moving() or actor.sliding:
 		return 0
 	var length: int = actor.motion_length()
-	if actor.motion_frame <= length / 2:
+	var step_ticks: int = length / 2
+	if actor.motion == TMotion.RUN:
+		step_ticks = (length * RUN_STEP_EIGHTHS + 4) / 8
+	if actor.motion_frame <= step_ticks:
 		return 1 + (actor.step_count & 1)
 	return 0
+
+
+func _shows_run_row() -> bool:
+	if actor.is_moving():
+		return actor.motion == TMotion.RUN
+	return _was_running and _still_ticks <= RUN_GRACE_TICKS
 
 
 func _ensure_sprite() -> void:
@@ -228,7 +249,7 @@ func _apply_frame(dir: int, column: int, jump: int) -> void:
 	_shadow.texture = shadow_texture(frame_size.x)
 	_shadow.position = Vector2(0, -_shadow.texture.get_height() / 2.0)
 	var row: int = clampi(dir - 1, 0, 3)
-	if rows >= RUN_ROWS and actor != null and actor.is_moving() and actor.motion == TMotion.RUN:
+	if rows >= RUN_ROWS and actor != null and _shows_run_row():
 		row += 4
 	_sprite.vframes = rows
 	_sprite.frame = row * SHEET_COLUMNS + column
