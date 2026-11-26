@@ -10,3 +10,5 @@ sounds = Array[AudioStream]([ExtResource("2_se")])
 mode = 0
 color_a = Color(0.93, 0.87, 0.2, 1)
 color_b = Color(1, 0.97, 0.55, 1)
+mote_color = Color(1, 0.95, 0.5, 1)
+mote_speed = 0.9

@@ -39,11 +39,20 @@ void fragment() {
 	float pool = exp(-pow((uv.x - 0.5) / 0.55, 2.0)) * smoothstep(0.0, 0.6, height) * 0.55;
 	float detail = 0.0;
 	vec3 detail_tone = vec3(1.0);
+	vec3 light_tone = vec3(1.0);
+	float depth = max(height, 0.0) / (1.0 - horizon);
+	float z = 1.0 / (0.12 + depth);
+	vec2 ground = vec2((uv.x - 0.5) * z * 5.0, z * 3.0);
+	float on_floor = smoothstep(0.0, 0.03, height) * smoothstep(0.0, 0.25, depth);
 	if (mode == 0) {
-		float flicker = 0.75 + 0.25 * step(0.5, hash(vec2(floor(clock * 14.0), 2.0)));
-		float bolt = smoothstep(0.012, 0.0, abs(height + 0.01 - (noise(vec2(uv.x * 22.0, floor(clock * 12.0))) - 0.5) * 0.09));
-		band = band * flicker * 1.7 + bolt * 0.6 * smoothstep(0.2, 0.0, abs(height));
-		detail = pow(fbm(vec2(uv.x * 9.0 - clock * 0.6, uv.y * 30.0)), 3.0) * 1.4 * smoothstep(0.0, 0.5, height);
+		float flicker = 0.8 + 0.2 * step(0.5, hash(vec2(floor(clock * 14.0), 2.0)));
+		band = band * flicker * 1.3;
+		vec2 q = ground + vec2(0.0, clock * 0.7);
+		vec2 cell = abs(fract(q) - 0.5);
+		float lines = smoothstep(0.07, 0.0, min(cell.x, cell.y));
+		float arc = smoothstep(0.09, 0.0, abs(fract(q.y * 0.5 + noise(vec2(q.x * 3.0, clock * 7.0)) * 0.7) - 0.5));
+		float spark = step(0.8, hash(floor(q) + floor(clock * 10.0)));
+		detail = (lines * (0.55 + 0.45 * spark) + arc * 0.6 * noise(q * 0.7 + clock)) * on_floor;
 	} else if (mode == 1) {
 		float sway = sin(clock * 1.2 + uv.y * 6.0) * 0.012;
 		float vines = 0.0;
@@ -55,8 +64,13 @@ void fragment() {
 			vec2 leaf = vec2((uv.x - curve) * 9.0 - sign(sin(floor(leaf_row) * 3.1)) * 0.35, fract(leaf_row) - 0.5);
 			vines += smoothstep(0.3, 0.22, length(leaf * vec2(1.0, 2.2)));
 		}
-		detail = -clamp(vines, 0.0, 1.0) * 0.22 * smoothstep(0.02, -0.1, height);
+		float wall = clamp(vines, 0.0, 1.0) * 0.22 * smoothstep(0.02, -0.1, height);
+		float blade_sway = sin(clock * 2.2 + ground.y * 2.0) * 0.18;
+		float column = (ground.x + blade_sway) * 3.0 + hash(vec2(floor(ground.y * 4.0), 3.0)) * 3.0;
+		float blade = smoothstep(0.4, 0.0, abs(fract(column) - 0.5)) * step(0.35, hash(floor(vec2(column, ground.y * 4.0))));
+		detail = (blade * 0.6 + 0.12 * sin(ground.y * 2.0 - clock * 2.0)) * on_floor - wall;
 		detail_tone = color_a.rgb;
+		light_tone = vec3(0.35, 0.85, 0.35);
 	} else if (mode == 2) {
 		float drift = fbm(vec2(uv.x * 3.0 - clock * 0.3, uv.y * 4.0 + clock * 0.08));
 		detail = smoothstep(0.3, 0.75, drift) * 0.5;
@@ -69,7 +83,7 @@ void fragment() {
 	if (detail < 0.0) {
 		color = mix(color, detail_tone * 0.6, -detail);
 	} else {
-		color = mix(color, vec3(1.0), clamp(detail, 0.0, 0.8));
+		color = mix(color, light_tone, clamp(detail, 0.0, 0.8));
 	}
 	color = mix(color, vec3(1.0), clamp(band * 0.85 + pool, 0.0, 0.95));
 	COLOR = vec4(color, 1.0);

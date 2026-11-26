@@ -139,6 +139,7 @@ func _test_terrains() -> void:
 	var hidden: Dictionary[int, bool] = {}
 	var under: Dictionary[int, bool] = {}
 	var shaded: Dictionary[int, bool] = {}
+	var front: Dictionary[int, bool] = {}
 	var watch: Callable = func() -> void:
 		for node: Node in _children_of("terrain"):
 			var terrain: TBattleTerrainEffect = node as TBattleTerrainEffect
@@ -154,6 +155,8 @@ func _test_terrains() -> void:
 				var layer: Node = _children_of("RoomBackground")[0]
 				under[mode] = under.get(mode, true) and layer.get_index() < near.get_index() and layer.get_index() < far.get_index()
 				var rect: ColorRect = layer.get_child(0) as ColorRect
+				var light: Node2D = terrain.get_node_or_null("TerrainFront") as Node2D
+				front[mode] = terrain.front_active() and light != null and light.show_behind_parent and terrain.get_index() > near.get_index()
 				shaded[mode] = rect != null and rect.material is ShaderMaterial and rect.get_rect().encloses(Rect2(0.0, 0.0, 640.0, 360.0))
 	await _play(4, watch)
 	check_eq(modes, PackedInt32Array([0, 1, 2, 3]), "terrains: electric, grassy, misty and psychic play in order")
@@ -161,6 +164,8 @@ func _test_terrains() -> void:
 		check(shown.get(mode, false) and is_equal_approx(black.get(mode, 0.0), 1.0), "terrains: mode %d fades through black to its background, as the rooms" % mode)
 		check(shaded.get(mode, false), "terrains: mode %d fills the screen with its shader, not the backdrop" % mode)
 		check(not hidden.get(mode, true) and under.get(mode, false), "terrains: the Pokémon stay in view over mode %d" % mode)
+	for mode: int in 4:
+		check(front.get(mode, false), "terrains: mode %d plays its own effects over the Pokémon, under the fade" % mode)
 	for text: String in ["An electric current ran across the battlefield!", "Grass grew to cover the battlefield!", "Mist swirled around the battlefield!", "The battlefield got weird!"]:
 		check(scene.presenter.messages.has(text), "terrains: message shown (%s)" % text)
 	check(_children_of("terrain").is_empty() and _children_of("RoomBackground").is_empty(), "terrains: nothing left on the stage")

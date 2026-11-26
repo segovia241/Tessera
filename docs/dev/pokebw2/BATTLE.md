@@ -529,8 +529,12 @@ replace each other).
   `_make_background` returns a `ColorRect` over `area` with `terrain.gdshader`, drawn after the
   user's references (the terrains of the 3DS games): a bright, hazy field of the terrain's colour
   (`color_a` / `color_b`), a glowing band at `horizon` and a soft light on the floor, plus a detail
-  by `mode`: flickering bolts along the band, faint vines and leaves on the wall, drifting fog,
-  ripples. They use nothing
+  by `mode`: a crackling grid on the floor in perspective, grass swaying on the floor with faint
+  vines on the wall, drifting fog, ripples. Over the Pokémon, the child `TerrainFront` (additive,
+  `show_behind_parent` so the black of the fades covers it) draws the terrain's own effects,
+  spread over `screen`: motes rising from the floor for Electric and Grassy (`mote_color`,
+  `mote_speed`), banks of fog crossing and sparkles for Misty, rings widening on the floor and
+  diamonds floating up for Psychic (`piece_count`, `effect_strength`). They use nothing
   of the stage's backdrop (a placeholder that will be replaced) and leave nothing on it. Sound:
   `field/sfx/<terrain>.wav`, Essentials' `PRSFX- <Terrain>.wav`.
 - **Not animated**: Gravity, Mud Sport and Water Sport have B2W2 animations of another kind (3D
