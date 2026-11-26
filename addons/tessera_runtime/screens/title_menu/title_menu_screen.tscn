@@ -1,0 +1,113 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/title_menu/t_title_menu_screen.gd" id="1"]
+[ext_resource type="Theme" path="res://addons/tessera_runtime/screens/options/options_theme.tres" id="2"]
+[ext_resource type="PackedScene" path="res://addons/tessera_runtime/screens/title_menu/title_menu_row.tscn" id="3"]
+
+[node name="TitleMenuScreen" type="Control" node_paths=PackedStringArray("rows", "previews", "preview_panel", "message_label", "warning", "warning_confirm_button", "warning_back_button", "cursor")]
+custom_minimum_size = Vector2(640, 360)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2")
+script = ExtResource("1")
+rows = NodePath("Rows")
+row_scene = ExtResource("3")
+previews = NodePath("PreviewPanel/Previews")
+preview_panel = NodePath("PreviewPanel")
+message_label = NodePath("Message")
+warning = NodePath("Warning")
+warning_confirm_button = NodePath("Warning/Box/Buttons/Confirm")
+warning_back_button = NodePath("Warning/Box/Buttons/Back")
+cursor = NodePath("Cursor")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.08, 0.09, 0.12, 1)
+
+[node name="Rows" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 228.0
+offset_bottom = 312.0
+theme_override_constants/separation = 8
+
+[node name="PreviewPanel" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 248.0
+offset_top = 24.0
+offset_right = 616.0
+offset_bottom = 200.0
+mouse_filter = 2
+theme_type_variation = &"OptionsRow"
+
+[node name="Previews" type="VBoxContainer" parent="PreviewPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Message" type="Label" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 316.0
+offset_right = 616.0
+offset_bottom = 352.0
+theme_type_variation = &"OptionsHint"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Warning" type="ColorRect" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.03, 0.04, 0.06, 0.92)
+
+[node name="Box" type="VBoxContainer" parent="Warning"]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 56.0
+offset_right = 560.0
+offset_bottom = 304.0
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Warning/Box"]
+layout_mode = 2
+theme_type_variation = &"OptionsTitle"
+text = "TITLE_MENU_WARNING"
+
+[node name="Text" type="Label" parent="Warning/Box"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "TITLE_MENU_OVERWRITE"
+autowrap_mode = 3
+
+[node name="Buttons" type="VBoxContainer" parent="Warning/Box"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Confirm" type="Button" parent="Warning/Box/Buttons"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+focus_mode = 0
+text = "TITLE_MENU_BEGIN"
+
+[node name="Back" type="Button" parent="Warning/Box/Buttons"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+focus_mode = 0
+text = "TITLE_MENU_BACK"
+
+[node name="Cursor" type="Panel" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 24.0
+mouse_filter = 2
+theme_type_variation = &"OptionsCursor"

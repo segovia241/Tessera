@@ -1,0 +1,94 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/save/t_save_screen.gd" id="1"]
+[ext_resource type="Theme" path="res://addons/tessera_runtime/screens/options/options_theme.tres" id="2"]
+
+[node name="SaveScreen" type="Control" node_paths=PackedStringArray("previews", "message_label", "choices", "yes_button", "no_button", "cursor")]
+custom_minimum_size = Vector2(640, 360)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2")
+script = ExtResource("1")
+previews = NodePath("PreviewPanel/Previews")
+message_label = NodePath("MessagePanel/Message")
+choices = NodePath("Choices")
+yes_button = NodePath("Choices/Yes")
+no_button = NodePath("Choices/No")
+cursor = NodePath("Cursor")
+close_on_cancel = false
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.08, 0.09, 0.12, 1)
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 10.0
+offset_right = 400.0
+offset_bottom = 44.0
+theme_type_variation = &"OptionsTitle"
+text = "SAVE_MENU_TITLE"
+
+[node name="PreviewPanel" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 52.0
+offset_right = 392.0
+offset_bottom = 228.0
+mouse_filter = 2
+theme_type_variation = &"OptionsRow"
+
+[node name="Previews" type="VBoxContainer" parent="PreviewPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="MessagePanel" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 272.0
+offset_right = 616.0
+offset_bottom = 344.0
+mouse_filter = 2
+theme_type_variation = &"OptionsRow"
+
+[node name="Message" type="Label" parent="MessagePanel"]
+layout_mode = 2
+size_flags_vertical = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Choices" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 496.0
+offset_top = 192.0
+offset_right = 616.0
+offset_bottom = 260.0
+theme_override_constants/separation = 8
+
+[node name="Yes" type="Button" parent="Choices"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+focus_mode = 0
+text = "SAVE_YES"
+
+[node name="No" type="Button" parent="Choices"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+focus_mode = 0
+text = "SAVE_NO"
+
+[node name="Cursor" type="Panel" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 24.0
+mouse_filter = 2
+theme_type_variation = &"OptionsCursor"

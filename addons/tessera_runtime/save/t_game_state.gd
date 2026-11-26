@@ -10,6 +10,10 @@ var map_path: String = ""
 var cell: Vector2i = Vector2i.ZERO
 var facing: int = TDir.DOWN
 var elevation: int = -1
+var player_name: String = ""
+var player_sheet: String = ""
+var place_key: String = ""
+var from_save: bool = false
 
 var _flags: Dictionary[StringName, bool] = {}
 var _map_flags: Dictionary[StringName, bool] = {}
@@ -31,6 +35,10 @@ func reset() -> void:
 	cell = Vector2i.ZERO
 	facing = TDir.DOWN
 	elevation = -1
+	player_name = ""
+	player_sheet = ""
+	place_key = ""
+	from_save = false
 	set_playtime_ms(0)
 
 
@@ -107,6 +115,9 @@ func write() -> Dictionary:
 		"cell": cell,
 		"facing": facing,
 		"elevation": elevation,
+		"name": player_name,
+		"sheet": player_sheet,
+		"place": place_key,
 	}
 
 
@@ -133,7 +144,27 @@ func read(data: Dictionary) -> void:
 	facing = saved_facing if saved_facing is int and TDir.is_valid(saved_facing) else TDir.DOWN
 	var saved_elevation: Variant = data.get("elevation")
 	elevation = clampi(saved_elevation, -1, 15) if saved_elevation is int else -1
+	var saved_name: Variant = data.get("name")
+	player_name = saved_name if saved_name is String else ""
+	var saved_sheet: Variant = data.get("sheet")
+	player_sheet = saved_sheet if saved_sheet is String else ""
+	var saved_place: Variant = data.get("place")
+	place_key = saved_place if saved_place is String else ""
+	from_save = true
 
 
 func summary() -> Dictionary:
-	return {"playtime_ms": playtime_ms(), "map": map_path}
+	return {"playtime_ms": playtime_ms(), "map": map_path, "name": player_name, "sheet": player_sheet, "place": place_key}
+
+
+## Records what a save preview shows of where the player is: the place name of `map` and the
+## character sheet of `player` (the map's first player by default).
+func capture_preview(map: TesseraMap, player: TesseraPlayer = null) -> void:
+	if map == null:
+		return
+	place_key = String(map.get_properties().place_name_key)
+	if player == null:
+		var players: Array[TesseraPlayer] = map.get_players()
+		player = players[0] if not players.is_empty() else null
+	if player != null and player.sheet != null and not player.sheet.resource_path.is_empty():
+		player_sheet = player.sheet.resource_path
