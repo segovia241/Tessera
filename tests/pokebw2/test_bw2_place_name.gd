@@ -1,7 +1,7 @@
 extends TTest
 
 const POPUP: String = "res://addons/tessera_pokebw2/screens/place_name/bw2_place_name_popup.tscn"
-const ART: String = "res://templates/pokebw2/assets/bw2/ui/place_name/"
+const ART: String = "res://addons/tessera_pokebw2/art/bw2/ui/place_name/"
 
 
 func run() -> void:

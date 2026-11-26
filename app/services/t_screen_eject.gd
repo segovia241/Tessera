@@ -25,6 +25,7 @@ const RUNTIME_SCREENS: Dictionary[String, String] = {
 	"title_menu": "res://addons/tessera_runtime/screens/title_menu/title_menu_screen.tscn",
 	"save": "res://addons/tessera_runtime/screens/save/save_screen.tscn",
 	"bag": "res://addons/tessera_runtime/screens/bag/bag_screen.tscn",
+	"place_name": "res://addons/tessera_runtime/screens/place_name/place_name_popup.tscn",
 }
 
 

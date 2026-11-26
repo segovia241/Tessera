@@ -44,11 +44,11 @@ func _run() -> void:
 	await _save(out, "place_name_plain.png")
 	plain.queue_free()
 	var b2: TBw2PlaceNamePopup = _popup(BW2) as TBw2PlaceNamePopup
-	b2.show_place("Petalburg City", load("res://templates/pokebw2/assets/bw2/ui/place_name/icon_city.png") as Texture2D, {"season": 2})
+	b2.show_place("Petalburg City", load("res://addons/tessera_pokebw2/art/bw2/ui/place_name/icon_city.png") as Texture2D, {"season": 2})
 	_settle(b2)
 	await _save(out, "place_name_b2.png")
 	b2.version = TBw2PlaceNamePopup.Version.W2
-	b2.show_place("Route 102", load("res://templates/pokebw2/assets/bw2/ui/place_name/icon_route_2.png") as Texture2D, {"season": 3})
+	b2.show_place("Route 102", load("res://addons/tessera_pokebw2/art/bw2/ui/place_name/icon_route_2.png") as Texture2D, {"season": 3})
 	_settle(b2)
 	await _save(out, "place_name_w2.png")
 	b2.queue_free()

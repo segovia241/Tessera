@@ -33,11 +33,22 @@ func _run() -> void:
 	print("SCREENS: ", ids)
 	var bad: int = 0
 	for id: StringName in ids:
-		var screen: TGameScreen = TGameScreens.open(self, id)
+		var path: String = TGameScreens.scene_path(id)
+		var packed: PackedScene = load(path) as PackedScene
+		var probe: Node = packed.instantiate() if packed != null else null
+		var is_screen: bool = probe is TGameScreen
+		var screen: Node = null
+		if probe != null and not is_screen:
+			root.add_child(probe)
+			screen = probe
+		elif probe != null:
+			probe.free()
+			screen = TGameScreens.open(self, id)
 		for i: int in 8:
 			await process_frame
 		var found: PackedStringArray = errors.take()
-		var path: String = TGameScreens.scene_path(id)
+		if screen != null and not is_screen:
+			screen.queue_free()
 		if screen == null:
 			print("FAIL ", id, " did not open (", path, ") ", found)
 			bad += 1

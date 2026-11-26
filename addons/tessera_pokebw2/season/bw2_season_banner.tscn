@@ -1,10 +1,10 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/season/t_bw2_season_banner.gd" id="1_banner"]
-[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/season/spring.png" id="2_spring"]
-[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/season/summer.png" id="3_summer"]
-[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/season/autumn.png" id="4_autumn"]
-[ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/ui/season/winter.png" id="5_winter"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/season/spring.png" id="2_spring"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/season/summer.png" id="3_summer"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/season/autumn.png" id="4_autumn"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/season/winter.png" id="5_winter"]
 
 [node name="SeasonBanner" type="Control" node_paths=PackedStringArray("fade_target", "picture")]
 layout_mode = 3
