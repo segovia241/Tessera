@@ -1,0 +1,34 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/options/t_option_row_slider.gd" id="1"]
+
+[node name="OptionRowSlider" type="PanelContainer" node_paths=PackedStringArray("slider", "value_label", "title_label")]
+custom_minimum_size = Vector2(0, 26)
+theme_type_variation = &"OptionsRow"
+script = ExtResource("1")
+slider = NodePath("Box/Slider")
+value_label = NodePath("Box/Value")
+title_label = NodePath("Box/Title")
+
+[node name="Box" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Box"]
+layout_mode = 2
+size_flags_horizontal = 3
+clip_text = true
+
+[node name="Slider" type="HSlider" parent="Box"]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+max_value = 1.0
+step = 0.1
+
+[node name="Value" type="Label" parent="Box"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+theme_type_variation = &"OptionsValue"
+horizontal_alignment = 2

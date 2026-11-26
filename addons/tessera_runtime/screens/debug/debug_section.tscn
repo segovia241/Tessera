@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/debug/t_debug_section_header.gd" id="1"]
+
+[node name="DebugSection" type="MarginContainer" node_paths=PackedStringArray("title_label")]
+custom_minimum_size = Vector2(0, 24)
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 4
+script = ExtResource("1")
+title_label = NodePath("Title")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 2
+theme_type_variation = &"OptionsSection"

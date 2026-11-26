@@ -181,3 +181,67 @@ NET_WEBRTC_START_FAILED,could not start WebRTC,no se ha podido iniciar WebRTC
 NET_WEBRTC_START_FAILED_ERROR,could not start WebRTC ({error}),no se ha podido iniciar WebRTC ({error})
 NET_WEBRTC_UNAVAILABLE,WebRTC needs the webrtc-native GDExtension in the game's addons folder (see docs/user/MULTIPLAYER.md),WebRTC necesita la GDExtension webrtc-native en la carpeta addons del juego (consulta docs/user/MULTIPLAYER.md)
 NET_WEBRTC_UNKNOWN_ANSWER,that answer does not match an open invite,esa respuesta no corresponde a ninguna invitación abierta
+OPTIONS_TITLE,Options,Opciones
+OPTIONS_BACK,Back,Volver
+OPTIONS_RESET,Reset to defaults,Restablecer valores
+OPTIONS_ON,On,Sí
+OPTIONS_OFF,Off,No
+OPTIONS_PERCENT,{value}%,{value} %
+OPTIONS_SECTION_AUDIO,Sound,Sonido
+OPTIONS_SECTION_DISPLAY,Display,Pantalla
+OPTIONS_SECTION_GAME,Game,Juego
+OPTIONS_AUDIO_MASTER,Master volume,Volumen general
+OPTIONS_AUDIO_MUSIC,Music,Música
+OPTIONS_AUDIO_SFX,Sound effects,Efectos de sonido
+OPTIONS_AUDIO_AMBIENCE,Ambience,Ambiente
+OPTIONS_AUDIO_UI,Interface,Interfaz
+OPTIONS_AUDIO_VOICE,Voices,Voces
+OPTIONS_AUDIO_OUTPUT,Sound output,Salida de sonido
+OPTIONS_AUDIO_STEREO,Stereo,Estéreo
+OPTIONS_AUDIO_MONO,Mono,Mono
+OPTIONS_DISPLAY_FULLSCREEN,Fullscreen,Pantalla completa
+OPTIONS_DISPLAY_WINDOW_SCALE,Window size,Tamaño de la ventana
+OPTIONS_DISPLAY_SCALE,Screen scale,Escala de la pantalla
+OPTIONS_WINDOW_SCALE_AUTO,Automatic,Automático
+OPTIONS_WINDOW_SCALE_VALUE,x{scale},x{scale}
+OPTIONS_SCALE_INTEGER,Sharp pixels,Píxeles nítidos
+OPTIONS_SCALE_FIT,Fill the window,Llenar la ventana
+OPTIONS_TEXT_SPEED,Text speed,Velocidad del texto
+OPTIONS_TEXT_SLOW,Slow,Lenta
+OPTIONS_TEXT_MID,Mid,Media
+OPTIONS_TEXT_FAST,Fast,Rápida
+OPTIONS_LANGUAGE,Language,Idioma
+OPTIONS_HINT_AUDIO_MASTER,The volume of everything.,El volumen de todo el juego.
+OPTIONS_HINT_AUDIO_MUSIC,The volume of the music.,El volumen de la música.
+OPTIONS_HINT_AUDIO_SFX,The volume of sound effects.,El volumen de los efectos de sonido.
+OPTIONS_HINT_AUDIO_AMBIENCE,"The volume of rain, wind and other background sounds.","El volumen de la lluvia, el viento y otros sonidos de fondo."
+OPTIONS_HINT_AUDIO_UI,The volume of menu and cursor sounds.,El volumen de los sonidos de los menús y el cursor.
+OPTIONS_HINT_AUDIO_VOICE,The volume of voices and cries.,El volumen de las voces y los gritos.
+OPTIONS_HINT_AUDIO_OUTPUT,You can choose the way the game sounds.,Puedes elegir cómo suena el juego.
+OPTIONS_HINT_DISPLAY_FULLSCREEN,Fill the whole screen or play in a window.,Ocupa toda la pantalla o juega en una ventana.
+OPTIONS_HINT_DISPLAY_WINDOW_SCALE,How many times the game's resolution the window measures.,Cuántas veces mide la ventana la resolución del juego.
+OPTIONS_HINT_DISPLAY_SCALE,Keep every pixel the same size or fill as much of the window as possible.,Mantén todos los píxeles iguales o llena la ventana todo lo posible.
+OPTIONS_HINT_TEXT_SPEED,You can choose from three different text-scrolling speeds.,Puedes elegir entre tres velocidades de texto.
+OPTIONS_HINT_LANGUAGE,The language of the game's text.,El idioma de los textos del juego.
+DEBUG_TITLE,Debug,Depuración
+DEBUG_BACK,Back,Volver
+DEBUG_ON,On,Sí
+DEBUG_OFF,Off,No
+DEBUG_SECTION_GAME,Game,Juego
+DEBUG_SECTION_SCREENS,Screens,Pantallas
+DEBUG_SECTION_DISPLAY,Display,Pantalla
+DEBUG_SAVE,Save,Guardar
+DEBUG_LOAD,Load,Cargar
+DEBUG_SLOT,Slot {slot},Ranura {slot}
+DEBUG_SAVED,Saved in slot {slot}.,Guardado en la ranura {slot}.
+DEBUG_SAVE_FAILED,Could not save in slot {slot}: {error}.,No se ha podido guardar en la ranura {slot}: {error}.
+DEBUG_LOAD_EMPTY,Slot {slot} has no save.,La ranura {slot} no tiene partida.
+DEBUG_LOAD_FAILED,Could not load slot {slot}: {error}.,No se ha podido cargar la ranura {slot}: {error}.
+DEBUG_LOADED_NO_MAP,"Slot {slot} is loaded, but its map does not exist.","La ranura {slot} está cargada, pero su mapa no existe."
+DEBUG_LANGUAGE,Language,Idioma
+DEBUG_OPEN_SCREEN,Open a screen,Abrir una pantalla
+DEBUG_NO_SCREEN,Could not open the screen {screen}.,No se ha podido abrir la pantalla {screen}.
+DEBUG_TITLE_SCREEN,Back to the title,Volver al título
+DEBUG_FULLSCREEN,Fullscreen,Pantalla completa
+DEBUG_FPS,Show FPS,Mostrar FPS
+DEBUG_FPS_VALUE,{fps} FPS,{fps} FPS

@@ -1,0 +1,186 @@
+class_name TCursorScreen
+extends TGameScreen
+## A screen that is a list of selectable items (rows, buttons) with one cursor: the pad moves the
+## selection, the mouse or a tap selects what it points at, and the `cursor` node is placed over
+## the selected item. Nothing takes keyboard focus, so every device behaves the same. Subclasses
+## fill `items` with `set_items` and override `_item_adjust`, `_item_activate` and
+## `_selection_changed`.
+
+const REPEAT_DELAY: float = 0.4
+const REPEAT_INTERVAL: float = 0.08
+const REPEATING: Array[StringName] = [&"move_up", &"move_down", &"move_left", &"move_right"]
+
+## The frame drawn over the selected item. Keep it outside containers: the script moves and
+## resizes it.
+@export var cursor: Control
+## The scroll area that holds the list, scrolled to keep the selected item in view.
+@export var scroll: ScrollContainer
+## Moving up from the first item goes to the last one, and the other way round.
+@export var wrap: bool = true
+## Pixels the cursor grows around the selected item.
+@export var cursor_margin: int = 2
+
+var items: Array[Control] = []
+var selected: int = -1
+
+var _held: StringName = &""
+var _held_time: float = 0.0
+
+
+## The selection moved to another item.
+func _selection_changed() -> void:
+	pass
+
+
+## An item became the selected one (`on`) or stopped being it.
+func _item_selected(_item: Control, _on: bool) -> void:
+	pass
+
+
+## Left (-1) or right (1) on an item. Return true when the item used it.
+func _item_adjust(_item: Control, _direction: int) -> bool:
+	return false
+
+
+## Interact (A) on an item. By default a button is pressed.
+func _item_activate(item: Control) -> void:
+	var button: BaseButton = item as BaseButton
+	if button != null and not button.disabled:
+		button.pressed.emit()
+
+
+func set_items(list: Array[Control], select_index: int = 0) -> void:
+	items = list
+	selected = -1
+	select(select_index)
+
+
+func selected_item() -> Control:
+	return items[selected] if selected >= 0 and selected < items.size() else null
+
+
+func select(index: int, reveal: bool = true) -> void:
+	if items.is_empty():
+		selected = -1
+		_place_cursor()
+		return
+	var target: int = clampi(index, 0, items.size() - 1)
+	var changed: bool = target != selected
+	var before: Control = selected_item()
+	selected = target
+	if changed:
+		if before != null and is_instance_valid(before):
+			_item_selected(before, false)
+		_item_selected(items[selected], true)
+	if reveal:
+		_reveal.call_deferred()
+	_place_cursor()
+	if changed:
+		_selection_changed()
+
+
+func select_item(item: Control, reveal: bool = true) -> void:
+	var index: int = items.find(item)
+	if index >= 0:
+		select(index, reveal)
+
+
+func move_selection(delta: int, wrapping: bool = true) -> void:
+	if items.is_empty():
+		return
+	var target: int = selected + delta
+	if wrapping and wrap:
+		target = posmod(target, items.size())
+	select(target)
+
+
+func _action(action_name: StringName) -> bool:
+	if not _dispatch(action_name):
+		return false
+	if REPEATING.has(action_name):
+		_held = action_name
+		_held_time = -REPEAT_DELAY
+	return true
+
+
+func _dispatch(action_name: StringName) -> bool:
+	match action_name:
+		&"move_up":
+			move_selection(-1)
+		&"move_down":
+			move_selection(1)
+		&"move_left":
+			_adjust(-1)
+		&"move_right":
+			_adjust(1)
+		&"interact":
+			var item: Control = selected_item()
+			if item != null:
+				_item_activate(item)
+		_:
+			return false
+	return true
+
+
+func _adjust(direction: int) -> void:
+	var item: Control = selected_item()
+	if item != null and not _item_adjust(item, direction):
+		move_selection(direction, false)
+
+
+func _process(delta: float) -> void:
+	_place_cursor()
+	if _held == &"":
+		return
+	if is_closing or not is_top() or not TGameInput.is_pressed(_held):
+		_held = &""
+		return
+	_held_time += delta
+	while _held_time >= 0.0:
+		_held_time -= REPEAT_INTERVAL
+		_dispatch(_held)
+
+
+func _input(event: InputEvent) -> void:
+	var mouse: InputEventMouse = event as InputEventMouse
+	if mouse == null or is_closing or not is_top():
+		return
+	if mouse is InputEventMouseButton and not (mouse as InputEventMouseButton).pressed:
+		return
+	var index: int = item_at(mouse.position)
+	if index >= 0 and index != selected:
+		select(index, false)
+
+
+## The item under a point of the screen, -1 when there is none.
+func item_at(point: Vector2) -> int:
+	for i: int in items.size():
+		var item: Control = items[i]
+		if not is_instance_valid(item) or not item.is_visible_in_tree():
+			continue
+		if scroll != null and scroll.is_ancestor_of(item) and not scroll.get_global_rect().has_point(point):
+			continue
+		if item.get_global_rect().has_point(point):
+			return i
+	return -1
+
+
+func _reveal() -> void:
+	var item: Control = selected_item()
+	if item != null and is_instance_valid(item) and scroll != null and scroll.is_ancestor_of(item):
+		scroll.ensure_control_visible(item)
+
+
+func _place_cursor() -> void:
+	if cursor == null:
+		return
+	var item: Control = selected_item()
+	if item == null or not is_instance_valid(item) or not item.is_visible_in_tree():
+		cursor.visible = false
+		return
+	var rect: Rect2 = item.get_global_rect().grow(cursor_margin)
+	if scroll != null and scroll.is_ancestor_of(item):
+		rect = rect.intersection(scroll.get_global_rect().grow(cursor_margin))
+	cursor.visible = rect.has_area()
+	cursor.global_position = rect.position
+	cursor.size = rect.size

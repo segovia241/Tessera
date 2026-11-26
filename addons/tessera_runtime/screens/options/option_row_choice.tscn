@@ -1,0 +1,44 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/options/t_option_row_choice.gd" id="1"]
+
+[node name="OptionRowChoice" type="PanelContainer" node_paths=PackedStringArray("previous_button", "next_button", "value_label", "title_label")]
+custom_minimum_size = Vector2(0, 26)
+theme_type_variation = &"OptionsRow"
+script = ExtResource("1")
+previous_button = NodePath("Box/Previous")
+next_button = NodePath("Box/Next")
+value_label = NodePath("Box/Value")
+title_label = NodePath("Box/Title")
+
+[node name="Box" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Box"]
+layout_mode = 2
+size_flags_horizontal = 3
+clip_text = true
+
+[node name="Previous" type="Button" parent="Box"]
+custom_minimum_size = Vector2(26, 22)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+auto_translate_mode = 2
+text = "<"
+
+[node name="Value" type="Label" parent="Box"]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+theme_type_variation = &"OptionsValue"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="Next" type="Button" parent="Box"]
+custom_minimum_size = Vector2(26, 22)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+auto_translate_mode = 2
+text = ">"

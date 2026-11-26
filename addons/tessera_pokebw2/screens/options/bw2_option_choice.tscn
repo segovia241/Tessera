@@ -1,0 +1,36 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Material" path="res://addons/tessera_pokebw2/screens/options/bw2_text.tres" id="90"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/options/t_bw2_option_choice.gd" id="1"]
+
+[node name="Bw2OptionChoice" type="MarginContainer" node_paths=PackedStringArray("label", "chosen_frame", "button")]
+custom_minimum_size = Vector2(0, 28)
+size_flags_vertical = 4
+script = ExtResource("1")
+label = NodePath("Text/Label")
+chosen_frame = NodePath("Chosen")
+button = NodePath("Button")
+
+[node name="Chosen" type="Panel" parent="."]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"Bw2OptionsChosen"
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"Bw2OptionsFlat"
+
+[node name="Text" type="MarginContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_right = 8
+
+[node name="Label" type="Label" parent="Text"]
+material = ExtResource("90")
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true

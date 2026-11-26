@@ -1,0 +1,42 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/debug/t_debug_entry_row.gd" id="1"]
+
+[sub_resource type="StyleBoxEmpty" id="flat"]
+
+[node name="DebugEntry" type="PanelContainer" node_paths=PackedStringArray("button", "title_label", "status_label", "submenu_mark")]
+custom_minimum_size = Vector2(0, 26)
+theme_type_variation = &"OptionsRow"
+script = ExtResource("1")
+button = NodePath("Button")
+title_label = NodePath("Box/Title")
+status_label = NodePath("Box/Status")
+submenu_mark = NodePath("Box/Mark")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("flat")
+theme_override_styles/hover = SubResource("flat")
+theme_override_styles/pressed = SubResource("flat")
+
+[node name="Box" type="HBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Box"]
+layout_mode = 2
+size_flags_horizontal = 3
+clip_text = true
+
+[node name="Status" type="Label" parent="Box"]
+layout_mode = 2
+theme_type_variation = &"OptionsValue"
+horizontal_alignment = 2
+
+[node name="Mark" type="Label" parent="Box"]
+layout_mode = 2
+auto_translate_mode = 2
+theme_type_variation = &"OptionsHint"
+text = ">"

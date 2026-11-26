@@ -1,0 +1,156 @@
+class_name TDebugBuiltin
+extends RefCounted
+## The entries the debug menu always has: save and load a slot, change language, open any
+## registered screen, go back to the title, toggle fullscreen and show the FPS counter.
+
+const SECTION_GAME: String = "DEBUG_SECTION_GAME"
+const SECTION_SCREENS: String = "DEBUG_SECTION_SCREENS"
+const SECTION_DISPLAY: String = "DEBUG_SECTION_DISPLAY"
+const TITLE_SCREEN: StringName = &"title"
+const SAVE: StringName = &"save"
+const LOAD: StringName = &"load"
+const LANGUAGE: StringName = &"language"
+const SCREENS: StringName = &"screens"
+const TITLE: StringName = &"title"
+const FULLSCREEN: StringName = &"fullscreen"
+const FPS: StringName = &"fps"
+
+
+static func register() -> void:
+	if TSave.slot_count() > 1:
+		TDebugMenu.register_menu(SAVE, "DEBUG_SAVE", SECTION_GAME, slot_entries.bind(save), 10)
+		TDebugMenu.register_menu(LOAD, "DEBUG_LOAD", SECTION_GAME, slot_entries.bind(load_game), 20)
+	else:
+		TDebugMenu.register(SAVE, "DEBUG_SAVE", SECTION_GAME, save.bind(0), 10)
+		TDebugMenu.register(LOAD, "DEBUG_LOAD", SECTION_GAME, load_game.bind(0), 20)
+	var language: TDebugMenu.Entry = TDebugMenu.register_menu(LANGUAGE, "DEBUG_LANGUAGE", SECTION_GAME, language_entries, 30)
+	language.status = language_status
+	TDebugMenu.register_menu(SCREENS, "DEBUG_OPEN_SCREEN", SECTION_SCREENS, screen_entries, 40)
+	var title: TDebugMenu.Entry = TDebugMenu.register(TITLE, "DEBUG_TITLE_SCREEN", SECTION_SCREENS, to_title, 50)
+	title.visible_when = has_title
+	var fullscreen: TDebugMenu.Entry = TDebugMenu.register(FULLSCREEN, "DEBUG_FULLSCREEN", SECTION_DISPLAY, toggle_fullscreen, 60)
+	fullscreen.status = fullscreen_status
+	fullscreen.visible_when = TSettings.has_window
+	var fps: TDebugMenu.Entry = TDebugMenu.register(FPS, "DEBUG_FPS", SECTION_DISPLAY, toggle_fps, 70)
+	fps.status = fps_status
+
+
+static func language_status() -> String:
+	return TLocale.language_name(TLocale.current())
+
+
+static func has_title() -> bool:
+	return TGameScreens.has(TITLE_SCREEN)
+
+
+static func fullscreen_status() -> String:
+	return on_off(bool(TSettings.value(TSettings.DISPLAY_FULLSCREEN, false)))
+
+
+static func fps_status() -> String:
+	return on_off(TDebugMenu.fps_visible())
+
+
+static func on_off(on: bool) -> String:
+	return text("DEBUG_ON") if on else text("DEBUG_OFF")
+
+
+static func text(key: String, values: Dictionary = {}) -> String:
+	return String(TranslationServer.translate(StringName(key))).format(values)
+
+
+static func slot_entries(action: Callable) -> Array[TDebugMenu.Entry]:
+	var list: Array[TDebugMenu.Entry] = []
+	for slot: int in TSave.slot_count():
+		list.append(TDebugMenu.make("DEBUG_SLOT", action.bind(slot), {"slot": slot + 1}))
+	return list
+
+
+static func save(slot: int) -> String:
+	var map: TesseraMap = current_map()
+	var err: Error = TSave.save_game(map, slot) if map != null else TSave.save_slot(slot)
+	if err != OK:
+		return text("DEBUG_SAVE_FAILED", {"slot": slot + 1, "error": error_string(err)})
+	return text("DEBUG_SAVED", {"slot": slot + 1})
+
+
+static func load_game(slot: int) -> String:
+	if not TSave.has_save(slot):
+		return text("DEBUG_LOAD_EMPTY", {"slot": slot + 1})
+	var err: Error = TSave.load_slot(slot)
+	if err != OK:
+		return text("DEBUG_LOAD_FAILED", {"slot": slot + 1, "error": error_string(err)})
+	var path: String = TSave.state().map_path
+	if path.is_empty() or not ResourceLoader.exists(path):
+		return text("DEBUG_LOADED_NO_MAP", {"slot": slot + 1})
+	TGameScreens.close_all()
+	err = TSave.continue_game(TDebugMenu.tree(), slot)
+	if err != OK:
+		push_warning("TDebugBuiltin: could not load slot %d (%s)" % [slot, error_string(err)])
+	return ""
+
+
+static func language_entries() -> Array[TDebugMenu.Entry]:
+	var list: Array[TDebugMenu.Entry] = [TDebugMenu.make(String(TLocale.SYSTEM_KEY), set_language.bind(TLocale.SYSTEM))]
+	for code: String in TLocale.available():
+		list.append(TDebugMenu.make_named(TLocale.language_name(code), set_language.bind(code)))
+	return list
+
+
+static func set_language(code: String) -> String:
+	if TSettings.is_defined(TSettings.LANGUAGE):
+		TSettings.set_value(TSettings.LANGUAGE, code)
+	else:
+		TLocale.set_locale(code)
+	return TLocale.language_name(TLocale.current())
+
+
+static func screen_entries() -> Array[TDebugMenu.Entry]:
+	var ids: PackedStringArray = PackedStringArray()
+	for id: StringName in TGameScreens.ids():
+		if id != TDebugMenu.SCREEN_ID:
+			ids.append(String(id))
+	ids.sort()
+	var list: Array[TDebugMenu.Entry] = []
+	for id: String in ids:
+		list.append(TDebugMenu.make_named(id, open_screen.bind(StringName(id))))
+	return list
+
+
+static func open_screen(id: StringName) -> String:
+	var path: String = TGameScreens.scene_path(id)
+	if path.is_empty() or not ResourceLoader.exists(path):
+		return text("DEBUG_NO_SCREEN", {"screen": String(id)})
+	var tree: SceneTree = TDebugMenu.tree()
+	TDebugMenu.close()
+	TGameScreens.open(tree, id)
+	return ""
+
+
+static func to_title() -> String:
+	var tree: SceneTree = TDebugMenu.tree()
+	TGameScreens.close_all()
+	TGameScreens.open(tree, TITLE_SCREEN)
+	return ""
+
+
+static func toggle_fullscreen() -> String:
+	TSettings.set_value(TSettings.DISPLAY_FULLSCREEN, not bool(TSettings.value(TSettings.DISPLAY_FULLSCREEN, false)))
+	return ""
+
+
+static func toggle_fps() -> String:
+	TDebugMenu.set_fps_visible(not TDebugMenu.fps_visible())
+	return ""
+
+
+static func current_map() -> TesseraMap:
+	var tree: SceneTree = TDebugMenu.tree()
+	var scene: Node = tree.current_scene if tree != null else null
+	if scene == null:
+		return null
+	if scene is TesseraMap:
+		return scene as TesseraMap
+	for node: Node in scene.find_children("*", "TesseraMap", true, false):
+		return node as TesseraMap
+	return null

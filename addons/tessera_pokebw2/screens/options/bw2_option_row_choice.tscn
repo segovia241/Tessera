@@ -1,0 +1,125 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Material" path="res://addons/tessera_pokebw2/screens/options/bw2_text.tres" id="90"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/options/t_bw2_option_row_choice.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cqk4wymtquh1j" path="res://templates/pokebw2/assets/bw2/ui/options/row.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://b2alvhvuclgn1" path="res://templates/pokebw2/assets/bw2/ui/options/row_cursor.png" id="3"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/options/bw2_option_choice.tscn" id="4"]
+
+[node name="Bw2OptionRowChoice" type="Control" node_paths=PackedStringArray("choices_box", "single_box", "previous_button", "next_button", "value_label", "title_label", "selected_frame")]
+custom_minimum_size = Vector2(512, 48)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 512.0
+offset_bottom = 48.0
+script = ExtResource("1")
+choices_box = NodePath("Choices")
+choice_scene = ExtResource("4")
+single_box = NodePath("Single")
+previous_button = NodePath("Single/Previous")
+next_button = NodePath("Single/Next")
+value_label = NodePath("Single/Value")
+title_label = NodePath("Name")
+selected_frame = NodePath("SelectedFrame")
+
+[node name="Frame" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1
+
+[node name="SelectedFrame" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3")
+expand_mode = 1
+
+[node name="Name" type="Label" parent="."]
+material = ExtResource("90")
+layout_mode = 0
+offset_left = 16.0
+offset_right = 212.0
+offset_bottom = 48.0
+vertical_alignment = 1
+clip_text = true
+uppercase = true
+
+[node name="Choices" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 228.0
+offset_top = 8.0
+offset_right = 500.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Single" type="HBoxContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 228.0
+offset_top = 8.0
+offset_right = 500.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Previous" type="Button" parent="Single"]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+
+[node name="Mark" type="Label" parent="Single/Previous"]
+material = ExtResource("90")
+auto_translate_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "<"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Value" type="Label" parent="Single"]
+material = ExtResource("90")
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+uppercase = true
+
+[node name="Next" type="Button" parent="Single"]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+
+[node name="Mark" type="Label" parent="Single/Next"]
+material = ExtResource("90")
+auto_translate_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = ">"
+horizontal_alignment = 1
+vertical_alignment = 1

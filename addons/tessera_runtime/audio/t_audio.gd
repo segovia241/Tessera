@@ -11,6 +11,7 @@ const AMBIENCE: StringName = &"Ambience"
 const UI: StringName = &"UI"
 const VOICE: StringName = &"Voice"
 const BUSES: Array[StringName] = [MUSIC, SFX, AMBIENCE, UI, VOICE]
+const MONO_EFFECT: String = "TesseraMono"
 
 static var _ensured: bool = false
 
@@ -45,3 +46,31 @@ static func volume(bus: StringName) -> float:
 	if index < 0 or AudioServer.is_bus_mute(index):
 		return 0.0
 	return clampf(db_to_linear(AudioServer.get_bus_volume_db(index)), 0.0, 1.0)
+
+
+## Plays the same sound in both ears (an effect on the master bus that removes the stereo
+## separation), or goes back to stereo.
+static func set_mono(on: bool) -> void:
+	var index: int = _mono_index()
+	if index < 0:
+		if not on:
+			return
+		var effect: AudioEffectStereoEnhance = AudioEffectStereoEnhance.new()
+		effect.resource_name = MONO_EFFECT
+		effect.pan_pullout = 0.0
+		AudioServer.add_bus_effect(0, effect)
+		index = AudioServer.get_bus_effect_count(0) - 1
+	AudioServer.set_bus_effect_enabled(0, index, on)
+
+
+static func is_mono() -> bool:
+	var index: int = _mono_index()
+	return index >= 0 and AudioServer.is_bus_effect_enabled(0, index)
+
+
+static func _mono_index() -> int:
+	for i: int in AudioServer.get_bus_effect_count(0):
+		var effect: AudioEffect = AudioServer.get_bus_effect(0, i)
+		if effect != null and effect.resource_name == MONO_EFFECT:
+			return i
+	return -1

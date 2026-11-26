@@ -208,3 +208,10 @@ BATTLE_PARTNER_LEFT,Your partner left; the computer plays their Pokémon.,Tu com
 BATTLE_REJECT_MECHANIC_TAKEN,Your partner is already using that this turn.,Tu compañero ya lo usa en este turno.
 BATTLE_MSG_WIN_TEAM,{trainer} won the battle!,¡{trainer} ganaron el combate!
 BATTLE_TEAM_NAMES,{a} & {b},{a} y {b}
+OPTIONS_SECTION_BATTLE,Battle,Combate
+OPTIONS_BATTLE_SCENE,Battle scene,Animaciones de combate
+OPTIONS_BATTLE_STYLE,Battle style,Estilo de combate
+OPTIONS_BATTLE_STYLE_SHIFT,Shift,Cambio
+OPTIONS_BATTLE_STYLE_SET,Set,Mantener
+OPTIONS_HINT_BATTLE_SCENE,You can choose whether to view move animations.,Puedes elegir si quieres ver las animaciones de los movimientos.
+OPTIONS_HINT_BATTLE_STYLE,You can choose to switch Pokémon when an opponent's Pokémon faints.,Puedes elegir si cambias de Pokémon cuando se debilita uno del rival.

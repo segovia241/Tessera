@@ -1,0 +1,74 @@
+# Debug menu
+
+A menu for developers and game makers, reachable from anywhere in a running game. Code:
+`addons/tessera_runtime/screens/debug/`. Test: `tests/ui/test_debug_menu.gd`. Captures:
+`tests/ui/scene_lib/capture_options.gd` (`debug*.png`).
+
+## Availability
+
+`TDebugMenu.available()` is true in a debug build (`OS.is_debug_build()`: the editor, a debug
+export) or when the project setting `tessera/debug/menu` is true (a release export that keeps the
+menu). When it is false nothing opens it: `TDebugMenu.open()` returns null, the hotkey does
+nothing, the in-game menu hides its entry and the screen closes itself if opened by id.
+`TDebugMenu.ignore_debug_build` makes a debug build behave as a release one (tests).
+
+## Opening it
+
+- `TDebugMenu.hotkey` (F6) opens it over whatever is shown and closes it again, together with
+  anything opened from it. `TDebugMenu.install()` adds the listener (`TDebugHotkey`, a node named
+  `TesseraDebugHotkey` under the root, processing even while paused); the debug boot script calls
+  it when the menu is available.
+- The in-game menu: `TStartMenu` entry `debug`, order 100, visible only when available.
+- Code: `TDebugMenu.open(tree)`, `close()`, `toggle(tree)`, `is_open()`.
+
+## Adding an entry
+
+From the `tessera_boot.gd` of the system that owns it:
+
+```gdscript
+TDebugMenu.register(&"party.heal", "DEBUG_PARTY_HEAL", "DEBUG_SECTION_PARTY", TParty.heal_all, 200)
+```
+
+- `register(id, title_key, section, action, order = 0) -> Entry`. `section` is the translation key
+  of the header the entry goes under; entries with the same key share it. `action` takes no
+  arguments; a `String` it returns is shown at the bottom of the menu as the result (translate it
+  yourself). A later `register` with the same id replaces the entry; `unregister(id)` removes it.
+- Order: entries are sorted by `order`, then id; a section sits where its first entry does. The
+  built-in entries use 10 to 70, so use 100 and up to come after them.
+- On the returned `Entry`: `status` (a `Callable` returning the text shown at the right of the
+  row, such as on/off) and `visible_when` (a `Callable` returning bool).
+- `register_menu(id, title_key, section, entries_from, order)`: the entry opens a submenu.
+  `entries_from` returns `Array[TDebugMenu.Entry]` each time it opens; build them with
+  `TDebugMenu.make(title_key, action, title_args)` or `TDebugMenu.make_named(title, action)` (a
+  name that is not translated: an id, a file). Bind arguments with `Callable.bind`.
+- An action that leaves the menu calls `TDebugMenu.close()` (or `TGameScreens.close_all()`)
+  itself; otherwise the menu stays open and refreshes its rows.
+- `TDebugMenu.tree()` gives the `SceneTree` to static code.
+- Use named static functions for `action`, `status`, `visible_when` and `entries_from`. A lambda
+  made in one script and kept in the registry crashed Godot 4.7.2 on exit ("double free").
+- Keys go at the end of `runtime.csv` (or the module's CSV), `en` and `es`.
+
+## Built-in entries (`TDebugBuiltin`)
+
+| Id | Section | What it does |
+|---|---|---|
+| `save` | `DEBUG_SECTION_GAME` | `TSave.save_game(map, slot)` with the current `TesseraMap`, or `TSave.save_slot(slot)` without one. A submenu of slots when `tessera/save/slots` is above 1 |
+| `load` | `DEBUG_SECTION_GAME` | Loads the slot and travels to its map (`TSave.continue_game`), closing every screen. Stays in the menu with a message when the slot is empty or its map is missing |
+| `language` | `DEBUG_SECTION_GAME` | Submenu: system and every available language; shows the current one |
+| `screens` | `DEBUG_SECTION_SCREENS` | Submenu: every id registered with `TGameScreens.register` (except `debug`); closes the menu and opens it with no arguments |
+| `title` | `DEBUG_SECTION_SCREENS` | Closes every screen and opens `title`. Hidden until a `title` screen is registered |
+| `fullscreen` | `DEBUG_SECTION_DISPLAY` | Flips `TSettings.DISPLAY_FULLSCREEN`; desktop only |
+| `fps` | `DEBUG_SECTION_DISPLAY` | `TDebugMenu.set_fps_visible(on)`: `fps_overlay.tscn` (`TDebugFps`, a `CanvasLayer` at layer 110) |
+
+The screens submenu lists registered defaults; a screen that exists only as a
+`tessera/screens/<id>` project setting is not listed. Screens that need arguments open without
+them.
+
+## Screen
+
+`debug_screen.tscn` + `TDebugScreen` (extends `TCursorScreen`, see `OPTIONS.md`): exported
+`title_label`, `rows`, `status_label`, `back_button`, `cursor`, `scroll`, `section_scene`
+(`debug_section.tscn`, `TDebugSectionHeader`) and `entry_scene` (`debug_entry.tscn`,
+`TDebugEntryRow`: `button`, `title_label`, `status_label`, `submenu_mark`). A submenu is the same
+screen opened with `args.menu` set to the entry. `run(entry)` is what a row does when chosen. It
+uses `options_theme.tres`.
