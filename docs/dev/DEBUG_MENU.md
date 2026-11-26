@@ -96,3 +96,21 @@ Long lists (more than 40) are split by first letter. Test: `tests/pokebw2/test_b
 Note for anyone adding entries: do not name a static function of a registry class `duplicate`
 (or any other `Resource` method). `MyClass.duplicate` is then the script resource's own
 `duplicate()`, which copies the script and fails with "hides a global script class".
+
+## Opening every screen ("Open a screen")
+
+"Open a screen" lists every registered game screen, so each one can be seen from a demo or from a
+created project (debug builds; release builds with `tessera/debug/menu=true`). A screen that needs
+data to show anything gets **samples**: `TDebugBuiltin.register_sample(label, screen_id, opener)`,
+where `opener(tree: SceneTree)` opens the screen the way the game would and may return a text to
+show instead (for example "Open it on a map."). A screen with samples is listed through them; one
+without opens with no arguments. Labels are `<screen id>` or `<screen id> · <variant>`.
+
+- Runtime samples (`TDebugBuiltin.register_samples`): `message`, `name_input · player`,
+  `name_input · box`, `place_name` (the current map's name).
+- Pokémon samples (`TBw2Debug.register_samples`): `party · field`, `party · choose`, `summary`,
+  `name_input · nickname` (these add a Snivy when the party is empty) and `season_banner` (on a map).
+- **Adding a screen**: if it needs arguments, or is not a `TGameScreen` (an overlay such as the
+  banners), register a sample next to it. `tests/pokebw2/test_debug_screens.gd` opens every entry on
+  a map and fails when one shows nothing; `tools/check_project_screens.sh` does the same inside a
+  created project.

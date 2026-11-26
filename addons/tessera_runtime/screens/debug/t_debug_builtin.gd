@@ -15,8 +15,18 @@ const TITLE: StringName = &"title"
 const FULLSCREEN: StringName = &"fullscreen"
 const FPS: StringName = &"fps"
 
+## A way to show a screen from the debug menu with sample data (`register_sample`).
+class Sample:
+	extends RefCounted
+	var label: String = ""
+	var screen: StringName = &""
+	var opener: Callable = Callable()
+
+static var _samples: Dictionary[String, Sample] = {}
+
 
 static func register() -> void:
+	register_samples()
 	if TSave.slot_count() > 1:
 		TDebugMenu.register_menu(SAVE, "DEBUG_SAVE", SECTION_GAME, slot_entries.bind(save), 10)
 		TDebugMenu.register_menu(LOAD, "DEBUG_LOAD", SECTION_GAME, slot_entries.bind(load_game), 20)
@@ -105,6 +115,31 @@ static func set_language(code: String) -> String:
 	return TLocale.language_name(TLocale.current())
 
 
+## Adds to "Open screen" an entry `label` that shows `screen` the way the game would, with sample
+## data: `opener(tree: SceneTree)` opens it and may return a text to show instead (when it cannot).
+## A screen with samples is listed through them; one without opens with no arguments. A later
+## sample with the same label replaces the earlier one, so a module can redo the runtime's.
+static func register_sample(label: String, screen: StringName, opener: Callable) -> void:
+	var sample: Sample = Sample.new()
+	sample.label = label
+	sample.screen = screen
+	sample.opener = opener
+	_samples[label] = sample
+
+
+static func unregister_sample(label: String) -> void:
+	_samples.erase(label)
+
+
+static func samples_of(screen: StringName) -> Array[Sample]:
+	var list: Array[Sample] = []
+	for label: String in _samples:
+		if _samples[label].screen == screen:
+			list.append(_samples[label])
+	list.sort_custom(func(a: Sample, b: Sample) -> bool: return a.label < b.label)
+	return list
+
+
 static func screen_entries() -> Array[TDebugMenu.Entry]:
 	var ids: PackedStringArray = PackedStringArray()
 	for id: StringName in TGameScreens.ids():
@@ -113,8 +148,51 @@ static func screen_entries() -> Array[TDebugMenu.Entry]:
 	ids.sort()
 	var list: Array[TDebugMenu.Entry] = []
 	for id: String in ids:
-		list.append(TDebugMenu.make_named(id, open_screen.bind(StringName(id))))
+		var samples: Array[Sample] = samples_of(StringName(id))
+		if samples.is_empty():
+			list.append(TDebugMenu.make_named(id, open_screen.bind(StringName(id))))
+		for sample: Sample in samples:
+			list.append(TDebugMenu.make_named(sample.label, open_sample.bind(sample.label)))
 	return list
+
+
+static func open_sample(label: String) -> String:
+	var sample: Sample = _samples.get(label) as Sample
+	if sample == null or not sample.opener.is_valid():
+		return text("DEBUG_NO_SCREEN", {"screen": label})
+	var tree: SceneTree = TDebugMenu.tree()
+	TDebugMenu.close()
+	var said: Variant = sample.opener.call(tree)
+	return str(said) if said is String else ""
+
+
+static func register_samples() -> void:
+	register_sample("message", &"message", sample_message)
+	register_sample("name_input · player", &"name_input", sample_player_name)
+	register_sample("name_input · box", &"name_input", sample_box_name)
+	register_sample("place_name", TPlaceName.SCREEN_ID, sample_place_name)
+
+
+static func sample_message(tree: SceneTree) -> Variant:
+	TMessage.open(tree, text("DEBUG_SAMPLE_MESSAGE"))
+	return null
+
+
+static func sample_player_name(tree: SceneTree) -> Variant:
+	TNameInput.ask_player_name(tree, TSave.state().player_name)
+	return null
+
+
+static func sample_box_name(tree: SceneTree) -> Variant:
+	TNameInput.ask_box_name(tree, text("DEBUG_SAMPLE_BOX"))
+	return null
+
+
+static func sample_place_name(tree: SceneTree) -> Variant:
+	var map: TesseraMap = current_map()
+	var place: String = map.properties.place_name() if map != null and map.properties != null else ""
+	TPlaceName.show_text(tree, place if not place.is_empty() else text("PLACE_NAME_SAMPLE"))
+	return null
 
 
 static func open_screen(id: StringName) -> String:

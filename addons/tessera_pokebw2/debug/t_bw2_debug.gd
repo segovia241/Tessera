@@ -31,6 +31,51 @@ static func register() -> void:
 	var money: TDebugMenu.Entry = TDebugMenu.register_menu(MONEY, "DEBUG_BW2_MONEY", SECTION, money_entries, MONEY_ORDER)
 	money.status = money_status
 	TDebugMenu.register(HEAL, "DEBUG_BW2_HEAL_ALL", SECTION, heal_all, HEAL_ORDER)
+	register_samples()
+
+
+## The module's screens in the debug menu's "Open screen", each with sample data.
+static func register_samples() -> void:
+	TDebugBuiltin.register_sample("party · field", &"party", sample_party.bind("field"))
+	TDebugBuiltin.register_sample("party · choose", &"party", sample_party.bind("choose"))
+	TDebugBuiltin.register_sample("summary", &"summary", sample_summary)
+	TDebugBuiltin.register_sample("name_input · nickname", &"name_input", sample_nickname)
+	TDebugBuiltin.register_sample("season_banner", TBw2Season.SCREEN_ID, sample_season)
+
+
+## The party, with one Pokémon added first when it is empty, so its screens have something to show.
+static func sample_party_members() -> TParty:
+	var party: TParty = TParty.current()
+	if party.is_empty():
+		party.add(TPokemon.create("Snivy", 5))
+		notify_party()
+	return party
+
+
+static func sample_party(tree: SceneTree, mode: String) -> Variant:
+	sample_party_members()
+	TGameScreens.open(tree, &"party", {"mode": mode})
+	return null
+
+
+static func sample_summary(tree: SceneTree) -> Variant:
+	sample_party_members()
+	TGameScreens.open(tree, &"summary", {"index": 0})
+	return null
+
+
+static func sample_nickname(tree: SceneTree) -> Variant:
+	TBw2NameInput.ask_nickname(tree, sample_party_members().at(0))
+	return null
+
+
+static func sample_season(_tree: SceneTree) -> Variant:
+	var map: TesseraMap = TDebugBuiltin.current_map()
+	if map == null:
+		return text("DEBUG_BW2_SAMPLE_NEEDS_MAP")
+	var now: int = TBw2Season.current()
+	TBw2Season.show_banner(map, TBw2Season.next(now), TBw2Season.next(now))
+	return null
 
 
 static func text(key: String, values: Dictionary = {}) -> String:

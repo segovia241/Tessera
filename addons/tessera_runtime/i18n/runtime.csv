@@ -320,3 +320,5 @@ BAG_TOSS_HOW_MANY,Toss how many?,¿Cuántos tiras?
 BAG_OK,OK,Aceptar
 NAME_INPUT_TOO_MANY_DIGITS,A name can have at most {count} digits.,Un nombre puede tener {count} números como mucho.
 PLACE_NAME_SAMPLE,Place name,Nombre del lugar
+DEBUG_SAMPLE_MESSAGE,"This is a sample message, shown from the debug menu.","Este es un mensaje de ejemplo, abierto desde el menú debug."
+DEBUG_SAMPLE_BOX,Box 1,Caja 1

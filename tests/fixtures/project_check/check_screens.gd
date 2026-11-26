@@ -61,5 +61,43 @@ func _run() -> void:
 		for i: int in 3:
 			await process_frame
 		errors.take()
+	var start: String = str(ProjectSettings.get_setting("tessera/game/start", ""))
+	var start_scene: PackedScene = load(start) as PackedScene if not start.is_empty() else null
+	if start_scene != null:
+		var map: Node = start_scene.instantiate()
+		root.add_child(map)
+		current_scene = map
+		for i: int in 6:
+			await process_frame
+		TGameScreens.close_all()
+		errors.take()
+		for entry: TDebugMenu.Entry in TDebugBuiltin.screen_entries():
+			var said: Variant = entry.action.call()
+			for i: int in 8:
+				await process_frame
+			var found: PackedStringArray = errors.take()
+			var shown: bool = TGameScreens.any_open() or TPlaceName.popup() != null or _overlay_count() > 0
+			if not shown or not found.is_empty():
+				print("FAIL debug '", entry.text(), "' ", said, " ", found)
+				bad += 1
+			else:
+				print("OK   debug '", entry.text(), "'")
+			TGameScreens.close_all()
+			for i: int in 400:
+				if TPlaceName.popup() == null and _overlay_count() == 0:
+					break
+				await process_frame
+			errors.take()
+	else:
+		print("FAIL no start map (", start, ")")
+		bad += 1
 	print("DONE bad=", bad)
 	quit()
+
+
+func _overlay_count() -> int:
+	var count: int = 0
+	for node: Node in root.find_children("*", "TBw2SeasonBanner", true, false):
+		if not node.is_queued_for_deletion():
+			count += 1
+	return count

@@ -411,3 +411,4 @@ BW2BAG_MSG_GIVEN,{name} was given the {item} to hold.,{name} lleva ahora {item}.
 BW2BAG_MSG_SWAP_ASK,{name} is already holding the {previous}. Would you like to switch the two items?,{name} ya lleva {previous}. ¿Quieres cambiar los objetos?
 BW2BAG_MSG_SWAPPED,The {previous} was taken and replaced with the {item}.,Has cambiado {previous} por {item}.
 BW2BAG_MSG_EGG_CANNOT_HOLD,An Egg can't hold items.,Un Huevo no puede llevar objetos.
+DEBUG_BW2_SAMPLE_NEEDS_MAP,Open it on a map.,Ábrelo en un mapa.
