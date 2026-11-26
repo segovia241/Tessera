@@ -40,6 +40,7 @@ func _battle(fixture: String, battle_format: String, tag: String, shot_turns: Ar
 	root.add_child(_container)
 	var viewport: SubViewport = SubViewport.new()
 	viewport.size = Vector2i(640, 360)
+	viewport.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
 	_container.add_child(viewport)
 	var scene: TBattleScene = (load(SCENE_PATH) as PackedScene).instantiate() as TBattleScene
 	viewport.add_child(scene)

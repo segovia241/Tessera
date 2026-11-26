@@ -36,6 +36,7 @@ func _shot(tag: String) -> void:
 func _view() -> TBattleScene:
 	var viewport: SubViewport = SubViewport.new()
 	viewport.size = Vector2i(640, 360)
+	viewport.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
 	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	root.add_child(viewport)
 	_views.append(viewport)
@@ -130,6 +131,7 @@ func _hot_seat() -> void:
 
 func _run() -> void:
 	root.size = Vector2i(640, 360)
+	root.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
 	TranslationServer.set_locale("es")
 	await _split()
 	await _hot_seat()

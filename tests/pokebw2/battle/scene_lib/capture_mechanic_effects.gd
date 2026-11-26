@@ -7,7 +7,7 @@ extends SceneTree
 const FIXTURES: String = "res://tests/pokebw2/battle/fixtures/scene/"
 const STEP: int = 12
 const LEGENDS_TEAM: String = "Rayquaza||LifeOrb|AirLock|dragondance,extremespeed,earthquake,dragonascent||85,85,85,85,85,85||||100|]Kyogre||BlueOrb|Drizzle|calmmind,icebeam,thunder,surf||85,85,85,85,85,85||||100|]Groudon||RedOrb|Drought|swordsdance,stoneedge,rockpolish,earthquake||85,85,85,85,85,85||||100|"
-const WALL_TEAM: String = "Blissey||Leftovers|NaturalCure|softboiled,protect,healbell,lightscreen||85,85,85,85,85,85||||100|"
+const WALL_TEAM: String = "Blissey||Leftovers|NaturalCure|softboiled,protect,healbell,lightscreen||85,85,85,85,85,85||||1|"
 const LEGENDS_CHOICES: PackedStringArray = ["move 1 mega", "switch 2", "switch 3"]
 
 var out_dir: String = ""
@@ -28,7 +28,7 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	for entry: Array in [["mech_mega_abomasite", "mega", "move 1 mega"], ["mech_dynamax_gen8", "dynamax", "move 1 dynamax"]]:
+	for entry: Array in [["mech_mega_abomasite", "mega", "move 1 mega", 1], ["mech_dynamax_gen8", "dynamax", "move 1 dynamax", 3]]:
 		var scene: TBattleScene = _fresh()
 		scene.presenter.speed = 0.0
 		var client: TSceneScriptClient = TSceneScriptClient.from_fixture(FIXTURES + String(entry[0]) + ".scene.json", "p1")
@@ -41,9 +41,11 @@ func _run() -> void:
 		scene.presenter.speed = 1.0
 		var frame: int = 0
 		var choices: int = 0
-		while choices < 5 and not scene.ended and frame < 6000:
+		var turns: int = int(entry[3])
+		while choices <= turns and not scene.ended and frame < 6000:
 			if scene.is_choosing() and not scene.presenter.is_busy():
-				driver.perform(String(entry[2]) if choices == 0 else "move 1")
+				if choices < turns:
+					driver.perform(String(entry[2]) if choices == 0 else "move 1")
 				choices += 1
 			await process_frame
 			frame += 1
@@ -90,6 +92,7 @@ func _fresh() -> TBattleScene:
 	root.add_child(container)
 	viewport = SubViewport.new()
 	viewport.size = Vector2i(640, 360)
+	viewport.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
 	container.add_child(viewport)
 	var scene: TBattleScene = packed.instantiate() as TBattleScene
 	viewport.add_child(scene)

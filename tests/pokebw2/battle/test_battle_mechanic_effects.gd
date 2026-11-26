@@ -5,7 +5,7 @@ const SCENE_PATH: String = "res://addons/tessera_pokebw2/battle/scene/battle_sce
 const SPEED: float = 8.0
 const ANIMATED: String = "res://templates/pokebw2/assets/bw2/pokemon/animated"
 const LEGENDS_TEAM: String = "Rayquaza||LifeOrb|AirLock|dragondance,extremespeed,earthquake,dragonascent||85,85,85,85,85,85||||100|]Kyogre||BlueOrb|Drizzle|calmmind,icebeam,thunder,surf||85,85,85,85,85,85||||100|]Groudon||RedOrb|Drought|swordsdance,stoneedge,rockpolish,earthquake||85,85,85,85,85,85||||100|"
-const WALL_TEAM: String = "Blissey||Leftovers|NaturalCure|softboiled,protect,healbell,lightscreen||85,85,85,85,85,85||||100|"
+const WALL_TEAM: String = "Blissey||Leftovers|NaturalCure|softboiled,protect,healbell,lightscreen||85,85,85,85,85,85||||1|"
 
 var packed: PackedScene
 var viewport: SubViewport
@@ -228,7 +228,7 @@ func _watch_symbol(slot: TBattleSlot) -> void:
 			return
 		if not noted:
 			noted = true
-			symbols.append(effect.symbol)
+			symbols.append(effect.symbol_texture.resource_path.get_file() if effect.symbol_texture != null else effect.symbol)
 		if not shown and effect.symbol_shown():
 			shown = true
 			symbols_shown += 1
@@ -286,8 +286,8 @@ func _test_legends() -> void:
 	check(await _settle_live(live), "groudon: the turn ends")
 	check(_index_of(messages, "Groudon's Primal Reversion!") >= 0, "groudon: Primal Reversion message")
 	check(slot.sprite.texture.resource_path.begins_with(ANIMATED + "/groudonprimal/back"), "groudon: primal sheet shown")
-	check_eq(symbols, PackedStringArray(["δ", "α", "ω"]), "legends: each one plays its own transition")
-	check_eq(symbols_shown, 3, "legends: every symbol was drawn")
+	check_eq(symbols, PackedStringArray(["", "icon_primal_kyogre.png", "icon_primal_groudon.png"]), "legends: each one plays its own transition")
+	check_eq(symbols_shown, 2, "legends: the primal icons were drawn, none for Rayquaza")
 	var calls: int = 0
 	for message: String in messages:
 		if message.contains("fervent wish"):

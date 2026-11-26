@@ -99,6 +99,7 @@ func _fresh() -> TBattleScene:
 	root.add_child(container)
 	viewport = SubViewport.new()
 	viewport.size = Vector2i(640, 360)
+	viewport.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
 	container.add_child(viewport)
 	var scene: TBattleScene = packed.instantiate() as TBattleScene
 	viewport.add_child(scene)

@@ -4,7 +4,8 @@ extends Node2D
 ## `TBattleDynamaxEffect`). The node is added to the slot's layout as its last child and draws in
 ## front of every Pokémon; `setup` adds sibling layers behind the slots (the stage fade) and right
 ## behind the Pokémon. Everything is drawn in the layout's coordinates, so the battle camera moves
-## it with the stage. `speed` scales every duration, as in `TBattleEffects`.
+## it with the stage. `speed` scales every duration, as in `TBattleEffects`. The effect's own
+## lights are smooth gradients (linear filter); the copies of pixel art it shows stay sharp.
 
 signal finished
 
@@ -59,6 +60,7 @@ func _setup_base(target: TBattleSlot, play_speed: float) -> void:
 	slot = target
 	speed = play_speed if play_speed > 0.0 else 1.0
 	_space = get_parent() as Node2D
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_fade_layer = _sibling(&"EffectFade", _first_slot_index())
 	_fade_layer.draw.connect(_draw_fade)
 	_back = _sibling(&"EffectBack", slot.get_index())
@@ -70,6 +72,7 @@ func _setup_base(target: TBattleSlot, play_speed: float) -> void:
 func _sibling(layer_name: StringName, index: int) -> Node2D:
 	var layer: Node2D = Node2D.new()
 	layer.name = layer_name
+	layer.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_space.add_child(layer)
 	_space.move_child(layer, index)
 	_layers.append(layer)
@@ -203,7 +206,7 @@ func _sync_ghost(ghost: Sprite2D) -> ShaderMaterial:
 	ghost.flip_h = sprite.flip_h
 	ghost.region_enabled = sprite.region_enabled
 	ghost.region_rect = sprite.region_rect
-	ghost.texture_filter = sprite.texture_filter
+	ghost.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	ghost.global_transform = sprite.global_transform
 	var texture_size: Vector2 = sprite.texture.get_size()
 	var cell: Rect2 = Rect2()

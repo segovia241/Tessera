@@ -400,11 +400,17 @@ Ports of NoomEngine's `MegaEvolutionEffect`, `DynamaxEffect` and `MegaCutin`.
   `BATTLE_MSG_PRIMAL`. `_play_transition` is the shared part of both.
 - **Scenes per species**: `TBattleEffects.species_scenes` maps a base species id to its own
   transition, used for its Mega Evolution or Primal Reversion instead of `mega_scene`:
-  `primal_kyogre_effect.tscn` (blues, α), `primal_groudon_effect.tscn` (reds, ω) and
-  `mega_rayquaza_effect.tscn` (greens and gold, δ). They are `TBattleMegaEffect` with other
-  colours and a `symbol`, a character drawn with `symbol_font` (the fallback font when empty) over
-  the Pokémon when the light bursts. The colours and symbols are a Tessera choice: the games play
-  Omega Ruby / Alpha Sapphire's 3D sequences, which are not reproduced.
+  `primal_kyogre_effect.tscn` (blues), `primal_groudon_effect.tscn` (reds) and
+  `mega_rayquaza_effect.tscn` (greens and gold). They are `TBattleMegaEffect` with other colours.
+  The primal ones also show their icon over the Pokémon when the light bursts (`symbol_texture`:
+  `icon_primal_kyogre.png` and `icon_primal_groudon.png`, Essentials' battle icons, cut to their
+  used pixels); Rayquaza has none. A scene can show a character instead (`symbol`, drawn with
+  `symbol_font`). The colours are a Tessera choice: the games play Omega Ruby / Alpha Sapphire's
+  3D sequences, which are not reproduced.
+- **Filtering**: the slot's `Sprite` sets `texture_filter` to nearest, so species pixel art stays
+  sharp in any viewport (a `SubViewport` filters linearly unless told otherwise, whatever the
+  project setting says). The effects set linear on themselves and their layers for their gradient
+  lights, and nearest on what is pixel art (the sprite copy, the Ball, the icon).
 - **Dynamax** (`-start|...|Dynamax[|Gmax]`): the trainer's lines (own side: `dynamax_cutin_scene`
   and `dynamax_call_keys`, or `gigantamax_call_keys`), `TBattleEffects.dynamax(slot, true, ...)`
   (`begin`: darken, recall into the Ball, charge; `burst(grow)`: the slot gets `dynamax_scale`,

@@ -12,6 +12,7 @@ sprite = NodePath("Sprite")
 shadow = NodePath("Sprite/Shadow")
 
 [node name="Sprite" type="Sprite2D" parent="." node_paths=PackedStringArray("shadow")]
+texture_filter = 1
 texture = ExtResource("2_placeholde")
 centered = false
 offset = Vector2(-48, -96)

@@ -8,7 +8,8 @@ extends TBattleMechanicEffect
 ##      the Mega form) is called under the light, then a flash, a shockwave and rays outwards.
 ##   3. `restore()`: the light comes back and the effect frees itself.
 ## The same script plays Primal Reversion and Mega Rayquaza from their own scenes: other colours
-## and a `symbol` (alpha, omega, delta) that shines over the Pokémon when the light bursts.
+## and a symbol that shines over the Pokémon when the light bursts: an icon (`symbol_texture`, the
+## primal icons) or a character (`symbol`, Rayquaza's delta).
 
 @export_group("Wrap")
 @export var charge_time: float = 2.4
@@ -38,7 +39,9 @@ extends TBattleMechanicEffect
 @export var flash_color: Color = Color(1.0, 1.0, 1.0)
 
 @export_group("Symbol")
-## A character drawn over the Pokémon when the light bursts (empty: none).
+## An icon shown over the Pokémon when the light bursts, cut to its used pixels and kept sharp.
+@export var symbol_texture: Texture2D
+## A character drawn instead when there is no icon (empty: none).
 @export var symbol: String = ""
 @export var symbol_font: Font
 @export var symbol_color: Color = Color(1.0, 1.0, 1.0)
@@ -62,6 +65,8 @@ var _tint: float = 0.0
 var _outline: float = 0.0
 var _symbol: float = 0.0
 var _symbol_grow: float = 0.0
+var _symbol_sprite: Sprite2D = null
+var _symbol_halo: Sprite2D = null
 var _ghost: Sprite2D = null
 var _orb: Sprite2D = null
 var _orb_halo: Sprite2D = null
@@ -144,13 +149,19 @@ func envelop(swap: Callable) -> void:
 	burst.tween_property(self, "_tint", 0.0, reveal)
 	burst.tween_property(self, "_outline", 0.0, reveal * 1.3)
 	burst.tween_method(white, 1.0, 0.0, reveal)
-	if not symbol.is_empty():
+	if has_symbol():
+		_make_symbol_sprite()
 		var shown: float = maxf(0.2, symbol_time)
 		burst.tween_property(self, "_symbol", 1.0, shown * 0.2)
 		burst.tween_property(self, "_symbol_grow", 1.0, shown).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 		burst.tween_property(self, "_symbol", 0.0, shown * 0.35).set_delay(shown * 0.65)
 	await burst.finished
 	_symbol = 0.0
+	if _symbol_sprite != null:
+		_symbol_sprite.queue_free()
+		_symbol_halo.queue_free()
+		_symbol_sprite = null
+		_symbol_halo = null
 	set_silhouette(0.0, Color.WHITE)
 	_ghost.visible = false
 	_comet_time = -1.0
@@ -189,6 +200,8 @@ func _process(delta: float) -> void:
 			material.set_shader_parameter(&"glow", outline_color)
 			material.set_shader_parameter(&"amount", _outline)
 			material.set_shader_parameter(&"width", outline_width)
+	if _symbol_sprite != null:
+		_place_symbol_sprite()
 	_redraw()
 
 
@@ -224,12 +237,48 @@ func _draw_layer(layer: Node2D, front: bool) -> void:
 		layer.draw_arc(center, radius * 0.8, 0.0, TAU, 72, Color(1.0, 1.0, 1.0, (1.0 - _shock) * 0.8), 6.0 * (1.0 - _shock) + 1.0, true)
 	if _flash > 0.0:
 		layer.draw_rect(Rect2(center - Vector2(4000.0, 4000.0), Vector2(8000.0, 8000.0)), Color(flash_color.r, flash_color.g, flash_color.b, _flash * 0.85))
-	if _symbol > 0.0:
+	if _symbol > 0.0 and symbol_texture == null:
 		_draw_symbol(layer, center, size)
+
+
+func has_symbol() -> bool:
+	return symbol_texture != null or not symbol.is_empty()
 
 
 func symbol_shown() -> bool:
 	return _symbol > 0.0
+
+
+func _make_symbol_sprite() -> void:
+	if symbol_texture == null:
+		return
+	var icon: AtlasTexture = AtlasTexture.new()
+	icon.atlas = symbol_texture
+	var image: Image = symbol_texture.get_image()
+	var used: Rect2i = image.get_used_rect() if image != null else Rect2i()
+	icon.region = Rect2(used) if used.size.x > 0 and used.size.y > 0 else Rect2(Vector2.ZERO, symbol_texture.get_size())
+	_symbol_halo = Sprite2D.new()
+	_symbol_halo.texture = radial_texture(PackedFloat32Array([0.0, 0.35, 1.0]), PackedFloat32Array([1.0, 0.75, 0.0]), 128)
+	_symbol_halo.material = additive()
+	_symbol_halo.modulate = Color(symbol_glow.r, symbol_glow.g, symbol_glow.b, 0.0)
+	add_child(_symbol_halo)
+	_symbol_sprite = Sprite2D.new()
+	_symbol_sprite.texture = icon
+	_symbol_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_symbol_sprite.modulate.a = 0.0
+	add_child(_symbol_sprite)
+
+
+func _place_symbol_sprite() -> void:
+	var center: Vector2 = box.get_center()
+	var height: float = maxf(box.size.x, box.size.y) * symbol_size * (0.7 + 0.3 * _symbol_grow)
+	var factor: float = height / maxf(1.0, _symbol_sprite.texture.get_height())
+	_symbol_sprite.position = center
+	_symbol_sprite.scale = Vector2(factor, factor)
+	_symbol_sprite.modulate.a = _symbol
+	_symbol_halo.position = center
+	_symbol_halo.scale = Vector2.ONE * height * 2.2 / 128.0
+	_symbol_halo.modulate.a = _symbol * 0.8
 
 
 func _draw_symbol(layer: Node2D, center: Vector2, size: float) -> void:
