@@ -104,4 +104,5 @@ func _frames(count: int) -> void:
 
 func _shot(name: String) -> void:
 	await _frames(12)
+	RenderingServer.force_draw()
 	root.get_texture().get_image().save_png(out_dir.path_join(name + ".png"))
