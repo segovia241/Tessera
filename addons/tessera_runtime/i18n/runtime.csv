@@ -245,3 +245,6 @@ DEBUG_TITLE_SCREEN,Back to the title,Volver al título
 DEBUG_FULLSCREEN,Fullscreen,Pantalla completa
 DEBUG_FPS,Show FPS,Mostrar FPS
 DEBUG_FPS_VALUE,{fps} FPS,{fps} FPS
+MESSAGE_YES,Yes,Sí
+MESSAGE_NO,No,No
+MESSAGE_PLAYER_NAME,Player,Jugador

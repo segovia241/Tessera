@@ -1,0 +1,91 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/message/t_message_screen.gd" id="1"]
+[ext_resource type="Script" path="res://addons/tessera_runtime/message/t_message_frame.gd" id="2"]
+[ext_resource type="Script" path="res://addons/tessera_runtime/message/t_message_text.gd" id="3"]
+[ext_resource type="PackedScene" path="res://addons/tessera_runtime/message/message_choice.tscn" id="4"]
+
+[node name="MessageScreen" type="Control" node_paths=PackedStringArray("frame", "text", "arrow", "choice_frame", "choice_list", "advance_player", "cursor_player", "select_player", "letter_player")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 640.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+opaque = false
+close_on_cancel = false
+frame = NodePath("Frame")
+text = NodePath("Frame/Text")
+arrow = NodePath("Arrow")
+choice_frame = NodePath("ChoiceFrame")
+choice_list = NodePath("ChoiceFrame/ChoiceList")
+choice_scene = ExtResource("4")
+advance_player = NodePath("AdvanceSound")
+cursor_player = NodePath("CursorSound")
+select_player = NodePath("SelectSound")
+letter_player = NodePath("LetterSound")
+
+[node name="Frame" type="Container" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -96.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("2")
+pixel_scale = 2
+
+[node name="Text" type="Control" parent="Frame"]
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("3")
+
+[node name="Arrow" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 592.0
+offset_top = 312.0
+offset_right = 608.0
+offset_bottom = 344.0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="ChoiceFrame" type="Container" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -48.0
+offset_top = -96.0
+offset_right = -48.0
+offset_bottom = -96.0
+grow_horizontal = 0
+grow_vertical = 0
+script = ExtResource("2")
+pixel_scale = 2
+
+[node name="ChoiceList" type="VBoxContainer" parent="ChoiceFrame"]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="AdvanceSound" type="AudioStreamPlayer" parent="."]
+bus = &"UI"
+
+[node name="CursorSound" type="AudioStreamPlayer" parent="."]
+bus = &"UI"
+
+[node name="SelectSound" type="AudioStreamPlayer" parent="."]
+bus = &"UI"
+
+[node name="LetterSound" type="AudioStreamPlayer" parent="."]
+bus = &"UI"
