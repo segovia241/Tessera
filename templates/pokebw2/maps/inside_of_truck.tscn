@@ -32,13 +32,13 @@ data = {
 [sub_resource type="ImageTexture" id="ImageTexture_ok36u"]
 image = SubResource("Image_ibosa")
 
-[node name="InsideOfTruck" type="Node2D" unique_id=964010319]
+[node name="InsideOfTruck" type="Node2D" unique_id=1596123026]
 script = ExtResource("1_ilmic")
 properties = SubResource("Resource_7pw4a")
 camera_zoom = 2
 camera_margin = 12
 
-[node name="Border" type="Sprite2D" parent="." unique_id=1211544848]
+[node name="Border" type="Sprite2D" parent="." unique_id=22819587]
 z_index = -1
 texture_repeat = 2
 position = Vector2(-192, -192)
@@ -47,103 +47,103 @@ centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 464, 464)
 
-[node name="Ground" type="TileMapLayer" parent="." unique_id=1360596250]
+[node name="Ground" type="TileMapLayer" parent="." unique_id=304023319]
 tile_map_data = PackedByteArray("AAAAAAAAAAABAEAAAAABAAAAAAACAEAAAAACAAAAAAADAEAAAAADAAAAAAAEAEAAAAAEAAAAAAAFAEAAAAAAAAEAAAABAEEAAAABAAEAAAACAEEAAAACAAEAAAADAEEAAAADAAEAAAAEAEEAAAAEAAEAAAAAAEEAAAAAAAIAAAABAEIAAAABAAIAAAACAEIAAAACAAIAAAADAEIAAAADAAIAAAAEAEIAAAAEAAIAAAAAAEIAAAAAAAMAAAABAEMAAAABAAMAAAACAEMAAAACAAMAAAADAEMAAAADAAMAAAAEAEMAAAAEAAMAAAAAAEMAAAAAAAQAAAABAEQAAAABAAQAAAACAEQAAAACAAQAAAADAEQAAAADAAQAAAAEAEQAAAAEAAQAAAAAAEQAAAA=")
 tile_set = ExtResource("4_ibosa")
 
-[node name="Cover" type="TileMapLayer" parent="." unique_id=224933338]
+[node name="Cover" type="TileMapLayer" parent="." unique_id=1634094068]
 tile_set = ExtResource("4_ibosa")
 
-[node name="Over" type="TileMapLayer" parent="." unique_id=1454476883]
+[node name="Over" type="TileMapLayer" parent="." unique_id=497132990]
 z_index = 1
 tile_map_data = PackedByteArray("AAABAAIAAQACAEIAAAACAAIAAQADAEIAAAADAAMAAQAEAEMAAAA=")
 tile_set = ExtResource("4_ibosa")
 
-[node name="Collision" type="TileMapLayer" parent="." unique_id=1206021616]
+[node name="Collision" type="TileMapLayer" parent="." unique_id=2076032721]
 tile_map_data = PackedByteArray("AAAAAAAAAAAAAAEAAAABAAAAAAAAAAEAAAACAAAAAAAAAAEAAAADAAAAAAAAAAEAAAAEAAAAAAAAAAEAAAAAAAEAAAAAAAEAAAABAAEAAAADAAAAAAACAAEAAAADAAAAAAADAAEAAAADAAAAAAAEAAEAAAAAAAAAAAAAAAIAAAAAAAEAAAABAAIAAAADAAAAAAACAAIAAAADAAAAAAADAAIAAAADAAAAAAAEAAIAAAAAAAAAAAAAAAMAAAAAAAEAAAABAAMAAAAAAAEAAAACAAMAAAAAAAEAAAADAAMAAAADAAAAAAAEAAMAAAAAAAAAAAAAAAQAAAAAAAEAAAABAAQAAAAAAAEAAAACAAQAAAAAAAEAAAADAAQAAAAAAAEAAAAEAAQAAAAAAAEAAAA=")
 tile_set = ExtResource("5_6wwaa")
 
-[node name="Player" type="Node2D" parent="." unique_id=1369664255]
-position = Vector2(40, 48)
+[node name="Player" type="Node2D" parent="." unique_id=557661654]
+position = Vector2(56, 48)
 script = ExtResource("6_dxnyk")
 sheet = ExtResource("7_rb5ta")
 facing = 4
 
-[node name="MovingBox" type="Node2D" parent="." unique_id=47431243]
+[node name="MovingBox" type="Node2D" parent="." unique_id=1213361313]
 position = Vector2(8, 16)
 script = ExtResource("8_4ohqk")
 sheet = ExtResource("9_7tx6b")
 turns_to_talker = false
 walk_area = Vector2i(0, 0)
 
-[node name="MovingBox2" type="Node2D" parent="." unique_id=1448805448]
+[node name="MovingBox2" type="Node2D" parent="." unique_id=277409820]
 position = Vector2(8, 64)
 script = ExtResource("8_4ohqk")
 sheet = ExtResource("9_7tx6b")
 turns_to_talker = false
 walk_area = Vector2i(0, 0)
 
-[node name="MovingBox3" type="Node2D" parent="." unique_id=1498439649]
+[node name="MovingBox3" type="Node2D" parent="." unique_id=15652131]
 position = Vector2(40, 64)
 script = ExtResource("8_4ohqk")
 sheet = ExtResource("9_7tx6b")
 turns_to_talker = false
 walk_area = Vector2i(0, 0)
 
-[node name="Sign1" type="Node2D" parent="." unique_id=1014823088]
+[node name="Sign1" type="Node2D" parent="." unique_id=1764962359]
 position = Vector2(24, 16)
 script = ExtResource("8_4ohqk")
 solid = false
 turns_to_talker = false
 
-[node name="Sign2" type="Node2D" parent="." unique_id=108320826]
+[node name="Sign2" type="Node2D" parent="." unique_id=9536367]
 position = Vector2(56, 80)
 script = ExtResource("8_4ohqk")
 solid = false
 turns_to_talker = false
 
-[node name="Sign3" type="Node2D" parent="." unique_id=928587036]
+[node name="Sign3" type="Node2D" parent="." unique_id=743108186]
 position = Vector2(40, 64)
 script = ExtResource("8_4ohqk")
 solid = false
 turns_to_talker = false
 
-[node name="Sign4" type="Node2D" parent="." unique_id=1110118461]
+[node name="Sign4" type="Node2D" parent="." unique_id=1873882108]
 position = Vector2(8, 32)
 script = ExtResource("8_4ohqk")
 solid = false
 turns_to_talker = false
 
-[node name="Sign5" type="Node2D" parent="." unique_id=1537272163]
+[node name="Sign5" type="Node2D" parent="." unique_id=1389097891]
 position = Vector2(8, 48)
 script = ExtResource("8_4ohqk")
 solid = false
 turns_to_talker = false
 
-[node name="warp_0" type="Node2D" parent="." unique_id=277023360]
+[node name="warp_0" type="Node2D" parent="." unique_id=1710371176]
 position = Vector2(72, 24)
 script = ExtResource("10_0mkka")
 target_map = "res://maps/littleroot_town.tscn"
 target_warp = &"TruckExit"
 arrival_facing = 4
 
-[node name="warp_1" type="Node2D" parent="." unique_id=858880478]
+[node name="warp_1" type="Node2D" parent="." unique_id=1313294391]
 position = Vector2(72, 40)
 script = ExtResource("10_0mkka")
 target_map = "res://maps/littleroot_town.tscn"
 target_warp = &"TruckExit"
 arrival_facing = 4
 
-[node name="warp_2" type="Node2D" parent="." unique_id=1077828980]
+[node name="warp_2" type="Node2D" parent="." unique_id=912089837]
 position = Vector2(72, 56)
 script = ExtResource("10_0mkka")
 target_map = "res://maps/littleroot_town.tscn"
 target_warp = &"TruckExit"
 arrival_facing = 4
 
-[node name="UI" type="CanvasLayer" parent="." unique_id=444768327]
+[node name="UI" type="CanvasLayer" parent="." unique_id=1905121014]
 
-[node name="TouchPad" type="Control" parent="UI" unique_id=864707078]
+[node name="TouchPad" type="Control" parent="UI" unique_id=1819467260]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -152,14 +152,14 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("11_vq4pr")
 
-[node name="Network" type="Node" parent="." unique_id=426695430]
+[node name="Network" type="Node" parent="." unique_id=967990933]
 process_physics_priority = -1
 script = ExtResource("12_jbkx2")
 shared_maps = PackedStringArray("res://maps/littleroot_town.tscn", "res://maps/petalburg_city.tscn", "res://maps/route_102.tscn", "res://maps/route_104.tscn", "res://maps/route_101.tscn", "res://maps/oldale_town.tscn", "res://maps/littleroot_town_brendans_house_1f.tscn", "res://maps/littleroot_town_brendans_house_2f.tscn", "res://maps/littleroot_town_professor_birchs_lab.tscn", "res://maps/oldale_town_mart.tscn")
 
-[node name="NameTags" type="Node" parent="." unique_id=1281753525]
+[node name="NameTags" type="Node" parent="." unique_id=395188758]
 script = ExtResource("13_280j6")
 
-[node name="Scripts" type="Node" parent="." unique_id=524164773]
+[node name="Scripts" type="Node" parent="." unique_id=798337942]
 script = ExtResource("14_1hdok")
 script_file = "res://maps/inside_of_truck.pks"

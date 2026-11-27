@@ -116,7 +116,7 @@ func _player_at(map: TesseraMap, cell: Vector2i, facing: int) -> void:
 
 func _truck() -> void:
 	var map: TesseraMap = _open("inside_of_truck")
-	_player_at(map, Vector2i(2, 2), TDir.RIGHT)
+	_player_at(map, Vector2i(3, 2), TDir.RIGHT)
 	for box_name: String in ["MovingBox", "MovingBox2", "MovingBox3"]:
 		var box: TesseraActor = map.get_node_or_null(box_name) as TesseraActor
 		if box != null:
@@ -131,7 +131,7 @@ func _truck() -> void:
 
 func _littleroot() -> void:
 	var map: TesseraMap = _open("littleroot_town")
-	_arrival(map, "TruckExit", Vector2i(3, 10), TDir.RIGHT)
+	_arrival(map, "TruckExit", Vector2i(3, 10), TDir.NONE)
 	var truck: TesseraActor = _actor(map, "MovingTruck", Vector2i(2, 10), "res://assets/emerald/objects/truck.png", "", 5,
 		"FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_TRUCK")
 	truck.turns_to_talker = false
@@ -146,8 +146,8 @@ func _house_1f() -> void:
 	_link(map, "warp_0", "littleroot_town", "warp_1", TDir.DOWN)
 	_link(map, "warp_1", "littleroot_town", "warp_1", TDir.DOWN)
 	_link(map, "warp_2", "littleroot_town_brendans_house_2f", "warp_0", TDir.DOWN)
-	_actor(map, "Mom", Vector2i(7, 6), CHARACTERS + "mom.png", "House1F_Mom", 1, "", TDir.RIGHT)
-	_trigger(map, "StayInside", Vector2i(8, 7), Vector2i(2, 1), "House1F_GoSeeRoom", "VAR_LITTLEROOT_INTRO_STATE", 4)
+	_actor(map, "Mom", Vector2i(9, 7), CHARACTERS + "mom.png", "House1F_Mom", 1, "", TDir.LEFT)
+	_trigger(map, "StayInside", Vector2i(8, 7), Vector2i(1, 1), "House1F_GoSeeRoom", "VAR_LITTLEROOT_INTRO_STATE", 4)
 	map.get_properties().show_place_name = false
 	_save(map, "littleroot_town_brendans_house_1f")
 

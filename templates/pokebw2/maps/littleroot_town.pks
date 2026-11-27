@@ -6,7 +6,7 @@ mapscripts LittlerootTown_MapScripts {
         VAR_LITTLEROOT_INTRO_STATE, 1 {
             lockall
             delay(15)
-            applymovement(OBJ_EVENT_ID_PLAYER, moves(jump_right, delay_16, delay_16, delay_16))
+            applymovement(OBJ_EVENT_ID_PLAYER, moves(face_right, jump_right, delay_16, delay_16, delay_16))
             waitmovement(0)
             addobject(LOCALID_MOM)
             applymovement(LOCALID_MOM, moves(walk_down))
@@ -25,7 +25,7 @@ mapscripts LittlerootTown_MapScripts {
             removeobject(LOCALID_MOM)
             removeobject(LOCALID_TRUCK)
             setvar(VAR_LITTLEROOT_INTRO_STATE, 3)
-            warpsilent(MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F, 8, 8)
+            warpsilent(MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F, 8, 7)
             releaseall
         }
     ]

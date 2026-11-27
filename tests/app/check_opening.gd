@@ -52,6 +52,15 @@ func _run() -> void:
 	await _until_message(600)
 	await _wait(30)
 	_shot("09_mom_tv")
+	for i: int in 2400:
+		var players: Array[TesseraPlayer] = (current_scene as TesseraMap).get_players() if current_scene is TesseraMap else []
+		if not players.is_empty() and players[0].actor != null and players[0].actor.cell == Vector2i(4, 5) and TMessage.is_open():
+			await _wait(20)
+			break
+		if TScript.get_var("VAR_LITTLEROOT_INTRO_STATE") >= 6:
+			break
+		await _wait(1, true)
+	_shot("09b_tv_after")
 	await _until_var(6, 2400, true)
 	print("OPENING state=", TScript.get_var("VAR_LITTLEROOT_INTRO_STATE"))
 	await _script("warp(MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB, warp_0)")
@@ -90,6 +99,19 @@ func _shot(shot_name: String) -> void:
 		return
 	_taken[shot_name] = true
 	root.get_texture().get_image().save_png(_out.path_join(shot_name + ".png"))
+	var where: PackedStringArray = PackedStringArray()
+	var map: TesseraMap = current_scene as TesseraMap
+	if map != null:
+		for node: Node in map.find_children("*", "TesseraActor", true, false):
+			var actor: TesseraActor = node as TesseraActor
+			if actor.actor != null and actor.visible:
+				where.append("%s%s" % [actor.name, actor.actor.cell])
+	print("CELLS ", shot_name, " ", _map_name(), " ", " ".join(where))
+	if map != null:
+		var players: Array[TesseraPlayer] = map.get_players()
+		if not players.is_empty():
+			var screen_at: Vector2 = players[0].get_global_transform_with_canvas().origin
+			print("XFORM ", shot_name, " ", players[0].actor.cell.x, " ", players[0].actor.cell.y, " ", screen_at.x, " ", screen_at.y, " ", players[0].get_global_transform_with_canvas().get_scale().x, " ", root.get_visible_rect().size.x)
 
 
 func _wait(frames: int, answer: bool = false) -> void:
