@@ -30,6 +30,7 @@ const SHAPES: PackedStringArray = ["Head", "Serpentine", "Finned", "HeadArms", "
 const DEX_LANGUAGES: PackedStringArray = ["en", "es"]
 ## Where a project keeps its battle dex's species (its own copy of the module).
 const PROJECT_DEX: String = "addons/tessera_pokebw2/battle/showdown/dex_data/species"
+const INDEX_CACHE: String = "user://species_index_cache.json"
 const DEFAULT_OVERWORLD: String = "res://addons/tessera_pokebw2/art/pokemon/overworld"
 const CRY_EXTENSIONS: PackedStringArray = ["ogg", "wav", "mp3"]
 const IMAGE_EXTENSIONS: PackedStringArray = ["png", "gif", "webp", "jpg", "jpeg"]
@@ -437,8 +438,9 @@ static func load_audio(file: String) -> AudioStream:
 ## (`addons/tessera_pokebw2/battle/showdown/dex_data/species/*.tres` in the project, else
 ## Tessera's): [{name, num, forms: [{name, forme, gender}]}], by National Dex number. Species a game
 ## adds to its dex show up here, in the editor's list and in the bulk import folders. Only the
-## `[resource]` lines each needs are read, so the 1500 files take a moment, and the result is kept
-## until the folder's file count changes.
+## `[resource]` fields each needs are read (half a second for 1500 files), and the result is kept in
+## memory and in `INDEX_CACHE` until species are added or removed (the folder's file count and
+## modification time).
 static func species_index(project_dir: String = "") -> Array:
 	var dir: String = ""
 	if not project_dir.is_empty():
@@ -446,9 +448,15 @@ static func species_index(project_dir: String = "") -> Array:
 	if dir.is_empty() or not DirAccess.dir_exists_absolute(dir):
 		dir = ProjectSettings.globalize_path(BattleDex.DEX_DIR.path_join("species"))
 	var files: PackedStringArray = DirAccess.get_files_at(dir)
+	var stamp: String = "%d:%d" % [files.size(), FileAccess.get_modified_time(dir)]
 	var cached: Dictionary = _index_cache.get(dir, {})
-	if int(cached.get("count", -1)) == files.size():
+	if cached.get("stamp") == stamp:
 		return cached["index"] as Array
+	var on_disk: Dictionary = _read_json(INDEX_CACHE)
+	var saved: Dictionary = on_disk.get(dir, {}) as Dictionary if on_disk.get(dir) is Dictionary else {}
+	if saved.get("stamp") == stamp and saved.get("index") is Array:
+		_index_cache[dir] = saved
+		return saved["index"] as Array
 	var by_name: Dictionary[String, Dictionary] = {}
 	for file: String in files:
 		if file.get_extension() != "tres":
@@ -480,7 +488,12 @@ static func species_index(project_dir: String = "") -> Array:
 				forms.append(_form_of(by_name[form_name]))
 				claimed[form_name] = true
 		index.append({"name": base["name"], "num": base["num"], "forms": forms})
-	_index_cache[dir] = {"count": files.size(), "index": index}
+	_index_cache[dir] = {"stamp": stamp, "index": index}
+	on_disk[dir] = _index_cache[dir]
+	var out: FileAccess = FileAccess.open(INDEX_CACHE, FileAccess.WRITE)
+	if out != null:
+		out.store_string(JSON.stringify(on_disk))
+		out.close()
 	return index
 
 
@@ -497,26 +510,25 @@ static func _species_fields(path: String) -> Dictionary:
 	var at: int = text.rfind("[resource]")
 	if at < 0:
 		return {}
+	if _field_pattern == null:
+		_field_pattern = RegEx.create_from_string("(?m)^(name|num|base_species|forme|gender|can_gigantamax|other_formes) = (.*)$")
 	var out: Dictionary = {}
-	for line: String in text.substr(at).split("\n"):
-		var cut: int = line.find(" = ")
-		if cut <= 0:
-			continue
-		var key: String = line.substr(0, cut)
-		var value: String = line.substr(cut + 3).strip_edges()
-		match key:
-			"name", "base_species", "forme", "gender", "can_gigantamax":
-				out[key] = value.trim_prefix("\"").trim_suffix("\"")
-			"num":
-				out[key] = value.to_int()
-			"other_formes":
-				var names: PackedStringArray = PackedStringArray()
-				for part: String in value.trim_prefix("PackedStringArray(").trim_suffix(")").split(","):
-					var item: String = part.strip_edges().trim_prefix("\"").trim_suffix("\"")
-					if not item.is_empty():
-						names.append(item)
-				out[key] = names
+	for found: RegExMatch in _field_pattern.search_all(text, at):
+		var key: String = found.get_string(1)
+		var value: String = found.get_string(2).strip_edges()
+		if key == "num":
+			out[key] = value.to_int()
+		elif key == "other_formes":
+			var names: PackedStringArray = PackedStringArray()
+			for part: String in value.trim_prefix("PackedStringArray(").trim_suffix(")").split(",", false):
+				names.append(part.strip_edges().trim_prefix("\"").trim_suffix("\""))
+			out[key] = names
+		else:
+			out[key] = value.trim_prefix("\"").trim_suffix("\"")
 	return out
+
+
+static var _field_pattern: RegEx = null
 
 
 static func _same_layout(a: Dictionary, b: Dictionary) -> bool:

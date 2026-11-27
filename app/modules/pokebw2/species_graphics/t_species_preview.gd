@@ -23,9 +23,13 @@ var native_size: bool = false
 var native_scale: int = 1
 var time: float = 0.0
 
+var _checker: ImageTexture = null
+var _shown_frame: int = -1
+
 
 func _init() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	clip_contents = true
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
@@ -34,6 +38,7 @@ func _init() -> void:
 func show_art(image: Image, meta: Dictionary, p_kind: Kind) -> void:
 	kind = p_kind
 	time = 0.0
+	_shown_frame = -1
 	texture = ImageTexture.create_from_image(image) if image != null and not image.is_empty() else null
 	sheet = null
 	if texture != null and kind == Kind.ANIMATED:
@@ -56,10 +61,26 @@ func has_art() -> bool:
 	return texture != null
 
 
+## Redraws only when the frame on screen changes, so idle previews cost nothing.
 func _process(delta: float) -> void:
-	if playing and texture != null:
-		time += delta
+	if not playing or texture == null or not is_visible_in_tree():
+		return
+	time += delta
+	var frame: int = _frame_key()
+	if frame != _shown_frame:
+		_shown_frame = frame
 		queue_redraw()
+
+
+func _frame_key() -> int:
+	match kind:
+		Kind.ANIMATED:
+			return sheet.frame_at(time) if sheet != null else 0
+		Kind.ICON:
+			return int(time * 60.0 / ICON_FRAME_TICKS) % 2
+		Kind.OVERWORLD:
+			return int(time * 60.0 / WALK_FRAME_TICKS) % 2
+	return 0
 
 
 func _draw() -> void:
@@ -79,18 +100,22 @@ func _draw() -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_THEME_CHANGED:
+		_checker = null
 		queue_redraw()
 
 
-## The checkerboard behind the sprite, in the theme's sunken and raised surface colours.
+## The checkerboard behind the sprite, in the theme's sunken and raised surface colours: one
+## tiled texture of two by two cells, made again when the theme changes.
 func _draw_checker() -> void:
-	var light: Color = get_theme_color(&"surface_2", TTokens.COLORS_TYPE)
-	var dark: Color = get_theme_color(&"sunken", TTokens.COLORS_TYPE)
-	var columns: int = ceili(size.x / CHECKER)
-	var rows: int = ceili(size.y / CHECKER)
-	for y: int in rows:
-		for x: int in columns:
-			draw_rect(Rect2(x * CHECKER, y * CHECKER, CHECKER, CHECKER), light if (x + y) % 2 == 0 else dark)
+	if _checker == null:
+		var light: Color = get_theme_color(&"surface_2", TTokens.COLORS_TYPE)
+		var dark: Color = get_theme_color(&"sunken", TTokens.COLORS_TYPE)
+		var image: Image = Image.create_empty(CHECKER * 2, CHECKER * 2, false, Image.FORMAT_RGBA8)
+		image.fill(light)
+		image.fill_rect(Rect2i(CHECKER, 0, CHECKER, CHECKER), dark)
+		image.fill_rect(Rect2i(0, CHECKER, CHECKER, CHECKER), dark)
+		_checker = ImageTexture.create_from_image(image)
+	draw_texture_rect(_checker, Rect2(Vector2.ZERO, size), true)
 
 
 func _draw_animated() -> void:

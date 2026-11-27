@@ -50,7 +50,8 @@ func decode(bytes: PackedByteArray) -> bool:
 	if width <= 0 or height <= 0:
 		error = "empty canvas"
 		return false
-	var canvas: Image = Image.create_empty(width, height, false, Image.FORMAT_RGBA8)
+	var canvas: PackedByteArray = PackedByteArray()
+	canvas.resize(width * height * 4)
 	var delay: int = 0
 	var transparent: int = -1
 	var disposal: int = 0
@@ -87,15 +88,15 @@ func decode(bytes: PackedByteArray) -> bool:
 		var indices: PackedByteArray = _lzw(min_code, _read_blocks(), w * h)
 		if image_packed & 0x40:
 			indices = _deinterlace(indices, w, h)
-		var before: Image = canvas.duplicate() as Image if disposal == DISPOSE_PREVIOUS else null
+		var before: PackedByteArray = canvas.duplicate() if disposal == DISPOSE_PREVIOUS else PackedByteArray()
 		_draw(canvas, indices, palette, transparent, Rect2i(left, top, w, h))
 		var frame: Frame = Frame.new()
-		frame.image = canvas.duplicate() as Image
+		frame.image = Image.create_from_data(width, height, false, Image.FORMAT_RGBA8, canvas)
 		frame.delay_cs = delay
 		frames.append(frame)
 		if disposal == DISPOSE_BACKGROUND:
-			canvas.fill_rect(Rect2i(left, top, w, h).intersection(Rect2i(0, 0, width, height)), Color(0, 0, 0, 0))
-		elif disposal == DISPOSE_PREVIOUS and before != null:
+			_clear(canvas, Rect2i(left, top, w, h).intersection(Rect2i(0, 0, width, height)))
+		elif disposal == DISPOSE_PREVIOUS and not before.is_empty():
 			canvas = before
 		delay = 0
 		transparent = -1
@@ -106,21 +107,40 @@ func decode(bytes: PackedByteArray) -> bool:
 	return true
 
 
-func _draw(canvas: Image, indices: PackedByteArray, palette: PackedByteArray, transparent: int, rect: Rect2i) -> void:
+## Paints a frame's palette indices onto the RGBA canvas bytes (transparent indices leave it as is).
+func _draw(canvas: PackedByteArray, indices: PackedByteArray, palette: PackedByteArray, transparent: int, rect: Rect2i) -> void:
 	var colors: int = palette.size() / 3
+	var count: int = indices.size()
 	for y: int in rect.size.y:
 		var cy: int = rect.position.y + y
 		if cy < 0 or cy >= height:
 			continue
-		for x: int in rect.size.x:
-			var cx: int = rect.position.x + x
-			var i: int = y * rect.size.x + x
-			if cx < 0 or cx >= width or i >= indices.size():
-				continue
+		var row: int = y * rect.size.x
+		var x_from: int = maxi(0, -rect.position.x)
+		var x_to: int = mini(rect.size.x, width - rect.position.x)
+		for x: int in range(x_from, x_to):
+			var i: int = row + x
+			if i >= count:
+				return
 			var index: int = indices[i]
 			if index == transparent or index >= colors:
 				continue
-			canvas.set_pixel(cx, cy, Color8(palette[index * 3], palette[index * 3 + 1], palette[index * 3 + 2], 255))
+			var at: int = (cy * width + rect.position.x + x) * 4
+			var p: int = index * 3
+			canvas[at] = palette[p]
+			canvas[at + 1] = palette[p + 1]
+			canvas[at + 2] = palette[p + 2]
+			canvas[at + 3] = 255
+
+
+func _clear(canvas: PackedByteArray, rect: Rect2i) -> void:
+	for y: int in range(rect.position.y, rect.end.y):
+		for x: int in range(rect.position.x, rect.end.x):
+			var at: int = (y * width + x) * 4
+			canvas[at] = 0
+			canvas[at + 1] = 0
+			canvas[at + 2] = 0
+			canvas[at + 3] = 0
 
 
 func _lzw(min_code: int, stream: PackedByteArray, expected: int) -> PackedByteArray:

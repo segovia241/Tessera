@@ -12,6 +12,7 @@ func run() -> void:
 	_test_import()
 	_test_own_json()
 	_test_project_species()
+	await _test_background()
 	TProjectService.delete_dir(base)
 
 
@@ -135,3 +136,28 @@ func _test_project_species() -> void:
 	check_eq(report.imported, 1, "import: a new species' form")
 	check(FileAccess.file_exists(project.path_join("assets/bw2/pokemon/animated/voltrixstorm/front.png")), "import: saved under its id")
 	check(TSpeciesArt.species_index("").size() >= 1000, "without a project dex: Tessera's species")
+
+
+func _test_background() -> void:
+	var filled: String = base.path_join("many")
+	var source: String = ProjectSettings.globalize_path(TSpeciesBulk.EXAMPLE_DIR).path_join("0025 Pikachu")
+	var names: Array[String] = ["Bulbasaur", "Charmander", "Squirtle", "Eevee", "Snorlax", "Lucario", "Garchomp", "Zorua"]
+	for species_name: String in names:
+		var folder: String = filled.path_join(TSpeciesBulk.folder_name(1, species_name))
+		DirAccess.make_dir_recursive_absolute(folder)
+		for file: String in DirAccess.get_files_at(source):
+			DirAccess.copy_absolute(source.path_join(file), folder.path_join(file))
+	var project: String = base.path_join("many_project")
+	var items: Array[TSpeciesBulk.Item] = TSpeciesBulk.scan(filled)
+	var job: TSpeciesBulk.Job = TSpeciesBulk.Job.new(project, items)
+	job.start()
+	var deadline: int = Time.get_ticks_msec() + 60000
+	while not job.done() and Time.get_ticks_msec() < deadline:
+		await process_frame
+	check(job.done(), "background: finished")
+	check_eq(job.report.imported, names.size() * 10, "background: every file of every form")
+	check_eq(job.report.species, names.size(), "background: every form")
+	check(job.report.skipped.is_empty(), "background: nothing skipped (%s)" % str(job.report.skipped.slice(0, 2)))
+	check_eq(job.progress(), job.total, "background: progress reaches the total")
+	var art: TSpeciesArt = TSpeciesArt.new(project, "Lucario")
+	check(FileAccess.file_exists(art.project_path(TSpeciesArt.Slot.FRONT, true, false)) and int(TSpeciesSheets.read_meta(art.project_path(TSpeciesArt.Slot.FRONT, false, false)).get("frame_count", 0)) > 1, "background: files and timelines written")

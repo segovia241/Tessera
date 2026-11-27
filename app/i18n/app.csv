@@ -255,3 +255,4 @@ APP_SPECIES_ART_BULK_SKIPPED,{count} files skipped,{count} archivos omitidos
 APP_SPECIES_ART_BULK_UNKNOWN_FORM,the folder is not a form,la carpeta no es una forma
 APP_SPECIES_ART_BULK_UNKNOWN_NAME,the file name is not one of the README's,el nombre no es uno de los del README
 APP_SPECIES_ART_ERROR_TIMELINE,its JSON does not fit the image,su JSON no encaja con la imagen
+APP_SPECIES_ART_BULK_PROGRESS,Importing… {done} / {total},Importando… {done} / {total}

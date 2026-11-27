@@ -51,7 +51,7 @@ rest; a form without its own entry uses its base species'. Saving writes the pro
    `icon`, `overworld`, `footprint` and `cry`. Examples: `front.gif`, `back_shiny@80x80.png`,
    `front@80x80@4.png`, `icon.png`, `overworld_shiny.png`, `cry.ogg`.
 3. **Import a filled folder**: Tessera says how many files it found, imports them into the project
-   (replacing what is there) and lists what it skipped and why (unknown folder or name, an image
+   (replacing what is there) in the background, several forms at once, with a progress bar and lists what it skipped and why (unknown folder or name, an image
    that does not fit its kind, a variant whose frames differ from the others of its sprite).
 
 Tessera writes the timeline JSON of front and back sprites itself. A `front.json` / `back.json`

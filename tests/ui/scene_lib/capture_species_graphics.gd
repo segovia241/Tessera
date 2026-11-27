@@ -62,6 +62,18 @@ func _run() -> void:
 	screen.select_species("Pikachu")
 	await _frames(30)
 	await _shot("07_bulk_imported")
+	var many: String = base.path_join("many")
+	var source: String = filled.path_join("0025 Pikachu")
+	for i: int in 30:
+		var folder: String = many.path_join(TSpeciesBulk.folder_name(1, str((screen.index[i] as Dictionary)["name"])))
+		DirAccess.make_dir_recursive_absolute(folder)
+		for file: String in DirAccess.get_files_at(source):
+			DirAccess.copy_absolute(source.path_join(file), folder.path_join(file))
+	screen.bulk_import_in_background(TSpeciesBulk.scan(many))
+	await _frames(20)
+	await _shot("08_bulk_progress")
+	while screen.progress_bar != null:
+		await process_frame
 	TProjectService.delete_dir(base)
 	quit()
 

@@ -63,6 +63,8 @@ var dex_color: OptionButton
 var dex_shape: OptionButton
 var pending_dex: Dictionary[String, Dictionary] = {}
 var language: String = "en"
+var progress_bar: ProgressBar = null
+var progress_label: Label = null
 var cry_card: TCard
 var cry_status: Label
 var cry_play: Button
@@ -193,12 +195,50 @@ func ask_bulk_import(root: String) -> void:
 		_say(tr("APP_SPECIES_ART_BULK_EMPTY"), true)
 		return
 	var d: TConfirmDialog = TConfirmDialog.ask(self, tr("APP_SPECIES_ART_BULK_IMPORT"), tr("APP_SPECIES_ART_BULK_CONFIRM").format({"count": usable}), tr("APP_SPECIES_ART_BULK_IMPORT"))
-	d.confirmed.connect(func() -> void: bulk_import(items))
+	d.confirmed.connect(func() -> void: bulk_import_in_background(items))
 
 
-## Imports scanned files into the project and shows what was skipped.
+## Imports scanned files on the worker threads, showing the progress, then the result.
+func bulk_import_in_background(items: Array[TSpeciesBulk.Item]) -> TSpeciesBulk.Report:
+	var job: TSpeciesBulk.Job = TSpeciesBulk.Job.new(project_path, items)
+	var dialog: TDialog = TDialog.new()
+	dialog.title = "APP_SPECIES_ART_BULK"
+	dialog.dismissable = false
+	progress_bar = ProgressBar.new()
+	progress_bar.max_value = maxi(1, job.total)
+	progress_bar.custom_minimum_size = Vector2(360, 0)
+	dialog.content.add_child(progress_bar)
+	progress_label = TUi.label("", TTokens.SECONDARY_TEXT)
+	progress_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	dialog.content.add_child(progress_label)
+	dialog.open(self)
+	job.start()
+	while not job.done():
+		_show_progress(job.progress(), job.total)
+		await get_tree().process_frame
+	_show_progress(job.total, job.total)
+	dialog.close()
+	progress_bar = null
+	progress_label = null
+	_show_report(job.report)
+	return job.report
+
+
+func _show_progress(finished: int, total: int) -> void:
+	if progress_bar == null:
+		return
+	progress_bar.value = finished
+	progress_label.text = tr("APP_SPECIES_ART_BULK_PROGRESS").format({"done": finished, "total": total})
+
+
+## Imports scanned files into the project at once and shows what was skipped.
 func bulk_import(items: Array[TSpeciesBulk.Item]) -> TSpeciesBulk.Report:
 	var report: TSpeciesBulk.Report = TSpeciesBulk.apply(project_path, items)
+	_show_report(report)
+	return report
+
+
+func _show_report(report: TSpeciesBulk.Report) -> void:
 	_refresh_all()
 	_say(tr("APP_SPECIES_ART_BULK_DONE").format({"count": report.imported, "species": report.species, "skipped": report.skipped.size()}), false)
 	if not report.skipped.is_empty():
@@ -211,7 +251,6 @@ func bulk_import(items: Array[TSpeciesBulk.Item]) -> TSpeciesBulk.Report:
 			dialog.content.add_child(row)
 		dialog.add_action("UI_CONFIRM", TTokens.PRIMARY_BUTTON, true)
 		dialog.open(self)
-	return report
 
 
 func _open_dir_picker(done: Callable) -> void:

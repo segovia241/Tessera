@@ -196,36 +196,95 @@ static func parse(file: String) -> Item:
 	return item
 
 
-## Converts and saves every recognised file into the project. Normal variants go first, so the
-## timeline a side's variants share comes from the normal one.
+## Converts and saves every recognised file into the project, the forms in parallel on the
+## worker threads (one form's files in order, normal variants first, so the timeline its variants
+## share comes from the normal one). Blocks until done; `Job` does the same in the background.
 static func apply(project_dir: String, items: Array[Item]) -> Report:
+	var job: Job = Job.new(project_dir, items)
+	job.run_all()
+	return job.report
+
+
+## A bulk import running on the worker threads: `start()`, then poll `done()` and `progress()`.
+class Job:
+	extends RefCounted
 	var report: Report = Report.new()
-	var ordered: Array[Item] = items.duplicate()
-	ordered.sort_custom(func(a: Item, b: Item) -> bool: return _rank(a) < _rank(b))
-	var touched: Dictionary[String, bool] = {}
-	var art: TSpeciesArt = TSpeciesArt.new(project_dir)
-	for item: Item in ordered:
-		if not item.error.is_empty():
-			report.skipped.append({"file": item.file, "reason": item.error})
-			continue
-		art.set_species(item.species, item.base if item.base != item.species else "")
-		var error: String = ""
-		if item.cry:
-			error = art.save_cry(item.file)
-		else:
-			var prepared: TSpeciesArt.Prepared = _prepare(item)
-			error = prepared.error
-			if error.is_empty() and art.timeline_conflict(item.slot, item.shiny, item.female, prepared):
-				error = "APP_SPECIES_ART_ERROR_LAYOUT"
+	var project_dir: String = ""
+	var groups: Array = []
+	var total: int = 0
+	var _finished: int = 0
+	var _task: int = -1
+	var _mutex: Mutex = Mutex.new()
+	var _touched: Dictionary = {}
+
+	func _init(p_project_dir: String, items: Array[Item]) -> void:
+		project_dir = p_project_dir
+		var by_species: Dictionary = {}
+		for item: Item in items:
+			if not item.error.is_empty():
+				report.skipped.append({"file": item.file, "reason": item.error})
+				continue
+			if not by_species.has(item.species):
+				by_species[item.species] = []
+			(by_species[item.species] as Array).append(item)
+			total += 1
+		for species: Variant in by_species:
+			var group: Array = by_species[species] as Array
+			group.sort_custom(func(a: Item, b: Item) -> bool: return TSpeciesBulk._rank(a) < TSpeciesBulk._rank(b))
+			groups.append(group)
+
+	func start() -> void:
+		if groups.is_empty():
+			return
+		_task = WorkerThreadPool.add_group_task(_run_group, groups.size(), -1, true, "species bulk import")
+
+	func run_all() -> void:
+		for i: int in groups.size():
+			_run_group(i)
+		_close()
+
+	func done() -> bool:
+		if _task < 0:
+			return true
+		if not WorkerThreadPool.is_group_task_completed(_task):
+			return false
+		WorkerThreadPool.wait_for_group_task_completion(_task)
+		_task = -1
+		_close()
+		return true
+
+	## Files handled so far, out of `total`.
+	func progress() -> int:
+		_mutex.lock()
+		var value: int = _finished
+		_mutex.unlock()
+		return value
+
+	func _close() -> void:
+		report.species = _touched.size()
+
+	func _run_group(index: int) -> void:
+		var art: TSpeciesArt = TSpeciesArt.new(project_dir)
+		for item: Item in groups[index] as Array:
+			art.set_species(item.species, item.base if item.base != item.species else "")
+			var error: String = ""
+			if item.cry:
+				error = art.save_cry(item.file)
+			else:
+				var prepared: TSpeciesArt.Prepared = TSpeciesBulk._prepare(item)
+				error = prepared.error
+				if error.is_empty() and art.timeline_conflict(item.slot, item.shiny, item.female, prepared):
+					error = "APP_SPECIES_ART_ERROR_LAYOUT"
+				if error.is_empty():
+					error = art.save(item.slot, item.shiny, item.female, prepared)
+			_mutex.lock()
+			_finished += 1
 			if error.is_empty():
-				error = art.save(item.slot, item.shiny, item.female, prepared)
-		if error.is_empty():
-			report.imported += 1
-			touched[item.species] = true
-		else:
-			report.skipped.append({"file": item.file, "reason": error})
-	report.species = touched.size()
-	return report
+				report.imported += 1
+				_touched[item.species] = true
+			else:
+				report.skipped.append({"file": item.file, "reason": error})
+			_mutex.unlock()
 
 
 ## A front or back PNG next to a `front.json` / `back.json` uses that timeline; anything else is
