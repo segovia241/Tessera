@@ -33,12 +33,17 @@ const SUMMARY_SCREEN: StringName = &"summary"
 @export var back_button: BaseButton
 ## Closes every open screen (field mode only).
 @export var close_button: BaseButton
-## A tiled background that drifts by `background_scroll`.
-@export var background: Control
+## The background: Godot's Parallax2D (its own `autoscroll`, `repeat_size` the tile's size and
+## `repeat_times` to cover the screen) with the tile as a Sprite2D; more layers are more Parallax2D
+## nodes before the plates. Restyle it in the scene.
+@export var background: Parallax2D
 @export_group("Behaviour")
-## Pixels per second the background drifts; it wraps every `background_tile` pixels.
-@export var background_scroll: Vector2 = Vector2(-8, 6)
-@export var background_tile: Vector2 = Vector2(256, 192)
+## Pixels per second the background drifts (the Parallax2D's autoscroll; zero stops it).
+@export var background_scroll: Vector2 = Vector2(-8, 6):
+	set(value):
+		background_scroll = value
+		if background != null:
+			background.autoscroll = value
 ## Steps (8 pixels each, one per tick) the plates slide out when two Pokémon switch places.
 @export var switch_steps: int = 16
 ## Ticks a held direction waits before repeating, and between repeats.
@@ -73,8 +78,6 @@ var _leaving: bool = true
 var _held: int = 0
 var _menu_items: Array[Dictionary] = []
 var _giving: int = -1
-var _drift: Vector2 = Vector2.ZERO
-var _background_rest: Vector2 = Vector2.ZERO
 
 
 func _opened() -> void:
@@ -89,7 +92,7 @@ func _opened() -> void:
 	if args.get("prompt") is String:
 		prompt_key = str(args["prompt"])
 	if background != null:
-		_background_rest = background.position
+		background.autoscroll = background_scroll
 	if menu != null:
 		menu.chosen.connect(_on_menu_chosen)
 		menu.cancelled.connect(_on_menu_cancelled)
@@ -390,11 +393,7 @@ func _advance_switch() -> void:
 			switched.emit(cursor, other)
 
 
-func _physics_process(delta: float) -> void:
-	if background != null and background_tile.x > 0.0 and background_tile.y > 0.0:
-		_drift += background_scroll * delta
-		_drift = Vector2(fposmod(_drift.x, background_tile.x), fposmod(_drift.y, background_tile.y))
-		background.position = _background_rest + _drift.floor() - background_tile
+func _physics_process(_delta: float) -> void:
 	var frozen: bool = state == State.MENU or state == State.ITEM_MENU
 	if state == State.SWITCHING:
 		_advance_switch()

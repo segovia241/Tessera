@@ -367,6 +367,7 @@ func place_behind(node: TesseraActor) -> void:
 	map.world.place_actor(node.actor, tile, facing)
 	follow.reset()
 	follow.hidden = not found
+	node.sync_view()
 
 
 ## ActorPairSet: `node` starts to follow the player from where it stands. `persistent`: it stays
@@ -446,11 +447,14 @@ func update() -> void:
 	_sync_visibility()
 
 
+## Shows each follower unless it is hidden or stands still on its leader's cell (stacked there, as
+## after crossing into a map, it would be drawn over the one it follows).
 func _sync_visibility() -> void:
 	for node: TesseraActor in chain():
 		var follow: TFollow = follow_of(node)
 		if follow != null:
-			node.visible = not follow.hidden
+			var stacked: bool = follow.leader != null and node.actor != null and node.actor.cell == follow.leader.cell and not node.actor.is_moving()
+			node.visible = not follow.hidden and not stacked
 
 
 func _relink() -> void:
@@ -663,4 +667,5 @@ func _apply_carried(carried: Array[Dictionary]) -> void:
 				queue.append(Vector3i(e.x + base.x, e.y + base.y, e.z))
 			follow.restore(base + (c["last"] as Vector2i), queue)
 			follow.hidden = bool(c["hidden"])
+			node.sync_view()
 			break

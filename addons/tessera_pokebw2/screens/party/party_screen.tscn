@@ -62,15 +62,16 @@ scale = Vector2(2, 2)
 mouse_filter = 2
 clip_contents = true
 
-[node name="Background" type="TextureRect" parent="Stage"]
-layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 576.0
-offset_bottom = 372.0
-mouse_filter = 2
+[node name="Background" type="Parallax2D" parent="Stage"]
+repeat_size = Vector2(256, 192)
+autoscroll = Vector2(-8, 6)
+repeat_times = 3
+ignore_camera_scroll = true
+
+[node name="Tile" type="Sprite2D" parent="Stage/Background"]
+texture_filter = 1
 texture = ExtResource("4")
-stretch_mode = 1
+centered = false
 
 [node name="Plates" type="Control" parent="Stage"]
 layout_mode = 0
