@@ -24,7 +24,11 @@ const SCREENS: Dictionary[String, String] = {
 	"field_move_cut_in": "res://addons/tessera_pokebw2/screens/field_move/bw2_field_move_cut_in.tscn",
 	"encounter_transition": "res://addons/tessera_pokebw2/screens/encounter/bw2_encounter_transition.tscn",
 	"battle": "res://addons/tessera_pokebw2/screens/battle/bw2_battle_screen.tscn",
+	"bw2_intro": "res://addons/tessera_pokebw2/intro/bw2_intro_screen.tscn",
 }
+## Project settings a new project gets (section: {key: value as written in project.godot}): New
+## Game opens Professor Juniper's introduction.
+const SETTINGS: Dictionary = {"tessera": {"game/start": "\"bw2_intro\""}}
 ## Art folders copied with them, to `res://screens/art/`.
 const ART: PackedStringArray = ["res://addons/tessera_pokebw2/art/bw2", "res://addons/tessera_pokebw2/art/emerald"]
 
@@ -125,7 +129,7 @@ static func open_species_graphics(from: Control, project_path: String) -> TSpeci
 func project_templates() -> Array[Dictionary]:
 	return [{"id": TEMPLATE_ID, "name": "Pokémon B2W2", "description": description,
 		"overlays": [["res://templates/pokebw2", "."], ["res://addons/tessera_pokebw2", "addons/tessera_pokebw2"]],
-		"screens": SCREENS, "art": ART}]
+		"screens": SCREENS, "art": ART, "settings": SETTINGS}]
 
 
 func demos() -> Array[Dictionary]:

@@ -1,0 +1,25 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/intro/t_bw2_intro_screen.gd" id="1"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/intro/t_bw2_mcss_sprite.gd" id="2"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/intro/background.png" id="3"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/intro/professor.png" id="4"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/intro/cinccino.png" id="5"]
+
+[node name="Bw2IntroScreen" type="Control" node_paths=PackedStringArray("professor")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+background = ExtResource("3")
+professor = NodePath("Professor")
+pokemon = ExtResource("5")
+
+[node name="Professor" type="Node2D" parent="."]
+texture_filter = 1
+script = ExtResource("2")
+texture = ExtResource("4")
+data_path = "res://addons/tessera_pokebw2/art/intro/professor.json"

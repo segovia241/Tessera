@@ -619,3 +619,16 @@ BW2_SHOP_CANT_BUY,"{item}? Oh, no. I can't buy that.","¿{item}? Vaya, eso no te
 BW2_SHOP_HOW_MANY_SELL,{item}? How many will you sell?,¿{item}? ¿Cuántos vas a vender?
 BW2_SHOP_CAN_PAY,I can pay ${money}. Would that be OK?,Te puedo dar {money} ₽. ¿Te parece bien?
 BW2_SHOP_TURNED_OVER,Turned over the {item} and received ${money}.,Has entregado {item} y has recibido {money} ₽.
+BW2_INTRO_HI_THERE,Hi there!\pWelcome to the world of Pokémon!,¡Hola!\p¡Te doy la bienvenida al mundo de los Pokémon!
+BW2_INTRO_I_AM_JUNIPER,My name is Professor Juniper.\nEveryone calls me the Pokémon Professor!,Me llamo Encina.\n¡Todo el mundo me llama la Profesora Pokémon!
+BW2_INTRO_POKEMON_WORLD,That's right! This world is widely\ninhabited by mysterious creatures\ncalled Pokémon!,¡Así es! Este mundo está habitado\npor unas criaturas misteriosas\nllamadas Pokémon.
+BW2_INTRO_POKEMON_POWERS,"Pokémon have mysterious powers.\nThey come in many shapes\nand live in many different places.\pWe humans live happily with Pokémon!\nLiving and working together,\nwe complement each other.\pWe help each other out to\naccomplish difficult tasks.\pHaving Pokémon battle one another\nis particularly popular, and it deepens\nthe bonds between people and Pokémon.\nAnd that is why I research Pokémon.","Los Pokémon tienen poderes misteriosos.\nTienen formas muy variadas\ny viven en lugares muy distintos.\pLos humanos vivimos felices con ellos.\nViviendo y trabajando juntos,\nnos complementamos.\pNos ayudamos mutuamente a\nsuperar las tareas difíciles.\pLos combates entre Pokémon son muy\npopulares y estrechan los lazos\nentre las personas y los Pokémon.\nPor eso investigo a los Pokémon."
+BW2_INTRO_ABOUT_YOU,"Well, that's enough from me...\nCould you tell me about yourself?","Bueno, ya he hablado bastante...\n¿Me hablas un poco de ti?"
+BW2_INTRO_BOY_OR_GIRL,Are you a boy?\nOr a girl?,¿Eres un chico?\n¿O una chica?
+BW2_INTRO_YOUR_NAME,I'd like to know your name.\pPlease tell me.,Me gustaría saber tu nombre.\p¿Cómo te llamas?
+BW2_INTRO_NAME_RIGHT,Your name is {player}?,¿Te llamas {player}?
+BW2_INTRO_WONDERFUL_NAME,So your name's {player}!\nWhat a wonderful name!,¡Así que te llamas {player}!\n¡Qué nombre tan bonito!
+BW2_INTRO_ENTRUST,{player}!\pI'm going to entrust you with a Pokémon.\nI'm sure you will be great partners!,¡{player}!\pVoy a confiarte un Pokémon.\n¡Seguro que haréis un gran equipo!
+BW2_INTRO_JOURNEY,"The moment you choose the\nPokémon that will accompany\nyou on your journey,\nyour story will truly begin.\pDuring your journey, you will meet many\nPokémon and people with different\npersonalities and points of view.\pI really hope you learn what is important\nto you as a result of your travels...\pThat's right! Befriend new people and\nPokémon and grow as a person!\pThat's the most important goal\nof your journey!\pLet's go visit the world of Pokémon!","En el momento en que elijas al\nPokémon que te acompañará\nen tu viaje,\ntu historia empezará de verdad.\pEn tu viaje conocerás a muchos\nPokémon y personas con caracteres\ny puntos de vista distintos.\pEspero de corazón que descubras\nlo que de verdad te importa...\p¡Eso es! ¡Haz amistad con personas y\nPokémon y crece como persona!\p¡Ese es el objetivo más importante\nde tu viaje!\p¡Vamos a visitar el mundo de los Pokémon!"
+BW2_INTRO_DEFAULT_BOY,Nate,Nate
+BW2_INTRO_DEFAULT_GIRL,Rosa,Rosa
