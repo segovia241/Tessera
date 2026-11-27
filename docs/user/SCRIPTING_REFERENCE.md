@@ -203,7 +203,32 @@ Special `ChangePokemonNickname` (Pokémon): the text entry for the nickname of t
 | `waitfanfare` | | yes | Waits until it ends |
 | `fadescreen` | FADE_X | yes | Fades the screen to or from black or white (0.3 s) and waits. It stays as you leave it |
 | `fadescreenspeed` | FADE_X, SPEED | yes | The same, faster the higher the speed |
-| `playmoncry`, `waitmoncry` | SPECIES, MODE | stub | A Pokémon's cry |
+| `playmoncry` | SPECIES, MODE | Pokémon projects | Plays a Pokémon's cry (SPECIES_X, a name, or a variable with a dex number; MODE: `CRY_MODE_*`, the faint mode lower) |
+| `waitmoncry` | | Pokémon projects | Waits until it ends |
+
+## Weather
+
+| Command | Arguments | Status | What it does |
+|---|---|---|---|
+| `setweather` | WEATHER_X | yes | Keeps a weather for `doweather` (Tessera's names: `WEATHER_RAIN`, `WEATHER_SNOW`, `WEATHER_HARSH_SUN`…, and pokeemerald's: `WEATHER_SUNNY_CLOUDS`, `WEATHER_RAIN_THUNDERSTORM`…) |
+| `doweather` | | yes | Shows it, fading over the map's weather fade time |
+| `resetweather` | | yes | Keeps the map's own weather again (shown with `doweather`) |
+
+A map starts with its properties' weather; a script's lasts until the player goes to another map.
+
+## Cutscene camera and balloons
+
+| Command | Arguments | Status | What it does |
+|---|---|---|---|
+| `camerafree` | | yes | The view stops following the player and stays where it is |
+| `cameramoveto` | X, Y[, SPEED] | yes | Glides to the middle of a cell (SPEED: cells per second, 3.75 by default) |
+| `cameramovetoxy` | X, Y[, SPEED] | yes | Glides to a map pixel |
+| `cameramoveby` | DX, DY[, SPEED] | yes | Glides by cells |
+| `camerawait` | | yes | Waits until it gets there |
+| `camerabind` | ID | yes | Follows that character (the player gives the view back) |
+| `camerareturn` | [SPEED] | yes | Glides back to the player and gives it the view |
+| `camerashake` | POWER, FRAMES | yes | Shakes the view POWER pixels for FRAMES ticks |
+| `emote` | ID, EMOTE_X | Pokémon projects | A balloon over a character for a second (`EMOTE_EXCLAMATION`, `EMOTE_QUESTION`, `EMOTE_HEART`, `EMOTE_MUSIC`, `EMOTE_ELLIPSIS`, `EMOTE_ANGRY`, `EMOTE_HAPPY`, `EMOTE_SMILE`, `EMOTE_ANNOYED`, `EMOTE_WORRIED`, `EMOTE_POISON`, `EMOTE_SMALL_EXCLAMATION`) and waits |
 
 ## Travel
 
@@ -226,7 +251,7 @@ Special `ChangePokemonNickname` (Pokémon): the text entry for the nickname of t
 | `GetPlayerFacingDirection` | yes | Returns `DIR_*` |
 | `GetBadgeCount` | Pokémon projects | How many of `FLAG_BADGE01_GET`..`FLAG_BADGE08_GET` are set (`FLAGS.md`); a stub without the module |
 | `HealPlayerParty`, `RecargarTeraorbe`, `ShowPokemonStorageSystemPC`, `GetBattleOutcome` | stub | Party, PC, battles |
-| `SpawnCameraObject`, `RemoveCameraObject` | stub | pokeemerald's camera object |
+| `SpawnCameraObject`, `RemoveCameraObject` | yes | pokeemerald's camera object: `camerafree`, and the view back to the player at once |
 
 Add yours with `TScript.register_special`.
 
@@ -235,11 +260,9 @@ Add yours with `TScript.register_special`.
 | System | Commands |
 |---|---|
 | Battles | `trainerbattle_single`, `trainerbattle_two_trainers`, `trainerbattle_no_intro`, `setwildbattle`, `dowildbattle` |
-| Pokémon | `setmonexp`, `setmonexpleft`, `choosestarter`, `checkpartymove`, `bufferspeciesname`, `playmoncry`, `waitmoncry` (and `givemon`, `getpartysize`, `teachmove` without the Pokémon module) |
+| Pokémon | `setmonexp`, `setmonexpleft`, `choosestarter`, `checkpartymove`, `bufferspeciesname` (and `givemon`, `getpartysize`, `teachmove`, `playmoncry`, `waitmoncry`, `emote` without the Pokémon module) |
 | Shops | `pokemart` |
-| Weather | `setweather`, `doweather`, `resetweather` |
 | Seasons | `getseason`, `setseason`, `resetseason`, `seasonbanner` without the Pokémon module |
-| Cutscenes | `emote`, `camerafree`, `cameramoveto`, `cameramovetoxy`, `cameramoveby`, `camerawait`, `camerareturn`, `camerabind`, `camerashake` |
 | Other | `setrespawn`, `dofieldeffect`, `waitfieldeffect` |
 
 `mart Name { ITEM_X ... }` blocks compile, and a command can read one with

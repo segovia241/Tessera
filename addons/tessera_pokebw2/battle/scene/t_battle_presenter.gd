@@ -47,6 +47,11 @@ const TEAM_JOINER: String = " & "
 			effects.speed = value
 		if camera != null:
 			camera.speed = value
+## Plays a Pokémon's cry when it comes in and, lower, when it faints (`TBw2Cries`).
+var cries: bool = true
+## How far one of the player's Pokémon is toward its next level (0 to 1, or -1 unknown), for its
+## experience bar when it comes in: `func(ident: String) -> float`. The wild battle sets it.
+var exp_fraction_for: Callable = Callable()
 
 var state: TBattleState = TBattleState.new()
 var messages: PackedStringArray = PackedStringArray()
@@ -375,12 +380,18 @@ func _play_switch(event: TBattleEvent) -> void:
 	if slot != null:
 		var sheet: TSpeciesSheet = scene.sheet_for(mon, slot.near)
 		slot.show_mon(mon, sheet, scene.tint_for(mon, sheet.texture if sheet != null else null))
+		if own and slot.hp_box != null and exp_fraction_for.is_valid():
+			var fraction: float = float(exp_fraction_for.call(event.actor))
+			if fraction >= 0.0:
+				slot.hp_box.set_exp(fraction, 0.0)
 		if event.type != "replace":
 			if slot.hp_box != null:
 				slot.hp_box.visible = false
 			_note_effect(&"switch_in", event.actor)
 			if camera != null:
 				camera.play_effect("switch_in", slot)
+			if cries:
+				TBw2Cries.play(mon.species)
 			await effects.switch_in(slot)
 			await _camera_done()
 			if slot.hp_box != null and slot.mon == mon:
@@ -439,6 +450,9 @@ func _play_faint(event: TBattleEvent) -> void:
 		if slot.hp_box != null:
 			slot.hp_box.visible = false
 		_note_effect(&"faint", event.actor)
+		var fainted: TBattleState.Mon = state.mon_at(TBattleState.position_of(event.actor))
+		if cries and fainted != null:
+			TBw2Cries.play(fainted.species, TBw2Cries.MODE_FAINT)
 		await effects.faint(slot)
 		slot.clear()
 	await say(_text(&"BATTLE_MSG_FAINT", {"pokemon": name}))

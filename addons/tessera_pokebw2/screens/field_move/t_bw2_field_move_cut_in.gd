@@ -47,7 +47,7 @@ enum Phase { IDLE, FLASH_OUT, FLASH_IN, ENTER, HOLD, LEAVE, DONE }
 
 @export_group("Cry")
 ## Folders with one cry per species id (`<dir>/<id>.ogg` or `.wav`), tried in order.
-@export var cry_dirs: PackedStringArray = PackedStringArray(["res://assets/pokemon/cries", "res://assets/bw2/cries"])
+@export var cry_dirs: PackedStringArray = PackedStringArray(["res://assets/pokemon/cries", "res://assets/bw2/cries", "res://addons/tessera_pokebw2/art/pokemon/cries"])
 
 var phase: Phase = Phase.IDLE
 var phase_tick: int = 0

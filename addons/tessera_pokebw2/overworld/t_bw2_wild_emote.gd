@@ -31,6 +31,39 @@ const SPARKLE: Color = Color(1.0, 0.95, 0.55)
 
 var kind: Kind = Kind.NOTICE
 var time: float = 0.0
+## A balloon of the sheet to show instead of `kind`'s (the first frame of its pair; -1: `kind`).
+var balloon: int = -1
+## The script names of the sheet's balloons (`emote ID, EMOTE_X`).
+const SCRIPT_NAMES: Dictionary[String, int] = {
+	"EMOTE_ELLIPSIS": ELLIPSIS, "EMOTE_MUSIC": NOTE, "EMOTE_SMILE": SMILE, "EMOTE_ANNOYED": ANNOYED,
+	"EMOTE_EXCLAMATION": EXCLAIM, "EMOTE_HEART": HEART, "EMOTE_HAPPY": HAPPY, "EMOTE_ANGRY": ANGER,
+	"EMOTE_QUESTION": QUESTION, "EMOTE_POISON": POISON, "EMOTE_WORRIED": WORRY, "EMOTE_SMALL_EXCLAMATION": SMALL_EXCLAIM,
+}
+
+
+static func register() -> void:
+	for constant_name: String in SCRIPT_NAMES:
+		TScript.register_constant(constant_name, SCRIPT_NAMES[constant_name])
+	TScript.register("emote", emote_command)
+
+
+## `emote ID, EMOTE_X`: a balloon over a character for a second; the script waits for it.
+static func emote_command(ctx: TScriptContext, a: PackedStringArray) -> Variant:
+	var node: TesseraActor = TScriptCommands.object_of(ctx, TScriptCommands.arg(a, 0, "0"))
+	if node == null:
+		return null
+	var shown: TBw2WildEmote = show_balloon(node, TScript.value(TScriptCommands.arg(a, 1, str(EXCLAIM))))
+	return func() -> bool: return not is_instance_valid(shown)
+
+
+## Shows balloon `index` (any of the sheet's 23) over a character for `LIFE` seconds.
+static func show_balloon(node: TesseraActor, index: int) -> TBw2WildEmote:
+	var emote: TBw2WildEmote = make(Kind.NOTICE)
+	emote.balloon = clampi(index, 0, SMALL_EXCLAIM)
+	node.add_child(emote)
+	var height: float = node.sheet.get_height() / 4.0 if node.sheet != null else 32.0
+	emote.position = Vector2(0, -height * 0.8)
+	return emote
 
 
 static func make(p_kind: Kind) -> TBw2WildEmote:
@@ -73,6 +106,7 @@ func _draw() -> void:
 			draw_circle(point, 1.2, Color(1, 1, 1, color.a))
 		return
 	var step: float = SLEEP_FRAME_SECONDS if kind == Kind.SLEEP else FRAME_SECONDS
-	var frame: int = FRAMES[kind] + int(time / step) % 2
+	var first: int = balloon if balloon >= 0 else FRAMES[kind]
+	var frame: int = first + (int(time / step) % 2 if first < SMALL_EXCLAIM else 0)
 	var up: float = 0.0 if kind == Kind.SLEEP else -minf(time * 30.0, 3.0)
 	draw_balloon(self, frame, Vector2(0, up))

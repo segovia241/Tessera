@@ -146,6 +146,13 @@ A static function of a `class_name` script named like a method of `GDScript` / `
 called: `TStepEffects.reload()` reloaded the script and `TBw2Debug.duplicate()` duplicated it.
 Avoid `reload`, `duplicate`, `new`, `get_script`, `set_meta` and the like for static functions.
 
+## Static registrations: named functions only
+
+Register script commands, specials and other static callbacks with named static functions, never
+lambdas (`func(...) -> ...:` written inline): a lambda kept in a static dictionary until the game
+quits made Godot crash on exit ("double free or corruption") once the game had booted. Lambdas a
+command returns as its wait are fine; they do not outlive the script.
+
 ## Fonts
 
 Pixel fonts for Pokémon screens, in `addons/tessera_pokebw2/fonts/`. They are the TrueType fonts

@@ -71,6 +71,8 @@ func _run() -> void:
 	await _until(func() -> bool: return _said_start(battle, "Snivy gained"), 1200)
 	await _frames(10)
 	await _shot("wild_exp")
+	await _frames(45)
+	await _shot("wild_exp_bar")
 	await _until(func() -> bool: return _said_start(battle, "Snivy grew to Lv."), 1200)
 	await _frames(10)
 	await _shot("wild_level")

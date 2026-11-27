@@ -14,8 +14,10 @@ extends TShowdownEngine
 ##   `|-bw2cured|<ident>|<status>` or `|-bw2revived|<ident>|<hp>/<max>`. A failed run or Ball, or a
 ##   medicine, spends the turn (the slot passes) and the wild Pokémon acts.
 ## - When a wild Pokémon faints, the experience (`TBw2Experience`) of each member that faced it is
-##   written after its `|faint|`: `|-bw2exp|<ident>|<amount>|<1 boosted>`, `|-bw2level|<ident>|<level>|
-##   <hp>/<max>` per level (the stats in the simulator grow), `|-bw2learn|<ident>|<move>` for a move
+##   written after its `|faint|`: `|-bw2exp|<ident>|<amount>|<1 boosted>|<experience before>|<level
+##   start>|<next level>`, `|-bw2level|<ident>|<level>|<hp>/<max>|<level start>|<next level>|
+##   <experience now>` per level (the stats in the simulator grow; the last three let the experience
+##   bar fill), `|-bw2learn|<ident>|<move>` for a move
 ##   learned in an empty slot and `|-bw2nolearn|<ident>|<move>` when four are known.
 ## - A caught Pokémon or an escape ends the battle (`|win|` of the player, `|tie|`).
 ##
@@ -530,7 +532,9 @@ func _award(foe_index: int) -> PackedStringArray:
 		TBw2Experience.add_evs(evs, species_yield, _item_of(mon), bool(record.get("pokerus", false)), MAX_EV, MAX_EV_TOTAL)
 		record["evs"] = evs
 		var boosted: bool = TBw2Experience.is_boosted(members[i])
-		added.append("|%s|%s|%d|%s" % [EVENT_EXP, String(mon.toString()), gains[i], "1" if boosted else "0"])
+		var bounds: Vector2i = _level_bounds(record, int(record.get("level", int(mon.level))))
+		added.append("|%s|%s|%d|%s|%d|%d|%d" % [EVENT_EXP, String(mon.toString()), gains[i], "1" if boosted else "0",
+			int(record.get("experience", 0)), bounds.x, bounds.y])
 		record["gained"] = int(record.get("gained", 0)) + gains[i]
 		added.append_array(_gain(mon, record, gains[i]))
 	return added
@@ -547,11 +551,20 @@ func _gain(mon: PSPokemon, record: Dictionary, amount: int) -> PackedStringArray
 		level += 1
 		record["level"] = level
 		_level_up(mon, record, level)
-		lines.append("|%s|%s|%d|%d/%d" % [EVENT_LEVEL, String(mon.toString()), level, int(mon.hp), int(mon.maxhp)])
+		var bounds: Vector2i = _level_bounds(record, level)
+		lines.append("|%s|%s|%d|%d/%d|%d|%d|%d" % [EVENT_LEVEL, String(mon.toString()), level, int(mon.hp), int(mon.maxhp), bounds.x, bounds.y, experience])
 		var learnset: Dictionary = record.get("learnset", {})
 		for move_id: Variant in learnset.get(str(level), []):
 			lines.append_array(_learn(mon, record, String(move_id)))
 	return lines
+
+
+## The experience a level starts at and the next one's (equal at the top level).
+static func _level_bounds(record: Dictionary, level: int) -> Vector2i:
+	var table: Array = record.get("exp_table", [])
+	var start: int = int(table[level]) if table.size() > level else 0
+	var next: int = int(table[level + 1]) if table.size() > level + 1 else start
+	return Vector2i(start, next)
 
 
 ## A level gained in battle: the simulator's Pokémon takes the level and the new EVs, its stats are

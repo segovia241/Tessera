@@ -26,6 +26,8 @@ extends RefCounted
 
 signal finished(outcome: StringName)
 
+## Seconds the experience bar takes to fill a whole level.
+const EXP_FILL_SECONDS: float = 1.2
 const WON: StringName = &"won"
 const RAN: StringName = &"ran"
 const CAUGHT: StringName = &"caught"
@@ -255,6 +257,7 @@ func _prepare_scene() -> void:
 	presenter.foe_appear_key = &"BW2_BATTLE_WILD_APPEARED"
 	presenter.foes_first = true
 	presenter.announce_end = false
+	presenter.exp_fraction_for = exp_fraction
 	if context.has("speed"):
 		presenter.speed = float(context["speed"])
 	presenter.custom_events = {
@@ -330,9 +333,51 @@ func _play_cured(event: TBattleEvent) -> void:
 	await _say(CURE_MESSAGES.get(event.arg(1), &"BW2_BATTLE_CURED_POISON"), {"pokemon": scene.presenter.name_of(event.actor)})
 
 
+## "Gained N Exp. Points!" while the experience bar fills toward the next level (stopping full when
+## a level is reached; `_play_level` takes it on), as B2W2 does.
 func _play_exp(event: TBattleEvent) -> void:
 	var key: StringName = &"BW2_BATTLE_GAINED_BOOSTED_EXP" if event.arg(2) == "1" else &"BW2_BATTLE_GAINED_EXP"
+	var before: int = int(event.arg(3))
+	var start: int = int(event.arg(4))
+	var next: int = int(event.arg(5))
+	var box: TBattleHpBox = _hp_box(event.actor)
+	var fill: Tween = null
+	if box != null and next > start:
+		box.set_exp(float(before - start) / (next - start), 0.0)
+		var after: int = mini(before + int(event.arg(1)), next)
+		fill = box.set_exp(float(after - start) / (next - start), _exp_seconds(after - before, next - start))
 	await _say(key, {"pokemon": scene.presenter.name_of(event.actor), "amount": int(event.arg(1))})
+	await _finish_fill(fill)
+
+
+## Waits for a filling bar to end.
+func _finish_fill(fill: Tween) -> void:
+	if fill != null and fill.is_valid() and fill.is_running():
+		await fill.finished
+
+
+## The bar fills a level's whole width in `EXP_FILL_SECONDS` (scaled by the presenter's speed).
+func _exp_seconds(amount: int, width: int) -> float:
+	var speed: float = scene.presenter.speed
+	if speed <= 0.0 or width <= 0:
+		return 0.0
+	return EXP_FILL_SECONDS * clampf(float(amount) / width, 0.15, 1.0) / speed
+
+
+## How far the party member a battle ident names (by its name) is toward its next level, or -1.
+func exp_fraction(ident: String) -> float:
+	var shown: String = ident.get_slice(": ", 1) if ident.contains(": ") else ident
+	for member: TPokemon in TParty.current().members:
+		if member.display_name() == shown or member.species == shown:
+			var start: int = member.experience_at(member.level)
+			var next: int = member.experience_at(member.level + 1) if member.level < 100 else start
+			return clampf(float(member.experience - start) / (next - start), 0.0, 1.0) if next > start else 1.0
+	return -1.0
+
+
+func _hp_box(ident: String) -> TBattleHpBox:
+	var slot: TBattleSlot = scene.slot_for(TBattleState.position_of(ident))
+	return slot.hp_box if slot != null else null
 
 
 func _play_level(event: TBattleEvent) -> void:
@@ -344,7 +389,17 @@ func _play_level(event: TBattleEvent) -> void:
 		var slot: TBattleSlot = scene.slot_for(TBattleState.position_of(event.actor))
 		if slot != null and slot.hp_box != null and slot.mon == mon:
 			await slot.hp_box.set_hp(mon.hp, mon.max_hp, 0.0)
+	var start: int = int(event.arg(3))
+	var next: int = int(event.arg(4))
+	var now: int = int(event.arg(5))
+	var box: TBattleHpBox = _hp_box(event.actor)
+	var fill: Tween = null
+	if box != null and next > start:
+		box.set_exp(0.0, 0.0)
+		var reached: int = mini(now, next)
+		fill = box.set_exp(float(reached - start) / (next - start), _exp_seconds(reached - start, next - start))
 	await _say(&"BW2_BATTLE_GREW_LEVEL", {"pokemon": scene.presenter.name_of(event.actor), "level": int(event.arg(1))})
+	await _finish_fill(fill)
 
 
 func _play_learn(event: TBattleEvent) -> void:
@@ -668,8 +723,10 @@ func _restore_field() -> void:
 	_field_music = null
 	if _music_before != null and _tree != null:
 		TMapMusic.play(_tree, _music_before)
-	elif _tree != null and map != null and is_instance_valid(map):
+	elif _tree != null and map != null and is_instance_valid(map) and map.get_properties().resolve_music() != null:
 		TMapMusic.play_for(map)
+	else:
+		TMapMusic.stop()
 
 
 func end(result: StringName) -> void:

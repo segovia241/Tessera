@@ -16,6 +16,8 @@ extends PanelContainer
 @export var tera_label: Label
 @export var dynamax_badge: Control
 @export var style: TBattleStyle
+## The experience bar (the player's box only): how far the Pokémon is from its next level.
+@export var exp_bar: ProgressBar
 
 var hp: float = 0.0
 var max_hp: int = 0
@@ -45,6 +47,8 @@ func show_mon(mon: TBattleState.Mon) -> void:
 
 
 func refresh(mon: TBattleState.Mon) -> void:
+	if level_label != null:
+		level_label.text = tr(&"BATTLE_LEVEL").format({"level": mon.level})
 	if status_badge != null:
 		status_badge.visible = not mon.status.is_empty()
 		if status_badge.visible:
@@ -61,6 +65,21 @@ func refresh(mon: TBattleState.Mon) -> void:
 			tera_badge.self_modulate = style.type_color(mon.tera_type) if style != null else Color.WHITE
 			if tera_label != null:
 				tera_label.text = tr(StringName("BATTLE_TYPE_" + mon.tera_type.to_upper()))
+
+
+## Sets the experience bar to `fraction` (0 to 1 of the way to the next level), filling it over
+## `duration` seconds. Returns the filling tween (null when it is set at once or there is no bar),
+## so a message can show while it fills.
+func set_exp(fraction: float, duration: float) -> Tween:
+	if exp_bar == null:
+		return null
+	var target: float = clampf(fraction, 0.0, 1.0)
+	if duration <= 0.0 or is_equal_approx(exp_bar.value, target):
+		exp_bar.value = target
+		return null
+	var fill: Tween = create_tween()
+	fill.tween_property(exp_bar, "value", target, duration)
+	return fill
 
 
 func set_hp(value: int, new_max: int, duration: float) -> void:

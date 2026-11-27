@@ -4,7 +4,13 @@
 [ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/scene/battle_style.tres" id="2_battle_sty"]
 [ext_resource type="Theme" path="res://addons/tessera_pokebw2/battle/scene/battle_theme.tres" id="3_battle_the"]
 
-[node name="PlayerHpBox" type="PanelContainer" node_paths=PackedStringArray("name_label", "gender_label", "level_label", "hp_bar", "status_badge", "status_label", "mega_badge", "tera_badge", "tera_label", "dynamax_badge", "hp_text")]
+[sub_resource type="StyleBoxFlat" id="exp_back"]
+bg_color = Color(0.12, 0.14, 0.2, 1)
+
+[sub_resource type="StyleBoxFlat" id="exp_fill"]
+bg_color = Color(0.3, 0.72, 1, 1)
+
+[node name="PlayerHpBox" type="PanelContainer" node_paths=PackedStringArray("name_label", "gender_label", "level_label", "hp_bar", "status_badge", "status_label", "mega_badge", "tera_badge", "tera_label", "dynamax_badge", "hp_text", "exp_bar")]
 offset_right = 196.0
 offset_bottom = 50.0
 custom_minimum_size = Vector2(150, 0)
@@ -23,11 +29,12 @@ tera_label = NodePath("Rows/Bottom/Tera/Label")
 dynamax_badge = NodePath("Rows/Bottom/Dynamax")
 style = ExtResource("2_battle_sty")
 hp_text = NodePath("Rows/Bottom/HpText")
+exp_bar = NodePath("Rows/Exp")
 
 [node name="Rows" type="VBoxContainer" parent="."]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 2
+theme_override_constants/separation = 1
 
 [node name="Top" type="HBoxContainer" parent="Rows"]
 layout_mode = 2
@@ -137,3 +144,13 @@ layout_mode = 2
 theme_type_variation = &"BattleHpText"
 text = "108/150"
 horizontal_alignment = 2
+
+[node name="Exp" type="ProgressBar" parent="Rows"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 2)
+mouse_filter = 2
+theme_override_styles/background = SubResource("exp_back")
+theme_override_styles/fill = SubResource("exp_fill")
+max_value = 1.0
+step = 0.0
+show_percentage = false

@@ -121,7 +121,7 @@ func _test_resolution(provider: TBattleSpriteProvider) -> void:
 	check(provider.has_own_sheet("Charizard-Gmax", false) and not provider.has_own_sheet("Charizard-Mega-Y", false), "own sheets told from base fallbacks")
 	var icon: Texture2D = provider.icon("Pikachu")
 	check(icon != null and icon.get_size() == Vector2(64.0, 64.0), "icon is the first 64x64 frame")
-	check(provider.icon("Blissey") == null, "no icon without a file")
+	check(provider.icon("Notamon") == null, "no icon without a file")
 	var still: Texture2D = provider.still("Pikachu", false)
 	check(still is AtlasTexture and still.get_size() == Vector2(provider.sheet("Pikachu", false).used.size), "still frame cut to the used box")
 	provider.use_animated = false

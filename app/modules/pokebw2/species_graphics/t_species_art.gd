@@ -469,6 +469,18 @@ static func _default_dex() -> Dictionary:
 
 
 ## Loads an audio file from disk to play it, or null.
+## The cry Tessera ships for this species (`res://`), "" when it has none (`TBw2Cries`).
+func default_cry() -> String:
+	for candidate: String in [species, base_species]:
+		if candidate.is_empty():
+			continue
+		for extension: String in CRY_EXTENSIONS:
+			var path: String = TBw2Cries.DIRS[1].path_join(TSpeciesSheets.sprite_id(candidate) + "." + extension)
+			if FileAccess.file_exists(path):
+				return path
+	return ""
+
+
 static func load_audio(file: String) -> AudioStream:
 	if not FileAccess.file_exists(file):
 		return null

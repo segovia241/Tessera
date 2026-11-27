@@ -10,14 +10,11 @@ const COMMANDS: PackedStringArray = [
 	"givemon", "getpartysize", "setmonexp", "setmonexpleft", "teachmove", "choosestarter", "checkpartymove",
 	"bufferspeciesname", "playmoncry", "waitmoncry",
 	"pokemart",
-	"setweather", "doweather", "resetweather",
 	"getseason", "setseason", "resetseason", "seasonbanner",
 	"setrespawn", "dofieldeffect", "waitfieldeffect", "emote",
-	"camerafree", "cameramoveto", "cameramovetoxy", "cameramoveby", "camerawait", "camerareturn", "camerabind", "camerashake",
 ]
 const SPECIALS: PackedStringArray = [
 	"HealPlayerParty", "RecargarTeraorbe", "ShowPokemonStorageSystemPC", "GetBadgeCount", "GetBattleOutcome",
-	"SpawnCameraObject", "RemoveCameraObject",
 ]
 
 

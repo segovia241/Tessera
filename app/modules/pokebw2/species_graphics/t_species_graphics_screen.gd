@@ -876,11 +876,14 @@ func _refresh_cry() -> void:
 		cry_remove.disabled = false
 		return
 	var existing: String = art.existing_cry()
-	if existing.is_empty():
-		_set_tag(cry_status, "APP_SPECIES_ART_TAG_NONE", "")
-	else:
+	var shipped: String = art.default_cry()
+	if not existing.is_empty():
 		_set_tag(cry_status, "APP_SPECIES_ART_TAG_PROJECT", TSpeciesArt.CRY_DIR.path_join(existing.get_file()))
-	cry_play.disabled = existing.is_empty()
+	elif not shipped.is_empty():
+		_set_tag(cry_status, "APP_SPECIES_ART_TAG_DEFAULT", shipped)
+	else:
+		_set_tag(cry_status, "APP_SPECIES_ART_TAG_NONE", "")
+	cry_play.disabled = existing.is_empty() and shipped.is_empty()
 	cry_remove.disabled = existing.is_empty()
 
 
@@ -888,7 +891,8 @@ func _cry_file() -> String:
 	var change: Variant = pending_cries.get(art.species)
 	if change is String:
 		return change as String
-	return art.existing_cry()
+	var existing: String = art.existing_cry()
+	return existing if not existing.is_empty() else ProjectSettings.globalize_path(art.default_cry())
 
 
 func _play_cry() -> void:

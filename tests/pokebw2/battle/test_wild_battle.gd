@@ -532,8 +532,13 @@ func _test_field_won() -> void:
 	var before_experience: int = snivy.experience
 	_new_party([snivy])
 	var battle: TBw2WildBattle = _field_battle([_pokemon("Patrat", 2, 5)], _drive_fight)
+	_exp_seen = [-1.0, -1.0]
+	_watch_exp(battle)
 	var outcome: StringName = await _await_outcome(battle)
 	check_eq(outcome, TBw2WildBattle.WON, "won: the wild Pokémon fainted")
+	var start_fraction: float = float(snivy.experience_at(10) - snivy.experience_at(10)) / maxf(1.0, snivy.experience_at(11) - snivy.experience_at(10))
+	check(_exp_seen[0] >= 0.0 and _exp_seen[1] > _exp_seen[0] and _exp_seen[1] > start_fraction, "won: the experience bar fills (%.3f to %.3f)" % [_exp_seen[0], _exp_seen[1]])
+	check(TMapMusic.current() != battle.victory_music, "won: the victory music does not stay after the battle")
 	var record: Dictionary = battle.engine.results[0]
 	check(snivy.hp == int(record["hp"]) and snivy.hp <= 25, "won: HP written back (%d)" % snivy.hp)
 	var used: int = 0
@@ -548,12 +553,28 @@ func _test_field_won() -> void:
 	check(not _has_text(battle.messages, "Hilda won the battle!"), "won: no trainer win message in a wild battle")
 
 
+var _exp_seen: Array[float] = [-1.0, -1.0]
+
+
+## Records the player's experience bar during a battle: the first value seen and the highest.
+func _watch_exp(battle: TBw2WildBattle) -> void:
+	while not battle._ended:
+		if battle.scene != null and is_instance_valid(battle.scene):
+			var box: TBattleHpBox = battle._hp_box("p1a: x")
+			if box != null and box.exp_bar != null and box.visible:
+				if _exp_seen[0] < 0.0:
+					_exp_seen[0] = box.exp_bar.value
+				_exp_seen[1] = maxf(_exp_seen[1], box.exp_bar.value)
+		await process_frame
+
+
 func _test_field_ran() -> void:
 	var snivy: TPokemon = _pokemon("Snivy", 60)
 	_new_party([snivy])
 	var battle: TBw2WildBattle = _field_battle([_pokemon("Patrat", 2)], _drive_run, {"terrain": TBw2WildBattle.TERRAIN_WATER})
 	var outcome: StringName = await _await_outcome(battle)
 	check_eq(outcome, TBw2WildBattle.RAN, "ran: got away")
+	check(TMapMusic.current() != battle.victory_music and TMapMusic.current() != TBw2WildBattle.default_music, "ran: neither the victory nor the battle music stays")
 	check(_has_text(battle.messages, "Got away safely!"), "ran: the message")
 	check(battle.environment == "water", "ran: the water environment")
 	check(not battle.session.has_thread(), "ran: thread closed")
