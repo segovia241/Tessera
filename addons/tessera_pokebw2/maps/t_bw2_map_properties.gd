@@ -41,6 +41,9 @@ static var season: Season = Season.SPRING
 @export var dynamax_zone: bool = false
 
 @export_group("Battle")
+## How wild Pokémon show here (`TBw2WildOverworld`): the game's flag, Classic (random encounters,
+## as B2W2), Visible (out on the map, as Let's Go) or Mixed (both, as Sword and Shield).
+@export_enum("Game setting:-1", "Classic:0", "Visible:1", "Mixed:2") var wild_overworld: int = -1
 ## Id of the wild encounter table. Empty: no wild Pokémon.
 @export var encounter_table: StringName = &""
 ## Id of the battle background.

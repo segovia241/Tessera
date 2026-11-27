@@ -182,7 +182,7 @@ static func on_motion_ended(map: TesseraMap, player: TesseraPlayer, moved: bool)
 		return false
 	if moved and _repel_step(map):
 		return false
-	if is_blocked(player):
+	if is_blocked(player) or not TBw2WildOverworld.allows_random(map):
 		return false
 	return try_encounter(map, player, TBw2WildPokemon.MODE_NORMAL)
 
