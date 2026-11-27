@@ -34,6 +34,7 @@ var tool_buttons: Array[TIconButton] = []
 var undo_button: TIconButton
 var add_event_button: TIconButton
 var inspector: TEventInspector
+var properties_panel: TMapPropertiesPanel = null
 var redo_button: TIconButton
 var save_button: TIconButton
 var palette: TTilePalette = null
@@ -307,8 +308,12 @@ func _maps_panel() -> Control:
 		empty.message = "APP_EDITOR_NO_MAPS_MESSAGE"
 		empty.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		return empty
+	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_S)
+	box.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var list: ItemList = ItemList.new()
 	list.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	list.size_flags_stretch_ratio = 0.6
+	list.custom_minimum_size = Vector2(0, 120)
 	list.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	for res_path: String in maps:
 		list.add_item(res_path.trim_prefix("res://").trim_prefix("maps/").get_basename())
@@ -316,7 +321,17 @@ func _maps_panel() -> Control:
 		if map != null and map.res_path == res_path:
 			list.select(list.item_count - 1)
 	list.item_selected.connect(func(i: int) -> void: ask_open_map(maps[i]))
-	return list
+	box.add_child(list)
+	if map != null:
+		var scroll: ScrollContainer = ScrollContainer.new()
+		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		var extra: Array[Dictionary] = app.modules.map_property_fields() if app != null else []
+		properties_panel = TMapPropertiesPanel.new(map, extra, maps)
+		properties_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		scroll.add_child(properties_panel)
+		box.add_child(scroll)
+	return box
 
 
 ## One row per layer, top layer first: the eye shows or hides it, the name makes it the one painted.

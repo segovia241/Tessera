@@ -23,6 +23,12 @@ func create_map_editor_panel(tab_id: StringName, project_path: String, _map: TEd
 	return create_editor_panel(tab_id, project_path)
 
 
+## Fields this module adds to the map editor's map properties, in `TMapPropertiesPanel`'s format
+## (with `script`, the module's properties class, which extends `TMapProperties`).
+func map_property_fields() -> Array[Dictionary]:
+	return []
+
+
 func project_templates() -> Array[Dictionary]:
 	return []
 

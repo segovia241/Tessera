@@ -299,7 +299,6 @@ APP_POKEMON_TAB,Pokémon,Pokémon
 APP_ENCOUNTERS_SEARCH,Search a species,Buscar especie
 APP_ENCOUNTERS_EMPTY_SLOT,(empty),(vacío)
 APP_ENCOUNTERS_NO_MAP,Open a map to set its wild Pokémon.,Abre un mapa para elegir sus Pokémon salvajes.
-APP_ENCOUNTERS_NO_PROPERTIES,This map has no properties yet.,Este mapa aún no tiene propiedades.
 APP_ENCOUNTERS_NONE,No wild Pokémon here.,Aquí no hay Pokémon salvajes.
 APP_ENCOUNTERS_USES_YEAR,This season uses the whole year's Pokémon.,Esta estación usa los Pokémon de todo el año.
 APP_ENCOUNTERS_CREATE,Add wild Pokémon,Añadir Pokémon salvajes
@@ -359,3 +358,58 @@ APP_EVENT_TARGET_MAP,Leads to,Lleva a
 APP_EVENT_TARGET_WARP,Arrives at,Llega a
 APP_EVENT_SIZE,Size,Tamaño
 APP_EVENT_ARRIVAL,Faces on arrival,Mira al llegar
+APP_MAP_GROUP_PLACE,Place,Lugar
+APP_MAP_GROUP_AMBIENCE,Music and weather,Música y clima
+APP_MAP_GROUP_RULES,Rules,Reglas
+APP_MAP_GROUP_POKEMON,Pokémon,Pokémon
+APP_MAP_PLACE_KEY,Name key,Clave del nombre
+APP_MAP_KIND,Kind,Tipo
+APP_MAP_KIND_NONE,—,—
+APP_MAP_KIND_TOWN,Town,Pueblo
+APP_MAP_KIND_CITY,City,Ciudad
+APP_MAP_KIND_ROUTE,Route,Ruta
+APP_MAP_KIND_UNDERGROUND,Underground,Subterráneo
+APP_MAP_KIND_UNDERWATER,Underwater,Submarino
+APP_MAP_KIND_OCEAN_ROUTE,Sea route,Ruta marina
+APP_MAP_KIND_INDOOR,Indoors,Interior
+APP_MAP_FLOOR,Floor,Planta
+APP_MAP_PLACE_DISPLAY,Show the name,Mostrar el nombre
+APP_MAP_DISPLAY_NEVER,Never,Nunca
+APP_MAP_DISPLAY_ALWAYS,On arrival,Al llegar
+APP_MAP_DISPLAY_CONTINUE,Only on continue,Solo al continuar
+APP_MAP_DISPLAY_NOT_CONTINUE,Not on continue,Salvo al continuar
+APP_MAP_MUSIC,Music,Música
+APP_MAP_WEATHER,Weather,Clima
+APP_MAP_WEATHER_NONE,None,Ninguno
+APP_MAP_WEATHER_CLEAR,Clear,Despejado
+APP_MAP_WEATHER_CLOUDY,Cloudy,Nublado
+APP_MAP_WEATHER_OVERCAST,Overcast,Cubierto
+APP_MAP_WEATHER_RAIN,Rain,Lluvia
+APP_MAP_WEATHER_DOWNPOUR,Downpour,Diluvio
+APP_MAP_WEATHER_THUNDER,Thunderstorm,Tormenta
+APP_MAP_WEATHER_SNOW,Snow,Nieve
+APP_MAP_WEATHER_BLIZZARD,Blizzard,Ventisca
+APP_MAP_WEATHER_FOG,Fog,Niebla
+APP_MAP_WEATHER_SAND,Sandstorm,Tormenta de arena
+APP_MAP_WEATHER_ASH,Ash,Ceniza
+APP_MAP_WEATHER_SUN,Harsh sun,Sol abrasador
+APP_MAP_WEATHER_BUBBLES,Bubbles,Burbujas
+APP_MAP_DARK,Dark,Oscuro
+APP_MAP_RUNNING,Running,Correr
+APP_MAP_FOLLOWERS,Companion,Acompañante
+APP_MAP_CYCLING,Bike,Bici
+APP_MAP_ESCAPE_ROPE,Escape Rope,Cuerda Huida
+APP_MAP_FLY_FROM,Fly from here,Volar desde aquí
+APP_MAP_PARTY_FOLLOWERS,Pokémon follow,Pokémon acompañantes
+APP_MAP_WILD,Wild in grass/water,Salvajes en hierba/agua
+APP_MAP_SEASONAL,Seasons,Estaciones
+APP_MAP_BIKE_MUSIC,Bike/Surf music,Música de bici/surf
+APP_MAP_DYNAMAX,Dynamax,Dinamax
+APP_MAP_BATTLE_PLACE,Battle place,Lugar del combate
+APP_MAP_BATTLE_AUTO,Auto,Auto
+APP_MAP_BATTLE_GROUND,Ground,Suelo
+APP_MAP_BATTLE_CAVE,Cave,Cueva
+APP_MAP_BATTLE_INDOOR,Indoors,Interior
+APP_MAP_BATTLE_BACKGROUND,Battle background,Fondo de combate
+APP_MAP_DIVE,Dive to,Buceo lleva a
+APP_MAP_EMERGE,Surface to,Emerger lleva a

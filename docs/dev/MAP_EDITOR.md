@@ -52,6 +52,12 @@ its last frame while the character stays (Emerald's tall grass). The Pokémon te
 Emerald's tall grass (frames in play order) and the ripple, sand footprint, short and long grass
 sheets in `assets/emerald/step_effects/`.
 
+Map properties (the Maps tab, under the list; `t_map_properties_panel.gd`): folding groups (place,
+music and weather, rules, and the groups modules add with `TAppModule.map_property_fields`), each
+field written to the map file as it changes by `TMapPropertiesText` (a value back at its default
+removes the line). A map without properties gets them; a module field turns rpg properties into the
+module's subclass. Music lists the audio in the project's `music`/`bgm`/`songs` folders.
+
 Events (`t_map_event.gd`, `t_event_inspector.gd`): the map's player start, characters (with their
 `TesseraEvent` child) and warps, read from its root's children by script and kept as raw property
 lines; the scripts and the sheet are kept as paths and their ext resource ids are found or added on

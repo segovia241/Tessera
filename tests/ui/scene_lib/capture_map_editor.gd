@@ -109,6 +109,12 @@ func _run() -> void:
 	await _frames(20)
 	await _shot("11_warp")
 	editor.map_view.select_event(null)
+	TMapPropertiesPanel.open_groups = {"APP_MAP_GROUP_PLACE": true, "APP_MAP_GROUP_POKEMON": true}
+	editor.open_map("res://maps/route_102.tscn")
+	editor.tabs.selected = 0
+	editor._show_tab(0)
+	await _frames(20)
+	await _shot("12_map_properties")
 	TProjectService.delete_dir(base)
 	quit()
 

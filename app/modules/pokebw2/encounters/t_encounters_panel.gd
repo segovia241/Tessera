@@ -55,9 +55,6 @@ func rebuild() -> void:
 	if data == null:
 		_body.add_child(TUi.wrapped_label("APP_ENCOUNTERS_NO_MAP", TTokens.SECONDARY_TEXT))
 		return
-	if not data.has_properties():
-		_body.add_child(TUi.wrapped_label("APP_ENCOUNTERS_NO_PROPERTIES", TTokens.SECONDARY_TEXT))
-		return
 	var seasons: OptionButton = OptionButton.new()
 	seasons.clip_text = true
 	seasons.custom_minimum_size = Vector2(LEVEL_WIDTH, 0)

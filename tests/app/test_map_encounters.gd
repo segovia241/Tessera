@@ -42,7 +42,7 @@ func _test_existing_table(project: String) -> void:
 func _test_plain_properties(project: String) -> void:
 	var map: TEditorMap = TEditorMap.load_from(project, "res://maps/petalburg_city.tscn")
 	var data: TMapEncounters = TMapEncounters.new(project, map)
-	check(data.has_properties() and data.table_id().is_empty(), "plain: a town with rpg properties and no table")
+	check(data.properties() != null and data.table_id().is_empty(), "plain: a town with rpg properties and no table")
 	var table: TBw2EncounterTable = data.create_table(TMapEncounters.ALL_YEAR)
 	table.grass_rate = 5
 	table.grass.append(TBw2EncounterSlot.make("Marill", 3, 5))

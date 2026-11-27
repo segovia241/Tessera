@@ -8,7 +8,6 @@ extends RefCounted
 
 const TABLE_DIR: String = "res://assets/encounters"
 const BW2_PROPERTIES: String = "res://addons/tessera_pokebw2/maps/t_bw2_map_properties.gd"
-const PLAIN_PROPERTIES: String = "t_map_properties.gd"
 const ALL_YEAR: int = -1
 const SEASON_NAMES: PackedStringArray = ["spring", "summer", "autumn", "winter"]
 
@@ -21,18 +20,9 @@ func _init(p_project_dir: String, p_map: TEditorMap) -> void:
 	map = p_map
 
 
-## The map's properties resource, or null when it has none.
+## The map's properties resource, or null when it has none yet.
 func properties() -> TGodotText.Section:
-	if map == null or map.text == null:
-		return null
-	var nodes: Array[TGodotText.Section] = map.text.of_kind("node")
-	if nodes.is_empty():
-		return null
-	return map.text.sub_resource(TGodotText.reference_id(nodes[0].property("properties")))
-
-
-func has_properties() -> bool:
-	return properties() != null
+	return TMapPropertiesText.new(map).section() if map != null else null
 
 
 ## The table id of the whole year (`ALL_YEAR`) or of a season (0 spring .. 3 winter; "" when the
@@ -55,21 +45,17 @@ func used_table_id(season: int) -> String:
 
 ## Names `id` as the table of the whole year or of a season, and writes the map file.
 func set_table_id(season: int, id: String) -> Error:
-	var section: TGodotText.Section = properties()
-	if section == null:
-		return ERR_DOES_NOT_EXIST
-	_make_pokemon_properties(section)
+	var text: TMapPropertiesText = TMapPropertiesText.new(map)
 	if season == ALL_YEAR:
-		map.text.set_property(section, "encounter_table", "&\"%s\"" % id)
-	else:
-		var seasons: PackedStringArray = season_ids(section)
-		seasons.resize(SEASON_NAMES.size())
-		seasons[season] = id
-		var parts: PackedStringArray = PackedStringArray()
-		for value: String in seasons:
-			parts.append("&\"%s\"" % value)
-		map.text.set_property(section, "season_encounter_tables", "Array[StringName]([%s])" % ", ".join(parts))
-	return map.text.save()
+		return text.set_raw("encounter_table", "&\"%s\"" % id, BW2_PROPERTIES)
+	var section: TGodotText.Section = properties()
+	var seasons: PackedStringArray = season_ids(section) if section != null else PackedStringArray()
+	seasons.resize(SEASON_NAMES.size())
+	seasons[season] = id
+	var parts: PackedStringArray = PackedStringArray()
+	for value: String in seasons:
+		parts.append("&\"%s\"" % value)
+	return text.set_raw("season_encounter_tables", "Array[StringName]([%s])" % ", ".join(parts), BW2_PROPERTIES)
 
 
 ## The id a new table of this map takes: the map's file name, with the season after it.
@@ -121,13 +107,3 @@ static func season_ids(section: TGodotText.Section) -> PackedStringArray:
 	for part: String in inside.split(",", false):
 		out.append(name_value(part))
 	return out
-
-
-## Turns plain rpg map properties into the Pokémon ones, which extend them.
-func _make_pokemon_properties(section: TGodotText.Section) -> void:
-	var script: TGodotText.Section = map.text.ext_resource(TGodotText.reference_id(section.property("script")))
-	if script == null or not script.attribute("path").ends_with(PLAIN_PROPERTIES):
-		return
-	map.text.lines[script.start] = "[ext_resource type=\"Script\" path=\"%s\" id=\"%s\"]" % [BW2_PROPERTIES, script.attribute("id")]
-	script.attributes["path"] = BW2_PROPERTIES
-	script.attributes.erase("uid")

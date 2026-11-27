@@ -39,6 +39,27 @@ func editor_tabs() -> Array[Dictionary]:
 	return [{"id": SPECIES_TAB, "title": "APP_POKEMON_TAB", "icon": &"pencil"}]
 
 
+## The Pokémon fields of a map's properties (`TBw2MapProperties`).
+func map_property_fields() -> Array[Dictionary]:
+	var script: String = TMapEncounters.BW2_PROPERTIES
+	var group: String = "APP_MAP_GROUP_POKEMON"
+	return [
+		{"key": "allow_cycling", "label": "APP_MAP_CYCLING", "type": &"bool", "default": "false", "group": group, "script": script},
+		{"key": "allow_escape_rope", "label": "APP_MAP_ESCAPE_ROPE", "type": &"bool", "default": "false", "group": group, "script": script},
+		{"key": "allow_fly_from", "label": "APP_MAP_FLY_FROM", "type": &"bool", "default": "false", "group": group, "script": script},
+		{"key": "party_followers", "label": "APP_MAP_PARTY_FOLLOWERS", "type": &"bool", "default": "true", "group": group, "script": script},
+		{"key": "wild_encounters", "label": "APP_MAP_WILD", "type": &"bool", "default": "true", "group": group, "script": script},
+		{"key": "seasonal", "label": "APP_MAP_SEASONAL", "type": &"bool", "default": "true", "group": group, "script": script},
+		{"key": "bike_surf_music", "label": "APP_MAP_BIKE_MUSIC", "type": &"bool", "default": "true", "group": group, "script": script},
+		{"key": "dynamax_zone", "label": "APP_MAP_DYNAMAX", "type": &"bool", "default": "false", "group": group, "script": script},
+		{"key": "battle_environment", "label": "APP_MAP_BATTLE_PLACE", "type": &"enum", "default": "0", "group": group, "script": script,
+			"options": ["APP_MAP_BATTLE_AUTO", "APP_MAP_BATTLE_GROUND", "APP_MAP_BATTLE_CAVE", "APP_MAP_BATTLE_INDOOR"]},
+		{"key": "battle_background", "label": "APP_MAP_BATTLE_BACKGROUND", "type": &"name", "default": "", "group": group, "script": script},
+		{"key": "dive_map", "label": "APP_MAP_DIVE", "type": &"map", "default": "", "group": group, "script": script},
+		{"key": "emerge_map", "label": "APP_MAP_EMERGE", "type": &"map", "default": "", "group": group, "script": script},
+	]
+
+
 ## The Pokémon tab: the open map's wild Pokémon (`TEncountersPanel`), then the button that opens the
 ## species graphics editor over the project.
 func create_map_editor_panel(tab_id: StringName, project_path: String, map: TEditorMap) -> Control:

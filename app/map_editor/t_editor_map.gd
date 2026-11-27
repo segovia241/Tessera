@@ -368,7 +368,7 @@ func _write_events() -> void:
 	text.lines = lines
 	var block: PackedStringArray = PackedStringArray()
 	var tile: Vector2i = tile_size()
-	var ext: Callable = _ext_id
+	var ext: Callable = ext_id
 	var ext_lines_before: int = text.lines.size()
 	for event: TMapEvent in events:
 		var event_lines: PackedStringArray = event.to_lines(ext, tile)
@@ -378,6 +378,11 @@ func _write_events() -> void:
 	if at > 0 and at <= text.lines.size() and not text.lines[at - 1].is_empty():
 		block.insert(0, "")
 	text.lines = text.lines.slice(0, at) + block + text.lines.slice(at)
+	reparse()
+
+
+## Reads the text again after its lines changed, and points the layers at their new sections.
+func reparse() -> void:
 	text.parse("\n".join(text.lines))
 	for node: TGodotText.Section in text.of_kind("node"):
 		var item: Layer = layer(node.attribute("name"))
@@ -385,8 +390,14 @@ func _write_events() -> void:
 			item.section = node
 
 
+## Inserts lines into the text before line `at` and reads it again.
+func insert_text_lines(at: int, new_lines: PackedStringArray) -> void:
+	text.lines = text.lines.slice(0, at) + new_lines + text.lines.slice(at)
+	reparse()
+
+
 ## The id of the map's ext resource with this type and path, added after the others when missing.
-func _ext_id(type: String, path: String) -> String:
+func ext_id(type: String, path: String) -> String:
 	for section: TGodotText.Section in text.of_kind("ext_resource"):
 		if section.attribute("path") == path:
 			return section.attribute("id")
@@ -401,7 +412,7 @@ func _ext_id(type: String, path: String) -> String:
 		at -= 1
 	lines.insert(at, line)
 	text.lines = lines
-	text.parse("\n".join(text.lines))
+	reparse()
 	var header: TGodotText.Section = text.sections[0] if not text.sections.is_empty() else null
 	if header != null and header.attributes.has("load_steps"):
 		text.lines[header.start] = text.lines[header.start].replace("load_steps=%s" % header.attribute("load_steps"), "load_steps=%d" % (header.attribute("load_steps").to_int() + 1))

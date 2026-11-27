@@ -57,6 +57,14 @@ func editor_tabs() -> Array[Dictionary]:
 	return result
 
 
+## The map property fields every module adds to the map editor (`TAppModule.map_property_fields`).
+func map_property_fields() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for m: TAppModule in modules:
+		result.append_array(m.map_property_fields())
+	return result
+
+
 func project_templates() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	for m: TAppModule in modules:
