@@ -21,6 +21,8 @@ enum Tool { PENCIL, BUCKET, EYEDROPPER }
 const ZOOMS: Array[float] = [0.25, 0.5, 1.0, 2.0, 3.0, 4.0, 6.0, 8.0]
 const SCROLL_STEP: float = 48.0
 const FIT_MARGIN: float = 24.0
+## How see-through the data layers (collision, behavior) are over the map.
+const DATA_ALPHA: float = 0.6
 ## How strong the grid lines are over the tiles (the theme's strong border colour).
 const GRID_ALPHA: float = 0.45
 
@@ -57,7 +59,7 @@ func show_map(value: TEditorMap) -> void:
 	hidden_layers.clear()
 	if map != null:
 		for layer: TEditorMap.Layer in map.layers:
-			if not layer.visible:
+			if not layer.visible or layer.data:
 				hidden_layers[layer.name] = true
 	fit.call_deferred()
 	queue_redraw()
@@ -139,8 +141,9 @@ func _draw() -> void:
 	var ordered: Array[TEditorMap.Layer] = map.layers.duplicate()
 	ordered.sort_custom(func(a: TEditorMap.Layer, b: TEditorMap.Layer) -> bool: return a.z_index < b.z_index)
 	for layer: TEditorMap.Layer in ordered:
-		if layer.data or layer.tile_set == null or hidden_layers.has(layer.name):
+		if layer.tile_set == null or hidden_layers.has(layer.name):
 			continue
+		var tint: Color = Color(1, 1, 1, DATA_ALPHA) if layer.data else Color.WHITE
 		for cell: Vector2i in layer.cells.cells:
 			var target: Rect2 = Rect2(Vector2(cell) * tile, tile)
 			if not view.intersects(target):
@@ -148,7 +151,7 @@ func _draw() -> void:
 			var placed: TTileCells.Tile = layer.cells.cells[cell]
 			var source: TEditorTileSet.Source = layer.tile_set.sources.get(placed.source)
 			if source != null and source.texture != null:
-				draw_texture_rect_region(source.texture, target, source.region(placed.atlas))
+				draw_texture_rect_region(source.texture, target, source.region(placed.atlas), tint)
 	var bounds: Rect2 = _map_rect()
 	if show_grid and zoom >= 1.0:
 		var line: Color = get_theme_color(&"border_strong", TTokens.COLORS_TYPE)
@@ -255,7 +258,7 @@ func handle_shortcut(key: InputEventKey) -> bool:
 
 ## Whether the active layer can be painted (a tile layer, not a data layer).
 func can_paint() -> bool:
-	return map != null and active_layer != null and not active_layer.data and stamp != null
+	return map != null and active_layer != null and active_layer.tile_set != null and stamp != null
 
 
 func _left(button: InputEventMouseButton) -> void:
@@ -305,7 +308,7 @@ func _right(button: InputEventMouseButton) -> void:
 
 func _finish_pick(cell: Vector2i) -> void:
 	_picking = false
-	if active_layer == null or active_layer.data:
+	if active_layer == null:
 		return
 	stamp = TTileStamp.from_layer(active_layer.cells, _pick_from, cell)
 	stamp_picked.emit(stamp)

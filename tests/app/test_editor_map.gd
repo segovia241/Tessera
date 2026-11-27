@@ -50,7 +50,12 @@ func _test_map() -> void:
 	var names: Array[String] = []
 	for layer: TEditorMap.Layer in map.layers:
 		names.append(layer.name)
-	check_eq(names, ["Ground", "Cover", "Over", "Collision"] as Array[String], "map: its tile layers in order")
+	check_eq(names, ["Ground", "Cover", "Over", "Collision", "Behavior"] as Array[String], "map: its tile layers in order, plus the Behavior layer it lacks")
+	check(map.layer("Behavior").section == null and map.layer("Behavior").cells.cells.is_empty(), "map: the missing data layer is empty and not in the file yet")
+	var data_set: TEditorTileSet = map.layer("Collision").tile_set
+	check(data_set != null and data_set.sources.has(0) and data_set.sources.has(1), "data: the data tile set (collision, behaviors)")
+	check(data_set.sources[0].tiles.size() == 32 and data_set.sources[0].texture != null, "data: 16 elevations walkable and blocked")
+	check(data_set.sources[1].tiles.has(TDataTiles.behavior_coords(TBehavior.id_of("tall_grass"))), "data: a tile per behavior, module ones included")
 	check(map.layer("Collision").data and not map.layer("Ground").data, "map: the data layer is marked")
 	check_eq(map.layer("Over").z_index, 1, "map: z index")
 	var tile_set: TEditorTileSet = map.layer("Ground").tile_set

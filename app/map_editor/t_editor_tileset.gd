@@ -34,6 +34,34 @@ static var _cache: Dictionary[String, TEditorTileSet] = {}
 static var _tile_line: RegEx = null
 
 
+## The data layers' tile set (`TDataTiles`, made in code, as the game makes it): source 0 the
+## collision tiles (column = elevation, row 0 walkable, row 1 blocked), source 1 a tile per
+## registered behavior. Their pictures carry the labels the Godot editor overlay shows.
+static func data(tile_size: Vector2i) -> TEditorTileSet:
+	var key: String = "data:%d" % tile_size.x
+	if _cache.has(key):
+		return _cache[key]
+	TGameBoot.ensure()
+	var tile_set: TEditorTileSet = TEditorTileSet.new()
+	tile_set.path = key
+	tile_set.tile_size = tile_size
+	var collision: Source = Source.new()
+	collision.texture = TDataTiles.atlas(tile_size.x, TDataTiles.SOURCE_COLLISION)
+	collision.region_size = tile_size
+	for row: int in 2:
+		for elevation: int in TDataTiles.ELEVATIONS:
+			collision.tiles.append(Vector2i(elevation, row))
+	tile_set.sources[TDataTiles.SOURCE_COLLISION] = collision
+	var behaviors: Source = Source.new()
+	behaviors.texture = TDataTiles.atlas(tile_size.x, TDataTiles.SOURCE_BEHAVIOR)
+	behaviors.region_size = tile_size
+	for id: int in TDataTiles.behavior_ids():
+		behaviors.tiles.append(TDataTiles.behavior_coords(id))
+	tile_set.sources[TDataTiles.SOURCE_BEHAVIOR] = behaviors
+	_cache[key] = tile_set
+	return tile_set
+
+
 ## Loads the tile set at `res_path` of the project (kept until `forget`).
 static func load_from(project_dir: String, res_path: String) -> TEditorTileSet:
 	var file: String = TGodotText.project_file(project_dir, res_path)

@@ -256,7 +256,7 @@ APP_SPECIES_ART_ERROR_TIMELINE,its JSON does not fit the image,su JSON no encaja
 APP_SPECIES_ART_BULK_PROGRESS,Importing… {done} / {total},Importando… {done} / {total}
 APP_EDITOR_TAB_MAPS,Maps,Mapas
 APP_EDITOR_MAP_UNREADABLE,{map} could not be read as a map.,No se pudo leer {map} como mapa.
-APP_EDITOR_LAYER_DATA,A data layer: it gets its own view.,Una capa de datos: tendrá su propia vista.
+APP_EDITOR_LAYER_DATA,"A data layer: what cells are (collision, behaviour), not how they look. Hidden in the game.","Una capa de datos: qué son las casillas (colisión, comportamiento), no cómo se ven. Oculta en el juego."
 APP_EDITOR_GRID,Grid,Cuadrícula
 APP_EDITOR_TOOL_PENCIL,Pencil,Lápiz
 APP_EDITOR_TOOL_BUCKET,Bucket fill (Ctrl: every matching tile),Cubo (Ctrl: todas las iguales)
@@ -273,3 +273,7 @@ APP_EDITOR_LAYER_SHOWN,Show or hide,Mostrar u ocultar
 APP_EDITOR_LAYER_PAINT,Paint on this layer,Pintar en esta capa
 APP_EDITOR_TILES_FOR,Tiles for {layer},Teselas para {layer}
 APP_EDITOR_TILE_SOURCE,Sheet {n},Hoja {n}
+APP_EDITOR_DATA_COLLISION,Collision,Colisión
+APP_EDITOR_DATA_BEHAVIOR,Behaviour,Comportamiento
+APP_EDITOR_DATA_COLLISION_TIP,"Top row walkable, bottom row blocked; the number is the height.",Fila de arriba: se puede pasar; fila de abajo: bloqueado; el número es la altura.
+APP_EDITOR_DATA_BEHAVIOR_TIP,"What a cell does: grass, water, ledges, ice, doors…","Qué hace una casilla: hierba, agua, salientes, hielo, puertas…"

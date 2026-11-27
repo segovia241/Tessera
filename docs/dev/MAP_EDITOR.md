@@ -9,7 +9,8 @@ modules add panels through `TAppModule.editor_tabs` / `create_editor_panel`.
 |---|---|
 | `t_godot_text.gd` (`TGodotText`) | A `.tscn` / `.tres` split into sections (`ext_resource`, `sub_resource`, `node`, `resource`) with header attributes and raw property values (multi-line values kept whole), every line kept; helpers for `ExtResource("id")`, `Vector2i(...)`, strings, project paths |
 | `t_tile_cells.gd` (`TTileCells`) | A `TileMapLayer`'s `tile_map_data`: 2-byte version, then 12 bytes per cell (x, y signed 16-bit; source, atlas x, atlas y, alternative unsigned 16-bit; little endian), base64 in the scene. Reads and writes it byte for byte |
-| `t_editor_tileset.gd` (`TEditorTileSet`) | A project `TileSet`: tile size, atlas sources with their texture (loaded from the project's image), region size, margins, separation and the cells that hold tiles. Cached per file |
+| `t_editor_tileset.gd` (`TEditorTileSet`) | Also `data()`: the data layers' tile set made in code by `TDataTiles` (collision: elevation columns, walkable / blocked rows; a tile per registered behavior, module ones included), as the game and the Godot overlay draw it |
+| `t_editor_tileset.gd` (cont.) | A project `TileSet`: tile size, atlas sources with their texture (loaded from the project's image), region size, margins, separation and the cells that hold tiles. Cached per file |
 | `t_editor_map.gd` (`TEditorMap`) | A project's maps (`list`: scenes whose root runs `tessera_map.gd`, outside `addons/`) and one map's tile layers in order (cells, tile set, z index, visibility; `Collision` / `Behavior` / group `tessera_data` are data layers) |
 | `t_map_view.gd` (`TMapView`) | The canvas: draws the visible tile layers (only cells in view), grid, map outline and the cursor (the pencil's stamp half see-through, the block being picked); the tools (pencil, bucket, eyedropper) on `active_layer` |
 | `t_tile_stamp.gd` (`TTileStamp`) | What is painted: a block of tiles from the palette (`from_atlas`) or the map (`from_layer`); an empty cell erases; `tile_for` lays it in a pattern (bucket) |
@@ -32,6 +33,13 @@ modules add panels through `TAppModule.editor_tabs` / `create_editor_panel`.
 | Undo / redo | Ctrl + Z / Ctrl + Y or Ctrl + Shift + Z |
 | Save | Ctrl + S (only the changed layers' `tile_map_data` lines are rewritten) |
 
+Data layers (`Collision`, `Behavior`) are painted like the others with their own palette pages
+(Collision, Behaviour). They start hidden and are drawn see-through (`DATA_ALPHA`) over the map;
+picking one as the active layer shows it. A map without a `Behavior` layer gets one (empty, not in
+the file); `TEditorMap.save` writes its node after the last tile layer the first time it holds
+cells, with the map's data tile set, and reads the text again. A test loads such a saved scene in
+Godot and checks the painted cells.
+
 Side panel: Maps (open a map; asks first when the open one has unsaved changes), Layers (the
 checkbox shows or hides a layer, the name makes it the one painted; the grid), Tiles (the active
 layer's tile set, a sheet picker when it has several), then module tabs. Leaving the editor with
@@ -39,6 +47,6 @@ unsaved changes asks first. The status line shows the map, its size in cells, th
 
 ## Blocks
 
-1. View and open maps. 2. Paint tiles (done). 3. Collision and behaviour layers. 4. Wild encounters
+1. View and open maps. 2. Paint tiles (done). 3. Collision and behaviour layers (done). 3. Collision and behaviour layers. 4. Wild encounters
 (Pokémon module). 5. Events. 6. Map properties. 7. Warps and connections. 8. New map and resize.
 9. Pokémon events. 10. Hidden extras.

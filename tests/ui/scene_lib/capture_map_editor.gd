@@ -53,6 +53,25 @@ func _run() -> void:
 	editor.map_view._gui_input(motion)
 	await _frames(6)
 	await _shot("04_paint_tiles")
+	editor.open_map("res://maps/test_map.tscn")
+	await _frames(4)
+	editor.map_view.zoom = 2.0
+	editor.map_view.offset = Vector2(-500, -60)
+	editor.set_active_layer(editor.map.layer("Collision"))
+	editor.map_view.set_layer_visible("Behavior", true)
+	editor._show_tab(2)
+	await _frames(6)
+	await _shot("05_collision")
+	editor.set_active_layer(editor.map.layer("Behavior"))
+	editor._show_tab(2)
+	var pickers: Array[Node] = editor.find_children("*", "OptionButton", true, false)
+	for node: Node in pickers:
+		var picker: OptionButton = node as OptionButton
+		if picker.item_count == 2:
+			picker.select(1)
+			picker.item_selected.emit(1)
+	await _frames(6)
+	await _shot("06_behavior")
 	TProjectService.delete_dir(base)
 	quit()
 

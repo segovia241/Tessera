@@ -16,6 +16,8 @@ func run() -> void:
 	_test_paint_and_history()
 	_test_fill()
 	_test_save()
+	_test_data_layers()
+	_test_godot_loads()
 	TProjectService.delete_dir(project)
 
 
@@ -102,3 +104,60 @@ func _test_save() -> void:
 	var tile: TTileCells.Tile = reloaded.layer("Cover").cells.get_tile(Vector2i(2, 2))
 	check(tile != null and tile.source == 2 and tile.atlas == Vector2i(1, 1), "save: the map reloads with the change")
 	check_eq(reloaded.layer("Ground").cells.cells.size(), map.layer("Ground").cells.cells.size(), "save: the other layers are as they were")
+
+
+func _test_data_layers() -> void:
+	var file: String = project.path_join("maps/petalburg_city.tscn")
+	var map: TEditorMap = _map()
+	var collision: TEditorMap.Layer = map.layer("Collision")
+	var behavior: TEditorMap.Layer = map.layer("Behavior")
+	map.history.begin(collision)
+	map.paint(collision, Vector2i(3, 3), TTileStamp.single(TTileCells.Tile.make(TDataTiles.SOURCE_COLLISION, TDataTiles.collision_coords(true, 3))))
+	map.history.finish()
+	var grass: Vector2i = TDataTiles.behavior_coords(TBehavior.id_of("tall_grass"))
+	map.history.begin(behavior)
+	map.paint(behavior, Vector2i(4, 4), TTileStamp.from_atlas(TDataTiles.SOURCE_BEHAVIOR, grass, grass))
+	map.history.finish()
+	check_eq(map.save(), OK, "data: save")
+	var text: String = FileAccess.get_file_as_string(file)
+	check(text.count("[node name=\"Behavior\" type=\"TileMapLayer\"") == 1, "data: the Behavior layer node is added to the file")
+	var reloaded: TEditorMap = _map()
+	var blocked: TTileCells.Tile = reloaded.layer("Collision").cells.get_tile(Vector2i(3, 3))
+	check(blocked != null and blocked.atlas == TDataTiles.collision_coords(true, 3), "data: a blocked cell at height 3")
+	var behaviour: TTileCells.Tile = reloaded.layer("Behavior").cells.get_tile(Vector2i(4, 4))
+	check(behaviour != null and behaviour.source == TDataTiles.SOURCE_BEHAVIOR and behaviour.atlas == grass, "data: tall grass on the new Behavior layer")
+	check(reloaded.layer("Behavior").section != null and reloaded.layer("Behavior").tile_set_value == reloaded.layer("Collision").tile_set_value, "data: it uses the map's data tile set")
+	check(TGodotText.open(file).of_kind("node").size() > 5, "data: the scene still reads whole")
+	reloaded.history.begin(reloaded.layer("Behavior"))
+	reloaded.paint(reloaded.layer("Behavior"), Vector2i(5, 4), TTileStamp.from_atlas(TDataTiles.SOURCE_BEHAVIOR, grass, grass))
+	reloaded.history.finish()
+	reloaded.save()
+	check(FileAccess.get_file_as_string(file).count("[node name=\"Behavior\"") == 1, "data: a second save does not add it again")
+
+
+## A map saved by the editor loads in Godot with the painted tiles, a new Behavior layer included.
+func _test_godot_loads() -> void:
+	var root: String = ProjectSettings.globalize_path("res://")
+	var copy: String = "res://app/modules/pokebw2/demo/maps/zz_editor_check.tscn"
+	DirAccess.copy_absolute(root.path_join("app/modules/pokebw2/demo/maps/petalburg_city.tscn"), ProjectSettings.globalize_path(copy))
+	TEditorTileSet.forget()
+	var map: TEditorMap = TEditorMap.load_from(root, copy)
+	check(map != null and map.layer("Behavior") != null and map.layer("Behavior").section == null, "godot: the demo map lacks a Behavior layer")
+	var grass: Vector2i = TDataTiles.behavior_coords(TBehavior.id_of("tall_grass"))
+	map.history.begin(map.layer("Behavior"))
+	map.paint(map.layer("Behavior"), Vector2i(6, 7), TTileStamp.from_atlas(TDataTiles.SOURCE_BEHAVIOR, grass, grass))
+	map.history.finish()
+	map.history.begin(map.layer("Ground"))
+	map.paint(map.layer("Ground"), Vector2i(2, 3), TTileStamp.single(TTileCells.Tile.make(0, Vector2i(1, 0))))
+	map.history.finish()
+	map.save()
+	var scene: PackedScene = ResourceLoader.load(copy, "PackedScene", ResourceLoader.CACHE_MODE_IGNORE) as PackedScene
+	check(scene != null, "godot: the saved scene loads")
+	if scene != null:
+		var node: Node = scene.instantiate()
+		var behavior_layer: TileMapLayer = node.get_node_or_null("Behavior") as TileMapLayer
+		var ground_layer: TileMapLayer = node.get_node_or_null("Ground") as TileMapLayer
+		check(behavior_layer != null and behavior_layer.get_cell_atlas_coords(Vector2i(6, 7)) == grass and behavior_layer.get_cell_source_id(Vector2i(6, 7)) == TDataTiles.SOURCE_BEHAVIOR, "godot: the new Behavior layer has the grass")
+		check(ground_layer != null and ground_layer.get_cell_atlas_coords(Vector2i(2, 3)) == Vector2i(1, 0), "godot: the painted Ground tile")
+		node.free()
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(copy))

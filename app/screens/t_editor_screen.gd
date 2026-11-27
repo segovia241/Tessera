@@ -296,8 +296,7 @@ func _layers_panel() -> Control:
 		var layer: TEditorMap.Layer = map.layers[i]
 		var row: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
 		var shown: CheckBox = CheckBox.new()
-		shown.button_pressed = map_view.is_layer_visible(layer.name) and not layer.data
-		shown.disabled = layer.data
+		shown.button_pressed = map_view.is_layer_visible(layer.name)
 		shown.tooltip_text = "APP_EDITOR_LAYER_SHOWN"
 		shown.toggled.connect(func(on: bool) -> void: map_view.set_layer_visible(layer.name, on))
 		row.add_child(shown)
@@ -309,7 +308,6 @@ func _layers_panel() -> Control:
 		pick.theme_type_variation = TTokens.FLAT_BUTTON
 		pick.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		pick.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		pick.disabled = layer.data
 		pick.tooltip_text = "APP_EDITOR_LAYER_DATA" if layer.data else "APP_EDITOR_LAYER_PAINT"
 		pick.button_pressed = layer == map_view.active_layer
 		pick.pressed.connect(set_active_layer.bind(layer))
@@ -327,6 +325,8 @@ func _layers_panel() -> Control:
 func set_active_layer(layer: TEditorMap.Layer) -> void:
 	var changed_set: bool = map_view.active_layer == null or layer == null or map_view.active_layer.tile_set != layer.tile_set
 	map_view.active_layer = layer
+	if layer != null and layer.data:
+		map_view.set_layer_visible(layer.name, true)
 	if changed_set:
 		map_view.stamp = null
 	if map_view.stamp == null and layer != null and layer.tile_set != null and not layer.tile_set.sources.is_empty():
@@ -363,8 +363,16 @@ func _tiles_panel() -> Control:
 	var picker: OptionButton = OptionButton.new()
 	picker.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	for id: int in ids:
-		picker.add_item(tr("APP_EDITOR_TILE_SOURCE").format({"n": id + 1}))
+		if layer.data:
+			picker.add_item(tr("APP_EDITOR_DATA_COLLISION") if id == TDataTiles.SOURCE_COLLISION else tr("APP_EDITOR_DATA_BEHAVIOR"))
+		else:
+			picker.add_item(tr("APP_EDITOR_TILE_SOURCE").format({"n": id + 1}))
 	picker.visible = ids.size() > 1
+	picker.clip_text = true
+	picker.custom_minimum_size = Vector2(0, TTokens.TOUCH_MIN)
+	picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if layer.data:
+		picker.tooltip_text = "%s\n%s" % [tr("APP_EDITOR_DATA_COLLISION_TIP"), tr("APP_EDITOR_DATA_BEHAVIOR_TIP")]
 	box.add_child(picker)
 	var scroll: ScrollContainer = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL

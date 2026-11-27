@@ -16,6 +16,8 @@ class Layer:
 	var cells: TTileCells = null
 	var tile_set: TEditorTileSet = null
 	var tile_set_path: String = ""
+	## The `tile_set` value of its node (`ExtResource("id")`), reused for a layer the editor adds.
+	var tile_set_value: String = ""
 	var z_index: int = 0
 	var visible: bool = true
 	var data: bool = false
@@ -58,13 +60,41 @@ static func load_from(project_dir: String, res_path: String) -> TEditorMap:
 		layer.z_index = node.property("z_index", "0").to_int()
 		layer.visible = node.property("visible", "true") != "false"
 		layer.data = layer.name in DATA_LAYER_NAMES or node.attribute("groups").contains("tessera_data")
-		var tile_set_ref: TGodotText.Section = text.ext_resource(TGodotText.reference_id(node.property("tile_set")))
+		layer.tile_set_value = node.property("tile_set")
+		var tile_set_ref: TGodotText.Section = text.ext_resource(TGodotText.reference_id(layer.tile_set_value))
 		if tile_set_ref != null:
 			layer.tile_set_path = tile_set_ref.attribute("path")
 			if not layer.data:
 				layer.tile_set = TEditorTileSet.load_from(project_dir, layer.tile_set_path)
 		map.layers.append(layer)
+	var data_set: TEditorTileSet = TEditorTileSet.data(map.tile_size())
+	for layer: Layer in map.layers:
+		if layer.data:
+			layer.tile_set = data_set
+	map._add_missing_data_layers()
 	return map
+
+
+## Gives the map the data layers it lacks (a map made before the Behavior layer existed), empty and
+## not in the file yet: `save` writes them when they hold cells.
+func _add_missing_data_layers() -> void:
+	var template: Layer = null
+	for item: Layer in layers:
+		if item.data:
+			template = item
+	if template == null:
+		return
+	for layer_name: String in DATA_LAYER_NAMES:
+		if layer(layer_name) != null:
+			continue
+		var added: Layer = Layer.new()
+		added.name = layer_name
+		added.cells = TTileCells.new()
+		added.tile_set = template.tile_set
+		added.tile_set_path = template.tile_set_path
+		added.tile_set_value = template.tile_set_value
+		added.data = true
+		layers.append(added)
 
 
 ## The rectangle every layer's cells cover, in cells.
@@ -132,12 +162,40 @@ func fill(target: Layer, cell: Vector2i, stamp: TTileStamp, everywhere: bool = f
 ## Writes the layers changed since the last save back into the scene, leaving every other line as
 ## it was. Returns an error.
 func save() -> Error:
+	var added: Array[Layer] = []
 	for changed: Layer in history.changed_layers():
+		if changed.section == null:
+			if not changed.cells.cells.is_empty():
+				added.append(changed)
+			continue
 		text.set_property(changed.section, "tile_map_data", changed.cells.to_value())
+	if not added.is_empty():
+		_insert_layers(added)
 	var error: Error = text.save()
 	if error == OK:
 		history.mark_saved()
 	return error
+
+
+## Writes new layer nodes after the map's last tile layer, then reads the text again so every
+## layer points at its section.
+func _insert_layers(added: Array[Layer]) -> void:
+	var after: int = 0
+	for item: Layer in layers:
+		if item.section != null:
+			after = maxi(after, item.section.end)
+	var new_lines: PackedStringArray = PackedStringArray()
+	for item: Layer in added:
+		new_lines.append_array(["[node name=\"%s\" type=\"TileMapLayer\" parent=\".\"]" % item.name,
+			"tile_map_data = " + item.cells.to_value(), "tile_set = " + item.tile_set_value, ""])
+	var insert_at: int = after
+	for i: int in new_lines.size():
+		text.lines.insert(insert_at + i, new_lines[i])
+	text.parse("\n".join(text.lines))
+	for node: TGodotText.Section in text.of_kind("node"):
+		var item: Layer = layer(node.attribute("name"))
+		if item != null and node.attribute("type") == "TileMapLayer":
+			item.section = node
 
 
 static func _same(a: TTileCells.Tile, b: TTileCells.Tile) -> bool:
