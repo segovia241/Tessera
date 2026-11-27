@@ -39,6 +39,135 @@ func build() -> Theme:
 	return theme
 
 
+## The dense theme of tool screens: controls `TTokens.DENSE_HEIGHT` high with the small font, small
+## radius and quiet borders; fields sit darker than the panel; secondary buttons are outlined; the
+## segmented control becomes a row of tabs underlined in the accent; lists are tighter.
+## It is the whole app theme with those overrides, so a screen that sets it still finds every
+## other style.
+func build_dense() -> Theme:
+	build()
+	var p: TPalette = palette
+	var r: int = TTokens.RADIUS_DENSE
+	var mv: float = maxf(4.0, ceil((TTokens.DENSE_HEIGHT - control_height(TTokens.FONT_SMALL)) / 2.0))
+	var mh: float = float(TTokens.SPACE_M)
+	var field_bg: Color = p.background
+	for type_name: StringName in [&"Button", &"OptionButton", &"LineEdit", &"ItemList", &"CheckBox", &"CheckButton", &"SpinBox"]:
+		theme.set_font_size("font_size", type_name, TTokens.FONT_SMALL)
+	theme.set_font("font", &"Button", _font_medium)
+	styles(&"Button", button_states(
+		box(p.surface_2, p.border, 1, r, mh, mv),
+		box(p.surface_3, p.border_strong, 1, r, mh, mv),
+		box(p.surface_3, p.border_strong, 1, r, mh, mv),
+		box(p.surface_2, p.border, 1, r, mh, mv), r))
+	button_colors(&"Button", p.text, p.text, p.text_disabled)
+	constants(&"Button", {"h_separation": TTokens.SPACE_S, "icon_max_width": 18, "outline_size": 0})
+
+	var opt: Dictionary = {}
+	var states: Dictionary = {
+		"normal": box(field_bg, p.border, 1, r, 10, mv),
+		"hover": box(field_bg, p.border_strong, 1, r, 10, mv),
+		"pressed": box(field_bg, p.accent, 1, r, 10, mv),
+		"disabled": box(p.surface_2, p.border, 1, r, 10, mv),
+	}
+	for key: String in states:
+		var s: StyleBoxFlat = states[key]
+		s.content_margin_right = 30
+		opt[key] = s
+		var m: StyleBoxFlat = s.duplicate()
+		m.content_margin_right = 10
+		m.content_margin_left = 30
+		opt[key + "_mirrored"] = m
+	opt["focus"] = focus_ring(r)
+	styles(&"OptionButton", opt)
+	button_colors(&"OptionButton", p.text, p.text, p.text_disabled)
+	theme.set_font("font", &"OptionButton", _font)
+	constants(&"OptionButton", {"arrow_margin": 10, "h_separation": TTokens.SPACE_S, "modulate_arrow": 0, "icon_max_width": 24})
+	icons(&"OptionButton", {"arrow": icon(&"chevron_down", 14, p.text_3)})
+
+	var focus: StyleBoxFlat = box(field_bg, p.accent, 1, r, 10, mv)
+	styles(&"LineEdit", {
+		"normal": box(field_bg, p.border, 1, r, 10, mv),
+		"focus": focus,
+		"read_only": box(p.surface_2, p.border, 1, r, 10, mv),
+	})
+	colors(&"LineEdit", {
+		"font_color": p.text, "font_selected_color": p.text, "font_uneditable_color": p.text_3,
+		"font_placeholder_color": p.text_3, "caret_color": p.accent,
+		"selection_color": Color(p.accent, 0.25), "clear_button_color": p.text_3,
+		"clear_button_color_pressed": p.accent,
+	})
+	constants(&"LineEdit", {"caret_width": 2, "minimum_character_width": 3})
+
+	variation(TTokens.PRIMARY_BUTTON, &"Button")
+	styles(TTokens.PRIMARY_BUTTON, button_states(
+		box(p.accent, Color.TRANSPARENT, 0, r, mh, mv), box(p.accent_hover, Color.TRANSPARENT, 0, r, mh, mv),
+		box(p.accent_pressed, Color.TRANSPARENT, 0, r, mh, mv), box(Color(p.accent, 0.4), Color.TRANSPARENT, 0, r, mh, mv), r))
+	button_colors(TTokens.PRIMARY_BUTTON, p.on_accent, p.on_accent, Color(p.on_accent, 0.7))
+	theme.set_font("font", TTokens.PRIMARY_BUTTON, _font_medium)
+
+	variation(TTokens.SECONDARY_BUTTON, &"Button")
+	styles(TTokens.SECONDARY_BUTTON, button_states(
+		box(Color.TRANSPARENT, p.border, 1, r, mh, mv),
+		box(p.accent_soft, Color(p.accent, 0.5), 1, r, mh, mv),
+		box(p.accent_soft.lerp(p.accent, 0.2), p.accent, 1, r, mh, mv),
+		box(Color.TRANSPARENT, p.border, 1, r, mh, mv), r))
+	button_colors(TTokens.SECONDARY_BUTTON, p.accent_text, p.accent_text, p.text_disabled)
+	theme.set_font("font", TTokens.SECONDARY_BUTTON, _font_medium)
+
+	variation(TTokens.FLAT_BUTTON, &"Button")
+	styles(TTokens.FLAT_BUTTON, button_states(
+		empty(TTokens.SPACE_S, mv), box(p.surface_2, Color.TRANSPARENT, 0, r, TTokens.SPACE_S, mv),
+		box(p.accent_soft, Color.TRANSPARENT, 0, r, TTokens.SPACE_S, mv), empty(TTokens.SPACE_S, mv), r))
+	button_colors(TTokens.FLAT_BUTTON, p.text_2, p.text, p.text_disabled)
+	colors(TTokens.FLAT_BUTTON, {"font_pressed_color": p.accent_text, "font_hover_pressed_color": p.accent_text})
+
+	var iv: float = float(TTokens.DENSE_HEIGHT - 18) / 2.0
+	variation(TTokens.ICON_BUTTON, &"Button")
+	styles(TTokens.ICON_BUTTON, button_states(
+		empty(iv, iv), box(p.surface_2, Color.TRANSPARENT, 0, r, iv, iv),
+		box(p.accent_soft, Color.TRANSPARENT, 0, r, iv, iv), empty(iv, iv), r))
+	button_colors(TTokens.ICON_BUTTON, p.text_2, p.text, p.text_disabled)
+	colors(TTokens.ICON_BUTTON, {"icon_pressed_color": p.accent_text, "icon_hover_pressed_color": p.accent_text})
+
+	var tv: float = maxf(4.0, ceil((TTokens.DENSE_HEIGHT + 4 - control_height(TTokens.FONT_SMALL)) / 2.0))
+	var tab_on: StyleBoxFlat = box(Color.TRANSPARENT, p.accent, 0, 0, mh, tv)
+	tab_on.border_width_bottom = 2
+	variation(TTokens.SEGMENT_BUTTON, &"Button")
+	styles(TTokens.SEGMENT_BUTTON, {
+		"normal": empty(mh, tv), "hover": box(Color(p.text, 0.04), Color.TRANSPARENT, 0, r, mh, tv),
+		"pressed": tab_on, "hover_pressed": tab_on, "disabled": empty(mh, tv), "focus": focus_ring(r),
+	})
+	button_colors(TTokens.SEGMENT_BUTTON, p.text_2, p.text, p.text_disabled)
+	colors(TTokens.SEGMENT_BUTTON, {"font_pressed_color": p.text, "font_hover_pressed_color": p.text})
+	theme.set_font("font", TTokens.SEGMENT_BUTTON, _font_medium)
+	theme.set_font_size("font_size", TTokens.SEGMENT_BUTTON, TTokens.FONT_SMALL)
+	var strip: StyleBoxFlat = box(Color.TRANSPARENT, p.border, 0, 0, 0, 0)
+	strip.border_width_bottom = 1
+	variation(TTokens.SEGMENTED_BAR, &"PanelContainer")
+	styles(TTokens.SEGMENTED_BAR, {"panel": strip})
+
+	var sel: StyleBoxFlat = box(p.accent_soft, Color.TRANSPARENT, 0, r, TTokens.SPACE_S, TTokens.SPACE_XS)
+	styles(&"ItemList", {
+		"panel": box(Color.TRANSPARENT, Color.TRANSPARENT, 0, r, 2, 2),
+		"focus": empty(), "selected": sel, "selected_focus": sel,
+		"hovered": box(p.surface_2, Color.TRANSPARENT, 0, r, TTokens.SPACE_S, TTokens.SPACE_XS),
+		"cursor": empty(), "cursor_unfocused": empty(),
+	})
+	colors(&"ItemList", {"font_color": p.text_2, "font_selected_color": p.accent_text, "font_hovered_color": p.text, "guide_color": Color.TRANSPARENT})
+	constants(&"ItemList", {"v_separation": 6, "h_separation": TTokens.SPACE_S})
+
+	for type_name: StringName in [&"CheckBox", &"CheckButton"]:
+		var toggle_hover: StyleBoxFlat = box(p.surface_2, Color.TRANSPARENT, 0, r, TTokens.SPACE_XS, 2)
+		styles(type_name, {
+			"normal": empty(TTokens.SPACE_XS, 2), "pressed": empty(TTokens.SPACE_XS, 2), "disabled": empty(TTokens.SPACE_XS, 2),
+			"hover": toggle_hover, "hover_pressed": toggle_hover, "focus": focus_ring(r),
+		})
+
+	_label_variation(TTokens.SECONDARY_TEXT, _font, TTokens.FONT_SMALL, p.text_2)
+	_label_variation(TTokens.FIELD_LABEL, _font_medium, TTokens.FONT_SMALL, p.text_2)
+	return theme
+
+
 func control_height(font_size: int) -> int:
 	return int(ceil(_font.get_height(font_size)))
 
@@ -91,20 +220,14 @@ func with_shadow(s: StyleBoxFlat, size: int, offset_y: float) -> StyleBoxFlat:
 	return s
 
 
+## Theme icons are scalable SVG textures: crisp at any UI scale and saved at their own size (an
+## ImageTexture's size override is lost when the theme is saved).
 func icon(icon_name: StringName, size: int, color: Color) -> Texture2D:
-	var image: Image = Image.new()
-	image.load_svg_from_string(TIcons.svg(icon_name, size, color, 2.4), TIcons.RENDER_SCALE)
-	var tex: ImageTexture = ImageTexture.create_from_image(image)
-	tex.set_size_override(Vector2i(size, size))
-	return tex
+	return DPITexture.create_from_string(TIcons.svg(icon_name, size, color, 2.4), 1.0)
 
 
-func svg_texture(svg: String, w: int, h: int) -> Texture2D:
-	var image: Image = Image.new()
-	image.load_svg_from_string(svg, TIcons.RENDER_SCALE)
-	var tex: ImageTexture = ImageTexture.create_from_image(image)
-	tex.set_size_override(Vector2i(w, h))
-	return tex
+func svg_texture(svg: String, _w: int, _h: int) -> Texture2D:
+	return DPITexture.create_from_string(svg, 1.0)
 
 
 func styles(type_name: StringName, map: Dictionary) -> void:

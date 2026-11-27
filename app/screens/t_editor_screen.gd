@@ -77,6 +77,9 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 	var column: VBoxContainer = TUi.vbox(0)
 	column.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(column)
+	theme = TUi.load_dense_theme(app.is_dark if app != null else true)
+	if app != null:
+		app.theme_applied.connect(func(dark: bool) -> void: theme = TUi.load_dense_theme(dark))
 	app_bar = TAppBar.new()
 	app_bar.show_back = true
 	app_bar.title = String(project.get("name", "APP_EDITOR_PROJECT"))
@@ -106,9 +109,12 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 		names.append(String(t.get("title", "")))
 	var tab_scroll: ScrollContainer = ScrollContainer.new()
 	tab_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	var tab_row: MarginContainer = TUi.margin(TTokens.SPACE_S)
+	var tab_row: MarginContainer = TUi.margin(0)
+	tab_row.add_theme_constant_override("margin_left", TTokens.SPACE_S)
 	tab_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tabs = TSegmented.new()
+	tabs.compact = true
+	tabs.expand = false
 	tabs.options = names
 	tabs.selected_changed.connect(_show_tab)
 	tab_row.add_child(tabs)

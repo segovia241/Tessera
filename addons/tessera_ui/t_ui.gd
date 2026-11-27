@@ -15,6 +15,17 @@ static func load_theme(dark: bool) -> Theme:
 	return TThemeBuilder.build_dark() if dark else TThemeBuilder.build_light()
 
 
+## The dense theme for tool screens (`TThemeBuilder.build_dense`). Set on a screen, it only changes the
+## controls it styles; everything else keeps the app theme.
+static func load_dense_theme(dark: bool) -> Theme:
+	var path: String = TTokens.DENSE_THEME_DARK_PATH if dark else TTokens.DENSE_THEME_LIGHT_PATH
+	if ResourceLoader.exists(path):
+		var t: Theme = load(path) as Theme
+		if t != null:
+			return t
+	return TThemeBuilder.new(TPalette.dark() if dark else TPalette.light()).build_dense()
+
+
 static func label(text: String, variation: StringName = &"") -> Label:
 	var l: Label = Label.new()
 	l.text = text

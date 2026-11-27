@@ -444,3 +444,16 @@ tests/run.sh test_ui_theme test_project_service test_app_smoke
 ```
 
 Temporary files go to `~/.cache/tessera_tests/` (never `/tmp`) and are removed at the end.
+
+## Dense theme (tool screens)
+
+`TThemeBuilder.build_dense()` is the whole app theme plus denser controls: 32 px fields, selects
+and buttons with the small font and a 6 px radius, fields darker than the panel with quiet
+borders, outlined secondary buttons, tighter lists, compact check boxes, and the segmented control
+as underlined tabs (`TSegmented.compact`). It is saved as `tessera_theme_dense*.tres` by
+`tools/ui/build_theme.gd`; a screen sets it with `TUi.load_dense_theme(dark)` (the map editor does,
+following the app's light or dark mode). It must stay a complete theme: a screen theme is searched
+before the app's for every type, so a partial one would hide the app's variations.
+
+Theme icons are `DPITexture`s made from the SVG: an `ImageTexture`'s size override is lost when the
+theme is saved, which made every arrow and check box twice its size.

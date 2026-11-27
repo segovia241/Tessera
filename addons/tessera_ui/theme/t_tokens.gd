@@ -5,6 +5,12 @@ extends RefCounted
 
 const THEME_LIGHT_PATH: String = "res://addons/tessera_ui/theme/tessera_theme.tres"
 const THEME_DARK_PATH: String = "res://addons/tessera_ui/theme/tessera_theme_dark.tres"
+## The dense theme of tool screens (the map editor): smaller fields, buttons, lists and tabs.
+const DENSE_THEME_LIGHT_PATH: String = "res://addons/tessera_ui/theme/tessera_theme_dense.tres"
+const DENSE_THEME_DARK_PATH: String = "res://addons/tessera_ui/theme/tessera_theme_dense_dark.tres"
+## Height of the dense theme's controls.
+const DENSE_HEIGHT: int = 32
+const RADIUS_DENSE: int = 6
 const FONT_PATH: String = "res://addons/tessera_ui/fonts/AdwaitaSans-Regular.ttf"
 
 const SPACE_XS: int = 4

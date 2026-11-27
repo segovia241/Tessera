@@ -11,6 +11,8 @@ signal selected_changed(index: int)
 @export var selected: int = 0: set = set_selected
 ## Makes every option share the available width.
 @export var expand: bool = true: set = set_expand
+## Leaves the height to the theme (the dense theme's tabs) instead of the touch height.
+@export var compact: bool = false: set = set_compact
 
 var buttons: Array[Button] = []
 var _row: HBoxContainer
@@ -35,7 +37,7 @@ func set_options(value: PackedStringArray) -> void:
 		b.theme_type_variation = TTokens.SEGMENT_BUTTON
 		b.toggle_mode = true
 		b.button_group = _group
-		b.custom_minimum_size.y = TTokens.TOUCH_MIN - 6
+		b.custom_minimum_size.y = 0 if compact else TTokens.TOUCH_MIN - 6
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL if expand else Control.SIZE_FILL
 		b.button_pressed = i == selected
 		b.pressed.connect(_on_pressed.bind(i))
@@ -47,6 +49,12 @@ func set_selected(value: int) -> void:
 	selected = clampi(value, 0, maxi(0, options.size() - 1))
 	for i: int in buttons.size():
 		buttons[i].set_pressed_no_signal(i == selected)
+
+
+func set_compact(value: bool) -> void:
+	compact = value
+	for b: Button in buttons:
+		b.custom_minimum_size.y = 0 if value else TTokens.TOUCH_MIN - 6
 
 
 func set_expand(value: bool) -> void:
