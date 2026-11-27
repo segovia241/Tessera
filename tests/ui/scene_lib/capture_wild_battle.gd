@@ -79,6 +79,28 @@ func _run() -> void:
 	await _until(func() -> bool: return not TBw2WildBattle.is_running(), 2400)
 	await _frames(60)
 	await _shot("wild_return")
+	var joey: Array[TPokemon] = [TPokemon.create("Patrat", 3), TPokemon.create("Lillipup", 4)]
+	joey[0].hp = 1
+	joey[1].hp = 1
+	battle = TBw2WildBattle.start(map, player, joey, {"terrain": TBw2WildBattle.TERRAIN_GRASS, "trainer": true,
+		"trainer_name": "Joey", "defeat_text": "You're strong!", "money_base": 4, "can_run": false})
+	battle.interactive = false
+	await _until(func() -> bool: return battle.scene != null and battle.scene.request != null and battle.scene.command_menu.visible, 6000)
+	await _shot("trainer_start")
+	for turn: int in 4:
+		if not TBw2WildBattle.is_running():
+			break
+		await _until(func() -> bool: return not TBw2WildBattle.is_running() or (battle.scene.request != null and battle.scene.command_menu.visible), 3000)
+		if not TBw2WildBattle.is_running() or _said_start(battle, "You defeated"):
+			break
+		battle.scene.command_menu.fight_button.pressed.emit()
+		await _frames(10)
+		battle.scene.move_menu.move_chosen.emit(_attack(snivy) - 1, "")
+		await _until(func() -> bool: return _said_start(battle, "You defeated") or not battle.scene.command_menu.visible, 600)
+		await _until(func() -> bool: return _said_start(battle, "You defeated") or battle.scene.command_menu.visible, 2400)
+	await _until(func() -> bool: return _said_start(battle, "Hilda got") or _said_start(battle, "Player got") or not TBw2WildBattle.is_running(), 2400)
+	await _frames(10)
+	await _shot("trainer_prize")
 	quit()
 
 

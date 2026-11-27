@@ -291,3 +291,11 @@ normal scripts. The other pokeemerald types (`ON_RESUME`, `ON_WARP_INTO_MAP_TABL
 | `TScript.clear_cache()` | Forgets compiled files (to reload changed ones) |
 | `TPksCompiler.compile(source, options) -> {ok, output, error}` | The compiler by itself |
 | `TesseraMapScripts.of(map)` | The scripts node of a map: `run(label, target)`, `is_running()`, `contexts`, signals `script_started`, `script_finished` |
+
+## Trainer battles (Pokémon module)
+
+| Command | What it does |
+|---|---|
+| `trainerbattle_single ID[, INTRO, DEFEAT]` | Intro text, then the battle against trainer ID (`THIS` for the character talked to, a character's name, or an id of `data/trainers.json`). Won: beaten for good and VAR_RESULT = 1. Already beaten: only its defeat text. |
+| `trainerbattle_no_intro ID` | The same without the intro text. |
+| `trainerbattle_two_trainers ID` | For now, the first trainer's battle. |

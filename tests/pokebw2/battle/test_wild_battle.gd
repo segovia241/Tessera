@@ -40,6 +40,7 @@ func run() -> void:
 	await _test_field_caught()
 	await _test_field_caught_to_box()
 	await _test_field_won()
+	await _test_trainer_won()
 	await _test_field_ran()
 	await _test_field_blackout()
 	for i: int in 10:
@@ -551,6 +552,19 @@ func _test_field_won() -> void:
 	check(_has_text(battle.messages, "Snivy gained %d Exp. Points!" % gained), "won: the experience message")
 	check(snivy.evs["atk"] == 1, "won: Patrat's Attack EV")
 	check(not _has_text(battle.messages, "Hilda won the battle!"), "won: no trainer win message in a wild battle")
+
+
+func _test_trainer_won() -> void:
+	var snivy: TPokemon = TPokemon.create("Snivy", 40)
+	_new_party([snivy])
+	var money: int = TBag.current().money
+	var battle: TBw2WildBattle = _field_battle([_pokemon("Patrat", 2, 5), _pokemon("Lillipup", 3, 5)], _drive_fight,
+		{"trainer": true, "trainer_name": "Joey", "defeat_text": "You're strong!", "money_base": 4, "can_run": false})
+	check(battle.ball_refusal() == &"BW2_BATTLE_BALL_TRAINER", "trainer: no Balls")
+	var outcome: StringName = await _await_outcome(battle)
+	check_eq(outcome, TBw2WildBattle.WON, "trainer: both of its Pokémon beaten")
+	check(_has_text(battle.messages, "You defeated Joey!") and _has_text(battle.messages, "You're strong!"), "trainer: defeat texts")
+	check_eq(TBag.current().money - money, 4 * 3 * 4, "trainer: prize money")
 
 
 var _exp_seen: Array[float] = [-1.0, -1.0]

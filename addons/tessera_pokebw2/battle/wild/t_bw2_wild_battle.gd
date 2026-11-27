@@ -27,6 +27,8 @@ extends RefCounted
 signal finished(outcome: StringName)
 
 ## Seconds the experience bar takes to fill a whole level.
+## A trainer class's base money when its trainer names none (a Youngster's).
+const DEFAULT_MONEY_BASE: int = 4
 const EXP_FILL_SECONDS: float = 1.2
 const WON: StringName = &"won"
 const RAN: StringName = &"ran"
@@ -68,9 +70,14 @@ var map: TesseraMap = null
 var player: TesseraActor = null
 var wild: Array[TPokemon] = []
 var context: Dictionary = {}
+## The money a beaten trainer paid.
+var prize: int = 0
 var outcome: StringName = &""
 ## The outcome of the last wild battle that ended (scripts read it after `dowildbattle`).
 static var last_outcome: StringName = &""
+## Whether the simulator ran its warm-up battle on the main thread: its classes set up static data
+## when first used, and the first battle of a run, started cold on its thread, stalled on them.
+static var _simulator_warm: bool = false
 
 ## The pieces of the running battle (null before `run` and after the end).
 var screen: TBw2BattleScreen = null
@@ -105,6 +112,9 @@ var _ended: bool = false
 static func start(on_map: TesseraMap, by: TesseraActor, opponents: Array[TPokemon], battle_context: Dictionary = {}) -> TBw2WildBattle:
 	if is_running():
 		return null
+	if not _simulator_warm:
+		_simulator_warm = true
+		TShowdownEngine.warm_up()
 	var battle: TBw2WildBattle = TBw2WildBattle.new()
 	battle.map = on_map
 	battle.player = by
@@ -223,6 +233,34 @@ func run() -> void:
 	await _after_battle()
 
 
+## A trainer's battle (`context.trainer`): the foes are its team, sent out one after another; no
+## running and no Balls; 1.5 times the experience; the prize money after winning.
+func is_trainer() -> bool:
+	return bool(context.get("trainer", false))
+
+
+## After beating a trainer: "You defeated …!", its defeat text, then the prize money
+## (`prize_money`), added to the bag.
+func _trainer_won() -> void:
+	var name: String = str(context.get("trainer_name", ""))
+	await _say(&"BW2_BATTLE_TRAINER_DEFEATED", {"trainer": name})
+	var defeat: String = str(context.get("defeat_text", ""))
+	if not defeat.is_empty():
+		await scene.presenter.say(TScript.format_text(tr(defeat)))
+	prize = prize_money(wild, int(context.get("money_base", DEFAULT_MONEY_BASE)))
+	if prize > 0:
+		TBag.current().add_money(prize)
+		await _say(&"BW2_BATTLE_PRIZE_MONEY", {"player": player_name(), "money": prize})
+
+
+## The prize of a trainer: 4 times the last Pokémon's level times its class's base money (as the GBA
+## and DS games pay).
+static func prize_money(team: Array[TPokemon], money_base: int) -> int:
+	if team.is_empty():
+		return 0
+	return 4 * team[team.size() - 1].level * maxi(0, money_base)
+
+
 ## The context the engine needs (capture and running), with the clock's night when not given.
 func engine_context() -> Dictionary:
 	var result: Dictionary = context.duplicate()
@@ -257,6 +295,9 @@ func _prepare_scene() -> void:
 	presenter.foe_appear_key = &"BW2_BATTLE_WILD_APPEARED"
 	presenter.foes_first = true
 	presenter.announce_end = false
+	if is_trainer():
+		presenter.foe_name_key = &"BATTLE_FOE_NAME"
+		presenter.foe_appear_key = &""
 	presenter.exp_fraction_for = exp_fraction
 	if context.has("speed"):
 		presenter.speed = float(context["speed"])
@@ -494,6 +535,8 @@ func use_item(item_id: String) -> String:
 
 ## Why a Ball cannot be thrown now (`BtlvCore_StartItemSelect`, `BBagMain_CheckUse`), or &"".
 func ball_refusal() -> StringName:
+	if is_trainer():
+		return &"BW2_BATTLE_BALL_TRAINER"
 	if TParty.current().is_full() and TPokemonBoxes.shared().is_full():
 		return &"BW2_BATTLE_BALL_NO_ROOM"
 	var standing: int = 0
@@ -556,6 +599,8 @@ func _after_battle() -> void:
 		TBw2WildEngine.OUTCOME_LOST:
 			await _black_out()
 		_:
+			if is_trainer():
+				await _trainer_won()
 			await _leave(WON)
 
 

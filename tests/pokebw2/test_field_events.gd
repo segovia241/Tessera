@@ -40,8 +40,75 @@ func run() -> void:
 	check_eq(TBag.current().count(&"sitrusberry"), berries + 3, "berry tree: none again the same day")
 	check(tree.visible, "berry tree: stays")
 	await _close_messages()
+	await _test_trainer(map)
 	map.queue_free()
 	await _frames(2)
+
+
+func _test_trainer(map: TesseraMap) -> void:
+	TParty.current().clear()
+	var lead: TPokemon = TPokemon.create("Snivy", 40)
+	TParty.current().add(lead)
+	var money: int = TBag.current().money
+	var joey: TesseraActor = _add(map, "ZzJoey", Vector2i(38, 3), TBw2FieldEvent.Kind.TRAINER, "", 1, "")
+	var data: TBw2FieldEvent = joey.get_node("Pokemon") as TBw2FieldEvent
+	data.trainer_name = "Joey"
+	data.party = PackedStringArray(["Patrat 2", "Lillipup 3"])
+	data.intro_text = "Let's battle!"
+	data.defeat_text = "You're strong!"
+	data._ready()
+	var found: Dictionary = TBw2Trainers.find_for_test(map, joey)
+	check(found.get("name") == "Joey" and (found.get("party", []) as Array).size() == 2, "trainer: its name and team from the editor's component")
+	_talk(map, joey)
+	var battle: TBw2WildBattle = null
+	var seen_trainer: bool = false
+	var refused_run: bool = false
+	for i: int in 12000:
+		await physics_frame
+		if TMessage.is_open() and TBw2WildBattle.active == null:
+			_press_a()
+		if TBw2WildBattle.active != null:
+			battle = TBw2WildBattle.active
+		if battle != null and TBw2WildBattle.active != null and battle.scene != null:
+			seen_trainer = seen_trainer or (battle.is_trainer() and battle.wild.size() == 2 and not bool(battle.context.get("can_run", true)))
+			refused_run = refused_run or battle.ball_refusal() == &"BW2_BATTLE_BALL_TRAINER"
+			battle.interactive = false
+			battle.scene.presenter.speed = 0.0
+			if battle.scene.command_menu.visible:
+				battle.scene.command_menu.fight_button.pressed.emit()
+			elif battle.scene.move_menu.visible:
+				battle.scene.move_menu.move_chosen.emit(_attack(lead), "")
+		if TBw2WildBattle.active == null and not TBw2Encounters.is_busy() and seen_trainer:
+			break
+	await _frames(10)
+	check(seen_trainer, "trainer: the battle has its two Pokémon, no running")
+	check(refused_run, "trainer: no Balls against a trainer")
+	check(TScript.trainer_defeated(str(found["key"])), "trainer: beaten for good (%s)" % found["key"])
+	check(TBag.current().money == money + 4 * 3 * 4, "trainer: the prize money (%d)" % (TBag.current().money - money))
+	await _close_messages()
+	_talk(map, joey)
+	await _frames(20)
+	check(TBw2WildBattle.active == null and not TBw2Encounters.is_busy(), "trainer: beaten, it only talks")
+	await _close_messages()
+
+
+func _attack(pokemon: TPokemon) -> int:
+	for i: int in pokemon.moves.size():
+		var move: BattleMove = BattleDex.get_move(pokemon.moves[i])
+		if move != null and move.category != "Status":
+			return i
+	return 0
+
+
+func _press_a() -> void:
+	var press: InputEventAction = InputEventAction.new()
+	press.action = TPad.action(TPad.A)
+	press.pressed = true
+	Input.parse_input_event(press)
+	var release: InputEventAction = InputEventAction.new()
+	release.action = TPad.action(TPad.A)
+	release.pressed = false
+	Input.parse_input_event(release)
 
 
 func _add(map: TesseraMap, node_name: String, cell: Vector2i, kind: TBw2FieldEvent.Kind, item: String, quantity: int, flag: String) -> TesseraActor:

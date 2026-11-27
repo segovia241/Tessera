@@ -61,6 +61,10 @@ func _init(p_map: TEditorMap = null, p_event: TMapEvent = null, p_edit: Callable
 			_field(grid, "APP_BW2_EVENT_LEVEL", _spin(1, 100, event.component_text("level", "50").to_int(), func(v: int) -> void:
 				_apply(func() -> void: event.set_component_raw("level", str(v) if v != 50 else ""))))
 		TRAINER:
+			_field(grid, "APP_BW2_EVENT_TRAINER_NAME", _line(event.component_text("trainer_name"), func(text: String) -> void:
+				_apply(func() -> void: event.set_component_raw("trainer_name", TMapEvent.raw_string(text) if not text.is_empty() else ""))))
+			_field(grid, "APP_BW2_EVENT_MONEY", _spin(0, 255, event.component_text("money_base", "4").to_int(), func(v: int) -> void:
+				_apply(func() -> void: event.set_component_raw("money_base", str(v) if v != 4 else ""))))
 			_field(grid, "APP_BW2_EVENT_SIGHT", _spin(0, 10, event.component_text("sight", "3").to_int(), func(v: int) -> void:
 				_apply(func() -> void: event.set_component_raw("sight", str(v) if v != 3 else ""))))
 			_field(grid, "APP_BW2_EVENT_INTRO", _line(event.component_text("intro_text"), func(text: String) -> void:
@@ -81,7 +85,6 @@ func _init(p_map: TEditorMap = null, p_event: TMapEvent = null, p_edit: Callable
 						grown.append("%s %d" % [chosen, 5])
 						set_team(grown)))
 				add_child(add)
-			add_child(TUi.wrapped_label("APP_BW2_EVENT_TRAINER_NOTE", TTokens.CAPTION))
 	add_child(HSeparator.new())
 
 

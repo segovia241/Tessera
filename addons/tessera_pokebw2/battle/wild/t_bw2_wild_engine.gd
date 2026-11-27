@@ -517,7 +517,7 @@ func _award(foe_index: int) -> PackedStringArray:
 			"traded": bool(record.get("traded", false)),
 			"foreign": bool(record.get("foreign", false)),
 		})
-	var gains: PackedInt32Array = TBw2Experience.award(TBw2SpeciesData.base_exp(species), int(foe.level), members)
+	var gains: PackedInt32Array = TBw2Experience.award(TBw2SpeciesData.base_exp(species), int(foe.level), members, bool(_context.get("trainer", false)))
 	var added: PackedStringArray = PackedStringArray()
 	var species_yield: Dictionary[String, int] = TBw2SpeciesData.ev_yield(species)
 	for i: int in gains.size():

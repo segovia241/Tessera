@@ -41,7 +41,8 @@ static func build(from_party: TParty, opponents: Array[TPokemon], context: Dicti
 	var double: bool = (bool(context.get("double", false)) or not String(context.get("partner", "")).is_empty()) and opponents.size() > 1
 	var battle_format: String = TBattleBackend.DOUBLES if double else TBattleBackend.SINGLES
 	var name: String = player_name if not player_name.is_empty() else "Player"
-	made.setup = TBattleSetup.vs_ai("]".join(entries), "]".join(foe_entries), battle_format, name, AI_NAME)
+	var foe_name: String = str(context.get("trainer_name", "")) if bool(context.get("trainer", false)) else ""
+	made.setup = TBattleSetup.vs_ai("]".join(entries), "]".join(foe_entries), battle_format, name, foe_name if not foe_name.is_empty() else AI_NAME)
 	made.setup.options = {"wild": {"party": party_data, "foes": foes, "items": medicine_effects(bag),
 		"context": engine_context(context)}}
 	return made
@@ -138,7 +139,7 @@ static func medicine_effects(bag: TBag) -> Dictionary:
 
 static func engine_context(context: Dictionary) -> Dictionary:
 	var result: Dictionary = {}
-	for key: String in ["can_run", "dark_grass", "fishing", "dark_place", "night", "dex_caught", "caught_species"]:
+	for key: String in ["can_run", "dark_grass", "fishing", "dark_place", "night", "dex_caught", "caught_species", "trainer"]:
 		if context.has(key):
 			result[key] = context[key]
 	if not result.has("can_run"):

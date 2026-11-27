@@ -19,6 +19,10 @@ enum Kind { ITEM, HIDDEN_ITEM, BERRY_TREE, STATIC, TRAINER }
 @export_range(1, 100) var level: int = 50
 ## A trainer's team: "Species level" per Pokémon.
 @export var party: PackedStringArray = PackedStringArray()
+## A trainer's name as the game shows it ("Youngster Joey"); empty: the character's node name.
+@export var trainer_name: String = ""
+## A trainer's class base money: the prize is 4 × its last Pokémon's level × this.
+@export_range(0, 255) var money_base: int = 4
 ## How many cells a trainer sees ahead.
 @export_range(0, 10) var sight: int = 3
 ## What a trainer says before battling and after losing.
@@ -31,10 +35,6 @@ func _ready() -> void:
 		return
 	var event: TesseraEvent = get_parent().get_node_or_null("Event") as TesseraEvent if get_parent() != null else null
 	if event == null:
-		return
-	if kind == Kind.TRAINER:
-		if event.script_label.is_empty() and event.message.is_empty():
-			event.message = intro_text
 		return
 	var path: String = TBw2FieldEvents.PROGRAM_PREFIX + str(get_path())
 	TScript.register_program(path, TBw2FieldEvents.source(self))

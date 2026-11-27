@@ -148,3 +148,18 @@ up and the return to the map.
 - Revive in battle works on fainted members (they enter the battle fainted); PP items and battle
   items (X Attack...) are not supported, as on the field.
 - Forms' own personal data (Deoxys, Rotom...): they use the base species' catch rate and experience.
+
+## Trainer battles
+
+The same battle runs a trainer's (`context.trainer`, from `TBw2Trainers`, the `trainerbattle_*`
+commands): the foes are its team, sent out one after another; Run is refused and Balls are blocked
+(`BW2_BATTLE_BALL_TRAINER`); experience is 1.5 times; after winning, "You defeated X!", its defeat
+text and the prize money (4 × its last Pokémon's level × its class's base money, `money_base`).
+
+A trainer is set on a character with its `Pokemon` component of kind Trainer (the map editor: name,
+team "Species level", sight, intro and defeat texts, base money); talking to it runs
+`trainerbattle_single(THIS)`. Scripts can also name a trainer of `res://data/trainers.json`. Beaten,
+it is kept in the save (`TScript.set_trainer_defeated`) and only says its defeat text.
+
+The simulator runs a warm-up battle on the main thread before the first battle of a run
+(`TShowdownEngine.warm_up`): started cold on the battle thread, its classes' static data was missing.
