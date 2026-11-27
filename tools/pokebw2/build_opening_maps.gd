@@ -1,0 +1,198 @@
+extends SceneTree
+## Wires the opening's Emerald maps after `tools/demo/make_emerald_map2d.gd` converted them, in a
+## project made from the Pokémon template (paths are the project's):
+## godot --headless --path <project> -s res://tools/build_opening_maps.gd
+##
+## The truck's door leads to Littleroot's `TruckExit`; the houses, the lab and Oldale's mart get
+## their warps both ways; Mom, the truck, the lab's aide and Poké Balls and the mart's clerk are
+## placed; the house's door trigger and each map's script file (`res://maps/<map>.pks`) are set; Route
+## 101 gets its wild table.
+
+const ACTOR: String = "res://addons/tessera_runtime/nodes/tessera_actor.gd"
+const EVENT: String = "res://addons/tessera_runtime/script/nodes/tessera_event.gd"
+const WARP: String = "res://addons/tessera_runtime/nodes/tessera_warp.gd"
+const TRIGGER: String = "res://addons/tessera_runtime/script/nodes/tessera_script_trigger.gd"
+const SCRIPTS: String = "res://addons/tessera_runtime/script/nodes/tessera_map_scripts.gd"
+const BW2_PROPERTIES: String = "res://addons/tessera_pokebw2/maps/t_bw2_map_properties.gd"
+const CHARACTERS: String = "res://assets/bw2/characters/"
+
+
+func _init() -> void:
+	_truck()
+	_littleroot()
+	_house_1f()
+	_house_2f()
+	_lab()
+	_route_101()
+	_oldale()
+	_mart()
+	quit()
+
+
+func _open(map_name: String) -> TesseraMap:
+	return (load("res://maps/%s.tscn" % map_name) as PackedScene).instantiate() as TesseraMap
+
+
+func _save(map: TesseraMap, map_name: String) -> void:
+	_set_scripts(map, "res://maps/%s.pks" % map_name)
+	for node: Node in map.find_children("*", "", true, false):
+		node.owner = map
+	var packed: PackedScene = PackedScene.new()
+	packed.pack(map)
+	print("saved ", map_name, " ", error_string(ResourceSaver.save(packed, "res://maps/%s.tscn" % map_name)))
+	map.free()
+
+
+static func cell_center(cell: Vector2i) -> Vector2:
+	return Vector2(cell.x * 16 + 8, cell.y * 16 + 8)
+
+
+static func feet(cell: Vector2i) -> Vector2:
+	return Vector2(cell.x * 16 + 8, (cell.y + 1) * 16)
+
+
+func _link(map: TesseraMap, warp_name: String, target: String, target_warp: String, facing: int) -> void:
+	var warp: TesseraWarp = map.get_node_or_null(warp_name) as TesseraWarp
+	if warp == null:
+		push_error("no %s in %s" % [warp_name, map.name])
+		return
+	warp.target_map = "res://maps/%s.tscn" % target
+	warp.target_warp = StringName(target_warp)
+	warp.arrival_facing = facing
+
+
+func _arrival(map: TesseraMap, node_name: String, cell: Vector2i, facing: int) -> void:
+	var warp: TesseraWarp = (load(WARP) as GDScript).new() as TesseraWarp
+	warp.name = node_name
+	warp.position = cell_center(cell)
+	warp.arrival_facing = facing
+	map.add_child(warp)
+
+
+func _actor(map: TesseraMap, node_name: String, cell: Vector2i, sheet: String, label: String, local_id: int, flag: String = "",
+		facing: int = TDir.DOWN, solid: bool = true) -> TesseraActor:
+	var actor: TesseraActor = (load(ACTOR) as GDScript).new() as TesseraActor
+	actor.name = node_name
+	actor.position = feet(cell)
+	if not sheet.is_empty():
+		actor.sheet = load(sheet) as Texture2D
+	actor.facing = facing
+	actor.solid = solid
+	map.add_child(actor)
+	var event: TesseraEvent = (load(EVENT) as GDScript).new() as TesseraEvent
+	event.name = "Event"
+	event.script_label = label
+	event.local_id = local_id
+	event.event_flag = flag
+	actor.add_child(event)
+	return actor
+
+
+func _trigger(map: TesseraMap, node_name: String, cell: Vector2i, size: Vector2i, label: String, variable: String, value: int) -> void:
+	var trigger: TesseraScriptTrigger = (load(TRIGGER) as GDScript).new() as TesseraScriptTrigger
+	trigger.name = node_name
+	trigger.position = cell_center(cell)
+	trigger.size = size
+	trigger.script_label = label
+	trigger.trigger_var = variable
+	trigger.trigger_value = value
+	map.add_child(trigger)
+
+
+func _set_scripts(map: TesseraMap, path: String) -> void:
+	var node: TesseraMapScripts = map.get_node_or_null("Scripts") as TesseraMapScripts
+	if node == null:
+		node = (load(SCRIPTS) as GDScript).new() as TesseraMapScripts
+		node.name = "Scripts"
+		map.add_child(node)
+	node.script_file = path
+
+
+func _player_at(map: TesseraMap, cell: Vector2i, facing: int) -> void:
+	for player: TesseraPlayer in map.find_children("*", "TesseraPlayer", true, false):
+		player.position = feet(cell)
+		player.facing = facing
+
+
+func _truck() -> void:
+	var map: TesseraMap = _open("inside_of_truck")
+	_player_at(map, Vector2i(2, 2), TDir.RIGHT)
+	for box_name: String in ["MovingBox", "MovingBox2", "MovingBox3"]:
+		var box: TesseraActor = map.get_node_or_null(box_name) as TesseraActor
+		if box != null:
+			box.sheet = load("res://assets/emerald/objects/moving_box.png") as Texture2D
+			box.turns_to_talker = false
+			box.movement = TesseraActor.Movement.FACE
+	for i: int in 3:
+		_link(map, "warp_%d" % i, "littleroot_town", "TruckExit", TDir.RIGHT)
+	map.get_properties().show_place_name = false
+	_save(map, "inside_of_truck")
+
+
+func _littleroot() -> void:
+	var map: TesseraMap = _open("littleroot_town")
+	_arrival(map, "TruckExit", Vector2i(3, 10), TDir.RIGHT)
+	var truck: TesseraActor = _actor(map, "MovingTruck", Vector2i(2, 10), "res://assets/emerald/objects/truck.png", "", 5,
+		"FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_TRUCK")
+	truck.turns_to_talker = false
+	_actor(map, "Mom", Vector2i(5, 8), CHARACTERS + "mom.png", "", 4, "FLAG_HIDE_LITTLEROOT_TOWN_MOM_OUTSIDE")
+	_link(map, "warp_1", "littleroot_town_brendans_house_1f", "warp_1", TDir.UP)
+	_link(map, "warp_2", "littleroot_town_professor_birchs_lab", "warp_0", TDir.UP)
+	_save(map, "littleroot_town")
+
+
+func _house_1f() -> void:
+	var map: TesseraMap = _open("littleroot_town_brendans_house_1f")
+	_link(map, "warp_0", "littleroot_town", "warp_1", TDir.DOWN)
+	_link(map, "warp_1", "littleroot_town", "warp_1", TDir.DOWN)
+	_link(map, "warp_2", "littleroot_town_brendans_house_2f", "warp_0", TDir.DOWN)
+	_actor(map, "Mom", Vector2i(7, 6), CHARACTERS + "mom.png", "House1F_Mom", 1, "", TDir.RIGHT)
+	_trigger(map, "StayInside", Vector2i(8, 7), Vector2i(2, 1), "House1F_GoSeeRoom", "VAR_LITTLEROOT_INTRO_STATE", 4)
+	map.get_properties().show_place_name = false
+	_save(map, "littleroot_town_brendans_house_1f")
+
+
+func _house_2f() -> void:
+	var map: TesseraMap = _open("littleroot_town_brendans_house_2f")
+	_link(map, "warp_0", "littleroot_town_brendans_house_1f", "warp_2", TDir.LEFT)
+	map.get_properties().show_place_name = false
+	_save(map, "littleroot_town_brendans_house_2f")
+
+
+func _lab() -> void:
+	var map: TesseraMap = _open("littleroot_town_professor_birchs_lab")
+	_link(map, "warp_0", "littleroot_town", "warp_2", TDir.DOWN)
+	_link(map, "warp_1", "littleroot_town", "warp_2", TDir.DOWN)
+	_actor(map, "Aide", Vector2i(9, 8), CHARACTERS + "scientist_m.png", "Lab_Aide", 1)
+	_actor(map, "BallSnivy", Vector2i(5, 4), CHARACTERS + "item_ball.png", "Lab_BallSnivy", 2, "FLAG_TAKEN_STARTER_SNIVY", TDir.DOWN).turns_to_talker = false
+	_actor(map, "BallTepig", Vector2i(6, 4), CHARACTERS + "item_ball.png", "Lab_BallTepig", 3, "FLAG_TAKEN_STARTER_TEPIG", TDir.DOWN).turns_to_talker = false
+	_actor(map, "BallOshawott", Vector2i(7, 4), CHARACTERS + "item_ball.png", "Lab_BallOshawott", 4, "FLAG_TAKEN_STARTER_OSHAWOTT", TDir.DOWN).turns_to_talker = false
+	map.get_properties().show_place_name = false
+	_save(map, "littleroot_town_professor_birchs_lab")
+
+
+func _route_101() -> void:
+	var map: TesseraMap = _open("route_101")
+	var old: TMapProperties = map.get_properties()
+	var props: TMapProperties = (load(BW2_PROPERTIES) as GDScript).new() as TMapProperties
+	for property: Dictionary in old.get_property_list():
+		if int(property.get("usage", 0)) & PROPERTY_USAGE_STORAGE != 0 and str(property.name) != "script":
+			props.set(property.name, old.get(property.name))
+	props.set("encounter_table", &"route_101")
+	map.properties = props
+	_save(map, "route_101")
+
+
+func _oldale() -> void:
+	var map: TesseraMap = _open("oldale_town")
+	_link(map, "warp_3", "oldale_town_mart", "warp_0", TDir.UP)
+	_save(map, "oldale_town")
+
+
+func _mart() -> void:
+	var map: TesseraMap = _open("oldale_town_mart")
+	_link(map, "warp_0", "oldale_town", "warp_3", TDir.DOWN)
+	_link(map, "warp_1", "oldale_town", "warp_3", TDir.DOWN)
+	_actor(map, "Clerk", Vector2i(1, 3), CHARACTERS + "clerk_m.png", "OldaleMart_Clerk", 1, "", TDir.RIGHT)
+	map.get_properties().show_place_name = false
+	_save(map, "oldale_town_mart")

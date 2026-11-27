@@ -34,6 +34,12 @@ func _test_stock() -> void:
 	var three: Array[StringName] = TBw2Shop.stock_of(null, "BADGE")
 	check(three.has(&"hyperpotion") and three.has(&"revive"), "stock: three badges, the third list (Hyper Potion, Revive)")
 	check(not TBw2Shop.stock_of(null, "1").is_empty(), "stock: B2W2's other shops by number")
+	var marts: Dictionary = {"TEST_MART": {"items": [{"item": "pokeball", "flag": "FLAG_TEST_BALLS"}, {"item": "potion"}, {"item": "superpotion", "badges": 4}]}}
+	TScript.set_flag("FLAG_TEST_BALLS", false)
+	check(TBw2Shop.game_stock("TEST_MART", marts) == ["potion"], "game mart: no Poké Balls before their flag, no Super Potion before 4 badges")
+	TScript.set_flag("FLAG_TEST_BALLS", true)
+	check(TBw2Shop.game_stock("TEST_MART", marts) == ["pokeball", "potion"], "game mart: the flag puts Poké Balls on sale")
+	check_eq(TItems.find("ITEM_POKE_BALL"), &"pokeball", "items: ITEM_POKE_BALL is the module's Poké Ball")
 
 
 func _shop_script(map: TesseraMap) -> TScriptContext:

@@ -8,9 +8,14 @@ extends RefCounted
 ## price: "X? Oh, no. I can't buy that."); after each, "Is there anything else I may do for you?";
 ## leaving, "Please come again!". STOCK is a script's `mart Name { ITEM_X ... }` block, `BADGE` for the
 ## Poké Mart's stock by the badges (`BADGE_SHOP_DAT_IDS` over `marts.json`'s "badge_marts", as B2W2's
-## counters), or a number for B2W2's other shops ("marts", their script id minus 6).
+## counters), a number for B2W2's other shops ("marts", their script id minus 6), or the id of one of
+## the game's own marts in `GAME_MARTS` (`res://data/marts.json`, edited in Tessera's Marts tab):
+## `{"OLDALE_MART": {"name": "...", "items": [{"item": "pokeball", "flag": "FLAG_ADVENTURE_STARTED"},
+## {"item": "potion"}, {"item": "superpotion", "badges": 1}]}}`, each item on sale only while its
+## flag is set (when it has one) and the player has at least its badges (when it says).
 
 const MARTS_FILE: String = "res://addons/tessera_pokebw2/items/data/marts.json"
+const GAME_MARTS: String = "res://data/marts.json"
 const BADGE: String = "BADGE"
 ## The badge mart's list for 0..8 badges (`BADGE_SHOP_DAT_IDS`).
 const BADGE_STAGES: PackedInt32Array = [0, 1, 1, 2, 2, 3, 3, 4, 5]
@@ -43,13 +48,44 @@ static func stock_of(ctx: TScriptContext, which: String) -> Array[StringName]:
 		var marts: Array = _data().get("marts", [])
 		var index: int = name.to_int()
 		ids = marts[index] if index >= 0 and index < marts.size() else []
-	elif ctx != null and ctx.program != null:
+	elif ctx != null and ctx.program != null and not ctx.program.mart(name).is_empty():
 		for entry: String in ctx.program.mart(name):
 			ids.append(entry.trim_prefix("ITEM_").to_lower().replace("_", ""))
+	else:
+		ids = game_stock(name)
 	for id: Variant in ids:
 		if str(id) != "none" and TItems.item(StringName(str(id))) != null:
 			out.append(StringName(str(id)))
 	return out
+
+
+## The items of the game's mart `id` (`GAME_MARTS`) on sale now: those whose flag is set and whose
+## badge count is reached.
+static func game_stock(id: String, marts: Dictionary = {}) -> Array:
+	var all: Dictionary = marts if not marts.is_empty() else game_marts()
+	var mart: Variant = all.get(id)
+	var out: Array = []
+	if not mart is Dictionary:
+		return out
+	for entry: Variant in (mart as Dictionary).get("items", []):
+		if not entry is Dictionary:
+			continue
+		var row: Dictionary = entry
+		var flag: String = str(row.get("flag", ""))
+		if not flag.is_empty() and not TScript.get_flag(flag):
+			continue
+		if TBw2Flags.badge_count() < int(row.get("badges", 0)):
+			continue
+		out.append(str(row.get("item", "")))
+	return out
+
+
+## The game's marts (`GAME_MARTS`), read again each time (the editor changes them).
+static func game_marts() -> Dictionary:
+	if not FileAccess.file_exists(GAME_MARTS):
+		return {}
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(GAME_MARTS))
+	return parsed if parsed is Dictionary else {}
 
 
 static func _data() -> Dictionary:

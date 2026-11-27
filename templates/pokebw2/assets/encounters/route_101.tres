@@ -1,0 +1,82 @@
+[gd_resource type="Resource" script_class="TBw2EncounterTable" format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/encounters/t_bw2_encounter_slot.gd" id="1_838m3"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/encounters/t_bw2_encounter_table.gd" id="2_8p6t4"]
+
+[sub_resource type="Resource" id="Resource_digqm"]
+script = ExtResource("1_838m3")
+species = "Wurmple"
+min_level = 2
+max_level = 2
+
+[sub_resource type="Resource" id="Resource_g6kmw"]
+script = ExtResource("1_838m3")
+species = "Poochyena"
+min_level = 2
+max_level = 2
+
+[sub_resource type="Resource" id="Resource_pgw5t"]
+script = ExtResource("1_838m3")
+species = "Wurmple"
+min_level = 2
+max_level = 2
+
+[sub_resource type="Resource" id="Resource_h3gi6"]
+script = ExtResource("1_838m3")
+species = "Wurmple"
+min_level = 3
+max_level = 3
+
+[sub_resource type="Resource" id="Resource_t8aj0"]
+script = ExtResource("1_838m3")
+species = "Poochyena"
+min_level = 3
+max_level = 3
+
+[sub_resource type="Resource" id="Resource_yfxv1"]
+script = ExtResource("1_838m3")
+species = "Poochyena"
+min_level = 3
+max_level = 3
+
+[sub_resource type="Resource" id="Resource_rddi8"]
+script = ExtResource("1_838m3")
+species = "Wurmple"
+min_level = 3
+max_level = 3
+
+[sub_resource type="Resource" id="Resource_6e6ey"]
+script = ExtResource("1_838m3")
+species = "Poochyena"
+min_level = 3
+max_level = 3
+
+[sub_resource type="Resource" id="Resource_73c1o"]
+script = ExtResource("1_838m3")
+species = "Zigzagoon"
+min_level = 2
+max_level = 2
+
+[sub_resource type="Resource" id="Resource_lq5nv"]
+script = ExtResource("1_838m3")
+species = "Zigzagoon"
+min_level = 2
+max_level = 2
+
+[sub_resource type="Resource" id="Resource_0jhwj"]
+script = ExtResource("1_838m3")
+species = "Zigzagoon"
+min_level = 3
+max_level = 3
+
+[sub_resource type="Resource" id="Resource_twnrf"]
+script = ExtResource("1_838m3")
+species = "Zigzagoon"
+min_level = 3
+max_level = 3
+
+[resource]
+script = ExtResource("2_8p6t4")
+grass_rate = 1
+grass = Array[ExtResource("1_838m3")]([SubResource("Resource_digqm"), SubResource("Resource_g6kmw"), SubResource("Resource_pgw5t"), SubResource("Resource_h3gi6"), SubResource("Resource_t8aj0"), SubResource("Resource_yfxv1"), SubResource("Resource_rddi8"), SubResource("Resource_6e6ey"), SubResource("Resource_73c1o"), SubResource("Resource_lq5nv"), SubResource("Resource_0jhwj"), SubResource("Resource_twnrf")])
+source = "pokeemerald MAP_ROUTE101"

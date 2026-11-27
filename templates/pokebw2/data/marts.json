@@ -1,0 +1,15 @@
+{
+ "OLDALE_MART": {
+  "name": "Oldale Town Mart",
+  "items": [
+   {"item": "pokeball", "flag": "FLAG_ADVENTURE_STARTED"},
+   {"item": "potion"},
+   {"item": "antidote"},
+   {"item": "parlyzheal"},
+   {"item": "awakening"},
+   {"item": "superpotion", "badges": 1},
+   {"item": "repel", "badges": 1},
+   {"item": "greatball", "flag": "FLAG_ADVENTURE_STARTED", "badges": 2}
+  ]
+ }
+}

@@ -82,17 +82,19 @@ static func has(id: StringName) -> bool:
 
 
 ## The id an argument of a script or a data file means: `ITEM_POTION`, `Potion`, `potion` and
-## `ITEM_ORAN_BERRY` for an item registered as `oranberry` all resolve. Empty when there is none.
+## `ITEM_ORAN_BERRY` for an item registered as `oranberry` all resolve, to the item's own id (a
+## resolver may accept other spellings, `poke_ball` for `pokeball`). Empty when there is none.
 static func find(argument: String) -> StringName:
 	var text: String = argument.strip_edges()
 	if text.is_empty():
 		return &""
 	var lower: String = text.to_lower()
 	var short: String = lower.trim_prefix(ARGUMENT_PREFIX)
-	var candidates: PackedStringArray = PackedStringArray([text, lower, short, short.replace("_", ""), short.replace(" ", "_"), short.replace(" ", "").replace("-", "").replace("_", "")])
+	var candidates: PackedStringArray = PackedStringArray([text, lower, short.replace("_", ""), short, short.replace(" ", "_"), short.replace(" ", "").replace("-", "").replace("_", "")])
 	for candidate: String in candidates:
-		if has(StringName(candidate)):
-			return StringName(candidate)
+		var found: TItem = item(StringName(candidate))
+		if found != null:
+			return found.id if found.id != &"" else StringName(candidate)
 	return &""
 
 
