@@ -6,8 +6,10 @@ extends TScreen
 ## become the sheet and timeline the game reads. Changes wait until Save, which writes them where
 ## the game looks for them (`TSpeciesArt`).
 
-const SLOT_TITLES: Array[String] = ["APP_SPECIES_ART_FRONT", "APP_SPECIES_ART_BACK", "APP_SPECIES_ART_ICON", "APP_SPECIES_ART_OVERWORLD"]
-const SLOT_HINTS: Array[String] = ["APP_SPECIES_ART_HINT_ANIMATED", "APP_SPECIES_ART_HINT_ANIMATED", "APP_SPECIES_ART_HINT_ICON", "APP_SPECIES_ART_HINT_OVERWORLD"]
+const SLOT_TITLES: Array[String] = ["APP_SPECIES_ART_FRONT", "APP_SPECIES_ART_BACK", "APP_SPECIES_ART_ICON", "APP_SPECIES_ART_OVERWORLD", "APP_SPECIES_ART_FOOTPRINT"]
+const SLOT_HINTS: Array[String] = ["APP_SPECIES_ART_HINT_ANIMATED", "APP_SPECIES_ART_HINT_ANIMATED", "APP_SPECIES_ART_HINT_ICON", "APP_SPECIES_ART_HINT_OVERWORLD", "APP_SPECIES_ART_HINT_FOOTPRINT"]
+const PAGES: PackedStringArray = ["APP_SPECIES_ART_PAGE_GRAPHICS", "APP_SPECIES_ART_PAGE_DEX"]
+const LANGUAGE_NAMES: PackedStringArray = ["English", "Español"]
 const SIDE_WIDTH: int = 240
 const IMAGE_FILTERS: PackedStringArray = ["*.png, *.gif, *.webp ; Images"]
 const AUDIO_FILTERS: PackedStringArray = ["*.ogg, *.wav, *.mp3 ; Audio"]
@@ -49,6 +51,18 @@ var sex_tabs: TSegmented
 var shiny_toggle: CheckButton
 var cards: Array[SlotCard] = []
 var columns: BoxContainer
+var page_tabs: TSegmented
+var dex_page: VBoxContainer
+var dex_tag: Label
+var dex_language: TSegmented
+var dex_category: LineEdit
+var dex_text: TextEdit
+var dex_height: SpinBox
+var dex_weight: SpinBox
+var dex_color: OptionButton
+var dex_shape: OptionButton
+var pending_dex: Dictionary[String, Dictionary] = {}
+var language: String = "en"
 var cry_card: TCard
 var cry_status: Label
 var cry_play: Button
@@ -162,11 +176,12 @@ func _build_editor() -> Control:
 	small.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	small.custom_minimum_size = Vector2(SIDE_WIDTH, 0)
 	columns.add_child(small)
-	for slot: TSpeciesArt.Slot in [TSpeciesArt.Slot.FRONT, TSpeciesArt.Slot.BACK, TSpeciesArt.Slot.ICON, TSpeciesArt.Slot.OVERWORLD]:
+	for slot: TSpeciesArt.Slot in [TSpeciesArt.Slot.FRONT, TSpeciesArt.Slot.BACK, TSpeciesArt.Slot.ICON, TSpeciesArt.Slot.OVERWORLD, TSpeciesArt.Slot.FOOTPRINT]:
 		var slot_card: SlotCard = _build_card(slot)
 		cards.append(slot_card)
 		(sprites if slot == TSpeciesArt.Slot.FRONT or slot == TSpeciesArt.Slot.BACK else small).add_child(slot_card.card)
 	small.add_child(_build_cry())
+	editor_column.add_child(_build_dex())
 	return scroll
 
 
@@ -199,7 +214,134 @@ func _build_header() -> Control:
 		shiny = on
 		_refresh_all())
 	header.add_child(shiny_toggle)
+	page_tabs = TSegmented.new()
+	page_tabs.options = PAGES
+	page_tabs.expand = false
+	page_tabs.selected_changed.connect(show_page)
+	header.add_child(page_tabs)
 	return header
+
+
+## Graphics (0) or Pokédex (1).
+func show_page(page: int) -> void:
+	if page_tabs.selected != page:
+		page_tabs.set_block_signals(true)
+		page_tabs.selected = page
+		page_tabs.set_block_signals(false)
+	columns.visible = page == 0
+	dex_page.visible = page == 1
+	sex_tabs.modulate.a = 1.0 if page == 0 else 0.35
+	shiny_toggle.disabled = page == 1
+
+
+func _build_dex() -> Control:
+	dex_page = TUi.vbox(TTokens.SPACE_M)
+	dex_page.visible = false
+	var card: TCard = TCard.new()
+	dex_page.add_child(card)
+	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_M)
+	card.add_child(box)
+	dex_tag = _tag()
+	dex_language = TSegmented.new()
+	dex_language.options = LANGUAGE_NAMES
+	dex_language.expand = false
+	language = "es" if TranslationServer.get_locale().begins_with("es") else "en"
+	dex_language.selected = TSpeciesArt.DEX_LANGUAGES.find(language)
+	dex_language.selected_changed.connect(func(i: int) -> void:
+		language = TSpeciesArt.DEX_LANGUAGES[i]
+		_refresh_dex())
+	box.add_child(_card_top("APP_SPECIES_ART_PAGE_DEX", dex_tag, [dex_language] as Array[Control]))
+	var numbers: HFlowContainer = HFlowContainer.new()
+	numbers.add_theme_constant_override("h_separation", TTokens.SPACE_M)
+	numbers.add_theme_constant_override("v_separation", TTokens.SPACE_S)
+	dex_category = LineEdit.new()
+	dex_category.placeholder_text = "APP_SPECIES_ART_DEX_CATEGORY"
+	dex_category.custom_minimum_size = Vector2(240, TTokens.TOUCH_MIN)
+	dex_category.text_changed.connect(func(_t: String) -> void: _dex_changed())
+	numbers.add_child(dex_category)
+	dex_height = _dex_spin("APP_SPECIES_ART_DEX_HEIGHT", " m", 0.1, 100.0)
+	numbers.add_child(dex_height)
+	dex_weight = _dex_spin("APP_SPECIES_ART_DEX_WEIGHT", " kg", 0.1, 1000.0)
+	numbers.add_child(dex_weight)
+	dex_color = _dex_picker(TSpeciesArt.COLORS, "APP_SPECIES_ART_DEX_COLOR")
+	numbers.add_child(dex_color)
+	dex_shape = _dex_picker(TSpeciesArt.SHAPES, "APP_SPECIES_ART_DEX_SHAPE")
+	numbers.add_child(dex_shape)
+	box.add_child(numbers)
+	dex_text = TextEdit.new()
+	dex_text.placeholder_text = "APP_SPECIES_ART_DEX_TEXT"
+	dex_text.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
+	dex_text.custom_minimum_size = Vector2(0, 110)
+	dex_text.text_changed.connect(_dex_changed)
+	box.add_child(dex_text)
+	return dex_page
+
+
+func _dex_spin(tip: String, suffix: String, step: float, top: float) -> SpinBox:
+	var spin: SpinBox = SpinBox.new()
+	spin.min_value = 0.0
+	spin.max_value = top
+	spin.step = step
+	spin.suffix = suffix
+	spin.tooltip_text = tip
+	spin.custom_minimum_size = Vector2(130, 0)
+	spin.value_changed.connect(func(_v: float) -> void: _dex_changed())
+	return spin
+
+
+func _dex_picker(values: PackedStringArray, tip: String) -> OptionButton:
+	var picker: OptionButton = OptionButton.new()
+	picker.tooltip_text = tip
+	picker.custom_minimum_size = Vector2(150, TTokens.TOUCH_MIN)
+	for value: String in values:
+		picker.add_item("APP_SPECIES_ART_%s_%s" % ["COLOR" if values == TSpeciesArt.COLORS else "SHAPE", value.to_upper()])
+	picker.item_selected.connect(func(_i: int) -> void: _dex_changed())
+	return picker
+
+
+func _shown_dex() -> Dictionary:
+	if pending_dex.has(art.species):
+		return pending_dex[art.species]
+	return art.dex_entry()
+
+
+func _refresh_dex() -> void:
+	if dex_page == null:
+		return
+	var value: Dictionary = _shown_dex()
+	for control: Control in [dex_category, dex_text, dex_height, dex_weight, dex_color, dex_shape]:
+		control.set_block_signals(true)
+	dex_category.text = str((value.get("category", {}) as Dictionary).get(language, "")) if value.get("category") is Dictionary else ""
+	dex_text.text = str((value.get("text", {}) as Dictionary).get(language, "")) if value.get("text") is Dictionary else ""
+	dex_height.value = float(value.get("height", 0.0))
+	dex_weight.value = float(value.get("weight", 0.0))
+	dex_color.select(maxi(0, TSpeciesArt.COLORS.find(str(value.get("color", "")))))
+	dex_shape.select(maxi(0, TSpeciesArt.SHAPES.find(str(value.get("shape", "")))))
+	for control: Control in [dex_category, dex_text, dex_height, dex_weight, dex_color, dex_shape]:
+		control.set_block_signals(false)
+	var tags: Dictionary = {"project": "APP_SPECIES_ART_TAG_PROJECT", "default": "APP_SPECIES_ART_TAG_DEFAULT", "inherited": "APP_SPECIES_ART_TAG_FALLBACK"}
+	if pending_dex.has(art.species):
+		_set_tag(dex_tag, "APP_SPECIES_ART_TAG_NEW", "")
+	else:
+		_set_tag(dex_tag, str(tags.get(str(value.get("source", "")), "APP_SPECIES_ART_TAG_NONE")), TSpeciesArt.DEX_FILE)
+
+
+func _dex_changed() -> void:
+	var value: Dictionary = _shown_dex().duplicate(true)
+	value.erase("source")
+	var category: Dictionary = value.get("category", {}) as Dictionary if value.get("category") is Dictionary else {}
+	var text: Dictionary = value.get("text", {}) as Dictionary if value.get("text") is Dictionary else {}
+	category[language] = dex_category.text
+	text[language] = dex_text.text
+	value["category"] = category
+	value["text"] = text
+	value["height"] = snappedf(dex_height.value, 0.1)
+	value["weight"] = snappedf(dex_weight.value, 0.1)
+	value["color"] = TSpeciesArt.COLORS[dex_color.selected]
+	value["shape"] = TSpeciesArt.SHAPES[dex_shape.selected]
+	pending_dex[art.species] = value
+	_set_tag(dex_tag, "APP_SPECIES_ART_TAG_NEW", "")
+	_update_footer()
 
 
 ## A card's top row: its title, a one-word tag of where the graphic comes from, then icon buttons.
@@ -242,7 +384,8 @@ func _build_card(slot: TSpeciesArt.Slot) -> SlotCard:
 	var choose: TIconButton = _icon_button(&"folder", SLOT_HINTS[slot], _pick_image.bind(slot))
 	box.add_child(_card_top(SLOT_TITLES[slot], slot_card.status, [choose, slot_card.remove_button] as Array[Control]))
 	slot_card.preview = TSpeciesPreview.new()
-	slot_card.preview.native_size = slot == TSpeciesArt.Slot.ICON or slot == TSpeciesArt.Slot.OVERWORLD
+	slot_card.preview.native_size = slot >= TSpeciesArt.Slot.ICON
+	slot_card.preview.native_scale = 2 if slot == TSpeciesArt.Slot.FOOTPRINT else 1
 	if slot_card.preview.native_size:
 		slot_card.preview.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	else:
@@ -397,6 +540,7 @@ func _refresh_all() -> void:
 	for slot_card: SlotCard in cards:
 		_refresh_card(slot_card)
 	_refresh_cry()
+	_refresh_dex()
 	_update_footer()
 
 
@@ -406,6 +550,8 @@ func _refresh_card(slot_card: SlotCard) -> void:
 		kind = TSpeciesPreview.Kind.ICON
 	elif slot_card.slot == TSpeciesArt.Slot.OVERWORLD:
 		kind = TSpeciesPreview.Kind.OVERWORLD
+	elif slot_card.slot == TSpeciesArt.Slot.FOOTPRINT:
+		kind = TSpeciesPreview.Kind.STILL
 	var change: Dictionary = pending.get(_key(slot_card.slot), {})
 	if not change.is_empty():
 		var prepared: TSpeciesArt.Prepared = change.get("prepared") as TSpeciesArt.Prepared
@@ -560,6 +706,10 @@ func save() -> int:
 			writer.remove(slot, bool(change["shiny"]), bool(change["female"]))
 		elif not writer.save(slot, bool(change["shiny"]), bool(change["female"]), prepared).is_empty():
 			failed += 1
+	for species_name: String in pending_dex:
+		writer.set_species(species_name)
+		if not writer.save_dex_entry(pending_dex[species_name]).is_empty():
+			failed += 1
 	for species_name: String in pending_cries:
 		writer.set_species(species_name)
 		if pending_cries[species_name].is_empty():
@@ -568,6 +718,7 @@ func save() -> int:
 			failed += 1
 	pending.clear()
 	pending_cries.clear()
+	pending_dex.clear()
 	for slot_card: SlotCard in cards:
 		if slot_card.sheet_box != null:
 			slot_card.sheet_box.visible = false
@@ -583,6 +734,7 @@ func save() -> int:
 func discard() -> void:
 	pending.clear()
 	pending_cries.clear()
+	pending_dex.clear()
 	for slot_card: SlotCard in cards:
 		if slot_card.sheet_box != null:
 			slot_card.sheet_box.visible = false
@@ -591,11 +743,11 @@ func discard() -> void:
 
 
 func has_changes() -> bool:
-	return not pending.is_empty() or not pending_cries.is_empty()
+	return not pending.is_empty() or not pending_cries.is_empty() or not pending_dex.is_empty()
 
 
 func _update_footer() -> void:
-	var count: int = pending.size() + pending_cries.size()
+	var count: int = pending.size() + pending_cries.size() + pending_dex.size()
 	save_button.disabled = count == 0
 	discard_button.disabled = count == 0
 	if count > 0 and message_label.text.is_empty():

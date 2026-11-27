@@ -46,6 +46,11 @@ func _run() -> void:
 	screen.choose_cry(ProjectSettings.globalize_path(FIXTURES.path_join("cry.wav")))
 	await _frames(20)
 	await _shot("04_pikachu_pending")
+	screen.discard()
+	screen.select_species("Charizard")
+	screen.show_page(1)
+	await _frames(10)
+	await _shot("05_charizard_dex")
 	TProjectService.delete_dir(base)
 	quit()
 

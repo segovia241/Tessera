@@ -8,16 +8,26 @@ extends RefCounted
 ## - icon: `assets/bw2/pokemon/icons/<id>.png` (same suffixes), two square frames in a row;
 ## - overworld: `assets/pokemon/overworld/<id>/normal.png` (`shiny`, `female`, `female_shiny`),
 ##   six square frames in a row (down, down, up, up, left, left);
-## - cry: `assets/pokemon/cries/<id>.ogg` (or `.wav`, `.mp3`).
+## - footprint: `assets/bw2/pokemon/footprints/<id>.png`, a square print (16x16 in B2W2);
+## - cry: `assets/pokemon/cries/<id>.ogg` (or `.wav`, `.mp3`);
+## - Pokédex entry: `data/pokedex/entries.json` ({<id>: {category, text (per language), height,
+##   weight, color, shape}}), for the Pokédex.
 ## Where the project has nothing, the art Tessera ships (the same folders a new project gets) is
 ## shown as the default. `prepare` turns a chosen file into what the game reads; `save` writes it.
 
-enum Slot { FRONT, BACK, ICON, OVERWORLD }
+enum Slot { FRONT, BACK, ICON, OVERWORLD, FOOTPRINT }
 
 const ANIMATED_DIR: String = "assets/bw2/pokemon/animated"
 const ICON_DIR: String = "assets/bw2/pokemon/icons"
 const OVERWORLD_DIR: String = "assets/pokemon/overworld"
 const CRY_DIR: String = "assets/pokemon/cries"
+const FOOTPRINT_DIR: String = "assets/bw2/pokemon/footprints"
+const DEX_FILE: String = "data/pokedex/entries.json"
+const DEFAULT_DEX: String = "res://templates/pokebw2/data/pokedex/entries.json"
+const COLORS: PackedStringArray = ["Red", "Blue", "Yellow", "Green", "Black", "Brown", "Purple", "Gray", "White", "Pink"]
+const SHAPES: PackedStringArray = ["Head", "Serpentine", "Finned", "HeadArms", "HeadBase", "BipedalTail", "HeadLegs",
+	"Quadruped", "Winged", "Multiped", "MultiBody", "Bipedal", "MultiWinged", "Insectoid"]
+const DEX_LANGUAGES: PackedStringArray = ["en", "es"]
 const DEFAULT_OVERWORLD: String = "res://addons/tessera_pokebw2/art/pokemon/overworld"
 const CRY_EXTENSIONS: PackedStringArray = ["ogg", "wav", "mp3"]
 const IMAGE_EXTENSIONS: PackedStringArray = ["png", "gif", "webp", "jpg", "jpeg"]
@@ -68,6 +78,8 @@ func relative_path(slot: Slot, shiny: bool, female: bool) -> String:
 			return ANIMATED_DIR.path_join(id).path_join(side + _suffix(shiny, female) + ".png")
 		Slot.ICON:
 			return ICON_DIR.path_join(id + _suffix(shiny, female) + ".png")
+		Slot.FOOTPRINT:
+			return FOOTPRINT_DIR.path_join(id + ".png")
 	return OVERWORLD_DIR.path_join(id).path_join(_overworld_name(shiny, female))
 
 
@@ -129,6 +141,9 @@ func current(slot: Slot, shiny: bool, female: bool, skip_own: bool = false) -> D
 ## The variants the game tries for one, in order, as (shiny, female) pairs.
 static func fallbacks(slot: Slot, shiny: bool, female: bool) -> Array[Vector2i]:
 	var out: Array[Vector2i] = []
+	if slot == Slot.FOOTPRINT:
+		out.append(Vector2i(0, 0))
+		return out
 	if female:
 		out.append(Vector2i(int(shiny), 1))
 		if shiny and slot == Slot.OVERWORLD:
@@ -184,6 +199,8 @@ static func prepare(slot: Slot, file: String, frame_size: Vector2i = Vector2i.ZE
 			return _prepare_strip(result, frames, ICON_FRAMES, "APP_SPECIES_ART_ERROR_ICON")
 		Slot.OVERWORLD:
 			return _prepare_strip(result, frames, OVERWORLD_FRAMES, "APP_SPECIES_ART_ERROR_OVERWORLD")
+		Slot.FOOTPRINT:
+			return _prepare_strip(result, frames.slice(0, 1), 1, "APP_SPECIES_ART_ERROR_FOOTPRINT")
 	return _prepare_animated(result, frames, delays)
 
 
@@ -205,6 +222,8 @@ static func split(image: Image, frame_size: Vector2i, slot: Slot = Slot.FRONT) -
 	for row: int in rows:
 		for column: int in columns:
 			out.append(image.get_region(Rect2i(column * size.x, row * size.y, size.x, size.y)))
+	if slot == Slot.FOOTPRINT:
+		return [image] as Array[Image]
 	if slot == Slot.FRONT or slot == Slot.BACK:
 		while out.size() > 1 and out[out.size() - 1].is_invisible():
 			out.remove_at(out.size() - 1)
@@ -327,6 +346,59 @@ func remove_cry() -> void:
 			DirAccess.remove_absolute(path)
 			if FileAccess.file_exists(path + ".import"):
 				DirAccess.remove_absolute(path + ".import")
+
+
+## The Pokédex entry of this form: the project's, else Tessera's, for the form and then its base
+## species; {} when there is none. `source` says where it came from ("project", "default", "").
+func dex_entry() -> Dictionary:
+	for candidate: String in _dex_ids():
+		var project: Dictionary = _read_json(project_dir.path_join(DEX_FILE))
+		if project.get(candidate) is Dictionary:
+			var found: Dictionary = (project[candidate] as Dictionary).duplicate(true)
+			found["source"] = "project" if candidate == id else "inherited"
+			return found
+		var shipped: Dictionary = _default_dex()
+		if shipped.get(candidate) is Dictionary:
+			var found_default: Dictionary = (shipped[candidate] as Dictionary).duplicate(true)
+			found_default["source"] = "default" if candidate == id else "inherited"
+			return found_default
+	return {}
+
+
+## Writes this form's Pokédex entry into the project's `entries.json` (made from Tessera's when the
+## project has none). Returns an error key or "".
+func save_dex_entry(value: Dictionary) -> String:
+	var path: String = project_dir.path_join(DEX_FILE)
+	var all: Dictionary = _read_json(path)
+	if all.is_empty():
+		all = _default_dex().duplicate(true)
+	var clean: Dictionary = value.duplicate(true)
+	clean.erase("source")
+	all[id] = clean
+	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
+	var file: FileAccess = FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		return "APP_SPECIES_ART_ERROR_WRITE"
+	file.store_string(JSON.stringify(all))
+	file.close()
+	return ""
+
+
+func _dex_ids() -> PackedStringArray:
+	var ids: PackedStringArray = [id]
+	var base_id: String = TSpeciesSheets.sprite_id(base_species)
+	if not base_id.is_empty() and base_id != id:
+		ids.append(base_id)
+	return ids
+
+
+static var _shipped_dex: Dictionary = {}
+
+
+static func _default_dex() -> Dictionary:
+	if _shipped_dex.is_empty():
+		_shipped_dex = _read_json(DEFAULT_DEX)
+	return _shipped_dex
 
 
 ## Loads an audio file from disk to play it, or null.

@@ -12,6 +12,16 @@ of it goes into game projects.
 | `t_species_graphics_screen.gd` (`TSpeciesGraphicsScreen`) | The screen: search list, form / sex / shiny, four cards and the cry; changes wait in `pending` until `save()` |
 | `species_index.json` | Every species with a National Dex number and its forms (with Gigantamax), from the battle dex; regenerate with `tools/pokebw2/make_species_index.gd` |
 
+- Footprints and the Pokédex entries Tessera ships come from `tools/pokebw2/import_species_extras.py`
+  (pokebw2's `res/pokemon/<species>/footprint.png`, 16x32 DS tiles whose palette index 4 is the
+  print, rebuilt as 16x16 with the toe band (rows 16-23) over the heel band (rows 0-7); its
+  `data.json` official entries in English and Spanish, height and weight; colour and shape names,
+  and Spanish texts after Gen 5, from NoomEngine's `data/pokedex/entries.json`). Nothing in the
+  game reads them yet: they are where the Pokédex will.
+- Not added, with reasons: the still sprites (`front_single.png`, B2W2 uses them in menus Tessera
+  draws with the animated sheet), the normal and shiny palettes (shiny sheets are separate images
+  here), the Musical sprites (no Musical in Tessera) and the cry volume (no per-species volume in
+  the audio yet).
 - GIF delays become 60 Hz ticks (`cs * 60 / 100`, at least 1; a delay of 0 or 1 is read as 10 cs,
   as browsers do). Sheets are packed in one row up to 12 frames, else a square-ish grid.
 - A single PNG also gets a one-frame timeline, so a large still image is never cut into 160 px cells.

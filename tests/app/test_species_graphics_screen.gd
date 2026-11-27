@@ -127,5 +127,21 @@ func _test_screen() -> void:
 	screen.save()
 	check(not FileAccess.file_exists(art.project_path(TSpeciesArt.Slot.ICON, true, false)), "remove + save deletes it")
 	check_eq(screen.cards[2].preview.has_art(), true, "and the card goes back to Tessera's icon")
+	check(screen.cards.size() == 5 and screen.cards[4].preview.native_scale == 2, "the footprint card, at 2x")
+	screen.select_species("Charizard")
+	check(screen.cards[4].preview.has_art(), "Charizard's footprint from Tessera")
+	screen.show_page(1)
+	check(screen.dex_page.visible and not screen.columns.visible, "the Pokédex page")
+	screen.dex_language.selected = 1
+	screen.language = "es"
+	screen._refresh_dex()
+	check_eq(screen.dex_category.text, "Pokémon Llama", "the official Spanish category")
+	screen.dex_category.text = "Pokémon Dragón Llama"
+	screen._dex_changed()
+	check(screen.has_changes(), "a Pokédex change waits for Save")
+	check_eq(screen.save(), 0, "save the Pokédex entry")
+	var saved: Dictionary = TSpeciesArt.new(project_dir, "Charizard").dex_entry()
+	check_eq((saved["category"] as Dictionary)["es"], "Pokémon Dragón Llama", "the entry is in the project")
+	screen.show_page(0)
 	app.pop_screen()
 	await _frames(2)

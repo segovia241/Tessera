@@ -4,7 +4,7 @@ extends Control
 ## scale that fits: front and back with the game's own `TSpeciesSheet` (timeline or still), the
 ## icon alternating its two frames, the overworld strip walking in its four directions.
 
-enum Kind { ANIMATED, ICON, OVERWORLD }
+enum Kind { ANIMATED, ICON, OVERWORLD, STILL }
 
 const ICON_FRAME_TICKS: int = 12
 ## Space around a sprite shown at its own size (icon and overworld).
@@ -21,6 +21,8 @@ var sheet: TSpeciesSheet = null
 var playing: bool = true
 ## Icon and overworld are shown at their real size, in a box just around them.
 var native_size: bool = false
+## Whole scale for a native-size graphic (the 16 px footprint reads better at 2x).
+var native_scale: int = 1
 var time: float = 0.0
 
 
@@ -48,7 +50,8 @@ func natural_size() -> Vector2:
 	var cell: float = 32.0 if texture == null else float(texture.get_height())
 	if kind == Kind.OVERWORLD:
 		return Vector2(cell * 4.0 + WALK_GAP * 3.0 + PADDING * 2.0, cell + PADDING * 2.0)
-	return Vector2(cell + PADDING * 2.0, cell + PADDING * 2.0)
+	var width: float = cell if texture == null or kind != Kind.STILL else float(texture.get_width())
+	return Vector2(width * native_scale + PADDING * 2.0, cell * native_scale + PADDING * 2.0)
 
 
 func has_art() -> bool:
@@ -72,6 +75,8 @@ func _draw() -> void:
 			_draw_icon()
 		Kind.OVERWORLD:
 			_draw_overworld()
+		Kind.STILL:
+			_draw_fitted(Rect2(Vector2.ZERO, texture.get_size()))
 
 
 func _draw_checker() -> void:
@@ -118,7 +123,7 @@ func _draw_fitted(region: Rect2) -> void:
 	var fit: float = minf(size.x / region.size.x, size.y / region.size.y)
 	var scale_value: float = float(maxi(1, int(fit))) if fit >= 1.0 else fit
 	if native_size:
-		scale_value = minf(1.0, fit)
+		scale_value = minf(float(native_scale), fit)
 	var drawn: Vector2 = region.size * scale_value
 	var target: Rect2 = Rect2((size - drawn) / 2.0, drawn)
 	draw_texture_rect_region(texture, target, region)

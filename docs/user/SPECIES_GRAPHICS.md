@@ -20,7 +20,14 @@ change, for any species and any of its forms, the sprites and the cry the game u
 | Front / back | GIF (its own delays), a sprite sheet PNG (frame size and ticks per frame are shown to adjust; cells are guessed square), or a single PNG (a still sprite) | `assets/bw2/pokemon/animated/<id>/front.png` (or `back`, with `_female` / `_shiny`) and the timeline `front.json` |
 | Icon | PNG or GIF with two square frames in a row, or one square frame (doubled) | `assets/bw2/pokemon/icons/<id>.png` (same suffixes) |
 | Overworld | PNG with six square frames in a row: down, down, up, up, left, left (right is left mirrored) | `assets/pokemon/overworld/<id>/normal.png` (`shiny`, `female`, `female_shiny`) |
+| Footprint | PNG with one square print (B2W2's are 16x16) | `assets/bw2/pokemon/footprints/<id>.png` |
 | Cry | OGG, WAV, MP3 | `assets/pokemon/cries/<id>.ogg` (or `.wav`, `.mp3`) |
+
+The **Pokédex** page (next to Graphics) edits the species' entry: category and description in
+English and Spanish, height (m), weight (kg), colour and body shape. Tessera ships Black 2 /
+White 2's official entries for the first 649 species (in both languages) and Spanish ones for the
+rest; a form without its own entry uses its base species'. Saving writes the project's
+`data/pokedex/entries.json` (every species, so a Pokédex reads one file).
 
 - `<id>` is the form's id: `pikachu`, `charizardmegax`, `charizardgmax`.
 - Front and back sprites share one timeline between normal, shiny, male and female: a variant must
