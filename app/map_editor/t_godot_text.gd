@@ -92,6 +92,13 @@ func set_property(section: Section, key: String, value: String) -> void:
 	section.properties[key] = value
 
 
+## Inserts `new_lines` before line `at` and reads the text again (sections are new objects).
+func insert_lines(at: int, new_lines: PackedStringArray) -> void:
+	for i: int in new_lines.size():
+		lines.insert(at + i, new_lines[i])
+	parse("\n".join(lines))
+
+
 ## Writes the text back to `path` (or `to`). Returns an error.
 func save(to: String = "") -> Error:
 	var file: FileAccess = FileAccess.open(to if not to.is_empty() else path, FileAccess.WRITE)

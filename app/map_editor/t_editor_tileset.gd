@@ -13,10 +13,35 @@ class Source:
 	var separation: Vector2i = Vector2i.ZERO
 	## The atlas cells that hold a tile (`x:y/0 = 0` lines).
 	var tiles: Array[Vector2i] = []
+	## Animated tiles (Godot's tile animation): atlas cell -> {durations (seconds per frame),
+	## separation (cells between frames), columns (0: one row), speed}.
+	var animations: Dictionary[Vector2i, Dictionary] = {}
 
 	## Where the tile at `atlas` is in the texture.
 	func region(atlas: Vector2i) -> Rect2:
 		return Rect2(Vector2(margins + atlas * (region_size + separation)), Vector2(region_size))
+
+	## Where the tile at `atlas` is at `seconds` of its animation (the tile itself when still).
+	func region_at(atlas: Vector2i, seconds: float) -> Rect2:
+		var animation: Dictionary = animations.get(atlas, {})
+		if animation.is_empty():
+			return region(atlas)
+		var durations: PackedFloat32Array = animation["durations"]
+		var total: float = 0.0
+		for d: float in durations:
+			total += d
+		if total <= 0.0:
+			return region(atlas)
+		var t: float = fmod(seconds * float(animation.get("speed", 1.0)), total)
+		var frame: int = 0
+		while frame < durations.size() - 1 and t >= durations[frame]:
+			t -= durations[frame]
+			frame += 1
+		var separation: Vector2i = animation.get("separation", Vector2i.ZERO)
+		var columns: int = int(animation.get("columns", 0))
+		var step: Vector2i = Vector2i.ONE + separation
+		var offset: Vector2i = Vector2i(frame * step.x, 0) if columns <= 0 else Vector2i((frame % columns) * step.x, (frame / columns) * step.y)
+		return region(atlas + offset)
 
 	## How many cells the texture holds across and down.
 	func grid_size() -> Vector2i:
@@ -26,12 +51,19 @@ class Source:
 		return Vector2i((texture.get_width() - margins.x + separation.x) / maxi(1, step.x),
 			(texture.get_height() - margins.y + separation.y) / maxi(1, step.y))
 
+## Where animated tile sheets added by the editor go in a project.
+const ANIMATED_DIR: String = "res://assets/tiles/animated"
+## Emerald's tile animation step (16 frames at 60 Hz), the default for a new animated tile.
+const DEFAULT_FRAME_SECONDS: float = 0.26666668
+
 var path: String = ""
 var tile_size: Vector2i = Vector2i(16, 16)
+var last_error: String = ""
 var sources: Dictionary[int, Source] = {}
 
 static var _cache: Dictionary[String, TEditorTileSet] = {}
 static var _tile_line: RegEx = null
+static var _animation_line: RegEx = null
 
 
 ## The data layers' tile set (`TDataTiles`, made in code, as the game makes it): source 0 the
@@ -103,8 +135,117 @@ static func _read_source(project_dir: String, text: TGodotText, section: TGodotT
 			source.texture = ImageTexture.create_from_image(image)
 	if _tile_line == null:
 		_tile_line = RegEx.create_from_string("^(\\d+):(\\d+)/0$")
+		_animation_line = RegEx.create_from_string("^(\\d+):(\\d+)/animation_(frame_(\\d+)/duration|separation|columns|speed)$")
 	for key: String in section.properties:
 		var found: RegExMatch = _tile_line.search(key)
 		if found != null:
 			source.tiles.append(Vector2i(found.get_string(1).to_int(), found.get_string(2).to_int()))
+			continue
+		var animated: RegExMatch = _animation_line.search(key)
+		if animated == null:
+			continue
+		var cell: Vector2i = Vector2i(animated.get_string(1).to_int(), animated.get_string(2).to_int())
+		if not source.animations.has(cell):
+			source.animations[cell] = {"durations": PackedFloat32Array(), "separation": Vector2i.ZERO, "columns": 0, "speed": 1.0}
+		var animation: Dictionary = source.animations[cell]
+		var value: String = section.properties[key]
+		if not animated.get_string(4).is_empty():
+			var index: int = animated.get_string(4).to_int()
+			var durations: PackedFloat32Array = animation["durations"]
+			if durations.size() <= index:
+				durations.resize(index + 1)
+			durations[index] = value.to_float()
+			animation["durations"] = durations
+		elif animated.get_string(3) == "separation":
+			animation["separation"] = TGodotText.vector2i(value)
+		elif animated.get_string(3) == "columns":
+			animation["columns"] = value.to_int()
+		else:
+			animation["speed"] = value.to_float()
 	return source
+
+
+## Adds an animated tile (or block) to the tile set from a sprite sheet: `file` holds `frames`
+## frames of `frame_size` pixels in a row (a multiple of the tile size). The sheet is copied into
+## the project (`ANIMATED_DIR`), the tile set file gets a new atlas source whose first frame's tiles
+## play the row (Godot's tile animation, `animation_separation` for blocks), each frame `duration`
+## seconds. Returns the new source id, or -1 (and `last_error`).
+func add_animated(project_dir: String, file: String, frame_size: Vector2i, frames: int, duration: float) -> int:
+	last_error = ""
+	var image: Image = Image.load_from_file(file)
+	if image == null or image.is_empty():
+		last_error = "APP_EDITOR_ANIM_ERROR_READ"
+		return -1
+	if frame_size.x <= 0 or frame_size.y <= 0 or frame_size.x % tile_size.x != 0 or frame_size.y % tile_size.y != 0 \
+			or frames < 1 or frame_size.x * frames > image.get_width() or frame_size.y > image.get_height():
+		last_error = "APP_EDITOR_ANIM_ERROR_SIZE"
+		return -1
+	var text: TGodotText = TGodotText.open(TGodotText.project_file(project_dir, path))
+	if text == null or text.resource() == null:
+		last_error = "APP_EDITOR_ANIM_ERROR_TILESET"
+		return -1
+	var base: String = file.get_file().get_basename().to_snake_case().validate_filename()
+	var target: String = ANIMATED_DIR.path_join(base + ".png")
+	var n: int = 2
+	while FileAccess.file_exists(TGodotText.project_file(project_dir, target)):
+		target = ANIMATED_DIR.path_join("%s_%d.png" % [base, n])
+		n += 1
+	DirAccess.make_dir_recursive_absolute(TGodotText.project_file(project_dir, target).get_base_dir())
+	image.save_png(TGodotText.project_file(project_dir, target))
+	var id: int = 0
+	for existing: int in sources:
+		id = maxi(id, existing + 1)
+	var tag: String = "anim_%s_%d" % [target.get_file().get_basename(), id]
+	var ext_at: int = 0
+	for section: TGodotText.Section in text.of_kind("ext_resource"):
+		ext_at = section.end
+	if ext_at == 0:
+		ext_at = 1
+	text.insert_lines(ext_at, PackedStringArray(["[ext_resource type=\"Texture2D\" path=\"%s\" id=\"%s\"]" % [target, tag]]))
+	var block: Vector2i = Vector2i(frame_size.x / tile_size.x, frame_size.y / tile_size.y)
+	var source_lines: PackedStringArray = ["", "[sub_resource type=\"TileSetAtlasSource\" id=\"TileSetAtlasSource_%s\"]" % tag,
+		"texture = ExtResource(\"%s\")" % tag]
+	var added: Source = Source.new()
+	added.texture = ImageTexture.create_from_image(image)
+	added.region_size = tile_size
+	var durations: PackedFloat32Array = PackedFloat32Array()
+	for i: int in frames:
+		durations.append(duration)
+	for y: int in block.y:
+		for x: int in block.x:
+			var cell: String = "%d:%d" % [x, y]
+			if block.x > 1:
+				source_lines.append("%s/animation_separation = Vector2i(%d, 0)" % [cell, block.x - 1])
+			for i: int in frames:
+				source_lines.append("%s/animation_frame_%d/duration = %s" % [cell, i, str(duration)])
+			source_lines.append("%s/0 = 0" % cell)
+			added.tiles.append(Vector2i(x, y))
+			added.animations[Vector2i(x, y)] = {"durations": durations, "separation": Vector2i(block.x - 1, 0), "columns": 0, "speed": 1.0}
+	text.insert_lines(text.resource().start, source_lines)
+	text.set_property(text.resource(), "sources/%d" % id, "SubResource(\"TileSetAtlasSource_%s\")" % tag)
+	var header: TGodotText.Section = text.sections[0]
+	if header.attributes.has("load_steps"):
+		text.lines[header.start] = text.lines[header.start].replace("load_steps=%s" % header.attribute("load_steps"), "load_steps=%d" % (header.attribute("load_steps").to_int() + 2))
+	if text.save() != OK:
+		last_error = "APP_EDITOR_ANIM_ERROR_TILESET"
+		return -1
+	sources[id] = added
+	return id
+
+
+## The frames a sprite sheet probably holds: square frames as tall as the image when its width is a
+## multiple of its height, else one frame. Returns (frame size in pixels, frame count).
+static func guess_frames(image: Image) -> Array:
+	var w: int = image.get_width()
+	var h: int = image.get_height()
+	if h > 0 and w > h and w % h == 0:
+		return [Vector2i(h, h), w / h]
+	return [Vector2i(w, h), 1]
+
+
+## Whether any tile of the set is animated.
+func has_animations() -> bool:
+	for id: int in sources:
+		if not sources[id].animations.is_empty():
+			return true
+	return false

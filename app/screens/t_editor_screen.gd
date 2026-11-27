@@ -391,7 +391,108 @@ func _tiles_panel() -> Control:
 	palette.stamp_chosen.connect(func(chosen: TTileStamp) -> void:
 		map_view.stamp = chosen
 		set_tool(TMapView.Tool.PENCIL))
+	if not layer.data:
+		var animated: Button = TUi.button("APP_EDITOR_ANIM_ADD", TTokens.SECONDARY_BUTTON, &"plus")
+		animated.pressed.connect(pick_animation_sheet)
+		box.add_child(animated)
 	return box
+
+
+## Asks for a sprite sheet, then opens the animated tile window for it.
+func pick_animation_sheet() -> void:
+	var picker: FileDialog = FileDialog.new()
+	picker.file_mode = FileDialog.FILE_MODE_OPEN_FILE
+	picker.access = FileDialog.ACCESS_FILESYSTEM
+	picker.use_native_dialog = true
+	picker.filters = PackedStringArray(["*.png, *.webp ; Images"])
+	picker.title = tr("APP_EDITOR_ANIM_ADD")
+	picker.file_selected.connect(open_animation_dialog)
+	picker.visibility_changed.connect(func() -> void:
+		if not picker.visible:
+			picker.queue_free())
+	add_child(picker)
+	picker.popup_centered_ratio(0.6)
+
+
+## The animated tile window for a sprite sheet: its frames guessed, playing, adjustable; Add puts it
+## in the active layer's tile set and selects it to paint.
+func open_animation_dialog(file: String) -> TDialog:
+	var layer: TEditorMap.Layer = map_view.active_layer
+	var image: Image = Image.load_from_file(file)
+	if layer == null or layer.tile_set == null or image == null or image.is_empty():
+		TToast.show_message(self, tr("APP_EDITOR_ANIM_ERROR_READ"), TToast.KIND_ERROR)
+		return null
+	var guess: Array = TEditorTileSet.guess_frames(image)
+	var dialog: TDialog = TDialog.new()
+	dialog.title = "APP_EDITOR_ANIM_ADD"
+	var preview: TAnimationPreview = TAnimationPreview.new()
+	preview.texture = ImageTexture.create_from_image(image)
+	preview.frame_size = guess[0]
+	preview.frames = guess[1]
+	preview.seconds = TEditorTileSet.DEFAULT_FRAME_SECONDS
+	dialog.content.add_child(preview)
+	var fields: GridContainer = GridContainer.new()
+	fields.columns = 4
+	fields.add_theme_constant_override("h_separation", TTokens.SPACE_S)
+	fields.add_theme_constant_override("v_separation", TTokens.SPACE_S)
+	var tile: Vector2i = layer.tile_set.tile_size
+	var width: SpinBox = _anim_spin(tile.x, image.get_width(), tile.x, preview.frame_size.x, "APP_EDITOR_ANIM_WIDTH")
+	var height: SpinBox = _anim_spin(tile.y, image.get_height(), tile.y, preview.frame_size.y, "APP_EDITOR_ANIM_HEIGHT")
+	var count: SpinBox = _anim_spin(1, 256, 1, preview.frames, "APP_EDITOR_ANIM_FRAMES")
+	var speed: SpinBox = _anim_spin(0.02, 5.0, 0.01, preview.seconds, "APP_EDITOR_ANIM_SECONDS")
+	speed.suffix = "s"
+	for spin: SpinBox in [width, height, count, speed]:
+		var label: Label = TUi.label(spin.tooltip_text, TTokens.FIELD_LABEL)
+		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		fields.add_child(label)
+		fields.add_child(spin)
+	dialog.content.add_child(fields)
+	var update: Callable = func(_v: float) -> void:
+		preview.frame_size = Vector2i(int(width.value), int(height.value))
+		preview.frames = int(count.value)
+		preview.seconds = speed.value
+		preview.queue_redraw()
+	for spin: SpinBox in [width, height, count, speed]:
+		spin.value_changed.connect(update)
+	width.value_changed.connect(func(v: float) -> void: count.value = maxi(1, image.get_width() / maxi(1, int(v))))
+	dialog.add_action("UI_CANCEL", TTokens.SECONDARY_BUTTON, true)
+	var add: Button = dialog.add_action("APP_EDITOR_ANIM_CONFIRM", TTokens.PRIMARY_BUTTON)
+	add.pressed.connect(func() -> void:
+		if add_animated_tile(file, Vector2i(int(width.value), int(height.value)), int(count.value), speed.value) >= 0:
+			dialog.close())
+	dialog.open(self)
+	return dialog
+
+
+func _anim_spin(low: float, high: float, step: float, value: float, tip: String) -> SpinBox:
+	var spin: SpinBox = SpinBox.new()
+	spin.min_value = low
+	spin.max_value = high
+	spin.step = step
+	spin.value = value
+	spin.tooltip_text = tip
+	spin.custom_minimum_size = Vector2(96, 0)
+	return spin
+
+
+## Adds the animated tile to the active layer's tile set and selects its first frame to paint.
+## Returns the new source id, or -1.
+func add_animated_tile(file: String, frame_size: Vector2i, frames: int, seconds: float) -> int:
+	var layer: TEditorMap.Layer = map_view.active_layer
+	if layer == null or layer.tile_set == null or layer.data:
+		return -1
+	var id: int = layer.tile_set.add_animated(project_path(), file, frame_size, frames, seconds)
+	if id < 0:
+		TToast.show_message(self, tr(layer.tile_set.last_error), TToast.KIND_ERROR)
+		return -1
+	var block: Vector2i = Vector2i(frame_size.x / layer.tile_set.tile_size.x, frame_size.y / layer.tile_set.tile_size.y)
+	map_view.stamp = TTileStamp.from_atlas(id, Vector2i.ZERO, block - Vector2i.ONE)
+	map_view.refresh_animations()
+	set_tool(TMapView.Tool.PENCIL)
+	TToast.show_message(self, tr("APP_EDITOR_ANIM_ADDED"), TToast.KIND_SUCCESS)
+	if tab_entries[_shown_tab].get("id") == &"tiles":
+		_show_tab(_shown_tab)
+	return id
 
 
 func _unhandled_key_input(event: InputEvent) -> void:

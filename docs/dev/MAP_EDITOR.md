@@ -33,6 +33,15 @@ modules add panels through `TAppModule.editor_tabs` / `create_editor_panel`.
 | Undo / redo | Ctrl + Z / Ctrl + Y or Ctrl + Shift + Z |
 | Save | Ctrl + S (only the changed layers' `tile_map_data` lines are rewritten) |
 
+Animated tiles: the view plays Godot's tile animations (`TEditorTileSet.Source.animations`,
+`region_at`; read from `x:y/animation_frame_N/duration`, `animation_separation`, `animation_columns`,
+`animation_speed`). Tiles tab → Animated tile: pick a sprite sheet with the frames in a row; the
+window guesses the frames (square, as tall as the sheet), plays them and lets you change frame
+size, count and seconds per frame; Add copies the sheet to `res://assets/tiles/animated/`, adds an
+atlas source to the active layer's tile set file (each tile of the first frame plays the row; a
+block uses `animation_separation` so frames are a block apart) and selects it to paint. A new sheet
+is imported by Godot the next time the project opens.
+
 Data layers (`Collision`, `Behavior`) are painted like the others with their own palette pages
 (Collision, Behaviour). They start hidden and are drawn see-through (`DATA_ALPHA`) over the map;
 picking one as the active layer shows it. A map without a `Behavior` layer gets one (empty, not in

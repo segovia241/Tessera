@@ -65,6 +65,7 @@ func run() -> void:
 	check(checks.size() == 5, "the Layers tab lists the map's layers (%d)" % checks.size())
 	check(not view.is_layer_visible("Collision") and not view.is_layer_visible("Behavior"), "data layers start hidden")
 	check(editor.status_label.text.contains("petalburg_city"), "the status line names the map")
+	await _test_animated_tile(editor)
 	await _test_painting(editor)
 	app.pop_screen()
 	await _frames(2)
@@ -147,3 +148,24 @@ func _test_painting(editor: TEditorScreen) -> void:
 	for dialog: Node in app.find_children("*", "TConfirmDialog", true, false):
 		(dialog as TConfirmDialog).confirmed.emit()
 	await _frames(2)
+
+
+func _test_animated_tile(editor: TEditorScreen) -> void:
+	editor.open_map("res://maps/petalburg_city.tscn")
+	await _frames(2)
+	var sheet: Image = Image.create_empty(64, 16, false, Image.FORMAT_RGBA8)
+	for i: int in 4:
+		sheet.fill_rect(Rect2i(i * 16, 0, 16, 16), Color.from_hsv(i / 4.0, 0.8, 0.9))
+	var file: String = editor.project_path().get_base_dir().path_join("lava.png")
+	sheet.save_png(file)
+	var dialog: TDialog = editor.open_animation_dialog(file)
+	await _frames(2)
+	var preview: TAnimationPreview = dialog.find_children("*", "TAnimationPreview", true, false)[0] as TAnimationPreview
+	check(preview.frames == 4 and preview.frame_size == Vector2i(16, 16), "animated tile: the window guesses four 16 px frames")
+	dialog.close()
+	var id: int = editor.add_animated_tile(file, Vector2i(16, 16), 4, 0.2)
+	check(id >= 0 and editor.map_view.stamp.tiles[Vector2i.ZERO].source == id, "animated tile: added and ready to paint")
+	check(editor.map_view._animated, "animated tile: the view plays animations")
+	check(FileAccess.file_exists(editor.project_path().path_join("assets/tiles/animated/lava.png")), "animated tile: the sheet is in the project")
+	var text: String = FileAccess.get_file_as_string(editor.project_path().path_join("tilesets/emerald_general_petalburg.tres"))
+	check(text.contains("res://assets/tiles/animated/lava.png") and text.contains("0:0/animation_frame_3/duration = 0.2"), "animated tile: the tile set file has it")

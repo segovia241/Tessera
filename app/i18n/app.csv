@@ -277,3 +277,13 @@ APP_EDITOR_DATA_COLLISION,Collision,Colisión
 APP_EDITOR_DATA_BEHAVIOR,Behaviour,Comportamiento
 APP_EDITOR_DATA_COLLISION_TIP,"Top row walkable, bottom row blocked; the number is the height.",Fila de arriba: se puede pasar; fila de abajo: bloqueado; el número es la altura.
 APP_EDITOR_DATA_BEHAVIOR_TIP,"What a cell does: grass, water, ledges, ice, doors…","Qué hace una casilla: hierba, agua, salientes, hielo, puertas…"
+APP_EDITOR_ANIM_ADD,Animated tile,Tesela animada
+APP_EDITOR_ANIM_CONFIRM,Add,Añadir
+APP_EDITOR_ANIM_WIDTH,Width,Ancho
+APP_EDITOR_ANIM_HEIGHT,Height,Alto
+APP_EDITOR_ANIM_FRAMES,Frames,Fotogramas
+APP_EDITOR_ANIM_SECONDS,Each frame,Cada fotograma
+APP_EDITOR_ANIM_ADDED,Animated tile added: paint it on the map.,Tesela animada añadida: píntala en el mapa.
+APP_EDITOR_ANIM_ERROR_READ,The sprite sheet could not be read.,No se pudo leer la hoja de sprites.
+APP_EDITOR_ANIM_ERROR_SIZE,The frames must be whole tiles and fit in the sheet.,Los fotogramas deben ser teselas enteras y caber en la hoja.
+APP_EDITOR_ANIM_ERROR_TILESET,The tile set could not be changed.,No se pudo modificar el tileset.

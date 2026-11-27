@@ -23,6 +23,8 @@ const SCROLL_STEP: float = 48.0
 const FIT_MARGIN: float = 24.0
 ## How see-through the data layers (collision, behavior) are over the map.
 const DATA_ALPHA: float = 0.6
+## How often animated tiles are redrawn (seconds).
+const ANIMATION_STEP: float = 1.0 / 30.0
 ## How strong the grid lines are over the tiles (the theme's strong border colour).
 const GRID_ALPHA: float = 0.45
 
@@ -35,6 +37,10 @@ var tool: Tool = Tool.PENCIL
 var active_layer: TEditorMap.Layer = null
 var stamp: TTileStamp = null
 
+## Seconds since the map opened: drives animated tiles.
+var time: float = 0.0
+var _animated: bool = false
+var _since_redraw: float = 0.0
 var _painting: bool = false
 var _stroke_origin: Vector2i = Vector2i.ZERO
 var _last_painted: Vector2i = Vector2i(-99999, -99999)
@@ -56,6 +62,12 @@ func _init() -> void:
 ## Shows `value` (null: nothing) fitted to the view.
 func show_map(value: TEditorMap) -> void:
 	map = value
+	time = 0.0
+	_animated = false
+	if map != null:
+		for layer: TEditorMap.Layer in map.layers:
+			if layer.tile_set != null and layer.tile_set.has_animations():
+				_animated = true
 	hidden_layers.clear()
 	if map != null:
 		for layer: TEditorMap.Layer in map.layers:
@@ -151,7 +163,7 @@ func _draw() -> void:
 			var placed: TTileCells.Tile = layer.cells.cells[cell]
 			var source: TEditorTileSet.Source = layer.tile_set.sources.get(placed.source)
 			if source != null and source.texture != null:
-				draw_texture_rect_region(source.texture, target, source.region(placed.atlas), tint)
+				draw_texture_rect_region(source.texture, target, source.region_at(placed.atlas, time), tint)
 	var bounds: Rect2 = _map_rect()
 	if show_grid and zoom >= 1.0:
 		var line: Color = get_theme_color(&"border_strong", TTokens.COLORS_TYPE)
@@ -193,6 +205,27 @@ func _draw_cursor(tile: Vector2, bounds: Rect2) -> void:
 		draw_rect(Rect2(Vector2(origin) * tile, Vector2(cursor_size) * tile), accent, false, 2.0 / zoom)
 		return
 	draw_rect(Rect2(Vector2(_last_cell) * tile, Vector2(cursor_size) * tile), accent, false, 2.0 / zoom)
+
+
+## Animated tiles advance; the view redraws a few times a second, only when the map has some.
+func _process(delta: float) -> void:
+	if not _animated or not is_visible_in_tree():
+		return
+	time += delta
+	_since_redraw += delta
+	if _since_redraw >= ANIMATION_STEP:
+		_since_redraw = 0.0
+		queue_redraw()
+
+
+## Rechecks whether the map has animated tiles (after a tile set changed).
+func refresh_animations() -> void:
+	_animated = false
+	if map != null:
+		for layer: TEditorMap.Layer in map.layers:
+			if layer.tile_set != null and layer.tile_set.has_animations():
+				_animated = true
+	queue_redraw()
 
 
 func _gui_input(event: InputEvent) -> void:
