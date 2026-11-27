@@ -113,13 +113,12 @@ func buy(id: StringName) -> void:
 
 func _draw() -> void:
 	var zoom: float = TBw2ShopStyle.zoom_of(size)
-	var font: Font = get_theme_default_font()
 	var font_size: int = TBw2ShopStyle.font_size(zoom)
 	var pad: float = 6.0 * zoom
 	var money_rect: Rect2 = TBw2ShopStyle.on_screen(TBw2ShopStyle.MONEY_RECT, size)
 	TBw2ShopStyle.draw_panel(self, money_rect, TBw2ShopStyle.PANEL, TBw2ShopStyle.PANEL_EDGE, zoom)
-	draw_string(font, money_rect.position + Vector2(pad, pad + font_size), tr(&"BW2_SHOP_MONEY"), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, TBw2ShopStyle.TEXT_LIGHT)
-	draw_string(font, money_rect.position + Vector2(0, money_rect.size.y - pad), tr(&"BW2_SHOP_PRICE").format({"money": TBag.current().money}),
+	TBw2ShopStyle.text(self, money_rect.position + Vector2(pad, pad + font_size), tr(&"BW2_SHOP_MONEY"), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, TBw2ShopStyle.TEXT_LIGHT)
+	TBw2ShopStyle.text(self, money_rect.position + Vector2(0, money_rect.size.y - pad), tr(&"BW2_SHOP_PRICE").format({"money": TBag.current().money}),
 		HORIZONTAL_ALIGNMENT_RIGHT, money_rect.size.x - pad, font_size, TBw2ShopStyle.TEXT_LIGHT)
 	var list_rect: Rect2 = TBw2ShopStyle.on_screen(TBw2ShopStyle.LIST_RECT, size)
 	TBw2ShopStyle.draw_panel(self, list_rect, TBw2ShopStyle.LIST, TBw2ShopStyle.LIST_EDGE, zoom)
@@ -134,13 +133,13 @@ func _draw() -> void:
 			draw_rect(row, TBw2ShopStyle.CURSOR, false, 2.0 * zoom)
 		var baseline: float = row.position.y + row_h / 2.0 + font_size * 0.35
 		if index >= stock.size():
-			draw_string(font, Vector2(row.position.x + pad, baseline), tr(&"BW2_SHOP_CANCEL"), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, TBw2ShopStyle.TEXT_DARK)
+			TBw2ShopStyle.text(self, Vector2(row.position.x + pad, baseline), tr(&"BW2_SHOP_CANCEL"), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, TBw2ShopStyle.TEXT_DARK)
 			continue
 		var item: TItem = TItems.item(stock[index])
 		if item == null:
 			continue
-		draw_string(font, Vector2(row.position.x + pad, baseline), item.display_name(), HORIZONTAL_ALIGNMENT_LEFT, row.size.x * 0.62, font_size, TBw2ShopStyle.TEXT_DARK)
-		draw_string(font, Vector2(row.position.x, baseline), tr(&"BW2_SHOP_PRICE").format({"money": item.price}), HORIZONTAL_ALIGNMENT_RIGHT, row.size.x - pad, font_size, TBw2ShopStyle.TEXT_DARK)
+		TBw2ShopStyle.text(self, Vector2(row.position.x + pad, baseline), item.display_name(), HORIZONTAL_ALIGNMENT_LEFT, row.size.x * 0.62, font_size, TBw2ShopStyle.TEXT_DARK)
+		TBw2ShopStyle.text(self, Vector2(row.position.x, baseline), tr(&"BW2_SHOP_PRICE").format({"money": item.price}), HORIZONTAL_ALIGNMENT_RIGHT, row.size.x - pad, font_size, TBw2ShopStyle.TEXT_DARK)
 	var bottom: Rect2 = TBw2ShopStyle.on_screen(TBw2ShopStyle.BOTTOM_RECT, size)
 	bottom.position.x = 0.0
 	bottom.size.x = size.x
@@ -153,8 +152,7 @@ func _draw() -> void:
 			var icon: Texture2D = shown.get_icon()
 			if icon != null:
 				draw_texture_rect(icon, icon_rect, false)
-			draw_string(font, Vector2(icon_rect.position.x, icon_rect.end.y + font_size), tr(&"BW2_SHOP_IN_BAG").format({"count": TBag.current().count(stock[cursor])}),
+			TBw2ShopStyle.text(self, Vector2(icon_rect.position.x, icon_rect.end.y + font_size), tr(&"BW2_SHOP_IN_BAG").format({"count": TBag.current().count(stock[cursor])}),
 				HORIZONTAL_ALIGNMENT_LEFT, -1, int(font_size * 0.85), TBw2ShopStyle.TEXT_LIGHT)
 			var text_at: Vector2 = Vector2(icon_rect.end.x + pad * 2.0, icon_rect.position.y + font_size * 0.4)
-			draw_multiline_string(font, text_at, tr(shown.description), HORIZONTAL_ALIGNMENT_LEFT,
-				TBw2ShopStyle.on_screen(TBw2ShopStyle.LIST_RECT, size).end.x - text_at.x, font_size, 3, TBw2ShopStyle.TEXT_LIGHT)
+			TBw2ShopStyle.paragraph(self, text_at, tr(shown.description), TBw2ShopStyle.on_screen(TBw2ShopStyle.LIST_RECT, size).end.x - text_at.x, font_size, 3, TBw2ShopStyle.TEXT_LIGHT)

@@ -56,9 +56,8 @@ func _draw() -> void:
 	var zoom: float = TBw2ShopStyle.zoom_of(size)
 	var rect: Rect2 = TBw2ShopStyle.on_screen(Rect2(158, 104, 96, 28), size)
 	TBw2ShopStyle.draw_panel(self, rect, TBw2ShopStyle.LIST, TBw2ShopStyle.LIST_EDGE, zoom)
-	var font: Font = get_theme_default_font()
 	var font_size: int = TBw2ShopStyle.font_size(zoom)
 	var y: float = rect.position.y + rect.size.y / 2.0 + font_size * 0.35
-	draw_string(font, Vector2(rect.position.x + 6.0 * zoom, y), tr(&"BW2_SHOP_TIMES").format({"count": "%02d" % amount}), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, TBw2ShopStyle.TEXT_DARK)
+	TBw2ShopStyle.text(self, Vector2(rect.position.x + 6.0 * zoom, y), tr(&"BW2_SHOP_TIMES").format({"count": "%02d" % amount}), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, TBw2ShopStyle.TEXT_DARK)
 	if price > 0:
-		draw_string(font, Vector2(rect.position.x, y), tr(&"BW2_SHOP_PRICE").format({"money": price * amount}), HORIZONTAL_ALIGNMENT_RIGHT, rect.size.x - 6.0 * zoom, font_size, TBw2ShopStyle.TEXT_DARK)
+		TBw2ShopStyle.text(self, Vector2(rect.position.x, y), tr(&"BW2_SHOP_PRICE").format({"money": price * amount}), HORIZONTAL_ALIGNMENT_RIGHT, rect.size.x - 6.0 * zoom, font_size, TBw2ShopStyle.TEXT_DARK)

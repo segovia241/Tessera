@@ -6,6 +6,13 @@ extends RefCounted
 ## description.
 
 const STAGE: Vector2 = Vector2(256.0, 192.0)
+## The game's menu font (the bag's and the menus'), with its shadow, at the bag's size on a 360-pixel
+## high screen.
+const FONT: String = "res://addons/tessera_pokebw2/fonts/power_clear.ttf"
+const FONT_SIZE: float = 26.0
+const BASE_HEIGHT: float = 360.0
+const SHADOW_LIGHT: Color = Color(0.29, 0.29, 0.33, 1)
+const SHADOW_DARK: Color = Color(0.72, 0.74, 0.76, 1)
 const PANEL: Color = Color8(88, 88, 112)
 const PANEL_EDGE: Color = Color8(48, 136, 208)
 const LIST: Color = Color8(200, 238, 255)
@@ -44,4 +51,24 @@ static func draw_panel(canvas: CanvasItem, rect: Rect2, fill: Color, edge: Color
 
 
 static func font_size(zoom: float) -> int:
-	return int(round(12.0 * zoom))
+	return int(round(FONT_SIZE * zoom * STAGE.y / BASE_HEIGHT))
+
+
+static func font() -> Font:
+	return load(FONT) as Font
+
+
+## Text with the menus' shadow (one pixel right and down, at the screen's scale).
+static func text(canvas: CanvasItem, at: Vector2, value: String, align: HorizontalAlignment, width: float, size: int, color: Color) -> void:
+	var shadow: Color = SHADOW_DARK if color.get_luminance() < 0.5 else SHADOW_LIGHT
+	var step: float = maxf(1.0, size / 13.0)
+	canvas.draw_string(font(), at + Vector2(step, step), value, align, width, size, shadow)
+	canvas.draw_string(font(), at, value, align, width, size, color)
+
+
+## Wrapped text with the shadow.
+static func paragraph(canvas: CanvasItem, at: Vector2, value: String, width: float, size: int, lines: int, color: Color) -> void:
+	var shadow: Color = SHADOW_DARK if color.get_luminance() < 0.5 else SHADOW_LIGHT
+	var step: float = maxf(1.0, size / 13.0)
+	canvas.draw_multiline_string(font(), at + Vector2(step, step), value, HORIZONTAL_ALIGNMENT_LEFT, width, size, lines, shadow)
+	canvas.draw_multiline_string(font(), at, value, HORIZONTAL_ALIGNMENT_LEFT, width, size, lines, color)
