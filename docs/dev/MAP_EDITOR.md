@@ -108,3 +108,13 @@ unsaved changes asks first. The status line shows the map, its size in cells, th
 1. View and open maps. 2. Paint tiles (done). 3. Collision and behaviour layers (done). 3. Collision and behaviour layers. 4. Wild encounters
 (Pokémon module). 5. Events. 6. Map properties. 7. Warps and connections. 8. New map and resize.
 9. Pokémon events. 10. Hidden extras.
+
+## Layout (as porymap)
+
+Tabs across the top, each its own page in the right panel: Tiles (layers, then the palette), Events
+(add, the map's events with their sprites, the selected one's properties), one tab per map property
+group (Place, Music and weather, Rules, the modules' groups such as Pokémon, Connections), Effects,
+then the modules' tabs (Wild Pokémon). The map list sits on the left with a filter; the toolbar's
+first button or Ctrl + B hides it (hidden on phones). The toolbar is fixed above the map. The select
+tool goes with the Events tab and the painting tools with the Tiles tab: choosing one shows the other.
+The sprite picker shows each sheet's first frame, like the event list.

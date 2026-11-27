@@ -1,6 +1,6 @@
 class_name TEventInspector
 extends PanelContainer
-## The properties of the selected event, floating over the map's right side: its name, then for a
+## The properties of the selected event, in the map editor's Events tab: its name, then for a
 ## character its sheet, facing, movement, whether it blocks, its script label, message, local id and
 ## hide flag; for a warp its kind, where it leads (map and warp there), its size and the facing on
 ## arrival. Each change is one undo step of the map (`TEditorMap.edit_events`).
@@ -8,7 +8,8 @@ extends PanelContainer
 signal changed
 signal delete_requested
 
-const WIDTH: float = 300.0
+## Size of the sprite previews in the sprite picker.
+const SPRITE_ICON: int = 32
 const FACINGS: PackedStringArray = ["APP_EVENT_DOWN", "APP_EVENT_UP", "APP_EVENT_LEFT", "APP_EVENT_RIGHT"]
 const MOVEMENTS: PackedStringArray = ["APP_EVENT_MOVE_FACE", "APP_EVENT_MOVE_LOOK", "APP_EVENT_MOVE_WANDER", "APP_EVENT_MOVE_BACK_FORTH",
 	"APP_EVENT_MOVE_ROTATE", "APP_EVENT_MOVE_ROUTE", "APP_EVENT_MOVE_SWING", "APP_EVENT_MOVE_PATROL"]
@@ -21,8 +22,7 @@ var _rows: VBoxContainer = null
 
 
 func _init() -> void:
-	theme_type_variation = TTokens.TOOLBAR
-	custom_minimum_size = Vector2(WIDTH, 0)
+	add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_rows = TUi.vbox(TTokens.SPACE_XS)
 	add_child(_rows)
@@ -71,6 +71,11 @@ func show_event(p_map: TEditorMap, value: TMapEvent) -> void:
 func _character_fields(grid: GridContainer) -> void:
 	var sheet: OptionButton = _options(PackedStringArray(["—"]) + _file_names(sheets), sheets.find(event.sheet) + 1, func(i: int) -> void:
 		_edit(func() -> void: event.sheet = sheets[i - 1] if i > 0 else ""))
+	sheet.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	sheet.add_theme_constant_override("icon_max_width", SPRITE_ICON)
+	sheet.get_popup().add_theme_constant_override("icon_max_width", SPRITE_ICON)
+	for i: int in sheets.size():
+		sheet.set_item_icon(i + 1, TEditorScreen.sheet_frame(map.sheet_texture(sheets[i])))
 	_field(grid, "APP_EVENT_SHEET", sheet)
 	_field(grid, "APP_EVENT_FACING", _options(FACINGS, clampi(event.text("facing", "1").to_int(), 1, 4) - 1, func(i: int) -> void:
 		_edit(func() -> void: event.set_raw("facing", str(i + 1) if i > 0 else ""))))

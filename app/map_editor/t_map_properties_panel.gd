@@ -1,11 +1,12 @@
 class_name TMapPropertiesPanel
 extends VBoxContainer
-## The open map's properties, under the map list: folding groups of fields (place, music and
-## weather, rules, and what modules add) written to the map file as they change
+## One page of the open map's properties (a tab of the map editor): the fields of one group (place,
+## music and weather, rules, or one a module adds), or the map's connections; written to the map
+## file as they change
 ## (`TMapPropertiesText`). A field is a Dictionary: `key` (the property), `label`, `type` (bool,
 ## enum, int, name, text, map, audio), `default` (its raw value when unset), `group`, `options` (for
 ## enum), `min` and `max` (for int) and `script` (the module's properties class, "" for the rpg one).
-## Last, the map's connections: a row per neighbour (side, map, offset), mirrored on the neighbour.
+## The connections page has a row per neighbour (side, map, offset), mirrored on the neighbour.
 
 ## The connections were changed (the view shows the neighbours again).
 signal connections_changed
@@ -38,27 +39,37 @@ var maps: PackedStringArray = PackedStringArray()
 var music: PackedStringArray = PackedStringArray()
 var text: TMapPropertiesText = null
 var _connections_box: VBoxContainer = null
-## Group titles shown open.
-static var open_groups: Dictionary[String, bool] = {"APP_MAP_GROUP_PLACE": true}
+## The group shown (`CONNECTIONS_GROUP` for the connections).
+var group: String = ""
 
 
-func _init(p_map: TEditorMap = null, extra_fields: Array[Dictionary] = [], p_maps: PackedStringArray = PackedStringArray()) -> void:
+func _init(p_map: TEditorMap = null, extra_fields: Array[Dictionary] = [], p_maps: PackedStringArray = PackedStringArray(), p_group: String = "APP_MAP_GROUP_PLACE") -> void:
 	map = p_map
 	maps = p_maps
+	group = p_group
 	fields.assign(RPG_FIELDS)
 	fields.append_array(extra_fields)
-	add_theme_constant_override("separation", TTokens.SPACE_XS)
+	add_theme_constant_override("separation", TTokens.SPACE_S)
 	if map == null:
 		return
 	text = TMapPropertiesText.new(map)
 	music = music_files(map.project_dir)
-	var groups: PackedStringArray = PackedStringArray()
-	for field: Dictionary in fields:
-		if not groups.has(field["group"]):
-			groups.append(field["group"])
-	for group: String in groups:
+	if group == CONNECTIONS_GROUP:
+		_connections_box = TUi.vbox(TTokens.SPACE_S)
+		add_child(_connections_box)
+		_rebuild_connections()
+	else:
 		_add_group(group)
-	_add_connections()
+
+
+## The property groups of `fields` in order (each a tab of the editor), connections last.
+static func groups_of(all_fields: Array[Dictionary]) -> PackedStringArray:
+	var out: PackedStringArray = PackedStringArray()
+	for field: Dictionary in all_fields:
+		if not out.has(field["group"]):
+			out.append(field["group"])
+	out.append(CONNECTIONS_GROUP)
+	return out
 
 
 ## The value shown for a field: its raw value, or its default.
@@ -119,12 +130,6 @@ func set_connections(links: Array[TMapConnections.Link]) -> void:
 	TMapConnections.set_mirrored(map, links)
 	connections_changed.emit()
 	_rebuild_connections.call_deferred()
-
-
-func _add_connections() -> void:
-	var grid: VBoxContainer = _header(CONNECTIONS_GROUP)
-	_connections_box = grid
-	_rebuild_connections()
 
 
 func _rebuild_connections() -> void:
@@ -195,33 +200,14 @@ func _connection_row(links: Array[TMapConnections.Link], index: int) -> Control:
 	return card
 
 
-## A folding header and the box it shows or hides.
-func _header(group: String) -> VBoxContainer:
-	var header: Button = Button.new()
-	header.flat = true
-	header.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	header.text = group
-	header.theme_type_variation = TTokens.SECONDARY_BUTTON
-	header.icon = TIcons.texture(&"chevron_down" if open_groups.get(group, false) else &"chevron_right")
-	add_child(header)
-	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_XS)
-	box.visible = open_groups.get(group, false)
-	add_child(box)
-	header.pressed.connect(func() -> void:
-		box.visible = not box.visible
-		open_groups[group] = box.visible
-		header.icon = TIcons.texture(&"chevron_down" if box.visible else &"chevron_right"))
-	return box
-
-
-func _add_group(group: String) -> void:
+func _add_group(shown: String) -> void:
 	var grid: GridContainer = GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", TTokens.SPACE_S)
-	grid.add_theme_constant_override("v_separation", TTokens.SPACE_XS)
-	_header(group).add_child(grid)
+	grid.add_theme_constant_override("v_separation", TTokens.SPACE_S)
+	add_child(grid)
 	for field: Dictionary in fields:
-		if field["group"] == group:
+		if field["group"] == shown:
 			var label: Label = TUi.label(field["label"], TTokens.SECONDARY_TEXT)
 			grid.add_child(label)
 			var control: Control = _control(field)

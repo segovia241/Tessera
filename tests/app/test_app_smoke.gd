@@ -65,7 +65,7 @@ func _run_at(view_size: Vector2i) -> void:
 	var editor: TEditorScreen = app.current_screen() as TEditorScreen
 	check(editor != null, "%s: editor opened after create" % tag)
 	check(FileAccess.file_exists(dir.path_join("projects/Smoke Game/project.godot")), "%s: project on disk" % tag)
-	check_eq(editor.tab_entries.size(), TEditorScreen.BUILTIN_TABS.size() + 1, "%s: built-in tabs plus module tab" % tag)
+	check(editor.tab_entries.size() > TEditorScreen.BUILTIN_TABS.size() + 4 and editor.tab_entries[editor.tab_entries.size() - 1].has("module"), "%s: built-in tabs, property tabs, effects, then module tabs" % tag)
 	check_eq(editor.split.is_phone, phone, "%s: editor split mode" % tag)
 	check_eq(editor.split.is_side_visible(), not phone, "%s: side panel default visibility" % tag)
 	editor.split.toggle_side()

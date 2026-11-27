@@ -9,12 +9,21 @@ extends TScreen
 
 ## Wide enough for the five tabs and the palettes at 2x.
 const SIDE_WIDTH: int = 420
+## The tabs across the top, each its own page in the right panel, as porymap: tiles (layers and
+## palette), events, then a tab per group of map properties (place, music and weather, rules, the
+## modules' groups, connections), step effects, and the modules' tabs.
 const BUILTIN_TABS: Array[Dictionary] = [
-	{"id": &"maps", "title": "APP_EDITOR_TAB_MAPS", "icon": &"map"},
-	{"id": &"layers", "title": "APP_EDITOR_TAB_LAYERS", "icon": &"layers"},
 	{"id": &"tiles", "title": "APP_EDITOR_TAB_TILES", "icon": &"grid"},
-	{"id": &"effects", "title": "APP_EDITOR_TAB_EFFECTS", "icon": &"layers"},
+	{"id": &"events", "title": "APP_EDITOR_TAB_EVENTS", "icon": &"pointer"},
 ]
+const EFFECTS_TAB: Dictionary = {"id": &"effects", "title": "APP_EDITOR_TAB_EFFECTS", "icon": &"layers"}
+## Prefix of the ids of the property tabs (then the group's title key).
+const PROPERTY_TAB: String = "properties:"
+## Width of the map list on the left.
+const MAPS_WIDTH: float = 200.0
+const EVENT_ICON: int = 32
+## Whether the map list shows (kept while the app runs).
+static var maps_shown: bool = true
 
 var project: Dictionary = {}
 var app_bar: TAppBar
@@ -32,8 +41,16 @@ var _shown_tab: int = 0
 var _cell_text: String = ""
 var tool_buttons: Array[TIconButton] = []
 var undo_button: TIconButton
-var add_event_button: TIconButton
-var inspector: TEventInspector
+var add_event_button: Button
+var inspector: TEventInspector = null
+var maps_dock: Control = null
+var maps_list: ItemList = null
+var maps_filter: LineEdit = null
+var maps_toggle: TIconButton = null
+var events_list: ItemList = null
+var _listed_maps: PackedStringArray = PackedStringArray()
+var _listed_events: Array[TMapEvent] = []
+var _syncing_tool: bool = false
 var properties_panel: TMapPropertiesPanel = null
 var redo_button: TIconButton
 var save_button: TIconButton
@@ -76,26 +93,40 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 	app_bar.add_action(&"gamepad", "APP_CONTROLS_OPEN").pressed.connect(open_controls)
 	panel_toggle = app_bar.add_action(&"panel", "APP_EDITOR_TOGGLE_PANEL")
 	column.add_child(app_bar)
-	split = TAdaptiveSplit.new()
-	split.side_width = SIDE_WIDTH
-	split.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	column.add_child(split)
-	panel_toggle.pressed.connect(split.toggle_side)
-	split.main_area.add_child(_build_map_area())
 	tab_entries.assign(BUILTIN_TABS)
+	var extra_fields: Array[Dictionary] = app.modules.map_property_fields() if app != null and app.modules != null else []
+	for group: String in TMapPropertiesPanel.groups_of(TMapPropertiesPanel.RPG_FIELDS + extra_fields):
+		tab_entries.append({"id": StringName(PROPERTY_TAB + group), "title": group, "icon": &"map", "group": group})
+	tab_entries.append(EFFECTS_TAB)
 	if app != null and app.modules != null:
 		tab_entries.append_array(app.modules.editor_tabs())
 	var names: PackedStringArray = PackedStringArray()
 	for t: Dictionary in tab_entries:
 		names.append(String(t.get("title", "")))
+	var tab_scroll: ScrollContainer = ScrollContainer.new()
+	tab_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var tab_row: MarginContainer = TUi.margin(TTokens.SPACE_S)
+	tab_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tabs = TSegmented.new()
 	tabs.options = names
 	tabs.selected_changed.connect(_show_tab)
-	split.side_content.add_child(tabs)
+	tab_row.add_child(tabs)
+	tab_scroll.add_child(tab_row)
+	column.add_child(tab_scroll)
+	split = TAdaptiveSplit.new()
+	split.side_width = SIDE_WIDTH
+	split.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	column.add_child(split)
+	panel_toggle.pressed.connect(split.toggle_side)
+	split.breakpoint_changed.connect(func(_b: TTokens.Breakpoint) -> void:
+		if split.is_phone and maps_dock != null and maps_dock.visible:
+			set_maps_shown(false))
+	split.main_area.add_child(_build_map_area())
 	_tab_body = TUi.vbox(TTokens.SPACE_M)
 	_tab_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	split.side_content.add_child(_tab_body)
 	maps = TEditorMap.list(project_path())
+	_fill_maps_list()
 	_show_tab(0)
 	if not maps.is_empty():
 		open_map(maps[0])
@@ -106,8 +137,12 @@ func project_path() -> String:
 
 
 func _build_map_area() -> Control:
+	var row: HBoxContainer = TUi.hbox(0)
+	row.set_anchors_preset(Control.PRESET_FULL_RECT)
+	row.add_child(_build_maps_dock())
 	var area: VBoxContainer = TUi.vbox(0)
-	area.set_anchors_preset(Control.PRESET_FULL_RECT)
+	area.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(area)
 	var stack: Control = Control.new()
 	stack.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	area.add_child(stack)
@@ -124,17 +159,8 @@ func _build_map_area() -> Control:
 	map_view.warp_opened.connect(open_warp_target)
 	map_view.neighbour_opened.connect(ask_open_map)
 	stack.add_child(map_view)
-	stack.add_child(_build_toolbar())
-	inspector = TEventInspector.new()
-	inspector.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	inspector.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	inspector.position = Vector2(-TEventInspector.WIDTH - TTokens.SPACE_M, TTokens.SPACE_M)
-	inspector.changed.connect(func() -> void:
-		map_view.queue_redraw()
-		_on_edited()
-		_refresh_inspector.call_deferred())
-	inspector.delete_requested.connect(delete_selected_event)
-	stack.add_child(inspector)
+	area.add_child(_build_toolbar())
+	area.move_child(stack, area.get_child_count() - 1)
 	map_empty = TEmptyState.new()
 	map_empty.icon_name = &"map"
 	map_empty.title = "APP_EDITOR_NO_MAPS"
@@ -147,16 +173,72 @@ func _build_map_area() -> Control:
 	status_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	bar.add_child(status_label)
 	area.add_child(bar)
-	return area
+	return row
 
 
-## The floating toolbar over the map: tools, then undo, redo and save.
+## The map list on the left (porymap's): a filter and the project's maps. Ctrl + B or the toolbar's
+## first button hides it to give the map more room.
+func _build_maps_dock() -> Control:
+	var dock: PanelContainer = PanelContainer.new()
+	dock.theme_type_variation = TTokens.TOOLBAR
+	dock.custom_minimum_size = Vector2(MAPS_WIDTH, 0)
+	dock.visible = maps_shown
+	maps_dock = dock
+	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_XS)
+	dock.add_child(box)
+	maps_filter = LineEdit.new()
+	maps_filter.placeholder_text = "APP_EDITOR_FILTER_MAPS"
+	maps_filter.clear_button_enabled = true
+	maps_filter.text_changed.connect(func(_t: String) -> void: _fill_maps_list())
+	box.add_child(maps_filter)
+	maps_list = ItemList.new()
+	maps_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	maps_list.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	maps_list.item_selected.connect(func(i: int) -> void: ask_open_map(_listed_maps[i]))
+	box.add_child(maps_list)
+	return dock
+
+
+## Lists the maps whose name holds the filter text, the open one selected.
+func _fill_maps_list() -> void:
+	if maps_list == null:
+		return
+	maps_list.clear()
+	_listed_maps = PackedStringArray()
+	var needle: String = maps_filter.text.strip_edges().to_lower()
+	for res_path: String in maps:
+		var shown: String = res_path.trim_prefix("res://").trim_prefix("maps/").get_basename()
+		if not needle.is_empty() and not shown.to_lower().contains(needle):
+			continue
+		_listed_maps.append(res_path)
+		maps_list.add_item(shown)
+		maps_list.set_item_tooltip(maps_list.item_count - 1, res_path)
+		if map != null and map.res_path == res_path:
+			maps_list.select(maps_list.item_count - 1)
+
+
+## Shows or hides the map list.
+func set_maps_shown(on: bool) -> void:
+	maps_shown = on
+	maps_dock.visible = on
+	if maps_toggle != null:
+		maps_toggle.set_pressed_no_signal(on)
+
+
+## The toolbar above the map: the map list toggle, the tools, then undo, redo and save.
 func _build_toolbar() -> Control:
 	var panel: PanelContainer = PanelContainer.new()
 	panel.theme_type_variation = TTokens.TOOLBAR
-	panel.position = Vector2(TTokens.SPACE_M, TTokens.SPACE_M)
 	var row: HBoxContainer = TUi.hbox(TTokens.SPACE_XS)
 	panel.add_child(row)
+	maps_toggle = TIconButton.new()
+	maps_toggle.icon_name = &"menu"
+	maps_toggle.toggle_mode = true
+	maps_toggle.button_pressed = maps_shown
+	maps_toggle.tooltip_text = "%s (Ctrl+B)" % tr("APP_EDITOR_TOGGLE_MAPS")
+	maps_toggle.toggled.connect(set_maps_shown)
+	row.add_child(maps_toggle)
+	row.add_child(VSeparator.new())
 	for entry: Dictionary in TOOLS:
 		var button: TIconButton = TIconButton.new()
 		button.icon_name = entry["icon"]
@@ -167,11 +249,6 @@ func _build_toolbar() -> Control:
 		button.pressed.connect(set_tool.bind(entry["tool"]))
 		tool_buttons.append(button)
 		row.add_child(button)
-	add_event_button = TIconButton.new()
-	add_event_button.icon_name = &"plus"
-	add_event_button.tooltip_text = "APP_EVENT_ADD"
-	add_event_button.pressed.connect(_show_add_menu)
-	row.add_child(add_event_button)
 	row.add_child(VSeparator.new())
 	undo_button = _bar_button(row, &"undo", "APP_EDITOR_UNDO", func() -> void: map_view.undo())
 	redo_button = _bar_button(row, &"redo", "APP_EDITOR_REDO", func() -> void: map_view.undo(true))
@@ -189,11 +266,30 @@ func _bar_button(row: HBoxContainer, icon: StringName, tip: String, action: Call
 	return button
 
 
+## Sets the tool. As in porymap the select tool goes with the Events tab and the painting tools with
+## the Tiles tab: picking one shows the other.
 func set_tool(value: TMapView.Tool) -> void:
 	map_view.tool = value
 	for i: int in TOOLS.size():
 		tool_buttons[i].set_pressed_no_signal(TOOLS[i]["tool"] == value)
 	map_view.queue_redraw()
+	if _syncing_tool or tab_entries.is_empty():
+		return
+	var shown: StringName = tab_entries[_shown_tab].get("id")
+	if value == TMapView.Tool.SELECT and shown != &"events":
+		show_tab_id(&"events")
+	elif value != TMapView.Tool.SELECT and shown == &"events":
+		show_tab_id(&"tiles")
+
+
+## Shows the tab with this id. True when there is one.
+func show_tab_id(id: StringName) -> bool:
+	for i: int in tab_entries.size():
+		if tab_entries[i].get("id") == id:
+			tabs.selected = i
+			_show_tab(i)
+			return true
+	return false
 
 
 ## Writes the open map's changes. True when saved (or nothing to save).
@@ -250,6 +346,7 @@ func open_map(res_path: String) -> bool:
 	set_active_layer(_first_tile_layer())
 	_update_status()
 	_update_buttons()
+	_fill_maps_list()
 	if tab_entries[_shown_tab].get("id") != &"effects":
 		_show_tab(_shown_tab)
 	return true
@@ -280,15 +377,24 @@ func _show_tab(index: int) -> void:
 		child.queue_free()
 	var entry: Dictionary = tab_entries[index]
 	var panel: Control = null
+	inspector = null
+	events_list = null
+	_syncing_tool = true
+	if entry.get("id") == &"events" and map_view.tool != TMapView.Tool.SELECT:
+		set_tool(TMapView.Tool.SELECT)
+	elif entry.get("id") == &"tiles" and map_view.tool == TMapView.Tool.SELECT:
+		set_tool(TMapView.Tool.PENCIL)
+	_syncing_tool = false
 	match entry.get("id"):
-		&"maps":
-			panel = _maps_panel()
-		&"layers":
-			panel = _layers_panel()
 		&"tiles":
 			panel = _tiles_panel()
+		&"events":
+			panel = _events_panel()
 		&"effects":
 			panel = TStepEffectsPanel.new(project_path())
+		_:
+			if String(entry.get("id")).begins_with(PROPERTY_TAB):
+				panel = _properties_panel(String(entry["group"]))
 	if panel == null and entry.has("module") and app != null:
 		var module: TAppModule = app.modules.get_module(StringName(entry["module"]))
 		if module != null:
@@ -303,44 +409,98 @@ func _show_tab(index: int) -> void:
 	_tab_body.add_child(panel)
 
 
-func _maps_panel() -> Control:
-	if maps.is_empty():
-		var empty: TEmptyState = TEmptyState.new()
-		empty.icon_name = &"map"
-		empty.title = "APP_EDITOR_NO_MAPS"
-		empty.message = "APP_EDITOR_NO_MAPS_MESSAGE"
-		empty.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		return empty
+## One group of the open map's properties, or its connections.
+func _properties_panel(group: String) -> Control:
+	if map == null:
+		return null
+	var scroll: ScrollContainer = ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var extra: Array[Dictionary] = app.modules.map_property_fields() if app != null else []
+	properties_panel = TMapPropertiesPanel.new(map, extra, maps, group)
+	properties_panel.connections_changed.connect(refresh_neighbours)
+	properties_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(properties_panel)
+	return scroll
+
+
+## Porymap's Events tab: add an event, the map's events (click one to select it and see it), then
+## the selected one's properties.
+func _events_panel() -> Control:
+	if map == null:
+		return null
 	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_S)
 	box.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	var list: ItemList = ItemList.new()
-	list.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	list.size_flags_stretch_ratio = 0.6
-	list.custom_minimum_size = Vector2(0, 120)
-	list.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	for res_path: String in maps:
-		list.add_item(res_path.trim_prefix("res://").trim_prefix("maps/").get_basename())
-		list.set_item_tooltip(list.item_count - 1, res_path)
-		if map != null and map.res_path == res_path:
-			list.select(list.item_count - 1)
-	list.item_selected.connect(func(i: int) -> void: ask_open_map(maps[i]))
-	box.add_child(list)
-	if map != null:
-		var scroll: ScrollContainer = ScrollContainer.new()
-		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-		scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		var extra: Array[Dictionary] = app.modules.map_property_fields() if app != null else []
-		properties_panel = TMapPropertiesPanel.new(map, extra, maps)
-		properties_panel.connections_changed.connect(refresh_neighbours)
-		properties_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		scroll.add_child(properties_panel)
-		box.add_child(scroll)
+	add_event_button = TUi.button("APP_EVENT_ADD", TTokens.SECONDARY_BUTTON, &"plus")
+	add_event_button.pressed.connect(_show_add_menu)
+	box.add_child(add_event_button)
+	events_list = ItemList.new()
+	events_list.custom_minimum_size = Vector2(0, 160)
+	events_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	events_list.size_flags_stretch_ratio = 0.5
+	events_list.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	events_list.fixed_icon_size = Vector2i(EVENT_ICON, EVENT_ICON)
+	events_list.item_selected.connect(func(i: int) -> void:
+		map_view.select_event(_listed_events[i])
+		map_view.center_on(_listed_events[i].cell))
+	box.add_child(events_list)
+	_fill_events_list()
+	var scroll: ScrollContainer = ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	box.add_child(scroll)
+	inspector = TEventInspector.new()
+	inspector.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	inspector.maps = maps
+	inspector.sheets = TEditorMap.character_sheets(project_path())
+	inspector.changed.connect(func() -> void:
+		map_view.queue_redraw()
+		_on_edited()
+		_fill_events_list()
+		_refresh_inspector.call_deferred())
+	inspector.delete_requested.connect(delete_selected_event)
+	scroll.add_child(inspector)
+	inspector.show_event(map, map_view.selected)
 	return box
+
+
+## Lists the map's events with their sprite (a sign or warp mark without one), the selected one
+## selected.
+func _fill_events_list() -> void:
+	if events_list == null or map == null:
+		return
+	events_list.clear()
+	_listed_events.clear()
+	for event: TMapEvent in map.events:
+		_listed_events.append(event)
+		events_list.add_item(event.name, event_icon(map, event))
+		if event == map_view.selected:
+			events_list.select(events_list.item_count - 1)
+			events_list.ensure_current_is_visible()
+
+
+## An event's picture for lists: its sprite's first frame facing down, or a mark.
+static func event_icon(on: TEditorMap, event: TMapEvent) -> Texture2D:
+	if event.kind == TMapEvent.Kind.WARP:
+		return TIcons.texture(&"open_external", EVENT_ICON)
+	var frame: Texture2D = sheet_frame(on.sheet_texture(event.sheet))
+	return frame if frame != null else TIcons.texture(&"info", EVENT_ICON)
+
+
+## The first frame (standing, facing down) of a character sheet, or null.
+static func sheet_frame(sheet: Texture2D) -> Texture2D:
+	if sheet == null:
+		return null
+	var side: int = sheet.get_width() / 3
+	var atlas: AtlasTexture = AtlasTexture.new()
+	atlas.atlas = sheet
+	atlas.region = Rect2(0, 0, side, side)
+	return atlas
 
 
 ## One row per layer, top layer first: the eye shows or hides it, the name makes it the one painted.
 func _layers_panel() -> Control:
-	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_S)
+	var box: VBoxContainer = TUi.vbox(0)
 	if map == null:
 		return box
 	var group: ButtonGroup = ButtonGroup.new()
@@ -402,9 +562,13 @@ func _first_tile_layer() -> TEditorMap.Layer:
 func _tiles_panel() -> Control:
 	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_S)
 	box.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	var layer: TEditorMap.Layer = map_view.active_layer
-	if map == null or layer == null or layer.tile_set == null:
+	if map == null:
 		return null
+	box.add_child(_layers_panel())
+	box.add_child(HSeparator.new())
+	var layer: TEditorMap.Layer = map_view.active_layer
+	if layer == null or layer.tile_set == null:
+		return box
 	var caption: Label = TUi.label(tr("APP_EDITOR_TILES_FOR").format({"layer": layer.name}), TTokens.CAPTION)
 	caption.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	box.add_child(caption)
@@ -564,6 +728,9 @@ func handle_editor_key(key: InputEventKey) -> bool:
 	if map_view.selected != null and not command and key.keycode == KEY_ESCAPE:
 		map_view.select_event(null)
 		return true
+	if command and key.keycode == KEY_B:
+		set_maps_shown(not maps_shown)
+		return true
 	if command and key.keycode == KEY_D and map_view.selected != null:
 		duplicate_selected_event()
 		return true
@@ -584,7 +751,7 @@ func handle_editor_key(key: InputEventKey) -> bool:
 				save_map()
 				return true
 	if map_view.handle_shortcut(key):
-		if key.keycode == KEY_G and tab_entries[_shown_tab].get("id") == &"layers":
+		if key.keycode == KEY_G and tab_entries[_shown_tab].get("id") == &"tiles":
 			_show_tab(_shown_tab)
 		return true
 	return false
@@ -616,8 +783,7 @@ func open_warp_target(event: TMapEvent) -> void:
 		if open_map(target):
 			set_tool(TMapView.Tool.SELECT)
 			map_view.select_event(map.event_named(arrive))
-			if tab_entries[_shown_tab].get("id") == &"maps":
-				_show_tab(_shown_tab)
+
 	if map.history.is_dirty():
 		_confirm_unsaved(go)
 	else:
@@ -630,14 +796,17 @@ func _on_event_selected(event: TMapEvent) -> void:
 	_refresh_inspector()
 
 
+## Shows the selected event in the Events tab (when it shows) and selects it in the list.
 func _refresh_inspector() -> void:
-	if map == null:
-		inspector.show_event(null, null)
+	if inspector == null or not is_instance_valid(inspector):
 		return
-	if inspector.maps.is_empty():
-		inspector.maps = maps
-		inspector.sheets = TEditorMap.character_sheets(project_path())
-	inspector.show_event(map, map_view.selected)
+	inspector.show_event(map, map_view.selected if map != null else null)
+	if events_list != null and is_instance_valid(events_list):
+		events_list.deselect_all()
+		var at: int = _listed_events.find(map_view.selected)
+		if at >= 0:
+			events_list.select(at)
+			events_list.ensure_current_is_visible()
 
 
 func _show_add_menu() -> void:

@@ -36,7 +36,7 @@ func _init() -> void:
 
 
 func editor_tabs() -> Array[Dictionary]:
-	return [{"id": SPECIES_TAB, "title": "APP_POKEMON_TAB", "icon": &"pencil"}]
+	return [{"id": SPECIES_TAB, "title": "APP_WILD_TAB", "icon": &"pencil"}]
 
 
 ## The Pokémon fields of a map's properties (`TBw2MapProperties`).

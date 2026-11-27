@@ -58,7 +58,6 @@ APP_EDITOR_NO_MAPS_MESSAGE,Maps you create for this project will show up here.,A
 APP_EDITOR_PLAY,Play (coming soon),Jugar (próximamente)
 APP_EDITOR_PROJECT,Project,Proyecto
 APP_EDITOR_SHOW_FOLDER,Show in file manager,Mostrar en el gestor de archivos
-APP_EDITOR_TAB_LAYERS,Layers,Capas
 APP_EDITOR_TAB_TILES,Tiles,Teselas
 APP_EDITOR_TOGGLE_PANEL,Toggle panel,Mostrar u ocultar el panel
 APP_ERR_COPY,Could not copy {path} ({error}).,No se ha podido copiar {path} ({error}).
@@ -253,7 +252,6 @@ APP_SPECIES_ART_BULK_UNKNOWN_FORM,the folder is not a form,la carpeta no es una 
 APP_SPECIES_ART_BULK_UNKNOWN_NAME,the file name is not one of the README's,el nombre no es uno de los del README
 APP_SPECIES_ART_ERROR_TIMELINE,its JSON does not fit the image,su JSON no encaja con la imagen
 APP_SPECIES_ART_BULK_PROGRESS,Importing… {done} / {total},Importando… {done} / {total}
-APP_EDITOR_TAB_MAPS,Maps,Mapas
 APP_EDITOR_MAP_UNREADABLE,{map} could not be read as a map.,No se pudo leer {map} como mapa.
 APP_EDITOR_LAYER_DATA,"A data layer: what cells are (collision, behaviour), not how they look. Hidden in the game.","Una capa de datos: qué son las casillas (colisión, comportamiento), no cómo se ven. Oculta en el juego."
 APP_EDITOR_GRID,Grid,Cuadrícula
@@ -295,7 +293,6 @@ APP_EDITOR_EFFECT_FRONT,In front,Delante
 APP_EDITOR_EFFECT_FRONT_TIP,Drawn over the character (grass over its feet); off: behind it.,Se dibuja sobre el personaje (hierba sobre los pies); sin marcar: detrás.
 APP_EDITOR_EFFECT_HOLD,Hold,Mantener
 APP_EDITOR_EFFECT_HOLD_TIP,Keeps its last frame while the character stays on the cell.,Deja su último fotograma mientras el personaje siga en la casilla.
-APP_POKEMON_TAB,Pokémon,Pokémon
 APP_ENCOUNTERS_SEARCH,Search a species,Buscar especie
 APP_ENCOUNTERS_EMPTY_SLOT,(empty),(vacío)
 APP_ENCOUNTERS_NO_MAP,Open a map to set its wild Pokémon.,Abre un mapa para elegir sus Pokémon salvajes.
@@ -418,3 +415,7 @@ APP_MAP_CONNECTION_ADD,Connect a map,Conectar un mapa
 APP_MAP_CONNECTION_OFFSET,Tiles shifted along the edge,Casillas desplazadas a lo largo del borde
 APP_MAP_CONNECTION_REMOVE,Remove the connection (and the one back),Quitar la conexión (y la de vuelta)
 APP_EVENT_NO_TARGET,This warp leads nowhere yet.,Este warp aún no lleva a ningún mapa.
+APP_WILD_TAB,Wild Pokémon,Salvajes
+APP_EDITOR_TAB_EVENTS,Events,Eventos
+APP_EDITOR_FILTER_MAPS,Filter maps,Filtrar mapas
+APP_EDITOR_TOGGLE_MAPS,Show or hide the map list,Mostrar u ocultar la lista de mapas

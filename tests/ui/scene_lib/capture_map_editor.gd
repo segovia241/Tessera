@@ -32,8 +32,7 @@ func _run() -> void:
 	await _shot("01_petalburg_fit")
 	editor.map_view.zoom_step(1)
 	editor.map_view.set_grid(true)
-	editor.tabs.selected = 1
-	editor._show_tab(1)
+	editor.show_tab_id(&"tiles")
 	await _frames(6)
 	await _shot("02_zoom_grid_layers")
 	editor.open_map("res://maps/route_104.tscn")
@@ -43,8 +42,7 @@ func _run() -> void:
 	await _frames(4)
 	editor.map_view.zoom = 3.0
 	editor.map_view.offset = Vector2(-200, -350)
-	editor.tabs.selected = 2
-	editor._show_tab(2)
+	editor.show_tab_id(&"tiles")
 	await _frames(4)
 	editor.palette.stamp_chosen.emit(TTileStamp.from_atlas(0, Vector2i(0, 4), Vector2i(1, 5)))
 	editor.palette.mark(editor.map_view.stamp)
@@ -59,11 +57,11 @@ func _run() -> void:
 	editor.map_view.offset = Vector2(-500, -60)
 	editor.set_active_layer(editor.map.layer("Collision"))
 	editor.map_view.set_layer_visible("Behavior", true)
-	editor._show_tab(2)
+	editor.show_tab_id(&"tiles")
 	await _frames(6)
 	await _shot("05_collision")
 	editor.set_active_layer(editor.map.layer("Behavior"))
-	editor._show_tab(2)
+	editor.show_tab_id(&"tiles")
 	var pickers: Array[Node] = editor.find_children("*", "OptionButton", true, false)
 	for node: Node in pickers:
 		var picker: OptionButton = node as OptionButton
@@ -82,22 +80,14 @@ func _run() -> void:
 	await _frames(20)
 	await _shot("07_animated_tile")
 	dialog.close()
-	for i: int in editor.tab_entries.size():
-		if editor.tab_entries[i].get("id") == &"effects":
-			editor.tabs.selected = i
-			editor._show_tab(i)
+	editor.show_tab_id(&"effects")
 	await _frames(20)
 	await _shot("08_effects_tab")
 	editor.open_map("res://maps/route_102.tscn")
-	for i: int in editor.tab_entries.size():
-		if editor.tab_entries[i].get("id") == &"species_graphics":
-			editor.tabs.selected = i
-			editor._show_tab(i)
+	editor.show_tab_id(&"species_graphics")
 	await _frames(40)
 	await _shot("09_wild_pokemon")
 	editor.open_map("res://maps/test_map.tscn")
-	editor.tabs.selected = 0
-	editor._show_tab(0)
 	await _frames(10)
 	editor.map_view.zoom = 3.0
 	editor.map_view.offset = Vector2(-60, -180)
@@ -109,19 +99,23 @@ func _run() -> void:
 	await _frames(20)
 	await _shot("11_warp")
 	editor.map_view.select_event(null)
-	TMapPropertiesPanel.open_groups = {"APP_MAP_GROUP_PLACE": true, "APP_MAP_GROUP_POKEMON": true}
 	editor.open_map("res://maps/route_102.tscn")
-	editor.tabs.selected = 0
-	editor._show_tab(0)
+	editor.show_tab_id(&"properties:APP_MAP_GROUP_POKEMON")
 	await _frames(20)
 	await _shot("12_map_properties")
-	TMapPropertiesPanel.open_groups = {"APP_MAP_GROUP_CONNECTIONS": true}
-	editor._show_tab(0)
+	editor.show_tab_id(&"properties:APP_MAP_GROUP_CONNECTIONS")
 	editor.map_view.zoom = 1.0
 	editor.map_view.offset = Vector2(560, 260)
 	editor.map_view.queue_redraw()
 	await _frames(20)
 	await _shot("13_connections")
+	editor.show_tab_id(&"tiles")
+	editor.set_maps_shown(false)
+	await _frames(4)
+	editor.map_view.fit()
+	await _frames(20)
+	await _shot("14_maps_hidden")
+	editor.set_maps_shown(true)
 	TProjectService.delete_dir(base)
 	quit()
 

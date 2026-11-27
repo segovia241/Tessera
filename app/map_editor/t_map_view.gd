@@ -138,6 +138,13 @@ func zoom_step(direction: int, focus: Vector2 = Vector2(-1, -1)) -> void:
 	_set_zoom(ZOOMS[clampi(at + direction, 0, ZOOMS.size() - 1)], focus if focus.x >= 0.0 else size / 2.0)
 
 
+## Scrolls so `cell` is in the middle of the view.
+func center_on(cell: Vector2i) -> void:
+	var tile: Vector2 = Vector2(_tile_size())
+	offset = size / 2.0 - (Vector2(cell) + Vector2(0.5, 0.5)) * tile * zoom
+	queue_redraw()
+
+
 ## The cell under a point of the view.
 func cell_at(point: Vector2) -> Vector2i:
 	var tile: Vector2 = Vector2(_tile_size())

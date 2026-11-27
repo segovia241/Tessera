@@ -58,11 +58,25 @@ func run() -> void:
 	check_eq(cell, Vector2i(3, 3), "the cell under the pointer")
 	view.set_layer_visible("Cover", false)
 	check(not view.is_layer_visible("Cover"), "a layer can be hidden")
-	editor.tabs.selected = 1
-	editor._show_tab(1)
+	editor.show_tab_id(&"tiles")
 	await _frames(2)
 	var checks: Array[Node] = editor.find_children("*", "CheckBox", true, false)
-	check(checks.size() == 5, "the Layers tab lists the map's layers (%d)" % checks.size())
+	check(checks.size() == 5, "the Tiles tab lists the map's layers (%d)" % checks.size())
+	check(editor.maps_list.item_count == editor.maps.size() and editor.maps_dock.visible, "the map list is on the left")
+	editor.maps_filter.text = "route"
+	editor.maps_filter.text_changed.emit("route")
+	check(editor.maps_list.item_count == 2, "the map list filters (%d)" % editor.maps_list.item_count)
+	editor.maps_filter.text = ""
+	editor.maps_filter.text_changed.emit("")
+	var ctrl_b: InputEventKey = InputEventKey.new()
+	ctrl_b.pressed = true
+	ctrl_b.keycode = KEY_B
+	ctrl_b.ctrl_pressed = true
+	editor.handle_editor_key(ctrl_b)
+	check(not editor.maps_dock.visible and not editor.maps_toggle.button_pressed, "Ctrl + B hides the map list")
+	editor.handle_editor_key(ctrl_b)
+	check(editor.maps_dock.visible, "and shows it again")
+	check(editor.show_tab_id(&"properties:APP_MAP_GROUP_AMBIENCE") and editor.properties_panel != null and editor.properties_panel.group == "APP_MAP_GROUP_AMBIENCE", "each property group is a tab of its own")
 	await _test_effects_tab(editor)
 	await _test_events(editor)
 	check(not view.is_layer_visible("Collision") and not view.is_layer_visible("Behavior"), "data layers start hidden")
@@ -112,8 +126,7 @@ func _test_painting(editor: TEditorScreen) -> void:
 	view.offset = Vector2.ZERO
 	check(view.active_layer != null and view.active_layer.name == "Ground", "painting: Ground is the layer painted first")
 	check(editor.save_button.disabled and editor.undo_button.disabled, "painting: nothing to save or undo yet")
-	editor.tabs.selected = 2
-	editor._show_tab(2)
+	editor.show_tab_id(&"tiles")
 	await _frames(2)
 	check(editor.palette != null and editor.palette.custom_minimum_size.x > 0.0, "painting: the Tiles tab shows the tile set")
 	editor.palette.stamp_chosen.emit(TTileStamp.from_atlas(0, Vector2i(1, 0), Vector2i(2, 1)))
@@ -181,7 +194,7 @@ func _test_effects_tab(editor: TEditorScreen) -> void:
 	editor._show_tab(index)
 	await _frames(2)
 	var panels: Array[Node] = editor.find_children("*", "TStepEffectsPanel", true, false)
-	check(panels.size() == 1, "effects: the Effects tab")
+	check(panels.size() == 1, "effects: the Effects tab (%d, %s)" % [panels.size(), editor.tab_entries[editor._shown_tab].get("id")])
 	if panels.is_empty():
 		return
 	var panel: TStepEffectsPanel = panels[0] as TStepEffectsPanel
@@ -197,7 +210,7 @@ func _test_effects_tab(editor: TEditorScreen) -> void:
 	added.hold = true
 	panel.save()
 	check(TStepEffects.read(panel.file_path())[panel.effects.size() - 1].hold, "effects: changes are written")
-	editor._show_tab(1)
+	editor.show_tab_id(&"tiles")
 	await _frames(1)
 
 
@@ -208,7 +221,11 @@ func _test_events(editor: TEditorScreen) -> void:
 	var count: int = editor.map.events.size()
 	var added: TMapEvent = editor.add_event(&"character")
 	check(added != null and editor.map.events.size() == count + 1 and editor.map_view.selected == added, "events: Add event places a character and selects it")
-	check(editor.inspector.visible and editor.map_view.tool == TMapView.Tool.SELECT, "events: the inspector shows and the select tool is on")
+	check(editor.inspector != null and editor.inspector.visible and editor.map_view.tool == TMapView.Tool.SELECT and editor.tab_entries[editor._shown_tab].get("id") == &"events", "events: the Events tab shows it, the select tool is on")
+	check(editor.events_list != null and editor.events_list.item_count == count + 1 and editor.events_list.is_selected(count), "events: listed and selected in the Events tab")
+	editor.set_tool(TMapView.Tool.PENCIL)
+	check(editor.tab_entries[editor._shown_tab].get("id") == &"tiles", "events: a painting tool shows the Tiles tab")
+	editor.map_view.select_event(added)
 	var press: InputEventKey = InputEventKey.new()
 	press.pressed = true
 	press.keycode = KEY_D
