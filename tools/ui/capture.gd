@@ -68,7 +68,7 @@ func _shot(viewport: SubViewport, file: String) -> void:
 	await create_timer(0.35).timeout
 	for i: int in 2:
 		await process_frame
-	await RenderingServer.frame_post_draw
+	RenderingServer.force_draw()
 	var image: Image = viewport.get_texture().get_image()
 	image.save_png(out_dir.path_join(file + ".png"))
 

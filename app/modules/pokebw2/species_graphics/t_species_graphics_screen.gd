@@ -519,6 +519,7 @@ func _build_card(slot: TSpeciesArt.Slot) -> SlotCard:
 	slot_card.preview = TSpeciesPreview.new()
 	slot_card.preview.native_size = slot >= TSpeciesArt.Slot.ICON
 	slot_card.preview.native_scale = 2 if slot == TSpeciesArt.Slot.FOOTPRINT else 1
+	slot_card.preview.light_backdrop = slot == TSpeciesArt.Slot.FOOTPRINT
 	if slot_card.preview.native_size:
 		slot_card.preview.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	else:

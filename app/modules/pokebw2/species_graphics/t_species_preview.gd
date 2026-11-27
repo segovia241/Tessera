@@ -21,6 +21,9 @@ var playing: bool = true
 var native_size: bool = false
 ## Whole scale for a native-size graphic (the 16 px footprint reads better at 2x).
 var native_scale: int = 1
+## A light checkerboard whatever the theme (the theme's text colours), for black art such as
+## footprints, which B2W2 shows on a light page.
+var light_backdrop: bool = false
 var time: float = 0.0
 
 var _checker: ImageTexture = null
@@ -108,8 +111,12 @@ func _notification(what: int) -> void:
 ## tiled texture of two by two cells, made again when the theme changes.
 func _draw_checker() -> void:
 	if _checker == null:
+		var dark_theme: bool = get_theme_constant(&"dark", TTokens.COLORS_TYPE) == 1
 		var light: Color = get_theme_color(&"surface_2", TTokens.COLORS_TYPE)
 		var dark: Color = get_theme_color(&"sunken", TTokens.COLORS_TYPE)
+		if light_backdrop and dark_theme:
+			light = get_theme_color(&"text", TTokens.COLORS_TYPE)
+			dark = get_theme_color(&"text_2", TTokens.COLORS_TYPE)
 		var image: Image = Image.create_empty(CHECKER * 2, CHECKER * 2, false, Image.FORMAT_RGBA8)
 		image.fill(light)
 		image.fill_rect(Rect2i(CHECKER, 0, CHECKER, CHECKER), dark)
