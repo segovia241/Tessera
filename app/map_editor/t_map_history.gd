@@ -14,6 +14,8 @@ class Edit:
 	var events_before: Array[TMapEvent] = []
 	var events_after: Array[TMapEvent] = []
 	var is_events: bool = false
+	## Edits with the same group number above 0 are undone and redone together.
+	var group: int = 0
 
 	func is_empty() -> bool:
 		return cells.is_empty() and not is_events
@@ -27,6 +29,18 @@ var undone: Array[Edit] = []
 ## How many edits were done when the map was last saved (-1: never matches again).
 var saved_at: int = 0
 var _open: Edit = null
+var _group: int = 0
+var _groups_made: int = 0
+
+
+## Starts a group: the actions until `end_group` are one undo step.
+func begin_group() -> void:
+	_groups_made += 1
+	_group = _groups_made
+
+
+func end_group() -> void:
+	_group = 0
 
 
 ## Starts an action on `layer`; `change` records its cells until `finish`.
@@ -71,6 +85,7 @@ func finish() -> bool:
 
 
 func _push(edit: Edit) -> void:
+	edit.group = _group
 	done.append(edit)
 	undone.clear()
 	if done.size() > LIMIT:
@@ -96,6 +111,8 @@ func undo() -> Edit:
 	for cell: Vector2i in edit.cells:
 		_put(edit.layer.cells, cell, edit.before.get(cell))
 	undone.append(edit)
+	if edit.group > 0 and not done.is_empty() and done[done.size() - 1].group == edit.group:
+		undo()
 	return edit
 
 
@@ -108,6 +125,8 @@ func redo() -> Edit:
 	for cell: Vector2i in edit.cells:
 		_put(edit.layer.cells, cell, edit.after.get(cell))
 	done.append(edit)
+	if edit.group > 0 and not undone.is_empty() and undone[undone.size() - 1].group == edit.group:
+		redo()
 	return edit
 
 

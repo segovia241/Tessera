@@ -312,6 +312,7 @@ func save() -> Error:
 		_insert_layers(added)
 	if history.events_changed():
 		_write_events()
+	_fit_border()
 	var error: Error = text.save()
 	if error == OK:
 		history.mark_saved()
@@ -379,6 +380,112 @@ func _write_events() -> void:
 		block.insert(0, "")
 	text.lines = text.lines.slice(0, at) + block + text.lines.slice(at)
 	reparse()
+
+
+## Changes the map's size as porymap: from its top-left corner, cells past the new size are
+## cleared on every layer and new ones of the first tile layer get `fill` (null: left empty). One undo
+## step. Events stay where they are.
+func resize(new_size: Vector2i, fill: TTileCells.Tile) -> void:
+	var origin: Vector2i = bounds().position
+	var area: Rect2i = Rect2i(origin, new_size)
+	var ground: Layer = null
+	for item: Layer in layers:
+		if ground == null and not item.data and item.tile_set != null:
+			ground = item
+	history.begin_group()
+	for item: Layer in layers:
+		history.begin(item)
+		for cell: Vector2i in item.cells.cells.keys():
+			if not area.has_point(cell):
+				history.change(cell, null)
+		if item == ground and fill != null:
+			for y: int in new_size.y:
+				for x: int in new_size.x:
+					var cell: Vector2i = origin + Vector2i(x, y)
+					if item.cells.get_tile(cell) == null:
+						history.change(cell, fill)
+		history.finish()
+	history.end_group()
+
+
+## Makes a new map at `res_path` from `template` (its layers, tile sets, border and root settings,
+## and the player's start in the middle): `size` cells of `fill` on the first tile layer, every
+## other layer empty, no other events, no map scripts, fresh properties. Null when it cannot be
+## written.
+static func create(template: TEditorMap, res_path: String, size: Vector2i, fill: TTileCells.Tile) -> TEditorMap:
+	var file: String = TGodotText.project_file(template.project_dir, res_path)
+	if FileAccess.file_exists(file):
+		return null
+	DirAccess.make_dir_recursive_absolute(file.get_base_dir())
+	var source: String = FileAccess.get_file_as_string(TGodotText.project_file(template.project_dir, template.res_path))
+	var out: FileAccess = FileAccess.open(file, FileAccess.WRITE)
+	if out == null:
+		return null
+	out.store_string(source)
+	out.close()
+	var made: TEditorMap = load_from(template.project_dir, res_path)
+	if made == null:
+		return null
+	TMapConnections.write(made, [])
+	made._reset_new()
+	made.history.begin_group()
+	for item: Layer in made.layers:
+		made.history.begin(item)
+		for cell: Vector2i in item.cells.cells.keys():
+			made.history.change(cell, null)
+		made.history.finish()
+	made.history.end_group()
+	made.resize(size, fill)
+	var player: TMapEvent = null
+	for event: TMapEvent in made.events:
+		if event.kind == TMapEvent.Kind.PLAYER:
+			player = event
+	made.edit_events(func() -> void:
+		made.events.clear()
+		if player != null:
+			player.cell = size / 2
+			made.events.append(player))
+	if made.save() != OK:
+		return null
+	return load_from(template.project_dir, res_path)
+
+
+## For a new map: the root named after the file, the properties down to their script, and the map
+## scripts node gone.
+func _reset_new() -> void:
+	var root: TGodotText.Section = text.of_kind("node")[0]
+	name = res_path.get_file().get_basename().to_pascal_case()
+	text.lines[root.start] = text.lines[root.start].replace("name=\"%s\"" % root.attribute("name"), "name=\"%s\"" % name)
+	var props: TGodotText.Section = TMapPropertiesText.new(self).section()
+	var lines: PackedStringArray = text.lines
+	if props != null:
+		for i: int in range(props.end - 1, props.start, -1):
+			if not lines[i].begins_with("script = ") and not lines[i].is_empty():
+				lines.remove_at(i)
+	text.lines = lines
+	reparse()
+	for node: TGodotText.Section in text.of_kind("node"):
+		var script: TGodotText.Section = text.ext_resource(TGodotText.reference_id(node.property("script")))
+		if node.attribute("parent") == "." and script != null and script.attribute("path").ends_with("tessera_map_scripts.gd"):
+			var trimmed: PackedStringArray = text.lines
+			for i: int in range(node.end - 1, node.start - 1, -1):
+				trimmed.remove_at(i)
+			text.lines = trimmed
+			reparse()
+			break
+
+
+## Sizes the border sprite (a `Border` Sprite2D drawing a region around the map) to the map.
+func _fit_border() -> void:
+	for node: TGodotText.Section in text.of_kind("node"):
+		if node.attribute("name") != "Border" or node.attribute("type") != "Sprite2D" or node.property("region_enabled") != "true":
+			continue
+		var at: String = node.property("position", "Vector2(0, 0)")
+		var parts: PackedStringArray = at.get_slice("(", 1).get_slice(")", 0).split(",")
+		var margin: Vector2 = -Vector2(parts[0].to_float(), parts[1].to_float()) if parts.size() == 2 else Vector2.ZERO
+		var rect: Rect2i = bounds()
+		var size_px: Vector2 = Vector2(rect.end * tile_size()) + margin * 2.0
+		text.set_property(node, "region_rect", "Rect2(0, 0, %d, %d)" % [int(size_px.x), int(size_px.y)])
 
 
 ## Reads the text again after its lines changed, and points the layers at their new sections.

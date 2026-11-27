@@ -419,3 +419,15 @@ APP_WILD_TAB,Wild Pokémon,Salvajes
 APP_EDITOR_TAB_EVENTS,Events,Eventos
 APP_EDITOR_FILTER_MAPS,Filter maps,Filtrar mapas
 APP_EDITOR_TOGGLE_MAPS,Show or hide the map list,Mostrar u ocultar la lista de mapas
+APP_EDITOR_NEW_MAP,New map,Nuevo mapa
+APP_EDITOR_NEW_MAP_FROM,"Made from {map}: its layers, tile sets, border and settings; empty, with only the player's start.","Se hace a partir de {map}: sus capas, tilesets, borde y ajustes; vacío y solo con el inicio del jugador."
+APP_EDITOR_NEW_MAP_NAME,"Name (route_105, my_town…)","Nombre (route_105, mi_pueblo…)"
+APP_EDITOR_WIDTH,Width,Ancho
+APP_EDITOR_HEIGHT,Height,Alto
+APP_EDITOR_CREATE,Create,Crear
+APP_EDITOR_NEW_MAP_BAD_NAME,Give the map a name.,Ponle un nombre al mapa.
+APP_EDITOR_NEW_MAP_EXISTS,A map with that name already exists.,Ya existe un mapa con ese nombre.
+APP_EDITOR_NEW_MAP_FAILED,The map could not be made.,No se pudo crear el mapa.
+APP_EDITOR_RESIZE,Change size,Cambiar tamaño
+APP_EDITOR_RESIZE_HINT,"From the top-left corner: smaller cuts the right and bottom, larger fills them with the selected tile. Undo with Ctrl+Z.",Desde la esquina superior izquierda: al reducir se recorta por la derecha y abajo; al ampliar se rellena con la tesela seleccionada. Se deshace con Ctrl+Z.
+APP_EDITOR_RESIZE_APPLY,Apply,Aplicar

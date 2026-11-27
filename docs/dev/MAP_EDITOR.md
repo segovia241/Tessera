@@ -118,3 +118,13 @@ then the modules' tabs (Wild Pokémon). The map list sits on the left with a fil
 first button or Ctrl + B hides it (hidden on phones). The toolbar is fixed above the map. The select
 tool goes with the Events tab and the painting tools with the Tiles tab: choosing one shows the other.
 The sprite picker shows each sheet's first frame, like the event list.
+
+## New map and size
+
+"New map" (under the map list) copies the open map's file to a new one in its folder and empties it
+(`TEditorMap.create`): its layers, tile sets, border and root settings stay; the first tile layer
+gets the asked size of the fill tile (the pencil's tile, or the tile set's first), the rest empty;
+only the player's start, in the middle; no map scripts node; properties down to their script, no
+connections. "Change size" (Tiles tab) resizes from the top-left corner as porymap
+(`TEditorMap.resize`): cells past the size are cleared on every layer, new ones of the first tile
+layer get the fill tile; one undo step (history groups). Saving sizes the `Border` sprite to the map.

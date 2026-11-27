@@ -79,6 +79,7 @@ func run() -> void:
 	check(editor.show_tab_id(&"properties:APP_MAP_GROUP_AMBIENCE") and editor.properties_panel != null and editor.properties_panel.group == "APP_MAP_GROUP_AMBIENCE", "each property group is a tab of its own")
 	await _test_effects_tab(editor)
 	await _test_events(editor)
+	await _test_new_map(editor)
 	check(not view.is_layer_visible("Collision") and not view.is_layer_visible("Behavior"), "data layers start hidden")
 	check(editor.status_label.text.contains("petalburg_city"), "the status line names the map")
 	await _test_animated_tile(editor)
@@ -250,6 +251,23 @@ func _test_events(editor: TEditorScreen) -> void:
 	editor.open_map("res://maps/route_102.tscn")
 	await _frames(1)
 	check(editor.map_view.neighbours.size() == 1 and editor.map_view.neighbour_at(Vector2i(editor.map.bounds().position.x - 1, 0)) != null, "connections: Petalburg is drawn past the left edge")
+	editor.map.history.mark_saved()
+	editor.open_map(was)
+	await _frames(2)
+
+
+func _test_new_map(editor: TEditorScreen) -> void:
+	var was: String = editor.map.res_path
+	var count: int = editor.maps.size()
+	var made: String = editor.create_map("My Route", Vector2i(12, 9))
+	await _frames(2)
+	check(made == "res://maps/my_route.tscn" and editor.maps.size() == count + 1 and editor.map.res_path == made, "new map: made, listed and opened")
+	check_eq(editor.map.bounds().size, Vector2i(12, 9), "new map: its size")
+	check_eq(editor.create_map("My Route", Vector2i(3, 3)), "", "new map: not over another")
+	editor.resize_map(Vector2i(15, 9))
+	check(editor.map.bounds().size == Vector2i(15, 9) and editor.map.history.is_dirty(), "resize: from the screen")
+	editor.map_view.undo()
+	check_eq(editor.map.bounds().size, Vector2i(12, 9), "resize: undone")
 	editor.map.history.mark_saved()
 	editor.open_map(was)
 	await _frames(2)

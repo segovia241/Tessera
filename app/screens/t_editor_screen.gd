@@ -196,7 +196,115 @@ func _build_maps_dock() -> Control:
 	maps_list.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	maps_list.item_selected.connect(func(i: int) -> void: ask_open_map(_listed_maps[i]))
 	box.add_child(maps_list)
+	var create: Button = TUi.button("APP_EDITOR_NEW_MAP", TTokens.SECONDARY_BUTTON, &"plus")
+	create.pressed.connect(open_new_map_dialog)
+	box.add_child(create)
 	return dock
+
+
+## The tile new cells get when a map is made or grows: the pencil's tile when it paints a tile
+## layer, else the first tile of the first tile layer.
+func fill_tile() -> TTileCells.Tile:
+	if map == null:
+		return null
+	var active: TEditorMap.Layer = map_view.active_layer
+	if active != null and not active.data and map_view.stamp != null and map_view.stamp.tiles.has(Vector2i.ZERO):
+		return map_view.stamp.tiles[Vector2i.ZERO]
+	var layer: TEditorMap.Layer = _first_tile_layer()
+	if layer == null or layer.tile_set.sources.is_empty():
+		return null
+	var first: int = layer.tile_set.sources.keys()[0]
+	var source: TEditorTileSet.Source = layer.tile_set.sources[first]
+	return TTileCells.Tile.make(first, source.tiles[0] if not source.tiles.is_empty() else Vector2i.ZERO)
+
+
+## Asks a name and size for a new map made from the open one.
+func open_new_map_dialog() -> TDialog:
+	if map == null:
+		return null
+	var dialog: TDialog = TDialog.new()
+	dialog.title = "APP_EDITOR_NEW_MAP"
+	dialog.content.add_child(TUi.wrapped_label(tr("APP_EDITOR_NEW_MAP_FROM").format({"map": map.res_path.get_file().get_basename()}), TTokens.SECONDARY_TEXT))
+	var name_field: LineEdit = LineEdit.new()
+	name_field.placeholder_text = "APP_EDITOR_NEW_MAP_NAME"
+	dialog.content.add_child(name_field)
+	var size_now: Vector2i = map.bounds().size
+	var width: SpinBox = _anim_spin(1, 512, 1, size_now.x, "APP_EDITOR_WIDTH")
+	var height: SpinBox = _anim_spin(1, 512, 1, size_now.y, "APP_EDITOR_HEIGHT")
+	dialog.content.add_child(_size_fields(width, height))
+	dialog.add_action("UI_CANCEL", TTokens.SECONDARY_BUTTON, true)
+	var make: Button = dialog.add_action("APP_EDITOR_CREATE", TTokens.PRIMARY_BUTTON)
+	make.pressed.connect(func() -> void:
+		if create_map(name_field.text, Vector2i(int(width.value), int(height.value))) != "":
+			dialog.close())
+	dialog.open(self)
+	name_field.grab_focus.call_deferred()
+	return dialog
+
+
+## Makes a map `name` (as a file name in the open map's folder) of `size` from the open one and opens
+## it. Returns its path, "" when it could not be made.
+func create_map(map_name: String, size: Vector2i) -> String:
+	var clean: String = map_name.strip_edges().to_snake_case().validate_filename()
+	if clean.is_empty() or map == null:
+		TToast.show_message(self, tr("APP_EDITOR_NEW_MAP_BAD_NAME"), TToast.KIND_ERROR)
+		return ""
+	var res_path: String = map.res_path.get_base_dir().path_join(clean + ".tscn")
+	if maps.has(res_path):
+		TToast.show_message(self, tr("APP_EDITOR_NEW_MAP_EXISTS"), TToast.KIND_ERROR)
+		return ""
+	var made: TEditorMap = TEditorMap.create(map, res_path, size, fill_tile())
+	if made == null:
+		TToast.show_message(self, tr("APP_EDITOR_NEW_MAP_FAILED"), TToast.KIND_ERROR)
+		return ""
+	maps = TEditorMap.list(project_path())
+	var go: Callable = func() -> void: open_map(res_path)
+	if map.history.is_dirty():
+		_confirm_unsaved(go)
+	else:
+		go.call()
+	return res_path
+
+
+## Asks the open map's new size.
+func open_resize_dialog() -> TDialog:
+	if map == null:
+		return null
+	var dialog: TDialog = TDialog.new()
+	dialog.title = "APP_EDITOR_RESIZE"
+	dialog.content.add_child(TUi.wrapped_label("APP_EDITOR_RESIZE_HINT", TTokens.SECONDARY_TEXT))
+	var size_now: Vector2i = map.bounds().size
+	var width: SpinBox = _anim_spin(1, 512, 1, size_now.x, "APP_EDITOR_WIDTH")
+	var height: SpinBox = _anim_spin(1, 512, 1, size_now.y, "APP_EDITOR_HEIGHT")
+	dialog.content.add_child(_size_fields(width, height))
+	dialog.add_action("UI_CANCEL", TTokens.SECONDARY_BUTTON, true)
+	dialog.add_action("APP_EDITOR_RESIZE_APPLY", TTokens.PRIMARY_BUTTON).pressed.connect(func() -> void:
+		resize_map(Vector2i(int(width.value), int(height.value)))
+		dialog.close())
+	dialog.open(self)
+	return dialog
+
+
+## Resizes the open map (one undo step).
+func resize_map(size: Vector2i) -> void:
+	if map == null:
+		return
+	map.resize(size, fill_tile())
+	refresh_neighbours()
+	map_view.queue_redraw()
+	_on_edited()
+
+
+func _size_fields(width: SpinBox, height: SpinBox) -> Control:
+	var fields: GridContainer = GridContainer.new()
+	fields.columns = 4
+	fields.add_theme_constant_override("h_separation", TTokens.SPACE_S)
+	for spin: SpinBox in [width, height]:
+		var label: Label = TUi.label(spin.tooltip_text, TTokens.FIELD_LABEL)
+		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		fields.add_child(label)
+		fields.add_child(spin)
+	return fields
 
 
 ## Lists the maps whose name holds the filter text, the open one selected.
@@ -530,6 +638,9 @@ func _layers_panel() -> Control:
 	grid.button_pressed = map_view.show_grid
 	grid.toggled.connect(map_view.set_grid)
 	box.add_child(grid)
+	var resize: Button = TUi.button("APP_EDITOR_RESIZE", TTokens.SECONDARY_BUTTON, &"grid")
+	resize.pressed.connect(open_resize_dialog)
+	box.add_child(resize)
 	return box
 
 
