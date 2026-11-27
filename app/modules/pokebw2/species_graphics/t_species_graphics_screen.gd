@@ -8,7 +8,9 @@ extends TScreen
 
 const SLOT_TITLES: Array[String] = ["APP_SPECIES_ART_FRONT", "APP_SPECIES_ART_BACK", "APP_SPECIES_ART_ICON", "APP_SPECIES_ART_OVERWORLD", "APP_SPECIES_ART_FOOTPRINT", "APP_SPECIES_ART_OVERWORLD_SURF", "APP_SPECIES_ART_OVERWORLD_FLY"]
 const SLOT_HINTS: Array[String] = ["APP_SPECIES_ART_HINT_ANIMATED", "APP_SPECIES_ART_HINT_ANIMATED", "APP_SPECIES_ART_HINT_ICON", "APP_SPECIES_ART_HINT_OVERWORLD", "APP_SPECIES_ART_HINT_FOOTPRINT", "APP_SPECIES_ART_HINT_OVERWORLD_STATE", "APP_SPECIES_ART_HINT_OVERWORLD_STATE"]
-const PAGES: PackedStringArray = ["APP_SPECIES_ART_PAGE_GRAPHICS", "APP_SPECIES_ART_PAGE_DEX"]
+const PAGES: PackedStringArray = ["APP_SPECIES_ART_PAGE_GRAPHICS", "APP_SPECIES_ART_PAGE_DEX", "APP_SPECIES_ART_PAGE_MAP"]
+const LOCOMOTION_KEYS: PackedStringArray = ["APP_SPECIES_ART_MOVE_WALK", "APP_SPECIES_ART_MOVE_FLY", "APP_SPECIES_ART_MOVE_SURF", "APP_SPECIES_ART_MOVE_FLOAT"]
+const BEHAVIOR_KEYS: PackedStringArray = ["APP_SPECIES_ART_BEHAVIOR_IGNORE", "APP_SPECIES_ART_BEHAVIOR_FLEE", "APP_SPECIES_ART_BEHAVIOR_APPROACH", "APP_SPECIES_ART_BEHAVIOR_AGGRESSIVE"]
 const LANGUAGE_NAMES: PackedStringArray = ["English", "Español"]
 const SIDE_WIDTH: int = 240
 ## The list's icons: the first icon frame at B2W2's size (Tessera's icons are drawn at 2x).
@@ -66,6 +68,13 @@ var dex_weight: SpinBox
 var dex_color: OptionButton
 var dex_shape: OptionButton
 var pending_dex: Dictionary[String, Dictionary] = {}
+## Profiles on the map waiting to be saved, by species.
+var pending_profiles: Dictionary[String, Dictionary] = {}
+var map_page: VBoxContainer = null
+var map_locomotion: OptionButton = null
+var map_behavior: OptionButton = null
+var map_sleeps: OptionButton = null
+var map_tag: Label = null
 var language: String = "en"
 var progress_bar: ProgressBar = null
 var _icons: Dictionary[String, Texture2D] = {}
@@ -315,6 +324,7 @@ func _build_editor() -> Control:
 		(sprites if slot == TSpeciesArt.Slot.FRONT or slot == TSpeciesArt.Slot.BACK else small).add_child(slot_card.card)
 	small.add_child(_build_cry())
 	editor_column.add_child(_build_dex())
+	editor_column.add_child(_build_map_page())
 	return scroll
 
 
@@ -363,9 +373,103 @@ func show_page(page: int) -> void:
 		page_tabs.set_block_signals(false)
 	columns.visible = page == 0
 	dex_page.visible = page == 1
+	if map_page != null:
+		map_page.visible = page == 2
 	for button: Button in sex_tabs.buttons:
-		button.disabled = page == 1
-	shiny_toggle.disabled = page == 1
+		button.disabled = page != 0
+	shiny_toggle.disabled = page != 0
+
+
+## The "On the map" page: how the species moves (walks, flies, surfs, floats), how it reacts to the
+## player and whether it sleeps at night, out on the map (`TBw2WildProfile`). Each starts at Auto,
+## which names what the species' data gives.
+func _build_map_page() -> Control:
+	map_page = TUi.vbox(TTokens.SPACE_M)
+	map_page.visible = false
+	var card: TCard = TCard.new()
+	map_page.add_child(card)
+	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_M)
+	card.add_child(box)
+	var head: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
+	head.add_child(TUi.label("APP_SPECIES_ART_PAGE_MAP", TTokens.CARD_TITLE))
+	map_tag = TUi.label("", TTokens.CAPTION)
+	head.add_child(map_tag)
+	box.add_child(head)
+	box.add_child(TUi.wrapped_label("APP_SPECIES_ART_MAP_INFO", TTokens.SECONDARY_TEXT))
+	var grid: GridContainer = GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", TTokens.SPACE_L)
+	grid.add_theme_constant_override("v_separation", TTokens.SPACE_S)
+	box.add_child(grid)
+	map_locomotion = _profile_picker(grid, "APP_SPECIES_ART_MAP_LOCOMOTION", "locomotion")
+	map_behavior = _profile_picker(grid, "APP_SPECIES_ART_MAP_BEHAVIOR", "behavior")
+	map_sleeps = _profile_picker(grid, "APP_SPECIES_ART_MAP_SLEEPS", "sleeps")
+	return map_page
+
+
+func _profile_picker(grid: GridContainer, label: String, key: String) -> OptionButton:
+	grid.add_child(TUi.label(label, TTokens.FIELD_LABEL))
+	var picker: OptionButton = OptionButton.new()
+	picker.custom_minimum_size = Vector2(220, 0)
+	picker.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	picker.item_selected.connect(func(i: int) -> void: _profile_changed(key, i))
+	grid.add_child(picker)
+	return picker
+
+
+func _shown_profile() -> Dictionary:
+	if pending_profiles.has(art.species):
+		return pending_profiles[art.species]
+	return art.profile()
+
+
+## Fills the map page: Auto (what the data gives), then each choice.
+func _refresh_map_page() -> void:
+	if map_page == null or art == null or art.species.is_empty():
+		return
+	var value: Dictionary = _shown_profile()
+	var auto: String = tr("APP_SPECIES_ART_MAP_AUTO")
+	var walking: TBw2WildProfile.Locomotion = TBw2WildProfile.default_locomotion(art.species, false)
+	_fill_picker(map_locomotion, "%s (%s)" % [auto, tr(LOCOMOTION_KEYS[walking])], LOCOMOTION_KEYS, TBw2WildProfile.NAMES.find(str(value.get("locomotion", ""))))
+	var behavior: TBw2WildProfile.Behavior = TBw2WildProfile.default_behavior(art.species)
+	_fill_picker(map_behavior, "%s (%s)" % [auto, tr(BEHAVIOR_KEYS[behavior])], BEHAVIOR_KEYS, TBw2WildProfile.BEHAVIOR_NAMES.find(str(value.get("behavior", ""))))
+	var sleeps_key: String = "APP_SPECIES_ART_MAP_SLEEPS_YES" if TBw2WildProfile.default_sleeps(art.species) else "APP_SPECIES_ART_MAP_SLEEPS_NO"
+	var sleeps_set: int = -1
+	if value.has("sleeps"):
+		sleeps_set = 0 if bool(value["sleeps"]) else 1
+	_fill_picker(map_sleeps, "%s (%s)" % [auto, tr(sleeps_key)], PackedStringArray(["APP_SPECIES_ART_MAP_SLEEPS_YES", "APP_SPECIES_ART_MAP_SLEEPS_NO"]), sleeps_set)
+	if pending_profiles.has(art.species):
+		_set_tag(map_tag, "APP_SPECIES_ART_TAG_NEW", "")
+	else:
+		_set_tag(map_tag, "APP_SPECIES_ART_TAG_PROJECT" if not value.is_empty() else "APP_SPECIES_ART_TAG_DEFAULT", TSpeciesArt.PROFILE_FILE)
+
+
+func _fill_picker(picker: OptionButton, auto: String, keys: PackedStringArray, chosen: int) -> void:
+	picker.set_block_signals(true)
+	picker.clear()
+	picker.add_item(auto)
+	for key: String in keys:
+		picker.add_item(tr(key))
+	picker.select(chosen + 1)
+	picker.set_block_signals(false)
+
+
+## A choice on the map page: index 0 is Auto (the key is left out).
+func _profile_changed(key: String, index: int) -> void:
+	var value: Dictionary = _shown_profile().duplicate()
+	if index == 0:
+		value.erase(key)
+	else:
+		match key:
+			"locomotion":
+				value[key] = TBw2WildProfile.NAMES[index - 1]
+			"behavior":
+				value[key] = TBw2WildProfile.BEHAVIOR_NAMES[index - 1]
+			"sleeps":
+				value[key] = index == 1
+	pending_profiles[art.species] = value
+	_refresh_map_page()
+	_update_footer()
 
 
 func _build_dex() -> Control:
@@ -710,6 +814,7 @@ func _refresh_all() -> void:
 		_refresh_card(slot_card)
 	_refresh_cry()
 	_refresh_dex()
+	_refresh_map_page()
 	_update_footer()
 
 
@@ -879,6 +984,12 @@ func save() -> int:
 		writer.set_species(species_name)
 		if not writer.save_dex_entry(pending_dex[species_name]).is_empty():
 			failed += 1
+	for species_name: String in pending_profiles:
+		writer.set_species(species_name)
+		if not writer.save_profile(pending_profiles[species_name]).is_empty():
+			failed += 1
+	if not pending_profiles.is_empty():
+		TBw2WildProfile.load_file()
 	for species_name: String in pending_cries:
 		writer.set_species(species_name)
 		if pending_cries[species_name].is_empty():
@@ -891,6 +1002,7 @@ func save() -> int:
 	pending.clear()
 	pending_cries.clear()
 	pending_dex.clear()
+	pending_profiles.clear()
 	refresh_list_icons(changed)
 	for slot_card: SlotCard in cards:
 		if slot_card.sheet_box != null:
@@ -908,6 +1020,7 @@ func discard() -> void:
 	pending.clear()
 	pending_cries.clear()
 	pending_dex.clear()
+	pending_profiles.clear()
 	for slot_card: SlotCard in cards:
 		if slot_card.sheet_box != null:
 			slot_card.sheet_box.visible = false
@@ -916,11 +1029,11 @@ func discard() -> void:
 
 
 func has_changes() -> bool:
-	return not pending.is_empty() or not pending_cries.is_empty() or not pending_dex.is_empty()
+	return not pending.is_empty() or not pending_cries.is_empty() or not pending_dex.is_empty() or not pending_profiles.is_empty()
 
 
 func _update_footer() -> void:
-	var count: int = pending.size() + pending_cries.size() + pending_dex.size()
+	var count: int = pending.size() + pending_cries.size() + pending_dex.size() + pending_profiles.size()
 	save_button.disabled = count == 0
 	discard_button.disabled = count == 0
 	if count > 0 and message_label.text.is_empty():

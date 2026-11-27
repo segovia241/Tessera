@@ -462,3 +462,24 @@ APP_HISTORY_DELETE,Delete {name},Borrar {name}
 APP_SPECIES_ART_OVERWORLD_SURF,Overworld · surfing,Mapa · surfeando
 APP_SPECIES_ART_OVERWORLD_FLY,Overworld · flying,Mapa · volando
 APP_SPECIES_ART_HINT_OVERWORLD_STATE,"Optional: the Pokémon in this state out on the map (character sheet 3×4, Essentials 4×4 or six frames). Without it, the walking sprite is used.","Opcional: el Pokémon en este estado en el mapa (hoja de personaje 3×4, Essentials 4×4 o seis fotogramas). Sin ella se usa el sprite andando."
+APP_MAP_WILD_OVERWORLD,Wild Pokémon,Pokémon salvajes
+APP_MAP_WILD_OVERWORLD_GAME,Game setting,Según el juego
+APP_MAP_WILD_OVERWORLD_CLASSIC,Classic (random),Clásico (aleatorios)
+APP_MAP_WILD_OVERWORLD_VISIBLE,Visible on the map,Visibles en el mapa
+APP_MAP_WILD_OVERWORLD_MIXED,Mixed,Mixto
+APP_SPECIES_ART_PAGE_MAP,On the map,En el mapa
+APP_SPECIES_ART_MAP_INFO,"How this Pokémon moves and behaves when wild Pokémon are visible on the map. Auto takes it from its data (types, abilities, stats).","Cómo se mueve y se comporta este Pokémon cuando los salvajes son visibles en el mapa. Auto lo toma de sus datos (tipos, habilidades, estadísticas)."
+APP_SPECIES_ART_MAP_LOCOMOTION,Moves,Se mueve
+APP_SPECIES_ART_MAP_BEHAVIOR,When it sees you,Al verte
+APP_SPECIES_ART_MAP_SLEEPS,At night,De noche
+APP_SPECIES_ART_MAP_AUTO,Auto,Auto
+APP_SPECIES_ART_MOVE_WALK,Walks,Anda
+APP_SPECIES_ART_MOVE_FLY,Flies,Vuela
+APP_SPECIES_ART_MOVE_SURF,Surfs,Surfea
+APP_SPECIES_ART_MOVE_FLOAT,Floats,Flota
+APP_SPECIES_ART_BEHAVIOR_IGNORE,Ignores you,Te ignora
+APP_SPECIES_ART_BEHAVIOR_FLEE,Runs away,Huye
+APP_SPECIES_ART_BEHAVIOR_APPROACH,Comes closer,Se acerca
+APP_SPECIES_ART_BEHAVIOR_AGGRESSIVE,Charges,Te persigue
+APP_SPECIES_ART_MAP_SLEEPS_YES,May sleep,Puede dormir
+APP_SPECIES_ART_MAP_SLEEPS_NO,Stays awake,Se queda despierto

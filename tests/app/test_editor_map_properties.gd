@@ -24,6 +24,12 @@ func run() -> void:
 	var cycling: Dictionary = _field(panel, "allow_cycling")
 	var music: Dictionary = _field(panel, "music")
 	var dive: Dictionary = _field(panel, "dive_map")
+	var wild_mode: Dictionary = _field(panel, "wild_overworld")
+	check(panel.value(wild_mode) == "-1", "wild mode: the game's setting by default")
+	panel.set_value(wild_mode, "1")
+	check(FileAccess.get_file_as_string(project.path_join("maps/petalburg_city.tscn")).contains("wild_overworld = 1"), "wild mode: Visible written to the map")
+	panel.set_value(wild_mode, "-1")
+	check(not FileAccess.get_file_as_string(project.path_join("maps/petalburg_city.tscn")).contains("wild_overworld"), "wild mode: back to the game's setting removes it")
 	check(panel.value(running) == "true" and panel.value(weather) == "0", "read: defaults when unset")
 	check_eq(panel.set_value(weather, "4"), OK, "write: weather")
 	panel.set_value(running, "false")
@@ -59,10 +65,10 @@ func _field(panel: TMapPropertiesPanel, key: String) -> Dictionary:
 func _check_godot(project: String, map_path: String) -> void:
 	var text: String = FileAccess.get_file_as_string(TGodotText.project_file(project, map_path))
 	text = text.replace("\"res://tilesets/", "\"res://app/modules/pokebw2/demo/tilesets/").replace("\"res://maps/", "\"res://app/modules/pokebw2/demo/maps/").replace("\"res://assets/", "\"res://templates/pokebw2/assets/")
-	text = text.replace("res://templates/pokebw2/assets/music/route.ogg", "res://tests/fixtures/zz_missing.ogg")
+	text = text.replace("res://templates/pokebw2/assets/music/route.ogg", "res://addons/tessera_pokebw2/art/bw2/ui/gender_select/open.ogg")
 	var copy: String = ProjectSettings.globalize_path(CHECK_MAP)
 	var out: FileAccess = FileAccess.open(copy, FileAccess.WRITE)
-	out.store_string(text.replace("[ext_resource type=\"AudioStream\" path=\"res://tests/fixtures/zz_missing.ogg\"", "[ext_resource type=\"AudioStream\" path=\"res://tests/fixtures/zz_missing.ogg\""))
+	out.store_string(text)
 	out.close()
 	var scene: PackedScene = ResourceLoader.load(CHECK_MAP, "", ResourceLoader.CACHE_MODE_IGNORE) as PackedScene
 	var map: TesseraMap = scene.instantiate() as TesseraMap if scene != null else null

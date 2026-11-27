@@ -5,7 +5,7 @@ extends VBoxContainer
 ## file as they change
 ## (`TMapPropertiesText`). A field is a Dictionary: `key` (the property), `label`, `type` (bool,
 ## enum, int, name, text, map, audio), `default` (its raw value when unset), `group`, `options` (for
-## enum), `min` and `max` (for int) and `script` (the module's properties class, "" for the rpg one).
+## enum; `offset` is the value of the first option, -1 for "the game's setting"), `min` and `max` (for int) and `script` (the module's properties class, "" for the rpg one).
 ## The connections page has a row per neighbour (side, map, offset), mirrored on the neighbour.
 
 ## The connections were changed (the view shows the neighbours again).
@@ -229,8 +229,9 @@ func _control(field: Dictionary) -> Control:
 			options.custom_minimum_size = Vector2(100, 0)
 			for item: Variant in field.get("options", []):
 				options.add_item(str(item))
-			options.select(clampi(current.to_int(), 0, options.item_count - 1))
-			options.item_selected.connect(func(i: int) -> void: set_value(field, str(i)))
+			var offset: int = int(field.get("offset", 0))
+			options.select(clampi(current.to_int() - offset, 0, options.item_count - 1))
+			options.item_selected.connect(func(i: int) -> void: set_value(field, str(i + offset)))
 			return options
 		&"int":
 			var spin: SpinBox = SpinBox.new()

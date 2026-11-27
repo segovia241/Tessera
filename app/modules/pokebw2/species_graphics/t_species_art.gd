@@ -13,6 +13,8 @@ extends RefCounted
 ##   (`fly…`), used out on the map in those states (`TBw2OverworldArt`);
 ## - footprint: `assets/bw2/pokemon/footprints/<id>.png`, a square print (16x16 in B2W2);
 ## - cry: `assets/pokemon/cries/<id>.ogg` (or `.wav`, `.mp3`);
+## - on the map: `data/overworld_profiles.json` ({<id>: {locomotion, behavior, sleeps}}), how the
+##   species moves and behaves out on the map (`TBw2WildProfile`; what is not set comes from its data);
 ## - Pokédex entry: `data/pokedex/entries.json` ({<id>: {category, text (per language), height,
 ##   weight, color, shape}}), for the Pokédex.
 ## Where the project has nothing, the art Tessera ships (the same folders a new project gets) is
@@ -38,6 +40,7 @@ const OVERWORLD_DIR: String = "assets/pokemon/overworld"
 const CRY_DIR: String = "assets/pokemon/cries"
 const FOOTPRINT_DIR: String = "assets/bw2/pokemon/footprints"
 const DEX_FILE: String = "data/pokedex/entries.json"
+const PROFILE_FILE: String = "data/overworld_profiles.json"
 const DEFAULT_DEX: String = "res://templates/pokebw2/data/pokedex/entries.json"
 const COLORS: PackedStringArray = ["Red", "Blue", "Yellow", "Green", "Black", "Brown", "Purple", "Gray", "White", "Pink"]
 const SHAPES: PackedStringArray = ["Head", "Serpentine", "Finned", "HeadArms", "HeadBase", "BipedalTail", "HeadLegs",
@@ -403,6 +406,30 @@ func dex_entry() -> Dictionary:
 			found_default["source"] = "default" if candidate == id else "inherited"
 			return found_default
 	return {}
+
+
+## This form's profile on the map as the project sets it ({locomotion, behavior, sleeps}, each
+## only when set).
+func profile() -> Dictionary:
+	var all: Dictionary = _read_json(project_dir.path_join(PROFILE_FILE))
+	return (all[id] as Dictionary).duplicate() if all.get(id) is Dictionary else {}
+
+
+## Writes this form's profile (an empty one removes it). Returns an error key or "".
+func save_profile(value: Dictionary) -> String:
+	var path: String = project_dir.path_join(PROFILE_FILE)
+	var all: Dictionary = _read_json(path)
+	if value.is_empty():
+		all.erase(id)
+	else:
+		all[id] = value
+	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
+	var file: FileAccess = FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		return "APP_SPECIES_ART_ERROR_WRITE"
+	file.store_string(JSON.stringify(all, "\t"))
+	file.close()
+	return ""
 
 
 ## Writes this form's Pokédex entry into the project's `entries.json` (made from Tessera's when the

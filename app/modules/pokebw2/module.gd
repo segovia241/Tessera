@@ -81,6 +81,8 @@ func map_property_fields() -> Array[Dictionary]:
 		{"key": "allow_fly_from", "label": "APP_MAP_FLY_FROM", "type": &"bool", "default": "false", "group": group, "script": script},
 		{"key": "party_followers", "label": "APP_MAP_PARTY_FOLLOWERS", "type": &"bool", "default": "true", "group": group, "script": script},
 		{"key": "wild_encounters", "label": "APP_MAP_WILD", "type": &"bool", "default": "true", "group": group, "script": script},
+		{"key": "wild_overworld", "label": "APP_MAP_WILD_OVERWORLD", "type": &"enum", "default": "-1", "offset": -1, "group": group, "script": script,
+			"options": ["APP_MAP_WILD_OVERWORLD_GAME", "APP_MAP_WILD_OVERWORLD_CLASSIC", "APP_MAP_WILD_OVERWORLD_VISIBLE", "APP_MAP_WILD_OVERWORLD_MIXED"]},
 		{"key": "seasonal", "label": "APP_MAP_SEASONAL", "type": &"bool", "default": "true", "group": group, "script": script},
 		{"key": "bike_surf_music", "label": "APP_MAP_BIKE_MUSIC", "type": &"bool", "default": "true", "group": group, "script": script},
 		{"key": "dynamax_zone", "label": "APP_MAP_DYNAMAX", "type": &"bool", "default": "false", "group": group, "script": script},

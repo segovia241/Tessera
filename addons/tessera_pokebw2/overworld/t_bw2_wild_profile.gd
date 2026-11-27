@@ -37,6 +37,11 @@ static func locomotion(species: String, on_water: bool) -> Locomotion:
 	var chosen: int = configured(species)
 	if chosen >= 0:
 		return _fit(chosen as Locomotion, on_water)
+	return default_locomotion(species, on_water)
+
+
+## The locomotion `species` gets from its data alone (no game file).
+static func default_locomotion(species: String, on_water: bool) -> Locomotion:
 	var entry: BattleSpecies = BattleDex.get_species(species)
 	var data: BattleSpecies = entry.resolved() if entry != null else null
 	if data == null:
@@ -62,6 +67,11 @@ static func behavior(species: String) -> Behavior:
 		var set_value: int = BEHAVIOR_NAMES.find(str((entry as Dictionary).get("behavior", "")))
 		if set_value >= 0:
 			return set_value as Behavior
+	return default_behavior(species)
+
+
+## The behavior `species` gets from its data alone (no game file).
+static func default_behavior(species: String) -> Behavior:
 	var found: BattleSpecies = BattleDex.get_species(species)
 	var data: BattleSpecies = found.resolved() if found != null else null
 	if data == null:
@@ -90,6 +100,11 @@ static func sleeps_at_night(species: String) -> bool:
 	var entry: Variant = _file.get(BattleUtils.to_id(species))
 	if entry is Dictionary and (entry as Dictionary).has("sleeps"):
 		return bool((entry as Dictionary)["sleeps"])
+	return default_sleeps(species)
+
+
+## Whether `species` sleeps at night by its data alone (no game file).
+static func default_sleeps(species: String) -> bool:
 	var found: BattleSpecies = BattleDex.get_species(species)
 	var data: BattleSpecies = found.resolved() if found != null else null
 	if data == null:

@@ -20,9 +20,9 @@ encounters when its mode is not Classic; changing the flag while playing adds or
   encounter cell 3 to 8 cells from the player. The Pokémon comes from the map's table exactly as a
   random encounter would make it (`TBw2WildPokemon.make_setup`, `choose`, `make`: slot odds,
   levels, season table, weather, Shiny Charm), so shininess, nature and gender are decided when it
-  appears. Tall grass and other encounter ground give walking Pokémon, water swimming ones.
+  appears. How each one moves comes from its profile (below).
 - **Moving**: `TBw2WildController` steps now and then in a random direction, within 3 cells of where
-  it came out and on its ground (walking ones on encounter ground, swimming ones on water).
+  it came out and where its locomotion fits.
 - **Battle**: walking into it, being walked into or pressing A on it starts the wild battle of that
   very Pokémon (`TBw2Encounters.play`, with the terrain's transition); it leaves the map.
 - **Going away**: left 13 cells behind or out for 50 seconds.
@@ -99,7 +99,12 @@ by `tools/pokebw2/import_followers_ex.py` (see the folder's CREDITS.md); the par
 too. Forms use their base species' sheet. Only a species with no sheet at all (one a game adds) shows
 its menu icon until it gets one.
 
-## Next block
+## Editor (block 5)
 
-5. Editor: the mode in the map properties; the profile (locomotion, behavior, sleeps) in the
-   species editor (the sheets per state are done).
+- Map properties, Pokémon tab: "Wild Pokémon" (game setting, Classic, Visible, Mixed), written as the
+  map's `wild_overworld` (-1, the game setting, is left out of the file).
+- Species graphics editor: the Overworld · walking / surfing / flying cards (see Sprites and states)
+  and the "On the map" page: Moves (walks, flies, surfs, floats), When it sees you (ignores you, runs
+  away, comes closer, charges) and At night (may sleep, stays awake). Each starts at Auto, which
+  names what the species' data gives (`TBw2WildProfile.default_*`); a choice is saved with the rest
+  into the project's `data/overworld_profiles.json` (Auto takes it out).
