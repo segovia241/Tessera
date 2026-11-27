@@ -46,6 +46,39 @@ only where its locomotion fits (a grass table's flier can come out over grass; a
 flies). Fliers and floaters step past the map's collision (`TWorld.force_step`) but never into
 another character; the rest walk with the world's rules.
 
+## Behavior (block 3)
+
+`TBw2WildProfile.behavior` gives each species a temperament (Legends: Arceus, Sword and Shield),
+set in the profiles file (`"behavior": "ignore" | "flee" | "approach" | "aggressive"`) or from its
+data: Dragon types and strong attackers (Attack their best stat, base total 400+) are aggressive;
+small fast ones (Speed 60+, total 350 or less) flee; small Field and Fairy egg group ones (total 330
+or less) approach; the rest ignore you.
+
+`TBw2WildController` looks every 8 ticks. It sees the player straight ahead up to 4 cells in a line
+three cells wide (2 while the player walks in tall grass: cover), and hears them 4 cells around when
+they run (1 walking). Then:
+
+- ignore: keeps wandering;
+- flee: "!" and a sweat drop, runs away (any direction but toward you), gone in a puff after 2.5 s
+  or 9 cells;
+- approach: "!", walks to you; aggressive: "!", runs at you. Next to you, the battle starts. Left 10
+  cells behind, it calms down and wanders from there.
+
+At night (the season's night hours) 60 % of the species that sleep (`sleeps`, default: all but
+Ghost and Dark types; fliers never) come out asleep: "Z" over them, they stay put and notice nothing
+until you touch them.
+
+## Details (block 4)
+
+- A Pokémon comes out and goes away in a little cloud (`TBw2WildPuff`), and the grass it comes out of
+  rustles (the cell's step effect).
+- A shiny one sparkles when it comes out and every 2.6 s (`TBw2WildEmote.SPARKLE`).
+- Marks (`TBw2WildEmote`) are drawn in code: "!", sweat drop, "Z", sparkle.
+- Mixed mode: in tall grass the random encounters become rustling grass with a "!"
+  (`TBw2WildRustle`, up to 2 at once, 2 to 6 cells from the player, 7 s): a Pokémon of the grass
+  table hides in it, made when it starts rustling; stepping into it starts that battle. Water keeps
+  its random encounters (`TBw2WildOverworld.allows_random(map, behavior)`).
+
 ## Sprites and states
 
 `TBw2OverworldArt` gives the sheet of a Pokémon in a state: `WALK`, `FLY`, `SWIM`, `DIVE`. In the
@@ -61,10 +94,7 @@ ships "Following Pokémon EX" (Pokémon Essentials) converted to Tessera's sheet
 too. Forms use their base species' sheet. Only a species with no sheet at all (one a game adds) shows
 its menu icon until it gets one.
 
-## Next blocks
+## Next block
 
-3. Behaviour per species: ignores, flees (Starly), comes at you (Boltund), asleep at night; sight
-   line, "!", running makes noise, tall grass hides the player.
-4. Shiny sparkle, the poof when they come and go, Mixed mode's rustling grass.
-5. Editor: the mode in the map properties; sheets per state and the profile in the species editor;
-   bulk import with `fly.png`, `swim.png`, `dive.png`.
+5. Editor: the mode in the map properties; sheets per state and the profile (locomotion, behavior,
+   sleeps) in the species editor; bulk import with `fly.png`, `swim.png`, `dive.png`.

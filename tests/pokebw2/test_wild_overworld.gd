@@ -14,6 +14,7 @@ func run() -> void:
 	_test_art()
 	_test_profiles()
 	await _test_on_map()
+	await _test_behaviors()
 
 
 func _test_art() -> void:
@@ -58,6 +59,12 @@ func _test_profiles() -> void:
 	check_eq(TBw2WildProfile.locomotion("Poochyena", true), L["dive"], "profile: and dives on water")
 	TBw2WildProfile.file = OS.get_environment("HOME").path_join(".cache/tessera_tests/wild_overworld/none.json")
 	TBw2WildProfile.load_file()
+	var B: Dictionary = {"ignore": TBw2WildProfile.Behavior.IGNORE, "flee": TBw2WildProfile.Behavior.FLEE, "approach": TBw2WildProfile.Behavior.APPROACH, "aggressive": TBw2WildProfile.Behavior.AGGRESSIVE}
+	check_eq(TBw2WildProfile.behavior("Starly"), B["flee"], "behavior: small and fast flees")
+	check_eq(TBw2WildProfile.behavior("Gible"), B["aggressive"], "behavior: a Dragon charges")
+	check_eq(TBw2WildProfile.behavior("Eevee"), B["approach"], "behavior: a small Field Pokémon comes closer")
+	check_eq(TBw2WildProfile.behavior("Bulbasaur"), B["ignore"], "behavior: the rest ignore you")
+	check(TBw2WildProfile.sleeps_at_night("Pidgey") and not TBw2WildProfile.sleeps_at_night("Gastly") and not TBw2WildProfile.sleeps_at_night("Poochyena"), "sleep: Ghost and Dark types stay awake at night")
 
 
 func _test_on_map() -> void:
@@ -78,6 +85,16 @@ func _test_on_map() -> void:
 	check(not TBw2WildOverworld.allows_random(map), "visible: no random encounters")
 	if spawner == null:
 		return
+	spawner.night_override = false
+	var calm: Dictionary = {}
+	for species: String in ["poochyena", "wurmple", "lotad", "zigzagoon", "ralts", "seedot", "marill", "pidgey", "magikarp"]:
+		calm[species] = {"behavior": "ignore"}
+	var calm_file: String = OS.get_environment("HOME").path_join(".cache/tessera_tests/wild_overworld/calm.json")
+	var out: FileAccess = FileAccess.open(calm_file, FileAccess.WRITE)
+	out.store_string(JSON.stringify(calm))
+	out.close()
+	TBw2WildProfile.file = calm_file
+	TBw2WildProfile.load_file()
 	var player: TesseraPlayer = TBw2Encounters.local_player(map)
 	var start: Vector2i = _grass_row(map)
 	map.world.place_actor(player.actor, start, TDir.RIGHT)
@@ -155,6 +172,142 @@ func _test_on_map() -> void:
 	TGameFlags.set_value(TBw2WildOverworld.FLAG, TBw2WildOverworld.MODE_CLASSIC)
 	await _frames(2)
 	check(TBw2WildOverworld.of(map) == null or not is_instance_valid(TBw2WildOverworld.of(map)), "classic: back to Classic takes them away")
+
+
+func _test_behaviors() -> void:
+	var map: TesseraMap = current_scene as TesseraMap
+	TGameFlags.set_value(TBw2WildOverworld.FLAG, TBw2WildOverworld.MODE_VISIBLE)
+	await _frames(2)
+	var spawner: TBw2WildOverworld = TBw2WildOverworld.of(map)
+	if spawner == null:
+		check(false, "behaviors: the spawner")
+		return
+	spawner.clear()
+	spawner.night_override = false
+	TBw2WildProfile.file = OS.get_environment("HOME").path_join(".cache/tessera_tests/wild_overworld/none.json")
+	TBw2WildProfile.load_file()
+	var player: TesseraPlayer = TBw2Encounters.local_player(map)
+	var start: Vector2i = _grass_row(map)
+	var open: Vector2i = _open_row(map)
+	map.world.place_actor(player.actor, open, TDir.LEFT)
+	var eevee: TBw2WildActor = spawner.add(TPokemon.create("Eevee", 5), open + Vector2i(3, 0), TBw2EncounterTable.GRASS, TBw2WildProfile.Locomotion.WALK)
+	var controller: TBw2WildController = eevee.actor.controller as TBw2WildController
+	map.world.face(eevee.actor, TDir.LEFT)
+	check(controller.notices(map.world, eevee.actor, player.actor), "sight: it sees the player 3 cells ahead")
+	map.world.face(eevee.actor, TDir.RIGHT)
+	check(not controller.notices(map.world, eevee.actor, player.actor), "sight: not behind it")
+	player.actor.motion = TMotion.RUN
+	player.actor.motion_frame = 0
+	check(controller.notices(map.world, eevee.actor, player.actor) == (player.actor.is_moving()), "noise: running is heard around")
+	player.actor.motion = -1
+	spawner.remove(eevee)
+	var in_grass: Vector2i = start
+	map.world.place_actor(player.actor, in_grass, TDir.RIGHT)
+	var watcher: TBw2WildActor = spawner.add(TPokemon.create("Eevee", 5), in_grass + Vector2i(3, 0), TBw2EncounterTable.GRASS, TBw2WildProfile.Locomotion.WALK)
+	map.world.face(watcher.actor, TDir.LEFT)
+	check(not (watcher.actor.controller as TBw2WildController).notices(map.world, watcher.actor, player.actor), "stealth: walking in tall grass, it does not see you 3 cells away")
+	spawner.remove(watcher)
+	map.world.place_actor(player.actor, open, TDir.RIGHT)
+	var puffs_before: int = map.find_children("*", "TBw2WildPuff", true, false).size()
+	var starly: TBw2WildActor = spawner.add(TPokemon.create("Starly", 5), open + Vector2i(3, 0), TBw2EncounterTable.GRASS, TBw2WildProfile.Locomotion.WALK)
+	check(map.find_children("*", "TBw2WildPuff", true, false).size() > puffs_before, "puff: it comes out in a little cloud")
+	map.world.face(starly.actor, TDir.LEFT)
+	var fled: bool = false
+	var marked: bool = false
+	for i: int in 400:
+		await physics_frame
+		if is_instance_valid(starly) and not starly.find_children("*", "TBw2WildEmote", false, false).is_empty():
+			marked = true
+		if not spawner.wild.has(starly):
+			fled = true
+			break
+	check(marked, "flee: a \"!\" and a sweat drop when it notices you")
+	check(fled, "flee: it runs away and is gone")
+	var gible: TBw2WildActor = spawner.add(TPokemon.create("Gible", 5), open + Vector2i(4, 0), TBw2EncounterTable.GRASS, TBw2WildProfile.Locomotion.WALK)
+	map.world.face(gible.actor, TDir.LEFT)
+	var charged: bool = false
+	for i: int in 400:
+		await physics_frame
+		if TBw2Encounters.is_busy():
+			charged = true
+			break
+	check(charged, "charge: an aggressive one runs at you and the battle starts")
+	await _finish_battle()
+	var sleeper: TBw2WildActor = spawner.add(TPokemon.create("Bulbasaur", 5), open + Vector2i(3, 0), TBw2EncounterTable.GRASS, TBw2WildProfile.Locomotion.WALK)
+	(sleeper.actor.controller as TBw2WildController).fall_asleep()
+	var asleep_at: Vector2i = sleeper.actor.cell
+	for i: int in 300:
+		await physics_frame
+	check(sleeper.is_asleep() and sleeper.actor.cell == asleep_at, "sleep: \"Z\" over it and it stays put")
+	spawner.remove(sleeper, true)
+	var shiny: TPokemon = TPokemon.create("Poochyena", 5)
+	shiny.shiny = true
+	var sparkler: TBw2WildActor = spawner.add(shiny, open + Vector2i(3, 2), TBw2EncounterTable.GRASS, TBw2WildProfile.Locomotion.WALK)
+	await _frames(3)
+	var sparkles: int = 0
+	for child: Node in sparkler.find_children("*", "TBw2WildEmote", false, false):
+		if (child as TBw2WildEmote).kind == TBw2WildEmote.Kind.SPARKLE:
+			sparkles += 1
+	check(sparkles >= 1, "shiny: it sparkles")
+	spawner.remove(sparkler)
+	spawner.night_override = true
+	spawner.rng = TBw2EncounterRandom.new(3)
+	var slept: int = 0
+	for i: int in 10:
+		var one: TBw2WildActor = spawner.add(TPokemon.create("Bulbasaur", 5), open + Vector2i(2 + i % 4, 2 + i / 4), TBw2EncounterTable.GRASS, TBw2WildProfile.Locomotion.WALK)
+		if one != null:
+			if one.is_asleep():
+				slept += 1
+			spawner.remove(one)
+	check(slept >= 3 and slept <= 9, "sleep: at night most are found asleep (%d of 10)" % slept)
+	spawner.night_override = false
+	TGameFlags.set_value(TBw2WildOverworld.FLAG, TBw2WildOverworld.MODE_MIXED)
+	await _frames(2)
+	spawner = TBw2WildOverworld.of(map)
+	check(not TBw2WildOverworld.allows_random(map, TBehavior.TALL_GRASS) and TBw2WildOverworld.allows_random(map, TBehavior.WATER), "mixed: no random encounters in grass, still in water")
+	map.world.place_actor(player.actor, start, TDir.RIGHT)
+	var rustle: TBw2WildRustle = spawner.rustle_at(start + Vector2i(1, 0))
+	check(rustle != null and rustle.pokemon != null, "mixed: the grass rustles with a Pokémon hidden in it (%s)" % (rustle.pokemon.species if rustle != null else "none"))
+	if rustle != null:
+		var hidden: String = rustle.pokemon.species
+		await _step(map, player.actor, TDir.RIGHT)
+		check(TBw2Encounters.is_busy() and spawner.rustle_on(start + Vector2i(1, 0)) == null, "mixed: stepping into it meets the Pokémon hidden there")
+		var met: String = await _finish_battle()
+		check_eq(met, hidden, "mixed: the very Pokémon that was hidden")
+	TGameFlags.set_value(TBw2WildOverworld.FLAG, TBw2WildOverworld.MODE_CLASSIC)
+	await _frames(2)
+
+
+## Ends the running battle by running from it; returns the wild species it was against.
+func _finish_battle() -> String:
+	var species: String = ""
+	var waited: int = 0
+	while TBw2Encounters.is_busy() and waited < 3600:
+		var battle: TBw2WildBattle = TBw2WildBattle.active
+		if battle != null and battle.scene != null:
+			if species.is_empty() and not battle.wild.is_empty():
+				species = battle.wild[0].species
+			battle.interactive = false
+			battle.scene.presenter.speed = 0.0
+			if battle.scene.command_menu.visible:
+				battle.scene.command_menu.run_button.pressed.emit()
+		await physics_frame
+		waited += 1
+	return species
+
+
+## A row of 6 open cells (no grass, no water, nothing in the way) for the behavior tests.
+func _open_row(map: TesseraMap) -> Vector2i:
+	for y: int in range(map.grid.rect.position.y + 2, map.grid.rect.end.y - 4):
+		for x: int in range(map.grid.rect.position.x, map.grid.rect.end.x - 6):
+			var ok: bool = true
+			for dy: int in 4:
+				for dx: int in 7:
+					var cell: Vector2i = Vector2i(x + dx, y + dy)
+					ok = ok and not map.grid.is_blocked(cell) and not map.grid.is_water(cell) and not map.grid.is_tall_grass(cell) and map.world.actor_at(cell) == null
+			if ok:
+				return Vector2i(x, y)
+	return Vector2i(-1, -1)
 
 
 func _step(map: TesseraMap, actor: TActor, dir: int) -> void:

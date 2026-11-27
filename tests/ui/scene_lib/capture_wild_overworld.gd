@@ -84,4 +84,48 @@ func _run() -> void:
 		await physics_frame
 	RenderingServer.force_draw()
 	root.get_texture().get_image().save_png(out_dir.path_join("03_locomotion.png"))
+	spawner.clear()
+	spawner.night_override = false
+	TGameFlags.set_value(TBw2WildOverworld.FLAG, TBw2WildOverworld.MODE_MIXED)
+	for i: int in 3:
+		await process_frame
+	spawner = TBw2WildOverworld.of(map)
+	var spot: Vector2i = center
+	var best: int = 99999
+	for y: int in range(map.grid.rect.position.y + 4, map.grid.rect.end.y - 4):
+		for x: int in range(map.grid.rect.position.x + 4, map.grid.rect.end.x - 4):
+			var free: bool = true
+			for dy: int in range(-3, 4):
+				for dx: int in range(-3, 4):
+					var c: Vector2i = Vector2i(x + dx, y + dy)
+					free = free and not map.grid.is_blocked(c) and not map.grid.is_water(c) and not map.grid.is_tall_grass(c) and map.world.actor_at(c) == null
+			var far: int = absi(x - center.x) + absi(y - center.y)
+			if free and far < best:
+				best = far
+				spot = Vector2i(x, y)
+	map.world.place_actor(player.actor, spot, TDir.RIGHT)
+	var starly: TBw2WildActor = spawner.add(TPokemon.create("Starly", 5), spot + Vector2i(-2, 0), TBw2EncounterTable.GRASS, TBw2WildProfile.Locomotion.WALK)
+	var gible: TBw2WildActor = spawner.add(TPokemon.create("Gible", 5), spot + Vector2i(0, -2), TBw2EncounterTable.GRASS, TBw2WildProfile.Locomotion.WALK)
+	var sleeper: TBw2WildActor = spawner.add(TPokemon.create("Bulbasaur", 5), spot + Vector2i(-2, 2), TBw2EncounterTable.GRASS, TBw2WildProfile.Locomotion.WALK)
+	var shiny: TPokemon = TPokemon.create("Poochyena", 5)
+	shiny.shiny = true
+	spawner.add(shiny, spot + Vector2i(2, 2), TBw2EncounterTable.GRASS, TBw2WildProfile.Locomotion.WALK)
+	(sleeper.actor.controller as TBw2WildController).fall_asleep()
+	for one: TBw2WildActor in spawner.wild:
+		(one.actor.controller as TBw2WildController).paused = true
+	for i: int in 40:
+		await process_frame
+	map.world.face(starly.actor, TDir.RIGHT)
+	map.world.face(gible.actor, TDir.DOWN)
+	starly.show_emote(TBw2WildEmote.Kind.NOTICE)
+	starly.show_emote(TBw2WildEmote.Kind.SWEAT)
+	gible.show_emote(TBw2WildEmote.Kind.NOTICE)
+	for cell: Vector2i in [center, center + Vector2i(2, 1), center + Vector2i(-1, 2)]:
+		spawner.rustle_at(cell)
+	TBw2WildPuff.at(player.get_parent(), map.to_global(map.cell_to_local(spot + Vector2i(2, 0)) + Vector2(8, 16)))
+	for i: int in 8:
+		await process_frame
+	RenderingServer.force_draw()
+	root.get_texture().get_image().save_png(out_dir.path_join("04_behaviors.png"))
+	print("SPOT ", spot, " CENTER ", center)
 	quit()

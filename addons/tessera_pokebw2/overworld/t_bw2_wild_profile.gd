@@ -1,7 +1,8 @@
 class_name TBw2WildProfile
 extends RefCounted
-## How a species moves when it is out on the map (`TBw2WildOverworld`): walking, flying, swimming,
-## diving or floating. A game sets it per species in `file` (`{"pidgey": {"locomotion": "walk"}}`,
+## How a species moves and behaves when it is out on the map (`TBw2WildOverworld`): walking,
+## flying, swimming, diving or floating; ignoring, fleeing from, approaching or charging the player;
+## asleep at night or not. A game sets it per species in `file` (`{"pidgey": {"locomotion": "walk", "behavior": "flee", "sleeps": false}}`,
 ## written by the species editor); a species it does not name gets a default from its data:
 ## - Flying type: flies (over trees and water, in a wider area, high above its shadow);
 ## - the Levitate ability: floats (over ground and water, a little above its shadow);
@@ -11,6 +12,17 @@ extends RefCounted
 ## flier of either.
 
 enum Locomotion { WALK, FLY, SWIM, DIVE, FLOAT }
+## What it does when it notices the player (Legends: Arceus' temperaments, Sword and Shield's
+## reactions): nothing, runs away, comes closer, or charges.
+enum Behavior { IGNORE, FLEE, APPROACH, AGGRESSIVE }
+
+const BEHAVIOR_NAMES: PackedStringArray = ["ignore", "flee", "approach", "aggressive"]
+## Types that are awake at night (the rest may be found asleep).
+const NOCTURNAL_TYPES: PackedStringArray = ["Ghost", "Dark"]
+const FLEE_SPEED: int = 60
+const FLEE_TOTAL: int = 350
+const AGGRESSIVE_TOTAL: int = 400
+const APPROACH_TOTAL: int = 330
 
 ## The game's profiles file; tests point it elsewhere.
 static var file: String = "res://data/overworld_profiles.json"
@@ -38,6 +50,56 @@ static func locomotion(species: String, on_water: bool) -> Locomotion:
 	if on_water:
 		return Locomotion.DIVE if data.egg_groups.has("Water 2") else Locomotion.SWIM
 	return Locomotion.WALK
+
+
+## What `species` does when it notices the player: the game's `behavior` in `file`, else from its
+## data: Dragon types and strong attackers (Attack its best stat, base total 400 or more) charge;
+## small fast ones (Speed 60 or more, total 350 or less) flee; small Field and Fairy egg group ones
+## (total 330 or less) come closer; the rest ignore the player.
+static func behavior(species: String) -> Behavior:
+	if not _loaded:
+		load_file()
+	var entry: Variant = _file.get(BattleUtils.to_id(species))
+	if entry is Dictionary:
+		var set_value: int = BEHAVIOR_NAMES.find(str((entry as Dictionary).get("behavior", "")))
+		if set_value >= 0:
+			return set_value as Behavior
+	var found: BattleSpecies = BattleDex.get_species(species)
+	var data: BattleSpecies = found.resolved() if found != null else null
+	if data == null:
+		return Behavior.IGNORE
+	var stats: Dictionary[String, int] = data.base_stats
+	var total: int = 0
+	var best: String = "hp"
+	for stat: String in stats:
+		total += stats[stat]
+		if stats[stat] > stats.get(best, 0):
+			best = stat
+	if data.get_type_names().has("Dragon") or (best == "atk" and total >= AGGRESSIVE_TOTAL):
+		return Behavior.AGGRESSIVE
+	if stats.get("spe", 0) >= FLEE_SPEED and total <= FLEE_TOTAL:
+		return Behavior.FLEE
+	if total <= APPROACH_TOTAL and (data.egg_groups.has("Field") or data.egg_groups.has("Fairy")):
+		return Behavior.APPROACH
+	return Behavior.IGNORE
+
+
+## Whether `species` may be found asleep at night: the game's `sleeps` in `file`, else every
+## species but Ghost and Dark types.
+static func sleeps_at_night(species: String) -> bool:
+	if not _loaded:
+		load_file()
+	var entry: Variant = _file.get(BattleUtils.to_id(species))
+	if entry is Dictionary and (entry as Dictionary).has("sleeps"):
+		return bool((entry as Dictionary)["sleeps"])
+	var found: BattleSpecies = BattleDex.get_species(species)
+	var data: BattleSpecies = found.resolved() if found != null else null
+	if data == null:
+		return true
+	for type_name: String in data.get_type_names():
+		if NOCTURNAL_TYPES.has(type_name):
+			return false
+	return true
 
 
 ## The locomotion the game sets for `species` in `file`, or -1.

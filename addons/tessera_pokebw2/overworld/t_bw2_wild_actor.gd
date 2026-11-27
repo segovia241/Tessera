@@ -4,7 +4,8 @@ extends TesseraActor
 ## from, how it moves (`TBw2WildProfile.Locomotion`) and the sheet state it draws with, and when it
 ## came out. How it is drawn follows how it moves: a flier high above its shadow, gently bobbing, over
 ## the treetops; a floater a little above it; a swimmer bobbing on the water; a diver only as a dark
-## shadow under the surface (or its `dive` sheet, faded, when it has one).
+## shadow under the surface (or its `dive` sheet, faded, when it has one). Marks over it
+## (`TBw2WildEmote`): "!", a sweat drop, "Z" while asleep, and a shiny one's sparkle now and then.
 
 const FLY_HEIGHT: int = 14
 const FLOAT_HEIGHT: int = 5
@@ -20,6 +21,44 @@ var locomotion: TBw2WildProfile.Locomotion = TBw2WildProfile.Locomotion.WALK
 var state: TBw2OverworldArt.State = TBw2OverworldArt.State.WALK
 var born_tick: int = 0
 var _dive_sheet: bool = false
+var _sleep_mark: TBw2WildEmote = null
+var _sparkle_at: int = 0
+
+## How high marks sit over the frame (Pokémon fill the lower part of their frames).
+const MARK_HEIGHT: float = 0.8
+## Milliseconds between a shiny Pokémon's sparkles.
+const SPARKLE_MS: int = 2600
+
+
+## Shows a mark over the Pokémon ("!", a sweat drop, "Z" while it sleeps, a sparkle).
+func show_emote(kind: TBw2WildEmote.Kind) -> TBw2WildEmote:
+	if kind == TBw2WildEmote.Kind.SLEEP and is_instance_valid(_sleep_mark):
+		return _sleep_mark
+	var emote: TBw2WildEmote = TBw2WildEmote.make(kind)
+	add_child(emote)
+	emote.position = Vector2(0, -_frame_height() * MARK_HEIGHT - lift_pixels())
+	if kind == TBw2WildEmote.Kind.SPARKLE:
+		emote.position = Vector2(0, -_frame_height() / 2.5 - lift_pixels())
+	elif kind == TBw2WildEmote.Kind.SLEEP:
+		emote.position = Vector2(2, -_frame_height() * 0.5)
+	if kind == TBw2WildEmote.Kind.SLEEP:
+		_sleep_mark = emote
+	return emote
+
+
+## Wakes it: the "Z" goes.
+func wake() -> void:
+	if is_instance_valid(_sleep_mark):
+		_sleep_mark.queue_free()
+	_sleep_mark = null
+
+
+func is_asleep() -> bool:
+	return is_instance_valid(_sleep_mark)
+
+
+func _frame_height() -> float:
+	return sheet.get_height() / 4.0 if sheet != null else 16.0
 
 
 ## Sets how the Pokémon moves and the sheet state it draws with.
@@ -53,6 +92,9 @@ func sync_view() -> void:
 	if _sprite == null or actor == null:
 		return
 	_sprite.position.y -= lift_pixels()
+	if pokemon != null and pokemon.shiny and Time.get_ticks_msec() >= _sparkle_at:
+		_sparkle_at = Time.get_ticks_msec() + SPARKLE_MS
+		show_emote(TBw2WildEmote.Kind.SPARKLE)
 	_sprite.visible = true
 	_sprite.modulate = Color.WHITE
 	_shadow.modulate = Color.WHITE

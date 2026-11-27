@@ -4,7 +4,9 @@ extends Node
 ## the flag `VAR_WILD_OVERWORLD` (a map's properties may set their own mode):
 ## - Classic: B2W2 as it is, encounters at random in grass and water, nothing shown.
 ## - Visible: no random encounters; every wild Pokémon is out on the map (Let's Go).
-## - Mixed: Pokémon out on the map and the random encounters as well (Sword and Shield).
+## - Mixed: Pokémon out on the map, and in tall grass the random encounters become rustling grass
+##   with a "!" (`TBw2WildRustle`): step into it to meet the Pokémon hidden there (Sword and
+##   Shield). Water keeps its random encounters.
 ##
 ## A map that can have encounters gets one of these nodes. Every `SPAWN_TICKS` it may bring out a
 ## Pokémon of the map's table (the same slots, odds, levels and season as a random encounter) on a
@@ -13,7 +15,10 @@ extends Node
 ## floating, or on water swimming or diving.
 ## Each one (`TBw2WildActor`) wanders around where it came out; walking into it, being walked into
 ## or pressing A on it starts the wild battle of that very Pokémon, and it is gone afterwards. One
-## that is left `DESPAWN_DISTANCE` cells behind or has been out `LIFETIME_TICKS` goes away.
+## that is left `DESPAWN_DISTANCE` cells behind or has been out `LIFETIME_TICKS` goes away. They
+## come and go in a little cloud (`TBw2WildPuff`), rustle the grass they come out of, sparkle when
+## shiny, and at night most are found asleep (`TBw2WildProfile.sleeps_at_night`, `SLEEP_CHANCE`).
+## How each reacts to the player is `TBw2WildController`'s.
 
 const FLAG: StringName = &"VAR_WILD_OVERWORLD"
 const MODE_CLASSIC: int = 0
@@ -28,11 +33,18 @@ const MAX_DISTANCE: int = 8
 const DESPAWN_DISTANCE: int = 13
 const LIFETIME_TICKS: int = 60 * 50
 const SPAWN_TRIES: int = 12
+const SLEEP_CHANCE: int = 60
+const RUSTLE_MAX: int = 2
+const RUSTLE_MIN_DISTANCE: int = 2
+const RUSTLE_MAX_DISTANCE: int = 6
 
 var map: TesseraMap = null
 var wild: Array[TBw2WildActor] = []
 var ticks: int = 0
 var rng: TBw2EncounterRandom = null
+var rustles: Array[TBw2WildRustle] = []
+## Whether it is night for sleeping Pokémon (null: the clock and the season). Tests set it.
+var night_override: Variant = null
 
 
 static func register() -> void:
@@ -74,10 +86,12 @@ static func _on_flag_changed(name: StringName, _value: Variant) -> void:
 	refresh(target)
 
 
-## Takes every Pokémon off the map.
+## Takes every Pokémon and rustling grass off the map.
 func clear() -> void:
 	for one: TBw2WildActor in wild.duplicate():
 		remove(one)
+	for rustle: TBw2WildRustle in rustles.duplicate():
+		_drop_rustle(rustle)
 
 
 ## The mode on `map`: its properties' own, else the flag.
@@ -88,9 +102,15 @@ static func mode_for(map: TesseraMap) -> int:
 	return int(TGameFlags.value(FLAG))
 
 
-## Whether walking in grass and water may still start random encounters on `map`.
-static func allows_random(map: TesseraMap) -> bool:
-	return mode_for(map) != MODE_VISIBLE
+## Whether walking on `behavior` (any terrain when -1) may still start random encounters on `map`:
+## never in Visible mode; in Mixed mode not in grass (the rustling grass is there instead).
+static func allows_random(map: TesseraMap, behavior: int = -1) -> bool:
+	var mode: int = mode_for(map)
+	if mode == MODE_VISIBLE:
+		return false
+	if mode == MODE_MIXED and behavior >= 0 and TBehavior.flags(behavior) & TBehavior.F_GRASS:
+		return false
+	return true
 
 
 static func on_map_entered(target: TesseraMap, _entry: int) -> void:
@@ -112,6 +132,7 @@ static func attach(target: TesseraMap) -> TBw2WildOverworld:
 	made.rng = TBw2EncounterRandom.shared()
 	target.add_child(made, false, Node.INTERNAL_MODE_BACK)
 	target.world.bumped.connect(made._on_bumped)
+	target.world.cell_entered.connect(made._on_cell_entered)
 	target.actor_interacted.connect(made._on_interacted)
 	return made
 
@@ -136,9 +157,14 @@ func tick() -> void:
 			continue
 		var far: int = _distance(one.actor.cell, player.actor.cell)
 		if far > DESPAWN_DISTANCE or ticks - one.born_tick > LIFETIME_TICKS:
-			remove(one)
+			remove(one, far <= DESPAWN_DISTANCE)
+	for rustle: TBw2WildRustle in rustles.duplicate():
+		if ticks - rustle.born_tick > TBw2WildRustle.LIFE_TICKS or _distance(rustle.cell, player.actor.cell) > DESPAWN_DISTANCE:
+			_drop_rustle(rustle)
 	if ticks % SPAWN_TICKS == 0 and _can_spawn(player) and rng.lc(100) < SPAWN_CHANCE:
 		spawn_near(player)
+	if ticks % SPAWN_TICKS == SPAWN_TICKS / 2 and mode_for(map) == MODE_MIXED and rustles.size() < RUSTLE_MAX and _can_spawn(player) and rng.lc(100) < SPAWN_CHANCE:
+		rustle_near(player)
 
 
 func _can_spawn(player: TesseraPlayer) -> bool:
@@ -209,15 +235,114 @@ func add(pokemon: TPokemon, cell: Vector2i, kind: StringName, moves: TBw2WildPro
 		node.queue_free()
 		return null
 	node.actor.swimming = moves == TBw2WildProfile.Locomotion.SWIM or moves == TBw2WildProfile.Locomotion.DIVE
-	node.actor.controller = TBw2WildController.new(self, node, rng.lc(0x7FFFFFFF))
+	var controller: TBw2WildController = TBw2WildController.new(self, node, rng.lc(0x7FFFFFFF))
+	node.actor.controller = controller
+	node.actor.facing = TDir.DOWN + rng.lc(4)
 	wild.append(node)
+	TBw2WildPuff.at(parent, node.global_position)
+	_rustle_grass(node, cell)
+	if is_night() and TBw2WildProfile.sleeps_at_night(pokemon.species) and moves != TBw2WildProfile.Locomotion.FLY and rng.lc(100) < SLEEP_CHANCE:
+		controller.fall_asleep()
 	return node
 
 
-## Takes a Pokémon off the map.
-func remove(one: TBw2WildActor) -> void:
+## Whether it is night now (`night_override`, else the season's night hours).
+func is_night() -> bool:
+	if night_override != null:
+		return bool(night_override)
+	return TBw2WildBattle.is_night(TBw2Season.current(), int(Time.get_time_dict_from_system()["hour"]))
+
+
+## Plays the step effect of the cell a Pokémon comes out on (tall grass rustles).
+func _rustle_grass(node: TBw2WildActor, cell: Vector2i) -> void:
+	var effect: TStepEffects.Effect = TStepEffects.for_behavior(map.grid.behavior_at(cell))
+	if effect == null:
+		return
+	var sprite: TStepEffectSprite = TStepEffectSprite.new()
+	sprite.setup(effect, node.actor, cell, map)
+	map.add_child(sprite)
+
+
+## Makes tall grass near the player rustle with a hidden Pokémon in it (Mixed mode); null when no
+## cell fits.
+func rustle_near(player: TesseraPlayer) -> TBw2WildRustle:
+	for i: int in SPAWN_TRIES:
+		var offset: Vector2i = Vector2i(rng.lc(RUSTLE_MAX_DISTANCE * 2 + 1) - RUSTLE_MAX_DISTANCE, rng.lc(RUSTLE_MAX_DISTANCE * 2 + 1) - RUSTLE_MAX_DISTANCE)
+		if _distance(Vector2i.ZERO, offset) < RUSTLE_MIN_DISTANCE:
+			continue
+		var made: TBw2WildRustle = rustle_at(player.actor.cell + offset)
+		if made != null:
+			return made
+	return null
+
+
+## Rustling grass at `cell` when it is free tall grass; else null.
+func rustle_at(cell: Vector2i) -> TBw2WildRustle:
+	var grid: TMapGrid = map.grid
+	if not grid.is_inside(cell) or grid.is_blocked(cell) or not grid.is_tall_grass(cell) or map.world.actor_at(cell) != null or rustle_on(cell) != null:
+		return null
+	var kind: StringName = TBw2Encounters.kind_of(grid.behavior_at(cell))
+	var table: TBw2EncounterTable = TBw2Encounters.table_for(map)
+	if kind == &"" or table == null or table.rate(kind) == 0:
+		return null
+	var pokemon: TPokemon = make_pokemon(table, kind)
+	if pokemon == null:
+		return null
+	var rustle: TBw2WildRustle = TBw2WildRustle.new()
+	rustle.cell = cell
+	rustle.pokemon = pokemon
+	rustle.kind = kind
+	rustle.born_tick = ticks
+	rustle.tile = float(map.get_tile_size())
+	rustle.effect = TStepEffects.for_behavior(grid.behavior_at(cell))
+	rustle.z_index = 1
+	map.add_child(rustle)
+	rustle.position = map.cell_to_local(cell)
+	rustles.append(rustle)
+	return rustle
+
+
+func rustle_on(cell: Vector2i) -> TBw2WildRustle:
+	for rustle: TBw2WildRustle in rustles:
+		if is_instance_valid(rustle) and rustle.cell == cell:
+			return rustle
+	return null
+
+
+func _drop_rustle(rustle: TBw2WildRustle) -> void:
+	rustles.erase(rustle)
+	if is_instance_valid(rustle):
+		rustle.queue_free()
+
+
+## Starts the battle of the Pokémon hidden in rustling grass the local player stepped into.
+func encounter_rustle(rustle: TBw2WildRustle) -> bool:
+	var player: TesseraPlayer = TBw2Encounters.local_player(map)
+	if rustle == null or player == null or TBw2Encounters.is_busy() or TBw2WildBattle.is_running():
+		return false
+	var behavior: int = map.grid.behavior_at(rustle.cell)
+	var context: Dictionary = TBw2Encounters.make_context(map, behavior, rustle.kind, false, TBw2Encounters.table_id(map))
+	var pokemon: TPokemon = rustle.pokemon
+	_drop_rustle(rustle)
+	TBw2Encounters.last = {"kind": rustle.kind, "terrain": context["terrain"], "wild": [pokemon], "context": context}
+	TBw2Encounters.play(map, player, [pokemon] as Array[TPokemon], context, TBw2Encounters.effect_for(behavior, false))
+	return true
+
+
+func _on_cell_entered(actor: TActor, cell: Vector2i, _behavior: int) -> void:
+	var player: TesseraPlayer = TBw2Encounters.local_player(map)
+	if player != null and actor == player.actor:
+		var rustle: TBw2WildRustle = rustle_on(cell)
+		if rustle != null:
+			encounter_rustle(rustle)
+
+
+## Takes a Pokémon off the map (in a little cloud when `puff`).
+func remove(one: TBw2WildActor, puff: bool = false) -> void:
 	wild.erase(one)
 	if is_instance_valid(one):
+		if puff and one.get_parent() != null:
+			TBw2WildPuff.at(one.get_parent(), one.global_position)
 		map.unregister_actor_node(one)
 		one.queue_free()
 
