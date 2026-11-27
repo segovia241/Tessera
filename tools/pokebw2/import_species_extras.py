@@ -19,6 +19,9 @@ import sys
 from PIL import Image
 
 PRINT_INDEX = 4
+## The forms with a footprint of their own (pokebw2's FORM_FOOTPRINTS): form number -> Showdown id.
+FORM_FOOTPRINTS = {"giratina": [(1, "giratinaorigin")], "shaymin": [(1, "shayminsky")],
+                   "kyurem": [(1, "kyuremwhite"), (2, "kyuremblack")]}
 
 
 def to_id(name):
@@ -64,6 +67,11 @@ def main():
         if os.path.isfile(foot):
             footprint(foot).save(os.path.join(prints_dir, species_id + ".png"))
             prints += 1
+        for form, form_id in FORM_FOOTPRINTS.get(species_id, []):
+            form_foot = os.path.join(root, folder, "form_%d" % form, "footprint.png")
+            if os.path.isfile(form_foot):
+                footprint(form_foot).save(os.path.join(prints_dir, form_id + ".png"))
+                prints += 1
         languages = data.get("pokedex", {}).get("languages", {})
         extra = noom_entries.get(species_id, {})
         entry = {
