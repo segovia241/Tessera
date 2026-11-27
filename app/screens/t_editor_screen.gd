@@ -3,7 +3,9 @@ extends TScreen
 ## Editor of an open project: app bar, the map view and a side panel that becomes a bottom sheet
 ## on phones. The side panel's tabs: Maps (the project's maps; choosing one opens it), Layers
 ## (show or hide each layer, the grid), Tiles, then the tabs of the modules (`TModuleRegistry`).
-## The map view's shortcuts work from anywhere in the screen (`TMapView`).
+## The map view's shortcuts work from anywhere in the screen (`TMapView`); tools as porymap:
+## N pencil, B bucket, E eyedropper, Ctrl+Z / Ctrl+Y (or Ctrl+Shift+Z) undo / redo, Ctrl+S save.
+## Leaving a map with unsaved changes asks first.
 
 const BUILTIN_TABS: Array[Dictionary] = [
 	{"id": &"maps", "title": "APP_EDITOR_TAB_MAPS", "icon": &"map"},
@@ -25,6 +27,18 @@ var map: TEditorMap = null
 var _tab_body: VBoxContainer
 var _shown_tab: int = 0
 var _cell_text: String = ""
+var tool_buttons: Array[TIconButton] = []
+var undo_button: TIconButton
+var redo_button: TIconButton
+var save_button: TIconButton
+var palette: TTilePalette = null
+var _tool_group: ButtonGroup = ButtonGroup.new()
+
+const TOOLS: Array[Dictionary] = [
+	{"tool": TMapView.Tool.PENCIL, "icon": &"pencil", "tip": "APP_EDITOR_TOOL_PENCIL", "key": KEY_N},
+	{"tool": TMapView.Tool.BUCKET, "icon": &"bucket", "tip": "APP_EDITOR_TOOL_BUCKET", "key": KEY_B},
+	{"tool": TMapView.Tool.EYEDROPPER, "icon": &"eyedropper", "tip": "APP_EDITOR_TOOL_EYEDROPPER", "key": KEY_E},
+]
 
 
 func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
@@ -37,7 +51,9 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 	app_bar.show_back = true
 	app_bar.title = String(project.get("name", "APP_EDITOR_PROJECT"))
 	app_bar.subtitle = TUi.pretty_path(project_path())
-	app_bar.back_pressed.connect(func() -> void: app.pop_screen())
+	app_bar.back_pressed.connect(func() -> void:
+		if not handle_back():
+			app.pop_screen())
 	var play: TIconButton = app_bar.add_action(&"play", "APP_EDITOR_PLAY")
 	play.disabled = true
 	if not TProjectService.is_mobile():
@@ -84,7 +100,13 @@ func _build_map_area() -> Control:
 	map_view.set_anchors_preset(Control.PRESET_FULL_RECT)
 	map_view.hovered.connect(_on_hovered)
 	map_view.zoom_changed.connect(func(_z: float) -> void: _update_status())
+	map_view.edited.connect(_on_edited)
+	map_view.stamp_picked.connect(func(picked: TTileStamp) -> void:
+		set_tool(TMapView.Tool.PENCIL)
+		if palette != null:
+			palette.mark(picked))
 	stack.add_child(map_view)
+	stack.add_child(_build_toolbar())
 	map_empty = TEmptyState.new()
 	map_empty.icon_name = &"map"
 	map_empty.title = "APP_EDITOR_NO_MAPS"
@@ -100,6 +122,86 @@ func _build_map_area() -> Control:
 	return area
 
 
+## The floating toolbar over the map: tools, then undo, redo and save.
+func _build_toolbar() -> Control:
+	var panel: PanelContainer = PanelContainer.new()
+	panel.theme_type_variation = TTokens.TOOLBAR
+	panel.position = Vector2(TTokens.SPACE_M, TTokens.SPACE_M)
+	var row: HBoxContainer = TUi.hbox(TTokens.SPACE_XS)
+	panel.add_child(row)
+	for entry: Dictionary in TOOLS:
+		var button: TIconButton = TIconButton.new()
+		button.icon_name = entry["icon"]
+		button.tooltip_text = "%s (%s)" % [tr(entry["tip"]), OS.get_keycode_string(entry["key"])]
+		button.toggle_mode = true
+		button.button_group = _tool_group
+		button.button_pressed = entry["tool"] == map_view.tool
+		button.pressed.connect(set_tool.bind(entry["tool"]))
+		tool_buttons.append(button)
+		row.add_child(button)
+	row.add_child(VSeparator.new())
+	undo_button = _bar_button(row, &"undo", "APP_EDITOR_UNDO", func() -> void: map_view.undo())
+	redo_button = _bar_button(row, &"redo", "APP_EDITOR_REDO", func() -> void: map_view.undo(true))
+	save_button = _bar_button(row, &"save", "APP_EDITOR_SAVE", save_map)
+	_update_buttons()
+	return panel
+
+
+func _bar_button(row: HBoxContainer, icon: StringName, tip: String, action: Callable) -> TIconButton:
+	var button: TIconButton = TIconButton.new()
+	button.icon_name = icon
+	button.tooltip_text = tip
+	button.pressed.connect(action)
+	row.add_child(button)
+	return button
+
+
+func set_tool(value: TMapView.Tool) -> void:
+	map_view.tool = value
+	for i: int in TOOLS.size():
+		tool_buttons[i].set_pressed_no_signal(TOOLS[i]["tool"] == value)
+	map_view.queue_redraw()
+
+
+## Writes the open map's changes. True when saved (or nothing to save).
+func save_map() -> bool:
+	if map == null or not map.history.is_dirty():
+		return true
+	var error: Error = map.save()
+	if error != OK:
+		TToast.show_message(self, tr("APP_EDITOR_SAVE_FAILED").format({"error": error_string(error)}), TToast.KIND_ERROR)
+		return false
+	TToast.show_message(self, tr("APP_EDITOR_SAVED").format({"map": map.res_path.get_file().get_basename()}), TToast.KIND_SUCCESS)
+	_update_buttons()
+	_update_status()
+	return true
+
+
+func _on_edited() -> void:
+	_update_buttons()
+	_update_status()
+
+
+func _update_buttons() -> void:
+	var history: TMapHistory = map.history if map != null else null
+	undo_button.disabled = history == null or not history.can_undo()
+	redo_button.disabled = history == null or not history.can_redo()
+	save_button.disabled = history == null or not history.is_dirty()
+
+
+## Opens a map, asking first when the open one has unsaved changes.
+func ask_open_map(res_path: String) -> void:
+	if map == null or not map.history.is_dirty() or map.res_path == res_path:
+		open_map(res_path)
+		return
+	_confirm_unsaved(func() -> void: open_map(res_path))
+
+
+func _confirm_unsaved(then: Callable) -> void:
+	var d: TConfirmDialog = TConfirmDialog.ask(self, tr("APP_EDITOR_UNSAVED_TITLE"), tr("APP_EDITOR_UNSAVED_MESSAGE"), tr("APP_EDITOR_DISCARD"), true)
+	d.confirmed.connect(then)
+
+
 ## Opens a map of the project (its `res://` path) in the view. False when it cannot be read.
 func open_map(res_path: String) -> bool:
 	var loaded: TEditorMap = TEditorMap.load_from(project_path(), res_path)
@@ -110,8 +212,10 @@ func open_map(res_path: String) -> bool:
 	map_view.show_map(map)
 	map_empty.visible = false
 	_cell_text = ""
+	set_active_layer(_first_tile_layer())
 	_update_status()
-	if tab_entries[_shown_tab].get("id") in [&"maps", &"layers"]:
+	_update_buttons()
+	if tab_entries[_shown_tab].get("id") in [&"maps", &"layers", &"tiles"]:
 		_show_tab(_shown_tab)
 	return true
 
@@ -126,7 +230,10 @@ func _update_status() -> void:
 		status_label.text = ""
 		return
 	var size_cells: Vector2i = map.bounds().size
-	var parts: PackedStringArray = [map.res_path.get_file().get_basename(), "%d×%d" % [size_cells.x, size_cells.y], "%d%%" % roundi(map_view.zoom * 100.0)]
+	var title: String = map.res_path.get_file().get_basename() + (" •" if map.history.is_dirty() else "")
+	var parts: PackedStringArray = [title, "%d×%d" % [size_cells.x, size_cells.y], "%d%%" % roundi(map_view.zoom * 100.0)]
+	if map_view.active_layer != null:
+		parts.append(map_view.active_layer.name)
 	if not _cell_text.is_empty():
 		parts.append(_cell_text)
 	status_label.text = "  ·  ".join(parts)
@@ -143,6 +250,8 @@ func _show_tab(index: int) -> void:
 			panel = _maps_panel()
 		&"layers":
 			panel = _layers_panel()
+		&"tiles":
+			panel = _tiles_panel()
 	if panel == null and entry.has("module") and app != null:
 		var module: TAppModule = app.modules.get_module(StringName(entry["module"]))
 		if module != null:
@@ -173,24 +282,39 @@ func _maps_panel() -> Control:
 		list.set_item_tooltip(list.item_count - 1, res_path)
 		if map != null and map.res_path == res_path:
 			list.select(list.item_count - 1)
-	list.item_selected.connect(func(i: int) -> void: open_map(maps[i]))
+	list.item_selected.connect(func(i: int) -> void: ask_open_map(maps[i]))
 	return list
 
 
+## One row per layer, top layer first: the eye shows or hides it, the name makes it the one painted.
 func _layers_panel() -> Control:
 	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_S)
 	if map == null:
 		return box
+	var group: ButtonGroup = ButtonGroup.new()
 	for i: int in range(map.layers.size() - 1, -1, -1):
 		var layer: TEditorMap.Layer = map.layers[i]
-		var check: CheckBox = CheckBox.new()
-		check.text = layer.name
-		check.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-		check.button_pressed = map_view.is_layer_visible(layer.name) and not layer.data
-		check.disabled = layer.data
-		check.tooltip_text = "APP_EDITOR_LAYER_DATA" if layer.data else ""
-		check.toggled.connect(func(on: bool) -> void: map_view.set_layer_visible(layer.name, on))
-		box.add_child(check)
+		var row: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
+		var shown: CheckBox = CheckBox.new()
+		shown.button_pressed = map_view.is_layer_visible(layer.name) and not layer.data
+		shown.disabled = layer.data
+		shown.tooltip_text = "APP_EDITOR_LAYER_SHOWN"
+		shown.toggled.connect(func(on: bool) -> void: map_view.set_layer_visible(layer.name, on))
+		row.add_child(shown)
+		var pick: Button = Button.new()
+		pick.text = layer.name
+		pick.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		pick.toggle_mode = true
+		pick.button_group = group
+		pick.theme_type_variation = TTokens.FLAT_BUTTON
+		pick.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		pick.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		pick.disabled = layer.data
+		pick.tooltip_text = "APP_EDITOR_LAYER_DATA" if layer.data else "APP_EDITOR_LAYER_PAINT"
+		pick.button_pressed = layer == map_view.active_layer
+		pick.pressed.connect(set_active_layer.bind(layer))
+		row.add_child(pick)
+		box.add_child(row)
 	var grid: CheckButton = CheckButton.new()
 	grid.text = "APP_EDITOR_GRID"
 	grid.button_pressed = map_view.show_grid
@@ -199,12 +323,101 @@ func _layers_panel() -> Control:
 	return box
 
 
+## The layer painted from now on; the palette follows its tile set.
+func set_active_layer(layer: TEditorMap.Layer) -> void:
+	var changed_set: bool = map_view.active_layer == null or layer == null or map_view.active_layer.tile_set != layer.tile_set
+	map_view.active_layer = layer
+	if changed_set:
+		map_view.stamp = null
+	if map_view.stamp == null and layer != null and layer.tile_set != null and not layer.tile_set.sources.is_empty():
+		var first: int = layer.tile_set.sources.keys()[0]
+		var source: TEditorTileSet.Source = layer.tile_set.sources[first]
+		var atlas: Vector2i = source.tiles[0] if not source.tiles.is_empty() else Vector2i.ZERO
+		map_view.stamp = TTileStamp.single(TTileCells.Tile.make(first, atlas))
+	_update_status()
+	if tab_entries[_shown_tab].get("id") == &"tiles":
+		_show_tab(_shown_tab)
+
+
+func _first_tile_layer() -> TEditorMap.Layer:
+	for layer: TEditorMap.Layer in map.layers:
+		if not layer.data and layer.tile_set != null:
+			return layer
+	return null
+
+
+## The active layer's tile set to pick from: a source picker when it has several, then the palette.
+func _tiles_panel() -> Control:
+	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_S)
+	box.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var layer: TEditorMap.Layer = map_view.active_layer
+	if map == null or layer == null or layer.tile_set == null:
+		return null
+	var caption: Label = TUi.label(tr("APP_EDITOR_TILES_FOR").format({"layer": layer.name}), TTokens.CAPTION)
+	caption.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	box.add_child(caption)
+	var ids: Array[int] = []
+	for id: int in layer.tile_set.sources:
+		ids.append(id)
+	ids.sort()
+	var picker: OptionButton = OptionButton.new()
+	picker.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	for id: int in ids:
+		picker.add_item(tr("APP_EDITOR_TILE_SOURCE").format({"n": id + 1}))
+	picker.visible = ids.size() > 1
+	box.add_child(picker)
+	var scroll: ScrollContainer = ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	box.add_child(scroll)
+	palette = TTilePalette.new()
+	scroll.add_child(palette)
+	var shown_source: int = ids[0]
+	if map_view.stamp != null and map_view.stamp.tiles.has(Vector2i.ZERO) and ids.has(map_view.stamp.tiles[Vector2i.ZERO].source):
+		shown_source = map_view.stamp.tiles[Vector2i.ZERO].source
+	picker.select(ids.find(shown_source))
+	palette.show_source(layer.tile_set, shown_source)
+	palette.mark(map_view.stamp)
+	picker.item_selected.connect(func(i: int) -> void:
+		palette.show_source(layer.tile_set, ids[i])
+		palette.mark(map_view.stamp))
+	palette.stamp_chosen.connect(func(chosen: TTileStamp) -> void:
+		map_view.stamp = chosen
+		set_tool(TMapView.Tool.PENCIL))
+	return box
+
+
 func _unhandled_key_input(event: InputEvent) -> void:
 	var key: InputEventKey = event as InputEventKey
-	if key != null and key.pressed and map != null and map_view.handle_shortcut(key):
+	if key == null or not key.pressed or map == null:
+		return
+	if handle_editor_key(key):
 		get_viewport().set_input_as_handled()
+
+
+## The editor's shortcuts: tools, undo, redo, save, then the view's (zoom, grid). True when used.
+func handle_editor_key(key: InputEventKey) -> bool:
+	var command: bool = key.is_command_or_control_pressed()
+	if not command and not key.alt_pressed:
+		for entry: Dictionary in TOOLS:
+			if key.keycode == entry["key"]:
+				set_tool(entry["tool"])
+				return true
+	if command:
+		match key.keycode:
+			KEY_Z:
+				map_view.undo(key.shift_pressed)
+				return true
+			KEY_Y:
+				map_view.undo(true)
+				return true
+			KEY_S:
+				save_map()
+				return true
+	if map_view.handle_shortcut(key):
 		if key.keycode == KEY_G and tab_entries[_shown_tab].get("id") == &"layers":
 			_show_tab(_shown_tab)
+		return true
+	return false
 
 
 func open_controls() -> TProjectControlsScreen:
@@ -215,6 +428,12 @@ func open_controls() -> TProjectControlsScreen:
 
 
 func handle_back() -> bool:
+	if map != null and map.history.is_dirty():
+		_confirm_unsaved(func() -> void:
+			map.history.mark_saved()
+			if app != null:
+				app.pop_screen())
+		return true
 	if split.is_phone and split.is_side_visible():
 		split.set_side_open(false)
 		return true

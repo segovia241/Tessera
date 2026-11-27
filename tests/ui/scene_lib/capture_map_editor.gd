@@ -39,6 +39,20 @@ func _run() -> void:
 	editor.open_map("res://maps/route_104.tscn")
 	await _frames(6)
 	await _shot("03_route_104")
+	editor.open_map("res://maps/petalburg_city.tscn")
+	await _frames(4)
+	editor.map_view.zoom = 3.0
+	editor.map_view.offset = Vector2(-200, -350)
+	editor.tabs.selected = 2
+	editor._show_tab(2)
+	await _frames(4)
+	editor.palette.stamp_chosen.emit(TTileStamp.from_atlas(0, Vector2i(0, 4), Vector2i(1, 5)))
+	editor.palette.mark(editor.map_view.stamp)
+	var motion: InputEventMouseMotion = InputEventMouseMotion.new()
+	motion.position = Vector2(520, 420)
+	editor.map_view._gui_input(motion)
+	await _frames(6)
+	await _shot("04_paint_tiles")
 	TProjectService.delete_dir(base)
 	quit()
 

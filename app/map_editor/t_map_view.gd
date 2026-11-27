@@ -4,9 +4,19 @@ extends Control
 ## Mouse: wheel scrolls (Shift: sideways), Ctrl + wheel zooms at the pointer, middle button or
 ## Space + left button drags the view. Keys: Ctrl + `+` / `-` zoom, Ctrl + 0 fits the map,
 ## Ctrl + G shows the grid. Data layers are not drawn here (they get their own view).
+## Painting on `active_layer` with `stamp`: left button with the pencil (a stroke is one undo step;
+## a block stamp tiles from where the stroke starts), the bucket (Ctrl: every matching cell) or the
+## eyedropper; the right button picks from the map at any time (drag: a block; an empty cell
+## erases), as porymap.
 
 signal hovered(cell: Vector2i, inside: bool)
 signal zoom_changed(zoom: float)
+## The map changed (a stroke, a fill, an undo or redo).
+signal edited
+## The eyedropper picked a stamp from the map.
+signal stamp_picked(stamp: TTileStamp)
+
+enum Tool { PENCIL, BUCKET, EYEDROPPER }
 
 const ZOOMS: Array[float] = [0.25, 0.5, 1.0, 2.0, 3.0, 4.0, 6.0, 8.0]
 const SCROLL_STEP: float = 48.0
@@ -19,6 +29,15 @@ var zoom: float = 2.0
 var offset: Vector2 = Vector2.ZERO
 var show_grid: bool = false
 var hidden_layers: Dictionary[String, bool] = {}
+var tool: Tool = Tool.PENCIL
+var active_layer: TEditorMap.Layer = null
+var stamp: TTileStamp = null
+
+var _painting: bool = false
+var _stroke_origin: Vector2i = Vector2i.ZERO
+var _last_painted: Vector2i = Vector2i(-99999, -99999)
+var _picking: bool = false
+var _pick_from: Vector2i = Vector2i.ZERO
 
 var _panning: bool = false
 var _space_down: bool = false
@@ -144,9 +163,33 @@ func _draw() -> void:
 			draw_line(Vector2(bounds.position.x, y), Vector2(bounds.end.x, y), line, width)
 			y += tile.y
 	draw_rect(bounds, get_theme_color(&"border_strong", TTokens.COLORS_TYPE), false, 1.0 / zoom)
-	if _last_cell.x > -99999 and bounds.has_point(Vector2(_last_cell) * tile + tile / 2.0):
-		draw_rect(Rect2(Vector2(_last_cell) * tile, tile), get_theme_color(&"accent", TTokens.COLORS_TYPE), false, 2.0 / zoom)
+	_draw_cursor(tile, bounds)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
+## Under the pointer: what the pencil would lay (half see-through), the block being picked, or
+## the hovered cell.
+func _draw_cursor(tile: Vector2, bounds: Rect2) -> void:
+	var accent: Color = get_theme_color(&"accent", TTokens.COLORS_TYPE)
+	if _picking:
+		var start: Vector2i = Vector2i(mini(_pick_from.x, _last_cell.x), mini(_pick_from.y, _last_cell.y))
+		var size_cells: Vector2i = (_pick_from - _last_cell).abs() + Vector2i.ONE
+		draw_rect(Rect2(Vector2(start) * tile, Vector2(size_cells) * tile), accent, false, 2.0 / zoom)
+		return
+	if _last_cell.x <= -99999 or not bounds.has_point(Vector2(_last_cell) * tile + tile / 2.0):
+		return
+	var cursor_size: Vector2i = Vector2i.ONE
+	if tool == Tool.PENCIL and stamp != null and active_layer != null and active_layer.tile_set != null:
+		cursor_size = stamp.size
+		var origin: Vector2i = _snap(_last_cell) if _painting else _last_cell
+		for offset: Vector2i in stamp.tiles:
+			var placed: TTileCells.Tile = stamp.tiles[offset]
+			var source: TEditorTileSet.Source = active_layer.tile_set.sources.get(placed.source)
+			if source != null and source.texture != null:
+				draw_texture_rect_region(source.texture, Rect2(Vector2(origin + offset) * tile, tile), source.region(placed.atlas), Color(1, 1, 1, 0.65))
+		draw_rect(Rect2(Vector2(origin) * tile, Vector2(cursor_size) * tile), accent, false, 2.0 / zoom)
+		return
+	draw_rect(Rect2(Vector2(_last_cell) * tile, Vector2(cursor_size) * tile), accent, false, 2.0 / zoom)
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -163,9 +206,14 @@ func _gui_input(event: InputEvent) -> void:
 				_panning = button.pressed
 				accept_event()
 			MOUSE_BUTTON_LEFT:
-				if _space_down:
+				if _space_down or (_panning and not button.pressed):
 					_panning = button.pressed
-					accept_event()
+				else:
+					_left(button)
+				accept_event()
+			MOUSE_BUTTON_RIGHT:
+				_right(button)
+				accept_event()
 		return
 	var motion: InputEventMouseMotion = event as InputEventMouseMotion
 	if motion != null:
@@ -173,6 +221,8 @@ func _gui_input(event: InputEvent) -> void:
 			offset += motion.relative
 			queue_redraw()
 		_hover(motion.position)
+		if _painting and tool == Tool.PENCIL:
+			_paint_at(_last_cell)
 		return
 	var key: InputEventKey = event as InputEventKey
 	if key != null:
@@ -200,6 +250,93 @@ func handle_shortcut(key: InputEventKey) -> bool:
 			set_grid(not show_grid)
 		_:
 			return false
+	return true
+
+
+## Whether the active layer can be painted (a tile layer, not a data layer).
+func can_paint() -> bool:
+	return map != null and active_layer != null and not active_layer.data and stamp != null
+
+
+func _left(button: InputEventMouseButton) -> void:
+	var cell: Vector2i = cell_at(button.position)
+	if not button.pressed:
+		if _painting:
+			_painting = false
+			if map.history.finish():
+				edited.emit()
+		elif _picking:
+			_finish_pick(cell)
+		queue_redraw()
+		return
+	if map == null:
+		return
+	match tool:
+		Tool.EYEDROPPER:
+			_picking = true
+			_pick_from = cell
+		Tool.BUCKET:
+			if can_paint():
+				map.history.begin(active_layer)
+				map.fill(active_layer, cell, stamp, button.is_command_or_control_pressed())
+				if map.history.finish():
+					edited.emit()
+		Tool.PENCIL:
+			if can_paint():
+				_painting = true
+				_stroke_origin = cell
+				_last_painted = Vector2i(-99999, -99999)
+				map.history.begin(active_layer)
+				_paint_at(cell)
+	queue_redraw()
+
+
+func _right(button: InputEventMouseButton) -> void:
+	if map == null:
+		return
+	var cell: Vector2i = cell_at(button.position)
+	if button.pressed:
+		_picking = true
+		_pick_from = cell
+	elif _picking:
+		_finish_pick(cell)
+	queue_redraw()
+
+
+func _finish_pick(cell: Vector2i) -> void:
+	_picking = false
+	if active_layer == null or active_layer.data:
+		return
+	stamp = TTileStamp.from_layer(active_layer.cells, _pick_from, cell)
+	stamp_picked.emit(stamp)
+
+
+## Where a block stamp goes for `cell` during a stroke: the block's grid from the stroke's start.
+func _snap(cell: Vector2i) -> Vector2i:
+	if stamp == null or stamp.size == Vector2i.ONE:
+		return cell
+	var offset: Vector2i = cell - _stroke_origin
+	return cell - Vector2i(posmod(offset.x, stamp.size.x), posmod(offset.y, stamp.size.y))
+
+
+func _paint_at(cell: Vector2i) -> void:
+	var origin: Vector2i = _snap(cell)
+	if origin == _last_painted:
+		return
+	_last_painted = origin
+	map.paint(active_layer, origin, stamp)
+	queue_redraw()
+
+
+## Undoes (or redoes) the last action. True when there was one.
+func undo(redo_instead: bool = false) -> bool:
+	if map == null:
+		return false
+	var layer: TEditorMap.Layer = map.history.redo() if redo_instead else map.history.undo()
+	if layer == null:
+		return false
+	edited.emit()
+	queue_redraw()
 	return true
 
 
@@ -234,6 +371,11 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_MOUSE_EXIT:
 		_last_cell = Vector2i(-99999, -99999)
 		_panning = false
+		if _painting:
+			_painting = false
+			if map.history.finish():
+				edited.emit()
+		_picking = false
 		queue_redraw()
 	elif what == NOTIFICATION_THEME_CHANGED:
 		queue_redraw()

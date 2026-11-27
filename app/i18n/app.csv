@@ -258,3 +258,18 @@ APP_EDITOR_TAB_MAPS,Maps,Mapas
 APP_EDITOR_MAP_UNREADABLE,{map} could not be read as a map.,No se pudo leer {map} como mapa.
 APP_EDITOR_LAYER_DATA,A data layer: it gets its own view.,Una capa de datos: tendrá su propia vista.
 APP_EDITOR_GRID,Grid,Cuadrícula
+APP_EDITOR_TOOL_PENCIL,Pencil,Lápiz
+APP_EDITOR_TOOL_BUCKET,Bucket fill (Ctrl: every matching tile),Cubo (Ctrl: todas las iguales)
+APP_EDITOR_TOOL_EYEDROPPER,Eyedropper (also right click; drag for a block),Cuentagotas (también clic derecho; arrastra para un bloque)
+APP_EDITOR_UNDO,Undo (Ctrl+Z),Deshacer (Ctrl+Z)
+APP_EDITOR_REDO,Redo (Ctrl+Y),Rehacer (Ctrl+Y)
+APP_EDITOR_SAVE,Save (Ctrl+S),Guardar (Ctrl+S)
+APP_EDITOR_SAVED,{map} saved.,{map} guardado.
+APP_EDITOR_SAVE_FAILED,Could not save: {error},No se pudo guardar: {error}
+APP_EDITOR_UNSAVED_TITLE,Discard the changes?,¿Descartar los cambios?
+APP_EDITOR_UNSAVED_MESSAGE,This map has changes that are not saved.,Este mapa tiene cambios sin guardar.
+APP_EDITOR_DISCARD,Discard,Descartar
+APP_EDITOR_LAYER_SHOWN,Show or hide,Mostrar u ocultar
+APP_EDITOR_LAYER_PAINT,Paint on this layer,Pintar en esta capa
+APP_EDITOR_TILES_FOR,Tiles for {layer},Teselas para {layer}
+APP_EDITOR_TILE_SOURCE,Sheet {n},Hoja {n}

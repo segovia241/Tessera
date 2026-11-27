@@ -26,6 +26,7 @@ var res_path: String = ""
 var name: String = ""
 var text: TGodotText = null
 var layers: Array[Layer] = []
+var history: TMapHistory = TMapHistory.new()
 
 
 ## The maps of a project: the `res://` paths of its scenes whose root is a Tessera map, sorted.
@@ -83,6 +84,64 @@ func tile_size() -> Vector2i:
 		if layer.tile_set != null:
 			return layer.tile_set.tile_size
 	return Vector2i(16, 16)
+
+
+## Lays `stamp` with its top-left corner on `cell` (the pencil). Part of the open history action.
+func paint(target: Layer, cell: Vector2i, stamp: TTileStamp) -> bool:
+	var changed: bool = false
+	for y: int in stamp.size.y:
+		for x: int in stamp.size.x:
+			var at: Vector2i = cell + Vector2i(x, y)
+			if history.change(at, stamp.tiles.get(Vector2i(x, y))):
+				changed = true
+	return changed
+
+
+## Fills from `cell` the area of cells that hold the same tile as it (4-connected, inside the
+## map's bounds), or with `everywhere` every such cell of the map, with `stamp` laid in a pattern
+## from `cell` (the bucket). Part of the open history action.
+func fill(target: Layer, cell: Vector2i, stamp: TTileStamp, everywhere: bool = false) -> int:
+	var area: Rect2i = bounds()
+	if not area.has_point(cell):
+		return 0
+	var match_tile: TTileCells.Tile = target.cells.get_tile(cell)
+	var cells: Array[Vector2i] = []
+	if everywhere:
+		for y: int in range(area.position.y, area.end.y):
+			for x: int in range(area.position.x, area.end.x):
+				if _same(target.cells.get_tile(Vector2i(x, y)), match_tile):
+					cells.append(Vector2i(x, y))
+	else:
+		var seen: Dictionary[Vector2i, bool] = {cell: true}
+		var queue: Array[Vector2i] = [cell]
+		while not queue.is_empty():
+			var at: Vector2i = queue.pop_back()
+			cells.append(at)
+			for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+				var next: Vector2i = at + step
+				if not seen.has(next) and area.has_point(next) and _same(target.cells.get_tile(next), match_tile):
+					seen[next] = true
+					queue.append(next)
+	var count: int = 0
+	for at: Vector2i in cells:
+		if history.change(at, stamp.tile_for(at, cell)):
+			count += 1
+	return count
+
+
+## Writes the layers changed since the last save back into the scene, leaving every other line as
+## it was. Returns an error.
+func save() -> Error:
+	for changed: Layer in history.changed_layers():
+		text.set_property(changed.section, "tile_map_data", changed.cells.to_value())
+	var error: Error = text.save()
+	if error == OK:
+		history.mark_saved()
+	return error
+
+
+static func _same(a: TTileCells.Tile, b: TTileCells.Tile) -> bool:
+	return (a == null and b == null) or (a != null and a.equals(b))
 
 
 func layer(layer_name: String) -> Layer:

@@ -76,6 +76,40 @@ func parse(source: String) -> void:
 		current.end = lines.size()
 
 
+## Sets a one-line property of a section (`key = value`), adding it after the header when the
+## section has none. Every other line stays as it was.
+func set_property(section: Section, key: String, value: String) -> void:
+	var at: int = -1
+	for i: int in range(section.start + 1, section.end):
+		if lines[i].begins_with(key + " = "):
+			at = i
+			break
+	if at >= 0:
+		lines[at] = "%s = %s" % [key, value]
+	else:
+		lines.insert(section.start + 1, "%s = %s" % [key, value])
+		_shift_after(section, 1)
+	section.properties[key] = value
+
+
+## Writes the text back to `path` (or `to`). Returns an error.
+func save(to: String = "") -> Error:
+	var file: FileAccess = FileAccess.open(to if not to.is_empty() else path, FileAccess.WRITE)
+	if file == null:
+		return FileAccess.get_open_error()
+	file.store_string("\n".join(lines))
+	file.close()
+	return OK
+
+
+func _shift_after(changed: Section, by: int) -> void:
+	changed.end += by
+	for section: Section in sections:
+		if section != changed and section.start > changed.start:
+			section.start += by
+			section.end += by
+
+
 func of_kind(kind: String) -> Array[Section]:
 	var out: Array[Section] = []
 	for section: Section in sections:

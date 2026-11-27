@@ -18,7 +18,14 @@ func run() -> void:
 	app.manage_window = false
 	viewport.add_child(app)
 	await _frames(3)
-	var project: String = ProjectSettings.globalize_path("res://templates/pokebw2")
+	var project: String = base.path_join("project")
+	for folder: String in ["maps", "tilesets", "assets/emerald/tilesets/general_petalburg", "assets/emerald/tilesets/general_rustboro"]:
+		var source: String = ProjectSettings.globalize_path("res://templates/pokebw2").path_join(folder)
+		DirAccess.make_dir_recursive_absolute(project.path_join(folder))
+		for file: String in DirAccess.get_files_at(source):
+			if not file.ends_with(".import"):
+				DirAccess.copy_absolute(source.path_join(file), project.path_join(folder).path_join(file))
+	TEditorTileSet.forget()
 	var editor: TEditorScreen = TEditorScreen.new(app, {"name": "Template", "path": project})
 	app.push_screen(editor)
 	await _frames(4)
@@ -57,6 +64,7 @@ func run() -> void:
 	var checks: Array[Node] = editor.find_children("*", "CheckBox", true, false)
 	check(checks.size() == 4, "the Layers tab lists the map's layers (%d)" % checks.size())
 	check(editor.status_label.text.contains("petalburg_city"), "the status line names the map")
+	await _test_painting(editor)
 	app.pop_screen()
 	await _frames(2)
 	viewport.queue_free()
@@ -75,3 +83,66 @@ func _key(editor: TEditorScreen, keycode: Key, ctrl: bool) -> void:
 func _frames(n: int) -> void:
 	for i: int in n:
 		await process_frame
+
+
+func _mouse(view: TMapView, button: MouseButton, cell: Vector2i, pressed: bool, ctrl: bool = false) -> void:
+	var event: InputEventMouseButton = InputEventMouseButton.new()
+	event.button_index = button
+	event.pressed = pressed
+	event.ctrl_pressed = ctrl
+	event.position = view.offset + (Vector2(cell) + Vector2(0.5, 0.5)) * 16.0 * view.zoom
+	view._gui_input(event)
+
+
+func _move(view: TMapView, cell: Vector2i) -> void:
+	var event: InputEventMouseMotion = InputEventMouseMotion.new()
+	event.position = view.offset + (Vector2(cell) + Vector2(0.5, 0.5)) * 16.0 * view.zoom
+	view._gui_input(event)
+
+
+func _test_painting(editor: TEditorScreen) -> void:
+	editor.open_map("res://maps/petalburg_city.tscn")
+	await _frames(2)
+	var view: TMapView = editor.map_view
+	view.zoom = 1.0
+	view.offset = Vector2.ZERO
+	check(view.active_layer != null and view.active_layer.name == "Ground", "painting: Ground is the layer painted first")
+	check(editor.save_button.disabled and editor.undo_button.disabled, "painting: nothing to save or undo yet")
+	editor.tabs.selected = 2
+	editor._show_tab(2)
+	await _frames(2)
+	check(editor.palette != null and editor.palette.custom_minimum_size.x > 0.0, "painting: the Tiles tab shows the tile set")
+	editor.palette.stamp_chosen.emit(TTileStamp.from_atlas(0, Vector2i(1, 0), Vector2i(2, 1)))
+	check(view.stamp.size == Vector2i(2, 2) and view.tool == TMapView.Tool.PENCIL, "painting: a block picked from the palette")
+	var ground: TEditorMap.Layer = view.active_layer
+	_mouse(view, MOUSE_BUTTON_LEFT, Vector2i(4, 4), true)
+	_move(view, Vector2i(6, 4))
+	_mouse(view, MOUSE_BUTTON_LEFT, Vector2i(6, 4), false)
+	check(ground.cells.get_tile(Vector2i(4, 4)).atlas == Vector2i(1, 0) and ground.cells.get_tile(Vector2i(7, 5)).atlas == Vector2i(2, 1), "pencil: a stroke lays the block along its grid")
+	check(not editor.save_button.disabled and not editor.undo_button.disabled and editor.status_label.text.contains("•"), "pencil: unsaved changes shown")
+	_key(editor, KEY_Z, true)
+	check(ground.cells.get_tile(Vector2i(7, 5)).atlas != Vector2i(2, 1), "Ctrl+Z undoes the stroke")
+	_key(editor, KEY_Y, true)
+	check(ground.cells.get_tile(Vector2i(7, 5)).atlas == Vector2i(2, 1), "Ctrl+Y redoes it")
+	_key(editor, KEY_B, false)
+	check(view.tool == TMapView.Tool.BUCKET and editor.tool_buttons[1].button_pressed, "B: the bucket")
+	view.stamp = TTileStamp.single(TTileCells.Tile.make(0, Vector2i(3, 3)))
+	_mouse(view, MOUSE_BUTTON_LEFT, Vector2i(4, 4), true)
+	_mouse(view, MOUSE_BUTTON_LEFT, Vector2i(4, 4), false)
+	check(ground.cells.get_tile(Vector2i(4, 4)).atlas == Vector2i(3, 3), "bucket: fills")
+	_key(editor, KEY_N, false)
+	_mouse(view, MOUSE_BUTTON_RIGHT, Vector2i(10, 10), true)
+	_move(view, Vector2i(11, 11))
+	_mouse(view, MOUSE_BUTTON_RIGHT, Vector2i(11, 11), false)
+	check(view.stamp.size == Vector2i(2, 2) and view.stamp.tiles[Vector2i.ZERO].equals(ground.cells.get_tile(Vector2i(10, 10))), "right drag: picks a block from the map")
+	_key(editor, KEY_S, true)
+	check(not editor.map.history.is_dirty() and editor.save_button.disabled, "Ctrl+S saves")
+	var reloaded: TEditorMap = TEditorMap.load_from(editor.project_path(), "res://maps/petalburg_city.tscn")
+	check(reloaded.layer("Ground").cells.get_tile(Vector2i(4, 4)).atlas == Vector2i(3, 3), "the saved map has the changes")
+	_mouse(view, MOUSE_BUTTON_LEFT, Vector2i(2, 2), true)
+	_mouse(view, MOUSE_BUTTON_LEFT, Vector2i(2, 2), false)
+	check(editor.handle_back(), "back with unsaved changes asks first")
+	await _frames(2)
+	for dialog: Node in app.find_children("*", "TConfirmDialog", true, false):
+		(dialog as TConfirmDialog).confirmed.emit()
+	await _frames(2)

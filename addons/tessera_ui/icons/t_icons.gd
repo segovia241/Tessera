@@ -32,6 +32,12 @@ const PATHS: Dictionary = {
 	&"sun": "<circle cx='12' cy='12' r='4'/><path d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/>",
 	&"moon": "<path d='M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z'/>",
 	&"gamepad": "<path d='M7 7h10a5 5 0 0 1 4.9 6l-.6 3a2.5 2.5 0 0 1-4.3 1.2L15 15H9l-2 2.2A2.5 2.5 0 0 1 2.7 16l-.6-3A5 5 0 0 1 7 7z'/><path d='M7 10v3M5.5 11.5h3M16 11h.01M18 12.5h.01'/>",
+	&"undo": "<path d='M9 14L4 9l5-5'/><path d='M4 9h10a6 6 0 0 1 0 12h-3'/>",
+	&"redo": "<path d='M15 14l5-5-5-5'/><path d='M20 9H10a6 6 0 0 0 0 12h3'/>",
+	&"save": "<path d='M5 3h11l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z'/><path d='M8 3v5h7V3M8 21v-7h8v7'/>",
+	&"bucket": "<path d='M11 3l8 8-7 7a2 2 0 0 1-3 0l-5-5a2 2 0 0 1 0-3z'/><path d='M4 13h14'/><path d='M20 15s2 2.5 2 4a2 2 0 0 1-4 0c0-1.5 2-4 2-4z'/>",
+	&"eyedropper": "<path d='M14 4l6 6-2 2-6-6z'/><path d='M13 7l-8 8v4h4l8-8'/>",
+	&"pointer": "<path d='M5 3l14 8-6 2-2 6z'/>",
 	&"reset": "<path d='M4 12a8 8 0 1 0 2.4-5.7L4 8.5'/><path d='M4 4v4.5h4.5'/>",
 }
 
