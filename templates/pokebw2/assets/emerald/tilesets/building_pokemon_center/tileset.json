@@ -1,0 +1,3463 @@
+{
+"anims": {
+"3:0": {
+"anims": [
+"Building_TVTurnedOn"
+],
+"duration": 0.13333333333333333,
+"frames": 2
+}
+},
+"backdrop": [
+0,
+0,
+0
+],
+"cols": 8,
+"doors": {
+"612": {
+"label": "METATILE_PokemonCenter_Door_CableClub",
+"png": "res://graphics/tilesets/pokeemerald/building_pokemon_center/doors/door_264.png",
+"size": [
+16,
+32
+],
+"sound": "sliding"
+}
+},
+"metatiles": {
+"0": {
+"behavior": 0,
+"bottom": [
+0,
+0,
+0
+],
+"collision": 0,
+"elevation": 0,
+"layer_type": 0,
+"top": null
+},
+"1": {
+"behavior": 0,
+"bottom": [
+0,
+1,
+0
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 0,
+"top": null
+},
+"2": {
+"behavior": 134,
+"bottom": [
+0,
+2,
+0
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 0,
+"top": null
+},
+"3": {
+"behavior": 134,
+"bottom": [
+2,
+0,
+0
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": null
+},
+"4": {
+"behavior": 131,
+"bottom": [
+0,
+4,
+0
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 0,
+"top": null
+},
+"5": {
+"behavior": 131,
+"bottom": [
+0,
+5,
+0
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": null
+},
+"512": {
+"behavior": 0,
+"bottom": [
+0,
+0,
+64
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": null
+},
+"513": {
+"behavior": 0,
+"bottom": [
+0,
+1,
+64
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": null
+},
+"514": {
+"behavior": 0,
+"bottom": [
+0,
+2,
+64
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"515": {
+"behavior": 101,
+"bottom": [
+0,
+3,
+64
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 1,
+"top": [
+1,
+3,
+64
+]
+},
+"516": {
+"behavior": 101,
+"bottom": [
+0,
+4,
+64
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 1,
+"top": [
+1,
+4,
+64
+]
+},
+"517": {
+"behavior": 128,
+"bottom": [
+0,
+5,
+64
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+5,
+64
+]
+},
+"518": {
+"behavior": 0,
+"bottom": [
+0,
+6,
+64
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"519": {
+"behavior": 0,
+"bottom": [
+0,
+7,
+64
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": [
+1,
+7,
+64
+]
+},
+"520": {
+"behavior": 0,
+"bottom": [
+0,
+0,
+65
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+0,
+65
+]
+},
+"521": {
+"behavior": 0,
+"bottom": [
+0,
+1,
+65
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+1,
+65
+]
+},
+"522": {
+"behavior": 0,
+"bottom": [
+0,
+2,
+65
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": [
+1,
+2,
+65
+]
+},
+"523": {
+"behavior": 0,
+"bottom": [
+0,
+3,
+65
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 0,
+"top": null
+},
+"524": {
+"behavior": 0,
+"bottom": [
+0,
+4,
+65
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 0,
+"top": [
+1,
+4,
+65
+]
+},
+"525": {
+"behavior": 0,
+"bottom": [
+0,
+5,
+65
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+5,
+65
+]
+},
+"526": {
+"behavior": 0,
+"bottom": [
+0,
+6,
+65
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+6,
+65
+]
+},
+"527": {
+"behavior": 0,
+"bottom": [
+0,
+7,
+65
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+7,
+65
+]
+},
+"528": {
+"behavior": 0,
+"bottom": [
+0,
+0,
+66
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 0,
+"top": null
+},
+"529": {
+"behavior": 0,
+"bottom": [
+0,
+1,
+66
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+1,
+66
+]
+},
+"530": {
+"behavior": 0,
+"bottom": [
+0,
+2,
+66
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+2,
+66
+]
+},
+"531": {
+"behavior": 0,
+"bottom": [
+0,
+3,
+66
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 0,
+"top": null
+},
+"532": {
+"behavior": 0,
+"bottom": [
+0,
+4,
+66
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": null
+},
+"533": {
+"behavior": 133,
+"bottom": [
+0,
+5,
+66
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+5,
+66
+]
+},
+"534": {
+"behavior": 133,
+"bottom": [
+0,
+6,
+66
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+6,
+66
+]
+},
+"535": {
+"behavior": 0,
+"bottom": [
+0,
+7,
+66
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 0,
+"top": null
+},
+"536": {
+"behavior": 0,
+"bottom": [
+0,
+0,
+67
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"537": {
+"behavior": 0,
+"bottom": [
+0,
+1,
+67
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 1,
+"top": [
+1,
+1,
+67
+]
+},
+"538": {
+"behavior": 0,
+"bottom": [
+0,
+2,
+67
+],
+"collision": null,
+"elevation": null,
+"layer_type": 1,
+"top": [
+1,
+2,
+67
+]
+},
+"539": {
+"behavior": 0,
+"bottom": [
+0,
+3,
+67
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": null
+},
+"540": {
+"behavior": 0,
+"bottom": [
+0,
+4,
+67
+],
+"collision": null,
+"elevation": null,
+"layer_type": 1,
+"top": [
+1,
+4,
+67
+]
+},
+"541": {
+"behavior": 0,
+"bottom": [
+0,
+5,
+67
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"542": {
+"behavior": 0,
+"bottom": [
+0,
+6,
+67
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"543": {
+"behavior": 0,
+"bottom": [
+0,
+7,
+67
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"544": {
+"behavior": 0,
+"bottom": [
+0,
+0,
+68
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"545": {
+"behavior": 0,
+"bottom": [
+0,
+1,
+68
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+1,
+68
+]
+},
+"546": {
+"behavior": 0,
+"bottom": [
+0,
+2,
+68
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+2,
+68
+]
+},
+"547": {
+"behavior": 0,
+"bottom": [
+0,
+3,
+68
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+3,
+68
+]
+},
+"548": {
+"behavior": 0,
+"bottom": [
+0,
+4,
+68
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 1,
+"top": [
+1,
+4,
+68
+]
+},
+"549": {
+"behavior": 0,
+"bottom": [
+0,
+5,
+68
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"550": {
+"behavior": 0,
+"bottom": [
+0,
+6,
+68
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 1,
+"top": [
+1,
+6,
+68
+]
+},
+"551": {
+"behavior": 0,
+"bottom": [
+0,
+7,
+68
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"552": {
+"behavior": 0,
+"bottom": [
+0,
+0,
+69
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 0,
+"top": [
+1,
+0,
+69
+]
+},
+"553": {
+"behavior": 0,
+"bottom": [
+0,
+1,
+69
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": [
+1,
+1,
+69
+]
+},
+"554": {
+"behavior": 0,
+"bottom": [
+0,
+2,
+69
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+2,
+69
+]
+},
+"555": {
+"behavior": 0,
+"bottom": [
+0,
+3,
+69
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+3,
+69
+]
+},
+"556": {
+"behavior": 0,
+"bottom": [
+0,
+4,
+69
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": null
+},
+"557": {
+"behavior": 226,
+"bottom": [
+0,
+5,
+69
+],
+"collision": null,
+"elevation": null,
+"layer_type": 1,
+"top": [
+1,
+5,
+69
+]
+},
+"558": {
+"behavior": 226,
+"bottom": [
+0,
+6,
+69
+],
+"collision": null,
+"elevation": null,
+"layer_type": 1,
+"top": [
+1,
+6,
+69
+]
+},
+"559": {
+"behavior": 0,
+"bottom": [
+0,
+7,
+69
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"560": {
+"behavior": 0,
+"bottom": [
+0,
+0,
+70
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"561": {
+"behavior": 0,
+"bottom": [
+0,
+1,
+70
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"562": {
+"behavior": 0,
+"bottom": [
+0,
+2,
+70
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"563": {
+"behavior": 0,
+"bottom": [
+0,
+3,
+70
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"564": {
+"behavior": 0,
+"bottom": [
+0,
+4,
+70
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 1,
+"top": [
+1,
+4,
+70
+]
+},
+"565": {
+"behavior": 0,
+"bottom": [
+0,
+5,
+70
+],
+"collision": null,
+"elevation": null,
+"layer_type": 1,
+"top": [
+1,
+5,
+70
+]
+},
+"566": {
+"behavior": 0,
+"bottom": [
+0,
+6,
+70
+],
+"collision": null,
+"elevation": null,
+"layer_type": 1,
+"top": [
+1,
+6,
+70
+]
+},
+"567": {
+"behavior": 0,
+"bottom": [
+0,
+7,
+70
+],
+"collision": 1,
+"elevation": 3,
+"layer_type": 0,
+"top": [
+1,
+7,
+70
+]
+},
+"568": {
+"behavior": 0,
+"bottom": [
+0,
+0,
+71
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"569": {
+"behavior": 0,
+"bottom": [
+0,
+1,
+71
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"570": {
+"behavior": 0,
+"bottom": [
+0,
+2,
+71
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"571": {
+"behavior": 0,
+"bottom": [
+0,
+3,
+71
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"572": {
+"behavior": 0,
+"bottom": [
+0,
+4,
+71
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"573": {
+"behavior": 0,
+"bottom": [
+0,
+5,
+71
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+5,
+71
+]
+},
+"574": {
+"behavior": 0,
+"bottom": [
+0,
+6,
+71
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+6,
+71
+]
+},
+"575": {
+"behavior": 96,
+"bottom": [
+0,
+7,
+71
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 0,
+"top": null
+},
+"576": {
+"behavior": 0,
+"bottom": [
+0,
+0,
+72
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"577": {
+"behavior": 0,
+"bottom": [
+0,
+1,
+72
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"578": {
+"behavior": 0,
+"bottom": [
+0,
+2,
+72
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"579": {
+"behavior": 0,
+"bottom": [
+0,
+3,
+72
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"580": {
+"behavior": 0,
+"bottom": [
+0,
+4,
+72
+],
+"collision": 0,
+"elevation": 0,
+"layer_type": 0,
+"top": null
+},
+"581": {
+"behavior": 0,
+"bottom": [
+0,
+5,
+72
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+5,
+72
+]
+},
+"582": {
+"behavior": 0,
+"bottom": [
+0,
+6,
+72
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+6,
+72
+]
+},
+"583": {
+"behavior": 0,
+"bottom": [
+0,
+7,
+72
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 0,
+"top": null
+},
+"584": {
+"behavior": 0,
+"bottom": [
+0,
+0,
+73
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+0,
+73
+]
+},
+"585": {
+"behavior": 0,
+"bottom": [
+0,
+1,
+73
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+1,
+73
+]
+},
+"586": {
+"behavior": 0,
+"bottom": [
+0,
+2,
+73
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+2,
+73
+]
+},
+"587": {
+"behavior": 0,
+"bottom": [
+0,
+3,
+73
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+3,
+73
+]
+},
+"588": {
+"behavior": 6,
+"bottom": [
+0,
+4,
+73
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": null
+},
+"589": {
+"behavior": 6,
+"bottom": [
+0,
+5,
+73
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": null
+},
+"590": {
+"behavior": 6,
+"bottom": [
+0,
+6,
+73
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": null
+},
+"591": {
+"behavior": 0,
+"bottom": [
+0,
+7,
+73
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 0,
+"top": null
+},
+"592": {
+"behavior": 0,
+"bottom": [
+0,
+0,
+74
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+0,
+74
+]
+},
+"593": {
+"behavior": 0,
+"bottom": [
+0,
+1,
+74
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+1,
+74
+]
+},
+"594": {
+"behavior": 0,
+"bottom": [
+0,
+2,
+74
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+2,
+74
+]
+},
+"595": {
+"behavior": 0,
+"bottom": [
+0,
+3,
+74
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+3,
+74
+]
+},
+"596": {
+"behavior": 0,
+"bottom": [
+0,
+4,
+74
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": null
+},
+"597": {
+"behavior": 0,
+"bottom": [
+0,
+5,
+74
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": null
+},
+"598": {
+"behavior": 0,
+"bottom": [
+0,
+6,
+74
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": null
+},
+"599": {
+"behavior": 0,
+"bottom": [
+0,
+7,
+74
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": null
+},
+"6": {
+"behavior": 101,
+"bottom": [
+0,
+6,
+0
+],
+"collision": 0,
+"elevation": 0,
+"layer_type": 0,
+"top": null
+},
+"600": {
+"behavior": 0,
+"bottom": [
+0,
+0,
+75
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+0,
+75
+]
+},
+"601": {
+"behavior": 0,
+"bottom": [
+0,
+1,
+75
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+1,
+75
+]
+},
+"602": {
+"behavior": 0,
+"bottom": [
+0,
+2,
+75
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": [
+1,
+2,
+75
+]
+},
+"603": {
+"behavior": 0,
+"bottom": [
+0,
+3,
+75
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+3,
+75
+]
+},
+"604": {
+"behavior": 0,
+"bottom": [
+0,
+4,
+75
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 0,
+"top": null
+},
+"605": {
+"behavior": 0,
+"bottom": [
+0,
+5,
+75
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+5,
+75
+]
+},
+"606": {
+"behavior": 0,
+"bottom": [
+0,
+6,
+75
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": [
+1,
+6,
+75
+]
+},
+"607": {
+"behavior": 0,
+"bottom": [
+0,
+7,
+75
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": null
+},
+"608": {
+"behavior": 0,
+"bottom": [
+0,
+0,
+76
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 1,
+"top": null
+},
+"609": {
+"behavior": 0,
+"bottom": [
+0,
+1,
+76
+],
+"collision": 0,
+"elevation": 0,
+"layer_type": 1,
+"top": null
+},
+"610": {
+"behavior": 0,
+"bottom": [
+0,
+2,
+76
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"611": {
+"behavior": 0,
+"bottom": [
+0,
+3,
+76
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": null
+},
+"612": {
+"behavior": 105,
+"bottom": [
+0,
+4,
+76
+],
+"collision": 1,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"613": {
+"behavior": 132,
+"bottom": [
+0,
+5,
+76
+],
+"collision": null,
+"elevation": null,
+"layer_type": 1,
+"top": [
+1,
+5,
+76
+]
+},
+"614": {
+"behavior": 0,
+"bottom": [
+0,
+6,
+76
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+6,
+76
+]
+},
+"615": {
+"behavior": 0,
+"bottom": [
+0,
+7,
+76
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"616": {
+"behavior": 0,
+"bottom": [
+0,
+0,
+77
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": [
+1,
+0,
+77
+]
+},
+"617": {
+"behavior": 0,
+"bottom": [
+0,
+1,
+77
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 0,
+"top": null
+},
+"618": {
+"behavior": 0,
+"bottom": [
+0,
+2,
+77
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 0,
+"top": null
+},
+"619": {
+"behavior": 0,
+"bottom": [
+0,
+3,
+77
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": null
+},
+"620": {
+"behavior": 0,
+"bottom": [
+0,
+4,
+77
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"621": {
+"behavior": 0,
+"bottom": [
+0,
+5,
+77
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"622": {
+"behavior": 0,
+"bottom": [
+0,
+6,
+77
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"623": {
+"behavior": 0,
+"bottom": [
+0,
+7,
+77
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"624": {
+"behavior": 128,
+"bottom": [
+0,
+0,
+78
+],
+"collision": null,
+"elevation": null,
+"layer_type": 1,
+"top": [
+1,
+0,
+78
+]
+},
+"625": {
+"behavior": 226,
+"bottom": [
+0,
+1,
+78
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+1,
+78
+]
+},
+"626": {
+"behavior": 226,
+"bottom": [
+0,
+2,
+78
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+2,
+78
+]
+},
+"627": {
+"behavior": 0,
+"bottom": [
+0,
+3,
+78
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": [
+1,
+3,
+78
+]
+},
+"628": {
+"behavior": 0,
+"bottom": [
+0,
+4,
+78
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": [
+1,
+4,
+78
+]
+},
+"629": {
+"behavior": 0,
+"bottom": [
+0,
+5,
+78
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": [
+1,
+5,
+78
+]
+},
+"630": {
+"behavior": 0,
+"bottom": [
+0,
+6,
+78
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"631": {
+"behavior": 0,
+"bottom": [
+0,
+7,
+78
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"632": {
+"behavior": 128,
+"bottom": [
+0,
+0,
+79
+],
+"collision": null,
+"elevation": null,
+"layer_type": 1,
+"top": [
+1,
+0,
+79
+]
+},
+"633": {
+"behavior": 0,
+"bottom": [
+0,
+1,
+79
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 1,
+"top": [
+1,
+1,
+79
+]
+},
+"634": {
+"behavior": 0,
+"bottom": [
+0,
+2,
+79
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 1,
+"top": [
+1,
+2,
+79
+]
+},
+"635": {
+"behavior": 0,
+"bottom": [
+0,
+3,
+79
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"636": {
+"behavior": 0,
+"bottom": [
+0,
+4,
+79
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"637": {
+"behavior": 0,
+"bottom": [
+0,
+5,
+79
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": [
+1,
+5,
+79
+]
+},
+"638": {
+"behavior": 0,
+"bottom": [
+0,
+6,
+79
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"639": {
+"behavior": 0,
+"bottom": [
+0,
+7,
+79
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"640": {
+"behavior": 0,
+"bottom": [
+0,
+0,
+80
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": [
+1,
+0,
+80
+]
+},
+"641": {
+"behavior": 0,
+"bottom": [
+0,
+1,
+80
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": [
+1,
+1,
+80
+]
+},
+"642": {
+"behavior": 0,
+"bottom": [
+0,
+2,
+80
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": [
+1,
+2,
+80
+]
+},
+"643": {
+"behavior": 0,
+"bottom": [
+0,
+3,
+80
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": [
+1,
+3,
+80
+]
+},
+"644": {
+"behavior": 0,
+"bottom": [
+0,
+4,
+80
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": [
+1,
+4,
+80
+]
+},
+"645": {
+"behavior": 0,
+"bottom": [
+0,
+5,
+80
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": [
+1,
+5,
+80
+]
+},
+"646": {
+"behavior": 0,
+"bottom": [
+0,
+6,
+80
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"647": {
+"behavior": 0,
+"bottom": [
+0,
+7,
+80
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"648": {
+"behavior": 0,
+"bottom": [
+0,
+0,
+81
+],
+"collision": 1,
+"elevation": 3,
+"layer_type": 1,
+"top": [
+1,
+0,
+81
+]
+},
+"649": {
+"behavior": 106,
+"bottom": [
+0,
+1,
+81
+],
+"collision": 0,
+"elevation": 4,
+"layer_type": 0,
+"top": null
+},
+"650": {
+"behavior": 0,
+"bottom": [
+0,
+2,
+81
+],
+"collision": null,
+"elevation": null,
+"layer_type": 1,
+"top": [
+1,
+2,
+81
+]
+},
+"651": {
+"behavior": 106,
+"bottom": [
+0,
+3,
+81
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": null
+},
+"652": {
+"behavior": 0,
+"bottom": [
+0,
+4,
+81
+],
+"collision": null,
+"elevation": null,
+"layer_type": 1,
+"top": [
+1,
+4,
+81
+]
+},
+"653": {
+"behavior": 106,
+"bottom": [
+0,
+5,
+81
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": null
+},
+"654": {
+"behavior": 0,
+"bottom": [
+0,
+6,
+81
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"655": {
+"behavior": 0,
+"bottom": [
+0,
+7,
+81
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"656": {
+"behavior": 0,
+"bottom": [
+0,
+0,
+82
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 1,
+"top": [
+1,
+0,
+82
+]
+},
+"657": {
+"behavior": 0,
+"bottom": [
+0,
+1,
+82
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"658": {
+"behavior": 0,
+"bottom": [
+0,
+2,
+82
+],
+"collision": null,
+"elevation": null,
+"layer_type": 1,
+"top": [
+1,
+2,
+82
+]
+},
+"659": {
+"behavior": 0,
+"bottom": [
+0,
+3,
+82
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": null
+},
+"660": {
+"behavior": 0,
+"bottom": [
+0,
+4,
+82
+],
+"collision": null,
+"elevation": null,
+"layer_type": 1,
+"top": [
+1,
+4,
+82
+]
+},
+"661": {
+"behavior": 0,
+"bottom": [
+0,
+5,
+82
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": null
+},
+"662": {
+"behavior": 0,
+"bottom": [
+0,
+6,
+82
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": [
+1,
+6,
+82
+]
+},
+"663": {
+"behavior": 0,
+"bottom": [
+0,
+7,
+82
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": [
+1,
+7,
+82
+]
+},
+"664": {
+"behavior": 0,
+"bottom": [
+0,
+0,
+83
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": [
+1,
+0,
+83
+]
+},
+"665": {
+"behavior": 0,
+"bottom": [
+0,
+1,
+83
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": [
+1,
+1,
+83
+]
+},
+"666": {
+"behavior": 0,
+"bottom": [
+0,
+2,
+83
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": [
+1,
+2,
+83
+]
+},
+"667": {
+"behavior": 0,
+"bottom": [
+0,
+3,
+83
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": [
+1,
+3,
+83
+]
+},
+"668": {
+"behavior": 0,
+"bottom": [
+0,
+4,
+83
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": [
+1,
+4,
+83
+]
+},
+"669": {
+"behavior": 0,
+"bottom": [
+0,
+5,
+83
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": [
+1,
+5,
+83
+]
+},
+"670": {
+"behavior": 0,
+"bottom": [
+0,
+6,
+83
+],
+"collision": null,
+"elevation": null,
+"layer_type": 1,
+"top": [
+1,
+6,
+83
+]
+},
+"671": {
+"behavior": 128,
+"bottom": [
+0,
+7,
+83
+],
+"collision": null,
+"elevation": null,
+"layer_type": 1,
+"top": [
+1,
+7,
+83
+]
+},
+"672": {
+"behavior": 0,
+"bottom": [
+0,
+0,
+84
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+0,
+84
+]
+},
+"673": {
+"behavior": 107,
+"bottom": [
+0,
+1,
+84
+],
+"collision": 0,
+"elevation": 4,
+"layer_type": 0,
+"top": null
+},
+"674": {
+"behavior": 0,
+"bottom": [
+0,
+2,
+84
+],
+"collision": null,
+"elevation": null,
+"layer_type": 1,
+"top": [
+1,
+2,
+84
+]
+},
+"675": {
+"behavior": 107,
+"bottom": [
+0,
+3,
+84
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": null
+},
+"676": {
+"behavior": 0,
+"bottom": [
+0,
+4,
+84
+],
+"collision": null,
+"elevation": null,
+"layer_type": 1,
+"top": [
+1,
+4,
+84
+]
+},
+"677": {
+"behavior": 107,
+"bottom": [
+0,
+5,
+84
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": null
+},
+"678": {
+"behavior": 0,
+"bottom": [
+0,
+6,
+84
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 0,
+"top": [
+1,
+6,
+84
+]
+},
+"679": {
+"behavior": 0,
+"bottom": [
+0,
+7,
+84
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": [
+1,
+7,
+84
+]
+},
+"680": {
+"behavior": 0,
+"bottom": [
+0,
+0,
+85
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 1,
+"top": [
+1,
+0,
+85
+]
+},
+"681": {
+"behavior": 0,
+"bottom": [
+0,
+1,
+85
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"682": {
+"behavior": 0,
+"bottom": [
+0,
+2,
+85
+],
+"collision": null,
+"elevation": null,
+"layer_type": 1,
+"top": [
+1,
+2,
+85
+]
+},
+"683": {
+"behavior": 0,
+"bottom": [
+0,
+3,
+85
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": null
+},
+"684": {
+"behavior": 0,
+"bottom": [
+0,
+4,
+85
+],
+"collision": null,
+"elevation": null,
+"layer_type": 1,
+"top": [
+1,
+4,
+85
+]
+},
+"685": {
+"behavior": 0,
+"bottom": [
+0,
+5,
+85
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": null
+},
+"686": {
+"behavior": 0,
+"bottom": [
+0,
+6,
+85
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": null
+},
+"687": {
+"behavior": 128,
+"bottom": [
+0,
+7,
+85
+],
+"collision": null,
+"elevation": null,
+"layer_type": 1,
+"top": [
+1,
+7,
+85
+]
+},
+"688": {
+"behavior": 0,
+"bottom": [
+0,
+0,
+86
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+0,
+86
+]
+},
+"689": {
+"behavior": 0,
+"bottom": [
+0,
+1,
+86
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": null
+},
+"690": {
+"behavior": 0,
+"bottom": [
+0,
+2,
+86
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+2,
+86
+]
+},
+"691": {
+"behavior": 0,
+"bottom": [
+0,
+3,
+86
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": null
+},
+"692": {
+"behavior": 0,
+"bottom": [
+0,
+4,
+86
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": null
+},
+"693": {
+"behavior": 0,
+"bottom": [
+0,
+5,
+86
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": null
+},
+"694": {
+"behavior": 0,
+"bottom": [
+0,
+6,
+86
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 1,
+"top": [
+1,
+6,
+86
+]
+},
+"695": {
+"behavior": 0,
+"bottom": [
+0,
+7,
+86
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": [
+1,
+7,
+86
+]
+},
+"696": {
+"behavior": 0,
+"bottom": [
+0,
+0,
+87
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+0,
+87
+]
+},
+"697": {
+"behavior": 96,
+"bottom": [
+0,
+1,
+87
+],
+"collision": 0,
+"elevation": 0,
+"layer_type": 0,
+"top": null
+},
+"698": {
+"behavior": 0,
+"bottom": [
+0,
+2,
+87
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+2,
+87
+]
+},
+"699": {
+"behavior": 0,
+"bottom": [
+0,
+3,
+87
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": null
+},
+"7": {
+"behavior": 101,
+"bottom": [
+0,
+7,
+0
+],
+"collision": 0,
+"elevation": 0,
+"layer_type": 0,
+"top": null
+},
+"700": {
+"behavior": 96,
+"bottom": [
+0,
+4,
+87
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 1,
+"top": null
+},
+"701": {
+"behavior": 0,
+"bottom": [
+0,
+5,
+87
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": null
+},
+"702": {
+"behavior": 0,
+"bottom": [
+0,
+6,
+87
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": null
+},
+"703": {
+"behavior": 0,
+"bottom": [
+0,
+7,
+87
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"704": {
+"behavior": 0,
+"bottom": [
+0,
+0,
+88
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 1,
+"top": [
+1,
+0,
+88
+]
+},
+"705": {
+"behavior": 0,
+"bottom": [
+0,
+1,
+88
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"706": {
+"behavior": 0,
+"bottom": [
+0,
+2,
+88
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 1,
+"top": [
+1,
+2,
+88
+]
+},
+"707": {
+"behavior": 0,
+"bottom": [
+0,
+3,
+88
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"708": {
+"behavior": 0,
+"bottom": [
+0,
+4,
+88
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"709": {
+"behavior": 0,
+"bottom": [
+0,
+5,
+88
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 0,
+"top": null
+},
+"710": {
+"behavior": 0,
+"bottom": [
+0,
+6,
+88
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": null
+},
+"711": {
+"behavior": 0,
+"bottom": [
+0,
+7,
+88
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": null
+},
+"712": {
+"behavior": 0,
+"bottom": [
+0,
+0,
+89
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 1,
+"top": [
+1,
+0,
+89
+]
+},
+"713": {
+"behavior": 0,
+"bottom": [
+0,
+1,
+89
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 1,
+"top": [
+1,
+1,
+89
+]
+},
+"714": {
+"behavior": 0,
+"bottom": [
+0,
+2,
+89
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 1,
+"top": [
+1,
+2,
+89
+]
+},
+"715": {
+"behavior": 0,
+"bottom": [
+0,
+3,
+89
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 1,
+"top": [
+1,
+3,
+89
+]
+},
+"716": {
+"behavior": 0,
+"bottom": [
+0,
+4,
+89
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 1,
+"top": [
+1,
+4,
+89
+]
+},
+"717": {
+"behavior": 0,
+"bottom": [
+0,
+5,
+89
+],
+"collision": 0,
+"elevation": 0,
+"layer_type": 0,
+"top": [
+1,
+5,
+89
+]
+},
+"718": {
+"behavior": 0,
+"bottom": [
+0,
+6,
+89
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": [
+1,
+6,
+89
+]
+},
+"719": {
+"behavior": 0,
+"bottom": [
+0,
+7,
+89
+],
+"collision": 0,
+"elevation": 0,
+"layer_type": 0,
+"top": [
+1,
+7,
+89
+]
+},
+"720": {
+"behavior": 0,
+"bottom": [
+0,
+0,
+90
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 1,
+"top": [
+1,
+0,
+90
+]
+},
+"721": {
+"behavior": 0,
+"bottom": [
+0,
+1,
+90
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 1,
+"top": [
+1,
+1,
+90
+]
+},
+"722": {
+"behavior": 0,
+"bottom": [
+0,
+2,
+90
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 1,
+"top": [
+1,
+2,
+90
+]
+},
+"723": {
+"behavior": 0,
+"bottom": [
+0,
+3,
+90
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 1,
+"top": [
+1,
+3,
+90
+]
+},
+"724": {
+"behavior": 0,
+"bottom": [
+0,
+4,
+90
+],
+"collision": 0,
+"elevation": 3,
+"layer_type": 1,
+"top": [
+1,
+4,
+90
+]
+},
+"725": {
+"behavior": 128,
+"bottom": [
+0,
+5,
+90
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+5,
+90
+]
+},
+"726": {
+"behavior": 128,
+"bottom": [
+0,
+6,
+90
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+6,
+90
+]
+},
+"727": {
+"behavior": 128,
+"bottom": [
+0,
+7,
+90
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+7,
+90
+]
+},
+"728": {
+"behavior": 0,
+"bottom": [
+0,
+0,
+91
+],
+"collision": 0,
+"elevation": 0,
+"layer_type": 0,
+"top": [
+1,
+0,
+91
+]
+},
+"729": {
+"behavior": 0,
+"bottom": [
+0,
+1,
+91
+],
+"collision": 0,
+"elevation": 0,
+"layer_type": 0,
+"top": [
+1,
+1,
+91
+]
+},
+"730": {
+"behavior": 0,
+"bottom": [
+0,
+2,
+91
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+2,
+91
+]
+},
+"731": {
+"behavior": 0,
+"bottom": [
+0,
+3,
+91
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+3,
+91
+]
+},
+"732": {
+"behavior": 0,
+"bottom": [
+0,
+4,
+91
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": null
+},
+"733": {
+"behavior": 0,
+"bottom": [
+0,
+5,
+91
+],
+"collision": null,
+"elevation": null,
+"layer_type": 1,
+"top": [
+1,
+5,
+91
+]
+},
+"734": {
+"behavior": 0,
+"bottom": [
+0,
+6,
+91
+],
+"collision": null,
+"elevation": null,
+"layer_type": 1,
+"top": [
+1,
+6,
+91
+]
+},
+"735": {
+"behavior": 0,
+"bottom": [
+0,
+7,
+91
+],
+"collision": null,
+"elevation": null,
+"layer_type": 1,
+"top": [
+1,
+7,
+91
+]
+},
+"736": {
+"behavior": 128,
+"bottom": [
+0,
+0,
+92
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+0,
+92
+]
+},
+"737": {
+"behavior": 128,
+"bottom": [
+0,
+1,
+92
+],
+"collision": null,
+"elevation": null,
+"layer_type": 1,
+"top": [
+1,
+1,
+92
+]
+},
+"738": {
+"behavior": 231,
+"bottom": [
+0,
+2,
+92
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+2,
+92
+]
+},
+"739": {
+"behavior": 232,
+"bottom": [
+0,
+3,
+92
+],
+"collision": 1,
+"elevation": 0,
+"layer_type": 1,
+"top": [
+1,
+3,
+92
+]
+},
+"740": {
+"behavior": 0,
+"bottom": [
+0,
+4,
+92
+],
+"collision": null,
+"elevation": null,
+"layer_type": 0,
+"top": null
+},
+"741": {
+"behavior": 0,
+"bottom": [
+0,
+5,
+92
+],
+"collision": null,
+"elevation": null,
+"layer_type": 1,
+"top": [
+1,
+5,
+92
+]
+},
+"742": {
+"behavior": 0,
+"bottom": [
+0,
+6,
+92
+],
+"collision": null,
+"elevation": null,
+"layer_type": 1,
+"top": [
+1,
+6,
+92
+]
+},
+"743": {
+"behavior": 0,
+"bottom": [
+0,
+7,
+92
+],
+"collision": null,
+"elevation": null,
+"layer_type": 1,
+"top": [
+1,
+7,
+92
+]
+}
+},
+"name": "building_pokemon_center",
+"primary": "building",
+"res_dir": "res://graphics/tilesets/pokeemerald/building_pokemon_center",
+"secondary": "pokemon_center",
+"skipped_anims": [
+"QueueAnimTiles_Lavaridge_Steam",
+"QueueAnimTiles_Pacifidlog_LogBridges",
+"QueueAnimTiles_Underwater_Seaweed",
+"QueueAnimTiles_Pacifidlog_WaterCurrents",
+"QueueAnimTiles_Mauville_Flowers",
+"QueueAnimTiles_Rustboro_WindyWater",
+"QueueAnimTiles_EverGrande_Flowers",
+"QueueAnimTiles_SootopolisGym_Waterfalls"
+],
+"sources": {
+"anim_bottom": 2,
+"anim_top": 3,
+"bottom": 0,
+"top": 1
+},
+"tileset": "res://data/tilesets/pokeemerald_building_pokemon_center.tres"
+}

@@ -9,7 +9,9 @@ script Lab_Aide {
         msgbox("OPENING_AIDE_GO_OLDALE")
     } elif (!flag(FLAG_ADVENTURE_STARTED)) {
         msgbox("OPENING_AIDE_GIVE_BALLS")
+        playfanfare(ME_ITEM)
         giveitem(ITEM_POKE_BALL, 5)
+        waitfanfare
         setflag(FLAG_ADVENTURE_STARTED)
         msgbox("OPENING_AIDE_BALLS_ON_SALE")
     } else {
@@ -63,7 +65,9 @@ script Lab_ChooseStarter {
             givemon(SPECIES_OSHAWOTT, 5)
             removeobject(4)
     }
+    playfanfare(ME_POKEGET)
     msgbox("OPENING_GOT_STARTER")
+    waitfanfare
     setflag(FLAG_RECEIVED_STARTER)
     msgbox("OPENING_AIDE_AFTER_STARTER")
     release

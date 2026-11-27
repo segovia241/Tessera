@@ -498,3 +498,7 @@ APP_MARTS_BADGES,Badges,Medallas
 APP_MARTS_ALWAYS,Always,Siempre
 APP_MARTS_ADD_ITEM,Add item,Añadir objeto
 APP_MARTS_REMOVE_ITEM,Remove item,Quitar objeto
+APP_MAP_RESPAWN_X,Respawn point X,Punto de regreso X
+APP_MAP_RESPAWN_Y,Respawn point Y,Punto de regreso Y
+APP_MAP_RESPAWN_FACING,Respawn facing,Orientación al regresar
+APP_MAP_RESPAWN_FACING_KEEP,As the player was,Como estaba el jugador

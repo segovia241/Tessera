@@ -32,6 +32,8 @@ const FADE_STEPS: int = 16
 @export var pokemon_species: String = "Cinccino"
 ## The map New Game ends on (the player where that map places it).
 @export_file("*.tscn") var start_map: String = "res://maps/inside_of_truck.tscn"
+## The introduction's music (B2W2's `SEQ_BGM_STARTING2` in the template), faded out at the end.
+@export_file("*.ogg") var music_path: String = "res://assets/audio/music/starting2.ogg"
 ## Rosa's sheets for a girl: each of the player's sheets with `boy_sheet` in its file name gets
 ## `girl_sheet` instead (`TBw2PlayerLook`).
 @export var boy_sheet: String = "nate"
@@ -82,6 +84,10 @@ func _on_screen(stage_point: Vector2) -> Vector2:
 func run() -> void:
 	var tree: SceneTree = get_tree()
 	await _frames(1)
+	if ResourceLoader.exists(music_path):
+		var stream: AudioStream = load(music_path) as AudioStream
+		if stream != null:
+			TMapMusic.play(tree, stream)
 	await _fade(&"_black", 1.0, 0.0, FADE_STEP_FRAMES)
 	await _frames(90)
 	await _talk(&"BW2_INTRO_HI_THERE")
@@ -103,6 +109,7 @@ func run() -> void:
 	await _talk(&"BW2_INTRO_JOURNEY")
 	await _fade(&"_professor_alpha", 1.0, 0.0, 1)
 	await _fade(&"_black", 0.0, 1.0, 6)
+	TMapMusic.stop()
 	start_game(tree)
 
 

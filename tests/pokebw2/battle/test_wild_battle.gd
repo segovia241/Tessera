@@ -43,6 +43,7 @@ func run() -> void:
 	await _test_trainer_won()
 	await _test_field_ran()
 	await _test_field_blackout()
+	await _test_field_can_lose()
 	for i: int in 10:
 		await process_frame
 	check_eq(TShowdownEngine.open_battles(), 0, "no simulator battle is left open")
@@ -592,6 +593,23 @@ func _test_field_ran() -> void:
 	check(_has_text(battle.messages, "Got away safely!"), "ran: the message")
 	check(battle.environment == "water", "ran: the water environment")
 	check(not battle.session.has_thread(), "ran: thread closed")
+
+
+func _test_field_can_lose() -> void:
+	var weak: TPokemon = _pokemon("Snivy", 2)
+	weak.hp = 1
+	_new_party([weak])
+	var bag: TBag = TBag.current()
+	bag.set_money(1000)
+	TBw2WildBattle.next_can_lose = true
+	TMapTravel.change_scenes = false
+	var battle: TBw2WildBattle = _field_battle([_tackler(100)], _drive_fight)
+	check(not TBw2WildBattle.next_can_lose and bool(battle.context.get("can_lose", false)), "can lose: battlecanlose applies to the next battle only")
+	var outcome: StringName = await _await_outcome(battle)
+	TMapTravel.change_scenes = true
+	check_eq(outcome, TBw2WildBattle.LOST, "can lose: lost, not blacked out")
+	check(bag.money == 1000 and weak.hp == weak.max_hp(), "can lose: no money lost, the party healed")
+	check(_has_text(battle.messages, "%s lost the battle..." % battle.player_name()), "can lose: the message")
 
 
 func _test_field_blackout() -> void:

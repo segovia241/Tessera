@@ -5,7 +5,8 @@ const CHARACTERS_DIR: String = "assets/bw2/characters"
 const ATLASES: Array[String] = ["bottom.png", "top.png", "anim_bottom.png", "anim_top.png"]
 const TILESET_OUT: String = "tilesets/emerald_%s.tres"
 const MAPS: Array[String] = ["LittlerootTown", "PetalburgCity", "Route102", "Route104", "Route101", "OldaleTown", "InsideOfTruck",
-	"LittlerootTown_BrendansHouse_1F", "LittlerootTown_BrendansHouse_2F", "LittlerootTown_ProfessorBirchsLab", "OldaleTown_Mart"]
+	"LittlerootTown_BrendansHouse_1F", "LittlerootTown_BrendansHouse_2F", "LittlerootTown_ProfessorBirchsLab", "OldaleTown_Mart",
+	"OldaleTown_PokemonCenter_1F"]
 const SIDES: Dictionary = {"up": TDir.UP, "down": TDir.DOWN, "left": TDir.LEFT, "right": TDir.RIGHT}
 const COLLISION_OUT: String = "tilesets/collision_tiles.tres"
 const MAPS_OUT: String = "maps"

@@ -1,4 +1,6 @@
 extends SceneTree
+## A character placed here replaces the one the converter put on the same cell (with no script).
+##
 ## Wires the opening's Emerald maps after `tools/demo/make_emerald_map2d.gd` converted them, in a
 ## project made from the Pokémon template (paths are the project's):
 ## godot --headless --path <project> -s res://tools/build_opening_maps.gd
@@ -15,6 +17,21 @@ const TRIGGER: String = "res://addons/tessera_runtime/script/nodes/tessera_scrip
 const SCRIPTS: String = "res://addons/tessera_runtime/script/nodes/tessera_map_scripts.gd"
 const BW2_PROPERTIES: String = "res://addons/tessera_pokebw2/maps/t_bw2_map_properties.gd"
 const CHARACTERS: String = "res://assets/bw2/characters/"
+const MUSIC: String = "res://assets/audio/music/%s.ogg"
+## Each map's music (B2W2's, rendered by tools/pokebw2/import_music.py); the truck has none.
+const MAP_MUSIC: Dictionary[String, String] = {
+	"littleroot_town": "t_01", "littleroot_town_brendans_house_1f": "t_01", "littleroot_town_brendans_house_2f": "t_01",
+	"littleroot_town_professor_birchs_lab": "labo", "route_101": "r_a", "oldale_town": "t_02", "oldale_town_mart": "t_02",
+	"oldale_town_pokemon_center_1f": "pokecen",
+}
+const MACHINE: String = "res://addons/tessera_pokebw2/center/t_bw2_heal_machine.gd"
+const MONITOR: String = "res://addons/tessera_pokebw2/center/t_bw2_heal_monitor.gd"
+## Respawn points (cell, facing): the player's bed upstairs (Emerald's heal location of the house),
+## the cell in front of the Pokémon Center's counter.
+const RESPAWNS: Dictionary[String, Array] = {
+	"littleroot_town_brendans_house_2f": [Vector2i(4, 2), TDir.DOWN],
+	"oldale_town_pokemon_center_1f": [Vector2i(7, 4), TDir.UP],
+}
 
 
 func _init() -> void:
@@ -26,6 +43,7 @@ func _init() -> void:
 	_route_101()
 	_oldale()
 	_mart()
+	_pokemon_center()
 	quit()
 
 
@@ -35,6 +53,13 @@ func _open(map_name: String) -> TesseraMap:
 
 func _save(map: TesseraMap, map_name: String) -> void:
 	_set_scripts(map, "res://maps/%s.pks" % map_name)
+	_bw2_properties(map)
+	if RESPAWNS.has(map_name):
+		map.properties.set("respawn_x", (RESPAWNS[map_name][0] as Vector2i).x)
+		map.properties.set("respawn_y", (RESPAWNS[map_name][0] as Vector2i).y)
+		map.properties.set("respawn_facing", RESPAWNS[map_name][1])
+	if MAP_MUSIC.has(map_name) and ResourceLoader.exists(MUSIC % MAP_MUSIC[map_name]):
+		map.get_properties().music = load(MUSIC % MAP_MUSIC[map_name]) as AudioStream
 	for node: Node in map.find_children("*", "", true, false):
 		node.owner = map
 	var packed: PackedScene = PackedScene.new()
@@ -71,6 +96,10 @@ func _arrival(map: TesseraMap, node_name: String, cell: Vector2i, facing: int) -
 
 func _actor(map: TesseraMap, node_name: String, cell: Vector2i, sheet: String, label: String, local_id: int, flag: String = "",
 		facing: int = TDir.DOWN, solid: bool = true) -> TesseraActor:
+	for other: Node in map.get_children():
+		if other is TesseraActor and not other is TesseraPlayer and (other as Node2D).position == feet(cell):
+			map.remove_child(other)
+			other.free()
 	var actor: TesseraActor = (load(ACTOR) as GDScript).new() as TesseraActor
 	actor.name = node_name
 	actor.position = feet(cell)
@@ -171,22 +200,49 @@ func _lab() -> void:
 	_save(map, "littleroot_town_professor_birchs_lab")
 
 
-func _route_101() -> void:
-	var map: TesseraMap = _open("route_101")
+## Gives the map the Pokémon module's properties (respawn point, wild table...) keeping the rest.
+func _bw2_properties(map: TesseraMap) -> void:
 	var old: TMapProperties = map.get_properties()
+	if old.get_script() == load(BW2_PROPERTIES):
+		return
 	var props: TMapProperties = (load(BW2_PROPERTIES) as GDScript).new() as TMapProperties
 	for property: Dictionary in old.get_property_list():
 		if int(property.get("usage", 0)) & PROPERTY_USAGE_STORAGE != 0 and str(property.name) != "script":
 			props.set(property.name, old.get(property.name))
-	props.set("encounter_table", &"route_101")
 	map.properties = props
+
+
+func _route_101() -> void:
+	var map: TesseraMap = _open("route_101")
+	_bw2_properties(map)
+	map.properties.set("encounter_table", &"route_101")
 	_save(map, "route_101")
 
 
 func _oldale() -> void:
 	var map: TesseraMap = _open("oldale_town")
 	_link(map, "warp_3", "oldale_town_mart", "warp_0", TDir.UP)
+	_link(map, "warp_2", "oldale_town_pokemon_center_1f", "warp_0", TDir.UP)
 	_save(map, "oldale_town")
+
+
+func _pokemon_center() -> void:
+	var map: TesseraMap = _open("oldale_town_pokemon_center_1f")
+	_link(map, "warp_0", "oldale_town", "warp_2", TDir.DOWN)
+	_link(map, "warp_1", "oldale_town", "warp_2", TDir.DOWN)
+	_actor(map, "Nurse", Vector2i(7, 2), CHARACTERS + "nurse.png", "PokemonCenter_Nurse", 1, "", TDir.DOWN)
+	var machine: Node2D = (load(MACHINE) as GDScript).new() as Node2D
+	machine.name = "HealMachine"
+	machine.position = Vector2(93, 36)
+	machine.set("first_ball", Vector2.ZERO)
+	map.add_child(machine)
+	var monitor: Node2D = (load(MONITOR) as GDScript).new() as Node2D
+	monitor.name = "HealMonitor"
+	monitor.position = Vector2(120, 12)
+	monitor.set("cells", Vector2i(2, 1))
+	map.add_child(monitor)
+	map.get_properties().show_place_name = false
+	_save(map, "oldale_town_pokemon_center_1f")
 
 
 func _mart() -> void:

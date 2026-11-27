@@ -62,6 +62,17 @@ static var season: Season = Season.SPRING
 @export var season_encounter_tables: Array[StringName] = []
 ## Season variants of the tileset textures: texture path to [spring, summer, autumn, winter].
 @export var season_textures: Dictionary = {}
+## The map's respawn point: the cell (x, y; -1 when the map has none) and the way the player faces
+## where a black-out (or `setrespawn` naming this map) brings them, as the player's bed or the cell in
+## front of a Pokémon Center's counter (`TBw2HealPoint`).
+@export var respawn_x: int = -1
+@export var respawn_y: int = -1
+@export_enum("None:0", "Down:1", "Up:2", "Left:3", "Right:4") var respawn_facing: int = TDir.DOWN
+
+
+## The respawn cell, or (-1, -1).
+func respawn_cell() -> Vector2i:
+	return Vector2i(respawn_x, respawn_y) if respawn_x >= 0 and respawn_y >= 0 else Vector2i(-1, -1)
 
 @export_group("Water")
 ## Map reached by diving here. Empty: no diving.

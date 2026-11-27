@@ -8,6 +8,7 @@ mapscripts InsideOfTruck_MapScripts {
         VAR_LITTLEROOT_INTRO_STATE, 0 {
             lockall
             setflag(FLAG_HIDE_LITTLEROOT_TOWN_MOM_OUTSIDE)
+            setrespawn(MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F)
             executetrucksequence
             setvar(VAR_LITTLEROOT_INTRO_STATE, 1)
             releaseall

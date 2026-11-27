@@ -2,25 +2,26 @@
 
 [ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_map.gd" id="1_ilmic"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/maps/t_map_connection.gd" id="2_7tx6b"]
-[ext_resource type="Script" path="res://addons/tessera_runtime/maps/t_map_properties.gd" id="3_1hdok"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/maps/t_bw2_map_properties.gd" id="3_7tx6b"]
 [ext_resource type="TileSet" path="res://tilesets/emerald_general_inside_of_truck.tres" id="4_ibosa"]
 [ext_resource type="TileSet" path="res://tilesets/collision_tiles.tres" id="5_6wwaa"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_player.gd" id="6_dxnyk"]
 [ext_resource type="Texture2D" path="res://assets/bw2/characters/nate.png" id="7_rb5ta"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_actor.gd" id="8_4ohqk"]
-[ext_resource type="Texture2D" path="res://assets/emerald/objects/moving_box.png" id="9_7tx6b"]
+[ext_resource type="Texture2D" path="res://assets/emerald/objects/moving_box.png" id="9_1hdok"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_warp.gd" id="10_0mkka"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/input/tessera_touch_pad.gd" id="11_vq4pr"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_network.gd" id="12_jbkx2"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/ui/tessera_name_tags.gd" id="13_280j6"]
-[ext_resource type="Script" path="res://addons/tessera_runtime/script/nodes/tessera_map_scripts.gd" id="14_1hdok"]
+[ext_resource type="Script" path="res://addons/tessera_runtime/script/nodes/tessera_map_scripts.gd" id="14_ibosa"]
 
-[sub_resource type="Resource" id="Resource_7pw4a"]
-script = ExtResource("3_1hdok")
+[sub_resource type="Resource" id="Resource_6wwaa"]
+script = ExtResource("3_7tx6b")
+evolution_flags = PackedStringArray()
 show_place_name = false
 kind = 1
 
-[sub_resource type="Image" id="Image_ibosa"]
+[sub_resource type="Image" id="Image_dxnyk"]
 data = {
 "data": PackedByteArray("AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/w=="),
 "format": "RGBA8",
@@ -30,15 +31,15 @@ data = {
 }
 
 [sub_resource type="ImageTexture" id="ImageTexture_ok36u"]
-image = SubResource("Image_ibosa")
+image = SubResource("Image_dxnyk")
 
-[node name="InsideOfTruck" type="Node2D" unique_id=1596123026]
+[node name="InsideOfTruck" type="Node2D" unique_id=236803914]
 script = ExtResource("1_ilmic")
-properties = SubResource("Resource_7pw4a")
+properties = SubResource("Resource_6wwaa")
 camera_zoom = 2
 camera_margin = 12
 
-[node name="Border" type="Sprite2D" parent="." unique_id=22819587]
+[node name="Border" type="Sprite2D" parent="." unique_id=2132899115]
 z_index = -1
 texture_repeat = 2
 position = Vector2(-192, -192)
@@ -47,103 +48,103 @@ centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 464, 464)
 
-[node name="Ground" type="TileMapLayer" parent="." unique_id=304023319]
+[node name="Ground" type="TileMapLayer" parent="." unique_id=1201011308]
 tile_map_data = PackedByteArray("AAAAAAAAAAABAEAAAAABAAAAAAACAEAAAAACAAAAAAADAEAAAAADAAAAAAAEAEAAAAAEAAAAAAAFAEAAAAAAAAEAAAABAEEAAAABAAEAAAACAEEAAAACAAEAAAADAEEAAAADAAEAAAAEAEEAAAAEAAEAAAAAAEEAAAAAAAIAAAABAEIAAAABAAIAAAACAEIAAAACAAIAAAADAEIAAAADAAIAAAAEAEIAAAAEAAIAAAAAAEIAAAAAAAMAAAABAEMAAAABAAMAAAACAEMAAAACAAMAAAADAEMAAAADAAMAAAAEAEMAAAAEAAMAAAAAAEMAAAAAAAQAAAABAEQAAAABAAQAAAACAEQAAAACAAQAAAADAEQAAAADAAQAAAAEAEQAAAAEAAQAAAAAAEQAAAA=")
 tile_set = ExtResource("4_ibosa")
 
-[node name="Cover" type="TileMapLayer" parent="." unique_id=1634094068]
+[node name="Cover" type="TileMapLayer" parent="." unique_id=1492686313]
 tile_set = ExtResource("4_ibosa")
 
-[node name="Over" type="TileMapLayer" parent="." unique_id=497132990]
+[node name="Over" type="TileMapLayer" parent="." unique_id=2042563350]
 z_index = 1
 tile_map_data = PackedByteArray("AAABAAIAAQACAEIAAAACAAIAAQADAEIAAAADAAMAAQAEAEMAAAA=")
 tile_set = ExtResource("4_ibosa")
 
-[node name="Collision" type="TileMapLayer" parent="." unique_id=2076032721]
+[node name="Collision" type="TileMapLayer" parent="." unique_id=84650240]
 tile_map_data = PackedByteArray("AAAAAAAAAAAAAAEAAAABAAAAAAAAAAEAAAACAAAAAAAAAAEAAAADAAAAAAAAAAEAAAAEAAAAAAAAAAEAAAAAAAEAAAAAAAEAAAABAAEAAAADAAAAAAACAAEAAAADAAAAAAADAAEAAAADAAAAAAAEAAEAAAAAAAAAAAAAAAIAAAAAAAEAAAABAAIAAAADAAAAAAACAAIAAAADAAAAAAADAAIAAAADAAAAAAAEAAIAAAAAAAAAAAAAAAMAAAAAAAEAAAABAAMAAAAAAAEAAAACAAMAAAAAAAEAAAADAAMAAAADAAAAAAAEAAMAAAAAAAAAAAAAAAQAAAAAAAEAAAABAAQAAAAAAAEAAAACAAQAAAAAAAEAAAADAAQAAAAAAAEAAAAEAAQAAAAAAAEAAAA=")
 tile_set = ExtResource("5_6wwaa")
 
-[node name="Player" type="Node2D" parent="." unique_id=557661654]
+[node name="Player" type="Node2D" parent="." unique_id=1937627330]
 position = Vector2(56, 48)
 script = ExtResource("6_dxnyk")
 sheet = ExtResource("7_rb5ta")
 facing = 4
 
-[node name="MovingBox" type="Node2D" parent="." unique_id=1213361313]
+[node name="MovingBox" type="Node2D" parent="." unique_id=582957419]
 position = Vector2(8, 16)
 script = ExtResource("8_4ohqk")
-sheet = ExtResource("9_7tx6b")
+sheet = ExtResource("9_1hdok")
 turns_to_talker = false
 walk_area = Vector2i(0, 0)
 
-[node name="MovingBox2" type="Node2D" parent="." unique_id=277409820]
+[node name="MovingBox2" type="Node2D" parent="." unique_id=1788610663]
 position = Vector2(8, 64)
 script = ExtResource("8_4ohqk")
-sheet = ExtResource("9_7tx6b")
+sheet = ExtResource("9_1hdok")
 turns_to_talker = false
 walk_area = Vector2i(0, 0)
 
-[node name="MovingBox3" type="Node2D" parent="." unique_id=15652131]
+[node name="MovingBox3" type="Node2D" parent="." unique_id=232378921]
 position = Vector2(40, 64)
 script = ExtResource("8_4ohqk")
-sheet = ExtResource("9_7tx6b")
+sheet = ExtResource("9_1hdok")
 turns_to_talker = false
 walk_area = Vector2i(0, 0)
 
-[node name="Sign1" type="Node2D" parent="." unique_id=1764962359]
+[node name="Sign1" type="Node2D" parent="." unique_id=1042525357]
 position = Vector2(24, 16)
 script = ExtResource("8_4ohqk")
 solid = false
 turns_to_talker = false
 
-[node name="Sign2" type="Node2D" parent="." unique_id=9536367]
+[node name="Sign2" type="Node2D" parent="." unique_id=1543213115]
 position = Vector2(56, 80)
 script = ExtResource("8_4ohqk")
 solid = false
 turns_to_talker = false
 
-[node name="Sign3" type="Node2D" parent="." unique_id=743108186]
+[node name="Sign3" type="Node2D" parent="." unique_id=1576835628]
 position = Vector2(40, 64)
 script = ExtResource("8_4ohqk")
 solid = false
 turns_to_talker = false
 
-[node name="Sign4" type="Node2D" parent="." unique_id=1873882108]
+[node name="Sign4" type="Node2D" parent="." unique_id=1514438919]
 position = Vector2(8, 32)
 script = ExtResource("8_4ohqk")
 solid = false
 turns_to_talker = false
 
-[node name="Sign5" type="Node2D" parent="." unique_id=1389097891]
+[node name="Sign5" type="Node2D" parent="." unique_id=1032692398]
 position = Vector2(8, 48)
 script = ExtResource("8_4ohqk")
 solid = false
 turns_to_talker = false
 
-[node name="warp_0" type="Node2D" parent="." unique_id=1710371176]
+[node name="warp_0" type="Node2D" parent="." unique_id=169435352]
 position = Vector2(72, 24)
 script = ExtResource("10_0mkka")
 target_map = "res://maps/littleroot_town.tscn"
 target_warp = &"TruckExit"
 arrival_facing = 4
 
-[node name="warp_1" type="Node2D" parent="." unique_id=1313294391]
+[node name="warp_1" type="Node2D" parent="." unique_id=1205331997]
 position = Vector2(72, 40)
 script = ExtResource("10_0mkka")
 target_map = "res://maps/littleroot_town.tscn"
 target_warp = &"TruckExit"
 arrival_facing = 4
 
-[node name="warp_2" type="Node2D" parent="." unique_id=912089837]
+[node name="warp_2" type="Node2D" parent="." unique_id=1088019731]
 position = Vector2(72, 56)
 script = ExtResource("10_0mkka")
 target_map = "res://maps/littleroot_town.tscn"
 target_warp = &"TruckExit"
 arrival_facing = 4
 
-[node name="UI" type="CanvasLayer" parent="." unique_id=1905121014]
+[node name="UI" type="CanvasLayer" parent="." unique_id=1967757429]
 
-[node name="TouchPad" type="Control" parent="UI" unique_id=1819467260]
+[node name="TouchPad" type="Control" parent="UI" unique_id=271782820]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -152,14 +153,14 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("11_vq4pr")
 
-[node name="Network" type="Node" parent="." unique_id=967990933]
+[node name="Network" type="Node" parent="." unique_id=1489038297]
 process_physics_priority = -1
 script = ExtResource("12_jbkx2")
-shared_maps = PackedStringArray("res://maps/littleroot_town.tscn", "res://maps/petalburg_city.tscn", "res://maps/route_102.tscn", "res://maps/route_104.tscn", "res://maps/route_101.tscn", "res://maps/oldale_town.tscn", "res://maps/littleroot_town_brendans_house_1f.tscn", "res://maps/littleroot_town_brendans_house_2f.tscn", "res://maps/littleroot_town_professor_birchs_lab.tscn", "res://maps/oldale_town_mart.tscn")
+shared_maps = PackedStringArray("res://maps/littleroot_town.tscn", "res://maps/petalburg_city.tscn", "res://maps/route_102.tscn", "res://maps/route_104.tscn", "res://maps/route_101.tscn", "res://maps/oldale_town.tscn", "res://maps/littleroot_town_brendans_house_1f.tscn", "res://maps/littleroot_town_brendans_house_2f.tscn", "res://maps/littleroot_town_professor_birchs_lab.tscn", "res://maps/oldale_town_mart.tscn", "res://maps/oldale_town_pokemon_center_1f.tscn")
 
-[node name="NameTags" type="Node" parent="." unique_id=395188758]
+[node name="NameTags" type="Node" parent="." unique_id=301772000]
 script = ExtResource("13_280j6")
 
-[node name="Scripts" type="Node" parent="." unique_id=798337942]
-script = ExtResource("14_1hdok")
+[node name="Scripts" type="Node" parent="." unique_id=933786510]
+script = ExtResource("14_ibosa")
 script_file = "res://maps/inside_of_truck.pks"

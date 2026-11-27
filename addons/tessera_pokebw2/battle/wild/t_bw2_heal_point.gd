@@ -5,8 +5,13 @@ extends RefCounted
 ## (`TSave.state()`), so it is saved with the game: the text `pokebw2_heal_map` and the variables
 ## `pokebw2_heal_x`, `pokebw2_heal_y`, `pokebw2_heal_facing`.
 ##
-## Scripts: the special `HealPlayerParty` heals the party and records the player's place; the
-## command `setrespawn` only records it (its argument, a heal location of pokeemerald, is ignored).
+## The place is the map's respawn point (`TBw2MapProperties.respawn_x/_y/_facing`, set in the map
+## editor: the player's bed, a Pokémon Center's counter) when it has one, else where the player stands.
+##
+## Scripts: the special `HealPlayerParty` heals the party and records the place; `setrespawn` only
+## records it; `setrespawn(MAP_X)` records the respawn point of another map (read when the player is
+## taken there: the cell is kept as (-1, -1)); a pokeemerald heal location argument (HEAL_LOCATION_X)
+## counts as none.
 
 const MAP_TEXT: StringName = &"pokebw2_heal_map"
 const X_VAR: StringName = &"pokebw2_heal_x"
@@ -26,10 +31,35 @@ static func heal_player_party(ctx: TScriptContext) -> Variant:
 	return null
 
 
-static func set_respawn(ctx: TScriptContext, _args: PackedStringArray) -> Variant:
-	if ctx != null:
-		set_here(ctx.map, ctx.player())
+static func set_respawn(ctx: TScriptContext, args: PackedStringArray) -> Variant:
+	if ctx == null:
+		return null
+	var named: String = TScriptCommands.arg(args, 0)
+	if named.begins_with("MAP_") or named.begins_with("res://"):
+		var path: String = TScript.map_scene_path(named)
+		if path.is_empty():
+			ctx.fail("setrespawn: there is no map '%s'" % named)
+			return null
+		set_point(path, Vector2i(-1, -1), TDir.DOWN)
+		return null
+	set_here(ctx.map, ctx.player())
 	return null
+
+
+## The respawn point a map file sets (cell and facing), or a cell of (-1, -1).
+static func map_point(path: String) -> Array:
+	if not ResourceLoader.exists(path):
+		return [Vector2i(-1, -1), TDir.DOWN]
+	var packed: PackedScene = load(path) as PackedScene
+	var state: SceneState = packed.get_state() if packed != null else null
+	if state == null:
+		return [Vector2i(-1, -1), TDir.DOWN]
+	for i: int in state.get_node_property_count(0):
+		if state.get_node_property_name(0, i) == &"properties":
+			var props: TBw2MapProperties = state.get_node_property_value(0, i) as TBw2MapProperties
+			if props != null:
+				return [props.respawn_cell(), props.respawn_facing]
+	return [Vector2i(-1, -1), TDir.DOWN]
 
 
 ## Records the player's place on `map` (the first player when `player` is null).
@@ -39,6 +69,10 @@ static func set_here(map: TesseraMap, player: TesseraPlayer = null) -> bool:
 	var who: TesseraPlayer = player
 	if who == null and not map.get_players().is_empty():
 		who = map.get_players()[0]
+	var props: TBw2MapProperties = TBw2MapProperties.of(map)
+	if props != null and props.respawn_cell().x >= 0:
+		set_point(map.scene_path(), props.respawn_cell(), props.respawn_facing)
+		return true
 	if who == null or who.actor == null:
 		return false
 	set_point(map.scene_path(), who.actor.cell, who.actor.facing)

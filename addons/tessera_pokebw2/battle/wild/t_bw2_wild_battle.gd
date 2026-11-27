@@ -34,6 +34,7 @@ const WON: StringName = &"won"
 const RAN: StringName = &"ran"
 const CAUGHT: StringName = &"caught"
 const BLACKED_OUT: StringName = &"blacked_out"
+const LOST: StringName = &"lost"
 const TERRAIN_GRASS: StringName = &"grass"
 const TERRAIN_DARK_GRASS: StringName = &"dark_grass"
 const TERRAIN_WATER: StringName = &"water"
@@ -75,6 +76,11 @@ var prize: int = 0
 var outcome: StringName = &""
 ## The outcome of the last wild battle that ended (scripts read it after `dowildbattle`).
 static var last_outcome: StringName = &""
+## Set by the script command `battlecanlose`: the next battle may be lost without blacking out (an
+## event's battle, as B2W2's first rival battle): the party is healed and the player stays where the
+## battle was; the script reads the outcome (`trainerbattle_*` leave VAR_RESULT 0). Wild battles and
+## the rest black out to the respawn point.
+static var next_can_lose: bool = false
 ## Whether the simulator ran its warm-up battle on the main thread: its classes set up static data
 ## when first used, and the first battle of a run, started cold on its thread, stalled on them.
 static var _simulator_warm: bool = false
@@ -118,6 +124,10 @@ static func start(on_map: TesseraMap, by: TesseraActor, opponents: Array[TPokemo
 	if not _simulator_warm:
 		_simulator_warm = true
 		TShowdownEngine.warm_up()
+	if next_can_lose:
+		next_can_lose = false
+		battle_context = battle_context.duplicate()
+		battle_context["can_lose"] = true
 	var battle: TBw2WildBattle = TBw2WildBattle.new()
 	for member: TPokemon in TParty.current().members:
 		battle._levels_before[member] = member.level
@@ -652,7 +662,10 @@ func _after_battle() -> void:
 		TBw2WildEngine.OUTCOME_RAN:
 			await _leave(RAN)
 		TBw2WildEngine.OUTCOME_LOST:
-			await _black_out()
+			if bool(context.get("can_lose", false)):
+				await _lost_allowed()
+			else:
+				await _black_out()
 		_:
 			if is_trainer():
 				await _trainer_won()
@@ -776,11 +789,25 @@ func _black_out() -> void:
 	await _leave(BLACKED_OUT, false)
 
 
+## A battle that may be lost (`can_lose`): "X lost the battle", the party healed, back where it was.
+func _lost_allowed() -> void:
+	await _say(&"BW2_BATTLE_LOST_ALLOWED", {"player": player_name()})
+	TParty.current().heal_all()
+	TParty.current().changed.emit()
+	await _leave(LOST)
+
+
 ## Takes the player to the heal point (or back to the battle's place); true when the scene changed.
 func _warp_to_heal_point() -> bool:
 	var path: String = TBw2HealPoint.map_path()
 	var cell: Vector2i = TBw2HealPoint.cell()
 	var facing: int = TBw2HealPoint.facing()
+	if not path.is_empty() and cell.x < 0:
+		var point: Array = TBw2HealPoint.map_point(path)
+		cell = point[0]
+		facing = point[1]
+		if cell.x < 0:
+			path = ""
 	if path.is_empty() or not ResourceLoader.exists(path):
 		if map == null or not is_instance_valid(map) or player == null or player.actor == null:
 			return false

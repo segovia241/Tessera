@@ -653,3 +653,8 @@ OPENING_AIDE_GO_OLDALE,"OLDALE TOWN is north, past\nROUTE 101. Go take a look!",
 OPENING_AIDE_GIVE_BALLS,You went to OLDALE TOWN? Great!\pNow you're ready to catch POKéMON.\nTake these!,¿Has ido a PUEBLO ESCASO? ¡Genial!\pYa estás listo para atrapar POKéMON.\n¡Toma esto!
 OPENING_AIDE_BALLS_ON_SALE,From now on the POKé MART will\nsell you POKé BALLS too.,A partir de ahora la TIENDA POKéMON\ntambién te venderá POKé BALLS.
 OPENING_AIDE_GOOD_LUCK,Good luck on your journey!,¡Mucha suerte en tu viaje!
+BW2_BATTLE_LOST_ALLOWED,{player} lost the battle...,{player} ha perdido el combate...
+CENTER_NURSE_WELCOME,"Hello, and welcome to\nthe Pokémon Center.\pWe restore your tired Pokémon\nto full health.\pWould you like to rest your Pokémon?","Hola, te damos la bienvenida\nal Centro Pokémon.\pAquí curamos a tus Pokémon\ncansados.\p¿Quieres que descansen tus Pokémon?"
+CENTER_NURSE_TAKE,"OK, I'll take your Pokémon for\na few seconds.","Muy bien, me quedo con tus Pokémon\nunos segundos."
+CENTER_NURSE_DONE,Thank you for waiting.\pWe've restored your Pokémon\nto full health.,Gracias por esperar.\pTus Pokémon ya están\ncompletamente recuperados.
+CENTER_NURSE_BYE,We hope to see you again!,¡Esperamos volver a verte!

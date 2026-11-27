@@ -98,6 +98,10 @@ func map_property_fields() -> Array[Dictionary]:
 		{"key": "battle_background", "label": "APP_MAP_BATTLE_BACKGROUND", "type": &"name", "default": "", "group": group, "script": script},
 		{"key": "dive_map", "label": "APP_MAP_DIVE", "type": &"map", "default": "", "group": group, "script": script},
 		{"key": "emerge_map", "label": "APP_MAP_EMERGE", "type": &"map", "default": "", "group": group, "script": script},
+		{"key": "respawn_x", "label": "APP_MAP_RESPAWN_X", "type": &"int", "default": "-1", "min": -1, "max": 255, "group": group, "script": script},
+		{"key": "respawn_y", "label": "APP_MAP_RESPAWN_Y", "type": &"int", "default": "-1", "min": -1, "max": 255, "group": group, "script": script},
+		{"key": "respawn_facing", "label": "APP_MAP_RESPAWN_FACING", "type": &"enum", "default": "1", "group": group, "script": script,
+			"options": ["APP_MAP_RESPAWN_FACING_KEEP", "APP_EVENT_DOWN", "APP_EVENT_UP", "APP_EVENT_LEFT", "APP_EVENT_RIGHT"]},
 	]
 
 
