@@ -142,7 +142,90 @@ func _build_list() -> Control:
 	species_list.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	species_list.item_selected.connect(_choose_row)
 	box.add_child(species_list)
+	var bulk: Button = TUi.button("APP_SPECIES_ART_BULK", TTokens.SECONDARY_BUTTON, &"layers")
+	bulk.pressed.connect(open_bulk)
+	box.add_child(bulk)
 	return panel
+
+
+## The bulk import window: 1. make the folder to fill, 2. import a filled folder.
+func open_bulk() -> TDialog:
+	var dialog: TDialog = TDialog.new()
+	dialog.title = "APP_SPECIES_ART_BULK"
+	var make: Button = TUi.button("APP_SPECIES_ART_BULK_MAKE", TTokens.SECONDARY_BUTTON, &"folder")
+	make.pressed.connect(func() -> void:
+		_open_dir_picker(func(dir: String) -> void:
+			dialog.close()
+			make_bulk_folder(dir)))
+	dialog.content.add_child(make)
+	dialog.content.add_child(TUi.wrapped_label("APP_SPECIES_ART_BULK_MAKE_HINT", TTokens.CAPTION))
+	var import: Button = TUi.button("APP_SPECIES_ART_BULK_IMPORT", TTokens.PRIMARY_BUTTON, &"export")
+	import.pressed.connect(func() -> void:
+		_open_dir_picker(func(dir: String) -> void:
+			dialog.close()
+			ask_bulk_import(dir)))
+	dialog.content.add_child(import)
+	dialog.content.add_child(TUi.wrapped_label("APP_SPECIES_ART_BULK_IMPORT_HINT", TTokens.CAPTION))
+	dialog.open(self)
+	return dialog
+
+
+## Step 1: writes the folder to fill inside `parent` and shows it.
+func make_bulk_folder(parent: String) -> String:
+	var root: String = TSpeciesBulk.make_template(parent)
+	if root.is_empty():
+		_say(tr("APP_SPECIES_ART_ERROR_WRITE"), true)
+		return ""
+	_say(tr("APP_SPECIES_ART_BULK_MADE").format({"folder": root}), false)
+	if not TProjectService.is_mobile() and is_inside_tree() and not OS.has_feature("headless") and DisplayServer.get_name() != "headless":
+		OS.shell_show_in_file_manager(root.path_join(TSpeciesBulk.README))
+	return root
+
+
+## Step 2: says how many files a filled folder has, and imports them when confirmed.
+func ask_bulk_import(root: String) -> void:
+	var items: Array[TSpeciesBulk.Item] = TSpeciesBulk.scan(root)
+	var usable: int = 0
+	for item: TSpeciesBulk.Item in items:
+		if item.error.is_empty():
+			usable += 1
+	if usable == 0:
+		_say(tr("APP_SPECIES_ART_BULK_EMPTY"), true)
+		return
+	var d: TConfirmDialog = TConfirmDialog.ask(self, tr("APP_SPECIES_ART_BULK_IMPORT"), tr("APP_SPECIES_ART_BULK_CONFIRM").format({"count": usable}), tr("APP_SPECIES_ART_BULK_IMPORT"))
+	d.confirmed.connect(func() -> void: bulk_import(items))
+
+
+## Imports scanned files into the project and shows what was skipped.
+func bulk_import(items: Array[TSpeciesBulk.Item]) -> TSpeciesBulk.Report:
+	var report: TSpeciesBulk.Report = TSpeciesBulk.apply(project_path, items)
+	_refresh_all()
+	_say(tr("APP_SPECIES_ART_BULK_DONE").format({"count": report.imported, "species": report.species, "skipped": report.skipped.size()}), false)
+	if not report.skipped.is_empty():
+		var dialog: TDialog = TDialog.new()
+		dialog.title = tr("APP_SPECIES_ART_BULK_SKIPPED").format({"count": report.skipped.size()})
+		for skipped: Dictionary in report.skipped.slice(0, 40):
+			var file: String = str(skipped["file"])
+			var row: Label = TUi.wrapped_label("%s/%s · %s" % [file.get_base_dir().get_file(), file.get_file(), tr(str(skipped["reason"]))], TTokens.CAPTION)
+			row.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+			dialog.content.add_child(row)
+		dialog.add_action("UI_CONFIRM", TTokens.PRIMARY_BUTTON, true)
+		dialog.open(self)
+	return report
+
+
+func _open_dir_picker(done: Callable) -> void:
+	var picker: FileDialog = FileDialog.new()
+	picker.file_mode = FileDialog.FILE_MODE_OPEN_DIR
+	picker.access = FileDialog.ACCESS_FILESYSTEM
+	picker.use_native_dialog = true
+	picker.title = tr("APP_SPECIES_ART_BULK")
+	picker.dir_selected.connect(done)
+	picker.visibility_changed.connect(func() -> void:
+		if not picker.visible:
+			picker.queue_free())
+	add_child(picker)
+	picker.popup_centered_ratio(0.6)
 
 
 func _build_editor() -> Control:

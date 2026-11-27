@@ -37,3 +37,22 @@ rest; a form without its own entry uses its base species'. Saving writes the pro
   same for the base species of a form. So a species drawn only as female, or only in shiny, never
   shows the placeholder. The editor shows the same thing, tagged Inherited. The trash button
   removes a variant from the project and the next one in that order takes its place.
+
+## Bulk import
+
+**Bulk import** (under the species list) changes many species at once:
+
+1. **Create the folder to fill**: pick where. Tessera writes `Tessera species/` with one folder per
+   form (`0006 Charizard`, `0006 Charizard-Mega-X`...), a `README.txt` with the file names, and
+   `_example/` with real files for Pikachu and Mega Charizard X.
+2. Put files in the forms' folders, named as in the README:
+   `<kind>[_female][_shiny][@<width>x<height>[@<ticks>]].<extension>`, kinds `front`, `back`,
+   `icon`, `overworld`, `footprint` and `cry`. Examples: `front.gif`, `back_shiny@80x80.png`,
+   `front@80x80@4.png`, `icon.png`, `overworld_shiny.png`, `cry.ogg`.
+3. **Import a filled folder**: Tessera says how many files it found, imports them into the project
+   (replacing what is there) and lists what it skipped and why (unknown folder or name, an image
+   that does not fit its kind, a variant whose frames differ from the others of its sprite).
+
+Tessera writes the timeline JSON of front and back sprites itself. A `front.json` / `back.json`
+already in a form's folder (in the game's format) is used as it is for the PNG sheets of that
+side. Empty folders and folders starting with `_` are ignored.

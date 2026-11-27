@@ -195,6 +195,31 @@ static func prepare(slot: Slot, file: String, frame_size: Vector2i = Vector2i.ZE
 	return _prepare_animated(result, frames, delays)
 
 
+## Takes a sheet that comes with its own timeline (`front.json` / `back.json` in the B2W2 format the
+## game reads): the image is kept as it is and the timeline is used instead of a new one. Refused
+## when the timeline does not fit the image.
+static func prepare_with_meta(file: String, meta: Dictionary) -> Prepared:
+	var result: Prepared = Prepared.new()
+	result.source = file
+	var image: Image = Image.load_from_file(file)
+	if image == null or image.is_empty():
+		result.error = "APP_SPECIES_ART_ERROR_READ"
+		return result
+	var size: Vector2i = _size_of(meta)
+	var columns: int = int(meta.get("columns", 0))
+	var count: int = int(meta.get("frame_count", 0))
+	var sequences: Array = meta.get("sequences", []) as Array if meta.get("sequences") is Array else []
+	if size.x <= 0 or size.y <= 0 or columns <= 0 or count <= 0 or sequences.is_empty() \
+			or size.x * columns > image.get_width() or size.y * ceili(float(count) / columns) > image.get_height():
+		result.error = "APP_SPECIES_ART_ERROR_TIMELINE"
+		return result
+	image.convert(Image.FORMAT_RGBA8)
+	result.image = image
+	result.meta = meta
+	result.frame_count = count
+	return result
+
+
 ## Cuts a sheet into frames. ZERO size: an image wider than tall whose width is a multiple of its
 ## height is a row of square frames; anything else is one frame. Empty cells at the end are dropped.
 static func split(image: Image, frame_size: Vector2i, slot: Slot = Slot.FRONT) -> Array[Image]:

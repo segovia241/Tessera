@@ -242,3 +242,16 @@ APP_SPECIES_ART_SHAPE_MULTIBODY,Several bodies,Varios cuerpos
 APP_SPECIES_ART_SHAPE_BIPEDAL,Bipedal,Bípedo
 APP_SPECIES_ART_SHAPE_MULTIWINGED,Several wings,Varias alas
 APP_SPECIES_ART_SHAPE_INSECTOID,Insectoid,Insecto
+APP_SPECIES_ART_BULK,Bulk import,Importación masiva
+APP_SPECIES_ART_BULK_MAKE,1. Create the folder to fill,1. Crear la carpeta a rellenar
+APP_SPECIES_ART_BULK_MAKE_HINT,"One folder per form, a README with the file names and _example with real files.","Una carpeta por forma, un README con los nombres de archivo y _example con archivos de ejemplo."
+APP_SPECIES_ART_BULK_IMPORT,2. Import a filled folder,2. Importar una carpeta rellenada
+APP_SPECIES_ART_BULK_IMPORT_HINT,Every file found replaces that graphic in the project.,Cada archivo encontrado reemplaza ese gráfico en el proyecto.
+APP_SPECIES_ART_BULK_MADE,Folder created: {folder},Carpeta creada: {folder}
+APP_SPECIES_ART_BULK_EMPTY,No files to import in that folder.,No hay archivos para importar en esa carpeta.
+APP_SPECIES_ART_BULK_CONFIRM,"{count} files will be imported into the project, replacing what it has.","Se importarán {count} archivos al proyecto, reemplazando lo que tenga."
+APP_SPECIES_ART_BULK_DONE,{count} files imported for {species} forms; {skipped} skipped.,{count} archivos importados en {species} formas; {skipped} omitidos.
+APP_SPECIES_ART_BULK_SKIPPED,{count} files skipped,{count} archivos omitidos
+APP_SPECIES_ART_BULK_UNKNOWN_FORM,the folder is not a form,la carpeta no es una forma
+APP_SPECIES_ART_BULK_UNKNOWN_NAME,the file name is not one of the README's,el nombre no es uno de los del README
+APP_SPECIES_ART_ERROR_TIMELINE,its JSON does not fit the image,su JSON no encaja con la imagen
