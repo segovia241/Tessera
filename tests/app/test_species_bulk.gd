@@ -11,6 +11,7 @@ func run() -> void:
 	_test_template()
 	_test_import()
 	_test_own_json()
+	_test_project_species()
 	TProjectService.delete_dir(base)
 
 
@@ -31,7 +32,7 @@ func _test_names() -> void:
 
 
 func _test_template() -> void:
-	var root: String = TSpeciesBulk.make_template(base, "template")
+	var root: String = TSpeciesBulk.make_template(base, "", "template")
 	check_eq(root, base.path_join("template"), "template: made")
 	var folders: PackedStringArray = DirAccess.get_directories_at(root)
 	check(folders.has("0006 Charizard") and folders.has("0006 Charizard-Mega-X") and folders.has("0025 Pikachu"), "template: a folder per form")
@@ -99,3 +100,38 @@ func _test_own_json() -> void:
 	file.close()
 	var bad: TSpeciesBulk.Report = TSpeciesBulk.apply(project, TSpeciesBulk.scan(filled))
 	check(bad.imported == 0 and bad.skipped.size() == 1 and bad.skipped[0]["reason"] == "APP_SPECIES_ART_ERROR_TIMELINE", "own json: one that does not fit the image is refused")
+
+
+func _test_project_species() -> void:
+	var project: String = base.path_join("with_new_species")
+	var dex: String = project.path_join(TSpeciesArt.PROJECT_DEX)
+	DirAccess.make_dir_recursive_absolute(dex)
+	var shipped: String = ProjectSettings.globalize_path(BattleDex.DEX_DIR.path_join("species"))
+	for file: String in ["pikachu.tres", "pikachualola.tres"]:
+		DirAccess.copy_absolute(shipped.path_join(file), dex.path_join(file))
+	var made: FileAccess = FileAccess.open(dex.path_join("voltrix.tres"), FileAccess.WRITE)
+	made.store_string('[gd_resource type="Resource" format=3]\n\n[resource]\nname = "Voltrix"\nnum = 1100\nother_formes = PackedStringArray("Voltrix-Storm")\n')
+	made.close()
+	made = FileAccess.open(dex.path_join("voltrixstorm.tres"), FileAccess.WRITE)
+	made.store_string('[gd_resource type="Resource" format=3]\n\n[resource]\nbase_species = "Voltrix"\nforme = "Storm"\nname = "Voltrix-Storm"\nnum = 1100\n')
+	made.close()
+	var index: Array = TSpeciesArt.species_index(project)
+	var names: Array = []
+	for entry: Variant in index:
+		names.append((entry as Dictionary)["name"])
+	check_eq(names, ["Pikachu", "Voltrix"], "project dex: its own species, a new one included")
+	var forms: Array = []
+	for form: Variant in (index[1] as Dictionary)["forms"]:
+		forms.append((form as Dictionary)["name"])
+	check_eq(forms, ["Voltrix", "Voltrix-Storm"], "project dex: the new species' forms")
+	var root: String = TSpeciesBulk.make_template(base.path_join("project_template"), project)
+	var folders: PackedStringArray = DirAccess.get_directories_at(root)
+	check(folders.has("1100 Voltrix") and folders.has("1100 Voltrix-Storm") and folders.has("0025 Pikachu-Alola"), "template: folders for the project's species, new ones too")
+	check(not folders.has("0006 Charizard"), "template: only the project's species")
+	var sheet: Image = Image.create_empty(32, 32, false, Image.FORMAT_RGBA8)
+	sheet.fill(Color(0, 0, 1, 1))
+	sheet.save_png(root.path_join("1100 Voltrix-Storm/front.png"))
+	var report: TSpeciesBulk.Report = TSpeciesBulk.apply(project, TSpeciesBulk.scan(root, project))
+	check_eq(report.imported, 1, "import: a new species' form")
+	check(FileAccess.file_exists(project.path_join("assets/bw2/pokemon/animated/voltrixstorm/front.png")), "import: saved under its id")
+	check(TSpeciesArt.species_index("").size() >= 1000, "without a project dex: Tessera's species")

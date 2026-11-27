@@ -43,7 +43,8 @@ rest; a form without its own entry uses its base species'. Saving writes the pro
 **Bulk import** (under the species list) changes many species at once:
 
 1. **Create the folder to fill**: pick where. Tessera writes `Tessera species/` with one folder per
-   form (`0006 Charizard`, `0006 Charizard-Mega-X`...), a `README.txt` with the file names, and
+   form of the species your project has (read from its battle dex, so species you add to the game
+   get their folders too) (`0006 Charizard`, `0006 Charizard-Mega-X`...), a `README.txt` with the file names, and
    `_example/` with real files for Pikachu and Mega Charizard X.
 2. Put files in the forms' folders, named as in the README:
    `<kind>[_female][_shiny][@<width>x<height>[@<ticks>]].<extension>`, kinds `front`, `back`,

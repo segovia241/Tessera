@@ -28,6 +28,8 @@ const COLORS: PackedStringArray = ["Red", "Blue", "Yellow", "Green", "Black", "B
 const SHAPES: PackedStringArray = ["Head", "Serpentine", "Finned", "HeadArms", "HeadBase", "BipedalTail", "HeadLegs",
 	"Quadruped", "Winged", "Multiped", "MultiBody", "Bipedal", "MultiWinged", "Insectoid"]
 const DEX_LANGUAGES: PackedStringArray = ["en", "es"]
+## Where a project keeps its battle dex's species (its own copy of the module).
+const PROJECT_DEX: String = "addons/tessera_pokebw2/battle/showdown/dex_data/species"
 const DEFAULT_OVERWORLD: String = "res://addons/tessera_pokebw2/art/pokemon/overworld"
 const CRY_EXTENSIONS: PackedStringArray = ["ogg", "wav", "mp3"]
 const IMAGE_EXTENSIONS: PackedStringArray = ["png", "gif", "webp", "jpg", "jpeg"]
@@ -431,11 +433,90 @@ static func load_audio(file: String) -> AudioStream:
 	return null
 
 
-## The species index (`species_index.json`): [{name, num, forms: [{name, forme, gender}]}].
-static func species_index() -> Array:
-	var path: String = "res://app/modules/pokebw2/species_graphics/species_index.json"
-	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path)) if FileAccess.file_exists(path) else null
-	return data as Array if data is Array else []
+## The species of a project with their forms, read from its battle dex
+## (`addons/tessera_pokebw2/battle/showdown/dex_data/species/*.tres` in the project, else
+## Tessera's): [{name, num, forms: [{name, forme, gender}]}], by National Dex number. Species a game
+## adds to its dex show up here, in the editor's list and in the bulk import folders. Only the
+## `[resource]` lines each needs are read, so the 1500 files take a moment, and the result is kept
+## until the folder's file count changes.
+static func species_index(project_dir: String = "") -> Array:
+	var dir: String = ""
+	if not project_dir.is_empty():
+		dir = project_dir.path_join(PROJECT_DEX)
+	if dir.is_empty() or not DirAccess.dir_exists_absolute(dir):
+		dir = ProjectSettings.globalize_path(BattleDex.DEX_DIR.path_join("species"))
+	var files: PackedStringArray = DirAccess.get_files_at(dir)
+	var cached: Dictionary = _index_cache.get(dir, {})
+	if int(cached.get("count", -1)) == files.size():
+		return cached["index"] as Array
+	var by_name: Dictionary[String, Dictionary] = {}
+	for file: String in files:
+		if file.get_extension() != "tres":
+			continue
+		var fields: Dictionary = _species_fields(dir.path_join(file))
+		if int(fields.get("num", 0)) > 0 and not str(fields.get("name", "")).is_empty():
+			by_name[str(fields["name"])] = fields
+	var bases: Array[Dictionary] = []
+	for species_name: String in by_name:
+		var fields: Dictionary = by_name[species_name]
+		if str(fields.get("base_species", "")).is_empty() or fields.get("base_species") == species_name:
+			bases.append(fields)
+	bases.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		return int(a["num"]) < int(b["num"]) if int(a["num"]) != int(b["num"]) else str(a["name"]) < str(b["name"]))
+	var claimed: Dictionary[String, bool] = {}
+	var index: Array = []
+	for base: Dictionary in bases:
+		var forms: Array = [_form_of(base)]
+		claimed[str(base["name"])] = true
+		var names: PackedStringArray = base.get("other_formes", PackedStringArray()) as PackedStringArray
+		if not str(base.get("can_gigantamax", "")).is_empty():
+			names.append(str(base["name"]) + "-Gmax")
+		for form_name: String in names:
+			if by_name.has(form_name) and not claimed.has(form_name):
+				forms.append(_form_of(by_name[form_name]))
+				claimed[form_name] = true
+		for form_name: String in by_name:
+			if not claimed.has(form_name) and by_name[form_name].get("base_species") == base["name"]:
+				forms.append(_form_of(by_name[form_name]))
+				claimed[form_name] = true
+		index.append({"name": base["name"], "num": base["num"], "forms": forms})
+	_index_cache[dir] = {"count": files.size(), "index": index}
+	return index
+
+
+static var _index_cache: Dictionary = {}
+
+
+static func _form_of(fields: Dictionary) -> Dictionary:
+	return {"name": fields.get("name", ""), "forme": fields.get("forme", ""), "gender": fields.get("gender", "")}
+
+
+## The few fields the index needs from a species `.tres`, from its `[resource]` section.
+static func _species_fields(path: String) -> Dictionary:
+	var text: String = FileAccess.get_file_as_string(path)
+	var at: int = text.rfind("[resource]")
+	if at < 0:
+		return {}
+	var out: Dictionary = {}
+	for line: String in text.substr(at).split("\n"):
+		var cut: int = line.find(" = ")
+		if cut <= 0:
+			continue
+		var key: String = line.substr(0, cut)
+		var value: String = line.substr(cut + 3).strip_edges()
+		match key:
+			"name", "base_species", "forme", "gender", "can_gigantamax":
+				out[key] = value.trim_prefix("\"").trim_suffix("\"")
+			"num":
+				out[key] = value.to_int()
+			"other_formes":
+				var names: PackedStringArray = PackedStringArray()
+				for part: String in value.trim_prefix("PackedStringArray(").trim_suffix(")").split(","):
+					var item: String = part.strip_edges().trim_prefix("\"").trim_suffix("\"")
+					if not item.is_empty():
+						names.append(item)
+				out[key] = names
+	return out
 
 
 static func _same_layout(a: Dictionary, b: Dictionary) -> bool:

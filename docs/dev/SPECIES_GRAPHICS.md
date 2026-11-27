@@ -12,7 +12,7 @@ of it goes into game projects.
 | `t_species_graphics_screen.gd` (`TSpeciesGraphicsScreen`) | The screen: search list, form / sex / shiny, four cards and the cry; changes wait in `pending` until `save()` |
 | `t_species_bulk.gd` (`TSpeciesBulk`) | Bulk import: `make_template` (a folder per form, README, `_example` copied from `example/`), `parse` (file name grammar), `scan`, `apply` (normal variants first; a `front.json` / `back.json` next to a PNG sheet is used through `TSpeciesArt.prepare_with_meta`) and its `Report` |
 | `example/` | The bulk import example (`.gdignore`, raw files): built by `tools/pokebw2/make_bulk_example.py` from Tessera's own art, GIFs with an exact palette. An exported Tessera must include these raw files (export include filter) for `copy_example` |
-| `species_index.json` | Every species with a National Dex number and its forms (with Gigantamax), from the battle dex; regenerate with `tools/pokebw2/make_species_index.gd` |
+| `TSpeciesArt.species_index(project_dir)` | The species and forms the editor lists and the bulk import makes folders for: read from the project's own battle dex (`addons/tessera_pokebw2/battle/showdown/dex_data/species/*.tres`, only the `[resource]` fields it needs), else Tessera's; species a game adds to its dex appear with their forms (`other_formes`, Gigantamax, and any species whose `base_species` is the base). Cached until the folder's file count changes |
 
 - Footprints and the Pokédex entries Tessera ships come from `tools/pokebw2/import_species_extras.py`
   (pokebw2's `res/pokemon/<species>/footprint.png`, 16x32 DS tiles whose palette index 4 is the

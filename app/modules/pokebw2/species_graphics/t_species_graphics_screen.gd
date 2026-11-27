@@ -79,7 +79,7 @@ func _init(p_app: TesseraApp = null, p_project_path: String = "", species: Strin
 	super(p_app)
 	project_path = p_project_path
 	art = TSpeciesArt.new(project_path)
-	index = TSpeciesArt.species_index()
+	index = TSpeciesArt.species_index(project_path)
 	var column: VBoxContainer = TUi.vbox(0)
 	column.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(column)
@@ -172,7 +172,7 @@ func open_bulk() -> TDialog:
 
 ## Step 1: writes the folder to fill inside `parent` and shows it.
 func make_bulk_folder(parent: String) -> String:
-	var root: String = TSpeciesBulk.make_template(parent)
+	var root: String = TSpeciesBulk.make_template(parent, project_path)
 	if root.is_empty():
 		_say(tr("APP_SPECIES_ART_ERROR_WRITE"), true)
 		return ""
@@ -184,7 +184,7 @@ func make_bulk_folder(parent: String) -> String:
 
 ## Step 2: says how many files a filled folder has, and imports them when confirmed.
 func ask_bulk_import(root: String) -> void:
-	var items: Array[TSpeciesBulk.Item] = TSpeciesBulk.scan(root)
+	var items: Array[TSpeciesBulk.Item] = TSpeciesBulk.scan(root, project_path)
 	var usable: int = 0
 	for item: TSpeciesBulk.Item in items:
 		if item.error.is_empty():

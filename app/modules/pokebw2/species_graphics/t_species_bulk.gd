@@ -47,13 +47,14 @@ static func folder_name(number: int, form_name: String) -> String:
 	return "%04d %s" % [number, form_name.replace("/", "-").replace(":", "")]
 
 
-## Writes the empty folders, the README and the example into `parent/<name>`. Returns the folder
-## made, or "" when it could not be written.
-static func make_template(parent: String, name: String = "Tessera species") -> String:
+## Writes the empty folders (one per form of the project's species, `TSpeciesArt.species_index`), the
+## README and the example into `parent/<name>`. Returns the folder made, or "" when it could not be
+## written.
+static func make_template(parent: String, project_dir: String = "", name: String = "Tessera species") -> String:
 	var root: String = parent.path_join(name)
 	if DirAccess.make_dir_recursive_absolute(root) != OK:
 		return ""
-	for entry: Variant in TSpeciesArt.species_index():
+	for entry: Variant in TSpeciesArt.species_index(project_dir):
 		var item: Dictionary = entry as Dictionary
 		for form: Variant in item.get("forms", []):
 			DirAccess.make_dir_recursive_absolute(root.path_join(folder_name(int(item.get("num", 0)), str((form as Dictionary).get("name", "")))))
@@ -135,8 +136,8 @@ static func readme_text() -> String:
 
 
 ## Reads a filled folder: every file in the forms' folders, recognised by name.
-static func scan(root: String) -> Array[Item]:
-	var forms: Dictionary[String, Dictionary] = _forms_by_key()
+static func scan(root: String, project_dir: String = "") -> Array[Item]:
+	var forms: Dictionary[String, Dictionary] = _forms_by_key(project_dir)
 	var out: Array[Item] = []
 	for folder: String in DirAccess.get_directories_at(root):
 		if folder.begins_with("_"):
@@ -246,9 +247,9 @@ static func _rank(item: Item) -> int:
 
 
 ## Forms by the key of their folder name: lower case, no number, letters and digits only.
-static func _forms_by_key() -> Dictionary[String, Dictionary]:
+static func _forms_by_key(project_dir: String) -> Dictionary[String, Dictionary]:
 	var out: Dictionary[String, Dictionary] = {}
-	for entry: Variant in TSpeciesArt.species_index():
+	for entry: Variant in TSpeciesArt.species_index(project_dir):
 		var item: Dictionary = entry as Dictionary
 		for form: Variant in item.get("forms", []):
 			var form_name: String = str((form as Dictionary).get("name", ""))
