@@ -324,3 +324,38 @@ APP_ENCOUNTERS_RATE,"How often they appear (1 rare – 12 often, 0 none)","Frecu
 APP_ENCOUNTERS_RATE_PERCENT,Chance that something bites,Probabilidad de que piquen
 APP_ENCOUNTERS_MIN_LEVEL,Lowest level,Nivel mínimo
 APP_ENCOUNTERS_MAX_LEVEL,Highest level,Nivel máximo
+APP_EDITOR_TOOL_SELECT,Select events,Seleccionar eventos
+APP_EVENT_ADD,Add event,Añadir evento
+APP_EVENT_NEW_CHARACTER,Character,Personaje
+APP_EVENT_NEW_SIGN,Sign,Cartel
+APP_EVENT_NEW_ITEM,Item ball,Objeto (Poké Ball)
+APP_EVENT_NEW_WARP,Warp,Warp
+APP_EVENT_DELETE,Delete,Borrar
+APP_EVENT_DOWN,Down,Abajo
+APP_EVENT_UP,Up,Arriba
+APP_EVENT_LEFT,Left,Izquierda
+APP_EVENT_RIGHT,Right,Derecha
+APP_EVENT_NONE,None,Ninguna
+APP_EVENT_MOVE_FACE,Stays,Quieto
+APP_EVENT_MOVE_LOOK,Looks around,Mira alrededor
+APP_EVENT_MOVE_WANDER,Wanders,Deambula
+APP_EVENT_MOVE_BACK_FORTH,Back and forth,Va y viene
+APP_EVENT_MOVE_ROTATE,Spins,Gira
+APP_EVENT_MOVE_ROUTE,Route,Ruta
+APP_EVENT_MOVE_SWING,Swings,Balancea
+APP_EVENT_MOVE_PATROL,Patrols,Patrulla
+APP_EVENT_SHEET,Sprite,Sprite
+APP_EVENT_FACING,Facing,Mira hacia
+APP_EVENT_MOVEMENT,Movement,Movimiento
+APP_EVENT_SOLID,Blocks,Bloquea
+APP_EVENT_SCRIPT,Script,Script
+APP_EVENT_MESSAGE,Message,Mensaje
+APP_EVENT_LOCAL_ID,Local id,Id local
+APP_EVENT_FLAG,Hide flag,Flag oculta
+APP_EVENT_WARP_KIND,Kind,Tipo
+APP_EVENT_WARP_STEP,Step on,Al pisar
+APP_EVENT_WARP_DOOR,Door,Puerta
+APP_EVENT_TARGET_MAP,Leads to,Lleva a
+APP_EVENT_TARGET_WARP,Arrives at,Llega a
+APP_EVENT_SIZE,Size,Tamaño
+APP_EVENT_ARRIVAL,Faces on arrival,Mira al llegar

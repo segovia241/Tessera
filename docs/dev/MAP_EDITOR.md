@@ -52,6 +52,18 @@ its last frame while the character stays (Emerald's tall grass). The Pokémon te
 Emerald's tall grass (frames in play order) and the ripple, sand footprint, short and long grass
 sheets in `assets/emerald/step_effects/`.
 
+Events (`t_map_event.gd`, `t_event_inspector.gd`): the map's player start, characters (with their
+`TesseraEvent` child) and warps, read from its root's children by script and kept as raw property
+lines; the scripts and the sheet are kept as paths and their ext resource ids are found or added on
+save. A save replaces the event nodes where the first one was and leaves every other line as it
+was; saving again without changes writes the same file. Event actions are undo steps holding the
+events before and after. Select tool (V): click selects, drag moves, Del deletes (never the player's
+start), Ctrl + D duplicates to the next free cell, Esc deselects, double-clicking a warp opens where
+it leads. "+" adds a character, sign, item ball or warp at the middle of the view. The floating
+inspector edits the selected event: name, sprite, facing, movement, blocking, script label, message,
+local id and hide flag; for warps the kind, the map and warp it leads to, its size and the facing
+on arrival.
+
 Wild Pokémon (the Pokémon module's tab, `app/modules/pokebw2/encounters/`): modules give the
 editor map-aware panels with `TAppModule.create_map_editor_panel(tab, project, map)`, shown again
 when another map opens. `TMapEncounters` reads which table the open map's properties name

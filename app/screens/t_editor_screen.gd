@@ -32,6 +32,8 @@ var _shown_tab: int = 0
 var _cell_text: String = ""
 var tool_buttons: Array[TIconButton] = []
 var undo_button: TIconButton
+var add_event_button: TIconButton
+var inspector: TEventInspector
 var redo_button: TIconButton
 var save_button: TIconButton
 var palette: TTilePalette = null
@@ -41,6 +43,14 @@ const TOOLS: Array[Dictionary] = [
 	{"tool": TMapView.Tool.PENCIL, "icon": &"pencil", "tip": "APP_EDITOR_TOOL_PENCIL", "key": KEY_N},
 	{"tool": TMapView.Tool.BUCKET, "icon": &"bucket", "tip": "APP_EDITOR_TOOL_BUCKET", "key": KEY_B},
 	{"tool": TMapView.Tool.EYEDROPPER, "icon": &"eyedropper", "tip": "APP_EDITOR_TOOL_EYEDROPPER", "key": KEY_E},
+	{"tool": TMapView.Tool.SELECT, "icon": &"pointer", "tip": "APP_EDITOR_TOOL_SELECT", "key": KEY_V},
+]
+## What "Add event" offers: a key, the label and how the event is made.
+const NEW_EVENTS: Array[Dictionary] = [
+	{"id": &"character", "label": "APP_EVENT_NEW_CHARACTER", "base": "NPC"},
+	{"id": &"sign", "label": "APP_EVENT_NEW_SIGN", "base": "Sign"},
+	{"id": &"item", "label": "APP_EVENT_NEW_ITEM", "base": "Item"},
+	{"id": &"warp", "label": "APP_EVENT_NEW_WARP", "base": "warp"},
 ]
 
 
@@ -109,8 +119,19 @@ func _build_map_area() -> Control:
 		set_tool(TMapView.Tool.PENCIL)
 		if palette != null:
 			palette.mark(picked))
+	map_view.event_selected.connect(_on_event_selected)
 	stack.add_child(map_view)
 	stack.add_child(_build_toolbar())
+	inspector = TEventInspector.new()
+	inspector.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	inspector.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	inspector.position = Vector2(-TEventInspector.WIDTH - TTokens.SPACE_M, TTokens.SPACE_M)
+	inspector.changed.connect(func() -> void:
+		map_view.queue_redraw()
+		_on_edited()
+		_refresh_inspector.call_deferred())
+	inspector.delete_requested.connect(delete_selected_event)
+	stack.add_child(inspector)
 	map_empty = TEmptyState.new()
 	map_empty.icon_name = &"map"
 	map_empty.title = "APP_EDITOR_NO_MAPS"
@@ -143,6 +164,11 @@ func _build_toolbar() -> Control:
 		button.pressed.connect(set_tool.bind(entry["tool"]))
 		tool_buttons.append(button)
 		row.add_child(button)
+	add_event_button = TIconButton.new()
+	add_event_button.icon_name = &"plus"
+	add_event_button.tooltip_text = "APP_EVENT_ADD"
+	add_event_button.pressed.connect(_show_add_menu)
+	row.add_child(add_event_button)
 	row.add_child(VSeparator.new())
 	undo_button = _bar_button(row, &"undo", "APP_EDITOR_UNDO", func() -> void: map_view.undo())
 	redo_button = _bar_button(row, &"redo", "APP_EDITOR_REDO", func() -> void: map_view.undo(true))
@@ -214,6 +240,7 @@ func open_map(res_path: String) -> bool:
 		return false
 	map = loaded
 	map_view.show_map(map)
+	_refresh_inspector()
 	map_empty.visible = false
 	_cell_text = ""
 	set_active_layer(_first_tile_layer())
@@ -512,6 +539,15 @@ func _unhandled_key_input(event: InputEvent) -> void:
 ## The editor's shortcuts: tools, undo, redo, save, then the view's (zoom, grid). True when used.
 func handle_editor_key(key: InputEventKey) -> bool:
 	var command: bool = key.is_command_or_control_pressed()
+	if map_view.selected != null and not command and key.keycode in [KEY_DELETE, KEY_BACKSPACE]:
+		delete_selected_event()
+		return true
+	if map_view.selected != null and not command and key.keycode == KEY_ESCAPE:
+		map_view.select_event(null)
+		return true
+	if command and key.keycode == KEY_D and map_view.selected != null:
+		duplicate_selected_event()
+		return true
 	if not command and not key.alt_pressed:
 		for entry: Dictionary in TOOLS:
 			if key.keycode == entry["key"]:
@@ -533,6 +569,119 @@ func handle_editor_key(key: InputEventKey) -> bool:
 			_show_tab(_shown_tab)
 		return true
 	return false
+
+
+func _on_event_selected(event: TMapEvent) -> void:
+	if event != null and map_view.tool != TMapView.Tool.SELECT:
+		set_tool(TMapView.Tool.SELECT)
+	_refresh_inspector()
+
+
+func _refresh_inspector() -> void:
+	if map == null:
+		inspector.show_event(null, null)
+		return
+	if inspector.maps.is_empty():
+		inspector.maps = maps
+		inspector.sheets = TEditorMap.character_sheets(project_path())
+	inspector.show_event(map, map_view.selected)
+
+
+func _show_add_menu() -> void:
+	if map == null:
+		return
+	var menu: PopupMenu = PopupMenu.new()
+	for i: int in NEW_EVENTS.size():
+		menu.add_item(tr(NEW_EVENTS[i]["label"]), i)
+	menu.id_pressed.connect(func(id: int) -> void: add_event(NEW_EVENTS[id]["id"]))
+	menu.popup_hide.connect(menu.queue_free)
+	add_child(menu)
+	menu.popup(Rect2i(Vector2i(add_event_button.get_screen_position() + Vector2(0, add_event_button.size.y)), Vector2i.ZERO))
+
+
+## Adds an event (`NEW_EVENTS` id) at the free cell nearest the middle of the view, selects it and
+## returns it.
+func add_event(kind: StringName) -> TMapEvent:
+	if map == null:
+		return null
+	var base: String = "NPC"
+	for entry: Dictionary in NEW_EVENTS:
+		if entry["id"] == kind:
+			base = entry["base"]
+	var at: Vector2i = _free_cell(map_view.cell_at(map_view.size / 2.0))
+	var event_name: String = map.free_name(base)
+	var sheets: PackedStringArray = TEditorMap.character_sheets(project_path())
+	var event: TMapEvent = null
+	match kind:
+		&"warp":
+			event = TMapEvent.make_warp(event_name, at)
+		&"sign":
+			event = TMapEvent.make_character(event_name, at, "", false)
+		&"item":
+			event = TMapEvent.make_character(event_name, at, _sheet_named(sheets, "item_ball"), true)
+			event.set_raw("turns_to_talker", "false")
+		_:
+			event = TMapEvent.make_character(event_name, at, _first_person_sheet(sheets), true)
+	map.edit_events(func() -> void: map.events.append(event))
+	set_tool(TMapView.Tool.SELECT)
+	map_view.select_event(event)
+	_on_edited()
+	map_view.queue_redraw()
+	return event
+
+
+## Deletes the selected event (not the player's start).
+func delete_selected_event() -> void:
+	var event: TMapEvent = map_view.selected
+	if map == null or event == null or event.kind == TMapEvent.Kind.PLAYER:
+		return
+	map.edit_events(func() -> void: map.events.erase(event))
+	map_view.select_event(null)
+	_on_edited()
+	map_view.queue_redraw()
+
+
+## Copies the selected event to the next free cell to its right (Ctrl + D) and selects the copy.
+func duplicate_selected_event() -> TMapEvent:
+	var event: TMapEvent = map_view.selected
+	if map == null or event == null or event.kind == TMapEvent.Kind.PLAYER:
+		return null
+	var copy: TMapEvent = event.copy()
+	copy.unique_id = ""
+	copy.name = map.free_name(event.name.rstrip("0123456789"))
+	copy.cell = _free_cell(event.cell + Vector2i.RIGHT)
+	map.edit_events(func() -> void: map.events.append(copy))
+	map_view.select_event(copy)
+	_on_edited()
+	map_view.queue_redraw()
+	return copy
+
+
+## `cell` or the nearest cell inside the map with no event, looking right then down.
+func _free_cell(cell: Vector2i) -> Vector2i:
+	var bounds: Rect2i = map.bounds()
+	var start: Vector2i = Vector2i(clampi(cell.x, bounds.position.x, bounds.end.x - 1), clampi(cell.y, bounds.position.y, bounds.end.y - 1))
+	for dy: int in bounds.size.y:
+		for dx: int in bounds.size.x:
+			var at: Vector2i = Vector2i(bounds.position.x + posmod(start.x - bounds.position.x + dx, bounds.size.x), bounds.position.y + posmod(start.y - bounds.position.y + dy, bounds.size.y))
+			if map.event_at(at) == null:
+				return at
+	return start
+
+
+static func _sheet_named(sheets: PackedStringArray, base: String) -> String:
+	for sheet: String in sheets:
+		if sheet.get_file().get_basename() == base:
+			return sheet
+	return ""
+
+
+static func _first_person_sheet(sheets: PackedStringArray) -> String:
+	for sheet: String in sheets:
+		var base: String = sheet.get_file().get_basename()
+		if base != "item_ball" and not base.contains("_surf") and not base.contains("_field_move") and not base.contains("_item_use"):
+			return sheet
+	return ""
 
 
 func open_controls() -> TProjectControlsScreen:

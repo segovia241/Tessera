@@ -1,7 +1,8 @@
 class_name TMapHistory
 extends RefCounted
 ## The map editor's undo and redo. An edit is the cells one action changed on one layer, with what
-## they held before and after (null: empty). A stroke of the pencil is one edit.
+## they held before and after (null: empty), or the map's events before and after an action on them.
+## A stroke of the pencil is one edit.
 
 ## The cells one action changed.
 class Edit:
@@ -10,12 +11,17 @@ class Edit:
 	var before: Dictionary[Vector2i, TTileCells.Tile] = {}
 	var after: Dictionary[Vector2i, TTileCells.Tile] = {}
 	var cells: Array[Vector2i] = []
+	var events_before: Array[TMapEvent] = []
+	var events_after: Array[TMapEvent] = []
+	var is_events: bool = false
 
 	func is_empty() -> bool:
-		return cells.is_empty()
+		return cells.is_empty() and not is_events
 
 const LIMIT: int = 200
 
+## The map the event edits restore (weak: the map owns the history).
+var map_ref: WeakRef = null
 var done: Array[Edit] = []
 var undone: Array[Edit] = []
 ## How many edits were done when the map was last saved (-1: never matches again).
@@ -45,18 +51,31 @@ func change(cell: Vector2i, tile: TTileCells.Tile) -> bool:
 	return true
 
 
+## Keeps an action on the events: what they were before and after it.
+func record_events(before: Array[TMapEvent], after: Array[TMapEvent]) -> void:
+	var edit: Edit = Edit.new()
+	edit.is_events = true
+	edit.events_before = before
+	edit.events_after = after
+	_push(edit)
+
+
 ## Ends the open action; keeps it when it changed something.
 func finish() -> bool:
 	var edit: Edit = _open
 	_open = null
 	if edit == null or edit.is_empty():
 		return false
+	_push(edit)
+	return true
+
+
+func _push(edit: Edit) -> void:
 	done.append(edit)
 	undone.clear()
 	if done.size() > LIMIT:
 		done.pop_front()
 		saved_at -= 1
-	return true
 
 
 func can_undo() -> bool:
@@ -67,25 +86,46 @@ func can_redo() -> bool:
 	return not undone.is_empty()
 
 
-## Undoes the last action; returns its layer (null when there was none).
-func undo() -> TEditorMap.Layer:
+## Undoes the last action; returns it (null when there was none).
+func undo() -> Edit:
 	if done.is_empty():
 		return null
 	var edit: Edit = done.pop_back()
+	if edit.is_events:
+		_restore(edit.events_before)
 	for cell: Vector2i in edit.cells:
 		_put(edit.layer.cells, cell, edit.before.get(cell))
 	undone.append(edit)
-	return edit.layer
+	return edit
 
 
-func redo() -> TEditorMap.Layer:
+func redo() -> Edit:
 	if undone.is_empty():
 		return null
 	var edit: Edit = undone.pop_back()
+	if edit.is_events:
+		_restore(edit.events_after)
 	for cell: Vector2i in edit.cells:
 		_put(edit.layer.cells, cell, edit.after.get(cell))
 	done.append(edit)
-	return edit.layer
+	return edit
+
+
+## Whether an action on the events was done or undone since the last save.
+func events_changed() -> bool:
+	for edit: Edit in done + undone:
+		if edit.is_events:
+			return true
+	return false
+
+
+func _restore(events: Array[TMapEvent]) -> void:
+	var map: TEditorMap = map_ref.get_ref() as TEditorMap if map_ref != null else null
+	if map == null:
+		return
+	map.events.clear()
+	for event: TMapEvent in events:
+		map.events.append(event.copy())
 
 
 ## Whether the map differs from its last save.
@@ -101,7 +141,7 @@ func mark_saved() -> void:
 func changed_layers() -> Array[TEditorMap.Layer]:
 	var out: Array[TEditorMap.Layer] = []
 	for edit: Edit in done + undone:
-		if not out.has(edit.layer):
+		if edit.layer != null and not out.has(edit.layer):
 			out.append(edit.layer)
 	return out
 

@@ -7,7 +7,9 @@ extends Control
 ## Painting on `active_layer` with `stamp`: left button with the pencil (a stroke is one undo step;
 ## a block stamp tiles from where the stroke starts), the bucket (Ctrl: every matching cell) or the
 ## eyedropper; the right button picks from the map at any time (drag: a block; an empty cell
-## erases), as porymap.
+## erases), as porymap. Events (the player's start, characters, warps) are drawn over the tiles; the
+## select tool picks one (click), moves it (drag; one undo step) and double-clicking a warp asks to
+## open where it leads.
 
 signal hovered(cell: Vector2i, inside: bool)
 signal zoom_changed(zoom: float)
@@ -15,8 +17,12 @@ signal zoom_changed(zoom: float)
 signal edited
 ## The eyedropper picked a stamp from the map.
 signal stamp_picked(stamp: TTileStamp)
+## The select tool picked an event (null: none).
+signal event_selected(event: TMapEvent)
+## A warp was double-clicked.
+signal warp_opened(event: TMapEvent)
 
-enum Tool { PENCIL, BUCKET, EYEDROPPER }
+enum Tool { PENCIL, BUCKET, EYEDROPPER, SELECT }
 
 const ZOOMS: Array[float] = [0.25, 0.5, 1.0, 2.0, 3.0, 4.0, 6.0, 8.0]
 const SCROLL_STEP: float = 48.0
@@ -36,6 +42,9 @@ var hidden_layers: Dictionary[String, bool] = {}
 var tool: Tool = Tool.PENCIL
 var active_layer: TEditorMap.Layer = null
 var stamp: TTileStamp = null
+var selected: TMapEvent = null
+## How see-through warps are drawn.
+const WARP_ALPHA: float = 0.35
 
 ## Seconds since the map opened: drives animated tiles.
 var time: float = 0.0
@@ -46,6 +55,10 @@ var _stroke_origin: Vector2i = Vector2i.ZERO
 var _last_painted: Vector2i = Vector2i(-99999, -99999)
 var _picking: bool = false
 var _pick_from: Vector2i = Vector2i.ZERO
+var _dragging_event: bool = false
+var _drag_offset: Vector2i = Vector2i.ZERO
+var _drag_before: Array[TMapEvent] = []
+var _drag_moved: bool = false
 
 var _panning: bool = false
 var _space_down: bool = false
@@ -62,6 +75,8 @@ func _init() -> void:
 ## Shows `value` (null: nothing) fitted to the view.
 func show_map(value: TEditorMap) -> void:
 	map = value
+	selected = null
+	_dragging_event = false
 	time = 0.0
 	_animated = false
 	if map != null:
@@ -178,8 +193,44 @@ func _draw() -> void:
 			draw_line(Vector2(bounds.position.x, y), Vector2(bounds.end.x, y), line, width)
 			y += tile.y
 	draw_rect(bounds, get_theme_color(&"border_strong", TTokens.COLORS_TYPE), false, 1.0 / zoom)
+	_draw_events(tile, view)
 	_draw_cursor(tile, bounds)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
+## The events: characters as the first frame of their sheet facing their way (a sign without one
+## as a marker), warps under them as a see-through block; the selected one outlined.
+func _draw_events(tile: Vector2, view: Rect2) -> void:
+	var accent: Color = get_theme_color(&"accent", TTokens.COLORS_TYPE)
+	var marker: Color = get_theme_color(&"warning", TTokens.COLORS_TYPE)
+	var ordered: Array[TMapEvent] = []
+	for event: TMapEvent in map.events:
+		if event.kind == TMapEvent.Kind.WARP:
+			ordered.append(event)
+	for event: TMapEvent in map.events:
+		if event.kind != TMapEvent.Kind.WARP:
+			ordered.append(event)
+	for event: TMapEvent in ordered:
+		var area: Rect2 = Rect2(Vector2(event.cell) * tile, Vector2(event.size()) * tile)
+		if not view.intersects(area):
+			continue
+		if event.kind == TMapEvent.Kind.WARP:
+			draw_rect(area, Color(accent, WARP_ALPHA))
+			draw_rect(area, accent, false, 1.0 / zoom)
+		else:
+			var sheet: Texture2D = map.sheet_texture(event.sheet)
+			if sheet != null:
+				var frame: float = sheet.get_width() / 3.0
+				var facing: int = clampi(event.text("facing", "1").to_int(), 1, 4)
+				var region: Rect2 = Rect2(0.0, (facing - 1) * frame, frame, frame)
+				var at: Vector2 = Vector2(area.position.x + tile.x / 2.0 - frame / 2.0, area.end.y - frame)
+				draw_texture_rect_region(sheet, Rect2(at, Vector2(frame, frame)), region)
+			else:
+				var inner: Rect2 = area.grow(-tile.x * 0.2)
+				draw_rect(inner, Color(marker, 0.5))
+				draw_rect(inner, marker, false, 1.0 / zoom)
+		if event == selected:
+			draw_rect(area.grow(1.0 / zoom), accent, false, 2.0 / zoom)
 
 
 ## Under the pointer: what the pencil would lay (half see-through), the block being picked, or
@@ -259,6 +310,12 @@ func _gui_input(event: InputEvent) -> void:
 		_hover(motion.position)
 		if _painting and tool == Tool.PENCIL:
 			_paint_at(_last_cell)
+		elif _dragging_event and selected != null:
+			var target: Vector2i = _last_cell - _drag_offset
+			if target != selected.cell:
+				selected.cell = target
+				_drag_moved = true
+				queue_redraw()
 		return
 	var key: InputEventKey = event as InputEventKey
 	if key != null:
@@ -297,7 +354,12 @@ func can_paint() -> bool:
 func _left(button: InputEventMouseButton) -> void:
 	var cell: Vector2i = cell_at(button.position)
 	if not button.pressed:
-		if _painting:
+		if _dragging_event:
+			_dragging_event = false
+			if _drag_moved:
+				map.history.record_events(_drag_before, map.copy_events())
+				edited.emit()
+		elif _painting:
 			_painting = false
 			if map.history.finish():
 				edited.emit()
@@ -308,6 +370,8 @@ func _left(button: InputEventMouseButton) -> void:
 	if map == null:
 		return
 	match tool:
+		Tool.SELECT:
+			_select_press(cell, button.double_click)
 		Tool.EYEDROPPER:
 			_picking = true
 			_pick_from = cell
@@ -364,13 +428,43 @@ func _paint_at(cell: Vector2i) -> void:
 	queue_redraw()
 
 
+## Selects the event at `cell` and starts dragging it; a double click on a warp opens it.
+func _select_press(cell: Vector2i, double: bool) -> void:
+	var event: TMapEvent = map.event_at(cell)
+	select_event(event)
+	if event == null:
+		return
+	if double and event.kind == TMapEvent.Kind.WARP:
+		warp_opened.emit(event)
+		return
+	_dragging_event = true
+	_drag_moved = false
+	_drag_offset = cell - event.cell
+	_drag_before = map.copy_events()
+
+
+## Selects an event (null: none).
+func select_event(event: TMapEvent) -> void:
+	if event == selected:
+		return
+	selected = event
+	event_selected.emit(event)
+	queue_redraw()
+
+
 ## Undoes (or redoes) the last action. True when there was one.
 func undo(redo_instead: bool = false) -> bool:
 	if map == null:
 		return false
-	var layer: TEditorMap.Layer = map.history.redo() if redo_instead else map.history.undo()
-	if layer == null:
+	var edit: TMapHistory.Edit = map.history.redo() if redo_instead else map.history.undo()
+	if edit == null:
 		return false
+	if edit.is_events:
+		var keep: String = selected.name if selected != null else ""
+		selected = null
+		select_event(map.event_named(keep) if not keep.is_empty() else null)
+		if selected == null:
+			event_selected.emit(null)
 	edited.emit()
 	queue_redraw()
 	return true
@@ -412,6 +506,11 @@ func _notification(what: int) -> void:
 			if map.history.finish():
 				edited.emit()
 		_picking = false
+		if _dragging_event:
+			_dragging_event = false
+			if _drag_moved:
+				map.history.record_events(_drag_before, map.copy_events())
+				edited.emit()
 		queue_redraw()
 	elif what == NOTIFICATION_THEME_CHANGED:
 		queue_redraw()

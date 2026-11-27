@@ -95,6 +95,20 @@ func _run() -> void:
 			editor._show_tab(i)
 	await _frames(40)
 	await _shot("09_wild_pokemon")
+	editor.open_map("res://maps/test_map.tscn")
+	editor.tabs.selected = 0
+	editor._show_tab(0)
+	await _frames(10)
+	editor.map_view.zoom = 3.0
+	editor.map_view.offset = Vector2(-60, -180)
+	editor.set_tool(TMapView.Tool.SELECT)
+	editor.map_view.select_event(editor.map.event_named("Breeder"))
+	await _frames(20)
+	await _shot("10_events")
+	editor.map_view.select_event(editor.map.event_named("door"))
+	await _frames(20)
+	await _shot("11_warp")
+	editor.map_view.select_event(null)
 	TProjectService.delete_dir(base)
 	quit()
 

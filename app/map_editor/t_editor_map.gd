@@ -28,7 +28,10 @@ var res_path: String = ""
 var name: String = ""
 var text: TGodotText = null
 var layers: Array[Layer] = []
+## The player's start, characters and warps (`TMapEvent`), in the file's order.
+var events: Array[TMapEvent] = []
 var history: TMapHistory = TMapHistory.new()
+var _sheets: Dictionary[String, Texture2D] = {}
 
 
 ## The maps of a project: the `res://` paths of its scenes whose root is a Tessera map, sorted.
@@ -72,7 +75,143 @@ static func load_from(project_dir: String, res_path: String) -> TEditorMap:
 		if layer.data:
 			layer.tile_set = data_set
 	map._add_missing_data_layers()
+	map.events = map._read_events()
+	map.history.map_ref = weakref(map)
 	return map
+
+
+## The map's event nodes: direct children of its root running the player, actor or warp script.
+func _read_events() -> Array[TMapEvent]:
+	var out: Array[TMapEvent] = []
+	var tile: Vector2i = tile_size()
+	var nodes: Array[TGodotText.Section] = text.of_kind("node")
+	for node: TGodotText.Section in nodes:
+		if node.attribute("parent") != ".":
+			continue
+		var script: TGodotText.Section = text.ext_resource(TGodotText.reference_id(node.property("script")))
+		var script_path: String = script.attribute("path") if script != null else ""
+		var event: TMapEvent = TMapEvent.new()
+		if script_path.ends_with("tessera_player.gd"):
+			event.kind = TMapEvent.Kind.PLAYER
+		elif script_path.ends_with("tessera_actor.gd"):
+			event.kind = TMapEvent.Kind.CHARACTER
+		elif script_path.ends_with("tessera_warp.gd"):
+			event.kind = TMapEvent.Kind.WARP
+		else:
+			continue
+		event.name = node.attribute("name")
+		event.unique_id = node.attribute("unique_id")
+		var position: String = node.property("position", "Vector2(0, 0)")
+		var inside: PackedStringArray = position.get_slice("(", 1).get_slice(")", 0).split(",")
+		var at: Vector2 = Vector2(inside[0].to_float(), inside[1].to_float()) if inside.size() == 2 else Vector2.ZERO
+		event.cell = TMapEvent.cell_for(at, tile, event.kind == TMapEvent.Kind.WARP)
+		var sheet: TGodotText.Section = text.ext_resource(TGodotText.reference_id(node.property("sheet")))
+		event.sheet = sheet.attribute("path") if sheet != null else ""
+		for key: String in node.properties:
+			if not TMapEvent.MANAGED.has(key):
+				event.properties[key] = node.properties[key]
+		for child: TGodotText.Section in nodes:
+			var parent: String = child.attribute("parent")
+			if parent != event.name and not parent.begins_with(event.name + "/"):
+				continue
+			if parent == event.name and child.attribute("name") == TMapEvent.EVENT_CHILD:
+				event.has_event = true
+				for key: String in child.properties:
+					if key != "script":
+						event.event[key] = child.properties[key]
+			else:
+				event.other_children.append(text.lines.slice(child.start, child.end))
+		out.append(event)
+	return out
+
+
+## The warp names of a project map (read from its file), in order.
+static func warp_names(project_dir: String, res_path: String) -> PackedStringArray:
+	var out: PackedStringArray = PackedStringArray()
+	var text: TGodotText = TGodotText.open(TGodotText.project_file(project_dir, res_path))
+	if text == null:
+		return out
+	for node: TGodotText.Section in text.of_kind("node"):
+		var script: TGodotText.Section = text.ext_resource(TGodotText.reference_id(node.property("script")))
+		if node.attribute("parent") == "." and script != null and script.attribute("path").ends_with("tessera_warp.gd"):
+			out.append(node.attribute("name"))
+	return out
+
+
+## The character sheets of a project: the PNGs in its `characters` folders, sorted.
+static func character_sheets(project_dir: String) -> PackedStringArray:
+	var out: PackedStringArray = PackedStringArray()
+	_collect_sheets(project_dir, "assets", false, out)
+	out.sort()
+	return out
+
+
+static func _collect_sheets(project_dir: String, relative: String, inside: bool, out: PackedStringArray) -> void:
+	var dir: String = project_dir.path_join(relative)
+	var here: bool = inside or relative.get_file() == "characters"
+	if here:
+		for file: String in DirAccess.get_files_at(dir):
+			if file.get_extension() == "png":
+				out.append("res://" + relative.path_join(file))
+	for sub: String in DirAccess.get_directories_at(dir):
+		if not sub.begins_with("."):
+			_collect_sheets(project_dir, relative.path_join(sub), here, out)
+
+
+## The character sheet of an event as a texture (read from the project once), or null.
+func sheet_texture(path: String) -> Texture2D:
+	if path.is_empty():
+		return null
+	if not _sheets.has(path):
+		var image: Image = Image.load_from_file(TGodotText.project_file(project_dir, path))
+		_sheets[path] = ImageTexture.create_from_image(image) if image != null and not image.is_empty() else null
+	return _sheets[path]
+
+
+## The event at a cell (the last one drawn there), or null.
+func event_at(cell: Vector2i) -> TMapEvent:
+	for i: int in range(events.size() - 1, -1, -1):
+		var event: TMapEvent = events[i]
+		if Rect2i(event.cell, event.size()).has_point(cell):
+			return event
+	return null
+
+
+func event_named(event_name: String) -> TMapEvent:
+	for event: TMapEvent in events:
+		if event.name == event_name:
+			return event
+	return null
+
+
+## A name no event (or other root child) has yet: `base`, then `base2`, `base3`…
+func free_name(base: String) -> String:
+	var taken: Dictionary[String, bool] = {}
+	for node: TGodotText.Section in text.of_kind("node"):
+		if node.attribute("parent") == ".":
+			taken[node.attribute("name")] = true
+	for event: TMapEvent in events:
+		taken[event.name] = true
+	var candidate: String = base
+	var n: int = 2
+	while taken.has(candidate):
+		candidate = "%s%d" % [base, n]
+		n += 1
+	return candidate
+
+
+## Changes the events as one undoable action: `change` gets the events to edit.
+func edit_events(change: Callable) -> void:
+	var before: Array[TMapEvent] = copy_events()
+	change.call()
+	history.record_events(before, copy_events())
+
+
+func copy_events() -> Array[TMapEvent]:
+	var out: Array[TMapEvent] = []
+	for event: TMapEvent in events:
+		out.append(event.copy())
+	return out
 
 
 ## Gives the map the data layers it lacks (a map made before the Behavior layer existed), empty and
@@ -171,6 +310,8 @@ func save() -> Error:
 		text.set_property(changed.section, "tile_map_data", changed.cells.to_value())
 	if not added.is_empty():
 		_insert_layers(added)
+	if history.events_changed():
+		_write_events()
 	var error: Error = text.save()
 	if error == OK:
 		history.mark_saved()
@@ -196,6 +337,75 @@ func _insert_layers(added: Array[Layer]) -> void:
 		var item: Layer = layer(node.attribute("name"))
 		if item != null and node.attribute("type") == "TileMapLayer":
 			item.section = node
+
+
+## Replaces the event nodes in the text with `events`: where the first one was (after the layers
+## when the map had none), every other line as it was.
+func _write_events() -> void:
+	var old: Array[TMapEvent] = _read_events()
+	var names: Dictionary[String, bool] = {}
+	for event: TMapEvent in old:
+		names[event.name] = true
+	var ranges: Array[Vector2i] = []
+	for node: TGodotText.Section in text.of_kind("node"):
+		var parent: String = node.attribute("parent")
+		var top: String = parent.get_slice("/", 0)
+		if (parent == "." and names.has(node.attribute("name"))) or (parent != "." and names.has(top)):
+			ranges.append(Vector2i(node.start, node.end))
+	var insert_at: int = -1
+	if not ranges.is_empty():
+		insert_at = ranges[0].x
+	else:
+		for item: Layer in layers:
+			if item.section != null:
+				insert_at = maxi(insert_at, item.section.end)
+		if insert_at < 0:
+			insert_at = text.lines.size()
+	var lines: PackedStringArray = text.lines
+	for i: int in range(ranges.size() - 1, -1, -1):
+		for line: int in range(ranges[i].y - 1, ranges[i].x - 1, -1):
+			lines.remove_at(line)
+	text.lines = lines
+	var block: PackedStringArray = PackedStringArray()
+	var tile: Vector2i = tile_size()
+	var ext: Callable = _ext_id
+	var ext_lines_before: int = text.lines.size()
+	for event: TMapEvent in events:
+		var event_lines: PackedStringArray = event.to_lines(ext, tile)
+		block.append_array(event_lines)
+	insert_at += text.lines.size() - ext_lines_before
+	var at: int = mini(insert_at, text.lines.size())
+	if at > 0 and at <= text.lines.size() and not text.lines[at - 1].is_empty():
+		block.insert(0, "")
+	text.lines = text.lines.slice(0, at) + block + text.lines.slice(at)
+	text.parse("\n".join(text.lines))
+	for node: TGodotText.Section in text.of_kind("node"):
+		var item: Layer = layer(node.attribute("name"))
+		if item != null and node.attribute("type") == "TileMapLayer":
+			item.section = node
+
+
+## The id of the map's ext resource with this type and path, added after the others when missing.
+func _ext_id(type: String, path: String) -> String:
+	for section: TGodotText.Section in text.of_kind("ext_resource"):
+		if section.attribute("path") == path:
+			return section.attribute("id")
+	var last: int = 1
+	for section: TGodotText.Section in text.of_kind("ext_resource"):
+		last = maxi(last, section.end)
+	var id: String = "%d_%s" % [text.of_kind("ext_resource").size() + 1, str(randi()).md5_text().substr(0, 5)]
+	var line: String = "[ext_resource type=\"%s\" path=\"%s\" id=\"%s\"]" % [type, path, id]
+	var lines: PackedStringArray = text.lines
+	var at: int = last
+	while at > 0 and lines[at - 1].is_empty() and text.of_kind("ext_resource").size() > 0:
+		at -= 1
+	lines.insert(at, line)
+	text.lines = lines
+	text.parse("\n".join(text.lines))
+	var header: TGodotText.Section = text.sections[0] if not text.sections.is_empty() else null
+	if header != null and header.attributes.has("load_steps"):
+		text.lines[header.start] = text.lines[header.start].replace("load_steps=%s" % header.attribute("load_steps"), "load_steps=%d" % (header.attribute("load_steps").to_int() + 1))
+	return id
 
 
 static func _same(a: TTileCells.Tile, b: TTileCells.Tile) -> bool:

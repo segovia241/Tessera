@@ -64,6 +64,7 @@ func run() -> void:
 	var checks: Array[Node] = editor.find_children("*", "CheckBox", true, false)
 	check(checks.size() == 5, "the Layers tab lists the map's layers (%d)" % checks.size())
 	await _test_effects_tab(editor)
+	await _test_events(editor)
 	check(not view.is_layer_visible("Collision") and not view.is_layer_visible("Behavior"), "data layers start hidden")
 	check(editor.status_label.text.contains("petalburg_city"), "the status line names the map")
 	await _test_animated_tile(editor)
@@ -198,3 +199,33 @@ func _test_effects_tab(editor: TEditorScreen) -> void:
 	check(TStepEffects.read(panel.file_path())[panel.effects.size() - 1].hold, "effects: changes are written")
 	editor._show_tab(1)
 	await _frames(1)
+
+
+func _test_events(editor: TEditorScreen) -> void:
+	var was: String = editor.map.res_path
+	check(editor.open_map("res://maps/test_map.tscn"), "events: the test map opens")
+	await _frames(2)
+	var count: int = editor.map.events.size()
+	var added: TMapEvent = editor.add_event(&"character")
+	check(added != null and editor.map.events.size() == count + 1 and editor.map_view.selected == added, "events: Add event places a character and selects it")
+	check(editor.inspector.visible and editor.map_view.tool == TMapView.Tool.SELECT, "events: the inspector shows and the select tool is on")
+	var press: InputEventKey = InputEventKey.new()
+	press.pressed = true
+	press.keycode = KEY_D
+	press.ctrl_pressed = true
+	check(editor.handle_editor_key(press), "events: Ctrl + D")
+	check(editor.map.events.size() == count + 2 and editor.map_view.selected != added and editor.map_view.selected.cell != added.cell, "events: duplicated next to it and selected")
+	press.ctrl_pressed = false
+	press.keycode = KEY_DELETE
+	editor.handle_editor_key(press)
+	check(editor.map.events.size() == count + 1 and editor.map_view.selected == null and not editor.inspector.visible, "events: Del deletes the selected one")
+	editor.map_view.select_event(editor.map.event_named("Player"))
+	editor.handle_editor_key(press)
+	check(editor.map.event_named("Player") != null, "events: the player's start is never deleted")
+	editor.map_view.undo()
+	editor.map_view.undo()
+	editor.map_view.undo()
+	check_eq(editor.map.events.size(), count, "events: undone")
+	editor.map.history.mark_saved()
+	editor.open_map(was)
+	await _frames(2)
