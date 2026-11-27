@@ -15,11 +15,14 @@ extends RefCounted
 const FILE: String = "res://data/trainers.json"
 const THIS: String = "THIS"
 
+static var _watching: Array[TBw2FieldEvent] = []
+
 
 static func register() -> void:
 	TScript.register("trainerbattle_single", battle_command)
 	TScript.register("trainerbattle_no_intro", battle_no_intro_command)
 	TScript.register("trainerbattle_two_trainers", battle_command)
+	TScript.register("trainerapproach", approach_command)
 
 
 ## The trainer an ID names for a script: {key, name, party (Array[TPokemon]), intro, defeat, money};
@@ -38,6 +41,93 @@ static func find(ctx: TScriptContext, id: String) -> Dictionary:
 ## `from_actor`, for tests.
 static func find_for_test(map: TesseraMap, actor: TesseraActor) -> Dictionary:
 	return from_actor(actor, map)
+
+
+## Sight: after each step of the local player, a trainer not yet beaten that sees them straight
+## ahead (up to its `sight` cells, nothing in between) runs its `Spotted` script: "!", it walks up to
+## the player (`trainerapproach`) and its battle begins.
+static func watch(data: TBw2FieldEvent) -> void:
+	var map: TesseraMap = _map_of(data)
+	if map == null or map.world == null or not is_instance_valid(data):
+		return
+	if not _watching.has(data):
+		_watching.append(data)
+	var on_step: Callable = _on_step.bind(map)
+	if not map.world.step_finished.is_connected(on_step):
+		map.world.step_finished.connect(on_step)
+
+
+static func _on_step(actor: TActor, map: TesseraMap) -> void:
+	if not is_instance_valid(map):
+		return
+	var player: TesseraPlayer = TBw2Encounters.local_player(map)
+	if player == null or player.actor != actor or TBw2Encounters.is_busy() or TBw2WildBattle.is_running():
+		return
+	var scripts: TesseraMapScripts = TesseraMapScripts.of(map)
+	if scripts == null or scripts.is_running() or player.player_controller.is_locked():
+		return
+	for data: TBw2FieldEvent in _watching.duplicate():
+		if not is_instance_valid(data):
+			_watching.erase(data)
+		elif _map_of(data) == map and _spots(data, map, actor):
+			return
+
+
+## Runs the trainer's `Spotted` script when it sees the player. True when it did.
+static func _spots(data: TBw2FieldEvent, map: TesseraMap, player_actor: TActor) -> bool:
+	var trainer: TesseraActor = data.get_parent() as TesseraActor
+	if trainer == null or trainer.actor == null or not trainer.visible or TScript.trainer_defeated(str(from_actor(trainer, map).get("key", ""))):
+		return false
+	if not sees(map.world, trainer.actor, player_actor.cell, data.sight):
+		return false
+	var event: TesseraEvent = trainer.get_node_or_null("Event") as TesseraEvent
+	if event == null or not event.script_label.ends_with(":Main"):
+		return false
+	TesseraMapScripts.of(map).run(event.script_label.trim_suffix(":Main") + ":Spotted", trainer)
+	return true
+
+
+## Whether a character at `trainer` sees `cell`: straight ahead, within `sight` cells, nothing
+## blocking or standing in between.
+static func sees(world: TWorld, trainer: TActor, cell: Vector2i, sight: int) -> bool:
+	var ahead: Vector2i = TDir.vector(trainer.facing)
+	var offset: Vector2i = cell - trainer.cell
+	var along: int = offset.x * ahead.x + offset.y * ahead.y
+	if along < 1 or along > sight or offset != ahead * along:
+		return false
+	for step: int in range(1, along):
+		var between: Vector2i = trainer.cell + ahead * step
+		if world.grid.is_blocked(between) or world.actor_at(between) != null:
+			return false
+	return true
+
+
+## `trainerapproach`: "!" over the character the script runs for, then it walks up to the player;
+## both face each other.
+static func approach_command(ctx: TScriptContext, _a: PackedStringArray) -> Variant:
+	var trainer: TesseraActor = ctx.target
+	var player: TesseraPlayer = ctx.player()
+	if trainer == null or player == null or ctx.map == null:
+		return null
+	var balloon: TBw2WildEmote = TBw2WildEmote.show_balloon(trainer, TBw2WildEmote.EXCLAIM)
+	var world: TWorld = ctx.map.world
+	return func() -> bool:
+		if is_instance_valid(balloon) or trainer.actor.is_moving():
+			return false
+		var offset: Vector2i = player.actor.cell - trainer.actor.cell
+		if absi(offset.x) + absi(offset.y) <= 1:
+			world.face(player.actor, TDir.opposite(trainer.actor.facing))
+			return true
+		if world.try_step(trainer.actor, trainer.actor.facing, TMotion.WALK) != TCollision.NONE:
+			return true
+		return false
+
+
+static func _map_of(node: Node) -> TesseraMap:
+	var at: Node = node
+	while at != null and not at is TesseraMap:
+		at = at.get_parent()
+	return at as TesseraMap
 
 
 ## A trainer set on a character (its `Pokemon` component of kind Trainer).

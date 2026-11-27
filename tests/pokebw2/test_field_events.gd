@@ -41,6 +41,7 @@ func run() -> void:
 	check(tree.visible, "berry tree: stays")
 	await _close_messages()
 	await _test_trainer(map)
+	await _test_sight(map)
 	map.queue_free()
 	await _frames(2)
 
@@ -60,9 +61,29 @@ func _test_trainer(map: TesseraMap) -> void:
 	var found: Dictionary = TBw2Trainers.find_for_test(map, joey)
 	check(found.get("name") == "Joey" and (found.get("party", []) as Array).size() == 2, "trainer: its name and team from the editor's component")
 	_talk(map, joey)
+	var seen_trainer: bool = await _fight_through(lead)
+	var refused_run: bool = _refused_ball
+	await _frames(10)
+	check(seen_trainer and _team_size == 2, "trainer: the battle has its two Pokémon, no running")
+	check(refused_run, "trainer: no Balls against a trainer")
+	check(TScript.trainer_defeated(str(found["key"])), "trainer: beaten for good (%s)" % found["key"])
+	check(TBag.current().money == money + 4 * 3 * 4, "trainer: the prize money (%d)" % (TBag.current().money - money))
+	await _close_messages()
+	_talk(map, joey)
+	await _frames(20)
+	check(TBw2WildBattle.active == null and not TBw2Encounters.is_busy(), "trainer: beaten, it only talks")
+	await _close_messages()
+
+
+var _refused_ball: bool = false
+var _team_size: int = 0
+
+
+## Drives a trainer battle that starts from a script to its end; whether one was seen.
+func _fight_through(lead: TPokemon) -> bool:
 	var battle: TBw2WildBattle = null
 	var seen_trainer: bool = false
-	var refused_run: bool = false
+	_refused_ball = false
 	for i: int in 12000:
 		await physics_frame
 		if TMessage.is_open() and TBw2WildBattle.active == null:
@@ -70,8 +91,9 @@ func _test_trainer(map: TesseraMap) -> void:
 		if TBw2WildBattle.active != null:
 			battle = TBw2WildBattle.active
 		if battle != null and TBw2WildBattle.active != null and battle.scene != null:
-			seen_trainer = seen_trainer or (battle.is_trainer() and battle.wild.size() == 2 and not bool(battle.context.get("can_run", true)))
-			refused_run = refused_run or battle.ball_refusal() == &"BW2_BATTLE_BALL_TRAINER"
+			seen_trainer = seen_trainer or (battle.is_trainer() and not bool(battle.context.get("can_run", true)))
+			_team_size = battle.wild.size()
+			_refused_ball = _refused_ball or battle.ball_refusal() == &"BW2_BATTLE_BALL_TRAINER"
 			battle.interactive = false
 			battle.scene.presenter.speed = 0.0
 			if battle.scene.command_menu.visible:
@@ -81,15 +103,46 @@ func _test_trainer(map: TesseraMap) -> void:
 		if TBw2WildBattle.active == null and not TBw2Encounters.is_busy() and seen_trainer:
 			break
 	await _frames(10)
-	check(seen_trainer, "trainer: the battle has its two Pokémon, no running")
-	check(refused_run, "trainer: no Balls against a trainer")
-	check(TScript.trainer_defeated(str(found["key"])), "trainer: beaten for good (%s)" % found["key"])
-	check(TBag.current().money == money + 4 * 3 * 4, "trainer: the prize money (%d)" % (TBag.current().money - money))
+	return seen_trainer
+
+
+func _test_sight(map: TesseraMap) -> void:
+	TParty.current().at(0).heal()
+	var row: Vector2i = _free_row(map, 5)
+	var sam: TesseraActor = _add(map, "ZzSam", row + Vector2i(4, 0), TBw2FieldEvent.Kind.TRAINER, "", 1, "")
+	var data: TBw2FieldEvent = sam.get_node("Pokemon") as TBw2FieldEvent
+	data.trainer_name = "Sam"
+	data.party = PackedStringArray(["Patrat 2"])
+	data.sight = 4
+	map.register_actor_node(sam)
+	await _frames(2)
+	var player: TesseraPlayer = TBw2Encounters.local_player(map)
+	map.world.face(sam.actor, TDir.LEFT)
+	check(TBw2Trainers.sees(map.world, sam.actor, row + Vector2i(1, 0), 4) and not TBw2Trainers.sees(map.world, sam.actor, row + Vector2i(1, 1), 4)
+		and not TBw2Trainers.sees(map.world, sam.actor, row + Vector2i(6, 0), 4), "sight: straight ahead only, within its range")
+	map.world.place_actor(player.actor, row + Vector2i(1, 0), TDir.DOWN)
+	map.world.step_finished.emit(player.actor)
+	var seen: bool = await _fight_through(TParty.current().at(0))
+	check(seen, "sight: seeing the player, it walks up and battles")
+	check(TScript.trainer_defeated(str(TBw2Trainers.find_for_test(map, sam)["key"])), "sight: beaten after the battle")
 	await _close_messages()
-	_talk(map, joey)
+	map.world.step_finished.emit(player.actor)
 	await _frames(20)
-	check(TBw2WildBattle.active == null and not TBw2Encounters.is_busy(), "trainer: beaten, it only talks")
+	check(not TBw2Encounters.is_busy() and TBw2WildBattle.active == null, "sight: a beaten trainer does not battle again")
 	await _close_messages()
+
+
+## The left end of `length` free cells in a row on the map.
+func _free_row(map: TesseraMap, length: int) -> Vector2i:
+	for y: int in range(1, map.world.grid.size.y - 1):
+		for x: int in range(1, map.world.grid.size.x - length):
+			var free: bool = true
+			for i: int in length:
+				var cell: Vector2i = Vector2i(x + i, y)
+				free = free and not map.world.grid.is_blocked(cell) and map.world.actor_at(cell) == null
+			if free:
+				return Vector2i(x, y)
+	return Vector2i(1, 1)
 
 
 func _attack(pokemon: TPokemon) -> int:

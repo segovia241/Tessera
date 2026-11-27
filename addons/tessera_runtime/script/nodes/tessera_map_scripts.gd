@@ -150,7 +150,8 @@ func add_event(event: TesseraEvent) -> void:
 func run(script_label: String, target: TesseraActor = null, talk: TTalkSession = null) -> TScriptContext:
 	var label: String = script_label.strip_edges()
 	var cut: int = label.rfind(":")
-	if label.begins_with("res://") and cut > 5:
+	var scheme: int = label.find("://")
+	if scheme > 0 and cut > scheme + 2:
 		return run_file(label.substr(0, cut), label.substr(cut + 1), target, talk)
 	if script_file.is_empty():
 		push_warning("TesseraMapScripts: the map has no script file for the label '%s'" % label)

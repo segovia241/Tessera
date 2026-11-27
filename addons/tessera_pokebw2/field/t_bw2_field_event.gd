@@ -39,3 +39,5 @@ func _ready() -> void:
 	var path: String = TBw2FieldEvents.PROGRAM_PREFIX + str(get_path())
 	TScript.register_program(path, TBw2FieldEvents.source(self))
 	event.script_label = path + ":Main"
+	if kind == Kind.TRAINER and sight > 0:
+		TBw2Trainers.watch.call_deferred(self)

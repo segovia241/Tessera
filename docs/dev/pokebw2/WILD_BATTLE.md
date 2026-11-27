@@ -161,5 +161,10 @@ team "Species level", sight, intro and defeat texts, base money); talking to it 
 `trainerbattle_single(THIS)`. Scripts can also name a trainer of `res://data/trainers.json`. Beaten,
 it is kept in the save (`TScript.set_trainer_defeated`) and only says its defeat text.
 
+Sight: after each step of the player, a trainer not yet beaten that sees them straight ahead (up
+to its `sight` cells, nothing blocking or standing in between) runs its `Spotted` script: a "!"
+balloon, it walks up (`trainerapproach`), and its battle. One listener per map checks every trainer
+on it (`TBw2Trainers.watch`).
+
 The simulator runs a warm-up battle on the main thread before the first battle of a run
 (`TShowdownEngine.warm_up`): started cold on the battle thread, its classes' static data was missing.

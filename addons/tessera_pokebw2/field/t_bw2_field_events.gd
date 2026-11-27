@@ -29,7 +29,8 @@ static func source(event: TBw2FieldEvent) -> String:
 		TBw2FieldEvent.Kind.BERRY_TREE:
 			body = "berrytree(%s, %d, %s)" % [event.item, event.quantity, str(event.get_path()).md5_text().substr(0, 12)]
 		TBw2FieldEvent.Kind.TRAINER:
-			body = "lock\n\tfaceplayer\n\ttrainerbattle_single(THIS)\n\trelease"
+			return "script Main {\n\tlock\n\tfaceplayer\n\ttrainerbattle_single(THIS)\n\trelease\n}\n" \
+				+ "script Spotted {\n\tlock\n\ttrainerapproach\n\ttrainerbattle_single(THIS)\n\trelease\n}\n"
 		TBw2FieldEvent.Kind.STATIC:
 			body = "lock\n\tfaceplayer\n\tsetwildbattle(%s, %d)\n\tdowildbattle\n\trelease" % [event.species, event.level]
 	return "script Main {\n\t%s\n}\n" % body
