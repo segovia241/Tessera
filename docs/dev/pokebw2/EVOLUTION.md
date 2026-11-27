@@ -27,9 +27,10 @@ level, which the scene teaches with `TBw2MoveLearning`.
 `TBw2EvolutionScreen` follows `shinka_demo.c`, `shinka_demo_view.c` and `shinka_demo_effect.c` frame
 by frame (60 a second), on the DS's 256x192 top screen scaled to the screen's height:
 
-- From black (16 frames), six black curtains part into the bars over the white backdrop (130 frames;
-  the cell animations `00.nanr` exported to `art/evolution/curtains.json`, the backdrop and bars from
-  the BG `04.nscr`/`05`/`03`). "What? X is evolving!".
+- From black (16 frames), six black curtains part into the bars (130 frames; the cell animations
+  `00.nanr` exported to `art/evolution/curtains.json`, the bars from the BG `04.nscr`/`05`/`03`).
+  Behind, Pokémon Essentials' evolution background (`background.png`, 512x384, covering the screen;
+  B2W2's own backdrop is plain white, kept as `background_bw2.png`). "What? X is evolving!".
 - Its cry, then the evolution music. The sprite turns white (16 frames), waits 8, and its 18 by 18
   pieces (`TBw2EvolutionPieces`, a port of `EvolutionDemoPieces_Move`) take their colors back (31
   frames), fly up two a frame into a helix spinning faster for 100 frames and slower from 200 to 240,
@@ -37,7 +38,8 @@ by frame (60 a second), on the DS's 256x192 top screen scaled to the screen's he
 - 30 frames after they are home, the light columns (the effect's 3D model, 101 frames, forward 5 a
   frame, held 3, back 2) grow; held, the new form shows white, then fades in over 32 frames and cries
   30 frames later.
-- Sparkles from the start (`TBw2EvolutionParticles`: the SPL emitters of `particles.json` started on
+- Sparkles from the start (textures with a flipped repeat drawn mirrored, as the DS does, so a quarter
+  glow is a whole one) (`TBw2EvolutionParticles`: the SPL emitters of `particles.json` started on
   `sParticleEvents`' frames, 0, 500, 755 and 783).
 - B while the pieces fly stops it (not with a stone): sparkles stop in 30 frames, the columns play at
   once, and the old form comes back. "Huh? X stopped evolving!".

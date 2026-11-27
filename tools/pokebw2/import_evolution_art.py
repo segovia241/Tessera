@@ -2,7 +2,8 @@
 
 python3 tools/pokebw2/import_evolution_art.py [path to pokebw2]
 
-Writes addons/tessera_pokebw2/art/evolution/: background.png (the main screen's BG: 05's tiles laid
+Writes addons/tessera_pokebw2/art/evolution/: background.png (Pokémon Essentials' evolution
+background, the one the scene shows), background_bw2.png (the main screen's BG: 05's tiles laid
 out by 04.nscr with 03's palette, the top 256x192), the particle textures of 10/ and the glow
 model's textures of 08/; the music and fanfare from Pokémon Essentials (no B2W2 audio is extracted).
 """
@@ -57,7 +58,7 @@ def main() -> None:
     pokebw2 = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parent / "pokebw2"
     src = pokebw2 / "res/graphics/evolution_demo"
     OUT.mkdir(parents=True, exist_ok=True)
-    compose(src).save(OUT / "background.png")
+    compose(src).save(OUT / "background_bw2.png")
     for name in ["texture00", "texture01", "texture02", "texture03", "texture04"]:
         shutil.copy(src / "10" / (name + ".png"), OUT / ("particle_" + name[-2:] + ".png"))
     shutil.copy(src / "10/particles.json", OUT / "particles.json")
@@ -67,6 +68,7 @@ def main() -> None:
     if essentials.exists():
         shutil.copy(essentials / "BGM/Evolution.ogg", OUT / "evolution.ogg")
         shutil.copy(essentials / "ME/Evolution success.ogg", OUT / "evolution_success.ogg")
+        shutil.copy(essentials.parent / "Graphics/UI/evolution_bg.png", OUT / "background.png")
     print("written", OUT)
 
 

@@ -36,6 +36,8 @@ class Spark:
 
 
 var emitters_data: Array = []
+## Per texture name, how it repeats: "st", "s", "t" or "none" (the file's `textures[].flip`).
+var texture_flips: Dictionary[String, String] = {}
 var textures: Dictionary[String, Texture2D] = {}
 var emitters: Array[Emitter] = []
 var sparks: Array[Spark] = []
@@ -52,6 +54,9 @@ func _init(seed_value: int = 0) -> void:
 		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(FILE))
 		if parsed is Dictionary:
 			emitters_data = (parsed as Dictionary).get("emitters", [])
+			for entry: Variant in (parsed as Dictionary).get("textures", []):
+				if entry is Dictionary:
+					texture_flips[str((entry as Dictionary).get("name", ""))] = str((entry as Dictionary).get("flip", "none"))
 
 
 func start() -> void:
@@ -201,8 +206,35 @@ func _texture(name: String) -> Texture2D:
 		return textures[name]
 	var path: String = TEXTURE_DIR + "particle_" + name.right(2) + ".png"
 	var loaded: Texture2D = load(path) as Texture2D if ResourceLoader.exists(path) else null
+	if loaded != null:
+		loaded = _mirrored(loaded, texture_flips.get(name, "none"))
 	textures[name] = loaded
 	return loaded
+
+
+## The texture as the DS draws it on a particle: a flipped repeat (`flip` "s", "t" or "st") shows the
+## image and its mirror side by side, so a quarter of a glow becomes the whole glow.
+static func _mirrored(texture: Texture2D, flip: String) -> Texture2D:
+	if flip != "s" and flip != "t" and flip != "st":
+		return texture
+	var image: Image = texture.get_image()
+	if image.is_compressed():
+		image.decompress()
+	image.convert(Image.FORMAT_RGBA8)
+	var w: int = image.get_width()
+	var h: int = image.get_height()
+	var across: int = 2 if flip.contains("s") else 1
+	var down: int = 2 if flip.contains("t") else 1
+	var out: Image = Image.create_empty(w * across, h * down, false, Image.FORMAT_RGBA8)
+	for y: int in down:
+		for x: int in across:
+			var part: Image = image.duplicate() as Image
+			if x == 1:
+				part.flip_x()
+			if y == 1:
+				part.flip_y()
+			out.blit_rect(part, Rect2i(0, 0, w, h), Vector2i(x * w, y * h))
+	return ImageTexture.create_from_image(out)
 
 
 ## An SPL in-peak-out curve: `start` to `mid` until `in`/255 of the life, `mid` until `out`/255,

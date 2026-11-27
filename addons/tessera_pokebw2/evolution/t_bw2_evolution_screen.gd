@@ -3,7 +3,7 @@ extends TGameScreen
 ## B2W2's evolution scene (`shinka_demo.c`, `shinka_demo_view.c`, `shinka_demo_effect.c`), frame by
 ## frame at 60 a second, drawn on the DS's 256x192 top screen scaled to the screen's height:
 ##
-## 1. From black, six black curtains part into the bars above and below the white backdrop (the
+## 1. From black, six black curtains part into the bars above and below the backdrop (the
 ##    scene's cell animations, `art/evolution/curtains.json`); "What? X is evolving!".
 ## 2. Its cry, the evolution music; the Pokémon turns white (16 frames), breaks into its 18 by 18
 ##    pieces (`TBw2EvolutionPieces`) that take their colors back (31 frames), fly up into a spinning
@@ -24,6 +24,9 @@ const BAR_HEIGHT: float = 24.0
 const ART: String = "res://addons/tessera_pokebw2/art/evolution/"
 const SPRITE_PROVIDER: String = "res://addons/tessera_pokebw2/battle/scene/sprite_provider.tres"
 const MUSIC: String = ART + "evolution.ogg"
+## The backdrop behind the Pokémon: Pokémon Essentials' evolution background (512x384, the DS top
+## screen at twice its size), covering the screen.
+const BACKGROUND: String = ART + "background.png"
 const FANFARE: String = ART + "evolution_success.ogg"
 const BACKDROP: Color = Color.WHITE
 const CURTAIN_FRAMES: int = 130
@@ -60,6 +63,7 @@ var _new_white: Texture2D = null
 var _curtain: Texture2D = null
 var _curtains: Array = []
 var _glow: Texture2D = null
+var _background: Texture2D = null
 var _pieces: TBw2EvolutionPieces = null
 var _particles: TBw2EvolutionParticles = null
 var _view: View = View.WHITEN
@@ -102,6 +106,7 @@ func _opened() -> void:
 	_particles = TBw2EvolutionParticles.new(hash(pokemon.species + into))
 	_curtain = load(ART + "curtain.png") as Texture2D
 	_glow = load(ART + "glow_01.png") as Texture2D
+	_background = load(BACKGROUND) as Texture2D if ResourceLoader.exists(BACKGROUND) else null
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(ART + "curtains.json")) if FileAccess.file_exists(ART + "curtains.json") else null
 	if parsed is Dictionary:
 		_curtains = (parsed as Dictionary).get("sequences", [])
@@ -378,6 +383,10 @@ func _draw() -> void:
 	var zoom: float = size.y / STAGE.y
 	var origin: Vector2 = Vector2((size.x - STAGE.x * zoom) / 2.0, 0.0)
 	draw_rect(Rect2(Vector2.ZERO, size), BACKDROP)
+	if _background != null:
+		var cover: float = maxf(size.x / _background.get_width(), size.y / _background.get_height())
+		var shown: Vector2 = Vector2(_background.get_size()) * cover
+		draw_texture_rect(_background, Rect2((size - shown) / 2.0, shown), false)
 	if _sprite_visible:
 		_draw_sprite(origin, zoom)
 	else:
