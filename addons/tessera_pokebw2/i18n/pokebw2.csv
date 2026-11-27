@@ -571,15 +571,28 @@ BW2_FLAG_REPEL_STEPS_INFO,"VAR_REPEL_STEP_COUNT: steps the Repel still lasts. Wh
 BW2_REPEL_WORE_OFF,Repel's effect wore off...,Se acabó el efecto del Repelente...
 BW2_BERRY_TREE_EMPTY,There are no Berries left. They grow back tomorrow.,No quedan bayas. Volverán a crecer mañana.
 BW2_FLAG_WILD_OVERWORLD,Wild Pokémon,Pokémon salvajes
-BW2_FLAG_WILD_OVERWORLD_INFO,"Classic: random encounters in grass and water. Visible: Pokémon out on the map, touch one to battle it. Mixed: both. A map can set its own.","Clásico: encuentros aleatorios en hierba y agua. Visibles: los Pokémon andan por el mapa y al tocarlos empieza el combate. Mixto: ambos. Cada mapa puede tener el suyo."
+BW2_FLAG_WILD_OVERWORLD_INFO,"Classic: random encounters in grass and water. Visible: Pokémon out on the map, touch one to battle it. Mixed: both. A map can set its own.",Clásico: encuentros aleatorios en hierba y agua. Visibles: los Pokémon andan por el mapa y al tocarlos empieza el combate. Mixto: ambos. Cada mapa puede tener el suyo.
 BW2_WILD_MODE_CLASSIC,Classic,Clásico
 BW2_WILD_MODE_VISIBLE,Visible,Visibles
 BW2_WILD_MODE_MIXED,Mixed,Mixto
 BW2_BATTLE_BALL_TRAINER,The Trainer blocked your Poké Ball! Don't be a thief!,¡El Entrenador ha desviado la Poké Ball! ¡No seas ladrón!
 BW2_BATTLE_TRAINER_DEFEATED,You defeated {trainer}!,¡Has derrotado a {trainer}!
 BW2_BATTLE_PRIZE_MONEY,{player} got ₽{money} for winning!,¡{player} ha ganado {money} ₽ por la victoria!
-BW2_EVOLUTION_START,What? {pokemon} is evolving!,¡Anda! ¡{pokemon} está evolucionando!
+BW2_EVOLUTION_START,What? {pokemon} is evolving!,¿Qué? ¡{pokemon} está evolucionando!
 BW2_EVOLUTION_STOPPED,Huh? {pokemon} stopped evolving!,¿Eh? ¡{pokemon} ha dejado de evolucionar!
-BW2_EVOLUTION_DONE,Congratulations! Your {pokemon} evolved into {species}!,¡Enhorabuena! ¡Tu {pokemon} ha evolucionado en {species}!
-BW2_EVOLUTION_LEARNED,{pokemon} learned {move}!,¡{pokemon} ha aprendido {move}!
+BW2_EVOLUTION_DONE,Congratulations! Your {pokemon} evolved into {species}!,¡Enhorabuena! ¡Tu {pokemon} se ha convertido en {species}!
 BW2_EVOLUTION_NO_EFFECT,It won't have any effect.,No tendría ningún efecto.
+BW2_MOVE_LEARNED,{pokemon} learned {move}!,¡{pokemon} ha aprendido {move}!
+BW2_MOVE_WANTS_TO_LEARN,{pokemon} wants to learn the move {move}.,{pokemon} quiere aprender el movimiento {move}.
+BW2_MOVE_ALREADY_FOUR,"However, {pokemon} already knows four moves.",Pero {pokemon} ya conoce cuatro movimientos.
+BW2_MOVE_DELETE_ASK,Should a move be deleted and replaced with {move}?,¿Quieres que olvide un movimiento y lo sustituya por {move}?
+BW2_MOVE_CHOICE_FORGET,FORGET,OLVIDAR
+BW2_MOVE_CHOICE_KEEP,KEEP OLD MOVES!,¡MANTENER LOS DE ANTES!
+BW2_MOVE_POOF,"1, 2, and... ... ... Ta-da!","1, 2 y... ... ... ¡Puf!"
+BW2_MOVE_FORGOT,{pokemon} forgot how to use {move}.,{pokemon} ha olvidado cómo usar {move}.
+BW2_MOVE_AND,And...,Y...
+BW2_MOVE_LEARNED_HOW,{pokemon} learned how to use {move}!,¡{pokemon} ha aprendido a usar {move}!
+BW2_MOVE_GIVE_UP,Give up on learning the move {move}?,¿Dejar de aprender el movimiento {move}?
+BW2_MOVE_DID_NOT_LEARN,{pokemon} did not learn {move}.,{pokemon} no ha aprendido {move}.
+BW2_FLAG_BATTLE_EVOLUTION,Evolve during battles,Evolucionar durante los combates
+BW2_FLAG_BATTLE_EVOLUTION_INFO,"A Pokémon that grows a level in a battle evolves right there, over the battle, instead of after it.","Un Pokémon que sube de nivel en un combate evoluciona en ese momento, sobre el combate, en lugar de al terminar."

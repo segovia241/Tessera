@@ -1,25 +1,58 @@
 # Evolution
 
+## When
+
 `TBw2Evolution` (addons/tessera_pokebw2/evolution) reads when a species evolves from the Dex: each
 evolution's `evo_type`, `evo_level`, `evo_item`, `evo_move`, `evo_condition` and gender.
 
 - By level: its level reached; `levelFriendship` (friendship 220 or more); `levelHold` (holding the
-  item); `levelMove` (knowing the move); "during the day" / "at night" conditions use B2W2's day
-  period (`TBw2WildBattle.is_night`). An Everstone held stops it.
-- By item (`useItem`): the evolution stones, used from the bag (field effect `bw2_field_20`, the item
-  data's field use 20): the party screen asks for a Pokémon; one the stone does nothing to gets
-  "It won't have any effect." and keeps the stone.
+  item); `levelMove` (knowing the move); "during the day" / "at night" use B2W2's day period. An
+  Everstone held stops it.
+- By item (`useItem`): the evolution stones from the bag (field effect `bw2_field_20`): the party
+  screen asks for a Pokémon; one the stone does nothing to gets "It won't have any effect.".
 - Trades and the other kinds are not done.
 
-`evolve` changes the species: a nickname equal to the old species name follows the new one, the HP
-keep the damage, the ability keeps its slot, and the moves the new species learns at its level are
-learned while there is room (no replacing yet).
+After a battle won or a capture, each member that grew a level in it and can evolve goes through the
+scene before the field comes back. With the flag `FLAG_BATTLE_EVOLUTION` (off by default, as
+NoomEngine's `battle_evolution`) it evolves right after its level-up message, over the battle: the
+simulator's Pokémon becomes the new species (`TBw2WildEngine.evolve_member`: species, HP, moves) and
+the field shows it.
 
-`TBw2EvolutionScreen` is the scene: "What? X is evolving!", the Pokémon flashing white between its
-old and new shapes, faster and faster, for 4 seconds; B stops it ("Huh? X stopped evolving!"),
-except with a stone. Then its cry, "Congratulations! Your X evolved into Y!" and the moves learned.
-It is a `TGameScreen` built in code and pushed on the screens' stack, so messages show over it.
+`evolve` changes the species (a nickname equal to the old species name follows the new one, the HP
+keep the damage, the ability keeps its slot) and returns the moves the new species learns at its
+level, which the scene teaches with `TBw2MoveLearning`.
 
-After a wild or trainer battle won (or a capture), each party member that grew a level in that
-battle and can evolve by level goes through the scene, before the field comes back
-(`TBw2WildBattle._evolve_grown`; `evolve_after` turns it off).
+## The scene
+
+`TBw2EvolutionScreen` follows `shinka_demo.c`, `shinka_demo_view.c` and `shinka_demo_effect.c` frame
+by frame (60 a second), on the DS's 256x192 top screen scaled to the screen's height:
+
+- From black (16 frames), six black curtains part into the bars over the white backdrop (130 frames;
+  the cell animations `00.nanr` exported to `art/evolution/curtains.json`, the backdrop and bars from
+  the BG `04.nscr`/`05`/`03`). "What? X is evolving!".
+- Its cry, then the evolution music. The sprite turns white (16 frames), waits 8, and its 18 by 18
+  pieces (`TBw2EvolutionPieces`, a port of `EvolutionDemoPieces_Move`) take their colors back (31
+  frames), fly up two a frame into a helix spinning faster for 100 frames and slower from 200 to 240,
+  turn white, swap for the new form's two a frame from the middle rows out, and fly back two a frame.
+- 30 frames after they are home, the light columns (the effect's 3D model, 101 frames, forward 5 a
+  frame, held 3, back 2) grow; held, the new form shows white, then fades in over 32 frames and cries
+  30 frames later.
+- Sparkles from the start (`TBw2EvolutionParticles`: the SPL emitters of `particles.json` started on
+  `sParticleEvents`' frames, 0, 500, 755 and 783).
+- B while the pieces fly stops it (not with a stone): sparkles stop in 30 frames, the columns play at
+  once, and the old form comes back. "Huh? X stopped evolving!".
+- Evolved: fanfare, "Congratulations! Your X evolved into Y!", then its new moves.
+
+`tools/pokebw2/import_evolution_art.py` builds `addons/tessera_pokebw2/art/evolution/` from pokebw2's
+extracted `res/graphics/evolution_demo`. The light columns are drawn as glowing bands with the
+model's streak texture (the model's own animations are not converted). No B2W2 audio is extracted:
+the music and fanfare are Pokémon Essentials' and the scene's sound effects are left out.
+
+## Learning a move
+
+`TBw2MoveLearning.learn` is B2W2's `move_learning` flow: with room, "X learned Y!"; with four moves,
+"X wants to learn the move Y. / However, X already knows four moves. / Should a move be deleted and
+replaced with Y?" with FORGET / KEEP OLD MOVES. FORGET opens the summary in its forget mode
+(`forget_move`: the moves page with the details and the new move as a fifth row; Interact picks,
+Cancel backs out); the move picked goes ("1, 2, and... ... ... Ta-da! / X forgot how to use Z. /
+And... / X learned how to use Y!"). Keeping or backing out asks "Give up on learning the move Y?".

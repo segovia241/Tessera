@@ -349,7 +349,7 @@ func _test_summary_pad() -> void:
 	check_eq(hp.value_label.text, "5/%d" % party.at(1).max_hp(), "summary stats: HP with what is left")
 	var speed: TSummaryStat = stats_page.parts[5] as TSummaryStat
 	check_eq(speed.value, party.at(1).stat("spe"), "summary stats: a stat")
-	check_eq(stats_page.slots.size(), 4, "summary stats: four move plates")
+	check_eq(stats_page.slots.filter(func(slot: TSummaryMoveSlot) -> bool: return slot.visible).size(), 4, "summary stats: four move plates (the fifth only while forgetting)")
 	check_eq(stats_page.slots[0].name_label.text, party.at(1).move_name(0), "summary stats: a move plate")
 	_press(screen, TPad.R)
 	check_eq(screen.page_index, 2, "summary pad: R goes to the next page")

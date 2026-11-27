@@ -1,9 +1,10 @@
 extends SceneTree
-## godot --path . --resolution 1280x720 -s res://tests/ui/scene_lib/capture_evolution.gd -- <output folder>
+## godot --fixed-fps 60 --path . --resolution 1280x720 -s res://tests/ui/scene_lib/capture_evolution.gd -- <output folder>
 
 const MAP: String = "res://app/modules/pokebw2/demo/maps/test_map.tscn"
 
 var _out: String = ""
+var _taken: Dictionary = {}
 
 
 func _initialize() -> void:
@@ -20,34 +21,56 @@ func _run() -> void:
 	for i: int in 30:
 		await process_frame
 	TGameScreens.close_all()
-	var mon: TPokemon = TPokemon.create("Snivy", 17)
+	var mon: TPokemon = TPokemon.create("Eevee", 30)
 	_drive(mon)
-	await TBw2EvolutionScreen.play(self, mon, "Servine")
+	await TBw2EvolutionScreen.play(self, mon, "Pikachu")
 	quit()
 
 
 func _drive(mon: TPokemon) -> void:
-	var shots: int = 0
-	for i: int in 3000:
+	for i: int in 6000:
 		await process_frame
 		var top: TGameScreen = TGameScreens.top()
-		if top is TBw2EvolutionScreen and (top as TBw2EvolutionScreen)._animating and shots == 0:
-			for j: int in 90:
-				await process_frame
-			_shot("evolution_flash")
-			shots = 1
-		elif TMessage.is_open():
-			for j: int in 40:
-				await process_frame
-			if shots == 0:
-				_shot("evolution_start")
-			elif mon.species == "Servine" and shots == 1:
-				_shot("evolution_done")
-				shots = 2
-			_press()
+		var screen: TBw2EvolutionScreen = null
+		for open: TGameScreen in TGameScreens.stack():
+			if open is TBw2EvolutionScreen:
+				screen = open
+		if screen != null:
+			if screen._curtain_frame == 30:
+				_shot("1_curtains")
+			if screen._curtain_frame == 62:
+				_shot("2_curtains_open")
+			if screen._view == TBw2EvolutionScreen.View.WAIT_PIECES:
+				_shot("4_white")
+			if screen._view == TBw2EvolutionScreen.View.MOVE and screen._pieces.move == TBw2EvolutionPieces.Move.GATHER and screen._pieces.bits[150].state == TBw2EvolutionPieces.Piece.GATHER:
+				_shot("5_gather")
+			if screen._pieces.move == TBw2EvolutionPieces.Move.SPIN and screen._pieces.frame == 20:
+				_shot("6_spin")
+			if screen._pieces.move == TBw2EvolutionPieces.Move.SPIN and screen._pieces.frame == 150:
+				_shot("7_swap")
+			if screen._pieces.move == TBw2EvolutionPieces.Move.RETURN and screen._pieces.bits[200].state == TBw2EvolutionPieces.Piece.RETURN:
+				_shot("8_return")
+			if screen._glow_state == TBw2EvolutionScreen.Glow.HOLD:
+				_shot("9_glow")
+			if screen._view == TBw2EvolutionScreen.View.WAIT_CRY:
+				_shot("10_revealed")
+		if TMessage.is_open():
+			if not _taken.has("3_message") and screen != null and screen._view == TBw2EvolutionScreen.View.WHITEN and not screen._evolving:
+				for j: int in 30:
+					await process_frame
+				_shot("3_message")
+			elif mon.species == "Pikachu" and not _taken.has("11_done"):
+				for j: int in 60:
+					await process_frame
+				_shot("11_done")
+			if i % 20 == 0:
+				_press()
 
 
 func _shot(shot_name: String) -> void:
+	if _taken.has(shot_name):
+		return
+	_taken[shot_name] = true
 	root.get_texture().get_image().save_png(_out.path_join(shot_name + ".png"))
 
 

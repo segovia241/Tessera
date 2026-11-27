@@ -83,6 +83,35 @@ func _opened() -> void:
 	page_index = clampi(int(args.get("page", 0)) if args.get("page") is int else 0, 0, maxi(0, live_pages.size() - 1))
 	_show_page()
 	_show_pokemon()
+	if not forget_move().is_empty():
+		_start_forgetting()
+
+
+## The forget mode (args `forget_move`, a move id): the summary of one Pokémon opens on the moves
+## page with the details and the move to learn as a fifth row; it closes with the index of the move
+## to forget, `TPokemon.MAX_MOVES` (the new one) or -1 (Cancel) to keep the old moves, as B2W2's
+## summary in its forget mode.
+func forget_move() -> String:
+	return str(args.get("forget_move", ""))
+
+
+func _start_forgetting() -> void:
+	for i: int in live_pages.size():
+		var page: TSummaryPageMoves = live_pages[i] as TSummaryPageMoves
+		if page != null and page.has_detail():
+			page_index = -1
+			page.forget_move = forget_move()
+			page.cursor = 0
+			change_page(i)
+			page.action_done.connect(_on_forget_action)
+			inside = true
+			page.enter()
+			return
+
+
+func _on_forget_action(action: StringName, value: Variant) -> void:
+	if action == &"move_forget" and value is int:
+		close(int(value))
 
 
 func current() -> TPokemon:
@@ -195,6 +224,9 @@ func _action(action_name: StringName) -> bool:
 		return true
 	if inside and page != null:
 		if not page.page_action(action_name):
+			if not forget_move().is_empty():
+				close(-1)
+				return true
 			leave_page()
 		return true
 	match action_name:

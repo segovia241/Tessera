@@ -84,13 +84,13 @@ static func by_item(pokemon: TPokemon, item_id: String) -> String:
 
 
 ## Turns `pokemon` into `into`: a nickname equal to the old species name follows the new one, the
-## HP keep the damage taken, the ability keeps its slot, and the moves the new species learns at
-## its level are learned while there is room. Returns the moves learned.
+## HP keep the damage taken and the ability keeps its slot. Returns the moves the new species learns
+## at its level that it does not know, for `TBw2MoveLearning` (`PokeParty_LearnNextLevelMove`).
 static func evolve(pokemon: TPokemon, into: String) -> PackedStringArray:
-	var learned: PackedStringArray = PackedStringArray()
+	var to_learn: PackedStringArray = PackedStringArray()
 	var target: BattleSpecies = BattleDex.get_species(into)
 	if pokemon == null or target == null:
-		return learned
+		return to_learn
 	var old_entry: BattleSpecies = pokemon.dex_species()
 	var slot: String = "0"
 	if old_entry != null:
@@ -109,10 +109,9 @@ static func evolve(pokemon: TPokemon, into: String) -> PackedStringArray:
 	if pokemon.hp > 0:
 		pokemon.hp = clampi(pokemon.hp + pokemon.max_hp() - old_max, 1, pokemon.max_hp())
 	for move: String in TPokemon.level_up_moves(target, pokemon.level):
-		if pokemon.moves.size() < 4 and not pokemon.knows_move(move) and _learned_at(target, move, pokemon.level):
-			if pokemon.learn_move(move):
-				learned.append(move)
-	return learned
+		if not pokemon.knows_move(move) and _learned_at(target, move, pokemon.level) and not to_learn.has(move):
+			to_learn.append(move)
+	return to_learn
 
 
 static func _learned_at(entry: BattleSpecies, move: String, at_level: int) -> bool:

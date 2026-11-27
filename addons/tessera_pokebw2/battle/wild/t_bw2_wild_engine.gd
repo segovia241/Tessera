@@ -589,6 +589,39 @@ func _level_up(mon: PSPokemon, record: Dictionary, level: int) -> void:
 	mon.details = mon.getUpdatedDetails()
 
 
+## A member of the player's battle team evolved during the battle (`FLAG_BATTLE_EVOLUTION`): the
+## simulator's Pokémon becomes `species` for good, with `max_hp` and `hp`, and `moves` (the moves it
+## has after learning, slots of moves it kept keep their PP). Called while the simulator waits for a
+## choice.
+func evolve_member(position: int, species: String, moves: PackedStringArray, max_hp: int, hp: int) -> void:
+	if position < 0 or position >= _player_team.size():
+		return
+	var mon: PSPokemon = _player_team[position] as PSPokemon
+	mon.formeChange(BattleUtils.to_id(species), null, true)
+	mon.baseMaxhp = max_hp
+	mon.maxhp = max_hp
+	mon.hp = clampi(hp, 0, max_hp)
+	var kept: Dictionary = {}
+	for slot: Variant in mon.baseMoveSlots:
+		kept[String(JS.getp(slot, "id"))] = slot
+	var slots: Array = []
+	for move_id: String in moves:
+		if kept.has(move_id):
+			slots.append(kept[move_id])
+			continue
+		var move: Variant = _stream.battle.dex.moves.get_(move_id)
+		if not JS.truthy(move):
+			continue
+		var pp: int = int(JS.getp(move, "pp"))
+		slots.append({"move": String(JS.getp(move, "name")), "id": move_id, "pp": pp, "maxpp": pp, "target": JS.getp(move, "target"),
+			"disabled": false, "disabledSource": "", "used": false})
+	var same: bool = is_same(mon.moveSlots, mon.baseMoveSlots)
+	mon.baseMoveSlots = slots
+	mon.moveSlots = slots if same else slots.duplicate()
+	if position < results.size():
+		results[position]["moves"] = Array(moves)
+
+
 func _learn(mon: PSPokemon, record: Dictionary, move_id: String) -> PackedStringArray:
 	var moves: Array = record.get("moves", [])
 	var move: Variant = _stream.battle.dex.moves.get_(move_id)

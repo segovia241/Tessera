@@ -446,6 +446,56 @@ func _play_level(event: TBattleEvent) -> void:
 		fill = box.set_exp(float(reached - start) / (next - start), _exp_seconds(reached - start, next - start))
 	await _say(&"BW2_BATTLE_GREW_LEVEL", {"pokemon": scene.presenter.name_of(event.actor), "level": int(event.arg(1))})
 	await _finish_fill(fill)
+	if TGameFlags.flag(TBw2Flags.BATTLE_EVOLUTION):
+		await _evolve_now(event)
+
+
+## With `FLAG_BATTLE_EVOLUTION`: the member that grew evolves now, its evolution scene over the
+## battle; evolved, the simulator's Pokémon and the one on the field become the new species.
+func _evolve_now(event: TBattleEvent) -> void:
+	var position: int = _team_position(event.actor)
+	if position < 0:
+		return
+	var member: TPokemon = TParty.current().at(built.indices[position])
+	member.level = int(event.arg(1))
+	member.experience = maxi(member.experience, int(event.arg(5)))
+	var target: String = TBw2Evolution.by_level(member)
+	if target.is_empty():
+		return
+	var mon: TBattleState.Mon = scene.presenter.state.mon_of(event.actor)
+	var old_max: int = member.max_hp()
+	if not await TBw2EvolutionScreen.play(_tree, member, target):
+		return
+	_levels_before[member] = member.level
+	var hp: int = mon.hp if mon != null else member.hp
+	var new_hp: int = clampi(hp + member.max_hp() - old_max, 0 if hp <= 0 else 1, member.max_hp())
+	engine.evolve_member(position, member.species, member.moves, member.max_hp(), new_hp)
+	if mon == null:
+		return
+	mon.species = member.species
+	mon.display_species = member.species_name()
+	mon.name = member.display_name()
+	mon.max_hp = member.max_hp()
+	mon.hp = new_hp
+	var slot: TBattleSlot = scene.slot_for(TBattleState.position_of(event.actor))
+	if slot != null and slot.mon == mon:
+		var sheet: TSpeciesSheet = scene.sheet_for(mon, slot.near)
+		slot.set_sheet(sheet, scene.tint_for(mon, sheet.texture if sheet != null else null))
+		if slot.hp_box != null:
+			slot.hp_box.show_mon(mon)
+
+
+## The battle-team position of the player's Pokémon `ident` ("p1a: Snivy"), or -1.
+func _team_position(ident: String) -> int:
+	if not ident.begins_with("p1"):
+		return -1
+	var name: String = ident.substr(ident.find(": ") + 2)
+	var party: TParty = TParty.current()
+	for position: int in built.indices.size():
+		var member: TPokemon = party.at(built.indices[position])
+		if member != null and (member.display_name() == name or member.species == name or member.species_name() == name):
+			return position
+	return -1
 
 
 func _play_learn(event: TBattleEvent) -> void:

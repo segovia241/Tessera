@@ -3,7 +3,9 @@ extends RefCounted
 ## The game flags of Pokémon projects (`TGameFlags`): the eight Unova gym badges, with
 ## pokeemerald's names (`FLAG_BADGE01_GET`..`FLAG_BADGE08_GET`, all off), and what the field lets
 ## the player do (`FLAG_CAN_SURF`, on: B2W2 asks for no badge to surf; `FLAG_NO_ENCOUNTERS`, off:
-## no wild Pokémon while walking when on; `VAR_REPEL_STEP_COUNT`, the steps Repel lasts). The special
+## no wild Pokémon while walking when on; `VAR_REPEL_STEP_COUNT`, the steps Repel lasts), and
+## `FLAG_BATTLE_EVOLUTION` (off): a Pokémon that grows a level in a battle evolves right there, over
+## the battle, instead of after it (NoomEngine's `battle_evolution`). The special
 ## `GetBadgeCount` counts the badges. A game turns a default around with the project setting
 ## `tessera/flags/<name>` and changes the values from scripts (`setflag`, `clearflag`).
 
@@ -19,6 +21,7 @@ const CAN_SURF: StringName = &"FLAG_CAN_SURF"
 const NO_ENCOUNTERS: StringName = &"FLAG_NO_ENCOUNTERS"
 const REPEL_STEPS: StringName = &"VAR_REPEL_STEP_COUNT"
 const REPEL_MAX: int = 255
+const BATTLE_EVOLUTION: StringName = &"FLAG_BATTLE_EVOLUTION"
 
 
 static func register() -> void:
@@ -34,6 +37,8 @@ static func register() -> void:
 	var repel: TGameFlags.Definition = TGameFlags.define_number(REPEL_STEPS, 0, 0, REPEL_MAX, "BW2_FLAG_REPEL_STEPS", SECTION_FIELD, OWNER)
 	repel.description_key = "BW2_FLAG_REPEL_STEPS_INFO"
 	repel.presets = PackedInt32Array([100, 200, 250])
+	var in_battle: TGameFlags.Definition = TGameFlags.define_switch(BATTLE_EVOLUTION, false, "BW2_FLAG_BATTLE_EVOLUTION", SECTION_FIELD, OWNER)
+	in_battle.description_key = "BW2_FLAG_BATTLE_EVOLUTION_INFO"
 	TScript.register_special("GetBadgeCount", badge_count_special)
 
 
