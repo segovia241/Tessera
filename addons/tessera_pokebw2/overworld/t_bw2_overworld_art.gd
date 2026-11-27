@@ -1,15 +1,16 @@
 class_name TBw2OverworldArt
 extends RefCounted
-## The overworld sprite of a Pokémon in a state of movement: walking, flying, swimming or diving.
+## The overworld sprite of a Pokémon in a state of movement: walking, flying or surfing.
 ## A species has its walking sheet (`normal.png`, `shiny.png`, `female.png`, `female_shiny.png` in
 ## its overworld folder, as the party followers) and, optionally, one per state with the state's
 ## name in front: `fly.png`, `fly_shiny.png`, `fly_female.png`, `fly_female_shiny.png`, and the same
-## for `swim` and `dive`. A state without its own sheet uses the walking one; a species without any
+## for `surf` (the Pokémon itself on the water, no Surf mount under it). The species graphics editor
+## and its bulk import write them. A state without its own sheet uses the walking one; a species without any
 ## uses its menu icon (both frames, every direction, at 32 pixels), as a stand-in until it gets one.
 
-enum State { WALK, FLY, SWIM, DIVE }
+enum State { WALK, FLY, SURF }
 
-const STATE_PREFIXES: PackedStringArray = ["", "fly", "swim", "dive"]
+const STATE_PREFIXES: PackedStringArray = ["", "fly", "surf"]
 const ICON_DIRS: PackedStringArray = ["res://assets/bw2/pokemon/icons", "res://templates/pokebw2/assets/bw2/pokemon/icons"]
 const SHEET_COLUMNS: int = 3
 const SHEET_ROWS: int = 4

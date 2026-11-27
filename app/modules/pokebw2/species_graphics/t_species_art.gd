@@ -6,8 +6,11 @@ extends RefCounted
 ## - front / back: `assets/bw2/pokemon/animated/<id>/front.png` (`_female`, `_shiny`,
 ##   `_female_shiny`) with the timeline `front.json` that every variant of that side shares;
 ## - icon: `assets/bw2/pokemon/icons/<id>.png` (same suffixes), two square frames in a row;
-## - overworld: `assets/pokemon/overworld/<id>/normal.png` (`shiny`, `female`, `female_shiny`),
-##   six square frames in a row (down, down, up, up, left, left);
+## - overworld: `assets/pokemon/overworld/<id>/normal.png` (`shiny`, `female`, `female_shiny`), a
+##   character sheet (3 columns: still, step, other step; 4 rows: down, up, left, right) or the old
+##   strip of six square frames (down, down, up, up, left, left); and the same for the Pokémon
+##   surfing (`surf.png`, `surf_shiny.png`, `surf_female.png`, `surf_female_shiny.png`) and flying
+##   (`fly…`), used out on the map in those states (`TBw2OverworldArt`);
 ## - footprint: `assets/bw2/pokemon/footprints/<id>.png`, a square print (16x16 in B2W2);
 ## - cry: `assets/pokemon/cries/<id>.ogg` (or `.wav`, `.mp3`);
 ## - Pokédex entry: `data/pokedex/entries.json` ({<id>: {category, text (per language), height,
@@ -15,7 +18,19 @@ extends RefCounted
 ## Where the project has nothing, the art Tessera ships (the same folders a new project gets) is
 ## shown as the default. `prepare` turns a chosen file into what the game reads; `save` writes it.
 
-enum Slot { FRONT, BACK, ICON, OVERWORLD, FOOTPRINT }
+enum Slot { FRONT, BACK, ICON, OVERWORLD, FOOTPRINT, OVERWORLD_SURF, OVERWORLD_FLY }
+
+## The overworld slots: walking, surfing, flying.
+const OVERWORLD_SLOTS: Array[Slot] = [Slot.OVERWORLD, Slot.OVERWORLD_SURF, Slot.OVERWORLD_FLY]
+## The file prefix of each overworld slot ("" for walking).
+const OVERWORLD_PREFIXES: Dictionary[Slot, String] = {Slot.OVERWORLD: "", Slot.OVERWORLD_SURF: "surf", Slot.OVERWORLD_FLY: "fly"}
+## Pokémon Essentials' following sheets (4 by 4 frames: down, left, right, up) become ours.
+const ESSENTIALS_ROWS: Array[int] = [0, 3, 1, 2]
+const ESSENTIALS_COLUMNS: Array[int] = [0, 1, 3]
+## Frames this big that are drawn at twice the size are halved to the DS size.
+const DOUBLED_FRAME: int = 64
+## The smallest Essentials following sheet (4 frames of 32): a smaller square is one frame.
+const ESSENTIALS_MIN: int = 128
 
 const ANIMATED_DIR: String = "assets/bw2/pokemon/animated"
 const ICON_DIR: String = "assets/bw2/pokemon/icons"
@@ -83,7 +98,7 @@ func relative_path(slot: Slot, shiny: bool, female: bool) -> String:
 			return ICON_DIR.path_join(id + _suffix(shiny, female) + ".png")
 		Slot.FOOTPRINT:
 			return FOOTPRINT_DIR.path_join(id + ".png")
-	return OVERWORLD_DIR.path_join(id).path_join(_overworld_name(shiny, female))
+	return OVERWORLD_DIR.path_join(id).path_join(overworld_name(slot, shiny, female))
 
 
 ## The timeline of a front or back side in the project (absolute), shared by its variants.
@@ -151,8 +166,8 @@ static func fallbacks(slot: Slot, shiny: bool, female: bool) -> Array[Vector2i]:
 ## The art Tessera ships for a slot, or "" when it has none.
 func default_path(slot: Slot, shiny: bool, female: bool) -> String:
 	var path: String = ""
-	if slot == Slot.OVERWORLD:
-		path = DEFAULT_OVERWORLD.path_join(id).path_join(_overworld_name(shiny, female))
+	if OVERWORLD_SLOTS.has(slot):
+		path = DEFAULT_OVERWORLD.path_join(id).path_join(overworld_name(slot, shiny, female))
 	else:
 		path = "res://templates/pokebw2".path_join(relative_path(slot, shiny, female))
 	return path if ResourceLoader.exists(path) else ""
@@ -185,13 +200,19 @@ static func prepare(slot: Slot, file: String, frame_size: Vector2i = Vector2i.ZE
 			result.error = "APP_SPECIES_ART_ERROR_READ"
 			return result
 		image.convert(Image.FORMAT_RGBA8)
+		if OVERWORLD_SLOTS.has(slot):
+			var sheet: Image = overworld_sheet(image)
+			if sheet != null:
+				result.image = sheet
+				result.frame_count = 12 if sheet.get_width() * 4 == sheet.get_height() * 3 else OVERWORLD_FRAMES
+				return result
 		frames = split(image, frame_size, slot)
 		for i: int in frames.size():
 			delays.append(maxi(1, ticks))
 	match slot:
 		Slot.ICON:
 			return _prepare_strip(result, frames, ICON_FRAMES, "APP_SPECIES_ART_ERROR_ICON")
-		Slot.OVERWORLD:
+		Slot.OVERWORLD, Slot.OVERWORLD_SURF, Slot.OVERWORLD_FLY:
 			return _prepare_strip(result, frames, OVERWORLD_FRAMES, "APP_SPECIES_ART_ERROR_OVERWORLD")
 		Slot.FOOTPRINT:
 			return _prepare_strip(result, frames.slice(0, 1), 1, "APP_SPECIES_ART_ERROR_FOOTPRINT")
@@ -572,7 +593,48 @@ static func _suffix(shiny: bool, female: bool) -> String:
 	return ("_female" if female else "") + ("_shiny" if shiny else "")
 
 
-static func _overworld_name(shiny: bool, female: bool) -> String:
-	if female:
-		return "female_shiny.png" if shiny else "female.png"
-	return "shiny.png" if shiny else "normal.png"
+## The file of an overworld slot's variant: `normal.png`… for walking, `surf_female_shiny.png`… for
+## the others (`TBw2OverworldArt.file_name`).
+static func overworld_name(slot: Slot, shiny: bool, female: bool) -> String:
+	var prefix: String = OVERWORLD_PREFIXES.get(slot, "")
+	if prefix.is_empty():
+		if female:
+			return "female_shiny.png" if shiny else "female.png"
+		return "shiny.png" if shiny else "normal.png"
+	return prefix + ("_female" if female else "") + ("_shiny" if shiny else "") + ".png"
+
+
+## An overworld image as the game reads it, or null when it is not one of these: a character sheet
+## (3 by 4 square frames) or a strip of six, kept; Pokémon Essentials' following sheet (4 by 4),
+## turned into a character sheet. Frames of 64 or more drawn at twice the size are halved.
+static func overworld_sheet(image: Image) -> Image:
+	var w: int = image.get_width()
+	var h: int = image.get_height()
+	var out: Image = null
+	if w * 4 == h * 3 and w % 3 == 0:
+		out = image.duplicate() as Image
+	elif w == h * OVERWORLD_FRAMES:
+		return image.duplicate() as Image
+	elif w == h and w % 4 == 0 and w >= ESSENTIALS_MIN:
+		var side: int = w / 4
+		out = Image.create_empty(side * 3, side * 4, false, Image.FORMAT_RGBA8)
+		for row: int in 4:
+			for column: int in 3:
+				out.blit_rect(image, Rect2i(ESSENTIALS_COLUMNS[column] * side, ESSENTIALS_ROWS[row] * side, side, side), Vector2i(column * side, row * side))
+	if out == null:
+		return null
+	if out.get_width() / 3 >= DOUBLED_FRAME and _is_doubled(out):
+		out.resize(out.get_width() / 2, out.get_height() / 2, Image.INTERPOLATE_NEAREST)
+	return out
+
+
+## Whether every 2 by 2 block of `image` is one color (drawn at twice the size).
+static func _is_doubled(image: Image) -> bool:
+	if image.get_width() % 2 != 0 or image.get_height() % 2 != 0:
+		return false
+	for y: int in range(0, image.get_height(), 2):
+		for x: int in range(0, image.get_width(), 2):
+			var color: Color = image.get_pixel(x, y)
+			if image.get_pixel(x + 1, y) != color or image.get_pixel(x, y + 1) != color or image.get_pixel(x + 1, y + 1) != color:
+				return false
+	return true

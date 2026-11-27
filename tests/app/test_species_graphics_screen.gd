@@ -144,9 +144,13 @@ func _test_screen() -> void:
 	screen.save()
 	check(not FileAccess.file_exists(art.project_path(TSpeciesArt.Slot.ICON, true, false)), "remove + save deletes it")
 	check_eq(screen.cards[2].preview.has_art(), true, "and the card goes back to Tessera's icon")
-	check(screen.cards.size() == 5 and screen.cards[4].preview.native_scale == 2, "the footprint card, at 2x")
+	var footprint: int = -1
+	for i: int in screen.cards.size():
+		if screen.cards[i].slot == TSpeciesArt.Slot.FOOTPRINT:
+			footprint = i
+	check(screen.cards.size() == 7 and footprint >= 0 and screen.cards[footprint].preview.native_scale == 2, "the footprint card, at 2x")
 	screen.select_species("Charizard")
-	check(screen.cards[4].preview.has_art(), "Charizard's footprint from Tessera")
+	check(screen.cards[footprint].preview.has_art(), "Charizard's footprint from Tessera")
 	screen.show_page(1)
 	check(screen.dex_page.visible and not screen.columns.visible, "the Pokédex page")
 	screen.dex_language.selected = 1

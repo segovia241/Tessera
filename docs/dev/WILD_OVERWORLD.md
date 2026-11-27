@@ -30,21 +30,20 @@ encounters when its mode is not Classic; changing the flag while playing adds or
 ## Locomotion (block 2)
 
 `TBw2WildProfile` says how a species moves out on the map. A game sets it in
-`res://data/overworld_profiles.json` (`{"pidgey": {"locomotion": "walk"}}`; walk, fly, swim, dive,
+`res://data/overworld_profiles.json` (`{"pidgey": {"locomotion": "walk"}}`; walk, fly, surf,
 float); otherwise it comes from the species' data:
 
-| Locomotion | Default for | Where it can be | Drawn |
+| Locomotion | Default for | Where it can be | Drawn with |
 |---|---|---|---|
-| Walk | everything else | encounter ground (not water) | on the ground, with its shadow |
-| Fly | Flying types | anywhere: over trees, walls and water, 5 cells from home | 14 px up, bobbing, shadow on the ground, over the treetops |
-| Float | the Levitate ability | encounter ground and water | 5 px up, bobbing, with its shadow |
-| Swim | water Pokémon out on water | water | on the water, bobbing, no Surf mount |
-| Dive | Water 2 egg group (fish) out on water | water | a dark shadow under the surface (or its `dive` sheet, faded) |
+| Walk | everything else | encounter ground (not water) | its walking sheet, on the ground with its shadow |
+| Fly | Flying types | anywhere: over trees, walls and water, 5 cells from home | its `fly` sheet (else walking), 14 px up, bobbing, shadow on the ground, over the treetops |
+| Float | the Levitate ability | encounter ground and water | its `fly` sheet (else walking), 5 px up, bobbing, with its shadow |
+| Surf | any Pokémon out on water | water | its `surf` sheet (else walking): the Pokémon itself on the water, bobbing, no Surf mount under it |
 
-A walker set to come out on water swims; a swimmer or diver set on land walks. A Pokémon comes out
-only where its locomotion fits (a grass table's flier can come out over grass; a surf table's Wingull
-flies). Fliers and floaters step past the map's collision (`TWorld.force_step`) but never into
-another character; the rest walk with the world's rules.
+A walker set to come out on water surfs; a surfer set on land walks. A Pokémon comes out only where
+its locomotion fits (a grass table's flier can come out over grass; a surf table's Wingull flies).
+Fliers and floaters step past the map's collision (`TWorld.force_step`) but never into another
+character; the rest walk with the world's rules.
 
 ## Behavior (block 3)
 
@@ -83,20 +82,24 @@ until you touch them, a "…" balloon over them.
 
 ## Sprites and states
 
-`TBw2OverworldArt` gives the sheet of a Pokémon in a state: `WALK`, `FLY`, `SWIM`, `DIVE`. In the
+`TBw2OverworldArt` gives the sheet of a Pokémon in a state: `WALK`, `FLY`, `SURF`. In the
 species' overworld folder (`res://assets/pokemon/overworld/<id>/`, then the module's art):
 
 - walking: `normal.png`, `shiny.png`, `female.png`, `female_shiny.png` (the party followers' sheets);
-- other states, optional: `fly.png`, `fly_shiny.png`, `fly_female.png`, `fly_female_shiny.png`, and
-  the same for `swim` and `dive`.
+- surfing: `surf.png`, `surf_shiny.png`, `surf_female.png`, `surf_female_shiny.png`;
+- flying: `fly.png`, `fly_shiny.png`, `fly_female.png`, `fly_female_shiny.png`.
 
-A state without its own sheet uses the walking one. 1027 species have a walking sheet: the module
-ships "Following Pokémon EX" (Pokémon Essentials) converted to Tessera's sheets at the DS size by
-`tools/pokebw2/import_followers_ex.py` (see the folder's CREDITS.md); the party followers use them
+The species graphics editor has a card for each (Overworld · walking / surfing / flying), and its
+bulk import takes `overworld.png`, `surf.png` and `fly.png` (with `_shiny`, `_female`). Each accepts a
+character sheet (3 columns: still, step, step; rows down, up, left, right), Pokémon Essentials'
+following sheet (4 by 4: converted, and halved when drawn at twice the size) or the old strip of six
+frames. A state without its own sheet uses the walking one. 1027 species have a walking sheet: the
+module ships "Following Pokémon EX" (Pokémon Essentials) converted to Tessera's sheets at the DS size
+by `tools/pokebw2/import_followers_ex.py` (see the folder's CREDITS.md); the party followers use them
 too. Forms use their base species' sheet. Only a species with no sheet at all (one a game adds) shows
 its menu icon until it gets one.
 
 ## Next block
 
-5. Editor: the mode in the map properties; sheets per state and the profile (locomotion, behavior,
-   sleeps) in the species editor; bulk import with `fly.png`, `swim.png`, `dive.png`.
+5. Editor: the mode in the map properties; the profile (locomotion, behavior, sleeps) in the
+   species editor (the sheets per state are done).

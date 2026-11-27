@@ -164,10 +164,10 @@ APP_SPECIES_ART_EMPTY_MESSAGE,Search for it on the left. Then pick one of its fo
 APP_SPECIES_ART_FRONT,Front sprite,Sprite frontal
 APP_SPECIES_ART_BACK,Back sprite,Sprite trasero
 APP_SPECIES_ART_ICON,Icon,Icono
-APP_SPECIES_ART_OVERWORLD,Overworld,Overworld
+APP_SPECIES_ART_OVERWORLD,Overworld · walking,Mapa · andando
 APP_SPECIES_ART_HINT_ANIMATED,"GIF, sprite sheet or a single PNG (a single image stays still).","GIF, hoja de sprites o un solo PNG (una sola imagen queda quieta)."
 APP_SPECIES_ART_HINT_ICON,"PNG or GIF: two square frames in a row, or one square frame.","PNG o GIF: dos fotogramas cuadrados en fila, o uno solo cuadrado."
-APP_SPECIES_ART_HINT_OVERWORLD,"PNG: six square frames in a row (down, down, up, up, left, left).","PNG: seis fotogramas cuadrados en fila (abajo, abajo, arriba, arriba, izquierda, izquierda)."
+APP_SPECIES_ART_HINT_OVERWORLD,"PNG: a character sheet (3×4: still, step, step; rows down, up, left, right), Pokémon Essentials' following sheet (4×4) or six frames in a row.","PNG: hoja de personaje (3×4: quieto, paso, paso; filas abajo, arriba, izquierda, derecha), la hoja de seguidores de Pokémon Essentials (4×4) o seis fotogramas en fila."
 APP_SPECIES_ART_FORM_BASE,Normal,Normal
 APP_SPECIES_ART_MALE,Male,Macho
 APP_SPECIES_ART_FEMALE,Female,Hembra
@@ -459,3 +459,6 @@ APP_HISTORY_MOVE,Move {name},Mover {name}
 APP_HISTORY_EDIT,Edit {name},Editar {name}
 APP_HISTORY_ADD,Add {name},Añadir {name}
 APP_HISTORY_DELETE,Delete {name},Borrar {name}
+APP_SPECIES_ART_OVERWORLD_SURF,Overworld · surfing,Mapa · surfeando
+APP_SPECIES_ART_OVERWORLD_FLY,Overworld · flying,Mapa · volando
+APP_SPECIES_ART_HINT_OVERWORLD_STATE,"Optional: the Pokémon in this state out on the map (character sheet 3×4, Essentials 4×4 or six frames). Without it, the walking sprite is used.","Opcional: el Pokémon en este estado en el mapa (hoja de personaje 3×4, Essentials 4×4 o seis fotogramas). Sin ella se usa el sprite andando."

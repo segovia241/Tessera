@@ -61,8 +61,8 @@ func _test_import() -> void:
 	var project: String = base.path_join("project")
 	DirAccess.make_dir_recursive_absolute(project)
 	var report: TSpeciesBulk.Report = TSpeciesBulk.apply(project, items)
-	check_eq(report.imported, 11, "import: every example file")
-	check_eq(report.species, 2, "import: two forms")
+	check_eq(report.imported, 14, "import: every example file")
+	check_eq(report.species, 4, "import: four forms")
 	check_eq(report.skipped.size(), 2, "import: the two wrong files skipped")
 	var art: TSpeciesArt = TSpeciesArt.new(project, "Pikachu")
 	for slot: TSpeciesArt.Slot in [TSpeciesArt.Slot.FRONT, TSpeciesArt.Slot.BACK, TSpeciesArt.Slot.ICON, TSpeciesArt.Slot.OVERWORLD, TSpeciesArt.Slot.FOOTPRINT]:

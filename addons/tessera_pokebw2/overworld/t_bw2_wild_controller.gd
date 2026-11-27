@@ -179,14 +179,14 @@ func fits(world: TWorld, actor: TActor, dest: Vector2i) -> bool:
 	return TBw2WildProfile.fits(_locomotion(), world.grid, dest)
 
 
-## Chasing or fleeing it may leave its home and its grass, but swimmers stay in water and walkers
+## Chasing or fleeing it may leave its home and its grass, but surfers stay in water and walkers
 ## out of it.
 func _may_chase_on(world: TWorld, dest: Vector2i) -> bool:
 	var grid: TMapGrid = world.grid
 	match _locomotion():
 		TBw2WildProfile.Locomotion.FLY:
 			return grid.is_inside(dest)
-		TBw2WildProfile.Locomotion.SWIM, TBw2WildProfile.Locomotion.DIVE:
+		TBw2WildProfile.Locomotion.SURF:
 			return grid.is_water(dest)
 		TBw2WildProfile.Locomotion.FLOAT:
 			return grid.is_inside(dest) and not grid.is_blocked(dest)

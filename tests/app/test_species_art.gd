@@ -4,6 +4,7 @@ const FIXTURES: String = "res://tests/fixtures/species_art"
 
 
 func run() -> void:
+	_test_overworld_states()
 	_test_gif()
 	_test_prepare()
 	await _test_save()
@@ -145,3 +146,20 @@ func _test_index() -> void:
 	for form: Variant in found.get("forms", []):
 		names.append((form as Dictionary)["name"])
 	check_eq(names, ["Charizard", "Charizard-Mega-X", "Charizard-Mega-Y", "Charizard-Gmax"], "index: Charizard's forms")
+
+
+func _test_overworld_states() -> void:
+	var art: TSpeciesArt = TSpeciesArt.new(OS.get_environment("HOME").path_join(".cache/tessera_tests/none"), "Magikarp")
+	check(art.relative_path(TSpeciesArt.Slot.OVERWORLD_SURF, true, false).ends_with("magikarp/surf_shiny.png"), "states: the surfing sheet's path")
+	check(art.relative_path(TSpeciesArt.Slot.OVERWORLD_FLY, false, true).ends_with("magikarp/fly_female.png"), "states: the flying sheet's path")
+	check_eq(TSpeciesArt.overworld_name(TSpeciesArt.Slot.OVERWORLD_SURF, false, false), TBw2OverworldArt.file_name(TBw2OverworldArt.State.SURF, Vector2i.ZERO), "states: the same names the game reads")
+	var essentials: Image = Image.create_empty(256, 256, false, Image.FORMAT_RGBA8)
+	for row: int in 4:
+		essentials.fill_rect(Rect2i(0, row * 64, 64, 64), Color(row / 4.0, 0, 0, 1))
+	var sheet: Image = TSpeciesArt.overworld_sheet(essentials)
+	check(sheet != null and sheet.get_size() == Vector2i(96, 128), "states: an Essentials sheet becomes a 3x4 sheet at the DS size (%s)" % str(sheet.get_size() if sheet else Vector2i.ZERO))
+	if sheet != null:
+		check(sheet.get_pixel(0, 32 + 1).r > 0.7 and sheet.get_pixel(0, 64 + 1).r > 0.2 and sheet.get_pixel(0, 64 + 1).r < 0.3, "states: its rows down, up, left, right")
+	var parsed: TSpeciesBulk.Item = TSpeciesBulk.parse("surf_shiny.png")
+	check(parsed.error.is_empty() and parsed.slot == TSpeciesArt.Slot.OVERWORLD_SURF and parsed.shiny, "bulk: surf_shiny.png is the shiny surfing sheet")
+	check_eq(TSpeciesBulk.parse("fly.png").slot, TSpeciesArt.Slot.OVERWORLD_FLY, "bulk: fly.png the flying one")

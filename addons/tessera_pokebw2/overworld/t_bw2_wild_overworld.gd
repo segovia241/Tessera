@@ -12,7 +12,7 @@ extends Node
 ## Pokémon of the map's table (the same slots, odds, levels and season as a random encounter) on a
 ## free encounter cell between `MIN_DISTANCE` and `MAX_DISTANCE` cells from the player, up to
 ## `MAX_OUT` at once. How each moves comes from its species (`TBw2WildProfile`): walking, flying,
-## floating, or on water swimming or diving.
+## floating, or on water surfing.
 ## Each one (`TBw2WildActor`) wanders around where it came out; walking into it, being walked into
 ## or pressing A on it starts the wild battle of that very Pokémon, and it is gone afterwards. One
 ## that is left `DESPAWN_DISTANCE` cells behind or has been out `LIFETIME_TICKS` goes away. They
@@ -234,7 +234,7 @@ func add(pokemon: TPokemon, cell: Vector2i, kind: StringName, moves: TBw2WildPro
 	if map.register_actor_node(node) == null:
 		node.queue_free()
 		return null
-	node.actor.swimming = moves == TBw2WildProfile.Locomotion.SWIM or moves == TBw2WildProfile.Locomotion.DIVE
+	node.actor.swimming = moves == TBw2WildProfile.Locomotion.SURF
 	var controller: TBw2WildController = TBw2WildController.new(self, node, rng.lc(0x7FFFFFFF))
 	node.actor.controller = controller
 	node.actor.facing = TDir.DOWN + rng.lc(4)

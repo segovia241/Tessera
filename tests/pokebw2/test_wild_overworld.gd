@@ -19,10 +19,11 @@ func run() -> void:
 
 func _test_art() -> void:
 	check_eq(TBw2OverworldArt.file_name(TBw2OverworldArt.State.FLY, Vector2i(1, 1)), "fly_female_shiny.png", "art: a state's file names")
+	check_eq(TBw2OverworldArt.file_name(TBw2OverworldArt.State.SURF, Vector2i(0, 0)), "surf.png", "art: the surfing sheet")
 	check_eq(TBw2OverworldArt.file_name(TBw2OverworldArt.State.WALK, Vector2i(0, 0)), "normal.png", "art: walking uses the followers' names")
 	var walking: String = TBw2OverworldArt.sheet_path("Pikachu", TBw2OverworldArt.State.WALK)
 	check(walking.ends_with("pikachu/normal.png"), "art: Pikachu's walking sheet")
-	check_eq(TBw2OverworldArt.sheet_path("Pikachu", TBw2OverworldArt.State.SWIM), walking, "art: a state without its own sheet walks")
+	check_eq(TBw2OverworldArt.sheet_path("Pikachu", TBw2OverworldArt.State.SURF), walking, "art: a state without its own sheet walks")
 	check(not TBw2OverworldArt.has_state("Pikachu", TBw2OverworldArt.State.FLY), "art: no flying sheet of its own")
 	var pikachu: TPokemon = TPokemon.create("Pikachu", 5)
 	var sheet: Texture2D = TBw2OverworldArt.texture(pikachu, TBw2OverworldArt.State.WALK)
@@ -38,25 +39,25 @@ func _test_art() -> void:
 
 
 func _test_profiles() -> void:
-	var L: Dictionary = {"walk": TBw2WildProfile.Locomotion.WALK, "fly": TBw2WildProfile.Locomotion.FLY, "swim": TBw2WildProfile.Locomotion.SWIM, "dive": TBw2WildProfile.Locomotion.DIVE, "float": TBw2WildProfile.Locomotion.FLOAT}
+	var L: Dictionary = {"walk": TBw2WildProfile.Locomotion.WALK, "fly": TBw2WildProfile.Locomotion.FLY, "surf": TBw2WildProfile.Locomotion.SURF, "float": TBw2WildProfile.Locomotion.FLOAT}
 	TBw2WildProfile.file = OS.get_environment("HOME").path_join(".cache/tessera_tests/wild_overworld/none.json")
 	TBw2WildProfile.load_file()
 	check_eq(TBw2WildProfile.locomotion("Pidgey", false), L["fly"], "profile: a Flying type flies")
 	check_eq(TBw2WildProfile.locomotion("Wingull", true), L["fly"], "profile: even out of water")
 	check_eq(TBw2WildProfile.locomotion("Gastly", false), L["float"], "profile: Levitate floats")
-	check_eq(TBw2WildProfile.locomotion("Magikarp", true), L["dive"], "profile: a fish dives")
-	check_eq(TBw2WildProfile.locomotion("Marill", true), L["swim"], "profile: other water Pokémon swim")
+	check_eq(TBw2WildProfile.locomotion("Magikarp", true), L["surf"], "profile: out on water, a Pokémon surfs")
+	check_eq(TBw2WildProfile.locomotion("Marill", true), L["surf"], "profile: any of them")
 	check_eq(TBw2WildProfile.locomotion("Poochyena", false), L["walk"], "profile: the rest walk")
 	var file: String = OS.get_environment("HOME").path_join(".cache/tessera_tests/wild_overworld/profiles.json")
 	DirAccess.make_dir_recursive_absolute(file.get_base_dir())
 	var out: FileAccess = FileAccess.open(file, FileAccess.WRITE)
-	out.store_string(JSON.stringify({"pidgey": {"locomotion": "walk"}, "poochyena": {"locomotion": "dive"}}))
+	out.store_string(JSON.stringify({"pidgey": {"locomotion": "walk"}, "poochyena": {"locomotion": "surf"}}))
 	out.close()
 	TBw2WildProfile.file = file
 	TBw2WildProfile.load_file()
 	check_eq(TBw2WildProfile.locomotion("Pidgey", false), L["walk"], "profile: the game's file sets one")
-	check_eq(TBw2WildProfile.locomotion("Poochyena", false), L["walk"], "profile: a diver set on land walks")
-	check_eq(TBw2WildProfile.locomotion("Poochyena", true), L["dive"], "profile: and dives on water")
+	check_eq(TBw2WildProfile.locomotion("Poochyena", false), L["walk"], "profile: a surfer set on land walks")
+	check_eq(TBw2WildProfile.locomotion("Poochyena", true), L["surf"], "profile: and surfs on water")
 	TBw2WildProfile.file = OS.get_environment("HOME").path_join(".cache/tessera_tests/wild_overworld/none.json")
 	TBw2WildProfile.load_file()
 	var B: Dictionary = {"ignore": TBw2WildProfile.Behavior.IGNORE, "flee": TBw2WildProfile.Behavior.FLEE, "approach": TBw2WildProfile.Behavior.APPROACH, "aggressive": TBw2WildProfile.Behavior.AGGRESSIVE}
@@ -116,14 +117,14 @@ func _test_on_map() -> void:
 	check(absi(cell.x - target.x) <= TBw2WildController.HOME_RADIUS and absi(cell.y - target.y) <= TBw2WildController.HOME_RADIUS and map.grid.is_tall_grass(cell) or TBw2Encounters.has_encounters(map.grid.behavior_at(cell)), "wander: near where it came out, on its ground (%s)" % str(cell))
 	var water: Vector2i = _water_row(map)
 	var swimmer: TBw2WildActor = spawner.spawn_at(water) if water.x >= 0 else null
-	check(swimmer != null and swimmer.locomotion == TBw2WildProfile.Locomotion.SWIM and swimmer.actor.swimming, "spawn: water gives a swimming Pokémon (%s)" % (swimmer.pokemon.species if swimmer != null else "none"))
+	check(swimmer != null and swimmer.locomotion == TBw2WildProfile.Locomotion.SURF and swimmer.actor.swimming and not swimmer._riding, "spawn: water gives a surfing Pokémon, without a Surf mount (%s)" % (swimmer.pokemon.species if swimmer != null else "none"))
 	if swimmer != null:
 		spawner.remove(swimmer)
-	var diver: TBw2WildActor = spawner.add(TPokemon.create("Magikarp", 5), water, TBw2EncounterTable.SURF, TBw2WildProfile.Locomotion.DIVE) if water.x >= 0 else null
+	var surfer: TBw2WildActor = spawner.add(TPokemon.create("Magikarp", 5), water, TBw2EncounterTable.SURF, TBw2WildProfile.Locomotion.SURF) if water.x >= 0 else null
 	await _frames(2)
-	check(diver != null and not diver._sprite.visible and diver._shadow.visible, "dive: only its shadow shows under the water")
-	if diver != null:
-		spawner.remove(diver)
+	check(surfer != null and surfer.state == TBw2OverworldArt.State.SURF and surfer._sprite.visible and not surfer._mount.visible, "surf: itself on the water with its surf sheet, no mount")
+	if surfer != null:
+		spawner.remove(surfer)
 	var flier: TBw2WildActor = spawner.add(TPokemon.create("Pidgey", 5), start + Vector2i(2, 2), TBw2EncounterTable.GRASS, TBw2WildProfile.Locomotion.FLY)
 	await _frames(2)
 	check(flier != null and flier.lift_pixels() >= TBw2WildActor.FLY_HEIGHT - 2 and flier._shadow.visible and flier.z_index >= TBw2WildActor.FLY_Z, "fly: high above its shadow, over the treetops")

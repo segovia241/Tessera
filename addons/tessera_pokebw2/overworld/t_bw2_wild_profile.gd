@@ -1,17 +1,17 @@
 class_name TBw2WildProfile
 extends RefCounted
 ## How a species moves and behaves when it is out on the map (`TBw2WildOverworld`): walking,
-## flying, swimming, diving or floating; ignoring, fleeing from, approaching or charging the player;
+## flying, surfing or floating; ignoring, fleeing from, approaching or charging the player;
 ## asleep at night or not. A game sets it per species in `file` (`{"pidgey": {"locomotion": "walk", "behavior": "flee", "sleeps": false}}`,
 ## written by the species editor); a species it does not name gets a default from its data:
 ## - Flying type: flies (over trees and water, in a wider area, high above its shadow);
 ## - the Levitate ability: floats (over ground and water, a little above its shadow);
-## - out on water: Water 2 egg group (fish) dive, seen as a shadow under the surface; the rest swim;
+## - out on water: surfs (its `surf` sheet when it has one);
 ## - anything else walks.
-## A walking or floating Pokémon can come out of grass, a swimming or diving one only of water; a
-## flier of either.
+## A walking or floating Pokémon can come out of grass, a surfing one only of water; a flier of
+## either.
 
-enum Locomotion { WALK, FLY, SWIM, DIVE, FLOAT }
+enum Locomotion { WALK, FLY, SURF, FLOAT }
 ## What it does when it notices the player (Legends: Arceus' temperaments, Sword and Shield's
 ## reactions): nothing, runs away, comes closer, or charges.
 enum Behavior { IGNORE, FLEE, APPROACH, AGGRESSIVE }
@@ -26,7 +26,7 @@ const APPROACH_TOTAL: int = 330
 
 ## The game's profiles file; tests point it elsewhere.
 static var file: String = "res://data/overworld_profiles.json"
-const NAMES: PackedStringArray = ["walk", "fly", "swim", "dive", "float"]
+const NAMES: PackedStringArray = ["walk", "fly", "surf", "float"]
 
 static var _file: Dictionary = {}
 static var _loaded: bool = false
@@ -40,16 +40,14 @@ static func locomotion(species: String, on_water: bool) -> Locomotion:
 	var entry: BattleSpecies = BattleDex.get_species(species)
 	var data: BattleSpecies = entry.resolved() if entry != null else null
 	if data == null:
-		return Locomotion.SWIM if on_water else Locomotion.WALK
+		return Locomotion.SURF if on_water else Locomotion.WALK
 	if data.get_type_names().has("Flying"):
 		return Locomotion.FLY
 	for slot: String in data.abilities:
 		var ability: BattleAbility = data.abilities[slot]
 		if ability != null and String(ability.get_id()) == "levitate":
 			return Locomotion.FLOAT
-	if on_water:
-		return Locomotion.DIVE if data.egg_groups.has("Water 2") else Locomotion.SWIM
-	return Locomotion.WALK
+	return Locomotion.SURF if on_water else Locomotion.WALK
 
 
 ## What `species` does when it notices the player: the game's `behavior` in `file`, else from its
@@ -122,12 +120,12 @@ static func load_file() -> void:
 			_file = parsed
 
 
-## What a set locomotion becomes where the Pokémon comes out: a swimmer or diver on land walks, a
-## walker on water swims.
+## What a set locomotion becomes where the Pokémon comes out: a surfer on land walks, a walker on
+## water surfs.
 static func _fit(chosen: Locomotion, on_water: bool) -> Locomotion:
 	if on_water and chosen == Locomotion.WALK:
-		return Locomotion.SWIM
-	if not on_water and (chosen == Locomotion.SWIM or chosen == Locomotion.DIVE):
+		return Locomotion.SURF
+	if not on_water and chosen == Locomotion.SURF:
 		return Locomotion.WALK
 	return chosen
 
@@ -137,10 +135,8 @@ static func art_state(species: String, value: Locomotion) -> TBw2OverworldArt.St
 	match value:
 		Locomotion.FLY:
 			return TBw2OverworldArt.State.FLY
-		Locomotion.SWIM:
-			return TBw2OverworldArt.State.SWIM
-		Locomotion.DIVE:
-			return TBw2OverworldArt.State.DIVE
+		Locomotion.SURF:
+			return TBw2OverworldArt.State.SURF
 		Locomotion.FLOAT:
 			return TBw2OverworldArt.State.FLY if TBw2OverworldArt.has_state(species, TBw2OverworldArt.State.FLY) else TBw2OverworldArt.State.WALK
 	return TBw2OverworldArt.State.WALK
@@ -153,7 +149,7 @@ static func fits(value: Locomotion, grid: TMapGrid, cell: Vector2i) -> bool:
 	match value:
 		Locomotion.FLY:
 			return true
-		Locomotion.SWIM, Locomotion.DIVE:
+		Locomotion.SURF:
 			return grid.is_water(cell) and not grid.is_blocked(cell)
 		Locomotion.FLOAT:
 			return not grid.is_blocked(cell) and (grid.is_water(cell) or TBw2Encounters.has_encounters(grid.behavior_at(cell)))

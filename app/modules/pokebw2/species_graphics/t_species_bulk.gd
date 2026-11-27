@@ -7,7 +7,8 @@ extends RefCounted
 ## (`TSpeciesArt`). Folders whose name starts with `_` are skipped.
 ##
 ## A file name is `<kind>[_female][_shiny][@<w>x<h>[@<ticks>]].<extension>`:
-## kinds `front`, `back` (PNG, GIF, WEBP), `icon`, `overworld`, `footprint` (PNG, GIF) and `cry`
+## kinds `front`, `back` (PNG, GIF, WEBP), `icon`, `overworld`, `surf`, `fly` (the overworld sheets
+## walking, surfing and flying), `footprint` (PNG, GIF) and `cry`
 ## (OGG, WAV, MP3, no variants). `@<w>x<h>` gives the frame size of a front or back sprite sheet and
 ## `@<ticks>` how long each frame shows (60 per second). The import writes the timeline JSON the
 ## game reads; a `front.json` / `back.json` already in the folder (B2W2 format) is used as it is for
@@ -17,7 +18,8 @@ const EXAMPLE_DIR: String = "res://app/modules/pokebw2/species_graphics/example"
 const EXAMPLE_NAME: String = "_example"
 const README: String = "README.txt"
 const KINDS: Dictionary[String, int] = {"front": TSpeciesArt.Slot.FRONT, "back": TSpeciesArt.Slot.BACK,
-	"icon": TSpeciesArt.Slot.ICON, "overworld": TSpeciesArt.Slot.OVERWORLD, "footprint": TSpeciesArt.Slot.FOOTPRINT}
+	"icon": TSpeciesArt.Slot.ICON, "overworld": TSpeciesArt.Slot.OVERWORLD, "footprint": TSpeciesArt.Slot.FOOTPRINT,
+	"surf": TSpeciesArt.Slot.OVERWORLD_SURF, "fly": TSpeciesArt.Slot.OVERWORLD_FLY}
 const CRY: String = "cry"
 
 ## One file found in a filled folder.
@@ -95,11 +97,16 @@ static func readme_text() -> String:
 		"  front_shiny.gif              shiny        front_female.gif   female",
 		"  front_female_shiny.gif       female shiny",
 		"  icon.png                     menu icon: two square frames in a row, or one square frame",
-		"  overworld.png                six square frames in a row: down, down, up, up, left, left",
+		"  overworld.png                overworld sprite walking: a character sheet (3 columns: still,",
+		"                               step, other step; 4 rows: down, up, left, right), Pokémon",
+		"                               Essentials' following sheet (4x4) or six frames in a row",
+		"                               (down, down, up, up, left, left)",
+		"  surf.png                     the same, the Pokémon surfing (out on the map, on water)",
+		"  fly.png                      the same, the Pokémon flying (out on the map, in the air)",
 		"  footprint.png                one square print (16x16 in Black 2 / White 2)",
 		"  cry.ogg / cry.wav / cry.mp3  the cry",
 		"",
-		"icon, overworld and footprint take _shiny and _female too (footprint has no variants).",
+		"icon, overworld, surf, fly and footprint take _shiny and _female too (footprint has no variants).",
 		"Front and back variants share one timeline: their frames must have the same size and count.",
 		"Tessera writes the timeline (JSON) itself. If you already have one in the game's format,",
 		"put it as front.json / back.json next to the PNG sheets and it is used as it is.",
@@ -121,12 +128,17 @@ static func readme_text() -> String:
 		"  front_shiny.gif              variocolor   front_female.gif   hembra",
 		"  front_female_shiny.gif       hembra variocolor",
 		"  icon.png                     icono: dos fotogramas cuadrados en fila, o uno solo cuadrado",
-		"  overworld.png                seis fotogramas cuadrados en fila: abajo, abajo, arriba, arriba,",
-		"                               izquierda, izquierda",
+		"  overworld.png                sprite de mapa andando: hoja de personaje (3 columnas: quieto,",
+		"                               paso, otro paso; 4 filas: abajo, arriba, izquierda, derecha),",
+		"                               la hoja de seguidores de Pokémon Essentials (4x4) o seis",
+		"                               fotogramas en fila (abajo, abajo, arriba, arriba, izq., izq.)",
+		"  surf.png                     igual, el Pokémon surfeando (en el mapa, sobre el agua)",
+		"  fly.png                      igual, el Pokémon volando (en el mapa, en el aire)",
 		"  footprint.png                una huella cuadrada (16x16 en Negro 2 / Blanco 2)",
 		"  cry.ogg / cry.wav / cry.mp3  el grito",
 		"",
-		"icon, overworld y footprint también aceptan _shiny y _female (footprint no tiene variantes).",
+		"icon, overworld, surf, fly y footprint también aceptan _shiny y _female (footprint no tiene",
+		"variantes).",
 		"Las variantes de front y back comparten línea de tiempo: sus fotogramas deben tener el mismo",
 		"tamaño y número.",
 		"Tessera genera la línea de tiempo (JSON) por su cuenta. Si ya tienes una en el formato del",

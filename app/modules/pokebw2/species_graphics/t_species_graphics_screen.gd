@@ -6,8 +6,8 @@ extends TScreen
 ## become the sheet and timeline the game reads. Changes wait until Save, which writes them where
 ## the game looks for them (`TSpeciesArt`).
 
-const SLOT_TITLES: Array[String] = ["APP_SPECIES_ART_FRONT", "APP_SPECIES_ART_BACK", "APP_SPECIES_ART_ICON", "APP_SPECIES_ART_OVERWORLD", "APP_SPECIES_ART_FOOTPRINT"]
-const SLOT_HINTS: Array[String] = ["APP_SPECIES_ART_HINT_ANIMATED", "APP_SPECIES_ART_HINT_ANIMATED", "APP_SPECIES_ART_HINT_ICON", "APP_SPECIES_ART_HINT_OVERWORLD", "APP_SPECIES_ART_HINT_FOOTPRINT"]
+const SLOT_TITLES: Array[String] = ["APP_SPECIES_ART_FRONT", "APP_SPECIES_ART_BACK", "APP_SPECIES_ART_ICON", "APP_SPECIES_ART_OVERWORLD", "APP_SPECIES_ART_FOOTPRINT", "APP_SPECIES_ART_OVERWORLD_SURF", "APP_SPECIES_ART_OVERWORLD_FLY"]
+const SLOT_HINTS: Array[String] = ["APP_SPECIES_ART_HINT_ANIMATED", "APP_SPECIES_ART_HINT_ANIMATED", "APP_SPECIES_ART_HINT_ICON", "APP_SPECIES_ART_HINT_OVERWORLD", "APP_SPECIES_ART_HINT_FOOTPRINT", "APP_SPECIES_ART_HINT_OVERWORLD_STATE", "APP_SPECIES_ART_HINT_OVERWORLD_STATE"]
 const PAGES: PackedStringArray = ["APP_SPECIES_ART_PAGE_GRAPHICS", "APP_SPECIES_ART_PAGE_DEX"]
 const LANGUAGE_NAMES: PackedStringArray = ["English", "Español"]
 const SIDE_WIDTH: int = 240
@@ -308,7 +308,8 @@ func _build_editor() -> Control:
 	small.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	small.custom_minimum_size = Vector2(SIDE_WIDTH, 0)
 	columns.add_child(small)
-	for slot: TSpeciesArt.Slot in [TSpeciesArt.Slot.FRONT, TSpeciesArt.Slot.BACK, TSpeciesArt.Slot.ICON, TSpeciesArt.Slot.OVERWORLD, TSpeciesArt.Slot.FOOTPRINT]:
+	for slot: TSpeciesArt.Slot in [TSpeciesArt.Slot.FRONT, TSpeciesArt.Slot.BACK, TSpeciesArt.Slot.ICON, TSpeciesArt.Slot.OVERWORLD,
+			TSpeciesArt.Slot.OVERWORLD_SURF, TSpeciesArt.Slot.OVERWORLD_FLY, TSpeciesArt.Slot.FOOTPRINT]:
 		var slot_card: SlotCard = _build_card(slot)
 		cards.append(slot_card)
 		(sprites if slot == TSpeciesArt.Slot.FRONT or slot == TSpeciesArt.Slot.BACK else small).add_child(slot_card.card)
@@ -716,7 +717,7 @@ func _refresh_card(slot_card: SlotCard) -> void:
 	var kind: TSpeciesPreview.Kind = TSpeciesPreview.Kind.ANIMATED
 	if slot_card.slot == TSpeciesArt.Slot.ICON:
 		kind = TSpeciesPreview.Kind.ICON
-	elif slot_card.slot == TSpeciesArt.Slot.OVERWORLD:
+	elif TSpeciesArt.OVERWORLD_SLOTS.has(slot_card.slot):
 		kind = TSpeciesPreview.Kind.OVERWORLD
 	elif slot_card.slot == TSpeciesArt.Slot.FOOTPRINT:
 		kind = TSpeciesPreview.Kind.STILL

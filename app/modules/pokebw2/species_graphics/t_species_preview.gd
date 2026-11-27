@@ -51,9 +51,21 @@ func show_art(image: Image, meta: Dictionary, p_kind: Kind) -> void:
 	queue_redraw()
 
 
+## Whether the overworld texture is a character sheet (3 by 4) rather than a strip of six.
+func is_character_sheet() -> bool:
+	return texture != null and texture.get_width() * 4 == texture.get_height() * 3
+
+
+## The side of one overworld frame.
+func overworld_cell() -> float:
+	if texture == null:
+		return 32.0
+	return texture.get_width() / 3.0 if is_character_sheet() else float(texture.get_height())
+
+
 ## The box an icon or overworld needs at its real size, with a little room around.
 func natural_size() -> Vector2:
-	var cell: float = 32.0 if texture == null else float(texture.get_height())
+	var cell: float = 32.0 if texture == null else (overworld_cell() if kind == Kind.OVERWORLD else float(texture.get_height()))
 	if kind == Kind.OVERWORLD:
 		return Vector2(cell * 4.0 + WALK_GAP * 3.0 + PADDING * 2.0, cell + PADDING * 2.0)
 	var width: float = cell if texture == null or kind != Kind.STILL else float(texture.get_width())
@@ -139,7 +151,10 @@ func _draw_icon() -> void:
 
 
 func _draw_overworld() -> void:
-	var cell: float = texture.get_height()
+	var cell: float = overworld_cell()
+	if is_character_sheet():
+		_draw_character_sheet(cell)
+		return
 	var step: int = int(time * 60.0 / WALK_FRAME_TICKS) % 2
 	var scale_value: int = 1 if native_size else maxi(1, int(minf(size.x / (cell * 4.0 + 12.0), size.y / cell)))
 	var drawn: float = cell * scale_value
@@ -155,6 +170,19 @@ func _draw_overworld() -> void:
 			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		else:
 			draw_texture_rect_region(texture, target, Rect2(column * cell, 0, cell, cell))
+
+
+## A character sheet walking in its four directions (rows down, up, left, right; the two step
+## frames alternate).
+func _draw_character_sheet(cell: float) -> void:
+	var step: int = 1 + int(time * 60.0 / WALK_FRAME_TICKS) % 2
+	var scale_value: int = 1 if native_size else maxi(1, int(minf(size.x / (cell * 4.0 + 12.0), size.y / cell)))
+	var drawn: float = cell * scale_value
+	var gap: float = WALK_GAP if native_size else (size.x - drawn * 4.0) / 5.0
+	var left: float = (size.x - drawn * 4.0 - gap * 3.0) / 2.0 if native_size else gap
+	var top: float = (size.y - drawn) / 2.0
+	for row: int in 4:
+		draw_texture_rect_region(texture, Rect2(left + row * (drawn + gap), top, drawn, drawn), Rect2(step * cell, row * cell, cell, cell))
 
 
 func _draw_fitted(region: Rect2) -> void:
