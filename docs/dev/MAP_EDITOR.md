@@ -42,6 +42,16 @@ atlas source to the active layer's tile set file (each tile of the first frame p
 block uses `animation_separation` so frames are a block apart) and selects it to paint. A new sheet
 is imported by Godot the next time the project opens.
 
+Step effects (Effects tab, `t_step_effects_panel.gd`): the project's `data/step_effects.json`, one
+card per effect (playing preview, behavior, frames, seconds per frame, In front, Hold); Add effect
+copies a sprite sheet into `res://assets/step_effects/` with its frames guessed; every change is
+written at once. The game side is the runtime's `TStepEffects` / `TStepEffectSprite`
+(`addons/tessera_runtime/field/`): when a character enters a cell whose behavior has an effect, a
+sprite plays on the cell, y-sorted just in front of or behind the character, and with Hold keeps
+its last frame while the character stays (Emerald's tall grass). The Pokémon template ships
+Emerald's tall grass (frames in play order) and the ripple, sand footprint, short and long grass
+sheets in `assets/emerald/step_effects/`.
+
 Data layers (`Collision`, `Behavior`) are painted like the others with their own palette pages
 (Collision, Behaviour). They start hidden and are drawn see-through (`DATA_ALPHA`) over the map;
 picking one as the active layer shows it. A map without a `Behavior` layer gets one (empty, not in

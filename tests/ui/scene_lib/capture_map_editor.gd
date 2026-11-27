@@ -82,6 +82,12 @@ func _run() -> void:
 	await _frames(20)
 	await _shot("07_animated_tile")
 	dialog.close()
+	for i: int in editor.tab_entries.size():
+		if editor.tab_entries[i].get("id") == &"effects":
+			editor.tabs.selected = i
+			editor._show_tab(i)
+	await _frames(20)
+	await _shot("08_effects_tab")
 	TProjectService.delete_dir(base)
 	quit()
 

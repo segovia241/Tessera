@@ -140,6 +140,12 @@ updating the addon never touches it.
 - A screen's scene and its own parts live in one folder (that folder is what is copied); shared
   components used by several screens (the Pokémon picture, theme resources) stay in the addon.
 
+## Godot names to avoid on classes
+
+A static function of a `class_name` script named like a method of `GDScript` / `Resource` is not
+called: `TStepEffects.reload()` reloaded the script and `TBw2Debug.duplicate()` duplicated it.
+Avoid `reload`, `duplicate`, `new`, `get_script`, `set_meta` and the like for static functions.
+
 ## Fonts
 
 Pixel fonts for Pokémon screens, in `addons/tessera_pokebw2/fonts/`. They are the TrueType fonts

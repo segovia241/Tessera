@@ -63,6 +63,7 @@ func run() -> void:
 	await _frames(2)
 	var checks: Array[Node] = editor.find_children("*", "CheckBox", true, false)
 	check(checks.size() == 5, "the Layers tab lists the map's layers (%d)" % checks.size())
+	await _test_effects_tab(editor)
 	check(not view.is_layer_visible("Collision") and not view.is_layer_visible("Behavior"), "data layers start hidden")
 	check(editor.status_label.text.contains("petalburg_city"), "the status line names the map")
 	await _test_animated_tile(editor)
@@ -169,3 +170,31 @@ func _test_animated_tile(editor: TEditorScreen) -> void:
 	check(FileAccess.file_exists(editor.project_path().path_join("assets/tiles/animated/lava.png")), "animated tile: the sheet is in the project")
 	var text: String = FileAccess.get_file_as_string(editor.project_path().path_join("tilesets/emerald_general_petalburg.tres"))
 	check(text.contains("res://assets/tiles/animated/lava.png") and text.contains("0:0/animation_frame_3/duration = 0.2"), "animated tile: the tile set file has it")
+
+
+func _test_effects_tab(editor: TEditorScreen) -> void:
+	var index: int = -1
+	for i: int in editor.tab_entries.size():
+		if editor.tab_entries[i].get("id") == &"effects":
+			index = i
+	editor._show_tab(index)
+	await _frames(2)
+	var panels: Array[Node] = editor.find_children("*", "TStepEffectsPanel", true, false)
+	check(panels.size() == 1, "effects: the Effects tab")
+	if panels.is_empty():
+		return
+	var panel: TStepEffectsPanel = panels[0] as TStepEffectsPanel
+	var sheet: Image = Image.create_empty(48, 16, false, Image.FORMAT_RGBA8)
+	sheet.fill(Color(0.2, 0.6, 1.0))
+	var file: String = editor.project_path().get_base_dir().path_join("splash.png")
+	sheet.save_png(file)
+	var added: TStepEffects.Effect = panel.add_from_sheet(file)
+	check(added != null and added.frames == 3 and added.frame_size == Vector2i(16, 16), "effects: a sheet becomes an effect, frames guessed")
+	check(FileAccess.file_exists(editor.project_path().path_join("assets/step_effects/splash.png")), "effects: the sheet is copied into the project")
+	var written: Array[TStepEffects.Effect] = TStepEffects.read(panel.file_path())
+	check(written.size() == panel.effects.size() and written[written.size() - 1].sheet == "res://assets/step_effects/splash.png", "effects: written to data/step_effects.json")
+	added.hold = true
+	panel.save()
+	check(TStepEffects.read(panel.file_path())[panel.effects.size() - 1].hold, "effects: changes are written")
+	editor._show_tab(1)
+	await _frames(1)

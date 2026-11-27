@@ -287,3 +287,12 @@ APP_EDITOR_ANIM_ADDED,Animated tile added: paint it on the map.,Tesela animada a
 APP_EDITOR_ANIM_ERROR_READ,The sprite sheet could not be read.,No se pudo leer la hoja de sprites.
 APP_EDITOR_ANIM_ERROR_SIZE,The frames must be whole tiles and fit in the sheet.,Los fotogramas deben ser teselas enteras y caber en la hoja.
 APP_EDITOR_ANIM_ERROR_TILESET,The tile set could not be changed.,No se pudo modificar el tileset.
+APP_EDITOR_TAB_EFFECTS,Effects,Efectos
+APP_EDITOR_EFFECT_ADD,Add effect,Añadir efecto
+APP_EDITOR_EFFECTS_EMPTY,"Little animations where characters step (grass, water, sand). Add one from a sprite sheet with its frames in a row.","Pequeñas animaciones donde pisan los personajes (hierba, agua, arena). Añade una desde una hoja de sprites con los fotogramas en fila."
+APP_EDITOR_EFFECT_BEHAVIOR,The behaviour of the cells that play it,El comportamiento de las casillas que lo activan
+APP_EDITOR_EFFECT_REMOVE,Remove,Quitar
+APP_EDITOR_EFFECT_FRONT,In front,Delante
+APP_EDITOR_EFFECT_FRONT_TIP,Drawn over the character (grass over its feet); off: behind it.,Se dibuja sobre el personaje (hierba sobre los pies); sin marcar: detrás.
+APP_EDITOR_EFFECT_HOLD,Hold,Mantener
+APP_EDITOR_EFFECT_HOLD_TIP,Keeps its last frame while the character stays on the cell.,Deja su último fotograma mientras el personaje siga en la casilla.

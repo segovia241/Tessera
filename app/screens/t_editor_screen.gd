@@ -7,10 +7,13 @@ extends TScreen
 ## N pencil, B bucket, E eyedropper, Ctrl+Z / Ctrl+Y (or Ctrl+Shift+Z) undo / redo, Ctrl+S save.
 ## Leaving a map with unsaved changes asks first.
 
+## Wide enough for the five tabs and the palettes at 2x.
+const SIDE_WIDTH: int = 420
 const BUILTIN_TABS: Array[Dictionary] = [
 	{"id": &"maps", "title": "APP_EDITOR_TAB_MAPS", "icon": &"map"},
 	{"id": &"layers", "title": "APP_EDITOR_TAB_LAYERS", "icon": &"layers"},
 	{"id": &"tiles", "title": "APP_EDITOR_TAB_TILES", "icon": &"grid"},
+	{"id": &"effects", "title": "APP_EDITOR_TAB_EFFECTS", "icon": &"layers"},
 ]
 
 var project: Dictionary = {}
@@ -63,6 +66,7 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 	panel_toggle = app_bar.add_action(&"panel", "APP_EDITOR_TOGGLE_PANEL")
 	column.add_child(app_bar)
 	split = TAdaptiveSplit.new()
+	split.side_width = SIDE_WIDTH
 	split.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(split)
 	panel_toggle.pressed.connect(split.toggle_side)
@@ -252,6 +256,8 @@ func _show_tab(index: int) -> void:
 			panel = _layers_panel()
 		&"tiles":
 			panel = _tiles_panel()
+		&"effects":
+			panel = TStepEffectsPanel.new(project_path())
 	if panel == null and entry.has("module") and app != null:
 		var module: TAppModule = app.modules.get_module(StringName(entry["module"]))
 		if module != null:

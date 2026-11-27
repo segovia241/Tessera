@@ -1,0 +1,11 @@
+[
+	{
+		"behavior": "tall_grass",
+		"sheet": "res://assets/emerald/step_effects/tall_grass.png",
+		"frame": [16, 16],
+		"frames": 5,
+		"seconds": 0.1667,
+		"front": true,
+		"hold": true
+	}
+]
