@@ -52,8 +52,6 @@ APP_DEMOS_OPEN_PROJECT,Open as project,Abrir como proyecto
 APP_DEMOS_PATH_COPIED,Path copied.,Ruta copiada.
 APP_DEMOS_PREPARING,Preparing {name}. The game opens when its files are imported.,Preparando {name}. El juego se abre cuando terminan de importarse sus archivos.
 APP_DEMOS_TITLE,Demos,Demos
-APP_EDITOR_MAP_SOON,The map editor is coming soon.,El editor de mapas llegará pronto.
-APP_EDITOR_NEW_MAP,New map,Nuevo mapa
 APP_EDITOR_NOTHING,Nothing here yet.,Aún no hay nada aquí.
 APP_EDITOR_NO_MAPS,No maps yet,Aún no hay mapas
 APP_EDITOR_NO_MAPS_MESSAGE,Maps you create for this project will show up here.,Aquí aparecerán los mapas que crees para este proyecto.
@@ -256,3 +254,7 @@ APP_SPECIES_ART_BULK_UNKNOWN_FORM,the folder is not a form,la carpeta no es una 
 APP_SPECIES_ART_BULK_UNKNOWN_NAME,the file name is not one of the README's,el nombre no es uno de los del README
 APP_SPECIES_ART_ERROR_TIMELINE,its JSON does not fit the image,su JSON no encaja con la imagen
 APP_SPECIES_ART_BULK_PROGRESS,Importing… {done} / {total},Importando… {done} / {total}
+APP_EDITOR_TAB_MAPS,Maps,Mapas
+APP_EDITOR_MAP_UNREADABLE,{map} could not be read as a map.,No se pudo leer {map} como mapa.
+APP_EDITOR_LAYER_DATA,A data layer: it gets its own view.,Una capa de datos: tendrá su propia vista.
+APP_EDITOR_GRID,Grid,Cuadrícula
