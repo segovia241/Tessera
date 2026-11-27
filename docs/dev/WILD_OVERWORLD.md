@@ -27,6 +27,25 @@ encounters when its mode is not Classic; changing the flag while playing adds or
   very Pokémon (`TBw2Encounters.play`, with the terrain's transition); it leaves the map.
 - **Going away**: left 13 cells behind or out for 50 seconds.
 
+## Locomotion (block 2)
+
+`TBw2WildProfile` says how a species moves out on the map. A game sets it in
+`res://data/overworld_profiles.json` (`{"pidgey": {"locomotion": "walk"}}`; walk, fly, swim, dive,
+float); otherwise it comes from the species' data:
+
+| Locomotion | Default for | Where it can be | Drawn |
+|---|---|---|---|
+| Walk | everything else | encounter ground (not water) | on the ground, with its shadow |
+| Fly | Flying types | anywhere: over trees, walls and water, 5 cells from home | 14 px up, bobbing, shadow on the ground, over the treetops |
+| Float | the Levitate ability | encounter ground and water | 5 px up, bobbing, with its shadow |
+| Swim | water Pokémon out on water | water | on the water, bobbing, no Surf mount |
+| Dive | Water 2 egg group (fish) out on water | water | a dark shadow under the surface (or its `dive` sheet, faded) |
+
+A walker set to come out on water swims; a swimmer or diver set on land walks. A Pokémon comes out
+only where its locomotion fits (a grass table's flier can come out over grass; a surf table's Wingull
+flies). Fliers and floaters step past the map's collision (`TWorld.force_step`) but never into
+another character; the rest walk with the world's rules.
+
 ## Sprites and states
 
 `TBw2OverworldArt` gives the sheet of a Pokémon in a state: `WALK`, `FLY`, `SWIM`, `DIVE`. In the
@@ -44,8 +63,6 @@ its menu icon until it gets one.
 
 ## Next blocks
 
-2. Locomotion per species (walks, flies, swims, dives, floats): where each comes out and how it
-   moves; fliers with a shadow, divers as a shadow under the water.
 3. Behaviour per species: ignores, flees (Starly), comes at you (Boltund), asleep at night; sight
    line, "!", running makes noise, tall grass hides the player.
 4. Shiny sparkle, the poof when they come and go, Mixed mode's rustling grass.

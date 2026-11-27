@@ -9,7 +9,8 @@ extends Node
 ## A map that can have encounters gets one of these nodes. Every `SPAWN_TICKS` it may bring out a
 ## Pokémon of the map's table (the same slots, odds, levels and season as a random encounter) on a
 ## free encounter cell between `MIN_DISTANCE` and `MAX_DISTANCE` cells from the player, up to
-## `MAX_OUT` at once: tall grass and other encounter ground give walking Pokémon, water swimming ones.
+## `MAX_OUT` at once. How each moves comes from its species (`TBw2WildProfile`): walking, flying,
+## floating, or on water swimming or diving.
 ## Each one (`TBw2WildActor`) wanders around where it came out; walking into it, being walked into
 ## or pressing A on it starts the wild battle of that very Pokémon, and it is gone afterwards. One
 ## that is left `DESPAWN_DISTANCE` cells behind or has been out `LIFETIME_TICKS` goes away.
@@ -172,8 +173,10 @@ func spawn_at(cell: Vector2i) -> TBw2WildActor:
 	var pokemon: TPokemon = make_pokemon(table, kind)
 	if pokemon == null:
 		return null
-	var state: TBw2OverworldArt.State = TBw2OverworldArt.State.SWIM if grid.is_water(cell) else TBw2OverworldArt.State.WALK
-	return add(pokemon, cell, kind, state)
+	var moves: TBw2WildProfile.Locomotion = TBw2WildProfile.locomotion(pokemon.species, grid.is_water(cell))
+	if not TBw2WildProfile.fits(moves, grid, cell):
+		return null
+	return add(pokemon, cell, kind, moves)
 
 
 ## A Pokémon of `kind` from the table, as a random encounter would choose and make it.
@@ -187,18 +190,17 @@ func make_pokemon(table: TBw2EncounterTable, kind: StringName) -> TPokemon:
 	return TBw2WildPokemon.make(setup, params[0], rng, TBag.current().has(TBw2WildPokemon.SHINY_CHARM))
 
 
-## Puts `pokemon` on the map at `cell` in a state of movement.
-func add(pokemon: TPokemon, cell: Vector2i, kind: StringName, state: TBw2OverworldArt.State) -> TBw2WildActor:
+## Puts `pokemon` on the map at `cell`, moving as `moves` says.
+func add(pokemon: TPokemon, cell: Vector2i, kind: StringName, moves: TBw2WildProfile.Locomotion) -> TBw2WildActor:
 	var node: TBw2WildActor = TBw2WildActor.new()
 	node.name = "Wild%s" % pokemon.species.validate_node_name().replace(" ", "")
 	node.pokemon = pokemon
 	node.kind = kind
-	node.state = state
+	node.set_locomotion(moves)
 	node.born_tick = ticks
-	node.sheet = TBw2OverworldArt.texture(pokemon, state)
+	node.sheet = TBw2OverworldArt.texture(pokemon, node.state)
 	node.idle_animation = true
 	node.turns_to_talker = false
-	node.shadow = state == TBw2OverworldArt.State.WALK
 	var player: TesseraPlayer = TBw2Encounters.local_player(map)
 	var parent: Node = player.get_parent() if player != null else map
 	parent.add_child(node, true)
@@ -206,7 +208,7 @@ func add(pokemon: TPokemon, cell: Vector2i, kind: StringName, state: TBw2Overwor
 	if map.register_actor_node(node) == null:
 		node.queue_free()
 		return null
-	node.actor.swimming = state == TBw2OverworldArt.State.SWIM
+	node.actor.swimming = moves == TBw2WildProfile.Locomotion.SWIM or moves == TBw2WildProfile.Locomotion.DIVE
 	node.actor.controller = TBw2WildController.new(self, node, rng.lc(0x7FFFFFFF))
 	wild.append(node)
 	return node

@@ -61,4 +61,27 @@ func _run() -> void:
 			await physics_frame
 		RenderingServer.force_draw()
 		root.get_texture().get_image().save_png(out_dir.path_join("02_water.png"))
+	spawner.clear()
+	var pond: Vector2i = water[water.size() / 2] if not water.is_empty() else center
+	var stand: Vector2i = pond
+	while map.grid.is_water(stand) or map.grid.is_blocked(stand):
+		stand += Vector2i(0, 1)
+	stand += Vector2i(-2, 1)
+	map.world.place_actor(player.actor, stand, TDir.RIGHT)
+	var trees: Vector2i = Vector2i(-1, -1)
+	for dx: int in range(2, 12):
+		if map.grid.is_blocked(pond + Vector2i(dx, 0)):
+			trees = pond + Vector2i(dx + 1, -1)
+			break
+	spawner.add(TPokemon.create("Marill", 8), pond + Vector2i(-1, 0), TBw2EncounterTable.SURF, TBw2WildProfile.Locomotion.SWIM)
+	spawner.add(TPokemon.create("Magikarp", 8), pond + Vector2i(1, 1), TBw2EncounterTable.SURF, TBw2WildProfile.Locomotion.DIVE)
+	spawner.add(TPokemon.create("Pidgey", 6), trees if trees.x >= 0 else stand + Vector2i(3, -3), TBw2EncounterTable.GRASS, TBw2WildProfile.Locomotion.FLY)
+	spawner.add(TPokemon.create("Gastly", 6), stand + Vector2i(2, 1), TBw2EncounterTable.GRASS, TBw2WildProfile.Locomotion.FLOAT)
+	spawner.add(TPokemon.create("Poochyena", 6), stand + Vector2i(-2, 1), TBw2EncounterTable.GRASS, TBw2WildProfile.Locomotion.WALK)
+	for one: TBw2WildActor in spawner.wild:
+		(one.actor.controller as TBw2WildController).paused = true
+	for i: int in 20:
+		await physics_frame
+	RenderingServer.force_draw()
+	root.get_texture().get_image().save_png(out_dir.path_join("03_locomotion.png"))
 	quit()

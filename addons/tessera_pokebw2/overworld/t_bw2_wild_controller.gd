@@ -1,10 +1,13 @@
 class_name TBw2WildController
 extends TController
 ## How a wild Pokémon on the map moves on its own: now and then a step in a random direction,
-## staying within `HOME_RADIUS` cells of where it came out and on its kind of ground (walking ones on
-## encounter ground, swimming ones on water). A step into the player starts the battle.
+## staying within `HOME_RADIUS` cells of where it came out (`FLY_RADIUS` for fliers) and where its
+## locomotion lets it be (`TBw2WildProfile.fits`): walkers on encounter ground, swimmers and divers on
+## water, floaters on either, fliers anywhere (over trees and water: they step past the map's
+## collision, never into another character). A step into the player starts the battle.
 
 const HOME_RADIUS: int = 3
+const FLY_RADIUS: int = 5
 const WAIT_MIN: int = 40
 const WAIT_SPREAD: int = 90
 
@@ -33,16 +36,24 @@ func update(world: TWorld, actor: TActor) -> void:
 	if not fits(world, actor, dest):
 		world.face(actor, dir)
 		return
+	if _free_mover() and world.actor_at(dest) == null:
+		world.force_step(actor, dir, TMotion.WALK)
+		return
 	world.try_step(actor, dir, TMotion.WALK)
 
 
-## Whether the Pokémon may step on `dest`: near home and on its ground.
+## Whether the Pokémon may step on `dest`: near home and where its locomotion lets it be.
 func fits(world: TWorld, actor: TActor, dest: Vector2i) -> bool:
-	if absi(dest.x - actor.home_cell.x) > HOME_RADIUS or absi(dest.y - actor.home_cell.y) > HOME_RADIUS:
+	var radius: int = FLY_RADIUS if _locomotion() == TBw2WildProfile.Locomotion.FLY else HOME_RADIUS
+	if absi(dest.x - actor.home_cell.x) > radius or absi(dest.y - actor.home_cell.y) > radius:
 		return false
-	var grid: TMapGrid = world.grid
-	if not grid.is_inside(dest):
-		return false
-	if node != null and node.state == TBw2OverworldArt.State.SWIM:
-		return grid.is_water(dest)
-	return TBw2Encounters.has_encounters(grid.behavior_at(dest)) and not grid.is_water(dest)
+	return TBw2WildProfile.fits(_locomotion(), world.grid, dest)
+
+
+func _locomotion() -> TBw2WildProfile.Locomotion:
+	return node.locomotion if node != null else TBw2WildProfile.Locomotion.WALK
+
+
+## Fliers and floaters move past the map's collision and water (the profile says where they fit).
+func _free_mover() -> bool:
+	return _locomotion() == TBw2WildProfile.Locomotion.FLY or _locomotion() == TBw2WildProfile.Locomotion.FLOAT

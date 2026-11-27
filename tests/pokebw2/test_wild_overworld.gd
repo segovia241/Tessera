@@ -12,6 +12,7 @@ func run() -> void:
 	TLocale.load_once()
 	TranslationServer.set_locale("en")
 	_test_art()
+	_test_profiles()
 	await _test_on_map()
 
 
@@ -33,6 +34,30 @@ func _test_art() -> void:
 	if not nameless.is_empty():
 		var from_icon: Texture2D = TBw2OverworldArt.texture(TPokemon.create(nameless, 5), TBw2OverworldArt.State.WALK)
 		check(from_icon != null and from_icon.get_width() * 4 == from_icon.get_height() * 3, "art: %s, with no overworld sheet, walks as its menu icon" % nameless)
+
+
+func _test_profiles() -> void:
+	var L: Dictionary = {"walk": TBw2WildProfile.Locomotion.WALK, "fly": TBw2WildProfile.Locomotion.FLY, "swim": TBw2WildProfile.Locomotion.SWIM, "dive": TBw2WildProfile.Locomotion.DIVE, "float": TBw2WildProfile.Locomotion.FLOAT}
+	TBw2WildProfile.file = OS.get_environment("HOME").path_join(".cache/tessera_tests/wild_overworld/none.json")
+	TBw2WildProfile.load_file()
+	check_eq(TBw2WildProfile.locomotion("Pidgey", false), L["fly"], "profile: a Flying type flies")
+	check_eq(TBw2WildProfile.locomotion("Wingull", true), L["fly"], "profile: even out of water")
+	check_eq(TBw2WildProfile.locomotion("Gastly", false), L["float"], "profile: Levitate floats")
+	check_eq(TBw2WildProfile.locomotion("Magikarp", true), L["dive"], "profile: a fish dives")
+	check_eq(TBw2WildProfile.locomotion("Marill", true), L["swim"], "profile: other water Pokémon swim")
+	check_eq(TBw2WildProfile.locomotion("Poochyena", false), L["walk"], "profile: the rest walk")
+	var file: String = OS.get_environment("HOME").path_join(".cache/tessera_tests/wild_overworld/profiles.json")
+	DirAccess.make_dir_recursive_absolute(file.get_base_dir())
+	var out: FileAccess = FileAccess.open(file, FileAccess.WRITE)
+	out.store_string(JSON.stringify({"pidgey": {"locomotion": "walk"}, "poochyena": {"locomotion": "dive"}}))
+	out.close()
+	TBw2WildProfile.file = file
+	TBw2WildProfile.load_file()
+	check_eq(TBw2WildProfile.locomotion("Pidgey", false), L["walk"], "profile: the game's file sets one")
+	check_eq(TBw2WildProfile.locomotion("Poochyena", false), L["walk"], "profile: a diver set on land walks")
+	check_eq(TBw2WildProfile.locomotion("Poochyena", true), L["dive"], "profile: and dives on water")
+	TBw2WildProfile.file = OS.get_environment("HOME").path_join(".cache/tessera_tests/wild_overworld/none.json")
+	TBw2WildProfile.load_file()
 
 
 func _test_on_map() -> void:
@@ -64,7 +89,7 @@ func _test_on_map() -> void:
 	var target: Vector2i = start + Vector2i(3, 0)
 	var one: TBw2WildActor = spawner.spawn_at(target)
 	check(one != null and one.pokemon != null and one.pokemon.species in ["Poochyena", "Wurmple", "Lotad", "Zigzagoon", "Ralts", "Seedot"], "spawn: one of the table's grass Pokémon (%s)" % (one.pokemon.species if one != null else "none"))
-	check(one != null and one.sheet != null and one.state == TBw2OverworldArt.State.WALK, "spawn: walking, with its sheet")
+	check(one != null and one.sheet != null and one.locomotion == TBw2WildProfile.Locomotion.WALK, "spawn: walking, with its sheet")
 	check(spawner.spawn_at(start + Vector2i(0, -40)) == null, "spawn: never off encounter ground")
 	if one == null:
 		return
@@ -74,9 +99,33 @@ func _test_on_map() -> void:
 	check(absi(cell.x - target.x) <= TBw2WildController.HOME_RADIUS and absi(cell.y - target.y) <= TBw2WildController.HOME_RADIUS and map.grid.is_tall_grass(cell) or TBw2Encounters.has_encounters(map.grid.behavior_at(cell)), "wander: near where it came out, on its ground (%s)" % str(cell))
 	var water: Vector2i = _water_row(map)
 	var swimmer: TBw2WildActor = spawner.spawn_at(water) if water.x >= 0 else null
-	check(swimmer != null and swimmer.state == TBw2OverworldArt.State.SWIM and swimmer.actor.swimming, "spawn: water gives a swimming Pokémon (%s)" % (swimmer.pokemon.species if swimmer != null else "none"))
+	check(swimmer != null and swimmer.locomotion == TBw2WildProfile.Locomotion.SWIM and swimmer.actor.swimming, "spawn: water gives a swimming Pokémon (%s)" % (swimmer.pokemon.species if swimmer != null else "none"))
 	if swimmer != null:
 		spawner.remove(swimmer)
+	var diver: TBw2WildActor = spawner.add(TPokemon.create("Magikarp", 5), water, TBw2EncounterTable.SURF, TBw2WildProfile.Locomotion.DIVE) if water.x >= 0 else null
+	await _frames(2)
+	check(diver != null and not diver._sprite.visible and diver._shadow.visible, "dive: only its shadow shows under the water")
+	if diver != null:
+		spawner.remove(diver)
+	var flier: TBw2WildActor = spawner.add(TPokemon.create("Pidgey", 5), start + Vector2i(2, 2), TBw2EncounterTable.GRASS, TBw2WildProfile.Locomotion.FLY)
+	await _frames(2)
+	check(flier != null and flier.lift_pixels() >= TBw2WildActor.FLY_HEIGHT - 2 and flier._shadow.visible and flier.z_index >= TBw2WildActor.FLY_Z, "fly: high above its shadow, over the treetops")
+	var blocked: Vector2i = Vector2i(-1, -1)
+	for y: int in range(map.grid.rect.position.y, map.grid.rect.end.y):
+		for x: int in range(map.grid.rect.position.x, map.grid.rect.end.x):
+			if map.grid.is_blocked(Vector2i(x, y)):
+				blocked = Vector2i(x, y)
+				break
+		if blocked.x >= 0:
+			break
+	check(TBw2WildProfile.fits(TBw2WildProfile.Locomotion.FLY, map.grid, blocked) and not TBw2WildProfile.fits(TBw2WildProfile.Locomotion.WALK, map.grid, blocked), "fly: over trees and walls, where walkers cannot")
+	check(TBw2WildProfile.fits(TBw2WildProfile.Locomotion.FLOAT, map.grid, water) and not TBw2WildProfile.fits(TBw2WildProfile.Locomotion.WALK, map.grid, water), "float: over water too")
+	var start_cell: Vector2i = flier.actor.cell if flier != null else Vector2i.ZERO
+	for i: int in 400:
+		await physics_frame
+	check(flier != null and is_instance_valid(flier) and flier.actor.cell != start_cell, "fly: it moves around")
+	if flier != null and is_instance_valid(flier):
+		spawner.remove(flier)
 	var placed: Vector2i = one.actor.cell + Vector2i(-1, 0)
 	if map.grid.is_blocked(placed) or map.world.actor_at(placed) != null:
 		placed = one.actor.cell + Vector2i(1, 0)
