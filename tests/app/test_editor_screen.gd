@@ -66,7 +66,7 @@ func run() -> void:
 	check(editor.maps_list.item_count == editor.maps.size() and editor.maps_dock.visible, "the map list is on the left")
 	editor.maps_filter.text = "route"
 	editor.maps_filter.text_changed.emit("route")
-	check(editor.maps_list.item_count == 2, "the map list filters (%d)" % editor.maps_list.item_count)
+	check(editor.maps_list.item_count == 3, "the map list filters: Routes 101, 102 and 104 (%d)" % editor.maps_list.item_count)
 	editor.maps_filter.text = ""
 	editor.maps_filter.text_changed.emit("")
 	var ctrl_b: InputEventKey = InputEventKey.new()

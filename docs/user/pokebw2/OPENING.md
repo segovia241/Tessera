@@ -36,7 +36,9 @@ A new project made from the Pokémon template plays Emerald's opening with B2W2'
 
 Each item is on sale only while its `flag` is set (when it has one) and the player has at least its
 `badges` (when it says). So a mart adds items as the story sets flags or the player wins badges, and
-each mart has its own list. They are edited in Tessera's **Marts** tab. A script can still pass a
+each mart has its own list. They are edited in Tessera's **Marts** tab (next to Wild Pokémon in the
+map editor; it edits the whole project's marts): pick a mart or add one by its id, its name, and each
+item with the flag it needs (empty: always on sale) and its badges. Changes are saved at once. A script can still pass a
 `mart Name { ... }` block of its own file, `BADGE` (B2W2's Poké Mart counter by badges) or a number
 (B2W2's other shops).
 

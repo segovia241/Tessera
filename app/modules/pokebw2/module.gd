@@ -7,6 +7,8 @@ extends TAppModule
 const TEMPLATE_ID: StringName = &"pokebw2"
 const DEMO: String = "res://app/modules/pokebw2/demo"
 const SPECIES_TAB: StringName = &"species_graphics"
+## The Marts tab: the game's marts and what each sells as the story goes (`TMartsPanel`).
+const MARTS_TAB: StringName = &"marts"
 ## The module's game screens, copied into a new project's `res://screens/` (`TScreenEject`).
 const SCREENS: Dictionary[String, String] = {
 	"party": "res://addons/tessera_pokebw2/screens/party/party_screen.tscn",
@@ -46,7 +48,7 @@ func applies_to(project_path: String) -> bool:
 
 
 func editor_tabs() -> Array[Dictionary]:
-	return [{"id": SPECIES_TAB, "title": "APP_WILD_TAB", "icon": &"pencil"}]
+	return [{"id": SPECIES_TAB, "title": "APP_WILD_TAB", "icon": &"pencil"}, {"id": MARTS_TAB, "title": "APP_MARTS_TAB", "icon": &"layers"}]
 
 
 func event_components() -> Dictionary[String, String]:
@@ -102,6 +104,8 @@ func map_property_fields() -> Array[Dictionary]:
 ## The Pokémon tab: the open map's wild Pokémon (`TEncountersPanel`), then the button that opens the
 ## species graphics editor over the project.
 func create_map_editor_panel(tab_id: StringName, project_path: String, map: TEditorMap) -> Control:
+	if tab_id == MARTS_TAB:
+		return TMartsPanel.new(project_path)
 	if tab_id != SPECIES_TAB:
 		return null
 	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_S)

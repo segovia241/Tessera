@@ -487,3 +487,14 @@ APP_EDITOR_PLAY,Play the project,Jugar el proyecto
 APP_EDITOR_PLAY_STARTING,Starting the game…,Iniciando el juego…
 APP_EDITOR_PLAY_FAILED,The game could not be started.,No se pudo iniciar el juego.
 APP_EDITOR_PLAY_UNAVAILABLE,Playing from here needs the desktop app; open the project in Godot to play it.,Jugar desde aquí necesita la app de escritorio; abre el proyecto en Godot para jugarlo.
+APP_MARTS_TAB,Marts,Tiendas
+APP_MARTS_INFO,"What each mart sells (pokemart(ID) in a script). An item with a flag is on sale only once the flag is set; with badges, only from that many badges on.","Lo que vende cada tienda (pokemart(ID) en un script). Un objeto con flag solo se vende cuando la flag está activa; con medallas, solo a partir de ese número."
+APP_MARTS_NEW_ID,New mart id (OLDALE_MART),Id de la nueva tienda (OLDALE_MART)
+APP_MARTS_ADD,Add mart,Añadir tienda
+APP_MARTS_NAME,Name,Nombre
+APP_MARTS_ITEM,Item,Objeto
+APP_MARTS_FLAG,Needs flag,Necesita flag
+APP_MARTS_BADGES,Badges,Medallas
+APP_MARTS_ALWAYS,Always,Siempre
+APP_MARTS_ADD_ITEM,Add item,Añadir objeto
+APP_MARTS_REMOVE_ITEM,Remove item,Quitar objeto
