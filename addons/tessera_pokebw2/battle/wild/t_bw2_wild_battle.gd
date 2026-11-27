@@ -96,6 +96,9 @@ var environment: String = ""
 ## Every message the battle showed, kept after the screen is gone.
 var messages: PackedStringArray = PackedStringArray()
 ## Called once the battle shows (`func(battle: TBw2WildBattle) -> void`): tests drive the menus.
+## Whether party members that grew run their evolution after the battle.
+var evolve_after: bool = true
+var _levels_before: Dictionary[TPokemon, int] = {}
 var on_ready: Callable = Callable()
 ## False skips every question and message box after the battle (tests): no nickname unless
 ## `nickname_answer` is set, and the texts only go to the presenter's `messages`.
@@ -116,6 +119,8 @@ static func start(on_map: TesseraMap, by: TesseraActor, opponents: Array[TPokemo
 		_simulator_warm = true
 		TShowdownEngine.warm_up()
 	var battle: TBw2WildBattle = TBw2WildBattle.new()
+	for member: TPokemon in TParty.current().members:
+		battle._levels_before[member] = member.level
 	battle.map = on_map
 	battle.player = by
 	battle.wild = opponents
@@ -755,10 +760,25 @@ func _leave(result: StringName, fade_out: bool = true) -> void:
 		screen.close()
 	screen = null
 	scene = null
+	if result == WON or result == CAUGHT:
+		await _evolve_grown()
 	_restore_field()
 	if session != null:
 		session.close()
 	end(result)
+
+
+## After a battle won or a capture, each party member that grew a level in it and can evolve by
+## level now goes through the evolution scene, one after another (as B2W2, before the field).
+func _evolve_grown() -> void:
+	if _tree == null or not evolve_after:
+		return
+	for member: TPokemon in TParty.current().members:
+		if not _levels_before.has(member) or member.level <= int(_levels_before[member]) or member.is_fainted():
+			continue
+		var target: String = TBw2Evolution.by_level(member)
+		if not target.is_empty():
+			await TBw2EvolutionScreen.play(_tree, member, target)
 
 
 func _restore_field() -> void:

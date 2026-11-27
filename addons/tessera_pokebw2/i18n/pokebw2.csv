@@ -578,3 +578,8 @@ BW2_WILD_MODE_MIXED,Mixed,Mixto
 BW2_BATTLE_BALL_TRAINER,The Trainer blocked your Poké Ball! Don't be a thief!,¡El Entrenador ha desviado la Poké Ball! ¡No seas ladrón!
 BW2_BATTLE_TRAINER_DEFEATED,You defeated {trainer}!,¡Has derrotado a {trainer}!
 BW2_BATTLE_PRIZE_MONEY,{player} got ₽{money} for winning!,¡{player} ha ganado {money} ₽ por la victoria!
+BW2_EVOLUTION_START,What? {pokemon} is evolving!,¡Anda! ¡{pokemon} está evolucionando!
+BW2_EVOLUTION_STOPPED,Huh? {pokemon} stopped evolving!,¿Eh? ¡{pokemon} ha dejado de evolucionar!
+BW2_EVOLUTION_DONE,Congratulations! Your {pokemon} evolved into {species}!,¡Enhorabuena! ¡Tu {pokemon} ha evolucionado en {species}!
+BW2_EVOLUTION_LEARNED,{pokemon} learned {move}!,¡{pokemon} ha aprendido {move}!
+BW2_EVOLUTION_NO_EFFECT,It won't have any effect.,No tendría ningún efecto.
