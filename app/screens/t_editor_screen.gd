@@ -25,6 +25,9 @@ const EVENT_ICON: int = 32
 ## Whether the map list shows (kept while the app runs).
 static var maps_shown: bool = true
 
+## Starts the project's game (the toolbar's Play, F5).
+var play_runner: TDemoRunner = null
+var play_button: TIconButton = null
 var project: Dictionary = {}
 var app_bar: TAppBar
 var split: TAdaptiveSplit
@@ -92,8 +95,9 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 	app_bar.back_pressed.connect(func() -> void:
 		if not handle_back():
 			app.pop_screen())
-	var play: TIconButton = app_bar.add_action(&"play", "APP_EDITOR_PLAY")
-	play.disabled = true
+	play_button = app_bar.add_action(&"play", "APP_EDITOR_PLAY")
+	play_button.tooltip_text = "%s (F5)" % tr("APP_EDITOR_PLAY")
+	play_button.pressed.connect(play_project)
 	if not TProjectService.is_mobile():
 		app_bar.add_action(&"folder", "APP_EDITOR_SHOW_FOLDER").pressed.connect(func() -> void:
 			OS.shell_show_in_file_manager(project_path()))
@@ -142,6 +146,36 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 	_show_tab(0)
 	if not maps.is_empty():
 		open_map(maps[0])
+
+
+## Plays the project: saves the open map, then imports the project and starts its game in a separate
+## engine process (`TDemoRunner`, as the demos), from its main scene. Where other projects cannot be
+## started from here (a phone, an exported app) it says so: open the project in Godot to play it.
+func play_project() -> bool:
+	if not TDemoRunner.can_launch():
+		TToast.show_message(self, tr("APP_EDITOR_PLAY_UNAVAILABLE"), TToast.KIND_ERROR)
+		return false
+	if project_path().is_empty() or not save_map():
+		return false
+	if play_runner == null:
+		play_runner = TDemoRunner.new(app.service if app != null else null)
+	if play_runner.poll() == TDemoRunner.State.IMPORTING:
+		return false
+	if not play_runner.start(project_path(), ""):
+		TToast.show_message(self, tr("APP_EDITOR_PLAY_FAILED"), TToast.KIND_ERROR)
+		return false
+	TToast.show_message(self, tr("APP_EDITOR_PLAY_STARTING"))
+	if play_button != null:
+		play_button.disabled = true
+	_poll_play()
+	return true
+
+
+func _poll_play() -> void:
+	while play_runner != null and is_inside_tree() and play_runner.poll() == TDemoRunner.State.IMPORTING:
+		await get_tree().create_timer(0.25).timeout
+	if play_runner != null and play_button != null and is_instance_valid(play_button):
+		play_button.disabled = false
 
 
 func project_path() -> String:
@@ -856,6 +890,9 @@ func handle_editor_key(key: InputEventKey) -> bool:
 		return true
 	if map_view.selected != null and not command and key.keycode == KEY_ESCAPE:
 		map_view.select_event(null)
+		return true
+	if not command and key.keycode == KEY_F5:
+		play_project()
 		return true
 	if not command and not key.alt_pressed and key.keycode == KEY_P:
 		set_player_view(not map_view.show_player_view)

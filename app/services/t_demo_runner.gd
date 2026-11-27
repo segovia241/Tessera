@@ -89,7 +89,10 @@ func start(project: String, scene: String) -> bool:
 func poll() -> State:
 	if state != State.IDLE and _pid > 0 and not OS.is_process_running(_pid):
 		if state == State.IMPORTING:
-			_pid = OS.create_process(OS.get_executable_path(), ["--path", _project, _scene])
+			var args: PackedStringArray = ["--path", _project]
+			if not _scene.is_empty():
+				args.append(_scene)
+			_pid = OS.create_process(OS.get_executable_path(), args)
 			state = State.RUNNING if _pid > 0 else State.IDLE
 		else:
 			state = State.IDLE

@@ -129,6 +129,7 @@ func _test_painting(editor: TEditorScreen) -> void:
 	view.offset = Vector2.ZERO
 	check(view.active_layer != null and view.active_layer.name == "Ground", "painting: Ground is the layer painted first")
 	check(editor.save_button.disabled and editor.undo_button.disabled, "painting: nothing to save or undo yet")
+	check(editor.play_button != null and editor.play_button.icon_name == &"play" and editor.play_button.tooltip_text.contains("F5"), "play: the toolbar's Play button (F5)")
 	editor.show_tab_id(&"tiles")
 	await _frames(2)
 	check(editor.palette != null and editor.palette.custom_minimum_size.x > 0.0, "painting: the Tiles tab shows the tile set")

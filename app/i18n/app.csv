@@ -55,7 +55,6 @@ APP_DEMOS_TITLE,Demos,Demos
 APP_EDITOR_NOTHING,Nothing here yet.,Aún no hay nada aquí.
 APP_EDITOR_NO_MAPS,No maps yet,Aún no hay mapas
 APP_EDITOR_NO_MAPS_MESSAGE,Maps you create for this project will show up here.,Aquí aparecerán los mapas que crees para este proyecto.
-APP_EDITOR_PLAY,Play (coming soon),Jugar (próximamente)
 APP_EDITOR_PROJECT,Project,Proyecto
 APP_EDITOR_SHOW_FOLDER,Show in file manager,Mostrar en el gestor de archivos
 APP_EDITOR_TAB_TILES,Tiles,Teselas
@@ -484,3 +483,7 @@ APP_SPECIES_ART_MAP_SLEEPS_YES,May sleep,Puede dormir
 APP_SPECIES_ART_MAP_SLEEPS_NO,Stays awake,Se queda despierto
 APP_BW2_EVENT_TRAINER_NAME,Name,Nombre
 APP_BW2_EVENT_MONEY,Base money,Dinero base
+APP_EDITOR_PLAY,Play the project,Jugar el proyecto
+APP_EDITOR_PLAY_STARTING,Starting the game…,Iniciando el juego…
+APP_EDITOR_PLAY_FAILED,The game could not be started.,No se pudo iniciar el juego.
+APP_EDITOR_PLAY_UNAVAILABLE,Playing from here needs the desktop app; open the project in Godot to play it.,Jugar desde aquí necesita la app de escritorio; abre el proyecto en Godot para jugarlo.
