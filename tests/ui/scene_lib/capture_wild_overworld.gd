@@ -106,10 +106,11 @@ func _run() -> void:
 	map.world.place_actor(player.actor, spot, TDir.RIGHT)
 	var starly: TBw2WildActor = spawner.add(TPokemon.create("Starly", 5), spot + Vector2i(-2, 0), TBw2EncounterTable.GRASS, TBw2WildProfile.Locomotion.WALK)
 	var gible: TBw2WildActor = spawner.add(TPokemon.create("Gible", 5), spot + Vector2i(0, -2), TBw2EncounterTable.GRASS, TBw2WildProfile.Locomotion.WALK)
-	var sleeper: TBw2WildActor = spawner.add(TPokemon.create("Bulbasaur", 5), spot + Vector2i(-2, 2), TBw2EncounterTable.GRASS, TBw2WildProfile.Locomotion.WALK)
+	var sleeper: TBw2WildActor = spawner.add(TPokemon.create("Bulbasaur", 5), spot + Vector2i(-2, 3), TBw2EncounterTable.GRASS, TBw2WildProfile.Locomotion.WALK)
 	var shiny: TPokemon = TPokemon.create("Poochyena", 5)
 	shiny.shiny = true
 	spawner.add(shiny, spot + Vector2i(2, 2), TBw2EncounterTable.GRASS, TBw2WildProfile.Locomotion.WALK)
+	var eevee: TBw2WildActor = spawner.add(TPokemon.create("Eevee", 5), spot + Vector2i(2, 0), TBw2EncounterTable.GRASS, TBw2WildProfile.Locomotion.WALK)
 	(sleeper.actor.controller as TBw2WildController).fall_asleep()
 	for one: TBw2WildActor in spawner.wild:
 		(one.actor.controller as TBw2WildController).paused = true
@@ -117,12 +118,13 @@ func _run() -> void:
 		await process_frame
 	map.world.face(starly.actor, TDir.RIGHT)
 	map.world.face(gible.actor, TDir.DOWN)
-	starly.show_emote(TBw2WildEmote.Kind.NOTICE)
-	starly.show_emote(TBw2WildEmote.Kind.SWEAT)
-	gible.show_emote(TBw2WildEmote.Kind.NOTICE)
+	map.world.face(eevee.actor, TDir.LEFT)
+	starly.show_emote(TBw2WildEmote.Kind.WORRIED)
+	gible.show_emote(TBw2WildEmote.Kind.ANGRY)
+	eevee.show_emote(TBw2WildEmote.Kind.CURIOUS)
 	for cell: Vector2i in [center, center + Vector2i(2, 1), center + Vector2i(-1, 2)]:
 		spawner.rustle_at(cell)
-	TBw2WildPuff.at(player.get_parent(), map.to_global(map.cell_to_local(spot + Vector2i(2, 0)) + Vector2(8, 16)))
+	TBw2WildPuff.at(player.get_parent(), map.to_global(map.cell_to_local(spot + Vector2i(0, 2)) + Vector2(8, 16)))
 	for i: int in 8:
 		await process_frame
 	RenderingServer.force_draw()

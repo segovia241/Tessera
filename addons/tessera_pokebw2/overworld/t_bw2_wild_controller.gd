@@ -9,10 +9,11 @@ extends TController
 ## Noticing (every `LOOK_TICKS`): it sees the player straight ahead, up to `SIGHT` cells in a line
 ## three cells wide (`STEALTH_SIGHT` while the player walks in tall grass, as Legends: Arceus' cover),
 ## and hears them `HEAR_RUN` cells around when they run (`HEAR_WALK` walking). Then, by its
-## behavior (`TBw2WildProfile.Behavior`): ignores them; flees ("!" and a sweat drop, running away,
-## gone after `FLEE_TICKS` or `FLEE_DISTANCE` cells); comes closer walking; or charges running. A
+## behavior (`TBw2WildProfile.Behavior`): ignores them; flees (a worried balloon, running away, gone
+## after `FLEE_TICKS` or `FLEE_DISTANCE` cells); comes closer walking ("?"); or charges running
+## (angry). A
 ## chaser next to the player starts the battle; one left `GIVE_UP_DISTANCE` behind wanders again
-## from there. Asleep (`asleep`, at night): it stays, "Z" over it, until the player touches it.
+## from there. Asleep (at night): it stays, "…" over it, until the player touches it.
 
 enum Mode { WANDER, CHASE, FLEE, ASLEEP }
 
@@ -91,9 +92,14 @@ func react(world: TWorld, actor: TActor, player: TActor) -> void:
 	if behavior == TBw2WildProfile.Behavior.IGNORE:
 		return
 	world.face(actor, _toward(actor.cell, player.cell))
-	node.show_emote(TBw2WildEmote.Kind.NOTICE)
+	match behavior:
+		TBw2WildProfile.Behavior.FLEE:
+			node.show_emote(TBw2WildEmote.Kind.WORRIED)
+		TBw2WildProfile.Behavior.APPROACH:
+			node.show_emote(TBw2WildEmote.Kind.CURIOUS)
+		_:
+			node.show_emote(TBw2WildEmote.Kind.ANGRY)
 	if behavior == TBw2WildProfile.Behavior.FLEE:
-		node.show_emote(TBw2WildEmote.Kind.SWEAT)
 		mode = Mode.FLEE
 		_fled_ticks = 0
 	else:

@@ -221,7 +221,7 @@ func _test_behaviors() -> void:
 		if not spawner.wild.has(starly):
 			fled = true
 			break
-	check(marked, "flee: a \"!\" and a sweat drop when it notices you")
+	check(marked, "flee: a worried balloon when it notices you")
 	check(fled, "flee: it runs away and is gone")
 	var gible: TBw2WildActor = spawner.add(TPokemon.create("Gible", 5), open + Vector2i(4, 0), TBw2EncounterTable.GRASS, TBw2WildProfile.Locomotion.WALK)
 	map.world.face(gible.actor, TDir.LEFT)
@@ -238,7 +238,7 @@ func _test_behaviors() -> void:
 	var asleep_at: Vector2i = sleeper.actor.cell
 	for i: int in 300:
 		await physics_frame
-	check(sleeper.is_asleep() and sleeper.actor.cell == asleep_at, "sleep: \"Z\" over it and it stays put")
+	check(sleeper.is_asleep() and sleeper.actor.cell == asleep_at, "sleep: \"…\" over it and it stays put")
 	spawner.remove(sleeper, true)
 	var shiny: TPokemon = TPokemon.create("Poochyena", 5)
 	shiny.shiny = true

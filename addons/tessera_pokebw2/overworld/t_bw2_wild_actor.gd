@@ -5,7 +5,8 @@ extends TesseraActor
 ## came out. How it is drawn follows how it moves: a flier high above its shadow, gently bobbing, over
 ## the treetops; a floater a little above it; a swimmer bobbing on the water; a diver only as a dark
 ## shadow under the surface (or its `dive` sheet, faded, when it has one). Marks over it
-## (`TBw2WildEmote`): "!", a sweat drop, "Z" while asleep, and a shiny one's sparkle now and then.
+## (`TBw2WildEmote`): balloons from the emote sheet ("…" while asleep), and a shiny one's sparkle now
+## and then.
 
 const FLY_HEIGHT: int = 14
 const FLOAT_HEIGHT: int = 5
@@ -30,7 +31,8 @@ const MARK_HEIGHT: float = 0.8
 const SPARKLE_MS: int = 2600
 
 
-## Shows a mark over the Pokémon ("!", a sweat drop, "Z" while it sleeps, a sparkle).
+## Shows a balloon over the Pokémon (`TBw2WildEmote`: "!", angry, "?", worried, "…" while it
+## sleeps) or a shiny one's sparkle.
 func show_emote(kind: TBw2WildEmote.Kind) -> TBw2WildEmote:
 	if kind == TBw2WildEmote.Kind.SLEEP and is_instance_valid(_sleep_mark):
 		return _sleep_mark
@@ -39,8 +41,7 @@ func show_emote(kind: TBw2WildEmote.Kind) -> TBw2WildEmote:
 	emote.position = Vector2(0, -_frame_height() * MARK_HEIGHT - lift_pixels())
 	if kind == TBw2WildEmote.Kind.SPARKLE:
 		emote.position = Vector2(0, -_frame_height() / 2.5 - lift_pixels())
-	elif kind == TBw2WildEmote.Kind.SLEEP:
-		emote.position = Vector2(2, -_frame_height() * 0.5)
+
 	if kind == TBw2WildEmote.Kind.SLEEP:
 		_sleep_mark = emote
 	return emote

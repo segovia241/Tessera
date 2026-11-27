@@ -59,22 +59,24 @@ three cells wide (2 while the player walks in tall grass: cover), and hears them
 they run (1 walking). Then:
 
 - ignore: keeps wandering;
-- flee: "!" and a sweat drop, runs away (any direction but toward you), gone in a puff after 2.5 s
-  or 9 cells;
-- approach: "!", walks to you; aggressive: "!", runs at you. Next to you, the battle starts. Left 10
-  cells behind, it calms down and wanders from there.
+- flee: a worried balloon, runs away (any direction but toward you), gone in a puff after 2.5 s or
+  9 cells;
+- approach: a "?" balloon, walks to you; aggressive: an angry balloon, runs at you. Next to you, the
+  battle starts. Left 10 cells behind, it calms down and wanders from there.
 
 At night (the season's night hours) 60 % of the species that sleep (`sleeps`, default: all but
-Ghost and Dark types; fliers never) come out asleep: "Z" over them, they stay put and notice nothing
-until you touch them.
+Ghost and Dark types; fliers never) come out asleep: they stay put and notice nothing
+until you touch them, a "…" balloon over them.
 
 ## Details (block 4)
 
 - A Pokémon comes out and goes away in a little cloud (`TBw2WildPuff`), and the grass it comes out of
   rustles (the cell's step effect).
 - A shiny one sparkles when it comes out and every 2.6 s (`TBw2WildEmote.SPARKLE`).
-- Marks (`TBw2WildEmote`) are drawn in code: "!", sweat drop, "Z", sparkle.
-- Mixed mode: in tall grass the random encounters become rustling grass with a "!"
+- Balloons (`TBw2WildEmote`) come from the emote sheet `art/emotes/emotes.png` (23 balloons of
+  15×16, pairs that alternate: "…", note, smile, annoyed, "!", heart, happy, angry, "?", poison,
+  worried, and a small "!"; see its CREDITS.md). The shiny sparkle is drawn in code.
+- Mixed mode: in tall grass the random encounters become rustling grass with a small "!" balloon
   (`TBw2WildRustle`, up to 2 at once, 2 to 6 cells from the player, 7 s): a Pokémon of the grass
   table hides in it, made when it starts rustling; stepping into it starts that battle. Water keeps
   its random encounters (`TBw2WildOverworld.allows_random(map, behavior)`).
