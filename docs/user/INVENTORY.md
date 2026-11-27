@@ -55,8 +55,3 @@ The bag and the money are saved with the game.
   `var screen: TGameScreen = TGameScreens.open(get_tree(), &"bag", {"mode": "choose"})`, then
   `var item_id: Variant = await screen.closed` (null when cancelled). `"pockets": ["berries"]`
   shows only some pockets.
-
-## Credits
-
-The bag pictures are from "Bags, ripped by Ploaj, no credit needed". Item icons are extracted from
-Black 2 / White 2.

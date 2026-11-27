@@ -157,26 +157,3 @@ The scripts that made the scenes and cut the art are one-offs kept outside the r
 <folder> [name|gender]` (needs a display) saves `name_*.png` and `gender_*.png` (what the ids
 open) and `plain_name_*.png`, `plain_gender_*.png` (the runtime's scenes when a module replaced
 them). It forces a draw before reading the window, so it works in a locked session.
-
-## Art credits
-
-`addons/tessera_pokebw2/art/bw2/ui/name_input/`:
-
-| Files | Source |
-|---|---|
-| `background.png`, `name_bar.png`, `cursor_left.png`, `cursor_right.png`, `icon_box.png` | From NoomEngine (`graphics/ui/name_input/`), which renders them from pokebw2 (`res/graphics/name_input`) |
-| `key.png`, `key_lit.png`, `button.png`, `button_lit.png`, `frame_grid.png`, `frame_qwerty.png` | Cut from NoomEngine's keyboard layers (`keys_alpha*.png`, `frame_alpha_blank*.png`, `keys_qwerty_blank*.png`, same origin), with the keys removed from the frames |
-| `enter_arrow.png` | Cut from the sheet "B/W Text Entry, ripped by H.G09" (the user's `34010.png`), the arrow of the OK key, white pixels only |
-| `select.ogg`, `decide.ogg`, `delete.ogg`, `switch.ogg`, `accept.ogg`, `beep.ogg` | From NoomEngine (`audio/sfx/ui/`: `select`, `decide`, `name_input_delete`, `name_input_switch`, `name_input_accept`, `beep`), rendered from pokebw2's sound data |
-
-The H.G09 sheet was also the reference for the layout of both boards; it should be listed in the
-project's credits.
-
-`addons/tessera_pokebw2/art/bw2/ui/gender_select/`:
-
-| Files | Source |
-|---|---|
-| `boy.png`, `boy_dim.png`, `girl.png`, `girl_dim.png`, `band_*_b2.png`, `background_b2.png` | From NoomEngine (`graphics/ui/gender_select/`, `tools/rpg/build_gender_select.py`), from pokebw2 `res/graphics/intro` (textures `int_swan_m/f`, the bands painted from `model.glb`, the background from `04.nscr`) |
-| `open.ogg`, `decide.ogg`, `select.ogg` | From NoomEngine (`audio/sfx/ui/intro_open.ogg`, `intro_decide.ogg`, `select.ogg`), `SEQ_SE_OPEN2`, `SEQ_SE_DECIDE2`, `SEQ_SE_SELECT1` |
-
-The White 2 versions (`*_w2.png` and its animation) are not copied.

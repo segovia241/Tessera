@@ -21,7 +21,3 @@ TStartMenu.register(&"card", "GAME_TRAINER_CARD", &"trainer_card", 40)
 
   It opens the screen `trainer_card` (register its scene with `TGameScreens.register`). Order
   decides the position: Pokédex 10, Pokémon 20, Bag 30, card 40, Save 80, Options 90.
-
-## Credits
-
-The entry frames are Black 2 / White 2's start menu frames, extracted by NoomEngine.

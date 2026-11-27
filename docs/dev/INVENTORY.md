@@ -129,24 +129,6 @@ A `Stage` of 320x180 drawn at 2x; labels inside it have scale 0.5 and Power Clea
   reading, battle mode (pockets for battle, Poké Balls), TM teaching, fishing rods and other
   field items (`bw2_field_<n>` effects have no handler, so the bag says they cannot be used).
 
-## Art credits
-
-`addons/tessera_pokebw2/art/bw2/ui/bag/boy/` and `girl/` (`<pocket>_normal.png`,
-`_selected.png` (used as `hovered`), `_open.png` for `items`, `medicine`, `tms_hms`, `berries`,
-`key_items`, `free_space`): cut from the sheet `48047.png` given by the user, "Bags, Ripped by
-Ploaj, No Credit Needed". Each piece is the connected shape on the sheet, its background made
-transparent, the three states of a pocket placed bottom-centred on one canvas. The cutting script
-is a one-off outside the repo (`~/.cache/tessera_tests/menu/cut_bag_sheet.py`). Which shape is
-which pocket is read from the art (backpack and messenger bag: Items; purse and small bag: Free
-Space; case with a bottle: Medicine; disc case: TMs & HMs; pouch: Berries; box with a key: Key
-Items).
-
-Item icons (`templates/pokebw2/assets/bw2/items/`, 618 files of 32x32): NoomEngine's
-`graphics/items/`, extracted from Black 2 / White 2 by its `tools/extract/bw2_items.py`.
-
-The rows, title bar, grid, menu buttons, bar and back button are the options and party art (see
-`OPTIONS.md` and `pokebw2/PARTY.md`).
-
 ## Tests
 
 `tests/run.sh test_inventory test_bag test_items`.

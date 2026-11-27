@@ -2,7 +2,7 @@ class_name TBw2Cries
 extends RefCounted
 ## Pokémon cries. A species' cry is `<id>.ogg` (or `.wav`, `.mp3`) in the game's
 ## `res://assets/pokemon/cries` (the species graphics editor writes there), else in the module's art
-## (1026 species, from Pokémon Essentials; see its CREDITS.md); a form without one uses its base
+## (1026 species, from Pokémon Essentials); a form without one uses its base
 ## species'. They play on the Voice bus, one at a time.
 ##
 ## Script commands: `playmoncry SPECIES, MODE` (SPECIES_PIKACHU, a species name or a variable that

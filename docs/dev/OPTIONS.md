@@ -169,24 +169,9 @@ Layout (target: the B2W2 options screen, bottom screen):
 - Textures are referenced with their UIDs, so the scenes still load in a game project, where the
   template folder is copied to `res://assets/...`.
 
-## Art credits
-
-`addons/tessera_pokebw2/art/bw2/ui/options/`:
-
-| Files | Source |
-|---|---|
-| `row.png`, `bar.png`, `button.png`, `button_selected.png`, `button_return.png`, `button_return_selected.png`, `icon_close.png`, `icon_close_dim.png` | Cut from the Black 2 / White 2 options sheet `132978.png`, "Ripped by PikachuMazzinga, credits not needed (but appreciated)". The credit box of the sheet is not in the game art |
-| `row_selected.png` | Made from `row.png` of that sheet by replacing five colours (tab, body and outline) with blues, to match the selected row of the reference screenshot. The sheet has no blue row: its second row is a dark, unselected one, not used |
-| `grid.png`, `title_bar.png` | From NoomEngine (`graphics/ui/options/`), which renders them from pokebw2 `res/graphics/config_panel` |
-
-A second sheet by the same ripper, `133051.png` (the same pieces with purple rows), was the
-fallback and ended up unused. Both sheets should be listed in the project's credits. The cutting
-script is a one-off kept outside the repo (`~/.cache/tessera_tests/options/cut_sheet.gd`).
-
 ## Captures
 
 `godot --path . --resolution 1280x720 -s res://tests/ui/scene_lib/capture_options.gd -- <folder>`
 (needs a display) saves `options*.png` (what the id opens), `plain*.png` (the runtime's scene when
 a module replaced it) and `debug*.png`. It forces a draw before reading the window, because a
 window that is not shown (a locked session) is not drawn and would be saved empty.
-

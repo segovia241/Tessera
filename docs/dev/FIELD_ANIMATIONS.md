@@ -109,12 +109,3 @@ takes no input and the player is already locked. Debug sample `field_move_cut_in
 - Other field moves (Cut, Strength, Waterfall, Flash, Dive...) and using them from the party menu:
   only Surf exists; `fieldmoveanim` is ready for them.
 - The Pokémon Center poses (sequence 64) and the "put in the pocket" message of item balls.
-
-## Art credits
-
-| Used for | Source | Credit |
-|---|---|---|
-| `templates/pokebw2/assets/bw2/characters/nate_field_move.png`, `rosa_field_move.png` | NoomEngine's template `graphics/characters/bw2/<nate|rosa>/pose_mo.png` (pokebw2 OBJ 237 / 246), copied unchanged by `tools/demo/make_bw2_characters.gd` | Black 2 / White 2 |
-| `nate_item_use.png`, `rosa_item_use.png` | NoomEngine's `pose_objeto.png` (OBJ 234 / 243), unchanged | Black 2 / White 2 |
-| Item icons over the head | `templates/pokebw2/assets/bw2/items/` (already in the template) | Black 2 / White 2 |
-| The Pokémon in the cut-in | the battle sprites of the module's sprite provider | Black 2 / White 2 |

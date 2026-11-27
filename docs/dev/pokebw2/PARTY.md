@@ -216,20 +216,3 @@ at 2x; `plate_slots` are six nodes where `plate_scene` is added.
   state of both screens. It needs a display; on a locked session a virtual one works
   (`kwin_wayland --virtual --socket <name>` and `WAYLAND_DISPLAY=<name> godot --display-driver
   wayland ...`).
-
-## Art credits
-
-| Used for | Source | Credit |
-|---|---|---|
-| Party plates (normal, selected, fainted, switch states, empty slot), the party background, the HP tag and bar frame | Sprite sheet `157163.png` given by the user | "Ripped by Floofy Panthar, credit if used" |
-| Type badges, move category icons, item and mail marks, shiny star | Sprite sheet `255185.png` given by the user | "Pokémon BW/B2W2 sprites from Smogon's PokeAPI and KleinStudio's Pokémon Essentials BW" |
-| Party menu buttons, message bar of the summary, X and back buttons, status badges, Poké Balls, markings, Pokérus marks, the summary grid | NoomEngine's template (`graphics/ui/equipo`, `graphics/ui/resumen`), extracted from pokebw2 by its tools | Black 2 / White 2 |
-| Summary name plate, rows, stat rows, ability box, memo lines, EXP row, markings band, item box | Cut from pokebw2 `res/graphics/p_status` (screens 065, 066, 075) with NoomEngine's screen composer, one-off script outside the repo | Black 2 / White 2 |
-| B2W2 move and ability descriptions (`texts_en.json`) | NoomEngine's `data/resumen/textos_bw2.json` | Black 2 / White 2 |
-| Fonts | `addons/tessera_pokebw2/fonts/` (Power Clear, Power Green Small), see `docs/dev/GAME_SHELL.md` | Pokémon Essentials |
-
-Looked at and not used: `43946.png` (Black / White battle interface, "Ripped by Ploaj, credit not
-needed") and `207786.png` (Black 2 / White 2 HP bars, "Ripped by GameMaster12, no credit needed").
-Their bar frames are the battle boxes; the plates use the party sheet's own HP tag and bar, and
-the status badges are B2W2's complete set from NoomEngine (the sheets lack the fainted or the
-sleep badge).

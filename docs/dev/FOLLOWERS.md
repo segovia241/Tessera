@@ -126,17 +126,3 @@ the other's followers, walking, hiding while swimming or surfing, changing). Cap
 | Surf itself | the Surf branch; this one only reacts to `is_surfing()` |
 | NoomEngine's 3D follower (`Seguidor3DBW2`) | no 3D field |
 | Pokémon messages per species, friendship | one message, as NoomEngine |
-
-## Art credits
-
-`addons/tessera_pokebw2/art/pokemon/overworld/<species>/` (36 species, 81 files): copied from
-NoomEngine's template (`_templates/project_base/graphics/pokemon/overworld/<species>/ow*.png`),
-renamed `ow.png` → `normal.png`, `ow_shiny.png` → `shiny.png`, `ow_female.png` → `female.png`,
-`ow_female_shiny.png` → `female_shiny.png`; the pixels are unchanged. NoomEngine imported them with
-`tools/rpg/import_overworld_sprites.py`: the main source is PokemonGodotPersonal
-(`assets/graphics/animatedPokemonSprites/<species>/overworld*.png`); the female sheets come from
-pokebw2's field actors (`res/field/actors/pokemon/`, Pokémon Black 2 / White 2 by Game Freak /
-Nintendo), reordered, and their shiny versions were recoloured by that tool. Missing variants are
-copies of the nearest. These should be listed in the project's credits.
-
-The companion in the captures and tests uses `templates/pokebw2/assets/bw2/characters/bianca.png`.

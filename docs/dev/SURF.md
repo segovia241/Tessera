@@ -97,14 +97,6 @@ hosts, Rosa joins) and the guest of `test_net_map_change` (Rosa) use it.
 - Continue checks that the saved cell is still water; pokebw2 restores the form without looking at
   the tile (a map edited after the save leaves the player on foot in Tessera).
 
-## Art credits
-
-| Used for | Source | Credit |
-|---|---|---|
-| Nate and Rosa surf sheets (`templates/pokebw2/assets/bw2/characters/nate_surf.png`, `rosa_surf.png`) | NoomEngine's template `graphics/characters/bw2/<nate|rosa>/surf.png`, extracted from pokebw2; rows reordered to down, up, left, right and the frame repeated in 3 columns by `tools/demo/make_bw2_characters.gd` | Black 2 / White 2 |
-| Rosa's walking sheet (`rosa.png`, already in the template) | NoomEngine's `graphics/characters/bw2/rosa/andar_correr.png` | Black 2 / White 2 |
-| The Pokémon ridden (`addons/tessera_pokebw2/art/emerald/field/surf_blob.png`) | NoomEngine's template `graphics/field_effects/surf_blob.png`, from pokeemerald | Emerald |
-
 ## Tests
 
 - `tests/core/test_surf.gd`: Emerald elevations (in from 3, not from 4, landing on 3, not on 4,

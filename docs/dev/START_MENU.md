@@ -47,9 +47,3 @@ so it replaces the plain one. Same scripts, other design:
   of the start menu, in a column, with their names.
 - Not ported: NoomEngine's NEW mark (`new.png`), the scrolling list for many entries, the
   CONTINUE panel, the sounds (select, decide, cancel).
-
-## Art credits
-
-`addons/tessera_pokebw2/art/bw2/ui/start_menu/item.png`, `item_cursor.png`, `item_blink.png`:
-from NoomEngine's template (`_templates/project_base/graphics/ui/start_menu/`), which its
-`tools/rpg/build_start_menu_assets.py` extracts from pokebw2 (Black 2 / White 2).

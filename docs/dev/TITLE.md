@@ -168,12 +168,3 @@ box uses Emerald's frame and the Power Green font) and a yes/no box with Emerald
 `title_title_*`, the menu (`menu_*`: no save, with a save, New Game selected, the warning in
 English and Spanish) and the save screen (`save_*`: ask, saving, done, overwrite), plus
 `plain_*` for the runtime's scenes when a module replaced them.
-
-## Art credits
-
-| Files | Source |
-|---|---|
-| `addons/tessera_pokebw2/art/bw2/ui/title_menu/*.png` | Cut from the user's Black 2 / White 2 game file menu sheet `61282.png`, "Ripped by Ikard, no credit needed" |
-| `addons/tessera_pokebw2/art/bw2/ui/save/panel.png` | The "Saved Game" panel of the same sheet, its text removed |
-| `addons/tessera_pokebw2/art/bw2/ui/save/dialog_frame.png`, `window_frame.png`, `cursor.png` | Copies of the module's Emerald message frames (`templates/pokebw2/assets/emerald/message/`), so the screen's folder holds its art |
-| `addons/tessera_pokebw2/art/emerald/title/*.png` | Rendered from the pokeemerald decompilation's graphics (`graphics/intro/`, `graphics/title_screen/`): Pokémon Emerald, © Nintendo / Creatures / GAME FREAK |

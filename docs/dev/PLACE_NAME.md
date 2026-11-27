@@ -163,16 +163,3 @@ the top and bottom.
   banner on its layer, the player and the place name waiting, then the B2W2 place name).
 - Pictures: `tests/ui/scene_lib/capture_place_name.gd` (needs a display):
   `godot --path . --resolution 1280x720 -s res://tests/ui/scene_lib/capture_place_name.gd -- <folder>`.
-
-## Art credits
-
-| Used for | Source | Credit |
-|---|---|---|
-| Band shapes, B2 and W2 plates, season icons, place crests (`templates/pokebw2/assets/bw2/ui/place_name/`) | NoomEngine's template `graphics/ui/place_name/`, made by its `tools/rpg/build_place_name.py` from pokebw2 `res/graphics/field_place_name/` (the shapes lengthened to 320) | Black 2 / White 2 |
-| Season banners (`templates/pokebw2/assets/bw2/ui/season/`) | NoomEngine's template `graphics/ui/season_banner/`, composed by its `tools/rpg/build_seasons.py` from the banner's tiles, palette and screen | Black 2 / White 2 |
-| Name font | `addons/tessera_pokebw2/fonts/power_clear.ttf` | Pokémon Essentials |
-| Data tile set | drawn by `TDataTiles` | Tessera |
-
-Files were copied as they are and renamed in English (`ventana_*` → `band_*_shape`, `placa_*` →
-`plate_*`, `estacion_*` → `season_*`). NoomEngine's numbered crests (`emblema_NNN.png`) are the
-same pictures as its named ones and were not copied, nor its reference renders (`banda_*`).

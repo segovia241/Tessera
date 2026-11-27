@@ -133,12 +133,6 @@ worker thread starts but nothing comes back); in real time they pass. Not invest
 saves the battle over the field, the command menu, the Ball, "Gotcha!", the experience, the level
 up and the return to the map.
 
-## Music credits
-
-`music/battle_wild.ogg` and `music/win_wild.ogg`: Black 2 / White 2's `SEQ_BGM_VS_NORAPOKE` and
-`SEQ_BGM_WIN1`, NoomEngine's renders (`_templates/project_base/audio/bgm/battle/wild_b2w2.ogg`,
-`win_wild.ogg`).
-
 ## Not done
 
 - Pokédex registration (seen / caught), so the Repeat Ball, critical capture and dark grass use

@@ -74,7 +74,7 @@ until you touch them, a "…" balloon over them.
 - A shiny one sparkles when it comes out and every 2.6 s (`TBw2WildEmote.SPARKLE`).
 - Balloons (`TBw2WildEmote`) come from the emote sheet `art/emotes/emotes.png` (23 balloons of
   15×16, pairs that alternate: "…", note, smile, annoyed, "!", heart, happy, angry, "?", poison,
-  worried, and a small "!"; see its CREDITS.md). The shiny sparkle is drawn in code.
+  worried, and a small "!"). The shiny sparkle is drawn in code.
 - Mixed mode: in tall grass the random encounters become rustling grass with a small "!" balloon
   (`TBw2WildRustle`, up to 2 at once, 2 to 6 cells from the player, 7 s): a Pokémon of the grass
   table hides in it, made when it starts rustling; stepping into it starts that battle. Water keeps
@@ -95,7 +95,7 @@ character sheet (3 columns: still, step, step; rows down, up, left, right), Pok�
 following sheet (4 by 4: converted, and halved when drawn at twice the size) or the old strip of six
 frames. A state without its own sheet uses the walking one. 1027 species have a walking sheet: the
 module ships "Following Pokémon EX" (Pokémon Essentials) converted to Tessera's sheets at the DS size
-by `tools/pokebw2/import_followers_ex.py` (see the folder's CREDITS.md); the party followers use them
+by `tools/pokebw2/import_followers_ex.py`; the party followers use them
 too. Forms use their base species' sheet. Only a species with no sheet at all (one a game adds) shows
 its menu icon until it gets one.
 
