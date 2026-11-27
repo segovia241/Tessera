@@ -29,6 +29,24 @@ func map_property_fields() -> Array[Dictionary]:
 	return []
 
 
+## Components this module gives map events: child node name to its script path.
+func event_components() -> Dictionary[String, String]:
+	return {}
+
+
+## Events this module adds to the map editor's "Add event": {`id`, `label`, `base` (the name),
+## `sheet` (a character sheet's base name, "" for none), `solid`, `turns`, `flag` (true: give it a
+## hide flag), `component` (the child name) and `values` (its raw properties)}.
+func new_events() -> Array[Dictionary]:
+	return []
+
+
+## The fields of an event's component in the Events tab (null when the event has none of this
+## module's). `edit` applies a change as one undo step: `edit.call(func() -> void: ...)`.
+func create_event_panel(_map: TEditorMap, _event: TMapEvent, _edit: Callable, _project_path: String) -> Control:
+	return null
+
+
 func project_templates() -> Array[Dictionary]:
 	return []
 

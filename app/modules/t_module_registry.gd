@@ -57,6 +57,29 @@ func editor_tabs() -> Array[Dictionary]:
 	return result
 
 
+func event_components() -> Dictionary[String, String]:
+	var result: Dictionary[String, String] = {}
+	for m: TAppModule in modules:
+		result.merge(m.event_components())
+	return result
+
+
+func new_events() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for m: TAppModule in modules:
+		result.append_array(m.new_events())
+	return result
+
+
+## The first module panel for an event's component, or null.
+func create_event_panel(map: TEditorMap, event: TMapEvent, edit: Callable, project_path: String) -> Control:
+	for m: TAppModule in modules:
+		var panel: Control = m.create_event_panel(map, event, edit, project_path)
+		if panel != null:
+			return panel
+	return null
+
+
 ## The map property fields every module adds to the map editor (`TAppModule.map_property_fields`).
 func map_property_fields() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []

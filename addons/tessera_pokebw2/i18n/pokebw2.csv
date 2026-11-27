@@ -569,3 +569,4 @@ BW2_FLAG_NO_ENCOUNTERS_INFO,"FLAG_NO_ENCOUNTERS: when on, walking in grass or su
 BW2_FLAG_REPEL_STEPS,Repel steps left,Pasos de Repelente
 BW2_FLAG_REPEL_STEPS_INFO,"VAR_REPEL_STEP_COUNT: steps the Repel still lasts. While above 0, wild Pokémon weaker than the first healthy party Pokémon do not appear.","VAR_REPEL_STEP_COUNT: pasos que aún dura el Repelente. Mientras sea mayor que 0, no aparecen Pokémon salvajes más débiles que el primer Pokémon sano del equipo."
 BW2_REPEL_WORE_OFF,Repel's effect wore off...,Se acabó el efecto del Repelente...
+BW2_BERRY_TREE_EMPTY,There are no Berries left. They grow back tomorrow.,No quedan bayas. Volverán a crecer mañana.

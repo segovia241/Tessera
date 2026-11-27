@@ -67,7 +67,6 @@ const TOOLS: Array[Dictionary] = [
 const NEW_EVENTS: Array[Dictionary] = [
 	{"id": &"character", "label": "APP_EVENT_NEW_CHARACTER", "base": "NPC"},
 	{"id": &"sign", "label": "APP_EVENT_NEW_SIGN", "base": "Sign"},
-	{"id": &"item", "label": "APP_EVENT_NEW_ITEM", "base": "Item"},
 	{"id": &"warp", "label": "APP_EVENT_NEW_WARP", "base": "warp"},
 ]
 
@@ -93,6 +92,8 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 	app_bar.add_action(&"gamepad", "APP_CONTROLS_OPEN").pressed.connect(open_controls)
 	panel_toggle = app_bar.add_action(&"panel", "APP_EDITOR_TOGGLE_PANEL")
 	column.add_child(app_bar)
+	if app != null and app.modules != null:
+		TMapEvent.component_scripts.merge(app.modules.event_components(), true)
 	tab_entries.assign(BUILTIN_TABS)
 	var extra_fields: Array[Dictionary] = app.modules.map_property_fields() if app != null and app.modules != null else []
 	for group: String in TMapPropertiesPanel.groups_of(TMapPropertiesPanel.RPG_FIELDS + extra_fields):
@@ -543,9 +544,9 @@ func _events_panel() -> Control:
 	add_event_button.pressed.connect(_show_add_menu)
 	box.add_child(add_event_button)
 	events_list = ItemList.new()
-	events_list.custom_minimum_size = Vector2(0, 160)
+	events_list.custom_minimum_size = Vector2(0, 140)
 	events_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	events_list.size_flags_stretch_ratio = 0.5
+	events_list.size_flags_stretch_ratio = 0.35
 	events_list.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	events_list.fixed_icon_size = Vector2i(EVENT_ICON, EVENT_ICON)
 	events_list.item_selected.connect(func(i: int) -> void:
@@ -561,6 +562,9 @@ func _events_panel() -> Control:
 	inspector.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	inspector.maps = maps
 	inspector.sheets = TEditorMap.character_sheets(project_path())
+	if app != null:
+		inspector.component_panel = func(on_map: TEditorMap, event: TMapEvent, apply: Callable) -> Control:
+			return app.modules.create_event_panel(on_map, event, apply, project_path())
 	inspector.changed.connect(func() -> void:
 		map_view.queue_redraw()
 		_on_edited()
@@ -912,6 +916,8 @@ func _refresh_inspector() -> void:
 	if inspector == null or not is_instance_valid(inspector):
 		return
 	inspector.show_event(map, map_view.selected if map != null else null)
+	if events_list != null and is_instance_valid(events_list) and map != null and _listed_events.size() != map.events.size():
+		_fill_events_list()
 	if events_list != null and is_instance_valid(events_list):
 		events_list.deselect_all()
 		var at: int = _listed_events.find(map_view.selected)
@@ -924,9 +930,12 @@ func _show_add_menu() -> void:
 	if map == null:
 		return
 	var menu: PopupMenu = PopupMenu.new()
-	for i: int in NEW_EVENTS.size():
-		menu.add_item(tr(NEW_EVENTS[i]["label"]), i)
-	menu.id_pressed.connect(func(id: int) -> void: add_event(NEW_EVENTS[id]["id"]))
+	var entries: Array[Dictionary] = new_event_entries()
+	for i: int in entries.size():
+		if i == NEW_EVENTS.size():
+			menu.add_separator()
+		menu.add_item(tr(entries[i]["label"]), i)
+	menu.id_pressed.connect(func(id: int) -> void: add_event(entries[id]["id"]))
 	menu.popup_hide.connect(menu.queue_free)
 	add_child(menu)
 	menu.popup(Rect2i(Vector2i(add_event_button.get_screen_position() + Vector2(0, add_event_button.size.y)), Vector2i.ZERO))
@@ -934,15 +943,24 @@ func _show_add_menu() -> void:
 
 ## Adds an event (`NEW_EVENTS` id) at the free cell nearest the middle of the view, selects it and
 ## returns it.
+## What "Add event" offers: the rpg events, then the modules'.
+func new_event_entries() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	out.assign(NEW_EVENTS)
+	if app != null and app.modules != null:
+		out.append_array(app.modules.new_events())
+	return out
+
+
 func add_event(kind: StringName) -> TMapEvent:
 	if map == null:
 		return null
-	var base: String = "NPC"
-	for entry: Dictionary in NEW_EVENTS:
-		if entry["id"] == kind:
-			base = entry["base"]
+	var entry: Dictionary = {"base": "NPC"}
+	for candidate: Dictionary in new_event_entries():
+		if candidate["id"] == kind:
+			entry = candidate
 	var at: Vector2i = _free_cell(map_view.cell_at(map_view.size / 2.0))
-	var event_name: String = map.free_name(base)
+	var event_name: String = map.free_name(entry["base"])
 	var sheets: PackedStringArray = TEditorMap.character_sheets(project_path())
 	var event: TMapEvent = null
 	match kind:
@@ -950,11 +968,19 @@ func add_event(kind: StringName) -> TMapEvent:
 			event = TMapEvent.make_warp(event_name, at)
 		&"sign":
 			event = TMapEvent.make_character(event_name, at, "", false)
-		&"item":
-			event = TMapEvent.make_character(event_name, at, _sheet_named(sheets, "item_ball"), true)
-			event.set_raw("turns_to_talker", "false")
-		_:
+		&"character":
 			event = TMapEvent.make_character(event_name, at, _first_person_sheet(sheets), true)
+		_:
+			event = TMapEvent.make_character(event_name, at, _sheet_named(sheets, str(entry.get("sheet", ""))), entry.get("solid", true))
+			if not entry.get("turns", true):
+				event.set_raw("turns_to_talker", "false")
+			if entry.get("flag", false):
+				event.set_event_string("event_flag", "FLAG_%s_%s" % [map.name.to_snake_case().to_upper(), event_name.to_snake_case().to_upper()])
+			if entry.has("component"):
+				event.component_name = entry["component"]
+				var values: Dictionary = entry.get("values", {})
+				for key: Variant in values:
+					event.component[str(key)] = str(values[key])
 	map.edit_events(func() -> void: map.events.append(event))
 	set_tool(TMapView.Tool.SELECT)
 	map_view.select_event(event)

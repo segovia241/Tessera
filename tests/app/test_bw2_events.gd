@@ -1,0 +1,60 @@
+extends TTest
+
+const CHECK_MAP: String = "res://app/modules/pokebw2/demo/maps/zz_bw2_events_check.tscn"
+
+
+func run() -> void:
+	var project: String = OS.get_environment("HOME").path_join(".cache/tessera_tests/bw2_events")
+	TProjectService.delete_dir(project)
+	for folder: String in ["maps", "assets/bw2/characters"]:
+		var source: String = ProjectSettings.globalize_path("res://templates/pokebw2").path_join(folder)
+		DirAccess.make_dir_recursive_absolute(project.path_join(folder))
+		for file: String in DirAccess.get_files_at(source):
+			if not file.ends_with(".import"):
+				DirAccess.copy_absolute(source.path_join(file), project.path_join(folder).path_join(file))
+	var module: TAppModule = load("res://app/modules/pokebw2/module.gd").new() as TAppModule
+	TMapEvent.component_scripts.merge(module.event_components(), true)
+	var kinds: PackedStringArray = PackedStringArray()
+	for entry: Dictionary in module.new_events():
+		kinds.append(str(entry["id"]))
+	check(kinds == PackedStringArray(["trainer", "item_ball", "hidden_item", "berry_tree", "static"]), "menu: the module's events")
+	var map: TEditorMap = TEditorMap.load_from(project, "res://maps/route_102.tscn")
+	var trainer: TMapEvent = TMapEvent.make_character("Joey", Vector2i(6, 6), "res://assets/bw2/characters/youngster.png")
+	trainer.component_name = TBw2EventPanel.COMPONENT
+	trainer.component["kind"] = str(TBw2EventPanel.TRAINER)
+	var ball: TMapEvent = TMapEvent.make_character("ZzBall", Vector2i(8, 6), "res://assets/bw2/characters/item_ball.png")
+	ball.component_name = TBw2EventPanel.COMPONENT
+	ball.component["item"] = "\"potion\""
+	ball.set_event_string("event_flag", "FLAG_ROUTE_102_ZZ_BALL")
+	map.edit_events(func() -> void:
+		map.events.append(trainer)
+		map.events.append(ball))
+	var edit: Callable = func(change: Callable) -> void: map.edit_events(change)
+	var panel: TBw2EventPanel = TBw2EventPanel.new(map, trainer, edit, project)
+	root.add_child(panel)
+	panel.set_team(PackedStringArray(["Rattata 4", "Mr. Mime 6"]))
+	check(TBw2EventPanel.team_of(trainer) == PackedStringArray(["Rattata 4", "Mr. Mime 6"]), "panel: a trainer's team")
+	check(TBw2EventPanel.item_ids().has("potion") and TBw2EventPanel.item_icon("potion") != null, "panel: items to pick, with icons")
+	map.history.undo()
+	check(TBw2EventPanel.team_of(map.event_named("Joey")).is_empty(), "panel: the team change undoes")
+	map.history.redo()
+	panel.queue_free()
+	check_eq(map.save(), OK, "save: written")
+	var reread: TEditorMap = TEditorMap.load_from(project, "res://maps/route_102.tscn")
+	var joey: TMapEvent = reread.event_named("Joey")
+	check(joey != null and joey.component_name == "Pokemon" and TBw2EventPanel.kind_of(joey) == TBw2EventPanel.TRAINER and TBw2EventPanel.team_of(joey).size() == 2, "save: the component reads back")
+	var text: String = FileAccess.get_file_as_string(project.path_join("maps/route_102.tscn")).replace("\"res://tilesets/", "\"res://app/modules/pokebw2/demo/tilesets/").replace("\"res://maps/", "\"res://app/modules/pokebw2/demo/maps/").replace("\"res://assets/", "\"res://templates/pokebw2/assets/")
+	var out: FileAccess = FileAccess.open(ProjectSettings.globalize_path(CHECK_MAP), FileAccess.WRITE)
+	out.store_string(text)
+	out.close()
+	var scene: PackedScene = ResourceLoader.load(CHECK_MAP, "", ResourceLoader.CACHE_MODE_IGNORE) as PackedScene
+	var node: Node = scene.instantiate() if scene != null else null
+	var data: TBw2FieldEvent = node.get_node_or_null("ZzBall/Pokemon") as TBw2FieldEvent if node != null else null
+	var team: TBw2FieldEvent = node.get_node_or_null("Joey/Pokemon") as TBw2FieldEvent if node != null else null
+	check(data != null and data.kind == TBw2FieldEvent.Kind.ITEM and data.item == "potion", "godot: the item ball's component")
+	check(team != null and team.kind == TBw2FieldEvent.Kind.TRAINER and team.party.size() == 2, "godot: the trainer's team")
+	check(node != null and (node.get_node("ZzBall/Event") as TesseraEvent).event_flag == "FLAG_ROUTE_102_ZZ_BALL", "godot: the item's hide flag")
+	if node != null:
+		node.free()
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(CHECK_MAP))
+	TProjectService.delete_dir(project)

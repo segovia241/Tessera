@@ -1,8 +1,8 @@
 class_name TSpeciesPicker
 extends PopupPanel
 ## A searchable list of the project's species and forms with their menu icons, to pick the species
-## of an encounter slot. The first row empties the slot. Emits `chosen` with the Showdown name ("" to
-## empty).
+## of an encounter slot (or any list with icons: `names` and `icon_of`, as the item picker). The first
+## row empties the choice. Emits `chosen` with the name ("" to empty).
 
 signal chosen(species_name: String)
 
@@ -15,15 +15,19 @@ var names: PackedStringArray = PackedStringArray()
 var shown: PackedStringArray = PackedStringArray()
 var search: LineEdit = null
 var list: ItemList = null
+var icon_of: Callable = Callable()
 var _icons: Dictionary[String, Texture2D] = {}
 var _next_icon: int = 0
 
 
-func _init(p_project_dir: String = "") -> void:
+func _init(p_project_dir: String = "", p_names: PackedStringArray = PackedStringArray(), p_icon_of: Callable = Callable()) -> void:
 	project_dir = p_project_dir
-	for entry: Variant in TSpeciesArt.species_index(project_dir):
-		for form: Variant in (entry as Dictionary).get("forms", []):
-			names.append(str((form as Dictionary).get("name", "")))
+	icon_of = p_icon_of
+	names = p_names
+	if names.is_empty():
+		for entry: Variant in TSpeciesArt.species_index(project_dir):
+			for form: Variant in (entry as Dictionary).get("forms", []):
+				names.append(str((form as Dictionary).get("name", "")))
 	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_XS)
 	add_child(box)
 	search = LineEdit.new()
@@ -73,7 +77,7 @@ func _process(_delta: float) -> void:
 	while budget > 0 and _next_icon < shown.size():
 		var species_name: String = shown[_next_icon]
 		if not _icons.has(species_name):
-			_icons[species_name] = TSpeciesArt.menu_icon(project_dir, species_name, ICON)
+			_icons[species_name] = icon_of.call(species_name) if icon_of.is_valid() else TSpeciesArt.menu_icon(project_dir, species_name, ICON)
 			budget -= 1
 		list.set_item_icon(_next_icon, _icons[species_name])
 		_next_icon += 1

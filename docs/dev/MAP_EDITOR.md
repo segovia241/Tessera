@@ -128,3 +128,20 @@ only the player's start, in the middle; no map scripts node; properties down to 
 connections. "Change size" (Tiles tab) resizes from the top-left corner as porymap
 (`TEditorMap.resize`): cells past the size are cleared on every layer, new ones of the first tile
 layer get the fill tile; one undo step (history groups). Saving sizes the `Border` sprite to the map.
+
+## Pokémon events
+
+Modules give events a component child (`TAppModule.event_components`, child name to script), add
+entries to "Add event" (`new_events`) and show the component's fields in the Events tab
+(`create_event_panel`); `TMapEvent` reads and writes the component like the `Event` child. The
+Pokémon module's component is `Pokemon` (`TBw2FieldEvent`, addons/tessera_pokebw2/field): item
+ball, hidden item, berry tree, static Pokémon or trainer. Its panel (`TBw2EventPanel`) picks items
+and species from searchable lists with icons; a trainer's team is up to six "Species level".
+Item balls, hidden items and static Pokémon get a hide flag (`FLAG_<MAP>_<NAME>`) when added.
+
+In the game `TBw2FieldEvent` builds its script (`TBw2FieldEvents.source`, registered with
+`TScript.register_program`) and points its `Event` at it: `finditem` for items, `berrytree(item,
+quantity, key)` (once a day, the day kept in the save) for berry trees, and `setwildbattle` /
+`dowildbattle` (now real: the wild battle with its transition; won or caught, the character goes
+away through its flag) for static Pokémon. Trainer battles are not in the game yet: a trainer says
+its text before battle.

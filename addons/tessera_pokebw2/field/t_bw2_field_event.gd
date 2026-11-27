@@ -1,0 +1,41 @@
+@tool
+class_name TBw2FieldEvent
+extends Node
+## What a character on a Pokémon map is, beyond talking: an item ball, a hidden item, a berry tree,
+## a static Pokémon (a legendary waiting on the map) or a trainer. Add it as a child named
+## `Pokemon` of a TesseraActor that has a TesseraEvent: when the map runs it builds the event's
+## script (`TBw2FieldEvents.source`) and points the TesseraEvent at it, so the map editor sets only
+## these fields. Item balls, hidden items and static Pokémon go away for good through the
+## TesseraEvent's `event_flag`.
+
+enum Kind { ITEM, HIDDEN_ITEM, BERRY_TREE, STATIC, TRAINER }
+
+@export var kind: Kind = Kind.ITEM
+## Item id (items, hidden items, berries).
+@export var item: String = ""
+@export_range(1, 99) var quantity: int = 1
+## Showdown species name of a static Pokémon.
+@export var species: String = ""
+@export_range(1, 100) var level: int = 50
+## A trainer's team: "Species level" per Pokémon.
+@export var party: PackedStringArray = PackedStringArray()
+## How many cells a trainer sees ahead.
+@export_range(0, 10) var sight: int = 3
+## What a trainer says before battling and after losing.
+@export_multiline var intro_text: String = ""
+@export_multiline var defeat_text: String = ""
+
+
+func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
+	var event: TesseraEvent = get_parent().get_node_or_null("Event") as TesseraEvent if get_parent() != null else null
+	if event == null:
+		return
+	if kind == Kind.TRAINER:
+		if event.script_label.is_empty() and event.message.is_empty():
+			event.message = intro_text
+		return
+	var path: String = TBw2FieldEvents.PROGRAM_PREFIX + str(get_path())
+	TScript.register_program(path, TBw2FieldEvents.source(self))
+	event.script_label = path + ":Main"

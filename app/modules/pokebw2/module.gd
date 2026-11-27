@@ -39,6 +39,33 @@ func editor_tabs() -> Array[Dictionary]:
 	return [{"id": SPECIES_TAB, "title": "APP_WILD_TAB", "icon": &"pencil"}]
 
 
+func event_components() -> Dictionary[String, String]:
+	return {TBw2EventPanel.COMPONENT: TBw2EventPanel.SCRIPT}
+
+
+## Trainers, item balls, hidden items, berry trees and static Pokémon for "Add event".
+func new_events() -> Array[Dictionary]:
+	var component: String = TBw2EventPanel.COMPONENT
+	return [
+		{"id": &"trainer", "label": "APP_BW2_EVENT_TRAINER", "base": "Trainer", "sheet": "youngster", "solid": true, "turns": true, "flag": false,
+			"component": component, "values": {"kind": str(TBw2EventPanel.TRAINER)}},
+		{"id": &"item_ball", "label": "APP_BW2_EVENT_ITEM", "base": "ItemBall", "sheet": "item_ball", "solid": true, "turns": false, "flag": true,
+			"component": component, "values": {"item": "\"potion\""}},
+		{"id": &"hidden_item", "label": "APP_BW2_EVENT_HIDDEN_ITEM", "base": "HiddenItem", "sheet": "", "solid": false, "turns": false, "flag": true,
+			"component": component, "values": {"kind": str(TBw2EventPanel.HIDDEN_ITEM), "item": "\"potion\""}},
+		{"id": &"berry_tree", "label": "APP_BW2_EVENT_BERRY_TREE", "base": "BerryTree", "sheet": "", "solid": true, "turns": false, "flag": false,
+			"component": component, "values": {"kind": str(TBw2EventPanel.BERRY_TREE), "item": "\"oranberry\""}},
+		{"id": &"static", "label": "APP_BW2_EVENT_STATIC", "base": "Legendary", "sheet": "", "solid": true, "turns": false, "flag": true,
+			"component": component, "values": {"kind": str(TBw2EventPanel.STATIC), "species": "\"Mewtwo\""}},
+	]
+
+
+func create_event_panel(map: TEditorMap, event: TMapEvent, edit: Callable, project_path: String) -> Control:
+	if event.component_name != TBw2EventPanel.COMPONENT:
+		return null
+	return TBw2EventPanel.new(map, event, edit, project_path)
+
+
 ## The Pokémon fields of a map's properties (`TBw2MapProperties`).
 func map_property_fields() -> Array[Dictionary]:
 	var script: String = TMapEncounters.BW2_PROPERTIES

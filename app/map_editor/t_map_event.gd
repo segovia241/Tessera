@@ -27,6 +27,12 @@ var properties: Dictionary[String, String] = {}
 ## character has no such child.
 var event: Dictionary = {}
 var has_event: bool = false
+## A module's component child (`component_scripts`: child name to script), its properties raw;
+## `component_name` "" when the event has none.
+var component_name: String = ""
+var component: Dictionary[String, String] = {}
+## Child names modules give events (the Pokémon module's `Pokemon`), with their scripts.
+static var component_scripts: Dictionary[String, String] = {}
 ## Other child nodes, as their lines (their `parent` is rewritten when the event is renamed).
 var other_children: Array[PackedStringArray] = []
 ## The node's unique id in the scene ("" for a new one).
@@ -42,6 +48,8 @@ func copy() -> TMapEvent:
 	out.properties = properties.duplicate()
 	out.event = event.duplicate()
 	out.has_event = has_event
+	out.component_name = component_name
+	out.component = component.duplicate()
 	for lines: PackedStringArray in other_children:
 		out.other_children.append(lines.duplicate())
 	out.unique_id = unique_id
@@ -124,6 +132,15 @@ func set_event_raw(key: String, raw: String) -> void:
 	_put(event, key, raw)
 
 
+## Sets a field of the module component (an empty `raw` removes it).
+func set_component_raw(key: String, raw: String) -> void:
+	_put(component, key, raw)
+
+
+func component_text(key: String, fallback: String = "") -> String:
+	return value_text(component.get(key, ""), fallback)
+
+
 func set_event_string(key: String, value: String) -> void:
 	set_event_raw(key, raw_string(value))
 
@@ -147,6 +164,12 @@ func to_lines(ext: Callable, tile: Vector2i) -> PackedStringArray:
 		out.append("script = ExtResource(\"%s\")" % ext.call("Script", EVENT_SCRIPT))
 		for key: Variant in event:
 			out.append("%s = %s" % [key, event[key]])
+		out.append("")
+	if not component_name.is_empty() and kind == Kind.CHARACTER:
+		out.append("[node name=\"%s\" type=\"Node\" parent=\"%s\"]" % [component_name, name])
+		out.append("script = ExtResource(\"%s\")" % ext.call("Script", component_scripts.get(component_name, "")))
+		for key: String in component:
+			out.append("%s = %s" % [key, component[key]])
 		out.append("")
 	for lines: PackedStringArray in other_children:
 		out.append_array(lines)

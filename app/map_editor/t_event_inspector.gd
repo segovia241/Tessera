@@ -18,6 +18,8 @@ var map: TEditorMap = null
 var event: TMapEvent = null
 var maps: PackedStringArray = PackedStringArray()
 var sheets: PackedStringArray = PackedStringArray()
+## Builds a module's fields for the event's component: func(map, event, edit: Callable) -> Control.
+var component_panel: Callable = Callable()
 var _rows: VBoxContainer = null
 
 
@@ -62,6 +64,11 @@ func show_event(p_map: TEditorMap, value: TMapEvent) -> void:
 	grid.add_theme_constant_override("h_separation", TTokens.SPACE_S)
 	grid.add_theme_constant_override("v_separation", TTokens.SPACE_XS)
 	_rows.add_child(grid)
+	if not event.component_name.is_empty() and component_panel.is_valid():
+		var extra: Control = component_panel.call(map, event, _edit)
+		if extra != null:
+			_rows.add_child(extra)
+			_rows.move_child(grid, _rows.get_child_count() - 1)
 	if event.kind == TMapEvent.Kind.WARP:
 		_warp_fields(grid)
 	else:

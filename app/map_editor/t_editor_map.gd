@@ -119,6 +119,11 @@ func _read_events() -> Array[TMapEvent]:
 				for key: String in child.properties:
 					if key != "script":
 						event.event[key] = child.properties[key]
+			elif parent == event.name and TMapEvent.component_scripts.has(child.attribute("name")):
+				event.component_name = child.attribute("name")
+				for key: String in child.properties:
+					if key != "script":
+						event.component[key] = child.properties[key]
 			else:
 				event.other_children.append(text.lines.slice(child.start, child.end))
 		out.append(event)

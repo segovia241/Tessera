@@ -190,6 +190,17 @@ static func load_program(path: String, reload: bool = false) -> TPksProgram:
 	return program
 
 
+## Compiles `source` and keeps it as the program of `path` (a name, not a file): scripts that
+## modules build in code for map events, run like any other (`"<path>:<label>"`).
+static func register_program(path: String, source: String) -> TPksProgram:
+	ensure()
+	var program: TPksProgram = TPksProgram.from_source(source, path)
+	if not program.error.is_empty():
+		push_error("TScript: " + program.error)
+	_programs[path] = program
+	return program
+
+
 static func clear_cache() -> void:
 	_programs.clear()
 

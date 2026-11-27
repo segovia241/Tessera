@@ -67,6 +67,8 @@ var player: TesseraActor = null
 var wild: Array[TPokemon] = []
 var context: Dictionary = {}
 var outcome: StringName = &""
+## The outcome of the last wild battle that ended (scripts read it after `dowildbattle`).
+static var last_outcome: StringName = &""
 
 ## The pieces of the running battle (null before `run` and after the end).
 var screen: TBw2BattleScreen = null
@@ -675,6 +677,7 @@ func end(result: StringName) -> void:
 		return
 	_ended = true
 	outcome = result
+	last_outcome = result
 	if active == self:
 		active = null
 	finished.emit(result)

@@ -227,6 +227,12 @@ func _test_events(editor: TEditorScreen) -> void:
 	editor.set_tool(TMapView.Tool.PENCIL)
 	check(editor.tab_entries[editor._shown_tab].get("id") == &"tiles", "events: a painting tool shows the Tiles tab")
 	editor.map_view.select_event(added)
+	var ball: TMapEvent = editor.add_event(&"item_ball")
+	check(ball != null and ball.component_name == "Pokemon" and ball.event_text("event_flag") == "FLAG_TEST_MAP_ITEM_BALL", "events: a module's item ball, with its hide flag")
+	await _frames(1)
+	check(not editor.find_children("*", "TBw2EventPanel", true, false).is_empty(), "events: its Pokémon fields in the Events tab")
+	editor.map_view.undo()
+	editor.map_view.select_event(added)
 	var press: InputEventKey = InputEventKey.new()
 	press.pressed = true
 	press.keycode = KEY_D

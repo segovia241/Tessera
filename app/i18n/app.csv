@@ -324,7 +324,6 @@ APP_EDITOR_TOOL_SELECT,Select events,Seleccionar eventos
 APP_EVENT_ADD,Add event,Añadir evento
 APP_EVENT_NEW_CHARACTER,Character,Personaje
 APP_EVENT_NEW_SIGN,Sign,Cartel
-APP_EVENT_NEW_ITEM,Item ball,Objeto (Poké Ball)
 APP_EVENT_NEW_WARP,Warp,Warp
 APP_EVENT_DELETE,Delete,Borrar
 APP_EVENT_DOWN,Down,Abajo
@@ -431,3 +430,19 @@ APP_EDITOR_NEW_MAP_FAILED,The map could not be made.,No se pudo crear el mapa.
 APP_EDITOR_RESIZE,Change size,Cambiar tamaño
 APP_EDITOR_RESIZE_HINT,"From the top-left corner: smaller cuts the right and bottom, larger fills them with the selected tile. Undo with Ctrl+Z.",Desde la esquina superior izquierda: al reducir se recorta por la derecha y abajo; al ampliar se rellena con la tesela seleccionada. Se deshace con Ctrl+Z.
 APP_EDITOR_RESIZE_APPLY,Apply,Aplicar
+APP_BW2_EVENT_ITEM,Item ball,Objeto (Poké Ball)
+APP_BW2_EVENT_HIDDEN_ITEM,Hidden item,Objeto oculto
+APP_BW2_EVENT_BERRY_TREE,Berry tree,Árbol de bayas
+APP_BW2_EVENT_STATIC,Static Pokémon,Pokémon fijo
+APP_BW2_EVENT_TRAINER,Trainer,Entrenador
+APP_BW2_EVENT_KIND,Is,Es
+APP_BW2_EVENT_ITEM_ID,Item,Objeto
+APP_BW2_EVENT_QUANTITY,How many,Cantidad
+APP_BW2_EVENT_SPECIES,Pokémon,Pokémon
+APP_BW2_EVENT_LEVEL,Level,Nivel
+APP_BW2_EVENT_SIGHT,Sees (cells),Ve (casillas)
+APP_BW2_EVENT_INTRO,Before battle,Antes del combate
+APP_BW2_EVENT_DEFEAT,After losing,Al perder
+APP_BW2_EVENT_TEAM,Team,Equipo
+APP_BW2_EVENT_TEAM_ADD,Add a Pokémon,Añadir Pokémon
+APP_BW2_EVENT_TRAINER_NOTE,Trainer battles are not in the game yet: for now the trainer says the text before battle.,Los combates contra entrenadores aún no están en el juego: por ahora el entrenador dice el texto de antes del combate.
