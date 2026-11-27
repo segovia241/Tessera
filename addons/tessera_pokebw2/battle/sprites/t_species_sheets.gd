@@ -31,44 +31,46 @@ static func candidate_ids(species: String) -> PackedStringArray:
 	return ids
 
 
-## The sheet of a species in `dir`, or "" when there is none. Tries female (shiny or not), then
-## shiny, then the normal sheet, for its id and then for the base species.
+## The variants tried for a request, as (shiny, female) pairs: the one asked for, then the same
+## colour with the other sex, then the other colour with the same sex, then the last one. A species
+## drawn with only one sex, or with only its shiny, still shows that instead of nothing; colour
+## goes first because a wrong colour shows more than a wrong sex.
+static func variant_order(shiny: bool, female: bool) -> Array[Vector2i]:
+	var s: int = int(shiny)
+	var f: int = int(female)
+	return [Vector2i(s, f), Vector2i(s, 1 - f), Vector2i(1 - s, f), Vector2i(1 - s, 1 - f)] as Array[Vector2i]
+
+
+## The file suffix of a variant: `_female`, `_shiny`, `_female_shiny` or "".
+static func variant_suffix(variant: Vector2i) -> String:
+	return ("_female" if variant.y == 1 else "") + ("_shiny" if variant.x == 1 else "")
+
+
+## The sheet of a species in `dir`, or "" when there is none: the variants in `variant_order`, for
+## its id and then for the base species.
 static func sheet_path(dir: String, species: String, back: bool, shiny: bool = false, female: bool = false) -> String:
 	if dir.is_empty() or species.is_empty():
 		return ""
 	var side: String = "back" if back else "front"
-	var shiny_suffix: String = "_shiny" if shiny else ""
 	for id: String in candidate_ids(species):
 		if id.is_empty():
 			continue
-		var names: PackedStringArray = PackedStringArray()
-		if female:
-			names.append(side + "_female" + shiny_suffix + ".png")
-		names.append(side + shiny_suffix + ".png")
-		if shiny:
-			names.append(side + ".png")
-		for file: String in names:
-			var path: String = dir.path_join(id).path_join(file)
+		for variant: Vector2i in variant_order(shiny, female):
+			var path: String = dir.path_join(id).path_join(side + variant_suffix(variant) + ".png")
 			if ResourceLoader.exists(path):
 				return path
 	return ""
 
 
-## The menu icon of a species in `dir`, or "": `<id>_female_shiny`, `_female`, `_shiny`, plain.
+## The menu icon of a species in `dir`, or "": `<id><suffix>.png` in `variant_order`.
 static func icon_path(dir: String, species: String, shiny: bool = false, female: bool = false) -> String:
 	if dir.is_empty() or species.is_empty():
 		return ""
-	var suffixes: PackedStringArray = PackedStringArray()
-	if female:
-		suffixes.append("_female_shiny" if shiny else "_female")
-	if shiny:
-		suffixes.append("_shiny")
-	suffixes.append("")
 	for id: String in candidate_ids(species):
 		if id.is_empty():
 			continue
-		for suffix: String in suffixes:
-			var path: String = dir.path_join(id + suffix + ".png")
+		for variant: Vector2i in variant_order(shiny, female):
+			var path: String = dir.path_join(id + variant_suffix(variant) + ".png")
 			if ResourceLoader.exists(path):
 				return path
 	return ""

@@ -7,6 +7,7 @@ func run() -> void:
 	_test_gif()
 	_test_prepare()
 	await _test_save()
+	_test_variants()
 	_test_index()
 
 
@@ -112,6 +113,25 @@ func _test_save() -> void:
 	check_eq(pikachu.current(TSpeciesArt.Slot.OVERWORLD, true, false)["source"], "default", "current: Tessera's overworld shiny")
 	TProjectService.delete_dir(dir)
 	await process_frame
+
+
+func _test_variants() -> void:
+	check_eq(TSpeciesSheets.variant_order(false, false), [Vector2i(0, 0), Vector2i(0, 1), Vector2i(1, 0), Vector2i(1, 1)], "variants: male normal, then female, then the shinies")
+	check_eq(TSpeciesSheets.variant_order(true, true), [Vector2i(1, 1), Vector2i(1, 0), Vector2i(0, 1), Vector2i(0, 0)], "variants: female shiny, then male shiny, then female, then normal")
+	check_eq(TSpeciesSheets.variant_suffix(Vector2i(1, 1)), "_female_shiny", "variants: file suffix")
+	check_eq(TBw2Followers.variant_file(Vector2i(1, 0)), "shiny.png", "variants: overworld file")
+	var dir: String = OS.get_environment("HOME").path_join(".cache/tessera_tests/species_art/variants")
+	TProjectService.delete_dir(dir)
+	DirAccess.make_dir_recursive_absolute(dir)
+	var art: TSpeciesArt = TSpeciesArt.new(dir, "Pikachu-Original")
+	var female_only: TSpeciesArt.Prepared = TSpeciesArt.prepare(TSpeciesArt.Slot.FRONT, _fixture("single.png"))
+	art.save(TSpeciesArt.Slot.FRONT, false, true, female_only)
+	var asked_male: Dictionary = art.current(TSpeciesArt.Slot.FRONT, false, false)
+	check(asked_male["source"] == "project" and str(asked_male["path"]).ends_with("front_female.png") and not asked_male["exact"], "a species drawn only as female shows it for male too")
+	art.save(TSpeciesArt.Slot.ICON, true, false, TSpeciesArt.prepare(TSpeciesArt.Slot.ICON, _fixture("icon.png")))
+	var asked_normal: Dictionary = art.current(TSpeciesArt.Slot.ICON, false, false)
+	check(str(asked_normal["path"]).ends_with("pikachuoriginal_shiny.png"), "an icon only in shiny is used for the normal one")
+	TProjectService.delete_dir(dir)
 
 
 func _test_index() -> void:

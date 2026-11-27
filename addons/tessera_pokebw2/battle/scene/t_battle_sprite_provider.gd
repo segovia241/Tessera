@@ -151,13 +151,10 @@ func _still(value: Texture2D) -> TSpeciesSheet:
 func _load(dir: String, species_id: String, shiny: bool) -> Texture2D:
 	if dir.is_empty() or species_id.is_empty():
 		return null
-	if shiny:
-		var shiny_path: String = dir.path_join(species_id + "_shiny." + extension)
-		if ResourceLoader.exists(shiny_path):
-			return load(shiny_path) as Texture2D
-	var path: String = dir.path_join(species_id + "." + extension)
-	if ResourceLoader.exists(path):
-		return load(path) as Texture2D
+	for suffix: String in (["_shiny", ""] if shiny else ["", "_shiny"]):
+		var path: String = dir.path_join(species_id + suffix + "." + extension)
+		if ResourceLoader.exists(path):
+			return load(path) as Texture2D
 	return null
 
 

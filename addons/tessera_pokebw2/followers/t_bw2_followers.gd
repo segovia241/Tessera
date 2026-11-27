@@ -77,6 +77,14 @@ static func eligible(members: Array[TPokemon], limit: int) -> Array[TPokemon]:
 	return out
 
 
+## The file of an overworld variant (shiny, female): `normal.png`, `shiny.png`, `female.png`,
+## `female_shiny.png`.
+static func variant_file(variant: Vector2i) -> String:
+	if variant.y == 1:
+		return FEMALE_SHINY if variant.x == 1 else FEMALE
+	return SHINY if variant.x == 1 else NORMAL
+
+
 ## The overworld sheet of a species: `<dir>/<species id>/normal.png` (also shiny, female and
 ## female_shiny), looked up in the game's assets first; "" when there is none.
 static func sheet_path(species: String, shiny: bool = false, female: bool = false, base_species: String = "") -> String:
@@ -84,13 +92,8 @@ static func sheet_path(species: String, shiny: bool = false, female: bool = fals
 	if not base_species.is_empty() and BattleUtils.to_id(base_species) != ids[0]:
 		ids.append(BattleUtils.to_id(base_species))
 	var names: PackedStringArray = PackedStringArray()
-	if female:
-		names.append(FEMALE_SHINY if shiny else FEMALE)
-		if shiny:
-			names.append(FEMALE)
-	if shiny:
-		names.append(SHINY)
-	names.append(NORMAL)
+	for variant: Vector2i in TSpeciesSheets.variant_order(shiny, female):
+		names.append(variant_file(variant))
 	for id: String in ids:
 		for file: String in names:
 			for dir: String in SHEET_DIRS:

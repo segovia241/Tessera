@@ -140,18 +140,9 @@ func current(slot: Slot, shiny: bool, female: bool, skip_own: bool = false) -> D
 
 ## The variants the game tries for one, in order, as (shiny, female) pairs.
 static func fallbacks(slot: Slot, shiny: bool, female: bool) -> Array[Vector2i]:
-	var out: Array[Vector2i] = []
 	if slot == Slot.FOOTPRINT:
-		out.append(Vector2i(0, 0))
-		return out
-	if female:
-		out.append(Vector2i(int(shiny), 1))
-		if shiny and slot == Slot.OVERWORLD:
-			out.append(Vector2i(0, 1))
-	if shiny:
-		out.append(Vector2i(1, 0))
-	out.append(Vector2i(0, 0))
-	return out
+		return [Vector2i(0, 0)] as Array[Vector2i]
+	return TSpeciesSheets.variant_order(shiny, female)
 
 
 ## The art Tessera ships for a slot, or "" when it has none.

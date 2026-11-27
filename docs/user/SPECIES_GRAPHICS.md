@@ -32,5 +32,8 @@ rest; a form without its own entry uses its base species'. Saving writes the pro
 - `<id>` is the form's id: `pikachu`, `charizardmegax`, `charizardgmax`.
 - Front and back sprites share one timeline between normal, shiny, male and female: a variant must
   have the same frame size and number of frames as the others of that sprite, or it is refused.
-- The trash button removes a variant from the project; the game then uses the next one it finds
-  (shiny → normal, female → male, a form → its base species), and Tessera's default last.
+- When a variant is missing the game uses the one that exists, in this order: the one asked for,
+  the same colour with the other sex, the other colour with the same sex, the last one; then the
+  same for the base species of a form. So a species drawn only as female, or only in shiny, never
+  shows the placeholder. The editor shows the same thing, tagged Inherited. The trash button
+  removes a variant from the project and the next one in that order takes its place.
