@@ -118,7 +118,7 @@ func _test_screen() -> void:
 	check(not FileAccess.file_exists(project_dir.path_join("assets/pokemon/overworld/pikachu/overworld.json")), "the overworld needs no timeline")
 	check_eq(art.existing_cry().get_file(), "pikachu.wav", "the cry is in the project")
 	check(not screen.has_changes() and screen.save_button.disabled, "nothing left to save")
-	check(screen.cards[0].status.text.contains("assets/bw2/pokemon/animated/pikachu/front_shiny.png"), "the card says where it is")
+	check(screen.cards[0].status.tooltip_text.contains("assets/bw2/pokemon/animated/pikachu/front_shiny.png"), "the card says where it is")
 	screen._remove_slot(TSpeciesArt.Slot.ICON)
 	check(screen.has_changes(), "removing waits for Save too")
 	screen.discard()

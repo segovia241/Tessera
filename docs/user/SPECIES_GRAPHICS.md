@@ -6,10 +6,12 @@ change, for any species and any of its forms, the sprites and the cry the game u
 1. Search the species on the left by name or number (`pika`, `25`, `#025`).
 2. Pick a form (Normal, Mega, Alola, Gigantamax...), Male / Female when the species has sexes, and
    turn **Shiny** on to edit the shiny versions.
-3. Each card shows what the game shows now, animated: **Front sprite**, **Back sprite**, **Icon**
-   and **Overworld** (walking in its four directions). Under it, where it comes from: your project,
-   Tessera's default, or the variant the game falls back to when that one has none of its own.
-4. **Choose a file...** or drop a file on a card. The **Cry** card takes OGG, WAV or MP3 and plays it.
+3. The screen is laid out like the game uses them: **Front** and **Back** on the left, large and
+   animated; **Icon**, **Overworld** (walking in its four directions) and **Cry** on the right, at
+   their real size. Each card has a one-word tag of where the graphic comes from (Project, Tessera,
+   Inherited when the game falls back to another variant, Unsaved, Empty); hover it for the file.
+4. The folder button picks a file (hover it for the formats), or drop a file on a card. The play
+   button plays the cry.
 5. **Save** writes everything into the project. Open the project in Godot once so it imports the
    new files. **Discard** forgets the changes.
 

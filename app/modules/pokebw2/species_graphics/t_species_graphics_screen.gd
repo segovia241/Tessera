@@ -8,18 +8,18 @@ extends TScreen
 
 const SLOT_TITLES: Array[String] = ["APP_SPECIES_ART_FRONT", "APP_SPECIES_ART_BACK", "APP_SPECIES_ART_ICON", "APP_SPECIES_ART_OVERWORLD"]
 const SLOT_HINTS: Array[String] = ["APP_SPECIES_ART_HINT_ANIMATED", "APP_SPECIES_ART_HINT_ANIMATED", "APP_SPECIES_ART_HINT_ICON", "APP_SPECIES_ART_HINT_OVERWORLD"]
+const SIDE_WIDTH: int = 240
 const IMAGE_FILTERS: PackedStringArray = ["*.png, *.gif, *.webp ; Images"]
 const AUDIO_FILTERS: PackedStringArray = ["*.ogg, *.wav, *.mp3 ; Audio"]
-const PREVIEW_SIZE: Vector2 = Vector2(200, 200)
+const PREVIEW_SIZE: Vector2 = Vector2(0, 186)
 const LIST_WIDTH: int = 290
-const ONE_COLUMN_BELOW: int = 760
+const ONE_COLUMN_BELOW: int = 620
 
 ## The widgets of one graphic's card.
 class SlotCard:
 	extends RefCounted
 	var slot: TSpeciesArt.Slot = TSpeciesArt.Slot.FRONT
 	var card: TCard = null
-	var body: BoxContainer = null
 	var preview: TSpeciesPreview = null
 	var status: Label = null
 	var remove_button: TIconButton = null
@@ -48,7 +48,7 @@ var form_picker: OptionButton
 var sex_tabs: TSegmented
 var shiny_toggle: CheckButton
 var cards: Array[SlotCard] = []
-var grid: GridContainer
+var columns: BoxContainer
 var cry_card: TCard
 var cry_status: Label
 var cry_play: Button
@@ -151,58 +151,83 @@ func _build_editor() -> Control:
 	editor_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	stack.add_child(editor_column)
 	editor_column.add_child(_build_header())
-	grid = GridContainer.new()
-	grid.columns = 2
-	grid.add_theme_constant_override("h_separation", TTokens.SPACE_L)
-	grid.add_theme_constant_override("v_separation", TTokens.SPACE_L)
-	editor_column.add_child(grid)
+	columns = BoxContainer.new()
+	columns.add_theme_constant_override("separation", TTokens.SPACE_L)
+	editor_column.add_child(columns)
+	var sprites: VBoxContainer = TUi.vbox(TTokens.SPACE_L)
+	sprites.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sprites.size_flags_stretch_ratio = 2.0
+	columns.add_child(sprites)
+	var small: VBoxContainer = TUi.vbox(TTokens.SPACE_L)
+	small.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	small.custom_minimum_size = Vector2(SIDE_WIDTH, 0)
+	columns.add_child(small)
 	for slot: TSpeciesArt.Slot in [TSpeciesArt.Slot.FRONT, TSpeciesArt.Slot.BACK, TSpeciesArt.Slot.ICON, TSpeciesArt.Slot.OVERWORLD]:
 		var slot_card: SlotCard = _build_card(slot)
 		cards.append(slot_card)
-		grid.add_child(slot_card.card)
-	editor_column.add_child(_build_cry())
-	var tip: Label = TUi.wrapped_label("APP_SPECIES_ART_TIP", TTokens.CAPTION)
-	editor_column.add_child(tip)
+		(sprites if slot == TSpeciesArt.Slot.FRONT or slot == TSpeciesArt.Slot.BACK else small).add_child(slot_card.card)
+	small.add_child(_build_cry())
 	return scroll
 
 
 func _build_header() -> Control:
-	var header: VBoxContainer = TUi.vbox(TTokens.SPACE_S)
-	var names: HBoxContainer = TUi.hbox(TTokens.SPACE_M)
-	title_label = TUi.label("", TTokens.DISPLAY)
+	var header: HFlowContainer = HFlowContainer.new()
+	header.add_theme_constant_override("h_separation", TTokens.SPACE_M)
+	header.add_theme_constant_override("v_separation", TTokens.SPACE_S)
+	title_label = TUi.label("", TTokens.TITLE)
 	title_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	names.add_child(title_label)
+	header.add_child(title_label)
 	number_label = TUi.label("", TTokens.SECONDARY_TEXT)
 	number_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	number_label.size_flags_vertical = Control.SIZE_SHRINK_END
-	names.add_child(number_label)
-	header.add_child(names)
-	var controls: HFlowContainer = HFlowContainer.new()
-	controls.add_theme_constant_override("h_separation", TTokens.SPACE_L)
-	controls.add_theme_constant_override("v_separation", TTokens.SPACE_S)
-	var form_box: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
-	form_box.add_child(TUi.label("APP_SPECIES_ART_FORM", TTokens.FIELD_LABEL))
+	number_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	header.add_child(number_label)
 	form_picker = OptionButton.new()
 	form_picker.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	form_picker.custom_minimum_size = Vector2(200, TTokens.TOUCH_MIN)
+	form_picker.custom_minimum_size = Vector2(170, TTokens.TOUCH_MIN)
 	form_picker.item_selected.connect(_choose_form)
-	form_box.add_child(form_picker)
-	controls.add_child(form_box)
+	header.add_child(form_picker)
 	sex_tabs = TSegmented.new()
 	sex_tabs.options = PackedStringArray(["APP_SPECIES_ART_MALE", "APP_SPECIES_ART_FEMALE"])
 	sex_tabs.expand = false
 	sex_tabs.selected_changed.connect(func(i: int) -> void:
 		female = i == 1
 		_refresh_all())
-	controls.add_child(sex_tabs)
+	header.add_child(sex_tabs)
 	shiny_toggle = CheckButton.new()
 	shiny_toggle.text = "APP_SPECIES_ART_SHINY"
 	shiny_toggle.toggled.connect(func(on: bool) -> void:
 		shiny = on
 		_refresh_all())
-	controls.add_child(shiny_toggle)
-	header.add_child(controls)
+	header.add_child(shiny_toggle)
 	return header
+
+
+## A card's top row: its title, a one-word tag of where the graphic comes from, then icon buttons.
+func _card_top(title_key: String, tag: Label, buttons: Array[Control]) -> HBoxContainer:
+	var top: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
+	var title: Label = TUi.label(title_key, TTokens.BODY_STRONG)
+	top.add_child(title)
+	tag.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tag.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	top.add_child(tag)
+	for button: Control in buttons:
+		top.add_child(button)
+	return top
+
+
+func _icon_button(icon: StringName, tip: String, action: Callable) -> TIconButton:
+	var button: TIconButton = TIconButton.new()
+	button.icon_name = icon
+	button.tooltip_text = tip
+	button.pressed.connect(action)
+	return button
+
+
+func _tag() -> Label:
+	var tag: Label = TUi.label("", TTokens.CAPTION)
+	tag.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	tag.mouse_filter = Control.MOUSE_FILTER_PASS
+	return tag
 
 
 func _build_card(slot: TSpeciesArt.Slot) -> SlotCard:
@@ -210,31 +235,20 @@ func _build_card(slot: TSpeciesArt.Slot) -> SlotCard:
 	slot_card.slot = slot
 	slot_card.card = TCard.new()
 	slot_card.card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	slot_card.body = BoxContainer.new()
-	slot_card.body.add_theme_constant_override("separation", TTokens.SPACE_M)
-	slot_card.card.add_child(slot_card.body)
+	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_S)
+	slot_card.card.add_child(box)
+	slot_card.status = _tag()
+	slot_card.remove_button = _icon_button(&"trash", "APP_SPECIES_ART_REMOVE", _remove_slot.bind(slot))
+	var choose: TIconButton = _icon_button(&"folder", SLOT_HINTS[slot], _pick_image.bind(slot))
+	box.add_child(_card_top(SLOT_TITLES[slot], slot_card.status, [choose, slot_card.remove_button] as Array[Control]))
 	slot_card.preview = TSpeciesPreview.new()
 	slot_card.preview.native_size = slot == TSpeciesArt.Slot.ICON or slot == TSpeciesArt.Slot.OVERWORLD
-	slot_card.preview.custom_minimum_size = PREVIEW_SIZE if not slot_card.preview.native_size else Vector2.ZERO
-	slot_card.preview.size_flags_vertical = Control.SIZE_SHRINK_CENTER if slot_card.preview.native_size else Control.SIZE_FILL
-	slot_card.body.add_child(slot_card.preview)
-	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_S)
-	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	slot_card.body.add_child(box)
-	var top: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
-	var title: Label = TUi.label(SLOT_TITLES[slot], TTokens.CARD_TITLE)
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	top.add_child(title)
-	slot_card.remove_button = TIconButton.new()
-	slot_card.remove_button.icon_name = &"trash"
-	slot_card.remove_button.tooltip_text = "APP_SPECIES_ART_REMOVE"
-	slot_card.remove_button.pressed.connect(_remove_slot.bind(slot))
-	top.add_child(slot_card.remove_button)
-	box.add_child(top)
-	slot_card.status = TUi.wrapped_label("", TTokens.SECONDARY_TEXT)
-	slot_card.status.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	box.add_child(slot_card.status)
-	box.add_child(TUi.wrapped_label(SLOT_HINTS[slot], TTokens.CAPTION))
+	if slot_card.preview.native_size:
+		slot_card.preview.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	else:
+		slot_card.preview.custom_minimum_size = PREVIEW_SIZE
+		slot_card.preview.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	box.add_child(slot_card.preview)
 	if slot == TSpeciesArt.Slot.FRONT or slot == TSpeciesArt.Slot.BACK:
 		slot_card.sheet_box = HFlowContainer.new()
 		slot_card.sheet_box.add_theme_constant_override("h_separation", TTokens.SPACE_S)
@@ -246,15 +260,8 @@ func _build_card(slot: TSpeciesArt.Slot) -> SlotCard:
 		slot_card.ticks.value = TSpeciesArt.DEFAULT_TICKS
 		for spin: SpinBox in [slot_card.frame_width, slot_card.frame_height, slot_card.ticks]:
 			slot_card.sheet_box.add_child(spin)
-		var apply: Button = TUi.button("APP_SPECIES_ART_APPLY", TTokens.SECONDARY_BUTTON)
-		apply.pressed.connect(_reslice.bind(slot))
-		slot_card.sheet_box.add_child(apply)
+		slot_card.sheet_box.add_child(_icon_button(&"reset", "APP_SPECIES_ART_APPLY", _reslice.bind(slot)))
 		box.add_child(slot_card.sheet_box)
-	var filler: Control = TUi.spacer(true)
-	box.add_child(filler)
-	var choose: Button = TUi.button("APP_SPECIES_ART_CHOOSE", TTokens.SECONDARY_BUTTON, &"folder")
-	choose.pressed.connect(_pick_image.bind(slot))
-	box.add_child(choose)
 	return slot_card
 
 
@@ -270,26 +277,11 @@ func _spin(low: int, high: int, tip: String) -> SpinBox:
 
 func _build_cry() -> Control:
 	cry_card = TCard.new()
-	var row: HBoxContainer = TUi.hbox(TTokens.SPACE_M)
-	cry_card.add_child(row)
-	cry_play = TUi.button("APP_SPECIES_ART_PLAY", TTokens.PRIMARY_BUTTON, &"play")
-	cry_play.pressed.connect(_play_cry)
-	row.add_child(cry_play)
-	var texts: VBoxContainer = TUi.vbox(2)
-	texts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	texts.add_child(TUi.label("APP_SPECIES_ART_CRY", TTokens.CARD_TITLE))
-	cry_status = TUi.wrapped_label("", TTokens.SECONDARY_TEXT)
-	cry_status.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	texts.add_child(cry_status)
-	row.add_child(texts)
-	var choose: Button = TUi.button("APP_SPECIES_ART_CHOOSE", TTokens.SECONDARY_BUTTON, &"folder")
-	choose.pressed.connect(_pick_cry)
-	row.add_child(choose)
-	cry_remove = TIconButton.new()
-	cry_remove.icon_name = &"trash"
-	cry_remove.tooltip_text = "APP_SPECIES_ART_REMOVE"
-	cry_remove.pressed.connect(_remove_cry)
-	row.add_child(cry_remove)
+	cry_status = _tag()
+	cry_play = _icon_button(&"play", "APP_SPECIES_ART_PLAY", _play_cry)
+	cry_remove = _icon_button(&"trash", "APP_SPECIES_ART_REMOVE", _remove_cry)
+	var choose: TIconButton = _icon_button(&"folder", "APP_SPECIES_ART_HINT_CRY", _pick_cry)
+	cry_card.add_child(_card_top("APP_SPECIES_ART_CRY", cry_status, [cry_play, choose, cry_remove] as Array[Control]))
 	return cry_card
 
 
@@ -298,9 +290,10 @@ func _build_footer() -> Control:
 	bar.theme_type_variation = TTokens.TOOLBAR
 	var footer: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
 	bar.add_child(footer)
-	message_label = TUi.wrapped_label("", TTokens.SECONDARY_TEXT)
+	message_label = TUi.label("", TTokens.SECONDARY_TEXT)
 	message_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	message_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	message_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	message_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	footer.add_child(message_label)
 	discard_button = TUi.button("APP_SPECIES_ART_DISCARD", TTokens.SECONDARY_BUTTON)
@@ -313,11 +306,8 @@ func _build_footer() -> Control:
 
 
 func _relayout() -> void:
-	if grid != null:
-		var room: float = size.x - LIST_WIDTH
-		grid.columns = 1 if room < ONE_COLUMN_BELOW else 2
-		for slot_card: SlotCard in cards:
-			slot_card.body.vertical = room < ONE_COLUMN_BELOW / 2.0
+	if columns != null:
+		columns.vertical = size.x - LIST_WIDTH < ONE_COLUMN_BELOW
 
 
 func _filter(query: String) -> void:
@@ -421,27 +411,32 @@ func _refresh_card(slot_card: SlotCard) -> void:
 		var prepared: TSpeciesArt.Prepared = change.get("prepared") as TSpeciesArt.Prepared
 		if prepared != null:
 			slot_card.preview.show_art(prepared.image, prepared.meta, kind)
-			slot_card.status.text = tr("APP_SPECIES_ART_STATUS_NEW").format({"file": prepared.source.get_file(), "frames": prepared.frame_count})
+			_set_tag(slot_card.status, "APP_SPECIES_ART_TAG_NEW", "%s · %d" % [prepared.source.get_file(), prepared.frame_count])
 		else:
 			var fallback: Dictionary = _without_variant(slot_card.slot)
 			slot_card.preview.show_art(fallback.get("image") as Image, fallback.get("meta", {}) as Dictionary, kind)
-			slot_card.status.text = tr("APP_SPECIES_ART_STATUS_REMOVED")
+			_set_tag(slot_card.status, "APP_SPECIES_ART_TAG_REMOVED", "")
 		slot_card.remove_button.disabled = false
 		return
 	var shown: Dictionary = art.current(slot_card.slot, shiny, female)
 	slot_card.preview.show_art(shown.get("image") as Image, shown.get("meta", {}) as Dictionary, kind)
 	var source: String = str(shown.get("source", ""))
 	var exact: bool = bool(shown.get("exact", false))
-	match source:
-		"project":
-			slot_card.status.text = tr("APP_SPECIES_ART_STATUS_PROJECT").format({"file": str(shown.get("path", ""))})
-		"default":
-			slot_card.status.text = tr("APP_SPECIES_ART_STATUS_DEFAULT")
-		_:
-			slot_card.status.text = tr("APP_SPECIES_ART_STATUS_NONE")
-	if not source.is_empty() and not exact:
-		slot_card.status.text = tr("APP_SPECIES_ART_STATUS_FALLBACK").format({"file": str(shown.get("path", ""))})
+	var path: String = str(shown.get("path", ""))
+	if source.is_empty():
+		_set_tag(slot_card.status, "APP_SPECIES_ART_TAG_NONE", "")
+	elif not exact:
+		_set_tag(slot_card.status, "APP_SPECIES_ART_TAG_FALLBACK", tr("APP_SPECIES_ART_STATUS_FALLBACK").format({"file": path}))
+	elif source == "project":
+		_set_tag(slot_card.status, "APP_SPECIES_ART_TAG_PROJECT", path)
+	else:
+		_set_tag(slot_card.status, "APP_SPECIES_ART_TAG_DEFAULT", path)
 	slot_card.remove_button.disabled = source != "project" or not exact
+
+
+func _set_tag(tag: Label, key: String, detail: String) -> void:
+	tag.text = tr(key)
+	tag.tooltip_text = detail
 
 
 ## What the game would show once this variant is removed from the project.
@@ -452,12 +447,19 @@ func _without_variant(slot: TSpeciesArt.Slot) -> Dictionary:
 func _refresh_cry() -> void:
 	var change: Variant = pending_cries.get(art.species)
 	if change is String:
-		cry_status.text = tr("APP_SPECIES_ART_CRY_REMOVED") if (change as String).is_empty() else tr("APP_SPECIES_ART_CRY_NEW").format({"file": (change as String).get_file()})
-		cry_play.disabled = (change as String).is_empty()
+		var file: String = change as String
+		if file.is_empty():
+			_set_tag(cry_status, "APP_SPECIES_ART_TAG_REMOVED", "")
+		else:
+			_set_tag(cry_status, "APP_SPECIES_ART_TAG_NEW", file.get_file())
+		cry_play.disabled = file.is_empty()
 		cry_remove.disabled = false
 		return
 	var existing: String = art.existing_cry()
-	cry_status.text = tr("APP_SPECIES_ART_STATUS_PROJECT").format({"file": TSpeciesArt.CRY_DIR.path_join(existing.get_file())}) if not existing.is_empty() else tr("APP_SPECIES_ART_CRY_NONE")
+	if existing.is_empty():
+		_set_tag(cry_status, "APP_SPECIES_ART_TAG_NONE", "")
+	else:
+		_set_tag(cry_status, "APP_SPECIES_ART_TAG_PROJECT", TSpeciesArt.CRY_DIR.path_join(existing.get_file()))
 	cry_play.disabled = existing.is_empty()
 	cry_remove.disabled = existing.is_empty()
 
@@ -621,7 +623,7 @@ func _open_picker(filters: PackedStringArray, done: Callable) -> void:
 	picker.access = FileDialog.ACCESS_FILESYSTEM
 	picker.use_native_dialog = true
 	picker.filters = filters
-	picker.title = tr("APP_SPECIES_ART_CHOOSE")
+	picker.title = tr("APP_SPECIES_ART_TITLE")
 	picker.file_selected.connect(done)
 	picker.visibility_changed.connect(func() -> void:
 		if not picker.visible:

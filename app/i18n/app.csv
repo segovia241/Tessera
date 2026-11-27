@@ -46,11 +46,11 @@ APP_DEMOS_EXPORTED_MESSAGE,"This device cannot start another game from Tessera, 
 APP_DEMOS_EXPORTED_STEPS,"To play it, open the Godot project manager, choose Import, select this folder and press Play. Choosing a demo again updates the same folder.","Para jugarla, abre el gestor de proyectos de Godot, elige Importar, selecciona esta carpeta y pulsa Ejecutar. Si vuelves a elegir una demo, se actualiza la misma carpeta."
 APP_DEMOS_EXPORTED_TITLE,Demo ready to open,Demo lista para abrir
 APP_DEMOS_FAILED,Could not start the demo ({error}).,No se ha podido iniciar la demo ({error}).
-APP_DEMOS_HINT,"Playable examples. A map opens right here; leave it with the button at the top. Open as project copies it as a game project of your own.","Ejemplos jugables. Un mapa se abre aquí mismo; sal con el botón de arriba. Abrir como proyecto lo copia como un proyecto de juego tuyo."
+APP_DEMOS_HINT,Playable examples. A map opens right here; leave it with the button at the top. Open as project copies it as a game project of your own.,Ejemplos jugables. Un mapa se abre aquí mismo; sal con el botón de arriba. Abrir como proyecto lo copia como un proyecto de juego tuyo.
 APP_DEMOS_LEAVE,Leave demo,Salir de la demo
 APP_DEMOS_OPEN_PROJECT,Open as project,Abrir como proyecto
 APP_DEMOS_PATH_COPIED,Path copied.,Ruta copiada.
-APP_DEMOS_PREPARING,"Preparing {name}. The game opens when its files are imported.","Preparando {name}. El juego se abre cuando terminan de importarse sus archivos."
+APP_DEMOS_PREPARING,Preparing {name}. The game opens when its files are imported.,Preparando {name}. El juego se abre cuando terminan de importarse sus archivos.
 APP_DEMOS_TITLE,Demos,Demos
 APP_EDITOR_MAP_SOON,The map editor is coming soon.,El editor de mapas llegará pronto.
 APP_EDITOR_NEW_MAP,New map,Nuevo mapa
@@ -73,7 +73,7 @@ APP_ERR_NAME_EMPTY,Give your project a name.,Ponle un nombre a tu proyecto.
 APP_ERR_NAME_LONG,Use {max} characters or fewer.,Usa {max} caracteres como máximo.
 APP_ERR_NOT_PROJECT,This folder is not a Godot project.,Esta carpeta no es un proyecto de Godot.
 APP_ERR_NO_PROJECT_FOLDER,The project folder does not exist.,La carpeta del proyecto no existe.
-APP_ERR_SIZE,"The resolution must be between {min} and {max}.","La resolución debe estar entre {min} y {max}."
+APP_ERR_SIZE,The resolution must be between {min} and {max}.,La resolución debe estar entre {min} y {max}.
 APP_ERR_WRITE_PROJECT,Could not write project.godot ({error}).,No se ha podido escribir project.godot ({error}).
 APP_ERR_ZIP,Could not write the zip ({error}).,No se ha podido escribir el zip ({error}).
 APP_NEW_CHOOSE_FOLDER,Choose folder,Elegir carpeta
@@ -83,7 +83,7 @@ APP_NEW_LOCATION,Location,Ubicación
 APP_NEW_NAME,Project name,Nombre del proyecto
 APP_NEW_PICK_TITLE,Choose where to create the project,Elige dónde crear el proyecto
 APP_NEW_PREVIEW,Will be created in {path},Se creará en {path}
-APP_NEW_SIZE_HINT,"Resolution of the game in pixels. It can be changed later in the project settings.","Resolución del juego en píxeles. Se puede cambiar después en los ajustes del proyecto."
+APP_NEW_SIZE_HINT,Resolution of the game in pixels. It can be changed later in the project settings.,Resolución del juego en píxeles. Se puede cambiar después en los ajustes del proyecto.
 APP_NEW_TEMPLATE,Template,Plantilla
 APP_NEW_TEMPLATE_BASIC,Basic RPG,RPG básico
 APP_NEW_TEMPLATE_BASIC_HINT,An empty grid RPG with the Tessera runtime.,Un RPG de cuadrícula vacío con el motor de Tessera.
@@ -172,7 +172,6 @@ APP_SPECIES_ART_OVERWORLD,Overworld,Overworld
 APP_SPECIES_ART_HINT_ANIMATED,"GIF, sprite sheet or a single PNG (a single image stays still).","GIF, hoja de sprites o un solo PNG (una sola imagen queda quieta)."
 APP_SPECIES_ART_HINT_ICON,"PNG or GIF: two square frames in a row, or one square frame.","PNG o GIF: dos fotogramas cuadrados en fila, o uno solo cuadrado."
 APP_SPECIES_ART_HINT_OVERWORLD,"PNG: six square frames in a row (down, down, up, up, left, left).","PNG: seis fotogramas cuadrados en fila (abajo, abajo, arriba, arriba, izquierda, izquierda)."
-APP_SPECIES_ART_FORM,Form,Forma
 APP_SPECIES_ART_FORM_BASE,Normal,Normal
 APP_SPECIES_ART_MALE,Male,Macho
 APP_SPECIES_ART_FEMALE,Female,Hembra
@@ -182,18 +181,8 @@ APP_SPECIES_ART_FRAME_WIDTH,W ,Ancho
 APP_SPECIES_ART_FRAME_HEIGHT,H ,Alto 
 APP_SPECIES_ART_TICKS,Ticks ,Ticks 
 APP_SPECIES_ART_APPLY,Cut again,Volver a cortar
-APP_SPECIES_ART_CHOOSE,Choose a file…,Elegir archivo…
 APP_SPECIES_ART_PLAY,Play,Reproducir
 APP_SPECIES_ART_CRY,Cry,Grito
-APP_SPECIES_ART_CRY_NONE,"No cry yet: choose an OGG, WAV or MP3.","Sin grito: elige un OGG, WAV o MP3."
-APP_SPECIES_ART_CRY_REMOVED,Removed when you save.,Se quita al guardar.
-APP_SPECIES_ART_CRY_NEW,{file} · not saved,{file} · sin guardar
-APP_SPECIES_ART_STATUS_NEW,{file} · {frames} frames · not saved,{file} · {frames} fotogramas · sin guardar
-APP_SPECIES_ART_STATUS_REMOVED,Removed when you save (the game goes back to its default).,Se quita al guardar (el juego vuelve a la de por defecto).
-APP_SPECIES_ART_STATUS_PROJECT,In the project: {file},En el proyecto: {file}
-APP_SPECIES_ART_STATUS_DEFAULT,Tessera's default.,La de Tessera por defecto.
-APP_SPECIES_ART_STATUS_NONE,Nothing yet: the game shows a placeholder.,Nada todavía: el juego muestra una figura provisional.
-APP_SPECIES_ART_TIP,"Drop a file on a card to use it. Front and back sprites share their timeline between normal, shiny, male and female, so their frames must match.","Suelta un archivo sobre una tarjeta para usarlo. Los sprites frontal y trasero comparten su línea de tiempo entre normal, variocolor, macho y hembra, así que sus fotogramas tienen que coincidir."
 APP_SPECIES_ART_DISCARD,Discard,Descartar
 APP_SPECIES_ART_SAVE,Save,Guardar
 APP_SPECIES_ART_SAVED,Saved. Open the project in Godot once so it imports the new files.,Guardado. Abre el proyecto en Godot una vez para que importe los archivos nuevos.
@@ -211,3 +200,10 @@ APP_SPECIES_ART_ERROR_WRITE,Some files could not be written to the project.,Algu
 APP_SPECIES_ART_ERROR_AUDIO,The audio could not be read.,No se pudo leer el audio.
 APP_SPECIES_ART_ERROR_LAYOUT,This variant must have the same frame size and number of frames as the others of this sprite: they share one timeline.,Esta variante tiene que tener el mismo tamaño y número de fotogramas que las demás de este sprite: comparten una línea de tiempo.
 APP_SPECIES_ART_STATUS_FALLBACK,None of its own: the game uses {file}.,No tiene propio: el juego usa {file}.
+APP_SPECIES_ART_TAG_PROJECT,Project,Proyecto
+APP_SPECIES_ART_TAG_DEFAULT,Tessera,Tessera
+APP_SPECIES_ART_TAG_FALLBACK,Inherited,Heredado
+APP_SPECIES_ART_TAG_NEW,Unsaved,Sin guardar
+APP_SPECIES_ART_TAG_REMOVED,Will be removed,Se quitará
+APP_SPECIES_ART_TAG_NONE,Empty,Vacío
+APP_SPECIES_ART_HINT_CRY,"OGG, WAV or MP3","OGG, WAV o MP3"
