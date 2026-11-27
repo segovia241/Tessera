@@ -299,3 +299,11 @@ normal scripts. The other pokeemerald types (`ON_RESUME`, `ON_WARP_INTO_MAP_TABL
 | `trainerbattle_single ID[, INTRO, DEFEAT]` | Intro text, then the battle against trainer ID (`THIS` for the character talked to, a character's name, or an id of `data/trainers.json`). Won: beaten for good and VAR_RESULT = 1. Already beaten: only its defeat text. |
 | `trainerbattle_no_intro ID` | The same without the intro text. |
 | `trainerbattle_two_trainers ID` | For now, the first trainer's battle. |
+
+## Shops (Pokémon module)
+
+| Command | What it does |
+|---|---|
+| `pokemart(Name)` | The clerk's Buy / Sell / No thanks! menu with the items of `mart Name { ITEM_POTION ITEM_POKE_BALL }`. |
+| `pokemart(BADGE)` | The same with the Poké Mart's stock for the player's badges (as B2W2). |
+| `pokemart(N)` | B2W2's shop number N (its other marts). |

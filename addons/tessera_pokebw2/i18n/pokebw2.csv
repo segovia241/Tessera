@@ -596,3 +596,26 @@ BW2_MOVE_GIVE_UP,Give up on learning the move {move}?,¿Dejar de aprender el mov
 BW2_MOVE_DID_NOT_LEARN,{pokemon} did not learn {move}.,{pokemon} no ha aprendido {move}.
 BW2_FLAG_BATTLE_EVOLUTION,Evolve during battles,Evolucionar durante los combates
 BW2_FLAG_BATTLE_EVOLUTION_INFO,"A Pokémon that grows a level in a battle evolves right there, over the battle, instead of after it.","Un Pokémon que sube de nivel en un combate evoluciona en ese momento, sobre el combate, en lugar de al terminar."
+BW2_SHOP_WELCOME,Welcome! May I help you?,¡Bienvenido! ¿En qué puedo ayudarte?
+BW2_SHOP_ANYTHING_ELSE,Is there anything else I may do for you?,¿Puedo hacer algo más por ti?
+BW2_SHOP_COME_AGAIN,Please come again!,¡Vuelve cuando quieras!
+BW2_SHOP_BUY,Buy,Comprar
+BW2_SHOP_SELL,Sell,Vender
+BW2_SHOP_NO_THANKS,No thanks!,"¡No, gracias!"
+BW2_SHOP_MONEY,Money,Dinero
+BW2_SHOP_PRICE,${money},{money} ₽
+BW2_SHOP_TIMES,x {count},x {count}
+BW2_SHOP_IN_BAG,In Bag: {count},En la Mochila: {count}
+BW2_SHOP_CANCEL,Cancel,Salir
+BW2_SHOP_HOW_MANY,{item}? Certainly. How many would you like?,"{item}, ¿verdad? ¿Cuántos quieres?"
+BW2_SHOP_CONFIRM,"{item}, and you want {count}. That will be ${money}. OK?","{item}, y quieres {count}. Serán {money} ₽. ¿De acuerdo?"
+BW2_SHOP_NOT_ENOUGH_MONEY,You don't have enough money.,No tienes suficiente dinero.
+BW2_SHOP_NO_ROOM,You can't take any more of this item.,No puedes llevar más de este objeto.
+BW2_SHOP_HERE_YOU_ARE,Here you are! Thank you!,¡Aquí tienes! ¡Gracias!
+BW2_SHOP_PUT_AWAY,You put away the {item} in the {pocket} pocket.,Has guardado {item} en el bolsillo {pocket}.
+BW2_SHOP_PREMIER_BALL,You also get a Premier Ball as an added bonus.,También te regalamos una Honor Ball.
+BW2_SHOP_SELL_PROMPT,What would you like to sell?,¿Qué quieres vender?
+BW2_SHOP_CANT_BUY,"{item}? Oh, no. I can't buy that.","¿{item}? Vaya, eso no te lo puedo comprar."
+BW2_SHOP_HOW_MANY_SELL,{item}? How many will you sell?,¿{item}? ¿Cuántos vas a vender?
+BW2_SHOP_CAN_PAY,I can pay ${money}. Would that be OK?,Te puedo dar {money} ₽. ¿Te parece bien?
+BW2_SHOP_TURNED_OVER,Turned over the {item} and received ${money}.,Has entregado {item} y has recibido {money} ₽.

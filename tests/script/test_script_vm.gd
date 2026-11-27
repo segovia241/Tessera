@@ -117,7 +117,7 @@ func _var(var_name: String) -> int:
 
 func _test_registry() -> void:
 	check(TScript.has_command("msgbox") and TScript.has_command("goto_if_ge") and TScript.has_command("warp"), "registry: the core commands are registered")
-	check(TScript.has_command("pokemart") and TScript.is_stub("pokemart") and not TScript.is_stub("msgbox"), "registry: commands of other systems are stubs")
+	check(TScript.has_command("choosestarter") and TScript.is_stub("choosestarter") and not TScript.is_stub("msgbox"), "registry: commands of other systems are stubs")
 	check(TScript.has_command("giveitem") and not TScript.is_stub("giveitem"), "registry: the runtime's inventory implements the item commands")
 	var unlisted: PackedStringArray = PackedStringArray()
 	for stub: String in TScript.stub_names():
@@ -313,8 +313,8 @@ func _test_waits_and_errors() -> void:
 	check_eq(context.error, "%s:3: unknown command 'notacommand' (TScript.register)" % PATH, "errors: reported with file and line")
 	context = await _run("goto(Nowhere)\nsetvar(VAR_W, 5)")
 	check(context.error.contains(":2: there is no label 'Nowhere'") and _var("VAR_W") == 5, "errors: a missing label is reported and the script goes on")
-	context = await _run("pokemart()\ncopyvar(VAR_W, VAR_RESULT)\naddvar(VAR_W, 6)")
-	check(context.error.contains("the command 'pokemart' is not available"), "stubs: a stub reports that it is not available")
+	context = await _run("choosestarter()\ncopyvar(VAR_W, VAR_RESULT)\naddvar(VAR_W, 6)")
+	check(context.error.contains("the command 'choosestarter' is not available"), "stubs: a stub reports that it is not available")
 	check_eq(_var("VAR_W"), 6, "stubs: the script goes on with VAR_RESULT 0")
 	context = await _run("special(HealPlayerParty)\nspecial(NoSuchSpecial)")
 	check(context.error.contains("unknown special 'NoSuchSpecial'"), "specials: unknown ones are reported")
