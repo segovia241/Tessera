@@ -12,8 +12,6 @@ const PADDING: int = 6
 const WALK_GAP: int = 6
 const WALK_FRAME_TICKS: int = 8
 const CHECKER: int = 8
-const CHECKER_LIGHT: Color = Color(0.22, 0.22, 0.25, 1)
-const CHECKER_DARK: Color = Color(0.17, 0.17, 0.2, 1)
 
 var kind: Kind = Kind.ANIMATED
 var texture: Texture2D = null
@@ -79,12 +77,20 @@ func _draw() -> void:
 			_draw_fitted(Rect2(Vector2.ZERO, texture.get_size()))
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_THEME_CHANGED:
+		queue_redraw()
+
+
+## The checkerboard behind the sprite, in the theme's sunken and raised surface colours.
 func _draw_checker() -> void:
+	var light: Color = get_theme_color(&"surface_2", TTokens.COLORS_TYPE)
+	var dark: Color = get_theme_color(&"sunken", TTokens.COLORS_TYPE)
 	var columns: int = ceili(size.x / CHECKER)
 	var rows: int = ceili(size.y / CHECKER)
 	for y: int in rows:
 		for x: int in columns:
-			draw_rect(Rect2(x * CHECKER, y * CHECKER, CHECKER, CHECKER), CHECKER_LIGHT if (x + y) % 2 == 0 else CHECKER_DARK)
+			draw_rect(Rect2(x * CHECKER, y * CHECKER, CHECKER, CHECKER), light if (x + y) % 2 == 0 else dark)
 
 
 func _draw_animated() -> void:

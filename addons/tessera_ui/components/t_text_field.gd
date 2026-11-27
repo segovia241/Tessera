@@ -24,7 +24,7 @@ var _message: Label
 
 
 func _init() -> void:
-	add_theme_constant_override(&"separation", 6)
+	add_theme_constant_override(&"separation", TTokens.SPACE_FIELD)
 	_label = TUi.label("", TTokens.FIELD_LABEL)
 	_label.visible = false
 	add_child(_label)

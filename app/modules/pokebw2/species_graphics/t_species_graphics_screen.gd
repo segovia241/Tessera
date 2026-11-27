@@ -313,7 +313,8 @@ func show_page(page: int) -> void:
 		page_tabs.set_block_signals(false)
 	columns.visible = page == 0
 	dex_page.visible = page == 1
-	sex_tabs.modulate.a = 1.0 if page == 0 else 0.35
+	for button: Button in sex_tabs.buttons:
+		button.disabled = page == 1
 	shiny_toggle.disabled = page == 1
 
 

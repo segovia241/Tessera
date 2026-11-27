@@ -8,6 +8,8 @@ const THEME_DARK_PATH: String = "res://addons/tessera_ui/theme/tessera_theme_dar
 const FONT_PATH: String = "res://addons/tessera_ui/fonts/AdwaitaSans-Regular.ttf"
 
 const SPACE_XS: int = 4
+## Between a field's label, its box and its message.
+const SPACE_FIELD: int = 6
 const SPACE_S: int = 8
 const SPACE_M: int = 12
 const SPACE_L: int = 16
