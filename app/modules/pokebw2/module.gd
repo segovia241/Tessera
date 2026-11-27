@@ -35,6 +35,11 @@ func _init() -> void:
 	description = "Pokémon fangames: Emerald tiles and characters, maps converted from pokeemerald."
 
 
+## Projects made with the module have its addon; its own template has its dex data.
+func applies_to(project_path: String) -> bool:
+	return DirAccess.dir_exists_absolute(project_path.path_join("addons/tessera_pokebw2")) or DirAccess.dir_exists_absolute(project_path.path_join("data/pokedex"))
+
+
 func editor_tabs() -> Array[Dictionary]:
 	return [{"id": SPECIES_TAB, "title": "APP_WILD_TAB", "icon": &"pencil"}]
 

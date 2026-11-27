@@ -47,9 +47,18 @@ func get_module(module_id: StringName) -> TAppModule:
 	return null
 
 
-func editor_tabs() -> Array[Dictionary]:
-	var result: Array[Dictionary] = []
+## The modules a project uses (every module when `project_path` is empty).
+func modules_for(project_path: String) -> Array[TAppModule]:
+	var out: Array[TAppModule] = []
 	for m: TAppModule in modules:
+		if project_path.is_empty() or m.applies_to(project_path):
+			out.append(m)
+	return out
+
+
+func editor_tabs(project_path: String = "") -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for m: TAppModule in modules_for(project_path):
 		for tab: Dictionary in m.editor_tabs():
 			var entry: Dictionary = tab.duplicate()
 			entry["module"] = m.id
@@ -57,23 +66,23 @@ func editor_tabs() -> Array[Dictionary]:
 	return result
 
 
-func event_components() -> Dictionary[String, String]:
+func event_components(project_path: String = "") -> Dictionary[String, String]:
 	var result: Dictionary[String, String] = {}
-	for m: TAppModule in modules:
+	for m: TAppModule in modules_for(project_path):
 		result.merge(m.event_components())
 	return result
 
 
-func new_events() -> Array[Dictionary]:
+func new_events(project_path: String = "") -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
-	for m: TAppModule in modules:
+	for m: TAppModule in modules_for(project_path):
 		result.append_array(m.new_events())
 	return result
 
 
 ## The first module panel for an event's component, or null.
 func create_event_panel(map: TEditorMap, event: TMapEvent, edit: Callable, project_path: String) -> Control:
-	for m: TAppModule in modules:
+	for m: TAppModule in modules_for(project_path):
 		var panel: Control = m.create_event_panel(map, event, edit, project_path)
 		if panel != null:
 			return panel
@@ -81,9 +90,9 @@ func create_event_panel(map: TEditorMap, event: TMapEvent, edit: Callable, proje
 
 
 ## The map property fields every module adds to the map editor (`TAppModule.map_property_fields`).
-func map_property_fields() -> Array[Dictionary]:
+func map_property_fields(project_path: String = "") -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
-	for m: TAppModule in modules:
+	for m: TAppModule in modules_for(project_path):
 		result.append_array(m.map_property_fields())
 	return result
 

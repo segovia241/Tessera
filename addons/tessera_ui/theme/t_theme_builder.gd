@@ -298,7 +298,7 @@ func _colors() -> void:
 		"border_strong": p.border_strong, "text": p.text, "text_2": p.text_2, "text_3": p.text_3,
 		"accent": p.accent, "accent_soft": p.accent_soft, "accent_text": p.accent_text,
 		"on_accent": p.on_accent, "danger": p.danger, "success": p.success, "warning": p.warning,
-		"grid_line": p.grid_line, "toast_action": p.toast_action,
+		"grid_line": p.grid_line, "toast_action": p.toast_action, "toast_bg": p.toast_bg, "toast_text": p.toast_text,
 	})
 	for i: int in p.avatars.size():
 		theme.set_color("avatar_%d" % i, TTokens.COLORS_TYPE, p.avatars[i])

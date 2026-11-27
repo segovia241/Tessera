@@ -54,6 +54,11 @@ var _syncing_tool: bool = false
 var properties_panel: TMapPropertiesPanel = null
 var redo_button: TIconButton
 var save_button: TIconButton
+var more_button: TIconButton
+const MORE_PLAYER_VIEW: int = 0
+const MORE_RULER: int = 1
+const MORE_GRID: int = 2
+const MORE_HISTORY: int = 3
 var palette: TTilePalette = null
 var _tool_group: ButtonGroup = ButtonGroup.new()
 
@@ -96,14 +101,14 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 	panel_toggle = app_bar.add_action(&"panel", "APP_EDITOR_TOGGLE_PANEL")
 	column.add_child(app_bar)
 	if app != null and app.modules != null:
-		TMapEvent.component_scripts.merge(app.modules.event_components(), true)
+		TMapEvent.component_scripts.merge(app.modules.event_components(project_path()), true)
 	tab_entries.assign(BUILTIN_TABS)
-	var extra_fields: Array[Dictionary] = app.modules.map_property_fields() if app != null and app.modules != null else []
+	var extra_fields: Array[Dictionary] = app.modules.map_property_fields(project_path()) if app != null and app.modules != null else []
 	for group: String in TMapPropertiesPanel.groups_of(TMapPropertiesPanel.RPG_FIELDS + extra_fields):
 		tab_entries.append({"id": StringName(PROPERTY_TAB + group), "title": group, "icon": &"map", "group": group})
 	tab_entries.append(EFFECTS_TAB)
 	if app != null and app.modules != null:
-		tab_entries.append_array(app.modules.editor_tabs())
+		tab_entries.append_array(app.modules.editor_tabs(project_path()))
 	var names: PackedStringArray = PackedStringArray()
 	for t: Dictionary in tab_entries:
 		names.append(String(t.get("title", "")))
@@ -368,6 +373,8 @@ func _build_toolbar() -> Control:
 	undo_button = _bar_button(row, &"undo", "APP_EDITOR_UNDO", func() -> void: map_view.undo())
 	redo_button = _bar_button(row, &"redo", "APP_EDITOR_REDO", func() -> void: map_view.undo(true))
 	save_button = _bar_button(row, &"save", "APP_EDITOR_SAVE", save_map)
+	row.add_child(VSeparator.new())
+	more_button = _bar_button(row, &"settings", "APP_EDITOR_MORE", _show_more_menu)
 	_update_buttons()
 	return panel
 
@@ -454,6 +461,7 @@ func open_map(res_path: String) -> bool:
 		return false
 	map = loaded
 	map_view.show_map(map)
+	map_view.player_view_cells = player_view_cells()
 	refresh_neighbours()
 	_refresh_inspector()
 	map_empty.visible = false
@@ -531,7 +539,7 @@ func _properties_panel(group: String) -> Control:
 	var scroll: ScrollContainer = ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	var extra: Array[Dictionary] = app.modules.map_property_fields() if app != null else []
+	var extra: Array[Dictionary] = app.modules.map_property_fields(project_path()) if app != null else []
 	properties_panel = TMapPropertiesPanel.new(map, extra, maps, group)
 	properties_panel.connections_changed.connect(refresh_neighbours)
 	properties_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -849,6 +857,15 @@ func handle_editor_key(key: InputEventKey) -> bool:
 	if map_view.selected != null and not command and key.keycode == KEY_ESCAPE:
 		map_view.select_event(null)
 		return true
+	if not command and not key.alt_pressed and key.keycode == KEY_P:
+		set_player_view(not map_view.show_player_view)
+		return true
+	if not command and not key.alt_pressed and key.keycode == KEY_R:
+		set_ruler(not map_view.ruler)
+		return true
+	if command and key.keycode == KEY_H:
+		open_history()
+		return true
 	if command and key.keycode == KEY_B:
 		set_maps_shown(not maps_shown)
 		return true
@@ -876,6 +893,95 @@ func handle_editor_key(key: InputEventKey) -> bool:
 			_show_tab(_shown_tab)
 		return true
 	return false
+
+
+## The rarely used tools, as porymap keeps them out of the way: player view (P), ruler (R), grid
+## (Ctrl + G) and the history of changes (Ctrl + H).
+func _show_more_menu() -> void:
+	var menu: PopupMenu = PopupMenu.new()
+	menu.add_check_item("%s\tP" % tr("APP_EDITOR_PLAYER_VIEW"), MORE_PLAYER_VIEW)
+	menu.set_item_checked(menu.get_item_index(MORE_PLAYER_VIEW), map_view.show_player_view)
+	menu.add_check_item("%s\tR" % tr("APP_EDITOR_RULER"), MORE_RULER)
+	menu.set_item_checked(menu.get_item_index(MORE_RULER), map_view.ruler)
+	menu.add_check_item("%s\tCtrl+G" % tr("APP_EDITOR_GRID"), MORE_GRID)
+	menu.set_item_checked(menu.get_item_index(MORE_GRID), map_view.show_grid)
+	menu.add_separator()
+	menu.add_item("%s\tCtrl+H" % tr("APP_EDITOR_HISTORY"), MORE_HISTORY)
+	menu.id_pressed.connect(_on_more_chosen)
+	menu.popup_hide.connect(menu.queue_free)
+	add_child(menu)
+	menu.popup(Rect2i(Vector2i(more_button.get_screen_position() + Vector2(0, more_button.size.y)), Vector2i.ZERO))
+
+
+func _on_more_chosen(id: int) -> void:
+	if id == MORE_PLAYER_VIEW:
+		set_player_view(not map_view.show_player_view)
+	elif id == MORE_RULER:
+		set_ruler(not map_view.ruler)
+	elif id == MORE_GRID:
+		map_view.set_grid(not map_view.show_grid)
+	elif id == MORE_HISTORY:
+		open_history()
+
+
+func set_player_view(on: bool) -> void:
+	map_view.show_player_view = on
+	map_view.queue_redraw()
+
+
+func set_ruler(on: bool) -> void:
+	map_view.ruler = on
+	map_view.queue_redraw()
+
+
+## How many cells the game's camera shows on the open map: the project's viewport over the map's
+## camera zoom (`camera_zoom` of its root) and tile size.
+func player_view_cells() -> Vector2i:
+	var config: ConfigFile = ConfigFile.new()
+	var viewport: Vector2i = Vector2i(640, 360)
+	if config.load(project_path().path_join("project.godot")) == OK:
+		viewport = Vector2i(int(config.get_value("display", "window/size/viewport_width", 640)), int(config.get_value("display", "window/size/viewport_height", 360)))
+	var zoom: int = 1
+	if map != null and not map.text.of_kind("node").is_empty():
+		zoom = maxi(1, map.text.of_kind("node")[0].property("camera_zoom", "1").to_int())
+	var tile: Vector2i = map.tile_size() if map != null else Vector2i(16, 16)
+	return Vector2i(ceili(float(viewport.x) / (zoom * tile.x)), ceili(float(viewport.y) / (zoom * tile.y)))
+
+
+## The list of changes since the map opened (undone ones greyed); a click goes back or forward to
+## right after that change.
+func open_history() -> TDialog:
+	if map == null:
+		return null
+	var dialog: TDialog = TDialog.new()
+	dialog.title = "APP_EDITOR_HISTORY"
+	var list: ItemList = ItemList.new()
+	list.custom_minimum_size = Vector2(360, 300)
+	list.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	var fill: Callable = func() -> void:
+		list.clear()
+		list.add_item(tr("APP_HISTORY_OPENED"))
+		var steps: Array[Dictionary] = map.history.steps()
+		for step: Dictionary in steps:
+			list.add_item(str(step["label"]))
+			if not step["done"]:
+				list.set_item_custom_fg_color(list.item_count - 1, get_theme_color(&"text_3", TTokens.COLORS_TYPE))
+		var current: int = 0
+		for step: Dictionary in steps:
+			if step["done"]:
+				current += 1
+		list.select(current)
+	fill.call()
+	list.item_selected.connect(func(i: int) -> void:
+		map.history.go_to(i)
+		map_view.select_event(null)
+		map_view.queue_redraw()
+		_on_edited()
+		fill.call())
+	dialog.content.add_child(list)
+	dialog.add_action("UI_CLOSE", TTokens.SECONDARY_BUTTON, true)
+	dialog.open(self)
+	return dialog
 
 
 ## Shows the open map's connected maps past its edges.
@@ -954,7 +1060,7 @@ func new_event_entries() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	out.assign(NEW_EVENTS)
 	if app != null and app.modules != null:
-		out.append_array(app.modules.new_events())
+		out.append_array(app.modules.new_events(project_path()))
 	return out
 
 
@@ -987,7 +1093,7 @@ func add_event(kind: StringName) -> TMapEvent:
 				var values: Dictionary = entry.get("values", {})
 				for key: Variant in values:
 					event.component[str(key)] = str(values[key])
-	map.edit_events(func() -> void: map.events.append(event))
+	map.edit_events(func() -> void: map.events.append(event), tr("APP_HISTORY_ADD").format({"name": event.name}))
 	set_tool(TMapView.Tool.SELECT)
 	map_view.select_event(event)
 	_on_edited()
@@ -1000,7 +1106,7 @@ func delete_selected_event() -> void:
 	var event: TMapEvent = map_view.selected
 	if map == null or event == null or event.kind == TMapEvent.Kind.PLAYER:
 		return
-	map.edit_events(func() -> void: map.events.erase(event))
+	map.edit_events(func() -> void: map.events.erase(event), tr("APP_HISTORY_DELETE").format({"name": event.name}))
 	map_view.select_event(null)
 	_on_edited()
 	map_view.queue_redraw()
@@ -1015,7 +1121,7 @@ func duplicate_selected_event() -> TMapEvent:
 	copy.unique_id = ""
 	copy.name = map.free_name(event.name.rstrip("0123456789"))
 	copy.cell = _free_cell(event.cell + Vector2i.RIGHT)
-	map.edit_events(func() -> void: map.events.append(copy))
+	map.edit_events(func() -> void: map.events.append(copy), tr("APP_HISTORY_ADD").format({"name": copy.name}))
 	map_view.select_event(copy)
 	_on_edited()
 	map_view.queue_redraw()

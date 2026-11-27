@@ -25,6 +25,7 @@ func run() -> void:
 		for file: String in DirAccess.get_files_at(source):
 			if not file.ends_with(".import"):
 				DirAccess.copy_absolute(source.path_join(file), project.path_join(folder).path_join(file))
+	DirAccess.make_dir_recursive_absolute(project.path_join("addons/tessera_pokebw2"))
 	TEditorTileSet.forget()
 	var editor: TEditorScreen = TEditorScreen.new(app, {"name": "Template", "path": project})
 	app.push_screen(editor)
@@ -80,6 +81,7 @@ func run() -> void:
 	await _test_effects_tab(editor)
 	await _test_events(editor)
 	await _test_new_map(editor)
+	await _test_extras(editor)
 	check(not view.is_layer_visible("Collision") and not view.is_layer_visible("Behavior"), "data layers start hidden")
 	check(editor.status_label.text.contains("petalburg_city"), "the status line names the map")
 	await _test_animated_tile(editor)
@@ -276,4 +278,50 @@ func _test_new_map(editor: TEditorScreen) -> void:
 	check_eq(editor.map.bounds().size, Vector2i(12, 9), "resize: undone")
 	editor.map.history.mark_saved()
 	editor.open_map(was)
+	await _frames(2)
+
+
+func _test_extras(editor: TEditorScreen) -> void:
+	var zoom: int = editor.map.text.of_kind("node")[0].property("camera_zoom", "1").to_int()
+	var expected: Vector2i = Vector2i(ceili(640.0 / (maxi(1, zoom) * 16)), ceili(360.0 / (maxi(1, zoom) * 16)))
+	check_eq(editor.player_view_cells(), expected, "player view: the camera's cells")
+	var key: InputEventKey = InputEventKey.new()
+	key.pressed = true
+	key.keycode = KEY_P
+	editor.handle_editor_key(key)
+	check(editor.map_view.show_player_view, "player view: P shows it")
+	editor.handle_editor_key(key)
+	key.keycode = KEY_R
+	editor.handle_editor_key(key)
+	check(editor.map_view.ruler, "ruler: R turns it on")
+	editor.set_tool(TMapView.Tool.PENCIL)
+	editor.set_active_layer(editor.map.layer("Ground"))
+	var view: TMapView = editor.map_view
+	var press: InputEventMouseButton = InputEventMouseButton.new()
+	press.button_index = MOUSE_BUTTON_LEFT
+	press.pressed = true
+	press.position = view.offset + Vector2(8, 8) * view.zoom
+	view._gui_input(press)
+	press.pressed = false
+	view._gui_input(press)
+	check(not editor.map.history.can_undo(), "ruler: dragging measures, it does not paint")
+	editor.set_ruler(false)
+	view.stamp = TTileStamp.single(TTileCells.Tile.make(0, Vector2i(2, 0)))
+	press.pressed = true
+	view._gui_input(press)
+	press.pressed = false
+	view._gui_input(press)
+	editor.resize_map(editor.map.bounds().size + Vector2i(1, 0))
+	var steps: Array[Dictionary] = editor.map.history.steps()
+	check(steps.size() == 2 and steps[0]["done"] and steps[1]["done"], "history: a stroke and a resize, one step each (%d)" % steps.size())
+	editor.map.history.go_to(0)
+	check(not editor.map.history.can_undo() and editor.map.history.steps().size() == 2 and not editor.map.history.steps()[0]["done"], "history: back to the opened map, both redoable")
+	editor.map.history.go_to(2)
+	check(not editor.map.history.can_redo(), "history: forward again")
+	editor.map.history.go_to(0)
+	editor.map.history.mark_saved()
+	var dialog: TDialog = editor.open_history()
+	check(dialog != null, "history: the dialog opens")
+	if dialog != null:
+		dialog.close()
 	await _frames(2)

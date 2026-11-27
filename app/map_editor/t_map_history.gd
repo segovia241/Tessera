@@ -14,6 +14,8 @@ class Edit:
 	var events_before: Array[TMapEvent] = []
 	var events_after: Array[TMapEvent] = []
 	var is_events: bool = false
+	## What the action was, for the history list ("" lets `label_of` say it).
+	var label: String = ""
 	## Edits with the same group number above 0 are undone and redone together.
 	var group: int = 0
 
@@ -66,8 +68,9 @@ func change(cell: Vector2i, tile: TTileCells.Tile) -> bool:
 
 
 ## Keeps an action on the events: what they were before and after it.
-func record_events(before: Array[TMapEvent], after: Array[TMapEvent]) -> void:
+func record_events(before: Array[TMapEvent], after: Array[TMapEvent], label: String = "") -> void:
 	var edit: Edit = Edit.new()
+	edit.label = label
 	edit.is_events = true
 	edit.events_before = before
 	edit.events_after = after
@@ -82,6 +85,56 @@ func finish() -> bool:
 		return false
 	_push(edit)
 	return true
+
+
+## The actions done (oldest first), one entry per undo step: {`label`, `done` (false: undone, can
+## be redone)}.
+func steps() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var last_group: int = -1
+	for edit: Edit in done:
+		if edit.group > 0 and edit.group == last_group:
+			continue
+		last_group = edit.group
+		out.append({"label": label_of(edit), "done": true})
+	last_group = -1
+	for i: int in range(undone.size() - 1, -1, -1):
+		var edit: Edit = undone[i]
+		if edit.group > 0 and edit.group == last_group:
+			continue
+		last_group = edit.group
+		out.append({"label": label_of(edit), "done": false})
+	return out
+
+
+## Undoes or redoes until `count` steps are done.
+func go_to(count: int) -> void:
+	while _done_steps() > count and can_undo():
+		undo()
+	while _done_steps() < count and can_redo():
+		redo()
+
+
+func _done_steps() -> int:
+	var count: int = 0
+	var last_group: int = -1
+	for edit: Edit in done:
+		if edit.group > 0 and edit.group == last_group:
+			continue
+		last_group = edit.group
+		count += 1
+	return count
+
+
+static func label_of(edit: Edit) -> String:
+	if not edit.label.is_empty():
+		return edit.label
+	if edit.is_events:
+		return TranslationServer.translate("APP_HISTORY_EVENTS")
+	if edit.group > 0:
+		return TranslationServer.translate("APP_HISTORY_SIZE")
+	var key: StringName = &"APP_HISTORY_CELL" if edit.cells.size() == 1 else &"APP_HISTORY_CELLS"
+	return TranslationServer.translate(key).format({"layer": edit.layer.name if edit.layer != null else "", "count": edit.cells.size()})
 
 
 func _push(edit: Edit) -> void:

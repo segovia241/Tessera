@@ -206,10 +206,10 @@ func free_name(base: String) -> String:
 
 
 ## Changes the events as one undoable action: `change` gets the events to edit.
-func edit_events(change: Callable) -> void:
+func edit_events(change: Callable, label: String = "") -> void:
 	var before: Array[TMapEvent] = copy_events()
 	change.call()
-	history.record_events(before, copy_events())
+	history.record_events(before, copy_events(), label)
 
 
 func copy_events() -> Array[TMapEvent]:

@@ -139,7 +139,7 @@ func _warp_fields(grid: GridContainer) -> void:
 
 ## Applies a change to the event as one undo step.
 func _edit(change: Callable) -> void:
-	map.edit_events(change)
+	map.edit_events(change, tr("APP_HISTORY_EDIT").format({"name": event.name}))
 	changed.emit()
 
 

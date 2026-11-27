@@ -9,6 +9,12 @@ var display_name: String = ""
 var description: String = ""
 
 
+## Whether the project at `project_path` uses this module (its tabs, map fields and events show
+## only then). By default every project.
+func applies_to(_project_path: String) -> bool:
+	return true
+
+
 func editor_tabs() -> Array[Dictionary]:
 	return []
 

@@ -47,6 +47,13 @@ var stamp: TTileStamp = null
 var selected: TMapEvent = null
 ## How see-through warps are drawn.
 const WARP_ALPHA: float = 0.35
+## Shows the rectangle the game's camera sees around the pointer (porymap's player view), in cells.
+var show_player_view: bool = false
+var player_view_cells: Vector2i = Vector2i(20, 12)
+## Measures instead of painting: left drag draws a ruler with its size in cells.
+var ruler: bool = false
+var _ruler_from: Vector2i = Vector2i.ZERO
+var _measuring: bool = false
 ## How see-through connected maps are drawn past the edges.
 const NEIGHBOUR_ALPHA: float = 0.45
 ## The connected maps drawn past the edges: {`map` (TEditorMap), `rect` (where, in this map's cells)}.
@@ -285,9 +292,30 @@ func _draw_events(tile: Vector2, view: Rect2) -> void:
 
 
 ## Under the pointer: what the pencil would lay (half see-through), the block being picked, or
-## the hovered cell.
+## the hovered cell; the player view and the ruler when they are on.
 func _draw_cursor(tile: Vector2, bounds: Rect2) -> void:
 	var accent: Color = get_theme_color(&"accent", TTokens.COLORS_TYPE)
+	if show_player_view and _last_cell.x > -99999:
+		var corner: Vector2i = _last_cell - player_view_cells / 2
+		var area: Rect2 = Rect2(Vector2(corner) * tile, Vector2(player_view_cells) * tile)
+		draw_rect(area, Color(accent, 0.08))
+		draw_rect(area, accent, false, 2.0 / zoom)
+	if _measuring:
+		var a: Vector2 = (Vector2(_ruler_from) + Vector2(0.5, 0.5)) * tile
+		var b: Vector2 = (Vector2(_last_cell) + Vector2(0.5, 0.5)) * tile
+		draw_line(a, Vector2(b.x, a.y), accent, 2.0 / zoom)
+		draw_line(Vector2(b.x, a.y), b, accent, 2.0 / zoom)
+		var delta: Vector2i = (_last_cell - _ruler_from).abs()
+		var font: Font = get_theme_default_font()
+		var text: String = "%d × %d" % [delta.x + 1, delta.y + 1]
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		var at: Vector2 = offset + b * zoom + Vector2(12, -8)
+		var font_size: int = TTokens.FONT_SMALL
+		var box_size: Vector2 = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size) + Vector2(12, 6)
+		draw_rect(Rect2(at - Vector2(6, box_size.y - 6), box_size), get_theme_color(&"toast_bg", TTokens.COLORS_TYPE))
+		draw_string(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, get_theme_color(&"toast_text", TTokens.COLORS_TYPE))
+		draw_set_transform(offset, 0.0, Vector2(zoom, zoom))
+		return
 	if _picking:
 		var start: Vector2i = Vector2i(mini(_pick_from.x, _last_cell.x), mini(_pick_from.y, _last_cell.y))
 		var size_cells: Vector2i = (_pick_from - _last_cell).abs() + Vector2i.ONE
@@ -405,10 +433,14 @@ func can_paint() -> bool:
 func _left(button: InputEventMouseButton) -> void:
 	var cell: Vector2i = cell_at(button.position)
 	if not button.pressed:
+		if _measuring:
+			_measuring = false
+			queue_redraw()
+			return
 		if _dragging_event:
 			_dragging_event = false
 			if _drag_moved:
-				map.history.record_events(_drag_before, map.copy_events())
+				map.history.record_events(_drag_before, map.copy_events(), tr("APP_HISTORY_MOVE").format({"name": selected.name if selected != null else ""}))
 				edited.emit()
 		elif _painting:
 			_painting = false
@@ -419,6 +451,11 @@ func _left(button: InputEventMouseButton) -> void:
 		queue_redraw()
 		return
 	if map == null:
+		return
+	if ruler:
+		_measuring = true
+		_ruler_from = cell
+		queue_redraw()
 		return
 	if button.double_click and neighbour_at(cell) != null:
 		neighbour_opened.emit(neighbour_at(cell).res_path)

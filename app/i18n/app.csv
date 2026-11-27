@@ -446,3 +446,16 @@ APP_BW2_EVENT_DEFEAT,After losing,Al perder
 APP_BW2_EVENT_TEAM,Team,Equipo
 APP_BW2_EVENT_TEAM_ADD,Add a Pokémon,Añadir Pokémon
 APP_BW2_EVENT_TRAINER_NOTE,Trainer battles are not in the game yet: for now the trainer says the text before battle.,Los combates contra entrenadores aún no están en el juego: por ahora el entrenador dice el texto de antes del combate.
+APP_EDITOR_MORE,More tools,Más herramientas
+APP_EDITOR_PLAYER_VIEW,Player view,Vista del jugador
+APP_EDITOR_RULER,Ruler (drag to measure),Regla (arrastra para medir)
+APP_EDITOR_HISTORY,History,Historial
+APP_HISTORY_OPENED,Map opened,Mapa abierto
+APP_HISTORY_EVENTS,Events,Eventos
+APP_HISTORY_SIZE,Size or new map,Tamaño o mapa nuevo
+APP_HISTORY_CELLS,{layer}: {count} cells,{layer}: {count} casillas
+APP_HISTORY_CELL,{layer}: {count} cell,{layer}: {count} casilla
+APP_HISTORY_MOVE,Move {name},Mover {name}
+APP_HISTORY_EDIT,Edit {name},Editar {name}
+APP_HISTORY_ADD,Add {name},Añadir {name}
+APP_HISTORY_DELETE,Delete {name},Borrar {name}

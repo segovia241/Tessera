@@ -145,3 +145,14 @@ quantity, key)` (once a day, the day kept in the save) for berry trees, and `set
 `dowildbattle` (now real: the wild battle with its transition; won or caught, the character goes
 away through its flag) for static Pokémon. Trainer battles are not in the game yet: a trainer says
 its text before battle.
+
+## Hidden extras
+
+The toolbar's last button ("More tools") keeps the rarely used tools out of the way, as porymap:
+player view (P: the rectangle the game's camera shows around the pointer, from the project's
+viewport size, the map's `camera_zoom` and the tile size), ruler (R: left drag measures in cells
+instead of painting), grid (Ctrl + G) and history (Ctrl + H: every undo step since the map opened,
+named by what it did; clicking one goes back or forward to right after it, `TMapHistory.go_to`).
+
+Module tabs, map property groups and events only show for projects that use the module
+(`TAppModule.applies_to`; the Pokémon module: the project has its addon or dex data).
