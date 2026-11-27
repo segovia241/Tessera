@@ -76,6 +76,12 @@ func _test_screen() -> void:
 	await _frames(3)
 	check(screen.empty_state.visible and not screen.editor_column.visible, "before a species: the empty state")
 	check(screen.species_list.item_count >= 1000, "every species is listed")
+	var waited: int = 0
+	while screen._icon_rows_left > 0 and waited < 200:
+		await _frames(1)
+		waited += 1
+	check(screen._icon_rows_left == 0 and screen.species_list.get_item_icon(5) != null, "the list fills its icons over a few frames")
+	check_eq(screen.species_list.get_item_icon(5).get_size(), Vector2(32, 32), "a list icon is the first frame at B2W2's 32 px")
 	screen.search.text = "pika"
 	screen._filter("pika")
 	check(screen.species_list.item_count >= 1 and screen.species_list.get_item_text(0).contains("Pikachu"), "search by name")
@@ -108,6 +114,9 @@ func _test_screen() -> void:
 	check_eq(screen.choose_file(TSpeciesArt.Slot.OVERWORLD, _fixture("single.png")), "APP_SPECIES_ART_ERROR_OVERWORLD", "a wrong overworld file is refused with a reason")
 	check_eq(screen.choose_file(TSpeciesArt.Slot.OVERWORLD, _fixture("overworld_strip.png")), "", "an overworld strip")
 	check_eq(screen.choose_file(TSpeciesArt.Slot.ICON, _fixture("icon.png")), "", "an icon")
+	screen.shiny_toggle.button_pressed = false
+	check_eq(screen.choose_file(TSpeciesArt.Slot.ICON, _fixture("icon.png")), "", "an icon for the normal Pikachu too")
+	screen.shiny_toggle.button_pressed = true
 	check_eq(screen.choose_cry(_fixture("cry.wav")), "", "a cry")
 	check(screen.has_changes() and not screen.save_button.disabled, "changes wait for Save")
 	check_eq(screen.save(), 0, "save")
@@ -118,6 +127,13 @@ func _test_screen() -> void:
 	check(not FileAccess.file_exists(project_dir.path_join("assets/pokemon/overworld/pikachu/overworld.json")), "the overworld needs no timeline")
 	check_eq(art.existing_cry().get_file(), "pikachu.wav", "the cry is in the project")
 	check(not screen.has_changes() and screen.save_button.disabled, "nothing left to save")
+	screen._filter("pikachu")
+	waited = 0
+	while screen._icon_rows_left > 0 and waited < 200:
+		await _frames(1)
+		waited += 1
+	var shown_icon: Image = screen.species_list.get_item_icon(0).get_image()
+	check(shown_icon.get_pixel(16, 16).is_equal_approx(Color8(250, 220, 0)), "the list shows the icon just saved")
 	check(screen.cards[0].status.tooltip_text.contains("assets/bw2/pokemon/animated/pikachu/front_shiny.png"), "the card says where it is")
 	screen._remove_slot(TSpeciesArt.Slot.ICON)
 	check(screen.has_changes(), "removing waits for Save too")

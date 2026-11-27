@@ -14,8 +14,10 @@ of it goes into game projects.
 | `example/` | The bulk import example (`.gdignore`, raw files): built by `tools/pokebw2/make_bulk_example.py` from Tessera's own art, GIFs with an exact palette. An exported Tessera must include these raw files (export include filter) for `copy_example` |
 | `TSpeciesArt.species_index(project_dir)` | The species and forms the editor lists and the bulk import makes folders for: read from the project's own battle dex (`addons/tessera_pokebw2/battle/showdown/dex_data/species/*.tres`, only the `[resource]` fields it needs), else Tessera's; species a game adds to its dex appear with their forms (`other_formes`, Gigantamax, and any species whose `base_species` is the base). Cached until the folder's file count changes |
 
-- Footprints and the Pokédex entries Tessera ships come from `tools/pokebw2/import_species_extras.py`
-  (pokebw2's `res/pokemon/<species>/footprint.png`, 16x32 DS tiles whose palette index 4 is the
+- The species list shows each species' icon (first frame at 32 px), filled in a few per frame
+  (`ICONS_PER_FRAME`) and refreshed after a save or an import.
+- Icons, footprints and the Pokédex entries Tessera ships come from `tools/pokebw2/import_species_extras.py`
+  (icons: pokebw2's `icon.png`, two stacked 32x32 frames, put in a row at 2x like Tessera's own; pokebw2's `res/pokemon/<species>/footprint.png`, 16x32 DS tiles whose palette index 4 is the
   print, rebuilt as 16x16 with the toe band (rows 16-23) over the heel band (rows 0-7); its
   `data.json` official entries in English and Spanish, height and weight; colour and shape names,
   and Spanish texts after Gen 5, from NoomEngine's `data/pokedex/entries.json`). Nothing in the

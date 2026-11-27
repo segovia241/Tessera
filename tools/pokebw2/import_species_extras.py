@@ -4,6 +4,9 @@
   print) become 16x16 black prints on transparent: the band of rows 16-23 (toes) on top of rows 0-7
   (heel), as the Pokédex draws its two 16x8 cells. Written to
   templates/pokebw2/assets/bw2/pokemon/footprints/<id>.png.
+- Menu icons: pokebw2's res/pokemon/<species>/icon.png (two 32x32 frames stacked, palette index 0
+  clear) become Tessera's format, the two frames in a row at 2x (128x64), in
+  templates/pokebw2/assets/bw2/pokemon/icons/<id>.png; icons already there are kept.
 - Pokédex data: the official B2W2 entries (category, description; English and Spanish), height (m)
   and weight (kg) from pokebw2's data.json; colour and body shape names, and Spanish texts for the
   species after Gen 5, from NoomEngine's data/pokedex/entries.json. Written to one file,
@@ -42,9 +45,23 @@ def footprint(path):
     return out
 
 
+def icon(path):
+    source = Image.open(path)
+    pixels = source.load()
+    colours = source.convert("RGBA").load()
+    row = Image.new("RGBA", (64, 32), (0, 0, 0, 0))
+    for y in range(source.height):
+        for x in range(source.width):
+            if pixels[x, y] != 0:
+                row.putpixel((x + (32 if y >= 32 else 0), y % 32), colours[x, y])
+    return row.resize((128, 64), Image.NEAREST)
+
+
 def main():
     bw2, noom, tessera = sys.argv[1], sys.argv[2], os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     prints_dir = os.path.join(tessera, "templates/pokebw2/assets/bw2/pokemon/footprints")
+    icons_dir = os.path.join(tessera, "templates/pokebw2/assets/bw2/pokemon/icons")
+    icons = 0
     dex_dir = os.path.join(tessera, "templates/pokebw2/data/pokedex")
     os.makedirs(prints_dir, exist_ok=True)
     os.makedirs(dex_dir, exist_ok=True)
@@ -72,6 +89,11 @@ def main():
             if os.path.isfile(form_foot):
                 footprint(form_foot).save(os.path.join(prints_dir, form_id + ".png"))
                 prints += 1
+        icon_file = os.path.join(root, folder, "icon.png")
+        icon_target = os.path.join(icons_dir, species_id + ".png")
+        if os.path.isfile(icon_file) and not os.path.isfile(icon_target):
+            icon(icon_file).save(icon_target)
+            icons += 1
         languages = data.get("pokedex", {}).get("languages", {})
         extra = noom_entries.get(species_id, {})
         entry = {
@@ -98,7 +120,7 @@ def main():
         entries[species_id] = entry
         later += 1
     json.dump(entries, open(os.path.join(dex_dir, "entries.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    print("footprints %d, B2W2 entries %d, later species %d" % (prints, len(done), later))
+    print("footprints %d, icons %d, B2W2 entries %d, later species %d" % (prints, icons, len(done), later))
 
 
 main()

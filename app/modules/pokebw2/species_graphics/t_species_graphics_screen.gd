@@ -11,6 +11,10 @@ const SLOT_HINTS: Array[String] = ["APP_SPECIES_ART_HINT_ANIMATED", "APP_SPECIES
 const PAGES: PackedStringArray = ["APP_SPECIES_ART_PAGE_GRAPHICS", "APP_SPECIES_ART_PAGE_DEX"]
 const LANGUAGE_NAMES: PackedStringArray = ["English", "Español"]
 const SIDE_WIDTH: int = 240
+## The list's icons: the first icon frame at B2W2's size (Tessera's icons are drawn at 2x).
+const LIST_ICON: int = 32
+## Icons loaded per frame while the list fills, so opening and searching stay instant.
+const ICONS_PER_FRAME: int = 40
 const IMAGE_FILTERS: PackedStringArray = ["*.png, *.gif, *.webp ; Images"]
 const AUDIO_FILTERS: PackedStringArray = ["*.ogg, *.wav, *.mp3 ; Audio"]
 const PREVIEW_SIZE: Vector2 = Vector2(0, 186)
@@ -64,6 +68,8 @@ var dex_shape: OptionButton
 var pending_dex: Dictionary[String, Dictionary] = {}
 var language: String = "en"
 var progress_bar: ProgressBar = null
+var _icons: Dictionary[String, Texture2D] = {}
+var _icon_rows_left: int = 0
 var progress_label: Label = null
 var cry_card: TCard
 var cry_status: Label
@@ -143,6 +149,8 @@ func _build_list() -> Control:
 	species_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	species_list.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	species_list.item_selected.connect(_choose_row)
+	species_list.fixed_icon_size = Vector2i(LIST_ICON, LIST_ICON)
+	species_list.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	box.add_child(species_list)
 	var bulk: Button = TUi.button("APP_SPECIES_ART_BULK", TTokens.SECONDARY_BUTTON, &"layers")
 	bulk.pressed.connect(open_bulk)
@@ -239,6 +247,8 @@ func bulk_import(items: Array[TSpeciesBulk.Item]) -> TSpeciesBulk.Report:
 
 
 func _show_report(report: TSpeciesBulk.Report) -> void:
+	_icons.clear()
+	_icon_rows_left = shown_indices.size()
 	_refresh_all()
 	_say(tr("APP_SPECIES_ART_BULK_DONE").format({"count": report.imported, "species": report.species, "skipped": report.skipped.size()}), false)
 	if not report.skipped.is_empty():
@@ -586,8 +596,51 @@ func _filter(query: String) -> void:
 		var number: int = int(item.get("num", 0))
 		if not text.is_empty() and not name_text.to_lower().contains(text) and not str(number).begins_with(text.trim_prefix("#").lstrip("0")):
 			continue
-		species_list.add_item("#%04d  %s" % [number, name_text])
+		species_list.add_item("#%04d  %s" % [number, name_text], _icons.get(name_text))
 		shown_indices.append(i)
+	_icon_rows_left = shown_indices.size()
+
+
+func _process(_delta: float) -> void:
+	if _icon_rows_left > 0:
+		_load_list_icons()
+
+
+## Fills in the icons of the listed species a few per frame, from the end of what is still missing.
+func _load_list_icons() -> void:
+	var budget: int = ICONS_PER_FRAME
+	while _icon_rows_left > 0 and budget > 0:
+		var row: int = shown_indices.size() - _icon_rows_left
+		_icon_rows_left -= 1
+		if row < 0 or row >= species_list.item_count:
+			continue
+		var species_name: String = str((index[shown_indices[row]] as Dictionary).get("name", ""))
+		if not _icons.has(species_name):
+			_icons[species_name] = list_icon(species_name)
+			budget -= 1
+		species_list.set_item_icon(row, _icons[species_name])
+
+
+## The first frame of a species' menu icon as the game would show it (project, then Tessera), or
+## null when it has none.
+func list_icon(species_name: String) -> Texture2D:
+	var finder: TSpeciesArt = TSpeciesArt.new(project_path, species_name)
+	var shown: Dictionary = finder.current(TSpeciesArt.Slot.ICON, false, false)
+	var image: Image = shown.get("image") as Image
+	if image == null or image.is_empty():
+		return null
+	var side: int = image.get_height()
+	var frame: Image = image.get_region(Rect2i(0, 0, mini(side, image.get_width()), side))
+	if side > LIST_ICON:
+		frame.resize(LIST_ICON, LIST_ICON, Image.INTERPOLATE_NEAREST)
+	return ImageTexture.create_from_image(frame)
+
+
+## Forgets the list icons of `species_names` (after they change) and fills them in again.
+func refresh_list_icons(species_names: Array) -> void:
+	for species_name: Variant in species_names:
+		_icons.erase(str(species_name))
+	_icon_rows_left = shown_indices.size()
 
 
 func _highlight(item: Dictionary) -> void:
@@ -839,9 +892,13 @@ func save() -> int:
 			writer.remove_cry()
 		elif not writer.save_cry(pending_cries[species_name]).is_empty():
 			failed += 1
+	var changed: Array = []
+	for key: String in pending:
+		changed.append(str(pending[key]["species"]))
 	pending.clear()
 	pending_cries.clear()
 	pending_dex.clear()
+	refresh_list_icons(changed)
 	for slot_card: SlotCard in cards:
 		if slot_card.sheet_box != null:
 			slot_card.sheet_box.visible = false
