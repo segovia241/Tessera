@@ -156,7 +156,6 @@ UI_TIME_MINUTES,{count} minutes ago,hace {count} minutos
 UI_TIME_NOW,just now,ahora mismo
 UI_TIME_YESTERDAY,yesterday,ayer
 APP_SPECIES_ART_TITLE,Species graphics,Gráficos de especie
-APP_SPECIES_ART_TAB,Species,Especies
 APP_SPECIES_ART_TAB_MESSAGE,"Change the sprites, icon, overworld sprite and cry of any species or form. GIFs and sprite sheets are converted to what the game reads.","Cambia los sprites, el icono, el sprite de mapa y el grito de cualquier especie o forma. Los GIF y las hojas de sprites se convierten a lo que lee el juego."
 APP_SPECIES_ART_OPEN,Open the species graphics editor,Abrir el editor de gráficos de especie
 APP_SPECIES_ART_SHOW_FOLDER,Show the species folder,Mostrar la carpeta de la especie
@@ -296,3 +295,32 @@ APP_EDITOR_EFFECT_FRONT,In front,Delante
 APP_EDITOR_EFFECT_FRONT_TIP,Drawn over the character (grass over its feet); off: behind it.,Se dibuja sobre el personaje (hierba sobre los pies); sin marcar: detrás.
 APP_EDITOR_EFFECT_HOLD,Hold,Mantener
 APP_EDITOR_EFFECT_HOLD_TIP,Keeps its last frame while the character stays on the cell.,Deja su último fotograma mientras el personaje siga en la casilla.
+APP_POKEMON_TAB,Pokémon,Pokémon
+APP_ENCOUNTERS_SEARCH,Search a species,Buscar especie
+APP_ENCOUNTERS_EMPTY_SLOT,(empty),(vacío)
+APP_ENCOUNTERS_NO_MAP,Open a map to set its wild Pokémon.,Abre un mapa para elegir sus Pokémon salvajes.
+APP_ENCOUNTERS_NO_PROPERTIES,This map has no properties yet.,Este mapa aún no tiene propiedades.
+APP_ENCOUNTERS_NONE,No wild Pokémon here.,Aquí no hay Pokémon salvajes.
+APP_ENCOUNTERS_USES_YEAR,This season uses the whole year's Pokémon.,Esta estación usa los Pokémon de todo el año.
+APP_ENCOUNTERS_CREATE,Add wild Pokémon,Añadir Pokémon salvajes
+APP_ENCOUNTERS_CREATE_SEASON,Own Pokémon this season,Pokémon propios en esta estación
+APP_ENCOUNTERS_SEASON,Season,Estación
+APP_ENCOUNTERS_ALL_YEAR,All year,Todo el año
+APP_ENCOUNTERS_SPRING,Spring,Primavera
+APP_ENCOUNTERS_SUMMER,Summer,Verano
+APP_ENCOUNTERS_AUTUMN,Autumn,Otoño
+APP_ENCOUNTERS_WINTER,Winter,Invierno
+APP_ENCOUNTERS_GRASS,Tall grass,Hierba alta
+APP_ENCOUNTERS_DARK_GRASS,Dark grass,Hierba oscura
+APP_ENCOUNTERS_SHAKING_GRASS,"Shaking grass, dust","Hierba que se mueve, polvo"
+APP_ENCOUNTERS_SURF,Surf,Surf
+APP_ENCOUNTERS_RIPPLING_SURF,Rippling water,Agua que burbujea
+APP_ENCOUNTERS_FISHING,Fishing,Pesca
+APP_ENCOUNTERS_RIPPLING_FISHING,Fishing in ripples,Pesca en burbujas
+APP_ENCOUNTERS_OLD_ROD,Old Rod (Emerald),Caña Vieja (Esmeralda)
+APP_ENCOUNTERS_GOOD_ROD,Good Rod (Emerald),Caña Buena (Esmeralda)
+APP_ENCOUNTERS_SUPER_ROD,Super Rod (Emerald),Supercaña (Esmeralda)
+APP_ENCOUNTERS_RATE,"How often they appear (1 rare – 12 often, 0 none)","Frecuencia de aparición (1 poca – 12 mucha, 0 ninguna)"
+APP_ENCOUNTERS_RATE_PERCENT,Chance that something bites,Probabilidad de que piquen
+APP_ENCOUNTERS_MIN_LEVEL,Lowest level,Nivel mínimo
+APP_ENCOUNTERS_MAX_LEVEL,Highest level,Nivel máximo

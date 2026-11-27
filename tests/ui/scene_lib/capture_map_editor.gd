@@ -88,6 +88,13 @@ func _run() -> void:
 			editor._show_tab(i)
 	await _frames(20)
 	await _shot("08_effects_tab")
+	editor.open_map("res://maps/route_102.tscn")
+	for i: int in editor.tab_entries.size():
+		if editor.tab_entries[i].get("id") == &"species_graphics":
+			editor.tabs.selected = i
+			editor._show_tab(i)
+	await _frames(40)
+	await _shot("09_wild_pokemon")
 	TProjectService.delete_dir(base)
 	quit()
 

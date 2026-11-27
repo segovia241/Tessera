@@ -500,6 +500,20 @@ static func species_index(project_dir: String = "") -> Array:
 static var _index_cache: Dictionary = {}
 
 
+## The first frame of a species' menu icon as the game would show it (project, then Tessera), at
+## most `side` pixels, or null when it has none.
+static func menu_icon(project_dir: String, species_name: String, side: int) -> Texture2D:
+	var finder: TSpeciesArt = TSpeciesArt.new(project_dir, species_name)
+	var image: Image = finder.current(Slot.ICON, false, false).get("image") as Image
+	if image == null or image.is_empty():
+		return null
+	var height: int = image.get_height()
+	var frame: Image = image.get_region(Rect2i(0, 0, mini(height, image.get_width()), height))
+	if height > side:
+		frame.resize(side, side, Image.INTERPOLATE_NEAREST)
+	return ImageTexture.create_from_image(frame)
+
+
 static func _form_of(fields: Dictionary) -> Dictionary:
 	return {"name": fields.get("name", ""), "forme": fields.get("forme", ""), "gender": fields.get("gender", "")}
 

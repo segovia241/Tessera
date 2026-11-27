@@ -52,6 +52,19 @@ its last frame while the character stays (Emerald's tall grass). The Pokémon te
 Emerald's tall grass (frames in play order) and the ripple, sand footprint, short and long grass
 sheets in `assets/emerald/step_effects/`.
 
+Wild Pokémon (the Pokémon module's tab, `app/modules/pokebw2/encounters/`): modules give the
+editor map-aware panels with `TAppModule.create_map_editor_panel(tab, project, map)`, shown again
+when another map opens. `TMapEncounters` reads which table the open map's properties name
+(`encounter_table`, and `season_encounter_tables` for a season of its own) and the tables in the
+project's `assets/encounters/<id>.tres`, loaded and saved with Godot's resource loader (their
+scripts have the same paths in Tessera). Map property changes are written to the map file at once,
+without the unsaved tile changes; plain rpg properties become `TBw2MapProperties` (which extends
+them) when a table is added. `TEncountersPanel`: season (whole year or a season, which can copy the
+year's table into one of its own), the kind (grass, dark grass, shaking grass, Surf, rippling water,
+fishing, fishing in ripples, Emerald's three rods; with how many slots are filled), its rate, and a
+row per slot: its chance, the species with its menu icon (`TSpeciesPicker`, a search over the
+project's dex with lazily loaded icons) and the levels. Every change is written to the table.
+
 Data layers (`Collision`, `Behavior`) are painted like the others with their own palette pages
 (Collision, Behaviour). They start hidden and are drawn see-through (`DATA_ALPHA`) over the map;
 picking one as the active layer shows it. A map without a `Behavior` layer gets one (empty, not in

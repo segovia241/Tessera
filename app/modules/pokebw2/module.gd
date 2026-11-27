@@ -36,16 +36,19 @@ func _init() -> void:
 
 
 func editor_tabs() -> Array[Dictionary]:
-	return [{"id": SPECIES_TAB, "title": "APP_SPECIES_ART_TAB", "icon": &"pencil"}]
+	return [{"id": SPECIES_TAB, "title": "APP_POKEMON_TAB", "icon": &"pencil"}]
 
 
-## The species tab: what the editor does and the button that opens it over the project.
-func create_editor_panel(tab_id: StringName, project_path: String) -> Control:
+## The Pokémon tab: the open map's wild Pokémon (`TEncountersPanel`), then the button that opens the
+## species graphics editor over the project.
+func create_map_editor_panel(tab_id: StringName, project_path: String, map: TEditorMap) -> Control:
 	if tab_id != SPECIES_TAB:
 		return null
-	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_M)
-	box.add_child(TUi.wrapped_label("APP_SPECIES_ART_TAB_MESSAGE", TTokens.SECONDARY_TEXT))
-	var open: Button = TUi.button("APP_SPECIES_ART_OPEN", TTokens.PRIMARY_BUTTON, &"pencil")
+	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_S)
+	box.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	box.add_child(TEncountersPanel.new(project_path, map))
+	var open: Button = TUi.button("APP_SPECIES_ART_OPEN", TTokens.SECONDARY_BUTTON, &"pencil")
+	open.tooltip_text = "APP_SPECIES_ART_TAB_MESSAGE"
 	open.pressed.connect(open_species_graphics.bind(open, project_path))
 	box.add_child(open)
 	return box

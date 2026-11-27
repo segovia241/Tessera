@@ -17,6 +17,12 @@ func create_editor_panel(_tab_id: StringName, _project_path: String) -> Control:
 	return null
 
 
+## A tab's panel in the map editor, which shows it again whenever another map opens (`map` null when
+## none is open). By default [method create_editor_panel].
+func create_map_editor_panel(tab_id: StringName, project_path: String, _map: TEditorMap) -> Control:
+	return create_editor_panel(tab_id, project_path)
+
+
 func project_templates() -> Array[Dictionary]:
 	return []
 

@@ -625,16 +625,7 @@ func _load_list_icons() -> void:
 ## The first frame of a species' menu icon as the game would show it (project, then Tessera), or
 ## null when it has none.
 func list_icon(species_name: String) -> Texture2D:
-	var finder: TSpeciesArt = TSpeciesArt.new(project_path, species_name)
-	var shown: Dictionary = finder.current(TSpeciesArt.Slot.ICON, false, false)
-	var image: Image = shown.get("image") as Image
-	if image == null or image.is_empty():
-		return null
-	var side: int = image.get_height()
-	var frame: Image = image.get_region(Rect2i(0, 0, mini(side, image.get_width()), side))
-	if side > LIST_ICON:
-		frame.resize(LIST_ICON, LIST_ICON, Image.INTERPOLATE_NEAREST)
-	return ImageTexture.create_from_image(frame)
+	return TSpeciesArt.menu_icon(project_path, species_name, LIST_ICON)
 
 
 ## Forgets the list icons of `species_names` (after they change) and fills them in again.

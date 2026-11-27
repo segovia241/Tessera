@@ -77,7 +77,8 @@ func parse(source: String) -> void:
 
 
 ## Sets a one-line property of a section (`key = value`), adding it after the header when the
-## section has none. Every other line stays as it was.
+## section has none (after its `script` line when it has one, which Godot needs set first). Every
+## other line stays as it was.
 func set_property(section: Section, key: String, value: String) -> void:
 	var at: int = -1
 	for i: int in range(section.start + 1, section.end):
@@ -87,7 +88,11 @@ func set_property(section: Section, key: String, value: String) -> void:
 	if at >= 0:
 		lines[at] = "%s = %s" % [key, value]
 	else:
-		lines.insert(section.start + 1, "%s = %s" % [key, value])
+		var insert_at: int = section.start + 1
+		for i: int in range(section.start + 1, section.end):
+			if lines[i].begins_with("script = "):
+				insert_at = i + 1
+		lines.insert(insert_at, "%s = %s" % [key, value])
 		_shift_after(section, 1)
 	section.properties[key] = value
 

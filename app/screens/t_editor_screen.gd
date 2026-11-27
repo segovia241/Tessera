@@ -219,7 +219,7 @@ func open_map(res_path: String) -> bool:
 	set_active_layer(_first_tile_layer())
 	_update_status()
 	_update_buttons()
-	if tab_entries[_shown_tab].get("id") in [&"maps", &"layers", &"tiles"]:
+	if tab_entries[_shown_tab].get("id") != &"effects":
 		_show_tab(_shown_tab)
 	return true
 
@@ -261,7 +261,7 @@ func _show_tab(index: int) -> void:
 	if panel == null and entry.has("module") and app != null:
 		var module: TAppModule = app.modules.get_module(StringName(entry["module"]))
 		if module != null:
-			panel = module.create_editor_panel(StringName(entry["id"]), project_path())
+			panel = module.create_map_editor_panel(StringName(entry["id"]), project_path(), map)
 	if panel == null:
 		var empty: TEmptyState = TEmptyState.new()
 		empty.icon_name = StringName(entry.get("icon", &"tiles"))
