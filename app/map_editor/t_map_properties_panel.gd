@@ -5,6 +5,10 @@ extends VBoxContainer
 ## (`TMapPropertiesText`). A field is a Dictionary: `key` (the property), `label`, `type` (bool,
 ## enum, int, name, text, map, audio), `default` (its raw value when unset), `group`, `options` (for
 ## enum), `min` and `max` (for int) and `script` (the module's properties class, "" for the rpg one).
+## Last, the map's connections: a row per neighbour (side, map, offset), mirrored on the neighbour.
+
+## The connections were changed (the view shows the neighbours again).
+signal connections_changed
 
 const RPG_FIELDS: Array[Dictionary] = [
 	{"key": "place_name_key", "label": "APP_MAP_PLACE_KEY", "type": &"name", "default": "", "group": "APP_MAP_GROUP_PLACE"},
@@ -23,6 +27,8 @@ const RPG_FIELDS: Array[Dictionary] = [
 	{"key": "allow_running", "label": "APP_MAP_RUNNING", "type": &"bool", "default": "true", "group": "APP_MAP_GROUP_RULES"},
 	{"key": "allow_followers", "label": "APP_MAP_FOLLOWERS", "type": &"bool", "default": "true", "group": "APP_MAP_GROUP_RULES"},
 ]
+const CONNECTIONS_GROUP: String = "APP_MAP_GROUP_CONNECTIONS"
+const SIDES: PackedStringArray = ["APP_EVENT_DOWN", "APP_EVENT_UP", "APP_EVENT_LEFT", "APP_EVENT_RIGHT"]
 const AUDIO_EXTENSIONS: PackedStringArray = ["ogg", "mp3", "wav"]
 const MUSIC_DIRS: PackedStringArray = ["music", "bgm", "songs"]
 
@@ -31,6 +37,7 @@ var fields: Array[Dictionary] = []
 var maps: PackedStringArray = PackedStringArray()
 var music: PackedStringArray = PackedStringArray()
 var text: TMapPropertiesText = null
+var _connections_box: VBoxContainer = null
 ## Group titles shown open.
 static var open_groups: Dictionary[String, bool] = {"APP_MAP_GROUP_PLACE": true}
 
@@ -51,6 +58,7 @@ func _init(p_map: TEditorMap = null, extra_fields: Array[Dictionary] = [], p_map
 			groups.append(field["group"])
 	for group: String in groups:
 		_add_group(group)
+	_add_connections()
 
 
 ## The value shown for a field: its raw value, or its default.
@@ -82,7 +90,113 @@ func set_value(field: Dictionary, shown: String) -> Error:
 	return text.set_raw(field["key"], raw, str(field.get("script", "")))
 
 
-func _add_group(group: String) -> void:
+## Adds a connection to the first side with none, to the first other map, and writes both maps.
+func add_connection() -> TMapConnections.Link:
+	var links: Array[TMapConnections.Link] = TMapConnections.read(map)
+	var used: Array[int] = []
+	for link: TMapConnections.Link in links:
+		used.append(link.side)
+	var side: int = TDir.DOWN
+	for candidate: int in [TDir.DOWN, TDir.UP, TDir.LEFT, TDir.RIGHT]:
+		if not used.has(candidate):
+			side = candidate
+			break
+	var other: String = ""
+	for path: String in maps:
+		if path != map.res_path:
+			other = path
+			break
+	if other.is_empty():
+		return null
+	var added: TMapConnections.Link = TMapConnections.Link.make(side, 0, other)
+	links.append(added)
+	set_connections(links)
+	return added
+
+
+## Writes the connections (mirrored on the neighbours) and shows them again.
+func set_connections(links: Array[TMapConnections.Link]) -> void:
+	TMapConnections.set_mirrored(map, links)
+	connections_changed.emit()
+	_rebuild_connections.call_deferred()
+
+
+func _add_connections() -> void:
+	var grid: VBoxContainer = _header(CONNECTIONS_GROUP)
+	_connections_box = grid
+	_rebuild_connections()
+
+
+func _rebuild_connections() -> void:
+	if _connections_box == null:
+		return
+	for child: Node in _connections_box.get_children():
+		child.queue_free()
+	var links: Array[TMapConnections.Link] = TMapConnections.read(map)
+	for i: int in links.size():
+		_connections_box.add_child(_connection_row(links, i))
+	var add: Button = TUi.button("APP_MAP_CONNECTION_ADD", TTokens.SECONDARY_BUTTON, &"plus")
+	add.pressed.connect(func() -> void: add_connection())
+	_connections_box.add_child(add)
+
+
+func _connection_row(links: Array[TMapConnections.Link], index: int) -> Control:
+	var link: TMapConnections.Link = links[index]
+	var card: VBoxContainer = TUi.vbox(TTokens.SPACE_XS)
+	var row: HBoxContainer = TUi.hbox(TTokens.SPACE_XS)
+	var lower: HBoxContainer = TUi.hbox(TTokens.SPACE_XS)
+	card.add_child(row)
+	card.add_child(lower)
+	var side: OptionButton = OptionButton.new()
+	for key: String in SIDES:
+		side.add_item(key)
+	side.select(clampi(link.side - 1, 0, 3))
+	side.custom_minimum_size = Vector2(64, 0)
+	side.clip_text = true
+	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	side.item_selected.connect(func(i: int) -> void:
+		link.side = i + 1
+		set_connections(links))
+	lower.add_child(side)
+	var target: OptionButton = OptionButton.new()
+	target.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	target.clip_text = true
+	target.custom_minimum_size = Vector2(48, 0)
+	target.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var choices: PackedStringArray = PackedStringArray()
+	for path: String in maps:
+		if path != map.res_path:
+			choices.append(path)
+			target.add_item(path.get_file().get_basename())
+	target.select(maxi(0, choices.find(link.map)))
+	target.item_selected.connect(func(i: int) -> void:
+		link.map = choices[i]
+		set_connections(links))
+	row.add_child(target)
+	var offset: SpinBox = SpinBox.new()
+	offset.min_value = -999
+	offset.max_value = 999
+	offset.value = link.offset
+	offset.tooltip_text = "APP_MAP_CONNECTION_OFFSET"
+	offset.custom_minimum_size = Vector2(96, 0)
+	offset.get_line_edit().expand_to_text_length = false
+	offset.get_line_edit().add_theme_constant_override("minimum_character_width", 1)
+	offset.value_changed.connect(func(v: float) -> void:
+		link.offset = int(v)
+		set_connections(links))
+	lower.add_child(offset)
+	var remove: TIconButton = TIconButton.new()
+	remove.icon_name = &"trash"
+	remove.tooltip_text = "APP_MAP_CONNECTION_REMOVE"
+	remove.pressed.connect(func() -> void:
+		links.remove_at(index)
+		set_connections(links))
+	row.add_child(remove)
+	return card
+
+
+## A folding header and the box it shows or hides.
+func _header(group: String) -> VBoxContainer:
 	var header: Button = Button.new()
 	header.flat = true
 	header.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -90,16 +204,22 @@ func _add_group(group: String) -> void:
 	header.theme_type_variation = TTokens.SECONDARY_BUTTON
 	header.icon = TIcons.texture(&"chevron_down" if open_groups.get(group, false) else &"chevron_right")
 	add_child(header)
+	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_XS)
+	box.visible = open_groups.get(group, false)
+	add_child(box)
+	header.pressed.connect(func() -> void:
+		box.visible = not box.visible
+		open_groups[group] = box.visible
+		header.icon = TIcons.texture(&"chevron_down" if box.visible else &"chevron_right"))
+	return box
+
+
+func _add_group(group: String) -> void:
 	var grid: GridContainer = GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", TTokens.SPACE_S)
 	grid.add_theme_constant_override("v_separation", TTokens.SPACE_XS)
-	grid.visible = open_groups.get(group, false)
-	add_child(grid)
-	header.pressed.connect(func() -> void:
-		grid.visible = not grid.visible
-		open_groups[group] = grid.visible
-		header.icon = TIcons.texture(&"chevron_down" if grid.visible else &"chevron_right"))
+	_header(group).add_child(grid)
 	for field: Dictionary in fields:
 		if field["group"] == group:
 			var label: Label = TUi.label(field["label"], TTokens.SECONDARY_TEXT)

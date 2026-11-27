@@ -121,6 +121,8 @@ func _build_map_area() -> Control:
 		if palette != null:
 			palette.mark(picked))
 	map_view.event_selected.connect(_on_event_selected)
+	map_view.warp_opened.connect(open_warp_target)
+	map_view.neighbour_opened.connect(ask_open_map)
 	stack.add_child(map_view)
 	stack.add_child(_build_toolbar())
 	inspector = TEventInspector.new()
@@ -241,6 +243,7 @@ func open_map(res_path: String) -> bool:
 		return false
 	map = loaded
 	map_view.show_map(map)
+	refresh_neighbours()
 	_refresh_inspector()
 	map_empty.visible = false
 	_cell_text = ""
@@ -328,6 +331,7 @@ func _maps_panel() -> Control:
 		scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		var extra: Array[Dictionary] = app.modules.map_property_fields() if app != null else []
 		properties_panel = TMapPropertiesPanel.new(map, extra, maps)
+		properties_panel.connections_changed.connect(refresh_neighbours)
 		properties_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		scroll.add_child(properties_panel)
 		box.add_child(scroll)
@@ -584,6 +588,40 @@ func handle_editor_key(key: InputEventKey) -> bool:
 			_show_tab(_shown_tab)
 		return true
 	return false
+
+
+## Shows the open map's connected maps past its edges.
+func refresh_neighbours() -> void:
+	map_view.neighbours.clear()
+	if map == null:
+		return
+	for link: TMapConnections.Link in TMapConnections.read(map):
+		var other: TEditorMap = TEditorMap.load_from(project_path(), link.map)
+		if other == null:
+			continue
+		var size_cells: Vector2i = other.bounds().size
+		map_view.neighbours.append({"map": other, "rect": Rect2i(TMapConnections.origin(map.bounds(), link, size_cells), size_cells)})
+	map_view.queue_redraw()
+
+
+## Opens the map a warp leads to and selects the warp it arrives at (asking first when the open map
+## has unsaved changes).
+func open_warp_target(event: TMapEvent) -> void:
+	var target: String = event.text("target_map")
+	if target.is_empty() or not maps.has(target):
+		TToast.show_message(self, tr("APP_EVENT_NO_TARGET"), TToast.KIND_ERROR)
+		return
+	var arrive: String = event.text("target_warp", event.name)
+	var go: Callable = func() -> void:
+		if open_map(target):
+			set_tool(TMapView.Tool.SELECT)
+			map_view.select_event(map.event_named(arrive))
+			if tab_entries[_shown_tab].get("id") == &"maps":
+				_show_tab(_shown_tab)
+	if map.history.is_dirty():
+		_confirm_unsaved(go)
+	else:
+		go.call()
 
 
 func _on_event_selected(event: TMapEvent) -> void:

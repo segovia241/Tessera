@@ -58,6 +58,14 @@ field written to the map file as it changes by `TMapPropertiesText` (a value bac
 removes the line). A map without properties gets them; a module field turns rpg properties into the
 module's subclass. Music lists the audio in the project's `music`/`bgm`/`songs` folders.
 
+Warps and connections (`t_map_connections.gd`): double-clicking a warp opens the map it leads to
+with its arrival warp selected (asking first when the open map has unsaved changes). The open
+map's connections are drawn past its edges, see-through, where the game puts them
+(`TMapConnections.origin`, the same math as the runtime's `TMapEdges`); double-clicking one opens
+it. The Connections group under the map properties lists them (map, side, offset); adding, changing
+or removing one is mirrored on the neighbour (opposite side and offset), as porymap does. The
+connection resources are rewritten before the properties resource, sharing one script resource.
+
 Events (`t_map_event.gd`, `t_event_inspector.gd`): the map's player start, characters (with their
 `TesseraEvent` child) and warps, read from its root's children by script and kept as raw property
 lines; the scripts and the sheet are kept as paths and their ext resource ids are found or added on

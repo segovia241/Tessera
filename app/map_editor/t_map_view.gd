@@ -21,6 +21,8 @@ signal stamp_picked(stamp: TTileStamp)
 signal event_selected(event: TMapEvent)
 ## A warp was double-clicked.
 signal warp_opened(event: TMapEvent)
+## A connected map shown past an edge was double-clicked.
+signal neighbour_opened(res_path: String)
 
 enum Tool { PENCIL, BUCKET, EYEDROPPER, SELECT }
 
@@ -45,6 +47,10 @@ var stamp: TTileStamp = null
 var selected: TMapEvent = null
 ## How see-through warps are drawn.
 const WARP_ALPHA: float = 0.35
+## How see-through connected maps are drawn past the edges.
+const NEIGHBOUR_ALPHA: float = 0.45
+## The connected maps drawn past the edges: {`map` (TEditorMap), `rect` (where, in this map's cells)}.
+var neighbours: Array[Dictionary] = []
 
 ## Seconds since the map opened: drives animated tiles.
 var time: float = 0.0
@@ -75,6 +81,7 @@ func _init() -> void:
 ## Shows `value` (null: nothing) fitted to the view.
 func show_map(value: TEditorMap) -> void:
 	map = value
+	neighbours.clear()
 	selected = null
 	_dragging_event = false
 	time = 0.0
@@ -179,6 +186,7 @@ func _draw() -> void:
 			var source: TEditorTileSet.Source = layer.tile_set.sources.get(placed.source)
 			if source != null and source.texture != null:
 				draw_texture_rect_region(source.texture, target, source.region_at(placed.atlas, time), tint)
+	_draw_neighbours(tile, view)
 	var bounds: Rect2 = _map_rect()
 	if show_grid and zoom >= 1.0:
 		var line: Color = get_theme_color(&"border_strong", TTokens.COLORS_TYPE)
@@ -196,6 +204,42 @@ func _draw() -> void:
 	_draw_events(tile, view)
 	_draw_cursor(tile, bounds)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
+## The connected maps past the edges, see-through, with their outline.
+func _draw_neighbours(tile: Vector2, view: Rect2) -> void:
+	var tint: Color = Color(1, 1, 1, NEIGHBOUR_ALPHA)
+	for entry: Dictionary in neighbours:
+		var other: TEditorMap = entry["map"]
+		var rect: Rect2i = entry["rect"]
+		var shift: Vector2i = rect.position - other.bounds().position
+		var area: Rect2 = Rect2(Vector2(rect.position) * tile, Vector2(rect.size) * tile)
+		if not view.intersects(area):
+			continue
+		var ordered: Array[TEditorMap.Layer] = other.layers.duplicate()
+		ordered.sort_custom(func(a: TEditorMap.Layer, b: TEditorMap.Layer) -> bool: return a.z_index < b.z_index)
+		for layer: TEditorMap.Layer in ordered:
+			if layer.tile_set == null or layer.data or not layer.visible:
+				continue
+			for cell: Vector2i in layer.cells.cells:
+				var target: Rect2 = Rect2(Vector2(cell + shift) * tile, tile)
+				if not view.intersects(target):
+					continue
+				var placed: TTileCells.Tile = layer.cells.cells[cell]
+				var source: TEditorTileSet.Source = layer.tile_set.sources.get(placed.source)
+				if source != null and source.texture != null:
+					draw_texture_rect_region(source.texture, target, source.region_at(placed.atlas, time), tint)
+		draw_rect(area, get_theme_color(&"border_strong", TTokens.COLORS_TYPE), false, 1.0 / zoom)
+
+
+## The connected map drawn at a cell, or null.
+func neighbour_at(cell: Vector2i) -> TEditorMap:
+	if map == null or map.bounds().has_point(cell):
+		return null
+	for entry: Dictionary in neighbours:
+		if (entry["rect"] as Rect2i).has_point(cell):
+			return entry["map"]
+	return null
 
 
 ## The events: characters as the first frame of their sheet facing their way (a sign without one
@@ -368,6 +412,9 @@ func _left(button: InputEventMouseButton) -> void:
 		queue_redraw()
 		return
 	if map == null:
+		return
+	if button.double_click and neighbour_at(cell) != null:
+		neighbour_opened.emit(neighbour_at(cell).res_path)
 		return
 	match tool:
 		Tool.SELECT:

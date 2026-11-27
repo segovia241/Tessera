@@ -115,6 +115,13 @@ func _run() -> void:
 	editor._show_tab(0)
 	await _frames(20)
 	await _shot("12_map_properties")
+	TMapPropertiesPanel.open_groups = {"APP_MAP_GROUP_CONNECTIONS": true}
+	editor._show_tab(0)
+	editor.map_view.zoom = 1.0
+	editor.map_view.offset = Vector2(560, 260)
+	editor.map_view.queue_redraw()
+	await _frames(20)
+	await _shot("13_connections")
 	TProjectService.delete_dir(base)
 	quit()
 

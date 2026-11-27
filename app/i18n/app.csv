@@ -413,3 +413,8 @@ APP_MAP_BATTLE_INDOOR,Indoors,Interior
 APP_MAP_BATTLE_BACKGROUND,Battle background,Fondo de combate
 APP_MAP_DIVE,Dive to,Buceo lleva a
 APP_MAP_EMERGE,Surface to,Emerger lleva a
+APP_MAP_GROUP_CONNECTIONS,Connections,Conexiones
+APP_MAP_CONNECTION_ADD,Connect a map,Conectar un mapa
+APP_MAP_CONNECTION_OFFSET,Tiles shifted along the edge,Casillas desplazadas a lo largo del borde
+APP_MAP_CONNECTION_REMOVE,Remove the connection (and the one back),Quitar la conexión (y la de vuelta)
+APP_EVENT_NO_TARGET,This warp leads nowhere yet.,Este warp aún no lleva a ningún mapa.
