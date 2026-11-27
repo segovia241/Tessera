@@ -65,7 +65,7 @@ func _test_sheets() -> void:
 	check_eq(TBw2Followers.sheet_path("Eevee", true, true), dir + "eevee/shiny.png", "else the nearest")
 	check_eq(TBw2Followers.sheet_path("Pikachu-Alola"), dir + "pikachualola/normal.png", "a form with a sheet uses it")
 	check_eq(TBw2Followers.sheet_path("Charizard-Mega-X", false, false, "Charizard"), dir + "charizard/normal.png", "a form without one uses its base species")
-	check_eq(TBw2Followers.sheet_path("Snivy"), "", "a species without a sheet has none")
+	check_eq(TBw2Followers.sheet_path("Notamon"), "", "a species without a sheet has none")
 	var sheet: Texture2D = TFollowers.load_sheet(dir + "pikachu/normal.png", TFollowers.FLAG_STRIP)
 	check(sheet != null and sheet.get_size() == Vector2(96, 128), "a strip becomes a 3 by 4 character sheet")
 	check(TFollowers.load_sheet(dir + "pikachu/normal.png", TFollowers.FLAG_STRIP) == sheet, "made once")

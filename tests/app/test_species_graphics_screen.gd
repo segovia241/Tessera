@@ -41,6 +41,7 @@ func _fixture(file: String) -> String:
 
 
 func _test_tab() -> void:
+	DirAccess.make_dir_recursive_absolute(project_dir.path_join("addons/tessera_pokebw2"))
 	var editor: TEditorScreen = TEditorScreen.new(app, {"name": "Test", "path": project_dir})
 	app.push_screen(editor)
 	await _frames(3)

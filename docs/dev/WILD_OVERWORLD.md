@@ -36,8 +36,11 @@ species' overworld folder (`res://assets/pokemon/overworld/<id>/`, then the modu
 - other states, optional: `fly.png`, `fly_shiny.png`, `fly_female.png`, `fly_female_shiny.png`, and
   the same for `swim` and `dive`.
 
-A state without its own sheet uses the walking one; a species without any uses its menu icon (two
-frames, every direction, at 32 px) until it gets a sheet.
+A state without its own sheet uses the walking one. 1027 species have a walking sheet: the module
+ships "Following Pokémon EX" (Pokémon Essentials) converted to Tessera's sheets at the DS size by
+`tools/pokebw2/import_followers_ex.py` (see the folder's CREDITS.md); the party followers use them
+too. Forms use their base species' sheet. Only a species with no sheet at all (one a game adds) shows
+its menu icon until it gets one.
 
 ## Next blocks
 
