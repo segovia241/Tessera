@@ -3,10 +3,8 @@ extends Control
 ## Shows scenes designed at a fixed base resolution (640x360 by default) in a window of any size:
 ## they render in a `SubViewport` of the base size that is scaled as a whole and centred, with
 ## `letterbox_color` around it. Nothing inside is laid out against the window, so maximizing,
-## fullscreen, another aspect ratio, the HD render mode or running inside the Tessera app never
-## move things out of place. Add the content to `viewport`. When a map is drawn by a
-## `TesseraWorldView` at the same base resolution (the HD render mode, phones), the content takes the
-## world's very rectangle and whole-number scale, so screens and the map line up as one 16:9 picture.
+## fullscreen, another aspect ratio or running inside the Tessera app never move things out of
+## place. Add the content to `viewport`.
 
 enum ScaleMode { INTEGER, FIT }
 
@@ -100,39 +98,10 @@ static func scale_for(window: Vector2, base: Vector2i, mode: ScaleMode) -> float
 func relayout() -> void:
 	if container == null:
 		return
-	var world: Rect2 = _world_rect_here()
-	if world.has_area():
-		content_scale = world.size.x / float(base_size.x)
-		container.scale = Vector2(content_scale, content_scale)
-		container.position = world.position
-	else:
-		content_scale = scale_for(size, base_size, scale_mode)
-		container.scale = Vector2(content_scale, content_scale)
-		container.position = ((size - Vector2(base_size) * content_scale) * 0.5).floor()
-	_world_seen = world
+	content_scale = scale_for(size, base_size, scale_mode)
+	container.scale = Vector2(content_scale, content_scale)
+	container.position = ((size - Vector2(base_size) * content_scale) * 0.5).floor()
 	queue_redraw()
-
-
-var _world_seen: Rect2 = Rect2()
-
-
-## The rectangle the running map's world view draws in, in this control's coordinates; empty when
-## there is none or it draws another base resolution.
-func _world_rect_here() -> Rect2:
-	if not is_inside_tree():
-		return Rect2()
-	var view: TesseraWorldView = TesseraWorldView.active(get_tree())
-	if view == null or view.base_size != base_size or not view.world_rect.has_area():
-		return Rect2()
-	var to_local: Transform2D = (get_viewport().get_final_transform() * get_global_transform_with_canvas()).affine_inverse()
-	var a: Vector2 = to_local * Vector2(view.world_rect.position)
-	var b: Vector2 = to_local * Vector2(view.world_rect.end)
-	return Rect2(a, b - a)
-
-
-func _process(_delta: float) -> void:
-	if is_visible_in_tree() and _world_rect_here() != _world_seen:
-		relayout()
 
 
 ## Where the content is drawn, in this control's coordinates.

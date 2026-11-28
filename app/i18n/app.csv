@@ -28,10 +28,6 @@ APP_CONTROLS_PAGE_BUTTONS,Buttons,Botones
 APP_CONTROLS_PAGE_TOUCH,On-screen,En pantalla
 APP_CONTROLS_PRESS_BUTTON,Press a gamepad button or move a stick for this button. Escape cancels.,Pulsa un botón del mando o mueve un stick para este botón. Escape cancela.
 APP_CONTROLS_PRESS_KEY,Press a key for this button. Escape cancels.,Pulsa una tecla para este botón. Escape cancela.
-APP_CONTROLS_RENDER,In-game menus,Menús del juego
-APP_CONTROLS_RENDER_HD,HD,HD
-APP_CONTROLS_RENDER_HINT,HD draws menus and the on-screen controller at the screen resolution with sharp text; the map stays pixel art. Pixel art draws everything at the game resolution.,"HD dibuja los menús y el mando en pantalla a la resolución de la pantalla, con texto nítido; el mapa sigue en pixel art. Pixel art lo dibuja todo a la resolución del juego."
-APP_CONTROLS_RENDER_PIXEL,Pixel art,Pixel art
 APP_CONTROLS_RESET_TOOLTIP,Back to the default,Volver al valor predeterminado
 APP_CONTROLS_REVERT,Revert,Deshacer cambios
 APP_CONTROLS_SAVE,Save,Guardar

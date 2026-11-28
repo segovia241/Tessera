@@ -31,7 +31,6 @@ script: `camerafree`, `cameramoveto X, Y[, SPEED]` (cells), `cameramovetoxy X, Y
 pixels), `cameramoveby DX, DY[, SPEED]`, `camerawait`, `camerabind ID` (follow a character),
 `camerareturn[ SPEED]` (back to the player), `camerashake POWER, FRAMES`, and pokeemerald's specials
 `SpawnCameraObject` / `RemoveCameraObject`. SPEED is cells per second (3.75, a walking step's). It
-keeps the player's camera's zoom and limits. In the HD render mode `TesseraWorldView` adopts it into
-its viewport like any camera of the map.
+keeps the player's camera's zoom and limits.
 
 `emote ID, EMOTE_X` (Pokémon module) shows a balloon of the emote sheet over a character and waits.

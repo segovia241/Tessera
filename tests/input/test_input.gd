@@ -20,7 +20,6 @@ func run() -> void:
 	_check_template()
 	await _check_touch_pad()
 	await _check_touch_scale()
-	await _check_touch_hd()
 	await _check_touch_global()
 	for t: Translation in _translations:
 		TranslationServer.remove_translation(t)
@@ -502,7 +501,7 @@ func _check_touch_scale() -> void:
 	var corner: Vector2 = Vector2(pad.size)
 	pad.set_size_preset(2)
 	check(is_equal_approx(pad.touch_scale, TesseraTouchPad.SIZE_SCALES[2]), "size preset sets the scale")
-	check(is_equal_approx(pad.button_radius, 11.0), "radii stay as exported")
+	check(is_equal_approx(pad.button_radius, 24.0), "radii stay as exported")
 	var a_large: Vector2 = pad.button_position(TPad.A)
 	check(a_large.distance_to(corner) > a.distance_to(corner) * 1.2, "a large pad sits further from the corner")
 	_touch(0, a_large, true)
@@ -515,97 +514,22 @@ func _check_touch_scale() -> void:
 	await process_frame
 
 
-func _check_touch_hd() -> void:
-	var previous: Vector2i = root.size
-	root.size = Vector2i(1920, 1080)
-	var world: Node2D = Node2D.new()
-	root.add_child(world)
-	var marker: Node2D = Node2D.new()
-	world.add_child(marker)
-	var camera: Camera2D = Camera2D.new()
-	camera.position = Vector2(128, 96)
-	world.add_child(camera)
-	camera.make_current()
-	current_scene = world
-	var view: TesseraWorldView = TesseraWorldView.attach(world)
-	check(view != null, "HD view attaches")
-	if view == null:
-		return
-	view.device_scale_override = 2.0
-	view.base_size = Vector2i(256, 192)
-	view.relayout()
-	await process_frame
-	check(camera.custom_viewport == view.viewport, "cameras draw into the world viewport")
-	var layer: CanvasLayer = CanvasLayer.new()
-	root.add_child(layer)
-	var pad: TesseraTouchPad = TesseraTouchPad.new()
-	pad.show_without_touchscreen = true
-	pad.set_anchors_preset(Control.PRESET_FULL_RECT)
-	layer.add_child(pad)
-	await process_frame
-	await process_frame
-	check_eq(pad.size, Vector2(960, 540), "the HD pad covers the window in dp")
-	check(is_equal_approx(pad.unit(), TesseraTouchPad.HD_UNIT), "HD sizes count in dp")
-	var a: Vector2 = pad.button_position(TPad.A)
-	check(a.x > view.screen_rect().end.x, "in landscape the buttons sit beside the map")
-	var physical: Vector2 = a * 2.0
-	var e: InputEventScreenTouch = InputEventScreenTouch.new()
-	e.index = 0
-	e.position = physical
-	e.pressed = true
-	root.push_input(e)
-	_flush()
-	check(pad.is_held(TPad.A), "a touch at window pixels reaches the HD pad")
-	e = e.duplicate()
-	e.pressed = false
-	root.push_input(e)
-	_flush()
-	check(not pad.is_held(TPad.A), "released at window pixels")
-	check_eq(view.viewport.canvas_transform.origin, Vector2.ZERO, "the camera frames the base resolution")
-	var mouse: InputEventMouseButton = InputEventMouseButton.new()
-	var world_point: Vector2 = Vector2(40, 30)
-	mouse.position = (Vector2(view.world_rect.position) + world_point * view.world_scale) / 2.0
-	var local: InputEventMouseButton = marker.make_input_local(mouse) as InputEventMouseButton
-	check(local.position.is_equal_approx(world_point), "mouse picking maps the window to the map (%s)" % local.position)
-	check(view.world_to_screen(world_point).is_equal_approx(mouse.position), "world_to_screen is the inverse")
-	TesseraWorldView.detach(world)
-	current_scene = null
-	layer.queue_free()
-	world.queue_free()
-	root.size = previous
-	await process_frame
-	check(not is_instance_valid(camera), "cameras freed with the map")
-
-
-func _pad_on_screen(pad: TesseraTouchPad, id: int) -> Vector2:
-	return root.get_final_transform() * pad.get_global_transform_with_canvas() * pad.button_position(id)
-
-
 func _check_touch_global() -> void:
 	var layer: TesseraTouchLayer = (load(TTouchControls.SCENE) as PackedScene).instantiate() as TesseraTouchLayer
 	root.add_child(layer)
 	await process_frame
 	var pad: TesseraTouchPad = layer.pad
-	var saved_mode: Window.ContentScaleMode = root.content_scale_mode
-	var saved_size: Vector2i = root.content_scale_size
-	var a_before: Vector2 = _pad_on_screen(pad, TPad.A)
-	var up_before: Vector2 = _pad_on_screen(pad, TPad.DPAD_UP)
-	var unit_before: float = pad.unit()
-	var window_before: Transform2D = root.get_final_transform()
-	check(a_before != Vector2.INF and up_before != Vector2.INF, "global pad: laid out from its scene")
-	_touch(5, pad.get_global_transform_with_canvas() * pad.button_position(TPad.DPAD_RIGHT), true)
+	check(pad.global and is_equal_approx(pad.unit(), pad.touch_scale), "global pad: sized in game pixels")
+	check_eq(pad.size, root.get_visible_rect().size, "global pad: anchored to the whole game picture")
+	var right: Vector2 = pad.button_position(TPad.DPAD_RIGHT)
+	check(right != Vector2.INF and right.x < root.get_visible_rect().size.x * 0.5, "global pad: the d-pad on the left")
+	_touch(5, right, true)
 	check(pad.is_held(TPad.DPAD_RIGHT), "global pad: a touch holds right")
-	root.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
-	root.content_scale_size = Vector2i(maxi(1, root.size.x / 3), maxi(1, root.size.y / 3))
+	root.size_changed.emit()
 	await process_frame
-	await process_frame
-	check(not root.get_final_transform().is_equal_approx(window_before), "global pad: the window really scales (%s)" % root.get_final_transform().get_scale())
-	check(_pad_on_screen(pad, TPad.A).is_equal_approx(a_before) and _pad_on_screen(pad, TPad.DPAD_UP).is_equal_approx(up_before), "global pad: the window's scaling does not move it")
-	check(is_equal_approx(pad.unit(), unit_before), "global pad: nor resize it")
-	check(pad.is_held(TPad.DPAD_RIGHT), "global pad: a held direction stays held through it")
-	_touch(5, pad.get_global_transform_with_canvas() * pad.button_position(TPad.DPAD_RIGHT), false)
+	check(pad.is_held(TPad.DPAD_RIGHT), "global pad: a resize that changes nothing keeps it held")
+	check(pad.button_position(TPad.DPAD_RIGHT).is_equal_approx(right), "global pad: and in its place")
+	_touch(5, right, false)
 	check(not pad.is_held(TPad.DPAD_RIGHT), "global pad: lifting the finger releases it")
-	root.content_scale_mode = saved_mode
-	root.content_scale_size = saved_size
 	layer.queue_free()
 	await process_frame

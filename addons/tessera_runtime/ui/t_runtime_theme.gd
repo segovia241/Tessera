@@ -55,7 +55,7 @@ static func configured_window_size() -> Vector2:
 static func physical_size(viewport: Viewport) -> Vector2:
 	var logical: Vector2 = viewport.get_visible_rect().size
 	var window: Window = viewport.get_window()
-	if DisplayServer.get_name() == "headless" and not TesseraWorldView.is_hd(viewport):
+	if DisplayServer.get_name() == "headless":
 		return configured_window_size()
 	return Vector2(window.size) if window != null else logical
 
@@ -69,9 +69,7 @@ static func stretch_of(viewport: Viewport) -> float:
 
 
 static func dp_of(viewport: Viewport) -> float:
-	var view: TesseraWorldView = TesseraWorldView.active(viewport.get_tree()) if viewport.is_inside_tree() else null
-	var device: float = view.device_scale() if view != null and TesseraWorldView.is_hd(viewport) else device_scale()
-	return device / stretch_of(viewport)
+	return device_scale() / stretch_of(viewport)
 
 
 static func for_viewport(viewport: Viewport, min_font_size: int = 8) -> TRuntimeTheme:

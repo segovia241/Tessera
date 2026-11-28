@@ -10,7 +10,7 @@ player's options, audio buses, and how the systems find each other. Code:
 Every game screen is designed at one base resolution, 640x360 (`tessera/ui/screen_size`), and shown
 through `TesseraScreenHost`: the content renders in a `SubViewport` of the base size, scaled as a
 whole and centred, black around it. Nothing inside is anchored to the window, so a maximized
-window, fullscreen, another aspect ratio, the HD render mode (where the root window is in dp) and
+window, fullscreen, another aspect ratio and
 the Tessera app (a 1280x720 `canvas_items` project) all show the same picture.
 
 - `ScaleMode.INTEGER` (default): whole-number scales, square equal pixels; below 1x it fits.

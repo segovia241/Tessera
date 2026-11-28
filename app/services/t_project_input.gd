@@ -13,7 +13,8 @@ const SETTINGS_SECTION: String = "tessera"
 const GAME_ACTION_PREFIX: String = "input/game_actions/"
 const TOUCH_VISIBLE_KEY: String = "input/touch/visible_buttons"
 const LAYOUT_KEY: String = "input/joypad_layout"
-const RENDER_MODE_KEY: String = "ui/render_mode"
+## Where projects made before the render modes were removed chose one; saving drops it.
+const OLD_RENDER_MODE_KEY: String = "ui/render_mode"
 const LAYOUT_NAMES: PackedStringArray = ["NINTENDO", "POSITIONAL_XBOX"]
 const SLOTS: int = 2
 
@@ -22,7 +23,6 @@ var last_error: String = ""
 var game_actions: Dictionary[StringName, PackedInt32Array] = {}
 var touch_visible: PackedInt32Array = PackedInt32Array()
 var joypad_layout: int = TInputBindings.NINTENDO
-var render_mode: String = TesseraWorldView.HD
 
 static var _builtin: TInputBindings
 
@@ -75,7 +75,6 @@ func load_project(path: String) -> Error:
 		var value: Variant = _cfg.get_value(SETTINGS_SECTION, TOUCH_VISIBLE_KEY)
 		touch_visible = ids_of_mask(int(value)) if value is int else TGameInput.parse_buttons(value)
 	joypad_layout = parse_layout(_cfg.get_value(SETTINGS_SECTION, LAYOUT_KEY, LAYOUT_NAMES[TInputBindings.NINTENDO]))
-	render_mode = parse_render_mode(_cfg.get_value(SETTINGS_SECTION, RENDER_MODE_KEY, TesseraWorldView.HD))
 	return OK
 
 
@@ -86,17 +85,8 @@ static func parse_layout(value: Variant) -> int:
 	return i if i >= 0 else TInputBindings.NINTENDO
 
 
-static func parse_render_mode(value: Variant) -> String:
-	var text: String = str(value).strip_edges().to_lower()
-	return text if TesseraWorldView.MODES.has(text) else TesseraWorldView.HD
-
-
 func set_joypad_layout(value: int) -> void:
 	joypad_layout = clampi(value, TInputBindings.NINTENDO, TInputBindings.POSITIONAL_XBOX)
-
-
-func set_render_mode(value: String) -> void:
-	render_mode = parse_render_mode(value)
 
 
 static func default_events(id: int, kind: int) -> Array[InputEvent]:
@@ -305,7 +295,8 @@ func save() -> Error:
 		_cfg.set_value(SETTINGS_SECTION, GAME_ACTION_PREFIX + String(action), _names_of(game_actions[action]))
 	_cfg.set_value(SETTINGS_SECTION, TOUCH_VISIBLE_KEY, mask_of(touch_visible))
 	_cfg.set_value(SETTINGS_SECTION, LAYOUT_KEY, LAYOUT_NAMES[joypad_layout])
-	_cfg.set_value(SETTINGS_SECTION, RENDER_MODE_KEY, render_mode)
+	if _cfg.has_section_key(SETTINGS_SECTION, OLD_RENDER_MODE_KEY):
+		_cfg.erase_section_key(SETTINGS_SECTION, OLD_RENDER_MODE_KEY)
 	var target: String = file_of(project_path)
 	var temp: String = target + TEMP_SUFFIX
 	var err: Error = _cfg.save(temp)

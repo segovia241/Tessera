@@ -56,7 +56,7 @@ Godot editor.
 | `addons/tessera_runtime/nodes/` | Scene nodes that wrap the core: `TesseraMap`, `TesseraActor`, `TesseraPlayer`, `TesseraNetwork` | yes |
 | `addons/tessera_runtime/screens/` | Game screens: `TGameScreen`, `TGameScreens` (stack and scene registry), `TGameBoot`, `TStartMenu`; one folder per screen | yes |
 | `addons/tessera_runtime/settings/`, `audio/` | The player's options (`TSettings`) and the audio buses (`TAudio`) | yes |
-| `addons/tessera_runtime/ui/` | In-game UI built from plain controls: runtime theme (`TRuntimeTheme`), HD render mode (`TesseraWorldView`), `TesseraMultiplayerMenu`, `TesseraNameTags`, `TesseraControlsMenu` and its `TControllerDiagram` | yes |
+| `addons/tessera_runtime/ui/` | In-game UI built from plain controls: runtime theme (`TRuntimeTheme`), `TesseraMultiplayerMenu`, `TesseraNameTags`, `TesseraControlsMenu` and its `TControllerDiagram` | yes |
 | `addons/tessera_ui/` | UI component library and theme of the app (`components/`, `theme/`, `icons/`, `fonts/`, `t_ui.gd`) | no |
 | `app/` | The Tessera application: project manager and editor shell | no |
 | `app/screens/t_project_controls_screen.gd`, `app/services/t_project_input.gd` | Project controls page: default bindings, game actions and on-screen buttons written to the game's `project.godot` | no |
@@ -290,13 +290,13 @@ Every device feeds one fixed virtual controller; games read game actions, never 
   `set_size_preset(index)`, `scale_for_size(index)`); `visible_buttons` defaults to the project
   setting `tessera/input/touch/visible_buttons` (`project_buttons()`, bit mask or button list). Details: `docs/dev/CORE.md` (Input), player guide `docs/user/CONTROLS.md`.
 
-### Render mode (`ui/tessera_world_view.gd`)
-Project setting `tessera/ui/render_mode` = `"hd"` (default) or `"pixel"`
-(`TesseraWorldView.SETTING`, `HD`, `PIXEL`, `render_mode()`). In HD the current scene's
-`TesseraMap` calls `TesseraWorldView.attach(map)` / `detach(map)`: the map renders in a SubViewport of
-the base size at a whole-number scale and the root window runs in dp for the runtime UI.
-`TesseraWorldView.is_hd(node)` tells runtime UI which mode it is drawing in; `active(tree)` returns
-the view. Map scenes need no changes. Details: `docs/dev/UI.md` (Render modes).
+### Display
+Godot's own stretch draws the game: `display/window/size/viewport_*` (640x360 in the template),
+`window/stretch/mode="viewport"`, `aspect="keep"`, `scale_mode="integer"` and, on phones and tablets,
+`window/stretch/scale_mode.mobile="fractional"` (fills the screen's height). Maps, screens, messages
+and the touch pad are one picture at the base resolution; Tessera never changes the stretch at run
+time. The touch pad is the autoload `TesseraTouchControls` (`input/touch_controls.tscn`,
+`TesseraTouchLayer`), sized in game pixels.
 
 ### `TLocale` (`i18n/t_locale.gd`)
 Static, no signals. `available() -> PackedStringArray` (languages of the loaded translations, i.e.

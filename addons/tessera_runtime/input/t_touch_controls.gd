@@ -1,9 +1,9 @@
 class_name TTouchControls
 extends RefCounted
 ## The game's one on-screen controller (a `TesseraTouchPad`), kept for the whole run: the global scene
-## touch_controls.tscn (`TesseraTouchLayer`), a layer above the screens and the travel fade that draws
-## in the screen's own pixels, so it never moves or changes size. New projects have it as the autoload
-## `TesseraTouchControls`; in older ones the first map or screen adds it.
+## touch_controls.tscn (`TesseraTouchLayer`), a layer above the screens and the travel fade with the
+## pad anchored to the game picture. New projects have it as the autoload `TesseraTouchControls`; in
+## older ones the first map or screen adds it.
 ## Being one for the whole game, a finger held on it keeps the player walking from map to map and it
 ## is there on every screen (menus, battles, messages). Maps start it (`TesseraMap`); a pad placed in
 ## a map scene (older projects) hands over to it. On a touch screen it is always shown; elsewhere only

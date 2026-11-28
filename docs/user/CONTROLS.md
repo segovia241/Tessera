@@ -178,18 +178,14 @@ In the editor, the **Controls** button (gamepad icon) in the top bar opens the p
 - **Game actions**: which controller buttons trigger each game action (up to two).
 - **Buttons**, Gamepad tab: the **Gamepad layout** players start with, Nintendo or Xbox-style
   (`tessera/input/joypad_layout`).
-- **On-screen**: **In-game menus**, HD or Pixel art (`tessera/ui/render_mode`, see below), and which
-  buttons the on-screen controller shows by default (`tessera/input/touch/visible_buttons`, a bit
+- **On-screen**: which buttons the on-screen controller shows by default (`tessera/input/touch/visible_buttons`, a bit
   mask like the pad's **Visible Buttons**).
 
-### HD or pixel-art menus
+### How the game is drawn
 
-With **HD** (the default) the map still renders pixel-perfect at the game's resolution, scaled by a
-whole number with no blur, while the settings and multiplayer menus and the touch pad use the full
-screen resolution with sharp text and room for longer languages. On phones the touch pad sits in the
-space beside (landscape) or below (portrait) the map. Your own CanvasLayer HUDs also draw at screen
-resolution in HD, so size them with anchors. **Pixel art** draws everything, menus included, at the
-game's resolution, like a classic handheld. Nothing in your maps needs to change either way.
+The whole game, map, menus and the on-screen controller, is drawn at its own resolution (640x360) and
+Godot scales it up, like a classic handheld: by a whole number on a computer, filling the screen's
+height on phones. Screens of another shape get black bars at the sides.
 
 **Save** checks that no input is used by two buttons, then writes the `pad_*` actions of
 `project.godot`'s `[input]` section and the `tessera/input/...` settings. Everything else in the file

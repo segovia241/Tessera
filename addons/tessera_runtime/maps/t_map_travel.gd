@@ -84,7 +84,6 @@ static func switch_now(from: Node, packed: PackedScene, p_ready: Node = null) ->
 		if next is TesseraMap and stream != null and stream.has_view(packed.resource_path):
 			TMapStream.strip(next as TesseraMap)
 	switching = true
-	TesseraWorldView.begin_hand_over(tree)
 	tree.root.remove_child(old)
 	tree.root.add_child(next)
 	tree.current_scene = next

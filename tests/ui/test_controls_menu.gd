@@ -52,7 +52,6 @@ func run() -> void:
 	_check_tabs_and_diagram(menu)
 	await _check_screen_sizes(menu)
 	menu.close()
-	await _check_hd(map, menu)
 	map.queue_free()
 	sniffer.queue_free()
 	await process_frame
@@ -336,52 +335,6 @@ func _check_language(menu: TesseraControlsMenu) -> void:
 	TLocale.set_locale("en")
 	menu.retranslate()
 	check_eq(menu.close_button.text, "Close", "back to English")
-
-
-func _check_hd(map: TesseraMap, menu: TesseraControlsMenu) -> void:
-	var previous_size: Vector2i = root.size
-	root.size = Vector2i(1920, 1080)
-	current_scene = map
-	var view: TesseraWorldView = TesseraWorldView.attach(map)
-	check(view != null, "HD view attaches to the current map")
-	if view == null:
-		return
-	view.device_scale_override = 2.0
-	view.base_size = Vector2i(256, 192)
-	view.relayout()
-	await process_frame
-	await process_frame
-	check_eq(view.viewport.size, Vector2i(256, 192), "the world keeps its base resolution")
-	check_eq(view.world_scale, 5, "the world scales by a whole number")
-	check_eq(view.world_rect, Rect2i(320, 60, 1280, 960), "the world is centered in landscape")
-	check_eq(root.get_visible_rect().size, Vector2(960, 540), "the UI root is the window in dp")
-	check(TesseraWorldView.is_hd(menu), "menus know they are HD")
-	check(is_equal_approx(menu.metrics.dp, 1.0), "HD menus are sized in dp (%f)" % menu.metrics.dp)
-	check_eq(menu.metrics.font_size, 16, "HD text is 16 dp")
-	check_eq(menu.root_control.size, Vector2(960, 540), "the menu covers the whole window")
-	menu.open()
-	await process_frame
-	await process_frame
-	var screen: Rect2 = Rect2(Vector2.ZERO, root.get_visible_rect().size)
-	var issues: PackedStringArray = TUiFit.problems(menu.overlay, screen)
-	check(issues.is_empty(), "HD: nothing cut or outside: %s" % "; ".join(issues))
-	for b: Button in [menu.close_button, menu.slot_buttons[0], menu.tab_buttons[0]]:
-		check(b.size.y >= 48.0, "HD: touch target is 48 dp")
-	menu.close()
-	root.size = Vector2i(1080, 1920)
-	await process_frame
-	check_eq(view.world_scale, 4, "portrait scale")
-	check_eq(view.world_rect.position.y, 0, "portrait keeps the world at the top")
-	ProjectSettings.set_setting(TesseraWorldView.SETTING, TesseraWorldView.PIXEL)
-	check(not TesseraWorldView.can_attach(map), "pixel mode never attaches")
-	ProjectSettings.set_setting(TesseraWorldView.SETTING, null)
-	TesseraWorldView.detach(map)
-	await process_frame
-	check(TesseraWorldView.active(self) == null, "detach removes the view")
-	check(not TesseraWorldView.is_hd(menu), "menus are back in pixel mode")
-	check_eq(map.visibility_layer, 1, "the map's visibility layer is restored")
-	current_scene = null
-	root.size = previous_size
 
 
 func _check_tabs_and_diagram(menu: TesseraControlsMenu) -> void:

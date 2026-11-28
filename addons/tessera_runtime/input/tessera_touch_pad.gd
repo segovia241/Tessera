@@ -2,11 +2,9 @@ class_name TesseraTouchPad
 extends Control
 ## On-screen Switch-style controller for touch screens. Each control presses the same pad_* input
 ## actions as the keyboard and gamepads (TPad), so the game cannot tell them apart. Place it in a
-## CanvasLayer with full-rect anchors; it keeps clear of the screen's safe area in both orientations.
-## With HD menus (tessera/ui/render_mode "hd") it covers the whole window and its sizes count in
-## density-independent pixels of the screen times HD_UNIT, whatever the window's scaling (the title
-## and the map scale the window differently: the pad keeps its size and place); in pixel mode they
-## count in pixels of the game.
+## CanvasLayer with full-rect anchors; it keeps clear of the screen's safe area. Its sizes count in
+## pixels of the game (640x360 in the templates): it is part of the game's picture, scaled with it by
+## Godot's stretch settings, so it always lines up with what is drawn and touched.
 
 const GROUP: StringName = &"tessera_touch_pad"
 const DEFAULT_BUTTONS: int = (1 << TPad.A) | (1 << TPad.B) | (1 << TPad.X) | (1 << TPad.PLUS) \
@@ -15,7 +13,6 @@ const DEFAULT_BUTTONS: int = (1 << TPad.A) | (1 << TPad.B) | (1 << TPad.X) | (1 
 
 const VISIBLE_SETTING: String = "tessera/input/touch/visible_buttons"
 const SIZE_SCALES: PackedFloat32Array = [0.75, 1.0, 1.35]
-const HD_UNIT: float = 2.0
 const MIN_TOUCH_DP: float = 48.0
 
 const _BUTTON: int = 0
@@ -23,8 +20,7 @@ const _DPAD: int = 1
 const _STICK: int = 2
 const _STRENGTH_STEP: float = 1.0 / 32.0
 
-## The game's own pad (`TTouchControls`): it lives in the screen's pixels (`TesseraTouchLayer`), laid
-## out once from the physical screen, and only a new screen size or safe area lays it out again. A pad that is not, placed in a map scene (older projects),
+## The game's own pad (`TTouchControls`). A pad that is not, placed in a map scene (older projects),
 ## hands over to it on a touch screen: it leaves, so the one pad of the game is the one shown.
 var global: bool = false
 ## Show the pad even without a touch screen (for testing on desktop).
@@ -43,18 +39,18 @@ var global: bool = false
 	set(value):
 		touch_scale = clampf(value, 0.25, 4.0)
 		_relayout()
-## Radius of the d-pad, before touch_scale.
-@export var pad_radius: float = 26.0
-## Radius of each stick, before touch_scale.
-@export var stick_radius: float = 22.0
-## Radius of the face and shoulder buttons, before touch_scale.
-@export var button_radius: float = 11.0
-## Radius of +, − and the stick clicks, before touch_scale.
-@export var small_button_radius: float = 7.0
-## Distance from the edges of the safe area, before touch_scale.
-@export var margin: float = 8.0
-## Space between controls, before touch_scale.
-@export var spacing: float = 4.0
+## Radius of the d-pad in game pixels, before touch_scale.
+@export var pad_radius: float = 56.0
+## Radius of each stick in game pixels, before touch_scale.
+@export var stick_radius: float = 48.0
+## Radius of the face and shoulder buttons in game pixels, before touch_scale.
+@export var button_radius: float = 24.0
+## Radius of +, − and the stick clicks in game pixels, before touch_scale.
+@export var small_button_radius: float = 15.0
+## Distance from the edges of the safe area in game pixels, before touch_scale.
+@export var margin: float = 14.0
+## Space between controls in game pixels, before touch_scale.
+@export var spacing: float = 8.0
 ## Opacity of the controls at rest; held controls draw twice as opaque.
 @export_range(0.0, 1.0) var opacity: float = 0.25
 
@@ -96,13 +92,9 @@ func set_size_preset(index: int) -> void:
 	touch_scale = scale_for_size(index)
 
 
+## Game pixels per unit of the radii above: the size the player picked.
 func unit() -> float:
-	if global:
-		return touch_scale * HD_UNIT * TRuntimeTheme.device_scale()
-	if TesseraWorldView.render_mode() != "hd" and not OS.has_feature("mobile"):
-		return touch_scale
-	var dp: float = TRuntimeTheme.dp_of(get_viewport()) if is_inside_tree() else 1.0
-	return touch_scale * HD_UNIT * dp
+	return touch_scale
 
 
 func _ready() -> void:
@@ -301,29 +293,7 @@ func _direction_vector(i: int) -> Vector2:
 	return Vector2.RIGHT
 
 
-## The game's pad: the physical screen (the window on a desktop) within the safe area and the game's
-## picture (a 16:9 game draws nothing outside it), in window pixels, which is this pad's local space.
-func _screen_area() -> Rect2:
-	var window_pos: Vector2 = Vector2(DisplayServer.window_get_position())
-	var bounds: Rect2 = Rect2(Vector2.ZERO, size)
-	if OS.has_feature("mobile"):
-		bounds = Rect2(-window_pos, Vector2(DisplayServer.screen_get_size()))
-	var root: Window = get_tree().root
-	var picture: Rect2 = root.get_final_transform() * root.get_visible_rect()
-	if bounds.intersection(picture).has_area():
-		bounds = bounds.intersection(picture)
-	var safe: Rect2 = Rect2(DisplayServer.get_display_safe_area())
-	if safe.has_area():
-		safe.position -= window_pos
-		var clipped: Rect2 = bounds.intersection(safe)
-		if clipped.has_area():
-			return clipped
-	return bounds
-
-
 func _safe_rect() -> Rect2:
-	if global:
-		return _screen_area()
 	var rect: Rect2 = Rect2(Vector2.ZERO, size)
 	if not is_inside_tree():
 		return rect
@@ -341,11 +311,10 @@ func _safe_rect() -> Rect2:
 
 
 func _relayout() -> void:
-	if global and is_inside_tree():
-		var key: Array = [_screen_area(), unit(), visible_buttons]
-		if key == _laid_out_for:
-			return
-		_laid_out_for = key
+	var key: Array = [size, _safe_rect(), unit(), visible_buttons]
+	if key == _laid_out_for:
+		return
+	_laid_out_for = key
 	release_all()
 	_kind.clear()
 	_first.clear()
@@ -355,8 +324,7 @@ func _relayout() -> void:
 		_sync_state()
 		return
 	var u: float = unit()
-	var dp: float = TRuntimeTheme.device_scale() if global else (TRuntimeTheme.dp_of(get_viewport()) if is_inside_tree() else 0.0)
-	_min_hit = MIN_TOUCH_DP * 0.5 * dp
+	_min_hit = MIN_TOUCH_DP * 0.5 * TRuntimeTheme.dp_of(get_viewport()) if is_inside_tree() else 0.0
 	var area: Rect2 = _safe_rect().grow(-margin * u)
 	var gap: float = spacing * u
 	var br: float = button_radius * u
@@ -428,8 +396,6 @@ func _relayout() -> void:
 
 
 func _add(kind: int, first: int, center: Vector2, radius: float) -> void:
-	if global:
-		center = center.round()
 	_kind.append(kind)
 	_first.append(first)
 	_center.append(center)

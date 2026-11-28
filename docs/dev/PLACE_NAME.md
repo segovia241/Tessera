@@ -105,7 +105,7 @@ open, and B2W2 lets the player walk while the place name shows; the screen stack
 screens to be closed by someone. So the banners go on their own `CanvasLayer`s under the root
 (`TesseraOverlay50` for the place name, `TesseraOverlay110` for the season), each with a
 see-through `TesseraScreenHost`: the same 640x360 design size and the same scaling as screens, so
-they line up with the map in any window, in the HD render mode and inside the Tessera app. The
+they line up with the map in any window and inside the Tessera app. The
 host, its container and the banner scenes ignore the mouse and the host's viewport has
 `gui_disable_input`, so taps reach the touch pad and the map. The place name layer (50) is under
 the screens (60) and the travel fade (100); the season layer (110) is over the fade, because the

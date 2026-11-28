@@ -192,8 +192,8 @@ Save. Back with unsaved changes asks first.
 `TProjectInput` reads the game's `project.godot` with `ConfigFile`: the `pad_*` entries of `[input]`
 (missing ones fall back to the built-in `TInputBindings` defaults), `tessera/input/game_actions/*`
 (defaults from `TGameInput.default_buttons`), `tessera/input/touch/visible_buttons`,
-`tessera/input/joypad_layout` (`joypad_layout`, saved as `"NINTENDO"` / `"POSITIONAL_XBOX"`) and
-`tessera/ui/render_mode` (`render_mode`, `"hd"` or `"pixel"`). It keeps
+`tessera/input/joypad_layout` (`joypad_layout`, saved as `"NINTENDO"` / `"POSITIONAL_XBOX"`); saving
+drops the `tessera/ui/render_mode` of projects made before the render modes were removed. It keeps
 events of other kinds and each deadzone. `validate()` rejects an input used by two buttons, a wrong
 kind, unknown buttons and invalid action names. `save()` writes `project.godot.tessera_tmp`, parses it
 back and renames it over the original, so the app never calls `ProjectSettings.save()`; actions are
@@ -249,52 +249,21 @@ touch target tall.
 
 | Path | Class | Purpose |
 |---|---|---|
-| `ui/tessera_world_view.gd` | `TesseraWorldView` | HD render mode: the map in a base-resolution `SubViewport`, the window in dp (see Render modes) |
 | `ui/t_runtime_theme.gd` | `TRuntimeTheme` | Metrics and `Theme` for in-game menus; variations `MenuTitle`, `MenuSection`, `MenuHint`, `MenuError` (Label), `MenuPrimaryButton`, `MenuDangerButton` (Button) |
 | `ui/tessera_multiplayer_menu.gd` | `TesseraMultiplayerMenu` | `CanvasLayer` (layer 20) with the host / join menu over a `TesseraNetwork` |
 | `ui/tessera_name_tags.gd` | `TesseraNameTags` | Name labels above player characters |
 | `ui/tessera_controls_menu.gd` | `TesseraControlsMenu` | `CanvasLayer` (layer 21), the in-game settings: rebind keys and gamepad inputs, language, on-screen controls |
 | `ui/t_controller_diagram.gd` | `TControllerDiagram` | Switch-style controller drawn with `_draw`; highlights a button, reports taps |
 
-### Render modes
+### Display
 
-Each game picks how its in-game UI is drawn with the project setting `tessera/ui/render_mode`
-(`"hd"` by default, or `"pixel"`; the app's Controls page edits it).
-
-- **Pixel**: the project's own stretch (`viewport` mode, 640x360 in the template, integer scale)
-  draws everything, menus included, at the base resolution. Menus use `min_font_size` (8) and every
-  text either wraps or ends in an ellipsis, so nothing is cut; the diagram drops labels too small to
-  read. No pixel font ships yet (none under OFL was available); the theme's default font is used.
-- **HD**: when the current scene's `TesseraMap` is ready it calls `TesseraWorldView.attach(map)`
-  (deferred, before the first frame is drawn). The view, an internal child of the root window:
-  - switches the root window to `canvas_items` stretch, `expand` aspect, `content_scale_size` =
-    window / device scale, so the window's own canvas is the screen in dp;
-  - renders the map in a `SubViewport` of the base size (`display/window/size/viewport_*`) that
-    shares the root's `World2D`, with the project's nearest filter and 2D snapping, and shows its
-    texture in a `TextureRect` on a `CanvasLayer` (layer -128) whose transform cancels the stretch,
-    so the map lands on whole window pixels: scale `floor(min(window / base))`, centered in
-    landscape, at the top (below the safe area) in portrait, black around it;
-  - sets the map's `visibility_layer` to `WORLD_LAYER` (bit 20) and removes that bit from the root's
-    `canvas_cull_mask`, so the window does not draw the world a second time;
-  - points every `Camera2D` under the map (now and when added) at the SubViewport with
-    `custom_viewport`, so cameras frame the base resolution exactly as before;
-  - keeps the root's `canvas_transform` equal to display transform x world camera transform (one
-    `Transform2D` compare per frame, no allocation), so `get_global_mouse_position`,
-    `make_input_local` and physics picking still map window coordinates to the map.
-
-  Nothing moves in the scene tree: the map, its CanvasLayers, input order and focus stay as they
-  were, so existing map scenes work unchanged. Every `CanvasLayer` draws in the window, in dp:
-  the runtime menus, the touch pad and the game's own HUD layers (build those with anchors and dp
-  sizes, or pick pixel mode). Name tags stay in the world (labels under each actor, drawn with the
-  map at the base resolution, so they cost nothing per frame). `TesseraMap` leaving the tree calls
-  `detach`, which restores the root's settings. Only the current scene in the root viewport attaches;
-  maps inside SubViewports, in tests or in the editor never do. Trade-offs: one extra render target
-  of the base size; game HUDs designed for 256x192 must be adapted to dp; shaders reading
-  `SCREEN_TEXTURE` in the world see the base-resolution buffer, as in pixel mode.
-
-`TesseraWorldView`: `render_mode()`, `active(tree)`, `is_hd(node)`, `can_attach(map)`, `attach(map)`,
-`detach(map)`, `relayout()`, `world_to_screen(point)`, `screen_rect()`, fields `viewport`,
-`base_size`, `world_scale`, `world_rect` (window pixels), `device_scale_override` (tests).
+Godot's own stretch draws everything, the runtime only reads it: the project's base resolution
+(640x360 in the template), `viewport` mode, `keep` aspect, whole-number scale on desktops and
+`scale_mode.mobile="fractional"` on phones and tablets, so the 16:9 picture fills the screen's
+height. Maps, game screens, messages, runtime menus and the touch pad all draw in that one picture,
+at the base resolution: menus use `min_font_size` (8) and every text either wraps or ends in an
+ellipsis, so nothing is cut. The touch pad (`TesseraTouchControls` autoload) counts in game pixels
+and sits in the picture's bottom corners, inside the safe area.
 
 ### Sizing
 
@@ -396,9 +365,9 @@ Test: `tests/run.sh test_multiplayer_menu` (two maps hosting and joining over EN
 ### TesseraTouchPad sizes
 
 Lengths (`pad_radius`, `stick_radius`, `button_radius`, `small_button_radius`, `margin`, `spacing`)
-are multiplied by `unit() = touch_scale x (HD_UNIT (2) in HD, 1 in pixel mode)`: canvas pixels of the
-game in pixel mode, dp in HD, where the pad covers the whole window (on a wide phone the controls sit
-beside the map). `touch_scale` is a float (0.75 / 1 / 1.35 for S / M / L, `set_size_preset(index)`);
+are multiplied by `unit() = touch_scale`, in pixels of the game (defaults: d-pad 56, stick 48,
+buttons 24, small buttons 15, margin 14, spacing 8): the pad is part of the game's picture and
+Godot's stretch scales it with everything else. `touch_scale` is a float (0.75 / 1 / 1.35 for S / M / L, `set_size_preset(index)`);
 the hit area of every control is at least 48 dp across. `visible_buttons` starts from the project
 setting `tessera/input/touch/visible_buttons` (bit mask or list of buttons) when it exists, read in
 `_init`, so a value saved in the scene still wins.

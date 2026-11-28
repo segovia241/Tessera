@@ -77,25 +77,12 @@ func _ready() -> void:
 	TGameBoot.ensure()
 	TTouchControls.ensure(get_tree())
 	build()
-	_ready_view()
 
 
 func _exit_tree() -> void:
 	if not Engine.is_editor_hint():
-		TesseraWorldView.detach(self)
 		if neighbors != null and not TMapTravel.switching:
 			TMapStream.clear(get_tree())
-
-
-func _attach_world_view() -> void:
-	TesseraWorldView.attach(self)
-
-
-func _ready_view() -> void:
-	if TesseraWorldView.is_handing_over(get_tree()):
-		TesseraWorldView.take_over(self)
-	else:
-		_attach_world_view.call_deferred()
 
 
 func build() -> void:

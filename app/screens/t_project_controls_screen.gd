@@ -8,7 +8,6 @@ extends TScreen
 const PAGE_NAMES: PackedStringArray = ["APP_CONTROLS_PAGE_BUTTONS", "APP_CONTROLS_PAGE_ACTIONS", "APP_CONTROLS_PAGE_TOUCH"]
 const KIND_NAMES: PackedStringArray = ["APP_CONTROLS_KEYBOARD", "APP_CONTROLS_GAMEPAD"]
 const LAYOUT_NAMES: PackedStringArray = ["APP_CONTROLS_LAYOUT_NINTENDO", "APP_CONTROLS_LAYOUT_XBOX"]
-const RENDER_MODE_NAMES: PackedStringArray = ["APP_CONTROLS_RENDER_HD", "APP_CONTROLS_RENDER_PIXEL"]
 const SLOT_WIDTH: int = 120
 const ROW_STACK_BELOW: int = 520
 const AXIS_THRESHOLD: float = 0.6
@@ -20,7 +19,6 @@ var app_bar: TAppBar
 var page_tabs: TSegmented
 var kind_tabs: TSegmented
 var layout_tabs: TSegmented
-var render_tabs: TSegmented
 var layout_box: VBoxContainer
 var slot_buttons: Array[Button] = []
 var reset_buttons: Array[TIconButton] = []
@@ -161,12 +159,6 @@ func _build_actions_page(body: VBoxContainer) -> Control:
 func _build_touch_page(body: VBoxContainer) -> Control:
 	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_M)
 	body.add_child(box)
-	box.add_child(TUi.label("APP_CONTROLS_RENDER", TTokens.BODY_STRONG))
-	box.add_child(TUi.wrapped_label("APP_CONTROLS_RENDER_HINT", TTokens.SECONDARY_TEXT))
-	render_tabs = TSegmented.new()
-	render_tabs.options = RENDER_MODE_NAMES
-	render_tabs.selected_changed.connect(func(i: int) -> void: set_render_mode(TesseraWorldView.MODES[i]))
-	box.add_child(render_tabs)
 	box.add_child(TUi.label("APP_CONTROLS_TOUCH_BUTTONS", TTokens.BODY_STRONG))
 	box.add_child(TUi.wrapped_label("APP_CONTROLS_TOUCH_HINT", TTokens.SECONDARY_TEXT))
 	var card: TCard = TCard.new()
@@ -237,7 +229,6 @@ func refresh() -> void:
 			picker.select(ids[s] + 1 if s < ids.size() else 0)
 	layout_box.visible = k == TInputBindings.JOYPAD
 	layout_tabs.selected = input.joypad_layout
-	render_tabs.selected = maxi(0, TesseraWorldView.MODES.find(input.render_mode))
 	save_button.disabled = not dirty or not loaded
 	revert_button.disabled = not dirty
 
@@ -306,13 +297,6 @@ func set_joypad_layout(value: int) -> void:
 	if not input.is_loaded() or input.joypad_layout == value:
 		return
 	input.set_joypad_layout(value)
-	_mark_dirty()
-
-
-func set_render_mode(value: String) -> void:
-	if not input.is_loaded() or input.render_mode == value:
-		return
-	input.set_render_mode(value)
 	_mark_dirty()
 
 

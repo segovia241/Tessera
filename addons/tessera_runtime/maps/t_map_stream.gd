@@ -69,7 +69,6 @@ func _exit_tree() -> void:
 
 
 func _ready() -> void:
-	visibility_layer = TesseraWorldView.WORLD_LAYER
 	set_process(false)
 
 
@@ -112,13 +111,11 @@ func adopt(path: String, layers: Array[TileMapLayer], cells: Vector2i, tile: int
 	var holder: Node2D = Node2D.new()
 	holder.name = path.get_file().get_basename()
 	holder.position = Vector2(cells * tile)
-	holder.visibility_layer = TesseraWorldView.WORLD_LAYER
 	add_child(holder)
 	_views[path] = holder
 	_touch(path)
 	for layer: TileMapLayer in layers:
 		layer.position = Vector2.ZERO
-		layer.visibility_layer = TesseraWorldView.WORLD_LAYER
 		if now:
 			holder.add_child(layer)
 		else:
