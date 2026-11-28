@@ -10,6 +10,20 @@ Writes addons/tessera_pokebw2/battle/scene/art/bw2/:
   (tile 0x141), so the game writes the label in the player's language. FIGHT takes the reds of
   bank 0 (the FIGHT! plate of 372.nscr). `lit` is the plate under the cursor, `pressed` while held,
   `disabled` greyed.
+- hpbox_foe.png, hpbox_player.png: the HP boxes of the upper screen (btlv_gauge.c): the name plate
+  (435.png by 436.ncer for the foe, 438.png by 439.ncer for the player, Black 2's palette 431.pal)
+  with its empty HP bar (447.png by 448.ncer at plate + (0, 7) for the foe, (8, 7) for the player)
+  and, for the player, its empty EXP bar (453.png by 454.ncer at plate + (8, 21)), cropped to what
+  is drawn. In the crop the HP bar's fill (6 tiles, 48 dots) starts at (38, 6) on the foe's and
+  (50, 6) on the player's, the EXP fill (10 tiles) at (26, 20); `BtlvGauge_SetPos` places them.
+- move_<type>_<normal|lit|pressed|disabled>.png and move_none_*.png: the move buttons of the lower
+  screen: the first button of 372.nscr (its 512x512 map, the 128x48 plate at (256, 224) in colour
+  bank 9) with the move type's palette in that bank (MOVE_TYPE_TILE_PALETTES, 464.pal to 480.pal;
+  463.pal for an empty slot, as `BtlvInput_DrawMoveButtons` loads them). Gen 5 has no Fairy type:
+  its plate takes Psychic's palette turned pink.
+- gender_male.png, gender_female.png: the gauge's gender marks (434.png's tiles 29 and 31).
+- hp_fill_<green|yellow|red>.png, exp_fill.png: the full 8-dot tiles the gauge copies into the bars
+  (434.png tiles 8, 17, 26 and 40), repeated across the bar by the game.
 """
 import struct
 import sys
@@ -77,6 +91,126 @@ def plate(screen: tuple, tiles: Image.Image, colors: list) -> Image.Image:
     return out
 
 
+## The OBJ size of each shape and size pair of an OAM entry.
+OBJ_SIZES = {(0, 0): (8, 8), (0, 1): (16, 16), (0, 2): (32, 32), (0, 3): (64, 64), (1, 0): (16, 8),
+    (1, 1): (32, 8), (1, 2): (32, 16), (1, 3): (64, 32), (2, 0): (8, 16), (2, 1): (8, 32),
+    (2, 2): (16, 32), (2, 3): (32, 64)}
+GAUGE_PALETTE = "431.pal"
+GAUGE_TILES = "434.png"
+GAUGE_FILLS = {"hp_fill_green": 8, "hp_fill_yellow": 17, "hp_fill_red": 26, "exp_fill": 40}
+FOE_PLATE = ("435.png", "436.ncer")
+PLAYER_PLATE = ("438.png", "439.ncer")
+HP_BAR = ("447.png", "448.ncer")
+EXP_BAR = ("453.png", "454.ncer")
+
+
+def read_cells(path: Path) -> tuple:
+    """The cells of an NCER (each a list of OAM dicts) and its tile boundary in bytes."""
+    data = path.read_bytes()
+    block = data.find(b"KBEC")
+    count, attributes, cell_offset, mapping = struct.unpack_from("<HHII", data, block + 8)
+    start = block + 8 + cell_offset
+    cell_size = 16 if attributes & 1 else 8
+    oam_start = start + count * cell_size
+    cells = []
+    for i in range(count):
+        oam_count, _attr, oam_offset = struct.unpack_from("<HHI", data, start + i * cell_size)
+        oams = []
+        for j in range(oam_count):
+            a0, a1, a2 = struct.unpack_from("<HHH", data, oam_start + oam_offset + j * 6)
+            y = a0 & 0xFF
+            x = a1 & 0x1FF
+            w, h = OBJ_SIZES[((a0 >> 14) & 3, (a1 >> 14) & 3)]
+            oams.append({"x": x - 512 if x > 255 else x, "y": y - 256 if y > 127 else y, "w": w, "h": h,
+                "tile": a2 & 0x3FF, "bank": (a2 >> 12) & 0xF, "flip_h": bool(a1 & 0x1000), "flip_v": bool(a1 & 0x2000)})
+        cells.append(oams)
+    return cells, 32 << (mapping & 0xF)
+
+
+def draw_cell(out: Image.Image, origin: tuple, cell: list, tiles: Image.Image, palette: list, boundary: int) -> None:
+    src = tiles.load()
+    dst = out.load()
+    per_row = tiles.width // 8
+    for oam in reversed(cell):
+        first = oam["tile"] * (boundary // 32)
+        columns = oam["w"] // 8
+        for ty in range(oam["h"] // 8):
+            for tx in range(columns):
+                tile = first + ty * columns + tx
+                sx, sy = (tile % per_row) * 8, (tile // per_row) * 8
+                for yy in range(8):
+                    for xx in range(8):
+                        index = src[sx + xx, sy + yy]
+                        if not index:
+                            continue
+                        px, py = tx * 8 + xx, ty * 8 + yy
+                        if oam["flip_h"]:
+                            px = oam["w"] - 1 - px
+                        if oam["flip_v"]:
+                            py = oam["h"] - 1 - py
+                        dst[origin[0] + oam["x"] + px, origin[1] + oam["y"] + py] = palette[oam["bank"] * 16 + index] + (255,)
+
+
+def hp_box(btlv: Path, palette: list, plate: tuple, bars: list) -> Image.Image:
+    canvas = Image.new("RGBA", (200, 80), (0, 0, 0, 0))
+    origin = (100, 30)
+    for (png, ncer), offset in [(plate, (0, 0))] + bars:
+        cells, boundary = read_cells(btlv / ncer)
+        draw_cell(canvas, (origin[0] + offset[0], origin[1] + offset[1]), cells[0], Image.open(btlv / png), palette, boundary)
+    return canvas.crop(canvas.getbbox())
+
+
+def gauge_tile(btlv: Path, palette: list, tile: int) -> Image.Image:
+    tiles = Image.open(btlv / GAUGE_TILES)
+    src = tiles.load()
+    out = Image.new("RGBA", (8, 8), (0, 0, 0, 0))
+    dst = out.load()
+    sx, sy = (tile % (tiles.width // 8)) * 8, (tile // (tiles.width // 8)) * 8
+    for yy in range(8):
+        for xx in range(8):
+            index = src[sx + xx, sy + yy]
+            if index:
+                dst[xx, yy] = palette[index] + (255,)
+    return out
+
+
+MOVE_SCREEN = "372.nscr"
+MOVE_PLATE = (256, 224, 128, 48)
+MOVE_BANK = 9
+MOVE_EMPTY_PALETTE = 463
+## MOVE_TYPE_TILE_PALETTES (btlv_input.c) by Gen 5's type order.
+MOVE_PALETTES = {"normal": 464, "fighting": 470, "flying": 473, "poison": 471, "ground": 472, "rock": 476,
+    "bug": 475, "ghost": 477, "steel": 479, "fire": 465, "water": 466, "grass": 468, "electric": 467,
+    "psychic": 469, "ice": 478, "dragon": 474, "dark": 480}
+
+
+def screen_region(screen: tuple, width: int, tiles: Image.Image, colors: list, region: tuple) -> Image.Image:
+    """Draws `region` (x, y, w, h) of a screen map `width` pixels wide (512-wide maps are stored as
+    256x256 blocks)."""
+    rx, ry, rw, rh = region
+    out = Image.new("RGBA", (rw, rh), (0, 0, 0, 0))
+    blocks_per_row = max(1, width // 256)
+    for i, entry in enumerate(screen):
+        block, j = divmod(i, 1024)
+        x = (block % blocks_per_row) * 256 + (j % 32) * 8
+        y = (block // blocks_per_row) * 256 + (j // 32) * 8
+        if rx <= x < rx + rw and ry <= y < ry + rh and entry & 0x3FF:
+            bank = entry >> 12
+            draw_tile(out, tiles, x - rx, y - ry, entry, colors[bank * 16:bank * 16 + 16])
+    return out
+
+
+def fairy_palette(psychic: list) -> list:
+    """Psychic's colours turned pink; its greys (the plate's mesh and band) stay."""
+    pink = []
+    for r, g, b in psychic:
+        if max(r, g, b) - min(r, g, b) < 24:
+            pink.append((r, g, b))
+        else:
+            pink.append((min(255, r + 20), min(255, int(g * 0.6 + 40)), min(255, int(b * 0.8 + 60))))
+    return pink
+
+
 def states(image: Image.Image) -> dict:
     alpha = image.getchannel("A")
     rgb = image.convert("RGB")
@@ -107,6 +241,23 @@ def main() -> None:
     for kind, colors in banks.items():
         for state, picture in states(plate(screen, tiles, colors)).items():
             picture.save(OUT / ("command_%s_%s.png" % (kind, state)))
+    move_screen = read_screen(btlv / MOVE_SCREEN)
+    move_palettes = {name: read_palette(btlv / ("%d.pal" % number))[:16] for name, number in MOVE_PALETTES.items()}
+    move_palettes["fairy"] = fairy_palette(move_palettes["psychic"])
+    move_palettes["none"] = read_palette(btlv / ("%d.pal" % MOVE_EMPTY_PALETTE))[:16]
+    for kind, bank in move_palettes.items():
+        colors = list(palette)
+        colors[MOVE_BANK * 16:MOVE_BANK * 16 + 16] = bank
+        plate_image = screen_region(move_screen, 512, tiles, colors, MOVE_PLATE)
+        for state, picture in states(plate_image).items():
+            picture.save(OUT / ("move_%s_%s.png" % (kind, state)))
+    gauge_palette = read_palette(btlv / GAUGE_PALETTE)
+    hp_box(btlv, gauge_palette, FOE_PLATE, [(HP_BAR, (0, 7))]).save(OUT / "hpbox_foe.png")
+    hp_box(btlv, gauge_palette, PLAYER_PLATE, [(HP_BAR, (8, 7)), (EXP_BAR, (8, 21))]).save(OUT / "hpbox_player.png")
+    gauge_tile(btlv, gauge_palette, 29).save(OUT / "gender_male.png")
+    gauge_tile(btlv, gauge_palette, 31).save(OUT / "gender_female.png")
+    for name, tile in GAUGE_FILLS.items():
+        gauge_tile(btlv, gauge_palette, tile).save(OUT / (name + ".png"))
     print("battle HUD art written to", OUT)
 
 

@@ -17,6 +17,29 @@
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/command_run_pressed.png" id="cmd_run_pressed"]
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/command_run_disabled.png" id="cmd_run_disabled"]
 [ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="power_clear"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/hp_fill_green.png" id="hp_fill_green"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/hp_fill_yellow.png" id="hp_fill_yellow"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/hp_fill_red.png" id="hp_fill_red"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/exp_fill.png" id="exp_fill"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_green_small.ttf" id="power_green_small"]
+
+[sub_resource type="StyleBoxTexture" id="bw2_hp_green"]
+texture = ExtResource("hp_fill_green")
+axis_stretch_horizontal = 1
+
+[sub_resource type="StyleBoxTexture" id="bw2_hp_yellow"]
+texture = ExtResource("hp_fill_yellow")
+axis_stretch_horizontal = 1
+
+[sub_resource type="StyleBoxTexture" id="bw2_hp_red"]
+texture = ExtResource("hp_fill_red")
+axis_stretch_horizontal = 1
+
+[sub_resource type="StyleBoxTexture" id="bw2_exp"]
+texture = ExtResource("exp_fill")
+axis_stretch_horizontal = 1
+
+[sub_resource type="StyleBoxEmpty" id="bw2_empty"]
 
 [sub_resource type="StyleBoxFlat" id="hp_box"]
 content_margin_left = 8.0
@@ -480,7 +503,7 @@ BattlePartyButton/base_type = &"Button"
 BattleTargetButton/base_type = &"Button"
 BattleTargetButton/font_sizes/font_size = 12
 BattleHpBox/base_type = &"PanelContainer"
-BattleHpBox/styles/panel = SubResource("hp_box")
+BattleHpBox/styles/panel = SubResource("bw2_empty")
 BattleMessageBox/base_type = &"PanelContainer"
 BattleMessageBox/styles/panel = SubResource("message")
 BattleMenuPanel/base_type = &"PanelContainer"
@@ -523,17 +546,33 @@ BattleSmall/base_type = &"Label"
 BattleSmall/font_sizes/font_size = 10
 BattleSmall/colors/font_color = Color(0.78, 0.8, 0.85, 1)
 BattleHpBarHigh/base_type = &"ProgressBar"
-BattleHpBarHigh/styles/fill = SubResource("hp_high")
-BattleHpBarHigh/styles/background = SubResource("hp_bg")
+BattleHpBarHigh/styles/fill = SubResource("bw2_hp_green")
+BattleHpBarHigh/styles/background = SubResource("bw2_empty")
 BattleHpBarMid/base_type = &"ProgressBar"
-BattleHpBarMid/styles/fill = SubResource("hp_mid")
-BattleHpBarMid/styles/background = SubResource("hp_bg")
+BattleHpBarMid/styles/fill = SubResource("bw2_hp_yellow")
+BattleHpBarMid/styles/background = SubResource("bw2_empty")
 BattleHpBarLow/base_type = &"ProgressBar"
-BattleHpBarLow/styles/fill = SubResource("hp_low")
-BattleHpBarLow/styles/background = SubResource("hp_bg")
+BattleHpBarLow/styles/fill = SubResource("bw2_hp_red")
+BattleHpBarLow/styles/background = SubResource("bw2_empty")
 BattleCommandCaption/base_type = &"Label"
 BattleCommandCaption/fonts/font = ExtResource("power_clear")
 BattleCommandCaption/font_sizes/font_size = 26
 BattleCommandCaption/colors/font_shadow_color = Color(0.03, 0.03, 0.03, 1)
 BattleCommandCaption/constants/shadow_offset_x = 2
 BattleCommandCaption/constants/shadow_offset_y = 2
+BattleExpBar/base_type = &"ProgressBar"
+BattleExpBar/styles/fill = SubResource("bw2_exp")
+BattleExpBar/styles/background = SubResource("bw2_empty")
+BattleBoxName/base_type = &"Label"
+BattleBoxName/fonts/font = ExtResource("power_clear")
+BattleBoxName/font_sizes/font_size = 26
+BattleBoxName/colors/font_color = Color(0.97, 0.97, 0.97, 1)
+BattleBoxName/colors/font_outline_color = Color(0.09, 0.09, 0.09, 1)
+BattleBoxName/constants/outline_size = 6
+BattleBoxNumber/base_type = &"Label"
+BattleBoxNumber/fonts/font = ExtResource("power_green_small")
+BattleBoxNumber/font_sizes/font_size = 18
+BattleBoxNumber/colors/font_color = Color(0.97, 0.97, 0.97, 1)
+BattleBoxNumber/colors/font_shadow_color = Color(0.06, 0.06, 0.06, 1)
+BattleBoxNumber/constants/shadow_offset_x = 2
+BattleBoxNumber/constants/shadow_offset_y = 2

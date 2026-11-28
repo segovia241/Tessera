@@ -49,7 +49,8 @@ const FINAL_CHOICES: PackedStringArray = ["run", "ball ", "item "]
 const LOST_MONEY_MULTIPLIERS: PackedInt32Array = [2, 4, 6, 9, 12, 16, 20, 25, 30]
 const BADGE_FLAGS: PackedStringArray = ["FLAG_BADGE01_GET", "FLAG_BADGE02_GET", "FLAG_BADGE03_GET", "FLAG_BADGE04_GET",
 	"FLAG_BADGE05_GET", "FLAG_BADGE06_GET", "FLAG_BADGE07_GET", "FLAG_BADGE08_GET"]
-## Where a day becomes night and night becomes morning, by season (`LIGHT_CHANGE_HOURS`, rtc.c).
+## Where evening begins, day becomes night and night becomes morning, by season (`LIGHT_CHANGE_HOURS`, rtc.c).
+const EVENING_START: PackedInt32Array = [17, 19, 17, 17]
 const NIGHT_START: PackedInt32Array = [20, 21, 20, 19]
 const MORNING_START: PackedInt32Array = [5, 4, 6, 7]
 const BALL_MESSAGES: Array[StringName] = [&"BW2_BATTLE_BALL_BROKE_FREE", &"BW2_BATTLE_BALL_APPEARED_CAUGHT",
@@ -163,6 +164,23 @@ static func _loop(stream: AudioStream) -> void:
 		ogg.loop = true
 
 
+## The day period the battle background shows: `night` when the context says so (else the clock's
+## night), `eve` in the evening, empty by day.
+func day_period() -> String:
+	var hour: int = int(Time.get_time_dict_from_system()["hour"])
+	var season: int = TBw2Season.current()
+	var night: bool = bool(context["night"]) if context.has("night") else is_night(season, hour)
+	if night:
+		return "night"
+	return "eve" if is_evening(season, hour) else ""
+
+
+## Black 2 / White 2's evening for `season` (0 spring) and `hour` (`LIGHT_CHANGE_HOURS`, rtc.c).
+static func is_evening(season: int, hour: int) -> bool:
+	var s: int = clampi(season, 0, 3)
+	return hour >= EVENING_START[s] and hour < NIGHT_START[s]
+
+
 ## Black 2 / White 2's day period: true at night or midnight for `season` (0 spring) and `hour`.
 static func is_night(season: int, hour: int) -> bool:
 	var s: int = clampi(season, 0, 3)
@@ -218,7 +236,8 @@ func run() -> void:
 		map.auto_tick = false
 	start_music(_tree, context.get("music") as AudioStream)
 	environment = environment_of(context)
-	screen = TGameScreens.open(_tree, SCREEN_ID, {"environment": environment}) as TBw2BattleScreen
+	screen = TGameScreens.open(_tree, SCREEN_ID, {"environment": environment, "terrain": String(context.get("terrain", "")),
+		"period": day_period()}) as TBw2BattleScreen
 	if screen == null or screen.battle_scene == null:
 		push_warning("TBw2WildBattle: the screen '%s' is not a TBw2BattleScreen" % SCREEN_ID)
 		_restore_field()

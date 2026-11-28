@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/battle/scene/move_button.tscn" id="4_move_butto"]
 [ext_resource type="Theme" path="res://addons/tessera_pokebw2/battle/scene/battle_theme.tres" id="5_battle_the"]
 
+[sub_resource type="StyleBoxEmpty" id="no_panel"]
+
 [node name="MoveMenu" type="PanelContainer" node_paths=PackedStringArray("move_buttons", "mega_toggle", "z_toggle", "dynamax_toggle", "tera_toggle", "back_button")]
 layout_mode = 3
 anchors_preset = 12
@@ -20,6 +22,7 @@ offset_right = -6.0
 offset_bottom = -6.0
 theme = ExtResource("5_battle_the")
 theme_type_variation = &"BattleMenuPanel"
+theme_override_styles/panel = SubResource("no_panel")
 script = ExtResource("1_t_battle_m")
 move_buttons = [NodePath("Rows/Grid/Move1"), NodePath("Rows/Grid/Move2"), NodePath("Rows/Grid/Move3"), NodePath("Rows/Grid/Move4")]
 mega_toggle = NodePath("Rows/Top/Mega")
@@ -81,64 +84,21 @@ text = "BATTLE_BACK"
 
 [node name="Grid" type="GridContainer" parent="Rows"]
 layout_mode = 2
-size_flags_vertical = 3
+size_flags_horizontal = 4
+size_flags_vertical = 10
 mouse_filter = 2
-theme_override_constants/h_separation = 6
-theme_override_constants/v_separation = 6
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 2
 columns = 2
 
 [node name="Move1" parent="Rows/Grid" instance=ExtResource("4_move_butto")]
 layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
 
 [node name="Move2" parent="Rows/Grid" instance=ExtResource("4_move_butto")]
 layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="Name" parent="Rows/Grid/Move2/Content"]
-text = "Quick Attack"
-
-[node name="Type" parent="Rows/Grid/Move2/Content/Info"]
-self_modulate = Color(0.6, 0.6, 0.55, 1)
-
-[node name="Label" parent="Rows/Grid/Move2/Content/Info/Type"]
-text = "BATTLE_TYPE_NORMAL"
-
-[node name="PP" parent="Rows/Grid/Move2/Content/Info"]
-text = "PP 30/30"
 
 [node name="Move3" parent="Rows/Grid" instance=ExtResource("4_move_butto")]
 layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="Name" parent="Rows/Grid/Move3/Content"]
-text = "Iron Tail"
-
-[node name="Type" parent="Rows/Grid/Move3/Content/Info"]
-self_modulate = Color(0.45, 0.6, 0.68, 1)
-
-[node name="Label" parent="Rows/Grid/Move3/Content/Info/Type"]
-text = "BATTLE_TYPE_STEEL"
-
-[node name="PP" parent="Rows/Grid/Move3/Content/Info"]
-text = "PP 15/15"
 
 [node name="Move4" parent="Rows/Grid" instance=ExtResource("4_move_butto")]
 layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="Name" parent="Rows/Grid/Move4/Content"]
-text = "Protect"
-
-[node name="Type" parent="Rows/Grid/Move4/Content/Info"]
-self_modulate = Color(0.6, 0.6, 0.55, 1)
-
-[node name="Label" parent="Rows/Grid/Move4/Content/Info/Type"]
-text = "BATTLE_TYPE_NORMAL"
-
-[node name="PP" parent="Rows/Grid/Move4/Content/Info"]
-text = "PP 10/10"

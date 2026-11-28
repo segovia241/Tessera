@@ -18,6 +18,13 @@ extends PanelContainer
 @export var style: TBattleStyle
 ## The experience bar (the player's box only): how far the Pokémon is from its next level.
 @export var exp_bar: ProgressBar
+## What the level label says, `{level}` replaced (a translation key or the text itself): the
+## Black 2 / White 2 boxes draw "Lv" in their plate and write only the number.
+@export var level_text: String = "BATTLE_LEVEL"
+## A picture for the gender instead of `gender_label`'s symbol: `male_texture` or `female_texture`.
+@export var gender_icon: TextureRect
+@export var male_texture: Texture2D
+@export var female_texture: Texture2D
 
 var hp: float = 0.0
 var max_hp: int = 0
@@ -37,8 +44,11 @@ func show_mon(mon: TBattleState.Mon) -> void:
 	if gender_label != null:
 		gender_label.text = "♂" if mon.gender == "M" else ("♀" if mon.gender == "F" else "")
 		gender_label.visible = not mon.gender.is_empty()
+	if gender_icon != null:
+		gender_icon.texture = male_texture if mon.gender == "M" else (female_texture if mon.gender == "F" else null)
+		gender_icon.visible = gender_icon.texture != null
 	if level_label != null:
-		level_label.text = tr(&"BATTLE_LEVEL").format({"level": mon.level})
+		level_label.text = tr(level_text).format({"level": mon.level})
 	_stop_tween()
 	max_hp = mon.max_hp
 	_show_hp(float(mon.hp))
@@ -48,7 +58,7 @@ func show_mon(mon: TBattleState.Mon) -> void:
 
 func refresh(mon: TBattleState.Mon) -> void:
 	if level_label != null:
-		level_label.text = tr(&"BATTLE_LEVEL").format({"level": mon.level})
+		level_label.text = tr(level_text).format({"level": mon.level})
 	if status_badge != null:
 		status_badge.visible = not mon.status.is_empty()
 		if status_badge.visible:

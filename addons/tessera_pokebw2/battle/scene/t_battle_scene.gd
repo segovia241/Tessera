@@ -393,6 +393,7 @@ func back() -> void:
 	if target_menu.visible:
 		target_menu.close()
 		move_menu.open(request.active[_slot_index], _blocked_mechanics(), _move_mechanic)
+		message_box.reserve_menu_space(true)
 		if camera != null:
 			camera.move_menu()
 		return
@@ -510,6 +511,7 @@ func _on_fight() -> void:
 	_close_menus()
 	_move_mechanic = ""
 	move_menu.open(request.active[_slot_index], _blocked_mechanics())
+	message_box.reserve_menu_space(true)
 	if camera != null:
 		camera.move_menu()
 

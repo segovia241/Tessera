@@ -28,6 +28,7 @@ func run() -> void:
 	time_limit = 280.0
 	TGameBoot.ensure()
 	_test_fixed_point()
+	_test_battlebacks()
 	_test_capture()
 	_test_escape()
 	_test_experience()
@@ -632,3 +633,16 @@ func _test_field_blackout() -> void:
 	check(TBw2HealPoint.has_point() and TBw2HealPoint.cell() == Vector2i(10, 12), "blackout: the heal point is kept")
 	check(not battle.session.has_thread(), "blackout: thread closed")
 	TBw2HealPoint.clear()
+
+
+func _test_battlebacks() -> void:
+	check_eq(TBw2BattleScreen.battleback("ground", "grass", ""), PackedStringArray(["field", "grass"]), "battleback: a route shows the field with grass platforms")
+	check_eq(TBw2BattleScreen.battleback("ground", "dark_grass", ""), PackedStringArray(["forest", "grass"]), "battleback: dark grass shows the forest")
+	check_eq(TBw2BattleScreen.battleback("ground", "water", ""), PackedStringArray(["water", "water"]), "battleback: surfing shows the water")
+	check_eq(TBw2BattleScreen.battleback("cave", "cave", ""), PackedStringArray(["cave1", "cave1"]), "battleback: a cave")
+	check_eq(TBw2BattleScreen.battleback("cave", "water", ""), PackedStringArray(["cave1", "cave1_water"]), "battleback: water in a cave")
+	check_eq(TBw2BattleScreen.battleback("indoor", "grass", ""), PackedStringArray(["indoor1", "indoor1"]), "battleback: indoors")
+	check_eq(TBw2BattleScreen.battleback("snow", "grass", ""), PackedStringArray(["snow", "snow"]), "battleback: a map's own set")
+	check_eq(TBw2BattleScreen.battleback("ground", "grass", "night"), PackedStringArray(["field_night", "grass_night"]), "battleback: the night versions")
+	check_eq(TBw2BattleScreen.battleback("cave", "cave", "night"), PackedStringArray(["cave1", "cave1"]), "battleback: no night version keeps the day one")
+	check(TBw2WildBattle.is_evening(0, 18) and not TBw2WildBattle.is_evening(0, 20) and not TBw2WildBattle.is_evening(0, 12), "evening: from 17 to 20 in spring")
