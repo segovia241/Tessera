@@ -103,7 +103,7 @@ script = ExtResource("9_6p6x4")
 kind = 1
 target_map = "res://maps/littleroot_town_brendans_house_1f.tscn"
 target_warp = &"warp_2"
-arrival_facing = 3
+arrival_facing = 1
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=133342738]
 

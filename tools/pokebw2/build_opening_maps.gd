@@ -76,14 +76,18 @@ static func feet(cell: Vector2i) -> Vector2:
 	return Vector2(cell.x * 16 + 8, (cell.y + 1) * 16)
 
 
-func _link(map: TesseraMap, warp_name: String, target: String, target_warp: String, facing: int) -> void:
+## Points `warp_name` at `target_warp` of `target`. Where the player comes in at a warp is the
+## arriving warp's own business (set by the map converter as in pokeemerald: out of a door one cell
+## down, on an arrow mat); `facing` only overrides it for arrivals the converter cannot know.
+func _link(map: TesseraMap, warp_name: String, target: String, target_warp: String, facing: int = TDir.NONE) -> void:
 	var warp: TesseraWarp = map.get_node_or_null(warp_name) as TesseraWarp
 	if warp == null:
 		push_error("no %s in %s" % [warp_name, map.name])
 		return
 	warp.target_map = "res://maps/%s.tscn" % target
 	warp.target_warp = StringName(target_warp)
-	warp.arrival_facing = facing
+	if facing != TDir.NONE:
+		warp.arrival_facing = facing
 
 
 func _arrival(map: TesseraMap, node_name: String, cell: Vector2i, facing: int) -> void:
@@ -165,16 +169,16 @@ func _littleroot() -> void:
 		"FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_TRUCK")
 	truck.turns_to_talker = false
 	_actor(map, "Mom", Vector2i(5, 8), CHARACTERS + "mom.png", "", 4, "FLAG_HIDE_LITTLEROOT_TOWN_MOM_OUTSIDE")
-	_link(map, "warp_1", "littleroot_town_brendans_house_1f", "warp_1", TDir.UP)
-	_link(map, "warp_2", "littleroot_town_professor_birchs_lab", "warp_0", TDir.UP)
+	_link(map, "warp_1", "littleroot_town_brendans_house_1f", "warp_1")
+	_link(map, "warp_2", "littleroot_town_professor_birchs_lab", "warp_0")
 	_save(map, "littleroot_town")
 
 
 func _house_1f() -> void:
 	var map: TesseraMap = _open("littleroot_town_brendans_house_1f")
-	_link(map, "warp_0", "littleroot_town", "warp_1", TDir.DOWN)
-	_link(map, "warp_1", "littleroot_town", "warp_1", TDir.DOWN)
-	_link(map, "warp_2", "littleroot_town_brendans_house_2f", "warp_0", TDir.DOWN)
+	_link(map, "warp_0", "littleroot_town", "warp_1")
+	_link(map, "warp_1", "littleroot_town", "warp_1")
+	_link(map, "warp_2", "littleroot_town_brendans_house_2f", "warp_0")
 	_actor(map, "Mom", Vector2i(9, 7), CHARACTERS + "mom.png", "House1F_Mom", 1, "", TDir.LEFT)
 	_trigger(map, "StayInside", Vector2i(8, 7), Vector2i(1, 1), "House1F_GoSeeRoom", "VAR_LITTLEROOT_INTRO_STATE", 4)
 	map.get_properties().show_place_name = false
@@ -183,15 +187,15 @@ func _house_1f() -> void:
 
 func _house_2f() -> void:
 	var map: TesseraMap = _open("littleroot_town_brendans_house_2f")
-	_link(map, "warp_0", "littleroot_town_brendans_house_1f", "warp_2", TDir.LEFT)
+	_link(map, "warp_0", "littleroot_town_brendans_house_1f", "warp_2")
 	map.get_properties().show_place_name = false
 	_save(map, "littleroot_town_brendans_house_2f")
 
 
 func _lab() -> void:
 	var map: TesseraMap = _open("littleroot_town_professor_birchs_lab")
-	_link(map, "warp_0", "littleroot_town", "warp_2", TDir.DOWN)
-	_link(map, "warp_1", "littleroot_town", "warp_2", TDir.DOWN)
+	_link(map, "warp_0", "littleroot_town", "warp_2")
+	_link(map, "warp_1", "littleroot_town", "warp_2")
 	_actor(map, "Aide", Vector2i(9, 8), CHARACTERS + "scientist_m.png", "Lab_Aide", 1)
 	_actor(map, "BallSnivy", Vector2i(5, 4), CHARACTERS + "item_ball.png", "Lab_BallSnivy", 2, "FLAG_TAKEN_STARTER_SNIVY", TDir.DOWN).turns_to_talker = false
 	_actor(map, "BallTepig", Vector2i(6, 4), CHARACTERS + "item_ball.png", "Lab_BallTepig", 3, "FLAG_TAKEN_STARTER_TEPIG", TDir.DOWN).turns_to_talker = false
@@ -221,15 +225,15 @@ func _route_101() -> void:
 
 func _oldale() -> void:
 	var map: TesseraMap = _open("oldale_town")
-	_link(map, "warp_3", "oldale_town_mart", "warp_0", TDir.UP)
-	_link(map, "warp_2", "oldale_town_pokemon_center_1f", "warp_0", TDir.UP)
+	_link(map, "warp_3", "oldale_town_mart", "warp_0")
+	_link(map, "warp_2", "oldale_town_pokemon_center_1f", "warp_0")
 	_save(map, "oldale_town")
 
 
 func _pokemon_center() -> void:
 	var map: TesseraMap = _open("oldale_town_pokemon_center_1f")
-	_link(map, "warp_0", "oldale_town", "warp_2", TDir.DOWN)
-	_link(map, "warp_1", "oldale_town", "warp_2", TDir.DOWN)
+	_link(map, "warp_0", "oldale_town", "warp_2")
+	_link(map, "warp_1", "oldale_town", "warp_2")
 	_actor(map, "Nurse", Vector2i(7, 2), CHARACTERS + "nurse.png", "PokemonCenter_Nurse", 1, "", TDir.DOWN)
 	_actor(map, "PC", Vector2i(10, 1), "", "PokemonCenter_PC", 2, "", TDir.DOWN)
 	var machine: Node2D = (load(MACHINE) as GDScript).new() as Node2D
@@ -248,8 +252,8 @@ func _pokemon_center() -> void:
 
 func _mart() -> void:
 	var map: TesseraMap = _open("oldale_town_mart")
-	_link(map, "warp_0", "oldale_town", "warp_3", TDir.DOWN)
-	_link(map, "warp_1", "oldale_town", "warp_3", TDir.DOWN)
+	_link(map, "warp_0", "oldale_town", "warp_3")
+	_link(map, "warp_1", "oldale_town", "warp_3")
 	_actor(map, "Clerk", Vector2i(1, 3), CHARACTERS + "clerk_m.png", "OldaleMart_Clerk", 1, "", TDir.RIGHT)
 	map.get_properties().show_place_name = false
 	_save(map, "oldale_town_mart")

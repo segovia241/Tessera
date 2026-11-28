@@ -131,7 +131,7 @@ script = ExtResource("11_wcrks")
 kind = 1
 target_map = "res://maps/littleroot_town_brendans_house_1f.tscn"
 target_warp = &"warp_1"
-arrival_facing = 2
+arrival_facing = 1
 
 [node name="warp_2" type="Node2D" parent="." unique_id=1201069401]
 position = Vector2(120, 264)
@@ -139,7 +139,7 @@ script = ExtResource("11_wcrks")
 kind = 1
 target_map = "res://maps/littleroot_town_professor_birchs_lab.tscn"
 target_warp = &"warp_0"
-arrival_facing = 2
+arrival_facing = 1
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1811987811]
 

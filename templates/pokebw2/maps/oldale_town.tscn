@@ -151,7 +151,7 @@ script = ExtResource("12_7jv7e")
 kind = 1
 target_map = "res://maps/oldale_town_pokemon_center_1f.tscn"
 target_warp = &"warp_0"
-arrival_facing = 2
+arrival_facing = 1
 
 [node name="warp_3" type="Node2D" parent="." unique_id=1671733263]
 position = Vector2(232, 104)
@@ -159,7 +159,7 @@ script = ExtResource("12_7jv7e")
 kind = 1
 target_map = "res://maps/oldale_town_mart.tscn"
 target_warp = &"warp_0"
-arrival_facing = 2
+arrival_facing = 1
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=262484490]
 

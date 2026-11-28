@@ -77,16 +77,16 @@ sheet = ExtResource("7_ioycs")
 [node name="warp_0" type="Node2D" parent="." unique_id=966156575]
 position = Vector2(152, 136)
 script = ExtResource("8_ns5mi")
+kind = 2
 target_map = "res://maps/littleroot_town.tscn"
 target_warp = &"warp_1"
-arrival_facing = 1
 
 [node name="warp_1" type="Node2D" parent="." unique_id=1613380335]
 position = Vector2(136, 136)
 script = ExtResource("8_ns5mi")
+kind = 2
 target_map = "res://maps/littleroot_town.tscn"
 target_warp = &"warp_1"
-arrival_facing = 1
 
 [node name="warp_2" type="Node2D" parent="." unique_id=295772684]
 position = Vector2(136, 40)

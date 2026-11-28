@@ -124,23 +124,26 @@ turns_to_talker = false
 [node name="warp_0" type="Node2D" parent="." unique_id=169435352]
 position = Vector2(72, 24)
 script = ExtResource("10_0mkka")
+kind = 2
 target_map = "res://maps/littleroot_town.tscn"
 target_warp = &"TruckExit"
-arrival_facing = 4
+arrow_direction = 4
 
 [node name="warp_1" type="Node2D" parent="." unique_id=1205331997]
 position = Vector2(72, 40)
 script = ExtResource("10_0mkka")
+kind = 2
 target_map = "res://maps/littleroot_town.tscn"
 target_warp = &"TruckExit"
-arrival_facing = 4
+arrow_direction = 4
 
 [node name="warp_2" type="Node2D" parent="." unique_id=1088019731]
 position = Vector2(72, 56)
 script = ExtResource("10_0mkka")
+kind = 2
 target_map = "res://maps/littleroot_town.tscn"
 target_warp = &"TruckExit"
-arrival_facing = 4
+arrow_direction = 4
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1967757429]
 

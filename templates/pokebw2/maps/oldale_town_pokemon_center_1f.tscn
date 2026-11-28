@@ -104,16 +104,16 @@ walk_area = Vector2i(1, 1)
 [node name="warp_0" type="Node2D" parent="." unique_id=101126400]
 position = Vector2(120, 136)
 script = ExtResource("13_7ddpv")
+kind = 2
 target_map = "res://maps/oldale_town.tscn"
 target_warp = &"warp_2"
-arrival_facing = 1
 
 [node name="warp_1" type="Node2D" parent="." unique_id=1116458998]
 position = Vector2(104, 136)
 script = ExtResource("13_7ddpv")
+kind = 2
 target_map = "res://maps/oldale_town.tscn"
 target_warp = &"warp_2"
-arrival_facing = 1
 
 [node name="warp_2" type="Node2D" parent="." unique_id=305798077]
 position = Vector2(24, 104)

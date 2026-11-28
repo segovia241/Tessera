@@ -167,16 +167,16 @@ turns_to_talker = false
 [node name="warp_0" type="Node2D" parent="." unique_id=1487366490]
 position = Vector2(104, 200)
 script = ExtResource("10_arhqu")
+kind = 2
 target_map = "res://maps/littleroot_town.tscn"
 target_warp = &"warp_2"
-arrival_facing = 1
 
 [node name="warp_1" type="Node2D" parent="." unique_id=500822515]
 position = Vector2(120, 200)
 script = ExtResource("10_arhqu")
+kind = 2
 target_map = "res://maps/littleroot_town.tscn"
 target_warp = &"warp_2"
-arrival_facing = 1
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=945466310]
 

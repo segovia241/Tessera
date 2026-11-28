@@ -118,6 +118,7 @@ func build() -> void:
 		register_actor_node(node)
 	world.step_finished.connect(_check_warp)
 	world.bumped.connect(_check_door)
+	world.turned.connect(_check_arrow)
 	if is_inside_tree() and not get_properties().connections.is_empty():
 		neighbors = TMapNeighbors.new()
 		add_child(neighbors, false, Node.INTERNAL_MODE_FRONT)
@@ -170,6 +171,8 @@ func _place_arrival(nodes: Array[TesseraActor], arrival: Dictionary) -> int:
 			return TMapTravel.Entry.START
 		cell = warp.arrival_cell(arrival.get("offset", Vector2i.ZERO))
 		facing = warp.arrival_facing
+		if facing == TDir.NONE:
+			facing = int(arrival.get("facing", TDir.NONE))
 		entry = TMapTravel.Entry.WARP
 	for node: TesseraActor in nodes:
 		if node is TesseraPlayer:
@@ -209,7 +212,20 @@ func clear_decoration(area: Rect2i) -> void:
 
 
 func _check_door(actor: TActor, dir: int, _flags: int) -> void:
+	var arrow: TWarp = warps.arrow_here(actor, dir)
+	if arrow != null:
+		_take_warp(actor, arrow, actor.cell)
+		return
 	_take_warp(actor, warps.door_ahead(actor, dir), actor.cell + TDir.vector(dir))
+
+
+func _check_arrow(actor: TActor, dir: int) -> void:
+	if actor.is_moving() and actor.motion_from != actor.motion_to:
+		return
+	var node: TesseraPlayer = node_for_actor(actor) as TesseraPlayer
+	if node == null or node.player_controller == null or node.player_controller.is_locked():
+		return
+	_take_warp(actor, warps.arrow_here(actor, dir), actor.cell)
 
 
 func _take_warp(actor: TActor, warp: TWarp, cell: Vector2i) -> void:
@@ -220,6 +236,8 @@ func _take_warp(actor: TActor, warp: TWarp, cell: Vector2i) -> void:
 		node.player_controller.lock(self)
 	warp_entered.emit(warp.node as TesseraWarp)
 	warps.travel(self, warp, cell)
+	if not TMapTravel.arrival.is_empty():
+		TMapTravel.arrival["facing"] = actor.facing
 
 
 func get_properties() -> TMapProperties:

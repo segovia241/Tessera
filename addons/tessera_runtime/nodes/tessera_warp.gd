@@ -2,12 +2,14 @@
 class_name TesseraWarp
 extends Node2D
 ## A way out of a TesseraMap: the game travels to another map and the player comes in at the warp named
-## `target_warp` there. A STEP warp is taken by finishing a step on one of its cells (stairs, mats, map
-## exits); a DOOR warp sits on a blocked cell and is taken by walking into it, as in pokeemerald. Place
+## `target_warp` there. A STEP warp is taken by finishing a step on one of its cells (stairs, map
+## exits); a DOOR warp sits on a blocked cell and is taken by walking into it; an ARROW warp (the mats
+## at the exit of a house, pokeemerald's MB_SOUTH_ARROW_WARP) is taken by standing on it and pressing
+## `arrow_direction`: stepping onto it does nothing, so arriving on it is safe. Place
 ## it on its first cell; `size` makes it cover more cells to the right and down, for wide exits. A warp
 ## is also where the player comes in when another map sends them to it.
 
-enum Kind { STEP, DOOR }
+enum Kind { STEP, DOOR, ARROW }
 
 ## How the player takes the warp.
 @export var kind: Kind = Kind.STEP
@@ -20,6 +22,8 @@ enum Kind { STEP, DOOR }
 	set(value):
 		size = value.max(Vector2i.ONE)
 		queue_redraw()
+## The direction that takes an ARROW warp.
+@export_enum("Down:1", "Up:2", "Left:3", "Right:4") var arrow_direction: int = TDir.DOWN
 ## Direction the player faces when coming in at this warp. The player appears one cell that way from
 ## the warp, so walking back takes them out again. None leaves them on the warp.
 @export_enum("None:0", "Down:1", "Up:2", "Left:3", "Right:4") var arrival_facing: int = TDir.NONE
@@ -29,7 +33,8 @@ enum Kind { STEP, DOOR }
 
 
 func to_warp(map: TesseraMap) -> TWarp:
-	return TWarp.new(self, map.local_to_cell(map.to_local(global_position)), size, target_map, target_warp, arrival_facing, back, kind == Kind.DOOR)
+	return TWarp.new(self, map.local_to_cell(map.to_local(global_position)), size, target_map, target_warp, arrival_facing, back, kind == Kind.DOOR,
+			arrow_direction if kind == Kind.ARROW else TDir.NONE)
 
 
 func _draw() -> void:

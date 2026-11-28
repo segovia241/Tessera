@@ -40,6 +40,10 @@ const BEHAVIORS: Dictionary = {
 	"MB_ICE": "ice", "MB_COUNTER": "counter",
 }
 const DOORS: Array[String] = ["MB_ANIMATED_DOOR", "MB_NON_ANIMATED_DOOR"]
+## pokeemerald's arrow warps (the mats of a house's exit): taken by pressing that way standing on them,
+## and the player arrives on them.
+const ARROWS: Dictionary = {"MB_SOUTH_ARROW_WARP": TDir.DOWN, "MB_NORTH_ARROW_WARP": TDir.UP,
+	"MB_EAST_ARROW_WARP": TDir.RIGHT, "MB_WEST_ARROW_WARP": TDir.LEFT}
 const FACING: Dictionary = {"DOWN": TDir.DOWN, "UP": TDir.UP, "LEFT": TDir.LEFT, "RIGHT": TDir.RIGHT}
 const MASKS: Dictionary = {"DOWN": 1, "UP": 2, "LEFT": 4, "RIGHT": 8}
 
@@ -235,6 +239,11 @@ func _map(map_name: String) -> TesseraMap:
 		w.name = "warp_%d" % i
 		w.kind = TesseraWarp.Kind.DOOR if DOORS.any(func(mb: String) -> bool: return _mb.get(mb, -1) == behavior) else TesseraWarp.Kind.STEP
 		w.arrival_facing = TDir.DOWN
+		for mb: String in ARROWS:
+			if _mb.get(mb, -1) == behavior:
+				w.kind = TesseraWarp.Kind.ARROW
+				w.arrow_direction = ARROWS[mb]
+				w.arrival_facing = TDir.NONE
 		w.position = Vector2(cell.x * TILE + TILE / 2.0, cell.y * TILE + TILE / 2.0)
 		_own(map, map, w)
 	var ui: CanvasLayer = CanvasLayer.new()

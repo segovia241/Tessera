@@ -93,16 +93,16 @@ directions = 3
 [node name="warp_0" type="Node2D" parent="." unique_id=905418711]
 position = Vector2(56, 120)
 script = ExtResource("12_cks4m")
+kind = 2
 target_map = "res://maps/oldale_town.tscn"
 target_warp = &"warp_3"
-arrival_facing = 1
 
 [node name="warp_1" type="Node2D" parent="." unique_id=1422860861]
 position = Vector2(72, 120)
 script = ExtResource("12_cks4m")
+kind = 2
 target_map = "res://maps/oldale_town.tscn"
 target_warp = &"warp_3"
-arrival_facing = 1
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1415896231]
 
