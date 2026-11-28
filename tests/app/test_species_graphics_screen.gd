@@ -81,8 +81,12 @@ func _test_screen() -> void:
 	while screen._icon_rows_left > 0 and waited < 200:
 		await _frames(1)
 		waited += 1
-	check(screen._icon_rows_left == 0 and screen.species_list.get_item_icon(5) != null, "the list fills its icons over a few frames")
-	check_eq(screen.species_list.get_item_icon(5).get_size(), Vector2(32, 32), "a list icon is the first frame at B2W2's 32 px")
+	var pikachu_row: int = -1
+	for row: int in screen.species_list.item_count:
+		if screen.species_list.get_item_text(row).contains("Pikachu") and pikachu_row < 0:
+			pikachu_row = row
+	check(screen._icon_rows_left == 0 and pikachu_row >= 0 and screen.species_list.get_item_icon(pikachu_row) != null, "the list fills its icons over a few frames")
+	check_eq(screen.species_list.get_item_icon(pikachu_row).get_size() if pikachu_row >= 0 and screen.species_list.get_item_icon(pikachu_row) != null else Vector2.ZERO, Vector2(32, 32), "a list icon is the first frame at B2W2's 32 px")
 	screen.search.text = "pika"
 	screen._filter("pika")
 	check(screen.species_list.item_count >= 1 and screen.species_list.get_item_text(0).contains("Pikachu"), "search by name")
@@ -92,7 +96,7 @@ func _test_screen() -> void:
 	await _frames(2)
 	check_eq(screen.title_label.text, "Charizard", "choosing a row shows the species")
 	check_eq(screen.form_picker.item_count, 4, "its four forms")
-	check(screen.cards[0].preview.has_art() and screen.cards[2].preview.has_art(), "Tessera's front sprite and icon are shown by default")
+	check(screen.cards[0].preview.has_art(), "Tessera's front sprite is shown by default (its icon and footprint ship only for the test species)")
 	check(screen.cards[0].preview.sheet != null and screen.cards[0].preview.sheet.animated, "the front sprite plays its timeline")
 	screen.form_picker.select(1)
 	screen._choose_form(1)
@@ -149,8 +153,9 @@ func _test_screen() -> void:
 		if screen.cards[i].slot == TSpeciesArt.Slot.FOOTPRINT:
 			footprint = i
 	check(screen.cards.size() == 7 and footprint >= 0 and screen.cards[footprint].preview.native_scale == 2, "the footprint card, at 2x")
+	screen.select_species("Pikachu")
+	check(screen.cards[footprint].preview.has_art(), "Pikachu's footprint from Tessera")
 	screen.select_species("Charizard")
-	check(screen.cards[footprint].preview.has_art(), "Charizard's footprint from Tessera")
 	screen.show_page(2)
 	await _frames(2)
 	check(screen.map_page.visible and screen.map_locomotion.get_item_text(0).contains(tr("APP_SPECIES_ART_MOVE_FLY")), "map page: Auto names what the data gives (Charizard flies)")
