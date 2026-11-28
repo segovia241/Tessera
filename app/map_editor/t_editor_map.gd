@@ -4,6 +4,7 @@ extends RefCounted
 ## layers in drawing order with their cells and tile sets, read with `TGodotText` (the file's
 ## text is kept for saving). Data layers (`Collision`, `Behavior`, or the `tessera_data` group)
 ## are marked so the editor can show them apart.
+@warning_ignore_start("integer_division")
 
 const MAP_SCRIPT: String = "tessera_map.gd"
 const DATA_LAYER_NAMES: PackedStringArray = ["Collision", "Behavior"]

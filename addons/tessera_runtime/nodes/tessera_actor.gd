@@ -5,6 +5,7 @@ extends Node2D
 ## y-sorted parent draws actors in the right order. The sheet follows Tessera's character sheet layout
 ## (docs/user/CHARACTER_SHEETS.md): square frames in 3 columns (idle, step 1, step 2) and 4 rows (down,
 ## up, left, right), plus 4 more rows in the same order for running.
+@warning_ignore_start("integer_division")
 
 const SHEET_COLUMNS: int = 3
 const WALK_ROWS: int = 4

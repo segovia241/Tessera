@@ -27,6 +27,7 @@ extends TShowdownEngine
 ## `foes` (per wild Pokémon: `hp`, `status`), `items` (medicine id to its effect parameters) and
 ## `context` (`can_run`, `dark_grass`, `fishing`, `dark_place`, `night`, `dex_caught`,
 ## `caught_species`). After the end, `outcome`, `caught` and `results` say what happened.
+@warning_ignore_start("integer_division")
 
 const PLAYER: String = "p1"
 const WILD: String = "p2"

@@ -3,6 +3,7 @@ extends RefCounted
 ## Reads an animated GIF (87a or 89a) into full-canvas RGBA frames with their delays, for the
 ## species graphics editor: Godot does not load GIFs. Handles global and local palettes,
 ## transparency, interlacing and the three disposal methods. `error` says why a file failed.
+@warning_ignore_start("integer_division")
 
 const DISPOSE_BACKGROUND: int = 2
 const DISPOSE_PREVIOUS: int = 3

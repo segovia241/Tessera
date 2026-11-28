@@ -4,6 +4,7 @@ extends Control
 ## by letter, waits with `PROMPT_*` states when its lines are full or a page ends, scrolls one
 ## line up and goes on, as the text printer of the GBA games does. `advance()` runs one frame.
 ## With `instant` on it shows a whole text at once and takes the size of that text (choices).
+@warning_ignore_start("integer_division")
 
 const GLYPH: int = 0
 const STEP_PAUSE: int = 1

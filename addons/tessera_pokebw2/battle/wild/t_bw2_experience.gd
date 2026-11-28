@@ -17,6 +17,7 @@ extends RefCounted
 ## battle order with `fainted`, `faced` (it faced the defeated one), `item`, `level`, `max_total`
 ## (its curve's experience at level 100) and optionally `traded`, `foreign`. Returns the experience
 ## of each, 0 for those that get none.
+@warning_ignore_start("integer_division")
 
 const EXP_SHARE: String = "expshare"
 const LUCKY_EGG: String = "luckyegg"

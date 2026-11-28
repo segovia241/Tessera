@@ -19,6 +19,7 @@ extends Node
 ## come and go in a little cloud (`TBw2WildPuff`), rustle the grass they come out of, sparkle when
 ## shiny, and at night most are found asleep (`TBw2WildProfile.sleeps_at_night`, `SLEEP_CHANCE`).
 ## How each reacts to the player is `TBw2WildController`'s.
+@warning_ignore_start("integer_division")
 
 const FLAG: StringName = &"VAR_WILD_OVERWORLD"
 const MODE_CLASSIC: int = 0

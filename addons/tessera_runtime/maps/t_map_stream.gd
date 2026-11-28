@@ -7,6 +7,7 @@ extends Node2D
 ## Neighbour layers come cut into bands of at most CHUNK_CELLS cells (cut on a worker thread, `cut`)
 ## and one band is added per frame; the views of the last KEEP maps stay, and older ones are freed one
 ## layer per frame, so the cost of streaming never lands on a single frame.
+@warning_ignore_start("integer_division")
 
 const NAME: String = "TesseraMapStream"
 const CHUNK_CELLS: int = 600

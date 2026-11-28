@@ -1,5 +1,6 @@
 class_name JS
 extends RefCounted
+@warning_ignore_start("integer_division")
 
 static var global_obj: Dictionary = {"Config": NULL}
 

@@ -3,6 +3,7 @@ extends RefCounted
 ## Which keys and gamepad controls press each TPad button. Defaults come from the pad_* actions of
 ## the project's Input Map (built-in ones when the project does not define them); the player's
 ## changes are saved apart in user://tessera_input.cfg. Use TInputBindings.shared().
+@warning_ignore_start("integer_division")
 
 signal changed
 

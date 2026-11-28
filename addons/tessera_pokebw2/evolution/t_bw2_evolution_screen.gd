@@ -17,6 +17,7 @@ extends TGameScreen
 ## B while the pieces fly (and the evolution can be stopped) stops it: the sparkles stop, the pieces
 ## come back and the old form shows again, "Huh? X stopped evolving!". Built in code and put on the
 ## screens' stack, so the message box shows over it.
+@warning_ignore_start("integer_division")
 
 const FPS: float = 60.0
 const STAGE: Vector2 = Vector2(256.0, 192.0)

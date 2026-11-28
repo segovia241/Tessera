@@ -4,6 +4,7 @@ extends RefCounted
 ## experience, origin. Stats come from the battle dex (`BattleDex`) with the standard formulas, so a
 ## Pokémon has the same HP here and in battle. `to_dict` / `from_dict` are the save shape,
 ## `to_packed` / `from_packed` the Showdown packed team entry battles start from.
+@warning_ignore_start("integer_division")
 
 const MAX_LEVEL: int = 100
 const MAX_MOVES: int = 4

@@ -3,6 +3,7 @@ extends RefCounted
 ## The Nintendo DS fixed point the battle formulas of Black 2 / White 2 use (`fx32`, 12 bits of
 ## fraction, NitroSDK's `FX32_CONST`, `FX_MUL`, `FX_Div` and `FX_Sqrt`), so the results are the
 ## game's to the last unit.
+@warning_ignore_start("integer_division")
 
 const SHIFT: int = 12
 const ONE: int = 1 << SHIFT

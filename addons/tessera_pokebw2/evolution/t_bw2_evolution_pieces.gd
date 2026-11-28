@@ -5,6 +5,7 @@ extends RefCounted
 ## turn white there), the old form's pieces give way to the new one's two a frame from the middle
 ## rows out, and the pieces fly back home two a frame from the last. Positions are in the scene's 3D
 ## units (the sprite is `SPRITE_WIDTH` wide, the camera 100 units away); `project` gives the screen.
+@warning_ignore_start("integer_division")
 
 const SPRITE_WIDTH: float = 36.397023
 const SPRITE_PIXELS: int = 96

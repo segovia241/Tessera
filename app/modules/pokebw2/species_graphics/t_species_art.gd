@@ -19,6 +19,7 @@ extends RefCounted
 ##   weight, color, shape}}), for the Pokédex.
 ## Where the project has nothing, the art Tessera ships (the same folders a new project gets) is
 ## shown as the default. `prepare` turns a chosen file into what the game reads; `save` writes it.
+@warning_ignore_start("integer_division")
 
 enum Slot { FRONT, BACK, ICON, OVERWORLD, FOOTPRINT, OVERWORLD_SURF, OVERWORLD_FLY }
 

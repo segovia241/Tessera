@@ -8,6 +8,7 @@ extends RefCounted
 ## (`FieldEncount_CreateWildPkm`: PID with its gender, ability bit and shiny check, the Shiny Charm's
 ## rolls, nature, Synchronize, held item). Every roll comes from a [TBw2EncounterRandom] in pokebw2's
 ## order; the IVs, which B2W2 takes from its other generator (Mersenne Twister), from its `mt`.
+@warning_ignore_start("integer_division")
 
 const MODE_NORMAL: int = 0
 const MODE_EFFECT: int = 1

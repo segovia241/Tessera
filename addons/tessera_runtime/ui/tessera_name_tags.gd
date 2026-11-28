@@ -4,6 +4,7 @@ extends Node
 ## added as children of the character nodes when TesseraNetwork spawns them, so they follow the
 ## character for free. Tags of players sharing a cell stack upward in peer id order, so they never
 ## overlap. Place it anywhere in the map scene.
+@warning_ignore_start("integer_division")
 
 ## Network to follow. Empty uses the first TesseraNetwork of the map.
 @export var network: TesseraNetwork

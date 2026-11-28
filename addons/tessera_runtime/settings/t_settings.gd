@@ -6,6 +6,7 @@ extends RefCounted
 ## save slot. `describe` adds what an options screen needs to show an option (title, kind, section,
 ## order, range or choices), so the screen is built from the definitions and a module's options
 ## appear without the runtime knowing them.
+@warning_ignore_start("integer_division")
 
 const AUDIO_MASTER: StringName = &"audio/master"
 const AUDIO_MUSIC: StringName = &"audio/music"

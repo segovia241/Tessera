@@ -4,6 +4,7 @@ extends RefCounted
 ## for item balls and hidden items, `berrytree(item, quantity, key)` for berry trees (its berries
 ## once a day), `setwildbattle(species, level)` and `dowildbattle` for static Pokémon (the wild
 ## battle with its transition; won or caught, the character goes away through its flag).
+@warning_ignore_start("integer_division")
 
 const PROGRAM_PREFIX: String = "bw2-event://"
 const BERRY_TEXT_PREFIX: String = "bw2_berry_day_"

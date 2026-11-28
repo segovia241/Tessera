@@ -1,4 +1,5 @@
 extends SceneTree
+@warning_ignore_start("integer_division")
 
 const OUT_DIR: String = "assets/bw2/characters"
 const FRAME: int = 32

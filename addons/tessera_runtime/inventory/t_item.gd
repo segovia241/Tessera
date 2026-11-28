@@ -3,6 +3,7 @@ extends Resource
 ## One kind of item the player can carry: what the bag, shops and scripts need to know about it.
 ## Save one per file (`.tres`) and register it with `TItems.register`, or build it in code. What
 ## using it does is not here: `field_effect` names a handler registered with `TItemUse`.
+@warning_ignore_start("integer_division")
 
 ## Unique id, lowercase: what the save, scripts (`ITEM_POTION` is read as `potion`) and code use.
 @export var id: StringName = &""

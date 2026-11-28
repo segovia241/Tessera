@@ -7,6 +7,7 @@ extends RefCounted
 ## for `surf` (the Pokémon itself on the water, no Surf mount under it). The species graphics editor
 ## and its bulk import write them. A state without its own sheet uses the walking one; a species without any
 ## uses its menu icon (both frames, every direction, at 32 pixels), as a stand-in until it gets one.
+@warning_ignore_start("integer_division")
 
 enum State { WALK, FLY, SURF }
 

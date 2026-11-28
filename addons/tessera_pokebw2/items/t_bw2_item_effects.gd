@@ -4,6 +4,7 @@ extends RefCounted
 ## the party screen and the item's effects (HP, status problems, reviving) are applied to it.
 ## Effects that need systems that do not exist yet (PP, EVs, level, evolution) are not handled, so
 ## the bag says those items cannot be used.
+@warning_ignore_start("integer_division")
 
 const SUPPORTED: PackedStringArray = ["hp_restore", "hp_restore_amount", "revive", "sleep_heal", "poison_heal", "burn_heal", "freeze_heal", "paralysis_heal", "confusion_heal", "infatuation_heal"]
 const STATUS_HEALS: Dictionary[String, PackedStringArray] = {

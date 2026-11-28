@@ -2,6 +2,7 @@ class_name TMotion
 extends RefCounted
 ## Motion ids (the "speed" of a step) and their per-frame pixel and jump-arc tables. Tables are
 ## defined at 16 px tiles and scaled for other tile sizes; frame counts never change.
+@warning_ignore_start("integer_division")
 
 const WALK_SLOW: int = 0
 const WALK: int = 1

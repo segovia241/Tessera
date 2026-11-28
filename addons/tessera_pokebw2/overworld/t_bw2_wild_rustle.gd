@@ -4,6 +4,7 @@ extends Node2D
 ## tall grass are. A hidden Pokémon (`pokemon`, made when the grass starts to rustle) waits in the
 ## cell; stepping into it starts its battle. It stops after `LIFE_TICKS`. The grass shakes with the
 ## tall grass step effect's frames when the game has one, else with drawn leaves.
+@warning_ignore_start("integer_division")
 
 const LIFE_TICKS: int = 60 * 7
 const FRAME_MS: int = 110

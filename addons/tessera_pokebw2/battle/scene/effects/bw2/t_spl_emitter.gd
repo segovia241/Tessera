@@ -9,6 +9,7 @@ extends Node2D
 ## It runs at 60 steps per second, as the DS. Positions are in the units of B2W2's orthographic
 ## projection (x from -4 to 4, y from -3 to 3 on the 256x192 screen, y up) and are drawn at
 ## `px_per_unit` pixels per unit with y down; the node stands where unit (0, 0) is.
+@warning_ignore_start("integer_division")
 
 signal finished
 

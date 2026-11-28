@@ -9,6 +9,7 @@ extends RefCounted
 ## custom data `data_fields`, the fields it sets (FIELD_BLOCKED, FIELD_ELEVATION, FIELD_BEHAVIOR),
 ## so a data layer only overrides what its tiles say. Build it with [method build] or the tool
 ## `tools/maps/make_data_tiles.gd`, which writes it as a .tres.
+@warning_ignore_start("integer_division")
 
 const DATA_BLOCKED: String = "blocked"
 const DATA_ELEVATION: String = "elevation"

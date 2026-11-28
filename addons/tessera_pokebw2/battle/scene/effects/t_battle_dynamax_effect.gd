@@ -11,6 +11,7 @@ extends TBattleMechanicEffect
 ##   4. `shrink(restore)`: red energy wraps it, `restore` (normal size and form) is called, it
 ##      shrinks, the clouds dissolve and the effect frees itself.
 ## The aura frees itself when the Pokémon leaves the slot or faints without an end event.
+@warning_ignore_start("integer_division")
 
 const PHASE_NONE: StringName = &""
 const PHASE_DARKEN: StringName = &"darken"

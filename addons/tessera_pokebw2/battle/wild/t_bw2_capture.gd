@@ -13,6 +13,7 @@ extends RefCounted
 ## Not in B2W2, so ×1 here as there: the Apricorn Balls, Safari, Sport, Park, Dream, Cherish,
 ## Premier, Luxury, Heal and Friend Balls (Heal and Friend do their thing after the capture). The
 ## Pass Power capture bonus does not exist in Tessera.
+@warning_ignore_start("integer_division")
 
 const MASTER_BALL: String = "masterball"
 const MAX_SHAKES: int = 3

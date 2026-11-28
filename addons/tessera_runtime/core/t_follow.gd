@@ -7,6 +7,7 @@ extends TActorComponent
 ## followed by appearing on the cell it left. The actor needs no controller; give it this
 ## component (name `NAME`) and keep it right after its leader in the world's order
 ## (`TWorld.order_after`) so both step on the same tick.
+@warning_ignore_start("integer_division")
 
 const NAME: StringName = &"follow"
 const SLIDE_BIT: int = 1 << 8

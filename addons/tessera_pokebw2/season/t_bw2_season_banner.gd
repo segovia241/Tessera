@@ -8,6 +8,7 @@ extends Control
 ## field's 30 frames per second (one frame every two physics ticks) and A skips the stay; the
 ## standalone one (game start) runs at 60. The scene is the design: the script reaches its nodes only
 ## through the exported properties.
+@warning_ignore_start("integer_division")
 
 signal finished
 signal state_changed(state: int, season: int)

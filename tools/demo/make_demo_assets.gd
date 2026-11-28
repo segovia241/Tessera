@@ -1,4 +1,5 @@
 extends SceneTree
+@warning_ignore_start("integer_division")
 
 const T: int = 16
 const ROOT: String = "res://"

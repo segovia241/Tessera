@@ -7,6 +7,7 @@ extends RefCounted
 ## with the game (a game var) and only moves to the target when the player arrives through a warp
 ## at a seasonal exterior map ([method TBw2MapProperties.is_seasonal]), as `EventMapChange_LoadSeasons`
 ## does; then the season banner shows every season that went by, and the place name waits for it.
+@warning_ignore_start("integer_division")
 
 enum Mode { MONTH_B2W2, METEOROLOGICAL, FIXED }
 

@@ -5,6 +5,7 @@ extends Node2D
 ## `cells` map cells placed on the wall tiles. While a `TBw2HealMachine` heals, it shows each party
 ## Pokémon's menu icon (both frames, as the party screen) in a grid over the screen's glow; idle it
 ## shows the monitor (Emerald's two-frame screen) when `idle_screen` is set.
+@warning_ignore_start("integer_division")
 
 const GROUP: StringName = &"bw2_heal_monitor"
 const MONITOR: Texture2D = preload("res://addons/tessera_pokebw2/art/center/monitor.png")

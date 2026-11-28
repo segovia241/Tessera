@@ -16,6 +16,7 @@ extends Control
 ##   cells that turn and shrink one after another (`encounter_effect_cells.c`), then black.
 ##
 ## The scene is the design: every node is exported, and the timings are exported properties.
+@warning_ignore_start("integer_division")
 
 signal covered
 signal finished

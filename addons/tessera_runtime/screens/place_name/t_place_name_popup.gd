@@ -8,6 +8,7 @@ extends Control
 ## frames. A new name while one shows interrupts it: the shown one slides out from where it is,
 ## then the new one comes in. Subclasses add bands with [method _make_bands] and fill them in
 ## [method _fill]; a module can ship its own banner this way (two bands, a season icon).
+@warning_ignore_start("integer_division")
 
 signal finished
 

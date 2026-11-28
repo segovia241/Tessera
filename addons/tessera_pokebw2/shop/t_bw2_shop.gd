@@ -13,6 +13,7 @@ extends RefCounted
 ## `{"OLDALE_MART": {"name": "...", "items": [{"item": "pokeball", "flag": "FLAG_ADVENTURE_STARTED"},
 ## {"item": "potion"}, {"item": "superpotion", "badges": 1}]}}`, each item on sale only while its
 ## flag is set (when it has one) and the player has at least its badges (when it says).
+@warning_ignore_start("integer_division")
 
 const MARTS_FILE: String = "res://addons/tessera_pokebw2/items/data/marts.json"
 const GAME_MARTS: String = "res://data/marts.json"

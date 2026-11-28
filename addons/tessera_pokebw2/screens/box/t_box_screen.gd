@@ -16,6 +16,7 @@ extends TGameScreen
 ## `TBoxSlot`s, `wallpaper` takes the box's wallpaper (`WALLPAPER_PATH`), the labels and the menus are
 ## plain nodes. Every picture is drawn 1:1 (never resized); texts use the game's pixel fonts at their
 ## own size. What the cursor carries leaves its slots and follows the cursor in `held_layer`.
+@warning_ignore_start("integer_division")
 
 const SCREEN_ID: StringName = &"box"
 const MODE_ACTION: StringName = &"box_mode"

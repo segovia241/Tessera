@@ -10,6 +10,7 @@ extends Control
 ## erases), as porymap. Events (the player's start, characters, warps) are drawn over the tiles; the
 ## select tool picks one (click), moves it (drag; one undo step) and double-clicking a warp asks to
 ## open where it leads.
+@warning_ignore_start("integer_division")
 
 signal hovered(cell: Vector2i, inside: bool)
 signal zoom_changed(zoom: float)

@@ -11,6 +11,7 @@ extends TBattleMechanicEffect
 ##   3. `restore()`: the light comes back and the effect frees itself.
 ## The same script plays Primal Reversion and Mega Rayquaza from their own scenes: other colours
 ## and, for the primal ones, an icon (`symbol_texture`) over the Pokémon when the light bursts.
+@warning_ignore_start("integer_division")
 
 @export_group("Wrap")
 @export var charge_time: float = 2.4

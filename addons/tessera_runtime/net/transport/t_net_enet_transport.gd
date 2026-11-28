@@ -5,6 +5,7 @@ extends TNetTransport
 ## mapping worked and the router's public address. Without UPnP the host forwards the UDP port by
 ## hand. The router is reached through a TNetPortMapper (UPnP by default; tests inject a fake), and
 ## results are collected in poll().
+@warning_ignore_start("integer_division")
 
 signal upnp_finished(mapped: bool, public_address: String, message: String)
 

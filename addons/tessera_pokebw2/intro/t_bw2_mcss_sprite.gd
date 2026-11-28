@@ -7,6 +7,7 @@ extends Node2D
 ## `tools/pokebw2/import_intro_art.py`. Every node runs its own cell animation from the time it was
 ## shown (the files' "continue" mode), at 60 frames a second; the first node and the first OAM are in
 ## front.
+@warning_ignore_start("integer_division")
 
 signal animation_finished
 

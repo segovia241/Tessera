@@ -3,6 +3,7 @@ extends RefCounted
 ## A project's `TileSet` (`.tres`) as the map editor draws it: its tile size and, per atlas source,
 ## the texture (loaded from the project's image files) and how its cells are laid out. Tile sets
 ## made in code (the data layers' generated tiles, embedded images) are not read here.
+@warning_ignore_start("integer_division")
 
 ## One atlas source: its texture and the layout of its cells.
 class Source:

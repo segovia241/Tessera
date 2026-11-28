@@ -3,6 +3,7 @@ extends RefCounted
 ## Small theme for in-game menus, sized in density-independent pixels of the viewport they draw in:
 ## the window with HD menus, the game's low base resolution in pixel mode. Sizes come from how many
 ## window pixels one viewport pixel covers, so touch targets stay at least 48 dp and text readable.
+@warning_ignore_start("integer_division")
 
 const TITLE: StringName = &"MenuTitle"
 const SECTION: StringName = &"MenuSection"

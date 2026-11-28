@@ -10,6 +10,7 @@ extends RefCounted
 ## - A failure costs the turn ("Couldn't get away!", message 0x49) and adds one attempt.
 ## Trapping (Shadow Tag, Arena Trap, Mean Look, binding moves...) is checked before: the player is
 ## told "Can't escape!" (0x4a) and chooses again.
+@warning_ignore_start("integer_division")
 
 const RESULT_ESCAPED: String = "escaped"
 const RESULT_FAILED: String = "failed"

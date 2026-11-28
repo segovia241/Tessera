@@ -11,6 +11,7 @@ extends Node2D
 ## nodes anywhere below this node are registered when the map starts. TesseraWarp nodes lead to other
 ## maps through TMapTravel. Maps listed in the properties' connections are drawn beside this one
 ## (TMapNeighbors, TMapStream) and the player walks into them without a fade.
+@warning_ignore_start("integer_division")
 
 signal map_ready
 signal actor_interacted(actor_node: TesseraActor, target_node: TesseraActor, cell: Vector2i)

@@ -10,6 +10,7 @@ extends RefCounted
 ## that way is one frame. The image is scanned once: which cells hold something (`frames`) and the
 ## union of their used pixels (`used`), whose bottom center is where the feet go.
 ## A still sheet (any other texture) is one frame whose feet are its bottom center.
+@warning_ignore_start("integer_division")
 
 const DEFAULT_FRAME_SIZE: int = 160
 const DEFAULT_FRAME_TIME: float = 0.12

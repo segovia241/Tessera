@@ -6,6 +6,7 @@ extends Node2D
 ## behind the Pokémon. Everything is drawn in the layout's coordinates, so the battle camera moves
 ## it with the stage. `speed` scales every duration, as in `TBattleEffects`. The effect's own
 ## lights are smooth gradients (linear filter); the copies of pixel art it shows stay sharp.
+@warning_ignore_start("integer_division")
 
 signal finished
 

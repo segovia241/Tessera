@@ -5,6 +5,7 @@ extends CanvasLayer
 ## big they are). The pause action (+ on the controller) or the small corner button opens it;
 ## Escape or Close hides it. While it is open the local player stands still. Changes are saved at
 ## once.
+@warning_ignore_start("integer_division")
 
 enum Tab { KEYBOARD, GAMEPAD, OPTIONS }
 enum TouchMode { AUTO, ALWAYS, NEVER }

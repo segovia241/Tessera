@@ -3,6 +3,7 @@ extends Control
 ## The picture of one Pokémon for menus. `kind` chooses what it shows: the menu icon (two frames
 ## that alternate), or the animated front or back sprite of battles standing on the `sprite` node.
 ## Art comes from `provider`, the same resource battles use.
+@warning_ignore_start("integer_division")
 
 signal pressed
 

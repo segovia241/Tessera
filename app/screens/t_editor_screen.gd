@@ -6,6 +6,7 @@ extends TScreen
 ## The map view's shortcuts work from anywhere in the screen (`TMapView`); tools as porymap:
 ## N pencil, B bucket, E eyedropper, Ctrl+Z / Ctrl+Y (or Ctrl+Shift+Z) undo / redo, Ctrl+S save.
 ## Leaving a map with unsaved changes asks first.
+@warning_ignore_start("integer_division")
 
 ## Wide enough for the five tabs and the palettes at 2x.
 const SIDE_WIDTH: int = 420

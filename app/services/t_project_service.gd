@@ -5,6 +5,7 @@ extends RefCounted
 ## template when one is chosen. Sources are read through DirAccess/FileAccess so they work from a
 ## .pck; in exported builds pre-packed zips under res://app/bundles/ are used when present.
 ## See docs/dev/UI.md.
+@warning_ignore_start("integer_division")
 
 const DEFAULT_REGISTRY: String = "user://projects.json"
 const BASE_TEMPLATE: String = "res://templates/game_base"

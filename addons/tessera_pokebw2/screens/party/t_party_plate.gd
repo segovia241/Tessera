@@ -5,6 +5,7 @@ extends Control
 ## status icon. Without status and with HP it shows the level; otherwise the status icon. A plate
 ## without a Pokémon shows the empty background. Sizes are DS pixels: the screen draws it at 2x.
 ## The backgrounds are Black / White's plates (`TPartyPlateSkin`).
+@warning_ignore_start("integer_division")
 
 signal pressed(plate: TPartyPlate)
 

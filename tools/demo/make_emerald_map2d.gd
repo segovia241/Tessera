@@ -1,4 +1,5 @@
 extends SceneTree
+@warning_ignore_start("integer_division")
 
 const TILESETS_DIR: String = "assets/emerald/tilesets"
 const CHARACTERS_DIR: String = "assets/bw2/characters"

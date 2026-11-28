@@ -7,6 +7,7 @@ extends TGameScreen
 ## OK?", then "Here you are! Thank you!" and "You put away the X in the Y pocket."; ten Poké Balls or
 ## more add a Premier Ball. Too little money: "You don't have enough money."; no room: "You can't take
 ## any more of this item.". Cancel or "Cancel" leaves. Built in code.
+@warning_ignore_start("integer_division")
 
 const PREMIER_FOR: StringName = &"pokeball"
 const PREMIER_BALL: StringName = &"premierball"

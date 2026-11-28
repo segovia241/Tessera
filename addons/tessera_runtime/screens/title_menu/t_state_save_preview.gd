@@ -3,6 +3,7 @@ extends Control
 ## What every save shows before it is loaded (`TSavePreviews`, id `tessera.state`): the player's
 ## name, the place, the play time and the player's sprite, read from the summary of `TGameState`.
 ## Every node is optional.
+@warning_ignore_start("integer_division")
 
 const PREVIEW_ID: StringName = &"tessera.state"
 const SHEET_COLUMNS: int = 3
