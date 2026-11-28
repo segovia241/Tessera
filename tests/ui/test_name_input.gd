@@ -17,6 +17,7 @@ func run() -> void:
 	TNameInputScreen.forget_pages()
 	_test_registered()
 	_test_page()
+	await _test_hides_pad()
 	await _test_screen(true)
 	if _has_module():
 		await _test_screen(false)
@@ -529,3 +530,13 @@ func _test_module_look() -> void:
 	check_eq(screen.key_of("q").get_global_rect().position, Vector2(144, 120), "module look: the qwerty rows are where B2W2 has them")
 	screen.close()
 	await _frames(2)
+
+
+func _test_hides_pad() -> void:
+	TGameScreens.open(self, TNameInputScreen.SCREEN_ID, {"max_length": 7})
+	await process_frame
+	check(TTouchControls.hidden_by.has(TNameInputScreen.HIDES_PAD), "the on-screen pad hides while a name is written")
+	TGameScreens.close_all()
+	await process_frame
+	await process_frame
+	check(not TTouchControls.hidden_by.has(TNameInputScreen.HIDES_PAD), "and comes back after")

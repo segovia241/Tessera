@@ -12,6 +12,9 @@ extends TGameScreen
 ## The scene sets the art (`professor`, `pokemon`, `background`) and where things stand on the stage;
 ## the texts are translation keys.
 
+## Hides the on-screen pad while this screen shows: the professor's talk is moved on by touching its messages and choices.
+const HIDES_PAD: StringName = &"intro"
+
 const SCREEN_ID: StringName = &"bw2_intro"
 const STAGE: Vector2 = Vector2(256.0, 192.0)
 const GENDER_VAR: StringName = &"player_gender"
@@ -209,3 +212,11 @@ func _draw() -> void:
 
 func _action(_action_name: StringName) -> bool:
 	return true
+
+
+func _enter_tree() -> void:
+	TTouchControls.hide_for(get_tree(), HIDES_PAD)
+
+
+func _exit_tree() -> void:
+	TTouchControls.show_for(get_tree(), HIDES_PAD)

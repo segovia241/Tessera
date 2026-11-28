@@ -8,6 +8,8 @@ func run() -> void:
 	check(TGameScreens.has(TBw2IntroScreen.SCREEN_ID), "intro: the screen is registered")
 	var intro: TBw2IntroScreen = TGameScreens.open(get_root().get_tree(), TBw2IntroScreen.SCREEN_ID) as TBw2IntroScreen
 	intro.start_map = ""
+	await process_frame
+	check(TTouchControls.hidden_by.has(TBw2IntroScreen.HIDES_PAD), "intro: the on-screen pad hides during the intro")
 	var saw_pokemon: bool = false
 	var saw_throw: bool = false
 	for i: int in 12000:
@@ -28,6 +30,8 @@ func run() -> void:
 	check_eq(TSave.state().player_name, "Rosa", "intro: the name")
 	check(not TGameScreens.any_open(), "intro: it closes at the end")
 	check_eq(TBw2PlayerLook.swapped(load("res://templates/pokebw2/assets/bw2/characters/nate.png")).resource_path.get_file(), "rosa.png", "look: a girl's sheets are Rosa's")
+	await process_frame
+	check(not TTouchControls.hidden_by.has(TBw2IntroScreen.HIDES_PAD), "intro: the pad comes back after it")
 
 
 func _press() -> void:

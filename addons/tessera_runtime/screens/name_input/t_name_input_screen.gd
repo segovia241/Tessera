@@ -8,6 +8,9 @@ extends TCursorScreen
 ## `pokemon`, `species`). The result is the text written, or null when it was cancelled. The scene is the
 ## design: keys, tabs, boards and character slots are scenes of their own.
 
+## Hides the on-screen pad while this screen shows: its keyboard is touched directly.
+const HIDES_PAD: StringName = &"name_input"
+
 const SCREEN_ID: StringName = &"name_input"
 const CASE_ACTION: StringName = &"name_input_case"
 const UNLIMITED: int = 0
@@ -806,3 +809,11 @@ func _play(stream: AudioStream) -> void:
 		return
 	sound_player.stream = stream
 	sound_player.play()
+
+
+func _enter_tree() -> void:
+	TTouchControls.hide_for(get_tree(), HIDES_PAD)
+
+
+func _exit_tree() -> void:
+	TTouchControls.show_for(get_tree(), HIDES_PAD)
