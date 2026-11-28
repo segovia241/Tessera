@@ -4,7 +4,7 @@
 
 `TBw2Cries` (addons/tessera_pokebw2/cries): a species' cry is `<id>.ogg` (or `.wav`, `.mp3`) in the
 game's `res://assets/pokemon/cries` (the species graphics editor writes there), else in the module's
-art: 1026 cries from Pokémon Essentials copied by `tools/pokebw2/import_cries_ex.py`. Forms use their base species'. One plays at a time, on the Voice bus.
+art: the cries of B2W2's 649 species from Pokémon Essentials, copied by `tools/pokebw2/import_cries_ex.py` (later species are not shipped, nor their overworld sheets). Forms use their base species'. One plays at a time, on the Voice bus.
 
 - Scripts: `playmoncry SPECIES, MODE` (`SPECIES_PIKACHU`, a name, or a variable holding a dex number;
   `CRY_MODE_*`, the faint mode lower and slower) and `waitmoncry`.

@@ -4,7 +4,9 @@ sheets: addons/tessera_pokebw2/art/pokemon/overworld/<species id>/normal.png, sh
 female_shiny.png. Their sheets are 4 by 4 frames (rows down, left, right, up; four walking frames);
 Tessera's are 3 by 4 (idle, step, other step; rows down, up, left, right), at 1x (Essentials draws
 them at 2x for its 32 px tiles; Tessera's tiles are 16 px as the DS). Files already there are
-kept. Form sheets (NAME_1.png...) are left out: forms use their base species' sheet.
+kept. Form sheets (NAME_1.png...) are left out: forms use their base species' sheet. Only B2W2's
+species (national #1-649, read from the battle dex) are converted, so the module ships what the
+game has.
 
     python3 tools/pokebw2/import_followers_ex.py "<Essentials>/Graphics/Characters"
 """
@@ -17,6 +19,16 @@ from PIL import Image
 ROWS = [0, 3, 1, 2]
 COLUMNS = [0, 1, 3]
 SPECIAL_IDS = {"NIDORANfE": "nidoranf", "NIDORANmA": "nidoranm"}
+LAST_SPECIES = 649
+DEX = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "..", "addons", "tessera_pokebw2", "battle", "showdown", "dex_data", "species"))
+
+
+def national_number(sid):
+    path = os.path.join(DEX, sid + ".tres")
+    if not os.path.exists(path):
+        return 0
+    found = re.search(r"^num = (-?\d+)", open(path, encoding="utf-8", errors="ignore").read(), re.M)
+    return int(found.group(1)) if found else 0
 
 
 def species_id(name):
@@ -72,6 +84,8 @@ def main():
                 continue
             female = match.group(2) is not None
             name = ("female" if female else "normal") if not shiny else ("female_shiny" if female else "shiny")
+            if not 1 <= national_number(species_id(match.group(1))) <= LAST_SPECIES:
+                continue
             target = os.path.normpath(os.path.join(out, species_id(match.group(1)), name + ".png"))
             if os.path.exists(target):
                 kept += 1
