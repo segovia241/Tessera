@@ -5,7 +5,7 @@
   (heel), as the Pokédex draws its two 16x8 cells. Written to
   templates/pokebw2/assets/bw2/pokemon/footprints/<id>.png.
 - Menu icons: pokebw2's res/pokemon/<species>/icon.png (two 32x32 frames stacked, palette index 0
-  clear) become Tessera's format, the two frames in a row at 2x (128x64), in
+  clear) become Tessera's format, the two frames in a row at 1:1 (64x32), in
   templates/pokebw2/assets/bw2/pokemon/icons/<id>.png; icons already there are kept.
 - Pokédex data: the official B2W2 entries (category, description; English and Spanish), height (m)
   and weight (kg) from pokebw2's data.json; colour and body shape names, and Spanish texts for the
@@ -54,7 +54,7 @@ def icon(path):
         for x in range(source.width):
             if pixels[x, y] != 0:
                 row.putpixel((x + (32 if y >= 32 else 0), y % 32), colours[x, y])
-    return row.resize((128, 64), Image.NEAREST)
+    return row
 
 
 def main():

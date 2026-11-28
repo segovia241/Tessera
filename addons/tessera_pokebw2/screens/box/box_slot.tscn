@@ -55,7 +55,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 expand_mode = 1
-stretch_mode = 5
+stretch_mode = 3
 
 [node name="Cursor" type="Panel" parent="."]
 visible = false

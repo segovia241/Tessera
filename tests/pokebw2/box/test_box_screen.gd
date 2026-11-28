@@ -86,7 +86,7 @@ func _test_move_mode() -> void:
 	await _press(TPad.Y)
 	check(screen.mode == TBoxScreen.Mode.MOVE and screen.mode_label.text == "Move", "mode: Y turns the cursor blue (%s, %s)" % [screen.mode, screen.mode_label.text])
 	await _press(TPad.A)
-	check(screen.held.size() == 1 and screen.held_icon.visible, "move: A picks the Pokémon up")
+	check(screen.held.size() == 1 and screen.held_layer.visible and screen.box_slots[0].pokemon == null, "move: A picks the Pokémon up (it leaves its slot)")
 	await _press(TPad.DPAD_RIGHT, 2)
 	await _press(TPad.A)
 	check(boxes.at(0, 0) == null and boxes.at(0, 2).species == "Snivy" and screen.held.is_empty(), "move: A puts it down on an empty slot")
@@ -131,6 +131,22 @@ func _test_multi() -> void:
 	await _press(TPad.DPAD_DOWN, 2)
 	await _press(TPad.A)
 	check(boxes.at(0, 2) == null and boxes.at(0, 7) == null and boxes.at(0, 22).species == "Patrat" and boxes.at(0, 27).species == "Oshawott", "multi: the group is put down keeping its shape")
+	screen.index = 21
+	screen.anchor = -1
+	screen.refresh()
+	await _press(TPad.A)
+	await _press(TPad.DPAD_RIGHT)
+	await _press(TPad.DPAD_DOWN)
+	await _press(TPad.A)
+	check(screen.held.size() == 2 and screen.box_slots[22].pokemon == null and screen.held_layer.get_child_count() == 2, "multi: the group leaves its slots and follows the cursor")
+	await _press(TPad.DPAD_RIGHT)
+	await _press(TPad.A)
+	check(screen.held.size() == 2 and screen.message_box.visible and screen.message_label.text == "There's no room for them there.", "multi: no room is told in the screen")
+	await _press(TPad.A)
+	check(not screen.message_box.visible, "multi: A closes the message")
+	await _press(TPad.B)
+	check(screen.held.is_empty() and boxes.at(0, 22).species == "Patrat" and boxes.at(0, 27).species == "Oshawott" and screen.box_slots[22].pokemon != null, "multi: B puts the group back")
+	screen.area = TBoxScreen.Area.BOX
 	await _press(TPad.Y)
 
 

@@ -33,17 +33,9 @@ const SUMMARY_SCREEN: StringName = &"summary"
 @export var back_button: BaseButton
 ## Closes every open screen (field mode only).
 @export var close_button: BaseButton
-## The background: Godot's Parallax2D (its own `autoscroll`, `repeat_size` the tile's size and
-## `repeat_times` to cover the screen) with the tile as a Sprite2D; more layers are more Parallax2D
-## nodes before the plates. Restyle it in the scene.
-@export var background: Parallax2D
+## The background: a still tile repeated 1:1 over the screen (a TextureRect). Restyle it in the scene.
+@export var background: TextureRect
 @export_group("Behaviour")
-## Pixels per second the background drifts (the Parallax2D's autoscroll; zero stops it).
-@export var background_scroll: Vector2 = Vector2(-8, 6):
-	set(value):
-		background_scroll = value
-		if background != null:
-			background.autoscroll = value
 ## Steps (8 pixels each, one per tick) the plates slide out when two Pokémon switch places.
 @export var switch_steps: int = 16
 ## Ticks a held direction waits before repeating, and between repeats.
@@ -91,8 +83,6 @@ func _opened() -> void:
 	menu_entries = args.get("menu_entries", Callable()) as Callable if args.get("menu_entries") is Callable else Callable()
 	if args.get("prompt") is String:
 		prompt_key = str(args["prompt"])
-	if background != null:
-		background.autoscroll = background_scroll
 	if menu != null:
 		menu.chosen.connect(_on_menu_chosen)
 		menu.cancelled.connect(_on_menu_cancelled)

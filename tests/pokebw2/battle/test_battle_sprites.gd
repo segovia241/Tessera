@@ -120,7 +120,7 @@ func _test_resolution(provider: TBattleSpriteProvider) -> void:
 	check_eq(missing.feet_offset(), Vector2(-48.0, -96.0), "still sheets stand on their bottom center")
 	check(provider.has_own_sheet("Charizard-Gmax", false) and not provider.has_own_sheet("Charizard-Mega-Y", false), "own sheets told from base fallbacks")
 	var icon: Texture2D = provider.icon("Pikachu")
-	check(icon != null and icon.get_size() == Vector2(64.0, 64.0), "icon is the first 64x64 frame")
+	check(icon != null and icon.get_size() == Vector2(32.0, 32.0), "icon is the first 32x32 frame, 1:1 as B2W2")
 	check(provider.icon("Notamon") == null, "no icon without a file")
 	var still: Texture2D = provider.still("Pikachu", false)
 	check(still is AtlasTexture and still.get_size() == Vector2(provider.sheet("Pikachu", false).used.size), "still frame cut to the used box")

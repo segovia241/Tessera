@@ -14,7 +14,8 @@ extends TGameScreen
 ##
 ## The scene holds every part as a node (restyle or move them): `party_slots` and `box_slots` are
 ## `TBoxSlot`s, `wallpaper` takes the box's wallpaper (`WALLPAPER_PATH`), the labels and the menus are
-## plain nodes.
+## plain nodes. Every picture is drawn 1:1 (never resized); texts use the game's pixel fonts at their
+## own size. What the cursor carries leaves its slots and follows the cursor in `held_layer`.
 
 const SCREEN_ID: StringName = &"box"
 const MODE_ACTION: StringName = &"box_mode"
@@ -46,7 +47,11 @@ enum Area { PARTY, BOX, HEADER }
 @export var info_ability: Label
 @export var info_nature: Label
 @export_group("Overlays")
-@export var held_icon: TextureRect
+## Holds the icons of what the cursor carries (one `TextureRect` per Pokémon, made here).
+@export var held_layer: Control
+## Where the carried icons sit from the cursor's slot, and the step between them in a group.
+@export var held_offset: Vector2 = Vector2(-2, -14)
+@export var held_step: Vector2 = Vector2(28, 24)
 ## The menu of a Pokémon and of the box (a `TPartyMenu`, as the party screen).
 @export var menu: TPartyMenu
 @export var box_list: Control
@@ -55,6 +60,8 @@ enum Area { PARTY, BOX, HEADER }
 ## The box list's cursor.
 @export var box_list_cursor: Color = Color(1.0, 0.85, 0.4)
 @export var box_list_text: Color = Color.WHITE
+## The screen's own message box (warnings and questions), closed with A or B.
+@export var message_box: Control
 @export var message_label: Label
 
 var boxes: TPokemonBoxes = null
@@ -69,6 +76,7 @@ var anchor: int = -1
 var busy: bool = false
 var list_index: int = 0
 var _picked: int = -2
+var _message_done: bool = true
 
 
 func _opened() -> void:
@@ -82,6 +90,8 @@ func _opened() -> void:
 		menu.cancelled.connect(func() -> void: _picked = -1)
 	if box_list != null:
 		box_list.visible = false
+	if message_box != null:
+		message_box.visible = false
 	refresh()
 
 
@@ -93,10 +103,10 @@ func refresh() -> void:
 	if box_name_label != null:
 		box_name_label.text = boxes.box_name(box)
 	for slot: int in box_slots.size():
-		box_slots[slot].show_pokemon(boxes.at(box, slot))
+		box_slots[slot].show_pokemon(null if _is_held(Area.BOX, box, slot) else boxes.at(box, slot))
 		box_slots[slot].set_selected(_in_selection(slot))
 	for slot: int in party_slots.size():
-		party_slots[slot].show_pokemon(party.at(slot) if slot < party.size() else null)
+		party_slots[slot].show_pokemon(party.at(slot) if slot < party.size() and not _is_held(Area.PARTY, 0, slot) else null)
 		party_slots[slot].set_selected(false)
 	_paint_cursor()
 	_paint_info()
@@ -122,13 +132,34 @@ func _paint_cursor() -> void:
 		party_slots[slot].set_cursor(area == Area.PARTY and slot == index, color)
 	if box_header != null:
 		box_header.modulate = color.lightened(0.4) if area == Area.HEADER else Color.WHITE
-	if held_icon != null:
-		held_icon.visible = not held.is_empty()
-		if not held.is_empty():
-			var target: Control = _cursor_control()
-			if target != null:
-				held_icon.global_position = target.global_position + Vector2(target.size.x * 0.35, -target.size.y * 0.45)
-			held_icon.texture = _icon_of(held[0]["pokemon"] as TPokemon)
+	_paint_held()
+
+
+func _is_held(where: Area, in_box: int, slot: int) -> bool:
+	for entry: Dictionary in held:
+		if entry["area"] == where and int(entry["index"]) == slot and (where == Area.PARTY or int(entry["box"]) == in_box):
+			return true
+	return false
+
+
+func _paint_held() -> void:
+	if held_layer == null:
+		return
+	for child: Node in held_layer.get_children():
+		held_layer.remove_child(child)
+		child.queue_free()
+	held_layer.visible = not held.is_empty()
+	var target: Control = _cursor_control()
+	if held.is_empty() or target == null:
+		return
+	held_layer.global_position = target.global_position
+	for entry: Dictionary in held:
+		var icon: TextureRect = TextureRect.new()
+		icon.texture = _icon_of(entry["pokemon"] as TPokemon)
+		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		icon.position = held_offset + Vector2(entry["offset"] as Vector2i) * held_step
+		held_layer.add_child(icon)
 
 
 func _cursor_control() -> Control:
@@ -198,6 +229,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _action(action_name: StringName) -> bool:
+	if not _message_done:
+		if action_name == &"interact" or action_name == &"cancel":
+			_message_done = true
+		return true
 	if menu != null and menu.is_open():
 		menu.handle_action(action_name)
 		return true
@@ -490,7 +525,10 @@ func _release(pokemon: TPokemon) -> void:
 	if area == Area.PARTY and _last_able(pokemon):
 		await _say(&"BOX_LAST_POKEMON")
 		return
-	if not await TMessage.ask(get_tree(), tr(&"BOX_RELEASE_ASK").format({"pokemon": pokemon.display_name()}), false):
+	_show_message(tr(&"BOX_RELEASE_ASK").format({"pokemon": pokemon.display_name()}))
+	var answer: int = await choose([&"BOX_YES", &"BOX_NO"])
+	_hide_message()
+	if answer != 0:
 		return
 	if area == Area.PARTY:
 		party.remove(party.index_of(pokemon))
@@ -498,7 +536,7 @@ func _release(pokemon: TPokemon) -> void:
 	else:
 		boxes.take(box, index)
 	refresh()
-	await TMessage.show(get_tree(), tr(&"BOX_RELEASED").format({"pokemon": pokemon.display_name()}))
+	await _say_text(tr(&"BOX_RELEASED").format({"pokemon": pokemon.display_name()}))
 
 
 ## A on the box's name: rename it or change its wallpaper.
@@ -564,6 +602,26 @@ func _box_list_action(action_name: StringName) -> bool:
 
 
 func _say(key: StringName) -> void:
-	busy = true
-	await TMessage.show(get_tree(), tr(key))
-	busy = false
+	await _say_text(tr(key))
+
+
+## Shows `text` in the screen's message box until A or B.
+func _say_text(text: String) -> void:
+	_show_message(text)
+	_message_done = false
+	while not _message_done and is_inside_tree():
+		await get_tree().process_frame
+	_message_done = true
+	_hide_message()
+
+
+func _show_message(text: String) -> void:
+	if message_label != null:
+		message_label.text = text
+	if message_box != null:
+		message_box.visible = true
+
+
+func _hide_message() -> void:
+	if message_box != null:
+		message_box.visible = false

@@ -6,9 +6,11 @@
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/party/background.png" id="4"]
 [ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/party/party_menu.tscn" id="5"]
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/box/wallpaper_00.png" id="6"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="7"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_green_small.ttf" id="8"]
 
 [sub_resource type="StyleBoxFlat" id="panel"]
-bg_color = Color(0.96, 0.96, 0.97, 0.94)
+bg_color = Color(0.96, 0.96, 0.97, 1)
 anti_aliasing = false
 border_width_left = 1
 border_width_top = 1
@@ -22,7 +24,7 @@ corner_radius_bottom_left = 3
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="dark"]
-bg_color = Color(0.09, 0.1, 0.14, 0.98)
+bg_color = Color(0.09, 0.1, 0.14, 1)
 anti_aliasing = false
 border_width_left = 1
 border_width_top = 1
@@ -35,7 +37,11 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 1
 
-[node name="BoxScreen" type="Control" node_paths=PackedStringArray("party_slots", "box_slots", "wallpaper", "box_name_label", "box_header", "mode_label", "hint_label", "info_sprite", "info_name", "info_level", "info_types", "info_item", "info_ability", "info_nature", "held_icon", "menu", "box_list", "box_list_grid")]
+[sub_resource type="Theme" id="list_theme"]
+default_font = ExtResource("7")
+default_font_size = 26
+
+[node name="BoxScreen" type="Control" node_paths=PackedStringArray("party_slots", "box_slots", "wallpaper", "box_name_label", "box_header", "mode_label", "hint_label", "info_sprite", "info_name", "info_level", "info_types", "info_item", "info_ability", "info_nature", "held_layer", "menu", "box_list", "box_list_grid", "message_box", "message_label")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -52,16 +58,18 @@ box_header = NodePath("Stage/Box/Header")
 mode_label = NodePath("Stage/Mode")
 hint_label = NodePath("Stage/Hint")
 info_sprite = NodePath("Stage/Info/Sprite")
-info_name = NodePath("Stage/Info/Lines/Name")
-info_level = NodePath("Stage/Info/Lines/Level")
-info_types = NodePath("Stage/Info/Lines/Types")
-info_item = NodePath("Stage/Info/Lines/Item")
-info_ability = NodePath("Stage/Info/Lines/Ability")
-info_nature = NodePath("Stage/Info/Lines/Nature")
-held_icon = NodePath("Stage/Held")
+info_name = NodePath("Stage/Info/Name")
+info_level = NodePath("Stage/Info/Level")
+info_types = NodePath("Stage/Info/Types")
+info_item = NodePath("Stage/Info/Item")
+info_ability = NodePath("Stage/Info/Ability")
+info_nature = NodePath("Stage/Info/Nature")
+held_layer = NodePath("Stage/Held")
 menu = NodePath("Stage/Menu")
-box_list = NodePath("Stage/BoxList")
-box_list_grid = NodePath("Stage/BoxList/Grid")
+box_list = NodePath("BoxList")
+box_list_grid = NodePath("BoxList/Grid")
+message_box = NodePath("Stage/Message")
+message_label = NodePath("Stage/Message/Text")
 
 [node name="Stage" type="Control" parent="."]
 layout_mode = 0
@@ -69,56 +77,62 @@ offset_right = 320.0
 offset_bottom = 180.0
 scale = Vector2(2, 2)
 mouse_filter = 2
+clip_contents = true
 
-[node name="Background" type="Parallax2D" parent="Stage"]
-repeat_size = Vector2(256, 192)
-autoscroll = Vector2(-8, 6)
-repeat_times = 3
-ignore_camera_scroll = true
-
-[node name="Tile" type="Sprite2D" parent="Stage/Background"]
+[node name="Background" type="TextureRect" parent="Stage"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
 texture_filter = 1
 texture = ExtResource("4")
-centered = false
+stretch_mode = 1
 
 [node name="Mode" type="Label" parent="Stage"]
 layout_mode = 0
 offset_left = 6.0
-offset_top = 2.0
-offset_right = 126.0
-offset_bottom = 18.0
+offset_top = 3.0
+offset_right = 206.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_shadow_color = Color(0.2, 0.2, 0.26, 1)
+theme_override_fonts/font = ExtResource("7")
+theme_override_font_sizes/font_size = 26
 text = "BOX_MODE_SELECT"
 
 [node name="Hint" type="Label" parent="Stage"]
 layout_mode = 0
 offset_left = 48.0
-offset_top = 164.0
-offset_right = 248.0
-offset_bottom = 180.0
+offset_top = 166.0
+offset_right = 388.0
+offset_bottom = 186.0
+scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_shadow_color = Color(0.2, 0.2, 0.26, 1)
-theme_override_font_sizes/font_size = 10
+theme_override_fonts/font = ExtResource("8")
+theme_override_font_sizes/font_size = 18
 text = "BOX_HINT"
 
 [node name="Party" type="Panel" parent="Stage"]
 layout_mode = 0
 offset_left = 6.0
 offset_top = 20.0
-offset_right = 44.0
+offset_right = 46.0
 offset_bottom = 174.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("panel")
 
 [node name="List" type="VBoxContainer" parent="Stage/Party"]
 layout_mode = 0
-offset_left = 3.0
-offset_top = 3.0
-offset_right = 35.0
-offset_bottom = 151.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 36.0
+offset_bottom = 150.0
 mouse_filter = 2
 theme_override_constants/separation = 0
 
@@ -148,19 +162,22 @@ layout_mode = 2
 
 [node name="Box" type="Control" parent="Stage"]
 layout_mode = 0
-offset_left = 48.0
+offset_left = 50.0
 offset_top = 4.0
-offset_right = 216.0
+offset_right = 218.0
 offset_bottom = 164.0
 mouse_filter = 2
 
 [node name="Wallpaper" type="TextureRect" parent="Stage/Box"]
-texture_filter = 1
 layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
 offset_right = 168.0
 offset_bottom = 160.0
 mouse_filter = 2
+texture_filter = 1
 texture = ExtResource("6")
+stretch_mode = 2
 
 [node name="Header" type="Control" parent="Stage/Box"]
 layout_mode = 0
@@ -171,36 +188,47 @@ offset_bottom = 30.0
 mouse_filter = 2
 
 [node name="Name" type="Label" parent="Stage/Box/Header"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+layout_mode = 0
+offset_left = 16.0
+offset_top = 3.0
+offset_right = 288.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
 theme_override_colors/font_color = Color(0.29, 0.29, 0.32, 1)
 theme_override_colors/font_shadow_color = Color(0.78, 0.78, 0.8, 1)
+theme_override_fonts/font = ExtResource("7")
+theme_override_font_sizes/font_size = 26
 text = "BOX 1"
 horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="Previous" type="Label" parent="Stage/Box/Header"]
 layout_mode = 0
 offset_left = 4.0
-offset_right = 16.0
-offset_bottom = 19.0
+offset_top = 3.0
+offset_right = 24.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
 theme_override_colors/font_color = Color(0.29, 0.29, 0.32, 1)
 theme_override_colors/font_shadow_color = Color(0.78, 0.78, 0.8, 1)
+theme_override_fonts/font = ExtResource("7")
+theme_override_font_sizes/font_size = 26
 text = "<"
-vertical_alignment = 1
 
 [node name="Next" type="Label" parent="Stage/Box/Header"]
 layout_mode = 0
-offset_left = 154.0
-offset_right = 166.0
-offset_bottom = 19.0
+offset_left = 156.0
+offset_top = 3.0
+offset_right = 176.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
 theme_override_colors/font_color = Color(0.29, 0.29, 0.32, 1)
 theme_override_colors/font_shadow_color = Color(0.78, 0.78, 0.8, 1)
+theme_override_fonts/font = ExtResource("7")
+theme_override_font_sizes/font_size = 26
 text = ">"
-horizontal_alignment = 2
-vertical_alignment = 1
 
 [node name="Grid" type="GridContainer" parent="Stage/Box"]
 layout_mode = 0
@@ -334,111 +362,169 @@ layout_mode = 2
 
 [node name="Info" type="Panel" parent="Stage"]
 layout_mode = 0
-offset_left = 220.0
+offset_left = 222.0
 offset_top = 20.0
-offset_right = 316.0
+offset_right = 318.0
 offset_bottom = 174.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("panel")
 
 [node name="Sprite" type="TextureRect" parent="Stage/Info"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 96.0
+offset_bottom = 76.0
+mouse_filter = 2
 texture_filter = 1
-layout_mode = 0
-offset_left = 16.0
-offset_top = 2.0
-offset_right = 80.0
-offset_bottom = 66.0
-mouse_filter = 2
 expand_mode = 1
-stretch_mode = 5
+stretch_mode = 3
 
-[node name="Lines" type="VBoxContainer" parent="Stage/Info"]
+[node name="Name" type="Label" parent="Stage/Info"]
 layout_mode = 0
-offset_left = 4.0
-offset_top = 66.0
-offset_right = 92.0
-offset_bottom = 152.0
+offset_left = 5.0
+offset_top = 76.0
+offset_right = 181.0
+offset_bottom = 104.0
+scale = Vector2(0.5, 0.5)
 mouse_filter = 2
-theme_override_constants/separation = 0
-
-[node name="Name" type="Label" parent="Stage/Info/Lines"]
-layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.29, 0.32, 1)
 theme_override_colors/font_shadow_color = Color(0.78, 0.78, 0.8, 1)
-clip_text = true
+theme_override_fonts/font = ExtResource("7")
+theme_override_font_sizes/font_size = 26
 
-[node name="Level" type="Label" parent="Stage/Info/Lines"]
-layout_mode = 2
+[node name="Level" type="Label" parent="Stage/Info"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 90.0
+offset_right = 181.0
+offset_bottom = 110.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
 theme_override_colors/font_color = Color(0.29, 0.29, 0.32, 1)
 theme_override_colors/font_shadow_color = Color(0.78, 0.78, 0.8, 1)
-theme_override_font_sizes/font_size = 10
+theme_override_fonts/font = ExtResource("8")
+theme_override_font_sizes/font_size = 18
 clip_text = true
 
-[node name="Types" type="Label" parent="Stage/Info/Lines"]
-layout_mode = 2
+[node name="Types" type="Label" parent="Stage/Info"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 101.0
+offset_right = 181.0
+offset_bottom = 121.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
 theme_override_colors/font_color = Color(0.29, 0.29, 0.32, 1)
 theme_override_colors/font_shadow_color = Color(0.78, 0.78, 0.8, 1)
-theme_override_font_sizes/font_size = 10
+theme_override_fonts/font = ExtResource("8")
+theme_override_font_sizes/font_size = 18
 clip_text = true
 
-[node name="Item" type="Label" parent="Stage/Info/Lines"]
-layout_mode = 2
+[node name="Item" type="Label" parent="Stage/Info"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 112.0
+offset_right = 181.0
+offset_bottom = 132.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
 theme_override_colors/font_color = Color(0.29, 0.29, 0.32, 1)
 theme_override_colors/font_shadow_color = Color(0.78, 0.78, 0.8, 1)
-theme_override_font_sizes/font_size = 10
+theme_override_fonts/font = ExtResource("8")
+theme_override_font_sizes/font_size = 18
 clip_text = true
 
-[node name="Ability" type="Label" parent="Stage/Info/Lines"]
-layout_mode = 2
+[node name="Ability" type="Label" parent="Stage/Info"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 123.0
+offset_right = 181.0
+offset_bottom = 143.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
 theme_override_colors/font_color = Color(0.29, 0.29, 0.32, 1)
 theme_override_colors/font_shadow_color = Color(0.78, 0.78, 0.8, 1)
-theme_override_font_sizes/font_size = 10
+theme_override_fonts/font = ExtResource("8")
+theme_override_font_sizes/font_size = 18
 clip_text = true
 
-[node name="Nature" type="Label" parent="Stage/Info/Lines"]
-layout_mode = 2
+[node name="Nature" type="Label" parent="Stage/Info"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 134.0
+offset_right = 181.0
+offset_bottom = 154.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
 theme_override_colors/font_color = Color(0.29, 0.29, 0.32, 1)
 theme_override_colors/font_shadow_color = Color(0.78, 0.78, 0.8, 1)
-theme_override_font_sizes/font_size = 10
+theme_override_fonts/font = ExtResource("8")
+theme_override_font_sizes/font_size = 18
 clip_text = true
 
-[node name="Held" type="TextureRect" parent="Stage"]
+[node name="Held" type="Control" parent="Stage"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
 visible = false
 z_index = 10
-texture_filter = 1
-layout_mode = 0
-offset_right = 24.0
-offset_bottom = 24.0
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
 
 [node name="Menu" parent="Stage" instance=ExtResource("5")]
 z_index = 20
-offset_left = 212.0
-offset_top = 30.0
-offset_right = 316.0
-offset_bottom = 174.0
+offset_left = 214.0
+offset_top = 2.0
+offset_right = 318.0
+offset_bottom = 146.0
 
-[node name="BoxList" type="Panel" parent="Stage"]
+[node name="Message" type="Panel" parent="Stage"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 146.0
+offset_right = 314.0
+offset_bottom = 176.0
+mouse_filter = 2
+visible = false
+z_index = 25
+theme_override_styles/panel = SubResource("panel")
+
+[node name="Text" type="Label" parent="Stage/Message"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 2.0
+offset_right = 598.0
+offset_bottom = 54.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.29, 0.29, 0.32, 1)
+theme_override_colors/font_shadow_color = Color(0.78, 0.78, 0.8, 1)
+theme_override_fonts/font = ExtResource("7")
+theme_override_font_sizes/font_size = 26
+text = ""
+autowrap_mode = 3
+
+[node name="BoxList" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 624.0
+offset_bottom = 344.0
+mouse_filter = 2
+visible = false
+z_index = 30
+theme = SubResource("list_theme")
+theme_override_styles/panel = SubResource("dark")
+
+[node name="Grid" type="GridContainer" parent="BoxList"]
 layout_mode = 0
 offset_left = 8.0
 offset_top = 8.0
-offset_right = 312.0
-offset_bottom = 172.0
+offset_right = 600.0
+offset_bottom = 320.0
 mouse_filter = 2
-visible = false
-z_index = 20
-theme_override_styles/panel = SubResource("dark")
-
-[node name="Grid" type="GridContainer" parent="Stage/BoxList"]
-layout_mode = 0
-offset_left = 4.0
-offset_top = 4.0
-offset_right = 300.0
-offset_bottom = 160.0
-mouse_filter = 2
-theme_override_constants/h_separation = 2
-theme_override_constants/v_separation = 2
-theme_override_font_sizes/font_size = 10
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
 columns = 6

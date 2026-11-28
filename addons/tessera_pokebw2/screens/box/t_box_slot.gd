@@ -2,7 +2,8 @@ class_name TBoxSlot
 extends Control
 ## One slot of the storage screen (a box slot or a party slot): the Pokémon's menu icon (its two
 ## frames alternate while the cursor is on it), a frame for the cursor (in the cursor's colour) and
-## one for a multi-selection. Restyle it in `box_slot.tscn`.
+## one for a multi-selection. Restyle it in `box_slot.tscn`. The icon is drawn 1:1, centred on the
+## slot (32x32 icons overlap neighbours a little, as in the games).
 
 const SPRITES: String = "res://addons/tessera_pokebw2/battle/scene/sprite_provider.tres"
 const FRAME_TICKS: int = 12
@@ -30,6 +31,8 @@ func show_pokemon(value: TPokemon) -> void:
 			_provider = load(SPRITES) as TBattleSpriteProvider
 		if _provider != null:
 			_sheet = _provider.icon(pokemon.species, pokemon.shiny, pokemon.gender == "F")
+			if _sheet is AtlasTexture:
+				_sheet = (_sheet as AtlasTexture).atlas
 	_frame = 0
 	_paint()
 

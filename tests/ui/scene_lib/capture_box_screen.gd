@@ -35,7 +35,12 @@ func _run() -> void:
 	screen.index = 8
 	screen.refresh()
 	await process_frame
+	screen.pick_up_selection()
+	screen.index = 16
+	screen.refresh()
+	await process_frame
 	root.get_texture().get_image().save_png(out.path_join("box_multi.png"))
+	screen.held.clear()
 	screen.anchor = -1
 	screen.mode = TBoxScreen.Mode.MOVE
 	screen.index = 14
@@ -56,4 +61,9 @@ func _run() -> void:
 	screen.show_box_list()
 	await process_frame
 	root.get_texture().get_image().save_png(out.path_join("box_list.png"))
+	TGameScreens.close_all()
+	TGameScreens.open(self, &"party")
+	for i: int in 20:
+		await process_frame
+	root.get_texture().get_image().save_png(out.path_join("party.png"))
 	quit()

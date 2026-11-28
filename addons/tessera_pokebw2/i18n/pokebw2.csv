@@ -682,3 +682,5 @@ BOX_RELEASED,"{pokemon} was released outside. Bye-bye, {pokemon}!","{pokemon} ha
 BOX_RENAME_PROMPT,Box name?,¿Nombre de la caja?
 CENTER_PC_BOOT,{PLAYER} booted up the PC.,{PLAYER} encendió el PC.
 CENTER_PC_OPENED,Accessed someone's PC. Pokémon Storage System was opened.,Has accedido al PC de alguien. Se ha abierto el Sistema de Almacenamiento de Pokémon.
+BOX_YES,Yes,Sí
+BOX_NO,No,No
