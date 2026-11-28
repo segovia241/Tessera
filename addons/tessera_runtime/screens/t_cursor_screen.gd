@@ -18,6 +18,9 @@ const REPEATING: Array[StringName] = [&"move_up", &"move_down", &"move_left", &"
 ## Moving up from the first item goes to the last one, and the other way round.
 @warning_ignore("shadowed_global_identifier")
 @export var wrap: bool = true
+## Played when the pad or the mouse moves the selection, and when an item is chosen with A.
+@export var move_sound: AudioStream
+@export var choose_sound: AudioStream
 ## Pixels the cursor grows around the selected item.
 @export var cursor_margin: int = 2
 
@@ -98,7 +101,10 @@ func move_selection(delta: int, wrapping: bool = true) -> void:
 	var target: int = selected + delta
 	if wrapping and wrap:
 		target = posmod(target, items.size())
+	var before: int = selected
 	select(target)
+	if selected != before:
+		TAudio.play_ui(move_sound)
 
 
 func _action(action_name: StringName) -> bool:
@@ -123,6 +129,7 @@ func _dispatch(action_name: StringName) -> bool:
 		&"interact":
 			var item: Control = selected_item()
 			if item != null:
+				TAudio.play_ui(choose_sound)
 				_item_activate(item)
 		_:
 			return false
@@ -157,6 +164,7 @@ func _input(event: InputEvent) -> void:
 	var index: int = item_at(mouse.position)
 	if index >= 0 and index != selected:
 		select(index, false)
+		TAudio.play_ui(move_sound)
 
 
 ## The item under a point of the screen, -1 when there is none.

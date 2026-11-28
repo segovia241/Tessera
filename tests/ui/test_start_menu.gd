@@ -48,6 +48,7 @@ func run() -> void:
 		await _frames(4)
 		check(not TGameScreens.any_open(), "the press that closed it does not open it again")
 		check(not player.player_controller.is_locked(), "the player is free again")
+	await _test_save_closes_menu()
 	for pad: int in [TPad.X, TPad.B, TPad.A]:
 		_event(pad, false)
 	map.queue_free()
@@ -71,3 +72,22 @@ func _press(pad: int) -> void:
 	await _frames(2)
 	_event(pad, false)
 	await _frames(2)
+
+
+func _test_save_closes_menu() -> void:
+	var menu: TStartMenuScreen = TGameScreens.open(self, TStartMenu.SCREEN_ID) as TStartMenuScreen
+	await _frames(2)
+	var saving: TGameScreen = menu.open(TSaveScreen.SCREEN_ID)
+	await _frames(2)
+	saving.close(false)
+	await _frames(2)
+	check(TGameScreens.top() == menu, "a save that did not happen comes back to the menu")
+	saving = menu.open(TSaveScreen.SCREEN_ID)
+	await _frames(2)
+	saving.close(true)
+	await _frames(2)
+	check(not TGameScreens.any_open(), "saving closes the menu, back to the map")
+	var sounds: TStartMenuScreen = (load(TGameScreens.scene_path(TStartMenu.SCREEN_ID)) as PackedScene).instantiate() as TStartMenuScreen
+	check(sounds.open_sound != null and sounds.close_sound != null and sounds.move_sound != null and sounds.choose_sound != null, "the menu has its open, close, cursor and choose sounds (B2W2's)")
+	sounds.free()
+	await _frames(4)

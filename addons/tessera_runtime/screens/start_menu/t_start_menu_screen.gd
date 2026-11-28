@@ -22,7 +22,10 @@ func _opened() -> void:
 	rebuild()
 
 
-func _resumed(_child: TGameScreen, _child_result: Variant) -> void:
+func _resumed(child: TGameScreen, child_result: Variant) -> void:
+	if child is TSaveScreen and child_result == true:
+		close()
+		return
 	var keep: int = selected
 	rebuild()
 	if not items.is_empty():

@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" path="res://addons/tessera_runtime/screens/start_menu/t_start_menu_screen.gd" id="1"]
 [ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/start_menu/bw2_start_menu_entry.tscn" id="2"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/open1.ogg" id="se_open"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/close1.ogg" id="se_close"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/select1.ogg" id="se_select"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/decide1.ogg" id="se_decide"]
 
 [node name="Bw2StartMenuScreen" type="Control" node_paths=PackedStringArray("rows")]
 custom_minimum_size = Vector2(640, 360)
@@ -13,6 +17,10 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1")
+open_sound = ExtResource("se_open")
+close_sound = ExtResource("se_close")
+move_sound = ExtResource("se_select")
+choose_sound = ExtResource("se_decide")
 rows = NodePath("Stage/Rows")
 entry_scene = ExtResource("2")
 

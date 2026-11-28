@@ -16,6 +16,11 @@ const ACTIONS: Array[StringName] = [&"interact", &"cancel", &"menu", &"pause", &
 @export var opaque: bool = true
 ## Cancel (B) closes the screen with a null result.
 @export var close_on_cancel: bool = true
+@export_group("Sounds")
+## Played when the screen opens and when it closes (on the UI bus, `TAudio.play_ui`).
+@export var open_sound: AudioStream
+@export var close_sound: AudioStream
+@export_group("")
 
 var screen_id: StringName = &""
 var args: Dictionary = {}

@@ -117,6 +117,7 @@ static func push(tree: SceneTree, screen: TGameScreen, id: StringName = &"", scr
 	_layer.visible = true
 	_refresh_visibility()
 	screen._opened()
+	TAudio.play_ui(screen.open_sound)
 	_events.screen_opened.emit(screen)
 	return screen
 
@@ -134,6 +135,7 @@ static func close(screen: TGameScreen, value: Variant = null) -> void:
 		leaving.is_closing = true
 		leaving.result = value if leaving == screen else null
 		leaving._closing()
+	TAudio.play_ui(screen.close_sound)
 	for i: int in range(leaving_list.size() - 1, -1, -1):
 		var leaving: TGameScreen = leaving_list[i]
 		leaving.closed.emit(leaving.result)

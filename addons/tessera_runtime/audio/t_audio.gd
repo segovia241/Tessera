@@ -16,6 +16,32 @@ const MONO_EFFECT: String = "TesseraMono"
 static var _ensured: bool = false
 
 
+static var _ui_player: AudioStreamPlayer = null
+
+
+## Plays an interface sound (a menu opening, the cursor moving) on the UI bus. One player for the
+## whole game, outside the screens, so a sound is not cut when its screen closes.
+static func play_ui(stream: AudioStream) -> void:
+	if stream == null:
+		return
+	if _ui_player == null or not is_instance_valid(_ui_player):
+		var tree: SceneTree = Engine.get_main_loop() as SceneTree
+		if tree == null or tree.root == null:
+			return
+		ensure_buses()
+		_ui_player = AudioStreamPlayer.new()
+		_ui_player.name = "TesseraUiSounds"
+		_ui_player.bus = UI
+		_ui_player.max_polyphony = 4
+		tree.root.add_child.call_deferred(_ui_player)
+		_ui_player.ready.connect(_ui_player.play.bind(0.0), CONNECT_ONE_SHOT)
+		_ui_player.stream = stream
+		return
+	_ui_player.stream = stream
+	if _ui_player.is_inside_tree():
+		_ui_player.play()
+
+
 static func ensure_buses() -> void:
 	if _ensured:
 		return
