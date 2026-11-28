@@ -21,7 +21,9 @@ var map: Node2D
 var base_size: Vector2i = Vector2i(256, 192)
 var viewport: SubViewport
 var display: TextureRect
-var world_scale: int = 1
+## How much the base resolution is magnified: a whole number on a desktop (square, equal pixels);
+## on a phone or tablet the fraction that fills the screen in 16:9, as the menus are.
+var world_scale: float = 1.0
 var world_rect: Rect2i = Rect2i()
 var device_scale_override: float = 0.0
 
@@ -40,7 +42,13 @@ var _saved_cull: int = 0
 var _saved_visibility: int = 1
 
 
+## The render mode in use: the project setting, except on phones and tablets, which always draw in
+## pixel mode: map, screens and messages share the one 16:9 game view scaled to fill the screen, so
+## nothing is framed differently from the rest (the HD view's own window scaling cropped the map's
+## sides on Android).
 static func render_mode() -> String:
+	if OS.has_feature("mobile"):
+		return PIXEL
 	var value: String = str(ProjectSettings.get_setting(SETTING, HD)).strip_edges().to_lower()
 	return value if MODES.has(value) else HD
 
@@ -221,8 +229,9 @@ func relayout() -> void:
 		_root.content_scale_factor = 1.0
 	if _root.content_scale_size != logical:
 		_root.content_scale_size = logical
-	world_scale = maxi(1, floori(minf(px.x / base_size.x, px.y / base_size.y)))
-	var w: Vector2i = Vector2i(base_size * world_scale)
+	var fit: float = minf(px.x / base_size.x, px.y / base_size.y)
+	world_scale = maxf(1.0, fit) if OS.has_feature("mobile") else float(maxi(1, floori(fit)))
+	var w: Vector2i = Vector2i((Vector2(base_size) * world_scale).floor())
 	var top: int = 0
 	if OS.has_feature("mobile"):
 		var safe: Rect2i = Rect2i(DisplayServer.get_display_safe_area())

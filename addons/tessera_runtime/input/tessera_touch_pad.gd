@@ -4,7 +4,9 @@ extends Control
 ## actions as the keyboard and gamepads (TPad), so the game cannot tell them apart. Place it in a
 ## CanvasLayer with full-rect anchors; it keeps clear of the screen's safe area in both orientations.
 ## With HD menus (tessera/ui/render_mode "hd") it covers the whole window and its sizes count in
-## density-independent pixels times HD_UNIT; in pixel mode they count in pixels of the game.
+## density-independent pixels of the screen times HD_UNIT, whatever the window's scaling (the title
+## and the map scale the window differently: the pad keeps its size and place); in pixel mode they
+## count in pixels of the game.
 
 const GROUP: StringName = &"tessera_touch_pad"
 const DEFAULT_BUTTONS: int = (1 << TPad.A) | (1 << TPad.B) | (1 << TPad.X) | (1 << TPad.PLUS) \
@@ -93,7 +95,10 @@ func set_size_preset(index: int) -> void:
 
 
 func unit() -> float:
-	return touch_scale * (HD_UNIT if TesseraWorldView.is_hd(self) else 1.0)
+	if TesseraWorldView.render_mode() != "hd" and not OS.has_feature("mobile"):
+		return touch_scale
+	var dp: float = TRuntimeTheme.dp_of(get_viewport()) if is_inside_tree() else 1.0
+	return touch_scale * HD_UNIT * dp
 
 
 func _ready() -> void:
