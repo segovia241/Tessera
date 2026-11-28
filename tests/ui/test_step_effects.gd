@@ -1,6 +1,6 @@
 extends TTest
 
-const MAP: String = "res://app/modules/pokebw2/demo/maps/test_map.tscn"
+const MAP: String = "res://tests/fixtures/pokebw2_maps/maps/test_map.tscn"
 const SHEET: String = "res://templates/pokebw2/assets/emerald/step_effects/tall_grass.png"
 
 

@@ -51,7 +51,7 @@ func _run() -> void:
 	editor.map_view._gui_input(motion)
 	await _frames(6)
 	await _shot("04_paint_tiles")
-	editor.open_map("res://maps/test_map.tscn")
+	editor.open_map("res://maps/petalburg_city.tscn")
 	await _frames(4)
 	editor.map_view.zoom = 2.0
 	editor.map_view.offset = Vector2(-500, -60)
@@ -87,7 +87,7 @@ func _run() -> void:
 	editor.show_tab_id(&"species_graphics")
 	await _frames(40)
 	await _shot("09_wild_pokemon")
-	editor.open_map("res://maps/test_map.tscn")
+	editor.open_map("res://maps/petalburg_city.tscn")
 	await _frames(10)
 	editor.map_view.zoom = 3.0
 	editor.map_view.offset = Vector2(-60, -180)

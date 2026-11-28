@@ -1,6 +1,6 @@
 extends TTest
 
-const DEMO: String = "res://app/modules/pokebw2/demo"
+const DEMO: String = "res://tests/fixtures/pokebw2_maps"
 const EMERALD: Array = [["littleroot_town.tscn", Vector2i(20, 20), 2, 4, 3], ["petalburg_city.tscn", Vector2i(30, 30), 5, 7, 6]]
 
 

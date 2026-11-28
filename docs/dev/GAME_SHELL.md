@@ -132,7 +132,7 @@ updating the addon never touches it.
 
 - Which screens: `TScreenEject.RUNTIME_SCREENS` (options, start_menu, message, name_input,
   gender_select) and a module's `SCREENS` / `ART` in its `app/modules/<module>/module.gd`
-  (template and demos), the module's replacing the runtime's with the same id. The debug menu is
+  (template), the module's replacing the runtime's with the same id. The debug menu is
   not copied.
 - **Adding a screen**: register it in its boot script AND add it to `RUNTIME_SCREENS` or the
   module's `SCREENS`. `tests/app/test_screen_eject.gd` fails when a registered screen is missing

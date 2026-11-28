@@ -44,7 +44,7 @@ func run() -> void:
 	TSave.new_game()
 	TFollowers.register_source(SOURCE, looks_source)
 	host_map = _make_map("Town", Vector2i(2, 1), PackedStringArray([STRIPS + "pikachu/normal.png"]))
-	guest_map = _make_map("Town", Vector2i(2, 4), PackedStringArray([STRIPS + "eevee/shiny.png", STRIPS + "lucario/normal.png"]))
+	guest_map = _make_map("Town", Vector2i(2, 4), PackedStringArray([STRIPS + "tepig/shiny.png", STRIPS + "snivy/normal.png"]))
 	holder = Node.new()
 	root.add_child(holder)
 	for m: TesseraMap in [host_map, guest_map]:
@@ -95,8 +95,8 @@ func _test_lines() -> void:
 	var on_guest: TFollowers = guest_net.remote_followers(TNetSession.AUTHORITY)
 	if on_host == null or on_guest == null:
 		return
-	check(on_host.extras[0].sheet == TFollowers.load_sheet(STRIPS + "eevee/shiny.png", TFollowers.FLAG_STRIP), "the host sees the guest's shiny Eevee first")
-	check(on_host.extras[1].sheet == TFollowers.load_sheet(STRIPS + "lucario/normal.png", TFollowers.FLAG_STRIP), "then its Lucario")
+	check(on_host.extras[0].sheet == TFollowers.load_sheet(STRIPS + "tepig/shiny.png", TFollowers.FLAG_STRIP), "the host sees the guest's shiny Tepig first")
+	check(on_host.extras[1].sheet == TFollowers.load_sheet(STRIPS + "snivy/normal.png", TFollowers.FLAG_STRIP), "then its Snivy")
 	check(on_guest.extras[0].sheet == TFollowers.load_sheet(STRIPS + "pikachu/normal.png", TFollowers.FLAG_STRIP), "the guest sees the host's Pikachu")
 	check(on_host.extras[0].idle_animation, "remote followers step in place too")
 	check(on_host.head == host_net.remote_node(guest_id), "the line walks behind the guest's remote actor")
@@ -147,12 +147,12 @@ func _test_swim() -> void:
 
 func _test_change() -> void:
 	var guest_id: int = _guest_id()
-	guest_map.set_meta(META, PackedStringArray([STRIPS + "gengar/normal.png"]))
+	guest_map.set_meta(META, PackedStringArray([STRIPS + "oshawott/normal.png"]))
 	TFollowers.of(guest_map).refresh()
 	var changed: bool = await _wait_until(func() -> bool: return _remote_count(host_net, guest_id) == 1)
 	check(changed, "when the guest's line changes the host's view of it changes")
 	var line: TFollowers = host_net.remote_followers(guest_id)
-	check(line != null and line.extras[0].sheet == TFollowers.load_sheet(STRIPS + "gengar/normal.png", TFollowers.FLAG_STRIP), "to the new follower")
+	check(line != null and line.extras[0].sheet == TFollowers.load_sheet(STRIPS + "oshawott/normal.png", TFollowers.FLAG_STRIP), "to the new follower")
 
 
 func _test_surfing_flag() -> void:

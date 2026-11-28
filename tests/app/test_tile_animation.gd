@@ -35,8 +35,8 @@ func _test_read_existing() -> void:
 
 func _test_add() -> void:
 	var root: String = ProjectSettings.globalize_path("res://")
-	var copy: String = "res://app/modules/pokebw2/demo/tilesets/zz_anim_check.tres"
-	DirAccess.copy_absolute(root.path_join("app/modules/pokebw2/demo/tilesets/emerald_general_petalburg.tres"), ProjectSettings.globalize_path(copy))
+	var copy: String = "res://tests/fixtures/pokebw2_maps/tilesets/zz_anim_check.tres"
+	DirAccess.copy_absolute(root.path_join("tests/fixtures/pokebw2_maps/tilesets/emerald_general_petalburg.tres"), ProjectSettings.globalize_path(copy))
 	TEditorTileSet.forget()
 	var tile_set: TEditorTileSet = TEditorTileSet.load_from(root, copy)
 	var before: int = tile_set.sources.size()
@@ -52,7 +52,7 @@ func _test_add() -> void:
 	var reread: TEditorTileSet = TEditorTileSet.load_from(root, copy)
 	check(reread.sources.has(id) and reread.sources[id].animations.has(Vector2i(0, 0)), "add: the editor reads it back")
 	check_eq(reread.sources[big].region_at(Vector2i(1, 1), 0.3), reread.sources[big].region(Vector2i(3, 1)), "add: a block's frames are a block apart")
-	var imported_copy: String = "res://app/modules/pokebw2/demo/tilesets/zz_anim_check_imported.tres"
+	var imported_copy: String = "res://tests/fixtures/pokebw2_maps/tilesets/zz_anim_check_imported.tres"
 	var text: String = FileAccess.get_file_as_string(ProjectSettings.globalize_path(copy))
 	var stand_in: String = "res://templates/pokebw2/assets/emerald/tilesets/general_petalburg/bottom.png"
 	for sheet: String in ["lava", "falls"]:

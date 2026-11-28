@@ -3,8 +3,8 @@
 [ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_map.gd" id="1_2p8c1"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/maps/t_map_connection.gd" id="2_p4yv7"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/maps/t_map_properties.gd" id="3_c5ik2"]
-[ext_resource type="TileSet" path="res://app/modules/pokebw2/demo/tilesets/emerald_general_petalburg.tres" id="4_ee1xg"]
-[ext_resource type="TileSet" path="res://app/modules/pokebw2/demo/tilesets/collision_tiles.tres" id="5_xxajd"]
+[ext_resource type="TileSet" path="res://tests/fixtures/pokebw2_maps/tilesets/emerald_general_petalburg.tres" id="4_ee1xg"]
+[ext_resource type="TileSet" path="res://tests/fixtures/pokebw2_maps/tilesets/collision_tiles.tres" id="5_xxajd"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_player.gd" id="6_67ifd"]
 [ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/characters/nate.png" id="7_magib"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_actor.gd" id="8_uth3j"]
@@ -136,7 +136,7 @@ script = ExtResource("12_xoopo")
 [node name="Network" type="Node" parent="." unique_id=1351275794]
 process_physics_priority = -1
 script = ExtResource("13_l746j")
-shared_maps = PackedStringArray("res://app/modules/pokebw2/demo/maps/petalburg_city.tscn", "res://app/modules/pokebw2/demo/maps/route_102.tscn", "res://app/modules/pokebw2/demo/maps/route_104.tscn", "res://app/modules/pokebw2/demo/maps/test_map.tscn")
+shared_maps = PackedStringArray("res://tests/fixtures/pokebw2_maps/maps/petalburg_city.tscn", "res://tests/fixtures/pokebw2_maps/maps/route_102.tscn", "res://tests/fixtures/pokebw2_maps/maps/route_104.tscn", "res://tests/fixtures/pokebw2_maps/maps/test_map.tscn")
 
 [node name="NameTags" type="Node" parent="." unique_id=786455716]
 script = ExtResource("14_hwh3e")

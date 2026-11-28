@@ -4,9 +4,9 @@ extends TTest
 ## connections, the session goes on across every map change, and back in Petalburg each one sees the
 ## other where it really is.
 
-const PETALBURG: String = "res://app/modules/pokebw2/demo/maps/petalburg_city.tscn"
-const ROUTE_102: String = "res://app/modules/pokebw2/demo/maps/route_102.tscn"
-const ROUTE_104: String = "res://app/modules/pokebw2/demo/maps/route_104.tscn"
+const PETALBURG: String = "res://tests/fixtures/pokebw2_maps/maps/petalburg_city.tscn"
+const ROUTE_102: String = "res://tests/fixtures/pokebw2_maps/maps/route_102.tscn"
+const ROUTE_104: String = "res://tests/fixtures/pokebw2_maps/maps/route_104.tscn"
 
 var _pid: int = -1
 var _out: FileAccess

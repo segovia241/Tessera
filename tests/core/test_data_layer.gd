@@ -2,7 +2,7 @@ extends TTest
 
 const MODULE_ID: int = 230
 const TEMPLATE_TILES: String = "res://templates/game_base/tilesets/collision_tiles.tres"
-const EMERALD_DEMO: String = "res://app/modules/pokebw2/demo/maps"
+const EMERALD_DEMO: String = "res://tests/fixtures/pokebw2_maps/maps"
 
 
 func run() -> void:

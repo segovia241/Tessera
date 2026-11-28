@@ -643,8 +643,8 @@ func _test_sound_and_fades() -> void:
 func _test_warp() -> void:
 	var context: TScriptContext = await _run("warp(MAP_NOWHERE, 1, 1)\nsetvar(VAR_P, 1)")
 	check(context.error.contains("warp: there is no map 'MAP_NOWHERE'") and _var("VAR_P") == 1, "warp: an unknown map is reported")
-	TScript.maps["MAP_OTHER"] = "res://templates/game_base/maps/demo_map.tscn"
-	check_eq(TScript.map_scene_path("MAP_OTHER"), "res://templates/game_base/maps/demo_map.tscn", "warp: map names resolve")
+	TScript.maps["MAP_OTHER"] = "res://templates/game_base/maps/start_map.tscn"
+	check_eq(TScript.map_scene_path("MAP_OTHER"), "res://templates/game_base/maps/start_map.tscn", "warp: map names resolve")
 	TMapTravel.change_scenes = false
 	context = _start("warp(MAP_OTHER, Door)\nsetvar(VAR_P, 2)")
 	await _frames(3)

@@ -6,7 +6,7 @@ extends SceneTree
 ## `followers_options.png` (the options row) and `followers_debug.png` (the debug entry). Options and
 ## saves go to a scratch folder.
 
-const PETALBURG: String = "res://app/modules/pokebw2/demo/maps/petalburg_city.tscn"
+const PETALBURG: String = "res://tests/fixtures/pokebw2_maps/maps/petalburg_city.tscn"
 const ALLY_SHEET: String = "res://templates/pokebw2/assets/bw2/characters/bianca.png"
 
 var out: String = ""

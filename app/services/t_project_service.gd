@@ -102,7 +102,9 @@ func validate_size(size: Vector2i) -> String:
 	return ""
 
 
-func create_project(project_name: String, parent_dir: String, overlays: Array = [], size: Vector2i = Vector2i.ZERO, screens: Dictionary = {}, art: PackedStringArray = PackedStringArray(), settings: Dictionary = {}) -> Dictionary:
+## Makes a project: the base sources, then `overlays` ([source, folder] pairs), then takes away the
+## files `remove` names (paths in the project: a template drops what it does not use from the base).
+func create_project(project_name: String, parent_dir: String, overlays: Array = [], size: Vector2i = Vector2i.ZERO, screens: Dictionary = {}, art: PackedStringArray = PackedStringArray(), settings: Dictionary = {}, remove: PackedStringArray = PackedStringArray()) -> Dictionary:
 	last_error = validate_name(project_name)
 	if last_error.is_empty():
 		last_error = validate_destination(project_name, parent_dir)
@@ -125,6 +127,9 @@ func create_project(project_name: String, parent_dir: String, overlays: Array = 
 			last_error = tr("APP_ERR_COPY").format({"path": String(pair[0]), "error": error_string(err)})
 			_discard_partial(dest, created)
 			return {}
+	for unused: String in remove:
+		if not unused.is_empty() and not ".." in unused.split("/") and FileAccess.file_exists(dest.path_join(unused)):
+			DirAccess.remove_absolute(dest.path_join(unused))
 	err = write_project_name(dest.path_join("project.godot"), project_name.strip_edges())
 	if err == OK and size != Vector2i.ZERO:
 		err = write_project_size(dest.path_join("project.godot"), size)

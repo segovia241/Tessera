@@ -1,6 +1,6 @@
 extends TTest
 
-const MAP: String = "res://app/modules/pokebw2/demo/maps/test_map.tscn"
+const MAP: String = "res://tests/fixtures/pokebw2_maps/maps/test_map.tscn"
 const SCRIPT_PATH: String = "test://cutscene"
 
 
@@ -26,7 +26,7 @@ func _test_cries() -> void:
 	check_eq(TBw2Cries.path("Pikachu-Alola"), TBw2Cries.path("Pikachu"), "cries: a form uses its base species'")
 	check_eq(TBw2Cries.path("Notamon"), "", "cries: none for an unknown species")
 	check_eq(TBw2Cries.species_of("SPECIES_MR_MIME"), "MR MIME", "cries: SPECIES_X names")
-	check(TBw2Cries.path(TBw2Cries.species_of("SPECIES_MR_MIME")) != "", "cries: and finds Mr. Mime's")
+	check(TBw2Cries.path(TBw2Cries.species_of("SPECIES_TEPIG")) != "", "cries: and finds its cry")
 	check_eq(TBw2Cries.species_of("25"), "Pikachu", "cries: a dex number")
 	check(TBw2Cries.play("Pikachu", TBw2Cries.MODE_FAINT) and TBw2Cries.is_playing(), "cries: it plays")
 	var player: AudioStreamPlayer = root.get_node(TBw2Cries.PLAYER_NAME) as AudioStreamPlayer

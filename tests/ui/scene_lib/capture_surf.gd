@@ -8,7 +8,7 @@ extends SceneTree
 ## `surf_two_landed.png` (both just landed, each with their followers behind). Options and saves go
 ## to a scratch folder.
 
-const ROUTE_104: String = "res://app/modules/pokebw2/demo/maps/route_104.tscn"
+const ROUTE_104: String = "res://tests/fixtures/pokebw2_maps/maps/route_104.tscn"
 const NATE: String = "res://templates/pokebw2/assets/bw2/characters/nate.png"
 const ROSA: String = "res://templates/pokebw2/assets/bw2/characters/rosa.png"
 

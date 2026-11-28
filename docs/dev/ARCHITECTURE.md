@@ -96,7 +96,7 @@ app/
 templates/game_base/
   assets/characters/  player and NPC sprite sheets
   assets/tiles/       tile and collision images
-  i18n/            the demo game's translations (game.csv)
+  i18n/            the basic template's translations (game.csv)
   maps/            demo map
   tilesets/        TileSets
 templates/pokebw2/   files added on top of game_base for Pokémon projects

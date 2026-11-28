@@ -1,7 +1,7 @@
 [gd_scene format=4]
 
 [ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_map.gd" id="1_oeo4n"]
-[ext_resource type="TileSet" path="res://tilesets/demo_tiles.tres" id="2_peyr1"]
+[ext_resource type="TileSet" path="res://tilesets/base_tiles.tres" id="2_peyr1"]
 [ext_resource type="TileSet" path="res://tilesets/collision_tiles.tres" id="3_v35ok"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_player.gd" id="4_2sb1r"]
 [ext_resource type="Texture2D" path="res://assets/characters/hero.png" id="5_peu7v"]
@@ -14,7 +14,7 @@
 [ext_resource type="Script" path="res://addons/tessera_runtime/ui/tessera_multiplayer_menu.gd" id="12_mpmen"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/ui/tessera_name_tags.gd" id="13_ntags"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/ui/tessera_controls_menu.gd" id="14_ctrls"]
-[ext_resource type="Resource" path="res://maps/demo_map.tres" id="20_props"]
+[ext_resource type="Resource" path="res://maps/start_map.tres" id="20_props"]
 
 [node name="DemoMap" type="Node2D" unique_id=338050307]
 script = ExtResource("1_oeo4n")

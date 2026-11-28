@@ -6,7 +6,7 @@ extends TTest
 ## and then on the test map: the flag off, a walk into an encounter that calls `TBw2WildBattle.start`
 ## with the right context, the transition, nothing more while it runs, remote actors, and Surf.
 
-const TEST_MAP: String = "res://app/modules/pokebw2/demo/maps/test_map.tscn"
+const TEST_MAP: String = "res://tests/fixtures/pokebw2_maps/maps/test_map.tscn"
 const SEED: int = 12345
 const SURF_SEED: int = 777
 const HISTOGRAM_SEED: int = 99
@@ -86,7 +86,7 @@ func _test_vectors() -> void:
 	TBw2Encounters.clear_cache()
 	var route: TBw2EncounterTable = TBw2Encounters.table(&"route_102")
 	check(route != null and route.grass.size() == 12 and route.grass_rate == 1, "tables: Route 102's table loads from the template (12 grass slots, rate 1)")
-	var pond: TBw2EncounterTable = TBw2Encounters.table(&"test_map")
+	var pond: TBw2EncounterTable = TBw2Encounters.table(&"res://tests/fixtures/pokebw2_maps/encounters/test_map.tres")
 	check(pond != null and pond.surf.size() == 5 and pond.surf_rate == 10, "tables: the test map's pond has 5 Surf slots at rate 10")
 	if route == null or pond == null:
 		return
@@ -431,7 +431,7 @@ func _test_on_map() -> void:
 	change_scene_to_file(TEST_MAP)
 	await _frames(20)
 	var map: TesseraMap = current_scene as TesseraMap
-	check(map != null and TBw2Encounters.table_id(map) == &"test_map", "map: the test map names its table")
+	check(map != null and TBw2Encounters.table_id(map) == &"res://tests/fixtures/pokebw2_maps/encounters/test_map.tres", "map: the test map names its table")
 	if map == null:
 		return
 	TGameScreens.close_all()
@@ -481,7 +481,7 @@ func _test_on_map() -> void:
 	check(not TBw2Encounters.is_busy(), "grass: the encounter ends (%d ticks)" % waited)
 	check(waited > 40, "grass: the transition takes its time (%d ticks)" % waited)
 	check_eq(_battle_context.get("terrain"), TBw2WildBattle.TERRAIN_GRASS, "battle: TBw2WildBattle.start gets the grass terrain")
-	check_eq(_battle_context.get("table"), &"test_map", "battle: and the table id")
+	check_eq(_battle_context.get("table"), &"res://tests/fixtures/pokebw2_maps/encounters/test_map.tres", "battle: and the table id")
 	check_eq(_battle_context.get("double"), false, "battle: a single battle")
 	check(_battle_context.has("environment"), "battle: and the environment (%s)" % str(_battle_context.get("environment")))
 	check(_battle_wild.size() == 1 and _battle_wild[0].species in ["Poochyena", "Wurmple", "Lotad", "Zigzagoon", "Ralts", "Seedot"], "battle: one of Route 102's Pokémon (%s)" % (_battle_wild[0].species if not _battle_wild.is_empty() else "none"))

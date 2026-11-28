@@ -1,6 +1,6 @@
 extends TTest
 
-const EMERALD_MAP: String = "res://app/modules/pokebw2/demo/maps/petalburg_city.tscn"
+const EMERALD_MAP: String = "res://tests/fixtures/pokebw2_maps/maps/petalburg_city.tscn"
 const TITLE_FIXTURE: String = "res://addons/tessera_runtime/screens/options/options_screen.tscn"
 
 static var calls: PackedStringArray = PackedStringArray()

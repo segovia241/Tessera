@@ -8,7 +8,7 @@ extends SceneTree
 ## lifted). He surfs, saves and continues: `continue_surfing.png`. Options and saves go to a scratch
 ## folder.
 
-const ROUTE_104: String = "res://app/modules/pokebw2/demo/maps/route_104.tscn"
+const ROUTE_104: String = "res://tests/fixtures/pokebw2_maps/maps/route_104.tscn"
 const SHORE: Vector2i = Vector2i(20, 8)
 const WATER: Vector2i = Vector2i(20, 9)
 const PATH: String = "res://tests/capture_field_moves.pks"

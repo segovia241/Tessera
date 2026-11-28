@@ -30,7 +30,7 @@ func _test_seasons() -> void:
 
 
 func _test_template_overlay() -> void:
-	var p: TBw2MapProperties = load("res://templates/pokebw2/maps/demo_map.tres") as TBw2MapProperties
+	var p: TBw2MapProperties = load("res://tests/fixtures/pokebw2_maps/maps/bw2_demo_map_properties.tres") as TBw2MapProperties
 	check(p != null, "the pokebw2 template overlay loads")
 	if p != null:
 		check(p.allow_cycling and p.allow_fly_from, "overlay rules load")

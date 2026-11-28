@@ -1,7 +1,7 @@
 extends SceneTree
 ## godot --path . --resolution 1280x720 -s res://tests/ui/scene_lib/capture_weather.gd -- <output folder>
 
-const MAP: String = "res://app/modules/pokebw2/demo/maps/test_map.tscn"
+const MAP: String = "res://tests/fixtures/pokebw2_maps/maps/test_map.tscn"
 const SHOWN: Array[int] = [TMapProperties.Weather.RAIN, TMapProperties.Weather.THUNDERSTORM, TMapProperties.Weather.SNOW,
 	TMapProperties.Weather.FOG, TMapProperties.Weather.SANDSTORM, TMapProperties.Weather.HARSH_SUN]
 

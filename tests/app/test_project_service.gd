@@ -73,7 +73,7 @@ func _test_create_list_delete(registry: String, projects_dir: String) -> void:
 	check_eq(main_scene, "res://addons/tessera_runtime/screens/title/title_boot.tscn", "a new project starts on the title")
 	check(FileAccess.file_exists(path.path_join(main_scene.trim_prefix("res://"))), "and has the boot scene that opens it")
 	var start: String = String(game_project.get_value("tessera", "game/start", ""))
-	check_eq(start, "res://maps/demo_map.tscn", "New Game goes to the demo map")
+	check_eq(start, "res://maps/start_map.tscn", "New Game goes to the demo map")
 	check(FileAccess.file_exists(path.path_join(start.trim_prefix("res://"))), "which the project has")
 	var translations: PackedStringArray = game_project.get_value("internationalization", "locale/translations", PackedStringArray())
 	check(translations.has("res://addons/tessera_runtime/i18n/runtime.en.translation"), "new project registers the runtime translations")

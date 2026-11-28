@@ -41,17 +41,6 @@ APP_CONTROLS_SWAPPED,{input} was used by {buttons}; they now swap.,{input} estab
 APP_CONTROLS_TITLE,Controls,Controles
 APP_CONTROLS_TOUCH_BUTTONS,On-screen buttons,Botones en pantalla
 APP_CONTROLS_TOUCH_HINT,"Buttons shown by the on-screen controller on touch screens. Players can hide it or change its size, but not pick buttons.","Botones que muestra el mando en pantalla en las pantallas táctiles. Los jugadores pueden ocultarlo o cambiar su tamaño, pero no elegir los botones."
-APP_DEMOS_COPY_PATH,Copy path,Copiar ruta
-APP_DEMOS_EXPORTED_MESSAGE,"This device cannot start another game from Tessera, so the demo was copied as a project, with the map you chose as its main scene:","Este dispositivo no puede abrir otro juego desde Tessera, así que la demo se ha copiado como proyecto, con el mapa que elegiste como escena principal:"
-APP_DEMOS_EXPORTED_STEPS,"To play it, open the Godot project manager, choose Import, select this folder and press Play. Choosing a demo again updates the same folder.","Para jugarla, abre el gestor de proyectos de Godot, elige Importar, selecciona esta carpeta y pulsa Ejecutar. Si vuelves a elegir una demo, se actualiza la misma carpeta."
-APP_DEMOS_EXPORTED_TITLE,Demo ready to open,Demo lista para abrir
-APP_DEMOS_FAILED,Could not start the demo ({error}).,No se ha podido iniciar la demo ({error}).
-APP_DEMOS_HINT,Playable examples. A map opens right here; leave it with the button at the top. Open as project copies it as a game project of your own.,Ejemplos jugables. Un mapa se abre aquí mismo; sal con el botón de arriba. Abrir como proyecto lo copia como un proyecto de juego tuyo.
-APP_DEMOS_LEAVE,Leave demo,Salir de la demo
-APP_DEMOS_OPEN_PROJECT,Open as project,Abrir como proyecto
-APP_DEMOS_PATH_COPIED,Path copied.,Ruta copiada.
-APP_DEMOS_PREPARING,Preparing {name}. The game opens when its files are imported.,Preparando {name}. El juego se abre cuando terminan de importarse sus archivos.
-APP_DEMOS_TITLE,Demos,Demos
 APP_EDITOR_NOTHING,Nothing here yet.,Aún no hay nada aquí.
 APP_EDITOR_NO_MAPS,No maps yet,Aún no hay mapas
 APP_EDITOR_NO_MAPS_MESSAGE,Maps you create for this project will show up here.,Aquí aparecerán los mapas que crees para este proyecto.

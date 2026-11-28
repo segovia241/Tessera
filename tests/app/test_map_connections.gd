@@ -1,6 +1,6 @@
 extends TTest
 
-const CHECK_MAP: String = "res://app/modules/pokebw2/demo/maps/zz_connections_check.tscn"
+const CHECK_MAP: String = "res://tests/fixtures/pokebw2_maps/maps/zz_connections_check.tscn"
 
 
 func run() -> void:
@@ -46,7 +46,7 @@ func run() -> void:
 
 func _check_godot(project: String, map_path: String, count: int) -> void:
 	var text: String = FileAccess.get_file_as_string(TGodotText.project_file(project, map_path))
-	text = text.replace("\"res://tilesets/", "\"res://app/modules/pokebw2/demo/tilesets/").replace("\"res://maps/", "\"res://app/modules/pokebw2/demo/maps/").replace("\"res://assets/", "\"res://templates/pokebw2/assets/")
+	text = text.replace("\"res://tilesets/", "\"res://tests/fixtures/pokebw2_maps/tilesets/").replace("\"res://maps/", "\"res://tests/fixtures/pokebw2_maps/maps/").replace("\"res://assets/", "\"res://templates/pokebw2/assets/")
 	var copy: String = ProjectSettings.globalize_path(CHECK_MAP)
 	var out: FileAccess = FileAccess.open(copy, FileAccess.WRITE)
 	out.store_string(text)

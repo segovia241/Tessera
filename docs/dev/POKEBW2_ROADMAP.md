@@ -537,7 +537,7 @@ Out of scope (no Tessera equivalent or depends on Nintendo services): GTS, Wi-Fi
   - Party legality checker (stats from data, moves learnable, IV/EV ranges, PID-consistent nature/gender/shiny) needed for M5.
   - test: loopback tests with a malicious client fixture.
 - [ ] **X-06 Data and legal pipeline** `rpg`+`bw2` `MUST`.
-  - Templates ship only placeholder data and art made for Tessera (like `tools/demo/make_demo_assets.gd`): a handful of original "monsters" and moves so the template is playable.
+  - Templates ship only placeholder data and art made for Tessera (like `tools/templates/make_base_template.gd`): a handful of original "monsters" and moves so the template is playable.
   - CI check forbids pokebw2 `res/`, NoomEngine `extraido/`, `graphics/characters/bw2/` and Showdown data from entering the tree.
   - Docs explain bring-your-own-data.
   - test: CI grep for known species/move names in shipped data.

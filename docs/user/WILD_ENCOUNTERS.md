@@ -85,7 +85,6 @@ godot --headless --path . -s res://tools/pokebw2/import_encounters.gd -- <format
 
 ## Testing
 
-- The test map (`TEST_MAP.md`) has a grass patch and a pond with wild Pokémon.
 - Debug menu (F6) → **Wild encounters**: **Wild battle now**, the on/off switch, **This map's
   table** (each slot with its chance) and the current chance. **Open a screen** →
   `encounter_transition` shows each transition.

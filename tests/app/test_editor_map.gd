@@ -41,8 +41,8 @@ func _test_cells() -> void:
 
 func _test_map() -> void:
 	var maps: PackedStringArray = TEditorMap.list(project)
-	check(maps.has("res://maps/petalburg_city.tscn") and maps.has("res://maps/route_104.tscn") and maps.has("res://maps/test_map.tscn"), "list: the project's maps (%s)" % ", ".join(maps))
-	check(TEditorMap.load_from(project, "res://maps/demo_map.tres") == null, "list: a resource that is not a map is not one")
+	check(maps.has("res://maps/petalburg_city.tscn") and maps.has("res://maps/route_104.tscn") and not maps.has("res://maps/test_map.tscn"), "list: the project's maps, no test map in the template (%s)" % ", ".join(maps))
+	check(TEditorMap.load_from(project, "res://maps/start_map.tres") == null, "list: a resource that is not a map is not one")
 	var map: TEditorMap = TEditorMap.load_from(project, "res://maps/petalburg_city.tscn")
 	check(map != null, "map: loads")
 	if map == null:

@@ -8,7 +8,7 @@ extends SceneTree
 ## samples), `debug_encounters.png` and `debug_table.png` (the debug menu's Wild encounters and the
 ## table with the chance of each slot).
 
-const TEST_MAP: String = "res://app/modules/pokebw2/demo/maps/test_map.tscn"
+const TEST_MAP: String = "res://tests/fixtures/pokebw2_maps/maps/test_map.tscn"
 
 var out: String = ""
 

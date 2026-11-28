@@ -1,28 +1,22 @@
 # Test map
 
-One Pokémon map with a station for every integrated system, to try them in a demo and in a created
-project. Guide for players and game makers (stations, how to reach it): `docs/user/TEST_MAP.md`.
+One Pokémon map with a station for every integrated system, used by the tests. It is a test fixture,
+not part of the Pokémon template: new projects do not get it.
 
 ## Files
 
 | File | What |
 |---|---|
-| `tools/maps/make_test_map.gd` | Generator: `godot --headless --path . -s res://tools/maps/make_test_map.gd` |
-| `app/modules/pokebw2/demo/maps/test_map.tscn` | The demo's copy, with Tessera's paths (played inside Tessera) |
-| `app/modules/pokebw2/demo/tilesets/data_tiles.tres` | `TDataTiles.build(16)` for the demo copy's `Collision` and `Behavior` layers (the demo's old `collision_tiles.tres` has no behaviors) |
-| `templates/pokebw2/maps/test_map.tscn` | The template's copy (`res://maps/` in a project): the demo's text with a project's paths, the base template's data tile set, no UIDs |
-| `templates/pokebw2/maps/test_map.pks` | Its scripts, written by hand, shared by both copies |
+| `tests/fixtures/pokebw2_maps/maps/test_map.tscn` | The map, with Tessera's paths (tests that load it in Tessera) |
+| `tests/fixtures/pokebw2_maps/maps/template_test_map.tscn` | The same map with a project's paths (`res://maps/`) |
+| `tests/fixtures/pokebw2_maps/maps/test_map.pks` | Its scripts |
+| `tests/fixtures/pokebw2_maps/encounters/test_map.tres` | Its encounter table |
+| `tests/lib/t_test_map_fixture.gd` | `TTestMapFixture.install(project)` puts the map, scripts and table in a project made for a test |
 | `addons/tessera_pokebw2/i18n/pokebw2.csv` | Its texts, `TESTMAP_*` |
-| `app/modules/pokebw2/module.gd` | The demo "Test map" (test map, then Petalburg) |
 
-The generator copies cells (Ground, Cover, Over, Collision) from the demo's Petalburg City and
-Route 102 (both on `general_petalburg`): grass fill, a forest border, a Petalburg house (its door is
-the warp `door`), Petalburg's north pond, Route 102's ledge, tall grass and sign tiles; it paints
-ice on the `Behavior` layer and places the stations from its `STATIONS` table (node, sheet, cell,
-script label, local id, event flag). It also edits both copies of the Emerald maps: Petalburg's
-`warp_0` (a house door that led nowhere) gets `target_map` = the test map and `target_warp` =
-`door`, and every Emerald map's `Network.shared_maps` gets the test map. Run it again after
-`tools/demo/make_emerald_map2d.gd` rewrites those maps; the edits are idempotent.
+The fixture folder also keeps copies of Littleroot Town, Petalburg City and Routes 102 and 104 with
+Tessera's paths, and their tile sets, for tests that load maps inside Tessera. They are edited by
+hand now (the generator went with the demos).
 
 ## Script commands added for it
 

@@ -24,8 +24,8 @@ func run() -> void:
 	var party: TParty = TParty.current()
 	party.clear()
 	party.add(_pokemon("Pikachu", false, "M"))
-	party.add(_pokemon("Eevee", true, "F"))
-	party.add(_pokemon("Garchomp", false, "F"))
+	party.add(_pokemon("Tepig", true, "F"))
+	party.add(_pokemon("Snivy", false, "F"))
 	await _open(MAP_A)
 	_test_line()
 	_test_walk_and_run()
@@ -45,11 +45,11 @@ func run() -> void:
 func _test_eligible() -> void:
 	var fainted: TPokemon = _pokemon("Pikachu", false, "M")
 	fainted.hp = 0
-	var egg: TPokemon = _pokemon("Eevee", false, "M")
+	var egg: TPokemon = _pokemon("Tepig", false, "M")
 	egg.egg = true
-	var a: TPokemon = _pokemon("Garchomp", false, "M")
-	var b: TPokemon = _pokemon("Lucario", false, "M")
-	var c: TPokemon = _pokemon("Gengar", false, "M")
+	var a: TPokemon = _pokemon("Snivy", false, "M")
+	var b: TPokemon = _pokemon("Oshawott", false, "M")
+	var c: TPokemon = _pokemon("Pikachu", false, "M")
 	var members: Array[TPokemon] = [fainted, egg, a, b, c]
 	var chosen: Array[TPokemon] = TBw2Followers.eligible(members, 2)
 	check(chosen.size() == 2 and chosen[0] == a and chosen[1] == b, "the first two members with HP that are not eggs come out")
@@ -60,12 +60,11 @@ func _test_eligible() -> void:
 func _test_sheets() -> void:
 	var dir: String = "res://addons/tessera_pokebw2/art/pokemon/overworld/"
 	check_eq(TBw2Followers.sheet_path("Pikachu"), dir + "pikachu/normal.png", "a species has its sheet")
-	check_eq(TBw2Followers.sheet_path("Eevee", true), dir + "eevee/shiny.png", "and its shiny one")
-	check_eq(TBw2Followers.sheet_path("Garchomp", true, true), dir + "garchomp/female_shiny.png", "and a female shiny one when there is one")
-	check_eq(TBw2Followers.sheet_path("Eevee", true, true), dir + "eevee/shiny.png", "else the nearest")
-	check_eq(TBw2Followers.sheet_path("Pikachu-World"), dir + "pikachuworld/normal.png", "a form with a sheet uses it")
+	check_eq(TBw2Followers.sheet_path("Tepig", true), dir + "tepig/shiny.png", "and its shiny one")
+	check_eq(TBw2Followers.sheet_path("Pikachu", true, true), dir + "pikachu/female_shiny.png", "and a female shiny one when there is one")
+	check_eq(TBw2Followers.sheet_path("Tepig", true, true), dir + "tepig/shiny.png", "else the nearest")
 	check_eq(TBw2Followers.sheet_path("Pikachu-Alola", false, false, "Pikachu"), dir + "pikachu/normal.png", "a later form (not shipped, as only B2W2 species are) uses its base species")
-	check_eq(TBw2Followers.sheet_path("Charizard-Mega-X", false, false, "Charizard"), dir + "charizard/normal.png", "a form without one uses its base species")
+	check_eq(TBw2Followers.sheet_path("Pikachu-Gmax", false, false, "Pikachu"), dir + "pikachu/normal.png", "a form without one uses its base species")
 	check_eq(TBw2Followers.sheet_path("Notamon"), "", "a species without a sheet has none")
 	var sheet: Texture2D = TFollowers.load_sheet(dir + "pikachu/normal.png", TFollowers.FLAG_STRIP)
 	check(sheet != null and sheet.get_size() == Vector2(96, 128), "a strip becomes a 3 by 4 character sheet")
@@ -82,7 +81,7 @@ func _test_line() -> void:
 	check(line != null and TFollowers.current() == line, "the map the player enters gets its followers")
 	check_eq(line.extras.size(), 2, "two Pokémon follow with the option at 2")
 	check(line.extras[0].sheet == TFollowers.load_sheet(TBw2Followers.sheet_path("Pikachu"), TFollowers.FLAG_STRIP), "the first member walks first, with its sheet")
-	check(line.extras[1].sheet == TFollowers.load_sheet(TBw2Followers.sheet_path("Eevee", true, true), TFollowers.FLAG_STRIP), "the second with its shiny sheet")
+	check(line.extras[1].sheet == TFollowers.load_sheet(TBw2Followers.sheet_path("Tepig", true, true), TFollowers.FLAG_STRIP), "the second with its shiny sheet")
 	check(line.extras[0].idle_animation, "they step in place while standing")
 	check_eq(line.extras[0].actor.cell, Vector2i(1, 3), "the first comes out behind the player")
 	check_eq(line.extras[1].actor.cell, Vector2i(0, 3), "the second behind the first")

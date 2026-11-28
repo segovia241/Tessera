@@ -5,7 +5,7 @@ extends TTest
 ## water cell surfing (surf sheet, Pokémon, bobbing), his followers hidden, and he can swim and land
 ## with them coming out. A save made on land, or an old save without the field, continues on foot.
 
-const ROUTE_104: String = "res://app/modules/pokebw2/demo/maps/route_104.tscn"
+const ROUTE_104: String = "res://tests/fixtures/pokebw2_maps/maps/route_104.tscn"
 const SHORE: Vector2i = Vector2i(20, 8)
 const WATER: Vector2i = Vector2i(20, 9)
 
@@ -21,7 +21,7 @@ func run() -> void:
 	TranslationServer.set_locale("en")
 	var party: TParty = TParty.current()
 	party.clear()
-	for species: String in ["Pikachu", "Eevee"]:
+	for species: String in ["Pikachu", "Tepig"]:
 		var pokemon: TPokemon = TPokemon.create(species, 30)
 		pokemon.hp = pokemon.max_hp()
 		party.add(pokemon)

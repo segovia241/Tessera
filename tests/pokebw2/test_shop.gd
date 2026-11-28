@@ -1,6 +1,6 @@
 extends TTest
 
-const MAP: String = "res://app/modules/pokebw2/demo/maps/test_map.tscn"
+const MAP: String = "res://tests/fixtures/pokebw2_maps/maps/test_map.tscn"
 const SCRIPT_PATH: String = "test://shop"
 const SOURCE: String = "script Shop {\n\tlock\n\tpokemart(Stock)\n\trelease\n}\nmart Stock {\n\tITEM_POTION\n\tITEM_POKE_BALL\n}\n"
 

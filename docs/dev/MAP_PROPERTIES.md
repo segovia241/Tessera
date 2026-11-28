@@ -145,13 +145,13 @@ It boots the game systems first (`TGameBoot.ensure()`), so module behaviors regi
 their tiles; `--no-modules` is for the generic template. `--png` also writes the two atlases as
 PNG to look at. The generic template's `templates/game_base/tilesets/collision_tiles.tres` was
 made with `--no-modules` (the file keeps its old name so every map that pointed at it still
-does); `tools/demo/make_demo_assets.gd` uses `TDataTiles.build` too. When the pokebw2 module
+does); `tools/templates/make_base_template.gd` uses `TDataTiles.build` too. When the pokebw2 module
 registers behaviors, write its own copy to `templates/pokebw2/tilesets/collision_tiles.tres`, which
 the Pokémon template lays over the generic one.
 
 ### Converted maps
 
-- `templates/game_base/maps/demo_map.tscn`: its Collision layer uses the new tile set (same cells),
+- `templates/game_base/maps/start_map.tscn`: its Collision layer uses the new tile set (same cells),
   and an empty `Behavior` layer was added.
 - `templates/pokebw2/maps/*.tscn` use `res://tilesets/collision_tiles.tres` of the project, now the
   data tile set; the collision tiles are where they were, so nothing changes.

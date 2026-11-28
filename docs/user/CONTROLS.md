@@ -144,7 +144,7 @@ they count in density-independent pixels times 2, in pixel mode in pixels of the
 
 ### In the game: the settings menu
 
-Add a `TesseraControlsMenu` node to the map scene (the demo map already has one). Players open it
+Add a `TesseraControlsMenu` node to the map scene (the basic template's start map already has one). Players open it
 with the **pause** action (+ on the controller: Escape on a keyboard, + / Start on a gamepad) or
 with the small **Settings** button in the top-left corner on touch screens. Close it with Escape,
 B on a gamepad (back), the pause action again or **Close**. The player stands still while it is

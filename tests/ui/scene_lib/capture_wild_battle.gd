@@ -6,7 +6,7 @@ extends SceneTree
 ## `wild_caught.png` ("Gotcha!"), `wild_exp.png` (the experience message), `wild_level.png` (the
 ## level up), `wild_return.png` (back on the map, the caught Pokémon following).
 
-const MAP: String = "res://app/modules/pokebw2/demo/maps/test_map.tscn"
+const MAP: String = "res://tests/fixtures/pokebw2_maps/maps/test_map.tscn"
 
 var out: String = ""
 

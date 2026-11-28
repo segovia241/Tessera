@@ -1,6 +1,6 @@
 extends TTest
 
-const CHECK_MAP: String = "res://app/modules/pokebw2/demo/maps/zz_bw2_events_check.tscn"
+const CHECK_MAP: String = "res://tests/fixtures/pokebw2_maps/maps/zz_bw2_events_check.tscn"
 
 
 func run() -> void:
@@ -43,7 +43,7 @@ func run() -> void:
 	var reread: TEditorMap = TEditorMap.load_from(project, "res://maps/route_102.tscn")
 	var joey: TMapEvent = reread.event_named("Joey")
 	check(joey != null and joey.component_name == "Pokemon" and TBw2EventPanel.kind_of(joey) == TBw2EventPanel.TRAINER and TBw2EventPanel.team_of(joey).size() == 2, "save: the component reads back")
-	var text: String = FileAccess.get_file_as_string(project.path_join("maps/route_102.tscn")).replace("\"res://tilesets/", "\"res://app/modules/pokebw2/demo/tilesets/").replace("\"res://maps/", "\"res://app/modules/pokebw2/demo/maps/").replace("\"res://assets/", "\"res://templates/pokebw2/assets/")
+	var text: String = FileAccess.get_file_as_string(project.path_join("maps/route_102.tscn")).replace("\"res://tilesets/", "\"res://tests/fixtures/pokebw2_maps/tilesets/").replace("\"res://maps/", "\"res://tests/fixtures/pokebw2_maps/maps/").replace("\"res://assets/", "\"res://templates/pokebw2/assets/")
 	var out: FileAccess = FileAccess.open(ProjectSettings.globalize_path(CHECK_MAP), FileAccess.WRITE)
 	out.store_string(text)
 	out.close()

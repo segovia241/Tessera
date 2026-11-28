@@ -2,7 +2,7 @@ class_name TAppModule
 extends RefCounted
 ## Base class of an optional app module. A module lives in [code]app/modules/<id>/[/code] and is
 ## discovered by [TModuleRegistry] through its [code]module.gd[/code], which extends this class.
-## Override the methods to add editor tabs, project templates and demos. See docs/dev/UI.md.
+## Override the methods to add editor tabs and project templates. See docs/dev/UI.md.
 
 var id: StringName = &""
 var display_name: String = ""
@@ -54,12 +54,6 @@ func create_event_panel(_map: TEditorMap, _event: TMapEvent, _edit: Callable, _p
 
 
 func project_templates() -> Array[Dictionary]:
-	return []
-
-
-## Playable demos offered on the main screen: {`id`, `name`, `description`, `template` (the id of one of
-## this module's project templates) and `scenes` ([{`name`, `scene`}], each a scene of that template)}.
-func demos() -> Array[Dictionary]:
 	return []
 
 

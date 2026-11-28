@@ -26,4 +26,4 @@ func project_templates() -> Array[Dictionary]:
 
 func demos() -> Array[Dictionary]:
 	return [{"id": &"sample_demo", "name": "Sample demo", "description": "Fixture demo.", "template": &"sample_template",
-		"scenes": [{"name": "Start", "scene": "res://maps/demo_map.tscn"}]}]
+		"scenes": [{"name": "Start", "scene": "res://maps/start_map.tscn"}]}]

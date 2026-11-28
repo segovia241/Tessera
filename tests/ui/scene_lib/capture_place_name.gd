@@ -6,7 +6,7 @@ extends SceneTree
 ## place_name_b2.png, place_name_w2.png: the banners while they stay; season_banner.png and
 ## season_banner_blend.png: the season banner while it stays and while it blends into the map.
 
-const MAP: String = "res://app/modules/pokebw2/demo/maps/petalburg_city.tscn"
+const MAP: String = "res://tests/fixtures/pokebw2_maps/maps/petalburg_city.tscn"
 const DATA_TILES: String = "res://templates/game_base/tilesets/collision_tiles.tres"
 const PLAIN: String = "res://addons/tessera_runtime/screens/place_name/place_name_popup.tscn"
 const BW2: String = "res://addons/tessera_pokebw2/screens/place_name/bw2_place_name_popup.tscn"

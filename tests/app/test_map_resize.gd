@@ -1,6 +1,6 @@
 extends TTest
 
-const CHECK_MAP: String = "res://app/modules/pokebw2/demo/maps/zz_resize_check.tscn"
+const CHECK_MAP: String = "res://tests/fixtures/pokebw2_maps/maps/zz_resize_check.tscn"
 
 
 func run() -> void:
@@ -12,6 +12,7 @@ func run() -> void:
 		for file: String in DirAccess.get_files_at(source):
 			if not file.ends_with(".import"):
 				DirAccess.copy_absolute(source.path_join(file), project.path_join(folder).path_join(file))
+	TTestMapFixture.install(project)
 	TEditorTileSet.forget()
 	var map: TEditorMap = TEditorMap.load_from(project, "res://maps/littleroot_town.tscn")
 	var size: Vector2i = map.bounds().size
@@ -38,7 +39,7 @@ func run() -> void:
 	check(not made_text.contains("encounter_table") and not made_text.contains("[node name=\"Scripts\""), "new: no map scripts, no wild table")
 	check(not made_text.contains("[node name=\"SignWelcome\"") and not made_text.contains("TESTMAP_PLACE"), "new: no events or properties of the template")
 	check(TEditorMap.create(template, "res://maps/route_105.tscn", Vector2i(5, 5), fill) == null, "new: never over an existing map")
-	var godot_text: String = made_text.replace("\"res://tilesets/", "\"res://app/modules/pokebw2/demo/tilesets/").replace("\"res://maps/", "\"res://app/modules/pokebw2/demo/maps/").replace("\"res://assets/", "\"res://templates/pokebw2/assets/")
+	var godot_text: String = made_text.replace("\"res://tilesets/", "\"res://tests/fixtures/pokebw2_maps/tilesets/").replace("\"res://maps/", "\"res://tests/fixtures/pokebw2_maps/maps/").replace("\"res://assets/", "\"res://templates/pokebw2/assets/")
 	var out: FileAccess = FileAccess.open(ProjectSettings.globalize_path(CHECK_MAP), FileAccess.WRITE)
 	out.store_string(godot_text)
 	out.close()

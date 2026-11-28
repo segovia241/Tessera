@@ -2,7 +2,7 @@ extends SceneTree
 ## The guest of test_net_map_change, run as its own process: it joins the host on Petalburg as Rosa, runs
 ## east into Route 102, waits there and comes back, printing where it is on each stage.
 
-const PETALBURG: String = "res://app/modules/pokebw2/demo/maps/petalburg_city.tscn"
+const PETALBURG: String = "res://tests/fixtures/pokebw2_maps/maps/petalburg_city.tscn"
 const ROSA: String = "res://templates/pokebw2/assets/bw2/characters/rosa.png"
 
 var _port: int = 0

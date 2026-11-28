@@ -1,7 +1,7 @@
 # Maps and collision
 
 A map is a normal Godot scene. You paint it with tiles, and the tiles themselves say where characters
-can walk. Open `maps/demo_map.tscn` in a new project to see every feature below in use.
+can walk. Open `maps/start_map.tscn` in a new project to see every feature below in use.
 
 ## How a map scene is built
 
@@ -33,7 +33,7 @@ Pokémon Emerald shows.
 
 ## Painting walls, heights and special tiles
 
-Open your TileSet (for example `tilesets/demo_tiles.tres`) and look at **Custom Data Layers**. A
+Open your TileSet (for example `tilesets/base_tiles.tres`) and look at **Custom Data Layers**. A
 Tessera TileSet has three:
 
 | Name | Type | Meaning |
@@ -261,6 +261,6 @@ place name, its name banner comes down (see `MAP_PROPERTIES.md`). How it stays s
   reach the edge (`TMapNeighbors`), so the crossing frame only swaps scenes.
 - The last few maps stay drawn but hidden, so walking back and forth costs nothing.
 
-Measured on the demo (Petalburg to Routes 102 and 104, walking and running, 1280x720): the crossing
+Measured on the Emerald maps (Petalburg to Routes 102 and 104, walking and running, 1280x720): the crossing
 frame takes 13 to 18 ms where a normal frame takes 7 ms, and no frame before or after goes over that.
 Warps, doors and the save work as in any other map; the map you are on is the one that is saved.

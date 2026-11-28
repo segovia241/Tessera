@@ -8,8 +8,8 @@ extends SceneTree
 ## the door to Petalburg and back (season and place name banners) and the debug menu.
 ## Options and saves go to a scratch folder.
 
-const TEST_MAP: String = "res://app/modules/pokebw2/demo/maps/test_map.tscn"
-const PETALBURG: String = "res://app/modules/pokebw2/demo/maps/petalburg_city.tscn"
+const TEST_MAP: String = "res://tests/fixtures/pokebw2_maps/maps/test_map.tscn"
+const PETALBURG: String = "res://tests/fixtures/pokebw2_maps/maps/petalburg_city.tscn"
 const SCREENS: Dictionary[String, StringName] = {"ScreenParty": &"party", "ScreenSummary": &"summary", "ScreenBag": &"bag",
 	"ScreenOptions": &"options", "ScreenSave": &"save", "ScreenGender": &"gender_select", "ScreenTitleMenu": &"title_menu"}
 

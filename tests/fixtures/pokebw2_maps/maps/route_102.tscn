@@ -3,8 +3,8 @@
 [ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_map.gd" id="1_nakuh"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/maps/t_map_connection.gd" id="2_enmix"]
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/maps/t_bw2_map_properties.gd" id="3_6xuc6"]
-[ext_resource type="TileSet" path="res://app/modules/pokebw2/demo/tilesets/emerald_general_petalburg.tres" id="4_atmqu"]
-[ext_resource type="TileSet" path="res://app/modules/pokebw2/demo/tilesets/collision_tiles.tres" id="5_s4peg"]
+[ext_resource type="TileSet" path="res://tests/fixtures/pokebw2_maps/tilesets/emerald_general_petalburg.tres" id="4_atmqu"]
+[ext_resource type="TileSet" path="res://tests/fixtures/pokebw2_maps/tilesets/collision_tiles.tres" id="5_s4peg"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_player.gd" id="6_kqpr7"]
 [ext_resource type="Texture2D" path="res://templates/pokebw2/assets/bw2/characters/nate.png" id="7_bkpy1"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_actor.gd" id="8_s382s"]
@@ -19,7 +19,7 @@
 script = ExtResource("2_enmix")
 side = 3
 offset = -10
-map = "res://app/modules/pokebw2/demo/maps/petalburg_city.tscn"
+map = "res://tests/fixtures/pokebw2_maps/maps/petalburg_city.tscn"
 
 [sub_resource type="Resource" id="Resource_caxe1"]
 script = ExtResource("3_6xuc6")
@@ -159,7 +159,7 @@ script = ExtResource("12_3dcb0")
 [node name="Network" type="Node" parent="." unique_id=1500089511]
 process_physics_priority = -1
 script = ExtResource("13_lm5iw")
-shared_maps = PackedStringArray("res://app/modules/pokebw2/demo/maps/littleroot_town.tscn", "res://app/modules/pokebw2/demo/maps/petalburg_city.tscn", "res://app/modules/pokebw2/demo/maps/route_104.tscn", "res://app/modules/pokebw2/demo/maps/test_map.tscn")
+shared_maps = PackedStringArray("res://tests/fixtures/pokebw2_maps/maps/littleroot_town.tscn", "res://tests/fixtures/pokebw2_maps/maps/petalburg_city.tscn", "res://tests/fixtures/pokebw2_maps/maps/route_104.tscn", "res://tests/fixtures/pokebw2_maps/maps/test_map.tscn")
 
 [node name="NameTags" type="Node" parent="." unique_id=1045807210]
 script = ExtResource("14_lwyuq")

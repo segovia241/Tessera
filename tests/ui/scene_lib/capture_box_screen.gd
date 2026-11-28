@@ -19,7 +19,7 @@ func _run() -> void:
 	var kinds: Array[String] = ["Lillipup", "Patrat", "Purrloin", "Pidove", "Oshawott", "Sewaddle", "Venipede", "Woobat", "Roggenrola", "Audino", "Drilbur", "Tympole"]
 	for slot: int in [0, 1, 2, 4, 6, 7, 9, 13, 14, 20, 25, 28]:
 		boxes.put(0, slot, TPokemon.create(kinds[slot % kinds.size()], 5 + slot))
-	change_scene_to_file("res://app/modules/pokebw2/demo/maps/test_map.tscn")
+	change_scene_to_file("res://tests/fixtures/pokebw2_maps/maps/test_map.tscn")
 	for i: int in 30:
 		await process_frame
 	TGameScreens.close_all()

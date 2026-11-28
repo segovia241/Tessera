@@ -138,8 +138,8 @@ func _test_data_layers() -> void:
 ## A map saved by the editor loads in Godot with the painted tiles, a new Behavior layer included.
 func _test_godot_loads() -> void:
 	var root: String = ProjectSettings.globalize_path("res://")
-	var copy: String = "res://app/modules/pokebw2/demo/maps/zz_editor_check.tscn"
-	DirAccess.copy_absolute(root.path_join("app/modules/pokebw2/demo/maps/petalburg_city.tscn"), ProjectSettings.globalize_path(copy))
+	var copy: String = "res://tests/fixtures/pokebw2_maps/maps/zz_editor_check.tscn"
+	DirAccess.copy_absolute(root.path_join("tests/fixtures/pokebw2_maps/maps/petalburg_city.tscn"), ProjectSettings.globalize_path(copy))
 	TEditorTileSet.forget()
 	var map: TEditorMap = TEditorMap.load_from(root, copy)
 	check(map != null and map.layer("Behavior") != null and map.layer("Behavior").section == null, "godot: the demo map lacks a Behavior layer")

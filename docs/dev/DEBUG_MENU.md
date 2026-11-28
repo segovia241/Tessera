@@ -12,9 +12,6 @@ menu). When it is false nothing opens it: `TDebugMenu.open()` returns null, the 
 nothing, the in-game menu hides its entry and the screen closes itself if opened by id.
 `TDebugMenu.ignore_debug_build` makes a debug build behave as a release one (tests).
 
-Demos always have it: a demo played inside Tessera (`TDemoSession`) sets the setting while it
-runs and installs the hotkey, and a demo project built by `TDemoRunner` gets
-`tessera/debug/menu=true` in its `project.godot`, so it works in any build of Tessera.
 
 ## Opening it
 

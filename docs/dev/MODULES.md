@@ -95,7 +95,7 @@ The module is a build-time choice, never a runtime switch. An exported build eit
   banner for the screen id `place_name`. Seasons and the season banner are `pokebw2`
   (`TBw2Season`), hooked on `TMapTravel.events().map_entered` (`docs/dev/PLACE_NAME.md`).
 - Music goes through `TMapProperties.resolve_music()`; subclasses override it (seasons).
-- `templates/pokebw2/maps/demo_map.tres` replaces the generic one in Pokémon projects.
+- `tests/fixtures/pokebw2_maps/maps/bw2_demo_map_properties.tres` replaces the generic one in Pokémon projects.
 - Removing the module from a Pokémon project: map files saved as `TBw2MapProperties` no longer
   load (the map falls back to default properties and logs an error). Switch their script to
   `t_map_properties.gd` in the inspector first; the generic fields keep their values.

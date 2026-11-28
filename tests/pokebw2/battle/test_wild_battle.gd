@@ -618,7 +618,7 @@ func _test_field_blackout() -> void:
 	_new_party([weak])
 	var bag: TBag = TBag.current()
 	bag.set_money(1000)
-	TBw2HealPoint.set_point("res://app/modules/pokebw2/demo/maps/test_map.tscn", Vector2i(10, 12), TDir.UP)
+	TBw2HealPoint.set_point("res://tests/fixtures/pokebw2_maps/maps/test_map.tscn", Vector2i(10, 12), TDir.UP)
 	TMapTravel.change_scenes = false
 	var battle: TBw2WildBattle = _field_battle([_tackler(100)], _drive_fight)
 	var outcome: StringName = await _await_outcome(battle)

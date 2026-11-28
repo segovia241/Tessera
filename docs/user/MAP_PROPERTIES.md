@@ -2,7 +2,7 @@
 
 Everything about a map that is not painted on its layers (its name, music, weather, rules and
 neighbours) lives in a **map properties** file: a `.tres` resource next to the map scene. New
-projects have one: `maps/demo_map.tres`, used by `maps/demo_map.tscn`. The fields follow the map
+projects have one: `maps/start_map.tres`, used by `maps/start_map.tscn`. The fields follow the map
 header of porymap and the zone header of the DS games.
 
 ## Creating one

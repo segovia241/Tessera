@@ -503,7 +503,7 @@ Nothing above the transport changes when servers arrive:
 ## Game integration: `TesseraNetwork`
 
 `addons/tessera_runtime/nodes/tessera_network.gd`, placed in the map scene (the template's
-`maps/demo_map.tscn` has one named `Network`). It owns one `TNetSession`, one `TNetWorldSync` and the
+`maps/start_map.tscn` has one named `Network`). It owns one `TNetSession`, one `TNetWorldSync` and the
 current transport, and sets `process_physics_priority = -1` so that every physics tick runs, in
 order: `transport.poll()`, `session.poll()`, `sync.pre_tick()`, then the map's own tick.
 

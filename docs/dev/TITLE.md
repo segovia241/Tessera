@@ -29,7 +29,7 @@ node is optional.
   preview registration name the addon's files) and can be deleted or edited without effect.
 - `tessera/game/start` (project setting) is what New Game starts: a scene path (`res://`,
   `uid://`) to change to, or the id of a screen to open (so it can later be `gender_select`, whose
-  end opens `name_input` and then the map). New projects set it to `res://maps/demo_map.tscn`.
+  end opens `name_input` and then the map). New projects set it to `res://maps/start_map.tscn`.
 
 ## Title (`TTitleScreen`)
 

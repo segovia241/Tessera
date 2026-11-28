@@ -25,6 +25,7 @@ func run() -> void:
 		for file: String in DirAccess.get_files_at(source):
 			if not file.ends_with(".import"):
 				DirAccess.copy_absolute(source.path_join(file), project.path_join(folder).path_join(file))
+	TTestMapFixture.install(project)
 	DirAccess.make_dir_recursive_absolute(project.path_join("addons/tessera_pokebw2"))
 	TEditorTileSet.forget()
 	var editor: TEditorScreen = TEditorScreen.new(app, {"name": "Template", "path": project})

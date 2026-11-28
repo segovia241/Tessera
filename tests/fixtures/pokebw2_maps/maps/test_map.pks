@@ -95,10 +95,10 @@ script TestMap_Breeder {
             msgbox("TESTMAP_BREEDER_FULL")
         } else {
             copyvar(VAR_0x8004, VAR_RESULT)
-            givemon(SPECIES_MARILL, 20)
+            givemon(SPECIES_OSHAWOTT, 20)
             teachmove(VAR_0x8004, MOVE_SURF, 3)
             givemon(SPECIES_PIKACHU, 20)
-            givemon(SPECIES_EEVEE, 20)
+            givemon(SPECIES_TEPIG, 20)
             setflag(FLAG_TESTMAP_GOT_MONS)
             msgbox("TESTMAP_BREEDER_GIVE")
         }

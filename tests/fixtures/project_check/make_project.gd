@@ -9,6 +9,9 @@ func _initialize() -> void:
 	var overlays: Array = [["res://templates/pokebw2", "."], ["res://addons/tessera_pokebw2", "addons/tessera_pokebw2"]]
 	var module: TAppModule = load("res://app/modules/pokebw2/module.gd").new() as TAppModule
 	var template: Dictionary = module.project_templates()[0]
-	var made: Dictionary = service.create_project("Screen Check", parent, template["overlays"], Vector2i.ZERO, template["screens"], PackedStringArray(template["art"]))
+	var made: Dictionary = service.create_project("Screen Check", parent, template["overlays"], Vector2i.ZERO, template["screens"], PackedStringArray(template["art"]),
+		template.get("settings", {}) as Dictionary, PackedStringArray(template.get("remove", [])))
+	if not made.is_empty():
+		TTestMapFixture.install(String(made["path"]))
 	print("PROJECT ", made.get("path", ""), " ", service.last_error)
 	quit(0 if not made.is_empty() else 1)

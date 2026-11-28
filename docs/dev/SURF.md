@@ -17,7 +17,7 @@ Pokémon part (who can surf, the question, the Pokémon ridden) is `pokebw2`.
 | `addons/tessera_pokebw2/field/t_bw2_field_move.gd` | `TBw2FieldMove`: the HM pose and cut-in between "used Surf!" and the start (`FIELD_ANIMATIONS.md`) |
 | `addons/tessera_runtime/save/t_save.gd`, `t_game_state.gd` | `swimming` saved with the location and restored on Continue |
 | `addons/tessera_pokebw2/debug/t_bw2_debug.gd` | Debug entry "Surf here" (`TBw2Debug.SURF`) |
-| `tools/demo/make_bw2_characters.gd` | Also writes `<name>_surf.png` from NoomEngine's `surf.png`, and the pose strips `<name>_field_move.png`, `<name>_item_use.png` |
+| `tools/templates/make_bw2_characters.gd` | Also writes `<name>_surf.png` from NoomEngine's `surf.png`, and the pose strips `<name>_field_move.png`, `<name>_item_use.png` |
 
 ## How it runs
 

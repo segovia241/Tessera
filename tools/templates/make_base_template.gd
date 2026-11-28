@@ -6,9 +6,9 @@ const ROOT: String = "res://"
 const TILES_PNG: String = "res://assets/tiles/tiles.png"
 const HERO_PNG: String = "res://assets/characters/hero.png"
 const NPC_PNGS: PackedStringArray = ["res://assets/characters/npc_blue.png", "res://assets/characters/npc_green.png", "res://assets/characters/npc_purple.png"]
-const TILESET_PATH: String = "res://tilesets/demo_tiles.tres"
+const TILESET_PATH: String = "res://tilesets/base_tiles.tres"
 const COLLISION_TILESET_PATH: String = "res://tilesets/collision_tiles.tres"
-const MAP_PATH: String = "res://maps/demo_map.tscn"
+const MAP_PATH: String = "res://maps/start_map.tscn"
 
 const MAP_ROWS: PackedStringArray = [
 	"########################",

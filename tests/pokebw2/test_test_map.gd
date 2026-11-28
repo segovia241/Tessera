@@ -1,15 +1,15 @@
 extends TTest
-## The Pokémon test map (`app/modules/pokebw2/demo/maps/test_map.tscn`, built by
+## The Pokémon test map (`tests/fixtures/pokebw2_maps/maps/test_map.tscn`, built by
 ## `tools/maps/make_test_map.gd`): every station is there and its script runs. The player walks up to
 ## each sign and person and talks: three Pokémon from the nurse (followers), Surf refused before the
 ## badge and offered after it (with the HM pose and cut-in), the companion paired and parted, item
 ## balls and gifts, each screen opened by its person, messages, names, the place name and season
 ## banners, the ledge, and the door to Petalburg and back with the companion and the followers.
 
-const TEST_MAP: String = "res://app/modules/pokebw2/demo/maps/test_map.tscn"
-const TEMPLATE_MAP: String = "res://templates/pokebw2/maps/test_map.tscn"
-const PETALBURG: String = "res://app/modules/pokebw2/demo/maps/petalburg_city.tscn"
-const SCRIPT_FILE: String = "res://templates/pokebw2/maps/test_map.pks"
+const TEST_MAP: String = "res://tests/fixtures/pokebw2_maps/maps/test_map.tscn"
+const TEMPLATE_MAP: String = "res://tests/fixtures/pokebw2_maps/maps/template_test_map.tscn"
+const PETALBURG: String = "res://tests/fixtures/pokebw2_maps/maps/petalburg_city.tscn"
+const SCRIPT_FILE: String = "res://tests/fixtures/pokebw2_maps/maps/test_map.pks"
 const LEDGE_TOP: Vector2i = Vector2i(33, 16)
 const ICE_CELL: Vector2i = Vector2i(30, 25)
 const GRASS_CELL: Vector2i = Vector2i(26, 17)
@@ -156,7 +156,7 @@ func _test_template_copy() -> void:
 	check(template_text.contains("\"res://maps/test_map.pks\"") and template_text.contains("res://tilesets/collision_tiles.tres"), "template: its scripts and data tile set are the project's")
 	check(not template_text.contains("uid://"), "template: no UIDs of Tessera's files")
 	check_eq(template_text.count("[node "), demo_text.count("[node "), "template: the same nodes as the demo's copy")
-	check(FileAccess.get_file_as_string("res://templates/pokebw2/maps/petalburg_city.tscn").contains("target_map = \"res://maps/test_map.tscn\""), "template: a Petalburg door leads to the test map")
+	check(not FileAccess.file_exists("res://templates/pokebw2/maps/test_map.tscn") and not FileAccess.get_file_as_string("res://templates/pokebw2/maps/petalburg_city.tscn").contains("test_map"), "template: the test map is a test fixture, not in the template")
 
 
 func _test_structure() -> void:
@@ -274,8 +274,9 @@ func _test_companion_and_warp() -> void:
 	map.world.place_actor(player.actor, Vector2i(5, 6), TDir.UP)
 	await _frames(4)
 	_event(TPad.DPAD_UP, true)
-	await _until(func() -> bool: return current_scene != null and current_scene.scene_file_path == PETALBURG and not TMapTravel.is_traveling(), 600)
+	await _until(func() -> bool: return current_scene != null and current_scene.scene_file_path == PETALBURG, 600)
 	_event(TPad.DPAD_UP, false)
+	await _until(func() -> bool: return not TMapTravel.is_traveling(), 600)
 	await _frames(20)
 	_take_map()
 	check(current_scene != null and current_scene.scene_file_path == PETALBURG, "warp: the door leads to Petalburg")
@@ -287,8 +288,9 @@ func _test_companion_and_warp() -> void:
 	map.world.place_actor(player.actor, door_cell + Vector2i(0, 1), TDir.UP)
 	await _frames(4)
 	_event(TPad.DPAD_UP, true)
-	await _until(func() -> bool: return current_scene != null and current_scene.scene_file_path == TEST_MAP and not TMapTravel.is_traveling(), 600)
+	await _until(func() -> bool: return current_scene != null and current_scene.scene_file_path == TEST_MAP, 600)
 	_event(TPad.DPAD_UP, false)
+	await _until(func() -> bool: return not TMapTravel.is_traveling(), 600)
 	await _frames(4)
 	_take_map()
 	check(current_scene != null and current_scene.scene_file_path == TEST_MAP, "warp: and back to the test map")
@@ -429,8 +431,8 @@ func _test_commands() -> void:
 	check(party.size() == 1 and party.at(0).level == 7 and party.at(0).item == String(TItems.find("ITEM_ORAN_BERRY")), "givemon: a species by name, its level and held item")
 	check_eq(TScript.get_var("VAR_RESULT"), 1, "getpartysize: the party's size")
 	for i: int in 5:
-		party.add(TPokemon.create("Eevee", 5))
-	await _run_source("givemon(SPECIES_EEVEE, 5)")
+		party.add(TPokemon.create("Tepig", 5))
+	await _run_source("givemon(SPECIES_TEPIG, 5)")
 	check(party.size() == 6 and TScript.get_var("VAR_RESULT") == 2, "givemon: a full party takes nothing (2, no PC yet)")
 	var eevee: TPokemon = party.at(1)
 	while eevee.moves.size() < 4:

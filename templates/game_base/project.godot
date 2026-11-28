@@ -176,6 +176,6 @@ textures/canvas_textures/default_texture_filter=0
 
 [tessera]
 
-game/start="res://maps/demo_map.tscn"
+game/start="res://maps/start_map.tscn"
 multiplayer/players_pass_through=true
 save/slots=1

@@ -1,6 +1,6 @@
 extends TTest
 
-const CHECK_MAP: String = "res://app/modules/pokebw2/demo/maps/zz_events_check.tscn"
+const CHECK_MAP: String = "res://tests/fixtures/pokebw2_maps/maps/zz_events_check.tscn"
 
 
 func run() -> void:
@@ -12,6 +12,7 @@ func run() -> void:
 		for file: String in DirAccess.get_files_at(source):
 			if not file.ends_with(".import"):
 				DirAccess.copy_absolute(source.path_join(file), project.path_join(folder).path_join(file))
+	TTestMapFixture.install(project)
 	_test_read(project)
 	_test_edit_and_save(project)
 	TProjectService.delete_dir(project)
@@ -73,7 +74,7 @@ func _test_edit_and_save(project: String) -> void:
 
 func _check_godot(project: String, added: String) -> void:
 	var text: String = FileAccess.get_file_as_string(project.path_join("maps/test_map.tscn"))
-	text = text.replace("\"res://tilesets/", "\"res://app/modules/pokebw2/demo/tilesets/").replace("\"res://maps/", "\"res://app/modules/pokebw2/demo/maps/").replace("\"res://assets/", "\"res://templates/pokebw2/assets/")
+	text = text.replace("\"res://tilesets/", "\"res://tests/fixtures/pokebw2_maps/tilesets/").replace("\"res://maps/", "\"res://tests/fixtures/pokebw2_maps/maps/").replace("\"res://assets/", "\"res://templates/pokebw2/assets/")
 	var copy: String = ProjectSettings.globalize_path(CHECK_MAP)
 	var out: FileAccess = FileAccess.open(copy, FileAccess.WRITE)
 	out.store_string(text)

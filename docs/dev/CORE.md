@@ -523,13 +523,13 @@ release everything. Touches it uses are marked handled.
 
 ## Demo assets
 
-`tools/demo/make_demo_assets.gd` draws the template's placeholder art (characters in `assets/characters/`, tiles in `assets/tiles/`) with the Image API and builds its
+`tools/templates/make_base_template.gd` draws the template's placeholder art (characters in `assets/characters/`, tiles in `assets/tiles/`) with the Image API and builds its
 tilesets and demo map. With `addons/tessera_runtime` linked into `templates/game_base/addons/`:
 
 ```
-godot --headless --path templates/game_base -s "$PWD/tools/demo/make_demo_assets.gd" -- images
+godot --headless --path templates/game_base -s "$PWD/tools/templates/make_base_template.gd" -- images
 godot --headless --path templates/game_base --import
-godot --headless --path templates/game_base -s "$PWD/tools/demo/make_demo_assets.gd" -- scene
+godot --headless --path templates/game_base -s "$PWD/tools/templates/make_base_template.gd" -- scene
 ```
 
 Remove the link and `templates/game_base/.godot/` afterwards.

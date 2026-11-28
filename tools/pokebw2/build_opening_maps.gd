@@ -1,7 +1,7 @@
 extends SceneTree
 ## A character placed here replaces the one the converter put on the same cell (with no script).
 ##
-## Wires the opening's Emerald maps after `tools/demo/make_emerald_map2d.gd` converted them, in a
+## Wires the opening's Emerald maps after `tools/templates/make_emerald_map2d.gd` converted them, in a
 ## project made from the Pokémon template (paths are the project's):
 ## godot --headless --path <project> -s res://tools/build_opening_maps.gd
 ##

@@ -7,10 +7,6 @@ var grid: TAdaptiveGrid
 var empty_state: TEmptyState
 var new_button: Button
 var fab: Button
-var demos_button: Button
-var demo_runner: TDemoRunner
-var demo_launch: bool = TDemoRunner.can_launch()
-var demo_export_dir: String = ""
 var count_label: Label
 var _header: HBoxContainer
 
@@ -44,11 +40,6 @@ func _init(p_app: TesseraApp = null) -> void:
 	count_label = TUi.label("", TTokens.SECONDARY_TEXT)
 	titles.add_child(count_label)
 	new_button = TUi.button("APP_PROJECTS_NEW", TTokens.PRIMARY_BUTTON, &"plus")
-	if app != null and not app.modules.demos().is_empty():
-		demos_button = TUi.button("APP_DEMOS_TITLE", TTokens.SECONDARY_BUTTON, &"play")
-		demos_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		demos_button.pressed.connect(show_demos)
-		_header.add_child(demos_button)
 	new_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	new_button.pressed.connect(show_create_dialog)
 	_header.add_child(new_button)
@@ -134,65 +125,14 @@ func _create(dialog: TCreateProjectDialog, project_name: String, parent_dir: Str
 		overlays = template.get("overlays", [])
 	var screens: Dictionary = template.get("screens", {}) as Dictionary
 	var art: PackedStringArray = PackedStringArray(template.get("art", []))
-	var info: Dictionary = app.service.create_project(project_name, parent_dir, overlays, p_size, screens, art, template.get("settings", {}) as Dictionary)
+	var info: Dictionary = app.service.create_project(project_name, parent_dir, overlays, p_size, screens, art, template.get("settings", {}) as Dictionary,
+		PackedStringArray(template.get("remove", [])))
 	if info.is_empty():
 		dialog.folder_field.error = app.service.last_error
 		return
 	dialog.close()
 	TToast.show_message(self, tr("APP_PROJECTS_CREATED").format({"name": project_name}), TToast.KIND_SUCCESS)
 	app.open_project(String(info["path"]))
-
-
-func show_demos() -> TDemoDialog:
-	var dialog: TDemoDialog = TDemoDialog.new(app.modules.demos())
-	dialog.play_requested.connect(func(_demo: Dictionary, scene: Dictionary) -> void:
-		dialog.close()
-		play_inside(String(scene.get("play", ""))))
-	dialog.project_requested.connect(func(demo: Dictionary, scene: Dictionary) -> void:
-		dialog.close()
-		play_demo(demo, String(scene.get("scene", ""))))
-	dialog.open(self)
-	return dialog
-
-
-func play_inside(scene: String) -> TDemoSession:
-	var session: TDemoSession = TDemoSession.start(get_tree(), scene)
-	if session == null:
-		TToast.show_message(self, tr("APP_DEMOS_FAILED").format({"error": scene}), TToast.KIND_ERROR)
-	return session
-
-
-func play_demo(demo: Dictionary, scene: String) -> bool:
-	if demo_runner == null:
-		demo_runner = TDemoRunner.new(app.service)
-	var overlays: Array = app.modules.find_template(StringName(demo.get("template", ""))).get("overlays", [])
-	if not demo_launch:
-		return export_demo(demo, overlays, scene) != null
-	var project: String = demo_runner.prepare(demo, overlays, scene)
-	if project.is_empty() or not demo_runner.start(project, scene):
-		TToast.show_message(self, tr("APP_DEMOS_FAILED").format({"error": demo_runner.last_error}), TToast.KIND_ERROR)
-		return false
-	TToast.show_message(self, tr("APP_DEMOS_PREPARING").format({"name": String(demo.get("name", ""))}))
-	set_process(true)
-	return true
-
-
-func export_demo(demo: Dictionary, overlays: Array, scene: String) -> TDemoExportedDialog:
-	var parent: String = demo_export_dir if not demo_export_dir.is_empty() else TDemoRunner.shared_dir(app.projects_dir)
-	var project: String = demo_runner.export_to(parent, demo, overlays, scene)
-	if project.is_empty():
-		TToast.show_message(self, tr("APP_DEMOS_FAILED").format({"error": demo_runner.last_error}), TToast.KIND_ERROR)
-		return null
-	app.service.register(project, String(demo.get("name", "")))
-	refresh()
-	var dialog: TDemoExportedDialog = TDemoExportedDialog.new(project)
-	dialog.open(self)
-	return dialog
-
-
-func _process(_delta: float) -> void:
-	if demo_runner == null or demo_runner.poll() != TDemoRunner.State.IMPORTING:
-		set_process(false)
 
 
 func confirm_delete(path: String) -> TConfirmDialog:

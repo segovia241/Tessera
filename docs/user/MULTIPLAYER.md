@@ -12,7 +12,7 @@ other and two of them try to enter the same tile at the same moment, only one ge
 
 ## What you need in your game
 
-New projects already have it: `maps/demo_map.tscn` contains a **Network** node
+New projects already have it: `maps/start_map.tscn` contains a **Network** node
 (`TesseraNetwork`). To add multiplayer to another map, add a `TesseraNetwork` node anywhere in the
 map scene. Its settings in the inspector:
 
@@ -161,7 +161,7 @@ its own.
 ## The in-game multiplayer menu
 
 New projects also have a **MultiplayerMenu** node (`TesseraMultiplayerMenu`) and a **NameTags**
-node (`TesseraNameTags`) in `maps/demo_map.tscn`. Add both to any map scene to get the same menu
+node (`TesseraNameTags`) in `maps/start_map.tscn`. Add both to any map scene to get the same menu
 there; they find the map's **Network** node by themselves.
 
 Players open the menu with the **Multiplayer** button in the top-right corner (it works with touch

@@ -44,7 +44,7 @@ item with the flag it needs (empty: always on sale) and its badges. Changes are 
 
 ## Remaking the maps
 
-The maps are Emerald's, converted with `tools/demo/make_emerald_map2d.gd` (tilesets made with
+The maps are Emerald's, converted with `tools/templates/make_emerald_map2d.gd` (tilesets made with
 NoomEngine's `tools/emerald/convert_emerald_tileset.py`) and wired by
 `tools/pokebw2/build_opening_maps.gd`, both run in a project made from the template. Mom's sprite is
 pokebw2's actor 251; the truck and the moving boxes are Emerald's.

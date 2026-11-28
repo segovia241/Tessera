@@ -453,7 +453,7 @@ TESTMAP_SIGN_GRASS,"TALL GRASS: walk in it to meet wild Pokémon of Route 102 (B
 TESTMAP_SIGN_DATA,DATA LAYERS: the pale strip below is ice painted only on the Behavior layer. Walls and heights come from the Collision layer.,CAPAS DE DATOS: la franja clara de abajo es hielo pintado solo en la capa Behavior. Muros y alturas vienen de la capa Collision.
 TESTMAP_RESET_ASK,"Reset the test map? The badge, Surf, the gifts and the item balls start over.","¿Reiniciar el mapa de pruebas? La medalla, Surf, los regalos y las Poké Balls vuelven a empezar."
 TESTMAP_RESET_DONE,Done. Leave through the door and come back.,Hecho. Sal por la puerta y vuelve.
-TESTMAP_BREEDER_GIVE,Here are three Pokémon for your tests! Marill knows Surf.,¡Aquí tienes tres Pokémon para tus pruebas! Marill sabe Surf.
+TESTMAP_BREEDER_GIVE,Here are three Pokémon for your tests! Oshawott knows Surf.,¡Aquí tienes tres Pokémon para tus pruebas! Oshawott sabe Surf.
 TESTMAP_BREEDER_AFTER,Your first Pokémon follows you. Change how many in the options.,Tu primer Pokémon te sigue. Cambia cuántos en las opciones.
 TESTMAP_BREEDER_FULL,Your party has no room for three more.,Tu equipo no tiene sitio para tres más.
 TESTMAP_LEADER_GIVE,"Try Surf at the pond first: without a badge it is not offered. Here, take the Basic Badge!","Prueba Surf en el estanque antes: sin medalla no se ofrece. ¡Toma, la Medalla Base!"

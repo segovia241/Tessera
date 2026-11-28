@@ -28,7 +28,7 @@ const EVENT_ICON: int = 32
 static var maps_shown: bool = not OS.has_feature("mobile")
 
 ## Starts the project's game (the toolbar's Play, F5).
-var play_runner: TDemoRunner = null
+var play_runner: TProjectRunner = null
 var play_button: TIconButton = null
 var project: Dictionary = {}
 var app_bar: TAppBar
@@ -151,17 +151,17 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 
 
 ## Plays the project: saves the open map, then imports the project and starts its game in a separate
-## engine process (`TDemoRunner`, as the demos), from its main scene. Where other projects cannot be
+## engine process (`TProjectRunner`), from its main scene. Where other projects cannot be
 ## started from here (a phone, an exported app) it says so: open the project in Godot to play it.
 func play_project() -> bool:
-	if not TDemoRunner.can_launch():
+	if not TProjectRunner.can_launch():
 		TToast.show_message(self, tr("APP_EDITOR_PLAY_UNAVAILABLE"), TToast.KIND_ERROR)
 		return false
 	if project_path().is_empty() or not save_map():
 		return false
 	if play_runner == null:
-		play_runner = TDemoRunner.new(app.service if app != null else null)
-	if play_runner.poll() == TDemoRunner.State.IMPORTING:
+		play_runner = TProjectRunner.new(app.service if app != null else null)
+	if play_runner.poll() == TProjectRunner.State.IMPORTING:
 		return false
 	if not play_runner.start(project_path(), ""):
 		TToast.show_message(self, tr("APP_EDITOR_PLAY_FAILED"), TToast.KIND_ERROR)
@@ -174,7 +174,7 @@ func play_project() -> bool:
 
 
 func _poll_play() -> void:
-	while play_runner != null and is_inside_tree() and play_runner.poll() == TDemoRunner.State.IMPORTING:
+	while play_runner != null and is_inside_tree() and play_runner.poll() == TProjectRunner.State.IMPORTING:
 		await get_tree().create_timer(0.25).timeout
 	if play_runner != null and play_button != null and is_instance_valid(play_button):
 		play_button.disabled = false

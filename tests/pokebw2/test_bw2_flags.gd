@@ -4,7 +4,7 @@ extends TTest
 ## with the Surf flag turned off by the project setting, a gym leader's script says a line, gives
 ## the first badge and sets the Surf flag, and only then is Surf offered on the water.
 
-const ROUTE_104: String = "res://app/modules/pokebw2/demo/maps/route_104.tscn"
+const ROUTE_104: String = "res://tests/fixtures/pokebw2_maps/maps/route_104.tscn"
 const SHORE: Vector2i = Vector2i(20, 8)
 const WATER: Vector2i = Vector2i(20, 9)
 const SURF_SETTING: String = "tessera/flags/FLAG_CAN_SURF"

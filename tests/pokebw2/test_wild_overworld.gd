@@ -1,6 +1,6 @@
 extends TTest
 
-const TEST_MAP: String = "res://app/modules/pokebw2/demo/maps/test_map.tscn"
+const TEST_MAP: String = "res://tests/fixtures/pokebw2_maps/maps/test_map.tscn"
 const SEED: int = 0x1234
 
 
@@ -34,8 +34,9 @@ func _test_art() -> void:
 			nameless = species
 			break
 	if not nameless.is_empty():
-		var from_icon: Texture2D = TBw2OverworldArt.texture(TPokemon.create(nameless, 5), TBw2OverworldArt.State.WALK)
-		check(from_icon != null and from_icon.get_width() * 4 == from_icon.get_height() * 3, "art: %s, with no overworld sheet, walks as its menu icon" % nameless)
+		var from_icon: Texture2D = TBw2OverworldArt.icon_sheet("Pikachu")
+		check(from_icon != null and from_icon.get_width() * 4 == from_icon.get_height() * 3, "art: a species with no overworld sheet walks as its menu icon (Pikachu's icon made a sheet)")
+		check(TBw2OverworldArt.texture(TPokemon.create(nameless, 5), TBw2OverworldArt.State.WALK) == null, "art: %s, with neither (only test species ship art), has none" % nameless)
 
 
 func _test_profiles() -> void:
@@ -107,7 +108,11 @@ func _test_on_map() -> void:
 	var target: Vector2i = start + Vector2i(3, 0)
 	var one: TBw2WildActor = spawner.spawn_at(target)
 	check(one != null and one.pokemon != null and one.pokemon.species in ["Poochyena", "Wurmple", "Lotad", "Zigzagoon", "Ralts", "Seedot"], "spawn: one of the table's grass Pokémon (%s)" % (one.pokemon.species if one != null else "none"))
-	check(one != null and one.sheet != null and one.locomotion == TBw2WildProfile.Locomotion.WALK, "spawn: walking, with its sheet")
+	check(one != null and one.locomotion == TBw2WildProfile.Locomotion.WALK, "spawn: walking")
+	var drawn: TBw2WildActor = spawner.add(TPokemon.create("Pikachu", 5), start + Vector2i(-2, 0), TBw2EncounterTable.GRASS, TBw2WildProfile.Locomotion.WALK)
+	check(drawn != null and drawn.sheet != null, "spawn: with its sheet (Pikachu, one of the test species that ship art)")
+	if drawn != null:
+		spawner.remove(drawn)
 	check(spawner.spawn_at(start + Vector2i(0, -40)) == null, "spawn: never off encounter ground")
 	if one == null:
 		return
@@ -125,7 +130,7 @@ func _test_on_map() -> void:
 	check(surfer != null and surfer.state == TBw2OverworldArt.State.SURF and surfer._sprite.visible and not surfer._mount.visible, "surf: itself on the water with its surf sheet, no mount")
 	if surfer != null:
 		spawner.remove(surfer)
-	var flier: TBw2WildActor = spawner.add(TPokemon.create("Pidgey", 5), start + Vector2i(2, 2), TBw2EncounterTable.GRASS, TBw2WildProfile.Locomotion.FLY)
+	var flier: TBw2WildActor = spawner.add(TPokemon.create("Pikachu", 5), start + Vector2i(2, 2), TBw2EncounterTable.GRASS, TBw2WildProfile.Locomotion.FLY)
 	await _frames(2)
 	check(flier != null and flier.lift_pixels() >= TBw2WildActor.FLY_HEIGHT - 2 and flier._shadow.visible and flier.z_index >= TBw2WildActor.FLY_Z, "fly: high above its shadow, over the treetops")
 	var blocked: Vector2i = Vector2i(-1, -1)

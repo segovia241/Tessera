@@ -63,13 +63,18 @@ static func register() -> void:
 		events.map_entered.connect(on_map_entered)
 
 
-## The table `id` from the first of `TABLE_DIRS` that has `<id>.tres`, or null.
+## The table `id` from the first of `TABLE_DIRS` that has `<id>.tres`, or null. An id that is a
+## resource path ("res://...tres") is that file.
 static func table(id: StringName) -> TBw2EncounterTable:
 	if id == &"":
 		return null
 	if _tables.has(id):
 		return _tables[id]
 	var found: TBw2EncounterTable = null
+	if String(id).begins_with("res://"):
+		found = load(String(id)) as TBw2EncounterTable if ResourceLoader.exists(String(id)) else null
+		_tables[id] = found
+		return found
 	for dir: String in TABLE_DIRS:
 		var path: String = dir.path_join(String(id) + ".tres")
 		if ResourceLoader.exists(path):

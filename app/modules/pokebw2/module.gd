@@ -1,11 +1,8 @@
 extends TAppModule
 ## The Pokémon module: its project template (the Emerald tiles and characters and the maps made with them,
-## on top of the base project) and its demos: the Emerald maps and the test map. Demos are played inside
-## Tessera from `DEMO`, a copy of the template's maps and tilesets made for Tessera's own paths (the assets
-## are the template's).
+## on top of the base project), its editor tabs and the screens it puts in a new project.
 
 const TEMPLATE_ID: StringName = &"pokebw2"
-const DEMO: String = "res://app/modules/pokebw2/demo"
 const SPECIES_TAB: StringName = &"species_graphics"
 ## The Marts tab: the game's marts and what each sells as the story goes (`TMartsPanel`).
 const MARTS_TAB: StringName = &"marts"
@@ -139,18 +136,7 @@ static func open_species_graphics(from: Control, project_path: String) -> TSpeci
 func project_templates() -> Array[Dictionary]:
 	return [{"id": TEMPLATE_ID, "name": "Pokémon B2W2", "description": description,
 		"overlays": [["res://templates/pokebw2", "."], ["res://addons/tessera_pokebw2", "addons/tessera_pokebw2"]],
-		"screens": SCREENS, "art": ART, "settings": SETTINGS}]
+		"screens": SCREENS, "art": ART, "settings": SETTINGS,
+		"remove": ["maps/start_map.tscn", "maps/start_map.tres", "tilesets/base_tiles.tres"]}]
 
 
-func demos() -> Array[Dictionary]:
-	return [{"id": &"pokebw2_maps_2d", "name": "Emerald maps in 2D", "template": TEMPLATE_ID, "screens": SCREENS, "art": ART,
-		"description": "Littleroot Town, Petalburg City and the two routes on either side of it, converted from pokeemerald with their 16x16 tiles: collisions, elevations, characters, signs and doors as in Emerald, and walking from Petalburg into each route without a fade.",
-		"scenes": [_scene("Villa Raíz", "maps/littleroot_town.tscn"), _scene("Ciudad Petalia", "maps/petalburg_city.tscn"),
-			_scene("Ruta 102", "maps/route_102.tscn"), _scene("Ruta 104", "maps/route_104.tscn")]},
-		{"id": &"pokebw2_test_map", "name": "Test map", "template": TEMPLATE_ID, "screens": SCREENS, "art": ART,
-		"description": "One map with a station for every system: Surf with a badge, followers and a companion, items, every screen opened from a script, messages, names, place name and season banners, ledges, tall grass and painted data layers. A Petalburg house door leads to it and back.",
-		"scenes": [_scene("Test map", "maps/test_map.tscn"), _scene("Ciudad Petalia", "maps/petalburg_city.tscn")]}]
-
-
-func _scene(scene_name: String, path: String) -> Dictionary:
-	return {"name": scene_name, "scene": "res://" + path, "play": DEMO.path_join(path)}

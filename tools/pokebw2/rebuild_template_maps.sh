@@ -3,7 +3,7 @@
 #   tools/pokebw2/rebuild_template_maps.sh <scratch project made from the template> [pokeemerald]
 # FILES are the scenes Godot's to_snake_case gives the MAPS, in the same order.
 # Copies Tessera's addons and the template's assets into the scratch project, converts the maps of
-# MAPS with tools/demo/make_emerald_map2d.gd, wires them with tools/pokebw2/build_opening_maps.gd and
+# MAPS with tools/templates/make_emerald_map2d.gd, wires them with tools/pokebw2/build_opening_maps.gd and
 # copies the scenes back into templates/pokebw2/maps (Littleroot keeps the test map in its shared maps).
 # GODOT (default: godot) runs Godot; wrap it to limit memory.
 set -euo pipefail
@@ -17,7 +17,7 @@ cp -r "$ROOT/addons/tessera_runtime" "$ROOT/addons/tessera_pokebw2" "$P/addons/"
 cp -r "$ROOT/templates/pokebw2/assets/." "$P/assets/"
 cp -r "$ROOT/templates/pokebw2/tilesets/." "$P/tilesets/"
 mkdir -p "$P/tools"
-cp "$ROOT/tools/demo/make_emerald_map2d.gd" "$ROOT/tools/pokebw2/build_opening_maps.gd" "$P/tools/"
+cp "$ROOT/tools/templates/make_emerald_map2d.gd" "$ROOT/tools/pokebw2/build_opening_maps.gd" "$P/tools/"
 $GODOT --headless --path "$P" --import > /dev/null 2>&1 || true
 for dir in "$ROOT"/templates/pokebw2/assets/emerald/tilesets/*/; do
 	pair="$(basename "$dir")"
@@ -35,4 +35,3 @@ FILES=(inside_of_truck littleroot_town littleroot_town_brendans_house_1f littler
 for f in "${FILES[@]}"; do
 	cp "$P/maps/$f.tscn" "$ROOT/templates/pokebw2/maps/" 2>/dev/null || echo "missing $f"
 done
-sed -i 's|"res://maps/oldale_town_mart.tscn")|"res://maps/oldale_town_mart.tscn", "res://maps/test_map.tscn")|' "$ROOT/templates/pokebw2/maps/littleroot_town.tscn"

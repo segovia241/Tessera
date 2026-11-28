@@ -1,7 +1,7 @@
 extends SceneTree
 ## godot --fixed-fps 60 --path . --resolution 1280x720 -s res://tests/ui/scene_lib/capture_evolution.gd -- <output folder>
 
-const MAP: String = "res://app/modules/pokebw2/demo/maps/test_map.tscn"
+const MAP: String = "res://tests/fixtures/pokebw2_maps/maps/test_map.tscn"
 
 var _out: String = ""
 var _taken: Dictionary = {}

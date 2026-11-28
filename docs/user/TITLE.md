@@ -7,7 +7,7 @@ has Save.
 ## Where New Game goes
 
 Project Settings → `tessera/game/start`: the scene New Game changes to (new projects:
-`res://maps/demo_map.tscn`), or the id of a screen to open first (for example `gender_select`
+`res://maps/start_map.tscn`), or the id of a screen to open first (for example `gender_select`
 when the game asks the player's gender and name before the first map).
 
 The project's main scene is `res://addons/tessera_runtime/screens/title/title_boot.tscn`. To skip

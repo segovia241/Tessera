@@ -1,6 +1,6 @@
 extends TTest
 
-const CHECK_MAP: String = "res://app/modules/pokebw2/demo/maps/zz_properties_check.tscn"
+const CHECK_MAP: String = "res://tests/fixtures/pokebw2_maps/maps/zz_properties_check.tscn"
 
 
 func run() -> void:
@@ -64,7 +64,7 @@ func _field(panel: TMapPropertiesPanel, key: String) -> Dictionary:
 
 func _check_godot(project: String, map_path: String) -> void:
 	var text: String = FileAccess.get_file_as_string(TGodotText.project_file(project, map_path))
-	text = text.replace("\"res://tilesets/", "\"res://app/modules/pokebw2/demo/tilesets/").replace("\"res://maps/", "\"res://app/modules/pokebw2/demo/maps/").replace("\"res://assets/", "\"res://templates/pokebw2/assets/")
+	text = text.replace("\"res://tilesets/", "\"res://tests/fixtures/pokebw2_maps/tilesets/").replace("\"res://maps/", "\"res://tests/fixtures/pokebw2_maps/maps/").replace("\"res://assets/", "\"res://templates/pokebw2/assets/")
 	text = text.replace("res://templates/pokebw2/assets/music/route.ogg", "res://addons/tessera_pokebw2/art/bw2/ui/gender_select/open.ogg")
 	var copy: String = ProjectSettings.globalize_path(CHECK_MAP)
 	var out: FileAccess = FileAccess.open(copy, FileAccess.WRITE)
@@ -76,7 +76,7 @@ func _check_godot(project: String, map_path: String) -> void:
 	if map != null:
 		if map_path.contains("petalburg"):
 			var props: TBw2MapProperties = map.properties as TBw2MapProperties
-			check(props != null and props.weather == TMapProperties.Weather.RAIN and props.allow_cycling and props.dive_map == "res://app/modules/pokebw2/demo/maps/route_104.tscn", "godot: the values")
+			check(props != null and props.weather == TMapProperties.Weather.RAIN and props.allow_cycling and props.dive_map == "res://tests/fixtures/pokebw2_maps/maps/route_104.tscn", "godot: the values")
 		else:
 			check(map.properties.dark, "godot: the new properties' value")
 		map.free()

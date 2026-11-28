@@ -4,8 +4,8 @@ The pokebw2 template brings Littleroot Town (`maps/littleroot_town.tscn`), Petal
 (`maps/petalburg_city.tscn`) and the two routes that join it, Route 102 to the east
 (`maps/route_102.tscn`) and Route 104 to the west (`maps/route_104.tscn`), converted from pokeemerald
 with their own 16 by 16 tiles. The town and the routes are connected: you walk from one to the other
-without a fade (see "Connected maps" in `MAPS_AND_COLLISION.md`). Play them from Tessera:
-**Demos > Emerald maps in 2D**.
+without a fade (see "Connected maps" in `MAPS_AND_COLLISION.md`). They are maps of every project
+made from the Pokémon template.
 
 ## How a converted map is built
 
@@ -70,8 +70,6 @@ godot --headless -s res://tools/make_emerald_map2d.gd -- map <pokeemerald> Route
 Any map that uses the General and Petalburg tilesets works (LittlerootTown, OldaleTown,
 PetalburgCity...). Tessera makes the copy it plays itself the same way, with two more arguments: the
 folder that holds the assets and the folder to write to (`res://templates/pokebw2` and
-`res://app/modules/pokebw2/demo`).
+`res://tests/fixtures/pokebw2_maps`).
 
-In Petalburg City the door of the house beside the big west pond leads to the test map
-(`docs/user/TEST_MAP.md`), and every Emerald map lists the test map in its shared maps. Converting the
-maps again drops both: run `tools/maps/make_test_map.gd` afterwards in Tessera to put them back.
+Doors of houses that were not converted (as in Petalburg City) lead nowhere: they are arrival points only.

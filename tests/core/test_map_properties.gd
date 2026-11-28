@@ -88,14 +88,14 @@ func _test_tres_roundtrip() -> void:
 
 
 func _test_template_resource() -> void:
-	var p: TMapProperties = load("res://templates/game_base/maps/demo_map.tres") as TMapProperties
+	var p: TMapProperties = load("res://templates/game_base/maps/start_map.tres") as TMapProperties
 	check(p != null, "the template's map properties load")
 	if p != null:
 		check_eq(p.place_name_key, &"GAME_PLACE_DEMO_MEADOW", "the template map has a place name key")
 	var csv: String = FileAccess.get_file_as_string("res://templates/game_base/i18n/game.csv")
 	check(csv.contains("GAME_PLACE_DEMO_MEADOW,"), "the place name is translated in game.csv")
-	var scene: String = FileAccess.get_file_as_string("res://templates/game_base/maps/demo_map.tscn")
-	check(scene.contains("res://maps/demo_map.tres"), "the demo map uses its properties file")
+	var scene: String = FileAccess.get_file_as_string("res://templates/game_base/maps/start_map.tscn")
+	check(scene.contains("res://maps/start_map.tres"), "the demo map uses its properties file")
 
 
 func _test_running_rule() -> void:

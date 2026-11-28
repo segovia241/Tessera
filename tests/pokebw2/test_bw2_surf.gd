@@ -3,7 +3,7 @@ extends TTest
 ## and the optional flag), the question and the start on an Emerald map (Route 104, water at
 ## elevation 1), the B2W2 mount and Nate's surf sheet, and the debug menu entry.
 
-const ROUTE_104: String = "res://app/modules/pokebw2/demo/maps/route_104.tscn"
+const ROUTE_104: String = "res://tests/fixtures/pokebw2_maps/maps/route_104.tscn"
 const SHORE: Vector2i = Vector2i(20, 8)
 const WATER: Vector2i = Vector2i(20, 9)
 
