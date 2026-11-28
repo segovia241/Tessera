@@ -41,9 +41,12 @@ static func is_mobile() -> bool:
 	return OS.has_feature("android") or OS.has_feature("ios") or OS.has_feature("web_android") or OS.has_feature("web_ios")
 
 
+## Where new projects go: the Documents folder's TesseraProjects; on a phone without access to shared
+## folders (`TStorageAccess`), the app's own folder.
 static func default_projects_dir() -> String:
 	if is_mobile():
-		return ProjectSettings.globalize_path("user://projects")
+		var shared: String = TStorageAccess.shared_documents() if TStorageAccess.has_shared_access() else ""
+		return shared.path_join(FOLDER_NAME) if not shared.is_empty() else ProjectSettings.globalize_path("user://projects")
 	var docs: String = OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS)
 	if docs.is_empty():
 		docs = OS.get_environment("HOME")
@@ -54,7 +57,8 @@ static func default_projects_dir() -> String:
 
 static func default_exports_dir() -> String:
 	if is_mobile():
-		return ProjectSettings.globalize_path("user://exports")
+		var shared: String = TStorageAccess.shared_downloads() if TStorageAccess.has_shared_access() else ""
+		return shared if not shared.is_empty() else ProjectSettings.globalize_path("user://exports")
 	var downloads: String = OS.get_system_dir(OS.SYSTEM_DIR_DOWNLOADS)
 	if downloads.is_empty():
 		return default_projects_dir().path_join("Exports")

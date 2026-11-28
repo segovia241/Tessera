@@ -104,7 +104,7 @@ func retranslate() -> void:
 func _update_responsive() -> void:
 	var phone: bool = is_phone()
 	var has_projects: bool = grid.visible
-	new_button.visible = not phone and has_projects
+	new_button.visible = not phone
 	fab.visible = phone and has_projects
 	fab.text = "" if phone else "APP_PROJECTS_NEW_SHORT"
 

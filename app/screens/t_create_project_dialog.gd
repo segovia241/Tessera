@@ -18,6 +18,12 @@ var template_ids: Array[StringName] = [BASE_TEMPLATE_ID]
 var _template_caption: Label
 var _template_descriptions: Array[String] = ["APP_NEW_TEMPLATE_BASIC_HINT"]
 var _preview: Label
+## The folder button (on a phone, once shared folders can be reached).
+var browse_button: TIconButton
+## Shown on a phone that has not allowed access to shared folders: projects would stay in the app's
+## own folder, out of the user's reach, and a button asks for the permission.
+var storage_notice: Control
+var _private_dir: String = ""
 
 
 func _init(p_service: TProjectService = null, default_dir: String = "", templates: Array[Dictionary] = []) -> void:
@@ -35,12 +41,21 @@ func _init(p_service: TProjectService = null, default_dir: String = "", template
 	folder_field.label_text = "APP_NEW_LOCATION"
 	folder_field.text = default_dir
 	folder_field.text_changed.connect(_on_changed.unbind(1))
-	if not TProjectService.is_mobile():
-		var browse: TIconButton = TIconButton.new(&"folder", "APP_NEW_CHOOSE_FOLDER")
-		browse.theme_type_variation = TTokens.ICON_BUTTON
-		browse.pressed.connect(_browse)
-		folder_field.add_trailing(browse)
+	browse_button = TIconButton.new(&"folder", "APP_NEW_CHOOSE_FOLDER")
+	browse_button.theme_type_variation = TTokens.ICON_BUTTON
+	browse_button.pressed.connect(_browse)
+	folder_field.add_trailing(browse_button)
 	content.add_child(folder_field)
+	storage_notice = TUi.hbox(TTokens.SPACE_S)
+	var notice: Label = TUi.wrapped_label("APP_STORAGE_NOTICE", TTokens.CAPTION)
+	notice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	storage_notice.add_child(notice)
+	var allow: Button = TUi.button("APP_STORAGE_ALLOW", TTokens.SECONDARY_BUTTON, &"folder")
+	allow.pressed.connect(TStorageAccess.request)
+	storage_notice.add_child(allow)
+	content.add_child(storage_notice)
+	_private_dir = default_dir
+	_update_storage()
 	var size_row: HBoxContainer = TUi.hbox()
 	width_field = _size_field("APP_NEW_WIDTH", TProjectService.DEFAULT_SIZE.x)
 	height_field = _size_field("APP_NEW_HEIGHT", TProjectService.DEFAULT_SIZE.y)
@@ -131,11 +146,32 @@ func _on_submit() -> void:
 	create_requested.emit(name_field.text.strip_edges(), folder_field.text.strip_edges(), selected_template(), selected_size())
 
 
+## Shows the folder button and the permission notice as the platform allows; once the permission is
+## given (Tessera comes back from Android's settings), the location moves to the shared folder.
+func _update_storage() -> void:
+	var shared: bool = TStorageAccess.has_shared_access()
+	if browse_button != null:
+		browse_button.visible = shared
+	if storage_notice != null:
+		storage_notice.visible = not shared
+	if shared and TStorageAccess.asks() and folder_field != null and folder_field.text.strip_edges() == _private_dir:
+		var moved: String = TProjectService.default_projects_dir()
+		if moved != _private_dir:
+			folder_field.text = moved
+			_private_dir = moved
+			_on_changed()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_IN or what == NOTIFICATION_APPLICATION_RESUMED:
+		_update_storage()
+
+
 func _browse() -> void:
 	var picker: FileDialog = FileDialog.new()
 	picker.file_mode = FileDialog.FILE_MODE_OPEN_DIR
 	picker.access = FileDialog.ACCESS_FILESYSTEM
-	picker.use_native_dialog = true
+	picker.use_native_dialog = not TProjectService.is_mobile()
 	picker.title = tr("APP_NEW_PICK_TITLE")
 	var start: String = folder_field.text.strip_edges()
 	if DirAccess.dir_exists_absolute(start):
@@ -147,4 +183,4 @@ func _browse() -> void:
 		if not picker.visible:
 			picker.queue_free())
 	add_child(picker)
-	picker.popup_centered_ratio(0.6)
+	picker.popup_centered_ratio(0.95 if TProjectService.is_mobile() else 0.6)

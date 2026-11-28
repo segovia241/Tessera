@@ -69,3 +69,11 @@ Settings are saved and applied right away.
 The project already uses the Compatibility renderer, so it runs on desktop, mobile and web. Changes
 you make in Godot show up in Tessera the next time you open the project, and the other way round.
 Avoid having the same project open in both programs while saving.
+
+## On a phone or tablet (Android)
+
+Tessera keeps your projects in **Documents/TesseraProjects**, where your files app (or a computer
+over USB) sees them, once you allow it to reach your files: the new project dialog shows **Allow
+file access**, which opens Android's settings for "All files access". Then the folder button next to
+the location lets you pick any folder. Without the permission, projects stay in Tessera's private
+folder, which only Tessera can open. Tessera is meant for landscape.
