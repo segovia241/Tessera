@@ -12,7 +12,6 @@
 [ext_resource type="Texture2D" path="res://assets/bw2/characters/lass.png" id="9_l1h4y"]
 [ext_resource type="Texture2D" path="res://assets/bw2/characters/youngster.png" id="10_dq4px"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_warp.gd" id="11_wcrks"]
-[ext_resource type="Script" path="res://addons/tessera_runtime/input/tessera_touch_pad.gd" id="12_gkwmw"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_network.gd" id="13_ckscg"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/ui/tessera_name_tags.gd" id="14_ys6is"]
 [ext_resource type="Texture2D" path="res://assets/emerald/objects/truck.png" id="16_elgyi"]
@@ -29,6 +28,7 @@ map = "res://maps/route_101.tscn"
 script = ExtResource("4_7cs0b")
 evolution_flags = PackedStringArray()
 kind = 1
+place_name_key = &"PLACE_LITTLEROOT_TOWN"
 music = ExtResource("3_44gm1")
 connections = Array[ExtResource("2_tldn1")]([SubResource("Resource_krqb7")])
 
@@ -140,17 +140,6 @@ kind = 1
 target_map = "res://maps/littleroot_town_professor_birchs_lab.tscn"
 target_warp = &"warp_0"
 arrival_facing = 1
-
-[node name="UI" type="CanvasLayer" parent="." unique_id=1811987811]
-
-[node name="TouchPad" type="Control" parent="UI" unique_id=305034453]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("12_gkwmw")
 
 [node name="Network" type="Node" parent="." unique_id=1209124276]
 process_physics_priority = -1

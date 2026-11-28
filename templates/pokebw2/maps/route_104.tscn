@@ -13,7 +13,6 @@
 [ext_resource type="Texture2D" path="res://assets/bw2/characters/hiker.png" id="11_grr88"]
 [ext_resource type="Texture2D" path="res://assets/bw2/characters/item_ball.png" id="12_wgjh2"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_warp.gd" id="13_pe0sh"]
-[ext_resource type="Script" path="res://addons/tessera_runtime/input/tessera_touch_pad.gd" id="14_yaehw"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_network.gd" id="15_e8bff"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/ui/tessera_name_tags.gd" id="16_ueknj"]
 
@@ -27,6 +26,7 @@ map = "res://maps/petalburg_city.tscn"
 script = ExtResource("3_fjjcv")
 encounter_table = &"route_104"
 kind = 3
+place_name_key = &"PLACE_ROUTE_104"
 connections = Array[ExtResource("2_xyvxm")]([SubResource("Resource_520q2")])
 
 [sub_resource type="Image" id="Image_r7lpy"]
@@ -352,15 +352,6 @@ position = Vector2(536, 680)
 script = ExtResource("13_pe0sh")
 kind = 1
 arrival_facing = 1
-
-[node name="UI" type="CanvasLayer" parent="." unique_id=315782189]
-
-[node name="TouchPad" type="Control" parent="UI" unique_id=1730992817]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-script = ExtResource("14_yaehw")
 
 [node name="Network" type="Node" parent="." unique_id=1689181411]
 process_physics_priority = -1

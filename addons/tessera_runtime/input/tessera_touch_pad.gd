@@ -21,6 +21,9 @@ const _DPAD: int = 1
 const _STICK: int = 2
 const _STRENGTH_STEP: float = 1.0 / 32.0
 
+## The game's own pad (`TTouchControls`). A pad that is not, placed in a map scene (older projects),
+## hands over to it on a touch screen: it leaves, so the one pad of the game is the one shown.
+var global: bool = false
 ## Show the pad even without a touch screen (for testing on desktop).
 @export var show_without_touchscreen: bool = false
 ## Buttons shown on screen. Any d-pad or stick direction shows that whole d-pad or stick. Scenes that
@@ -94,6 +97,10 @@ func unit() -> float:
 
 
 func _ready() -> void:
+	if not global and _in_map() and TTouchControls.wanted():
+		TTouchControls.ensure(get_tree())
+		queue_free()
+		return
 	add_to_group(GROUP)
 	TInputBindings.shared()
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -112,6 +119,15 @@ func _notification(what: int) -> void:
 		NOTIFICATION_VISIBILITY_CHANGED:
 			if not is_visible_in_tree():
 				release_all()
+
+
+func _in_map() -> bool:
+	var node: Node = get_parent()
+	while node != null:
+		if node is TesseraMap:
+			return true
+		node = node.get_parent()
+	return false
 
 
 func button_position(id: int) -> Vector2:

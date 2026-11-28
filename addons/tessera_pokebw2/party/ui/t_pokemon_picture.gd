@@ -110,7 +110,7 @@ func _refresh(force: bool) -> void:
 func _load_icon() -> void:
 	if icon_rect == null:
 		return
-	var first: Texture2D = provider.icon(species, shiny, female)
+	var first: Texture2D = provider.icon_or_placeholder(species, shiny, female)
 	icon_rect.self_modulate = Color.WHITE
 	if first == null:
 		first = provider.still(species, false, shiny, female)

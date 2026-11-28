@@ -73,7 +73,7 @@ func _test_picture() -> void:
 	check(picture.sprite.texture.resource_path.ends_with("front_female_shiny.png"), "picture: shiny and female pick their sheet (%s)" % picture.sprite.texture.resource_path)
 	picture.kind = TPokemonPicture.Kind.ICON
 	picture.show_species("Sylveon")
-	check(picture.icon_rect.texture != null and picture.frame_count() == 1, "picture: a species without art shows the placeholder")
+	check(picture.icon_rect.texture != null and picture.frame_count() == 2 and (picture.icon_rect.texture as AtlasTexture).atlas.resource_path == TBattleSpriteProvider.PLACEHOLDER_ICON, "picture: a species without an icon shows the Poké Ball placeholder icon, never its battle sprite")
 	picture.clear()
 	check(picture.icon_rect.texture == null, "picture: clear")
 	picture.queue_free()

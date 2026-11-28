@@ -36,7 +36,7 @@ func show_party(party: TParty) -> void:
 	if provider != null and party != null:
 		for pokemon: TPokemon in party.members:
 			if pokemon != null and not pokemon.egg:
-				var icon: Texture2D = provider.icon(pokemon.species, pokemon.shiny, pokemon.gender == "F")
+				var icon: Texture2D = provider.icon_or_placeholder(pokemon.species, pokemon.shiny, pokemon.gender == "F")
 				if icon != null:
 					icons.append(icon)
 	set_process(true)

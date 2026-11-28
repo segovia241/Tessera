@@ -87,6 +87,27 @@ func still(species: String, back: bool, shiny: bool = false, female: bool = fals
 	return atlas
 
 
+const PLACEHOLDER_ICON: String = "res://addons/tessera_pokebw2/art/bw2/ui/party/unknown_icon.png"
+
+
+## The menu icon of a species, else a Poké Ball of the same size (its first frame; two frames like a
+## species' icon): menus show an icon for every Pokémon, never a battle sprite instead.
+func icon_or_placeholder(species: String, shiny: bool = false, female: bool = false) -> Texture2D:
+	var found: Texture2D = icon(species, shiny, female)
+	if found != null:
+		return found
+	if _placeholder_icon == null and ResourceLoader.exists(PLACEHOLDER_ICON):
+		var whole: Texture2D = load(PLACEHOLDER_ICON) as Texture2D
+		var atlas: AtlasTexture = AtlasTexture.new()
+		atlas.atlas = whole
+		atlas.region = Rect2(0.0, 0.0, float(whole.get_height()), float(whole.get_height()))
+		_placeholder_icon = atlas
+	return _placeholder_icon
+
+
+var _placeholder_icon: AtlasTexture = null
+
+
 ## The menu icon of a species (its first frame), or null when there is none.
 func icon(species: String, shiny: bool = false, female: bool = false) -> Texture2D:
 	var key: String = ("s:" if shiny else "") + ("F:" if female else "") + species

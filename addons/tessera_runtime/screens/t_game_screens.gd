@@ -220,6 +220,7 @@ static func _ensure_host(tree: SceneTree) -> void:
 	_host = TesseraScreenHost.new()
 	_host.name = &"Host"
 	_host.base_size = TesseraScreenHost.project_size()
+	TTouchControls.ensure(tree)
 	if TSettings.is_defined(TSettings.DISPLAY_SCALE):
 		_host.scale_mode = int(TSettings.value(TSettings.DISPLAY_SCALE)) as TesseraScreenHost.ScaleMode
 	_layer.add_child(_host)

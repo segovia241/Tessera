@@ -9,7 +9,6 @@
 [ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_player.gd" id="6_71748"]
 [ext_resource type="Texture2D" path="res://assets/bw2/characters/nate.png" id="7_ioycs"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_warp.gd" id="8_ns5mi"]
-[ext_resource type="Script" path="res://addons/tessera_runtime/input/tessera_touch_pad.gd" id="9_bvurx"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_network.gd" id="10_d5jih"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/ui/tessera_name_tags.gd" id="11_ujj0m"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_actor.gd" id="13_bvurx"]
@@ -95,17 +94,6 @@ kind = 1
 target_map = "res://maps/littleroot_town_brendans_house_2f.tscn"
 target_warp = &"warp_0"
 arrival_facing = 1
-
-[node name="UI" type="CanvasLayer" parent="." unique_id=738338873]
-
-[node name="TouchPad" type="Control" parent="UI" unique_id=2012866253]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("9_bvurx")
 
 [node name="Network" type="Node" parent="." unique_id=1963096269]
 process_physics_priority = -1

@@ -13,7 +13,6 @@
 [ext_resource type="Texture2D" path="res://assets/bw2/characters/lass.png" id="10_5g5i7"]
 [ext_resource type="Texture2D" path="res://assets/bw2/characters/youngster.png" id="11_qb7q4"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_warp.gd" id="12_cks4m"]
-[ext_resource type="Script" path="res://addons/tessera_runtime/input/tessera_touch_pad.gd" id="13_h6ygn"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_network.gd" id="14_ram3s"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/ui/tessera_name_tags.gd" id="15_4k8hw"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/script/nodes/tessera_event.gd" id="17_aated"]
@@ -103,17 +102,6 @@ script = ExtResource("12_cks4m")
 kind = 2
 target_map = "res://maps/oldale_town.tscn"
 target_warp = &"warp_3"
-
-[node name="UI" type="CanvasLayer" parent="." unique_id=1415896231]
-
-[node name="TouchPad" type="Control" parent="UI" unique_id=296513225]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("13_h6ygn")
 
 [node name="Network" type="Node" parent="." unique_id=264453776]
 process_physics_priority = -1

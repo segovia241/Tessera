@@ -246,13 +246,6 @@ func _map(map_name: String) -> TesseraMap:
 				w.arrival_facing = TDir.NONE
 		w.position = Vector2(cell.x * TILE + TILE / 2.0, cell.y * TILE + TILE / 2.0)
 		_own(map, map, w)
-	var ui: CanvasLayer = CanvasLayer.new()
-	ui.name = "UI"
-	_own(map, map, ui)
-	var pad: TesseraTouchPad = TesseraTouchPad.new()
-	pad.name = "TouchPad"
-	pad.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_own(map, ui, pad)
 	var net: TesseraNetwork = TesseraNetwork.new()
 	net.name = "Network"
 	net.shared_maps = _shared_maps(map_name)
@@ -296,6 +289,8 @@ func _border_image(pair: String, metatiles: Dictionary, border: PackedByteArray)
 func _properties(info: Dictionary) -> TMapProperties:
 	var props: TMapProperties = TMapProperties.new()
 	props.kind = TMapProperties.Kind.ROUTE if String(info.name).begins_with("Route") else TMapProperties.Kind.TOWN
+	if String(info.get("map_type", "")) in ["MAP_TYPE_TOWN", "MAP_TYPE_CITY", "MAP_TYPE_ROUTE"]:
+		props.place_name_key = StringName("PLACE_" + String(info.name).to_snake_case().to_upper())
 	var folders: Dictionary = {}
 	for folder: String in DirAccess.get_directories_at(_emerald.path_join("data/maps")):
 		if folder in MAPS:

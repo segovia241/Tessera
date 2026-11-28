@@ -155,9 +155,22 @@ func _process(delta: float) -> void:
 		_dispatch(_held)
 
 
+## Pixels a finger moves on the list before it scrolls it instead of pressing an item.
+const DRAG_DEADZONE: float = 6.0
+const _CANCEL_AT: Vector2 = Vector2(-100000.0, -100000.0)
+
+var _drag_index: int = -1
+var _drag_moved: float = 0.0
+var _dragging: bool = false
+
+
 func _input(event: InputEvent) -> void:
+	if is_closing or not is_top():
+		return
+	if _drag_scroll(event):
+		return
 	var mouse: InputEventMouse = event as InputEventMouse
-	if mouse == null or is_closing or not is_top():
+	if mouse == null:
 		return
 	if mouse is InputEventMouseButton and not (mouse as InputEventMouseButton).pressed:
 		return
@@ -165,6 +178,56 @@ func _input(event: InputEvent) -> void:
 	if index >= 0 and index != selected:
 		select(index, false)
 		TAudio.play_ui(move_sound)
+
+
+## A finger (or the mouse) dragged on `scroll` moves the list under it, as touch lists do; once it
+## moves past `DRAG_DEADZONE` the press on the item under it is cancelled (the pointer leaves it,
+## then lifts, as a button only fires when the pointer is still on it), so lifting it chooses nothing. Touches reach a screen as the mouse events Godot makes from them. The drag lasts from the
+## press to the real release (the cancelling release clears Godot's button mask, so the mask is not
+## used). True when the event belongs to such a drag.
+func _drag_scroll(event: InputEvent) -> bool:
+	if scroll == null:
+		return false
+	var button: InputEventMouseButton = event as InputEventMouseButton
+	if button != null and button.button_index == MOUSE_BUTTON_LEFT:
+		if button.position == _CANCEL_AT:
+			return false
+		if button.pressed:
+			_drag_index = 0 if scroll.get_global_rect().has_point(button.position) else -1
+			_drag_moved = 0.0
+			_dragging = false
+			return false
+		var was_dragging: bool = _dragging
+		_drag_index = -1
+		_dragging = false
+		if was_dragging:
+			get_viewport().set_input_as_handled()
+			return true
+		return false
+	var motion: InputEventMouseMotion = event as InputEventMouseMotion
+	if motion != null and motion.position == _CANCEL_AT:
+		return false
+	if motion != null and _drag_index >= 0:
+		_drag_moved += absf(motion.relative.y)
+		if not _dragging and _drag_moved > DRAG_DEADZONE:
+			_dragging = true
+			var away: InputEventMouseMotion = InputEventMouseMotion.new()
+			away.position = _CANCEL_AT
+			away.global_position = _CANCEL_AT
+			away.button_mask = MOUSE_BUTTON_MASK_LEFT
+			get_viewport().push_input.call_deferred(away)
+			var lift: InputEventMouseButton = InputEventMouseButton.new()
+			lift.button_index = MOUSE_BUTTON_LEFT
+			lift.pressed = false
+			lift.position = _CANCEL_AT
+			lift.global_position = _CANCEL_AT
+			get_viewport().push_input.call_deferred(lift)
+		if _dragging:
+			scroll.scroll_vertical -= roundi(motion.relative.y)
+			_place_cursor()
+			get_viewport().set_input_as_handled()
+			return true
+	return false
 
 
 ## The item under a point of the screen, -1 when there is none.

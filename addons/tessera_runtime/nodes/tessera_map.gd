@@ -75,6 +75,7 @@ func _ready() -> void:
 		return
 	TLocale.load_once()
 	TGameBoot.ensure()
+	TTouchControls.ensure(get_tree())
 	build()
 	_ready_view()
 

@@ -695,3 +695,9 @@ FOLLOWER_HAPPY,{name} is happy!,¡{name} está muy contento!
 FOLLOWER_HUMMING,{name} is humming a tune.,{name} tararea una melodía.
 FOLLOWER_FINE,{name} is looking at you.,{name} te está mirando.
 FOLLOWER_UNFRIENDLY,{name} doesn't seem to want to look at you.,{name} no parece querer mirarte.
+PLACE_LITTLEROOT_TOWN,Littleroot Town,Villa Raíz
+PLACE_OLDALE_TOWN,Oldale Town,Pueblo Escaso
+PLACE_PETALBURG_CITY,Petalburg City,Ciudad Petalia
+PLACE_ROUTE_101,Route 101,Ruta 101
+PLACE_ROUTE_102,Route 102,Ruta 102
+PLACE_ROUTE_104,Route 104,Ruta 104

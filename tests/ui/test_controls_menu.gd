@@ -286,8 +286,8 @@ func _check_save_load(menu: TesseraControlsMenu) -> void:
 
 
 func _check_touch(menu: TesseraControlsMenu, map: TesseraMap) -> void:
-	var pad: TesseraTouchPad = map.find_child("TouchPad", true, false) as TesseraTouchPad
-	check(menu.touch_pad == pad, "menu finds the touch pad")
+	var pad: TesseraTouchPad = TTouchControls.pad(map.get_tree()) if TTouchControls.wanted() else map.find_child("TouchPad", true, false) as TesseraTouchPad
+	check(pad != null and menu.touch_pad == pad, "menu finds the touch pad (the game's one on a touch screen)")
 	var base: float = pad.button_radius
 	menu.select_tab(TesseraControlsMenu.Tab.OPTIONS)
 	check(menu.options_box.visible and not menu.diagram.is_visible_in_tree(), "options tab shows the touch options")

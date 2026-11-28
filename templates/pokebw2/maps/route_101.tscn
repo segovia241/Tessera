@@ -10,7 +10,6 @@
 [ext_resource type="Texture2D" path="res://assets/bw2/characters/nate.png" id="7_h784s"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_actor.gd" id="8_doaov"]
 [ext_resource type="Texture2D" path="res://assets/bw2/characters/youngster.png" id="9_c8hnd"]
-[ext_resource type="Script" path="res://addons/tessera_runtime/input/tessera_touch_pad.gd" id="10_wyi6f"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_network.gd" id="11_xuadn"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/ui/tessera_name_tags.gd" id="12_qg36p"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/script/nodes/tessera_map_scripts.gd" id="14_odr0b"]
@@ -29,6 +28,7 @@ script = ExtResource("4_5e7m8")
 evolution_flags = PackedStringArray()
 encounter_table = &"route_101"
 kind = 3
+place_name_key = &"PLACE_ROUTE_101"
 music = ExtResource("3_ejpnu")
 connections = Array[ExtResource("2_ydx4l")]([SubResource("Resource_erec3"), SubResource("Resource_p2u0x")])
 
@@ -93,17 +93,6 @@ position = Vector2(88, 160)
 script = ExtResource("8_doaov")
 solid = false
 turns_to_talker = false
-
-[node name="UI" type="CanvasLayer" parent="." unique_id=1261911322]
-
-[node name="TouchPad" type="Control" parent="UI" unique_id=1215606969]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("10_wyi6f")
 
 [node name="Network" type="Node" parent="." unique_id=1461817344]
 process_physics_priority = -1

@@ -44,7 +44,7 @@ func open(team: Array[TBattleRequest.TeamMember], open_mode: Mode, chosen: Array
 		var tint: Color = Color.WHITE
 		if provider != null:
 			var species_id: String = TBattleSpriteProvider.to_id(member.species)
-			texture = provider.icon(member.species, member.shiny, member.gender == "F")
+			texture = provider.icon_or_placeholder(member.species, member.shiny, member.gender == "F")
 			if texture == null:
 				texture = provider.still(member.species, false, member.shiny, member.gender == "F")
 			tint = provider.tint(species_id, texture)

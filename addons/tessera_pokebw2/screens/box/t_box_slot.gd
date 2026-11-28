@@ -30,7 +30,7 @@ func show_pokemon(value: TPokemon) -> void:
 		if _provider == null:
 			_provider = load(SPRITES) as TBattleSpriteProvider
 		if _provider != null:
-			_sheet = _provider.icon(pokemon.species, pokemon.shiny, pokemon.gender == "F")
+			_sheet = _provider.icon_or_placeholder(pokemon.species, pokemon.shiny, pokemon.gender == "F")
 			if _sheet is AtlasTexture:
 				_sheet = (_sheet as AtlasTexture).atlas
 	_frame = 0

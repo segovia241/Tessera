@@ -176,7 +176,7 @@ func _icon_of(pokemon: TPokemon) -> Texture2D:
 	var provider: TBattleSpriteProvider = load(TBoxSlot.SPRITES) as TBattleSpriteProvider
 	if pokemon == null or provider == null:
 		return null
-	var sheet: Texture2D = provider.icon(pokemon.species, pokemon.shiny, pokemon.gender == "F")
+	var sheet: Texture2D = provider.icon_or_placeholder(pokemon.species, pokemon.shiny, pokemon.gender == "F")
 	if sheet == null:
 		return null
 	var atlas: AtlasTexture = AtlasTexture.new()
