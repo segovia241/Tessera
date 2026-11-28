@@ -12,6 +12,7 @@ func run() -> void:
 	_test_format()
 	await _test_printing()
 	await _test_speed_up()
+	await _test_bw2_speeds()
 	await _test_paging()
 	await _test_codes()
 	await _test_tap()
@@ -136,6 +137,37 @@ func _test_printing() -> void:
 	check(TMessage.is_open(), "printing: the box waits for a press")
 	await _press(TPad.A)
 	check(not TMessage.is_open() and not TGameScreens.any_open(), "printing: interact closes it")
+
+
+func _shown_after(text: String, speed: int, frames: int) -> int:
+	var screen: TMessageScreen = TMessage.open(self, text, {"speed": speed})
+	await _sync()
+	await _frames(frames)
+	var shown: int = screen.text.shown_text().length()
+	screen.close()
+	await _frames(2)
+	return shown
+
+
+func _test_bw2_speeds() -> void:
+	TMessage.set_style(TBw2MessageStyle.build())
+	var text: String = "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJ"
+	check_eq(await _shown_after(text, SLOW, 8), 3, "pokebw2 speeds: slow prints a letter every 4 frames (3 in the 9 frames from the opening one)")
+	check_eq(await _shown_after(text, 1, 8), 5, "pokebw2 speeds: mid prints a letter every 2 frames (5 in 9)")
+	check_eq(await _shown_after(text, FAST, 8), 18, "pokebw2 speeds: fast prints 2 letters a frame (18 in 9)")
+	check_eq(await _shown_after(text, TSettings.TEXT_INSTANT, 1), text.length(), "instant: the whole page on the first frame")
+	var paged: TMessageScreen = TMessage.open(self, "First page.\\pSecond page.", {"speed": TSettings.TEXT_INSTANT})
+	await _sync()
+	await _frames(1)
+	check_eq(paged.text.shown_text(), "First page.", "instant: stops at the page break")
+	paged.close()
+	await _frames(2)
+	var option: TSettings.Option = TSettings.option(TSettings.TEXT_SPEED)
+	var labels: PackedStringArray = PackedStringArray()
+	for choice: TSettings.Choice in option.choices:
+		labels.append(choice.label_key)
+	check(labels.has("OPTIONS_TEXT_INSTANT") and labels.size() == 4, "instant: the fourth choice in the options")
+	TMessage.set_style(null)
 
 
 func _test_speed_up() -> void:

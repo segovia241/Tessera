@@ -61,7 +61,9 @@ extends Resource
 @export var cursor: Texture2D
 
 @export_group("Speed")
-## Frames waited after each letter, by text speed option (slow, medium, fast).
+## Frames waited after each letter, by text speed option (slow, medium, fast); a negative number
+## prints that many letters each frame instead, as pokebw2's text speeds do. The instant speed
+## prints everything up to the next wait at once whatever this says.
 @export var char_frames: PackedInt32Array = PackedInt32Array([8, 4, 1])
 ## Texture pixels a line scrolls per frame, by text speed option.
 @export var scroll_pixels: PackedInt32Array = PackedInt32Array([1, 2, 4])
@@ -82,9 +84,18 @@ func color_named(color_name: String, fallback: Color) -> Color:
 
 
 func frames_per_char(speed: int) -> int:
+	return maxi(0, _char_step(speed))
+
+
+## Letters printed in one frame at `speed`: 1, or more for a negative `char_frames` entry.
+func letters_per_frame(speed: int) -> int:
+	return maxi(1, -_char_step(speed))
+
+
+func _char_step(speed: int) -> int:
 	if char_frames.is_empty():
 		return 0
-	return maxi(0, char_frames[clampi(speed, 0, char_frames.size() - 1)])
+	return char_frames[clampi(speed, 0, char_frames.size() - 1)]
 
 
 func scroll_step(speed: int) -> int:

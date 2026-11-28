@@ -27,6 +27,8 @@ const SECTION_GAME: StringName = &"game"
 const TEXT_SLOW: int = 0
 const TEXT_MID: int = 1
 const TEXT_FAST: int = 2
+## Prints each page at once, as soon as it opens.
+const TEXT_INSTANT: int = 3
 const WINDOW_SCALE_AUTO: int = 0
 const MAX_WINDOW_SCALE: int = 6
 const UNDEFINED_SECTION_ORDER: int = 1000
@@ -377,7 +379,7 @@ static func _describe_builtin() -> void:
 	var scale: Option = describe(DISPLAY_SCALE, "OPTIONS_DISPLAY_SCALE", Kind.CHOICE, SECTION_DISPLAY, 30).hint("OPTIONS_HINT_DISPLAY_SCALE")
 	scale.add_choice(int(TesseraScreenHost.ScaleMode.INTEGER), "OPTIONS_SCALE_INTEGER").add_choice(int(TesseraScreenHost.ScaleMode.FIT), "OPTIONS_SCALE_FIT")
 	var speed: Option = describe(TEXT_SPEED, "OPTIONS_TEXT_SPEED", Kind.CHOICE, SECTION_GAME, 10).hint("OPTIONS_HINT_TEXT_SPEED")
-	speed.add_choice(TEXT_SLOW, "OPTIONS_TEXT_SLOW").add_choice(TEXT_MID, "OPTIONS_TEXT_MID").add_choice(TEXT_FAST, "OPTIONS_TEXT_FAST")
+	speed.add_choice(TEXT_SLOW, "OPTIONS_TEXT_SLOW").add_choice(TEXT_MID, "OPTIONS_TEXT_MID").add_choice(TEXT_FAST, "OPTIONS_TEXT_FAST").add_choice(TEXT_INSTANT, "OPTIONS_TEXT_INSTANT")
 	var language: Option = describe(LANGUAGE, "OPTIONS_LANGUAGE", Kind.CHOICE, SECTION_GAME, 20).hint("OPTIONS_HINT_LANGUAGE")
 	language.choices_from = _language_choices
 

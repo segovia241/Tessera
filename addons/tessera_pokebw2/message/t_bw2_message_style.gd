@@ -4,6 +4,9 @@ extends RefCounted
 ## Pokémon Emerald with the Power Green font (Emerald's text), at twice their size. The graphics come from
 ## the game's `assets/emerald/message` folder (the template's, inside the Tessera repository).
 
+## pokebw2's waits between letters for slow, mid and fast text (src/system/text_speed.c): frames
+## after each letter, or for a negative number that many letters each frame.
+const CHAR_FRAMES: PackedInt32Array = [3, 1, -2]
 const FONT: String = "res://addons/tessera_pokebw2/fonts/power_green.ttf"
 const ASSET_DIRS: PackedStringArray = ["res://assets/emerald/message", "res://templates/pokebw2/assets/emerald/message"]
 const DARK_GRAY: Color = Color8(96, 96, 96)
@@ -29,7 +32,7 @@ static func build() -> TMessageStyle:
 	style.text_color = DARK_GRAY
 	style.shadow_color = LIGHT_GRAY
 	style.shadow_offset = Vector2i(2, 2)
-	style.char_frames = PackedInt32Array([8, 4, 1])
+	style.char_frames = CHAR_FRAMES
 	style.scroll_pixels = PackedInt32Array([1, 2, 4])
 	return style
 

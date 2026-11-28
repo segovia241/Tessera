@@ -210,6 +210,7 @@ OPTIONS_TEXT_SPEED,Text speed,Velocidad del texto
 OPTIONS_TEXT_SLOW,Slow,Lenta
 OPTIONS_TEXT_MID,Mid,Media
 OPTIONS_TEXT_FAST,Fast,Rápida
+OPTIONS_TEXT_INSTANT,Instant,Instantánea
 OPTIONS_LANGUAGE,Language,Idioma
 OPTIONS_HINT_AUDIO_MASTER,The volume of everything.,El volumen de todo el juego.
 OPTIONS_HINT_AUDIO_MUSIC,The volume of the music.,El volumen de la música.
@@ -221,7 +222,7 @@ OPTIONS_HINT_AUDIO_OUTPUT,You can choose the way the game sounds.,Puedes elegir 
 OPTIONS_HINT_DISPLAY_FULLSCREEN,Fill the whole screen or play in a window.,Ocupa toda la pantalla o juega en una ventana.
 OPTIONS_HINT_DISPLAY_WINDOW_SCALE,How many times the game's resolution the window measures.,Cuántas veces mide la ventana la resolución del juego.
 OPTIONS_HINT_DISPLAY_SCALE,Keep every pixel the same size or fill as much of the window as possible.,Mantén todos los píxeles iguales o llena la ventana todo lo posible.
-OPTIONS_HINT_TEXT_SPEED,You can choose from three different text-scrolling speeds.,Puedes elegir entre tres velocidades de texto.
+OPTIONS_HINT_TEXT_SPEED,"You can choose from four text speeds, Instant showing each page at once.","Puedes elegir entre cuatro velocidades de texto; Instantánea muestra cada página de golpe."
 OPTIONS_HINT_LANGUAGE,The language of the game's text.,El idioma de los textos del juego.
 DEBUG_TITLE,Debug,Depuración
 DEBUG_BACK,Back,Volver

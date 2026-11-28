@@ -178,9 +178,17 @@ func advance(held: bool, pressed: bool, speed: int) -> int:
 				state = PRINTING
 			_redraw()
 			return 0
+	var frames: int = style.frames_per_char(speed) if style != null else 1
+	var letters: int = style.letters_per_frame(speed) if style != null else 1
+	if speed >= TSettings.TEXT_INSTANT:
+		frames = 0
+		letters = _kinds.size()
 	if held and sped_up:
 		_delay = 0
-	var frames: int = style.frames_per_char(speed) if style != null else 1
+		frames = 0
+		letters = maxi(letters, style.letters_per_frame(TSettings.TEXT_FAST) if style != null else 1)
+	if pressed:
+		sped_up = true
 	if _delay > 0 and frames > 0:
 		_delay -= 1
 		if pressed:
@@ -194,24 +202,32 @@ func advance(held: bool, pressed: bool, speed: int) -> int:
 		if kind == GLYPH:
 			_cursor = Vector2i(_xs[_index - 1] + _advance_of(_codes[_index - 1]), _lines[_index - 1])
 			events |= EVENT_LETTER
-			_redraw()
-			break
+			letters -= 1
+			if letters <= 0:
+				break
+			continue
 		if kind == STEP_PAUSE:
 			_delay = _codes[_index - 1]
 			state = PAUSED
-			return events
+			return _printed(events)
 		if kind == STEP_WAIT:
 			state = WAITING
-			return events
+			return _printed(events)
 		if kind == STEP_PAGE:
 			state = PROMPT_PAGE
-			return events
+			return _printed(events)
 		if kind == STEP_SCROLL:
 			state = PROMPT_SCROLL
-			return events
+			return _printed(events)
 	if _index >= _kinds.size() and state == PRINTING:
 		state = FINISHED
 		events |= EVENT_FINISHED
+	return _printed(events)
+
+
+func _printed(events: int) -> int:
+	if events & EVENT_LETTER:
+		_redraw()
 	return events
 
 

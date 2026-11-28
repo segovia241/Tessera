@@ -136,6 +136,8 @@ func is_busy() -> bool:
 
 
 func skip() -> void:
+	if message_box != null:
+		message_box.finish_typing()
 	if clock != null and not clock.is_stopped():
 		clock.stop()
 		clock.timeout.emit()
@@ -154,8 +156,10 @@ func say(text: String, hold: float = -1.0) -> void:
 	var sentence: String = capitalize_first(text)
 	messages.append(sentence)
 	if message_box != null:
-		message_box.show_text(sentence)
+		message_box.show_text(sentence, speed <= 0.0)
 	message_shown.emit(sentence)
+	if message_box != null and message_box.is_typing():
+		await message_box.typed
 	await wait(message_time if hold < 0.0 else hold)
 
 

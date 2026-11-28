@@ -210,7 +210,7 @@ func _test_builtin() -> void:
 	var window_scale: Array[TSettings.Choice] = TSettings.option(TSettings.DISPLAY_WINDOW_SCALE).choice_list()
 	check(window_scale.size() == 5 and window_scale[0].value == TSettings.WINDOW_SCALE_AUTO and window_scale[4].value == 4, "builtin: window sizes are automatic and whole multiples")
 	check_eq(window_scale[2].text(), "x2", "builtin: a window size is named by its multiple")
-	check_eq(TSettings.option(TSettings.TEXT_SPEED).choice_list().size(), 3, "builtin: three text speeds")
+	check_eq(TSettings.option(TSettings.TEXT_SPEED).choice_list().size(), 4, "builtin: four text speeds, the last instant")
 	check_eq(TSettings.value(TSettings.TEXT_SPEED), TSettings.TEXT_MID, "builtin: text speed starts at mid")
 	var languages: Array[TSettings.Choice] = TSettings.option(TSettings.LANGUAGE).choice_list()
 	var codes: Array[Variant] = []
@@ -384,9 +384,11 @@ func _test_pad(generic: bool) -> void:
 	_press(screen, TPad.DPAD_RIGHT)
 	check_eq(TSettings.value(TSettings.TEXT_SPEED), TSettings.TEXT_FAST, "pad: right goes to the next choice")
 	_press(screen, TPad.A)
+	check_eq(TSettings.value(TSettings.TEXT_SPEED), TSettings.TEXT_INSTANT, "pad: interact goes on to the next choice")
+	_press(screen, TPad.A)
 	check_eq(TSettings.value(TSettings.TEXT_SPEED), TSettings.TEXT_SLOW, "pad: interact goes on, around the end")
 	_press(screen, TPad.DPAD_LEFT)
-	check_eq(TSettings.value(TSettings.TEXT_SPEED), TSettings.TEXT_FAST, "pad: left goes back")
+	check_eq(TSettings.value(TSettings.TEXT_SPEED), TSettings.TEXT_INSTANT, "pad: left goes back, around to the last")
 	var last_row: TOptionRow = screen.option_rows[screen.option_rows.size() - 1]
 	screen.select_item(last_row)
 	await _frames(3)
