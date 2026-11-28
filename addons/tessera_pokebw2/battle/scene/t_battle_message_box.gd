@@ -8,8 +8,7 @@ extends PanelContainer
 signal advanced
 signal typed
 
-const PROMPT_OUTLINE: int = 4
-const PROMPT_OUTLINE_COLOR: Color = Color(0.06, 0.07, 0.1, 1.0)
+const PROMPT_SHADOW: Color = Color(0.06, 0.07, 0.1, 1.0)
 
 @export var label: Label
 @export var menu_space: Control
@@ -76,20 +75,22 @@ func text() -> String:
 
 
 ## Makes room under the text for the command row; while it shows, the box draws no panel of its own,
-## so the row's plates stand on the battle field and the prompt keeps only its outline.
+## so the row's plates stand on the battle field and the prompt keeps only its shadow.
 func reserve_menu_space(on: bool) -> void:
 	if menu_space != null:
 		menu_space.visible = on
 	if on:
 		add_theme_stylebox_override(&"panel", StyleBoxEmpty.new())
 		if label != null:
-			label.add_theme_constant_override(&"outline_size", PROMPT_OUTLINE)
-			label.add_theme_color_override(&"font_outline_color", PROMPT_OUTLINE_COLOR)
+			label.add_theme_color_override(&"font_shadow_color", PROMPT_SHADOW)
+			label.add_theme_constant_override(&"shadow_offset_x", 1)
+			label.add_theme_constant_override(&"shadow_offset_y", 1)
 	else:
 		remove_theme_stylebox_override(&"panel")
 		if label != null:
-			label.remove_theme_constant_override(&"outline_size")
-			label.remove_theme_color_override(&"font_outline_color")
+			label.remove_theme_color_override(&"font_shadow_color")
+			label.remove_theme_constant_override(&"shadow_offset_x")
+			label.remove_theme_constant_override(&"shadow_offset_y")
 
 
 func _gui_input(event: InputEvent) -> void:

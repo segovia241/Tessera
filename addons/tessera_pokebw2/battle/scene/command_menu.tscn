@@ -42,9 +42,8 @@ theme_type_variation = &"BattleCommandFight"
 
 [node name="Caption" type="Label" parent="Row/Fight"]
 layout_mode = 0
-offset_right = 224.0
-offset_bottom = 96.0
-scale = Vector2(0.5, 0.5)
+offset_right = 112.0
+offset_bottom = 48.0
 mouse_filter = 2
 theme_type_variation = &"BattleCommandCaption"
 theme_override_colors/font_color = Color(1, 0.125, 0.094, 1)
@@ -62,9 +61,8 @@ theme_type_variation = &"BattleCommandBag"
 
 [node name="Caption" type="Label" parent="Row/Bag"]
 layout_mode = 0
-offset_right = 224.0
-offset_bottom = 96.0
-scale = Vector2(0.5, 0.5)
+offset_right = 112.0
+offset_bottom = 48.0
 mouse_filter = 2
 theme_type_variation = &"BattleCommandCaption"
 theme_override_colors/font_color = Color(1, 0.804, 0.161, 1)
@@ -82,9 +80,8 @@ theme_type_variation = &"BattleCommandParty"
 
 [node name="Caption" type="Label" parent="Row/Pokemon"]
 layout_mode = 0
-offset_right = 224.0
-offset_bottom = 96.0
-scale = Vector2(0.5, 0.5)
+offset_right = 112.0
+offset_bottom = 48.0
 mouse_filter = 2
 theme_type_variation = &"BattleCommandCaption"
 theme_override_colors/font_color = Color(0.451, 0.871, 0.192, 1)
@@ -102,9 +99,8 @@ theme_type_variation = &"BattleCommandRun"
 
 [node name="Caption" type="Label" parent="Row/Run"]
 layout_mode = 0
-offset_right = 224.0
-offset_bottom = 96.0
-scale = Vector2(0.5, 0.5)
+offset_right = 112.0
+offset_bottom = 48.0
 mouse_filter = 2
 theme_type_variation = &"BattleCommandCaption"
 theme_override_colors/font_color = Color(0.125, 0.643, 1, 1)
