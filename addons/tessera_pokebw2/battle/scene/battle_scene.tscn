@@ -135,7 +135,6 @@ index = 0
 hp_box = NodePath("../../../Ui/Hud/Singles/FarABox")
 
 [node name="Sprite" parent="Stage/Singles/FarA"]
-scale = Vector2(0.74, 0.74)
 
 [node name="NearA" parent="Stage/Singles" node_paths=PackedStringArray("hp_box") instance=ExtResource("9_slot")]
 position = Vector2(170, 270)
@@ -145,7 +144,6 @@ hp_box = NodePath("../../../Ui/Hud/Singles/NearABox")
 
 [node name="Sprite" parent="Stage/Singles/NearA"]
 texture = ExtResource("10_placeholde")
-scale = Vector2(1.15, 1.15)
 
 [node name="Shadow" parent="Stage/Singles/NearA/Sprite"]
 scale = Vector2(1, 0.65)
@@ -173,7 +171,6 @@ index = 1
 hp_box = NodePath("../../../Ui/Hud/Doubles/FarBBox")
 
 [node name="Sprite" parent="Stage/Doubles/FarB"]
-scale = Vector2(0.7, 0.7)
 
 [node name="FarA" parent="Stage/Doubles" node_paths=PackedStringArray("hp_box") instance=ExtResource("9_slot")]
 position = Vector2(402, 140)
@@ -182,7 +179,6 @@ index = 0
 hp_box = NodePath("../../../Ui/Hud/Doubles/FarABox")
 
 [node name="Sprite" parent="Stage/Doubles/FarA"]
-scale = Vector2(0.7, 0.7)
 
 [node name="NearA" parent="Stage/Doubles" node_paths=PackedStringArray("hp_box") instance=ExtResource("9_slot")]
 position = Vector2(112, 270)
@@ -192,7 +188,6 @@ hp_box = NodePath("../../../Ui/Hud/Doubles/NearABox")
 
 [node name="Sprite" parent="Stage/Doubles/NearA"]
 texture = ExtResource("10_placeholde")
-scale = Vector2(0.72, 0.72)
 
 [node name="Shadow" parent="Stage/Doubles/NearA/Sprite"]
 scale = Vector2(1, 0.65)
@@ -207,7 +202,6 @@ hp_box = NodePath("../../../Ui/Hud/Doubles/NearBBox")
 
 [node name="Sprite" parent="Stage/Doubles/NearB"]
 texture = ExtResource("10_placeholde")
-scale = Vector2(0.72, 0.72)
 
 [node name="Shadow" parent="Stage/Doubles/NearB/Sprite"]
 scale = Vector2(1, 0.65)
