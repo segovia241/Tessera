@@ -1,0 +1,569 @@
+class_name TBoxScreen
+extends TGameScreen
+## Pokémon storage (screen id `box`), as the boxes of the latest games (Sword / Shield, Scarlet /
+## Violet) with Black 2 / White 2's art: the party in a column, the box (6 by 5 on its wallpaper, its
+## name above, L / R or the arrows change box), the Pokémon under the cursor in a panel.
+##
+## Three cursors, switched with Y (`box_mode`):
+## - red: A on a Pokémon opens its menu (Move, Summary, Release);
+## - blue: A picks a Pokémon up and A puts it down (on a Pokémon, they change places);
+## - green: A marks a corner, the cursor stretches a rectangle over the box, A picks them all up; A
+##   puts the group down where every slot it needs is free.
+## X shows every box (pick one to go there). A on the box's name: rename, wallpaper. The party always
+## keeps a Pokémon able to battle; party slots stay without gaps.
+##
+## The scene holds every part as a node (restyle or move them): `party_slots` and `box_slots` are
+## `TBoxSlot`s, `wallpaper` takes the box's wallpaper (`WALLPAPER_PATH`), the labels and the menus are
+## plain nodes.
+
+const SCREEN_ID: StringName = &"box"
+const MODE_ACTION: StringName = &"box_mode"
+const PAGE_PREVIOUS: StringName = &"page_previous"
+const PAGE_NEXT: StringName = &"page_next"
+const WALLPAPER_PATH: String = "res://addons/tessera_pokebw2/art/bw2/ui/box/wallpaper_%02d.png"
+const SUMMARY_SCREEN: StringName = &"summary"
+const NAME_SCREEN: StringName = &"name_input"
+const COLUMNS: int = TPokemonBoxes.COLUMNS
+
+enum Mode { SELECT, MOVE, MULTI }
+enum Area { PARTY, BOX, HEADER }
+
+## Cursor colours by mode (red, blue, green).
+@export var mode_colors: Array[Color] = [Color(0.95, 0.3, 0.3), Color(0.3, 0.6, 1.0), Color(0.35, 0.85, 0.45)]
+@export var party_slots: Array[TBoxSlot] = []
+@export var box_slots: Array[TBoxSlot] = []
+@export var wallpaper: TextureRect
+@export var box_name_label: Label
+@export var box_header: Control
+@export var mode_label: Label
+@export var hint_label: Label
+@export_group("Info")
+@export var info_sprite: TextureRect
+@export var info_name: Label
+@export var info_level: Label
+@export var info_types: Label
+@export var info_item: Label
+@export var info_ability: Label
+@export var info_nature: Label
+@export_group("Overlays")
+@export var held_icon: TextureRect
+## The menu of a Pokémon and of the box (a `TPartyMenu`, as the party screen).
+@export var menu: TPartyMenu
+@export var box_list: Control
+## One child per box (a `Label` inside or the node itself), filled by `show_box_list`.
+@export var box_list_grid: GridContainer
+## The box list's cursor.
+@export var box_list_cursor: Color = Color(1.0, 0.85, 0.4)
+@export var box_list_text: Color = Color.WHITE
+@export var message_label: Label
+
+var boxes: TPokemonBoxes = null
+var party: TParty = null
+var box: int = 0
+var area: Area = Area.BOX
+var index: int = 0
+var mode: Mode = Mode.SELECT
+## What the cursor carries: Array of {pokemon, area, box, index, offset (Vector2i in a group)}.
+var held: Array[Dictionary] = []
+var anchor: int = -1
+var busy: bool = false
+var list_index: int = 0
+var _picked: int = -2
+
+
+func _opened() -> void:
+	close_on_cancel = false
+	boxes = args.get("boxes") as TPokemonBoxes if args.get("boxes") is TPokemonBoxes else TPokemonBoxes.shared()
+	party = args.get("party") as TParty if args.get("party") is TParty else TParty.current()
+	box = clampi(int(args.get("box", 0)), 0, TPokemonBoxes.BOX_COUNT - 1)
+	if menu != null:
+		menu.close_menu()
+		menu.chosen.connect(func(id: StringName) -> void: _picked = int(str(id)))
+		menu.cancelled.connect(func() -> void: _picked = -1)
+	if box_list != null:
+		box_list.visible = false
+	refresh()
+
+
+## Paints everything from the data.
+func refresh() -> void:
+	if wallpaper != null:
+		var path: String = WALLPAPER_PATH % boxes.wallpaper(box)
+		wallpaper.texture = load(path) as Texture2D if ResourceLoader.exists(path) else null
+	if box_name_label != null:
+		box_name_label.text = boxes.box_name(box)
+	for slot: int in box_slots.size():
+		box_slots[slot].show_pokemon(boxes.at(box, slot))
+		box_slots[slot].set_selected(_in_selection(slot))
+	for slot: int in party_slots.size():
+		party_slots[slot].show_pokemon(party.at(slot) if slot < party.size() else null)
+		party_slots[slot].set_selected(false)
+	_paint_cursor()
+	_paint_info()
+	if mode_label != null:
+		mode_label.text = tr(["BOX_MODE_SELECT", "BOX_MODE_MOVE", "BOX_MODE_MULTI"][mode])
+		mode_label.self_modulate = mode_colors[mode]
+
+
+func current() -> TPokemon:
+	match area:
+		Area.PARTY:
+			return party.at(index) if index < party.size() else null
+		Area.BOX:
+			return boxes.at(box, index)
+	return null
+
+
+func _paint_cursor() -> void:
+	var color: Color = mode_colors[mode]
+	for slot: int in box_slots.size():
+		box_slots[slot].set_cursor(area == Area.BOX and slot == index, color)
+	for slot: int in party_slots.size():
+		party_slots[slot].set_cursor(area == Area.PARTY and slot == index, color)
+	if box_header != null:
+		box_header.modulate = color.lightened(0.4) if area == Area.HEADER else Color.WHITE
+	if held_icon != null:
+		held_icon.visible = not held.is_empty()
+		if not held.is_empty():
+			var target: Control = _cursor_control()
+			if target != null:
+				held_icon.global_position = target.global_position + Vector2(target.size.x * 0.35, -target.size.y * 0.45)
+			held_icon.texture = _icon_of(held[0]["pokemon"] as TPokemon)
+
+
+func _cursor_control() -> Control:
+	match area:
+		Area.PARTY:
+			return party_slots[index] if index < party_slots.size() else null
+		Area.BOX:
+			return box_slots[index] if index < box_slots.size() else null
+	return box_header
+
+
+func _icon_of(pokemon: TPokemon) -> Texture2D:
+	var provider: TBattleSpriteProvider = load(TBoxSlot.SPRITES) as TBattleSpriteProvider
+	if pokemon == null or provider == null:
+		return null
+	var sheet: Texture2D = provider.icon(pokemon.species, pokemon.shiny, pokemon.gender == "F")
+	if sheet == null:
+		return null
+	var atlas: AtlasTexture = AtlasTexture.new()
+	atlas.atlas = sheet
+	atlas.region = Rect2(0, 0, sheet.get_height(), sheet.get_height())
+	return atlas
+
+
+func _paint_info() -> void:
+	var pokemon: TPokemon = current()
+	if pokemon == null and not held.is_empty():
+		pokemon = held[0]["pokemon"] as TPokemon
+	var shown: bool = pokemon != null
+	for label: Label in [info_name, info_level, info_types, info_item, info_ability, info_nature]:
+		if label != null:
+			label.visible = shown
+	if info_sprite != null:
+		info_sprite.texture = null
+	if not shown:
+		return
+	var provider: TBattleSpriteProvider = load(TBoxSlot.SPRITES) as TBattleSpriteProvider
+	if info_sprite != null and provider != null:
+		info_sprite.texture = provider.still(pokemon.species, false, pokemon.shiny, pokemon.gender == "F")
+	if info_name != null:
+		info_name.text = pokemon.display_name()
+	if info_level != null:
+		var gender: String = "♂" if pokemon.gender == "M" else ("♀" if pokemon.gender == "F" else "")
+		info_level.text = tr(&"BOX_INFO_LEVEL").format({"level": pokemon.level}) + ("  " + gender if not gender.is_empty() else "")
+	if info_types != null:
+		var types: PackedStringArray = PackedStringArray()
+		for type_name: String in pokemon.types():
+			types.append(tr(StringName("BATTLE_TYPE_" + type_name.to_upper())))
+		info_types.text = " / ".join(types)
+	if info_item != null:
+		info_item.text = tr(&"BOX_INFO_ITEM").format({"item": pokemon.item_name() if not pokemon.item.is_empty() else tr(&"BOX_INFO_NONE")})
+	if info_ability != null:
+		info_ability.text = tr(&"BOX_INFO_ABILITY").format({"ability": pokemon.ability_name()})
+	if info_nature != null:
+		info_nature.text = tr(&"BOX_INFO_NATURE").format({"nature": pokemon.nature})
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if is_closing or not is_top():
+		return
+	for action: StringName in [MODE_ACTION, PAGE_PREVIOUS, PAGE_NEXT]:
+		if TGameInput.is_event_pressed(action, event):
+			_action(action)
+			accept_event()
+			return
+	super(event)
+
+
+func _action(action_name: StringName) -> bool:
+	if menu != null and menu.is_open():
+		menu.handle_action(action_name)
+		return true
+	if busy:
+		return true
+	if box_list != null and box_list.visible:
+		return _box_list_action(action_name)
+	match action_name:
+		&"move_up", &"move_down", &"move_left", &"move_right":
+			_move_cursor(action_name)
+		PAGE_PREVIOUS:
+			change_box(box - 1)
+		PAGE_NEXT:
+			change_box(box + 1)
+		MODE_ACTION:
+			if held.is_empty() and anchor < 0:
+				mode = ((mode + 1) % 3) as Mode
+				refresh()
+		&"menu":
+			if held.is_empty():
+				show_box_list()
+		&"interact":
+			press()
+		&"cancel":
+			if anchor >= 0:
+				anchor = -1
+				refresh()
+			elif not held.is_empty():
+				_return_held()
+			else:
+				close()
+	return true
+
+
+func _move_cursor(action_name: StringName) -> void:
+	match area:
+		Area.BOX:
+			var column: int = index % COLUMNS
+			var row: int = index / COLUMNS
+			match action_name:
+				&"move_left":
+					if column == 0:
+						area = Area.PARTY
+						index = clampi(row * 6 / 5, 0, 5)
+					else:
+						index -= 1
+				&"move_right":
+					index = row * COLUMNS + (column + 1) % COLUMNS
+				&"move_up":
+					if row == 0:
+						area = Area.HEADER
+					else:
+						index -= COLUMNS
+				&"move_down":
+					if row == TPokemonBoxes.BOX_SIZE / COLUMNS - 1:
+						area = Area.HEADER
+					else:
+						index += COLUMNS
+		Area.PARTY:
+			match action_name:
+				&"move_up":
+					index = posmod(index - 1, 6)
+				&"move_down":
+					index = posmod(index + 1, 6)
+				&"move_right", &"move_left":
+					area = Area.BOX
+					index = clampi(index * 5 / 6, 0, 4) * COLUMNS
+		Area.HEADER:
+			match action_name:
+				&"move_left":
+					change_box(box - 1)
+					return
+				&"move_right":
+					change_box(box + 1)
+					return
+				&"move_down":
+					area = Area.BOX
+					index = 0
+				&"move_up":
+					area = Area.BOX
+					index = TPokemonBoxes.BOX_SIZE - COLUMNS
+	refresh()
+
+
+func change_box(to: int) -> void:
+	box = posmod(to, TPokemonBoxes.BOX_COUNT)
+	anchor = -1
+	refresh()
+
+
+## A: what it does depends on the mode, the slot and what the cursor carries.
+func press() -> void:
+	if area == Area.HEADER:
+		await _box_options()
+		return
+	if not held.is_empty():
+		put_down()
+		return
+	var pokemon: TPokemon = current()
+	match mode:
+		Mode.SELECT:
+			if pokemon != null:
+				await _open_menu(pokemon)
+		Mode.MOVE:
+			if pokemon != null:
+				pick_up()
+		Mode.MULTI:
+			if area != Area.BOX:
+				if pokemon != null:
+					pick_up()
+			elif anchor < 0:
+				anchor = index
+				refresh()
+			else:
+				pick_up_selection()
+
+
+## Picks up the Pokémon under the cursor (it stays in its slot until it is put down).
+func pick_up() -> void:
+	var pokemon: TPokemon = current()
+	if pokemon == null:
+		return
+	if area == Area.PARTY and _last_able(pokemon):
+		await _say(&"BOX_LAST_POKEMON")
+		return
+	held = [{"pokemon": pokemon, "area": area, "box": box, "index": index, "offset": Vector2i.ZERO}]
+	refresh()
+
+
+func pick_up_selection() -> void:
+	var rect: Rect2i = _selection()
+	held.clear()
+	for y: int in range(rect.position.y, rect.end.y):
+		for x: int in range(rect.position.x, rect.end.x):
+			var slot: int = y * COLUMNS + x
+			var pokemon: TPokemon = boxes.at(box, slot)
+			if pokemon != null:
+				held.append({"pokemon": pokemon, "area": Area.BOX, "box": box, "index": slot, "offset": Vector2i(x, y) - rect.position})
+	anchor = -1
+	refresh()
+
+
+## Puts what the cursor carries down on the cursor's slot: one Pokémon changes places with what is
+## there; a group needs every slot it covers in this box free (or among its own).
+func put_down() -> void:
+	if held.size() == 1:
+		var from: Dictionary = held[0]
+		var target: TPokemon = current()
+		if area == Area.PARTY and from["area"] == Area.BOX and target == null and party.is_full():
+			await _say(&"BOX_PARTY_FULL")
+			return
+		if from["area"] == Area.PARTY and area == Area.BOX and target != null and _last_able(from["pokemon"] as TPokemon) and not _can_battle(target):
+			await _say(&"BOX_LAST_POKEMON")
+			return
+		_swap_places(from, target)
+		held.clear()
+		refresh()
+		return
+	if area != Area.BOX:
+		await _say(&"BOX_GROUP_ONLY_IN_BOX")
+		return
+	var origin: Vector2i = Vector2i(index % COLUMNS, index / COLUMNS)
+	var targets: Array[int] = []
+	var own: Dictionary = {}
+	for entry: Dictionary in held:
+		if int(entry["box"]) == box:
+			own[int(entry["index"])] = true
+	for entry: Dictionary in held:
+		var at: Vector2i = origin + (entry["offset"] as Vector2i)
+		if at.x >= COLUMNS or at.y >= TPokemonBoxes.BOX_SIZE / COLUMNS:
+			await _say(&"BOX_NO_ROOM")
+			return
+		var slot: int = at.y * COLUMNS + at.x
+		if boxes.at(box, slot) != null and not own.has(slot):
+			await _say(&"BOX_NO_ROOM")
+			return
+		targets.append(slot)
+	var moving: Array[TPokemon] = []
+	for entry: Dictionary in held:
+		moving.append(boxes.take(int(entry["box"]), int(entry["index"])))
+	for i: int in moving.size():
+		boxes.put(box, targets[i], moving[i])
+	held.clear()
+	refresh()
+
+
+## Moves `from`'s Pokémon to the cursor's slot and `target` (what was there) to `from`'s place.
+func _swap_places(from: Dictionary, target: TPokemon) -> void:
+	var pokemon: TPokemon = from["pokemon"] as TPokemon
+	var from_party: bool = from["area"] == Area.PARTY
+	if from_party and area == Area.PARTY:
+		party.swap(party.index_of(pokemon), mini(index, party.size() - 1))
+		party.changed.emit()
+		return
+	if not from_party and area == Area.BOX:
+		boxes.swap(int(from["box"]), int(from["index"]), box, index)
+		return
+	if from_party:
+		var at: int = party.index_of(pokemon)
+		boxes.put(box, index, pokemon)
+		if target != null:
+			party.members[at] = target
+		else:
+			party.remove(at)
+	else:
+		boxes.put(int(from["box"]), int(from["index"]), target)
+		if target != null and index < party.size():
+			party.members[party.index_of(target)] = pokemon
+		else:
+			party.add(pokemon)
+	party.changed.emit()
+
+
+func _return_held() -> void:
+	held.clear()
+	refresh()
+
+
+func _last_able(pokemon: TPokemon) -> bool:
+	if party.index_of(pokemon) < 0 or not _can_battle(pokemon):
+		return false
+	var able: int = 0
+	for member: TPokemon in party.members:
+		if _can_battle(member):
+			able += 1
+	return able <= 1
+
+
+static func _can_battle(pokemon: TPokemon) -> bool:
+	return pokemon != null and not pokemon.egg and pokemon.hp > 0
+
+
+func _in_selection(slot: int) -> bool:
+	if anchor < 0 or area != Area.BOX:
+		return false
+	return _selection().has_point(Vector2i(slot % COLUMNS, slot / COLUMNS))
+
+
+func _selection() -> Rect2i:
+	var a: Vector2i = Vector2i(anchor % COLUMNS, anchor / COLUMNS)
+	var b: Vector2i = Vector2i(index % COLUMNS, index / COLUMNS)
+	var top_left: Vector2i = Vector2i(mini(a.x, b.x), mini(a.y, b.y))
+	return Rect2i(top_left, (a - b).abs() + Vector2i.ONE)
+
+
+## The red cursor's menu: Move, Summary, Release, Cancel.
+func _open_menu(pokemon: TPokemon) -> void:
+	var picked: int = await choose([&"BOX_MENU_MOVE", &"BOX_MENU_SUMMARY", &"BOX_MENU_RELEASE", &"BOX_MENU_CANCEL"])
+	match picked:
+		0:
+			pick_up()
+		1:
+			await _open_summary(pokemon)
+		2:
+			await _release(pokemon)
+
+
+## Opens `menu` with `keys` and waits; returns the index picked or -1.
+func choose(keys: Array[StringName]) -> int:
+	if menu == null:
+		return -1
+	var items: Array[Dictionary] = []
+	for i: int in keys.size():
+		items.append({"id": StringName(str(i)), "text": str(keys[i])})
+	_picked = -2
+	menu.open_menu(items)
+	while _picked == -2 and is_inside_tree():
+		await get_tree().process_frame
+	menu.close_menu()
+	return _picked
+
+
+func _open_summary(pokemon: TPokemon) -> void:
+	if not TGameScreens.has(SUMMARY_SCREEN):
+		return
+	var list: Array = []
+	if area == Area.PARTY:
+		list = party.members.duplicate()
+	else:
+		for slot: int in TPokemonBoxes.BOX_SIZE:
+			if boxes.at(box, slot) != null:
+				list.append(boxes.at(box, slot))
+	var screen: TGameScreen = open(SUMMARY_SCREEN, {"pokemon": list, "index": list.find(pokemon)})
+	if screen != null:
+		await screen.closed
+	refresh()
+
+
+func _release(pokemon: TPokemon) -> void:
+	if area == Area.PARTY and _last_able(pokemon):
+		await _say(&"BOX_LAST_POKEMON")
+		return
+	if not await TMessage.ask(get_tree(), tr(&"BOX_RELEASE_ASK").format({"pokemon": pokemon.display_name()}), false):
+		return
+	if area == Area.PARTY:
+		party.remove(party.index_of(pokemon))
+		party.changed.emit()
+	else:
+		boxes.take(box, index)
+	refresh()
+	await TMessage.show(get_tree(), tr(&"BOX_RELEASED").format({"pokemon": pokemon.display_name()}))
+
+
+## A on the box's name: rename it or change its wallpaper.
+func _box_options() -> void:
+	var picked: int = await choose([&"BOX_MENU_RENAME", &"BOX_MENU_WALLPAPER", &"BOX_MENU_CANCEL"])
+	if picked == 0 and TGameScreens.has(NAME_SCREEN):
+		var screen: TGameScreen = open(NAME_SCREEN, {"prompt": "BOX_RENAME_PROMPT", "max_length": 8, "text": boxes.box_name(box), "remember": "box"})
+		if screen != null:
+			var written: Variant = await screen.closed
+			if written is String and not str(written).strip_edges().is_empty():
+				boxes.set_box_name(box, str(written))
+	elif picked == 1:
+		boxes.set_wallpaper(box, boxes.wallpaper(box) + 1)
+	refresh()
+
+
+## X: every box with how many Pokémon it holds; A goes to the one under the cursor.
+func show_box_list() -> void:
+	if box_list == null or box_list_grid == null:
+		return
+	for child: Node in box_list_grid.get_children():
+		box_list_grid.remove_child(child)
+		child.queue_free()
+	for i: int in TPokemonBoxes.BOX_COUNT:
+		var label: Label = Label.new()
+		label.text = "%s\n%d/%d" % [boxes.box_name(i), boxes.count_in(i), TPokemonBoxes.BOX_SIZE]
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		label.add_theme_color_override(&"font_color", box_list_text)
+		label.add_theme_color_override(&"font_shadow_color", Color(0, 0, 0, 0.6))
+		box_list_grid.add_child(label)
+	list_index = box
+	box_list.visible = true
+	_paint_list()
+
+
+func _paint_list() -> void:
+	for child: Node in box_list_grid.get_children():
+		(child as CanvasItem).modulate = box_list_cursor if child.get_index() == list_index else Color.WHITE
+
+
+func _box_list_action(action_name: StringName) -> bool:
+	var columns: int = maxi(1, box_list_grid.columns)
+	match action_name:
+		&"cancel", &"menu":
+			box_list.visible = false
+			return true
+		&"interact":
+			box_list.visible = false
+			change_box(list_index)
+			return true
+		&"move_left":
+			list_index -= 1
+		&"move_right":
+			list_index += 1
+		&"move_up":
+			list_index -= columns
+		&"move_down":
+			list_index += columns
+	list_index = posmod(list_index, TPokemonBoxes.BOX_COUNT)
+	_paint_list()
+	return true
+
+
+func _say(key: StringName) -> void:
+	busy = true
+	await TMessage.show(get_tree(), tr(key))
+	busy = false

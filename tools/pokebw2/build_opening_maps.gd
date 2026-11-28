@@ -231,6 +231,7 @@ func _pokemon_center() -> void:
 	_link(map, "warp_0", "oldale_town", "warp_2", TDir.DOWN)
 	_link(map, "warp_1", "oldale_town", "warp_2", TDir.DOWN)
 	_actor(map, "Nurse", Vector2i(7, 2), CHARACTERS + "nurse.png", "PokemonCenter_Nurse", 1, "", TDir.DOWN)
+	_actor(map, "PC", Vector2i(10, 1), "", "PokemonCenter_PC", 2, "", TDir.DOWN)
 	var machine: Node2D = (load(MACHINE) as GDScript).new() as Node2D
 	machine.name = "HealMachine"
 	machine.position = Vector2(93, 36)

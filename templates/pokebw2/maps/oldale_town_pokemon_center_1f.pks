@@ -20,3 +20,11 @@ script PokemonCenter_Nurse {
     msgbox("CENTER_NURSE_BYE")
     release
 }
+
+script PokemonCenter_PC {
+    lockall
+    msgbox("CENTER_PC_BOOT")
+    msgbox("CENTER_PC_OPENED")
+    special(ShowPokemonStorageSystemPC)
+    releaseall
+}

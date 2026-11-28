@@ -13,6 +13,7 @@ const MARTS_TAB: StringName = &"marts"
 const SCREENS: Dictionary[String, String] = {
 	"party": "res://addons/tessera_pokebw2/screens/party/party_screen.tscn",
 	"summary": "res://addons/tessera_pokebw2/screens/summary/summary_screen.tscn",
+	"box": "res://addons/tessera_pokebw2/screens/box/box_screen.tscn",
 	"options": "res://addons/tessera_pokebw2/screens/options/bw2_options_screen.tscn",
 	"name_input": "res://addons/tessera_pokebw2/screens/name_input/bw2_name_input_screen.tscn",
 	"gender_select": "res://addons/tessera_pokebw2/screens/gender_select/bw2_gender_select_screen.tscn",

@@ -149,6 +149,15 @@ script = ExtResource("18_8mq4l")
 script_label = "PokemonCenter_Nurse"
 local_id = 1
 
+[node name="PC" type="Node2D" parent="." unique_id=1530442917]
+position = Vector2(168, 32)
+script = ExtResource("8_8mq4l")
+
+[node name="Event" type="Node" parent="PC" unique_id=1530442918]
+script = ExtResource("18_8mq4l")
+script_label = "PokemonCenter_PC"
+local_id = 2
+
 [node name="HealMachine" type="Node2D" parent="." unique_id=2069071601]
 position = Vector2(93, 36)
 script = ExtResource("19_1wc4t")

@@ -658,3 +658,27 @@ CENTER_NURSE_WELCOME,"Hello, and welcome to\nthe Pokémon Center.\pWe restore yo
 CENTER_NURSE_TAKE,"OK, I'll take your Pokémon for\na few seconds.","Muy bien, me quedo con tus Pokémon\nunos segundos."
 CENTER_NURSE_DONE,Thank you for waiting.\pWe've restored your Pokémon\nto full health.,Gracias por esperar.\pTus Pokémon ya están\ncompletamente recuperados.
 CENTER_NURSE_BYE,We hope to see you again!,¡Esperamos volver a verte!
+BOX_MODE_SELECT,Select,Seleccionar
+BOX_MODE_MOVE,Move,Mover
+BOX_MODE_MULTI,Group move,Mover en grupo
+BOX_HINT,Y: mode   X: boxes   L/R: box,Y: modo   X: cajas   L/R: caja
+BOX_INFO_LEVEL,Lv. {level},Nv. {level}
+BOX_INFO_ITEM,Item: {item},Objeto: {item}
+BOX_INFO_NONE,None,Ninguno
+BOX_INFO_ABILITY,{ability},{ability}
+BOX_INFO_NATURE,{nature} nature,Naturaleza {nature}
+BOX_MENU_MOVE,Move,Mover
+BOX_MENU_SUMMARY,Summary,Datos
+BOX_MENU_RELEASE,Release,Liberar
+BOX_MENU_CANCEL,Cancel,Salir
+BOX_MENU_RENAME,Name,Nombre
+BOX_MENU_WALLPAPER,Wallpaper,Fondo
+BOX_LAST_POKEMON,That's your last Pokémon able to battle!,¡Es tu último Pokémon capaz de combatir!
+BOX_PARTY_FULL,Your party is full!,¡Tu equipo está completo!
+BOX_GROUP_ONLY_IN_BOX,A group can only be placed in a box.,Un grupo solo se puede dejar en una caja.
+BOX_NO_ROOM,There's no room for them there.,No hay sitio para ellos ahí.
+BOX_RELEASE_ASK,Release {pokemon}?,¿Liberar a {pokemon}?
+BOX_RELEASED,"{pokemon} was released outside. Bye-bye, {pokemon}!","{pokemon} ha vuelto a su hábitat. ¡Adiós, {pokemon}!"
+BOX_RENAME_PROMPT,Box name?,¿Nombre de la caja?
+CENTER_PC_BOOT,{PLAYER} booted up the PC.,{PLAYER} encendió el PC.
+CENTER_PC_OPENED,Accessed someone's PC. Pokémon Storage System was opened.,Has accedido al PC de alguien. Se ha abierto el Sistema de Almacenamiento de Pokémon.
