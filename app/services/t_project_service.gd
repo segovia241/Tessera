@@ -14,6 +14,9 @@ const RUNTIME_DEST: String = "addons/tessera_runtime"
 const BUNDLES_DIR: String = "res://app/bundles"
 const SKIPPED_DIRS: Array[String] = [".godot", ".import", ".git"]
 const TEMPLATE_MARKERS: Array[String] = [".gdignore"]
+## The templates packed for builds without the source tree (`write_bundle`).
+const BUNDLE_EXTENSION: String = ".tbundle"
+const BUNDLE_MAGIC: String = "TESSERABUNDLE1"
 const FOLDER_NAME: String = "TesseraProjects"
 const NAME_MAX_LENGTH: int = 64
 const DEFAULT_SIZE: Vector2i = Vector2i(640, 360)
@@ -148,14 +151,14 @@ func copy_source(res_dir: String, target_dir: String) -> Error:
 	if prefer_bundles:
 		var bundle: String = bundle_path_for(res_dir)
 		if FileAccess.file_exists(bundle):
-			return extract_zip(bundle, target_dir)
+			return extract_bundle(bundle, target_dir)
 	if not DirAccess.dir_exists_absolute(res_dir):
 		return OK
 	return copy_dir(res_dir, target_dir, TEMPLATE_MARKERS)
 
 
 static func bundle_path_for(res_dir: String) -> String:
-	return BUNDLES_DIR.path_join(res_dir.trim_prefix("res://").trim_suffix("/").replace("/", "__") + ".zip")
+	return BUNDLES_DIR.path_join(res_dir.trim_prefix("res://").trim_suffix("/").replace("/", "__") + BUNDLE_EXTENSION)
 
 
 static func copy_dir(from_dir: String, to_dir: String, skip_files: Array[String] = []) -> Error:
@@ -465,7 +468,76 @@ static func write_bundles(sources: Array, bundles_dir: String) -> Error:
 	DirAccess.make_dir_recursive_absolute(bundles_dir)
 	for res_dir: String in sources:
 		var name: String = bundle_path_for(res_dir).get_file()
-		var err: Error = zip_dir(res_dir, bundles_dir.path_join(name), "", TEMPLATE_MARKERS)
+		var err: Error = write_bundle(res_dir, bundles_dir.path_join(name))
 		if err != OK:
 			return err
+	return OK
+
+
+## Packs the files under `source_dir` (not SKIPPED_DIRS, not TEMPLATE_MARKERS) into one bundle file:
+## `BUNDLE_MAGIC`, then for each file its relative path (u32 length and UTF-8) and its bytes (u64
+## length and data). Read front to back in one pass (`extract_bundle`); a zip's reader looks every
+## entry up from the start of its index, which made a 14000-file template take hours on a phone.
+static func write_bundle(source_dir: String, bundle_path: String) -> Error:
+	var out: FileAccess = FileAccess.open(bundle_path, FileAccess.WRITE)
+	if out == null:
+		return FileAccess.get_open_error()
+	out.store_buffer(BUNDLE_MAGIC.to_ascii_buffer())
+	var err: Error = _bundle_add(out, source_dir, "")
+	out.close()
+	return err
+
+
+static func _bundle_add(out: FileAccess, dir_path: String, prefix: String) -> Error:
+	var dir: DirAccess = DirAccess.open(dir_path)
+	if dir == null:
+		return DirAccess.get_open_error()
+	dir.include_hidden = true
+	for file: String in dir.get_files():
+		if dir.is_link(file) or file in TEMPLATE_MARKERS:
+			continue
+		var bytes: PackedByteArray = FileAccess.get_file_as_bytes(dir_path.path_join(file))
+		if bytes.is_empty() and FileAccess.get_open_error() != OK:
+			return FileAccess.get_open_error()
+		var path: PackedByteArray = prefix.path_join(file).to_utf8_buffer() if not prefix.is_empty() else file.to_utf8_buffer()
+		out.store_32(path.size())
+		out.store_buffer(path)
+		out.store_64(bytes.size())
+		out.store_buffer(bytes)
+	for sub: String in dir.get_directories():
+		if sub in SKIPPED_DIRS or dir.is_link(sub):
+			continue
+		var err: Error = _bundle_add(out, dir_path.path_join(sub), prefix.path_join(sub) if not prefix.is_empty() else sub)
+		if err != OK:
+			return err
+	return OK
+
+
+## Writes the files of a bundle (`write_bundle`) under `target_dir`, in one pass.
+static func extract_bundle(bundle_path: String, target_dir: String) -> Error:
+	var source: FileAccess = FileAccess.open(bundle_path, FileAccess.READ)
+	if source == null:
+		return FileAccess.get_open_error()
+	if source.get_buffer(BUNDLE_MAGIC.length()).get_string_from_ascii() != BUNDLE_MAGIC:
+		source.close()
+		return ERR_FILE_UNRECOGNIZED
+	var made: Dictionary[String, bool] = {}
+	var length: int = source.get_length()
+	while source.get_position() < length:
+		var entry: String = source.get_buffer(source.get_32()).get_string_from_utf8()
+		var bytes: PackedByteArray = source.get_buffer(source.get_64())
+		if entry.is_empty() or entry.begins_with("/") or ".." in entry.split("/"):
+			continue
+		var out_path: String = target_dir.path_join(entry)
+		var folder: String = out_path.get_base_dir()
+		if not made.has(folder):
+			DirAccess.make_dir_recursive_absolute(folder)
+			made[folder] = true
+		var out: FileAccess = FileAccess.open(out_path, FileAccess.WRITE)
+		if out == null:
+			source.close()
+			return FileAccess.get_open_error()
+		out.store_buffer(bytes)
+		out.close()
+	source.close()
 	return OK

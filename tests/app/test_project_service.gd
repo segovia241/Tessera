@@ -147,9 +147,10 @@ func _test_bundles(registry: String, projects_dir: String) -> void:
 	var bundles: String = base_dir.path_join("bundles")
 	check_eq(TProjectService.write_bundles(["res://tests/fixtures/template_overlay"], bundles), OK, "bundle written")
 	var zip: String = bundles.path_join(TProjectService.bundle_path_for("res://tests/fixtures/template_overlay").get_file())
-	check(FileAccess.file_exists(zip), "bundle zip exists")
+	check(FileAccess.file_exists(zip) and zip.ends_with(TProjectService.BUNDLE_EXTENSION), "bundle file exists")
 	var out: String = base_dir.path_join("extracted")
-	check_eq(TProjectService.extract_zip(zip, out), OK, "bundle extracts")
+	check_eq(TProjectService.extract_bundle(zip, out), OK, "bundle extracts")
+	check_eq(FileAccess.get_file_as_string(out.path_join("data/sample.json")), FileAccess.get_file_as_string("res://tests/fixtures/template_overlay/data/sample.json"), "bundle keeps each file's bytes")
 	check(FileAccess.file_exists(out.path_join("data/sample.json")), "bundle keeps folders")
 
 

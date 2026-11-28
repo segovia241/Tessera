@@ -6,6 +6,7 @@ export_credentials.cfg
 
 export/
 builds/
+build/
 app/bundles/
 
 addons/webrtc_native/
