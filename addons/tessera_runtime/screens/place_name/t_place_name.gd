@@ -57,9 +57,12 @@ static func hold(owner: Object) -> void:
 		_holds.append(id)
 
 
+## Lets the requests wait no more for `owner`. The banner shows on the next idle moment, never inside
+## the call: owners release from tree notifications (the warp fade's `tree_exiting`), when the root
+## refuses new children.
 static func release(owner: Object) -> void:
 	_holds.erase(owner.get_instance_id())
-	_flush()
+	_flush.call_deferred()
 
 
 static func is_held() -> bool:
@@ -106,7 +109,7 @@ static func _flush() -> void:
 
 
 static func _ensure_popup(scene: String) -> TPlaceNamePopup:
-	if is_instance_valid(_popup) and _popup_scene == scene:
+	if is_instance_valid(_popup) and _popup_scene == scene and _popup.is_inside_tree():
 		return _popup
 	if is_instance_valid(_popup):
 		_popup.queue_free()

@@ -126,6 +126,7 @@ func _test_hold_and_travel() -> void:
 	await _enter(_make_map(&"PLACE_E"))
 	check(TPlaceName.has_pending() and _shown_text() == "", "while something holds the banner the name waits")
 	TPlaceName.release(owner)
+	await process_frame
 	check_eq(_shown_text(), "PLACE_E", "and shows when it is released")
 	TPlaceName.popup().hide_now()
 	TMapTravel.change_scenes = false
@@ -137,6 +138,7 @@ func _test_hold_and_travel() -> void:
 		await process_frame
 	await process_frame
 	check_eq(_shown_text(), "PLACE_F", "then the name shows")
+	check(TPlaceName.popup() != null and TPlaceName.popup().is_inside_tree(), "the banner made as the fade ends is on screen (in the tree)")
 	TMapTravel.change_scenes = true
 	TPlaceName.popup().hide_now()
 
