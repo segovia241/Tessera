@@ -22,7 +22,8 @@ class Events:
 	extends RefCounted
 	signal map_entered(map: TesseraMap, entry: int)
 
-const FADE_SECONDS: float = 0.25
+## pokeemerald's warp fade (`FadeScreen(FADE_TO_BLACK, 0)`): 16 levels, 2 a frame, 8 frames each way.
+const FADE_SECONDS: float = 8.0 / 60.0
 const LAYER: int = 100
 
 static var arrival: Dictionary = {}

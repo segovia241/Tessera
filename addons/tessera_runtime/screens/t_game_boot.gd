@@ -38,6 +38,7 @@ static func ensure() -> void:
 			continue
 		script.call(&"boot")
 		_booted.append(path)
+	TGameScreens.warm()
 
 
 ## The boot scripts that ran, in order.

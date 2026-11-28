@@ -24,6 +24,10 @@ static var _host: TesseraScreenHost = null
 static var _locked: Array[TPlayerController] = []
 static var _events: Events = Events.new()
 static var _closed_frame: int = -100
+## Scenes of the screens kept loaded once used or warmed, so opening one again only instances it
+## (a freed screen would otherwise drop its scene and the next open reads it from disk again).
+static var _scenes: Dictionary[String, PackedScene] = {}
+static var _warming: Dictionary[String, bool] = {}
 
 
 static func events() -> Events:
@@ -53,6 +57,43 @@ static func scene_path(id: StringName) -> String:
 	if not override.is_empty():
 		return override
 	return _defaults.get(id, "")
+
+
+## The scene at `path`, loaded once and kept.
+static func scene_of(path: String) -> PackedScene:
+	if _scenes.has(path):
+		return _scenes[path]
+	var packed: PackedScene = load(path) as PackedScene
+	if packed != null:
+		_scenes[path] = packed
+	return packed
+
+
+## Loads the scenes of every registered screen ahead, one a frame on the main thread (as
+## pokeemerald spreads its work in one-step-a-frame tasks), so a screen's first opening finds its
+## scene in memory. `TGameBoot` calls it after the boot.
+static func warm() -> void:
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	if tree == null:
+		return
+	for id: StringName in _defaults:
+		var path: String = scene_path(id)
+		if not path.is_empty() and not _scenes.has(path):
+			_warming[path] = true
+	if not _warming.is_empty() and not tree.process_frame.is_connected(_warm_step):
+		tree.process_frame.connect(_warm_step)
+
+
+static func _warm_step() -> void:
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	if _warming.is_empty():
+		if tree != null and tree.process_frame.is_connected(_warm_step):
+			tree.process_frame.disconnect(_warm_step)
+		return
+	var path: String = _warming.keys()[0]
+	_warming.erase(path)
+	if ResourceLoader.exists(path):
+		scene_of(path)
 
 
 static func stack() -> Array[TGameScreen]:
@@ -95,7 +136,7 @@ static func open(tree: SceneTree, id: StringName, screen_args: Dictionary = {}) 
 	if path.is_empty() or not ResourceLoader.exists(path):
 		push_warning("TGameScreens: no scene for screen '%s'" % id)
 		return null
-	var packed: PackedScene = load(path) as PackedScene
+	var packed: PackedScene = scene_of(path)
 	var screen: TGameScreen = packed.instantiate() as TGameScreen if packed != null else null
 	if screen == null:
 		push_warning("TGameScreens: the root of %s is not a TGameScreen" % path)

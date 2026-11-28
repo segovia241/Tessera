@@ -7,6 +7,10 @@ const TABLES: Array[String] = ["types", "natures", "abilities", "items", "condit
 static var root: String = DEX_DIR
 
 static var _ids: Dictionary = {}
+## Entries already looked up, by root, table and key as given (null for a key with no entry): like
+## pokeemerald's static tables, a second look is a dictionary read, not a trip to the file system.
+static var _entries: Dictionary = {}
+static var _entries_root: String = ""
 
 
 static func get_species(key: Variant) -> BattleSpecies:
@@ -85,6 +89,28 @@ static func clear_cache() -> void:
 
 
 static func _fetch(table_name: String, key: Variant) -> BattleDexEntry:
+	if _entries_root != root:
+		_entries.clear()
+		_entries_root = root
+	var table: Dictionary = _entries.get(table_name, {})
+	if table.is_empty():
+		_entries[table_name] = table
+	if key is String or key is StringName:
+		if table.has(key):
+			return table[key]
+		var found: BattleDexEntry = _load_entry(table_name, key)
+		table[key] = found
+		return found
+	return _load_entry(table_name, key)
+
+
+## Drops the entries looked up so far (after the dex files changed).
+static func forget() -> void:
+	_entries.clear()
+	_ids.clear()
+
+
+static func _load_entry(table_name: String, key: Variant) -> BattleDexEntry:
 	var id: String = BattleUtils.to_id(key)
 	if id.is_empty():
 		return null

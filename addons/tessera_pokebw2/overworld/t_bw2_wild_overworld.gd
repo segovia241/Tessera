@@ -143,7 +143,35 @@ static func of(target: TesseraMap) -> TBw2WildOverworld:
 
 
 func _physics_process(_delta: float) -> void:
+	_warm_step()
 	tick()
+
+
+var _warm: PackedStringArray = PackedStringArray()
+var _warm_started: bool = false
+
+
+## Readies the species of the map's table ahead, one a tick (their data and overworld sheets come
+## from disk the first time): a Pokémon coming out then costs no load, as pokeemerald's species
+## tables are always in memory.
+func _warm_step() -> void:
+	if not _warm_started:
+		_warm_started = true
+		var table: TBw2EncounterTable = TBw2Encounters.table_for(map)
+		if table != null:
+			for kind: StringName in TBw2EncounterTable.KINDS:
+				for slot: TBw2EncounterSlot in table.slots(kind):
+					if slot != null and not slot.species.is_empty() and not _warm.has(slot.species):
+						_warm.append(slot.species)
+	if _warm.is_empty():
+		return
+	var species: String = _warm[_warm.size() - 1]
+	_warm.remove_at(_warm.size() - 1)
+	var sample: TPokemon = TPokemon.new()
+	sample.species = species
+	if BattleDex.get_species(species) != null:
+		TBw2OverworldArt.texture(sample, TBw2OverworldArt.State.WALK)
+		TBw2WildProfile.locomotion(species, false)
 
 
 ## One tick: Pokémon that went too far or stayed too long go, and every `SPAWN_TICKS` one may come.

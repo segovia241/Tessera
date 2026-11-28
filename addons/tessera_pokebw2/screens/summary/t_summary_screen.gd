@@ -254,7 +254,6 @@ func _build_pages() -> void:
 		if page == null or page_holder == null:
 			continue
 		page.visible = false
-		page_holder.add_child(page)
 		page.action_done.connect(_on_page_action.bind(page))
 		live_pages.append(page)
 	if markings != null:
@@ -268,6 +267,13 @@ func _build_pages() -> void:
 		tabs.add_child(tab)
 		tab.pressed.connect(change_page.bind(i))
 		page_tabs.append(tab)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE:
+		for page: TSummaryPage in live_pages:
+			if is_instance_valid(page) and page.get_parent() == null:
+				page.free()
 
 
 func _connect_buttons() -> void:
@@ -285,7 +291,12 @@ func _connect_buttons() -> void:
 		close_button.pressed.connect(TGameScreens.close_all)
 
 
+## The pages are made when the screen opens but join it the first time they show (their rows are
+## built then), as B2W2 and Emerald load only the page on screen: opening costs one page.
 func _show_page() -> void:
+	var shown: TSummaryPage = current_page()
+	if shown != null and shown.get_parent() == null and page_holder != null:
+		page_holder.add_child(shown)
 	for i: int in live_pages.size():
 		live_pages[i].visible = i == page_index
 	for i: int in page_tabs.size():

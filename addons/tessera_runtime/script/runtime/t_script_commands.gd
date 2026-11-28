@@ -14,7 +14,8 @@ const CAMERA_ID: int = 127
 const MULTI_B_PRESSED: int = 127
 const SIGN_STYLE: StringName = &"sign"
 const CONDITIONS: Dictionary[String, int] = {"lt": 0, "eq": 1, "gt": 2, "le": 3, "ge": 4, "ne": 5}
-const FADE_SECONDS: float = 0.3
+## pokeemerald's FadeScreen(mode, 0): 16 levels, 2 a frame.
+const FADE_SECONDS: float = 8.0 / 60.0
 const CONSTANTS: Dictionary[String, int] = {
 	"SPEED_NORMAL": 0, "SPEED_SLOW": 1, "SPEED_FAST": 2, "SPEED_FASTER": 3,
 	"AXIS_X_FIRST": 0, "AXIS_Y_FIRST": 1,
@@ -680,6 +681,14 @@ static func _waitfanfare(ctx: TScriptContext, _a: PackedStringArray) -> Variant:
 	return func() -> bool: return not runner.fanfare_playing()
 
 
+## How long `fadescreenspeed` takes, as pokeemerald's BeginNormalPaletteFade: a speed of 0 or more
+## waits that many frames between the 8 steps; a negative one takes bigger steps (2 - speed levels).
+static func fade_seconds(speed: int) -> float:
+	if speed < 0:
+		return ceilf(16.0 / float(2 - speed)) / 60.0
+	return 8.0 * float(speed + 1) / 60.0
+
+
 static func _fadescreen(ctx: TScriptContext, a: PackedStringArray, with_speed: bool) -> Variant:
 	if ctx.immediate or ctx.runner == null:
 		return null
@@ -687,7 +696,7 @@ static func _fadescreen(ctx: TScriptContext, a: PackedStringArray, with_speed: b
 	var speed: int = TScript.value(arg(a, 1, "0")) if with_speed else 0
 	var color: Color = Color.WHITE if mode >= 2 else Color.BLACK
 	var covered: bool = mode == 1 or mode == 3
-	return wait_tween(ctx.runner.fade_screen(color, covered, FADE_SECONDS / maxf(1.0, float(speed))))
+	return wait_tween(ctx.runner.fade_screen(color, covered, fade_seconds(speed)))
 
 
 static func _warp(ctx: TScriptContext, a: PackedStringArray, silent: bool) -> Variant:
