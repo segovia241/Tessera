@@ -174,12 +174,18 @@ func _test_talk() -> void:
 	map.world.face(player.actor, TDir.LEFT)
 	map.world.interact(player.actor)
 	_tick(1)
-	check(scripts.is_running(), "talking to it shows its message")
-	for i: int in 30:
-		TGameScreens.close_all()
+	check(scripts.is_running(), "talking to it runs its talk (HGSS: cry, balloon, message)")
+	var balloon_seen: bool = false
+	for i: int in 240:
+		balloon_seen = balloon_seen or pikachu.get_children().any(func(n: Node) -> bool: return n is TBw2WildEmote)
+		if TMessage.is_open():
+			TMessage.close()
 		_tick(1)
 		await process_frame
-	check(not scripts.is_running(), "and the message ends")
+		if not scripts.is_running():
+			break
+	check(balloon_seen, "a balloon shows over it")
+	check(not scripts.is_running(), "and the talk ends")
 	map.world.face(player.actor, TDir.RIGHT)
 
 

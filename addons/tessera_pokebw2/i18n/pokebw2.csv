@@ -684,3 +684,14 @@ CENTER_PC_BOOT,{PLAYER} booted up the PC.,{PLAYER} encendió el PC.
 CENTER_PC_OPENED,Accessed someone's PC. Pokémon Storage System was opened.,Has accedido al PC de alguien. Se ha abierto el Sistema de Almacenamiento de Pokémon.
 BOX_YES,Yes,Sí
 BOX_NO,No,No
+FOLLOWER_POISONED,{name} is shivering with the effects of being poisoned.,{name} tiembla por los efectos del veneno.
+FOLLOWER_BURNED,{name}'s burn looks painful!,¡La quemadura de {name} parece dolorosa!
+FOLLOWER_PARALYZED,{name} is having a hard time moving.,A {name} le cuesta moverse.
+FOLLOWER_FROZEN,{name} is frozen stiff!,¡{name} está congelado!
+FOLLOWER_ASLEEP,{name} is dozing off...,{name} está dando cabezadas...
+FOLLOWER_TIRED,{name} seems tired.,{name} parece cansado.
+FOLLOWER_LOVE,{name} is cuddling up to you!,¡{name} se acurruca junto a ti!
+FOLLOWER_HAPPY,{name} is happy!,¡{name} está muy contento!
+FOLLOWER_HUMMING,{name} is humming a tune.,{name} tararea una melodía.
+FOLLOWER_FINE,{name} is looking at you.,{name} te está mirando.
+FOLLOWER_UNFRIENDLY,{name} doesn't seem to want to look at you.,{name} no parece querer mirarte.

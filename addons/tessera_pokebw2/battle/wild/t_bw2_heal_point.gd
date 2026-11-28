@@ -28,6 +28,9 @@ static func heal_player_party(ctx: TScriptContext) -> Variant:
 	TParty.current().heal_all()
 	if ctx != null:
 		set_here(ctx.map, ctx.player())
+		var line: TFollowers = TFollowers.of(ctx.map)
+		if line != null:
+			line.come_out()
 	return null
 
 

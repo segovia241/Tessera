@@ -3,7 +3,9 @@ extends RefCounted
 ## Script commands of Pokémon Centers and battles' outcomes:
 ## - `dofieldeffect(FLDEFF_POKECENTER_HEAL)`: the map's `TBw2HealMachine` heals (balls for the party,
 ##   the jingle, the `TBw2HealMonitor` showing the party); `waitfieldeffect(FLDEFF_POKECENTER_HEAL)`
-##   waits for it. Other field effects do nothing.
+##   waits for it. The party is handed over: the Pokémon that follow the player go in
+##   (`TFollowers.withdraw`) until `special(HealPlayerParty)` gives them back. Other field effects
+##   do nothing.
 ## - `battlecanlose`: the next battle may be lost without blacking out (`TBw2WildBattle.next_can_lose`).
 ## The nurse's script (the template's `pokemon_center_nurse`) heals with `special(HealPlayerParty)`,
 ## which also makes the center the respawn point.
@@ -29,6 +31,9 @@ static func machine(map: TesseraMap) -> TBw2HealMachine:
 static func do_field_effect(ctx: TScriptContext, a: PackedStringArray) -> Variant:
 	if int(TScript.value(TScriptCommands.arg(a, 0))) != FLDEFF_POKECENTER_HEAL:
 		return null
+	var line: TFollowers = TFollowers.of(ctx.map)
+	if line != null:
+		line.withdraw()
 	var found: TBw2HealMachine = machine(ctx.map)
 	if found == null:
 		return null

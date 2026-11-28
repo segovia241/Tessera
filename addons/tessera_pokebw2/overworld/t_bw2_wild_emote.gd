@@ -61,9 +61,30 @@ static func show_balloon(node: TesseraActor, index: int) -> TBw2WildEmote:
 	var emote: TBw2WildEmote = make(Kind.NOTICE)
 	emote.balloon = clampi(index, 0, SMALL_EXCLAIM)
 	node.add_child(emote)
-	var height: float = node.sheet.get_height() / 4.0 if node.sheet != null else 32.0
-	emote.position = Vector2(0, -height * 0.8)
+	emote.position = Vector2(0, -content_height(node.sheet) - 1.0)
 	return emote
+
+
+static var _heights: Dictionary[Texture2D, float] = {}
+
+
+## How tall the drawing of a character sheet's first frame is, from its feet (its frames are drawn
+## standing on the cell): the balloon goes just over it, whatever the frame's size.
+static func content_height(sheet: Texture2D) -> float:
+	if sheet == null:
+		return 24.0
+	if _heights.has(sheet):
+		return _heights[sheet]
+	var rows: int = TesseraActor.sheet_rows(sheet)
+	var frame: Vector2i = Vector2i(sheet.get_width() / TesseraActor.SHEET_COLUMNS, sheet.get_height() / rows)
+	var image: Image = sheet.get_image()
+	var height: float = float(frame.y) * 0.8
+	if image != null:
+		var used: Rect2i = image.get_region(Rect2i(Vector2i.ZERO, frame)).get_used_rect()
+		if used.size.y > 0:
+			height = float(frame.y - used.position.y)
+	_heights[sheet] = height
+	return height
 
 
 static func make(p_kind: Kind) -> TBw2WildEmote:

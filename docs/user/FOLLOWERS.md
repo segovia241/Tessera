@@ -18,7 +18,17 @@ The order is player → companion → first Pokémon → second Pokémon…
 - While you surf they hide; when you land they come out beside you, on land.
 - When you walk into a connected map they keep their places. After a door or a warp they appear
   behind you.
-- Talk to a Pokémon: "Pikachu seems happy to be with you." Talk to the companion: its own script.
+- Talk to a Pokémon, as in HeartGold and SoulSilver: it turns to you, cries, shows a balloon of how
+  it is and says it. Poisoned (poison balloon), burned, paralysed or frozen (worried), asleep or with
+  a third of its HP or less ("…"); else by friendship: very high, a heart and a hop; high, happy
+  (and a hop) or humming a tune; low, annoyed; otherwise it smiles at you. Talk to the companion:
+  its own script.
+- At a Pokémon Center, when the nurse takes the party the Pokémon that follow go in; they come out
+  behind you when she gives it back, with the party as it is then (a fainted first Pokémon follows
+  again once healed).
+- A follower's `Spec.script_label` runs a script when you talk to it (the party's run
+  `res://addons/tessera_pokebw2/followers/follower.pks:FollowerTalk`, with `followertalk`);
+  `TFollowers.withdraw()` and `come_out()` take the line in and bring it out.
 - In multiplayer every player sees the other players' followers behind them.
 
 ## How many Pokémon

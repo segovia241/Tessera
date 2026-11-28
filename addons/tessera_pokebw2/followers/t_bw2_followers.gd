@@ -5,7 +5,7 @@ extends RefCounted
 ## `COUNT` (0 to 6, in the options screen and the debug menu). They are a source of `TFollowers`,
 ## after the companion, and use their species' overworld sheet (female and shiny when there is
 ## one, else the nearest; a form without a sheet uses its base species). Maps whose
-## `TBw2MapProperties.party_followers` is off show none. Talking to one shows `MESSAGE_KEY`.
+## `TBw2MapProperties.party_followers` is off show none. Talking to one runs `TBw2FollowerTalk`.
 
 const COUNT: StringName = &"pokebw2/followers"
 const DEFAULT_COUNT: int = 1
@@ -127,6 +127,7 @@ static func specs(map: TesseraMap) -> Array:
 		spec.sheet_path = path
 		spec.flags = TFollowers.FLAG_STRIP | TFollowers.FLAG_IDLE
 		spec.message = message_for(pokemon)
+		spec.script_label = TBw2FollowerTalk.SCRIPT
 		spec.node_name = "FollowerPokemon"
 		out.append(spec)
 	return out

@@ -44,6 +44,8 @@ class Spec:
 	var sheet: Texture2D = null
 	## What the follower says when the player talks to it (a text or a translation key).
 	var message: String = ""
+	## A script label run when the player talks to it instead of `message` ("res://file.pks:Label").
+	var script_label: String = ""
 	var node_name: String = "Follower"
 	var idle_animation: bool = false
 
@@ -55,6 +57,8 @@ static var _sheets: Dictionary[String, Texture2D] = {}
 
 var map: TesseraMap = null
 var head: TesseraActor = null
+## Taken in by `withdraw` (hidden, not following) until `come_out`.
+var withdrawn: bool = false
 var remote_peer: int = 0
 var remote_looks: Array[Dictionary] = []
 var npc: TesseraActor = null
@@ -317,7 +321,7 @@ func refresh(entry: int = -1) -> void:
 				break
 		if reuse != null:
 			old.erase(reuse)
-			_set_message(reuse, spec.message)
+			_set_message(reuse, spec.message, spec.script_label)
 			extras.append(reuse)
 		else:
 			reuse = _make(spec)
@@ -336,6 +340,34 @@ func refresh(entry: int = -1) -> void:
 
 
 ## Puts the whole line behind the player again.
+## Takes the line in, as when the player hands the party over at a Pokémon Center: every follower
+## is hidden on its leader's cell and stops following, until `come_out`. A refresh meanwhile (the
+## party healed) keeps them in.
+func withdraw() -> void:
+	withdrawn = true
+	for node: TesseraActor in chain():
+		var follow: TFollow = follow_of(node)
+		if follow == null:
+			continue
+		follow.suspended = true
+		follow.hidden = true
+		map.world.place_actor(node.actor, head.actor.cell, head.actor.facing)
+	_sync_visibility()
+
+
+## Brings a withdrawn line out again behind the player (with the followers it has now).
+func come_out() -> void:
+	if not withdrawn:
+		return
+	withdrawn = false
+	for node: TesseraActor in chain():
+		var follow: TFollow = follow_of(node)
+		if follow != null:
+			follow.suspended = _surfing
+	if not _surfing:
+		place_all()
+
+
 func place_all() -> void:
 	for node: TesseraActor in chain():
 		place_behind(node)
@@ -442,7 +474,7 @@ func update() -> void:
 			follow.hidden = true
 			if surfing:
 				map.world.place_actor(node.actor, head.actor.cell, head.actor.facing)
-		if not surfing:
+		if not surfing and not withdrawn:
 			place_all()
 	_sync_visibility()
 
@@ -474,7 +506,7 @@ func _relink() -> void:
 		_keep.erase(node)
 		if place:
 			place_behind(node)
-		if _surfing:
+		if _surfing or withdrawn:
 			follow.suspended = true
 			follow.hidden = true
 			map.world.place_actor(node.actor, head.actor.cell, head.actor.facing)
@@ -513,6 +545,7 @@ func _make(spec: Spec) -> TesseraActor:
 	var event: TesseraEvent = TesseraEvent.new()
 	event.name = EVENT_NAME
 	event.message = spec.message
+	event.script_label = spec.script_label
 	node.add_child(event)
 	_add_to_map(node)
 	_keys[node] = spec.key
@@ -541,10 +574,16 @@ func _drop(node: TesseraActor) -> void:
 		node.queue_free()
 
 
-func _set_message(node: TesseraActor, message: String) -> void:
+func _set_message(node: TesseraActor, message: String, script_label: String = "") -> void:
 	var event: TesseraEvent = _event_of(node)
 	if event != null:
 		event.message = message
+		event.script_label = script_label
+
+
+## What a follower stands for (its spec's `key`: for the party's, the TPokemon), or null.
+func key_of(node: TesseraActor) -> Variant:
+	return _keys.get(node)
 
 
 func _event_of(node: TesseraActor) -> TesseraEvent:
