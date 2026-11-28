@@ -76,7 +76,7 @@ static func content_height(sheet: Texture2D) -> float:
 	if _heights.has(sheet):
 		return _heights[sheet]
 	var rows: int = TesseraActor.sheet_rows(sheet)
-	var frame: Vector2i = Vector2i(sheet.get_width() / TesseraActor.SHEET_COLUMNS, sheet.get_height() / rows)
+	var frame: Vector2i = Vector2i(sheet.get_size()) / Vector2i(TesseraActor.SHEET_COLUMNS, rows)
 	var image: Image = sheet.get_image()
 	var height: float = float(frame.y) * 0.8
 	if image != null:
