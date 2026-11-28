@@ -424,7 +424,7 @@ func _test_cancel_reject_run() -> void:
 	check(scene.message_box.text().contains("test reason"), "reject: reason shown")
 	scene.command_menu.run_button.pressed.emit()
 	check(scene.command_menu.is_run_armed() and not rig.client.forfeited, "run: first press asks")
-	check_eq(scene.command_menu.run_button.text, "BATTLE_COMMAND_RUN_CONFIRM", "run: confirm text")
+	check_eq(TBattleCommandMenu.caption(scene.command_menu.run_button).text, "BATTLE_COMMAND_RUN_CONFIRM", "run: confirm text")
 	scene.command_menu.run_button.pressed.emit()
 	check(rig.client.forfeited, "run: forfeit sent")
 	await _free(rig)
@@ -454,10 +454,14 @@ func _test_pointer_and_pad() -> void:
 	await process_frame
 	check(scene.command_menu.visible, "pad: B goes back")
 	check(rig.viewport.gui_get_focus_owner() == fight, "pad: Fight focused")
-	rig.viewport.push_input(_action(&"pad_dpad_down"))
+	rig.viewport.push_input(_action(&"pad_dpad_right"))
 	await process_frame
 	await process_frame
-	check(rig.viewport.gui_get_focus_owner() == scene.command_menu.party_button, "pad: down moves focus to Pokémon")
+	check(rig.viewport.gui_get_focus_owner() == scene.command_menu.bag_button, "pad: right moves along the row to Bag")
+	rig.viewport.push_input(_action(&"pad_dpad_right"))
+	await process_frame
+	await process_frame
+	check(rig.viewport.gui_get_focus_owner() == scene.command_menu.party_button, "pad: and on to Pokémon")
 	rig.viewport.push_input(_action(&"pad_a"))
 	await process_frame
 	check(scene.party_menu.visible, "pad: A presses the focused button")

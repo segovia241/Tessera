@@ -5,72 +5,118 @@
 
 [node name="CommandMenu" type="Control" node_paths=PackedStringArray("fight_button", "bag_button", "party_button", "run_button", "back_button")]
 layout_mode = 3
-anchors_preset = 3
-anchor_left = 1.0
+anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -292.0
-offset_top = -80.0
-offset_right = -12.0
-offset_bottom = -12.0
-grow_horizontal = 0
+offset_top = -60.0
+offset_bottom = -10.0
+grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
 theme = ExtResource("2_battle_the")
 script = ExtResource("1_t_battle_c")
-fight_button = NodePath("Grid/Fight")
-bag_button = NodePath("Grid/Bag")
-party_button = NodePath("Grid/Pokemon")
-run_button = NodePath("Grid/Run")
-back_button = NodePath("Back")
+fight_button = NodePath("Row/Fight")
+bag_button = NodePath("Row/Bag")
+party_button = NodePath("Row/Pokemon")
+run_button = NodePath("Row/Run")
+back_button = NodePath("Row/Back")
 
-[node name="Grid" type="GridContainer" parent="."]
-layout_mode = 3
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_constants/h_separation = 6
-theme_override_constants/v_separation = 6
-columns = 2
+theme_override_constants/separation = 8
+alignment = 1
 
-[node name="Fight" type="Button" parent="Grid"]
+[node name="Fight" type="Button" parent="Row"]
+custom_minimum_size = Vector2(112, 48)
 layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
+size_flags_horizontal = 4
+size_flags_vertical = 4
 theme_type_variation = &"BattleCommandFight"
-text = "BATTLE_COMMAND_FIGHT"
 
-[node name="Bag" type="Button" parent="Grid"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme_type_variation = &"BattleCommandBag"
-text = "BATTLE_COMMAND_BAG"
-
-[node name="Pokemon" type="Button" parent="Grid"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme_type_variation = &"BattleCommandParty"
-text = "BATTLE_COMMAND_POKEMON"
-
-[node name="Run" type="Button" parent="Grid"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme_type_variation = &"BattleCommandRun"
-text = "BATTLE_COMMAND_RUN"
-
-[node name="Back" type="Button" parent="."]
-visible = false
+[node name="Caption" type="Label" parent="Row/Fight"]
 layout_mode = 0
-offset_left = -62.0
-offset_top = 34.0
-offset_right = -6.0
-offset_bottom = 68.0
+offset_right = 224.0
+offset_bottom = 96.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_type_variation = &"BattleCommandCaption"
+theme_override_colors/font_color = Color(1, 0.125, 0.094, 1)
+text = "BATTLE_COMMAND_FIGHT"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Bag" type="Button" parent="Row"]
+custom_minimum_size = Vector2(112, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_type_variation = &"BattleCommandBag"
+
+[node name="Caption" type="Label" parent="Row/Bag"]
+layout_mode = 0
+offset_right = 224.0
+offset_bottom = 96.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_type_variation = &"BattleCommandCaption"
+theme_override_colors/font_color = Color(1, 0.804, 0.161, 1)
+text = "BATTLE_COMMAND_BAG"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Pokemon" type="Button" parent="Row"]
+custom_minimum_size = Vector2(112, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_type_variation = &"BattleCommandParty"
+
+[node name="Caption" type="Label" parent="Row/Pokemon"]
+layout_mode = 0
+offset_right = 224.0
+offset_bottom = 96.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_type_variation = &"BattleCommandCaption"
+theme_override_colors/font_color = Color(0.451, 0.871, 0.192, 1)
+text = "BATTLE_COMMAND_POKEMON"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Run" type="Button" parent="Row"]
+custom_minimum_size = Vector2(112, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_type_variation = &"BattleCommandRun"
+
+[node name="Caption" type="Label" parent="Row/Run"]
+layout_mode = 0
+offset_right = 224.0
+offset_bottom = 96.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_type_variation = &"BattleCommandCaption"
+theme_override_colors/font_color = Color(0.125, 0.643, 1, 1)
+text = "BATTLE_COMMAND_RUN"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Back" type="Button" parent="Row"]
+visible = false
+custom_minimum_size = Vector2(56, 34)
+layout_mode = 2
+size_flags_vertical = 4
 theme_type_variation = &"BattleSmallButton"
 text = "BATTLE_BACK"

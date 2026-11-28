@@ -1,7 +1,7 @@
 class_name TBattleMessageBox
 extends PanelContainer
-## The battle's message line. `menu_space` is an empty node that keeps text clear of the command
-## menu while it is open. A message is typed out at the player's text speed, as pokebw2's battle
+## The battle's message line. `menu_space` is an empty node under the text that keeps it clear of
+## the command row while that is open. A message is typed out at the player's text speed, as pokebw2's battle
 ## text is; A, B or a tap finishes it at once. A tap or click on a typed message emits `advanced`
 ## (the presenter uses it to skip a wait).
 

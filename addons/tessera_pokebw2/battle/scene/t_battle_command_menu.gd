@@ -1,14 +1,17 @@
 class_name TBattleCommandMenu
 extends Control
-## Fight / Bag / Pokémon / Run. Run asks once more before forfeiting (its text turns into
-## `run_confirm_text`). `back_button` shows when the player can go back to the previous Pokémon's
-## choice (doubles).
+## Fight / Bag / Pokémon / Run, one row of Black 2 / White 2's command plates. Each button's label is
+## its child Label `Caption` (the game's font at its native size), greyed with the button. Run asks
+## once more before forfeiting (its caption turns into `run_confirm_text`). `back_button` shows when
+## the player can go back to the previous Pokémon's choice (doubles).
 
 signal fight_pressed
 signal bag_pressed
 signal party_pressed
 signal run_pressed
 signal back_pressed
+
+const DISABLED_CAPTION: Color = Color(0.55, 0.55, 0.55, 1.0)
 
 @export var fight_button: Button
 @export var bag_button: Button
@@ -40,6 +43,10 @@ func open(can_switch: bool, can_run: bool, can_back: bool, allow_bag: bool) -> v
 		run_button.disabled = not can_run
 	if bag_button != null:
 		bag_button.disabled = not allow_bag
+	for button: Button in [fight_button, bag_button, party_button, run_button]:
+		var label: Label = caption(button)
+		if label != null:
+			label.modulate = DISABLED_CAPTION if button.disabled else Color.WHITE
 	if back_button != null:
 		back_button.visible = can_back
 	if fight_button != null:
@@ -58,7 +65,7 @@ func is_run_armed() -> bool:
 func _on_run() -> void:
 	if confirm_run and not _run_armed:
 		_run_armed = true
-		run_button.text = run_confirm_text
+		_set_caption(run_button, run_confirm_text)
 		return
 	_disarm()
 	run_pressed.emit()
@@ -67,9 +74,22 @@ func _on_run() -> void:
 func _disarm() -> void:
 	_run_armed = false
 	if run_button != null:
-		run_button.text = run_text
+		_set_caption(run_button, run_text)
 
 
 func _connect(button: Button, callable: Callable) -> void:
 	if button != null:
 		button.pressed.connect(callable)
+
+
+## The label written on `button` (its child `Caption`), or null.
+static func caption(button: Button) -> Label:
+	return button.get_node_or_null(^"Caption") as Label if button != null else null
+
+
+func _set_caption(button: Button, text: String) -> void:
+	var label: Label = caption(button)
+	if label != null:
+		label.text = text
+	elif button != null:
+		button.text = text

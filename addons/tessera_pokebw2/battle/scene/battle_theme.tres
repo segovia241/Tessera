@@ -1,5 +1,23 @@
 [gd_resource type="Theme" format=3]
 
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/command_fight_normal.png" id="cmd_fight_normal"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/command_fight_lit.png" id="cmd_fight_lit"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/command_fight_pressed.png" id="cmd_fight_pressed"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/command_fight_disabled.png" id="cmd_fight_disabled"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/command_bag_normal.png" id="cmd_bag_normal"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/command_bag_lit.png" id="cmd_bag_lit"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/command_bag_pressed.png" id="cmd_bag_pressed"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/command_bag_disabled.png" id="cmd_bag_disabled"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/command_party_normal.png" id="cmd_party_normal"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/command_party_lit.png" id="cmd_party_lit"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/command_party_pressed.png" id="cmd_party_pressed"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/command_party_disabled.png" id="cmd_party_disabled"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/command_run_normal.png" id="cmd_run_normal"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/command_run_lit.png" id="cmd_run_lit"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/command_run_pressed.png" id="cmd_run_pressed"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/command_run_disabled.png" id="cmd_run_disabled"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="power_clear"]
+
 [sub_resource type="StyleBoxFlat" id="hp_box"]
 content_margin_left = 8.0
 content_margin_top = 4.0
@@ -199,261 +217,53 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[sub_resource type="StyleBoxFlat" id="fight_normal"]
-content_margin_left = 8.0
-content_margin_top = 4.0
-content_margin_right = 8.0
-content_margin_bottom = 4.0
-bg_color = Color(0.72, 0.23, 0.22, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.45, 0.13, 0.12, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+[sub_resource type="StyleBoxTexture" id="fight_normal"]
+texture = ExtResource("cmd_fight_normal")
 
-[sub_resource type="StyleBoxFlat" id="fight_hover"]
-content_margin_left = 8.0
-content_margin_top = 4.0
-content_margin_right = 8.0
-content_margin_bottom = 4.0
-bg_color = Color(0.8, 0.29, 0.27, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.45, 0.13, 0.12, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+[sub_resource type="StyleBoxTexture" id="fight_hover"]
+texture = ExtResource("cmd_fight_lit")
 
-[sub_resource type="StyleBoxFlat" id="fight_pressed"]
-content_margin_left = 8.0
-content_margin_top = 4.0
-content_margin_right = 8.0
-content_margin_bottom = 4.0
-bg_color = Color(0.6, 0.18, 0.17, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 0.82, 0.3, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+[sub_resource type="StyleBoxTexture" id="fight_pressed"]
+texture = ExtResource("cmd_fight_pressed")
 
-[sub_resource type="StyleBoxFlat" id="fight_disabled"]
-content_margin_left = 8.0
-content_margin_top = 4.0
-content_margin_right = 8.0
-content_margin_bottom = 4.0
-bg_color = Color(0.3, 0.2, 0.2, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.25, 0.27, 0.31, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+[sub_resource type="StyleBoxTexture" id="fight_disabled"]
+texture = ExtResource("cmd_fight_disabled")
 
-[sub_resource type="StyleBoxFlat" id="bag_normal"]
-content_margin_left = 8.0
-content_margin_top = 4.0
-content_margin_right = 8.0
-content_margin_bottom = 4.0
-bg_color = Color(0.78, 0.55, 0.16, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.5, 0.34, 0.08, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+[sub_resource type="StyleBoxTexture" id="bag_normal"]
+texture = ExtResource("cmd_bag_normal")
 
-[sub_resource type="StyleBoxFlat" id="bag_hover"]
-content_margin_left = 8.0
-content_margin_top = 4.0
-content_margin_right = 8.0
-content_margin_bottom = 4.0
-bg_color = Color(0.85, 0.62, 0.22, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.5, 0.34, 0.08, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+[sub_resource type="StyleBoxTexture" id="bag_hover"]
+texture = ExtResource("cmd_bag_lit")
 
-[sub_resource type="StyleBoxFlat" id="bag_pressed"]
-content_margin_left = 8.0
-content_margin_top = 4.0
-content_margin_right = 8.0
-content_margin_bottom = 4.0
-bg_color = Color(0.66, 0.46, 0.12, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 0.82, 0.3, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+[sub_resource type="StyleBoxTexture" id="bag_pressed"]
+texture = ExtResource("cmd_bag_pressed")
 
-[sub_resource type="StyleBoxFlat" id="bag_disabled"]
-content_margin_left = 8.0
-content_margin_top = 4.0
-content_margin_right = 8.0
-content_margin_bottom = 4.0
-bg_color = Color(0.3, 0.27, 0.2, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.25, 0.27, 0.31, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+[sub_resource type="StyleBoxTexture" id="bag_disabled"]
+texture = ExtResource("cmd_bag_disabled")
 
-[sub_resource type="StyleBoxFlat" id="party_normal"]
-content_margin_left = 8.0
-content_margin_top = 4.0
-content_margin_right = 8.0
-content_margin_bottom = 4.0
-bg_color = Color(0.24, 0.6, 0.33, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.13, 0.38, 0.2, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+[sub_resource type="StyleBoxTexture" id="party_normal"]
+texture = ExtResource("cmd_party_normal")
 
-[sub_resource type="StyleBoxFlat" id="party_hover"]
-content_margin_left = 8.0
-content_margin_top = 4.0
-content_margin_right = 8.0
-content_margin_bottom = 4.0
-bg_color = Color(0.3, 0.68, 0.4, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.13, 0.38, 0.2, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+[sub_resource type="StyleBoxTexture" id="party_hover"]
+texture = ExtResource("cmd_party_lit")
 
-[sub_resource type="StyleBoxFlat" id="party_pressed"]
-content_margin_left = 8.0
-content_margin_top = 4.0
-content_margin_right = 8.0
-content_margin_bottom = 4.0
-bg_color = Color(0.19, 0.5, 0.27, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 0.82, 0.3, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+[sub_resource type="StyleBoxTexture" id="party_pressed"]
+texture = ExtResource("cmd_party_pressed")
 
-[sub_resource type="StyleBoxFlat" id="party_disabled"]
-content_margin_left = 8.0
-content_margin_top = 4.0
-content_margin_right = 8.0
-content_margin_bottom = 4.0
-bg_color = Color(0.2, 0.27, 0.22, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.25, 0.27, 0.31, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+[sub_resource type="StyleBoxTexture" id="party_disabled"]
+texture = ExtResource("cmd_party_disabled")
 
-[sub_resource type="StyleBoxFlat" id="run_normal"]
-content_margin_left = 8.0
-content_margin_top = 4.0
-content_margin_right = 8.0
-content_margin_bottom = 4.0
-bg_color = Color(0.23, 0.42, 0.72, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.13, 0.26, 0.48, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+[sub_resource type="StyleBoxTexture" id="run_normal"]
+texture = ExtResource("cmd_run_normal")
 
-[sub_resource type="StyleBoxFlat" id="run_hover"]
-content_margin_left = 8.0
-content_margin_top = 4.0
-content_margin_right = 8.0
-content_margin_bottom = 4.0
-bg_color = Color(0.29, 0.5, 0.8, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.13, 0.26, 0.48, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+[sub_resource type="StyleBoxTexture" id="run_hover"]
+texture = ExtResource("cmd_run_lit")
 
-[sub_resource type="StyleBoxFlat" id="run_pressed"]
-content_margin_left = 8.0
-content_margin_top = 4.0
-content_margin_right = 8.0
-content_margin_bottom = 4.0
-bg_color = Color(0.18, 0.34, 0.6, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 0.82, 0.3, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+[sub_resource type="StyleBoxTexture" id="run_pressed"]
+texture = ExtResource("cmd_run_pressed")
 
-[sub_resource type="StyleBoxFlat" id="run_disabled"]
-content_margin_left = 8.0
-content_margin_top = 4.0
-content_margin_right = 8.0
-content_margin_bottom = 4.0
-bg_color = Color(0.2, 0.23, 0.3, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.25, 0.27, 0.31, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+[sub_resource type="StyleBoxTexture" id="run_disabled"]
+texture = ExtResource("cmd_run_disabled")
 
 [sub_resource type="StyleBoxFlat" id="move_normal"]
 content_margin_left = 8.0
@@ -625,6 +435,7 @@ BattleCommandFight/styles/hover = SubResource("fight_hover")
 BattleCommandFight/styles/pressed = SubResource("fight_pressed")
 BattleCommandFight/styles/disabled = SubResource("fight_disabled")
 BattleCommandFight/styles/hover_pressed = SubResource("fight_pressed")
+BattleCommandFight/styles/focus = SubResource("fight_hover")
 BattleCommandFight/font_sizes/font_size = 14
 BattleCommandBag/base_type = &"Button"
 BattleCommandBag/styles/normal = SubResource("bag_normal")
@@ -632,6 +443,7 @@ BattleCommandBag/styles/hover = SubResource("bag_hover")
 BattleCommandBag/styles/pressed = SubResource("bag_pressed")
 BattleCommandBag/styles/disabled = SubResource("bag_disabled")
 BattleCommandBag/styles/hover_pressed = SubResource("bag_pressed")
+BattleCommandBag/styles/focus = SubResource("bag_hover")
 BattleCommandBag/font_sizes/font_size = 14
 BattleCommandParty/base_type = &"Button"
 BattleCommandParty/styles/normal = SubResource("party_normal")
@@ -639,6 +451,7 @@ BattleCommandParty/styles/hover = SubResource("party_hover")
 BattleCommandParty/styles/pressed = SubResource("party_pressed")
 BattleCommandParty/styles/disabled = SubResource("party_disabled")
 BattleCommandParty/styles/hover_pressed = SubResource("party_pressed")
+BattleCommandParty/styles/focus = SubResource("party_hover")
 BattleCommandParty/font_sizes/font_size = 14
 BattleCommandRun/base_type = &"Button"
 BattleCommandRun/styles/normal = SubResource("run_normal")
@@ -646,6 +459,7 @@ BattleCommandRun/styles/hover = SubResource("run_hover")
 BattleCommandRun/styles/pressed = SubResource("run_pressed")
 BattleCommandRun/styles/disabled = SubResource("run_disabled")
 BattleCommandRun/styles/hover_pressed = SubResource("run_pressed")
+BattleCommandRun/styles/focus = SubResource("run_hover")
 BattleCommandRun/font_sizes/font_size = 14
 BattleMoveButton/base_type = &"Button"
 BattleMoveButton/styles/normal = SubResource("move_normal")
@@ -717,3 +531,9 @@ BattleHpBarMid/styles/background = SubResource("hp_bg")
 BattleHpBarLow/base_type = &"ProgressBar"
 BattleHpBarLow/styles/fill = SubResource("hp_low")
 BattleHpBarLow/styles/background = SubResource("hp_bg")
+BattleCommandCaption/base_type = &"Label"
+BattleCommandCaption/fonts/font = ExtResource("power_clear")
+BattleCommandCaption/font_sizes/font_size = 26
+BattleCommandCaption/colors/font_shadow_color = Color(0.03, 0.03, 0.03, 1)
+BattleCommandCaption/constants/shadow_offset_x = 2
+BattleCommandCaption/constants/shadow_offset_y = 2
