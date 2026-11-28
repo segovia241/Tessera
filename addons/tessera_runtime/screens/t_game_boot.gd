@@ -20,7 +20,7 @@ static func ensure() -> void:
 	if _done:
 		return
 	_done = true
-	_fill_phone_screen()
+	fill_phone_screen()
 	TSettings.ensure_builtin()
 	var found: PackedStringArray = PackedStringArray()
 	_scan(ROOT, 0, found)
@@ -44,7 +44,7 @@ static func ensure() -> void:
 
 ## On a phone or tablet the 16:9 game view fills the screen's height (or width) by a fraction
 ## instead of the nearest whole number, which left wide bands around it; the menus already did.
-static func _fill_phone_screen() -> void:
+static func fill_phone_screen() -> void:
 	if not OS.has_feature("mobile"):
 		return
 	var tree: SceneTree = Engine.get_main_loop() as SceneTree

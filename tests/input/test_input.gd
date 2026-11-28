@@ -21,6 +21,7 @@ func run() -> void:
 	await _check_touch_pad()
 	await _check_touch_scale()
 	await _check_touch_hd()
+	await _check_touch_global()
 	for t: Translation in _translations:
 		TranslationServer.remove_translation(t)
 
@@ -574,3 +575,37 @@ func _check_touch_hd() -> void:
 	root.size = previous
 	await process_frame
 	check(not is_instance_valid(camera), "cameras freed with the map")
+
+
+func _pad_on_screen(pad: TesseraTouchPad, id: int) -> Vector2:
+	return root.get_final_transform() * pad.get_global_transform_with_canvas() * pad.button_position(id)
+
+
+func _check_touch_global() -> void:
+	var layer: TesseraTouchLayer = (load(TTouchControls.SCENE) as PackedScene).instantiate() as TesseraTouchLayer
+	root.add_child(layer)
+	await process_frame
+	var pad: TesseraTouchPad = layer.pad
+	var saved_mode: Window.ContentScaleMode = root.content_scale_mode
+	var saved_size: Vector2i = root.content_scale_size
+	var a_before: Vector2 = _pad_on_screen(pad, TPad.A)
+	var up_before: Vector2 = _pad_on_screen(pad, TPad.DPAD_UP)
+	var unit_before: float = pad.unit()
+	var window_before: Transform2D = root.get_final_transform()
+	check(a_before != Vector2.INF and up_before != Vector2.INF, "global pad: laid out from its scene")
+	_touch(5, pad.get_global_transform_with_canvas() * pad.button_position(TPad.DPAD_RIGHT), true)
+	check(pad.is_held(TPad.DPAD_RIGHT), "global pad: a touch holds right")
+	root.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+	root.content_scale_size = Vector2i(maxi(1, root.size.x / 3), maxi(1, root.size.y / 3))
+	await process_frame
+	await process_frame
+	check(not root.get_final_transform().is_equal_approx(window_before), "global pad: the window really scales (%s)" % root.get_final_transform().get_scale())
+	check(_pad_on_screen(pad, TPad.A).is_equal_approx(a_before) and _pad_on_screen(pad, TPad.DPAD_UP).is_equal_approx(up_before), "global pad: the window's scaling does not move it")
+	check(is_equal_approx(pad.unit(), unit_before), "global pad: nor resize it")
+	check(pad.is_held(TPad.DPAD_RIGHT), "global pad: a held direction stays held through it")
+	_touch(5, pad.get_global_transform_with_canvas() * pad.button_position(TPad.DPAD_RIGHT), false)
+	check(not pad.is_held(TPad.DPAD_RIGHT), "global pad: lifting the finger releases it")
+	root.content_scale_mode = saved_mode
+	root.content_scale_size = saved_size
+	layer.queue_free()
+	await process_frame

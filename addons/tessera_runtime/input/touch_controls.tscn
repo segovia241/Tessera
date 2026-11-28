@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/input/tessera_touch_layer.gd" id="1"]
+[ext_resource type="Script" path="res://addons/tessera_runtime/input/tessera_touch_pad.gd" id="2"]
+
+[node name="TesseraTouchControls" type="CanvasLayer"]
+layer = 110
+script = ExtResource("1")
+
+[node name="TouchPad" type="Control" parent="."]
+mouse_filter = 2
+script = ExtResource("2")
+show_without_touchscreen = true
