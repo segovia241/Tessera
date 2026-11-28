@@ -16,7 +16,7 @@ const SKIPPED_DIRS: Array[String] = [".godot", ".import", ".git"]
 const TEMPLATE_MARKERS: Array[String] = [".gdignore"]
 ## The templates packed for builds without the source tree (`write_bundle`).
 const BUNDLE_EXTENSION: String = ".tbundle"
-const BUNDLE_MAGIC: String = "TESSERABUNDLE1"
+const BUNDLE_MAGIC: String = "TESSERABUNDLE2"
 const FOLDER_NAME: String = "TesseraProjects"
 const NAME_MAX_LENGTH: int = 64
 const DEFAULT_SIZE: Vector2i = Vector2i(640, 360)
@@ -476,14 +476,16 @@ static func write_bundles(sources: Array, bundles_dir: String) -> Error:
 
 ## Packs the files under `source_dir` (not SKIPPED_DIRS, not TEMPLATE_MARKERS) into one bundle file:
 ## `BUNDLE_MAGIC`, then for each file its relative path (u32 length and UTF-8) and its bytes (u64
-## length and data). Read front to back in one pass (`extract_bundle`); a zip's reader looks every
-## entry up from the start of its index, which made a 14000-file template take hours on a phone.
+## length and data), then a zero length; the whole stream compressed with zstd. Read front to back
+## in one pass (`extract_bundle`); a zip's reader looks every entry up from the start of its index,
+## which made a 14000-file template take hours on a phone.
 static func write_bundle(source_dir: String, bundle_path: String) -> Error:
-	var out: FileAccess = FileAccess.open(bundle_path, FileAccess.WRITE)
+	var out: FileAccess = FileAccess.open_compressed(bundle_path, FileAccess.WRITE, FileAccess.COMPRESSION_ZSTD)
 	if out == null:
 		return FileAccess.get_open_error()
 	out.store_buffer(BUNDLE_MAGIC.to_ascii_buffer())
 	var err: Error = _bundle_add(out, source_dir, "")
+	out.store_32(0)
 	out.close()
 	return err
 
@@ -515,16 +517,18 @@ static func _bundle_add(out: FileAccess, dir_path: String, prefix: String) -> Er
 
 ## Writes the files of a bundle (`write_bundle`) under `target_dir`, in one pass.
 static func extract_bundle(bundle_path: String, target_dir: String) -> Error:
-	var source: FileAccess = FileAccess.open(bundle_path, FileAccess.READ)
+	var source: FileAccess = FileAccess.open_compressed(bundle_path, FileAccess.READ, FileAccess.COMPRESSION_ZSTD)
 	if source == null:
 		return FileAccess.get_open_error()
 	if source.get_buffer(BUNDLE_MAGIC.length()).get_string_from_ascii() != BUNDLE_MAGIC:
 		source.close()
 		return ERR_FILE_UNRECOGNIZED
 	var made: Dictionary[String, bool] = {}
-	var length: int = source.get_length()
-	while source.get_position() < length:
-		var entry: String = source.get_buffer(source.get_32()).get_string_from_utf8()
+	while true:
+		var path_length: int = source.get_32()
+		if path_length == 0 or source.eof_reached():
+			break
+		var entry: String = source.get_buffer(path_length).get_string_from_utf8()
 		var bytes: PackedByteArray = source.get_buffer(source.get_64())
 		if entry.is_empty() or entry.begins_with("/") or ".." in entry.split("/"):
 			continue

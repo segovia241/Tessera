@@ -24,7 +24,8 @@ const PROPERTY_TAB: String = "properties:"
 const MAPS_WIDTH: float = 200.0
 const EVENT_ICON: int = 32
 ## Whether the map list shows (kept while the app runs).
-static var maps_shown: bool = true
+## Whether the map list shows; on a phone or tablet it starts hidden so the map takes the screen.
+static var maps_shown: bool = not OS.has_feature("mobile")
 
 ## Starts the project's game (the toolbar's Play, F5).
 var play_runner: TDemoRunner = null
@@ -136,7 +137,7 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 	column.add_child(split)
 	panel_toggle.pressed.connect(split.toggle_side)
 	split.breakpoint_changed.connect(func(_b: TTokens.Breakpoint) -> void:
-		if split.is_phone and maps_dock != null and maps_dock.visible:
+		if (split.is_phone or split.is_drawer) and maps_dock != null and maps_dock.visible:
 			set_maps_shown(false))
 	split.main_area.add_child(_build_map_area())
 	_tab_body = TUi.vbox(TTokens.SPACE_M)
@@ -241,7 +242,10 @@ func _build_maps_dock() -> Control:
 	maps_list = ItemList.new()
 	maps_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	maps_list.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	maps_list.item_selected.connect(func(i: int) -> void: ask_open_map(_listed_maps[i]))
+	maps_list.item_selected.connect(func(i: int) -> void:
+		ask_open_map(_listed_maps[i])
+		if OS.has_feature("mobile"):
+			set_maps_shown(false))
 	box.add_child(maps_list)
 	var create: Button = TUi.button("APP_EDITOR_NEW_MAP", TTokens.SECONDARY_BUTTON, &"plus")
 	create.pressed.connect(open_new_map_dialog)
@@ -1207,7 +1211,7 @@ func handle_back() -> bool:
 			if app != null:
 				app.pop_screen())
 		return true
-	if split.is_phone and split.is_side_visible():
+	if (split.is_phone or split.is_drawer) and split.is_side_visible():
 		split.set_side_open(false)
 		return true
 	return false
