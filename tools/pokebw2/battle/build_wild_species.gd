@@ -14,8 +14,8 @@ const EV_KEYS: PackedStringArray = ["hp", "attack", "defense", "special_attack",
 
 func _initialize() -> void:
 	var args: PackedStringArray = OS.get_cmdline_user_args()
-	var root: String = args[0] if not args.is_empty() else ProjectSettings.globalize_path("res://").path_join("../pokebw2")
-	var folder: String = root.path_join("res/pokemon")
+	var scene_root: String = args[0] if not args.is_empty() else ProjectSettings.globalize_path("res://").path_join("../pokebw2")
+	var folder: String = scene_root.path_join("res/pokemon")
 	var names: PackedStringArray = DirAccess.get_directories_at(folder)
 	var table: Dictionary = {}
 	for name: String in names:

@@ -38,9 +38,9 @@ class Source:
 		while frame < durations.size() - 1 and t >= durations[frame]:
 			t -= durations[frame]
 			frame += 1
-		var separation: Vector2i = animation.get("separation", Vector2i.ZERO)
+		var gap: Vector2i = animation.get("separation", Vector2i.ZERO)
 		var columns: int = int(animation.get("columns", 0))
-		var step: Vector2i = Vector2i.ONE + separation
+		var step: Vector2i = Vector2i.ONE + gap
 		var offset: Vector2i = Vector2i(frame * step.x, 0) if columns <= 0 else Vector2i((frame % columns) * step.x, (frame / columns) * step.y)
 		return region(atlas + offset)
 
@@ -70,24 +70,24 @@ static var _animation_line: RegEx = null
 ## The data layers' tile set (`TDataTiles`, made in code, as the game makes it): source 0 the
 ## collision tiles (column = elevation, row 0 walkable, row 1 blocked), source 1 a tile per
 ## registered behavior. Their pictures carry the labels the Godot editor overlay shows.
-static func data(tile_size: Vector2i) -> TEditorTileSet:
-	var key: String = "data:%d" % tile_size.x
+static func data(p_tile_size: Vector2i) -> TEditorTileSet:
+	var key: String = "data:%d" % p_tile_size.x
 	if _cache.has(key):
 		return _cache[key]
 	TGameBoot.ensure()
 	var tile_set: TEditorTileSet = TEditorTileSet.new()
 	tile_set.path = key
-	tile_set.tile_size = tile_size
+	tile_set.tile_size = p_tile_size
 	var collision: Source = Source.new()
-	collision.texture = TDataTiles.atlas(tile_size.x, TDataTiles.SOURCE_COLLISION)
-	collision.region_size = tile_size
+	collision.texture = TDataTiles.atlas(p_tile_size.x, TDataTiles.SOURCE_COLLISION)
+	collision.region_size = p_tile_size
 	for row: int in 2:
 		for elevation: int in TDataTiles.ELEVATIONS:
 			collision.tiles.append(Vector2i(elevation, row))
 	tile_set.sources[TDataTiles.SOURCE_COLLISION] = collision
 	var behaviors: Source = Source.new()
-	behaviors.texture = TDataTiles.atlas(tile_size.x, TDataTiles.SOURCE_BEHAVIOR)
-	behaviors.region_size = tile_size
+	behaviors.texture = TDataTiles.atlas(p_tile_size.x, TDataTiles.SOURCE_BEHAVIOR)
+	behaviors.region_size = p_tile_size
 	for id: int in TDataTiles.behavior_ids():
 		behaviors.tiles.append(TDataTiles.behavior_coords(id))
 	tile_set.sources[TDataTiles.SOURCE_BEHAVIOR] = behaviors
@@ -122,11 +122,11 @@ static func forget() -> void:
 	_cache.clear()
 
 
-static func _read_source(project_dir: String, text: TGodotText, section: TGodotText.Section, tile_size: Vector2i) -> Source:
+static func _read_source(project_dir: String, text: TGodotText, section: TGodotText.Section, p_tile_size: Vector2i) -> Source:
 	if section == null or section.attribute("type") != "TileSetAtlasSource":
 		return null
 	var source: Source = Source.new()
-	source.region_size = TGodotText.vector2i(section.property("texture_region_size", ""), tile_size)
+	source.region_size = TGodotText.vector2i(section.property("texture_region_size", ""), p_tile_size)
 	source.margins = TGodotText.vector2i(section.property("margins", ""), Vector2i.ZERO)
 	source.separation = TGodotText.vector2i(section.property("separation", ""), Vector2i.ZERO)
 	var texture: TGodotText.Section = text.ext_resource(TGodotText.reference_id(section.property("texture")))

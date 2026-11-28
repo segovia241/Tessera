@@ -39,11 +39,11 @@ var map_path: String = ""
 var _shade: ColorRect
 
 
-static func travel(from: Node, to_map: String, to_warp: StringName, offset: Vector2i = Vector2i.ZERO,
+static func travel(from: Node, to_map: String, to_warp: StringName, p_offset: Vector2i = Vector2i.ZERO,
 		from_warp: StringName = &"") -> TMapTravel:
 	if active != null or to_map.is_empty() or not from.is_inside_tree():
 		return null
-	arrival = {"warp": to_warp, "offset": offset}
+	arrival = {"warp": to_warp, "offset": p_offset}
 	var scene: Node = from.get_tree().current_scene
 	origin = {"map": scene.scene_file_path, "warp": from_warp} if scene != null and from_warp != &"" else {}
 	active = TMapTravel.new()
@@ -71,12 +71,12 @@ static func take_arrival() -> Dictionary:
 ## Walks into a connected map without a fade (see TMapNeighbors): the scene is swapped within this
 ## frame and the world view is handed over to the new map, so nothing on screen moves or blinks. The new
 ## map places its player from `connection` ({map, cell, facing}).
-static func switch_now(from: Node, packed: PackedScene, ready: Node = null) -> Node:
+static func switch_now(from: Node, packed: PackedScene, p_ready: Node = null) -> Node:
 	var tree: SceneTree = from.get_tree()
 	var old: Node = tree.current_scene
-	if (packed == null and ready == null) or old == null:
+	if (packed == null and p_ready == null) or old == null:
 		return null
-	var next: Node = ready
+	var next: Node = p_ready
 	if next == null:
 		next = packed.instantiate()
 		var stream: TMapStream = TMapStream.of(tree, false)
@@ -92,8 +92,8 @@ static func switch_now(from: Node, packed: PackedScene, ready: Node = null) -> N
 	return next
 
 
-static func take_connection(map_path: String) -> Dictionary:
-	if connection.is_empty() or String(connection.get("map", "")) != map_path:
+static func take_connection(p_map_path: String) -> Dictionary:
+	if connection.is_empty() or String(connection.get("map", "")) != p_map_path:
 		return {}
 	var out: Dictionary = connection
 	connection = {}

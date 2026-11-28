@@ -36,45 +36,45 @@ var _sheets: Dictionary[String, Texture2D] = {}
 
 
 ## The maps of a project: the `res://` paths of its scenes whose root is a Tessera map, sorted.
-static func list(project_dir: String) -> PackedStringArray:
+static func list(p_project_dir: String) -> PackedStringArray:
 	var out: PackedStringArray = PackedStringArray()
-	_collect(project_dir, "", out)
+	_collect(p_project_dir, "", out)
 	out.sort()
 	return out
 
 
 ## Reads the map at `res_path` of the project; null when it is not a Tessera map.
-static func load_from(project_dir: String, res_path: String) -> TEditorMap:
-	var text: TGodotText = TGodotText.open(TGodotText.project_file(project_dir, res_path))
-	if text == null or not _is_map(text):
+static func load_from(p_project_dir: String, p_res_path: String) -> TEditorMap:
+	var content: TGodotText = TGodotText.open(TGodotText.project_file(p_project_dir, p_res_path))
+	if content == null or not _is_map(content):
 		return null
 	var map: TEditorMap = TEditorMap.new()
-	map.project_dir = project_dir
-	map.res_path = res_path
-	map.text = text
-	var nodes: Array[TGodotText.Section] = text.of_kind("node")
-	map.name = nodes[0].attribute("name") if not nodes.is_empty() else res_path.get_file().get_basename()
+	map.project_dir = p_project_dir
+	map.res_path = p_res_path
+	map.text = content
+	var nodes: Array[TGodotText.Section] = content.of_kind("node")
+	map.name = nodes[0].attribute("name") if not nodes.is_empty() else p_res_path.get_file().get_basename()
 	for node: TGodotText.Section in nodes:
 		if node.attribute("type") != "TileMapLayer":
 			continue
-		var layer: Layer = Layer.new()
-		layer.name = node.attribute("name")
-		layer.section = node
-		layer.cells = TTileCells.from_value(node.property("tile_map_data", ""))
-		layer.z_index = node.property("z_index", "0").to_int()
-		layer.visible = node.property("visible", "true") != "false"
-		layer.data = layer.name in DATA_LAYER_NAMES or node.attribute("groups").contains("tessera_data")
-		layer.tile_set_value = node.property("tile_set")
-		var tile_set_ref: TGodotText.Section = text.ext_resource(TGodotText.reference_id(layer.tile_set_value))
+		var map_layer: Layer = Layer.new()
+		map_layer.name = node.attribute("name")
+		map_layer.section = node
+		map_layer.cells = TTileCells.from_value(node.property("tile_map_data", ""))
+		map_layer.z_index = node.property("z_index", "0").to_int()
+		map_layer.visible = node.property("visible", "true") != "false"
+		map_layer.data = map_layer.name in DATA_LAYER_NAMES or node.attribute("groups").contains("tessera_data")
+		map_layer.tile_set_value = node.property("tile_set")
+		var tile_set_ref: TGodotText.Section = content.ext_resource(TGodotText.reference_id(map_layer.tile_set_value))
 		if tile_set_ref != null:
-			layer.tile_set_path = tile_set_ref.attribute("path")
-			if not layer.data:
-				layer.tile_set = TEditorTileSet.load_from(project_dir, layer.tile_set_path)
-		map.layers.append(layer)
+			map_layer.tile_set_path = tile_set_ref.attribute("path")
+			if not map_layer.data:
+				map_layer.tile_set = TEditorTileSet.load_from(p_project_dir, map_layer.tile_set_path)
+		map.layers.append(map_layer)
 	var data_set: TEditorTileSet = TEditorTileSet.data(map.tile_size())
-	for layer: Layer in map.layers:
-		if layer.data:
-			layer.tile_set = data_set
+	for map_layer: Layer in map.layers:
+		if map_layer.data:
+			map_layer.tile_set = data_set
 	map._add_missing_data_layers()
 	map.events = map._read_events()
 	map.history.map_ref = weakref(map)
@@ -132,28 +132,28 @@ func _read_events() -> Array[TMapEvent]:
 
 
 ## The warp names of a project map (read from its file), in order.
-static func warp_names(project_dir: String, res_path: String) -> PackedStringArray:
+static func warp_names(p_project_dir: String, p_res_path: String) -> PackedStringArray:
 	var out: PackedStringArray = PackedStringArray()
-	var text: TGodotText = TGodotText.open(TGodotText.project_file(project_dir, res_path))
-	if text == null:
+	var content: TGodotText = TGodotText.open(TGodotText.project_file(p_project_dir, p_res_path))
+	if content == null:
 		return out
-	for node: TGodotText.Section in text.of_kind("node"):
-		var script: TGodotText.Section = text.ext_resource(TGodotText.reference_id(node.property("script")))
+	for node: TGodotText.Section in content.of_kind("node"):
+		var script: TGodotText.Section = content.ext_resource(TGodotText.reference_id(node.property("script")))
 		if node.attribute("parent") == "." and script != null and script.attribute("path").ends_with("tessera_warp.gd"):
 			out.append(node.attribute("name"))
 	return out
 
 
 ## The character sheets of a project: the PNGs in its `characters` folders, sorted.
-static func character_sheets(project_dir: String) -> PackedStringArray:
+static func character_sheets(p_project_dir: String) -> PackedStringArray:
 	var out: PackedStringArray = PackedStringArray()
-	_collect_sheets(project_dir, "assets", false, out)
+	_collect_sheets(p_project_dir, "assets", false, out)
 	out.sort()
 	return out
 
 
-static func _collect_sheets(project_dir: String, relative: String, inside: bool, out: PackedStringArray) -> void:
-	var dir: String = project_dir.path_join(relative)
+static func _collect_sheets(p_project_dir: String, relative: String, inside: bool, out: PackedStringArray) -> void:
+	var dir: String = p_project_dir.path_join(relative)
 	var here: bool = inside or relative.get_file() == "characters"
 	if here:
 		for file: String in DirAccess.get_files_at(dir):
@@ -161,7 +161,7 @@ static func _collect_sheets(project_dir: String, relative: String, inside: bool,
 				out.append("res://" + relative.path_join(file))
 	for sub: String in DirAccess.get_directories_at(dir):
 		if not sub.begins_with("."):
-			_collect_sheets(project_dir, relative.path_join(sub), here, out)
+			_collect_sheets(p_project_dir, relative.path_join(sub), here, out)
 
 
 ## The character sheet of an event as a texture (read from the project once), or null.
@@ -245,8 +245,8 @@ func _add_missing_data_layers() -> void:
 ## The rectangle every layer's cells cover, in cells.
 func bounds() -> Rect2i:
 	var rect: Rect2i = Rect2i()
-	for layer: Layer in layers:
-		var used: Rect2i = layer.cells.used_rect()
+	for map_layer: Layer in layers:
+		var used: Rect2i = map_layer.cells.used_rect()
 		if used.size == Vector2i.ZERO:
 			continue
 		rect = used if rect.size == Vector2i.ZERO else rect.merge(used)
@@ -255,14 +255,15 @@ func bounds() -> Rect2i:
 
 ## The tile size of the map (its first drawn layer's tile set).
 func tile_size() -> Vector2i:
-	for layer: Layer in layers:
-		if layer.tile_set != null:
-			return layer.tile_set.tile_size
+	for map_layer: Layer in layers:
+		if map_layer.tile_set != null:
+			return map_layer.tile_set.tile_size
 	return Vector2i(16, 16)
 
 
-## Lays `stamp` with its top-left corner on `cell` (the pencil). Part of the open history action.
-func paint(target: Layer, cell: Vector2i, stamp: TTileStamp) -> bool:
+## Lays `stamp` with its top-left corner on `cell` (the pencil). Part of the open history action,
+## which already holds the layer (`_target` keeps the call shaped as `fill`).
+func paint(_target: Layer, cell: Vector2i, stamp: TTileStamp) -> bool:
 	var changed: bool = false
 	for y: int in stamp.size.y:
 		for x: int in stamp.size.x:
@@ -391,7 +392,7 @@ func _write_events() -> void:
 ## Changes the map's size as porymap: from its top-left corner, cells past the new size are
 ## cleared on every layer and new ones of the first tile layer get `fill` (null: left empty). One undo
 ## step. Events stay where they are.
-func resize(new_size: Vector2i, fill: TTileCells.Tile) -> void:
+func resize(new_size: Vector2i, p_fill: TTileCells.Tile) -> void:
 	var origin: Vector2i = bounds().position
 	var area: Rect2i = Rect2i(origin, new_size)
 	var ground: Layer = null
@@ -404,12 +405,12 @@ func resize(new_size: Vector2i, fill: TTileCells.Tile) -> void:
 		for cell: Vector2i in item.cells.cells.keys():
 			if not area.has_point(cell):
 				history.change(cell, null)
-		if item == ground and fill != null:
+		if item == ground and p_fill != null:
 			for y: int in new_size.y:
 				for x: int in new_size.x:
 					var cell: Vector2i = origin + Vector2i(x, y)
 					if item.cells.get_tile(cell) == null:
-						history.change(cell, fill)
+						history.change(cell, p_fill)
 		history.finish()
 	history.end_group()
 
@@ -418,8 +419,8 @@ func resize(new_size: Vector2i, fill: TTileCells.Tile) -> void:
 ## and the player's start in the middle): `size` cells of `fill` on the first tile layer, every
 ## other layer empty, no other events, no map scripts, fresh properties. Null when it cannot be
 ## written.
-static func create(template: TEditorMap, res_path: String, size: Vector2i, fill: TTileCells.Tile) -> TEditorMap:
-	var file: String = TGodotText.project_file(template.project_dir, res_path)
+static func create(template: TEditorMap, p_res_path: String, size: Vector2i, p_fill: TTileCells.Tile) -> TEditorMap:
+	var file: String = TGodotText.project_file(template.project_dir, p_res_path)
 	if FileAccess.file_exists(file):
 		return null
 	DirAccess.make_dir_recursive_absolute(file.get_base_dir())
@@ -429,7 +430,7 @@ static func create(template: TEditorMap, res_path: String, size: Vector2i, fill:
 		return null
 	out.store_string(source)
 	out.close()
-	var made: TEditorMap = load_from(template.project_dir, res_path)
+	var made: TEditorMap = load_from(template.project_dir, p_res_path)
 	if made == null:
 		return null
 	TMapConnections.write(made, [])
@@ -441,7 +442,7 @@ static func create(template: TEditorMap, res_path: String, size: Vector2i, fill:
 			made.history.change(cell, null)
 		made.history.finish()
 	made.history.end_group()
-	made.resize(size, fill)
+	made.resize(size, p_fill)
 	var player: TMapEvent = null
 	for event: TMapEvent in made.events:
 		if event.kind == TMapEvent.Kind.PLAYER:
@@ -453,7 +454,7 @@ static func create(template: TEditorMap, res_path: String, size: Vector2i, fill:
 			made.events.append(player))
 	if made.save() != OK:
 		return null
-	return load_from(template.project_dir, res_path)
+	return load_from(template.project_dir, p_res_path)
 
 
 ## For a new map: the root named after the file, the properties down to their script, and the map
@@ -543,28 +544,28 @@ func layer(layer_name: String) -> Layer:
 	return null
 
 
-static func _is_map(text: TGodotText) -> bool:
-	var nodes: Array[TGodotText.Section] = text.of_kind("node")
+static func _is_map(p_text: TGodotText) -> bool:
+	var nodes: Array[TGodotText.Section] = p_text.of_kind("node")
 	if nodes.is_empty():
 		return false
-	var script: TGodotText.Section = text.ext_resource(TGodotText.reference_id(nodes[0].property("script")))
+	var script: TGodotText.Section = p_text.ext_resource(TGodotText.reference_id(nodes[0].property("script")))
 	return script != null and script.attribute("path").ends_with(MAP_SCRIPT)
 
 
-static func _collect(project_dir: String, relative: String, out: PackedStringArray) -> void:
-	var dir: String = project_dir.path_join(relative)
+static func _collect(p_project_dir: String, relative: String, out: PackedStringArray) -> void:
+	var dir: String = p_project_dir.path_join(relative)
 	for file: String in DirAccess.get_files_at(dir):
 		if file.get_extension() == "tscn":
-			var text: String = _head(dir.path_join(file))
-			if text.contains(MAP_SCRIPT):
-				var res_path: String = "res://" + relative.path_join(file).trim_prefix("/")
+			var content: String = _head(dir.path_join(file))
+			if content.contains(MAP_SCRIPT):
+				var map_res_path: String = "res://" + relative.path_join(file).trim_prefix("/")
 				var loaded: TGodotText = TGodotText.open(dir.path_join(file))
 				if loaded != null and _is_map(loaded):
-					out.append(res_path)
+					out.append(map_res_path)
 	for sub: String in DirAccess.get_directories_at(dir):
 		if sub.begins_with(".") or (relative.is_empty() and sub in SKIPPED_DIRS):
 			continue
-		_collect(project_dir, relative.path_join(sub), out)
+		_collect(p_project_dir, relative.path_join(sub), out)
 
 
 ## The first lines of a file: enough to see the scripts a scene uses.
@@ -572,6 +573,6 @@ static func _head(file: String) -> String:
 	var handle: FileAccess = FileAccess.open(file, FileAccess.READ)
 	if handle == null:
 		return ""
-	var text: String = handle.get_buffer(mini(handle.get_length(), 8192)).get_string_from_utf8()
+	var content: String = handle.get_buffer(mini(handle.get_length(), 8192)).get_string_from_utf8()
 	handle.close()
-	return text
+	return content

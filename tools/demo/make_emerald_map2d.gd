@@ -222,11 +222,11 @@ func _map(map_name: String) -> TesseraMap:
 	for b: Dictionary in info.get("bg_events", []):
 		if b.get("type", "") != "sign":
 			continue
-		var sign: TesseraActor = TesseraActor.new()
-		sign.solid = false
-		sign.turns_to_talker = false
+		var sign_actor: TesseraActor = TesseraActor.new()
+		sign_actor.solid = false
+		sign_actor.turns_to_talker = false
 		signs += 1
-		_actor(map, sign, "Sign%d" % signs, null, Vector2i(int(b.x), int(b.y)), TDir.DOWN)
+		_actor(map, sign_actor, "Sign%d" % signs, null, Vector2i(int(b.x), int(b.y)), TDir.DOWN)
 	var warps: Array = info.get("warp_events", [])
 	for i: int in warps.size():
 		var cell: Vector2i = Vector2i(int(warps[i].x), int(warps[i].y))

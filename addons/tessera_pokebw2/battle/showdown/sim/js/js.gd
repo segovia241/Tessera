@@ -241,9 +241,9 @@ static func to_num(v: Variant) -> Variant:
 
 static func parse_int(v: Variant, radix: int = 10) -> Variant:
 	var s: String = string(v).strip_edges()
-	var sign: int = 1
+	var sign_value: int = 1
 	if s.begins_with("-"):
-		sign = -1
+		sign_value = -1
 		s = s.substr(1)
 	elif s.begins_with("+"):
 		s = s.substr(1)
@@ -255,7 +255,7 @@ static func parse_int(v: Variant, radix: int = 10) -> Variant:
 		digits += ch
 	if digits.is_empty():
 		return NAN
-	return sign * (digits.to_int() if radix == 10 else digits.hex_to_int() if radix == 16 else digits.bin_to_int())
+	return sign_value * (digits.to_int() if radix == 10 else digits.hex_to_int() if radix == 16 else digits.bin_to_int())
 
 
 static func parse_float(v: Variant) -> Variant:
@@ -290,22 +290,30 @@ static func is_integer(v: Variant) -> bool:
 
 static func floor_(v: Variant) -> Variant:
 	var f: float = float(to_num(v))
-	return int(floor(f)) if absf(f) < _INT_LIMIT else f
+	if absf(f) < _INT_LIMIT:
+		return int(floor(f))
+	return f
 
 
 static func ceil_(v: Variant) -> Variant:
 	var f: float = float(to_num(v))
-	return int(ceil(f)) if absf(f) < _INT_LIMIT else f
+	if absf(f) < _INT_LIMIT:
+		return int(ceil(f))
+	return f
 
 
 static func round_(v: Variant) -> Variant:
 	var f: float = float(to_num(v))
-	return int(floor(f + 0.5)) if absf(f) < _INT_LIMIT else f
+	if absf(f) < _INT_LIMIT:
+		return int(floor(f + 0.5))
+	return f
 
 
 static func trunc_(v: Variant) -> Variant:
 	var f: float = float(to_num(v))
-	return int(f) if absf(f) < _INT_LIMIT else f
+	if absf(f) < _INT_LIMIT:
+		return int(f)
+	return f
 
 
 static func max_(...args: Array) -> Variant:
@@ -462,7 +470,9 @@ static func char_at(s: Variant, i: Variant) -> String:
 static func char_code_at(s: Variant, i: Variant = 0) -> Variant:
 	var t: String = String(s)
 	var n: int = int(to_num(i))
-	return t.unicode_at(n) if n >= 0 and n < t.length() else NAN
+	if n >= 0 and n < t.length():
+		return t.unicode_at(n)
+	return NAN
 
 
 static func from_char_code(...codes: Array) -> String:
@@ -513,17 +523,17 @@ static func trim_end(s: Variant) -> String:
 	return String(s).strip_edges(false, true)
 
 
-static func pad_start(s: Variant, n: Variant, fill: Variant = " ") -> String:
+static func pad_start(s: Variant, n: Variant, p_fill: Variant = " ") -> String:
 	var t: String = String(s)
-	var f: String = string(fill)
+	var f: String = string(p_fill)
 	while t.length() < int(to_num(n)) and not f.is_empty():
 		t = f + t
 	return t.right(maxi(int(to_num(n)), String(s).length())) if t.length() > int(to_num(n)) else t
 
 
-static func pad_end(s: Variant, n: Variant, fill: Variant = " ") -> String:
+static func pad_end(s: Variant, n: Variant, p_fill: Variant = " ") -> String:
 	var t: String = String(s)
-	var f: String = string(fill)
+	var f: String = string(p_fill)
 	while t.length() < int(to_num(n)) and not f.is_empty():
 		t += f
 	return t.left(maxi(int(to_num(n)), String(s).length()))
@@ -613,7 +623,9 @@ static func getp(o: Variant, k: Variant) -> Variant:
 			var t: String = String(o)
 			if typeof(k) == TYPE_INT or typeof(k) == TYPE_FLOAT:
 				var i: int = int(k)
-				return t[i] if i >= 0 and i < t.length() else null
+				if i >= 0 and i < t.length():
+					return t[i]
+				return null
 			if string(k) == "length":
 				return t.length()
 			return null
@@ -648,7 +660,9 @@ static func ctor_fields(o: Object) -> Dictionary:
 
 static func has_prop(o: Object, k: String) -> bool:
 	var s: Script = o.get_script()
-	var cache_key: Variant = s if s != null else o.get_class()
+	var cache_key: Variant = s
+	if s == null:
+		cache_key = o.get_class()
 	var props: Variant = _prop_cache.get(cache_key)
 	if props == null:
 		props = {}
@@ -903,9 +917,9 @@ static func arg_limit(c: Callable) -> int:
 	if obj == null:
 		return -1
 	var script: Variant = obj.get_script() if not (obj is Script) else obj
-	var key: String = "%s:%s" % [script.resource_path if script != null else obj.get_class(), c.get_method()]
-	if _arg_cache.has(key):
-		return _arg_cache[key]
+	var prop_key: String = "%s:%s" % [script.resource_path if script != null else obj.get_class(), c.get_method()]
+	if _arg_cache.has(prop_key):
+		return _arg_cache[prop_key]
 	var n: int = c.get_argument_count()
 	var methods: Array = (script as Script).get_script_method_list() if script is Script else obj.get_method_list()
 	for m: Dictionary in methods:
@@ -913,7 +927,7 @@ static func arg_limit(c: Callable) -> int:
 			if int(m["flags"]) & METHOD_FLAG_VARARG:
 				n = -1
 			break
-	_arg_cache[key] = n
+	_arg_cache[prop_key] = n
 	return n
 
 
@@ -1141,12 +1155,9 @@ static func sort(arr: Array, cmp: Variant = null) -> Array:
 	var n: int = arr.size()
 	if n < 2:
 		return arr
-	var undef_count: int = 0
 	var items: Array = []
 	for x: Variant in arr:
-		if x == null:
-			undef_count += 1
-		else:
+		if x != null:
 			items.append(x)
 	var sorted: Array = _merge_sort(items, cmp)
 	for i: int in sorted.size():

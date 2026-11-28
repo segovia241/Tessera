@@ -1,4 +1,5 @@
 extends BattleAbility
+@warning_ignore_start("unused_parameter", "unused_variable", "unused_private_class_variable", "shadowed_variable", "shadowed_variable_base_class", "shadowed_global_identifier", "incompatible_ternary", "standalone_ternary")
 
 func on_emergency_exit(battle: Variant, originalHp: Variant = null, target: Variant = null) -> Variant:
 	if ((((not (JS.truthy(target.hp))) or ((JS.to_num(target.hp) > JS.div(target.maxhp, 2))))) or ((originalHp <= JS.div(target.maxhp, 2)))):

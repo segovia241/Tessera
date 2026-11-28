@@ -15,8 +15,8 @@ static var _busy: Dictionary[int, bool] = {}
 
 ## `asker.call(player: TesseraPlayer)` runs when the player presses interact facing water it can
 ## surf on; it decides (and asks) and calls `TSurf.start(player)`. An empty Callable removes it.
-static func set_asker(asker: Callable) -> void:
-	_asker = asker
+static func set_asker(p_asker: Callable) -> void:
+	_asker = p_asker
 
 
 static func asker() -> Callable:

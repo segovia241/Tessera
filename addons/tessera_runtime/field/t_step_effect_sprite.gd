@@ -28,9 +28,9 @@ func setup(p_effect: TStepEffects.Effect, p_actor: TActor, p_cell: Vector2i, map
 
 func _process(delta: float) -> void:
 	time += delta
-	var frame: int = int(time / effect.seconds)
-	if frame < effect.frames:
-		_show(frame)
+	var frame_index: int = int(time / effect.seconds)
+	if frame_index < effect.frames:
+		_show(frame_index)
 		return
 	if effect.hold and actor != null and actor.cell == cell:
 		_show(effect.frames - 1)
@@ -38,5 +38,5 @@ func _process(delta: float) -> void:
 	queue_free()
 
 
-func _show(frame: int) -> void:
-	region_rect = Rect2(Vector2(frame * effect.frame_size.x, 0), Vector2(effect.frame_size))
+func _show(p_frame: int) -> void:
+	region_rect = Rect2(Vector2(p_frame * effect.frame_size.x, 0), Vector2(effect.frame_size))

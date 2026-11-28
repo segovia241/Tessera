@@ -225,8 +225,8 @@ func _match(member: TBattleRequest.TeamMember, free: Array[int]) -> int:
 		if pokemon.shiny == member.shiny:
 			score += 1
 		var same_moves: bool = pokemon.moves.size() == member.moves.size()
-		for move: String in member.moves:
-			same_moves = same_moves and pokemon.moves.has(BattleUtils.to_id(move))
+		for known_move: String in member.moves:
+			same_moves = same_moves and pokemon.moves.has(BattleUtils.to_id(known_move))
 		if same_moves:
 			score += 2
 		if score > best_score:

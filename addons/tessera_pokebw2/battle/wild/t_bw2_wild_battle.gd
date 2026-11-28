@@ -394,14 +394,14 @@ func _play_cured(event: TBattleEvent) -> void:
 func _play_exp(event: TBattleEvent) -> void:
 	var key: StringName = &"BW2_BATTLE_GAINED_BOOSTED_EXP" if event.arg(2) == "1" else &"BW2_BATTLE_GAINED_EXP"
 	var before: int = int(event.arg(3))
-	var start: int = int(event.arg(4))
+	var begin: int = int(event.arg(4))
 	var next: int = int(event.arg(5))
 	var box: TBattleHpBox = _hp_box(event.actor)
 	var fill: Tween = null
-	if box != null and next > start:
-		box.set_exp(float(before - start) / (next - start), 0.0)
+	if box != null and next > begin:
+		box.set_exp(float(before - begin) / (next - begin), 0.0)
 		var after: int = mini(before + int(event.arg(1)), next)
-		fill = box.set_exp(float(after - start) / (next - start), _exp_seconds(after - before, next - start))
+		fill = box.set_exp(float(after - begin) / (next - begin), _exp_seconds(after - before, next - begin))
 	await _say(key, {"pokemon": scene.presenter.name_of(event.actor), "amount": int(event.arg(1))})
 	await _finish_fill(fill)
 
@@ -425,9 +425,9 @@ func exp_fraction(ident: String) -> float:
 	var shown: String = ident.get_slice(": ", 1) if ident.contains(": ") else ident
 	for member: TPokemon in TParty.current().members:
 		if member.display_name() == shown or member.species == shown:
-			var start: int = member.experience_at(member.level)
-			var next: int = member.experience_at(member.level + 1) if member.level < 100 else start
-			return clampf(float(member.experience - start) / (next - start), 0.0, 1.0) if next > start else 1.0
+			var begin: int = member.experience_at(member.level)
+			var next: int = member.experience_at(member.level + 1) if member.level < 100 else begin
+			return clampf(float(member.experience - begin) / (next - begin), 0.0, 1.0) if next > begin else 1.0
 	return -1.0
 
 
@@ -445,15 +445,15 @@ func _play_level(event: TBattleEvent) -> void:
 		var slot: TBattleSlot = scene.slot_for(TBattleState.position_of(event.actor))
 		if slot != null and slot.hp_box != null and slot.mon == mon:
 			await slot.hp_box.set_hp(mon.hp, mon.max_hp, 0.0)
-	var start: int = int(event.arg(3))
+	var begin: int = int(event.arg(3))
 	var next: int = int(event.arg(4))
 	var now: int = int(event.arg(5))
 	var box: TBattleHpBox = _hp_box(event.actor)
 	var fill: Tween = null
-	if box != null and next > start:
+	if box != null and next > begin:
 		box.set_exp(0.0, 0.0)
 		var reached: int = mini(now, next)
-		fill = box.set_exp(float(reached - start) / (next - start), _exp_seconds(reached - start, next - start))
+		fill = box.set_exp(float(reached - begin) / (next - begin), _exp_seconds(reached - begin, next - begin))
 	await _say(&"BW2_BATTLE_GREW_LEVEL", {"pokemon": scene.presenter.name_of(event.actor), "level": int(event.arg(1))})
 	await _finish_fill(fill)
 	if TGameFlags.flag(TBw2Flags.BATTLE_EVOLUTION):
@@ -739,7 +739,9 @@ func _take_caught() -> void:
 	var party: TParty = TParty.current()
 	var ask: String = _text(&"BW2_BATTLE_ASK_NICKNAME", {"pokemon": caught_pokemon.species_name()})
 	scene.presenter.messages.append(ask)
-	var given: Variant = nickname_answer if not nickname_answer.is_empty() else null
+	var given: Variant = null
+	if not nickname_answer.is_empty():
+		given = nickname_answer
 	if interactive and await TMessage.ask(_tree, ask):
 		var input: TGameScreen = TBw2NameInput.ask_nickname(_tree, caught_pokemon)
 		if input != null:

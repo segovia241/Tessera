@@ -1,3 +1,4 @@
+@warning_ignore("missing_tool")
 class_name TBw2WildActor
 extends TesseraActor
 ## A wild Pokémon out on the map (`TBw2WildOverworld`): the Pokémon it is, the encounter kind it came
@@ -29,16 +30,16 @@ const SPARKLE_MS: int = 2600
 
 ## Shows a balloon over the Pokémon (`TBw2WildEmote`: "!", angry, "?", worried, "…" while it
 ## sleeps) or a shiny one's sparkle.
-func show_emote(kind: TBw2WildEmote.Kind) -> TBw2WildEmote:
-	if kind == TBw2WildEmote.Kind.SLEEP and is_instance_valid(_sleep_mark):
+func show_emote(p_kind: TBw2WildEmote.Kind) -> TBw2WildEmote:
+	if p_kind == TBw2WildEmote.Kind.SLEEP and is_instance_valid(_sleep_mark):
 		return _sleep_mark
-	var emote: TBw2WildEmote = TBw2WildEmote.make(kind)
+	var emote: TBw2WildEmote = TBw2WildEmote.make(p_kind)
 	add_child(emote)
 	emote.position = Vector2(0, -_frame_height() * MARK_HEIGHT - lift_pixels())
-	if kind == TBw2WildEmote.Kind.SPARKLE:
+	if p_kind == TBw2WildEmote.Kind.SPARKLE:
 		emote.position = Vector2(0, -_frame_height() / 2.5 - lift_pixels())
 
-	if kind == TBw2WildEmote.Kind.SLEEP:
+	if p_kind == TBw2WildEmote.Kind.SLEEP:
 		_sleep_mark = emote
 	return emote
 

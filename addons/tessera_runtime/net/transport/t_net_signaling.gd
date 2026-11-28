@@ -4,7 +4,9 @@ extends RefCounted
 ## between two peers before they can talk directly. TNetInviteSignaling does it by hand with
 ## copy-paste codes; a signaling server provider would send the same blobs over a WebSocket.
 
+@warning_ignore("unused_signal")
 signal received(blob: Dictionary)
+@warning_ignore("unused_signal")
 signal status_changed(text: String)
 
 

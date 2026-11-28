@@ -215,10 +215,10 @@ func _on_blob(blob: Dictionary) -> void:
 		if p.is_empty():
 			set_status_key("NET_WEBRTC_UNKNOWN_ANSWER")
 			return
-		var conn: WebRTCPeerConnection = p["conn"]
-		conn.set_remote_description("answer", blob["sdp"])
+		var answer_conn: WebRTCPeerConnection = p["conn"]
+		answer_conn.set_remote_description("answer", blob["sdp"])
 		for c: Array in blob.get("candidates", []):
-			conn.add_ice_candidate(c[0], c[1], c[2])
+			answer_conn.add_ice_candidate(c[0], c[1], c[2])
 		set_status_key("NET_WEBRTC_CONNECTING_PLAYER")
 		return
 	if type != "offer":

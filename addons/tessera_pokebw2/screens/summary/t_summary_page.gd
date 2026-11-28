@@ -6,6 +6,7 @@ extends Control
 ## moves) extends this and overrides `can_enter`, `enter`, `leave`, `page_action` and
 ## `overview_action`.
 
+@warning_ignore("unused_signal")
 signal action_done(id: StringName, data: Variant)
 
 ## Translation key of the page name.

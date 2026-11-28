@@ -6,9 +6,13 @@ extends RefCounted
 ## lines (private and public versions paired), `request` for each side that must answer and `ended`
 ## when the battle is over. It has no AI and no knowledge of seats or networks.
 
+@warning_ignore("unused_signal")
 signal update(events: Array[TBattleEvent])
+@warning_ignore("unused_signal")
 signal request(side: String, request: TBattleRequest)
+@warning_ignore("unused_signal")
 signal choice_rejected(side: String, message: String)
+@warning_ignore("unused_signal")
 signal ended(winner: String)
 
 const SINGLES: String = "singles"

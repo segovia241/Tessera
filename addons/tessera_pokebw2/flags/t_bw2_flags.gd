@@ -32,8 +32,8 @@ static func register() -> void:
 		badge.description_key = "BW2_FLAG_BADGE_INFO"
 	var surf: TGameFlags.Definition = TGameFlags.define_switch(CAN_SURF, true, "BW2_FLAG_CAN_SURF", SECTION_FIELD, OWNER)
 	surf.description_key = "BW2_FLAG_CAN_SURF_INFO"
-	var no_encounters: TGameFlags.Definition = TGameFlags.define_switch(NO_ENCOUNTERS, false, "BW2_FLAG_NO_ENCOUNTERS", SECTION_FIELD, OWNER)
-	no_encounters.description_key = "BW2_FLAG_NO_ENCOUNTERS_INFO"
+	var blocked: TGameFlags.Definition = TGameFlags.define_switch(NO_ENCOUNTERS, false, "BW2_FLAG_NO_ENCOUNTERS", SECTION_FIELD, OWNER)
+	blocked.description_key = "BW2_FLAG_NO_ENCOUNTERS_INFO"
 	var repel: TGameFlags.Definition = TGameFlags.define_number(REPEL_STEPS, 0, 0, REPEL_MAX, "BW2_FLAG_REPEL_STEPS", SECTION_FIELD, OWNER)
 	repel.description_key = "BW2_FLAG_REPEL_STEPS_INFO"
 	repel.presets = PackedInt32Array([100, 200, 250])

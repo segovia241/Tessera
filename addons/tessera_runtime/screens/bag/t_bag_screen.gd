@@ -133,7 +133,7 @@ func current_art() -> TBagArt:
 
 
 ## Shows a pocket with the cursor on `cursor` (the place the bag remembers when negative).
-func show_pocket(index: int, cursor: int = -1) -> void:
+func show_pocket(index: int, p_cursor: int = -1) -> void:
 	if pocket_ids.is_empty():
 		pocket_index = 0
 		_fill_rows(&"", 0)
@@ -150,7 +150,7 @@ func show_pocket(index: int, cursor: int = -1) -> void:
 		var chosen_art: TBagArt = current_art()
 		var texture: Texture2D = chosen_art.picture(pocket_id, true) if chosen_art != null else null
 		bag_picture.texture = texture if texture != null else (pocket.icon if pocket != null else null)
-	_fill_rows(pocket_id, cursor if cursor >= 0 else bag.cursor(pocket_id))
+	_fill_rows(pocket_id, p_cursor if p_cursor >= 0 else bag.cursor(pocket_id))
 
 
 ## Shows the next (1) or previous (-1) pocket.
@@ -413,7 +413,7 @@ func _build_tabs() -> void:
 		tabs.append(tab)
 
 
-func _fill_rows(pocket_id: StringName, cursor: int) -> void:
+func _fill_rows(pocket_id: StringName, p_cursor: int) -> void:
 	item_rows.clear()
 	var list: Array[Control] = []
 	if rows != null and item_row_scene != null:
@@ -431,7 +431,7 @@ func _fill_rows(pocket_id: StringName, cursor: int) -> void:
 			list.append(row)
 	if empty_label != null:
 		empty_label.visible = list.is_empty()
-	set_items(list, clampi(cursor, 0, maxi(0, list.size() - 1)))
+	set_items(list, clampi(p_cursor, 0, maxi(0, list.size() - 1)))
 	_show_selected()
 
 

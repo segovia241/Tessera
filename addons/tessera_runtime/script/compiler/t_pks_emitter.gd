@@ -302,9 +302,9 @@ func _emit_script(script: TPksAst.ScriptStatement, text_labels: Dictionary) -> S
 			if not (stmt is TPksAst.CommandStatement):
 				break
 			if i == cur.statements.size() - 1 and (stmt.name == "end" or stmt.name == "return"):
-				var done: Chunk = Chunk.new(cur.id, -1, cur.statements.slice(0, i))
-				done.use_end = stmt.name == "end"
-				finals[done.id] = done
+				var end_chunk: Chunk = Chunk.new(cur.id, -1, cur.statements.slice(0, i))
+				end_chunk.use_end = stmt.name == "end"
+				finals[end_chunk.id] = end_chunk
 				finished = true
 				break
 			i += 1

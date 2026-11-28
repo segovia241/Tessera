@@ -1,4 +1,5 @@
 extends BattleItem
+@warning_ignore_start("unused_parameter", "unused_variable", "unused_private_class_variable", "shadowed_variable", "shadowed_variable_base_class", "shadowed_global_identifier", "incompatible_ternary", "standalone_ternary")
 
 func on_source_modify_damage(battle: Variant, damage: Variant = null, source: Variant = null, target: Variant = null, move: Variant = null) -> Variant:
 	if (((JS.getp(move, "type") == "Normal")) and (((((not (JS.truthy(JS.getp(target.volatiles, "substitute")))) or (JS.truthy(JS.getp(JS.getp(move, "flags"), "bypasssub"))))) or (((JS.getp(move, "infiltrates")) and ((JS.to_num(battle.gen) >= 6))))))):

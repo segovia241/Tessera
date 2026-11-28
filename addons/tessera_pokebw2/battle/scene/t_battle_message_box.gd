@@ -16,9 +16,9 @@ func _ready() -> void:
 	reserve_menu_space(false)
 
 
-func show_text(text: String) -> void:
+func show_text(p_text: String) -> void:
 	if label != null:
-		label.text = text
+		label.text = p_text
 
 
 func text() -> String:

@@ -35,7 +35,10 @@ func exec(s: Variant) -> Variant:
 	var out: Array = []
 	for i: int in m.get_group_count() + 1:
 		var g: String = m.get_string(i)
-		out.append(g if m.get_start(i) >= 0 else null)
+		if m.get_start(i) >= 0:
+			out.append(g)
+		else:
+			out.append(null)
 	return out
 
 
@@ -45,7 +48,9 @@ func match_all(s: Variant) -> Variant:
 	var out: Array = []
 	for m: RegExMatch in _re.search_all(JS.string(s)):
 		out.append(m.get_string())
-	return out if not out.is_empty() else JS.NULL
+	if out.is_empty():
+		return JS.NULL
+	return out
 
 
 func replace(s: String, replacement: Variant) -> String:

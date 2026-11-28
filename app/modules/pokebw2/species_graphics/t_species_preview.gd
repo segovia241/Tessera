@@ -158,7 +158,7 @@ func _draw_overworld() -> void:
 	var step: int = int(time * 60.0 / WALK_FRAME_TICKS) % 2
 	var scale_value: int = 1 if native_size else maxi(1, int(minf(size.x / (cell * 4.0 + 12.0), size.y / cell)))
 	var drawn: float = cell * scale_value
-	var gap: float = WALK_GAP if native_size else (size.x - drawn * 4.0) / 5.0
+	var gap: float = float(WALK_GAP) if native_size else (size.x - drawn * 4.0) / 5.0
 	var left: float = (size.x - drawn * 4.0 - gap * 3.0) / 2.0 if native_size else gap
 	var top: float = (size.y - drawn) / 2.0
 	for direction: int in 4:
@@ -178,7 +178,7 @@ func _draw_character_sheet(cell: float) -> void:
 	var step: int = 1 + int(time * 60.0 / WALK_FRAME_TICKS) % 2
 	var scale_value: int = 1 if native_size else maxi(1, int(minf(size.x / (cell * 4.0 + 12.0), size.y / cell)))
 	var drawn: float = cell * scale_value
-	var gap: float = WALK_GAP if native_size else (size.x - drawn * 4.0) / 5.0
+	var gap: float = float(WALK_GAP) if native_size else (size.x - drawn * 4.0) / 5.0
 	var left: float = (size.x - drawn * 4.0 - gap * 3.0) / 2.0 if native_size else gap
 	var top: float = (size.y - drawn) / 2.0
 	for row: int in 4:

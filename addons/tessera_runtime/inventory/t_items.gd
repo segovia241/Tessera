@@ -15,12 +15,12 @@ static var _resolvers: Array[Callable] = []
 static var _listers: Array[Callable] = []
 
 
-static func register(item: TItem) -> void:
-	if item == null or item.id == &"":
+static func register(p_item: TItem) -> void:
+	if p_item == null or p_item.id == &"":
 		push_warning("TItems: an item needs an id")
 		return
-	_items[item.id] = item
-	_missing.erase(item.id)
+	_items[p_item.id] = p_item
+	_missing.erase(p_item.id)
 
 
 static func unregister(id: StringName) -> void:
@@ -38,9 +38,9 @@ static func register_folder(folder: String) -> int:
 		var file_name: String = file.trim_suffix(".remap")
 		if file_name.get_extension() != "tres":
 			continue
-		var item: TItem = load(folder.path_join(file_name)) as TItem
-		if item != null and item.id != &"":
-			register(item)
+		var found_item: TItem = load(folder.path_join(file_name)) as TItem
+		if found_item != null and found_item.id != &"":
+			register(found_item)
 			count += 1
 	return count
 
@@ -111,11 +111,11 @@ static func ids() -> PackedStringArray:
 	return list
 
 
-static func register_pocket(pocket: TItemPocket) -> void:
-	if pocket == null or pocket.id == &"":
+static func register_pocket(p_pocket: TItemPocket) -> void:
+	if p_pocket == null or p_pocket.id == &"":
 		push_warning("TItems: a pocket needs an id")
 		return
-	_pockets[pocket.id] = pocket
+	_pockets[p_pocket.id] = p_pocket
 
 
 static func unregister_pocket(id: StringName) -> void:

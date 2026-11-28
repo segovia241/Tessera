@@ -37,7 +37,10 @@ func _write_line(type: String, msg: String) -> void:
 			else:
 				battle.choose(type, msg)
 		"forcewin", "forcetie":
-			battle.win(type == "forcewin" and msg if not msg.is_empty() else JS.NULL)
+			var winner: Variant = JS.NULL
+			if not msg.is_empty():
+				winner = type == "forcewin" and msg
+			battle.win(winner)
 			if not msg.is_empty():
 				battle.inputLog.append(">%s %s" % [type, msg])
 			else:
@@ -46,7 +49,10 @@ func _write_line(type: String, msg: String) -> void:
 			battle.lose(msg)
 			battle.inputLog.append(">forcelose %s" % msg)
 		"reseed":
-			battle.resetRNG(msg if not msg.is_empty() else null)
+			var seed_text: Variant = null
+			if not msg.is_empty():
+				seed_text = msg
+			battle.resetRNG(seed_text)
 			battle.inputLog.append(">reseed %s" % battle.prng.getSeed())
 		"tiebreak":
 			battle.tiebreak()

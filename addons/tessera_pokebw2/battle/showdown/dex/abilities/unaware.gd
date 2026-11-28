@@ -1,4 +1,5 @@
 extends BattleAbility
+@warning_ignore_start("unused_parameter", "unused_variable", "unused_private_class_variable", "shadowed_variable", "shadowed_variable_base_class", "shadowed_global_identifier", "incompatible_ternary", "standalone_ternary")
 
 func on_any_modify_boost(battle: Variant, boosts: Variant = null, pokemon: Variant = null) -> Variant:
 	var unawareUser: Variant = JS.getp(battle.effectState, "target")

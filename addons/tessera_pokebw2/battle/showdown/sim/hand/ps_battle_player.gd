@@ -2,6 +2,8 @@ class_name PSBattlePlayer
 extends PSObject
 
 var stream: Variant = null
+## Named as Showdown's BattlePlayer field (read by the translated code).
+@warning_ignore("shadowed_global_identifier")
 var log: Array = []
 var debug: bool = false
 

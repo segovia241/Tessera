@@ -225,7 +225,9 @@ static func _end(ctx: TScriptContext, _a: PackedStringArray) -> Variant:
 
 static func _return(ctx: TScriptContext, _a: PackedStringArray) -> Variant:
 	ctx.do_return()
-	return TScriptContext.STOP if ctx.done else null
+	if ctx.done:
+		return TScriptContext.STOP
+	return null
 
 
 static func _goto(ctx: TScriptContext, a: PackedStringArray) -> Variant:

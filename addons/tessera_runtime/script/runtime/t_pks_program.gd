@@ -38,10 +38,10 @@ static func from_source(source: String, file_path: String = "", options: Diction
 	return program
 
 
-func load_inc(text: String) -> void:
-	source_inc = text
+func load_inc(p_text: String) -> void:
+	source_inc = p_text
 	var line: int = 0
-	for raw_line: String in text.split("\n"):
+	for raw_line: String in p_text.split("\n"):
 		var s: String = raw_line.strip_edges()
 		if s.is_empty():
 			continue

@@ -444,15 +444,15 @@ func _process(delta: float) -> void:
 	_place_puffs()
 	_update_bolts(step)
 	if _ghost.visible:
-		var material: ShaderMaterial = _sync_ghost(_ghost)
-		if material != null:
+		var shader_material: ShaderMaterial = _sync_ghost(_ghost)
+		if shader_material != null:
 			var glow: Color = gmax_bolt_color.lerp(aura_color, 0.5) if gigantamax else aura_color
 			var amount: float = _aura * (0.65 + 0.35 * sin(_time * TAU * aura_pulse)) * sprite.modulate.a
-			material.set_shader_parameter(&"glow", glow)
-			material.set_shader_parameter(&"amount", amount)
-			material.set_shader_parameter(&"tint", glow)
-			material.set_shader_parameter(&"tint_amount", amount * 0.12)
-			material.set_shader_parameter(&"width", aura_width)
+			shader_material.set_shader_parameter(&"glow", glow)
+			shader_material.set_shader_parameter(&"amount", amount)
+			shader_material.set_shader_parameter(&"tint", glow)
+			shader_material.set_shader_parameter(&"tint_amount", amount * 0.12)
+			shader_material.set_shader_parameter(&"width", aura_width)
 	_redraw()
 
 

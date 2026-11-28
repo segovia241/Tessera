@@ -7,6 +7,7 @@ extends Control
 ## Override `_opened`, `_closing` and `_action`; call `close(result)` to leave and `open(id, args)`
 ## to put another screen on top.
 
+@warning_ignore("unused_signal")
 signal closed(result: Variant)
 
 const ACTIONS: Array[StringName] = [&"interact", &"cancel", &"menu", &"pause", &"move_up", &"move_down", &"move_left", &"move_right"]

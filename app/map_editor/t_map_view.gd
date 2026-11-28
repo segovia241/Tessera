@@ -328,11 +328,11 @@ func _draw_cursor(tile: Vector2, bounds: Rect2) -> void:
 	if tool == Tool.PENCIL and stamp != null and active_layer != null and active_layer.tile_set != null:
 		cursor_size = stamp.size
 		var origin: Vector2i = _snap(_last_cell) if _painting else _last_cell
-		for offset: Vector2i in stamp.tiles:
-			var placed: TTileCells.Tile = stamp.tiles[offset]
+		for shift: Vector2i in stamp.tiles:
+			var placed: TTileCells.Tile = stamp.tiles[shift]
 			var source: TEditorTileSet.Source = active_layer.tile_set.sources.get(placed.source)
 			if source != null and source.texture != null:
-				draw_texture_rect_region(source.texture, Rect2(Vector2(origin + offset) * tile, tile), source.region(placed.atlas), Color(1, 1, 1, 0.65))
+				draw_texture_rect_region(source.texture, Rect2(Vector2(origin + shift) * tile, tile), source.region(placed.atlas), Color(1, 1, 1, 0.65))
 		draw_rect(Rect2(Vector2(origin) * tile, Vector2(cursor_size) * tile), accent, false, 2.0 / zoom)
 		return
 	draw_rect(Rect2(Vector2(_last_cell) * tile, Vector2(cursor_size) * tile), accent, false, 2.0 / zoom)
@@ -507,8 +507,8 @@ func _finish_pick(cell: Vector2i) -> void:
 func _snap(cell: Vector2i) -> Vector2i:
 	if stamp == null or stamp.size == Vector2i.ONE:
 		return cell
-	var offset: Vector2i = cell - _stroke_origin
-	return cell - Vector2i(posmod(offset.x, stamp.size.x), posmod(offset.y, stamp.size.y))
+	var shift: Vector2i = cell - _stroke_origin
+	return cell - Vector2i(posmod(shift.x, stamp.size.x), posmod(shift.y, stamp.size.y))
 
 
 func _paint_at(cell: Vector2i) -> void:

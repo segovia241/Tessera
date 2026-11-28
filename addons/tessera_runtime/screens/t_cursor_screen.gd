@@ -16,6 +16,7 @@ const REPEATING: Array[StringName] = [&"move_up", &"move_down", &"move_left", &"
 ## The scroll area that holds the list, scrolled to keep the selected item in view.
 @export var scroll: ScrollContainer
 ## Moving up from the first item goes to the last one, and the other way round.
+@warning_ignore("shadowed_global_identifier")
 @export var wrap: bool = true
 ## Pixels the cursor grows around the selected item.
 @export var cursor_margin: int = 2

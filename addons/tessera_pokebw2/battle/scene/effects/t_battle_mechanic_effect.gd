@@ -8,6 +8,7 @@ extends Node2D
 ## lights are smooth gradients (linear filter); the copies of pixel art it shows stay sharp.
 @warning_ignore_start("integer_division")
 
+@warning_ignore("unused_signal")
 signal finished
 
 const OUTLINE_SHADER: Shader = preload("res://addons/tessera_pokebw2/battle/scene/effects/outline.gdshader")
@@ -139,17 +140,17 @@ func set_silhouette(amount: float, color: Color) -> void:
 
 ## Flattens `sprite` towards `color` (0 removes the material).
 static func apply_silhouette(sprite: Sprite2D, amount: float, color: Color) -> void:
-	var material: ShaderMaterial = sprite.material as ShaderMaterial
+	var shader_material: ShaderMaterial = sprite.material as ShaderMaterial
 	if amount <= 0.0:
-		if material != null and material.shader == SILHOUETTE_SHADER:
+		if shader_material != null and shader_material.shader == SILHOUETTE_SHADER:
 			sprite.material = null
 		return
-	if material == null or material.shader != SILHOUETTE_SHADER:
-		material = ShaderMaterial.new()
-		material.shader = SILHOUETTE_SHADER
-		sprite.material = material
-	material.set_shader_parameter(&"flat_color", color)
-	material.set_shader_parameter(&"amount", amount)
+	if shader_material == null or shader_material.shader != SILHOUETTE_SHADER:
+		shader_material = ShaderMaterial.new()
+		shader_material.shader = SILHOUETTE_SHADER
+		sprite.material = shader_material
+	shader_material.set_shader_parameter(&"flat_color", color)
+	shader_material.set_shader_parameter(&"amount", amount)
 
 
 func _silhouette_step(color: Color) -> Callable:
@@ -188,9 +189,9 @@ func _draw_fade() -> void:
 
 func _make_ghost(parent: Node2D) -> Sprite2D:
 	var ghost: Sprite2D = Sprite2D.new()
-	var material: ShaderMaterial = ShaderMaterial.new()
-	material.shader = OUTLINE_SHADER
-	ghost.material = material
+	var shader_material: ShaderMaterial = ShaderMaterial.new()
+	shader_material.shader = OUTLINE_SHADER
+	ghost.material = shader_material
 	ghost.visible = false
 	parent.add_child(ghost)
 	return ghost
@@ -220,12 +221,12 @@ func _sync_ghost(ghost: Sprite2D) -> ShaderMaterial:
 		var columns: int = maxi(1, sprite.hframes)
 		var frame_size: Vector2 = texture_size / Vector2(columns, maxi(1, sprite.vframes))
 		cell = Rect2(Vector2(sprite.frame % columns, sprite.frame / columns) * frame_size, frame_size)
-	var material: ShaderMaterial = ghost.material as ShaderMaterial
-	material.set_shader_parameter(&"frame_uv", Vector4(cell.position.x / texture_size.x, cell.position.y / texture_size.y, cell.end.x / texture_size.x, cell.end.y / texture_size.y))
+	var shader_material: ShaderMaterial = ghost.material as ShaderMaterial
+	shader_material.set_shader_parameter(&"frame_uv", Vector4(cell.position.x / texture_size.x, cell.position.y / texture_size.y, cell.end.x / texture_size.x, cell.end.y / texture_size.y))
 	var quad_position: Vector2 = sprite.offset - (cell.size * 0.5 if sprite.centered else Vector2.ZERO)
-	material.set_shader_parameter(&"quad_center", quad_position + cell.size * 0.5)
-	material.set_shader_parameter(&"flip_x", -1.0 if sprite.flip_h else 1.0)
-	return material
+	shader_material.set_shader_parameter(&"quad_center", quad_position + cell.size * 0.5)
+	shader_material.set_shader_parameter(&"flip_x", -1.0 if sprite.flip_h else 1.0)
+	return shader_material
 
 
 ## A band along `points` with a width and a colour per point: widths that go to zero at the ends
@@ -333,6 +334,6 @@ static func radial_texture(offsets: PackedFloat32Array, alphas: PackedFloat32Arr
 
 
 static func additive() -> CanvasItemMaterial:
-	var material: CanvasItemMaterial = CanvasItemMaterial.new()
-	material.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-	return material
+	var shader_material: CanvasItemMaterial = CanvasItemMaterial.new()
+	shader_material.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	return shader_material

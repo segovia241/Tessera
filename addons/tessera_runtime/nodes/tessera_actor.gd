@@ -224,8 +224,8 @@ static func z_for_elevation(e: int) -> int:
 	return 0
 
 
-func _make_controller(seed: int) -> TController:
-	return TNpcController.from_settings(movement, seed, facing, directions, bump, route, clockwise, patrol, speed)
+func _make_controller(p_seed: int) -> TController:
+	return TNpcController.from_settings(movement, p_seed, facing, directions, bump, route, clockwise, patrol, speed)
 
 
 func _validate_property(property: Dictionary) -> void:
@@ -451,10 +451,10 @@ func _snap_to_grid() -> void:
 	if m == null:
 		return
 	var t: int = m.get_tile_size()
-	var snapped: Vector2 = m.to_global(position_for_pixel(cell_from_position() * t))
-	if not global_position.is_equal_approx(snapped):
+	var snapped_position: Vector2 = m.to_global(position_for_pixel(cell_from_position() * t))
+	if not global_position.is_equal_approx(snapped_position):
 		set_notify_transform(false)
-		global_position = snapped
+		global_position = snapped_position
 		set_notify_transform(true)
 
 

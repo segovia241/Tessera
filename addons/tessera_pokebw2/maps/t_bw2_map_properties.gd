@@ -81,10 +81,10 @@ func respawn_cell() -> Vector2i:
 @export_file("*.tscn") var emerge_map: String = ""
 
 
-func music_for(season: Season) -> AudioStream:
+func music_for(p_season: Season) -> AudioStream:
 	if not seasonal_music:
 		return null
-	match season:
+	match p_season:
 		Season.SPRING:
 			return music_spring
 		Season.SUMMER:
@@ -96,8 +96,8 @@ func music_for(season: Season) -> AudioStream:
 
 
 func resolve_music() -> AudioStream:
-	var seasonal: AudioStream = music_for(season)
-	return seasonal if seasonal != null else music
+	var seasonal_map: AudioStream = music_for(season)
+	return seasonal_map if seasonal_map != null else music
 
 
 func is_seasonal() -> bool:

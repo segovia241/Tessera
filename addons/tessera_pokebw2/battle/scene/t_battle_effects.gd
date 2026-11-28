@@ -403,6 +403,7 @@ func field(effect_id: String, started: bool, space: Node2D = null) -> void:
 		_field_effects.erase(effect_id)
 		if ending != null and is_instance_valid(ending) and not ending.is_queued_for_deletion():
 			if speed > 0.0:
+				@warning_ignore("redundant_await")
 				await ending.stop()
 			else:
 				ending.queue_free()
@@ -422,6 +423,7 @@ func field(effect_id: String, started: bool, space: Node2D = null) -> void:
 	effect.setup(speed)
 	if effect.persistent:
 		_field_effects[effect_id] = effect
+	@warning_ignore("redundant_await")
 	await effect.start()
 
 

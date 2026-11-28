@@ -19,8 +19,8 @@ func _init() -> void:
 		quit(1)
 		return
 	var source: String = args[0]
-	var root: String = args[1] if args.size() > 1 else "res://"
-	var out: String = ProjectSettings.globalize_path(root.path_join(OUT_DIR))
+	var scene_root: String = args[1] if args.size() > 1 else "res://"
+	var out: String = ProjectSettings.globalize_path(scene_root.path_join(OUT_DIR))
 	DirAccess.make_dir_recursive_absolute(out)
 	var bw2: String = source.path_join("bw2")
 	for name: String in DirAccess.get_directories_at(bw2):

@@ -27,14 +27,14 @@ func setup(data: Dictionary) -> void:
 	fonts = data.get("fonts", {})
 	text_replacements = data.get("textReplacements", [])
 	_compiled.clear()
-	for tr: Variant in text_replacements:
-		var c: Dictionary = {"literal": "", "regex": null, "replacement": String(tr.get("replacement", ""))}
-		if bool(tr.get("regex", false)):
+	for translation: Variant in text_replacements:
+		var c: Dictionary = {"literal": "", "regex": null, "replacement": String(translation.get("replacement", ""))}
+		if bool(translation.get("regex", false)):
 			var re: RegEx = RegEx.new()
-			if re.compile(String(tr.get("pattern", ""))) == OK:
+			if re.compile(String(translation.get("pattern", ""))) == OK:
 				c["regex"] = re
 		else:
-			c["literal"] = String(tr.get("pattern", ""))
+			c["literal"] = String(translation.get("pattern", ""))
 		_compiled.append(c)
 	loaded = true
 

@@ -1,5 +1,6 @@
 class_name PSRulesets
 extends RefCounted
+@warning_ignore_start("unused_parameter", "unused_variable", "unused_private_class_variable", "shadowed_variable", "shadowed_variable_base_class", "shadowed_global_identifier", "incompatible_ternary", "standalone_ternary")
 
 static var Rulesets: Dictionary = {
 	"standardag": {"effectType": "ValidatorRule", "name": "Standard AG", "desc": "The minimal ruleset for Anything Goes", "ruleset": ["Obtainable", "Team Preview", "HP Percentage Mod", "Cancel Mod", "Endless Battle Clause"]},

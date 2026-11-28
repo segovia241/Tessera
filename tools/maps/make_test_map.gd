@@ -96,10 +96,10 @@ func _initialize() -> void:
 	var demo_out: String = DEMO.path_join(OUT)
 	_save(packed, demo_out)
 	_write(TEMPLATE.path_join(OUT), _template_text(FileAccess.get_file_as_string(demo_out)))
-	for root: String in [DEMO, TEMPLATE]:
-		var prefix: String = DEMO if root == DEMO else "res://"
+	for scene_root: String in [DEMO, TEMPLATE]:
+		var prefix: String = DEMO if scene_root == DEMO else "res://"
 		for file: String in EMERALD_MAPS:
-			var path: String = root.path_join("maps").path_join(file)
+			var path: String = scene_root.path_join("maps").path_join(file)
 			var text: String = FileAccess.get_file_as_string(path)
 			text = _share(text, prefix.path_join(OUT))
 			if file == "petalburg_city.tscn":

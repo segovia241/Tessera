@@ -792,13 +792,13 @@ func _refresh_text() -> void:
 	var width: float = field_label.get_minimum_size().x if not text.is_empty() else 0.0
 	field_label.size = Vector2(width, field_label.size.y)
 	var caret_width: float = field_caret.size.x if field_caret != null else 0.0
-	var scroll: float = maxf(0.0, width + caret_width - field.size.x)
-	field_label.position.x = -scroll
+	var scroll_to: float = maxf(0.0, width + caret_width - field.size.x)
+	field_label.position.x = -scroll_to
 	if field_caret != null:
-		field_caret.position.x = width - scroll
+		field_caret.position.x = width - scroll_to
 		field_caret.visible = has_room()
 	if field_overflow != null:
-		field_overflow.visible = scroll > 0.0
+		field_overflow.visible = scroll_to > 0.0
 
 
 func _play(stream: AudioStream) -> void:

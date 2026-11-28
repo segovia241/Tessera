@@ -2,10 +2,10 @@ class_name PSMultiset
 extends JSMap
 
 
-func _init(entries: Variant = null) -> void:
+func _init(p_entries: Variant = null) -> void:
 	if PSObject._skip_init:
 		return
-	super(entries)
+	super(p_entries)
 
 
 func get_(k: Variant) -> Variant:

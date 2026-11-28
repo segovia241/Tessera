@@ -159,10 +159,10 @@ func unbind() -> void:
 	controller = null
 
 
-func set_layout(per_side: int) -> void:
+func set_layout(p_per_side: int) -> void:
 	var chosen: TBattleLayout = null
 	for candidate: TBattleLayout in layouts:
-		if candidate.per_side == per_side:
+		if candidate.per_side == p_per_side:
 			chosen = candidate
 			break
 	if chosen == null and not layouts.is_empty():
@@ -198,8 +198,8 @@ func foe_side() -> String:
 	return "p2" if viewer == "p1" else "p1"
 
 
-func slot_for(position: String) -> TBattleSlot:
-	return _slots.get(position, null)
+func slot_for(p_position: String) -> TBattleSlot:
+	return _slots.get(p_position, null)
 
 
 func active_slots() -> Array[TBattleSlot]:
@@ -482,9 +482,9 @@ func _active_name(index: int) -> String:
 
 func _free_switches() -> Array[int]:
 	var result: Array[int] = []
-	for position: int in request.switch_targets():
-		if not _picks.has(position):
-			result.append(position)
+	for battle_position: int in request.switch_targets():
+		if not _picks.has(battle_position):
+			result.append(battle_position)
 	return result
 
 
@@ -572,16 +572,16 @@ func _on_target_chosen(target: int) -> void:
 	_commit(move_choice(_move_index, target, _move_mechanic), _move_mechanic)
 
 
-func _on_member_chosen(position: int) -> void:
+func _on_member_chosen(p_position: int) -> void:
 	if request.kind == TBattleRequest.Kind.TEAM_PREVIEW:
-		_picks.append(position)
+		_picks.append(p_position)
 		if _picks.size() >= preview_leads():
 			_send_team()
 		else:
 			_open_preview()
 		return
-	_picks.append(position)
-	_commit("switch %d" % position, "")
+	_picks.append(p_position)
+	_commit("switch %d" % p_position, "")
 
 
 func _commit(choice: String, mechanic: String) -> void:
@@ -609,8 +609,8 @@ func _open_preview() -> void:
 
 func _send_team() -> void:
 	var order: String = ""
-	for position: int in _picks:
-		order += str(position)
+	for battle_position: int in _picks:
+		order += str(battle_position)
 	for i: int in request.team.size():
 		if not _picks.has(i + 1) and not request.team[i].partner:
 			order += str(i + 1)

@@ -457,9 +457,9 @@ func _draw_curtains(origin: Vector2, zoom: float) -> void:
 		var content: Array = _curtain_at(frames, _curtain_frame)
 		if content.is_empty():
 			continue
-		var scale: Vector2 = Vector2(float(content[1]) / FX, float(content[2]) / FX)
+		var curtain_scale: Vector2 = Vector2(float(content[1]) / FX, float(content[2]) / FX)
 		var centre: Vector2 = origin + (Vector2(128.0, 96.0) + Vector2(float(content[4]), float(content[5]))) * zoom
-		var box: Vector2 = Vector2(maxf(128.0 * scale.x * zoom, size.x * 1.2), 32.0 * scale.y * zoom)
+		var box: Vector2 = Vector2(maxf(128.0 * curtain_scale.x * zoom, size.x * 1.2), 32.0 * curtain_scale.y * zoom)
 		draw_texture_rect(_curtain, Rect2(centre - box / 2.0, box), false)
 
 

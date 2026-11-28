@@ -1,4 +1,5 @@
 extends BattleMove
+@warning_ignore_start("unused_parameter", "unused_variable", "unused_private_class_variable", "shadowed_variable", "shadowed_variable_base_class", "shadowed_global_identifier", "incompatible_ternary", "standalone_ternary")
 
 func condition__on_field_start(battle: Variant, field: Variant = null, source: Variant = null) -> Variant:
 	battle.add("-fieldstart", "move: Water Sport", ("[of] " + JS.string(source)))

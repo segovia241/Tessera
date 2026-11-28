@@ -120,21 +120,21 @@ func _update_responsive() -> void:
 
 func show_create_dialog() -> TCreateProjectDialog:
 	var dialog: TCreateProjectDialog = TCreateProjectDialog.new(app.service, app.projects_dir, app.modules.project_templates())
-	dialog.create_requested.connect(func(project_name: String, parent_dir: String, template_id: StringName, size: Vector2i) -> void:
-		_create(dialog, project_name, parent_dir, template_id, size))
+	dialog.create_requested.connect(func(project_name: String, parent_dir: String, template_id: StringName, p_size: Vector2i) -> void:
+		_create(dialog, project_name, parent_dir, template_id, p_size))
 	dialog.open(self)
 	return dialog
 
 
 func _create(dialog: TCreateProjectDialog, project_name: String, parent_dir: String, template_id: StringName,
-		size: Vector2i = Vector2i.ZERO) -> void:
+		p_size: Vector2i = Vector2i.ZERO) -> void:
 	var overlays: Array = []
 	var template: Dictionary = app.modules.find_template(template_id)
 	if not template.is_empty():
 		overlays = template.get("overlays", [])
 	var screens: Dictionary = template.get("screens", {}) as Dictionary
 	var art: PackedStringArray = PackedStringArray(template.get("art", []))
-	var info: Dictionary = app.service.create_project(project_name, parent_dir, overlays, size, screens, art, template.get("settings", {}) as Dictionary)
+	var info: Dictionary = app.service.create_project(project_name, parent_dir, overlays, p_size, screens, art, template.get("settings", {}) as Dictionary)
 	if info.is_empty():
 		dialog.folder_field.error = app.service.last_error
 		return

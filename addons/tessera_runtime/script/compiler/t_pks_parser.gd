@@ -1207,11 +1207,11 @@ func _parse_boolean_expression(single: bool, negated: bool, script_name: String)
 			return _fail(open, "missing closing ')' for nested boolean expression")
 		if _peek_is(TPksToken.AND) or _peek_is(TPksToken.OR):
 			_next_token()
-			var r: Variant = _parse_right_side_expression(n[0], single, negated, script_name)
-			if r == null:
+			var right: Variant = _parse_right_side_expression(n[0], single, negated, script_name)
+			if right == null:
 				return null
-			_imp_add(imp, r[1])
-			return [r[0], imp]
+			_imp_add(imp, right[1])
+			return [right[0], imp]
 		_next_token()
 		return [n[0], imp]
 	var leaf: Variant = _parse_leaf_boolean_expression(script_name)
@@ -1243,7 +1243,7 @@ static func _negated_operator(op: String) -> String:
 	return op
 
 
-func _parse_right_side_expression(left: TPksAst.BooleanExpression, single: bool, negated: bool, script_name: String) -> Variant:
+func _parse_right_side_expression(left: TPksAst.BooleanExpression, _single: bool, negated: bool, script_name: String) -> Variant:
 	var imp: Dictionary = _new_imp()
 	var cur_type: String = _cur["type"]
 	if negated:

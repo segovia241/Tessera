@@ -79,10 +79,10 @@ static func is_event_pressed(game_action: StringName, event: InputEvent) -> bool
 	return false
 
 
-static func register(game_action: StringName, default_buttons: PackedInt32Array) -> void:
+static func register(game_action: StringName, p_default_buttons: PackedInt32Array) -> void:
 	_ensure_builtin()
 	var clean: PackedInt32Array = PackedInt32Array()
-	for id: int in default_buttons:
+	for id: int in p_default_buttons:
 		if TPad.is_valid(id) and not clean.has(id):
 			clean.append(id)
 	if not _registered.has(game_action):

@@ -11,9 +11,13 @@ extends RefCounted
 ## slot it starts with. A partner sees everything its side sees and gets the side's requests
 ## already reduced to the slots it chooses for (`TBattleRequest.slots`).
 
+@warning_ignore("unused_signal")
 signal events_received(events: Array[TBattleEvent])
+@warning_ignore("unused_signal")
 signal request_received(request: TBattleRequest)
+@warning_ignore("unused_signal")
 signal choice_rejected(message: String)
+@warning_ignore("unused_signal")
 signal ended(winner: String)
 ## Partner seats: the partner started or stopped owing a choice.
 signal partner_waiting_changed(waiting: bool)

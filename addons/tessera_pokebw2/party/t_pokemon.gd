@@ -68,8 +68,8 @@ var gigantamax: bool = false
 
 ## A new Pokémon as a wild one would be: its last four level-up moves, random nature, ability,
 ## gender and IVs. Null when the dex has no such species.
-static func create(species_name: String, at_level: int = 5, rng: RandomNumberGenerator = null) -> TPokemon:
-	var entry: BattleSpecies = BattleDex.get_species(species_name)
+static func create(p_species_name: String, at_level: int = 5, rng: RandomNumberGenerator = null) -> TPokemon:
+	var entry: BattleSpecies = BattleDex.get_species(p_species_name)
 	if entry == null:
 		return null
 	var random: RandomNumberGenerator = rng
@@ -93,8 +93,8 @@ static func create(species_name: String, at_level: int = 5, rng: RandomNumberGen
 	else:
 		pokemon.gender = "M" if random.randf() < float(entry.gender_ratio.get("M", 0.5)) else "F"
 	pokemon.shiny = random.randi() % 4096 == 0
-	for stat: String in STATS:
-		pokemon.ivs[stat] = random.randi() % (MAX_IV + 1)
+	for stat_name: String in STATS:
+		pokemon.ivs[stat_name] = random.randi() % (MAX_IV + 1)
 	pokemon.personality = int(random.randi())
 	pokemon.moves = level_up_moves(entry, pokemon.level)
 	pokemon.restore_pp()
@@ -134,17 +134,17 @@ static func level_up_moves(entry: BattleSpecies, at_level: int) -> PackedStringA
 
 
 ## One stat with the standard formula.
-static func compute_stat(stat: String, base: int, iv: int, ev: int, at_level: int, stat_nature: BattleNature = null) -> int:
+static func compute_stat(p_stat: String, base: int, iv: int, ev: int, at_level: int, stat_nature: BattleNature = null) -> int:
 	var inner: int = 2 * base + iv + ev / 4
-	if stat == "hp":
+	if p_stat == "hp":
 		if base == 1:
 			return 1
 		return inner * at_level / 100 + at_level + 10
 	var value: int = inner * at_level / 100 + 5
 	if stat_nature != null:
-		if stat_nature.plus == stat and stat_nature.minus != stat:
+		if stat_nature.plus == p_stat and stat_nature.minus != p_stat:
 			value = value * 110 / 100
-		elif stat_nature.minus == stat and stat_nature.plus != stat:
+		elif stat_nature.minus == p_stat and stat_nature.plus != p_stat:
 			value = value * 90 / 100
 	return value
 

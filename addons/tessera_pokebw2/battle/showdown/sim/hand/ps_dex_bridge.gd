@@ -104,7 +104,9 @@ static func _entry_loader(table: String) -> Callable:
 		if data != null:
 			return data
 		var resource: BattleDexEntry = BattleDex._fetch(table, id)
-		return entry_data(table, resource) if resource != null else null
+		if resource == null:
+			return null
+		return entry_data(table, resource)
 
 
 static func _derived_loader(name: String, slow: Callable) -> Callable:
@@ -124,7 +126,9 @@ static func _formats_data_of(id: String) -> Variant:
 	if species == null:
 		return null
 	var data: Dictionary = BattleDexSchema.formats_data_out(species)
-	return data if not data.is_empty() else null
+	if data.is_empty():
+		return null
+	return data
 
 
 static func _learnset_of(id: String) -> Variant:

@@ -1,4 +1,5 @@
 extends BattleAbility
+@warning_ignore_start("unused_parameter", "unused_variable", "unused_private_class_variable", "shadowed_variable", "shadowed_variable_base_class", "shadowed_global_identifier", "incompatible_ternary", "standalone_ternary")
 
 func on_any_switch_in(battle: Variant) -> Variant:
 	JS.call_fn((JS.getp((battle.effect), "onUpdate")), battle, [JS.getp(battle.effectState, "target")])

@@ -1,4 +1,5 @@
 extends BattleAbility
+@warning_ignore_start("unused_parameter", "unused_variable", "unused_private_class_variable", "shadowed_variable", "shadowed_variable_base_class", "shadowed_global_identifier", "incompatible_ternary", "standalone_ternary")
 
 func on_after_move_secondary_self(battle: Variant, source: Variant = null, target: Variant = null, move: Variant = null) -> Variant:
 	if ((((((((((((not (JS.truthy(move))) or (JS.seq(source.switchFlag, true)))) or (not (JS.truthy(JS.getp(move, "hitTargets")))))) or (JS.truthy(source.item)))) or (JS.truthy(JS.getp(source.volatiles, "gem"))))) or (JS.seq(JS.getp(move, "id"), "fling")))) or ((JS.getp(move, "category") == "Status"))):

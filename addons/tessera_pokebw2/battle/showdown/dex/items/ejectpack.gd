@@ -1,4 +1,5 @@
 extends BattleItem
+@warning_ignore_start("unused_parameter", "unused_variable", "unused_private_class_variable", "shadowed_variable", "shadowed_variable_base_class", "shadowed_global_identifier", "incompatible_ternary", "standalone_ternary")
 
 func on_after_boost(battle: Variant, boost: Variant = null, pokemon: Variant = null) -> Variant:
 	if ((JS.truthy(JS.getp(battle.effectState, "eject"))) or (JS.seq((null if JS.nullish(battle.activeMove) else JS.getp(battle.activeMove, "id")), "partingshot"))):

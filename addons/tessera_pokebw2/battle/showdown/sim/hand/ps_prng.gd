@@ -8,17 +8,17 @@ static var trace_limit: int = -1
 static var trace: Array = []
 
 
-func _init(seed: Variant = null, initialSeed: Variant = null) -> void:
-	if not JS.truthy(seed):
-		seed = PSPRNG.generateSeed()
-	if seed is Array:
-		seed = JS.join(seed, ",")
-	startingSeed = initialSeed if not JS.nullish(initialSeed) else seed
-	rng = BattlePRNG.new(String(seed), String(startingSeed))
+func _init(p_seed: Variant = null, initialSeed: Variant = null) -> void:
+	if not JS.truthy(p_seed):
+		p_seed = PSPRNG.generateSeed()
+	if p_seed is Array:
+		p_seed = JS.join(p_seed, ",")
+	startingSeed = initialSeed if not JS.nullish(initialSeed) else p_seed
+	rng = BattlePRNG.new(String(p_seed), String(startingSeed))
 
 
-func setSeed(seed: Variant) -> void:
-	rng.set_seed(String(seed))
+func setSeed(p_seed: Variant) -> void:
+	rng.set_seed(String(p_seed))
 
 
 func getSeed() -> String:
@@ -77,8 +77,8 @@ static func generateSeed() -> String:
 	return BattlePRNG.generate_seed()
 
 
-static func convertSeed(seed: Variant) -> String:
-	return JS.join(seed, ",") if seed is Array else String(seed)
+static func convertSeed(p_seed: Variant) -> String:
+	return JS.join(p_seed, ",") if p_seed is Array else String(p_seed)
 
 
 static func get_(prng: Variant = null) -> PSPRNG:

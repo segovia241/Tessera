@@ -243,13 +243,13 @@ static func _curve(anim: Variant, t: float, unit: float, fallback: float) -> flo
 	if not anim is Dictionary:
 		return fallback
 	var curve: Dictionary = anim
-	var start: float = float(curve.get("start", unit)) / unit
+	var begin: float = float(curve.get("start", unit)) / unit
 	var mid: float = float(curve.get("mid", unit)) / unit
 	var end: float = float(curve.get("end", unit)) / unit
 	var in_at: float = float(curve.get("in", 0)) / 255.0
 	var out_at: float = float(curve.get("out", 255)) / 255.0
 	if t < in_at:
-		return lerpf(start, mid, t / maxf(in_at, 0.001))
+		return lerpf(begin, mid, t / maxf(in_at, 0.001))
 	if t < out_at:
 		return mid
 	return lerpf(mid, end, (t - out_at) / maxf(1.0 - out_at, 0.001))
@@ -261,15 +261,15 @@ static func _color(data: Dictionary, t: float) -> Color:
 	if not anim is Dictionary:
 		return base
 	var curve: Dictionary = anim
-	var start: Color = _rgb(curve.get("start", {}))
+	var begin: Color = _rgb(curve.get("start", {}))
 	var end: Color = _rgb(curve.get("end", {}))
 	var in_at: float = float(curve.get("in", 0)) / 255.0
 	var peak: float = float(curve.get("peak", 128)) / 255.0
 	var out_at: float = float(curve.get("out", 255)) / 255.0
 	if t < in_at:
-		return start
+		return begin
 	if t < peak:
-		return start.lerp(base, (t - in_at) / maxf(peak - in_at, 0.001)) if bool(curve.get("interpolate", true)) else base
+		return begin.lerp(base, (t - in_at) / maxf(peak - in_at, 0.001)) if bool(curve.get("interpolate", true)) else base
 	if t < out_at:
 		return base.lerp(end, (t - peak) / maxf(out_at - peak, 0.001)) if bool(curve.get("interpolate", true)) else base
 	return end

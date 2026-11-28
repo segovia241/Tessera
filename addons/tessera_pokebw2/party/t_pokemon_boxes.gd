@@ -176,7 +176,10 @@ func write() -> Dictionary:
 	for box: Array in boxes:
 		var saved: Array = []
 		for entry: Variant in box:
-			saved.append((entry as TPokemon).to_dict() if entry is TPokemon else null)
+			if entry is TPokemon:
+				saved.append((entry as TPokemon).to_dict())
+			else:
+				saved.append(null)
 		list.append(saved)
 	return {KEY_BOXES: list, KEY_NAMES: Array(names), KEY_WALLPAPERS: Array(wallpapers)}
 

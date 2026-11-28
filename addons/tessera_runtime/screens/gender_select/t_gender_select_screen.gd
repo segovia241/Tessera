@@ -20,6 +20,7 @@ enum State { OPENING, PRESENTING, CHOOSING, DECIDING, CONFIRMING, RETURNING, DON
 ## The option added for those choices; its root is a `TGenderSelectOption`.
 @export var option_scene: PackedScene
 ## Moving past the last choice goes to the first one.
+@warning_ignore("shadowed_global_identifier")
 @export var wrap: bool = false
 ## A click or tap on a choice that is not in front chooses it at once.
 @export var tap_chooses_at_once: bool = false

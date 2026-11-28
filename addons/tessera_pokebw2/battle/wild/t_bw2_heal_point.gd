@@ -79,12 +79,12 @@ static func set_here(map: TesseraMap, player: TesseraPlayer = null) -> bool:
 	return true
 
 
-static func set_point(map_path: String, cell: Vector2i, facing: int) -> void:
+static func set_point(p_map_path: String, p_cell: Vector2i, p_facing: int) -> void:
 	var state: TGameState = TSave.state()
-	state.set_text(MAP_TEXT, map_path)
-	state.set_var(X_VAR, cell.x)
-	state.set_var(Y_VAR, cell.y)
-	state.set_var(FACING_VAR, facing)
+	state.set_text(MAP_TEXT, p_map_path)
+	state.set_var(X_VAR, p_cell.x)
+	state.set_var(Y_VAR, p_cell.y)
+	state.set_var(FACING_VAR, p_facing)
 
 
 static func has_point() -> bool:

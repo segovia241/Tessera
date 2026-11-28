@@ -31,8 +31,8 @@ static func events() -> Events:
 
 
 ## Sets the default scene of a screen id. A later call replaces it (a module's own version).
-static func register(id: StringName, scene_path: String) -> void:
-	_defaults[id] = scene_path
+static func register(id: StringName, p_scene_path: String) -> void:
+	_defaults[id] = p_scene_path
 
 
 static func unregister(id: StringName) -> void:

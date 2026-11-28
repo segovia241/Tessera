@@ -162,7 +162,7 @@ static func _assign(res: Object, prop: String, v: Variant) -> bool:
 	return false
 
 
-static func _special_in(table: String, kind: String, key: String, v: Variant, res: Object, events: Dictionary, ref: Callable) -> bool:
+static func _special_in(_table: String, kind: String, _key: String, v: Variant, res: Object, events: Dictionary, ref: Callable) -> bool:
 	match kind:
 		"flags":
 			if not (v is Dictionary) or not v.values().all(func(x: Variant) -> bool: return x is int or x is float and x == 1):
@@ -318,7 +318,7 @@ static func _special_in(table: String, kind: String, key: String, v: Variant, re
 	return false
 
 
-static func _secondary_in(s: Dictionary, events: Dictionary) -> BattleSecondary:
+static func _secondary_in(s: Dictionary, _events: Dictionary) -> BattleSecondary:
 	var sec: BattleSecondary = BattleSecondary.new()
 	for k: Variant in s:
 		var v: Variant = s[k]

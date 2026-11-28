@@ -12,6 +12,10 @@ const DATA_DIR: String = "dex_data"
 const INDEX_FILE: String = "dex_data/index.res"
 const INDEX_SCRIPT: String = "sim/hand/ps_dex_index.gd"
 const UID_SEED: String = "tessera_showdown:"
+## Put on every converted script: warnings that are how the code was translated from Showdown's
+## JavaScript (callbacks keep Showdown's full signatures, parameters named as BattleMove's fields,
+## ternaries between JS values of any type), not mistakes.
+const TRANSLATED_WARNINGS: String = '@warning_ignore_start("unused_parameter", "unused_variable", "unused_private_class_variable", "shadowed_variable", "shadowed_variable_base_class", "shadowed_global_identifier", "incompatible_ternary", "standalone_ternary")'
 
 var _source: String = ""
 var _uid_map: Dictionary[String, String] = {}
@@ -148,7 +152,7 @@ func _convert_scripts() -> void:
 	for relative: String in models:
 		TYPER.value_call_names(models[relative], classes, forced)
 	for relative: String in models:
-		_write(relative, TYPER.emit(models[relative], forced))
+		_write(relative, with_translated_warnings(TYPER.emit(models[relative], forced)))
 		_write(relative + ".uid", uid_for(NEW_ROOT + relative) + "\n")
 
 
@@ -222,6 +226,18 @@ func _remove_stale_in(path: String, relative: String) -> int:
 	for directory: String in DirAccess.get_directories_at(path):
 		removed += _remove_stale_in(path.path_join(directory), relative.path_join(directory))
 	return removed
+
+
+## `text` with `TRANSLATED_WARNINGS` after its header (class_name, extends, doc comment).
+static func with_translated_warnings(text: String) -> String:
+	if text.contains(TRANSLATED_WARNINGS):
+		return text
+	var lines: PackedStringArray = text.split("\n")
+	var at: int = 0
+	while at < lines.size() and (lines[at].begins_with("class_name") or lines[at].begins_with("extends") or lines[at].begins_with("@tool") or lines[at].begins_with("##")):
+		at += 1
+	lines.insert(at, TRANSLATED_WARNINGS)
+	return "\n".join(lines)
 
 
 func _write(relative: String, text: String) -> void:

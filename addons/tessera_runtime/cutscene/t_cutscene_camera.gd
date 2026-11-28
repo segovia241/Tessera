@@ -173,9 +173,9 @@ static func _move_by(ctx: TScriptContext, a: PackedStringArray) -> Variant:
 
 
 static func _wait(ctx: TScriptContext, _a: PackedStringArray) -> Variant:
-	var map: TesseraMap = ctx.map
+	var current_map: TesseraMap = ctx.map
 	return func() -> bool:
-		var camera: TCutsceneCamera = of(map)
+		var camera: TCutsceneCamera = of(current_map)
 		return camera == null or not camera.moving
 
 

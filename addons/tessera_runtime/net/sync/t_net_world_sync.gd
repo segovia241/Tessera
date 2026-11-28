@@ -896,10 +896,10 @@ func _on_enter(peer: int, packet: PackedByteArray) -> void:
 	if _entered.has(peer) or restrict_join_entry:
 		cell = entry_cell_for(target_map, cell)
 	var claimed_elevation: int = (flags & ELEVATION_MASK) >> ELEVATION_SHIFT
-	var reference: int = room.world.grid.elevation_at(cell)
-	if reference == TMapGrid.ELEVATION_MULTI_LEVEL:
-		reference = claimed_elevation
-	var spawn: Vector2i = _find_free(room.world, cell, size, null, (flags & FLAG_SWIMMING) != 0, reference)
+	var ref_data: int = room.world.grid.elevation_at(cell)
+	if ref_data == TMapGrid.ELEVATION_MULTI_LEVEL:
+		ref_data = claimed_elevation
+	var spawn: Vector2i = _find_free(room.world, cell, size, null, (flags & FLAG_SWIMMING) != 0, ref_data)
 	if spawn == NO_CELL:
 		_peer_room.erase(peer)
 		if room.players.is_empty() and not room.local:

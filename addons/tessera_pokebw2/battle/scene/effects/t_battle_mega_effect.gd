@@ -225,13 +225,13 @@ func _process(delta: float) -> void:
 		return
 	_time += delta * speed
 	if _ghost.visible:
-		var material: ShaderMaterial = _sync_ghost(_ghost)
-		if material != null:
-			material.set_shader_parameter(&"tint", tint_color)
-			material.set_shader_parameter(&"tint_amount", _tint)
-			material.set_shader_parameter(&"glow", outline_color)
-			material.set_shader_parameter(&"amount", _outline)
-			material.set_shader_parameter(&"width", outline_width)
+		var shader_material: ShaderMaterial = _sync_ghost(_ghost)
+		if shader_material != null:
+			shader_material.set_shader_parameter(&"tint", tint_color)
+			shader_material.set_shader_parameter(&"tint_amount", _tint)
+			shader_material.set_shader_parameter(&"glow", outline_color)
+			shader_material.set_shader_parameter(&"amount", _outline)
+			shader_material.set_shader_parameter(&"width", outline_width)
 	if _symbol_sprite != null:
 		_place_symbol_sprite()
 	_redraw()

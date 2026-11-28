@@ -455,18 +455,18 @@ func _fill_picker(picker: OptionButton, auto: String, keys: PackedStringArray, c
 
 
 ## A choice on the map page: index 0 is Auto (the key is left out).
-func _profile_changed(key: String, index: int) -> void:
+func _profile_changed(key: String, p_index: int) -> void:
 	var value: Dictionary = _shown_profile().duplicate()
-	if index == 0:
+	if p_index == 0:
 		value.erase(key)
 	else:
 		match key:
 			"locomotion":
-				value[key] = TBw2WildProfile.NAMES[index - 1]
+				value[key] = TBw2WildProfile.NAMES[p_index - 1]
 			"behavior":
-				value[key] = TBw2WildProfile.BEHAVIOR_NAMES[index - 1]
+				value[key] = TBw2WildProfile.BEHAVIOR_NAMES[p_index - 1]
 			"sleeps":
-				value[key] = index == 1
+				value[key] = p_index == 1
 	pending_profiles[art.species] = value
 	_refresh_map_page()
 	_update_footer()

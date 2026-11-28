@@ -4,9 +4,9 @@ extends PSObject
 var _d: Dictionary = {}
 
 
-func _init(entries: Variant = null) -> void:
-	if entries != null and not JS.nullish(entries):
-		for e: Variant in JS.iter(entries):
+func _init(p_entries: Variant = null) -> void:
+	if p_entries != null and not JS.nullish(p_entries):
+		for e: Variant in JS.iter(p_entries):
 			set_(e[0], e[1])
 
 

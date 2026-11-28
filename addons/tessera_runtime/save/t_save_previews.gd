@@ -9,8 +9,8 @@ static var _scenes: Dictionary[StringName, String] = {}
 static var _orders: Dictionary[StringName, int] = {}
 
 
-static func register(id: StringName, scene_path: String, order: int = 0) -> void:
-	_scenes[id] = scene_path
+static func register(id: StringName, p_scene_path: String, order: int = 0) -> void:
+	_scenes[id] = p_scene_path
 	_orders[id] = order
 
 

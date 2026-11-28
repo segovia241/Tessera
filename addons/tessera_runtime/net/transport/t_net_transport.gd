@@ -5,6 +5,7 @@ extends RefCounted
 ## swapped without touching the session or the world sync. Call poll() once per tick.
 
 signal status_changed(text: String)
+@warning_ignore("unused_signal")
 signal peer_created(peer: MultiplayerPeer)
 
 var peer: MultiplayerPeer

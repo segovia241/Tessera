@@ -22,7 +22,6 @@ var event: TMapEvent = null
 var edit: Callable = Callable()
 var project_dir: String = ""
 var picker: TSpeciesPicker = null
-var _on_pick: Callable = Callable()
 
 
 func _init(p_map: TEditorMap = null, p_event: TMapEvent = null, p_edit: Callable = Callable(), p_project_dir: String = "") -> void:

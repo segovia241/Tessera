@@ -74,7 +74,7 @@ func buy(id: StringName) -> void:
 	busy = true
 	var tree: SceneTree = get_tree()
 	var bag: TBag = TBag.current()
-	var name: String = item.display_name()
+	var shown_name: String = item.display_name()
 	if bag.money < item.price:
 		await TMessage.show(tree, tr(&"BW2_SHOP_NOT_ENOUGH_MONEY"))
 		busy = false
@@ -86,7 +86,7 @@ func buy(id: StringName) -> void:
 	var most: int = mini(MOST, bag.money / maxi(1, item.price))
 	while most > 1 and not bag.has_room(id, most):
 		most -= 1
-	await TMessage.show(tree, tr(&"BW2_SHOP_HOW_MANY").format({"item": name}), {"hold": true})
+	await TMessage.show(tree, tr(&"BW2_SHOP_HOW_MANY").format({"item": shown_name}), {"hold": true})
 	var amount: int = await TBw2QuantityScreen.ask(tree, most, item.price)
 	if amount <= 0:
 		TMessage.close()

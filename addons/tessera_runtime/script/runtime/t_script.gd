@@ -70,31 +70,31 @@ static func _read_json(path: String) -> Dictionary:
 
 
 ## Adds a command, or replaces the one with that name (a stub, or the runtime's own).
-static func register(command: String, handler: Callable) -> void:
+static func register(p_command: String, handler: Callable) -> void:
 	ensure()
-	_commands[command] = handler
-	_stubs.erase(command)
+	_commands[p_command] = handler
+	_stubs.erase(p_command)
 
 
-static func unregister(command: String) -> void:
-	_commands.erase(command)
-	_stubs.erase(command)
+static func unregister(p_command: String) -> void:
+	_commands.erase(p_command)
+	_stubs.erase(p_command)
 
 
 ## Registers a command that only reports it is not available, until a system replaces it.
-static func register_stub(command: String) -> void:
-	_commands[command] = TScriptStubs.not_available.bind(command)
-	_stubs[command] = true
+static func register_stub(p_command: String) -> void:
+	_commands[p_command] = TScriptStubs.not_available.bind(p_command)
+	_stubs[p_command] = true
 
 
-static func has_command(command: String) -> bool:
+static func has_command(p_command: String) -> bool:
 	ensure()
-	return _commands.has(command)
+	return _commands.has(p_command)
 
 
-static func is_stub(command: String) -> bool:
+static func is_stub(p_command: String) -> bool:
 	ensure()
-	return _stubs.has(command)
+	return _stubs.has(p_command)
 
 
 static func command(command_name: String) -> Callable:
@@ -118,13 +118,13 @@ static func stub_names() -> PackedStringArray:
 
 ## `special(Name)` and `specialvar(VAR, Name)`: `handler` is `func(ctx: TScriptContext) -> Variant`;
 ## what it returns goes to the variable of `specialvar` (a Callable makes the script wait).
-static func register_special(special: String, handler: Callable) -> void:
+static func register_special(p_special: String, handler: Callable) -> void:
 	ensure()
-	_specials[special] = handler
+	_specials[p_special] = handler
 
 
-static func unregister_special(special: String) -> void:
-	_specials.erase(special)
+static func unregister_special(p_special: String) -> void:
+	_specials.erase(p_special)
 
 
 static func special(special_name: String) -> Callable:
@@ -139,9 +139,9 @@ static func special_names() -> PackedStringArray:
 	return out
 
 
-static func register_constant(constant_name: String, value: int) -> void:
+static func register_constant(constant_name: String, p_value: int) -> void:
 	ensure()
-	_constants[constant_name] = value
+	_constants[constant_name] = p_value
 
 
 static func has_constant(constant_name: String) -> bool:

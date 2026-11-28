@@ -563,9 +563,9 @@ func _gain(mon: PSPokemon, record: Dictionary, amount: int) -> PackedStringArray
 ## The experience a level starts at and the next one's (equal at the top level).
 static func _level_bounds(record: Dictionary, level: int) -> Vector2i:
 	var table: Array = record.get("exp_table", [])
-	var start: int = int(table[level]) if table.size() > level else 0
-	var next: int = int(table[level + 1]) if table.size() > level + 1 else start
-	return Vector2i(start, next)
+	var begin: int = int(table[level]) if table.size() > level else 0
+	var next: int = int(table[level + 1]) if table.size() > level + 1 else begin
+	return Vector2i(begin, next)
 
 
 ## A level gained in battle: the simulator's Pokémon takes the level and the new EVs, its stats are

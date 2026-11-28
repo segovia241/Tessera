@@ -27,14 +27,14 @@ static var _entries: Dictionary[StringName, Entry] = {}
 
 ## Adds or replaces an entry. `icon` is a texture path the menu scene may show.
 static func register(id: StringName, title_key: String, screen_id: StringName, order: int, icon: String = "") -> Entry:
-	var entry: Entry = Entry.new()
-	entry.id = id
-	entry.title_key = title_key
-	entry.screen_id = screen_id
-	entry.order = order
-	entry.icon = icon
-	_entries[id] = entry
-	return entry
+	var found_entry: Entry = Entry.new()
+	found_entry.id = id
+	found_entry.title_key = title_key
+	found_entry.screen_id = screen_id
+	found_entry.order = order
+	found_entry.icon = icon
+	_entries[id] = found_entry
+	return found_entry
 
 
 static func unregister(id: StringName) -> void:

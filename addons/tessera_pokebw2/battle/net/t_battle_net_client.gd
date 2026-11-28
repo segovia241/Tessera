@@ -6,6 +6,7 @@ extends TBattleClient
 ## battle against the computer `seat` is the partner seat ("p1a", "p1b"), `partner_peer` the other
 ## player of the side and `opponent_peer` 0 (the computer runs on the host).
 
+@warning_ignore("unused_signal")
 signal partner_left
 
 var battle_id: int = 0

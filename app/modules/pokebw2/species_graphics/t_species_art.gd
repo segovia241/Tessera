@@ -502,10 +502,10 @@ static func load_audio(file: String) -> AudioStream:
 ## `[resource]` fields each needs are read (half a second for 1500 files), and the result is kept in
 ## memory and in `INDEX_CACHE` until species are added or removed (the folder's file count and
 ## modification time).
-static func species_index(project_dir: String = "") -> Array:
+static func species_index(p_project_dir: String = "") -> Array:
 	var dir: String = ""
-	if not project_dir.is_empty():
-		dir = project_dir.path_join(PROJECT_DEX)
+	if not p_project_dir.is_empty():
+		dir = p_project_dir.path_join(PROJECT_DEX)
 	if dir.is_empty() or not DirAccess.dir_exists_absolute(dir):
 		dir = ProjectSettings.globalize_path(BattleDex.DEX_DIR.path_join("species"))
 	var files: PackedStringArray = DirAccess.get_files_at(dir)
@@ -563,8 +563,8 @@ static var _index_cache: Dictionary = {}
 
 ## The first frame of a species' menu icon as the game would show it (project, then Tessera), at
 ## most `side` pixels, or null when it has none.
-static func menu_icon(project_dir: String, species_name: String, side: int) -> Texture2D:
-	var finder: TSpeciesArt = TSpeciesArt.new(project_dir, species_name)
+static func menu_icon(p_project_dir: String, species_name: String, side: int) -> Texture2D:
+	var finder: TSpeciesArt = TSpeciesArt.new(p_project_dir, species_name)
 	var image: Image = finder.current(Slot.ICON, false, false).get("image") as Image
 	if image == null or image.is_empty():
 		return null

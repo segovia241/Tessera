@@ -137,10 +137,10 @@ static func define_number(name: StringName, default: int, min_value: int, max_va
 ## `choices` maps each stored value to the translation key of its label, in the order shown.
 static func define_choice(name: StringName, default: int, choices: Dictionary[int, String], label_key: String, section: String, owner: StringName) -> Definition:
 	var item: Definition = _define(name, Kind.CHOICE, default, label_key, section, owner)
-	for value: int in choices:
+	for flag_value: int in choices:
 		var choice: Choice = Choice.new()
-		choice.value = value
-		choice.label_key = choices[value]
+		choice.value = flag_value
+		choice.label_key = choices[flag_value]
 		item.choices.append(choice)
 	if not item.choices.is_empty():
 		item.min_value = item.choices[0].value

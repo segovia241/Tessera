@@ -11,29 +11,29 @@ var _sodium_seed: PackedByteArray = PackedByteArray()
 var _gen5_seed: int = 0
 
 
-func _init(seed: String = "", initial_seed: String = "") -> void:
-	if seed.is_empty():
-		seed = generate_seed()
-	starting_seed = initial_seed if not initial_seed.is_empty() else seed
-	set_seed(seed)
+func _init(p_seed: String = "", initial_seed: String = "") -> void:
+	if p_seed.is_empty():
+		p_seed = generate_seed()
+	starting_seed = initial_seed if not initial_seed.is_empty() else p_seed
+	set_seed(p_seed)
 
 
-func set_seed(seed: String) -> void:
-	if seed.begins_with("sodium,"):
+func set_seed(p_seed: String) -> void:
+	if p_seed.begins_with("sodium,"):
 		_mode = "sodium"
-		var hex: String = seed.split(",")[1].rpad(64, "0")
+		var hex: String = p_seed.split(",")[1].rpad(64, "0")
 		_sodium_seed = hex.hex_decode()
-	elif seed.begins_with("gen5,"):
+	elif p_seed.begins_with("gen5,"):
 		_mode = "gen5"
-		var h: String = seed.substr(5)
+		var h: String = p_seed.substr(5)
 		_gen5_seed = _pack16([h.substr(0, 4).hex_to_int(), h.substr(4, 4).hex_to_int(),
 			h.substr(8, 4).hex_to_int(), h.substr(12, 4).hex_to_int()])
-	elif not seed.is_empty() and seed[0] >= "0" and seed[0] <= "9":
+	elif not p_seed.is_empty() and p_seed[0] >= "0" and p_seed[0] <= "9":
 		_mode = "gen5"
-		var parts: PackedStringArray = seed.split(",")
+		var parts: PackedStringArray = p_seed.split(",")
 		_gen5_seed = _pack16([int(parts[0]), int(parts[1]), int(parts[2]), int(parts[3])])
 	else:
-		push_error("BattlePRNG: unknown seed: " + seed)
+		push_error("BattlePRNG: unknown seed: " + p_seed)
 
 
 func get_seed() -> String:

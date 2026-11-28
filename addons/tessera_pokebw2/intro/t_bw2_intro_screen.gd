@@ -167,7 +167,7 @@ func _ask_name() -> void:
 		await _fade(&"_black", 0.0, 1.0, FADE_STEP_FRAMES)
 		if TGameScreens.has(NAME_SCREEN):
 			var sheet: String = "res://assets/bw2/characters/%s.png" % (girl_sheet if TSave.state().get_var(GENDER_VAR) == 1 else boy_sheet)
-			var screen: TGameScreen = TNameInput.ask_player_name(get_tree(), TSave.state().player_name, sheet if ResourceLoader.exists(sheet) else true)
+			var screen: TGameScreen = TNameInput.ask_player_name(get_tree(), TSave.state().player_name, (sheet as Variant) if ResourceLoader.exists(sheet) else (true as Variant))
 			if screen != null:
 				var written: Variant = await screen.closed
 				if written is String and not str(written).strip_edges().is_empty():

@@ -72,8 +72,8 @@ static func refresh(target: TesseraMap) -> void:
 	attach(target)
 
 
-static func _on_flag_changed(name: StringName, _value: Variant) -> void:
-	if name != FLAG:
+static func _on_flag_changed(p_name: StringName, _value: Variant) -> void:
+	if p_name != FLAG:
 		return
 	var tree: SceneTree = Engine.get_main_loop() as SceneTree
 	var scene: Node = tree.current_scene if tree != null else null
@@ -96,8 +96,8 @@ func clear() -> void:
 
 
 ## The mode on `map`: its properties' own, else the flag.
-static func mode_for(map: TesseraMap) -> int:
-	var props: TBw2MapProperties = TBw2MapProperties.of(map) if map != null else null
+static func mode_for(p_map: TesseraMap) -> int:
+	var props: TBw2MapProperties = TBw2MapProperties.of(p_map) if p_map != null else null
 	if props != null and props.wild_overworld >= 0:
 		return props.wild_overworld
 	return int(TGameFlags.value(FLAG))
@@ -105,8 +105,8 @@ static func mode_for(map: TesseraMap) -> int:
 
 ## Whether walking on `behavior` (any terrain when -1) may still start random encounters on `map`:
 ## never in Visible mode; in Mixed mode not in grass (the rustling grass is there instead).
-static func allows_random(map: TesseraMap, behavior: int = -1) -> bool:
-	var mode: int = mode_for(map)
+static func allows_random(p_map: TesseraMap, behavior: int = -1) -> bool:
+	var mode: int = mode_for(p_map)
 	if mode == MODE_VISIBLE:
 		return false
 	if mode == MODE_MIXED and behavior >= 0 and TBehavior.flags(behavior) & TBehavior.F_GRASS:

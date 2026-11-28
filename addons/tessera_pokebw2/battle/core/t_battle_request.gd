@@ -133,10 +133,10 @@ class TeamMember:
 		var colon: int = member.ident.find(": ")
 		member.name = member.ident.substr(colon + 2) if colon >= 0 else member.ident
 		member.details = TBattleRequest._text(data.get("details", ""))
-		var details: PackedStringArray = member.details.split(", ")
-		member.species = details[0] if not details.is_empty() else ""
-		for i: int in range(1, details.size()):
-			var part: String = details[i]
+		var parsed_details: PackedStringArray = member.details.split(", ")
+		member.species = parsed_details[0] if not parsed_details.is_empty() else ""
+		for i: int in range(1, parsed_details.size()):
+			var part: String = parsed_details[i]
 			if part.begins_with("L") and part.substr(1).is_valid_int():
 				member.level = int(part.substr(1))
 			elif part == "M" or part == "F":
@@ -144,19 +144,19 @@ class TeamMember:
 			elif part == "shiny":
 				member.shiny = true
 		member.condition = TBattleRequest._text(data.get("condition", ""))
-		var condition: PackedStringArray = member.condition.split(" ")
-		var hp: PackedStringArray = condition[0].split("/")
-		member.hp = int(hp[0])
-		member.max_hp = int(hp[1]) if hp.size() > 1 else 0
-		member.status = condition[1] if condition.size() > 1 else ""
+		var parsed_condition: PackedStringArray = member.condition.split(" ")
+		var parsed_hp: PackedStringArray = parsed_condition[0].split("/")
+		member.hp = int(parsed_hp[0])
+		member.max_hp = int(parsed_hp[1]) if parsed_hp.size() > 1 else 0
+		member.status = parsed_condition[1] if parsed_condition.size() > 1 else ""
 		member.fainted = member.status == "fnt"
 		if member.fainted:
 			member.status = ""
 		member.active = data.get("active", false) == true
-		var stats: Variant = data.get("stats", {})
-		if stats is Dictionary:
-			for key: Variant in (stats as Dictionary).keys():
-				member.stats[str(key)] = int((stats as Dictionary)[key])
+		var parsed_stats: Variant = data.get("stats", {})
+		if parsed_stats is Dictionary:
+			for key: Variant in (parsed_stats as Dictionary).keys():
+				member.stats[str(key)] = int((parsed_stats as Dictionary)[key])
 		for move: Variant in data.get("moves", []):
 			member.moves.append(TBattleRequest._text(move))
 		member.base_ability = TBattleRequest._text(data.get("baseAbility", ""))

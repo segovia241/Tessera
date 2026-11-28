@@ -99,25 +99,25 @@ func _init(p_kind: int = FACE, p_seed: int = 0, p_directions: PackedInt32Array =
 
 ## The controller of an actor's movement settings (TesseraActor's): `kind`
 ## is FACE to ROUTE ... PATROL, `directions` a Down/Up/Left/Right mask, `route` letters U, D, L, R.
-static func from_settings(kind: int, p_seed: int, facing: int, directions: int, bump: bool, route: String,
-		clockwise: bool, patrol: int, speed: int) -> TNpcController:
+static func from_settings(p_kind: int, p_seed: int, facing: int, p_directions: int, p_bump: bool, route: String,
+		p_clockwise: bool, patrol: int, p_speed: int) -> TNpcController:
 	var steps: PackedInt32Array = PackedInt32Array()
 	for i: int in route.length():
 		var d: int = TDir.from_letter(route[i])
 		if d != TDir.NONE:
 			steps.append(d)
 	var c: TNpcController = null
-	match kind:
+	match p_kind:
 		LOOK_AROUND:
-			c = TNpcController.new(LOOK_AROUND, p_seed, directions_for_mask(directions, false))
+			c = TNpcController.new(LOOK_AROUND, p_seed, directions_for_mask(p_directions, false))
 		WANDER:
-			c = TNpcController.new(WANDER, p_seed, directions_for_mask(directions, true))
-			c.bump = bump
+			c = TNpcController.new(WANDER, p_seed, directions_for_mask(p_directions, true))
+			c.bump = p_bump
 		BACK_AND_FORTH:
 			c = TNpcController.new(BACK_AND_FORTH, p_seed, PackedInt32Array([steps[0] if not steps.is_empty() else facing]))
 		ROTATE:
 			c = TNpcController.new(ROTATE, p_seed)
-			c.clockwise = clockwise
+			c.clockwise = p_clockwise
 		ROUTE:
 			c = TNpcController.new(ROUTE, p_seed, steps)
 		SWING:
@@ -126,7 +126,7 @@ static func from_settings(kind: int, p_seed: int, facing: int, directions: int, 
 			c = TNpcController.new(PATROL, p_seed)
 			c.patrol_set = patrol
 	if c != null:
-		c.speed = speed
+		c.speed = p_speed
 	return c
 
 

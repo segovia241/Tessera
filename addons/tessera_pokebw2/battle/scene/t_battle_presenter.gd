@@ -409,23 +409,23 @@ func _play_damage(event: TBattleEvent) -> void:
 	await _update_hp(event.actor)
 	if event.from.is_empty():
 		return
-	var name: String = name_of(event.actor)
+	var shown_name: String = name_of(event.actor)
 	match source:
 		"brn":
-			await say(_text(&"BATTLE_MSG_HURT_BRN", {"pokemon": name}))
+			await say(_text(&"BATTLE_MSG_HURT_BRN", {"pokemon": shown_name}))
 		"psn", "tox":
-			await say(_text(&"BATTLE_MSG_HURT_PSN", {"pokemon": name}))
+			await say(_text(&"BATTLE_MSG_HURT_PSN", {"pokemon": shown_name}))
 		"Recoil":
-			await say(_text(&"BATTLE_MSG_HURT_RECOIL", {"pokemon": name}))
+			await say(_text(&"BATTLE_MSG_HURT_RECOIL", {"pokemon": shown_name}))
 		"Stealth Rock":
-			await say(_text(&"BATTLE_MSG_HURT_ROCKS", {"pokemon": name}))
+			await say(_text(&"BATTLE_MSG_HURT_ROCKS", {"pokemon": shown_name}))
 		"Sandstorm":
-			await say(_text(&"BATTLE_MSG_HURT_SANDSTORM", {"pokemon": name}))
+			await say(_text(&"BATTLE_MSG_HURT_SANDSTORM", {"pokemon": shown_name}))
 		"Hail":
-			await say(_text(&"BATTLE_MSG_HURT_HAIL", {"pokemon": name}))
+			await say(_text(&"BATTLE_MSG_HURT_HAIL", {"pokemon": shown_name}))
 		_:
 			if event.from.begins_with("item:"):
-				await say(_text(&"BATTLE_MSG_HURT_ITEM", {"pokemon": name, "item": source}))
+				await say(_text(&"BATTLE_MSG_HURT_ITEM", {"pokemon": shown_name, "item": source}))
 
 
 func _play_heal(event: TBattleEvent) -> void:
@@ -444,7 +444,7 @@ func _play_heal(event: TBattleEvent) -> void:
 
 func _play_faint(event: TBattleEvent) -> void:
 	var slot: TBattleSlot = _slot(event.actor)
-	var name: String = name_of(event.actor)
+	var shown_name: String = name_of(event.actor)
 	state.apply(event)
 	if slot != null:
 		if slot.hp_box != null:
@@ -455,7 +455,7 @@ func _play_faint(event: TBattleEvent) -> void:
 			TBw2Cries.play(fainted.species, TBw2Cries.MODE_FAINT)
 		await effects.faint(slot)
 		slot.clear()
-	await say(_text(&"BATTLE_MSG_FAINT", {"pokemon": name}))
+	await say(_text(&"BATTLE_MSG_FAINT", {"pokemon": shown_name}))
 
 
 func _play_form(event: TBattleEvent) -> void:
@@ -609,7 +609,7 @@ func _play_volatile(event: TBattleEvent) -> void:
 	var effect: String = TBattleState.effect_name(event.arg(1))
 	var start: bool = event.type == "-start"
 	var slot: TBattleSlot = _slot(event.actor)
-	var name: String = name_of(event.actor)
+	var shown_name: String = name_of(event.actor)
 	match effect:
 		"Dynamax":
 			var gigantamax: bool = event.arg(2) == "Gmax"
@@ -619,14 +619,14 @@ func _play_volatile(event: TBattleEvent) -> void:
 				await _play_dynamax(slot, start, gigantamax)
 				if slot.hp_box != null and slot.mon != null:
 					slot.hp_box.refresh(slot.mon)
-			await say(_text(&"BATTLE_MSG_DYNAMAX" if start else &"BATTLE_MSG_DYNAMAX_END", {"pokemon": name}))
+			await say(_text(&"BATTLE_MSG_DYNAMAX" if start else &"BATTLE_MSG_DYNAMAX_END", {"pokemon": shown_name}))
 			if start and slot != null:
 				await effects.dynamax_settle(slot)
 		"confusion":
 			if start or not event.has_tag("silent"):
-				await say(_text(&"BATTLE_MSG_CONFUSED" if start else &"BATTLE_MSG_CONFUSION_END", {"pokemon": name}))
+				await say(_text(&"BATTLE_MSG_CONFUSED" if start else &"BATTLE_MSG_CONFUSION_END", {"pokemon": shown_name}))
 		"Substitute":
-			await say(_text(&"BATTLE_MSG_SUBSTITUTE" if start else &"BATTLE_MSG_SUBSTITUTE_END", {"pokemon": name}))
+			await say(_text(&"BATTLE_MSG_SUBSTITUTE" if start else &"BATTLE_MSG_SUBSTITUTE_END", {"pokemon": shown_name}))
 
 
 ## Dynamax grows the Pokémon; Gigantamax (`-start|...|Dynamax|Gmax`, Showdown sends no
@@ -730,29 +730,29 @@ func _slot(ident: String) -> TBattleSlot:
 
 
 func _cant_text(event: TBattleEvent) -> String:
-	var name: String = name_of(event.actor)
+	var shown_name: String = name_of(event.actor)
 	match event.arg(1):
 		"par":
-			return _text(&"BATTLE_MSG_CANT_PAR", {"pokemon": name})
+			return _text(&"BATTLE_MSG_CANT_PAR", {"pokemon": shown_name})
 		"slp":
-			return _text(&"BATTLE_MSG_CANT_SLP", {"pokemon": name})
+			return _text(&"BATTLE_MSG_CANT_SLP", {"pokemon": shown_name})
 		"frz":
-			return _text(&"BATTLE_MSG_CANT_FRZ", {"pokemon": name})
+			return _text(&"BATTLE_MSG_CANT_FRZ", {"pokemon": shown_name})
 		"flinch":
-			return _text(&"BATTLE_MSG_CANT_FLINCH", {"pokemon": name})
+			return _text(&"BATTLE_MSG_CANT_FLINCH", {"pokemon": shown_name})
 		"recharge":
-			return _text(&"BATTLE_MSG_CANT_RECHARGE", {"pokemon": name})
-	return _text(&"BATTLE_MSG_CANT", {"pokemon": name})
+			return _text(&"BATTLE_MSG_CANT_RECHARGE", {"pokemon": shown_name})
+	return _text(&"BATTLE_MSG_CANT", {"pokemon": shown_name})
 
 
 func _cure_text(ident: String, status: String) -> String:
-	var name: String = name_of(ident)
+	var shown_name: String = name_of(ident)
 	match status:
 		"slp":
-			return _text(&"BATTLE_MSG_WOKE", {"pokemon": name})
+			return _text(&"BATTLE_MSG_WOKE", {"pokemon": shown_name})
 		"frz":
-			return _text(&"BATTLE_MSG_THAWED", {"pokemon": name})
-	return _text(&"BATTLE_MSG_CURE", {"pokemon": name, "status": tr(StringName("BATTLE_STATUS_" + status.to_upper()))})
+			return _text(&"BATTLE_MSG_THAWED", {"pokemon": shown_name})
+	return _text(&"BATTLE_MSG_CURE", {"pokemon": shown_name, "status": tr(StringName("BATTLE_STATUS_" + status.to_upper()))})
 
 
 ## The name a message uses for a Pokémon: its own name on this client's side, "the opposing ..."
@@ -760,10 +760,10 @@ func _cure_text(ident: String, status: String) -> String:
 func name_of(ident: String) -> String:
 	var mon: TBattleState.Mon = state.mon_of(ident)
 	var colon: int = ident.find(": ")
-	var name: String = mon.name if mon != null else (ident.substr(colon + 2) if colon >= 0 else ident)
+	var shown_name: String = mon.name if mon != null else (ident.substr(colon + 2) if colon >= 0 else ident)
 	if state.is_own(ident.substr(0, 2)):
-		return name
-	return tr(foe_name_key).format({"name": name})
+		return shown_name
+	return tr(foe_name_key).format({"name": shown_name})
 
 
 ## A shared side's player name ("Nate & Rosa", as Showdown has it) with the translated connector
@@ -776,8 +776,8 @@ func team_name(player: String) -> String:
 
 
 func trainer_name(side: String) -> String:
-	var name: String = state.players.get(side, "")
-	return name if not name.is_empty() else tr(&"BATTLE_OPPONENT")
+	var shown_name: String = state.players.get(side, "")
+	return shown_name if not shown_name.is_empty() else tr(&"BATTLE_OPPONENT")
 
 
 func _text(key: StringName, values: Dictionary) -> String:

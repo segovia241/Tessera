@@ -16,6 +16,7 @@ const PLAYERS_PASS_THROUGH_SETTING: String = "tessera/multiplayer/players_pass_t
 
 var grid: TMapGrid
 var motion_table: TMotion
+@warning_ignore("shadowed_global_identifier")
 var seed: int = 0
 var frame: int = 0
 var players_pass_through: bool = true

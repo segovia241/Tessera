@@ -1,5 +1,6 @@
 class_name PSCondition
 extends PSBasicEffect
+@warning_ignore_start("unused_parameter", "unused_variable", "unused_private_class_variable", "shadowed_variable", "shadowed_variable_base_class", "shadowed_global_identifier", "incompatible_ternary", "standalone_ternary")
 
 var counterMax: Variant = null
 var effectOrder: Variant = null

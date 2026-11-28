@@ -16,8 +16,8 @@ static func ask(tree: SceneTree, most_count: int, unit_price: int) -> int:
 	screen.opaque = false
 	screen.close_on_cancel = false
 	TGameScreens.push(tree, screen, &"bw2_quantity")
-	var result: Variant = await screen.closed
-	return int(result) if result is int else -1
+	var chosen: Variant = await screen.closed
+	return int(chosen) if chosen is int else -1
 
 
 func _opened() -> void:

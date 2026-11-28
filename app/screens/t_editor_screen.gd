@@ -291,7 +291,7 @@ func open_new_map_dialog() -> TDialog:
 
 ## Makes a map `name` (as a file name in the open map's folder) of `size` from the open one and opens
 ## it. Returns its path, "" when it could not be made.
-func create_map(map_name: String, size: Vector2i) -> String:
+func create_map(map_name: String, p_size: Vector2i) -> String:
 	var clean: String = map_name.strip_edges().to_snake_case().validate_filename()
 	if clean.is_empty() or map == null:
 		TToast.show_message(self, tr("APP_EDITOR_NEW_MAP_BAD_NAME"), TToast.KIND_ERROR)
@@ -300,7 +300,7 @@ func create_map(map_name: String, size: Vector2i) -> String:
 	if maps.has(res_path):
 		TToast.show_message(self, tr("APP_EDITOR_NEW_MAP_EXISTS"), TToast.KIND_ERROR)
 		return ""
-	var made: TEditorMap = TEditorMap.create(map, res_path, size, fill_tile())
+	var made: TEditorMap = TEditorMap.create(map, res_path, p_size, fill_tile())
 	if made == null:
 		TToast.show_message(self, tr("APP_EDITOR_NEW_MAP_FAILED"), TToast.KIND_ERROR)
 		return ""
@@ -333,10 +333,10 @@ func open_resize_dialog() -> TDialog:
 
 
 ## Resizes the open map (one undo step).
-func resize_map(size: Vector2i) -> void:
+func resize_map(p_size: Vector2i) -> void:
 	if map == null:
 		return
-	map.resize(size, fill_tile())
+	map.resize(p_size, fill_tile())
 	refresh_neighbours()
 	map_view.queue_redraw()
 	_on_edited()

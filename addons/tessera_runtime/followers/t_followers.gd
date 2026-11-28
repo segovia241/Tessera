@@ -131,7 +131,7 @@ static func attach(target: TesseraMap, entry: int = -1) -> TFollowers:
 
 ## The line behind another player of a network session: `looks` (`Array` of {path, flags}) are
 ## the followers that player has. They are rebuilt with `set_looks` and freed with `dispose`.
-static func attach_remote(target: TesseraMap, remote_head: TesseraActor, peer: int, looks: Array[Dictionary]) -> TFollowers:
+static func attach_remote(target: TesseraMap, remote_head: TesseraActor, peer: int, p_looks: Array[Dictionary]) -> TFollowers:
 	if target == null or remote_head == null or target.world == null:
 		return null
 	var made: TFollowers = TFollowers.new()
@@ -139,7 +139,7 @@ static func attach_remote(target: TesseraMap, remote_head: TesseraActor, peer: i
 	made.map = target
 	made.head = remote_head
 	made.remote_peer = peer
-	made.remote_looks = looks.duplicate(true)
+	made.remote_looks = p_looks.duplicate(true)
 	target.add_child(made, false, Node.INTERNAL_MODE_BACK)
 	made.refresh()
 	return made
