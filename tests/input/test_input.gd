@@ -21,6 +21,7 @@ func run() -> void:
 	await _check_touch_pad()
 	await _check_touch_scale()
 	await _check_touch_global()
+	_check_safe_area()
 	for t: Translation in _translations:
 		TranslationServer.remove_translation(t)
 
@@ -545,3 +546,11 @@ func _check_touch_global() -> void:
 	_touch(5, right, false)
 	layer.queue_free()
 	await process_frame
+
+
+func _check_safe_area() -> void:
+	var game: Rect2 = Rect2(0, 0, 640, 360)
+	var stretch: Transform2D = Transform2D(0.0, Vector2(2.5, 2.5), 0.0, Vector2(200, 0))
+	check(TesseraTouchPad.safe_part(game, Rect2(116, 0, 1884, 900), stretch).is_equal_approx(game), "safe area: a cutout left of the game's picture takes nothing from it")
+	var inside: Rect2 = TesseraTouchPad.safe_part(game, Rect2(250, 0, 1750, 900), stretch)
+	check(is_equal_approx(inside.position.x, 20.0) and is_equal_approx(inside.end.x, 640.0), "safe area: a cutout over the picture counts in game pixels (%s)" % inside)

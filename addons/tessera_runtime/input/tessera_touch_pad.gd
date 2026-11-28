@@ -302,9 +302,18 @@ func _safe_rect() -> Rect2:
 	if safe.size.x <= 0.0 or safe.size.y <= 0.0 or window.size.x <= 0.0:
 		return rect
 	safe.position -= window.position
-	var to_local: Transform2D = get_screen_transform().affine_inverse()
-	var a: Vector2 = to_local * safe.position
-	var b: Vector2 = to_local * safe.end
+	var to_window: Transform2D = get_viewport().get_final_transform() * get_global_transform_with_canvas()
+	return safe_part(rect, safe, to_window)
+
+
+## The part of `rect` (this pad's local space) inside `safe_window`, the screen's safe area in window
+## pixels; `to_window` maps local points to window pixels, the game's stretch included (a cutout of
+## 136 screen pixels is 54 game pixels at 2.5x, and none at all when the game's picture starts past
+## it). The whole `rect` when they do not meet.
+static func safe_part(rect: Rect2, safe_window: Rect2, to_window: Transform2D) -> Rect2:
+	var to_local: Transform2D = to_window.affine_inverse()
+	var a: Vector2 = to_local * safe_window.position
+	var b: Vector2 = to_local * safe_window.end
 	var local: Rect2 = Rect2(a, Vector2.ZERO).expand(b)
 	var clipped: Rect2 = rect.intersection(local)
 	return clipped if clipped.has_area() else rect
