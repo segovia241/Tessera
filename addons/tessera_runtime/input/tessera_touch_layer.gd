@@ -11,5 +11,5 @@ extends CanvasLayer
 
 func _ready() -> void:
 	name = TTouchControls.LAYER_NAME
-	visible = TTouchControls.wanted()
+	visible = TTouchControls.shown()
 	pad.global = true

@@ -531,5 +531,17 @@ func _check_touch_global() -> void:
 	check(pad.button_position(TPad.DPAD_RIGHT).is_equal_approx(right), "global pad: and in its place")
 	_touch(5, right, false)
 	check(not pad.is_held(TPad.DPAD_RIGHT), "global pad: lifting the finger releases it")
+	var was_visible: bool = layer.visible
+	_touch(5, right, true)
+	TTouchControls.hide_for(self, &"test")
+	_flush()
+	check(not layer.visible and not pad.is_held(TPad.DPAD_RIGHT), "hide_for: hides the pad and lets go of what it held")
+	check(not Input.is_action_pressed(TPad.action(TPad.DPAD_RIGHT)), "hide_for: the direction is released")
+	TTouchControls.hide_for(self, &"other")
+	TTouchControls.show_for(self, &"test")
+	check(not layer.visible, "show_for: stays hidden while another reason lasts")
+	TTouchControls.show_for(self, &"other")
+	check_eq(layer.visible, was_visible, "show_for: back once no reason is left")
+	_touch(5, right, false)
 	layer.queue_free()
 	await process_frame

@@ -30,6 +30,7 @@ func run() -> void:
 	await process_frame
 	var orphans_before: int = int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
 	await _test_no_tool_scripts()
+	await _test_hides_touch_pad()
 	await _test_editor_state()
 	await _test_sprite_placement()
 	await _test_singles()
@@ -498,3 +499,12 @@ func _test_as_p2() -> void:
 	check(_index_of(scene.presenter.messages, "Go! Blissey!") >= 0, "p2: own switch message")
 	check(_index_of(scene.presenter.messages, "The opposing Garchomp used Tera Blast!") >= 0, "p2: foe named as opposing")
 	await _free(rig)
+
+
+func _test_hides_touch_pad() -> void:
+	var scene: TBattleScene = packed.instantiate() as TBattleScene
+	root.add_child(scene)
+	check(TTouchControls.hidden_by.has(TBattleScene.HIDES_PAD), "the on-screen pad hides while a battle shows")
+	scene.queue_free()
+	await process_frame
+	check(not TTouchControls.hidden_by.has(TBattleScene.HIDES_PAD), "and comes back when it closes")

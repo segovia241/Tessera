@@ -21,6 +21,9 @@ signal finished(winner: String)
 signal bag_requested(slot: int)
 signal run_requested(slot: int)
 
+## The reason the on-screen pad is hidden while a battle shows: its menus and messages are touched.
+const HIDES_PAD: StringName = &"battle"
+
 @export var presenter: TBattlePresenter
 ## Black 2 / White 2's camera: moves only the `Stage` node; the HUD never moves.
 @export var camera: TBattleCamera
@@ -97,7 +100,12 @@ func _ready() -> void:
 		wait_cancel_button.pressed.connect(cancel_choice)
 
 
+func _enter_tree() -> void:
+	TTouchControls.hide_for(get_tree(), HIDES_PAD)
+
+
 func _exit_tree() -> void:
+	TTouchControls.show_for(get_tree(), HIDES_PAD)
 	unbind()
 
 

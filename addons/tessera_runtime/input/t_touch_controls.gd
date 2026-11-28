@@ -15,6 +15,9 @@ const PAD_NAME: StringName = &"TouchPad"
 const FORCE_SETTING: String = "tessera/input/touch/show_without_touchscreen"
 const SCENE: String = "res://addons/tessera_runtime/input/touch_controls.tscn"
 
+## Why the pad is hidden now (`hide_for`), e.g. &"battle": a screen played by touching it.
+static var hidden_by: Dictionary[StringName, bool] = {}
+
 
 ## Whether the game shows an on-screen controller here.
 static func wanted() -> bool:
@@ -34,6 +37,37 @@ static func ensure(tree: SceneTree) -> TesseraTouchPad:
 	made.global = true
 	tree.root.add_child.call_deferred(layer)
 	return made
+
+
+## Whether the pad shows: wanted here and nothing hides it.
+static func shown() -> bool:
+	return wanted() and hidden_by.is_empty()
+
+
+## Hides the pad while `reason` lasts (a battle, whose menus and messages are touched directly),
+## releasing what it held; `show_for` with the same reason brings it back once no reason is left.
+static func hide_for(tree: SceneTree, reason: StringName) -> void:
+	hidden_by[reason] = true
+	_refresh(tree)
+
+
+static func show_for(tree: SceneTree, reason: StringName) -> void:
+	hidden_by.erase(reason)
+	_refresh(tree)
+
+
+static func _refresh(tree: SceneTree) -> void:
+	if tree == null or tree.root == null:
+		return
+	var layer: CanvasLayer = tree.root.get_node_or_null(NodePath(String(LAYER_NAME))) as CanvasLayer
+	if layer == null:
+		return
+	var show: bool = shown()
+	if layer.visible and not show:
+		var held: TesseraTouchPad = layer.get_node_or_null(NodePath(String(PAD_NAME))) as TesseraTouchPad
+		if held != null:
+			held.release_all()
+	layer.visible = show
 
 
 ## The game's pad, or null when it has not been made.
