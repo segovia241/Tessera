@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/scene/backdrops/t_battle_backdrop.gd" id="1_script"]
+
+[node name="SolidColor" type="Node2D" node_paths=PackedStringArray("fill")]
+script = ExtResource("1_script")
+fill = NodePath("Fill")
+
+[node name="Fill" type="ColorRect" parent="."]
+offset_left = -320.0
+offset_top = -120.0
+offset_right = 960.0
+offset_bottom = 520.0
+mouse_filter = 2
+color = Color(0.36, 0.62, 0.78, 1)

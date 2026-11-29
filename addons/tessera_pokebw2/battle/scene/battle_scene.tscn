@@ -185,7 +185,7 @@ position = Vector2(194, 384)
 texture = ExtResource("39_near_base")
 
 [node name="FarB" parent="Stage/Doubles" node_paths=PackedStringArray("hp_box") instance=ExtResource("9_slot")]
-position = Vector2(377, 175)
+position = Vector2(393, 175)
 near = false
 index = 1
 hp_box = NodePath("../../../Ui/Hud/Doubles/FarBBox")
@@ -193,7 +193,7 @@ hp_box = NodePath("../../../Ui/Hud/Doubles/FarBBox")
 [node name="Sprite" parent="Stage/Doubles/FarB"]
 
 [node name="FarA" parent="Stage/Doubles" node_paths=PackedStringArray("hp_box") instance=ExtResource("9_slot")]
-position = Vector2(496, 191)
+position = Vector2(512, 191)
 near = false
 index = 0
 hp_box = NodePath("../../../Ui/Hud/Doubles/FarABox")

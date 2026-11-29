@@ -12,15 +12,24 @@ extends TGameScreen
 ## The battle backgrounds (Pokémon Essentials' battlebacks, tools/pokebw2/import_battlebacks.py):
 ## `<set>_bg.png` drawn by `sky`, `<set>_base0.png` and `<set>_base1.png` by each layout's
 ## `NearPlatform` and `FarPlatform`. `ground` is the old plain floor, hidden.
+## A platform is a picture of any size drawn centred on its node. A set made for other places than
+## the scene's (B2W2's own platforms, `bw2_grass`) says where each centre goes, in the stage's
+## pixels, in `<set>_bases.json`: `{"near": [x, y], "far": [x, y]}`; without the file the scene's
+## places are kept. A new set is two pictures and, if it needs it, that file.
 const BATTLEBACK_DIR: String = "res://addons/tessera_pokebw2/battle/scene/art/battlebacks/"
 
 @export var sky: Sprite2D
+## The background as a scene of its own (`TBattleBackdrop`: `backdrops/solid_color.tscn`,
+## `backdrops/image.tscn` or one made for the game), shown instead of the set's picture. A set can
+## bring its own as `<set>_bg.tscn` beside its pictures, which comes before this one.
+@export var backdrop_scene: PackedScene
 @export var ground: CanvasItem
 
 var environment: String = ""
 ## The background set and the platform set shown (`battleback`).
 var backdrop_set: String = ""
 var base_set: String = ""
+var _backdrop: Node2D = null
 
 
 func _opened() -> void:
@@ -42,6 +51,8 @@ func set_environment(id: String, terrain: String = "", period: String = "") -> v
 	var background: Texture2D = _texture(backdrop_set, "bg")
 	if sky != null and background != null:
 		sky.texture = background
+	var set_scene: String = BATTLEBACK_DIR + backdrop_set + "_bg.tscn"
+	show_backdrop(load(set_scene) as PackedScene if ResourceLoader.exists(set_scene) else backdrop_scene)
 	if battle_scene == null:
 		return
 	var near: Texture2D = _texture(base_set, "base0")
@@ -49,10 +60,53 @@ func set_environment(id: String, terrain: String = "", period: String = "") -> v
 	for layout: TBattleLayout in battle_scene.layouts:
 		var near_platform: Sprite2D = layout.get_node_or_null(^"NearPlatform") as Sprite2D
 		var far_platform: Sprite2D = layout.get_node_or_null(^"FarPlatform") as Sprite2D
+		var places: Dictionary = _base_places(base_set)
 		if near_platform != null and near != null:
 			near_platform.texture = near
+			_place_platform(near_platform, places.get("near"))
 		if far_platform != null and far != null:
 			far_platform.texture = far
+			_place_platform(far_platform, places.get("far"))
+
+
+## Shows `scene` as the battle's background, in the stage where the set's picture is (which is
+## hidden), or goes back to that picture with null.
+func show_backdrop(scene: PackedScene) -> void:
+	if _backdrop != null and is_instance_valid(_backdrop):
+		_backdrop.queue_free()
+	_backdrop = null
+	if sky == null:
+		return
+	sky.visible = scene == null
+	if scene == null:
+		return
+	_backdrop = scene.instantiate() as Node2D
+	if _backdrop == null:
+		sky.visible = true
+		return
+	sky.add_sibling(_backdrop)
+
+
+## The background scene on show, or null while the set's picture is.
+func backdrop_node() -> Node2D:
+	return _backdrop
+
+
+## Puts a platform on its set's place, or back on the scene's when the set gives none.
+func _place_platform(platform: Sprite2D, place: Variant) -> void:
+	if not platform.has_meta(&"scene_position"):
+		platform.set_meta(&"scene_position", platform.position)
+	var at: Array = place as Array if place is Array else []
+	platform.position = Vector2(float(at[0]), float(at[1])) if at.size() == 2 else platform.get_meta(&"scene_position") as Vector2
+
+
+## Where a platform set puts its two platforms (`<set>_bases.json`), empty when it has no file.
+static func _base_places(battleback_set: String) -> Dictionary:
+	var path: String = BATTLEBACK_DIR + battleback_set + "_bases.json"
+	if not FileAccess.file_exists(path):
+		return {}
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	return parsed as Dictionary if parsed is Dictionary else {}
 
 
 ## The background set and the platform set for an environment, a terrain and a day period, as
@@ -61,7 +115,7 @@ func set_environment(id: String, terrain: String = "", period: String = "") -> v
 ## versions when they exist.
 static func battleback(id: String, terrain: String, period: String) -> PackedStringArray:
 	var backdrop: String = "field"
-	var bases: String = "grass"
+	var bases: String = "bw2_grass" if _has("bw2_grass", "base0") else "grass"
 	match id:
 		"cave":
 			backdrop = "cave1"

@@ -61,6 +61,9 @@ const BG_SCALE: float = 2.0
 ## Pixels of the background drawn past each edge of the screen: the camera moves the stage after
 ## the background is placed.
 const BG_MARGIN: float = 32.0
+## Rows of an effect background the DS shows (its screen's height); the rest of the 256-row map is
+## unused, so only these repeat when the view is taller than the DS's.
+const BG_ROWS: int = 192
 const BG_WAVE: Shader = preload("res://addons/tessera_pokebw2/battle/animations/bw2/bw2_bg_wave.gdshader")
 const PITCH_OCTAVE: float = 768.0
 
@@ -546,7 +549,7 @@ func bg_load(texture: Texture2D) -> void:
 		_bg.scale = Vector2(BG_SCALE, BG_SCALE)
 		_space.add_child(_bg)
 		_space.move_child(_bg, 0)
-	_bg.texture = texture
+	_bg.texture = _shown_rows(texture)
 	_bg.material = null
 	_bg_offset = Vector2.ZERO
 	_bg_steps = 0
@@ -602,7 +605,7 @@ func set_vanish(what: int, gone: bool) -> void:
 		VANISH_FIELD:
 			if _space.get_parent() != null:
 				for child: Node in _space.get_parent().get_children():
-					if child is Sprite2D:
+					if child is Sprite2D or child is TBattleBackdrop:
 						_set_hidden(child as CanvasItem, gone)
 		VANISH_BG:
 			_bg_shown = not gone
@@ -655,15 +658,37 @@ func _step_background() -> void:
 
 
 ## Keeps the background on the screen: the stage it is drawn in moves with the camera.
+## Covers the whole screen as the stage is now (the camera moves and scales the stage the
+## background is drawn in), with `BG_MARGIN` to spare for the camera's next step.
 func _place_background() -> void:
 	if _bg == null:
 		return
 	_bg.visible = _bg_shown
 	var view: Vector2 = get_viewport_rect().size
-	var corner: Vector2 = get_viewport().get_canvas_transform().affine_inverse() * Vector2.ZERO
+	var parent: Node2D = _bg.get_parent() as Node2D
+	var into_stage: Transform2D = parent.get_global_transform_with_canvas().affine_inverse() if parent != null else Transform2D.IDENTITY
+	var corner: Vector2 = into_stage * Vector2.ZERO
+	var size: Vector2 = (into_stage * view) - corner
 	var margin: Vector2 = Vector2(BG_MARGIN, BG_MARGIN)
-	_bg.global_position = corner - margin * BG_SCALE
-	_bg.region_rect = Rect2(_bg_offset.floor() - margin, (view / BG_SCALE).ceil() + margin * 2.0)
+	_bg.position = corner - margin * BG_SCALE
+	_bg.region_rect = Rect2(_bg_offset.floor() - margin, (size / BG_SCALE).ceil() + margin * 2.0)
+
+
+static var _cropped: Dictionary[Texture2D, Texture2D] = {}
+
+
+## `texture` with only the rows the DS shows, so repeating it never brings in the unused ones.
+static func _shown_rows(texture: Texture2D) -> Texture2D:
+	if texture == null or texture.get_height() <= BG_ROWS:
+		return texture
+	if not _cropped.has(texture):
+		var image: Image = texture.get_image()
+		if image == null:
+			return texture
+		if image.is_compressed():
+			image.decompress()
+		_cropped[texture] = ImageTexture.create_from_image(image.get_region(Rect2i(0, 0, image.get_width(), BG_ROWS)))
+	return _cropped[texture]
 
 
 # --- Pokémon ------------------------------------------------------------------------------------
