@@ -1,5 +1,6 @@
 [gd_resource type="Theme" format=3]
 
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_green_narrow.ttf" id="power_green_narrow"]
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/message_band.png" id="message_band"]
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/command_fight_normal.png" id="cmd_fight_normal"]
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/command_fight_lit.png" id="cmd_fight_lit"]
@@ -1133,6 +1134,12 @@ BattleBoxName/font_sizes/font_size = 13
 BattleBoxName/colors/font_color = Color(0.97, 0.97, 0.97, 1)
 BattleBoxName/colors/font_outline_color = Color(0.04, 0.04, 0.04, 1)
 BattleBoxName/constants/outline_size = 4
+BattleGaugeName/base_type = &"Label"
+BattleGaugeName/fonts/font = ExtResource("power_green_narrow")
+BattleGaugeName/font_sizes/font_size = 12
+BattleGaugeName/colors/font_color = Color(0.97, 0.97, 0.97, 1)
+BattleGaugeName/colors/font_outline_color = Color(0.0627451, 0.0627451, 0.0627451, 1)
+BattleGaugeName/constants/outline_size = 2
 BattleBoxNumber/base_type = &"Label"
 BattleBoxNumber/styles/normal = SubResource("outline_pad")
 BattleBoxNumber/fonts/font = ExtResource("pkmnems")

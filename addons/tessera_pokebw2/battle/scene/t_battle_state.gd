@@ -101,6 +101,20 @@ func mon_of(ident: String) -> Mon:
 
 ## Notes what an event gives away of a Pokémon: its ability (an `-ability` line or an effect
 ## "[from] ability: …") and its item (`-item`, `-enditem`, an effect "[from] item: …").
+## The Pokémon whose ability a line shows (`-ability`, or `[from] ability: ...`), the one its pop-up
+## is for and the one whose ability the info screen then knows: in lines whose `[of]` is the
+## ability's holder (Rough Skin's damage, Static's paralysis, Sand Stream's weather) that one,
+## otherwise the line's own Pokémon (Volt Absorb's healing, whose `[of]` is the attacker).
+static func ability_holder(event: TBattleEvent) -> String:
+	if event.type != "-ability" and not event.of.is_empty() and event.type in ABILITY_OF_LINES:
+		return event.of
+	return event.actor
+
+
+## Lines whose `[of]` is the Pokémon whose ability caused them.
+const ABILITY_OF_LINES: PackedStringArray = ["-damage", "-unboost", "-status", "-start", "-item", "-enditem", "-weather", "-fieldstart", "-sidestart", "-curestatus"]
+
+
 func reveal(event: TBattleEvent) -> void:
 	if event.type == "-ability":
 		var shown: Mon = mon_of(event.actor)
@@ -116,11 +130,13 @@ func reveal(event: TBattleEvent) -> void:
 		if loser != null:
 			loser.item = ""
 			loser.item_known = true
-	if event.from.begins_with("ability:") or event.from.begins_with("item:"):
+	if event.from.begins_with("ability:"):
+		var holder: Mon = mon_of(ability_holder(event))
+		if holder != null:
+			holder.ability = effect_name(event.from)
+	elif event.from.begins_with("item:"):
 		var owner: Mon = mon_of(event.of if not event.of.is_empty() else event.actor)
-		if owner != null and event.from.begins_with("ability:"):
-			owner.ability = effect_name(event.from)
-		elif owner != null and event.type != "-enditem":
+		if owner != null and event.type != "-enditem":
 			owner.item = effect_name(event.from)
 			owner.item_known = true
 

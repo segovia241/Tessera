@@ -148,16 +148,23 @@ func _test_editor_state() -> void:
 	await _free(rig)
 
 
-## The HP boxes stay on screen and apart. They may sit under the menus and the message band: the
-## scene hides them while one of those is up (`_apply_bottom_bar`).
+func _plate_rect(box: TBattleHpBox) -> Rect2:
+	var plate: Control = box.get_node_or_null(^"Frame/Plate") as Control
+	return plate.get_global_rect() if plate != null else box.get_global_rect()
+
+
+## The HP boxes stay on screen and their plates apart (B2W2 stacks a double battle's boxes so that a
+## name stands beside the plate above it). They may sit under the menus. In a single battle the
+## player's box stays clear of the foe; in a double one B2W2 puts the player's boxes over the foes'
+## feet, so that is not checked there.
 func _check_no_overlap(_scene: TBattleScene, layout: TBattleLayout) -> void:
 	for slot: TBattleSlot in layout.slots():
 		var box: Rect2 = slot.hp_box.get_global_rect()
 		check(Rect2(0, 0, 640, 360).grow(1.0).encloses(box), "%s/%s HP box inside the screen (%s)" % [layout.name, slot.name, str(box)])
 		for other: TBattleSlot in layout.slots():
 			if other != slot:
-				check(not box.intersects(other.hp_box.get_global_rect()), "%s: HP boxes of %s and %s apart" % [layout.name, slot.name, other.name])
-			if other.near:
+				check(not _plate_rect(slot.hp_box).intersects(_plate_rect(other.hp_box)), "%s: HP boxes of %s and %s apart" % [layout.name, slot.name, other.name])
+			if other.near or layout.per_side > 1:
 				continue
 			var sprite: Rect2 = other.sprite.get_global_transform() * other.sprite.get_rect()
 			check(not box.intersects(sprite), "%s/%s HP box clear of the foe sprite %s (%s, %s)" % [layout.name, slot.name, other.name, str(box), str(sprite)])

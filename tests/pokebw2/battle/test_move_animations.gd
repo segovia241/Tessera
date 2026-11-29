@@ -140,7 +140,7 @@ func _test_battle() -> void:
 	check(started.has("ember"), "battle: the same move plays it when it hits")
 	started.clear()
 	var popup_seen: Array[String] = []
-	var absorbed: Array[TBattleEvent] = [TBattleEvent.parse("|move|p1a: Charizard|Ember|p2a: Foe"), TBattleEvent.parse("|-heal|p2a: Foe|100/100|[from] ability: Flash Fire|[of] p1a: Charizard")]
+	var absorbed: Array[TBattleEvent] = [TBattleEvent.parse("|move|p1a: Charizard|Ember|p2a: Blissey"), TBattleEvent.parse("|-heal|p2a: Blissey|100/100|[from] ability: Flash Fire|[of] p1a: Charizard")]
 	scene.presenter.enqueue(absorbed)
 	limit = Time.get_ticks_msec() + 20000
 	await process_frame
@@ -152,6 +152,10 @@ func _test_battle() -> void:
 		await process_frame
 	check(started.is_empty(), "battle: a move the target's ability takes plays no animation (%s)" % ", ".join(started))
 	check(popup_seen.has("p2a|Flash Fire"), "battle: the ability's pop-up is shown for its Pokémon (%s)" % ", ".join(popup_seen))
+	var holder: TBattleState.Mon = scene.presenter.state.mon_of("p2a: Blissey")
+	var attacker: TBattleState.Mon = scene.presenter.state.mon_of("p1a: Charizard")
+	check(holder != null and holder.ability == "Flash Fire", "battle: the pop-up's ability is the one the info screen knows (%s)" % (holder.ability if holder != null else "none"))
+	check(attacker != null and attacker.ability != "Flash Fire", "battle: the attacker (the line's [of]) does not take it")
 	scene.presenter.animation_started.disconnect(note_started)
 	var user_slot: TBattleSlot = scene.slot_for("p1a")
 	var foe_slot: TBattleSlot = scene.slot_for("p2a")

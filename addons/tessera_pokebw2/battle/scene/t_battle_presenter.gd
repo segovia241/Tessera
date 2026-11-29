@@ -69,9 +69,6 @@ const WEATHER_DAMAGE: Dictionary[String, StringName] = {"Sandstorm": &"BATTLE_MS
 ## Lines that show nothing (the engine's notes between a move's hits), so they do not end a move's hits.
 const SILENT_LINES: PackedStringArray = ["debug", "", "-anim", "-hint"]
 const HIT_LINES: PackedStringArray = ["-supereffective", "-resisted", "-crit", "-damage"]
-## Lines whose `[of]` is the Pokémon whose ability caused them (Rough Skin's damage, Static's
-## paralysis); in the others the ability is the line's own Pokémon's (Volt Absorb's healing).
-const ABILITY_OF_LINES: PackedStringArray = ["-damage", "-unboost", "-status", "-start", "-item", "-enditem", "-weather", "-fieldstart", "-sidestart", "-curestatus"]
 ## What a move's target answers with when the move does nothing to it, so its animation is not
 ## played: it is immune, it protected itself or its ability took the move.
 const BLOCK_LINES: PackedStringArray = ["-immune", "-heal", "-boost", "-start", "-ability", "-activate", "-fail"]
@@ -611,10 +608,8 @@ func _move_is_blocked(event: TBattleEvent) -> bool:
 ## one: `[from] ability: ...`); it stays through the lines that follow and leaves with the next
 ## move, switch or turn.
 func _show_ability(event: TBattleEvent) -> void:
-	var holder: String = event.actor
+	var holder: String = TBattleState.ability_holder(event)
 	var ability: String = event.arg(1) if event.type == "-ability" else TBattleState.effect_name(event.from)
-	if event.type != "-ability" and not event.of.is_empty() and event.type in ABILITY_OF_LINES:
-		holder = event.of
 	if ability_popup_scene == null or holder.is_empty() or ability.is_empty() or scene == null:
 		return
 	var foe: bool = not state.is_own(holder.substr(0, 2))
