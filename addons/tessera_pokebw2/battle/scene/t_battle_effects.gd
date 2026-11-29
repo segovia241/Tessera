@@ -74,6 +74,14 @@ signal effect_started(effect: StringName, slot: TBattleSlot)
 @export var ball_caught_sound: AudioStream
 @export var z_tint: Color = Color(2.2, 1.9, 0.9)
 
+## Where move animation scenes are looked for (`<Showdown move id>.tscn`), first match wins:
+## Pokémon Essentials' (the Sky base), then Black 2 / White 2's. Put a project's own folder first
+## to replace one. Scenes are made by `tools/pokebw2/import_move_animations.py`.
+@export var move_animation_dirs: PackedStringArray = [
+	"res://addons/tessera_pokebw2/battle/animations/sky/moves",
+	"res://addons/tessera_pokebw2/battle/animations/bw2/moves",
+]
+
 var speed: float = 1.0
 
 var _mega_effects: Dictionary[TBattleSlot, TBattleMegaEffect] = {}
@@ -249,6 +257,34 @@ func move_used(slot: TBattleSlot, _move_id: String) -> void:
 	tween.tween_property(sprite, "position", slot.rest_position + lunge, 0.1)
 	tween.tween_property(sprite, "position", slot.rest_position, 0.12)
 	await _play(tween)
+
+
+## The animation scene of a move used by `user`, or null (`TBattleMoveAnimation.find`).
+func move_animation(user: TBattleSlot, move_id: String) -> PackedScene:
+	if user == null or speed <= 0.0 or not user.get_parent() is Node2D:
+		return null
+	return TBattleMoveAnimation.find(move_animation_dirs, move_id, not user.near)
+
+
+## Plays a move's animation scene on the layout the user is in, and returns when it is over. An
+## Essentials "OppMove" scene (`<id>_opp.tscn`) gets the user and the target swapped. False when
+## the move has no scene.
+func play_move_animation(user: TBattleSlot, target: TBattleSlot, move_id: String, variant: int, camera: TBattleCamera) -> bool:
+	var scene: PackedScene = move_animation(user, move_id)
+	if scene == null:
+		return false
+	var animation: TBattleMoveAnimation = scene.instantiate() as TBattleMoveAnimation
+	if animation == null:
+		return false
+	effect_started.emit(&"move", user)
+	var aimed: TBattleSlot = target if target != null else user
+	user.get_parent().add_child(animation)
+	if scene.resource_path.get_file().get_basename().ends_with("_opp"):
+		animation.setup(aimed, user, camera, move_id, speed)
+	else:
+		animation.setup(user, aimed, camera, move_id, speed)
+	await animation.play(variant)
+	return true
 
 
 func hit(slot: TBattleSlot) -> void:

@@ -6,9 +6,12 @@ extends Node2D
 ## polygons) that plays the game's resources as they are (`particles/<N>/particles.json` and its
 ## textures).
 ##
-## It runs at 60 steps per second, as the DS. Positions are in the units of B2W2's orthographic
-## projection (x from -4 to 4, y from -3 to 3 on the 256x192 screen, y up) and are drawn at
-## `px_per_unit` pixels per unit with y down; the node stands where unit (0, 0) is.
+## It runs at 60 steps per second, as the DS. Without a `projection`, positions are in the units of
+## B2W2's orthographic view (x from -4 to 4, y from -3 to 3 on the 256x192 screen, y up) and are
+## drawn at `px_per_unit` pixels per unit with y down; the node stands where unit (0, 0) is. With
+## one (a move's emitters, which live in the 3D stage), positions are world units and each particle
+## is put on the stage, at the size its depth gives it, by `TBw2Projection.project`; the node then
+## stands on the layout's origin.
 @warning_ignore_start("integer_division")
 
 signal finished
@@ -22,6 +25,10 @@ const FX: float = 4096.0
 ## Where the emitter is, in units (the resource's `emitterBasePos` is added).
 var origin: Vector3 = Vector3.ZERO
 var speed: float = 1.0
+## Puts world positions on the stage (see above). Null: the orthographic view.
+var projection: TBw2Projection = null
+## The particle resource's number, for `ParticleDelete`.
+var resource_id: int = -1
 
 static var _random: int = 0
 static var _cache: Dictionary[String, Dictionary] = {}
@@ -66,6 +73,10 @@ var _done: bool = false
 var _acc: float = 0.0
 var _particles: Array[Particle] = []
 var _children: Array[Particle] = []
+var _stopped: bool = false
+var _aimed: bool = false
+var _aim_target: Vector3 = Vector3.ZERO
+var _spin_axis: String = ""
 
 
 ## Emitter `index` of the resource in `dir`, or null.
@@ -121,6 +132,45 @@ func apply_scales(radius_scale: int, life_scale: int, scale_scale: int, camera_s
 	if camera_scale != 0:
 		_vel_pos_amp *= camera_scale / FX
 		_vel_axis_amp *= camera_scale / FX
+
+
+## `BtlvEffvm_InitEmitter` for an emitter that goes from one place to another: the magnet and the
+## convergence pull towards `to` (relative to the emitter), and the emitter's axis is turned about
+## the vertical so that it points there (`flip` mirrors it).
+func aim(to: Vector3, flip: bool) -> void:
+	_aimed = true
+	_aim_target = to
+	var flat: Vector3 = Vector3(to.x, 0.0, to.z)
+	var along: Vector3 = Vector3(_axis.x, 0.0, _axis.z)
+	if flat.length_squared() < 0.000001 or along.length_squared() < 0.000001:
+		return
+	flat = flat.normalized()
+	along = along.normalized()
+	var angle: float = acos(clampf(along.dot(flat), -1.0, 1.0))
+	var turn_axis: Vector3 = along.cross(flat)
+	if turn_axis.length_squared() > 0.000001:
+		_axis = _axis.rotated(turn_axis.normalized(), angle).normalized()
+	elif angle > 1.0:
+		_axis = Vector3(-_axis.x, _axis.y, -_axis.z)
+	if flip:
+		_axis = Vector3(-_axis.x, _axis.y, -_axis.z)
+	_spin_axis = "x" if angle < PI * 0.25 or angle > PI * 0.75 else "z"
+
+
+## Moves the emitter (world units, or units of the orthographic view).
+func move_to(value: Vector3) -> void:
+	origin = value
+	_pos = origin + _vec(_h.get("emitterBasePos", {}) as Dictionary)
+
+
+## Whether the emitter never ends by itself (no life time, or not `autoTerminate`).
+func is_endless() -> bool:
+	return _int("emitterLifeTime", 0) == 0 or not _flag("autoTerminate", true)
+
+
+## Stops emitting; the emitter ends when its particles are gone.
+func stop() -> void:
+	_stopped = true
 
 
 func is_done() -> bool:
@@ -223,7 +273,7 @@ func _step() -> void:
 		_age = 0
 	_update()
 	var life_time: int = _int("emitterLifeTime", 0)
-	if _flag("autoTerminate", true) and life_time != 0 and _started and _age > life_time:
+	if _stopped or (_flag("autoTerminate", true) and life_time != 0 and _started and _age > life_time):
 		if _particles.is_empty() and _children.is_empty():
 			_done = true
 
@@ -231,7 +281,7 @@ func _step() -> void:
 func _update() -> void:
 	var life_time: int = _int("emitterLifeTime", 0)
 	var interval: int = maxi(1, _int("emissionInterval", 1))
-	if (life_time == 0 or _age < life_time) and _age % interval == 0 and _started:
+	if (life_time == 0 or _age < life_time) and _age % interval == 0 and _started and not _stopped:
 		_emit()
 	var air: float = float(_int("airResistance", 128) + AIR_BASE) / 512.0
 	var scale_anim: Dictionary = _part("scaleAnim")
@@ -260,7 +310,7 @@ func _update() -> void:
 		if follow:
 			p.emitter_pos = _pos
 		p.rotation = (p.rotation + p.ang_vel) & 0xFFFF
-		p.vel *= air
+		p.vel = p.vel * air + _behave(p)
 		p.pos += p.vel
 		if not child.is_empty():
 			var since: float = p.age - p.life * int(child.get("emissionDelay", 0)) / 256.0
@@ -282,13 +332,46 @@ func _update() -> void:
 			if bool(child.get("followEmitter", false)):
 				p.emitter_pos = _pos
 			p.rotation = (p.rotation + p.ang_vel) & 0xFFFF
-			p.vel *= air
+			p.vel = p.vel * air + (_behave(p) if bool(child.get("hasBehaviors", false)) else Vector3.ZERO)
 			p.pos += p.vel
 			p.age += 1
 			if p.age <= p.life:
 				kept.append(p)
 		_children = kept
 	_age += 1
+
+
+## The resource's behaviours (`lib/spl/src/spl_behavior.c`), in the library's order: the
+## acceleration gravity, the random force and the magnet give a particle this step; the spin and
+## the convergence move it directly.
+func _behave(p: Particle) -> Vector3:
+	var acc: Vector3 = Vector3.ZERO
+	if _h.has("gravityBehavior"):
+		acc += _vec(_part("gravityBehavior").get("magnitude", {}) as Dictionary)
+	if _h.has("randomBehavior"):
+		var random: Dictionary = _part("randomBehavior")
+		if p.age % maxi(1, int(random.get("applyInterval", 1))) == 0:
+			var extent: Vector3 = _vec(random.get("magnitude", {}) as Dictionary)
+			acc += Vector3(_range(extent.x), _range(extent.y), _range(extent.z))
+	if _h.has("magnetBehavior"):
+		var magnet: Dictionary = _part("magnetBehavior")
+		var pull: Vector3 = _aim_target if _aimed else _vec(magnet.get("target", {}) as Dictionary)
+		acc += (pull - p.pos - p.vel) * (float(magnet.get("force", 0)) / FX)
+	if _h.has("spinBehavior"):
+		var spin: Dictionary = _part("spinBehavior")
+		var turn: float = float(int(spin.get("angle", 0)) & 0xFFFF) / 65536.0 * TAU
+		match _spin_axis if _spin_axis != "" else str(spin.get("axis", "y")):
+			"x":
+				p.pos = p.pos.rotated(Vector3.RIGHT, turn)
+			"z":
+				p.pos = p.pos.rotated(Vector3.BACK, turn)
+			_:
+				p.pos = p.pos.rotated(Vector3.UP, turn)
+	if _h.has("convergenceBehavior"):
+		var convergence: Dictionary = _part("convergenceBehavior")
+		var goal: Vector3 = _aim_target if _aimed else _vec(convergence.get("target", {}) as Dictionary)
+		p.pos += (goal - p.pos) * (float(convergence.get("force", 0)) / FX)
+	return acc
 
 
 func _compute_axes() -> void:
@@ -512,15 +595,23 @@ func _draw_list(list: Array[Particle], draw_type: String, is_child: bool) -> voi
 		if direction_mode == "xy" or direction_mode == "y":
 			size_y *= p.anim_scale
 		var at: Vector3 = p.pos + p.emitter_pos
+		var unit: float = px_per_unit
+		var seen: Vector3 = p.vel
+		if projection != null:
+			var placed: Vector3 = projection.project(at)
+			var ahead: Vector3 = projection.project(at + p.vel)
+			unit = placed.z
+			seen = Vector3(ahead.x - placed.x, placed.y - ahead.y, TBw2Projection.depth_of(p.vel) * unit)
+			at = Vector3(placed.x / unit, -placed.y / unit, 0.0)
 		var basis_x: Vector2 = Vector2.ZERO
 		var basis_y: Vector2 = Vector2.ZERO
 		match draw_type:
 			"directional_billboard":
-				var across: Vector3 = Vector3(p.vel.y, -p.vel.x, 0.0)
+				var across: Vector3 = Vector3(seen.y, -seen.x, 0.0)
 				if across.length_squared() == 0.0:
 					continue
 				across = across.normalized()
-				size_y *= (1.0 - absf(p.vel.normalized().z)) * stretch + 1.0
+				size_y *= (1.0 - absf(seen.normalized().z)) * stretch + 1.0
 				basis_x = Vector2(across.x, across.y) * size_x
 				basis_y = Vector2(-across.y, across.x) * size_y
 			"polygon", "directional_polygon", "directional_polygon_center":
@@ -533,7 +624,7 @@ func _draw_list(list: Array[Particle], draw_type: String, is_child: bool) -> voi
 				var turn: float = float(p.rotation) / 65536.0 * TAU
 				basis_x = Vector2(cos(turn), sin(turn)) * size_x
 				basis_y = Vector2(-sin(turn), cos(turn)) * size_y
-		draw_set_transform_matrix(Transform2D(Vector2(basis_x.x, -basis_x.y) * px_per_unit, Vector2(-basis_y.x, basis_y.y) * px_per_unit, Vector2(at.x, -at.y) * px_per_unit))
+		draw_set_transform_matrix(Transform2D(Vector2(basis_x.x, -basis_x.y) * unit, Vector2(-basis_y.x, basis_y.y) * unit, Vector2(at.x, -at.y) * unit))
 		draw_texture_rect(texture, Rect2(polygon.x - 1.0, -polygon.y - 1.0, 2.0, 2.0), false, Color(p.color.x / 31.0, p.color.y / 31.0, p.color.z / 31.0, alpha / 31.0))
 
 

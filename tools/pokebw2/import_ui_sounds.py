@@ -24,6 +24,8 @@ SOUNDS = {
     "kon": "the Ball bounces on the ground",
     "bowa1": "the Ball shakes",
     "getting": "the Ball clicks shut: caught",
+    "shooter": "an ability pop-up slides in (btlv_scu.c)",
+    "decide6": "the ability pop-up flashes",
 }
 
 

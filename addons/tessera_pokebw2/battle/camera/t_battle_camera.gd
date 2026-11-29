@@ -38,6 +38,10 @@ const KEEP_GAUGES: PackedStringArray = ["transform", "mirrormove", "naturepower"
 @export var enabled: bool = true
 ## Pixel art stays 1:1: the camera only pans the stage; its zoom and the sides' sizes stay at 1.
 @export var pixel_perfect: bool = true
+## With `pixel_perfect`, where B2W2's screen of a close-up lies in the taller screen left by not
+## zooming in: 0 at the top (what falls from the top of B2W2's screen comes from the top of this
+## one), 0.5 in the middle, 1 at the bottom.
+@export_range(0.0, 1.0, 0.01) var close_up_anchor: float = 0.5
 ## Ticks without a screen change before the camera starts wandering in the command menus.
 @export var idle_ticks: int = 900
 ## Camera of moves that have no B2W2 track (newer than Gen 5): in for `fallback_frames` with
@@ -292,6 +296,35 @@ func leave_menu() -> void:
 	_update_processing()
 
 
+## A move animation scene (`TBw2MoveAnimation`) runs the camera itself, command by command, instead
+## of a track: `begin_script` sets who attacks whom, `script_op` runs one camera command of a track
+## (`["p", ...]` a preset, `["m", ...]` a move, `["s", ...]` a shake) and `script_stopped` is called
+## once a wait of the script has seen the camera stop (`BtlvEffvm_WaitNative`).
+func begin_script(attacker: TBattleSlot, defender: TBattleSlot, move_id: String) -> void:
+	_stop_idle()
+	_stop_track()
+	_prepare(attacker, defender, TBattleCameraPresets.target_of(target_of(move_id)))
+
+
+func script_op(op: Array) -> void:
+	if not enabled or rig == null:
+		return
+	_exec(op)
+	if speed <= 0.0:
+		mover.finish()
+		_finish_scales()
+		_apply()
+	_update_processing()
+
+
+func script_stopped() -> void:
+	_camera_stopped()
+
+
+func is_moving() -> bool:
+	return enabled and rig != null and (mover.is_moving() or _scaling())
+
+
 ## Effects wait for the one playing, as B2W2 queues them (`BtlvEffect_DelayedMoveTask`).
 func _wait_free() -> void:
 	while _running:
@@ -528,7 +561,7 @@ func _preset(move_type: int, preset: int, frames: int, step_wait: int, brake: in
 	if shot == TBattleCameraPresets.FLAT:
 		_set_flat_all(true)
 		return
-	var goal: Vector3 = saved_state if shot == TBattleCameraPresets.SAVED else frame(shot).to_state()
+	var goal: Vector3 = saved_state if shot == TBattleCameraPresets.SAVED else _shot_goal(shot)
 	if shot == TBattleCameraRig.SHOT_WIDE:
 		if camera_reset:
 			_scale_side(0, WIDE_SCALE_PLAYER, frames, step_wait)
@@ -545,11 +578,50 @@ func _custom_move(mode: int, pos: Vector3, target: Vector3, frames: int, step_wa
 	_reset_mcss()
 	var goal: Vector3 = Vector3.ZERO
 	if mode == 2:
-		var moved: Vector3 = rig.frame_for(TBattleCameraRig.DEFAULT_POS + pos, TBattleCameraRig.DEFAULT_TARGET + target).to_state()
+		var moved: Vector3 = _pan_goal(rig.frame_for(TBattleCameraRig.DEFAULT_POS + pos, TBattleCameraRig.DEFAULT_TARGET + target).to_state(), -1)
 		goal = mover.state() + (moved - _rig_default)
 	else:
-		goal = rig.frame_for(pos, target).to_state()
+		goal = _pan_goal(rig.frame_for(pos, target).to_state(), -1)
 	_go(&"custom", goal, 0 if mode == 0 else 1, frames, step_wait, brake)
+
+
+## Where a preset's shot takes the camera. With `pixel_perfect` a shot of one Pokémon cannot zoom
+## in as B2W2 does, so that Pokémon is put as far from the top of the screen (and from its middle,
+## sideways) as B2W2 shows it, counted in the pixels its effects are drawn at: what falls on it
+## from the top of B2W2's screen (Thunderbolt) still comes from the top of this one.
+func _shot_goal(shot: StringName) -> Vector3:
+	var goal: Vector3 = frame(shot).to_state()
+	var subject: int = rig.shot_subject(shot)
+	if not pixel_perfect or subject < 0 or subject >= rig.markers.size():
+		return _pan_goal(goal, subject)
+	var view: int = subject if rig.anchors.size() == 2 else subject + TBattleCameraRig.POS_PLAYER_1
+	var at: int = _views.find(view)
+	if at < 0:
+		return _pan_goal(goal, subject)
+	var pair: PackedVector3Array = TBattleCameraRig.shot_pos_target(shot)
+	var seen: Vector3 = TBattleCameraRig.project(pair[0], pair[1], rig.anchors[subject])
+	var unit: float = TBw2Projection.slot_scale(_slots[at], view) / maxf(goal.z, 0.01)
+	var spare: float = TBattleCameraRig.STAGE_CENTER.y * 2.0 - TBattleCameraRig.HALF_HEIGHT * 2.0 * unit
+	var screen: Vector2 = Vector2(TBattleCameraRig.STAGE_CENTER.x + seen.x * unit, (TBattleCameraRig.HALF_HEIGHT - seen.y) * unit + maxf(spare, 0.0) * close_up_anchor)
+	var centre: Vector2 = rig.markers[subject] - (screen - TBattleCameraRig.STAGE_CENTER)
+	return Vector3(centre.x, centre.y, goal.z)
+
+
+## With `pixel_perfect` the stage is never zoomed, so a zoomed frame's focus would leave its
+## subject (the anchor `subject`, or the middle of them all) nearer the centre than B2W2 shows it:
+## the pan that puts the subject on the same point of the screen without the zoom.
+func _pan_goal(goal: Vector3, subject: int) -> Vector3:
+	if not pixel_perfect or rig == null or rig.markers.is_empty() or is_equal_approx(goal.z, 1.0):
+		return goal
+	var pivot: Vector2 = Vector2.ZERO
+	if subject >= 0 and subject < rig.markers.size():
+		pivot = rig.markers[subject]
+	else:
+		for marker: Vector2 in rig.markers:
+			pivot += marker
+		pivot /= float(rig.markers.size())
+	var centre: Vector2 = pivot - (pivot - Vector2(goal.x, goal.y)) * goal.z
+	return Vector3(centre.x, centre.y, goal.z)
 
 
 func _go(shot: StringName, goal: Vector3, move_type: int, frames: int, step_wait: int, brake: int) -> void:

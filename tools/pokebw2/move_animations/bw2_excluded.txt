@@ -1,0 +1,3 @@
+# Moves never imported from B2W2, one Showdown id per line (a reason after #).
+# Their B2W2 animation does not suit Tessera's 2D stage; import them from Sky instead.
+surf  # a 3D wave across the stage

@@ -45,6 +45,11 @@ const TEAM_JOINER: String = " & "
 @export var dynamax_cutin_scene: PackedScene
 @export var dynamax_call_keys: Array[StringName] = [&"BATTLE_MSG_DYNAMAX_CALL_1", &"BATTLE_MSG_DYNAMAX_CALL_2"]
 @export var gigantamax_call_keys: Array[StringName] = [&"BATTLE_MSG_DYNAMAX_CALL_1", &"BATTLE_MSG_GIGANTAMAX_CALL_2"]
+## The ability pop-up (`ability_popup.tscn`, B2W2's), one per side, and where each stands on the
+## screen once in: B2W2's places at x2, the player's on the left edge and the foe's on the right.
+@export var ability_popup_scene: PackedScene = preload("res://addons/tessera_pokebw2/battle/scene/ability_popup.tscn")
+@export var ability_popup_player_at: Vector2 = Vector2(0.0, 224.0)
+@export var ability_popup_foe_at: Vector2 = Vector2(368.0, 96.0)
 ## Duration multiplier: 2 plays twice as fast, 0 skips every wait.
 @export var speed: float = 1.0:
 	set(value):
@@ -64,6 +69,13 @@ const WEATHER_DAMAGE: Dictionary[String, StringName] = {"Sandstorm": &"BATTLE_MS
 ## Lines that show nothing (the engine's notes between a move's hits), so they do not end a move's hits.
 const SILENT_LINES: PackedStringArray = ["debug", "", "-anim", "-hint"]
 const HIT_LINES: PackedStringArray = ["-supereffective", "-resisted", "-crit", "-damage"]
+## Lines whose `[of]` is the Pokémon whose ability caused them (Rough Skin's damage, Static's
+## paralysis); in the others the ability is the line's own Pokémon's (Volt Absorb's healing).
+const ABILITY_OF_LINES: PackedStringArray = ["-damage", "-unboost", "-status", "-start", "-item", "-enditem", "-weather", "-fieldstart", "-sidestart", "-curestatus"]
+## What a move's target answers with when the move does nothing to it, so its animation is not
+## played: it is immune, it protected itself or its ability took the move.
+const BLOCK_LINES: PackedStringArray = ["-immune", "-heal", "-boost", "-start", "-ability", "-activate", "-fail"]
+const PROTECTIONS: PackedStringArray = ["Protect", "Detect", "Max Guard", "Spiky Shield", "King's Shield", "Baneful Bunker", "Obstruct", "Silk Trap", "Burning Bulwark", "Wide Guard", "Quick Guard"]
 
 var _hit_kinds: Dictionary[String, String] = {}
 var _after_hits: Array[Array] = []
@@ -98,6 +110,7 @@ var _prepared: Dictionary[String, String] = {}
 var _pending_forms: Dictionary[String, Callable] = {}
 var _ui_hidden: bool = false
 var _fade: Tween = null
+var _ability_popups: Dictionary[bool, TBattleAbilityPopup] = {}
 
 
 func _ready() -> void:
@@ -201,6 +214,7 @@ func _run() -> void:
 	_queue.clear()
 	_head = 0
 	_running = false
+	hide_abilities()
 	if scene != null:
 		scene.hold_huds(false)
 	idle.emit()
@@ -216,6 +230,9 @@ func play(event: TBattleEvent) -> void:
 		return
 	if event.type == "-ability" or event.from.begins_with("ability:"):
 		clear_last_effect()
+		await _show_ability(event)
+	elif not event.type.begins_with("-") and not event.type in SILENT_LINES:
+		hide_abilities()
 	match event.type:
 		"gametype":
 			state.apply(event)
@@ -226,7 +243,7 @@ func play(event: TBattleEvent) -> void:
 			state.apply(event)
 			var user: TBattleSlot = _slot(event.actor)
 			await say(_text(&"BATTLE_MSG_MOVE", {"pokemon": name_of(event.actor), "move": event.arg(1)}), short_message_time)
-			if user != null and not event.has_tag("still"):
+			if user != null and not event.has_tag("still") and not event.has_tag("miss") and not _move_is_blocked(event):
 				var move_id: String = TBattleSpriteProvider.to_id(event.arg(1))
 				var variant: int = 1 if _prepared.get(event.actor, "") == move_id else 0
 				_prepared.erase(event.actor)
@@ -319,7 +336,7 @@ func play(event: TBattleEvent) -> void:
 			if activated == "Protect" or activated == "Max Guard" or activated == "Detect":
 				await say(_text(&"BATTLE_MSG_PROTECT", {"pokemon": name_of(event.actor)}))
 		"-ability":
-			await say(_text(&"BATTLE_MSG_ABILITY", {"pokemon": name_of(event.actor), "ability": event.arg(1)}), short_message_time)
+			await wait(short_message_time)
 		"-enditem":
 			if event.has_tag("eat"):
 				await say(_text(&"BATTLE_MSG_ATE", {"pokemon": name_of(event.actor), "item": event.arg(1)}))
@@ -557,6 +574,66 @@ func _say_after_hits() -> void:
 
 
 ## Whether the event after the one being played is another hit of the same move (its damage).
+## The move of `event` does nothing to its one target, whose answer is the next line: it is
+## immune, it protected itself or its ability took the move (Volt Absorb heals, Flash Fire starts).
+func _move_is_blocked(event: TBattleEvent) -> bool:
+	var target: String = TBattleState.position_of(event.arg(2))
+	if target.is_empty() or event.has_tag("spread"):
+		return false
+	var at: int = _head
+	while at < _queue.size() and _queue[at].type in SILENT_LINES:
+		at += 1
+	if at >= _queue.size():
+		return false
+	var next: TBattleEvent = _queue[at]
+	if not next.type in BLOCK_LINES or TBattleState.position_of(next.actor) != target:
+		return false
+	match next.type:
+		"-immune":
+			return true
+		"-activate":
+			return TBattleState.effect_name(next.arg(1)) in PROTECTIONS
+		"-ability":
+			return true
+		"-start":
+			return next.arg(1).begins_with("ability:")
+	return next.from.begins_with("ability:")
+
+
+## The ability pop-up of the Pokémon an ability's line is about (`-ability`, or a line caused by
+## one: `[from] ability: ...`); it stays through the lines that follow and leaves with the next
+## move, switch or turn.
+func _show_ability(event: TBattleEvent) -> void:
+	var holder: String = event.actor
+	var ability: String = event.arg(1) if event.type == "-ability" else TBattleState.effect_name(event.from)
+	if event.type != "-ability" and not event.of.is_empty() and event.type in ABILITY_OF_LINES:
+		holder = event.of
+	if ability_popup_scene == null or holder.is_empty() or ability.is_empty() or scene == null:
+		return
+	var foe: bool = not state.is_own(holder.substr(0, 2))
+	var popup: TBattleAbilityPopup = _ability_popups.get(foe) as TBattleAbilityPopup
+	if popup == null:
+		popup = ability_popup_scene.instantiate() as TBattleAbilityPopup
+		if popup == null:
+			return
+		var hud: Node = scene.get_node_or_null(^"Ui/Hud")
+		(hud if hud != null else scene).add_child(popup)
+		_ability_popups[foe] = popup
+	var mon: TBattleState.Mon = state.mon_of(holder)
+	var colon: int = holder.find(": ")
+	var shown_name: String = mon.name if mon != null else (holder.substr(colon + 2) if colon >= 0 else holder)
+	popup.speed = speed
+	await hide_ui(false)
+	show_ui()
+	await popup.popup(TBattleState.position_of(holder) + "|" + ability, foe, shown_name, ability, ability_popup_foe_at if foe else ability_popup_player_at)
+
+
+func hide_abilities() -> void:
+	for popup: TBattleAbilityPopup in _ability_popups.values():
+		if is_instance_valid(popup):
+			popup.dismiss()
+
+
 func _next_is_direct_damage() -> bool:
 	if _head >= _queue.size():
 		return false
@@ -690,15 +767,20 @@ func _play_boost(event: TBattleEvent) -> void:
 
 
 ## Plays a move's animation as B2W2 does: the message box fades out and every HP box is hidden
-## (not for Transform, Mirror Move and Nature Power, which keep the HP boxes), the camera plays the
-## move's track with the placeholder animation, then the UI comes back.
+## (not for Transform, Mirror Move and Nature Power, which keep the HP boxes), the move's animation
+## scene plays (`TBattleEffects.play_move_animation`; it moves the camera itself) or, for a move
+## without one, the camera plays the move's track with the placeholder animation; then the UI
+## comes back.
 func play_move_animation(user: TBattleSlot, target: TBattleSlot, move_id: String, variant: int) -> void:
 	_note_effect(&"move", user.mon.key if user.mon != null else "")
 	await hide_ui(TBattleCamera.hides_gauges(move_id))
 	animation_started.emit(move_id)
-	if camera != null:
-		camera.play_move(move_id, user, target, variant)
-	await effects.move_used(user, move_id)
+	if effects.move_animation(user, move_id) != null:
+		await effects.play_move_animation(user, target, move_id, variant, camera)
+	else:
+		if camera != null:
+			camera.play_move(move_id, user, target, variant)
+		await effects.move_used(user, move_id)
 	await _camera_done()
 	animation_finished.emit(move_id)
 	show_ui()

@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/scene/t_battle_ability_popup.gd" id="1_script"]
+[ext_resource type="Theme" path="res://addons/tessera_pokebw2/battle/scene/battle_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/ability_player.png" id="3_player"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/ability_foe.png" id="4_foe"]
+[ext_resource type="Shader" path="res://addons/tessera_pokebw2/battle/scene/ability_popup_flash.gdshader" id="5_flash"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/shooter.ogg" id="6_slide"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/decide6.ogg" id="7_flash"]
+
+[sub_resource type="ShaderMaterial" id="flash"]
+shader = ExtResource("5_flash")
+
+[node name="AbilityPopup" type="Control" node_paths=PackedStringArray("plate", "text_clip", "name_label", "ability_label")]
+material = SubResource("flash")
+layout_mode = 3
+anchors_preset = 0
+offset_right = 144.0
+offset_bottom = 32.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+plate = NodePath("Plate")
+text_clip = NodePath("Text")
+name_label = NodePath("Text/Name")
+ability_label = NodePath("Text/Ability")
+player_plate = ExtResource("3_player")
+foe_plate = ExtResource("4_foe")
+slide_sound = ExtResource("6_slide")
+flash_sound = ExtResource("7_flash")
+text_lift = 3.0
+
+[node name="Plate" type="TextureRect" parent="."]
+use_parent_material = true
+layout_mode = 0
+offset_right = 144.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("3_player")
+stretch_mode = 2
+
+[node name="Text" type="Control" parent="."]
+clip_contents = true
+use_parent_material = true
+layout_mode = 0
+offset_right = 136.0
+offset_bottom = 32.0
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Text"]
+use_parent_material = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+theme_type_variation = &"BattleMoveInfo"
+theme_override_colors/font_color = Color(0.9019608, 0.9019608, 0.9019608, 1)
+theme_override_colors/font_shadow_color = Color(0.03137255, 0.03137255, 0.03137255, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "Jolteon"
+
+[node name="Ability" type="Label" parent="Text"]
+use_parent_material = true
+layout_mode = 0
+offset_left = 60.0
+offset_top = 15.0
+theme_type_variation = &"BattleMoveInfo"
+theme_override_colors/font_color = Color(0.9019608, 0.9019608, 0.9019608, 1)
+theme_override_colors/font_shadow_color = Color(0.03137255, 0.03137255, 0.03137255, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "Volt Absorb"

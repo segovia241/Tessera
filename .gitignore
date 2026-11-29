@@ -25,3 +25,4 @@ desktop.ini
 mono_crash.*
 
 .claude/
+__pycache__/

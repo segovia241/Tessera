@@ -24,6 +24,8 @@ signal member_picked(position: int)
 signal run_requested(slot: int)
 
 ## The reason the on-screen pad is hidden while a battle shows: its menus and messages are touched.
+## How long a choice waits for the other side before "Waiting for the opponent…" is shown.
+const WAITING_DELAY: float = 0.4
 const HIDES_PAD: StringName = &"battle"
 ## The opacity of the message box's band (its panel); the text stays opaque.
 const BAND_ALPHA: float = 0.62
@@ -833,9 +835,16 @@ func _is_final(choice: String) -> bool:
 
 func _show_waiting(can_cancel: bool) -> void:
 	_waiting_shown = true
-	message_box.show_text(tr(&"BATTLE_WAITING_PARTNER" if is_waiting_for_partner() else &"BATTLE_WAITING"))
 	if wait_panel != null:
 		wait_panel.visible = can_cancel
+	if partner_client != null or (client != null and client.is_partner()):
+		message_box.show_text(tr(&"BATTLE_WAITING_PARTNER" if is_waiting_for_partner() else &"BATTLE_WAITING"))
+		return
+	# Against the game itself the answer comes at once: the line is only for a real wait.
+	message_box.show_text("", true)
+	await get_tree().create_timer(WAITING_DELAY).timeout
+	if _waiting_shown and not ended and not is_choosing() and not presenter.is_busy():
+		message_box.show_text(tr(&"BATTLE_WAITING_PARTNER" if is_waiting_for_partner() else &"BATTLE_WAITING"))
 
 
 ## True while this seat's partner, on another scene or machine, still owes a choice (partner seats
