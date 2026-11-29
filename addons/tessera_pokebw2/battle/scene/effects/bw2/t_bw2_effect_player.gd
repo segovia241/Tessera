@@ -6,7 +6,7 @@ extends Node2D
 ## `btlv_effvm.c` does:
 ##   palette_fade   the stage fades towards a colour, `evy` out of 16, one step every `wait` + 1
 ##   mcss_pal_fade  the same for the Pokémon
-##   se             a sound (`sfx/<name>.ogg`)
+##   se             a sound (`sfx/<name>.ogg`), after its delay in steps and at its pitch
 ##   emitter        SPL particles (`TSplEmitter`) on the orthographic view
 ##   wait_frames    waits that many steps
 ##   wait           waits until particles and fades are done
@@ -16,6 +16,8 @@ extends Node2D
 
 signal finished
 
+## A sound's pitch is in 64ths of a semitone.
+const PITCH_OCTAVE: float = 768.0
 const DATA_PATH: String = "res://addons/tessera_pokebw2/battle/scene/effects/bw2/bw2_effects.json"
 const PARTICLES_DIR: String = "res://addons/tessera_pokebw2/battle/scene/effects/bw2/particles"
 const SOUNDS_DIR: String = "res://addons/tessera_pokebw2/battle/scene/effects/bw2/sfx"
@@ -54,6 +56,8 @@ var _commands: Array = []
 var _pc: int = 0
 var _wait_frames: int = 0
 var _waiting_all: bool = false
+## Sounds a script plays some steps later: [steps left, name, volume, pitch].
+var _late_sounds: Array[Array] = []
 var _acc: float = 0.0
 var _emitters: Array[TSplEmitter] = []
 var _fades: Dictionary[StringName, Fade] = {}
@@ -157,6 +161,14 @@ func _step() -> void:
 				fade.evy += 1
 		else:
 			fade.wait -= 1
+	var waiting: Array[Array] = []
+	for late: Array in _late_sounds:
+		late[0] = int(late[0]) - 1
+		if int(late[0]) <= 0:
+			_play_sound(str(late[1]), int(late[2]), int(late[3]))
+		else:
+			waiting.append(late)
+	_late_sounds = waiting
 	var running: Array[TSplEmitter] = []
 	for emitter: TSplEmitter in _emitters:
 		if is_instance_valid(emitter) and not emitter.is_done():
@@ -174,7 +186,7 @@ func _step() -> void:
 
 
 func _all_idle() -> bool:
-	if not _emitters.is_empty():
+	if not _emitters.is_empty() or not _late_sounds.is_empty():
 		return false
 	for fade: Fade in _fades.values():
 		if fade.active:
@@ -193,7 +205,12 @@ func _run_commands() -> void:
 				_user_fade = str(command[1]) == "attacker" and user != null
 				_start_fade(MONS, command)
 			"se":
-				_play_sound(str(command[1]), int(command[3]))
+				var delay: int = int(command[4]) if command.size() > 4 else 0
+				var pitch: int = int(command[5]) if command.size() > 5 else 0
+				if delay > 0:
+					_late_sounds.append([delay, str(command[1]), int(command[3]), pitch])
+				else:
+					_play_sound(str(command[1]), int(command[3]), pitch)
 			"emitter":
 				_add_emitter(command)
 			"wait_frames":
@@ -239,7 +256,7 @@ func _draw_fade() -> void:
 	_fade_layer.draw_rect(Rect2(center - Vector2(4000.0, 4000.0), Vector2(8000.0, 8000.0)), Color(_stage_color.r, _stage_color.g, _stage_color.b, _stage_amount))
 
 
-func _play_sound(sound: String, volume: int) -> void:
+func _play_sound(sound: String, volume: int, pitch: int = 0) -> void:
 	if mute:
 		return
 	var path: String = SOUNDS_DIR.path_join(sound + ".ogg")
@@ -250,6 +267,7 @@ func _play_sound(sound: String, volume: int) -> void:
 		player.bus = TBattleMechanicEffect.SFX_BUS
 	player.stream = load(path) as AudioStream
 	player.volume_db = linear_to_db(clampf(volume / 127.0, 0.01, 1.0))
+	player.pitch_scale = clampf(pow(2.0, float(pitch) / PITCH_OCTAVE), 0.01, 16.0)
 	add_child(player)
 	player.play()
 	player.finished.connect(player.queue_free)

@@ -9,6 +9,11 @@ Writes under addons/tessera_pokebw2/battle/scene/effects/bw2/:
   (the weather that starts and the stat stage going up or down, 048 and 049) the two the bag and
   held items play: use_item (045, BtlServerFlow: an item of the bag used on a Pokémon) and heal
   (046, the item handlers' HP recovery).
+  The seven status effects are those `ServerControl_AddCondition` plays as a Pokémon falls asleep
+  (037), is poisoned (038), burnt (039), frozen (040), paralysed (041), confused (042) or
+  infatuated (043); B2W2 plays them again when the status stops its move or hurts it.
+  A sound is ["se", name, pan, volume, delay, pitch]: the delay in steps and the pitch in 64ths of
+  a semitone are read from the script here (the extractor leaves them out).
 - particles/<N>/: the SPL particles those scripts emit, copied as they are.
 - sfx/<name>.ogg: their sounds, rendered whole by NoomEngine's sequence player.
 """
@@ -20,7 +25,26 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "addons/tessera_pokebw2/battle/scene/effects/bw2"
-EFFECTS = {"use_item": 45, "heal": 46, "stat_up": 48, "stat_down": 49, "rain": 55, "hail": 56, "sandstorm": 57, "sun": 58}
+EFFECTS = {"use_item": 45, "heal": 46, "stat_up": 48, "stat_down": 49, "rain": 55, "hail": 56, "sandstorm": 57, "sun": 58,
+           "status_slp": 37, "status_psn": 38, "status_brn": 39, "status_frz": 40, "status_par": 41,
+           "status_confusion": 42, "status_attract": 43}
+
+
+def add_sound_timing(commands: list, script: Path) -> None:
+    """NoomEngine's extractor keeps a `PlaySE`'s sound, pan and volume: its delay in steps and
+    its pitch (64ths of a semitone) are added, so ["se", name, pan, volume, delay, pitch].
+    Confusion's five chirps are one sound played every 15 steps."""
+    timing = []
+    for line in script.read_text(encoding="utf-8").splitlines():
+        line = line.split("//")[0].strip()
+        if line.startswith("PlaySE "):
+            args = [part.strip() for part in line[len("PlaySE "):].split(",")]
+            timing.append((int(args[3], 0), int(args[4], 0)))
+    sounds = [command for command in commands if command[0] == "se"]
+    if len(sounds) != len(timing):
+        raise SystemExit("%s: %d sounds extracted, %d in the script" % (script.name, len(sounds), len(timing)))
+    for command, (delay, pitch) in zip(sounds, timing):
+        command.extend([delay, pitch])
 
 
 def main() -> None:
@@ -37,6 +61,7 @@ def main() -> None:
     sounds = set()
     for name, number in EFFECTS.items():
         commands, used_particles, used_sounds = extractor.parse(number)
+        add_sound_timing(commands, pokebw2 / "res/battle/animations/effects" / ("%03d.s" % number))
         data[name] = {"effect": number, "commands": commands}
         particles |= used_particles
         sounds |= used_sounds

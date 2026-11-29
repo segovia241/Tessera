@@ -75,6 +75,9 @@ const ABILITY_OF_LINES: PackedStringArray = ["-damage", "-unboost", "-status", "
 ## What a move's target answers with when the move does nothing to it, so its animation is not
 ## played: it is immune, it protected itself or its ability took the move.
 const BLOCK_LINES: PackedStringArray = ["-immune", "-heal", "-boost", "-start", "-ability", "-activate", "-fail"]
+## The statuses whose effect plays again when they stop a move, and when they hurt.
+const CANT_STATUSES: PackedStringArray = ["slp", "par", "frz"]
+const HURT_STATUSES: PackedStringArray = ["psn", "tox", "brn"]
 const PROTECTIONS: PackedStringArray = ["Protect", "Detect", "Max Guard", "Spiky Shield", "King's Shield", "Baneful Bunker", "Obstruct", "Silk Trap", "Burning Bulwark", "Wide Guard", "Quick Guard"]
 
 var _hit_kinds: Dictionary[String, String] = {}
@@ -262,10 +265,7 @@ func play(event: TBattleEvent) -> void:
 		"-status":
 			state.apply(event)
 			_refresh_box(event.actor)
-			var afflicted: TBattleSlot = _slot(event.actor)
-			if afflicted != null and camera != null:
-				_note_effect(&"status", event.actor)
-				await camera.play_effect("status_" + event.arg(1), afflicted)
+			await _play_status(event.actor, event.arg(1))
 			await say(_text(StringName("BATTLE_MSG_STATUS_" + event.arg(1).to_upper()), {"pokemon": name_of(event.actor)}))
 		"-curestatus":
 			var status: String = event.arg(1)
@@ -314,6 +314,8 @@ func play(event: TBattleEvent) -> void:
 			await say(_text(&"BATTLE_MSG_HIT_ONCE" if count == 1 else &"BATTLE_MSG_HIT_COUNT", {"count": count}))
 		"cant":
 			await say(_cant_text(event))
+			if event.arg(1) in CANT_STATUSES:
+				await _play_status(event.actor, event.arg(1))
 		"-weather":
 			await _play_weather(event)
 		"-fieldstart", "-fieldend":
@@ -333,6 +335,11 @@ func play(event: TBattleEvent) -> void:
 			await _play_volatile(event)
 		"-activate", "-singleturn":
 			var activated: String = TBattleState.effect_name(event.arg(1))
+			if activated == "confusion":
+				await _play_status(event.actor, "confusion")
+				await say(_text(&"BATTLE_MSG_IS_CONFUSED", {"pokemon": name_of(event.actor)}))
+			elif activated == "Attract":
+				await _play_status(event.actor, "attract")
 			if activated == "Protect" or activated == "Max Guard" or activated == "Detect":
 				await say(_text(&"BATTLE_MSG_PROTECT", {"pokemon": name_of(event.actor)}))
 		"-ability":
@@ -666,6 +673,8 @@ func _play_damage(event: TBattleEvent) -> void:
 	if source in WEATHER_DAMAGE:
 		await _play_weather_damage(event, slot, source)
 		return
+	if source in HURT_STATUSES:
+		await _play_status(event.actor, source)
 	await hide_ui(false)
 	if slot != null and event.from.is_empty():
 		_play_hit_sound(TBattleState.position_of(event.actor))
@@ -748,6 +757,22 @@ func _play_form(event: TBattleEvent) -> void:
 			slot.hp_box.refresh(mon)
 	if event.type == "-transform" and mon != null:
 		await say(_text(&"BATTLE_MSG_TRANSFORM", {"pokemon": name_of(event.actor), "species": mon.display_species}))
+
+
+## B2W2's effect of a status on its Pokémon (`TBattleEffects.status`) with its camera, as the
+## Pokémon gets the status and each time the status stops its move or hurts it.
+func _play_status(ident: String, status: String) -> void:
+	var slot: TBattleSlot = _slot(ident)
+	if slot == null:
+		return
+	var id: String = "psn" if status == "tox" else status
+	_note_effect(&"status", ident)
+	await hide_ui(false)
+	if camera != null:
+		camera.play_effect("status_" + id, slot)
+	await effects.status(slot, id)
+	await _camera_done()
+	show_ui()
 
 
 func _play_boost(event: TBattleEvent) -> void:
@@ -902,7 +927,12 @@ func _play_volatile(event: TBattleEvent) -> void:
 			await say(_text(&"BATTLE_MSG_DYNAMAX" if start else &"BATTLE_MSG_DYNAMAX_END", {"pokemon": shown_name}))
 			if start and slot != null:
 				await effects.dynamax_settle(slot)
+		"Attract":
+			if start:
+				await _play_status(event.actor, "attract")
 		"confusion":
+			if start:
+				await _play_status(event.actor, "confusion")
 			if start or not event.has_tag("silent"):
 				await say(_text(&"BATTLE_MSG_CONFUSED" if start else &"BATTLE_MSG_CONFUSION_END", {"pokemon": shown_name}))
 		"Substitute":

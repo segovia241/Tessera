@@ -306,6 +306,13 @@ func stat_change(slot: TBattleSlot, up: bool) -> void:
 		await _flash(slot, stat_up_tint if up else stat_down_tint)
 
 
+## A status on a Pokémon (`slp`, `psn`, `brn`, `frz`, `par`, `confusion`, `attract`): B2W2's
+## effects 037 to 043, as it gets the status and each time the status stops or hurts it.
+func status(slot: TBattleSlot, status_id: String) -> void:
+	effect_started.emit(StringName("status_" + status_id), slot)
+	await _play_on(slot, "status_" + status_id)
+
+
 ## A Pokémon gets HP back from an item or an ability: B2W2's recovery effect (046), or the one of
 ## an item of the bag being used on it (045) with `from_bag`.
 func heal(slot: TBattleSlot, from_bag: bool = false) -> void:
