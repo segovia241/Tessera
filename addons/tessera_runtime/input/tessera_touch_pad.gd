@@ -158,6 +158,9 @@ func release_all() -> void:
 func _input(event: InputEvent) -> void:
 	if not is_visible_in_tree():
 		return
+	if event is InputEventMouse and event.device == InputEvent.DEVICE_ID_EMULATION:
+		_swallow_emulated(event as InputEventMouse)
+		return
 	if event is InputEventScreenTouch:
 		var touch: InputEventScreenTouch = event as InputEventScreenTouch
 		var w: int = _widget_of_touch(touch.index)
@@ -176,6 +179,14 @@ func _input(event: InputEvent) -> void:
 		if w >= 0:
 			_update_widget(w, _to_local(drag.position))
 			get_viewport().set_input_as_handled()
+
+
+## A touch also reaches the screens as a mouse click Godot makes from it (`emulate_mouse_from_touch`):
+## when the touch is on the pad, that click is kept from the buttons drawn under the pad.
+func _swallow_emulated(event: InputEventMouse) -> void:
+	var on_pad: bool = _touch.has(0) or _hit(_to_local(event.position)) >= 0
+	if on_pad:
+		get_viewport().set_input_as_handled()
 
 
 func _to_local(p: Vector2) -> Vector2:

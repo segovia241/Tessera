@@ -16,6 +16,11 @@ const ACTIONS: Array[StringName] = [&"interact", &"cancel", &"menu", &"pause", &
 @export var opaque: bool = true
 ## Cancel (B) closes the screen with a null result.
 @export var close_on_cancel: bool = true
+## Keeps the on-screen pad while this screen shows. Screens are played by touching them (their
+## buttons, lists and messages), so by default the pad hides while one is open and comes back when
+## it closes: a phone has either the screen's own touch or the pad, never both. A screen that is
+## part of walking on a map (its messages) keeps it. A keyboard or a real controller always works.
+@export var keeps_touch_pad: bool = false
 @export_group("Sounds")
 ## Played when the screen opens and when it closes (on the UI bus, `TAudio.play_ui`).
 @export var open_sound: AudioStream
@@ -46,6 +51,19 @@ func _action(_action_name: StringName) -> bool:
 ## This screen is on top again after the one above closed with `child_result`.
 func _resumed(_child: TGameScreen, _child_result: Variant) -> void:
 	pass
+
+
+func _notification(what: int) -> void:
+	if keeps_touch_pad or not is_inside_tree():
+		return
+	if what == NOTIFICATION_ENTER_TREE:
+		TTouchControls.hide_for(get_tree(), _pad_reason())
+	elif what == NOTIFICATION_EXIT_TREE:
+		TTouchControls.show_for(get_tree(), _pad_reason())
+
+
+func _pad_reason() -> StringName:
+	return StringName("screen_%d" % get_instance_id())
 
 
 func is_top() -> bool:

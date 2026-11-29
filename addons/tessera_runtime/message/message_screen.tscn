@@ -16,6 +16,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
 opaque = false
+keeps_touch_pad = true
 close_on_cancel = false
 frame = NodePath("Frame")
 text = NodePath("Frame/Text")

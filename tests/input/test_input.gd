@@ -376,6 +376,18 @@ func _touch(index: int, p: Vector2, pressed: bool) -> void:
 	_flush()
 
 
+func _emulated_click(p: Vector2, pressed: bool) -> void:
+	var e: InputEventMouseButton = InputEventMouseButton.new()
+	e.device = InputEvent.DEVICE_ID_EMULATION
+	e.button_index = MOUSE_BUTTON_LEFT
+	e.pressed = pressed
+	e.button_mask = MOUSE_BUTTON_MASK_LEFT if pressed else 0
+	e.position = p
+	e.global_position = p
+	root.push_input(e, true)
+	_flush()
+
+
 func _drag(index: int, p: Vector2) -> void:
 	var e: InputEventScreenDrag = InputEventScreenDrag.new()
 	e.index = index
@@ -544,6 +556,39 @@ func _check_touch_global() -> void:
 	TTouchControls.show_for(self, &"other")
 	check_eq(layer.visible, was_visible, "show_for: back once no reason is left")
 	_touch(5, right, false)
+	var behind: Button = Button.new()
+	behind.position = Vector2.ZERO
+	behind.size = root.get_visible_rect().size
+	var pressed_behind: Array[bool] = [false]
+	behind.button_down.connect(func() -> void: pressed_behind[0] = true)
+	root.add_child(behind)
+	await process_frame
+	var a_spot: Vector2 = pad.button_position(TPad.A)
+	_touch(0, a_spot, true)
+	_emulated_click(a_spot, true)
+	_emulated_click(a_spot, false)
+	_touch(0, a_spot, false)
+	check(not pressed_behind[0], "a touch on the pad does not press the button drawn under it (the click Godot makes from it is kept)")
+	_emulated_click(Vector2(root.get_visible_rect().size.x * 0.5, 20), true)
+	_emulated_click(Vector2(root.get_visible_rect().size.x * 0.5, 20), false)
+	check(pressed_behind[0], "a touch away from the pad still reaches the screen")
+	behind.queue_free()
+	var menu: TGameScreen = TGameScreen.new()
+	TGameScreens.push(self, menu, &"test_menu")
+	check(not TTouchControls.shown(), "a screen hides the pad while it is open (it is touched instead)")
+	var talk: TGameScreen = TGameScreen.new()
+	talk.keeps_touch_pad = true
+	TGameScreens.close(menu)
+	await process_frame
+	check(TTouchControls.shown() == TTouchControls.wanted(), "the pad comes back when the screen closes")
+	TGameScreens.push(self, talk, &"test_talk")
+	check(TTouchControls.shown() == TTouchControls.wanted(), "a screen with keeps_touch_pad (map messages) keeps it")
+	TGameScreens.close(talk)
+	await process_frame
+	var message: TGameScreen = (load("res://addons/tessera_runtime/message/message_screen.tscn") as PackedScene).instantiate() as TGameScreen
+	check(message != null and message.keeps_touch_pad, "the map's message screen keeps the pad")
+	if message != null:
+		message.free()
 	layer.queue_free()
 	await process_frame
 

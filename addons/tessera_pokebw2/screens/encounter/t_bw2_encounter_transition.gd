@@ -28,6 +28,9 @@ const SCENE: String = "res://addons/tessera_pokebw2/screens/encounter/bw2_encoun
 const RIPPLE_COLUMNS: int = 33
 const RIPPLE_ROWS: int = 25
 const FX_ONE: int = 4096
+## Hides the on-screen pad from the first flash: the capture is of the map alone, and the battle
+## that follows is touched directly.
+const HIDES_PAD: StringName = &"encounter_transition"
 
 ## Shown behind the capture while it moves (B2W2's clear colour).
 @export var background: ColorRect
@@ -123,11 +126,16 @@ static func current() -> TBw2EncounterTransition:
 
 
 func _ready() -> void:
+	TTouchControls.hide_for(get_tree(), HIDES_PAD)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if canvas != null:
 		canvas.draw.connect(_draw_canvas)
 	_apply_alpha(flash, 0.0)
 	_apply_alpha(fade, 0.0)
+
+
+func _exit_tree() -> void:
+	TTouchControls.show_for(get_tree(), HIDES_PAD)
 
 
 func play(which: Effect) -> void:
