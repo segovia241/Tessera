@@ -104,6 +104,7 @@ func run() -> void:
 	_test_mover()
 	_test_resolver()
 	_test_data()
+	await _test_pixel_perfect()
 	await _test_editor_framing()
 	await _test_backdrop_coverage()
 	await _test_work_up_singles()
@@ -265,7 +266,7 @@ func _rig(lines: PackedStringArray, fixture: String = "", speed: float = 0.0) ->
 	rig.viewport = SubViewport.new()
 	rig.viewport.size = Vector2i(640, 360)
 	root.add_child(rig.viewport)
-	rig.scene = packed.instantiate() as TBattleScene
+	rig.scene = _original_camera(packed.instantiate() as TBattleScene)
 	rig.viewport.add_child(rig.scene)
 	rig.scene.presenter.speed = speed
 	rig.scene.camera.shot_started.connect(rig.on_shot)
@@ -308,7 +309,7 @@ func _shots(entries: PackedStringArray) -> PackedStringArray:
 
 
 func _test_editor_framing() -> void:
-	var scene: TBattleScene = packed.instantiate() as TBattleScene
+	var scene: TBattleScene = _original_camera(packed.instantiate() as TBattleScene)
 	var stage: Node2D = scene.get_node("Stage") as Node2D
 	check(stage.position == Vector2.ZERO and stage.scale == Vector2.ONE, "the saved stage is the default framing")
 	check(scene.camera != null and scene.camera.stage == stage, "the camera moves the Stage node")
@@ -329,7 +330,7 @@ func _test_backdrop_coverage() -> void:
 	var viewport: SubViewport = SubViewport.new()
 	viewport.size = Vector2i(640, 360)
 	root.add_child(viewport)
-	var scene: TBattleScene = packed.instantiate() as TBattleScene
+	var scene: TBattleScene = _original_camera(packed.instantiate() as TBattleScene)
 	viewport.add_child(scene)
 	await process_frame
 	var art: Rect2 = Rect2()
@@ -559,4 +560,27 @@ func _test_timed_rest() -> void:
 		await process_frame
 	check_eq(int(Performance.get_monitor(Performance.OBJECT_COUNT)), objects, "nothing is allocated while the camera rests")
 	check(scene.message_box.visible and scene.layout.hud.visible, "timed: the UI is back")
+	await _free(rig)
+
+
+## These checks are about B2W2's camera itself (its zoom and the sides' sizes), so they turn off the
+## 1:1 pixel art mode the game uses.
+func _original_camera(scene: TBattleScene) -> TBattleScene:
+	if scene != null and scene.camera != null:
+		scene.camera.pixel_perfect = false
+	return scene
+
+
+func _test_pixel_perfect() -> void:
+	var rig: Rig = _rig(PackedStringArray([]))
+	rig.scene.camera.pixel_perfect = true
+	rig.scene.camera.move_menu()
+	for i: int in 90:
+		await process_frame
+	check(rig.scene.camera.stage.scale.is_equal_approx(Vector2.ONE), "pixel perfect: the camera never zooms the stage (%s)" % rig.scene.camera.stage.scale)
+	var sizes_one: bool = true
+	for layout: TBattleLayout in rig.scene.layouts:
+		for slot: TBattleSlot in layout.slots():
+			sizes_one = sizes_one and slot.scale.is_equal_approx(Vector2.ONE)
+	check(sizes_one, "pixel perfect: nor resizes a side")
 	await _free(rig)

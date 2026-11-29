@@ -36,6 +36,8 @@ const KEEP_GAUGES: PackedStringArray = ["transform", "mirrormove", "naturepower"
 @export var shots: TBattleCameraShots
 @export var tracks: JSON
 @export var enabled: bool = true
+## Pixel art stays 1:1: the camera only pans the stage; its zoom and the sides' sizes stay at 1.
+@export var pixel_perfect: bool = true
 ## Ticks without a screen change before the camera starts wandering in the command menus.
 @export var idle_ticks: int = 900
 ## Camera of moves that have no B2W2 track (newer than Gen 5): in for `fallback_frames` with
@@ -646,7 +648,7 @@ func _apply() -> void:
 	if stage == null:
 		return
 	var value: Vector3 = mover.state()
-	var zoom: float = maxf(value.z, 0.01)
+	var zoom: float = 1.0 if pixel_perfect else maxf(value.z, 0.01)
 	if _idle_on and not menu_zoom_in:
 		zoom = minf(zoom, 1.0)
 		value.y = TBattleCameraRig.STAGE_CENTER.y
@@ -654,7 +656,7 @@ func _apply() -> void:
 			value.x = TBattleCameraRig.STAGE_CENTER.x
 	var shake: Vector2 = _shake_x * mover.shake_offset.x + _shake_y * mover.shake_offset.y
 	var screen: Vector2 = TBattleCameraRig.STAGE_CENTER * 2.0
-	if bounds.has_area():
+	if bounds.has_area() and not pixel_perfect:
 		zoom = maxf(zoom, maxf(screen.x / bounds.size.x, screen.y / bounds.size.y))
 	var at: Vector2 = TBattleCameraRig.STAGE_CENTER - Vector2(value.x, value.y) * zoom - shake
 	if bounds.has_area():
@@ -666,4 +668,4 @@ func _apply() -> void:
 		var slot: TBattleSlot = _slots[i]
 		var side_scale: float = _side_scale[0] if slot.near else _side_scale[1]
 		var size: float = side_scale / zoom if _flat[i] else side_scale
-		slot.scale = Vector2(size, size)
+		slot.scale = Vector2.ONE if pixel_perfect else Vector2(size, size)

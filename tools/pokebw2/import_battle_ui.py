@@ -6,7 +6,7 @@ Writes addons/tessera_pokebw2/battle/scene/art/bw2/:
 - command_<fight|bag|party|run>_<normal|lit|pressed|disabled>.png: the lower screen's command plates
   (btlv_input.c). BAG, POKEMON and RUN are one plate of 358.png's tiles laid out by 361.nscr in
   colour banks 2, 3 and 4 of Black 2's palette 360.pal (BTLV_INPUT_BG_PALETTE_FILE); here the plate
-  is made symmetric (BAG's arrow end, mirrored for the left one), 72x48, and its label band is left empty
+  is made symmetric (BAG's arrow end, mirrored for the left one), 112x48, and its label band is left empty
   (tile 0x141), so the game writes the label in the player's language. FIGHT takes the reds of
   bank 0 (the FIGHT! plate of 372.nscr). `lit` is the plate under the cursor, `pressed` while held,
   `disabled` greyed.
@@ -18,7 +18,7 @@ Writes addons/tessera_pokebw2/battle/scene/art/bw2/:
   (50, 6) on the player's, the EXP fill (10 tiles) at (26, 20); `BtlvGauge_SetPos` places them.
 - move_<type>_<normal|lit|pressed|disabled>.png and move_none_*.png: the move buttons of the lower
   screen: the first button of 372.nscr (its 512x512 map, the 128x48 plate at (256, 224) in colour
-  bank 9, narrowed to 72x48 by dropping middle columns) with the move type's palette in that bank (MOVE_TYPE_TILE_PALETTES, 464.pal to 480.pal;
+  bank 9, 128x48) with the move type's palette in that bank (MOVE_TYPE_TILE_PALETTES, 464.pal to 480.pal;
   463.pal for an empty slot, as `BtlvInput_DrawMoveButtons` loads them). Gen 5 has no Fairy type:
   its plate takes Psychic's palette turned pink.
 - gender_male.png, gender_female.png: the gauge's gender marks (434.png's tiles 29 and 31).
@@ -42,9 +42,8 @@ PLATE_ROWS = range(18, 24)
 ARROW_COLUMNS = (7, 8, 9)
 MIDDLE_COLUMN = 4
 EMPTY_BAND_COLUMN = 1
-## Middle columns between the two arrow ends: 3 makes a 72x48 plate, four of which fit a row of the
-## 640-pixel screen at the HUD's x2.
-MIDDLE_TILES = 3
+## Middle columns between the two arrow ends: 8 makes a 112x48 plate.
+MIDDLE_TILES = 8
 FLIP_H = 0x400
 FLIP_V = 0x800
 
@@ -177,8 +176,8 @@ def gauge_tile(btlv: Path, palette: list, tile: int) -> Image.Image:
 
 MOVE_SCREEN = "372.nscr"
 MOVE_PLATE = (256, 224, 128, 48)
-## The plate's tile columns kept: its two ends and three of its plain middle ones (72x48).
-MOVE_COLUMNS = (0, 1, 2, 7, 7, 7, 13, 14, 15)
+## The plate's tile columns kept: all of them, B2W2's 128x48 plate as it is.
+MOVE_COLUMNS = tuple(range(16))
 MOVE_BANK = 9
 MOVE_EMPTY_PALETTE = 463
 ## MOVE_TYPE_TILE_PALETTES (btlv_input.c) by Gen 5's type order.

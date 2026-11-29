@@ -12,7 +12,7 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -104.0
+offset_top = -56.0
 offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 0
@@ -30,53 +30,52 @@ style = ExtResource("3_battle_sty")
 
 [node name="Top" type="HBoxContainer" parent="."]
 layout_mode = 0
-offset_left = 26.0
-offset_top = -40.0
-offset_right = 380.0
-offset_bottom = -6.0
+offset_left = 58.0
+offset_top = -24.0
+offset_right = 400.0
+offset_bottom = -4.0
 mouse_filter = 2
 theme_override_constants/separation = 6
 
 [node name="Back" type="Button" parent="Top"]
 layout_mode = 2
-custom_minimum_size = Vector2(96, 34)
+custom_minimum_size = Vector2(56, 20)
 theme_type_variation = &"BattleSmallButton"
 text = "BATTLE_BACK"
 
 [node name="Mega" type="Button" parent="Top"]
 layout_mode = 2
-custom_minimum_size = Vector2(0, 30)
+custom_minimum_size = Vector2(0, 20)
 theme_type_variation = &"BattleMechanicToggle"
 toggle_mode = true
 text = "BATTLE_MECH_MEGA"
 
 [node name="ZMove" type="Button" parent="Top"]
 layout_mode = 2
-custom_minimum_size = Vector2(0, 30)
+custom_minimum_size = Vector2(0, 20)
 theme_type_variation = &"BattleMechanicToggle"
 toggle_mode = true
 text = "BATTLE_MECH_ZMOVE"
 
 [node name="Dynamax" type="Button" parent="Top"]
 layout_mode = 2
-custom_minimum_size = Vector2(0, 30)
+custom_minimum_size = Vector2(0, 20)
 theme_type_variation = &"BattleMechanicToggle"
 toggle_mode = true
 text = "BATTLE_MECH_DYNAMAX"
 
 [node name="Tera" type="Button" parent="Top"]
 layout_mode = 2
-custom_minimum_size = Vector2(0, 30)
+custom_minimum_size = Vector2(0, 20)
 theme_type_variation = &"BattleMechanicToggle"
 toggle_mode = true
 text = "BATTLE_MECH_TERA"
 
 [node name="Plates" type="GridContainer" parent="."]
 layout_mode = 0
-offset_left = 26.0
-offset_right = 320.0
+offset_left = 58.0
+offset_right = 582.0
 offset_bottom = 48.0
-scale = Vector2(2, 2)
 mouse_filter = 2
 theme_override_constants/h_separation = 2
 theme_override_constants/v_separation = 2

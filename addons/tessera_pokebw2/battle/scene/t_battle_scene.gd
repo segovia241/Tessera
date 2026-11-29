@@ -479,11 +479,9 @@ func _open_command() -> void:
 		camera.command_select(slot_for(_viewer() + char(97 + _slot_index)))
 
 
-## The line over a menu row. In doubles the player's two HP boxes take that strip, so it is kept but
-## not drawn there (the row says what to pick).
+## The line over a menu row.
 func _show_prompt(text: String) -> void:
-	message_box.show_text(text, per_side() >= 2)
-	message_box.set_text_hidden(per_side() >= 2)
+	message_box.show_text(text, true)
 
 
 func _can_go_back() -> bool:

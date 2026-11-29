@@ -256,7 +256,7 @@ func _test_singles() -> void:
 	var type_icon: TextureRect = scene.move_menu.move_buttons[0].type_badge as TextureRect
 	check(type_icon != null and type_icon.texture != null and type_icon.texture.resource_path.ends_with("fire.png"), "singles: move type (the type's icon)")
 	check(scene.move_menu.move_buttons[0].get_theme_stylebox(&"normal") is StyleBoxTexture and (scene.move_menu.move_buttons[0].get_theme_stylebox(&"normal") as StyleBoxTexture).texture.resource_path.ends_with("move_fire_normal.png"), "singles: the plate in the move type's colour")
-	check_eq(scene.move_menu.move_buttons[0].pp_label.text, "16/16", "singles: move PP")
+	check_eq(scene.move_menu.move_buttons[0].pp_label.text, "PP 16/16", "singles: move PP")
 	scene.move_menu.back_button.pressed.emit()
 	check(scene.command_menu.visible, "singles: back to commands")
 	rig.driver.perform("move 2 terastallize")

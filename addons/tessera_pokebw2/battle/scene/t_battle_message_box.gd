@@ -11,9 +11,9 @@ signal typed
 const PROMPT_SHADOW: Color = Color(0.06, 0.07, 0.1, 1.0)
 ## Where the box stands while a menu row shows: right above the row (offsets from the bottom), its
 ## text clear of the Back button at the row's left end.
-const ABOVE_ROW_TOP: float = -150.0
-const ABOVE_ROW_BOTTOM: float = -104.0
-const ABOVE_ROW_LEFT_MARGIN: float = 136.0
+const ABOVE_ROW_TOP: float = -82.0
+const ABOVE_ROW_BOTTOM: float = -56.0
+const ABOVE_ROW_LEFT_MARGIN: float = 140.0
 
 @export var label: Label
 @export var menu_space: Control
@@ -97,7 +97,6 @@ func reserve_menu_space(on: bool) -> void:
 			label.add_theme_constant_override(&"shadow_offset_x", 1)
 			label.add_theme_constant_override(&"shadow_offset_y", 1)
 	else:
-		set_text_hidden(false)
 		remove_theme_stylebox_override(&"panel")
 		if _home != Vector2.ZERO:
 			offset_top = _home.x
@@ -117,9 +116,3 @@ func _gui_input(event: InputEvent) -> void:
 		else:
 			advanced.emit()
 		accept_event()
-
-
-## Keeps the text but draws none of it (the line over a menu row in doubles).
-func set_text_hidden(off: bool) -> void:
-	if label != null:
-		label.self_modulate.a = 0.0 if off else 1.0
