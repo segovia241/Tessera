@@ -2,73 +2,306 @@
 
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/scene/t_battle_target_menu.gd" id="1_t_battle_t"]
 [ext_resource type="Theme" path="res://addons/tessera_pokebw2/battle/scene/battle_theme.tres" id="2_battle_the"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/gender_male.png" id="3_male"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/gender_female.png" id="4_female"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/plate/plate_fill.png" id="fill"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/plate/return_icon.png" id="return"]
 
 [node name="TargetMenu" type="Control" node_paths=PackedStringArray("far_buttons", "near_buttons", "back_button")]
 layout_mode = 3
-anchors_preset = 12
-anchor_top = 1.0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -56.0
-offset_bottom = -8.0
 grow_horizontal = 2
-grow_vertical = 0
+grow_vertical = 2
 mouse_filter = 2
 theme = ExtResource("2_battle_the")
 script = ExtResource("1_t_battle_t")
-far_buttons = [NodePath("Plates/FarA"), NodePath("Plates/FarB")]
-near_buttons = [NodePath("Plates/NearA"), NodePath("Plates/NearB")]
-back_button = NodePath("Top/Back")
+far_buttons = [NodePath("Band/Cards/FarA"), NodePath("Band/Cards/FarB")]
+near_buttons = [NodePath("Band/Cards/NearA"), NodePath("Band/Cards/NearB")]
+back_button = NodePath("Band/Back")
+male_texture = ExtResource("3_male")
+female_texture = ExtResource("4_female")
 
-[node name="Top" type="HBoxContainer" parent="."]
-layout_mode = 0
-offset_left = 84.0
-offset_top = -24.0
-offset_right = 400.0
-offset_bottom = -4.0
+[node name="Band" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 84.0
+offset_bottom = 256.0
+grow_horizontal = 2
 mouse_filter = 2
-theme_override_constants/separation = 8
+theme_type_variation = &"BattleBand"
 
-[node name="Back" type="Button" parent="Top"]
+[node name="Cards" type="GridContainer" parent="Band"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -70.0
+offset_right = 220.0
+offset_bottom = 70.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 20
+columns = 2
+
+
+[node name="FarB" type="Button" parent="Band/Cards"]
+custom_minimum_size = Vector2(208, 60)
 layout_mode = 2
-custom_minimum_size = Vector2(56, 20)
-theme_type_variation = &"BattleSmallButton"
-text = "BATTLE_BACK"
+theme_type_variation = &"BattleTargetCard"
+text = "FarB"
+clip_text = true
 
-[node name="Plates" type="GridContainer" parent="."]
+[node name="Cursor" type="Polygon2D" parent="Band/Cards/FarB"]
+visible = false
+position = Vector2(-16, 20)
+color = Color(0.97, 0.97, 0.97, 1)
+polygon = PackedVector2Array(0, 0, 10, 10, 0, 20, 0, 15, 5, 10, 0, 5)
+
+[node name="Icon" type="TextureRect" parent="Band/Cards/FarB"]
 layout_mode = 0
-offset_left = 84.0
-offset_right = 556.0
+offset_left = 8.0
+offset_top = 14.0
+offset_right = 40.0
+offset_bottom = 46.0
+mouse_filter = 2
+stretch_mode = 3
+
+[node name="Gender" type="TextureRect" parent="Band/Cards/FarB"]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 36.0
+offset_right = 46.0
+offset_bottom = 46.0
+mouse_filter = 2
+stretch_mode = 3
+
+[node name="Name" type="Label" parent="Band/Cards/FarB"]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 10.0
+offset_right = 200.0
+offset_bottom = 28.0
+theme_type_variation = &"BattleBoxName"
+vertical_alignment = 1
+clip_text = true
+
+[node name="Effect" type="Label" parent="Band/Cards/FarB"]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 32.0
+offset_right = 200.0
 offset_bottom = 48.0
+theme_type_variation = &"BattleMessage"
+vertical_alignment = 1
+clip_text = true
+
+[node name="FarA" type="Button" parent="Band/Cards"]
+custom_minimum_size = Vector2(208, 60)
+layout_mode = 2
+theme_type_variation = &"BattleTargetCard"
+text = "FarA"
+clip_text = true
+
+[node name="Cursor" type="Polygon2D" parent="Band/Cards/FarA"]
+visible = false
+position = Vector2(-16, 20)
+color = Color(0.97, 0.97, 0.97, 1)
+polygon = PackedVector2Array(0, 0, 10, 10, 0, 20, 0, 15, 5, 10, 0, 5)
+
+[node name="Icon" type="TextureRect" parent="Band/Cards/FarA"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 14.0
+offset_right = 40.0
+offset_bottom = 46.0
 mouse_filter = 2
-theme_override_constants/h_separation = 8
-theme_override_constants/v_separation = 2
-columns = 4
+stretch_mode = 3
 
-[node name="FarB" type="Button" parent="Plates"]
-custom_minimum_size = Vector2(112, 48)
-layout_mode = 2
-theme_type_variation = &"BattleTargetFoe"
-text = "Eevee"
+[node name="Gender" type="TextureRect" parent="Band/Cards/FarA"]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 36.0
+offset_right = 46.0
+offset_bottom = 46.0
+mouse_filter = 2
+stretch_mode = 3
+
+[node name="Name" type="Label" parent="Band/Cards/FarA"]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 10.0
+offset_right = 200.0
+offset_bottom = 28.0
+theme_type_variation = &"BattleBoxName"
+vertical_alignment = 1
 clip_text = true
 
-[node name="FarA" type="Button" parent="Plates"]
-custom_minimum_size = Vector2(112, 48)
-layout_mode = 2
-theme_type_variation = &"BattleTargetFoe"
-text = "Vulpix"
+[node name="Effect" type="Label" parent="Band/Cards/FarA"]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 32.0
+offset_right = 200.0
+offset_bottom = 48.0
+theme_type_variation = &"BattleMessage"
+vertical_alignment = 1
 clip_text = true
 
-[node name="NearA" type="Button" parent="Plates"]
-custom_minimum_size = Vector2(112, 48)
+[node name="NearA" type="Button" parent="Band/Cards"]
+custom_minimum_size = Vector2(208, 60)
 layout_mode = 2
-theme_type_variation = &"BattleTargetAlly"
-text = "Pikachu"
+theme_type_variation = &"BattleTargetCard"
+text = "NearA"
 clip_text = true
 
-[node name="NearB" type="Button" parent="Plates"]
-custom_minimum_size = Vector2(112, 48)
-layout_mode = 2
-theme_type_variation = &"BattleTargetAlly"
-text = "Bulbasaur"
+[node name="Cursor" type="Polygon2D" parent="Band/Cards/NearA"]
+visible = false
+position = Vector2(-16, 20)
+color = Color(0.97, 0.97, 0.97, 1)
+polygon = PackedVector2Array(0, 0, 10, 10, 0, 20, 0, 15, 5, 10, 0, 5)
+
+[node name="Icon" type="TextureRect" parent="Band/Cards/NearA"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 14.0
+offset_right = 40.0
+offset_bottom = 46.0
+mouse_filter = 2
+stretch_mode = 3
+
+[node name="Gender" type="TextureRect" parent="Band/Cards/NearA"]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 36.0
+offset_right = 46.0
+offset_bottom = 46.0
+mouse_filter = 2
+stretch_mode = 3
+
+[node name="Name" type="Label" parent="Band/Cards/NearA"]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 10.0
+offset_right = 200.0
+offset_bottom = 28.0
+theme_type_variation = &"BattleBoxName"
+vertical_alignment = 1
 clip_text = true
+
+[node name="Effect" type="Label" parent="Band/Cards/NearA"]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 32.0
+offset_right = 200.0
+offset_bottom = 48.0
+theme_type_variation = &"BattleMessage"
+vertical_alignment = 1
+clip_text = true
+
+[node name="NearB" type="Button" parent="Band/Cards"]
+custom_minimum_size = Vector2(208, 60)
+layout_mode = 2
+theme_type_variation = &"BattleTargetCard"
+text = "NearB"
+clip_text = true
+
+[node name="Cursor" type="Polygon2D" parent="Band/Cards/NearB"]
+visible = false
+position = Vector2(-16, 20)
+color = Color(0.97, 0.97, 0.97, 1)
+polygon = PackedVector2Array(0, 0, 10, 10, 0, 20, 0, 15, 5, 10, 0, 5)
+
+[node name="Icon" type="TextureRect" parent="Band/Cards/NearB"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 14.0
+offset_right = 40.0
+offset_bottom = 46.0
+mouse_filter = 2
+stretch_mode = 3
+
+[node name="Gender" type="TextureRect" parent="Band/Cards/NearB"]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 36.0
+offset_right = 46.0
+offset_bottom = 46.0
+mouse_filter = 2
+stretch_mode = 3
+
+[node name="Name" type="Label" parent="Band/Cards/NearB"]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 10.0
+offset_right = 200.0
+offset_bottom = 28.0
+theme_type_variation = &"BattleBoxName"
+vertical_alignment = 1
+clip_text = true
+
+[node name="Effect" type="Label" parent="Band/Cards/NearB"]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 32.0
+offset_right = 200.0
+offset_bottom = 48.0
+theme_type_variation = &"BattleMessage"
+vertical_alignment = 1
+clip_text = true
+
+[node name="Icon" type="Polygon2D" parent="Band/Back"]
+position = Vector2(4, 2)
+color = Color(0.13, 0.13, 0.15, 1)
+polygon = PackedVector2Array(4, 8, 10, 2, 10, 6, 15, 6, 19, 10, 19, 14, 15, 18, 9, 18, 9, 16, 14, 16, 17, 13, 17, 11, 14, 8, 10, 8, 10, 14)
+
+[node name="Back" type="Button" parent="Band"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 136.0
+offset_right = 66.0
+offset_bottom = 160.0
+theme_type_variation = &"BattlePlate"
+tooltip_text = "BATTLE_BACK"
+
+[node name="Fill" type="NinePatchRect" parent="Band/Back"]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+self_modulate = Color(0.224, 0.224, 0.322, 1)
+texture = ExtResource("fill")
+patch_margin_left = 8
+patch_margin_right = 8
+
+[node name="Icon" type="TextureRect" parent="Band/Back"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -5.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("return")
+
+[node name="Cursor" type="Polygon2D" parent="Band/Back"]
+visible = false
+position = Vector2(-12, 2)
+color = Color(0.97, 0.97, 0.97, 1)
+polygon = PackedVector2Array(0, 0, 10, 10, 0, 20, 0, 15, 5, 10, 0, 5)

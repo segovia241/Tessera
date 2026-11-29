@@ -3,7 +3,9 @@ extends Control
 ## The four moves of one active Pokémon with their type and PP, and a toggle for each mechanic the
 ## request allows (Mega Evolution, Z-Move, Dynamax, Terastallization). Only one mechanic can be on;
 ## with Z-Move or Dynamax on, the buttons show the Z-Moves or Max Moves. `move_chosen` gives the
-## move index (0-based) and the Showdown flag of the mechanic ("" when none).
+## move index (0-based) and the Showdown flag of the mechanic ("" when none). Type and category come
+## from the battle dex, else `data`; with an `effect_target` (the lone foe of a single battle) each
+## button says how well its move works on it.
 
 signal move_chosen(index: int, mechanic: String)
 signal back_pressed
@@ -24,8 +26,11 @@ const TERASTALLIZE: String = "terastallize"
 @export var back_button: Button
 @export var data: TBattleData
 @export var style: TBattleStyle
+## Type colours, before `style`'s.
+@export var types: TTypeSet
 
 var active: TBattleRequest.ActiveSlot = null
+var effect_target: TBattleState.Mon = null
 var _mega_flag: String = MEGA
 
 
@@ -37,6 +42,10 @@ func _ready() -> void:
 		toggle.toggled.connect(_on_toggled.bind(toggle))
 	if back_button != null:
 		back_button.pressed.connect(back_pressed.emit)
+		var cursor: CanvasItem = back_button.get_node_or_null(^"Cursor") as CanvasItem
+		if cursor != null:
+			back_button.focus_entered.connect(cursor.show)
+			back_button.focus_exited.connect(cursor.hide)
 	if tera_toggle != null:
 		tera_toggle.text = tr(StringName(tera_toggle.text))
 		tera_toggle.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
@@ -132,13 +141,16 @@ func _refresh() -> void:
 			continue
 		var base: TBattleRequest.MoveOption = active.moves[i]
 		var shown: TBattleRequest.MoveOption = moves[i] if i < moves.size() else null
-		var type_name: String = data.move_type(base.id) if data != null else ""
-		var color: Color = style.type_color(type_name) if style != null else Color.WHITE
+		var entry: BattleMove = BattleDex.get_move(base.id)
+		var type_name: String = entry.get_type_name() if entry != null else (data.move_type(base.id) if data != null else "")
+		var category: String = entry.category.to_lower() if entry != null else ""
+		var color: Color = types.color(type_name) if types != null else (style.type_color(type_name) if style != null else Color.WHITE)
 		var enabled: bool = not base.disabled and shown != null
 		var label: String = base.name
 		if shown != null:
 			label = data.move_name(TBattleSpriteProvider.to_id(shown.name), shown.name) if data != null else shown.name
-		button.show_move(label, type_name, color, base.pp, base.max_pp, enabled)
+		button.show_move(label, type_name, color, base.pp, base.max_pp, enabled, category)
+		button.set_effect(TBattleTargetMenu.effect_text(type_name, category, effect_target))
 
 
 func _on_move(index: int) -> void:

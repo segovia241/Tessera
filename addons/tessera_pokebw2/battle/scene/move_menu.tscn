@@ -5,6 +5,9 @@
 [ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/scene/battle_style.tres" id="3_battle_sty"]
 [ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/battle/scene/move_button.tscn" id="4_move_butto"]
 [ext_resource type="Theme" path="res://addons/tessera_pokebw2/battle/scene/battle_theme.tres" id="5_battle_the"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/types/type_set.tres" id="6_types"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/plate/plate_fill.png" id="fill"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/plate/return_icon.png" id="return"]
 
 [node name="MoveMenu" type="Control" node_paths=PackedStringArray("move_buttons", "mega_toggle", "z_toggle", "dynamax_toggle", "tera_toggle", "back_button")]
 layout_mode = 3
@@ -12,8 +15,10 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -56.0
-offset_bottom = -8.0
+offset_left = 16.0
+offset_top = -36.0
+offset_right = -8.0
+offset_bottom = -12.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
@@ -24,71 +29,105 @@ mega_toggle = NodePath("Top/Mega")
 z_toggle = NodePath("Top/ZMove")
 dynamax_toggle = NodePath("Top/Dynamax")
 tera_toggle = NodePath("Top/Tera")
-back_button = NodePath("Top/Back")
+back_button = NodePath("Plates/Back")
 data = ExtResource("2_battle_dat")
 style = ExtResource("3_battle_sty")
+types = ExtResource("6_types")
 
 [node name="Top" type="HBoxContainer" parent="."]
 layout_mode = 0
-offset_left = 58.0
-offset_top = -24.0
-offset_right = 400.0
-offset_bottom = -4.0
+offset_top = -26.0
+offset_right = 616.0
+offset_bottom = -6.0
 mouse_filter = 2
 theme_override_constants/separation = 6
-
-[node name="Back" type="Button" parent="Top"]
-layout_mode = 2
-custom_minimum_size = Vector2(56, 20)
-theme_type_variation = &"BattleSmallButton"
-text = "BATTLE_BACK"
 
 [node name="Mega" type="Button" parent="Top"]
 layout_mode = 2
 custom_minimum_size = Vector2(0, 20)
-theme_type_variation = &"BattleMechanicToggle"
+theme_type_variation = &"BattleTabSmall"
 toggle_mode = true
 text = "BATTLE_MECH_MEGA"
 
 [node name="ZMove" type="Button" parent="Top"]
 layout_mode = 2
 custom_minimum_size = Vector2(0, 20)
-theme_type_variation = &"BattleMechanicToggle"
+theme_type_variation = &"BattleTabSmall"
 toggle_mode = true
 text = "BATTLE_MECH_ZMOVE"
 
 [node name="Dynamax" type="Button" parent="Top"]
 layout_mode = 2
 custom_minimum_size = Vector2(0, 20)
-theme_type_variation = &"BattleMechanicToggle"
+theme_type_variation = &"BattleTabSmall"
 toggle_mode = true
 text = "BATTLE_MECH_DYNAMAX"
 
 [node name="Tera" type="Button" parent="Top"]
 layout_mode = 2
 custom_minimum_size = Vector2(0, 20)
-theme_type_variation = &"BattleMechanicToggle"
+theme_type_variation = &"BattleTabSmall"
 toggle_mode = true
 text = "BATTLE_MECH_TERA"
 
-[node name="Plates" type="GridContainer" parent="."]
-layout_mode = 0
-offset_left = 58.0
-offset_right = 582.0
-offset_bottom = 48.0
+[node name="Plates" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
-theme_override_constants/h_separation = 2
-theme_override_constants/v_separation = 2
-columns = 4
+theme_override_constants/separation = 12
 
 [node name="Move1" parent="Plates" instance=ExtResource("4_move_butto")]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="Move2" parent="Plates" instance=ExtResource("4_move_butto")]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="Move3" parent="Plates" instance=ExtResource("4_move_butto")]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="Move4" parent="Plates" instance=ExtResource("4_move_butto")]
 layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Back" type="Button" parent="Plates"]
+custom_minimum_size = Vector2(36, 24)
+layout_mode = 2
+theme_type_variation = &"BattlePlate"
+tooltip_text = "BATTLE_BACK"
+
+[node name="Fill" type="NinePatchRect" parent="Plates/Back"]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+self_modulate = Color(0.224, 0.224, 0.322, 1)
+texture = ExtResource("fill")
+patch_margin_left = 8
+patch_margin_right = 8
+
+[node name="Icon" type="TextureRect" parent="Plates/Back"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -5.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("return")

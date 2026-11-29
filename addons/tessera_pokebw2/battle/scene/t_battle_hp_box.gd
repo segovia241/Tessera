@@ -2,7 +2,8 @@ class_name TBattleHpBox
 extends PanelContainer
 ## The HP box of one slot: name, gender, level, HP bar, status and mechanic badges, and the exact HP
 ## numbers when `hp_text` is set (the player's own side). Every part is a node of the box's scene;
-## the script only fills them. Parts left empty are skipped, so a box can drop any of them.
+## the script only fills them. Parts left empty are skipped, so a box can drop any of them. Each
+## time the box itself is shown (not when a parent is) it slides to its place from `slide_from`.
 
 @export var name_label: Label
 @export var gender_label: Label
@@ -16,6 +17,8 @@ extends PanelContainer
 @export var tera_label: Label
 @export var dynamax_badge: Control
 @export var style: TBattleStyle
+## The exact HP in B2W2's gauge figures, like `hp_text` (the player's box).
+@export var hp_digits: TBattleDigits
 ## The experience bar (the player's box only): how far the Pokémon is from its next level.
 @export var exp_bar: ProgressBar
 ## What the level label says, `{level}` replaced (a translation key or the text itself): the
@@ -25,13 +28,21 @@ extends PanelContainer
 @export var gender_icon: TextureRect
 @export var male_texture: Texture2D
 @export var female_texture: Texture2D
+## Where the box comes from when it appears, as an offset from its place in the parent's pixels
+## (zero: it just shows).
+@export var slide_from: Vector2 = Vector2.ZERO
+@export var slide_time: float = 0.3
 
 var hp: float = 0.0
 var max_hp: int = 0
 var _tween: Tween = null
+var _slide: Tween = null
+var _rest: Vector2 = Vector2.ZERO
+var _was_shown: bool = false
 
 
 func _ready() -> void:
+	visibility_changed.connect(_on_visibility_changed)
 	for label: Label in [name_label, gender_label, level_label, hp_text, status_label, tera_label]:
 		if label != null:
 			label.text = tr(StringName(label.text))
@@ -115,6 +126,8 @@ func _show_hp(value: float) -> void:
 			hp_bar.theme_type_variation = variation
 	if hp_text != null:
 		hp_text.text = "%d/%d" % [roundi(value), max_hp]
+	if hp_digits != null:
+		hp_digits.text = "%d/%d" % [roundi(value), max_hp]
 
 
 func _stop_tween() -> void:
@@ -123,3 +136,21 @@ func _stop_tween() -> void:
 		_tween = null
 		running.custom_step(3600.0)
 		running.kill()
+
+
+func _on_visibility_changed() -> void:
+	var shown: bool = visible
+	if shown and not _was_shown and is_visible_in_tree() and slide_from != Vector2.ZERO:
+		slide_in()
+	_was_shown = shown
+
+
+## Puts the box at `slide_from` and moves it to its place.
+func slide_in() -> void:
+	if _slide != null and _slide.is_valid():
+		_slide.kill()
+		position = _rest
+	_rest = position
+	position = _rest + slide_from
+	_slide = create_tween()
+	_slide.tween_property(self, ^"position", _rest, slide_time).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)

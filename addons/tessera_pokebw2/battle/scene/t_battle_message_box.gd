@@ -1,25 +1,19 @@
 class_name TBattleMessageBox
 extends PanelContainer
-## The battle's message line. `menu_space` is an empty node under the text that keeps it clear of
-## the command row while that is open. A message is typed out at the player's text speed, as pokebw2's battle
+## The battle's message line, inside the bottom bar. `menu_space` is an empty node under the text
+## (unused by this layout). A message is typed out at the player's text speed, as pokebw2's battle
 ## text is; A, B or a tap finishes it at once. A tap or click on a typed message emits `advanced`
 ## (the presenter uses it to skip a wait).
 
 signal advanced
 signal typed
-
-const PROMPT_SHADOW: Color = Color(0.06, 0.07, 0.1, 1.0)
-## Where the box stands while a menu row shows: right above the row (offsets from the bottom), its
-## text clear of the Back button at the row's left end.
-const ABOVE_ROW_TOP: float = -82.0
-const ABOVE_ROW_BOTTOM: float = -56.0
-const ABOVE_ROW_LEFT_MARGIN: float = 140.0
+## The text was replaced (also by an empty one).
+signal text_changed
 
 @export var label: Label
 @export var menu_space: Control
 
 var _typing: bool = false
-var _home: Vector2 = Vector2.ZERO
 var _wait: int = 0
 
 
@@ -27,7 +21,6 @@ func _ready() -> void:
 	if label != null:
 		label.text = tr(StringName(label.text))
 		label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	_home = Vector2(offset_top, offset_bottom)
 	reserve_menu_space(false)
 	set_process(false)
 
@@ -37,6 +30,7 @@ func show_text(p_text: String, at_once: bool = false) -> void:
 	if label == null:
 		return
 	label.text = p_text
+	text_changed.emit()
 	_typing = not at_once and not p_text.is_empty() and _speed() < TSettings.TEXT_INSTANT
 	label.visible_characters = 0 if _typing else -1
 	_wait = 0
@@ -81,30 +75,12 @@ func text() -> String:
 	return label.text if label != null else ""
 
 
-## Moves the box right above the command, move or target row while one shows: it draws no panel
-## there, so the row's plates stand on the battle field and the prompt keeps only its shadow.
+## Hides the text while the command, move or target menu fills the bottom bar (the text is kept).
 func reserve_menu_space(on: bool) -> void:
 	if menu_space != null:
 		menu_space.visible = false
-	if on:
-		var bare: StyleBoxEmpty = StyleBoxEmpty.new()
-		bare.content_margin_left = ABOVE_ROW_LEFT_MARGIN
-		add_theme_stylebox_override(&"panel", bare)
-		offset_top = ABOVE_ROW_TOP
-		offset_bottom = ABOVE_ROW_BOTTOM
-		if label != null:
-			label.add_theme_color_override(&"font_shadow_color", PROMPT_SHADOW)
-			label.add_theme_constant_override(&"shadow_offset_x", 1)
-			label.add_theme_constant_override(&"shadow_offset_y", 1)
-	else:
-		remove_theme_stylebox_override(&"panel")
-		if _home != Vector2.ZERO:
-			offset_top = _home.x
-			offset_bottom = _home.y
-		if label != null:
-			label.remove_theme_color_override(&"font_shadow_color")
-			label.remove_theme_constant_override(&"shadow_offset_x")
-			label.remove_theme_constant_override(&"shadow_offset_y")
+	if label != null:
+		label.visible = not on
 
 
 func _gui_input(event: InputEvent) -> void:

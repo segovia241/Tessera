@@ -6,15 +6,18 @@
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/hpbox_player.png" id="4_plate"]
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/gender_male.png" id="5_male"]
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/gender_female.png" id="6_female"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/scene/t_battle_digits.gd" id="7_digits"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/hp_digits.png" id="8_glyphs"]
 
-[node name="PlayerHpBox" type="PanelContainer" node_paths=PackedStringArray("name_label", "gender_icon", "level_label", "hp_bar", "status_badge", "status_label", "mega_badge", "tera_badge", "tera_label", "dynamax_badge", "hp_text", "exp_bar")]
-offset_right = 114.0
-offset_bottom = 33.0
-custom_minimum_size = Vector2(114, 33)
+[node name="PlayerHpBox" type="PanelContainer" node_paths=PackedStringArray("name_label", "gender_icon", "level_label", "hp_bar", "status_badge", "status_label", "mega_badge", "tera_badge", "tera_label", "dynamax_badge", "hp_digits")]
+offset_right = 109.0
+offset_bottom = 34.0
+custom_minimum_size = Vector2(109, 34)
 mouse_filter = 2
 theme = ExtResource("3_battle_the")
 theme_type_variation = &"BattleHpBox"
 script = ExtResource("1_t_battle_h")
+slide_from = Vector2(260, 0)
 name_label = NodePath("Frame/Name")
 gender_icon = NodePath("Frame/Gender")
 male_texture = ExtResource("5_male")
@@ -29,8 +32,7 @@ tera_label = NodePath("Frame/Badges/Tera/Label")
 dynamax_badge = NodePath("Frame/Badges/Dynamax")
 style = ExtResource("2_battle_sty")
 level_text = "{level}"
-hp_text = NodePath("Frame/HpText")
-exp_bar = NodePath("Frame/Exp")
+hp_digits = NodePath("Frame/HpDigits")
 
 [node name="Frame" type="Control" parent="."]
 layout_mode = 2
@@ -39,8 +41,8 @@ mouse_filter = 2
 [node name="Plate" type="TextureRect" parent="Frame"]
 layout_mode = 0
 offset_top = 8.0
-offset_right = 114.0
-offset_bottom = 33.0
+offset_right = 109.0
+offset_bottom = 25.0
 mouse_filter = 2
 texture = ExtResource("4_plate")
 stretch_mode = 2
@@ -49,7 +51,7 @@ stretch_mode = 2
 layout_mode = 0
 offset_left = 2.0
 offset_top = 0.0
-offset_right = 63.0
+offset_right = 59.0
 offset_bottom = 13.0
 theme_type_variation = &"BattleBoxName"
 text = "Pikachu"
@@ -59,9 +61,9 @@ clip_text = true
 
 [node name="Gender" type="TextureRect" parent="Frame"]
 layout_mode = 0
-offset_left = 65.0
-offset_top = 9.0
-offset_right = 73.0
+offset_left = 63.0
+offset_top = 7.0
+offset_right = 71.0
 offset_bottom = 17.0
 mouse_filter = 2
 texture = ExtResource("5_male")
@@ -69,9 +71,9 @@ stretch_mode = 2
 
 [node name="Level" type="Label" parent="Frame"]
 layout_mode = 0
-offset_left = 82.0
+offset_left = 80.0
 offset_top = 5.0
-offset_right = 102.0
+offset_right = 100.0
 offset_bottom = 14.0
 theme_type_variation = &"BattleBoxNumber"
 text = "50"
@@ -81,44 +83,31 @@ clip_text = true
 
 [node name="HpBar" type="ProgressBar" parent="Frame"]
 layout_mode = 0
-offset_left = 50.0
+offset_left = 48.0
 offset_top = 14.0
-offset_right = 98.0
+offset_right = 96.0
 offset_bottom = 22.0
 mouse_filter = 2
 theme_type_variation = &"BattleHpBarHigh"
 value = 72.0
 show_percentage = false
 
-[node name="HpText" type="Label" parent="Frame"]
+[node name="HpDigits" type="Control" parent="Frame"]
 layout_mode = 0
-offset_left = 50.0
-offset_top = 20.0
-offset_right = 98.0
-offset_bottom = 29.0
-theme_type_variation = &"BattleBoxNumber"
-text = "108/150"
-horizontal_alignment = 2
-vertical_alignment = 1
-clip_text = true
-
-[node name="Exp" type="ProgressBar" parent="Frame"]
-layout_mode = 0
-offset_left = 26.0
-offset_top = 28.0
-offset_right = 106.0
-offset_bottom = 36.0
+offset_left = 40.0
+offset_top = 25.0
+offset_right = 104.0
+offset_bottom = 33.0
 mouse_filter = 2
-theme_type_variation = &"BattleExpBar"
-max_value = 1.0
-value = 0.4
-show_percentage = false
+script = ExtResource("7_digits")
+glyphs = ExtResource("8_glyphs")
+text = "108/150"
 
 [node name="Badges" type="HBoxContainer" parent="Frame"]
 layout_mode = 0
 offset_left = 2.0
 offset_top = 34.0
-offset_right = 114.0
+offset_right = 109.0
 offset_bottom = 44.0
 mouse_filter = 2
 theme_override_constants/separation = 2

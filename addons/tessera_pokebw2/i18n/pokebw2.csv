@@ -701,3 +701,10 @@ PLACE_PETALBURG_CITY,Petalburg City,Ciudad Petalia
 PLACE_ROUTE_101,Route 101,Ruta 101
 PLACE_ROUTE_102,Route 102,Ruta 102
 PLACE_ROUTE_104,Route 104,Ruta 104
+BATTLE_MOVE_PP,PP,PP
+BATTLE_MOVE_PP_VALUE,{pp}/{max},{pp}/{max}
+BATTLE_EFFECT_SUPER,Super effective,Muy eficaz
+BATTLE_EFFECT_NORMAL,Effective,Eficaz
+BATTLE_EFFECT_WEAK,Not very effective,Poco eficaz
+BATTLE_EFFECT_NONE,No effect,No afecta
+BATTLE_NAMES_AND,{first} and {last},{first} y {last}

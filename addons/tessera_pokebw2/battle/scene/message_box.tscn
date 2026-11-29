@@ -11,9 +11,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 0
-offset_left = 6.0
-offset_top = -80.0
-offset_right = -6.0
+offset_left = 0.0
+offset_top = -84.0
+offset_right = 0.0
 offset_bottom = -6.0
 theme = ExtResource("2_battle_the")
 theme_type_variation = &"BattleMessageBox"
@@ -31,7 +31,6 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_type_variation = &"BattleMessage"
 text = "BATTLE_PROMPT"
-vertical_alignment = 1
 autowrap_mode = 3
 
 [node name="MenuSpace" type="Control" parent="Row"]

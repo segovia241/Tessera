@@ -1,7 +1,7 @@
 class_name TBattleCommandMenu
 extends Control
-## Fight / Bag / Pokémon / Run, one row of Black 2 / White 2's command plates. Each button's label is
-## its child Label `Caption` (the game's font at its native size), greyed with the button. Run asks
+## Fight / Bag / Pokémon / Run. Each button's label is its child Label `Caption` (greyed with the
+## button) or, without one, its own text; a child `Cursor` shows while the button has focus. Run asks
 ## once more before forfeiting (its caption turns into `run_confirm_text`). `back_button` shows when
 ## the player can go back to the previous Pokémon's choice (doubles).
 
@@ -12,6 +12,7 @@ signal run_pressed
 signal back_pressed
 
 const DISABLED_CAPTION: Color = Color(0.55, 0.55, 0.55, 1.0)
+const DISABLED_PLATE: Color = Color(1.0, 1.0, 1.0, 0.5)
 
 @export var fight_button: Button
 @export var bag_button: Button
@@ -32,6 +33,11 @@ func _ready() -> void:
 	_connect(party_button, party_pressed.emit)
 	_connect(back_button, back_pressed.emit)
 	_connect(run_button, _on_run)
+	for button: Button in [fight_button, bag_button, party_button, run_button, back_button]:
+		var cursor: CanvasItem = button.get_node_or_null(^"Cursor") as CanvasItem if button != null else null
+		if cursor != null:
+			button.focus_entered.connect(cursor.show)
+			button.focus_exited.connect(cursor.hide)
 
 
 func open(can_switch: bool, can_run: bool, can_back: bool, allow_bag: bool) -> void:
@@ -47,6 +53,8 @@ func open(can_switch: bool, can_run: bool, can_back: bool, allow_bag: bool) -> v
 		var label: Label = caption(button)
 		if label != null:
 			label.modulate = DISABLED_CAPTION if button.disabled else Color.WHITE
+		if button != null:
+			button.modulate = DISABLED_PLATE if button.disabled else Color.WHITE
 	if back_button != null:
 		back_button.visible = can_back
 	if fight_button != null:

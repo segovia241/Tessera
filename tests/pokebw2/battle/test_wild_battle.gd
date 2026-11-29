@@ -539,8 +539,7 @@ func _test_field_won() -> void:
 	_watch_exp(battle)
 	var outcome: StringName = await _await_outcome(battle)
 	check_eq(outcome, TBw2WildBattle.WON, "won: the wild Pokémon fainted")
-	var start_fraction: float = float(snivy.experience_at(10) - snivy.experience_at(10)) / maxf(1.0, snivy.experience_at(11) - snivy.experience_at(10))
-	check(_exp_seen[0] >= 0.0 and _exp_seen[1] > _exp_seen[0] and _exp_seen[1] > start_fraction, "won: the experience bar fills (%.3f to %.3f)" % [_exp_seen[0], _exp_seen[1]])
+	check(_exp_seen[0] < 0.0, "won: the player's HP box shows no experience bar (the foe's look, as B2W2's triple battles)")
 	check(TMapMusic.current() != battle.victory_music, "won: the victory music does not stay after the battle")
 	var record: Dictionary = battle.engine.results[0]
 	check(snivy.hp == int(record["hp"]) and snivy.hp <= 25, "won: HP written back (%d)" % snivy.hp)

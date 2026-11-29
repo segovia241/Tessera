@@ -129,8 +129,8 @@ func _test_editor_state() -> void:
 			check(slot.sprite != null and slot.sprite.texture != null, "slot %s has a sample sprite" % slot.get_path())
 			check(slot.hp_box != null, "slot %s has its HP box" % slot.name)
 	var near_box: TBattleHpBox = singles.slots()[1].hp_box
-	check(near_box.hp_text != null and near_box.hp_text.text == "108/150", "player HP box shows sample numbers")
-	check(singles.slots()[0].hp_box.hp_text == null, "foe HP box has no numbers")
+	check(near_box.hp_digits != null and near_box.hp_digits.text == "108/150", "player HP box shows sample numbers (B2W2's figures)")
+	check(singles.slots()[0].hp_box.hp_text == null and singles.slots()[0].hp_box.hp_digits == null, "foe HP box has no numbers")
 	check(scene.command_menu.visible and scene.message_box.visible, "command menu and message box shown")
 	check(not scene.move_menu.visible and not scene.party_menu.visible, "submenus saved hidden")
 	check_eq(scene.move_menu.move_buttons.size(), 4, "four move buttons")
@@ -243,7 +243,7 @@ func _test_singles() -> void:
 	var near: TBattleSlot = scene.slot_for("p1a")
 	var far: TBattleSlot = scene.slot_for("p2a")
 	check(near != null and near.near and far != null and not far.near, "singles: own side is near")
-	check_eq(near.hp_box.hp_text.text, "294/294", "singles: exact own HP")
+	check_eq(near.hp_box.hp_digits.text, "294/294", "singles: exact own HP")
 	check_eq(far.hp_box.hp_bar.value, 413.0, "singles: foe HP bar")
 	check_eq(near.hp_box.name_label.text, "Skeledirge", "singles: name")
 	check_eq(near.hp_box.level_label.text, "79", "singles: level (the plate draws Lv)")
@@ -268,7 +268,7 @@ func _test_singles() -> void:
 	var slack: int = _index_of(messages, "Skeledirge used Slack Off!")
 	check(liquidation >= 0 and slack > liquidation, "singles: move messages in order")
 	check(_index_of(messages, "Skeledirge has Terastallized into the Fairy type!") >= 0, "singles: tera message")
-	check_eq(near.hp_box.hp_text.text, "289/294", "singles: HP after heal")
+	check_eq(near.hp_box.hp_digits.text, "289/294", "singles: HP after heal")
 	check_eq(near.hp_box.hp, 289.0, "singles: HP value after heal")
 	check(near.hp_box.tera_badge.visible and far.hp_box.tera_badge.visible, "singles: tera badges")
 	check(not near.hp_box.mega_badge.visible and not near.hp_box.status_badge.visible, "singles: no stray badges")
@@ -323,7 +323,7 @@ func _test_doubles() -> void:
 	check(scene.target_menu.visible, "doubles: Population Bomb asks for a target")
 	check(scene.target_menu.near_buttons[0].disabled, "doubles: cannot target itself")
 	check(not scene.target_menu.far_buttons[0].disabled and not scene.target_menu.near_buttons[1].disabled, "doubles: foes and ally targetable")
-	check_eq(scene.target_menu.near_buttons[1].text, "Quaquaval", "doubles: target names")
+	check_eq(scene.target_menu.near_buttons[1].tooltip_text, "Quaquaval", "doubles: target names")
 	scene.target_menu.back_button.pressed.emit()
 	check(scene.move_menu.visible, "doubles: target back returns to moves")
 	scene.move_menu.move_buttons[3].pressed.emit()
@@ -456,11 +456,11 @@ func _test_pointer_and_pad() -> void:
 	await process_frame
 	check(scene.command_menu.visible, "pad: B goes back")
 	check(rig.viewport.gui_get_focus_owner() == fight, "pad: Fight focused")
-	rig.viewport.push_input(_action(&"pad_dpad_right"))
+	rig.viewport.push_input(_action(&"pad_dpad_down"))
 	await process_frame
 	await process_frame
-	check(rig.viewport.gui_get_focus_owner() == scene.command_menu.bag_button, "pad: right moves along the row to Bag")
-	rig.viewport.push_input(_action(&"pad_dpad_right"))
+	check(rig.viewport.gui_get_focus_owner() == scene.command_menu.bag_button, "pad: down moves along the column to Bag")
+	rig.viewport.push_input(_action(&"pad_dpad_down"))
 	await process_frame
 	await process_frame
 	check(rig.viewport.gui_get_focus_owner() == scene.command_menu.party_button, "pad: and on to Pokémon")
@@ -494,7 +494,7 @@ func _test_timed_playback() -> void:
 	check(saw_busy, "timed: the presenter plays over several frames")
 	check(not scene.is_choosing(), "timed: no menu while the turn plays")
 	check(await rig.driver.settle(), "timed: menu returns after the turn")
-	check_eq(scene.slot_for("p1a").hp_box.hp_text.text, "289/294", "timed: HP tween reaches the exact value")
+	check_eq(scene.slot_for("p1a").hp_box.hp_digits.text, "289/294", "timed: HP tween reaches the exact value")
 	await _free(rig)
 
 

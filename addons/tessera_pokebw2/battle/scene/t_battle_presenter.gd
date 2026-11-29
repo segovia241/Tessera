@@ -48,6 +48,9 @@ const TEAM_JOINER: String = " & "
 		if camera != null:
 			camera.speed = value
 ## Plays a Pokémon's cry when it comes in and, lower, when it faints (`TBw2Cries`).
+## How long the HP boxes take to slide in before the battle goes on.
+const ENTRY_BOX_TIME: float = 0.35
+
 var cries: bool = true
 ## How far one of the player's Pokémon is toward its next level (0 to 1, or -1 unknown), for its
 ## experience bar when it comes in: `func(ident: String) -> float`. The wild battle sets it.
@@ -168,11 +171,20 @@ func _run() -> void:
 	while _head < _queue.size():
 		var event: TBattleEvent = _queue[_head]
 		_head += 1
+		var entries: Array[TBattleEvent] = _entry_group(event)
+		if entries.size() > 1:
+			_head += entries.size() - 1
+			await _play_entries(entries)
+			for entry: TBattleEvent in entries:
+				event_played.emit(entry)
+			continue
 		await play(event)
 		event_played.emit(event)
 	_queue.clear()
 	_head = 0
 	_running = false
+	if scene != null:
+		scene.hold_huds(false)
 	idle.emit()
 
 
@@ -356,6 +368,93 @@ func play(event: TBattleEvent) -> void:
 			state.apply(event)
 		_:
 			state.apply(event)
+
+
+## `event` and the events right after it when they are one side's Pokémon entering empty places
+## (the start of a battle with several Pokémon a side): they are shown together.
+func _entry_group(event: TBattleEvent) -> Array[TBattleEvent]:
+	var group: Array[TBattleEvent] = []
+	if custom_events.has("switch"):
+		return group
+	var index: int = _head - 1
+	while index < _queue.size():
+		var next: TBattleEvent = _queue[index]
+		if next.type != "switch" or next.actor_side() != event.actor_side() or state.mon_at(TBattleState.position_of(next.actor)) != null:
+			break
+		group.append(next)
+		index += 1
+	return group
+
+
+## One side's Pokémon entering together, the HP boxes staying on screen with the messages until
+## the player's Pokémon are in. The foes come in at once, then their HP boxes slide in and a wild
+## Pokémon's line shows (a trainer's shows before they come in). The player's are called and come
+## in at once under that message; then it hides and their HP boxes slide in.
+func _play_entries(events: Array[TBattleEvent]) -> void:
+	var own: bool = state.is_own(events[0].actor_side())
+	var wild: bool = not own and foe_appear_key != &""
+	scene.hold_huds(true)
+	var slots: Array[TBattleSlot] = []
+	var mons: Array[TBattleState.Mon] = []
+	var names: PackedStringArray = PackedStringArray()
+	for event: TBattleEvent in events:
+		var mon: TBattleState.Mon = state.apply(event)
+		mons.append(mon)
+		names.append(mon.name)
+		slots.append(scene.slot_for(TBattleState.position_of(event.actor)))
+	if own:
+		await say(_text(&"BATTLE_MSG_GO", {"pokemon": _join_names(names)}), short_message_time)
+	elif not wild:
+		await say(_text(&"BATTLE_MSG_SENT_OUT", {"trainer": trainer_name(events[0].actor_side()), "pokemon": _join_names(names)}), short_message_time)
+	var pending: Array[int] = [0]
+	for i: int in slots.size():
+		var slot: TBattleSlot = slots[i]
+		if slot == null:
+			continue
+		var sheet: TSpeciesSheet = scene.sheet_for(mons[i], slot.near)
+		slot.show_mon(mons[i], sheet, scene.tint_for(mons[i], sheet.texture if sheet != null else null))
+		if own and slot.hp_box != null and exp_fraction_for.is_valid():
+			var fraction: float = float(exp_fraction_for.call(events[i].actor))
+			if fraction >= 0.0:
+				slot.hp_box.set_exp(fraction, 0.0)
+		if slot.hp_box != null:
+			slot.hp_box.visible = false
+		_note_effect(&"switch_in", events[i].actor)
+		if cries:
+			TBw2Cries.play(mons[i].species)
+		pending[0] += 1
+		_enter(slot, pending)
+	if camera != null and not slots.is_empty() and slots[0] != null:
+		camera.play_effect("switch_in", slots[0])
+	while pending[0] > 0:
+		await get_tree().process_frame
+	await _camera_done()
+	if own:
+		await hide_ui(false)
+		show_ui()
+	for i: int in slots.size():
+		if slots[i] != null and slots[i].hp_box != null and slots[i].mon == mons[i]:
+			slots[i].hp_box.visible = true
+	if wild:
+		await wait(ENTRY_BOX_TIME)
+		for mon: TBattleState.Mon in mons:
+			await say(_text(foe_appear_key, {"pokemon": mon.name}), short_message_time)
+	elif own:
+		scene.hold_huds(false)
+		await wait(ENTRY_BOX_TIME)
+
+
+## "A", "A and B" or "A, B and C".
+func _join_names(names: PackedStringArray) -> String:
+	if names.size() < 2:
+		return names[0] if names.size() == 1 else ""
+	var first: String = ", ".join(names.slice(0, names.size() - 1))
+	return tr(&"BATTLE_NAMES_AND").format({"first": first, "last": names[names.size() - 1]})
+
+
+func _enter(slot: TBattleSlot, pending: Array[int]) -> void:
+	await effects.switch_in(slot)
+	pending[0] -= 1
 
 
 func _play_switch(event: TBattleEvent) -> void:

@@ -1,12 +1,18 @@
 class_name TBattleMoveButton
 extends Button
-## One move of the move menu: name, type badge and PP on Black 2 / White 2's move plate in the move
-## type's colour (`plate_dir`/move_<type>_<state>.png, tools/pokebw2/import_battle_ui.py; move_none
-## for an empty slot). A `type_badge` that is a TextureRect shows the type's icon from
-## `type_icon_dir`; any other control is tinted with the style's type colour.
+## One move of the move menu. Its optional parts: Black 2 / White 2's move plate in the move type's
+## colour (`plate_dir`/move_<type>_<state>.png, tools/pokebw2/import_battle_ui.py; move_none for an
+## empty slot; empty `plate_dir` keeps the theme's look), a `type_badge` (a TextureRect shows the
+## type's icon from `type_icon_dir`, any other control is tinted with the type colour), a PP label
+## a `cursor` shown while the button has focus, a `fill` tinted with the type's colour (the frame
+## turns black on focus, from the theme), a `category_badge` (the category's icon from `category_icon_dir`) and an
+## `effect_label` (how well the move works, given by the menu). It keeps what it shows
+## (`type_name`, `category`, `pp`, `max_pp`).
 
 const STATES: Dictionary[StringName, String] = {&"normal": "normal", &"hover": "lit", &"focus": "lit",
 	&"pressed": "pressed", &"hover_pressed": "pressed", &"disabled": "disabled"}
+
+const EMPTY_FILL: Color = Color(0.224, 0.224, 0.322, 1)
 
 static var _plates: Dictionary[String, StyleBoxTexture] = {}
 
@@ -18,6 +24,22 @@ static var _plates: Dictionary[String, StyleBoxTexture] = {}
 @export var pp_label: Label
 ## What the PP label says, `{pp}` and `{max}` replaced (a translation key or the text itself).
 @export var pp_text: String = "BATTLE_PP"
+@export var cursor: CanvasItem
+## Where the type's picture comes from; set, `type_badge` shows the type's `icon` (or its `sprite`
+## when `type_sprite` is on) instead of a file from `type_icon_dir`.
+@export var types: TTypeSet
+@export var type_sprite: bool = false
+## The plate's inside, tinted with the type's colour (`EMPTY_FILL` for an empty slot).
+@export var fill: CanvasItem
+@export var category_badge: TextureRect
+@export var category_icon_dir: String = "res://addons/tessera_pokebw2/art/bw2/ui/summary/categories/"
+@export var effect_label: Label
+
+var type_name: String = ""
+var category: String = ""
+var pp: int = 0
+var max_pp: int = 0
+var _type_color: Color = Color.WHITE
 
 
 func _ready() -> void:
@@ -25,10 +47,26 @@ func _ready() -> void:
 		if label != null:
 			label.text = tr(StringName(label.text))
 			label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	if cursor != null:
+		cursor.visible = has_focus()
+		focus_entered.connect(cursor.show)
+		focus_exited.connect(cursor.hide)
+	focus_entered.connect(_set_lit.bind(true))
+	focus_exited.connect(_set_lit.bind(false))
 
 
-func show_move(move_name: String, type_name: String, color: Color, pp: int, max_pp: int, enabled: bool) -> void:
+func show_move(move_name: String, move_type: String, color: Color, move_pp: int, move_max_pp: int, enabled: bool,
+		move_category: String = "") -> void:
 	visible = true
+	type_name = move_type
+	category = move_category
+	_type_color = color
+	if category_badge != null:
+		var path: String = category_icon_dir.path_join(move_category.to_lower() + ".png")
+		category_badge.texture = load(path) as Texture2D if not move_category.is_empty() and ResourceLoader.exists(path) else null
+	pp = move_pp
+	max_pp = move_max_pp
+	_set_lit(has_focus())
 	disabled = not enabled
 	if name_label != null:
 		name_label.text = move_name
@@ -37,8 +75,7 @@ func show_move(move_name: String, type_name: String, color: Color, pp: int, max_
 		type_badge.visible = not type_name.is_empty()
 		var type_icon: TextureRect = type_badge as TextureRect
 		if type_icon != null:
-			var path: String = type_icon_dir.path_join(type_name.to_lower() + ".png")
-			type_icon.texture = load(path) as Texture2D if ResourceLoader.exists(path) else null
+			type_icon.texture = _type_texture(type_name)
 			type_icon.visible = type_icon.texture != null
 		else:
 			type_badge.self_modulate = color
@@ -52,6 +89,14 @@ func show_move(move_name: String, type_name: String, color: Color, pp: int, max_
 func show_empty() -> void:
 	visible = true
 	disabled = true
+	type_name = ""
+	category = ""
+	pp = 0
+	max_pp = 0
+	if category_badge != null:
+		category_badge.texture = null
+	set_effect("")
+	_set_lit(has_focus())
 	_show_plate("none")
 	if name_label != null:
 		name_label.text = "-"
@@ -83,3 +128,21 @@ func _plate(kind: String, state: String) -> StyleBoxTexture:
 		box.texture = texture
 	_plates[path] = box
 	return box
+
+
+func _type_texture(move_type: String) -> Texture2D:
+	if types != null:
+		return types.sprite(move_type) if type_sprite else types.icon(move_type)
+	var path: String = type_icon_dir.path_join(move_type.to_lower() + ".png")
+	return load(path) as Texture2D if ResourceLoader.exists(path) else null
+
+
+## Shows `text` under the name (how well the move works); empty hides it.
+func set_effect(text: String) -> void:
+	if effect_label != null:
+		effect_label.text = text
+
+
+func _set_lit(_on: bool) -> void:
+	if fill != null:
+		fill.self_modulate = _type_color if max_pp > 0 else EMPTY_FILL

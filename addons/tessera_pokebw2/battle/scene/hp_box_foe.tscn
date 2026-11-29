@@ -15,6 +15,7 @@ mouse_filter = 2
 theme = ExtResource("3_battle_the")
 theme_type_variation = &"BattleHpBox"
 script = ExtResource("1_t_battle_h")
+slide_from = Vector2(-260, 0)
 name_label = NodePath("Frame/Name")
 gender_icon = NodePath("Frame/Gender")
 male_texture = ExtResource("5_male")
@@ -58,7 +59,7 @@ clip_text = true
 [node name="Gender" type="TextureRect" parent="Frame"]
 layout_mode = 0
 offset_left = 69.0
-offset_top = 9.0
+offset_top = 7.0
 offset_right = 77.0
 offset_bottom = 17.0
 mouse_filter = 2

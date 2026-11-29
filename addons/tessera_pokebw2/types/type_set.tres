@@ -1,0 +1,168 @@
+[gd_resource type="Resource" script_class="TTypeSet" format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/types/t_type_set.gd" id="set"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/types/t_type_info.gd" id="info"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/summary/types/bug.png" id="sprite_bug"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/sky/ui/type_icons/bug.png" id="icon_bug"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/summary/types/dark.png" id="sprite_dark"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/sky/ui/type_icons/dark.png" id="icon_dark"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/summary/types/dragon.png" id="sprite_dragon"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/sky/ui/type_icons/dragon.png" id="icon_dragon"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/summary/types/electric.png" id="sprite_electric"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/sky/ui/type_icons/electric.png" id="icon_electric"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/sky/ui/type_icons/fairy.png" id="icon_fairy"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/summary/types/fighting.png" id="sprite_fighting"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/sky/ui/type_icons/fighting.png" id="icon_fighting"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/summary/types/fire.png" id="sprite_fire"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/sky/ui/type_icons/fire.png" id="icon_fire"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/summary/types/flying.png" id="sprite_flying"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/sky/ui/type_icons/flying.png" id="icon_flying"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/summary/types/ghost.png" id="sprite_ghost"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/sky/ui/type_icons/ghost.png" id="icon_ghost"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/summary/types/grass.png" id="sprite_grass"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/sky/ui/type_icons/grass.png" id="icon_grass"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/summary/types/ground.png" id="sprite_ground"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/sky/ui/type_icons/ground.png" id="icon_ground"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/summary/types/ice.png" id="sprite_ice"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/sky/ui/type_icons/ice.png" id="icon_ice"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/summary/types/normal.png" id="sprite_normal"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/sky/ui/type_icons/normal.png" id="icon_normal"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/summary/types/poison.png" id="sprite_poison"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/sky/ui/type_icons/poison.png" id="icon_poison"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/summary/types/psychic.png" id="sprite_psychic"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/sky/ui/type_icons/psychic.png" id="icon_psychic"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/summary/types/rock.png" id="sprite_rock"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/sky/ui/type_icons/rock.png" id="icon_rock"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/summary/types/steel.png" id="sprite_steel"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/sky/ui/type_icons/steel.png" id="icon_steel"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/summary/types/water.png" id="sprite_water"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/sky/ui/type_icons/water.png" id="icon_water"]
+
+[sub_resource type="Resource" id="bug"]
+script = ExtResource("info")
+id = "Bug"
+sprite = ExtResource("sprite_bug")
+icon = ExtResource("icon_bug")
+color = Color(0.57, 0.66, 0.16, 1)
+
+[sub_resource type="Resource" id="dark"]
+script = ExtResource("info")
+id = "Dark"
+sprite = ExtResource("sprite_dark")
+icon = ExtResource("icon_dark")
+color = Color(0.36, 0.33, 0.38, 1)
+
+[sub_resource type="Resource" id="dragon"]
+script = ExtResource("info")
+id = "Dragon"
+sprite = ExtResource("sprite_dragon")
+icon = ExtResource("icon_dragon")
+color = Color(0.31, 0.4, 0.82, 1)
+
+[sub_resource type="Resource" id="electric"]
+script = ExtResource("info")
+id = "Electric"
+sprite = ExtResource("sprite_electric")
+icon = ExtResource("icon_electric")
+color = Color(0.91, 0.75, 0.15, 1)
+
+[sub_resource type="Resource" id="fairy"]
+script = ExtResource("info")
+id = "Fairy"
+icon = ExtResource("icon_fairy")
+color = Color(0.86, 0.5, 0.78, 1)
+
+[sub_resource type="Resource" id="fighting"]
+script = ExtResource("info")
+id = "Fighting"
+sprite = ExtResource("sprite_fighting")
+icon = ExtResource("icon_fighting")
+color = Color(0.8, 0.33, 0.25, 1)
+
+[sub_resource type="Resource" id="fire"]
+script = ExtResource("info")
+id = "Fire"
+sprite = ExtResource("sprite_fire")
+icon = ExtResource("icon_fire")
+color = Color(0.92, 0.47, 0.2, 1)
+
+[sub_resource type="Resource" id="flying"]
+script = ExtResource("info")
+id = "Flying"
+sprite = ExtResource("sprite_flying")
+icon = ExtResource("icon_flying")
+color = Color(0.5, 0.61, 0.88, 1)
+
+[sub_resource type="Resource" id="ghost"]
+script = ExtResource("info")
+id = "Ghost"
+sprite = ExtResource("sprite_ghost")
+icon = ExtResource("icon_ghost")
+color = Color(0.43, 0.38, 0.65, 1)
+
+[sub_resource type="Resource" id="grass"]
+script = ExtResource("info")
+id = "Grass"
+sprite = ExtResource("sprite_grass")
+icon = ExtResource("icon_grass")
+color = Color(0.38, 0.69, 0.33, 1)
+
+[sub_resource type="Resource" id="ground"]
+script = ExtResource("info")
+id = "Ground"
+sprite = ExtResource("sprite_ground")
+icon = ExtResource("icon_ground")
+color = Color(0.78, 0.6, 0.33, 1)
+
+[sub_resource type="Resource" id="ice"]
+script = ExtResource("info")
+id = "Ice"
+sprite = ExtResource("sprite_ice")
+icon = ExtResource("icon_ice")
+color = Color(0.36, 0.76, 0.82, 1)
+
+[sub_resource type="Resource" id="normal"]
+script = ExtResource("info")
+id = "Normal"
+sprite = ExtResource("sprite_normal")
+icon = ExtResource("icon_normal")
+color = Color(0.6, 0.6, 0.55, 1)
+
+[sub_resource type="Resource" id="poison"]
+script = ExtResource("info")
+id = "Poison"
+sprite = ExtResource("sprite_poison")
+icon = ExtResource("icon_poison")
+color = Color(0.62, 0.36, 0.7, 1)
+
+[sub_resource type="Resource" id="psychic"]
+script = ExtResource("info")
+id = "Psychic"
+sprite = ExtResource("sprite_psychic")
+icon = ExtResource("icon_psychic")
+color = Color(0.9, 0.38, 0.5, 1)
+
+[sub_resource type="Resource" id="rock"]
+script = ExtResource("info")
+id = "Rock"
+sprite = ExtResource("sprite_rock")
+icon = ExtResource("icon_rock")
+color = Color(0.7, 0.64, 0.42, 1)
+
+[sub_resource type="Resource" id="steel"]
+script = ExtResource("info")
+id = "Steel"
+sprite = ExtResource("sprite_steel")
+icon = ExtResource("icon_steel")
+color = Color(0.45, 0.6, 0.68, 1)
+
+[sub_resource type="Resource" id="water"]
+script = ExtResource("info")
+id = "Water"
+sprite = ExtResource("sprite_water")
+icon = ExtResource("icon_water")
+color = Color(0.3, 0.55, 0.88, 1)
+
+[resource]
+script = ExtResource("set")
+types = Array[ExtResource("info")]([SubResource("bug"), SubResource("dark"), SubResource("dragon"), SubResource("electric"), SubResource("fairy"), SubResource("fighting"), SubResource("fire"), SubResource("flying"), SubResource("ghost"), SubResource("grass"), SubResource("ground"), SubResource("ice"), SubResource("normal"), SubResource("poison"), SubResource("psychic"), SubResource("rock"), SubResource("steel"), SubResource("water")])

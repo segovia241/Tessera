@@ -14,6 +14,10 @@ extends Marker2D
 ## Keep the bottom of every sprite on the marker whatever its size.
 @export var feet_on_marker: bool = true
 
+## A multiplier of this slot's sprite on top of the sheet's own scale (the player's side drawn
+## larger). Keep the product with the sheet's scale a whole number so pixels stay square.
+@export var sprite_scale: float = 1.0
+
 var mon: TBattleState.Mon = null
 var rest_position: Vector2 = Vector2.ZERO
 var rest_scale: Vector2 = Vector2.ONE
@@ -70,12 +74,13 @@ func set_sheet(value: TSpeciesSheet, tint: Color) -> void:
 			sprite.offset = Vector2(0.0, -sprite.texture.get_height() * 0.5)
 	sprite.self_modulate = tint
 	sprite.scale = full_scale()
+	_fit_shadow()
 
 
-## The sprite's scale at rest: its scale in the scene, times the sheet's scale, times effects
-## (Dynamax).
+## The sprite's scale at rest: its scale in the scene, times the sheet's scale, times
+## `sprite_scale`, times effects (Dynamax).
 func full_scale() -> Vector2:
-	return rest_scale * size_factor * _sheet_scale
+	return rest_scale * size_factor * _sheet_scale * sprite_scale
 
 
 ## The box the Pokémon uses over its whole animation, in global coordinates.
@@ -94,6 +99,7 @@ func reset_sprite() -> void:
 		return
 	sprite.position = rest_position
 	sprite.scale = full_scale()
+	_fit_shadow()
 	sprite.modulate = body_tint
 	sprite.rotation = 0.0
 
@@ -113,3 +119,9 @@ func clear() -> void:
 
 func is_empty() -> bool:
 	return mon == null
+
+
+func _fit_shadow() -> void:
+	var species_shadow: TSpeciesShadow = shadow as TSpeciesShadow
+	if species_shadow != null:
+		species_shadow.fit_to(full_scale())

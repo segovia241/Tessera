@@ -23,6 +23,8 @@ signal run_requested(slot: int)
 
 ## The reason the on-screen pad is hidden while a battle shows: its menus and messages are touched.
 const HIDES_PAD: StringName = &"battle"
+## The opacity of the message box's band (its panel); the text stays opaque.
+const BAND_ALPHA: float = 0.62
 
 @export var presenter: TBattlePresenter
 ## Black 2 / White 2's camera: moves only the `Stage` node; the HUD never moves.
@@ -47,6 +49,8 @@ const HIDES_PAD: StringName = &"battle"
 ## Choices that cannot be taken back once sent (their slot's part starts with one of these): the
 ## wait panel offers no Cancel for them.
 @export var final_choices: PackedStringArray = PackedStringArray()
+## Show "What will … do?" over the command menu (the line is still set, only hidden).
+@export var show_command_prompt: bool = false
 
 var client: TBattleClient = null
 ## The second partner of `bind_partners` (both partners on this machine), else null.
@@ -60,6 +64,10 @@ var winner: String = ""
 ## Why the battle ended when it was not a normal win (a `BATTLE_END_*` key from the client).
 var end_reason: String = ""
 
+var _bar_update_queued: bool = false
+var _huds_shown: bool = true
+var _menu_was_open: bool = false
+var _hold_huds: bool = false
 var _slots: Dictionary[String, TBattleSlot] = {}
 var _pending: TBattleRequest = null
 var _partner_pending: TBattleRequest = null
@@ -76,6 +84,13 @@ var _waiting_shown: bool = false
 
 
 func _ready() -> void:
+	if target_menu != null and message_box != null:
+		for menu: Control in [command_menu, move_menu, target_menu]:
+			if menu != null:
+				menu.visibility_changed.connect(_update_bottom_bar)
+		message_box.visibility_changed.connect(_update_bottom_bar)
+		message_box.text_changed.connect(_update_bottom_bar)
+		_update_bottom_bar()
 	if presenter != null:
 		presenter.idle.connect(_on_idle)
 		presenter.layout_needed.connect(_on_layout_needed)
@@ -199,6 +214,49 @@ func per_side() -> int:
 
 func _viewer() -> String:
 	return client.side if client != null else "p1"
+
+
+## While on, the HP boxes stay on screen with the messages (a battle's opening).
+func hold_huds(on: bool) -> void:
+	if _hold_huds != on:
+		_hold_huds = on
+		_update_bottom_bar()
+
+
+func _update_bottom_bar() -> void:
+	if not _bar_update_queued:
+		_bar_update_queued = true
+		_apply_bottom_bar.call_deferred()
+
+
+## The message box and the HP boxes never show together: the box's band (its panel, at
+## `BAND_ALPHA`) while there is a message to read (no menu open, the box shown with a text), the
+## boxes the rest of the time, as during a move's animation. They slide in when a menu opens.
+func _apply_bottom_bar() -> void:
+	_bar_update_queued = false
+	var menu_open: bool = command_menu.visible or move_menu.visible or target_menu.visible
+	var has_text: bool = not menu_open and not message_box.text().is_empty()
+	message_box.self_modulate.a = BAND_ALPHA if has_text else 0.0
+	var reading: bool = has_text and message_box.visible and not _hold_huds
+	var slide: bool = menu_open and not _menu_was_open and not _huds_shown
+	_menu_was_open = menu_open
+	if reading != _huds_shown and not slide:
+		return
+	_huds_shown = not reading
+	for layout: TBattleLayout in layouts:
+		if layout.hud != null:
+			layout.hud.modulate.a = 0.0 if reading else 1.0
+		if slide:
+			for slot: TBattleSlot in layout.slots():
+				if slot.hp_box != null and slot.hp_box.is_visible_in_tree():
+					slot.hp_box.slide_in()
+
+
+## The foe in a single battle (the only one a move can hit), else null.
+func _lone_foe() -> TBattleState.Mon:
+	if per_side() != 1 or presenter == null or presenter.state == null:
+		return null
+	return presenter.state.mon_at(foe_side() + "a")
 
 
 func foe_side() -> String:
@@ -392,6 +450,7 @@ func back() -> void:
 		return
 	if target_menu.visible:
 		target_menu.close()
+		move_menu.effect_target = _lone_foe()
 		move_menu.open(request.active[_slot_index], _blocked_mechanics(), _move_mechanic)
 		message_box.reserve_menu_space(true)
 		message_box.show_text("", true)
@@ -473,15 +532,17 @@ func _open_command() -> void:
 	var active: TBattleRequest.ActiveSlot = request.active[_slot_index]
 	var can_switch: bool = not active.trapped and not _free_switches().is_empty()
 	message_box.reserve_menu_space(true)
-	_show_prompt(tr(&"BATTLE_PROMPT").format({"pokemon": _active_name(_slot_index)}))
+	_show_prompt(tr(&"BATTLE_PROMPT").format({"pokemon": _active_name(_slot_index)}), not show_command_prompt)
 	command_menu.open(can_switch, allow_run, _can_go_back(), allow_bag)
 	if camera != null:
 		camera.command_select(slot_for(_viewer() + char(97 + _slot_index)))
 
 
-## The line over a menu row.
-func _show_prompt(text: String) -> void:
+## The line over a menu row; `concealed` keeps its text but draws none of it.
+func _show_prompt(text: String, concealed: bool = false) -> void:
 	message_box.show_text(text, true)
+	if concealed and message_box.label != null:
+		message_box.label.visible_characters = 0
 
 
 func _can_go_back() -> bool:
@@ -516,6 +577,7 @@ func _on_fight() -> void:
 		return
 	_close_menus()
 	_move_mechanic = ""
+	move_menu.effect_target = _lone_foe()
 	move_menu.open(request.active[_slot_index], _blocked_mechanics())
 	message_box.reserve_menu_space(true)
 	message_box.show_text("", true)
@@ -577,7 +639,10 @@ func _on_move_chosen(index: int, mechanic: String) -> void:
 	var target_type: String = move_menu.target_of(index)
 	if TBattleTargetMenu.needs_target(target_type, per_side()):
 		move_menu.close()
-		target_menu.open(presenter.state, foe_side(), per_side(), _slot_index, target_type)
+		var chosen: TBattleMoveButton = move_menu.move_buttons[index] if index < move_menu.move_buttons.size() else null
+		var move_type: String = chosen.type_name if chosen != null else ""
+		var move_category: String = chosen.category if chosen != null else ""
+		target_menu.open(presenter.state, foe_side(), per_side(), _slot_index, target_type, sprite_provider, move_type, move_category)
 		_show_prompt(tr(&"BATTLE_CHOOSE_TARGET"))
 		if camera != null:
 			camera.menu_changed()
