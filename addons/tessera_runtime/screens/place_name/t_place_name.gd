@@ -27,6 +27,10 @@ static func on_map_entered(map: TesseraMap, entry: int) -> void:
 	var key: StringName = props.place_name_key
 	var previous: StringName = last_key
 	last_key = key
+	if entry == TMapTravel.Entry.WARP and is_instance_valid(_popup) and _popup.is_showing():
+		# A warp leaves the map the banner belonged to (pokeemerald hides it as the player acts:
+		# `HideMapNamePopUpWindow`), so entering a house or a Pokémon Center does not keep the town's.
+		_popup.hide_now()
 	var continuing: bool = entry == TMapTravel.Entry.CONTINUE
 	if not props.place_name_allowed(continuing):
 		return

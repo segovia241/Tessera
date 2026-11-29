@@ -145,6 +145,9 @@ func _collect_warps(node: Node) -> void:
 			_collect_warps(child)
 
 
+var _stairs_walker: int = TDir.NONE
+
+
 func _place_arrival(nodes: Array[TesseraActor], arrival: Dictionary) -> int:
 	var connection: Dictionary = TMapTravel.take_connection(scene_path())
 	var cell: Vector2i = Vector2i.ZERO
@@ -158,17 +161,43 @@ func _place_arrival(nodes: Array[TesseraActor], arrival: Dictionary) -> int:
 		if warp == null:
 			return TMapTravel.Entry.START
 		cell = warp.arrival_cell(arrival.get("offset", Vector2i.ZERO))
-		facing = warp.arrival_facing
+		facing = warp.stairs_exit() if warp.stairs else warp.arrival_facing
 		if facing == TDir.NONE:
 			facing = int(arrival.get("facing", TDir.NONE))
 		entry = TMapTravel.Entry.WARP
+		if warp.stairs:
+			_stairs_walker = facing
 	for node: TesseraActor in nodes:
 		if node is TesseraPlayer:
 			node.global_position = to_global(node.position_for_pixel(cell * get_tile_size()))
 			if facing != TDir.NONE:
 				node.facing = facing
+			if _stairs_walker != TDir.NONE:
+				_walk_off_stairs.call_deferred(node as TesseraPlayer, _stairs_walker)
+				_stairs_walker = TDir.NONE
 			break
 	return entry
+
+
+## pokeemerald's `Task_ExitNonAnimDoor`: hidden on the stairs while the screen fades in, then one
+## step off them, the controls held until it is done.
+func _walk_off_stairs(player: TesseraPlayer, dir: int) -> void:
+	player.visible = false
+	var travel: TMapTravel = TMapTravel.active
+	var lock: bool = player.player_controller != null
+	if lock:
+		player.player_controller.lock(self)
+	if travel != null and is_instance_valid(travel):
+		await travel.tree_exiting
+	if not is_instance_valid(player) or not player.is_inside_tree():
+		return
+	player.visible = true
+	if player.actor != null and world != null:
+		world.try_step(player.actor, dir, TMotion.WALK)
+		while is_instance_valid(player) and player.actor != null and player.actor.is_moving():
+			await get_tree().process_frame
+	if lock and is_instance_valid(player) and player.player_controller != null:
+		player.player_controller.unlock(self)
 
 
 func _check_warp(actor: TActor) -> void:

@@ -16,11 +16,14 @@ var target_warp: StringName = &""
 var arrival_facing: int = TDir.NONE
 var back: bool = false
 var door: bool = false
+## Stairs: the player comes in on the warp itself and walks one step off it (`arrival_facing`, down
+## by default) once the screen has faded in.
+var stairs: bool = false
 var arrow: int = TDir.NONE
 
 
 func _init(p_node: Node = null, p_first: Vector2i = Vector2i.ZERO, p_size: Vector2i = Vector2i.ONE, p_target_map: String = "",
-		p_target_warp: StringName = &"", p_arrival_facing: int = TDir.NONE, p_back: bool = false, p_door: bool = false, p_arrow: int = TDir.NONE) -> void:
+		p_target_warp: StringName = &"", p_arrival_facing: int = TDir.NONE, p_back: bool = false, p_door: bool = false, p_arrow: int = TDir.NONE, p_stairs: bool = false) -> void:
 	node = p_node
 	name = p_node.name if p_node != null else &""
 	first = p_first
@@ -30,6 +33,7 @@ func _init(p_node: Node = null, p_first: Vector2i = Vector2i.ZERO, p_size: Vecto
 	arrival_facing = p_arrival_facing
 	back = p_back
 	door = p_door
+	stairs = p_stairs
 	arrow = p_arrow
 
 
@@ -46,4 +50,10 @@ func leads_out() -> bool:
 
 
 func arrival_cell(offset: Vector2i) -> Vector2i:
-	return first + offset.clamp(Vector2i.ZERO, size - Vector2i.ONE) + TDir.vector(arrival_facing)
+	var on: Vector2i = first + offset.clamp(Vector2i.ZERO, size - Vector2i.ONE)
+	return on if stairs else on + TDir.vector(arrival_facing)
+
+
+## The way the player walks off stairs after coming in on them.
+func stairs_exit() -> int:
+	return arrival_facing if arrival_facing != TDir.NONE else TDir.DOWN

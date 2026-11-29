@@ -39,7 +39,10 @@ const BEHAVIORS: Dictionary = {
 	"MB_JUMP_SOUTH": "ledge_down", "MB_JUMP_NORTH": "ledge_up", "MB_JUMP_EAST": "ledge_right", "MB_JUMP_WEST": "ledge_left",
 	"MB_ICE": "ice", "MB_COUNTER": "counter",
 }
-const DOORS: Array[String] = ["MB_ANIMATED_DOOR", "MB_NON_ANIMATED_DOOR"]
+const DOORS: Array[String] = ["MB_ANIMATED_DOOR"]
+## pokeemerald's stairs inside buildings: a walkable cell taken by stepping onto it, the player coming
+## in on it and walking one step off (`Task_ExitNonAnimDoor`).
+const STAIRS: String = "MB_NON_ANIMATED_DOOR"
 ## pokeemerald's arrow warps (the mats of a house's exit): taken by pressing that way standing on them,
 ## and the player arrives on them.
 const ARROWS: Dictionary = {"MB_SOUTH_ARROW_WARP": TDir.DOWN, "MB_NORTH_ARROW_WARP": TDir.UP,
@@ -239,6 +242,8 @@ func _map(map_name: String) -> TesseraMap:
 		w.name = "warp_%d" % i
 		w.kind = TesseraWarp.Kind.DOOR if DOORS.any(func(mb: String) -> bool: return _mb.get(mb, -1) == behavior) else TesseraWarp.Kind.STEP
 		w.arrival_facing = TDir.DOWN
+		if _mb.get(STAIRS, -1) == behavior:
+			w.kind = TesseraWarp.Kind.STAIRS
 		for mb: String in ARROWS:
 			if _mb.get(mb, -1) == behavior:
 				w.kind = TesseraWarp.Kind.ARROW

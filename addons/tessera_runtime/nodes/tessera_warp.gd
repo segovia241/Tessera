@@ -5,11 +5,14 @@ extends Node2D
 ## `target_warp` there. A STEP warp is taken by finishing a step on one of its cells (stairs, map
 ## exits); a DOOR warp sits on a blocked cell and is taken by walking into it; an ARROW warp (the mats
 ## at the exit of a house, pokeemerald's MB_SOUTH_ARROW_WARP) is taken by standing on it and pressing
-## `arrow_direction`: stepping onto it does nothing, so arriving on it is safe. Place
+## `arrow_direction`: stepping onto it does nothing, so arriving on it is safe. A STAIRS warp (the
+## stairs of houses, pokeemerald's MB_NON_ANIMATED_DOOR) is taken by stepping onto it, like STEP; the
+## player coming in at one appears on the stairs, hidden while the screen fades in, and then walks
+## one step off them towards `arrival_facing` (down when None), as `Task_ExitNonAnimDoor` does. Place
 ## it on its first cell; `size` makes it cover more cells to the right and down, for wide exits. A warp
 ## is also where the player comes in when another map sends them to it.
 
-enum Kind { STEP, DOOR, ARROW }
+enum Kind { STEP, DOOR, ARROW, STAIRS }
 
 ## How the player takes the warp.
 @export var kind: Kind = Kind.STEP
@@ -34,7 +37,7 @@ enum Kind { STEP, DOOR, ARROW }
 
 func to_warp(map: TesseraMap) -> TWarp:
 	return TWarp.new(self, map.local_to_cell(map.to_local(global_position)), size, target_map, target_warp, arrival_facing, back, kind == Kind.DOOR,
-			arrow_direction if kind == Kind.ARROW else TDir.NONE)
+			arrow_direction if kind == Kind.ARROW else TDir.NONE, kind == Kind.STAIRS)
 
 
 func _draw() -> void:

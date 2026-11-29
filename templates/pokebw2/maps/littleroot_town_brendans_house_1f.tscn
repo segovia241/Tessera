@@ -90,7 +90,7 @@ target_warp = &"warp_1"
 [node name="warp_2" type="Node2D" parent="." unique_id=295772684]
 position = Vector2(136, 40)
 script = ExtResource("8_ns5mi")
-kind = 1
+kind = 3
 target_map = "res://maps/littleroot_town_brendans_house_2f.tscn"
 target_warp = &"warp_0"
 arrival_facing = 1

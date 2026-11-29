@@ -115,6 +115,13 @@ func _test_name_changes() -> void:
 	TPlaceName.on_map_entered(current_scene as TesseraMap, TMapTravel.Entry.CONTINUE)
 	await process_frame
 	check_eq(_shown_text(), "", "but not when continuing")
+	TPlaceName.reset()
+	await _enter(_make_map(&"PLACE_TOWN"))
+	check(TPlaceName.popup() != null and TPlaceName.popup().is_showing(), "arriving at a town shows its banner")
+	await _enter(_make_map(&"PLACE_TOWN", false))
+	TPlaceName.on_map_entered(current_scene as TesseraMap, TMapTravel.Entry.WARP)
+	await process_frame
+	check(not TPlaceName.popup().is_showing(), "warping into its Pokémon Center (name hidden) takes the town's banner away")
 	var registered: String = TGameScreens.scene_path(TPlaceName.SCREEN_ID)
 	check(registered != "" and ResourceLoader.exists(registered), "the screen id place_name names the game's banner (%s)" % registered)
 

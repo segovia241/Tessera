@@ -99,7 +99,7 @@ turns_to_talker = false
 [node name="warp_0" type="Node2D" parent="." unique_id=931092793]
 position = Vector2(120, 24)
 script = ExtResource("9_6p6x4")
-kind = 1
+kind = 3
 target_map = "res://maps/littleroot_town_brendans_house_1f.tscn"
 target_warp = &"warp_2"
 arrival_facing = 1
