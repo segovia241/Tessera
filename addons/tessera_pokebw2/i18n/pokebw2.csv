@@ -118,6 +118,16 @@ BATTLE_MSG_HURT_ROCKS,Pointed stones dug into {pokemon}!,¡Unas piedras puntiagu
 BATTLE_MSG_HURT_SANDSTORM,{pokemon} is buffeted by the sandstorm!,¡La tormenta de arena zarandea a {pokemon}!
 BATTLE_MSG_HURT_HAIL,{pokemon} is buffeted by the hail!,¡El granizo golpea a {pokemon}!
 BATTLE_MSG_HURT_ITEM,{pokemon} was hurt by its {item}!,¡{pokemon} se hizo daño con su {item}!
+BATTLE_MSG_HURT_BY_MOVE,{pokemon} is hurt\nby {move}!,¡{pokemon} sufre\nel daño de {move}!
+BATTLE_MSG_FREED_FROM,{pokemon} was freed\nfrom {move}!,¡{pokemon} se ha liberado\nde {move}!
+BATTLE_MSG_TRAP_BIND,{pokemon} was squeezed\nby {user}!,¡{user} oprime\na {pokemon}!
+BATTLE_MSG_TRAP_WRAP,{pokemon} was wrapped by\n{user}!,¡{user} ha atrapado\na {pokemon}!
+BATTLE_MSG_TRAP_CLAMP,{user} clamped\n{pokemon}!,¡{user} ha atenazado\na {pokemon}!
+BATTLE_MSG_TRAP_WHIRLPOOL,{pokemon} became trapped\nin the vortex!,¡{pokemon} ha quedado atrapado\nen el torbellino!
+BATTLE_MSG_TRAP_FIRE_SPIN,{pokemon} became trapped\nin the fiery vortex!,¡{pokemon} ha quedado atrapado\nen un remolino de fuego!
+BATTLE_MSG_TRAP_SAND_TOMB,{pokemon} became trapped\nby Sand Tomb!,¡{pokemon} ha quedado atrapado\npor Bucle Arena!
+BATTLE_MSG_TRAP_MAGMA_STORM,{pokemon} became\ntrapped by swirling magma!,¡{pokemon} ha quedado\natrapado por el magma!
+BATTLE_MSG_TRAP_MOVE,{pokemon} became trapped\nby {move}!,¡{pokemon} ha quedado atrapado\npor {move}!
 BATTLE_MSG_HEAL,{pokemon} had its HP restored.,{pokemon} recuperó PS.
 BATTLE_MSG_HEAL_ITEM,{pokemon} restored HP using its {item}!,¡{pokemon} recuperó PS con su {item}!
 BATTLE_MSG_DRAIN,{pokemon} had its energy drained!,¡{pokemon} perdió energía!

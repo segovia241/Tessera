@@ -313,6 +313,13 @@ func status(slot: TBattleSlot, status_id: String) -> void:
 	await _play_on(slot, "status_" + status_id)
 
 
+## A move holding a Pokémon (Bind, Wrap, Fire Spin, Magma Storm, Clamp, Whirlpool, Sand Tomb, by
+## Showdown id) hurts it at the end of a turn: B2W2's effects 069 to 075 (`ConditionEndTurnBind`).
+func trap(slot: TBattleSlot, move_id: String) -> void:
+	effect_started.emit(StringName("trap_" + move_id), slot)
+	await _play_on(slot, "trap_" + move_id)
+
+
 ## A Pokémon gets HP back from an item or an ability: B2W2's recovery effect (046), or the one of
 ## an item of the bag being used on it (045) with `from_bag`.
 func heal(slot: TBattleSlot, from_bag: bool = false) -> void:

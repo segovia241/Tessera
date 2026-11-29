@@ -12,6 +12,8 @@ Writes under addons/tessera_pokebw2/battle/scene/effects/bw2/:
   The seven status effects are those `ServerControl_AddCondition` plays as a Pokémon falls asleep
   (037), is poisoned (038), burnt (039), frozen (040), paralysed (041), confused (042) or
   infatuated (043); B2W2 plays them again when the status stops its move or hurts it.
+  The seven trap effects are those `ConditionEndTurnBind` plays each turn on a Pokémon a move holds
+  (069 Bind, 070 Wrap, 071 Fire Spin, 072 Magma Storm, 073 Clamp, 074 Whirlpool, 075 Sand Tomb).
   A sound is ["se", name, pan, volume, delay, pitch]: the delay in steps and the pitch in 64ths of
   a semitone are read from the script here (the extractor leaves them out).
 - particles/<N>/: the SPL particles those scripts emit, copied as they are.
@@ -27,7 +29,9 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "addons/tessera_pokebw2/battle/scene/effects/bw2"
 EFFECTS = {"use_item": 45, "heal": 46, "stat_up": 48, "stat_down": 49, "rain": 55, "hail": 56, "sandstorm": 57, "sun": 58,
            "status_slp": 37, "status_psn": 38, "status_brn": 39, "status_frz": 40, "status_par": 41,
-           "status_confusion": 42, "status_attract": 43}
+           "status_confusion": 42, "status_attract": 43,
+           "trap_bind": 69, "trap_wrap": 70, "trap_firespin": 71, "trap_magmastorm": 72, "trap_clamp": 73,
+           "trap_whirlpool": 74, "trap_sandtomb": 75}
 
 
 def add_sound_timing(commands: list, script: Path) -> None:

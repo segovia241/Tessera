@@ -65,6 +65,12 @@ const HIT_SUPER: String = "super"
 const HIT_WEAK: String = "weak"
 ## The weathers that hurt at the end of a turn and their lines.
 const WEATHER_DAMAGE: Dictionary[String, StringName] = {"Sandstorm": &"BATTLE_MSG_HURT_SANDSTORM", "Hail": &"BATTLE_MSG_HURT_HAIL"}
+## The moves that trap the target for some turns (Showdown's `partiallytrapped`) and B2W2's line
+## when it gets trapped; one not listed uses BATTLE_MSG_TRAP_MOVE. Each turn it is hurt
+## (BATTLE_MSG_HURT_BY_MOVE) and at the end freed (BATTLE_MSG_FREED_FROM).
+const TRAP_LINES: Dictionary[String, StringName] = {"Bind": &"BATTLE_MSG_TRAP_BIND", "Wrap": &"BATTLE_MSG_TRAP_WRAP",
+	"Clamp": &"BATTLE_MSG_TRAP_CLAMP", "Whirlpool": &"BATTLE_MSG_TRAP_WHIRLPOOL", "Fire Spin": &"BATTLE_MSG_TRAP_FIRE_SPIN",
+	"Sand Tomb": &"BATTLE_MSG_TRAP_SAND_TOMB", "Magma Storm": &"BATTLE_MSG_TRAP_MAGMA_STORM"}
 ## The lines of one move's hits: what is told of each (held back) and its damage.
 ## Lines that show nothing (the engine's notes between a move's hits), so they do not end a move's hits.
 const SILENT_LINES: PackedStringArray = ["debug", "", "-anim", "-hint"]
@@ -342,6 +348,9 @@ func play(event: TBattleEvent) -> void:
 				await _play_status(event.actor, "attract")
 			if activated == "Protect" or activated == "Max Guard" or activated == "Detect":
 				await say(_text(&"BATTLE_MSG_PROTECT", {"pokemon": name_of(event.actor)}))
+			elif TRAP_LINES.has(activated) or (event.arg(1).begins_with("move: ") and _traps(activated)):
+				await say(_text(TRAP_LINES.get(activated, &"BATTLE_MSG_TRAP_MOVE"), {"pokemon": name_of(event.actor),
+					"user": name_of(event.of), "move": activated}))
 		"-ability":
 			await wait(short_message_time)
 		"-enditem":
@@ -673,6 +682,8 @@ func _play_damage(event: TBattleEvent) -> void:
 		return
 	if source in HURT_STATUSES:
 		await _play_status(event.actor, source)
+	elif event.has_tag("partiallytrapped") or TRAP_LINES.has(source):
+		await _play_trap(event.actor, source)
 	await hide_ui(false)
 	if slot != null and event.from.is_empty():
 		_play_hit_sound(TBattleState.position_of(event.actor))
@@ -700,6 +711,8 @@ func _play_damage(event: TBattleEvent) -> void:
 		_:
 			if event.from.begins_with("item:"):
 				await say(_text(&"BATTLE_MSG_HURT_ITEM", {"pokemon": shown_name, "item": source}))
+			elif event.has_tag("partiallytrapped") or TRAP_LINES.has(source):
+				await say(_text(&"BATTLE_MSG_HURT_BY_MOVE", {"pokemon": shown_name, "move": source}))
 
 
 func _play_heal(event: TBattleEvent) -> void:
@@ -769,6 +782,21 @@ func _play_status(ident: String, status: String) -> void:
 	if camera != null:
 		camera.play_effect("status_" + id, slot)
 	await effects.status(slot, id)
+	await _camera_done()
+	show_ui()
+
+
+## B2W2's effect of the move holding the Pokémon, before the HP it takes goes down.
+func _play_trap(ident: String, move: String) -> void:
+	var slot: TBattleSlot = _slot(ident)
+	if slot == null:
+		return
+	var id: String = TBattleSpriteProvider.to_id(move)
+	_note_effect(&"status", ident)
+	await hide_ui(false)
+	if camera != null:
+		camera.play_effect("trap_" + id, slot)
+	await effects.trap(slot, id)
 	await _camera_done()
 	show_ui()
 
@@ -913,6 +941,9 @@ func _play_volatile(event: TBattleEvent) -> void:
 	var start: bool = event.type == "-start"
 	var slot: TBattleSlot = _slot(event.actor)
 	var shown_name: String = name_of(event.actor)
+	if not start and (event.has_tag("partiallytrapped") or TRAP_LINES.has(effect)):
+		await say(_text(&"BATTLE_MSG_FREED_FROM", {"pokemon": shown_name, "move": effect}))
+		return
 	match effect:
 		"Dynamax":
 			var gigantamax: bool = event.arg(2) == "Gmax"
@@ -938,6 +969,12 @@ func _play_volatile(event: TBattleEvent) -> void:
 		"Focus Energy":
 			if start:
 				await say(_text(&"BATTLE_MSG_FOCUS_ENERGY", {"pokemon": shown_name}))
+
+
+## Whether `move` traps its target for some turns (Showdown's `volatileStatus: partiallytrapped`).
+static func _traps(move: String) -> bool:
+	var data: BattleMove = BattleDex.get_move(move)
+	return data != null and data.volatile_status == "partiallytrapped"
 
 
 ## Dynamax grows the Pokémon; Gigantamax (`-start|...|Dynamax|Gmax`, Showdown sends no

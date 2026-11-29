@@ -588,12 +588,10 @@ func _open_slot() -> void:
 
 
 func _open_command() -> void:
-	var active: TBattleRequest.ActiveSlot = request.active[_slot_index]
-	var can_switch: bool = not active.trapped and not _free_switches().is_empty()
 	message_box.reserve_menu_space(true)
 	_show_prompt(tr(&"BATTLE_PROMPT").format({"pokemon": _active_name(_slot_index)}), not show_command_prompt)
 	command_menu.set_prompt(tr(&"BATTLE_PROMPT").format({"pokemon": PROMPT_NAME % _active_name(_slot_index)}))
-	command_menu.open(can_switch, allow_run, _can_go_back(), allow_bag)
+	command_menu.open(true, allow_run, _can_go_back(), allow_bag)
 	if camera != null:
 		camera.command_select(slot_for(_viewer() + char(97 + _slot_index)))
 
