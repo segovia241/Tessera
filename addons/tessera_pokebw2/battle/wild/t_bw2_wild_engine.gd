@@ -261,7 +261,9 @@ func _play_custom(choice: String, index: int) -> void:
 				if position < 0 or position >= _player_team.size():
 					choice_rejected.emit(PLAYER, REJECT_INVALID)
 					return
-				if not _use_medicine(_player_team[position] as PSPokemon, action[1]):
+				var params: Dictionary = _items.get(action[1], {})
+				var done: bool = _use_battle_item(user, action[1]) if TBw2Items.is_battle_item(params) else _use_medicine(_player_team[position] as PSPokemon, action[1])
+				if not done:
 					choice_rejected.emit(PLAYER, REJECT_NO_EFFECT)
 					return
 		if ended_now:
@@ -381,6 +383,55 @@ func _throw_ball(target: PSPokemon, ball: String) -> bool:
 	caught["ball"] = ball
 	outcome = OUTCOME_CAUGHT
 	battle.win(PLAYER)
+	return true
+
+
+## Whether a battle item (`TBw2Items.TAG_BATTLE_ITEM`) would do something for `mon`
+## (`IsStatChangeValid`, Dire Hit's flag, Guard Spec.'s Mist), and what of it: the stages it
+## raises, the critical-hit flag, the side's Mist.
+func battle_item_effects(mon: PSPokemon, item_id: String) -> Dictionary:
+	var params: Dictionary = _items.get(item_id, {})
+	var result: Dictionary = {}
+	var boosts: Dictionary = {}
+	for key: String in TBw2Items.BATTLE_STAGES:
+		var amount: int = int(params.get(key, 0))
+		var stat: String = TBw2Items.BATTLE_STAGES[key]
+		if amount > 0 and int(JS.getp(mon.boosts, stat)) < 6:
+			boosts[stat] = amount
+	if not boosts.is_empty():
+		result["boosts"] = boosts
+	if int(params.get(TBw2Items.BATTLE_CRIT, 0)) > 0 and not JS.truthy(JS.getp(mon.volatiles, "focusenergy")):
+		result["crit"] = true
+	if bool(params.get(TBw2Items.BATTLE_GUARD, false)) and not JS.truthy(JS.getp(mon.side.sideConditions, "mist")):
+		result["guard"] = true
+	return result
+
+
+## Why the battle item `item_id` cannot be used by the player's Pokémon in `slot` now, or "".
+func battle_item_refusal(slot: int, item_id: String) -> String:
+	if _stream == null or _stream.battle == null:
+		return ""
+	var player: PSSide = _stream.battle.getSide(PLAYER)
+	var mon: PSPokemon = player.active[slot] if slot >= 0 and slot < player.active.size() else null
+	if mon == null or battle_item_effects(mon, item_id).is_empty():
+		return REJECT_NO_EFFECT
+	return ""
+
+
+## `BagItemRaiseStat`, `BagItemDireHit` (the flag Focus Energy sets) and `BagItemGuardSpec` (Mist on
+## the user's side), on the Pokémon choosing; false when it would do nothing.
+func _use_battle_item(mon: PSPokemon, item_id: String) -> bool:
+	var effects: Dictionary = battle_item_effects(mon, item_id)
+	if effects.is_empty():
+		return false
+	var battle: PSBattle = _stream.battle
+	battle.add(EVENT_ITEM, String((battle.getSide(PLAYER) as PSSide).name), item_id)
+	if effects.has("boosts"):
+		battle.boost(effects["boosts"], mon, mon)
+	if effects.has("crit"):
+		mon.addVolatile("focusenergy", mon)
+	if effects.has("guard"):
+		mon.side.addSideCondition("mist", mon)
 	return true
 
 

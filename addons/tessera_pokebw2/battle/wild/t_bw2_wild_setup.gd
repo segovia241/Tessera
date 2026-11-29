@@ -124,7 +124,8 @@ static func learnset_after(pokemon: TPokemon) -> Dictionary:
 	return result
 
 
-## Medicine ids in `bag` to their effect parameters (the items `TBw2WildEngine` can use).
+## Medicine and battle item ids in `bag` to their effect parameters (the items `TBw2WildEngine`
+## can use).
 static func medicine_effects(bag: TBag) -> Dictionary:
 	var result: Dictionary = {}
 	if bag == null:
@@ -132,7 +133,7 @@ static func medicine_effects(bag: TBag) -> Dictionary:
 	for pocket: StringName in TItems.pocket_ids():
 		for id: StringName in bag.items_in(pocket):
 			var item: TItem = TItems.item(id)
-			if item != null and item.field_effect == TBw2Items.EFFECT_MEDICINE:
+			if item != null and (item.field_effect == TBw2Items.EFFECT_MEDICINE or item.has_tag(TBw2Items.TAG_BATTLE_ITEM)):
 				result[String(id)] = item.effect_params.duplicate()
 	return result
 

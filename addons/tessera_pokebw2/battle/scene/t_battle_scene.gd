@@ -22,6 +22,13 @@ signal bag_requested(slot: int)
 ## The member chosen with `choose_member` (0: none).
 signal member_picked(position: int)
 signal run_requested(slot: int)
+## The party menu's SUMMARY / CHECK MOVES for the player's Pokémon `ident`; whoever shows the
+## battle opens the summary screen on the stats (`moves` false) or moves page.
+signal summary_requested(ident: String, moves: bool)
+## The party menu's HEAL for the player's Pokémon `ident` (at team `position`, 1-based): whoever
+## shows the battle asks for the medicine (`choose_bag_item`) and commits the choice, or calls
+## `reopen_party_options(position)` when the player backs out.
+signal heal_requested(ident: String, position: int)
 
 ## How long a choice waits for the other side before "Waiting for the opponent…" is shown.
 const WAITING_DELAY: float = 0.4
@@ -135,6 +142,10 @@ func _ready() -> void:
 	if party_menu != null:
 		party_menu.member_chosen.connect(_on_member_chosen)
 		party_menu.back_pressed.connect(back)
+		party_menu.summary_available = summary_requested.has_connections
+		party_menu.summary_requested.connect(_on_summary)
+		party_menu.heal_available = heal_requested.has_connections
+		party_menu.heal_requested.connect(_on_heal)
 	if wait_cancel_button != null:
 		wait_cancel_button.pressed.connect(cancel_choice)
 
@@ -485,6 +496,9 @@ func back() -> void:
 	if bag_menu != null and bag_menu.visible:
 		bag_menu.back()
 		return
+	if party_menu.visible and party_menu.is_showing_actions():
+		party_menu.close_options()
+		return
 	if status_menu != null and status_menu.visible:
 		_on_info()
 		return
@@ -667,14 +681,15 @@ func commit_action(choice: String) -> void:
 
 
 ## Shows the command menu of the current slot again (a Bag closed without using anything).
-## Opens the battle's own bag and waits for the player: the chosen item's id, or "" when they
-## back out (or there is no `bag_menu`).
-func choose_bag_item() -> String:
+## Opens the battle's own bag (on one pocket alone with `pocket`, an index of
+## `TBattleBagMenu.POCKETS`) and waits for the player: the chosen item's id, or "" when they back
+## out (or there is no `bag_menu`). `validate` gives why an item cannot be used, shown in the bag.
+func choose_bag_item(pocket: int = -1, validate: Callable = Callable()) -> String:
 	if bag_menu == null:
 		return ""
 	_close_menus()
 	message_box.reserve_menu_space(true)
-	bag_menu.open(TBag.current())
+	bag_menu.open(TBag.current(), pocket, validate)
 	var item_id: String = await bag_menu.finished
 	bag_menu.close()
 	message_box.reserve_menu_space(false)
@@ -760,6 +775,22 @@ func _on_target_chosen(target: int) -> void:
 		_show_info(target)
 		return
 	_commit(move_choice(_move_index, target, _move_mechanic), _move_mechanic)
+
+
+func _on_summary(p_position: int, moves: bool) -> void:
+	if request != null and p_position >= 1 and p_position <= request.team.size():
+		summary_requested.emit(request.team[p_position - 1].ident, moves)
+
+
+func _on_heal(p_position: int) -> void:
+	if request != null and p_position >= 1 and p_position <= request.team.size():
+		heal_requested.emit(request.team[p_position - 1].ident, p_position)
+
+
+## The switching party menu again, with the options of the member at `p_position` (1-based) open.
+func reopen_party_options(p_position: int) -> void:
+	_on_party()
+	party_menu.show_options(p_position - 1)
 
 
 func _on_member_chosen(p_position: int) -> void:

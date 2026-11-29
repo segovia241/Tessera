@@ -36,6 +36,7 @@ func run() -> void:
 	_test_setup()
 	await _test_engine_start_and_ball()
 	await _test_engine_run_and_medicine()
+	await _test_engine_battle_items()
 	await _test_engine_experience()
 	await _test_engine_loss_and_replay()
 	await _test_field_caught()
@@ -43,6 +44,8 @@ func run() -> void:
 	await _test_field_won()
 	await _test_trainer_won()
 	await _test_field_ran()
+	await _test_field_heal()
+	await _test_field_battle_item()
 	await _test_field_blackout()
 	await _test_field_can_lose()
 	for i: int in 10:
@@ -339,6 +342,32 @@ func _test_engine_run_and_medicine() -> void:
 	await _close_battle(stuck, "no run")
 
 
+## X items, Dire Hit and Guard Spec. as B2W2's `BagItemRaiseStat`, `BagItemDireHit` and
+## `BagItemGuardSpec`: used on the Pokémon choosing, refused when they would do nothing.
+func _test_engine_battle_items() -> void:
+	var party: TParty = TParty.new()
+	party.add(_pokemon("Snivy", 40))
+	var bag: TBag = TBag.current()
+	bag.clear()
+	bag.add(&"xattack", 1)
+	bag.add(&"direhit", 2)
+	bag.add(&"guardspec", 2)
+	var battle: Battle = await _battle(party, [_pokemon("Patrat", 2)] as Array[TPokemon])
+	await _play(battle, "item xattack 1")
+	check(battle.has_line("|-bw2item|Hilda|xattack") and battle.has_line("|-boost|p1a: Snivy|atk|1"), "engine: X Attack raises Attack one stage")
+	await _play(battle, "item direhit 1")
+	check(battle.has_line("|-start|p1a: Snivy|move: Focus Energy"), "engine: Dire Hit sets the critical-hit flag (Focus Energy's)")
+	await _play(battle, "item direhit 1")
+	check(battle.rejected.has(TBw2WildEngine.REJECT_NO_EFFECT), "engine: a second Dire Hit is refused")
+	check_eq(battle.engine.battle_item_refusal(0, "direhit"), TBw2WildEngine.REJECT_NO_EFFECT, "engine: and the bag can say so first")
+	check_eq(battle.engine.battle_item_refusal(0, "xattack"), "", "engine: X Attack can still be used")
+	await _play(battle, "item guardspec 1")
+	check(battle.has_line("|-sidestart|p1: Hilda|Mist"), "engine: Guard Spec. sets up Mist on the side")
+	battle.session.forfeit("p1")
+	await _until(func() -> bool: return battle.ended)
+	await _close_battle(battle, "battle items")
+
+
 func _test_engine_experience() -> void:
 	var party: TParty = TParty.new()
 	var snivy: TPokemon = _pokemon("Snivy", 5)
@@ -472,6 +501,42 @@ func _drive_run(battle: TBw2WildBattle) -> void:
 	await _commit_when_asked(battle, "run")
 
 
+## Opens the party, a Pokémon's options and its summary (B2W2's SUMMARY) before running away.
+func _drive_summary_then_run(battle: TBw2WildBattle) -> void:
+	var asked: bool = await _until(func() -> bool:
+		return battle.scene == null or (battle.scene.request != null and battle.scene.command_menu.visible))
+	if not asked or battle.scene == null:
+		return
+	var menu: TBattlePartyMenu = battle.scene.party_menu
+	battle.scene.command_menu.party_button.pressed.emit()
+	menu.buttons[0].pressed.emit()
+	check(menu.is_showing_actions() and menu.shift_button.disabled and menu.summary_button.visible, "party: touching the active Pokémon shows its options, SHIFT says it is in battle")
+	check(menu.grid.visible and menu.heal_button.visible, "party: the team stays in view beside the options, HEAL offered")
+	menu.heal_button.pressed.emit()
+	var bag: TBattleBagMenu = battle.scene.bag_menu
+	check(bag.visible and bag.items_of(TBattleBagMenu.MEDICINE).has(&"potion"), "heal: the medicine opens")
+	bag.item_buttons[0].pressed.emit()
+	check(bag.confirm.visible and bag.asking() == "potion", "heal: asks whether to use the Potion")
+	check_eq(bag.prompt_label.text, TItems.item(&"potion").display_description(), "heal: the band describes the item")
+	bag.yes_button.pressed.emit()
+	check(bag.visible and not bag.confirm.visible, "heal: an item that would do nothing leaves the bag open")
+	check_eq(bag.prompt_label.text, tr(TBw2WildEngine.REJECT_NO_EFFECT), "heal: and says why")
+	bag.back_button.pressed.emit()
+	check(menu.visible and menu.is_showing_actions() and menu.selected() == 0, "heal: backing out returns to that Pokémon's options")
+	menu.moves_button.pressed.emit()
+	var opened: bool = await _until(func() -> bool: return TGameScreens.is_open(&"summary"), 5.0)
+	check(opened, "party: CHECK MOVES opens the summary screen")
+	if opened:
+		var summary: TSummaryScreen = TGameScreens.top() as TSummaryScreen
+		check(summary != null and summary.page_index == TBw2WildBattle.SUMMARY_MOVES_PAGE, "party: the summary opens on the moves page")
+		TGameScreens.top().close()
+		await _until(func() -> bool: return not TGameScreens.is_open(&"summary"), 5.0)
+	check(menu.visible and menu.is_showing_actions(), "party: back from the summary to the options")
+	menu.back_button.pressed.emit()
+	menu.back_button.pressed.emit()
+	battle.scene.command_menu.run_button.pressed.emit()
+
+
 func _test_field_caught() -> void:
 	var snivy: TPokemon = _pokemon("Snivy", 10)
 	var party: TParty = _new_party([snivy])
@@ -586,13 +651,66 @@ func _watch_exp(battle: TBw2WildBattle) -> void:
 func _test_field_ran() -> void:
 	var snivy: TPokemon = _pokemon("Snivy", 60)
 	_new_party([snivy])
-	var battle: TBw2WildBattle = _field_battle([_pokemon("Patrat", 2)], _drive_run, {"terrain": TBw2WildBattle.TERRAIN_WATER})
+	TBag.current().add(&"potion", 1)
+	var battle: TBw2WildBattle = _field_battle([_pokemon("Patrat", 2)], _drive_summary_then_run, {"terrain": TBw2WildBattle.TERRAIN_WATER})
 	var outcome: StringName = await _await_outcome(battle)
 	check_eq(outcome, TBw2WildBattle.RAN, "ran: got away")
 	check(TMapMusic.current() != battle.victory_music and TMapMusic.current() != TBw2WildBattle.default_music, "ran: neither the victory nor the battle music stays")
 	check(_has_text(battle.messages, "Got away safely!"), "ran: the message")
 	check(battle.environment == "water", "ran: the water environment")
 	check(not battle.session.has_thread(), "ran: thread closed")
+
+
+## HEAL from the party menu: Yes uses the Potion on the Pokémon chosen first.
+func _test_field_heal() -> void:
+	var snivy: TPokemon = _pokemon("Snivy", 60)
+	snivy.hp = 10
+	_new_party([snivy])
+	TBag.current().clear()
+	TBag.current().add(&"potion", 1)
+	var battle: TBw2WildBattle = _field_battle([_pokemon("Patrat", 2)], _drive_heal_then_run)
+	await _await_outcome(battle)
+	check(battle.session.record.inputs.has(">p1 item potion 1"), "heal: the Potion is used on the chosen Pokémon")
+	check_eq(TBag.current().count(&"potion"), 0, "heal: the Potion leaves the bag")
+
+
+## Dire Hit from the battle's bag, then again: the second is refused in the bag, which stays open.
+func _test_field_battle_item() -> void:
+	_new_party([_pokemon("Snivy", 60)])
+	TBag.current().clear()
+	TBag.current().add(&"direhit", 2)
+	var battle: TBw2WildBattle = _field_battle([_pokemon("Patrat", 2)], _drive_dire_hit_twice)
+	await _await_outcome(battle)
+	check(battle.session.record.inputs.has(">p1 item direhit 1"), "battle item: Dire Hit is used from the bag")
+	check(battle.messages.has(tr(&"BATTLE_MSG_FOCUS_ENERGY").format({"pokemon": "Snivy"})), "battle item: Dire Hit's message (%s)" % ", ".join(battle.messages))
+	check_eq(TBag.current().count(&"direhit"), 1, "battle item: one Dire Hit is spent, the refused one stays")
+
+
+func _drive_dire_hit_twice(battle: TBw2WildBattle) -> void:
+	for attempt: int in 2:
+		if not await _until(func() -> bool: return battle.scene == null or (battle.scene.request != null and battle.scene.command_menu.visible)):
+			return
+		var bag: TBattleBagMenu = battle.scene.bag_menu
+		battle.scene.command_menu.bag_button.pressed.emit()
+		bag.pocket_buttons[TBattleBagMenu.POCKETS.find(TBattleBagMenu.ITEMS)].pressed.emit()
+		bag.item_buttons[0].pressed.emit()
+		bag.yes_button.pressed.emit()
+		if attempt == 1:
+			check(bag.visible and bag.prompt_label.text == tr(TBw2WildEngine.REJECT_NO_EFFECT), "battle item: a second Dire Hit is refused and the bag stays open (%s)" % bag.prompt_label.text)
+			bag.back()
+			bag.back()
+	await _commit_when_asked(battle, "run")
+
+
+func _drive_heal_then_run(battle: TBw2WildBattle) -> void:
+	if not await _until(func() -> bool: return battle.scene == null or (battle.scene.request != null and battle.scene.command_menu.visible)):
+		return
+	battle.scene.command_menu.party_button.pressed.emit()
+	battle.scene.party_menu.buttons[0].pressed.emit()
+	battle.scene.party_menu.heal_button.pressed.emit()
+	battle.scene.bag_menu.item_buttons[0].pressed.emit()
+	battle.scene.bag_menu.yes_button.pressed.emit()
+	await _commit_when_asked(battle, "run")
 
 
 func _test_field_can_lose() -> void:
@@ -635,13 +753,13 @@ func _test_field_blackout() -> void:
 
 
 func _test_battlebacks() -> void:
-	check_eq(TBw2BattleScreen.battleback("ground", "grass", ""), PackedStringArray(["field", "grass"]), "battleback: a route shows the field with grass platforms")
-	check_eq(TBw2BattleScreen.battleback("ground", "dark_grass", ""), PackedStringArray(["forest", "grass"]), "battleback: dark grass shows the forest")
+	check_eq(TBw2BattleScreen.battleback("ground", "grass", ""), PackedStringArray(["field", "bw2_grass"]), "battleback: a route shows the field with B2W2's grass platforms")
+	check_eq(TBw2BattleScreen.battleback("ground", "dark_grass", ""), PackedStringArray(["forest", "bw2_grass"]), "battleback: dark grass shows the forest")
 	check_eq(TBw2BattleScreen.battleback("ground", "water", ""), PackedStringArray(["water", "water"]), "battleback: surfing shows the water")
 	check_eq(TBw2BattleScreen.battleback("cave", "cave", ""), PackedStringArray(["cave1", "cave1"]), "battleback: a cave")
 	check_eq(TBw2BattleScreen.battleback("cave", "water", ""), PackedStringArray(["cave1", "cave1_water"]), "battleback: water in a cave")
 	check_eq(TBw2BattleScreen.battleback("indoor", "grass", ""), PackedStringArray(["indoor1", "indoor1"]), "battleback: indoors")
 	check_eq(TBw2BattleScreen.battleback("snow", "grass", ""), PackedStringArray(["snow", "snow"]), "battleback: a map's own set")
-	check_eq(TBw2BattleScreen.battleback("ground", "grass", "night"), PackedStringArray(["field_night", "grass_night"]), "battleback: the night versions")
+	check_eq(TBw2BattleScreen.battleback("ground", "grass", "night"), PackedStringArray(["field_night", "bw2_grass"]), "battleback: the night backdrop (B2W2's platforms have one version)")
 	check_eq(TBw2BattleScreen.battleback("cave", "cave", "night"), PackedStringArray(["cave1", "cave1"]), "battleback: no night version keeps the day one")
 	check(TBw2WildBattle.is_evening(0, 18) and not TBw2WildBattle.is_evening(0, 20) and not TBw2WildBattle.is_evening(0, 12), "evening: from 17 to 20 in spring")

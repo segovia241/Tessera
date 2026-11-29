@@ -21,6 +21,14 @@ const FIELD_BERRY: int = 8
 const TAG_BERRY: String = "berry"
 const TAG_MACHINE: String = "machine"
 const TAG_BALL: String = "ball"
+## Items used on the Pokémon in battle (`BagItemRaiseStat`, `BagItemDireHit`, `BagItemGuardSpec`):
+## X items, Dire Hit, Guard Spec.
+const TAG_BATTLE_ITEM: String = "battle_item"
+## The X items' parameters and the stage each raises.
+const BATTLE_STAGES: Dictionary[String, String] = {"attack_stages": "atk", "defense_stages": "def",
+	"sp_attack_stages": "spa", "sp_defense_stages": "spd", "speed_stages": "spe", "accuracy_stages": "accuracy"}
+const BATTLE_CRIT: String = "crit_stages"
+const BATTLE_GUARD: String = "guard_spec"
 
 static var _data: Dictionary = {}
 static var _loaded: bool = false
@@ -83,6 +91,14 @@ static func icon_path(id: String) -> String:
 
 
 ## Whether the module can carry out everything a medicine's effects say.
+## Whether `effects` are those of an item used on the Pokémon in battle (`TAG_BATTLE_ITEM`).
+static func is_battle_item(effects: Dictionary) -> bool:
+	for key: String in BATTLE_STAGES:
+		if int(effects.get(key, 0)) > 0:
+			return true
+	return int(effects.get(BATTLE_CRIT, 0)) > 0 or bool(effects.get(BATTLE_GUARD, false))
+
+
 static func is_supported_medicine(effects: Dictionary) -> bool:
 	if effects.is_empty():
 		return false
@@ -125,6 +141,9 @@ static func _fill(item: TItem, entry: Dictionary) -> void:
 	if (field == FIELD_MEDICINE or field == FIELD_BERRY) and effects is Dictionary and is_supported_medicine(effects as Dictionary):
 		item.field_effect = EFFECT_MEDICINE
 		item.effect_params = (effects as Dictionary).duplicate()
+	elif field == 0 and effects is Dictionary and is_battle_item(effects as Dictionary):
+		item.effect_params = (effects as Dictionary).duplicate()
+		item.tags.append(TAG_BATTLE_ITEM)
 	elif field != 0:
 		item.field_effect = StringName(EFFECT_PREFIX + str(field))
 		if effects is Dictionary:

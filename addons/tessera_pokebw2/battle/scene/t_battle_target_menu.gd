@@ -27,6 +27,7 @@ const ANYONE: String = "anyone"
 @export var status_icons: TPartyTextureSet
 
 var _provider: TBattleSpriteProvider = null
+var _order: Array[Button] = []
 var _move_type: String = ""
 var _move_category: String = ""
 
@@ -50,6 +51,10 @@ func _ready() -> void:
 			button.focus_exited.connect(cursor.hide)
 	if back_button != null:
 		back_button.pressed.connect(back_pressed.emit)
+	if not near_buttons.is_empty():
+		for child: Node in near_buttons[0].get_parent().get_children():
+			if child is Button:
+				_order.append(child as Button)
 
 
 func open(state: TBattleState, foe_side: String, per_side: int, user_index: int, target_type: String,
@@ -61,6 +66,7 @@ func open(state: TBattleState, foe_side: String, per_side: int, user_index: int,
 	_move_category = move_category.to_lower()
 	_fill(far_buttons, state, foe_side, per_side, false, user_index, target_type)
 	_fill(near_buttons, state, state.viewer, per_side, true, user_index, target_type)
+	_arrange(per_side)
 	var first: Button = _first_enabled(far_buttons)
 	if first == null:
 		first = _first_enabled(near_buttons)
@@ -70,6 +76,22 @@ func open(state: TBattleState, foe_side: String, per_side: int, user_index: int,
 
 func close() -> void:
 	visible = false
+
+
+## With one Pokémon a side the two cards share a row, the player's on the left; with more, the
+## cards keep the scene's order (the foes above, the player's below).
+func _arrange(per_side: int) -> void:
+	if _order.is_empty() or near_buttons.is_empty():
+		return
+	var holder: Node = near_buttons[0].get_parent()
+	var cards: Array[Button] = []
+	if per_side == 1:
+		cards.append(near_buttons[0])
+	for button: Button in _order:
+		if not cards.has(button):
+			cards.append(button)
+	for i: int in cards.size():
+		holder.move_child(cards[i], i)
 
 
 ## Says what is being chosen (a translation key or the text itself).

@@ -326,8 +326,11 @@ func play(event: TBattleEvent) -> void:
 			await say(known)
 		"-sidestart", "-sideend":
 			var own: bool = state.is_own(event.arg(0).substr(0, 2))
+			var side_effect: String = TBattleState.effect_name(event.arg(1))
 			var key: String = ("BATTLE_MSG_SIDE_START_" if event.type == "-sidestart" else "BATTLE_MSG_SIDE_END_") + ("OWN" if own else "FOE")
-			await say(_text(StringName(key), {"effect": TBattleState.effect_name(event.arg(1))}))
+			if side_effect == "Mist" and event.type == "-sidestart":
+				key = "BATTLE_MSG_MIST_OWN" if own else "BATTLE_MSG_MIST_FOE"
+			await say(_text(StringName(key), {"effect": side_effect}))
 		"-start", "-end":
 			await _play_volatile(event)
 		"-activate", "-singleturn":
@@ -932,6 +935,9 @@ func _play_volatile(event: TBattleEvent) -> void:
 				await say(_text(&"BATTLE_MSG_CONFUSED" if start else &"BATTLE_MSG_CONFUSION_END", {"pokemon": shown_name}))
 		"Substitute":
 			await say(_text(&"BATTLE_MSG_SUBSTITUTE" if start else &"BATTLE_MSG_SUBSTITUTE_END", {"pokemon": shown_name}))
+		"Focus Energy":
+			if start:
+				await say(_text(&"BATTLE_MSG_FOCUS_ENERGY", {"pokemon": shown_name}))
 
 
 ## Dynamax grows the Pokémon; Gigantamax (`-start|...|Dynamax|Gmax`, Showdown sends no

@@ -16,12 +16,20 @@ modulate_color = Color(0.5, 0.5, 0.5, 0.5)
 [sub_resource type="StyleBoxTexture" id="health_on"]
 texture = ExtResource("bag_health")
 
+[sub_resource type="StyleBoxTexture" id="health_idle"]
+texture = ExtResource("bag_health")
+modulate_color = Color(0.78, 0.78, 0.78, 1)
+
 [sub_resource type="StyleBoxTexture" id="pokeball_off"]
 texture = ExtResource("bag_pokeball")
 modulate_color = Color(0.5, 0.5, 0.5, 0.5)
 
 [sub_resource type="StyleBoxTexture" id="pokeball_on"]
 texture = ExtResource("bag_pokeball")
+
+[sub_resource type="StyleBoxTexture" id="pokeball_idle"]
+texture = ExtResource("bag_pokeball")
+modulate_color = Color(0.78, 0.78, 0.78, 1)
 
 [sub_resource type="StyleBoxTexture" id="status_off"]
 texture = ExtResource("bag_status")
@@ -30,13 +38,22 @@ modulate_color = Color(0.5, 0.5, 0.5, 0.5)
 [sub_resource type="StyleBoxTexture" id="status_on"]
 texture = ExtResource("bag_status")
 
+[sub_resource type="StyleBoxTexture" id="status_idle"]
+texture = ExtResource("bag_status")
+modulate_color = Color(0.78, 0.78, 0.78, 1)
+
 [sub_resource type="StyleBoxTexture" id="battle_off"]
 texture = ExtResource("bag_battle")
 modulate_color = Color(0.5, 0.5, 0.5, 0.5)
 
 [sub_resource type="StyleBoxTexture" id="battle_on"]
 texture = ExtResource("bag_battle")
-[node name="BagMenu" type="Control" node_paths=PackedStringArray("pocket_buttons", "item_buttons", "pockets_view", "items_view", "prompt_label", "page_label", "back_button", "previous_button", "next_button")]
+
+[sub_resource type="StyleBoxTexture" id="battle_idle"]
+texture = ExtResource("bag_battle")
+modulate_color = Color(0.78, 0.78, 0.78, 1)
+
+[node name="BagMenu" type="Control" node_paths=PackedStringArray("pocket_buttons", "item_buttons", "pockets_view", "items_view", "prompt_label", "page_label", "back_button", "previous_button", "next_button", "confirm", "confirm_label", "yes_button", "no_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -56,6 +73,10 @@ previous_button = NodePath("Stage/Previous")
 next_button = NodePath("Stage/Next")
 arrow_texture = ExtResource("3_arrow")
 arrow_off_texture = ExtResource("4_arrow_off")
+confirm = NodePath("Confirm")
+confirm_label = NodePath("Confirm/Question")
+yes_button = NodePath("Confirm/Yes")
+no_button = NodePath("Confirm/No")
 
 [node name="Stage" type="Control" parent="."]
 layout_mode = 0
@@ -82,7 +103,7 @@ columns = 2
 [node name="Pocket1" type="Button" parent="Stage/Pockets"]
 custom_minimum_size = Vector2(128, 56)
 layout_mode = 2
-theme_override_styles/normal = SubResource("health_off")
+theme_override_styles/normal = SubResource("health_idle")
 theme_override_styles/hover = SubResource("health_on")
 theme_override_styles/focus = SubResource("health_on")
 theme_override_styles/pressed = SubResource("health_on")
@@ -108,7 +129,7 @@ vertical_alignment = 1
 [node name="Pocket2" type="Button" parent="Stage/Pockets"]
 custom_minimum_size = Vector2(128, 56)
 layout_mode = 2
-theme_override_styles/normal = SubResource("pokeball_off")
+theme_override_styles/normal = SubResource("pokeball_idle")
 theme_override_styles/hover = SubResource("pokeball_on")
 theme_override_styles/focus = SubResource("pokeball_on")
 theme_override_styles/pressed = SubResource("pokeball_on")
@@ -134,7 +155,7 @@ vertical_alignment = 1
 [node name="Pocket3" type="Button" parent="Stage/Pockets"]
 custom_minimum_size = Vector2(128, 56)
 layout_mode = 2
-theme_override_styles/normal = SubResource("status_off")
+theme_override_styles/normal = SubResource("status_idle")
 theme_override_styles/hover = SubResource("status_on")
 theme_override_styles/focus = SubResource("status_on")
 theme_override_styles/pressed = SubResource("status_on")
@@ -160,7 +181,7 @@ vertical_alignment = 1
 [node name="Pocket4" type="Button" parent="Stage/Pockets"]
 custom_minimum_size = Vector2(128, 56)
 layout_mode = 2
-theme_override_styles/normal = SubResource("battle_off")
+theme_override_styles/normal = SubResource("battle_idle")
 theme_override_styles/hover = SubResource("battle_on")
 theme_override_styles/focus = SubResource("battle_on")
 theme_override_styles/pressed = SubResource("battle_on")
@@ -382,25 +403,26 @@ flip_h = false
 
 [node name="Info" type="Panel" parent="Stage"]
 layout_mode = 0
-offset_top = 138.0
+offset_top = 128.0
 offset_right = 320.0
 offset_bottom = 180.0
 theme_type_variation = &"BattlePbsBand"
 
 [node name="Prompt" type="Label" parent="Stage/Info"]
 layout_mode = 0
-offset_left = 24.0
-offset_top = 12.0
-offset_right = 202.0
-offset_bottom = 30.0
+offset_left = 12.0
+offset_top = 3.0
+offset_right = 250.0
+offset_bottom = 49.0
 theme_type_variation = &"BattleBoxName"
 text = "BATTLE_BAG_CHOOSE"
 vertical_alignment = 1
+autowrap_mode = 3
 clip_text = true
 
 [node name="Page" type="Label" parent="Stage/Info"]
 layout_mode = 0
-offset_left = 180.0
+offset_left = 240.0
 offset_top = 3.0
 offset_right = 310.0
 offset_bottom = 17.0
@@ -412,8 +434,43 @@ vertical_alignment = 1
 [node name="Back" type="Button" parent="Stage/Info"]
 layout_mode = 0
 offset_left = 264.0
-offset_top = 19.0
+offset_top = 26.0
 offset_right = 308.0
-offset_bottom = 37.0
+offset_bottom = 44.0
 theme_type_variation = &"BattlePbsPill"
 text = "BATTLE_BACK"
+
+[node name="Confirm" type="VBoxContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -110.0
+offset_top = -210.0
+offset_right = -16.0
+offset_bottom = -110.0
+grow_horizontal = 0
+grow_vertical = 0
+alignment = 2
+theme_override_constants/separation = 4
+
+[node name="Question" type="Label" parent="Confirm"]
+layout_mode = 2
+theme_type_variation = &"BattlePbsOptionText"
+text = "BATTLE_BAG_USE_ASK"
+horizontal_alignment = 1
+
+[node name="Yes" type="Button" parent="Confirm"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 32)
+theme_type_variation = &"BattlePbsOption"
+text = "BATTLE_YES"
+
+[node name="No" type="Button" parent="Confirm"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 32)
+theme_type_variation = &"BattlePbsOption"
+text = "BATTLE_NO"

@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/battle/scene/party_button.tscn" id="2_party_butt"]
 [ext_resource type="Theme" path="res://addons/tessera_pokebw2/battle/scene/battle_theme.tres" id="3_battle_the"]
 
-[node name="PartyMenu" type="Control" node_paths=PackedStringArray("buttons", "back_button", "title_label")]
+[node name="PartyMenu" type="Control" node_paths=PackedStringArray("buttons", "back_button", "title_label", "grid", "actions", "shift_button", "summary_button", "moves_button", "heal_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,6 +16,12 @@ script = ExtResource("1_t_battle_p")
 buttons = [NodePath("Stage/Grid/Member1"), NodePath("Stage/Grid/Member2"), NodePath("Stage/Grid/Member3"), NodePath("Stage/Grid/Member4"), NodePath("Stage/Grid/Member5"), NodePath("Stage/Grid/Member6")]
 back_button = NodePath("Stage/Info/Back")
 title_label = NodePath("Stage/Info/Title")
+grid = NodePath("Stage/Grid")
+actions = NodePath("Actions")
+shift_button = NodePath("Actions/Shift")
+summary_button = NodePath("Actions/Summary")
+moves_button = NodePath("Actions/Moves")
+heal_button = NodePath("Actions/Heal")
 
 [node name="Stage" type="Control" parent="."]
 layout_mode = 0
@@ -81,3 +87,44 @@ offset_right = 308.0
 offset_bottom = 27.0
 theme_type_variation = &"BattlePbsPill"
 text = "BATTLE_BACK"
+
+[node name="Actions" type="VBoxContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -110.0
+offset_top = -192.0
+offset_right = -16.0
+offset_bottom = -76.0
+grow_horizontal = 0
+grow_vertical = 0
+alignment = 2
+theme_override_constants/separation = 4
+
+[node name="Heal" type="Button" parent="Actions"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 32)
+theme_type_variation = &"BattlePbsOption"
+text = "BATTLE_PARTY_HEAL"
+
+[node name="Shift" type="Button" parent="Actions"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 32)
+theme_type_variation = &"BattlePbsOption"
+text = "BATTLE_PARTY_SHIFT"
+
+[node name="Summary" type="Button" parent="Actions"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 32)
+theme_type_variation = &"BattlePbsOption"
+text = "BATTLE_PARTY_SUMMARY"
+
+[node name="Moves" type="Button" parent="Actions"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 32)
+theme_type_variation = &"BattlePbsOption"
+text = "BATTLE_PARTY_MOVES"

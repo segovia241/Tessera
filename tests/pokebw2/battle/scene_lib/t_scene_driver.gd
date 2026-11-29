@@ -43,11 +43,13 @@ func perform(expected: String) -> void:
 				if scene.command_menu.visible:
 					scene.command_menu.party_button.pressed.emit()
 				scene.party_menu.buttons[int(tokens[1]) - 1].pressed.emit()
+				if scene.party_menu.is_showing_actions():
+					scene.party_menu.shift_button.pressed.emit()
 			"move":
 				_move(int(tokens[1]), tokens.slice(2))
 			_:
 				if scene.party_menu.visible:
-					_press_first(scene.party_menu.buttons)
+					_press_first_switchable()
 				else:
 					_move(0, PackedStringArray())
 
@@ -88,6 +90,16 @@ func _press_first(buttons: Array) -> void:
 		var base: BaseButton = button as BaseButton
 		if base.visible and not base.disabled:
 			base.pressed.emit()
+			return
+
+
+func _press_first_switchable() -> void:
+	var menu: TBattlePartyMenu = scene.party_menu
+	for i: int in menu.buttons.size():
+		if menu.buttons[i].visible and not menu.buttons[i].disabled and (menu.can_switch(i) or menu.mode == TBattlePartyMenu.Mode.PICK or menu.mode == TBattlePartyMenu.Mode.PREVIEW):
+			menu.buttons[i].pressed.emit()
+			if menu.is_showing_actions():
+				menu.shift_button.pressed.emit()
 			return
 
 

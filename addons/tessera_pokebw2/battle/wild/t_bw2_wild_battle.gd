@@ -43,6 +43,10 @@ const TERRAIN_CAVE: StringName = &"cave"
 const SCREEN_ID: StringName = &"battle"
 const BAG_SCREEN: StringName = &"bag"
 const PARTY_SCREEN: StringName = &"party"
+const SUMMARY_SCREEN: StringName = &"summary"
+## The summary screen's pages SUMMARY and CHECK MOVES open on.
+const SUMMARY_STATS_PAGE: int = 1
+const SUMMARY_MOVES_PAGE: int = 2
 const BAG_POCKETS: PackedStringArray = ["items", "medicine", "berries"]
 const FINAL_CHOICES: PackedStringArray = ["run", "ball ", "item "]
 ## The money lost by badge count (`LOST_MONEY_MULTIPLIERS`, btl_calc.c), times 4 and the highest level.
@@ -349,6 +353,8 @@ func _prepare_scene() -> void:
 	}
 	scene.bag_requested.connect(_on_bag)
 	scene.run_requested.connect(_on_run)
+	scene.summary_requested.connect(_on_summary)
+	scene.heal_requested.connect(_on_heal)
 
 
 func _text(key: StringName, values: Dictionary = {}) -> String:
@@ -577,10 +583,49 @@ func _on_run(slot: int) -> void:
 
 ## Bag: the bag screen in choose mode; a Ball is thrown, a medicine asks for a Pokémon, anything
 ## else cannot be used now.
+## The summary screen over the battle, on the party member the battle's `ident` names, as the
+## battle has it now; the party menu stays open behind it.
+func _on_summary(ident: String, moves: bool) -> void:
+	var position: int = _team_position(ident)
+	if position < 0 or screen == null:
+		return
+	_sync_party()
+	var focused: Control = _tree.root.gui_get_focus_owner()
+	var summary: TGameScreen = screen.open(SUMMARY_SCREEN, {"party": TParty.current(), "index": built.indices[position],
+		"page": SUMMARY_MOVES_PAGE if moves else SUMMARY_STATS_PAGE})
+	if summary == null:
+		return
+	await summary.closed
+	if focused != null and is_instance_valid(focused) and focused.is_visible_in_tree():
+		focused.grab_focus()
+
+
+## HEAL from the party menu: the medicine pocket for that Pokémon; an item that would do nothing
+## says so and the bag stays open. Backing out returns to its options.
+func _on_heal(ident: String, team_position: int) -> void:
+	var position: int = _team_position(ident)
+	if position < 0 or scene.bag_menu == null:
+		return
+	_sync_party()
+	var party_index: int = built.indices[position]
+	var pokemon: TPokemon = TParty.current().at(party_index)
+	var validate: Callable = func(asked: String) -> String:
+		var item: TItem = TItems.item(StringName(asked))
+		if item == null or item.field_effect != TBw2Items.EFFECT_MEDICINE:
+			return String(TBw2WildEngine.REJECT_NO_EFFECT)
+		return medicine_reason(pokemon, party_index, item)
+	var item_id: String = await scene.choose_bag_item(TBattleBagMenu.POCKETS.find(TBattleBagMenu.MEDICINE), validate)
+	if item_id.is_empty():
+		scene.reopen_party_options(team_position)
+		return
+	TBag.current().remove(StringName(item_id))
+	scene.commit_action("%s %s %d" % [TBw2WildEngine.ITEM_CHOICE, item_id, position + 1])
+
+
 func _on_bag(_slot: int) -> void:
 	var chosen: Variant = null
 	if scene.bag_menu != null:
-		var picked: String = await scene.choose_bag_item()
+		var picked: String = await scene.choose_bag_item(-1, bag_refusal)
 		if not picked.is_empty():
 			chosen = picked
 	else:
@@ -614,6 +659,13 @@ func use_item(item_id: String) -> String:
 			return ""
 		bag.remove(StringName(item_id))
 		return "%s %s" % [TBw2WildEngine.BALL_CHOICE, item_id]
+	if item.has_tag(TBw2Items.TAG_BATTLE_ITEM):
+		var refusal: String = engine.battle_item_refusal(scene.current_slot(), item_id)
+		if not refusal.is_empty():
+			await _say(StringName(refusal))
+			return ""
+		bag.remove(StringName(item_id))
+		return "%s %s %d" % [TBw2WildEngine.ITEM_CHOICE, item_id, scene.current_slot() + 1]
 	if item.field_effect == TBw2Items.EFFECT_MEDICINE:
 		var position: int = await _choose_member(item)
 		if position < 0:
@@ -622,6 +674,21 @@ func use_item(item_id: String) -> String:
 		return "%s %s %d" % [TBw2WildEngine.ITEM_CHOICE, item_id, position + 1]
 	await _say(&"BW2_BATTLE_BAG_NOT_NOW")
 	return ""
+
+
+## Why `item_id` cannot be used from the battle's bag now (a translation key), or "": the bag shows
+## it and stays open. Medicine is checked once its Pokémon is chosen.
+func bag_refusal(item_id: String) -> String:
+	var item: TItem = TItems.item(StringName(item_id))
+	if item == null:
+		return String(TBw2WildEngine.REJECT_NO_EFFECT)
+	if item.tags.has(TBw2Items.TAG_BALL):
+		return String(ball_refusal())
+	if item.has_tag(TBw2Items.TAG_BATTLE_ITEM):
+		return engine.battle_item_refusal(scene.current_slot(), item_id)
+	if item.field_effect == TBw2Items.EFFECT_MEDICINE:
+		return ""
+	return "BW2_BATTLE_BAG_NOT_NOW"
 
 
 ## Why a Ball cannot be thrown now (`BtlvCore_StartItemSelect`, `BBagMain_CheckUse`), or &"".

@@ -1,9 +1,12 @@
 class_name TBattleBagMenu
 extends Control
 ## The bag inside a battle: first its four pockets (medicine, Poké Balls, berries, other items), then
-## the chosen pocket's items a page at a time. `finished` gives the chosen item's id, or "" when the
-## player backs out. A pocket button says its name in its child Label `Name`; an item button shows
-## the item in its children `Icon` (TextureRect), `Name` and `Count` (Labels).
+## the chosen pocket's items a page at a time. The item in focus says what it does in the band;
+## choosing one asks whether to use it (`confirm`, with Yes / No). `finished` gives the item's id,
+## or "" when the player backs out. `open` can go straight to one pocket (backing out of it leaves
+## the bag) and take a `validate` that gives why an item cannot be used ("" when it can): the reason
+## shows in the band and the bag stays open. A pocket button says its name in its child Label
+## `Name`; an item button shows the item in its children `Icon` (TextureRect), `Name` and `Count`.
 
 signal finished(item_id: String)
 
@@ -27,11 +30,20 @@ const BALL_TAG: String = "ball"
 ## The page arrows' picture (their child TextureRect `Icon`) with more pages and with only one.
 @export var arrow_texture: Texture2D
 @export var arrow_off_texture: Texture2D
+## The question after choosing an item: `confirm_label` asks, `yes_button` uses it, `no_button`
+## goes back to the items.
+@export var confirm: Control
+@export var confirm_label: Label
+@export var yes_button: Button
+@export var no_button: Button
 
 var _bag: TBag = null
 var _items: Array[StringName] = []
 var _page: int = 0
 var _pocket: int = -1
+var _only_pocket: bool = false
+var _validate: Callable = Callable()
+var _asking: int = -1
 
 
 func _ready() -> void:
@@ -44,6 +56,14 @@ func _ready() -> void:
 			label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	for i: int in item_buttons.size():
 		item_buttons[i].pressed.connect(_choose.bind(i))
+		item_buttons[i].focus_entered.connect(_describe_item.bind(i))
+		item_buttons[i].mouse_entered.connect(_describe_item.bind(i))
+	if yes_button != null:
+		yes_button.pressed.connect(_on_yes)
+	if no_button != null:
+		no_button.pressed.connect(_on_no)
+	if confirm != null:
+		confirm.visible = false
 	for label: Label in [prompt_label, page_label]:
 		if label != null:
 			label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
@@ -55,10 +75,23 @@ func _ready() -> void:
 		next_button.pressed.connect(_turn_page.bind(1))
 
 
-func open(bag: TBag) -> void:
+## Opens on the pockets, or on `pocket` (an index of `POCKETS`) alone.
+func open(bag: TBag, pocket: int = -1, validate: Callable = Callable()) -> void:
 	_bag = bag
+	_validate = validate
+	_only_pocket = pocket >= 0
+	_end_question()
 	visible = true
-	_show_pockets(0)
+	if _only_pocket:
+		_open_pocket(pocket)
+	else:
+		_show_pockets(0)
+
+
+## The item being asked about (Yes / No), or "".
+func asking() -> String:
+	var at: int = _page * item_buttons.size() + _asking
+	return String(_items[at]) if _asking >= 0 and at < _items.size() else ""
 
 
 func close() -> void:
@@ -67,7 +100,10 @@ func close() -> void:
 
 ## Goes from the items back to the pockets, or leaves the bag.
 func back() -> void:
-	if _pocket >= 0:
+	if _asking >= 0:
+		_on_no()
+		return
+	if _pocket >= 0 and not _only_pocket:
 		_show_pockets(_pocket)
 		return
 	finished.emit("")
@@ -156,6 +192,7 @@ func _show_page() -> void:
 			count_label.text = tr(&"BATTLE_BAG_COUNT").format({"count": _bag.count(_items[at])})
 		if first == null:
 			first = button
+	_end_question()
 	var pages: int = page_count()
 	for arrow: Button in [previous_button, next_button]:
 		if arrow != null:
@@ -170,11 +207,98 @@ func _show_page() -> void:
 		prompt_label.text = tr(&"BATTLE_BAG_CHOOSE") if not _items.is_empty() else tr(&"BATTLE_BAG_EMPTY")
 	if first != null:
 		first.grab_focus()
+		_describe_item(item_buttons.find(first))
 	elif back_button != null:
 		back_button.grab_focus()
 
 
-func _choose(index: int) -> void:
+func _item_at(index: int) -> TItem:
 	var at: int = _page * item_buttons.size() + index
-	if at < _items.size():
-		finished.emit(String(_items[at]))
+	return TItems.item(_items[at]) if index >= 0 and at < _items.size() else null
+
+
+## What the item in focus does, in the band.
+func _describe_item(index: int) -> void:
+	if _asking >= 0 or prompt_label == null:
+		return
+	var item: TItem = _item_at(index)
+	if item != null:
+		prompt_label.text = item.display_description()
+
+
+## Asks whether to use the chosen item.
+func _choose(index: int) -> void:
+	var item: TItem = _item_at(index)
+	if item == null:
+		return
+	if confirm == null:
+		_use(index)
+		return
+	_asking = index
+	_describe_item_text(item)
+	confirm_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	confirm_label.text = tr(&"BATTLE_BAG_USE_ASK")
+	confirm.visible = true
+	_show_paging(false)
+	for button: Button in item_buttons:
+		button.focus_mode = Control.FOCUS_NONE
+	TBattleFocus.hold(item_buttons[index], true)
+	yes_button.grab_focus()
+
+
+func _describe_item_text(item: TItem) -> void:
+	if prompt_label != null:
+		prompt_label.text = item.display_description()
+
+
+func _on_yes() -> void:
+	var index: int = _asking
+	_end_question()
+	_use(index)
+
+
+func _on_no() -> void:
+	var index: int = _asking
+	_end_question()
+	if index >= 0 and index < item_buttons.size():
+		item_buttons[index].grab_focus()
+		_describe_item(index)
+
+
+## Back and the page arrows give way to Yes / No while it asks.
+func _show_paging(on: bool) -> void:
+	if back_button != null:
+		back_button.visible = on
+	for arrow: Button in [previous_button, next_button]:
+		if arrow != null:
+			arrow.visible = on and _pocket >= 0
+
+
+func _end_question() -> void:
+	var was_asking: bool = _asking >= 0
+	_asking = -1
+	if confirm != null:
+		confirm.visible = false
+	if was_asking:
+		_show_paging(true)
+	for button: Button in item_buttons:
+		button.focus_mode = Control.FOCUS_ALL
+		TBattleFocus.hold(button, false)
+
+
+
+## Uses the item, unless `validate` gives a reason: then the reason shows and the bag stays.
+func _use(index: int) -> void:
+	var at: int = _page * item_buttons.size() + index
+	if at >= _items.size():
+		return
+	var id: String = String(_items[at])
+	if _validate.is_valid():
+		var reason: String = _validate.call(id)
+		if not reason.is_empty():
+			if index < item_buttons.size():
+				item_buttons[index].grab_focus()
+			if prompt_label != null:
+				prompt_label.text = tr(reason)
+			return
+	finished.emit(id)

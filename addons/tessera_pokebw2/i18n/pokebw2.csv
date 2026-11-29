@@ -19,6 +19,16 @@ BATTLE_CHOOSE_FORCED,Choose a Pokémon to send out,Elige qué Pokémon sacar
 BATTLE_CHOOSE_LEAD,Choose your lead Pokémon,Elige con qué Pokémon empezar
 BATTLE_PARTY_ACTIVE,In battle,En combate
 BATTLE_PARTY_CHOSEN,Chosen,Elegido
+BATTLE_PARTY_SHIFT,Shift,Cambiar
+BATTLE_PARTY_SUMMARY,Summary,Datos
+BATTLE_PARTY_MOVES,Moves,Movimientos
+BATTLE_PARTY_HEAL,Heal,Curar
+BATTLE_BAG_USE_ASK,Use?,¿Usar?
+BATTLE_YES,Yes,Sí
+BATTLE_NO,No,No
+BATTLE_PARTY_CANNOT_BATTLE,CANNOT BATTLE,NO PUEDE LUCHAR
+BATTLE_PARTY_TRAPPED,CANNOT ESCAPE,NO PUEDE HUIR
+BATTLE_STAT_HP,HP,PS
 BATTLE_REJECTED,That choice is not allowed: {reason},Esa elección no es válida: {reason}
 BATTLE_MECH_MEGA,Mega Evolve,Megaevolucionar
 BATTLE_MECH_MEGA_X,Mega Evolve X,Megaevolucionar X
@@ -129,6 +139,9 @@ BATTLE_MSG_EFFECT_START,{effect} took effect!,¡{effect} surtió efecto!
 BATTLE_MSG_EFFECT_END,{effect} wore off.,{effect} dejó de tener efecto.
 BATTLE_MSG_SIDE_START_OWN,{effect} took effect on your team!,¡{effect} afecta a tu equipo!
 BATTLE_MSG_SIDE_START_FOE,{effect} took effect on the opposing team!,¡{effect} afecta al equipo rival!
+BATTLE_MSG_MIST_OWN,Your team became shrouded in mist!,¡Tu equipo se ha cubierto de neblina!
+BATTLE_MSG_MIST_FOE,The opposing team became shrouded in mist!,¡El equipo rival se ha cubierto de neblina!
+BATTLE_MSG_FOCUS_ENERGY,{pokemon} is getting pumped!,¡{pokemon} se está preparando para luchar!
 BATTLE_MSG_SIDE_END_OWN,{effect} wore off for your team.,{effect} dejó de afectar a tu equipo.
 BATTLE_MSG_SIDE_END_FOE,{effect} wore off for the opposing team.,{effect} dejó de afectar al equipo rival.
 BATTLE_MSG_PROTECT,{pokemon} protected itself!,¡{pokemon} se protegió!
