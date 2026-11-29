@@ -62,7 +62,7 @@ extends Resource
 
 @export_group("Speed")
 ## Frames waited after each letter, by text speed option (slow, medium, fast); a negative number
-## prints that many letters each frame instead, as pokebw2's text speeds do. The instant speed
+## prints that many letters each frame instead, as Black 2 / White 2's text speeds do. The instant speed
 ## prints everything up to the next wait at once whatever this says.
 @export var char_frames: PackedInt32Array = PackedInt32Array([8, 4, 1])
 ## Texture pixels a line scrolls per frame, by text speed option.

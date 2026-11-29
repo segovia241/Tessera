@@ -32,6 +32,28 @@ python3 tools/pokebw2/import_move_animations.py bw2|sky --all | --list
   one. They are skipped even when named or with `--all`; import them from `sky`.
 - A sound is rendered up to 20 s (`SOUND_SECONDS`): looping effects never end by themselves.
 - Run Godot's import afterwards (new images and sounds).
+
+### The animation library (outside Tessera)
+
+Every animation of both sources is exported once to a library beside the project
+(`../TesseraAnimations`), so moves are installed from there without the sources:
+
+```
+python3 tools/pokebw2/import_move_animations.py bw2 --all --out ../TesseraAnimations/pokebw2
+python3 tools/pokebw2/import_move_animations.py sky --all --out ../TesseraAnimations/essentials
+
+python3 tools/pokebw2/install_move_animations.py pokebw2 flamethrower thunderbolt
+python3 tools/pokebw2/install_move_animations.py essentials ember        # with ember_opp
+python3 tools/pokebw2/install_move_animations.py pokebw2|essentials --all | --list | --installed
+```
+
+- `--out DIR` writes into DIR as if it were the project's root, so each library folder mirrors
+  `addons/tessera_pokebw2/...` and its scenes keep their `res://` paths.
+- Installing copies the scene and what it uses: the files its `res://` paths name and, for B2W2,
+  the particle sets its `emit*` calls play. Files already in the project are kept (edits survive);
+  `--force` replaces the scene only.
+- The same name in both folders is the same move: install it from one of them (B2W2's is the
+  default in battles; see `ember_sky` below).
 - Imported so far: `flamethrower` and `ember` (B2W2). Essentials' Ember is kept as
   `sky/moves/ember_sky.tscn`, a name no move has, so battles play B2W2's; rename it to `ember.tscn`
   to play it instead. (`sky --all` would write `ember.tscn` again.)

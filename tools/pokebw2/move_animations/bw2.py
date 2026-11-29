@@ -269,6 +269,8 @@ class Importer:
                 tracks["background"].call(at(), "bg_wave", a[0], a[1] / FX, a[2], a[3], a[4], a[5])
             elif op == "ParticleDelete":
                 tracks["particles"].call(at(), "particle_delete", a[0])
+            elif op == "PlaySE" and str(a[0]) == "0":
+                pass  # sequence 0: no sound
             elif op == "PlaySE":
                 sound = str(a[0]).removeprefix("SEQ_SE_").lower()
                 self.sounds_used.add(sound)
@@ -377,6 +379,9 @@ class Importer:
         nds_sseq.run_tracks = run_tracks_capped
         try:
             for sound in missing:
+                if not (self.pokebw2 / "res/sound/sequences/se" / sound / "data.json").is_file():
+                    print("no B2W2 sound %s" % sound)
+                    continue
                 nds_sseq.render(str(self.pokebw2 / "res/sound"), sound, str(effects / "sfx" / (sound + ".ogg")), "se", one_shot=True)
         finally:
             nds_sseq.run_tracks = run_tracks

@@ -13,7 +13,9 @@ Moves listed in tools/pokebw2/move_animations/bw2_excluded.txt are never importe
 effects that do not suit the 2D stage, like Surf): import those from sky.
 
 Options: --force rewrites scenes that already exist (they are kept by default: they may have been
-edited); --pokebw2 DIR, --noom DIR and --sky DIR set the sources.
+edited); --pokebw2 DIR, --noom DIR and --sky DIR set the sources; --out DIR writes into DIR as if
+it were the project's root (DIR/addons/tessera_pokebw2/...), to fill the animation library
+outside Tessera (tools/pokebw2/install_move_animations.py installs from there).
 
 Scenes go to addons/tessera_pokebw2/battle/animations/{bw2,sky}/moves/<id>.tscn; see
 docs/dev/pokebw2/MOVE_ANIMATIONS.md.
@@ -39,11 +41,13 @@ def main() -> None:
     parser.add_argument("--pokebw2", type=Path, default=ROOT.parent / "pokebw2")
     parser.add_argument("--noom", type=Path, default=ROOT.parent / "NoomEngine")
     parser.add_argument("--sky", type=Path, default=ROOT.parent / "LA BASE DE SKY")
+    parser.add_argument("--out", type=Path, default=None)
     args = parser.parse_args()
+    out = OUT if args.out is None else args.out.resolve() / OUT.relative_to(ROOT)
     written = 0
     kept = 0
     if args.source == "bw2":
-        importer = bw2.Importer(args.pokebw2, args.noom, OUT, args.force)
+        importer = bw2.Importer(args.pokebw2, args.noom, out, args.force)
         moves = importer.moves()
         if args.list:
             print("\n".join(move_id for move_id in sorted(moves) if move_id not in bw2.excluded()))
@@ -65,7 +69,7 @@ def main() -> None:
         for op in sorted(importer.unsupported):
             print("not played yet: %s (%d moves)" % (op, len(importer.unsupported[op])))
     else:
-        importer = sky.Importer(args.sky, OUT, args.force)
+        importer = sky.Importer(args.sky, out, args.force)
         entries = importer.entries()
         if args.list:
             print("\n".join(sorted(entries)))
