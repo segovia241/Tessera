@@ -61,6 +61,10 @@ func _item_activate(item: Control) -> void:
 
 func set_items(list: Array[Control], select_index: int = 0) -> void:
 	items = list
+	for item: Control in list:
+		var button: BaseButton = item as BaseButton
+		if button != null and not button.pressed.is_connected(_on_item_touched):
+			button.pressed.connect(_on_item_touched)
 	selected = -1
 	select(select_index)
 
@@ -130,10 +134,18 @@ func _dispatch(action_name: StringName) -> bool:
 			var item: Control = selected_item()
 			if item != null:
 				TAudio.play_ui(choose_sound)
+				_pressing_selected = true
 				_item_activate(item)
+				_pressing_selected = false
 		_:
 			return false
 	return true
+
+
+## An item chosen by touching it (or clicking it) sounds as one chosen with A.
+func _on_item_touched() -> void:
+	if not _pressing_selected:
+		TAudio.play_ui(choose_sound)
 
 
 func _adjust(direction: int) -> void:
@@ -159,6 +171,7 @@ func _process(delta: float) -> void:
 const DRAG_DEADZONE: float = 6.0
 const _CANCEL_AT: Vector2 = Vector2(-100000.0, -100000.0)
 
+var _pressing_selected: bool = false
 var _drag_index: int = -1
 var _drag_moved: float = 0.0
 var _dragging: bool = false

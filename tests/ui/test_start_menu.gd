@@ -30,6 +30,10 @@ func run() -> void:
 			titles.append(row.entry.title_key)
 		check(titles.has("PARTY_MENU_TITLE") and titles.has("OPTIONS_TITLE"), "it lists the registered entries (%s)" % ", ".join(titles))
 		check(titles.has("DEBUG_TITLE"), "the debug menu is an entry in a debug run")
+		check(menu.back_button != null and menu.description_label != null, "the menu has a Back button and a description band (pbs style)")
+		if menu.description_label != null:
+			check_eq(menu.description_label.text, tr(&"START_MENU_DESC_PARTY"), "the band says what the selected entry does")
+		check(not TTouchControls.shown(), "it is touched: the on-screen pad hides while it is open")
 		var debug_row: TStartMenuEntryRow = null
 		for row: TStartMenuEntryRow in menu.entry_rows:
 			if row.entry.id == TDebugMenu.SCREEN_ID:
@@ -48,6 +52,13 @@ func run() -> void:
 		await _frames(4)
 		check(not TGameScreens.any_open(), "the press that closed it does not open it again")
 		check(not player.player_controller.is_locked(), "the player is free again")
+		await _press(TPad.X)
+		var again: TStartMenuScreen = TGameScreens.top() as TStartMenuScreen
+		if again != null and again.back_button != null:
+			again.back_button.pressed.emit()
+			await _frames(2)
+			check(not TGameScreens.any_open(), "touching Back closes it")
+		await _frames(4)
 	await _test_save_closes_menu()
 	for pad: int in [TPad.X, TPad.B, TPad.A]:
 		_event(pad, false)

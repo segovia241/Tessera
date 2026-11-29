@@ -21,6 +21,9 @@ const ACTIONS: Array[StringName] = [&"interact", &"cancel", &"menu", &"pause", &
 ## it closes: a phone has either the screen's own touch or the pad, never both. A screen that is
 ## part of walking on a map (its messages) keeps it. A keyboard or a real controller always works.
 @export var keeps_touch_pad: bool = false
+## A screen the menus opened over it return to (a battle, the title menu): their "close all"
+## buttons (`TGameScreens.close_menus`) stop here instead of closing it too.
+@export var menu_base: bool = false
 @export_group("Sounds")
 ## Played when the screen opens and when it closes (on the UI bus, `TAudio.play_ui`).
 @export var open_sound: AudioStream

@@ -290,6 +290,11 @@ SAVE_PREVIEW_UNNAMED,Player,Jugador
 SAVE_PREVIEW_TIME,Time,Tiempo
 SAVE_PREVIEW_TITLE,Saved Game,Partida guardada
 BAG_TITLE,Bag,Mochila
+START_MENU_PROMPT,What would you like to do?,¿Qué quieres hacer?
+START_MENU_DESC_BAG,Check the items in your Bag.,Revisa los objetos de la Mochila.
+START_MENU_DESC_SAVE,Save your progress.,Guarda tu avance.
+START_MENU_DESC_OPTIONS,Change the game's settings.,Cambia los ajustes del juego.
+START_MENU_DESC_DEBUG,Tools for testing the game.,Herramientas para probar el juego.
 BAG_POCKET_ITEMS,Items,Objetos
 BAG_POCKET_KEY_ITEMS,Key Items,Objetos clave
 BAG_MSG_OBTAINED,{PLAYER} obtained {item}!,¡{PLAYER} ha obtenido {item}!

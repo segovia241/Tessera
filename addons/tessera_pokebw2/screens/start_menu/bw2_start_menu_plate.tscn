@@ -1,0 +1,92 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/start_menu/t_start_menu_entry_row.gd" id="1"]
+[ext_resource type="Theme" path="res://addons/tessera_pokebw2/battle/scene/battle_theme.tres" id="2"]
+
+[sub_resource type="StyleBoxEmpty" id="flat"]
+
+[node name="Bw2StartMenuPlate" type="Control" node_paths=PackedStringArray("button", "title_label", "icon_rect", "selected_frame", "blink_frame")]
+custom_minimum_size = Vector2(150, 40)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 150.0
+offset_bottom = 40.0
+theme = ExtResource("2")
+script = ExtResource("1")
+button = NodePath("Button")
+title_label = NodePath("Title")
+icon_rect = NodePath("Icon")
+selected_frame = NodePath("Selected")
+blink_frame = NodePath("Blink")
+
+[node name="Frame" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"BattlePbsPlate"
+
+[node name="Selected" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"BattlePbsPlateLit"
+
+[node name="Blink" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"BattlePbsPlatePressed"
+
+[node name="Icon" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 20.0
+offset_top = 8.0
+offset_right = 44.0
+offset_bottom = 32.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_right = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"BattleBoxName"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("flat")
+theme_override_styles/hover = SubResource("flat")
+theme_override_styles/pressed = SubResource("flat")
+theme_override_styles/hover_pressed = SubResource("flat")
+theme_override_styles/focus = SubResource("flat")

@@ -41,13 +41,13 @@ func _opened() -> void:
 	if back_button != null:
 		back_button.pressed.connect(close)
 	if exit_button != null:
-		exit_button.pressed.connect(TGameScreens.close_all)
+		exit_button.pressed.connect(TGameScreens.close_menus)
 	rebuild()
 
 
 func _action(action_name: StringName) -> bool:
 	if action_name == &"menu" and exit_button != null:
-		TGameScreens.close_all()
+		TGameScreens.close_menus()
 		return true
 	return super._action(action_name)
 

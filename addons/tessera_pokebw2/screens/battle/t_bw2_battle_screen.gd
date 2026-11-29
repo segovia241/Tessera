@@ -32,6 +32,10 @@ var base_set: String = ""
 var _backdrop: Node2D = null
 
 
+func _init() -> void:
+	menu_base = true
+
+
 func _opened() -> void:
 	set_environment(String(args.get("environment", "")), String(args.get("terrain", "")), String(args.get("period", "")))
 

@@ -244,7 +244,7 @@ func _cancel() -> void:
 
 func _close_everything() -> void:
 	if can_cancel and state == State.CHOOSING:
-		TGameScreens.close_all()
+		TGameScreens.close_menus()
 
 
 func _open_menu() -> void:

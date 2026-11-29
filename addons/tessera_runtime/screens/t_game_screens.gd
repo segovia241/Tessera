@@ -196,6 +196,19 @@ static func close(screen: TGameScreen, value: Variant = null) -> void:
 		_stack[_stack.size() - 1]._resumed(screen, value)
 
 
+## Closes the menus on top, down to the topmost `menu_base` screen (kept open), or every screen
+## when there is none: what a menu's "close all" button does (from a battle it goes back to the
+## battle, from the field to the map).
+static func close_menus() -> void:
+	_prune()
+	for i: int in range(_stack.size() - 1, -1, -1):
+		if _stack[i].menu_base:
+			if i + 1 < _stack.size():
+				close(_stack[i + 1])
+			return
+	close_all()
+
+
 static func close_all() -> void:
 	_prune()
 	if not _stack.is_empty():

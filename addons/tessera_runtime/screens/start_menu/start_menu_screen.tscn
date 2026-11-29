@@ -15,6 +15,7 @@ grow_vertical = 2
 mouse_filter = 2
 theme = ExtResource("2")
 script = ExtResource("1")
+keeps_touch_pad = true
 rows = NodePath("Panel/Margin/Rows")
 entry_scene = ExtResource("3")
 cursor = NodePath("Cursor")

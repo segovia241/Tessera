@@ -288,7 +288,7 @@ func _connect_buttons() -> void:
 	if back_button != null:
 		back_button.pressed.connect(_on_back_pressed)
 	if close_button != null:
-		close_button.pressed.connect(TGameScreens.close_all)
+		close_button.pressed.connect(TGameScreens.close_menus)
 
 
 ## The pages are made when the screen opens but join it the first time they show (their rows are

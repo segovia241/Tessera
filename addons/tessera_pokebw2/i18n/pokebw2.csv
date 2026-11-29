@@ -241,6 +241,7 @@ OPTIONS_HINT_BATTLE_SCENE,You can choose whether to view move animations.,Puedes
 OPTIONS_HINT_BATTLE_STYLE,You can choose to switch Pokémon when an opponent's Pokémon faints.,Puedes elegir si cambias de Pokémon cuando se debilita uno del rival.
 OPTIONS_RESET_SHORT,Reset,Reiniciar
 PARTY_MENU_TITLE,Pokémon,Pokémon
+START_MENU_DESC_PARTY,Check the Pokémon in your party.,Revisa los Pokémon de tu equipo.
 PARTY_EGG,Egg,Huevo
 PARTY_PROMPT_CHOOSE,Choose a Pokémon.,Elige a un Pokémon.
 PARTY_PROMPT_WHAT,Do what with {name}?,¿Qué hacer con {name}?

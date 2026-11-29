@@ -4,9 +4,17 @@ extends TCursorScreen
 ## lists `TStartMenu.entries()`, one `entry_scene` each, under `rows`; choosing one opens its screen
 ## (the menu stays under it and comes back when it closes) or runs its action. `menu` and cancel
 ## close it. The map stays visible: the screen is not opaque.
+## Optional: `back_button` closes it by touch (the scene then needs no on-screen pad), and
+## `description_label` says what the selected entry does: the translation of
+## `START_MENU_DESC_<ID>` (the entry's id in capitals), or `START_MENU_PROMPT`.
+
+const DESCRIPTION_PREFIX: String = "START_MENU_DESC_"
+const PROMPT_KEY: StringName = &"START_MENU_PROMPT"
 
 @export var rows: Container
 @export var entry_scene: PackedScene
+@export var back_button: BaseButton
+@export var description_label: Label
 
 var entry_rows: Array[TStartMenuEntryRow] = []
 
@@ -19,6 +27,10 @@ func _init() -> void:
 
 func _opened() -> void:
 	TGameBoot.ensure()
+	if back_button != null and not back_button.pressed.is_connected(close):
+		back_button.pressed.connect(close)
+	if description_label != null:
+		description_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	rebuild()
 
 
@@ -78,6 +90,17 @@ func _item_selected(item: Control, on: bool) -> void:
 	var row: TStartMenuEntryRow = item as TStartMenuEntryRow
 	if row != null:
 		row.set_selected(on)
+		if on:
+			describe(row.entry)
+
+
+## Says what `entry` does in `description_label`.
+func describe(entry: TStartMenu.Entry) -> void:
+	if description_label == null:
+		return
+	var key: String = DESCRIPTION_PREFIX + String(entry.id).to_upper() if entry != null else ""
+	var text: String = tr(key) if not key.is_empty() else ""
+	description_label.text = text if not text.is_empty() and text != key else tr(PROMPT_KEY)
 
 
 func _shows_cursor(item: Control) -> bool:

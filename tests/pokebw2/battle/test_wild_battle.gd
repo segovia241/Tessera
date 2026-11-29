@@ -529,8 +529,12 @@ func _drive_summary_then_run(battle: TBw2WildBattle) -> void:
 	if opened:
 		var summary: TSummaryScreen = TGameScreens.top() as TSummaryScreen
 		check(summary != null and summary.page_index == TBw2WildBattle.SUMMARY_MOVES_PAGE, "party: the summary opens on the moves page")
-		TGameScreens.top().close()
+		if summary != null and summary.close_button != null:
+			summary.close_button.pressed.emit()
+		else:
+			TGameScreens.top().close()
 		await _until(func() -> bool: return not TGameScreens.is_open(&"summary"), 5.0)
+	check(TGameScreens.is_open(TBw2WildBattle.SCREEN_ID) and battle.outcome.is_empty(), "party: the summary's close-all button goes back to the battle, not the map")
 	check(menu.visible and menu.is_showing_actions(), "party: back from the summary to the options")
 	menu.back_button.pressed.emit()
 	menu.back_button.pressed.emit()

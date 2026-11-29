@@ -1,6 +1,9 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://addons/tessera_runtime/screens/title_menu/t_title_menu_screen.gd" id="1"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/select1.ogg" id="se_select1"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/decide1.ogg" id="se_decide1"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/cancel1.ogg" id="se_cancel1"]
 [ext_resource type="Theme" path="res://addons/tessera_pokebw2/screens/title_menu/bw2_title_menu_theme.tres" id="2"]
 [ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/title_menu/bw2_title_menu_row.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/title_menu/bw2_title_menu_continue_row.tscn" id="4"]
@@ -18,6 +21,9 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2")
 script = ExtResource("1")
+move_sound = ExtResource("se_select1")
+choose_sound = ExtResource("se_decide1")
+close_sound = ExtResource("se_cancel1")
 rows = NodePath("Scroll/Rows")
 row_scene = ExtResource("3")
 continue_row_scene = ExtResource("4")

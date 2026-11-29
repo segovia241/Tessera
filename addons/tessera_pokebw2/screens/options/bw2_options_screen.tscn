@@ -1,6 +1,9 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://addons/tessera_runtime/screens/options/t_options_screen.gd" id="1"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/select1.ogg" id="se_select1"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/decide1.ogg" id="se_decide1"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/cancel1.ogg" id="se_cancel1"]
 [ext_resource type="Theme" path="res://addons/tessera_pokebw2/screens/options/bw2_options_theme.tres" id="2"]
 [ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/options/bw2_option_row_slider.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/options/bw2_option_row_toggle.tscn" id="5"]
@@ -24,6 +27,9 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2")
 script = ExtResource("1")
+move_sound = ExtResource("se_select1")
+choose_sound = ExtResource("se_decide1")
+close_sound = ExtResource("se_cancel1")
 rows = NodePath("Scroll/Rows")
 hint_label = NodePath("TitleBar/Hint")
 reset_button = NodePath("Bar/Reset")

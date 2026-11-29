@@ -1,13 +1,14 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://addons/tessera_runtime/screens/start_menu/t_start_menu_screen.gd" id="1"]
-[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/start_menu/bw2_start_menu_entry.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/start_menu/bw2_start_menu_plate.tscn" id="2"]
+[ext_resource type="Theme" path="res://addons/tessera_pokebw2/battle/scene/battle_theme.tres" id="3"]
 [ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/open1.ogg" id="se_open"]
 [ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/close1.ogg" id="se_close"]
 [ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/select1.ogg" id="se_select"]
 [ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/decide1.ogg" id="se_decide"]
 
-[node name="Bw2StartMenuScreen" type="Control" node_paths=PackedStringArray("rows")]
+[node name="Bw2StartMenuScreen" type="Control" node_paths=PackedStringArray("rows", "back_button", "description_label")]
 custom_minimum_size = Vector2(640, 360)
 layout_mode = 3
 anchors_preset = 15
@@ -15,7 +16,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
+theme = ExtResource("3")
 script = ExtResource("1")
 open_sound = ExtResource("se_open")
 close_sound = ExtResource("se_close")
@@ -23,6 +24,8 @@ move_sound = ExtResource("se_select")
 choose_sound = ExtResource("se_decide")
 rows = NodePath("Stage/Rows")
 entry_scene = ExtResource("2")
+back_button = NodePath("Stage/Info/Back")
+description_label = NodePath("Stage/Info/Description")
 
 [node name="Stage" type="Control" parent="."]
 layout_mode = 0
@@ -31,10 +34,45 @@ offset_bottom = 180.0
 scale = Vector2(2, 2)
 mouse_filter = 2
 
-[node name="Rows" type="VBoxContainer" parent="Stage"]
+[node name="Shade" type="ColorRect" parent="Stage"]
 layout_mode = 0
-offset_left = 212.0
-offset_top = 4.0
-offset_right = 316.0
-offset_bottom = 4.0
-theme_override_constants/separation = 2
+offset_right = 320.0
+offset_bottom = 180.0
+color = Color(0.06, 0.06, 0.09, 0.55)
+
+[node name="Rows" type="GridContainer" parent="Stage"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 312.0
+offset_bottom = 136.0
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+columns = 2
+
+[node name="Info" type="Panel" parent="Stage"]
+layout_mode = 0
+offset_top = 144.0
+offset_right = 320.0
+offset_bottom = 180.0
+theme_type_variation = &"BattlePbsBand"
+
+[node name="Description" type="Label" parent="Stage/Info"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 3.0
+offset_right = 256.0
+offset_bottom = 33.0
+theme_type_variation = &"BattleBoxName"
+text = "START_MENU_PROMPT"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Back" type="Button" parent="Stage/Info"]
+layout_mode = 0
+offset_left = 264.0
+offset_top = 9.0
+offset_right = 308.0
+offset_bottom = 27.0
+theme_type_variation = &"BattlePbsPill"
+text = "BATTLE_BACK"
