@@ -1,5 +1,6 @@
 [gd_resource type="Theme" format=3]
 
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/message_band.png" id="message_band"]
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/command_fight_normal.png" id="cmd_fight_normal"]
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/command_fight_lit.png" id="cmd_fight_lit"]
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/command_fight_pressed.png" id="cmd_fight_pressed"]
@@ -466,14 +467,12 @@ bg_color = Color(0.188, 0.188, 0.2, 1)
 border_width_top = 6
 border_color = Color(0.216, 0.216, 0.231, 1)
 
-[sub_resource type="StyleBoxFlat" id="bar"]
-content_margin_left = 24.0
-content_margin_top = 12.0
-content_margin_right = 24.0
-content_margin_bottom = 6.0
-bg_color = Color(0.078, 0.078, 0.118, 1)
-border_width_top = 2
-border_color = Color(0.93, 0.93, 0.93, 1)
+[sub_resource type="StyleBoxTexture" id="bar"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 144.0
+content_margin_bottom = 8.0
+texture = ExtResource("message_band")
 
 [sub_resource type="StyleBoxFlat" id="tab_small_normal"]
 content_margin_left = 10.0
@@ -1073,10 +1072,10 @@ BattlePartyPanel/styles/panel = SubResource("party_panel")
 BattleBadge/base_type = &"PanelContainer"
 BattleBadge/styles/panel = SubResource("badge")
 BattleMessage/base_type = &"Label"
-BattleMessage/fonts/font = ExtResource("pkmndp")
-BattleMessage/font_sizes/font_size = 26
-BattleMessage/colors/font_color = Color(1, 1, 1, 1)
-BattleMessage/colors/font_shadow_color = Color(0.06, 0.06, 0.1, 1)
+BattleMessage/fonts/font = ExtResource("power_green")
+BattleMessage/font_sizes/font_size = 24
+BattleMessage/colors/font_color = Color(0.972549, 0.972549, 0.972549, 1)
+BattleMessage/colors/font_shadow_color = Color(0, 0, 0, 1)
 BattleMessage/constants/shadow_offset_x = 2
 BattleMessage/constants/shadow_offset_y = 2
 BattleMessage/constants/line_spacing = 10

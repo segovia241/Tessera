@@ -3,7 +3,12 @@
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/scene/t_battle_message_box.gd" id="1_t_battle_m"]
 [ext_resource type="Theme" path="res://addons/tessera_pokebw2/battle/scene/battle_theme.tres" id="2_battle_the"]
 
+[sub_resource type="CanvasItemMaterial" id="band_blend"]
+blend_mode = 4
+
 [node name="MessageBox" type="PanelContainer" node_paths=PackedStringArray("label", "menu_space")]
+texture_filter = 1
+material = SubResource("band_blend")
 layout_mode = 3
 anchors_preset = 12
 anchor_top = 1.0
@@ -12,7 +17,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 0
 offset_left = 0.0
-offset_top = -90.0
+offset_top = -96.0
 offset_right = 0.0
 offset_bottom = 0.0
 theme = ExtResource("2_battle_the")

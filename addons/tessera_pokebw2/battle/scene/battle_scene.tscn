@@ -407,5 +407,6 @@ field_scenes = Dictionary[String, PackedScene]({
 script = ExtResource("18_camera")
 stage = NodePath("../Stage")
 bounds = Rect2(-320, -120, 1280, 640)
+pixel_perfect = false
 shots = ExtResource("19_camera_sh")
 tracks = ExtResource("20_camera_tr")

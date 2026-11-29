@@ -23,12 +23,10 @@ signal bag_requested(slot: int)
 signal member_picked(position: int)
 signal run_requested(slot: int)
 
-## The reason the on-screen pad is hidden while a battle shows: its menus and messages are touched.
 ## How long a choice waits for the other side before "Waiting for the opponent…" is shown.
 const WAITING_DELAY: float = 0.4
+## The reason the on-screen pad is hidden while a battle shows: its menus and messages are touched.
 const HIDES_PAD: StringName = &"battle"
-## The opacity of the message box's band (its panel); the text stays opaque.
-const BAND_ALPHA: float = 0.62
 ## How the command menu's question writes the Pokémon's name (BBCode).
 const PROMPT_NAME: String = "[color=#f8e830]%s[/color]"
 
@@ -260,14 +258,15 @@ func _update_bottom_bar() -> void:
 		_apply_bottom_bar.call_deferred()
 
 
-## The message box and the HP boxes never show together: the box's band (its panel, at
-## `BAND_ALPHA`) while there is a message to read (no menu open, the box shown with a text), the
+## The message box and the HP boxes never show together: the box's band (its panel: B2W2's
+## message window, `message_band.png`, drawn premultiplied so the screen shows through it as the
+## DS blends it) while there is a message to read (no menu open, the box shown with a text), the
 ## boxes the rest of the time, as during a move's animation. They slide in when a menu opens.
 func _apply_bottom_bar() -> void:
 	_bar_update_queued = false
 	var menu_open: bool = command_menu.visible or move_menu.visible or target_menu.visible or party_menu.visible or (bag_menu != null and bag_menu.visible) or (status_menu != null and status_menu.visible)
 	var has_text: bool = not menu_open and not message_box.text().is_empty()
-	message_box.self_modulate.a = BAND_ALPHA if has_text else 0.0
+	message_box.self_modulate = Color.WHITE if has_text else Color(0.0, 0.0, 0.0, 0.0)
 	var reading: bool = has_text and message_box.visible and not _hold_huds
 	var slide: bool = menu_open and not _menu_was_open and not _huds_shown
 	_menu_was_open = menu_open

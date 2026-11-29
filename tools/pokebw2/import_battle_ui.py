@@ -26,6 +26,10 @@ Writes addons/tessera_pokebw2/battle/scene/art/bw2/:
 - hp_gauge.png: the HP gauge alone (the "HP" letters and the bar's frame), for lists of Pokémon.
 - move_screen.png: the move screen's red and grey backdrop without its plates, 320x180 (the menu
   draws it at x2 over the whole screen).
+- message_band.png: a column of the battle's message window (btlv_scu.c: BG1 at tile (1, 19), 30x4, framed by
+  BmpWin_MakeFrameScreen with 356.png's tiles 1 and 6 in 357.pal, filled with colour 12), 8x48 from the top of its
+  frame (y 144) to the bottom: two lines of greys at the top and bottom of a black band. The DS adds 7/16 of the
+  screen under it (G2 blend 31, 7), so the colours are written with an alpha of 9/16 for a premultiplied blend.
 - ability_player.png, ability_foe.png: the ability pop-ups of the upper screen (btlv_scu.c's
   BtlvScuAbilityWin): 483.png's tiles laid out by 485.nscr (the player's side, 144x32 at (0, 112))
   and 486.nscr (the foe's, 136x32 at (120, 48)) in colour banks 1 and 2 of 484.pal. The game writes
@@ -320,6 +324,21 @@ def states(image: Image.Image) -> dict:
     return result
 
 
+def message_band(btlv: Path) -> Image.Image:
+    tiles = Image.open(btlv / "356.png").load()
+    colors = read_palette(btlv / "357.pal")[:16]
+    alpha = round(255 * 9 / 16)
+    out = Image.new("RGBA", (8, 48), (0, 0, 0, 0))
+    dst = out.load()
+    rows = [(1, y) for y in range(8)] + [None] * 32 + [(6, y) for y in range(8)]
+    for y, row in enumerate(rows):
+        for x in range(8):
+            index = 12 if row is None else tiles[row[0] * 8 + x, row[1]]
+            if index:
+                dst[x, y] = colors[index] + (alpha,)
+    return out
+
+
 def ability_plate(btlv: Path, screen_file: str, bank: int, region: tuple) -> Image.Image:
     """An ability pop-up: `region` (x, y, width, height in tiles) of its screen."""
     tiles = Image.open(btlv / "483.png")
@@ -381,6 +400,7 @@ def main() -> None:
     gender_mark(btlv, gauge_palette, 30).save(OUT / "gender_female.png")
     for name, tile in GAUGE_FILLS.items():
         gauge_tile(btlv, gauge_palette, tile).save(OUT / (name + ".png"))
+    message_band(btlv).save(OUT / "message_band.png")
     ability_plate(btlv, "485.nscr", 1, (0, 14, 18, 4)).save(OUT / "ability_player.png")
     ability_plate(btlv, "486.nscr", 2, (15, 6, 17, 4)).save(OUT / "ability_foe.png")
     print("battle HUD art written to", OUT)

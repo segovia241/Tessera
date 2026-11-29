@@ -255,8 +255,8 @@ func _test_singles() -> void:
 	check(scene.wait_panel.visible, "singles: waiting with cancel")
 	check(await rig.driver.settle(), "singles: second turn menu")
 	messages = scene.presenter.messages
-	var liquidation: int = _index_of(messages, "The opposing Cetitan used Liquidation!")
-	var slack: int = _index_of(messages, "Skeledirge used Slack Off!")
+	var liquidation: int = _index_of(messages, "The opposing Cetitan used\nLiquidation!")
+	var slack: int = _index_of(messages, "Skeledirge used\nSlack Off!")
 	check(liquidation >= 0 and slack > liquidation, "singles: move messages in order")
 	check(_index_of(messages, "Skeledirge has Terastallized into the Fairy type!") >= 0, "singles: tera message")
 	check_eq(near.hp_box.hp_text.text, "289/294", "singles: HP after heal")
@@ -491,7 +491,7 @@ func _test_as_p2() -> void:
 	var scene: TBattleScene = rig.scene
 	await _check_replay_from(rig, 0, "mech_tera_bug as p2")
 	check(_index_of(scene.presenter.messages, "Go! Blissey!") >= 0, "p2: own switch message")
-	check(_index_of(scene.presenter.messages, "The opposing Garchomp used Tera Blast!") >= 0, "p2: foe named as opposing")
+	check(_index_of(scene.presenter.messages, "The opposing Garchomp used\nTera Blast!") >= 0, "p2: foe named as opposing")
 	await _free(rig)
 
 

@@ -73,7 +73,7 @@ BATTLE_MSG_SENT_OUT,{trainer} sent out {pokemon}!,¡{trainer} sacó a {pokemon}!
 BATTLE_MSG_DRAGGED,{pokemon} was dragged out!,¡{pokemon} fue arrastrado al combate!
 BATTLE_MSG_COME_BACK,"{pokemon}, come back!","¡{pokemon}, vuelve!"
 BATTLE_MSG_WITHDREW,{trainer} withdrew {pokemon}!,¡{trainer} retiró a {pokemon}!
-BATTLE_MSG_MOVE,{pokemon} used {move}!,¡{pokemon} usó {move}!
+BATTLE_MSG_MOVE,{pokemon} used\n{move}!,¡{pokemon} usó\n{move}!
 BATTLE_MSG_FAINT,{pokemon} fainted!,¡{pokemon} se debilitó!
 BATTLE_MSG_SUPER,It's super effective!,¡Es muy eficaz!
 BATTLE_MSG_RESISTED,It's not very effective…,No es muy eficaz…

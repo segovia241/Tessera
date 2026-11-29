@@ -84,7 +84,7 @@ class Rig:
 		var out: PackedStringArray = PackedStringArray()
 		var inside: bool = false
 		for entry: String in log:
-			if entry.begins_with("msg:") and entry.contains(" used "):
+			if entry.begins_with("msg:") and entry.contains(" used\n"):
 				if inside:
 					break
 				inside = entry.contains(start)
@@ -369,7 +369,7 @@ func _test_work_up_singles() -> void:
 	for i: int in 3:
 		await process_frame
 	var scene: TBattleScene = rig.scene
-	var work_up: PackedStringArray = rig.slice("used Work Up")
+	var work_up: PackedStringArray = rig.slice("used\nWork Up")
 	check_eq(_shots(work_up), PackedStringArray(["single_player", "default"]), "Work Up: one camera excursion, to the attacker and back")
 	check_eq(_count(work_up, "fx:move"), 1, "Work Up: one move animation")
 	check_eq(_count(work_up, "fx:stat_up"), 1, "Work Up: the stat-up effect plays once")
@@ -384,13 +384,13 @@ func _test_work_up_singles() -> void:
 		if work_up[i].begins_with("shot:"):
 			shots_after += 1
 	check_eq(shots_after, 0, "Work Up: the stat-up effect moves no camera in singles")
-	var smash: PackedStringArray = rig.slice("used Shell Smash")
+	var smash: PackedStringArray = rig.slice("used\nShell Smash")
 	check_eq(_count(smash, "fx:stat_down"), 1, "Shell Smash: one stat-down effect")
 	check_eq(_count(smash, "fx:stat_up"), 1, "Shell Smash: one stat-up effect")
 	check_eq(_shots(smash), PackedStringArray(["single_player", "default"]), "Shell Smash: one excursion")
-	var tackle: PackedStringArray = rig.slice("used Tackle")
+	var tackle: PackedStringArray = rig.slice("used\nTackle")
 	check_eq(_shots(tackle), PackedStringArray(["single_player", "default"]), "the foe's Tackle frames its defender (the player's Pokémon)")
-	var growl: PackedStringArray = rig.slice("used Growl")
+	var growl: PackedStringArray = rig.slice("used\nGrowl")
 	check_eq(_count(growl, "fx:stat_down"), 1, "Growl in singles: one stat-down effect")
 	check(rig.ui_hidden_on_shot.size() >= 8, "shots recorded (%d)" % rig.ui_hidden_on_shot.size())
 	check(not rig.ui_hidden_on_shot.has(false), "every HP box and the message box are hidden while a move animation plays")
@@ -407,10 +407,10 @@ func _test_doubles_growl() -> void:
 	var rig: Rig = _rig(DOUBLES_LINES)
 	for i: int in 3:
 		await process_frame
-	var by_charizard: PackedStringArray = rig.slice("Charizard used Growl")
+	var by_charizard: PackedStringArray = rig.slice("Charizard used\nGrowl")
 	check_eq(_count(by_charizard, "fx:stat_down"), 2, "Growl in doubles: one stat-down effect per foe")
 	check_eq(_shots(by_charizard), PackedStringArray(["enemy_2", "default", "player_1", "default", "player_2", "default"]), "doubles: Growl frames its user (growl.s: preset 9), each player's stat effect frames its slot (15 -> 17)")
-	var by_lucario: PackedStringArray = rig.slice("Lucario used Growl")
+	var by_lucario: PackedStringArray = rig.slice("Lucario used\nGrowl")
 	check_eq(_count(by_lucario, "fx:stat_down"), 2, "Lucario's Growl: one effect per foe")
 	check_eq(_shots(by_lucario), PackedStringArray(["player_1", "default"]), "doubles: foe slots' stat effects stay on the default framing")
 	check(rig.scene.camera.is_at_default(), "doubles camera back at default")
@@ -454,7 +454,7 @@ func _test_fallback_and_faint_rules() -> void:
 	check(not switch_box_hidden.is_empty() and not switch_box_hidden.has(false), "switch-in: the HP box is hidden during the entrance")
 	check(not after_switch_shown.is_empty() and not after_switch_shown.has(false), "switch-in: the HP box shows after the effect")
 	check(not switch_out_box_shown.has(false), "switch-out: the HP box stays until the Pokémon has left")
-	var torch: PackedStringArray = rig.slice("used Torch Song")
+	var torch: PackedStringArray = rig.slice("used\nTorch Song")
 	check(not torch.is_empty(), "singles_001 uses Torch Song")
 	if not torch.is_empty():
 		check_eq(_shots(torch).slice(0, 2), PackedStringArray(["single_enemy", "default"]), "a move without a B2W2 track uses the fallback: defender and back")
@@ -552,7 +552,7 @@ func _test_timed_rest() -> void:
 	await process_frame
 	check(not scene.presenter.is_busy(), "timed: every event played (%d frames)" % frames)
 	check(hidden_seen[0], "timed: the HUD hides during move shots")
-	check_eq(_shots(rig.slice("used Work Up")), PackedStringArray(["single_player", "default"]), "timed: Work Up zooms once")
+	check_eq(_shots(rig.slice("used\nWork Up")), PackedStringArray(["single_player", "default"]), "timed: Work Up zooms once")
 	check(scene.camera.is_at_default(), "timed: the camera ends on the default framing")
 	check(not scene.camera.is_processing(), "timed: the camera does not process at rest")
 	var objects: int = int(Performance.get_monitor(Performance.OBJECT_COUNT))
