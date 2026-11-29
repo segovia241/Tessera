@@ -9,11 +9,17 @@ signal advanced
 signal typed
 
 const PROMPT_SHADOW: Color = Color(0.06, 0.07, 0.1, 1.0)
+## Where the box stands while a menu row shows: right above the row (offsets from the bottom), its
+## text clear of the Back button at the row's left end.
+const ABOVE_ROW_TOP: float = -150.0
+const ABOVE_ROW_BOTTOM: float = -104.0
+const ABOVE_ROW_LEFT_MARGIN: float = 136.0
 
 @export var label: Label
 @export var menu_space: Control
 
 var _typing: bool = false
+var _home: Vector2 = Vector2.ZERO
 var _wait: int = 0
 
 
@@ -21,6 +27,7 @@ func _ready() -> void:
 	if label != null:
 		label.text = tr(StringName(label.text))
 		label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_home = Vector2(offset_top, offset_bottom)
 	reserve_menu_space(false)
 	set_process(false)
 
@@ -74,19 +81,27 @@ func text() -> String:
 	return label.text if label != null else ""
 
 
-## Makes room under the text for the command row; while it shows, the box draws no panel of its own,
-## so the row's plates stand on the battle field and the prompt keeps only its shadow.
+## Moves the box right above the command, move or target row while one shows: it draws no panel
+## there, so the row's plates stand on the battle field and the prompt keeps only its shadow.
 func reserve_menu_space(on: bool) -> void:
 	if menu_space != null:
-		menu_space.visible = on
+		menu_space.visible = false
 	if on:
-		add_theme_stylebox_override(&"panel", StyleBoxEmpty.new())
+		var bare: StyleBoxEmpty = StyleBoxEmpty.new()
+		bare.content_margin_left = ABOVE_ROW_LEFT_MARGIN
+		add_theme_stylebox_override(&"panel", bare)
+		offset_top = ABOVE_ROW_TOP
+		offset_bottom = ABOVE_ROW_BOTTOM
 		if label != null:
 			label.add_theme_color_override(&"font_shadow_color", PROMPT_SHADOW)
 			label.add_theme_constant_override(&"shadow_offset_x", 1)
 			label.add_theme_constant_override(&"shadow_offset_y", 1)
 	else:
+		set_text_hidden(false)
 		remove_theme_stylebox_override(&"panel")
+		if _home != Vector2.ZERO:
+			offset_top = _home.x
+			offset_bottom = _home.y
 		if label != null:
 			label.remove_theme_color_override(&"font_shadow_color")
 			label.remove_theme_constant_override(&"shadow_offset_x")
@@ -102,3 +117,9 @@ func _gui_input(event: InputEvent) -> void:
 		else:
 			advanced.emit()
 		accept_event()
+
+
+## Keeps the text but draws none of it (the line over a menu row in doubles).
+func set_text_hidden(off: bool) -> void:
+	if label != null:
+		label.self_modulate.a = 0.0 if off else 1.0

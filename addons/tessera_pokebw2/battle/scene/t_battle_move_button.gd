@@ -16,6 +16,8 @@ static var _plates: Dictionary[String, StyleBoxTexture] = {}
 @export var type_badge: Control
 @export var type_label: Label
 @export var pp_label: Label
+## What the PP label says, `{pp}` and `{max}` replaced (a translation key or the text itself).
+@export var pp_text: String = "BATTLE_PP"
 
 
 func _ready() -> void:
@@ -44,7 +46,7 @@ func show_move(move_name: String, type_name: String, color: Color, pp: int, max_
 		type_label.text = tr(StringName("BATTLE_TYPE_" + type_name.to_upper()))
 	if pp_label != null:
 		pp_label.visible = max_pp > 0
-		pp_label.text = tr(&"BATTLE_PP").format({"pp": pp, "max": max_pp})
+		pp_label.text = tr(pp_text).format({"pp": pp, "max": max_pp})
 
 
 func show_empty() -> void:

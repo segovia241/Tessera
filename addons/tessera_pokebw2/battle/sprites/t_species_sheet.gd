@@ -14,9 +14,9 @@ extends RefCounted
 
 const DEFAULT_FRAME_SIZE: int = 160
 const DEFAULT_FRAME_TIME: float = 0.12
-## Animated sheets are DS pixels and the battle is drawn in DS pixels too (its HUD is Black 2 /
-## White 2's at 1:1): they are shown at their own size, never scaled.
-const ANIMATED_SCALE: float = 1.0
+## Animated sheets are DS pixels; the battle shows DS pixels at x2 (its HUD is Black 2 / White 2's
+## at x2 too), a whole number, so every pixel stays square and sharp.
+const ANIMATED_SCALE: float = 2.0
 
 var texture: Texture2D = null
 var animated: bool = false

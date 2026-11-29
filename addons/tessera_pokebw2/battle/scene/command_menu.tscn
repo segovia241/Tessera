@@ -9,8 +9,8 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -60.0
-offset_bottom = -10.0
+offset_top = -104.0
+offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
@@ -20,21 +20,19 @@ fight_button = NodePath("Row/Fight")
 bag_button = NodePath("Row/Bag")
 party_button = NodePath("Row/Pokemon")
 run_button = NodePath("Row/Run")
-back_button = NodePath("Row/Back")
+back_button = NodePath("Back")
 
 [node name="Row" type="HBoxContainer" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+layout_mode = 0
+offset_left = 26.0
+offset_right = 320.0
+offset_bottom = 48.0
+scale = Vector2(2, 2)
 mouse_filter = 2
-theme_override_constants/separation = 8
-alignment = 1
+theme_override_constants/separation = 2
 
 [node name="Fight" type="Button" parent="Row"]
-custom_minimum_size = Vector2(112, 48)
+custom_minimum_size = Vector2(72, 48)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -42,7 +40,7 @@ theme_type_variation = &"BattleCommandFight"
 
 [node name="Caption" type="Label" parent="Row/Fight"]
 layout_mode = 0
-offset_right = 112.0
+offset_right = 72.0
 offset_bottom = 48.0
 mouse_filter = 2
 theme_type_variation = &"BattleCommandCaption"
@@ -53,7 +51,7 @@ vertical_alignment = 1
 uppercase = true
 
 [node name="Bag" type="Button" parent="Row"]
-custom_minimum_size = Vector2(112, 48)
+custom_minimum_size = Vector2(72, 48)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -61,7 +59,7 @@ theme_type_variation = &"BattleCommandBag"
 
 [node name="Caption" type="Label" parent="Row/Bag"]
 layout_mode = 0
-offset_right = 112.0
+offset_right = 72.0
 offset_bottom = 48.0
 mouse_filter = 2
 theme_type_variation = &"BattleCommandCaption"
@@ -72,7 +70,7 @@ vertical_alignment = 1
 uppercase = true
 
 [node name="Pokemon" type="Button" parent="Row"]
-custom_minimum_size = Vector2(112, 48)
+custom_minimum_size = Vector2(72, 48)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -80,7 +78,7 @@ theme_type_variation = &"BattleCommandParty"
 
 [node name="Caption" type="Label" parent="Row/Pokemon"]
 layout_mode = 0
-offset_right = 112.0
+offset_right = 72.0
 offset_bottom = 48.0
 mouse_filter = 2
 theme_type_variation = &"BattleCommandCaption"
@@ -91,7 +89,7 @@ vertical_alignment = 1
 uppercase = true
 
 [node name="Run" type="Button" parent="Row"]
-custom_minimum_size = Vector2(112, 48)
+custom_minimum_size = Vector2(72, 48)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -99,7 +97,7 @@ theme_type_variation = &"BattleCommandRun"
 
 [node name="Caption" type="Label" parent="Row/Run"]
 layout_mode = 0
-offset_right = 112.0
+offset_right = 72.0
 offset_bottom = 48.0
 mouse_filter = 2
 theme_type_variation = &"BattleCommandCaption"
@@ -109,10 +107,12 @@ horizontal_alignment = 1
 vertical_alignment = 1
 uppercase = true
 
-[node name="Back" type="Button" parent="Row"]
+[node name="Back" type="Button" parent="."]
 visible = false
-custom_minimum_size = Vector2(56, 34)
-layout_mode = 2
-size_flags_vertical = 4
+layout_mode = 0
+offset_left = 26.0
+offset_top = -40.0
+offset_right = 122.0
+offset_bottom = -6.0
 theme_type_variation = &"BattleSmallButton"
 text = "BATTLE_BACK"

@@ -394,6 +394,7 @@ func back() -> void:
 		target_menu.close()
 		move_menu.open(request.active[_slot_index], _blocked_mechanics(), _move_mechanic)
 		message_box.reserve_menu_space(true)
+		message_box.show_text("", true)
 		if camera != null:
 			camera.move_menu()
 		return
@@ -471,11 +472,18 @@ func _open_slot() -> void:
 func _open_command() -> void:
 	var active: TBattleRequest.ActiveSlot = request.active[_slot_index]
 	var can_switch: bool = not active.trapped and not _free_switches().is_empty()
-	message_box.show_text(tr(&"BATTLE_PROMPT").format({"pokemon": _active_name(_slot_index)}))
 	message_box.reserve_menu_space(true)
+	_show_prompt(tr(&"BATTLE_PROMPT").format({"pokemon": _active_name(_slot_index)}))
 	command_menu.open(can_switch, allow_run, _can_go_back(), allow_bag)
 	if camera != null:
 		camera.command_select(slot_for(_viewer() + char(97 + _slot_index)))
+
+
+## The line over a menu row. In doubles the player's two HP boxes take that strip, so it is kept but
+## not drawn there (the row says what to pick).
+func _show_prompt(text: String) -> void:
+	message_box.show_text(text, per_side() >= 2)
+	message_box.set_text_hidden(per_side() >= 2)
 
 
 func _can_go_back() -> bool:
@@ -512,6 +520,7 @@ func _on_fight() -> void:
 	_move_mechanic = ""
 	move_menu.open(request.active[_slot_index], _blocked_mechanics())
 	message_box.reserve_menu_space(true)
+	message_box.show_text("", true)
 	if camera != null:
 		camera.move_menu()
 
@@ -571,7 +580,7 @@ func _on_move_chosen(index: int, mechanic: String) -> void:
 	if TBattleTargetMenu.needs_target(target_type, per_side()):
 		move_menu.close()
 		target_menu.open(presenter.state, foe_side(), per_side(), _slot_index, target_type)
-		message_box.show_text(tr(&"BATTLE_CHOOSE_TARGET"))
+		_show_prompt(tr(&"BATTLE_CHOOSE_TARGET"))
 		if camera != null:
 			camera.menu_changed()
 		return

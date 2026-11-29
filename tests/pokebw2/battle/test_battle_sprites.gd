@@ -81,7 +81,7 @@ func _test_timeline(provider: TBattleSpriteProvider) -> void:
 	check_eq(front.frames, 47, "pikachu front frames with content")
 	check_eq(front.origin, Vector2i(16, 47), "pikachu front MCSS origin")
 	check(is_equal_approx(front.cycle_time(), 5.8), "pikachu front loop lasts 348 ticks (%f)" % front.cycle_time())
-	check_eq(front.display_scale, 1.0, "animated sheets shown at their own size (DS pixels, 1:1)")
+	check_eq(front.display_scale, 2.0, "animated sheets shown at x2, a whole number")
 	var expected: Array[Vector2] = [Vector2(0.0, 0), Vector2(0.1, 1), Vector2(0.25, 2), Vector2(1.0, 10),
 		Vector2(2.5, 24), Vector2(4.0, 37), Vector2(5.8, 0), Vector2(6.35, 5), Vector2(12.34, 7)]
 	for pair: Vector2 in expected:
@@ -230,7 +230,7 @@ func _test_scene() -> void:
 	check(near_sprite != null and far_sprite != null, "slot sprites are TAnimatedSpeciesSprite")
 	check_eq(near_sprite.texture.resource_path.get_file(), "back_female.png", "near side shows the back sheet (female)")
 	check(far_sprite.texture.resource_path.ends_with("/charizard/front_shiny.png"), "far side shows the shiny front sheet")
-	check(near_sprite.scale.is_equal_approx(Vector2.ONE) and near.rest_scale.is_equal_approx(Vector2.ONE), "animated sheet shown 1:1, the slot scales nothing")
+	check(near_sprite.scale.is_equal_approx(Vector2(2, 2)) and near.rest_scale.is_equal_approx(Vector2.ONE), "animated sheet shown at x2, the slot adds no scale")
 	check(near_sprite.is_processing() and far_sprite.is_processing(), "both animate")
 	check(near.shadow is TSpeciesShadow and (near.shadow as Sprite2D).texture == near_sprite.texture, "shadow copies the near sprite")
 	check(near_sprite.self_modulate == Color.WHITE, "real sheets are not tinted")
@@ -245,7 +245,7 @@ func _test_scene() -> void:
 	scene.presenter.enqueue(_events(["|-end|p1a: Pikachu|Dynamax"]))
 	await process_frame
 	check_eq(near_sprite.texture.resource_path.get_file(), "back_female.png", "after Dynamax the normal sheet is back")
-	check(near_sprite.scale.is_equal_approx(Vector2.ONE), "and its own size again")
+	check(near_sprite.scale.is_equal_approx(Vector2(2, 2)), "and its x2 size again")
 	scene.presenter.enqueue(_events(["|-damage|p2a: Charizard|0 fnt", "|faint|p2a: Charizard"]))
 	await process_frame
 	check(not far_sprite.playing and far_sprite.region_enabled, "fainting freezes the frame and crops it")

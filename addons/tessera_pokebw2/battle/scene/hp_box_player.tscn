@@ -9,8 +9,8 @@
 
 [node name="PlayerHpBox" type="PanelContainer" node_paths=PackedStringArray("name_label", "gender_icon", "level_label", "hp_bar", "status_badge", "status_label", "mega_badge", "tera_badge", "tera_label", "dynamax_badge", "hp_text", "exp_bar")]
 offset_right = 114.0
-offset_bottom = 45.0
-custom_minimum_size = Vector2(114, 45)
+offset_bottom = 33.0
+custom_minimum_size = Vector2(114, 33)
 mouse_filter = 2
 theme = ExtResource("3_battle_the")
 theme_type_variation = &"BattleHpBox"
