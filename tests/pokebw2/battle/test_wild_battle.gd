@@ -539,7 +539,7 @@ func _test_field_won() -> void:
 	_watch_exp(battle)
 	var outcome: StringName = await _await_outcome(battle)
 	check_eq(outcome, TBw2WildBattle.WON, "won: the wild Pokémon fainted")
-	check(_exp_seen[0] < 0.0, "won: the player's HP box shows no experience bar (the foe's look, as B2W2's triple battles)")
+	check(_exp_seen[0] >= 0.0 and _exp_seen[1] > _exp_seen[0], "won: the player's HP box shows its experience bar, which fills (B2W2's single battle gauge; %.2f to %.2f)" % [_exp_seen[0], _exp_seen[1]])
 	check(TMapMusic.current() != battle.victory_music, "won: the victory music does not stay after the battle")
 	var record: Dictionary = battle.engine.results[0]
 	check(snivy.hp == int(record["hp"]) and snivy.hp <= 25, "won: HP written back (%d)" % snivy.hp)

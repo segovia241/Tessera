@@ -31,6 +31,8 @@ const HIDES_PAD: StringName = &"battle"
 const PROMPT_NAME: String = "[color=#f8e830]%s[/color]"
 
 @export var presenter: TBattlePresenter
+## The HP boxes stay on screen while a message is read, as in B2W2 (off: they leave for each message).
+@export var huds_with_messages: bool = true
 ## Black 2 / White 2's camera: moves only the `Stage` node; the HUD never moves.
 @export var camera: TBattleCamera
 @export var message_box: TBattleMessageBox
@@ -258,7 +260,8 @@ func _update_bottom_bar() -> void:
 		_apply_bottom_bar.call_deferred()
 
 
-## The message box and the HP boxes never show together: the box's band (its panel: B2W2's
+## With `huds_with_messages` (B2W2) the HP boxes stay while a message is read, under the box's band;
+## without it the message box and the HP boxes never show together: the box's band (its panel: B2W2's
 ## message window, `message_band.png`, drawn premultiplied so the screen shows through it as the
 ## DS blends it) while there is a message to read (no menu open, the box shown with a text), the
 ## boxes the rest of the time, as during a move's animation. They slide in when a menu opens.
@@ -267,7 +270,7 @@ func _apply_bottom_bar() -> void:
 	var menu_open: bool = command_menu.visible or move_menu.visible or target_menu.visible or party_menu.visible or (bag_menu != null and bag_menu.visible) or (status_menu != null and status_menu.visible)
 	var has_text: bool = not menu_open and not message_box.text().is_empty()
 	message_box.self_modulate = Color.WHITE if has_text else Color(0.0, 0.0, 0.0, 0.0)
-	var reading: bool = has_text and message_box.visible and not _hold_huds
+	var reading: bool = has_text and message_box.visible and not _hold_huds and not huds_with_messages
 	var slide: bool = menu_open and not _menu_was_open and not _huds_shown
 	_menu_was_open = menu_open
 	if reading != _huds_shown and not slide:

@@ -446,7 +446,8 @@ func exp_fraction(ident: String) -> float:
 		if member.display_name() == shown or member.species == shown:
 			var begin: int = member.experience_at(member.level)
 			var next: int = member.experience_at(member.level + 1) if member.level < 100 else begin
-			return clampf(float(member.experience - begin) / (next - begin), 0.0, 1.0) if next > begin else 1.0
+			# At level 100 B2W2's bar stays empty (btlv_gauge.c sets the level's EXP to 0).
+			return clampf(float(member.experience - begin) / (next - begin), 0.0, 1.0) if next > begin else 0.0
 	return -1.0
 
 

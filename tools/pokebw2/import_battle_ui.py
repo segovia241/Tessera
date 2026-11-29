@@ -12,8 +12,9 @@ Writes addons/tessera_pokebw2/battle/scene/art/bw2/:
   `disabled` greyed.
 - hpbox_foe.png, hpbox_player.png: the HP boxes of the upper screen (btlv_gauge.c): the name plate
   (435.png by 436.ncer for the foe; for the player the compact plate B2W2 gives it in triple and
-  rotation battles, 444.png by 445.ncer, the foe's look without EXP; Black 2's palette 431.pal)
-  with its empty HP bar (447.png by 448.ncer at plate + (0, 7) for the foe, (8, 7) for the player),
+  rotation battles, 438.png by 439.ncer, as btlv_gauge.c loads it for the player's side in single and double battles,
+  with its EXP bar; Black 2's palette 431.pal)
+  with its empty HP bar (447.png by 448.ncer at plate + (0, 7) for the foe, (8, 7) for the player, and the player's EXP bar, 453.png by 454.ncer at (8, 21)),
   cropped to what is drawn. In the crop the HP bar's fill (6 tiles, 48 dots) starts at (38, 6) on
   the foe's and (48, 6) on the player's; `BtlvGauge_SetPos` places them.
 - hp_digits.png: the gauge's HP number glyphs, 8x8 each, in the order 0123456789/ (434.png's tiles
@@ -113,7 +114,7 @@ GAUGE_PALETTE = "431.pal"
 GAUGE_TILES = "434.png"
 GAUGE_FILLS = {"hp_fill_green": 8, "hp_fill_yellow": 17, "hp_fill_red": 26, "exp_fill": 40}
 FOE_PLATE = ("435.png", "436.ncer")
-PLAYER_PLATE = ("444.png", "445.ncer")
+PLAYER_PLATE = ("438.png", "439.ncer")
 HP_NUMBER_TILES = "456.png"
 FIRST_DIGIT_TILE = 41
 HP_BAR = ("447.png", "448.ncer")
@@ -176,7 +177,8 @@ def hp_box(btlv: Path, palette: list, plate: tuple, bars: list) -> Image.Image:
         if index == 0:
             box = canvas.getbbox()
             strip_plate_marks(canvas)
-    return canvas.crop(box)
+    drawn = canvas.getbbox()
+    return canvas.crop((min(box[0], drawn[0]), min(box[1], drawn[1]), max(box[2], drawn[2]), max(box[3], drawn[3])))
 
 
 def hp_gauge(btlv: Path, palette: list) -> Image.Image:
@@ -383,7 +385,7 @@ def main() -> None:
     gauge_palette = read_palette(btlv / GAUGE_PALETTE)
     hp_gauge(btlv, gauge_palette).save(OUT / "hp_gauge.png")
     hp_box(btlv, gauge_palette, FOE_PLATE, [(HP_BAR, (0, 7))]).save(OUT / "hpbox_foe.png")
-    hp_box(btlv, gauge_palette, PLAYER_PLATE, [(HP_BAR, (8, 7))]).save(OUT / "hpbox_player.png")
+    hp_box(btlv, gauge_palette, PLAYER_PLATE, [(HP_BAR, (8, 7)), (EXP_BAR, (8, 21))]).save(OUT / "hpbox_player.png")
     digits = Image.new("RGBA", (88, 8), (0, 0, 0, 0))
     for d in range(10):
         digits.alpha_composite(gauge_tile(btlv, gauge_palette, FIRST_DIGIT_TILE + d), (d * 8, 0))
