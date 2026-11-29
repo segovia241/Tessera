@@ -3,18 +3,28 @@ extends Control
 ## Target selection in doubles: one button per slot, the far side's on top. `target_chosen` gives
 ## the Showdown target number (foes 1, 2; own side -1, -2). Each button is a card whose optional
 ## children show the Pokémon: `Icon` (its menu icon, from the provider given to `open`), `Gender`,
-## `Name`, `Effect` (how well the chosen move works on it, from the battle dex's type chart; empty
+## `LevelRow/Level`, `HpBar`, `Name`, `Effect` (how well the chosen move works on it, from the battle dex's type chart; empty
 ## for status moves) and `Cursor` (shown while the card has focus). Without `Name` the button's
-## own text is the name; the name is always its tooltip.
+## own text is the name.
 
 signal target_chosen(target: int)
 signal back_pressed
 
+## A target type that lets every Pokémon on the field be chosen (to look at it, not to hit it).
+const ANYONE: String = "anyone"
+
 @export var far_buttons: Array[Button] = []
 @export var near_buttons: Array[Button] = []
 @export var back_button: Button
+## The line that says what is being chosen; `open` writes `title_text`, `set_title` another one.
+@export var title_label: Label
+@export var title_text: String = "BATTLE_CHOOSE_TARGET"
 @export var male_texture: Texture2D
 @export var female_texture: Texture2D
+## Picks the HP bar's colour of a card with an `HpBar`.
+@export var style: TBattleStyle
+## The status conditions' icons, drawn on the card's `StatusIcon`.
+@export var status_icons: TPartyTextureSet
 
 var _provider: TBattleSpriteProvider = null
 var _move_type: String = ""
@@ -45,6 +55,7 @@ func _ready() -> void:
 func open(state: TBattleState, foe_side: String, per_side: int, user_index: int, target_type: String,
 		provider: TBattleSpriteProvider = null, move_type: String = "", move_category: String = "") -> void:
 	visible = true
+	set_title(title_text)
 	_provider = provider
 	_move_type = move_type
 	_move_category = move_category.to_lower()
@@ -59,6 +70,13 @@ func open(state: TBattleState, foe_side: String, per_side: int, user_index: int,
 
 func close() -> void:
 	visible = false
+
+
+## Says what is being chosen (a translation key or the text itself).
+func set_title(text: String) -> void:
+	if title_label != null:
+		title_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		title_label.text = tr(text)
 
 
 func _first_enabled(buttons: Array[Button]) -> Button:
@@ -76,19 +94,35 @@ func _fill(buttons: Array[Button], state: TBattleState, side: String, per_side: 
 		var alive: bool = mon != null and not mon.fainted
 		button.disabled = not alive or not allows(target_type, near, i, user_index)
 		var label: String = mon.name if mon != null else "-"
-		button.tooltip_text = label
 		button.modulate = Color(1, 1, 1, 0.5) if button.disabled else Color.WHITE
-		var name_label: Label = button.get_node_or_null(^"Name") as Label
+		var name_label: Label = button.find_child("Name", true, false) as Label
 		button.text = "" if name_label != null else label
 		if name_label != null:
 			name_label.text = label
-		var icon: TextureRect = button.get_node_or_null(^"Icon") as TextureRect
+		var icon: TextureRect = button.find_child("Icon", true, false) as TextureRect
 		if icon != null:
 			icon.texture = _provider.icon_or_placeholder(mon.species, mon.shiny, mon.gender == "F") if mon != null and _provider != null else null
-		var gender: TextureRect = button.get_node_or_null(^"Gender") as TextureRect
+		var gender: TextureRect = button.find_child("Gender", true, false) as TextureRect
 		if gender != null:
 			gender.texture = _gender_texture(mon)
-		var effect: Label = button.get_node_or_null(^"Effect") as Label
+			gender.visible = gender.texture != null
+		var level: Label = button.find_child("Level", true, false) as Label
+		if level != null:
+			level.text = str(mon.level) if mon != null else ""
+		var hp_bar: ProgressBar = button.find_child("HpBar", true, false) as ProgressBar
+		if hp_bar != null:
+			var max_hp: int = maxi(mon.max_hp, 1) if mon != null else 1
+			var hp: int = mon.hp if mon != null and not mon.fainted else 0
+			hp_bar.max_value = float(max_hp)
+			hp_bar.value = float(hp)
+			if style != null:
+				hp_bar.theme_type_variation = style.hp_variation(float(hp) / float(max_hp))
+		var status_icon: TextureRect = button.find_child("StatusIcon", true, false) as TextureRect
+		if status_icon != null:
+			status_icon.visible = mon != null and status_icons != null and status_icons.has(mon.status)
+			if status_icon.visible:
+				status_icon.texture = status_icons.find(mon.status)
+		var effect: Label = button.find_child("Effect", true, false) as Label
 		if effect != null:
 			effect.text = effect_text(_move_type, _move_category, mon)
 
@@ -123,6 +157,8 @@ static func effect_text(move_type: String, move_category: String, mon: TBattleSt
 
 static func allows(target_type: String, near: bool, index: int, user_index: int) -> bool:
 	match target_type:
+		ANYONE:
+			return true
 		"adjacentFoe":
 			return not near
 		"adjacentAlly":

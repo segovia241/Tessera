@@ -17,6 +17,8 @@
 [ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/battle/scene/move_menu.tscn" id="15_move_menu"]
 [ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/battle/scene/target_menu.tscn" id="16_target_men"]
 [ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/battle/scene/party_menu.tscn" id="17_party_menu"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/battle/scene/bag_menu.tscn" id="18_bag_menu"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/battle/scene/status_menu.tscn" id="19_status_menu"]
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/camera/t_battle_camera.gd" id="18_camera"]
 [ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/camera/camera_shots.tres" id="19_camera_sh"]
 [ext_resource type="JSON" path="res://addons/tessera_pokebw2/battle/camera/camera_tracks.json" id="20_camera_tr"]
@@ -38,6 +40,20 @@
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/battlebacks/field_bg.png" id="38_backdrop"]
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/battlebacks/field_base0.png" id="39_near_base"]
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/battlebacks/field_base1.png" id="40_far_base"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/select1.ogg" id="se_select1"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/decide1.ogg" id="se_decide1"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/cancel1.ogg" id="se_cancel1"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/sky/hit_normal.ogg" id="se_hit"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/sky/hit_super.ogg" id="se_hit_super"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/sky/hit_weak.ogg" id="se_hit_weak"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/battle_heal.ogg" id="se_heal"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/dead.ogg" id="se_dead"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/nageru.ogg" id="se_nageru"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/bowa2.ogg" id="se_bowa2"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/sys_91.ogg" id="se_sys_91"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/kon.ogg" id="se_kon"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/bowa1.ogg" id="se_bowa1"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/getting.ogg" id="se_getting"]
 
 [sub_resource type="Gradient" id="Gradient_1"]
 offsets = PackedFloat32Array(0, 0.375, 0.8125, 1)
@@ -79,7 +95,7 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
-[node name="BattleScene" type="Control" node_paths=PackedStringArray("presenter", "camera", "message_box", "command_menu", "move_menu", "target_menu", "party_menu", "wait_panel", "wait_cancel_button", "layouts")]
+[node name="BattleScene" type="Control" node_paths=PackedStringArray("presenter", "camera", "message_box", "command_menu", "move_menu", "target_menu", "party_menu", "bag_menu", "status_menu", "wait_panel", "wait_cancel_button", "layouts")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -95,6 +111,11 @@ command_menu = NodePath("Ui/Hud/CommandMenu")
 move_menu = NodePath("Ui/Hud/MoveMenu")
 target_menu = NodePath("Ui/Hud/TargetMenu")
 party_menu = NodePath("Ui/Hud/PartyMenu")
+bag_menu = NodePath("Ui/Hud/BagMenu")
+status_menu = NodePath("Ui/Hud/StatusMenu")
+move_sound = ExtResource("se_select1")
+choose_sound = ExtResource("se_decide1")
+cancel_sound = ExtResource("se_cancel1")
 wait_panel = NodePath("Ui/Hud/WaitPanel")
 wait_cancel_button = NodePath("Ui/Hud/WaitPanel/Cancel")
 layouts = [NodePath("Stage/Singles"), NodePath("Stage/Doubles")]
@@ -137,7 +158,7 @@ hp_box = NodePath("../../../Ui/Hud/Singles/FarABox")
 [node name="Sprite" parent="Stage/Singles/FarA"]
 
 [node name="NearA" parent="Stage/Singles" node_paths=PackedStringArray("hp_box") instance=ExtResource("9_slot")]
-position = Vector2(128, 330)
+position = Vector2(128, 346)
 near = true
 index = 0
 hp_box = NodePath("../../../Ui/Hud/Singles/NearABox")
@@ -180,7 +201,7 @@ hp_box = NodePath("../../../Ui/Hud/Doubles/FarABox")
 [node name="Sprite" parent="Stage/Doubles/FarA"]
 
 [node name="NearA" parent="Stage/Doubles" node_paths=PackedStringArray("hp_box") instance=ExtResource("9_slot")]
-position = Vector2(78, 330)
+position = Vector2(78, 346)
 near = true
 index = 0
 hp_box = NodePath("../../../Ui/Hud/Doubles/NearABox")
@@ -193,7 +214,7 @@ texture = ExtResource("10_placeholde")
 texture = ExtResource("10_placeholde")
 
 [node name="NearB" parent="Stage/Doubles" node_paths=PackedStringArray("hp_box") instance=ExtResource("9_slot")]
-position = Vector2(226, 330)
+position = Vector2(226, 346)
 near = true
 index = 1
 hp_box = NodePath("../../../Ui/Hud/Doubles/NearBBox")
@@ -238,8 +259,8 @@ anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -226.0
 offset_right = -117.0
-offset_top = 248.0
-offset_bottom = 282.0
+offset_top = 288.0
+offset_bottom = 322.0
 grow_horizontal = 0
 scale = Vector2(2, 2)
 
@@ -276,8 +297,8 @@ anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -226.0
 offset_right = -117.0
-offset_top = 176.0
-offset_bottom = 210.0
+offset_top = 216.0
+offset_bottom = 250.0
 grow_horizontal = 0
 scale = Vector2(2, 2)
 
@@ -288,8 +309,8 @@ anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -226.0
 offset_right = -117.0
-offset_top = 248.0
-offset_bottom = 282.0
+offset_top = 288.0
+offset_bottom = 322.0
 grow_horizontal = 0
 scale = Vector2(2, 2)
 
@@ -304,6 +325,12 @@ visible = false
 visible = false
 
 [node name="PartyMenu" parent="Ui/Hud" instance=ExtResource("17_party_menu")]
+visible = false
+
+[node name="BagMenu" parent="Ui/Hud" instance=ExtResource("18_bag_menu")]
+visible = false
+
+[node name="StatusMenu" parent="Ui/Hud" instance=ExtResource("19_status_menu")]
 visible = false
 
 [node name="WaitPanel" type="Control" parent="Ui/Hud"]
@@ -341,6 +368,10 @@ message_box = NodePath("../Ui/Hud/MessageBox")
 clock = NodePath("Clock")
 mega_cutin_scene = ExtResource("23_mega_cutin")
 dynamax_cutin_scene = ExtResource("24_dynamax_cutin")
+hit_sound = ExtResource("se_hit")
+hit_super_sound = ExtResource("se_hit_super")
+hit_weak_sound = ExtResource("se_hit_weak")
+heal_sound = ExtResource("se_heal")
 
 [node name="Clock" type="Timer" parent="Presenter"]
 one_shot = true
@@ -348,6 +379,13 @@ one_shot = true
 [node name="Effects" type="Node" parent="."]
 script = ExtResource("3_t_battle_e")
 ball_texture = ExtResource("37_ball")
+faint_sound = ExtResource("se_dead")
+ball_throw_sound = ExtResource("se_nageru")
+ball_open_sound = ExtResource("se_bowa2")
+ball_close_sound = ExtResource("se_sys_91")
+ball_bounce_sound = ExtResource("se_kon")
+ball_shake_sound = ExtResource("se_bowa1")
+ball_caught_sound = ExtResource("se_getting")
 mega_scene = ExtResource("21_mega_effect")
 species_scenes = Dictionary[String, PackedScene]({
 "groudon": ExtResource("26_primal_groudon"),

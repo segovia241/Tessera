@@ -1,6 +1,7 @@
 """Renders B2W2's interface sound effects from pokebw2's sound data with NoomEngine's sequence player
 (tools/rpg/nds_sseq.py), for the game's menus: python3 tools/pokebw2/import_ui_sounds.py [pokebw2] [NoomEngine]
--> addons/tessera_pokebw2/audio/se/<name>.ogg, trimmed of the silence after the last note.
+-> addons/tessera_pokebw2/audio/se/<name>.ogg, trimmed of the silence after the last note. A sound
+already there is left as it is (delete it to render it again).
 The field menu (src/ov036/field_menu.c) plays SEQ_SE_OPEN1 when it opens, SEQ_SE_CLOSE1 when it
 closes, SEQ_SE_SELECT1 when the cursor moves and SEQ_SE_DECIDE1 on a choice.
 """
@@ -16,6 +17,13 @@ SOUNDS = {
     "decide1": "a choice is made",
     "cancel1": "back out of a choice",
     "save": "the game is saved",
+    "dead": "a Pokémon faints (effect 010)",
+    "nageru": "a Poké Ball is thrown (effect 009, the capture)",
+    "bowa2": "the Ball opens: the Pokémon goes in, or breaks out",
+    "sys_91": "the Ball closes on the Pokémon",
+    "kon": "the Ball bounces on the ground",
+    "bowa1": "the Ball shakes",
+    "getting": "the Ball clicks shut: caught",
 }
 
 
@@ -27,6 +35,8 @@ def main() -> None:
     out_dir = ROOT / "addons/tessera_pokebw2/audio/se"
     out_dir.mkdir(parents=True, exist_ok=True)
     for name in SOUNDS:
+        if (out_dir / (name + ".ogg")).exists():
+            continue
         raw = out_dir / (name + ".raw.ogg")
         render(str(pokebw2 / "res/sound"), name, str(raw), group="se", one_shot=True)
         out = out_dir / (name + ".ogg")

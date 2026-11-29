@@ -24,6 +24,20 @@ const TERASTALLIZE: String = "terastallize"
 @export var dynamax_toggle: Button
 @export var tera_toggle: Button
 @export var back_button: Button
+## The details of the focused move: its type's sprite (its icon when it has no sprite), its
+## category's icon and its accuracy.
+@export var type_icon: TextureRect
+@export var category_icon: TextureRect
+@export var accuracy_label: Label
+## What `accuracy_label` says (`{value}` replaced; `accuracy_none` for a move that never misses).
+@export var accuracy_text: String = "BATTLE_MOVE_ACCURACY"
+@export var accuracy_none: String = "-"
+## The focused move's type in words, in its colour, and one line with its category, power and
+## accuracy ("Special / 90 BP / Acc. 100").
+@export var type_name_label: Label
+@export var info_label: Label
+@export var info_joiner: String = " / "
+@export var category_icon_dir: String = "res://addons/tessera_pokebw2/art/bw2/ui/summary/categories/"
 @export var data: TBattleData
 @export var style: TBattleStyle
 ## Type colours, before `style`'s.
@@ -32,11 +46,17 @@ const TERASTALLIZE: String = "terastallize"
 var active: TBattleRequest.ActiveSlot = null
 var effect_target: TBattleState.Mon = null
 var _mega_flag: String = MEGA
+## The toggles of the mechanics the Pokémon can use now; only one of them is on screen.
+var _available: Array[Button] = []
 
 
 func _ready() -> void:
 	for i: int in move_buttons.size():
 		move_buttons[i].pressed.connect(_on_move.bind(i))
+		move_buttons[i].focus_entered.connect(_show_details.bind(i))
+	for label: Label in [accuracy_label, type_name_label, info_label]:
+		if label != null:
+			label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	for toggle: Button in _toggles():
 		toggle.toggle_mode = true
 		toggle.toggled.connect(_on_toggled.bind(toggle))
@@ -55,6 +75,7 @@ func _ready() -> void:
 func open(slot: TBattleRequest.ActiveSlot, blocked: PackedStringArray, keep_mechanic: String = "") -> void:
 	active = slot
 	visible = true
+	_available.clear()
 	_mega_flag = MEGA
 	if slot.can_mega_evolve_x:
 		_mega_flag = MEGA_X
@@ -72,8 +93,9 @@ func open(slot: TBattleRequest.ActiveSlot, blocked: PackedStringArray, keep_mech
 	if tera_toggle != null and slot.can_terastallize_now():
 		tera_toggle.text = tr(&"BATTLE_MECH_TERA").format({"type": tr(StringName("BATTLE_TYPE_" + slot.can_terastallize.to_upper()))})
 	var keep: Button = _toggle_for(keep_mechanic)
-	if keep != null and keep.visible:
+	if keep != null and _available.has(keep):
 		keep.set_pressed_no_signal(true)
+	_show_one(keep if keep != null and _available.has(keep) else null)
 	_refresh()
 	var first: Button = _first_enabled()
 	if first != null:
@@ -102,8 +124,9 @@ func set_mechanic(flag: String) -> void:
 	for toggle: Button in _toggles():
 		toggle.set_pressed_no_signal(false)
 	var on: Button = _toggle_for(flag)
-	if on != null and on.visible:
+	if on != null and _available.has(on):
 		on.set_pressed_no_signal(true)
+		_show_one(on)
 	_refresh()
 
 
@@ -150,7 +173,37 @@ func _refresh() -> void:
 		if shown != null:
 			label = data.move_name(TBattleSpriteProvider.to_id(shown.name), shown.name) if data != null else shown.name
 		button.show_move(label, type_name, color, base.pp, base.max_pp, enabled, category)
+		button.accuracy = entry.accuracy if entry != null and not entry.always_hits else 0
+		button.power = entry.base_power if entry != null else 0
 		button.set_effect(TBattleTargetMenu.effect_text(type_name, category, effect_target))
+	var focused: int = move_buttons.find(get_viewport().gui_get_focus_owner() as TBattleMoveButton) if is_inside_tree() else -1
+	_show_details(maxi(focused, 0))
+
+
+func _show_details(index: int) -> void:
+	var button: TBattleMoveButton = move_buttons[index] if index < move_buttons.size() else null
+	var known: bool = button != null and button.max_pp > 0
+	if accuracy_label != null:
+		var value: String = str(button.accuracy) if known and button.accuracy > 0 else accuracy_none
+		accuracy_label.text = tr(accuracy_text).format({"value": value})
+	if type_name_label != null:
+		type_name_label.text = tr(StringName("BATTLE_TYPE_" + button.type_name.to_upper())) if known and not button.type_name.is_empty() else ""
+		if types != null and known:
+			type_name_label.add_theme_color_override(&"font_color", types.color(button.type_name))
+	if info_label != null:
+		var parts: PackedStringArray = PackedStringArray()
+		if known and not button.category.is_empty():
+			parts.append(TPokemonText.category_name(button.category))
+			if button.power > 0:
+				parts.append(tr(&"BATTLE_MOVE_POWER").format({"value": button.power}))
+			parts.append(tr(accuracy_text).format({"value": button.accuracy}) if button.accuracy > 0 else tr(&"BATTLE_MOVE_NEVER_MISSES"))
+		info_label.text = info_joiner.join(parts)
+	if type_icon != null:
+		var sprite: Texture2D = types.sprite(button.type_name) if known and types != null else null
+		type_icon.texture = sprite if sprite != null or not known or types == null else types.icon(button.type_name)
+	if category_icon != null:
+		var path: String = category_icon_dir.path_join(button.category.to_lower() + ".png") if known else ""
+		category_icon.texture = load(path) as Texture2D if known and not button.category.is_empty() and ResourceLoader.exists(path) else null
 
 
 func _on_move(index: int) -> void:
@@ -162,7 +215,21 @@ func _on_toggled(on: bool, toggle: Button) -> void:
 		for other: Button in _toggles():
 			if other != toggle:
 				other.set_pressed_no_signal(false)
+	elif _available.size() > 1:
+		var next: Button = _available[(_available.find(toggle) + 1) % _available.size()]
+		var focused: bool = toggle.has_focus()
+		_show_one(next)
+		if focused:
+			next.grab_focus()
 	_refresh()
+
+
+## Leaves one mechanic's toggle on screen: `toggle`, or the first the Pokémon can use. With several
+## to choose from, turning the shown one off brings the next.
+func _show_one(toggle: Button) -> void:
+	var shown: Button = toggle if toggle != null else (_available[0] if not _available.is_empty() else null)
+	for other: Button in _toggles():
+		other.visible = other == shown
 
 
 func _show_toggle(toggle: Button, on: bool) -> void:
@@ -170,6 +237,8 @@ func _show_toggle(toggle: Button, on: bool) -> void:
 		return
 	toggle.visible = on
 	toggle.set_pressed_no_signal(false)
+	if on:
+		_available.append(toggle)
 
 
 func _toggle_for(flag: String) -> Button:

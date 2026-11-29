@@ -6,8 +6,9 @@
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/hpbox_foe.png" id="4_plate"]
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/gender_male.png" id="5_male"]
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/gender_female.png" id="6_female"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/party/ui/status_icons.tres" id="st_icons"]
 
-[node name="HpBox" type="PanelContainer" node_paths=PackedStringArray("name_label", "gender_icon", "level_label", "hp_bar", "status_badge", "status_label", "mega_badge", "tera_badge", "tera_label", "dynamax_badge")]
+[node name="HpBox" type="PanelContainer" node_paths=PackedStringArray("name_label", "gender_icon", "level_label", "hp_bar", "status_badge", "status_label", "status_icon", "mega_badge", "tera_badge", "tera_label", "dynamax_badge")]
 offset_right = 104.0
 offset_bottom = 27.0
 custom_minimum_size = Vector2(104, 27)
@@ -16,14 +17,16 @@ theme = ExtResource("3_battle_the")
 theme_type_variation = &"BattleHpBox"
 script = ExtResource("1_t_battle_h")
 slide_from = Vector2(-260, 0)
-name_label = NodePath("Frame/Name")
-gender_icon = NodePath("Frame/Gender")
+name_label = NodePath("Frame/Title/Name")
+gender_icon = NodePath("Frame/Title/Gender")
 male_texture = ExtResource("5_male")
 female_texture = ExtResource("6_female")
-level_label = NodePath("Frame/Level")
+level_label = NodePath("Frame/LevelRow/Level")
 hp_bar = NodePath("Frame/HpBar")
 status_badge = NodePath("Frame/Badges/Status")
 status_label = NodePath("Frame/Badges/Status/Label")
+status_icon = NodePath("Frame/StatusIcon")
+status_icons = ExtResource("st_icons")
 mega_badge = NodePath("Frame/Badges/Mega")
 tera_badge = NodePath("Frame/Badges/Tera")
 tera_label = NodePath("Frame/Badges/Tera/Label")
@@ -44,39 +47,50 @@ mouse_filter = 2
 texture = ExtResource("4_plate")
 stretch_mode = 2
 
-[node name="Name" type="Label" parent="Frame"]
+[node name="Title" type="HBoxContainer" parent="Frame"]
 layout_mode = 0
 offset_left = 2.0
 offset_top = 0.0
-offset_right = 67.0
-offset_bottom = 13.0
+offset_right = 70.0
+offset_bottom = 15.0
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="Name" type="Label" parent="Frame/Title"]
+layout_mode = 2
 theme_type_variation = &"BattleBoxName"
 text = "Pikachu"
-horizontal_alignment = 0
 vertical_alignment = 1
-clip_text = true
 
-[node name="Gender" type="TextureRect" parent="Frame"]
-layout_mode = 0
-offset_left = 69.0
-offset_top = 7.0
-offset_right = 77.0
-offset_bottom = 17.0
+[node name="Gender" type="TextureRect" parent="Frame/Title"]
+custom_minimum_size = Vector2(8, 10)
+layout_mode = 2
+size_flags_vertical = 4
 mouse_filter = 2
 texture = ExtResource("5_male")
 stretch_mode = 2
 
-[node name="Level" type="Label" parent="Frame"]
+[node name="LevelRow" type="HBoxContainer" parent="Frame"]
 layout_mode = 0
-offset_left = 86.0
-offset_top = 5.0
+offset_left = 60.0
+offset_top = 3.0
 offset_right = 106.0
-offset_bottom = 14.0
+offset_bottom = 17.0
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 2
+
+[node name="Caption" type="Label" parent="Frame/LevelRow"]
+layout_mode = 2
+theme_type_variation = &"BattlePbsTag"
+text = "BATTLE_LEVEL_CAPTION"
+vertical_alignment = 1
+
+[node name="Level" type="Label" parent="Frame/LevelRow"]
+layout_mode = 2
 theme_type_variation = &"BattleBoxNumber"
 text = "50"
-horizontal_alignment = 0
 vertical_alignment = 1
-clip_text = true
 
 [node name="HpBar" type="ProgressBar" parent="Frame"]
 layout_mode = 0
@@ -88,6 +102,16 @@ mouse_filter = 2
 theme_type_variation = &"BattleHpBarHigh"
 value = 72.0
 show_percentage = false
+
+[node name="StatusIcon" type="TextureRect" parent="Frame"]
+visible = false
+layout_mode = 0
+offset_left = 8.0
+offset_top = 21.0
+offset_right = 40.0
+offset_bottom = 29.0
+mouse_filter = 2
+stretch_mode = 2
 
 [node name="Badges" type="HBoxContainer" parent="Frame"]
 layout_mode = 0

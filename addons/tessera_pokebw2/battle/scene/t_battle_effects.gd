@@ -63,6 +63,15 @@ signal effect_started(effect: StringName, slot: TBattleSlot)
 @export var ball_throw_time: float = 0.5
 @export var ball_shake_time: float = 0.5
 @export var ball_caught_tint: Color = Color(0.55, 0.55, 0.6)
+## B2W2's sounds: a Pokémon fainting (effect 010) and the capture's (effect 009): the throw, the
+## Ball opening (the Pokémon going in or breaking out), closing, bouncing, each shake and the catch.
+@export var faint_sound: AudioStream
+@export var ball_throw_sound: AudioStream
+@export var ball_open_sound: AudioStream
+@export var ball_close_sound: AudioStream
+@export var ball_bounce_sound: AudioStream
+@export var ball_shake_sound: AudioStream
+@export var ball_caught_sound: AudioStream
 @export var z_tint: Color = Color(2.2, 1.9, 0.9)
 
 var speed: float = 1.0
@@ -108,6 +117,7 @@ func faint(slot: TBattleSlot) -> void:
 	var sprite: Sprite2D = slot.sprite
 	if sprite == null or not sprite.visible:
 		return
+	_sound(faint_sound)
 	if slot.shadow != null and slot.shadow.visible:
 		var fade: Tween = _tween()
 		fade.tween_property(slot.shadow, "modulate:a", 0.0, shadow_fade_time)
@@ -168,12 +178,14 @@ func throw_ball(slot: TBattleSlot, shakes: int, caught: bool) -> void:
 	var fly: Callable = func(t: float) -> void:
 		ball.position = start.lerp(above, t) + Vector2(0.0, -arc * 4.0 * t * (1.0 - t))
 		ball.rotation = t * TAU * 2.0
+	_sound(ball_throw_sound)
 	var throw: Tween = _tween()
 	throw.tween_method(fly, 0.0, 1.0, ball_throw_time)
 	await _play(throw)
 	_ball.rotation = 0.0
 	_ball.region_rect = Rect2(Vector2(ball_frame_size.x, 0.0), Vector2(ball_frame_size))
 	var sprite: Sprite2D = slot.sprite
+	_sound(ball_open_sound)
 	if sprite != null and sprite.visible:
 		var take: Tween = _tween()
 		take.set_parallel(true)
@@ -182,12 +194,16 @@ func throw_ball(slot: TBattleSlot, shakes: int, caught: bool) -> void:
 		await _play(take)
 		sprite.visible = false
 	_ball.region_rect = Rect2(Vector2.ZERO, Vector2(ball_frame_size))
+	_sound(ball_close_sound)
 	var drop: Tween = _tween()
+	drop.tween_callback(_sound.bind(ball_bounce_sound)).set_delay(0.09)
+	drop.set_parallel(true)
 	drop.tween_property(_ball, "position", feet + Vector2(0.0, -15.0 * ball_scale), 0.25).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 	await _play(drop)
 	for i: int in shakes:
 		var shake: Tween = _tween()
 		shake.tween_interval(ball_shake_time * 0.4)
+		shake.tween_callback(_sound.bind(ball_shake_sound))
 		shake.tween_property(_ball, "rotation", -0.35, ball_shake_time * 0.15)
 		shake.tween_property(_ball, "rotation", 0.35, ball_shake_time * 0.15)
 		shake.tween_property(_ball, "rotation", 0.0, ball_shake_time * 0.15)
@@ -195,10 +211,12 @@ func throw_ball(slot: TBattleSlot, shakes: int, caught: bool) -> void:
 	if caught:
 		var dim: Tween = _tween()
 		dim.tween_interval(ball_shake_time * 0.4)
+		dim.tween_callback(_sound.bind(ball_caught_sound))
 		dim.tween_property(_ball, "modulate", ball_caught_tint, 0.2)
 		await _play(dim)
 		return
 	_ball.region_rect = Rect2(Vector2(ball_frame_size.x, 0.0), Vector2(ball_frame_size))
+	_sound(ball_open_sound)
 	if sprite != null:
 		slot.reset_sprite()
 		sprite.visible = true
@@ -248,7 +266,31 @@ func hit(slot: TBattleSlot) -> void:
 
 func stat_change(slot: TBattleSlot, up: bool) -> void:
 	effect_started.emit(&"stat_up" if up else &"stat_down", slot)
-	await _flash(slot, stat_up_tint if up else stat_down_tint)
+	if not await _play_on(slot, "stat_up" if up else "stat_down"):
+		await _flash(slot, stat_up_tint if up else stat_down_tint)
+
+
+## A Pokémon gets HP back from an item or an ability: B2W2's recovery effect (046), or the one of
+## an item of the bag being used on it (045) with `from_bag`.
+func heal(slot: TBattleSlot, from_bag: bool = false) -> void:
+	effect_started.emit(&"heal", slot)
+	await _play_on(slot, "use_item" if from_bag else "heal")
+
+
+## Plays one of Black 2 / White 2's effects on a Pokémon (`TBw2EffectPlayer` with `user`), on the
+## layout the slot is in. False when the effect is not there or effects are off.
+func _play_on(slot: TBattleSlot, effect_id: String) -> bool:
+	var space: Node2D = slot.get_parent() as Node2D if slot != null else null
+	if space == null or speed <= 0.0 or not TBw2EffectPlayer.has_effect(effect_id):
+		return false
+	var player: TBw2EffectPlayer = TBw2EffectPlayer.new()
+	player.name = "Effect_" + effect_id
+	player.user = slot
+	space.add_child(player)
+	player.setup(effect_id, speed)
+	if not player.is_done():
+		await player.finished
+	return true
 
 
 func form_change(slot: TBattleSlot, sheet: TSpeciesSheet, tint: Color) -> void:
@@ -377,9 +419,9 @@ func _can_play(slot: TBattleSlot, scene: PackedScene) -> bool:
 
 ## A weather starts (or goes on, `upkeep`): as in B2W2, only the start has an animation, played
 ## on `space` (the layout shown) before the message.
-func weather(weather_id: String, upkeep: bool, space: Node2D = null) -> void:
+func weather(weather_id: String, _upkeep: bool, space: Node2D = null) -> void:
 	effect_started.emit(&"weather", null)
-	if upkeep or space == null or speed <= 0.0:
+	if space == null or speed <= 0.0:
 		return
 	var effect_id: String = weather_effects.get(weather_id, "")
 	if effect_id.is_empty() or not TBw2EffectPlayer.has_effect(effect_id):
@@ -454,6 +496,11 @@ func _flash(slot: TBattleSlot, tint: Color) -> void:
 	tween.tween_property(sprite, "modulate", tint, pulse_time * 0.3)
 	tween.tween_property(sprite, "modulate", slot.body_tint, pulse_time * 0.3)
 	await _play(tween)
+
+
+func _sound(stream: AudioStream) -> void:
+	if speed > 0.0:
+		TAudio.play_ui(stream)
 
 
 func _tween() -> Tween:

@@ -160,6 +160,7 @@ APP_SPECIES_ART_REMOVE,Remove from the project,Quitar del proyecto
 APP_SPECIES_ART_FRAME_WIDTH,W ,Ancho 
 APP_SPECIES_ART_FRAME_HEIGHT,H ,Alto 
 APP_SPECIES_ART_TICKS,Ticks ,Ticks 
+APP_SPECIES_ART_HEIGHT,Height ,Altura 
 APP_SPECIES_ART_APPLY,Cut again,Volver a cortar
 APP_SPECIES_ART_PLAY,Play,Reproducir
 APP_SPECIES_ART_CRY,Cry,Grito

@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/battle/scene/party_button.tscn" id="2_party_butt"]
 [ext_resource type="Theme" path="res://addons/tessera_pokebw2/battle/scene/battle_theme.tres" id="3_battle_the"]
 
-[node name="PartyMenu" type="PanelContainer" node_paths=PackedStringArray("buttons", "back_button", "title_label")]
+[node name="PartyMenu" type="Control" node_paths=PackedStringArray("buttons", "back_button", "title_label")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,113 +12,72 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("3_battle_the")
-theme_type_variation = &"BattlePartyPanel"
 script = ExtResource("1_t_battle_p")
-buttons = [NodePath("Rows/Grid/Member1"), NodePath("Rows/Grid/Member2"), NodePath("Rows/Grid/Member3"), NodePath("Rows/Grid/Member4"), NodePath("Rows/Grid/Member5"), NodePath("Rows/Grid/Member6")]
-back_button = NodePath("Rows/Top/Back")
-title_label = NodePath("Rows/Top/Title")
+buttons = [NodePath("Stage/Grid/Member1"), NodePath("Stage/Grid/Member2"), NodePath("Stage/Grid/Member3"), NodePath("Stage/Grid/Member4"), NodePath("Stage/Grid/Member5"), NodePath("Stage/Grid/Member6")]
+back_button = NodePath("Stage/Info/Back")
+title_label = NodePath("Stage/Info/Title")
 
-[node name="Rows" type="VBoxContainer" parent="."]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 6
+[node name="Stage" type="Control" parent="."]
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 180.0
+scale = Vector2(2, 2)
 
-[node name="Top" type="HBoxContainer" parent="Rows"]
-layout_mode = 2
-mouse_filter = 2
+[node name="Shade" type="ColorRect" parent="Stage"]
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 180.0
+color = Color(0.06, 0.06, 0.09, 0.55)
 
-[node name="Title" type="Label" parent="Rows/Top"]
+[node name="Grid" type="GridContainer" parent="Stage"]
+layout_mode = 0
+offset_left = 8.0
+offset_right = 312.0
+offset_bottom = 144.0
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 2
+
+[node name="Member1" parent="Stage/Grid" instance=ExtResource("2_party_butt")]
 layout_mode = 2
-size_flags_horizontal = 3
-theme_type_variation = &"BattleTitle"
+
+[node name="Member2" parent="Stage/Grid" instance=ExtResource("2_party_butt")]
+layout_mode = 2
+
+[node name="Member3" parent="Stage/Grid" instance=ExtResource("2_party_butt")]
+layout_mode = 2
+
+[node name="Member4" parent="Stage/Grid" instance=ExtResource("2_party_butt")]
+layout_mode = 2
+
+[node name="Member5" parent="Stage/Grid" instance=ExtResource("2_party_butt")]
+layout_mode = 2
+
+[node name="Member6" parent="Stage/Grid" instance=ExtResource("2_party_butt")]
+layout_mode = 2
+
+[node name="Info" type="Panel" parent="Stage"]
+layout_mode = 0
+offset_top = 144.0
+offset_right = 320.0
+offset_bottom = 180.0
+theme_type_variation = &"BattlePbsBand"
+
+[node name="Title" type="Label" parent="Stage/Info"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 9.0
+offset_right = 256.0
+offset_bottom = 27.0
+theme_type_variation = &"BattleBoxName"
 text = "BATTLE_CHOOSE_SWITCH"
 vertical_alignment = 1
 
-[node name="Back" type="Button" parent="Rows/Top"]
-layout_mode = 2
-custom_minimum_size = Vector2(80, 30)
-theme_type_variation = &"BattleSmallButton"
+[node name="Back" type="Button" parent="Stage/Info"]
+layout_mode = 0
+offset_left = 264.0
+offset_top = 9.0
+offset_right = 308.0
+offset_bottom = 27.0
+theme_type_variation = &"BattlePbsPill"
 text = "BATTLE_BACK"
-
-[node name="Grid" type="GridContainer" parent="Rows"]
-layout_mode = 2
-size_flags_vertical = 3
-mouse_filter = 2
-theme_override_constants/h_separation = 6
-theme_override_constants/v_separation = 6
-columns = 2
-
-[node name="Member1" parent="Rows/Grid" instance=ExtResource("2_party_butt")]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="Member2" parent="Rows/Grid" instance=ExtResource("2_party_butt")]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="Name" parent="Rows/Grid/Member2/Content/Info/Top"]
-text = "Bulbasaur"
-
-[node name="Tag" parent="Rows/Grid/Member2/Content/Info/Top"]
-visible = false
-
-[node name="Status" parent="Rows/Grid/Member2/Content/Info/Bottom"]
-visible = false
-
-[node name="Member3" parent="Rows/Grid" instance=ExtResource("2_party_butt")]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="Name" parent="Rows/Grid/Member3/Content/Info/Top"]
-text = "Charmander"
-
-[node name="Tag" parent="Rows/Grid/Member3/Content/Info/Top"]
-visible = false
-
-[node name="Status" parent="Rows/Grid/Member3/Content/Info/Bottom"]
-visible = false
-
-[node name="Member4" parent="Rows/Grid" instance=ExtResource("2_party_butt")]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="Name" parent="Rows/Grid/Member4/Content/Info/Top"]
-text = "Squirtle"
-
-[node name="Tag" parent="Rows/Grid/Member4/Content/Info/Top"]
-visible = false
-
-[node name="Status" parent="Rows/Grid/Member4/Content/Info/Bottom"]
-visible = false
-
-[node name="Member5" parent="Rows/Grid" instance=ExtResource("2_party_butt")]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="Name" parent="Rows/Grid/Member5/Content/Info/Top"]
-text = "Eevee"
-
-[node name="Tag" parent="Rows/Grid/Member5/Content/Info/Top"]
-visible = false
-
-[node name="Status" parent="Rows/Grid/Member5/Content/Info/Bottom"]
-visible = false
-
-[node name="Member6" parent="Rows/Grid" instance=ExtResource("2_party_butt")]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="Name" parent="Rows/Grid/Member6/Content/Info/Top"]
-text = "Vulpix"
-
-[node name="Tag" parent="Rows/Grid/Member6/Content/Info/Top"]
-visible = false
-
-[node name="Status" parent="Rows/Grid/Member6/Content/Info/Bottom"]
-visible = false

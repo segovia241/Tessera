@@ -6,128 +6,185 @@
 [ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/battle/scene/move_button.tscn" id="4_move_butto"]
 [ext_resource type="Theme" path="res://addons/tessera_pokebw2/battle/scene/battle_theme.tres" id="5_battle_the"]
 [ext_resource type="Resource" path="res://addons/tessera_pokebw2/types/type_set.tres" id="6_types"]
-[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/plate/plate_fill.png" id="fill"]
-[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/plate/return_icon.png" id="return"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/pbs/ui/mech_mega.png" id="mech_mega"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/pbs/ui/mech_zmove.png" id="mech_zmove"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/pbs/ui/mech_dynamax.png" id="mech_dynamax"]
 
-[node name="MoveMenu" type="Control" node_paths=PackedStringArray("move_buttons", "mega_toggle", "z_toggle", "dynamax_toggle", "tera_toggle", "back_button")]
+[node name="MoveMenu" type="Control" node_paths=PackedStringArray("move_buttons", "mega_toggle", "z_toggle", "dynamax_toggle", "tera_toggle", "back_button", "type_name_label", "info_label")]
 layout_mode = 3
-anchors_preset = 12
-anchor_top = 1.0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 16.0
-offset_top = -36.0
-offset_right = -8.0
-offset_bottom = -12.0
 grow_horizontal = 2
-grow_vertical = 0
+grow_vertical = 2
 mouse_filter = 2
 theme = ExtResource("5_battle_the")
 script = ExtResource("1_t_battle_m")
-move_buttons = [NodePath("Plates/Move1"), NodePath("Plates/Move2"), NodePath("Plates/Move3"), NodePath("Plates/Move4")]
-mega_toggle = NodePath("Top/Mega")
-z_toggle = NodePath("Top/ZMove")
-dynamax_toggle = NodePath("Top/Dynamax")
-tera_toggle = NodePath("Top/Tera")
-back_button = NodePath("Plates/Back")
+move_buttons = [NodePath("Stage/Plates/Move1"), NodePath("Stage/Plates/Move2"), NodePath("Stage/Plates/Move3"), NodePath("Stage/Plates/Move4")]
+mega_toggle = NodePath("Stage/Top/Mega")
+z_toggle = NodePath("Stage/Top/ZMove")
+dynamax_toggle = NodePath("Stage/Top/Dynamax")
+tera_toggle = NodePath("Stage/Top/Tera")
+back_button = NodePath("Stage/Info/Back")
+type_name_label = NodePath("Stage/Info/TypeName")
+info_label = NodePath("Stage/Info/Line")
 data = ExtResource("2_battle_dat")
 style = ExtResource("3_battle_sty")
 types = ExtResource("6_types")
 
-[node name="Top" type="HBoxContainer" parent="."]
+[node name="Stage" type="Control" parent="."]
 layout_mode = 0
-offset_top = -26.0
-offset_right = 616.0
-offset_bottom = -6.0
+offset_right = 320.0
+offset_bottom = 180.0
+scale = Vector2(2, 2)
 mouse_filter = 2
-theme_override_constants/separation = 6
 
-[node name="Mega" type="Button" parent="Top"]
+[node name="Shade" type="ColorRect" parent="Stage"]
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+color = Color(0.06, 0.06, 0.09, 0.55)
+
+[node name="Top" type="HBoxContainer" parent="Stage"]
+layout_mode = 0
+offset_top = 10.0
+offset_right = 320.0
+offset_bottom = 30.0
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Mega" type="Button" parent="Stage/Top"]
 layout_mode = 2
 custom_minimum_size = Vector2(0, 20)
-theme_type_variation = &"BattleTabSmall"
+theme_type_variation = &"BattlePbsMechMega"
 toggle_mode = true
 text = "BATTLE_MECH_MEGA"
 
-[node name="ZMove" type="Button" parent="Top"]
+[node name="Icon" type="TextureRect" parent="Stage/Top/Mega"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -22.0
+offset_top = -16.0
+offset_right = 10.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("mech_mega")
+stretch_mode = 2
+
+[node name="ZMove" type="Button" parent="Stage/Top"]
 layout_mode = 2
 custom_minimum_size = Vector2(0, 20)
-theme_type_variation = &"BattleTabSmall"
+theme_type_variation = &"BattlePbsMechZ"
 toggle_mode = true
 text = "BATTLE_MECH_ZMOVE"
 
-[node name="Dynamax" type="Button" parent="Top"]
+[node name="Icon" type="TextureRect" parent="Stage/Top/ZMove"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -22.0
+offset_top = -16.0
+offset_right = 10.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("mech_zmove")
+stretch_mode = 2
+
+[node name="Dynamax" type="Button" parent="Stage/Top"]
 layout_mode = 2
 custom_minimum_size = Vector2(0, 20)
-theme_type_variation = &"BattleTabSmall"
+theme_type_variation = &"BattlePbsMechDynamax"
 toggle_mode = true
 text = "BATTLE_MECH_DYNAMAX"
 
-[node name="Tera" type="Button" parent="Top"]
+[node name="Icon" type="TextureRect" parent="Stage/Top/Dynamax"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -22.0
+offset_top = -16.0
+offset_right = 10.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("mech_dynamax")
+stretch_mode = 2
+
+[node name="Tera" type="Button" parent="Stage/Top"]
 layout_mode = 2
 custom_minimum_size = Vector2(0, 20)
-theme_type_variation = &"BattleTabSmall"
+theme_type_variation = &"BattlePbsMechTera"
 toggle_mode = true
 text = "BATTLE_MECH_TERA"
 
-[node name="Plates" type="HBoxContainer" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Plates" type="GridContainer" parent="Stage"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 36.0
+offset_right = 288.0
+offset_bottom = 132.0
 mouse_filter = 2
-theme_override_constants/separation = 12
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 2
 
-[node name="Move1" parent="Plates" instance=ExtResource("4_move_butto")]
+[node name="Move1" parent="Stage/Plates" instance=ExtResource("4_move_butto")]
 layout_mode = 2
-size_flags_horizontal = 3
 
-[node name="Move2" parent="Plates" instance=ExtResource("4_move_butto")]
+[node name="Move2" parent="Stage/Plates" instance=ExtResource("4_move_butto")]
 layout_mode = 2
-size_flags_horizontal = 3
 
-[node name="Move3" parent="Plates" instance=ExtResource("4_move_butto")]
+[node name="Move3" parent="Stage/Plates" instance=ExtResource("4_move_butto")]
 layout_mode = 2
-size_flags_horizontal = 3
 
-[node name="Move4" parent="Plates" instance=ExtResource("4_move_butto")]
+[node name="Move4" parent="Stage/Plates" instance=ExtResource("4_move_butto")]
 layout_mode = 2
-size_flags_horizontal = 3
 
-[node name="Back" type="Button" parent="Plates"]
-custom_minimum_size = Vector2(36, 24)
-layout_mode = 2
-theme_type_variation = &"BattlePlate"
-tooltip_text = "BATTLE_BACK"
-
-[node name="Fill" type="NinePatchRect" parent="Plates/Back"]
-show_behind_parent = true
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Info" type="Panel" parent="Stage"]
+layout_mode = 0
+offset_top = 138.0
+offset_right = 320.0
+offset_bottom = 180.0
 mouse_filter = 2
-self_modulate = Color(0.224, 0.224, 0.322, 1)
-texture = ExtResource("fill")
-patch_margin_left = 8
-patch_margin_right = 8
+theme_type_variation = &"BattlePbsBand"
 
-[node name="Icon" type="TextureRect" parent="Plates/Back"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -5.0
-offset_top = -4.0
-offset_right = 4.0
-offset_bottom = 4.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("return")
+[node name="TypeName" type="Label" parent="Stage/Info"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 5.0
+offset_right = 250.0
+offset_bottom = 20.0
+theme_type_variation = &"BattleBoxName"
+text = "Electric"
+vertical_alignment = 1
+
+[node name="Line" type="Label" parent="Stage/Info"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 21.0
+offset_right = 256.0
+offset_bottom = 36.0
+theme_type_variation = &"BattleBoxName"
+text = "Special / 90 BP / Acc. 100"
+vertical_alignment = 1
+clip_text = true
+
+[node name="Back" type="Button" parent="Stage/Info"]
+layout_mode = 0
+offset_left = 264.0
+offset_top = 14.0
+offset_right = 308.0
+offset_bottom = 32.0
+theme_type_variation = &"BattlePbsPill"
+text = "BATTLE_BACK"

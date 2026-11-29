@@ -140,9 +140,9 @@ func _test_sheets_without_timeline(provider: TBattleSpriteProvider) -> void:
 	check(mega.frames > 1 and mega.frames <= 111, "charizardmegax frames with content (%d)" % mega.frames)
 	check_eq(mega.frame_at(0.13), 1, "one frame every 0.12 s without a timeline")
 	check_eq(mega.frame_at(0.12 * float(mega.frames) + 0.01), 0, "and it loops")
-	var lucario: TSpeciesSheet = provider.sheet("Lucario-Mega", false)
-	check(lucario.animated and lucario.frames == 1 and lucario.frame_size == Vector2i(96, 96), "a 96 px image is one frame")
-	check_eq(lucario.frame_at(3.0), 0, "one frame never changes")
+	var primal: TSpeciesSheet = provider.sheet("Groudon-Primal", true)
+	check(primal.animated and primal.frames == 1 and primal.frame_size == Vector2i(96, 96), "a 96 px image is one frame")
+	check_eq(primal.frame_at(3.0), 0, "one frame never changes")
 	var gmax: TSpeciesSheet = provider.sheet("Charizard-Gmax", false)
 	check(gmax.used.size.x > 0 and gmax.used.size.x <= 160, "used box found by scanning the image")
 
@@ -188,7 +188,7 @@ func _test_sprite(provider: TBattleSpriteProvider) -> void:
 	sprite.setup(provider.sheet("Blissey", false))
 	check(not sprite.is_processing() and not sprite.is_animated(), "still sheets do not process")
 	check_eq(sprite.offset, Vector2(-48.0, -96.0), "still sprite stands on the origin")
-	sprite.setup(provider.sheet("Lucario-Mega", false))
+	sprite.setup(provider.sheet("Groudon-Primal", true))
 	check(not sprite.is_processing(), "one-frame sheets do not process")
 	sprite.setup(null)
 	check(sprite.texture == null and not shadow.visible, "null clears sprite and shadow")
@@ -230,7 +230,8 @@ func _test_scene() -> void:
 	check(near_sprite != null and far_sprite != null, "slot sprites are TAnimatedSpeciesSprite")
 	check_eq(near_sprite.texture.resource_path.get_file(), "back_female.png", "near side shows the back sheet (female)")
 	check(far_sprite.texture.resource_path.ends_with("/charizard/front_shiny.png"), "far side shows the shiny front sheet")
-	check(near_sprite.scale.is_equal_approx(Vector2(2, 2)) and near.rest_scale.is_equal_approx(Vector2.ONE), "animated sheet shown at x2, the slot adds no scale")
+	var near_size: Vector2 = Vector2(2, 2) * near.sprite_scale
+	check(near_sprite.scale.is_equal_approx(near_size) and near.rest_scale.is_equal_approx(Vector2.ONE), "animated sheet shown at x2 times the slot's sprite_scale")
 	check(near_sprite.is_processing() and far_sprite.is_processing(), "both animate")
 	check(near.shadow is TSpeciesShadow and (near.shadow as Sprite2D).texture == near_sprite.texture, "shadow copies the near sprite")
 	check(near_sprite.self_modulate == Color.WHITE, "real sheets are not tinted")
@@ -245,7 +246,7 @@ func _test_scene() -> void:
 	scene.presenter.enqueue(_events(["|-end|p1a: Pikachu|Dynamax"]))
 	await process_frame
 	check_eq(near_sprite.texture.resource_path.get_file(), "back_female.png", "after Dynamax the normal sheet is back")
-	check(near_sprite.scale.is_equal_approx(Vector2(2, 2)), "and its x2 size again")
+	check(near_sprite.scale.is_equal_approx(near_size), "and its size again")
 	scene.presenter.enqueue(_events(["|-damage|p2a: Charizard|0 fnt", "|faint|p2a: Charizard"]))
 	await process_frame
 	check(not far_sprite.playing and far_sprite.region_enabled, "fainting freezes the frame and crops it")

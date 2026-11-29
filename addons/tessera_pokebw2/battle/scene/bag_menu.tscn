@@ -1,0 +1,419 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/scene/t_battle_bag_menu.gd" id="1_bag"]
+[ext_resource type="Theme" path="res://addons/tessera_pokebw2/battle/scene/battle_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/pbs/ui/arrow_yellow.png" id="3_arrow"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/pbs/ui/arrow_fade.png" id="4_arrow_off"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/pbs/ui/bag_health.png" id="bag_health"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/pbs/ui/bag_pokeball.png" id="bag_pokeball"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/pbs/ui/bag_status.png" id="bag_status"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/pbs/ui/bag_battle.png" id="bag_battle"]
+
+[sub_resource type="StyleBoxTexture" id="health_off"]
+texture = ExtResource("bag_health")
+modulate_color = Color(0.5, 0.5, 0.5, 0.5)
+
+[sub_resource type="StyleBoxTexture" id="health_on"]
+texture = ExtResource("bag_health")
+
+[sub_resource type="StyleBoxTexture" id="pokeball_off"]
+texture = ExtResource("bag_pokeball")
+modulate_color = Color(0.5, 0.5, 0.5, 0.5)
+
+[sub_resource type="StyleBoxTexture" id="pokeball_on"]
+texture = ExtResource("bag_pokeball")
+
+[sub_resource type="StyleBoxTexture" id="status_off"]
+texture = ExtResource("bag_status")
+modulate_color = Color(0.5, 0.5, 0.5, 0.5)
+
+[sub_resource type="StyleBoxTexture" id="status_on"]
+texture = ExtResource("bag_status")
+
+[sub_resource type="StyleBoxTexture" id="battle_off"]
+texture = ExtResource("bag_battle")
+modulate_color = Color(0.5, 0.5, 0.5, 0.5)
+
+[sub_resource type="StyleBoxTexture" id="battle_on"]
+texture = ExtResource("bag_battle")
+[node name="BagMenu" type="Control" node_paths=PackedStringArray("pocket_buttons", "item_buttons", "pockets_view", "items_view", "prompt_label", "page_label", "back_button", "previous_button", "next_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_bag")
+pocket_buttons = [NodePath("Stage/Pockets/Pocket1"), NodePath("Stage/Pockets/Pocket2"), NodePath("Stage/Pockets/Pocket3"), NodePath("Stage/Pockets/Pocket4")]
+item_buttons = [NodePath("Stage/Items/Item1"), NodePath("Stage/Items/Item2"), NodePath("Stage/Items/Item3"), NodePath("Stage/Items/Item4")]
+pockets_view = NodePath("Stage/Pockets")
+items_view = NodePath("Stage/Items")
+prompt_label = NodePath("Stage/Info/Prompt")
+page_label = NodePath("Stage/Info/Page")
+back_button = NodePath("Stage/Info/Back")
+previous_button = NodePath("Stage/Previous")
+next_button = NodePath("Stage/Next")
+arrow_texture = ExtResource("3_arrow")
+arrow_off_texture = ExtResource("4_arrow_off")
+
+[node name="Stage" type="Control" parent="."]
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 180.0
+scale = Vector2(2, 2)
+
+[node name="Shade" type="ColorRect" parent="Stage"]
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 180.0
+color = Color(0.06, 0.06, 0.09, 0.55)
+
+[node name="Pockets" type="GridContainer" parent="Stage"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 10.0
+offset_right = 292.0
+offset_bottom = 128.0
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="Pocket1" type="Button" parent="Stage/Pockets"]
+custom_minimum_size = Vector2(128, 56)
+layout_mode = 2
+theme_override_styles/normal = SubResource("health_off")
+theme_override_styles/hover = SubResource("health_on")
+theme_override_styles/focus = SubResource("health_on")
+theme_override_styles/pressed = SubResource("health_on")
+theme_override_styles/hover_pressed = SubResource("health_on")
+theme_override_styles/disabled = SubResource("health_off")
+
+[node name="Name" type="Label" parent="Stage/Pockets/Pocket1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_right = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"BattleBoxName"
+theme_override_colors/font_color = Color(0.98, 0.45, 0.72, 1)
+text = "Medicine"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Pocket2" type="Button" parent="Stage/Pockets"]
+custom_minimum_size = Vector2(128, 56)
+layout_mode = 2
+theme_override_styles/normal = SubResource("pokeball_off")
+theme_override_styles/hover = SubResource("pokeball_on")
+theme_override_styles/focus = SubResource("pokeball_on")
+theme_override_styles/pressed = SubResource("pokeball_on")
+theme_override_styles/hover_pressed = SubResource("pokeball_on")
+theme_override_styles/disabled = SubResource("pokeball_off")
+
+[node name="Name" type="Label" parent="Stage/Pockets/Pocket2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_right = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"BattleBoxName"
+theme_override_colors/font_color = Color(0.95, 0.3, 0.3, 1)
+text = "Medicine"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Pocket3" type="Button" parent="Stage/Pockets"]
+custom_minimum_size = Vector2(128, 56)
+layout_mode = 2
+theme_override_styles/normal = SubResource("status_off")
+theme_override_styles/hover = SubResource("status_on")
+theme_override_styles/focus = SubResource("status_on")
+theme_override_styles/pressed = SubResource("status_on")
+theme_override_styles/hover_pressed = SubResource("status_on")
+theme_override_styles/disabled = SubResource("status_off")
+
+[node name="Name" type="Label" parent="Stage/Pockets/Pocket3"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_right = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"BattleBoxName"
+theme_override_colors/font_color = Color(0.4, 0.68, 0.98, 1)
+text = "Medicine"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Pocket4" type="Button" parent="Stage/Pockets"]
+custom_minimum_size = Vector2(128, 56)
+layout_mode = 2
+theme_override_styles/normal = SubResource("battle_off")
+theme_override_styles/hover = SubResource("battle_on")
+theme_override_styles/focus = SubResource("battle_on")
+theme_override_styles/pressed = SubResource("battle_on")
+theme_override_styles/hover_pressed = SubResource("battle_on")
+theme_override_styles/disabled = SubResource("battle_off")
+
+[node name="Name" type="Label" parent="Stage/Pockets/Pocket4"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_right = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"BattleBoxName"
+theme_override_colors/font_color = Color(0.98, 0.62, 0.25, 1)
+text = "Medicine"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Items" type="GridContainer" parent="Stage"]
+visible = false
+layout_mode = 0
+offset_left = 28.0
+offset_top = 22.0
+offset_right = 292.0
+offset_bottom = 118.0
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 2
+
+[node name="Item1" type="Button" parent="Stage/Items"]
+custom_minimum_size = Vector2(132, 48)
+layout_mode = 2
+theme_type_variation = &"BattleBagPlate"
+
+[node name="Name" type="Label" parent="Stage/Items/Item1"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 4.0
+offset_right = 118.0
+offset_bottom = 19.0
+mouse_filter = 2
+theme_type_variation = &"BattleBoxName"
+text = "Potion"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Icon" type="TextureRect" parent="Stage/Items/Item1"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 18.0
+offset_right = 74.0
+offset_bottom = 42.0
+mouse_filter = 2
+stretch_mode = 3
+
+[node name="Count" type="Label" parent="Stage/Items/Item1"]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 29.0
+offset_right = 110.0
+offset_bottom = 43.0
+mouse_filter = 2
+theme_type_variation = &"BattleBoxNumber"
+text = "x3"
+vertical_alignment = 1
+
+[node name="Item2" type="Button" parent="Stage/Items"]
+custom_minimum_size = Vector2(132, 48)
+layout_mode = 2
+theme_type_variation = &"BattleBagPlate"
+
+[node name="Name" type="Label" parent="Stage/Items/Item2"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 4.0
+offset_right = 118.0
+offset_bottom = 19.0
+mouse_filter = 2
+theme_type_variation = &"BattleBoxName"
+text = "Potion"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Icon" type="TextureRect" parent="Stage/Items/Item2"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 18.0
+offset_right = 74.0
+offset_bottom = 42.0
+mouse_filter = 2
+stretch_mode = 3
+
+[node name="Count" type="Label" parent="Stage/Items/Item2"]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 29.0
+offset_right = 110.0
+offset_bottom = 43.0
+mouse_filter = 2
+theme_type_variation = &"BattleBoxNumber"
+text = "x3"
+vertical_alignment = 1
+
+[node name="Item3" type="Button" parent="Stage/Items"]
+custom_minimum_size = Vector2(132, 48)
+layout_mode = 2
+theme_type_variation = &"BattleBagPlate"
+
+[node name="Name" type="Label" parent="Stage/Items/Item3"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 4.0
+offset_right = 118.0
+offset_bottom = 19.0
+mouse_filter = 2
+theme_type_variation = &"BattleBoxName"
+text = "Potion"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Icon" type="TextureRect" parent="Stage/Items/Item3"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 18.0
+offset_right = 74.0
+offset_bottom = 42.0
+mouse_filter = 2
+stretch_mode = 3
+
+[node name="Count" type="Label" parent="Stage/Items/Item3"]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 29.0
+offset_right = 110.0
+offset_bottom = 43.0
+mouse_filter = 2
+theme_type_variation = &"BattleBoxNumber"
+text = "x3"
+vertical_alignment = 1
+
+[node name="Item4" type="Button" parent="Stage/Items"]
+custom_minimum_size = Vector2(132, 48)
+layout_mode = 2
+theme_type_variation = &"BattleBagPlate"
+
+[node name="Name" type="Label" parent="Stage/Items/Item4"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 4.0
+offset_right = 118.0
+offset_bottom = 19.0
+mouse_filter = 2
+theme_type_variation = &"BattleBoxName"
+text = "Potion"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Icon" type="TextureRect" parent="Stage/Items/Item4"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 18.0
+offset_right = 74.0
+offset_bottom = 42.0
+mouse_filter = 2
+stretch_mode = 3
+
+[node name="Count" type="Label" parent="Stage/Items/Item4"]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 29.0
+offset_right = 110.0
+offset_bottom = 43.0
+mouse_filter = 2
+theme_type_variation = &"BattleBoxNumber"
+text = "x3"
+vertical_alignment = 1
+
+[node name="Previous" type="Button" parent="Stage"]
+visible = false
+layout_mode = 0
+offset_left = 2.0
+offset_top = 58.0
+offset_right = 26.0
+offset_bottom = 82.0
+theme_type_variation = &"BattleMoveText"
+
+[node name="Icon" type="TextureRect" parent="Stage/Previous"]
+layout_mode = 0
+offset_right = 24.0
+offset_bottom = 24.0
+mouse_filter = 2
+texture = ExtResource("3_arrow")
+flip_h = true
+
+[node name="Next" type="Button" parent="Stage"]
+visible = false
+layout_mode = 0
+offset_left = 294.0
+offset_top = 58.0
+offset_right = 318.0
+offset_bottom = 82.0
+theme_type_variation = &"BattleMoveText"
+
+[node name="Icon" type="TextureRect" parent="Stage/Next"]
+layout_mode = 0
+offset_right = 24.0
+offset_bottom = 24.0
+mouse_filter = 2
+texture = ExtResource("3_arrow")
+flip_h = false
+
+[node name="Info" type="Panel" parent="Stage"]
+layout_mode = 0
+offset_top = 138.0
+offset_right = 320.0
+offset_bottom = 180.0
+theme_type_variation = &"BattlePbsBand"
+
+[node name="Prompt" type="Label" parent="Stage/Info"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 12.0
+offset_right = 202.0
+offset_bottom = 30.0
+theme_type_variation = &"BattleBoxName"
+text = "BATTLE_BAG_CHOOSE"
+vertical_alignment = 1
+clip_text = true
+
+[node name="Page" type="Label" parent="Stage/Info"]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 3.0
+offset_right = 310.0
+offset_bottom = 17.0
+theme_type_variation = &"BattleBoxNumber"
+text = "Page 1 / 1"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Back" type="Button" parent="Stage/Info"]
+layout_mode = 0
+offset_left = 264.0
+offset_top = 19.0
+offset_right = 308.0
+offset_bottom = 37.0
+theme_type_variation = &"BattlePbsPill"
+text = "BATTLE_BACK"

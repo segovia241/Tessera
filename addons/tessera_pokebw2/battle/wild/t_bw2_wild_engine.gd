@@ -219,6 +219,8 @@ func _apply_state(mon: PSPokemon, state: Dictionary, own_pp: bool) -> void:
 			JS.setp(slot, "pp", clampi(int(pp[i]), 0, int(JS.getp(slot, "maxpp"))))
 
 
+## Plays the wild battle actions of a choice (run, a Ball, an item), one for each of the player's
+## Pokémon that chose one, and passes their turns to the simulator.
 func _play_custom(choice: String, index: int) -> void:
 	var request_now: TBattleRequest = requests.get(PLAYER)
 	if request_now == null or request_now.kind != TBattleRequest.Kind.MOVE:
@@ -227,46 +229,49 @@ func _play_custom(choice: String, index: int) -> void:
 	var parts: PackedStringArray = choice.split(",")
 	for i: int in parts.size():
 		parts[i] = parts[i].strip_edges()
-	var action: PackedStringArray = parts[index].split(" ", false)
 	var battle: PSBattle = _stream.battle
 	var player: PSSide = battle.getSide(PLAYER)
-	var user: PSPokemon = player.active[index] if index < player.active.size() else null
-	if user == null:
-		choice_rejected.emit(PLAYER, REJECT_INVALID)
-		return
-	var ended_now: bool = false
-	match action[0]:
-		RUN_CHOICE:
-			var refusal: String = _run_refusal(user)
-			if not refusal.is_empty():
-				choice_rejected.emit(PLAYER, refusal)
-				return
-			ended_now = _run_away(user)
-		BALL_CHOICE:
-			var target: PSPokemon = capture_target()
-			var refusal: String = _ball_refusal(target)
-			if not refusal.is_empty() or action.size() < 2:
-				choice_rejected.emit(PLAYER, refusal if not refusal.is_empty() else REJECT_INVALID)
-				return
-			ended_now = _throw_ball(target, action[1])
-		ITEM_CHOICE:
-			if action.size() < 3 or not _items.has(action[1]) or not action[2].is_valid_int():
-				choice_rejected.emit(PLAYER, REJECT_INVALID)
-				return
-			var position: int = int(action[2]) - 1
-			if position < 0 or position >= _player_team.size():
-				choice_rejected.emit(PLAYER, REJECT_INVALID)
-				return
-			if not _use_medicine(_player_team[position] as PSPokemon, action[1]):
-				choice_rejected.emit(PLAYER, REJECT_NO_EFFECT)
-				return
-	if ended_now:
-		battle.sendUpdates()
-		if is_ended:
-			_queue.clear()
-			_close()
-		return
-	parts[index] = "pass"
+	var at: int = index
+	while at >= 0:
+		var action: PackedStringArray = parts[at].split(" ", false)
+		var user: PSPokemon = player.active[at] if at < player.active.size() else null
+		if user == null:
+			choice_rejected.emit(PLAYER, REJECT_INVALID)
+			return
+		var ended_now: bool = false
+		match action[0]:
+			RUN_CHOICE:
+				var refusal: String = _run_refusal(user)
+				if not refusal.is_empty():
+					choice_rejected.emit(PLAYER, refusal)
+					return
+				ended_now = _run_away(user)
+			BALL_CHOICE:
+				var target: PSPokemon = capture_target()
+				var refusal: String = _ball_refusal(target)
+				if not refusal.is_empty() or action.size() < 2:
+					choice_rejected.emit(PLAYER, refusal if not refusal.is_empty() else REJECT_INVALID)
+					return
+				ended_now = _throw_ball(target, action[1])
+			ITEM_CHOICE:
+				if action.size() < 3 or not _items.has(action[1]) or not action[2].is_valid_int():
+					choice_rejected.emit(PLAYER, REJECT_INVALID)
+					return
+				var position: int = int(action[2]) - 1
+				if position < 0 or position >= _player_team.size():
+					choice_rejected.emit(PLAYER, REJECT_INVALID)
+					return
+				if not _use_medicine(_player_team[position] as PSPokemon, action[1]):
+					choice_rejected.emit(PLAYER, REJECT_NO_EFFECT)
+					return
+		if ended_now:
+			battle.sendUpdates()
+			if is_ended:
+				_queue.clear()
+				_close()
+			return
+		parts[at] = "pass"
+		at = custom_part(", ".join(parts))
 	_passing = true
 	player._dyn["choosePass"] = _pass_anyway
 	_queue.append(">%s %s" % [PLAYER, ", ".join(parts)])

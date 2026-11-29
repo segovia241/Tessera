@@ -23,6 +23,11 @@ class Mon:
 	var dynamaxed: bool = false
 	var mega: bool = false
 	var position: String = ""
+	## The ability and held item, once the battle has shown them ("" while unknown; `item_known`
+	## tells a known "no item" from an unknown one).
+	var ability: String = ""
+	var item: String = ""
+	var item_known: bool = false
 
 	func hp_ratio() -> float:
 		return clampf(float(hp) / float(max_hp), 0.0, 1.0) if max_hp > 0 else 0.0
@@ -92,6 +97,32 @@ func mon_of(ident: String) -> Mon:
 		if at.key == key_of(ident):
 			return at
 	return mons.get(key_of(ident), null)
+
+
+## Notes what an event gives away of a Pokémon: its ability (an `-ability` line or an effect
+## "[from] ability: …") and its item (`-item`, `-enditem`, an effect "[from] item: …").
+func reveal(event: TBattleEvent) -> void:
+	if event.type == "-ability":
+		var shown: Mon = mon_of(event.actor)
+		if shown != null:
+			shown.ability = event.arg(1)
+	elif event.type == "-item":
+		var holder: Mon = mon_of(event.actor)
+		if holder != null:
+			holder.item = event.arg(1)
+			holder.item_known = true
+	elif event.type == "-enditem":
+		var loser: Mon = mon_of(event.actor)
+		if loser != null:
+			loser.item = ""
+			loser.item_known = true
+	if event.from.begins_with("ability:") or event.from.begins_with("item:"):
+		var owner: Mon = mon_of(event.of if not event.of.is_empty() else event.actor)
+		if owner != null and event.from.begins_with("ability:"):
+			owner.ability = effect_name(event.from)
+		elif owner != null and event.type != "-enditem":
+			owner.item = effect_name(event.from)
+			owner.item_known = true
 
 
 func apply(event: TBattleEvent) -> Mon:

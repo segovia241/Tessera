@@ -32,6 +32,14 @@ var frame_time: float = DEFAULT_FRAME_TIME
 var fps: float = 60.0
 var loop: bool = true
 var loop_start: int = 0
+## The row under the lowest drawn pixel of each cell: where that frame's feet are.
+var frame_bottoms: PackedInt32Array = PackedInt32Array()
+## Set by hand in the timeline file (the app's species screen writes `"float"`): `"float"` lifts
+## the Pokémon that many sheet pixels off the ground, or sinks it when negative (0 by default:
+## every frame stands on it), and `"feet_row"` fixes the feet at one row for
+## the whole animation (for one that hops, which would otherwise never leave the ground).
+var lift: int = 0
+var feet_row: int = -1
 var timeline_frames: PackedInt32Array = PackedInt32Array()
 var timeline_ticks: PackedInt32Array = PackedInt32Array()
 
@@ -65,7 +73,9 @@ static func from_animated(value: Texture2D, meta: Dictionary, default_frame_size
 		columns = 1
 		rows = 1
 	var cell: Vector2i = Vector2i(side, side)
-	if not meta.is_empty():
+	sheet.lift = int(meta.get("float", 0))
+	sheet.feet_row = int(meta.get("feet_row", -1))
+	if meta.has("frame_size"):
 		var size_value: Array = meta.get("frame_size", [side, side]) as Array
 		cell = Vector2i(int(size_value[0]), int(size_value[1]))
 		columns = maxi(1, int(meta.get("columns", 1)))
@@ -137,11 +147,18 @@ func ground_point() -> Vector2:
 	return Vector2(float(used.position.x) + float(used.size.x) / 2.0, float(used.position.y + used.size.y))
 
 
-## The `Sprite2D.offset` (not centered) that puts the feet on the node origin: the bottom center of
-## the used box for animated sheets, the bottom center of the image for still ones.
-func feet_offset() -> Vector2:
+## The `Sprite2D.offset` (not centered) that puts the feet on the node origin: for animated sheets
+## the horizontal center of the used box and the lowest drawn pixel of `frame` (so no frame floats),
+## or `feet_row` when the timeline fixes it, raised by `lift`; the bottom center of the image for
+## still ones.
+func feet_offset(frame: int = 0) -> Vector2:
 	if animated:
-		return Vector2(-(float(used.position.x) + float(used.size.x) / 2.0), -float(used.position.y + used.size.y))
+		var bottom: int = used.position.y + used.size.y
+		if feet_row >= 0:
+			bottom = feet_row
+		elif frame >= 0 and frame < frame_bottoms.size() and frame_bottoms[frame] > 0:
+			bottom = frame_bottoms[frame]
+		return Vector2(-(float(used.position.x) + float(used.size.x) / 2.0), -float(bottom + lift))
 	return Vector2(-float(frame_size.x) / 2.0, -float(frame_size.y))
 
 
@@ -153,6 +170,8 @@ func _scan(value: Texture2D) -> void:
 		image.decompress()
 	var union: Rect2i = Rect2i()
 	var last: int = 0
+	frame_bottoms.resize(hframes * vframes)
+	frame_bottoms.fill(0)
 	for i: int in hframes * vframes:
 		var cell: Rect2i = Rect2i((i % hframes) * frame_size.x, (i / hframes) * frame_size.y, frame_size.x, frame_size.y)
 		var inside: Rect2i = cell.intersection(Rect2i(Vector2i.ZERO, image.get_size()))
@@ -162,6 +181,7 @@ func _scan(value: Texture2D) -> void:
 		if part.size.x > 0:
 			last = i
 			part.position += inside.position - cell.position
+			frame_bottoms[i] = part.position.y + part.size.y
 			union = part if union.size.x == 0 else union.merge(part)
 	frames = last + 1
 	if union.size.x > 0:

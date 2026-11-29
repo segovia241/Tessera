@@ -25,6 +25,17 @@
 [ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_green.ttf" id="power_green"]
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/plate/plate_frame.png" id="plate_frame"]
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/plate/plate_selected.png" id="plate_frame_selected"]
+[ext_resource type="FontVariation" path="res://addons/tessera_pokebw2/fonts/pbs/pkmndp.tres" id="pkmndp"]
+[ext_resource type="FontVariation" path="res://addons/tessera_pokebw2/fonts/pbs/pkmnems.tres" id="pkmnems"]
+[ext_resource type="FontVariation" path="res://addons/tessera_pokebw2/fonts/pbs/pocked_monsters.tres" id="pocked_monsters"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/move_none_normal.png" id="move_none_normal"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/move_normal_lit.png" id="move_normal_lit"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/move_normal_pressed.png" id="move_normal_pressed"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/move_electric_lit.png" id="move_electric_lit"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/move_electric_pressed.png" id="move_electric_pressed"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/pbs/ui/pill.png" id="pbs_pill_tex"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/pbs/ui/pill_x2.png" id="pbs_pill_tex_x2"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/pbs/ui/mech_bar.png" id="pbs_mech_tex"]
 
 [sub_resource type="StyleBoxTexture" id="bw2_hp_green"]
 texture = ExtResource("hp_fill_green")
@@ -462,8 +473,7 @@ content_margin_right = 24.0
 content_margin_bottom = 6.0
 bg_color = Color(0.078, 0.078, 0.118, 1)
 border_width_top = 2
-border_width_bottom = 2
-border_color = Color(0.93, 0.1, 0.12, 1)
+border_color = Color(0.93, 0.93, 0.93, 1)
 
 [sub_resource type="StyleBoxFlat" id="tab_small_normal"]
 content_margin_left = 10.0
@@ -620,6 +630,367 @@ texture = ExtResource("plate_frame_selected")
 texture_margin_left = 8.0
 texture_margin_right = 8.0
 
+[sub_resource type="StyleBoxFlat" id="pbs_band"]
+bg_color = Color(0.04, 0.05, 0.05, 0.82)
+border_width_top = 1
+border_color = Color(0.93, 0.93, 0.93, 1)
+
+[sub_resource type="StyleBoxFlat" id="pbs_prompt"]
+content_margin_left = 14.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+bg_color = Color(0, 0, 0, 0.36)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.86, 0.9, 0.86, 1)
+
+[sub_resource type="StyleBoxEmpty" id="outline_pad"]
+content_margin_left = 2.0
+content_margin_top = 1.0
+content_margin_right = 2.0
+content_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxTexture" id="party_plate"]
+texture = ExtResource("move_none_normal")
+texture_margin_left = 20.0
+texture_margin_right = 20.0
+modulate_color = Color(1, 1, 1, 0.5)
+
+[sub_resource type="StyleBoxTexture" id="party_plate_lit"]
+texture = ExtResource("move_normal_lit")
+texture_margin_left = 20.0
+texture_margin_right = 20.0
+
+[sub_resource type="StyleBoxTexture" id="party_plate_pressed"]
+texture = ExtResource("move_normal_pressed")
+texture_margin_left = 20.0
+texture_margin_right = 20.0
+
+[sub_resource type="StyleBoxTexture" id="party_plate_off"]
+texture = ExtResource("move_none_normal")
+texture_margin_left = 20.0
+texture_margin_right = 20.0
+modulate_color = Color(1, 1, 1, 0.25)
+
+[sub_resource type="StyleBoxTexture" id="bag_plate_lit"]
+texture = ExtResource("move_electric_lit")
+texture_margin_left = 20.0
+texture_margin_right = 20.0
+
+[sub_resource type="StyleBoxTexture" id="bag_plate_pressed"]
+texture = ExtResource("move_electric_pressed")
+texture_margin_left = 20.0
+texture_margin_right = 20.0
+
+[sub_resource type="StyleBoxFlat" id="field_card"]
+bg_color = Color(0.04, 0.05, 0.05, 0.6)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.47, 0.45, 1)
+
+[sub_resource type="StyleBoxFlat" id="field_card_lit"]
+bg_color = Color(0.25, 0.2, 0.03, 0.75)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.97, 0.85, 0.19, 1)
+
+[sub_resource type="StyleBoxFlat" id="field_card_pressed"]
+bg_color = Color(0.35, 0.28, 0.04, 0.8)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.95, 0.5, 1)
+
+[sub_resource type="StyleBoxFlat" id="field_card_off"]
+bg_color = Color(0.04, 0.05, 0.05, 0.3)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.3, 0.3, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="pbs_panel"]
+bg_color = Color(0.04, 0.05, 0.05, 0.82)
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(0.93, 0.93, 0.93, 1)
+
+[sub_resource type="StyleBoxTexture" id="pbs_pill"]
+content_margin_left = 8.0
+content_margin_top = 0.0
+content_margin_right = 8.0
+content_margin_bottom = 0.0
+texture = ExtResource("pbs_pill_tex")
+texture_margin_left = 5.0
+texture_margin_top = 6.0
+texture_margin_right = 5.0
+texture_margin_bottom = 6.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(0, 0, 0, 0.25)
+
+[sub_resource type="StyleBoxTexture" id="pbs_pill_off"]
+content_margin_left = 8.0
+content_margin_top = 0.0
+content_margin_right = 8.0
+content_margin_bottom = 0.0
+texture = ExtResource("pbs_pill_tex")
+texture_margin_left = 5.0
+texture_margin_top = 6.0
+texture_margin_right = 5.0
+texture_margin_bottom = 6.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(0, 0, 0, 0.12)
+
+[sub_resource type="StyleBoxTexture" id="pbs_pill_lit"]
+content_margin_left = 8.0
+content_margin_top = 0.0
+content_margin_right = 8.0
+content_margin_bottom = 0.0
+texture = ExtResource("pbs_pill_tex")
+texture_margin_left = 5.0
+texture_margin_top = 6.0
+texture_margin_right = 5.0
+texture_margin_bottom = 6.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(1, 1, 1, 0.75)
+
+[sub_resource type="StyleBoxTexture" id="pbs_pill_lit_pressed"]
+content_margin_left = 8.0
+content_margin_top = 0.0
+content_margin_right = 8.0
+content_margin_bottom = 0.0
+texture = ExtResource("pbs_pill_tex")
+texture_margin_left = 5.0
+texture_margin_top = 6.0
+texture_margin_right = 5.0
+texture_margin_bottom = 6.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="pbs_pill_big"]
+content_margin_left = 10.0
+content_margin_top = 0.0
+content_margin_right = 10.0
+content_margin_bottom = 0.0
+texture = ExtResource("pbs_pill_tex_x2")
+texture_margin_left = 10.0
+texture_margin_top = 12.0
+texture_margin_right = 10.0
+texture_margin_bottom = 12.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(0, 0, 0, 0.25)
+
+[sub_resource type="StyleBoxTexture" id="pbs_pill_off_big"]
+content_margin_left = 10.0
+content_margin_top = 0.0
+content_margin_right = 10.0
+content_margin_bottom = 0.0
+texture = ExtResource("pbs_pill_tex_x2")
+texture_margin_left = 10.0
+texture_margin_top = 12.0
+texture_margin_right = 10.0
+texture_margin_bottom = 12.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(0, 0, 0, 0.12)
+
+[sub_resource type="StyleBoxTexture" id="pbs_pill_lit_big"]
+content_margin_left = 10.0
+content_margin_top = 0.0
+content_margin_right = 10.0
+content_margin_bottom = 0.0
+texture = ExtResource("pbs_pill_tex_x2")
+texture_margin_left = 10.0
+texture_margin_top = 12.0
+texture_margin_right = 10.0
+texture_margin_bottom = 12.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(1, 1, 1, 0.75)
+
+[sub_resource type="StyleBoxTexture" id="pbs_pill_lit_pressed_big"]
+content_margin_left = 10.0
+content_margin_top = 0.0
+content_margin_right = 10.0
+content_margin_bottom = 0.0
+texture = ExtResource("pbs_pill_tex_x2")
+texture_margin_left = 10.0
+texture_margin_top = 12.0
+texture_margin_right = 10.0
+texture_margin_bottom = 12.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="pbs_pill_red_big"]
+content_margin_left = 10.0
+content_margin_top = 0.0
+content_margin_right = 10.0
+content_margin_bottom = 0.0
+texture = ExtResource("pbs_pill_tex_x2")
+texture_margin_left = 10.0
+texture_margin_top = 12.0
+texture_margin_right = 10.0
+texture_margin_bottom = 12.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(1, 0, 0, 0.75)
+
+[sub_resource type="StyleBoxTexture" id="pbs_pill_red_pressed_big"]
+content_margin_left = 10.0
+content_margin_top = 0.0
+content_margin_right = 10.0
+content_margin_bottom = 0.0
+texture = ExtResource("pbs_pill_tex_x2")
+texture_margin_left = 10.0
+texture_margin_top = 12.0
+texture_margin_right = 10.0
+texture_margin_bottom = 12.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StyleBoxTexture" id="pbs_pill_yellow_big"]
+content_margin_left = 10.0
+content_margin_top = 0.0
+content_margin_right = 10.0
+content_margin_bottom = 0.0
+texture = ExtResource("pbs_pill_tex_x2")
+texture_margin_left = 10.0
+texture_margin_top = 12.0
+texture_margin_right = 10.0
+texture_margin_bottom = 12.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(1, 1, 0, 0.75)
+
+[sub_resource type="StyleBoxTexture" id="pbs_pill_yellow_pressed_big"]
+content_margin_left = 10.0
+content_margin_top = 0.0
+content_margin_right = 10.0
+content_margin_bottom = 0.0
+texture = ExtResource("pbs_pill_tex_x2")
+texture_margin_left = 10.0
+texture_margin_top = 12.0
+texture_margin_right = 10.0
+texture_margin_bottom = 12.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(1, 1, 0, 1)
+
+[sub_resource type="StyleBoxTexture" id="pbs_pill_cyan_big"]
+content_margin_left = 10.0
+content_margin_top = 0.0
+content_margin_right = 10.0
+content_margin_bottom = 0.0
+texture = ExtResource("pbs_pill_tex_x2")
+texture_margin_left = 10.0
+texture_margin_top = 12.0
+texture_margin_right = 10.0
+texture_margin_bottom = 12.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(0, 1, 1, 0.75)
+
+[sub_resource type="StyleBoxTexture" id="pbs_pill_cyan_pressed_big"]
+content_margin_left = 10.0
+content_margin_top = 0.0
+content_margin_right = 10.0
+content_margin_bottom = 0.0
+texture = ExtResource("pbs_pill_tex_x2")
+texture_margin_left = 10.0
+texture_margin_top = 12.0
+texture_margin_right = 10.0
+texture_margin_bottom = 12.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(0, 1, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="pbs_mech"]
+content_margin_left = 12.0
+content_margin_top = 0.0
+content_margin_right = 18.0
+content_margin_bottom = 0.0
+texture = ExtResource("pbs_mech_tex")
+texture_margin_left = 11.0
+texture_margin_top = 3.0
+texture_margin_right = 11.0
+texture_margin_bottom = 3.0
+modulate_color = Color(0.72, 0.72, 0.72, 1)
+
+[sub_resource type="StyleBoxTexture" id="pbs_mech_lit"]
+content_margin_left = 12.0
+content_margin_top = 0.0
+content_margin_right = 18.0
+content_margin_bottom = 0.0
+texture = ExtResource("pbs_mech_tex")
+texture_margin_left = 11.0
+texture_margin_top = 3.0
+texture_margin_right = 11.0
+texture_margin_bottom = 3.0
+modulate_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="pbs_mech_mega"]
+content_margin_left = 12.0
+content_margin_top = 0.0
+content_margin_right = 18.0
+content_margin_bottom = 0.0
+texture = ExtResource("pbs_mech_tex")
+texture_margin_left = 11.0
+texture_margin_top = 3.0
+texture_margin_right = 11.0
+texture_margin_bottom = 3.0
+modulate_color = Color(0.5, 1, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="pbs_mech_z"]
+content_margin_left = 12.0
+content_margin_top = 0.0
+content_margin_right = 18.0
+content_margin_bottom = 0.0
+texture = ExtResource("pbs_mech_tex")
+texture_margin_left = 11.0
+texture_margin_top = 3.0
+texture_margin_right = 11.0
+texture_margin_bottom = 3.0
+modulate_color = Color(0.75, 1, 0.5, 1)
+
+[sub_resource type="StyleBoxTexture" id="pbs_mech_dynamax"]
+content_margin_left = 12.0
+content_margin_top = 0.0
+content_margin_right = 18.0
+content_margin_bottom = 0.0
+texture = ExtResource("pbs_mech_tex")
+texture_margin_left = 11.0
+texture_margin_top = 3.0
+texture_margin_right = 11.0
+texture_margin_bottom = 3.0
+modulate_color = Color(1, 0.5, 0.5, 1)
+
+[sub_resource type="StyleBoxTexture" id="pbs_mech_tera"]
+content_margin_left = 12.0
+content_margin_top = 0.0
+content_margin_right = 18.0
+content_margin_bottom = 0.0
+texture = ExtResource("pbs_mech_tex")
+texture_margin_left = 11.0
+texture_margin_top = 3.0
+texture_margin_right = 11.0
+texture_margin_bottom = 3.0
+modulate_color = Color(0.8, 0.65, 1, 1)
+
 [resource]
 default_font = ExtResource("power_clear")
 default_font_size = 13
@@ -702,7 +1073,7 @@ BattlePartyPanel/styles/panel = SubResource("party_panel")
 BattleBadge/base_type = &"PanelContainer"
 BattleBadge/styles/panel = SubResource("badge")
 BattleMessage/base_type = &"Label"
-BattleMessage/fonts/font = ExtResource("power_clear")
+BattleMessage/fonts/font = ExtResource("pkmndp")
 BattleMessage/font_sizes/font_size = 26
 BattleMessage/colors/font_color = Color(1, 1, 1, 1)
 BattleMessage/colors/font_shadow_color = Color(0.06, 0.06, 0.1, 1)
@@ -721,10 +1092,6 @@ BattleLevel/colors/font_color = Color(0.12, 0.13, 0.16, 1)
 BattleHpText/base_type = &"Label"
 BattleHpText/font_sizes/font_size = 13
 BattleHpText/colors/font_color = Color(0.12, 0.13, 0.16, 1)
-BattleHpTag/base_type = &"Label"
-BattleHpTag/fonts/font = ExtResource("power_green_small")
-BattleHpTag/font_sizes/font_size = 9
-BattleHpTag/colors/font_color = Color(0.85, 0.55, 0.15, 1)
 BattleMoveName/base_type = &"Label"
 BattleMoveName/font_sizes/font_size = 13
 BattleMoveName/colors/font_color = Color(0.12, 0.13, 0.16, 1)
@@ -761,19 +1128,19 @@ BattleExpBar/base_type = &"ProgressBar"
 BattleExpBar/styles/fill = SubResource("bw2_exp")
 BattleExpBar/styles/background = SubResource("bw2_empty")
 BattleBoxName/base_type = &"Label"
-BattleBoxName/fonts/font = ExtResource("power_clear")
+BattleBoxName/styles/normal = SubResource("outline_pad")
+BattleBoxName/fonts/font = ExtResource("pkmndp")
 BattleBoxName/font_sizes/font_size = 13
 BattleBoxName/colors/font_color = Color(0.97, 0.97, 0.97, 1)
-BattleBoxName/colors/font_shadow_color = Color(0.06, 0.06, 0.06, 1)
-BattleBoxName/constants/shadow_offset_x = 1
-BattleBoxName/constants/shadow_offset_y = 1
+BattleBoxName/colors/font_outline_color = Color(0.04, 0.04, 0.04, 1)
+BattleBoxName/constants/outline_size = 4
 BattleBoxNumber/base_type = &"Label"
-BattleBoxNumber/fonts/font = ExtResource("power_green_small")
-BattleBoxNumber/font_sizes/font_size = 9
+BattleBoxNumber/styles/normal = SubResource("outline_pad")
+BattleBoxNumber/fonts/font = ExtResource("pkmnems")
+BattleBoxNumber/font_sizes/font_size = 11
 BattleBoxNumber/colors/font_color = Color(0.97, 0.97, 0.97, 1)
-BattleBoxNumber/colors/font_shadow_color = Color(0.06, 0.06, 0.06, 1)
-BattleBoxNumber/constants/shadow_offset_x = 1
-BattleBoxNumber/constants/shadow_offset_y = 1
+BattleBoxNumber/colors/font_outline_color = Color(0.04, 0.04, 0.04, 1)
+BattleBoxNumber/constants/outline_size = 4
 BattleTargetFoe/base_type = &"Button"
 BattleTargetFoe/styles/normal = SubResource("fight_normal")
 BattleTargetFoe/styles/hover = SubResource("fight_hover")
@@ -890,3 +1257,196 @@ BattlePlate/styles/focus = SubResource("plate_selected")
 BattlePlate/styles/pressed = SubResource("plate_selected")
 BattlePlate/styles/hover_pressed = SubResource("plate_selected")
 BattlePlate/styles/disabled = SubResource("plate_normal")
+BattleInfoCard/base_type = &"Panel"
+BattleInfoCard/styles/panel = SubResource("card_disabled")
+BattlePbsPill/base_type = &"Button"
+BattlePbsPill/styles/normal = SubResource("pbs_pill")
+BattlePbsPill/styles/hover = SubResource("pbs_pill_lit")
+BattlePbsPill/styles/focus = SubResource("pbs_pill_lit")
+BattlePbsPill/styles/pressed = SubResource("pbs_pill_lit_pressed")
+BattlePbsPill/styles/hover_pressed = SubResource("pbs_pill_lit_pressed")
+BattlePbsPill/styles/disabled = SubResource("pbs_pill_off")
+BattlePbsPill/fonts/font = ExtResource("pocked_monsters")
+BattlePbsPill/font_sizes/font_size = 16
+BattlePbsPill/colors/font_color = Color(1, 1, 1, 1)
+BattlePbsPill/colors/font_outline_color = Color(0.04, 0.04, 0.04, 1)
+BattlePbsPill/constants/outline_size = 4
+BattlePbsPill/colors/font_hover_color = Color(1, 1, 1, 1)
+BattlePbsPill/colors/font_focus_color = Color(1, 1, 1, 1)
+BattlePbsPill/colors/font_pressed_color = Color(1, 1, 1, 1)
+BattlePbsPill/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+BattlePbsPill/colors/font_disabled_color = Color(0.55, 0.55, 0.55, 1)
+BattlePbsBand/base_type = &"Panel"
+BattlePbsBand/styles/panel = SubResource("pbs_band")
+BattlePbsPrompt/base_type = &"PanelContainer"
+BattlePbsPrompt/styles/panel = SubResource("pbs_prompt")
+BattlePbsPromptText/base_type = &"RichTextLabel"
+BattlePbsPromptText/fonts/normal_font = ExtResource("pocked_monsters")
+BattlePbsPromptText/font_sizes/normal_font_size = 16
+BattlePbsPromptText/colors/default_color = Color(1, 1, 1, 1)
+BattlePbsPromptText/colors/font_outline_color = Color(0.04, 0.04, 0.04, 1)
+BattlePbsPromptText/constants/outline_size = 4
+BattlePartyPlate/base_type = &"Button"
+BattlePartyPlate/styles/normal = SubResource("party_plate")
+BattlePartyPlate/styles/hover = SubResource("party_plate_lit")
+BattlePartyPlate/styles/focus = SubResource("party_plate_lit")
+BattlePartyPlate/styles/pressed = SubResource("party_plate_pressed")
+BattlePartyPlate/styles/hover_pressed = SubResource("party_plate_pressed")
+BattlePartyPlate/styles/disabled = SubResource("party_plate_off")
+BattlePbsTag/base_type = &"Label"
+BattlePbsTag/fonts/font = ExtResource("pkmnems")
+BattlePbsTag/font_sizes/font_size = 11
+BattlePbsTag/colors/font_color = Color(0.97, 0.91, 0.19, 1)
+BattlePbsTag/colors/font_outline_color = Color(0.04, 0.04, 0.04, 1)
+BattlePbsTag/constants/outline_size = 4
+BattlePbsTag/styles/normal = SubResource("outline_pad")
+BattleBagPlate/base_type = &"Button"
+BattleBagPlate/styles/normal = SubResource("party_plate")
+BattleBagPlate/styles/hover = SubResource("bag_plate_lit")
+BattleBagPlate/styles/focus = SubResource("bag_plate_lit")
+BattleBagPlate/styles/pressed = SubResource("bag_plate_pressed")
+BattleBagPlate/styles/hover_pressed = SubResource("bag_plate_pressed")
+BattleBagPlate/styles/disabled = SubResource("party_plate_off")
+BattleFieldCard/base_type = &"Button"
+BattleFieldCard/styles/normal = SubResource("field_card")
+BattleFieldCard/styles/hover = SubResource("field_card_lit")
+BattleFieldCard/styles/focus = SubResource("field_card_lit")
+BattleFieldCard/styles/pressed = SubResource("field_card_pressed")
+BattleFieldCard/styles/hover_pressed = SubResource("field_card_pressed")
+BattleFieldCard/styles/disabled = SubResource("field_card_off")
+BattlePbsPanel/base_type = &"Panel"
+BattlePbsPanel/styles/panel = SubResource("pbs_panel")
+BattleBare/base_type = &"Panel"
+BattleBare/styles/panel = SubResource("bw2_empty")
+BattlePbsPillBig/base_type = &"Button"
+BattlePbsPillBig/styles/normal = SubResource("pbs_pill_big")
+BattlePbsPillBig/styles/hover = SubResource("pbs_pill_lit_big")
+BattlePbsPillBig/styles/focus = SubResource("pbs_pill_lit_big")
+BattlePbsPillBig/styles/pressed = SubResource("pbs_pill_lit_pressed_big")
+BattlePbsPillBig/styles/hover_pressed = SubResource("pbs_pill_lit_pressed_big")
+BattlePbsPillBig/styles/disabled = SubResource("pbs_pill_off_big")
+BattlePbsPillBig/fonts/font = ExtResource("pocked_monsters")
+BattlePbsPillBig/font_sizes/font_size = 16
+BattlePbsPillBig/colors/font_color = Color(1, 1, 1, 1)
+BattlePbsPillBig/colors/font_hover_color = Color(1, 1, 1, 1)
+BattlePbsPillBig/colors/font_focus_color = Color(1, 1, 1, 1)
+BattlePbsPillBig/colors/font_pressed_color = Color(1, 1, 1, 1)
+BattlePbsPillBig/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+BattlePbsPillBig/colors/font_disabled_color = Color(0.55, 0.55, 0.55, 1)
+BattlePbsPillBig/colors/font_outline_color = Color(0.04, 0.04, 0.04, 1)
+BattlePbsPillBig/constants/outline_size = 4
+BattlePbsPillRed/base_type = &"Button"
+BattlePbsPillRed/styles/normal = SubResource("pbs_pill_big")
+BattlePbsPillRed/styles/hover = SubResource("pbs_pill_red_big")
+BattlePbsPillRed/styles/focus = SubResource("pbs_pill_red_big")
+BattlePbsPillRed/styles/pressed = SubResource("pbs_pill_red_pressed_big")
+BattlePbsPillRed/styles/hover_pressed = SubResource("pbs_pill_red_pressed_big")
+BattlePbsPillRed/styles/disabled = SubResource("pbs_pill_off_big")
+BattlePbsPillRed/fonts/font = ExtResource("pocked_monsters")
+BattlePbsPillRed/font_sizes/font_size = 16
+BattlePbsPillRed/colors/font_color = Color(1, 1, 1, 1)
+BattlePbsPillRed/colors/font_hover_color = Color(1, 1, 1, 1)
+BattlePbsPillRed/colors/font_focus_color = Color(1, 1, 1, 1)
+BattlePbsPillRed/colors/font_pressed_color = Color(1, 1, 1, 1)
+BattlePbsPillRed/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+BattlePbsPillRed/colors/font_disabled_color = Color(0.55, 0.55, 0.55, 1)
+BattlePbsPillRed/colors/font_outline_color = Color(0.04, 0.04, 0.04, 1)
+BattlePbsPillRed/constants/outline_size = 4
+BattlePbsPillYellow/base_type = &"Button"
+BattlePbsPillYellow/styles/normal = SubResource("pbs_pill_big")
+BattlePbsPillYellow/styles/hover = SubResource("pbs_pill_yellow_big")
+BattlePbsPillYellow/styles/focus = SubResource("pbs_pill_yellow_big")
+BattlePbsPillYellow/styles/pressed = SubResource("pbs_pill_yellow_pressed_big")
+BattlePbsPillYellow/styles/hover_pressed = SubResource("pbs_pill_yellow_pressed_big")
+BattlePbsPillYellow/styles/disabled = SubResource("pbs_pill_off_big")
+BattlePbsPillYellow/fonts/font = ExtResource("pocked_monsters")
+BattlePbsPillYellow/font_sizes/font_size = 16
+BattlePbsPillYellow/colors/font_color = Color(1, 1, 1, 1)
+BattlePbsPillYellow/colors/font_hover_color = Color(1, 1, 1, 1)
+BattlePbsPillYellow/colors/font_focus_color = Color(1, 1, 1, 1)
+BattlePbsPillYellow/colors/font_pressed_color = Color(1, 1, 1, 1)
+BattlePbsPillYellow/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+BattlePbsPillYellow/colors/font_disabled_color = Color(0.55, 0.55, 0.55, 1)
+BattlePbsPillYellow/colors/font_outline_color = Color(0.04, 0.04, 0.04, 1)
+BattlePbsPillYellow/constants/outline_size = 4
+BattlePbsPillCyan/base_type = &"Button"
+BattlePbsPillCyan/styles/normal = SubResource("pbs_pill_big")
+BattlePbsPillCyan/styles/hover = SubResource("pbs_pill_cyan_big")
+BattlePbsPillCyan/styles/focus = SubResource("pbs_pill_cyan_big")
+BattlePbsPillCyan/styles/pressed = SubResource("pbs_pill_cyan_pressed_big")
+BattlePbsPillCyan/styles/hover_pressed = SubResource("pbs_pill_cyan_pressed_big")
+BattlePbsPillCyan/styles/disabled = SubResource("pbs_pill_off_big")
+BattlePbsPillCyan/fonts/font = ExtResource("pocked_monsters")
+BattlePbsPillCyan/font_sizes/font_size = 16
+BattlePbsPillCyan/colors/font_color = Color(1, 1, 1, 1)
+BattlePbsPillCyan/colors/font_hover_color = Color(1, 1, 1, 1)
+BattlePbsPillCyan/colors/font_focus_color = Color(1, 1, 1, 1)
+BattlePbsPillCyan/colors/font_pressed_color = Color(1, 1, 1, 1)
+BattlePbsPillCyan/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+BattlePbsPillCyan/colors/font_disabled_color = Color(0.55, 0.55, 0.55, 1)
+BattlePbsPillCyan/colors/font_outline_color = Color(0.04, 0.04, 0.04, 1)
+BattlePbsPillCyan/constants/outline_size = 4
+BattlePbsMechMega/base_type = &"Button"
+BattlePbsMechMega/styles/normal = SubResource("pbs_mech")
+BattlePbsMechMega/styles/hover = SubResource("pbs_mech_lit")
+BattlePbsMechMega/styles/focus = SubResource("pbs_mech_lit")
+BattlePbsMechMega/styles/pressed = SubResource("pbs_mech_mega")
+BattlePbsMechMega/styles/hover_pressed = SubResource("pbs_mech_mega")
+BattlePbsMechMega/styles/disabled = SubResource("pbs_mech")
+BattlePbsMechMega/fonts/font = ExtResource("pocked_monsters")
+BattlePbsMechMega/font_sizes/font_size = 16
+BattlePbsMechMega/colors/font_color = Color(1, 1, 1, 1)
+BattlePbsMechMega/colors/font_outline_color = Color(0.04, 0.04, 0.04, 1)
+BattlePbsMechMega/constants/outline_size = 4
+BattlePbsMechMega/colors/font_hover_color = Color(1, 1, 1, 1)
+BattlePbsMechMega/colors/font_focus_color = Color(1, 1, 1, 1)
+BattlePbsMechMega/colors/font_pressed_color = Color(1, 1, 1, 1)
+BattlePbsMechMega/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+BattlePbsMechZ/base_type = &"Button"
+BattlePbsMechZ/styles/normal = SubResource("pbs_mech")
+BattlePbsMechZ/styles/hover = SubResource("pbs_mech_lit")
+BattlePbsMechZ/styles/focus = SubResource("pbs_mech_lit")
+BattlePbsMechZ/styles/pressed = SubResource("pbs_mech_z")
+BattlePbsMechZ/styles/hover_pressed = SubResource("pbs_mech_z")
+BattlePbsMechZ/styles/disabled = SubResource("pbs_mech")
+BattlePbsMechZ/fonts/font = ExtResource("pocked_monsters")
+BattlePbsMechZ/font_sizes/font_size = 16
+BattlePbsMechZ/colors/font_color = Color(1, 1, 1, 1)
+BattlePbsMechZ/colors/font_outline_color = Color(0.04, 0.04, 0.04, 1)
+BattlePbsMechZ/constants/outline_size = 4
+BattlePbsMechZ/colors/font_hover_color = Color(1, 1, 1, 1)
+BattlePbsMechZ/colors/font_focus_color = Color(1, 1, 1, 1)
+BattlePbsMechZ/colors/font_pressed_color = Color(1, 1, 1, 1)
+BattlePbsMechZ/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+BattlePbsMechDynamax/base_type = &"Button"
+BattlePbsMechDynamax/styles/normal = SubResource("pbs_mech")
+BattlePbsMechDynamax/styles/hover = SubResource("pbs_mech_lit")
+BattlePbsMechDynamax/styles/focus = SubResource("pbs_mech_lit")
+BattlePbsMechDynamax/styles/pressed = SubResource("pbs_mech_dynamax")
+BattlePbsMechDynamax/styles/hover_pressed = SubResource("pbs_mech_dynamax")
+BattlePbsMechDynamax/styles/disabled = SubResource("pbs_mech")
+BattlePbsMechDynamax/fonts/font = ExtResource("pocked_monsters")
+BattlePbsMechDynamax/font_sizes/font_size = 16
+BattlePbsMechDynamax/colors/font_color = Color(1, 1, 1, 1)
+BattlePbsMechDynamax/colors/font_outline_color = Color(0.04, 0.04, 0.04, 1)
+BattlePbsMechDynamax/constants/outline_size = 4
+BattlePbsMechDynamax/colors/font_hover_color = Color(1, 1, 1, 1)
+BattlePbsMechDynamax/colors/font_focus_color = Color(1, 1, 1, 1)
+BattlePbsMechDynamax/colors/font_pressed_color = Color(1, 1, 1, 1)
+BattlePbsMechDynamax/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+BattlePbsMechTera/base_type = &"Button"
+BattlePbsMechTera/styles/normal = SubResource("pbs_mech")
+BattlePbsMechTera/styles/hover = SubResource("pbs_mech_lit")
+BattlePbsMechTera/styles/focus = SubResource("pbs_mech_lit")
+BattlePbsMechTera/styles/pressed = SubResource("pbs_mech_tera")
+BattlePbsMechTera/styles/hover_pressed = SubResource("pbs_mech_tera")
+BattlePbsMechTera/styles/disabled = SubResource("pbs_mech")
+BattlePbsMechTera/fonts/font = ExtResource("pocked_monsters")
+BattlePbsMechTera/font_sizes/font_size = 16
+BattlePbsMechTera/colors/font_color = Color(1, 1, 1, 1)
+BattlePbsMechTera/colors/font_outline_color = Color(0.04, 0.04, 0.04, 1)
+BattlePbsMechTera/constants/outline_size = 4
+BattlePbsMechTera/colors/font_hover_color = Color(1, 1, 1, 1)
+BattlePbsMechTera/colors/font_focus_color = Color(1, 1, 1, 1)
+BattlePbsMechTera/colors/font_pressed_color = Color(1, 1, 1, 1)
+BattlePbsMechTera/colors/font_hover_pressed_color = Color(1, 1, 1, 1)

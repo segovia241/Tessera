@@ -27,6 +27,12 @@ const TEAM_JOINER: String = " & "
 @export var effects: TBattleEffects
 @export var camera: TBattleCamera
 @export var message_box: TBattleMessageBox
+## The sounds of a hit: a normal one, a super effective one and a not very effective one.
+@export var hit_sound: AudioStream
+@export var hit_super_sound: AudioStream
+@export var hit_weak_sound: AudioStream
+## The sound of an HP bar starting to fill.
+@export var heal_sound: AudioStream
 @export var clock: Timer
 @export var message_time: float = 1.1
 @export var short_message_time: float = 0.7
@@ -50,7 +56,17 @@ const TEAM_JOINER: String = " & "
 ## Plays a Pokémon's cry when it comes in and, lower, when it faints (`TBw2Cries`).
 ## How long the HP boxes take to slide in before the battle goes on.
 const ENTRY_BOX_TIME: float = 0.35
+const HIT_SUPER: String = "super"
+const HIT_WEAK: String = "weak"
+## The weathers that hurt at the end of a turn and their lines.
+const WEATHER_DAMAGE: Dictionary[String, StringName] = {"Sandstorm": &"BATTLE_MSG_HURT_SANDSTORM", "Hail": &"BATTLE_MSG_HURT_HAIL"}
+## The lines of one move's hits: what is told of each (held back) and its damage.
+## Lines that show nothing (the engine's notes between a move's hits), so they do not end a move's hits.
+const SILENT_LINES: PackedStringArray = ["debug", "", "-anim", "-hint"]
+const HIT_LINES: PackedStringArray = ["-supereffective", "-resisted", "-crit", "-damage"]
 
+var _hit_kinds: Dictionary[String, String] = {}
+var _after_hits: Array[Array] = []
 var cries: bool = true
 ## How far one of the player's Pokémon is toward its next level (0 to 1, or -1 unknown), for its
 ## experience bar when it comes in: `func(ident: String) -> float`. The wild battle sets it.
@@ -180,6 +196,8 @@ func _run() -> void:
 			continue
 		await play(event)
 		event_played.emit(event)
+	if not _after_hits.is_empty():
+		await _say_after_hits()
 	_queue.clear()
 	_head = 0
 	_running = false
@@ -190,6 +208,9 @@ func _run() -> void:
 
 ## Shows one event. Override in a subclass to change how an event plays; call `super` for the rest.
 func play(event: TBattleEvent) -> void:
+	state.reveal(event)
+	if not _after_hits.is_empty() and not event.type in HIT_LINES and not event.type in SILENT_LINES:
+		await _say_after_hits()
 	if custom_events.has(event.type):
 		await custom_events[event.type].call(event)
 		return
@@ -251,13 +272,15 @@ func play(event: TBattleEvent) -> void:
 			state.apply(event)
 			await say(_text(&"BATTLE_MSG_CLEAR_ALL_BOOST", {}))
 		"-supereffective":
-			await say(_text(&"BATTLE_MSG_SUPER", {}), short_message_time)
+			_hit_kinds[TBattleState.position_of(event.actor)] = HIT_SUPER
+			_after_hits.append([&"BATTLE_MSG_SUPER", event.actor])
 		"-resisted":
-			await say(_text(&"BATTLE_MSG_RESISTED", {}), short_message_time)
+			_hit_kinds[TBattleState.position_of(event.actor)] = HIT_WEAK
+			_after_hits.append([&"BATTLE_MSG_RESISTED", event.actor])
 		"-immune":
 			await say(_text(&"BATTLE_MSG_IMMUNE", {"pokemon": name_of(event.actor)}))
 		"-crit":
-			await say(_text(&"BATTLE_MSG_CRIT", {}), short_message_time)
+			_after_hits.append([&"BATTLE_MSG_CRIT", event.actor])
 		"-miss":
 			var target: String = event.arg(1)
 			await say(_text(&"BATTLE_MSG_MISS", {"pokemon": name_of(target if not target.is_empty() else event.actor)}))
@@ -503,14 +526,78 @@ func _play_switch(event: TBattleEvent) -> void:
 		await say(_text(&"BATTLE_MSG_DRAGGED", {"pokemon": name_of(event.actor)}))
 
 
+## Plays the sound of the hit `position` takes: one of three, by how well the move worked on it
+## (told by the `-supereffective` or `-resisted` line that came before the damage).
+func _play_hit_sound(position: String) -> void:
+	var kind: String = _hit_kinds.get(position, "")
+	_hit_kinds.erase(position)
+	var stream: AudioStream = hit_sound
+	if kind == HIT_SUPER and hit_super_sound != null:
+		stream = hit_super_sound
+	elif kind == HIT_WEAK and hit_weak_sound != null:
+		stream = hit_weak_sound
+	if speed > 0.0:
+		TAudio.play_ui(stream)
+
+
+## Says what was held back until the hits were shown, as the games order it (the hit, then how
+## well it worked): critical hits and effectiveness, naming the Pokémon when several were hit.
+func _say_after_hits() -> void:
+	var lines: Array[Array] = _after_hits.duplicate()
+	_after_hits.clear()
+	var targets: Dictionary[String, bool] = {}
+	for line: Array in lines:
+		targets[String(line[1])] = true
+	for line: Array in lines:
+		var key: StringName = line[0]
+		if targets.size() > 1:
+			await say(_text(StringName(String(key) + "_ON"), {"pokemon": name_of(String(line[1]))}), short_message_time)
+		else:
+			await say(_text(key, {}), short_message_time)
+
+
+## Whether the event after the one being played is another hit of the same move (its damage).
+func _next_is_direct_damage() -> bool:
+	if _head >= _queue.size():
+		return false
+	var at: int = _head
+	while at < _queue.size() and _queue[at].type in SILENT_LINES:
+		at += 1
+	if at >= _queue.size():
+		return false
+	var next: TBattleEvent = _queue[at]
+	return next.type in HIT_LINES and (next.type != "-damage" or next.from.is_empty())
+
+
+## The weather hurts a Pokémon, in B2W2's order (ServerControl_WeatherDamage): the line, then
+## effect 095 on it (the plain hit sound as the Pokémon blinks), then its HP going down.
+func _play_weather_damage(event: TBattleEvent, slot: TBattleSlot, source: String) -> void:
+	await say(_text(WEATHER_DAMAGE[source], {"pokemon": name_of(event.actor)}), short_message_time)
+	await hide_ui(false)
+	if slot != null:
+		if speed > 0.0:
+			TAudio.play_ui(hit_sound)
+		await effects.hit(slot)
+	await _update_hp(event.actor)
+	show_ui()
+
+
 func _play_damage(event: TBattleEvent) -> void:
 	state.apply(event)
 	var slot: TBattleSlot = _slot(event.actor)
 	var source: String = TBattleState.effect_name(event.from)
+	if source in WEATHER_DAMAGE:
+		await _play_weather_damage(event, slot, source)
+		return
+	await hide_ui(false)
 	if slot != null and event.from.is_empty():
+		_play_hit_sound(TBattleState.position_of(event.actor))
 		await effects.hit(slot)
 	await _update_hp(event.actor)
+	show_ui()
 	if event.from.is_empty():
+		if not _next_is_direct_damage():
+			await _say_after_hits()
 		return
 	var shown_name: String = name_of(event.actor)
 	match source:
@@ -533,7 +620,15 @@ func _play_damage(event: TBattleEvent) -> void:
 
 func _play_heal(event: TBattleEvent) -> void:
 	state.apply(event)
+	await hide_ui(false)
+	var healed: TBattleSlot = _slot(event.actor)
+	var from_bag: bool = event.from.is_empty() and event.has_tag("silent")
+	if healed != null and (from_bag or not event.from.is_empty()):
+		await effects.heal(healed, from_bag)
+	if speed > 0.0:
+		TAudio.play_ui(heal_sound)
 	await _update_hp(event.actor)
+	show_ui()
 	if event.has_tag("silent"):
 		return
 	var source: String = TBattleState.effect_name(event.from)

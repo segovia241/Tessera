@@ -12,6 +12,10 @@ extends PanelContainer
 @export var hp_text: Label
 @export var status_badge: Control
 @export var status_label: Label
+## The status condition's icon (B2W2's, 32x8) on the plate; with one for the status, it is shown
+## in place of `status_badge`.
+@export var status_icon: TextureRect
+@export var status_icons: TPartyTextureSet
 @export var mega_badge: Control
 @export var tera_badge: Control
 @export var tera_label: Label
@@ -70,8 +74,13 @@ func show_mon(mon: TBattleState.Mon) -> void:
 func refresh(mon: TBattleState.Mon) -> void:
 	if level_label != null:
 		level_label.text = tr(level_text).format({"level": mon.level})
+	var drawn: bool = status_icon != null and status_icons != null and status_icons.has(mon.status)
+	if status_icon != null:
+		status_icon.visible = drawn
+		if drawn:
+			status_icon.texture = status_icons.find(mon.status)
 	if status_badge != null:
-		status_badge.visible = not mon.status.is_empty()
+		status_badge.visible = not mon.status.is_empty() and not drawn
 		if status_badge.visible:
 			status_badge.self_modulate = style.status_color(mon.status) if style != null else Color.WHITE
 			if status_label != null:

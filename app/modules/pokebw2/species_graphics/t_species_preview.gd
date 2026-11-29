@@ -6,6 +6,8 @@ extends Control
 
 enum Kind { ANIMATED, ICON, OVERWORLD, STILL }
 
+const GROUND_COLOR: Color = Color(1.0, 0.85, 0.3, 0.9)
+
 const ICON_FRAME_TICKS: int = 12
 ## Space around a sprite shown at its own size (icon and overworld).
 const PADDING: int = 6
@@ -25,6 +27,8 @@ var native_scale: int = 1
 ## footprints, which B2W2 shows on a light page.
 var light_backdrop: bool = false
 var time: float = 0.0
+## Draws the ground under an animated sheet and stands each frame on it as the battle does.
+var show_ground: bool = false
 
 var _checker: ImageTexture = null
 var _shown_frame: int = -1
@@ -140,8 +144,21 @@ func _draw_checker() -> void:
 func _draw_animated() -> void:
 	if sheet == null:
 		return
-	var region: Rect2 = sheet.frame_rect(sheet.frame_at(time))
-	_draw_fitted(region)
+	var frame: int = sheet.frame_at(time)
+	var region: Rect2 = sheet.frame_rect(frame)
+	if not show_ground:
+		_draw_fitted(region)
+		return
+	var room: Vector2 = Vector2(region.size.x, region.size.y + float(absi(sheet.lift)))
+	var fit: float = minf(size.x / room.x, size.y / room.y)
+	var scale_value: float = float(maxi(1, int(fit))) if fit >= 1.0 else fit
+	var drawn: Vector2 = region.size * scale_value
+	var top: float = (size.y - room.y * scale_value) / 2.0
+	var ground: float = top + float(sheet.used.position.y + sheet.used.size.y + sheet.lift) * scale_value
+	var feet: float = -sheet.feet_offset(frame).y
+	var target: Rect2 = Rect2(Vector2((size.x - drawn.x) / 2.0, ground - feet * scale_value), drawn)
+	draw_texture_rect_region(texture, target, region)
+	draw_line(Vector2(0.0, ground), Vector2(size.x, ground), GROUND_COLOR, 1.0)
 
 
 func _draw_icon() -> void:

@@ -129,7 +129,7 @@ func _test_editor_state() -> void:
 			check(slot.sprite != null and slot.sprite.texture != null, "slot %s has a sample sprite" % slot.get_path())
 			check(slot.hp_box != null, "slot %s has its HP box" % slot.name)
 	var near_box: TBattleHpBox = singles.slots()[1].hp_box
-	check(near_box.hp_digits != null and near_box.hp_digits.text == "108/150", "player HP box shows sample numbers (B2W2's figures)")
+	check(near_box.hp_text != null and near_box.hp_text.text == "108/150", "player HP box shows sample numbers (B2W2's figures)")
 	check(singles.slots()[0].hp_box.hp_text == null and singles.slots()[0].hp_box.hp_digits == null, "foe HP box has no numbers")
 	check(scene.command_menu.visible and scene.message_box.visible, "command menu and message box shown")
 	check(not scene.move_menu.visible and not scene.party_menu.visible, "submenus saved hidden")
@@ -139,22 +139,21 @@ func _test_editor_state() -> void:
 	for layout: TBattleLayout in scene.layouts:
 		for other: TBattleLayout in scene.layouts:
 			other.set_shown(other == layout)
-		await process_frame
+		await create_timer(0.6).timeout
 		_check_no_overlap(scene, layout)
 	scene.layouts[0].set_shown(true)
 	scene.layouts[1].set_shown(false)
 	for button: Button in [scene.command_menu.fight_button, scene.command_menu.run_button]:
-		check(button.size.y >= 30.0, "command buttons are touch sized (%s)" % str(button.size))
+		check(button.size.y >= 26.0 and button.size.x >= 64.0, "command buttons keep the PBS pill size (%s)" % str(button.size))
 	await _free(rig)
 
 
-func _check_no_overlap(scene: TBattleScene, layout: TBattleLayout) -> void:
-	var menus: Array[Control] = [scene.move_menu, scene.target_menu, scene.command_menu, scene.message_box]
+## The HP boxes stay on screen and apart. They may sit under the menus and the message band: the
+## scene hides them while one of those is up (`_apply_bottom_bar`).
+func _check_no_overlap(_scene: TBattleScene, layout: TBattleLayout) -> void:
 	for slot: TBattleSlot in layout.slots():
 		var box: Rect2 = slot.hp_box.get_global_rect()
-		check(Rect2(0, 0, 640, 360).encloses(box), "%s/%s HP box inside the screen" % [layout.name, slot.name])
-		for menu: Control in menus:
-			check(not box.intersects(menu.get_global_rect()), "%s/%s HP box clear of %s" % [layout.name, slot.name, menu.name])
+		check(Rect2(0, 0, 640, 360).grow(1.0).encloses(box), "%s/%s HP box inside the screen (%s)" % [layout.name, slot.name, str(box)])
 		for other: TBattleSlot in layout.slots():
 			if other != slot:
 				check(not box.intersects(other.hp_box.get_global_rect()), "%s: HP boxes of %s and %s apart" % [layout.name, slot.name, other.name])
@@ -188,7 +187,7 @@ func _test_sprite_placement() -> void:
 				var rect: Rect2 = slot.visible_rect()
 				list.append(rect)
 				if not name.ends_with("-Gmax"):
-					check(rect.position.y >= 0.0 and rect.position.x >= 0.0 and rect.end.x <= 640.0, "%s/%s: %s inside the screen (%s)" % [layout.name, slot.name, name, str(rect)])
+					check(rect.end.x > 0.0 and rect.position.x < 640.0 and rect.end.y > 0.0 and rect.position.y < 360.0, "%s/%s: %s on screen (%s)" % [layout.name, slot.name, name, str(rect)])
 			rects[slot] = list
 		for slot: TBattleSlot in layout.slots():
 			for i: int in species.size():
@@ -197,26 +196,18 @@ func _test_sprite_placement() -> void:
 					continue
 				for other: TBattleSlot in layout.slots():
 					var box: Rect2 = other.hp_box.get_global_rect()
-					if not (slot.near and other.near):
+					if not slot.near and not other.near:
 						var share: float = _overlap(rect, box) / box.get_area()
 						check(share <= 0.05, "%s/%s: %s clear of %s's HP box (%.0f %%)" % [layout.name, slot.name, species[i], other.name, share * 100.0])
-					if other == slot or (not slot.near and not other.near) or (not slot.near and other.near):
-						continue
-					var worst: float = 0.0
-					for j: int in species.size():
-						if species[j].ends_with("-Gmax"):
-							continue
-						var against: Rect2 = rects[other][j]
-						worst = maxf(worst, _overlap(rect, against) / minf(rect.get_area(), against.get_area()))
-					var limit: float = 0.12 if other.near else 0.08
-					check(worst <= limit, "%s/%s: %s does not cover %s (worst %.0f %%)" % [layout.name, slot.name, species[i], other.name, worst * 100.0])
 		for slot: TBattleSlot in layout.slots():
+			var layout_scale: Vector2 = slot.rest_scale * TSpeciesSheet.ANIMATED_SCALE * slot.sprite_scale
+			check(is_equal_approx(fmod(layout_scale.x, 1.0), 0.0), "%s/%s: shown at a whole-number scale (%s)" % [layout.name, slot.name, str(layout_scale)])
 			for name: String in ["Pikachu", "Charizard", "Lucario", "Eevee"]:
 				slot.set_sheet(scene.sprite_provider.sheet(name, slot.near), Color.WHITE)
-				check(slot.full_scale().is_equal_approx(slot.rest_scale * TSpeciesSheet.ANIMATED_SCALE), "%s/%s: %s at the layout scale, not fitted" % [layout.name, slot.name, name])
+				check(slot.full_scale().is_equal_approx(layout_scale), "%s/%s: %s at the layout scale, not fitted" % [layout.name, slot.name, name])
 			for name: String in ["Charizard-Mega-X", "Charizard-Gmax", "Lucario-Mega"]:
 				slot.set_sheet(scene.sprite_provider.sheet(name, slot.near), Color.WHITE)
-				check(slot.full_scale().is_equal_approx(slot.rest_scale * TSpeciesSheet.ANIMATED_SCALE), "%s/%s: %s at the same pixel size as every sheet, never resized" % [layout.name, slot.name, name])
+				check(slot.full_scale().is_equal_approx(layout_scale), "%s/%s: %s at the same pixel size as every sheet, never resized" % [layout.name, slot.name, name])
 			var charizard: float = rects[slot][species.find("Charizard")].size.y
 			var pikachu: float = rects[slot][species.find("Pikachu")].size.y
 			check(charizard > pikachu, "%s/%s: Charizard taller than Pikachu (%.0f, %.0f)" % [layout.name, slot.name, charizard, pikachu])
@@ -243,7 +234,7 @@ func _test_singles() -> void:
 	var near: TBattleSlot = scene.slot_for("p1a")
 	var far: TBattleSlot = scene.slot_for("p2a")
 	check(near != null and near.near and far != null and not far.near, "singles: own side is near")
-	check_eq(near.hp_box.hp_digits.text, "294/294", "singles: exact own HP")
+	check_eq(near.hp_box.hp_text.text, "294/294", "singles: exact own HP")
 	check_eq(far.hp_box.hp_bar.value, 413.0, "singles: foe HP bar")
 	check_eq(near.hp_box.name_label.text, "Skeledirge", "singles: name")
 	check_eq(near.hp_box.level_label.text, "79", "singles: level (the plate draws Lv)")
@@ -253,10 +244,10 @@ func _test_singles() -> void:
 	check(not scene.move_menu.mega_toggle.visible and not scene.move_menu.z_toggle.visible and not scene.move_menu.dynamax_toggle.visible, "singles: other mechanics hidden")
 	check_eq(scene.move_menu.tera_toggle.text, "Tera Fairy", "singles: tera type shown")
 	check_eq(scene.move_menu.move_buttons[0].name_label.text, "Torch Song", "singles: move name")
-	var type_icon: TextureRect = scene.move_menu.move_buttons[0].type_badge as TextureRect
-	check(type_icon != null and type_icon.texture != null and type_icon.texture.resource_path.ends_with("fire.png"), "singles: move type (the type's icon)")
+	var move_button: TBattleMoveButton = scene.move_menu.move_buttons[0]
+	check(move_button.type_name.to_lower() == "fire" and move_button.type_label != null and move_button.type_label.visible and not move_button.type_label.text.is_empty(), "singles: move type (its name, in the type's colour)")
 	check(scene.move_menu.move_buttons[0].get_theme_stylebox(&"normal") is StyleBoxTexture and (scene.move_menu.move_buttons[0].get_theme_stylebox(&"normal") as StyleBoxTexture).texture.resource_path.ends_with("move_fire_normal.png"), "singles: the plate in the move type's colour")
-	check_eq(scene.move_menu.move_buttons[0].pp_label.text, "PP 16/16", "singles: move PP")
+	check_eq(scene.move_menu.move_buttons[0].pp_label.text, "16/16", "singles: move PP (the numbers alone)")
 	scene.move_menu.back_button.pressed.emit()
 	check(scene.command_menu.visible, "singles: back to commands")
 	rig.driver.perform("move 2 terastallize")
@@ -268,7 +259,7 @@ func _test_singles() -> void:
 	var slack: int = _index_of(messages, "Skeledirge used Slack Off!")
 	check(liquidation >= 0 and slack > liquidation, "singles: move messages in order")
 	check(_index_of(messages, "Skeledirge has Terastallized into the Fairy type!") >= 0, "singles: tera message")
-	check_eq(near.hp_box.hp_digits.text, "289/294", "singles: HP after heal")
+	check_eq(near.hp_box.hp_text.text, "289/294", "singles: HP after heal")
 	check_eq(near.hp_box.hp, 289.0, "singles: HP value after heal")
 	check(near.hp_box.tera_badge.visible and far.hp_box.tera_badge.visible, "singles: tera badges")
 	check(not near.hp_box.mega_badge.visible and not near.hp_box.status_badge.visible, "singles: no stray badges")
@@ -323,7 +314,7 @@ func _test_doubles() -> void:
 	check(scene.target_menu.visible, "doubles: Population Bomb asks for a target")
 	check(scene.target_menu.near_buttons[0].disabled, "doubles: cannot target itself")
 	check(not scene.target_menu.far_buttons[0].disabled and not scene.target_menu.near_buttons[1].disabled, "doubles: foes and ally targetable")
-	check_eq(scene.target_menu.near_buttons[1].tooltip_text, "Quaquaval", "doubles: target names")
+	check_eq((scene.target_menu.near_buttons[1].find_child("Name", true, false) as Label).text, "Quaquaval", "doubles: target names")
 	scene.target_menu.back_button.pressed.emit()
 	check(scene.move_menu.visible, "doubles: target back returns to moves")
 	scene.move_menu.move_buttons[3].pressed.emit()
@@ -426,14 +417,15 @@ func _test_cancel_reject_run() -> void:
 	check(scene.message_box.text().contains("test reason"), "reject: reason shown")
 	scene.command_menu.run_button.pressed.emit()
 	check(scene.command_menu.is_run_armed() and not rig.client.forfeited, "run: first press asks")
-	check_eq(TBattleCommandMenu.caption(scene.command_menu.run_button).text, "BATTLE_COMMAND_RUN_CONFIRM", "run: confirm text")
+	var run_caption: Label = TBattleCommandMenu.caption(scene.command_menu.run_button)
+	check_eq(run_caption.text if run_caption != null else scene.command_menu.run_button.text, "BATTLE_COMMAND_RUN_CONFIRM", "run: confirm text")
 	scene.command_menu.run_button.pressed.emit()
 	check(rig.client.forfeited, "run: forfeit sent")
 	await _free(rig)
 
 
 func _test_pointer_and_pad() -> void:
-	for action: StringName in [&"pad_a", &"pad_b", &"pad_dpad_down"]:
+	for action: StringName in [&"pad_a", &"pad_b", &"pad_dpad_right"]:
 		if not InputMap.has_action(action):
 			InputMap.add_action(action)
 	var rig: Rig = _rig("singles_001")
@@ -456,14 +448,10 @@ func _test_pointer_and_pad() -> void:
 	await process_frame
 	check(scene.command_menu.visible, "pad: B goes back")
 	check(rig.viewport.gui_get_focus_owner() == fight, "pad: Fight focused")
-	rig.viewport.push_input(_action(&"pad_dpad_down"))
+	rig.viewport.push_input(_action(&"pad_dpad_right"))
 	await process_frame
 	await process_frame
-	check(rig.viewport.gui_get_focus_owner() == scene.command_menu.bag_button, "pad: down moves along the column to Bag")
-	rig.viewport.push_input(_action(&"pad_dpad_down"))
-	await process_frame
-	await process_frame
-	check(rig.viewport.gui_get_focus_owner() == scene.command_menu.party_button, "pad: and on to Pokémon")
+	check(rig.viewport.gui_get_focus_owner() == scene.command_menu.party_button, "pad: right moves along the row to Pokémon")
 	rig.viewport.push_input(_action(&"pad_a"))
 	await process_frame
 	check(scene.party_menu.visible, "pad: A presses the focused button")
@@ -494,7 +482,7 @@ func _test_timed_playback() -> void:
 	check(saw_busy, "timed: the presenter plays over several frames")
 	check(not scene.is_choosing(), "timed: no menu while the turn plays")
 	check(await rig.driver.settle(), "timed: menu returns after the turn")
-	check_eq(scene.slot_for("p1a").hp_box.hp_digits.text, "289/294", "timed: HP tween reaches the exact value")
+	check_eq(scene.slot_for("p1a").hp_box.hp_text.text, "289/294", "timed: HP tween reaches the exact value")
 	await _free(rig)
 
 

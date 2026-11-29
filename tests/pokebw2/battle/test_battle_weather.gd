@@ -106,13 +106,17 @@ func _test_scene() -> void:
 				if player == null or player.is_queued_for_deletion():
 					continue
 				var id: String = player.effect_id
-				if not played.has(id) or played[played.size() - 1] != id:
+				if not texts.has(id):
+					continue
+				var first: bool = not played.has(id)
+				if first or played[played.size() - 1] != id:
 					played.append(id)
 				particles[id] = maxi(particles.get(id, 0), player.particle_count())
 				fades[id] = maxf(fades.get(id, 0.0), player.stage_fade().a)
 				tinted[id] = tinted.get(id, false) or slot.sprite.material != null
 				var text: String = texts.get(id, "")
-				message_during[id] = message_during.get(id, false) or scene.presenter.messages.has(text)
+				if first:
+					message_during[id] = scene.presenter.messages.has(text)
 		if scene.is_choosing() and not scene.presenter.is_busy():
 			if client.last_request != null and client.last_request.kind == TBattleRequest.Kind.TEAM_PREVIEW:
 				driver.perform("default")
@@ -120,7 +124,7 @@ func _test_scene() -> void:
 				choices += 1
 				if choices <= 4:
 					driver.perform("move %d" % choices)
-	check_eq(played, PackedStringArray(["rain", "sun", "sandstorm", "hail"]), "scene: each weather plays its effect once, in order")
+	check_eq(played, PackedStringArray(["rain", "sun", "sandstorm", "hail"]), "scene: each weather plays its effect, in order (the Leftovers heal and the upkeep replays aside)")
 	var mapped: Dictionary[String, String] = scene.presenter.effects.weather_effects
 	check(mapped.get("snowscape", "") == "hail" and mapped.get("primordialsea", "") == "rain" and mapped.get("desolateland", "") == "sun", "scene: snow, heavy rain and harsh sun reuse hail, rain and sun")
 	check(not mapped.has("deltastream"), "scene: strong winds have no effect of their own")

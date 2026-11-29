@@ -708,3 +708,34 @@ BATTLE_EFFECT_NORMAL,Effective,Eficaz
 BATTLE_EFFECT_WEAK,Not very effective,Poco eficaz
 BATTLE_EFFECT_NONE,No effect,No afecta
 BATTLE_NAMES_AND,{first} and {last},{first} y {last}
+BATTLE_MOVE_ACCURACY,Acc. {value},Prec. {value}
+BATTLE_MOVE_POWER,{value} BP,{value} Pot.
+BATTLE_MOVE_NEVER_MISSES,Never Misses,Nunca falla
+BATTLE_BAG_MEDICINE,Medicine,Medicinas
+BATTLE_BAG_MEDICINE_INFO,Restore HP or heal status.,Recuperan PS o curan estados.
+BATTLE_BAG_BALLS,Poké Balls,Poké Balls
+BATTLE_BAG_BALLS_INFO,To catch wild Pokémon.,Para atrapar Pokémon salvajes.
+BATTLE_BAG_BERRIES,Berries,Bayas
+BATTLE_BAG_BERRIES_INFO,Berries for your Pokémon.,Bayas para tus Pokémon.
+BATTLE_BAG_ITEMS,Battle Items,Objetos
+BATTLE_BAG_ITEMS_INFO,Other items of the bag.,Otros objetos de la mochila.
+BATTLE_BAG_CHOOSE,Choose an item.,Elige un objeto.
+BATTLE_BAG_EMPTY,There is nothing here.,Aquí no hay nada.
+BATTLE_BAG_PAGE,Page {page} / {pages},Página {page} / {pages}
+BATTLE_BAG_COUNT,x{count},x{count}
+BATTLE_LEVEL_CAPTION,Lv.,Nv.
+BATTLE_COMMAND_INFO,Info,Info
+BATTLE_INFO_TITLE,Battle status,Estado del combate
+BATTLE_INFO_EFFECTS,Active effects,Efectos activos
+BATTLE_INFO_NONE,None,Ninguno
+BATTLE_INFO_STATUS,Status: {status},Estado: {status}
+BATTLE_INFO_STATS,Stats,Estadísticas
+BATTLE_INFO_UNKNOWN,???,???
+BATTLE_INFO_NO_ITEM,No item,Sin objeto
+BATTLE_INFO_EFFECTS_SHORT,Effects,Efectos
+BATTLE_INFO_STATS_SHORT,Stats,Stats
+BATTLE_INFO_NEXT,Next,Siguiente
+BATTLE_INFO_CHOOSE,Choose a Pokémon,Elige un Pokémon
+BATTLE_MSG_SUPER_ON,It's super effective on {pokemon}!,¡Es muy eficaz contra {pokemon}!
+BATTLE_MSG_RESISTED_ON,It's not very effective on {pokemon}...,No es muy eficaz contra {pokemon}...
+BATTLE_MSG_CRIT_ON,A critical hit on {pokemon}!,¡Un golpe crítico a {pokemon}!

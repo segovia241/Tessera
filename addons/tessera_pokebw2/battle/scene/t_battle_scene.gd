@@ -19,12 +19,16 @@ signal finished(winner: String)
 ## With `external_actions`, Bag and Run are left to whoever shows the battle: it answers with
 ## `commit_action(choice)` for the slot being chosen, or `reopen_command()`.
 signal bag_requested(slot: int)
+## The member chosen with `choose_member` (0: none).
+signal member_picked(position: int)
 signal run_requested(slot: int)
 
 ## The reason the on-screen pad is hidden while a battle shows: its menus and messages are touched.
 const HIDES_PAD: StringName = &"battle"
 ## The opacity of the message box's band (its panel); the text stays opaque.
 const BAND_ALPHA: float = 0.62
+## How the command menu's question writes the Pokémon's name (BBCode).
+const PROMPT_NAME: String = "[color=#f8e830]%s[/color]"
 
 @export var presenter: TBattlePresenter
 ## Black 2 / White 2's camera: moves only the `Stage` node; the HUD never moves.
@@ -34,6 +38,14 @@ const BAND_ALPHA: float = 0.62
 @export var move_menu: TBattleMoveMenu
 @export var target_menu: TBattleTargetMenu
 @export var party_menu: TBattlePartyMenu
+## The bag shown inside the battle (optional; without it the game opens its own bag screen).
+@export var bag_menu: TBattleBagMenu
+## The Pokémon on the field with their stat stages and the active effects (optional).
+@export var status_menu: TBattleStatusMenu
+## The menus' sounds: the cursor moving to another button, a button chosen, and backing out.
+@export var move_sound: AudioStream
+@export var choose_sound: AudioStream
+@export var cancel_sound: AudioStream
 @export var wait_panel: Control
 @export var wait_cancel_button: Button
 @export var layouts: Array[TBattleLayout] = []
@@ -68,6 +80,9 @@ var _bar_update_queued: bool = false
 var _huds_shown: bool = true
 var _menu_was_open: bool = false
 var _hold_huds: bool = false
+var _info_picking: bool = false
+var _member_picking: bool = false
+var _menu_frame: int = -1
 var _slots: Dictionary[String, TBattleSlot] = {}
 var _pending: TBattleRequest = null
 var _partner_pending: TBattleRequest = null
@@ -84,8 +99,14 @@ var _waiting_shown: bool = false
 
 
 func _ready() -> void:
+	if status_menu != null:
+		status_menu.closed.connect(_on_info)
+	for found: Node in find_children("*", "BaseButton", true, false):
+		var button: BaseButton = found as BaseButton
+		button.focus_entered.connect(_on_button_focused)
+		button.pressed.connect(TAudio.play_ui.bind(cancel_sound if button.name == &"Back" else choose_sound))
 	if target_menu != null and message_box != null:
-		for menu: Control in [command_menu, move_menu, target_menu]:
+		for menu: Control in [command_menu, move_menu, target_menu, party_menu, bag_menu, status_menu]:
 			if menu != null:
 				menu.visibility_changed.connect(_update_bottom_bar)
 		message_box.visibility_changed.connect(_update_bottom_bar)
@@ -102,6 +123,7 @@ func _ready() -> void:
 		command_menu.party_pressed.connect(_on_party)
 		command_menu.run_pressed.connect(_on_run)
 		command_menu.back_pressed.connect(back)
+		command_menu.info_pressed.connect(_on_info)
 	if move_menu != null:
 		move_menu.move_chosen.connect(_on_move_chosen)
 		move_menu.back_pressed.connect(back)
@@ -223,7 +245,14 @@ func hold_huds(on: bool) -> void:
 		_update_bottom_bar()
 
 
+## The cursor moved to another button (not the focus a menu takes as it opens).
+func _on_button_focused() -> void:
+	if Engine.get_process_frames() != _menu_frame:
+		TAudio.play_ui(move_sound)
+
+
 func _update_bottom_bar() -> void:
+	_menu_frame = Engine.get_process_frames()
 	if not _bar_update_queued:
 		_bar_update_queued = true
 		_apply_bottom_bar.call_deferred()
@@ -234,7 +263,7 @@ func _update_bottom_bar() -> void:
 ## boxes the rest of the time, as during a move's animation. They slide in when a menu opens.
 func _apply_bottom_bar() -> void:
 	_bar_update_queued = false
-	var menu_open: bool = command_menu.visible or move_menu.visible or target_menu.visible
+	var menu_open: bool = command_menu.visible or move_menu.visible or target_menu.visible or party_menu.visible or (bag_menu != null and bag_menu.visible) or (status_menu != null and status_menu.visible)
 	var has_text: bool = not menu_open and not message_box.text().is_empty()
 	message_box.self_modulate.a = BAND_ALPHA if has_text else 0.0
 	var reading: bool = has_text and message_box.visible and not _hold_huds
@@ -243,11 +272,11 @@ func _apply_bottom_bar() -> void:
 	if reading != _huds_shown and not slide:
 		return
 	_huds_shown = not reading
-	for layout: TBattleLayout in layouts:
-		if layout.hud != null:
-			layout.hud.modulate.a = 0.0 if reading else 1.0
+	for shown_layout: TBattleLayout in layouts:
+		if shown_layout.hud != null:
+			shown_layout.hud.modulate.a = 0.0 if reading else 1.0
 		if slide:
-			for slot: TBattleSlot in layout.slots():
+			for slot: TBattleSlot in shown_layout.slots():
 				if slot.hp_box != null and slot.hp_box.is_visible_in_tree():
 					slot.hp_box.slide_in()
 
@@ -299,7 +328,7 @@ func type_color(type_name: String) -> Color:
 
 
 func is_choosing() -> bool:
-	return command_menu.visible or move_menu.visible or target_menu.visible or party_menu.visible
+	return command_menu.visible or move_menu.visible or target_menu.visible or party_menu.visible or (bag_menu != null and bag_menu.visible) or (status_menu != null and status_menu.visible)
 
 
 func _on_events(events: Array[TBattleEvent]) -> void:
@@ -446,6 +475,18 @@ func cancel_choice() -> void:
 
 ## Goes back one step: from a submenu to the command menu, or to the previous Pokémon's choice.
 func back() -> void:
+	if _member_picking:
+		member_picked.emit(0)
+		return
+	if bag_menu != null and bag_menu.visible:
+		bag_menu.back()
+		return
+	if status_menu != null and status_menu.visible:
+		_on_info()
+		return
+	if _info_picking and target_menu.visible:
+		reopen_command()
+		return
 	if request == null or ended:
 		return
 	if target_menu.visible:
@@ -533,6 +574,7 @@ func _open_command() -> void:
 	var can_switch: bool = not active.trapped and not _free_switches().is_empty()
 	message_box.reserve_menu_space(true)
 	_show_prompt(tr(&"BATTLE_PROMPT").format({"pokemon": _active_name(_slot_index)}), not show_command_prompt)
+	command_menu.set_prompt(tr(&"BATTLE_PROMPT").format({"pokemon": PROMPT_NAME % _active_name(_slot_index)}))
 	command_menu.open(can_switch, allow_run, _can_go_back(), allow_bag)
 	if camera != null:
 		camera.command_select(slot_for(_viewer() + char(97 + _slot_index)))
@@ -621,6 +663,65 @@ func commit_action(choice: String) -> void:
 
 
 ## Shows the command menu of the current slot again (a Bag closed without using anything).
+## Opens the battle's own bag and waits for the player: the chosen item's id, or "" when they
+## back out (or there is no `bag_menu`).
+func choose_bag_item() -> String:
+	if bag_menu == null:
+		return ""
+	_close_menus()
+	message_box.reserve_menu_space(true)
+	bag_menu.open(TBag.current())
+	var item_id: String = await bag_menu.finished
+	bag_menu.close()
+	message_box.reserve_menu_space(false)
+	return item_id
+
+
+## Opens the battle's party menu to pick any team member (to use an item on it) and waits: its
+## 1-based team position, or 0 when the player backs out.
+func choose_member(title_key: String) -> int:
+	if request == null:
+		return 0
+	_close_menus()
+	message_box.reserve_menu_space(true)
+	_member_picking = true
+	var none_chosen: Array[int] = []
+	party_menu.open(request.team, TBattlePartyMenu.Mode.PICK, none_chosen, true, title_key, sprite_provider, style)
+	var picked: int = await member_picked
+	_member_picking = false
+	party_menu.close()
+	message_box.reserve_menu_space(false)
+	return picked
+
+
+## Asks which Pokémon on the field to look at (the target cards, every one choosable).
+func _on_info() -> void:
+	if status_menu == null or presenter == null or presenter.state == null:
+		return
+	_close_menus()
+	message_box.reserve_menu_space(true)
+	_info_picking = true
+	target_menu.open(presenter.state, foe_side(), per_side(), _slot_index, TBattleTargetMenu.ANYONE, sprite_provider)
+	target_menu.set_title("BATTLE_INFO_CHOOSE")
+
+
+## Shows the status screen on the Pokémon chosen with the target cards (foes 1, 2; own -1, -2).
+func _show_info(target: int) -> void:
+	var chosen: TBattleState.Mon = presenter.state.mon_at((foe_side() if target > 0 else _viewer()) + char(96 + absi(target)))
+	var mons: Array[TBattleState.Mon] = []
+	for side: String in [_viewer(), foe_side()]:
+		for i: int in per_side():
+			var mon: TBattleState.Mon = presenter.state.mon_at(side + char(97 + i))
+			if mon != null and not mon.fainted:
+				mons.append(mon)
+	var team: Array[TBattleRequest.TeamMember] = []
+	if request != null:
+		team = request.team
+	_close_menus()
+	message_box.reserve_menu_space(true)
+	status_menu.open(mons, presenter.state, sprite_provider, maxi(mons.find(chosen), 0), team)
+
+
 func reopen_command() -> void:
 	if request == null or ended:
 		return
@@ -651,10 +752,16 @@ func _on_move_chosen(index: int, mechanic: String) -> void:
 
 
 func _on_target_chosen(target: int) -> void:
+	if _info_picking:
+		_show_info(target)
+		return
 	_commit(move_choice(_move_index, target, _move_mechanic), _move_mechanic)
 
 
 func _on_member_chosen(p_position: int) -> void:
+	if _member_picking:
+		member_picked.emit(p_position)
+		return
 	if request.kind == TBattleRequest.Kind.TEAM_PREVIEW:
 		_picks.append(p_position)
 		if _picks.size() >= preview_leads():
@@ -744,10 +851,15 @@ func _on_partner_waiting(_waiting: bool) -> void:
 
 func _close_menus() -> void:
 	_waiting_shown = false
+	_info_picking = false
 	command_menu.close()
 	move_menu.close()
 	target_menu.close()
 	party_menu.close()
+	if bag_menu != null:
+		bag_menu.close()
+	if status_menu != null:
+		status_menu.close()
 	message_box.reserve_menu_space(false)
 
 
@@ -760,7 +872,19 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if _action(event, TPad.B) or event.is_action_pressed(&"ui_cancel"):
 		if is_choosing():
+			TAudio.play_ui(cancel_sound)
 			back()
+			accept_event()
+		return
+	if _action(event, TPad.L) or _action(event, TPad.R):
+		var step: int = -1 if _action(event, TPad.L) else 1
+		if status_menu != null and status_menu.visible:
+			TAudio.play_ui(move_sound)
+			status_menu.turn(step)
+			accept_event()
+		elif bag_menu != null and bag_menu.visible:
+			TAudio.play_ui(move_sound)
+			bag_menu.turn_page(step)
 			accept_event()
 		return
 	if _action(event, TPad.A):

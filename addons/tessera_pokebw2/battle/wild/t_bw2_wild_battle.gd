@@ -577,12 +577,18 @@ func _on_run(slot: int) -> void:
 ## Bag: the bag screen in choose mode; a Ball is thrown, a medicine asks for a Pokémon, anything
 ## else cannot be used now.
 func _on_bag(_slot: int) -> void:
-	var bag_screen: TGameScreen = screen.open(BAG_SCREEN, {"mode": "choose", "pockets": BAG_POCKETS, "prompt": "BW2_BATTLE_BAG_PROMPT"})
-	if bag_screen == null:
-		scene.reopen_command()
-		return
-	var chosen: Variant = await bag_screen.closed
-	await _tree.process_frame
+	var chosen: Variant = null
+	if scene.bag_menu != null:
+		var picked: String = await scene.choose_bag_item()
+		if not picked.is_empty():
+			chosen = picked
+	else:
+		var bag_screen: TGameScreen = screen.open(BAG_SCREEN, {"mode": "choose", "pockets": BAG_POCKETS, "prompt": "BW2_BATTLE_BAG_PROMPT"})
+		if bag_screen == null:
+			scene.reopen_command()
+			return
+		chosen = await bag_screen.closed
+		await _tree.process_frame
 	if chosen == null:
 		scene.reopen_command()
 		return
@@ -637,6 +643,16 @@ func ball_refusal() -> StringName:
 ## Asks for the party member a medicine is used on; returns its position in the battle team, or -1.
 func _choose_member(item: TItem) -> int:
 	_sync_party()
+	if scene.party_menu != null:
+		var position: int = await scene.choose_member(TBw2ItemEffects.KEY_PROMPT)
+		if position <= 0 or position > built.indices.size():
+			return -1
+		var party_index: int = built.indices[position - 1]
+		var reason: String = medicine_reason(TParty.current().at(party_index), party_index, item)
+		if not reason.is_empty():
+			await _say(StringName(reason))
+			return -1
+		return position - 1
 	var chooser: TGameScreen = screen.open(PARTY_SCREEN, {"mode": "choose", "prompt": TBw2ItemEffects.KEY_PROMPT,
 		"validate": medicine_reason.bind(item)})
 	if chooser == null:

@@ -23,6 +23,9 @@ Writes addons/tessera_pokebw2/battle/scene/art/bw2/:
   bank 9, 128x48) with the move type's palette in that bank (MOVE_TYPE_TILE_PALETTES, 464.pal to 480.pal;
   463.pal for an empty slot, as `BtlvInput_DrawMoveButtons` loads them). Gen 5 has no Fairy type:
   its plate takes Psychic's palette turned pink.
+- hp_gauge.png: the HP gauge alone (the "HP" letters and the bar's frame), for lists of Pokémon.
+- move_screen.png: the move screen's red and grey backdrop without its plates, 320x180 (the menu
+  draws it at x2 over the whole screen).
 - gender_male.png, gender_female.png: the gauge's gender marks, 8x10 (each an 8x16 sprite of 434.png's
   tiles 28-29 and 30-31, whose mark fills its bottom ten rows).
 - hp_fill_<green|yellow|red>.png, exp_fill.png: the full 8-dot tiles the gauge copies into the bars
@@ -159,10 +162,40 @@ def draw_cell(out: Image.Image, origin: tuple, cell: list, tiles: Image.Image, p
 def hp_box(btlv: Path, palette: list, plate: tuple, bars: list) -> Image.Image:
     canvas = Image.new("RGBA", (200, 80), (0, 0, 0, 0))
     origin = (100, 30)
-    for (png, ncer), offset in [(plate, (0, 0))] + bars:
+    for index, ((png, ncer), offset) in enumerate([(plate, (0, 0))] + bars):
         cells, boundary = read_cells(btlv / ncer)
         draw_cell(canvas, (origin[0] + offset[0], origin[1] + offset[1]), cells[0], Image.open(btlv / png), palette, boundary)
+        if index == 0:
+            box = canvas.getbbox()
+            strip_plate_marks(canvas)
+    return canvas.crop(box)
+
+
+def hp_gauge(btlv: Path, palette: list) -> Image.Image:
+    """The HP gauge alone, without a plate: the "HP" letters and the bar's frame (menus that list
+    Pokémon draw it under each name)."""
+    canvas = Image.new("RGBA", (200, 80), (0, 0, 0, 0))
+    cells, boundary = read_cells(btlv / HP_BAR[1])
+    draw_cell(canvas, (100, 30), cells[0], Image.open(btlv / HP_BAR[0]), palette, boundary)
     return canvas.crop(canvas.getbbox())
+
+
+BODY_ROW_PIXELS = 40
+
+
+def strip_plate_marks(plate: Image.Image) -> None:
+    """Clears the drawn "Lv" mark: what stands in the right half above the plate's body (its first
+    row with more than BODY_ROW_PIXELS pixels). The level and its caption are written as text, so a
+    game can say "Lv." or "Nv.". The "HP" letters stay as the game drew them, with their top
+    outline, which rises over the body in the left half."""
+    pixels = plate.load()
+    for y in range(plate.height):
+        if sum(1 for x in range(plate.width) if pixels[x, y][3]) > BODY_ROW_PIXELS:
+            break
+        box = plate.getbbox()
+        middle = (box[0] + box[2]) // 2
+        for x in range(middle, plate.width):
+            pixels[x, y] = (0, 0, 0, 0)
 
 
 def gauge_tile(btlv: Path, palette: list, tile: int) -> Image.Image:
@@ -218,6 +251,38 @@ def screen_region(screen: tuple, width: int, tiles: Image.Image, colors: list, r
     return out
 
 
+MOVE_BACKDROP = (256, 192, 256, 192)
+MOVE_BACKDROP_BANKS = (0, 1)
+BACKDROP_SIZE = (320, 180)
+
+
+def move_backdrop(screen: tuple, tiles: Image.Image, colors: list) -> Image.Image:
+    """The move screen's backdrop (the frame of the map with the four plate places, without the
+    plates: only the banks of the red and grey halves over the screen's backdrop colour), fitted to
+    half the game's screen: its edge columns repeated to 320 wide and 6 rows cut off the top and the
+    bottom, so drawn at x2 it covers 640x360 with square pixels."""
+    rx, ry, rw, rh = MOVE_BACKDROP
+    frame = Image.new("RGBA", (rw, rh), colors[0] + (255,))
+    for i, entry in enumerate(screen):
+        block, j = divmod(i, 1024)
+        x = (block % 2) * 256 + (j % 32) * 8
+        y = (block // 2) * 256 + (j // 32) * 8
+        bank = entry >> 12
+        if rx <= x < rx + rw and ry <= y < ry + rh and entry & 0x3FF and bank in MOVE_BACKDROP_BANKS:
+            draw_tile(frame, tiles, x - rx, y - ry, entry, colors[bank * 16:bank * 16 + 16])
+    width, height = BACKDROP_SIZE
+    side = (width - rw) // 2
+    top = (rh - height) // 2
+    out = Image.new("RGBA", BACKDROP_SIZE, (0, 0, 0, 0))
+    out.paste(frame.crop((0, top, rw, top + height)), (side, 0))
+    left = out.crop((side, 0, side + 1, height))
+    right = out.crop((side + rw - 1, 0, side + rw, height))
+    for x in range(side):
+        out.paste(left, (x, 0))
+        out.paste(right, (side + rw + x, 0))
+    return out
+
+
 def narrow(image: Image.Image, columns: tuple) -> Image.Image:
     """The tile columns `columns` of `image`, side by side."""
     out = Image.new("RGBA", (len(columns) * 8, image.height), (0, 0, 0, 0))
@@ -268,6 +333,7 @@ def main() -> None:
         for state, picture in states(plate(screen, tiles, colors)).items():
             picture.save(OUT / ("command_%s_%s.png" % (kind, state)))
     move_screen = read_screen(btlv / MOVE_SCREEN)
+    move_backdrop(move_screen, tiles, palette).save(OUT / "move_screen.png")
     move_palettes = {name: read_palette(btlv / ("%d.pal" % number))[:16] for name, number in MOVE_PALETTES.items()}
     move_palettes["fairy"] = fairy_palette(move_palettes["psychic"])
     move_palettes["none"] = read_palette(btlv / ("%d.pal" % MOVE_EMPTY_PALETTE))[:16]
@@ -278,6 +344,7 @@ def main() -> None:
         for state, picture in states(plate_image).items():
             picture.save(OUT / ("move_%s_%s.png" % (kind, state)))
     gauge_palette = read_palette(btlv / GAUGE_PALETTE)
+    hp_gauge(btlv, gauge_palette).save(OUT / "hp_gauge.png")
     hp_box(btlv, gauge_palette, FOE_PLATE, [(HP_BAR, (0, 7))]).save(OUT / "hpbox_foe.png")
     hp_box(btlv, gauge_palette, PLAYER_PLATE, [(HP_BAR, (8, 7))]).save(OUT / "hpbox_player.png")
     digits = Image.new("RGBA", (88, 8), (0, 0, 0, 0))

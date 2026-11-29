@@ -1,0 +1,462 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/scene/t_battle_status_menu.gd" id="1_status"]
+[ext_resource type="Theme" path="res://addons/tessera_pokebw2/battle/scene/battle_theme.tres" id="2_theme"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/scene/battle_style.tres" id="3_style"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/gender_male.png" id="4_male"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/gender_female.png" id="5_female"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/hp_gauge.png" id="6_gauge"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/scene/t_battle_stage_marks.gd" id="7_marks"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/types/type_set.tres" id="9_types"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/party/ui/status_icons.tres" id="st_icons"]
+
+[node name="StatusMenu" type="Control" node_paths=PackedStringArray("icon_rect", "name_label", "gender_icon", "level_label", "hp_bar", "hp_text", "status_icon", "type_rects", "stage_marks", "ability_label", "item_label", "stats_view", "effects_view", "effects_label", "effects_button", "next_button", "back_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_status")
+status_icon = NodePath("Stage/Card/StatusIcon")
+status_icons = ExtResource("st_icons")
+icon_rect = NodePath("Stage/Card/Icon")
+name_label = NodePath("Stage/Card/Title/Name")
+gender_icon = NodePath("Stage/Card/Title/Gender")
+male_texture = ExtResource("4_male")
+female_texture = ExtResource("5_female")
+level_label = NodePath("Stage/Card/Title/Level")
+hp_bar = NodePath("Stage/Card/HpBar")
+hp_text = NodePath("Stage/Card/HpText")
+type_rects = [NodePath("Stage/Card/Title/Type1"), NodePath("Stage/Card/Title/Type2")]
+stage_marks = [NodePath("Stage/Card/Stats/Marks1"), NodePath("Stage/Card/Stats/Marks2"), NodePath("Stage/Card/Stats/Marks3"), NodePath("Stage/Card/Stats/Marks4"), NodePath("Stage/Card/Stats/Marks5"), NodePath("Stage/Card/Stats/Marks6"), NodePath("Stage/Card/Stats/Marks7")]
+ability_label = NodePath("Stage/Card/Stats/Ability")
+item_label = NodePath("Stage/Card/Stats/Item")
+stats_view = NodePath("Stage/Card/Stats")
+effects_view = NodePath("Stage/Card/Effects")
+effects_label = NodePath("Stage/Card/Effects/Lines")
+effects_button = NodePath("Stage/Info/Effects")
+next_button = NodePath("Stage/Info/Next")
+back_button = NodePath("Stage/Info/Back")
+types = ExtResource("9_types")
+style = ExtResource("3_style")
+
+[node name="Stage" type="Control" parent="."]
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 180.0
+scale = Vector2(2, 2)
+
+[node name="Shade" type="ColorRect" parent="Stage"]
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 180.0
+color = Color(0.06, 0.06, 0.09, 0.55)
+
+[node name="Backdrop" type="Panel" parent="Stage"]
+layout_mode = 0
+offset_top = 10.0
+offset_right = 320.0
+offset_bottom = 124.0
+mouse_filter = 2
+theme_type_variation = &"BattlePbsPanel"
+
+[node name="Card" type="Panel" parent="Stage"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 10.0
+offset_right = 292.0
+offset_bottom = 124.0
+mouse_filter = 2
+theme_type_variation = &"BattleBare"
+
+[node name="Icon" type="TextureRect" parent="Stage/Card"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 3.0
+offset_right = 40.0
+offset_bottom = 35.0
+mouse_filter = 2
+stretch_mode = 3
+
+[node name="Title" type="HBoxContainer" parent="Stage/Card"]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 3.0
+offset_right = 262.0
+offset_bottom = 18.0
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="Name" type="Label" parent="Stage/Card/Title"]
+layout_mode = 2
+theme_type_variation = &"BattleBoxName"
+text = "Pikachu"
+vertical_alignment = 1
+
+[node name="Gender" type="TextureRect" parent="Stage/Card/Title"]
+custom_minimum_size = Vector2(8, 10)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("4_male")
+stretch_mode = 2
+
+[node name="Gap" type="Control" parent="Stage/Card/Title"]
+custom_minimum_size = Vector2(6, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Stage/Card/Title"]
+layout_mode = 2
+theme_type_variation = &"BattlePbsTag"
+text = "BATTLE_LEVEL_CAPTION"
+vertical_alignment = 1
+
+[node name="Level" type="Label" parent="Stage/Card/Title"]
+layout_mode = 2
+theme_type_variation = &"BattleBoxNumber"
+text = "50"
+vertical_alignment = 1
+
+[node name="Gap2" type="Control" parent="Stage/Card/Title"]
+custom_minimum_size = Vector2(6, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Type1" type="TextureRect" parent="Stage/Card/Title"]
+custom_minimum_size = Vector2(32, 12)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+stretch_mode = 2
+
+[node name="Type2" type="TextureRect" parent="Stage/Card/Title"]
+custom_minimum_size = Vector2(32, 12)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+stretch_mode = 2
+
+[node name="HpCaption" type="Label" parent="Stage/Card"]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 17.0
+offset_right = 64.0
+offset_bottom = 31.0
+theme_type_variation = &"BattlePbsTag"
+text = "BATTLE_HP_TAG"
+vertical_alignment = 1
+
+[node name="HpGauge" type="TextureRect" parent="Stage/Card"]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 22.0
+offset_right = 116.0
+offset_bottom = 27.0
+mouse_filter = 2
+texture = ExtResource("6_gauge")
+stretch_mode = 2
+
+[node name="HpBar" type="ProgressBar" parent="Stage/Card"]
+layout_mode = 0
+offset_left = 67.0
+offset_top = 20.0
+offset_right = 115.0
+offset_bottom = 28.0
+mouse_filter = 2
+theme_type_variation = &"BattleHpBarHigh"
+value = 80.0
+show_percentage = false
+
+[node name="HpText" type="Label" parent="Stage/Card"]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 17.0
+offset_right = 184.0
+offset_bottom = 31.0
+theme_type_variation = &"BattleBoxNumber"
+text = "120/150"
+vertical_alignment = 1
+
+[node name="StatusIcon" type="TextureRect" parent="Stage/Card"]
+visible = false
+layout_mode = 0
+offset_left = 188.0
+offset_top = 20.0
+offset_right = 220.0
+offset_bottom = 28.0
+mouse_filter = 2
+stretch_mode = 2
+
+[node name="Stats" type="Control" parent="Stage/Card"]
+layout_mode = 0
+offset_top = 40.0
+offset_right = 264.0
+offset_bottom = 110.0
+mouse_filter = 2
+
+[node name="Band1" type="ColorRect" parent="Stage/Card/Stats"]
+layout_mode = 0
+offset_top = 0.0
+offset_right = 264.0
+offset_bottom = 14.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.07)
+
+[node name="Stat1" type="Label" parent="Stage/Card/Stats"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 0.0
+offset_right = 76.0
+offset_bottom = 14.0
+theme_type_variation = &"BattleBoxName"
+text = "BATTLE_STAT_ATK"
+clip_text = true
+
+[node name="Marks1" type="Control" parent="Stage/Card/Stats"]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 3.0
+offset_right = 132.0
+offset_bottom = 12.0
+mouse_filter = 2
+script = ExtResource("7_marks")
+
+[node name="Band2" type="ColorRect" parent="Stage/Card/Stats"]
+layout_mode = 0
+offset_top = 14.0
+offset_right = 264.0
+offset_bottom = 28.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.0)
+
+[node name="Stat2" type="Label" parent="Stage/Card/Stats"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 14.0
+offset_right = 76.0
+offset_bottom = 28.0
+theme_type_variation = &"BattleBoxName"
+text = "BATTLE_STAT_DEF"
+clip_text = true
+
+[node name="Marks2" type="Control" parent="Stage/Card/Stats"]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 17.0
+offset_right = 132.0
+offset_bottom = 26.0
+mouse_filter = 2
+script = ExtResource("7_marks")
+
+[node name="Band3" type="ColorRect" parent="Stage/Card/Stats"]
+layout_mode = 0
+offset_top = 28.0
+offset_right = 264.0
+offset_bottom = 42.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.07)
+
+[node name="Stat3" type="Label" parent="Stage/Card/Stats"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 28.0
+offset_right = 76.0
+offset_bottom = 42.0
+theme_type_variation = &"BattleBoxName"
+text = "BATTLE_STAT_SPA"
+clip_text = true
+
+[node name="Marks3" type="Control" parent="Stage/Card/Stats"]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 31.0
+offset_right = 132.0
+offset_bottom = 40.0
+mouse_filter = 2
+script = ExtResource("7_marks")
+
+[node name="Band4" type="ColorRect" parent="Stage/Card/Stats"]
+layout_mode = 0
+offset_top = 42.0
+offset_right = 264.0
+offset_bottom = 56.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.0)
+
+[node name="Stat4" type="Label" parent="Stage/Card/Stats"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 42.0
+offset_right = 76.0
+offset_bottom = 56.0
+theme_type_variation = &"BattleBoxName"
+text = "BATTLE_STAT_SPD"
+clip_text = true
+
+[node name="Marks4" type="Control" parent="Stage/Card/Stats"]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 45.0
+offset_right = 132.0
+offset_bottom = 54.0
+mouse_filter = 2
+script = ExtResource("7_marks")
+
+[node name="Band5" type="ColorRect" parent="Stage/Card/Stats"]
+layout_mode = 0
+offset_top = 56.0
+offset_right = 264.0
+offset_bottom = 70.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.07)
+
+[node name="Stat5" type="Label" parent="Stage/Card/Stats"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 56.0
+offset_right = 76.0
+offset_bottom = 70.0
+theme_type_variation = &"BattleBoxName"
+text = "BATTLE_STAT_SPE"
+clip_text = true
+
+[node name="Marks5" type="Control" parent="Stage/Card/Stats"]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 59.0
+offset_right = 132.0
+offset_bottom = 68.0
+mouse_filter = 2
+script = ExtResource("7_marks")
+
+[node name="Stat6" type="Label" parent="Stage/Card/Stats"]
+layout_mode = 0
+offset_left = 138.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 14.0
+theme_type_variation = &"BattleBoxName"
+text = "BATTLE_STAT_ACCURACY"
+clip_text = true
+
+[node name="Marks6" type="Control" parent="Stage/Card/Stats"]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 3.0
+offset_right = 260.0
+offset_bottom = 12.0
+mouse_filter = 2
+script = ExtResource("7_marks")
+
+[node name="Stat7" type="Label" parent="Stage/Card/Stats"]
+layout_mode = 0
+offset_left = 138.0
+offset_top = 14.0
+offset_right = 200.0
+offset_bottom = 28.0
+theme_type_variation = &"BattleBoxName"
+text = "BATTLE_STAT_EVASION"
+clip_text = true
+
+[node name="Marks7" type="Control" parent="Stage/Card/Stats"]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 17.0
+offset_right = 260.0
+offset_bottom = 26.0
+mouse_filter = 2
+script = ExtResource("7_marks")
+
+[node name="Ability" type="Label" parent="Stage/Card/Stats"]
+layout_mode = 0
+offset_left = 138.0
+offset_top = 28.0
+offset_right = 260.0
+offset_bottom = 42.0
+theme_type_variation = &"BattleBoxName"
+text = "???"
+clip_text = true
+
+[node name="Item" type="Label" parent="Stage/Card/Stats"]
+layout_mode = 0
+offset_left = 138.0
+offset_top = 42.0
+offset_right = 260.0
+offset_bottom = 56.0
+theme_type_variation = &"BattleBoxName"
+text = "???"
+clip_text = true
+
+[node name="Effects" type="Control" parent="Stage/Card"]
+visible = false
+layout_mode = 0
+offset_top = 40.0
+offset_right = 264.0
+offset_bottom = 110.0
+mouse_filter = 2
+
+[node name="Band" type="ColorRect" parent="Stage/Card/Effects"]
+layout_mode = 0
+offset_right = 264.0
+offset_bottom = 14.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.07)
+
+[node name="Title" type="Label" parent="Stage/Card/Effects"]
+layout_mode = 0
+offset_left = 6.0
+offset_right = 258.0
+offset_bottom = 14.0
+theme_type_variation = &"BattleBoxName"
+theme_override_colors/font_color = Color(0.97, 0.91, 0.19, 1)
+text = "BATTLE_INFO_EFFECTS"
+clip_text = true
+
+[node name="Lines" type="Label" parent="Stage/Card/Effects"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 16.0
+offset_right = 258.0
+offset_bottom = 70.0
+theme_type_variation = &"BattleBoxName"
+text = "BATTLE_INFO_NONE"
+autowrap_mode = 3
+
+
+
+[node name="Info" type="Panel" parent="Stage"]
+layout_mode = 0
+offset_top = 144.0
+offset_right = 320.0
+offset_bottom = 180.0
+theme_type_variation = &"BattlePbsBand"
+
+[node name="Next" type="Button" parent="Stage/Info"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 9.0
+offset_right = 96.0
+offset_bottom = 27.0
+theme_type_variation = &"BattlePbsPill"
+text = "BATTLE_INFO_NEXT"
+
+[node name="Effects" type="Button" parent="Stage/Info"]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 9.0
+offset_right = 258.0
+offset_bottom = 27.0
+theme_type_variation = &"BattlePbsPill"
+text = "BATTLE_INFO_EFFECTS_SHORT"
+
+[node name="Back" type="Button" parent="Stage/Info"]
+layout_mode = 0
+offset_left = 264.0
+offset_top = 9.0
+offset_right = 308.0
+offset_bottom = 27.0
+theme_type_variation = &"BattlePbsPill"
+text = "BATTLE_BACK"

@@ -351,6 +351,53 @@ func save(slot: Slot, shiny: bool, female: bool, prepared: Prepared) -> String:
 	return ""
 
 
+## How far off the ground a side stands (the timeline's `"float"`, in sheet pixels; negative sinks
+## it), as the game reads it now.
+func height_of(slot: Slot) -> int:
+	return int((current(slot, false, false).get("meta", {}) as Dictionary).get("float", 0))
+
+
+## Writes a side's height into its timeline in the project. A side the project does not have yet
+## is first copied from the art Tessera ships, since the timeline goes beside its sheet. Returns an
+## error key or "".
+func save_height(slot: Slot, height: int) -> String:
+	var meta_path: String = meta_project_path(slot)
+	var meta: Dictionary = _read_json(meta_path)
+	if not FileAccess.file_exists(project_path(slot, false, false)):
+		var shown: Dictionary = current(slot, false, false)
+		var image: Image = shown.get("image") as Image
+		if image == null or image.is_empty():
+			return "APP_SPECIES_ART_ERROR_READ"
+		meta = (shown.get("meta", {}) as Dictionary).duplicate(true)
+		for variant: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1)]:
+			var source: String = default_path(slot, variant.x == 1, variant.y == 1)
+			var copy: Texture2D = load(source) as Texture2D if not source.is_empty() else null
+			var target: String = project_path(slot, variant.x == 1, variant.y == 1)
+			if copy == null or FileAccess.file_exists(target):
+				continue
+			DirAccess.make_dir_recursive_absolute(target.get_base_dir())
+			if copy.get_image().save_png(target) != OK:
+				return "APP_SPECIES_ART_ERROR_WRITE"
+		if not FileAccess.file_exists(project_path(slot, false, false)):
+			DirAccess.make_dir_recursive_absolute(meta_path.get_base_dir())
+			if image.save_png(project_path(slot, false, false)) != OK:
+				return "APP_SPECIES_ART_ERROR_WRITE"
+	if height == 0:
+		meta.erase("float")
+	else:
+		meta["float"] = height
+	if meta.is_empty():
+		if FileAccess.file_exists(meta_path):
+			DirAccess.remove_absolute(meta_path)
+		return ""
+	var file: FileAccess = FileAccess.open(meta_path, FileAccess.WRITE)
+	if file == null:
+		return "APP_SPECIES_ART_ERROR_WRITE"
+	file.store_string(JSON.stringify(meta))
+	file.close()
+	return ""
+
+
 ## Removes this variant from the project (the game then uses its default or the next variant);
 ## the timeline goes with the last variant of its side.
 func remove(slot: Slot, shiny: bool, female: bool) -> void:

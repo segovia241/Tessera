@@ -13,10 +13,16 @@ const STATES: Dictionary[StringName, String] = {&"normal": "normal", &"hover": "
 	&"pressed": "pressed", &"hover_pressed": "pressed", &"disabled": "disabled"}
 
 const EMPTY_FILL: Color = Color(0.224, 0.224, 0.322, 1)
+## How a plate shows behind a move without the focus: black at a quarter, as PBS tints its own.
+const FAINT_PLATE: Color = Color(0, 0, 0, 0.25)
 
 static var _plates: Dictionary[String, StyleBoxTexture] = {}
 
 @export var plate_dir: String = "res://addons/tessera_pokebw2/battle/scene/art/bw2/"
+## Draw the plate only for the button that has focus or is pressed (the others show bare text).
+@export var plate_on_focus_only: bool = false
+## Write `type_label` in the type's colour.
+@export var type_label_colored: bool = false
 @export var type_icon_dir: String = "res://addons/tessera_pokebw2/art/bw2/ui/summary/types/"
 @export var name_label: Label
 @export var type_badge: Control
@@ -39,6 +45,10 @@ var type_name: String = ""
 var category: String = ""
 var pp: int = 0
 var max_pp: int = 0
+## The move's accuracy, 0 when it never misses (or is unknown).
+var accuracy: int = 0
+## The move's base power (0 for none).
+var power: int = 0
 var _type_color: Color = Color.WHITE
 
 
@@ -79,8 +89,10 @@ func show_move(move_name: String, move_type: String, color: Color, move_pp: int,
 			type_icon.visible = type_icon.texture != null
 		else:
 			type_badge.self_modulate = color
-	if type_label != null and not type_name.is_empty():
-		type_label.text = tr(StringName("BATTLE_TYPE_" + type_name.to_upper()))
+	if type_label != null:
+		type_label.text = tr(StringName("BATTLE_TYPE_" + type_name.to_upper())) if not type_name.is_empty() else ""
+		if type_label_colored:
+			type_label.add_theme_color_override(&"font_color", color)
 	if pp_label != null:
 		pp_label.visible = max_pp > 0
 		pp_label.text = tr(pp_text).format({"pp": pp, "max": max_pp})
@@ -95,6 +107,8 @@ func show_empty() -> void:
 	max_pp = 0
 	if category_badge != null:
 		category_badge.texture = null
+	if type_label != null:
+		type_label.text = ""
 	set_effect("")
 	_set_lit(has_focus())
 	_show_plate("none")
@@ -112,9 +126,28 @@ func _show_plate(kind: String) -> void:
 	if not ResourceLoader.exists(plate_dir.path_join("move_%s_normal.png" % kind)):
 		kind = "normal"
 	for state: StringName in STATES:
+		if plate_on_focus_only and (state == &"normal" or state == &"disabled"):
+			add_theme_stylebox_override(state, _faint_plate(kind))
+			continue
 		var box: StyleBoxTexture = _plate(kind, STATES[state])
 		if box != null:
 			add_theme_stylebox_override(state, box)
+
+
+## The plate as a dark, see-through shape, behind a move that does not have the focus.
+func _faint_plate(kind: String) -> StyleBox:
+	var key: String = "faint:" + plate_dir + kind
+	if _plates.has(key):
+		return _plates[key]
+	var base: StyleBoxTexture = _plate(kind, "normal")
+	var faint: StyleBoxTexture = null
+	if base != null:
+		faint = base.duplicate() as StyleBoxTexture
+		faint.modulate_color = FAINT_PLATE
+	_plates[key] = faint
+	if faint == null:
+		return StyleBoxEmpty.new()
+	return faint
 
 
 func _plate(kind: String, state: String) -> StyleBoxTexture:
@@ -138,9 +171,9 @@ func _type_texture(move_type: String) -> Texture2D:
 
 
 ## Shows `text` under the name (how well the move works); empty hides it.
-func set_effect(text: String) -> void:
+func set_effect(line: String) -> void:
 	if effect_label != null:
-		effect_label.text = text
+		effect_label.text = line
 
 
 func _set_lit(_on: bool) -> void:

@@ -32,6 +32,11 @@ of it goes into game projects.
 - GIF delays become 60 Hz ticks (`cs * 60 / 100`, at least 1; a delay of 0 or 1 is read as 10 cs,
   as browsers do). Sheets are packed in one row up to 12 frames, else a square-ish grid.
 - A single PNG also gets a one-frame timeline, so a large still image is never cut into 160 px cells.
+- Feet: in battle every frame of an animated sheet stands on the ground (its lowest drawn pixel).
+  The front and back cards have a Height box that writes `"float"` into the side's timeline: sheet
+  pixels off the ground, negative to sink it; the preview draws the ground line. A side the project
+  does not have is copied from Tessera's art on save, since the timeline lives beside its sheet.
+  `"feet_row"` (by hand in the JSON) fixes the feet at one row for an animation that hops.
 - Saved PNGs have no `.import` yet: Godot imports them the next time the project opens.
 - Tests: `tests/app/test_species_art.gd` (decoder, conversions, paths, save/remove, cry, index) and
   `tests/app/test_species_graphics_screen.gd` (the tab, search, forms, shiny, choosing, save,

@@ -13,6 +13,7 @@ const LOCOMOTION_KEYS: PackedStringArray = ["APP_SPECIES_ART_MOVE_WALK", "APP_SP
 const BEHAVIOR_KEYS: PackedStringArray = ["APP_SPECIES_ART_BEHAVIOR_IGNORE", "APP_SPECIES_ART_BEHAVIOR_FLEE", "APP_SPECIES_ART_BEHAVIOR_APPROACH", "APP_SPECIES_ART_BEHAVIOR_AGGRESSIVE"]
 const LANGUAGE_NAMES: PackedStringArray = ["English", "Español"]
 const SIDE_WIDTH: int = 240
+const MAX_HEIGHT: int = 96
 ## The list's icons: the first icon frame at B2W2's size (Tessera's icons are drawn at 2x).
 const LIST_ICON: int = 32
 ## Icons loaded per frame while the list fills, so opening and searching stay instant.
@@ -35,6 +36,7 @@ class SlotCard:
 	var frame_width: SpinBox = null
 	var frame_height: SpinBox = null
 	var ticks: SpinBox = null
+	var height: SpinBox = null
 	var file: String = ""
 
 var project_path: String = ""
@@ -70,6 +72,9 @@ var dex_shape: OptionButton
 var pending_dex: Dictionary[String, Dictionary] = {}
 ## Profiles on the map waiting to be saved, by species.
 var pending_profiles: Dictionary[String, Dictionary] = {}
+## Heights off the ground waiting to be saved, by "<species>|<slot>".
+var pending_heights: Dictionary[String, int] = {}
+var _filling_heights: bool = false
 var map_page: VBoxContainer = null
 var map_locomotion: OptionButton = null
 var map_behavior: OptionButton = null
@@ -632,6 +637,11 @@ func _build_card(slot: TSpeciesArt.Slot) -> SlotCard:
 		slot_card.preview.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	box.add_child(slot_card.preview)
 	if slot == TSpeciesArt.Slot.FRONT or slot == TSpeciesArt.Slot.BACK:
+		slot_card.preview.show_ground = true
+		slot_card.height = _spin(-MAX_HEIGHT, MAX_HEIGHT, "APP_SPECIES_ART_HEIGHT")
+		slot_card.height.custom_minimum_size = Vector2(150, 0)
+		slot_card.height.value_changed.connect(_on_height_changed.bind(slot))
+		box.add_child(slot_card.height)
 		slot_card.sheet_box = HFlowContainer.new()
 		slot_card.sheet_box.add_theme_constant_override("h_separation", TTokens.SPACE_S)
 		slot_card.sheet_box.add_theme_constant_override("v_separation", TTokens.SPACE_S)
@@ -818,7 +828,42 @@ func _refresh_all() -> void:
 	_update_footer()
 
 
+func _height_key(slot: TSpeciesArt.Slot) -> String:
+	return "%s|%d" % [art.species, slot]
+
+
+func _on_height_changed(value: float, slot: TSpeciesArt.Slot) -> void:
+	if _filling_heights or art == null:
+		return
+	if int(value) == art.height_of(slot):
+		pending_heights.erase(_height_key(slot))
+	else:
+		pending_heights[_height_key(slot)] = int(value)
+	_show_height(cards[slot])
+	_say("", false)
+	_update_footer()
+
+
+## Puts the side's height (the waiting one, else the saved one) in its box and in the preview.
+func _show_height(slot_card: SlotCard) -> void:
+	if slot_card.height == null or art == null:
+		return
+	var height: int = int(pending_heights.get(_height_key(slot_card.slot), art.height_of(slot_card.slot)))
+	_filling_heights = true
+	slot_card.height.value = height
+	_filling_heights = false
+	slot_card.height.editable = slot_card.preview.sheet != null
+	if slot_card.preview.sheet != null:
+		slot_card.preview.sheet.lift = height
+		slot_card.preview.queue_redraw()
+
+
 func _refresh_card(slot_card: SlotCard) -> void:
+	_fill_card(slot_card)
+	_show_height(slot_card)
+
+
+func _fill_card(slot_card: SlotCard) -> void:
 	var kind: TSpeciesPreview.Kind = TSpeciesPreview.Kind.ANIMATED
 	if slot_card.slot == TSpeciesArt.Slot.ICON:
 		kind = TSpeciesPreview.Kind.ICON
@@ -984,6 +1029,10 @@ func save() -> int:
 			writer.remove(slot, bool(change["shiny"]), bool(change["female"]))
 		elif not writer.save(slot, bool(change["shiny"]), bool(change["female"]), prepared).is_empty():
 			failed += 1
+	for key: String in pending_heights:
+		writer.set_species(key.get_slice("|", 0))
+		if not writer.save_height(int(key.get_slice("|", 1)) as TSpeciesArt.Slot, pending_heights[key]).is_empty():
+			failed += 1
 	for species_name: String in pending_dex:
 		writer.set_species(species_name)
 		if not writer.save_dex_entry(pending_dex[species_name]).is_empty():
@@ -1004,6 +1053,7 @@ func save() -> int:
 	for key: String in pending:
 		changed.append(str(pending[key]["species"]))
 	pending.clear()
+	pending_heights.clear()
 	pending_cries.clear()
 	pending_dex.clear()
 	pending_profiles.clear()
@@ -1022,6 +1072,7 @@ func save() -> int:
 
 func discard() -> void:
 	pending.clear()
+	pending_heights.clear()
 	pending_cries.clear()
 	pending_dex.clear()
 	pending_profiles.clear()
@@ -1037,7 +1088,7 @@ func has_changes() -> bool:
 
 
 func _update_footer() -> void:
-	var count: int = pending.size() + pending_cries.size() + pending_dex.size() + pending_profiles.size()
+	var count: int = pending.size() + pending_heights.size() + pending_cries.size() + pending_dex.size() + pending_profiles.size()
 	save_button.disabled = count == 0
 	discard_button.disabled = count == 0
 	if count > 0 and message_label.text.is_empty():

@@ -7,7 +7,8 @@ extends Control
 signal member_chosen(position: int)
 signal back_pressed
 
-enum Mode { SWITCH, FORCED, PREVIEW }
+## PICK chooses any member (for an item): only a partner's Pokémon cannot be chosen.
+enum Mode { SWITCH, FORCED, PREVIEW, PICK }
 
 @export var buttons: Array[TBattlePartyButton] = []
 @export var back_button: Button
@@ -53,6 +54,8 @@ func open(team: Array[TBattleRequest.TeamMember], open_mode: Mode, chosen: Array
 		if member.partner:
 			tag = tr(&"BATTLE_PARTY_PARTNER")
 			button.disabled = true
+		elif mode == Mode.PICK:
+			button.disabled = false
 		elif mode == Mode.PREVIEW:
 			tag = str(pick + 1) if pick >= 0 else ""
 			button.disabled = pick >= 0

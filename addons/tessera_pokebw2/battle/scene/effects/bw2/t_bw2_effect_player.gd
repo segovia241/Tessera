@@ -22,6 +22,10 @@ const SOUNDS_DIR: String = "res://addons/tessera_pokebw2/battle/scene/effects/bw
 const STEP: float = 1.0 / 60.0
 const STAGE: StringName = &"stage"
 const MONS: StringName = &"mons"
+## An emitter's "from" that puts it on the Pokémon the effect is for (EFFVM_EMIT_ATTACKER).
+const EMIT_ATTACKER: int = 9
+## The size of one unit of the particles' projection on a Pokémon drawn at 1:1 (32 DS pixels).
+const UNIT_PIXELS: float = 32.0
 
 static var _data: Dictionary = {}
 static var _loaded: bool = false
@@ -41,6 +45,9 @@ var speed: float = 1.0
 var center: Vector2 = Vector2(320.0, 180.0)
 var px_per_unit: float = 80.0
 var mute: bool = false
+## The Pokémon the effect is for (a stat stage, a recovery): its emitters stand on it and the fades
+## of "attacker" tint only it. Null for an effect of the whole field (the weather).
+var user: TBattleSlot = null
 
 var _space: Node2D = null
 var _commands: Array = []
@@ -54,6 +61,7 @@ var _fade_layer: Node2D = null
 var _stage_amount: float = 0.0
 var _stage_color: Color = Color.BLACK
 var _done: bool = false
+var _user_fade: bool = false
 var _started: bool = false
 
 
@@ -182,6 +190,7 @@ func _run_commands() -> void:
 			"palette_fade":
 				_start_fade(STAGE, command)
 			"mcss_pal_fade":
+				_user_fade = str(command[1]) == "attacker" and user != null
 				_start_fade(MONS, command)
 			"se":
 				_play_sound(str(command[1]), int(command[3]))
@@ -220,7 +229,7 @@ func _apply_fade(key: StringName, evy: int, color: Color) -> void:
 		return
 	for child: Node in _space.get_children():
 		var slot: TBattleSlot = child as TBattleSlot
-		if slot != null and slot.sprite != null:
+		if slot != null and slot.sprite != null and (not _user_fade or slot == user):
 			TBattleMechanicEffect.apply_silhouette(slot.sprite, amount, color)
 
 
@@ -252,9 +261,31 @@ func _add_emitter(command: Array) -> void:
 		return
 	var positions: Array = command[11] as Array
 	var at: Array = (positions[0] as Dictionary)["at"] as Array
+	var anchor: Vector2 = center
 	emitter.px_per_unit = px_per_unit
+	if int(command[3]) == EMIT_ATTACKER and user != null and is_instance_valid(user):
+		var place: int = bw2_position(user)
+		var spot: Dictionary = positions[mini(place, positions.size() - 1)] as Dictionary
+		at = spot["at"] as Array
+		var feet: Array = spot["feet"] as Array
+		emitter.px_per_unit = UNIT_PIXELS * absf(user.full_scale().x)
+		anchor = user.position - Vector2(float(feet[0]), -float(feet[1])) * emitter.px_per_unit
+		if place % 2 == 1:
+			emitter.apply_scales(int(command[7]), int(command[8]), int(command[9]), int(command[10]))
 	emitter.speed = speed
 	emitter.origin = Vector3(float(at[0]), float(at[1]), 0.0)
-	emitter.position = center
+	emitter.position = anchor
 	add_child(emitter)
 	_emitters.append(emitter)
+
+
+## B2W2's place (btlv_mcss.c: 0 and 1 in a single battle, 2 to 5 in a double one; even the
+## player's, odd the foe's) of a slot of the layout the effect plays on.
+func bw2_position(slot: TBattleSlot) -> int:
+	var same_side: int = 0
+	for child: Node in _space.get_children():
+		var other: TBattleSlot = child as TBattleSlot
+		if other != null and other.near == slot.near:
+			same_side += 1
+	var side: int = 0 if slot.near else 1
+	return side if same_side < 2 else 2 + slot.index * 2 + side

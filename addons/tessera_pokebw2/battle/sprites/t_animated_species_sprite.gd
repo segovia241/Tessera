@@ -99,6 +99,7 @@ func _process(delta: float) -> void:
 		_show(shown)
 		if shadow != null:
 			shadow.region_rect = region_rect
+			shadow.offset = offset
 	loops = int(_time / _cycle)
 
 
@@ -120,6 +121,8 @@ func _show(index: int) -> void:
 	shown_frame = index
 	if sheet != null:
 		region_rect = sheet.frame_rect(index)
+		if sheet.animated:
+			offset.y = sheet.feet_offset(index).y
 
 
 ## Makes `shadow` copy this sprite again (after changing texture, region or offset by hand).

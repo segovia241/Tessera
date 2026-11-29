@@ -1,0 +1,61 @@
+"""Builds the battle's Black 2 / White 2 effects from pokebw2 with NoomEngine's extractor
+(NoomEngine/tools/battle/build_bw2_effects.py: it parses the effect scripts of
+res/battle/animations/effects/NNN.s and projects their emitters as btlv_effvm.c does).
+
+python3 tools/pokebw2/import_battle_effects.py [path to pokebw2] [path to NoomEngine]     (needs ffmpeg)
+
+Writes under addons/tessera_pokebw2/battle/scene/effects/bw2/:
+- bw2_effects.json: id -> {"effect": NNN, "commands": [...]} for EFFECTS, which adds to NoomEngine's
+  (the weather that starts and the stat stage going up or down, 048 and 049) the two the bag and
+  held items play: use_item (045, BtlServerFlow: an item of the bag used on a Pokémon) and heal
+  (046, the item handlers' HP recovery).
+- particles/<N>/: the SPL particles those scripts emit, copied as they are.
+- sfx/<name>.ogg: their sounds, rendered whole by NoomEngine's sequence player.
+"""
+import importlib.util
+import json
+import shutil
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "addons/tessera_pokebw2/battle/scene/effects/bw2"
+EFFECTS = {"use_item": 45, "heal": 46, "stat_up": 48, "stat_down": 49, "rain": 55, "hail": 56, "sandstorm": 57, "sun": 58}
+
+
+def main() -> None:
+    pokebw2 = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parent / "pokebw2"
+    noom = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT.parent / "NoomEngine"
+    sys.path.insert(0, str(noom / "tools/rpg"))
+    sys.argv = [sys.argv[0], str(pokebw2)]
+    spec = importlib.util.spec_from_file_location("build_bw2_effects", noom / "tools/battle/build_bw2_effects.py")
+    extractor = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(extractor)
+    from nds_sseq import render
+    data = {}
+    particles = set()
+    sounds = set()
+    for name, number in EFFECTS.items():
+        commands, used_particles, used_sounds = extractor.parse(number)
+        data[name] = {"effect": number, "commands": commands}
+        particles |= used_particles
+        sounds |= used_sounds
+    for number in sorted(particles):
+        source = pokebw2 / "res/particles/btlv_effvm_particles" / str(number)
+        target = OUT / "particles" / str(number)
+        target.mkdir(parents=True, exist_ok=True)
+        for file in sorted(source.iterdir()):
+            if file.suffix in (".json", ".png"):
+                shutil.copyfile(file, target / file.name)
+    for sound in sorted(sounds):
+        target = OUT / "sfx" / (sound + ".ogg")
+        if not target.exists():
+            render(str(pokebw2 / "res/sound"), sound, str(target), "se", one_shot=True)
+    with open(OUT / "bw2_effects.json", "w", encoding="utf-8") as file:
+        json.dump(data, file, ensure_ascii=False, indent=1)
+        file.write("\n")
+    print("effects:", ", ".join(EFFECTS), "| particles:", sorted(particles), "| sounds:", sorted(sounds))
+
+
+if __name__ == "__main__":
+    main()

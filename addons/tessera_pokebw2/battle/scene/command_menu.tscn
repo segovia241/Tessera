@@ -2,205 +2,89 @@
 
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/scene/t_battle_command_menu.gd" id="1_t_battle_c"]
 [ext_resource type="Theme" path="res://addons/tessera_pokebw2/battle/scene/battle_theme.tres" id="2_battle_the"]
-[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/plate/plate_fill.png" id="fill"]
-[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/plate/return_icon.png" id="return"]
 
-[node name="CommandMenu" type="Control" node_paths=PackedStringArray("fight_button", "bag_button", "party_button", "run_button", "back_button")]
+[node name="CommandMenu" type="Control" node_paths=PackedStringArray("fight_button", "bag_button", "party_button", "run_button", "back_button", "prompt_label", "info_button")]
 layout_mode = 3
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 16.0
-offset_top = -36.0
-offset_right = -8.0
-offset_bottom = -12.0
+offset_top = -40.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
 theme = ExtResource("2_battle_the")
 script = ExtResource("1_t_battle_c")
-fight_button = NodePath("Column/Fight")
-bag_button = NodePath("Column/Bag")
-party_button = NodePath("Column/Pokemon")
-run_button = NodePath("Column/Run")
-back_button = NodePath("Column/Back")
+fight_button = NodePath("Row/Fight")
+bag_button = NodePath("Row/Bag")
+party_button = NodePath("Row/Pokemon")
+run_button = NodePath("Row/Run")
+back_button = NodePath("Row/Back")
+prompt_label = NodePath("Prompt/Text")
+info_button = NodePath("Row/Info")
 
-[node name="Column" type="HBoxContainer" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 4.0
+offset_right = 380.0
+offset_bottom = 30.0
 mouse_filter = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 6
 
-[node name="Fight" type="Button" parent="Column"]
-custom_minimum_size = Vector2(0, 24)
+[node name="Fight" type="Button" parent="Row"]
+custom_minimum_size = Vector2(70, 26)
 layout_mode = 2
-size_flags_horizontal = 3
-theme_type_variation = &"BattlePlate"
-
-[node name="Fill" type="NinePatchRect" parent="Column/Fight"]
-show_behind_parent = true
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-self_modulate = Color(0.224, 0.224, 0.322, 1)
-texture = ExtResource("fill")
-patch_margin_left = 8
-patch_margin_right = 8
-
-[node name="Caption" type="Label" parent="Column/Fight"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_type_variation = &"BattleBoxName"
+theme_type_variation = &"BattlePbsPillRed"
 text = "BATTLE_COMMAND_FIGHT"
-horizontal_alignment = 1
-vertical_alignment = 1
 
-[node name="Bag" type="Button" parent="Column"]
-custom_minimum_size = Vector2(0, 24)
+[node name="Pokemon" type="Button" parent="Row"]
+custom_minimum_size = Vector2(70, 26)
 layout_mode = 2
-size_flags_horizontal = 3
-theme_type_variation = &"BattlePlate"
-
-[node name="Fill" type="NinePatchRect" parent="Column/Bag"]
-show_behind_parent = true
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-self_modulate = Color(0.224, 0.224, 0.322, 1)
-texture = ExtResource("fill")
-patch_margin_left = 8
-patch_margin_right = 8
-
-[node name="Caption" type="Label" parent="Column/Bag"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_type_variation = &"BattleBoxName"
-text = "BATTLE_COMMAND_BAG"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Pokemon" type="Button" parent="Column"]
-custom_minimum_size = Vector2(0, 24)
-layout_mode = 2
-size_flags_horizontal = 3
-theme_type_variation = &"BattlePlate"
-
-[node name="Fill" type="NinePatchRect" parent="Column/Pokemon"]
-show_behind_parent = true
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-self_modulate = Color(0.224, 0.224, 0.322, 1)
-texture = ExtResource("fill")
-patch_margin_left = 8
-patch_margin_right = 8
-
-[node name="Caption" type="Label" parent="Column/Pokemon"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_type_variation = &"BattleBoxName"
+theme_type_variation = &"BattlePbsPillBig"
 text = "BATTLE_COMMAND_POKEMON"
-horizontal_alignment = 1
-vertical_alignment = 1
 
-[node name="Run" type="Button" parent="Column"]
-custom_minimum_size = Vector2(0, 24)
+[node name="Bag" type="Button" parent="Row"]
+custom_minimum_size = Vector2(70, 26)
 layout_mode = 2
-size_flags_horizontal = 3
-theme_type_variation = &"BattlePlate"
+theme_type_variation = &"BattlePbsPillYellow"
+text = "BATTLE_COMMAND_BAG"
 
-[node name="Fill" type="NinePatchRect" parent="Column/Run"]
-show_behind_parent = true
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-self_modulate = Color(0.224, 0.224, 0.322, 1)
-texture = ExtResource("fill")
-patch_margin_left = 8
-patch_margin_right = 8
-
-[node name="Caption" type="Label" parent="Column/Run"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_type_variation = &"BattleBoxName"
+[node name="Run" type="Button" parent="Row"]
+custom_minimum_size = Vector2(70, 26)
+layout_mode = 2
+theme_type_variation = &"BattlePbsPillCyan"
 text = "BATTLE_COMMAND_RUN"
-horizontal_alignment = 1
-vertical_alignment = 1
 
-[node name="Back" type="Button" parent="Column"]
-visible = false
-custom_minimum_size = Vector2(36, 24)
+[node name="Info" type="Button" parent="Row"]
+custom_minimum_size = Vector2(52, 26)
 layout_mode = 2
-theme_type_variation = &"BattlePlate"
-tooltip_text = "BATTLE_BACK"
+theme_type_variation = &"BattlePbsPillBig"
+text = "BATTLE_COMMAND_INFO"
 
-[node name="Fill" type="NinePatchRect" parent="Column/Back"]
-show_behind_parent = true
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-self_modulate = Color(0.224, 0.224, 0.322, 1)
-texture = ExtResource("fill")
-patch_margin_left = 8
-patch_margin_right = 8
+[node name="Back" type="Button" parent="Row"]
+visible = false
+custom_minimum_size = Vector2(60, 26)
+layout_mode = 2
+theme_type_variation = &"BattlePbsPillBig"
+text = "BATTLE_BACK"
 
-[node name="Icon" type="TextureRect" parent="Column/Back"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -5.0
-offset_top = -4.0
-offset_right = 4.0
-offset_bottom = 4.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Prompt" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = -38.0
+offset_right = 264.0
+offset_bottom = -2.0
 mouse_filter = 2
-texture = ExtResource("return")
+theme_type_variation = &"BattlePbsPrompt"
+
+[node name="Text" type="RichTextLabel" parent="Prompt"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"BattlePbsPromptText"
+bbcode_enabled = true
+text = "What will [color=#f8e830]Pikachu[/color] do?"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
