@@ -29,6 +29,7 @@ const ARG_JOIN: String = "--join="
 const ARG_NAME: String = "--name="
 const ARG_LOOK: String = "--look="
 const ENTRY_GROUP: StringName = &"tessera_entry"
+const REASON_ROOM_NOT_FOUND: String = "NET_ROOM_NOT_FOUND"
 enum PassThrough { PROJECT_SETTING, ON, OFF }
 
 const APPEARANCE_EXTENSIONS: PackedStringArray = ["png", "webp", "jpg", "jpeg", "svg", "tga", "bmp", "tres", "res"]
@@ -63,6 +64,11 @@ const APPEARANCE_EXTENSIONS: PackedStringArray = ["png", "webp", "jpg", "jpeg", 
 ## While hosting with ENet, tell games on the same local network that the room is open, so their
 ## room search (`TNetLanBeacon`) lists it.
 @export var announce_on_lan: bool = true
+## How long a player who joins with an invite code waits for the host to paste the answer, which
+## goes back through a chat. Joining by address waits the session's usual 10 seconds.
+@export_range(10, 3600) var invite_wait_seconds: int = 300
+## How long a player who types a room code waits for that room's host to answer before giving up.
+@export_range(5, 120) var room_search_seconds: int = 20
 
 var session: TNetSession
 var sync: TNetWorldSync
@@ -72,6 +78,10 @@ var port_mapper: TNetPortMapper
 var last_reason: String = ""
 ## The address this game joined (empty while hosting or offline).
 var joined_address: String = ""
+var _usual_wait_ticks: int = -1
+## The code of the internet room this game hosts or is joining (`host_room`, `join_room`).
+var room_code: String = ""
+var _room_deadline_ms: int = 0
 
 var _hosting: bool = false
 var _announced: bool = false
@@ -236,6 +246,11 @@ func _physics_process(_delta: float) -> void:
 		if session.is_online():
 			followers.set_local(_local_looks())
 			_announce()
+	if _room_deadline_ms > 0 and (session.is_active() or Time.get_ticks_msec() > _room_deadline_ms):
+		var found: bool = session.is_active()
+		_room_deadline_ms = 0
+		if not found:
+			_pending_failure = REASON_ROOM_NOT_FOUND
 	if not _pending_failure.is_empty():
 		var reason: String = _pending_failure
 		_pending_failure = ""
@@ -264,7 +279,50 @@ func host_webrtc() -> Error:
 
 func join_webrtc() -> Error:
 	var t: TNetWebRtcTransport = TNetWebRtcTransport.new()
-	return _start(t, false, t.join)
+	var err: Error = _start(t, false, t.join)
+	if err == OK:
+		if _usual_wait_ticks < 0:
+			_usual_wait_ticks = session.connect_timeout_ticks
+		session.connect_timeout_ticks = invite_wait_seconds * Engine.physics_ticks_per_second
+	return err
+
+
+## Opens a room over the internet with a short code (`room_code`) that friends type to join:
+## WebRTC, with the offer and answer passed through public brokers (`TNetRoomSignaling`).
+func host_room() -> Error:
+	var signaling: TNetRoomSignaling = TNetRoomSignaling.new()
+	var t: TNetWebRtcTransport = TNetWebRtcTransport.new(signaling)
+	signaling.guest_arrived.connect(_on_guest_arrived)
+	return _start(t, true, func() -> Error:
+		room_code = signaling.open_host(session.game_id)
+		return t.host())
+
+
+## Joins the internet room of `code`; fails with NET_ROOM_NOT_FOUND when its host does not answer
+## within `room_search_seconds`.
+func join_room(code: String) -> Error:
+	var signaling: TNetRoomSignaling = TNetRoomSignaling.new()
+	if TNetRoomSignaling.normalize(code).is_empty():
+		return ERR_INVALID_PARAMETER
+	var t: TNetWebRtcTransport = TNetWebRtcTransport.new(signaling)
+	var err: Error = _start(t, false, func() -> Error:
+		var started: Error = t.join()
+		if started == OK:
+			started = signaling.open_guest(session.game_id, code)
+			room_code = signaling.code
+		return started)
+	if err == OK:
+		_room_deadline_ms = Time.get_ticks_msec() + room_search_seconds * 1000
+	return err
+
+
+func _on_guest_arrived(token: String) -> void:
+	var t: TNetWebRtcTransport = transport as TNetWebRtcTransport
+	if t == null or not (t.signaling is TNetRoomSignaling):
+		return
+	var id: int = t.invite()
+	if id != 0:
+		(t.signaling as TNetRoomSignaling).bind_peer(id, token)
 
 
 func create_invite() -> int:
@@ -293,6 +351,11 @@ func start_with_peer(peer: MultiplayerPeer, hosting: bool) -> Error:
 func leave(reason: String = TNetSession.REASON_LEFT) -> void:
 	_pending_failure = ""
 	joined_address = ""
+	room_code = ""
+	_room_deadline_ms = 0
+	if _usual_wait_ticks >= 0:
+		session.connect_timeout_ticks = _usual_wait_ticks
+		_usual_wait_ticks = -1
 	if session.is_active():
 		session.leave(reason)
 	_close_transport()
@@ -502,6 +565,9 @@ func _close_transport() -> void:
 		t.status_changed.disconnect(_set_status)
 	if t.peer_created.is_connected(_on_peer_created):
 		t.peer_created.disconnect(_on_peer_created)
+	var rtc: TNetWebRtcTransport = t as TNetWebRtcTransport
+	if rtc != null and rtc.signaling != null:
+		rtc.signaling.close()
 	t.close()
 
 

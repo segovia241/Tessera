@@ -20,7 +20,9 @@ describes how the code implements it.
 | `transport/t_net_signaling.gd` | `TNetSignaling` | Base of every signaling provider for WebRTC |
 | `transport/t_net_invite_signaling.gd` | `TNetInviteSignaling` | Manual signaling with invite codes |
 | `transport/t_net_invite_code.gd` | `TNetInviteCode` | Invite code format |
-| `transport/t_net_lan_beacon.gd` | `TNetLanBeacon` | Room search on the local network: UDP broadcast announcements and the list of rooms heard |
+| `transport/t_net_lan_beacon.gd` | `TNetLanBeacon` | Room search on the local network: UDP broadcast announcements, queries and answers, and the list of rooms heard |
+| `transport/t_net_room_signaling.gd` | `TNetRoomSignaling` | Internet rooms with a short code: WebRTC offers and answers through public MQTT brokers, encrypted |
+| `transport/t_net_mqtt_client.gd` | `TNetMqttClient` | Minimal MQTT 3.1.1 client over WebSocket (connect, subscribe, publish at QoS 0, ping) |
 | `transport/t_net_loopback.gd`, `transport/t_net_loopback_peer.gd` | `TNetLoopback`, `TNetLoopbackPeer` | In-memory network with latency in ticks, for tests |
 | `../nodes/tessera_network.gd` | `TesseraNetwork` | Scene node: host / join, remote player nodes |
 
@@ -416,19 +418,27 @@ to skip UPnP (most tests do).
 ### Room search on the local network
 
 `TNetLanBeacon` lets a game list the rooms open on the same Wi-Fi without anyone typing an
-address. A `TesseraNetwork` that hosts with ENet and has `announce_on_lan` on (the default) calls
-`announce` every physics tick from `_announce`; it sends at most once a second (`ANNOUNCE_INTERVAL_MS`).
-The packet is a UDP datagram to port 47801 (`PORT`, the ENet default plus one), to 255.255.255.255
-and to 127.0.0.1 (two copies on one computer): `TSRLAN1` followed by JSON
-`{"g": game id, "r": room id, "n": host name, "p": players, "m": max players, "port": ENet port}`.
-The room id is made when the session is prepared (`_prepare_session`) and kept in a static while it
-goes across maps; the sending socket belongs to the node and is closed in `_exit_tree`.
+address. It works both ways, so a room is found when either side can receive broadcasts (some
+phones and networks drop them):
 
-A game looking for rooms calls `listen(game_id)` (binds port 47801) and `poll()` every frame: rooms
-of another game id are ignored, a room is identified by its room id, keeps the network address
-over 127.0.0.1 when heard both ways, and is forgotten after `ROOM_TIMEOUT_MS` (3.5 s) without an
-announcement; `rooms_changed` fires when the list or a room's numbers change. Only one game per
-computer can listen at a time (the port is bound): a second one gets an error from `listen`.
+- A `TesseraNetwork` that hosts with ENet and has `announce_on_lan` on (the default) calls
+  `announce` every physics tick from `_announce`. At most once a second (`ANNOUNCE_INTERVAL_MS`)
+  it broadcasts to port 47801 (`PORT`) `TSRLAN1` followed by JSON
+  `{"g": game id, "r": room id, "n": host name, "p": players, "m": max players, "port": ENet port}`;
+  and it answers at once, to the sender only, every query (`TSRQRY1` + game id) that arrives on
+  port 47802 (`QUERY_PORT`).
+- A game looking for rooms calls `listen(game_id)` and `poll()` every frame. It binds 47801 to hear
+  the announcements; when another copy on the same computer has it, it binds any free port and
+  finds rooms through the answers alone (`hears_announcements`). Once a second
+  (`QUERY_INTERVAL_MS`) it broadcasts a query to 47802 from that socket, so answers come back to it.
+
+Packets go to 255.255.255.255, to each local network's broadcast address (the local address with
+its last number at 255, as home networks are /24) and to 127.0.0.1. The room id is made when the
+session is prepared (`_prepare_session`) and kept in a static while it goes across maps; the sockets
+belong to the node and are closed in `_exit_tree`. A finder ignores rooms of another game id,
+identifies a room by its room id, keeps the network address over 127.0.0.1 when heard both ways,
+and forgets it after `ROOM_TIMEOUT_MS` (3.5 s) of silence; `rooms_changed` fires when the list or a
+room's numbers change.
 
 `lan_address()` on the node gives the address to show to others: the first private IPv4 address
 (192.168/16, 10/8, 172.16/12), before a VPN's or a carrier's.
@@ -436,6 +446,34 @@ computer can listen at a time (the port is bound): a second one gets an error fr
 Broadcasts do not cross routers, and some networks (guest Wi-Fi, some phone hotspots) drop them:
 joining by address still works there.
 
+### Internet rooms with a short code
+
+`TesseraNetwork.host_room()` / `join_room(code)` use WebRTC (`TNetWebRtcTransport`) with
+`TNetRoomSignaling` instead of invite codes typed by hand: the offer and the answer travel through
+public MQTT brokers (`DEFAULT_BROKERS`: EMQX, HiveMQ and Mosquitto, over `wss://`, all at once so
+one being down does not matter), as the Trystero library does for web games. Nostr relays were
+looked at too but need every message signed with Schnorr on secp256k1, which Godot does not have.
+
+1. The host makes a code of 6 characters from `ALPHABET` (no 0/O nor 1/I) and subscribes to
+   `tessera/<24 hex of SHA-256("topic|game|code")>/h`.
+2. A guest subscribes to `<base>/g/<random token>` and publishes a hello (`k: h`, its token) on the
+   host topic every 1.5 s until the offer comes.
+3. On a new token the host emits `guest_arrived`; the network calls `invite()` and `bind_peer` so
+   the offer (`k: b`, the blob as a `TNetInviteCode`) goes to that guest's topic. The answer comes
+   back on the host topic and is applied as usual.
+
+Every message is JSON with a random id (`n`, to drop the copies each broker delivers), encrypted
+with AES-256-CBC (key SHA-256 of "tessera-room|game|code", random IV first, PKCS#7 padding): the
+brokers see only noise and other games or codes ignore it. `TNetMqttClient` speaks MQTT 3.1.1 over
+`WebSocketPeer` (subprotocol `mqtt`): CONNECT with a clean session, SUBSCRIBE and PUBLISH at QoS 0,
+PINGREQ every 30 s, packets reassembled across frames. A guest whose room does not answer within
+`room_search_seconds` (20) fails with `NET_ROOM_NOT_FOUND`. Measured from this computer: the
+brokers accept the connection in 1.2-2.1 s, and a guest is in the room about 2.6 s after typing
+the code. The brokers are public test services with no guarantee; a server of our own can replace
+them by writing another `TNetSignaling`, with no change to the screens.
+
+A player who joins with a hand-made invite code waits `invite_wait_seconds` (300) instead of the
+session's 10 s, since the answer goes back through a chat.
 ### WebRTC
 
 `TNetWebRtcTransport` uses `WebRTCMultiplayerPeer`. `is_supported()` is true on web exports and
@@ -617,7 +655,10 @@ Without a UI, the node reads the user arguments after `--` once the map is ready
 
 - `tests/net/test_net_lan_beacon.gd`: an announcement reaches a listener of the same game id with
   its name, players, port and address, another game's is ignored, at most one a second is sent, a
-  quiet room is forgotten.
+  quiet room is forgotten, a second listener on the same computer finds the room through the
+  host's answer to its query; room codes are normalized and new ones are valid. The brokers are
+  not used by the test suite (they are outside services); the internet room was tried by hand
+  with two games in `~/.cache/tessera_tests/link_menu/menu.gd` (`code`, `code wrong`).
 - `tests/net/test_net_sync.gd`: session and world sync over `TNetLoopback` with latency (handshake,
   accept, reject and rollback, contested cells, mid-step occupancy, late join, rooms, disconnects,
   timeouts, NPCs, turns and bumps, message sizes, channels, refused map, snapshot timeout, name and

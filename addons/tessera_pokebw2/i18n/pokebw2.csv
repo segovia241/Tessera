@@ -469,7 +469,7 @@ BW2_FLAG_CAN_SURF_INFO,FLAG_CAN_SURF: Surf can be used on the map. On by default
 TESTMAP_PLACE,Test Map,Mapa de pruebas
 TESTMAP_SIGN_WELCOME,TEST MAP: every system in one place. Talk to each sign and person. The house door leads to Petalburg City.,MAPA DE PRUEBAS: todos los sistemas en un sitio. Habla con cada cartel y persona. La puerta de la casa lleva a Ciudad Petalia.
 TESTMAP_SIGN_DEBUG,"DEBUG KEYS: F6 opens the debug menu anywhere (Open a screen, Flags, party, bag, Go to a map). X opens the in-game menu.","TECLAS DE DEPURACIÓN: F6 abre el menú de depuración en cualquier sitio (Abrir pantalla, Flags, equipo, mochila, Ir a un mapa). X abre el menú del juego."
-TESTMAP_SIGN_MULTIPLAYER,"MULTIPLAYER: run the game twice, one with -- --host, the other with -- --join=127.0.0.1 --look=res://assets/bw2/characters/rosa.png to play as Rosa.","MULTIJUGADOR: abre el juego dos veces, uno con -- --host y otro con -- --join=127.0.0.1 --look=res://assets/bw2/characters/rosa.png para jugar como Rosa."
+TESTMAP_SIGN_MULTIPLAYER,"MULTIPLAYER: open the game twice. In one, menu (X) > Connect > Open a room; in the other, choose that room under Rooms nearby.","MULTIJUGADOR: abre el juego dos veces. En uno, menú (X) > Conexión > Crear sala; en el otro, elige esa sala en Salas cercanas."
 TESTMAP_SIGN_FOLLOWERS,"FOLLOWERS: your first Pokémon walks behind you. X > Options > Pokémon following sets how many follow, from 0 to 6.","SEGUIDORES: tu primer Pokémon camina detrás de ti. X > Opciones > Pokémon que te siguen elige cuántos siguen, de 0 a 6."
 TESTMAP_SIGN_SCREENS,SCREENS: each person in this row opens one screen through a script (openscreen).,PANTALLAS: cada persona de esta fila abre una pantalla desde un script (openscreen).
 TESTMAP_SIGN_NAMES,"NAMES AND MESSAGES: name entry, choices, saved texts and the banners.","NOMBRES Y MENSAJES: escribir nombres, elecciones, textos guardados y los carteles."
@@ -801,7 +801,7 @@ LINK_WILD_NAME,Wild Pokémon,Pokémon salvajes
 WOODS_SIGN_EXPERIENCE,"TRAINER TIPS\pAny POKéMON that appears even once\nin a battle is awarded EXP Points.\pTo raise a weak POKéMON, put it at the\nleft of the team list.\pAs soon as a battle starts, switch it\nout. It will earn EXP Points without\nbeing exposed to any harm.","CONSEJOS DEL ENTRENADOR\pTodo POKéMON que salga aunque sea\nuna vez en un combate gana PUNTOS EXP.\pPara entrenar a un POKéMON débil,\nponlo el primero del equipo.\pEn cuanto empiece el combate, cámbialo.\nGanará PUNTOS EXP sin correr\nningún peligro."
 WOODS_SIGN_PP,"TRAINER TIPS\pIn addition to Hit Points (HP), POKéMON\nhave Power Points (PP) that are used to\nmake moves during battle.\pIf a POKéMON runs out of PP, it must be\ntaken to a POKéMON CENTER.","CONSEJOS DEL ENTRENADOR\pAdemás de los Puntos de Salud (PS),\nlos POKéMON tienen Puntos de Poder (PP)\nque gastan al usar movimientos.\pSi a un POKéMON se le acaban los PP,\nhay que llevarlo a un CENTRO POKéMON."
 LINK_MENU_TITLE,Connect,Conexión
-LINK_MENU_HINT,Play with friends on the same Wi-Fi.,Juega con amigos en la misma red Wi-Fi.
+LINK_MENU_HINT,Play with friends nearby or over the internet.,Juega con amigos cerca o por internet.
 LINK_MENU_HOST,Open a room,Crear sala
 LINK_MENU_ROOMS,Rooms nearby,Salas cercanas
 LINK_MENU_SEARCHING,Looking for rooms…,Buscando salas…
@@ -818,3 +818,11 @@ LINK_MENU_ADDRESS_PROMPT,Address of the room?,¿Dirección de la sala?
 LINK_MENU_LISTEN_FAILED,Can't look for rooms on this network.,No se pueden buscar salas en esta red.
 LINK_MENU_HOST_FAILED,The room could not be opened.,No se pudo abrir la sala.
 LINK_MENU_JOIN_FAILED,Couldn't connect to that address.,No se pudo conectar a esa dirección.
+LINK_MENU_HOST_INTERNET,Open an internet room,Crear sala por internet
+LINK_MENU_CODE,Code,Código
+LINK_MENU_INTERNET_IS,Internet: {address},Internet: {address}
+LINK_MENU_CANCEL,Cancel,Cancelar
+LINK_MENU_CODE_PROMPT,Room code?,¿Código de la sala?
+LINK_MENU_BAD_CODE,Room codes have 6 letters and numbers.,El código de sala tiene 6 letras y números.
+LINK_MENU_LOOKING_FOR,Looking for room {code}…,Buscando la sala {code}…
+LINK_MENU_ROOM_CODE_IS,Room code: {code},Código de la sala: {code}

@@ -7,13 +7,20 @@ extends TCursorScreen
 ##
 ## - Offline (`offline_page`): **Open a room** (`host_row`) hosts with ENet on the network's port,
 ##   which then announces the room on the local network (`TesseraNetwork.announce_on_lan`). Under
-##   it, the rooms other games announce (`TNetLanBeacon`), one `room_row_scene` each, refreshed as
-##   they come and go; `searching_label` shows while there is none. **Address** (`address_button`)
-##   asks for the host's address with the text entry (`name_input`, the page with digits) and joins
-##   it.
-## - In a room (`online_page`): the room's name, the address others can type (the host's local
-##   address, or the one joined), and the players (`player_row_scene`), the host and this game
-##   marked. **Leave** (`leave_button`) closes the room or leaves it.
+##   it, the rooms found on the local network (`TNetLanBeacon`), one `room_row_scene` each,
+##   refreshed as they come and go; `searching_label` shows while there is none. **Address**
+##   (`address_button`) asks for the host's address with the text entry (`name_input`, the page
+##   with digits) and joins it: a local address, or a public one when the host's router opened the
+##   port (UPnP).
+## - Over the internet, shown only when the game has the `webrtc-native` plugin
+##   (`TesseraNetwork.webrtc_available`): **Open an internet room** (`internet_host_row`) hosts a
+##   room with a short code (`TesseraNetwork.host_room`), shown in the room for the host to tell
+##   friends. A friend presses **Code** (`code_button`), types it with the text entry
+##   (`code_page`) and joins (`TesseraNetwork.join_room`); nothing else is copied or sent by hand.
+## - In a room (`online_page`): the room's name, how others join it (the room code; or the host's
+##   local address, and its public one when UPnP opened the port; or the address joined), and the players
+##   (`player_row_scene`), the host and this game marked. **Leave** (`leave_button`) closes the room
+##   or leaves it; while a room is being joined it cancels.
 ##
 ## Before hosting or joining, the network takes the save's player name and the player's sprite
 ## sheet, so the others see this player's name and look. While a room is opening or being joined
@@ -31,6 +38,8 @@ const SCREEN_ID: StringName = &"link"
 @export var room_row_scene: PackedScene
 @export var searching_label: CanvasItem
 @export var address_button: TBw2LinkRow
+@export var internet_host_row: TBw2LinkRow
+@export var code_button: TBw2LinkRow
 @export_group("Online")
 @export var room_name_label: Label
 @export var address_label: Label
@@ -46,6 +55,8 @@ const SCREEN_ID: StringName = &"link"
 @export var address_length: int = 45
 ## The text entry page offered for the address: the one with digits and the dot.
 @export var address_page: StringName = &"upper"
+## The text entry page offered for a room code: capital letters and digits.
+@export var code_page: StringName = &"upper"
 
 var network: TesseraNetwork = null
 var beacon: TNetLanBeacon = TNetLanBeacon.new()
@@ -55,6 +66,8 @@ var _busy: bool = false
 var _room_rows: Dictionary[TBw2LinkRow, TNetLanBeacon.Room] = {}
 var _joined_changed: Callable = Callable()
 var _left_changed: Callable = Callable()
+var _public_address: String = ""
+var _by_code: bool = false
 
 
 ## The map's network, or null when the map has none.
@@ -78,7 +91,9 @@ func _opened() -> void:
 	_clear(rooms)
 	_clear(players)
 	_connect_button(host_row, _host)
+	_connect_button(internet_host_row, _host_internet)
 	_connect_button(address_button, _ask_address)
+	_connect_button(code_button, _ask_code)
 	_connect_button(leave_button, _leave)
 	_connect_button(back_button, close)
 	beacon.rooms_changed.connect(_refresh_rooms)
@@ -90,6 +105,8 @@ func _opened() -> void:
 		_left_changed = _on_player_changed.unbind(1)
 		network.player_joined.connect(_joined_changed)
 		network.player_left.connect(_left_changed)
+		network.upnp_finished.connect(_on_upnp_finished)
+		_by_code = network.transport is TNetWebRtcTransport
 	_show_page()
 
 
@@ -98,7 +115,8 @@ func _closing() -> void:
 	if network == null or not is_instance_valid(network):
 		return
 	for pair: Array in [[network.session_started, _on_started], [network.session_failed, _on_failed],
-			[network.session_ended, _on_ended], [network.player_joined, _joined_changed], [network.player_left, _left_changed]]:
+			[network.session_ended, _on_ended], [network.player_joined, _joined_changed], [network.player_left, _left_changed],
+			[network.upnp_finished, _on_upnp_finished]]:
 		var sig: Signal = pair[0]
 		var callable: Callable = pair[1]
 		if callable.is_valid() and sig.is_connected(callable):
@@ -134,16 +152,22 @@ func _show_page() -> void:
 		offline_page.visible = not online
 	if online_page != null:
 		online_page.visible = online
+	var codes: bool = network != null and network.webrtc_available()
 	if address_button != null:
-		address_button.visible = not online
+		address_button.visible = not online and not _busy
+	if code_button != null:
+		code_button.visible = codes and not online and not _busy
+	if internet_host_row != null:
+		internet_host_row.visible = codes
 	if leave_button != null:
-		leave_button.visible = online
+		leave_button.visible = online or _busy
+		leave_button.set_texts(tr(&"LINK_MENU_LEAVE") if online else tr(&"LINK_MENU_CANCEL"), "")
 	if online:
 		beacon.stop_listening()
 		_fill_room()
 	else:
 		if not beacon.is_listening() and network != null:
-			if beacon.listen(_game_id()) != OK:
+			if not _busy and beacon.listen(_game_id()) != OK:
 				_set_hint(tr(&"LINK_MENU_LISTEN_FAILED"))
 		_refresh_rooms()
 	_set_items_for_page()
@@ -161,9 +185,12 @@ func _set_items_for_page() -> void:
 		_add_item(list, leave_button)
 	else:
 		_add_item(list, host_row)
+		_add_item(list, internet_host_row)
 		for row: TBw2LinkRow in _room_rows:
 			_add_item(list, row)
+		_add_item(list, code_button)
 		_add_item(list, address_button)
+		_add_item(list, leave_button)
 	_add_item(list, back_button)
 	var keep: Control = selected_item()
 	for item: Control in items:
@@ -222,7 +249,12 @@ func _fill_room() -> void:
 		var address: String = network.joined_address
 		if network.is_host():
 			address = network.lan_address()
-		address_label.text = tr(&"LINK_MENU_ADDRESS_IS").format({"address": address}) if not address.is_empty() else ""
+		var text: String = tr(&"LINK_MENU_ADDRESS_IS").format({"address": address}) if not address.is_empty() else ""
+		if _by_code:
+			text = tr(&"LINK_MENU_ROOM_CODE_IS").format({"code": network.room_code})
+		elif network.is_host() and not _public_address.is_empty():
+			text += "   " + tr(&"LINK_MENU_INTERNET_IS").format({"address": _public_address})
+		address_label.text = text
 	if players == null or player_row_scene == null:
 		return
 	_clear(players)
@@ -252,16 +284,58 @@ func _identify() -> void:
 
 
 func _host() -> void:
+	_open_room(false)
+
+
+func _host_internet() -> void:
+	_open_room(true)
+
+
+func _open_room(by_code: bool) -> void:
 	if network == null or _busy or _online():
 		return
 	_identify()
 	beacon.stop_listening()
 	_busy = true
+	_by_code = by_code
+	_public_address = ""
 	_set_hint(tr(&"LINK_MENU_OPENING"))
-	if network.host_enet() != OK:
+	if (network.host_room() if by_code else network.host_enet()) != OK:
 		_busy = false
 		_set_hint(tr(&"LINK_MENU_HOST_FAILED"))
 		_show_page()
+
+
+## Asks for a room code with the text entry and joins that internet room.
+func _ask_code() -> void:
+	if network == null or _busy or _online():
+		return
+	var entry: TGameScreen = open(TNameInputScreen.SCREEN_ID, {"prompt": "LINK_MENU_CODE_PROMPT",
+		"max_length": TNetRoomSignaling.CODE_LENGTH, "pages": [code_page], "allow_cancel": true, "max_digits": 0})
+	if entry == null:
+		return
+	var written: Variant = await entry.closed
+	if written == null or not is_inside_tree():
+		return
+	var code: String = TNetRoomSignaling.normalize(str(written))
+	if code.is_empty():
+		_set_hint(tr(&"LINK_MENU_BAD_CODE"))
+		return
+	_identify()
+	beacon.stop_listening()
+	_busy = true
+	_by_code = true
+	_set_hint(tr(&"LINK_MENU_LOOKING_FOR").format({"code": code}))
+	if network.join_room(code) != OK:
+		_busy = false
+		_set_hint(tr(&"LINK_MENU_JOIN_FAILED"))
+	_show_page()
+
+
+func _on_upnp_finished(mapped: bool, public_address: String, _message: String) -> void:
+	_public_address = public_address if mapped else ""
+	if _online():
+		_fill_room()
 
 
 func _join_room(row: TBw2LinkRow) -> void:
@@ -277,11 +351,12 @@ func _join(address: String, shown: String) -> void:
 		return
 	_identify()
 	_busy = true
+	_by_code = false
 	_set_hint(tr(&"LINK_MENU_CONNECTING").format({"name": shown}))
 	if network.join_enet(address) != OK:
 		_busy = false
 		_set_hint(tr(&"LINK_MENU_JOIN_FAILED"))
-		_show_page()
+	_show_page()
 
 
 func _ask_address() -> void:

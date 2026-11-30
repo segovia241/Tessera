@@ -96,7 +96,10 @@ On a map that has a **Network** node, the start menu (X) has **Connect**:
 - **Rooms nearby**: the rooms open on the same Wi-Fi, with how many players they have. Choose one
   to join it.
 - **Address**: type the host's address with the game's keyboard when the room is not listed.
-- **Leave**: closes your room, or leaves the one you joined.
+- **Open an internet room** (when the game has the WebRTC plugin, see "Invite codes"): your room
+  gets a code of 6 letters and numbers, for example `K7Q2XM`. Tell it to your friends by voice or
+  chat; they press **Code**, type it, and join. Nothing else needs to be copied or sent.
+- **Leave**: closes your room, or leaves the one you joined. While joining it reads **Cancel**.
 
 The others see you with your save's name and your character (Nate or Rosa).
 The screen is `addons/tessera_pokebw2/screens/link/bw2_link_screen.tscn`: edit it to change how it
@@ -104,7 +107,12 @@ looks.
 
 ## Playing over the internet
 
-There are two ways.
+There are three ways. The easiest is a room code (Connect screen, above): the host's game and the
+friend's find each other through free public message servers (MQTT brokers run by EMQX, HiveMQ and
+Eclipse Mosquitto), which only pass on, encrypted, the few messages needed to connect; the game
+itself then goes directly between the players. Nobody needs a server of their own or to open a
+port. Those servers are public test services without any guarantee: if none can be reached, the
+code cannot be found and the game says so. Like invite codes, it needs the WebRTC plugin.
 
 ### Direct connection (address and port)
 

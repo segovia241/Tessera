@@ -15,7 +15,7 @@
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/options/button_return.png" id="return"]
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/options/button_return_selected.png" id="return_sel"]
 
-[node name="Bw2LinkScreen" type="Control" node_paths=PackedStringArray("offline_page", "online_page", "host_row", "rooms", "searching_label", "address_button", "room_name_label", "address_label", "players", "leave_button", "back_button", "hint_label")]
+[node name="Bw2LinkScreen" type="Control" node_paths=PackedStringArray("offline_page", "online_page", "host_row", "rooms", "searching_label", "address_button", "internet_host_row", "code_button", "room_name_label", "address_label", "players", "leave_button", "back_button", "hint_label")]
 custom_minimum_size = Vector2(640, 360)
 layout_mode = 3
 anchors_preset = 15
@@ -35,6 +35,8 @@ rooms = NodePath("Offline/Rooms")
 room_row_scene = ExtResource("row")
 searching_label = NodePath("Offline/Searching")
 address_button = NodePath("Bar/Address")
+internet_host_row = NodePath("Offline/InternetHost")
+code_button = NodePath("Bar/Code")
 room_name_label = NodePath("Online/RoomName")
 address_label = NodePath("Online/Address")
 players = NodePath("Online/Players")
@@ -103,19 +105,33 @@ text = "LINK_MENU_HOST"
 auto_translate_mode = 0
 text = ""
 
+[node name="InternetHost" parent="Offline" instance=ExtResource("row")]
+layout_mode = 0
+offset_top = 52.0
+offset_right = 512.0
+offset_bottom = 100.0
+
+[node name="Name" parent="Offline/InternetHost" index="2"]
+auto_translate_mode = 0
+text = "LINK_MENU_HOST_INTERNET"
+
+[node name="Detail" parent="Offline/InternetHost" index="3"]
+auto_translate_mode = 0
+text = ""
+
 [node name="RoomsTitle" type="Label" parent="Offline"]
 layout_mode = 0
 offset_left = 14.0
-offset_top = 52.0
+offset_top = 104.0
 offset_right = 498.0
-offset_bottom = 76.0
+offset_bottom = 128.0
 theme_type_variation = &"Bw2OptionsSmall"
 text = "LINK_MENU_ROOMS"
 vertical_alignment = 1
 
 [node name="Rooms" type="VBoxContainer" parent="Offline"]
 layout_mode = 0
-offset_top = 80.0
+offset_top = 132.0
 offset_right = 512.0
 offset_bottom = 256.0
 theme_override_constants/separation = 4
@@ -135,9 +151,9 @@ text = "2/4"
 [node name="Searching" type="Label" parent="Offline"]
 layout_mode = 0
 offset_left = 14.0
-offset_top = 80.0
+offset_top = 132.0
 offset_right = 498.0
-offset_bottom = 128.0
+offset_bottom = 180.0
 theme_type_variation = &"Bw2OptionsSmall"
 text = "LINK_MENU_SEARCHING"
 vertical_alignment = 1
@@ -213,6 +229,53 @@ offset_right = 640.0
 offset_bottom = 360.0
 texture = ExtResource("bar")
 expand_mode = 1
+
+[node name="Code" type="Button" parent="Bar" node_paths=PackedStringArray("name_label", "selected_frame")]
+layout_mode = 0
+offset_left = 120.0
+offset_right = 300.0
+offset_bottom = 48.0
+focus_mode = 0
+flat = true
+script = ExtResource("row_script")
+name_label = NodePath("Label")
+selected_frame = NodePath("SelectedFrame")
+
+[node name="Frame" type="NinePatchRect" parent="Bar/Code"]
+layout_mode = 0
+offset_right = 90.0
+offset_bottom = 24.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("button")
+patch_margin_left = 12
+patch_margin_right = 12
+
+[node name="SelectedFrame" type="NinePatchRect" parent="Bar/Code"]
+visible = false
+layout_mode = 0
+offset_right = 90.0
+offset_bottom = 24.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("button_sel")
+patch_margin_left = 12
+patch_margin_right = 12
+
+[node name="Label" type="Label" parent="Bar/Code"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_top = -4.0
+offset_bottom = -4.0
+theme_type_variation = &"Bw2OptionsWhite"
+text = "LINK_MENU_CODE"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
 
 [node name="Address" type="Button" parent="Bar" node_paths=PackedStringArray("name_label", "selected_frame")]
 layout_mode = 0

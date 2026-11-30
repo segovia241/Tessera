@@ -45,10 +45,12 @@ so it replaces the plain one. Same scripts, other design:
 a lambda (a lambda kept there corrupts memory when the game closes).
 
 `TBw2LinkScreen` (`bw2_link_screen.tscn`, the Options screen's art) has an offline page (open a
-room, the rooms heard by `TNetLanBeacon`, one `bw2_link_row.tscn` each, and **Address**, which opens
-`name_input` with the `upper` page that has the digits) and a room page (room name, the address
-others type: `TesseraNetwork.lan_address()` for the host, the address joined for a guest, and the
-players). Before hosting or joining it gives the network the save's player name and the player's
+room, open an internet room, the rooms heard by `TNetLanBeacon`, one `bw2_link_row.tscn` each,
+**Code**, which asks for a room code, and **Address**, which asks for an address, both with
+`name_input` and its `upper` page that has the digits) and a room page (room name, how others join:
+the room code, or `TesseraNetwork.lan_address()` plus the public address when UPnP opened the port,
+or the address joined; and the players). The internet row and **Code** show only when the game has
+the WebRTC plugin. While joining, **Leave** reads **Cancel**. Before hosting or joining it gives the network the save's player name and the player's
 sheet path (`player_appearance`). Black 2 / White 2 connect through the C-Gear and the Union Room;
 this screen is Tessera's own.
 

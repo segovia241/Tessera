@@ -360,3 +360,4 @@ DEBUG_GO_TO_MAP,Go to a map,Ir a un mapa
 DEBUG_NO_TEST_MAP,This game has no test map.,Este juego no tiene mapa de pruebas.
 DEBUG_NO_MAP,There is no map {map}.,No existe el mapa {map}.
 DEBUG_MAP_BUSY,The game is already changing maps.,El juego ya está cambiando de mapa.
+NET_ROOM_NOT_FOUND,no room with that code answered,ninguna sala con ese código ha respondido
