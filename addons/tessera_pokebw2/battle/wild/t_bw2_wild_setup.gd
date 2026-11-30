@@ -33,19 +33,53 @@ static func build(from_party: TParty, opponents: Array[TPokemon], context: Dicti
 		var pokemon: TPokemon = from_party.at(index)
 		entries.append(pokemon.to_packed())
 		party_data.append(member_data(pokemon, player_name))
+	var second: int = int(context.get("partner_count", 0))
+	var first: int = opponents.size() - second
+	var pair: bool = second > 0 and first > 0
 	var foe_entries: PackedStringArray = PackedStringArray()
 	var foes: Array = []
-	for pokemon: TPokemon in opponents:
+	for index: int in foe_order(first, second):
+		var pokemon: TPokemon = opponents[index]
 		foe_entries.append(pokemon.to_packed())
 		foes.append({"hp": pokemon.hp, "status": pokemon.status})
-	var double: bool = (bool(context.get("double", false)) or not String(context.get("partner", "")).is_empty()) and opponents.size() > 1
+	var double: bool = pair or ((bool(context.get("double", false)) or not String(context.get("partner", "")).is_empty()) and opponents.size() > 1)
 	var battle_format: String = TBattleBackend.DOUBLES if double else TBattleBackend.SINGLES
 	var name: String = player_name if not player_name.is_empty() else "Player"
 	var foe_name: String = str(context.get("trainer_name", "")) if bool(context.get("trainer", false)) else ""
 	made.setup = TBattleSetup.vs_ai("]".join(entries), "]".join(foe_entries), battle_format, name, foe_name if not foe_name.is_empty() else AI_NAME)
+	if pair:
+		var first_entries: PackedStringArray = PackedStringArray()
+		var second_entries: PackedStringArray = PackedStringArray()
+		for i: int in opponents.size():
+			(first_entries if i < first else second_entries).append(opponents[i].to_packed())
+		made.setup.partner_teams = {"p2a": "]".join(first_entries), "p2b": "]".join(second_entries)}
+		made.setup.seats["p2a"] = TBattleSetup.Seat.AI
+		made.setup.seats["p2b"] = TBattleSetup.Seat.AI
+		made.setup.names["p2a"] = foe_name
+		made.setup.names["p2b"] = str(context.get("partner_name", ""))
+		made.setup.partner_team_size = 6
+		made.setup.merge_partner_teams()
 	made.setup.options = {"wild": {"party": party_data, "foes": foes, "items": medicine_effects(bag),
 		"context": engine_context(context)}}
 	return made
+
+
+## The foes' order in the battle's team: one trainer's (`first` Pokémon), or two trainers' as
+## `TBattleSetup.merge_partner_teams` puts them, each one's lead first, then the rest of the first's
+## and of the second's (`second` Pokémon).
+static func foe_order(first: int, second: int) -> PackedInt32Array:
+	var order: PackedInt32Array = PackedInt32Array()
+	if second <= 0 or first <= 0:
+		for i: int in first + maxi(second, 0):
+			order.append(i)
+		return order
+	order.append(0)
+	order.append(first)
+	for i: int in range(1, first):
+		order.append(i)
+	for i: int in range(first + 1, first + second):
+		order.append(i)
+	return order
 
 
 ## Party indices in battle order: the first member able to fight, then the rest in party order

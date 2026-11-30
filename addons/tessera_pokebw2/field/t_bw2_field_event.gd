@@ -26,6 +26,14 @@ enum Kind { ITEM, HIDDEN_ITEM, BERRY_TREE, STATIC, TRAINER }
 @export var trainer_class: String = ""
 ## A trainer's class base money: the prize is 4 × its last Pokémon's level × this.
 @export_range(0, 255) var money_base: int = 4
+## A trainer that battles with two Pokémon at once (B2W2's `BTL_STYLE_DOUBLE`: twins, backers,
+## hooligans), the first two of its team out together.
+@export var double_battle: bool = false
+## The other half of a double battle trainer (the twin standing with it, as B2W2 pairs two
+## characters of one trainer, the second with script 5000 + its id): only one of them needs the
+## team; when either sees the player both show "!" and walk up together, each says its intro and
+## they battle as one trainer.
+@export var pair: NodePath
 ## How many cells a trainer sees ahead.
 @export_range(0, 10) var sight: int = 3
 ## What a trainer says before battling and after losing.

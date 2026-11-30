@@ -8,6 +8,20 @@ extends Node2D
 @export var hud: Control
 ## The foe's trainer while a trainer battle opens (`TBattleTrainerSprite`); none: no trainer shows.
 @export var foe_trainer: TBattleTrainerSprite
+## The two foe trainers of a battle against two at once (B2W2's places 11 and 13): the first, whose
+## Pokémon takes the first slot, and the second.
+@export var foe_pair: Array[TBattleTrainerSprite] = []
+## The player's trainer, seen from behind, while it sends out its first Pokémon (B2W2's place 8,
+## effects 0x232 and 0x234); none: no trainer shows.
+@export var near_trainer: TBattleTrainerSprite
+
+
+## A foe trainer still standing on the field (the one that throws next), or null.
+func standing_trainer() -> Node2D:
+	for trainer: TBattleTrainerSprite in [foe_trainer] + foe_pair:
+		if trainer != null and trainer.visible:
+			return trainer
+	return null
 
 
 func slots() -> Array[TBattleSlot]:

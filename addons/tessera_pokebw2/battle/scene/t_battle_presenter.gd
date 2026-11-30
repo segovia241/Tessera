@@ -110,6 +110,19 @@ var foe_leave: Callable = Callable()
 ## The states of a side's party for its ball gauge (`func(own: bool) -> Array[int]`, one
 ## `TBattleBallGauge.State` a place), set by the battle's owner; without it no gauge shows.
 var ball_states: Callable = Callable()
+## Shows the player's trainer as its first Pokémon is about to be sent out (`func() -> bool`, true
+## when it shows), set by the battle's owner: then that Pokémon is thrown from its hand
+## (`TBattleEffects.player_throw`, `send_out` from `own_throw_from`) while "Go!" shows.
+var own_intro: Callable = Callable()
+## Where the player's Ball leaves from, from the trainer's feet, in its sprite's pixels.
+@export var own_throw_from: Vector2 = Vector2(30.0, -100.0)
+var _own_thrower: TBattleTrainerSprite = null
+## The foe trainer is two people (a double battle trainer: twins, backers, hooligans), so its
+## lines take the plural (`BATTLE_MSG_SENT_OUT_PAIR`).
+var foe_pair: bool = false
+## The names of two foe trainers battling together, the first's and the second's, whose Pokémon
+## take the first and the second slot; empty for one trainer.
+var foe_names: PackedStringArray = PackedStringArray()
 ## How long the line of a trainer sending out its Pokémon stays once typed (measured on the real
 ## game: 88 frames); then the message window fades out (`hide_ui`) as the Ball is thrown, and comes
 ## back once the Pokémon is out.
@@ -473,12 +486,24 @@ func _play_entries(events: Array[TBattleEvent]) -> void:
 		slots.append(scene.slot_for(TBattleState.position_of(event.actor)))
 	if own:
 		await _own_gauge_in()
-		await say(_text(&"BATTLE_MSG_GO", {"pokemon": _join_names(names)}), short_message_time)
+		if _own_thrower == null:
+			await say(_text(&"BATTLE_MSG_GO", {"pokemon": _join_names(names)}), short_message_time)
 	elif not wild:
 		await _foe_opening()
-		await say(_text(&"BATTLE_MSG_SENT_OUT", {"trainer": trainer_name(events[0].actor_side()), "pokemon": _join_names(names)}), _send_hold())
+		if foe_names.size() == 2 and names.size() == 2:
+			await say(_text(&"BATTLE_MSG_SENT_OUT", {"trainer": foe_names[0], "pokemon": names[0]}), _send_hold())
+			await hide_ui(false)
+			show_ui()
+			await say(_text(&"BATTLE_MSG_SENT_OUT", {"trainer": foe_names[1], "pokemon": names[1]}), _send_hold())
+		else:
+			await say(_text(&"BATTLE_MSG_SENT_OUT_PAIR" if foe_pair else &"BATTLE_MSG_SENT_OUT", {"trainer": trainer_name(events[0].actor_side()), "pokemon": _join_names(names)}), _send_hold())
 		await _foe_going()
 	var pending: Array[int] = [0]
+	var said: Array[bool] = [true]
+	if own and _own_thrower != null:
+		said[0] = false
+		effects.player_throw(_own_thrower)
+		_say_then(_text(&"BATTLE_MSG_GO", {"pokemon": _join_names(names)}), said)
 	for i: int in slots.size():
 		var slot: TBattleSlot = slots[i]
 		if slot == null:
@@ -496,8 +521,10 @@ func _play_entries(events: Array[TBattleEvent]) -> void:
 		_enter(slot, pending, mons[i].species if cries else "")
 	if camera != null and not slots.is_empty() and slots[0] != null:
 		camera.play_effect(_entry_shot(own), slots[0])
-	while pending[0] > 0:
+	while pending[0] > 0 or not said[0]:
 		await get_tree().process_frame
+	_thrown_from = null
+	_own_thrower = null
 	await _camera_done()
 	if own:
 		_clear_gauge(scene.player_ball_gauge)
@@ -545,8 +572,7 @@ func _foe_going() -> void:
 	if foe_leave.is_valid():
 		var leave: Callable = foe_leave
 		foe_leave = Callable()
-		var trainer: Node2D = scene.layout.foe_trainer if scene.layout != null else null
-		_thrown_from = trainer if trainer != null and trainer.visible else null
+		_thrown_from = scene.layout.standing_trainer() if scene.layout != null else null
 		if _thrown_from != null:
 			await hide_ui(false)
 		_clear_gauge(scene.foe_ball_gauge)
@@ -557,10 +583,14 @@ func _foe_going() -> void:
 ## (`BtlvScu_StepPlayerSendOutSingle`: `BtlvEffect_IsBallGaugeBusy(0)`).
 func _own_gauge_in() -> void:
 	var gauge: TBattleBallGauge = scene.player_ball_gauge
+	_own_thrower = null
 	if gauge == null or not ball_states.is_valid() or speed <= 0.0 or state.turn > 0:
 		return
 	var states: Array[int] = ball_states.call(true)
 	gauge.slide_in(states)
+	_own_thrower = null
+	if own_intro.is_valid() and bool(own_intro.call()) and scene.layout != null:
+		_own_thrower = scene.layout.near_trainer
 	while gauge.is_busy():
 		await get_tree().process_frame
 
@@ -572,19 +602,29 @@ func _clear_gauge(gauge: TBattleBallGauge) -> void:
 		gauge.clear()
 
 
+## Says `text` and sets `done[0]` once it is over, for a line shown while something else plays.
+func _say_then(text: String, done: Array[bool]) -> void:
+	await say(text, short_message_time)
+	done[0] = true
+
+
 func _send_hold() -> float:
 	return trainer_send_hold if foe_leave.is_valid() else short_message_time
 
 
 ## Brings a Pokémon in with its `cry` (a species, empty for none): thrown by the trainer that just
-## went (`TBattleEffects.send_out`, with the message window hidden; the cry as the
-## Ball opens, effect 008's `PlayCry`), else the plain switch-in with the cry at once.
+## went (`TBattleEffects.send_out`, with the message window hidden; the cry as the Ball opens,
+## effect 008's `PlayCry`; every Pokémon of that entry together, as 008 throws at every place),
+## else the plain switch-in with the cry at once.
 func _bring_in(slot: TBattleSlot, cry: String) -> void:
 	var call_cry: Callable = func() -> void:
 		if not cry.is_empty():
 			TBw2Cries.play(cry)
+	if slot.near and _own_thrower != null and is_instance_valid(_own_thrower):
+		var hand: Vector2 = _own_thrower.position + own_throw_from * _own_thrower.scale
+		await effects.send_out(slot, "", call_cry, hand)
+		return
 	if _thrown_from != null and is_instance_valid(_thrown_from) and not slot.near:
-		_thrown_from = null
 		await effects.send_out(slot, "", call_cry)
 		show_ui()
 		return
@@ -618,14 +658,16 @@ func _play_switch(event: TBattleEvent) -> void:
 		if own:
 			if before == null and state.turn == 0:
 				await _own_gauge_in()
-			await say(_text(&"BATTLE_MSG_GO", {"pokemon": mon.name}), short_message_time)
+			if _own_thrower == null:
+				await say(_text(&"BATTLE_MSG_GO", {"pokemon": mon.name}), short_message_time)
 		elif wild_opening:
 			pass
 		elif foe_appear_key != &"":
 			await say(_text(foe_appear_key, {"pokemon": mon.name}), short_message_time)
 		else:
 			await _foe_opening()
-			await say(_text(&"BATTLE_MSG_SENT_OUT", {"trainer": trainer_name(side), "pokemon": mon.name}), _send_hold())
+			var thrower: String = foe_names[0 if TBattleState.position_of(event.actor).ends_with("a") else 1] if foe_names.size() == 2 else trainer_name(side)
+			await say(_text(&"BATTLE_MSG_SENT_OUT_PAIR" if foe_pair else &"BATTLE_MSG_SENT_OUT", {"trainer": thrower, "pokemon": mon.name}), _send_hold())
 			await _foe_going()
 	if slot != null:
 		var sheet: TSpeciesSheet = scene.sheet_for(mon, slot.near)
@@ -641,7 +683,17 @@ func _play_switch(event: TBattleEvent) -> void:
 			var opening: bool = before == null and state.turn == 0
 			if camera != null:
 				camera.play_effect(_entry_shot(own) if opening else "switch_in", slot)
-			await _bring_in(slot, mon.species if cries else "")
+			if own and _own_thrower != null:
+				var said: Array[bool] = [false]
+				effects.player_throw(_own_thrower)
+				_say_then(_text(&"BATTLE_MSG_GO", {"pokemon": mon.name}), said)
+				await _bring_in(slot, mon.species if cries else "")
+				_own_thrower = null
+				while not said[0]:
+					await get_tree().process_frame
+			else:
+				await _bring_in(slot, mon.species if cries else "")
+			_thrown_from = null
 			await _camera_done()
 			if own:
 				_clear_gauge(scene.player_ball_gauge)

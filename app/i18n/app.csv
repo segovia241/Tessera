@@ -470,6 +470,7 @@ APP_SPECIES_ART_MAP_SLEEPS_NO,Stays awake,Se queda despierto
 APP_BW2_EVENT_TRAINER_NAME,Name,Nombre
 APP_BW2_EVENT_TRAINER_CLASS,Class (youngster),Clase (youngster)
 APP_BW2_EVENT_MONEY,Base money,Dinero base
+APP_BW2_EVENT_DOUBLE,Battles in pairs (double),Combate doble
 APP_EDITOR_PLAY,Play the project,Jugar el proyecto
 APP_EDITOR_PLAY_STARTING,Starting the game…,Iniciando el juego…
 APP_EDITOR_PLAY_FAILED,The game could not be started.,No se pudo iniciar el juego.

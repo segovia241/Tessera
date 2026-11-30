@@ -177,10 +177,12 @@ listener per map checks every trainer on it (`TBw2Trainers.watch`). As B2W2's cl
    plays it too, before its intro.
 2. `trainerapproach`: the "!" bubble over it (`TBw2EmotionBubble`, `field/emotion_bubble.tscn`:
    B2W2's bubble, `SEQ_SE_FLD_07`, a hop of 7 frames and 30 frames on, its tail 22 pixels over
-   the feet), 30 frames, then it walks up one cell at a time until it stands next to the player,
+   the feet), a pause, then it walks up one cell at a time until it stands next to the player,
    8 frames, and the player turns to it. Those are the field's frames, which run at 30 a second:
    on the real game (DeSmuME) the bubble shows about 70 display frames, the trainer starts walking
-   60 after it goes and the line shows 16 after the last step.
+   60 after it goes and the line shows 16 after the last step. Tessera waits 15 instead of those 60
+   (the owner's choice, `TBw2Trainers.after_bubble_frames`; `B2W2_AFTER_BUBBLE_FRAMES` is the
+   original's).
 3. Its intro, and the battle with the class's battle music and, won, its victory music.
 
 The class (`TBw2FieldEvent.trainer_class`, "youngster"; `class` in `data/trainers.json`) comes from
@@ -227,7 +229,41 @@ players in turn, and the slide starts with SEQ_SE_TB_START. The art comes from 4
 and 462.nanr (`import_battle_ui.py`). SEQ_SE_TB_START plays on the PSG noise channel, which the
 sound renderer lacks: it is a recording of the game in DeSmuME (channel 15 alone). The sounds play
 at -15 and -17.5 dB, measured against the battle music in the same recording.
-Not done yet: doubles, the trainer's throwing pose (it
+Double battles against trainers, as recorded on the real game (Twins Lia & Lily on Route 20,
+Nursery Aide Rosalyn and Preschooler Ike in Pinwheel Forest):
+- One trainer battling two at once (`TBw2FieldEvent.double_battle`, `"double"` in
+  `data/trainers.json`; B2W2's `BTL_STYLE_DOUBLE`): the doubles layout's `FoeTrainer`, centred on the
+  far platform as B2W2 places a lone trainer (`viewPos` 9); one line for both Pokémon and both
+  thrown at once (effect 008 throws at every place). Those trainers are all pairs of people (twins,
+  backers, hooligans), so their Spanish lines take the plural (`BW2_BATTLE_CHALLENGED_PAIR`,
+  `BATTLE_MSG_SENT_OUT_PAIR`); B2W2's English has no verb to agree.
+- Two trainers (`trainerbattle_two_trainers A, B`; each intro, then the battle; one already beaten
+  leaves the other alone): each team is an AI partner of the foe side (`TBw2WildSetup`,
+  `TBattleSetup.partner_teams` "p2a" and "p2b"), so each trainer fills its own slot from its own
+  team; the layout's `foe_pair` (the first at the right, over the first slot, the second at the
+  left: B2W2's places 11 and 13, measured); "You are challenged by A and B!", the gauge with three
+  places of each (`BtlvScu_SetupBallGauge`), "A sent out X!", the window fading, "B sent out Y!",
+  both thrown at once (`BtlvScu_StepEnemySendOutDoubleTwoTrainers`); won, "You defeated A and B!",
+  each defeat line and the two prizes added.
+- The field (`TBw2Trainers._spots`, as `EventTrainerEye_CheckAll` and global script 3000's
+  `Script_817`): a double battle trainer only spots a player with two Pokémon able to fight; its two
+  characters are linked by `TBw2FieldEvent.pair` (B2W2's second has script 5000 + the trainer's id;
+  only one needs the team): when either sees the player both show "!" and walk up together, the
+  second as many cells as the first, each says its intro and they battle as one. Two trainers
+  seeing the player after the same step, with two Pokémon able: the first's "!", walk and intro,
+  then the second's eye music, "!", walk and intro, and the battle against both
+  (`_battle_spotted_two`); with one Pokémon only the first battles.
+- The player's trainer (all battles, wild ones too, as `BtlvScu_StepPlayerSendOutSingle`): its back
+  sprite (Nate's, Rosa's for a girl; `import_trainers.py back/pkmn_trainer_nate`), the layout's
+  `near_trainer`, shows as its ball gauge slides in (effect 0x232); "Go!" shows while it throws
+  (0x234, effects/003.s: its throw, 34 frames, the Ball flying 30 frames in an arc from its hand,
+  the trainer darkening and fading 30 frames later over 16, the Ball opening 46 frames after the
+  throw, the Pokémon growing to 1.4). B2W2's camera pulls far back for it (0x232's `CameraMove`);
+  this stage keeps its framing, so the player's Pokémon open as high as the foe's
+  (`TBattleEffects.near_unit` 1).
+Not done yet for doubles: the trainers' field sprites (twins, nursery aide, preschooler) are not
+imported (the tests use the lass and youngster ones), the camera's pull-back for the throw.
+Not done yet: the trainer's throwing pose (it
 fades with its standing frame), the Ball the Pokémon is really in (the scene uses the
 Poké Ball's), the player's trainer throwing from behind, the trainer jumping out of grass, two
 trainers at once.

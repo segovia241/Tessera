@@ -35,6 +35,21 @@ const BALL_WHITE: Color = Color(8.0, 8.0, 8.0, 1.0)
 ## the ground (the `underground` flag of pokebw2's species data, `PERSONAL_NO_BOUNCE`); the sounds
 ## of landing, light, middle and heavy (`SEQ_SE_TOUJOU_*`).
 @export var send_ball_frames: float = 34.0
+## The player's throw (`send_out` with `from`, effect 0x234): the frames of the trainer's throw before
+## the Ball leaves (`WaitFrames 34`), its flight (`EmitterMoveFromOrtho`, 30 frames), the frames
+## from the throw to the Ball opening (30 then the trainer's 16-frame fade), how high the flight
+## arcs in units, how big the Pokémon grows (`McssScale` 0xb33 over 0x800), and how much bigger a
+## unit is on the player's side than on the foe's (1: B2W2's camera pulls far back for the throw,
+## effect 0x232, so the player's Pokémon open about as high on the screen as the foe's; this stage
+## keeps its framing).
+@export var player_lead_frames: float = 34.0
+@export var player_fly_frames: float = 30.0
+@export var player_open_frames: float = 46.0
+@export var player_arc: float = 3.0
+@export var player_grow: float = 1.4
+@export var near_unit: float = 1.0
+## Frames after the Ball leaves before the player's trainer fades (`WaitFrames 30`).
+@export var player_fade_after: float = 30.0
 @export var send_unit: float = 30.0
 @export var send_rise: float = 4.0
 @export var send_no_bounce: PackedStringArray = PackedStringArray(["diglett", "dugtrio"])
@@ -154,7 +169,13 @@ func switch_in(slot: TBattleSlot) -> void:
 ## its size back over 16 and comes down 1 unit while its colours come back over 28, then falls the
 ## rest in 10 frames (`McssMoveXY`) and lands with a sound by its weight (`_land`). A species that
 ## does not bounce (`send_no_bounce`) comes out on the ground and makes no sound.
-func send_out(slot: TBattleSlot, ball_id: String = "", on_open: Callable = Callable()) -> void:
+##
+## With `from` (a point of the slot's space) it is the player's throw instead, effect 0x234
+## (effects/003.s): `player_lead_frames` into the trainer's throw, the Ball flies from `from` to
+## where it opens in `player_fly_frames`, arcing `player_arc` units, and opens
+## `player_open_frames` after the throw; the Pokémon grows to `player_grow`; the player's side is
+## nearer, a unit is `near_unit` times bigger.
+func send_out(slot: TBattleSlot, ball_id: String = "", on_open: Callable = Callable(), from: Vector2 = Vector2.INF) -> void:
 	effect_started.emit(&"send_out", slot)
 	var sprite: Sprite2D = slot.sprite
 	var space: Node2D = slot.get_parent() as Node2D
@@ -164,28 +185,36 @@ func send_out(slot: TBattleSlot, ball_id: String = "", on_open: Callable = Calla
 		await switch_in(slot)
 		return
 	var frame: float = 1.0 / 60.0
+	var thrown: bool = from.is_finite()
+	var unit: float = send_unit * (near_unit if slot.near else 1.0)
 	var species: BattleSpecies = BattleDex.get_species(slot.mon.species) if slot.mon != null else null
 	var bounces: bool = species == null or not send_no_bounce.has(str(species.id))
-	var rise: float = send_rise * send_unit if bounces else 0.0
+	var rise: float = send_rise * unit if bounces else 0.0
 	slot.reset_sprite()
 	var rest: Vector2 = sprite.scale
 	var tint: Color = sprite.modulate
 	var home: Vector2 = sprite.position
 	sprite.visible = false
 	var wait: Tween = _tween()
-	wait.tween_interval(6.0 * frame)
+	wait.tween_interval((player_lead_frames if thrown else 6.0) * frame)
 	await _play(wait)
 	_sound(ball_throw_sound)
-	var opening: Vector2 = slot.position + Vector2(0.0, -maxf(rise, send_unit))
+	var opening: Vector2 = slot.position + Vector2(0.0, -maxf(rise, unit))
 	var ball: TSplEmitter = TSplEmitter.create(_ball_particles(BALL_THROW_DIR, ball_id), 0)
+	var hold: Tween = _tween()
 	if ball != null:
-		ball.px_per_unit = send_unit
+		ball.px_per_unit = unit
 		ball.speed = speed
-		ball.position = opening
+		ball.position = from if thrown else opening
 		ball.z_index = 2
 		space.add_child(ball)
-	var hold: Tween = _tween()
-	hold.tween_interval(send_ball_frames * frame)
+		if thrown:
+			var start: Vector2 = from
+			var arc: float = player_arc * unit
+			var fly: Callable = func(t: float) -> void:
+				ball.position = start.lerp(opening, t) + Vector2(0.0, -arc * 4.0 * t * (1.0 - t))
+			hold.tween_method(fly, 0.0, 1.0, player_fly_frames * frame)
+	hold.tween_interval(((player_open_frames - player_fly_frames) if thrown else send_ball_frames) * frame)
 	await _play(hold)
 	if ball != null:
 		ball.queue_free()
@@ -199,14 +228,14 @@ func send_out(slot: TBattleSlot, ball_id: String = "", on_open: Callable = Calla
 	sprite.position = home + Vector2(0.0, -rise)
 	TBattleMechanicEffect.apply_silhouette(sprite, 1.0, Color.WHITE)
 	var grow: Tween = _tween()
-	grow.tween_property(sprite, "scale", rest * 1.2, 32.0 * frame)
+	grow.tween_property(sprite, "scale", rest * (player_grow if thrown else 1.2), 32.0 * frame)
 	await _play(grow)
 	var whiten: Callable = func(amount: float) -> void: TBattleMechanicEffect.apply_silhouette(sprite, amount, Color.WHITE)
 	var settle: Tween = _tween()
 	settle.set_parallel(true)
 	settle.tween_property(sprite, "scale", rest, 16.0 * frame)
 	if bounces:
-		settle.tween_property(sprite, "position", home + Vector2(0.0, -rise + send_unit), 16.0 * frame)
+		settle.tween_property(sprite, "position", home + Vector2(0.0, -rise + unit), 16.0 * frame)
 	settle.tween_method(whiten, 1.0, 0.0, 28.0 * frame)
 	await _play(settle)
 	TBattleMechanicEffect.apply_silhouette(sprite, 0.0, Color.WHITE)
@@ -244,6 +273,28 @@ func _land(space: Node2D, slot: TBattleSlot, weight_kg: float) -> void:
 		shake.tween_property(space, "position", home, 2.0 / 60.0)
 	await _play(shake)
 	space.position = home
+
+
+## The player's trainer throwing (effect 0x234 on its back sprite): its throw animation (sequence 1),
+## then `player_fade_after` frames after the Ball left it darkens and fades over 16 frames and goes.
+func player_throw(trainer: TBattleTrainerSprite) -> void:
+	if trainer == null or not trainer.visible:
+		return
+	var frame: float = 1.0 / 60.0
+	trainer.speed = speed
+	trainer.play(1)
+	if speed <= 0.0:
+		trainer.visible = false
+		return
+	var wait: Tween = _tween()
+	wait.tween_interval((player_lead_frames + player_fade_after) * frame)
+	await _play(wait)
+	var fade: Tween = _tween()
+	fade.set_parallel(true)
+	fade.tween_property(trainer, "modulate", Color(0.0, 0.0, 0.0, 1.0 / 31.0), 16.0 * frame)
+	await _play(fade)
+	trainer.visible = false
+	trainer.modulate = Color.WHITE
 
 
 ## Effect 008's `EmitterAddAll 3`: every emitter of the Ball's opening particles

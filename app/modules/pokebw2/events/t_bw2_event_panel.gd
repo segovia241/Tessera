@@ -66,6 +66,8 @@ func _init(p_map: TEditorMap = null, p_event: TMapEvent = null, p_edit: Callable
 				_apply(func() -> void: event.set_component_raw("trainer_class", TMapEvent.raw_string(text.strip_edges().to_lower()) if not text.strip_edges().is_empty() else ""))))
 			_field(grid, "APP_BW2_EVENT_MONEY", _spin(0, 255, event.component_text("money_base", "4").to_int(), func(v: int) -> void:
 				_apply(func() -> void: event.set_component_raw("money_base", str(v) if v != 4 else ""))))
+			_field(grid, "APP_BW2_EVENT_DOUBLE", _check(event.component_text("double_battle") == "true", func(on: bool) -> void:
+				_apply(func() -> void: event.set_component_raw("double_battle", "true" if on else ""))))
 			_field(grid, "APP_BW2_EVENT_SIGHT", _spin(0, 10, event.component_text("sight", "3").to_int(), func(v: int) -> void:
 				_apply(func() -> void: event.set_component_raw("sight", str(v) if v != 3 else ""))))
 			_field(grid, "APP_BW2_EVENT_INTRO", _line(event.component_text("intro_text"), func(text: String) -> void:
@@ -185,6 +187,13 @@ func _open_picker(from: Control, names: PackedStringArray, icon_of: Callable, on
 	picker.chosen.connect(func(chosen: String) -> void: on_chosen.call(chosen))
 	add_child(picker)
 	picker.open_at(from)
+
+
+func _check(value: bool, on_change: Callable) -> CheckBox:
+	var box: CheckBox = CheckBox.new()
+	box.button_pressed = value
+	box.toggled.connect(func(on: bool) -> void: on_change.call(on))
+	return box
 
 
 func _spin(low: int, high: int, value: int, on_change: Callable) -> SpinBox:

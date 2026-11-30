@@ -3,6 +3,7 @@
 sequence player (tools/rpg/nds_sseq.py):
 
 python3 tools/pokebw2/import_trainers.py [sprite ...] [--pokebw2 PATH] [--noom PATH]   (needs ffmpeg)
+(a sprite is a front sprite, or `back/<sprite>` for the player's back sprites)
 
 Writes:
 - addons/tessera_pokebw2/battle/trainers/classes.json: every trainer class of tr_tool.c by its id
@@ -10,7 +11,8 @@ Writes:
   music and base money.
 - addons/tessera_pokebw2/battle/trainers/front/<sprite>/frames.png and anim.json for the sprites
   named (by default `SPRITES`): the frames and, at 60 frames a second, sequence 0 (the trainer
-  appearing, effect 0x237's McssPlayAnim) and 1 (standing, in a loop).
+  appearing, effect 0x237's McssPlayAnim) and 1 (standing, in a loop); back/<sprite>/ the same for
+  the player's back sprites (`back/pkmn_trainer_nate`), whose sequence 1 is the throw (0x234).
 - addons/tessera_pokebw2/field/music/<track>.ogg: the eye, battle and victory music of the classes
   that use those sprites, intro and one turn of the loop; music loops from where its loop starts.
 - addons/tessera_pokebw2/art/emotes/bw2_<kind>.png: the field's emotion bubbles (fldeff_emotion_bubble.c,
@@ -62,15 +64,16 @@ def main() -> None:
     classes = bw2_trainers.read_classes(str(pokebw2))
     TRAINERS.mkdir(parents=True, exist_ok=True)
     (TRAINERS / "classes.json").write_text(json.dumps(classes, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
-    for sprite in args.sprites:
-        out = TRAINERS / "front" / sprite
+    for name in args.sprites:
+        side, sprite = name.split("/", 1) if "/" in name else ("front", name)
+        out = TRAINERS / side / sprite
         if (out / "anim.json").exists():
             continue
-        info = bw2_trainers.write_sprite(str(pokebw2 / "res/trainers/sprites/front" / sprite), str(out), read_nitro)
+        info = bw2_trainers.write_sprite(str(pokebw2 / "res/trainers/sprites" / side / sprite), str(out), read_nitro)
         portrait = out / "portrait.png"
         if portrait.exists():
             portrait.unlink()
-        print("front/%s: %d frames, %d sequences" % (sprite, info["frame_count"], len(info["sequences"])))
+        print("%s/%s: %d frames, %d sequences" % (side, sprite, info["frame_count"], len(info["sequences"])))
     tracks = set()
     for data in classes.values():
         if data["front"] in args.sprites:

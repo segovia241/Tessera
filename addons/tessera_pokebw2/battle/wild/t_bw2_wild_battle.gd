@@ -287,7 +287,11 @@ func run() -> void:
 	_prepare_scene()
 	engine = built.make_engine()
 	session = TBattleSession.new(built.setup, engine)
-	session.set_ai("p2", TBw2WildAI.new(built.setup.battle_seed + "wild"))
+	if built.setup.has_partners("p2"):
+		for seat: String in built.setup.partner_seats("p2"):
+			session.set_ai(seat, TBw2WildAI.new(built.setup.battle_seed + seat))
+	else:
+		session.set_ai("p2", TBw2WildAI.new(built.setup.battle_seed + "wild"))
 	if session.start() != OK:
 		push_warning("TBw2WildBattle: the battle session did not start")
 		await _leave(RAN)
@@ -304,77 +308,124 @@ func run() -> void:
 	await _after_battle()
 
 
-func _foe_trainer() -> TBattleTrainerSprite:
+## The foe trainers' sprites and classes: the layout's pair for two trainers (`partner_name`), else
+## its trainer; empty when a sprite is missing or its class has none imported.
+func _foe_trainers() -> Array[TBattleTrainerSprite]:
+	var result: Array[TBattleTrainerSprite] = []
 	var layout: TBattleLayout = scene.layout if scene != null else null
-	return layout.foe_trainer if layout != null else null
+	if layout == null:
+		return result
+	var classes: PackedStringArray = PackedStringArray([str(context.get("trainer_class", ""))])
+	var sprites: Array[TBattleTrainerSprite] = [layout.foe_trainer]
+	if is_pair():
+		classes.append(str(context.get("partner_class", "")))
+		sprites = layout.foe_pair
+	if sprites.size() < classes.size():
+		return result
+	for i: int in classes.size():
+		var trainer: TBattleTrainerSprite = sprites[i]
+		if trainer == null or not trainer.setup(TBw2TrainerClasses.front_sprite(classes[i])):
+			result.clear()
+			return result
+		result.append(trainer)
+	return result
 
 
-## The trainer appears as B2W2's trainer battle opens (`BtlvScu` trainer sequence, effect 0x237;
-## a class without an imported sprite only says the line): the message box goes, the trainer shows
-## as a black shape while the camera goes from it to the default framing, its colours come back,
-## it plays its appearing animation and "You are challenged by X!" shows; the battle goes on once
-## that animation is over (0x238) and the trainer stands.
-func _trainer_intro() -> void:
-	var trainer: TBattleTrainerSprite = _foe_trainer()
-	var presenter: TBattlePresenter = scene.presenter
+## A battle against two trainers at once (`partner_name`, `partner_class`, `partner_count`: the
+## second's name, class and how many of the foes are its).
+func is_pair() -> bool:
+	return is_trainer() and int(context.get("partner_count", 0)) > 0
+
+
+## "You are challenged by X!" (by "X and Y" for two trainers).
+func _say_challenge() -> void:
 	var name: String = str(context.get("trainer_name", ""))
-	if trainer == null or not trainer.setup(TBw2TrainerClasses.front_sprite(str(context.get("trainer_class", "")))):
+	if is_pair():
+		await _say(&"BW2_BATTLE_CHALLENGED_TWO", {"first": name, "second": str(context.get("partner_name", ""))})
+	else:
+		await _say(_challenge_key(), {"trainer": name})
+
+
+## The trainers appear as B2W2's trainer battle opens (`BtlvScu_StepOneTrainerAppear`,
+## `BtlvScu_StepTwoTrainersAppear`, effect 0x237; a class without an imported sprite only says
+## the line): the message box goes, the trainers show as black shapes while the camera goes to the
+## default framing, their colours come back, they play their appearing animation and "You are
+## challenged by X!" shows with the foe's ball gauge; the battle goes on once the animations are
+## over (0x238) and the trainers stand.
+func _trainer_intro() -> void:
+	var trainers: Array[TBattleTrainerSprite] = _foe_trainers()
+	var presenter: TBattlePresenter = scene.presenter
+	if trainers.is_empty():
 		_foe_gauge_in()
-		await _say(&"BW2_BATTLE_CHALLENGED", {"trainer": name})
+		await _say_challenge()
 		return
-	trainer.speed = presenter.speed
-	trainer.visible = true
-	trainer.scale = trainer.base_scale
+	for trainer: TBattleTrainerSprite in trainers:
+		trainer.speed = presenter.speed
+		trainer.visible = true
+		trainer.scale = trainer.base_scale
+		trainer.modulate = Color.WHITE if presenter.speed <= 0.0 else Color.BLACK
 	if presenter.speed <= 0.0:
-		trainer.modulate = Color.WHITE
-		trainer.play(TBattleTrainerSprite.STAND)
+		for trainer: TBattleTrainerSprite in trainers:
+			trainer.play(TBattleTrainerSprite.STAND)
 		_foe_gauge_in()
-		await _say(&"BW2_BATTLE_CHALLENGED", {"trainer": name})
+		await _say_challenge()
 		return
-	trainer.modulate = Color.BLACK
 	if scene.camera != null:
 		scene.camera.play_effect("trainer_intro", scene.slot_for("p2a"))
 	presenter.hide_ui(false)
 	await presenter.wait(TRAINER_UNSHADE_AT / 60.0)
 	var unshade: Tween = scene.create_tween()
 	unshade.set_speed_scale(presenter.speed)
-	unshade.tween_property(trainer, "modulate", Color.WHITE, TRAINER_UNSHADE_FRAMES / 60.0)
+	unshade.set_parallel(true)
+	for trainer: TBattleTrainerSprite in trainers:
+		unshade.tween_property(trainer, "modulate", Color.WHITE, TRAINER_UNSHADE_FRAMES / 60.0)
 	await unshade.finished
 	while scene.camera != null and scene.camera.is_busy():
 		await _tree.process_frame
-	var appearing: Array[bool] = [true]
-	trainer.sequence_finished.connect(func() -> void: appearing[0] = false, CONNECT_ONE_SHOT)
-	trainer.play(TBattleTrainerSprite.APPEAR)
+	var appearing: Array[int] = [trainers.size()]
+	for trainer: TBattleTrainerSprite in trainers:
+		trainer.sequence_finished.connect(func() -> void: appearing[0] -= 1, CONNECT_ONE_SHOT)
+		trainer.play(TBattleTrainerSprite.APPEAR)
 	await presenter.wait(TRAINER_LINE_AFTER / 60.0)
 	presenter.show_ui()
 	_foe_gauge_in()
-	await _say(&"BW2_BATTLE_CHALLENGED", {"trainer": name})
-	while appearing[0] and is_instance_valid(trainer):
+	await _say_challenge()
+	while appearing[0] > 0:
 		await _tree.process_frame
-	trainer.play(TBattleTrainerSprite.STAND)
+	for trainer: TBattleTrainerSprite in trainers:
+		if is_instance_valid(trainer):
+			trainer.play(TBattleTrainerSprite.STAND)
 
 
-## The trainer goes as its Pokémon comes out (effect 0x239): over 20 frames it shrinks to 0.8,
+## The trainers go as their Pokémon come out (effect 0x239): over 20 frames each shrinks to 0.8,
 ## moves a little and fades, then it is gone.
 func _trainer_leave() -> void:
-	var trainer: TBattleTrainerSprite = _foe_trainer()
-	if trainer == null or not trainer.visible:
+	var trainers: Array[TBattleTrainerSprite] = []
+	var layout: TBattleLayout = scene.layout if scene != null else null
+	if layout != null:
+		for trainer: TBattleTrainerSprite in [layout.foe_trainer] + layout.foe_pair:
+			if trainer != null and trainer.visible:
+				trainers.append(trainer)
+	if trainers.is_empty():
 		return
 	var presenter: TBattlePresenter = scene.presenter
 	if presenter.speed <= 0.0:
-		trainer.visible = false
+		for trainer: TBattleTrainerSprite in trainers:
+			trainer.visible = false
 		return
 	var going: Tween = scene.create_tween()
 	going.set_speed_scale(presenter.speed)
 	going.set_parallel(true)
-	going.tween_property(trainer, "scale", trainer.base_scale * 0.8, TRAINER_LEAVE_FRAMES / 60.0)
-	going.tween_property(trainer, "position", trainer.position + TRAINER_LEAVE_SHIFT, TRAINER_LEAVE_FRAMES / 60.0)
-	going.tween_property(trainer, "modulate:a", 2.0 / 31.0, TRAINER_LEAVE_FRAMES / 60.0)
+	for trainer: TBattleTrainerSprite in trainers:
+		going.tween_property(trainer, "scale", trainer.base_scale * 0.8, TRAINER_LEAVE_FRAMES / 60.0)
+		going.tween_property(trainer, "position", trainer.position + TRAINER_LEAVE_SHIFT, TRAINER_LEAVE_FRAMES / 60.0)
+		going.tween_property(trainer, "modulate:a", 2.0 / 31.0, TRAINER_LEAVE_FRAMES / 60.0)
 	await going.finished
-	trainer.visible = false
-	trainer.position -= TRAINER_LEAVE_SHIFT
-	trainer.modulate = Color.WHITE
-	trainer.scale = trainer.base_scale
+	for trainer: TBattleTrainerSprite in trainers:
+		trainer.visible = false
+		trainer.position -= TRAINER_LEAVE_SHIFT
+		trainer.modulate = Color.WHITE
+		trainer.scale = trainer.base_scale
 
 
 ## A trainer's battle (`context.trainer`): the foes are its team, sent out one after another; no
@@ -387,11 +438,18 @@ func is_trainer() -> bool:
 ## (`prize_money`), added to the bag.
 func _trainer_won() -> void:
 	var name: String = str(context.get("trainer_name", ""))
-	await _say(&"BW2_BATTLE_TRAINER_DEFEATED", {"trainer": name})
-	var defeat: String = str(context.get("defeat_text", ""))
-	if not defeat.is_empty():
-		await scene.presenter.say(TScript.format_text(tr(defeat)))
-	prize = prize_money(wild, int(context.get("money_base", DEFAULT_MONEY_BASE)))
+	if is_pair():
+		await _say(&"BW2_BATTLE_TRAINERS_DEFEATED", {"first": name, "second": str(context.get("partner_name", ""))})
+	else:
+		await _say(&"BW2_BATTLE_TRAINER_DEFEATED", {"trainer": name})
+	for key: String in ["defeat_text", "partner_defeat_text"]:
+		var defeat: String = str(context.get(key, ""))
+		if not defeat.is_empty():
+			await scene.presenter.say(TScript.format_text(tr(defeat)))
+	var second: int = int(context.get("partner_count", 0)) if is_pair() else 0
+	prize = prize_money(wild.slice(0, wild.size() - second), int(context.get("money_base", DEFAULT_MONEY_BASE)))
+	if second > 0:
+		prize += prize_money(wild.slice(wild.size() - second), int(context.get("partner_money_base", DEFAULT_MONEY_BASE)))
 	if prize > 0:
 		TBag.current().add_money(prize)
 		await _say(&"BW2_BATTLE_PRIZE_MONEY", {"player": player_name(), "money": prize})
@@ -445,10 +503,47 @@ static func gauge_states(members: Array[TPokemon]) -> Array[int]:
 	return states
 
 
+## "You are challenged by X!", in the plural for a trainer that is two people (a double battle
+## trainer).
+func _challenge_key() -> StringName:
+	return &"BW2_BATTLE_CHALLENGED_PAIR" if bool(context.get("double", false)) and not is_pair() else &"BW2_BATTLE_CHALLENGED"
+
+
+## The player's trainer, seen from behind, comes in as its ball gauge slides in (effect 0x232:
+## `SetTrainer` at place 8, standing); false when the layout has no place for it or its sprite is
+## not imported.
+func _player_intro() -> bool:
+	var layout: TBattleLayout = scene.layout if scene != null else null
+	var trainer: TBattleTrainerSprite = layout.near_trainer if layout != null else null
+	if trainer == null or not trainer.setup(TBw2TrainerClasses.player_back_sprite()):
+		return false
+	trainer.speed = scene.presenter.speed
+	trainer.scale = trainer.base_scale
+	trainer.modulate = Color.WHITE
+	trainer.visible = true
+	trainer.play(0)
+	return true
+
+
 ## The foe trainer's ball gauge slides in with its challenge (`BtlvScu_StepOneTrainerAppear`).
 func _foe_gauge_in() -> void:
 	if scene.foe_ball_gauge != null and scene.presenter.speed > 0.0:
-		scene.foe_ball_gauge.slide_in(gauge_states(wild))
+		scene.foe_ball_gauge.slide_in(_foe_gauge_states())
+
+
+## The foe's gauge places: its team's, or for two trainers three places each (B2W2 shows at most
+## three of each party), the first's then the second's.
+func _foe_gauge_states() -> Array[int]:
+	if not is_pair():
+		return gauge_states(wild)
+	var second: int = int(context.get("partner_count", 0))
+	var first: Array[TPokemon] = wild.slice(0, wild.size() - second)
+	var other: Array[TPokemon] = wild.slice(wild.size() - second)
+	var states: Array[int] = gauge_states(first.slice(0, 3))
+	while states.size() < 3:
+		states.append(TBattleBallGauge.State.EMPTY)
+	states.append_array(gauge_states(other.slice(0, 3)))
+	return states
 
 
 func _prepare_scene() -> void:
@@ -466,9 +561,13 @@ func _prepare_scene() -> void:
 	if is_trainer():
 		presenter.foe_name_key = &"BATTLE_FOE_NAME"
 		presenter.foe_appear_key = &""
+		presenter.foe_pair = bool(context.get("double", false)) and not is_pair()
+		if is_pair():
+			presenter.foe_names = PackedStringArray([str(context.get("trainer_name", "")), str(context.get("partner_name", ""))])
 		presenter.foe_intro = _trainer_intro
 		presenter.foe_leave = _trainer_leave
 	presenter.exp_fraction_for = exp_fraction
+	presenter.own_intro = _player_intro
 	presenter.ball_states = func(own: bool) -> Array[int]:
 		return gauge_states(TParty.current().members if own else wild)
 	if context.has("speed"):

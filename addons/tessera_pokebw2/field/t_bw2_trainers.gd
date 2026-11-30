@@ -1,11 +1,14 @@
 class_name TBw2Trainers
 extends RefCounted
 ## Trainer battles from scripts: `trainerbattle_single ID[, INTRO, DEFEAT]` (also
-## `trainerbattle_no_intro` and `trainerbattle_two_trainers`, which battle the first trainer). ID is
+## `trainerbattle_no_intro`), and `trainerbattle_two_trainers ID, ID`: two trainers at once in a
+## double battle, as B2W2 when two see the player (each one's intro, one after the other; one already
+## beaten leaves the other to battle alone). ID is
 ## `THIS` (or nothing) for the character talked to, whose `TBw2FieldEvent` (kind Trainer, set in the
 ## map editor) holds its name, team, texts and money; the name of a character on the map with one; or
 ## an id of the game's `FILE` (`{"TRAINER_JOEY": {"name": "Youngster Joey", "party": ["Rattata 4"],
-## "money": 4, "intro": "…", "defeat": "…"}}`).
+## "money": 4, "intro": "…", "defeat": "…", "double": false}}`; `double`, as the character's
+## `double_battle`, battles two Pokémon at once).
 ##
 ## Not beaten yet: its intro text (INTRO, else its own), then the battle (`TBw2WildBattle` in trainer
 ## mode: its team one after another, no running nor Balls, more experience, prize money); won, the
@@ -13,20 +16,30 @@ extends RefCounted
 ## blacks out. Beaten: it only says its defeat text (DEFEAT, else its own).
 
 const FILE: String = "res://data/trainers.json"
-## Frames (at 60 a second) between the "!" bubble going and the first step, and between the last
-## step and the player turning: `EventTrainerEyeSub_Wait30F` and `EventTrainerEyeSub_Wait8F` count
-## the field's frames, which run at 30 a second (measured on the real game: 60 and 16).
-const AFTER_BUBBLE_FRAMES: int = 60
+## Frames (at 60 a second) between the last step and the player turning: `EventTrainerEyeSub_Wait8F`
+## counts the field's frames, which run at 30 a second (measured on the real game: 16).
 const BEFORE_TURN_FRAMES: int = 16
+## B2W2's pause between the "!" bubble going and the first step: `EventTrainerEyeSub_Wait30F`, 30
+## of the field's frames (measured on the real game: 60 at 60 a second, 1 s).
+const B2W2_AFTER_BUBBLE_FRAMES: int = 60
 const THIS: String = "THIS"
 
+## Frames (at 60 a second) a trainer that spotted the player stands after the "!" bubble goes,
+## before it walks: shorter than B2W2's (`B2W2_AFTER_BUBBLE_FRAMES`), the owner's choice; a game
+## can set it (B2W2_AFTER_BUBBLE_FRAMES for the original's pause).
+static var after_bubble_frames: int = 15
+
 static var _watching: Array[TBw2FieldEvent] = []
+## The other half of the double battle trainer that just spotted the player, walking up with it.
+static var _walking_pair: TesseraActor = null
+## A second trainer that saw the player with the first: it comes after the first's intro.
+static var _second: TesseraActor = null
 
 
 static func register() -> void:
 	TScript.register("trainerbattle_single", battle_command)
 	TScript.register("trainerbattle_no_intro", battle_no_intro_command)
-	TScript.register("trainerbattle_two_trainers", battle_command)
+	TScript.register("trainerbattle_two_trainers", two_trainers_command)
 	TScript.register("trainerapproach", approach_command)
 
 
@@ -78,18 +91,44 @@ static func _on_step(actor: TActor, map: TesseraMap) -> void:
 			return
 
 
-## Runs the trainer's `Spotted` script when it sees the player. True when it did.
+## Runs the trainer's `Spotted` script when it sees the player. True when it did. As B2W2's
+## `EventTrainerEye_CheckAll`: a double battle trainer only battles a player with two Pokémon able
+## to fight, and brings its pair along (`_walking_pair`); a single one seen together with another,
+## by a player with two able, is followed by it (`_second`, two trainers at once).
 static func _spots(data: TBw2FieldEvent, map: TesseraMap, player_actor: TActor) -> bool:
 	var trainer: TesseraActor = data.get_parent() as TesseraActor
-	if trainer == null or trainer.actor == null or not trainer.visible or TScript.trainer_defeated(str(from_actor(trainer, map).get("key", ""))):
-		return false
-	if not sees(map.world, trainer.actor, player_actor.cell, data.sight):
+	if not _can_spot(data, map, player_actor):
 		return false
 	var event: TesseraEvent = trainer.get_node_or_null("Event") as TesseraEvent
 	if event == null or not event.script_label.ends_with(":Main"):
 		return false
+	var able: int = TParty.current().able_count()
+	var found: Dictionary = from_actor(trainer, map)
+	if bool(found.get("double", false)) and able < 2:
+		return false
+	_walking_pair = null
+	_second = null
+	var other: TBw2FieldEvent = pair_of(data)
+	if other != null:
+		_walking_pair = other.get_parent() as TesseraActor
+	elif able >= 2 and not bool(found.get("double", false)):
+		for candidate: TBw2FieldEvent in _watching:
+			if candidate == data or not is_instance_valid(candidate) or _map_of(candidate) != map or pair_of(candidate) != null:
+				continue
+			var candidate_actor: TesseraActor = candidate.get_parent() as TesseraActor
+			if _can_spot(candidate, map, player_actor) and not bool(from_actor(candidate_actor, map).get("double", false)):
+				_second = candidate_actor
+				break
 	TesseraMapScripts.of(map).run(event.script_label.trim_suffix(":Main") + ":Spotted", trainer)
 	return true
+
+
+## Whether a trainer not yet beaten, on the map and shown, sees the player.
+static func _can_spot(data: TBw2FieldEvent, map: TesseraMap, player_actor: TActor) -> bool:
+	var trainer: TesseraActor = data.get_parent() as TesseraActor
+	if trainer == null or trainer.actor == null or not trainer.visible or TScript.trainer_defeated(str(from_actor(trainer, map).get("key", ""))):
+		return false
+	return sees(map.world, trainer.actor, player_actor.cell, data.sight)
 
 
 ## Whether a character at `trainer` sees `cell`: straight ahead, within `sight` cells, nothing
@@ -117,28 +156,52 @@ static func approach_command(ctx: TScriptContext, _a: PackedStringArray) -> Vari
 	if trainer == null or player == null or ctx.map == null:
 		return null
 	play_eye_music(ctx.map.get_tree(), from_actor(trainer, ctx.map))
+	var offset: Vector2i = player.actor.cell - trainer.actor.cell
+	var steps: int = absi(offset.x) + absi(offset.y) - 1
+	var first: Callable = _approach(ctx.map, trainer, player, -1, true)
+	var pair: TesseraActor = _walking_pair
+	_walking_pair = null
+	if pair == null or not is_instance_valid(pair):
+		return first
+	var second: Callable = _approach(ctx.map, pair, player, steps, false)
+	var done: Array[bool] = [false, false]
+	return func() -> bool:
+		if not done[0]:
+			done[0] = first.call()
+		if not done[1]:
+			done[1] = second.call()
+		return done[0] and done[1]
+
+
+## One trainer coming to battle: the "!" over it, a pause, then it walks up `steps` cells (-1: until
+## it stands next to the player), 16 frames, and the player turns to it when `turn_player`.
+static func _approach(map: TesseraMap, trainer: TesseraActor, player: TesseraPlayer, steps: int, turn_player: bool) -> Callable:
 	var bubble: TBw2EmotionBubble = TBw2EmotionBubble.show_over(trainer, TBw2EmotionBubble.Kind.EXCLAMATION)
-	var world: TWorld = ctx.map.world
+	var world: TWorld = map.world
 	var wait: Array[int] = [-1]
 	var step: Array[int] = [0]
+	var left: Array[int] = [steps]
 	return func() -> bool:
 		if is_instance_valid(bubble) or trainer.actor.is_moving():
 			return false
 		match step[0]:
 			0:
-				if _waited(wait, AFTER_BUBBLE_FRAMES):
+				if _waited(wait, after_bubble_frames):
 					step[0] = 1
 				return false
 			1:
 				var offset: Vector2i = player.actor.cell - trainer.actor.cell
-				if absi(offset.x) + absi(offset.y) > 1 and world.try_step(trainer.actor, trainer.actor.facing, TMotion.WALK) == TCollision.NONE:
+				var walk: bool = left[0] > 0 if left[0] >= 0 else absi(offset.x) + absi(offset.y) > 1
+				if walk and world.try_step(trainer.actor, trainer.actor.facing, TMotion.WALK) == TCollision.NONE:
+					left[0] -= 1
 					return false
 				step[0] = 2
 				return false
 			2:
 				if not _waited(wait, BEFORE_TURN_FRAMES):
 					return false
-				world.face(player.actor, TDir.opposite(trainer.actor.facing))
+				if turn_player:
+					world.face(player.actor, TDir.opposite(trainer.actor.facing))
 				return true
 		return true
 
@@ -179,10 +242,25 @@ static func from_actor(actor: TesseraActor, map: TesseraMap) -> Dictionary:
 	var data: TBw2FieldEvent = actor.get_node_or_null("Pokemon") as TBw2FieldEvent
 	if data == null or data.kind != TBw2FieldEvent.Kind.TRAINER:
 		return {}
+	var holder: TBw2FieldEvent = data
+	var other: TBw2FieldEvent = pair_of(data)
+	if data.party.is_empty() and other != null:
+		holder = other
+	var holder_actor: Node = holder.get_parent()
 	var map_name: String = map.scene_file_path.get_file().get_basename() if map != null else ""
-	var name: String = data.trainer_name if not data.trainer_name.is_empty() else str(actor.name)
-	return {"key": "%s:%s" % [map_name, actor.name], "name": name, "party": team_of(data.party),
-		"intro": data.intro_text, "defeat": data.defeat_text, "money": data.money_base, "class": data.trainer_class}
+	var name: String = holder.trainer_name if not holder.trainer_name.is_empty() else str(holder_actor.name)
+	return {"key": "%s:%s" % [map_name, holder_actor.name], "name": name, "party": team_of(holder.party),
+		"intro": data.intro_text, "defeat": holder.defeat_text, "money": holder.money_base, "class": holder.trainer_class,
+		"double": holder.double_battle or other != null}
+
+
+## The other half of a double battle trainer (`TBw2FieldEvent.pair`), or null.
+static func pair_of(data: TBw2FieldEvent) -> TBw2FieldEvent:
+	if data == null or data.pair.is_empty():
+		return null
+	var actor: Node = data.get_parent().get_node_or_null(data.pair) if data.get_parent() != null else null
+	var other: TBw2FieldEvent = actor.get_node_or_null("Pokemon") as TBw2FieldEvent if actor != null else null
+	return other if other != null and other.kind == TBw2FieldEvent.Kind.TRAINER else null
 
 
 ## A trainer of `FILE`.
@@ -198,7 +276,7 @@ static func from_file(id: String) -> Dictionary:
 		party.append(str(item))
 	return {"key": id, "name": str(entry.get("name", id)), "party": team_of(party), "intro": str(entry.get("intro", "")),
 		"defeat": str(entry.get("defeat", "")), "money": int(entry.get("money", TBw2WildBattle.DEFAULT_MONEY_BASE)),
-		"class": str(entry.get("class", ""))}
+		"class": str(entry.get("class", "")), "double": bool(entry.get("double", false))}
 
 
 ## Pokémon from "Species level" entries (unknown species are left out).
@@ -233,6 +311,17 @@ static func _battle(ctx: TScriptContext, a: PackedStringArray, with_intro: bool)
 		if defeat.is_empty() or TScriptCommands.show_message(ctx, defeat, false) == null:
 			return null
 		return TScriptCommands.wait_closed()
+	var second_actor: TesseraActor = _second
+	_second = null
+	if with_intro and second_actor != null and is_instance_valid(second_actor) and ctx.map != null:
+		var second: Dictionary = from_actor(second_actor, ctx.map)
+		if not second.is_empty() and not (second["party"] as Array).is_empty():
+			return _battle_spotted_two(ctx, trainer, intro, second, second_actor)
+	var pair_intro: String = ""
+	var holder: TBw2FieldEvent = ctx.target.get_node_or_null("Pokemon") as TBw2FieldEvent if ctx.target != null else null
+	var other: TBw2FieldEvent = pair_of(holder)
+	if with_intro and other != null and TScriptCommands.arg(a, 1).is_empty():
+		pair_intro = tr_text(other.intro_text)
 	var started: Array[int] = [-1]
 	var begin: Callable = func() -> bool:
 		if started[0] < 0:
@@ -249,12 +338,100 @@ static func _battle(ctx: TScriptContext, a: PackedStringArray, with_intro: bool)
 		return true
 	if ctx.map != null:
 		play_eye_music(ctx.map.get_tree(), trainer)
-	if with_intro and not intro.is_empty() and TScriptCommands.show_message(ctx, intro, false) != null:
-		return TScriptCommands.then(TScriptCommands.then(TScriptCommands.wait_closed(), begin), finish)
-	return TScriptCommands.then(begin, finish)
+	var steps: Callable = TScriptCommands.then(begin, finish)
+	if not pair_intro.is_empty():
+		steps = TScriptCommands.then(_say_step(ctx, pair_intro), steps)
+	if with_intro and not intro.is_empty():
+		steps = TScriptCommands.then(_say_step(ctx, intro), steps)
+	return steps
 
 
-static func _start(ctx: TScriptContext, trainer: Dictionary, defeat: String) -> void:
+## Two trainers that saw the player at once (B2W2's `TRAINER_CLASH_TWO_TRAINERS`, global script
+## 3000's second case): the first's intro, the second's eye music, its "!" and walk up, its intro,
+## then the battle against both; won, both are beaten.
+static func _battle_spotted_two(ctx: TScriptContext, first: Dictionary, intro: String, second: Dictionary, second_actor: TesseraActor) -> Variant:
+	var started: Array[int] = [-1]
+	var begin: Callable = func() -> bool:
+		if started[0] < 0:
+			started[0] = 0
+			_start(ctx, first, tr_text(first["defeat"]), second)
+		if TBw2Encounters.is_busy() or TBw2WildBattle.is_running():
+			started[0] = 1
+			return false
+		return started[0] == 1 or TBw2WildBattle.last_outcome != &""
+	var finish: Callable = func() -> bool:
+		if TBw2WildBattle.last_outcome == TBw2WildEngine.OUTCOME_WON:
+			TScript.set_trainer_defeated(str(first["key"]), true)
+			TScript.set_trainer_defeated(str(second["key"]), true)
+			TScript.set_var(TScript.RESULT, 1)
+		return true
+	var approach: Array[Callable] = [Callable()]
+	var comes: Callable = func() -> bool:
+		if not approach[0].is_valid():
+			play_eye_music(ctx.map.get_tree(), second)
+			approach[0] = _approach(ctx.map, second_actor, ctx.player(), -1, true)
+		return approach[0].call()
+	var steps: Callable = TScriptCommands.then(begin, finish)
+	var second_intro: String = tr_text(second["intro"])
+	if not second_intro.is_empty():
+		steps = TScriptCommands.then(_say_step(ctx, second_intro), steps)
+	steps = TScriptCommands.then(comes, steps)
+	if not intro.is_empty():
+		steps = TScriptCommands.then(_say_step(ctx, intro), steps)
+	return steps
+
+
+static func two_trainers_command(ctx: TScriptContext, a: PackedStringArray) -> Variant:
+	var first: Dictionary = find(ctx, TScriptCommands.arg(a, 0))
+	var second: Dictionary = find(ctx, TScriptCommands.arg(a, 1))
+	if first.is_empty() or second.is_empty() or (second["party"] as Array).is_empty():
+		return _battle(ctx, PackedStringArray([TScriptCommands.arg(a, 0)]), true)
+	var first_beaten: bool = TScript.trainer_defeated(str(first["key"]))
+	var second_beaten: bool = TScript.trainer_defeated(str(second["key"]))
+	if first_beaten != second_beaten:
+		return _battle(ctx, PackedStringArray([TScriptCommands.arg(a, 1 if first_beaten else 0)]), true)
+	if first_beaten or (first["party"] as Array).is_empty():
+		return _battle(ctx, PackedStringArray([TScriptCommands.arg(a, 0)]), true)
+	TScript.set_var(TScript.RESULT, 0)
+	var started: Array[int] = [-1]
+	var begin: Callable = func() -> bool:
+		if started[0] < 0:
+			started[0] = 0
+			_start(ctx, first, tr_text(first["defeat"]), second)
+		if TBw2Encounters.is_busy() or TBw2WildBattle.is_running():
+			started[0] = 1
+			return false
+		return started[0] == 1 or TBw2WildBattle.last_outcome != &""
+	var finish: Callable = func() -> bool:
+		if TBw2WildBattle.last_outcome == TBw2WildEngine.OUTCOME_WON:
+			TScript.set_trainer_defeated(str(first["key"]), true)
+			TScript.set_trainer_defeated(str(second["key"]), true)
+			TScript.set_var(TScript.RESULT, 1)
+		return true
+	if ctx.map != null:
+		play_eye_music(ctx.map.get_tree(), first)
+	var steps: Callable = TScriptCommands.then(begin, finish)
+	for trainer: Dictionary in [second, first]:
+		var intro: String = tr_text(trainer["intro"])
+		if not intro.is_empty():
+			steps = TScriptCommands.then(_say_step(ctx, intro), steps)
+	return steps
+
+
+## A script step that shows `text` and is done once it is closed.
+static func _say_step(ctx: TScriptContext, text: String) -> Callable:
+	var shown: Array[bool] = [false]
+	return func() -> bool:
+		if not shown[0]:
+			shown[0] = true
+			if TScriptCommands.show_message(ctx, text, false) == null:
+				return true
+			return false
+		return not TMessage.is_open()
+
+
+## Starts the battle against `trainer` (and `partner`, a second trainer battling with it).
+static func _start(ctx: TScriptContext, trainer: Dictionary, defeat: String, partner: Dictionary = {}) -> void:
 	var player: TesseraPlayer = ctx.player()
 	if player == null or ctx.map == null:
 		return
@@ -262,6 +439,8 @@ static func _start(ctx: TScriptContext, trainer: Dictionary, defeat: String) -> 
 		TMessage.close()
 	var party: Array[TPokemon] = []
 	party.assign(trainer["party"])
+	if not partner.is_empty():
+		party.append_array(partner["party"] as Array)
 	var behavior: int = ctx.map.grid.behavior_at(player.actor.cell)
 	var context: Dictionary = TBw2Encounters.make_context(ctx.map, behavior, TBw2EncounterTable.GRASS, false, TBw2Encounters.table_id(ctx.map))
 	context["trainer"] = true
@@ -269,6 +448,14 @@ static func _start(ctx: TScriptContext, trainer: Dictionary, defeat: String) -> 
 	context["defeat_text"] = defeat
 	context["money_base"] = int(trainer.get("money", TBw2WildBattle.DEFAULT_MONEY_BASE))
 	context["can_run"] = false
+	context["double"] = bool(trainer.get("double", false))
+	if not partner.is_empty():
+		context["double"] = true
+		context["partner_name"] = str(partner["name"])
+		context["partner_class"] = str(partner.get("class", ""))
+		context["partner_count"] = (partner["party"] as Array).size()
+		context["partner_defeat_text"] = tr_text(partner["defeat"])
+		context["partner_money_base"] = int(partner.get("money", TBw2WildBattle.DEFAULT_MONEY_BASE))
 	var trainer_class: String = str(trainer.get("class", ""))
 	context["trainer_class"] = trainer_class
 	if TBw2TrainerClasses.battle_music(trainer_class) != null:

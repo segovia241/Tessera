@@ -80,6 +80,7 @@ BATTLE_STAT_ACCURACY,accuracy,Precisión
 BATTLE_STAT_EVASION,evasiveness,Evasión
 BATTLE_MSG_GO,Go! {pokemon}!,"¡Adelante, {pokemon}!"
 BATTLE_MSG_SENT_OUT,{trainer} sent out {pokemon}!,¡{trainer} sacó a {pokemon}!
+BATTLE_MSG_SENT_OUT_PAIR,{trainer} sent out {pokemon}!,¡{trainer} sacaron a {pokemon}!
 BATTLE_MSG_DRAGGED,{pokemon} was dragged out!,¡{pokemon} fue arrastrado al combate!
 BATTLE_MSG_COME_BACK,"{pokemon}, come back!","¡{pokemon}, vuelve!"
 BATTLE_MSG_WITHDREW,{trainer} withdrew {pokemon}!,¡{trainer} retiró a {pokemon}!
@@ -603,6 +604,9 @@ BW2_WILD_MODE_VISIBLE,Visible,Visibles
 BW2_WILD_MODE_MIXED,Mixed,Mixto
 BW2_BATTLE_BALL_TRAINER,The Trainer blocked your Poké Ball! Don't be a thief!,¡El Entrenador ha desviado la Poké Ball! ¡No seas ladrón!
 BW2_BATTLE_CHALLENGED,You are challenged by {trainer}!,¡{trainer} te desafía!
+BW2_BATTLE_CHALLENGED_PAIR,You are challenged by {trainer}!,¡{trainer} te desafían!
+BW2_BATTLE_CHALLENGED_TWO,You are challenged by {first} and {second}!,¡{first} y {second} te desafían!
+BW2_BATTLE_TRAINERS_DEFEATED,You defeated {first} and {second}!,¡Has derrotado a {first} y a {second}!
 BW2_BATTLE_TRAINER_DEFEATED,You defeated {trainer}!,¡Has derrotado a {trainer}!
 BW2_BATTLE_PRIZE_MONEY,{player} got ₽{money} for winning!,¡{player} ha ganado {money} ₽ por la victoria!
 BW2_EVOLUTION_START,What? {pokemon} is evolving!,¿Qué? ¡{pokemon} está evolucionando!

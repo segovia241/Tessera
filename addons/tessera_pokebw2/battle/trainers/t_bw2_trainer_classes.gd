@@ -8,6 +8,7 @@ extends RefCounted
 const FILE: String = "res://addons/tessera_pokebw2/battle/trainers/classes.json"
 const MUSIC_DIR: String = "res://addons/tessera_pokebw2/field/music"
 const SPRITE_DIR: String = "res://addons/tessera_pokebw2/battle/trainers/front"
+const BACK_DIR: String = "res://addons/tessera_pokebw2/battle/trainers/back"
 
 static var _classes: Dictionary = {}
 
@@ -35,6 +36,14 @@ static func victory_music(id: String) -> AudioStream:
 
 
 ## The folder of the class's front sprite (`frames.png`, `anim.json`), "" when it was not imported.
+## The player's back sprite (Nate's, or Rosa's for a girl: the save's `player_gender`), or "" when
+## it is not imported (`tools/pokebw2/import_trainers.py back/pkmn_trainer_nate`).
+static func player_back_sprite() -> String:
+	var girl: bool = TSave.state() != null and int(TSave.state().get_var(&"player_gender")) == 1
+	var folder: String = BACK_DIR.path_join("pkmn_trainer_rosa" if girl else "pkmn_trainer_nate")
+	return folder if FileAccess.file_exists(folder.path_join("anim.json")) else ""
+
+
 static func front_sprite(id: String) -> String:
 	var sprite: String = str(data(id).get("front", ""))
 	var folder: String = SPRITE_DIR.path_join(sprite)
