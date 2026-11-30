@@ -20,6 +20,7 @@
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/center/t_bw2_heal_machine.gd" id="19_1wc4t"]
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/center/t_bw2_heal_monitor.gd" id="20_68jyg"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/script/nodes/tessera_map_scripts.gd" id="21_bcqyh"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_green_small.ttf" id="name_tag_font"]
 
 [sub_resource type="Resource" id="Resource_47gey"]
 script = ExtResource("4_l5u0e")
@@ -126,6 +127,9 @@ shared_maps = PackedStringArray("res://maps/littleroot_town.tscn", "res://maps/p
 
 [node name="NameTags" type="Node" parent="." unique_id=2049465606]
 script = ExtResource("16_5spar")
+font = ExtResource("name_tag_font")
+font_size = 9
+outline_size = 1
 
 [node name="Nurse" type="Node2D" parent="." unique_id=2027200699]
 position = Vector2(120, 48)

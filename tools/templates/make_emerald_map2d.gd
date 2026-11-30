@@ -14,6 +14,9 @@ const MAPS_OUT: String = "maps"
 const TILE: int = 16
 const BORDER: int = 12
 const CAMERA_ZOOM: int = 2
+## The players' name tags use the module's small pixel font at its own size (pixels of the map).
+const NAME_TAG_FONT: String = "res://addons/tessera_pokebw2/fonts/power_green_small.ttf"
+const NAME_TAG_FONT_SIZE: int = 9
 const PLAYER_SHEET: String = "nate"
 const DEFAULT_SHEET: String = "youngster"
 const SHEETS: Dictionary = {
@@ -257,6 +260,10 @@ func _map(map_name: String) -> TesseraMap:
 	_own(map, map, net)
 	var tags: TesseraNameTags = TesseraNameTags.new()
 	tags.name = "NameTags"
+	if ResourceLoader.exists(NAME_TAG_FONT):
+		tags.font = load(NAME_TAG_FONT) as Font
+		tags.font_size = NAME_TAG_FONT_SIZE
+		tags.outline_size = 1
 	_own(map, map, tags)
 	return map
 

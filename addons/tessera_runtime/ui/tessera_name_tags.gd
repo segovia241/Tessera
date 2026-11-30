@@ -10,6 +10,8 @@ extends Node
 @export var network: TesseraNetwork
 ## Also show the local player's own name while online.
 @export var show_local: bool = false
+## The tags' font (a pixel font at its own size, as the game's). Empty: the project's default font.
+@export var font: Font
 ## Text size in pixels of the map.
 @export_range(4, 64) var font_size: int = 8
 ## Outline thickness in pixels of the map.
@@ -86,6 +88,8 @@ static func display_name(net: TesseraNetwork, peer_id: int) -> String:
 func _label_settings() -> LabelSettings:
 	if _settings == null:
 		_settings = LabelSettings.new()
+		if font != null:
+			_settings.font = font
 		_settings.font_size = font_size
 		_settings.font_color = color
 		_settings.outline_size = outline_size

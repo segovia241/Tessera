@@ -14,6 +14,7 @@
 [ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_warp.gd" id="12_7qfa8"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_network.gd" id="14_8bop2"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/ui/tessera_name_tags.gd" id="15_lfa7k"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_green_small.ttf" id="name_tag_font"]
 
 [sub_resource type="Resource" id="Resource_a56w8"]
 script = ExtResource("2_mheub")
@@ -202,3 +203,6 @@ shared_maps = PackedStringArray("res://maps/littleroot_town.tscn", "res://maps/r
 
 [node name="NameTags" type="Node" parent="." unique_id=518789564]
 script = ExtResource("15_lfa7k")
+font = ExtResource("name_tag_font")
+font_size = 9
+outline_size = 1

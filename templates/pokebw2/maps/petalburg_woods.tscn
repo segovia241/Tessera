@@ -20,6 +20,7 @@
 [ext_resource type="Script" path="res://addons/tessera_runtime/ui/tessera_name_tags.gd" id="14_fbko6"]
 [ext_resource type="Texture2D" path="res://assets/bw2/characters/hiker.png" id="19_1dt0h"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/script/nodes/tessera_map_scripts.gd" id="20_1j6q0"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_green_small.ttf" id="name_tag_font"]
 
 [sub_resource type="Resource" id="Resource_fbko6"]
 script = ExtResource("4_eamot")
@@ -243,6 +244,9 @@ shared_maps = PackedStringArray("res://maps/littleroot_town.tscn", "res://maps/p
 
 [node name="NameTags" type="Node" parent="." unique_id=1851631434]
 script = ExtResource("14_fbko6")
+font = ExtResource("name_tag_font")
+font_size = 9
+outline_size = 1
 
 [node name="TestArrival" type="Node2D" parent="." unique_id=880344221]
 position = Vector2(264, 600)

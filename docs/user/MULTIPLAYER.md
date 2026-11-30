@@ -186,7 +186,9 @@ In the menu:
   how many players are in the session.
 
 The name of every other player floats above their character. On **NameTags** you can also show your
-own name (**Show Local**), and change the text size, colors and maximum width.
+own name (**Show Local**), and change the font, the text size, colors and maximum width. The
+Pokémon template's maps use the game's small pixel font (`power_green_small.ttf` at 9, its own size,
+with a 1 pixel outline); without a **Font** the project's default font is used.
 
 Settings of **MultiplayerMenu**:
 
