@@ -29,6 +29,7 @@ offset_right = 640.0
 offset_bottom = 360.0
 mouse_filter = 2
 script = ExtResource("1_popup")
+frames_prepare = 1
 name_label = NodePath("Stage/Top/Name")
 icon_rect = NodePath("Stage/Top/Icon")
 default_icon = ExtResource("12_none")

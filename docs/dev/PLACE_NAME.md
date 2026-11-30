@@ -71,7 +71,12 @@ too, B2W2's by default:
 | `LAND` | 12 (+ 2) | straight to `band_to` |
 | `HIDDEN` | until the counter passes 5 | then `finished` |
 
-85 frames from the request to rest, 2.8 s. The band arithmetic is B2W2's in integers
+85 frames from the request to rest, 2.8 s. B2W2's 14 preparing frames are the DS loading the
+banner (`PlaceName_StatePrepare`: message, palette, characters, screen, window, letters), not a
+pause that was designed, and the owner found the banner slow to appear (2026-11-30): the module's
+scene `bw2_place_name_popup.tscn` sets `frames_prepare = 1`, so the bands start to come in about
+0.08 s after arriving on a connected map instead of 0.5 s (after a warp, once its fade ends); the
+script's default stays B2W2's 14. The band arithmetic is B2W2's in integers
 (`PlaceNameMover_Update` with C division, `FX_SinIdx` through a 4096-entry table, `>> 12`), with
 NoomEngine's two findings kept: the slide starts at frame 1 (one step is skipped: −32, −22, −16,
 −11, −6, 0) and the swing always starts at frame 0 (`PlaceNameSwing_Init` reads before it copies),

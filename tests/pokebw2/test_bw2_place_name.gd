@@ -21,10 +21,20 @@ func run() -> void:
 	await process_frame
 
 
+## B2W2's frames from the request to the bands coming in, which the timing checks below use; the
+## scene sets 1.
+const B2W2_PREPARE: int = 14
+var _checked_prepare: bool = false
+
+
 func _popup() -> TBw2PlaceNamePopup:
 	var p: TBw2PlaceNamePopup = (load(POPUP) as PackedScene).instantiate() as TBw2PlaceNamePopup
 	root.add_child(p)
 	p.auto_advance = false
+	if not _checked_prepare:
+		_checked_prepare = true
+		check_eq(p.frames_prepare, 1, "the scene skips B2W2's preparing pause (the DS loading the banner's graphics)")
+	p.frames_prepare = B2W2_PREPARE
 	return p
 
 
