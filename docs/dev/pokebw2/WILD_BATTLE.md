@@ -168,9 +168,34 @@ team "Species level", sight, intro and defeat texts, base money); talking to it 
 it is kept in the save (`TScript.set_trainer_defeated`) and only says its defeat text.
 
 Sight: after each step of the player, a trainer not yet beaten that sees them straight ahead (up
-to its `sight` cells, nothing blocking or standing in between) runs its `Spotted` script: a "!"
-balloon, it walks up (`trainerapproach`), and its battle. One listener per map checks every trainer
-on it (`TBw2Trainers.watch`).
+to its `sight` cells, nothing blocking or standing in between) runs its `Spotted` script. One
+listener per map checks every trainer on it (`TBw2Trainers.watch`). As B2W2's clash script
+(`global_3000.s`) and trainer eye event (`event_trainer_eye.c`):
+
+1. The eye music of its class starts over the field's, which the battle gives back at its end
+   (`TrainerBGMPlayPush`; `TBw2WildBattle.keep_field_music`). Talking to a trainer not yet beaten
+   plays it too, before its intro.
+2. `trainerapproach`: the "!" bubble over it (`TBw2EmotionBubble`, `field/emotion_bubble.tscn`:
+   B2W2's bubble, `SEQ_SE_FLD_07`, a hop of 7 frames and 30 frames on, its tail 22 pixels over
+   the feet), 30 frames, then it walks up one cell at a time until it stands next to the player,
+   8 frames, and the player turns to it.
+3. Its intro, and the battle with the class's battle music and, won, its victory music.
+
+The class (`TBw2FieldEvent.trainer_class`, "youngster"; `class` in `data/trainers.json`) comes from
+`battle/trainers/classes.json` (`TBw2TrainerClasses`): its eye, battle and victory music
+(`field/music/`) and its front sprite (`battle/trainers/front/<sprite>/`), all made by
+`tools/pokebw2/import_trainers.py`, which imports the sprites named (Youngster and Lass by default)
+and the music of their classes.
+
+In the battle (B2W2's trainer sequence of `btlv_scu.c`): before its first Pokémon the trainer
+(`TBattleTrainerSprite`, the layout's `foe_trainer`, `battle_trainer.tscn`) stands as a black shape
+while the camera goes from the foe's shot to the default framing (`trainer_intro`, 0x237; on the
+flat stage it starts on the foe's shot instead of B2W2's low view behind the trainer), its colours
+come back, it plays its appearing animation and "You are challenged by X!" shows; the battle goes on
+once the animation is over (0x238) and it stands; as its Pokémon comes out it shrinks to 0.8, moves
+a little and fades over 20 frames (0x239). A class without an imported sprite only says the line.
+Not done yet: doubles, the ball gauges of each side, the trainer jumping out of grass, two trainers
+at once.
 
 The simulator runs a warm-up battle on the main thread before the first battle of a run
 (`TShowdownEngine.warm_up`): started cold on the battle thread, its classes' static data was missing.

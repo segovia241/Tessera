@@ -102,6 +102,11 @@ var foe_name_key: StringName = &"BATTLE_FOE_NAME"
 var foe_appear_key: StringName = &""
 ## The other side's first Pokémon appear before this side sends out its own (a wild battle).
 var foes_first: bool = false
+## A trainer battle's opening, set by its owner (`TBw2WildBattle`): `foe_intro` is awaited before
+## the foes' first "X sent out Y!" (the trainer appears and challenges) and `foe_leave` is called
+## as they come in (the trainer goes).
+var foe_intro: Callable = Callable()
+var foe_leave: Callable = Callable()
 ## Say who won or that it was a tie when the battle ends (a wild battle does not).
 var announce_end: bool = true
 ## Sides played by two partners (set by the scene): their win message is the plural one.
@@ -461,7 +466,9 @@ func _play_entries(events: Array[TBattleEvent]) -> void:
 	if own:
 		await say(_text(&"BATTLE_MSG_GO", {"pokemon": _join_names(names)}), short_message_time)
 	elif not wild:
+		await _foe_opening()
 		await say(_text(&"BATTLE_MSG_SENT_OUT", {"trainer": trainer_name(events[0].actor_side()), "pokemon": _join_names(names)}), short_message_time)
+		_foe_going()
 	var pending: Array[int] = [0]
 	for i: int in slots.size():
 		var slot: TBattleSlot = slots[i]
@@ -519,6 +526,20 @@ func _entry_shot(own: bool) -> String:
 	return "player_intro" if own else "wild_intro"
 
 
+func _foe_opening() -> void:
+	if foe_intro.is_valid() and state.turn == 0:
+		var intro: Callable = foe_intro
+		foe_intro = Callable()
+		await intro.call()
+
+
+func _foe_going() -> void:
+	if foe_leave.is_valid():
+		var leave: Callable = foe_leave
+		foe_leave = Callable()
+		leave.call()
+
+
 func _enter(slot: TBattleSlot, pending: Array[int]) -> void:
 	await effects.switch_in(slot)
 	pending[0] -= 1
@@ -549,7 +570,9 @@ func _play_switch(event: TBattleEvent) -> void:
 		elif foe_appear_key != &"":
 			await say(_text(foe_appear_key, {"pokemon": mon.name}), short_message_time)
 		else:
+			await _foe_opening()
 			await say(_text(&"BATTLE_MSG_SENT_OUT", {"trainer": trainer_name(side), "pokemon": mon.name}), short_message_time)
+			_foe_going()
 	if slot != null:
 		var sheet: TSpeciesSheet = scene.sheet_for(mon, slot.near)
 		slot.show_mon(mon, sheet, scene.tint_for(mon, sheet.texture if sheet != null else null))

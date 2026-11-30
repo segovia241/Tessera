@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/field/t_bw2_emotion_bubble.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/emotes/bw2_exclamation.png" id="2_exclamation"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/emotes/bw2_question.png" id="3_question"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/emotes/bw2_note.png" id="4_note"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/emotes/bw2_ellipsis.png" id="5_ellipsis"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/fld_07.ogg" id="6_exclaim"]
+
+[node name="EmotionBubble" type="Node2D" node_paths=PackedStringArray("bubble")]
+texture_filter = 1
+script = ExtResource("1_script")
+bubble = NodePath("Bubble")
+textures = [ExtResource("2_exclamation"), ExtResource("3_question"), ExtResource("4_note"), ExtResource("5_ellipsis")]
+sounds = [ExtResource("6_exclaim")]
+
+[node name="Bubble" type="Sprite2D" parent="."]
+texture = ExtResource("2_exclamation")
+centered = false
+offset = Vector2(-8, -16)

@@ -62,6 +62,8 @@ func _init(p_map: TEditorMap = null, p_event: TMapEvent = null, p_edit: Callable
 		TRAINER:
 			_field(grid, "APP_BW2_EVENT_TRAINER_NAME", _line(event.component_text("trainer_name"), func(text: String) -> void:
 				_apply(func() -> void: event.set_component_raw("trainer_name", TMapEvent.raw_string(text) if not text.is_empty() else ""))))
+			_field(grid, "APP_BW2_EVENT_TRAINER_CLASS", _line(event.component_text("trainer_class"), func(text: String) -> void:
+				_apply(func() -> void: event.set_component_raw("trainer_class", TMapEvent.raw_string(text.strip_edges().to_lower()) if not text.strip_edges().is_empty() else ""))))
 			_field(grid, "APP_BW2_EVENT_MONEY", _spin(0, 255, event.component_text("money_base", "4").to_int(), func(v: int) -> void:
 				_apply(func() -> void: event.set_component_raw("money_base", str(v) if v != 4 else ""))))
 			_field(grid, "APP_BW2_EVENT_SIGHT", _spin(0, 10, event.component_text("sight", "3").to_int(), func(v: int) -> void:

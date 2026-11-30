@@ -468,6 +468,7 @@ APP_SPECIES_ART_BEHAVIOR_AGGRESSIVE,Charges,Te persigue
 APP_SPECIES_ART_MAP_SLEEPS_YES,May sleep,Puede dormir
 APP_SPECIES_ART_MAP_SLEEPS_NO,Stays awake,Se queda despierto
 APP_BW2_EVENT_TRAINER_NAME,Name,Nombre
+APP_BW2_EVENT_TRAINER_CLASS,Class (youngster),Clase (youngster)
 APP_BW2_EVENT_MONEY,Base money,Dinero base
 APP_EDITOR_PLAY,Play the project,Jugar el proyecto
 APP_EDITOR_PLAY_STARTING,Starting the game…,Iniciando el juego…

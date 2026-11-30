@@ -6,6 +6,8 @@ extends Node2D
 
 @export_range(1, 3) var per_side: int = 1
 @export var hud: Control
+## The foe's trainer while a trainer battle opens (`TBattleTrainerSprite`); none: no trainer shows.
+@export var foe_trainer: TBattleTrainerSprite
 
 
 func slots() -> Array[TBattleSlot]:

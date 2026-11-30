@@ -43,6 +43,12 @@ const TERRAIN_CAVE: StringName = &"cave"
 ## Where the stats window of a level gained shows in the battle: against the right edge, on the
 ## message box, as B2W2's (BG3 tile (21, 37), 10x12).
 const LEVEL_WINDOW_AT: Vector2 = Vector2(448.0, 40.0)
+## The trainer of a trainer battle (`_trainer_intro`, `_trainer_leave`): the frame its colours come
+## back at and how long they take, and how long it takes to go and how far it moves.
+const TRAINER_UNSHADE_AT: float = 35.0
+const TRAINER_UNSHADE_FRAMES: float = 32.0
+const TRAINER_LEAVE_FRAMES: float = 20.0
+const TRAINER_LEAVE_SHIFT: Vector2 = Vector2(-8.0, -8.0)
 const SCREEN_ID: StringName = &"battle"
 const BAG_SCREEN: StringName = &"bag"
 const PARTY_SCREEN: StringName = &"party"
@@ -169,6 +175,14 @@ static func start_music(tree: SceneTree, music: AudioStream = null) -> void:
 	TMapMusic.play(tree, stream)
 
 
+## The field's music to give back after the battle when something else plays before it (a
+## trainer's eye music, which B2W2 pushes over the field's).
+static func keep_field_music(stream: AudioStream) -> void:
+	if not _music_started:
+		_field_music = stream
+		_music_started = true
+
+
 static func _loop(stream: AudioStream) -> void:
 	var ogg: AudioStreamOggVorbis = stream as AudioStreamOggVorbis
 	if ogg != null:
@@ -278,6 +292,76 @@ func run() -> void:
 	await _after_battle()
 
 
+func _foe_trainer() -> TBattleTrainerSprite:
+	var layout: TBattleLayout = scene.layout if scene != null else null
+	return layout.foe_trainer if layout != null else null
+
+
+## The trainer appears as B2W2's trainer battle opens (`BtlvScu` trainer sequence, effect 0x237;
+## a class without an imported sprite only says the line):
+## the message box goes, the trainer stands as a black shape while the camera goes from it to the
+## default framing, its colours come back (from frame 35, over 32), it plays its appearing
+## animation and "You are challenged by X!" shows; the battle goes on once that animation is over
+## (0x238) and the trainer stands.
+func _trainer_intro() -> void:
+	var trainer: TBattleTrainerSprite = _foe_trainer()
+	var presenter: TBattlePresenter = scene.presenter
+	var name: String = str(context.get("trainer_name", ""))
+	if trainer == null or not trainer.setup(TBw2TrainerClasses.front_sprite(str(context.get("trainer_class", "")))):
+		await _say(&"BW2_BATTLE_CHALLENGED", {"trainer": name})
+		return
+	trainer.speed = presenter.speed
+	trainer.visible = true
+	trainer.scale = Vector2.ONE
+	if presenter.speed <= 0.0:
+		trainer.modulate = Color.WHITE
+		trainer.play(TBattleTrainerSprite.STAND)
+		await _say(&"BW2_BATTLE_CHALLENGED", {"trainer": name})
+		return
+	trainer.modulate = Color.BLACK
+	if scene.camera != null:
+		scene.camera.play_effect("trainer_intro", scene.slot_for("p2a"))
+	await presenter.hide_ui(false)
+	await presenter.wait(TRAINER_UNSHADE_AT / 60.0)
+	var unshade: Tween = scene.create_tween()
+	unshade.set_speed_scale(presenter.speed)
+	unshade.tween_property(trainer, "modulate", Color.WHITE, TRAINER_UNSHADE_FRAMES / 60.0)
+	await unshade.finished
+	while scene.camera != null and scene.camera.is_busy():
+		await _tree.process_frame
+	var appearing: Array[bool] = [true]
+	trainer.sequence_finished.connect(func() -> void: appearing[0] = false, CONNECT_ONE_SHOT)
+	trainer.play(TBattleTrainerSprite.APPEAR)
+	presenter.show_ui()
+	await _say(&"BW2_BATTLE_CHALLENGED", {"trainer": name})
+	while appearing[0] and is_instance_valid(trainer):
+		await _tree.process_frame
+	trainer.play(TBattleTrainerSprite.STAND)
+
+
+## The trainer goes as its Pokémon comes out (effect 0x239): over 20 frames it shrinks to 0.8,
+## moves a little and fades, then it is gone.
+func _trainer_leave() -> void:
+	var trainer: TBattleTrainerSprite = _foe_trainer()
+	if trainer == null or not trainer.visible:
+		return
+	var presenter: TBattlePresenter = scene.presenter
+	if presenter.speed <= 0.0:
+		trainer.visible = false
+		return
+	var going: Tween = scene.create_tween()
+	going.set_speed_scale(presenter.speed)
+	going.set_parallel(true)
+	going.tween_property(trainer, "scale", Vector2(0.8, 0.8), TRAINER_LEAVE_FRAMES / 60.0)
+	going.tween_property(trainer, "position", trainer.position + TRAINER_LEAVE_SHIFT, TRAINER_LEAVE_FRAMES / 60.0)
+	going.tween_property(trainer, "modulate:a", 2.0 / 31.0, TRAINER_LEAVE_FRAMES / 60.0)
+	await going.finished
+	trainer.visible = false
+	trainer.position -= TRAINER_LEAVE_SHIFT
+	trainer.modulate = Color.WHITE
+	trainer.scale = Vector2.ONE
+
+
 ## A trainer's battle (`context.trainer`): the foes are its team, sent out one after another; no
 ## running and no Balls; 1.5 times the experience; the prize money after winning.
 func is_trainer() -> bool:
@@ -345,6 +429,8 @@ func _prepare_scene() -> void:
 	if is_trainer():
 		presenter.foe_name_key = &"BATTLE_FOE_NAME"
 		presenter.foe_appear_key = &""
+		presenter.foe_intro = _trainer_intro
+		presenter.foe_leave = _trainer_leave
 	presenter.exp_fraction_for = exp_fraction
 	if context.has("speed"):
 		presenter.speed = float(context["speed"])
@@ -455,10 +541,12 @@ func _play_exp(event: TBattleEvent) -> void:
 ## before the experience is given (`ServerControl_CheckExpGain`), so `_play_exp` calls it; any other
 ## win gets it when the battle is over.
 func _play_victory_music() -> void:
-	if _victory_played or victory_music == null:
+	if _victory_played or (victory_music == null and not context.has("victory_music")):
 		return
 	_victory_played = true
-	TMapMusic.play(_tree, victory_music)
+	var stream: AudioStream = context.get("victory_music", victory_music) as AudioStream
+	_loop(stream)
+	TMapMusic.play(_tree, stream)
 
 
 func _foes_standing() -> int:
@@ -994,7 +1082,7 @@ func _black_out() -> void:
 	var warped: bool = await _warp_to_heal_point()
 	if warped:
 		_music_before = null
-		if TMapMusic.current() == default_music or TMapMusic.current() == victory_music:
+		if TMapMusic.current() == default_music or TMapMusic.current() == victory_music or TMapMusic.current() == context.get("music"):
 			TMapMusic.stop()
 	await _leave(BLACKED_OUT, false)
 

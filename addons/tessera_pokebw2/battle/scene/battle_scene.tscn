@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/battle/scene/battle_trainer.tscn" id="41_trainer"]
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/scene/t_battle_scene.gd" id="1_t_battle_s"]
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/scene/t_battle_presenter.gd" id="2_t_battle_p"]
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/scene/t_battle_effects.gd" id="3_t_battle_e"]
@@ -135,10 +136,11 @@ position = Vector2(-320, 200)
 texture = SubResource("GradientTexture2D_4")
 centered = false
 
-[node name="Singles" type="Node2D" parent="Stage" node_paths=PackedStringArray("hud")]
+[node name="Singles" type="Node2D" parent="Stage" node_paths=PackedStringArray("hud", "foe_trainer")]
 script = ExtResource("4_t_battle_l")
 per_side = 1
 hud = NodePath("../../Ui/Hud/Singles")
+foe_trainer = NodePath("FoeTrainer")
 
 [node name="FarPlatform" type="Sprite2D" parent="Stage/Singles"]
 position = Vector2(432, 216)
@@ -147,6 +149,9 @@ texture = ExtResource("40_far_base")
 [node name="NearPlatform" type="Sprite2D" parent="Stage/Singles"]
 position = Vector2(189, 381)
 texture = ExtResource("39_near_base")
+
+[node name="FoeTrainer" parent="Stage/Singles" instance=ExtResource("41_trainer")]
+position = Vector2(432, 189)
 
 [node name="FarA" parent="Stage/Singles" node_paths=PackedStringArray("hp_box") instance=ExtResource("9_slot")]
 position = Vector2(432, 189)

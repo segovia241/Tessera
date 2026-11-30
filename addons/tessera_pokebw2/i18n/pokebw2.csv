@@ -602,6 +602,7 @@ BW2_WILD_MODE_CLASSIC,Classic,Clásico
 BW2_WILD_MODE_VISIBLE,Visible,Visibles
 BW2_WILD_MODE_MIXED,Mixed,Mixto
 BW2_BATTLE_BALL_TRAINER,The Trainer blocked your Poké Ball! Don't be a thief!,¡El Entrenador ha desviado la Poké Ball! ¡No seas ladrón!
+BW2_BATTLE_CHALLENGED,You are challenged by {trainer}!,¡{trainer} te desafía!
 BW2_BATTLE_TRAINER_DEFEATED,You defeated {trainer}!,¡Has derrotado a {trainer}!
 BW2_BATTLE_PRIZE_MONEY,{player} got ₽{money} for winning!,¡{player} ha ganado {money} ₽ por la victoria!
 BW2_EVOLUTION_START,What? {pokemon} is evolving!,¿Qué? ¡{pokemon} está evolucionando!

@@ -1,0 +1,2362 @@
+{
+ "ace_trainer_f": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_04",
+  "front": "ace_trainer_f",
+  "money": 15,
+  "name": "Ace Trainer",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "ace_trainer_m": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_04",
+  "front": "ace_trainer_m",
+  "money": 15,
+  "name": "Ace Trainer",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "alien": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "alien",
+  "money": 0,
+  "name": "Alien",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "artist": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_13",
+  "front": "artist",
+  "money": 12,
+  "name": "Artist",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "backers_f": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_10",
+  "front": "backers_f",
+  "money": 12,
+  "name": "Backers",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "backers_m": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_10",
+  "front": "backers_m",
+  "money": 12,
+  "name": "Backers",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "backpacker_f": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_11",
+  "front": "backpacker_f",
+  "money": 6,
+  "name": "Backpacker",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "backpacker_m": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_11",
+  "front": "backpacker_m",
+  "money": 6,
+  "name": "Backpacker",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "baker": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_12",
+  "front": "baker",
+  "money": 10,
+  "name": "Baker",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "battle_girl": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_08",
+  "front": "battle_girl",
+  "money": 8,
+  "name": "Battle Girl",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "beauty": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_dancer",
+  "front": "beauty",
+  "money": 14,
+  "name": "Beauty",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "biker": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_08",
+  "front": "biker",
+  "money": 8,
+  "name": "Biker",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "black_belt": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_08",
+  "front": "black_belt",
+  "money": 8,
+  "name": "Black Belt",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "blaine": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "blaine",
+  "money": 0,
+  "name": "Blaine",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "blue": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "blue",
+  "money": 0,
+  "name": "Blue",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "boss_trainer_abed": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "pkmn_breeder_m",
+  "money": 50,
+  "name": "Boss Trainer",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "boss_trainer_abigail": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_06",
+  "front": "pkmn_breeder_f",
+  "money": 50,
+  "name": "Boss Trainer",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "boss_trainer_benga": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_banjirou",
+  "eye_music": "eye_01",
+  "front": "boss_trainer_benga",
+  "money": 50,
+  "name": "Boss Trainer",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "boss_trainer_bess": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_06",
+  "front": "pkmn_breeder_f",
+  "money": 50,
+  "name": "Boss Trainer",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "boss_trainer_brent": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "pkmn_breeder_m",
+  "money": 50,
+  "name": "Boss Trainer",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "boss_trainer_carleigh": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_04",
+  "front": "pkmn_ranger_f",
+  "money": 50,
+  "name": "Boss Trainer",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "boss_trainer_carlen": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_04",
+  "front": "pkmn_ranger_m",
+  "money": 50,
+  "name": "Boss Trainer",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "boss_trainer_daneil": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_04",
+  "front": "pkmn_ranger_m",
+  "money": 50,
+  "name": "Boss Trainer",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "boss_trainer_danelle": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_04",
+  "front": "pkmn_ranger_f",
+  "money": 50,
+  "name": "Boss Trainer",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "boss_trainer_f_163": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_04",
+  "front": "veteran_f",
+  "money": 50,
+  "name": "Boss Trainer",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "boss_trainer_f_164": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_04",
+  "front": "veteran_f",
+  "money": 50,
+  "name": "Boss Trainer",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "boss_trainer_frederick": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_04",
+  "front": "ace_trainer_m",
+  "money": 50,
+  "name": "Boss Trainer",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "boss_trainer_freira": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_04",
+  "front": "ace_trainer_f",
+  "money": 50,
+  "name": "Boss Trainer",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "boss_trainer_gail": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_04",
+  "front": "ace_trainer_f",
+  "money": 50,
+  "name": "Boss Trainer",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "boss_trainer_gaius": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_04",
+  "front": "ace_trainer_m",
+  "money": 50,
+  "name": "Boss Trainer",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "boss_trainer_m_161": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_04",
+  "front": "veteran_m",
+  "money": 50,
+  "name": "Boss Trainer",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "boss_trainer_m_162": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_04",
+  "front": "veteran_m",
+  "money": 50,
+  "name": "Boss Trainer",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "brawly": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "brawly",
+  "money": 0,
+  "name": "Brawly",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "brock": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "brock",
+  "money": 0,
+  "name": "Brock",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "brycen": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "brycen",
+  "money": 0,
+  "name": "Brycen",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "brycen_jet": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "brycen_jet",
+  "money": 0,
+  "name": "Brycen Jet",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "bugsy": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "bugsy",
+  "money": 0,
+  "name": "Bugsy",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "byron": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "byron",
+  "money": 0,
+  "name": "Byron",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "candice": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "candice",
+  "money": 0,
+  "name": "Candice",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "champion": {
+  "back": "champion",
+  "battle_music": "vs_iris",
+  "eye_music": "eye_01",
+  "front": "champion",
+  "money": 50,
+  "name": "Champion",
+  "sex": "female",
+  "win_music": "win5"
+ },
+ "chuck": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "chuck",
+  "money": 0,
+  "name": "Chuck",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "clair": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "clair",
+  "money": 0,
+  "name": "Clair",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "clerk_f": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_06",
+  "front": "clerk_f",
+  "money": 10,
+  "name": "Clerk ⑮",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "clerk_m_66": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_12",
+  "front": "clerk_m_66",
+  "money": 10,
+  "name": "Clerk ⑭",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "clerk_m_67": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_12",
+  "front": "clerk_m_67",
+  "money": 20,
+  "name": "Clerk ⑭",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "cursed_gent": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "cursed_gent",
+  "money": 0,
+  "name": "Cursed Gent",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "cursed_kid": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "cursed_kid",
+  "money": 0,
+  "name": "Cursed Kid",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "cursed_man": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "cursed_man",
+  "money": 0,
+  "name": "Cursed Man",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "cyclist_f": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_07",
+  "front": "cyclist_f",
+  "money": 8,
+  "name": "Cyclist",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "cyclist_m": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_07",
+  "front": "cyclist_m",
+  "money": 8,
+  "name": "Cyclist",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "dancer": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_05",
+  "front": "dancer",
+  "money": 8,
+  "name": "Dancer",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "depot_agent": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_12",
+  "front": "depot_agent",
+  "money": 10,
+  "name": "Depot Agent",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "divine_maid": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "divine_maid",
+  "money": 0,
+  "name": "Divine Maid",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "doctor": {
+  "back": "doctor",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_12",
+  "front": "doctor",
+  "money": 15,
+  "name": "Doctor",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "elite_four_caitlin": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_shitenno",
+  "eye_music": "eye_01",
+  "front": "elite_four_caitlin",
+  "money": 30,
+  "name": "Elite Four",
+  "sex": "female",
+  "win_music": "win3"
+ },
+ "elite_four_grimsley": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_shitenno",
+  "eye_music": "eye_01",
+  "front": "elite_four_grimsley",
+  "money": 30,
+  "name": "Elite Four",
+  "sex": "male",
+  "win_music": "win3"
+ },
+ "elite_four_marshal": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_shitenno",
+  "eye_music": "eye_01",
+  "front": "elite_four_marshal",
+  "money": 30,
+  "name": "Elite Four",
+  "sex": "male",
+  "win_music": "win3"
+ },
+ "elite_four_shauntal": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_shitenno",
+  "eye_music": "eye_01",
+  "front": "elite_four_shauntal",
+  "money": 30,
+  "name": "Elite Four",
+  "sex": "female",
+  "win_music": "win3"
+ },
+ "erika": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "erika",
+  "money": 0,
+  "name": "Erika",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "falkner": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "falkner",
+  "money": 0,
+  "name": "Falkner",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "fantina": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "fantina",
+  "money": 0,
+  "name": "Fantina",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "fisherman": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_11",
+  "front": "fisherman",
+  "money": 8,
+  "name": "Fisherman",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "flannery": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "flannery",
+  "money": 0,
+  "name": "Flannery",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "future_being": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "future_being",
+  "money": 0,
+  "name": "Future Being",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "game_freak_morimoto": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_04",
+  "front": "veteran_m",
+  "money": 20,
+  "name": "GAME FREAK",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "game_freak_nishino": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "hiker",
+  "money": 20,
+  "name": "GAME FREAK",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "gardenia": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "gardenia",
+  "money": 0,
+  "name": "Gardenia",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "gentleman": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_13",
+  "front": "gentleman",
+  "money": 50,
+  "name": "Gentleman",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "giovanni": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "giovanni",
+  "money": 0,
+  "name": "Giovanni",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "girl": {
+  "back": "girl",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "girl",
+  "money": 0,
+  "name": "Girl",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "girl_in_suit_224": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "girl_in_suit_224",
+  "money": 0,
+  "name": "Girl in Suit",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "girl_in_suit_226": {
+  "back": "girl_in_suit",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "girl_in_suit_226",
+  "money": 0,
+  "name": "Girl in Suit",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "guitarist": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_05",
+  "front": "guitarist",
+  "money": 8,
+  "name": "Guitarist",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "guy": {
+  "back": "guy",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "guy",
+  "money": 0,
+  "name": "Guy",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "guy_in_suit_223": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "guy_in_suit_223",
+  "money": 0,
+  "name": "Guy in Suit",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "guy_in_suit_225": {
+  "back": "guy_in_suit",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "guy_in_suit_225",
+  "money": 0,
+  "name": "Guy in Suit",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "harlequin_233": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_clown",
+  "front": "harlequin",
+  "money": 8,
+  "name": "Harlequin",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "harlequin_32": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_10",
+  "front": "harlequin",
+  "money": 8,
+  "name": "Harlequin",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "hero": {
+  "back": "hero",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "hero",
+  "money": 0,
+  "name": "Hero",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "heroine": {
+  "back": "heroine",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "heroine",
+  "money": 0,
+  "name": "Heroine",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "hiker": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_11",
+  "front": "hiker",
+  "money": 8,
+  "name": "Hiker",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "hooligans": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_05",
+  "front": "hooligans",
+  "money": 16,
+  "name": "Hooligans",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "hoopster": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_11",
+  "front": "hoopster",
+  "money": 25,
+  "name": "Hoopster",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "infielder": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_11",
+  "front": "infielder",
+  "money": 25,
+  "name": "Infielder",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "janine": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "janine",
+  "money": 0,
+  "name": "Janine",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "janitor": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_12",
+  "front": "janitor",
+  "money": 10,
+  "name": "Janitor",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "jasmine": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "jasmine",
+  "money": 0,
+  "name": "Jasmine",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "juan": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "juan",
+  "money": 0,
+  "name": "Juan",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "lady": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_02",
+  "front": "lady",
+  "money": 40,
+  "name": "Lady",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "lance": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "lance",
+  "money": 0,
+  "name": "Lance",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "lass": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_02",
+  "front": "lass",
+  "money": 4,
+  "name": "Lass",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "leader_burgh": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_gymleader",
+  "eye_music": "eye_01",
+  "front": "leader_burgh",
+  "money": 30,
+  "name": "Leader",
+  "sex": "male",
+  "win_music": "win3"
+ },
+ "leader_cheren": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_gymleader",
+  "eye_music": "eye_01",
+  "front": "leader_cheren",
+  "money": 30,
+  "name": "Leader",
+  "sex": "male",
+  "win_music": "win3"
+ },
+ "leader_clay": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_gymleader",
+  "eye_music": "eye_01",
+  "front": "leader_clay",
+  "money": 30,
+  "name": "Leader",
+  "sex": "male",
+  "win_music": "win3"
+ },
+ "leader_drayden": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_gymleader",
+  "eye_music": "eye_01",
+  "front": "leader_drayden",
+  "money": 30,
+  "name": "Leader",
+  "sex": "male",
+  "win_music": "win3"
+ },
+ "leader_elesa": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_gymleader",
+  "eye_music": "eye_01",
+  "front": "leader_elesa",
+  "money": 30,
+  "name": "Leader",
+  "sex": "female",
+  "win_music": "win3"
+ },
+ "leader_marlon": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_gymleader",
+  "eye_music": "eye_01",
+  "front": "leader_marlon",
+  "money": 30,
+  "name": "Leader",
+  "sex": "male",
+  "win_music": "win3"
+ },
+ "leader_roxie": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_gymleader",
+  "eye_music": "eye_01",
+  "front": "leader_roxie",
+  "money": 30,
+  "name": "Leader",
+  "sex": "female",
+  "win_music": "win3"
+ },
+ "leader_skyla": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_gymleader",
+  "eye_music": "eye_01",
+  "front": "leader_skyla",
+  "money": 30,
+  "name": "Leader",
+  "sex": "female",
+  "win_music": "win3"
+ },
+ "lenora": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "lenora",
+  "money": 0,
+  "name": "Lenora",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "linebacker": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_11",
+  "front": "linebacker",
+  "money": 25,
+  "name": "Linebacker",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "liza": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "liza",
+  "money": 0,
+  "name": "Liza",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "lt_surge": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "lt_surge",
+  "money": 0,
+  "name": "Lt. Surge",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "maid": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_13",
+  "front": "maid",
+  "money": 10,
+  "name": "Maid",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "masked_man": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "masked_man",
+  "money": 0,
+  "name": "Masked Man",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "maylene": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "maylene",
+  "money": 0,
+  "name": "Maylene",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "mechacombo": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "mechacombo",
+  "money": 0,
+  "name": "Mechacombo",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "misty": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "misty",
+  "money": 0,
+  "name": "Misty",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "morty": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "morty",
+  "money": 0,
+  "name": "Morty",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "motorcyclist": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_08",
+  "front": "biker",
+  "money": 8,
+  "name": "Motorcyclist",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "musician": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_10",
+  "front": "musician",
+  "money": 8,
+  "name": "Musician",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "ninja_f": {
+  "back": "ninja_f",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "ninja_f",
+  "money": 0,
+  "name": "Ninja",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "ninja_m": {
+  "back": "ninja_m",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "ninja_m",
+  "money": 0,
+  "name": "Ninja",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "no_data_f_21": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "no_data_f_21",
+  "money": 0,
+  "name": "no data",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "no_data_f_23": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "no_data_f_23",
+  "money": 0,
+  "name": "no data",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "no_data_f_55": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "no_data_f_55",
+  "money": 0,
+  "name": "no data",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "no_data_f_77": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "no_data_f_77",
+  "money": 0,
+  "name": "no data",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "no_data_f_94": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "veteran_f",
+  "money": 0,
+  "name": "no data",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "no_data_f_95": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "socialite",
+  "money": 0,
+  "name": "no data",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "no_data_f_98": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "lady",
+  "money": 0,
+  "name": "no data",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "no_data_m_103": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "no_data_m_103",
+  "money": 0,
+  "name": "no data",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "no_data_m_156": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "subway_boss_ingo",
+  "money": 0,
+  "name": "no data",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "no_data_m_166": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "subway_boss_emmet",
+  "money": 0,
+  "name": "no data",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "no_data_m_20": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "no_data_m_20",
+  "money": 0,
+  "name": "no data",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "no_data_m_22": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "no_data_m_22",
+  "money": 0,
+  "name": "no data",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "no_data_m_231": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_12",
+  "front": "pilot",
+  "money": 15,
+  "name": "no data",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "no_data_m_37": {
+  "back": "no_data_m",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "no_data_m_37",
+  "money": 0,
+  "name": "no data",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "no_data_m_39": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "no_data_m_39",
+  "money": 0,
+  "name": "no data",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "no_data_m_47": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "pkmn_trainer_n",
+  "money": 0,
+  "name": "no data",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "no_data_m_56": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "no_data_m_56",
+  "money": 0,
+  "name": "no data",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "no_data_m_82": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "no_data_m_82",
+  "money": 0,
+  "name": "no data",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "no_data_m_93": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "school_kid_m",
+  "money": 0,
+  "name": "no data",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "no_data_m_96": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "gentleman",
+  "money": 0,
+  "name": "no data",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "no_data_m_99": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "rich_boy",
+  "money": 0,
+  "name": "no data",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "norman": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "norman",
+  "money": 0,
+  "name": "Norman",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "nurse": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_12",
+  "front": "nurse",
+  "money": 10,
+  "name": "Nurse",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "nursery_aide": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_06",
+  "front": "nursery_aide",
+  "money": 10,
+  "name": "Nursery Aide",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "old_statue": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "old_statue",
+  "money": 0,
+  "name": "Old Statue",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "parasol_lady": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_06",
+  "front": "parasol_lady",
+  "money": 8,
+  "name": "Parasol Lady",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "pilot": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_12",
+  "front": "pilot",
+  "money": 15,
+  "name": "Pilot",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "pkmn_breeder_f": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_06",
+  "front": "pkmn_breeder_f",
+  "money": 8,
+  "name": "PKMN Breeder",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "pkmn_breeder_m": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "pkmn_breeder_m",
+  "money": 8,
+  "name": "PKMN Breeder",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "pkmn_ranger_f": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_04",
+  "front": "pkmn_ranger_f",
+  "money": 15,
+  "name": "PKMN Ranger",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "pkmn_ranger_m": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_04",
+  "front": "pkmn_ranger_m",
+  "money": 15,
+  "name": "PKMN Ranger",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "pkmn_trainer_alder": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "pkmn_trainer_alder",
+  "money": 50,
+  "name": "PKMN Trainer",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "pkmn_trainer_bianca": {
+  "back": "pkmn_trainer_bianca",
+  "battle_music": "vs_rival",
+  "eye_music": "eye_01",
+  "front": "pkmn_trainer_bianca",
+  "money": 30,
+  "name": "PKMN Trainer",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "pkmn_trainer_cheren": {
+  "back": "pkmn_trainer_cheren",
+  "battle_music": "vs_rival",
+  "eye_music": "eye_01",
+  "front": "leader_cheren",
+  "money": 30,
+  "name": "PKMN Trainer",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "pkmn_trainer_chili": {
+  "back": "pkmn_trainer_chili",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "pkmn_trainer_chili",
+  "money": 30,
+  "name": "PKMN Trainer",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "pkmn_trainer_cilan": {
+  "back": "pkmn_trainer_cilan",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "pkmn_trainer_cilan",
+  "money": 30,
+  "name": "PKMN Trainer",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "pkmn_trainer_colress_195": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "team_plasma_colress",
+  "money": 25,
+  "name": "PKMN Trainer",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "pkmn_trainer_colress_235": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_achroma",
+  "eye_music": "eye_01",
+  "front": "team_plasma_colress",
+  "money": 50,
+  "name": "PKMN Trainer",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "pkmn_trainer_cress": {
+  "back": "pkmn_trainer_cress",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "pkmn_trainer_cress",
+  "money": 30,
+  "name": "PKMN Trainer",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "pkmn_trainer_cynthia": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_shirona",
+  "eye_music": "eye_01",
+  "front": "pkmn_trainer_cynthia",
+  "money": 50,
+  "name": "PKMN Trainer",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "pkmn_trainer_f_107": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_08",
+  "front": "psychic_f",
+  "money": 0,
+  "name": "PKMN Trainer",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "pkmn_trainer_f_109": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_04",
+  "front": "veteran_f",
+  "money": 0,
+  "name": "PKMN Trainer",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "pkmn_trainer_f_111": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_04",
+  "front": "ace_trainer_f",
+  "money": 0,
+  "name": "PKMN Trainer",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "pkmn_trainer_f_181": {
+  "back": "pkmn_trainer_f_181",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "pkmn_trainer_f_181",
+  "money": 0,
+  "name": "PKMN Trainer",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "pkmn_trainer_f_183": {
+  "back": "pkmn_trainer_f_183",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "pkmn_trainer_f_183",
+  "money": 0,
+  "name": "PKMN Trainer",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "pkmn_trainer_f_185": {
+  "back": "pkmn_trainer_f_185",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "pkmn_trainer_f_185",
+  "money": 0,
+  "name": "PKMN Trainer",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "pkmn_trainer_f_198": {
+  "back": "champion",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "champion",
+  "money": 0,
+  "name": "PKMN Trainer",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "pkmn_trainer_f_229": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_08",
+  "front": "battle_girl",
+  "money": 0,
+  "name": "PKMN Trainer",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "pkmn_trainer_f_230": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_09",
+  "front": "scientist_f_46",
+  "money": 0,
+  "name": "PKMN Trainer",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "pkmn_trainer_m_104": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_09",
+  "front": "scientist_m_52",
+  "money": 0,
+  "name": "PKMN Trainer",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "pkmn_trainer_m_105": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_11",
+  "front": "hiker",
+  "money": 0,
+  "name": "PKMN Trainer",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "pkmn_trainer_m_106": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_08",
+  "front": "psychic_m",
+  "money": 0,
+  "name": "PKMN Trainer",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "pkmn_trainer_m_108": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_04",
+  "front": "veteran_m",
+  "money": 0,
+  "name": "PKMN Trainer",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "pkmn_trainer_m_110": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_04",
+  "front": "ace_trainer_m",
+  "money": 0,
+  "name": "PKMN Trainer",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "pkmn_trainer_m_180": {
+  "back": "pkmn_trainer_m_180",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "pkmn_trainer_m_180",
+  "money": 0,
+  "name": "PKMN Trainer",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "pkmn_trainer_m_182": {
+  "back": "pkmn_trainer_m_182",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "pkmn_trainer_m_182",
+  "money": 0,
+  "name": "PKMN Trainer",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "pkmn_trainer_m_184": {
+  "back": "pkmn_trainer_m_184",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "pkmn_trainer_m_184",
+  "money": 0,
+  "name": "PKMN Trainer",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "pkmn_trainer_m_228": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_08",
+  "front": "black_belt",
+  "money": 0,
+  "name": "PKMN Trainer",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "pkmn_trainer_n": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_swan_n",
+  "eye_music": "eye_01",
+  "front": "pkmn_trainer_n",
+  "money": 50,
+  "name": "PKMN Trainer",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "pkmn_trainer_nate": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "pkmn_trainer_nate",
+  "money": 50,
+  "name": "PKMN Trainer",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "pkmn_trainer_rival": {
+  "back": "pkmn_trainer_rival",
+  "battle_music": "vs_hue",
+  "eye_music": "eye_01",
+  "front": "pkmn_trainer_rival",
+  "money": 25,
+  "name": "PKMN Trainer",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "pkmn_trainer_rood": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "pkmn_trainer_rood",
+  "money": 25,
+  "name": "PKMN Trainer",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "pkmn_trainer_rosa": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "pkmn_trainer_rosa",
+  "money": 50,
+  "name": "PKMN Trainer",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "plush_toy": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "plush_toy",
+  "money": 0,
+  "name": "Plush Toy",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "pokefan_f": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_10",
+  "front": "pokefan_f",
+  "money": 16,
+  "name": "Pokéfan",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "pokefan_m": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_10",
+  "front": "pokefan_m",
+  "money": 16,
+  "name": "Pokéfan",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "policeman": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_12",
+  "front": "policeman",
+  "money": 10,
+  "name": "Policeman",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "preschooler_f": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_03",
+  "front": "preschooler_f",
+  "money": 1,
+  "name": "Preschooler",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "preschooler_m": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_03",
+  "front": "preschooler_m",
+  "money": 1,
+  "name": "Preschooler",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "prince": {
+  "back": "prince",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "prince",
+  "money": 0,
+  "name": "Prince",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "princess": {
+  "back": "princess",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "princess",
+  "money": 0,
+  "name": "Princess",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "pryce": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "pryce",
+  "money": 0,
+  "name": "Pryce",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "psychic_f": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_08",
+  "front": "psychic_f",
+  "money": 8,
+  "name": "Psychic",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "psychic_m": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_08",
+  "front": "psychic_m",
+  "money": 8,
+  "name": "Psychic",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "red": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "red",
+  "money": 0,
+  "name": "Red",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "red_fog": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "red_fog",
+  "money": 0,
+  "name": "Red Fog",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "rich_boy": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "rich_boy",
+  "money": 40,
+  "name": "Rich Boy",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "roark": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "roark",
+  "money": 0,
+  "name": "Roark",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "roughneck": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_05",
+  "front": "roughneck",
+  "money": 6,
+  "name": "Roughneck",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "roxanne": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "roxanne",
+  "money": 0,
+  "name": "Roxanne",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "sabrina": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "sabrina",
+  "money": 0,
+  "name": "Sabrina",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "school_kid_f": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_02",
+  "front": "school_kid_f",
+  "money": 5,
+  "name": "School Kid",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "school_kid_m": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "school_kid_m",
+  "money": 5,
+  "name": "School Kid",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "scientist_f_206": {
+  "back": "scientist_f",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "scientist_f_206",
+  "money": 0,
+  "name": "Scientist",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "scientist_f_46": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_09",
+  "front": "scientist_f_46",
+  "money": 12,
+  "name": "Scientist",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "scientist_m_205": {
+  "back": "scientist_m",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "scientist_m_205",
+  "money": 0,
+  "name": "Scientist",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "scientist_m_52": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_09",
+  "front": "scientist_m_52",
+  "money": 12,
+  "name": "Scientist",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "smasher": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_11",
+  "front": "smasher",
+  "money": 25,
+  "name": "Smasher",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "socialite": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_13",
+  "front": "socialite",
+  "money": 50,
+  "name": "Socialite",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "steven": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "steven",
+  "money": 0,
+  "name": "Steven",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "striker": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_11",
+  "front": "striker",
+  "money": 25,
+  "name": "Striker",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "subway_boss_102": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "subway_boss_emmet",
+  "money": 0,
+  "name": "Subway Boss",
+  "sex": "male",
+  "win_music": "win5"
+ },
+ "subway_boss_88": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "subway_boss_ingo",
+  "money": 0,
+  "name": "Subway Boss",
+  "sex": "male",
+  "win_music": "win5"
+ },
+ "subway_boss_emmet": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "subway_boss_emmet",
+  "money": 25,
+  "name": "Subway Boss",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "subway_boss_ingo": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "subway_boss_ingo",
+  "money": 25,
+  "name": "Subway Boss",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "swimmer_f": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_06",
+  "front": "swimmer_f",
+  "money": 4,
+  "name": "Swimmer ⑮",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "swimmer_m": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_07",
+  "front": "swimmer_m",
+  "money": 4,
+  "name": "Swimmer ⑭",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "tate": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "tate",
+  "money": 0,
+  "name": "Tate",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "team_plasma": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "pkmn_trainer_n",
+  "money": 0,
+  "name": "Team Plasma",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "team_plasma_colress": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_achroma",
+  "eye_music": "eye_01",
+  "front": "team_plasma_colress",
+  "money": 50,
+  "name": "Team Plasma",
+  "sex": "male",
+  "win_music": "win4"
+ },
+ "team_plasma_ghetsis": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_new_g_cis",
+  "eye_music": "eye_01",
+  "front": "team_plasma_ghetsis",
+  "money": 45,
+  "name": "Team Plasma",
+  "sex": "male",
+  "win_music": "win4"
+ },
+ "team_plasma_grunt_f": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_neo_plasma",
+  "eye_music": "eye_neo_plasma",
+  "front": "team_plasma_grunt_f",
+  "money": 10,
+  "name": "Team Plasma",
+  "sex": "female",
+  "win_music": "win6"
+ },
+ "team_plasma_grunt_m": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_neo_plasma",
+  "eye_music": "eye_neo_plasma",
+  "front": "team_plasma_grunt_m",
+  "money": 10,
+  "name": "Team Plasma",
+  "sex": "male",
+  "win_music": "win6"
+ },
+ "team_plasma_shadow": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_neo_plasma",
+  "eye_music": "eye_01",
+  "front": "team_plasma_shadow",
+  "money": 45,
+  "name": "Team Plasma",
+  "sex": "male",
+  "win_music": "win6"
+ },
+ "team_plasma_zinzolin": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_elite_plasma",
+  "eye_music": "eye_01",
+  "front": "team_plasma_zinzolin",
+  "money": 45,
+  "name": "Team Plasma",
+  "sex": "male",
+  "win_music": "win6"
+ },
+ "twins": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_03",
+  "front": "twins",
+  "money": 4,
+  "name": "Twins",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "udf_trooper_f": {
+  "back": "udf_trooper_f",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "udf_trooper_f",
+  "money": 0,
+  "name": "UDF Trooper",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "udf_trooper_m": {
+  "back": "udf_trooper_m",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "udf_trooper_m",
+  "money": 0,
+  "name": "UDF Trooper",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "ufo": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "ufo",
+  "money": 0,
+  "name": "UFO",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "veteran_f": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_04",
+  "front": "veteran_f",
+  "money": 20,
+  "name": "Veteran",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "veteran_m": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_04",
+  "front": "veteran_m",
+  "money": 20,
+  "name": "Veteran",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "volkner": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "volkner",
+  "money": 0,
+  "name": "Volkner",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "waiter": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_12",
+  "front": "waiter",
+  "money": 10,
+  "name": "Waiter",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "waitress": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_12",
+  "front": "waitress",
+  "money": 10,
+  "name": "Waitress",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "wake": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "wake",
+  "money": 0,
+  "name": "Wake",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "wallace": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "wallace",
+  "money": 0,
+  "name": "Wallace",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "wattson": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "wattson",
+  "money": 0,
+  "name": "Wattson",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "whitney": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "whitney",
+  "money": 0,
+  "name": "Whitney",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "winona": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "winona",
+  "money": 0,
+  "name": "Winona",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "witch": {
+  "back": "pkmn_trainer_nate",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "witch",
+  "money": 0,
+  "name": "Witch",
+  "sex": "female",
+  "win_music": "win2"
+ },
+ "worker_26": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_12",
+  "front": "worker_26",
+  "money": 10,
+  "name": "Worker",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "worker_44": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_12",
+  "front": "worker_44",
+  "money": 10,
+  "name": "Worker",
+  "sex": "male",
+  "win_music": "win2"
+ },
+ "youngster": {
+  "back": "pkmn_trainer_rosa",
+  "battle_music": "vs_trainer",
+  "eye_music": "eye_01",
+  "front": "youngster",
+  "money": 4,
+  "name": "Youngster",
+  "sex": "male",
+  "win_music": "win2"
+ }
+}

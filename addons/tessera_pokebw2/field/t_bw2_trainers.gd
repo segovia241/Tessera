@@ -13,6 +13,10 @@ extends RefCounted
 ## blacks out. Beaten: it only says its defeat text (DEFEAT, else its own).
 
 const FILE: String = "res://data/trainers.json"
+## Frames between the "!" bubble going and the first step, and between the last step and the player
+## turning (`EventTrainerEyeSub_Wait30F`, `EventTrainerEyeSub_Wait8F`).
+const AFTER_BUBBLE_FRAMES: int = 30
+const BEFORE_TURN_FRAMES: int = 8
 const THIS: String = "THIS"
 
 static var _watching: Array[TBw2FieldEvent] = []
@@ -44,8 +48,8 @@ static func find_for_test(map: TesseraMap, actor: TesseraActor) -> Dictionary:
 
 
 ## Sight: after each step of the local player, a trainer not yet beaten that sees them straight
-## ahead (up to its `sight` cells, nothing in between) runs its `Spotted` script: "!", it walks up to
-## the player (`trainerapproach`) and its battle begins.
+## ahead (up to its `sight` cells, nothing in between) runs its `Spotted` script: its eye music, "!",
+## it walks up to the player (`trainerapproach`), says its intro and its battle begins.
 static func watch(data: TBw2FieldEvent) -> void:
 	var map: TesseraMap = _map_of(data)
 	if map == null or map.world == null or not is_instance_valid(data):
@@ -102,25 +106,62 @@ static func sees(world: TWorld, trainer: TActor, cell: Vector2i, sight: int) -> 
 	return true
 
 
-## `trainerapproach`: "!" over the character the script runs for, then it walks up to the player;
-## both face each other.
+## `trainerapproach`: a trainer that spotted the player comes to battle, as B2W2's trainer eye event
+## (`event_trainer_eye.c`, after the class's eye music starts, `TrainerBGMPlayPush`): the "!" bubble
+## over it (`TBw2EmotionBubble`), 30 frames, then it walks up one cell at a time until it stands
+## next to the player, 8 frames, and the player turns to it.
 static func approach_command(ctx: TScriptContext, _a: PackedStringArray) -> Variant:
 	var trainer: TesseraActor = ctx.target
 	var player: TesseraPlayer = ctx.player()
 	if trainer == null or player == null or ctx.map == null:
 		return null
-	var balloon: TBw2WildEmote = TBw2WildEmote.show_balloon(trainer, TBw2WildEmote.EXCLAIM)
+	play_eye_music(ctx.map.get_tree(), from_actor(trainer, ctx.map))
+	var bubble: TBw2EmotionBubble = TBw2EmotionBubble.show_over(trainer, TBw2EmotionBubble.Kind.EXCLAMATION)
 	var world: TWorld = ctx.map.world
+	var wait: Array[int] = [-1]
+	var step: Array[int] = [0]
 	return func() -> bool:
-		if is_instance_valid(balloon) or trainer.actor.is_moving():
+		if is_instance_valid(bubble) or trainer.actor.is_moving():
 			return false
-		var offset: Vector2i = player.actor.cell - trainer.actor.cell
-		if absi(offset.x) + absi(offset.y) <= 1:
-			world.face(player.actor, TDir.opposite(trainer.actor.facing))
-			return true
-		if world.try_step(trainer.actor, trainer.actor.facing, TMotion.WALK) != TCollision.NONE:
-			return true
+		match step[0]:
+			0:
+				if _waited(wait, AFTER_BUBBLE_FRAMES):
+					step[0] = 1
+				return false
+			1:
+				var offset: Vector2i = player.actor.cell - trainer.actor.cell
+				if absi(offset.x) + absi(offset.y) > 1 and world.try_step(trainer.actor, trainer.actor.facing, TMotion.WALK) == TCollision.NONE:
+					return false
+				step[0] = 2
+				return false
+			2:
+				if not _waited(wait, BEFORE_TURN_FRAMES):
+					return false
+				world.face(player.actor, TDir.opposite(trainer.actor.facing))
+				return true
+		return true
+
+
+## Counts frames in `wait` (-1 when not counting); true once `frames` went by, ready for the next.
+static func _waited(wait: Array[int], frames: int) -> bool:
+	wait[0] += 1
+	if wait[0] < frames:
 		return false
+	wait[0] = -1
+	return true
+
+
+## Plays the eye music of the trainer's class (`TBw2TrainerClasses`), keeping the field's music to
+## give back after the battle, as B2W2 pushes it (`TrainerBGMPlayPush`).
+static func play_eye_music(tree: SceneTree, trainer: Dictionary) -> void:
+	var music: AudioStream = TBw2TrainerClasses.eye_music(str(trainer.get("class", "")))
+	if music == null or tree == null:
+		return
+	TBw2WildBattle.keep_field_music(TMapMusic.current())
+	var ogg: AudioStreamOggVorbis = music as AudioStreamOggVorbis
+	if ogg != null:
+		ogg.loop = true
+	TMapMusic.play(tree, music)
 
 
 static func _map_of(node: Node) -> TesseraMap:
@@ -140,7 +181,7 @@ static func from_actor(actor: TesseraActor, map: TesseraMap) -> Dictionary:
 	var map_name: String = map.scene_file_path.get_file().get_basename() if map != null else ""
 	var name: String = data.trainer_name if not data.trainer_name.is_empty() else str(actor.name)
 	return {"key": "%s:%s" % [map_name, actor.name], "name": name, "party": team_of(data.party),
-		"intro": data.intro_text, "defeat": data.defeat_text, "money": data.money_base}
+		"intro": data.intro_text, "defeat": data.defeat_text, "money": data.money_base, "class": data.trainer_class}
 
 
 ## A trainer of `FILE`.
@@ -155,7 +196,8 @@ static func from_file(id: String) -> Dictionary:
 	for item: Variant in entry.get("party", []):
 		party.append(str(item))
 	return {"key": id, "name": str(entry.get("name", id)), "party": team_of(party), "intro": str(entry.get("intro", "")),
-		"defeat": str(entry.get("defeat", "")), "money": int(entry.get("money", TBw2WildBattle.DEFAULT_MONEY_BASE))}
+		"defeat": str(entry.get("defeat", "")), "money": int(entry.get("money", TBw2WildBattle.DEFAULT_MONEY_BASE)),
+		"class": str(entry.get("class", ""))}
 
 
 ## Pokémon from "Species level" entries (unknown species are left out).
@@ -204,6 +246,8 @@ static func _battle(ctx: TScriptContext, a: PackedStringArray, with_intro: bool)
 			TScript.set_trainer_defeated(str(trainer["key"]), true)
 			TScript.set_var(TScript.RESULT, 1)
 		return true
+	if ctx.map != null:
+		play_eye_music(ctx.map.get_tree(), trainer)
 	if with_intro and not intro.is_empty() and TScriptCommands.show_message(ctx, intro, false) != null:
 		return TScriptCommands.then(TScriptCommands.then(TScriptCommands.wait_closed(), begin), finish)
 	return TScriptCommands.then(begin, finish)
@@ -224,6 +268,12 @@ static func _start(ctx: TScriptContext, trainer: Dictionary, defeat: String) -> 
 	context["defeat_text"] = defeat
 	context["money_base"] = int(trainer.get("money", TBw2WildBattle.DEFAULT_MONEY_BASE))
 	context["can_run"] = false
+	var trainer_class: String = str(trainer.get("class", ""))
+	context["trainer_class"] = trainer_class
+	if TBw2TrainerClasses.battle_music(trainer_class) != null:
+		context["music"] = TBw2TrainerClasses.battle_music(trainer_class)
+	if TBw2TrainerClasses.victory_music(trainer_class) != null:
+		context["victory_music"] = TBw2TrainerClasses.victory_music(trainer_class)
 	TBw2WildBattle.last_outcome = &""
 	TBw2Encounters.play(ctx.map, player, party, context, TBw2EncounterTransition.Effect.CAVE)
 

@@ -21,6 +21,9 @@ enum Kind { ITEM, HIDDEN_ITEM, BERRY_TREE, STATIC, TRAINER }
 @export var party: PackedStringArray = PackedStringArray()
 ## A trainer's name as the game shows it ("Youngster Joey"); empty: the character's node name.
 @export var trainer_name: String = ""
+## A trainer's Black 2 / White 2 class (`TBw2TrainerClasses`, "youngster", "lass"): the music
+## that plays when it spots the player, its battle and victory music and its sprite in the battle.
+@export var trainer_class: String = ""
 ## A trainer's class base money: the prize is 4 × its last Pokémon's level × this.
 @export_range(0, 255) var money_base: int = 4
 ## How many cells a trainer sees ahead.
