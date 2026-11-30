@@ -61,9 +61,12 @@ static func find_for_test(map: TesseraMap, actor: TesseraActor) -> Dictionary:
 	return from_actor(actor, map)
 
 
-## Sight: after each step of the local player, a trainer not yet beaten that sees them straight
-## ahead (up to its `sight` cells, nothing in between) runs its `Spotted` script: its eye music, "!",
-## it walks up to the player (`trainerapproach`), says its intro and its battle begins.
+## Sight: after each step of the local player, and when a trainer turns while the player stands
+## still, a trainer not yet beaten that sees them straight ahead (up to its `sight` cells, nothing in
+## between) runs its `Spotted` script: its eye music, "!", it walks up to the player
+## (`trainerapproach`), says its intro and its battle begins. B2W2 checks every frame the player is
+## free (`EventTrainerEye_CheckAll` in `FieldEventProvider_Grid_CheckForEvent`, before and apart
+## from the step checks), so a trainer looking around spots a player who waits in its line.
 static func watch(data: TBw2FieldEvent) -> void:
 	var map: TesseraMap = _map_of(data)
 	if map == null or map.world == null or not is_instance_valid(data):
@@ -73,6 +76,19 @@ static func watch(data: TBw2FieldEvent) -> void:
 	var on_step: Callable = _on_step.bind(map)
 	if not map.world.step_finished.is_connected(on_step):
 		map.world.step_finished.connect(on_step)
+	var on_turn: Callable = _on_turn.bind(map)
+	if not map.world.turned.is_connected(on_turn):
+		map.world.turned.connect(on_turn)
+
+
+## A watching trainer turned: it may face a player who stands still in its line.
+static func _on_turn(actor: TActor, _dir: int, map: TesseraMap) -> void:
+	if not is_instance_valid(map) or actor.is_player:
+		return
+	var player: TesseraPlayer = TBw2Encounters.local_player(map)
+	if player == null or player.actor == null or player.actor.is_moving():
+		return
+	_on_step(player.actor, map)
 
 
 static func _on_step(actor: TActor, map: TesseraMap) -> void:
@@ -84,11 +100,18 @@ static func _on_step(actor: TActor, map: TesseraMap) -> void:
 	var scripts: TesseraMapScripts = TesseraMapScripts.of(map)
 	if scripts == null or scripts.is_running() or player.player_controller.is_locked():
 		return
+	_prune()
 	for data: TBw2FieldEvent in _watching.duplicate():
-		if not is_instance_valid(data):
-			_watching.erase(data)
-		elif _map_of(data) == map and _spots(data, map, actor):
+		if _map_of(data) == map and _spots(data, map, actor):
 			return
+
+
+## Drops the trainers of maps already freed (a warp, even to the same map, frees the old map's
+## characters): a typed loop over them would fail.
+static func _prune() -> void:
+	for i: int in range(_watching.size() - 1, -1, -1):
+		if not is_instance_valid(_watching[i]):
+			_watching.remove_at(i)
 
 
 ## Runs the trainer's `Spotted` script when it sees the player. True when it did. As B2W2's
@@ -444,14 +467,14 @@ static func _start(ctx: TScriptContext, trainer: Dictionary, defeat: String, par
 	var behavior: int = ctx.map.grid.behavior_at(player.actor.cell)
 	var context: Dictionary = TBw2Encounters.make_context(ctx.map, behavior, TBw2EncounterTable.GRASS, false, TBw2Encounters.table_id(ctx.map))
 	context["trainer"] = true
-	context["trainer_name"] = str(trainer["name"])
+	context["trainer_name"] = tr_text(trainer["name"])
 	context["defeat_text"] = defeat
 	context["money_base"] = int(trainer.get("money", TBw2WildBattle.DEFAULT_MONEY_BASE))
 	context["can_run"] = false
 	context["double"] = bool(trainer.get("double", false))
 	if not partner.is_empty():
 		context["double"] = true
-		context["partner_name"] = str(partner["name"])
+		context["partner_name"] = tr_text(partner["name"])
 		context["partner_class"] = str(partner.get("class", ""))
 		context["partner_count"] = (partner["party"] as Array).size()
 		context["partner_defeat_text"] = tr_text(partner["defeat"])

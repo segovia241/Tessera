@@ -32,7 +32,8 @@ This follows how NoomEngine converts Emerald maps:
   not tiles, so it costs nothing to draw; Camera Margin 12 lets the camera show it.
 - **Connections** to other converted maps (`MAPS` in the tool) become `TMapConnection`s with Emerald's
   side and offset.
-- **Characters** come from the map's `object_events` with their movement type and range, drawn with the
+- **Characters** come from the map's `object_events` with their movement type and range (a trainer
+  that looks around in three directions, `FACE_DOWN_LEFT_AND_RIGHT`, keeps all three), drawn with the
   Black 2 / White 2 characters closest to them (`SHEETS` in the tool: boys as the Youngster, girls and
   women as the Lass, men as the Hiker, the player as Nate...). Characters that Emerald hides at the
   start (`FLAG_HIDE_*`) are left out.
@@ -45,6 +46,35 @@ This follows how NoomEngine converts Emerald maps:
 
 Not converted yet: interiors, coord events (triggers) and hidden items. Connections to maps that are
 not converted are left out.
+
+## Petalburg Woods (test map)
+
+`maps/petalburg_woods.tscn` is Emerald's first forest, the map to try wild Pokémon and trainers (the
+truck's guide takes you there, see `OPENING.md`). Its doors lead to Route 104's forest doors and back.
+
+- **Wild Pokémon**: Emerald's own table (`assets/encounters/petalburg_woods.tres`, from
+  `src/data/wild_encounters.json`): Poochyena, Wurmple, Shroomish, Silcoon, Cascoon, Taillow and
+  Slakoth, levels 5 and 6, in the same 12 slots.
+- **Trainers**: pokeemerald's (`trainer_parties.h`, `trainers.h`, the map's `scripts.inc`), on their
+  cells and with their look-around directions:
+
+  | Trainer | Team | Sight | B2W2 class used |
+  |---|---|---|---|
+  | Bug Catcher Lyle (7, 32) | Wurmple ×4, level 3 | 3 | Youngster |
+  | Bug Catcher James (4, 14) | Nincada ×2, level 6 | 3 | Youngster |
+  | Team Aqua Grunt (26, 17) | Poochyena, level 9 | 0: battles when talked to | Team Plasma Grunt |
+
+  B2W2 has no Bug Catcher nor Team Aqua, so their battle sprite and music are those of the class
+  used; in the field the Grunt is drawn with the Hiker. Emerald's Grunt only battles in the Devon
+  researcher's story event; here he simply stands where that event puts him, with Emerald's lines.
+  Names, intros and defeat lines are keys of `pokebw2.csv` (`WOODS_*`).
+- **Music**: B2W2's forest (`d_01`, Pinwheel Forest's inner part).
+- **Cuttable trees**: Emerald's sprite (`assets/emerald/objects/cuttable_tree.png`, made by
+  `tools/pokebw2/import_emerald_objects.py`); they block the way, there is no Cut yet.
+- Not wired: the item balls, the signs, the hidden items and the other characters' lines.
+
+Remade with the converter and the opening's builder (`tools/pokebw2/build_opening_maps.gd -- woods`
+wires only the guide, the woods and Route 104's doors on maps built before).
 
 ## The Black 2 / White 2 characters
 

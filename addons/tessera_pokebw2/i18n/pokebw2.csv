@@ -734,6 +734,7 @@ PLACE_PETALBURG_CITY,Petalburg City,Ciudad Petalia
 PLACE_ROUTE_101,Route 101,Ruta 101
 PLACE_ROUTE_102,Route 102,Ruta 102
 PLACE_ROUTE_104,Route 104,Ruta 104
+PLACE_PETALBURG_WOODS,Petalburg Woods,Bosque Petalia
 BATTLE_MOVE_PP,PP,PP
 BATTLE_MOVE_PP_VALUE,{pp}/{max},{pp}/{max}
 BATTLE_EFFECT_SUPER,Super effective,Muy eficaz
@@ -772,3 +773,15 @@ BATTLE_INFO_CHOOSE,Choose a Pokémon,Elige un Pokémon
 BATTLE_MSG_SUPER_ON,It's super effective on {pokemon}!,¡Es muy eficaz contra {pokemon}!
 BATTLE_MSG_RESISTED_ON,It's not very effective on {pokemon}...,No es muy eficaz contra {pokemon}...
 BATTLE_MSG_CRIT_ON,A critical hit on {pokemon}!,¡Un golpe crítico a {pokemon}!
+WOODS_GUIDE_ASK,"I'm testing wild POKéMON and trainers\nin PETALBURG WOODS.\pDo you want to come along?","Estoy probando POKéMON salvajes y\nentrenadores en el BOSQUE PETALIA.\p¿Quieres venir?"
+WOODS_GUIDE_LATER,Come back when you want to go.,Vuelve cuando quieras ir.
+WOODS_GUIDE_TEAM,"You'll need POKéMON for that.\nTake these, and some POKé BALLS\nand POTIONS too!","Para eso te harán falta POKéMON.\n¡Toma estos, y también unas\nPOKé BALLS y POCIONES!"
+WOODS_LYLE_INTRO,"I caught a whole bunch of POKéMON!\pGo, go, go!\nMy BUG POKéMON team!","¡He atrapado un montón de POKéMON!\p¡Vamos, vamos, vamos!\n¡Mi equipo de POKéMON BICHO!"
+WOODS_LYLE_DEFEAT,"I have all these POKéMON,\nbut I couldn't win…","Tengo todos estos POKéMON,\npero no he podido ganar…"
+WOODS_JAMES_INTRO,"If you take BUG POKéMON to school,\nyou get to be instantly popular!","¡Si llevas POKéMON BICHO al cole,\nte haces popular al instante!"
+WOODS_JAMES_DEFEAT,I can't be popular if I lose.,Si pierdo no puedo ser popular.
+WOODS_GRUNT_INTRO,"Hunh? What do you think you're doing?\nWhat, you're going to protect him?\pNo one who crosses TEAM AQUA\ngets any mercy, not even a kid!\pCome on and battle me!","¿Eh? ¿Qué te crees que haces?\n¿Qué pasa, que vas a protegerlo?\pQuien se cruza con el EQUIPO AQUA\nno tiene piedad, ¡ni aunque sea un crío!\p¡Vamos, lucha contra mí!"
+WOODS_GRUNT_DEFEAT,You're kidding me! You're tough!,¡No puede ser! ¡Qué fuerte eres!
+WOODS_LYLE_NAME,Bug Catcher Lyle,Cazabichos Lyle
+WOODS_JAMES_NAME,Bug Catcher James,Cazabichos James
+WOODS_GRUNT_NAME,Team Aqua Grunt,Soldado Aqua

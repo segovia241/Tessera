@@ -11,13 +11,14 @@ extends SceneTree
 ## pokebw2's wild held items (`res/pokemon/`) as `held_items.json` for the tables' folder:
 ## godot --headless --path . -s res://tools/pokebw2/import_encounters.gd -- held_items <res/pokemon> <out dir>/held_items.json
 ##
-## The demo's tables: `--demo <pokeemerald>` writes Route 102, Route 104 and the test map's into
+## The demo's tables: `--demo <pokeemerald>` writes Route 102, Route 104, Petalburg Woods and the test map's into
 ## `templates/pokebw2/assets/encounters/`.
 
 const DEMO_OUT: String = "res://templates/pokebw2/assets/encounters"
 const DEMO_TABLES: Array[Array] = [
 	["route_102", "MAP_ROUTE102", ""],
 	["route_104", "MAP_ROUTE104", ""],
+	["petalburg_woods", "MAP_PETALBURG_WOODS", ""],
 	["test_map", "MAP_ROUTE102", "MAP_PETALBURG_CITY"],
 ]
 

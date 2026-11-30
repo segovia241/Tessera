@@ -1,0 +1,2 @@
+mapscripts PetalburgWoods_MapScripts {
+}

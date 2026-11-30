@@ -15,3 +15,25 @@ mapscripts InsideOfTruck_MapScripts {
         }
     ]
 }
+
+script InsideOfTruck_WoodsGuide {
+    lock
+    faceplayer
+    msgbox("WOODS_GUIDE_ASK", MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox("WOODS_GUIDE_LATER")
+        release
+        end
+    }
+    if (!flag(FLAG_WOODS_TEST_TEAM)) {
+        givemon(SPECIES_SNIVY, 10)
+        givemon(SPECIES_TEPIG, 10)
+        givemon(SPECIES_OSHAWOTT, 10)
+        giveitem(ITEM_POKE_BALL, 10)
+        giveitem(ITEM_POTION, 5)
+        setflag(FLAG_WOODS_TEST_TEAM)
+        msgbox("WOODS_GUIDE_TEAM")
+    }
+    release
+    warp(MAP_PETALBURG_WOODS, TestArrival)
+}

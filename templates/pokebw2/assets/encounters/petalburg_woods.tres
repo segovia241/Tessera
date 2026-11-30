@@ -1,0 +1,82 @@
+[gd_resource type="Resource" script_class="TBw2EncounterTable" format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/encounters/t_bw2_encounter_slot.gd" id="1_8gtlm"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/encounters/t_bw2_encounter_table.gd" id="2_l5lgd"]
+
+[sub_resource type="Resource" id="Resource_05wfr"]
+script = ExtResource("1_8gtlm")
+species = "Poochyena"
+min_level = 5
+max_level = 5
+
+[sub_resource type="Resource" id="Resource_egieo"]
+script = ExtResource("1_8gtlm")
+species = "Wurmple"
+min_level = 5
+max_level = 5
+
+[sub_resource type="Resource" id="Resource_dsml0"]
+script = ExtResource("1_8gtlm")
+species = "Shroomish"
+min_level = 5
+max_level = 5
+
+[sub_resource type="Resource" id="Resource_8l8xi"]
+script = ExtResource("1_8gtlm")
+species = "Poochyena"
+min_level = 6
+max_level = 6
+
+[sub_resource type="Resource" id="Resource_bdwwd"]
+script = ExtResource("1_8gtlm")
+species = "Silcoon"
+min_level = 5
+max_level = 5
+
+[sub_resource type="Resource" id="Resource_giii5"]
+script = ExtResource("1_8gtlm")
+species = "Cascoon"
+min_level = 5
+max_level = 5
+
+[sub_resource type="Resource" id="Resource_7hhoj"]
+script = ExtResource("1_8gtlm")
+species = "Wurmple"
+min_level = 6
+max_level = 6
+
+[sub_resource type="Resource" id="Resource_l0v10"]
+script = ExtResource("1_8gtlm")
+species = "Shroomish"
+min_level = 6
+max_level = 6
+
+[sub_resource type="Resource" id="Resource_i2kt7"]
+script = ExtResource("1_8gtlm")
+species = "Taillow"
+min_level = 5
+max_level = 5
+
+[sub_resource type="Resource" id="Resource_u7apg"]
+script = ExtResource("1_8gtlm")
+species = "Slakoth"
+min_level = 5
+max_level = 5
+
+[sub_resource type="Resource" id="Resource_jdqf4"]
+script = ExtResource("1_8gtlm")
+species = "Taillow"
+min_level = 6
+max_level = 6
+
+[sub_resource type="Resource" id="Resource_f2na1"]
+script = ExtResource("1_8gtlm")
+species = "Slakoth"
+min_level = 6
+max_level = 6
+
+[resource]
+script = ExtResource("2_l5lgd")
+grass_rate = 1
+grass = Array[ExtResource("1_8gtlm")]([SubResource("Resource_05wfr"), SubResource("Resource_egieo"), SubResource("Resource_dsml0"), SubResource("Resource_8l8xi"), SubResource("Resource_bdwwd"), SubResource("Resource_giii5"), SubResource("Resource_7hhoj"), SubResource("Resource_l0v10"), SubResource("Resource_i2kt7"), SubResource("Resource_u7apg"), SubResource("Resource_jdqf4"), SubResource("Resource_f2na1")])
+source = "pokeemerald MAP_PETALBURG_WOODS"

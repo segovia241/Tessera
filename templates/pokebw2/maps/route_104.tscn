@@ -15,6 +15,7 @@
 [ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_warp.gd" id="13_pe0sh"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_network.gd" id="15_e8bff"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/ui/tessera_name_tags.gd" id="16_ueknj"]
+[ext_resource type="Script" path="res://addons/tessera_runtime/script/nodes/tessera_map_scripts.gd" id="16_xkse2"]
 
 [sub_resource type="Resource" id="Resource_520q2"]
 script = ExtResource("2_xyvxm")
@@ -24,12 +25,13 @@ map = "res://maps/petalburg_city.tscn"
 
 [sub_resource type="Resource" id="Resource_es6wt"]
 script = ExtResource("3_fjjcv")
+evolution_flags = PackedStringArray()
 encounter_table = &"route_104"
-kind = 3
 place_name_key = &"PLACE_ROUTE_104"
+kind = 3
 connections = Array[ExtResource("2_xyvxm")]([SubResource("Resource_520q2")])
 
-[sub_resource type="Image" id="Image_r7lpy"]
+[sub_resource type="Image" id="Image_xyvxm"]
 data = {
 "data": PackedByteArray("c8Wk/3PFpP9zxaT/QbSD/3PFpP9zxaT/OYsx/7T/g/+0/4P/tP+D/zmLMf85izH/g8Vi/4PFYv85izH/OVIA/7T/g/85izH/tP+D/4PFYv85izH/OYsx/7T/g/+0/4P/tP+D/zmLMf9zxaT/c8Wk/0G0g/9zxaT/c8Wk/3PFpP9zxaT/QbSD/3PFpP9zxaT/c8Wk/6TVxf8YpGr/OYsx/7T/g/+0/4P/tP+D/zmLMf85izH/g8Vi/zmLMf+0/4P/g8Vi/zmLMf+DxWL/OYsx/zmLMf+0/4P/tP+D/7T/g/85izH/GKRq/0G0g/9BtIP/c8Wk/6TVxf9BtIP/c8Wk/3PFpP9zxaT/c8Wk/0G0g/8YpGr/GKRq/zmLMf85izH/OYsx/7T/g/+0/4P/OYsx/4PFYv85UgD/OYsx/7T/g/+DxWL/OYsx/zlSAP+DxWL/OYsx/7T/g/+0/4P/OYsx/zmLMf85izH/GKRq/0G0g/9BtIP/QbSD/3PFpP9zxaT/c8Wk/0G0g/8YpGr/GKRq/xikav85izH/g8Vi/4PFYv85izH/OYsx/zmLMf+DxWL/tP+D/7T/g/+DxWL/OVIA/zlSAP+DxWL/tP+D/7T/g/+DxWL/OYsx/zmLMf85izH/g8Vi/4PFYv85izH/GKRq/zmLMf9BtIP/QbSD/3PFpP+k1cX/GKRq/xikav8YpGr/OYsx/4PFYv+0/4P/tP+D/7T/g/+DxWL/OYsx/7T/g/+0/4P/tP+D/zlSAP85izH/OYsx/zlSAP+0/4P/tP+D/7T/g/85izH/g8Vi/7T/g/+0/4P/tP+D/4PFYv85izH/GKRq/xikav8YpGr/QbSD/3PFpP8YpGr/GKRq/xikav85UgD/g8Vi/4PFYv+0/4P/tP+D/zmLMf+0/4P/tP+D/7T/g/+DxWL/OYsx/7T/g/+0/4P/g8Vi/zmLMf+0/4P/tP+D/7T/g/85izH/tP+D/7T/g/+DxWL/g8Vi/zlSAP8YpGr/OYsx/xikav9BtIP/QbSD/xikav8YpGr/OVIA/7T/g/85UgD/OVIA/4PFYv85izH/OYsx/4PFYv+DxWL/OYsx/zmLMf+0/4P/tP+D/7T/g/+0/4P/OYsx/zmLMf85izH/OVIA/zmLMf85izH/g8Vi/zlSAP85UgD/g8Vi/zlSAP8YpGr/GKRq/0G0g/9BtIP/GKRq/zlSAP+DxWL/g8Vi/4PFYv85UgD/OVIA/4PFYv+DxWL/OYsx/zmLMf85izH/g8Vi/zmLMf+0/4P/tP+D/zmLMf+DxWL/OYsx/zmLMf+DxWL/g8Vi/4PFYv85UgD/OVIA/4PFYv+DxWL/g8Vi/zlSAP85izH/GKRq/xikav8YpGr/OVIA/zmLMf85izH/OYsx/zlSAP+DxWL/tP+D/7T/g/85izH/g8Vi/4PFYv85izH/OYsx/zmLMf85izH/OYsx/zmLMf+DxWL/g8Vi/zmLMf+0/4P/tP+D/4PFYv85UgD/OYsx/zmLMf85izH/OVIA/xikav8YpGr/QbSD/xikav85izH/g8Vi/4PFYv85UgD/g8Vi/7T/g/+0/4P/tP+D/zlSAP+0/4P/tP+D/zlSAP85izH/g8Vi/4PFYv85izH/OVIA/7T/g/+0/4P/OVIA/7T/g/+0/4P/tP+D/4PFYv85UgD/g8Vi/4PFYv85izH/GKRq/xikav9zxaT/OYsx/4PFYv+DxWL/g8Vi/zlSAP85UgD/tP+D/7T/g/85UgD/tP+D/7T/g/+0/4P/OVIA/4PFYv+0/4P/tP+D/4PFYv85UgD/tP+D/7T/g/+0/4P/OVIA/7T/g/+0/4P/OVIA/zlSAP+DxWL/g8Vi/4PFYv85izH/GKRq/3PFpP85UgD/g8Vi/4PFYv85UgD/OYsx/zmLMf85UgD/OVIA/zlSAP+0/4P/tP+D/zlSAP+0/4P/tP+D/7T/g/+0/4P/tP+D/7T/g/85UgD/tP+D/7T/g/85UgD/OVIA/zlSAP85izH/OYsx/zlSAP+DxWL/g8Vi/zlSAP9zxaT/pNXF/0G0g/85UgD/OVIA/4PFYv+DxWL/OYsx/zmLMf85izH/OYsx/zlSAP85UgD/OYsx/zlSAP+0/4P/tP+D/7T/g/+0/4P/OVIA/zmLMf85UgD/OVIA/zmLMf85izH/OYsx/zmLMf+DxWL/g8Vi/zlSAP85UgD/QbSD/3PFpP9zxaT/OVIA/4PFYv85UgD/g8Vi/4PFYv85izH/OYsx/zmLMf85izH/OYsx/zmLMf85izH/OYsx/zlSAP+0/4P/tP+D/zlSAP85izH/OYsx/zmLMf85izH/OYsx/zmLMf85izH/OYsx/4PFYv+DxWL/OVIA/4PFYv85UgD/c8Wk/zlSAP+DxWL/g8Vi/zlSAP+DxWL/OYsx/4PFYv+DxWL/g8Vi/zlSAP85izH/g8Vi/zmLMf85izH/OYsx/zlSAP85UgD/OYsx/zmLMf85izH/g8Vi/zmLMf85UgD/g8Vi/4PFYv+DxWL/OYsx/4PFYv85UgD/g8Vi/4PFYv85UgD/OVIA/4PFYv85izH/OVIA/zlSAP+DxWL/g8Vi/4PFYv85UgD/g8Vi/4PFYv+DxWL/g8Vi/zmLMf85UgD/OYsx/zmLMf85UgD/OYsx/4PFYv+DxWL/g8Vi/4PFYv85UgD/g8Vi/4PFYv+DxWL/OVIA/zlSAP85izH/g8Vi/zlSAP9zxaT/OVIA/zlSAP+DxWL/OYsx/zlSAP85UgD/OVIA/zlSAP+DxWL/g8Vi/4PFYv85izH/OVIA/zmLMf85izH/OYsx/zmLMf85UgD/OYsx/4PFYv+DxWL/g8Vi/zlSAP85UgD/OVIA/zlSAP85izH/g8Vi/zlSAP85UgD/QbSD/0G0g/8YpGr/OVIA/4PFYv85izH/OYsx/zmLMf85izH/OVIA/zlSAP+DxWL/g8Vi/zmLMf85UgD/OYsx/4PFYv+DxWL/OYsx/zlSAP85izH/g8Vi/4PFYv85UgD/OVIA/zmLMf85izH/OYsx/zmLMf+DxWL/OVIA/xikav9BtIP/QbSD/xikav85UgD/g8Vi/4PFYv85izH/OYsx/zlSAP85UgD/OVIA/zlSAP85UgD/OVIA/zmLMf+DxWL/g8Vi/4PFYv+DxWL/OYsx/zlSAP85UgD/OVIA/zlSAP85UgD/OVIA/zmLMf85izH/g8Vi/4PFYv85UgD/GKRq/0G0g/9BtIP/GKRq/xikav85UgD/OVIA/zmLMf85UgD/OVIA/zmLMf85izH/OYsx/zlSAP85izH/OVIA/zlSAP+DxWL/g8Vi/zlSAP85UgD/OYsx/zlSAP85izH/OYsx/zmLMf85UgD/OVIA/zmLMf85UgD/OVIA/xikav8YpGr/c8Wk/6TVxf8YpGr/GKRq/xikav85UgD/OYsx/zlSAP85izH/OYsx/zmLMf85UgD/OYsx/zmLMf85UgD/OYsx/zlSAP85UgD/OYsx/zlSAP85izH/OYsx/zlSAP85izH/OYsx/zmLMf85izH/OVIA/zlSAP8YpGr/GKRq/0G0g/9zxaT/c8Wk/xikav+k1cX/GKRq/xikav85UgD/OYsx/zmLMf85izH/OVIA/zmLMf85izH/OVIA/zlSAP85izH/OYsx/zmLMf85izH/OVIA/zlSAP85izH/OYsx/zlSAP85izH/OYsx/4PFYv85UgD/GKRq/xikav8YpGr/c8Wk/3PFpP9BtIP/GKRq/xikav8YpGr/GKRq/zlSAP85izH/OYsx/zlSAP85izH/OYsx/zmLMf85UgD/OYsx/zmLMf85izH/OYsx/zmLMf85izH/OVIA/zmLMf85izH/OYsx/zlSAP85izH/OVIA/zlSAP8YpGr/GKRq/xikav9BtIP/c8Wk/0G0g/8YpGr/GKRq/xikav8YpGr/OYsx/zlSAP85UgD/OVIA/zlSAP85izH/OYsx/zlSAP85izH/OYsx/zmLMf85izH/OYsx/zmLMf85UgD/OYsx/zmLMf85UgD/OVIA/zlSAP85UgD/OYsx/xikav8YpGr/GKRq/xikav9BtIP/GKRq/xikav8YpGr/OYsx/xikav8YpGr/OYsx/zlSAP85UgD/OVIA/zlSAP85UgD/OYsx/zmLMf85izH/OVIA/zlSAP85izH/OYsx/zmLMf85izH/OYsx/zlSAP85UgD/OVIA/zmLMf8YpGr/GKRq/zmLMf8YpGr/OYsx/xikav9BtIP/GKRq/xikav8YpGr/GKRq/zmLMf85UgD/OVIA/zlSAP85UgD/OVIA/zlSAP9BOTH/OVIA/zmLMf85UgD/alpa/zmLMf85UgD/QTkx/zlSAP85UgD/OVIA/zlSAP85UgD/OVIA/zmLMf8YpGr/GKRq/xikav8YpGr/QbSD/3PFpP8YpGr/GKRq/zmLMf8YpGr/OYsx/zlSAP85UgD/OVIA/zlSAP85UgD/QTkx/0E5Mf9qWlr/alpa/2paWv9qWlr/alpa/2paWv9BOTH/OVIA/zlSAP85UgD/OVIA/zlSAP85UgD/OYsx/xikav85izH/GKRq/xikav9zxaT/c8Wk/0G0g/8YpGr/GKRq/xikav85izH/OVIA/zlSAP85UgD/OVIA/zlSAP85UgD/QTkx/2paWv9qWlr/alpa/2paWv9qWlr/alpa/0E5Mf85UgD/OVIA/zlSAP85UgD/OVIA/zlSAP85izH/GKRq/xikav8YpGr/QbSD/3PFpP+k1cX/c8Wk/0G0g/8YpGr/GKRq/xikav85izH/OVIA/zlSAP85UgD/OVIA/zlSAP85izH/OYsx/zmLMf9qWlr/alpa/zmLMf85izH/OYsx/zlSAP85UgD/OVIA/zlSAP85UgD/OYsx/xikav8YpGr/GKRq/0G0g/9zxaT/c8Wk/3PFpP9zxaT/pNXF/3PFpP9BtIP/GKRq/xikav85izH/OYsx/zlSAP85UgD/OYsx/7T/g/+0/4P/g8Vi/zmLMf85izH/g8Vi/7T/g/+0/4P/OYsx/zlSAP85UgD/OYsx/zmLMf8YpGr/GKRq/0G0g/9zxaT/c8Wk/3PFpP9zxaT/c8Wk/3PFpP8YpGr/c8Wk/xikav9zxaT/QbSD/xikav8YpGr/OYsx/zmLMf85izH/OYsx/7T/g/+0/4P/g8Vi/zmLMf+0/4P/tP+D/zmLMf85izH/OYsx/zmLMf8YpGr/GKRq/0G0g/9zxaT/c8Wk/xikav9zxaT/GKRq/3PFpP9zxaT/c8Wk/3PFpP9zxaT/c8Wk/3PFpP9BtIP/c8Wk/zmLMf85izH/g8Vi/4PFYv85izH/g8Vi/7T/g/+DxWL/OVIA/7T/g/+DxWL/OYsx/4PFYv+DxWL/OYsx/zmLMf9zxaT/c8Wk/3PFpP9zxaT/c8Wk/3PFpP9BtIP/c8Wk/w=="),
 "format": "RGBA8",
@@ -39,7 +41,7 @@ data = {
 }
 
 [sub_resource type="ImageTexture" id="ImageTexture_38rek"]
-image = SubResource("Image_r7lpy")
+image = SubResource("Image_xyvxm")
 
 [node name="Route104" type="Node2D" unique_id=550187301]
 script = ExtResource("1_xkse2")
@@ -322,35 +324,47 @@ arrival_facing = 1
 [node name="warp_2" type="Node2D" parent="." unique_id=1539987189]
 position = Vector2(168, 488)
 script = ExtResource("13_pe0sh")
+target_map = "res://maps/petalburg_woods.tscn"
+target_warp = &"warp_0"
 arrival_facing = 1
 
 [node name="warp_3" type="Node2D" parent="." unique_id=452198494]
 position = Vector2(184, 488)
 script = ExtResource("13_pe0sh")
+target_map = "res://maps/petalburg_woods.tscn"
+target_warp = &"warp_1"
 arrival_facing = 1
 
 [node name="warp_4" type="Node2D" parent="." unique_id=493201063]
 position = Vector2(168, 616)
 script = ExtResource("13_pe0sh")
 kind = 1
+target_map = "res://maps/petalburg_woods.tscn"
+target_warp = &"warp_2"
 arrival_facing = 1
 
 [node name="warp_5" type="Node2D" parent="." unique_id=462205384]
 position = Vector2(184, 616)
 script = ExtResource("13_pe0sh")
 kind = 1
+target_map = "res://maps/petalburg_woods.tscn"
+target_warp = &"warp_3"
 arrival_facing = 1
 
 [node name="warp_6" type="Node2D" parent="." unique_id=904309960]
 position = Vector2(520, 680)
 script = ExtResource("13_pe0sh")
 kind = 1
+target_map = "res://maps/petalburg_woods.tscn"
+target_warp = &"warp_4"
 arrival_facing = 1
 
 [node name="warp_7" type="Node2D" parent="." unique_id=1290835049]
 position = Vector2(536, 680)
 script = ExtResource("13_pe0sh")
 kind = 1
+target_map = "res://maps/petalburg_woods.tscn"
+target_warp = &"warp_5"
 arrival_facing = 1
 
 [node name="Network" type="Node" parent="." unique_id=1689181411]
@@ -360,3 +374,7 @@ shared_maps = PackedStringArray("res://maps/littleroot_town.tscn", "res://maps/p
 
 [node name="NameTags" type="Node" parent="." unique_id=860186136]
 script = ExtResource("16_ueknj")
+
+[node name="Scripts" type="Node" parent="." unique_id=753763393]
+script = ExtResource("16_xkse2")
+script_file = "res://maps/route_104.pks"

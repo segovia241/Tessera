@@ -7,7 +7,7 @@ const ATLASES: Array[String] = ["bottom.png", "top.png", "anim_bottom.png", "ani
 const TILESET_OUT: String = "tilesets/emerald_%s.tres"
 const MAPS: Array[String] = ["LittlerootTown", "PetalburgCity", "Route102", "Route104", "Route101", "OldaleTown", "InsideOfTruck",
 	"LittlerootTown_BrendansHouse_1F", "LittlerootTown_BrendansHouse_2F", "LittlerootTown_ProfessorBirchsLab", "OldaleTown_Mart",
-	"OldaleTown_PokemonCenter_1F"]
+	"OldaleTown_PokemonCenter_1F", "PetalburgWoods"]
 const SIDES: Dictionary = {"up": TDir.UP, "down": TDir.DOWN, "left": TDir.LEFT, "right": TDir.RIGHT}
 const COLLISION_OUT: String = "tilesets/collision_tiles.tres"
 const MAPS_OUT: String = "maps"
@@ -329,7 +329,7 @@ func _movement(a: TesseraActor, movement: String, area: Vector2i) -> void:
 	if kind.begins_with("FACE_") and kind.contains("_AND_"):
 		a.movement = TesseraActor.Movement.LOOK_AROUND
 		a.directions = 0
-		for part: String in kind.trim_prefix("FACE_").split("_AND_"):
+		for part: String in kind.trim_prefix("FACE_").replace("_AND_", "_").split("_"):
 			a.directions |= int(MASKS.get(part, 0))
 	elif kind.begins_with("FACE_"):
 		a.facing = int(FACING.get(kind.trim_prefix("FACE_"), TDir.DOWN))

@@ -167,9 +167,16 @@ team "Species level", sight, intro and defeat texts, base money); talking to it 
 `trainerbattle_single(THIS)`. Scripts can also name a trainer of `res://data/trainers.json`. Beaten,
 it is kept in the save (`TScript.set_trainer_defeated`) and only says its defeat text.
 
-Sight: after each step of the player, a trainer not yet beaten that sees them straight ahead (up
-to its `sight` cells, nothing blocking or standing in between) runs its `Spotted` script. One
-listener per map checks every trainer on it (`TBw2Trainers.watch`). As B2W2's clash script
+Sight: after each step of the player, and when a trainer turns while the player stands still, a
+trainer not yet beaten that sees them straight ahead (up to its `sight` cells, nothing blocking or
+standing in between) runs its `Spotted` script. B2W2 checks every frame the player is free
+(`EventTrainerEye_CheckAll` in `FieldEventProvider_Grid_CheckForEvent`, `fieldmap_event.c:264`, apart
+from the step checks), so a trainer looking around spots a player waiting in its line; the step and
+the turn are the only moments that can change what a trainer sees. Emerald only checks after the
+player's steps (`CheckForTrainersWantingBattle`). One listener per map checks every trainer on it
+(`TBw2Trainers.watch`, `step_finished` and `turned`); trainers of maps already freed by a warp are
+dropped first (`_prune`). The trainer's name goes through the translations, so a map can give a key
+(`WOODS_LYLE_NAME`). As B2W2's clash script
 (`global_3000.s`) and trainer eye event (`event_trainer_eye.c`):
 
 1. The eye music of its class starts over the field's, which the battle gives back at its end

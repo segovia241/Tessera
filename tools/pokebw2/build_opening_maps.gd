@@ -9,6 +9,11 @@ extends SceneTree
 ## their warps both ways; Mom, the truck, the lab's aide and Poké Balls and the mart's clerk are
 ## placed; the house's door trigger and each map's script file (`res://maps/<map>.pks`) are set; Route
 ## 101 gets its wild table.
+##
+## The test woods: a guide in the truck (`InsideOfTruck_WoodsGuide`) gives a test team and sends the
+## player to Petalburg Woods, which gets its wild table, its music, its warps to Route 104 both ways,
+## the cuttable trees' sprite and pokeemerald's trainers there (`WOODS_TRAINERS`). `-- woods` wires only
+## the guide, the woods and Route 104's warps, on maps built before.
 
 const ACTOR: String = "res://addons/tessera_runtime/nodes/tessera_actor.gd"
 const EVENT: String = "res://addons/tessera_runtime/script/nodes/tessera_event.gd"
@@ -22,7 +27,7 @@ const MUSIC: String = "res://assets/audio/music/%s.ogg"
 const MAP_MUSIC: Dictionary[String, String] = {
 	"littleroot_town": "t_01", "littleroot_town_brendans_house_1f": "t_01", "littleroot_town_brendans_house_2f": "t_01",
 	"littleroot_town_professor_birchs_lab": "labo", "route_101": "r_a", "oldale_town": "t_02", "oldale_town_mart": "t_02",
-	"oldale_town_pokemon_center_1f": "pokecen",
+	"oldale_town_pokemon_center_1f": "pokecen", "petalburg_woods": "d_01",
 }
 const MACHINE: String = "res://addons/tessera_pokebw2/center/t_bw2_heal_machine.gd"
 const MONITOR: String = "res://addons/tessera_pokebw2/center/t_bw2_heal_monitor.gd"
@@ -34,7 +39,33 @@ const RESPAWNS: Dictionary[String, Array] = {
 }
 
 
+## pokeemerald's trainers of Petalburg Woods (`trainer_parties.h`, `trainers.h`, the map's
+## `object_events` and `scripts.inc`), with Black 2 / White 2 classes standing in for Emerald's (B2W2
+## has no Bug Catcher nor Team Aqua): cell, facing (when the converter left none), the field sheet,
+## and the field event's data. Emerald's Team Aqua Grunt only battles in a story event (hidden until
+## the Devon researcher's trigger); here he stands where that event puts him and battles when talked
+## to (sight 0).
+const WOODS_TRAINERS: Array[Dictionary] = [
+	{"cell": Vector2i(7, 32), "node": "BugCatcherLyle", "name": "WOODS_LYLE_NAME", "class": "youngster", "money": 4, "sight": 3,
+		"party": ["Wurmple 3", "Wurmple 3", "Wurmple 3", "Wurmple 3"], "intro": "WOODS_LYLE_INTRO", "defeat": "WOODS_LYLE_DEFEAT"},
+	{"cell": Vector2i(4, 14), "node": "BugCatcherJames", "name": "WOODS_JAMES_NAME", "class": "youngster", "money": 4, "sight": 3,
+		"party": ["Nincada 6", "Nincada 6"], "intro": "WOODS_JAMES_INTRO", "defeat": "WOODS_JAMES_DEFEAT"},
+	{"cell": Vector2i(26, 17), "facing": TDir.RIGHT, "sheet": "hiker", "node": "TeamAquaGrunt", "name": "WOODS_GRUNT_NAME", "class": "team_plasma_grunt_m",
+		"money": 5, "sight": 0, "party": ["Poochyena 9"], "intro": "WOODS_GRUNT_INTRO", "defeat": "WOODS_GRUNT_DEFEAT"},
+]
+const FIELD_EVENT: String = "res://addons/tessera_pokebw2/field/t_bw2_field_event.gd"
+const OBJECTS: String = "res://assets/emerald/objects/"
+
+
 func _init() -> void:
+	if OS.get_cmdline_user_args().has("woods"):
+		var truck: TesseraMap = _open("inside_of_truck")
+		_truck_guide(truck)
+		_save(truck, "inside_of_truck")
+		_woods()
+		_route_104()
+		quit()
+		return
 	_truck()
 	_littleroot()
 	_house_1f()
@@ -44,6 +75,8 @@ func _init() -> void:
 	_oldale()
 	_mart()
 	_pokemon_center()
+	_woods()
+	_route_104()
 	quit()
 
 
@@ -159,6 +192,7 @@ func _truck() -> void:
 	for i: int in 3:
 		_link(map, "warp_%d" % i, "littleroot_town", "TruckExit", TDir.RIGHT)
 	map.get_properties().show_place_name = false
+	_truck_guide(map)
 	_save(map, "inside_of_truck")
 
 
@@ -257,3 +291,62 @@ func _mart() -> void:
 	_actor(map, "Clerk", Vector2i(1, 3), CHARACTERS + "clerk_m.png", "OldaleMart_Clerk", 1, "", TDir.RIGHT)
 	map.get_properties().show_place_name = false
 	_save(map, "oldale_town_mart")
+
+
+## The guide in the truck that sends the player to the test woods (`InsideOfTruck_WoodsGuide`).
+func _truck_guide(map: TesseraMap) -> void:
+	_actor(map, "WoodsGuide", Vector2i(1, 2), CHARACTERS + "scientist_m.png", "InsideOfTruck_WoodsGuide", 4, "", TDir.RIGHT)
+
+
+func _woods() -> void:
+	var map: TesseraMap = _open("petalburg_woods")
+	_bw2_properties(map)
+	map.properties.set("encounter_table", &"petalburg_woods")
+	for i: int in 6:
+		_link(map, "warp_%d" % i, "route_104", "warp_%d" % (i + 2))
+	_arrival(map, "TestArrival", Vector2i(16, 37), TDir.UP)
+	for tree: Node in map.get_children():
+		if tree is TesseraActor and str(tree.name).begins_with("CuttableTree"):
+			(tree as TesseraActor).sheet = load(OBJECTS + "cuttable_tree.png") as Texture2D
+			(tree as TesseraActor).turns_to_talker = false
+			(tree as TesseraActor).movement = TesseraActor.Movement.FACE
+	for info: Dictionary in WOODS_TRAINERS:
+		_woods_trainer(map, info)
+	_save(map, "petalburg_woods")
+
+
+## A trainer of `WOODS_TRAINERS`: the character the converter put on its cell (with Emerald's
+## movement) or a new one, given an event and its field event data.
+func _woods_trainer(map: TesseraMap, info: Dictionary) -> void:
+	var cell: Vector2i = info.cell
+	var actor: TesseraActor = null
+	for other: Node in map.get_children():
+		if other is TesseraActor and not other is TesseraPlayer and (other as Node2D).position == feet(cell):
+			actor = other as TesseraActor
+	if actor == null:
+		actor = _actor(map, str(info.node), cell, CHARACTERS + "%s.png" % str(info.get("sheet", "youngster")), "", 0, "",
+			int(info.get("facing", TDir.DOWN)))
+	elif actor.get_node_or_null("Event") == null:
+		var event: TesseraEvent = (load(EVENT) as GDScript).new() as TesseraEvent
+		event.name = "Event"
+		actor.add_child(event)
+	actor.name = str(info.node)
+	var data: Node = (load(FIELD_EVENT) as GDScript).new() as Node
+	data.name = "Pokemon"
+	data.set("kind", TBw2FieldEvent.Kind.TRAINER)
+	data.set("trainer_name", info.name)
+	data.set("trainer_class", info["class"])
+	data.set("money_base", info.money)
+	data.set("sight", info.sight)
+	data.set("party", PackedStringArray(info.party))
+	data.set("intro_text", info.intro)
+	data.set("defeat_text", info.defeat)
+	actor.add_child(data)
+
+
+## Route 104's doors into the woods (Emerald's warps 2 to 7) lead to the woods' warps 0 to 5.
+func _route_104() -> void:
+	var map: TesseraMap = _open("route_104")
+	for i: int in 6:
+		_link(map, "warp_%d" % (i + 2), "petalburg_woods", "warp_%d" % i)
+	_save(map, "route_104")

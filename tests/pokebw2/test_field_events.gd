@@ -130,6 +130,22 @@ func _test_sight(map: TesseraMap) -> void:
 	await _frames(20)
 	check(not TBw2Encounters.is_busy() and TBw2WildBattle.active == null, "sight: a beaten trainer does not battle again")
 	await _close_messages()
+	TParty.current().at(0).heal()
+	var kim_row: Vector2i = _free_row(map, 5)
+	var kim: TesseraActor = _add(map, "ZzKim", kim_row + Vector2i(4, 0), TBw2FieldEvent.Kind.TRAINER, "", 1, "")
+	var kim_data: TBw2FieldEvent = kim.get_node("Pokemon") as TBw2FieldEvent
+	kim_data.trainer_name = "Kim"
+	kim_data.party = PackedStringArray(["Patrat 2"])
+	kim_data.sight = 4
+	map.register_actor_node(kim)
+	await _frames(2)
+	map.world.face(kim.actor, TDir.RIGHT)
+	map.world.place_actor(player.actor, kim_row + Vector2i(1, 0), TDir.DOWN)
+	await _frames(5)
+	check(not TBw2Encounters.is_busy() and TBw2WildBattle.active == null, "sight: a trainer looking away does not see the player")
+	map.world.face(kim.actor, TDir.LEFT)
+	check(await _fight_through(TParty.current().at(0)), "sight: a trainer turning to a player who stands still spots them (B2W2 checks every frame)")
+	await _close_messages()
 
 
 ## The left end of `length` free cells in a row on the map.

@@ -42,6 +42,14 @@ item with the flag it needs (empty: always on sale) and its badges. Changes are 
 `mart Name { ... }` block of its own file, `BADGE` (B2W2's Poké Mart counter by badges) or a number
 (B2W2's other shops).
 
+## The test woods
+
+A scientist stands in the truck (`WoodsGuide`, script `InsideOfTruck_WoodsGuide`): talking to him
+asks whether to go to Petalburg Woods to test wild Pokémon and trainers. Yes, the first time, gives
+Snivy, Tepig and Oshawott at level 10, 10 Poké Balls and 5 Potions (`FLAG_WOODS_TEST_TEAM`); then
+the player warps to the woods' south entrance (`TestArrival`). See "Petalburg Woods" in
+`EMERALD_MAPS.md`. It is a test shortcut: remove the guide from the truck for a real game.
+
 ## Remaking the maps
 
 The maps are Emerald's, converted with `tools/templates/make_emerald_map2d.gd` (tilesets made with
