@@ -9,6 +9,8 @@
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/gender_male.png" id="5_male"]
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/gender_female.png" id="6_female"]
 [ext_resource type="Resource" path="res://addons/tessera_pokebw2/party/ui/status_icons.tres" id="st_icons"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/exp.ogg" id="se_exp"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/expmax.ogg" id="se_expmax"]
 
 [node name="PlayerHpBox" type="PanelContainer" node_paths=PackedStringArray("name_label", "gender_icon", "level_label", "hp_bar", "status_badge", "status_label", "status_icon", "mega_badge", "tera_badge", "tera_label", "dynamax_badge", "hp_text", "exp_bar", "hp_digits")]
 offset_right = 114.0
@@ -19,6 +21,8 @@ theme = ExtResource("3_battle_the")
 theme_type_variation = &"BattleHpBox"
 script = ExtResource("1_t_battle_h")
 slide_from = Vector2(260, 0)
+exp_sound = ExtResource("se_exp")
+exp_full_sound = ExtResource("se_expmax")
 name_label = NodePath("Frame/Title/Name")
 gender_icon = NodePath("Frame/LevelRow/Gender")
 male_texture = ExtResource("5_male")

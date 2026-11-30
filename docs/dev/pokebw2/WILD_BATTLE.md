@@ -51,8 +51,11 @@ Guide for game makers: `docs/user/pokebw2/WILD_BATTLE.md`.
    trapped (without Smoke Ball or Run Away), else the choice is `run`.
 5. The engine plays them on Showdown's PRNG (deterministic, recorded, replayable), writes its
    lines and spends the turn with a forced `pass` for that slot.
-6. At the end (`scene.finished`, then the thread is joined): results back to the party, the
-   victory music (`SEQ_BGM_WIN1`, `music/win_wild.ogg`) when won or caught; then by outcome: caught
+6. The victory music (`SEQ_BGM_WIN1`, `music/win_wild.ogg`) starts as soon as the last wild
+   Pokémon faints, before the experience is given, as B2W2's `ServerControl_CheckExpGain` does;
+   a capture or a trainer's defeat starts it when the battle is over.
+   At the end (`scene.finished`, then the thread is joined): results back to the party; then by
+   outcome: caught
    (nickname, party or box, "transferred to BOX 1"), lost (blackout), else leave.
 7. Leave: fade to black, close the screen, map ticking and the field's music back (after a
    blackout, the heal point's map plays its own), `session.close()`,
@@ -94,7 +97,7 @@ switch-ins; the format adds `!Team Preview` and `Terastal Clause`, Dynamax off.
 | Battle server's ball, escape, item actions | `TBw2WildEngine` choices, Showdown's turn with a forced pass |
 | `BattleMon_WriteToSrc` | `TBw2WildBattle.apply_results` (held items: consumed stay consumed, knocked off come back) |
 | Ball animation (3D) | `TBattleEffects.throw_ball`: arc, Pokémon drawn in, drop, one wiggle per shake, darkened or breaking open |
-| Exp. gauge | not drawn (the HP box has no gauge); the messages and the level in the box |
+| Exp. gauge | `btl_client.c` `BattleClient_ScExpGain`, `btlv_gauge.c`: the "gained Exp." line first, then the bar fills with `SEQ_SE_EXP` (cut when it stops, never before 16 frames); at a level, `SEQ_SE_EXPMAX`, the box redrawn with the new level and an empty bar, the "grew to Lv." line and, once it is written, `SEQ_ME_LVUP` over the held music; then the rest of the experience fills. B2W2 fills that rest after the stats window and the new moves; here it follows the fanfare. The level-up effect on the Pokémon (0x25d) is not played |
 | Level up stats window | not shown |
 | Move learning with four moves | B2W2 asks; here "wants to learn ... already knows four moves" then "did not learn" |
 | PC boxes | `TPokemonBoxes`, no screen |

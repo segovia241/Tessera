@@ -69,6 +69,8 @@ static var active: TBw2WildBattle = null
 ## renders; every wild battle that brings no `music` of its own plays `default_music`.
 static var default_music: AudioStream = preload("res://addons/tessera_pokebw2/battle/wild/music/battle_wild.ogg")
 static var victory_music: AudioStream = preload("res://addons/tessera_pokebw2/battle/wild/music/win_wild.ogg")
+## The fanfare of a level gained (`SEQ_ME_LVUP`), played over the paused music.
+static var level_up_fanfare: AudioStream = preload("res://addons/tessera_pokebw2/audio/me/lvup.ogg")
 static var _field_music: AudioStream = null
 static var _music_started: bool = false
 
@@ -120,6 +122,8 @@ var _tree: SceneTree = null
 var _map_ticked: bool = true
 var _music_before: AudioStream = null
 var _ended: bool = false
+var _victory_played: bool = false
+var _fanfare_player: AudioStreamPlayer = null
 
 
 ## Starts a wild battle; null when one is already running.
@@ -417,18 +421,69 @@ func _play_cured(event: TBattleEvent) -> void:
 ## "Gained N Exp. Points!" while the experience bar fills toward the next level (stopping full when
 ## a level is reached; `_play_level` takes it on), as B2W2 does.
 func _play_exp(event: TBattleEvent) -> void:
+	if not is_trainer() and _foes_standing() == 0:
+		_play_victory_music()
 	var key: StringName = &"BW2_BATTLE_GAINED_BOOSTED_EXP" if event.arg(2) == "1" else &"BW2_BATTLE_GAINED_EXP"
 	var before: int = int(event.arg(3))
 	var begin: int = int(event.arg(4))
 	var next: int = int(event.arg(5))
 	var box: TBattleHpBox = _hp_box(event.actor)
-	var fill: Tween = null
 	if box != null and next > begin:
 		box.set_exp(float(before - begin) / (next - begin), 0.0)
-		var after: int = mini(before + int(event.arg(1)), next)
-		fill = box.set_exp(float(after - begin) / (next - begin), _exp_seconds(after - before, next - begin))
 	await _say(key, {"pokemon": scene.presenter.name_of(event.actor), "amount": int(event.arg(1))})
-	await _finish_fill(fill)
+	if box != null and next > begin:
+		var after: int = mini(before + int(event.arg(1)), next)
+		await _finish_fill(box.set_exp(float(after - begin) / (next - begin), _exp_seconds(after - before, next - begin)))
+
+
+## The victory music, once. Against wild Pokémon B2W2 starts it as soon as the last one faints,
+## before the experience is given (`ServerControl_CheckExpGain`), so `_play_exp` calls it; any other
+## win gets it when the battle is over.
+func _play_victory_music() -> void:
+	if _victory_played or victory_music == null:
+		return
+	_victory_played = true
+	TMapMusic.play(_tree, victory_music)
+
+
+func _foes_standing() -> int:
+	var standing: int = 0
+	var state: TBattleState = scene.presenter.state
+	for position: String in state.active:
+		var mon: TBattleState.Mon = state.active[position]
+		if mon != null and not state.is_own(mon.side) and not mon.fainted:
+			standing += 1
+	return standing
+
+
+## The line of a level gained with its fanfare, as B2W2 (`BattleClient_ScExpGain`): once the line is
+## written the music is held and `level_up_fanfare` plays; the battle goes on when both the line
+## and the fanfare are over, and the music with it.
+func _say_level(text: String) -> void:
+	var presenter: TBattlePresenter = scene.presenter
+	var box: TBattleMessageBox = scene.message_box
+	var fanfare: bool = level_up_fanfare != null and presenter.speed > 0.0 and box != null
+	if fanfare:
+		box.typed.connect(_play_level_fanfare, CONNECT_ONE_SHOT)
+	await presenter.say(text)
+	if not fanfare:
+		return
+	if box.typed.is_connected(_play_level_fanfare):
+		box.typed.disconnect(_play_level_fanfare)
+		_play_level_fanfare()
+	while _fanfare_player != null and is_instance_valid(_fanfare_player) and _fanfare_player.playing:
+		await _tree.process_frame
+	TMapMusic.set_paused(false)
+
+
+func _play_level_fanfare() -> void:
+	if _fanfare_player == null or not is_instance_valid(_fanfare_player):
+		_fanfare_player = AudioStreamPlayer.new()
+		_fanfare_player.bus = TMapMusic.BUS if AudioServer.get_bus_index(TMapMusic.BUS) >= 0 else &"Master"
+		scene.add_child(_fanfare_player)
+	TMapMusic.set_paused(true)
+	_fanfare_player.stream = level_up_fanfare
+	_fanfare_player.play()
 
 
 ## Waits for a filling bar to end.
@@ -463,6 +518,9 @@ func _hp_box(ident: String) -> TBattleHpBox:
 
 
 func _play_level(event: TBattleEvent) -> void:
+	var box: TBattleHpBox = _hp_box(event.actor)
+	if box != null and box.exp_full_sound != null:
+		await scene.presenter.wait(box.exp_full_sound.get_length())
 	var mon: TBattleState.Mon = scene.presenter.state.mon_of(event.actor)
 	if mon != null:
 		mon.level = int(event.arg(1))
@@ -474,14 +532,12 @@ func _play_level(event: TBattleEvent) -> void:
 	var begin: int = int(event.arg(3))
 	var next: int = int(event.arg(4))
 	var now: int = int(event.arg(5))
-	var box: TBattleHpBox = _hp_box(event.actor)
-	var fill: Tween = null
 	if box != null and next > begin:
 		box.set_exp(0.0, 0.0)
+	await _say_level(_text(&"BW2_BATTLE_GREW_LEVEL", {"pokemon": scene.presenter.name_of(event.actor), "level": int(event.arg(1))}))
+	if box != null and next > begin:
 		var reached: int = mini(now, next)
-		fill = box.set_exp(float(reached - begin) / (next - begin), _exp_seconds(reached - begin, next - begin))
-	await _say(&"BW2_BATTLE_GREW_LEVEL", {"pokemon": scene.presenter.name_of(event.actor), "level": int(event.arg(1))})
-	await _finish_fill(fill)
+		await _finish_fill(box.set_exp(float(reached - begin) / (next - begin), _exp_seconds(reached - begin, next - begin)))
 	if TGameFlags.flag(TBw2Flags.BATTLE_EVOLUTION):
 		await _evolve_now(event)
 
@@ -756,8 +812,8 @@ func _wait_thread() -> void:
 func _after_battle() -> void:
 	var result: String = engine.outcome
 	apply_results()
-	if (result == TBw2WildEngine.OUTCOME_WON or result == TBw2WildEngine.OUTCOME_CAUGHT) and victory_music != null:
-		TMapMusic.play(_tree, victory_music)
+	if result == TBw2WildEngine.OUTCOME_WON or result == TBw2WildEngine.OUTCOME_CAUGHT:
+		_play_victory_music()
 	match result:
 		TBw2WildEngine.OUTCOME_CAUGHT:
 			await _take_caught()

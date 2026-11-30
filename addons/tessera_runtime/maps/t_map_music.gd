@@ -35,6 +35,12 @@ static func stop() -> void:
 	_player = null
 
 
+## Holds the music where it is (a fanfare plays over it) or lets it go on.
+static func set_paused(paused: bool) -> void:
+	if is_instance_valid(_player):
+		_player.stream_paused = paused
+
+
 static func current() -> AudioStream:
 	return _player.stream if is_instance_valid(_player) else null
 

@@ -5,6 +5,8 @@ extends PanelContainer
 ## the script only fills them. Parts left empty are skipped, so a box can drop any of them. Each
 ## time the box itself is shown (not when a parent is) it slides to its place from `slide_from`.
 
+const EXP_SOUND_MIN: float = 16.0 / 60.0
+
 @export var name_label: Label
 @export var gender_label: Label
 @export var level_label: Label
@@ -25,6 +27,11 @@ extends PanelContainer
 @export var hp_digits: TBattleDigits
 ## The experience bar (the player's box only): how far the Pokémon is from its next level.
 @export var exp_bar: ProgressBar
+## The bar's sounds, as B2W2's gauge plays them (`btlv_gauge.c`): `exp_sound` (SEQ_SE_EXP) while
+## the bar fills, cut when it stops but never before `EXP_SOUND_MIN`, and `exp_full_sound`
+## (SEQ_SE_EXPMAX) when it reaches the next level.
+@export var exp_sound: AudioStream
+@export var exp_full_sound: AudioStream
 ## What the level label says, `{level}` replaced (a translation key or the text itself): the
 ## Black 2 / White 2 boxes draw "Lv" in their plate and write only the number.
 @export var level_text: String = "BATTLE_LEVEL"
@@ -43,6 +50,8 @@ var _tween: Tween = null
 var _slide: Tween = null
 var _rest: Vector2 = Vector2.ZERO
 var _was_shown: bool = false
+var _exp_player: AudioStreamPlayer = null
+var _exp_fill: Tween = null
 
 
 func _ready() -> void:
@@ -109,7 +118,31 @@ func set_exp(fraction: float, duration: float) -> Tween:
 		return null
 	var fill: Tween = create_tween()
 	fill.tween_property(exp_bar, "value", target, duration)
+	_exp_fill = fill
+	_start_exp_sound()
+	fill.finished.connect(_on_exp_filled.bind(fill, target >= 1.0, maxf(0.0, EXP_SOUND_MIN - duration)))
 	return fill
+
+
+func _start_exp_sound() -> void:
+	if exp_sound == null:
+		return
+	if _exp_player == null:
+		TAudio.ensure_buses()
+		_exp_player = AudioStreamPlayer.new()
+		_exp_player.bus = TAudio.UI
+		add_child(_exp_player)
+	_exp_player.stream = exp_sound
+	_exp_player.play()
+
+
+func _on_exp_filled(fill: Tween, full: bool, hold: float) -> void:
+	if full:
+		TAudio.play_ui(exp_full_sound)
+	if hold > 0.0:
+		await get_tree().create_timer(hold).timeout
+	if _exp_fill == fill and _exp_player != null:
+		_exp_player.stop()
 
 
 func set_hp(value: int, new_max: int, duration: float) -> void:

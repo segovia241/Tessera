@@ -2,6 +2,7 @@
 (tools/rpg/nds_sseq.py), for the game's menus: python3 tools/pokebw2/import_ui_sounds.py [pokebw2] [NoomEngine]
 -> addons/tessera_pokebw2/audio/se/<name>.ogg, trimmed of the silence after the last note. A sound
 already there is left as it is (delete it to render it again).
+Jingles (`JINGLES`, sequences of the group `me`) go to addons/tessera_pokebw2/audio/me/<name>.ogg.
 The field menu (src/ov036/field_menu.c) plays SEQ_SE_OPEN1 when it opens, SEQ_SE_CLOSE1 when it
 closes, SEQ_SE_SELECT1 when the cursor moves and SEQ_SE_DECIDE1 on a choice.
 """
@@ -26,6 +27,11 @@ SOUNDS = {
     "getting": "the Ball clicks shut: caught",
     "shooter": "an ability pop-up slides in (btlv_scu.c)",
     "decide6": "the ability pop-up flashes",
+    "exp": "the experience bar fills (btlv_gauge.c)",
+    "expmax": "the experience bar reaches the next level",
+}
+JINGLES = {
+    "lvup": "a Pokémon grows a level in battle (btl_client.c, SEQ_ME_LVUP)",
 }
 
 
@@ -46,6 +52,13 @@ def main() -> None:
                         "areverse,silenceremove=start_periods=1:start_threshold=-60dB,areverse", "-c:a", "libvorbis", "-q:a", "6", str(out)], check=True)
         raw.unlink()
         print(name, SOUNDS[name])
+    jingle_dir = ROOT / "addons/tessera_pokebw2/audio/me"
+    jingle_dir.mkdir(parents=True, exist_ok=True)
+    for name in JINGLES:
+        if (jingle_dir / (name + ".ogg")).exists():
+            continue
+        render(str(pokebw2 / "res/sound"), name, str(jingle_dir / (name + ".ogg")), group="me", one_shot=True)
+        print(name, JINGLES[name])
 
 
 if __name__ == "__main__":
