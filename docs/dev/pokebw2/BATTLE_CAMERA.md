@@ -112,6 +112,7 @@ the generated data and shots; the backdrop covers every shot; Work Up, Shell Sma
 Growl from Showdown's own protocol; Growl in doubles; HP box rules over the whole singles_001 battle
 and the fallback of Torch Song; doubles command framing, wide move menu, back, choice; idle wander
 (`_test_idle_wander`: starts after `idle_ticks`, keeps going, leaving returns to default;
+menus and choosing leave a wander going, a camera effect ends it, `wander_through_menus` off cuts it;
 `_test_idle_wander_smooth`: `b2w2_ticks`, the glide's easing, a doubles wander sweeping the stage
 with no jump between ticks, a cut wander easing back onto the menu framing, `wander_smooth` off);
 timed playback ending at rest without processing or allocating; no orphan nodes.
@@ -152,7 +153,13 @@ numbers, is in `BATTLE_CAMERA_B2W2.md` ("Idle wander").
 5. The wander is not held by the menu limit (`menu_zoom_in` off): `_free_on` lets `_shown()` show
    the camera state as it is. A wander starts from the framing shown (`mover.cut(_shown(...))`) and
    its return to SAVED goes to the menu framing (`_limited(saved_state)`), so nothing jumps.
-6. When the wander is cut (a menu changes, a key that opens another screen), `_free_on` turns off and
+6. With `wander_through_menus` (the default, a Tessera choice) a wander that is playing goes on
+   through every menu (Fight, Pokémon, Bag, Info, targets, the next Pokémon's command menu) and
+   through the choice: `command_select`, `move_menu`, `menu_changed` and `leave_menu` leave it alone
+   (`_wandering()`). Only a move or an effect that uses the camera ends it (`play_move`,
+   `play_effect`, `play_effect_between`, `focus`, `begin_script` call `_end_idle()`), and that
+   track starts from where the wander was. When no wander is playing those menus act as before.
+7. When a wander is cut otherwise (`wander_through_menus` off), `_free_on` turns off and
    `_free_left` counts `wander_release` ticks during which `_shown()` blends from the free view to
    the menu framing (smoothstep), whatever track runs next. Choosing (`leave_menu`) turns `_idle_on`
    off and plays 0x236 as before.
@@ -164,6 +171,7 @@ numbers, is in `BATTLE_CAMERA_B2W2.md` ("Idle wander").
 | `idle_ticks` | 900 in the script, 60 in `battle_scene.tscn` | Ticks with no screen change before the first wander. B2W2: 900, 300 with `BTL_SETUP_FLAG_SHORT_IDLE_WAIT` |
 | `wander_smooth` | true | Eased 2D glides, free of the menu limit. Off: B2W2's linear steps and brake, held inside the menu framing (in doubles that leaves little more than the zoom-outs) |
 | `wander_release` | 16 | Ticks a cut wander takes to ease back onto the menu framing (B2W2's 0x236 takes 16) |
+| `wander_through_menus` | true | The wander goes on through the menus and the choice until a move or an effect uses the camera. Off: B2W2's cuts (command screen, doubles move screen, choosing) |
 | `menu_zoom_in` | false | The menu framing limit (see "Menus over the stage") |
 
 ### Where to change what
@@ -184,10 +192,11 @@ numbers, is in `BATTLE_CAMERA_B2W2.md` ("Idle wander").
 - Eased glides instead of B2W2's linear steps and brake (owner's request for a more natural move).
 - The wanders leave the menu limit; B2W2 has no such limit (its menus are on the other screen).
 - `battle_scene.tscn` starts wandering after 60 ticks, B2W2 after 900.
-- B2W2 restarts the count only on the command screen, on the doubles / triples move screen (with
-  0x244) and on a rotation; its singles move screen and its target screen let the wander go on.
-  Tessera restarts it on every menu (`move_menu` in singles too, `menu_changed` for targets and the
-  party), so the wander is cut there.
+- B2W2 cuts a wander on the command screen, on the doubles / triples move screen (with 0x244), on a
+  rotation and on choosing (0x236); Tessera lets it go on until a move or an effect uses the camera
+  (owner's choice, 2026-11-30), so a doubles move menu opened during a wander does not go wide.
+  When no wander plays, Tessera restarts the count on every menu (`move_menu` in singles too,
+  `menu_changed` for targets and the party); B2W2 does not on its singles move and target screens.
 - B2W2 also wanders while a link battle waits for the other player (`BtlvCore_StartWaitMsg`, mode
   WAIT_MSG: the same six, or 0x24a / 0x24b with the regulation flag) and ends with 0x251 or 0x236.
   Tessera's wait panel leaves the camera at rest.

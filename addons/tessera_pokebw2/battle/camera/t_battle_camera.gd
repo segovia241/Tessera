@@ -62,6 +62,9 @@ const KEEP_GAUGES: PackedStringArray = ["transform", "mirrormove", "naturepower"
 ## the menu framing.
 @export var wander_smooth: bool = true
 @export var wander_release: int = 16
+## The wander goes on while the player goes through the menus and chooses; only a move or an effect
+## that uses the camera ends it. Off: B2W2's cuts (command screen, doubles move screen, choosing).
+@export var wander_through_menus: bool = true
 
 var speed: float = 1.0
 var per_side: int = 1
@@ -219,7 +222,7 @@ static func hides_gauges(move_id: String) -> bool:
 ## Plays the camera of a move animation and returns when it ends. `variant` picks the script's
 ## variant (two-turn moves: 0 charges, 1 strikes). Moves without a track use the fallback.
 func play_move(move_id: String, attacker: TBattleSlot, defender: TBattleSlot, variant: int = 0) -> void:
-	_stop_idle()
+	_end_idle()
 	await _wait_free()
 	var target_name: String = target_of(move_id)
 	_prepare(attacker, defender, TBattleCameraPresets.target_of(target_name))
@@ -234,7 +237,7 @@ func play_move(move_id: String, attacker: TBattleSlot, defender: TBattleSlot, va
 
 ## Plays a per-slot effect's camera (`stat_up`, `stat_down`, `switch_in`, `status_par`...).
 func play_effect(key: String, slot: TBattleSlot) -> void:
-	_stop_idle()
+	_end_idle()
 	await _wait_free()
 	_prepare(slot, null, TBattleCameraPresets.TARGET_SELECTED)
 	var track: Dictionary = _effects.get(key, {})
@@ -248,7 +251,7 @@ func play_effect(key: String, slot: TBattleSlot) -> void:
 ## Plays an effect's camera that goes from one Pokémon to another (`ball`: from the player's to the
 ## wild one the Ball is thrown at).
 func play_effect_between(key: String, attacker: TBattleSlot, defender: TBattleSlot) -> void:
-	_stop_idle()
+	_end_idle()
 	await _wait_free()
 	_prepare(attacker, defender, TBattleCameraPresets.TARGET_SELECTED)
 	var track: Dictionary = _effects.get(key, {})
@@ -263,7 +266,7 @@ func play_effect_between(key: String, attacker: TBattleSlot, defender: TBattleSl
 ## Dynamax, Terastallization): a Tessera choice. `focus` goes to the attacker shot, `release`
 ## goes back to the default framing.
 func focus(slot: TBattleSlot) -> void:
-	_stop_idle()
+	_end_idle()
 	await _wait_free()
 	_prepare(slot, null, TBattleCameraPresets.TARGET_USER)
 	_start([["p", 1, TBattleCameraPresets.ATTACKER, fallback_frames, 0, fallback_brake], ["w", 0], ["e"]], 0)
@@ -279,8 +282,11 @@ func release(frames: int = -1, brake: int = -1) -> void:
 
 
 ## The command menu opened for `slot`: B2W2's 0x23f (singles) or 0x240 / 0x241 (doubles), a short
-## pan to the active Pokémon that is then saved; the idle wander starts counting.
+## pan to the active Pokémon that is then saved; the idle wander starts counting. A wander already
+## playing goes on (a Tessera choice, see `_wandering`).
 func command_select(slot: TBattleSlot) -> void:
+	if _wandering():
+		return
 	_stop_idle()
 	var key: String = "command_single"
 	if per_side > 1:
@@ -291,8 +297,11 @@ func command_select(slot: TBattleSlot) -> void:
 	_update_processing()
 
 
-## The move menu opened: in doubles, B2W2's 0x244 (wide over 16 frames, sprites scaled down).
+## The move menu opened: in doubles, B2W2's 0x244 (wide over 16 frames, sprites scaled down). A
+## wander already playing goes on instead.
 func move_menu() -> void:
+	if _wandering():
+		return
 	_stop_idle()
 	_idle_on = true
 	if per_side > 1:
@@ -301,15 +310,21 @@ func move_menu() -> void:
 	_update_processing()
 
 
-## Another choosing screen opened (party, targets): the wander stops and counts again.
+## Another choosing screen opened (party, targets): the count starts again; a wander already
+## playing goes on.
 func menu_changed() -> void:
+	if _wandering():
+		return
 	_stop_idle()
 	_idle_on = true
 	_update_processing()
 
 
 ## The player chose: B2W2's 0x236, back to the default framing over 16 frames, sprite scale reset.
+## A wander already playing goes on until a move or an effect takes the camera (`_end_idle`).
 func leave_menu() -> void:
+	if _wandering():
+		return
 	var was_idle: bool = _idle_on
 	_stop_idle()
 	_idle_on = false
@@ -326,7 +341,7 @@ func leave_menu() -> void:
 ## (`["p", ...]` a preset, `["m", ...]` a move, `["s", ...]` a shake) and `script_stopped` is called
 ## once a wait of the script has seen the camera stop (`BtlvEffvm_WaitNative`).
 func begin_script(attacker: TBattleSlot, defender: TBattleSlot, move_id: String) -> void:
-	_stop_idle()
+	_end_idle()
 	_stop_track()
 	_prepare(attacker, defender, TBattleCameraPresets.target_of(target_of(move_id)))
 
@@ -448,6 +463,21 @@ func _stop_track() -> void:
 		_running = false
 		_ops = []
 		track_finished.emit()
+
+
+## Whether an idle wander is playing and the choosing screens leave it alone: B2W2 cuts it on the
+## command screen, the doubles move screen and on choosing (0x236); Tessera lets it go on through
+## every menu (Fight, Pokémon, Bag, Info, targets) and the choice, and ends it only when a move or an
+## effect uses the camera (`_end_idle`). `wander_through_menus` off: B2W2's cuts.
+func _wandering() -> bool:
+	return wander_through_menus and _idle_playing
+
+
+## A move or an effect takes the camera: the wander and the idle count end, and the view eases out of
+## the menu framing (`wander_release`) as the track starts from where the wander was.
+func _end_idle() -> void:
+	_stop_idle()
+	_idle_on = false
 
 
 func _stop_idle() -> void:

@@ -532,9 +532,22 @@ func _test_idle_wander() -> void:
 	check(camera.mover.is_moving(), "the idle wander starts after 900 ticks")
 	camera.step_ticks(2000)
 	check(camera.mover.is_moving() or camera.is_busy(), "the wander keeps going while the menu stays open")
+	camera.menu_changed()
+	camera.move_menu()
+	camera.leave_menu()
+	check(camera.mover.is_moving() and camera._idle_on, "wander_through_menus: menus and choosing leave the wander going")
+	camera.play_effect("stat_up", scene.slot_for("p1a"))
+	check(not camera._idle_on and not camera.mover.flags & TBattleCameraMover.GLIDE, "a camera effect ends the wander")
+	camera.speed = 0.0
+	camera.step_ticks(200)
+	camera.wander_through_menus = false
+	camera.command_select(scene.slot_for("p1a"))
+	camera.speed = 1.0
+	camera.step_ticks(camera.idle_ticks + 50)
 	camera.speed = 0.0
 	driver.perform(rig.client.expected_choices[1])
-	check(camera.is_at_default(), "leaving the menu returns to the default framing")
+	check(camera.is_at_default(), "wander_through_menus off: leaving the menu returns to the default framing")
+	camera.wander_through_menus = true
 	camera.set_process(false)
 	await _free(rig)
 
@@ -578,7 +591,9 @@ func _test_idle_wander_smooth() -> void:
 	check(glided, "doubles idle: the wander glides")
 	check(farthest > 20.0, "doubles idle: the wander sweeps the stage although the menu framing stays put (%.1f px)" % farthest)
 	check(biggest_step < 12.0, "doubles idle: no jump between ticks (%.2f px)" % biggest_step)
+	camera.wander_through_menus = false
 	camera.menu_changed()
+	camera.wander_through_menus = true
 	biggest_step = 0.0
 	before = stage.position
 	for i: int in camera.wander_release + 1:
@@ -586,7 +601,8 @@ func _test_idle_wander_smooth() -> void:
 		biggest_step = maxf(biggest_step, stage.position.distance_to(before))
 		before = stage.position
 	check(biggest_step < 0.25 * farthest + 4.0, "cut wander: eases back instead of jumping (%.2f px a tick)" % biggest_step)
-	check(stage.position.distance_to(rest) < 0.5 and is_equal_approx(stage.scale.x, 1.0), "cut wander: back on the doubles menu framing")
+	var state: Vector3 = camera.mover.state()
+	check(camera._shown(state).is_equal_approx(camera._limited(state)) and is_equal_approx(stage.position.x, rest.x * stage.scale.x + 320.0 * (1.0 - stage.scale.x)), "cut wander: back inside the doubles menu framing (centred, no zoom in)")
 	camera.wander_smooth = false
 	camera.step_ticks(camera.idle_ticks + 1)
 	check(camera.mover.flags & TBattleCameraMover.GLIDE == 0, "wander_smooth off: B2W2's linear steps")

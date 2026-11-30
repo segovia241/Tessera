@@ -90,6 +90,7 @@ static func truck_command(ctx: TScriptContext, _a: PackedStringArray) -> Variant
 	var camera: Camera2D = player.camera if "camera" in player else null
 	var state: Dictionary = {"stage": 0, "timer": 0, "bob": 0, "step": 0, "step_timer": 0, "done": false}
 	var tick: Callable = _tick.bind(map, camera, cover, state)
+	state["tick"] = tick
 	map.get_tree().process_frame.connect(tick)
 	return _waiter.bind(state, map, tick)
 
@@ -121,10 +122,19 @@ static func _bob(time: int) -> int:
 	return 1 if time % 10 <= 4 else 0
 
 
-## One frame of `Task_HandleTruckSequence` and the camera tasks.
-static func _tick(map: TesseraMap, camera: Camera2D, cover: ColorRect, state: Dictionary) -> void:
-	if not is_instance_valid(map) or bool(state["done"]):
+## One frame of `Task_HandleTruckSequence` and the camera tasks. The nodes come untyped: once the
+## map is gone (left by a warp, the game closed) they may be freed, and a typed parameter would fail
+## before the function runs; then it disconnects itself.
+static func _tick(map_node: Variant, camera_node: Variant, cover_node: Variant, state: Dictionary) -> void:
+	if not is_instance_valid(map_node) or bool(state["done"]):
+		var tree: SceneTree = Engine.get_main_loop() as SceneTree
+		var tick: Callable = state.get("tick", Callable())
+		if tree != null and tick.is_valid() and tree.process_frame.is_connected(tick):
+			tree.process_frame.disconnect(tick)
 		return
+	var map: TesseraMap = map_node as TesseraMap
+	var camera: Camera2D = camera_node as Camera2D if is_instance_valid(camera_node) else null
+	var cover: ColorRect = cover_node as ColorRect if is_instance_valid(cover_node) else null
 	var pan: Vector2 = Vector2.ZERO
 	var stage: int = int(state["stage"])
 	state["timer"] = int(state["timer"]) + 1
