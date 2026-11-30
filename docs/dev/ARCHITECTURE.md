@@ -345,7 +345,9 @@ scripts. `TDebugFlags` is the debug menu entry. Details: `docs/dev/FLAGS.md`.
 Game screens are scenes designed at 640x360 and shown through `TesseraScreenHost`, which scales
 and centres them in any window. `TGameScreen` is their base, `TGameScreens` the stack and the
 registry of the scene each screen id opens (`tessera/screens/<id>` overrides it per game).
-`TGameBoot.ensure()` calls the `tessera_boot.gd` of every area and module. `TStartMenu` holds the
+`TGameBoot.ensure()` calls the `tessera_boot.gd` of every area and module, and their
+`tessera_late_boot.gd`, which `TGameBoot.begin()` compiles on a loader thread behind the title
+(GAME_SHELL.md). `TStartMenu` holds the
 entries of the in-game menu, `TSavePreviews` what a save shows before loading, `TSettings` the
 player's options and `TAudio` the buses. `TGameQuit` (`quit/`, a node the runtime's boot puts on the
 root) closes the game in order: it takes over the window's close and the back button

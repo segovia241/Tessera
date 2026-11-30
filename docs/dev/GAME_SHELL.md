@@ -85,6 +85,24 @@ ships its own boot script, in its own folder, that registers its screens, option
 menu entries and save previews. No shared list is edited and a module boots only if it is in the
 build. `TGameBoot.booted()` lists what ran.
 
+An area whose boot script names a class that is slow to compile ships `tessera_late_boot.gd`
+instead. In the Pokémon module these are `battle/link`, `battle/wild`, `center`, `debug`,
+`encounters`, `evolution`, `field` and `items`: each names the battle simulator (`TShowdownEngine`,
+whose core, `battle.gd` and the scripts it names, takes about 1.3 s to compile on a desktop) or a
+class that leads to it, and loading any one of them compiled the whole group, about 2.2 s, before
+the first frame. The main scene (`TTitleBoot`) and the title call `TGameBoot.begin()`: it runs the
+plain boot scripts, then asks `ResourceLoader.load_threaded_request` for the late ones, so they
+compile on a loader thread while the title shows; when all are loaded their `boot()` runs on the
+main thread, in path order, and the screens are warmed (`TGameScreens.warm`).
+`TGameBoot.ensure()` still means "everything has booted": called before the thread is done (the
+title menu, a map, a battle, a test), it waits for the thread or loads them at once.
+`TGameBoot.is_complete()` says whether the late ones ran.
+
+Measured on the x86_64 Android emulator, a cold start of a new Pokémon-template game: the title
+showed after 3.7–4.1 s before, 1.75 s now; the late boot scripts are done about 1.4 s after the
+title shows, with no frame of the main thread over 17 ms meanwhile (40 ms on the first start
+after installing). The rest before the title is the engine's own start, under its boot splash.
+
 ## Registries systems share
 
 - `TStartMenu` (static): `register(id, title_key, screen_id, order, icon) -> Entry`; an `Entry`

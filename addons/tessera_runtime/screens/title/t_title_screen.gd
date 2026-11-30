@@ -40,7 +40,7 @@ var intro_plays: int = 0
 
 
 func _opened() -> void:
-	TGameBoot.ensure()
+	TGameBoot.begin()
 	if animations != null and not animations.animation_finished.is_connected(_on_animation_finished):
 		animations.animation_finished.connect(_on_animation_finished)
 	if args.get("skip_intro", false) == true:

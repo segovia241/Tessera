@@ -20,7 +20,7 @@ Everything is in the `pokebw2` module. The runtime needed no change: the world's
 | `addons/tessera_pokebw2/encounters/t_bw2_encounter_table.gd`, `t_bw2_encounter_slot.gd` | The table resource and its slots, slot odds, rate settings |
 | `addons/tessera_pokebw2/encounters/t_bw2_encounter_import.gd` | `TBw2EncounterImport`: pokebw2 and pokeemerald data to tables, pokebw2's wild held items |
 | `addons/tessera_pokebw2/encounters/t_bw2_encounter_debug.gd` | The debug menu's "Wild encounters" |
-| `addons/tessera_pokebw2/encounters/tessera_boot.gd` | Registers behaviors, the screen id and the map hook |
+| `addons/tessera_pokebw2/encounters/tessera_late_boot.gd` | Registers behaviors, the screen id and the map hook |
 | `addons/tessera_pokebw2/screens/encounter/` | The transition: `bw2_encounter_transition.tscn`, `TBw2EncounterTransition` (screen id `encounter_transition`) |
 | `addons/tessera_pokebw2/flags/t_bw2_flags.gd` | `FLAG_NO_ENCOUNTERS`, `VAR_REPEL_STEP_COUNT` |
 | `tools/pokebw2/import_encounters.gd` | Command line importer; `--demo <pokeemerald>` writes the demo's tables |

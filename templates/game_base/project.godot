@@ -6,6 +6,8 @@ config/name="New Tessera Game"
 config/description="A grid RPG made with Tessera."
 run/main_scene="res://addons/tessera_runtime/screens/title/title_boot.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/bg_color=Color(0, 0, 0, 1)
+boot_splash/show_image=false
 
 [autoload]
 
