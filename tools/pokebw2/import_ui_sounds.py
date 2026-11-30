@@ -30,11 +30,21 @@ SOUNDS = {
     "exp": "the experience bar fills (btlv_gauge.c)",
     "expmax": "the experience bar reaches the next level",
     "fld_07": "a trainer spots the player: the \"!\" bubble (fldeff_emotion_bubble.c)",
+    "tb_start": "a side's party ball gauge starts to slide in at a trainer battle's start (btlv_b_gauge.c)",
+    "tb_kon": "a ball of the gauge stops in its place",
+    "tb_kara": "an empty place of the gauge stops in its place",
     "toujou_small": "a Pokémon a trainer sent out lands, under 50 kg (effect 008)",
     "toujou_mid": "the same, from 50 kg",
     "toujou_large": "the same, from 150 kg",
     "message": "the level-up stats window shows its next page or closes (plist_item.c, btlv_scu.c)",
 }
+## Sounds taken from the game running in DeSmuME instead of rendered: NoomEngine's renderer has no
+## PSG noise channel, which SEQ_SE_TB_START plays on. It was recorded in Route 20's trainer battle
+## with every channel but 15 muted (`CommonSettings.spu_muteChannels`), from the frame it takes the
+## channel to the end of its second note (0.56 s), and raised 11 dB, as much as the renderer raises
+## SEQ_SE_TB_KARA over the same recording, so the two keep the game's balance. It is kept in the
+## repository; this script never writes it.
+RECORDED = {"tb_start"}
 JINGLES = {
     "lvup": "a Pokémon grows a level in battle (btl_client.c, SEQ_ME_LVUP)",
 }
@@ -48,7 +58,7 @@ def main() -> None:
     out_dir = ROOT / "addons/tessera_pokebw2/audio/se"
     out_dir.mkdir(parents=True, exist_ok=True)
     for name in SOUNDS:
-        if (out_dir / (name + ".ogg")).exists():
+        if name in RECORDED or (out_dir / (name + ".ogg")).exists():
             continue
         raw = out_dir / (name + ".raw.ogg")
         render(str(pokebw2 / "res/sound"), name, str(raw), group="se", one_shot=True)

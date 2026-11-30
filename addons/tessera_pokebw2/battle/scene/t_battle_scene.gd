@@ -38,6 +38,10 @@ const HIDES_PAD: StringName = &"battle"
 const PROMPT_NAME: String = "[color=#f8e830]%s[/color]"
 
 @export var presenter: TBattlePresenter
+## Each side's party balls at the battle's start (`TBattleBallGauge`, B2W2's `btlv_b_gauge.c`):
+## the foe trainer's as it challenges, the player's before its first Pokémon comes out.
+@export var foe_ball_gauge: TBattleBallGauge
+@export var player_ball_gauge: TBattleBallGauge
 ## The HP boxes stay on screen while a message is read, as in B2W2 (off: they leave for each message).
 @export var huds_with_messages: bool = true
 ## Black 2 / White 2's camera: moves only the `Stage` node; the HUD never moves.

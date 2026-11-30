@@ -107,6 +107,9 @@ var foes_first: bool = false
 ## as they come in (the trainer goes).
 var foe_intro: Callable = Callable()
 var foe_leave: Callable = Callable()
+## The states of a side's party for its ball gauge (`func(own: bool) -> Array[int]`, one
+## `TBattleBallGauge.State` a place), set by the battle's owner; without it no gauge shows.
+var ball_states: Callable = Callable()
 ## How long the line of a trainer sending out its Pokémon stays once typed (measured on the real
 ## game: 88 frames); then the message window fades out (`hide_ui`) as the Ball is thrown, and comes
 ## back once the Pokémon is out.
@@ -469,6 +472,7 @@ func _play_entries(events: Array[TBattleEvent]) -> void:
 		names.append(mon.name)
 		slots.append(scene.slot_for(TBattleState.position_of(event.actor)))
 	if own:
+		await _own_gauge_in()
 		await say(_text(&"BATTLE_MSG_GO", {"pokemon": _join_names(names)}), short_message_time)
 	elif not wild:
 		await _foe_opening()
@@ -496,6 +500,7 @@ func _play_entries(events: Array[TBattleEvent]) -> void:
 		await get_tree().process_frame
 	await _camera_done()
 	if own:
+		_clear_gauge(scene.player_ball_gauge)
 		await hide_ui(false)
 		show_ui()
 	for i: int in slots.size():
@@ -544,7 +549,27 @@ func _foe_going() -> void:
 		_thrown_from = trainer if trainer != null and trainer.visible else null
 		if _thrown_from != null:
 			await hide_ui(false)
+		_clear_gauge(scene.foe_ball_gauge)
 		leave.call()
+
+
+## The player's ball gauge slides in before its first Pokémon is sent out, which waits for it
+## (`BtlvScu_StepPlayerSendOutSingle`: `BtlvEffect_IsBallGaugeBusy(0)`).
+func _own_gauge_in() -> void:
+	var gauge: TBattleBallGauge = scene.player_ball_gauge
+	if gauge == null or not ball_states.is_valid() or speed <= 0.0 or state.turn > 0:
+		return
+	var states: Array[int] = ball_states.call(true)
+	gauge.slide_in(states)
+	while gauge.is_busy():
+		await get_tree().process_frame
+
+
+## B2W2 takes a ball gauge away at once (`BtlvEffect_DelBallGauge`): the foe's as its first
+## Pokémon is thrown, the player's once its first one is out.
+func _clear_gauge(gauge: TBattleBallGauge) -> void:
+	if gauge != null and gauge.visible:
+		gauge.clear()
 
 
 func _send_hold() -> float:
@@ -591,6 +616,8 @@ func _play_switch(event: TBattleEvent) -> void:
 	var mon: TBattleState.Mon = state.apply(event)
 	if event.type == "switch":
 		if own:
+			if before == null and state.turn == 0:
+				await _own_gauge_in()
 			await say(_text(&"BATTLE_MSG_GO", {"pokemon": mon.name}), short_message_time)
 		elif wild_opening:
 			pass
@@ -616,6 +643,8 @@ func _play_switch(event: TBattleEvent) -> void:
 				camera.play_effect(_entry_shot(own) if opening else "switch_in", slot)
 			await _bring_in(slot, mon.species if cries else "")
 			await _camera_done()
+			if own:
+				_clear_gauge(scene.player_ball_gauge)
 			if slot.hp_box != null and slot.mon == mon:
 				slot.hp_box.visible = true
 	if wild_opening:

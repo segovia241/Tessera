@@ -57,6 +57,8 @@
 [ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/kon.ogg" id="se_kon"]
 [ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/bowa1.ogg" id="se_bowa1"]
 [ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/getting.ogg" id="se_getting"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/battle/scene/ball_gauge_foe.tscn" id="ball_gauge_foe"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/battle/scene/ball_gauge_player.tscn" id="ball_gauge_player"]
 
 [sub_resource type="Gradient" id="Gradient_1"]
 offsets = PackedFloat32Array(0, 0.375, 0.8125, 1)
@@ -98,7 +100,7 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
-[node name="BattleScene" type="Control" node_paths=PackedStringArray("presenter", "camera", "message_box", "command_menu", "move_menu", "target_menu", "party_menu", "bag_menu", "status_menu", "wait_panel", "wait_cancel_button", "layouts")]
+[node name="BattleScene" type="Control" node_paths=PackedStringArray("presenter", "camera", "message_box", "command_menu", "move_menu", "target_menu", "party_menu", "bag_menu", "status_menu", "wait_panel", "wait_cancel_button", "layouts", "foe_ball_gauge", "player_ball_gauge")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -107,6 +109,8 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("8_battle_the")
 script = ExtResource("1_t_battle_s")
+foe_ball_gauge = NodePath("Ui/Hud/FoeBallGauge")
+player_ball_gauge = NodePath("Ui/Hud/PlayerBallGauge")
 presenter = NodePath("Presenter")
 camera = NodePath("Camera")
 message_box = NodePath("Ui/Hud/MessageBox")
@@ -419,3 +423,20 @@ pixel_perfect = false
 idle_ticks = 60
 shots = ExtResource("19_camera_sh")
 tracks = ExtResource("20_camera_tr")
+
+[node name="FoeBallGauge" parent="Ui/Hud" instance=ExtResource("ball_gauge_foe")]
+visible = false
+layout_mode = 0
+scale = Vector2(2, 2)
+
+[node name="PlayerBallGauge" parent="Ui/Hud" instance=ExtResource("ball_gauge_player")]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -512.0
+offset_right = -256.0
+offset_bottom = 192.0
+grow_horizontal = 0
+scale = Vector2(2, 2)

@@ -43,6 +43,13 @@ Writes addons/tessera_pokebw2/battle/scene/art/bw2/:
   tiles 28-29 and 30-31, whose mark fills its bottom ten rows).
 - hp_fill_<green|yellow|red>.png, exp_fill.png: the full 8-dot tiles the gauge copies into the bars
   (434.png tiles 8, 17, 26 and 40), repeated across the bar by the game.
+- ball_gauge_balls.png: the balls of a side's party gauge at a trainer battle's start (btlv_b_gauge.c),
+  the 25 first cells of 461.ncer (459.png in 460.pal), 16x16 each in a row: 0 to 7 a Pokémon that can
+  fight, 8 to 15 one with a status, 16 to 23 a fainted one (each a roll, played by 462.nanr at 4 frames a
+  cell, forward on the player's side and backward on the foe's; the first cell once it stops), 24 an empty
+  place.
+- ball_gauge_frame_foe.png, ball_gauge_frame_player.png: the gauge's bar (cells 25 and 26), 192 wide; the
+  actor's point is at (112, 2) of the foe's and (64, 2) of the player's.
 """
 import struct
 import sys
@@ -373,6 +380,31 @@ def ability_plate(btlv: Path, screen_file: str, bank: int, region: tuple) -> Ima
     return out
 
 
+def cell_image(btlv: Path, cells: list, index: int, palette: list, boundary: int) -> tuple:
+    """Cell `index` of the ball gauge drawn on its own, and where the actor's point is in it."""
+    cell = cells[index]
+    left = min(oam["x"] for oam in cell)
+    top = min(oam["y"] for oam in cell)
+    right = max(oam["x"] + oam["w"] for oam in cell)
+    bottom = max(oam["y"] + oam["h"] for oam in cell)
+    out = Image.new("RGBA", (right - left, bottom - top), (0, 0, 0, 0))
+    draw_cell(out, (-left, -top), cell, Image.open(btlv / "459.png"), palette, boundary)
+    return out, (-left, -top)
+
+
+def ball_gauge(btlv: Path) -> None:
+    palette = read_palette(btlv / "460.pal")
+    cells, boundary = read_cells(btlv / "461.ncer")
+    balls = Image.new("RGBA", (16 * 25, 16), (0, 0, 0, 0))
+    for index in range(25):
+        balls.alpha_composite(cell_image(btlv, cells, index, palette, boundary)[0], (16 * index, 0))
+    balls.save(OUT / "ball_gauge_balls.png")
+    for index, side in ((25, "foe"), (26, "player")):
+        image, point = cell_image(btlv, cells, index, palette, boundary)
+        image.save(OUT / ("ball_gauge_frame_%s.png" % side))
+        print("ball gauge frame", side, image.size, "point", point)
+
+
 def main() -> None:
     pokebw2 = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parent / "pokebw2"
     btlv = pokebw2 / BTLV
@@ -424,6 +456,7 @@ def main() -> None:
     ability_plate(btlv, "485.nscr", 1, (0, 14, 18, 4)).save(OUT / "ability_player.png")
     ability_plate(btlv, "486.nscr", 2, (15, 6, 17, 4)).save(OUT / "ability_foe.png")
     stat_window(btlv).save(OUT / "stat_window.png")
+    ball_gauge(btlv)
     print("battle HUD art written to", OUT)
 
 

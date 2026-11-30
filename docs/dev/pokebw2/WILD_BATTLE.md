@@ -215,7 +215,19 @@ is 14.7 DS pixels and the stage here is about twice as big, a little less so the
 screen with the camera framing the foe higher than the game. The times were measured
 against the real game in DeSmuME (Route 20 youngster) and match it within a few frames. A class
 without an imported sprite only says the line.
-Not done yet: doubles, the ball gauges of each side, the trainer's throwing pose (it
+Each side's party shows as a ball gauge (`TBattleBallGauge`, `ball_gauge_foe.tscn` and
+`ball_gauge_player.tscn` in the HUD at x2; B2W2's `btlv_b_gauge.c`): six places, a ball that can
+fight, one with a status, a fainted one or an empty place (`TBw2WildBattle.gauge_states`, as
+`BtlvScu_SetupBallGauge`). The foe's slides in with "You are challenged by X!" and goes at once
+as its first Pokémon is thrown; the player's slides in before its first Pokémon is sent out (wild
+battles too), which waits for it, and goes once that Pokémon is out. The bar comes at once and each
+ball 6 frames after the one before, 12 pixels a frame, a little past its place and back 2 a frame,
+rolling; as it stops it plays SEQ_SE_TB_KON (SEQ_SE_TB_KARA for an empty place) on one of two
+players in turn, and the slide starts with SEQ_SE_TB_START. The art comes from 459.png, 461.ncer
+and 462.nanr (`import_battle_ui.py`). SEQ_SE_TB_START plays on the PSG noise channel, which the
+sound renderer lacks: it is a recording of the game in DeSmuME (channel 15 alone). The sounds play
+at -15 and -17.5 dB, measured against the battle music in the same recording.
+Not done yet: doubles, the trainer's throwing pose (it
 fades with its standing frame), the Ball the Pokémon is really in (the scene uses the
 Poké Ball's), the player's trainer throwing from behind, the trainer jumping out of grass, two
 trainers at once.

@@ -319,6 +319,7 @@ func _trainer_intro() -> void:
 	var presenter: TBattlePresenter = scene.presenter
 	var name: String = str(context.get("trainer_name", ""))
 	if trainer == null or not trainer.setup(TBw2TrainerClasses.front_sprite(str(context.get("trainer_class", "")))):
+		_foe_gauge_in()
 		await _say(&"BW2_BATTLE_CHALLENGED", {"trainer": name})
 		return
 	trainer.speed = presenter.speed
@@ -327,6 +328,7 @@ func _trainer_intro() -> void:
 	if presenter.speed <= 0.0:
 		trainer.modulate = Color.WHITE
 		trainer.play(TBattleTrainerSprite.STAND)
+		_foe_gauge_in()
 		await _say(&"BW2_BATTLE_CHALLENGED", {"trainer": name})
 		return
 	trainer.modulate = Color.BLACK
@@ -345,6 +347,7 @@ func _trainer_intro() -> void:
 	trainer.play(TBattleTrainerSprite.APPEAR)
 	await presenter.wait(TRAINER_LINE_AFTER / 60.0)
 	presenter.show_ui()
+	_foe_gauge_in()
 	await _say(&"BW2_BATTLE_CHALLENGED", {"trainer": name})
 	while appearing[0] and is_instance_valid(trainer):
 		await _tree.process_frame
@@ -426,6 +429,28 @@ func player_name() -> String:
 	return name if not name.is_empty() else str(TranslationServer.translate(&"BW2_BATTLE_PLAYER"))
 
 
+## The places of a party for its ball gauge (B2W2's `BtlvScu_SetupBallGauge`): a fainted Pokémon,
+## one with a status, one that cannot fight (an egg) shown as an empty place, or one that can.
+static func gauge_states(members: Array[TPokemon]) -> Array[int]:
+	var states: Array[int] = []
+	for member: TPokemon in members.slice(0, 6):
+		if member.egg:
+			states.append(TBattleBallGauge.State.EMPTY)
+		elif member.is_fainted():
+			states.append(TBattleBallGauge.State.FAINTED)
+		elif not member.status.is_empty():
+			states.append(TBattleBallGauge.State.STATUS)
+		else:
+			states.append(TBattleBallGauge.State.ABLE)
+	return states
+
+
+## The foe trainer's ball gauge slides in with its challenge (`BtlvScu_StepOneTrainerAppear`).
+func _foe_gauge_in() -> void:
+	if scene.foe_ball_gauge != null and scene.presenter.speed > 0.0:
+		scene.foe_ball_gauge.slide_in(gauge_states(wild))
+
+
 func _prepare_scene() -> void:
 	scene.external_actions = true
 	scene.allow_bag = true
@@ -444,6 +469,8 @@ func _prepare_scene() -> void:
 		presenter.foe_intro = _trainer_intro
 		presenter.foe_leave = _trainer_leave
 	presenter.exp_fraction_for = exp_fraction
+	presenter.ball_states = func(own: bool) -> Array[int]:
+		return gauge_states(TParty.current().members if own else wild)
 	if context.has("speed"):
 		presenter.speed = float(context["speed"])
 	presenter.custom_events = {

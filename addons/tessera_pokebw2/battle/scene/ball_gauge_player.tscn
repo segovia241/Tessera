@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/scene/t_battle_ball_gauge.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/ball_gauge_frame_player.png" id="2_bar"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/ball_gauge_balls.png" id="3_balls"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/tb_start.ogg" id="4_start"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/tb_kon.ogg" id="5_stop"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/tb_kara.ogg" id="6_empty"]
+
+[node name="BallGauge" type="Control" node_paths=PackedStringArray("balls", "bar")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 256.0
+offset_bottom = 192.0
+mouse_filter = 2
+script = ExtResource("1_script")
+balls = [NodePath("Ball1"), NodePath("Ball2"), NodePath("Ball3"), NodePath("Ball4"), NodePath("Ball5"), NodePath("Ball6")]
+bar = NodePath("Bar")
+from_left = false
+start_sound = ExtResource("4_start")
+stop_sound = ExtResource("5_stop")
+empty_sound = ExtResource("6_empty")
+
+[node name="Bar" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(120, 118)
+texture = ExtResource("2_bar")
+centered = false
+
+[node name="Ball1" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(166, 112)
+texture = ExtResource("3_balls")
+hframes = 25
+frame = 0
+
+[node name="Ball2" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(181, 112)
+texture = ExtResource("3_balls")
+hframes = 25
+frame = 8
+
+[node name="Ball3" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(196, 112)
+texture = ExtResource("3_balls")
+hframes = 25
+frame = 16
+
+[node name="Ball4" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(211, 112)
+texture = ExtResource("3_balls")
+hframes = 25
+frame = 24
+
+[node name="Ball5" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(226, 112)
+texture = ExtResource("3_balls")
+hframes = 25
+frame = 24
+
+[node name="Ball6" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(241, 112)
+texture = ExtResource("3_balls")
+hframes = 25
+frame = 24
