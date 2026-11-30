@@ -25,7 +25,7 @@ project's window size, so what you see in the editor is what the game shows.
 | `Ui/Hud/MoveMenu` | The four moves and the Mega / Z-Move / Dynamax / Tera buttons (hidden; show it to edit) |
 | `Ui/Hud/TargetMenu` | Target choice in doubles (hidden) |
 | `Ui/Hud/PartyMenu` | The team, for switching and choosing leads (hidden) |
-| `Ui/Hud/WaitPanel` | The Cancel button shown while waiting for the other side (hidden) |
+| `Ui/Hud/WaitPanel` | The Cancel button shown while waiting for another player (hidden); never against the game |
 
 "Near" is always the player's own side, "Far" the opponent, whichever seat the player has.
 

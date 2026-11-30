@@ -30,3 +30,9 @@ func forfeit() -> void:
 func is_active() -> bool:
 	return session.is_running()
 
+
+func waits_for_players() -> bool:
+	for other: String in session.setup.seat_ids():
+		if other != seat and not session.is_ai_seat(other):
+			return true
+	return false

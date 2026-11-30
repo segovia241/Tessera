@@ -1,0 +1,6 @@
+# Tessera
+
+The work instructions in `docs/work/` are mandatory.
+
+@docs/work/README.md
+@docs/work/CAPTURES.md

@@ -59,6 +59,7 @@ func _test_vs_ai() -> void:
 	var setup: TBattleSetup = TBattleSetup.vs_ai(TBattleFixtures.TEAM_A, TBattleFixtures.TEAM_B, TBattleBackend.SINGLES, "Ann", "Rival")
 	setup.battle_seed = "sodium,00112233445566778899aabbccddeeff"
 	var session: TBattleSession = TBattleSession.new(setup, backend)
+	check(not session.client("p1").waits_for_players(), "vs AI: nobody to wait for, the game plays the other seat")
 	var requests_for: PackedStringArray = PackedStringArray()
 	session.side_request.connect(func(side: String, _r: TBattleRequest) -> void: requests_for.append(side))
 	var seat: TBattleTestSeat = TBattleTestSeat.new(session.client("p1"), "player")
@@ -87,6 +88,7 @@ func _test_hot_seat() -> void:
 	var setup: TBattleSetup = TBattleSetup.hot_seat(TBattleFixtures.TEAM_A, TBattleFixtures.TEAM_B)
 	var session: TBattleSession = TBattleSession.new(setup, backend)
 	check(not session.setup.battle_seed.is_empty(), "hot-seat: a seed is picked when none is given")
+	check(session.client("p1").waits_for_players(), "hot-seat: a choice waits for the other player")
 	var one: TBattleTestSeat = TBattleTestSeat.new(session.client("p1"), "one")
 	var two: TBattleTestSeat = TBattleTestSeat.new(session.client("p2"), "two")
 	session.start()

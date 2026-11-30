@@ -155,9 +155,13 @@ and `DisplayServer.screen_get_scale()` elsewhere. It runs on start, on `size_cha
 - Copies go through `DirAccess` + `FileAccess`, never OS commands, so they read from a `.pck`. In an
   exported build Godot converts and remaps resources (`.gd`, `.tscn`, images), so the original files
   are not in the pack. For that case `tools/build/build_bundles.gd` packs every source folder into
-  `res://app/bundles/<path>.zip` (`godot --headless --path . -s res://tools/build/build_bundles.gd`
-  before exporting), the export preset must add `app/bundles/*.zip` to its include filter, and the
-  service extracts those zips when `prefer_bundles` is on (default: not running in the editor).
+  `res://app/bundles/<path>.tbundle`, the export preset must add `app/bundles/*.tbundle` to its
+  include filter, and the service extracts those bundles when `prefer_bundles` is on (default: not
+  running in the editor).
+- Export with `tools/build/export.sh [preset] [output]` (default: `Android` to
+  `build/android/tessera.apk`): it builds the bundles again and then exports. Nothing else rebuilds
+  them, so a plain `--export-debug` ships the bundles of the last build and the projects that app
+  makes get old addons. A project is a copy made when it was created: it never takes later changes.
 - Registry `user://projects.json`: `{"version": 1, "projects": [{name, path, last_opened}]}`.
   `list_projects()` (newest first, skips folders that disappeared), `register`, `touch`, `forget`,
   `find_project`.

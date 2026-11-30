@@ -867,7 +867,7 @@ func _is_final(choice: String) -> bool:
 func _show_waiting(can_cancel: bool) -> void:
 	_waiting_shown = true
 	if wait_panel != null:
-		wait_panel.visible = can_cancel
+		wait_panel.visible = can_cancel and (client == null or client.waits_for_players())
 	if partner_client != null or (client != null and client.is_partner()):
 		message_box.show_text(tr(&"BATTLE_WAITING_PARTNER" if is_waiting_for_partner() else &"BATTLE_WAITING"))
 		return

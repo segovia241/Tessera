@@ -61,3 +61,9 @@ func set_partner_waiting(value: bool) -> void:
 
 func is_partner() -> bool:
 	return not slots.is_empty()
+
+
+## Whether a choice sent from this seat may have to wait for another player's. False when the
+## game plays every other seat: it answers at once, so there is nothing to wait for or to cancel.
+func waits_for_players() -> bool:
+	return true

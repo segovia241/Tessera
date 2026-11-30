@@ -17,6 +17,8 @@ const SCENE: String = "res://addons/tessera_runtime/input/touch_controls.tscn"
 
 ## Why the pad is hidden now (`hide_for`), e.g. &"battle": a screen played by touching it.
 static var hidden_by: Dictionary[StringName, bool] = {}
+## The layer made by `ensure` until it is in the tree (it is added at the end of the frame).
+static var _pending: TesseraTouchLayer = null
 
 
 ## Whether the game shows an on-screen controller here.
@@ -28,14 +30,16 @@ static func wanted() -> bool:
 static func ensure(tree: SceneTree) -> TesseraTouchPad:
 	if tree == null or tree.root == null or not wanted():
 		return null
-	var existing: TesseraTouchPad = pad(tree)
-	if existing != null:
-		return existing
-	var layer: TesseraTouchLayer = (load(SCENE) as PackedScene).instantiate() as TesseraTouchLayer
-	layer.name = LAYER_NAME
+	var layer: TesseraTouchLayer = tree.root.get_node_or_null(NodePath(String(LAYER_NAME))) as TesseraTouchLayer
+	if layer == null and _pending != null and is_instance_valid(_pending) and not _pending.is_queued_for_deletion():
+		layer = _pending
+	if layer == null:
+		layer = (load(SCENE) as PackedScene).instantiate() as TesseraTouchLayer
+		layer.name = LAYER_NAME
+		_pending = layer
+		tree.root.add_child.call_deferred(layer)
 	var made: TesseraTouchPad = layer.get_node(NodePath(String(PAD_NAME))) as TesseraTouchPad
 	made.global = true
-	tree.root.add_child.call_deferred(layer)
 	return made
 
 
