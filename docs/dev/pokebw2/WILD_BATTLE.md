@@ -217,7 +217,11 @@ owner's choice, by the node's scale in `battle_scene.tscn`) stands as a black sh
 while the camera goes from the foe's shot to the default framing (`trainer_intro`, 0x237; on the
 flat stage it starts on the foe's shot instead of B2W2's low view behind the trainer), its colours
 come back, it plays its appearing animation and "You are challenged by X!" shows; the battle goes on
-once the animation is over (0x238) and it stands. "X sent out Y!" stays 88 frames once typed
+once the animation is over (0x238) and it stands. The appearing and the going are
+`TBw2WildBattle.trainers_appear(battle_scene, trainers, announce)` and `trainers_leave(battle_scene)`,
+static so a battle between players (`TBw2LinkBattle`) opens the same way with the other player's
+front sprite (`TBw2TrainerClasses.player_front_sprite`, `front/pkmn_trainer_nate` and `_rosa`,
+imported with `tools/pokebw2/import_trainers.py`). "X sent out Y!" stays 88 frames once typed
 (`trainer_send_hold`), the message window fades out over 6 (`hide_ui`) and the trainer throws
 (0x239, effects/008.s, `TBattleEffects.send_out`): it shrinks to 0.8, moves a little and fades over
 20 frames while the Ball (its own particle, resource 48 + 4 x (its number - 1), in

@@ -1,7 +1,7 @@
 extends TTest
 ## Battles between players on the field (`TBw2LinkBattles`, `TBw2LinkEngine`): the teams the party
-## sends, the computer's team when two players team up, and B2W2's rules on the host's simulator
-## (no team preview, no Dynamax). The field and network flow is tried with two games in
+## sends, the computer's team when two players team up, the sprites the other player of a duel
+## shows with, and B2W2's rules on the host's simulator (no team preview, no Dynamax). The field and network flow is tried with two games in
 ## `~/.cache/tessera_tests/link/link.gd`.
 
 
@@ -39,6 +39,9 @@ func _test_badge() -> void:
 	check(ball != null and ball.texture != null and ball.texture.get_size() == Vector2(16, 16), "a 16 pixel Poké Ball, at its own size")
 	check(player != null and player.autoplay == &"wobble" and player.get_animation(&"wobble").loop_mode == Animation.LOOP_LINEAR, "that rocks in a loop")
 	check(not links.is_battling(1234), "nobody is battling until the host says so")
+	check(not links.is_girl(1234), "a player not heard from yet shows as Nate")
+	check(not TBw2TrainerClasses.player_front_sprite(false).is_empty() and not TBw2TrainerClasses.player_front_sprite(true).is_empty(),
+		"Nate's and Rosa's front sprites, for the other player of a duel")
 	badge.free()
 	links.free()
 

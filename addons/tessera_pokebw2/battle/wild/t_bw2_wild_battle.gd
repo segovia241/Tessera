@@ -443,10 +443,19 @@ func _say_challenge() -> void:
 ## over (0x238) and the trainers stand.
 func _trainer_intro() -> void:
 	var trainers: Array[TBattleTrainerSprite] = _foe_trainers()
-	var presenter: TBattlePresenter = scene.presenter
-	if trainers.is_empty():
+	await trainers_appear(scene, trainers, func() -> void:
 		_foe_gauge_in()
-		await _say_challenge()
+		await _say_challenge())
+
+
+## The appearing of `trainers` on `battle_scene`'s stage (`_trainer_intro`; also the other player of a
+## battle between players, `TBw2LinkBattle`), with `announce` awaited for the challenge line once
+## they start their appearing animation; only `announce` when there is none or the battle runs at
+## once (speed 0).
+static func trainers_appear(battle_scene: TBattleScene, trainers: Array[TBattleTrainerSprite], announce: Callable) -> void:
+	var presenter: TBattlePresenter = battle_scene.presenter
+	if trainers.is_empty():
+		await announce.call()
 		return
 	for trainer: TBattleTrainerSprite in trainers:
 		trainer.speed = presenter.speed
@@ -456,31 +465,30 @@ func _trainer_intro() -> void:
 	if presenter.speed <= 0.0:
 		for trainer: TBattleTrainerSprite in trainers:
 			trainer.play(TBattleTrainerSprite.STAND)
-		_foe_gauge_in()
-		await _say_challenge()
+		await announce.call()
 		return
-	if scene.camera != null:
-		scene.camera.play_effect("trainer_intro", scene.slot_for("p2a"))
+	if battle_scene.camera != null:
+		battle_scene.camera.play_effect("trainer_intro", battle_scene.slot_for("p2a"))
 	presenter.hide_ui(false)
 	await presenter.wait(TRAINER_UNSHADE_AT / 60.0)
-	var unshade: Tween = scene.create_tween()
+	var unshade: Tween = battle_scene.create_tween()
 	unshade.set_speed_scale(presenter.speed)
 	unshade.set_parallel(true)
 	for trainer: TBattleTrainerSprite in trainers:
 		unshade.tween_property(trainer, "modulate", Color.WHITE, TRAINER_UNSHADE_FRAMES / 60.0)
 	await unshade.finished
-	while scene.camera != null and scene.camera.is_busy():
-		await _tree.process_frame
+	var tree: SceneTree = battle_scene.get_tree()
+	while battle_scene.camera != null and battle_scene.camera.is_busy():
+		await tree.process_frame
 	var appearing: Array[int] = [trainers.size()]
 	for trainer: TBattleTrainerSprite in trainers:
 		trainer.sequence_finished.connect(func() -> void: appearing[0] -= 1, CONNECT_ONE_SHOT)
 		trainer.play(TBattleTrainerSprite.APPEAR)
 	await presenter.wait(TRAINER_LINE_AFTER / 60.0)
 	presenter.show_ui()
-	_foe_gauge_in()
-	await _say_challenge()
+	await announce.call()
 	while appearing[0] > 0:
-		await _tree.process_frame
+		await tree.process_frame
 	for trainer: TBattleTrainerSprite in trainers:
 		if is_instance_valid(trainer):
 			trainer.play(TBattleTrainerSprite.STAND)
@@ -489,20 +497,25 @@ func _trainer_intro() -> void:
 ## The trainers go as their Pokémon come out (effect 0x239): over 20 frames each shrinks to 0.8,
 ## moves a little and fades, then it is gone.
 func _trainer_leave() -> void:
+	await trainers_leave(scene)
+
+
+## The visible foe trainers of `battle_scene`'s layout go (`_trainer_leave`; also `TBw2LinkBattle`).
+static func trainers_leave(battle_scene: TBattleScene) -> void:
 	var trainers: Array[TBattleTrainerSprite] = []
-	var layout: TBattleLayout = scene.layout if scene != null else null
+	var layout: TBattleLayout = battle_scene.layout if battle_scene != null else null
 	if layout != null:
 		for trainer: TBattleTrainerSprite in [layout.foe_trainer] + layout.foe_pair:
 			if trainer != null and trainer.visible:
 				trainers.append(trainer)
 	if trainers.is_empty():
 		return
-	var presenter: TBattlePresenter = scene.presenter
+	var presenter: TBattlePresenter = battle_scene.presenter
 	if presenter.speed <= 0.0:
 		for trainer: TBattleTrainerSprite in trainers:
 			trainer.visible = false
 		return
-	var going: Tween = scene.create_tween()
+	var going: Tween = battle_scene.create_tween()
 	going.set_speed_scale(presenter.speed)
 	going.set_parallel(true)
 	for trainer: TBattleTrainerSprite in trainers:

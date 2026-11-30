@@ -50,6 +50,13 @@ static func back_sprite(girl: bool) -> String:
 	return folder if FileAccess.file_exists(folder.path_join("anim.json")) else ""
 
 
+## The front sprite of a player of either gender (Rosa for a girl, Nate for a boy), as the other
+## player of a battle between players sees them; empty when not imported.
+static func player_front_sprite(girl: bool) -> String:
+	var folder: String = SPRITE_DIR.path_join("pkmn_trainer_rosa" if girl else "pkmn_trainer_nate")
+	return folder if FileAccess.file_exists(folder.path_join("anim.json")) else ""
+
+
 static func front_sprite(id: String) -> String:
 	var sprite: String = str(data(id).get("front", ""))
 	var folder: String = SPRITE_DIR.path_join(sprite)

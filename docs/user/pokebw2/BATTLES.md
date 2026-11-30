@@ -80,7 +80,10 @@ add. Walk up to another player and press the interact button:
 
 - A menu asks **Battle**, **Team up** or **Cancel**.
 - **Battle**: the other player is asked "X wants to battle you! Will you accept?". On yes both games
-  open the battle screen, a singles battle with each party; the host's game runs it.
+  open the battle screen, a singles battle with each party; the host's game runs it. It opens as a
+  trainer battle: the other player shows in front with their own sprite (Nate, or Rosa for a girl),
+  "You are challenged by X!", and sends out their Pokémon; then you, seen from behind, throw yours.
+  Each game tells the others whether its player is Nate or Rosa when it joins.
 - **Team up**: the other player is asked "X wants to team up against Y!". On yes both fight together
   against the computer (a multi battle: each brings the first three Pokémon that can fight and plays
   its own). The computer's trainer is the host's `TBw2LinkBattles.partner_foe_name` (a translation key
@@ -114,9 +117,8 @@ To try it on one computer, run the template's game twice in Petalburg Woods (the
 takes you there), one with `--host`, the other with `--join=127.0.0.1` (see "Try it on one
 computer" in `MULTIPLAYER.md`).
 
-Not done yet: the other player's trainer sprite at the start of a duel, B2W2's own end messages for link
-battles, doubles and triples duels (only singles from the field), and each player's look by their
-gender (the others see you with their own player sheet unless the game sets `player_appearance`).
+Not done yet: B2W2's own end messages for link battles, doubles and triples duels (only singles from
+the field), and the other player's ball gauge at the start of a duel.
 
 ## Replays
 

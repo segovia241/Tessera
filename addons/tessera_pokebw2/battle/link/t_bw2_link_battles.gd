@@ -43,6 +43,10 @@ const MSG_BUSY: int = 1
 const MSG_STATE: int = 2
 ## The leader to its follower, through the host: u32 the other player, then the encounter as JSON.
 const MSG_TEAM_INFO: int = 3
+## Whether a player plays a girl (Rosa) or a boy (Nate), for the battles between players (who shows
+## in front and who throws from behind): a player to the host `MSG_LOOK` (u8 girl) when its session
+## starts, the host to everybody (u32 peer, u8 girl), also to whoever joins later.
+const MSG_LOOK: int = 4
 const BADGE_NAME: StringName = &"BattleBadge"
 
 ## What shows over a player who is battling, and where (from the character's feet, pixels of the
@@ -66,6 +70,7 @@ var _waiting_peer: int = 0
 var _player: TesseraPlayer = null
 var _battling: Dictionary[int, bool] = {}
 var _local_battling: bool = false
+var _girls: Dictionary[int, bool] = {}
 var _follow_waiting: bool = false
 var _team_id: int = -1
 var _team_client: TBattleNetClient = null
@@ -143,7 +148,9 @@ func attach(node: TesseraNetwork) -> void:
 		_session.player_left.connect(_on_player_left)
 		_battling.clear()
 		_local_battling = false
+		_girls.clear()
 		net.partner_ai_team = foe_team()
+		_send_look()
 	var map: TesseraMap = node.map if node.map != null else node.get_parent() as TesseraMap
 	if map != null and not map.actor_interacted.is_connected(_on_interacted):
 		map.actor_interacted.connect(_on_interacted)
@@ -163,6 +170,7 @@ func _dispose() -> void:
 			_session.player_left.disconnect(_on_player_left)
 	_battling.clear()
 	_local_battling = false
+	_girls.clear()
 	_refresh_badges()
 	net = null
 	_session = null
@@ -293,6 +301,37 @@ func _team_info_packet(peer: int, text: String) -> PackedByteArray:
 	return b.data_array
 
 
+## Whether the player `peer` plays a girl (Rosa's sprites in battles between players), as this game
+## knows it; this game's own player from the save.
+func is_girl(peer: int) -> bool:
+	if _session != null and peer == _session.local_peer_id():
+		return TBw2LinkFollow.local_girl()
+	return bool(_girls.get(peer, false))
+
+
+func _send_look() -> void:
+	var girl: bool = TBw2LinkFollow.local_girl()
+	var me: int = _session.local_peer_id()
+	_girls[me] = girl
+	if _session.is_authority():
+		_session.broadcast(_look_packet(me, girl))
+		return
+	var b: StreamPeerBuffer = StreamPeerBuffer.new()
+	b.put_u8(BUSY_CHANNEL)
+	b.put_u8(MSG_LOOK)
+	b.put_u8(1 if girl else 0)
+	_session.send_to_authority(b.data_array)
+
+
+func _look_packet(peer: int, girl: bool) -> PackedByteArray:
+	var b: StreamPeerBuffer = StreamPeerBuffer.new()
+	b.put_u8(BUSY_CHANNEL)
+	b.put_u8(MSG_LOOK)
+	b.put_u32(peer)
+	b.put_u8(1 if girl else 0)
+	return b.data_array
+
+
 ## Whether the player `peer` is battling, as this game knows it.
 func is_battling(peer: int) -> bool:
 	return bool(_battling.get(peer, false))
@@ -345,6 +384,14 @@ func _on_busy_packet(from: int, packet: PackedByteArray) -> void:
 		_team_info = parsed as Dictionary if parsed is Dictionary else {}
 		_team_info_from = target if not _session.is_authority() else from
 		return
+	if kind == MSG_LOOK:
+		if _session.is_authority():
+			_girls[from] = b.get_u8() != 0
+			_session.broadcast(_look_packet(from, _girls[from]))
+		elif packet.size() >= 7:
+			var who: int = b.get_u32()
+			_girls[who] = b.get_u8() != 0
+		return
 	if kind == MSG_BUSY and _session.is_authority():
 		_set_battling(from, b.get_u8() != 0)
 	elif kind == MSG_STATE and not _session.is_authority() and packet.size() >= 7:
@@ -359,10 +406,14 @@ func _on_player_joined(peer: int, _player_name: String) -> void:
 	for other: int in _battling.keys():
 		if _battling[other]:
 			_session.send(peer, _state_packet(other, true))
+	for other: int in _girls.keys():
+		if other != peer:
+			_session.send(peer, _look_packet(other, _girls[other]))
 
 
 func _on_player_left(peer: int) -> void:
 	_battling.erase(peer)
+	_girls.erase(peer)
 
 
 ## Puts `badge_scene` over every other player who is battling and takes it off the others.
@@ -567,7 +618,8 @@ func _on_battle_started(battle_client: TBattleNetClient) -> void:
 	_waiting_peer = 0
 	TMessage.close()
 	var map: TesseraMap = network.map if network != null and is_instance_valid(network) else null
-	var battle: TBw2LinkBattle = TBw2LinkBattle.start(map, battle_client)
+	var foe: int = battle_client.opponent_peer
+	var battle: TBw2LinkBattle = TBw2LinkBattle.start(map, battle_client, _session.player_name_of(foe), is_girl(foe))
 	if battle == null:
 		net.send_forfeit(battle_client)
 		_release()
