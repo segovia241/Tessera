@@ -4,10 +4,11 @@
 [ext_resource type="Shader" path="res://addons/tessera_runtime/effects/screen_effects.gdshader" id="2_shader"]
 
 [sub_resource type="FastNoiseLite" id="noise"]
-noise_type = 3
+noise_type = 1
 seed = 7
-frequency = 0.012
-fractal_octaves = 3
+frequency = 0.009
+fractal_octaves = 2
+fractal_gain = 0.35
 
 [sub_resource type="NoiseTexture2D" id="noise_texture"]
 width = 256

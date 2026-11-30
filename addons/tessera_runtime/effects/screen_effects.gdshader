@@ -13,6 +13,7 @@ uniform float cloud_softness = 0.06;
 uniform vec2 cloud_wind = vec2(9.0, 4.0);
 uniform vec3 cloud_tint : source_color = vec3(0.55, 0.6, 0.78);
 uniform vec2 world_offset = vec2(0.0);
+uniform vec2 world_scale = vec2(1.0);
 uniform float cloud_time = 0.0;
 
 uniform float saturation = 1.0;
@@ -33,10 +34,10 @@ void fragment() {
 	vec2 pixel = SCREEN_PIXEL_SIZE;
 	vec3 colour = texture(screen_texture, uv).rgb;
 	if (cloud_strength > 0.0) {
-		vec2 ground = uv / pixel + world_offset;
+		vec2 ground = (uv / pixel + world_offset) / world_scale;
 		float low = texture(cloud_noise, (ground + cloud_wind * cloud_time) / cloud_scale).r;
 		float high = texture(cloud_noise, (ground + cloud_wind * cloud_time * 1.7) / (cloud_scale * 0.47) + vec2(0.37, 0.11)).r;
-		float shade = smoothstep(cloud_cover - cloud_softness, cloud_cover + cloud_softness, low * 0.86 + high * 0.14);
+		float shade = smoothstep(cloud_cover - cloud_softness, cloud_cover + cloud_softness, low * 0.92 + high * 0.08);
 		colour *= mix(vec3(1.0), cloud_tint, shade * cloud_strength);
 	}
 	if (bloom_strength > 0.0) {

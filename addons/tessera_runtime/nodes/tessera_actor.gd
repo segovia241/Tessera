@@ -264,6 +264,19 @@ func _step_column() -> int:
 	return 0
 
 
+## Whether the character is drawn running now (its run row): in a run step, or just out of one.
+func is_shown_running() -> bool:
+	return actor != null and _shows_run_row()
+
+
+## Draws the character as just out of a run step, so it keeps its run row through the tick before
+## its next step: the player that takes over after walking into a connected map, a new node whose
+## own last step never was.
+func continue_running() -> void:
+	_was_running = true
+	_still_ticks = 0
+
+
 func _shows_run_row() -> bool:
 	if actor.is_moving():
 		return actor.motion == TMotion.RUN

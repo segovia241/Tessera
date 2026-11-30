@@ -7,7 +7,8 @@ extends CanvasLayer
 ## over a map (`TesseraMap` as the current scene) with no screen covering it.
 ##
 ## - Cloud shadows: soft shapes of a noise texture drift over the ground; they are placed in map
-##   pixels (the camera's position is given to the shader), so they stay put while the player walks.
+##   pixels (the camera's position and zoom are given to the shader), so they stay put while the
+##   player walks, also across connected maps (`rebase_pixels`).
 ## - Colour: saturation, contrast and brightness.
 ## - Bloom: the parts brighter than a threshold glow around.
 ## - Vignette: the corners darken.
@@ -16,15 +17,19 @@ extends CanvasLayer
 
 @export var screen: ColorRect
 @export_group("Cloud shadows")
-@export_range(0.0, 1.0) var cloud_strength: float = 0.6
+@export_range(0.0, 1.0) var cloud_strength: float = 0.5
 ## Map pixels one tile of the noise covers.
-@export var cloud_scale: float = 620.0
+@export var cloud_scale: float = 520.0
 ## How much sky is clear (higher: fewer shadows) and how soft their edges are.
 @export_range(0.0, 1.0) var cloud_cover: float = 0.54
-@export_range(0.005, 0.5) var cloud_softness: float = 0.035
+@export_range(0.005, 0.5) var cloud_softness: float = 0.07
 ## Map pixels a second the shadows drift.
 @export var cloud_wind: Vector2 = Vector2(9.0, 4.0)
 @export var cloud_tint: Color = Color(0.6, 0.62, 0.7)
+## A camera move longer than this in one frame, in screen pixels, is not the player walking but
+## the map's coordinates starting again (walking into a connected map makes it the current one, a
+## warp): the shadows keep their place on the screen through it instead of jumping.
+@export var rebase_pixels: float = 40.0
 @export_group("Colour")
 @export var saturation: float = 1.3
 @export var contrast: float = 1.08
@@ -40,6 +45,9 @@ extends CanvasLayer
 var _material: ShaderMaterial = null
 var _wanted: bool = false
 var _clock: float = 0.0
+var _last_origin: Vector2 = Vector2.ZERO
+var _has_origin: bool = false
+var _shift: Vector2 = Vector2.ZERO
 
 
 func _ready() -> void:
@@ -87,7 +95,13 @@ func _update() -> void:
 	if not shown or _material == null:
 		return
 	var view: Transform2D = get_viewport().get_canvas_transform()
-	_material.set_shader_parameter(&"world_offset", -view.origin / view.get_scale())
+	var origin: Vector2 = -view.origin
+	if _has_origin and origin.distance_to(_last_origin) > rebase_pixels:
+		_shift += _last_origin - origin
+	_last_origin = origin
+	_has_origin = true
+	_material.set_shader_parameter(&"world_offset", origin + _shift)
+	_material.set_shader_parameter(&"world_scale", view.get_scale())
 	_material.set_shader_parameter(&"cloud_time", _clock)
 
 

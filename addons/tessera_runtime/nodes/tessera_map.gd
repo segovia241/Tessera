@@ -169,6 +169,8 @@ func _place_arrival(nodes: Array[TesseraActor], arrival: Dictionary) -> int:
 			_stairs_walker = facing
 	for node: TesseraActor in nodes:
 		if node is TesseraPlayer:
+			if bool(connection.get("running", false)):
+				node.continue_running()
 			node.global_position = to_global(node.position_for_pixel(cell * get_tile_size()))
 			if facing != TDir.NONE:
 				node.facing = facing
@@ -211,7 +213,9 @@ func _cross(actor: TActor) -> void:
 	var span: TMapNeighbors.Span = neighbors.span_at(actor.cell)
 	if span == null:
 		return
-	TMapTravel.connection = {"map": span.map, "cell": span.to_neighbor(actor.cell), "facing": actor.facing}
+	var crossing: TesseraActor = node_for_actor(actor)
+	TMapTravel.connection = {"map": span.map, "cell": span.to_neighbor(actor.cell), "facing": actor.facing,
+		"running": crossing != null and crossing.is_shown_running()}
 	neighbors.stream.shift(-span.origin, get_tile_size())
 	TMapTravel.switch_now(self, span.packed, span.take_instance())
 
