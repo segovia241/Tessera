@@ -176,13 +176,13 @@ static func approach_command(ctx: TScriptContext, _a: PackedStringArray) -> Vari
 ## One trainer coming to battle: the "!" over it, a pause, then it walks up `steps` cells (-1: until
 ## it stands next to the player), 16 frames, and the player turns to it when `turn_player`.
 static func _approach(map: TesseraMap, trainer: TesseraActor, player: TesseraPlayer, steps: int, turn_player: bool) -> Callable:
-	var bubble: TBw2EmotionBubble = TBw2EmotionBubble.show_over(trainer, TBw2EmotionBubble.Kind.EXCLAMATION)
+	var bubble: int = TBw2EmotionBubble.show_over(trainer, TBw2EmotionBubble.Kind.EXCLAMATION).get_instance_id()
 	var world: TWorld = map.world
 	var wait: Array[int] = [-1]
 	var step: Array[int] = [0]
 	var left: Array[int] = [steps]
 	return func() -> bool:
-		if is_instance_valid(bubble) or trainer.actor.is_moving():
+		if is_instance_id_valid(bubble) or trainer.actor.is_moving():
 			return false
 		match step[0]:
 			0:
