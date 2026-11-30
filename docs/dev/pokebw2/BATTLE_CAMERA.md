@@ -94,7 +94,7 @@ attacker shot over 16 frames (brake 8) while their effect plays, then default (a
   removed after the effect.
 - Choosing: the command menu plays 0x23f / 0x240 / 0x241 (a 7-frame pan, then saved); the doubles
   move menu 0x244 (wide over 16, sprites scaled); party and target menus restart the idle count;
-  after `idle_ticks` (900) one of the six wanders (0x235, 0x24c-0x250, never the same twice) plays,
+  after `idle_ticks` (B2W2 waits 900 frames, 300 with `BTL_SETUP_FLAG_SHORT_IDLE_WAIT`; the battle scene sets 60 so the stage never looks still) one of the six wanders (0x235, 0x24c-0x250, never the same twice) plays,
   and another when it ends; choosing plays 0x236 (default over 16, scale reset).
 - At rest the camera does not process. `speed` 0 plays every track at once.
 

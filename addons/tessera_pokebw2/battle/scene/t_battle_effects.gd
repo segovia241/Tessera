@@ -60,8 +60,16 @@ signal effect_started(effect: StringName, slot: TBattleSlot)
 @export var ball_scale: float = 1.0
 @export var ball_from: Vector2 = Vector2(60.0, 300.0)
 @export var ball_arc: float = 140.0
-@export var ball_throw_time: float = 0.5
-@export var ball_shake_time: float = 0.5
+## The times of B2W2's capture (effect 009, at 60 frames a second): the Ball flies for 40 frames,
+## the Pokémon goes in over 20 and the Ball waits 20 more, falls for 12, bounces (14 frames, then 4)
+## and rests 40; each shake rocks the Ball and lasts 65, 70 and 75 frames.
+@export var ball_throw_time: float = 40.0 / 60.0
+@export var ball_take_time: float = 20.0 / 60.0
+@export var ball_fall_time: float = 12.0 / 60.0
+@export var ball_rest_time: float = 40.0 / 60.0
+@export var ball_shake_times: PackedFloat32Array = [65.0 / 60.0, 70.0 / 60.0, 75.0 / 60.0]
+## How long the Ball takes to rock to one side, to the other and back, within a shake.
+@export var ball_rock_time: float = 32.0 / 60.0
 @export var ball_caught_tint: Color = Color(0.55, 0.55, 0.6)
 ## B2W2's sounds: a Pokémon fainting (effect 010) and the capture's (effect 009): the throw, the
 ## Ball opening (the Pokémon going in or breaking out), closing, bouncing, each shake and the catch.
@@ -197,30 +205,41 @@ func throw_ball(slot: TBattleSlot, shakes: int, caught: bool) -> void:
 	if sprite != null and sprite.visible:
 		var take: Tween = _tween()
 		take.set_parallel(true)
-		take.tween_property(sprite, "modulate", Color(3.0, 3.0, 3.0, 0.0), 0.3)
-		take.tween_property(sprite, "scale", sprite.scale * 0.1, 0.3)
+		take.tween_property(sprite, "modulate", Color(3.0, 3.0, 3.0, 0.0), ball_take_time)
+		take.tween_property(sprite, "scale", sprite.scale * 0.1, ball_take_time)
 		await _play(take)
 		sprite.visible = false
+		var hold: Tween = _tween()
+		hold.tween_interval(ball_take_time)
+		await _play(hold)
 	_ball.region_rect = Rect2(Vector2.ZERO, Vector2(ball_frame_size))
 	_sound(ball_close_sound)
+	var ground: Vector2 = feet + Vector2(0.0, -15.0 * ball_scale)
+	var frame: float = 1.0 / 60.0
 	var drop: Tween = _tween()
-	drop.tween_callback(_sound.bind(ball_bounce_sound)).set_delay(0.09)
-	drop.set_parallel(true)
-	drop.tween_property(_ball, "position", feet + Vector2(0.0, -15.0 * ball_scale), 0.25).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+	drop.tween_property(_ball, "position", ground, ball_fall_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	drop.tween_callback(_sound.bind(ball_bounce_sound))
+	drop.tween_property(_ball, "position", ground + Vector2(0.0, -20.0), 7.0 * frame).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	drop.tween_property(_ball, "position", ground, 7.0 * frame).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	drop.tween_callback(_sound.bind(ball_bounce_sound))
+	drop.tween_property(_ball, "position", ground + Vector2(0.0, -8.0), 2.0 * frame)
+	drop.tween_property(_ball, "position", ground, 2.0 * frame)
+	drop.tween_callback(_sound.bind(ball_bounce_sound))
+	drop.tween_interval(ball_rest_time)
 	await _play(drop)
 	for i: int in shakes:
+		var total: float = ball_shake_times[mini(i, ball_shake_times.size() - 1)] if not ball_shake_times.is_empty() else ball_rock_time
 		var shake: Tween = _tween()
-		shake.tween_interval(ball_shake_time * 0.4)
 		shake.tween_callback(_sound.bind(ball_shake_sound))
-		shake.tween_property(_ball, "rotation", -0.35, ball_shake_time * 0.15)
-		shake.tween_property(_ball, "rotation", 0.35, ball_shake_time * 0.15)
-		shake.tween_property(_ball, "rotation", 0.0, ball_shake_time * 0.15)
+		shake.tween_property(_ball, "rotation", -0.35, ball_rock_time * 0.25)
+		shake.tween_property(_ball, "rotation", 0.35, ball_rock_time * 0.5)
+		shake.tween_property(_ball, "rotation", 0.0, ball_rock_time * 0.25)
+		shake.tween_interval(maxf(0.0, total - ball_rock_time))
 		await _play(shake)
 	if caught:
 		var dim: Tween = _tween()
-		dim.tween_interval(ball_shake_time * 0.4)
 		dim.tween_callback(_sound.bind(ball_caught_sound))
-		dim.tween_property(_ball, "modulate", ball_caught_tint, 0.2)
+		dim.tween_property(_ball, "modulate", ball_caught_tint, 8.0 * frame)
 		await _play(dim)
 		return
 	_ball.region_rect = Rect2(Vector2(ball_frame_size.x, 0.0), Vector2(ball_frame_size))

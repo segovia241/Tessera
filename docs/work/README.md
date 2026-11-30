@@ -4,3 +4,4 @@ Instructions given by the project owner for working on Tessera. They are mandato
 owner has asked to be written here goes in this folder.
 
 - [CAPTURES.md](CAPTURES.md): how test battles are played and their images taken.
+- [UI.md](UI.md): how a UI is made.

@@ -35,6 +35,10 @@ Writes addons/tessera_pokebw2/battle/scene/art/bw2/:
   BtlvScuAbilityWin): 483.png's tiles laid out by 485.nscr (the player's side, 144x32 at (0, 112))
   and 486.nscr (the foe's, 136x32 at (120, 48)) in colour banks 1 and 2 of 484.pal. The game writes
   the Pokémon's name at (8, 7) and its ability ending at x 132, y 18.
+- stat_window.png: the frame of the window that shows a Pokémon's stats as it grows a level (btlv_scu.c's
+  statWin: BG3 at tile (21, 37), 10x12, framed by BmpWin_MakeFrameScreen with 491.png's eight tiles in colour
+  bank 3 of 484.pal and filled with colour 12), as a 24x24 nine-patch with 8-dot margins. The game writes the
+  six lines 16 dots apart in colour 1 with colour 9 as their shadow.
 - gender_male.png, gender_female.png: the gauge's gender marks, 8x10 (each an 8x16 sprite of 434.png's
   tiles 28-29 and 30-31, whose mark fills its bottom ten rows).
 - hp_fill_<green|yellow|red>.png, exp_fill.png: the full 8-dot tiles the gauge copies into the bars
@@ -341,6 +345,20 @@ def message_band(btlv: Path) -> Image.Image:
     return out
 
 
+def stat_window(btlv: Path) -> Image.Image:
+    tiles = Image.open(btlv / "491.png").load()
+    colors = read_palette(btlv / "484.pal")[48:64]
+    out = Image.new("RGBA", (24, 24), colors[12] + (255,))
+    dst = out.load()
+    places = [(0, 0), (1, 0), (2, 0), (0, 1), (2, 1), (0, 2), (1, 2), (2, 2)]
+    for tile, place in enumerate(places):
+        for y in range(8):
+            for x in range(8):
+                index = tiles[tile * 8 + x, y]
+                dst[place[0] * 8 + x, place[1] * 8 + y] = colors[index] + (255,) if index else (0, 0, 0, 0)
+    return out
+
+
 def ability_plate(btlv: Path, screen_file: str, bank: int, region: tuple) -> Image.Image:
     """An ability pop-up: `region` (x, y, width, height in tiles) of its screen."""
     tiles = Image.open(btlv / "483.png")
@@ -405,6 +423,7 @@ def main() -> None:
     message_band(btlv).save(OUT / "message_band.png")
     ability_plate(btlv, "485.nscr", 1, (0, 14, 18, 4)).save(OUT / "ability_player.png")
     ability_plate(btlv, "486.nscr", 2, (15, 6, 17, 4)).save(OUT / "ability_foe.png")
+    stat_window(btlv).save(OUT / "stat_window.png")
     print("battle HUD art written to", OUT)
 
 

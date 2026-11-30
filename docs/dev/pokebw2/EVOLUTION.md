@@ -58,3 +58,7 @@ replaced with Y?" with FORGET / KEEP OLD MOVES. FORGET opens the summary in its 
 (`forget_move`: the moves page with the details and the new move as a fifth row; Interact picks,
 Cancel backs out); the move picked goes ("1, 2, and... ... ... Ta-da! / X forgot how to use Z. /
 And... / X learned how to use Y!"). Keeping or backing out asks "Give up on learning the move Y?".
+
+The music playing when the scene opens (the victory music after a battle) fades out over 30 frames
+and stops before the scene starts, as `evolution_demo.c` (`GFL_SndBGMFadeOut(30)`); it plays again
+when the scene closes.

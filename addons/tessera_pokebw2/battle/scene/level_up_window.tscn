@@ -1,0 +1,94 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/stat_window.png" id="1_frame"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/battle/scene/level_up_stat_row.tscn" id="2_row"]
+
+[node name="LevelUpWindow" type="Control"]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 0
+offset_right = 96.0
+offset_bottom = 112.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+
+[node name="Frame" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_right = 96.0
+offset_bottom = 112.0
+mouse_filter = 2
+texture = ExtResource("1_frame")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="Rows" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 88.0
+offset_bottom = 104.0
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Hp" parent="Rows" instance=ExtResource("2_row")]
+layout_mode = 2
+
+[node name="Name" parent="Rows/Hp" index="0"]
+text = "BATTLE_STAT_HP"
+
+[node name="Value" parent="Rows/Hp" index="1"]
+text = "52"
+
+[node name="Attack" parent="Rows" instance=ExtResource("2_row")]
+layout_mode = 2
+
+[node name="Name" parent="Rows/Attack" index="0"]
+text = "BATTLE_STAT_ATK"
+
+[node name="Value" parent="Rows/Attack" index="1"]
+text = "33"
+
+[node name="Defense" parent="Rows" instance=ExtResource("2_row")]
+layout_mode = 2
+
+[node name="Name" parent="Rows/Defense" index="0"]
+text = "BATTLE_STAT_DEF"
+
+[node name="Value" parent="Rows/Defense" index="1"]
+text = "31"
+
+[node name="SpAttack" parent="Rows" instance=ExtResource("2_row")]
+layout_mode = 2
+
+[node name="Name" parent="Rows/SpAttack" index="0"]
+text = "BATTLE_STAT_SPA"
+
+[node name="Value" parent="Rows/SpAttack" index="1"]
+text = "41"
+
+[node name="SpDefense" parent="Rows" instance=ExtResource("2_row")]
+layout_mode = 2
+
+[node name="Name" parent="Rows/SpDefense" index="0"]
+text = "BATTLE_STAT_SPD"
+
+[node name="Value" parent="Rows/SpDefense" index="1"]
+text = "33"
+
+[node name="Speed" parent="Rows" instance=ExtResource("2_row")]
+layout_mode = 2
+
+[node name="Name" parent="Rows/Speed" index="0"]
+text = "BATTLE_STAT_SPE"
+
+[node name="Value" parent="Rows/Speed" index="1"]
+text = "38"
+
+[editable path="Rows/Hp"]
+[editable path="Rows/Attack"]
+[editable path="Rows/Defense"]
+[editable path="Rows/SpAttack"]
+[editable path="Rows/SpDefense"]
+[editable path="Rows/Speed"]

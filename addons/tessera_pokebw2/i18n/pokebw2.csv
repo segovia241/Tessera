@@ -621,6 +621,8 @@ BW2_MOVE_GIVE_UP,Give up on learning the move {move}?,¿Dejar de aprender el mov
 BW2_MOVE_DID_NOT_LEARN,{pokemon} did not learn {move}.,{pokemon} no ha aprendido {move}.
 BW2_FLAG_BATTLE_EVOLUTION,Evolve during battles,Evolucionar durante los combates
 BW2_FLAG_BATTLE_EVOLUTION_INFO,"A Pokémon that grows a level in a battle evolves right there, over the battle, instead of after it.","Un Pokémon que sube de nivel en un combate evoluciona en ese momento, sobre el combate, en lugar de al terminar."
+BW2_FLAG_CAPTURE_EXP,Experience for captures,Experiencia al capturar
+BW2_FLAG_CAPTURE_EXP_INFO,"A caught wild Pokémon gives its experience, as a fainted one does. Black 2 and White 2 give none.","Un Pokémon salvaje capturado da su experiencia, igual que uno debilitado. Negro 2 y Blanco 2 no dan ninguna."
 BW2_SHOP_WELCOME,Welcome! May I help you?,¡Bienvenido! ¿En qué puedo ayudarte?
 BW2_SHOP_ANYTHING_ELSE,Is there anything else I may do for you?,¿Puedo hacer algo más por ti?
 BW2_SHOP_COME_AGAIN,Please come again!,¡Vuelve cuando quieras!

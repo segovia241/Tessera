@@ -20,6 +20,7 @@ extends TGameScreen
 @warning_ignore_start("integer_division")
 
 const FPS: float = 60.0
+const MUSIC_FADE_FRAMES: float = 30.0
 const STAGE: Vector2 = Vector2(256.0, 192.0)
 const BAR_HEIGHT: float = 24.0
 const ART: String = "res://addons/tessera_pokebw2/art/evolution/"
@@ -169,6 +170,7 @@ func run() -> void:
 	var tree: SceneTree = get_tree()
 	var old_name: String = pokemon.display_name()
 	_music_before = TMapMusic.current()
+	await _fade_music_out()
 	await _frames(START_WAIT)
 	_curtain_frame = 0
 	await _until(func() -> bool:
@@ -202,6 +204,17 @@ func run() -> void:
 	if _music_before != null:
 		TMapMusic.play(tree, _music_before)
 	close(evolved)
+
+
+## The music playing as the scene opens fades out over 30 frames and stops (`GFL_SndBGMFadeOut(30)`
+## in evolution_demo.c); it is played again when the scene closes.
+func _fade_music_out() -> void:
+	var music: AudioStreamPlayer = get_tree().root.get_node_or_null(^"TesseraMapMusic") as AudioStreamPlayer
+	if music != null and music.playing:
+		var fade: Tween = create_tween()
+		fade.tween_property(music, "volume_db", -60.0, MUSIC_FADE_FRAMES / FPS)
+		await fade.finished
+	TMapMusic.stop()
 
 
 func _play_music() -> void:

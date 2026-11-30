@@ -317,6 +317,8 @@ func engine_context() -> Dictionary:
 		result["dex_caught"] = 0
 	if not result.has("caught_species"):
 		result["caught_species"] = []
+	if not result.has("capture_exp"):
+		result["capture_exp"] = TGameFlags.flag(TBw2Flags.CAPTURE_EXP)
 	return result
 
 
@@ -594,10 +596,27 @@ func _play_learn(event: TBattleEvent) -> void:
 	await _say(&"BW2_BATTLE_LEARNED", {"pokemon": scene.presenter.name_of(event.actor), "move": event.arg(1)})
 
 
+## A move the Pokémon has no room for. The player is asked, as B2W2 (`BattleClient_LearnMoveSeq`,
+## here `TBw2MoveLearning`): forget one of the four for it, or give it up. Without a player to ask
+## (`interactive` off) it is not learned.
 func _play_no_learn(event: TBattleEvent) -> void:
-	var values: Dictionary = {"pokemon": scene.presenter.name_of(event.actor), "move": event.arg(1)}
-	await _say(&"BW2_BATTLE_WANTS_TO_LEARN", values)
-	await _say(&"BW2_BATTLE_DID_NOT_LEARN", values)
+	var position: int = _team_position(event.actor)
+	var member: TPokemon = TParty.current().at(built.indices[position]) if position >= 0 else null
+	if not interactive or member == null:
+		var values: Dictionary = {"pokemon": scene.presenter.name_of(event.actor), "move": event.arg(1)}
+		await _say(&"BW2_BATTLE_WANTS_TO_LEARN", values)
+		await _say(&"BW2_BATTLE_DID_NOT_LEARN", values)
+		return
+	var record: Dictionary = engine.results[position] if position < engine.results.size() else {}
+	for learned: Variant in record.get("learned", []):
+		if not member.knows_move(String(learned)):
+			member.learn_move(String(learned))
+	var move_id: String = BattleUtils.to_id(event.arg(1))
+	scene.message_box.visible = false
+	var taken: bool = await TBw2MoveLearning.learn(_tree, member, move_id)
+	scene.message_box.visible = true
+	if taken:
+		engine.replace_move(position, member.moves.find(move_id), move_id)
 
 
 func _set_condition(ident: String, condition: String) -> void:
@@ -847,7 +866,8 @@ func apply_results() -> void:
 			for stat: String in TPokemon.STATS:
 				pokemon.evs[stat] = clampi(int(evs.get(stat, pokemon.evs[stat])), 0, TPokemon.MAX_EV)
 		for move_id: Variant in record.get("learned", []):
-			pokemon.learn_move(String(move_id))
+			if not pokemon.knows_move(String(move_id)):
+				pokemon.learn_move(String(move_id))
 		var ids: Array = record.get("pp_moves", [])
 		var pp: Array = record.get("pp", [])
 		for i: int in mini(ids.size(), pp.size()):

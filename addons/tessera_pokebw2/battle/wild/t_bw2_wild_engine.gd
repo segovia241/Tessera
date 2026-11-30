@@ -26,7 +26,8 @@ extends TShowdownEngine
 ## 0..100), `learnset` (level as text to move ids), `item`, `evs`, `traded`, `foreign`, `pokerus`),
 ## `foes` (per wild Pokémon: `hp`, `status`), `items` (medicine id to its effect parameters) and
 ## `context` (`can_run`, `dark_grass`, `fishing`, `dark_place`, `night`, `dex_caught`,
-## `caught_species`). After the end, `outcome`, `caught` and `results` say what happened.
+## `caught_species`, `capture_exp`: a caught Pokémon gives its experience as a fainted one does,
+## which B2W2 does not). After the end, `outcome`, `caught` and `results` say what happened.
 @warning_ignore_start("integer_division")
 
 const PLAYER: String = "p1"
@@ -382,6 +383,13 @@ func _throw_ball(target: PSPokemon, ball: String) -> bool:
 	caught["index"] = _wild_team.find(target)
 	caught["ball"] = ball
 	outcome = OUTCOME_CAUGHT
+	if bool(_context.get("capture_exp", false)):
+		_note_faced()
+		var caught_index: int = int(caught["index"])
+		_awarded[caught_index] = true
+		var lines: Array = battle.log
+		for line: String in _award(caught_index):
+			lines.append(line)
 	battle.win(PLAYER)
 	return true
 
@@ -701,6 +709,31 @@ func _learn(mon: PSPokemon, record: Dictionary, move_id: String) -> PackedString
 		if not is_same(mon.moveSlots, mon.baseMoveSlots):
 			(mon.moveSlots as Array).append(slot)
 	return PackedStringArray(["|%s|%s|%s" % [EVENT_LEARN, ident, move_name]])
+
+
+## The player had the party member at `position` forget the move in `slot` for `move_id` (a move
+## it had no room for): the record and, while the battle goes on, the simulator's Pokémon take it.
+func replace_move(position: int, slot: int, move_id: String) -> void:
+	if position < 0 or position >= results.size() or slot < 0:
+		return
+	var record: Dictionary = results[position]
+	var moves: Array = record.get("moves", [])
+	if slot < moves.size():
+		moves[slot] = move_id
+		record["moves"] = moves
+	if _stream == null or _stream.battle == null or position >= _player_team.size():
+		return
+	var mon: PSPokemon = _player_team[position] as PSPokemon
+	var move: Variant = _stream.battle.dex.moves.get_(move_id)
+	var slots: Array = mon.baseMoveSlots as Array
+	if not JS.truthy(move) or slot >= slots.size():
+		return
+	var pp: int = int(JS.getp(move, "pp"))
+	var same: bool = is_same(mon.moveSlots, mon.baseMoveSlots)
+	slots[slot] = {"move": String(JS.getp(move, "name")), "id": move_id, "pp": pp, "maxpp": pp, "target": JS.getp(move, "target"),
+		"disabled": false, "disabledSource": "", "used": false}
+	if not same and slot < (mon.moveSlots as Array).size():
+		(mon.moveSlots as Array)[slot] = slots[slot]
 
 
 func _close() -> void:
