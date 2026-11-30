@@ -301,6 +301,13 @@ func _border_image(pair: String, metatiles: Dictionary, border: PackedByteArray)
 func _properties(info: Dictionary) -> TMapProperties:
 	var props: TMapProperties = TMapProperties.new()
 	props.kind = TMapProperties.Kind.ROUTE if String(info.name).begins_with("Route") else TMapProperties.Kind.TOWN
+	match String(info.get("map_type", "")):
+		"MAP_TYPE_INDOOR", "MAP_TYPE_SECRET_BASE":
+			props.kind = TMapProperties.Kind.INDOOR
+		"MAP_TYPE_UNDERGROUND":
+			props.kind = TMapProperties.Kind.UNDERGROUND
+		"MAP_TYPE_UNDERWATER":
+			props.kind = TMapProperties.Kind.UNDERWATER
 	if String(info.get("map_type", "")) in ["MAP_TYPE_TOWN", "MAP_TYPE_CITY", "MAP_TYPE_ROUTE"]:
 		props.place_name_key = StringName("PLACE_" + String(info.name).to_snake_case().to_upper())
 	var folders: Dictionary = {}

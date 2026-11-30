@@ -1,7 +1,8 @@
 shader_type canvas_item;
 render_mode unshaded;
 // The map's screen effects (`TesseraScreenEffects` sets the uniforms; an effect at 0 costs nothing):
-// cloud shadows that stay on the ground, colour grading, bloom of the bright parts and a vignette.
+// the light of the hour (a tint, and at night lights that give the map its colours back), cloud
+// shadows that stay on the ground, colour grading, bloom of the bright parts and a vignette.
 
 uniform sampler2D screen_texture : hint_screen_texture, filter_linear, repeat_disable;
 uniform sampler2D cloud_noise : filter_linear, repeat_enable;
@@ -15,6 +16,13 @@ uniform vec3 cloud_tint : source_color = vec3(0.55, 0.6, 0.78);
 uniform vec2 world_offset = vec2(0.0);
 uniform vec2 world_scale = vec2(1.0);
 uniform float cloud_time = 0.0;
+
+uniform vec3 day_tint = vec3(1.0);
+uniform float night = 0.0;
+uniform vec2 view_origin = vec2(0.0);
+uniform int light_count = 0;
+uniform vec3 lights[16];
+uniform vec3 light_colours[16];
 
 uniform float saturation = 1.0;
 uniform float contrast = 1.0;
@@ -49,6 +57,17 @@ void fragment() {
 			glow += max(tap - vec3(bloom_threshold), vec3(0.0));
 		}
 		colour += glow / float(TAPS) * bloom_strength;
+	}
+	if (day_tint != vec3(1.0) || night > 0.0) {
+		vec3 light = day_tint;
+		if (night > 0.0) {
+			vec2 place = (uv / pixel + view_origin) / world_scale;
+			for (int i = 0; i < light_count; i++) {
+				float reach = 1.0 - clamp(distance(place, lights[i].xy) / lights[i].z, 0.0, 1.0);
+				light += light_colours[i] * reach * reach * night;
+			}
+		}
+		colour *= min(light, vec3(1.25));
 	}
 	float grey = dot(colour, vec3(0.299, 0.587, 0.114));
 	colour = mix(vec3(grey), colour, saturation);

@@ -23,7 +23,7 @@
 script = ExtResource("4_rh427")
 evolution_flags = PackedStringArray()
 show_place_name = false
-kind = 1
+kind = 7
 music = ExtResource("3_ggx1p")
 
 [sub_resource type="Image" id="Image_otp2f"]

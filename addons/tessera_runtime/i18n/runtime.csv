@@ -367,3 +367,6 @@ EFFECTS_COLOUR,Vivid colours,Colores vivos
 EFFECTS_BLOOM,Glow,Resplandor
 EFFECTS_VIGNETTE,Vignette,Viñeta
 DEBUG_SECTION_EFFECTS,Effects,Efectos
+EFFECTS_DAY_TIME,Light of the hour,Luz según la hora
+EFFECTS_HOUR,Hour,Hora
+EFFECTS_HOUR_REAL,Real,Real

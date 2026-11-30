@@ -29,7 +29,7 @@ respawn_x = 7
 respawn_y = 4
 respawn_facing = 2
 show_place_name = false
-kind = 1
+kind = 7
 music = ExtResource("3_6uass")
 
 [sub_resource type="Image" id="Image_7ddpv"]

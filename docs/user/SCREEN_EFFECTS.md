@@ -6,6 +6,7 @@ every other screen stay as they are.
 
 | Effect | What it does |
 |---|---|
+| **Light of the hour** | Outdoors the map takes the light of the time of day: warm at dawn and dusk, soft blue at night. At night the lights placed on the map glow |
 | **Cloud shadows** | Soft shadows drift slowly over the ground; they stay on the map while you walk |
 | **Vivid colours** | More saturation and a little more contrast and brightness |
 | **Glow** | The brightest parts of the picture glow around |
@@ -18,10 +19,23 @@ an **Effects** section: **Screen effects** turns everything on or off, and each 
 entry showing whether it is on. The choice is kept with the player's options. They are not on the
 options screen.
 
+## The hour and the lights
+
+The hour is the device's clock, as in Black 2 / White 2. The debug menu's Effects section has
+**Hour** to look at 6, 12, 18 or 22 o'clock without waiting, and **Light of the hour** to turn the
+whole thing off.
+
+- Maps whose kind (map properties) is Indoor, Underground or Underwater are left alone: no tint, no
+  lights and no cloud shadows.
+- For a street lamp or a window, add a **TesseraLight** node to the map where the light is and set
+  its **Radius** (map pixels), **Colour** and **Energy**. The sixteen lights nearest to the view
+  are drawn.
+
 ## Changing how they look
 
 Open `addons/tessera_runtime/effects/screen_effects.tscn` and select its root node: every strength
-is a property there (the clouds' strength, size, cover, softness,
+is a property there (the gradient of the day's tint, from midnight to midnight, when the lights
+come on and how much the tint calms the colour boost; the clouds' strength, size, cover, softness,
 wind and colour; saturation, contrast and brightness; the glow's strength, threshold and radius; the
 vignette's strength). The cloud shapes are the noise texture of the `Screen` node's material. The
 layer is number 1: over the map, under everything else.
@@ -29,6 +43,6 @@ layer is number 1: over the map, under everything else.
 ## Limits
 
 - The game is drawn at 640x360 and stretched, so the effects work on game pixels.
-- The map is 2D: there are no shadows cast by buildings or trees, no perspective and no lights at
-  night. Those need a 3D map or light sources placed on the map.
+- The map is 2D: there are no shadows cast by buildings or trees and no perspective. A light is a
+  round glow that gives the map its colours back; it casts no shadows.
 - A miniature (tilt shift) blur was tried and taken out: at this resolution it only looked blurry.

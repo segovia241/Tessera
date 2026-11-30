@@ -18,7 +18,7 @@ func run() -> void:
 	for entry: TDebugMenu.Entry in TDebugMenu.entries(false):
 		if entry.section == TScreenEffects.DEBUG_SECTION:
 			entries.append(entry)
-	check_eq(entries.size(), 5, "five entries in the debug menu's Effects section")
+	check_eq(entries.size(), 7, "seven entries in the debug menu's Effects section: five effects, the hour's light and the hour")
 	var layer: TesseraScreenEffects = TScreenEffects.node()
 	check(layer != null and layer.is_inside_tree() and layer.layer == 1, "the effects layer sits just over the map")
 	var material: ShaderMaterial = layer.screen.material as ShaderMaterial if layer != null else null
@@ -35,4 +35,25 @@ func run() -> void:
 	TScreenEffects.toggle(TScreenEffects.ENABLED)
 	TScreenEffects.toggle(TScreenEffects.BLOOM)
 	check(TScreenEffects.is_on(TScreenEffects.ENABLED) and TScreenEffects.is_on(TScreenEffects.BLOOM), "and back on")
+	_test_hour(layer)
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(TSettings.user_path))
+
+
+func _test_hour(layer: TesseraScreenEffects) -> void:
+	check_eq(int(TSettings.value(TDayTime.HOUR)), TDayTime.REAL, "the hour is the device's by default")
+	var seen: Array[int] = []
+	for i: int in TDayTime.FIXED_HOURS.size() + 1:
+		TDayTime.cycle()
+		seen.append(int(TSettings.value(TDayTime.HOUR)))
+	check_eq(seen, [6, 12, 18, 22, TDayTime.REAL] as Array[int], "the debug entry goes through 6, 12, 18, 22 and back to the real time")
+	TSettings.set_value(TDayTime.HOUR, 22, false)
+	check(is_equal_approx(TDayTime.hour(), 22.0) and TDayTime.status() == "22:00", "a fixed hour is the hour")
+	var noon: Color = layer.day_tint.sample(12.0 / 24.0)
+	var night: Color = layer.day_tint.sample(22.0 / 24.0)
+	check(noon.is_equal_approx(Color.WHITE), "noon leaves the map as it is")
+	check(night.get_luminance() < layer.lights_full and night.b > night.r, "night is dark and blue, dark enough for the lights to be full")
+	var lamp: TesseraLight = TesseraLight.new()
+	root.add_child(lamp)
+	check(lamp.is_in_group(TesseraLight.GROUP), "a light joins the lights' group")
+	lamp.queue_free()
+	TSettings.set_value(TDayTime.HOUR, TDayTime.REAL, false)

@@ -17,6 +17,10 @@ seamless = true
 seamless_blend_skirt = 0.25
 noise = SubResource("noise")
 
+[sub_resource type="Gradient" id="day_tint"]
+offsets = PackedFloat32Array(0, 0.2, 0.25, 0.29, 0.35, 0.7, 0.76, 0.81, 0.88, 1)
+colors = PackedColorArray(0.56, 0.61, 0.82, 1, 0.56, 0.61, 0.82, 1, 0.82, 0.76, 0.86, 1, 1, 0.93, 0.89, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.93, 0.84, 1, 0.84, 0.74, 0.8, 1, 0.56, 0.61, 0.82, 1, 0.56, 0.61, 0.82, 1)
+
 [sub_resource type="ShaderMaterial" id="material"]
 shader = ExtResource("2_shader")
 shader_parameter/cloud_noise = SubResource("noise_texture")
@@ -25,6 +29,7 @@ shader_parameter/cloud_noise = SubResource("noise_texture")
 layer = 1
 script = ExtResource("1_script")
 screen = NodePath("Screen")
+day_tint = SubResource("day_tint")
 
 [node name="Screen" type="ColorRect" parent="."]
 material = SubResource("material")

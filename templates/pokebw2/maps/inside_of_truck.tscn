@@ -21,7 +21,7 @@
 script = ExtResource("3_7tx6b")
 evolution_flags = PackedStringArray()
 show_place_name = false
-kind = 1
+kind = 7
 
 [sub_resource type="Image" id="Image_1hdok"]
 data = {

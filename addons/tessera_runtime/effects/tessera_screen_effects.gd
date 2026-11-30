@@ -6,6 +6,11 @@ extends CanvasLayer
 ## Effects section); how each looks is this scene's: the exported values below, to tune in the editor. It shows only
 ## over a map (`TesseraMap` as the current scene) with no screen covering it.
 ##
+## - Light of the hour: the map takes the tint of `day_tint` at the hour `TDayTime` gives (dawn,
+##   day, dusk, night), and the colour boost eases as the tint darkens (`tint_calm`) so dusk and
+##   night do not glare. As it gets dark the map's `TesseraLight` nodes come on: around each the
+##   map keeps its colours. Only outdoors: maps of the kinds in `unlit_kinds` (indoors, caves) are left alone, and
+##   get no cloud shadows either.
 ## - Cloud shadows: soft shapes of a noise texture drift over the ground; they are placed in map
 ##   pixels (the camera's position and zoom are given to the shader), so they stay put while the
 ##   player walks, also across connected maps (`rebase_pixels`).
@@ -30,6 +35,19 @@ extends CanvasLayer
 ## the map's coordinates starting again (walking into a connected map makes it the current one, a
 ## warp): the shadows keep their place on the screen through it instead of jumping.
 @export var rebase_pixels: float = 40.0
+@export_group("Light of the hour")
+## The map's tint through the day: the gradient's left end is midnight, its middle noon.
+@export var day_tint: Gradient
+## Lights are off while the tint is brighter than `lights_from` and full once it is as dark as
+## `lights_full` (the tint's brightness, 0 to 1).
+@export_range(0.0, 1.0) var lights_from: float = 0.9
+@export_range(0.0, 1.0) var lights_full: float = 0.68
+## How much of the colour boost (saturation and contrast over 1) a fully dark tint takes away.
+@export_range(0.0, 1.0) var tint_calm: float = 0.85
+## Cloud shadows weaken by this much at night.
+@export_range(0.0, 1.0) var night_cloud_fade: float = 0.75
+## Map kinds that get neither the tint nor cloud shadows (`TMapProperties.Kind`).
+@export var unlit_kinds: Array[TMapProperties.Kind] = [TMapProperties.Kind.INDOOR, TMapProperties.Kind.UNDERGROUND, TMapProperties.Kind.UNDERWATER]
 @export_group("Colour")
 @export var saturation: float = 1.3
 @export var contrast: float = 1.08
@@ -48,6 +66,10 @@ var _clock: float = 0.0
 var _last_origin: Vector2 = Vector2.ZERO
 var _has_origin: bool = false
 var _shift: Vector2 = Vector2.ZERO
+var _clouds_on: bool = false
+var _day_on: bool = false
+var _colour_on: bool = false
+const MAX_LIGHTS: int = 16
 
 
 func _ready() -> void:
@@ -66,7 +88,10 @@ func refresh() -> void:
 	var colour: bool = on and TScreenEffects.is_on(TScreenEffects.COLOUR)
 	var bloom: bool = on and TScreenEffects.is_on(TScreenEffects.BLOOM)
 	var vignette: bool = on and TScreenEffects.is_on(TScreenEffects.VIGNETTE)
-	_wanted = clouds or colour or bloom or vignette
+	_clouds_on = clouds
+	_colour_on = colour
+	_day_on = on and TScreenEffects.is_on(TScreenEffects.DAY_TIME)
+	_wanted = clouds or colour or bloom or vignette or _day_on
 	_material.set_shader_parameter(&"cloud_strength", cloud_strength if clouds else 0.0)
 	_material.set_shader_parameter(&"cloud_scale", cloud_scale)
 	_material.set_shader_parameter(&"cloud_cover", cloud_cover)
@@ -102,6 +127,49 @@ func _update() -> void:
 	_has_origin = true
 	_material.set_shader_parameter(&"world_offset", origin + _shift)
 	_material.set_shader_parameter(&"world_scale", view.get_scale())
+	_material.set_shader_parameter(&"view_origin", origin)
+	_light(get_tree().current_scene as TesseraMap, origin, view.get_scale())
+
+
+## Sets the hour's tint, the night and the lights near the view; none of it on an unlit map.
+func _light(map: TesseraMap, origin: Vector2, zoom: Vector2) -> void:
+	var outdoors: bool = map != null and not unlit_kinds.has(map.get_properties().kind)
+	var tint: Color = Color.WHITE
+	if _day_on and outdoors and day_tint != null:
+		tint = day_tint.sample(fposmod(TDayTime.hour(), 24.0) / 24.0)
+	var night: float = 0.0
+	if tint != Color.WHITE:
+		night = clampf((lights_from - tint.get_luminance()) / maxf(lights_from - lights_full, 0.01), 0.0, 1.0)
+	_material.set_shader_parameter(&"day_tint", Vector3(tint.r, tint.g, tint.b))
+	_material.set_shader_parameter(&"night", night)
+	_material.set_shader_parameter(&"cloud_strength", cloud_strength * (1.0 - night * night_cloud_fade) if _clouds_on and outdoors else 0.0)
+	var calm: float = clampf((1.0 - tint.get_luminance()) / maxf(1.0 - lights_full, 0.01), 0.0, 1.0) * tint_calm
+	_material.set_shader_parameter(&"saturation", lerpf(saturation, 1.0, calm) if _colour_on else 1.0)
+	_material.set_shader_parameter(&"contrast", lerpf(contrast, 1.0, calm) if _colour_on else 1.0)
+	if night <= 0.0:
+		_material.set_shader_parameter(&"light_count", 0)
+		return
+	var centre: Vector2 = (origin + get_viewport().get_visible_rect().size * 0.5) / zoom
+	var found_lights: Array[Array] = []
+	for node: Node in get_tree().get_nodes_in_group(TesseraLight.GROUP):
+		var lamp: TesseraLight = node as TesseraLight
+		if lamp != null and lamp.is_visible_in_tree() and map.is_ancestor_of(lamp):
+			var at: Vector2 = map.to_local(lamp.global_position)
+			found_lights.append([at.distance_squared_to(centre), Vector3(at.x, at.y, lamp.radius), lamp.colour * lamp.energy])
+	found_lights.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))
+	var places: PackedVector3Array = PackedVector3Array()
+	var colours: PackedVector3Array = PackedVector3Array()
+	for i: int in MAX_LIGHTS:
+		if i < found_lights.size():
+			var colour: Color = found_lights[i][2]
+			places.append(found_lights[i][1] as Vector3)
+			colours.append(Vector3(colour.r, colour.g, colour.b))
+		else:
+			places.append(Vector3(0.0, 0.0, 1.0))
+			colours.append(Vector3.ZERO)
+	_material.set_shader_parameter(&"light_count", mini(found_lights.size(), MAX_LIGHTS))
+	_material.set_shader_parameter(&"lights", places)
+	_material.set_shader_parameter(&"light_colours", colours)
 	_material.set_shader_parameter(&"cloud_time", _clock)
 
 

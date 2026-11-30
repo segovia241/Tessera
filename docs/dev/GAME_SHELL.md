@@ -100,7 +100,13 @@ build. `TGameBoot.booted()` lists what ran.
   at layer 1 with a full-screen rect whose material is `screen_effects.gdshader`) on the root. The
   node sets each uniform to its exported strength, or to zero when its setting is off, shows only
   over a `TesseraMap` with no opaque screen open, and gives the shader the camera's position every
-  frame so cloud shadows stay in map pixels. Tests: `tests/ui/test_screen_effects.gd`.
+  frame so cloud shadows stay in map pixels. The hour's light (`effects/day_time`): `TDayTime.hour()`
+  (the device's clock, or the fixed `effects/hour` the debug entry cycles) samples the node's
+  `day_tint` gradient; the tint multiplies the picture, `night` grows as the tint's luminance falls
+  from `lights_from` to `lights_full`, and the shader adds up to 16 lights (`lights[]`: map pixel
+  and radius; `light_colours[]`), the nearest to the view among the map's `TesseraLight` nodes,
+  clamped at 1.25; saturation and contrast ease toward 1 as the tint darkens (`tint_calm`). Maps of the kinds in `unlit_kinds` get neither tint nor clouds.
+  Tests: `tests/ui/test_screen_effects.gd`.
 - `TSettings` (static): `define(key, default, apply)`, `value(key)`, `set_value(key, value)`,
   `reset(key)`, `reset_all()`, `keys()`, `events().changed(key, value)`, file `user_path`
   (`user://tessera_settings.cfg`). Built in: `AUDIO_MASTER`, `AUDIO_MUSIC`, `AUDIO_SFX`,
