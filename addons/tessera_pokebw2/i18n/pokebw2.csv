@@ -780,8 +780,6 @@ WOODS_LYLE_INTRO,"I caught a whole bunch of POKéMON!\pGo, go, go!\nMy BUG POKé
 WOODS_LYLE_DEFEAT,"I have all these POKéMON,\nbut I couldn't win…","Tengo todos estos POKéMON,\npero no he podido ganar…"
 WOODS_JAMES_INTRO,"If you take BUG POKéMON to school,\nyou get to be instantly popular!","¡Si llevas POKéMON BICHO al cole,\nte haces popular al instante!"
 WOODS_JAMES_DEFEAT,I can't be popular if I lose.,Si pierdo no puedo ser popular.
-WOODS_GRUNT_INTRO,"Hunh? What do you think you're doing?\nWhat, you're going to protect him?\pNo one who crosses TEAM AQUA\ngets any mercy, not even a kid!\pCome on and battle me!","¿Eh? ¿Qué te crees que haces?\n¿Qué pasa, que vas a protegerlo?\pQuien se cruza con el EQUIPO AQUA\nno tiene piedad, ¡ni aunque sea un crío!\p¡Vamos, lucha contra mí!"
-WOODS_GRUNT_DEFEAT,You're kidding me! You're tough!,¡No puede ser! ¡Qué fuerte eres!
 WOODS_LYLE_NAME,Bug Catcher Lyle,Cazabichos Lyle
 WOODS_JAMES_NAME,Bug Catcher James,Cazabichos James
 WOODS_GRUNT_NAME,Team Aqua Grunt,Soldado Aqua
@@ -800,3 +798,5 @@ LINK_FOLLOW_ASKED,{name} wants to follow you.\nWill you let them?,{name} quiere 
 LINK_FOLLOW_REFUSED,{name} would rather you didn't follow.,{name} prefiere que no le sigas.
 LINK_FOLLOW_STOPPED,You and {name} are no longer together.,{name} y tú ya no vais juntos.
 LINK_WILD_NAME,Wild Pokémon,Pokémon salvajes
+WOODS_SIGN_EXPERIENCE,"TRAINER TIPS\pAny POKéMON that appears even once\nin a battle is awarded EXP Points.\pTo raise a weak POKéMON, put it at the\nleft of the team list.\pAs soon as a battle starts, switch it\nout. It will earn EXP Points without\nbeing exposed to any harm.","CONSEJOS DEL ENTRENADOR\pTodo POKéMON que salga aunque sea\nuna vez en un combate gana PUNTOS EXP.\pPara entrenar a un POKéMON débil,\nponlo el primero del equipo.\pEn cuanto empiece el combate, cámbialo.\nGanará PUNTOS EXP sin correr\nningún peligro."
+WOODS_SIGN_PP,"TRAINER TIPS\pIn addition to Hit Points (HP), POKéMON\nhave Power Points (PP) that are used to\nmake moves during battle.\pIf a POKéMON runs out of PP, it must be\ntaken to a POKéMON CENTER.","CONSEJOS DEL ENTRENADOR\pAdemás de los Puntos de Salud (PS),\nlos POKéMON tienen Puntos de Poder (PP)\nque gastan al usar movimientos.\pSi a un POKéMON se le acaban los PP,\nhay que llevarlo a un CENTRO POKéMON."

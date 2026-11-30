@@ -41,18 +41,29 @@ const RESPAWNS: Dictionary[String, Array] = {
 
 ## pokeemerald's trainers of Petalburg Woods (`trainer_parties.h`, `trainers.h`, the map's
 ## `object_events` and `scripts.inc`), with Black 2 / White 2 classes standing in for Emerald's (B2W2
-## has no Bug Catcher nor Team Aqua): cell, facing (when the converter left none), the field sheet,
-## and the field event's data. Emerald's Team Aqua Grunt only battles in a story event (hidden until
-## the Devon researcher's trigger); here he stands where that event puts him and battles when talked
-## to (sight 0).
+## has no Bug Catcher): cell, facing (when the converter left none), the field sheet, and the field
+## event's data. Emerald's Team Aqua Grunt (a story event with the Devon researcher) is left out for now.
 const WOODS_TRAINERS: Array[Dictionary] = [
 	{"cell": Vector2i(7, 32), "node": "BugCatcherLyle", "name": "WOODS_LYLE_NAME", "class": "youngster", "money": 4, "sight": 3,
 		"party": ["Wurmple 3", "Wurmple 3", "Wurmple 3", "Wurmple 3"], "intro": "WOODS_LYLE_INTRO", "defeat": "WOODS_LYLE_DEFEAT"},
 	{"cell": Vector2i(4, 14), "node": "BugCatcherJames", "name": "WOODS_JAMES_NAME", "class": "youngster", "money": 4, "sight": 3,
 		"party": ["Nincada 6", "Nincada 6"], "intro": "WOODS_JAMES_INTRO", "defeat": "WOODS_JAMES_DEFEAT"},
-	{"cell": Vector2i(26, 17), "facing": TDir.RIGHT, "sheet": "hiker", "node": "TeamAquaGrunt", "name": "WOODS_GRUNT_NAME", "class": "team_plasma_grunt_m",
-		"money": 5, "sight": 0, "party": ["Poochyena 9"], "intro": "WOODS_GRUNT_INTRO", "defeat": "WOODS_GRUNT_DEFEAT"},
 ]
+## pokeemerald's items of Petalburg Woods (the map's `object_events` and `bg_events`): the item balls
+## on the ground and the hidden items, each with Emerald's flag so it is taken once per save (each
+## player of a multiplayer session takes its own).
+const WOODS_ITEMS: Array[Dictionary] = [
+	{"cell": Vector2i(45, 7), "item": "greatball", "flag": "FLAG_ITEM_PETALBURG_WOODS_GREAT_BALL"},
+	{"cell": Vector2i(35, 20), "item": "xattack", "flag": "FLAG_ITEM_PETALBURG_WOODS_X_ATTACK"},
+	{"cell": Vector2i(4, 8), "item": "ether", "flag": "FLAG_ITEM_PETALBURG_WOODS_ETHER"},
+	{"cell": Vector2i(4, 26), "item": "parlyzheal", "flag": "FLAG_ITEM_PETALBURG_WOODS_PARALYZE_HEAL"},
+	{"cell": Vector2i(39, 35), "item": "potion", "flag": "FLAG_HIDDEN_ITEM_PETALBURG_WOODS_POTION", "hidden": true},
+	{"cell": Vector2i(26, 6), "item": "tinymushroom", "flag": "FLAG_HIDDEN_ITEM_PETALBURG_WOODS_TINY_MUSHROOM_1", "hidden": true},
+	{"cell": Vector2i(40, 29), "item": "tinymushroom", "flag": "FLAG_HIDDEN_ITEM_PETALBURG_WOODS_TINY_MUSHROOM_2", "hidden": true},
+	{"cell": Vector2i(4, 19), "item": "pokeball", "flag": "FLAG_HIDDEN_ITEM_PETALBURG_WOODS_POKE_BALL", "hidden": true},
+]
+## The woods' signs (`Sign1` at 14,32 and `Sign2` at 11,8 from the converter) and their scripts.
+const WOODS_SIGNS: Dictionary[String, String] = {"Sign1": "PetalburgWoods_Sign1", "Sign2": "PetalburgWoods_Sign2"}
 const FIELD_EVENT: String = "res://addons/tessera_pokebw2/field/t_bw2_field_event.gd"
 const OBJECTS: String = "res://assets/emerald/objects/"
 
@@ -312,7 +323,44 @@ func _woods() -> void:
 			(tree as TesseraActor).movement = TesseraActor.Movement.FACE
 	for info: Dictionary in WOODS_TRAINERS:
 		_woods_trainer(map, info)
+	for i: int in WOODS_ITEMS.size():
+		_woods_item(map, WOODS_ITEMS[i], 20 + i)
+	for sign_name: String in WOODS_SIGNS:
+		var board: TesseraActor = map.get_node_or_null(sign_name) as TesseraActor
+		if board != null and board.get_node_or_null("Event") == null:
+			var event: TesseraEvent = (load(EVENT) as GDScript).new() as TesseraEvent
+			event.name = "Event"
+			event.script_label = WOODS_SIGNS[sign_name]
+			board.add_child(event)
 	_save(map, "petalburg_woods")
+
+
+## An item of `WOODS_ITEMS`: the item ball the converter put on its cell, or for a hidden item an
+## invisible character that does not block, given an event with the item's flag and a field event.
+func _woods_item(map: TesseraMap, info: Dictionary, local_id: int) -> void:
+	var cell: Vector2i = info.cell
+	var hidden: bool = bool(info.get("hidden", false))
+	var actor: TesseraActor = null
+	for other: Node in map.get_children():
+		if other is TesseraActor and not other is TesseraPlayer and (other as Node2D).position == feet(cell):
+			actor = other as TesseraActor
+	if actor == null:
+		actor = _actor(map, "HiddenItem%d" % local_id if hidden else "ItemBall%d" % local_id, cell,
+			"" if hidden else CHARACTERS + "item_ball.png", "", local_id, str(info.flag))
+		if hidden:
+			actor.solid = false
+	else:
+		var event: TesseraEvent = (load(EVENT) as GDScript).new() as TesseraEvent
+		event.name = "Event"
+		event.local_id = local_id
+		event.event_flag = str(info.flag)
+		actor.add_child(event)
+	actor.turns_to_talker = false
+	var data: Node = (load(FIELD_EVENT) as GDScript).new() as Node
+	data.name = "Pokemon"
+	data.set("kind", TBw2FieldEvent.Kind.HIDDEN_ITEM if hidden else TBw2FieldEvent.Kind.ITEM)
+	data.set("item", info.item)
+	actor.add_child(data)
 
 
 ## A trainer of `WOODS_TRAINERS`: the character the converter put on its cell (with Emerald's

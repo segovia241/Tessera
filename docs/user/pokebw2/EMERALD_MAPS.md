@@ -62,12 +62,15 @@ truck's guide takes you there, see `OPENING.md`). Its doors lead to Route 104's 
   |---|---|---|---|
   | Bug Catcher Lyle (7, 32) | Wurmple ×4, level 3 | 3 | Youngster |
   | Bug Catcher James (4, 14) | Nincada ×2, level 6 | 3 | Youngster |
-  | Team Aqua Grunt (26, 17) | Poochyena, level 9 | 0: battles when talked to | Team Plasma Grunt |
 
-  B2W2 has no Bug Catcher nor Team Aqua, so their battle sprite and music are those of the class
-  used; in the field the Grunt is drawn with the Hiker. Emerald's Grunt only battles in the Devon
-  researcher's story event; here he simply stands where that event puts him, with Emerald's lines.
-  Names, intros and defeat lines are keys of `pokebw2.csv` (`WOODS_*`).
+  B2W2 has no Bug Catcher, so their battle sprite and music are the Youngster's. Emerald's Team Aqua
+  Grunt (a story event with the Devon researcher) is left out for now. Names, intros and defeat lines
+  are keys of `pokebw2.csv` (`WOODS_*`).
+- **Items**: Emerald's four item balls (Great Ball, X Attack, Ether, Paralyze Heal) and four hidden
+  items (Potion, two Tiny Mushrooms, Poké Ball), each with Emerald's flag (`WOODS_ITEMS` in the
+  builder). The Great Ball and the X Attack are behind the cuttable trees. In a multiplayer session
+  each player takes its own: the flags are in each save.
+- **Signs**: the two Trainer Tips, Emerald's text (`WOODS_SIGN_EXPERIENCE`, `WOODS_SIGN_PP`).
 - **Music**: B2W2's forest (`d_01`, Pinwheel Forest's inner part).
 - **Cuttable trees**: Emerald's sprite (`assets/emerald/objects/cuttable_tree.png`, made by
   `tools/pokebw2/import_emerald_objects.py`); they block the way, there is no Cut yet.
@@ -84,7 +87,7 @@ truck's guide takes you there, see `OPENING.md`). Its doors lead to Route 104's 
     `python3 -I tools/pokebw2/import_species_extras.py ../pokebw2 ../NoomEngine --only <id>...`.
 
   A species added to the map's table or teams needs the same three commands.
-- Not wired: the item balls, the signs, the hidden items and the other characters' lines.
+- Not wired: the other characters' lines.
 
 Remade with the converter and the opening's builder (`tools/pokebw2/build_opening_maps.gd -- woods`
 wires only the guide, the woods and Route 104's doors on maps built before).

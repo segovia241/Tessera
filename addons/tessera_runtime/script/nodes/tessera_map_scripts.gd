@@ -29,6 +29,8 @@ var saved_music: AudioStream = null
 
 var _events: Dictionary[TesseraActor, TesseraEvent] = {}
 var _removed: Array[TesseraActor] = []
+## Characters taken away while online that stay in the shared world as ghosts, with their solidity.
+var _ghosts: Dictionary[TesseraActor, bool] = {}
 var _triggers: Array[TesseraScriptTrigger] = []
 var _frame_table: Array[PackedStringArray] = []
 var _started: bool = false
@@ -241,16 +243,34 @@ func find_object(id: Variant, context: TScriptContext = null) -> TesseraActor:
 	return null
 
 
-## Takes a character off the map. With `set_flag`, its event flag is set so it stays away.
+## Takes a character off the map. With `set_flag`, its event flag is set so it stays away. Event
+## flags belong to each player's save, so in a multiplayer session a character taken away (an item
+## picked up) is only gone for this player: it stays in the shared world, unseen, not solid and no
+## longer talked to here, so the other players still see it and the host still lets them talk to it.
 func remove_object(node: TesseraActor, set_flag: bool) -> void:
 	if node == null or _removed.has(node):
 		return
 	var event: TesseraEvent = _events.get(node)
 	if set_flag and event != null and not event.event_flag.is_empty():
 		TScript.set_flag(event.event_flag, true)
-	map.unregister_actor_node(node)
 	node.visible = false
 	_removed.append(node)
+	if _online() and node.actor != null:
+		_ghosts[node] = node.actor.solid
+		node.actor.solid = false
+		return
+	map.unregister_actor_node(node)
+
+
+## Whether the map is in a multiplayer session (its world is shared with other players).
+func _online() -> bool:
+	if map == null:
+		return false
+	for found: Node in map.find_children("*", "TesseraNetwork", true, false):
+		var network: TesseraNetwork = found as TesseraNetwork
+		if network != null and network.is_online():
+			return true
+	return false
 
 
 ## Brings back a character that was taken off the map (or never came out because of its flag).
@@ -261,7 +281,11 @@ func add_object(local_id: int) -> void:
 		if is_instance_valid(node) and matches:
 			_removed.erase(node)
 			node.visible = true
-			map.register_actor_node(node)
+			if _ghosts.has(node):
+				node.actor.solid = _ghosts[node]
+				_ghosts.erase(node)
+			else:
+				map.register_actor_node(node)
 			return
 
 
@@ -387,7 +411,7 @@ func _check_frame_table() -> void:
 
 func _on_interacted(actor_node: TesseraActor, target_node: TesseraActor, _cell: Vector2i) -> void:
 	var player: TesseraPlayer = actor_node as TesseraPlayer
-	if player == null or target_node == null or player.player_controller == null or is_running():
+	if player == null or target_node == null or player.player_controller == null or is_running() or _removed.has(target_node):
 		return
 	var event: TesseraEvent = _events.get(target_node)
 	if event != null and event.has_script():

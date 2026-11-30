@@ -139,8 +139,11 @@ the side that can open a port.
   player for everybody (see "Talking to characters" in `MAPS_AND_COLLISION.md`). The dialogue
   itself is shown only to the player who talks.
 
-Not shared yet: events, items and anything else your game adds. Each player's game runs those on
-its own.
+- Items on the map and anything a script takes away (`removeobject`): each player's own. A player who
+  picks up an item ball only removes it from its own game; it stays, unseen and not solid, in the
+  shared world, so the others still see it and can pick up theirs (event flags are in each save).
+
+Not shared yet: events and anything else your game adds. Each player's game runs those on its own.
 
 ## Limits
 
