@@ -107,6 +107,8 @@ func _draw() -> void:
 	var setting: Dictionary = SETTINGS.get(weather, {})
 	if setting.is_empty() or strength <= 0.0:
 		return
+	if weather == TMapProperties.Weather.HARSH_SUN and TScreenEffects.draws_sun():
+		return
 	var area: Vector2 = _area()
 	var tint: Color = setting.get("tint", Color.TRANSPARENT)
 	if setting.has("pulse"):

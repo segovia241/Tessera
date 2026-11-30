@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://addons/tessera_runtime/effects/tessera_screen_effects.gd" id="1_script"]
 [ext_resource type="Shader" path="res://addons/tessera_runtime/effects/screen_effects.gdshader" id="2_shader"]
+[ext_resource type="Script" path="res://addons/tessera_runtime/effects/t_screen_weather_mood.gd" id="3_mood"]
 
 [sub_resource type="FastNoiseLite" id="noise"]
 noise_type = 1
@@ -21,6 +22,117 @@ noise = SubResource("noise")
 offsets = PackedFloat32Array(0, 0.2, 0.25, 0.29, 0.35, 0.7, 0.76, 0.81, 0.88, 1)
 colors = PackedColorArray(0.56, 0.61, 0.82, 1, 0.56, 0.61, 0.82, 1, 0.82, 0.76, 0.86, 1, 1, 0.93, 0.89, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.93, 0.84, 1, 0.84, 0.74, 0.8, 1, 0.56, 0.61, 0.82, 1, 0.56, 0.61, 0.82, 1)
 
+[sub_resource type="Resource" id="mood_cloudy"]
+script = ExtResource("3_mood")
+weather = 2
+tint = Color(0.95, 0.96, 0.98, 1)
+clouds = 1.25
+saturation = 0.94
+contrast = 1.0
+brightness = 0.98
+bloom = 0.7
+
+[sub_resource type="Resource" id="mood_overcast"]
+script = ExtResource("3_mood")
+weather = 3
+tint = Color(0.86, 0.88, 0.93, 1)
+clouds = 0.35
+saturation = 0.84
+contrast = 0.97
+brightness = 0.97
+bloom = 0.3
+
+[sub_resource type="Resource" id="mood_rain"]
+script = ExtResource("3_mood")
+weather = 4
+tint = Color(0.8, 0.84, 0.93, 1)
+clouds = 0.45
+saturation = 0.8
+contrast = 0.97
+brightness = 0.96
+bloom = 0.2
+
+[sub_resource type="Resource" id="mood_downpour"]
+script = ExtResource("3_mood")
+weather = 5
+tint = Color(0.7, 0.75, 0.88, 1)
+clouds = 0.25
+saturation = 0.72
+contrast = 0.96
+brightness = 0.94
+bloom = 0.0
+
+[sub_resource type="Resource" id="mood_thunderstorm"]
+script = ExtResource("3_mood")
+weather = 6
+tint = Color(0.66, 0.7, 0.86, 1)
+clouds = 0.25
+saturation = 0.7
+contrast = 1.0
+brightness = 0.94
+bloom = 0.0
+
+[sub_resource type="Resource" id="mood_snow"]
+script = ExtResource("3_mood")
+weather = 7
+tint = Color(0.93, 0.96, 1.0, 1)
+clouds = 0.5
+saturation = 0.84
+contrast = 0.98
+brightness = 1.03
+bloom = 1.3
+
+[sub_resource type="Resource" id="mood_blizzard"]
+script = ExtResource("3_mood")
+weather = 8
+tint = Color(0.84, 0.89, 0.98, 1)
+clouds = 0.25
+saturation = 0.72
+contrast = 0.94
+brightness = 1.0
+bloom = 0.8
+
+[sub_resource type="Resource" id="mood_fog"]
+script = ExtResource("3_mood")
+weather = 9
+tint = Color(0.86, 0.88, 0.9, 1)
+clouds = 0.0
+saturation = 0.9
+contrast = 1.12
+brightness = 0.94
+bloom = 0.0
+
+[sub_resource type="Resource" id="mood_sandstorm"]
+script = ExtResource("3_mood")
+weather = 10
+tint = Color(1.0, 0.91, 0.76, 1)
+clouds = 0.2
+saturation = 0.8
+contrast = 0.94
+brightness = 0.98
+bloom = 0.4
+
+[sub_resource type="Resource" id="mood_ash"]
+script = ExtResource("3_mood")
+weather = 11
+tint = Color(0.86, 0.84, 0.84, 1)
+clouds = 0.5
+saturation = 0.7
+contrast = 0.95
+brightness = 0.96
+bloom = 0.3
+
+[sub_resource type="Resource" id="mood_harsh_sun"]
+script = ExtResource("3_mood")
+weather = 12
+tint = Color(1, 1, 1, 1)
+clouds = 0.0
+saturation = 0.94
+contrast = 1.0
+brightness = 1.0
+bloom = 0.8
+sun = 1.0
+
 [sub_resource type="ShaderMaterial" id="material"]
 shader = ExtResource("2_shader")
 shader_parameter/cloud_noise = SubResource("noise_texture")
@@ -30,6 +142,7 @@ layer = 1
 script = ExtResource("1_script")
 screen = NodePath("Screen")
 day_tint = SubResource("day_tint")
+weather_moods = Array[ExtResource("3_mood")]([SubResource("mood_cloudy"), SubResource("mood_overcast"), SubResource("mood_rain"), SubResource("mood_downpour"), SubResource("mood_thunderstorm"), SubResource("mood_snow"), SubResource("mood_blizzard"), SubResource("mood_fog"), SubResource("mood_sandstorm"), SubResource("mood_ash"), SubResource("mood_harsh_sun")])
 
 [node name="Screen" type="ColorRect" parent="."]
 material = SubResource("material")

@@ -12,6 +12,7 @@ const COLOUR: StringName = &"effects/colour"
 const BLOOM: StringName = &"effects/bloom"
 const VIGNETTE: StringName = &"effects/vignette"
 const DAY_TIME: StringName = &"effects/day_time"
+const WEATHER: StringName = &"effects/weather"
 const SCENE: String = "res://addons/tessera_runtime/effects/screen_effects.tscn"
 const DEBUG_SECTION: String = "DEBUG_SECTION_EFFECTS"
 ## The settings and the title of each one's debug entry, in the menu's order.
@@ -22,6 +23,7 @@ const TITLES: Dictionary[StringName, String] = {
 	BLOOM: "EFFECTS_BLOOM",
 	VIGNETTE: "EFFECTS_VIGNETTE",
 	DAY_TIME: "EFFECTS_DAY_TIME",
+	WEATHER: "EFFECTS_WEATHER",
 }
 const DEBUG_ORDER: int = 80
 
@@ -45,6 +47,12 @@ static func register() -> void:
 
 static func is_on(key: StringName) -> bool:
 	return TSettings.is_defined(key) and bool(TSettings.value(key))
+
+
+## Whether the screen effects draw harsh sun themselves (their sunlight: `TesseraScreenEffects`),
+## so the weather's own picture of it (`TWeatherView`'s yellow tint) stays out.
+static func draws_sun() -> bool:
+	return is_on(ENABLED) and is_on(WEATHER)
 
 
 ## A debug entry's action: switches the setting and keeps it.

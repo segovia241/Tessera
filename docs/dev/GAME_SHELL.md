@@ -106,6 +106,14 @@ build. `TGameBoot.booted()` lists what ran.
   from `lights_from` to `lights_full`, and the shader adds up to 16 lights (`lights[]`: map pixel
   and radius; `light_colours[]`), the nearest to the view among the map's `TesseraLight` nodes,
   clamped at 1.25; saturation and contrast ease toward 1 as the tint darkens (`tint_calm`).
+  Weather (`effects/weather`): outdoors, `TWeather.current(map)` picks a `TScreenWeatherMood` of the
+  node's `weather_moods` (tint and multipliers of clouds, saturation, contrast, brightness and
+  bloom); the mood showing moves toward it over `weather_blend_seconds`.
+  A mood's `sun` (harsh sun) turns on the shader's sunlight: midtones rise (`c * (1 - c)`, so black
+  and white stay, as pokeemerald's drought colour tables, `graphics/weather/drought/colors_N.bin`)
+  with `sun_warmth`, breathing over `sun_period` instead of Emerald's 0.7 s pulse, plus faint rays;
+  `TWeatherView` skips its own harsh sun tint while `TScreenEffects.draws_sun()`. B2W2's field has
+  no sun to draw (`WEATHER_SUNNY` is a clear sky); its battle effect 058 stays in battles.
   The map's properties decide: `screen_effects` off hides the layer on that map, and
   `resolved_light()` (`light`, or by `kind` when `AUTO`) gives the hour's tint and clouds outdoors,
   neither indoors, and `underground_tint` with a stronger vignette for a cave. The app's map

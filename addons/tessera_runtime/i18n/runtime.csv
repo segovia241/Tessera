@@ -370,3 +370,4 @@ DEBUG_SECTION_EFFECTS,Effects,Efectos
 EFFECTS_DAY_TIME,Light of the hour,Luz según la hora
 EFFECTS_HOUR,Hour,Hora
 EFFECTS_HOUR_REAL,Real,Real
+EFFECTS_WEATHER,Mood of the weather,Ambiente según el clima

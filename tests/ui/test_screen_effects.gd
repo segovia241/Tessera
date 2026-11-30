@@ -18,7 +18,7 @@ func run() -> void:
 	for entry: TDebugMenu.Entry in TDebugMenu.entries(false):
 		if entry.section == TScreenEffects.DEBUG_SECTION:
 			entries.append(entry)
-	check_eq(entries.size(), 7, "seven entries in the debug menu's Effects section: four effects, the master switch, the hour's light and the hour")
+	check_eq(entries.size(), 8, "eight entries in the debug menu's Effects section: four effects, the master switch, the hour's light, the weather's mood and the hour")
 	var layer: TesseraScreenEffects = TScreenEffects.node()
 	check(layer != null and layer.is_inside_tree() and layer.layer == 1, "the effects layer sits just over the map")
 	var material: ShaderMaterial = layer.screen.material as ShaderMaterial if layer != null else null
@@ -64,6 +64,22 @@ func _test_hour(layer: TesseraScreenEffects) -> void:
 	props.light = TMapProperties.Light.OUTDOORS
 	check_eq(props.resolved_light(), TMapProperties.Light.OUTDOORS, "and the map's own choice wins over its kind")
 	check(props.screen_effects, "screen effects are drawn on a map unless its properties say no")
+	var rain: TScreenWeatherMood = null
+	var seen_moods: Array[int] = []
+	for mood: TScreenWeatherMood in layer.weather_moods:
+		seen_moods.append(int(mood.weather))
+		if mood.weather == TMapProperties.Weather.RAIN:
+			rain = mood
+	check(seen_moods.size() == 11 and not seen_moods.has(int(TMapProperties.Weather.NONE)) and not seen_moods.has(int(TMapProperties.Weather.CLEAR)),
+		"a mood for each weather but none and clear")
+	check(rain != null and rain.saturation < 1.0 and rain.bloom < 0.5 and rain.tint.get_luminance() < 0.9, "rain mutes the colours and the glow and darkens the map")
+	var sunny: TScreenWeatherMood = null
+	for mood: TScreenWeatherMood in layer.weather_moods:
+		if mood.weather == TMapProperties.Weather.HARSH_SUN:
+			sunny = mood
+	check(sunny != null and is_equal_approx(sunny.sun, 1.0) and sunny.tint.is_equal_approx(Color.WHITE) and is_zero_approx(rain.sun),
+		"harsh sun brings the effects' sunlight with no tint; rain brings none")
+	check(TScreenEffects.draws_sun(), "and the weather's own yellow tint stays out while the effects draw the sun")
 	var lamp: TesseraLight = TesseraLight.new()
 	root.add_child(lamp)
 	check(lamp.is_in_group(TesseraLight.GROUP), "a light joins the lights' group")

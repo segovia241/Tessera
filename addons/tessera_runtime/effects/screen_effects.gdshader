@@ -2,7 +2,8 @@ shader_type canvas_item;
 render_mode unshaded;
 // The map's screen effects (`TesseraScreenEffects` sets the uniforms; an effect at 0 costs nothing):
 // the light of the hour (a tint, and at night lights that give the map its colours back), cloud
-// shadows that stay on the ground, colour grading, bloom of the bright parts and a vignette.
+// shadows that stay on the ground, sunlight (harsh sun: lifted midtones and faint rays), colour
+// grading, bloom of the bright parts and a vignette.
 
 uniform sampler2D screen_texture : hint_screen_texture, filter_linear, repeat_disable;
 uniform sampler2D cloud_noise : filter_linear, repeat_enable;
@@ -23,6 +24,13 @@ uniform vec2 view_origin = vec2(0.0);
 uniform int light_count = 0;
 uniform vec3 lights[16];
 uniform vec3 light_colours[16];
+
+uniform float sun = 0.0;
+uniform float sun_lift = 0.3;
+uniform vec3 sun_warmth : source_color = vec3(1.0, 0.93, 0.84);
+uniform float sun_breath = 0.2;
+uniform float sun_period = 5.0;
+uniform float sun_rays = 0.07;
 
 uniform float saturation = 1.0;
 uniform float contrast = 1.0;
@@ -68,6 +76,17 @@ void fragment() {
 			}
 		}
 		colour *= min(light, vec3(1.25));
+	}
+	if (sun > 0.0) {
+		// Midtones rise and take the sun's warmth, black and white stay (as pokeemerald's drought
+		// colour tables do), breathing slowly; faint rays fall from the top left.
+		float breath = 1.0 - sun_breath * (0.5 + 0.5 * sin(cloud_time * 6.2832 / sun_period));
+		vec3 middle = colour * (1.0 - colour) * 4.0;
+		colour += middle * sun_lift * sun_warmth * breath * sun * 0.25;
+		float across = uv.x - uv.y * 0.55;
+		float beam = texture(cloud_noise, vec2(across * 0.9 + cloud_time * 0.004, 0.31)).r;
+		beam = smoothstep(0.5, 0.72, beam) * clamp(1.15 - uv.x * 0.6 - uv.y * 0.9, 0.0, 1.0);
+		colour += sun_warmth * beam * sun_rays * sun * breath;
 	}
 	float grey = dot(colour, vec3(0.299, 0.587, 0.114));
 	colour = mix(vec3(grey), colour, saturation);

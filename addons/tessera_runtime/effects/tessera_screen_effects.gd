@@ -13,6 +13,10 @@ extends CanvasLayer
 ##   default from its kind): outdoors the hour's tint and cloud shadows, indoors neither, and a
 ##   cave `underground_tint` at any hour with a stronger vignette. A map whose properties turn
 ##   `screen_effects` off gets nothing at all.
+## - Weather: outdoors, the map's weather (`TWeather.current`) brings its mood (`weather_moods`, a
+##   `TScreenWeatherMood` each): rain mutes the colours and the glow under an even sky, harsh sun
+##   brings the sunlight (the midtones rise and warm a little, as pokeemerald's drought tables do,
+##   breathing slowly, with faint rays from the top left), fog flattens the contrast. Moods blend over `weather_blend_seconds`.
 ## - Cloud shadows: soft shapes of a noise texture drift over the ground; they are placed in map
 ##   pixels (the camera's position and zoom are given to the shader), so they stay put while the
 ##   player walks, also across connected maps (`rebase_pixels`).
@@ -52,6 +56,18 @@ extends CanvasLayer
 ## a cave is darker than the open air.
 @export var underground_tint: Color = Color(0.62, 0.64, 0.76)
 @export_range(0.0, 1.0) var underground_vignette: float = 0.3
+@export_group("Weather")
+## What each weather does to the effects outdoors; a weather not listed changes nothing.
+@export var weather_moods: Array[TScreenWeatherMood] = []
+## Seconds a mood takes to give way to the next one.
+@export_range(0.0, 10.0) var weather_blend_seconds: float = 1.5
+## The sunlight of a mood with `sun` (harsh sun): how much the midtones rise, their warmth, how much
+## of it breathes away and back every `sun_period` seconds, and how strong the rays are.
+@export_range(0.0, 2.0) var sun_lift: float = 0.42
+@export var sun_warmth: Color = Color(1.0, 0.93, 0.84)
+@export_range(0.0, 1.0) var sun_breath: float = 0.2
+@export_range(0.5, 30.0) var sun_period: float = 5.0
+@export_range(0.0, 0.5) var sun_rays: float = 0.1
 @export_group("Colour")
 @export var saturation: float = 1.3
 @export var contrast: float = 1.08
@@ -74,6 +90,13 @@ var _clouds_on: bool = false
 var _day_on: bool = false
 var _colour_on: bool = false
 var _vignette_on: bool = false
+var _bloom_on: bool = false
+var _weather_on: bool = false
+## The mood showing now, blended toward the weather's: tint, then clouds, saturation, contrast,
+## brightness, bloom and sun.
+var _mood_tint: Color = Color.WHITE
+var _mood: PackedFloat32Array = PackedFloat32Array([1.0, 1.0, 1.0, 1.0, 1.0, 0.0])
+var _last_delta: float = 0.0
 const MAX_LIGHTS: int = 16
 
 
@@ -96,8 +119,10 @@ func refresh() -> void:
 	_clouds_on = clouds
 	_colour_on = colour
 	_vignette_on = vignette
+	_bloom_on = bloom
+	_weather_on = on and TScreenEffects.is_on(TScreenEffects.WEATHER)
 	_day_on = on and TScreenEffects.is_on(TScreenEffects.DAY_TIME)
-	_wanted = clouds or colour or bloom or vignette or _day_on
+	_wanted = clouds or colour or bloom or vignette or _day_on or _weather_on
 	_material.set_shader_parameter(&"cloud_strength", cloud_strength if clouds else 0.0)
 	_material.set_shader_parameter(&"cloud_scale", cloud_scale)
 	_material.set_shader_parameter(&"cloud_cover", cloud_cover)
@@ -115,6 +140,7 @@ func refresh() -> void:
 
 
 func _process(delta: float) -> void:
+	_last_delta = delta
 	if not get_tree().paused:
 		_clock += delta
 	_update()
@@ -147,6 +173,8 @@ func _light(map: TesseraMap, origin: Vector2, zoom: Vector2) -> void:
 	var tint: Color = Color.WHITE
 	if _day_on and outdoors and day_tint != null:
 		tint = day_tint.sample(fposmod(TDayTime.hour(), 24.0) / 24.0)
+	_blend_mood(map if outdoors and _weather_on else null)
+	tint = Color(tint.r * _mood_tint.r, tint.g * _mood_tint.g, tint.b * _mood_tint.b)
 	var underground: bool = _day_on and lit == TMapProperties.Light.CAVE
 	if underground:
 		tint = underground_tint
@@ -156,10 +184,18 @@ func _light(map: TesseraMap, origin: Vector2, zoom: Vector2) -> void:
 		night = clampf((lights_from - tint.get_luminance()) / maxf(lights_from - lights_full, 0.01), 0.0, 1.0)
 	_material.set_shader_parameter(&"day_tint", Vector3(tint.r, tint.g, tint.b))
 	_material.set_shader_parameter(&"night", night)
-	_material.set_shader_parameter(&"cloud_strength", cloud_strength * (1.0 - night * night_cloud_fade) if _clouds_on and outdoors else 0.0)
+	_material.set_shader_parameter(&"cloud_strength", cloud_strength * _mood[0] * (1.0 - night * night_cloud_fade) if _clouds_on and outdoors else 0.0)
 	var calm: float = clampf((1.0 - tint.get_luminance()) / maxf(1.0 - lights_full, 0.01), 0.0, 1.0) * tint_calm
-	_material.set_shader_parameter(&"saturation", lerpf(saturation, 1.0, calm) if _colour_on else 1.0)
-	_material.set_shader_parameter(&"contrast", lerpf(contrast, 1.0, calm) if _colour_on else 1.0)
+	_material.set_shader_parameter(&"saturation", (lerpf(saturation, 1.0, calm) if _colour_on else 1.0) * _mood[1])
+	_material.set_shader_parameter(&"contrast", (lerpf(contrast, 1.0, calm) if _colour_on else 1.0) * _mood[2])
+	_material.set_shader_parameter(&"brightness", (brightness if _colour_on else 1.0) * _mood[3])
+	_material.set_shader_parameter(&"bloom_strength", bloom_strength * _mood[4] if _bloom_on else 0.0)
+	_material.set_shader_parameter(&"sun", _mood[5] * (1.0 - night))
+	_material.set_shader_parameter(&"sun_lift", sun_lift)
+	_material.set_shader_parameter(&"sun_warmth", Vector3(sun_warmth.r, sun_warmth.g, sun_warmth.b))
+	_material.set_shader_parameter(&"sun_breath", sun_breath)
+	_material.set_shader_parameter(&"sun_period", sun_period)
+	_material.set_shader_parameter(&"sun_rays", sun_rays)
 	if night <= 0.0:
 		_material.set_shader_parameter(&"light_count", 0)
 		return
@@ -184,6 +220,22 @@ func _light(map: TesseraMap, origin: Vector2, zoom: Vector2) -> void:
 	_material.set_shader_parameter(&"light_count", mini(found_lights.size(), MAX_LIGHTS))
 	_material.set_shader_parameter(&"lights", places)
 	_material.set_shader_parameter(&"light_colours", colours)
+
+
+## Moves the mood showing toward the one of `map`'s weather (none: no mood) at the blend's pace.
+func _blend_mood(map: TesseraMap) -> void:
+	var target_tint: Color = Color.WHITE
+	var target: PackedFloat32Array = PackedFloat32Array([1.0, 1.0, 1.0, 1.0, 1.0, 0.0])
+	if map != null:
+		var weather: int = TWeather.current(map)
+		for mood: TScreenWeatherMood in weather_moods:
+			if mood != null and int(mood.weather) == weather:
+				target_tint = mood.tint
+				target = PackedFloat32Array([mood.clouds, mood.saturation, mood.contrast, mood.brightness, mood.bloom, mood.sun])
+	var pace: float = 1.0 if weather_blend_seconds <= 0.0 else clampf(_last_delta / weather_blend_seconds, 0.0, 1.0)
+	_mood_tint = Color(move_toward(_mood_tint.r, target_tint.r, pace), move_toward(_mood_tint.g, target_tint.g, pace), move_toward(_mood_tint.b, target_tint.b, pace))
+	for i: int in _mood.size():
+		_mood[i] = move_toward(_mood[i], target[i], pace * 2.0)
 
 
 ## Whether a screen that fills the view is open (a battle, the bag): nothing of the map shows.
