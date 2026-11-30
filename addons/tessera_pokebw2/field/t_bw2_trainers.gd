@@ -13,10 +13,11 @@ extends RefCounted
 ## blacks out. Beaten: it only says its defeat text (DEFEAT, else its own).
 
 const FILE: String = "res://data/trainers.json"
-## Frames between the "!" bubble going and the first step, and between the last step and the player
-## turning (`EventTrainerEyeSub_Wait30F`, `EventTrainerEyeSub_Wait8F`).
-const AFTER_BUBBLE_FRAMES: int = 30
-const BEFORE_TURN_FRAMES: int = 8
+## Frames (at 60 a second) between the "!" bubble going and the first step, and between the last
+## step and the player turning: `EventTrainerEyeSub_Wait30F` and `EventTrainerEyeSub_Wait8F` count
+## the field's frames, which run at 30 a second (measured on the real game: 60 and 16).
+const AFTER_BUBBLE_FRAMES: int = 60
+const BEFORE_TURN_FRAMES: int = 16
 const THIS: String = "THIS"
 
 static var _watching: Array[TBw2FieldEvent] = []
@@ -108,8 +109,8 @@ static func sees(world: TWorld, trainer: TActor, cell: Vector2i, sight: int) -> 
 
 ## `trainerapproach`: a trainer that spotted the player comes to battle, as B2W2's trainer eye event
 ## (`event_trainer_eye.c`, after the class's eye music starts, `TrainerBGMPlayPush`): the "!" bubble
-## over it (`TBw2EmotionBubble`), 30 frames, then it walks up one cell at a time until it stands
-## next to the player, 8 frames, and the player turns to it.
+## over it (`TBw2EmotionBubble`), half a second, then it walks up one cell at a time until it stands
+## next to the player, 16 frames, and the player turns to it.
 static func approach_command(ctx: TScriptContext, _a: PackedStringArray) -> Variant:
 	var trainer: TesseraActor = ctx.target
 	var player: TesseraPlayer = ctx.player()
@@ -275,7 +276,16 @@ static func _start(ctx: TScriptContext, trainer: Dictionary, defeat: String) -> 
 	if TBw2TrainerClasses.victory_music(trainer_class) != null:
 		context["victory_music"] = TBw2TrainerClasses.victory_music(trainer_class)
 	TBw2WildBattle.last_outcome = &""
-	TBw2Encounters.play(ctx.map, player, party, context, TBw2EncounterTransition.Effect.CAVE)
+	TBw2Encounters.play(ctx.map, player, party, context, transition_for(context))
+
+
+## The screen effect of a trainer battle, as `EventBattleCall_DecideEnvTrainer`: outdoors B2W2's
+## model 5 (`TRAINER`), in caves and buildings the screen breaking in cells (`CAVE`).
+static func transition_for(context: Dictionary) -> TBw2EncounterTransition.Effect:
+	var environment: String = str(context.get("environment", ""))
+	if environment == "cave" or environment == "indoor":
+		return TBw2EncounterTransition.Effect.CAVE
+	return TBw2EncounterTransition.Effect.TRAINER
 
 
 static func tr_text(text: Variant) -> String:

@@ -50,6 +50,9 @@
 [ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/dead.ogg" id="se_dead"]
 [ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/nageru.ogg" id="se_nageru"]
 [ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/bowa2.ogg" id="se_bowa2"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/toujou_small.ogg" id="se_toujou_small"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/toujou_mid.ogg" id="se_toujou_mid"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/toujou_large.ogg" id="se_toujou_large"]
 [ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/sys_91.ogg" id="se_sys_91"]
 [ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/kon.ogg" id="se_kon"]
 [ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/bowa1.ogg" id="se_bowa1"]
@@ -386,6 +389,7 @@ script = ExtResource("3_t_battle_e")
 faint_sound = ExtResource("se_dead")
 ball_throw_sound = ExtResource("se_nageru")
 ball_open_sound = ExtResource("se_bowa2")
+land_sounds = Array[AudioStream]([ExtResource("se_toujou_small"), ExtResource("se_toujou_mid"), ExtResource("se_toujou_large")])
 ball_close_sound = ExtResource("se_sys_91")
 ball_bounce_sound = ExtResource("se_kon")
 ball_shake_sound = ExtResource("se_bowa1")

@@ -20,9 +20,25 @@ const BALL_SHAKES: Array = [
 	[[11, 7], [0, 3], [14, 4], [15, 8], [14, 7], [0, 1]],
 ]
 ## A sprite turned white, as B2W2 fades its palette to white.
+const BALL_THROW_DIR: String = "res://addons/tessera_pokebw2/battle/scene/effects/balls/throw"
+const BALL_LAND_DIR: String = "res://addons/tessera_pokebw2/battle/scene/effects/balls/land"
+const BALL_OPEN_DIR: String = "res://addons/tessera_pokebw2/battle/scene/effects/balls/open"
 const BALL_WHITE: Color = Color(8.0, 8.0, 8.0, 1.0)
 
 @export var switch_time: float = 0.35
+## A Pokémon a trainer sends out (`send_out`): the frames the Ball spins where it opens before it
+## does (measured on the real game: 34, the trainer going and `WaitFrames 5`); how many pixels one
+## of B2W2's units is at the foe's place (measured: Patrat falls 3 units, 44 DS pixels; the foe's
+## platform is about 2.1 times as wide here, and the camera frames the foe higher, so 30 keeps it
+## under the top of the screen as in the game) and how many units over its place the Ball opens and
+## the Pokémon comes out (`EmitterAdd 48` and `McssMoveXY` 0x4000); the species that come out on
+## the ground (the `underground` flag of pokebw2's species data, `PERSONAL_NO_BOUNCE`); the sounds
+## of landing, light, middle and heavy (`SEQ_SE_TOUJOU_*`).
+@export var send_ball_frames: float = 34.0
+@export var send_unit: float = 30.0
+@export var send_rise: float = 4.0
+@export var send_no_bounce: PackedStringArray = PackedStringArray(["diglett", "dugtrio"])
+@export var land_sounds: Array[AudioStream] = []
 @export var faint_time: float = 0.5
 @export var hit_time: float = 0.3
 @export var pulse_time: float = 0.6
@@ -127,6 +143,145 @@ func switch_in(slot: TBattleSlot) -> void:
 	tween.tween_property(sprite, "scale", rest, switch_time).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tween.tween_property(sprite, "modulate", tint, switch_time * 0.6)
 	await _play(tween)
+
+
+## A Pokémon a trainer standing on the field sends out, as B2W2's effect 0x239 (effects/008.s),
+## timed on the real game: 6 frames in, the Ball shows `send_rise` units over the Pokémon's place
+## and spins there while the trainer goes (`EmitterAdd 48`, the Ball's own particle,
+## `effects/balls/throw/<ball>/`, at the stage's size: `send_unit` pixels a unit), then opens with
+## the Ball's burst (`_burst`) and `on_open` (the cry). The Pokémon comes out there white
+## (`McssPalFade` 16 towards white, the silhouette shader) and grows to 1.2 over 32 frames; it takes
+## its size back over 16 and comes down 1 unit while its colours come back over 28, then falls the
+## rest in 10 frames (`McssMoveXY`) and lands with a sound by its weight (`_land`). A species that
+## does not bounce (`send_no_bounce`) comes out on the ground and makes no sound.
+func send_out(slot: TBattleSlot, ball_id: String = "", on_open: Callable = Callable()) -> void:
+	effect_started.emit(&"send_out", slot)
+	var sprite: Sprite2D = slot.sprite
+	var space: Node2D = slot.get_parent() as Node2D
+	if sprite == null or space == null or speed <= 0.0:
+		if on_open.is_valid():
+			on_open.call()
+		await switch_in(slot)
+		return
+	var frame: float = 1.0 / 60.0
+	var species: BattleSpecies = BattleDex.get_species(slot.mon.species) if slot.mon != null else null
+	var bounces: bool = species == null or not send_no_bounce.has(str(species.id))
+	var rise: float = send_rise * send_unit if bounces else 0.0
+	slot.reset_sprite()
+	var rest: Vector2 = sprite.scale
+	var tint: Color = sprite.modulate
+	var home: Vector2 = sprite.position
+	sprite.visible = false
+	var wait: Tween = _tween()
+	wait.tween_interval(6.0 * frame)
+	await _play(wait)
+	_sound(ball_throw_sound)
+	var opening: Vector2 = slot.position + Vector2(0.0, -maxf(rise, send_unit))
+	var ball: TSplEmitter = TSplEmitter.create(_ball_particles(BALL_THROW_DIR, ball_id), 0)
+	if ball != null:
+		ball.px_per_unit = send_unit
+		ball.speed = speed
+		ball.position = opening
+		ball.z_index = 2
+		space.add_child(ball)
+	var hold: Tween = _tween()
+	hold.tween_interval(send_ball_frames * frame)
+	await _play(hold)
+	if ball != null:
+		ball.queue_free()
+	_sound(ball_open_sound)
+	_burst(space, ball_id, opening)
+	if on_open.is_valid():
+		on_open.call()
+	sprite.visible = true
+	sprite.scale = Vector2.ZERO
+	sprite.modulate = tint
+	sprite.position = home + Vector2(0.0, -rise)
+	TBattleMechanicEffect.apply_silhouette(sprite, 1.0, Color.WHITE)
+	var grow: Tween = _tween()
+	grow.tween_property(sprite, "scale", rest * 1.2, 32.0 * frame)
+	await _play(grow)
+	var whiten: Callable = func(amount: float) -> void: TBattleMechanicEffect.apply_silhouette(sprite, amount, Color.WHITE)
+	var settle: Tween = _tween()
+	settle.set_parallel(true)
+	settle.tween_property(sprite, "scale", rest, 16.0 * frame)
+	if bounces:
+		settle.tween_property(sprite, "position", home + Vector2(0.0, -rise + send_unit), 16.0 * frame)
+	settle.tween_method(whiten, 1.0, 0.0, 28.0 * frame)
+	await _play(settle)
+	TBattleMechanicEffect.apply_silhouette(sprite, 0.0, Color.WHITE)
+	if not bounces:
+		return
+	var fall: Tween = _tween()
+	fall.tween_property(sprite, "position", home, 10.0 * frame)
+	await _play(fall)
+	await _land(space, slot, species.weight_kg if species != null else 0.0)
+
+
+## A Pokémon sent out touches the ground (effect 008): under 50 kg `land_sounds[0]`; from 50 kg
+## `land_sounds[1]` and the stage shakes half a unit; from 150 kg `land_sounds[2]`, the dust of
+## particles 325 (`effects/balls/land/`, emitter 2) and a shake of a unit (`CameraMove` up and down
+## twice, 2 frames each).
+func _land(space: Node2D, slot: TBattleSlot, weight_kg: float) -> void:
+	var size: int = 2 if weight_kg >= 150.0 else (1 if weight_kg >= 50.0 else 0)
+	if size < land_sounds.size():
+		_sound(land_sounds[size])
+	if size == 2:
+		var dust: TSplEmitter = TSplEmitter.create(BALL_LAND_DIR, 2)
+		if dust != null:
+			dust.px_per_unit = send_unit
+			dust.speed = speed
+			dust.position = slot.position
+			space.add_child(dust)
+			_free_when_done(dust)
+	if size == 0:
+		return
+	var reach: float = send_unit * (1.0 if size == 2 else 0.5)
+	var home: Vector2 = space.position
+	var shake: Tween = _tween()
+	for i: int in 2:
+		shake.tween_property(space, "position", home + Vector2(0.0, reach), 2.0 / 60.0)
+		shake.tween_property(space, "position", home, 2.0 / 60.0)
+	await _play(shake)
+	space.position = home
+
+
+## Effect 008's `EmitterAddAll 3`: every emitter of the Ball's opening particles
+## (`effects/balls/open/<ball>/`, the Poké Ball's for a Ball without its own) where the Ball opens,
+## at the stage's size there (`send_unit` pixels a unit, as the game draws them in the 3D stage).
+func _burst(space: Node2D, ball_id: String, at: Vector2) -> void:
+	var folder: String = _ball_particles(BALL_OPEN_DIR, ball_id)
+	if folder.is_empty():
+		return
+	var index: int = 0
+	while true:
+		var emitter: TSplEmitter = TSplEmitter.create(folder, index)
+		if emitter == null:
+			break
+		emitter.px_per_unit = send_unit
+		emitter.speed = speed
+		emitter.position = at
+		emitter.z_index = 2
+		space.add_child(emitter)
+		_free_when_done(emitter)
+		index += 1
+
+
+## The folder of `ball_id`'s particles in `dir`, the Poké Ball's for a Ball without its own; empty
+## when neither is there.
+func _ball_particles(dir: String, ball_id: String) -> String:
+	for id: String in [ball_id, ball_default]:
+		var path: String = dir.path_join(id)
+		if not id.is_empty() and ResourceLoader.exists(path.path_join("texture00.png")):
+			return path
+	return ""
+
+
+func _free_when_done(emitter: TSplEmitter) -> void:
+	while is_instance_valid(emitter) and not emitter.is_done():
+		await get_tree().process_frame
+	if is_instance_valid(emitter):
+		emitter.queue_free()
 
 
 func switch_out(slot: TBattleSlot) -> void:

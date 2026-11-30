@@ -154,6 +154,7 @@ and ripple effects capture the screen after them.
 | `GRASS`, `DARK_GRASS` | 3D plane skinned with 3 joints and textured with the capture, 30-frame animation (`ee_yasei1`), white fade 20 frames before its end | the capture zooms to 1.9x and turns (18° or -40°), white fade from tick 10 over 24 ticks |
 | `WATER` | 33x25 mesh of the capture; a drop of 0.25 in the middle every 8 frames, 7 drops; neighbours average; white fade at frame 50; 6 more frames | ported as it is, projected like NoomEngine's (`_ripple_point`: camera at 33, 40°) |
 | `CAVE` | cut-in 25 (3D models and particles, not extracted) | the cells of `encounter_effect_cells.c` (each turns and shrinks, one after another), black fade |
+| `TRAINER` | model 5 (`ee_trnor`), a trainer battle outdoors (`EventBattleCall_DecideEnvTrainer`; in caves and buildings trainers get `CAVE`) | measured on the real game (DeSmuME): after the two flashes the capture zooms in for 6 frames and back over 8, then its middle shrinks toward the player to 0.3 with the screen's border held, so the map streaks into a tunnel (a grid of the capture, `trainer_zooms`); the white fade starts at frame 22 and takes 28, and the battle comes in from white over 28 frames |
 
 Flashes: 2, 8 ticks each half (16 brightness levels at the field's 2 updates per frame, the same
 reading as the field move cut-in). The cover stays until `release()` (after the battle) and fades

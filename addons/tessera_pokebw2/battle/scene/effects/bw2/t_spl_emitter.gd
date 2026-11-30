@@ -30,7 +30,11 @@ var projection: TBw2Projection = null
 ## The particle resource's number, for `ParticleDelete`.
 var resource_id: int = -1
 
+## SPL's random state (`gSPLRandomState`, spl_random.c). The DS starts it at 0 when it boots and
+## every particle of the game moves it on, so by any effect it is as good as random; here it starts
+## from Godot's random number the first time an emitter is made (`seed_random` fixes it, for tests).
 static var _random: int = 0
+static var _seeded: bool = false
 static var _cache: Dictionary[String, Dictionary] = {}
 
 
@@ -55,6 +59,7 @@ class Particle:
 
 var _h: Dictionary = {}
 var _textures: Dictionary = {}
+var _wraps: Dictionary = {}
 var _pos: Vector3 = Vector3.ZERO
 var _axis: Vector3 = Vector3.ZERO
 var _cross1: Vector3 = Vector3.ZERO
@@ -80,7 +85,15 @@ var _spin_axis: String = ""
 
 
 ## Emitter `index` of the resource in `dir`, or null.
+## Starts SPL's random numbers from `value` (a test that wants the same particles every run).
+static func seed_random(value: int) -> void:
+	_random = value & 0xFFFFFFFF
+	_seeded = true
+
+
 static func create(dir: String, index: int) -> TSplEmitter:
+	if not _seeded:
+		seed_random(randi())
 	var resource: Dictionary = load_resource(dir)
 	var list: Array = resource.get("emitters", []) as Array
 	if index < 0 or index >= list.size():
@@ -89,17 +102,20 @@ static func create(dir: String, index: int) -> TSplEmitter:
 	emitter.name = "Spl_%s_%d" % [dir.get_file(), index]
 	emitter._h = list[index] as Dictionary
 	emitter._textures = resource["textures"] as Dictionary
+	emitter._wraps = resource.get("wraps", {}) as Dictionary
 	emitter._init_emitter()
 	return emitter
 
 
-## `particles.json` and its textures: {"emitters": [...], "textures": {name: Texture2D}}.
+## `particles.json` and its textures: {"emitters": [...], "textures": {name: Texture2D},
+## "wraps": {name: [repeat, flip]}} (each "none", "s", "t" or "st", the texture's `G3_TexImageParam`).
 static func load_resource(dir: String) -> Dictionary:
 	if _cache.has(dir):
 		return _cache[dir]
 	var path: String = dir.path_join("particles.json")
 	var emitters: Array = []
 	var textures: Dictionary = {}
+	var wraps: Dictionary = {}
 	var file: JSON = load(path) as JSON if ResourceLoader.exists(path) else null
 	if file != null:
 		if file.data is Dictionary:
@@ -110,7 +126,8 @@ static func load_resource(dir: String) -> Dictionary:
 				var texture_path: String = dir.path_join(texture_name + ".png")
 				if ResourceLoader.exists(texture_path):
 					textures[texture_name] = load(texture_path)
-	var out: Dictionary = {"emitters": emitters, "textures": textures}
+				wraps[texture_name] = [str((entry as Dictionary).get("repeat", "none")), str((entry as Dictionary).get("flip", "none"))]
+	var out: Dictionary = {"emitters": emitters, "textures": textures, "wraps": wraps}
 	_cache[dir] = out
 	return out
 
@@ -580,6 +597,8 @@ func _draw_list(list: Array[Particle], draw_type: String, is_child: bool) -> voi
 	var polygon: Vector2 = Vector2.ZERO if is_child else Vector2(_num("polygonX", 0.0), _num("polygonY", 0.0)) / FX
 	var stretch: float = _num("dirStretch", 0.0) / FX
 	var plane_xz: bool = _text("polygonReferencePlane", "xy") == "xz"
+	var shifts: Dictionary = _part("childResource") if is_child else _h
+	var tiles: Vector2i = Vector2i(1 << int(shifts.get("textureRepeatShiftS", 0)), 1 << int(shifts.get("textureRepeatShiftT", 0)))
 	for index: int in range(list.size() - 1, -1, -1):
 		var p: Particle = list[index]
 		var alpha: int = (p.base_alpha * (p.anim_alpha + 1)) >> 5
@@ -625,7 +644,33 @@ func _draw_list(list: Array[Particle], draw_type: String, is_child: bool) -> voi
 				basis_x = Vector2(cos(turn), sin(turn)) * size_x
 				basis_y = Vector2(-sin(turn), cos(turn)) * size_y
 		draw_set_transform_matrix(Transform2D(Vector2(basis_x.x, -basis_x.y) * unit, Vector2(-basis_y.x, basis_y.y) * unit, Vector2(at.x, -at.y) * unit))
-		draw_texture_rect(texture, Rect2(polygon.x - 1.0, -polygon.y - 1.0, 2.0, 2.0), false, Color(p.color.x / 31.0, p.color.y / 31.0, p.color.z / 31.0, alpha / 31.0))
+		var tint: Color = Color(p.color.x / 31.0, p.color.y / 31.0, p.color.z / 31.0, alpha / 31.0)
+		_draw_wrapped(texture, p.texture, Rect2(polygon.x - 1.0, -polygon.y - 1.0, 2.0, 2.0), tiles, tint)
+
+
+## Draws a particle's quad as the DS does (spl_draw.c): its texture coordinates run to `tiles`
+## times the texture (`FX16_ONE << textureRepeatShift`), so a texture that repeats is drawn that
+## many times across, every other copy mirrored when it flips (a quarter of a circle becomes the
+## whole circle, half a ray the ray); one that does not repeat clamps, and only its first copy is
+## drawn.
+func _draw_wrapped(texture: Texture2D, texture_name: String, rect: Rect2, tiles: Vector2i, tint: Color) -> void:
+	if tiles == Vector2i.ONE:
+		draw_texture_rect(texture, rect, false, tint)
+		return
+	var wrap_mode: Array = _wraps.get(texture_name, ["none", "none"]) as Array
+	var repeat: String = str(wrap_mode[0])
+	var flip: String = str(wrap_mode[1])
+	var across: int = tiles.x if repeat.contains("s") else 1
+	var down: int = tiles.y if repeat.contains("t") else 1
+	var cell: Vector2 = rect.size / Vector2(tiles)
+	for j: int in down:
+		for i: int in across:
+			var u: Vector2 = Vector2(1.0, 0.0) if flip.contains("s") and i % 2 == 1 else Vector2(0.0, 1.0)
+			var v: Vector2 = Vector2(1.0, 0.0) if flip.contains("t") and j % 2 == 1 else Vector2(0.0, 1.0)
+			var corner: Vector2 = rect.position + cell * Vector2(i, j)
+			var points: PackedVector2Array = PackedVector2Array([corner, corner + Vector2(cell.x, 0.0), corner + cell, corner + Vector2(0.0, cell.y)])
+			var uvs: PackedVector2Array = PackedVector2Array([Vector2(u.x, v.x), Vector2(u.y, v.x), Vector2(u.y, v.y), Vector2(u.x, v.y)])
+			draw_colored_polygon(points, tint, uvs, texture)
 
 
 func _rotation_rows(sine: float, cosine: float) -> Array[Vector3]:

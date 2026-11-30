@@ -14,6 +14,11 @@ extends Control
 ##   white fade starts at frame 50. Ported as it is.
 ## - `CAVE` (B2W2's cut-in 25, 3D models and particles that are not extracted): the capture breaks in
 ##   cells that turn and shrink one after another (`encounter_effect_cells.c`), then black.
+## - `TRAINER` (B2W2's model 5, `ee_trnor`, a trainer battle outdoors, `EventBattleCall_DecideEnvTrainer`):
+##   measured on the real game, the capture zooms in for 6 frames, back over 8, then its middle
+##   shrinks toward the player to 0.3 with the edges held, so the map streaks into a tunnel; the white
+##   fade starts at frame 22 and takes 28. Here a grid of the capture is pulled the same way
+##   (`trainer_zooms`); the battle then comes in from white (`TBw2WildBattle`).
 ##
 ## The scene is the design: every node is exported, and the timings are exported properties.
 @warning_ignore_start("integer_division")
@@ -21,7 +26,7 @@ extends Control
 signal covered
 signal finished
 
-enum Effect { GRASS, DARK_GRASS, WATER, CAVE }
+enum Effect { GRASS, DARK_GRASS, WATER, CAVE, TRAINER }
 enum Phase { IDLE, FLASH_IN, FLASH_OUT, RUN, COVERED, RELEASE, DONE }
 
 const SCENE: String = "res://addons/tessera_pokebw2/screens/encounter/bw2_encounter_transition.tscn"
@@ -78,6 +83,20 @@ const HIDES_PAD: StringName = &"encounter_transition"
 ## Ticks each cell turns and shrinks (B2W2's cells: 16 + 8 steps).
 @export var cave_cell_ticks: int = 24
 @export var cave_fade_ticks: int = 8
+
+@export_group("Trainer")
+## How much the middle of the capture is drawn at, at the ticks of `trainer_zoom_ticks`: above 1 the
+## whole capture zooms, below 1 the middle shrinks and the edges stay.
+@export var trainer_zooms: PackedFloat32Array = [1.0, 1.35, 1.0, 0.45, 0.3]
+@export var trainer_zoom_ticks: PackedInt32Array = [0, 6, 14, 22, 26]
+## The tick the white fade starts at, its ticks and the effect's ticks.
+@export var trainer_fade_at: int = 22
+@export var trainer_fade_ticks: int = 28
+@export var trainer_ticks: int = 50
+## How the shrinking spreads from the middle to the held edges (higher: more of the middle shrinks).
+@export var trainer_spread: float = 1.6
+@export var trainer_columns: int = 24
+@export var trainer_rows: int = 14
 
 @export_group("End")
 ## Ticks the cover takes to fade away after the battle.
@@ -279,6 +298,11 @@ func _run() -> void:
 				_cover()
 		Effect.WATER:
 			_run_water()
+		Effect.TRAINER:
+			if run_tick >= trainer_fade_at:
+				_start_fade(trainer_fade_ticks)
+			if run_tick >= trainer_ticks and _fade_done():
+				_cover()
 		Effect.CAVE:
 			var last_end: int = (cave_columns * cave_rows - 1) * cave_interval + cave_cell_ticks
 			if run_tick >= last_end:
@@ -348,6 +372,8 @@ func _draw_canvas() -> void:
 			_draw_ripple(size_now)
 		Effect.CAVE:
 			_draw_cells(size_now)
+		Effect.TRAINER:
+			_draw_tunnel(size_now)
 
 
 func _ripple_point(i: int, size_now: Vector2) -> Vector2:
@@ -393,6 +419,45 @@ func _draw_cells(size_now: Vector2) -> void:
 		var source: Rect2 = Rect2(origin / size_now * texture_size, cell / size_now * texture_size)
 		canvas.draw_texture_rect_region(capture, Rect2(-cell * 0.5, cell), source)
 	canvas.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
+## The middle's zoom of the trainer effect at `at` ticks (`trainer_zooms`, straight between them).
+func trainer_zoom(at: float) -> float:
+	var count: int = mini(trainer_zooms.size(), trainer_zoom_ticks.size())
+	if count == 0:
+		return 1.0
+	for i: int in range(1, count):
+		if at <= float(trainer_zoom_ticks[i]):
+			var from: float = float(trainer_zoom_ticks[i - 1])
+			var span: float = maxf(float(trainer_zoom_ticks[i]) - from, 1.0)
+			return lerpf(trainer_zooms[i - 1], trainer_zooms[i], clampf((at - from) / span, 0.0, 1.0))
+	return trainer_zooms[count - 1]
+
+
+## Where a point of the capture (from the middle) is drawn: zoomed as a whole above 1, pulled toward
+## the middle below 1 with the screen's border held (how far a point is goes by the nearest edge).
+func _tunnel_point(offset: Vector2, half: Vector2, zoom: float) -> Vector2:
+	if zoom >= 1.0:
+		return offset * zoom
+	var reach: float = maxf(absf(offset.x) / maxf(half.x, 1.0), absf(offset.y) / maxf(half.y, 1.0))
+	var spread: float = pow(clampf(reach, 0.0, 1.0), trainer_spread)
+	return offset * (zoom + (1.0 - zoom) * spread)
+
+
+func _draw_tunnel(size_now: Vector2) -> void:
+	var zoom: float = trainer_zoom(float(run_tick))
+	var center: Vector2 = size_now * 0.5
+	var colors: PackedColorArray = PackedColorArray([Color.WHITE, Color.WHITE, Color.WHITE, Color.WHITE])
+	var columns: int = maxi(trainer_columns, 1)
+	var rows: int = maxi(trainer_rows, 1)
+	for y: int in rows:
+		for x: int in columns:
+			var uvs: PackedVector2Array = PackedVector2Array([Vector2(float(x) / columns, float(y) / rows), Vector2(float(x + 1) / columns, float(y) / rows),
+				Vector2(float(x + 1) / columns, float(y + 1) / rows), Vector2(float(x) / columns, float(y + 1) / rows)])
+			var points: PackedVector2Array = PackedVector2Array()
+			for uv: Vector2 in uvs:
+				points.append(center + _tunnel_point(uv * size_now - center, center, zoom))
+			canvas.draw_primitive(points, colors, uvs, capture)
 
 
 func _apply_alpha(rect: ColorRect, alpha: float) -> void:

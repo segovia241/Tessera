@@ -10,7 +10,15 @@ frames each); 8 and 9 tilted; 10 open; 11 to 13 rocking to one side and 14 to 16
 three shakes, animations 1 to 3). `TBattleEffects` holds the animations' frames.
 The Balls are numbered as the game numbers them (`PML_ItemGetMonsBallID`); the Dream Ball is
 sprite 17. A Ball without a sprite of its own shows the Poké Ball's, as the game does.
+
+Also writes effects/balls/open/<ball item id>/: the particles of the Ball opening as a trainer sends
+its Pokémon out (effect 008's `EmitterAddAll 3`, which `BtlvEffvm_GetBallParticleId` turns into
+particle resource 3 + the Ball's number - 1: 6 for the Poké Ball, 27 for the Dream Ball), and
+effects/balls/throw/<ball item id>/: the Ball a trainer throws, spinning where it opens (effect 008's
+`EmitterAdd 48`, resource 48 + 4 x (the Ball's number - 1): 60 for the Poké Ball), and
+effects/balls/land/: the dust of a Pokémon of 150 kg or more landing after it (particles 325).
 """
+import shutil
 import sys
 from pathlib import Path
 
@@ -21,6 +29,10 @@ OUT = ROOT / "addons/tessera_pokebw2/battle/scene/effects/balls"
 BALLS = ["masterball", "ultraball", "greatball", "pokeball", "safariball", "netball", "diveball", "nestball",
          "repeatball", "timerball", "luxuryball", "premierball", "duskball", "healball", "quickball", "cherishball",
          "dreamball"]
+DREAM_BALL = 25
+OPEN_PARTICLES = 3
+LAND_PARTICLES = 325
+THROW_PARTICLES = 48
 CELL = 32
 CELLS = 17
 
@@ -42,6 +54,24 @@ def main() -> None:
                     if index:
                         out[cell * CELL + x, y] = (colors[index * 3], colors[index * 3 + 1], colors[index * 3 + 2], 255)
         sheet.save(OUT / (name + ".png"))
+        game_number = DREAM_BALL if name == "dreamball" else number
+        particles = pokebw2 / "res/particles/btlv_effvm_particles" / ("%03d" % (OPEN_PARTICLES + game_number - 1))
+        target = OUT / "open" / name
+        target.mkdir(parents=True, exist_ok=True)
+        for file in sorted(particles.iterdir()):
+            if file.suffix in (".json", ".png"):
+                shutil.copyfile(file, target / file.name)
+        thrown = pokebw2 / "res/particles/btlv_effvm_particles" / ("%03d" % (THROW_PARTICLES + 4 * (game_number - 1)))
+        target = OUT / "throw" / name
+        target.mkdir(parents=True, exist_ok=True)
+        for file in sorted(thrown.iterdir()):
+            if file.suffix in (".json", ".png"):
+                shutil.copyfile(file, target / file.name)
+    land = OUT / "land"
+    land.mkdir(parents=True, exist_ok=True)
+    for file in sorted((pokebw2 / "res/particles/btlv_effvm_particles" / ("%03d" % LAND_PARTICLES)).iterdir()):
+        if file.suffix in (".json", ".png"):
+            shutil.copyfile(file, land / file.name)
     print("%d Ball sheets written to %s" % (len(BALLS), OUT))
 
 

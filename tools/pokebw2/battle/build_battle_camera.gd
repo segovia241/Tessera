@@ -31,11 +31,12 @@ const SWITCH_IN_OPS: Array = [["p", 1, 15, 24, 0, 0], ["w", 0], ["f", 30], ["p",
 ## (12), then the default framing over 20 frames with a brake of 20. The turn itself is not
 ## reproduced: the stage is flat.
 const WILD_INTRO_OPS: Array = [["p", 0, 1, 0, 0, 0], ["f", 32], ["p", 1, 8, 20, 0, 20], ["w", 0], ["e"]]
-## A trainer appearing as its battle opens (0x237, effects/006.s) keeps its timing: B2W2 cuts to a
-## low view behind the trainer and goes to the foe's shot over 70 frames; on the flat stage that
-## view shows nothing of it, so the camera cuts to the foe's shot, holds it 20 frames and goes to the
-## default framing over 30 with a brake of 28, then waits as the trainer's colours come back.
-const TRAINER_INTRO_OPS: Array = [["p", 0, 1, 0, 0, 0], ["f", 20], ["p", 1, 8, 30, 0, 28], ["f", 15], ["w", 34], ["e"]]
+## A trainer appearing as its battle opens (0x237, effects/006.s), timed on the real game (DeSmuME,
+## from the start of the fade in from white): B2W2 shows a low view of the stage while the fade
+## runs, cuts to the trainer close at frame 30 and pulls back to the default framing by frame 56.
+## On the flat stage the low view cannot be drawn, so the camera holds the foe's shot for those 30
+## frames (the trainer already there as a black shape) and goes to the default framing over 26.
+const TRAINER_INTRO_OPS: Array = [["p", 0, 1, 0, 0, 0], ["f", 30], ["p", 1, 8, 26, 0, 8], ["w", 0], ["e"]]
 ## The player's Pokémon coming out as a wild battle opens: the view goes to its shot over 24 frames,
 ## holds its entrance (30) and comes back to the default framing over 24, the times of the switch-in
 ## camera. A Tessera choice: B2W2 pulls the view back to show the trainer throwing the Ball (0x232,

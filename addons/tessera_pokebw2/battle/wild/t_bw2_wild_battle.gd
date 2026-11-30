@@ -43,12 +43,22 @@ const TERRAIN_CAVE: StringName = &"cave"
 ## Where the stats window of a level gained shows in the battle: against the right edge, on the
 ## message box, as B2W2's (BG3 tile (21, 37), 10x12).
 const LEVEL_WINDOW_AT: Vector2 = Vector2(448.0, 40.0)
-## The trainer of a trainer battle (`_trainer_intro`, `_trainer_leave`): the frame its colours come
-## back at and how long they take, and how long it takes to go and how far it moves.
-const TRAINER_UNSHADE_AT: float = 35.0
-const TRAINER_UNSHADE_FRAMES: float = 32.0
+## The trainer of a trainer battle (`_trainer_intro`, `_trainer_leave`), timed on the real game from
+## the start of the fade in from white: B2W2 shows it from frame 30, when its camera cuts from a low
+## view of the ground to it; the flat stage cannot draw that view, so it stands as a black shape from
+## the start (hiding it showed an empty platform and then the trainer out of nowhere); its colours
+## come back from 48 over 16,
+## it starts its appearing animation once the camera is still and its line comes 8 frames later
+## (with the time the scene takes to start, the line shows about frame 80 as in the game);
+## how long it takes to go and how far it moves.
+const TRAINER_UNSHADE_AT: float = 48.0
+const TRAINER_UNSHADE_FRAMES: float = 16.0
+const TRAINER_LINE_AFTER: float = 8.0
 const TRAINER_LEAVE_FRAMES: float = 20.0
 const TRAINER_LEAVE_SHIFT: Vector2 = Vector2(-8.0, -8.0)
+## A trainer battle outdoors comes in from the white its encounter effect ended on (measured on the
+## real game: 28 frames).
+const WHITE_FADE_IN_FRAMES: float = 28.0
 const SCREEN_ID: StringName = &"battle"
 const BAG_SCREEN: StringName = &"bag"
 const PARTY_SCREEN: StringName = &"party"
@@ -269,8 +279,9 @@ func run() -> void:
 		end(RAN)
 		return
 	scene = screen.battle_scene
-	screen.fade.color.a = 1.0
 	var transition: TBw2EncounterTransition = TBw2EncounterTransition.current()
+	var from_white: bool = transition != null and transition.effect == TBw2EncounterTransition.Effect.TRAINER
+	screen.fade.color = Color(1.0, 1.0, 1.0, 1.0) if from_white else Color(0.0, 0.0, 0.0, 1.0)
 	if transition != null:
 		transition.release()
 	_prepare_scene()
@@ -283,7 +294,8 @@ func run() -> void:
 		return
 	client = session.client("p1")
 	scene.bind(client)
-	await screen.fade_to(0.0)
+	await screen.fade_to(0.0, WHITE_FADE_IN_FRAMES / 60.0 if from_white else -1.0)
+	screen.fade.color = Color(0.0, 0.0, 0.0, 0.0)
 	if on_ready.is_valid():
 		on_ready.call(self)
 	if not scene.ended:
@@ -298,11 +310,10 @@ func _foe_trainer() -> TBattleTrainerSprite:
 
 
 ## The trainer appears as B2W2's trainer battle opens (`BtlvScu` trainer sequence, effect 0x237;
-## a class without an imported sprite only says the line):
-## the message box goes, the trainer stands as a black shape while the camera goes from it to the
-## default framing, its colours come back (from frame 35, over 32), it plays its appearing
-## animation and "You are challenged by X!" shows; the battle goes on once that animation is over
-## (0x238) and the trainer stands.
+## a class without an imported sprite only says the line): the message box goes, the trainer shows
+## as a black shape while the camera goes from it to the default framing, its colours come back,
+## it plays its appearing animation and "You are challenged by X!" shows; the battle goes on once
+## that animation is over (0x238) and the trainer stands.
 func _trainer_intro() -> void:
 	var trainer: TBattleTrainerSprite = _foe_trainer()
 	var presenter: TBattlePresenter = scene.presenter
@@ -321,7 +332,7 @@ func _trainer_intro() -> void:
 	trainer.modulate = Color.BLACK
 	if scene.camera != null:
 		scene.camera.play_effect("trainer_intro", scene.slot_for("p2a"))
-	await presenter.hide_ui(false)
+	presenter.hide_ui(false)
 	await presenter.wait(TRAINER_UNSHADE_AT / 60.0)
 	var unshade: Tween = scene.create_tween()
 	unshade.set_speed_scale(presenter.speed)
@@ -332,6 +343,7 @@ func _trainer_intro() -> void:
 	var appearing: Array[bool] = [true]
 	trainer.sequence_finished.connect(func() -> void: appearing[0] = false, CONNECT_ONE_SHOT)
 	trainer.play(TBattleTrainerSprite.APPEAR)
+	await presenter.wait(TRAINER_LINE_AFTER / 60.0)
 	presenter.show_ui()
 	await _say(&"BW2_BATTLE_CHALLENGED", {"trainer": name})
 	while appearing[0] and is_instance_valid(trainer):

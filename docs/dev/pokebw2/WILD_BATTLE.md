@@ -178,7 +178,9 @@ listener per map checks every trainer on it (`TBw2Trainers.watch`). As B2W2's cl
 2. `trainerapproach`: the "!" bubble over it (`TBw2EmotionBubble`, `field/emotion_bubble.tscn`:
    B2W2's bubble, `SEQ_SE_FLD_07`, a hop of 7 frames and 30 frames on, its tail 22 pixels over
    the feet), 30 frames, then it walks up one cell at a time until it stands next to the player,
-   8 frames, and the player turns to it.
+   8 frames, and the player turns to it. Those are the field's frames, which run at 30 a second:
+   on the real game (DeSmuME) the bubble shows about 70 display frames, the trainer starts walking
+   60 after it goes and the line shows 16 after the last step.
 3. Its intro, and the battle with the class's battle music and, won, its victory music.
 
 The class (`TBw2FieldEvent.trainer_class`, "youngster"; `class` in `data/trainers.json`) comes from
@@ -193,10 +195,30 @@ owner's choice, by the node's scale in `battle_scene.tscn`) stands as a black sh
 while the camera goes from the foe's shot to the default framing (`trainer_intro`, 0x237; on the
 flat stage it starts on the foe's shot instead of B2W2's low view behind the trainer), its colours
 come back, it plays its appearing animation and "You are challenged by X!" shows; the battle goes on
-once the animation is over (0x238) and it stands; as its Pokémon comes out it shrinks to 0.8, moves
-a little and fades over 20 frames (0x239). A class without an imported sprite only says the line.
-Not done yet: doubles, the ball gauges of each side, the trainer jumping out of grass, two trainers
-at once.
+once the animation is over (0x238) and it stands. "X sent out Y!" stays 88 frames once typed
+(`trainer_send_hold`), the message window fades out over 6 (`hide_ui`) and the trainer throws
+(0x239, effects/008.s, `TBattleEffects.send_out`): it shrinks to 0.8, moves a little and fades over
+20 frames while the Ball (its own particle, resource 48 + 4 x (its number - 1), in
+`effects/balls/throw/<ball>/`) shows 4 units over the Pokémon's place and spins there; it opens with the
+Ball's own particles (`effects/balls/open/<ball>/`, resource 3 + the Ball's number - 1 as
+`BtlvEffvm_GetBallParticleId` picks it, imported by `tools/pokebw2/import_battle_balls.py`; its
+textures are a quarter of a spark and half a ray that `TSplEmitter` repeats mirrored, as spl_draw.c
+does; drawn at `send_unit` pixels a unit; the rays' directions come from SPL's random state, seeded
+once per session since the DS's has been moved on by every earlier particle) 4 units
+over the Pokémon's place, with its cry. The Pokémon comes out there white (`McssPalFade` through the
+silhouette shader), grows to 1.2, settles and comes down a unit while its colours come back, then
+falls the other 3 units in 10 frames and lands with `SEQ_SE_TOUJOU_SMALL` (under 50 kg), `_MID` and
+a shake of half a unit (from 50 kg) or `_LARGE`, a shake of a unit and the dust of particles 325
+(from 150 kg). Diglett and Dugtrio (pokebw2's `underground` flag, `PERSONAL_NO_BOUNCE`) come out on
+the ground with no sound. Then the window comes back. One unit is 30 pixels (`send_unit`): B2W2's
+is 14.7 DS pixels and the stage here is about twice as big, a little less so the Pokémon stays on
+screen with the camera framing the foe higher than the game. The times were measured
+against the real game in DeSmuME (Route 20 youngster) and match it within a few frames. A class
+without an imported sprite only says the line.
+Not done yet: doubles, the ball gauges of each side, the trainer's throwing pose (it
+fades with its standing frame), the Ball the Pokémon is really in (the scene uses the
+Poké Ball's), the player's trainer throwing from behind, the trainer jumping out of grass, two
+trainers at once.
 
 The simulator runs a warm-up battle on the main thread before the first battle of a run
 (`TShowdownEngine.warm_up`): started cold on the battle thread, its classes' static data was missing.

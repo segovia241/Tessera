@@ -1,8 +1,8 @@
 class_name TBw2EmotionBubble
 extends Node2D
 ## Black 2 / White 2's emotion bubble over a field character (`fldeff_emotion_bubble.c`): "!", "?",
-## a music note or "...". At 60 frames a second it hops up and back down (it rises 6 pixels, 2 less
-## each frame, so 12 at its highest and back in 7 frames), stays `HOLD_FRAMES` and is done: it
+## a music note or "...". At the field's 30 frames a second it hops up and back down (it rises 6
+## pixels, 2 less each frame, so 12 at its highest and back in 7 frames), stays `HOLD_FRAMES` and is done: it
 ## emits `finished` and goes away. A bubble plays its kind's sound as it shows ("!": SEQ_SE_FLD_07).
 ## The scene is the design: `bubble` (a Sprite2D whose bottom middle is the tail's tip, `HEIGHT` over
 ## the character's feet) and the texture and sound of each kind, in the order of `Kind`.
@@ -18,7 +18,9 @@ const HOLD_FRAMES: int = 30
 ## How high over the character's feet the bubble's tail rests (`FX32_CONST(22)` in
 ## `FldeffEmotionBubble_StepAnimation`): its tip on the top of the head.
 const HEIGHT: float = 22.0
-const FRAME: float = 1.0 / 60.0
+## B2W2's field runs at 30 frames a second: the bubble's frames are its frames (`HOLD_FRAMES` is a
+## second, the hop about a quarter), as the real game shows them.
+const FRAME: float = 1.0 / 30.0
 
 @export var bubble: Sprite2D
 @export var textures: Array[Texture2D] = []

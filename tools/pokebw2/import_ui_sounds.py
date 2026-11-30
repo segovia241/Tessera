@@ -30,6 +30,9 @@ SOUNDS = {
     "exp": "the experience bar fills (btlv_gauge.c)",
     "expmax": "the experience bar reaches the next level",
     "fld_07": "a trainer spots the player: the \"!\" bubble (fldeff_emotion_bubble.c)",
+    "toujou_small": "a Pokémon a trainer sent out lands, under 50 kg (effect 008)",
+    "toujou_mid": "the same, from 50 kg",
+    "toujou_large": "the same, from 150 kg",
     "message": "the level-up stats window shows its next page or closes (plist_item.c, btlv_scu.c)",
 }
 JINGLES = {
