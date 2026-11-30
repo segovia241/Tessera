@@ -227,6 +227,12 @@ func _test_use_medicine() -> void:
 	await _answer()
 	check_eq(pokemon.hp, 21, "use: the Potion restores 20 HP")
 	check_eq(bag.count(&"potion"), 1, "use: and one is gone")
+	chooser = await _until_top(TPartyScreen, 30) as TPartyScreen
+	check(chooser != null, "use: with more Potions the party stays open to use another")
+	if chooser != null:
+		_press(chooser, TPad.B)
+	await _until_top(TBagScreen, 30)
+	await _frames(4)
 	_pocket(screen, TItems.POCKET_ITEMS)
 	screen.select_item(_row_of(screen, &"pokeball"))
 	_press(screen, TPad.A)

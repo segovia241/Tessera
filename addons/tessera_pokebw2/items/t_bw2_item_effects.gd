@@ -2,11 +2,28 @@ class_name TBw2ItemEffects
 extends RefCounted
 ## What Use does with a Black 2 / White 2 medicine on the map: the player picks a party member on
 ## the party screen and the item's effects (HP, status problems, reviving) are applied to it.
-## Effects that need systems that do not exist yet (PP, EVs, level, evolution) are not handled, so
-## the bag says those items cannot be used.
+## A Rare Candy (`level_up`) raises its level as B2W2's party list does (`plist_item.c`): the level
+## and the stats grow, "X grew to Lv. N!" with the level's fanfare over the held music (and without
+## the recovery sound the other medicines play, `USE_SOUND`), the window
+## of what each stat gained and then of the new stats (`TBw2LevelUpWindow`), the moves of that level
+## (`TBw2MoveLearning`) and the evolution it has reached. Effects that need systems that do not
+## exist yet (PP, EVs) are not handled, so the bag says those items cannot be used.
 @warning_ignore_start("integer_division")
 
-const SUPPORTED: PackedStringArray = ["hp_restore", "hp_restore_amount", "revive", "sleep_heal", "poison_heal", "burn_heal", "freeze_heal", "paralysis_heal", "confusion_heal", "infatuation_heal"]
+const LEVEL_UP: String = "level_up"
+const FANFARE: String = "res://addons/tessera_pokebw2/audio/me/lvup.ogg"
+## The sound of a medicine taking effect: pokeemerald's SE_USE_ITEM (the owner's choice over B2W2's
+## SEQ_SE_RECOVERY; tools/pokeemerald/render_se_use_item.py). The party list plays its sound for
+## every medicine but a Rare Candy (`plist_sys.c`).
+const USE_SOUND: String = "res://addons/tessera_pokebw2/audio/se/emerald/use_item.ogg"
+## Where the stats window shows, as the party list's (tile (1, 1) of the DS screen).
+const WINDOW_AT: Vector2 = Vector2(16.0, 16.0)
+const KEY_LEVEL_UP: StringName = &"BW2BAG_MSG_LEVEL_UP"
+## How fast the HP bar of a plate fills when a medicine heals, and the shortest and longest it takes.
+const HP_PER_SECOND: float = 60.0
+const HP_TIME_MIN: float = 0.25
+const HP_TIME_MAX: float = 1.2
+const SUPPORTED: PackedStringArray = ["level_up", "hp_restore", "hp_restore_amount", "revive", "sleep_heal", "poison_heal", "burn_heal", "freeze_heal", "paralysis_heal", "confusion_heal", "infatuation_heal"]
 const STATUS_HEALS: Dictionary[String, PackedStringArray] = {
 	"sleep_heal": ["slp"],
 	"poison_heal": ["psn", "tox"],
@@ -76,28 +93,104 @@ static func give_to_pokemon(screen: TGameScreen, item: TItem) -> bool:
 	return true
 
 
-## `TItemUse` handler: asks for a Pokémon and applies the medicine. True when it did something.
+## `TItemUse` handler: the party screen opens to pick a Pokémon and stays open while the medicine
+## works on it, as B2W2's party list in its item mode and Essentials' `pbUseItem`: the HP bar fills
+## on its plate, the message says what happened, and with more of the item left another Pokémon
+## can be picked; after the last one the screen closes. The item leaves the bag here, one
+## per use, so this returns false and the bag takes nothing more.
 static func use_medicine(screen: TGameScreen, item: TItem) -> bool:
 	var tree: SceneTree = screen.get_tree()
 	var party: TParty = TParty.current()
 	if party.is_empty():
 		await TMessage.show(tree, str(TranslationServer.translate(KEY_NO_POKEMON)))
 		return false
-	var chooser: TGameScreen = screen.open(PARTY_SCREEN, {"mode": "choose", "prompt": KEY_PROMPT})
+	var chooser: TGameScreen = screen.open(PARTY_SCREEN, {"mode": "choose", "prompt": KEY_PROMPT, "on_choose": use_on.bind(item)})
 	if chooser == null:
 		return false
-	var chosen: Variant = await chooser.closed
+	await chooser.closed
 	await tree.process_frame
-	if not chosen is int:
-		return false
-	var pokemon: TPokemon = party.at(int(chosen))
-	var text: String = apply(pokemon, item.effect_params)
-	if text.is_empty():
+	return false
+
+
+## The party screen's `on_choose` of a medicine: uses `item` on the Pokémon picked. True while there
+## is more of the item to use.
+static func use_on(chooser: TPartyScreen, index: int, item: TItem) -> bool:
+	var tree: SceneTree = chooser.get_tree()
+	var pokemon: TPokemon = chooser.pokemon_at(index)
+	var used: bool = false
+	if item.effect_params.get(LEVEL_UP, false) == true:
+		used = await level_up(chooser, pokemon)
+	else:
+		var before: int = pokemon.hp if pokemon != null else 0
+		var text: String = apply(pokemon, item.effect_params)
+		if text.is_empty():
+			await TMessage.show(tree, str(TranslationServer.translate(KEY_NO_EFFECT)))
+		else:
+			used = true
+			TAudio.play_ui(load(USE_SOUND) as AudioStream if ResourceLoader.exists(USE_SOUND) else null)
+			var plate: TPartyPlate = chooser.plate_at(index)
+			if plate != null and pokemon.hp != before:
+				await plate.animate_hp(before, pokemon.hp, clampf(absf(pokemon.hp - before) / HP_PER_SECOND, HP_TIME_MIN, HP_TIME_MAX))
+			chooser.refresh()
+			TParty.current().changed.emit()
+			await TMessage.show(tree, text)
+	if not used:
+		return true
+	if item.consumable:
+		TBag.current().remove(item.id)
+	return TBag.current().count(item.id) > 0
+
+
+## A Rare Candy on `pokemon`: one level more, with everything a level brings. False (and "It won't
+## have any effect.") for an egg or at the top level.
+static func level_up(screen: TGameScreen, pokemon: TPokemon) -> bool:
+	var tree: SceneTree = screen.get_tree()
+	if pokemon == null or pokemon.egg or pokemon.level >= TPokemon.MAX_LEVEL:
 		await TMessage.show(tree, str(TranslationServer.translate(KEY_NO_EFFECT)))
 		return false
-	party.changed.emit()
-	await TMessage.show(tree, text)
+	var before: Dictionary[String, int] = pokemon.stats()
+	var fainted: bool = pokemon.is_fainted()
+	var learned: Array = TBw2WildSetup.learnset_after(pokemon).get(str(pokemon.level + 1), [])
+	pokemon.set_level(pokemon.level + 1)
+	pokemon.experience = pokemon.experience_at(pokemon.level)
+	var after: Dictionary[String, int] = pokemon.stats()
+	if fainted:
+		pokemon.hp = clampi(after["hp"] - before["hp"], 1, after["hp"])
+		pokemon.status = ""
+	TParty.current().changed.emit()
+	if screen is TPartyScreen:
+		(screen as TPartyScreen).refresh()
+	var fanfare: AudioStreamPlayer = _play_fanfare(screen)
+	await TMessage.show(tree, str(TranslationServer.translate(KEY_LEVEL_UP)).format({"name": pokemon.display_name(), "level": pokemon.level}))
+	while fanfare != null and is_instance_valid(fanfare) and fanfare.playing:
+		await tree.process_frame
+	if fanfare != null and is_instance_valid(fanfare):
+		fanfare.queue_free()
+	TMapMusic.set_paused(false)
+	await TBw2LevelUpWindow.run(TGameScreens.top() if TGameScreens.top() != null else screen, WINDOW_AT, before, after)
+	for move: Variant in learned:
+		await TBw2MoveLearning.learn(tree, pokemon, String(move))
+	var target: String = TBw2Evolution.by_level(pokemon)
+	if not target.is_empty():
+		await TBw2EvolutionScreen.play(tree, pokemon, target)
+	TParty.current().changed.emit()
+	if screen is TPartyScreen:
+		(screen as TPartyScreen).refresh()
 	return true
+
+
+## The level's fanfare (SEQ_ME_LVUP) over the held music, as the party list's messages play it.
+static func _play_fanfare(screen: TGameScreen) -> AudioStreamPlayer:
+	var stream: AudioStream = load(FANFARE) as AudioStream if ResourceLoader.exists(FANFARE) else null
+	if stream == null:
+		return null
+	var player: AudioStreamPlayer = AudioStreamPlayer.new()
+	player.bus = TMapMusic.BUS if AudioServer.get_bus_index(TMapMusic.BUS) >= 0 else &"Master"
+	player.stream = stream
+	screen.add_child(player)
+	TMapMusic.set_paused(true)
+	player.play()
+	return player
 
 
 ## Applies a medicine's effects to one Pokémon. Returns the message of what happened, empty when

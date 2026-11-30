@@ -75,6 +75,7 @@ var _sprite_visible: bool = true
 var _sprite_new: bool = false
 var _sprite_white: float = 0.0
 var _black: float = 1.0
+var _veil: float = -1.0
 var _curtain_frame: int = -1
 var _glow_state: Glow = Glow.IDLE
 var _glow_frame: float = 0.0
@@ -95,7 +96,7 @@ static func play(tree: SceneTree, who: TPokemon, target: String, can_stop: bool 
 	screen.pokemon = who
 	screen.into = target
 	screen.can_cancel = can_stop
-	screen.opaque = true
+	screen.opaque = false
 	screen.close_on_cancel = false
 	TGameScreens.push(tree, screen, &"bw2_evolution")
 	await screen.run()
@@ -170,8 +171,14 @@ func run() -> void:
 	var tree: SceneTree = get_tree()
 	var old_name: String = pokemon.display_name()
 	_music_before = TMapMusic.current()
-	await _fade_music_out()
-	await _frames(START_WAIT)
+	_fade_music_out()
+	_veil = 0.0
+	await _until(func() -> bool:
+		_veil = minf(1.0, _veil + 1.0 / FADE_FRAMES)
+		return _veil >= 1.0)
+	_cover_below(true)
+	_veil = -1.0
+	await _frames(maxi(START_WAIT, int(MUSIC_FADE_FRAMES) - FADE_FRAMES))
 	_curtain_frame = 0
 	await _until(func() -> bool:
 		_black = maxf(0.0, _black - 1.0 / FADE_FRAMES)
@@ -203,7 +210,19 @@ func run() -> void:
 	_stop_music()
 	if _music_before != null:
 		TMapMusic.play(tree, _music_before)
+	_veil = 1.0
+	_cover_below(false)
+	await _until(func() -> bool:
+		_veil = maxf(0.0, _veil - 1.0 / FADE_FRAMES)
+		return _veil <= 0.0)
 	close(evolved)
+
+
+## The scene comes over what was on the screen with a fade to black and gives it back with a fade
+## from black: while `_veil` is not negative only that black is drawn, over the screens below.
+func _cover_below(on: bool) -> void:
+	opaque = on
+	TGameScreens._refresh_visibility()
 
 
 ## The music playing as the scene opens fades out over 30 frames and stops (`GFL_SndBGMFadeOut(30)`
@@ -272,17 +291,27 @@ func _tick() -> void:
 		_particles.step()
 		if _b_pressed:
 			_try_cancel()
-	_b_pressed = false
+	else:
+		_b_pressed = false
 
 
+## B stops the evolution, as `EvolutionDemoView_Cancel`: the pieces stop where they are, turn white
+## and count as back as soon as they are white (`EvolutionDemoView_UpdatePieces`), so the old form
+## shows again at once instead of after the whole flight. One press is enough whenever it comes while the Pokémon is evolving: it
+## is kept until the pieces fly, which is when B2W2 lets the evolution stop
+## (`EvolutionDemoView_Cancel`).
 func _try_cancel() -> void:
-	if not can_cancel or cancelled or not _pieces.is_moving():
+	if not can_cancel or cancelled:
+		_b_pressed = false
 		return
+	if not _pieces.is_moving():
+		return
+	_b_pressed = false
 	cancelled = true
 	_pieces.cancelled = true
-	if _pieces.state != TBw2EvolutionPieces.State.GATHERED and _pieces.state != TBw2EvolutionPieces.State.WHITENING \
-			and _pieces.state != TBw2EvolutionPieces.State.WHITE_DONE:
-		_pieces.state = TBw2EvolutionPieces.State.GATHERED
+	if _pieces.state != TBw2EvolutionPieces.State.WHITENING and _pieces.state != TBw2EvolutionPieces.State.WHITE_DONE:
+		_pieces.state = TBw2EvolutionPieces.State.WHITENING
+		_pieces.fade_step = 1
 	_view = View.CANCELLED
 	_particles.stop_in(CANCEL_STOP)
 	_start_glow()
@@ -314,7 +343,9 @@ func _tick_view() -> void:
 				_view = View.WAIT_RETURNED
 				_view_frame = 0
 		View.CANCELLED:
-			_pieces.step(true)
+			_pieces.step(false)
+			if _pieces.state == TBw2EvolutionPieces.State.WHITE_DONE:
+				_pieces.state = TBw2EvolutionPieces.State.RETURNED
 			if _pieces.is_returned():
 				_view = View.WAIT_REVEAL
 				_on_returned()
@@ -394,6 +425,9 @@ func _action(action_name: StringName) -> bool:
 
 
 func _draw() -> void:
+	if _veil >= 0.0:
+		draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, _veil))
+		return
 	var zoom: float = size.y / STAGE.y
 	var origin: Vector2 = Vector2((size.x - STAGE.x * zoom) / 2.0, 0.0)
 	draw_rect(Rect2(Vector2.ZERO, size), BACKDROP)

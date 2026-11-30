@@ -62,3 +62,9 @@ And... / X learned how to use Y!"). Keeping or backing out asks "Give up on lear
 The music playing when the scene opens (the victory music after a battle) fades out over 30 frames
 and stops before the scene starts, as `evolution_demo.c` (`GFL_SndBGMFadeOut(30)`); it plays again
 when the scene closes.
+
+The scene comes over whatever was on the screen with a fade to black (16 frames) and gives it back
+with a fade from black. B stops the evolution with one press at any moment while the Pokémon is
+evolving: the press is kept until the pieces fly, which is when B2W2 lets it stop. Stopped, the
+pieces stay where they are, turn white and the old form shows again at once (as B2W2: white pieces
+count as back), instead of after the whole flight.

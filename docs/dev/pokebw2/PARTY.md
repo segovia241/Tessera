@@ -118,7 +118,9 @@ the game actions `page_previous` (L) and `page_next` (R).
 `TPartyScreen` (`party_screen.tscn`, screen id `party`). The scene has a `Stage` of 320×180 drawn
 at 2x; `plate_slots` are six nodes where `plate_scene` is added.
 
-- `args`: `mode` ("field" or "choose"), `party`, `cursor`, `can_cancel`, `prompt`, `filter`
+- `args`: `mode` ("field" or "choose"), `party`, `cursor`, `can_cancel`, `prompt`, `on_choose`
+  (`func(screen, index) -> bool`, awaited with the screen open and taking no input; true keeps it
+  open to pick again: a medicine used on one Pokémon after another), `filter`
   (`func(pokemon, index) -> bool`), `validate` (`func(pokemon, index) -> String`: a translation key
   with the reason, or ""), `menu_entries` (`func(index, entries)` appends `{"id", "text",
   "action"}` before Cancel). Choose mode closes with the index (`int`), or null when cancelled.

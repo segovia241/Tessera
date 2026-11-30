@@ -26,6 +26,8 @@ Follow it for any change to how the game looks, sounds or plays.
   (`import_ui_sounds.py`, `import_battle_ui.py`, `import_battle_balls.py`,
   `battle/build_battle_camera.gd`). Look for the tool that already does it and add an entry;
   write a new one only when none fits. Nothing is drawn or retimed by hand.
+- Sounds are pokebw2's own, rendered from its sound data. La Base de Sky's sounds are not used
+  unless the owner asks for them.
 - Run only the part that is needed. A tool that rewrites everything it knows may change files
   nobody asked about: `build_battle_camera.gd` also rewrites `camera_shots.tres`; compare, and put
   back what the request did not cover, telling the owner what was seen.

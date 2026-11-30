@@ -2,8 +2,10 @@
 
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/stat_window.png" id="1_frame"]
 [ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/battle/scene/level_up_stat_row.tscn" id="2_row"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/scene/t_bw2_level_up_window.gd" id="3_script"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/message.ogg" id="4_advance"]
 
-[node name="LevelUpWindow" type="Control"]
+[node name="LevelUpWindow" type="Control" node_paths=PackedStringArray("value_labels")]
 texture_filter = 1
 layout_mode = 3
 anchors_preset = 0
@@ -11,6 +13,9 @@ offset_right = 96.0
 offset_bottom = 112.0
 scale = Vector2(2, 2)
 mouse_filter = 2
+script = ExtResource("3_script")
+value_labels = [NodePath("Rows/Hp/Value"), NodePath("Rows/Attack/Value"), NodePath("Rows/Defense/Value"), NodePath("Rows/SpAttack/Value"), NodePath("Rows/SpDefense/Value"), NodePath("Rows/Speed/Value")]
+advance_sound = ExtResource("4_advance")
 
 [node name="Frame" type="NinePatchRect" parent="."]
 layout_mode = 0

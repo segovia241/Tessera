@@ -29,6 +29,7 @@ SOUNDS = {
     "decide6": "the ability pop-up flashes",
     "exp": "the experience bar fills (btlv_gauge.c)",
     "expmax": "the experience bar reaches the next level",
+    "message": "the level-up stats window shows its next page or closes (plist_item.c, btlv_scu.c)",
 }
 JINGLES = {
     "lvup": "a Pokémon grows a level in battle (btl_client.c, SEQ_ME_LVUP)",

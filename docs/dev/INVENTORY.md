@@ -85,8 +85,12 @@ Nothing sets `player_gender` yet: the gender selection screen or a script should
 - `items/`: `TBw2Items` adds the pockets `medicine` (20), `tms_hms` (30), `berries` (40) and a
   source that makes items on demand from `items/data/items.json` and the battle dex; icons are
   looked up in `res://assets/bw2/items` and `res://templates/pokebw2/assets/bw2/items` (game
-  content, not addon art). `TBw2ItemEffects`: the medicine handler (HP, status, revive; asks for
-  a Pokémon on the party screen in choose mode) and the give handler `give_to_pokemon`: asks for
+  content, not addon art). `TBw2ItemEffects`: the medicine handler (HP, status, revive, each with pokeemerald's `SE_USE_ITEM` as it takes effect (`audio/se/emerald/use_item.ogg`, tools/pokeemerald/render_se_use_item.py; the owner's choice over B2W2's `SEQ_SE_RECOVERY`), and a Rare Candy's level, which gives a fainted Pokémon the HP its maximum rose by (`status_rcv.c`): the level and the stats, "X grew to Lv. N!" with `SEQ_ME_LVUP` over the held music and no recovery sound, the stats window `TBw2LevelUpWindow`, the level's moves through `TBw2MoveLearning` and the evolution it has reached, as `plist_item.c` and `plist_sys.c`; the party screen
+  opens in choose mode with `on_choose` and stays open while the medicine works: the HP bar fills on
+  the plate (`TPartyPlate.animate_hp`), the message says what happened, and while the bag has more
+  of the item another Pokémon can be picked; after the last one it closes (without B2W2's "used the last" line, which the owner took out),
+  as B2W2's `PokeList_MessageDoneItem` and Essentials' `pbUseItem`; the item leaves the bag one per
+  use, in `use_on`) and the give handler `give_to_pokemon`: asks for
   a Pokémon ("Give to which Pokémon?"), refuses an egg, gives the item, or when the Pokémon holds
   one asks to switch them and puts the old one in the bag. `TPartyItems.store` puts an item taken
   from a Pokémon back in the bag.

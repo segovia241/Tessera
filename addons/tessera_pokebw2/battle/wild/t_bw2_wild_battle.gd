@@ -40,6 +40,9 @@ const TERRAIN_DARK_GRASS: StringName = &"dark_grass"
 const TERRAIN_WATER: StringName = &"water"
 const TERRAIN_CAVE: StringName = &"cave"
 
+## Where the stats window of a level gained shows in the battle: against the right edge, on the
+## message box, as B2W2's (BG3 tile (21, 37), 10x12).
+const LEVEL_WINDOW_AT: Vector2 = Vector2(448.0, 40.0)
 const SCREEN_ID: StringName = &"battle"
 const BAG_SCREEN: StringName = &"bag"
 const PARTY_SCREEN: StringName = &"party"
@@ -468,6 +471,21 @@ func _foes_standing() -> int:
 	return standing
 
 
+## The stats window of a level gained (`TBw2LevelUpWindow`, B2W2's statWin): what each stat gained,
+## then the new stats, a press each. Only with a player to press (`interactive`).
+func _show_level_stats(event: TBattleEvent) -> void:
+	var position: int = _team_position(event.actor)
+	var member: TPokemon = TParty.current().at(built.indices[position]) if position >= 0 else null
+	var hud: Node = scene.get_node_or_null(^"Ui/Hud")
+	if not interactive or member == null or hud == null or scene.presenter.speed <= 0.0:
+		return
+	var probe: TPokemon = member.duplicate_pokemon()
+	probe.level = int(event.arg(1)) - 1
+	var before: Dictionary[String, int] = probe.stats()
+	probe.level = int(event.arg(1))
+	await TBw2LevelUpWindow.run(hud, LEVEL_WINDOW_AT, before, probe.stats())
+
+
 ## The line of a level gained with its fanfare, as B2W2 (`BattleClient_ScExpGain`): once the line is
 ## written the music is held and `level_up_fanfare` plays; the battle goes on when both the line
 ## and the fanfare are over, and the music with it.
@@ -547,6 +565,7 @@ func _play_level(event: TBattleEvent) -> void:
 	if box != null and next > begin:
 		box.set_exp(0.0, 0.0)
 	await _say_level(_text(&"BW2_BATTLE_GREW_LEVEL", {"pokemon": scene.presenter.name_of(event.actor), "level": int(event.arg(1))}))
+	await _show_level_stats(event)
 	if box != null and next > begin:
 		var reached: int = mini(now, next)
 		await _finish_fill(box.set_exp(float(reached - begin) / (next - begin), _exp_seconds(reached - begin, next - begin)))

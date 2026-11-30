@@ -108,6 +108,33 @@ func hp_color() -> String:
 	return "green" if ratio > 0.5 else ("yellow" if ratio > 0.2 else "red")
 
 
+## Fills the HP bar and the numbers from `from_hp` to `to_hp` over `seconds`, as the party list does
+## when a medicine heals (`PokeListPlate_UpdateHpChange`), and returns when it is done.
+func animate_hp(from_hp: int, to_hp: int, seconds: float) -> void:
+	if pokemon == null or seconds <= 0.0 or from_hp == to_hp or not is_inside_tree():
+		return
+	var top: int = pokemon.max_hp()
+	var fill: Tween = create_tween()
+	fill.tween_method(_show_hp.bind(top), float(from_hp), float(to_hp), seconds)
+	await fill.finished
+
+
+## Draws `left` of `top` HP on the label and the bar (a negative `left`: no numbers, an egg).
+func _show_hp(left: float, top: int) -> void:
+	var shown: int = clampi(roundi(left), 0, top)
+	if hp_label != null:
+		hp_label.text = "" if left < 0.0 else tr(hp_key).format({"hp": shown, "max": top})
+	var ratio: float = float(shown) / float(maxi(1, top))
+	var color: String = "green" if ratio > 0.5 else ("yellow" if ratio > 0.2 else "red")
+	var width: float = 0.0 if shown <= 0 else maxf(1.0, floorf(hp_fill_width * ratio))
+	if hp_fill_top != null:
+		hp_fill_top.color = hp_colors_top.get(color, Color.WHITE)
+		hp_fill_top.size.x = width
+	if hp_fill_bottom != null:
+		hp_fill_bottom.color = hp_colors_bottom.get(color, Color.WHITE)
+		hp_fill_bottom.size.x = width
+
+
 ## The status icon key shown instead of the level, "" when the level shows.
 func status_key() -> String:
 	if pokemon == null or pokemon.egg:
@@ -139,20 +166,9 @@ func _fill(value: TPokemon) -> void:
 		gender_label.text = symbol
 	if level_label != null:
 		level_label.text = "" if value.egg or not key.is_empty() else tr(level_key).format({"level": value.level})
-	if hp_label != null:
-		hp_label.text = "" if value.egg else tr(hp_key).format({"hp": left, "max": top})
 	if hp_bar != null:
 		hp_bar.visible = not value.egg
-	var color: String = hp_color()
-	if color.is_empty():
-		color = "red"
-	var width: float = 0.0 if left <= 0 else maxf(1.0, floorf(hp_fill_width * float(left) / float(maxi(1, top))))
-	if hp_fill_top != null:
-		hp_fill_top.color = hp_colors_top.get(color, Color.WHITE)
-		hp_fill_top.size.x = width
-	if hp_fill_bottom != null:
-		hp_fill_bottom.color = hp_colors_bottom.get(color, Color.WHITE)
-		hp_fill_bottom.size.x = width
+	_show_hp(-1.0 if value.egg else float(left), top)
 	if item_mark != null:
 		item_mark.visible = not value.item.is_empty()
 		item_mark.texture = mail_texture if value.item.ends_with("mail") and mail_texture != null else item_texture

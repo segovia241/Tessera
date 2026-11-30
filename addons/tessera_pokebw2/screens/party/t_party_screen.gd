@@ -9,7 +9,10 @@ extends TGameScreen
 ## (start index), `can_cancel` (false: cancel does not close), `prompt` (translation key of the
 ## message), `filter` (`func(pokemon, index) -> bool`, choose mode: which may be picked),
 ## `validate` (`func(pokemon, index) -> String`, choose mode: a translation key saying why not, or
-## ""), `menu_entries` (`func(index, entries)`: append `{"id", "text", "action": func(index)}` to
+## ""), `on_choose` (`func(screen, index) -> bool`, awaited, choose mode: the Pokémon picked is
+## handed to it with the screen still open, which takes no input meanwhile; true keeps the screen
+## open to pick again, false closes it: how a medicine is used on one Pokémon after another),
+## `menu_entries` (`func(index, entries)`: append `{"id", "text", "action": func(index)}` to
 ## the menu of a Pokémon, field mode).
 
 signal switched(a: int, b: int)
@@ -64,6 +67,9 @@ var can_cancel: bool = true
 var filter: Callable = Callable()
 var validate: Callable = Callable()
 var menu_entries: Callable = Callable()
+var on_choose: Callable = Callable()
+## True while `on_choose` works on the Pokémon picked.
+var busy: bool = false
 
 var _step: int = 0
 var _leaving: bool = true
@@ -81,6 +87,7 @@ func _opened() -> void:
 	filter = args.get("filter", Callable()) as Callable if args.get("filter") is Callable else Callable()
 	validate = args.get("validate", Callable()) as Callable if args.get("validate") is Callable else Callable()
 	menu_entries = args.get("menu_entries", Callable()) as Callable if args.get("menu_entries") is Callable else Callable()
+	on_choose = args.get("on_choose", Callable()) as Callable if args.get("on_choose") is Callable else Callable()
 	if args.get("prompt") is String:
 		prompt_key = str(args["prompt"])
 	if menu != null:
@@ -167,7 +174,7 @@ func _say(key: String, pokemon: TPokemon = null, item: String = "") -> void:
 
 
 func _action(action_name: StringName) -> bool:
-	if state == State.SWITCHING:
+	if state == State.SWITCHING or busy:
 		return true
 	if state == State.MENU or state == State.ITEM_MENU:
 		if menu != null:
@@ -225,13 +232,33 @@ func _confirm() -> void:
 			if not reason.is_empty():
 				_say(reason, pokemon)
 				return
+		if on_choose.is_valid():
+			_run_choice()
+			return
 		close(cursor)
 		return
 	_open_menu()
 
 
+func _run_choice() -> void:
+	busy = true
+	var keep: bool = await on_choose.call(self, cursor) == true
+	busy = false
+	if is_closing:
+		return
+	if not keep:
+		close(null)
+		return
+	refresh()
+	_go(State.CHOOSING)
+
+
+func plate_at(index: int) -> TPartyPlate:
+	return plates[index] if index >= 0 and index < plates.size() else null
+
+
 func _cancel() -> void:
-	if state == State.SWITCHING:
+	if state == State.SWITCHING or busy:
 		return
 	if state == State.MENU or state == State.ITEM_MENU:
 		_go(State.CHOOSING)
@@ -243,7 +270,7 @@ func _cancel() -> void:
 
 
 func _close_everything() -> void:
-	if can_cancel and state == State.CHOOSING:
+	if can_cancel and state == State.CHOOSING and not busy:
 		TGameScreens.close_menus()
 
 
@@ -409,7 +436,7 @@ func _physics_process(_delta: float) -> void:
 
 
 func _on_plate_pressed(plate: TPartyPlate) -> void:
-	if not is_top() or (state != State.CHOOSING and state != State.SWITCH_TARGET):
+	if not is_top() or busy or (state != State.CHOOSING and state != State.SWITCH_TARGET):
 		return
 	if pokemon_at(plate.index) == null:
 		return
