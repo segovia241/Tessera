@@ -56,6 +56,20 @@ const TRAINER_UNSHADE_FRAMES: float = 16.0
 const TRAINER_LINE_AFTER: float = 8.0
 const TRAINER_LEAVE_FRAMES: float = 20.0
 const TRAINER_LEAVE_SHIFT: Vector2 = Vector2(-8.0, -8.0)
+## A beaten trainer coming back for its defeat line, B2W2's effect 0x270 (`effects/063.s`): standing
+## where trainers stand (`TRAINER_SPOT`, view position 9), it is put `TRAINER_BACK_START` world units
+## to the right, unseen, then over `TRAINER_BACK_FRAMES` it slides `TRAINER_BACK_SLIDE` units to the
+## left and fades in while the camera moves `TRAINER_BACK_CAMERA` units (a foe position's x is
+## mirrored: `BtlvMcss_MovePosition`). 0x271 (`064.s`) takes it away for the second of two trainers:
+## the camera back to the default framing, the trainer `TRAINER_BACK_SLIDE` units to the right
+## fading to `TRAINER_AWAY_ALPHA`, then gone. The message window is hidden while they move (the HP
+## boxes stay) and comes back for the defeat line.
+const TRAINER_SPOT: Vector3 = Vector3(0xbcd / 4096.0, 0x666 / 4096.0, -9.0)
+const TRAINER_BACK_START: float = 5.5
+const TRAINER_BACK_SLIDE: float = 2.0
+const TRAINER_BACK_CAMERA: float = 1.0
+const TRAINER_BACK_FRAMES: int = 16
+const TRAINER_AWAY_ALPHA: float = 8.0 / 31.0
 ## A trainer battle outdoors comes in from the white its encounter effect ended on (measured on the
 ## real game: 28 frames).
 const WHITE_FADE_IN_FRAMES: float = 28.0
@@ -428,22 +442,90 @@ func _trainer_leave() -> void:
 		trainer.scale = trainer.base_scale
 
 
+## Effect 0x270: the beaten trainer of `class_id` comes back on the layout's trainer sprite. Null
+## when there is no sprite or its class has none imported (the line is said all the same).
+func _trainer_back(class_id: String) -> TBattleTrainerSprite:
+	var layout: TBattleLayout = scene.layout if scene != null else null
+	var trainer: TBattleTrainerSprite = layout.foe_trainer if layout != null else null
+	if trainer == null or not trainer.setup(TBw2TrainerClasses.front_sprite(class_id)):
+		return null
+	var presenter: TBattlePresenter = scene.presenter
+	var rig: TBattleCameraRig = scene.camera.rig if scene.camera != null else null
+	var come_from: Vector2 = rig.stage_shift(TRAINER_SPOT, Vector3(TRAINER_BACK_START, 0.0, 0.0)) if rig != null else Vector2.ZERO
+	var slide: Vector2 = rig.stage_shift(TRAINER_SPOT, Vector3(-TRAINER_BACK_SLIDE, 0.0, 0.0)) if rig != null else Vector2.ZERO
+	if not trainer.has_meta(&"spot"):
+		trainer.set_meta(&"spot", trainer.position)
+	var spot: Vector2 = trainer.get_meta(&"spot")
+	trainer.speed = presenter.speed
+	trainer.scale = trainer.base_scale
+	trainer.visible = true
+	trainer.play(TBattleTrainerSprite.STAND)
+	if presenter.speed <= 0.0:
+		trainer.position = spot + come_from + slide
+		trainer.modulate = Color.WHITE
+		return trainer
+	trainer.position = spot + come_from
+	trainer.modulate = Color(1.0, 1.0, 1.0, 0.0)
+	presenter.hide_ui(false)
+	if scene.camera != null:
+		scene.camera.move_by(Vector3(TRAINER_BACK_CAMERA, 0.0, 0.0), TRAINER_BACK_FRAMES)
+	var coming: Tween = scene.create_tween()
+	coming.set_speed_scale(presenter.speed)
+	coming.set_parallel(true)
+	coming.tween_property(trainer, "position", spot + come_from + slide, TRAINER_BACK_FRAMES / 60.0)
+	coming.tween_property(trainer, "modulate:a", 1.0, TRAINER_BACK_FRAMES / 60.0)
+	await coming.finished
+	presenter.show_ui()
+	return trainer
+
+
+## Effect 0x271: the first of two beaten trainers goes before the second comes back.
+func _trainer_away(trainer: TBattleTrainerSprite) -> void:
+	if not is_instance_valid(trainer):
+		return
+	var presenter: TBattlePresenter = scene.presenter
+	if presenter.speed <= 0.0:
+		trainer.visible = false
+		return
+	var rig: TBattleCameraRig = scene.camera.rig if scene.camera != null else null
+	var slide: Vector2 = rig.stage_shift(TRAINER_SPOT, Vector3(TRAINER_BACK_SLIDE, 0.0, 0.0)) if rig != null else Vector2.ZERO
+	presenter.hide_ui(false)
+	if scene.camera != null:
+		scene.camera.release(TRAINER_BACK_FRAMES, 0)
+	var going: Tween = scene.create_tween()
+	going.set_speed_scale(presenter.speed)
+	going.set_parallel(true)
+	going.tween_property(trainer, "position", trainer.position + slide, TRAINER_BACK_FRAMES / 60.0)
+	going.tween_property(trainer, "modulate:a", TRAINER_AWAY_ALPHA, TRAINER_BACK_FRAMES / 60.0)
+	await going.finished
+	trainer.visible = false
+
+
 ## A trainer's battle (`context.trainer`): the foes are its team, sent out one after another; no
 ## running and no Balls; 1.5 times the experience; the prize money after winning.
 func is_trainer() -> bool:
 	return bool(context.get("trainer", false))
 
 
-## After beating a trainer: "You defeated …!", its defeat text, then the prize money
-## (`prize_money`), added to the bag.
+## After beating a trainer, as B2W2's `BattleClient_ExitTrainerBattle`: "You defeated …!", then each
+## trainer comes back (0x270, `_trainer_back`) and says its defeat text, the first going (0x271,
+## `_trainer_away`) before the second comes; then the prize money (`prize_money`), added to the bag.
 func _trainer_won() -> void:
 	var name: String = str(context.get("trainer_name", ""))
 	if is_pair():
 		await _say(&"BW2_BATTLE_TRAINERS_DEFEATED", {"first": name, "second": str(context.get("partner_name", ""))})
 	else:
 		await _say(&"BW2_BATTLE_TRAINER_DEFEATED", {"trainer": name})
-	for key: String in ["defeat_text", "partner_defeat_text"]:
-		var defeat: String = str(context.get(key, ""))
+	var classes: PackedStringArray = PackedStringArray([str(context.get("trainer_class", ""))])
+	if is_pair():
+		classes.append(str(context.get("partner_class", "")))
+	var keys: PackedStringArray = PackedStringArray(["defeat_text", "partner_defeat_text"])
+	var shown: TBattleTrainerSprite = null
+	for i: int in classes.size():
+		if shown != null:
+			await _trainer_away(shown)
+		shown = await _trainer_back(classes[i])
+		var defeat: String = str(context.get(keys[i], ""))
 		if not defeat.is_empty():
 			await scene.presenter.say(TScript.format_text(tr(defeat)))
 	var second: int = int(context.get("partner_count", 0)) if is_pair() else 0

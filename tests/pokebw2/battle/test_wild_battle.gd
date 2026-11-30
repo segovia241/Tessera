@@ -629,12 +629,28 @@ func _test_trainer_won() -> void:
 	_new_party([snivy])
 	var money: int = TBag.current().money
 	var battle: TBw2WildBattle = _field_battle([_pokemon("Patrat", 2, 5), _pokemon("Lillipup", 3, 5)], _drive_fight,
-		{"trainer": true, "trainer_name": "Joey", "defeat_text": "You're strong!", "money_base": 4, "can_run": false})
+		{"trainer": true, "trainer_name": "Joey", "trainer_class": "youngster", "defeat_text": "You're strong!", "money_base": 4, "can_run": false})
 	check(battle.ball_refusal() == &"BW2_BATTLE_BALL_TRAINER", "trainer: no Balls")
+	_trainer_back_seen = false
+	_watch_trainer_back(battle)
 	var outcome: StringName = await _await_outcome(battle)
 	check_eq(outcome, TBw2WildBattle.WON, "trainer: both of its Pokémon beaten")
 	check(_has_text(battle.messages, "You defeated Joey!") and _has_text(battle.messages, "You're strong!"), "trainer: defeat texts")
 	check_eq(TBag.current().money - money, 4 * 3 * 4, "trainer: prize money")
+	check(_trainer_back_seen, "trainer: the beaten trainer is back on the field for its defeat line (0x270)")
+
+
+var _trainer_back_seen: bool = false
+
+
+## Whether the foe trainer's sprite stands on the field while its defeat line shows.
+func _watch_trainer_back(battle: TBw2WildBattle) -> void:
+	while not battle._ended:
+		if battle.scene != null and is_instance_valid(battle.scene) and battle.scene.layout != null:
+			var trainer: TBattleTrainerSprite = battle.scene.layout.foe_trainer
+			if _has_text(battle.messages, "You're strong!") and trainer != null and trainer.visible and trainer.modulate.a > 0.99:
+				_trainer_back_seen = true
+		await process_frame
 
 
 var _exp_seen: Array[float] = [-1.0, -1.0]

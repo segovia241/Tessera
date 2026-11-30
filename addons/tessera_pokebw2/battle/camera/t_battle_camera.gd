@@ -274,6 +274,17 @@ func focus(slot: TBattleSlot) -> void:
 		await track_finished
 
 
+## B2W2's relative `CameraMove` (mode 2): the position and the target move by `offset` world units
+## over `frames` frames, without a brake (effect 0x270 pans 1 unit as a beaten trainer comes back).
+func move_by(offset: Vector3, frames: int) -> void:
+	_end_idle()
+	await _wait_free()
+	_prepare(null, null, TBattleCameraPresets.TARGET_SELECTED)
+	_start([["m", 2, offset.x, offset.y, offset.z, offset.x, offset.y, offset.z, frames, 0, 0], ["w", 0], ["e"]], 0)
+	if _running:
+		await track_finished
+
+
 func release(frames: int = -1, brake: int = -1) -> void:
 	await _wait_free()
 	_start([["p", 1, TBattleCameraPresets.DEFAULT, fallback_frames if frames < 0 else frames, 0, fallback_brake if brake < 0 else brake], ["w", 0], ["e"]], 0)

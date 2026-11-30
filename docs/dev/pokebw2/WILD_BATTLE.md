@@ -162,6 +162,19 @@ commands): the foes are its team, sent out one after another; Run is refused and
 (`BW2_BATTLE_BALL_TRAINER`); experience is 1.5 times; after winning, "You defeated X!", its defeat
 text and the prize money (4 × its last Pokémon's level × its class's base money, `money_base`).
 
+Beaten trainers come back for their defeat line, as B2W2's `BattleClient_ExitTrainerBattle`
+(`btl_client.c:4638`): after "You defeated X!" the message window goes (the HP boxes stay) and the
+trainer comes back on the layout's `foe_trainer` with effect 0x270 (`effects/063.s`): put 5.5 world
+units to the right of the trainers' spot (view position 9, `TRAINER_SPOT`), unseen, it slides 2
+units left and fades in over 16 frames while the camera moves 1 unit (`TBattleCamera.move_by`); a
+foe position's x is mirrored (`BtlvMcss_MovePosition`). World units become stage pixels with
+`TBattleCameraRig.stage_shift`. Its line shows, and with two trainers the first goes with 0x271
+(`064.s`: the camera back to default over 16, the trainer 2 units right fading to 8/31) before the
+second comes the same way, each on the same spot. The last one stays for the prize money. Measured
+against the DS (a Youngster's defeat): the same entry from the right, in 16 frames, without the
+message window; relative to the far platform Tessera's trainer ends about 104 stage pixels right of
+it, the DS's about 90 (Tessera's view is wider than the DS screen).
+
 A trainer is set on a character with its `Pokemon` component of kind Trainer (the map editor: name,
 team "Species level", sight, intro and defeat texts, base money); talking to it runs
 `trainerbattle_single(THIS)`. Scripts can also name a trainer of `res://data/trainers.json`. Beaten,

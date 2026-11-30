@@ -167,6 +167,14 @@ func frame_for(pos: Vector3, target: Vector3, subject: int = -1) -> TBattleCamer
 	return TBattleCameraFrame.make((STAGE_CENTER - shift) / zoom, zoom)
 
 
+## Stage pixels that moving `point` (B2W2 world) by `offset` shifts it at the default camera: how
+## effects that move a sprite in world units (`TrainerMove`, `McssMoveXY`) move it on the stage.
+func stage_shift(point: Vector3, offset: Vector3) -> Vector2:
+	var from: Vector3 = project(DEFAULT_POS, DEFAULT_TARGET, point)
+	var to: Vector3 = project(DEFAULT_POS, DEFAULT_TARGET, point + offset)
+	return to_stage(Vector2(to.x, to.y)) - to_stage(Vector2(from.x, from.y))
+
+
 ## DS screen point (from the centre, y up) to stage coordinates at the default framing.
 func to_stage(screen: Vector2) -> Vector2:
 	return Vector2(screen.x * _scale.x + _offset.x, screen.y * _scale.y + _offset.y)
