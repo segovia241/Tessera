@@ -188,7 +188,8 @@ The class (`TBw2FieldEvent.trainer_class`, "youngster"; `class` in `data/trainer
 and the music of their classes.
 
 In the battle (B2W2's trainer sequence of `btlv_scu.c`): before its first Pokémon the trainer
-(`TBattleTrainerSprite`, the layout's `foe_trainer`, `battle_trainer.tscn`) stands as a black shape
+(`TBattleTrainerSprite`, the layout's `foe_trainer`, `battle_trainer.tscn`; drawn at x2, the
+owner's choice, by the node's scale in `battle_scene.tscn`) stands as a black shape
 while the camera goes from the foe's shot to the default framing (`trainer_intro`, 0x237; on the
 flat stage it starts on the foe's shot instead of B2W2's low view behind the trainer), its colours
 come back, it plays its appearing animation and "You are challenged by X!" shows; the battle goes on

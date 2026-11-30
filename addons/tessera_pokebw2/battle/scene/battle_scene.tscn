@@ -152,6 +152,7 @@ texture = ExtResource("39_near_base")
 
 [node name="FoeTrainer" parent="Stage/Singles" instance=ExtResource("41_trainer")]
 position = Vector2(432, 189)
+scale = Vector2(2, 2)
 
 [node name="FarA" parent="Stage/Singles" node_paths=PackedStringArray("hp_box") instance=ExtResource("9_slot")]
 position = Vector2(432, 189)

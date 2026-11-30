@@ -4,7 +4,7 @@ extends Node2D
 ## tools/pokebw2/import_trainers.py into `frames.png` and `anim.json` (`TBw2TrainerClasses`).
 ## Sequence 0 is the trainer appearing (effect 0x237's McssPlayAnim) and 1 standing, in a loop; they
 ## play at 60 frames a second (`speed` scales them) with the feet on this node's position. The scene
-## is the design: `sprite` draws the frames.
+## is the design: `sprite` draws the frames; the node's scale in the battle scene is its size.
 
 signal sequence_finished
 
@@ -14,12 +14,18 @@ const STAND: int = 1
 @export var sprite: Sprite2D
 
 var speed: float = 1.0
+## The node's scale in its scene (the trainer is drawn at x2 there), which its going shrinks from.
+var base_scale: Vector2 = Vector2.ONE
 var _rects: Array[Rect2] = []
 var _offsets: Array[Vector2] = []
 var _sequences: Array = []
 var _sequence: int = -1
 var _step: int = 0
 var _ticks: float = 0.0
+
+
+func _ready() -> void:
+	base_scale = scale
 
 
 ## Loads the sprite of `folder` (`frames.png`, `anim.json`) and shows its first frame. False when

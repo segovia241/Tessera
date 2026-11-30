@@ -312,7 +312,7 @@ func _trainer_intro() -> void:
 		return
 	trainer.speed = presenter.speed
 	trainer.visible = true
-	trainer.scale = Vector2.ONE
+	trainer.scale = trainer.base_scale
 	if presenter.speed <= 0.0:
 		trainer.modulate = Color.WHITE
 		trainer.play(TBattleTrainerSprite.STAND)
@@ -352,14 +352,14 @@ func _trainer_leave() -> void:
 	var going: Tween = scene.create_tween()
 	going.set_speed_scale(presenter.speed)
 	going.set_parallel(true)
-	going.tween_property(trainer, "scale", Vector2(0.8, 0.8), TRAINER_LEAVE_FRAMES / 60.0)
+	going.tween_property(trainer, "scale", trainer.base_scale * 0.8, TRAINER_LEAVE_FRAMES / 60.0)
 	going.tween_property(trainer, "position", trainer.position + TRAINER_LEAVE_SHIFT, TRAINER_LEAVE_FRAMES / 60.0)
 	going.tween_property(trainer, "modulate:a", 2.0 / 31.0, TRAINER_LEAVE_FRAMES / 60.0)
 	await going.finished
 	trainer.visible = false
 	trainer.position -= TRAINER_LEAVE_SHIFT
 	trainer.modulate = Color.WHITE
-	trainer.scale = Vector2.ONE
+	trainer.scale = trainer.base_scale
 
 
 ## A trainer's battle (`context.trainer`): the foes are its team, sent out one after another; no
