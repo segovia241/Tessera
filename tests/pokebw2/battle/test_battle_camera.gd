@@ -112,6 +112,7 @@ func run() -> void:
 	await _test_fallback_and_faint_rules()
 	await _test_command_menu_doubles()
 	await _test_idle_wander()
+	await _test_idle_wander_smooth()
 	await _test_timed_rest()
 	for i: int in 4:
 		await process_frame
@@ -534,6 +535,63 @@ func _test_idle_wander() -> void:
 	camera.speed = 0.0
 	driver.perform(rig.client.expected_choices[1])
 	check(camera.is_at_default(), "leaving the menu returns to the default framing")
+	camera.set_process(false)
+	await _free(rig)
+
+
+func _test_idle_wander_smooth() -> void:
+	check_eq(TBattleCamera.b2w2_ticks(16, 0, 8), 25, "B2W2 move length with brake: 2 * frames - brake + 1")
+	check_eq(TBattleCamera.b2w2_ticks(16, 0, 0), 16, "B2W2 move length without brake")
+	check_eq(TBattleCamera.b2w2_ticks(10, 1, 0), 20, "B2W2 move length with a wait between steps")
+	var glide: TBattleCameraMover = TBattleCameraMover.new()
+	glide.cut(Vector3(0.0, 0.0, 1.0))
+	glide.glide_to(Vector3(100.0, 0.0, 1.0), 10)
+	var steps: PackedFloat64Array = PackedFloat64Array()
+	var last: float = 0.0
+	for i: int in 10:
+		glide.tick()
+		steps.append(glide.state().x - last)
+		last = glide.state().x
+	check(not glide.is_moving() and is_equal_approx(glide.state().x, 100.0), "glide: ends on its goal after its ticks")
+	check(steps[0] < steps[4] and steps[9] < steps[5], "glide: eases in and out (%s)" % [steps])
+	var rig: Rig = _rig(PackedStringArray(), "doubles_001")
+	var scene: TBattleScene = rig.scene
+	var driver: TSceneDriver = TSceneDriver.new(self, scene)
+	await driver.settle()
+	driver.perform(rig.client.expected_choices[0])
+	await driver.settle()
+	var camera: TBattleCamera = scene.camera
+	var stage: Node2D = camera.stage
+	camera.speed = 1.0
+	var rest: Vector2 = stage.position
+	camera.step_ticks(camera.idle_ticks + 1)
+	var glided: bool = false
+	var biggest_step: float = 0.0
+	var farthest: float = 0.0
+	var before: Vector2 = stage.position
+	for i: int in 400:
+		camera.step_ticks(1)
+		glided = glided or camera.mover.flags & TBattleCameraMover.GLIDE != 0
+		biggest_step = maxf(biggest_step, stage.position.distance_to(before))
+		farthest = maxf(farthest, stage.position.distance_to(rest))
+		before = stage.position
+	check(glided, "doubles idle: the wander glides")
+	check(farthest > 20.0, "doubles idle: the wander sweeps the stage although the menu framing stays put (%.1f px)" % farthest)
+	check(biggest_step < 12.0, "doubles idle: no jump between ticks (%.2f px)" % biggest_step)
+	camera.menu_changed()
+	biggest_step = 0.0
+	before = stage.position
+	for i: int in camera.wander_release + 1:
+		camera.step_ticks(1)
+		biggest_step = maxf(biggest_step, stage.position.distance_to(before))
+		before = stage.position
+	check(biggest_step < 0.25 * farthest + 4.0, "cut wander: eases back instead of jumping (%.2f px a tick)" % biggest_step)
+	check(stage.position.distance_to(rest) < 0.5 and is_equal_approx(stage.scale.x, 1.0), "cut wander: back on the doubles menu framing")
+	camera.wander_smooth = false
+	camera.step_ticks(camera.idle_ticks + 1)
+	check(camera.mover.flags & TBattleCameraMover.GLIDE == 0, "wander_smooth off: B2W2's linear steps")
+	camera.wander_smooth = true
+	camera.speed = 0.0
 	camera.set_process(false)
 	await _free(rig)
 

@@ -9,6 +9,7 @@ extends RefCounted
 
 const MOVE: int = 1
 const SHAKE: int = 4
+const GLIDE: int = 8
 
 var flags: int = 0
 var wait: int = 0
@@ -27,6 +28,9 @@ var _shake_time_reset: int = 0
 var _shake_wait: int = 0
 var _shake_wait_reset: int = 0
 var _shake_count: int = 0
+var _glide_from: PackedFloat64Array = PackedFloat64Array([320.0, 180.0, 1.0])
+var _glide_tick: int = 0
+var _glide_ticks: int = 0
 
 
 func state() -> Vector3:
@@ -60,6 +64,18 @@ func move_to(value: Vector3, frames: int, value_wait: int, brake_frames: int) ->
 	flags |= MOVE
 
 
+## A Tessera move for the idle wanders: from the state now to `value` in `ticks` ticks, easing in
+## and out (smoothstep) instead of B2W2's linear steps and sudden brake.
+func glide_to(value: Vector3, ticks: int) -> void:
+	flags &= ~MOVE
+	_glide_tick = 0
+	_glide_ticks = maxi(ticks, 1)
+	for i: int in 3:
+		_glide_from[i] = _value[i]
+		_goal[i] = value[i]
+	flags |= GLIDE
+
+
 ## `BtlvCamera_Shake`: `count` full swings of 4 * `frames` steps of `amplitude` / `frames`, sideways
 ## for `dir` 1, vertical otherwise.
 func shake(dir: int, amplitude: float, frames: int, value_wait: int, count: int) -> void:
@@ -84,7 +100,7 @@ func stop() -> void:
 
 ## Ends every move at its goal at once (playback without waiting).
 func finish() -> void:
-	if flags & MOVE:
+	if flags & (MOVE | GLIDE):
 		for i: int in 3:
 			_value[i] = _goal[i]
 	flags = 0
@@ -93,6 +109,16 @@ func finish() -> void:
 
 func tick() -> void:
 	if flags == 0:
+		return
+	if flags & GLIDE:
+		_glide_tick += 1
+		var t: float = minf(float(_glide_tick) / float(_glide_ticks), 1.0)
+		var eased: float = t * t * (3.0 - 2.0 * t)
+		for i: int in 3:
+			_value[i] = lerpf(_glide_from[i], _goal[i], eased)
+		if _glide_tick >= _glide_ticks:
+			flags &= ~GLIDE
+	if (flags & ~GLIDE) == 0:
 		return
 	if wait != 0:
 		wait -= 1

@@ -55,6 +55,13 @@ const KEEP_GAUGES: PackedStringArray = ["transform", "mirrormove", "naturepower"
 ## stage; it keeps the sideways pan in singles only (in doubles that pan slides the other near
 ## Pokémon under the HP boxes).
 @export var menu_zoom_in: bool = false
+## The idle wanders (0x235, 0x24c-0x250) follow B2W2's paths and times as 2D pans and zooms, each
+## move easing in and out, and sweep the whole stage although `menu_zoom_in` holds the menu framing:
+## they start from the framing shown and come back to it, and when one is cut the view eases back
+## into the menu framing over `wander_release` ticks. Off: B2W2's linear steps and brake, kept inside
+## the menu framing.
+@export var wander_smooth: bool = true
+@export var wander_release: int = 16
 
 var speed: float = 1.0
 var per_side: int = 1
@@ -98,6 +105,8 @@ var _idle_on: bool = false
 var _idle_timer: int = 0
 var _idle_last: int = -1
 var _idle_playing: bool = false
+var _free_on: bool = false
+var _free_left: int = 0
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
@@ -171,6 +180,8 @@ func setup(value: TBattleLayout) -> void:
 		_side_step[i] = 0.0
 	_idle_on = false
 	_idle_playing = false
+	_free_on = false
+	_free_left = 0
 	_apply()
 	_update_processing()
 
@@ -361,6 +372,8 @@ func _process(delta: float) -> void:
 
 func _tick() -> void:
 	mover.tick()
+	if _free_left > 0:
+		_free_left -= 1
 	_tick_scales()
 	if _running:
 		_run()
@@ -375,7 +388,7 @@ func _tick() -> void:
 
 
 func _update_processing() -> void:
-	var active: bool = enabled and speed > 0.0 and (_running or mover.is_moving() or _scaling() or _idle_on)
+	var active: bool = enabled and speed > 0.0 and (_running or mover.is_moving() or _scaling() or _idle_on or _free_left > 0)
 	if not active:
 		_accumulated = 0.0
 	set_process(active)
@@ -439,6 +452,9 @@ func _stop_track() -> void:
 
 func _stop_idle() -> void:
 	_idle_timer = 0
+	if _free_on:
+		_free_on = false
+		_free_left = wander_release if speed > 0.0 else 0
 	if _idle_playing:
 		_idle_playing = false
 		if _running:
@@ -455,7 +471,13 @@ func _next_idle() -> void:
 	while pick == _idle_last:
 		pick = _rng.randi_range(0, IDLE_EFFECTS.size() - 1)
 	_idle_last = pick
+	if wander_smooth and not _free_on:
+		mover.stop()
+		mover.cut(_shown(mover.state()))
+		_free_on = true
+		_free_left = 0
 	_prepare(null, null, TBattleCameraPresets.TARGET_SELECTED)
+	_idle_playing = true
 	_start_track(_effects.get(IDLE_EFFECTS[pick], {}), 0)
 	_idle_playing = _running
 
@@ -576,6 +598,8 @@ func _preset(move_type: int, preset: int, frames: int, step_wait: int, brake: in
 		_set_flat_all(true)
 		return
 	var goal: Vector3 = saved_state if shot == TBattleCameraPresets.SAVED else _shot_goal(shot)
+	if shot == TBattleCameraPresets.SAVED and _free_on and _idle_playing:
+		goal = _limited(saved_state)
 	if shot == TBattleCameraRig.SHOT_WIDE:
 		if camera_reset:
 			_scale_side(0, WIDE_SCALE_PLAYER, frames, step_wait)
@@ -642,6 +666,8 @@ func _go(shot: StringName, goal: Vector3, move_type: int, frames: int, step_wait
 	var moving: bool = not goal.is_equal_approx(mover.goal() if mover.is_moving() else mover.state())
 	if move_type == 0:
 		mover.cut(goal)
+	elif _free_on and _idle_playing:
+		mover.glide_to(goal, b2w2_ticks(frames, step_wait, brake))
 	else:
 		mover.move_to(goal, frames, step_wait, brake)
 	if moving:
@@ -712,6 +738,37 @@ func _scale_side(side: int, value: float, frames: int, step_wait: int) -> void:
 	_scale_wait_reset[side] = step_wait
 
 
+## Ticks a B2W2 move lasts: `2 * frames - brake + 1` steps with a brake, `frames` without, one step
+## every `wait + 1` ticks.
+static func b2w2_ticks(frames: int, step_wait: int, brake: int) -> int:
+	var count: int = maxi(frames, 1)
+	var steps: int = 2 * count - brake + 1 if brake > 0 and brake <= count else count
+	return steps * (step_wait + 1)
+
+
+## The camera state `value` as shown: inside the menu framing while a menu is open (see
+## `menu_zoom_in`), except while a wander sweeps freely or eases back from one.
+func _shown(value: Vector3) -> Vector3:
+	if not _idle_on or menu_zoom_in:
+		return value
+	var held: Vector3 = _limited(value)
+	var free: float = 0.0
+	if _free_on:
+		free = 1.0
+	elif _free_left > 0 and wander_release > 0:
+		var t: float = float(_free_left) / float(wander_release)
+		free = t * t * (3.0 - 2.0 * t)
+	return held.lerp(value, free)
+
+
+## The menu framing of `value`: no zoom in, the stage not raised, no sideways pan in doubles.
+func _limited(value: Vector3) -> Vector3:
+	var held: Vector3 = Vector3(value.x, TBattleCameraRig.STAGE_CENTER.y, minf(value.z, 1.0))
+	if per_side > 1:
+		held.x = TBattleCameraRig.STAGE_CENTER.x
+	return held
+
+
 func _tick_scales() -> void:
 	for s: int in 2:
 		if _side_scale[s] == _side_goal[s]:
@@ -734,12 +791,8 @@ func _apply() -> void:
 	if stage == null:
 		return
 	var value: Vector3 = mover.state()
+	value = _shown(value)
 	var zoom: float = 1.0 if pixel_perfect else maxf(value.z, 0.01)
-	if _idle_on and not menu_zoom_in:
-		zoom = minf(zoom, 1.0)
-		value.y = TBattleCameraRig.STAGE_CENTER.y
-		if per_side > 1:
-			value.x = TBattleCameraRig.STAGE_CENTER.x
 	var shake: Vector2 = _shake_x * mover.shake_offset.x + _shake_y * mover.shake_offset.y
 	var screen: Vector2 = TBattleCameraRig.STAGE_CENTER * 2.0
 	if bounds.has_area() and not pixel_perfect:

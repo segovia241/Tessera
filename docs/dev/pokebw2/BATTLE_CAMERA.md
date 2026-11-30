@@ -10,7 +10,7 @@ The research behind it, with the decompilation's line numbers, is `BATTLE_CAMERA
 | `t_battle_camera_rig.gd` | `TBattleCameraRig` | B2W2's 3D tables (default, `sCamPos*` / `sCamTarget*`, `DEFAULT_POS_*` anchors), the perspective projection (fovy 26°) and `frame_for(pos, target, subject)` onto a layout's slot markers |
 | `t_battle_camera_frame.gd` | `TBattleCameraFrame` | One 2D frame: `focus` (stage point at the screen centre) and `zoom` |
 | `t_battle_camera_shots.gd`, `camera_shots.tres` | `TBattleCameraShots` | The preset shots per battle size, generated, editable in the inspector |
-| `t_battle_camera_mover.gd` | `TBattleCameraMover` | `BtlvCamera_Update`: linear steps every `wait + 1` ticks, one halving at the brake, clamp, triangle-wave shake |
+| `t_battle_camera_mover.gd` | `TBattleCameraMover` | `BtlvCamera_Update`: linear steps every `wait + 1` ticks, one halving at the brake, clamp, triangle-wave shake; `glide_to`, the eased move of the idle wanders (a Tessera choice) |
 | `t_battle_camera_presets.gd` | `TBattleCameraPresets` | `CameraMovePreset`'s resolver: (preset, attacker, defender, target, singles / doubles) -> shot or no-op |
 | `t_battle_camera.gd` | `TBattleCamera` (node `Camera` of `battle_scene.tscn`) | Runs the tracks at 60 ticks per second, moves `Stage`, sizes the slots, command-menu framing and idle wander |
 | `camera_tracks.json` | | Generated camera tracks of every Gen 5 move and of the effects the scene uses, and every Showdown move's target |
@@ -100,8 +100,8 @@ attacker shot over 16 frames (brake 8) while their effect plays, then default (a
   thrown hides the message box and the HP boxes and plays `ball` (0x23a:
   default over 10, a push toward the target while the Ball flies, the target's shot over 10) and the
   default framing comes back over 40 frames after "Gotcha!" or over 20 when the Pokémon breaks out;
-  after `idle_ticks` (B2W2 waits 900 frames, 300 with `BTL_SETUP_FLAG_SHORT_IDLE_WAIT`; the battle scene sets 60 so the stage never looks still) one of the six wanders (0x235, 0x24c-0x250, never the same twice) plays,
-  and another when it ends; choosing plays 0x236 (default over 16, scale reset).
+  after `idle_ticks` the idle wanders play one after another (see "Idle wander" below); choosing
+  plays 0x236 (default over 16, scale reset).
 - At rest the camera does not process. `speed` 0 plays every track at once.
 
 ## Tests
@@ -110,7 +110,10 @@ attacker shot over 16 frames (brake 8) while their effect plays, then default (a
 brake, wait spacing, the halving, no overshoot, shake); the resolver table in singles and doubles;
 the generated data and shots; the backdrop covers every shot; Work Up, Shell Smash, Tackle and
 Growl from Showdown's own protocol; Growl in doubles; HP box rules over the whole singles_001 battle
-and the fallback of Torch Song; doubles command framing, wide move menu, back, choice; idle wander;
+and the fallback of Torch Song; doubles command framing, wide move menu, back, choice; idle wander
+(`_test_idle_wander`: starts after `idle_ticks`, keeps going, leaving returns to default;
+`_test_idle_wander_smooth`: `b2w2_ticks`, the glide's easing, a doubles wander sweeping the stage
+with no jump between ticks, a cut wander easing back onto the menu framing, `wander_smooth` off);
 timed playback ending at rest without processing or allocating; no orphan nodes.
 `tests/pokebw2/battle/scene_lib/capture_battle_camera.gd` saves screenshots (needs a display).
 
@@ -123,3 +126,69 @@ X), and in doubles the sideways pan slid the other near Pokémon under the HP bo
 (`TBattleCamera.menu_zoom_in = false`), while a menu is open the camera never zooms in nor raises
 the stage, keeps the sideways pan in singles and stays on the default framing in doubles. Set
 `menu_zoom_in` to get B2W2's exact framing.
+
+That limit holds the menu framing only, not the idle wanders: see below.
+
+## Idle wander ("afk")
+
+What the camera does while the player leaves a choosing menu open. B2W2's behaviour, with its line
+numbers, is in `BATTLE_CAMERA_B2W2.md` ("Idle wander").
+
+### What it does
+
+1. A menu opens (`command_select`, `move_menu`, `menu_changed`): `_stop_idle()` resets the count and
+   `_idle_on` turns on.
+2. After `idle_ticks` ticks `_next_idle()` picks one of `IDLE_EFFECTS` (`idle_0` to `idle_5`, never
+   the same as the last one) and plays its track; when it ends the next one starts at once.
+3. Each track is B2W2's own script, built into `camera_tracks.json` by
+   `tools/pokebw2/battle/build_battle_camera.gd`: `idle_0` = 0x235 (`effects/004.s`), `idle_1` to
+   `idle_5` = 0x24c-0x250 (`effects/027.s`-`031.s`). Every `CameraMove` becomes a 2D frame (pan and
+   zoom of the whole `Stage`) through `TBattleCameraRig.frame_for`; the final preset 13 (SAVED)
+   comes back to the menu framing.
+4. With `wander_smooth` (the default) each move is a `TBattleCameraMover.glide_to`: it lasts what
+   B2W2's move lasts (`TBattleCamera.b2w2_ticks`: `2 * frames - brake + 1` steps with a brake,
+   `frames` without, times `wait + 1`) but eases in and out (smoothstep) instead of B2W2's constant
+   steps and sudden halving. The pauses between moves (`WaitFrames`) are B2W2's.
+5. The wander is not held by the menu limit (`menu_zoom_in` off): `_free_on` lets `_shown()` show
+   the camera state as it is. A wander starts from the framing shown (`mover.cut(_shown(...))`) and
+   its return to SAVED goes to the menu framing (`_limited(saved_state)`), so nothing jumps.
+6. When the wander is cut (a menu changes, a key that opens another screen), `_free_on` turns off and
+   `_free_left` counts `wander_release` ticks during which `_shown()` blends from the free view to
+   the menu framing (smoothstep), whatever track runs next. Choosing (`leave_menu`) turns `_idle_on`
+   off and plays 0x236 as before.
+
+### Settings (node `Camera` of `battle_scene.tscn`)
+
+| Property | Default | Effect |
+|---|---|---|
+| `idle_ticks` | 900 in the script, 60 in `battle_scene.tscn` | Ticks with no screen change before the first wander. B2W2: 900, 300 with `BTL_SETUP_FLAG_SHORT_IDLE_WAIT` |
+| `wander_smooth` | true | Eased 2D glides, free of the menu limit. Off: B2W2's linear steps and brake, held inside the menu framing (in doubles that leaves little more than the zoom-outs) |
+| `wander_release` | 16 | Ticks a cut wander takes to ease back onto the menu framing (B2W2's 0x236 takes 16) |
+| `menu_zoom_in` | false | The menu framing limit (see "Menus over the stage") |
+
+### Where to change what
+
+- A path, a time or the order of moves: B2W2's scripts are the source; change them only by
+  rebuilding `camera_tracks.json` with the tool. A Tessera-only wander would be a new entry in
+  `effects` (same op format, see "Tracks") added to `IDLE_EFFECTS`.
+- The feel of each move (the easing curve): `TBattleCameraMover.glide_to` / `tick` (`GLIDE` flag).
+- How far a wander may go: `bounds` (the backdrop) clamps the view; the zoom comes from B2W2's
+  positions through `TBattleCameraRig.frame_for`.
+- What the menu shows while no wander plays: `_limited()`.
+
+### Differences from B2W2 and what is not done
+
+- B2W2's camera is 3D: its wanders turn the field (the foe and the player's sides slide apart).
+  Tessera pans and zooms the whole flat stage. A depth-by-depth version (each side and a sheared
+  backdrop) was tried on 2026-11-30 and rejected by the owner: the wander stays 2D.
+- Eased glides instead of B2W2's linear steps and brake (owner's request for a more natural move).
+- The wanders leave the menu limit; B2W2 has no such limit (its menus are on the other screen).
+- `battle_scene.tscn` starts wandering after 60 ticks, B2W2 after 900.
+- B2W2 restarts the count only on the command screen, on the doubles / triples move screen (with
+  0x244) and on a rotation; its singles move screen and its target screen let the wander go on.
+  Tessera restarts it on every menu (`move_menu` in singles too, `menu_changed` for targets and the
+  party), so the wander is cut there.
+- B2W2 also wanders while a link battle waits for the other player (`BtlvCore_StartWaitMsg`, mode
+  WAIT_MSG: the same six, or 0x24a / 0x24b with the regulation flag) and ends with 0x251 or 0x236.
+  Tessera's wait panel leaves the camera at rest.
+- On a route backdrop the view can reach the art's flat top when a wander looks up.

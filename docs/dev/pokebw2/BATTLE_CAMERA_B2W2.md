@@ -79,6 +79,30 @@ Surf: attacker -> shake -> defender (wide in doubles) -> default (`surf.s:9-45`)
 Mega Evolution, Primal Reversion, Dynamax and Terastallization are not in Gen 5: there is no B2W2
 reference for them.
 
+## Idle wander
+
+`BtlvEffect_UpdateIdleEffect` (`btlv_effect.c:1359-1405`), modes and starts at :1122-1155:
+
+- Modes (`btlv_effect.h:207`): OFF, ON, COMMAND, WAIT_MSG. ON (a key or touch stops the wander and
+  plays 0x252) is never set by the game.
+- COMMAND: set when the command screen opens (`btlv_input.c:1044`); `BtlvInput_StartFingerCursor`
+  (:3550-3553) restarts the count and plays the command framing. Keys and cursor moves do not restart
+  it. `BtlvEffect_RestartIdleEffect` (stop, count from 0) is also called by the doubles / triples
+  move screen with 0x244 (:1102-1105) and by a rotation (:2577). The singles move screen and the
+  target screen (:1123) leave the wander running.
+- Count: `idleEffectWait` 900 frames, 300 with `BTL_SETUP_FLAG_SHORT_IDLE_WAIT` (:355-358), set from
+  the regulation's idle setting (`btl_setup.c:104-116`).
+- Play: when no effect is busy, a random pick of `sIdleEffects` (0x235, 0x24c-0x250, :205), never
+  the last one; the next starts as soon as one ends. WAIT_MSG (`BtlvCore_StartWaitMsg`, link battle
+  waiting) with `BTL_SETUP_FLAG_MSG_IDLE_EFFECTS` picks `sIdleEffectsWaitMsg` (0x24a, 0x24b) instead.
+- Stop (`BtlvEffect_StopIdleEffect`, going to the standby screen `btlv_input.c:1014` or a cancel
+  `btlv_core.c:685`): 0x236 (default over 16, sprite scale reset), or 0x251 after WAIT_MSG wanders.
+- Each wander (`effects/004.s`, `027.s`-`031.s`, variant 0 only: `BtlvEffect_Start` passes no
+  variant): `McssCameraMode 0` (sprites keep their size); if the doubles move menu scaled the
+  sprites, default over 16, scale 1.0, 60-100 frames; then 2 to 5 absolute `CameraMove`s
+  (position and target apart) of 30 to 500 frames with long brakes, some `WaitFrames`, and
+  `CameraMovePreset 1, 13, 50, 0, 40` back to the saved command framing (100 / 90 in `031.s`).
+
 ## Stat-change batching (confirmed)
 
 The server queues one stat effect per stat, each followed by its message
