@@ -800,3 +800,21 @@ LINK_FOLLOW_STOPPED,You and {name} are no longer together.,{name} y tú ya no va
 LINK_WILD_NAME,Wild Pokémon,Pokémon salvajes
 WOODS_SIGN_EXPERIENCE,"TRAINER TIPS\pAny POKéMON that appears even once\nin a battle is awarded EXP Points.\pTo raise a weak POKéMON, put it at the\nleft of the team list.\pAs soon as a battle starts, switch it\nout. It will earn EXP Points without\nbeing exposed to any harm.","CONSEJOS DEL ENTRENADOR\pTodo POKéMON que salga aunque sea\nuna vez en un combate gana PUNTOS EXP.\pPara entrenar a un POKéMON débil,\nponlo el primero del equipo.\pEn cuanto empiece el combate, cámbialo.\nGanará PUNTOS EXP sin correr\nningún peligro."
 WOODS_SIGN_PP,"TRAINER TIPS\pIn addition to Hit Points (HP), POKéMON\nhave Power Points (PP) that are used to\nmake moves during battle.\pIf a POKéMON runs out of PP, it must be\ntaken to a POKéMON CENTER.","CONSEJOS DEL ENTRENADOR\pAdemás de los Puntos de Salud (PS),\nlos POKéMON tienen Puntos de Poder (PP)\nque gastan al usar movimientos.\pSi a un POKéMON se le acaban los PP,\nhay que llevarlo a un CENTRO POKéMON."
+LINK_MENU_TITLE,Connect,Conexión
+LINK_MENU_HINT,Play with friends on the same Wi-Fi.,Juega con amigos en la misma red Wi-Fi.
+LINK_MENU_HOST,Open a room,Crear sala
+LINK_MENU_ROOMS,Rooms nearby,Salas cercanas
+LINK_MENU_SEARCHING,Looking for rooms…,Buscando salas…
+LINK_MENU_ADDRESS,Address,Dirección
+LINK_MENU_ADDRESS_IS,Address: {address},Dirección: {address}
+LINK_MENU_PLAYERS,Players,Jugadores
+LINK_MENU_HOST_TAG,Host,Anfitrión
+LINK_MENU_LEAVE,Leave,Salir
+LINK_MENU_ROOM_OF,{name}'s room,Sala de {name}
+LINK_MENU_YOU_TAG,You,Tú
+LINK_MENU_OPENING,Opening the room…,Abriendo la sala…
+LINK_MENU_CONNECTING,Connecting to {name}…,Conectando con {name}…
+LINK_MENU_ADDRESS_PROMPT,Address of the room?,¿Dirección de la sala?
+LINK_MENU_LISTEN_FAILED,Can't look for rooms on this network.,No se pueden buscar salas en esta red.
+LINK_MENU_HOST_FAILED,The room could not be opened.,No se pudo abrir la sala.
+LINK_MENU_JOIN_FAILED,Couldn't connect to that address.,No se pudo conectar a esa dirección.

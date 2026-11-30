@@ -1,0 +1,358 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/link/t_bw2_link_screen.gd" id="screen"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/link/t_bw2_link_row.gd" id="row_script"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/select1.ogg" id="se_select"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/decide1.ogg" id="se_decide"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/cancel1.ogg" id="se_cancel"]
+[ext_resource type="Theme" path="res://addons/tessera_pokebw2/screens/options/bw2_options_theme.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/screens/link/bw2_link_row.tscn" id="row"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/options/grid.png" id="grid"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/options/title_bar.png" id="title"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/options/bar.png" id="bar"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/options/button.png" id="button"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/options/button_selected.png" id="button_sel"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/options/button_return.png" id="return"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/options/button_return_selected.png" id="return_sel"]
+
+[node name="Bw2LinkScreen" type="Control" node_paths=PackedStringArray("offline_page", "online_page", "host_row", "rooms", "searching_label", "address_button", "room_name_label", "address_label", "players", "leave_button", "back_button", "hint_label")]
+custom_minimum_size = Vector2(640, 360)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+script = ExtResource("screen")
+close_sound = ExtResource("se_cancel")
+move_sound = ExtResource("se_select")
+choose_sound = ExtResource("se_decide")
+offline_page = NodePath("Offline")
+online_page = NodePath("Online")
+host_row = NodePath("Offline/Host")
+rooms = NodePath("Offline/Rooms")
+room_row_scene = ExtResource("row")
+searching_label = NodePath("Offline/Searching")
+address_button = NodePath("Bar/Address")
+room_name_label = NodePath("Online/RoomName")
+address_label = NodePath("Online/Address")
+players = NodePath("Online/Players")
+player_row_scene = ExtResource("row")
+leave_button = NodePath("Bar/Leave")
+back_button = NodePath("Bar/Back")
+hint_label = NodePath("TitleBar/Hint")
+
+[node name="Grid" type="TextureRect" parent="."]
+texture_repeat = 2
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 180.0
+scale = Vector2(2, 2)
+texture = ExtResource("grid")
+stretch_mode = 1
+
+[node name="TitleBar" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 48.0
+mouse_filter = 2
+texture = ExtResource("title")
+expand_mode = 1
+
+[node name="Title" type="Label" parent="TitleBar"]
+layout_mode = 0
+offset_left = 84.0
+offset_top = -4.0
+offset_right = 300.0
+offset_bottom = 44.0
+theme_type_variation = &"Bw2OptionsWhite"
+text = "LINK_MENU_TITLE"
+vertical_alignment = 1
+uppercase = true
+[node name="Hint" type="Label" parent="TitleBar"]
+layout_mode = 0
+offset_left = 300.0
+offset_top = -2.0
+offset_right = 632.0
+offset_bottom = 42.0
+theme_type_variation = &"Bw2OptionsSmall"
+text = "LINK_MENU_HINT"
+vertical_alignment = 1
+horizontal_alignment = 2
+autowrap_mode = 3
+clip_text = true
+[node name="Offline" type="Control" parent="."]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 52.0
+offset_right = 576.0
+offset_bottom = 308.0
+mouse_filter = 2
+
+[node name="Host" parent="Offline" instance=ExtResource("row")]
+layout_mode = 0
+offset_right = 512.0
+offset_bottom = 48.0
+
+[node name="Name" parent="Offline/Host" index="2"]
+auto_translate_mode = 0
+text = "LINK_MENU_HOST"
+
+[node name="Detail" parent="Offline/Host" index="3"]
+auto_translate_mode = 0
+text = ""
+
+[node name="RoomsTitle" type="Label" parent="Offline"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 52.0
+offset_right = 498.0
+offset_bottom = 76.0
+theme_type_variation = &"Bw2OptionsSmall"
+text = "LINK_MENU_ROOMS"
+vertical_alignment = 1
+
+[node name="Rooms" type="VBoxContainer" parent="Offline"]
+layout_mode = 0
+offset_top = 80.0
+offset_right = 512.0
+offset_bottom = 256.0
+theme_override_constants/separation = 4
+
+[node name="SampleRoom" parent="Offline/Rooms" instance=ExtResource("row")]
+layout_mode = 2
+
+[node name="SampleRoom2" parent="Offline/Rooms" instance=ExtResource("row")]
+layout_mode = 2
+
+[node name="Name" parent="Offline/Rooms/SampleRoom2" index="2"]
+text = "Rosa"
+
+[node name="Detail" parent="Offline/Rooms/SampleRoom2" index="3"]
+text = "2/4"
+
+[node name="Searching" type="Label" parent="Offline"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 80.0
+offset_right = 498.0
+offset_bottom = 128.0
+theme_type_variation = &"Bw2OptionsSmall"
+text = "LINK_MENU_SEARCHING"
+vertical_alignment = 1
+visible = false
+horizontal_alignment = 1
+[node name="Online" type="Control" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 64.0
+offset_top = 52.0
+offset_right = 576.0
+offset_bottom = 308.0
+mouse_filter = 2
+
+[node name="RoomName" type="Label" parent="Online"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 0.0
+offset_right = 498.0
+offset_bottom = 32.0
+theme_type_variation = &"Bw2OptionsWhite"
+text = "Nate"
+vertical_alignment = 1
+auto_translate_mode = 2
+uppercase = true
+[node name="Address" type="Label" parent="Online"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 28.0
+offset_right = 498.0
+offset_bottom = 52.0
+theme_type_variation = &"Bw2OptionsSmall"
+text = "192.168.1.20"
+vertical_alignment = 1
+
+[node name="PlayersTitle" type="Label" parent="Online"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 52.0
+offset_right = 498.0
+offset_bottom = 76.0
+theme_type_variation = &"Bw2OptionsSmall"
+text = "LINK_MENU_PLAYERS"
+vertical_alignment = 1
+
+[node name="Players" type="VBoxContainer" parent="Online"]
+layout_mode = 0
+offset_top = 80.0
+offset_right = 512.0
+offset_bottom = 256.0
+theme_override_constants/separation = 4
+
+[node name="SamplePlayer" parent="Online/Players" instance=ExtResource("row")]
+layout_mode = 2
+
+[node name="Detail" parent="Online/Players/SamplePlayer" index="3"]
+auto_translate_mode = 0
+text = "LINK_MENU_HOST_TAG"
+
+[node name="SamplePlayer2" parent="Online/Players" instance=ExtResource("row")]
+layout_mode = 2
+
+[node name="Name" parent="Online/Players/SamplePlayer2" index="2"]
+text = "Rosa"
+
+[node name="Detail" parent="Online/Players/SamplePlayer2" index="3"]
+text = ""
+
+[node name="Bar" type="TextureRect" parent="."]
+layout_mode = 0
+offset_top = 312.0
+offset_right = 640.0
+offset_bottom = 360.0
+texture = ExtResource("bar")
+expand_mode = 1
+
+[node name="Address" type="Button" parent="Bar" node_paths=PackedStringArray("name_label", "selected_frame")]
+layout_mode = 0
+offset_left = 308.0
+offset_right = 492.0
+offset_bottom = 48.0
+focus_mode = 0
+flat = true
+script = ExtResource("row_script")
+name_label = NodePath("Label")
+selected_frame = NodePath("SelectedFrame")
+
+[node name="Frame" type="NinePatchRect" parent="Bar/Address"]
+layout_mode = 0
+offset_right = 92.0
+offset_bottom = 24.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("button")
+patch_margin_left = 12
+patch_margin_right = 12
+
+[node name="SelectedFrame" type="NinePatchRect" parent="Bar/Address"]
+visible = false
+layout_mode = 0
+offset_right = 92.0
+offset_bottom = 24.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("button_sel")
+patch_margin_left = 12
+patch_margin_right = 12
+
+[node name="Label" type="Label" parent="Bar/Address"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_top = -4.0
+offset_bottom = -4.0
+theme_type_variation = &"Bw2OptionsWhite"
+text = "LINK_MENU_ADDRESS"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Leave" type="Button" parent="Bar" node_paths=PackedStringArray("name_label", "selected_frame")]
+visible = false
+layout_mode = 0
+offset_left = 308.0
+offset_right = 492.0
+offset_bottom = 48.0
+focus_mode = 0
+flat = true
+script = ExtResource("row_script")
+name_label = NodePath("Label")
+selected_frame = NodePath("SelectedFrame")
+
+[node name="Frame" type="NinePatchRect" parent="Bar/Leave"]
+layout_mode = 0
+offset_right = 92.0
+offset_bottom = 24.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("button")
+patch_margin_left = 12
+patch_margin_right = 12
+
+[node name="SelectedFrame" type="NinePatchRect" parent="Bar/Leave"]
+visible = false
+layout_mode = 0
+offset_right = 92.0
+offset_bottom = 24.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("button_sel")
+patch_margin_left = 12
+patch_margin_right = 12
+
+[node name="Label" type="Label" parent="Bar/Leave"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_top = -4.0
+offset_bottom = -4.0
+theme_type_variation = &"Bw2OptionsWhite"
+text = "LINK_MENU_LEAVE"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Back" type="Button" parent="Bar" node_paths=PackedStringArray("name_label", "selected_frame")]
+layout_mode = 0
+offset_left = 496.0
+offset_right = 636.0
+offset_bottom = 48.0
+focus_mode = 0
+flat = true
+script = ExtResource("row_script")
+name_label = NodePath("Label")
+selected_frame = NodePath("SelectedFrame")
+
+[node name="Frame" type="NinePatchRect" parent="Bar/Back"]
+layout_mode = 0
+offset_right = 70.0
+offset_bottom = 24.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("return")
+patch_margin_left = 12
+patch_margin_right = 30
+
+[node name="SelectedFrame" type="NinePatchRect" parent="Bar/Back"]
+visible = false
+layout_mode = 0
+offset_right = 70.0
+offset_bottom = 24.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("return_sel")
+patch_margin_left = 12
+patch_margin_right = 30
+
+[node name="Label" type="Label" parent="Bar/Back"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 18.0
+offset_top = -4.0
+offset_bottom = -4.0
+theme_type_variation = &"Bw2OptionsWhite"
+text = "OPTIONS_BACK"
+vertical_alignment = 1
+uppercase = true
+

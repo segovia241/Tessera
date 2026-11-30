@@ -30,6 +30,7 @@ map scene. Its settings in the inspector:
 | **Shared Maps** | If your game has several maps, list the other map scenes here (on every map's Network node) so players can be on different maps at once. The host refuses maps that are not listed |
 | **Remote Sheet** | How other players look when they have no **Player Appearance** (or it is not in your copy of the game). Empty: the same sheet as your player |
 | **Command Line** | Allow hosting and joining from the command line (see below) |
+| **Announce On Lan** | While hosting with a direct connection, let games on the same Wi-Fi find the room without typing its address (on by default) |
 
 Everyone must play the same version of the game: a different game id or an older Tessera version is
 refused with a message.
@@ -76,12 +77,30 @@ godot --path my_game -- --join=127.0.0.1 --name=Rosa --look=res://assets/bw2/cha
 
 ## Playing on the same network (LAN)
 
-1. The host starts hosting and tells the others its local address, for example `192.168.1.20`
-   (your game's multiplayer menu can show it; it is also in the computer's or phone's network
-   settings).
-2. The others join that address.
+1. The host starts hosting. While it hosts, the room is announced on the local network.
+2. The others see the room in their game's room list and join it. In the Pokémon template this is
+   the **Connect** screen of the start menu (see below).
+
+If the room does not appear (some guest Wi-Fi networks and phone hotspots block the announcement),
+the others join the host's local address instead, for example `192.168.1.20`: the Connect screen
+shows it to the host, and it is also in the computer's or phone's network settings.
 
 Nothing else is needed when everybody is on the same Wi-Fi or cable network.
+
+### The Connect screen (Pokémon template)
+
+On a map that has a **Network** node, the start menu (X) has **Connect**:
+
+- **Open a room**: you become the host. The screen shows your room's name, your address and who
+  is in the room.
+- **Rooms nearby**: the rooms open on the same Wi-Fi, with how many players they have. Choose one
+  to join it.
+- **Address**: type the host's address with the game's keyboard when the room is not listed.
+- **Leave**: closes your room, or leaves the one you joined.
+
+The others see you with your save's name and your character (Nate or Rosa).
+The screen is `addons/tessera_pokebw2/screens/link/bw2_link_screen.tscn`: edit it to change how it
+looks.
 
 ## Playing over the internet
 

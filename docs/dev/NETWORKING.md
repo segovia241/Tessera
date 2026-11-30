@@ -20,6 +20,7 @@ describes how the code implements it.
 | `transport/t_net_signaling.gd` | `TNetSignaling` | Base of every signaling provider for WebRTC |
 | `transport/t_net_invite_signaling.gd` | `TNetInviteSignaling` | Manual signaling with invite codes |
 | `transport/t_net_invite_code.gd` | `TNetInviteCode` | Invite code format |
+| `transport/t_net_lan_beacon.gd` | `TNetLanBeacon` | Room search on the local network: UDP broadcast announcements and the list of rooms heard |
 | `transport/t_net_loopback.gd`, `transport/t_net_loopback_peer.gd` | `TNetLoopback`, `TNetLoopbackPeer` | In-memory network with latency in ticks, for tests |
 | `../nodes/tessera_network.gd` | `TesseraNetwork` | Scene node: host / join, remote player nodes |
 
@@ -412,6 +413,29 @@ deletes an active mapping on a cleanup thread; `background_work_pending()` is tr
 threads are joined by `poll()`. Freeing the transport waits for its threads. Set `use_upnp = false`
 to skip UPnP (most tests do).
 
+### Room search on the local network
+
+`TNetLanBeacon` lets a game list the rooms open on the same Wi-Fi without anyone typing an
+address. A `TesseraNetwork` that hosts with ENet and has `announce_on_lan` on (the default) calls
+`announce` every physics tick from `_announce`; it sends at most once a second (`ANNOUNCE_INTERVAL_MS`).
+The packet is a UDP datagram to port 47801 (`PORT`, the ENet default plus one), to 255.255.255.255
+and to 127.0.0.1 (two copies on one computer): `TSRLAN1` followed by JSON
+`{"g": game id, "r": room id, "n": host name, "p": players, "m": max players, "port": ENet port}`.
+The room id is made when the session is prepared (`_prepare_session`) and kept in a static while it
+goes across maps; the sending socket belongs to the node and is closed in `_exit_tree`.
+
+A game looking for rooms calls `listen(game_id)` (binds port 47801) and `poll()` every frame: rooms
+of another game id are ignored, a room is identified by its room id, keeps the network address
+over 127.0.0.1 when heard both ways, and is forgotten after `ROOM_TIMEOUT_MS` (3.5 s) without an
+announcement; `rooms_changed` fires when the list or a room's numbers change. Only one game per
+computer can listen at a time (the port is bound): a second one gets an error from `listen`.
+
+`lan_address()` on the node gives the address to show to others: the first private IPv4 address
+(192.168/16, 10/8, 172.16/12), before a VPN's or a carrier's.
+
+Broadcasts do not cross routers, and some networks (guest Wi-Fi, some phone hotspots) drop them:
+joining by address still works there.
+
 ### WebRTC
 
 `TNetWebRtcTransport` uses `WebRTCMultiplayerPeer`. `is_supported()` is true on web exports and
@@ -591,6 +615,9 @@ Without a UI, the node reads the user arguments after `--` once the map is ready
 
 ## Tests
 
+- `tests/net/test_net_lan_beacon.gd`: an announcement reaches a listener of the same game id with
+  its name, players, port and address, another game's is ignored, at most one a second is sent, a
+  quiet room is forgotten.
 - `tests/net/test_net_sync.gd`: session and world sync over `TNetLoopback` with latency (handshake,
   accept, reject and rollback, contested cells, mid-step occupancy, late join, rooms, disconnects,
   timeouts, NPCs, turns and bumps, message sizes, channels, refused map, snapshot timeout, name and

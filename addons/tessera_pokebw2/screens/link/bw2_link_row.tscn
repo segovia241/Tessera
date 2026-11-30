@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/link/t_bw2_link_row.gd" id="0_row"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/options/row.png" id="1_row"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/options/row_selected.png" id="2_selected"]
+
+[node name="Bw2LinkRow" type="Button" node_paths=PackedStringArray("name_label", "detail_label", "selected_frame")]
+custom_minimum_size = Vector2(512, 48)
+offset_right = 512.0
+offset_bottom = 48.0
+focus_mode = 0
+flat = true
+script = ExtResource("0_row")
+name_label = NodePath("Name")
+detail_label = NodePath("Detail")
+selected_frame = NodePath("SelectedFrame")
+
+[node name="Frame" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_row")
+expand_mode = 1
+
+[node name="SelectedFrame" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_selected")
+expand_mode = 1
+
+[node name="Name" type="Label" parent="."]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 14.0
+offset_top = -4.0
+offset_right = 340.0
+offset_bottom = 44.0
+text = "Nate"
+vertical_alignment = 1
+uppercase = true
+
+[node name="Detail" type="Label" parent="."]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 340.0
+offset_top = -4.0
+offset_right = 498.0
+offset_bottom = 44.0
+text = "1/4"
+horizontal_alignment = 2
+vertical_alignment = 1
+uppercase = true

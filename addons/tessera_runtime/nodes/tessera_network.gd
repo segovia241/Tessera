@@ -60,6 +60,9 @@ const APPEARANCE_EXTENSIONS: PackedStringArray = ["png", "webp", "jpg", "jpeg", 
 @export var players_pass_through_mode: PassThrough = PassThrough.PROJECT_SETTING
 ## Host or join from the command line arguments after "--" when the map starts.
 @export var command_line: bool = true
+## While hosting with ENet, tell games on the same local network that the room is open, so their
+## room search (`TNetLanBeacon`) lists it.
+@export var announce_on_lan: bool = true
 
 var session: TNetSession
 var sync: TNetWorldSync
@@ -67,6 +70,8 @@ var followers: TNetFollowers
 var transport: TNetTransport
 var port_mapper: TNetPortMapper
 var last_reason: String = ""
+## The address this game joined (empty while hosting or offline).
+var joined_address: String = ""
 
 var _hosting: bool = false
 var _announced: bool = false
@@ -76,6 +81,8 @@ var _remote_nodes: Dictionary[int, TesseraActor] = {}
 var _remote_lines: Dictionary[int, TFollowers] = {}
 
 static var _carried: Dictionary = {}
+static var _room_id: String = ""
+var _beacon: TNetLanBeacon = null
 static var _worn: String = ""
 
 
@@ -211,6 +218,9 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	if _beacon != null:
+		_beacon.close()
+		_beacon = null
 	if is_online() and (TMapTravel.switching or TMapTravel.is_traveling()):
 		_carry()
 		return
@@ -225,6 +235,7 @@ func _physics_process(_delta: float) -> void:
 		sync.pre_tick()
 		if session.is_online():
 			followers.set_local(_local_looks())
+			_announce()
 	if not _pending_failure.is_empty():
 		var reason: String = _pending_failure
 		_pending_failure = ""
@@ -241,7 +252,9 @@ func host_enet(p_port: int = -1) -> Error:
 
 func join_enet(address: String) -> Error:
 	var t: TNetEnetTransport = TNetEnetTransport.new()
-	return _start(t, false, func() -> Error: return t.join(address, port))
+	var err: Error = _start(t, false, func() -> Error: return t.join(address, port))
+	joined_address = address if err == OK else ""
+	return err
 
 
 func host_webrtc() -> Error:
@@ -279,6 +292,7 @@ func start_with_peer(peer: MultiplayerPeer, hosting: bool) -> Error:
 
 func leave(reason: String = TNetSession.REASON_LEFT) -> void:
 	_pending_failure = ""
+	joined_address = ""
 	if session.is_active():
 		session.leave(reason)
 	_close_transport()
@@ -343,6 +357,33 @@ func wear(path: String) -> bool:
 
 func local_addresses() -> PackedStringArray:
 	return TNetEnetTransport.local_addresses()
+
+
+## The address other games on the same local network reach this one at: the first private IPv4
+## address (192.168.x.x, 10.x.x.x, 172.16-31.x.x) before any other one (a VPN's, for instance).
+func lan_address() -> String:
+	var addresses: PackedStringArray = local_addresses()
+	for address: String in addresses:
+		var parts: PackedStringArray = address.split(".")
+		if parts.size() != 4:
+			continue
+		var second: int = int(parts[1])
+		if parts[0] == "192" and parts[1] == "168" or parts[0] == "10" or parts[0] == "172" and second >= 16 and second <= 31:
+			return address
+	return addresses[0] if not addresses.is_empty() else ""
+
+
+## Sends the room's announcement on the local network (`TNetLanBeacon`) while this game hosts with
+## ENet; the room keeps its id across maps.
+func _announce() -> void:
+	if not announce_on_lan or not session.is_host or not (transport is TNetEnetTransport):
+		return
+	if _room_id.is_empty():
+		_room_id = TNetLanBeacon.new_room_id()
+	if _beacon == null:
+		_beacon = TNetLanBeacon.new()
+	_beacon.announce(session.game_id, _room_id, session.player_name, session.players().size(), max_players,
+		(transport as TNetEnetTransport).port)
 
 
 func map_id() -> String:
@@ -439,6 +480,7 @@ func _prepare_session() -> void:
 	session.player_appearance = player_appearance
 	session.max_players = max_players
 	session.players_pass_through = configured_players_pass_through()
+	_room_id = ""
 	_announced = false
 	_pending_failure = ""
 

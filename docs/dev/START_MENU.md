@@ -37,6 +37,21 @@ so it replaces the plain one. Same scripts, other design:
   (`bw2_start_menu_theme.tres`, a copy of the bag's theme so the folder stands alone when it is
   copied into a game).
 
+## The Connect entry
+
+`addons/tessera_pokebw2/screens/link/tessera_boot.gd` adds **Connect** (`link`, order 85) with
+`visible_when = TBw2LinkScreen.available` (the current map has a `TesseraNetwork`). An entry's
+`visible_when` is kept in a static registry until the game quits: give it a static function, never
+a lambda (a lambda kept there corrupts memory when the game closes).
+
+`TBw2LinkScreen` (`bw2_link_screen.tscn`, the Options screen's art) has an offline page (open a
+room, the rooms heard by `TNetLanBeacon`, one `bw2_link_row.tscn` each, and **Address**, which opens
+`name_input` with the `upper` page that has the digits) and a room page (room name, the address
+others type: `TesseraNetwork.lan_address()` for the host, the address joined for a guest, and the
+players). Before hosting or joining it gives the network the save's player name and the player's
+sheet path (`player_appearance`). Black 2 / White 2 connect through the C-Gear and the Union Room;
+this screen is Tessera's own.
+
 ## Differences from NoomEngine and Black 2 / White 2
 
 - NoomEngine's `start_menu` is the menu after the title screen (Continue, New Game, Mystery Gift,
