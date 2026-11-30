@@ -361,3 +361,9 @@ DEBUG_NO_TEST_MAP,This game has no test map.,Este juego no tiene mapa de pruebas
 DEBUG_NO_MAP,There is no map {map}.,No existe el mapa {map}.
 DEBUG_MAP_BUSY,The game is already changing maps.,El juego ya está cambiando de mapa.
 NET_ROOM_NOT_FOUND,no room with that code answered,ninguna sala con ese código ha respondido
+EFFECTS_ENABLED,Screen effects,Efectos de pantalla
+EFFECTS_CLOUDS,Cloud shadows,Sombras de nubes
+EFFECTS_COLOUR,Vivid colours,Colores vivos
+EFFECTS_BLOOM,Glow,Resplandor
+EFFECTS_VIGNETTE,Vignette,Viñeta
+DEBUG_SECTION_EFFECTS,Effects,Efectos

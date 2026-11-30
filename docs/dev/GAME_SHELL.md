@@ -93,6 +93,14 @@ build. `TGameBoot.booted()` lists what ran.
 - `TSavePreviews` (static): `register(id, scene_path, order)`; the root of a preview scene has
   `show_save(slot_info)`, where `slot_info` is `TSave.slot_info(slot)` (`{saved_at, sections:
   {id: summary}}`). The title menu and the save screen place what `build(slot_info)` returns.
+- Screen effects (`effects/`): `TScreenEffects` (static) defines the settings `effects/enabled`,
+  `clouds`, `colour`, `bloom` and `vignette` (all on by default, not described for the options
+  screen), registers one debug entry each in the section `DEBUG_SECTION_EFFECTS` (`toggle` and
+  `status` bound to the key) and puts `screen_effects.tscn` (`TesseraScreenEffects`, a `CanvasLayer`
+  at layer 1 with a full-screen rect whose material is `screen_effects.gdshader`) on the root. The
+  node sets each uniform to its exported strength, or to zero when its setting is off, shows only
+  over a `TesseraMap` with no opaque screen open, and gives the shader the camera's position every
+  frame so cloud shadows stay in map pixels. Tests: `tests/ui/test_screen_effects.gd`.
 - `TSettings` (static): `define(key, default, apply)`, `value(key)`, `set_value(key, value)`,
   `reset(key)`, `reset_all()`, `keys()`, `events().changed(key, value)`, file `user_path`
   (`user://tessera_settings.cfg`). Built in: `AUDIO_MASTER`, `AUDIO_MUSIC`, `AUDIO_SFX`,
