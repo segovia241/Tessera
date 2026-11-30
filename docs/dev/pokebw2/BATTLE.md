@@ -715,8 +715,8 @@ renders the partner views stacked (a on top) and the shared scene (needs a displ
 - `TBattlePresenter.custom_events` (event type to an awaited player), `foe_name_key`,
   `foe_appear_key`, `foes_first` (the other side's switch-ins before this side's at the start) and
   `announce_end`.
-- `TBattleEffects.throw_ball(slot, shakes, caught)` and `clear_ball()`; `ball_texture` is
-  `effects/ball.png`.
+- `TBattleEffects.throw_ball(slot, shakes, caught, ball_id)` and `clear_ball()`; the Ball's sheet
+  is `effects/balls/<ball_id>.png` (`ball_sheets`).
 - `TShowdownEngine` option `rules` (more Showdown rules, as "!Team Preview").
 
 See `WILD_BATTLE.md`.

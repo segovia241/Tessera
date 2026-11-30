@@ -9,6 +9,19 @@ extends Node
 
 signal effect_started(effect: StringName, slot: TBattleSlot)
 
+## The cells of a Ball's sheet and B2W2's animations of them (232.nanr), each `[cell, frames]`: the
+## forward roll (animation 4) and the three shakes (animations 1 to 3).
+const BALL_REST: int = 0
+const BALL_OPEN: int = 10
+const BALL_ROLL: Array = [[1, 4], [2, 4], [3, 4], [4, 4], [5, 4], [6, 4], [7, 4], [0, 4]]
+const BALL_SHAKES: Array = [
+	[[11, 1], [12, 1], [13, 7], [12, 2], [11, 2], [0, 1], [14, 1], [15, 2], [16, 6], [15, 5], [14, 4], [0, 1]],
+	[[14, 4], [15, 7], [14, 2], [0, 1], [11, 3], [12, 7], [11, 6], [0, 1]],
+	[[11, 7], [0, 3], [14, 4], [15, 8], [14, 7], [0, 1]],
+]
+## A sprite turned white, as B2W2 fades its palette to white.
+const BALL_WHITE: Color = Color(8.0, 8.0, 8.0, 1.0)
+
 @export var switch_time: float = 0.35
 @export var faint_time: float = 0.5
 @export var hit_time: float = 0.3
@@ -52,12 +65,15 @@ signal effect_started(effect: StringName, slot: TBattleSlot)
 @export var stat_up_tint: Color = Color(0.6, 0.8, 1.6)
 @export var stat_down_tint: Color = Color(1.6, 0.7, 0.6)
 @export var mega_tint: Color = Color(2.2, 2.0, 2.4)
-## The thrown Poké Ball: a strip of frames (`ball_frame_size` each, the Ball 30 pixels across in
-## its middle), the first closed, the second open. Thrown from `ball_from` (on the stage) towards the target in `ball_throw_time`, it takes the
-## Pokémon in, drops to its feet and shakes once per shake (`ball_shake_time`).
-@export var ball_texture: Texture2D
-@export var ball_frame_size: Vector2i = Vector2i(32, 64)
-@export var ball_scale: float = 1.0
+## The thrown Poké Ball, as B2W2's capture (effect 009): the sheet of the Ball used, `<item id>.png`
+## in `ball_sheets` (17 cells of `ball_cell` in a row, tools/pokebw2/import_battle_balls.py; a Ball
+## without one shows `ball_default`'s). Thrown from `ball_from` (on the stage) it rolls through the
+## air, opens on the Pokémon, which turns white and is drawn up into it, comes back white, falls
+## rolling, bounces and rocks once per shake with B2W2's own frames.
+@export_dir var ball_sheets: String = "res://addons/tessera_pokebw2/battle/scene/effects/balls"
+@export var ball_default: String = "pokeball"
+@export var ball_cell: Vector2i = Vector2i(32, 32)
+@export var ball_scale: float = 2.0
 @export var ball_from: Vector2 = Vector2(60.0, 300.0)
 @export var ball_arc: float = 140.0
 ## The times of B2W2's capture (effect 009, at 60 frames a second): the Ball flies for 40 frames,
@@ -68,8 +84,6 @@ signal effect_started(effect: StringName, slot: TBattleSlot)
 @export var ball_fall_time: float = 12.0 / 60.0
 @export var ball_rest_time: float = 40.0 / 60.0
 @export var ball_shake_times: PackedFloat32Array = [65.0 / 60.0, 70.0 / 60.0, 75.0 / 60.0]
-## How long the Ball takes to rock to one side, to the other and back, within a shake.
-@export var ball_rock_time: float = 32.0 / 60.0
 @export var ball_caught_tint: Color = Color(0.55, 0.55, 0.6)
 ## B2W2's sounds: a Pokémon fainting (effect 010) and the capture's (effect 009): the throw, the
 ## Ball opening (the Pokémon going in or breaking out), closing, bouncing, each shake and the catch.
@@ -170,52 +184,59 @@ func faint(slot: TBattleSlot) -> void:
 ## A Poké Ball thrown at `slot`'s Pokémon: the throw, the Pokémon drawn into the Ball, the drop, one
 ## shake per `shakes`. Caught, the Ball stays (darkened) until `clear_ball`; not caught, it opens
 ## and the Pokémon comes back out.
-func throw_ball(slot: TBattleSlot, shakes: int, caught: bool) -> void:
+func throw_ball(slot: TBattleSlot, shakes: int, caught: bool, ball_id: String = "") -> void:
 	effect_started.emit(&"ball", slot)
 	clear_ball()
 	var space: Node2D = slot.get_parent() as Node2D
-	if space == null or speed <= 0.0 or ball_texture == null:
+	var sheet: Texture2D = _ball_sheet(ball_id)
+	if space == null or speed <= 0.0 or sheet == null:
 		if caught and slot.sprite != null:
 			slot.sprite.visible = false
 		return
 	_ball = Sprite2D.new()
 	_ball.name = &"EffectBall"
-	_ball.texture = ball_texture
+	_ball.texture = sheet
 	_ball.region_enabled = true
-	_ball.region_rect = Rect2(Vector2.ZERO, Vector2(ball_frame_size))
 	_ball.scale = Vector2(ball_scale, ball_scale)
 	_ball.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_ball_cell(BALL_REST)
 	space.add_child(_ball)
+	var frame: float = 1.0 / 60.0
 	var feet: Vector2 = slot.position
 	var above: Vector2 = feet + Vector2(0.0, -48.0)
+	var ground: Vector2 = feet + Vector2(0.0, -ball_cell.y * 0.25 * ball_scale)
 	var start: Vector2 = ball_from
 	var arc: float = ball_arc
 	var ball: Sprite2D = _ball
 	var fly: Callable = func(t: float) -> void:
 		ball.position = start.lerp(above, t) + Vector2(0.0, -arc * 4.0 * t * (1.0 - t))
-		ball.rotation = t * TAU * 2.0
 	_sound(ball_throw_sound)
+	var roll: Tween = _ball_frames(BALL_ROLL, true)
 	var throw: Tween = _tween()
 	throw.tween_method(fly, 0.0, 1.0, ball_throw_time)
 	await _play(throw)
-	_ball.rotation = 0.0
-	_ball.region_rect = Rect2(Vector2(ball_frame_size.x, 0.0), Vector2(ball_frame_size))
+	roll.kill()
+	_ball_cell(BALL_OPEN)
 	var sprite: Sprite2D = slot.sprite
 	_sound(ball_open_sound)
 	if sprite != null and sprite.visible:
+		var whiten: Tween = _tween()
+		whiten.tween_property(sprite, "modulate", BALL_WHITE, 8.0 * frame)
+		await _play(whiten)
 		var take: Tween = _tween()
 		take.set_parallel(true)
-		take.tween_property(sprite, "modulate", Color(3.0, 3.0, 3.0, 0.0), ball_take_time)
-		take.tween_property(sprite, "scale", sprite.scale * 0.1, ball_take_time)
+		take.tween_property(sprite, "position", sprite.position + (above - feet), ball_take_time)
+		take.tween_property(sprite, "scale", Vector2.ZERO, ball_take_time)
 		await _play(take)
 		sprite.visible = false
-		var hold: Tween = _tween()
-		hold.tween_interval(ball_take_time)
-		await _play(hold)
-	_ball.region_rect = Rect2(Vector2.ZERO, Vector2(ball_frame_size))
+	_ball_cell(BALL_REST)
+	_ball.modulate = BALL_WHITE
 	_sound(ball_close_sound)
-	var ground: Vector2 = feet + Vector2(0.0, -15.0 * ball_scale)
-	var frame: float = 1.0 / 60.0
+	var settle: Tween = _tween()
+	settle.tween_interval(ball_take_time)
+	settle.tween_property(_ball, "modulate", Color.WHITE, 8.0 * frame)
+	await _play(settle)
+	roll = _ball_frames(BALL_ROLL, false)
 	var drop: Tween = _tween()
 	drop.tween_property(_ball, "position", ground, ball_fall_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	drop.tween_callback(_sound.bind(ball_bounce_sound))
@@ -227,30 +248,32 @@ func throw_ball(slot: TBattleSlot, shakes: int, caught: bool) -> void:
 	drop.tween_callback(_sound.bind(ball_bounce_sound))
 	drop.tween_interval(ball_rest_time)
 	await _play(drop)
+	roll.kill()
+	_ball_cell(BALL_REST)
 	for i: int in shakes:
-		var total: float = ball_shake_times[mini(i, ball_shake_times.size() - 1)] if not ball_shake_times.is_empty() else ball_rock_time
+		var total: float = ball_shake_times[mini(i, ball_shake_times.size() - 1)] if not ball_shake_times.is_empty() else 1.0
+		_sound(ball_shake_sound)
+		var rock: Tween = _ball_frames(BALL_SHAKES[mini(i, BALL_SHAKES.size() - 1)], false)
 		var shake: Tween = _tween()
-		shake.tween_callback(_sound.bind(ball_shake_sound))
-		shake.tween_property(_ball, "rotation", -0.35, ball_rock_time * 0.25)
-		shake.tween_property(_ball, "rotation", 0.35, ball_rock_time * 0.5)
-		shake.tween_property(_ball, "rotation", 0.0, ball_rock_time * 0.25)
-		shake.tween_interval(maxf(0.0, total - ball_rock_time))
+		shake.tween_interval(total)
 		await _play(shake)
+		rock.kill()
+		_ball_cell(BALL_REST)
 	if caught:
 		var dim: Tween = _tween()
 		dim.tween_callback(_sound.bind(ball_caught_sound))
 		dim.tween_property(_ball, "modulate", ball_caught_tint, 8.0 * frame)
 		await _play(dim)
 		return
-	_ball.region_rect = Rect2(Vector2(ball_frame_size.x, 0.0), Vector2(ball_frame_size))
+	_ball_cell(BALL_OPEN)
 	_sound(ball_open_sound)
 	if sprite != null:
 		slot.reset_sprite()
 		sprite.visible = true
 		var rest: Vector2 = sprite.scale
 		var tint: Color = sprite.modulate
-		sprite.scale = rest * 0.1
-		sprite.modulate = Color(3.0, 3.0, 3.0, 0.0)
+		sprite.scale = Vector2.ZERO
+		sprite.modulate = BALL_WHITE
 		var out: Tween = _tween()
 		out.set_parallel(true)
 		out.tween_property(sprite, "scale", rest, switch_time)
@@ -258,6 +281,32 @@ func throw_ball(slot: TBattleSlot, shakes: int, caught: bool) -> void:
 		out.tween_property(_ball, "modulate:a", 0.0, switch_time)
 		await _play(out)
 	clear_ball()
+
+
+## The sheet of a Ball by its item id, the default Ball's when it has none.
+func _ball_sheet(ball_id: String) -> Texture2D:
+	for id: String in [ball_id, ball_default]:
+		var path: String = ball_sheets.path_join(id + ".png")
+		if not id.is_empty() and ResourceLoader.exists(path):
+			return load(path) as Texture2D
+	return null
+
+
+func _ball_cell(cell: int) -> void:
+	if _ball != null and is_instance_valid(_ball):
+		_ball.region_rect = Rect2(Vector2(cell * ball_cell.x, 0.0), Vector2(ball_cell))
+
+
+## Plays cells of the Ball's sheet, each `[cell, frames]` at 60 frames a second, once or over and
+## over; the tween is killed by whoever started it.
+func _ball_frames(cells: Array, loop: bool) -> Tween:
+	var tween: Tween = _tween()
+	if loop:
+		tween.set_loops()
+	for step: Array in cells:
+		tween.tween_callback(_ball_cell.bind(int(step[0])))
+		tween.tween_interval(float(step[1]) / 60.0)
+	return tween
 
 
 func clear_ball() -> void:

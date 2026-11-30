@@ -234,6 +234,20 @@ func play_effect(key: String, slot: TBattleSlot) -> void:
 		await track_finished
 
 
+## Plays an effect's camera that goes from one Pokémon to another (`ball`: from the player's to the
+## wild one the Ball is thrown at).
+func play_effect_between(key: String, attacker: TBattleSlot, defender: TBattleSlot) -> void:
+	_stop_idle()
+	await _wait_free()
+	_prepare(attacker, defender, TBattleCameraPresets.TARGET_SELECTED)
+	var track: Dictionary = _effects.get(key, {})
+	if track.is_empty():
+		return
+	_start_track(track, 0)
+	if _running:
+		await track_finished
+
+
 ## A short focus on a Pokémon for effects B2W2 does not have (Mega Evolution, Primal Reversion,
 ## Dynamax, Terastallization): a Tessera choice. `focus` goes to the attacker shot, `release`
 ## goes back to the default framing.
@@ -246,9 +260,9 @@ func focus(slot: TBattleSlot) -> void:
 		await track_finished
 
 
-func release() -> void:
+func release(frames: int = -1, brake: int = -1) -> void:
 	await _wait_free()
-	_start([["p", 1, TBattleCameraPresets.DEFAULT, fallback_frames, 0, fallback_brake], ["w", 0], ["e"]], 0)
+	_start([["p", 1, TBattleCameraPresets.DEFAULT, fallback_frames if frames < 0 else frames, 0, fallback_brake if brake < 0 else brake], ["w", 0], ["e"]], 0)
 	if _running:
 		await track_finished
 

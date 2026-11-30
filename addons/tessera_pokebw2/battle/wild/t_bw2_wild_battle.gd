@@ -384,13 +384,23 @@ func _play_ball(event: TBattleEvent) -> void:
 	var slot: TBattleSlot = scene.slot_for(TBattleState.position_of(event.actor))
 	if slot != null and slot.hp_box != null and is_caught:
 		slot.hp_box.visible = false
+	var camera: TBattleCamera = scene.camera if presenter.speed > 0.0 else null
 	if slot != null:
-		await scene.presenter.effects.throw_ball(slot, shakes, is_caught)
+		if camera != null:
+			await presenter.hide_ui(true)
+			camera.play_effect_between("ball", scene.slot_for("p1a"), slot)
+		await scene.presenter.effects.throw_ball(slot, shakes, is_caught, BattleUtils.to_id(event.arg(1)))
+		if camera != null:
+			presenter.show_ui()
 	if not is_caught:
+		if camera != null:
+			camera.release(20, 0)
 		await _say(BALL_MESSAGES[clampi(shakes, 0, BALL_MESSAGES.size() - 1)])
 		return
 	var mon: TBattleState.Mon = presenter.state.mon_of(event.actor)
 	await _say(&"BW2_BATTLE_GOTCHA", {"pokemon": mon.name if mon != null else event.actor_name()})
+	if camera != null:
+		await camera.release(40, 0)
 
 
 func _play_run(event: TBattleEvent) -> void:

@@ -26,6 +26,23 @@ const EFFECTS: Dictionary[String, int] = {
 ## preset 17 over 24. Its ball throw and the landing bumps of heavy Pokémon (relative camera moves
 ## that depend on the trainer and the species) are not reproduced.
 const SWITCH_IN_OPS: Array = [["p", 1, 15, 24, 0, 0], ["w", 0], ["f", 30], ["p", 1, 17, 24, 0, 0], ["w", 0], ["e"]]
+## The wild Pokémon's entrance (0x231, effects/000.s) keeps its camera: a cut to the foe's shot,
+## held while B2W2 turns the view back from 45 degrees (20 frames) and the foe's colours come back
+## (12), then the default framing over 20 frames with a brake of 20. The turn itself is not
+## reproduced: the stage is flat.
+const WILD_INTRO_OPS: Array = [["p", 0, 1, 0, 0, 0], ["f", 32], ["p", 1, 8, 20, 0, 20], ["w", 0], ["e"]]
+## The player's Pokémon coming out as a wild battle opens: the view goes to its shot over 24 frames,
+## holds its entrance (30) and comes back to the default framing over 24, the times of the switch-in
+## camera. A Tessera choice: B2W2 pulls the view back to show the trainer throwing the Ball (0x232,
+## effects/001.s), and this stage has no trainer.
+const PLAYER_INTRO_OPS: Array = [["p", 1, 0, 24, 0, 8], ["w", 0], ["f", 30], ["p", 1, 8, 24, 0, 8], ["w", 0], ["e"]]
+## A Ball thrown at a wild Pokémon (0x23a, effects/009.s) keeps its camera up to the Ball closing:
+## the default framing over 10 frames, a slow push toward the target (200 frames) while the Ball
+## flies (40), then the target's shot over 10. B2W2 makes that last step a camera move relative to
+## where the push has got to; on the flat stage it is the target's own shot, which keeps the Ball
+## and the Pokémon in view. The scene brings the default framing back when the capture is over (40
+## frames caught, 20 when the Pokémon breaks out).
+const BALL_OPS: Array = [["p", 1, 8, 10, 0, 8], ["w", 0], ["p", 1, 11, 200, 0, 0], ["f", 41], ["p", 1, 11, 10, 0, 0], ["w", 0], ["e"]]
 const KEPT_VARS: PackedInt32Array = [18, 19, 39, 53, 54, 56]
 
 var _constants: Dictionary[String, int] = {}
@@ -85,6 +102,9 @@ func _initialize() -> void:
 		var parsed: Parsed = _parse(anim_dir.path_join("effects/%03d.s" % EFFECTS[key]))
 		effects[key] = {"ops": parsed.ops, "entries": Array(parsed.entries)}
 	effects["switch_in"] = {"ops": SWITCH_IN_OPS, "entries": [0]}
+	effects["wild_intro"] = {"ops": WILD_INTRO_OPS, "entries": [0]}
+	effects["player_intro"] = {"ops": PLAYER_INTRO_OPS, "entries": [0]}
+	effects["ball"] = {"ops": BALL_OPS, "entries": [0]}
 	var targets: Dictionary = _targets
 	var data: Dictionary = {"source": "pokebw2 res/battle/animations", "moves": moves, "effects": effects, "targets": targets}
 	var out: FileAccess = FileAccess.open(OUT_DIR + "camera_tracks.json", FileAccess.WRITE)

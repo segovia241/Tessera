@@ -481,7 +481,7 @@ func _play_entries(events: Array[TBattleEvent]) -> void:
 		pending[0] += 1
 		_enter(slot, pending)
 	if camera != null and not slots.is_empty() and slots[0] != null:
-		camera.play_effect("switch_in", slots[0])
+		camera.play_effect(_entry_shot(own), slots[0])
 	while pending[0] > 0:
 		await get_tree().process_frame
 	await _camera_done()
@@ -508,6 +508,17 @@ func _join_names(names: PackedStringArray) -> String:
 	return tr(&"BATTLE_NAMES_AND").format({"first": first, "last": names[names.size() - 1]})
 
 
+## The camera of a Pokémon coming in as a wild battle opens: the wild one starts on its own shot
+## and the view goes to the default framing (B2W2's 0x231, `btlv_scu.c`); then the view goes to the
+## player's Pokémon as it comes out and back (`player_intro`; B2W2 pulls back to show the trainer
+## throwing the Ball, 0x232, and this stage has no trainer). A trainer's Pokémon and the ones sent
+## in later take the switch-in camera.
+func _entry_shot(own: bool) -> String:
+	if state.turn > 0 or foe_appear_key == &"":
+		return "switch_in"
+	return "player_intro" if own else "wild_intro"
+
+
 func _enter(slot: TBattleSlot, pending: Array[int]) -> void:
 	await effects.switch_in(slot)
 	pending[0] -= 1
@@ -528,10 +539,13 @@ func _play_switch(event: TBattleEvent) -> void:
 			await effects.switch_out(slot)
 			if slot.hp_box != null:
 				slot.hp_box.visible = false
+	var wild_opening: bool = event.type == "switch" and not own and foe_appear_key != &"" and before == null and state.turn == 0
 	var mon: TBattleState.Mon = state.apply(event)
 	if event.type == "switch":
 		if own:
 			await say(_text(&"BATTLE_MSG_GO", {"pokemon": mon.name}), short_message_time)
+		elif wild_opening:
+			pass
 		elif foe_appear_key != &"":
 			await say(_text(foe_appear_key, {"pokemon": mon.name}), short_message_time)
 		else:
@@ -547,14 +561,17 @@ func _play_switch(event: TBattleEvent) -> void:
 			if slot.hp_box != null:
 				slot.hp_box.visible = false
 			_note_effect(&"switch_in", event.actor)
+			var opening: bool = before == null and state.turn == 0
 			if camera != null:
-				camera.play_effect("switch_in", slot)
+				camera.play_effect(_entry_shot(own) if opening else "switch_in", slot)
 			if cries:
 				TBw2Cries.play(mon.species)
 			await effects.switch_in(slot)
 			await _camera_done()
 			if slot.hp_box != null and slot.mon == mon:
 				slot.hp_box.visible = true
+	if wild_opening:
+		await say(_text(foe_appear_key, {"pokemon": mon.name}), short_message_time)
 	if event.type == "drag":
 		await say(_text(&"BATTLE_MSG_DRAGGED", {"pokemon": name_of(event.actor)}))
 

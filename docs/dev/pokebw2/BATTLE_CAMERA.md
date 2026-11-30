@@ -94,6 +94,12 @@ attacker shot over 16 frames (brake 8) while their effect plays, then default (a
   removed after the effect.
 - Choosing: the command menu plays 0x23f / 0x240 / 0x241 (a 7-frame pan, then saved); the doubles
   move menu 0x244 (wide over 16, sprites scaled); party and target menus restart the idle count;
+  opening of a wild battle: the wild Pokémon comes in on `wild_intro` (0x231: cut to its shot, held
+  32 frames, default over 20); the player's on `player_intro` (to its shot over 24, back over 24;
+  B2W2's 0x232 pulls the view back for the trainer's throw, which this stage does not show); a Ball
+  thrown hides the message box and the HP boxes and plays `ball` (0x23a:
+  default over 10, a push toward the target while the Ball flies, the target's shot over 10) and the
+  default framing comes back over 40 frames after "Gotcha!" or over 20 when the Pokémon breaks out;
   after `idle_ticks` (B2W2 waits 900 frames, 300 with `BTL_SETUP_FLAG_SHORT_IDLE_WAIT`; the battle scene sets 60 so the stage never looks still) one of the six wanders (0x235, 0x24c-0x250, never the same twice) plays,
   and another when it ends; choosing plays 0x236 (default over 16, scale reset).
 - At rest the camera does not process. `speed` 0 plays every track at once.
