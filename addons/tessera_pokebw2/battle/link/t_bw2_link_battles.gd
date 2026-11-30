@@ -11,6 +11,12 @@ extends Node
 ## battle, a script, a menu) declines at once; a refusal or a player gone is said with the
 ## challenge's reason (`BATTLE_CHALLENGE_*`).
 ##
+## Everybody sees who is battling (a wild Pokémon, a trainer or another player): each game tells the
+## host when it starts and ends a battle (`BUSY_CHANNEL`), the host passes it on to everybody (and to
+## whoever joins later), and every game shows `badge_scene` (a Poké Ball rocking) over that player's
+## character while it battles. Each player keeps the trainers it beat in its own save, so a trainer
+## beaten by one player does not challenge that player again; the others still have it to battle.
+##
 ## One node under the tree's root follows the session wherever the player goes: every map's
 ## `TesseraNetwork` is watched (`boot` connects `SceneTree.node_added`), and when its session
 ## starts this node makes the session's `TBattleNet` (once per session) and polls it every physics
@@ -20,6 +26,17 @@ const NODE_NAME: StringName = &"TBw2LinkBattles"
 const CHOICE_BATTLE: int = 0
 const CHOICE_TEAM: int = 1
 const CHOICE_CANCEL: int = 2
+## The channel of the battling states: a player to the host `MSG_BUSY` (u8 battling), the host to
+## everybody `MSG_STATE` (u32 peer, u8 battling).
+const BUSY_CHANNEL: int = TNetSession.CHANNEL_CUSTOM_START + 9
+const MSG_BUSY: int = 1
+const MSG_STATE: int = 2
+const BADGE_NAME: StringName = &"BattleBadge"
+
+## What shows over a player who is battling, and where (from the character's feet, pixels of the
+## map: above the name tag).
+var badge_scene: PackedScene = preload("res://addons/tessera_pokebw2/battle/link/battle_badge.tscn")
+var badge_offset: Vector2 = Vector2(0.0, -56.0)
 
 ## The computer's trainer when two players team up (only the host's counts): a translation key or
 ## a name, and its team ("Species level"); a multi battle puts two of its Pokémon out at once.
@@ -33,6 +50,8 @@ var _busy: bool = false
 var _waiting_id: int = -1
 var _waiting_peer: int = 0
 var _player: TesseraPlayer = null
+var _battling: Dictionary[int, bool] = {}
+var _local_battling: bool = false
 
 
 ## Watches every `TesseraNetwork` that enters the tree, and those already in it.
@@ -93,6 +112,11 @@ func attach(node: TesseraNetwork) -> void:
 		net.partner_invited.connect(_on_partner_invited)
 		net.partner_ai_name = _foe_name()
 		net.backend_factory = func() -> TBattleBackend: return TBw2LinkEngine.new()
+		_session.register_channel(BUSY_CHANNEL, _on_busy_packet)
+		_session.player_joined.connect(_on_player_joined)
+		_session.player_left.connect(_on_player_left)
+		_battling.clear()
+		_local_battling = false
 		net.partner_ai_team = foe_team()
 	var map: TesseraMap = node.map if node.map != null else node.get_parent() as TesseraMap
 	if map != null and not map.actor_interacted.is_connected(_on_interacted):
@@ -102,6 +126,15 @@ func attach(node: TesseraNetwork) -> void:
 func _dispose() -> void:
 	if net != null:
 		net.dispose()
+	if _session != null:
+		_session.unregister_channel(BUSY_CHANNEL)
+		if _session.player_joined.is_connected(_on_player_joined):
+			_session.player_joined.disconnect(_on_player_joined)
+		if _session.player_left.is_connected(_on_player_left):
+			_session.player_left.disconnect(_on_player_left)
+	_battling.clear()
+	_local_battling = false
+	_refresh_badges()
 	net = null
 	_session = null
 
@@ -117,6 +150,92 @@ func _physics_process(_delta: float) -> void:
 		_dispose()
 		return
 	net.poll()
+	var battling: bool = TBw2WildBattle.is_running() or TBw2LinkBattle.is_running()
+	if battling != _local_battling:
+		_local_battling = battling
+		_send_battling(battling)
+	_refresh_badges()
+
+
+## Whether the player `peer` is battling, as this game knows it.
+func is_battling(peer: int) -> bool:
+	return bool(_battling.get(peer, false))
+
+
+func _send_battling(battling: bool) -> void:
+	var me: int = _session.local_peer_id()
+	if _session.is_authority():
+		_set_battling(me, battling)
+		return
+	var b: StreamPeerBuffer = StreamPeerBuffer.new()
+	b.put_u8(BUSY_CHANNEL)
+	b.put_u8(MSG_BUSY)
+	b.put_u8(1 if battling else 0)
+	_session.send_to_authority(b.data_array)
+	_battling[me] = battling
+
+
+## The host's record of a player's state, passed on to everybody else.
+func _set_battling(peer: int, battling: bool) -> void:
+	_battling[peer] = battling
+	if _session != null and _session.is_authority():
+		_session.broadcast(_state_packet(peer, battling))
+
+
+func _state_packet(peer: int, battling: bool) -> PackedByteArray:
+	var b: StreamPeerBuffer = StreamPeerBuffer.new()
+	b.put_u8(BUSY_CHANNEL)
+	b.put_u8(MSG_STATE)
+	b.put_u32(peer)
+	b.put_u8(1 if battling else 0)
+	return b.data_array
+
+
+func _on_busy_packet(from: int, packet: PackedByteArray) -> void:
+	if packet.size() < 3:
+		return
+	var b: StreamPeerBuffer = StreamPeerBuffer.new()
+	b.data_array = packet
+	b.seek(1)
+	var kind: int = b.get_u8()
+	if kind == MSG_BUSY and _session.is_authority():
+		_set_battling(from, b.get_u8() != 0)
+	elif kind == MSG_STATE and not _session.is_authority() and packet.size() >= 7:
+		var peer: int = b.get_u32()
+		_battling[peer] = b.get_u8() != 0
+
+
+## The host tells a player who just joined who is battling.
+func _on_player_joined(peer: int, _player_name: String) -> void:
+	if _session == null or not _session.is_authority():
+		return
+	for other: int in _battling.keys():
+		if _battling[other]:
+			_session.send(peer, _state_packet(other, true))
+
+
+func _on_player_left(peer: int) -> void:
+	_battling.erase(peer)
+
+
+## Puts `badge_scene` over every other player who is battling and takes it off the others.
+func _refresh_badges() -> void:
+	if network == null or not is_instance_valid(network) or _session == null:
+		return
+	for peer: int in _session.players().keys():
+		if peer == _session.local_peer_id():
+			continue
+		var node: TesseraActor = network.remote_node(peer)
+		if node == null or not is_instance_valid(node):
+			continue
+		var badge: Node = node.get_node_or_null(NodePath(String(BADGE_NAME)))
+		if is_battling(peer) and badge == null and badge_scene != null:
+			var made: Node2D = badge_scene.instantiate() as Node2D
+			made.name = BADGE_NAME
+			made.position = badge_offset
+			node.add_child(made)
+		elif not is_battling(peer) and badge != null:
+			badge.queue_free()
 
 
 ## The peer whose character is `node` on the current map, 0 when it is no player.

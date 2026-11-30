@@ -92,6 +92,13 @@ add. Walk up to another player and press the interact button:
 - A player who is busy (in a battle, a script, a message or a menu) declines at once; a refusal,
   a player who left or one already battling is said with the challenge's reason.
 
+While a player battles (a wild Pokémon, a trainer or another player) everybody sees a Poké Ball rocking
+over their character (`addons/tessera_pokebw2/battle/link/battle_badge.tscn`, a scene to restyle; its
+place is `TBw2LinkBattles.badge_offset`). Each game tells the host when it starts and ends a battle and
+the host passes it on, also to players who join later. Trainers are beaten per player: each keeps the
+trainers it beat in its own save, so a trainer that one player beat does not challenge that player again,
+while the others can still battle it. A trainer sees and walks up to the player of the game it runs on.
+
 To try it on one computer, run the template's game twice in Petalburg Woods (the truck's guide
 takes you there), one with `--host`, the other with `--join=127.0.0.1` (see "Try it on one
 computer" in `MULTIPLAYER.md`).

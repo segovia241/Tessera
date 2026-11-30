@@ -8,6 +8,7 @@ extends TTest
 func run() -> void:
 	TGameBoot.ensure()
 	_test_teams()
+	_test_badge()
 	await _test_engine_rules()
 
 
@@ -26,6 +27,19 @@ func _test_teams() -> void:
 	var foes: PackedStringArray = links.foe_team().split("]")
 	check(foes.size() == 2 and foes[0].to_lower().begins_with("poochyena") and foes[1].to_lower().begins_with("shroomish") and foes[0].contains("||9|") and foes[1].contains("||9|"),
 		"the computer's team when two players team up: the woods' Grunt (%s)" % [foes])
+	links.free()
+
+
+func _test_badge() -> void:
+	var links: TBw2LinkBattles = TBw2LinkBattles.new()
+	check(links.badge_scene != null, "the battling badge scene")
+	var badge: Node2D = links.badge_scene.instantiate() as Node2D
+	var player: AnimationPlayer = badge.get_node_or_null("AnimationPlayer") as AnimationPlayer
+	var ball: Sprite2D = badge.get_node_or_null("Ball") as Sprite2D
+	check(ball != null and ball.texture != null and ball.texture.get_size() == Vector2(16, 16), "a 16 pixel Poké Ball, at its own size")
+	check(player != null and player.autoplay == &"wobble" and player.get_animation(&"wobble").loop_mode == Animation.LOOP_LINEAR, "that rocks in a loop")
+	check(not links.is_battling(1234), "nobody is battling until the host says so")
+	badge.free()
 	links.free()
 
 
