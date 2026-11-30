@@ -102,8 +102,8 @@ while the others can still battle it. A trainer sees and walks up to the player 
 **Follow** (in the same menu) asks the other player "X wants to follow you. Will you let them?". On yes
 your character walks behind theirs by itself (`TBw2LinkFollow`, on the cell they left, through doors,
 exit mats and map edges); moving with the pad or **Stop following** ends it. While following you do not
-block the game's characters (the host makes you not solid), start no wild encounter and no trainer sees
-you. The leader's encounters become the pair's battles: wild Pokémon come two at a time, and both
+get stuck on your own game's characters (you are a ghost in your own game too while following), set off
+no event by stepping, start no wild encounter and no trainer sees you. The leader's encounters become the pair's battles: wild Pokémon come two at a time, and both
 players fight the wild Pokémon or the trainer together, each its own Pokémon, on the same battle screen
 in both games (the trainer's or the wild Pokémon's entrance, the two players throwing from behind:
 `near_trainer` the leader, the doubles layout's `near_partner` its follower). A trainer beaten this way

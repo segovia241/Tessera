@@ -61,6 +61,11 @@ const APPEARANCE_EXTENSIONS: PackedStringArray = ["png", "webp", "jpg", "jpeg", 
 @export var players_pass_through_mode: PassThrough = PassThrough.PROJECT_SETTING
 ## Host or join from the command line arguments after "--" when the map starts.
 @export var command_line: bool = true
+## Each player plays their own game: the map's characters (NPCs, trainers, items) are this game's
+## own, moved and shown by its own story, and the other players are ghosts (`TActor.ghost`) that
+## pass through everything and never get in the way of an event. Off, the host moves every
+## character and all players see the same ones (a shared world).
+@export var separate_games: bool = true
 ## While hosting with ENet, tell games on the same local network that the room is open, so their
 ## room search (`TNetLanBeacon`) lists it.
 @export var announce_on_lan: bool = true
@@ -543,6 +548,8 @@ func _prepare_session() -> void:
 	session.player_appearance = player_appearance
 	session.max_players = max_players
 	session.players_pass_through = configured_players_pass_through()
+	sync.replicate_npcs = not separate_games
+	sync.ghost_players = separate_games
 	_room_id = ""
 	_announced = false
 	_pending_failure = ""

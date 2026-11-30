@@ -43,6 +43,8 @@ static func project_players_pass_through() -> bool:
 
 
 func passes_through(actor: TActor, other: TActor) -> bool:
+	if actor.ghost or other.ghost:
+		return true
 	if other.follower and (actor.is_player or actor.follower):
 		return true
 	return players_pass_through and actor.is_player and other.is_player

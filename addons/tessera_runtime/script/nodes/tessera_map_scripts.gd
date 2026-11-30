@@ -244,9 +244,11 @@ func find_object(id: Variant, context: TScriptContext = null) -> TesseraActor:
 
 
 ## Takes a character off the map. With `set_flag`, its event flag is set so it stays away. Event
-## flags belong to each player's save, so in a multiplayer session a character taken away (an item
-## picked up) is only gone for this player: it stays in the shared world, unseen, not solid and no
-## longer talked to here, so the other players still see it and the host still lets them talk to it.
+## flags belong to each player's save. When each player plays their own game
+## (`TesseraNetwork.separate_games`) the characters are this game's own and it simply leaves. In a
+## shared world (that setting off) a character taken away (an item picked up) is only gone for this
+## player: it stays there, unseen, not solid and no longer talked to here, so the other players
+## still see it and the host still lets them talk to it.
 func remove_object(node: TesseraActor, set_flag: bool) -> void:
 	if node == null or _removed.has(node):
 		return
@@ -255,20 +257,21 @@ func remove_object(node: TesseraActor, set_flag: bool) -> void:
 		TScript.set_flag(event.event_flag, true)
 	node.visible = false
 	_removed.append(node)
-	if _online() and node.actor != null:
+	if _shared_world() and node.actor != null:
 		_ghosts[node] = node.actor.solid
 		node.actor.solid = false
 		return
 	map.unregister_actor_node(node)
 
 
-## Whether the map is in a multiplayer session (its world is shared with other players).
-func _online() -> bool:
+## Whether the map's characters are shared with other players (a multiplayer session that is not
+## `separate_games`).
+func _shared_world() -> bool:
 	if map == null:
 		return false
 	for found: Node in map.find_children("*", "TesseraNetwork", true, false):
 		var network: TesseraNetwork = found as TesseraNetwork
-		if network != null and network.is_online():
+		if network != null and network.is_online() and not network.separate_games:
 			return true
 	return false
 

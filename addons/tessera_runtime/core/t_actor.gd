@@ -16,6 +16,10 @@ var walk_area: Vector2i = Vector2i(-1, -1)
 var solid: bool = true
 var is_player: bool = false
 var follower: bool = false
+## Passes through every other actor and is passed through by them: only the map stops it. Another
+## player of a multiplayer session where each one plays their own game (`TesseraNetwork.separate_games`)
+## is a ghost, so it never gets in the way of this game's characters, events or trainers.
+var ghost: bool = false
 var swimming: bool = false
 var sliding: bool = false
 var controller: TController = null

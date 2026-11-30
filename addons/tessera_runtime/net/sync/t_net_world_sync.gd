@@ -81,6 +81,9 @@ class Room:
 
 var session: TNetSession
 var replicate_npcs: bool = true
+## The other players are ghosts (`TActor.ghost`) in every world: on the authority their steps are
+## checked against the map only, and on each game they never block its characters.
+var ghost_players: bool = false
 var spawn_search_radius: int = 8
 var map_loader: Callable
 var snapshot_timeout_ticks: int = 600
@@ -443,6 +446,7 @@ func _adopt_world(room: Room, world: TWorld) -> void:
 		var old_actor: TActor = room.players[peer]
 		var a: TActor = TActor.new(old_actor.cell if not old_actor.is_moving() else old_actor.motion_to, old_actor.facing)
 		a.is_player = true
+		a.ghost = old_actor.ghost
 		a.size = old_actor.size
 		a.swimming = old_actor.swimming
 		a.elevation = old_actor.elevation
@@ -836,6 +840,7 @@ func _spawn_remote(peer: int, cell: Vector2i, facing: int, size: Vector2i, flags
 		return
 	var a: TActor = TActor.new(cell, facing)
 	a.is_player = true
+	a.ghost = ghost_players
 	a.size = Vector2i(maxi(size.x, 1), maxi(size.y, 1))
 	_world.add_actor(a)
 	_apply_state(_world, a, flags)
@@ -909,6 +914,7 @@ func _on_enter(peer: int, packet: PackedByteArray) -> void:
 	_bump_epoch(peer)
 	actor = TActor.new(spawn, facing if TDir.is_valid(facing) else TDir.DOWN)
 	actor.is_player = true
+	actor.ghost = ghost_players
 	actor.size = size
 	actor.swimming = (flags & FLAG_SWIMMING) != 0 and room.world.grid.is_water(spawn)
 	if spawn == cell and room.world.grid.elevation_at(spawn) == TMapGrid.ELEVATION_MULTI_LEVEL:
@@ -1292,7 +1298,9 @@ func _cell_free(world: TWorld, cell: Vector2i, size: Vector2i, ignore: TActor, s
 			if f & TBehavior.F_WATER and not swimming and g.elevation_at(c) != TMapGrid.ELEVATION_MULTI_LEVEL:
 				return false
 			for other: TActor in world.occupants(c):
-				if other != ignore and other.solid and not (share_players and other.is_player):
+				if other == ignore or not other.solid or (share_players and other.is_player):
+					continue
+				if not ghost_players or other.is_player:
 					return false
 			var jumper: TActor = world.jumper_landing_at(c, -1, ignore)
 			if jumper != null and jumper.solid:

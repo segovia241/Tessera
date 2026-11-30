@@ -294,6 +294,20 @@ and those players get new snapshots. Players on different maps never block each 
 whose map id the authority cannot load is refused (see above); give the map loader every map a
 client can enter.
 
+### Separate games: other players are ghosts
+
+`TesseraNetwork.separate_games` (on by default) sets `TNetWorldSync.replicate_npcs = false` and
+`ghost_players = true` when a session is prepared. Each game then runs its own characters (NPC
+controllers are not paused, no `MSG_ACTOR_STEP`, no NPCs in snapshots, talks stay local: no
+`TTalk.set_remote`), and every other player is a ghost (`TActor.ghost`): `TWorld.passes_through`
+lets a ghost through any actor and any actor through a ghost, so on the authority a client's step
+is checked against the map and the landing rules only, and on each game the other players never
+block its characters, scripted movements or trainers (`TBw2Trainers.sees` ignores ghosts). Only
+the local player of each world is not a ghost; `_cell_free` still keeps a joining ghost off
+another player's cell but ignores the characters. The pokebw2 follow mode makes the follower a
+ghost in its own world too (`TBw2LinkFollow`). With `separate_games` off everything works as below
+(a shared world: the host moves the characters and runs every talk).
+
 ### Players passing through
 
 `TNetSession.players_pass_through` (default true) is the host's choice; `TesseraNetwork` fills it
@@ -653,6 +667,11 @@ Without a UI, the node reads the user arguments after `--` once the map is ready
 
 ## Tests
 
+- `tests/net/test_net_ghosts.gd`: ghosts pass through characters and back, characters still block
+  each other; over the loopback network with separate games each side sees the other as a ghost
+  and its own player solid, a guest walks over a cell where only the host has a character with no
+  step rejected, a character moved on the host stays where the guest's game has it, a character
+  walks into a ghost's cell, and a ghost in between hides nothing from a trainer.
 - `tests/net/test_net_lan_beacon.gd`: an announcement reaches a listener of the same game id with
   its name, players, port and address, another game's is ignored, at most one a second is sent, a
   quiet room is forgotten, a second listener on the same computer finds the room through the

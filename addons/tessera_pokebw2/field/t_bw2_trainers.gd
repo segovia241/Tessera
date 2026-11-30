@@ -155,7 +155,7 @@ static func _can_spot(data: TBw2FieldEvent, map: TesseraMap, player_actor: TActo
 
 
 ## Whether a character at `trainer` sees `cell`: straight ahead, within `sight` cells, nothing
-## blocking or standing in between.
+## blocking or standing in between (another player, a ghost, does not hide anything).
 static func sees(world: TWorld, trainer: TActor, cell: Vector2i, sight: int) -> bool:
 	var ahead: Vector2i = TDir.vector(trainer.facing)
 	var offset: Vector2i = cell - trainer.cell
@@ -164,8 +164,11 @@ static func sees(world: TWorld, trainer: TActor, cell: Vector2i, sight: int) -> 
 		return false
 	for step: int in range(1, along):
 		var between: Vector2i = trainer.cell + ahead * step
-		if world.grid.is_blocked(between) or world.actor_at(between) != null:
+		if world.grid.is_blocked(between):
 			return false
+		for other: TActor in world.occupants(between):
+			if other != trainer and not other.ghost and other.footprint_has(other.cell, between):
+				return false
 	return true
 
 

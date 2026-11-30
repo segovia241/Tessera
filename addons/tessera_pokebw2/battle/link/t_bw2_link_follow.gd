@@ -9,10 +9,12 @@ extends RefCounted
 ## exit mats, `TWorld.bump`). Moving with the pad, or **Stop following** when talking,
 ## ends it; a player leaving ends it too.
 ##
-## While following, the follower's character does not block the game's characters: the host, whose
-## world decides every step, makes it not solid (`TActor.solid`). NPCs standing in its way still stop
-## it. The follower starts no wild encounter and no trainer sees
-## it (`is_following`): the leader's battles are the pair's.
+## While following, the follower's own character is a ghost in its own game (`TActor.ghost`): its
+## characters, which stand where its own story puts them, never stop it, and it sets off no event
+## by stepping (its controller is locked). In a shared world (`TesseraNetwork.separate_games` off)
+## the host, whose world decides every step, also makes it not solid (`TActor.solid`). The follower
+## starts no wild encounter and no trainer sees it (`is_following`): the leader's battles are the
+## pair's.
 ##
 ## Messages go through the host on `CHANNEL` (`kind`, u32 other player, u8 value): ASK (the follower
 ## to the leader; value 1 when the follower is a girl), REPLY (the leader's answer: bit 0 yes, bit 1
@@ -121,6 +123,7 @@ func _follow(network: TesseraNetwork) -> void:
 		if player.player_controller != null:
 			player.player_controller.lock(self)
 	player.actor.solid = false
+	player.actor.ghost = true
 	var node: TesseraActor = network.remote_node(leader)
 	var follow: TFollow = player.actor.get_component(COMPONENT) as TFollow
 	if node != null and is_instance_valid(node) and node.actor != null and not node.actor.removed:
@@ -263,6 +266,7 @@ func _end_local() -> void:
 	if player != null and is_instance_valid(player) and player.actor != null:
 		player.actor.remove_component(COMPONENT)
 		player.actor.solid = true
+		player.actor.ghost = false
 	_unlock()
 
 

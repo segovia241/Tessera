@@ -122,7 +122,7 @@
 - [x] **M1-14 Title, new game, continue** (done: `docs/dev/TITLE.md`; `TTitleScreen`, `TTitleMenu`, the module's intro `TBw2IntroScreen`, `tests/ui/test_title.gd`, `test_title_menu.gd`) `rpg` `MUST`: title screen, Continue / New Game / Options menu, game-defined new-game script.
   - bw2: `src/ov162/title.c`, `startmenu.c`, `game_start.c`, `src/ov279/new_game.c` · Nova: `tpl/scripts/system/title_screen.gd`, `start_menu/` · deps: M1-13 · area: ui · size: S
   - test: Continue hidden without a save; New Game runs the project's start script.
-- [ ] **M1-15 Events in multiplayer** `rpg` `MUST` (2026-11-29: talking over the network locks the player and is refused out of reach, `tests/net/test_net_talk.gd`; what a script changes in the world was not tested between peers): decide which state belongs to a player and which to the shared world.
+- [x] **M1-15 Events in multiplayer** `rpg` `MUST` (2026-11-30: each player plays their own game, `TesseraNetwork.separate_games`: characters, events, items and trainers are each game's own and the other players are ghosts, `TActor.ghost`, checked against the map only by the host; `tests/net/test_net_ghosts.gd`. The shared world stays as an option): decide which state belongs to a player and which to the shared world.
   - Story flags are per player, world objects can be per world.
   - The host locks an NPC while someone talks to it.
   - NPC script movement is driven by the host (scripted turns are already replicated).

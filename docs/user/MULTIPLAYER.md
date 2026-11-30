@@ -30,6 +30,7 @@ map scene. Its settings in the inspector:
 | **Shared Maps** | If your game has several maps, list the other map scenes here (on every map's Network node) so players can be on different maps at once. The host refuses maps that are not listed |
 | **Remote Sheet** | How other players look when they have no **Player Appearance** (or it is not in your copy of the game). Empty: the same sheet as your player |
 | **Command Line** | Allow hosting and joining from the command line (see below) |
+| **Separate Games** | Each player plays their own game and the others are ghosts in it (on by default; see "What is shared") |
 | **Announce On Lan** | While hosting with a direct connection, let games on the same Wi-Fi find the room without typing its address (on by default) |
 
 Everyone must play the same version of the game: a different game id or an older Tessera version is
@@ -151,8 +152,15 @@ the side that can open a port.
 
 ## What is shared
 
+Each player plays their own game (**Separate Games** on the Network node, on by default): the
+story, the events, the characters of the map, the items and the trainers are each player's own, as
+if they played alone, and the other players are **ghosts** there. A ghost walks through everything
+but the map and nothing walks into it: it never stands in the way of a character, a cutscene or a
+trainer, never hides you from a trainer, and you never block it. So one player can be in the
+middle of an event while the other keeps playing, each going on with their own story. What is
+shared is the players themselves:
+
 - Players' positions, steps, turns, runs, jumps and bumps.
-- Characters (NPCs) on the map: the host moves them and everybody sees the same.
 - Joining late: you see everybody where they are at that moment.
 - Different maps: players on other maps do not block you; you see them when you enter their map.
 - Changing maps: going through a warp or walking into a connected map keeps you online. The Network
@@ -162,15 +170,14 @@ the side that can open a port.
 - Far away players: tested with about 300 ms and 500 ms of round trip and lost packets. You always
   walk without delay on your screen; you see the others about a third of a second late, and nobody is
   pulled back.
-- Talking to characters: the host stops the character a player talks to and turns it toward that
-  player for everybody (see "Talking to characters" in `MAPS_AND_COLLISION.md`). The dialogue
-  itself is shown only to the player who talks.
+- Characters (NPCs), events, items and trainers are each player's own: a character in your game is
+  where your story puts it, and the other player may be seen walking through it.
 
-- Items on the map and anything a script takes away (`removeobject`): each player's own. A player who
-  picks up an item ball only removes it from its own game; it stays, unseen and not solid, in the
-  shared world, so the others still see it and can pick up theirs (event flags are in each save).
-
-Not shared yet: events and anything else your game adds. Each player's game runs those on its own.
+With **Separate Games** off, the world is shared instead: the host moves every character and
+everybody sees the same ones; talking to a character stops it and turns it toward that player for
+everybody (see "Talking to characters" in `MAPS_AND_COLLISION.md`); an item a player picks up stays,
+unseen and not solid, so the others can pick up theirs. Players then block characters and each
+other's cutscenes can meet, so use it only for games built around one world.
 
 ## Limits
 
