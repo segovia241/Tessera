@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://kwtgm7ytefo6"
-path="res://.godot/imported/front.png-dfb9c9a3501deec4fc0337022c1e05bc.ctex"
+path="res://.godot/imported/front.png-e8c4cb40a3e7f9794f4ad2cbda20fd56.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bw2/pokemon/animated/oshawott/front.png"
-dest_files=["res://.godot/imported/front.png-dfb9c9a3501deec4fc0337022c1e05bc.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/pokemon/animated/oshawott/front.png"
+dest_files=["res://.godot/imported/front.png-e8c4cb40a3e7f9794f4ad2cbda20fd56.ctex"]
 
 [params]
 

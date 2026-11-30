@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dxlbyl3t10n6h"
-path="res://.godot/imported/back.png-db6b0566d578fc6a3d17824f3c2b219d.ctex"
+path="res://.godot/imported/back.png-79becd46155c60c2263fd2f2730b10e8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bw2/pokemon/animated/nincada/back.png"
-dest_files=["res://.godot/imported/back.png-db6b0566d578fc6a3d17824f3c2b219d.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/pokemon/animated/nincada/back.png"
+dest_files=["res://.godot/imported/back.png-79becd46155c60c2263fd2f2730b10e8.ctex"]
 
 [params]
 

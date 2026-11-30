@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bo8b8l7eddblf"
-path="res://.godot/imported/slakoth.png-d5ab97befda78627063ca1334841b4d2.ctex"
+path="res://.godot/imported/slakoth.png-deb78284990279eb7eb20004b86c3d6e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bw2/pokemon/footprints/slakoth.png"
-dest_files=["res://.godot/imported/slakoth.png-d5ab97befda78627063ca1334841b4d2.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/pokemon/footprints/slakoth.png"
+dest_files=["res://.godot/imported/slakoth.png-deb78284990279eb7eb20004b86c3d6e.ctex"]
 
 [params]
 

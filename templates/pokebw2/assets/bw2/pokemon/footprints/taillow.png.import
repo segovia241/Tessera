@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cvuu0i44dius0"
-path="res://.godot/imported/taillow.png-d6a98bb29b8f83c6cd9e68d25ce07bb2.ctex"
+path="res://.godot/imported/taillow.png-468496c3ea82b8039e2d136a4ed91b62.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bw2/pokemon/footprints/taillow.png"
-dest_files=["res://.godot/imported/taillow.png-d6a98bb29b8f83c6cd9e68d25ce07bb2.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/pokemon/footprints/taillow.png"
+dest_files=["res://.godot/imported/taillow.png-468496c3ea82b8039e2d136a4ed91b62.ctex"]
 
 [params]
 

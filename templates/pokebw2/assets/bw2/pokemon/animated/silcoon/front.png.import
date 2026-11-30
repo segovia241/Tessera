@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dbdpntpwjbk3p"
-path="res://.godot/imported/front.png-2ca286c00b2a9ef1d802a9cf265d6d1f.ctex"
+path="res://.godot/imported/front.png-af7ad409e27764121e302abb77327310.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bw2/pokemon/animated/silcoon/front.png"
-dest_files=["res://.godot/imported/front.png-2ca286c00b2a9ef1d802a9cf265d6d1f.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/pokemon/animated/silcoon/front.png"
+dest_files=["res://.godot/imported/front.png-af7ad409e27764121e302abb77327310.ctex"]
 
 [params]
 

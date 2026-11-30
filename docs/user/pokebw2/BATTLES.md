@@ -72,6 +72,34 @@ battles.challenge(other_player_id, TBattleBackend.SINGLES, my_team)
   choose, loses. If the host leaves, every battle ends. `client.end_reason` says why.
 - `spectate(player_id)` watches the battle a player is in, without anyone's secrets.
 
+## Battles between players on the field
+
+In a multiplayer session (see `MULTIPLAYER.md`) the Pokémon module wires `TBattleNet` to the field
+by itself (`addons/tessera_pokebw2/battle/link/`): every map with a **Network** node works, nothing to
+add. Walk up to another player and press the interact button:
+
+- A menu asks **Battle**, **Team up** or **Cancel**.
+- **Battle**: the other player is asked "X wants to battle you! Will you accept?". On yes both games
+  open the battle screen, a singles battle with each party; the host's game runs it.
+- **Team up**: the other player is asked "X wants to team up against Y!". On yes both fight together
+  against the computer (a multi battle: each brings the first three Pokémon that can fight and plays
+  its own). The computer's trainer is the host's `TBw2LinkBattles.partner_foe_name` (a translation key
+  or a name) and `partner_foe_party` ("Species level"); the template's test woods use the Team Aqua
+  Grunt with a Poochyena and a Shroomish at level 9.
+- As in Black 2 / White 2's link battles, the party is not changed: no experience, no money, HP and
+  PP as before. The rules are B2W2's: no team preview, no Terastallization, no Dynamax
+  (`TBw2LinkEngine`).
+- A player who is busy (in a battle, a script, a message or a menu) declines at once; a refusal,
+  a player who left or one already battling is said with the challenge's reason.
+
+To try it on one computer, run the template's game twice in Petalburg Woods (the truck's guide
+takes you there), one with `--host`, the other with `--join=127.0.0.1` (see "Try it on one
+computer" in `MULTIPLAYER.md`).
+
+Not done yet: the other player's trainer sprite at the start, B2W2's own end messages for link
+battles, doubles and triples duels (only singles from the field), and each player's look by their
+gender (the others see you with their own player sheet unless the game sets `player_appearance`).
+
 ## Replays
 
 `battle.record` keeps the setup (with its seed) and every choice in order, which is enough to play

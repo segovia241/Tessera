@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cdjaxm1s6b64s"
-path="res://.godot/imported/front.png-f9f05738f03a6d8cfb142448b3f78b81.ctex"
+path="res://.godot/imported/front.png-d295d88f33a5305785323a0abeaf1271.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bw2/pokemon/animated/wurmple/front.png"
-dest_files=["res://.godot/imported/front.png-f9f05738f03a6d8cfb142448b3f78b81.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/pokemon/animated/wurmple/front.png"
+dest_files=["res://.godot/imported/front.png-d295d88f33a5305785323a0abeaf1271.ctex"]
 
 [params]
 

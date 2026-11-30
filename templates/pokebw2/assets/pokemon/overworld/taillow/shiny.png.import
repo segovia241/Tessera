@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://barn15sfpmfkc"
-path="res://.godot/imported/shiny.png-cb9fc9850c84ad7549a97d88cc5bc23c.ctex"
+path="res://.godot/imported/shiny.png-ddca3b1664402beabf4a739972b39388.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/pokemon/overworld/taillow/shiny.png"
-dest_files=["res://.godot/imported/shiny.png-cb9fc9850c84ad7549a97d88cc5bc23c.ctex"]
+source_file="res://templates/pokebw2/assets/pokemon/overworld/taillow/shiny.png"
+dest_files=["res://.godot/imported/shiny.png-ddca3b1664402beabf4a739972b39388.ctex"]
 
 [params]
 

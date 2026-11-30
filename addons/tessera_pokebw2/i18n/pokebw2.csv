@@ -785,3 +785,12 @@ WOODS_GRUNT_DEFEAT,You're kidding me! You're tough!,¡No puede ser! ¡Qué fuert
 WOODS_LYLE_NAME,Bug Catcher Lyle,Cazabichos Lyle
 WOODS_JAMES_NAME,Bug Catcher James,Cazabichos James
 WOODS_GRUNT_NAME,Team Aqua Grunt,Soldado Aqua
+LINK_ASK_CHALLENGE,Do you want to battle {name}?,¿Quieres combatir contra {name}?
+LINK_CHALLENGED,{name} wants to battle you!\nWill you accept?,¡{name} quiere combatir contigo!\n¿Aceptas?
+LINK_WAITING,Waiting for {name}…,Esperando a {name}…
+LINK_NO_POKEMON,You have no Pokémon able to battle.,No tienes Pokémon que puedan combatir.
+LINK_ASK_WHAT,What do you want to do with {name}?,¿Qué quieres hacer con {name}?
+LINK_CHOICE_BATTLE,Battle,Combatir
+LINK_CHOICE_TEAM,Team up,Formar equipo
+LINK_CHOICE_CANCEL,Cancel,Salir
+LINK_PARTNER_INVITED,{name} wants to team up against {foe}!\nWill you accept?,¡{name} quiere formar equipo contigo contra {foe}!\n¿Aceptas?

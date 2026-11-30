@@ -2,6 +2,13 @@
 
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
+uid="uid://ve6hb38v1dlm"
+path="res://.godot/imported/d_01.ogg-0227c726f0b75e9ca2b674634ecd9a3e.oggvorbisstr"
+
+[deps]
+
+source_file="res://templates/pokebw2/assets/audio/music/d_01.ogg"
+dest_files=["res://.godot/imported/d_01.ogg-0227c726f0b75e9ca2b674634ecd9a3e.oggvorbisstr"]
 
 [params]
 

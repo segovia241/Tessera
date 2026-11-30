@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://r8tim86osaqx"
-path="res://.godot/imported/back.png-79e3ff9c69664498306b9f6361d0c036.ctex"
+path="res://.godot/imported/back.png-b458428b5e8d9b9ae6e8812c18f51268.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bw2/pokemon/animated/poochyena/back.png"
-dest_files=["res://.godot/imported/back.png-79e3ff9c69664498306b9f6361d0c036.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/pokemon/animated/poochyena/back.png"
+dest_files=["res://.godot/imported/back.png-b458428b5e8d9b9ae6e8812c18f51268.ctex"]
 
 [params]
 

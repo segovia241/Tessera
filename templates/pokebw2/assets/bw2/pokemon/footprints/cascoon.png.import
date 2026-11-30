@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://br6iamh0ibrio"
-path="res://.godot/imported/cascoon.png-35102462f521ee253ddc577a7fd09198.ctex"
+path="res://.godot/imported/cascoon.png-441d6fd07953b3b31b0d0f6493f5a057.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bw2/pokemon/footprints/cascoon.png"
-dest_files=["res://.godot/imported/cascoon.png-35102462f521ee253ddc577a7fd09198.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/pokemon/footprints/cascoon.png"
+dest_files=["res://.godot/imported/cascoon.png-441d6fd07953b3b31b0d0f6493f5a057.ctex"]
 
 [params]
 

@@ -1,0 +1,280 @@
+class_name TBw2LinkBattles
+extends Node
+## Battles between the players of a multiplayer session, started on the field. Talking to another
+## player asks what to do with them: **Battle** sends a challenge (`TBattleNet.challenge`, a singles
+## battle with the party) and waits; that player is asked "X wants to battle! Will you accept?".
+## **Team up** invites them to fight together against the computer (`TBattleNet.invite_partner`, a
+## multi battle: each plays its own Pokémon, one each on the field) and that player is asked "X wants
+## to team up against Y!". On yes both games open the battle (`TBw2LinkBattle`), the host running it.
+## The computer's side is the host's `partner_foe_name` and `partner_foe_party` (the test woods'
+## Team Aqua Grunt). A player who is busy (in a
+## battle, a script, a menu) declines at once; a refusal or a player gone is said with the
+## challenge's reason (`BATTLE_CHALLENGE_*`).
+##
+## One node under the tree's root follows the session wherever the player goes: every map's
+## `TesseraNetwork` is watched (`boot` connects `SceneTree.node_added`), and when its session
+## starts this node makes the session's `TBattleNet` (once per session) and polls it every physics
+## tick, after the network node (`process_physics_priority` -1) has polled the session.
+
+const NODE_NAME: StringName = &"TBw2LinkBattles"
+const CHOICE_BATTLE: int = 0
+const CHOICE_TEAM: int = 1
+const CHOICE_CANCEL: int = 2
+
+## The computer's trainer when two players team up (only the host's counts): a translation key or
+## a name, and its team ("Species level"); a multi battle puts two of its Pokémon out at once.
+var partner_foe_name: String = "WOODS_GRUNT_NAME"
+var partner_foe_party: PackedStringArray = PackedStringArray(["Poochyena 9", "Shroomish 9"])
+
+var net: TBattleNet = null
+var network: TesseraNetwork = null
+var _session: TNetSession = null
+var _busy: bool = false
+var _waiting_id: int = -1
+var _waiting_peer: int = 0
+var _player: TesseraPlayer = null
+
+
+## Watches every `TesseraNetwork` that enters the tree, and those already in it.
+static func boot() -> void:
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	if tree == null:
+		return
+	if not tree.node_added.is_connected(_on_node_added):
+		tree.node_added.connect(_on_node_added)
+	if tree.root != null:
+		for found: Node in tree.root.find_children("*", "TesseraNetwork", true, false):
+			_watch(found as TesseraNetwork)
+
+
+## The node of this run (made on first use).
+static func of(tree: SceneTree) -> TBw2LinkBattles:
+	if tree == null or tree.root == null:
+		return null
+	var found: TBw2LinkBattles = tree.root.get_node_or_null(NodePath(String(NODE_NAME))) as TBw2LinkBattles
+	if found == null:
+		found = TBw2LinkBattles.new()
+		found.name = NODE_NAME
+		tree.root.add_child.call_deferred(found)
+	return found
+
+
+static func _on_node_added(node: Node) -> void:
+	if node is TesseraNetwork:
+		_watch(node as TesseraNetwork)
+
+
+static func _watch(node: TesseraNetwork) -> void:
+	var started: Callable = _on_session_started.bind(node)
+	if not node.session_started.is_connected(started):
+		node.session_started.connect(started)
+	if node.is_inside_tree() and node.is_online():
+		_on_session_started(node)
+
+
+static func _on_session_started(node: TesseraNetwork) -> void:
+	if not is_instance_valid(node):
+		return
+	var links: TBw2LinkBattles = of(node.get_tree())
+	if links != null:
+		links.attach(node)
+
+
+## Follows `node`'s session: its battles, and talking to the players of its map.
+func attach(node: TesseraNetwork) -> void:
+	network = node
+	if node.session != _session:
+		_dispose()
+		_session = node.session
+		net = TBattleNet.new(_session)
+		net.challenged.connect(_on_challenged)
+		net.challenge_closed.connect(_on_challenge_closed)
+		net.battle_started.connect(_on_battle_started)
+		net.partner_invited.connect(_on_partner_invited)
+		net.partner_ai_name = _foe_name()
+		net.backend_factory = func() -> TBattleBackend: return TBw2LinkEngine.new()
+		net.partner_ai_team = foe_team()
+	var map: TesseraMap = node.map if node.map != null else node.get_parent() as TesseraMap
+	if map != null and not map.actor_interacted.is_connected(_on_interacted):
+		map.actor_interacted.connect(_on_interacted)
+
+
+func _dispose() -> void:
+	if net != null:
+		net.dispose()
+	net = null
+	_session = null
+
+
+func _ready() -> void:
+	process_physics_priority = 0
+
+
+func _physics_process(_delta: float) -> void:
+	if net == null:
+		return
+	if _session == null or not _session.is_active():
+		_dispose()
+		return
+	net.poll()
+
+
+## The peer whose character is `node` on the current map, 0 when it is no player.
+func peer_of(node: TesseraActor) -> int:
+	if network == null or not is_instance_valid(network) or not network.is_online():
+		return 0
+	for peer: int in network.session.players().keys():
+		if peer != network.local_peer_id() and network.remote_node(peer) == node:
+			return peer
+	return 0
+
+
+## The computer's team when two players team up, as a Showdown team.
+func foe_team() -> String:
+	var entries: PackedStringArray = PackedStringArray()
+	for entry: String in partner_foe_party:
+		var level: int = entry.get_slice(" ", entry.get_slice_count(" ") - 1).to_int()
+		var species: String = entry.substr(0, entry.rfind(" ")) if level > 0 else entry
+		var pokemon: TPokemon = TPokemon.create(species, maxi(level, 1))
+		if pokemon != null:
+			entries.append(pokemon.to_packed())
+	return "]".join(entries)
+
+
+func _foe_name() -> String:
+	return str(TranslationServer.translate(StringName(partner_foe_name)))
+
+
+## The party as a Showdown team, in party order: every Pokémon, or with `most` > 0 the first
+## `most` that can fight (a multi battle takes three from each player, `TBattleNet.partner_team_size`).
+static func team(most: int = 0) -> String:
+	var entries: PackedStringArray = PackedStringArray()
+	for member: TPokemon in TParty.current().members:
+		if most > 0 and (member.is_fainted() or entries.size() >= most):
+			continue
+		entries.append(member.to_packed())
+	return "]".join(entries)
+
+
+func _on_interacted(actor_node: TesseraActor, target_node: TesseraActor, _cell: Vector2i) -> void:
+	var player: TesseraPlayer = actor_node as TesseraPlayer
+	var peer: int = peer_of(target_node)
+	if player == null or peer == 0 or net == null or _is_busy():
+		return
+	_challenge(player, peer)
+
+
+func _challenge(player: TesseraPlayer, peer: int) -> void:
+	_hold(player)
+	var who: String = network.player_display_name(peer)
+	var choices: PackedStringArray = PackedStringArray(["LINK_CHOICE_BATTLE", "LINK_CHOICE_TEAM", "LINK_CHOICE_CANCEL"])
+	var picked: int = await TMessage.choose(get_tree(), _text(&"LINK_ASK_WHAT", who), choices, CHOICE_BATTLE, CHOICE_CANCEL)
+	if picked == CHOICE_CANCEL or net == null:
+		_release()
+		return
+	if TParty.current().first_able() < 0:
+		await TMessage.show(get_tree(), _text(&"LINK_NO_POKEMON", who))
+		_release()
+		return
+	_waiting_peer = peer
+	if picked == CHOICE_TEAM:
+		_waiting_id = net.invite_partner(peer, team(net.partner_team_size))
+	else:
+		_waiting_id = net.challenge(peer, TBattleBackend.SINGLES, team())
+	TMessage.open(get_tree(), _text(&"LINK_WAITING", who))
+
+
+func _on_challenged(challenger: int, challenge_id: int, _format: String) -> void:
+	var player: TesseraPlayer = _local_player()
+	if player == null or _is_busy() or TParty.current().first_able() < 0:
+		net.decline(challenger, challenge_id)
+		return
+	_hold(player)
+	var who: String = network.player_display_name(challenger)
+	var yes: bool = await TMessage.ask(get_tree(), _text(&"LINK_CHALLENGED", who))
+	if net == null:
+		_release()
+		return
+	if yes:
+		net.accept(challenger, challenge_id, team())
+		TMessage.open(get_tree(), _text(&"LINK_WAITING", who))
+	else:
+		net.decline(challenger, challenge_id)
+		_release()
+
+
+func _on_partner_invited(inviter: int, invite_id: int) -> void:
+	var player: TesseraPlayer = _local_player()
+	if player == null or _is_busy() or TParty.current().first_able() < 0:
+		net.decline_partner(inviter, invite_id)
+		return
+	_hold(player)
+	var who: String = network.player_display_name(inviter)
+	var text: String = str(TranslationServer.translate(&"LINK_PARTNER_INVITED")).format({"name": who, "foe": _foe_name()})
+	var yes: bool = await TMessage.ask(get_tree(), text)
+	if net == null:
+		_release()
+		return
+	if yes:
+		net.accept_partner(inviter, invite_id, team(net.partner_team_size))
+		TMessage.open(get_tree(), _text(&"LINK_WAITING", who))
+	else:
+		net.decline_partner(inviter, invite_id)
+		_release()
+
+
+func _on_challenge_closed(_peer: int, challenge_id: int, reason: String) -> void:
+	if challenge_id != _waiting_id and _waiting_id >= 0:
+		return
+	var waited: bool = _waiting_id >= 0
+	_waiting_id = -1
+	_waiting_peer = 0
+	if not waited and not _busy:
+		return
+	TMessage.close()
+	await TMessage.show(get_tree(), str(TranslationServer.translate(StringName(reason))))
+	_release()
+
+
+func _on_battle_started(battle_client: TBattleNetClient) -> void:
+	_waiting_id = -1
+	_waiting_peer = 0
+	TMessage.close()
+	var map: TesseraMap = network.map if network != null and is_instance_valid(network) else null
+	var battle: TBw2LinkBattle = TBw2LinkBattle.start(map, battle_client)
+	if battle == null:
+		net.send_forfeit(battle_client)
+		_release()
+		return
+	battle.finished.connect(func(_winner: String) -> void: _release(), CONNECT_ONE_SHOT)
+
+
+func _is_busy() -> bool:
+	if _busy or TBw2LinkBattle.is_running() or TBw2WildBattle.is_running() or TBw2Encounters.is_busy() or TMessage.is_open():
+		return true
+	var map: TesseraMap = network.map if network != null and is_instance_valid(network) else null
+	var scripts: TesseraMapScripts = TesseraMapScripts.of(map) if map != null else null
+	return scripts != null and scripts.is_running()
+
+
+func _local_player() -> TesseraPlayer:
+	var map: TesseraMap = network.map if network != null and is_instance_valid(network) else null
+	return TBw2Encounters.local_player(map) if map != null else null
+
+
+func _hold(player: TesseraPlayer) -> void:
+	_busy = true
+	_player = player
+	if player != null and player.player_controller != null:
+		player.player_controller.lock(self)
+
+
+func _release() -> void:
+	_busy = false
+	if _player != null and is_instance_valid(_player) and _player.player_controller != null:
+		_player.player_controller.unlock(self)
+	_player = null
+
+
+func _text(key: StringName, who: String) -> String:
+	return str(TranslationServer.translate(key)).format({"name": who})

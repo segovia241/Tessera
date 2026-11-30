@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://clxmtrtrk02fv"
-path="res://.godot/imported/cuttable_tree.png-204f643be2ed26b352e7cb95e18722f6.ctex"
+path="res://.godot/imported/cuttable_tree.png-53b26bdd4ecc633c703ca1687400fb5e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/emerald/objects/cuttable_tree.png"
-dest_files=["res://.godot/imported/cuttable_tree.png-204f643be2ed26b352e7cb95e18722f6.ctex"]
+source_file="res://templates/pokebw2/assets/emerald/objects/cuttable_tree.png"
+dest_files=["res://.godot/imported/cuttable_tree.png-53b26bdd4ecc633c703ca1687400fb5e.ctex"]
 
 [params]
 

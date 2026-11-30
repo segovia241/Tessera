@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dkmacym0hxfac"
-path="res://.godot/imported/front.png-d50495091601a22c2f65a60b2778ea92.ctex"
+path="res://.godot/imported/front.png-da1f4c10377799201869a31c83a081f5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bw2/pokemon/animated/shroomish/front.png"
-dest_files=["res://.godot/imported/front.png-d50495091601a22c2f65a60b2778ea92.ctex"]
+source_file="res://templates/pokebw2/assets/bw2/pokemon/animated/shroomish/front.png"
+dest_files=["res://.godot/imported/front.png-da1f4c10377799201869a31c83a081f5.ctex"]
 
 [params]
 
