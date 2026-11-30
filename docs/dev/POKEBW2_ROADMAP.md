@@ -45,84 +45,84 @@
 
 ## M0 Foundations
 
-- [ ] **M0-01 pokebw2 module skeleton** `bw2` `MUST`: create the module folders, export presets and an empty app module.
+- [ ] **M0-01 pokebw2 module skeleton** `bw2` `MUST` (2026-11-29: folders `addons/tessera_pokebw2`, `app/modules/pokebw2`, `templates/pokebw2` and `tests/app/test_modules_isolation.gd` exist; the two app export presets do not, `export_presets.cfg` has only Android): create the module folders, export presets and an empty app module.
   - bw2: none · Nova: `scripts/nova_project_manager.gd`, `_templates/` (template archive) · deps: none · area: app, data/tools · size: S
   - test: `tests/app/test_modules_isolation.gd` (planned in MODULES.md) scans `rpg` sources for `pokebw2` references; both exports (`Tessera RPG`, `Tessera RPG + pokebw2`) build; deleting the module folders leaves `rpg` tests green.
-- [ ] **M0-02 Game state store** `rpg` `MUST` (flags, vars, map flags done in `TGameState`; script-local work waits for the script VM): flags, saved vars, per-script temporary work and per-map temporary flags.
+- [x] **M0-02 Game state store** (done: flags, vars and map flags in `TGameState`; script-local `VAR_0x8000`-`VAR_0x8015`, `VAR_RESULT`, `FLAG_TEMP_*`/`VAR_TEMP_*` in `TScript`) `rpg` `MUST`: flags, saved vars, per-script temporary work and per-map temporary flags.
   - bw2: `src/system/event_work.c`, `include/save/event_work.h`; work IDs `0x4000+` saved, `0x8000+` script-local (`docs/scripts.md`); `generated/flags.txt`, `generated/vars.txt` · Nova: `addons/nova_rpg/game/game_flags.gd`, `player_data.gd` · deps: none · area: core · size: S
   - test: set/get/clear; names map to ids; temporary flags reset on map load; serialize roundtrip.
-- [ ] **M0-03 Data registry and record formats** `rpg` (+`bw2` schemas) `MUST`: typed Godot `Resource` classes with stable string ids (`&"potion"`), a registry keyed by id, and loaders for JSON and CSV.
+- [ ] **M0-03 Data registry and record formats** `rpg` (+`bw2` schemas) `MUST` (2026-11-29: registries per system only: `TItems`, Showdown's `BattleDex`, `TBw2SpeciesData`; no shared registry with JSON/CSV loaders and schema validation): typed Godot `Resource` classes with stable string ids (`&"potion"`), a registry keyed by id, and loaders for JSON and CSV.
   - bw2: record shapes in `res/moves/move.schema.json`, `res/items/item.schema.json`, `res/pokemon/species.schema.json`, `res/trainers/...`, `res/field/encounters/encounters.schema.json`, `res/field/zones/zone.schema.json`, `res/field/events/events.schema.json` (read schemas only) · Nova: `addons/nova_battle/data/battle_dex*.gd`, `battle_dex_schema.gd` · deps: none · area: core, data/tools · size: M
   - test: JSON schema validation per record type; unknown fields warn; ids are stable across reorder; data loads lazily (see X-03).
-- [ ] **M0-04 Deterministic RNG library** `rpg` `MUST`: `TRandom` streams with BW2's two generators.
+- [ ] **M0-04 Deterministic RNG library** `rpg` `MUST` (2026-11-29: the NitroSDK LCG exists only inside `TBw2EncounterRandom`; battles use Showdown's `BattlePRNG`; no shared `TRandom`, no Mersenne Twister): `TRandom` streams with BW2's two generators.
   - The NitroSDK LCG: `x = x*0x5D588B656C078965 + 0x269EC3` (64-bit); output `x>>32`, or `((x>>32)*max)>>32`.
   - The Mersenne Twister.
   - bw2: `lib/nitro/include/nitro/math.h` (`MATH_InitRand32`, `MATH_Rand32`), `src/system/gfl_use.c` (`GFL_RandomLC`, `GFL_RandomLCAlt`, `GFL_RandomInit`, `GFL_RandomMT`), `include/gfl/random.h` (`GFL_RandomMTRange`) · Nova: `addons/nova_battle/sim/battle_prng.gd` (Showdown "gen5" LCG), `addons/nova_rpg/rpg_random.gd` (emerald LCG) · deps: none · area: core · size: S
   - test: golden sequences for given seeds (computed from the header formulas); 64-bit wraparound correct in GDScript ints; no allocation per call.
-- [ ] **M0-05 Fidelity test harness** `bw2` `MUST`: `tests/pokebw2/` with numeric golden vectors.
+- [ ] **M0-05 Fidelity test harness** `bw2` `MUST` (2026-11-29: seeded vectors only for encounters, `tests/pokebw2/test_wild_encounters.gd`; no golden-vector harness or clang generator): `tests/pokebw2/` with numeric golden vectors.
   - Inputs are synthetic (no game data).
   - A dev-only generator compiles pure decomp functions with host clang (e.g. `src/ov167/btl_calc.c` `CalcBaseDamage`, `GetBoostFromStatStage`, `BtlCalc_ApplyAccuracyStage`) and writes vectors.
   - bw2: `src/ov167/btl_calc.c`, `src/system/poke_tool.c` · Nova: `tests/` (compares against Showdown) · deps: M0-04 · area: test, data/tools · size: M
   - test: harness runs headless via `tests/run.sh`; vectors are plain numbers; the generator lives outside the shipped tree (see Q10).
-- [ ] **M0-06 Extension registries `rpg` needs for modules** `rpg` `MUST`: registries for script commands, start-menu entries, save sections, field-event providers (encounters, trainer sight), map-property keys and battle-start hooks.
+- [x] **M0-06 Extension registries `rpg` needs for modules** (done: `TScript.register`/`register_stub`, `TStartMenu.register`, `TSave.register_section`, `TTitleMenu.register`, `TGameScreens.register`, `TBehavior.register`, `TDebugMenu.register`, `TItemUse.register`; map properties extended by `TBw2MapProperties`; field events by `TBw2FieldEvents`) `rpg` `MUST`: registries for script commands, start-menu entries, save sections, field-event providers (encounters, trainer sight), map-property keys and battle-start hooks.
   - bw2: `src/ov036/fieldmap_event.c` (`FieldEventProvider_Grid`); script plugins (`docs/scripts.md`, `SCRIPT_PLUGIN_TABLE` in ov012) · Nova: `NovaScript.register_screen` · deps: none · area: core, nodes · size: M
   - test: a fixture module registers one of each; `rpg` code never names `pokebw2`; documented in ARCHITECTURE.md.
 
 ## M1 Walk between maps and talk
 
-- [ ] **M1-01 Map registry and map changes** `rpg` `MUST`: load and unload map scenes while keeping player state, spawn at an entry, fade out and in, and lock input during the change.
+- [x] **M1-01 Map registry and map changes** (done: `TMapTravel`; `tests/core/test_map_travel.gd`, `tests/net/test_net_map_change.gd`) `rpg` `MUST`: load and unload map scenes while keeping player state, spawn at an entry, fade out and in, and lock input during the change.
   - bw2: `src/ov035/event_mapchange.c` (`EventMapChange_CreateGrid`, `EventMapChangeCore_Create`), `src/ov036/field_transition.c`, `src/ov036/field_fade.c` · Nova: `addons/nova_rpg/rpg_map_travel.gd` · deps: M0-02 · area: nodes, core · size: M
   - test: change map keeps party/flags; arrival cell and facing exact; no leaked nodes after 100 changes; works with `TesseraNetwork` rooms (existing `tessera_entry`, `shared_maps`).
-- [ ] **M1-02 Warps and doors** `rpg` `MUST`: a warp event names a destination map and warp index.
+- [ ] **M1-02 Warps and doors** `rpg` `MUST` (2026-11-29: doors, stairs and arrow warps work, `TWarp`, `TMapWarps`, `TesseraWarp`, `tests/core/test_stair_warps.gd`, `test_arrow_warps.gd`; fades use pokeemerald's timing, not `event_entrance_effect.c`): a warp event names a destination map and warp index.
   - Kinds: door (open animation, step in, fade), step-on (stairs, mats, holes), and exit-by-direction.
   - bw2: zone `warps` (`docs/data.md` "Zone events", 20 bytes each), `EventMapChangeWarp_CreateFromEntity`, `src/ov036/event_entrance_effect.c`, `src/ov012/building_enter_effect.c`, `src/ov036/entrance_camera.c` · Nova: `addons/nova_rpg/rpg_warp.gd`, `tests/test_warps3d_bw2.gd` · deps: M1-01, M1-04 · area: nodes, core · size: M
   - test: every warp round-trips to its pair; door sequence frame counts follow `event_entrance_effect.c`; the host validates the destination (allow-list exists).
-- [ ] **M1-03 Seamless overworld** `rpg` `MUST`: neighbouring maps stream in without a fade. The zone changes as you walk: music, place name, encounter table, weather.
+- [ ] **M1-03 Seamless overworld** `rpg` `MUST` (2026-11-29: pokeemerald-style connections stream without a fade, `TMapNeighbors`, `TMapStream`, `TMapConnection`, `tests/app/test_map_connections.gd`; place name, weather and followers follow the crossing; no BW2 map matrix or chunks): neighbouring maps stream in without a fade. The zone changes as you walk: music, place name, encounter table, weather.
   - BW2 uses one map matrix of chunks with zones inside, not emerald-style connections. Recommend a chunked world plus connections as the editor-facing form.
   - bw2: `src/ov012/map_matrix.c`, `src/ov012/zone_change.c`, `src/system/zonedata.c`, `res/field/matrices` format (`docs/data.md` "Map matrices") · Nova: `addons/nova_rpg/rpg_map_connection.gd` · deps: M1-01 · area: core, nodes, net · size: L
   - test: crossing a seam triggers exactly one zone change; collision and occupancy work across the seam; peers in adjacent zones see each other; frame time stable while streaming (X-03).
-- [ ] **M1-04 Map event data model** `rpg` `MUST`: the per-map event types.
+- [ ] **M1-04 Map event data model** `rpg` `MUST` (2026-11-29: NPCs with a spawn flag `TesseraEvent.event_flag`, coord triggers `TesseraScriptTrigger`, map scripts `TesseraMapScripts`; signs with a facing condition not found; triggers run after the warp check, not before): the per-map event types.
   - Background events (signs, with a facing condition).
   - NPC records: model, movement type, event type, spawn flag, script.
   - Triggers: coord events with a var/value condition.
   - Map scripts: on load, on enter, on frame, conditional on vars.
   - bw2: `docs/data.md` "Zone events" (bg 20 B, NPC 36 B, warp 20 B, trigger 22 B), `include/field/zone.h`, `src/ov012/eventdata_system.c`, `src/ov036/fieldmap_event.c` (`FieldEventProvider_Grid`, `CheckTriggerScrEvent`, `CheckReserveEventScriptCall`) · Nova: `addons/nova_rpg/rpg_coord_event.gd`, `object_event.gd`, `main/Tool/editor_mapas/nucleo/eventos/` · deps: M0-02, M0-06 · area: core, nodes · size: M
   - test: per-step check order matches `FieldEventProvider_Grid` (reserved script, then talk, then trigger, ...: read the function and encode it); NPCs with a set spawn flag don't spawn; map scripts run in table order.
-- [ ] **M1-05 Script VM and language** `rpg` `MUST`: a compiled script format and VM.
+- [ ] **M1-05 Script VM and language** `rpg` `MUST` (2026-11-29: Poryscript `.pks` compiler `TPksLexer`/`TPksParser`/`TPksCompiler` and the `TScript` VM with a command registry, `tests/script/test_pks_compiler.gd`, `test_script_vm.gd`; missing: resuming a script after a scene change, a per-tick instruction budget, an import plugin for `.pks`): a compiled script format and VM.
   - Several VMs at once (supervisor), a compare stack and jumps, and waits counted in 60 Hz ticks.
   - The authoring language is decided in Q3.
   - bw2: `src/system/vm.c` (`VM_Run`), `src/ov012/script_sys.c` (`EventScriptCall_Create`, `FieldScriptSupervisor_Update`, `FieldScriptSupervisor_AddVM`), `src/ov012/scrcmd_vm.c`, `scrcmd_work.c`, `script_work.c`; `docs/scripts.md` "Field scripts" (`VMStackPush`, `VMStackCmp`, `VMJumpIf`) · Nova: `addons/nova_script/` (`compiler/pks_*.gd`, `runtime/nova_script.gd`, `pks_commands.gd`, ~90 commands; `docs/SCRIPTING.md`) · deps: M0-02, M0-06 · area: core, data/tools · size: L
   - test: compiler errors carry file and line; deterministic tick counts; modules register commands (BW2 plugins from ID 1000); a script cannot run away (instruction budget per tick).
-- [ ] **M1-06 Base script commands** `rpg` `MUST`: the core command set.
+- [x] **M1-06 Base script commands** (done: `TScriptCommands`, about 86 handlers; movement `TScriptMovement`; camera `TCutsceneCamera`; the module replaces the stubs of `TScriptStubs`: `givemon`, battles, `pokemart`, `setrespawn`, `emote`, cries) `rpg` `MUST`: the core command set.
   - Flags/vars, call/goto, wait, lock/release (uses `TPlayerController.lock(owner)`), face, movement scripts (actor command lists), add/remove/show/hide object, warp, fade, music/SE/fanfare, special call.
   - bw2: `src/ov036/scrcmd_field_actor.c`, `src/ov012/scrcmd_actor_move.c`, `src/ov036/field_actor_acmd.c`, `scrcmd_fade.c`, `scrcmd_mapchange.c`, `scrcmd_sound.c`, `scrcmd_misc.c`, `scrcmd_field.c` (all ov036) · Nova: `pks_commands.gd`, `docs/SCRIPTING_REFERENCIA.md` · deps: M1-05 · area: core, nodes · size: L
   - test: movement commands use `TMotion` speeds and emit `step_started` (so they replicate); each command has a headless test.
-- [ ] **M1-07 Message box** `rpg` `MUST`: talk window with a tail toward the speaker, plus sign/info styles.
+- [ ] **M1-07 Message box** `rpg` `MUST` (2026-11-29: `TMessage` with styles, `TBw2MessageStyle`, text speed, placeholders, `tests/script/test_message_box.gd`; missing: the tail toward the speaker, auto-scroll, a sign frame of its own): talk window with a tail toward the speaker, plus sign/info styles.
   - Text speed setting, wait-for-button and scroll codes, named placeholders, A/B/touch to advance, HD and pixel modes.
   - bw2: `src/ov036/talkmsgwin.c` (`TalkMsgWinSys_Create`, `TalkMsgWin_Open`), `src/ov036/field_msgbg.c`, `src/system/printsys.c`, `src/system/text_speed.c`, `src/system/wordset.c`, `src/ov036/scrcmd_msg.c`; control codes in `docs/data.md` "Text" (`{be01}` waits and scrolls) · Nova: `addons/nova_rpg/rpg_message_box.gd`, `mensajes/estilo_mensaje_bw2.gd`, `docs/MENSAJES.md` · deps: M1-05 · area: ui · size: M
   - test: characters per tick for each text speed equal `text_speed.c`; text comes only from `game.csv` keys; fits at phone width; no per-frame allocation while printing.
-- [ ] **M1-08 Choice menus** `rpg` `MUST`: yes/no, multichoice list, number picker; B cancels where allowed.
+- [ ] **M1-08 Choice menus** `rpg` `MUST` (2026-11-29: `yesnobox`, `multichoice`, `multichoicedefault` with `TMessageChoice`; no number picker for scripts, only the shop's `TBw2QuantityScreen`): yes/no, multichoice list, number picker; B cancels where allowed.
   - bw2: `src/ov139/yesno_menu.c`, `src/ov036/scrcmd_menu.c`, `src/system/bmp_menulist.c` · Nova: `addons/nova_script/runtime/pks_choice_box.gd` · deps: M1-07 · area: ui · size: S
   - test: keyboard, pad and touch; result lands in a script var; cursor memory per menu if configured.
-- [ ] **M1-09 Signs and interactables** `rpg` `MUST`: background events read only from the allowed facing; objects with no sprite; uses the existing `counter` reach-over.
+- [ ] **M1-09 Signs and interactables** `rpg` `MUST` (2026-11-29: talking and reach through `TTalk`/`TWorld.interact`, `tests/core/test_interaction.gd`; reading a sign only from its allowed facing not found): background events read only from the allowed facing; objects with no sprite; uses the existing `counter` reach-over.
   - bw2: bg_events `direction` / `condition` fields (`docs/data.md` "Zone events") · Nova: none · deps: M1-04, M1-07 · area: core, nodes · size: S
   - test: a sign facing up cannot be read from the side; interaction reach equals `TWorld.interact`.
-- [ ] **M1-10 Cutscene camera and emotes** `rpg` `MUST`: camera detach / pan to cell / return / shake, and emote bubbles (!, ?, ...).
+- [ ] **M1-10 Cutscene camera and emotes** `rpg` `MUST` (2026-11-29: `TCutsceneCamera` takes the camera, glides to a cell, gives it back and shakes, `camerashake`; `emote` comes from the module, `TBw2WildEmote`; which bubbles exist not checked): camera detach / pan to cell / return / shake, and emote bubbles (!, ?, ...).
   - bw2: `src/ov036/scrcmd_camera.c`, `field_camera.c`, `fieldmap_tcb_camera_zoom.c`, `fldeff_emotion_bubble.c` · Nova: `addons/nova_rpg/rpg_event_camera.gd`, `rpg_field_camera.gd`, `docs/FIELD_CAMERA.md` · deps: M1-06 · area: nodes · size: M
   - test: pan duration in ticks as scripted; camera returns exactly to the player; works in HD SubViewport.
-- [ ] **M1-11 Map music and sound** `rpg` `MUST`: BGM per map (with variants), push/pop, cross-fade, fanfares that pause BGM, SE, and volume buses.
+- [ ] **M1-11 Map music and sound** `rpg` `MUST` (2026-11-29: music per map with pause, `TMapMusic`, and volume buses, `TAudio`; no BGM stack push/pop, cross-fade or fanfare that pauses the BGM): BGM per map (with variants), push/pop, cross-fade, fanfares that pause BGM, SE, and volume buses.
   - bw2: zone header `bgm` (per season possible, `zone.schema.json`), `src/system/field_sound.c`, `field_sound_system.c`, `snd_bgm_stack.c`, `bgm_info.c`, `src/ov036/scrcmd_sound.c` · Nova: `addons/nova_rpg/rpg_music.gd`, `rpg_music_track.gd` · deps: M1-01 · area: nodes · size: M
   - test: entering a zone with the same BGM does not restart it; fanfare resumes BGM at the same position.
-- [ ] **M1-12 Place-name popup** `rpg` `NICE`: banner on zone entry, interrupted by another zone change.
+- [x] **M1-12 Place-name popup** (done: `docs/dev/PLACE_NAME.md`; `TPlaceName`, `TBw2PlaceNamePopup`, `tests/ui/test_place_name.gd`, `tests/pokebw2/test_bw2_place_name.gd`) `rpg` `NICE`: banner on zone entry, interrupted by another zone change.
   - bw2: `src/ov036/field_place_name.c`, `place_name_letter.c` · Nova: `addons/nova_rpg/rpg_map_name_popup.gd`, `docs/NOMBRE_LUGAR.md` · deps: M1-03 · area: ui · size: S
   - test: shows once per zone change; translated name from the game CSV.
-- [ ] **M1-13 Save and load v1** `rpg` `MUST` (core done 2026-11-25: `TSave`, sections, backup, migration, kept module data, Continue location; save/continue screens remain): one or more slots; sections registered by systems (M0-06); flags/vars, map, cell, facing, playtime; "Continue".
+- [x] **M1-13 Save and load v1** (done: `TSave`, sections, backup, migration, kept module data, Continue location; save screen `TSaveScreen` with `TSavePreviews`, `tests/ui/test_save_screen.gd`; saving on app pause is not BW2 and not done) `rpg` `MUST`: one or more slots; sections registered by systems (M0-06); flags/vars, map, cell, facing, playtime; "Continue".
   - bw2: `src/system/save_control.c` (`SaveControl_StartSave`, `SaveControl_ContinueSave`), `save_table.c`, `src/ov012/event_save.c`, `src/ov087/report.c`, `src/system/playtime.c` · Nova: `tpl/scripts/system/game_state.gd`, `tpl/scripts/ui/save/save_screen.gd` · deps: M0-02, X-01 · area: core, ui · size: M
   - test: roundtrip; loading an older version fixture migrates; a truncated file falls back to the backup; save on mobile app pause.
-- [ ] **M1-14 Title, new game, continue** `rpg` `MUST`: title screen, Continue / New Game / Options menu, game-defined new-game script.
+- [x] **M1-14 Title, new game, continue** (done: `docs/dev/TITLE.md`; `TTitleScreen`, `TTitleMenu`, the module's intro `TBw2IntroScreen`, `tests/ui/test_title.gd`, `test_title_menu.gd`) `rpg` `MUST`: title screen, Continue / New Game / Options menu, game-defined new-game script.
   - bw2: `src/ov162/title.c`, `startmenu.c`, `game_start.c`, `src/ov279/new_game.c` · Nova: `tpl/scripts/system/title_screen.gd`, `start_menu/` · deps: M1-13 · area: ui · size: S
   - test: Continue hidden without a save; New Game runs the project's start script.
-- [ ] **M1-15 Events in multiplayer** `rpg` `MUST`: decide which state belongs to a player and which to the shared world.
+- [ ] **M1-15 Events in multiplayer** `rpg` `MUST` (2026-11-29: talking over the network locks the player and is refused out of reach, `tests/net/test_net_talk.gd`; what a script changes in the world was not tested between peers): decide which state belongs to a player and which to the shared world.
   - Story flags are per player, world objects can be per world.
   - The host locks an NPC while someone talks to it.
   - NPC script movement is driven by the host (scripted turns are already replicated).
@@ -132,39 +132,39 @@
 
 ## M2 Catch and fight
 
-- [ ] **M2-01 Species data** `bw2` `MUST`: base stats, types, abilities (two plus hidden), gender ratio, growth rate, EV yield, catch rate, base exp, egg groups, forms, level-up learnset, TM/tutor compatibility, evolutions, egg moves.
+- [ ] **M2-01 Species data** `bw2` `MUST` (2026-11-29: species come from Showdown's gen 9 dex, `BattleDex`/`BattleSpecies`, plus `TBw2SpeciesData`; no BW2 personal records, schema or importer; forms use the base species' catch rate and experience): base stats, types, abilities (two plus hidden), gender ratio, growth rate, EV yield, catch rate, base exp, egg groups, forms, level-up learnset, TM/tutor compatibility, evolutions, egg moves.
   - bw2: `src/system/poke_personal.c` (`PML_PersonalGetParam`, `PML_PersonalFetchBW2`, `PML_LearnsetLvUpLoad`), `res/pokemon/species.schema.json` (0x4C record + 4 archives) · Nova: `addons/nova_battle/data/battle_species.gd`, `battle_dex.gd` · deps: M0-03 · area: data/tools, core · size: M
   - test: schema validates; importer round-trips a synthetic species; forms resolve like `PML_PersonalGetDatID`.
-- [ ] **M2-02 Pokémon instance** `bw2` `MUST`: box and party forms.
+- [x] **M2-02 Pokémon instance** (done: `docs/dev/pokebw2/PARTY.md`; `TPokemon`; the golden vectors for shiny, gender and nature were not found) `bw2` `MUST`: box and party forms.
   - PID, trainer IDs, IVs, EVs, nature, ability slot (and hidden), gender, shiny, friendship, moves/PP/PP-ups, held item, status, met data, ball, nickname flag, egg flag.
   - bw2: `src/system/poke_tool.c` (`PML_CreatePkm`, `PokeParty_CreatePkm`, `PML_UtilPIDIsRare`, `getGenderValue`, `getPkmAbilSlotNumber`, `PML_UtilPkmSetDefaultMoves`), `src/system/pml_met_data.c`, `poke_friendship.c` · Nova: `addons/nova_rpg/game/party_pokemon.gd` · deps: M2-01, M0-04 · area: core · size: L
   - test: golden vectors for shiny, gender and nature from given PIDs/IDs; default moves equal the last four level-up moves ≤ level.
-- [ ] **M2-03 Stats and growth** `bw2` `MUST`: stat formula, nature ×1.1/×0.9, six exp groups, level from exp.
+- [x] **M2-03 Stats and growth** (done: `TPokemonGrowth`, `party/data/growth_rates.json`; the 1..100 vectors were not found) `bw2` `MUST`: stat formula, nature ×1.1/×0.9, six exp groups, level from exp.
   - bw2: `src/system/poke_tool.c` (`PokeParty_RecalcStatsCore`, `isStatAdjustedForNature`, `getExpForPkm`) · Nova: `game/growth_rate.gd`, `exp_rules.gd` · deps: M2-02 · area: core · size: S
   - test: golden vectors over levels 1..100 and all natures (formula compiled from decomp).
-- [ ] **M2-04 Moves and type chart** `bw2` `MUST`: move record (type, category, power, accuracy, PP, priority, target, flags, effect, inflicted condition and chance, stat changes) and an 18-type chart without Fairy (Gen 5).
+- [ ] **M2-04 Moves and type chart** `bw2` `MUST` (2026-11-29: moves and types are Showdown's gen 9, Fairy included; no Gen 5 chart and no option for it, Q2): move record (type, category, power, accuracy, PP, priority, target, flags, effect, inflicted condition and chance, stat changes) and an 18-type chart without Fairy (Gen 5).
   - bw2: `res/moves/move.schema.json` (0x24 bytes, `PML_MoveGetParamCore`), `src/system/move_tool.c`, `src/ov167/poke_type_pair.c`, `btl_calc.c` (`GetTypeEffectiveness`, `BtlCalc_GetTypePairEffectiveness`) · Nova: `addons/nova_battle/data/battle_move.gd`, `battle_type.gd` · deps: M0-03 · area: core, data/tools · size: M
   - test: chart multipliers match `GetTypeEffectivenessMultiplier` for every pair; whether there is a Fairy column is configurable (Q2).
-- [ ] **M2-05 Party container** `bw2` `MUST`: six slots, reorder, first able Pokémon, heal all.
+- [x] **M2-05 Party container** (done: `TParty`, `TPartySection`, `TPokemonBoxes`, `tests/pokebw2/party/`) `bw2` `MUST`: six slots, reorder, first able Pokémon, heal all.
   - bw2: `src/system/pokeparty.c`, `poke_recover.c` · Nova: `player_data.gd` · deps: M2-02 · area: core · size: S
   - test: unit tests; save section roundtrip.
-- [ ] **M2-06 Battle architecture** `bw2` `MUST`: battle setup record, a server that owns rules and RNG, clients per side that choose actions, adapters that carry messages. BW2's own split maps directly onto Tessera's host authority.
+- [x] **M2-06 Battle architecture** (done: `docs/dev/pokebw2/BATTLE.md`; `TBattleSession`, `TBattleClient`, `TBattleBackend`, `TBattleRequest`, `TBattleRecord`, `TBattleNet`; the backend is the Showdown port `TShowdownEngine`, not BW2's server) `bw2` `MUST`: battle setup record, a server that owns rules and RNG, clients per side that choose actions, adapters that carry messages. BW2's own split maps directly onto Tessera's host authority.
   - bw2: `src/system/btl_setup.c`, `src/ov167/btl_main.c` (seeds `BtlCalc_Init`), `btl_server.c`, `btl_client.c`, `btl_adapter.c`, `btl_server_cmd.c`, `btl_net.c` · Nova: `addons/nova_battle/sim/` (Showdown port, protocol text lines) · deps: M0-04, M2-02, M2-04 · area: core · size: L
   - test: a battle runs headless with scripted inputs; same seed + inputs gives the same command stream; the server has no UI dependency.
-- [ ] **M2-07 Battle server, singles** `bw2` `MUST`: the full turn loop.
+- [ ] **M2-07 Battle server, singles** `bw2` `MUST` (2026-11-29: the whole turn loop runs in the Showdown port, gen 9 rules, `docs/dev/pokebw2/BATTLE_PORT.md`, 524/524 battles equal to Showdown; escape is BW2's, `TBw2Escape`; BW2's own order, damage, crit and accuracy formulas from `btl_server_flow.c` are not ported): the full turn loop.
   - Action order (priority, then speed, then random tie).
   - Move execution, accuracy and evasion stages, crit stages, damage, PP, status, faint, switching, flee, end-of-turn.
   - bw2: `src/ov167/btl_server_flow.c` (`ActionOrder_Build`, `ActionOrder_Sort`, `ActionOrder_MakeKey`, `ServerEvent_CalcDamage` → `CalcBaseDamage`, `ServerControl_DamageListCore`, `ClampDamageToHP`), `btl_calc.c` (`GetBoostFromStatStage`, `BtlCalc_ApplyAccuracyStage`, `BtlCalc_RollCritical`, `TypeEffectivenessPowerMod`, `WeatherPowerMod`, `BtlCalc_RandomRange`, `BattleRandom`), `btl_pokeparam.c`, `btl_field.c` · Nova: Showdown sim (`addons/nova_battle/sim/ps/`) · deps: M2-06 · area: core · size: XL
   - test: damage, crit, accuracy and order vectors compiled from the decomp; a 200-battle seeded regression; RNG call count per turn equals BW2's where it matters (the damage roll is drawn after the crit roll; check the order in `ServerEvent_CalcDamage`).
-- [ ] **M2-08 Battle event/handler system and first effects** `bw2` `MUST`: BW2's event-driven handlers.
+- [ ] **M2-08 Battle event/handler system and first effects** `bw2` `MUST` (2026-11-29: every move, ability, item and condition has a handler through Showdown's dex, `battle/showdown/dex/`, with gen 9 rules; BW2's handlers and their registration order are not ported): BW2's event-driven handlers.
   - Moves, abilities, items, side, position and field all hook server events.
   - First pass: major status, stat stages, ~40 common move effects, ~30 common abilities.
   - bw2: `src/ov167/battle_event.c`, `handler_common.c`, `move_handlers.c`, `ability_handlers.c`, `item_handlers.c`, `btl_handler_work.c`; `src/ov169/side_handlers.c`, `pos_handlers.c`, `field_handlers.c`, `condition_effects.c` · Nova: `addons/nova_battle/effects/` · deps: M2-07 · area: core · size: L
   - test: handler priority/order equals the decomp's registration order; each implemented effect has a scripted-battle test.
-- [ ] **M2-09 Battle UI** `bw2` `MUST`: command menu (Fight/Bag/Pokémon/Run), move select with type and PP, HP and EXP bars, messages, party switch, battle bag. HD and pixel; touch-first layout (BW2 commands are on the touch screen).
+- [x] **M2-09 Battle UI** (done: `TBattleCommandMenu`, `TBattleMoveMenu`, `TBattleHpBox`, `TBattleMessageBox`, `TBattlePartyMenu`, `TBattleBagMenu`, `TBattleTargetMenu`) `bw2` `MUST`: command menu (Fight/Bag/Pokémon/Run), move select with type and PP, HP and EXP bars, messages, party switch, battle bag. HD and pixel; touch-first layout (BW2 commands are on the touch screen).
   - bw2: `src/ov168/btlv_input.c`, `btlv_gauge.c`, `src/system/hp_gauge.c`, `src/ov167/btl_string.c`, `btlv_scu.c`, `src/ov287/b_plist_*.c`, `src/ov286/b_bag_*.c` · Nova: `tpl/scripts/battle/*` (`battle_hud.gd`, `battle_databox.gd`, `battle_move_button.gd`) · deps: M2-06 · area: ui · size: L
   - test: HP bar drain speed equals `hp_gauge.c`; usable at 360 dp width; all strings are keys with `{placeholders}`.
-- [ ] **M2-10 Battle presentation, minimal** `bw2` `MUST`: backdrop, sprites, send-out, faint, hit flash, simple per-category move animation (the full animation VM is M4-19).
+- [x] **M2-10 Battle presentation, minimal** (done: `TBattleScene`, `TBattleBackdrop`, sprites, battle camera, move animations `TBw2MoveAnimation`, `docs/dev/pokebw2/MOVE_ANIMATIONS.md`, `BATTLE_CAMERA.md`) `bw2` `MUST`: backdrop, sprites, send-out, faint, hit flash, simple per-category move animation (the full animation VM is M4-19).
   - bw2: `src/ov168/btlv_effect.c`, `btlv_mcss.c`, `btlv_stage.c`, `btlv_field.c` · Nova: `addons/nova_battle/stage/` (`battle_stage.gd`, `bw2_effect_player.gd`, `battle_trainer_sprite.gd`) · deps: M2-09 · area: ui, nodes · size: L
   - test: runs at 60 fps on the mobile budget (X-03); the battle can be skipped or sped up.
 - [x] **M2-11 Wild encounter checks** (done: `docs/dev/WILD_ENCOUNTERS.md`; tall grass, dark grass, Surf, cave floors; seeded vectors against the C) `bw2` `MUST`: per-step rate climb, roll, reset on terrain change.
@@ -179,28 +179,28 @@
 - [x] **M2-13 Encounter transition** (done: `TBw2EncounterTransition`; the water ripple ported, grass and cave approximated in 2D; the battle music waits for the battle side) `bw2` `MUST` (simple fade) / `NICE` (BW2 effects): flash, wipe by terrain/trainer type, battle BGM starts at the encounter.
   - bw2: `src/ov036/enceff.c`, `enceff_data.c`; ov148–154 (`encounter_effect_*`) · Nova: `tpl/scripts/encounter/encounter_transition.gd`, `docs/ENCOUNTER.md` · deps: M2-11 · area: ui · size: M
   - test: transition length in ticks fixed; no input during transition.
-- [ ] **M2-14 Capture** `bw2` `MUST`: ball modifiers (incl. dark grass), status bonus, shake checks, critical capture, then nickname, party or box, Pokédex.
+- [ ] **M2-14 Capture** `bw2` `MUST` (2026-11-29: `TBw2Capture` follows `CheckBallCapture` and the ball, dark grass and critical capture functions in fx32, `docs/dev/pokebw2/WILD_BATTLE.md`; Pokédex registration is missing, so the Repeat Ball, critical capture and dark grass see an empty Pokédex): ball modifiers (incl. dark grass), status bonus, shake checks, critical capture, then nickname, party or box, Pokédex.
   - bw2: `src/ov167/btl_server_flow_sub.c` (`CheckBallCapture`, `GetBallCaptureMod`, `GetDarkGrassCaptureMod`, `CheckCriticalCapture`) · Nova: `addons/nova_rpg/game/capture_calc.gd` (ported from these) · deps: M2-07 · area: core, ui · size: M
   - test: shake count vectors for HP/status/ball/rate/seed combinations; fixed-point (`fx32`) rounding identical.
-- [ ] **M2-15 Exp, EVs, level up, learn moves** `bw2` `MUST`: Gen 5 level-scaled exp, Exp. Share, EV gain, level-up learnset, "forget a move?" flow.
+- [x] **M2-15 Exp, EVs, level up, learn moves** (done: `TBw2Experience` from `AddExpAndEVs`/`CalcBaseExpGain`, `TBw2LevelUpWindow`, `TBw2MoveLearning`; EV caps are Tessera's 252/510, B2W2 uses 255/510) `bw2` `MUST`: Gen 5 level-scaled exp, Exp. Share, EV gain, level-up learnset, "forget a move?" flow.
   - bw2: `src/ov167/btl_server_flow_sub.c` (`AddExpAndEVs`, `ScaleExpGainedByLevel`, `AddEVs`), `btl_calc.c` (`CalcBaseExpGain`) · Nova: `game/exp_rules.gd`, `tpl/scripts/system/aprender_movimiento.gd`, `docs/EXPERIENCE.md` · deps: M2-03, M2-07 · area: core, ui · size: M
   - test: exp vectors across level differences; EV cap rules; evolution check queued after battle (M3-13).
-- [ ] **M2-16 Field party screen** `bw2` `MUST`: list with HP/status, reorder, held items, open summary (M3-11).
+- [x] **M2-16 Field party screen** (done: `docs/dev/pokebw2/PARTY.md`; `TPartyScreen`, `TPartyMenu`, summary `TSummaryScreen`) `bw2` `MUST`: list with HP/status, reorder, held items, open summary (M3-11).
   - bw2: `src/ov165/pokelist.c`, `plist_*.c` · Nova: `tpl/scripts/ui/party/`, `docs/EQUIPO.md` · deps: M2-05 · area: ui · size: M
   - test: touch drag and pad; HD/pixel.
-- [ ] **M2-17 Pokémon Center heal and blackout** `bw2` `MUST`: nurse script with the ball machine, heal all, set respawn; on loss, money penalty, black screen text, warp to the respawn point.
+- [x] **M2-17 Pokémon Center heal and blackout** (done: `TBw2PokemonCenter`, `TBw2HealMachine`, `TBw2HealPoint`; lost money from `BtlCalc_GetLostMoney`, blackout texts from `BattleClient_ExitWildBattleLose`) `bw2` `MUST`: nurse script with the ball machine, heal all, set respawn; on loss, money penalty, black screen text, warp to the respawn point.
   - bw2: `src/ov033/event_pokemon_center.c` (`EventPokeCenHeal_Create`), `src/system/poke_recover.c`, `src/ov012/event_battle_lose.c`, `src/ov295/battle_lose_message.c`, `src/ov012/respawn_zone.c` · Nova: `tpl/scripts/system/blackout.gd`, `tpl/scripts/maps/pokecenter.pks`, `docs/PERDER_CENTRO.md` · deps: M2-05, M1-06 · area: core, nodes · size: M
   - test: money loss formula from `event_battle_lose.c`; respawn updated only by heal; works after a script battle.
-- [ ] **M2-18 Give Pokémon and starter choice** `bw2` `MUST`: script commands give/check Pokémon; starter selection screen.
+- [ ] **M2-18 Give Pokémon and starter choice** `bw2` `MUST` (2026-11-29: `givemon`, `getpartysize` and `teachmove` in `TBw2PartyScript`; the starter selection screen, `choosestarter`, is still a stub): script commands give/check Pokémon; starter selection screen.
   - bw2: `src/ov012/scrcmd_pokemon.c`, `src/ov036/scrcmd_pokemon_fld.c`, `src/ov316/psel.c` · Nova: `tpl/scripts/system/inicial/`, `docs/ELEGIR_INICIAL.md` · deps: M2-02, M1-06 · area: core, ui · size: S
   - test: gift goes to the box when the party is full; IVs/PID generated through `TRandom`.
-- [ ] **M2-19 Wild AI** `bw2` `MUST`: wild Pokémon choose moves the BW2 way (wild setup's AI flags, or random usable move).
+- [x] **M2-19 Wild AI** (done: `TBw2WildAI`, singles as `TrAI_ChooseMove` with no flags: a random usable move; wild doubles pick a random target, not the flag 0x80 script) `bw2` `MUST`: wild Pokémon choose moves the BW2 way (wild setup's AI flags, or random usable move).
   - bw2: `src/ov170/tr_ai.c`, `btl_setup.c` (wild setup AI flags) · Nova: Showdown random AI · deps: M2-07 · area: core · size: S
   - test: choice distribution equals the decomp for wild setups.
-- [ ] **M2-20 Battles in multiplayer, local mode** `rpg`+`bw2` `MUST`: while a player battles, their actor is locked and shown busy to others. Wild battles run on the player's own peer (Q8).
+- [ ] **M2-20 Battles in multiplayer, local mode** `rpg`+`bw2` `MUST` (2026-11-29: not started; the battle runs on the player's own peer but there is no busy state for other peers): while a player battles, their actor is locked and shown busy to others. Wild battles run on the player's own peer (Q8).
   - bw2: none · Nova: none · deps: M2-06 · area: net · size: S
   - test: other peers cannot push or interact with a battling player; leaving mid-battle restores state.
-- [ ] **M2-21 Save v2: party, boxes stub, money, Pokédex seen/caught** `bw2` `MUST`: save sections registered by the module.
+- [ ] **M2-21 Save v2: party, boxes stub, money, Pokédex seen/caught** `bw2` `MUST` (2026-11-29: party, boxes, bag and money are saved; the Pokédex seen/caught is not): save sections registered by the module.
   - bw2: `src/system/save_table.c`, `pokeparty.c`, `pokedex_savedata.c` · Nova: `game_state.gd` · deps: M1-13, M2-05 · area: core · size: S
   - test: migration from v1 fixture.
 
@@ -441,72 +441,72 @@ Out of scope (no Tessera equivalent or depends on Nintendo services): GTS, Wi-Fi
 
 ## Editor and app tasks
 
-- [ ] **E-01 Map editor canvas** `rpg` `MUST`: replace the `TMapCanvas` placeholder.
+- [x] **E-01 Map editor canvas** (done: `docs/dev/MAP_EDITOR.md`, porymap-style; `TEditorMap`, `TMapView`, `TTilePalette`, `TTileStamp`, `TMapHistory` undo, fill, resize, collision and elevation through `TDataTiles`; the 256×256 mobile budget not measured) `rpg` `MUST`: replace the `TMapCanvas` placeholder.
   - Tile layers, collision layer, elevation painting (0, 1–14, 15), behavior painting by name, autotile, fill and select, undo/redo, zoom/pan, touch gestures; reads and writes TileMapLayers as `TesseraMap.build_grid` expects.
   - bw2: `src/ov036/map_attr.c` (per-cell attributes) · Nova: `main/Tool/editor_mapas/` (`nucleo/herramientas`, `nucleo/historial/comandos`, `nucleo/tileset`, `ui/paleta`, `ui/lienzo`), `docs/EDITOR_MAPAS.md` · deps: none · area: app · size: XL
   - test: an edited map builds the same `TMapGrid` as the Godot editor; 256×256 map stays responsive on mobile.
-- [ ] **E-02 Map properties** `rpg`+`bw2` (data done 2026-11-25: `TMapProperties` .tres, extended by `TBw2MapProperties`, edited in the Godot inspector; app editor panel remains): music (per season), weather, place name, camera, flags (run, bike, Escape Rope, fly-from, fly landing); `bw2` adds encounter table and battle background.
+- [x] **E-02 Map properties** (done: `TMapProperties` .tres, extended by `TBw2MapProperties`; app panel `TMapPropertiesPanel`, `tests/app/test_editor_map_properties.gd`) `rpg`+`bw2`: music (per season), weather, place name, camera, flags (run, bike, Escape Rope, fly-from, fly landing); `bw2` adds encounter table and battle background.
   - bw2: `res/field/zones/zone.schema.json` fields · Nova: inspector metadata · deps: E-01 · area: app · size: M
   - test: values round-trip into the map scene.
-- [ ] **E-03 Event editor** `rpg` `MUST`: place and edit NPCs (sprite, movement type with preview, event type, sight range, spawn flag, script), signs, warps (pick the destination visually and auto-pair), triggers, map scripts.
+- [ ] **E-03 Event editor** `rpg` `MUST` (2026-11-29: events are placed and edited, `TMapEvent`, `TEventInspector`, the module's `TBw2EventPanel`, `tests/app/test_map_events.gd`, `test_bw2_events.gd`; warp auto-pairing and the movement preview not checked): place and edit NPCs (sprite, movement type with preview, event type, sight range, spawn flag, script), signs, warps (pick the destination visually and auto-pair), triggers, map scripts.
   - bw2: `res/field/events/events.schema.json` · Nova: `main/Tool/editor_mapas/nucleo/eventos/`, `ui/inspector` · deps: E-01, M1-04 · area: app · size: L
   - test: warp-pair validation; NPC movement preview uses `TNpcController`.
-- [ ] **E-04 World view** `rpg` `NICE`: arrange maps into a region, connections or chunks, region map editor for Fly.
+- [ ] **E-04 World view** `rpg` `NICE` (2026-11-29: connections are edited per map, `TMapConnections`; no region view or Fly map): arrange maps into a region, connections or chunks, region map editor for Fly.
   - bw2: map matrices (`docs/data.md`), `src/ov144/townmap_data.c` · Nova: `main/Tool/region/` · deps: M1-03 · area: app · size: M
   - test: connected edges line up; unreachable map warning.
-- [ ] **E-05 Script editor** `rpg` `MUST`: syntax highlight, completion of commands/flags/vars/text keys, inline errors, go-to-definition, "extract text to `game.csv`".
+- [ ] **E-05 Script editor** `rpg` `MUST` (2026-11-29: not started): syntax highlight, completion of commands/flags/vars/text keys, inline errors, go-to-definition, "extract text to `game.csv`".
   - bw2: `include/asm/field_script.inc` (command shapes) · Nova: `tools/vscode/`, `addons/nova_script/compiler/` · deps: M1-05 · area: app · size: L
   - test: compiling the whole template has zero errors; i18n validation covers script text.
-- [ ] **E-06 Dialogue and text editor** `rpg` `MUST`: edit `game.csv` per language side by side, placeholders, missing-translation report.
+- [ ] **E-06 Dialogue and text editor** `rpg` `MUST` (2026-11-29: not started; `tests/app/test_i18n.gd` checks the CSV files): edit `game.csv` per language side by side, placeholders, missing-translation report.
   - bw2: text control codes (`docs/data.md` "Text") · Nova: `tpl/translations` · deps: I18N test · area: app · size: M
   - test: `test_i18n` rules enforced on save.
-- [ ] **E-07 Pokémon database editor** `bw2` `MUST`: species, forms, learnsets, evolutions, Pokédex text, sprites and icons slots, cry.
+- [ ] **E-07 Pokémon database editor** `bw2` `MUST` (2026-11-29: only the art, `TSpeciesGraphicsScreen` and the bulk import `TSpeciesBulk`, `docs/dev/SPECIES_GRAPHICS.md`; no editor for stats, learnsets or evolutions): species, forms, learnsets, evolutions, Pokédex text, sprites and icons slots, cry.
   - bw2: `res/pokemon/species.schema.json` · Nova: `main/Tool/battle_lab`, Datos tab on branch `claude-nova-datos` · deps: M2-01 · area: app · size: L
   - test: validation (stat totals, learnset sorted, evolution targets exist).
-- [ ] **E-08 Move, ability, item and type editors** `bw2` `MUST`: each effect picks from the implemented handler list.
+- [ ] **E-08 Move, ability, item and type editors** `bw2` `MUST` (2026-11-29: not started): each effect picks from the implemented handler list.
   - bw2: `res/moves/move.schema.json`, `res/items/item.schema.json` · Nova: `addons/nova_battle/data/*` · deps: M2-04, M3-05 · area: app · size: L
   - test: unknown effect ids are flagged.
-- [ ] **E-09 Encounter table editor** `bw2` `MUST`: slots per method, odds preview, seasons, variants, assign to maps.
+- [x] **E-09 Encounter table editor** (done: `TEncountersPanel`, `tests/app/test_map_encounters.gd`; the slot limits not checked) `bw2` `MUST`: slots per method, odds preview, seasons, variants, assign to maps.
   - bw2: `encounters.schema.json` · Nova: `encounter_table.gd` inspector · deps: M2-12 · area: app · size: M
   - test: slot count limits (12/5) enforced.
-- [ ] **E-10 Trainer editor** `bw2` `MUST`: class, party, AI flags, prize, items, texts, battle type, test battle button.
+- [ ] **E-10 Trainer editor** `bw2` `MUST` (2026-11-29: a trainer is set on a character in the map editor, its `Pokemon` component: name, team, sight, texts, base money; no editor of its own, AI flags or "fight now"): class, party, AI flags, prize, items, texts, battle type, test battle button.
   - bw2: `docs/data.md` "Trainers" · Nova: `trainer_data.gd`, `main/Tool/battle_lab` · deps: M3-01 · area: app · size: M
   - test: "fight now" runs the battle in the app.
-- [ ] **E-11 Mart, trade, gift and grotto editors** `bw2` `NICE`.
+- [ ] **E-11 Mart, trade, gift and grotto editors** `bw2` `NICE` (2026-11-29: marts done, `TMartsPanel`, `tests/app/test_marts_panel.gd`; trades, gifts and grottoes not).
   - bw2: `shops.json`, `trade.schema.json` shapes · Nova: inspector only · deps: M3-09, M4-12 · area: app · size: S
   - test: lists validate item and species ids.
-- [ ] **E-12 Asset import pipeline** `rpg`+`bw2` `MUST`: overworld sheets (frame layout like BW2's 24-frame 32/64 px frames, configurable), battle sprites (front/back, shiny palette), icons, cries, BGM loops (loop points), tilesets.
+- [ ] **E-12 Asset import pipeline** `rpg`+`bw2` `MUST` (2026-11-29: developer scripts in `tools/pokebw2/` and `tools/pokeemerald/`, and the app's species bulk import; no general import in the app for sheets, cries, BGM loops or tilesets): overworld sheets (frame layout like BW2's 24-frame 32/64 px frames, configurable), battle sprites (front/back, shiny palette), icons, cries, BGM loops (loop points), tilesets.
   - bw2: `docs/data.md` "Field actors", `docs/cells-and-animations.md` · Nova: `scripts/assets/nova_asset_importer.gd` · deps: E-01 · area: app, data/tools · size: M
   - test: bad frame sizes rejected with a clear message.
-- [ ] **E-13 Playtest from the editor** `rpg` `MUST`: run from the current map/cell with a debug state (party, flags) on desktop and mobile.
+- [ ] **E-13 Playtest from the editor** `rpg` `MUST` (2026-11-29: the editor's play runs the project, `TProjectRunner`, `tests/app/check_play_new_project.gd`; starting at the current cell with a debug party not checked): run from the current map/cell with a debug state (party, flags) on desktop and mobile.
   - Nova: `addons/nova_embed/` (Play tab), `docs/JUGAR_EN_NOVA.md` · deps: M1-01 · area: app · size: M
   - test: starts within a few seconds; returns to the editor cleanly.
-- [ ] **E-14 Battle lab** `bw2` `NICE`: set up any battle with seeds, step turns, view the RNG and server log.
+- [ ] **E-14 Battle lab** `bw2` `NICE` (2026-11-29: not started; the debug menu starts wild battles): set up any battle with seeds, step turns, view the RNG and server log.
   - Nova: `main/Tool/battle_lab/`, `docs/BATTLE_SIMULATOR.md` · deps: M2-07 · area: app · size: M
   - test: exports a regression fixture.
-- [ ] **E-15 Project doctor** `rpg`+`bw2` `NICE`: unreachable maps, unpaired warps, flags set but never read, missing translations, unused assets, missing data references.
+- [ ] **E-15 Project doctor** `rpg`+`bw2` `NICE` (2026-11-29: not started): unreachable maps, unpaired warps, flags set but never read, missing translations, unused assets, missing data references.
   - deps: E-03, E-05 · area: app · size: M
   - test: runs headless in CI for the templates.
-- [ ] **E-16 Importers** `bw2` `NICE`: run locally on the user's machine; output goes into the user's project only; nothing bundled.
+- [ ] **E-16 Importers** `bw2` `NICE` (2026-11-29: encounter tables from pokebw2 and pokeemerald, `TBw2EncounterImport`, and pokeemerald maps, `tests/pokebw2/test_emerald_maps.gd`; no PBS, CSV or Showdown importers): run locally on the user's machine; output goes into the user's project only; nothing bundled.
   - Sources: CSV/JSON in Tessera's schema; Essentials PBS text files; Showdown-format JSON supplied by the user; pokebw2 `res/` JSON from the user's own decomp build.
   - deps: M0-03 · area: data/tools · size: M
   - test: a synthetic fixture for each source format.
 
 ## Cross-cutting
 
-- [ ] **X-01 Save format and versioning** `rpg` `MUST`.
+- [ ] **X-01 Save format and versioning** `rpg` `MUST` (2026-11-29: `TSave`, `docs/dev/SAVE.md`: sections with versions and migrations, backup, `tests/save/test_save.gd`; the autosave on app pause is not done, and the header fields were not checked against this list).
   - One file per slot: header (magic, format version, game id, game version, timestamp, checksum), then named sections registered by systems (`player`, `flags`, `party`, `boxes`, `bag`, `dex`, ...), each with its own version and a migration function.
   - Encoding: `var_to_bytes` without objects (never decode objects), or JSON for debug builds.
   - Write a temp file and rename it; keep a `.bak`. Autosave hook on `NOTIFICATION_APPLICATION_PAUSED` (mobile).
   - bw2: `src/system/save_table.c`, `save_control.c` (block list, incremental save) · Nova: `game_state.gd` · area: core · size: M
   - test: fuzzed truncated/corrupted files never crash; old fixtures migrate.
-- [ ] **X-02 RNG policy** `rpg`+`bw2` `MUST`.
+- [ ] **X-02 RNG policy** `rpg`+`bw2` `MUST` (2026-11-29: encounters use the BW2 LCG and battles Showdown's PRNG; gameplay code still calls `randi()`/`randf()`, for example `t_script_commands.gd` and `t_battle_random_ai.gd`; no lint test).
   - Field stream (BW2 `GFL_RandomLC`), battle stream seeded per battle (`btl_main.c` → `BtlCalc_Init`), daycare and dungeon LCGs, MT for what BW2 uses MT for.
   - NPC movement keeps Tessera's per-controller emerald LCG (documented deviation, needed for multiplayer determinism).
   - In multiplayer the authority owns seeds for shared outcomes; cosmetic randomness stays local.
   - Clock source abstracted (system time, in-game time, test override).
   - test: no `randi()` / `randf()` in gameplay code (lint test).
-- [ ] **X-03 Mobile performance budget** `rpg` `MUST` (proposed numbers, to confirm on a reference mid-range Android):
+- [ ] **X-03 Mobile performance budget** `rpg` `MUST` (proposed numbers, to confirm on a reference mid-range Android; 2026-11-29: caching and lazy loading in `docs/dev/PERFORMANCE.md`, profiling scripts `tests/app/profile_loads.gd`, `profile_wild.gd`; no benchmark test with thresholds):
   - field tick ≤ 2 ms with 40 actors;
   - no steady-state allocations;
   - map load ≤ 300 ms;
@@ -515,14 +515,14 @@ Out of scope (no Tessera equivalent or depends on Nintendo services): GTS, Wi-Fi
   - data loaded lazily per species/move (no full-dex load at boot);
   - RAM ≤ 300 MB for game + data.
   - test: a headless benchmark test with thresholds; text printing and particle systems profiled.
-- [ ] **X-04 Game text i18n** `rpg`+`bw2` `MUST`.
+- [ ] **X-04 Game text i18n** `rpg`+`bw2` `MUST` (2026-11-29: CSV keys, `TLocale`, `docs/dev/I18N.md`, `tests/app/test_i18n.gd`; Pokédex names and Showdown's battle texts are English only).
   - All game text is keys in `game.csv`, or per-language columns in data files for big tables (species/move/item names and descriptions), chosen in Q9.
   - Named placeholders for names and numbers; plural keys.
   - Grammatical gender and articles (BW2 handles them in `src/system/wordset.c`, item `name_article` in `docs/data.md`).
   - Nicknames and player names are never translated.
   - Network carries ids, never text (NETWORKING.md rule).
   - test: `test_i18n` extended to data files and scripts.
-- [ ] **X-05 Multiplayer authority matrix** `rpg`+`bw2` `MUST`.
+- [ ] **X-05 Multiplayer authority matrix** `rpg`+`bw2` `MUST` (2026-11-29: movement, warps and talking are validated by the host, `tests/net/`; no party legality checker, link battles or trades).
 
   | System | Runs on | Validated by host |
   |---|---|---|
@@ -536,19 +536,19 @@ Out of scope (no Tessera equivalent or depends on Nintendo services): GTS, Wi-Fi
 
   - Party legality checker (stats from data, moves learnable, IV/EV ranges, PID-consistent nature/gender/shiny) needed for M5.
   - test: loopback tests with a malicious client fixture.
-- [ ] **X-06 Data and legal pipeline** `rpg`+`bw2` `MUST`.
+- [ ] **X-06 Data and legal pipeline** `rpg`+`bw2` `MUST` (2026-11-29: not started, and the tree now goes against it: Showdown's dex data, `battle/showdown/dex_data/`, and pokebw2 art and sounds brought by `tools/pokebw2/` are in the repository; the owner decides whether this task still holds).
   - Templates ship only placeholder data and art made for Tessera (like `tools/templates/make_base_template.gd`): a handful of original "monsters" and moves so the template is playable.
   - CI check forbids pokebw2 `res/`, NoomEngine `extraido/`, `graphics/characters/bw2/` and Showdown data from entering the tree.
   - Docs explain bring-your-own-data.
   - test: CI grep for known species/move names in shipped data.
-- [ ] **X-07 Fidelity verification** `bw2` `MUST`: golden vectors (M0-05), seeded battle regressions, statistical tests for odds, plus a `docs/dev/pokebw2/FIDELITY.md` table: system, decomp function, test, known deviations.
+- [ ] **X-07 Fidelity verification** `bw2` `MUST` (2026-11-29: seeded vectors and odds only for encounters; no `docs/dev/pokebw2/FIDELITY.md`): golden vectors (M0-05), seeded battle regressions, statistical tests for odds, plus a `docs/dev/pokebw2/FIDELITY.md` table: system, decomp function, test, known deviations.
   - Known deviations to record: Tessera checks ledge landing cells; per-controller NPC RNG; 2D elevation instead of BW2 heights; 60 Hz tick (verify BW2 field tick rate, Q4).
-- [ ] **X-08 Input mapping** `rpg` `MUST`: A confirm/talk, B cancel/run (`run` exists), X menu, Y registered item (BW2 Y shortcut, `src/ov036/shortcut_menu.c`), + pause, − multiplayer.
+- [ ] **X-08 Input mapping** `rpg` `MUST` (2026-11-29: `TGameInput` maps A interact, B cancel/run, X menu, + pause, − multiplayer, with the touch pad and `tests/ui/test_controls_menu.gd`; no Y registered item): A confirm/talk, B cancel/run (`run` exists), X menu, Y registered item (BW2 Y shortcut, `src/ov036/shortcut_menu.c`), + pause, − multiplayer.
   - BW2's bottom-screen touch UIs (battle commands, C-Gear, bag) become touch-friendly overlays.
   - test: every new screen passes the existing controls/touch tests.
-- [ ] **X-09 One screen instead of two** `rpg`+`bw2` `MUST`: decide the layout for content that BW2 splits over two screens (battle info top / commands bottom, Pokédex, box). Portrait and landscape rules per screen.
+- [ ] **X-09 One screen instead of two** `rpg`+`bw2` `MUST` (2026-11-29: the game is landscape, 640×360 stretched; battle, party, summary, bag and box are laid out for it; no portrait rules): decide the layout for content that BW2 splits over two screens (battle info top / commands bottom, Pokédex, box). Portrait and landscape rules per screen.
   - test: `TUiFit` checks at phone sizes.
-- [ ] **X-10 Documentation per system** `rpg`+`bw2` `MUST`: `docs/dev/pokebw2/<SYSTEM>.md` with the bw2 references and deviations; user guides in `docs/user/pokebw2/`.
+- [ ] **X-10 Documentation per system** `rpg`+`bw2` `MUST` (2026-11-29: `docs/dev/` and `docs/dev/pokebw2/` cover most systems; `docs/user/pokebw2/` does not exist): `docs/dev/pokebw2/<SYSTEM>.md` with the bw2 references and deviations; user guides in `docs/user/pokebw2/`.
 
 ## What the decomp does not settle
 
