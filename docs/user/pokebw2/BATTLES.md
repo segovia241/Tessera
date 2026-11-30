@@ -99,11 +99,22 @@ the host passes it on, also to players who join later. Trainers are beaten per p
 trainers it beat in its own save, so a trainer that one player beat does not challenge that player again,
 while the others can still battle it. A trainer sees and walks up to the player of the game it runs on.
 
+**Follow** (in the same menu) asks the other player "X wants to follow you. Will you let them?". On yes
+your character walks behind theirs by itself (`TBw2LinkFollow`, on the cell they left, through doors,
+exit mats and map edges); moving with the pad or **Stop following** ends it. While following you do not
+block the game's characters (the host makes you not solid), start no wild encounter and no trainer sees
+you. The leader's encounters become the pair's battles: wild Pokémon come two at a time, and both
+players fight the wild Pokémon or the trainer together, each its own Pokémon, on the same battle screen
+in both games (the trainer's or the wild Pokémon's entrance, the two players throwing from behind:
+`near_trainer` the leader, the doubles layout's `near_partner` its follower). A trainer beaten this way
+is beaten in both saves and both get its prize; the party is not changed otherwise (no experience). If
+the follower's game cannot join, the leader battles alone.
+
 To try it on one computer, run the template's game twice in Petalburg Woods (the truck's guide
 takes you there), one with `--host`, the other with `--join=127.0.0.1` (see "Try it on one
 computer" in `MULTIPLAYER.md`).
 
-Not done yet: the other player's trainer sprite at the start, B2W2's own end messages for link
+Not done yet: the other player's trainer sprite at the start of a duel, B2W2's own end messages for link
 battles, doubles and triples duels (only singles from the field), and each player's look by their
 gender (the others see you with their own player sheet unless the game sets `player_appearance`).
 

@@ -32,6 +32,10 @@ const MSG_FORFEIT: int = 7
 const MSG_SPECTATE: int = 8
 const MSG_STOP_SPECTATING: int = 9
 const MSG_INVITE: int = 10
+## A team-up invitation that brings the computer's side too (`invite_partner` with `foe_team`): the
+## blob holds the inviter's team, the computer's team and its name, split by `FOE_SEPARATOR`.
+const MSG_INVITE_VS: int = 11
+const FOE_SEPARATOR: String = "\u001e"
 const MSG_CHALLENGED: int = 20
 const MSG_CHALLENGE_CLOSED: int = 21
 const MSG_BATTLE_START: int = 22
@@ -116,6 +120,8 @@ class HostChallenge:
 	var format: int = 0
 	var team: String = ""
 	var partners: bool = false
+	var foe_team: String = ""
+	var foe_name: String = ""
 
 
 class HostBattle:
@@ -171,16 +177,19 @@ func challenge(peer: int, format: String, team: String) -> int:
 
 
 ## Asks `peer` to team up against the computer, bringing `team` (seen by the host only). Returns
-## the invitation id, or -1. The answer comes as `battle_started` or `challenge_closed`.
-func invite_partner(peer: int, team: String) -> int:
+## the invitation id, or -1. The answer comes as `battle_started` or `challenge_closed`. The
+## computer plays the host's `partner_ai_team`, or `foe_team` (named `foe_name`) when given: the
+## inviter's own encounter (a wild Pokémon, a trainer of its map).
+func invite_partner(peer: int, team: String, foe_team: String = "", foe_name: String = "") -> int:
 	if not session.is_online() or team.is_empty():
 		return -1
 	_challenge_counter = (_challenge_counter + 1) & 0xffff
 	_outgoing[_challenge_counter] = peer
-	var b: StreamPeerBuffer = _begin(MSG_INVITE)
+	var b: StreamPeerBuffer = _begin(MSG_INVITE if foe_team.is_empty() else MSG_INVITE_VS)
 	b.put_u32(peer)
 	b.put_u16(_challenge_counter)
-	_put_blob(b, team.to_utf8_buffer())
+	var text: String = team if foe_team.is_empty() else FOE_SEPARATOR.join(PackedStringArray([team, foe_team, foe_name]))
+	_put_blob(b, text.to_utf8_buffer())
 	_to_host(b.data_array)
 	return _challenge_counter
 
@@ -400,6 +409,15 @@ func _on_host_packet(from: int, packet: PackedByteArray) -> void:
 			var to: int = b.get_u32()
 			var counter: int = b.get_u16()
 			_host_challenge(from, to, counter, PARTNER_FORMAT, read_blob(b).get_string_from_utf8())
+		MSG_INVITE_VS:
+			if b.get_available_bytes() < 7:
+				return
+			var to: int = b.get_u32()
+			var counter: int = b.get_u16()
+			var parts: PackedStringArray = read_blob(b).get_string_from_utf8().split(FOE_SEPARATOR)
+			if parts.size() != 3:
+				return
+			_host_challenge(from, to, counter, PARTNER_FORMAT, parts[0], parts[1], parts[2])
 		MSG_ACCEPT:
 			if b.get_available_bytes() < 7:
 				return
@@ -464,7 +482,7 @@ func _on_host_packet(from: int, packet: PackedByteArray) -> void:
 				hosted.spectators.erase(from)
 
 
-func _host_challenge(from: int, to: int, counter: int, format: int, team: String) -> void:
+func _host_challenge(from: int, to: int, counter: int, format: int, team: String, foe_team: String = "", foe_name: String = "") -> void:
 	var open: HostChallenge = HostChallenge.new()
 	open.from = from
 	open.to = to
@@ -472,8 +490,11 @@ func _host_challenge(from: int, to: int, counter: int, format: int, team: String
 	open.format = format
 	open.team = team
 	open.partners = format == PARTNER_FORMAT
+	open.foe_team = foe_team
+	open.foe_name = foe_name.left(64)
 	var key: int = challenge_key(from, counter)
-	var format_ok: bool = (open.partners and not partner_ai_team.strip_edges().is_empty()) or format < FORMATS.size()
+	var foe_ok: bool = _team_ok(foe_team) if not foe_team.is_empty() else not partner_ai_team.strip_edges().is_empty()
+	var format_ok: bool = (open.partners and foe_ok) or format < FORMATS.size()
 	if to == from or not _is_player(to) or not format_ok or not _team_ok(team, open.partners) or _challenges.has(key):
 		_send_closed(from, open, CLOSED_INVALID)
 		return
@@ -506,8 +527,8 @@ func _host_accept(by: int, challenger: int, counter: int, team: String) -> void:
 	var setup: TBattleSetup = TBattleSetup.new()
 	var peers: Dictionary[String, int] = {}
 	if open.partners:
-		setup = TBattleSetup.team_vs_ai(open.team, team, partner_ai_team, session.player_name_of(challenger),
-			session.player_name_of(by), partner_ai_name)
+		setup = TBattleSetup.team_vs_ai(open.team, team, open.foe_team if not open.foe_team.is_empty() else partner_ai_team,
+			session.player_name_of(challenger), session.player_name_of(by), open.foe_name if not open.foe_team.is_empty() else partner_ai_name)
 		setup.partner_team_size = partner_team_size
 		setup.seats = {"p1a": TBattleSetup.Seat.REMOTE, "p1b": TBattleSetup.Seat.REMOTE, "p2": TBattleSetup.Seat.AI}
 		peers = {"p1a": challenger, "p1b": by}

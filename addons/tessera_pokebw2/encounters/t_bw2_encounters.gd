@@ -340,7 +340,7 @@ static func try_encounter(map: TesseraMap, player: TesseraPlayer, mode: int, ski
 	var behavior: int = behavior_under(map, player)
 	var props: TBw2MapProperties = TBw2MapProperties.of(map)
 	var weather: int = int(props.weather) if props != null else 0
-	var result: Dictionary = roll(table_now, behavior, TParty.current(), mode, weather, TBw2Flags.repel_steps() > 0, TFollowers.is_paired(), TBw2EncounterRandom.shared(), skip_roll, kind)
+	var result: Dictionary = roll(table_now, behavior, TParty.current(), mode, weather, TBw2Flags.repel_steps() > 0, TFollowers.is_paired() or TBw2LinkBattles.leads(), TBw2EncounterRandom.shared(), skip_roll, kind)
 	if result.is_empty():
 		return false
 	var chosen: StringName = result["kind"]

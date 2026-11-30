@@ -14,6 +14,9 @@ extends Node2D
 ## The player's trainer, seen from behind, while it sends out its first Pokémon (B2W2's place 8,
 ## effects 0x232 and 0x234); none: no trainer shows.
 @export var near_trainer: TBattleTrainerSprite
+## The second player's back sprite in a team battle (two players against the computer): the
+## partner on the right throws its own Pokémon (the near "b" place), `near_trainer` the left one's.
+@export var near_partner: TBattleTrainerSprite
 
 
 ## A foe trainer still standing on the field (the one that throws next), or null.

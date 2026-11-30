@@ -117,6 +117,11 @@ var own_intro: Callable = Callable()
 ## Where the player's Ball leaves from, from the trainer's feet, in its sprite's pixels.
 @export var own_throw_from: Vector2 = Vector2(30.0, -100.0)
 var _own_thrower: TBattleTrainerSprite = null
+## A team battle's second player (two players against the computer): set up the layout's
+## `near_partner` and return true to have it throw the near "b" Pokémon beside the player's
+## trainer, both together.
+var partner_intro: Callable = Callable()
+var _partner_thrower: TBattleTrainerSprite = null
 ## The foe trainer is two people (a double battle trainer: twins, backers, hooligans), so its
 ## lines take the plural (`BATTLE_MSG_SENT_OUT_PAIR`).
 var foe_pair: bool = false
@@ -503,6 +508,8 @@ func _play_entries(events: Array[TBattleEvent]) -> void:
 	if own and _own_thrower != null:
 		said[0] = false
 		effects.player_throw(_own_thrower)
+		if _partner_thrower != null:
+			effects.player_throw(_partner_thrower)
 		_say_then(_text(&"BATTLE_MSG_GO", {"pokemon": _join_names(names)}), said)
 	for i: int in slots.size():
 		var slot: TBattleSlot = slots[i]
@@ -525,6 +532,7 @@ func _play_entries(events: Array[TBattleEvent]) -> void:
 		await get_tree().process_frame
 	_thrown_from = null
 	_own_thrower = null
+	_partner_thrower = null
 	await _camera_done()
 	if own:
 		_clear_gauge(scene.player_ball_gauge)
@@ -589,8 +597,11 @@ func _own_gauge_in() -> void:
 	var states: Array[int] = ball_states.call(true)
 	gauge.slide_in(states)
 	_own_thrower = null
+	_partner_thrower = null
 	if own_intro.is_valid() and bool(own_intro.call()) and scene.layout != null:
 		_own_thrower = scene.layout.near_trainer
+	if partner_intro.is_valid() and bool(partner_intro.call()) and scene.layout != null:
+		_partner_thrower = scene.layout.near_partner
 	while gauge.is_busy():
 		await get_tree().process_frame
 
@@ -620,8 +631,9 @@ func _bring_in(slot: TBattleSlot, cry: String) -> void:
 	var call_cry: Callable = func() -> void:
 		if not cry.is_empty():
 			TBw2Cries.play(cry)
-	if slot.near and _own_thrower != null and is_instance_valid(_own_thrower):
-		var hand: Vector2 = _own_thrower.position + own_throw_from * _own_thrower.scale
+	var thrower: TBattleTrainerSprite = _partner_thrower if slot.near and slot.index == 1 and _partner_thrower != null else _own_thrower
+	if slot.near and thrower != null and is_instance_valid(thrower):
+		var hand: Vector2 = thrower.position + own_throw_from * thrower.scale
 		await effects.send_out(slot, "", call_cry, hand)
 		return
 	if _thrown_from != null and is_instance_valid(_thrown_from) and not slot.near:
@@ -689,6 +701,7 @@ func _play_switch(event: TBattleEvent) -> void:
 				_say_then(_text(&"BATTLE_MSG_GO", {"pokemon": mon.name}), said)
 				await _bring_in(slot, mon.species if cries else "")
 				_own_thrower = null
+				_partner_thrower = null
 				while not said[0]:
 					await get_tree().process_frame
 			else:

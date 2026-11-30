@@ -187,7 +187,7 @@ texture = ExtResource("10_placeholde")
 [node name="Shadow" parent="Stage/Singles/NearA/Sprite"]
 texture = ExtResource("10_placeholde")
 
-[node name="Doubles" type="Node2D" parent="Stage" node_paths=PackedStringArray("hud", "foe_trainer", "foe_pair", "near_trainer")]
+[node name="Doubles" type="Node2D" parent="Stage" node_paths=PackedStringArray("hud", "foe_trainer", "foe_pair", "near_trainer", "near_partner")]
 visible = false
 script = ExtResource("4_t_battle_l")
 per_side = 2
@@ -195,6 +195,7 @@ hud = NodePath("../../Ui/Hud/Doubles")
 foe_trainer = NodePath("FoeTrainer")
 foe_pair = [NodePath("FoeTrainerFirst"), NodePath("FoeTrainerSecond")]
 near_trainer = NodePath("NearTrainer")
+near_partner = NodePath("NearPartner")
 
 [node name="FarPlatform" type="Sprite2D" parent="Stage/Doubles"]
 position = Vector2(436, 210)
@@ -226,6 +227,10 @@ hp_box = NodePath("../../../Ui/Hud/Doubles/FarBBox")
 
 [node name="NearTrainer" parent="Stage/Doubles" instance=ExtResource("41_trainer")]
 position = Vector2(90, 430)
+scale = Vector2(2, 2)
+
+[node name="NearPartner" parent="Stage/Doubles" instance=ExtResource("41_trainer")]
+position = Vector2(300, 440)
 scale = Vector2(2, 2)
 
 [node name="FarA" parent="Stage/Doubles" node_paths=PackedStringArray("hp_box") instance=ExtResource("9_slot")]

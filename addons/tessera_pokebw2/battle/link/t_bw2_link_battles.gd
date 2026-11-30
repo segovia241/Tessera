@@ -11,6 +11,15 @@ extends Node
 ## battle, a script, a menu) declines at once; a refusal or a player gone is said with the
 ## challenge's reason (`BATTLE_CHALLENGE_*`).
 ##
+## While one player follows another (`TBw2LinkFollow`), the leader's wild encounters and trainers
+## are the pair's battles: its wild encounters come two at a time (as B2W2's paired encounters) and
+## `TBw2WildBattle` asks for a team battle (`request_team`, `TBattleNet.invite_partner` with the
+## encounter as the computer's side); the follower's game accepts by itself and both fight, each
+## its own Pokémon. Before the invitation the leader sends the encounter (`MSG_TEAM_INFO`: the
+## battle's context and the foes) so the follower's game plays the same battle screen
+## (`TBw2WildBattle.start_team`: the trainer's or the wild Pokémon's entrance, both players
+## throwing from behind, `team_girls`). If the follower cannot (busy, gone) the leader battles alone.
+##
 ## Everybody sees who is battling (a wild Pokémon, a trainer or another player): each game tells the
 ## host when it starts and ends a battle (`BUSY_CHANNEL`), the host passes it on to everybody (and to
 ## whoever joins later), and every game shows `badge_scene` (a Poké Ball rocking) over that player's
@@ -25,12 +34,15 @@ extends Node
 const NODE_NAME: StringName = &"TBw2LinkBattles"
 const CHOICE_BATTLE: int = 0
 const CHOICE_TEAM: int = 1
-const CHOICE_CANCEL: int = 2
+const CHOICE_FOLLOW: int = 2
+const CHOICE_CANCEL: int = 3
 ## The channel of the battling states: a player to the host `MSG_BUSY` (u8 battling), the host to
 ## everybody `MSG_STATE` (u32 peer, u8 battling).
 const BUSY_CHANNEL: int = TNetSession.CHANNEL_CUSTOM_START + 9
 const MSG_BUSY: int = 1
 const MSG_STATE: int = 2
+## The leader to its follower, through the host: u32 the other player, then the encounter as JSON.
+const MSG_TEAM_INFO: int = 3
 const BADGE_NAME: StringName = &"BattleBadge"
 
 ## What shows over a player who is battling, and where (from the character's feet, pixels of the
@@ -44,6 +56,8 @@ var partner_foe_name: String = "WOODS_GRUNT_NAME"
 var partner_foe_party: PackedStringArray = PackedStringArray(["Poochyena 9", "Shroomish 9"])
 
 var net: TBattleNet = null
+## Following another player (`TBw2LinkFollow`), made with the session.
+var follow: TBw2LinkFollow = null
 var network: TesseraNetwork = null
 var _session: TNetSession = null
 var _busy: bool = false
@@ -52,6 +66,14 @@ var _waiting_peer: int = 0
 var _player: TesseraPlayer = null
 var _battling: Dictionary[int, bool] = {}
 var _local_battling: bool = false
+var _follow_waiting: bool = false
+var _team_id: int = -1
+var _team_client: TBattleNetClient = null
+var _team_done: bool = false
+var _team_info: Dictionary = {}
+var _team_info_from: int = 0
+## How long the leader waits for the follower's game to join a team battle (ticks).
+var team_wait_ticks: int = 600
 
 
 ## Watches every `TesseraNetwork` that enters the tree, and those already in it.
@@ -113,6 +135,10 @@ func attach(node: TesseraNetwork) -> void:
 		net.partner_ai_name = _foe_name()
 		net.backend_factory = func() -> TBattleBackend: return TBw2LinkEngine.new()
 		_session.register_channel(BUSY_CHANNEL, _on_busy_packet)
+		follow = TBw2LinkFollow.new(_session)
+		follow.asked.connect(_on_follow_asked)
+		follow.answered.connect(_on_follow_answered)
+		follow.stopped.connect(_on_follow_stopped)
 		_session.player_joined.connect(_on_player_joined)
 		_session.player_left.connect(_on_player_left)
 		_battling.clear()
@@ -126,6 +152,9 @@ func attach(node: TesseraNetwork) -> void:
 func _dispose() -> void:
 	if net != null:
 		net.dispose()
+	if follow != null:
+		follow.dispose()
+	follow = null
 	if _session != null:
 		_session.unregister_channel(BUSY_CHANNEL)
 		if _session.player_joined.is_connected(_on_player_joined):
@@ -150,11 +179,118 @@ func _physics_process(_delta: float) -> void:
 		_dispose()
 		return
 	net.poll()
+	if follow != null:
+		follow.tick(network)
 	var battling: bool = TBw2WildBattle.is_running() or TBw2LinkBattle.is_running()
 	if battling != _local_battling:
 		_local_battling = battling
 		_send_battling(battling)
 	_refresh_badges()
+
+
+## Whether this game's player leads another one on its map (`TBw2LinkFollow`): its encounters are
+## the pair's.
+func is_leading() -> bool:
+	if follow == null or follow.follower == 0 or net == null or network == null or not is_instance_valid(network):
+		return false
+	return network.is_online() and network.remote_node(follow.follower) != null
+
+
+## Whether the local player leads another (for systems without the node at hand).
+static func leads() -> bool:
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	var found: TBw2LinkBattles = tree.root.get_node_or_null(NodePath(String(NODE_NAME))) as TBw2LinkBattles if tree != null and tree.root != null else null
+	return found != null and found.is_leading()
+
+
+## Asks the follower to fight `foes` together (`foe_name`: the trainer's, or the wild ones'); the
+## network client of the team battle, or null when the follower's game did not join in time.
+func request_team(foes: Array[TPokemon], foe_name: String, context: Dictionary = {}) -> TBattleNetClient:
+	if not is_leading():
+		return null
+	_send_team_info(follow.follower, team_info(foes, context))
+	var entries: PackedStringArray = PackedStringArray()
+	for foe: TPokemon in foes:
+		entries.append(foe.to_packed())
+	_team_client = null
+	_team_done = false
+	_team_id = net.invite_partner(follow.follower, team(net.partner_team_size), "]".join(entries), foe_name)
+	if _team_id < 0:
+		return null
+	for i: int in team_wait_ticks:
+		if _team_done:
+			break
+		await get_tree().physics_frame
+	if not _team_done:
+		net.cancel_partner(_team_id)
+		_team_id = -1
+	return _team_client
+
+
+## The pair's two players from left to right (the leader, then its follower): whether each plays a
+## girl, for their back sprites in the pair's battles.
+func team_girls() -> Array[bool]:
+	var mine: bool = TBw2LinkFollow.local_girl()
+	var other: bool = follow.partner_girl if follow != null else false
+	if follow != null and follow.leader != 0:
+		return [other, mine]
+	return [mine, other]
+
+
+## The follower's side of a team battle: the same battle screen as the leader's, from the
+## encounter the leader sent.
+func _start_follower_battle(battle_client: TBattleNetClient) -> bool:
+	var map: TesseraMap = network.map if network != null and is_instance_valid(network) else null
+	var player: TesseraPlayer = TBw2Encounters.local_player(map) if map != null else null
+	var foes: Array[TPokemon] = []
+	for entry: Variant in _team_info.get("foes", []):
+		var pair: Array = entry as Array if entry is Array else []
+		if pair.size() == 2:
+			var made: TPokemon = TPokemon.create(str(pair[0]), int(pair[1]))
+			if made != null:
+				foes.append(made)
+	var context: Dictionary = (_team_info.get("context", {}) as Dictionary).duplicate() if _team_info.get("context") is Dictionary else {}
+	_team_info = {}
+	_team_info_from = 0
+	if player == null or foes.is_empty():
+		return false
+	var trainer_class: String = str(context.get("trainer_class", ""))
+	if not trainer_class.is_empty():
+		if TBw2TrainerClasses.battle_music(trainer_class) != null:
+			context["music"] = TBw2TrainerClasses.battle_music(trainer_class)
+		if TBw2TrainerClasses.victory_music(trainer_class) != null:
+			context["victory_music"] = TBw2TrainerClasses.victory_music(trainer_class)
+	return TBw2WildBattle.start_team(map, player, foes, context, battle_client) != null
+
+
+## The encounter for the follower: the battle's context (its plain values) and the foes.
+static func team_info(foes: Array[TPokemon], context: Dictionary) -> Dictionary:
+	var plain: Dictionary = {}
+	for key: Variant in context.keys():
+		var value: Variant = context[key]
+		if value is bool or value is int or value is float or value is String or value is StringName:
+			plain[str(key)] = value if not value is StringName else str(value)
+	var list: Array = []
+	for foe: TPokemon in foes:
+		list.append([foe.species, foe.level])
+	return {"context": plain, "foes": list}
+
+
+func _send_team_info(peer: int, info: Dictionary) -> void:
+	var text: String = JSON.stringify(info)
+	if _session.is_authority():
+		_session.send(peer, _team_info_packet(_session.local_peer_id(), text))
+		return
+	_session.send_to_authority(_team_info_packet(peer, text))
+
+
+func _team_info_packet(peer: int, text: String) -> PackedByteArray:
+	var b: StreamPeerBuffer = StreamPeerBuffer.new()
+	b.put_u8(BUSY_CHANNEL)
+	b.put_u8(MSG_TEAM_INFO)
+	b.put_u32(peer)
+	b.put_data(text.to_utf8_buffer())
+	return b.data_array
 
 
 ## Whether the player `peer` is battling, as this game knows it.
@@ -198,6 +334,17 @@ func _on_busy_packet(from: int, packet: PackedByteArray) -> void:
 	b.data_array = packet
 	b.seek(1)
 	var kind: int = b.get_u8()
+	if kind == MSG_TEAM_INFO and packet.size() >= 6:
+		var target: int = b.get_u32()
+		var text: String = b.get_data(b.get_available_bytes())[1].get_string_from_utf8()
+		if _session.is_authority() and target != _session.local_peer_id():
+			if _session.players().has(target):
+				_session.send(target, _team_info_packet(from, text))
+			return
+		var parsed: Variant = JSON.parse_string(text)
+		_team_info = parsed as Dictionary if parsed is Dictionary else {}
+		_team_info_from = target if not _session.is_authority() else from
+		return
 	if kind == MSG_BUSY and _session.is_authority():
 		_set_battling(from, b.get_u8() != 0)
 	elif kind == MSG_STATE and not _session.is_authority() and packet.size() >= 7:
@@ -286,10 +433,22 @@ func _on_interacted(actor_node: TesseraActor, target_node: TesseraActor, _cell: 
 func _challenge(player: TesseraPlayer, peer: int) -> void:
 	_hold(player)
 	var who: String = network.player_display_name(peer)
-	var choices: PackedStringArray = PackedStringArray(["LINK_CHOICE_BATTLE", "LINK_CHOICE_TEAM", "LINK_CHOICE_CANCEL"])
+	var paired: bool = follow != null and (follow.leader == peer or follow.follower == peer)
+	var choices: PackedStringArray = PackedStringArray(["LINK_CHOICE_BATTLE", "LINK_CHOICE_TEAM",
+		"LINK_CHOICE_UNFOLLOW" if paired else "LINK_CHOICE_FOLLOW", "LINK_CHOICE_CANCEL"])
 	var picked: int = await TMessage.choose(get_tree(), _text(&"LINK_ASK_WHAT", who), choices, CHOICE_BATTLE, CHOICE_CANCEL)
 	if picked == CHOICE_CANCEL or net == null:
 		_release()
+		return
+	if picked == CHOICE_FOLLOW:
+		if paired:
+			follow.stop(peer)
+			_release()
+			return
+		_waiting_peer = peer
+		_follow_waiting = true
+		follow.ask(peer)
+		TMessage.open(get_tree(), _text(&"LINK_WAITING", who))
 		return
 	if TParty.current().first_able() < 0:
 		await TMessage.show(get_tree(), _text(&"LINK_NO_POKEMON", who))
@@ -322,7 +481,43 @@ func _on_challenged(challenger: int, challenge_id: int, _format: String) -> void
 		_release()
 
 
+func _on_follow_asked(asker: int) -> void:
+	var player: TesseraPlayer = _local_player()
+	if player == null or _is_busy() or follow == null:
+		if follow != null:
+			follow.reply(asker, false)
+		return
+	_hold(player)
+	var yes: bool = await TMessage.ask(get_tree(), _text(&"LINK_FOLLOW_ASKED", network.player_display_name(asker)))
+	if follow != null:
+		follow.reply(asker, yes)
+	_release()
+
+
+func _on_follow_answered(leader: int, yes: bool) -> void:
+	if not _follow_waiting:
+		return
+	_follow_waiting = false
+	_waiting_peer = 0
+	TMessage.close()
+	if not yes:
+		await TMessage.show(get_tree(), _text(&"LINK_FOLLOW_REFUSED", network.player_display_name(leader)))
+	_release()
+
+
+func _on_follow_stopped(other: int) -> void:
+	if network == null or not is_instance_valid(network) or _is_busy():
+		return
+	TMessage.show(get_tree(), _text(&"LINK_FOLLOW_STOPPED", network.player_display_name(other)))
+
+
 func _on_partner_invited(inviter: int, invite_id: int) -> void:
+	if follow != null and follow.leader == inviter:
+		if TBw2WildBattle.is_running() or TBw2LinkBattle.is_running() or TParty.current().first_able() < 0:
+			net.decline_partner(inviter, invite_id)
+		else:
+			net.accept_partner(inviter, invite_id, team(net.partner_team_size))
+		return
 	var player: TesseraPlayer = _local_player()
 	if player == null or _is_busy() or TParty.current().first_able() < 0:
 		net.decline_partner(inviter, invite_id)
@@ -343,6 +538,10 @@ func _on_partner_invited(inviter: int, invite_id: int) -> void:
 
 
 func _on_challenge_closed(_peer: int, challenge_id: int, reason: String) -> void:
+	if challenge_id == _team_id:
+		_team_done = true
+		_team_id = -1
+		return
 	if challenge_id != _waiting_id and _waiting_id >= 0:
 		return
 	var waited: bool = _waiting_id >= 0
@@ -356,6 +555,14 @@ func _on_challenge_closed(_peer: int, challenge_id: int, reason: String) -> void
 
 
 func _on_battle_started(battle_client: TBattleNetClient) -> void:
+	if _team_id >= 0 and battle_client.partner_peer != 0:
+		_team_client = battle_client
+		_team_done = true
+		_team_id = -1
+		return
+	if follow != null and battle_client.partner_peer != 0 and battle_client.partner_peer == follow.leader \
+			and _team_info_from == follow.leader and _start_follower_battle(battle_client):
+		return
 	_waiting_id = -1
 	_waiting_peer = 0
 	TMessage.close()

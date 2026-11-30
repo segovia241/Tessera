@@ -794,3 +794,9 @@ LINK_CHOICE_BATTLE,Battle,Combatir
 LINK_CHOICE_TEAM,Team up,Formar equipo
 LINK_CHOICE_CANCEL,Cancel,Salir
 LINK_PARTNER_INVITED,{name} wants to team up against {foe}!\nWill you accept?,¡{name} quiere formar equipo contigo contra {foe}!\n¿Aceptas?
+LINK_CHOICE_FOLLOW,Follow,Seguir
+LINK_CHOICE_UNFOLLOW,Stop following,Dejar de seguir
+LINK_FOLLOW_ASKED,{name} wants to follow you.\nWill you let them?,{name} quiere seguirte.\n¿Le dejas?
+LINK_FOLLOW_REFUSED,{name} would rather you didn't follow.,{name} prefiere que no le sigas.
+LINK_FOLLOW_STOPPED,You and {name} are no longer together.,{name} y tú ya no vais juntos.
+LINK_WILD_NAME,Wild Pokémon,Pokémon salvajes

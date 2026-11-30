@@ -40,6 +40,12 @@ static func victory_music(id: String) -> AudioStream:
 ## it is not imported (`tools/pokebw2/import_trainers.py back/pkmn_trainer_nate`).
 static func player_back_sprite() -> String:
 	var girl: bool = TSave.state() != null and int(TSave.state().get_var(&"player_gender")) == 1
+	return back_sprite(girl)
+
+
+## The back sprite of a player of either gender (Rosa for a girl, Nate for a boy); empty when not
+## imported.
+static func back_sprite(girl: bool) -> String:
 	var folder: String = BACK_DIR.path_join("pkmn_trainer_rosa" if girl else "pkmn_trainer_nate")
 	return folder if FileAccess.file_exists(folder.path_join("anim.json")) else ""
 

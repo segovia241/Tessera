@@ -467,6 +467,7 @@ static func _start(ctx: TScriptContext, trainer: Dictionary, defeat: String, par
 	var behavior: int = ctx.map.grid.behavior_at(player.actor.cell)
 	var context: Dictionary = TBw2Encounters.make_context(ctx.map, behavior, TBw2EncounterTable.GRASS, false, TBw2Encounters.table_id(ctx.map))
 	context["trainer"] = true
+	context["trainer_key"] = str(trainer.get("key", ""))
 	context["trainer_name"] = tr_text(trainer["name"])
 	context["defeat_text"] = defeat
 	context["money_base"] = int(trainer.get("money", TBw2WildBattle.DEFAULT_MONEY_BASE))

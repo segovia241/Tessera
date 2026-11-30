@@ -146,6 +146,8 @@ var messages: PackedStringArray = PackedStringArray()
 var evolve_after: bool = true
 var _levels_before: Dictionary[TPokemon, int] = {}
 var on_ready: Callable = Callable()
+## A team battle's network client when this game follows the other player (`start_team`).
+var link_client: TBattleNetClient = null
 ## False skips every question and message box after the battle (tests): no nickname unless
 ## `nickname_answer` is set, and the texts only go to the presenter's `messages`.
 var interactive: bool = true
@@ -184,6 +186,17 @@ static func start(on_map: TesseraMap, by: TesseraActor, opponents: Array[TPokemo
 
 static func is_running() -> bool:
 	return active != null
+
+
+## The follower's side of a team battle (`TBw2LinkBattles`): the same battle screen as a wild or
+## trainer battle against `opponents`, played through the host's `team_client` instead of a local
+## session.
+static func start_team(on_map: TesseraMap, by: TesseraActor, opponents: Array[TPokemon], battle_context: Dictionary,
+		team_client: TBattleNetClient) -> TBw2WildBattle:
+	var battle: TBw2WildBattle = start(on_map, by, opponents, battle_context)
+	if battle != null:
+		battle.link_client = team_client
+	return battle
 
 
 ## Starts the battle music at the encounter, before the transition (B2W2 starts it with the
@@ -299,6 +312,15 @@ func run() -> void:
 	if transition != null:
 		transition.release()
 	_prepare_scene()
+	if link_client != null:
+		await _run_team(link_client, from_white)
+		return
+	var links: TBw2LinkBattles = TBw2LinkBattles.of(_tree)
+	if links != null and links.is_leading():
+		var team_client: TBattleNetClient = await links.request_team(wild, _team_foe_name(), context)
+		if team_client != null:
+			await _run_team(team_client, from_white)
+			return
 	engine = built.make_engine()
 	session = TBattleSession.new(built.setup, engine)
 	if built.setup.has_partners("p2"):
@@ -320,6 +342,59 @@ func run() -> void:
 		await scene.finished
 	await _wait_thread()
 	await _after_battle()
+
+
+## The computer's name in a team battle: the trainer's, or the wild Pokémon's.
+func _team_foe_name() -> String:
+	if is_trainer():
+		return str(context.get("trainer_name", ""))
+	return str(TranslationServer.translate(&"LINK_WILD_NAME"))
+
+
+## A team battle of a player and the one following it (`TBw2LinkBattles.request_team`): the scene
+## plays the host's battle through `team_client` instead of a local session. As B2W2's link battles
+## the party is not changed; a trainer beaten this way is beaten (its defeat line and prize), a lost
+## one ends without blacking out.
+func _run_team(team_client: TBattleNetClient, from_white: bool) -> void:
+	var winner: Array[String] = [""]
+	scene.allow_bag = false
+	scene.allow_run = false
+	scene.external_actions = false
+	var links: TBw2LinkBattles = TBw2LinkBattles.of(_tree)
+	var girls: Array[bool] = links.team_girls() if links != null else [TBw2LinkFollow.local_girl(), false]
+	scene.presenter.own_intro = func() -> bool:
+		return scene.layout != null and _team_intro(scene.layout.near_trainer, girls[0])
+	scene.presenter.partner_intro = func() -> bool:
+		return scene.layout != null and _team_intro(scene.layout.near_partner, girls[1])
+	scene.finished.connect(func(side: String) -> void: winner[0] = side, CONNECT_ONE_SHOT)
+	scene.bind(team_client)
+	await screen.fade_to(0.0, WHITE_FADE_IN_FRAMES / 60.0 if from_white else -1.0)
+	screen.fade.color = Color(0.0, 0.0, 0.0, 0.0)
+	if not scene.ended:
+		await scene.finished
+	var won: bool = not winner[0].is_empty() and winner[0] != _team_foe_name()
+	if won:
+		_play_victory_music()
+		if is_trainer():
+			var key: String = str(context.get("trainer_key", ""))
+			if not key.is_empty():
+				TScript.set_trainer_defeated(key, true)
+			await _trainer_won()
+	await _leave(WON if won else LOST)
+
+
+## A team battle's player seen from behind (`near_trainer` the leader on the left, `near_partner` its
+## follower on the right): Rosa's sprite for a girl, Nate's for a boy. The intros look the sprites
+## up when they run: the layout (doubles) is only chosen once the battle's first request arrives.
+func _team_intro(trainer: TBattleTrainerSprite, girl: bool) -> bool:
+	if trainer == null or not trainer.setup(TBw2TrainerClasses.back_sprite(girl)):
+		return false
+	trainer.speed = scene.presenter.speed
+	trainer.scale = trainer.base_scale
+	trainer.modulate = Color.WHITE
+	trainer.visible = true
+	trainer.play(0)
+	return true
 
 
 ## The foe trainers' sprites and classes: the layout's pair for two trainers (`partner_name`), else
