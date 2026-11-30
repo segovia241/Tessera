@@ -9,8 +9,10 @@ extends CanvasLayer
 ## - Light of the hour: the map takes the tint of `day_tint` at the hour `TDayTime` gives (dawn,
 ##   day, dusk, night), and the colour boost eases as the tint darkens (`tint_calm`) so dusk and
 ##   night do not glare. As it gets dark the map's `TesseraLight` nodes come on: around each the
-##   map keeps its colours. Only outdoors: maps of the kinds in `unlit_kinds` (indoors, caves) are left alone, and
-##   get no cloud shadows either.
+##   map keeps its colours. Which light a map gets is its properties' (`TMapProperties.light`, by
+##   default from its kind): outdoors the hour's tint and cloud shadows, indoors neither, and a
+##   cave `underground_tint` at any hour with a stronger vignette. A map whose properties turn
+##   `screen_effects` off gets nothing at all.
 ## - Cloud shadows: soft shapes of a noise texture drift over the ground; they are placed in map
 ##   pixels (the camera's position and zoom are given to the shader), so they stay put while the
 ##   player walks, also across connected maps (`rebase_pixels`).
@@ -46,8 +48,10 @@ extends CanvasLayer
 @export_range(0.0, 1.0) var tint_calm: float = 0.85
 ## Cloud shadows weaken by this much at night.
 @export_range(0.0, 1.0) var night_cloud_fade: float = 0.75
-## Map kinds that get neither the tint nor cloud shadows (`TMapProperties.Kind`).
-@export var unlit_kinds: Array[TMapProperties.Kind] = [TMapProperties.Kind.INDOOR, TMapProperties.Kind.UNDERGROUND, TMapProperties.Kind.UNDERWATER]
+## The tint of maps lit as a cave, whatever the hour, and how much stronger the vignette is there:
+## a cave is darker than the open air.
+@export var underground_tint: Color = Color(0.62, 0.64, 0.76)
+@export_range(0.0, 1.0) var underground_vignette: float = 0.3
 @export_group("Colour")
 @export var saturation: float = 1.3
 @export var contrast: float = 1.08
@@ -69,6 +73,7 @@ var _shift: Vector2 = Vector2.ZERO
 var _clouds_on: bool = false
 var _day_on: bool = false
 var _colour_on: bool = false
+var _vignette_on: bool = false
 const MAX_LIGHTS: int = 16
 
 
@@ -90,6 +95,7 @@ func refresh() -> void:
 	var vignette: bool = on and TScreenEffects.is_on(TScreenEffects.VIGNETTE)
 	_clouds_on = clouds
 	_colour_on = colour
+	_vignette_on = vignette
 	_day_on = on and TScreenEffects.is_on(TScreenEffects.DAY_TIME)
 	_wanted = clouds or colour or bloom or vignette or _day_on
 	_material.set_shader_parameter(&"cloud_strength", cloud_strength if clouds else 0.0)
@@ -115,7 +121,8 @@ func _process(delta: float) -> void:
 
 
 func _update() -> void:
-	var shown: bool = _wanted and get_tree().current_scene is TesseraMap and not _covered()
+	var shown_map: TesseraMap = get_tree().current_scene as TesseraMap
+	var shown: bool = _wanted and shown_map != null and shown_map.get_properties().screen_effects and not _covered()
 	visible = shown
 	if not shown or _material == null:
 		return
@@ -128,15 +135,22 @@ func _update() -> void:
 	_material.set_shader_parameter(&"world_offset", origin + _shift)
 	_material.set_shader_parameter(&"world_scale", view.get_scale())
 	_material.set_shader_parameter(&"view_origin", origin)
+	_material.set_shader_parameter(&"cloud_time", _clock)
 	_light(get_tree().current_scene as TesseraMap, origin, view.get_scale())
 
 
-## Sets the hour's tint, the night and the lights near the view; none of it on an unlit map.
+## Sets the map's light: the hour's tint outdoors, the cave's tint, the night and the lights near
+## the view.
 func _light(map: TesseraMap, origin: Vector2, zoom: Vector2) -> void:
-	var outdoors: bool = map != null and not unlit_kinds.has(map.get_properties().kind)
+	var lit: TMapProperties.Light = map.get_properties().resolved_light() if map != null else TMapProperties.Light.INDOORS
+	var outdoors: bool = lit == TMapProperties.Light.OUTDOORS
 	var tint: Color = Color.WHITE
 	if _day_on and outdoors and day_tint != null:
 		tint = day_tint.sample(fposmod(TDayTime.hour(), 24.0) / 24.0)
+	var underground: bool = _day_on and lit == TMapProperties.Light.CAVE
+	if underground:
+		tint = underground_tint
+	_material.set_shader_parameter(&"vignette", (vignette_strength + (underground_vignette if underground else 0.0)) if _vignette_on else 0.0)
 	var night: float = 0.0
 	if tint != Color.WHITE:
 		night = clampf((lights_from - tint.get_luminance()) / maxf(lights_from - lights_full, 0.01), 0.0, 1.0)
@@ -170,7 +184,6 @@ func _light(map: TesseraMap, origin: Vector2, zoom: Vector2) -> void:
 	_material.set_shader_parameter(&"light_count", mini(found_lights.size(), MAX_LIGHTS))
 	_material.set_shader_parameter(&"lights", places)
 	_material.set_shader_parameter(&"light_colours", colours)
-	_material.set_shader_parameter(&"cloud_time", _clock)
 
 
 ## Whether a screen that fills the view is open (a battle, the bag): nothing of the map shows.

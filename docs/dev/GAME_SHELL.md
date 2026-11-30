@@ -105,7 +105,11 @@ build. `TGameBoot.booted()` lists what ran.
   `day_tint` gradient; the tint multiplies the picture, `night` grows as the tint's luminance falls
   from `lights_from` to `lights_full`, and the shader adds up to 16 lights (`lights[]`: map pixel
   and radius; `light_colours[]`), the nearest to the view among the map's `TesseraLight` nodes,
-  clamped at 1.25; saturation and contrast ease toward 1 as the tint darkens (`tint_calm`). Maps of the kinds in `unlit_kinds` get neither tint nor clouds.
+  clamped at 1.25; saturation and contrast ease toward 1 as the tint darkens (`tint_calm`).
+  The map's properties decide: `screen_effects` off hides the layer on that map, and
+  `resolved_light()` (`light`, or by `kind` when `AUTO`) gives the hour's tint and clouds outdoors,
+  neither indoors, and `underground_tint` with a stronger vignette for a cave. The app's map
+  properties panel shows both (`APP_MAP_SCREEN_EFFECTS`, `APP_MAP_LIGHT`).
   Tests: `tests/ui/test_screen_effects.gd`.
 - `TSettings` (static): `define(key, default, apply)`, `value(key)`, `set_value(key, value)`,
   `reset(key)`, `reset_all()`, `keys()`, `events().changed(key, value)`, file `user_path`

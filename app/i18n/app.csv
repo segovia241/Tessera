@@ -492,3 +492,9 @@ APP_MAP_RESPAWN_FACING,Respawn facing,Orientación al regresar
 APP_MAP_RESPAWN_FACING_KEEP,As the player was,Como estaba el jugador
 APP_STORAGE_NOTICE,"Projects stay in Tessera's private folder, out of reach of your files app. Allow access to files to keep them in Documents/TesseraProjects or any folder you choose.","Los proyectos se quedan en la carpeta privada de Tessera, fuera del alcance de tu gestor de archivos. Permite el acceso a archivos para guardarlos en Documentos/TesseraProjects o en la carpeta que elijas."
 APP_STORAGE_ALLOW,Allow file access,Permitir acceso a archivos
+APP_MAP_SCREEN_EFFECTS,Screen effects,Efectos de pantalla
+APP_MAP_LIGHT,Light,Luz
+APP_MAP_LIGHT_AUTO,By kind of place,Según el tipo de lugar
+APP_MAP_LIGHT_OUTDOORS,Outdoors (hour and clouds),Exterior (hora y nubes)
+APP_MAP_LIGHT_INDOORS,Indoors (none),Interior (ninguna)
+APP_MAP_LIGHT_CAVE,Cave (dark),Cueva (oscura)

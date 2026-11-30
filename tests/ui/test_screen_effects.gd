@@ -18,7 +18,7 @@ func run() -> void:
 	for entry: TDebugMenu.Entry in TDebugMenu.entries(false):
 		if entry.section == TScreenEffects.DEBUG_SECTION:
 			entries.append(entry)
-	check_eq(entries.size(), 7, "seven entries in the debug menu's Effects section: five effects, the hour's light and the hour")
+	check_eq(entries.size(), 7, "seven entries in the debug menu's Effects section: four effects, the master switch, the hour's light and the hour")
 	var layer: TesseraScreenEffects = TScreenEffects.node()
 	check(layer != null and layer.is_inside_tree() and layer.layer == 1, "the effects layer sits just over the map")
 	var material: ShaderMaterial = layer.screen.material as ShaderMaterial if layer != null else null
@@ -52,6 +52,18 @@ func _test_hour(layer: TesseraScreenEffects) -> void:
 	var night: Color = layer.day_tint.sample(22.0 / 24.0)
 	check(noon.is_equal_approx(Color.WHITE), "noon leaves the map as it is")
 	check(night.get_luminance() < layer.lights_full and night.b > night.r, "night is dark and blue, dark enough for the lights to be full")
+	layer.call("_process", 0.5)
+	check(float(layer.get("_clock")) > 0.0, "the effects' clock runs")
+	check(layer.underground_tint.get_luminance() < 0.8, "caves take their own darker tint instead of the hour's")
+	var props: TMapProperties = TMapProperties.new()
+	check_eq(props.resolved_light(), TMapProperties.Light.OUTDOORS, "a map is lit as outdoors by default")
+	props.kind = TMapProperties.Kind.INDOOR
+	check_eq(props.resolved_light(), TMapProperties.Light.INDOORS, "an indoor map as indoors")
+	props.kind = TMapProperties.Kind.UNDERGROUND
+	check_eq(props.resolved_light(), TMapProperties.Light.CAVE, "an underground map as a cave")
+	props.light = TMapProperties.Light.OUTDOORS
+	check_eq(props.resolved_light(), TMapProperties.Light.OUTDOORS, "and the map's own choice wins over its kind")
+	check(props.screen_effects, "screen effects are drawn on a map unless its properties say no")
 	var lamp: TesseraLight = TesseraLight.new()
 	root.add_child(lamp)
 	check(lamp.is_in_group(TesseraLight.GROUP), "a light joins the lights' group")

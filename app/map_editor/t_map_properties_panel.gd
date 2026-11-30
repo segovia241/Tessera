@@ -25,6 +25,9 @@ const RPG_FIELDS: Array[Dictionary] = [
 			"APP_MAP_WEATHER_DOWNPOUR", "APP_MAP_WEATHER_THUNDER", "APP_MAP_WEATHER_SNOW", "APP_MAP_WEATHER_BLIZZARD", "APP_MAP_WEATHER_FOG",
 			"APP_MAP_WEATHER_SAND", "APP_MAP_WEATHER_ASH", "APP_MAP_WEATHER_SUN", "APP_MAP_WEATHER_BUBBLES"]},
 	{"key": "dark", "label": "APP_MAP_DARK", "type": &"bool", "default": "false", "group": "APP_MAP_GROUP_AMBIENCE"},
+	{"key": "screen_effects", "label": "APP_MAP_SCREEN_EFFECTS", "type": &"bool", "default": "true", "group": "APP_MAP_GROUP_AMBIENCE"},
+	{"key": "light", "label": "APP_MAP_LIGHT", "type": &"enum", "default": "0", "group": "APP_MAP_GROUP_AMBIENCE",
+		"options": ["APP_MAP_LIGHT_AUTO", "APP_MAP_LIGHT_OUTDOORS", "APP_MAP_LIGHT_INDOORS", "APP_MAP_LIGHT_CAVE"]},
 	{"key": "allow_running", "label": "APP_MAP_RUNNING", "type": &"bool", "default": "true", "group": "APP_MAP_GROUP_RULES"},
 	{"key": "allow_followers", "label": "APP_MAP_FOLLOWERS", "type": &"bool", "default": "true", "group": "APP_MAP_GROUP_RULES"},
 ]

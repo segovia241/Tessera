@@ -25,8 +25,13 @@ The hour is the device's clock, as in Black 2 / White 2. The debug menu's Effect
 **Hour** to look at 6, 12, 18 or 22 o'clock without waiting, and **Light of the hour** to turn the
 whole thing off.
 
-- Maps whose kind (map properties) is Indoor, Underground or Underwater are left alone: no tint, no
-  lights and no cloud shadows.
+- Each map says how it is lit, in its properties (in Tessera: the map's properties, **Music and
+  weather**; in Godot: the map's Properties resource, Environment):
+  - **Light**: *By kind of place* (the default: Indoors and Underwater maps as indoors,
+    Underground ones as caves, the rest as outdoors), *Outdoors* (the hour's tint and cloud
+    shadows), *Indoors* (neither) or *Cave* (darker, the same at any hour: its own tint and a
+    stronger vignette, `underground_tint` and `underground_vignette` in the effects scene).
+  - **Screen effects**: off, the map gets no effect at all, as the art was drawn.
 - For a street lamp or a window, add a **TesseraLight** node to the map where the light is and set
   its **Radius** (map pixels), **Colour** and **Energy**. The sixteen lights nearest to the view
   are drawn.
@@ -45,4 +50,5 @@ layer is number 1: over the map, under everything else.
 - The game is drawn at 640x360 and stretched, so the effects work on game pixels.
 - The map is 2D: there are no shadows cast by buildings or trees and no perspective. A light is a
   round glow that gives the map its colours back; it casts no shadows.
-- A miniature (tilt shift) blur was tried and taken out: at this resolution it only looked blurry.
+- A miniature (tilt shift) blur and a heat haze were tried and taken out: at this resolution they
+  only made the picture blurry.

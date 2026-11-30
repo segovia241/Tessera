@@ -119,3 +119,8 @@ folder that holds the assets and the folder to write to (`res://templates/pokebw
 `res://tests/fixtures/pokebw2_maps`).
 
 Doors of houses that were not converted (as in Petalburg City) lead nowhere: they are arrival points only.
+
+**Granite Cave 1F** (`granite_cave_1f.tscn`, the General and Cave tilesets, `general_cave`) is a
+cave to try what underground maps do: its kind is Underground, so the screen effects give it the
+caves' darker tint instead of the hour's, and no cloud shadows. Its exits lead to maps that were not converted; reach it with
+the debug menu's Go to map.

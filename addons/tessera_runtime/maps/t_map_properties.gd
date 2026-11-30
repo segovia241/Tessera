@@ -12,6 +12,10 @@ enum Weather {
 	HARSH_SUN, UNDERWATER_BUBBLES,
 }
 enum PlaceDisplay { NEVER, ALWAYS, ONLY_ON_CONTINUE, NOT_ON_CONTINUE }
+## How the screen effects light the map: `AUTO` by its `kind` (indoors and underwater as `INDOORS`,
+## underground as `CAVE`, the rest as `OUTDOORS`); `OUTDOORS` takes the tint of the hour and cloud
+## shadows; `INDOORS` neither; `CAVE` the caves' darker tint, the same at any hour.
+enum Light { AUTO, OUTDOORS, INDOORS, CAVE }
 
 ## Translation key of the place name (in game.csv). Maps of one place share it.
 @export var place_name_key: StringName = &""
@@ -42,8 +46,10 @@ enum PlaceDisplay { NEVER, ALWAYS, ONLY_ON_CONTINUE, NOT_ON_CONTINUE }
 @export var dark: bool = false
 ## Seconds the weather takes to change when the player walks in from a connected map.
 @export_range(0.0, 10.0, 0.1, "suffix:s") var weather_fade_time: float = 1.5
-## Screen effects (colour grading, light) are drawn on this map.
+## Screen effects (colour, glow, vignette, light and cloud shadows) are drawn on this map.
 @export var screen_effects: bool = true
+## How the screen effects light this map (the hour's tint, cloud shadows, a cave's darkness).
+@export var light: Light = Light.AUTO
 
 @export_group("Rules")
 ## The player may run here.
@@ -60,6 +66,18 @@ enum PlaceDisplay { NEVER, ALWAYS, ONLY_ON_CONTINUE, NOT_ON_CONTINUE }
 @export var connections: Array[TMapConnection] = []
 ## Free values for the game's own scripts.
 @export var custom: Dictionary = {}
+
+
+## The map's light with `AUTO` settled by its `kind`.
+func resolved_light() -> Light:
+	if light != Light.AUTO:
+		return light
+	match kind:
+		Kind.INDOOR, Kind.UNDERWATER:
+			return Light.INDOORS
+		Kind.UNDERGROUND:
+			return Light.CAVE
+	return Light.OUTDOORS
 
 
 func connection_on(side: int) -> TMapConnection:
