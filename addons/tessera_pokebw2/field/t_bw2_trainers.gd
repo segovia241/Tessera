@@ -197,13 +197,17 @@ static func approach_command(ctx: TScriptContext, _a: PackedStringArray) -> Vari
 
 
 ## One trainer coming to battle: the "!" over it, a pause, then it walks up `steps` cells (-1: until
-## it stands next to the player), 16 frames, and the player turns to it when `turn_player`.
+## it stands next to the player), 16 frames, and the player turns to it when `turn_player`. Its
+## movement range (`TActor.walk_area`, the map's wander range: 0 for a trainer that only looks
+## around) does not hold it back, as in pokeemerald and B2W2, where the range only bounds random
+## walking; it is put back after each step.
 static func _approach(map: TesseraMap, trainer: TesseraActor, player: TesseraPlayer, steps: int, turn_player: bool) -> Callable:
 	var bubble: int = TBw2EmotionBubble.show_over(trainer, TBw2EmotionBubble.Kind.EXCLAMATION).get_instance_id()
 	var world: TWorld = map.world
 	var wait: Array[int] = [-1]
 	var step: Array[int] = [0]
 	var left: Array[int] = [steps]
+	var area: Vector2i = trainer.actor.walk_area
 	return func() -> bool:
 		if is_instance_id_valid(bubble) or trainer.actor.is_moving():
 			return false
@@ -215,7 +219,10 @@ static func _approach(map: TesseraMap, trainer: TesseraActor, player: TesseraPla
 			1:
 				var offset: Vector2i = player.actor.cell - trainer.actor.cell
 				var walk: bool = left[0] > 0 if left[0] >= 0 else absi(offset.x) + absi(offset.y) > 1
-				if walk and world.try_step(trainer.actor, trainer.actor.facing, TMotion.WALK) == TCollision.NONE:
+				trainer.actor.walk_area = Vector2i(-1, -1)
+				var walked: bool = walk and world.try_step(trainer.actor, trainer.actor.facing, TMotion.WALK) == TCollision.NONE
+				trainer.actor.walk_area = area
+				if walked:
 					left[0] -= 1
 					return false
 				step[0] = 2

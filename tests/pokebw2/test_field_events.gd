@@ -143,8 +143,11 @@ func _test_sight(map: TesseraMap) -> void:
 	map.world.place_actor(player.actor, kim_row + Vector2i(1, 0), TDir.DOWN)
 	await _frames(5)
 	check(not TBw2Encounters.is_busy() and TBw2WildBattle.active == null, "sight: a trainer looking away does not see the player")
+	kim.actor.walk_area = Vector2i(0, 0)
 	map.world.face(kim.actor, TDir.LEFT)
 	check(await _fight_through(TParty.current().at(0)), "sight: a trainer turning to a player who stands still spots them (B2W2 checks every frame)")
+	check(kim.actor.cell == kim_row + Vector2i(2, 0) and kim.actor.walk_area == Vector2i(0, 0),
+		"approach: a trainer that only looks around (range 0) still walks up to the player, and keeps its range (at %s)" % kim.actor.cell)
 	await _close_messages()
 
 
