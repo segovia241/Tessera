@@ -8,7 +8,11 @@ kept. Form sheets (NAME_1.png...) are left out: forms use their base species' sh
 species (national #1-649, read from the battle dex) are converted, so the module ships what the
 game has.
 
-    python3 tools/pokebw2/import_followers_ex.py "<Essentials>/Graphics/Characters"
+    python3 tools/pokebw2/import_followers_ex.py "<Essentials>/Graphics/Characters" [--out DIR] [--only id ...]
+
+`--out` writes there instead (the template's `templates/pokebw2/assets/pokemon/overworld`, which a
+project reads as `res://assets/pokemon/overworld`); `--only` (Showdown ids) converts those species
+only.
 """
 import os
 import re
@@ -73,8 +77,16 @@ def convert(source, target):
 
 
 def main():
-    root = sys.argv[1]
+    args = sys.argv[1:]
+    only = set()
+    if "--only" in args:
+        only = set(args[args.index("--only") + 1:])
+        args = args[:args.index("--only")]
     out = os.path.join(os.path.dirname(__file__), "..", "..", "addons", "tessera_pokebw2", "art", "pokemon", "overworld")
+    if "--out" in args:
+        out = args[args.index("--out") + 1]
+        args = args[:args.index("--out")] + args[args.index("--out") + 2:]
+    root = args[0]
     made = 0
     kept = 0
     for folder, shiny in (("Followers", False), ("Followers shiny", True)):
@@ -85,6 +97,8 @@ def main():
             female = match.group(2) is not None
             name = ("female" if female else "normal") if not shiny else ("female_shiny" if female else "shiny")
             if not 1 <= national_number(species_id(match.group(1))) <= LAST_SPECIES:
+                continue
+            if only and species_id(match.group(1)) not in only:
                 continue
             target = os.path.normpath(os.path.join(out, species_id(match.group(1)), name + ".png"))
             if os.path.exists(target):

@@ -71,6 +71,19 @@ truck's guide takes you there, see `OPENING.md`). Its doors lead to Route 104's 
 - **Music**: B2W2's forest (`d_01`, Pinwheel Forest's inner part).
 - **Cuttable trees**: Emerald's sprite (`assets/emerald/objects/cuttable_tree.png`, made by
   `tools/pokebw2/import_emerald_objects.py`); they block the way, there is no Cut yet.
+- **Species art**: the template ships the art of the species this map uses, not all 649 (the file
+  count slows projects down):
+  - battle (animated front, back and shiny, `assets/bw2/pokemon/animated/<id>/`) of Poochyena,
+    Wurmple, Shroomish, Silcoon, Cascoon, Taillow, Slakoth, Nincada and the test team (Snivy,
+    Tepig, Oshawott), from Showdown's gen5ani sets in `../nextsprites`:
+    `python3 tools/pokebw2/import_nextsprites.py templates/pokebw2/assets/bw2/pokemon/animated <id>...`;
+  - overworld sheets of the eight woods species (`assets/pokemon/overworld/<id>/normal.png`,
+    `shiny.png`, what a following Pokémon walks with), from La Base de Sky's Following Pokémon EX:
+    `python3 tools/pokebw2/import_followers_ex.py "<La Base de Sky>/Graphics/Characters" --out templates/pokebw2/assets/pokemon/overworld --only <id>...`;
+  - menu icons and footprints of the eight, from pokebw2:
+    `python3 -I tools/pokebw2/import_species_extras.py ../pokebw2 ../NoomEngine --only <id>...`.
+
+  A species added to the map's table or teams needs the same three commands.
 - Not wired: the item balls, the signs, the hidden items and the other characters' lines.
 
 Remade with the converter and the opening's builder (`tools/pokebw2/build_opening_maps.gd -- woods`

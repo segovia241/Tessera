@@ -12,7 +12,10 @@
   species after Gen 5, from NoomEngine's data/pokedex/entries.json. Written to one file,
   templates/pokebw2/data/pokedex/entries.json ({<id>: entry}).
 
-    python3 -I tools/pokebw2/import_species_extras.py <pokebw2> <NoomEngine>
+    python3 -I tools/pokebw2/import_species_extras.py <pokebw2> <NoomEngine> [--only id ...]
+
+`--only` (Showdown ids, "poochyena") makes the footprints and icons of those species only and leaves
+the Pokédex file as it is: the template ships the art of the species it uses, not all 649.
 """
 import json
 import os
@@ -58,7 +61,12 @@ def icon(path):
 
 
 def main():
-    bw2, noom, tessera = sys.argv[1], sys.argv[2], os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    args = sys.argv[1:]
+    only = set()
+    if "--only" in args:
+        only = set(args[args.index("--only") + 1:])
+        args = args[:args.index("--only")]
+    bw2, noom, tessera = args[0], args[1], os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     prints_dir = os.path.join(tessera, "templates/pokebw2/assets/bw2/pokemon/footprints")
     icons_dir = os.path.join(tessera, "templates/pokebw2/assets/bw2/pokemon/icons")
     icons = 0
@@ -77,7 +85,7 @@ def main():
         data = json.load(open(data_path, encoding="utf-8"))
         name = data.get("name", "")
         species_id = to_id(name)
-        if not species_id or species_id in done:
+        if not species_id or species_id in done or (only and species_id not in only):
             continue
         done.add(species_id)
         foot = os.path.join(root, folder, "footprint.png")
@@ -105,6 +113,9 @@ def main():
             "shape": extra.get("shape", ""),
         }
         entries[species_id] = entry
+    if only:
+        print("footprints %d, icons %d (only %s; Pokédex left as it is)" % (prints, icons, ", ".join(sorted(only))))
+        return
     later = 0
     for species_id, extra in noom_entries.items():
         if species_id in done:
