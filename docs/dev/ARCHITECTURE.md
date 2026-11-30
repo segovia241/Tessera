@@ -163,7 +163,9 @@ Grid state of one character: `id: int`, `cell`, `previous_cell`, `home_cell`, `f
 `size: Vector2i` (collision footprint growing right and up from `cell`, default 1x1), `walk_area`
 (range around `home_cell` per axis, -1 = no limit), `solid`, `is_player` (true for the local
 `TesseraPlayer` actor, for every actor `TNetWorldSync.set_local` is given and for every replicated
-remote player; false for NPCs), `follower` (walks behind a leader, see `TFollow`), `swimming`, `controller`,
+remote player; false for NPCs), `follower` (walks behind a leader, see `TFollow`), `ghost` (passes
+through every actor and is passed through, `TWorld.passes_through`: another player when each plays
+their own game), `swimming`, `controller`,
 `components`, `is_moving()`, `pixel` (top-left of the anchor cell plus motion offset),
 `jump_offset`, current `motion`, `motion_frame`, `motion_from`, `motion_to`. Occupies `cell` and
 `previous_cell` while a step is in progress.
@@ -345,7 +347,12 @@ and centres them in any window. `TGameScreen` is their base, `TGameScreens` the 
 registry of the scene each screen id opens (`tessera/screens/<id>` overrides it per game).
 `TGameBoot.ensure()` calls the `tessera_boot.gd` of every area and module. `TStartMenu` holds the
 entries of the in-game menu, `TSavePreviews` what a save shows before loading, `TSettings` the
-player's options and `TAudio` the buses. Names and rules: `docs/dev/GAME_SHELL.md`.
+player's options and `TAudio` the buses. `TGameQuit` (`quit/`, a node the runtime's boot puts on the
+root) closes the game in order: it takes over the window's close and the back button
+(`auto_accept_quit` off), emits `closing` (battles stop their simulator thread, the network waits for
+its UPnP threads), leaves online sessions, pauses the tree, stops every sound and quits
+`SETTLE_FRAMES` (3) frames later, so nothing is reported still in use at exit; games call
+`TGameQuit.request_quit()` instead of `SceneTree.quit()`. Names and rules: `docs/dev/GAME_SHELL.md`.
 
 ## Multiplayer model
 

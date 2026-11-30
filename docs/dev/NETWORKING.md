@@ -426,7 +426,11 @@ router, router without UPnP, and timed out: if no result arrives within `upnp_de
 from an abandoned or closed attempt is never reported; if it had mapped the port, the mapping is
 deleted (by the worker itself, or on a cleanup thread). `close()` abandons a running attempt and
 deletes an active mapping on a cleanup thread; `background_work_pending()` is true until those
-threads are joined by `poll()`. Freeing the transport waits for its threads. Set `use_upnp = false`
+threads are joined by `poll()`. Freeing the transport waits for its threads. A closed transport is
+not polled any more and its running thread keeps it alive, so transports with a thread still running
+are kept in a static list and the game waits for them when it closes (`_finish_all`, on the root's
+`tree_exiting`): closing right after opening a room takes up to the UPnP timeout longer, instead of
+Godot destroying a running thread. Set `use_upnp = false`
 to skip UPnP (most tests do).
 
 ### Room search on the local network
@@ -494,6 +498,16 @@ session's 10 s, since the answer goes back through a chat.
 when the `webrtc-native` GDExtension registered `WebRTCLibPeerConnection`; otherwise
 `is_available()` is false, `unavailable_reason()` explains it, and `host()` / `join()` return
 `ERR_UNAVAILABLE` without creating any WebRTC object. Tessera does not ship the extension.
+
+On a device without an internet IPv6 address (`has_global_ipv6`: none in 2000::/3), `host()` and
+`join()` start looking up the STUN servers' IPv4 addresses (`IP.resolve_hostname_queue_item`), and
+`ice_configuration()` gives ICE those addresses once known (`stun_urls`). Given the names, ICE also
+tried their IPv6 addresses and libjuice logged "Send failed, errno=101" (network unreachable) on
+every connection before going on over IPv4; a real failure (no server answers, a network that
+blocks the link) still shows as before. When the other side closes its connection at once (a
+session's `leave` closes the peer), the library may log "SCTP reset stream ... failed, errno=2" on the
+side that stays: its channel's polite close reaches a peer already gone. It is harmless and left as
+is: closing in two steps would delay every session's end.
 
 #### Adding webrtc-native to a game
 

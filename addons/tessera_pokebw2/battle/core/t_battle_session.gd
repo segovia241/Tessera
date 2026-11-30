@@ -397,6 +397,10 @@ func start() -> Error:
 	var tree: SceneTree = Engine.get_main_loop() as SceneTree
 	if tree != null:
 		tree.process_frame.connect(poll)
+		tree.root.tree_exiting.connect(_on_game_closing)
+		var quitter: TGameQuit = TGameQuit.instance()
+		if quitter != null:
+			quitter.closing.connect(_on_game_closing)
 		_hooked_tree = tree
 	return OK
 
@@ -639,9 +643,28 @@ func _join() -> void:
 	if _hooked_tree != null:
 		if _hooked_tree.process_frame.is_connected(poll):
 			_hooked_tree.process_frame.disconnect(poll)
+		if _hooked_tree.root != null and _hooked_tree.root.tree_exiting.is_connected(_on_game_closing):
+			_hooked_tree.root.tree_exiting.disconnect(_on_game_closing)
+		var quitter: TGameQuit = TGameQuit.instance()
+		if quitter != null and quitter.closing.is_connected(_on_game_closing):
+			quitter.closing.disconnect(_on_game_closing)
 		_hooked_tree = null
 	_core.backend = null
 	_core.ais.clear()
+
+
+## The game is closing during the battle (`TGameQuit.closing`, or the root leaving the tree when the
+## game quits at once): stops the worker and waits for it now, then closes the simulator (its battle
+## holds the Dex). The session may be kept alive by a static (the screen's
+## battle) that Godot frees only after its threads, too late to wait for this one.
+func _on_game_closing() -> void:
+	if _thread == null:
+		return
+	var backend: TBattleBackend = _core.backend
+	cancel()
+	_shutdown(false)
+	if backend != null and backend.has_method("close"):
+		backend.call("close")
 
 
 func _shutdown(deliver: bool) -> void:

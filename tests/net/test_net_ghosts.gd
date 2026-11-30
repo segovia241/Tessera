@@ -107,6 +107,10 @@ func _test_sight() -> void:
 	ghost.ghost = true
 	world.add_actor(ghost)
 	check(TBw2Trainers.sees(world, trainer, Vector2i(5, 1), 5), "a ghost in between hides nothing from a trainer")
+	var pokemon: TActor = TActor.new(Vector2i(2, 1), TDir.RIGHT)
+	pokemon.follower = true
+	world.add_actor(pokemon)
+	check(TBw2Trainers.sees(world, trainer, Vector2i(5, 1), 5), "nor does the Pokémon walking behind a player")
 	var npc: TActor = TActor.new(Vector2i(4, 1), TDir.DOWN)
 	world.add_actor(npc)
 	check(not TBw2Trainers.sees(world, trainer, Vector2i(5, 1), 5), "a character in between still does")

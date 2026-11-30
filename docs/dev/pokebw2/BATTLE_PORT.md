@@ -102,7 +102,10 @@ Showdown's `|win|` line does; `winner_side` gives its side id. `forfeit(side)` w
 `close()` runs by itself: it calls `Battle.destroy()` and clears every battle, side, Pokémon,
 action, field and queue object, since their reference cycles would otherwise keep each battle alive.
 `warm_up()` plays a hidden battle; `release_caches()` breaks the Dex's cycles, drops it (the next
-`start` builds a new one) and clears the bridge, index, Dex id, schema and JS caches.
+`start` builds a new one) and clears the bridge, index, Dex id, schema and JS caches. The Dex stays
+loaded between battles on purpose (Pokémon data reads it too), so `release_on_quit()`, called by the
+battle module's boot, releases it when the game closes; without it Godot reports the Dex's scripts
+still in use at exit.
 
 The static caches are shared by every engine in the process and are not locked: run battles from one
 thread at a time, or give the caches a lock before running several battle threads at once.

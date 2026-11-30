@@ -21,6 +21,9 @@ var gather_timeout_ticks: int = 300
 var is_host: bool = false
 
 var _rtc: WebRTCMultiplayerPeer
+## STUN host -> IPv4 lookup started by `host` and `join` (`IP.resolve_hostname_queue_item`), read by
+## `ice_configuration` (see `stun_urls`).
+var _stun_lookups: Dictionary[String, int] = {}
 var _pending: Dictionary[int, Dictionary] = {}
 var _done: Array[int] = []
 
@@ -31,6 +34,51 @@ static func is_supported() -> bool:
 
 func _init(p_signaling: TNetSignaling = null) -> void:
 	set_signaling(p_signaling if p_signaling != null else TNetInviteSignaling.new())
+
+
+## Starts looking up the STUN servers' IPv4 addresses when this device has no internet IPv6 (see
+## `stun_urls`); `host` and `join` call it after closing what was open.
+func _start_stun_lookups() -> void:
+	if has_global_ipv6():
+		return
+	for url: String in stun_servers:
+		var server: String = _stun_host(url)
+		if not server.is_empty() and not server.is_valid_ip_address() and not _stun_lookups.has(server):
+			_stun_lookups[server] = IP.resolve_hostname_queue_item(server, IP.TYPE_IPV4)
+
+
+## Whether this device has an IPv6 address on the internet (2000::/3). Without one, a STUN server's
+## IPv6 address cannot be reached: WebRTC would still try it and log "Send failed, errno=101"
+## (network unreachable) before going on over IPv4.
+static func has_global_ipv6() -> bool:
+	for address: String in IP.get_local_addresses():
+		if address.contains(":"):
+			var first: String = address.split(":")[0].to_lower()
+			if first.length() == 4 and (first.begins_with("2") or first.begins_with("3")):
+				return true
+	return false
+
+
+## The STUN servers for ICE. On a device without internet IPv6, each one whose IPv4 address is
+## already known goes as that address, so ICE asks it over IPv4 only; one not resolved yet keeps its
+## name. Real failures (no server answers, a network that blocks the link) are reported as before.
+func stun_urls() -> Array:
+	var out: Array = []
+	for url: String in stun_servers:
+		var server: String = _stun_host(url)
+		var id: int = _stun_lookups.get(server, -1)
+		if id >= 0 and IP.get_resolve_item_status(id) == IP.RESOLVER_STATUS_DONE:
+			var ip: String = IP.get_resolve_item_address(id)
+			if ip.is_valid_ip_address() and not ip.contains(":"):
+				out.append(url.replace(server, ip))
+				continue
+		out.append(url)
+	return out
+
+
+static func _stun_host(url: String) -> String:
+	var rest: String = url.trim_prefix("stun:").trim_prefix("stuns:")
+	return rest.split(":")[0] if not rest.begins_with("[") else ""
 
 
 func kind() -> StringName:
@@ -62,7 +110,7 @@ func add_turn_server(url: String, username: String, credential: String) -> void:
 func ice_configuration() -> Dictionary:
 	var servers: Array = []
 	if not stun_servers.is_empty():
-		servers.append({"urls": Array(stun_servers)})
+		servers.append({"urls": stun_urls()})
 	for t: Dictionary in turn_servers:
 		servers.append(t)
 	return {"iceServers": servers}
@@ -73,6 +121,7 @@ func host() -> Error:
 		set_status_key("NET_WEBRTC_UNAVAILABLE")
 		return ERR_UNAVAILABLE
 	close()
+	_start_stun_lookups()
 	is_host = true
 	_rtc = WebRTCMultiplayerPeer.new()
 	var err: Error = _rtc.create_server()
@@ -104,6 +153,7 @@ func join() -> Error:
 		set_status_key("NET_WEBRTC_UNAVAILABLE")
 		return ERR_UNAVAILABLE
 	close()
+	_start_stun_lookups()
 	is_host = false
 	set_status_key("NET_WEBRTC_PASTE_INVITE")
 	return OK
@@ -165,6 +215,9 @@ func close() -> void:
 	_pending.clear()
 	super.close()
 	_rtc = null
+	for id: int in _stun_lookups.values():
+		IP.erase_resolve_item(id)
+	_stun_lookups.clear()
 
 
 func _new_peer_id() -> int:

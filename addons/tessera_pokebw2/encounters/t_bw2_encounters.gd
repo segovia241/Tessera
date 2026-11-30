@@ -134,7 +134,7 @@ static func attach(map: TesseraMap) -> void:
 	if not world.step_started.is_connected(started):
 		world.step_started.connect(started)
 		world.bumped.connect(_on_bumped)
-		world.step_finished.connect(_on_step_finished.bind(map))
+		world.step_finished.connect(_on_world_step_finished.bind(map.get_instance_id()))
 	reset(map)
 
 
@@ -160,6 +160,15 @@ static func _on_step_started(actor: TActor, from_cell: Vector2i, _dir: int, _spe
 static func _on_bumped(actor: TActor, _dir: int, _flags: int) -> void:
 	if actor.controller is TPlayerController:
 		_bumped[actor.id] = true
+
+
+## The world's step carries the map by its instance id: the world may outlive the map (a
+## multiplayer host keeps the world of a map nobody shows), and a freed map bound to a signal fails
+## to convert before the handler can check it.
+static func _on_world_step_finished(actor: TActor, map_id: int) -> void:
+	var map: TesseraMap = instance_from_id(map_id) as TesseraMap if is_instance_id_valid(map_id) else null
+	if map != null:
+		_on_step_finished(actor, map)
 
 
 static func _on_step_finished(actor: TActor, map: TesseraMap) -> void:

@@ -72,7 +72,9 @@ the host).
 Without a backend it calls the static `TBattleSession.backend_factory` (to be set to make
 `TShowdownEngine`s). `start()` starts one `Thread` per session; every backend call (`start`,
 `choose`, `undo`, `forfeit`) runs on it, in the order the main thread queued them (a `Mutex`-guarded
-command list and a `Semaphore`). The main thread never waits for a turn.
+command list and a `Semaphore`). The main thread never waits for a turn. If the game closes during a
+battle (the root's `tree_exiting`), the session cancels it, waits for the worker and closes the
+backend: the battle screen keeps the session in a static, which Godot frees only after its threads.
 
 - **Batches**: what the backend emits during one command (events, requests, rejections, accepted
   choices, the end) is collected on the worker and handed over as one batch. `poll()` delivers

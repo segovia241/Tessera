@@ -73,12 +73,32 @@ static func watch(data: TBw2FieldEvent) -> void:
 		return
 	if not _watching.has(data):
 		_watching.append(data)
-	var on_step: Callable = _on_step.bind(map)
+	var on_step: Callable = _on_world_step.bind(map.get_instance_id())
 	if not map.world.step_finished.is_connected(on_step):
 		map.world.step_finished.connect(on_step)
-	var on_turn: Callable = _on_turn.bind(map)
+	var on_turn: Callable = _on_world_turn.bind(map.get_instance_id())
 	if not map.world.turned.is_connected(on_turn):
 		map.world.turned.connect(on_turn)
+
+
+## The world's signals carry the map by its instance id: the world may outlive the map (a
+## multiplayer host keeps the world of a map nobody shows), and a freed map bound to a signal fails
+## to convert before a handler can check it.
+static func _on_world_step(actor: TActor, map_id: int) -> void:
+	var map: TesseraMap = _live_map(map_id)
+	if map != null:
+		_on_step(actor, map)
+
+
+static func _on_world_turn(actor: TActor, dir: int, map_id: int) -> void:
+	var map: TesseraMap = _live_map(map_id)
+	if map != null:
+		_on_turn(actor, dir, map)
+
+
+static func _live_map(map_id: int) -> TesseraMap:
+	var map: TesseraMap = instance_from_id(map_id) as TesseraMap if is_instance_id_valid(map_id) else null
+	return map if map != null and map.is_inside_tree() else null
 
 
 ## A watching trainer turned: it may face a player who stands still in its line.
@@ -155,7 +175,8 @@ static func _can_spot(data: TBw2FieldEvent, map: TesseraMap, player_actor: TActo
 
 
 ## Whether a character at `trainer` sees `cell`: straight ahead, within `sight` cells, nothing
-## blocking or standing in between (another player, a ghost, does not hide anything).
+## blocking or standing in between (another player, a ghost, does not hide anything, nor does a
+## Pokémon walking behind its trainer, `TActor.follower`, which the player also walks through).
 static func sees(world: TWorld, trainer: TActor, cell: Vector2i, sight: int) -> bool:
 	var ahead: Vector2i = TDir.vector(trainer.facing)
 	var offset: Vector2i = cell - trainer.cell
@@ -167,7 +188,7 @@ static func sees(world: TWorld, trainer: TActor, cell: Vector2i, sight: int) -> 
 		if world.grid.is_blocked(between):
 			return false
 		for other: TActor in world.occupants(between):
-			if other != trainer and not other.ghost and other.footprint_has(other.cell, between):
+			if other != trainer and not other.ghost and not other.follower and other.footprint_has(other.cell, between):
 				return false
 	return true
 

@@ -92,15 +92,20 @@ static func load_effects() -> void:
 
 
 ## Plays the effects on `map`: when one of its characters enters a cell whose behavior has one.
+## The map is kept by its instance id: its world may outlive it (a multiplayer host keeps the world
+## of a map nobody shows, to check the steps of the players there), and a freed map bound to the
+## signal would fail to convert before the handler could check it.
 static func attach(map: TesseraMap) -> void:
-	if map.world == null or map.world.cell_entered.is_connected(_on_cell_entered.bind(map)):
+	var handler: Callable = _on_cell_entered.bind(map.get_instance_id())
+	if map.world == null or map.world.cell_entered.is_connected(handler):
 		return
-	map.world.cell_entered.connect(_on_cell_entered.bind(map))
+	map.world.cell_entered.connect(handler)
 
 
-static func _on_cell_entered(actor: TActor, cell: Vector2i, behavior: int, map: TesseraMap) -> void:
+static func _on_cell_entered(actor: TActor, cell: Vector2i, behavior: int, map_id: int) -> void:
 	var effect: Effect = for_behavior(behavior)
-	if effect == null or not is_instance_valid(map) or map.node_for_actor(actor) == null:
+	var map: TesseraMap = instance_from_id(map_id) as TesseraMap if is_instance_id_valid(map_id) else null
+	if effect == null or map == null or not map.is_inside_tree() or map.node_for_actor(actor) == null:
 		return
 	var sprite: TStepEffectSprite = TStepEffectSprite.new()
 	sprite.setup(effect, actor, cell, map)

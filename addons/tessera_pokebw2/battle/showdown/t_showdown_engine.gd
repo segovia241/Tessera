@@ -54,6 +54,17 @@ static func warm_up() -> void:
 	_lock.unlock()
 
 
+## Releases the caches when the game closes (the root leaves the tree): the Dex is kept between
+## battles on purpose (`warm_up`, and Pokémon data reads it), and its tables point at each other, so
+## Godot would report them still in use at exit.
+static func release_on_quit() -> void:
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	if tree == null or tree.root == null:
+		return
+	if not tree.root.tree_exiting.is_connected(release_caches):
+		tree.root.tree_exiting.connect(release_caches)
+
+
 static func release_caches() -> void:
 	_lock.lock()
 	_release_caches()

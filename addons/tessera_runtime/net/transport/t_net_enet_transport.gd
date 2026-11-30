@@ -29,6 +29,10 @@ var _generation: int = 0
 var _workers: Dictionary[int, Thread] = {}
 var _results: Array[Dictionary] = []
 var _cleanups: Array[Thread] = []
+## Transports with a UPnP thread still running. A closed transport is not polled any more and its
+## thread keeps it alive, so the game waits for them when it closes (`_finish_all`); otherwise
+## Godot would destroy a running thread at exit.
+static var _busy: Array[TNetEnetTransport] = []
 var _deadline: int = 0
 var _mapper: TNetPortMapper
 var _mapped_port: int = 0
@@ -93,6 +97,7 @@ func start_upnp() -> void:
 	var mapper: TNetPortMapper = port_mapper if port_mapper != null else TNetUpnpPortMapper.new()
 	var thread: Thread = Thread.new()
 	_workers[gen] = thread
+	_track()
 	thread.start(_upnp_work.bind(mapper, gen, port, upnp_timeout_ms))
 
 
@@ -108,6 +113,8 @@ func poll() -> void:
 		if not _cleanups[i].is_alive():
 			_cleanups[i].wait_to_finish()
 			_cleanups.remove_at(i)
+	if _workers.is_empty() and _cleanups.is_empty():
+		_busy.erase(self)
 
 
 func close() -> void:
@@ -256,9 +263,31 @@ func _remove_mapping() -> void:
 func _start_cleanup(mapper: TNetPortMapper, p_port: int) -> void:
 	var thread: Thread = Thread.new()
 	_cleanups.append(thread)
+	_track()
 	thread.start(mapper.delete_mapping.bind(p_port))
 
 
+func _track() -> void:
+	if not _busy.has(self):
+		_busy.append(self)
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	if tree != null and tree.root != null and not tree.root.tree_exiting.is_connected(_finish_all):
+		tree.root.tree_exiting.connect(_finish_all)
+	var quitter: TGameQuit = TGameQuit.instance()
+	if quitter != null and not quitter.closing.is_connected(_finish_all):
+		quitter.closing.connect(_finish_all)
+
+
+## The game is closing: waits for every UPnP thread still running and undoes the ports they opened.
+static func _finish_all() -> void:
+	var waiting: Array[TNetEnetTransport] = _busy.duplicate()
+	_busy.clear()
+	for transport: TNetEnetTransport in waiting:
+		transport._wait_all()
+
+
+## Freed: waits for its threads and undoes its ports (inline: a script method cannot be called
+## while the object is being deleted).
 func _notification(what: int) -> void:
 	if what != NOTIFICATION_PREDELETE:
 		return
@@ -274,6 +303,28 @@ func _notification(what: int) -> void:
 	_results.clear()
 	if _mapper != null and _mapped_port != 0:
 		_mapper.delete_mapping(_mapped_port)
+	for thread: Thread in _cleanups:
+		thread.wait_to_finish()
+	_cleanups.clear()
+
+
+## Waits for the UPnP threads, deletes the port mappings they or this transport made.
+func _wait_all() -> void:
+	_mutex.lock()
+	_generation += 1
+	_mutex.unlock()
+	for gen: int in _workers:
+		_workers[gen].wait_to_finish()
+	_workers.clear()
+	for r: Dictionary in _results:
+		if r["mapped"]:
+			(r["mapper"] as TNetPortMapper).delete_mapping(r["port"])
+	_results.clear()
+	if _mapper != null and _mapped_port != 0:
+		_mapper.delete_mapping(_mapped_port)
+	_mapper = null
+	_mapped_port = 0
+	upnp_mapped = false
 	for thread: Thread in _cleanups:
 		thread.wait_to_finish()
 	_cleanups.clear()
