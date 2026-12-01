@@ -62,8 +62,9 @@ const KEEP_GAUGES: PackedStringArray = ["transform", "mirrormove", "naturepower"
 ## the menu framing.
 @export var wander_smooth: bool = true
 @export var wander_release: int = 16
-## The wander goes on while the player goes through the menus and chooses; only a move or an effect
-## that uses the camera ends it. Off: B2W2's cuts (command screen, doubles move screen, choosing).
+## The wander goes on while the player goes through the menus (a Tessera choice); the choice takes
+## the camera back to the default framing (`leave_menu`), as B2W2. Off: B2W2's cuts at each menu
+## (command screen, doubles move screen).
 @export var wander_through_menus: bool = true
 
 var speed: float = 1.0
@@ -331,12 +332,11 @@ func menu_changed() -> void:
 	_update_processing()
 
 
-## The player chose: B2W2's 0x236, back to the default framing over 16 frames, sprite scale reset.
-## A wander already playing goes on until a move or an effect takes the camera (`_end_idle`).
+## The player chose: B2W2's 0x236, back to the default framing over 16 frames, sprite scale reset,
+## from wherever the camera is, a wander included (it goes on through the menus, not past the
+## choice), so the move's animation starts from the default framing (`wait_free`).
 func leave_menu() -> void:
-	if _wandering():
-		return
-	var was_idle: bool = _idle_on
+	var was_idle: bool = _idle_on or _idle_playing
 	_stop_idle()
 	_idle_on = false
 	if not was_idle and is_at_default() and not mcss_scaled and not camera_saved:
@@ -374,6 +374,12 @@ func script_stopped() -> void:
 
 func is_moving() -> bool:
 	return enabled and rig != null and (mover.is_moving() or _scaling())
+
+
+## Waits for the camera command playing (the way back to the default framing after a choice), so
+## an animation starts from where it ends.
+func wait_free() -> void:
+	await _wait_free()
 
 
 ## Effects wait for the one playing, as B2W2 queues them (`BtlvEffect_DelayedMoveTask`).

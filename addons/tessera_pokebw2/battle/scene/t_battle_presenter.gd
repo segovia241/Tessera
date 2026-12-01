@@ -1006,6 +1006,8 @@ func _play_boost(event: TBattleEvent) -> void:
 func play_move_animation(user: TBattleSlot, target: TBattleSlot, move_id: String, variant: int) -> void:
 	_note_effect(&"move", user.mon.key if user.mon != null else "")
 	await hide_ui(TBattleCamera.hides_gauges(move_id))
+	if camera != null:
+		await camera.wait_free()
 	animation_started.emit(move_id)
 	if effects.move_animation(user, move_id) != null:
 		await effects.play_move_animation(user, target, move_id, variant, camera)

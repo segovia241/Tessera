@@ -112,7 +112,8 @@ the generated data and shots; the backdrop covers every shot; Work Up, Shell Sma
 Growl from Showdown's own protocol; Growl in doubles; HP box rules over the whole singles_001 battle
 and the fallback of Torch Song; doubles command framing, wide move menu, back, choice; idle wander
 (`_test_idle_wander`: starts after `idle_ticks`, keeps going, leaving returns to default;
-menus and choosing leave a wander going, a camera effect ends it, `wander_through_menus` off cuts it;
+the menus leave a wander going, the choice ends it and plays 0x236 back to the default framing,
+a new command menu wanders again, a camera effect ends it, `wander_through_menus` off cuts it;
 `_test_idle_wander_smooth`: `b2w2_ticks`, the glide's easing, a doubles wander sweeping the stage
 with no jump between ticks, a cut wander easing back onto the menu framing, `wander_smooth` off);
 timed playback ending at rest without processing or allocating; no orphan nodes.
@@ -154,15 +155,19 @@ numbers, is in `BATTLE_CAMERA_B2W2.md` ("Idle wander").
    the camera state as it is. A wander starts from the framing shown (`mover.cut(_shown(...))`) and
    its return to SAVED goes to the menu framing (`_limited(saved_state)`), so nothing jumps.
 6. With `wander_through_menus` (the default, a Tessera choice) a wander that is playing goes on
-   through every menu (Fight, Pokémon, Bag, Info, targets, the next Pokémon's command menu) and
-   through the choice: `command_select`, `move_menu`, `menu_changed` and `leave_menu` leave it alone
-   (`_wandering()`). Only a move or an effect that uses the camera ends it (`play_move`,
-   `play_effect`, `play_effect_between`, `focus`, `begin_script` call `_end_idle()`), and that
-   track starts from where the wander was. When no wander is playing those menus act as before.
+   through every menu (Fight, Pokémon, Bag, Info, targets, the next Pokémon's command menu):
+   `command_select`, `move_menu` and `menu_changed` leave it alone (`_wandering()`). The choice
+   ends it as B2W2 does: `leave_menu` stops it and plays 0x236 from wherever the camera is to the
+   default framing over 16 frames, and the presenter waits for it (`TBattleCamera.wait_free`)
+   before a move's animation starts, so every move starts from the default framing. Until
+   2026-11-30 the wander went on through the choice and the move's camera started from where the
+   wander was, while its animation already played (measured: the wander went 94 frames past the
+   choice). A move or an effect that uses the camera also ends a wander (`play_move`,
+   `play_effect`, `play_effect_between`, `focus`, `begin_script` call `_end_idle()`).
 7. When a wander is cut otherwise (`wander_through_menus` off), `_free_on` turns off and
    `_free_left` counts `wander_release` ticks during which `_shown()` blends from the free view to
    the menu framing (smoothstep), whatever track runs next. Choosing (`leave_menu`) turns `_idle_on`
-   off and plays 0x236 as before.
+   off and plays 0x236, as with the option on.
 
 ### Settings (node `Camera` of `battle_scene.tscn`)
 
