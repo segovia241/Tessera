@@ -11,8 +11,11 @@ extends CanvasLayer
 ##   night do not glare. As it gets dark the map's `TesseraLight` nodes come on: around each the
 ##   map keeps its colours. Which light a map gets is its properties' (`TMapProperties.light`, by
 ##   default from its kind): outdoors the hour's tint and cloud shadows, indoors neither, and a
-##   cave `underground_tint` at any hour with a stronger vignette. A map whose properties turn
+##   cave `underground_tint` at any hour with a stronger vignette. Indoors the bloom keeps only
+##   `indoor_bloom` of its strength (none by default). A map whose properties turn
 ##   `screen_effects` off gets nothing at all.
+## - Lit windows: a map's `TesseraWindowLight` nodes glow and throw their light on the ground, at
+##   `window_day` of their strength by day and full once the lamps are fully on (`night`).
 ## - Weather: outdoors, the map's weather (`TWeather.current`) brings its mood (`weather_moods`, a
 ##   `TScreenWeatherMood` each): rain mutes the colours and the glow under an even sky, harsh sun
 ##   brings the sunlight (the midtones rise and warm a little, as pokeemerald's drought tables do,
@@ -50,6 +53,8 @@ extends CanvasLayer
 @export_range(0.0, 1.0) var lights_full: float = 0.68
 ## How much of the colour boost (saturation and contrast over 1) a fully dark tint takes away.
 @export_range(0.0, 1.0) var tint_calm: float = 0.85
+## How lit the windows (`TesseraWindowLight`) are by day; at night they are fully lit.
+@export_range(0.0, 1.0) var window_day: float = 0.2
 ## Cloud shadows weaken by this much at night.
 @export_range(0.0, 1.0) var night_cloud_fade: float = 0.75
 ## The tint of maps lit as a cave, whatever the hour, and how much stronger the vignette is there:
@@ -76,6 +81,9 @@ extends CanvasLayer
 @export var bloom_strength: float = 1.2
 @export_range(0.0, 1.0) var bloom_threshold: float = 0.66
 @export var bloom_radius: float = 5.0
+## How much of the bloom maps lit as indoors keep: their floors and walls are light almost
+## everywhere, past the threshold, and the glow washes them out.
+@export_range(0.0, 1.0) var indoor_bloom: float = 0.0
 @export_group("Vignette")
 @export_range(0.0, 1.0) var vignette_strength: float = 0.32
 @export_group("")
@@ -189,17 +197,19 @@ func _light(map: TesseraMap, origin: Vector2, zoom: Vector2) -> void:
 	_material.set_shader_parameter(&"saturation", (lerpf(saturation, 1.0, calm) if _colour_on else 1.0) * _mood[1])
 	_material.set_shader_parameter(&"contrast", (lerpf(contrast, 1.0, calm) if _colour_on else 1.0) * _mood[2])
 	_material.set_shader_parameter(&"brightness", (brightness if _colour_on else 1.0) * _mood[3])
-	_material.set_shader_parameter(&"bloom_strength", bloom_strength * _mood[4] if _bloom_on else 0.0)
+	var bloom_share: float = indoor_bloom if lit == TMapProperties.Light.INDOORS else 1.0
+	_material.set_shader_parameter(&"bloom_strength", bloom_strength * _mood[4] * bloom_share if _bloom_on else 0.0)
 	_material.set_shader_parameter(&"sun", _mood[5] * (1.0 - night))
 	_material.set_shader_parameter(&"sun_lift", sun_lift)
 	_material.set_shader_parameter(&"sun_warmth", Vector3(sun_warmth.r, sun_warmth.g, sun_warmth.b))
 	_material.set_shader_parameter(&"sun_breath", sun_breath)
 	_material.set_shader_parameter(&"sun_period", sun_period)
 	_material.set_shader_parameter(&"sun_rays", sun_rays)
+	var centre: Vector2 = (origin + get_viewport().get_visible_rect().size * 0.5) / zoom
+	_windows(map if _day_on else null, centre, night)
 	if night <= 0.0:
 		_material.set_shader_parameter(&"light_count", 0)
 		return
-	var centre: Vector2 = (origin + get_viewport().get_visible_rect().size * 0.5) / zoom
 	var found_lights: Array[Array] = []
 	for node: Node in get_tree().get_nodes_in_group(TesseraLight.GROUP):
 		var lamp: TesseraLight = node as TesseraLight
@@ -220,6 +230,43 @@ func _light(map: TesseraMap, origin: Vector2, zoom: Vector2) -> void:
 	_material.set_shader_parameter(&"light_count", mini(found_lights.size(), MAX_LIGHTS))
 	_material.set_shader_parameter(&"lights", places)
 	_material.set_shader_parameter(&"light_colours", colours)
+
+
+## Gives the shader the lit windows of `map` nearest to `centre` (none without a map) and how lit
+## they are at this `night`.
+func _windows(map: TesseraMap, centre: Vector2, night: float) -> void:
+	var found: Array[Array] = []
+	if map != null:
+		for node: Node in get_tree().get_nodes_in_group(TesseraWindowLight.GROUP):
+			var window: TesseraWindowLight = node as TesseraWindowLight
+			if window != null and window.is_visible_in_tree() and map.is_ancestor_of(window):
+				var glass: Rect2 = window.glass_in(map)
+				found.append([glass.get_center().distance_squared_to(centre), window, glass])
+	found.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))
+	var count: int = mini(found.size(), MAX_LIGHTS)
+	var glasses: PackedVector4Array = PackedVector4Array()
+	var colours: PackedVector4Array = PackedVector4Array()
+	var shapes: PackedVector4Array = PackedVector4Array()
+	var drops: PackedFloat32Array = PackedFloat32Array()
+	for i: int in MAX_LIGHTS:
+		if i < count:
+			var window: TesseraWindowLight = found[i][1] as TesseraWindowLight
+			var glass: Rect2 = found[i][2] as Rect2
+			glasses.append(Vector4(glass.position.x, glass.position.y, glass.size.x, glass.size.y))
+			colours.append(Vector4(window.colour.r, window.colour.g, window.colour.b, window.glow))
+			shapes.append(Vector4(window.halo, window.throw_length, window.throw_spread, window.throw_energy))
+			drops.append(window.drop)
+		else:
+			glasses.append(Vector4.ZERO)
+			colours.append(Vector4.ZERO)
+			shapes.append(Vector4.ZERO)
+			drops.append(0.0)
+	_material.set_shader_parameter(&"window_count", count)
+	_material.set_shader_parameter(&"window_strength", lerpf(window_day, 1.0, night))
+	_material.set_shader_parameter(&"windows", glasses)
+	_material.set_shader_parameter(&"window_colours", colours)
+	_material.set_shader_parameter(&"window_shapes", shapes)
+	_material.set_shader_parameter(&"window_drops", drops)
 
 
 ## Moves the mood showing toward the one of `map`'s weather (none: no mood) at the blend's pace.

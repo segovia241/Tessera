@@ -1,7 +1,8 @@
 shader_type canvas_item;
 render_mode unshaded;
 // The map's screen effects (`TesseraScreenEffects` sets the uniforms; an effect at 0 costs nothing):
-// the light of the hour (a tint, and at night lights that give the map its colours back), cloud
+// the light of the hour (a tint, and at night lights that give the map its colours back; lit
+// windows that glow and throw light on the ground, faint by day), cloud
 // shadows that stay on the ground, sunlight (harsh sun: lifted midtones and faint rays), colour
 // grading, bloom of the bright parts and a vignette.
 
@@ -42,6 +43,17 @@ uniform float bloom_radius = 5.0;
 
 uniform float vignette = 0.0;
 
+// Lit windows (`TesseraWindowLight`), in map pixels: the glass (x, y of its top-left corner, width,
+// height), its colour and glow, its halo, the length, spread and strength of the light it throws on
+// the ground, and how far below the glass the ground starts. `window_strength` is how lit they are
+// now (faint by day).
+uniform int window_count = 0;
+uniform float window_strength = 0.0;
+uniform vec4 windows[16];
+uniform vec4 window_colours[16];
+uniform vec4 window_shapes[16];
+uniform float window_drops[16];
+
 const int TAPS = 12;
 const float GOLDEN = 2.39996323;
 
@@ -76,6 +88,37 @@ void fragment() {
 			}
 		}
 		colour *= min(light, vec3(1.25));
+	}
+	if (window_count > 0 && window_strength > 0.0) {
+		// Where a window's light falls, the map loses the hour's tint and takes the light's colour
+		// instead (as the lamps do); the glass shines in its own colours, warmed by the light's.
+		vec2 place = (uv / pixel + view_origin) / world_scale;
+		vec3 base = colour / max(day_tint, vec3(0.2));
+		float shine = dot(base, vec3(0.299, 0.587, 0.114));
+		for (int i = 0; i < window_count; i++) {
+			vec4 glass = windows[i];
+			vec4 shape = window_shapes[i];
+			vec3 tint = window_colours[i].rgb;
+			vec2 centre = glass.xy + glass.zw * 0.5;
+			float away = length(max(abs(place - centre) - glass.zw * 0.5, vec2(0.0)));
+			float inside = 1.0 - smoothstep(0.0, 1.0, away);
+			float halo = shape.x > 0.0 ? exp(-pow(away / shape.x, 2.0) * 2.0) * (1.0 - inside) : 0.0;
+			float pool = 0.0;
+			if (shape.y > 0.0) {
+				float down = place.y - (glass.y + glass.w + window_drops[i]);
+				float half_width = glass.z * 0.5 + shape.z * shape.y * 0.5;
+				float across = (place.x - centre.x) / half_width;
+				pool = exp(-across * across * 1.6) * exp(-pow(max(down, 0.0) / shape.y, 2.0) * 2.2)
+					* smoothstep(-2.0, 1.0, down) * shape.w;
+			}
+			float reach = clamp((pool * 0.85 + halo * 0.6) * window_strength, 0.0, 1.0);
+			colour = mix(colour, base * mix(vec3(1.0), tint, 0.55) * (1.0 + 0.2 * reach), reach);
+			float lit_glass = clamp(inside * window_strength, 0.0, 1.0);
+			vec3 glass_colour = base * (vec3(0.7) + tint * 0.5) * (1.0 + window_colours[i].a * (0.4 + shine))
+				+ tint * window_colours[i].a * 0.12;
+			colour = mix(colour, glass_colour, lit_glass);
+			colour += tint * halo * 0.06 * window_strength;
+		}
 	}
 	if (sun > 0.0) {
 		// Midtones rise and take the sun's warmth, black and white stay (as pokeemerald's drought

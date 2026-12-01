@@ -30,12 +30,20 @@ whole thing off.
   weather**; in Godot: the map's Properties resource, Environment):
   - **Light**: *By kind of place* (the default: Indoors and Underwater maps as indoors,
     Underground ones as caves, the rest as outdoors), *Outdoors* (the hour's tint and cloud
-    shadows), *Indoors* (neither) or *Cave* (darker, the same at any hour: its own tint and a
+    shadows), *Indoors* (neither, and no glow: an indoor map's light floors would wash out;
+    `indoor_bloom` in the effects scene gives it back) or *Cave* (darker, the same at any hour: its own tint and a
     stronger vignette, `underground_tint` and `underground_vignette` in the effects scene).
   - **Screen effects**: off, the map gets no effect at all, as the art was drawn.
 - For a street lamp or a window, add a **TesseraLight** node to the map where the light is and set
   its **Radius** (map pixels), **Colour** and **Energy**. The sixteen lights nearest to the view
   are drawn.
+- For a lit window or a shop's glass door, add a **TesseraWindowLight** node: put it on the top-left
+  corner of the glass and set its **Size** to the glass (the editor shows the rectangle). At dusk and
+  night the glass shines, its light falls on the wall around it (**Halo**) and on the ground in front
+  of the building as a soft pool: **Drop** is how many pixels below the glass the ground starts,
+  **Throw Length**, **Throw Spread** and **Throw Energy** its reach, width and strength. By day it is
+  faint (**Window Day** in the effects scene, 0.2). Oldale Town in the Pokémon template has them on
+  the mart, the Pokémon Center and the houses.
 
 ## Changing how they look
 

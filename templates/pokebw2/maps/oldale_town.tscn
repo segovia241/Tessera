@@ -17,6 +17,7 @@
 [ext_resource type="Script" path="res://addons/tessera_runtime/ui/tessera_name_tags.gd" id="15_auin0"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/script/nodes/tessera_map_scripts.gd" id="17_linuo"]
 [ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_green_small.ttf" id="name_tag_font"]
+[ext_resource type="Script" path="res://addons/tessera_runtime/effects/tessera_window_light.gd" id="30_wlight"]
 
 [sub_resource type="Resource" id="Resource_li5n2"]
 script = ExtResource("2_tg256")
@@ -161,6 +162,50 @@ kind = 1
 target_map = "res://maps/oldale_town_mart.tscn"
 target_warp = &"warp_0"
 arrival_facing = 1
+
+[node name="MartDoorLight" type="Node2D" parent="." unique_id=905100100]
+position = Vector2(224, 93)
+script = ExtResource("30_wlight")
+size = Vector2(16, 16)
+colour = Color(0.45, 0.85, 1, 1)
+
+[node name="CenterDoorLight" type="Node2D" parent="." unique_id=905100101]
+position = Vector2(96, 253)
+script = ExtResource("30_wlight")
+size = Vector2(16, 16)
+colour = Color(1, 0.92, 0.8, 1)
+
+[node name="HouseWindowLight" type="Node2D" parent="." unique_id=905100102]
+position = Vector2(97, 106)
+script = ExtResource("30_wlight")
+size = Vector2(14, 11)
+colour = Color(1, 0.84, 0.52, 1)
+drop = 11.0
+
+[node name="HouseDoorLight" type="Node2D" parent="." unique_id=905100103]
+position = Vector2(83, 111)
+script = ExtResource("30_wlight")
+size = Vector2(10, 5)
+colour = Color(1, 0.84, 0.52, 1)
+halo = 4.0
+drop = 12.0
+throw_energy = 0.5
+
+[node name="House2WindowLight" type="Node2D" parent="." unique_id=905100104]
+position = Vector2(257, 250)
+script = ExtResource("30_wlight")
+size = Vector2(14, 11)
+colour = Color(1, 0.84, 0.52, 1)
+drop = 11.0
+
+[node name="House2DoorLight" type="Node2D" parent="." unique_id=905100105]
+position = Vector2(243, 255)
+script = ExtResource("30_wlight")
+size = Vector2(10, 5)
+colour = Color(1, 0.84, 0.52, 1)
+halo = 4.0
+drop = 12.0
+throw_energy = 0.5
 
 [node name="Network" type="Node" parent="." unique_id=897665212]
 process_physics_priority = -1

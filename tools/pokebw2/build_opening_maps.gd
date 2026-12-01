@@ -8,7 +8,7 @@ extends SceneTree
 ## The truck's door leads to Littleroot's `TruckExit`; the houses, the lab and Oldale's mart get
 ## their warps both ways; Mom, the truck, the lab's aide and Poké Balls and the mart's clerk are
 ## placed; the house's door trigger and each map's script file (`res://maps/<map>.pks`) are set; Route
-## 101 gets its wild table.
+## 101 gets its wild table; Oldale's shop doors and house windows get their lights (`OLDALE_WINDOWS`).
 ##
 ## The test woods: a guide in the truck (`InsideOfTruck_WoodsGuide`) gives a test team and sends the
 ## player to Petalburg Woods, which gets its wild table, its music, its warps to Route 104 both ways,
@@ -16,6 +16,19 @@ extends SceneTree
 ## the guide, the woods and Route 104's warps, on maps built before.
 
 const ACTOR: String = "res://addons/tessera_runtime/nodes/tessera_actor.gd"
+const WINDOW_LIGHT: String = "res://addons/tessera_runtime/effects/tessera_window_light.gd"
+## Oldale's lit glass (`TesseraWindowLight`): name, top-left corner and size in map pixels, colour,
+## and the values that differ from the node's (`drop`: the house fronts stand 11 px over the ground
+## under their windows). The mart's door is cool blue, the Pokémon Center's a warm white, the houses'
+## windows warm yellow.
+const OLDALE_WINDOWS: Array[Array] = [
+	["MartDoorLight", Vector2(224, 93), Vector2(16, 16), Color(0.45, 0.85, 1.0), {}],
+	["CenterDoorLight", Vector2(96, 253), Vector2(16, 16), Color(1.0, 0.92, 0.8), {}],
+	["HouseWindowLight", Vector2(97, 106), Vector2(14, 11), Color(1.0, 0.84, 0.52), {"drop": 11.0}],
+	["HouseDoorLight", Vector2(83, 111), Vector2(10, 5), Color(1.0, 0.84, 0.52), {"drop": 12.0, "halo": 4.0, "throw_energy": 0.5}],
+	["House2WindowLight", Vector2(257, 250), Vector2(14, 11), Color(1.0, 0.84, 0.52), {"drop": 11.0}],
+	["House2DoorLight", Vector2(243, 255), Vector2(10, 5), Color(1.0, 0.84, 0.52), {"drop": 12.0, "halo": 4.0, "throw_energy": 0.5}],
+]
 const EVENT: String = "res://addons/tessera_runtime/script/nodes/tessera_event.gd"
 const WARP: String = "res://addons/tessera_runtime/nodes/tessera_warp.gd"
 const TRIGGER: String = "res://addons/tessera_runtime/script/nodes/tessera_script_trigger.gd"
@@ -272,6 +285,20 @@ func _oldale() -> void:
 	var map: TesseraMap = _open("oldale_town")
 	_link(map, "warp_3", "oldale_town_mart", "warp_0")
 	_link(map, "warp_2", "oldale_town_pokemon_center_1f", "warp_0")
+	for entry: Array in OLDALE_WINDOWS:
+		var old: Node = map.get_node_or_null(str(entry[0]))
+		if old != null:
+			map.remove_child(old)
+			old.free()
+		var light: Node2D = (load(WINDOW_LIGHT) as GDScript).new() as Node2D
+		light.name = str(entry[0])
+		light.position = entry[1] as Vector2
+		light.set("size", entry[2] as Vector2)
+		light.set("colour", entry[3] as Color)
+		var values: Dictionary = entry[4] as Dictionary
+		for key: Variant in values:
+			light.set(str(key), values[key])
+		map.add_child(light)
 	_save(map, "oldale_town")
 
 

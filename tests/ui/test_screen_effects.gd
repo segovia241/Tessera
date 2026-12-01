@@ -36,6 +36,7 @@ func run() -> void:
 	TScreenEffects.toggle(TScreenEffects.BLOOM)
 	check(TScreenEffects.is_on(TScreenEffects.ENABLED) and TScreenEffects.is_on(TScreenEffects.BLOOM), "and back on")
 	_test_hour(layer)
+	_test_windows(layer, material)
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(TSettings.user_path))
 
 
@@ -85,3 +86,35 @@ func _test_hour(layer: TesseraScreenEffects) -> void:
 	check(lamp.is_in_group(TesseraLight.GROUP), "a light joins the lights' group")
 	lamp.queue_free()
 	TSettings.set_value(TDayTime.HOUR, TDayTime.REAL, false)
+
+
+func _test_windows(layer: TesseraScreenEffects, material: ShaderMaterial) -> void:
+	var map: TesseraMap = TesseraMap.new()
+	map.position = Vector2(40.0, 20.0)
+	root.add_child(map)
+	var window: TesseraWindowLight = TesseraWindowLight.new()
+	window.position = Vector2(96.0, 48.0)
+	window.size = Vector2(16.0, 12.0)
+	window.colour = Color(0.4, 0.8, 1.0)
+	map.add_child(window)
+	check(window.is_in_group(TesseraWindowLight.GROUP), "a lit window joins its group")
+	check(window.glass_in(map).is_equal_approx(Rect2(96.0, 48.0, 16.0, 12.0)), "its glass is in map pixels")
+	layer.call("_windows", map, Vector2.ZERO, 0.0)
+	check_eq(int(material.get_shader_parameter(&"window_count")), 1, "the shader gets the map's lit window")
+	var glasses: PackedVector4Array = material.get_shader_parameter(&"windows") as PackedVector4Array
+	check(glasses.size() == 16 and glasses[0].is_equal_approx(Vector4(96.0, 48.0, 16.0, 12.0)), "with its glass")
+	check(is_equal_approx(float(material.get_shader_parameter(&"window_strength")), layer.window_day) and layer.window_day < 0.5,
+		"by day it is faintly lit")
+	layer.call("_windows", map, Vector2.ZERO, 1.0)
+	check(is_equal_approx(float(material.get_shader_parameter(&"window_strength")), 1.0), "at night fully")
+	map.properties = TMapProperties.new()
+	map.properties.kind = TMapProperties.Kind.INDOOR
+	layer.call("_light", map, Vector2.ZERO, Vector2.ONE)
+	check(is_equal_approx(float(material.get_shader_parameter(&"bloom_strength")), layer.bloom_strength * layer.indoor_bloom) and layer.indoor_bloom < 0.5,
+		"indoors the bloom keeps only its indoor share: light floors would wash out")
+	map.properties.kind = TMapProperties.Kind.TOWN
+	layer.call("_light", map, Vector2.ZERO, Vector2.ONE)
+	check(float(material.get_shader_parameter(&"bloom_strength")) > float(layer.bloom_strength) * 0.5, "outdoors it is whole")
+	layer.call("_windows", null, Vector2.ZERO, 1.0)
+	check_eq(int(material.get_shader_parameter(&"window_count")), 0, "with the light of the hour off there are none")
+	map.queue_free()

@@ -178,6 +178,18 @@ measured again on the emulator). Continue puts the player on the saved map and c
   from `lights_from` to `lights_full`, and the shader adds up to 16 lights (`lights[]`: map pixel
   and radius; `light_colours[]`), the nearest to the view among the map's `TesseraLight` nodes,
   clamped at 1.25; saturation and contrast ease toward 1 as the tint darkens (`tint_calm`).
+  Maps lit as indoors keep `indoor_bloom` (0) of the bloom: captures of the template's interiors
+  (centre, mart, house, lab) showed their light floors, over the threshold almost everywhere, washed
+  out by it.
+  Lit windows (`TesseraWindowLight`, with the hour's light on, outdoors or in): up to 16, nearest to
+  the view (`windows[]`: the glass's rectangle in map pixels; `window_colours[]`: colour and `glow`;
+  `window_shapes[]`: `halo`, `throw_length`, `throw_spread`, `throw_energy`; `window_drops[]`),
+  lit at `window_strength`, from `window_day` by day to 1 at full `night`. Where their light falls
+  the picture is divided by the hour's tint and takes the light's colour instead: a soft halo on the
+  wall, a gaussian pool on the ground from `drop` px under the glass, and the glass itself brightened
+  in its own colours. Not in pokebw2 (its windows never light up); Oldale Town has its mart's and
+  Pokémon Center's doors and its houses' windows lit (`OLDALE_WINDOWS` in
+  `tools/pokebw2/build_opening_maps.gd`).
   Weather (`effects/weather`): outdoors, `TWeather.current(map)` picks a `TScreenWeatherMood` of the
   node's `weather_moods` (tint and multipliers of clouds, saturation, contrast, brightness and
   bloom); the mood showing moves toward it over `weather_blend_seconds`.
