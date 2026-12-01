@@ -47,6 +47,23 @@ APP_EDITOR_MODULE_DATA,Data,Datos
 APP_EDITOR_TAB_TILES,Tiles,Teselas
 APP_EDITOR_TAB_COLLISION,Collision,Colisión
 APP_EDITOR_TAB_PROPERTIES,Properties,Propiedades
+APP_MAPS_VIEW_KIND,By kind,Por tipo
+APP_MAPS_VIEW_GROUPS,Groups,Grupos
+APP_MAPS_VIEW_FOLDERS,Folders,Carpetas
+APP_MAPS_TOWNS,Towns and cities,Pueblos y ciudades
+APP_MAPS_ROUTES,Routes,Rutas
+APP_MAPS_CAVES,Caves,Cuevas
+APP_MAPS_UNDERWATER,Underwater,Bajo el agua
+APP_MAPS_INDOORS,Indoors,Interiores
+APP_MAPS_OTHER,Other,Otros
+APP_MAPS_NO_GROUP,No group,Sin grupo
+APP_MAPS_NEW_GROUP,New group,Nuevo grupo
+APP_MAPS_NEW_GROUP_WITH,New group with this map…,Nuevo grupo con este mapa…
+APP_MAPS_GROUP_NAME,Group name,Nombre del grupo
+APP_MAPS_MOVE_TO,Move to {group},Mover a {group}
+APP_MAPS_UNGROUP,Out of its group,Sacar de su grupo
+APP_MAPS_RENAME_GROUP,Rename group,Renombrar grupo
+APP_MAPS_DELETE_GROUP,Delete group,Borrar grupo
 APP_EDITOR_DATA_OPACITY,Opacity,Opacidad
 APP_EDITOR_TOGGLE_PANEL,Toggle panel,Mostrar u ocultar el panel
 APP_ERR_COPY,Could not copy {path} ({error}).,No se ha podido copiar {path} ({error}).

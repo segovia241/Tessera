@@ -64,12 +64,13 @@ func run() -> void:
 	await _frames(2)
 	var checks: Array[Node] = editor.find_children("*", "CheckBox", true, false)
 	check(checks.size() == editor.map.tile_layers().size(), "the Tiles tab lists the map's tile layers, the data layers apart (%d)" % checks.size())
-	check(editor.maps_list.item_count == editor.maps.size() and editor.maps_dock.visible, "the map list is on the left")
+	check(editor.maps_tree.listed_maps().size() == editor.maps.size() and editor.maps_dock.visible, "the map tree is on the left, every map in it")
 	editor.maps_filter.text = "route"
 	editor.maps_filter.text_changed.emit("route")
-	check(editor.maps_list.item_count == 3, "the map list filters: Routes 101, 102 and 104 (%d)" % editor.maps_list.item_count)
+	check(editor.maps_tree.listed_maps().size() == 3, "the map tree filters: Routes 101, 102 and 104 (%d)" % editor.maps_tree.listed_maps().size())
 	editor.maps_filter.text = ""
 	editor.maps_filter.text_changed.emit("")
+	await _test_map_tree(editor)
 	var ctrl_b: InputEventKey = InputEventKey.new()
 	ctrl_b.pressed = true
 	ctrl_b.keycode = KEY_B
@@ -396,3 +397,35 @@ func _test_collision_tab(editor: TEditorScreen) -> void:
 	editor.show_tab_id(&"collision")
 	check(view.active_layer == editor.map.layer("Behavior"), "collision: and the data layer painted there is kept")
 	editor.show_tab_id(&"tiles")
+
+
+
+## The map tree's views: by kind (towns, routes; an indoor map under the map it leads out to), groups
+## made by hand (kept in the project's data/map_groups.json) and folders.
+func _test_map_tree(editor: TEditorScreen) -> void:
+	var tree: TMapTree = editor.maps_tree
+	tree.set_view(TMapTree.View.KIND)
+	var headings: PackedStringArray = PackedStringArray()
+	for child: TreeItem in tree.tree.get_root().get_children():
+		headings.append(child.get_text(0))
+	check(headings.has(tr("APP_MAPS_TOWNS")) and headings.has(tr("APP_MAPS_ROUTES")), "tree: by kind, towns and routes (%s)" % ", ".join(headings))
+	var house: String = "res://maps/littleroot_town_brendans_house_1f.tscn"
+	if editor.maps.has(house):
+		check_eq(tree.parent_of(house), "res://maps/littleroot_town.tscn", "tree: a house hangs under the town it leads out to")
+		var upstairs: String = "res://maps/littleroot_town_brendans_house_2f.tscn"
+		if editor.maps.has(upstairs):
+			check_eq(tree.parent_of(upstairs), house, "tree: its upstairs under the house")
+	check_eq(TMapTree.pretty_name("res://maps/oldale_town_mart.tscn", "res://maps/oldale_town.tscn"), "Mart", "tree: a map's name without its town's")
+	check_eq(TMapTree.pretty_name("res://maps/littleroot_town_brendans_house_2f.tscn", "res://maps/littleroot_town.tscn"), "Brendans House 2F", "tree: floors as 2F")
+	tree.set_view(TMapTree.View.GROUPS)
+	check(tree.listed_maps().size() == editor.maps.size() and tree.new_group_button.visible, "tree: groups, every map out of a group at first")
+	tree.move_to_group(editor.maps[0], "Start")
+	var saved: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(editor.project_path().path_join(TMapTree.GROUPS_FILE)))
+	check(saved != null and (saved["groups"] as Array).size() == 1 and ((saved["groups"] as Array)[0]["maps"] as Array).has(editor.maps[0]), "tree: a group is kept in the project")
+	check(tree.rename_group("Start", "Opening") and not tree.rename_group("Missing", "X"), "tree: a group renames")
+	check_eq(tree.tree.get_root().get_child(0).get_text(0), "Opening", "tree: the group first, with its map")
+	tree.delete_group("Opening")
+	check(tree.groups().is_empty(), "tree: a group deletes, its maps out of every group")
+	tree.set_view(TMapTree.View.FOLDERS)
+	check(tree.tree.get_root().get_child(0).get_text(0) == "maps/" and tree.listed_maps().size() == editor.maps.size(), "tree: folders")
+	tree.set_view(TMapTree.View.KIND)

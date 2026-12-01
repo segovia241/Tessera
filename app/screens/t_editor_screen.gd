@@ -31,7 +31,7 @@ const MODULE_DATA: StringName = &"data"
 ## Height the tile palette under the map starts with.
 const PALETTE_HEIGHT: int = 240
 ## Width of the map list on the left.
-const MAPS_WIDTH: float = 200.0
+const MAPS_WIDTH: float = 240.0
 const EVENT_ICON: int = 32
 ## Whether the map list shows (kept while the app runs).
 ## Whether the map list shows; on a phone or tablet it starts hidden so the map takes the screen.
@@ -59,11 +59,10 @@ var undo_button: TIconButton
 var add_event_button: Button
 var inspector: TEventInspector = null
 var maps_dock: Control = null
-var maps_list: ItemList = null
+var maps_tree: TMapTree = null
 var maps_filter: LineEdit = null
 var maps_toggle: TIconButton = null
 var events_list: ItemList = null
-var _listed_maps: PackedStringArray = PackedStringArray()
 var _listed_events: Array[TMapEvent] = []
 var _syncing_tool: bool = false
 var properties_panel: TMapPropertiesPanel = null
@@ -358,7 +357,8 @@ func _build_map_area() -> Control:
 	return row
 
 
-## The map list on the left (porymap's): a filter and the project's maps. Ctrl + B or the toolbar's
+## The map list on the left (porymap's): the project's maps as a tree (`TMapTree`: by kind, groups or
+## folders, with a filter). Ctrl + B or the toolbar's
 ## first button hides it to give the map more room.
 func _build_maps_dock() -> Control:
 	var dock: PanelContainer = PanelContainer.new()
@@ -368,19 +368,16 @@ func _build_maps_dock() -> Control:
 	maps_dock = dock
 	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_XS)
 	dock.add_child(box)
-	maps_filter = LineEdit.new()
-	maps_filter.placeholder_text = "APP_EDITOR_FILTER_MAPS"
-	maps_filter.clear_button_enabled = true
-	maps_filter.text_changed.connect(func(_t: String) -> void: _fill_maps_list())
-	box.add_child(maps_filter)
-	maps_list = ItemList.new()
-	maps_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	maps_list.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	maps_list.item_selected.connect(func(i: int) -> void:
-		ask_open_map(_listed_maps[i])
+	maps_tree = TMapTree.new()
+	maps_tree.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	maps_tree.map_chosen.connect(func(res_path: String) -> void:
+		if map != null and map.res_path == res_path:
+			return
+		ask_open_map(res_path)
 		if OS.has_feature("mobile"):
 			set_maps_shown(false))
-	box.add_child(maps_list)
+	box.add_child(maps_tree)
+	maps_filter = maps_tree.filter
 	var create: Button = TUi.button("APP_EDITOR_NEW_MAP", TTokens.SECONDARY_BUTTON, &"plus")
 	create.pressed.connect(open_new_map_dialog)
 	box.add_child(create)
@@ -492,22 +489,15 @@ func _size_fields(width: SpinBox, height: SpinBox) -> Control:
 	return fields
 
 
-## Lists the maps whose name holds the filter text, the open one selected.
+## Shows the project's maps in the tree (read again when the list changed), the open one marked.
 func _fill_maps_list() -> void:
-	if maps_list == null:
+	if maps_tree == null:
 		return
-	maps_list.clear()
-	_listed_maps = PackedStringArray()
-	var needle: String = maps_filter.text.strip_edges().to_lower()
-	for res_path: String in maps:
-		var shown: String = res_path.trim_prefix("res://").trim_prefix("maps/").get_basename()
-		if not needle.is_empty() and not shown.to_lower().contains(needle):
-			continue
-		_listed_maps.append(res_path)
-		maps_list.add_item(shown)
-		maps_list.set_item_tooltip(maps_list.item_count - 1, res_path)
-		if map != null and map.res_path == res_path:
-			maps_list.select(maps_list.item_count - 1)
+	var open_path: String = map.res_path if map != null else ""
+	if maps_tree.maps != maps or maps_tree.project_dir != project_path():
+		maps_tree.show_maps(project_path(), maps, open_path)
+	else:
+		maps_tree.set_current(open_path)
 
 
 ## Shows or hides the map list.

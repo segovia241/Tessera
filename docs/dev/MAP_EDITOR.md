@@ -139,7 +139,15 @@ Tabs across the top, each its own page in the right panel: Tiles (the tile layer
 data layers), Events
 (add, the map's events with their sprites, the selected one's properties), Properties (every map
 property group and the connections, in sections), Effects,
-then the modules' map tabs (Wild Pokémon). The map list sits on the left with a filter; the toolbar's
+then the modules' map tabs (Wild Pokémon). The map list sits on the left (`t_map_tree.gd`, `TMapTree`), a tree with three views and a filter
+(a map whose name or path holds its text, with what it hangs under):
+By kind (each map's properties `kind`: towns and cities, routes, caves, underwater, indoors, other;
+an indoor map hangs under the map its warps lead out to, an upstairs under the floor that does, named
+without the outside map's part, "Mart" under Oldale Town, floors as "1F"); Groups (made by hand as
+porymap's map groups, kept in the project's `data/map_groups.json`; right click a map to move it to a
+group, start one with it or take it out, a group to rename or delete it; "New group" under the
+tree); Folders (the project's folders). The view chosen is kept while the app runs; the open map is
+selected. The toolbar's
 first button or Ctrl + B hides it (hidden on phones). The toolbar is fixed above the map. The select
 tool goes with the Events tab and the painting tools with the Tiles tab: choosing one shows the other.
 The sprite picker shows each sheet's first frame, like the event list.
