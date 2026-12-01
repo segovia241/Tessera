@@ -95,8 +95,10 @@ template (`Tessera-Pokemon-game-<sha>.apk`, with the network permissions and the
 What it does is in `docs/dev/GAME_SHELL.md` (boot, loading screen) and `docs/dev/PERFORMANCE.md`.
 Pending, known to the owner:
 
-- The wait icon stands still for the simulator's warm-up, one frame of about 0.55 s on the
-  emulator (longer on a phone): `TShowdownEngine.warm_up` on the main thread.
+- The wait icon stands still for the simulator's warm-up (`TShowdownEngine.warm_up`, on the main
+  thread). It was one frame of about 0.55 s on the emulator; the warm-up battle went from 9 turns
+  to 1 (0.5 s to 0.15 s on the desktop), not measured again on the emulator. The owner saw the
+  icon turn well on their phone.
 - One frame of 58–78 ms when a battle starts, and one of 80 ms in the intro after the first
   loading screen: not looked into.
 - Nothing was measured on a real phone.

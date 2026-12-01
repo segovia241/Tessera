@@ -138,7 +138,12 @@ The Pokémon module's screen is `screens/loading/bw2_loading_screen.tscn`: black
 `src/system/time_icon.c` `WaitIcon`: 8 frames of 16x16, one every 16 frames as every caller passes,
 drawn with the message window's colours; `tools/pokebw2/import_wait_icon.py`). B2W2 starts the
 icon on a random frame; here it starts on the first. Its task is `TBw2WildBattle.warm_simulator`
-(`TShowdownEngine.warm_up`, about 0.5 s on the main thread), which the first wild battle ran before.
+(`TShowdownEngine.warm_up`, a battle of one turn on the main thread), which the first wild battle
+ran before. It used to be Pikachu against Pikachu with only Thunder Shock, which Pikachu resists:
+9 turns, 0.48–0.51 s on a desktop. Now Pikachu's Thunderbolt against a level 1 Magikarp that only
+knows Splash, one turn: 0.15 s, and a battle after it takes the same 64 ms as after the long one
+(without any warm-up 158 ms; loading the Dex alone, 39 ms, leaves it at 113 ms). The worst frame of
+the loading screen on the desktop went from 0.49–0.52 s to 0.14 s.
 
 Closing the game while the thread compiles: `TGameQuit` calls `TGameBoot.stop_loading()`, which
 waits for it (up to the 2.2 s) and runs the late boot scripts, so nothing is reported as failed to
@@ -149,7 +154,8 @@ once, then Continue seven times; no error logged in any): the loading screen sho
 (2.35–2.43 s with its fades, and the cover is gone 0.26 s after the map is ready):
 about 1.45 s compiling the late boot scripts (the wait icon turns, frames of 17 ms), then the
 screens' scenes, then the simulator's warm-up, one frame of 0.52–0.56 s (the icon stands still
-during it). Continue puts the player on the saved map and cell with the saved party.
+during it; measured before the warm-up became one turn, about a third of that on the desktop, not
+measured again on the emulator). Continue puts the player on the saved map and cell with the saved party.
 
 ## Registries systems share
 

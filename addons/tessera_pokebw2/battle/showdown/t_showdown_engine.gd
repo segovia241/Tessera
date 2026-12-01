@@ -35,6 +35,14 @@ static var _open: int = 0
 static var _warming: bool = false
 
 
+## The teams of `warm_up`'s battle: one turn, a hit that knocks out. It sets the simulator up as
+## well as a long battle (Pikachu against Pikachu with Thunder Shock took 9 turns and about 0.5 s on
+## a desktop; this one about 0.15 s, and the battle after either took the same 64 ms).
+const WARM_UP_TEAMS: Array[String] = ["Pikachu\n- Thunderbolt", "Magikarp\nLevel: 1\n- Splash"]
+
+
+## Plays a battle of one turn on the calling thread, so the simulator's classes set up their static
+## data and its Dex loads before the first real battle, which runs on its own thread.
 static func warm_up() -> void:
 	_lock.lock()
 	_warming = true
@@ -46,8 +54,7 @@ static func warm_up() -> void:
 		if not choice.is_empty():
 			engine.choose(side, choice)
 	engine.request.connect(answer)
-	var team: String = "Pikachu\n- Thunder Shock"
-	engine.start(SINGLES, {"p1": team, "p2": team}, "1,1,1,1")
+	engine.start(SINGLES, {"p1": WARM_UP_TEAMS[0], "p2": WARM_UP_TEAMS[1]}, "1,1,1,1")
 	engine.request.disconnect(answer)
 	engine.close()
 	_warming = false
