@@ -34,6 +34,7 @@ func run() -> void:
 	await _test_editor_state()
 	await _test_sprite_placement()
 	await _test_singles()
+	await _test_wild_opening()
 	await _test_doubles()
 	await _test_mechanics()
 	await _test_cancel_reject_run()
@@ -63,6 +64,25 @@ func _rig(fixture: String, seat: String = "p1", speed: float = 0.0) -> Rig:
 		rig.client.start()
 	rig.driver = TSceneDriver.new(self, rig.scene)
 	return rig
+
+
+## A wild battle's opening (the presenter's `foe_appear_key` set): the wild Pokémon is already there,
+## as B2W2's effect 0x231 (`TBattleEffects.wild_appear`), not coming in; the player's comes in.
+func _test_wild_opening() -> void:
+	var rig: Rig = _rig("")
+	rig.scene.presenter.foe_appear_key = &"BW2_BATTLE_WILD_APPEARED"
+	rig.client = TSceneScriptClient.from_fixture(FIXTURES + "singles_001.scene.json", "p1")
+	rig.scene.bind(rig.client)
+	rig.client.start()
+	check(await rig.driver.settle(), "wild opening: team preview")
+	rig.driver.perform("default")
+	check(await rig.driver.settle(), "wild opening: the first turn's menu")
+	check_eq(rig.effects.count("wild_appear"), 1, "wild opening: the wild Pokémon appears with effect 0x231")
+	check_eq(rig.effects.count("switch_in"), 1, "wild opening: only the player's Pokémon comes in")
+	var far: TBattleSlot = rig.scene.slot_for("p2a")
+	check(far != null and far.sprite.visible and far.sprite.material == null, "wild opening: the wild Pokémon is shown with its own colours at the end")
+	check(_has_containing(rig.scene.presenter.messages, "appeared"), "wild opening: its line is said")
+	await _free(rig)
 
 
 func _free(rig: Rig) -> void:

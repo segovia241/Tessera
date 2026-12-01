@@ -523,9 +523,13 @@ func _play_entries(events: Array[TBattleEvent]) -> void:
 				slot.hp_box.set_exp(fraction, 0.0)
 		if slot.hp_box != null:
 			slot.hp_box.visible = false
-		_note_effect(&"switch_in", events[i].actor)
 		pending[0] += 1
-		_enter(slot, pending, mons[i].species if cries else "")
+		if wild:
+			_note_effect(&"wild_appear", events[i].actor)
+			_enter_wild(slot, pending, mons[i].species if cries else "")
+		else:
+			_note_effect(&"switch_in", events[i].actor)
+			_enter(slot, pending, mons[i].species if cries else "")
 	if camera != null and not slots.is_empty() and slots[0] != null:
 		camera.play_effect(_entry_shot(own), slots[0])
 	while pending[0] > 0 or not said[0]:
@@ -649,6 +653,16 @@ func _enter(slot: TBattleSlot, pending: Array[int], cry: String) -> void:
 	pending[0] -= 1
 
 
+## A wild Pokémon as the battle opens: already there, its cry as its colours come back
+## (`TBattleEffects.wild_appear`, B2W2's 0x231).
+func _enter_wild(slot: TBattleSlot, pending: Array[int], cry: String) -> void:
+	var call_cry: Callable = func() -> void:
+		if not cry.is_empty():
+			TBw2Cries.play(cry)
+	await effects.wild_appear(slot, call_cry)
+	pending[0] -= 1
+
+
 func _play_switch(event: TBattleEvent) -> void:
 	var position: String = TBattleState.position_of(event.actor)
 	var slot: TBattleSlot = scene.slot_for(position)
@@ -691,7 +705,7 @@ func _play_switch(event: TBattleEvent) -> void:
 		if event.type != "replace":
 			if slot.hp_box != null:
 				slot.hp_box.visible = false
-			_note_effect(&"switch_in", event.actor)
+			_note_effect(&"wild_appear" if wild_opening else &"switch_in", event.actor)
 			var opening: bool = before == null and state.turn == 0
 			if camera != null:
 				camera.play_effect(_entry_shot(own) if opening else "switch_in", slot)
@@ -704,6 +718,9 @@ func _play_switch(event: TBattleEvent) -> void:
 				_partner_thrower = null
 				while not said[0]:
 					await get_tree().process_frame
+			elif wild_opening:
+				var pending: Array[int] = [1]
+				await _enter_wild(slot, pending, mon.species if cries else "")
 			else:
 				await _bring_in(slot, mon.species if cries else "")
 			_thrown_from = null

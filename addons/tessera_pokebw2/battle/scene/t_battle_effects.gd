@@ -26,6 +26,13 @@ const BALL_OPEN_DIR: String = "res://addons/tessera_pokebw2/battle/scene/effects
 const BALL_WHITE: Color = Color(8.0, 8.0, 8.0, 1.0)
 
 @export var switch_time: float = 0.35
+## A wild Pokémon as the battle opens (`wild_appear`, B2W2's effect 0x231, effects/000.s): how dark it
+## starts (`McssPalFade` 12 of 16 towards black), the frames it stays so while the camera holds on
+## it (the `wild_intro` shot holds 32), and the frames its colours take to come back (12 steps, one
+## every 2 frames).
+@export var wild_dark: float = 12.0 / 16.0
+@export var wild_dark_frames: float = 32.0
+@export var wild_light_frames: float = 24.0
 ## A Pokémon a trainer sends out (`send_out`): the frames the Ball spins where it opens before it
 ## does (measured on the real game: 34, the trainer going and `WaitFrames 5`); how many pixels one
 ## of B2W2's units is at the foe's place (measured: Patrat falls 3 units, 44 DS pixels; the foe's
@@ -158,6 +165,37 @@ func switch_in(slot: TBattleSlot) -> void:
 	tween.tween_property(sprite, "scale", rest, switch_time).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tween.tween_property(sprite, "modulate", tint, switch_time * 0.6)
 	await _play(tween)
+
+
+## A wild Pokémon as the battle opens, as B2W2's effect 0x231 (effects/000.s): no coming in, it is on
+## its place from the first frame, darkened (`wild_dark`, black) while the camera holds
+## (`wild_dark_frames`); then `on_light` (the cry: `PlayCry`) and its colours come back over
+## `wild_light_frames`. B2W2 turns the camera round it meanwhile (`CameraRotate`), which a flat stage
+## does not do.
+func wild_appear(slot: TBattleSlot, on_light: Callable = Callable()) -> void:
+	effect_started.emit(&"wild_appear", slot)
+	var sprite: Sprite2D = slot.sprite
+	if sprite == null:
+		if on_light.is_valid():
+			on_light.call()
+		return
+	slot.reset_sprite()
+	if speed <= 0.0:
+		if on_light.is_valid():
+			on_light.call()
+		return
+	var frame: float = 1.0 / 60.0
+	TBattleMechanicEffect.apply_silhouette(sprite, wild_dark, Color.BLACK)
+	var hold: Tween = _tween()
+	hold.tween_interval(wild_dark_frames * frame)
+	await _play(hold)
+	if on_light.is_valid():
+		on_light.call()
+	var light: Callable = func(amount: float) -> void: TBattleMechanicEffect.apply_silhouette(sprite, amount, Color.BLACK)
+	var back: Tween = _tween()
+	back.tween_method(light, wild_dark, 0.0, wild_light_frames * frame)
+	await _play(back)
+	TBattleMechanicEffect.apply_silhouette(sprite, 0.0, Color.BLACK)
 
 
 ## A Pokémon a trainer standing on the field sends out, as B2W2's effect 0x239 (effects/008.s),
