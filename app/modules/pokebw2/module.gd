@@ -46,7 +46,7 @@ func applies_to(project_path: String) -> bool:
 
 
 func editor_tabs() -> Array[Dictionary]:
-	return [{"id": SPECIES_TAB, "title": "APP_WILD_TAB", "icon": &"pencil"}, {"id": MARTS_TAB, "title": "APP_MARTS_TAB", "icon": &"layers"}]
+	return [{"id": SPECIES_TAB, "title": "APP_WILD_TAB", "icon": &"pencil"}, {"id": MARTS_TAB, "title": "APP_MARTS_TAB", "icon": &"layers", "area": &"data"}]
 
 
 func event_components() -> Dictionary[String, String]:

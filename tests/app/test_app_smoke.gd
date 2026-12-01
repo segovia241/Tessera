@@ -69,6 +69,12 @@ func _run_at(view_size: Vector2i) -> void:
 		if entry.get("module") == &"pokebw2":
 			module_tabs += 1
 	check(editor.tab_entries.size() >= TEditorScreen.BUILTIN_TABS.size() + 4 and (module_tabs > 0) == uses_pokemon, "%s: built-in, property and effects tabs; Pokémon tabs only when the project uses the module" % tag)
+	var data_ids: Array[StringName] = []
+	for entry: Dictionary in editor.data_entries:
+		data_ids.append(StringName(entry.get("id")))
+	check(editor.module_buttons[TEditorScreen.MODULE_DATA].visible == uses_pokemon and data_ids.has(&"marts") == uses_pokemon, "%s: the Data module (the marts) only with the Pokémon module" % tag)
+	check(uses_pokemon == false or (editor.show_tab_id(&"marts") and editor.shown_module == TEditorScreen.MODULE_DATA and editor.show_tab_id(&"tiles") and editor.shown_module == TEditorScreen.MODULE_MAPS),
+		"%s: a tab's id opens its module" % tag)
 	check_eq(editor.split.is_phone, phone, "%s: editor split mode" % tag)
 	check_eq(editor.split.is_side_visible(), not phone, "%s: side panel default visibility" % tag)
 	editor.split.toggle_side()

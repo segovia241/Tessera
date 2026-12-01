@@ -134,6 +134,9 @@ func _test_painting(editor: TEditorScreen) -> void:
 	editor.show_tab_id(&"tiles")
 	await _frames(2)
 	check(editor.palette != null and editor.palette.custom_minimum_size.x > 0.0, "painting: the Tiles tab shows the tile set")
+	check(editor.palette_dock.visible and editor.palette_dock.get_parent() is VSplitContainer, "painting: the palette sits under the map")
+	check(editor.resize_button != null and editor.resize_button.get_parent() != null, "painting: Change size is on the toolbar")
+	check(editor._palette_key.begins_with(editor.palette.tile_set.path), "palette: it remembers its scroll by tile set and sheet")
 	editor.palette.stamp_chosen.emit(TTileStamp.from_atlas(0, Vector2i(1, 0), Vector2i(2, 1)))
 	check(view.stamp.size == Vector2i(2, 2) and view.tool == TMapView.Tool.PENCIL, "painting: a block picked from the palette")
 	var ground: TEditorMap.Layer = view.active_layer
@@ -230,6 +233,10 @@ func _test_events(editor: TEditorScreen) -> void:
 	check(editor.events_list != null and editor.events_list.item_count == count + 1 and editor.events_list.is_selected(count), "events: listed and selected in the Events tab")
 	editor.set_tool(TMapView.Tool.PENCIL)
 	check(editor.tab_entries[editor._shown_tab].get("id") == &"tiles", "events: a painting tool shows the Tiles tab")
+	check(editor.palette_dock.visible, "events: and the palette with it")
+	editor.show_tab_id(&"events")
+	check(not editor.palette_dock.visible, "events: the Events tab hides the palette")
+	editor.set_tool(TMapView.Tool.PENCIL)
 	editor.map_view.select_event(added)
 	var ball: TMapEvent = editor.add_event(&"item_ball")
 	check(ball != null and ball.component_name == "Pokemon" and ball.event_text("event_flag") == "FLAG_TEST_MAP_ITEM_BALL", "events: a module's item ball, with its hide flag")
@@ -327,3 +334,4 @@ func _test_extras(editor: TEditorScreen) -> void:
 	if dialog != null:
 		dialog.close()
 	await _frames(2)
+

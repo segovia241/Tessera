@@ -100,9 +100,10 @@ the file); `TEditorMap.save` writes its node after the last tile layer the first
 cells, with the map's data tile set, and reads the text again. A test loads such a saved scene in
 Godot and checks the painted cells.
 
-Side panel: Maps (open a map; asks first when the open one has unsaved changes), Layers (the
-checkbox shows or hides a layer, the name makes it the one painted; the grid), Tiles (the active
-layer's tile set, a sheet picker when it has several), then module tabs. Leaving the editor with
+Side panel: the Tiles tab (the checkbox shows or hides a layer, the name makes it the one painted;
+the grid), then the other tabs. The tile palette is under the map (a split you can drag), shown
+with the Tiles tab: the active layer's tile set, whole, with a sheet picker when it has several and
+"Animated tile"; it keeps where each tile set and sheet was scrolled when the layer changes. Leaving the editor with
 unsaved changes asks first. The status line shows the map, its size in cells, the zoom and the hovered cell.
 
 ## Blocks
@@ -113,10 +114,14 @@ unsaved changes asks first. The status line shows the map, its size in cells, th
 
 ## Layout (as porymap)
 
+A rail on the far left holds the editor's modules: Maps (everything below) and Data, the module
+tabs about the whole project rather than one map (`"area": &"data"` in `TAppModule.editor_tabs`:
+the Pokémon module's marts), shown only when there is one. `show_tab_id` opens a tab of either.
+
 Tabs across the top, each its own page in the right panel: Tiles (layers, then the palette), Events
 (add, the map's events with their sprites, the selected one's properties), one tab per map property
 group (Place, Music and weather, Rules, the modules' groups such as Pokémon, Connections), Effects,
-then the modules' tabs (Wild Pokémon). The map list sits on the left with a filter; the toolbar's
+then the modules' map tabs (Wild Pokémon). The map list sits on the left with a filter; the toolbar's
 first button or Ctrl + B hides it (hidden on phones). The toolbar is fixed above the map. The select
 tool goes with the Events tab and the painting tools with the Tiles tab: choosing one shows the other.
 The sprite picker shows each sheet's first frame, like the event list.
@@ -127,7 +132,7 @@ The sprite picker shows each sheet's first frame, like the event list.
 (`TEditorMap.create`): its layers, tile sets, border and root settings stay; the first tile layer
 gets the asked size of the fill tile (the pencil's tile, or the tile set's first), the rest empty;
 only the player's start, in the middle; no map scripts node; properties down to their script, no
-connections. "Change size" (Tiles tab) resizes from the top-left corner as porymap
+connections. "Change size" (the toolbar's grid button, next to the tools) resizes from the top-left corner as porymap
 (`TEditorMap.resize`): cells past the size are cleared on every layer, new ones of the first tile
 layer get the fill tile; one undo step (history groups). Saving sizes the `Border` sprite to the map.
 

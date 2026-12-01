@@ -1,8 +1,10 @@
 class_name TEditorScreen
 extends TScreen
-## Editor of an open project: app bar, the map view and a side panel that becomes a bottom sheet
-## on phones. The side panel's tabs: Maps (the project's maps; choosing one opens it), Layers
-## (show or hide each layer, the grid), Tiles, then the tabs of the modules (`TModuleRegistry`).
+## Editor of an open project: app bar, then a rail of the editor's modules on the left. Maps: the
+## map list, the map view with the tile palette under it, and a side panel (a bottom sheet on
+## phones) with the tabs: Tiles (the layers), Events, the map property groups, Effects and the
+## modules' map tabs. Data: the modules' tabs that are not about one map (`"area": &"data"` in
+## `TAppModule.editor_tabs`), such as the marts.
 ## The map view's shortcuts work from anywhere in the screen (`TMapView`); tools as porymap:
 ## N pencil, B bucket, E eyedropper, Ctrl+Z / Ctrl+Y (or Ctrl+Shift+Z) undo / redo, Ctrl+S save.
 ## Leaving a map with unsaved changes asks first.
@@ -20,6 +22,11 @@ const BUILTIN_TABS: Array[Dictionary] = [
 const EFFECTS_TAB: Dictionary = {"id": &"effects", "title": "APP_EDITOR_TAB_EFFECTS", "icon": &"layers"}
 ## Prefix of the ids of the property tabs (then the group's title key).
 const PROPERTY_TAB: String = "properties:"
+## The editor's modules on the rail: id, icon and title.
+const MODULE_MAPS: StringName = &"maps"
+const MODULE_DATA: StringName = &"data"
+## Height the tile palette under the map starts with.
+const PALETTE_HEIGHT: int = 240
 ## Width of the map list on the left.
 const MAPS_WIDTH: float = 200.0
 const EVENT_ICON: int = 32
@@ -65,6 +72,26 @@ const MORE_RULER: int = 1
 const MORE_GRID: int = 2
 const MORE_HISTORY: int = 3
 var palette: TTilePalette = null
+## The tile palette under the map, shown with the Tiles tab: its caption, sheet picker and scroll.
+var palette_dock: Control = null
+var _palette_caption: Label = null
+var _palette_picker: OptionButton = null
+var _palette_scroll: ScrollContainer = null
+var _palette_animated: Button = null
+var _palette_ids: Array[int] = []
+## Where the palette was scrolled for each tile set and sheet ("path:source"), kept when the layer
+## or the sheet changes.
+var _palette_scrolls: Dictionary[String, Vector2] = {}
+var _palette_key: String = ""
+var resize_button: TIconButton = null
+## The rail's modules and the pages they show.
+var module_buttons: Dictionary[StringName, TIconButton] = {}
+var module_pages: Dictionary[StringName, Control] = {}
+var shown_module: StringName = MODULE_MAPS
+## The Data module's tabs (module tabs with `"area": &"data"`) and its page.
+var data_entries: Array[Dictionary] = []
+var data_tabs: TSegmented = null
+var _data_body: VBoxContainer = null
 var _tool_group: ButtonGroup = ButtonGroup.new()
 
 const TOOLS: Array[Dictionary] = [
@@ -114,7 +141,11 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 		tab_entries.append({"id": StringName(PROPERTY_TAB + group), "title": group, "icon": &"map", "group": group})
 	tab_entries.append(EFFECTS_TAB)
 	if app != null and app.modules != null:
-		tab_entries.append_array(app.modules.editor_tabs(project_path()))
+		for entry: Dictionary in app.modules.editor_tabs(project_path()):
+			if entry.get("area", MODULE_MAPS) == MODULE_DATA:
+				data_entries.append(entry)
+			else:
+				tab_entries.append(entry)
 	var names: PackedStringArray = PackedStringArray()
 	for t: Dictionary in tab_entries:
 		names.append(String(t.get("title", "")))
@@ -130,11 +161,25 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 	tabs.selected_changed.connect(_show_tab)
 	tab_row.add_child(tabs)
 	tab_scroll.add_child(tab_row)
-	column.add_child(tab_scroll)
+	var body: HBoxContainer = TUi.hbox(0)
+	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	column.add_child(body)
+	body.add_child(_build_rail())
+	var maps_page: VBoxContainer = TUi.vbox(0)
+	maps_page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body.add_child(maps_page)
+	module_pages[MODULE_MAPS] = maps_page
+	maps_page.add_child(tab_scroll)
 	split = TAdaptiveSplit.new()
 	split.side_width = SIDE_WIDTH
 	split.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	column.add_child(split)
+	maps_page.add_child(split)
+	if not data_entries.is_empty():
+		var data_page: Control = _build_data_page()
+		data_page.visible = false
+		body.add_child(data_page)
+		module_pages[MODULE_DATA] = data_page
+	module_buttons[MODULE_DATA].visible = not data_entries.is_empty()
 	panel_toggle.pressed.connect(split.toggle_side)
 	split.breakpoint_changed.connect(func(_b: TTokens.Breakpoint) -> void:
 		if (split.is_phone or split.is_drawer) and maps_dock != null and maps_dock.visible:
@@ -148,6 +193,83 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 	_show_tab(0)
 	if not maps.is_empty():
 		open_map(maps[0])
+
+
+## The rail of the editor's modules: Maps, and Data when a module has tabs that are not about a map.
+func _build_rail() -> Control:
+	var rail: PanelContainer = PanelContainer.new()
+	rail.theme_type_variation = TTokens.TOOLBAR
+	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_XS)
+	rail.add_child(box)
+	var group: ButtonGroup = ButtonGroup.new()
+	for entry: Array in [[MODULE_MAPS, &"map", "APP_EDITOR_MODULE_MAPS"], [MODULE_DATA, &"layers", "APP_EDITOR_MODULE_DATA"]]:
+		var button: TIconButton = TIconButton.new()
+		button.icon_name = entry[1]
+		button.tooltip_text = str(entry[2])
+		button.toggle_mode = true
+		button.button_group = group
+		button.button_pressed = entry[0] == MODULE_MAPS
+		button.pressed.connect(show_module.bind(entry[0] as StringName))
+		box.add_child(button)
+		module_buttons[entry[0] as StringName] = button
+	return rail
+
+
+## Shows one of the rail's modules.
+func show_module(id: StringName) -> bool:
+	if not module_pages.has(id):
+		return false
+	shown_module = id
+	for key: StringName in module_pages:
+		module_pages[key].visible = key == id
+	module_buttons[id].set_pressed_no_signal(true)
+	if id == MODULE_DATA and _data_body != null and _data_body.get_child_count() == 0:
+		_show_data_tab(0)
+	return true
+
+
+## The Data module's page: its tabs across the top and the chosen tab's panel.
+func _build_data_page() -> Control:
+	var page: VBoxContainer = TUi.vbox(0)
+	page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var names: PackedStringArray = PackedStringArray()
+	for entry: Dictionary in data_entries:
+		names.append(String(entry.get("title", "")))
+	var row: MarginContainer = TUi.margin(0)
+	row.add_theme_constant_override("margin_left", TTokens.SPACE_S)
+	data_tabs = TSegmented.new()
+	data_tabs.compact = true
+	data_tabs.expand = false
+	data_tabs.options = names
+	data_tabs.selected_changed.connect(_show_data_tab)
+	row.add_child(data_tabs)
+	page.add_child(row)
+	var margin: MarginContainer = TUi.margin(TTokens.SPACE_M)
+	margin.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	page.add_child(margin)
+	_data_body = TUi.vbox(TTokens.SPACE_M)
+	_data_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	margin.add_child(_data_body)
+	return page
+
+
+func _show_data_tab(index: int) -> void:
+	for child: Node in _data_body.get_children():
+		child.queue_free()
+	var entry: Dictionary = data_entries[index]
+	var panel: Control = null
+	if entry.has("module") and app != null:
+		var module: TAppModule = app.modules.get_module(StringName(entry["module"]))
+		if module != null:
+			panel = module.create_editor_panel(StringName(entry["id"]), project_path())
+	if panel == null:
+		var empty: TEmptyState = TEmptyState.new()
+		empty.icon_name = StringName(entry.get("icon", &"layers"))
+		empty.title = String(entry.get("title", ""))
+		empty.message = "APP_EDITOR_NOTHING"
+		panel = empty
+	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_data_body.add_child(panel)
 
 
 ## Plays the project: saves the open map, then imports the project and starts its game in a separate
@@ -208,7 +330,13 @@ func _build_map_area() -> Control:
 	map_view.neighbour_opened.connect(ask_open_map)
 	stack.add_child(map_view)
 	area.add_child(_build_toolbar())
-	area.move_child(stack, area.get_child_count() - 1)
+	area.remove_child(stack)
+	var map_and_palette: VSplitContainer = VSplitContainer.new()
+	map_and_palette.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	map_and_palette.add_child(stack)
+	map_and_palette.add_child(_build_palette_dock())
+	map_and_palette.split_offset = -PALETTE_HEIGHT
+	area.add_child(map_and_palette)
 	map_empty = TEmptyState.new()
 	map_empty.icon_name = &"map"
 	map_empty.title = "APP_EDITOR_NO_MAPS"
@@ -409,6 +537,8 @@ func _build_toolbar() -> Control:
 		tool_buttons.append(button)
 		row.add_child(button)
 	row.add_child(VSeparator.new())
+	resize_button = _bar_button(row, &"grid", "APP_EDITOR_RESIZE", open_resize_dialog)
+	row.add_child(VSeparator.new())
 	undo_button = _bar_button(row, &"undo", "APP_EDITOR_UNDO", func() -> void: map_view.undo())
 	redo_button = _bar_button(row, &"redo", "APP_EDITOR_REDO", func() -> void: map_view.undo(true))
 	save_button = _bar_button(row, &"save", "APP_EDITOR_SAVE", save_map)
@@ -447,8 +577,15 @@ func set_tool(value: TMapView.Tool) -> void:
 func show_tab_id(id: StringName) -> bool:
 	for i: int in tab_entries.size():
 		if tab_entries[i].get("id") == id:
+			show_module(MODULE_MAPS)
 			tabs.selected = i
 			_show_tab(i)
+			return true
+	for i: int in data_entries.size():
+		if data_entries[i].get("id") == id:
+			show_module(MODULE_DATA)
+			data_tabs.selected = i
+			_show_data_tab(i)
 			return true
 	return false
 
@@ -569,6 +706,7 @@ func _show_tab(index: int) -> void:
 		empty.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		panel = empty
 	_tab_body.add_child(panel)
+	refresh_palette()
 
 
 ## One group of the open map's properties, or its connections.
@@ -695,9 +833,6 @@ func _layers_panel() -> Control:
 	grid.button_pressed = map_view.show_grid
 	grid.toggled.connect(map_view.set_grid)
 	box.add_child(grid)
-	var resize: Button = TUi.button("APP_EDITOR_RESIZE", TTokens.SECONDARY_BUTTON, &"grid")
-	resize.pressed.connect(open_resize_dialog)
-	box.add_child(resize)
 	return box
 
 
@@ -715,8 +850,7 @@ func set_active_layer(layer: TEditorMap.Layer) -> void:
 		var atlas: Vector2i = source.tiles[0] if not source.tiles.is_empty() else Vector2i.ZERO
 		map_view.stamp = TTileStamp.single(TTileCells.Tile.make(first, atlas))
 	_update_status()
-	if tab_entries[_shown_tab].get("id") == &"tiles":
-		_show_tab(_shown_tab)
+	refresh_palette()
 
 
 func _first_tile_layer() -> TEditorMap.Layer:
@@ -726,60 +860,105 @@ func _first_tile_layer() -> TEditorMap.Layer:
 	return null
 
 
-## The active layer's tile set to pick from: a source picker when it has several, then the palette.
+## The Tiles tab: the map's layers (the palette is under the map, `palette_dock`).
 func _tiles_panel() -> Control:
-	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_S)
-	box.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	if map == null:
 		return null
+	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_S)
+	box.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.add_child(_layers_panel())
-	box.add_child(HSeparator.new())
-	var layer: TEditorMap.Layer = map_view.active_layer
-	if layer == null or layer.tile_set == null:
-		return box
-	var caption: Label = TUi.label(tr("APP_EDITOR_TILES_FOR").format({"layer": layer.name}), TTokens.CAPTION)
-	caption.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	box.add_child(caption)
-	var ids: Array[int] = []
-	for id: int in layer.tile_set.sources:
-		ids.append(id)
-	ids.sort()
-	var picker: OptionButton = OptionButton.new()
-	picker.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	for id: int in ids:
-		if layer.data:
-			picker.add_item(tr("APP_EDITOR_DATA_COLLISION") if id == TDataTiles.SOURCE_COLLISION else tr("APP_EDITOR_DATA_BEHAVIOR"))
-		else:
-			picker.add_item(tr("APP_EDITOR_TILE_SOURCE").format({"n": id + 1}))
-	picker.visible = ids.size() > 1
-	picker.clip_text = true
-	picker.custom_minimum_size = Vector2(0, TTokens.TOUCH_MIN)
-	picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	if layer.data:
-		picker.tooltip_text = "%s\n%s" % [tr("APP_EDITOR_DATA_COLLISION_TIP"), tr("APP_EDITOR_DATA_BEHAVIOR_TIP")]
-	box.add_child(picker)
-	var scroll: ScrollContainer = ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	box.add_child(scroll)
+	return box
+
+
+## The tile palette under the map: what it is for (the active layer), a sheet picker when the tile
+## set has several, the tiles, and "Animated tile". Shown with the Tiles tab.
+func _build_palette_dock() -> Control:
+	var dock: PanelContainer = PanelContainer.new()
+	dock.theme_type_variation = TTokens.TOOLBAR
+	dock.custom_minimum_size = Vector2(0, 96)
+	palette_dock = dock
+	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_XS)
+	dock.add_child(box)
+	var head: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
+	box.add_child(head)
+	_palette_caption = TUi.label("", TTokens.CAPTION)
+	_palette_caption.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	head.add_child(_palette_caption)
+	_palette_picker = OptionButton.new()
+	_palette_picker.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_palette_picker.clip_text = true
+	_palette_picker.custom_minimum_size = Vector2(180, 0)
+	_palette_picker.item_selected.connect(func(i: int) -> void: _show_palette_source(_palette_ids[i]))
+	head.add_child(_palette_picker)
+	var gap: Control = Control.new()
+	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(gap)
+	_palette_animated = TUi.button("APP_EDITOR_ANIM_ADD", TTokens.SECONDARY_BUTTON, &"plus")
+	_palette_animated.pressed.connect(pick_animation_sheet)
+	head.add_child(_palette_animated)
+	_palette_scroll = ScrollContainer.new()
+	_palette_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	box.add_child(_palette_scroll)
 	palette = TTilePalette.new()
-	scroll.add_child(palette)
-	var shown_source: int = ids[0]
-	if map_view.stamp != null and map_view.stamp.tiles.has(Vector2i.ZERO) and ids.has(map_view.stamp.tiles[Vector2i.ZERO].source):
-		shown_source = map_view.stamp.tiles[Vector2i.ZERO].source
-	picker.select(ids.find(shown_source))
-	palette.show_source(layer.tile_set, shown_source)
-	palette.mark(map_view.stamp)
-	picker.item_selected.connect(func(i: int) -> void:
-		palette.show_source(layer.tile_set, ids[i])
-		palette.mark(map_view.stamp))
+	_palette_scroll.add_child(palette)
 	palette.stamp_chosen.connect(func(chosen: TTileStamp) -> void:
 		map_view.stamp = chosen
 		set_tool(TMapView.Tool.PENCIL))
-	if not layer.data:
-		var animated: Button = TUi.button("APP_EDITOR_ANIM_ADD", TTokens.SECONDARY_BUTTON, &"plus")
-		animated.pressed.connect(pick_animation_sheet)
-		box.add_child(animated)
-	return box
+	return dock
+
+
+## Shows the active layer's tile set in the palette (the sheet of the pencil's tile when it is
+## there), keeping where each tile set and sheet was scrolled.
+func refresh_palette() -> void:
+	if palette_dock == null:
+		return
+	var layer: TEditorMap.Layer = map_view.active_layer if map != null else null
+	var shown: bool = layer != null and layer.tile_set != null and not layer.tile_set.sources.is_empty() and _palette_wanted()
+	palette_dock.visible = shown
+	if not shown:
+		return
+	_palette_caption.text = tr("APP_EDITOR_TILES_FOR").format({"layer": layer.name})
+	_palette_ids.clear()
+	for id: int in layer.tile_set.sources:
+		_palette_ids.append(id)
+	_palette_ids.sort()
+	_palette_picker.clear()
+	for id: int in _palette_ids:
+		if layer.data:
+			_palette_picker.add_item(tr("APP_EDITOR_DATA_COLLISION") if id == TDataTiles.SOURCE_COLLISION else tr("APP_EDITOR_DATA_BEHAVIOR"))
+		else:
+			_palette_picker.add_item(tr("APP_EDITOR_TILE_SOURCE").format({"n": id + 1}))
+	_palette_picker.visible = _palette_ids.size() > 1
+	_palette_picker.tooltip_text = "%s\n%s" % [tr("APP_EDITOR_DATA_COLLISION_TIP"), tr("APP_EDITOR_DATA_BEHAVIOR_TIP")] if layer.data else ""
+	_palette_animated.visible = not layer.data
+	var source: int = _palette_ids[0]
+	if map_view.stamp != null and map_view.stamp.tiles.has(Vector2i.ZERO) and _palette_ids.has(map_view.stamp.tiles[Vector2i.ZERO].source):
+		source = map_view.stamp.tiles[Vector2i.ZERO].source
+	_palette_picker.select(_palette_ids.find(source))
+	_show_palette_source(source)
+
+
+func _show_palette_source(source: int) -> void:
+	var layer: TEditorMap.Layer = map_view.active_layer
+	if layer == null or layer.tile_set == null:
+		return
+	if not _palette_key.is_empty():
+		_palette_scrolls[_palette_key] = Vector2(_palette_scroll.scroll_horizontal, _palette_scroll.scroll_vertical)
+	_palette_key = "%s:%d" % [layer.tile_set.path, source]
+	palette.show_source(layer.tile_set, source)
+	palette.mark(map_view.stamp)
+	var back: Vector2 = _palette_scrolls.get(_palette_key, Vector2.ZERO)
+	_restore_palette_scroll.call_deferred(back)
+
+
+func _restore_palette_scroll(back: Vector2) -> void:
+	_palette_scroll.scroll_horizontal = int(back.x)
+	_palette_scroll.scroll_vertical = int(back.y)
+
+
+## The palette shows with the Tiles tab of the Maps module.
+func _palette_wanted() -> bool:
+	return not tab_entries.is_empty() and tab_entries[_shown_tab].get("id") == &"tiles"
 
 
 ## Asks for a sprite sheet, then opens the animated tile window for it.
@@ -874,8 +1053,7 @@ func add_animated_tile(file: String, frame_size: Vector2i, frames: int, seconds:
 	map_view.refresh_animations()
 	set_tool(TMapView.Tool.PENCIL)
 	TToast.show_message(self, tr("APP_EDITOR_ANIM_ADDED"), TToast.KIND_SUCCESS)
-	if tab_entries[_shown_tab].get("id") == &"tiles":
-		_show_tab(_shown_tab)
+	refresh_palette()
 	return id
 
 
