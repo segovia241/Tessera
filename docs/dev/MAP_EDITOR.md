@@ -137,6 +137,20 @@ unsaved changes asks first. The status line shows the map, its size in cells, th
 (Pokémon module). 5. Events. 6. Map properties. 7. Warps and connections. 8. New map and resize.
 9. Pokémon events. 10. Hidden extras.
 
+## Trainers module
+
+Modules can add entries to the rail (`TAppModule.editor_areas`: id, title, icon), each a page with
+the module's tabs whose `area` is that id (tabs across the top when there are several). The Pokémon
+module adds Trainers (`app/modules/pokebw2/trainers/`): `TTrainerFiles` reads and writes the
+project's `data/trainers/<id>.json` (the files `TBw2Trainers` battles with), and `TTrainersPanel`
+lists them (search, New with a name, the id made from it; Duplicate; Delete, asking first) and shows
+the chosen one: its class's sprite (the first frame of the imported front sprite), name, class (the
+class's base money comes with it), single or double, base money, the texts before the battle and on
+losing, and its team of up to six Pokémon as cards: species (picker with icons), level, held item
+(the event panel's item picker), ability (Auto or one of the species', hidden included), gender,
+difficulty (with the IVs it gives) and four moves (by name from the battle dex, written by id; an
+empty one means the moves of its level). Every change is written at once.
+
 ## Layout (as porymap)
 
 The Maps module is laid out in cards (`_card`, the theme's `CardFlush`): the map list on the left

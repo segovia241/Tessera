@@ -15,9 +15,16 @@ func applies_to(_project_path: String) -> bool:
 	return true
 
 
+## Entries this module adds to the editor's rail of modules, besides Maps and Data: `id`, `title`,
+## `icon`. Its tabs name it as their `area`.
+func editor_areas() -> Array[Dictionary]:
+	return []
+
+
 ## The editor tabs this module adds: `id`, `title`, `icon`, and `area`: `&"maps"` (default) for a tab
 ## of the Maps module, shown again for each map (`create_map_editor_panel`), or `&"data"` for one
-## of the Data module, about the whole project (`create_editor_panel`).
+## of the Data module, about the whole project (`create_editor_panel`), or the id of an area of
+## `editor_areas` (`create_editor_panel` too).
 func editor_tabs() -> Array[Dictionary]:
 	return []
 

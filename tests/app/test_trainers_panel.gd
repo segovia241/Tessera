@@ -1,0 +1,53 @@
+extends TTest
+## The editor's Trainers module (`TTrainersPanel`, `TTrainerFiles`): a trainer made, its class (with
+## the class's base money), its team's Pokémon and their fields written to the project's
+## data/trainers/<id>.json as the game reads them, duplicated and deleted.
+
+
+func run() -> void:
+	var project: String = OS.get_environment("HOME").path_join(".cache/tessera_tests/trainers_panel")
+	TProjectService.delete_dir(project)
+	DirAccess.make_dir_recursive_absolute(project)
+	var panel: TTrainersPanel = TTrainersPanel.new(project)
+	root.add_child(panel)
+	await process_frame
+	check(panel.trainer_id.is_empty() and panel.list.item_count == 0, "no trainers at first")
+	var id: String = panel.new_trainer("Youngster Joey")
+	check_eq(id, "youngster_joey", "a new trainer's id from its name")
+	check(FileAccess.file_exists(TTrainerFiles.file(project, id)) and panel.list.item_count == 1 and panel.trainer_id == id, "written, listed and shown")
+	check(panel.add_pokemon("Pikachu", 12) and panel.add_pokemon("Rattata"), "Pokémon added to the team")
+	panel.set_pokemon_field(0, "item", "oranberry")
+	panel.set_pokemon_field(0, "ability", "lightningrod")
+	panel.set_pokemon_field(0, "difficulty", 255)
+	panel.set_moves(0, 0, "thunderbolt")
+	panel.set_moves(0, 1, "quickattack")
+	panel.set_moves(0, 0, "")
+	var data: Dictionary = TTrainerFiles.read(project, id)
+	var pikachu: Dictionary = (data["party"] as Array)[0] as Dictionary
+	check(pikachu["species"] == "Pikachu" and int(pikachu["level"]) == 12 and pikachu["item"] == "oranberry" and pikachu["ability"] == "lightningrod" and int(pikachu["difficulty"]) == 255,
+		"a Pokémon's fields written")
+	check(pikachu["moves"] == ["quickattack"], "an emptied move leaves the others in order (%s)" % [pikachu["moves"]])
+	panel.set_pokemon_field(0, "item", "")
+	check(not (TTrainerFiles.read(project, id)["party"] as Array)[0].has("item"), "an emptied field is left out")
+	for i: int in 4:
+		panel.add_pokemon("Pidgey")
+	check(not panel.add_pokemon("Pidgey") and (TTrainerFiles.read(project, id)["party"] as Array).size() == 6, "six at most")
+	panel.remove_pokemon(5)
+	check_eq((TTrainerFiles.read(project, id)["party"] as Array).size(), 5, "a Pokémon removed")
+	panel.set_field("class", "lass")
+	panel.set_field("intro", "You're in my sight!")
+	check(TTrainerFiles.read(project, id)["class"] == "lass" and TTrainerFiles.read(project, id)["intro"] == "You're in my sight!", "the class and the texts written")
+	check(TTrainersPanel.class_ids().has("youngster") and TTrainersPanel.abilities_of("Pikachu").size() >= 2, "the classes and a species' abilities to choose from")
+	check(TTrainersPanel.move_list().has("Thunderbolt") and TTrainersPanel.move_id_of("Thunderbolt") == "thunderbolt", "the moves by name, written by id")
+	var copy: String = panel.duplicate_trainer()
+	check(copy == "youngster_joey_copy" and (TTrainerFiles.read(project, copy)["party"] as Array).size() == 5 and panel.list.item_count == 2, "a trainer duplicated, team and all")
+	panel.delete_trainer()
+	check(not FileAccess.file_exists(TTrainerFiles.file(project, copy)) and panel.list.item_count == 1 and panel.trainer_id == id, "a trainer deleted, the next one shown")
+	var old: FileAccess = FileAccess.open(TTrainerFiles.file(project, "old_style"), FileAccess.WRITE)
+	old.store_string(JSON.stringify({"name": "Old", "party": ["Geodude 10"]}))
+	old.close()
+	var read_old: Dictionary = TTrainerFiles.read(project, "old_style")
+	check((read_old["party"] as Array)[0] == {"species": "Geodude", "level": 10}, "\"Species level\" entries read as fields")
+	panel.queue_free()
+	await process_frame
+	TProjectService.delete_dir(project)

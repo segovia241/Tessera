@@ -129,6 +129,12 @@ var shown_module: StringName = MODULE_MAPS
 var data_entries: Array[Dictionary] = []
 var data_tabs: TSegmented = null
 var _data_body: VBoxContainer = null
+## The rail's entries (Maps, Data, then the modules' areas: `id`, `title`, `icon`) and, for each one
+## but Maps, its tabs (`area` in `TAppModule.editor_tabs`), tab bar and body.
+var rail_entries: Array[Dictionary] = []
+var area_entries: Dictionary[StringName, Array] = {}
+var area_tabs: Dictionary[StringName, TSegmented] = {}
+var area_bodies: Dictionary[StringName, VBoxContainer] = {}
 var _tool_group: ButtonGroup = ButtonGroup.new()
 
 const TOOLS: Array[Dictionary] = [
@@ -178,10 +184,18 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 	tab_entries.append(EFFECTS_TAB)
 	if app != null and app.modules != null:
 		for entry: Dictionary in app.modules.editor_tabs(project_path()):
-			if entry.get("area", MODULE_MAPS) == MODULE_DATA:
-				data_entries.append(entry)
-			else:
+			var area: StringName = StringName(entry.get("area", MODULE_MAPS))
+			if area == MODULE_MAPS:
 				tab_entries.append(entry)
+				continue
+			if not area_entries.has(area):
+				area_entries[area] = []
+			area_entries[area].append(entry)
+	data_entries.assign(area_entries.get(MODULE_DATA, []))
+	rail_entries.assign([{"id": MODULE_MAPS, "icon": &"map", "title": "APP_EDITOR_MODULE_MAPS"},
+		{"id": MODULE_DATA, "icon": &"database", "title": "APP_EDITOR_MODULE_DATA"}])
+	if app != null and app.modules != null:
+		rail_entries.append_array(app.modules.editor_areas(project_path()))
 	var names: PackedStringArray = PackedStringArray()
 	for t: Dictionary in tab_entries:
 		names.append(String(t.get("title", "")))
@@ -210,12 +224,15 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 	split.side_width = SIDE_WIDTH
 	split.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	maps_page.add_child(split)
-	if not data_entries.is_empty():
-		var data_page: Control = _build_data_page()
-		data_page.visible = false
-		body.add_child(data_page)
-		module_pages[MODULE_DATA] = data_page
-	module_buttons[MODULE_DATA].visible = not data_entries.is_empty()
+	for area: StringName in area_entries:
+		var area_page: Control = _build_area_page(area)
+		area_page.visible = false
+		body.add_child(area_page)
+		module_pages[area] = area_page
+	for id: StringName in module_buttons:
+		module_buttons[id].visible = module_pages.has(id) or id == MODULE_MAPS
+	data_tabs = area_tabs.get(MODULE_DATA)
+	_data_body = area_bodies.get(MODULE_DATA)
 	panel_toggle.pressed.connect(split.toggle_side)
 	split.breakpoint_changed.connect(func(_b: TTokens.Breakpoint) -> void:
 		if (split.is_phone or split.is_drawer) and maps_dock != null and maps_dock.visible:
@@ -234,23 +251,24 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 		open_map(maps[0])
 
 
-## The rail of the editor's modules: Maps, and Data when a module has tabs that are not about a map.
+## The rail of the editor's modules: Maps, Data and the modules' areas (each shown when it has tabs).
 func _build_rail() -> Control:
 	var rail: PanelContainer = PanelContainer.new()
 	rail.theme_type_variation = TTokens.TOOLBAR
 	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_XS)
 	rail.add_child(box)
 	var group: ButtonGroup = ButtonGroup.new()
-	for entry: Array in [[MODULE_MAPS, &"map", "APP_EDITOR_MODULE_MAPS"], [MODULE_DATA, &"database", "APP_EDITOR_MODULE_DATA"]]:
+	for entry: Dictionary in rail_entries:
+		var id: StringName = StringName(entry.get("id", ""))
 		var button: TIconButton = TIconButton.new()
-		button.icon_name = entry[1]
-		button.tooltip_text = str(entry[2])
+		button.icon_name = StringName(entry.get("icon", &"layers"))
+		button.tooltip_text = str(entry.get("title", ""))
 		button.toggle_mode = true
 		button.button_group = group
-		button.button_pressed = entry[0] == MODULE_MAPS
-		button.pressed.connect(show_module.bind(entry[0] as StringName))
+		button.button_pressed = id == MODULE_MAPS
+		button.pressed.connect(show_module.bind(id))
 		box.add_child(button)
-		module_buttons[entry[0] as StringName] = button
+		module_buttons[id] = button
 	return rail
 
 
@@ -262,40 +280,50 @@ func show_module(id: StringName) -> bool:
 	for key: StringName in module_pages:
 		module_pages[key].visible = key == id
 	module_buttons[id].set_pressed_no_signal(true)
-	if id == MODULE_DATA and _data_body != null and _data_body.get_child_count() == 0:
-		_show_data_tab(0)
+	if area_bodies.has(id) and area_bodies[id].get_child_count() == 0:
+		_show_area_tab(id, 0)
 	return true
 
 
-## The Data module's page: its tabs across the top and the chosen tab's panel.
-func _build_data_page() -> Control:
+## A rail area's page (Data, a module's): its tabs across the top (none when it has one) and the
+## chosen tab's panel.
+func _build_area_page(area: StringName) -> Control:
 	var page: VBoxContainer = TUi.vbox(0)
 	page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var names: PackedStringArray = PackedStringArray()
-	for entry: Dictionary in data_entries:
-		names.append(String(entry.get("title", "")))
+	for entry: Variant in area_entries[area]:
+		names.append(String((entry as Dictionary).get("title", "")))
 	var row: MarginContainer = TUi.margin(0)
 	row.add_theme_constant_override("margin_left", TTokens.SPACE_S)
-	data_tabs = TSegmented.new()
-	data_tabs.compact = true
-	data_tabs.expand = false
-	data_tabs.options = names
-	data_tabs.selected_changed.connect(_show_data_tab)
-	row.add_child(data_tabs)
+	row.visible = names.size() > 1
+	var bar: TSegmented = TSegmented.new()
+	bar.compact = true
+	bar.expand = false
+	bar.options = names
+	bar.selected_changed.connect(func(index: int) -> void: _show_area_tab(area, index))
+	row.add_child(bar)
 	page.add_child(row)
 	var margin: MarginContainer = TUi.margin(TTokens.SPACE_M)
 	margin.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	page.add_child(margin)
-	_data_body = TUi.vbox(TTokens.SPACE_M)
-	_data_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	margin.add_child(_data_body)
+	var body_box: VBoxContainer = TUi.vbox(TTokens.SPACE_M)
+	body_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	margin.add_child(body_box)
+	area_tabs[area] = bar
+	area_bodies[area] = body_box
 	return page
 
 
 func _show_data_tab(index: int) -> void:
-	for child: Node in _data_body.get_children():
+	_show_area_tab(MODULE_DATA, index)
+
+
+func _show_area_tab(area: StringName, index: int) -> void:
+	var holder: VBoxContainer = area_bodies[area]
+	for child: Node in holder.get_children():
+		holder.remove_child(child)
 		child.queue_free()
-	var entry: Dictionary = data_entries[index]
+	var entry: Dictionary = area_entries[area][index]
 	var panel: Control = null
 	if entry.has("module") and app != null:
 		var module: TAppModule = app.modules.get_module(StringName(entry["module"]))
@@ -308,7 +336,7 @@ func _show_data_tab(index: int) -> void:
 		empty.message = "APP_EDITOR_NOTHING"
 		panel = empty
 	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_data_body.add_child(panel)
+	holder.add_child(panel)
 
 
 ## Plays the project: saves the open map, then imports the project and starts its game in a separate
@@ -738,12 +766,14 @@ func show_tab_id(id: StringName) -> bool:
 			tabs.selected = i
 			_show_tab(i)
 			return true
-	for i: int in data_entries.size():
-		if data_entries[i].get("id") == id:
-			show_module(MODULE_DATA)
-			data_tabs.selected = i
-			_show_data_tab(i)
-			return true
+	for area: StringName in area_entries:
+		var entries: Array = area_entries[area]
+		for i: int in entries.size():
+			if (entries[i] as Dictionary).get("id") == id:
+				show_module(area)
+				area_tabs[area].selected = i
+				_show_area_tab(area, i)
+				return true
 	return false
 
 

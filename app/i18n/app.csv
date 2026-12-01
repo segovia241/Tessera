@@ -44,6 +44,43 @@ APP_EDITOR_PROJECT,Project,Proyecto
 APP_EDITOR_SHOW_FOLDER,Show in file manager,Mostrar en el gestor de archivos
 APP_EDITOR_MODULE_MAPS,Maps,Mapas
 APP_EDITOR_MODULE_DATA,Data,Datos
+APP_TRAINERS_MODULE,Trainers,Entrenadores
+APP_TRAINERS_TAB,Trainers,Entrenadores
+APP_TRAINERS_NEW,New trainer,Nuevo entrenador
+APP_TRAINERS_SEARCH,Search trainers…,Buscar entrenadores…
+APP_TRAINERS_DUPLICATE,Duplicate,Duplicar
+APP_TRAINERS_DELETE,Delete,Borrar
+APP_TRAINERS_DELETE_ASK,Delete the trainer {name}? Map characters that use it will battle with their own team.,¿Borrar el entrenador {name}? Los personajes del mapa que lo usan combatirán con su propio equipo.
+APP_TRAINERS_TEAM_COUNT,{n} Pokémon,{n} Pokémon
+APP_TRAINERS_EMPTY_TITLE,No trainers yet,Aún no hay entrenadores
+APP_TRAINERS_EMPTY_MESSAGE,"Make one with +: its class, its texts and its team. Then give it to a character on a map.","Crea uno con +: su clase, sus textos y su equipo. Después asígnalo a un personaje de un mapa."
+APP_TRAINERS_NAME,Name,Nombre
+APP_TRAINERS_CLASS,Class,Clase
+APP_TRAINERS_BATTLE,Battle,Combate
+APP_TRAINERS_SINGLE,Single,Individual
+APP_TRAINERS_DOUBLE,Double,Doble
+APP_TRAINERS_MONEY,Base money,Dinero base
+APP_TRAINERS_MONEY_TIP,The prize is 4 × the last Pokémon's level × this.,El premio es 4 × el nivel de su último Pokémon × esto.
+APP_TRAINERS_INTRO,Before the battle,Antes del combate
+APP_TRAINERS_DEFEAT,On losing,Al perder
+APP_TRAINERS_TEAM,Team ({n}/{max}),Equipo ({n}/{max})
+APP_TRAINERS_ADD_POKEMON,Add Pokémon,Añadir Pokémon
+APP_TRAINERS_NO_TEAM,No Pokémon yet: add up to six.,Aún no tiene Pokémon: añade hasta seis.
+APP_TRAINERS_CHOOSE_SPECIES,Choose a Pokémon,Elegir Pokémon
+APP_TRAINERS_REMOVE_POKEMON,Remove from the team,Quitar del equipo
+APP_TRAINERS_LEVEL,Level,Nivel
+APP_TRAINERS_ITEM,Held item,Objeto
+APP_TRAINERS_NO_ITEM,None,Ninguno
+APP_TRAINERS_ABILITY,Ability,Habilidad
+APP_TRAINERS_AUTO,Auto,Auto
+APP_TRAINERS_GENDER,Gender,Género
+APP_TRAINERS_MALE,Male,Macho
+APP_TRAINERS_FEMALE,Female,Hembra
+APP_TRAINERS_DIFFICULTY,Difficulty,Dificultad
+APP_TRAINERS_DIFFICULTY_TIP,"0 to 255, as B2W2: every IV is difficulty × 31 / 255.","De 0 a 255, como en B2W2: cada IV es dificultad × 31 / 255."
+APP_TRAINERS_IVS,IVs {iv},IV {iv}
+APP_TRAINERS_MOVES,Moves,Movimientos
+APP_TRAINERS_BY_LEVEL,— (by its level),— (según su nivel)
 APP_EDITOR_TAB_TILES,Tiles,Teselas
 APP_EDITOR_TAB_COLLISION,Collision,Colisión
 APP_EDITOR_TAB_PROPERTIES,Properties,Propiedades

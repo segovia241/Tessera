@@ -8,6 +8,9 @@ const SPECIES_TAB: StringName = &"species_graphics"
 const MARTS_TAB: StringName = &"marts"
 ## The Species graphics tab of the Data module: opens the species graphics editor.
 const SPECIES_ART_TAB: StringName = &"species_art"
+## The Trainers module of the editor's rail and its tab: the project's trainers (`TTrainersPanel`).
+const TRAINERS_AREA: StringName = &"trainers"
+const TRAINERS_TAB: StringName = &"trainers"
 ## The module's game screens, copied into a new project's `res://screens/` (`TScreenEject`).
 const SCREENS: Dictionary[String, String] = {
 	"party": "res://addons/tessera_pokebw2/screens/party/party_screen.tscn",
@@ -50,7 +53,12 @@ func applies_to(project_path: String) -> bool:
 func editor_tabs() -> Array[Dictionary]:
 	return [{"id": SPECIES_TAB, "title": "APP_WILD_TAB", "icon": &"pencil", "wide": true},
 		{"id": MARTS_TAB, "title": "APP_MARTS_TAB", "icon": &"layers", "area": &"data"},
-		{"id": SPECIES_ART_TAB, "title": "APP_SPECIES_ART_TITLE", "icon": &"pencil", "area": &"data"}]
+		{"id": SPECIES_ART_TAB, "title": "APP_SPECIES_ART_TITLE", "icon": &"pencil", "area": &"data"},
+		{"id": TRAINERS_TAB, "title": "APP_TRAINERS_TAB", "icon": &"trainer", "area": TRAINERS_AREA}]
+
+
+func editor_areas() -> Array[Dictionary]:
+	return [{"id": TRAINERS_AREA, "title": "APP_TRAINERS_MODULE", "icon": &"trainer"}]
 
 
 func event_components() -> Dictionary[String, String]:
@@ -122,6 +130,8 @@ func create_map_editor_panel(tab_id: StringName, project_path: String, map: TEdi
 func create_editor_panel(tab_id: StringName, project_path: String) -> Control:
 	if tab_id == MARTS_TAB:
 		return TMartsPanel.new(project_path)
+	if tab_id == TRAINERS_TAB:
+		return TTrainersPanel.new(project_path)
 	if tab_id != SPECIES_ART_TAB:
 		return null
 	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_M)

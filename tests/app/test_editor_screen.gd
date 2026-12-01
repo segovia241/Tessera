@@ -464,3 +464,8 @@ func _test_module_tabs(editor: TEditorScreen) -> void:
 	check(editor._wide_body.get_child_count() > 0 and editor._wide_body.get_child(0) is TEncountersPanel, "module tabs: the wild table there")
 	editor.show_tab_id(&"tiles")
 	check(not editor._wide_shown and editor._map_outer.visible and editor.split.is_side_visible(), "module tabs: back on Tiles, the map and the side panel")
+	check(editor.module_buttons.has(&"trainers") and editor.module_buttons[&"trainers"].visible, "module tabs: the Trainers module on the rail")
+	check(editor.show_tab_id(&"trainers") and editor.shown_module == &"trainers", "module tabs: its page")
+	await _frames(2)
+	check(editor.area_bodies[&"trainers"].get_child_count() > 0 and editor.area_bodies[&"trainers"].get_child(0) is TTrainersPanel, "module tabs: the trainers panel")
+	editor.show_module(TEditorScreen.MODULE_MAPS)

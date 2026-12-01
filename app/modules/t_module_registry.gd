@@ -66,6 +66,17 @@ func editor_tabs(project_path: String = "") -> Array[Dictionary]:
 	return result
 
 
+## The rail entries every module adds (`TAppModule.editor_areas`), with their module.
+func editor_areas(project_path: String = "") -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for m: TAppModule in modules_for(project_path):
+		for area: Dictionary in m.editor_areas():
+			var entry: Dictionary = area.duplicate()
+			entry["module"] = m.id
+			result.append(entry)
+	return result
+
+
 func event_components(project_path: String = "") -> Dictionary[String, String]:
 	var result: Dictionary[String, String] = {}
 	for m: TAppModule in modules_for(project_path):

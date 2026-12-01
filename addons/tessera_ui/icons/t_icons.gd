@@ -64,6 +64,7 @@ const PATHS: Dictionary = {
 	&"wave": "<path d='M3 9c3-2 6 2 9 0s6-2 9 0M3 15c3-2 6 2 9 0s6-2 9 0'/>",
 	&"hook": "<path d='M14 3v10a4 4 0 0 1-8 0v-2l2 2'/>",
 	&"pokeball": "<circle cx='12' cy='12' r='9'/><path d='M3 12h6M15 12h6'/><circle cx='12' cy='12' r='3'/>",
+	&"trainer": "<circle cx='12' cy='7' r='3.5'/><path d='M5 21v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v2'/><path d='M8.5 5.5h7'/>",
 }
 
 static var _cache: Dictionary = {}
