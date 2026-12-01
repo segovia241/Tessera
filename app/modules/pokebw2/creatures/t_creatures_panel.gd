@@ -92,7 +92,7 @@ func show_species(name_shown: String) -> void:
 	for i: int in _listed.size():
 		if _listed[i] == name_shown:
 			list.select(i)
-			list.ensure_current_is_visible.call_deferred()
+			_scroll_to_selected.call_deferred()
 	_build_sheet()
 
 
@@ -852,6 +852,15 @@ static func ability_name(id: String) -> String:
 static func ability_id_of(shown: String) -> String:
 	ability_list()
 	return _ability_ids.get(shown, BattleUtils.to_id(shown))
+
+
+## Brings the chosen species into view once the list has its size.
+func _scroll_to_selected() -> void:
+	if not is_inside_tree():
+		return
+	await get_tree().process_frame
+	if is_instance_valid(list):
+		list.ensure_current_is_visible()
 
 
 func _item_text(name_shown: String, num: int) -> String:

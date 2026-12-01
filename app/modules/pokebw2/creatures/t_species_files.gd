@@ -98,6 +98,8 @@ static func is_new(project_dir: String, species_name: String) -> bool:
 ## form), sorted by number.
 static func new_species(project_dir: String) -> Array:
 	var out: Array = []
+	if not DirAccess.dir_exists_absolute(folder(project_dir)):
+		return out
 	for file_name: String in DirAccess.get_files_at(folder(project_dir)):
 		if file_name.get_extension() != "json":
 			continue
