@@ -98,6 +98,10 @@ The tiers themselves only matter to team validation and the Tier Shift rule. The
 battles of Crucibelle's Mega (a Create-A-Pokémon) went with it: 522 recorded battles remain, all
 identical to Showdown (`TESSERA_BATTLE_FULL=1`, 6 minutes).
 
+The species no longer stay as the export brings them: they come from PokéAPI with the Showdown
+layer (docs/dev/pokebw2/SPECIES_LAYER.md). After a re-import, run its update steps
+(`extract_showdown_layer.gd`, `build_species_from_pokeapi.gd`, `install_species.gd`).
+
 Copy the export's `tests/fixtures/*.json` to `tests/pokebw2/battle/fixtures/showdown/` when they change. If
 the export changes a hand-written file, port that change by hand to the Tessera copy.
 

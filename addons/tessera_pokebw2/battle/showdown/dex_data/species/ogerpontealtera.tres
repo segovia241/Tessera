@@ -1,15 +1,15 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dhxtxublmjn6l"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_pi1mp"]
-[ext_resource type="Resource" uid="uid://cwl7y0hnrjk0n" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/embodyaspectteal.tres" id="2_807b6"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_bkgd8"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_ajjak"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_6ltgy"]
-[ext_resource type="Resource" uid="uid://bducu4sfhe4ni" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/grass.tres" id="6_0e6ha"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_xrnqj"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/embodyaspectteal.tres" id="2_lm7o5"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_b4f5m"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_mt6eo"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_506mt"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/grass.tres" id="6_amks5"]
 
 [resource]
-script = ExtResource("4_ajjak")
-types = Array[ExtResource("5_6ltgy")]([ExtResource("6_0e6ha")])
+script = ExtResource("4_mt6eo")
+types = Array[ExtResource("5_506mt")]([ExtResource("6_amks5")])
 base_stats = Dictionary[String, int]({
 "atk": 120,
 "def": 84,
@@ -18,8 +18,8 @@ base_stats = Dictionary[String, int]({
 "spd": 96,
 "spe": 110
 })
-abilities = Dictionary[String, ExtResource("1_pi1mp")]({
-"0": ExtResource("2_807b6")
+abilities = Dictionary[String, ExtResource("1_xrnqj")]({
+"0": ExtResource("2_lm7o5")
 })
 weight_kg = 39.8
 height_m = 1.2

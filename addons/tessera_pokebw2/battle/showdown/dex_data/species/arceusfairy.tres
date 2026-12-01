@@ -1,15 +1,15 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bqlo00oyoypxq"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_d5nmv"]
-[ext_resource type="Resource" uid="uid://djehrs8t5lspw" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/multitype.tres" id="2_n1goi"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_f2j6i"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_wfw2k"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_rlhat"]
-[ext_resource type="Resource" uid="uid://b587wlmgy0mmm" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fairy.tres" id="6_g6cpl"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_xyb0d"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/multitype.tres" id="2_ekipi"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_x2os4"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_roejg"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_org0i"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fairy.tres" id="6_0nvmk"]
 
 [resource]
-script = ExtResource("4_wfw2k")
-types = Array[ExtResource("5_rlhat")]([ExtResource("6_g6cpl")])
+script = ExtResource("4_roejg")
+types = Array[ExtResource("5_org0i")]([ExtResource("6_0nvmk")])
 base_stats = Dictionary[String, int]({
 "atk": 120,
 "def": 120,
@@ -18,8 +18,8 @@ base_stats = Dictionary[String, int]({
 "spd": 120,
 "spe": 120
 })
-abilities = Dictionary[String, ExtResource("1_d5nmv")]({
-"0": ExtResource("2_n1goi")
+abilities = Dictionary[String, ExtResource("1_xyb0d")]({
+"0": ExtResource("2_ekipi")
 })
 weight_kg = 320.0
 height_m = 3.2
@@ -33,9 +33,6 @@ other_formes = PackedStringArray()
 changes_from = "Arceus"
 required_items = PackedStringArray("Pixie Plate", "Fairium Z")
 evos = PackedStringArray()
-learnset_data = {
-"eventOnly": true
-}
 pending_callbacks = PackedStringArray()
 id = &"arceusfairy"
 name = "Arceus-Fairy"
@@ -44,4 +41,4 @@ gen = 6
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItems", "changesFrom", "gen")
+raw_keys = PackedStringArray("name", "baseSpecies", "forme", "num", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom", "requiredItems", "gen")

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_302mu"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="2_1o1pw"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="3_auucr"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="4_o84w1"]
+
+[resource]
+script = ExtResource("3_auucr")
+egg_groups = PackedStringArray()
+tags = PackedStringArray()
+base_species = "Unown"
+forme = "Exclamation"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"unownexclamation"
+name = "Unown-Exclamation"
+extra = {
+"isCosmeticForme": true
+}
+raw_keys = PackedStringArray("name", "baseSpecies", "forme", "isCosmeticForme")

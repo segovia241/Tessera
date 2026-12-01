@@ -1,16 +1,16 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dnc4tiv5816q2"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_nor3f"]
-[ext_resource type="Resource" uid="uid://bljg2cjy5mw6w" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/toughclaws.tres" id="2_84vb0"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_ipkyw"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_wmbhs"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_i7eq0"]
-[ext_resource type="Resource" uid="uid://qtfhbj888h38" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/rock.tres" id="6_bjdu5"]
-[ext_resource type="Resource" uid="uid://3tdpi2kmhuid" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/flying.tres" id="7_qma1t"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_6m5ey"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/toughclaws.tres" id="2_se5x5"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_48jhh"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_5krns"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_os77e"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/rock.tres" id="6_qh05f"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/flying.tres" id="7_upad8"]
 
 [resource]
-script = ExtResource("4_wmbhs")
-types = Array[ExtResource("5_i7eq0")]([ExtResource("6_bjdu5"), ExtResource("7_qma1t")])
+script = ExtResource("4_5krns")
+types = Array[ExtResource("5_os77e")]([ExtResource("6_qh05f"), ExtResource("7_upad8")])
 base_stats = Dictionary[String, int]({
 "atk": 135,
 "def": 85,
@@ -19,8 +19,8 @@ base_stats = Dictionary[String, int]({
 "spd": 95,
 "spe": 150
 })
-abilities = Dictionary[String, ExtResource("1_nor3f")]({
-"0": ExtResource("2_84vb0")
+abilities = Dictionary[String, ExtResource("1_6m5ey")]({
+"0": ExtResource("2_se5x5")
 })
 weight_kg = 79.0
 height_m = 2.1
@@ -37,6 +37,78 @@ other_formes = PackedStringArray()
 required_item = "Aerodactylite"
 required_items = PackedStringArray()
 evos = PackedStringArray()
+learnset = Dictionary[StringName, PackedStringArray]({
+&"aerialace": PackedStringArray("7M"),
+&"agility": PackedStringArray("7L17"),
+&"ancientpower": PackedStringArray("7L25"),
+&"aquatail": PackedStringArray("7T"),
+&"assurance": PackedStringArray("7E"),
+&"attract": PackedStringArray("7M"),
+&"bite": PackedStringArray("7L1"),
+&"brutalswing": PackedStringArray("7M"),
+&"bulldoze": PackedStringArray("7M"),
+&"confide": PackedStringArray("7M"),
+&"crunch": PackedStringArray("7L33"),
+&"curse": PackedStringArray("7E"),
+&"defog": PackedStringArray("7T"),
+&"doubleteam": PackedStringArray("7M"),
+&"dragonbreath": PackedStringArray("7E"),
+&"dragonclaw": PackedStringArray("7M"),
+&"dragonpulse": PackedStringArray("7T"),
+&"earthpower": PackedStringArray("7T"),
+&"earthquake": PackedStringArray("7M"),
+&"facade": PackedStringArray("7M"),
+&"fireblast": PackedStringArray("7M"),
+&"firefang": PackedStringArray("7L1"),
+&"flamethrower": PackedStringArray("7M"),
+&"fly": PackedStringArray("7M"),
+&"foresight": PackedStringArray("7E"),
+&"frustration": PackedStringArray("7M"),
+&"gigaimpact": PackedStringArray("7L81", "7M"),
+&"heatwave": PackedStringArray("7T"),
+&"hiddenpower": PackedStringArray("7M"),
+&"hyperbeam": PackedStringArray("7L65", "7M"),
+&"icefang": PackedStringArray("7L1"),
+&"ironhead": PackedStringArray("7L1", "7L57", "7T"),
+&"irontail": PackedStringArray("7T"),
+&"laserfocus": PackedStringArray("7T"),
+&"payback": PackedStringArray("7M"),
+&"protect": PackedStringArray("7M"),
+&"pursuit": PackedStringArray("7E"),
+&"raindance": PackedStringArray("7M"),
+&"rest": PackedStringArray("7M"),
+&"return": PackedStringArray("7M"),
+&"roar": PackedStringArray("7L9", "7M"),
+&"rockpolish": PackedStringArray("7M"),
+&"rockslide": PackedStringArray("7L73", "7M"),
+&"rocktomb": PackedStringArray("7M"),
+&"roost": PackedStringArray("7M", "7E"),
+&"round": PackedStringArray("7M"),
+&"sandstorm": PackedStringArray("7M"),
+&"scaryface": PackedStringArray("7L1"),
+&"skyattack": PackedStringArray("7T"),
+&"skydrop": PackedStringArray("7L49", "7M"),
+&"sleeptalk": PackedStringArray("7M"),
+&"smackdown": PackedStringArray("7M"),
+&"snore": PackedStringArray("7T"),
+&"stealthrock": PackedStringArray("7T"),
+&"steelwing": PackedStringArray("7M", "7E"),
+&"stoneedge": PackedStringArray("7M"),
+&"substitute": PackedStringArray("7M"),
+&"sunnyday": PackedStringArray("7M"),
+&"supersonic": PackedStringArray("7L1"),
+&"swagger": PackedStringArray("7M"),
+&"tailwind": PackedStringArray("7E", "7T"),
+&"takedown": PackedStringArray("7L41"),
+&"taunt": PackedStringArray("7M"),
+&"thief": PackedStringArray("7M"),
+&"thunderfang": PackedStringArray("7L1"),
+&"torment": PackedStringArray("7M"),
+&"toxic": PackedStringArray("7M"),
+&"whirlwind": PackedStringArray("7E"),
+&"wideguard": PackedStringArray("7E"),
+&"wingattack": PackedStringArray("7L1")
+})
 pending_callbacks = PackedStringArray()
 id = &"aerodactylmega"
 name = "Aerodactyl-Mega"
@@ -45,4 +117,4 @@ key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
 "genderRatio": PackedStringArray("M", "F")
 }
-raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "baseSpecies", "forme", "requiredItem")

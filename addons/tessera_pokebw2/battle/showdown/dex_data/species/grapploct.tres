@@ -1,16 +1,16 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://c7qnvodh0uq5y"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_0mmmx"]
-[ext_resource type="Resource" uid="uid://cwsx1nwpmrmat" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/limber.tres" id="2_cxtpj"]
-[ext_resource type="Resource" uid="uid://0yqajs06pwae" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/technician.tres" id="3_ax4y5"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_xh4tb"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_xcydv"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_d5jvp"]
-[ext_resource type="Resource" uid="uid://bi524mpaytgem" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fighting.tres" id="7_k7al6"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_2h8e2"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/limber.tres" id="2_w6irw"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/technician.tres" id="3_0mpbg"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_dq6mj"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_rwnlo"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_tehne"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fighting.tres" id="7_6rllt"]
 
 [resource]
-script = ExtResource("5_xcydv")
-types = Array[ExtResource("6_d5jvp")]([ExtResource("7_k7al6")])
+script = ExtResource("5_rwnlo")
+types = Array[ExtResource("6_tehne")]([ExtResource("7_6rllt")])
 base_stats = Dictionary[String, int]({
 "atk": 118,
 "def": 90,
@@ -19,9 +19,9 @@ base_stats = Dictionary[String, int]({
 "spd": 80,
 "spe": 42
 })
-abilities = Dictionary[String, ExtResource("1_0mmmx")]({
-"0": ExtResource("2_cxtpj"),
-"H": ExtResource("3_ax4y5")
+abilities = Dictionary[String, ExtResource("1_2h8e2")]({
+"0": ExtResource("2_w6irw"),
+"H": ExtResource("3_0mpbg")
 })
 weight_kg = 39.0
 height_m = 1.6
@@ -38,10 +38,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M"),
 &"bind": PackedStringArray("8L1"),
 &"bodyslam": PackedStringArray("8M"),
-&"brickbreak": PackedStringArray("8M", "8L20"),
+&"brickbreak": PackedStringArray("8L20", "8M"),
 &"brine": PackedStringArray("8M"),
 &"brutalswing": PackedStringArray("8M"),
-&"bulkup": PackedStringArray("8M", "8L25"),
+&"bulkup": PackedStringArray("8L25", "8M"),
 &"closecombat": PackedStringArray("8M"),
 &"coaching": PackedStringArray("8T"),
 &"detect": PackedStringArray("8L15"),
@@ -62,13 +62,13 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"muddywater": PackedStringArray("8M"),
 &"mudshot": PackedStringArray("8M"),
 &"octazooka": PackedStringArray("8L1"),
-&"octolock": PackedStringArray("8L0"),
+&"octolock": PackedStringArray("8L0", "8L1"),
 &"payback": PackedStringArray("8M"),
 &"protect": PackedStringArray("8M"),
 &"rest": PackedStringArray("8M"),
 &"retaliate": PackedStringArray("8M"),
 &"revenge": PackedStringArray("8M"),
-&"reversal": PackedStringArray("8M", "8L40"),
+&"reversal": PackedStringArray("8L40", "8M"),
 &"rocksmash": PackedStringArray("8L1"),
 &"round": PackedStringArray("8M"),
 &"scaryface": PackedStringArray("8M"),
@@ -78,9 +78,9 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"stompingtantrum": PackedStringArray("8M"),
 &"submission": PackedStringArray("8L30"),
 &"substitute": PackedStringArray("8M"),
-&"superpower": PackedStringArray("8M", "8L45"),
+&"superpower": PackedStringArray("8L45", "8M"),
 &"surf": PackedStringArray("8M"),
-&"taunt": PackedStringArray("8M", "8L35"),
+&"taunt": PackedStringArray("8L35", "8M"),
 &"topsyturvy": PackedStringArray("8L50"),
 &"waterfall": PackedStringArray("8M"),
 &"whirlpool": PackedStringArray("8M"),
@@ -94,4 +94,4 @@ key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoMove", "eggGroups")
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "prevo", "evoType", "evoMove")

@@ -1,16 +1,16 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bg1quha6f4rnj"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_4n26k"]
-[ext_resource type="Resource" uid="uid://biq6qhyrucvgc" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/skilllink.tres" id="2_t2ncu"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_157bd"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_h8mo7"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_7kxml"]
-[ext_resource type="Resource" uid="uid://ql41jrc0kgi3" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/bug.tres" id="6_m6q0i"]
-[ext_resource type="Resource" uid="uid://bi524mpaytgem" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fighting.tres" id="7_i4ccv"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_8v201"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/skilllink.tres" id="2_4ule0"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_nroa7"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_aah1m"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_v1okb"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/bug.tres" id="6_0cffl"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fighting.tres" id="7_t5dsc"]
 
 [resource]
-script = ExtResource("4_h8mo7")
-types = Array[ExtResource("5_7kxml")]([ExtResource("6_m6q0i"), ExtResource("7_i4ccv")])
+script = ExtResource("4_aah1m")
+types = Array[ExtResource("5_v1okb")]([ExtResource("6_0cffl"), ExtResource("7_t5dsc")])
 base_stats = Dictionary[String, int]({
 "atk": 185,
 "def": 115,
@@ -19,8 +19,8 @@ base_stats = Dictionary[String, int]({
 "spd": 105,
 "spe": 75
 })
-abilities = Dictionary[String, ExtResource("1_4n26k")]({
-"0": ExtResource("2_t2ncu")
+abilities = Dictionary[String, ExtResource("1_8v201")]({
+"0": ExtResource("2_4ule0")
 })
 weight_kg = 62.5
 height_m = 1.7
@@ -33,6 +33,76 @@ other_formes = PackedStringArray()
 required_item = "Heracronite"
 required_items = PackedStringArray()
 evos = PackedStringArray()
+learnset = Dictionary[StringName, PackedStringArray]({
+&"aerialace": PackedStringArray("7L10", "7M"),
+&"armthrust": PackedStringArray("7L1"),
+&"attract": PackedStringArray("7M"),
+&"bide": PackedStringArray("7E"),
+&"brickbreak": PackedStringArray("7L28", "7M"),
+&"brutalswing": PackedStringArray("7M"),
+&"bugbite": PackedStringArray("7T"),
+&"bulkup": PackedStringArray("7M"),
+&"bulldoze": PackedStringArray("7M"),
+&"bulletseed": PackedStringArray("7L1"),
+&"chipaway": PackedStringArray("7L16"),
+&"closecombat": PackedStringArray("7L43"),
+&"confide": PackedStringArray("7M"),
+&"counter": PackedStringArray("7L19"),
+&"doubleedge": PackedStringArray("7E"),
+&"doubleteam": PackedStringArray("7M"),
+&"earthquake": PackedStringArray("7M"),
+&"endure": PackedStringArray("7L1"),
+&"facade": PackedStringArray("7M"),
+&"falseswipe": PackedStringArray("7M"),
+&"feint": PackedStringArray("7L7"),
+&"flail": PackedStringArray("7E"),
+&"fling": PackedStringArray("7M"),
+&"focusblast": PackedStringArray("7M"),
+&"focuspunch": PackedStringArray("7E", "7T"),
+&"frustration": PackedStringArray("7M"),
+&"furyattack": PackedStringArray("7L25"),
+&"gigaimpact": PackedStringArray("7M"),
+&"harden": PackedStringArray("7E"),
+&"helpinghand": PackedStringArray("7T"),
+&"hiddenpower": PackedStringArray("7M"),
+&"hornattack": PackedStringArray("7L1"),
+&"hyperbeam": PackedStringArray("7M"),
+&"irondefense": PackedStringArray("7T"),
+&"knockoff": PackedStringArray("7T"),
+&"leer": PackedStringArray("7L1"),
+&"lowkick": PackedStringArray("7T"),
+&"megahorn": PackedStringArray("7L37", "7E"),
+&"nightslash": PackedStringArray("7L1"),
+&"pinmissile": PackedStringArray("7L31"),
+&"protect": PackedStringArray("7M"),
+&"pursuit": PackedStringArray("7E"),
+&"raindance": PackedStringArray("7M"),
+&"rest": PackedStringArray("7M"),
+&"return": PackedStringArray("7M"),
+&"revenge": PackedStringArray("7E"),
+&"reversal": PackedStringArray("7L46"),
+&"rockblast": PackedStringArray("7E"),
+&"rockslide": PackedStringArray("7M"),
+&"rocktomb": PackedStringArray("7M"),
+&"round": PackedStringArray("7M"),
+&"seismictoss": PackedStringArray("7E"),
+&"shadowclaw": PackedStringArray("7M"),
+&"sleeptalk": PackedStringArray("7M"),
+&"smackdown": PackedStringArray("7M"),
+&"snore": PackedStringArray("7T"),
+&"stoneedge": PackedStringArray("7M"),
+&"substitute": PackedStringArray("7M"),
+&"sunnyday": PackedStringArray("7M"),
+&"swagger": PackedStringArray("7M"),
+&"swordsdance": PackedStringArray("7M"),
+&"tackle": PackedStringArray("7L1"),
+&"takedown": PackedStringArray("7L34"),
+&"thief": PackedStringArray("7M"),
+&"throatchop": PackedStringArray("7T"),
+&"toxic": PackedStringArray("7M"),
+&"venoshock": PackedStringArray("7M"),
+&"workup": PackedStringArray("7M")
+})
 pending_callbacks = PackedStringArray()
 id = &"heracrossmega"
 name = "Heracross-Mega"
@@ -40,4 +110,4 @@ num = 214
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "baseSpecies", "forme", "requiredItem")

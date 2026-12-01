@@ -1,16 +1,16 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://owuu3tq7eo2e"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_oudh3"]
-[ext_resource type="Resource" uid="uid://c8ax5xprvhmgn" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/quarkdrive.tres" id="2_crsua"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_way8p"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_iv7e7"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_nd63a"]
-[ext_resource type="Resource" uid="uid://cylqdwwk6dpp5" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ice.tres" id="6_a6ery"]
-[ext_resource type="Resource" uid="uid://c2p8kox43ps4h" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/water.tres" id="7_qphkf"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_6kfjf"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/quarkdrive.tres" id="2_mki7p"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_lyhyj"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_4tqiq"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_77awr"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ice.tres" id="6_agypp"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/water.tres" id="7_m47bv"]
 
 [resource]
-script = ExtResource("4_iv7e7")
-types = Array[ExtResource("5_nd63a")]([ExtResource("6_a6ery"), ExtResource("7_qphkf")])
+script = ExtResource("4_4tqiq")
+types = Array[ExtResource("5_77awr")]([ExtResource("6_agypp"), ExtResource("7_m47bv")])
 base_stats = Dictionary[String, int]({
 "atk": 80,
 "def": 114,
@@ -19,8 +19,8 @@ base_stats = Dictionary[String, int]({
 "spd": 60,
 "spe": 136
 })
-abilities = Dictionary[String, ExtResource("1_oudh3")]({
-"0": ExtResource("2_crsua")
+abilities = Dictionary[String, ExtResource("1_6kfjf")]({
+"0": ExtResource("2_mki7p")
 })
 weight_kg = 11.0
 height_m = 0.6
@@ -33,26 +33,26 @@ required_items = PackedStringArray()
 evos = PackedStringArray()
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M"),
-&"agility": PackedStringArray("9M", "9L63"),
+&"agility": PackedStringArray("9L63", "9M"),
 &"aircutter": PackedStringArray("9M"),
 &"auroraveil": PackedStringArray("9L84"),
 &"avalanche": PackedStringArray("9M"),
-&"blizzard": PackedStringArray("9M", "9L91"),
+&"blizzard": PackedStringArray("9L91", "9M"),
 &"bodyslam": PackedStringArray("9M"),
 &"chillingwater": PackedStringArray("9M"),
-&"drillpeck": PackedStringArray("9L28", "9S0"),
-&"electricterrain": PackedStringArray("9M", "9L1"),
+&"drillpeck": PackedStringArray("9L28"),
+&"electricterrain": PackedStringArray("9M"),
 &"encore": PackedStringArray("9M"),
 &"endure": PackedStringArray("9M"),
 &"facade": PackedStringArray("9M"),
 &"fling": PackedStringArray("9M"),
-&"flipturn": PackedStringArray("9M", "9L49", "9S0"),
-&"freezedry": PackedStringArray("9L42", "9S0"),
+&"flipturn": PackedStringArray("9L49", "9M"),
+&"freezedry": PackedStringArray("9L42"),
 &"gigaimpact": PackedStringArray("9M"),
-&"helpinghand": PackedStringArray("9M", "9L35", "9S0"),
-&"hydropump": PackedStringArray("9M", "9L77"),
+&"helpinghand": PackedStringArray("9L35", "9M"),
+&"hydropump": PackedStringArray("9L77", "9M"),
 &"hyperbeam": PackedStringArray("9M"),
-&"icebeam": PackedStringArray("9M", "9L56"),
+&"icebeam": PackedStringArray("9L56", "9M"),
 &"icepunch": PackedStringArray("9M"),
 &"icespinner": PackedStringArray("9M"),
 &"icywind": PackedStringArray("9M"),
@@ -63,26 +63,17 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"raindance": PackedStringArray("9M"),
 &"rest": PackedStringArray("9M"),
 &"sleeptalk": PackedStringArray("9M"),
-&"snowscape": PackedStringArray("9M", "9L70"),
+&"snowscape": PackedStringArray("9L70", "9M"),
 &"substitute": PackedStringArray("9M"),
 &"swift": PackedStringArray("9M"),
-&"takedown": PackedStringArray("9M", "9L21"),
+&"takedown": PackedStringArray("9L21", "9M"),
 &"taunt": PackedStringArray("9M"),
 &"terablast": PackedStringArray("9M"),
 &"thief": PackedStringArray("9M"),
 &"uturn": PackedStringArray("9M"),
 &"waterpulse": PackedStringArray("9M"),
-&"whirlpool": PackedStringArray("9M", "9L14")
+&"whirlpool": PackedStringArray("9L14", "9M")
 })
-learnset_data = {
-"eventData": [{
-"generation": 9.0,
-"level": 52.0,
-"moves": ["drillpeck", "helpinghand", "freezedry", "flipturn"],
-"shiny": 1.0
-}],
-"eventOnly": true
-}
 pending_callbacks = PackedStringArray()
 id = &"ironbundle"
 name = "Iron Bundle"
@@ -90,4 +81,4 @@ num = 991
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "tags")

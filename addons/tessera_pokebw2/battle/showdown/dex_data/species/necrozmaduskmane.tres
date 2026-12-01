@@ -1,16 +1,16 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://qa3aqyyh43y4"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_72uk6"]
-[ext_resource type="Resource" uid="uid://bcb6fb114wgiw" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/prismarmor.tres" id="2_m8rpu"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_oy0nt"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_cp452"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_b2w8n"]
-[ext_resource type="Resource" uid="uid://blh3yf0emesjs" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/psychic.tres" id="6_yy60k"]
-[ext_resource type="Resource" uid="uid://cdx4kn38ce1xg" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/steel.tres" id="7_yduv6"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_8f8yp"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/prismarmor.tres" id="2_e5byk"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_u7vvi"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_khoun"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_sucjn"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/psychic.tres" id="6_b317d"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/steel.tres" id="7_3b50x"]
 
 [resource]
-script = ExtResource("4_cp452")
-types = Array[ExtResource("5_b2w8n")]([ExtResource("6_yy60k"), ExtResource("7_yduv6")])
+script = ExtResource("4_khoun")
+types = Array[ExtResource("5_sucjn")]([ExtResource("6_b317d"), ExtResource("7_3b50x")])
 base_stats = Dictionary[String, int]({
 "atk": 157,
 "def": 127,
@@ -19,11 +19,11 @@ base_stats = Dictionary[String, int]({
 "spd": 109,
 "spe": 77
 })
-abilities = Dictionary[String, ExtResource("1_72uk6")]({
-"0": ExtResource("2_m8rpu")
+abilities = Dictionary[String, ExtResource("1_8f8yp")]({
+"0": ExtResource("2_e5byk")
 })
 weight_kg = 460.0
-height_m = 3.8
+height_m = 3.8000000000000003
 color = "Yellow"
 gender = "N"
 egg_groups = PackedStringArray("Undiscovered")
@@ -35,11 +35,73 @@ changes_from = "Necrozma"
 required_items = PackedStringArray()
 evos = PackedStringArray()
 learnset = Dictionary[StringName, PackedStringArray]({
-&"sunsteelstrike": PackedStringArray("9R", "8R", "7R")
+&"aerialace": PackedStringArray("9M"),
+&"bodyslam": PackedStringArray("9M"),
+&"brickbreak": PackedStringArray("9M"),
+&"bulldoze": PackedStringArray("9M"),
+&"calmmind": PackedStringArray("9M"),
+&"chargebeam": PackedStringArray("9L1", "9M"),
+&"confusion": PackedStringArray("9L1"),
+&"darkpulse": PackedStringArray("9M"),
+&"dragondance": PackedStringArray("9M"),
+&"dragonpulse": PackedStringArray("9M"),
+&"earthpower": PackedStringArray("9M"),
+&"earthquake": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"expandingforce": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"flashcannon": PackedStringArray("9M"),
+&"fling": PackedStringArray("9M"),
+&"futuresight": PackedStringArray("9M"),
+&"gigaimpact": PackedStringArray("9M"),
+&"gravity": PackedStringArray("9L80", "9M"),
+&"gyroball": PackedStringArray("9M"),
+&"heatwave": PackedStringArray("9M"),
+&"hyperbeam": PackedStringArray("9M"),
+&"hypervoice": PackedStringArray("9M"),
+&"imprison": PackedStringArray("9M"),
+&"irondefense": PackedStringArray("9L56", "9M"),
+&"ironhead": PackedStringArray("9M"),
+&"knockoff": PackedStringArray("9M"),
+&"lightscreen": PackedStringArray("9M"),
+&"metalclaw": PackedStringArray("9L1", "9M"),
+&"meteorbeam": PackedStringArray("9M"),
+&"moonlight": PackedStringArray("9L1"),
+&"morningsun": PackedStringArray("9L1"),
+&"nightslash": PackedStringArray("9L24"),
+&"outrage": PackedStringArray("9M"),
+&"photongeyser": PackedStringArray("9L72"),
+&"powergem": PackedStringArray("9L64", "9M"),
+&"prismaticlaser": PackedStringArray("9L88"),
+&"protect": PackedStringArray("9M"),
+&"psychic": PackedStringArray("9M"),
+&"psychicfangs": PackedStringArray("9M"),
+&"psychocut": PackedStringArray("9L32"),
+&"psyshock": PackedStringArray("9M"),
+&"reflect": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"rockblast": PackedStringArray("9L48", "9M"),
+&"rockslide": PackedStringArray("9M"),
+&"rocktomb": PackedStringArray("9M"),
+&"sandstorm": PackedStringArray("9M"),
+&"scaryface": PackedStringArray("9M"),
+&"shadowclaw": PackedStringArray("9M"),
+&"slash": PackedStringArray("9L16"),
+&"sleeptalk": PackedStringArray("9M"),
+&"smartstrike": PackedStringArray("9M"),
+&"solarbeam": PackedStringArray("9M"),
+&"stealthrock": PackedStringArray("9L8", "9M"),
+&"stoneedge": PackedStringArray("9M"),
+&"storedpower": PackedStringArray("9L40", "9M"),
+&"substitute": PackedStringArray("9M"),
+&"sunnyday": PackedStringArray("9M"),
+&"swift": PackedStringArray("9M"),
+&"swordsdance": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M"),
+&"trickroom": PackedStringArray("9M"),
+&"xscissor": PackedStringArray("9M")
 })
-learnset_data = {
-"eventOnly": true
-}
 pending_callbacks = PackedStringArray()
 id = &"necrozmaduskmane"
 name = "Necrozma-Dusk-Mane"
@@ -47,4 +109,4 @@ num = 800
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom")
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "baseSpecies", "forme", "changesFrom")

@@ -1,18 +1,18 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cq38dox65tigi"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_7jcfv"]
-[ext_resource type="Resource" uid="uid://c7irpt1kyd44y" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/flashfire.tres" id="2_553ln"]
-[ext_resource type="Resource" uid="uid://3b8dch8er3qe" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/whitesmoke.tres" id="3_2lkns"]
-[ext_resource type="Resource" uid="uid://404mdkv8s0l1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/flamebody.tres" id="4_tjh1r"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_axp1r"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_kn7tq"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_2etcx"]
-[ext_resource type="Resource" uid="uid://d2fiovyegy75i" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fire.tres" id="8_4wpkw"]
-[ext_resource type="Resource" uid="uid://ql41jrc0kgi3" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/bug.tres" id="9_chh2k"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_2so6x"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/flashfire.tres" id="2_de476"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/whitesmoke.tres" id="3_6mt3k"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/flamebody.tres" id="4_bm4o7"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_witkb"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_1b7ng"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_8oomh"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fire.tres" id="8_xfbuw"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/bug.tres" id="9_6htb3"]
 
 [resource]
-script = ExtResource("6_kn7tq")
-types = Array[ExtResource("7_2etcx")]([ExtResource("8_4wpkw"), ExtResource("9_chh2k")])
+script = ExtResource("6_1b7ng")
+types = Array[ExtResource("7_8oomh")]([ExtResource("8_xfbuw"), ExtResource("9_6htb3")])
 base_stats = Dictionary[String, int]({
 "atk": 65,
 "def": 45,
@@ -21,13 +21,13 @@ base_stats = Dictionary[String, int]({
 "spd": 50,
 "spe": 45
 })
-abilities = Dictionary[String, ExtResource("1_7jcfv")]({
-"0": ExtResource("2_553ln"),
-"1": ExtResource("3_2lkns"),
-"H": ExtResource("4_tjh1r")
+abilities = Dictionary[String, ExtResource("1_2so6x")]({
+"0": ExtResource("2_de476"),
+"1": ExtResource("3_6mt3k"),
+"H": ExtResource("4_bm4o7")
 })
 weight_kg = 1.0
-height_m = 0.7
+height_m = 0.7000000000000001
 color = "Red"
 egg_groups = PackedStringArray("Bug")
 tags = PackedStringArray()
@@ -42,13 +42,13 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"bugbuzz": PackedStringArray("8M"),
 &"burnup": PackedStringArray("8L55"),
 &"coil": PackedStringArray("8L25"),
-&"crunch": PackedStringArray("8M", "8L40"),
+&"crunch": PackedStringArray("8L40", "8M"),
 &"defensecurl": PackedStringArray("8E"),
 &"ember": PackedStringArray("8L1"),
 &"endure": PackedStringArray("8M"),
 &"facade": PackedStringArray("8M"),
 &"firelash": PackedStringArray("8L45"),
-&"firespin": PackedStringArray("8M", "8L35"),
+&"firespin": PackedStringArray("8L35", "8M"),
 &"flamewheel": PackedStringArray("8L15"),
 &"heatcrash": PackedStringArray("8M"),
 &"heatwave": PackedStringArray("8M"),
@@ -81,4 +81,4 @@ key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "evos")

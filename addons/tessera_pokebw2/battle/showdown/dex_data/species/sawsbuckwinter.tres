@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_m46i6"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="2_8tphe"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="3_r537m"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="4_uc4hw"]
+
+[resource]
+script = ExtResource("3_r537m")
+egg_groups = PackedStringArray()
+tags = PackedStringArray()
+base_species = "Sawsbuck"
+forme = "Winter"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"sawsbuckwinter"
+name = "Sawsbuck-Winter"
+extra = {
+"isCosmeticForme": true
+}
+raw_keys = PackedStringArray("name", "baseSpecies", "forme", "isCosmeticForme")

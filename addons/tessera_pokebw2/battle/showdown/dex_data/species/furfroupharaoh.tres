@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_6dwrp"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="2_rv0x0"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="3_jamso"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="4_5m1cc"]
+
+[resource]
+script = ExtResource("3_jamso")
+egg_groups = PackedStringArray()
+tags = PackedStringArray()
+base_species = "Furfrou"
+forme = "Pharaoh"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"furfroupharaoh"
+name = "Furfrou-Pharaoh"
+extra = {
+"isCosmeticForme": true
+}
+raw_keys = PackedStringArray("name", "baseSpecies", "forme", "isCosmeticForme")

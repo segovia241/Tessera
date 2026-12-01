@@ -1,12 +1,12 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://3uxxfu17ofmu"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_p0q4m"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="2_gy5ra"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="3_0j870"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="4_vhojr"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_7af81"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="2_sidht"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="3_00rah"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="4_1afpn"]
 
 [resource]
-script = ExtResource("3_0j870")
+script = ExtResource("3_00rah")
 color = "Brown"
 egg_groups = PackedStringArray()
 tags = PackedStringArray()
@@ -21,4 +21,4 @@ name = "Burmy-Sandy"
 extra = {
 "isCosmeticForme": true
 }
-raw_keys = PackedStringArray("isCosmeticForme", "name", "baseSpecies", "forme", "color")
+raw_keys = PackedStringArray("name", "baseSpecies", "forme", "isCosmeticForme", "color")

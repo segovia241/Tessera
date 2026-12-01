@@ -1,16 +1,16 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://c6b1jfs3s4fd7"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_88bao"]
-[ext_resource type="Resource" uid="uid://b6eph1win7esh" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/shedskin.tres" id="2_aw0a1"]
-[ext_resource type="Resource" uid="uid://bwb23a7rch2jp" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/runaway.tres" id="3_hshnl"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_26cdl"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_gqjmw"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_v04ps"]
-[ext_resource type="Resource" uid="uid://ql41jrc0kgi3" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/bug.tres" id="7_oir1y"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_tnhrd"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/shedskin.tres" id="2_vjrpi"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/runaway.tres" id="3_624jf"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_o8nlg"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_iie1u"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_ns8u0"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/bug.tres" id="7_n00dw"]
 
 [resource]
-script = ExtResource("5_gqjmw")
-types = Array[ExtResource("6_v04ps")]([ExtResource("7_oir1y")])
+script = ExtResource("5_iie1u")
+types = Array[ExtResource("6_ns8u0")]([ExtResource("7_n00dw")])
 base_stats = Dictionary[String, int]({
 "atk": 25,
 "def": 41,
@@ -19,9 +19,9 @@ base_stats = Dictionary[String, int]({
 "spd": 41,
 "spe": 25
 })
-abilities = Dictionary[String, ExtResource("1_88bao")]({
-"0": ExtResource("2_aw0a1"),
-"H": ExtResource("3_hshnl")
+abilities = Dictionary[String, ExtResource("1_tnhrd")]({
+"0": ExtResource("2_vjrpi"),
+"H": ExtResource("3_624jf")
 })
 weight_kg = 2.2
 height_m = 0.3
@@ -32,19 +32,14 @@ other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Kricketune")
 learnset = Dictionary[StringName, PackedStringArray]({
-&"bide": PackedStringArray("7L1", "6L1", "5L1", "4L1"),
-&"bugbite": PackedStringArray("9M", "9L16", "7T", "7L16", "6T", "6L16", "5T", "5L16", "4T", "4L16"),
-&"endeavor": PackedStringArray("9M", "7T", "6T", "5T", "5D", "4T"),
-&"growl": PackedStringArray("9L1", "7L1", "6L1", "5L1", "4L1"),
+&"bugbite": PackedStringArray("9L16", "9M"),
+&"endeavor": PackedStringArray("9M"),
+&"growl": PackedStringArray("9L1"),
 &"lunge": PackedStringArray("9M"),
-&"mudslap": PackedStringArray("4T"),
 &"skittersmack": PackedStringArray("9M"),
-&"snore": PackedStringArray("7T", "6T", "5T", "4T"),
-&"stringshot": PackedStringArray("4T"),
-&"strugglebug": PackedStringArray("9M", "9L6", "7L6", "6M", "6L6", "5L6", "5D"),
+&"strugglebug": PackedStringArray("9L6", "9M"),
 &"tackle": PackedStringArray("9L1"),
-&"terablast": PackedStringArray("9M"),
-&"uproar": PackedStringArray("7T", "6T", "5T", "5D", "4T")
+&"terablast": PackedStringArray("9M")
 })
 pending_callbacks = PackedStringArray()
 id = &"kricketot"
@@ -54,4 +49,4 @@ key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "evos")

@@ -1,15 +1,15 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://b83qus2qgddrh"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_aalv6"]
-[ext_resource type="Resource" uid="uid://bjt0lq4icp1vv" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/dragonsmaw.tres" id="2_b3bg4"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_e4jmo"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_pwu3u"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_de0w8"]
-[ext_resource type="Resource" uid="uid://c7ivepvvs6sf7" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dragon.tres" id="6_p5kvv"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_ocwjj"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/dragonsmaw.tres" id="2_hd6kd"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_f8dhl"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_qo4ts"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_rjqef"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dragon.tres" id="6_2jc42"]
 
 [resource]
-script = ExtResource("4_pwu3u")
-types = Array[ExtResource("5_de0w8")]([ExtResource("6_p5kvv")])
+script = ExtResource("4_qo4ts")
+types = Array[ExtResource("5_rjqef")]([ExtResource("6_2jc42")])
 base_stats = Dictionary[String, int]({
 "atk": 100,
 "def": 50,
@@ -18,8 +18,8 @@ base_stats = Dictionary[String, int]({
 "spd": 50,
 "spe": 80
 })
-abilities = Dictionary[String, ExtResource("1_aalv6")]({
-"0": ExtResource("2_b3bg4")
+abilities = Dictionary[String, ExtResource("1_ocwjj")]({
+"0": ExtResource("2_hd6kd")
 })
 weight_kg = 200.0
 height_m = 2.1
@@ -31,59 +31,46 @@ other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
 learnset = Dictionary[StringName, PackedStringArray]({
-&"ancientpower": PackedStringArray("9L12", "8L12"),
-&"bite": PackedStringArray("9L6", "8L6"),
-&"bodyslam": PackedStringArray("9M", "8M"),
-&"breakingswipe": PackedStringArray("9M", "8M"),
-&"crunch": PackedStringArray("9M", "9L30", "8M", "8L30"),
-&"dracometeor": PackedStringArray("9M", "8T"),
-&"dragonbreath": PackedStringArray("9L18", "8L18"),
+&"ancientpower": PackedStringArray("9L12"),
+&"bite": PackedStringArray("9L6"),
+&"bodyslam": PackedStringArray("9M"),
+&"breakingswipe": PackedStringArray("9M"),
+&"crunch": PackedStringArray("9L30", "9M"),
+&"dracometeor": PackedStringArray("9M"),
+&"dragonbreath": PackedStringArray("9L18"),
 &"dragoncheer": PackedStringArray("9M"),
-&"dragonclaw": PackedStringArray("9M", "9L36", "8M", "8L36", "8S0"),
-&"dragondance": PackedStringArray("9M", "9L48", "8M", "8L48"),
-&"dragonenergy": PackedStringArray("9L66", "8L66", "8S0"),
-&"dragonpulse": PackedStringArray("9M", "8M"),
+&"dragonclaw": PackedStringArray("9L36", "9M"),
+&"dragondance": PackedStringArray("9L48", "9M"),
+&"dragonenergy": PackedStringArray("9L66"),
+&"dragonpulse": PackedStringArray("9M"),
 &"earthpower": PackedStringArray("9M"),
 &"earthquake": PackedStringArray("9M"),
-&"endure": PackedStringArray("9M", "8M"),
-&"explosion": PackedStringArray("9L78", "8L78"),
-&"facade": PackedStringArray("9M", "8M"),
-&"firefang": PackedStringArray("9M", "8M"),
-&"focusenergy": PackedStringArray("9L60", "8M", "8L24"),
-&"gigaimpact": PackedStringArray("9M", "8M"),
-&"hammerarm": PackedStringArray("9L42", "8L42", "8S0"),
-&"hyperbeam": PackedStringArray("9M", "9L72", "8M", "8L72"),
+&"endure": PackedStringArray("9M"),
+&"explosion": PackedStringArray("9L78"),
+&"facade": PackedStringArray("9M"),
+&"firefang": PackedStringArray("9M"),
+&"focusenergy": PackedStringArray("9L60"),
+&"gigaimpact": PackedStringArray("9M"),
+&"hammerarm": PackedStringArray("9L42"),
+&"hyperbeam": PackedStringArray("9L72", "9M"),
 &"icefang": PackedStringArray("9M"),
-&"laserfocus": PackedStringArray("8L60", "8S0"),
-&"lightscreen": PackedStringArray("9M", "8M"),
-&"outrage": PackedStringArray("9M", "8M"),
-&"protect": PackedStringArray("9M", "8M"),
-&"reflect": PackedStringArray("9M", "8M"),
-&"rest": PackedStringArray("9M", "8M"),
-&"reversal": PackedStringArray("9M", "8M"),
-&"round": PackedStringArray("8M"),
-&"scaleshot": PackedStringArray("9M", "8T"),
-&"selfdestruct": PackedStringArray("8M"),
-&"sleeptalk": PackedStringArray("9M", "8M"),
-&"snore": PackedStringArray("8M"),
-&"substitute": PackedStringArray("9M", "8M"),
+&"lightscreen": PackedStringArray("9M"),
+&"outrage": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"reflect": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"reversal": PackedStringArray("9M"),
+&"scaleshot": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
 &"swift": PackedStringArray("9M"),
 &"takedown": PackedStringArray("9M"),
 &"terablast": PackedStringArray("9M"),
-&"thrash": PackedStringArray("9L54", "8L54"),
-&"thunderfang": PackedStringArray("9M", "8M"),
-&"twister": PackedStringArray("9L1", "8L1"),
-&"visegrip": PackedStringArray("9L1", "8L1")
+&"thrash": PackedStringArray("9L54"),
+&"thunderfang": PackedStringArray("9M"),
+&"twister": PackedStringArray("9L1"),
+&"visegrip": PackedStringArray("9L1")
 })
-learnset_data = {
-"eventData": [{
-"generation": 8.0,
-"level": 70.0,
-"moves": ["dragonenergy", "dragonclaw", "hammerarm", "laserfocus"],
-"shiny": 1.0
-}],
-"eventOnly": true
-}
 pending_callbacks = PackedStringArray()
 id = &"regidrago"
 name = "Regidrago"
@@ -91,4 +78,4 @@ num = 895
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "tags")

@@ -1,16 +1,16 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dk2fwy3qp3wa1"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_wgyrk"]
-[ext_resource type="Resource" uid="uid://cxynsnov3jru4" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/noguard.tres" id="2_ekvar"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_43m8q"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_p83rj"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_2ynux"]
-[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="6_lie45"]
-[ext_resource type="Resource" uid="uid://3tdpi2kmhuid" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/flying.tres" id="7_qoccu"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_pecko"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/noguard.tres" id="2_poui2"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_eg24u"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_x12ca"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_3sdp6"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="6_0barn"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/flying.tres" id="7_26p4b"]
 
 [resource]
-script = ExtResource("4_p83rj")
-types = Array[ExtResource("5_2ynux")]([ExtResource("6_lie45"), ExtResource("7_qoccu")])
+script = ExtResource("4_x12ca")
+types = Array[ExtResource("5_3sdp6")]([ExtResource("6_0barn"), ExtResource("7_26p4b")])
 base_stats = Dictionary[String, int]({
 "atk": 80,
 "def": 80,
@@ -19,8 +19,8 @@ base_stats = Dictionary[String, int]({
 "spd": 80,
 "spe": 121
 })
-abilities = Dictionary[String, ExtResource("1_wgyrk")]({
-"0": ExtResource("2_ekvar")
+abilities = Dictionary[String, ExtResource("1_pecko")]({
+"0": ExtResource("2_poui2")
 })
 weight_kg = 50.5
 height_m = 2.2
@@ -33,6 +33,52 @@ other_formes = PackedStringArray()
 required_item = "Pidgeotite"
 required_items = PackedStringArray()
 evos = PackedStringArray()
+learnset = Dictionary[StringName, PackedStringArray]({
+&"aerialace": PackedStringArray("7M"),
+&"agility": PackedStringArray("7L32"),
+&"airslash": PackedStringArray("7L62"),
+&"attract": PackedStringArray("7M"),
+&"confide": PackedStringArray("7M"),
+&"defog": PackedStringArray("7T"),
+&"doubleteam": PackedStringArray("7M"),
+&"facade": PackedStringArray("7M"),
+&"featherdance": PackedStringArray("7L27"),
+&"fly": PackedStringArray("7M"),
+&"frustration": PackedStringArray("7M"),
+&"gigaimpact": PackedStringArray("7M"),
+&"gust": PackedStringArray("7L1", "7L9"),
+&"heatwave": PackedStringArray("7T"),
+&"hiddenpower": PackedStringArray("7M"),
+&"hurricane": PackedStringArray("7L1", "7L68"),
+&"hyperbeam": PackedStringArray("7M"),
+&"laserfocus": PackedStringArray("7T"),
+&"mirrormove": PackedStringArray("7L56"),
+&"protect": PackedStringArray("7M"),
+&"quickattack": PackedStringArray("7L1", "7L13"),
+&"raindance": PackedStringArray("7M"),
+&"rest": PackedStringArray("7M"),
+&"return": PackedStringArray("7M"),
+&"roost": PackedStringArray("7L44", "7M"),
+&"round": PackedStringArray("7M"),
+&"sandattack": PackedStringArray("7L1", "7L5"),
+&"skyattack": PackedStringArray("7T"),
+&"sleeptalk": PackedStringArray("7M"),
+&"snore": PackedStringArray("7T"),
+&"steelwing": PackedStringArray("7M"),
+&"substitute": PackedStringArray("7M"),
+&"sunnyday": PackedStringArray("7M"),
+&"swagger": PackedStringArray("7M"),
+&"tackle": PackedStringArray("7L1"),
+&"tailwind": PackedStringArray("7L50", "7T"),
+&"thief": PackedStringArray("7M"),
+&"toxic": PackedStringArray("7M"),
+&"twister": PackedStringArray("7L22"),
+&"uproar": PackedStringArray("7T"),
+&"uturn": PackedStringArray("7M"),
+&"whirlwind": PackedStringArray("7L17"),
+&"wingattack": PackedStringArray("7L38"),
+&"workup": PackedStringArray("7M")
+})
 pending_callbacks = PackedStringArray()
 id = &"pidgeotmega"
 name = "Pidgeot-Mega"
@@ -40,4 +86,4 @@ num = 18
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "baseSpecies", "forme", "requiredItem")

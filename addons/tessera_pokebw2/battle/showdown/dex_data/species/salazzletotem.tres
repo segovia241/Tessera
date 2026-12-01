@@ -1,16 +1,16 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cs5bhl8wni4ha"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_uwkr7"]
-[ext_resource type="Resource" uid="uid://cyemscjnu106y" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/corrosion.tres" id="2_2eslw"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_rm4hi"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_1gib5"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_87giq"]
-[ext_resource type="Resource" uid="uid://djv7ix2q8hu25" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/poison.tres" id="6_bqpvm"]
-[ext_resource type="Resource" uid="uid://d2fiovyegy75i" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fire.tres" id="7_6qcs4"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_knhk3"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/corrosion.tres" id="2_4wsu5"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_ugklj"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_0la3f"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_dmwua"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/poison.tres" id="6_b3r78"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fire.tres" id="7_b8xa5"]
 
 [resource]
-script = ExtResource("4_1gib5")
-types = Array[ExtResource("5_87giq")]([ExtResource("6_bqpvm"), ExtResource("7_6qcs4")])
+script = ExtResource("4_0la3f")
+types = Array[ExtResource("5_dmwua")]([ExtResource("6_b3r78"), ExtResource("7_b8xa5")])
 base_stats = Dictionary[String, int]({
 "atk": 64,
 "def": 60,
@@ -19,8 +19,8 @@ base_stats = Dictionary[String, int]({
 "spd": 60,
 "spe": 117
 })
-abilities = Dictionary[String, ExtResource("1_uwkr7")]({
-"0": ExtResource("2_2eslw")
+abilities = Dictionary[String, ExtResource("1_knhk3")]({
+"0": ExtResource("2_4wsu5")
 })
 weight_kg = 81.0
 height_m = 2.1
@@ -36,23 +36,23 @@ evos = PackedStringArray()
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("7M"),
 &"attract": PackedStringArray("7M"),
-&"captivate": PackedStringArray("7L1"),
+&"captivate": PackedStringArray("7L0", "7L1"),
 &"confide": PackedStringArray("7M"),
 &"covet": PackedStringArray("7T"),
 &"disable": PackedStringArray("7L1"),
-&"doubleslap": PackedStringArray("7L21", "7S0"),
+&"doubleslap": PackedStringArray("7L21"),
 &"doubleteam": PackedStringArray("7M"),
 &"dragonclaw": PackedStringArray("7M"),
-&"dragonpulse": PackedStringArray("7T", "7L56"),
+&"dragonpulse": PackedStringArray("7L56", "7T"),
 &"dragonrage": PackedStringArray("7L13"),
 &"dragontail": PackedStringArray("7M"),
-&"ember": PackedStringArray("7L1"),
+&"ember": PackedStringArray("7L1", "7L5"),
 &"encore": PackedStringArray("7L1"),
 &"facade": PackedStringArray("7M"),
 &"fireblast": PackedStringArray("7M"),
-&"flameburst": PackedStringArray("7L24", "7S0"),
+&"flameburst": PackedStringArray("7L24"),
 &"flamecharge": PackedStringArray("7M"),
-&"flamethrower": PackedStringArray("7M", "7L44"),
+&"flamethrower": PackedStringArray("7L44", "7M"),
 &"fling": PackedStringArray("7M"),
 &"foulplay": PackedStringArray("7T"),
 &"frustration": PackedStringArray("7M"),
@@ -78,30 +78,20 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"sleeptalk": PackedStringArray("7M"),
 &"sludgebomb": PackedStringArray("7M"),
 &"sludgewave": PackedStringArray("7M"),
-&"smog": PackedStringArray("7L16", "7S0"),
+&"smog": PackedStringArray("7L16"),
 &"snatch": PackedStringArray("7T"),
 &"snore": PackedStringArray("7T"),
 &"substitute": PackedStringArray("7M"),
-&"swagger": PackedStringArray("7M", "7L1"),
-&"sweetscent": PackedStringArray("7L1"),
+&"swagger": PackedStringArray("7L1", "7M"),
+&"sweetscent": PackedStringArray("7L1", "7L8"),
 &"taunt": PackedStringArray("7M"),
 &"thief": PackedStringArray("7M"),
-&"torment": PackedStringArray("7M", "7L1"),
-&"toxic": PackedStringArray("7M", "7L29", "7S0"),
+&"torment": PackedStringArray("7L1", "7M"),
+&"toxic": PackedStringArray("7L29", "7M"),
 &"venomdrench": PackedStringArray("7L51"),
-&"venoshock": PackedStringArray("7M", "7L39"),
+&"venoshock": PackedStringArray("7L39", "7M"),
 &"willowisp": PackedStringArray("7M")
 })
-learnset_data = {
-"eventData": [{
-"generation": 7.0,
-"level": 30.0,
-"moves": ["smog", "doubleslap", "flameburst", "toxic"],
-"perfectIVs": 3.0,
-"pokeball": "pokeball"
-}],
-"eventOnly": true
-}
 pending_callbacks = PackedStringArray()
 id = &"salazzletotem"
 name = "Salazzle-Totem"
@@ -109,4 +99,4 @@ num = 758
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "tags", "color", "eggGroups")
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "baseSpecies", "forme", "tags")

@@ -1,17 +1,17 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dfitxfyju27bg"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_cinyc"]
-[ext_resource type="Resource" uid="uid://c7irpt1kyd44y" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/flashfire.tres" id="2_annnc"]
-[ext_resource type="Resource" uid="uid://404mdkv8s0l1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/flamebody.tres" id="3_u6uxf"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_asi3e"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_3saji"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_bg4iv"]
-[ext_resource type="Resource" uid="uid://d2fiovyegy75i" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fire.tres" id="7_y3xrp"]
-[ext_resource type="Resource" uid="uid://cdx4kn38ce1xg" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/steel.tres" id="8_5hk72"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_yc0q1"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/flashfire.tres" id="2_ak7ul"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/flamebody.tres" id="3_yennx"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_rckco"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_2040i"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_h7s3r"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fire.tres" id="7_yh1e0"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/steel.tres" id="8_obr2d"]
 
 [resource]
-script = ExtResource("5_3saji")
-types = Array[ExtResource("6_bg4iv")]([ExtResource("7_y3xrp"), ExtResource("8_5hk72")])
+script = ExtResource("5_2040i")
+types = Array[ExtResource("6_h7s3r")]([ExtResource("7_yh1e0"), ExtResource("8_obr2d")])
 base_stats = Dictionary[String, int]({
 "atk": 120,
 "def": 106,
@@ -20,12 +20,12 @@ base_stats = Dictionary[String, int]({
 "spd": 141,
 "spe": 67
 })
-abilities = Dictionary[String, ExtResource("1_cinyc")]({
-"0": ExtResource("2_annnc"),
-"H": ExtResource("3_u6uxf")
+abilities = Dictionary[String, ExtResource("1_yc0q1")]({
+"0": ExtResource("2_ak7ul"),
+"H": ExtResource("3_yennx")
 })
 weight_kg = 570.0
-height_m = 2.8
+height_m = 2.8000000000000003
 color = "Brown"
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Sub-Legendary")
@@ -44,4 +44,4 @@ key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "requiredItem", "gen")
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "baseSpecies", "forme", "requiredItem", "tags", "gen")

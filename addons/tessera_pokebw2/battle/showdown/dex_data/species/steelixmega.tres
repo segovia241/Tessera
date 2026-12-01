@@ -1,16 +1,16 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://2ad10g1mkiaa"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_i45r3"]
-[ext_resource type="Resource" uid="uid://b31nrq25g3hl8" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/sandforce.tres" id="2_amwd8"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_aegu7"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_v1h2p"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_misbg"]
-[ext_resource type="Resource" uid="uid://cdx4kn38ce1xg" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/steel.tres" id="6_vgsaq"]
-[ext_resource type="Resource" uid="uid://bpooll0cndl3l" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ground.tres" id="7_0s633"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_5hh3r"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/sandforce.tres" id="2_1qv73"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_gsvxl"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_t2udh"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_dfx3d"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/steel.tres" id="6_s4rk3"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ground.tres" id="7_ntwy2"]
 
 [resource]
-script = ExtResource("4_v1h2p")
-types = Array[ExtResource("5_misbg")]([ExtResource("6_vgsaq"), ExtResource("7_0s633")])
+script = ExtResource("4_t2udh")
+types = Array[ExtResource("5_dfx3d")]([ExtResource("6_s4rk3"), ExtResource("7_ntwy2")])
 base_stats = Dictionary[String, int]({
 "atk": 125,
 "def": 230,
@@ -19,8 +19,8 @@ base_stats = Dictionary[String, int]({
 "spd": 95,
 "spe": 30
 })
-abilities = Dictionary[String, ExtResource("1_i45r3")]({
-"0": ExtResource("2_amwd8")
+abilities = Dictionary[String, ExtResource("1_5hh3r")]({
+"0": ExtResource("2_1qv73")
 })
 weight_kg = 740.0
 height_m = 10.5
@@ -33,6 +33,72 @@ other_formes = PackedStringArray()
 required_item = "Steelixite"
 required_items = PackedStringArray()
 evos = PackedStringArray()
+learnset = Dictionary[StringName, PackedStringArray]({
+&"aquatail": PackedStringArray("7T"),
+&"attract": PackedStringArray("7M"),
+&"autotomize": PackedStringArray("7L19"),
+&"bind": PackedStringArray("7L1", "7T"),
+&"block": PackedStringArray("7T"),
+&"brutalswing": PackedStringArray("7M"),
+&"bulldoze": PackedStringArray("7M"),
+&"confide": PackedStringArray("7M"),
+&"crunch": PackedStringArray("7L37"),
+&"curse": PackedStringArray("7L4"),
+&"darkpulse": PackedStringArray("7M"),
+&"dig": PackedStringArray("7L43"),
+&"doubleedge": PackedStringArray("7L49"),
+&"doubleteam": PackedStringArray("7M"),
+&"dragonbreath": PackedStringArray("7L25"),
+&"dragonpulse": PackedStringArray("7T"),
+&"dragontail": PackedStringArray("7M"),
+&"earthpower": PackedStringArray("7T"),
+&"earthquake": PackedStringArray("7M"),
+&"explosion": PackedStringArray("7M"),
+&"facade": PackedStringArray("7M"),
+&"firefang": PackedStringArray("7L1"),
+&"flashcannon": PackedStringArray("7M"),
+&"frustration": PackedStringArray("7M"),
+&"gigaimpact": PackedStringArray("7M"),
+&"gyroball": PackedStringArray("7L20", "7M"),
+&"harden": PackedStringArray("7L1"),
+&"hiddenpower": PackedStringArray("7M"),
+&"hyperbeam": PackedStringArray("7M"),
+&"icefang": PackedStringArray("7L1"),
+&"ironhead": PackedStringArray("7T"),
+&"irontail": PackedStringArray("7L40", "7T"),
+&"magnetrise": PackedStringArray("7T"),
+&"mudsport": PackedStringArray("7L1"),
+&"naturepower": PackedStringArray("7M"),
+&"payback": PackedStringArray("7M"),
+&"protect": PackedStringArray("7M"),
+&"psychup": PackedStringArray("7M"),
+&"rage": PackedStringArray("7L13"),
+&"rest": PackedStringArray("7M"),
+&"return": PackedStringArray("7M"),
+&"roar": PackedStringArray("7M"),
+&"rockpolish": PackedStringArray("7M"),
+&"rockslide": PackedStringArray("7L34", "7M"),
+&"rockthrow": PackedStringArray("7L7"),
+&"rocktomb": PackedStringArray("7L10", "7M"),
+&"round": PackedStringArray("7M"),
+&"sandstorm": PackedStringArray("7L52", "7M"),
+&"screech": PackedStringArray("7L31"),
+&"slam": PackedStringArray("7L28"),
+&"sleeptalk": PackedStringArray("7M"),
+&"smackdown": PackedStringArray("7L22", "7M"),
+&"snore": PackedStringArray("7T"),
+&"stealthrock": PackedStringArray("7L16", "7T"),
+&"stompingtantrum": PackedStringArray("7T"),
+&"stoneedge": PackedStringArray("7L46", "7M"),
+&"substitute": PackedStringArray("7M"),
+&"sunnyday": PackedStringArray("7M"),
+&"swagger": PackedStringArray("7M"),
+&"tackle": PackedStringArray("7L1"),
+&"taunt": PackedStringArray("7M"),
+&"thunderfang": PackedStringArray("7L1"),
+&"torment": PackedStringArray("7M"),
+&"toxic": PackedStringArray("7M")
+})
 pending_callbacks = PackedStringArray()
 id = &"steelixmega"
 name = "Steelix-Mega"
@@ -40,4 +106,4 @@ num = 208
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "baseSpecies", "forme", "requiredItem")

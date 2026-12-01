@@ -1,15 +1,15 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cd0ybbhfvxyj1"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_knlrn"]
-[ext_resource type="Resource" uid="uid://b50a1hwp7scu2" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/regenerator.tres" id="2_cakbi"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_4105w"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_wor6q"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_x606p"]
-[ext_resource type="Resource" uid="uid://3tdpi2kmhuid" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/flying.tres" id="6_n2ewj"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_etp2o"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/regenerator.tres" id="2_ol851"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_pmoyf"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_me4hy"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_lprfh"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/flying.tres" id="6_67865"]
 
 [resource]
-script = ExtResource("4_wor6q")
-types = Array[ExtResource("5_x606p")]([ExtResource("6_n2ewj")])
+script = ExtResource("4_me4hy")
+types = Array[ExtResource("5_lprfh")]([ExtResource("6_67865")])
 base_stats = Dictionary[String, int]({
 "atk": 100,
 "def": 80,
@@ -18,11 +18,11 @@ base_stats = Dictionary[String, int]({
 "spd": 90,
 "spe": 121
 })
-abilities = Dictionary[String, ExtResource("1_knlrn")]({
-"0": ExtResource("2_cakbi")
+abilities = Dictionary[String, ExtResource("1_etp2o")]({
+"0": ExtResource("2_ol851")
 })
 weight_kg = 63.0
-height_m = 1.4
+height_m = 1.4000000000000001
 color = "Green"
 gender = "M"
 egg_groups = PackedStringArray("Undiscovered")
@@ -33,9 +33,65 @@ other_formes = PackedStringArray()
 changes_from = "Tornadus"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-learnset_data = {
-"eventOnly": true
-}
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acrobatics": PackedStringArray("9M"),
+&"agility": PackedStringArray("9L25", "9M"),
+&"aircutter": PackedStringArray("9L20", "9M"),
+&"airslash": PackedStringArray("9L35", "9M"),
+&"astonish": PackedStringArray("9L1"),
+&"bite": PackedStringArray("9L15"),
+&"bleakwindstorm": PackedStringArray("9L77"),
+&"bodyslam": PackedStringArray("9M"),
+&"brickbreak": PackedStringArray("9M"),
+&"bulkup": PackedStringArray("9M"),
+&"chillingwater": PackedStringArray("9M"),
+&"crunch": PackedStringArray("9L40", "9M"),
+&"darkpulse": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"extrasensory": PackedStringArray("9L45"),
+&"facade": PackedStringArray("9M"),
+&"fling": PackedStringArray("9M"),
+&"fly": PackedStringArray("9M"),
+&"focusblast": PackedStringArray("9M"),
+&"foulplay": PackedStringArray("9M"),
+&"gigaimpact": PackedStringArray("9M"),
+&"grassknot": PackedStringArray("9M"),
+&"gust": PackedStringArray("9L1"),
+&"hammerarm": PackedStringArray("9L55"),
+&"heatwave": PackedStringArray("9M"),
+&"hurricane": PackedStringArray("9L65", "9M"),
+&"hyperbeam": PackedStringArray("9M"),
+&"icywind": PackedStringArray("9M"),
+&"knockoff": PackedStringArray("9M"),
+&"lashout": PackedStringArray("9M"),
+&"leer": PackedStringArray("9L5"),
+&"metronome": PackedStringArray("9M"),
+&"nastyplot": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"psychic": PackedStringArray("9M"),
+&"raindance": PackedStringArray("9L60", "9M"),
+&"rest": PackedStringArray("9M"),
+&"reversal": PackedStringArray("9M"),
+&"sandstorm": PackedStringArray("9M"),
+&"scaryface": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"sludgebomb": PackedStringArray("9M"),
+&"sludgewave": PackedStringArray("9M"),
+&"smackdown": PackedStringArray("9M"),
+&"snowscape": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"sunnyday": PackedStringArray("9M"),
+&"swagger": PackedStringArray("9L10"),
+&"tailwind": PackedStringArray("9L30", "9M"),
+&"takedown": PackedStringArray("9M"),
+&"taunt": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M"),
+&"thrash": PackedStringArray("9L70"),
+&"uproar": PackedStringArray("9L50", "9M"),
+&"uturn": PackedStringArray("9M"),
+&"weatherball": PackedStringArray("9M")
+})
 pending_callbacks = PackedStringArray()
 id = &"tornadustherian"
 name = "Tornadus-Therian"
@@ -43,4 +99,4 @@ num = 641
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom")
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "baseSpecies", "forme", "changesFrom")

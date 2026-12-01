@@ -1,18 +1,18 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cpgnidgmyqk1f"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_8bpp0"]
-[ext_resource type="Resource" uid="uid://gbuuj5w5w2ke" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/hustle.tres" id="2_uwd2v"]
-[ext_resource type="Resource" uid="uid://dgu70wq76y4ff" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/naturalcure.tres" id="3_o1gnn"]
-[ext_resource type="Resource" uid="uid://b50a1hwp7scu2" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/regenerator.tres" id="4_jpiej"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_fvp8i"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_c7vkk"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_4iq1d"]
-[ext_resource type="Resource" uid="uid://c2p8kox43ps4h" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/water.tres" id="8_k2fw5"]
-[ext_resource type="Resource" uid="uid://qtfhbj888h38" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/rock.tres" id="9_cxrsw"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_p8g5l"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/hustle.tres" id="2_yuyfs"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/naturalcure.tres" id="3_38vym"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/regenerator.tres" id="4_vijdr"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_rea5a"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_dr8ge"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_t1wy4"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/water.tres" id="8_ak8k4"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/rock.tres" id="9_l6qk1"]
 
 [resource]
-script = ExtResource("6_c7vkk")
-types = Array[ExtResource("7_4iq1d")]([ExtResource("8_k2fw5"), ExtResource("9_cxrsw")])
+script = ExtResource("6_dr8ge")
+types = Array[ExtResource("7_t1wy4")]([ExtResource("8_ak8k4"), ExtResource("9_l6qk1")])
 base_stats = Dictionary[String, int]({
 "atk": 55,
 "def": 95,
@@ -21,10 +21,10 @@ base_stats = Dictionary[String, int]({
 "spd": 95,
 "spe": 35
 })
-abilities = Dictionary[String, ExtResource("1_8bpp0")]({
-"0": ExtResource("2_uwd2v"),
-"1": ExtResource("3_o1gnn"),
-"H": ExtResource("4_jpiej")
+abilities = Dictionary[String, ExtResource("1_p8g5l")]({
+"0": ExtResource("2_yuyfs"),
+"1": ExtResource("3_38vym"),
+"H": ExtResource("4_vijdr")
 })
 weight_kg = 5.0
 height_m = 0.6
@@ -39,120 +39,70 @@ other_formes = PackedStringArray("Corsola-Galar")
 required_items = PackedStringArray()
 evos = PackedStringArray()
 learnset = Dictionary[StringName, PackedStringArray]({
-&"amnesia": PackedStringArray("8M", "7E", "7V", "6E", "5E", "4E", "3E"),
-&"ancientpower": PackedStringArray("8L20", "7L17", "7V", "6L17", "5L20", "4T", "4L32", "3L45"),
-&"aquaring": PackedStringArray("8L10", "7L38", "7E", "6L38", "6E", "5L37", "5E", "4L37", "4E"),
-&"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
-&"barrier": PackedStringArray("7E", "6E", "5E", "4E", "3E"),
-&"bide": PackedStringArray("7E", "6E", "5E"),
-&"blizzard": PackedStringArray("8M", "7M", "6M", "5M", "4M", "3M"),
-&"bodyslam": PackedStringArray("8M", "3T"),
-&"brine": PackedStringArray("8M", "7L27", "6L27", "4M"),
-&"bubble": PackedStringArray("7L4", "7V", "6L4", "5L8", "5D", "4L8", "3L12"),
-&"bubblebeam": PackedStringArray("8L25", "7L10", "7V", "6L10", "5L17", "4L25", "3L23"),
-&"bulldoze": PackedStringArray("8M", "7M", "6M", "5M"),
-&"calmmind": PackedStringArray("8M", "7M", "6M", "5M", "4M", "3M"),
-&"camouflage": PackedStringArray("7E", "6E"),
-&"captivate": PackedStringArray("4M"),
-&"confide": PackedStringArray("7M", "6M"),
-&"confuseray": PackedStringArray("8E", "7E", "6E", "5E", "5D", "4E", "3E"),
-&"curse": PackedStringArray("8E", "7E", "7V", "6E", "5E", "4E"),
-&"defensecurl": PackedStringArray("7V", "3T"),
-&"dig": PackedStringArray("8M", "6M", "5M", "4M", "3M"),
-&"doubleedge": PackedStringArray("3T"),
-&"doubleteam": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3M"),
-&"earthpower": PackedStringArray("8M", "8L45", "7T", "7L47", "6T", "6L47", "5T", "5L47", "4T", "4L53"),
-&"earthquake": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
-&"endeavor": PackedStringArray("7T", "6T", "5T", "4T"),
-&"endure": PackedStringArray("8M", "8L15", "7L35", "7V", "6L35", "5L35", "4M", "3T"),
-&"explosion": PackedStringArray("7M", "6M", "5M", "4M", "3T"),
-&"facade": PackedStringArray("8M", "7M", "6M", "5M", "4M", "3M"),
-&"flail": PackedStringArray("8L30", "7L50", "6L50", "5L52"),
-&"frustration": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3M"),
-&"hail": PackedStringArray("8M", "7M", "6M", "5M", "4M", "3M"),
-&"harden": PackedStringArray("8L1", "7L1", "7V", "6L1", "5L4", "4L4", "3L6"),
-&"headbutt": PackedStringArray("7V", "4T"),
-&"headsmash": PackedStringArray("8E", "7E", "6E", "5E"),
-&"hiddenpower": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3M"),
+&"amnesia": PackedStringArray("8M"),
+&"ancientpower": PackedStringArray("8L20"),
+&"aquaring": PackedStringArray("8L10"),
+&"attract": PackedStringArray("8M"),
+&"blizzard": PackedStringArray("8M"),
+&"bodyslam": PackedStringArray("8M"),
+&"brine": PackedStringArray("8M"),
+&"bubblebeam": PackedStringArray("8L25"),
+&"bulldoze": PackedStringArray("8M"),
+&"calmmind": PackedStringArray("8M"),
+&"confuseray": PackedStringArray("8E"),
+&"curse": PackedStringArray("8E"),
+&"dig": PackedStringArray("8M"),
+&"earthpower": PackedStringArray("8L45", "8M"),
+&"earthquake": PackedStringArray("8M"),
+&"endure": PackedStringArray("8L15", "8M"),
+&"facade": PackedStringArray("8M"),
+&"flail": PackedStringArray("8L30"),
+&"hail": PackedStringArray("8M"),
+&"harden": PackedStringArray("8L1"),
+&"headsmash": PackedStringArray("8E"),
 &"hydropump": PackedStringArray("8M"),
-&"icebeam": PackedStringArray("8M", "7M", "6M", "5M", "4M", "3M"),
-&"iciclespear": PackedStringArray("8M", "7E", "6E", "5E", "4E", "3E"),
-&"icywind": PackedStringArray("8M", "7T", "6T", "5T", "4T"),
-&"ingrain": PackedStringArray("7E", "6E", "5E", "4E", "3E"),
-&"irondefense": PackedStringArray("8M", "7T", "7L29", "6T", "6L29", "5T", "5L29"),
+&"icebeam": PackedStringArray("8M"),
+&"iciclespear": PackedStringArray("8M"),
+&"icywind": PackedStringArray("8M"),
+&"irondefense": PackedStringArray("8M"),
 &"lifedew": PackedStringArray("8L35"),
-&"lightscreen": PackedStringArray("8M", "7M", "6M", "5M", "4M", "3M"),
-&"liquidation": PackedStringArray("8M", "7T", "7E"),
-&"luckychant": PackedStringArray("7L23", "6L23", "5L23", "4L28"),
-&"magiccoat": PackedStringArray("7T", "6T", "5T", "4T"),
+&"lightscreen": PackedStringArray("8M"),
+&"liquidation": PackedStringArray("8M"),
 &"meteorbeam": PackedStringArray("8T"),
-&"mimic": PackedStringArray("3T"),
-&"mirrorcoat": PackedStringArray("8L55", "7L45", "7V", "6L45", "5L45", "4L48", "3L39"),
-&"mist": PackedStringArray("8E", "7E", "7V", "6E", "5E", "4E", "3E"),
-&"mudslap": PackedStringArray("7V", "4T", "3T"),
-&"mudsport": PackedStringArray("3S0"),
-&"naturalgift": PackedStringArray("4M"),
-&"naturepower": PackedStringArray("8E", "7M", "7E", "6M", "6E", "5E", "4E"),
-&"powergem": PackedStringArray("8M", "8L40", "7L41", "7S1", "6L41", "5L41", "4L44"),
-&"protect": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
-&"psychic": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
-&"raindance": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
-&"recover": PackedStringArray("8L50", "7L8", "7V", "6L8", "5L10", "4L13", "3L17"),
-&"reflect": PackedStringArray("8M", "7M", "6M", "5M", "4M", "3M"),
-&"refresh": PackedStringArray("7L13", "6L13", "5L13", "4L16", "3L17"),
-&"rest": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
-&"return": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3M"),
-&"rockblast": PackedStringArray("8M", "7L31", "6L31", "5L20", "4L20", "3L34"),
-&"rockpolish": PackedStringArray("7M", "6M", "5M", "4M"),
-&"rockslide": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "4E", "3T", "3E"),
-&"rocksmash": PackedStringArray("7V", "6M", "5M", "4M", "3M"),
-&"rocktomb": PackedStringArray("8M", "7M", "6M", "5M", "4M", "3M"),
-&"rollout": PackedStringArray("7V", "4T", "3T"),
-&"round": PackedStringArray("8M", "7M", "6M", "5M"),
-&"safeguard": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
-&"sandstorm": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
-&"scald": PackedStringArray("8M", "7M", "6M", "5M"),
-&"screech": PackedStringArray("8M", "7E", "7V", "6E", "5E", "4E", "3E"),
-&"secretpower": PackedStringArray("6M", "4M", "3M"),
-&"selfdestruct": PackedStringArray("8M", "3T"),
-&"shadowball": PackedStringArray("8M", "7M", "6M", "5M", "4M", "3M"),
-&"sleeptalk": PackedStringArray("8M", "7M", "7V", "6M", "5T", "4M", "3T"),
-&"snore": PackedStringArray("8M", "7T", "7V", "6T", "5T", "4T", "3T"),
-&"spikecannon": PackedStringArray("7L20", "7V", "6L20", "5L27", "4L40", "3L28"),
-&"stealthrock": PackedStringArray("8M", "7T", "6T", "5T", "5D", "4M"),
-&"stompingtantrum": PackedStringArray("8M", "7T"),
-&"stoneedge": PackedStringArray("8M", "7M", "6M", "5M", "4M"),
-&"strength": PackedStringArray("7V", "6M", "5M", "4M", "3M"),
-&"substitute": PackedStringArray("8M", "7M", "6M", "5M", "4M", "3T"),
-&"suckerpunch": PackedStringArray("4T"),
-&"sunnyday": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
-&"surf": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
-&"swagger": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3T"),
-&"tackle": PackedStringArray("8L1", "7L1", "7V", "7S1", "6L1", "5L1", "4L1", "3L1", "3S0"),
-&"throatchop": PackedStringArray("8M", "7T"),
-&"toxic": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3M"),
+&"mirrorcoat": PackedStringArray("8L55"),
+&"mist": PackedStringArray("8E"),
+&"naturepower": PackedStringArray("8E"),
+&"powergem": PackedStringArray("8L40", "8M"),
+&"protect": PackedStringArray("8M"),
+&"psychic": PackedStringArray("8M"),
+&"raindance": PackedStringArray("8M"),
+&"recover": PackedStringArray("8L50"),
+&"reflect": PackedStringArray("8M"),
+&"rest": PackedStringArray("8M"),
+&"rockblast": PackedStringArray("8M"),
+&"rockslide": PackedStringArray("8M"),
+&"rocktomb": PackedStringArray("8M"),
+&"round": PackedStringArray("8M"),
+&"safeguard": PackedStringArray("8M"),
+&"sandstorm": PackedStringArray("8M"),
+&"scald": PackedStringArray("8M"),
+&"screech": PackedStringArray("8M"),
+&"selfdestruct": PackedStringArray("8M"),
+&"shadowball": PackedStringArray("8M"),
+&"sleeptalk": PackedStringArray("8M"),
+&"snore": PackedStringArray("8M"),
+&"stealthrock": PackedStringArray("8M"),
+&"stompingtantrum": PackedStringArray("8M"),
+&"stoneedge": PackedStringArray("8M"),
+&"substitute": PackedStringArray("8M"),
+&"sunnyday": PackedStringArray("8M"),
+&"surf": PackedStringArray("8M"),
+&"tackle": PackedStringArray("8L1"),
+&"throatchop": PackedStringArray("8M"),
 &"watergun": PackedStringArray("8L5"),
-&"waterpulse": PackedStringArray("8E", "7T", "7E", "6T", "6E", "5E", "4M", "3M"),
-&"whirlpool": PackedStringArray("8M", "7V", "4M")
+&"waterpulse": PackedStringArray("8E"),
+&"whirlpool": PackedStringArray("8M")
 })
-learnset_data = {
-"eventData": [{
-"emeraldEventEgg": true,
-"generation": 3.0,
-"level": 5.0,
-"moves": ["tackle", "mudsport"],
-"pokeball": "pokeball",
-"shiny": 1.0
-}, {
-"abilities": ["hustle"],
-"gender": "F",
-"generation": 7.0,
-"level": 50.0,
-"moves": ["tackle", "powergem"],
-"nature": "Serious",
-"pokeball": "ultraball"
-}]
-}
 pending_callbacks = PackedStringArray()
 id = &"corsola"
 name = "Corsola"

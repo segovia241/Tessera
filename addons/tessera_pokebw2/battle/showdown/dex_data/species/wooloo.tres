@@ -1,17 +1,17 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://q04gl6eu6y0q"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_0kspb"]
-[ext_resource type="Resource" uid="uid://deuks3ftrtn0i" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/fluffy.tres" id="2_cj06g"]
-[ext_resource type="Resource" uid="uid://bwb23a7rch2jp" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/runaway.tres" id="3_cckqa"]
-[ext_resource type="Resource" uid="uid://cj1xlu3r51ycv" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/bulletproof.tres" id="4_c4q4l"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_ikpvu"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_b56p4"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_6ifot"]
-[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="8_v2gmd"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_ahoij"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/fluffy.tres" id="2_fe386"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/runaway.tres" id="3_wifvl"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/bulletproof.tres" id="4_xawd4"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_5mspn"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_58cie"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_hfd5q"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="8_atqr3"]
 
 [resource]
-script = ExtResource("6_b56p4")
-types = Array[ExtResource("7_6ifot")]([ExtResource("8_v2gmd")])
+script = ExtResource("6_58cie")
+types = Array[ExtResource("7_hfd5q")]([ExtResource("8_atqr3")])
 base_stats = Dictionary[String, int]({
 "atk": 40,
 "def": 55,
@@ -20,10 +20,10 @@ base_stats = Dictionary[String, int]({
 "spd": 45,
 "spe": 48
 })
-abilities = Dictionary[String, ExtResource("1_0kspb")]({
-"0": ExtResource("2_cj06g"),
-"1": ExtResource("3_cckqa"),
-"H": ExtResource("4_c4q4l")
+abilities = Dictionary[String, ExtResource("1_ahoij")]({
+"0": ExtResource("2_fe386"),
+"1": ExtResource("3_wifvl"),
+"H": ExtResource("4_xawd4")
 })
 weight_kg = 6.0
 height_m = 0.6
@@ -48,12 +48,12 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"grassyglide": PackedStringArray("8T"),
 &"growl": PackedStringArray("8L1"),
 &"guardsplit": PackedStringArray("8L12"),
-&"guardswap": PackedStringArray("8M", "8L28"),
+&"guardswap": PackedStringArray("8L28", "8M"),
 &"headbutt": PackedStringArray("8L21"),
 &"payback": PackedStringArray("8M"),
 &"protect": PackedStringArray("8M"),
 &"rest": PackedStringArray("8M"),
-&"reversal": PackedStringArray("8M", "8L32"),
+&"reversal": PackedStringArray("8L32", "8M"),
 &"round": PackedStringArray("8M"),
 &"sleeptalk": PackedStringArray("8M"),
 &"snore": PackedStringArray("8M"),
@@ -73,4 +73,4 @@ key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "evos")

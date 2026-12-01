@@ -1,16 +1,16 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dx3l47ivxavgj"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_fbqmu"]
-[ext_resource type="Resource" uid="uid://bg65feymawne2" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/levitate.tres" id="2_vg5g4"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_mnuqr"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_j4o5g"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_kwmy6"]
-[ext_resource type="Resource" uid="uid://blh3yf0emesjs" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/psychic.tres" id="6_qy3ws"]
-[ext_resource type="Resource" uid="uid://cdx4kn38ce1xg" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/steel.tres" id="7_iwrag"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_u0lqs"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/levitate.tres" id="2_v4qss"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_txyqd"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_ii43g"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_s3a47"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/psychic.tres" id="6_7ncb6"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/steel.tres" id="7_3fnu2"]
 
 [resource]
-script = ExtResource("4_j4o5g")
-types = Array[ExtResource("5_kwmy6")]([ExtResource("6_qy3ws"), ExtResource("7_iwrag")])
+script = ExtResource("4_ii43g")
+types = Array[ExtResource("5_s3a47")]([ExtResource("6_7ncb6"), ExtResource("7_3fnu2")])
 base_stats = Dictionary[String, int]({
 "atk": 50,
 "def": 110,
@@ -19,8 +19,8 @@ base_stats = Dictionary[String, int]({
 "spd": 120,
 "spe": 65
 })
-abilities = Dictionary[String, ExtResource("1_fbqmu")]({
-"0": ExtResource("2_vg5g4")
+abilities = Dictionary[String, ExtResource("1_u0lqs")]({
+"0": ExtResource("2_v4qss")
 })
 weight_kg = 8.0
 height_m = 1.2
@@ -41,4 +41,4 @@ gen = 9
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "gen")
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "baseSpecies", "forme", "requiredItem", "gen")

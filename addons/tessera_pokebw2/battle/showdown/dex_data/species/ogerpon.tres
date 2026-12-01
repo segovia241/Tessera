@@ -1,15 +1,15 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://deqcnie6rvh7p"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_uir4g"]
-[ext_resource type="Resource" uid="uid://bpdp8lnvbk04p" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/defiant.tres" id="2_585q4"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_sp54i"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_ie0pa"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_nlkrj"]
-[ext_resource type="Resource" uid="uid://bducu4sfhe4ni" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/grass.tres" id="6_lpakd"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_ucno1"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/defiant.tres" id="2_8nu4r"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_42o0q"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_sgfjk"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_8c41j"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/grass.tres" id="6_eu5xs"]
 
 [resource]
-script = ExtResource("4_ie0pa")
-types = Array[ExtResource("5_nlkrj")]([ExtResource("6_lpakd")])
+script = ExtResource("4_sgfjk")
+types = Array[ExtResource("5_8c41j")]([ExtResource("6_eu5xs")])
 base_stats = Dictionary[String, int]({
 "atk": 120,
 "def": 84,
@@ -18,10 +18,10 @@ base_stats = Dictionary[String, int]({
 "spd": 96,
 "spe": 110
 })
-abilities = Dictionary[String, ExtResource("1_uir4g")]({
-"0": ExtResource("2_585q4")
+abilities = Dictionary[String, ExtResource("1_ucno1")]({
+"0": ExtResource("2_8nu4r")
 })
-weight_kg = 39.8
+weight_kg = 39.800000000000004
 height_m = 1.2
 color = "Green"
 gender = "F"
@@ -36,8 +36,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"brickbreak": PackedStringArray("9M"),
 &"bulletseed": PackedStringArray("9M"),
 &"charm": PackedStringArray("9M"),
-&"counter": PackedStringArray("9L1"),
-&"doublekick": PackedStringArray("9L1"),
 &"encore": PackedStringArray("9M"),
 &"endure": PackedStringArray("9M"),
 &"energyball": PackedStringArray("9M"),
@@ -50,17 +48,16 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"gigaimpact": PackedStringArray("9M"),
 &"grassknot": PackedStringArray("9M"),
 &"grassyglide": PackedStringArray("9M"),
-&"grassyterrain": PackedStringArray("9M", "9S1"),
-&"growth": PackedStringArray("9L12", "9S0"),
+&"grassyterrain": PackedStringArray("9M"),
+&"growth": PackedStringArray("9L12"),
 &"helpinghand": PackedStringArray("9M"),
-&"hornleech": PackedStringArray("9L1"),
-&"ivycudgel": PackedStringArray("9L30", "9S1", "9S0"),
+&"ivycudgel": PackedStringArray("9L30"),
 &"knockoff": PackedStringArray("9M"),
 &"lashout": PackedStringArray("9M"),
 &"leafstorm": PackedStringArray("9M"),
 &"leechseed": PackedStringArray("9L1"),
-&"lowkick": PackedStringArray("9M", "9S1"),
-&"lowsweep": PackedStringArray("9M", "9L24"),
+&"lowkick": PackedStringArray("9M"),
+&"lowsweep": PackedStringArray("9L24", "9M"),
 &"magicalleaf": PackedStringArray("9M"),
 &"playrough": PackedStringArray("9M"),
 &"powerwhip": PackedStringArray("9L54"),
@@ -68,13 +65,12 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"quickattack": PackedStringArray("9L1"),
 &"raindance": PackedStringArray("9M"),
 &"rest": PackedStringArray("9M"),
-&"retaliate": PackedStringArray("9L1"),
 &"reversal": PackedStringArray("9M"),
 &"rocktomb": PackedStringArray("9M"),
 &"sandstorm": PackedStringArray("9M"),
 &"scaryface": PackedStringArray("9M"),
 &"seedbomb": PackedStringArray("9M"),
-&"slam": PackedStringArray("9L18", "9S1", "9S0"),
+&"slam": PackedStringArray("9L18"),
 &"sleeptalk": PackedStringArray("9M"),
 &"solarbeam": PackedStringArray("9M"),
 &"solarblade": PackedStringArray("9M"),
@@ -89,43 +85,13 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"takedown": PackedStringArray("9M"),
 &"taunt": PackedStringArray("9M"),
 &"terablast": PackedStringArray("9M"),
-&"throatchop": PackedStringArray("9M", "9L36"),
+&"throatchop": PackedStringArray("9L36", "9M"),
 &"trailblaze": PackedStringArray("9M"),
 &"uturn": PackedStringArray("9M"),
-&"vinewhip": PackedStringArray("9L1", "9S0"),
+&"vinewhip": PackedStringArray("9L1"),
 &"woodhammer": PackedStringArray("9L66"),
 &"zenheadbutt": PackedStringArray("9M")
 })
-learnset_data = {
-"eventData": [{
-"generation": 9.0,
-"ivs": {
-"atk": 31.0,
-"def": 20.0,
-"hp": 31.0,
-"spa": 20.0,
-"spd": 20.0,
-"spe": 31.0
-},
-"level": 20.0,
-"moves": ["ivycudgel", "slam", "growth", "vinewhip"],
-"nature": "Lonely"
-}, {
-"generation": 9.0,
-"ivs": {
-"atk": 31.0,
-"def": 20.0,
-"hp": 31.0,
-"spa": 20.0,
-"spd": 20.0,
-"spe": 31.0
-},
-"level": 70.0,
-"moves": ["ivycudgel", "lowkick", "slam", "grassyterrain"],
-"nature": "Lonely"
-}],
-"eventOnly": true
-}
 pending_callbacks = PackedStringArray()
 id = &"ogerpon"
 name = "Ogerpon"
@@ -136,4 +102,4 @@ extra = {
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "baseForme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "otherFormes", "formeOrder", "requiredTeraType")
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "tags", "otherFormes", "formeOrder", "baseForme", "requiredTeraType")

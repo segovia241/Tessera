@@ -1,16 +1,16 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cb5po2d1jwvep"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_5yqmo"]
-[ext_resource type="Resource" uid="uid://ds3yjohqp8437" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/drought.tres" id="2_rgbyi"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_kitt2"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_eiwxu"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_g3xiw"]
-[ext_resource type="Resource" uid="uid://d2fiovyegy75i" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fire.tres" id="6_71ek6"]
-[ext_resource type="Resource" uid="uid://3tdpi2kmhuid" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/flying.tres" id="7_ypewh"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_wx8fd"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/drought.tres" id="2_s3tia"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_qrv5d"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_30l10"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_nx264"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fire.tres" id="6_qpe0v"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/flying.tres" id="7_okswk"]
 
 [resource]
-script = ExtResource("4_eiwxu")
-types = Array[ExtResource("5_g3xiw")]([ExtResource("6_71ek6"), ExtResource("7_ypewh")])
+script = ExtResource("4_30l10")
+types = Array[ExtResource("5_nx264")]([ExtResource("6_qpe0v"), ExtResource("7_okswk")])
 base_stats = Dictionary[String, int]({
 "atk": 104,
 "def": 78,
@@ -19,8 +19,8 @@ base_stats = Dictionary[String, int]({
 "spd": 115,
 "spe": 100
 })
-abilities = Dictionary[String, ExtResource("1_5yqmo")]({
-"0": ExtResource("2_rgbyi")
+abilities = Dictionary[String, ExtResource("1_wx8fd")]({
+"0": ExtResource("2_s3tia")
 })
 weight_kg = 100.5
 height_m = 1.7
@@ -37,6 +37,77 @@ other_formes = PackedStringArray()
 required_item = "Charizardite Y"
 required_items = PackedStringArray()
 evos = PackedStringArray()
+learnset = Dictionary[StringName, PackedStringArray]({
+&"aerialace": PackedStringArray("7M"),
+&"airslash": PackedStringArray("7L1"),
+&"attract": PackedStringArray("7M"),
+&"blastburn": PackedStringArray("7T"),
+&"brickbreak": PackedStringArray("7M"),
+&"brutalswing": PackedStringArray("7M"),
+&"bulldoze": PackedStringArray("7M"),
+&"confide": PackedStringArray("7M"),
+&"defog": PackedStringArray("7T"),
+&"doubleteam": PackedStringArray("7M"),
+&"dragonclaw": PackedStringArray("7L1", "7M"),
+&"dragonpulse": PackedStringArray("7T"),
+&"dragonrage": PackedStringArray("7L17"),
+&"dragontail": PackedStringArray("7M"),
+&"earthquake": PackedStringArray("7M"),
+&"echoedvoice": PackedStringArray("7M"),
+&"ember": PackedStringArray("7L1", "7L7"),
+&"facade": PackedStringArray("7M"),
+&"fireblast": PackedStringArray("7M"),
+&"firefang": PackedStringArray("7L28"),
+&"firepledge": PackedStringArray("7T"),
+&"firepunch": PackedStringArray("7T"),
+&"firespin": PackedStringArray("7L56"),
+&"flameburst": PackedStringArray("7L32"),
+&"flamecharge": PackedStringArray("7M"),
+&"flamethrower": PackedStringArray("7L47", "7M"),
+&"flareblitz": PackedStringArray("7L1", "7L77"),
+&"fling": PackedStringArray("7M"),
+&"fly": PackedStringArray("7M"),
+&"focusblast": PackedStringArray("7M"),
+&"focuspunch": PackedStringArray("7T"),
+&"frustration": PackedStringArray("7M"),
+&"gigaimpact": PackedStringArray("7M"),
+&"growl": PackedStringArray("7L1"),
+&"heatwave": PackedStringArray("7L1", "7L71", "7T"),
+&"hiddenpower": PackedStringArray("7M"),
+&"hyperbeam": PackedStringArray("7M"),
+&"inferno": PackedStringArray("7L62"),
+&"irontail": PackedStringArray("7T"),
+&"outrage": PackedStringArray("7T"),
+&"overheat": PackedStringArray("7M"),
+&"protect": PackedStringArray("7M"),
+&"rest": PackedStringArray("7M"),
+&"return": PackedStringArray("7M"),
+&"roar": PackedStringArray("7M"),
+&"rockslide": PackedStringArray("7M"),
+&"rocktomb": PackedStringArray("7M"),
+&"roost": PackedStringArray("7M"),
+&"round": PackedStringArray("7M"),
+&"scaryface": PackedStringArray("7L21"),
+&"scratch": PackedStringArray("7L1"),
+&"shadowclaw": PackedStringArray("7L1", "7M"),
+&"skydrop": PackedStringArray("7M"),
+&"slash": PackedStringArray("7L41"),
+&"sleeptalk": PackedStringArray("7M"),
+&"smokescreen": PackedStringArray("7L10"),
+&"snore": PackedStringArray("7T"),
+&"solarbeam": PackedStringArray("7M"),
+&"steelwing": PackedStringArray("7M"),
+&"substitute": PackedStringArray("7M"),
+&"sunnyday": PackedStringArray("7M"),
+&"swagger": PackedStringArray("7M"),
+&"swordsdance": PackedStringArray("7M"),
+&"tailwind": PackedStringArray("7T"),
+&"thunderpunch": PackedStringArray("7T"),
+&"toxic": PackedStringArray("7M"),
+&"willowisp": PackedStringArray("7M"),
+&"wingattack": PackedStringArray("7L0", "7L1"),
+&"workup": PackedStringArray("7M")
+})
 pending_callbacks = PackedStringArray()
 id = &"charizardmegay"
 name = "Charizard-Mega-Y"
@@ -45,4 +116,4 @@ key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
 "genderRatio": PackedStringArray("M", "F")
 }
-raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "baseSpecies", "forme", "requiredItem")

@@ -1,18 +1,18 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cj1wou0p344ji"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_myyty"]
-[ext_resource type="Resource" uid="uid://ucdnhoxbgtdd" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/steamengine.tres" id="2_4wl5p"]
-[ext_resource type="Resource" uid="uid://404mdkv8s0l1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/flamebody.tres" id="3_vvy42"]
-[ext_resource type="Resource" uid="uid://c7irpt1kyd44y" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/flashfire.tres" id="4_exmow"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_adm3x"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_5j0nw"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_ok75i"]
-[ext_resource type="Resource" uid="uid://qtfhbj888h38" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/rock.tres" id="8_j7pyv"]
-[ext_resource type="Resource" uid="uid://d2fiovyegy75i" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fire.tres" id="9_reewb"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_v5rfe"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/steamengine.tres" id="2_wwe03"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/flamebody.tres" id="3_pylob"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/flashfire.tres" id="4_se2s4"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_68xh8"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_qlmb4"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_jjswa"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/rock.tres" id="8_p5hax"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fire.tres" id="9_dssqd"]
 
 [resource]
-script = ExtResource("6_5j0nw")
-types = Array[ExtResource("7_ok75i")]([ExtResource("8_j7pyv"), ExtResource("9_reewb")])
+script = ExtResource("6_qlmb4")
+types = Array[ExtResource("7_jjswa")]([ExtResource("8_p5hax"), ExtResource("9_dssqd")])
 base_stats = Dictionary[String, int]({
 "atk": 60,
 "def": 90,
@@ -21,10 +21,10 @@ base_stats = Dictionary[String, int]({
 "spd": 70,
 "spe": 50
 })
-abilities = Dictionary[String, ExtResource("1_myyty")]({
-"0": ExtResource("2_4wl5p"),
-"1": ExtResource("3_vvy42"),
-"H": ExtResource("4_exmow")
+abilities = Dictionary[String, ExtResource("1_v5rfe")]({
+"0": ExtResource("2_wwe03"),
+"1": ExtResource("3_pylob"),
+"H": ExtResource("4_se2s4")
 })
 weight_kg = 78.0
 height_m = 1.1
@@ -37,61 +37,55 @@ prevo = "Rolycoly"
 evos = PackedStringArray("Coalossal")
 evo_level = 18
 learnset = Dictionary[StringName, PackedStringArray]({
-&"ancientpower": PackedStringArray("9L20", "8L20"),
-&"attract": PackedStringArray("8M"),
-&"bodypress": PackedStringArray("9M", "8M"),
+&"ancientpower": PackedStringArray("9L20"),
+&"bodypress": PackedStringArray("9M"),
 &"bodyslam": PackedStringArray("9M"),
 &"bulldoze": PackedStringArray("9M"),
-&"burnup": PackedStringArray("8L55"),
 &"curse": PackedStringArray("9M"),
-&"dig": PackedStringArray("9M", "8M"),
-&"endure": PackedStringArray("9M", "8M"),
-&"facade": PackedStringArray("9M", "8M"),
-&"fireblast": PackedStringArray("9M", "8M"),
-&"firespin": PackedStringArray("9M", "8M"),
-&"flamecharge": PackedStringArray("9M", "9L0", "8L0"),
-&"flamethrower": PackedStringArray("9M", "8M"),
-&"flareblitz": PackedStringArray("9M", "8M"),
-&"gyroball": PackedStringArray("9M", "8M"),
-&"heatcrash": PackedStringArray("9M", "9L41", "8M", "8L41"),
-&"heatwave": PackedStringArray("9M", "8M"),
-&"heavyslam": PackedStringArray("9M", "8M"),
-&"highhorsepower": PackedStringArray("8M"),
-&"incinerate": PackedStringArray("9L27", "8L27"),
-&"irondefense": PackedStringArray("9M", "8M"),
-&"ironhead": PackedStringArray("9M", "8M"),
-&"meteorbeam": PackedStringArray("9M", "8T"),
+&"dig": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"fireblast": PackedStringArray("9M"),
+&"firespin": PackedStringArray("9M"),
+&"flamecharge": PackedStringArray("9L0", "9M"),
+&"flamethrower": PackedStringArray("9M"),
+&"flareblitz": PackedStringArray("9M"),
+&"gyroball": PackedStringArray("9M"),
+&"heatcrash": PackedStringArray("9L41", "9M"),
+&"heatwave": PackedStringArray("9M"),
+&"heavyslam": PackedStringArray("9M"),
+&"incinerate": PackedStringArray("9L27"),
+&"irondefense": PackedStringArray("9M"),
+&"ironhead": PackedStringArray("9M"),
+&"meteorbeam": PackedStringArray("9M"),
 &"mudslap": PackedStringArray("9M"),
-&"overheat": PackedStringArray("9M", "8M"),
+&"overheat": PackedStringArray("9M"),
 &"powergem": PackedStringArray("9M"),
-&"protect": PackedStringArray("9M", "8M"),
-&"rapidspin": PackedStringArray("9L1", "8L1"),
-&"reflect": PackedStringArray("9M", "8M"),
-&"rest": PackedStringArray("9M", "8M"),
-&"rockblast": PackedStringArray("9M", "9L48", "8M", "8L48"),
-&"rockpolish": PackedStringArray("9L15", "8L15"),
-&"rockslide": PackedStringArray("9M", "8M"),
-&"rocktomb": PackedStringArray("9M", "8M"),
-&"round": PackedStringArray("8M"),
-&"sandstorm": PackedStringArray("9M", "8M"),
-&"sandtomb": PackedStringArray("9M", "8M"),
-&"scald": PackedStringArray("9M", "8M"),
-&"scorchingsands": PackedStringArray("9M", "8T"),
-&"selfdestruct": PackedStringArray("8M"),
-&"sleeptalk": PackedStringArray("9M", "8M"),
-&"smackdown": PackedStringArray("9M", "9L1", "8L1"),
-&"smokescreen": PackedStringArray("9L1", "8L1"),
-&"snore": PackedStringArray("8M"),
-&"spikes": PackedStringArray("9M", "8M"),
-&"stealthrock": PackedStringArray("9M", "9L35", "8M", "8L35"),
-&"stoneedge": PackedStringArray("9M", "9L55", "8M"),
-&"substitute": PackedStringArray("9M", "8M"),
+&"protect": PackedStringArray("9M"),
+&"rapidspin": PackedStringArray("9L1"),
+&"reflect": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"rockblast": PackedStringArray("9L48", "9M"),
+&"rockpolish": PackedStringArray("9L15"),
+&"rockslide": PackedStringArray("9M"),
+&"rocktomb": PackedStringArray("9M"),
+&"sandstorm": PackedStringArray("9M"),
+&"sandtomb": PackedStringArray("9M"),
+&"scald": PackedStringArray("9M"),
+&"scorchingsands": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"smackdown": PackedStringArray("9L1", "9M"),
+&"smokescreen": PackedStringArray("9L1"),
+&"spikes": PackedStringArray("9M"),
+&"stealthrock": PackedStringArray("9L35", "9M"),
+&"stoneedge": PackedStringArray("9L55", "9M"),
+&"substitute": PackedStringArray("9M"),
 &"sunnyday": PackedStringArray("9M"),
-&"tackle": PackedStringArray("9L1", "8L1"),
+&"tackle": PackedStringArray("9L1"),
 &"takedown": PackedStringArray("9M"),
 &"temperflare": PackedStringArray("9M"),
 &"terablast": PackedStringArray("9M"),
-&"willowisp": PackedStringArray("9M", "8M")
+&"willowisp": PackedStringArray("9M")
 })
 pending_callbacks = PackedStringArray()
 id = &"carkol"
@@ -101,4 +95,4 @@ key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "evos", "prevo", "evoLevel")

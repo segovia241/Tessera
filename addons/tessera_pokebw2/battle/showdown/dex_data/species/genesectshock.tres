@@ -1,16 +1,16 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://c72hbducfkiq3"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_esshy"]
-[ext_resource type="Resource" uid="uid://dx0t47febgfoh" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/download.tres" id="2_2gwro"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_0i20j"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_2la3c"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_yu32q"]
-[ext_resource type="Resource" uid="uid://ql41jrc0kgi3" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/bug.tres" id="6_6qdb6"]
-[ext_resource type="Resource" uid="uid://cdx4kn38ce1xg" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/steel.tres" id="7_y8y43"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_bxv6s"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/download.tres" id="2_cgyly"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_6fvct"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_0eynu"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_qhbc0"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/bug.tres" id="6_yg8dm"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/steel.tres" id="7_yyicx"]
 
 [resource]
-script = ExtResource("4_2la3c")
-types = Array[ExtResource("5_yu32q")]([ExtResource("6_6qdb6"), ExtResource("7_y8y43")])
+script = ExtResource("4_0eynu")
+types = Array[ExtResource("5_qhbc0")]([ExtResource("6_yg8dm"), ExtResource("7_yyicx")])
 base_stats = Dictionary[String, int]({
 "atk": 120,
 "def": 95,
@@ -19,8 +19,8 @@ base_stats = Dictionary[String, int]({
 "spd": 95,
 "spe": 99
 })
-abilities = Dictionary[String, ExtResource("1_esshy")]({
-"0": ExtResource("2_2gwro")
+abilities = Dictionary[String, ExtResource("1_bxv6s")]({
+"0": ExtResource("2_cgyly")
 })
 weight_kg = 82.5
 height_m = 1.5
@@ -35,9 +35,6 @@ changes_from = "Genesect"
 required_item = "Shock Drive"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-learnset_data = {
-"eventOnly": true
-}
 pending_callbacks = PackedStringArray()
 id = &"genesectshock"
 name = "Genesect-Shock"
@@ -45,4 +42,4 @@ num = 649
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "changesFrom")
+raw_keys = PackedStringArray("name", "baseSpecies", "forme", "num", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "changesFrom")

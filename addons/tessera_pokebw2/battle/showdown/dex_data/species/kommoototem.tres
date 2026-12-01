@@ -1,16 +1,16 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://b7ua3ciqmecmk"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_3hh8g"]
-[ext_resource type="Resource" uid="uid://c77hn5kljg6v0" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/overcoat.tres" id="2_depbv"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_bb8x7"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_b58cp"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_ucfcg"]
-[ext_resource type="Resource" uid="uid://c7ivepvvs6sf7" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dragon.tres" id="6_nt4gu"]
-[ext_resource type="Resource" uid="uid://bi524mpaytgem" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fighting.tres" id="7_t55wx"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_p51m0"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/overcoat.tres" id="2_bas7q"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_ekij8"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_6mj51"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_362pd"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dragon.tres" id="6_ljn1h"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fighting.tres" id="7_a2fq7"]
 
 [resource]
-script = ExtResource("4_b58cp")
-types = Array[ExtResource("5_ucfcg")]([ExtResource("6_nt4gu"), ExtResource("7_t55wx")])
+script = ExtResource("4_6mj51")
+types = Array[ExtResource("5_362pd")]([ExtResource("6_ljn1h"), ExtResource("7_a2fq7")])
 base_stats = Dictionary[String, int]({
 "atk": 110,
 "def": 125,
@@ -19,8 +19,8 @@ base_stats = Dictionary[String, int]({
 "spd": 105,
 "spe": 85
 })
-abilities = Dictionary[String, ExtResource("1_3hh8g")]({
-"0": ExtResource("2_depbv")
+abilities = Dictionary[String, ExtResource("1_p51m0")]({
+"0": ExtResource("2_bas7q")
 })
 weight_kg = 207.5
 height_m = 2.4
@@ -38,20 +38,20 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("7M"),
 &"autotomize": PackedStringArray("7L1"),
 &"bellydrum": PackedStringArray("7L1"),
-&"bide": PackedStringArray("7L1"),
+&"bide": PackedStringArray("7L1", "7L9"),
 &"brickbreak": PackedStringArray("7M"),
 &"brutalswing": PackedStringArray("7M"),
 &"bulkup": PackedStringArray("7M"),
 &"bulldoze": PackedStringArray("7M"),
-&"clangingscales": PackedStringArray("7L1"),
+&"clangingscales": PackedStringArray("7L0", "7L1"),
 &"closecombat": PackedStringArray("7L75"),
 &"confide": PackedStringArray("7M"),
 &"doubleteam": PackedStringArray("7M"),
 &"dracometeor": PackedStringArray("7T"),
-&"dragonclaw": PackedStringArray("7M", "7L43", "7S0"),
+&"dragonclaw": PackedStringArray("7L43", "7M"),
 &"dragondance": PackedStringArray("7L59"),
 &"dragonpulse": PackedStringArray("7T"),
-&"dragontail": PackedStringArray("7M", "7L17"),
+&"dragontail": PackedStringArray("7L17", "7M"),
 &"drainpunch": PackedStringArray("7T"),
 &"dualchop": PackedStringArray("7T"),
 &"earthquake": PackedStringArray("7M"),
@@ -72,17 +72,17 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"hyperbeam": PackedStringArray("7M"),
 &"hypervoice": PackedStringArray("7T"),
 &"icepunch": PackedStringArray("7T"),
-&"irondefense": PackedStringArray("7T", "7L38", "7S0"),
+&"irondefense": PackedStringArray("7L38", "7T"),
 &"ironhead": PackedStringArray("7T"),
 &"irontail": PackedStringArray("7T"),
 &"laserfocus": PackedStringArray("7T"),
-&"leer": PackedStringArray("7L1"),
+&"leer": PackedStringArray("7L1", "7L5"),
 &"lowkick": PackedStringArray("7T"),
 &"nobleroar": PackedStringArray("7L51"),
-&"outrage": PackedStringArray("7T", "7L67"),
+&"outrage": PackedStringArray("7L67", "7T"),
 &"payback": PackedStringArray("7M"),
 &"poisonjab": PackedStringArray("7M"),
-&"protect": PackedStringArray("7M", "7L1"),
+&"protect": PackedStringArray("7L1", "7L13", "7M"),
 &"rest": PackedStringArray("7M"),
 &"return": PackedStringArray("7M"),
 &"roar": PackedStringArray("7M"),
@@ -93,7 +93,7 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"safeguard": PackedStringArray("7M"),
 &"sandstorm": PackedStringArray("7M"),
 &"scaryface": PackedStringArray("7L21"),
-&"screech": PackedStringArray("7L33", "7S0"),
+&"screech": PackedStringArray("7L33"),
 &"shadowclaw": PackedStringArray("7M"),
 &"shockwave": PackedStringArray("7T"),
 &"skyuppercut": PackedStringArray("7L1"),
@@ -111,19 +111,9 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"toxic": PackedStringArray("7M"),
 &"uproar": PackedStringArray("7T"),
 &"waterpulse": PackedStringArray("7T"),
-&"workup": PackedStringArray("7M", "7L29", "7S0"),
+&"workup": PackedStringArray("7L29", "7M"),
 &"xscissor": PackedStringArray("7M")
 })
-learnset_data = {
-"eventData": [{
-"generation": 7.0,
-"level": 50.0,
-"moves": ["workup", "screech", "irondefense", "dragonclaw"],
-"perfectIVs": 3.0,
-"pokeball": "pokeball"
-}],
-"eventOnly": true
-}
 pending_callbacks = PackedStringArray()
 id = &"kommoototem"
 name = "Kommo-o-Totem"
@@ -131,4 +121,4 @@ num = 784
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "baseSpecies", "forme", "tags")

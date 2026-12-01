@@ -1,18 +1,18 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dw3karuqmt5uy"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_ncii7"]
-[ext_resource type="Resource" uid="uid://du5n5wbl77q8v" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/swarm.tres" id="2_qte5d"]
-[ext_resource type="Resource" uid="uid://b426fsoyha2xw" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/sheerforce.tres" id="3_mfx75"]
-[ext_resource type="Resource" uid="uid://bhr0uudlnmo1c" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/sharpness.tres" id="4_m6fhi"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_gvihd"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_entmm"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_e7eul"]
-[ext_resource type="Resource" uid="uid://ql41jrc0kgi3" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/bug.tres" id="8_x326s"]
-[ext_resource type="Resource" uid="uid://qtfhbj888h38" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/rock.tres" id="9_b3p6k"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_5puhj"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/swarm.tres" id="2_rrgc2"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/sheerforce.tres" id="3_ibixb"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/sharpness.tres" id="4_0o2i0"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_h0kd0"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_ge2ta"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_c0x8n"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/bug.tres" id="8_q3a7q"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/rock.tres" id="9_igehv"]
 
 [resource]
-script = ExtResource("6_entmm")
-types = Array[ExtResource("7_e7eul")]([ExtResource("8_x326s"), ExtResource("9_b3p6k")])
+script = ExtResource("6_ge2ta")
+types = Array[ExtResource("7_c0x8n")]([ExtResource("8_q3a7q"), ExtResource("9_igehv")])
 base_stats = Dictionary[String, int]({
 "atk": 135,
 "def": 95,
@@ -21,10 +21,10 @@ base_stats = Dictionary[String, int]({
 "spd": 70,
 "spe": 85
 })
-abilities = Dictionary[String, ExtResource("1_ncii7")]({
-"0": ExtResource("2_qte5d"),
-"1": ExtResource("3_mfx75"),
-"H": ExtResource("4_m6fhi")
+abilities = Dictionary[String, ExtResource("1_5puhj")]({
+"0": ExtResource("2_rrgc2"),
+"1": ExtResource("3_ibixb"),
+"H": ExtResource("4_0o2i0")
 })
 weight_kg = 89.0
 height_m = 1.8
@@ -41,7 +41,7 @@ evo_condition = "in Legends: Arceus or Legends: Z-A"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M"),
 &"aerialace": PackedStringArray("9M"),
-&"agility": PackedStringArray("9M", "9L32"),
+&"agility": PackedStringArray("9L32", "9M"),
 &"aircutter": PackedStringArray("9M"),
 &"airslash": PackedStringArray("9M"),
 &"batonpass": PackedStringArray("9M"),
@@ -55,7 +55,7 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"dualwingbeat": PackedStringArray("9M"),
 &"endure": PackedStringArray("9M"),
 &"facade": PackedStringArray("9M"),
-&"falseswipe": PackedStringArray("9M", "9L8"),
+&"falseswipe": PackedStringArray("9L8", "9M"),
 &"focusenergy": PackedStringArray("9L28"),
 &"furycutter": PackedStringArray("9L4"),
 &"gigaimpact": PackedStringArray("9M"),
@@ -71,14 +71,14 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"rest": PackedStringArray("9M"),
 &"reversal": PackedStringArray("9M"),
 &"rockblast": PackedStringArray("9M"),
-&"rockslide": PackedStringArray("9M", "9L36"),
+&"rockslide": PackedStringArray("9L36", "9M"),
 &"rocktomb": PackedStringArray("9M"),
 &"sandstorm": PackedStringArray("9M"),
 &"scaryface": PackedStringArray("9M"),
 &"skittersmack": PackedStringArray("9M"),
 &"slash": PackedStringArray("9L24"),
 &"sleeptalk": PackedStringArray("9M"),
-&"smackdown": PackedStringArray("9M", "9L12"),
+&"smackdown": PackedStringArray("9L12", "9M"),
 &"stealthrock": PackedStringArray("9M"),
 &"stoneaxe": PackedStringArray("9L0"),
 &"stoneedge": PackedStringArray("9M"),
@@ -86,7 +86,7 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"substitute": PackedStringArray("9M"),
 &"sunnyday": PackedStringArray("9M"),
 &"swift": PackedStringArray("9M"),
-&"swordsdance": PackedStringArray("9M", "9L44"),
+&"swordsdance": PackedStringArray("9L44", "9M"),
 &"tailwind": PackedStringArray("9M"),
 &"takedown": PackedStringArray("9M"),
 &"terablast": PackedStringArray("9M"),
@@ -94,7 +94,7 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"trailblaze": PackedStringArray("9M"),
 &"uturn": PackedStringArray("9M"),
 &"vacuumwave": PackedStringArray("9M"),
-&"xscissor": PackedStringArray("9M", "9L40")
+&"xscissor": PackedStringArray("9L40", "9M")
 })
 pending_callbacks = PackedStringArray()
 id = &"kleavor"
@@ -104,4 +104,4 @@ key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "evoCondition", "eggGroups")
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "prevo", "evoType", "evoItem", "evoCondition")

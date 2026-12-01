@@ -1,16 +1,16 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://iy3fjvotjex2"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_u6mld"]
-[ext_resource type="Resource" uid="uid://bt1776es6hsws" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/tabletsofruin.tres" id="2_la1gt"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_n13xf"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_getkx"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_l18at"]
-[ext_resource type="Resource" uid="uid://du5tkgs4k7mug" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dark.tres" id="6_mhmm3"]
-[ext_resource type="Resource" uid="uid://bducu4sfhe4ni" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/grass.tres" id="7_afbxf"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_6tglg"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/tabletsofruin.tres" id="2_nkn5y"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_wfvup"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_lm1tu"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_kcjvj"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dark.tres" id="6_h4rb0"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/grass.tres" id="7_uyrh8"]
 
 [resource]
-script = ExtResource("4_getkx")
-types = Array[ExtResource("5_l18at")]([ExtResource("6_mhmm3"), ExtResource("7_afbxf")])
+script = ExtResource("4_lm1tu")
+types = Array[ExtResource("5_kcjvj")]([ExtResource("6_h4rb0"), ExtResource("7_uyrh8")])
 base_stats = Dictionary[String, int]({
 "atk": 85,
 "def": 100,
@@ -19,8 +19,8 @@ base_stats = Dictionary[String, int]({
 "spd": 135,
 "spe": 70
 })
-abilities = Dictionary[String, ExtResource("1_u6mld")]({
-"0": ExtResource("2_la1gt")
+abilities = Dictionary[String, ExtResource("1_6tglg")]({
+"0": ExtResource("2_nkn5y")
 })
 weight_kg = 74.2
 height_m = 1.5
@@ -36,22 +36,22 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"bodypress": PackedStringArray("9M"),
 &"bodyslam": PackedStringArray("9M"),
 &"bulletseed": PackedStringArray("9M"),
-&"darkpulse": PackedStringArray("9M", "9L40", "9S1"),
+&"darkpulse": PackedStringArray("9L40", "9M"),
 &"endure": PackedStringArray("9M"),
 &"energyball": PackedStringArray("9M"),
 &"facade": PackedStringArray("9M"),
-&"foulplay": PackedStringArray("9M", "9L55", "9S0"),
-&"gigadrain": PackedStringArray("9M", "9L45", "9S0", "9S1"),
+&"foulplay": PackedStringArray("9L55", "9M"),
+&"gigadrain": PackedStringArray("9L45", "9M"),
 &"gigaimpact": PackedStringArray("9M"),
 &"grassknot": PackedStringArray("9M"),
-&"grassyterrain": PackedStringArray("9M", "9L65"),
+&"grassyterrain": PackedStringArray("9L65", "9M"),
 &"growth": PackedStringArray("9L30"),
 &"hex": PackedStringArray("9M"),
 &"hyperbeam": PackedStringArray("9M"),
 &"ingrain": PackedStringArray("9L35"),
-&"knockoff": PackedStringArray("9M", "9L70"),
+&"knockoff": PackedStringArray("9L70", "9M"),
 &"lashout": PackedStringArray("9M"),
-&"leafstorm": PackedStringArray("9M", "9L75"),
+&"leafstorm": PackedStringArray("9L75", "9M"),
 &"leechseed": PackedStringArray("9L25"),
 &"lightscreen": PackedStringArray("9M"),
 &"magicalleaf": PackedStringArray("9M"),
@@ -61,20 +61,20 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"mudslap": PackedStringArray("9M"),
 &"payback": PackedStringArray("9L10"),
 &"poisonpowder": PackedStringArray("9L15"),
-&"pollenpuff": PackedStringArray("9M", "9S1"),
-&"powerwhip": PackedStringArray("9L60", "9S0"),
+&"pollenpuff": PackedStringArray("9M"),
+&"powerwhip": PackedStringArray("9L60"),
 &"protect": PackedStringArray("9M"),
 &"raindance": PackedStringArray("9M"),
 &"reflect": PackedStringArray("9M"),
 &"rest": PackedStringArray("9M"),
-&"ruination": PackedStringArray("9L50", "9S0"),
+&"ruination": PackedStringArray("9L50"),
 &"scaryface": PackedStringArray("9M"),
 &"seedbomb": PackedStringArray("9M"),
 &"sleeptalk": PackedStringArray("9M"),
-&"snarl": PackedStringArray("9M", "9S1"),
+&"snarl": PackedStringArray("9M"),
 &"solarbeam": PackedStringArray("9M"),
 &"solarblade": PackedStringArray("9M"),
-&"spite": PackedStringArray("9M", "9L1"),
+&"spite": PackedStringArray("9L1", "9M"),
 &"stunspore": PackedStringArray("9L15"),
 &"substitute": PackedStringArray("9M"),
 &"sunnyday": PackedStringArray("9M"),
@@ -85,29 +85,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"trailblaze": PackedStringArray("9M"),
 &"zenheadbutt": PackedStringArray("9M")
 })
-learnset_data = {
-"eventData": [{
-"generation": 9.0,
-"level": 60.0,
-"moves": ["gigadrain", "ruination", "foulplay", "powerwhip"]
-}, {
-"generation": 9.0,
-"ivs": {
-"atk": 20.0,
-"def": 31.0,
-"hp": 31.0,
-"spa": 31.0,
-"spd": 31.0,
-"spe": 31.0
-},
-"level": 75.0,
-"moves": ["gigadrain", "darkpulse", "snarl", "pollenpuff"],
-"nature": "Calm",
-"pokeball": "cherishball",
-"shiny": true
-}],
-"eventOnly": true
-}
 pending_callbacks = PackedStringArray()
 id = &"wochien"
 name = "Wo-Chien"
@@ -115,4 +92,4 @@ num = 1001
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "tags")

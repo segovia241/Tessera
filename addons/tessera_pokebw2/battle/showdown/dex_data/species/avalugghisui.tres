@@ -1,18 +1,18 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://ddsvonc1ebbfg"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_m3h5n"]
-[ext_resource type="Resource" uid="uid://csj8jbbvw66fi" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/strongjaw.tres" id="2_1i365"]
-[ext_resource type="Resource" uid="uid://bgjyt1hl8rcrs" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/icebody.tres" id="3_ycxb3"]
-[ext_resource type="Resource" uid="uid://cnmkd85ffs6if" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/sturdy.tres" id="4_ljpg7"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_4xkri"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_spe63"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_ggt7r"]
-[ext_resource type="Resource" uid="uid://cylqdwwk6dpp5" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ice.tres" id="8_aq27p"]
-[ext_resource type="Resource" uid="uid://qtfhbj888h38" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/rock.tres" id="9_0e08u"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_r7qsp"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/strongjaw.tres" id="2_bdme1"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/icebody.tres" id="3_v5hmk"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/sturdy.tres" id="4_np6p6"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_dupya"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_v242j"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_2dcwx"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ice.tres" id="8_u7gal"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/rock.tres" id="9_bw5io"]
 
 [resource]
-script = ExtResource("6_spe63")
-types = Array[ExtResource("7_ggt7r")]([ExtResource("8_aq27p"), ExtResource("9_0e08u")])
+script = ExtResource("6_v242j")
+types = Array[ExtResource("7_2dcwx")]([ExtResource("8_u7gal"), ExtResource("9_bw5io")])
 base_stats = Dictionary[String, int]({
 "atk": 127,
 "def": 184,
@@ -21,13 +21,13 @@ base_stats = Dictionary[String, int]({
 "spd": 36,
 "spe": 38
 })
-abilities = Dictionary[String, ExtResource("1_m3h5n")]({
-"0": ExtResource("2_1i365"),
-"1": ExtResource("3_ycxb3"),
-"H": ExtResource("4_ljpg7")
+abilities = Dictionary[String, ExtResource("1_r7qsp")]({
+"0": ExtResource("2_bdme1"),
+"1": ExtResource("3_v5hmk"),
+"H": ExtResource("4_np6p6")
 })
 weight_kg = 262.4
-height_m = 1.4
+height_m = 1.4000000000000001
 color = "Blue"
 egg_groups = PackedStringArray("Monster", "Mineral")
 tags = PackedStringArray()
@@ -39,17 +39,17 @@ prevo = "Bergmite"
 evos = PackedStringArray()
 evo_level = 37
 learnset = Dictionary[StringName, PackedStringArray]({
-&"avalanche": PackedStringArray("9M", "9L18"),
+&"avalanche": PackedStringArray("9L18", "9M"),
 &"bite": PackedStringArray("9L21"),
-&"blizzard": PackedStringArray("9M", "9L41"),
+&"blizzard": PackedStringArray("9L41", "9M"),
 &"bodypress": PackedStringArray("9M"),
 &"bodyslam": PackedStringArray("9M"),
 &"bulldoze": PackedStringArray("9M"),
 &"chillingwater": PackedStringArray("9M"),
-&"crunch": PackedStringArray("9M", "9L33"),
-&"curse": PackedStringArray("9M", "9L9"),
+&"crunch": PackedStringArray("9L33", "9M"),
+&"curse": PackedStringArray("9L9", "9M"),
 &"dig": PackedStringArray("9M"),
-&"doubleedge": PackedStringArray("9M", "9L46"),
+&"doubleedge": PackedStringArray("9L46", "9M"),
 &"earthquake": PackedStringArray("9M"),
 &"endure": PackedStringArray("9M"),
 &"facade": PackedStringArray("9M"),
@@ -61,22 +61,22 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"highhorsepower": PackedStringArray("9M"),
 &"hyperbeam": PackedStringArray("9M"),
 &"icebeam": PackedStringArray("9M"),
-&"icefang": PackedStringArray("9M", "9L24"),
+&"icefang": PackedStringArray("9L24", "9M"),
 &"icespinner": PackedStringArray("9M"),
 &"iciclespear": PackedStringArray("9M"),
-&"icywind": PackedStringArray("9M", "9L12"),
-&"irondefense": PackedStringArray("9M", "9L27"),
+&"icywind": PackedStringArray("9L12", "9M"),
+&"irondefense": PackedStringArray("9L27", "9M"),
 &"ironhead": PackedStringArray("9M"),
 &"meteorbeam": PackedStringArray("9M"),
 &"mountaingale": PackedStringArray("9L61"),
 &"powdersnow": PackedStringArray("9L1"),
-&"protect": PackedStringArray("9M", "9L15"),
+&"protect": PackedStringArray("9L15", "9M"),
 &"raindance": PackedStringArray("9M"),
 &"rapidspin": PackedStringArray("9L1"),
 &"recover": PackedStringArray("9L30"),
 &"rest": PackedStringArray("9M"),
 &"rockblast": PackedStringArray("9M"),
-&"rockslide": PackedStringArray("9M", "9L0"),
+&"rockslide": PackedStringArray("9L0", "9M"),
 &"rocktomb": PackedStringArray("9M"),
 &"sandstorm": PackedStringArray("9M"),
 &"scaryface": PackedStringArray("9M"),
@@ -84,10 +84,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"snowscape": PackedStringArray("9M"),
 &"stealthrock": PackedStringArray("9M"),
 &"stompingtantrum": PackedStringArray("9M"),
-&"stoneedge": PackedStringArray("9M", "9L51"),
+&"stoneedge": PackedStringArray("9L51", "9M"),
 &"substitute": PackedStringArray("9M"),
 &"tackle": PackedStringArray("9L1"),
-&"takedown": PackedStringArray("9M", "9L36"),
+&"takedown": PackedStringArray("9L36", "9M"),
 &"terablast": PackedStringArray("9M"),
 &"wideguard": PackedStringArray("9L1")
 })
@@ -99,4 +99,4 @@ key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "baseSpecies", "forme", "prevo", "evoLevel")

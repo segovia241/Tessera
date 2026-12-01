@@ -1,16 +1,16 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://c3cu5uay80erq"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_gy2du"]
-[ext_resource type="Resource" uid="uid://bdb740sba00ua" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/hadronengine.tres" id="2_vp0bx"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_6011k"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_vyvtt"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_01cu0"]
-[ext_resource type="Resource" uid="uid://dhsnxtccnfi7j" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/electric.tres" id="6_vtew4"]
-[ext_resource type="Resource" uid="uid://c7ivepvvs6sf7" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dragon.tres" id="7_6cg78"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_puh8o"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/hadronengine.tres" id="2_mh4jd"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_17bqm"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_swqo4"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_032f8"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/electric.tres" id="6_fyq7g"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dragon.tres" id="7_hs48h"]
 
 [resource]
-script = ExtResource("4_vyvtt")
-types = Array[ExtResource("5_01cu0")]([ExtResource("6_vtew4"), ExtResource("7_6cg78")])
+script = ExtResource("4_swqo4")
+types = Array[ExtResource("5_032f8")]([ExtResource("6_fyq7g"), ExtResource("7_hs48h")])
 base_stats = Dictionary[String, int]({
 "atk": 85,
 "def": 100,
@@ -19,8 +19,8 @@ base_stats = Dictionary[String, int]({
 "spd": 115,
 "spe": 135
 })
-abilities = Dictionary[String, ExtResource("1_gy2du")]({
-"0": ExtResource("2_vp0bx")
+abilities = Dictionary[String, ExtResource("1_puh8o")]({
+"0": ExtResource("2_mh4jd")
 })
 weight_kg = 240.0
 height_m = 3.5
@@ -33,10 +33,10 @@ required_items = PackedStringArray()
 evos = PackedStringArray()
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M"),
-&"agility": PackedStringArray("9M", "9L35"),
+&"agility": PackedStringArray("9L35", "9M"),
 &"bodyslam": PackedStringArray("9M"),
 &"calmmind": PackedStringArray("9M"),
-&"charge": PackedStringArray("9M", "9L14", "9S1"),
+&"charge": PackedStringArray("9L14", "9M"),
 &"chargebeam": PackedStringArray("9M"),
 &"confuseray": PackedStringArray("9M"),
 &"crunch": PackedStringArray("9M"),
@@ -46,26 +46,26 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"dragonbreath": PackedStringArray("9L1"),
 &"dragoncheer": PackedStringArray("9M"),
 &"dragonclaw": PackedStringArray("9M"),
-&"dragonpulse": PackedStringArray("9M", "9L42"),
+&"dragonpulse": PackedStringArray("9L42", "9M"),
 &"dragontail": PackedStringArray("9M"),
 &"eerieimpulse": PackedStringArray("9M"),
-&"electricterrain": PackedStringArray("9M", "9L1"),
+&"electricterrain": PackedStringArray("9L1", "9M"),
 &"electroball": PackedStringArray("9M"),
-&"electrodrift": PackedStringArray("9L56", "9S0", "9S1", "9S2"),
-&"endure": PackedStringArray("9M", "9S0"),
+&"electrodrift": PackedStringArray("9L56"),
+&"endure": PackedStringArray("9M"),
 &"facade": PackedStringArray("9M"),
 &"flashcannon": PackedStringArray("9M"),
 &"gigaimpact": PackedStringArray("9M"),
 &"heavyslam": PackedStringArray("9M"),
 &"helpinghand": PackedStringArray("9M"),
-&"hyperbeam": PackedStringArray("9M", "9L98", "9S1", "9S2"),
+&"hyperbeam": PackedStringArray("9L98", "9M"),
 &"lightscreen": PackedStringArray("9M"),
-&"metalsound": PackedStringArray("9M", "9L63"),
+&"metalsound": PackedStringArray("9L63", "9M"),
 &"mirrorcoat": PackedStringArray("9L70"),
-&"outrage": PackedStringArray("9M", "9L77"),
-&"overheat": PackedStringArray("9M", "9L91", "9S2"),
+&"outrage": PackedStringArray("9L77", "9M"),
+&"overheat": PackedStringArray("9L91", "9M"),
 &"paraboliccharge": PackedStringArray("9L21"),
-&"powergem": PackedStringArray("9M", "9S0", "9S1"),
+&"powergem": PackedStringArray("9M"),
 &"protect": PackedStringArray("9M"),
 &"reflect": PackedStringArray("9M"),
 &"rest": PackedStringArray("9M"),
@@ -79,8 +79,8 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"swordsdance": PackedStringArray("9M"),
 &"takedown": PackedStringArray("9M"),
 &"taunt": PackedStringArray("9M"),
-&"terablast": PackedStringArray("9M", "9S0"),
-&"thunder": PackedStringArray("9M", "9L84", "9S2"),
+&"terablast": PackedStringArray("9M"),
+&"thunder": PackedStringArray("9L84", "9M"),
 &"thunderbolt": PackedStringArray("9M"),
 &"thundershock": PackedStringArray("9L1"),
 &"thunderwave": PackedStringArray("9M"),
@@ -89,52 +89,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wildcharge": PackedStringArray("9M"),
 &"zenheadbutt": PackedStringArray("9M")
 })
-learnset_data = {
-"eventData": [{
-"generation": 9.0,
-"ivs": {
-"atk": 31.0,
-"def": 28.0,
-"hp": 31.0,
-"spa": 31.0,
-"spd": 28.0,
-"spe": 31.0
-},
-"level": 68.0,
-"moves": ["powergem", "electrodrift", "endure", "terablast"],
-"nature": "Quirky",
-"pokeball": "pokeball"
-}, {
-"generation": 9.0,
-"ivs": {
-"atk": 31.0,
-"def": 25.0,
-"hp": 25.0,
-"spa": 31.0,
-"spd": 25.0,
-"spe": 31.0
-},
-"level": 72.0,
-"moves": ["hyperbeam", "charge", "electrodrift", "powergem"],
-"nature": "Modest"
-}, {
-"generation": 9.0,
-"ivs": {
-"atk": 20.0,
-"def": 31.0,
-"hp": 31.0,
-"spa": 31.0,
-"spd": 31.0,
-"spe": 31.0
-},
-"level": 100.0,
-"moves": ["electrodrift", "thunder", "overheat", "hyperbeam"],
-"nature": "Modest",
-"pokeball": "cherishball",
-"shiny": true
-}],
-"eventOnly": true
-}
 pending_callbacks = PackedStringArray()
 id = &"miraidon"
 name = "Miraidon"
@@ -142,4 +96,4 @@ num = 1008
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "tags")

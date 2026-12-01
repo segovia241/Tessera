@@ -1,17 +1,17 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://ctkhj5kf2cbto"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_lo811"]
-[ext_resource type="Resource" uid="uid://bwb23a7rch2jp" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/runaway.tres" id="2_7vy2n"]
-[ext_resource type="Resource" uid="uid://gyvehmbsv2i7" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/pastelveil.tres" id="3_ns8sv"]
-[ext_resource type="Resource" uid="uid://bslfb0hjkk8p2" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/anticipation.tres" id="4_xyfsl"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_66lu1"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_j504d"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_3qgnu"]
-[ext_resource type="Resource" uid="uid://blh3yf0emesjs" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/psychic.tres" id="8_nsbof"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_4vqy6"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/runaway.tres" id="2_wbfwx"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/pastelveil.tres" id="3_db17w"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/anticipation.tres" id="4_1y7tt"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_57afd"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_ecsrl"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_f74yl"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/psychic.tres" id="8_fqt60"]
 
 [resource]
-script = ExtResource("6_j504d")
-types = Array[ExtResource("7_3qgnu")]([ExtResource("8_nsbof")])
+script = ExtResource("6_ecsrl")
+types = Array[ExtResource("7_f74yl")]([ExtResource("8_fqt60")])
 base_stats = Dictionary[String, int]({
 "atk": 85,
 "def": 55,
@@ -20,10 +20,10 @@ base_stats = Dictionary[String, int]({
 "spd": 65,
 "spe": 90
 })
-abilities = Dictionary[String, ExtResource("1_lo811")]({
-"0": ExtResource("2_7vy2n"),
-"1": ExtResource("3_ns8sv"),
-"H": ExtResource("4_xyfsl")
+abilities = Dictionary[String, ExtResource("1_4vqy6")]({
+"0": ExtResource("2_wbfwx"),
+"1": ExtResource("3_db17w"),
+"H": ExtResource("4_1y7tt")
 })
 weight_kg = 24.0
 height_m = 0.8
@@ -36,23 +36,23 @@ other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Rapidash-Galar")
 learnset = Dictionary[StringName, PackedStringArray]({
-&"agility": PackedStringArray("8M", "8L20"),
+&"agility": PackedStringArray("8L20", "8M"),
 &"allyswitch": PackedStringArray("8M"),
 &"attract": PackedStringArray("8M"),
 &"bodyslam": PackedStringArray("8M"),
 &"bounce": PackedStringArray("8M"),
 &"calmmind": PackedStringArray("8M"),
 &"charm": PackedStringArray("8M"),
-&"confusion": PackedStringArray("8L10", "8S0"),
-&"dazzlinggleam": PackedStringArray("8M", "8L45"),
+&"confusion": PackedStringArray("8L10"),
+&"dazzlinggleam": PackedStringArray("8L45", "8M"),
 &"doubleedge": PackedStringArray("8E"),
 &"doublekick": PackedStringArray("8E"),
 &"endure": PackedStringArray("8M"),
 &"expandingforce": PackedStringArray("8T"),
 &"facade": PackedStringArray("8M"),
-&"fairywind": PackedStringArray("8L15", "8S0"),
+&"fairywind": PackedStringArray("8L15"),
 &"futuresight": PackedStringArray("8M"),
-&"growl": PackedStringArray("8L1", "8S0"),
+&"growl": PackedStringArray("8L1"),
 &"healingwish": PackedStringArray("8L55"),
 &"healpulse": PackedStringArray("8L35"),
 &"highhorsepower": PackedStringArray("8M"),
@@ -66,7 +66,7 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"playrough": PackedStringArray("8M"),
 &"protect": PackedStringArray("8M"),
 &"psybeam": PackedStringArray("8L25"),
-&"psychic": PackedStringArray("8M", "8L50"),
+&"psychic": PackedStringArray("8L50", "8M"),
 &"rest": PackedStringArray("8M"),
 &"round": PackedStringArray("8M"),
 &"sleeptalk": PackedStringArray("8M"),
@@ -75,22 +75,13 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"storedpower": PackedStringArray("8M"),
 &"substitute": PackedStringArray("8M"),
 &"swift": PackedStringArray("8M"),
-&"tackle": PackedStringArray("8L1", "8S0"),
+&"tackle": PackedStringArray("8L1"),
 &"tailwhip": PackedStringArray("8L5"),
 &"takedown": PackedStringArray("8L41"),
 &"thrash": PackedStringArray("8E"),
 &"wildcharge": PackedStringArray("8M"),
 &"zenheadbutt": PackedStringArray("8M")
 })
-learnset_data = {
-"eventData": [{
-"generation": 8.0,
-"isHidden": true,
-"level": 15.0,
-"moves": ["tackle", "growl", "confusion", "fairywind"],
-"pokeball": "cherishball"
-}]
-}
 pending_callbacks = PackedStringArray()
 id = &"ponytagalar"
 name = "Ponyta-Galar"
@@ -99,4 +90,4 @@ key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "baseSpecies", "forme", "evos")

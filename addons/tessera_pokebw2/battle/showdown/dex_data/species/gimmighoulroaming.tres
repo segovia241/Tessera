@@ -1,15 +1,15 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://c5cuablh1xj2p"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_m0wnu"]
-[ext_resource type="Resource" uid="uid://bwb23a7rch2jp" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/runaway.tres" id="2_uilq1"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_u1p7u"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_t13u0"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_4yswa"]
-[ext_resource type="Resource" uid="uid://c4sneim2i7yoj" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ghost.tres" id="6_ggfex"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_t82ck"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/runaway.tres" id="2_d62s0"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_rxfw0"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_pxtat"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_sos3d"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ghost.tres" id="6_uw26n"]
 
 [resource]
-script = ExtResource("4_t13u0")
-types = Array[ExtResource("5_4yswa")]([ExtResource("6_ggfex")])
+script = ExtResource("4_pxtat")
+types = Array[ExtResource("5_sos3d")]([ExtResource("6_uw26n")])
 base_stats = Dictionary[String, int]({
 "atk": 30,
 "def": 25,
@@ -18,10 +18,10 @@ base_stats = Dictionary[String, int]({
 "spd": 45,
 "spe": 80
 })
-abilities = Dictionary[String, ExtResource("1_m0wnu")]({
-"0": ExtResource("2_uilq1")
+abilities = Dictionary[String, ExtResource("1_t82ck")]({
+"0": ExtResource("2_d62s0")
 })
-weight_kg = 0.1
+weight_kg = 1.0
 height_m = 0.1
 color = "Gray"
 gender = "N"
@@ -32,6 +32,26 @@ forme = "Roaming"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Gholdengo")
+learnset = Dictionary[StringName, PackedStringArray]({
+&"astonish": PackedStringArray("9L1"),
+&"confuseray": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"hex": PackedStringArray("9M"),
+&"lightscreen": PackedStringArray("9M"),
+&"nastyplot": PackedStringArray("9M"),
+&"nightshade": PackedStringArray("9M"),
+&"powergem": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"reflect": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"shadowball": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"tackle": PackedStringArray("9L1"),
+&"takedown": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M")
+})
 pending_callbacks = PackedStringArray()
 id = &"gimmighoulroaming"
 name = "Gimmighoul-Roaming"
@@ -39,4 +59,4 @@ num = 999
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "baseSpecies", "forme", "evos")

@@ -1,17 +1,17 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bftrss6t2cjh0"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_1dl7f"]
-[ext_resource type="Resource" uid="uid://yj54qikdo454" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/pressure.tres" id="2_ekeha"]
-[ext_resource type="Resource" uid="uid://chcp83cjay2ua" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/telepathy.tres" id="3_n7wqj"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_5f2t5"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_hsc0c"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_waymm"]
-[ext_resource type="Resource" uid="uid://cdx4kn38ce1xg" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/steel.tres" id="7_3iim2"]
-[ext_resource type="Resource" uid="uid://c7ivepvvs6sf7" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dragon.tres" id="8_2nmn2"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_5p8pp"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/pressure.tres" id="2_xg8xq"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/telepathy.tres" id="3_0espn"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_ljemp"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_yfs8a"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_phyda"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/steel.tres" id="7_heehf"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dragon.tres" id="8_s48vx"]
 
 [resource]
-script = ExtResource("5_hsc0c")
-types = Array[ExtResource("6_waymm")]([ExtResource("7_3iim2"), ExtResource("8_2nmn2")])
+script = ExtResource("5_yfs8a")
+types = Array[ExtResource("6_phyda")]([ExtResource("7_heehf"), ExtResource("8_s48vx")])
 base_stats = Dictionary[String, int]({
 "atk": 100,
 "def": 120,
@@ -20,11 +20,11 @@ base_stats = Dictionary[String, int]({
 "spd": 120,
 "spe": 90
 })
-abilities = Dictionary[String, ExtResource("1_1dl7f")]({
-"0": ExtResource("2_ekeha"),
-"H": ExtResource("3_n7wqj")
+abilities = Dictionary[String, ExtResource("1_5p8pp")]({
+"0": ExtResource("2_xg8xq"),
+"H": ExtResource("3_0espn")
 })
-weight_kg = 850.0
+weight_kg = 848.7
 height_m = 7.0
 color = "Blue"
 gender = "N"
@@ -37,9 +37,73 @@ changes_from = "Dialga"
 required_item = "Adamant Crystal"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-learnset_data = {
-"eventOnly": true
-}
+learnset = Dictionary[StringName, PackedStringArray]({
+&"ancientpower": PackedStringArray("9L16"),
+&"aurasphere": PackedStringArray("9L48", "9M"),
+&"blizzard": PackedStringArray("9M"),
+&"bodypress": PackedStringArray("9M"),
+&"bodyslam": PackedStringArray("9M"),
+&"breakingswipe": PackedStringArray("9M"),
+&"brickbreak": PackedStringArray("9M"),
+&"bulkup": PackedStringArray("9M"),
+&"bulldoze": PackedStringArray("9M"),
+&"dracometeor": PackedStringArray("9M"),
+&"dragonbreath": PackedStringArray("9L8"),
+&"dragonclaw": PackedStringArray("9L40", "9M"),
+&"dragonpulse": PackedStringArray("9M"),
+&"dragontail": PackedStringArray("9M"),
+&"earthpower": PackedStringArray("9L72", "9M"),
+&"earthquake": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"fireblast": PackedStringArray("9M"),
+&"flamethrower": PackedStringArray("9M"),
+&"flashcannon": PackedStringArray("9L32", "9M"),
+&"focusblast": PackedStringArray("9M"),
+&"gigaimpact": PackedStringArray("9M"),
+&"gravity": PackedStringArray("9M"),
+&"heavyslam": PackedStringArray("9M"),
+&"hyperbeam": PackedStringArray("9M"),
+&"hypervoice": PackedStringArray("9M"),
+&"icebeam": PackedStringArray("9M"),
+&"irondefense": PackedStringArray("9M"),
+&"ironhead": PackedStringArray("9M"),
+&"irontail": PackedStringArray("9L80"),
+&"metalburst": PackedStringArray("9L64"),
+&"metalclaw": PackedStringArray("9L1", "9M"),
+&"metalsound": PackedStringArray("9M"),
+&"outrage": PackedStringArray("9M"),
+&"overheat": PackedStringArray("9M"),
+&"powergem": PackedStringArray("9L56", "9M"),
+&"protect": PackedStringArray("9M"),
+&"psychup": PackedStringArray("9M"),
+&"raindance": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"roar": PackedStringArray("9M"),
+&"roaroftime": PackedStringArray("9L88"),
+&"rockslide": PackedStringArray("9M"),
+&"rocktomb": PackedStringArray("9M"),
+&"sandstorm": PackedStringArray("9M"),
+&"scaleshot": PackedStringArray("9M"),
+&"scaryface": PackedStringArray("9L1", "9M"),
+&"shadowclaw": PackedStringArray("9M"),
+&"slash": PackedStringArray("9L24"),
+&"sleeptalk": PackedStringArray("9M"),
+&"stealthrock": PackedStringArray("9M"),
+&"steelbeam": PackedStringArray("9M"),
+&"stompingtantrum": PackedStringArray("9M"),
+&"stoneedge": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"sunnyday": PackedStringArray("9M"),
+&"swift": PackedStringArray("9M"),
+&"takedown": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thunder": PackedStringArray("9M"),
+&"thunderbolt": PackedStringArray("9M"),
+&"thunderwave": PackedStringArray("9M"),
+&"trick": PackedStringArray("9M"),
+&"trickroom": PackedStringArray("9M")
+})
 pending_callbacks = PackedStringArray()
 id = &"dialgaorigin"
 name = "Dialga-Origin"
@@ -49,4 +113,4 @@ key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "changesFrom", "gen")
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "baseSpecies", "forme", "requiredItem", "changesFrom", "gen")

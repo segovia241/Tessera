@@ -1,16 +1,16 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://fcys76lun48t"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_ynvij"]
-[ext_resource type="Resource" uid="uid://b6eph1win7esh" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/shedskin.tres" id="2_0q52q"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_yqt62"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_fpgn7"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_a4yrp"]
-[ext_resource type="Resource" uid="uid://ql41jrc0kgi3" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/bug.tres" id="6_btm4w"]
-[ext_resource type="Resource" uid="uid://djv7ix2q8hu25" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/poison.tres" id="7_xae7y"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_888pp"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/shedskin.tres" id="2_fjc6q"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_1q5b6"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_beleg"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_2qgu4"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/bug.tres" id="6_qw87n"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/poison.tres" id="7_5vjam"]
 
 [resource]
-script = ExtResource("4_fpgn7")
-types = Array[ExtResource("5_a4yrp")]([ExtResource("6_btm4w"), ExtResource("7_xae7y")])
+script = ExtResource("4_beleg")
+types = Array[ExtResource("5_2qgu4")]([ExtResource("6_qw87n"), ExtResource("7_5vjam")])
 base_stats = Dictionary[String, int]({
 "atk": 25,
 "def": 50,
@@ -19,8 +19,8 @@ base_stats = Dictionary[String, int]({
 "spd": 25,
 "spe": 35
 })
-abilities = Dictionary[String, ExtResource("1_ynvij")]({
-"0": ExtResource("2_0q52q")
+abilities = Dictionary[String, ExtResource("1_888pp")]({
+"0": ExtResource("2_fjc6q")
 })
 weight_kg = 10.0
 height_m = 0.6
@@ -33,33 +33,8 @@ prevo = "Weedle"
 evos = PackedStringArray("Beedrill")
 evo_level = 7
 learnset = Dictionary[StringName, PackedStringArray]({
-&"bugbite": PackedStringArray("7T", "6T", "5T", "4T"),
-&"electroweb": PackedStringArray("7T", "6T", "5T"),
-&"harden": PackedStringArray("8V", "7L1", "7V", "6L1", "5L1", "4L1", "3L1"),
-&"irondefense": PackedStringArray("7T", "6T", "5T", "4T"),
-&"stringshot": PackedStringArray("4T")
+&"harden": PackedStringArray("8L0", "8L1")
 })
-learnset_data = {
-"encounters": [{
-"generation": 1.0,
-"level": 4.0
-}, {
-"generation": 2.0,
-"level": 4.0
-}, {
-"generation": 3.0,
-"level": 4.0
-}, {
-"generation": 4.0,
-"level": 3.0
-}, {
-"generation": 6.0,
-"level": 4.0
-}, {
-"generation": 7.0,
-"level": 3.0
-}]
-}
 pending_callbacks = PackedStringArray()
 id = &"kakuna"
 name = "Kakuna"
@@ -67,4 +42,4 @@ num = 14
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "evos", "prevo", "evoLevel")

@@ -1,16 +1,16 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bslat4tdt150v"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_wiat6"]
-[ext_resource type="Resource" uid="uid://b8jvdjlk3hch" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/serenegrace.tres" id="2_u0ebl"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_0pyf7"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_l6nai"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_w5ump"]
-[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="6_vwpju"]
-[ext_resource type="Resource" uid="uid://bi524mpaytgem" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fighting.tres" id="7_tul2k"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_wrdfd"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/serenegrace.tres" id="2_b5lvd"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_iu81n"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_12dqw"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_886dx"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="6_82l0a"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fighting.tres" id="7_hhei1"]
 
 [resource]
-script = ExtResource("4_l6nai")
-types = Array[ExtResource("5_w5ump")]([ExtResource("6_vwpju"), ExtResource("7_tul2k")])
+script = ExtResource("4_12dqw")
+types = Array[ExtResource("5_886dx")]([ExtResource("6_82l0a"), ExtResource("7_hhei1")])
 base_stats = Dictionary[String, int]({
 "atk": 128,
 "def": 90,
@@ -19,8 +19,8 @@ base_stats = Dictionary[String, int]({
 "spd": 77,
 "spe": 128
 })
-abilities = Dictionary[String, ExtResource("1_wiat6")]({
-"0": ExtResource("2_u0ebl")
+abilities = Dictionary[String, ExtResource("1_wrdfd")]({
+"0": ExtResource("2_b5lvd")
 })
 weight_kg = 6.5
 height_m = 0.6
@@ -34,6 +34,76 @@ other_formes = PackedStringArray()
 required_items = PackedStringArray()
 required_move = "Relic Song"
 evos = PackedStringArray()
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acrobatics": PackedStringArray("9L26", "9M"),
+&"alluringvoice": PackedStringArray("9M"),
+&"batonpass": PackedStringArray("9M"),
+&"brickbreak": PackedStringArray("9M"),
+&"calmmind": PackedStringArray("9M"),
+&"charm": PackedStringArray("9M"),
+&"closecombat": PackedStringArray("9L78", "9M"),
+&"coaching": PackedStringArray("9M"),
+&"confusion": PackedStringArray("9L1"),
+&"dazzlinggleam": PackedStringArray("9M"),
+&"disarmingvoice": PackedStringArray("9M"),
+&"drainpunch": PackedStringArray("9M"),
+&"echoedvoice": PackedStringArray("9L36"),
+&"endure": PackedStringArray("9M"),
+&"energyball": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"faketears": PackedStringArray("9M"),
+&"firepunch": PackedStringArray("9M"),
+&"fling": PackedStringArray("9M"),
+&"focusblast": PackedStringArray("9M"),
+&"focuspunch": PackedStringArray("9M"),
+&"gigaimpact": PackedStringArray("9M"),
+&"grassknot": PackedStringArray("9M"),
+&"gravity": PackedStringArray("9M"),
+&"helpinghand": PackedStringArray("9M"),
+&"hyperbeam": PackedStringArray("9M"),
+&"hypervoice": PackedStringArray("9L64", "9M"),
+&"icepunch": PackedStringArray("9M"),
+&"knockoff": PackedStringArray("9M"),
+&"lightscreen": PackedStringArray("9M"),
+&"lowkick": PackedStringArray("9M"),
+&"lowsweep": PackedStringArray("9M"),
+&"metronome": PackedStringArray("9M"),
+&"perishsong": PackedStringArray("9L85"),
+&"playrough": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"psybeam": PackedStringArray("9L31", "9M"),
+&"psychic": PackedStringArray("9L57", "9M"),
+&"psychup": PackedStringArray("9M"),
+&"psyshock": PackedStringArray("9M"),
+&"quickattack": PackedStringArray("9L1"),
+&"raindance": PackedStringArray("9M"),
+&"relicsong": PackedStringArray("9L50"),
+&"rest": PackedStringArray("9M"),
+&"reversal": PackedStringArray("9M"),
+&"roleplay": PackedStringArray("9L71"),
+&"round": PackedStringArray("9L1"),
+&"shadowball": PackedStringArray("9M"),
+&"shadowclaw": PackedStringArray("9M"),
+&"sing": PackedStringArray("9L1"),
+&"skillswap": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"stoneedge": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"sunnyday": PackedStringArray("9M"),
+&"swift": PackedStringArray("9M"),
+&"swordsdance": PackedStringArray("9M"),
+&"teeterdance": PackedStringArray("9L21"),
+&"terablast": PackedStringArray("9M"),
+&"thunder": PackedStringArray("9M"),
+&"thunderbolt": PackedStringArray("9M"),
+&"thunderpunch": PackedStringArray("9M"),
+&"thunderwave": PackedStringArray("9M"),
+&"trick": PackedStringArray("9M"),
+&"trickroom": PackedStringArray("9M"),
+&"tripleaxel": PackedStringArray("9M"),
+&"uturn": PackedStringArray("9L43", "9M"),
+&"zenheadbutt": PackedStringArray("9M")
+})
 pending_callbacks = PackedStringArray()
 id = &"meloettapirouette"
 name = "Meloetta-Pirouette"
@@ -44,4 +114,4 @@ extra = {
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredMove", "battleOnly")
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "baseSpecies", "forme", "requiredMove", "battleOnly")

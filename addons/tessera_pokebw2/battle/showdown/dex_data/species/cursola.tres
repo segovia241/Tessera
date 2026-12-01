@@ -1,16 +1,16 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dy1m0dapixjyx"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_3ixm8"]
-[ext_resource type="Resource" uid="uid://babjq64h7j7po" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/weakarmor.tres" id="2_ctxy5"]
-[ext_resource type="Resource" uid="uid://dcnm2s0ak2mvp" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/perishbody.tres" id="3_u6awe"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_5bwm2"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_k018i"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_hbb1f"]
-[ext_resource type="Resource" uid="uid://c4sneim2i7yoj" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ghost.tres" id="7_o0kkn"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_q5tdd"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/weakarmor.tres" id="2_71gs4"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/perishbody.tres" id="3_eigm3"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_6emqr"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_rrsif"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_0b7hc"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ghost.tres" id="7_ed7qw"]
 
 [resource]
-script = ExtResource("5_k018i")
-types = Array[ExtResource("6_hbb1f")]([ExtResource("7_o0kkn")])
+script = ExtResource("5_rrsif")
+types = Array[ExtResource("6_0b7hc")]([ExtResource("7_ed7qw")])
 base_stats = Dictionary[String, int]({
 "atk": 95,
 "def": 50,
@@ -19,9 +19,9 @@ base_stats = Dictionary[String, int]({
 "spd": 130,
 "spe": 30
 })
-abilities = Dictionary[String, ExtResource("1_3ixm8")]({
-"0": ExtResource("2_ctxy5"),
-"H": ExtResource("3_u6awe")
+abilities = Dictionary[String, ExtResource("1_q5tdd")]({
+"0": ExtResource("2_71gs4"),
+"H": ExtResource("3_eigm3")
 })
 weight_kg = 0.4
 height_m = 1.0
@@ -60,7 +60,7 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"grudge": PackedStringArray("8L50"),
 &"hail": PackedStringArray("8M"),
 &"harden": PackedStringArray("8L1"),
-&"hex": PackedStringArray("8M", "8L25"),
+&"hex": PackedStringArray("8L25", "8M"),
 &"hydropump": PackedStringArray("8M"),
 &"hyperbeam": PackedStringArray("8M"),
 &"icebeam": PackedStringArray("8M"),
@@ -76,7 +76,7 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"perishsong": PackedStringArray("8L1"),
 &"pinmissile": PackedStringArray("8M"),
 &"poltergeist": PackedStringArray("8T"),
-&"powergem": PackedStringArray("8M", "8L40"),
+&"powergem": PackedStringArray("8L40", "8M"),
 &"protect": PackedStringArray("8M"),
 &"psychic": PackedStringArray("8M"),
 &"raindance": PackedStringArray("8M"),
@@ -117,4 +117,4 @@ key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
 "genderRatio": PackedStringArray("M", "F")
 }
-raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "prevo", "evoLevel")

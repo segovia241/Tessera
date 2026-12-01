@@ -1,16 +1,16 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://db15sbujuvqr8"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_11ed8"]
-[ext_resource type="Resource" uid="uid://c8ax5xprvhmgn" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/quarkdrive.tres" id="2_uot38"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_4krrs"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_pyvel"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_kjbcv"]
-[ext_resource type="Resource" uid="uid://cdx4kn38ce1xg" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/steel.tres" id="6_sxst2"]
-[ext_resource type="Resource" uid="uid://blh3yf0emesjs" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/psychic.tres" id="7_qws2x"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_j7d83"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/quarkdrive.tres" id="2_h0gcm"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_tfqee"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_xm8kx"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_bh387"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/steel.tres" id="6_3yb01"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/psychic.tres" id="7_2cau2"]
 
 [resource]
-script = ExtResource("4_pyvel")
-types = Array[ExtResource("5_kjbcv")]([ExtResource("6_sxst2"), ExtResource("7_qws2x")])
+script = ExtResource("4_xm8kx")
+types = Array[ExtResource("5_bh387")]([ExtResource("6_3yb01"), ExtResource("7_2cau2")])
 base_stats = Dictionary[String, int]({
 "atk": 72,
 "def": 100,
@@ -19,8 +19,8 @@ base_stats = Dictionary[String, int]({
 "spd": 108,
 "spe": 98
 })
-abilities = Dictionary[String, ExtResource("1_11ed8")]({
-"0": ExtResource("2_uot38")
+abilities = Dictionary[String, ExtResource("1_j7d83")]({
+"0": ExtResource("2_h0gcm")
 })
 weight_kg = 156.0
 height_m = 1.6
@@ -40,64 +40,48 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"calmmind": PackedStringArray("9M"),
 &"confusion": PackedStringArray("9L1"),
 &"doubleedge": PackedStringArray("9M"),
-&"electricterrain": PackedStringArray("9M", "9L1"),
+&"electricterrain": PackedStringArray("9L1", "9M"),
 &"endure": PackedStringArray("9M"),
 &"expandingforce": PackedStringArray("9M"),
 &"facade": PackedStringArray("9M"),
-&"flashcannon": PackedStringArray("9M", "9L42"),
+&"flashcannon": PackedStringArray("9L42", "9M"),
 &"focusblast": PackedStringArray("9M"),
-&"futuresight": PackedStringArray("9M", "9L63", "9S0"),
+&"futuresight": PackedStringArray("9L63", "9M"),
 &"gigaimpact": PackedStringArray("9M"),
 &"gravity": PackedStringArray("9M"),
 &"heavyslam": PackedStringArray("9M"),
-&"hyperbeam": PackedStringArray("9M", "9L91"),
-&"irondefense": PackedStringArray("9M", "9L21"),
+&"hyperbeam": PackedStringArray("9L91", "9M"),
+&"irondefense": PackedStringArray("9L21", "9M"),
 &"ironhead": PackedStringArray("9M"),
 &"leer": PackedStringArray("9L1"),
 &"metalburst": PackedStringArray("9L84"),
-&"metalclaw": PackedStringArray("9M", "9L1"),
+&"metalclaw": PackedStringArray("9L1", "9M"),
 &"metalsound": PackedStringArray("9M"),
 &"protect": PackedStringArray("9M"),
 &"psychic": PackedStringArray("9M"),
 &"psychicnoise": PackedStringArray("9M"),
 &"psychocut": PackedStringArray("9L35"),
-&"psyshock": PackedStringArray("9M", "9L28"),
+&"psyshock": PackedStringArray("9L28", "9M"),
 &"quickguard": PackedStringArray("9L77"),
 &"rest": PackedStringArray("9M"),
-&"sacredsword": PackedStringArray("9L49", "9S0"),
+&"sacredsword": PackedStringArray("9L49"),
 &"scaryface": PackedStringArray("9M"),
 &"slash": PackedStringArray("9L14"),
 &"sleeptalk": PackedStringArray("9M"),
-&"smartstrike": PackedStringArray("9M", "9L7"),
+&"smartstrike": PackedStringArray("9L7", "9M"),
 &"solarblade": PackedStringArray("9M"),
 &"steelbeam": PackedStringArray("9M"),
 &"storedpower": PackedStringArray("9M"),
 &"substitute": PackedStringArray("9M"),
 &"supercellslam": PackedStringArray("9M"),
 &"swordsdance": PackedStringArray("9M"),
-&"tachyoncutter": PackedStringArray("9L56", "9S0"),
+&"tachyoncutter": PackedStringArray("9L56"),
 &"takedown": PackedStringArray("9M"),
 &"terablast": PackedStringArray("9M"),
-&"voltswitch": PackedStringArray("9M", "9L70", "9S0"),
+&"voltswitch": PackedStringArray("9L70", "9M"),
 &"xscissor": PackedStringArray("9M"),
 &"zenheadbutt": PackedStringArray("9M")
 })
-learnset_data = {
-"eventData": [{
-"generation": 9.0,
-"ivs": {
-"atk": 20.0,
-"def": 20.0,
-"hp": 20.0,
-"spa": 20.0,
-"spd": 20.0,
-"spe": 20.0
-},
-"level": 75.0,
-"moves": ["voltswitch", "futuresight", "tachyoncutter", "sacredsword"]
-}],
-"eventOnly": true
-}
 pending_callbacks = PackedStringArray()
 id = &"ironcrown"
 name = "Iron Crown"

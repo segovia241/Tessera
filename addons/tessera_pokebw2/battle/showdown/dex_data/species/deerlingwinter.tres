@@ -1,12 +1,12 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://c8ot2wau1o86b"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_u1va6"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="2_ph3id"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="3_se0yj"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="4_np7ev"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_y2ibk"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="2_ddqr5"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="3_k68r0"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="4_63sfv"]
 
 [resource]
-script = ExtResource("3_se0yj")
+script = ExtResource("3_k68r0")
 color = "Brown"
 egg_groups = PackedStringArray()
 tags = PackedStringArray()
@@ -21,4 +21,4 @@ name = "Deerling-Winter"
 extra = {
 "isCosmeticForme": true
 }
-raw_keys = PackedStringArray("isCosmeticForme", "name", "baseSpecies", "forme", "color")
+raw_keys = PackedStringArray("name", "baseSpecies", "forme", "isCosmeticForme", "color")

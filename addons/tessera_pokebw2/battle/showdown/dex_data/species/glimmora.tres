@@ -1,17 +1,17 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dcch4pes7bijf"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_ja32t"]
-[ext_resource type="Resource" uid="uid://dp5b0150df0jh" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/toxicdebris.tres" id="2_nwu4v"]
-[ext_resource type="Resource" uid="uid://cyemscjnu106y" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/corrosion.tres" id="3_rhcus"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_mfoeu"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_otqsk"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_hhdjo"]
-[ext_resource type="Resource" uid="uid://qtfhbj888h38" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/rock.tres" id="7_dmitj"]
-[ext_resource type="Resource" uid="uid://djv7ix2q8hu25" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/poison.tres" id="8_rgq5l"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_ldtfj"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/toxicdebris.tres" id="2_rjnin"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/corrosion.tres" id="3_q8qcc"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_2xdn5"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_yfqed"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_4b51q"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/rock.tres" id="7_e6gd8"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/poison.tres" id="8_wbcs8"]
 
 [resource]
-script = ExtResource("5_otqsk")
-types = Array[ExtResource("6_hhdjo")]([ExtResource("7_dmitj"), ExtResource("8_rgq5l")])
+script = ExtResource("5_yfqed")
+types = Array[ExtResource("6_4b51q")]([ExtResource("7_e6gd8"), ExtResource("8_wbcs8")])
 base_stats = Dictionary[String, int]({
 "atk": 55,
 "def": 90,
@@ -20,9 +20,9 @@ base_stats = Dictionary[String, int]({
 "spd": 81,
 "spe": 86
 })
-abilities = Dictionary[String, ExtResource("1_ja32t")]({
-"0": ExtResource("2_nwu4v"),
-"H": ExtResource("3_rhcus")
+abilities = Dictionary[String, ExtResource("1_ldtfj")]({
+"0": ExtResource("2_rjnin"),
+"H": ExtResource("3_q8qcc")
 })
 weight_kg = 45.0
 height_m = 1.5
@@ -36,7 +36,7 @@ evos = PackedStringArray()
 evo_level = 35
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidarmor": PackedStringArray("9L44"),
-&"acidspray": PackedStringArray("9M", "9L7"),
+&"acidspray": PackedStringArray("9L7", "9M"),
 &"ancientpower": PackedStringArray("9L11"),
 &"confuseray": PackedStringArray("9M"),
 &"dazzlinggleam": PackedStringArray("9M"),
@@ -54,34 +54,34 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"meteorbeam": PackedStringArray("9M"),
 &"mortalspin": PackedStringArray("9L0"),
 &"mudshot": PackedStringArray("9M"),
-&"powergem": PackedStringArray("9M", "9L39"),
+&"powergem": PackedStringArray("9L39", "9M"),
 &"protect": PackedStringArray("9M"),
 &"raindance": PackedStringArray("9M"),
 &"reflect": PackedStringArray("9M"),
 &"rest": PackedStringArray("9M"),
 &"rockblast": PackedStringArray("9M"),
 &"rockpolish": PackedStringArray("9L15"),
-&"rockslide": PackedStringArray("9M", "9L33"),
+&"rockslide": PackedStringArray("9L33", "9M"),
 &"rockthrow": PackedStringArray("9L1"),
 &"rocktomb": PackedStringArray("9M"),
-&"sandstorm": PackedStringArray("9M", "9L26"),
+&"sandstorm": PackedStringArray("9L26", "9M"),
 &"sandtomb": PackedStringArray("9M"),
 &"selfdestruct": PackedStringArray("9L29"),
 &"sleeptalk": PackedStringArray("9M"),
 &"sludgebomb": PackedStringArray("9M"),
-&"sludgewave": PackedStringArray("9M", "9L50"),
-&"smackdown": PackedStringArray("9M", "9L1"),
+&"sludgewave": PackedStringArray("9L50", "9M"),
+&"smackdown": PackedStringArray("9L1", "9M"),
 &"solarbeam": PackedStringArray("9M"),
 &"spikes": PackedStringArray("9M"),
 &"spikyshield": PackedStringArray("9L1"),
-&"stealthrock": PackedStringArray("9M", "9L18"),
+&"stealthrock": PackedStringArray("9L18", "9M"),
 &"stoneedge": PackedStringArray("9M"),
 &"substitute": PackedStringArray("9M"),
 &"sunnyday": PackedStringArray("9M"),
 &"terablast": PackedStringArray("9M"),
 &"toxic": PackedStringArray("9M"),
-&"toxicspikes": PackedStringArray("9M", "9L1"),
-&"venoshock": PackedStringArray("9M", "9L22")
+&"toxicspikes": PackedStringArray("9L1", "9M"),
+&"venoshock": PackedStringArray("9L22", "9M")
 })
 pending_callbacks = PackedStringArray()
 id = &"glimmora"
@@ -94,4 +94,4 @@ key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "prevo", "evoLevel", "otherFormes", "formeOrder")

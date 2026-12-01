@@ -1,18 +1,18 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://c6ihouim4pvda"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_7mjhe"]
-[ext_resource type="Resource" uid="uid://3jqacluwin" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/scrappy.tres" id="2_h7wmv"]
-[ext_resource type="Resource" uid="uid://c8w55np1ym6fr" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/tangledfeet.tres" id="3_4l568"]
-[ext_resource type="Resource" uid="uid://cdle0vvgdydw1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/costar.tres" id="4_16nj3"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_fvwkn"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_50etf"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_dhogg"]
-[ext_resource type="Resource" uid="uid://3tdpi2kmhuid" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/flying.tres" id="8_q6s6e"]
-[ext_resource type="Resource" uid="uid://bi524mpaytgem" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fighting.tres" id="9_5tou0"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_byxu6"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/scrappy.tres" id="2_v2odb"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/tangledfeet.tres" id="3_k2xcx"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/costar.tres" id="4_cxuqm"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_qsdai"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_jlmwx"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_doywo"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/flying.tres" id="8_foybl"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fighting.tres" id="9_2a0hu"]
 
 [resource]
-script = ExtResource("6_50etf")
-types = Array[ExtResource("7_dhogg")]([ExtResource("8_q6s6e"), ExtResource("9_5tou0")])
+script = ExtResource("6_jlmwx")
+types = Array[ExtResource("7_doywo")]([ExtResource("8_foybl"), ExtResource("9_2a0hu")])
 base_stats = Dictionary[String, int]({
 "atk": 115,
 "def": 74,
@@ -21,10 +21,10 @@ base_stats = Dictionary[String, int]({
 "spd": 64,
 "spe": 90
 })
-abilities = Dictionary[String, ExtResource("1_7mjhe")]({
-"0": ExtResource("2_h7wmv"),
-"1": ExtResource("3_4l568"),
-"H": ExtResource("4_16nj3")
+abilities = Dictionary[String, ExtResource("1_byxu6")]({
+"0": ExtResource("2_v2odb"),
+"1": ExtResource("3_k2xcx"),
+"H": ExtResource("4_cxuqm")
 })
 weight_kg = 37.0
 height_m = 1.6
@@ -39,8 +39,8 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M"),
 &"agility": PackedStringArray("9M"),
 &"aircutter": PackedStringArray("9M"),
-&"airslash": PackedStringArray("9M", "9L35"),
-&"bravebird": PackedStringArray("9M", "9L54"),
+&"airslash": PackedStringArray("9L35", "9M"),
+&"bravebird": PackedStringArray("9L54", "9M"),
 &"bulkup": PackedStringArray("9M"),
 &"chillingwater": PackedStringArray("9M"),
 &"closecombat": PackedStringArray("9M"),
@@ -61,7 +61,7 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"hurricane": PackedStringArray("9M"),
 &"hyperbeam": PackedStringArray("9M"),
 &"liquidation": PackedStringArray("9M"),
-&"lowkick": PackedStringArray("9M", "9L18"),
+&"lowkick": PackedStringArray("9L18", "9M"),
 &"lowsweep": PackedStringArray("9M"),
 &"lunge": PackedStringArray("9M"),
 &"megakick": PackedStringArray("9L39"),
@@ -83,7 +83,7 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"taunt": PackedStringArray("9M"),
 &"terablast": PackedStringArray("9M"),
 &"thief": PackedStringArray("9M"),
-&"throatchop": PackedStringArray("9M", "9L48"),
+&"throatchop": PackedStringArray("9L48", "9M"),
 &"upperhand": PackedStringArray("9M"),
 &"uturn": PackedStringArray("9M"),
 &"waterpulse": PackedStringArray("9M"),

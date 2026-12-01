@@ -1,16 +1,16 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bl7jtc3ormas6"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_jlbcw"]
-[ext_resource type="Resource" uid="uid://b50a1hwp7scu2" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/regenerator.tres" id="2_iowfo"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_ygjy6"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_xfdfe"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_6htnd"]
-[ext_resource type="Resource" uid="uid://djv7ix2q8hu25" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/poison.tres" id="6_8od1t"]
-[ext_resource type="Resource" uid="uid://c7ivepvvs6sf7" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dragon.tres" id="7_hy2j4"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_64mx7"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/regenerator.tres" id="2_8ch03"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_v6vu5"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_xq3ki"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_n2vyh"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/poison.tres" id="6_kxc63"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dragon.tres" id="7_yr502"]
 
 [resource]
-script = ExtResource("4_xfdfe")
-types = Array[ExtResource("5_6htnd")]([ExtResource("6_8od1t"), ExtResource("7_hy2j4")])
+script = ExtResource("4_xq3ki")
+types = Array[ExtResource("5_n2vyh")]([ExtResource("6_kxc63"), ExtResource("7_yr502")])
 base_stats = Dictionary[String, int]({
 "atk": 85,
 "def": 105,
@@ -19,8 +19,8 @@ base_stats = Dictionary[String, int]({
 "spd": 163,
 "spe": 44
 })
-abilities = Dictionary[String, ExtResource("1_jlbcw")]({
-"0": ExtResource("2_iowfo")
+abilities = Dictionary[String, ExtResource("1_64mx7")]({
+"0": ExtResource("2_8ch03")
 })
 weight_kg = 100.3
 height_m = 2.1
@@ -41,4 +41,4 @@ gen = 9
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "gen")
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "baseSpecies", "forme", "requiredItem", "gen")

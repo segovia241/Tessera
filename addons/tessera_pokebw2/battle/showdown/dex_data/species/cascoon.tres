@@ -1,15 +1,15 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://d0ptsqj2kwbcu"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_8bsr5"]
-[ext_resource type="Resource" uid="uid://b6eph1win7esh" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/shedskin.tres" id="2_k1jyv"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_1o6ad"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_qadvh"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_x3tfv"]
-[ext_resource type="Resource" uid="uid://ql41jrc0kgi3" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/bug.tres" id="6_vtbi7"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_hp7d0"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/shedskin.tres" id="2_jtbry"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_gcxi2"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_6gvet"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_olrqw"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/bug.tres" id="6_7pidn"]
 
 [resource]
-script = ExtResource("4_qadvh")
-types = Array[ExtResource("5_x3tfv")]([ExtResource("6_vtbi7")])
+script = ExtResource("4_6gvet")
+types = Array[ExtResource("5_olrqw")]([ExtResource("6_7pidn")])
 base_stats = Dictionary[String, int]({
 "atk": 35,
 "def": 55,
@@ -18,11 +18,11 @@ base_stats = Dictionary[String, int]({
 "spd": 25,
 "spe": 15
 })
-abilities = Dictionary[String, ExtResource("1_8bsr5")]({
-"0": ExtResource("2_k1jyv")
+abilities = Dictionary[String, ExtResource("1_hp7d0")]({
+"0": ExtResource("2_jtbry")
 })
 weight_kg = 11.5
-height_m = 0.7
+height_m = 0.7000000000000001
 color = "Purple"
 egg_groups = PackedStringArray("Bug")
 tags = PackedStringArray()
@@ -32,25 +32,8 @@ prevo = "Wurmple"
 evos = PackedStringArray("Dustox")
 evo_level = 7
 learnset = Dictionary[StringName, PackedStringArray]({
-&"bugbite": PackedStringArray("7T", "6T", "5T", "4T"),
-&"electroweb": PackedStringArray("7T", "6T", "5T"),
-&"harden": PackedStringArray("7L1", "6L1", "5L1", "4L1", "3L1"),
-&"irondefense": PackedStringArray("7T", "6T", "5T", "4T"),
-&"stringshot": PackedStringArray("4T")
+&"harden": PackedStringArray("8L0", "8L1")
 })
-learnset_data = {
-"encounters": [{
-"generation": 3.0,
-"level": 5.0
-}, {
-"generation": 4.0,
-"level": 5.0
-}, {
-"generation": 6.0,
-"level": 2.0,
-"maxEggMoves": 1.0
-}]
-}
 pending_callbacks = PackedStringArray()
 id = &"cascoon"
 name = "Cascoon"
@@ -58,4 +41,4 @@ num = 268
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "evos", "prevo", "evoLevel")

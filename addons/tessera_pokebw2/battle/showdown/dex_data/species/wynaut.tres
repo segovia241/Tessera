@@ -1,16 +1,16 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://3hv1dkw6s5wt"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_cwdg5"]
-[ext_resource type="Resource" uid="uid://cao84674i1q2y" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/shadowtag.tres" id="2_txdkf"]
-[ext_resource type="Resource" uid="uid://chcp83cjay2ua" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/telepathy.tres" id="3_whaxl"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_jgpgo"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_j18ns"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_g0vcn"]
-[ext_resource type="Resource" uid="uid://blh3yf0emesjs" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/psychic.tres" id="7_m1pa3"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_ab1tp"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/shadowtag.tres" id="2_dp3ve"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/telepathy.tres" id="3_rduk0"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_kmu2a"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_xnoon"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_07gyd"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/psychic.tres" id="7_01u47"]
 
 [resource]
-script = ExtResource("5_j18ns")
-types = Array[ExtResource("6_g0vcn")]([ExtResource("7_m1pa3")])
+script = ExtResource("5_xnoon")
+types = Array[ExtResource("6_07gyd")]([ExtResource("7_01u47")])
 base_stats = Dictionary[String, int]({
 "atk": 23,
 "def": 48,
@@ -19,9 +19,9 @@ base_stats = Dictionary[String, int]({
 "spd": 48,
 "spe": 23
 })
-abilities = Dictionary[String, ExtResource("1_cwdg5")]({
-"0": ExtResource("2_txdkf"),
-"H": ExtResource("3_whaxl")
+abilities = Dictionary[String, ExtResource("1_ab1tp")]({
+"0": ExtResource("2_dp3ve"),
+"H": ExtResource("3_rduk0")
 })
 weight_kg = 14.0
 height_m = 0.6
@@ -32,26 +32,15 @@ other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Wobbuffet")
 learnset = Dictionary[StringName, PackedStringArray]({
-&"amnesia": PackedStringArray("8M", "8L1"),
-&"charm": PackedStringArray("8M", "8L1", "7L1", "6L1", "5L1", "4L1", "3L1", "3S0"),
-&"counter": PackedStringArray("8L1", "7L15", "6L15", "5L15", "4L15", "3L15"),
-&"destinybond": PackedStringArray("8L1", "7L15", "6L15", "5L15", "4L15", "3L15"),
-&"encore": PackedStringArray("8M", "8L1", "7L1", "6L1", "5L1", "4L1", "3L1", "3S0"),
-&"mirrorcoat": PackedStringArray("8L1", "7L15", "6L15", "5L15", "4L15", "3L15"),
-&"safeguard": PackedStringArray("8M", "8L1", "7M", "7L15", "6M", "6L15", "5L15", "4L15", "3L15"),
-&"splash": PackedStringArray("8L1", "7L1", "6L1", "5L1", "4L1", "3L1", "3S0"),
-&"tickle": PackedStringArray("3S0")
+&"amnesia": PackedStringArray("8L1", "8M"),
+&"charm": PackedStringArray("8L1", "8M"),
+&"counter": PackedStringArray("8L1"),
+&"destinybond": PackedStringArray("8L1"),
+&"encore": PackedStringArray("8L1", "8M"),
+&"mirrorcoat": PackedStringArray("8L1"),
+&"safeguard": PackedStringArray("8L1", "8M"),
+&"splash": PackedStringArray("8L1")
 })
-learnset_data = {
-"eventData": [{
-"emeraldEventEgg": true,
-"generation": 3.0,
-"level": 5.0,
-"moves": ["splash", "charm", "encore", "tickle"],
-"pokeball": "pokeball",
-"shiny": 1.0
-}]
-}
 pending_callbacks = PackedStringArray()
 id = &"wynaut"
 name = "Wynaut"
@@ -63,4 +52,4 @@ key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups", "canHatch")
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "evos", "canHatch")

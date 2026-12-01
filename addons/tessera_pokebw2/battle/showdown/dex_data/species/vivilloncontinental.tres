@@ -1,12 +1,12 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://d1u3p5l6itiey"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_rnaxv"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="2_tu5gn"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="3_vn02p"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="4_rsk6x"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_7fpeb"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="2_rbuxy"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="3_wth8q"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="4_4etaq"]
 
 [resource]
-script = ExtResource("3_vn02p")
+script = ExtResource("3_wth8q")
 color = "Yellow"
 egg_groups = PackedStringArray()
 tags = PackedStringArray()
@@ -21,4 +21,4 @@ name = "Vivillon-Continental"
 extra = {
 "isCosmeticForme": true
 }
-raw_keys = PackedStringArray("isCosmeticForme", "name", "baseSpecies", "forme", "color")
+raw_keys = PackedStringArray("name", "baseSpecies", "forme", "isCosmeticForme", "color")

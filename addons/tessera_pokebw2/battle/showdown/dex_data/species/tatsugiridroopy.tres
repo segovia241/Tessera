@@ -1,17 +1,17 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://xqkj5yy1ljpb"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_w1cv4"]
-[ext_resource type="Resource" uid="uid://bugoahpwinoy8" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/commander.tres" id="2_hdjdn"]
-[ext_resource type="Resource" uid="uid://c6bjkmjkuqsle" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/stormdrain.tres" id="3_yruo0"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_7upls"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_xujn4"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_5pg2t"]
-[ext_resource type="Resource" uid="uid://c7ivepvvs6sf7" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dragon.tres" id="7_w58qa"]
-[ext_resource type="Resource" uid="uid://c2p8kox43ps4h" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/water.tres" id="8_yp3p6"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_tjk15"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/commander.tres" id="2_rii2k"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/stormdrain.tres" id="3_522xm"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_0rkuq"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_46ngm"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_0n7w3"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/dragon.tres" id="7_l2o8f"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/water.tres" id="8_1i512"]
 
 [resource]
-script = ExtResource("5_xujn4")
-types = Array[ExtResource("6_5pg2t")]([ExtResource("7_w58qa"), ExtResource("8_yp3p6")])
+script = ExtResource("5_46ngm")
+types = Array[ExtResource("6_0n7w3")]([ExtResource("7_l2o8f"), ExtResource("8_1i512")])
 base_stats = Dictionary[String, int]({
 "atk": 50,
 "def": 60,
@@ -20,9 +20,9 @@ base_stats = Dictionary[String, int]({
 "spd": 95,
 "spe": 82
 })
-abilities = Dictionary[String, ExtResource("1_w1cv4")]({
-"0": ExtResource("2_hdjdn"),
-"H": ExtResource("3_yruo0")
+abilities = Dictionary[String, ExtResource("1_tjk15")]({
+"0": ExtResource("2_rii2k"),
+"H": ExtResource("3_522xm")
 })
 weight_kg = 8.0
 height_m = 0.3
@@ -34,6 +34,44 @@ forme = "Droopy"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+learnset = Dictionary[StringName, PackedStringArray]({
+&"batonpass": PackedStringArray("9M", "9E"),
+&"chillingwater": PackedStringArray("9M"),
+&"counter": PackedStringArray("9E"),
+&"dracometeor": PackedStringArray("9M"),
+&"dragoncheer": PackedStringArray("9M"),
+&"dragondance": PackedStringArray("9M"),
+&"dragonpulse": PackedStringArray("9L52", "9M"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"gigaimpact": PackedStringArray("9M"),
+&"harden": PackedStringArray("9L6"),
+&"helpinghand": PackedStringArray("9L12", "9M"),
+&"hydropump": PackedStringArray("9M"),
+&"hyperbeam": PackedStringArray("9M"),
+&"icywind": PackedStringArray("9M"),
+&"lunge": PackedStringArray("9M"),
+&"memento": PackedStringArray("9L34"),
+&"mirrorcoat": PackedStringArray("9L47"),
+&"muddywater": PackedStringArray("9L39", "9M"),
+&"nastyplot": PackedStringArray("9L43", "9M"),
+&"outrage": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"raindance": PackedStringArray("9M"),
+&"rapidspin": PackedStringArray("9E"),
+&"rest": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"soak": PackedStringArray("9L23"),
+&"splash": PackedStringArray("9L1"),
+&"substitute": PackedStringArray("9M"),
+&"surf": PackedStringArray("9M"),
+&"takedown": PackedStringArray("9M"),
+&"taunt": PackedStringArray("9L28", "9M"),
+&"terablast": PackedStringArray("9M"),
+&"watergun": PackedStringArray("9L1"),
+&"waterpulse": PackedStringArray("9L17", "9M"),
+&"whirlpool": PackedStringArray("9M")
+})
 pending_callbacks = PackedStringArray()
 id = &"tatsugiridroopy"
 name = "Tatsugiri-Droopy"
@@ -42,4 +80,4 @@ key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "baseSpecies", "forme")

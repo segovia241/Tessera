@@ -1,15 +1,15 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://ynbn6rmn7jd5"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_2kwte"]
-[ext_resource type="Resource" uid="uid://djehrs8t5lspw" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/multitype.tres" id="2_dpqpt"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_mdyf1"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_juvv4"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_rw8up"]
-[ext_resource type="Resource" uid="uid://dhsnxtccnfi7j" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/electric.tres" id="6_fs3w6"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_yujce"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/multitype.tres" id="2_aperg"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_0cpqn"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_4163g"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_8xjuh"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/electric.tres" id="6_6th3o"]
 
 [resource]
-script = ExtResource("4_juvv4")
-types = Array[ExtResource("5_rw8up")]([ExtResource("6_fs3w6")])
+script = ExtResource("4_4163g")
+types = Array[ExtResource("5_8xjuh")]([ExtResource("6_6th3o")])
 base_stats = Dictionary[String, int]({
 "atk": 120,
 "def": 120,
@@ -18,8 +18,8 @@ base_stats = Dictionary[String, int]({
 "spd": 120,
 "spe": 120
 })
-abilities = Dictionary[String, ExtResource("1_2kwte")]({
-"0": ExtResource("2_dpqpt")
+abilities = Dictionary[String, ExtResource("1_yujce")]({
+"0": ExtResource("2_aperg")
 })
 weight_kg = 320.0
 height_m = 3.2
@@ -33,9 +33,6 @@ other_formes = PackedStringArray()
 changes_from = "Arceus"
 required_items = PackedStringArray("Zap Plate", "Electrium Z")
 evos = PackedStringArray()
-learnset_data = {
-"eventOnly": true
-}
 pending_callbacks = PackedStringArray()
 id = &"arceuselectric"
 name = "Arceus-Electric"
@@ -43,4 +40,4 @@ num = 493
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItems", "changesFrom")
+raw_keys = PackedStringArray("name", "baseSpecies", "forme", "num", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom", "requiredItems")

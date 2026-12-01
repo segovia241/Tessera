@@ -1,16 +1,16 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bot2vsjfedlaw"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_eaxsa"]
-[ext_resource type="Resource" uid="uid://bqe4o7qq0kjis" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/wimpout.tres" id="2_q2t3j"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_gb3gf"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_wv5id"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_w10ou"]
-[ext_resource type="Resource" uid="uid://ql41jrc0kgi3" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/bug.tres" id="6_snlia"]
-[ext_resource type="Resource" uid="uid://c2p8kox43ps4h" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/water.tres" id="7_llqns"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_vw3jf"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/wimpout.tres" id="2_c1oeu"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_spcmu"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_86ah4"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_f5vuv"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/bug.tres" id="6_etdit"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/water.tres" id="7_y15wq"]
 
 [resource]
-script = ExtResource("4_wv5id")
-types = Array[ExtResource("5_w10ou")]([ExtResource("6_snlia"), ExtResource("7_llqns")])
+script = ExtResource("4_86ah4")
+types = Array[ExtResource("5_f5vuv")]([ExtResource("6_etdit"), ExtResource("7_y15wq")])
 base_stats = Dictionary[String, int]({
 "atk": 35,
 "def": 40,
@@ -19,8 +19,8 @@ base_stats = Dictionary[String, int]({
 "spd": 30,
 "spe": 80
 })
-abilities = Dictionary[String, ExtResource("1_eaxsa")]({
-"0": ExtResource("2_q2t3j")
+abilities = Dictionary[String, ExtResource("1_vw3jf")]({
+"0": ExtResource("2_c1oeu")
 })
 weight_kg = 12.0
 height_m = 0.5
@@ -31,44 +31,37 @@ other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Golisopod")
 learnset = Dictionary[StringName, PackedStringArray]({
-&"aquajet": PackedStringArray("8E", "7E"),
+&"aquajet": PackedStringArray("8E"),
 &"assurance": PackedStringArray("8M"),
-&"attract": PackedStringArray("8M", "7M"),
+&"attract": PackedStringArray("8M"),
 &"bugbuzz": PackedStringArray("8M"),
-&"confide": PackedStringArray("7M"),
 &"defensecurl": PackedStringArray("8L1"),
-&"doubleteam": PackedStringArray("7M"),
 &"endure": PackedStringArray("8M"),
-&"facade": PackedStringArray("8M", "7M"),
-&"frustration": PackedStringArray("7M"),
-&"hail": PackedStringArray("8M", "7M"),
-&"harden": PackedStringArray("8E", "7E"),
-&"hiddenpower": PackedStringArray("7M"),
-&"leechlife": PackedStringArray("8M", "7M"),
-&"metalclaw": PackedStringArray("8E", "7E"),
+&"facade": PackedStringArray("8M"),
+&"hail": PackedStringArray("8M"),
+&"harden": PackedStringArray("8E"),
+&"leechlife": PackedStringArray("8M"),
+&"metalclaw": PackedStringArray("8E"),
 &"mudshot": PackedStringArray("8M"),
-&"protect": PackedStringArray("8M", "7M"),
-&"raindance": PackedStringArray("8M", "7M"),
-&"rest": PackedStringArray("8M", "7M"),
-&"return": PackedStringArray("7M"),
+&"protect": PackedStringArray("8M"),
+&"raindance": PackedStringArray("8M"),
+&"rest": PackedStringArray("8M"),
 &"rollout": PackedStringArray("8E"),
-&"round": PackedStringArray("8M", "7M"),
-&"sandattack": PackedStringArray("8L1", "7L1"),
-&"scald": PackedStringArray("8M", "7M"),
+&"round": PackedStringArray("8M"),
+&"sandattack": PackedStringArray("8L1"),
+&"scald": PackedStringArray("8M"),
 &"screech": PackedStringArray("8M"),
 &"skittersmack": PackedStringArray("8T"),
-&"sleeptalk": PackedStringArray("8M", "7M"),
-&"snore": PackedStringArray("8M", "7T"),
-&"spikes": PackedStringArray("8M", "7E"),
-&"strugglebug": PackedStringArray("8L1", "7L1"),
-&"substitute": PackedStringArray("8M", "7M"),
-&"surf": PackedStringArray("8M", "7M"),
-&"swagger": PackedStringArray("7M"),
+&"sleeptalk": PackedStringArray("8M"),
+&"snore": PackedStringArray("8M"),
+&"spikes": PackedStringArray("8M"),
+&"strugglebug": PackedStringArray("8L1"),
+&"substitute": PackedStringArray("8M"),
+&"surf": PackedStringArray("8M"),
 &"swift": PackedStringArray("8M"),
-&"taunt": PackedStringArray("8M", "7M"),
-&"toxic": PackedStringArray("7M"),
-&"waterfall": PackedStringArray("8M", "7M"),
-&"wideguard": PackedStringArray("8E", "7E")
+&"taunt": PackedStringArray("8M"),
+&"waterfall": PackedStringArray("8M"),
+&"wideguard": PackedStringArray("8E")
 })
 pending_callbacks = PackedStringArray()
 id = &"wimpod"
@@ -77,4 +70,4 @@ num = 767
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "evos")

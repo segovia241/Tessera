@@ -1,16 +1,16 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://b78yi8w1jknuf"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_4qqbl"]
-[ext_resource type="Resource" uid="uid://dgohqg8xkopjh" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/insomnia.tres" id="2_0o3bs"]
-[ext_resource type="Resource" uid="uid://bbhtkbr1f8usj" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/stakeout.tres" id="3_bbgrp"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_w35ej"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_60h1i"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_rlgeg"]
-[ext_resource type="Resource" uid="uid://ql41jrc0kgi3" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/bug.tres" id="7_m3b20"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_wfeki"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/insomnia.tres" id="2_mty6h"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/stakeout.tres" id="3_ca8do"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_emdpi"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_6w7k3"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_h3inn"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/bug.tres" id="7_e1m48"]
 
 [resource]
-script = ExtResource("5_60h1i")
-types = Array[ExtResource("6_rlgeg")]([ExtResource("7_m3b20")])
+script = ExtResource("5_6w7k3")
+types = Array[ExtResource("6_h3inn")]([ExtResource("7_e1m48")])
 base_stats = Dictionary[String, int]({
 "atk": 79,
 "def": 92,
@@ -19,9 +19,9 @@ base_stats = Dictionary[String, int]({
 "spd": 86,
 "spe": 35
 })
-abilities = Dictionary[String, ExtResource("1_4qqbl")]({
-"0": ExtResource("2_0o3bs"),
-"H": ExtResource("3_bbgrp")
+abilities = Dictionary[String, ExtResource("1_wfeki")]({
+"0": ExtResource("2_mty6h"),
+"H": ExtResource("3_ca8do")
 })
 weight_kg = 16.5
 height_m = 1.0
@@ -39,7 +39,7 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"block": PackedStringArray("9L19"),
 &"bodyslam": PackedStringArray("9M"),
 &"brickbreak": PackedStringArray("9M"),
-&"bugbite": PackedStringArray("9M", "9L14"),
+&"bugbite": PackedStringArray("9L14", "9M"),
 &"bugbuzz": PackedStringArray("9M"),
 &"bulletseed": PackedStringArray("9M"),
 &"circlethrow": PackedStringArray("9L41"),
@@ -70,12 +70,12 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"scaryface": PackedStringArray("9M"),
 &"shadowclaw": PackedStringArray("9M"),
 &"silktrap": PackedStringArray("9L0"),
-&"skittersmack": PackedStringArray("9M", "9L49"),
+&"skittersmack": PackedStringArray("9L49", "9M"),
 &"sleeptalk": PackedStringArray("9M"),
 &"spikes": PackedStringArray("9M"),
 &"stickyweb": PackedStringArray("9L33"),
 &"stringshot": PackedStringArray("9L1"),
-&"strugglebug": PackedStringArray("9M", "9L5"),
+&"strugglebug": PackedStringArray("9L5", "9M"),
 &"substitute": PackedStringArray("9M"),
 &"sunnyday": PackedStringArray("9M"),
 &"tackle": PackedStringArray("9L1"),
@@ -83,7 +83,7 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"taunt": PackedStringArray("9M"),
 &"terablast": PackedStringArray("9M"),
 &"thief": PackedStringArray("9M"),
-&"throatchop": PackedStringArray("9M", "9L45"),
+&"throatchop": PackedStringArray("9L45", "9M"),
 &"toxicspikes": PackedStringArray("9M"),
 &"trailblaze": PackedStringArray("9M"),
 &"upperhand": PackedStringArray("9M"),
@@ -98,4 +98,4 @@ key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "prevo", "evoLevel")

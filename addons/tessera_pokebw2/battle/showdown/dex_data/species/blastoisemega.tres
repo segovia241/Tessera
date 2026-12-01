@@ -1,15 +1,15 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dprf2cp48yyhy"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_aqtvk"]
-[ext_resource type="Resource" uid="uid://d2r25b2dj44v8" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/megalauncher.tres" id="2_m8p0b"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_mpdrm"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_cer3b"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_ahkp6"]
-[ext_resource type="Resource" uid="uid://c2p8kox43ps4h" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/water.tres" id="6_bu2sk"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_8532n"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/megalauncher.tres" id="2_gum5f"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_r7kxl"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_bb8os"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_68mj6"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/water.tres" id="6_fd6ox"]
 
 [resource]
-script = ExtResource("4_cer3b")
-types = Array[ExtResource("5_ahkp6")]([ExtResource("6_bu2sk")])
+script = ExtResource("4_bb8os")
+types = Array[ExtResource("5_68mj6")]([ExtResource("6_fd6ox")])
 base_stats = Dictionary[String, int]({
 "atk": 103,
 "def": 120,
@@ -18,10 +18,10 @@ base_stats = Dictionary[String, int]({
 "spd": 115,
 "spe": 78
 })
-abilities = Dictionary[String, ExtResource("1_aqtvk")]({
-"0": ExtResource("2_m8p0b")
+abilities = Dictionary[String, ExtResource("1_8532n")]({
+"0": ExtResource("2_gum5f")
 })
-weight_kg = 101.1
+weight_kg = 101.10000000000001
 height_m = 1.6
 color = "Blue"
 gender_ratio = Dictionary[String, float]({
@@ -36,6 +36,69 @@ other_formes = PackedStringArray()
 required_item = "Blastoisinite"
 required_items = PackedStringArray()
 evos = PackedStringArray()
+learnset = Dictionary[StringName, PackedStringArray]({
+&"aquatail": PackedStringArray("7L33", "7T"),
+&"attract": PackedStringArray("7M"),
+&"bite": PackedStringArray("7L17"),
+&"blizzard": PackedStringArray("7M"),
+&"brickbreak": PackedStringArray("7M"),
+&"bubble": PackedStringArray("7L13"),
+&"bulldoze": PackedStringArray("7M"),
+&"confide": PackedStringArray("7M"),
+&"darkpulse": PackedStringArray("7M"),
+&"doubleteam": PackedStringArray("7M"),
+&"dragonpulse": PackedStringArray("7T"),
+&"dragontail": PackedStringArray("7M"),
+&"earthquake": PackedStringArray("7M"),
+&"facade": PackedStringArray("7M"),
+&"flashcannon": PackedStringArray("7L1", "7M"),
+&"fling": PackedStringArray("7M"),
+&"focusblast": PackedStringArray("7M"),
+&"focuspunch": PackedStringArray("7T"),
+&"frustration": PackedStringArray("7M"),
+&"gigaimpact": PackedStringArray("7M"),
+&"gyroball": PackedStringArray("7M"),
+&"hail": PackedStringArray("7M"),
+&"hiddenpower": PackedStringArray("7M"),
+&"hydrocannon": PackedStringArray("7T"),
+&"hydropump": PackedStringArray("7L60"),
+&"hyperbeam": PackedStringArray("7M"),
+&"icebeam": PackedStringArray("7M"),
+&"icepunch": PackedStringArray("7T"),
+&"icywind": PackedStringArray("7T"),
+&"irondefense": PackedStringArray("7L47", "7T"),
+&"irontail": PackedStringArray("7T"),
+&"liquidation": PackedStringArray("7T"),
+&"outrage": PackedStringArray("7T"),
+&"protect": PackedStringArray("7L25", "7M"),
+&"raindance": PackedStringArray("7L54", "7M"),
+&"rapidspin": PackedStringArray("7L21"),
+&"rest": PackedStringArray("7M"),
+&"return": PackedStringArray("7M"),
+&"roar": PackedStringArray("7M"),
+&"rockslide": PackedStringArray("7M"),
+&"rocktomb": PackedStringArray("7M"),
+&"round": PackedStringArray("7M"),
+&"scald": PackedStringArray("7M"),
+&"signalbeam": PackedStringArray("7T"),
+&"skullbash": PackedStringArray("7L40"),
+&"sleeptalk": PackedStringArray("7M"),
+&"smackdown": PackedStringArray("7M"),
+&"snore": PackedStringArray("7T"),
+&"substitute": PackedStringArray("7M"),
+&"surf": PackedStringArray("7M"),
+&"swagger": PackedStringArray("7M"),
+&"tackle": PackedStringArray("7L1"),
+&"tailwhip": PackedStringArray("7L1", "7L4"),
+&"toxic": PackedStringArray("7M"),
+&"waterfall": PackedStringArray("7M"),
+&"watergun": PackedStringArray("7L1", "7L7"),
+&"waterpledge": PackedStringArray("7T"),
+&"waterpulse": PackedStringArray("7L29", "7T"),
+&"withdraw": PackedStringArray("7L1", "7L10"),
+&"workup": PackedStringArray("7M"),
+&"zenheadbutt": PackedStringArray("7T")
+})
 pending_callbacks = PackedStringArray()
 id = &"blastoisemega"
 name = "Blastoise-Mega"
@@ -44,4 +107,4 @@ key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
 "genderRatio": PackedStringArray("M", "F")
 }
-raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "baseSpecies", "forme", "requiredItem")

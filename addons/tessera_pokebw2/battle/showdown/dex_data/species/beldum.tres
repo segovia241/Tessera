@@ -1,17 +1,17 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://d3iaswalpadot"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_e0sr5"]
-[ext_resource type="Resource" uid="uid://846ysm6l43mj" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/clearbody.tres" id="2_27jim"]
-[ext_resource type="Resource" uid="uid://l47x3c8u1wh6" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/lightmetal.tres" id="3_aekwl"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_hc6s3"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_o61gc"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_1xciu"]
-[ext_resource type="Resource" uid="uid://cdx4kn38ce1xg" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/steel.tres" id="7_4581p"]
-[ext_resource type="Resource" uid="uid://blh3yf0emesjs" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/psychic.tres" id="8_krg5y"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_cgr3f"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/clearbody.tres" id="2_mbhig"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/lightmetal.tres" id="3_81txu"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_b8aeb"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_mdche"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_xrkxs"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/steel.tres" id="7_2rgwx"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/psychic.tres" id="8_bdppq"]
 
 [resource]
-script = ExtResource("5_o61gc")
-types = Array[ExtResource("6_1xciu")]([ExtResource("7_4581p"), ExtResource("8_krg5y")])
+script = ExtResource("5_mdche")
+types = Array[ExtResource("6_xrkxs")]([ExtResource("7_2rgwx"), ExtResource("8_bdppq")])
 base_stats = Dictionary[String, int]({
 "atk": 55,
 "def": 80,
@@ -20,9 +20,9 @@ base_stats = Dictionary[String, int]({
 "spd": 60,
 "spe": 30
 })
-abilities = Dictionary[String, ExtResource("1_e0sr5")]({
-"0": ExtResource("2_27jim"),
-"H": ExtResource("3_aekwl")
+abilities = Dictionary[String, ExtResource("1_cgr3f")]({
+"0": ExtResource("2_mbhig"),
+"H": ExtResource("3_81txu")
 })
 weight_kg = 95.2
 height_m = 0.6
@@ -34,25 +34,14 @@ other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Metang")
 learnset = Dictionary[StringName, PackedStringArray]({
-&"headbutt": PackedStringArray("4T"),
-&"holdback": PackedStringArray("6S0"),
-&"irondefense": PackedStringArray("9M", "8M", "7T", "6T", "6S0", "5T", "4T"),
-&"ironhead": PackedStringArray("9M", "8M", "7T", "6T", "6S0", "5T", "5D", "4T"),
-&"steelbeam": PackedStringArray("9M", "8T"),
-&"tackle": PackedStringArray("9L1", "8L1"),
-&"takedown": PackedStringArray("9M", "7L1", "6L1", "5L1", "5D", "4L1", "3L1"),
+&"irondefense": PackedStringArray("9M"),
+&"ironhead": PackedStringArray("9M"),
+&"steelbeam": PackedStringArray("9M"),
+&"tackle": PackedStringArray("9L1"),
+&"takedown": PackedStringArray("9M"),
 &"terablast": PackedStringArray("9M"),
-&"zenheadbutt": PackedStringArray("9M", "8M", "7T", "6T", "6S0", "5T", "5D", "4T")
+&"zenheadbutt": PackedStringArray("9M")
 })
-learnset_data = {
-"eventData": [{
-"generation": 6.0,
-"level": 5.0,
-"moves": ["holdback", "ironhead", "zenheadbutt", "irondefense"],
-"pokeball": "cherishball",
-"shiny": true
-}]
-}
 pending_callbacks = PackedStringArray()
 id = &"beldum"
 name = "Beldum"
@@ -61,4 +50,4 @@ key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "evos")

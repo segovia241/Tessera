@@ -1,18 +1,18 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://c3hi6rclybjgs"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_7rcfv"]
-[ext_resource type="Resource" uid="uid://di6dvyespderu" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/unburden.tres" id="2_6cx7b"]
-[ext_resource type="Resource" uid="uid://dm5birktwrf10" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/poisontouch.tres" id="3_66280"]
-[ext_resource type="Resource" uid="uid://dds5vbls1dyje" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/prankster.tres" id="4_oegwi"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_w80si"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_av5ye"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_tt1rn"]
-[ext_resource type="Resource" uid="uid://djv7ix2q8hu25" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/poison.tres" id="8_a7uhh"]
-[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="9_67j0r"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_ufdw8"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/unburden.tres" id="2_rdqva"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/poisontouch.tres" id="3_4efa7"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/prankster.tres" id="4_yokaq"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_xmbx0"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_jg53o"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_krhkr"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/poison.tres" id="8_x217x"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="9_fkp3d"]
 
 [resource]
-script = ExtResource("6_av5ye")
-types = Array[ExtResource("7_tt1rn")]([ExtResource("8_a7uhh"), ExtResource("9_67j0r")])
+script = ExtResource("6_jg53o")
+types = Array[ExtResource("7_krhkr")]([ExtResource("8_x217x"), ExtResource("9_fkp3d")])
 base_stats = Dictionary[String, int]({
 "atk": 95,
 "def": 65,
@@ -21,13 +21,13 @@ base_stats = Dictionary[String, int]({
 "spd": 72,
 "spe": 110
 })
-abilities = Dictionary[String, ExtResource("1_7rcfv")]({
-"0": ExtResource("2_6cx7b"),
-"1": ExtResource("3_66280"),
-"H": ExtResource("4_oegwi")
+abilities = Dictionary[String, ExtResource("1_ufdw8")]({
+"0": ExtResource("2_rdqva"),
+"1": ExtResource("3_4efa7"),
+"H": ExtResource("4_yokaq")
 })
 weight_kg = 27.2
-height_m = 0.7
+height_m = 0.7000000000000001
 color = "Gray"
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
@@ -37,7 +37,7 @@ prevo = "Shroodle"
 evos = PackedStringArray()
 evo_level = 28
 learnset = Dictionary[StringName, PackedStringArray]({
-&"acidspray": PackedStringArray("9M", "9L5"),
+&"acidspray": PackedStringArray("9L5", "9M"),
 &"acrobatics": PackedStringArray("9M"),
 &"batonpass": PackedStringArray("9M"),
 &"dig": PackedStringArray("9M"),
@@ -52,9 +52,9 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"foulplay": PackedStringArray("9M"),
 &"furyswipes": PackedStringArray("9L8"),
 &"gigaimpact": PackedStringArray("9M"),
-&"gunkshot": PackedStringArray("9M", "9L51"),
+&"gunkshot": PackedStringArray("9L51", "9M"),
 &"helpinghand": PackedStringArray("9M"),
-&"knockoff": PackedStringArray("9M", "9L45"),
+&"knockoff": PackedStringArray("9L45", "9M"),
 &"leer": PackedStringArray("9L1"),
 &"lowkick": PackedStringArray("9M"),
 &"lowsweep": PackedStringArray("9M"),
@@ -63,7 +63,7 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"mudslap": PackedStringArray("9M"),
 &"nastyplot": PackedStringArray("9M"),
 &"poisonfang": PackedStringArray("9L14"),
-&"poisonjab": PackedStringArray("9M", "9L33"),
+&"poisonjab": PackedStringArray("9L33", "9M"),
 &"poisontail": PackedStringArray("9M"),
 &"pounce": PackedStringArray("9M"),
 &"protect": PackedStringArray("9M"),
@@ -78,19 +78,19 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"sleeptalk": PackedStringArray("9M"),
 &"sludgebomb": PackedStringArray("9M"),
 &"sludgewave": PackedStringArray("9M"),
-&"substitute": PackedStringArray("9M", "9L40"),
+&"substitute": PackedStringArray("9L40", "9M"),
 &"sunnyday": PackedStringArray("9M"),
 &"superfang": PackedStringArray("9M"),
 &"switcheroo": PackedStringArray("9L11"),
 &"swordsdance": PackedStringArray("9M"),
 &"takedown": PackedStringArray("9M"),
-&"taunt": PackedStringArray("9M", "9L37"),
+&"taunt": PackedStringArray("9L37", "9M"),
 &"terablast": PackedStringArray("9M"),
 &"thief": PackedStringArray("9M"),
 &"throatchop": PackedStringArray("9M"),
 &"toxic": PackedStringArray("9M"),
 &"trailblaze": PackedStringArray("9M"),
-&"uturn": PackedStringArray("9M", "9L25"),
+&"uturn": PackedStringArray("9L25", "9M"),
 &"venoshock": PackedStringArray("9M"),
 &"xscissor": PackedStringArray("9M")
 })
@@ -102,4 +102,4 @@ key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "prevo", "evoLevel")

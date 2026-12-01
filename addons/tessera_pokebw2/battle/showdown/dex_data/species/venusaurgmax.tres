@@ -1,17 +1,17 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://b2of3mt5wt1l4"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_7h2xd"]
-[ext_resource type="Resource" uid="uid://6hfiy71cm75m" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/overgrow.tres" id="2_sbx73"]
-[ext_resource type="Resource" uid="uid://dgvu7mm1e1fh4" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/chlorophyll.tres" id="3_f0a7b"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_7limv"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_ym6iq"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_aitp7"]
-[ext_resource type="Resource" uid="uid://bducu4sfhe4ni" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/grass.tres" id="7_7ybeo"]
-[ext_resource type="Resource" uid="uid://djv7ix2q8hu25" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/poison.tres" id="8_sa8l3"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_gw0h7"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/overgrow.tres" id="2_sa4km"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/chlorophyll.tres" id="3_niw58"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_02vqn"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_xx5ek"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_ea4jm"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/grass.tres" id="7_kjmlo"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/poison.tres" id="8_br8bm"]
 
 [resource]
-script = ExtResource("5_ym6iq")
-types = Array[ExtResource("6_aitp7")]([ExtResource("7_7ybeo"), ExtResource("8_sa8l3")])
+script = ExtResource("5_xx5ek")
+types = Array[ExtResource("6_ea4jm")]([ExtResource("7_kjmlo"), ExtResource("8_br8bm")])
 base_stats = Dictionary[String, int]({
 "atk": 82,
 "def": 83,
@@ -20,9 +20,9 @@ base_stats = Dictionary[String, int]({
 "spd": 100,
 "spe": 80
 })
-abilities = Dictionary[String, ExtResource("1_7h2xd")]({
-"0": ExtResource("2_sbx73"),
-"H": ExtResource("3_f0a7b")
+abilities = Dictionary[String, ExtResource("1_gw0h7")]({
+"0": ExtResource("2_sa4km"),
+"H": ExtResource("3_niw58")
 })
 height_m = 24.0
 color = "Green"
@@ -50,4 +50,4 @@ key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
 "genderRatio": PackedStringArray("M", "F")
 }
-raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom", "placeholderFor")
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "baseSpecies", "forme", "changesFrom", "placeholderFor")

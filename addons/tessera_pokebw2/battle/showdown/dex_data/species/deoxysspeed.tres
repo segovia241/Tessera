@@ -1,15 +1,15 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://rayxl04oasfv"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_eqxce"]
-[ext_resource type="Resource" uid="uid://yj54qikdo454" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/pressure.tres" id="2_skqoq"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_rby7x"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_gyj2s"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_36p6o"]
-[ext_resource type="Resource" uid="uid://blh3yf0emesjs" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/psychic.tres" id="6_rfbc2"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_okt6y"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/pressure.tres" id="2_mihdi"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_iqyac"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_ep2w0"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_75dnl"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/psychic.tres" id="6_cop6a"]
 
 [resource]
-script = ExtResource("4_gyj2s")
-types = Array[ExtResource("5_36p6o")]([ExtResource("6_rfbc2")])
+script = ExtResource("4_ep2w0")
+types = Array[ExtResource("5_75dnl")]([ExtResource("6_cop6a")])
 base_stats = Dictionary[String, int]({
 "atk": 95,
 "def": 90,
@@ -18,10 +18,10 @@ base_stats = Dictionary[String, int]({
 "spd": 90,
 "spe": 180
 })
-abilities = Dictionary[String, ExtResource("1_eqxce")]({
-"0": ExtResource("2_skqoq")
+abilities = Dictionary[String, ExtResource("1_okt6y")]({
+"0": ExtResource("2_mihdi")
 })
-weight_kg = 60.8
+weight_kg = 60.800000000000004
 height_m = 1.7
 color = "Red"
 gender = "N"
@@ -33,9 +33,83 @@ other_formes = PackedStringArray()
 changes_from = "Deoxys"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-learnset_data = {
-"eventOnly": true
-}
+learnset = Dictionary[StringName, PackedStringArray]({
+&"aerialace": PackedStringArray("9M"),
+&"agility": PackedStringArray("9L55", "9M"),
+&"amnesia": PackedStringArray("9M"),
+&"brickbreak": PackedStringArray("9M"),
+&"calmmind": PackedStringArray("9M"),
+&"chargebeam": PackedStringArray("9M"),
+&"darkpulse": PackedStringArray("9M"),
+&"doubleteam": PackedStringArray("9L13"),
+&"drainpunch": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"energyball": PackedStringArray("9M"),
+&"expandingforce": PackedStringArray("9M"),
+&"extremespeed": PackedStringArray("9L73"),
+&"facade": PackedStringArray("9M"),
+&"firepunch": PackedStringArray("9M"),
+&"flashcannon": PackedStringArray("9M"),
+&"fling": PackedStringArray("9M"),
+&"focusblast": PackedStringArray("9M"),
+&"futuresight": PackedStringArray("9M"),
+&"gigaimpact": PackedStringArray("9M"),
+&"grassknot": PackedStringArray("9M"),
+&"gravity": PackedStringArray("9M"),
+&"hyperbeam": PackedStringArray("9M"),
+&"icebeam": PackedStringArray("9M"),
+&"icepunch": PackedStringArray("9M"),
+&"icywind": PackedStringArray("9M"),
+&"imprison": PackedStringArray("9M"),
+&"knockoff": PackedStringArray("9L19", "9M"),
+&"leer": PackedStringArray("9L1"),
+&"lightscreen": PackedStringArray("9M"),
+&"lowkick": PackedStringArray("9M"),
+&"lowsweep": PackedStringArray("9M"),
+&"meteorbeam": PackedStringArray("9M"),
+&"nastyplot": PackedStringArray("9M"),
+&"nightshade": PackedStringArray("9L7", "9M"),
+&"painsplit": PackedStringArray("9M"),
+&"poisonjab": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"psybeam": PackedStringArray("9M"),
+&"psychic": PackedStringArray("9L31", "9M"),
+&"psychicnoise": PackedStringArray("9M"),
+&"psychicterrain": PackedStringArray("9M"),
+&"psychoboost": PackedStringArray("9L67"),
+&"psychup": PackedStringArray("9M"),
+&"psyshock": PackedStringArray("9L25", "9M"),
+&"raindance": PackedStringArray("9M"),
+&"recover": PackedStringArray("9L61"),
+&"reflect": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"rockslide": PackedStringArray("9M"),
+&"rocktomb": PackedStringArray("9M"),
+&"scaryface": PackedStringArray("9M"),
+&"shadowball": PackedStringArray("9M"),
+&"skillswap": PackedStringArray("9L43", "9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"solarbeam": PackedStringArray("9M"),
+&"stealthrock": PackedStringArray("9M"),
+&"stompingtantrum": PackedStringArray("9M"),
+&"storedpower": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"sunnyday": PackedStringArray("9M"),
+&"swift": PackedStringArray("9L37", "9M"),
+&"takedown": PackedStringArray("9M"),
+&"taunt": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"throatchop": PackedStringArray("9M"),
+&"thunder": PackedStringArray("9M"),
+&"thunderbolt": PackedStringArray("9M"),
+&"thunderpunch": PackedStringArray("9M"),
+&"thunderwave": PackedStringArray("9M"),
+&"trick": PackedStringArray("9M"),
+&"trickroom": PackedStringArray("9M"),
+&"waterpulse": PackedStringArray("9M"),
+&"wrap": PackedStringArray("9L1"),
+&"zenheadbutt": PackedStringArray("9L49", "9M")
+})
 pending_callbacks = PackedStringArray()
 id = &"deoxysspeed"
 name = "Deoxys-Speed"
@@ -43,4 +117,4 @@ num = 386
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom")
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "baseSpecies", "forme", "changesFrom")

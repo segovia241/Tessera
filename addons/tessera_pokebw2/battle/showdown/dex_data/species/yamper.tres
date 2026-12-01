@@ -1,16 +1,16 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://conih8c1fptlj"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_mijjb"]
-[ext_resource type="Resource" uid="uid://ynkd0pgk82gj" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/ballfetch.tres" id="2_8cqgg"]
-[ext_resource type="Resource" uid="uid://ca3a7ac1t1xw5" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/rattled.tres" id="3_ub4yt"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_irga4"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_rewkq"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_jrigs"]
-[ext_resource type="Resource" uid="uid://dhsnxtccnfi7j" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/electric.tres" id="7_0tjm8"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_24v15"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/ballfetch.tres" id="2_7bo1b"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/rattled.tres" id="3_ehinb"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_bv3g0"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_fm7x6"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_37333"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/electric.tres" id="7_t278k"]
 
 [resource]
-script = ExtResource("5_rewkq")
-types = Array[ExtResource("6_jrigs")]([ExtResource("7_0tjm8")])
+script = ExtResource("5_fm7x6")
+types = Array[ExtResource("6_37333")]([ExtResource("7_t278k")])
 base_stats = Dictionary[String, int]({
 "atk": 45,
 "def": 50,
@@ -19,9 +19,9 @@ base_stats = Dictionary[String, int]({
 "spd": 50,
 "spe": 26
 })
-abilities = Dictionary[String, ExtResource("1_mijjb")]({
-"0": ExtResource("2_8cqgg"),
-"H": ExtResource("3_ub4yt")
+abilities = Dictionary[String, ExtResource("1_24v15")]({
+"0": ExtResource("2_7bo1b"),
+"H": ExtResource("3_ehinb")
 })
 weight_kg = 13.5
 height_m = 0.3
@@ -35,8 +35,8 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M"),
 &"bite": PackedStringArray("8L10"),
 &"charge": PackedStringArray("8L35"),
-&"charm": PackedStringArray("8M", "8L26"),
-&"crunch": PackedStringArray("8M", "8L30"),
+&"charm": PackedStringArray("8L26", "8M"),
+&"crunch": PackedStringArray("8L30", "8M"),
 &"dig": PackedStringArray("8M"),
 &"discharge": PackedStringArray("8E"),
 &"doubleedge": PackedStringArray("8E"),
@@ -48,7 +48,7 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"helpinghand": PackedStringArray("8M"),
 &"howl": PackedStringArray("8E"),
 &"nuzzle": PackedStringArray("8L5"),
-&"playrough": PackedStringArray("8M", "8L45"),
+&"playrough": PackedStringArray("8L45", "8M"),
 &"protect": PackedStringArray("8M"),
 &"rest": PackedStringArray("8M"),
 &"risingvoltage": PackedStringArray("8T"),
@@ -69,7 +69,7 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"thunderwave": PackedStringArray("8M"),
 &"uproar": PackedStringArray("8M"),
 &"voltswitch": PackedStringArray("8M"),
-&"wildcharge": PackedStringArray("8M", "8L40")
+&"wildcharge": PackedStringArray("8L40", "8M")
 })
 pending_callbacks = PackedStringArray()
 id = &"yamper"
@@ -79,4 +79,4 @@ key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "evos")

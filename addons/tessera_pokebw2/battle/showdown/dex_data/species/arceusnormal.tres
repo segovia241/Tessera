@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_aemmy"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/multitype.tres" id="2_f7vor"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_b8iqj"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_q64c3"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_0ap7o"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="6_adh1g"]
+
+[resource]
+script = ExtResource("4_q64c3")
+types = Array[ExtResource("5_0ap7o")]([ExtResource("6_adh1g")])
+base_stats = Dictionary[String, int]({
+"atk": 120,
+"def": 120,
+"hp": 120,
+"spa": 120,
+"spd": 120,
+"spe": 120
+})
+abilities = Dictionary[String, ExtResource("1_aemmy")]({
+"0": ExtResource("2_f7vor")
+})
+weight_kg = 320.0
+height_m = 3.2
+color = "White"
+gender = "N"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray()
+base_species = "Arceus"
+forme = "Normal"
+other_formes = PackedStringArray()
+changes_from = "Arceus"
+required_item = "Blank Plate"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"arceusnormal"
+name = "Arceus-Normal"
+num = 493
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("name", "baseSpecies", "forme", "num", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "changesFrom")

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_egcse"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="2_c72us"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="3_sw4wn"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="4_dgnqx"]
+
+[resource]
+script = ExtResource("3_sw4wn")
+egg_groups = PackedStringArray()
+tags = PackedStringArray()
+base_species = "Furfrou"
+forme = "Kabuki"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"furfroukabuki"
+name = "Furfrou-Kabuki"
+extra = {
+"isCosmeticForme": true
+}
+raw_keys = PackedStringArray("name", "baseSpecies", "forme", "isCosmeticForme")

@@ -1,17 +1,17 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dl5judl8b108l"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_e0jlp"]
-[ext_resource type="Resource" uid="uid://bptghuadfvxis" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/cottondown.tres" id="2_52d0x"]
-[ext_resource type="Resource" uid="uid://b50a1hwp7scu2" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/regenerator.tres" id="3_4o76u"]
-[ext_resource type="Resource" uid="uid://ba6u0lsnsqjg4" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/effectspore.tres" id="4_oxmxk"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_uejnr"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_p36e6"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_pmgel"]
-[ext_resource type="Resource" uid="uid://bducu4sfhe4ni" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/grass.tres" id="8_hyytm"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_is0o2"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/cottondown.tres" id="2_ocm8g"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/regenerator.tres" id="3_jf3ia"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/effectspore.tres" id="4_0xadg"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_vmjex"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_40e85"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_v7flw"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/grass.tres" id="8_sagpr"]
 
 [resource]
-script = ExtResource("6_p36e6")
-types = Array[ExtResource("7_pmgel")]([ExtResource("8_hyytm")])
+script = ExtResource("6_40e85")
+types = Array[ExtResource("7_v7flw")]([ExtResource("8_sagpr")])
 base_stats = Dictionary[String, int]({
 "atk": 50,
 "def": 90,
@@ -20,10 +20,10 @@ base_stats = Dictionary[String, int]({
 "spd": 120,
 "spe": 60
 })
-abilities = Dictionary[String, ExtResource("1_e0jlp")]({
-"0": ExtResource("2_52d0x"),
-"1": ExtResource("3_4o76u"),
-"H": ExtResource("4_oxmxk")
+abilities = Dictionary[String, ExtResource("1_is0o2")]({
+"0": ExtResource("2_ocm8g"),
+"1": ExtResource("3_jf3ia"),
+"H": ExtResource("4_0xadg")
 })
 weight_kg = 2.5
 height_m = 0.5
@@ -41,7 +41,7 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"bulletseed": PackedStringArray("8M"),
 &"charm": PackedStringArray("8M"),
 &"cottonguard": PackedStringArray("8L52"),
-&"cottonspore": PackedStringArray("8L0"),
+&"cottonspore": PackedStringArray("8L0", "8L1"),
 &"endure": PackedStringArray("8M"),
 &"energyball": PackedStringArray("8M"),
 &"facade": PackedStringArray("8M"),
@@ -52,9 +52,9 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"grassyterrain": PackedStringArray("8M"),
 &"helpinghand": PackedStringArray("8M"),
 &"hyperbeam": PackedStringArray("8M"),
-&"hypervoice": PackedStringArray("8M", "8L34"),
+&"hypervoice": PackedStringArray("8L34", "8M"),
 &"leafage": PackedStringArray("8L1"),
-&"leafstorm": PackedStringArray("8M", "8L46"),
+&"leafstorm": PackedStringArray("8L46", "8M"),
 &"leaftornado": PackedStringArray("8L23"),
 &"lightscreen": PackedStringArray("8M"),
 &"magicalleaf": PackedStringArray("8M"),
@@ -63,7 +63,7 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"rapidspin": PackedStringArray("8L1"),
 &"razorleaf": PackedStringArray("8L12"),
 &"rest": PackedStringArray("8M"),
-&"round": PackedStringArray("8M", "8L16"),
+&"round": PackedStringArray("8L16", "8M"),
 &"seedbomb": PackedStringArray("8M"),
 &"sing": PackedStringArray("8L1"),
 &"sleeptalk": PackedStringArray("8M"),
@@ -83,4 +83,4 @@ key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "prevo", "evoLevel")

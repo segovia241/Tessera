@@ -1,16 +1,16 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bjx5sw60kpv6o"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_46kxj"]
-[ext_resource type="Resource" uid="uid://c6bg8mmjnvecb" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/sweetveil.tres" id="2_byj8d"]
-[ext_resource type="Resource" uid="uid://c623y0t72anvt" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/aromaveil.tres" id="3_5i4ui"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_2drii"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_b37iq"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_0kvrw"]
-[ext_resource type="Resource" uid="uid://b587wlmgy0mmm" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fairy.tres" id="7_k1g2e"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_wgddi"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/sweetveil.tres" id="2_nlyea"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/aromaveil.tres" id="3_tl5a8"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_nbodx"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_o7dy4"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_tvntp"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fairy.tres" id="7_caav5"]
 
 [resource]
-script = ExtResource("5_b37iq")
-types = Array[ExtResource("6_0kvrw")]([ExtResource("7_k1g2e")])
+script = ExtResource("5_o7dy4")
+types = Array[ExtResource("6_tvntp")]([ExtResource("7_caav5")])
 base_stats = Dictionary[String, int]({
 "atk": 60,
 "def": 75,
@@ -19,9 +19,9 @@ base_stats = Dictionary[String, int]({
 "spd": 121,
 "spe": 64
 })
-abilities = Dictionary[String, ExtResource("1_46kxj")]({
-"0": ExtResource("2_byj8d"),
-"H": ExtResource("3_5i4ui")
+abilities = Dictionary[String, ExtResource("1_wgddi")]({
+"0": ExtResource("2_nlyea"),
+"H": ExtResource("3_tl5a8")
 })
 height_m = 30.0
 color = "Yellow"
@@ -45,4 +45,4 @@ key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom", "placeholderFor")
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "baseSpecies", "forme", "changesFrom", "placeholderFor")

@@ -1,16 +1,16 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://d1yl1plobem5a"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_smfcs"]
-[ext_resource type="Resource" uid="uid://dvxt550iapl4p" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/sapsipper.tres" id="2_66fpw"]
-[ext_resource type="Resource" uid="uid://dvi3ylpmmlogp" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/grasspelt.tres" id="3_701v6"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_j0gwj"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_2f5n7"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_3jv03"]
-[ext_resource type="Resource" uid="uid://bducu4sfhe4ni" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/grass.tres" id="7_dqam5"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_4iyh8"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/sapsipper.tres" id="2_ols0e"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/grasspelt.tres" id="3_ux1va"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_vk50p"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_7ux4x"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_4l1a6"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/grass.tres" id="7_3aqyu"]
 
 [resource]
-script = ExtResource("5_2f5n7")
-types = Array[ExtResource("6_3jv03")]([ExtResource("7_dqam5")])
+script = ExtResource("5_7ux4x")
+types = Array[ExtResource("6_4l1a6")]([ExtResource("7_3aqyu")])
 base_stats = Dictionary[String, int]({
 "atk": 65,
 "def": 48,
@@ -19,9 +19,9 @@ base_stats = Dictionary[String, int]({
 "spd": 57,
 "spe": 52
 })
-abilities = Dictionary[String, ExtResource("1_smfcs")]({
-"0": ExtResource("2_66fpw"),
-"H": ExtResource("3_701v6")
+abilities = Dictionary[String, ExtResource("1_4iyh8")]({
+"0": ExtResource("2_ols0e"),
+"H": ExtResource("3_ux1va")
 })
 weight_kg = 31.0
 height_m = 0.9
@@ -32,75 +32,57 @@ other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Gogoat")
 learnset = Dictionary[StringName, PackedStringArray]({
-&"attract": PackedStringArray("7M", "6M"),
 &"bodyslam": PackedStringArray("9M"),
-&"brickbreak": PackedStringArray("9M", "7M", "6M"),
-&"bulkup": PackedStringArray("9M", "9L34", "7M", "7L34", "6M", "6L34"),
-&"bulldoze": PackedStringArray("9M", "9L26", "7M", "7L26", "6M", "6L26"),
+&"brickbreak": PackedStringArray("9M"),
+&"bulkup": PackedStringArray("9L34", "9M"),
+&"bulldoze": PackedStringArray("9L26", "9M"),
 &"bulletseed": PackedStringArray("9M"),
-&"confide": PackedStringArray("7M", "6M"),
-&"defensecurl": PackedStringArray("9E", "7E", "6E"),
-&"dig": PackedStringArray("9M", "6M"),
-&"doubleedge": PackedStringArray("9M", "9L38", "7L38", "6L38"),
-&"doubleteam": PackedStringArray("7M", "6M"),
+&"defensecurl": PackedStringArray("9E"),
+&"dig": PackedStringArray("9M"),
+&"doubleedge": PackedStringArray("9L38", "9M"),
 &"endeavor": PackedStringArray("9M"),
 &"endure": PackedStringArray("9M"),
-&"energyball": PackedStringArray("9M", "7M", "6M"),
-&"facade": PackedStringArray("9M", "7M", "6M"),
-&"frustration": PackedStringArray("7M", "6M"),
-&"gigadrain": PackedStringArray("9M", "7T", "6T"),
-&"grassknot": PackedStringArray("9M", "7M", "6M"),
+&"energyball": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"gigadrain": PackedStringArray("9M"),
+&"grassknot": PackedStringArray("9M"),
 &"grassyglide": PackedStringArray("9M"),
-&"grassyterrain": PackedStringArray("9M", "9E", "7E"),
-&"growth": PackedStringArray("9L1", "7L1", "6L1"),
+&"grassyterrain": PackedStringArray("9M", "9E"),
+&"growth": PackedStringArray("9L1"),
 &"helpinghand": PackedStringArray("9M"),
-&"hiddenpower": PackedStringArray("7M", "6M"),
-&"hornleech": PackedStringArray("9L42", "7L42", "6L42"),
-&"irontail": PackedStringArray("7T", "6T"),
-&"leafblade": PackedStringArray("9L45", "7L45", "6L45"),
+&"hornleech": PackedStringArray("9L42"),
+&"leafblade": PackedStringArray("9L45"),
 &"leafstorm": PackedStringArray("9M"),
-&"leechseed": PackedStringArray("9L12", "7L12", "6L12"),
+&"leechseed": PackedStringArray("9L12"),
 &"magicalleaf": PackedStringArray("9M"),
-&"milkdrink": PackedStringArray("9E", "7L50", "7E", "6L50", "6E"),
+&"milkdrink": PackedStringArray("9E"),
 &"mudshot": PackedStringArray("9M"),
 &"mudslap": PackedStringArray("9M"),
-&"naturepower": PackedStringArray("7M", "6M"),
-&"payback": PackedStringArray("7M", "6M"),
 &"playrough": PackedStringArray("9M"),
-&"protect": PackedStringArray("9M", "7M", "6M"),
-&"raindance": PackedStringArray("9M", "7M", "6M"),
-&"razorleaf": PackedStringArray("9L13", "7L13", "6L13"),
-&"rest": PackedStringArray("9M", "7M", "6M"),
-&"retaliate": PackedStringArray("6M"),
-&"return": PackedStringArray("7M", "6M"),
-&"roar": PackedStringArray("9M", "7M", "6M"),
-&"rockslide": PackedStringArray("9M", "7M", "6M"),
-&"rocksmash": PackedStringArray("6M"),
-&"rollout": PackedStringArray("9E", "7E", "6E"),
-&"round": PackedStringArray("7M", "6M"),
-&"secretpower": PackedStringArray("6M"),
-&"seedbomb": PackedStringArray("9M", "9L30", "7T", "7L30", "6T", "6L30"),
-&"sleeptalk": PackedStringArray("9M", "7M", "6M"),
-&"snore": PackedStringArray("7T", "6T"),
-&"solarbeam": PackedStringArray("9M", "7M", "6M"),
+&"protect": PackedStringArray("9M"),
+&"raindance": PackedStringArray("9M"),
+&"razorleaf": PackedStringArray("9L13"),
+&"rest": PackedStringArray("9M"),
+&"roar": PackedStringArray("9M"),
+&"rockslide": PackedStringArray("9M"),
+&"rollout": PackedStringArray("9E"),
+&"seedbomb": PackedStringArray("9L30", "9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"solarbeam": PackedStringArray("9M"),
 &"stompingtantrum": PackedStringArray("9M"),
-&"strength": PackedStringArray("6M"),
-&"substitute": PackedStringArray("9M", "7M", "6M"),
-&"sunnyday": PackedStringArray("9M", "7M", "6M"),
-&"surf": PackedStringArray("9M", "7M", "6M"),
-&"swagger": PackedStringArray("7M", "6M"),
-&"synthesis": PackedStringArray("9L20", "7T", "7L20", "6T", "6L20"),
-&"tackle": PackedStringArray("9L1", "7L1", "6L1"),
-&"tailwhip": PackedStringArray("9L9", "7L9", "6L9"),
-&"takedown": PackedStringArray("9M", "9L22", "7L22", "6L22"),
+&"substitute": PackedStringArray("9M"),
+&"sunnyday": PackedStringArray("9M"),
+&"surf": PackedStringArray("9M"),
+&"synthesis": PackedStringArray("9L20"),
+&"tackle": PackedStringArray("9L1"),
+&"tailwhip": PackedStringArray("9L9"),
+&"takedown": PackedStringArray("9L22", "9M"),
 &"terablast": PackedStringArray("9M"),
-&"toxic": PackedStringArray("7M", "6M"),
 &"trailblaze": PackedStringArray("9M"),
-&"vinewhip": PackedStringArray("9L7", "7L7", "6L7"),
-&"wildcharge": PackedStringArray("9M", "7M", "6M"),
-&"workup": PackedStringArray("7M"),
-&"worryseed": PackedStringArray("9L16", "7T", "7L16", "6T", "6L16"),
-&"zenheadbutt": PackedStringArray("9M", "7T", "6T")
+&"vinewhip": PackedStringArray("9L7"),
+&"wildcharge": PackedStringArray("9M"),
+&"worryseed": PackedStringArray("9L16"),
+&"zenheadbutt": PackedStringArray("9M")
 })
 pending_callbacks = PackedStringArray()
 id = &"skiddo"
@@ -110,4 +92,4 @@ key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "evos")

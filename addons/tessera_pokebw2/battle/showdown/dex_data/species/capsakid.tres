@@ -1,17 +1,17 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://c4nmq3ao4rc3u"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_l3pa8"]
-[ext_resource type="Resource" uid="uid://dgvu7mm1e1fh4" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/chlorophyll.tres" id="2_dowkq"]
-[ext_resource type="Resource" uid="uid://dgohqg8xkopjh" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/insomnia.tres" id="3_ttbd7"]
-[ext_resource type="Resource" uid="uid://c75puf8ebsa00" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/klutz.tres" id="4_qq7c4"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_kr8m8"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_ueydn"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_tdhww"]
-[ext_resource type="Resource" uid="uid://bducu4sfhe4ni" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/grass.tres" id="8_wwf33"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_volpk"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/chlorophyll.tres" id="2_jhkgn"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/insomnia.tres" id="3_57y2y"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/klutz.tres" id="4_yfe02"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_668ix"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_gxw1x"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_kac3q"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/grass.tres" id="8_6omyk"]
 
 [resource]
-script = ExtResource("6_ueydn")
-types = Array[ExtResource("7_tdhww")]([ExtResource("8_wwf33")])
+script = ExtResource("6_gxw1x")
+types = Array[ExtResource("7_kac3q")]([ExtResource("8_6omyk")])
 base_stats = Dictionary[String, int]({
 "atk": 62,
 "def": 40,
@@ -20,10 +20,10 @@ base_stats = Dictionary[String, int]({
 "spd": 40,
 "spe": 50
 })
-abilities = Dictionary[String, ExtResource("1_l3pa8")]({
-"0": ExtResource("2_dowkq"),
-"1": ExtResource("3_ttbd7"),
-"H": ExtResource("4_qq7c4")
+abilities = Dictionary[String, ExtResource("1_volpk")]({
+"0": ExtResource("2_jhkgn"),
+"1": ExtResource("3_57y2y"),
+"H": ExtResource("4_yfe02")
 })
 weight_kg = 3.0
 height_m = 0.3
@@ -35,8 +35,8 @@ required_items = PackedStringArray()
 evos = PackedStringArray("Scovillain")
 learnset = Dictionary[StringName, PackedStringArray]({
 &"bite": PackedStringArray("9L4"),
-&"bulletseed": PackedStringArray("9M", "9L21"),
-&"crunch": PackedStringArray("9M", "9L38"),
+&"bulletseed": PackedStringArray("9L21", "9M"),
+&"crunch": PackedStringArray("9L38", "9M"),
 &"endeavor": PackedStringArray("9M"),
 &"endure": PackedStringArray("9M"),
 &"energyball": PackedStringArray("9M"),
@@ -60,19 +60,19 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"rest": PackedStringArray("9M"),
 &"rollout": PackedStringArray("9E"),
 &"sandstorm": PackedStringArray("9M"),
-&"seedbomb": PackedStringArray("9M", "9L44"),
+&"seedbomb": PackedStringArray("9L44", "9M"),
 &"sleeptalk": PackedStringArray("9M"),
-&"solarbeam": PackedStringArray("9M", "9L48"),
+&"solarbeam": PackedStringArray("9L48", "9M"),
 &"stompingtantrum": PackedStringArray("9M"),
 &"substitute": PackedStringArray("9M"),
-&"sunnyday": PackedStringArray("9M", "9L17"),
+&"sunnyday": PackedStringArray("9L17", "9M"),
 &"superfang": PackedStringArray("9M"),
 &"takedown": PackedStringArray("9M"),
 &"terablast": PackedStringArray("9M"),
 &"thief": PackedStringArray("9M"),
 &"trailblaze": PackedStringArray("9M"),
 &"worryseed": PackedStringArray("9E"),
-&"zenheadbutt": PackedStringArray("9M", "9L28")
+&"zenheadbutt": PackedStringArray("9L28", "9M")
 })
 pending_callbacks = PackedStringArray()
 id = &"capsakid"
@@ -82,4 +82,4 @@ key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "evos")

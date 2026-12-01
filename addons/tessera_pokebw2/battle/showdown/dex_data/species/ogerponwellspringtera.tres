@@ -1,16 +1,16 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cdn5jk7r0b4ho"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_c3578"]
-[ext_resource type="Resource" uid="uid://bbcsm1rxssi1o" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/embodyaspectwellspring.tres" id="2_ymby5"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_fcjex"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_ucw8f"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_pekcd"]
-[ext_resource type="Resource" uid="uid://bducu4sfhe4ni" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/grass.tres" id="6_avuym"]
-[ext_resource type="Resource" uid="uid://c2p8kox43ps4h" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/water.tres" id="7_wegri"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_3btqw"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/embodyaspectwellspring.tres" id="2_h0s2j"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_q5gbt"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_s7wjb"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_fl8p3"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/grass.tres" id="6_oucjn"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/water.tres" id="7_yrp5k"]
 
 [resource]
-script = ExtResource("4_ucw8f")
-types = Array[ExtResource("5_pekcd")]([ExtResource("6_avuym"), ExtResource("7_wegri")])
+script = ExtResource("4_s7wjb")
+types = Array[ExtResource("5_fl8p3")]([ExtResource("6_oucjn"), ExtResource("7_yrp5k")])
 base_stats = Dictionary[String, int]({
 "atk": 120,
 "def": 84,
@@ -19,8 +19,8 @@ base_stats = Dictionary[String, int]({
 "spd": 96,
 "spe": 110
 })
-abilities = Dictionary[String, ExtResource("1_c3578")]({
-"0": ExtResource("2_ymby5")
+abilities = Dictionary[String, ExtResource("1_3btqw")]({
+"0": ExtResource("2_h0s2j")
 })
 weight_kg = 39.8
 height_m = 1.2

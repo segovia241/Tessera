@@ -28,6 +28,10 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	if FileAccess.file_exists("res://addons/tessera_pokebw2/battle/showdown/dex_data/species_source.json"):
+		push_error("extract_showdown_layer: the Dex's species already come from PokéAPI (dex_data/species_source.json); import Showdown's first (import_showdown_export.gd), or the layer would be emptied")
+		quit(1)
+		return
 	var args: PackedStringArray = OS.get_cmdline_user_args()
 	if not args.is_empty():
 		TPokeApi.cache_dir = args[0]

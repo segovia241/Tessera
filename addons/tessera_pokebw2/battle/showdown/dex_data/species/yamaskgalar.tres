@@ -1,16 +1,16 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://criyx8tmb6en1"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_w7j3u"]
-[ext_resource type="Resource" uid="uid://dougsdja1dse" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/wanderingspirit.tres" id="2_ja5x5"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_bhrdj"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_1xkks"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_ppav0"]
-[ext_resource type="Resource" uid="uid://bpooll0cndl3l" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ground.tres" id="6_yuold"]
-[ext_resource type="Resource" uid="uid://c4sneim2i7yoj" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ghost.tres" id="7_kao8e"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_d048h"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/wanderingspirit.tres" id="2_teltk"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_ax5rq"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_3bsp4"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_fs0qe"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ground.tres" id="6_5q2uo"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ghost.tres" id="7_kgbyq"]
 
 [resource]
-script = ExtResource("4_1xkks")
-types = Array[ExtResource("5_ppav0")]([ExtResource("6_yuold"), ExtResource("7_kao8e")])
+script = ExtResource("4_3bsp4")
+types = Array[ExtResource("5_fs0qe")]([ExtResource("6_5q2uo"), ExtResource("7_kgbyq")])
 base_stats = Dictionary[String, int]({
 "atk": 55,
 "def": 85,
@@ -19,8 +19,8 @@ base_stats = Dictionary[String, int]({
 "spd": 65,
 "spe": 30
 })
-abilities = Dictionary[String, ExtResource("1_w7j3u")]({
-"0": ExtResource("2_ja5x5")
+abilities = Dictionary[String, ExtResource("1_d048h")]({
+"0": ExtResource("2_teltk")
 })
 weight_kg = 1.5
 height_m = 0.5
@@ -36,7 +36,7 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("8M"),
 &"astonish": PackedStringArray("8L1"),
 &"attract": PackedStringArray("8M"),
-&"brutalswing": PackedStringArray("8M", "8L16"),
+&"brutalswing": PackedStringArray("8L16", "8M"),
 &"calmmind": PackedStringArray("8M"),
 &"craftyshield": PackedStringArray("8L20"),
 &"curse": PackedStringArray("8L36"),
@@ -44,14 +44,14 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"destinybond": PackedStringArray("8L52"),
 &"disable": PackedStringArray("8L12"),
 &"earthpower": PackedStringArray("8M"),
-&"earthquake": PackedStringArray("8M", "8L44"),
+&"earthquake": PackedStringArray("8L44", "8M"),
 &"endure": PackedStringArray("8M"),
 &"energyball": PackedStringArray("8M"),
 &"facade": PackedStringArray("8M"),
 &"faketears": PackedStringArray("8M"),
 &"guardsplit": PackedStringArray("8L48"),
 &"haze": PackedStringArray("8L4"),
-&"hex": PackedStringArray("8M", "8L24"),
+&"hex": PackedStringArray("8L24", "8M"),
 &"imprison": PackedStringArray("8M"),
 &"irondefense": PackedStringArray("8M"),
 &"meanlook": PackedStringArray("8L28"),
@@ -61,7 +61,7 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"payback": PackedStringArray("8M"),
 &"poltergeist": PackedStringArray("8T"),
 &"powersplit": PackedStringArray("8L48"),
-&"protect": PackedStringArray("8M", "8L1"),
+&"protect": PackedStringArray("8L1", "8M"),
 &"psychic": PackedStringArray("8M"),
 &"raindance": PackedStringArray("8M"),
 &"rest": PackedStringArray("8M"),
@@ -70,7 +70,7 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"round": PackedStringArray("8M"),
 &"safeguard": PackedStringArray("8M"),
 &"sandstorm": PackedStringArray("8M"),
-&"shadowball": PackedStringArray("8M", "8L40"),
+&"shadowball": PackedStringArray("8L40", "8M"),
 &"skillswap": PackedStringArray("8M"),
 &"slam": PackedStringArray("8L32"),
 &"sleeptalk": PackedStringArray("8M"),
@@ -91,4 +91,4 @@ num = 562
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "baseSpecies", "forme", "evos")

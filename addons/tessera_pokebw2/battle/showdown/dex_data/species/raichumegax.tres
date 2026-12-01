@@ -1,15 +1,15 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://c3qwdpfrqk0d1"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_nn0fr"]
-[ext_resource type="Resource" uid="uid://fetubv8g54ax" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/electricsurge.tres" id="2_ku73a"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_86pkh"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_ox5ub"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_jt8sq"]
-[ext_resource type="Resource" uid="uid://dhsnxtccnfi7j" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/electric.tres" id="6_53m3b"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_m6a3v"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/electricsurge.tres" id="2_os343"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_eq7ty"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_ndysj"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_tnjpd"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/electric.tres" id="6_ppjye"]
 
 [resource]
-script = ExtResource("4_ox5ub")
-types = Array[ExtResource("5_jt8sq")]([ExtResource("6_53m3b")])
+script = ExtResource("4_ndysj")
+types = Array[ExtResource("5_tnjpd")]([ExtResource("6_ppjye")])
 base_stats = Dictionary[String, int]({
 "atk": 135,
 "def": 95,
@@ -18,8 +18,8 @@ base_stats = Dictionary[String, int]({
 "spd": 95,
 "spe": 110
 })
-abilities = Dictionary[String, ExtResource("1_nn0fr")]({
-"0": ExtResource("2_ku73a")
+abilities = Dictionary[String, ExtResource("1_m6a3v")]({
+"0": ExtResource("2_os343")
 })
 weight_kg = 38.0
 height_m = 1.2
@@ -40,4 +40,4 @@ gen = 9
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "gen")
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "baseSpecies", "forme", "requiredItem", "gen")

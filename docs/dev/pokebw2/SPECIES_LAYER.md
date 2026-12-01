@@ -64,6 +64,42 @@ folder and compares them with the Dex's.
   warm-up battle 0.16 → 0.22 s because the index does not serve species files it does not know
   (rebuilding the index for them would bring it back).
 
+## Installed: the Dex's species come from PokéAPI
+
+`tools/pokebw2/species/install_species.gd` puts the built species in the battle Dex in place of
+Showdown's and rewrites the index's species tables from them (`Pokedex`, `Learnsets`,
+`FormatsData`, in Showdown's order), so the simulator reads them from the index as before; it
+leaves `dex_data/species_source.json`. Installed on 2026-12-01: 1467 species files (Showdown's were
+1416), the index 2.15 → 1.23 MB (a learnset is the newest main game's, not every generation's:
+Pikachu's file 19.8 → 5.0 KB).
+
+Measured on the desktop, the same probes before and after:
+
+| | Showdown's species | PokéAPI's, installed |
+|---|---|---|
+| The simulator's table, 8 species | 0.47–0.50 ms (2.0 ms without the index) | 0.48–0.49 ms |
+| First load of 8 species / then their 8 Pokémon | 157–162 ms / 127–128 ms | 135–152 ms / 115–128 ms |
+| Warm-up battle | 0.16 s | 0.15–0.16 s |
+| Turn, singles (alternated runs, 10 battles) | 63.9–72.8 ms | 62.4–66.2 ms |
+| 522 recorded battles | identical, 372 s | identical, 372 s |
+
+The cost of a species the first time it is used is its moves and abilities (their scripts), not
+its file: a Pokémon made again takes 0.2 ms. An export ships the files as binary resources, which
+load in 0.68–0.72 ms each instead of 0.93–0.99 ms (measured on the desktop; not on a phone).
+
+## Updating Showdown (a new mechanic)
+
+The layer is worked out against Showdown's own species, so a new Showdown release goes:
+
+1. `import_showdown_export.gd` (puts Showdown's species back and removes `species_source.json`);
+2. `extract_showdown_layer.gd` (the layer now holds whatever new key Showdown's species have);
+3. `build_species_from_pokeapi.gd` into a folder (compare its report);
+4. `install_species.gd` from that folder;
+5. the 522 recorded battles (`TESSERA_BATTLE_FULL=1`) and the battle tests.
+
+`extract_showdown_layer.gd` refuses to run while `species_source.json` is there: on PokéAPI's
+species it would find no difference and empty the layer.
+
 ## Making it again
 
 `extract_showdown_layer.gd` reads the battle Dex's species as Showdown gave them, so it is run

@@ -54,6 +54,7 @@ class ScriptRedirect:
 
 
 func _initialize() -> void:
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(NEW_ROOT + "dex_data/species_source.json"))
 	var args: PackedStringArray = OS.get_cmdline_user_args()
 	if args.size() != 1:
 		printerr("usage: godot --headless --path . -s res://tools/pokebw2/battle/import_showdown_export.gd -- <export/combate>")

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_1q27b"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="2_pce45"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="3_3exf0"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="4_0fyvm"]
+
+[resource]
+script = ExtResource("3_3exf0")
+egg_groups = PackedStringArray()
+tags = PackedStringArray()
+base_species = "Florges"
+forme = "Yellow"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"florgesyellow"
+name = "Florges-Yellow"
+extra = {
+"isCosmeticForme": true
+}
+raw_keys = PackedStringArray("name", "baseSpecies", "forme", "isCosmeticForme")

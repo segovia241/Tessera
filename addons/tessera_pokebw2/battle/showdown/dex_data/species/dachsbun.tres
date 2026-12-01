@@ -1,16 +1,16 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dcmc38y6tp3h"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_shirw"]
-[ext_resource type="Resource" uid="uid://cdfhuyld5cvox" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/wellbakedbody.tres" id="2_0nkjr"]
-[ext_resource type="Resource" uid="uid://c623y0t72anvt" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/aromaveil.tres" id="3_oicj6"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_d6gx2"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_rjsi3"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_8qfti"]
-[ext_resource type="Resource" uid="uid://b587wlmgy0mmm" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fairy.tres" id="7_55nkg"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_afqbt"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/wellbakedbody.tres" id="2_tu1ka"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/aromaveil.tres" id="3_i660o"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_4cc5m"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_pnrbh"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_gltrj"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/fairy.tres" id="7_2nbdt"]
 
 [resource]
-script = ExtResource("5_rjsi3")
-types = Array[ExtResource("6_8qfti")]([ExtResource("7_55nkg")])
+script = ExtResource("5_pnrbh")
+types = Array[ExtResource("6_gltrj")]([ExtResource("7_2nbdt")])
 base_stats = Dictionary[String, int]({
 "atk": 80,
 "def": 115,
@@ -19,9 +19,9 @@ base_stats = Dictionary[String, int]({
 "spd": 80,
 "spe": 95
 })
-abilities = Dictionary[String, ExtResource("1_shirw")]({
-"0": ExtResource("2_0nkjr"),
-"H": ExtResource("3_oicj6")
+abilities = Dictionary[String, ExtResource("1_afqbt")]({
+"0": ExtResource("2_tu1ka"),
+"H": ExtResource("3_i660o")
 })
 weight_kg = 14.9
 height_m = 0.5
@@ -37,16 +37,16 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M"),
 &"alluringvoice": PackedStringArray("9M"),
 &"babydolleyes": PackedStringArray("9L15"),
-&"batonpass": PackedStringArray("9M", "9L29"),
+&"batonpass": PackedStringArray("9L29", "9M"),
 &"bite": PackedStringArray("9L11"),
 &"bodypress": PackedStringArray("9M"),
 &"bodyslam": PackedStringArray("9M"),
-&"charm": PackedStringArray("9M", "9L42"),
+&"charm": PackedStringArray("9L42", "9M"),
 &"covet": PackedStringArray("9L8"),
-&"crunch": PackedStringArray("9M", "9L47"),
+&"crunch": PackedStringArray("9L47", "9M"),
 &"dazzlinggleam": PackedStringArray("9M"),
 &"dig": PackedStringArray("9M"),
-&"doubleedge": PackedStringArray("9M", "9L38"),
+&"doubleedge": PackedStringArray("9L38", "9M"),
 &"drainingkiss": PackedStringArray("9M"),
 &"endeavor": PackedStringArray("9M"),
 &"endure": PackedStringArray("9M"),
@@ -62,13 +62,13 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"mistyterrain": PackedStringArray("9M"),
 &"mudshot": PackedStringArray("9M"),
 &"mudslap": PackedStringArray("9M"),
-&"playrough": PackedStringArray("9M", "9L18"),
+&"playrough": PackedStringArray("9L18", "9M"),
 &"protect": PackedStringArray("9M"),
 &"psychicfangs": PackedStringArray("9M"),
 &"psychup": PackedStringArray("9M"),
 &"raindance": PackedStringArray("9M"),
 &"rest": PackedStringArray("9M"),
-&"roar": PackedStringArray("9M", "9L33"),
+&"roar": PackedStringArray("9L33", "9M"),
 &"scaryface": PackedStringArray("9M"),
 &"sleeptalk": PackedStringArray("9M"),
 &"snarl": PackedStringArray("9M"),
@@ -91,4 +91,4 @@ key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "prevo", "evoLevel")

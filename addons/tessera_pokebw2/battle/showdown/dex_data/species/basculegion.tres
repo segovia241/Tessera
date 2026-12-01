@@ -1,18 +1,18 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://clrbjfs34s278"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_bmua5"]
-[ext_resource type="Resource" uid="uid://cekymfbn7b4xp" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/swiftswim.tres" id="2_adh0g"]
-[ext_resource type="Resource" uid="uid://chk8dkqaa84f" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/adaptability.tres" id="3_h4vjo"]
-[ext_resource type="Resource" uid="uid://dx3gs0q88nwkg" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/moldbreaker.tres" id="4_jgev0"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_nmmae"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_akwr0"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_kj1ll"]
-[ext_resource type="Resource" uid="uid://c2p8kox43ps4h" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/water.tres" id="8_sq8a2"]
-[ext_resource type="Resource" uid="uid://c4sneim2i7yoj" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ghost.tres" id="9_skagi"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_ckl0w"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/swiftswim.tres" id="2_3bwy7"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/adaptability.tres" id="3_xy1n8"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/moldbreaker.tres" id="4_6pc54"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_kw14m"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_ki6o7"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_diop8"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/water.tres" id="8_l8t83"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ghost.tres" id="9_sgxju"]
 
 [resource]
-script = ExtResource("6_akwr0")
-types = Array[ExtResource("7_kj1ll")]([ExtResource("8_sq8a2"), ExtResource("9_skagi")])
+script = ExtResource("6_ki6o7")
+types = Array[ExtResource("7_diop8")]([ExtResource("8_l8t83"), ExtResource("9_sgxju")])
 base_stats = Dictionary[String, int]({
 "atk": 112,
 "def": 65,
@@ -21,10 +21,10 @@ base_stats = Dictionary[String, int]({
 "spd": 75,
 "spe": 78
 })
-abilities = Dictionary[String, ExtResource("1_bmua5")]({
-"0": ExtResource("2_adh0g"),
-"1": ExtResource("3_h4vjo"),
-"H": ExtResource("4_jgev0")
+abilities = Dictionary[String, ExtResource("1_ckl0w")]({
+"0": ExtResource("2_3bwy7"),
+"1": ExtResource("3_xy1n8"),
+"H": ExtResource("4_6pc54")
 })
 weight_kg = 110.0
 height_m = 3.0
@@ -46,9 +46,9 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"blizzard": PackedStringArray("9M"),
 &"chillingwater": PackedStringArray("9M"),
 &"confuseray": PackedStringArray("9M"),
-&"crunch": PackedStringArray("9M", "9L32"),
-&"doubleedge": PackedStringArray("9M", "9L52"),
-&"endeavor": PackedStringArray("9M", "9E"),
+&"crunch": PackedStringArray("9L32", "9M"),
+&"doubleedge": PackedStringArray("9L52", "9M"),
+&"endeavor": PackedStringArray("9M"),
 &"endure": PackedStringArray("9M"),
 &"facade": PackedStringArray("9M"),
 &"flail": PackedStringArray("9L8"),
@@ -62,21 +62,20 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"icebeam": PackedStringArray("9M"),
 &"icefang": PackedStringArray("9M"),
 &"icywind": PackedStringArray("9M"),
-&"lastrespects": PackedStringArray("9E"),
 &"liquidation": PackedStringArray("9M"),
 &"muddywater": PackedStringArray("9M"),
 &"mudshot": PackedStringArray("9M"),
 &"nightshade": PackedStringArray("9M"),
 &"outrage": PackedStringArray("9M"),
 &"painsplit": PackedStringArray("9M"),
-&"phantomforce": PackedStringArray("9M", "9L1"),
+&"phantomforce": PackedStringArray("9L1", "9M"),
 &"protect": PackedStringArray("9M"),
 &"psychicfangs": PackedStringArray("9M"),
 &"raindance": PackedStringArray("9M"),
 &"rest": PackedStringArray("9M"),
 &"scaleshot": PackedStringArray("9M"),
-&"scaryface": PackedStringArray("9M", "9L20"),
-&"shadowball": PackedStringArray("9M", "9L1"),
+&"scaryface": PackedStringArray("9L20", "9M"),
+&"shadowball": PackedStringArray("9L1", "9M"),
 &"sleeptalk": PackedStringArray("9M"),
 &"snowscape": PackedStringArray("9M"),
 &"soak": PackedStringArray("9L28"),
@@ -86,10 +85,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"swift": PackedStringArray("9M"),
 &"tackle": PackedStringArray("9L4"),
 &"tailwhip": PackedStringArray("9L1"),
-&"takedown": PackedStringArray("9M", "9L36"),
+&"takedown": PackedStringArray("9L36", "9M"),
 &"terablast": PackedStringArray("9M"),
 &"thrash": PackedStringArray("9L48"),
-&"uproar": PackedStringArray("9M", "9L40"),
+&"uproar": PackedStringArray("9L40", "9M"),
 &"waterfall": PackedStringArray("9M"),
 &"watergun": PackedStringArray("9L1"),
 &"waterpulse": PackedStringArray("9M"),
@@ -108,4 +107,4 @@ key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "baseForme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoCondition", "eggGroups", "otherFormes", "formeOrder")
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "prevo", "evoType", "evoCondition", "baseForme", "otherFormes", "formeOrder", "gender")

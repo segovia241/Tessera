@@ -1,16 +1,16 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dxihsj503tl1n"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_5fvy2"]
-[ext_resource type="Resource" uid="uid://dkgqhqftli3hf" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/waterbubble.tres" id="2_j01qp"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_d1bo7"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_tv46r"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_1t786"]
-[ext_resource type="Resource" uid="uid://c2p8kox43ps4h" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/water.tres" id="6_7kou1"]
-[ext_resource type="Resource" uid="uid://ql41jrc0kgi3" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/bug.tres" id="7_2646q"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_y07g0"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/waterbubble.tres" id="2_7bmqq"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_lsu25"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_yjf5y"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_w1rrl"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/water.tres" id="6_g7epv"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/bug.tres" id="7_ab01f"]
 
 [resource]
-script = ExtResource("4_tv46r")
-types = Array[ExtResource("5_1t786")]([ExtResource("6_7kou1"), ExtResource("7_2646q")])
+script = ExtResource("4_yjf5y")
+types = Array[ExtResource("5_w1rrl")]([ExtResource("6_g7epv"), ExtResource("7_ab01f")])
 base_stats = Dictionary[String, int]({
 "atk": 70,
 "def": 92,
@@ -19,8 +19,8 @@ base_stats = Dictionary[String, int]({
 "spd": 132,
 "spe": 42
 })
-abilities = Dictionary[String, ExtResource("1_5fvy2")]({
-"0": ExtResource("2_j01qp")
+abilities = Dictionary[String, ExtResource("1_y07g0")]({
+"0": ExtResource("2_7bmqq")
 })
 weight_kg = 217.5
 height_m = 3.1
@@ -35,11 +35,11 @@ evos = PackedStringArray()
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aquaring": PackedStringArray("7L26"),
 &"attract": PackedStringArray("7M"),
-&"bite": PackedStringArray("7L21", "7S0"),
+&"bite": PackedStringArray("7L21"),
 &"blizzard": PackedStringArray("7M"),
 &"bubble": PackedStringArray("7L1"),
-&"bubblebeam": PackedStringArray("7L16", "7S0"),
-&"bugbite": PackedStringArray("7T", "7L1", "7S0"),
+&"bubblebeam": PackedStringArray("7L16"),
+&"bugbite": PackedStringArray("7L1", "7L13", "7T"),
 &"confide": PackedStringArray("7M"),
 &"crunch": PackedStringArray("7L38"),
 &"doubleteam": PackedStringArray("7M"),
@@ -51,11 +51,11 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"hiddenpower": PackedStringArray("7M"),
 &"icebeam": PackedStringArray("7M"),
 &"icywind": PackedStringArray("7T"),
-&"infestation": PackedStringArray("7M", "7L1"),
+&"infestation": PackedStringArray("7L1", "7L5", "7M"),
 &"irondefense": PackedStringArray("7T"),
 &"laserfocus": PackedStringArray("7T"),
-&"leechlife": PackedStringArray("7M", "7L33"),
-&"liquidation": PackedStringArray("7T", "7L57"),
+&"leechlife": PackedStringArray("7L33", "7M"),
+&"liquidation": PackedStringArray("7L57", "7T"),
 &"lunge": PackedStringArray("7L45"),
 &"magiccoat": PackedStringArray("7T"),
 &"magicroom": PackedStringArray("7T"),
@@ -73,7 +73,7 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"sleeptalk": PackedStringArray("7M"),
 &"snore": PackedStringArray("7T"),
 &"soak": PackedStringArray("7L1"),
-&"spiderweb": PackedStringArray("7L1", "7S0"),
+&"spiderweb": PackedStringArray("7L1", "7L8"),
 &"substitute": PackedStringArray("7M"),
 &"surf": PackedStringArray("7M"),
 &"swagger": PackedStringArray("7M"),
@@ -84,16 +84,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wonderroom": PackedStringArray("7T"),
 &"xscissor": PackedStringArray("7M")
 })
-learnset_data = {
-"eventData": [{
-"generation": 7.0,
-"level": 25.0,
-"moves": ["spiderweb", "bugbite", "bubblebeam", "bite"],
-"perfectIVs": 3.0,
-"pokeball": "pokeball"
-}],
-"eventOnly": true
-}
 pending_callbacks = PackedStringArray()
 id = &"araquanidtotem"
 name = "Araquanid-Totem"
@@ -101,4 +91,4 @@ num = 752
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "baseSpecies", "forme", "tags")

@@ -1,18 +1,18 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://ckjcxpl7m3jyd"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_6kaiw"]
-[ext_resource type="Resource" uid="uid://ws512bb04blh" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/pickup.tres" id="2_2j1vc"]
-[ext_resource type="Resource" uid="uid://c2oh7evxgd8k4" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/frisk.tres" id="3_6cp4q"]
-[ext_resource type="Resource" uid="uid://dgohqg8xkopjh" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/insomnia.tres" id="4_3mqq4"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_llwqa"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_68vvv"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_4dwrj"]
-[ext_resource type="Resource" uid="uid://c4sneim2i7yoj" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ghost.tres" id="8_vwtxk"]
-[ext_resource type="Resource" uid="uid://bducu4sfhe4ni" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/grass.tres" id="9_p723w"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_ifa6k"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/pickup.tres" id="2_d5t3k"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/frisk.tres" id="3_30eha"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/insomnia.tres" id="4_y1sui"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_ix8g8"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_3w3eu"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_7xhjn"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/ghost.tres" id="8_mjttm"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/grass.tres" id="9_4l5v7"]
 
 [resource]
-script = ExtResource("6_68vvv")
-types = Array[ExtResource("7_4dwrj")]([ExtResource("8_vwtxk"), ExtResource("9_p723w")])
+script = ExtResource("6_3w3eu")
+types = Array[ExtResource("7_7xhjn")]([ExtResource("8_mjttm"), ExtResource("9_4l5v7")])
 base_stats = Dictionary[String, int]({
 "atk": 66,
 "def": 70,
@@ -21,10 +21,10 @@ base_stats = Dictionary[String, int]({
 "spd": 55,
 "spe": 46
 })
-abilities = Dictionary[String, ExtResource("1_6kaiw")]({
-"0": ExtResource("2_2j1vc"),
-"1": ExtResource("3_6cp4q"),
-"H": ExtResource("4_3mqq4")
+abilities = Dictionary[String, ExtResource("1_ifa6k")]({
+"0": ExtResource("2_d5t3k"),
+"1": ExtResource("3_30eha"),
+"H": ExtResource("4_y1sui")
 })
 weight_kg = 7.5
 height_m = 0.5
@@ -36,6 +36,59 @@ forme = "Large"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Gourgeist-Large")
+learnset = Dictionary[StringName, PackedStringArray]({
+&"allyswitch": PackedStringArray("8M"),
+&"astonish": PackedStringArray("8L1"),
+&"attract": PackedStringArray("8M"),
+&"bulletseed": PackedStringArray("8L20", "8M"),
+&"confuseray": PackedStringArray("8L8"),
+&"curse": PackedStringArray("8E"),
+&"darkpulse": PackedStringArray("8M"),
+&"destinybond": PackedStringArray("8E"),
+&"disable": PackedStringArray("8E"),
+&"endure": PackedStringArray("8M"),
+&"energyball": PackedStringArray("8M"),
+&"facade": PackedStringArray("8M"),
+&"fireblast": PackedStringArray("8M"),
+&"flamethrower": PackedStringArray("8M"),
+&"foulplay": PackedStringArray("8M"),
+&"gigadrain": PackedStringArray("8M"),
+&"grassknot": PackedStringArray("8M"),
+&"grassyglide": PackedStringArray("8T"),
+&"gyroball": PackedStringArray("8M"),
+&"hex": PackedStringArray("8M"),
+&"imprison": PackedStringArray("8M"),
+&"leechseed": PackedStringArray("8L16"),
+&"lightscreen": PackedStringArray("8M"),
+&"mysticalfire": PackedStringArray("8M"),
+&"painsplit": PackedStringArray("8L44"),
+&"poltergeist": PackedStringArray("8T"),
+&"protect": PackedStringArray("8M"),
+&"psychic": PackedStringArray("8M"),
+&"razorleaf": PackedStringArray("8L12"),
+&"rest": PackedStringArray("8M"),
+&"rockslide": PackedStringArray("8M"),
+&"round": PackedStringArray("8M"),
+&"safeguard": PackedStringArray("8M"),
+&"scaryface": PackedStringArray("8L24", "8M"),
+&"seedbomb": PackedStringArray("8L32", "8M"),
+&"shadowball": PackedStringArray("8L36", "8M"),
+&"shadowsneak": PackedStringArray("8L4"),
+&"skillswap": PackedStringArray("8M"),
+&"skittersmack": PackedStringArray("8T"),
+&"sleeptalk": PackedStringArray("8M"),
+&"sludgebomb": PackedStringArray("8M"),
+&"snore": PackedStringArray("8M"),
+&"solarbeam": PackedStringArray("8M"),
+&"substitute": PackedStringArray("8M"),
+&"sunnyday": PackedStringArray("8M"),
+&"thief": PackedStringArray("8M"),
+&"trick": PackedStringArray("8L40", "8M"),
+&"trickortreat": PackedStringArray("8L1", "8L12", "8L24", "8L36"),
+&"trickroom": PackedStringArray("8M"),
+&"willowisp": PackedStringArray("8M"),
+&"worryseed": PackedStringArray("8L28")
+})
 pending_callbacks = PackedStringArray()
 id = &"pumpkaboolarge"
 name = "Pumpkaboo-Large"
@@ -44,4 +97,4 @@ key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "baseSpecies", "forme", "evos")

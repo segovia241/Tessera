@@ -1,16 +1,16 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://byoe240jqhqyc"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_08q31"]
-[ext_resource type="Resource" uid="uid://b6eph1win7esh" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/shedskin.tres" id="2_ds8it"]
-[ext_resource type="Resource" uid="uid://c6kqhffuie6aw" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/friendguard.tres" id="3_yt280"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_eh17r"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_prr8a"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_yly1b"]
-[ext_resource type="Resource" uid="uid://ql41jrc0kgi3" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/bug.tres" id="7_ik76m"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_3pnei"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/shedskin.tres" id="2_qqrxk"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/friendguard.tres" id="3_rwgom"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="4_n4efx"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="5_4cxx8"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="6_uwi4i"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/bug.tres" id="7_kyr31"]
 
 [resource]
-script = ExtResource("5_prr8a")
-types = Array[ExtResource("6_yly1b")]([ExtResource("7_ik76m")])
+script = ExtResource("5_4cxx8")
+types = Array[ExtResource("6_uwi4i")]([ExtResource("7_kyr31")])
 base_stats = Dictionary[String, int]({
 "atk": 22,
 "def": 60,
@@ -19,9 +19,9 @@ base_stats = Dictionary[String, int]({
 "spd": 30,
 "spe": 29
 })
-abilities = Dictionary[String, ExtResource("1_08q31")]({
-"0": ExtResource("2_ds8it"),
-"H": ExtResource("3_yt280")
+abilities = Dictionary[String, ExtResource("1_3pnei")]({
+"0": ExtResource("2_qqrxk"),
+"H": ExtResource("3_rwgom")
 })
 weight_kg = 8.4
 height_m = 0.3
@@ -34,12 +34,11 @@ prevo = "Scatterbug"
 evos = PackedStringArray("Vivillon", "Vivillon-Fancy")
 evo_level = 9
 learnset = Dictionary[StringName, PackedStringArray]({
-&"bugbite": PackedStringArray("9M", "7T", "6T"),
-&"electroweb": PackedStringArray("7T", "6T"),
-&"harden": PackedStringArray("9L1", "7L1", "6L1"),
-&"irondefense": PackedStringArray("9M", "7T", "6T"),
+&"bugbite": PackedStringArray("9M"),
+&"harden": PackedStringArray("9L1"),
+&"irondefense": PackedStringArray("9M"),
 &"pounce": PackedStringArray("9M"),
-&"protect": PackedStringArray("9M", "9L0", "7M", "7L1", "6M", "6L9"),
+&"protect": PackedStringArray("9L0", "9M"),
 &"strugglebug": PackedStringArray("9M"),
 &"terablast": PackedStringArray("9M")
 })
@@ -51,4 +50,4 @@ key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "evos", "prevo", "evoLevel")

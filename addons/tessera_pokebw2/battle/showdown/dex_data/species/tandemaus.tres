@@ -1,17 +1,17 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://jfhjd1g6noru"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_py4bg"]
-[ext_resource type="Resource" uid="uid://bwb23a7rch2jp" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/runaway.tres" id="2_ga5vu"]
-[ext_resource type="Resource" uid="uid://ws512bb04blh" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/pickup.tres" id="3_suk2d"]
-[ext_resource type="Resource" uid="uid://cpj06auu42aqe" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/owntempo.tres" id="4_a1v4h"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_fr32e"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_xci8c"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_25gan"]
-[ext_resource type="Resource" uid="uid://by0p7ekmlo5w1" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="8_xr38e"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_jy1lu"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/runaway.tres" id="2_7immq"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/pickup.tres" id="3_7bu28"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/owntempo.tres" id="4_pd0em"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="5_b1rhm"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="6_nkmt5"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="7_pw35j"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/normal.tres" id="8_x4d8g"]
 
 [resource]
-script = ExtResource("6_xci8c")
-types = Array[ExtResource("7_25gan")]([ExtResource("8_xr38e")])
+script = ExtResource("6_nkmt5")
+types = Array[ExtResource("7_pw35j")]([ExtResource("8_x4d8g")])
 base_stats = Dictionary[String, int]({
 "atk": 50,
 "def": 45,
@@ -20,10 +20,10 @@ base_stats = Dictionary[String, int]({
 "spd": 45,
 "spe": 75
 })
-abilities = Dictionary[String, ExtResource("1_py4bg")]({
-"0": ExtResource("2_ga5vu"),
-"1": ExtResource("3_suk2d"),
-"H": ExtResource("4_a1v4h")
+abilities = Dictionary[String, ExtResource("1_jy1lu")]({
+"0": ExtResource("2_7immq"),
+"1": ExtResource("3_7bu28"),
+"H": ExtResource("4_pd0em")
 })
 weight_kg = 1.8
 height_m = 0.3
@@ -38,32 +38,31 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M"),
 &"afteryou": PackedStringArray("9E"),
 &"agility": PackedStringArray("9M"),
-&"babydolleyes": PackedStringArray("9L1", "9S0"),
+&"babydolleyes": PackedStringArray("9L1"),
 &"batonpass": PackedStringArray("9M", "9E"),
 &"beatup": PackedStringArray("9L37"),
 &"bite": PackedStringArray("9E"),
-&"bulletseed": PackedStringArray("9M", "9L18"),
-&"celebrate": PackedStringArray("9S0"),
-&"charm": PackedStringArray("9M", "9L33"),
+&"bulletseed": PackedStringArray("9L18", "9M"),
+&"charm": PackedStringArray("9L33", "9M"),
 &"copycat": PackedStringArray("9L41"),
 &"crunch": PackedStringArray("9M"),
 &"dig": PackedStringArray("9M"),
 &"doubleedge": PackedStringArray("9M"),
 &"doublehit": PackedStringArray("9L14"),
-&"echoedvoice": PackedStringArray("9L5", "9S0"),
-&"encore": PackedStringArray("9M", "9L22"),
+&"echoedvoice": PackedStringArray("9L5"),
+&"encore": PackedStringArray("9L22", "9M"),
 &"endure": PackedStringArray("9M"),
 &"facade": PackedStringArray("9M"),
 &"faketears": PackedStringArray("9M"),
 &"feint": PackedStringArray("9E"),
 &"grassknot": PackedStringArray("9M"),
-&"helpinghand": PackedStringArray("9M", "9L8"),
-&"hypervoice": PackedStringArray("9M", "9L30"),
+&"helpinghand": PackedStringArray("9L8", "9M"),
+&"hypervoice": PackedStringArray("9L30", "9M"),
 &"lowkick": PackedStringArray("9M"),
 &"lowsweep": PackedStringArray("9M"),
 &"mudshot": PackedStringArray("9M"),
 &"mudslap": PackedStringArray("9M"),
-&"playrough": PackedStringArray("9M", "9L26"),
+&"playrough": PackedStringArray("9L26", "9M"),
 &"populationbomb": PackedStringArray("9L46"),
 &"pound": PackedStringArray("9L1"),
 &"protect": PackedStringArray("9M"),
@@ -74,27 +73,18 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"sleeptalk": PackedStringArray("9M"),
 &"substitute": PackedStringArray("9M"),
 &"sunnyday": PackedStringArray("9M"),
-&"superfang": PackedStringArray("9M", "9L11"),
+&"superfang": PackedStringArray("9L11", "9M"),
 &"swift": PackedStringArray("9M"),
 &"switcheroo": PackedStringArray("9E"),
 &"takedown": PackedStringArray("9M"),
 &"taunt": PackedStringArray("9M"),
-&"terablast": PackedStringArray("9M", "9S0"),
+&"terablast": PackedStringArray("9M"),
 &"thief": PackedStringArray("9M"),
 &"thunderwave": PackedStringArray("9M"),
 &"tickle": PackedStringArray("9E"),
 &"uturn": PackedStringArray("9M"),
 &"waterpulse": PackedStringArray("9M")
 })
-learnset_data = {
-"eventData": [{
-"generation": 9.0,
-"isHidden": true,
-"level": 5.0,
-"moves": ["celebrate", "terablast", "babydolleyes", "echoedvoice"],
-"pokeball": "cherishball"
-}]
-}
 pending_callbacks = PackedStringArray()
 id = &"tandemaus"
 name = "Tandemaus"
@@ -103,4 +93,4 @@ key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "evos")

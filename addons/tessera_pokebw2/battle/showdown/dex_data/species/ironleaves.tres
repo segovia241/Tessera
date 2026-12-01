@@ -1,16 +1,16 @@
-[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dh7p6ve62wctl"]
+[gd_resource type="Resource" script_class="BattleSpecies" format=3]
 
-[ext_resource type="Script" uid="uid://dgbwdl0pe1wop" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_ijg3o"]
-[ext_resource type="Resource" uid="uid://c8ax5xprvhmgn" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/quarkdrive.tres" id="2_tfbpn"]
-[ext_resource type="Script" uid="uid://ddy25q351n7kr" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_g6feh"]
-[ext_resource type="Script" uid="uid://c6ofe06kb1h1x" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_ad71f"]
-[ext_resource type="Script" uid="uid://drsmu4kdcafmb" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_pvl7w"]
-[ext_resource type="Resource" uid="uid://bducu4sfhe4ni" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/grass.tres" id="6_eyuwo"]
-[ext_resource type="Resource" uid="uid://blh3yf0emesjs" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/psychic.tres" id="7_vc7aj"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_ability.gd" id="1_tol20"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/abilities/quarkdrive.tres" id="2_u8ngi"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/effects/battle_effect.gd" id="3_5kfua"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_species.gd" id="4_2gn74"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/showdown/data/battle_type.gd" id="5_61p8x"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/grass.tres" id="6_8cbyq"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/battle/showdown/dex_data/types/psychic.tres" id="7_60ck2"]
 
 [resource]
-script = ExtResource("4_ad71f")
-types = Array[ExtResource("5_pvl7w")]([ExtResource("6_eyuwo"), ExtResource("7_vc7aj")])
+script = ExtResource("4_2gn74")
+types = Array[ExtResource("5_61p8x")]([ExtResource("6_8cbyq"), ExtResource("7_60ck2")])
 base_stats = Dictionary[String, int]({
 "atk": 130,
 "def": 88,
@@ -19,8 +19,8 @@ base_stats = Dictionary[String, int]({
 "spd": 108,
 "spe": 104
 })
-abilities = Dictionary[String, ExtResource("1_ijg3o")]({
-"0": ExtResource("2_tfbpn")
+abilities = Dictionary[String, ExtResource("1_tol20")]({
+"0": ExtResource("2_u8ngi")
 })
 weight_kg = 125.0
 height_m = 1.5
@@ -38,10 +38,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("9L84"),
 &"brickbreak": PackedStringArray("9M"),
 &"calmmind": PackedStringArray("9M"),
-&"closecombat": PackedStringArray("9M", "9L63"),
+&"closecombat": PackedStringArray("9L63", "9M"),
 &"coaching": PackedStringArray("9M"),
 &"doubleedge": PackedStringArray("9M"),
-&"electricterrain": PackedStringArray("9M", "9L1"),
+&"electricterrain": PackedStringArray("9M"),
 &"endure": PackedStringArray("9M"),
 &"energyball": PackedStringArray("9M"),
 &"facade": PackedStringArray("9M"),
@@ -52,21 +52,20 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"grassknot": PackedStringArray("9M"),
 &"grassyterrain": PackedStringArray("9M"),
 &"gravity": PackedStringArray("9M"),
-&"helpinghand": PackedStringArray("9M", "9L1"),
+&"helpinghand": PackedStringArray("9L1", "9M"),
 &"hyperbeam": PackedStringArray("9M"),
-&"imprison": PackedStringArray("9M", "9L70"),
+&"imprison": PackedStringArray("9L70", "9M"),
 &"irondefense": PackedStringArray("9M"),
-&"leafblade": PackedStringArray("9L49", "9S0"),
+&"leafblade": PackedStringArray("9L49"),
 &"leafstorm": PackedStringArray("9M"),
 &"leer": PackedStringArray("9L1"),
-&"magicalleaf": PackedStringArray("9M", "9L7", "9L07"),
-&"megahorn": PackedStringArray("9L77", "9S0"),
+&"magicalleaf": PackedStringArray("9L7", "9M"),
+&"megahorn": PackedStringArray("9L77"),
 &"metalsound": PackedStringArray("9M"),
 &"nightslash": PackedStringArray("9L28"),
 &"protect": PackedStringArray("9M"),
-&"psyblade": PackedStringArray("9L56", "9S0"),
+&"psyblade": PackedStringArray("9L56"),
 &"psychicterrain": PackedStringArray("9M"),
-&"quash": PackedStringArray("9L1"),
 &"quickattack": PackedStringArray("9L1"),
 &"quickguard": PackedStringArray("9L21"),
 &"rest": PackedStringArray("9M"),
@@ -77,10 +76,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"sleeptalk": PackedStringArray("9M"),
 &"smartstrike": PackedStringArray("9M"),
 &"solarbeam": PackedStringArray("9M"),
-&"solarblade": PackedStringArray("9M", "9L91"),
+&"solarblade": PackedStringArray("9L91", "9M"),
 &"substitute": PackedStringArray("9M"),
 &"swift": PackedStringArray("9M"),
-&"swordsdance": PackedStringArray("9M", "9L35", "9S0"),
+&"swordsdance": PackedStringArray("9L35", "9M"),
 &"takedown": PackedStringArray("9M"),
 &"taunt": PackedStringArray("9M"),
 &"terablast": PackedStringArray("9M"),
@@ -90,15 +89,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("9L1"),
 &"xscissor": PackedStringArray("9M")
 })
-learnset_data = {
-"eventData": [{
-"generation": 9.0,
-"level": 75.0,
-"moves": ["psyblade", "leafblade", "megahorn", "swordsdance"],
-"perfectIVs": 3.0
-}],
-"eventOnly": true
-}
 pending_callbacks = PackedStringArray()
 id = &"ironleaves"
 name = "Iron Leaves"
@@ -106,4 +96,4 @@ num = 1010
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
-raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "tags")
