@@ -533,6 +533,142 @@ func ext_id(type: String, path: String) -> String:
 	return id
 
 
+## The tile sets of a project (`.tres` files of type TileSet, outside `addons/`), sorted.
+static func tile_sets(p_project_dir: String) -> PackedStringArray:
+	var out: PackedStringArray = PackedStringArray()
+	_collect_tile_sets(p_project_dir, "", out)
+	out.sort()
+	return out
+
+
+static func _collect_tile_sets(p_project_dir: String, relative: String, out: PackedStringArray) -> void:
+	var dir: String = p_project_dir.path_join(relative)
+	for file: String in DirAccess.get_files_at(dir):
+		if file.get_extension() == "tres" and _head(dir.path_join(file)).begins_with("[gd_resource type=\"TileSet\""):
+			out.append("res://" + relative.path_join(file).trim_prefix("/"))
+	for sub: String in DirAccess.get_directories_at(dir):
+		if sub.begins_with(".") or (relative.is_empty() and sub in SKIPPED_DIRS):
+			continue
+		_collect_tile_sets(p_project_dir, relative.path_join(sub), out)
+
+
+## The layers painted with tiles (not the data layers), in drawing order.
+func tile_layers() -> Array[Layer]:
+	var out: Array[Layer] = []
+	for item: Layer in layers:
+		if not item.data:
+			out.append(item)
+	return out
+
+
+## Whether `layer_name` can name a new or renamed layer: a node name not used by another child of
+## the map's root.
+func can_name_layer(layer_name: String, renaming: Layer = null) -> bool:
+	if layer_name.strip_edges().is_empty() or layer_name != layer_name.validate_node_name():
+		return false
+	for node: TGodotText.Section in text.of_kind("node"):
+		if node.attribute("parent") == "." and node.attribute("name") == layer_name and (renaming == null or renaming.section != node):
+			return false
+	return true
+
+
+## The layer editing below changes the map's file at once and writes it (the caller saves pending
+## edits first and opens the map again after): `TMapHistory` does not undo it.
+
+## Adds an empty tile layer painted with the tile set at `tile_set_path`, drawn just over `under`
+## (null: under every other tile layer), over the characters when `above`.
+func add_layer(layer_name: String, tile_set_path: String, above: bool, under: Layer) -> Error:
+	if not can_name_layer(layer_name):
+		return ERR_ALREADY_EXISTS
+	var tile_set_id: String = ext_id("TileSet", tile_set_path)
+	var block: PackedStringArray = ["[node name=\"%s\" type=\"TileMapLayer\" parent=\".\"]" % layer_name]
+	if above:
+		block.append("z_index = 1")
+	block.append_array(["tile_set = ExtResource(\"%s\")" % tile_set_id, ""])
+	var at: int = -1
+	if under != null and under.section != null:
+		at = under.section.end
+	else:
+		for item: Layer in tile_layers():
+			if item.section != null:
+				at = item.section.start
+				break
+	if at < 0:
+		at = text.of_kind("node")[0].end
+	insert_text_lines(at, block)
+	return text.save()
+
+
+## Removes a tile layer and its cells.
+func remove_layer(item: Layer) -> Error:
+	if item == null or item.data or item.section == null:
+		return ERR_INVALID_PARAMETER
+	var lines: PackedStringArray = text.lines
+	for i: int in range(item.section.end - 1, item.section.start - 1, -1):
+		lines.remove_at(i)
+	text.lines = lines
+	reparse()
+	return text.save()
+
+
+func rename_layer(item: Layer, new_name: String) -> Error:
+	if item == null or item.data or item.section == null:
+		return ERR_INVALID_PARAMETER
+	if new_name == item.name:
+		return OK
+	if not can_name_layer(new_name, item):
+		return ERR_ALREADY_EXISTS
+	text.lines[item.section.start] = text.lines[item.section.start].replace("name=\"%s\"" % item.name, "name=\"%s\"" % new_name)
+	reparse()
+	return text.save()
+
+
+## Moves a tile layer `steps` places in the drawing order among the tile layers (positive: drawn
+## later, over the others).
+func move_layer(item: Layer, steps: int) -> Error:
+	var order: Array[Layer] = tile_layers()
+	var from: int = order.find(item)
+	var to: int = clampi(from + steps, 0, order.size() - 1)
+	if from < 0 or item.section == null or to == from:
+		return ERR_INVALID_PARAMETER if from < 0 else OK
+	var block: PackedStringArray = text.lines.slice(item.section.start, item.section.end)
+	var target: Layer = order[to]
+	var lines: PackedStringArray = text.lines
+	var insert_at: int = target.section.end if to > from else target.section.start
+	for i: int in range(item.section.end - 1, item.section.start - 1, -1):
+		lines.remove_at(i)
+	if insert_at > item.section.start:
+		insert_at -= block.size()
+	text.lines = lines.slice(0, insert_at) + block + lines.slice(insert_at)
+	reparse()
+	return text.save()
+
+
+## Paints a tile layer with another tile set (its cells stay: they name the new set's tiles).
+func set_layer_tile_set(item: Layer, tile_set_path: String) -> Error:
+	if item == null or item.data or item.section == null:
+		return ERR_INVALID_PARAMETER
+	var tile_set_id: String = ext_id("TileSet", tile_set_path)
+	text.set_property(item.section, "tile_set", "ExtResource(\"%s\")" % tile_set_id)
+	return text.save()
+
+
+## Draws a tile layer over the characters (`z_index` 1) or under them (no `z_index`, 0).
+func set_layer_above(item: Layer, above: bool) -> Error:
+	if item == null or item.data or item.section == null:
+		return ERR_INVALID_PARAMETER
+	var lines: PackedStringArray = text.lines
+	for i: int in range(item.section.start + 1, item.section.end):
+		if lines[i].begins_with("z_index = "):
+			lines.remove_at(i)
+			break
+	text.lines = lines
+	reparse()
+	if above:
+		text.set_property(item.section, "z_index", "1")
+	return text.save()
+
+
 static func _same(a: TTileCells.Tile, b: TTileCells.Tile) -> bool:
 	return (a == null and b == null) or (a != null and a.equals(b))
 

@@ -803,37 +803,232 @@ static func sheet_frame(sheet: Texture2D) -> Texture2D:
 
 ## One row per layer, top layer first: the eye shows or hides it, the name makes it the one painted.
 func _layers_panel() -> Control:
-	var box: VBoxContainer = TUi.vbox(0)
+	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_XS)
 	if map == null:
 		return box
+	var head: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
+	var title: Label = TUi.label("APP_EDITOR_LAYERS", TTokens.CAPTION)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(title)
+	var add: TIconButton = TIconButton.new()
+	add.icon_name = &"plus"
+	add.tooltip_text = "APP_EDITOR_LAYER_ADD"
+	add.pressed.connect(open_add_layer_dialog)
+	head.add_child(add)
+	box.add_child(head)
 	var group: ButtonGroup = ButtonGroup.new()
-	for i: int in range(map.layers.size() - 1, -1, -1):
-		var layer: TEditorMap.Layer = map.layers[i]
-		var row: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
-		var shown: CheckBox = CheckBox.new()
-		shown.button_pressed = map_view.is_layer_visible(layer.name)
-		shown.tooltip_text = "APP_EDITOR_LAYER_SHOWN"
-		shown.toggled.connect(func(on: bool) -> void: map_view.set_layer_visible(layer.name, on))
-		row.add_child(shown)
-		var pick: Button = Button.new()
-		pick.text = layer.name
-		pick.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-		pick.toggle_mode = true
-		pick.button_group = group
-		pick.theme_type_variation = TTokens.FLAT_BUTTON
-		pick.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		pick.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		pick.tooltip_text = "APP_EDITOR_LAYER_DATA" if layer.data else "APP_EDITOR_LAYER_PAINT"
-		pick.button_pressed = layer == map_view.active_layer
-		pick.pressed.connect(set_active_layer.bind(layer))
-		row.add_child(pick)
-		box.add_child(row)
+	var tile_layers: Array[TEditorMap.Layer] = map.tile_layers()
+	for i: int in range(tile_layers.size() - 1, -1, -1):
+		box.add_child(_layer_row(tile_layers[i], group, i, tile_layers.size()))
+	box.add_child(HSeparator.new())
+	for layer: TEditorMap.Layer in map.layers:
+		if layer.data:
+			box.add_child(_layer_row(layer, group, -1, 0))
 	var grid: CheckButton = CheckButton.new()
 	grid.text = "APP_EDITOR_GRID"
 	grid.button_pressed = map_view.show_grid
 	grid.toggled.connect(map_view.set_grid)
 	box.add_child(grid)
 	return box
+
+
+## A layer's row: shown, its name (painted when chosen), and for a tile layer (`index` in the
+## drawing order of `count`) up, down and a menu (rename, tile set, over the characters, delete).
+func _layer_row(layer: TEditorMap.Layer, group: ButtonGroup, index: int, count: int) -> Control:
+	var row: HBoxContainer = TUi.hbox(TTokens.SPACE_XS)
+	var shown: CheckBox = CheckBox.new()
+	shown.button_pressed = map_view.is_layer_visible(layer.name)
+	shown.tooltip_text = "APP_EDITOR_LAYER_SHOWN"
+	shown.toggled.connect(func(on: bool) -> void: map_view.set_layer_visible(layer.name, on))
+	row.add_child(shown)
+	var pick: Button = Button.new()
+	pick.text = layer.name + ("  ↑" if layer.z_index > 0 else "")
+	pick.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	pick.toggle_mode = true
+	pick.button_group = group
+	pick.theme_type_variation = TTokens.FLAT_BUTTON
+	pick.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	pick.clip_text = true
+	pick.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pick.tooltip_text = "APP_EDITOR_LAYER_DATA" if layer.data else "%s\n%s" % [tr("APP_EDITOR_LAYER_PAINT"), layer.tile_set_path]
+	pick.button_pressed = layer == map_view.active_layer
+	pick.pressed.connect(set_active_layer.bind(layer))
+	row.add_child(pick)
+	if index < 0:
+		return row
+	var up: TIconButton = TIconButton.new()
+	up.icon_name = &"chevron_up"
+	up.tooltip_text = "APP_EDITOR_LAYER_UP"
+	up.disabled = index == count - 1
+	up.pressed.connect(func() -> void: change_layers(func() -> Error: return map.move_layer(layer, 1), layer.name))
+	row.add_child(up)
+	var down: TIconButton = TIconButton.new()
+	down.icon_name = &"chevron_down"
+	down.tooltip_text = "APP_EDITOR_LAYER_DOWN"
+	down.disabled = index == 0
+	down.pressed.connect(func() -> void: change_layers(func() -> Error: return map.move_layer(layer, -1), layer.name))
+	row.add_child(down)
+	var more: TIconButton = TIconButton.new()
+	more.icon_name = &"settings"
+	more.tooltip_text = "APP_EDITOR_LAYER_MENU"
+	more.pressed.connect(_show_layer_menu.bind(layer, more))
+	row.add_child(more)
+	return row
+
+
+func _show_layer_menu(layer: TEditorMap.Layer, from: Control) -> void:
+	var menu: PopupMenu = PopupMenu.new()
+	menu.add_item(tr("APP_EDITOR_LAYER_RENAME"), 0)
+	menu.add_item(tr("APP_EDITOR_LAYER_TILE_SET"), 1)
+	menu.add_check_item(tr("APP_EDITOR_LAYER_ABOVE"), 2)
+	menu.set_item_checked(2, layer.z_index > 0)
+	menu.add_separator()
+	menu.add_item(tr("APP_EDITOR_LAYER_DELETE"), 3)
+	menu.id_pressed.connect(_on_layer_menu.bind(layer))
+	menu.popup_hide.connect(menu.queue_free)
+	add_child(menu)
+	menu.popup(Rect2i(Vector2i(from.get_screen_position() + Vector2(0, from.size.y)), Vector2i.ZERO))
+
+
+func _on_layer_menu(id: int, layer: TEditorMap.Layer) -> void:
+	match id:
+		0:
+			open_rename_layer_dialog(layer)
+		1:
+			open_layer_tile_set_dialog(layer)
+		2:
+			change_layers(func() -> Error: return map.set_layer_above(layer, layer.z_index <= 0), layer.name)
+		3:
+			ask_delete_layer(layer)
+
+
+## Changes the open map's layers: saves pending edits first, runs `change` (an `Error` back), then
+## opens the map again with the layer `keep` painted. Not an undo step.
+func change_layers(change: Callable, keep: String = "") -> bool:
+	if map == null or not save_map():
+		return false
+	var error: Error = change.call()
+	var res_path: String = map.res_path
+	var hidden_before: Dictionary[String, bool] = map_view.hidden_layers.duplicate()
+	open_map(res_path)
+	map_view.hidden_layers = hidden_before
+	if map != null and map.layer(keep) != null:
+		set_active_layer(map.layer(keep))
+	if tab_entries[_shown_tab].get("id") == &"tiles":
+		_show_tab(_shown_tab)
+	map_view.queue_redraw()
+	if error != OK:
+		TToast.show_message(self, tr("APP_EDITOR_LAYER_FAILED").format({"error": error_string(error)}), TToast.KIND_ERROR)
+		return false
+	return true
+
+
+## The tile sets a new layer can use: the project's, the data layers' own left out.
+func layer_tile_sets() -> PackedStringArray:
+	var data_sets: Dictionary[String, bool] = {}
+	for layer: TEditorMap.Layer in map.layers:
+		if layer.data:
+			data_sets[layer.tile_set_path] = true
+	var out: PackedStringArray = PackedStringArray()
+	for path: String in TEditorMap.tile_sets(project_path()):
+		if not data_sets.has(path):
+			out.append(path)
+	return out
+
+
+func _tile_set_picker(chosen: String) -> OptionButton:
+	var picker: OptionButton = OptionButton.new()
+	picker.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	picker.clip_text = true
+	picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for path: String in layer_tile_sets():
+		picker.add_item(path.trim_prefix("res://"))
+		picker.set_item_metadata(picker.item_count - 1, path)
+		if path == chosen:
+			picker.select(picker.item_count - 1)
+	return picker
+
+
+## "Add layer": its name, tile set (the painted layer's by default) and whether it is drawn over the
+## characters; it goes just over the painted layer.
+func open_add_layer_dialog() -> TDialog:
+	if map == null:
+		return null
+	var dialog: TDialog = TDialog.new()
+	dialog.title = "APP_EDITOR_LAYER_ADD"
+	var name_field: LineEdit = LineEdit.new()
+	name_field.placeholder_text = "APP_EDITOR_LAYER_NAME"
+	var suggested: String = "Layer"
+	var n: int = 2
+	while not map.can_name_layer(suggested):
+		suggested = "Layer%d" % n
+		n += 1
+	name_field.text = suggested
+	dialog.content.add_child(name_field)
+	var active: TEditorMap.Layer = map_view.active_layer if map_view.active_layer != null and not map_view.active_layer.data else null
+	var picker: OptionButton = _tile_set_picker(active.tile_set_path if active != null else "")
+	dialog.content.add_child(picker)
+	var above: CheckBox = CheckBox.new()
+	above.text = "APP_EDITOR_LAYER_ABOVE"
+	above.tooltip_text = "APP_EDITOR_LAYER_ABOVE_TIP"
+	dialog.content.add_child(above)
+	dialog.add_action("UI_CANCEL", TTokens.SECONDARY_BUTTON, true)
+	dialog.add_action("APP_EDITOR_CREATE", TTokens.PRIMARY_BUTTON).pressed.connect(func() -> void:
+		var layer_name: String = name_field.text.strip_edges()
+		if not map.can_name_layer(layer_name):
+			TToast.show_message(self, tr("APP_EDITOR_LAYER_BAD_NAME"), TToast.KIND_ERROR)
+			return
+		if picker.selected < 0:
+			return
+		var path: String = str(picker.get_item_metadata(picker.selected))
+		var under: TEditorMap.Layer = active
+		if change_layers(func() -> Error: return map.add_layer(layer_name, path, above.button_pressed, under), layer_name):
+			dialog.close())
+	dialog.open(self)
+	name_field.grab_focus.call_deferred()
+	return dialog
+
+
+func open_rename_layer_dialog(layer: TEditorMap.Layer) -> TDialog:
+	var dialog: TDialog = TDialog.new()
+	dialog.title = "APP_EDITOR_LAYER_RENAME"
+	var name_field: LineEdit = LineEdit.new()
+	name_field.text = layer.name
+	dialog.content.add_child(name_field)
+	dialog.add_action("UI_CANCEL", TTokens.SECONDARY_BUTTON, true)
+	dialog.add_action("APP_EDITOR_LAYER_RENAME", TTokens.PRIMARY_BUTTON).pressed.connect(func() -> void:
+		var new_name: String = name_field.text.strip_edges()
+		if new_name != layer.name and not map.can_name_layer(new_name, layer):
+			TToast.show_message(self, tr("APP_EDITOR_LAYER_BAD_NAME"), TToast.KIND_ERROR)
+			return
+		if change_layers(func() -> Error: return map.rename_layer(layer, new_name), new_name):
+			dialog.close())
+	dialog.open(self)
+	name_field.grab_focus.call_deferred()
+	return dialog
+
+
+func open_layer_tile_set_dialog(layer: TEditorMap.Layer) -> TDialog:
+	var dialog: TDialog = TDialog.new()
+	dialog.title = "APP_EDITOR_LAYER_TILE_SET"
+	dialog.content.add_child(TUi.wrapped_label("APP_EDITOR_LAYER_TILE_SET_HINT", TTokens.SECONDARY_TEXT))
+	var picker: OptionButton = _tile_set_picker(layer.tile_set_path)
+	dialog.content.add_child(picker)
+	dialog.add_action("UI_CANCEL", TTokens.SECONDARY_BUTTON, true)
+	dialog.add_action("APP_EDITOR_APPLY", TTokens.PRIMARY_BUTTON).pressed.connect(func() -> void:
+		if picker.selected < 0:
+			return
+		var path: String = str(picker.get_item_metadata(picker.selected))
+		if change_layers(func() -> Error: return map.set_layer_tile_set(layer, path), layer.name):
+			dialog.close())
+	dialog.open(self)
+	return dialog
+
+
+func ask_delete_layer(layer: TEditorMap.Layer) -> TConfirmDialog:
+	var d: TConfirmDialog = TConfirmDialog.ask(self, tr("APP_EDITOR_LAYER_DELETE"), tr("APP_EDITOR_LAYER_DELETE_ASK").format({"layer": layer.name}), tr("APP_EDITOR_LAYER_DELETE"), true)
+	d.confirmed.connect(func() -> void: change_layers(func() -> Error: return map.remove_layer(layer)))
+	return d
 
 
 ## The layer painted from now on; the palette follows its tile set.

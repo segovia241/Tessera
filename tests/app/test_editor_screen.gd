@@ -83,6 +83,7 @@ func run() -> void:
 	await _test_events(editor)
 	await _test_new_map(editor)
 	await _test_extras(editor)
+	await _test_layers(editor)
 	check(not view.is_layer_visible("Collision") and not view.is_layer_visible("Behavior"), "data layers start hidden")
 	check(editor.status_label.text.contains("petalburg_city"), "the status line names the map")
 	await _test_animated_tile(editor)
@@ -335,3 +336,31 @@ func _test_extras(editor: TEditorScreen) -> void:
 		dialog.close()
 	await _frames(2)
 
+
+## The Tiles tab's layers: "Add layer" saves the pending edits first, writes the layer just over
+## the painted one and paints it; moving and removing rebuild the list.
+func _test_layers(editor: TEditorScreen) -> void:
+	editor.show_tab_id(&"tiles")
+	var view: TMapView = editor.map_view
+	var ground: TEditorMap.Layer = editor.map.layer("Ground")
+	editor.set_active_layer(ground)
+	view.stamp = TTileStamp.single(TTileCells.Tile.make(0, Vector2i(2, 2)))
+	editor.set_tool(TMapView.Tool.PENCIL)
+	_mouse(view, MOUSE_BUTTON_LEFT, Vector2i(1, 1), true)
+	_mouse(view, MOUSE_BUTTON_LEFT, Vector2i(1, 1), false)
+	check(editor.map.history.is_dirty(), "layers: an unsaved stroke")
+	var dialog: TDialog = editor.open_add_layer_dialog()
+	check(dialog != null, "layers: Add layer asks its name and tile set")
+	if dialog != null:
+		dialog.close()
+	var under: TEditorMap.Layer = editor.map.layer("Ground")
+	var path: String = under.tile_set_path
+	check(editor.change_layers(func() -> Error: return editor.map.add_layer("Details", path, false, under), "Details"), "layers: added")
+	await _frames(2)
+	check(not editor.map.history.is_dirty() and editor.map.layer("Ground").cells.get_tile(Vector2i(1, 1)).atlas == Vector2i(2, 2), "layers: the stroke was saved first")
+	check(editor.map.layer("Details") != null and view.active_layer == editor.map.layer("Details"), "layers: the new layer is the one painted")
+	var names: PackedStringArray = PackedStringArray()
+	for layer: TEditorMap.Layer in editor.map.tile_layers():
+		names.append(layer.name)
+	check(names.find("Details") == names.find("Ground") + 1, "layers: just over the layer that was painted (%s)" % ", ".join(names))
+	check(editor.change_layers(func() -> Error: return editor.map.remove_layer(editor.map.layer("Details"))) and editor.map.layer("Details") == null, "layers: removed")

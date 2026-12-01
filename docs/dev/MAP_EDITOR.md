@@ -100,8 +100,19 @@ the file); `TEditorMap.save` writes its node after the last tile layer the first
 cells, with the map's data tile set, and reads the text again. A test loads such a saved scene in
 Godot and checks the painted cells.
 
-Side panel: the Tiles tab (the checkbox shows or hides a layer, the name makes it the one painted;
-the grid), then the other tabs. The tile palette is under the map (a split you can drag), shown
+Side panel: the Tiles tab, then the other tabs. The Tiles tab lists the tile layers, the one drawn
+last on top (the checkbox shows or hides a layer, the name makes it the one painted; "↑" marks a
+layer over the characters), then the data layers apart, then the grid. A map has as many tile layers
+as wanted: "+" adds one (its name, a tile set of the project, `TEditorMap.tile_sets`, and whether it
+is drawn over the characters) just over the painted layer; each layer's arrows move it in the
+drawing order and its menu renames it, changes its tile set (its cells stay) or its place over or
+under the characters, or deletes it (asking first). The game needs nothing else: `TesseraMap` reads
+every `TileMapLayer` (`z_index` over 0: over the characters). These changes edit the scene's text
+at once (`TEditorMap.add_layer`, `remove_layer`, `rename_layer`, `move_layer`,
+`set_layer_tile_set`, `set_layer_above`: the node block is added, removed, moved or its line
+changed, the tile set's `ext_resource` found or added); the screen saves pending edits first and
+opens the map again (`change_layers`), so they are not undo steps. Every layer has the map's size:
+`bounds` and Change size cover all of them. The tile palette is under the map (a split you can drag), shown
 with the Tiles tab: the active layer's tile set, whole, with a sheet picker when it has several and
 "Animated tile"; it keeps where each tile set and sheet was scrolled when the layer changes. Leaving the editor with
 unsaved changes asks first. The status line shows the map, its size in cells, the zoom and the hovered cell.

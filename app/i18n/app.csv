@@ -411,6 +411,22 @@ APP_EDITOR_NEW_MAP_NAME,"Name (route_105, my_town…)","Nombre (route_105, mi_pu
 APP_EDITOR_WIDTH,Width,Ancho
 APP_EDITOR_HEIGHT,Height,Alto
 APP_EDITOR_CREATE,Create,Crear
+APP_EDITOR_APPLY,Apply,Aplicar
+APP_EDITOR_LAYERS,Layers,Capas
+APP_EDITOR_LAYER_ADD,Add layer,Añadir capa
+APP_EDITOR_LAYER_NAME,Layer name,Nombre de la capa
+APP_EDITOR_LAYER_UP,Move up (drawn over),Subir (se dibuja encima)
+APP_EDITOR_LAYER_DOWN,Move down (drawn under),Bajar (se dibuja debajo)
+APP_EDITOR_LAYER_MENU,Layer options,Opciones de la capa
+APP_EDITOR_LAYER_RENAME,Rename,Renombrar
+APP_EDITOR_LAYER_TILE_SET,Tile set,Tileset
+APP_EDITOR_LAYER_TILE_SET_HINT,"The layer keeps its cells: they show the new tile set's tiles at the same places.","La capa conserva sus celdas: muestran las teselas del nuevo tileset en los mismos sitios."
+APP_EDITOR_LAYER_ABOVE,Over the characters,Encima de los personajes
+APP_EDITOR_LAYER_ABOVE_TIP,"Drawn over the player and the characters (treetops, roofs).","Se dibuja por encima del jugador y los personajes (copas de árboles, tejados)."
+APP_EDITOR_LAYER_DELETE,Delete layer,Borrar capa
+APP_EDITOR_LAYER_DELETE_ASK,"Delete the layer {layer} and everything painted on it? Unsaved changes are saved first; this cannot be undone.","¿Borrar la capa {layer} y todo lo pintado en ella? Antes se guardan los cambios pendientes; no se puede deshacer."
+APP_EDITOR_LAYER_BAD_NAME,"That name is empty, not valid or already used in this map.","Ese nombre está vacío, no es válido o ya se usa en este mapa."
+APP_EDITOR_LAYER_FAILED,The layers could not be changed: {error},No se pudieron cambiar las capas: {error}
 APP_EDITOR_NEW_MAP_BAD_NAME,Give the map a name.,Ponle un nombre al mapa.
 APP_EDITOR_NEW_MAP_EXISTS,A map with that name already exists.,Ya existe un mapa con ese nombre.
 APP_EDITOR_NEW_MAP_FAILED,The map could not be made.,No se pudo crear el mapa.
