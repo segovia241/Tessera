@@ -23,14 +23,9 @@ static func load_base_tables() -> Dictionary:
 	for table: String in TABLE_NAMES:
 		tables[TABLE_NAMES[table]] = PSLazyTable.new(_entry_loader(table),
 			ordered_ids(TABLE_NAMES[table], Array(BattleDex.get_all_ids(table))))
-	var species_ids: Array = Array(BattleDex.get_all_ids("species"))
-	var known: Dictionary[String, bool] = {}
-	for id: Variant in species_ids:
-		known[String(id)] = true
-	tables["FormatsData"] = PSLazyTable.new(func(id: String) -> Variant:
-		if not known.has(id):
-			return null
-		return FORMATS_ENTRY.duplicate(), null, func() -> Array: return species_ids)
+	var species_ids: Array = ordered_ids("FormatsData", Array(BattleDex.get_all_ids("species")))
+	tables["FormatsData"] = PSLazyTable.new(_derived_loader("FormatsData", _formats_data_of), null,
+		func() -> Array: return species_ids)
 	tables["Learnsets"] = PSLazyTable.new(_derived_loader("Learnsets", _learnset_of), null,
 		_derived_ids("Learnsets", _all_learnset_ids))
 	tables["PokemonGoData"] = PSLazyTable.new(_none, null, _no_ids)
@@ -128,9 +123,19 @@ static func _derived_loader(name: String, slow: Callable) -> Callable:
 
 ## Showdown's FormatsData: Tessera keeps no tiers (`tools/pokebw2/battle/trim_species_data.gd`), but
 ## the simulator's species lookup (`PSDexSpecies.getByID`) stops on a form whose base species has
-## no entry, so every species has this one. Tiers only matter to team validation and the Tier
-## Shift rule, which Tessera's battles do not use.
+## no entry, so each species that had one has this one instead (the index keeps them). A cosmetic
+## form has none: its lookup takes another way, which builds its name. Tiers only matter to team
+## validation and the Tier Shift rule, which Tessera's battles do not use.
 const FORMATS_ENTRY: Dictionary = {"tier": "Untiered"}
+
+
+## FormatsData of a species the index does not have (one a project made): `FORMATS_ENTRY`, none for
+## a cosmetic form.
+static func _formats_data_of(id: String) -> Variant:
+	var species: BattleSpecies = _species(id)
+	if species == null or bool(species.extra.get("isCosmeticForme", false)):
+		return null
+	return FORMATS_ENTRY.duplicate()
 
 
 

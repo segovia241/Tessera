@@ -6,8 +6,10 @@ extends SceneTree
 ## - from every other species, its competitive tiers, its "not in the current game" mark and its
 ##   Pokémon GO data (`REMOVED_FIELDS`); the species of past games (`Past`), the new Megas
 ##   (`Future`) and Let's Go's partners stay;
-## - the index's `FormatsData` and `PokemonGoData` tables, which held only those; the species
-##   entries left get the md5 of their new files, so the index still serves them.
+## - the index's `PokemonGoData` table; its `FormatsData` entries keep who has one (the simulator's
+##   species lookup needs it for a form's base species, and a cosmetic form must have none) with
+##   `PSDexBridge.FORMATS_ENTRY` as their data; every species entry left gets the md5 of its new
+##   file, so the index still serves it.
 ## Usage: `godot --headless --path . -s res://tools/pokebw2/battle/trim_species_data.gd`.
 
 const DEX_DIR: String = "res://addons/tessera_pokebw2/battle/showdown/dex_data/"
@@ -15,10 +17,10 @@ const SPECIES_DIR: String = DEX_DIR + "species"
 const INDEX_FILE: String = DEX_DIR + "index.res"
 const REMOVED_KINDS: PackedStringArray = ["CAP", "Custom"]
 const REMOVED_FIELDS: PackedStringArray = ["tier", "doubles_tier", "nat_dex_tier", "is_nonstandard", "pokemon_go", "pokemon_go_cosmetic"]
-const REMOVED_TABLES: PackedStringArray = ["FormatsData", "PokemonGoData"]
+const REMOVED_TABLES: PackedStringArray = ["PokemonGoData"]
 ## The index tables whose entries come from a species file (`PSDexBridge`: "Pokedex", and the
-## learnsets derived from the species).
-const SPECIES_TABLES: PackedStringArray = ["Pokedex", "Learnsets"]
+## learnsets and formats data derived from the species).
+const SPECIES_TABLES: PackedStringArray = ["Pokedex", "Learnsets", "FormatsData"]
 const RAW_KEYS: PackedStringArray = ["tier", "doublesTier", "natDexTier", "isNonstandard"]
 
 
@@ -93,6 +95,8 @@ func _trim_index(removed: PackedStringArray) -> void:
 			if not FileAccess.file_exists(source):
 				stale += 1
 				continue
+			if table == "FormatsData":
+				entry[0] = var_to_bytes(PSDexBridge.FORMATS_ENTRY.duplicate())
 			if table == "Pokedex":
 				var data: Variant = bytes_to_var(entry[0])
 				if data is Dictionary:

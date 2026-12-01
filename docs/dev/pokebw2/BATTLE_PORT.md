@@ -88,12 +88,15 @@ bash tests/run.sh test_battle_showdown    # 30 battles; TESSERA_BATTLE_FULL=1 TE
 Showdown makes up (Create-A-Pokémon and its custom ones: MissingNo., the Pokéstar costumes; 102
 files), and from the rest the competitive tiers (`tier`, `doubles_tier`, `nat_dex_tier`), the
 `is_nonstandard` mark and the Pokémon GO data. Species of past games (`Past`), the new Megas
-(`Future`) and Let's Go's partners stay. It rewrites the index without the `FormatsData` and
-`PokemonGoData` tables and with the new md5 of each species file, so the index still serves them
-(first load and turn times measured the same before and after). `PSDexBridge` gives every species
-the same placeholder FormatsData entry (`FORMATS_ENTRY`): the simulator's species lookup stops on a
-form whose base species has none (`PSDexSpecies.getByID`, "has no formats-data entry"), while the
-tiers themselves only matter to team validation and the Tier Shift rule.
+(`Future`) and Let's Go's partners stay. It rewrites the index without the `PokemonGoData` table,
+with the new md5 of each species file so the index still serves them (first load and turn times
+measured the same before and after), and keeps `FormatsData`'s entries with a placeholder
+(`PSDexBridge.FORMATS_ENTRY`) as their data: the simulator's species lookup stops on a form whose
+base species has no entry (`PSDexSpecies.getByID`, "has no formats-data entry"), and a cosmetic
+form must have none (its lookup then takes the way that builds its name, "Alcremie-Ruby-Cream").
+The tiers themselves only matter to team validation and the Tier Shift rule. The two recorded
+battles of Crucibelle's Mega (a Create-A-Pokémon) went with it: 522 recorded battles remain, all
+identical to Showdown (`TESSERA_BATTLE_FULL=1`, 6 minutes).
 
 Copy the export's `tests/fixtures/*.json` to `tests/pokebw2/battle/fixtures/showdown/` when they change. If
 the export changes a hand-written file, port that change by hand to the Tessera copy.
