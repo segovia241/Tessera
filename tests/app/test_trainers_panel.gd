@@ -40,6 +40,11 @@ func run() -> void:
 	panel.set_field("class", "lass")
 	check(TTrainerFiles.read(project, id)["class"] == "lass", "the class written")
 	check(TGameTexts.languages(project) == PackedStringArray(["en", "es"]), "the game's languages from its texts")
+	check(panel.language_picker != null and panel.language_picker.item_count == 2, "the dialogs' language is a picker of the game's languages")
+	var boxes: int = 0
+	for found: Node in panel.find_children("*", "TextEdit", true, false):
+		boxes += 1
+	check_eq(boxes, TTrainerFiles.MESSAGE_EVENTS.size(), "one box per event, in the language picked")
 	panel.set_message("BEFORE_BATTLE", "en", "You're in my sight!")
 	panel.set_message("BEFORE_BATTLE", "es", "¡Te tengo en la mira!")
 	panel.set_message("LAST_POKEMON_SENT", "es", "¡Mi último Pokémon!")

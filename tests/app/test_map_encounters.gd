@@ -108,6 +108,14 @@ func _test_panel(project: String) -> void:
 	picker.search.text = "pika"
 	picker.refresh()
 	check(picker.shown.has("Pikachu") and not picker.shown.has("Bulbasaur") and picker.shown[0].is_empty(), "picker: finds species, the first row empties")
+	var picked: PackedStringArray = PackedStringArray()
+	picker.chosen.connect(func(species_name: String) -> void: picked.append(species_name))
+	picker.popup()
+	for wheel: int in [MOUSE_BUTTON_WHEEL_DOWN, MOUSE_BUTTON_WHEEL_UP]:
+		picker.list.item_clicked.emit(1, Vector2.ZERO, wheel)
+	check(picked.is_empty() and picker.visible, "picker: the mouse wheel scrolls, it neither picks nor closes")
+	picker.list.item_clicked.emit(1, Vector2.ZERO, MOUSE_BUTTON_LEFT)
+	check(picked == PackedStringArray([picker.shown[1]]) and not picker.visible, "picker: a left click picks and closes")
 	picker.queue_free()
 	panel.queue_free()
 	await _frames(1)

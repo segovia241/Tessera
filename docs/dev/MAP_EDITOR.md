@@ -150,10 +150,11 @@ class's base money comes with it), single or double, base money, its dialogs and
 difficulty (with the IVs it gives) and four moves (by name from the battle dex, written by id; an
 empty one means the moves of its level). Every change is written at once.
 
-Dialogs are multi-language: for each event of `TTrainerFiles.MESSAGE_EVENTS` (before the battle,
-first damage, last Pokémon sent, last Pokémon under half its HP, on losing: B2W2's TRMSG_START,
-FIGHT_FIRST_DAMAGE, FIGHT_POKE_LAST, FIGHT_POKE_LAST_HP_HALF and LOSE) a box per language of the game,
-the columns of the project's `i18n/game.csv` (`app/services/t_game_texts.gd`, `TGameTexts`, which
+Dialogs are multi-language, one language at a time: a Language picker (the columns of the
+project's `i18n/game.csv`, by name; the choice kept while the app runs), then for each event of
+`TTrainerFiles.MESSAGE_EVENTS` (before the battle, first damage, last Pokémon sent, last Pokémon
+under half its HP, on losing: B2W2's TRMSG_START, FIGHT_FIRST_DAMAGE, FIGHT_POKE_LAST,
+FIGHT_POKE_LAST_HP_HALF and LOSE) its text in that language (game texts: `app/services/t_game_texts.gd`, `TGameTexts`, which
 reads and writes that file keeping its other rows). The trainer keeps each line's key in `messages`
 (`TRAINER_<ID>_<EVENT>`, made the first time the line is written; an older file's `intro` or
 `defeat` moves into it); duplicating copies the lines under the copy's keys, deleting removes them.

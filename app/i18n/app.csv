@@ -85,6 +85,8 @@ APP_TRAINERS_DIFFICULTY_TIP,"0 to 255, as B2W2: every IV is difficulty × 31 / 2
 APP_TRAINERS_IVS,IVs {iv},IV {iv}
 APP_TRAINERS_MOVES,Moves,Movimientos
 APP_TRAINERS_DIALOGS,Dialogs,Diálogos
+APP_TRAINERS_LANGUAGE,Language,Idioma
+APP_TRAINERS_NO_LINE,(says nothing),(no dice nada)
 APP_TRAINERS_EVENT_BEFORE_BATTLE,Before the battle,Antes del combate
 APP_TRAINERS_EVENT_BEFORE_BATTLE_TIP,When it spots the player or is talked to.,Cuando ve al jugador o le hablan.
 APP_TRAINERS_EVENT_FIRST_DAMAGE,First damage,Primer daño

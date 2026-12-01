@@ -2,7 +2,8 @@ class_name TSpeciesPicker
 extends PopupPanel
 ## A searchable list of the project's species and forms with their menu icons, to pick the species
 ## of an encounter slot (or any list with icons: `names` and `icon_of`, as the item picker). The first
-## row empties the choice. Emits `chosen` with the name ("" to empty).
+## row empties the choice. Emits `chosen` with the name ("" to empty) on a left click or Enter; the
+## mouse wheel only scrolls (ItemList reports wheel steps as clicks too).
 
 signal chosen(species_name: String)
 
@@ -43,7 +44,9 @@ func _init(p_project_dir: String = "", p_names: PackedStringArray = PackedString
 	list.fixed_icon_size = Vector2i(ICON, ICON)
 	list.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	list.item_activated.connect(_choose)
-	list.item_clicked.connect(func(index: int, _at: Vector2, _button: int) -> void: _choose(index))
+	list.item_clicked.connect(func(index: int, _at: Vector2, button: int) -> void:
+		if button == MOUSE_BUTTON_LEFT:
+			_choose(index))
 	box.add_child(list)
 	refresh()
 

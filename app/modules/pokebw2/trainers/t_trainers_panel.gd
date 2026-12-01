@@ -3,8 +3,8 @@ extends HBoxContainer
 ## The editor's Trainers module: the project's trainers (`TTrainerFiles`, `data/trainers/<id>.json`,
 ## which the game battles with) and the chosen one's sheet. On the left the list (searched by name or
 ## id), New, Duplicate and Delete; on the right the trainer: its class's sprite, name, class (the
-## class sets its base money), single or double battle, base money, its lines (each event in every
-## language of the game, in the game's texts), then its team of up to six Pokémon as B2W2's trainer Pokémon: species, level, held item,
+## class sets its base money), single or double battle, base money, its lines (each event in the
+## language picked among the game's, in the game's texts), then its team of up to six Pokémon as B2W2's trainer Pokémon: species, level, held item,
 ## ability (Auto: one of the species'), gender, difficulty (every IV is difficulty × 31 / 255) and
 ## four moves (none: the last four it learns by its level). Every change is written at once.
 
@@ -30,6 +30,9 @@ var _sheet: VBoxContainer = null
 var _picker: TSpeciesPicker = null
 var _icons: Dictionary[String, Texture2D] = {}
 var _sprites: Dictionary[String, Texture2D] = {}
+## The language the dialogs are shown and written in (kept while the app runs) and its picker.
+static var language: String = ""
+var language_picker: OptionButton = null
 
 
 func _init(p_project_dir: String = "") -> void:
@@ -287,44 +290,64 @@ func _trainer_card() -> Control:
 	return _card(row, TTokens.SPACE_M)
 
 
-## The trainer's lines: for each of `TTrainerFiles.MESSAGE_EVENTS`, its name, when it is said and a
-## box per language of the game (`TGameTexts`), written to the game's texts as it changes.
+## The trainer's lines in one language at a time: a picker of the game's languages (`TGameTexts`,
+## the columns of its texts), then for each of `TTrainerFiles.MESSAGE_EVENTS` its name, when it is
+## said and its text in that language, written to the game's texts as it changes.
 func _texts_card() -> Control:
 	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_M)
 	var head: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
 	head.add_child(_mark(&"info"))
-	head.add_child(TUi.label("APP_TRAINERS_DIALOGS", TTokens.CARD_TITLE))
-	box.add_child(head)
+	var title: Label = TUi.label("APP_TRAINERS_DIALOGS", TTokens.CARD_TITLE)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(title)
+	head.add_child(TUi.label("APP_TRAINERS_LANGUAGE", TTokens.FIELD_LABEL))
 	var languages: PackedStringArray = TGameTexts.languages(project_dir)
+	if not languages.has(language):
+		language = languages[0]
+	language_picker = OptionButton.new()
+	language_picker.fit_to_longest_item = false
+	language_picker.custom_minimum_size = Vector2(200, 0)
+	language_picker.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	for code: String in languages:
+		language_picker.add_item(language_name(code))
+		language_picker.set_item_metadata(language_picker.item_count - 1, code)
+		if code == language:
+			language_picker.select(language_picker.item_count - 1)
+	language_picker.item_selected.connect(func(i: int) -> void:
+		language = str(language_picker.get_item_metadata(i))
+		_build_sheet())
+	head.add_child(language_picker)
+	box.add_child(head)
 	for event: String in TTrainerFiles.MESSAGE_EVENTS:
 		var row: HBoxContainer = TUi.hbox(TTokens.SPACE_M)
 		var about: VBoxContainer = TUi.vbox(TTokens.SPACE_XS)
-		about.custom_minimum_size = Vector2(220, 0)
+		about.custom_minimum_size = Vector2(240, 0)
 		about.add_child(TUi.label("APP_TRAINERS_EVENT_" + event, TTokens.BODY_STRONG))
 		about.add_child(TUi.wrapped_label("APP_TRAINERS_EVENT_%s_TIP" % event, TTokens.CAPTION))
 		row.add_child(about)
-		var current: Dictionary[String, String] = TTrainerFiles.message_texts(project_dir, trainer, event)
-		for language: String in languages:
-			var column: VBoxContainer = TUi.vbox(TTokens.SPACE_XS)
-			column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			var tag: Label = TUi.label(language.to_upper(), TTokens.CAPTION)
-			tag.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-			column.add_child(tag)
-			var text: TextEdit = TextEdit.new()
-			text.text = current.get(language, "")
-			text.custom_minimum_size = Vector2(0, 60)
-			text.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
-			text.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-			text.text_changed.connect(func() -> void: set_message(event, language, text.text))
-			column.add_child(text)
-			row.add_child(column)
+		var text: TextEdit = TextEdit.new()
+		text.text = TTrainerFiles.message_texts(project_dir, trainer, event).get(language, "")
+		text.placeholder_text = tr("APP_TRAINERS_NO_LINE")
+		text.custom_minimum_size = Vector2(0, 60)
+		text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		text.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
+		text.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		var shown_language: String = language
+		text.text_changed.connect(func() -> void: set_message(event, shown_language, text.text))
+		row.add_child(text)
 		box.add_child(row)
 	return _card(box, TTokens.SPACE_M)
 
 
+## A language's name in the editor's language ("es": "Spanish"), with its code.
+static func language_name(code: String) -> String:
+	var shown: String = TranslationServer.get_locale_name(code)
+	return "%s (%s)" % [shown, code] if not shown.is_empty() else code
+
+
 ## Sets the trainer's line for an event in one language: the first time, the event gets its key in
 ## the game's texts (an older file's `intro` or `defeat` carried into it).
-func set_message(event: String, language: String, text: String) -> void:
+func set_message(event: String, in_language: String, text: String) -> void:
 	if trainer_id.is_empty():
 		return
 	var messages: Dictionary = trainer.get("messages", {}) as Dictionary
@@ -336,7 +359,7 @@ func set_message(event: String, language: String, text: String) -> void:
 		trainer["messages"] = messages
 		trainer.erase("intro" if event == "BEFORE_BATTLE" else ("defeat" if event == "ON_DEFEAT" else ""))
 		_save()
-	TGameTexts.set_text(project_dir, key, language, text)
+	TGameTexts.set_text(project_dir, key, in_language, text)
 
 
 func _team_card() -> Control:
