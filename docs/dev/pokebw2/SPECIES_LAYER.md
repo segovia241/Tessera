@@ -117,7 +117,10 @@ The layer is worked out against Showdown's own species, so a new Showdown releas
    battle data of all 1467 entries against `tests/fixtures/species_battle_snapshot.json`; when a
    change is meant, written again with `TESSERA_SNAPSHOT_UPDATE=1` and reviewed in git) and
    `test_species_learnset_snapshot` (what 1152 species and forms learn: their level-up moves as
-   the game reads them, an md5 of their TM, egg and tutor lists; `species_learnset_snapshot.json`).
+   the game reads them, an md5 of their TM, egg and tutor lists; `species_learnset_snapshot.json`),
+   and `test_battle_species_sweep` (each species and lasting form in a battle of its own against a
+   Pikachu, to the end: one in 15 by default, 79 in 33 s; all 1173 with `TESSERA_SWEEP_FULL=1`, 476
+   s, all ended with no error on 2026-12-01).
 
 `extract_showdown_layer.gd` refuses to run while `species_source.json` is there: on PokéAPI's
 species it would find no difference and empty the layer.
