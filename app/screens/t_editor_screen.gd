@@ -17,6 +17,7 @@ const SIDE_WIDTH: int = 420
 ## modules' groups, connections), step effects, and the modules' tabs.
 const BUILTIN_TABS: Array[Dictionary] = [
 	{"id": &"tiles", "title": "APP_EDITOR_TAB_TILES", "icon": &"grid"},
+	{"id": &"collision", "title": "APP_EDITOR_TAB_COLLISION", "icon": &"layers"},
 	{"id": &"events", "title": "APP_EDITOR_TAB_EVENTS", "icon": &"pointer"},
 ]
 const EFFECTS_TAB: Dictionary = {"id": &"effects", "title": "APP_EDITOR_TAB_EFFECTS", "icon": &"layers"}
@@ -84,6 +85,11 @@ var _palette_ids: Array[int] = []
 var _palette_scrolls: Dictionary[String, Vector2] = {}
 var _palette_key: String = ""
 var resize_button: TIconButton = null
+## Whether the Collision tab is shown (the data layers painted and drawn), and the layers each tab
+## paints, kept when the other one is shown.
+var collision_mode: bool = false
+var _tile_layer_name: String = ""
+var _data_layer_name: String = "Collision"
 ## The rail's modules and the pages they show.
 var module_buttons: Dictionary[StringName, TIconButton] = {}
 var module_pages: Dictionary[StringName, Control] = {}
@@ -570,7 +576,7 @@ func set_tool(value: TMapView.Tool) -> void:
 	if value == TMapView.Tool.SELECT and shown != &"events":
 		show_tab_id(&"events")
 	elif value != TMapView.Tool.SELECT and shown == &"events":
-		show_tab_id(&"tiles")
+		show_tab_id(&"collision" if collision_mode else &"tiles")
 
 
 ## Shows the tab with this id. True when there is one.
@@ -684,9 +690,15 @@ func _show_tab(index: int) -> void:
 	elif entry.get("id") == &"tiles" and map_view.tool == TMapView.Tool.SELECT:
 		set_tool(TMapView.Tool.PENCIL)
 	_syncing_tool = false
+	if entry.get("id") == &"collision":
+		_enter_collision()
+	elif entry.get("id") == &"tiles":
+		_leave_collision()
 	match entry.get("id"):
 		&"tiles":
 			panel = _tiles_panel()
+		&"collision":
+			panel = _collision_panel()
 		&"events":
 			panel = _events_panel()
 		&"effects":
@@ -820,16 +832,75 @@ func _layers_panel() -> Control:
 	var tile_layers: Array[TEditorMap.Layer] = map.tile_layers()
 	for i: int in range(tile_layers.size() - 1, -1, -1):
 		box.add_child(_layer_row(tile_layers[i], group, i, tile_layers.size()))
-	box.add_child(HSeparator.new())
-	for layer: TEditorMap.Layer in map.layers:
-		if layer.data:
-			box.add_child(_layer_row(layer, group, -1, 0))
 	var grid: CheckButton = CheckButton.new()
 	grid.text = "APP_EDITOR_GRID"
 	grid.button_pressed = map_view.show_grid
 	grid.toggled.connect(map_view.set_grid)
 	box.add_child(grid)
 	return box
+
+
+## The Collision tab (porymap's): the data layers, painted from the palette under the map, and how
+## see-through they are drawn.
+func _collision_panel() -> Control:
+	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_XS)
+	if map == null:
+		return null
+	box.add_child(TUi.label("APP_EDITOR_TAB_COLLISION", TTokens.CAPTION))
+	var group: ButtonGroup = ButtonGroup.new()
+	for layer: TEditorMap.Layer in map.layers:
+		if layer.data:
+			box.add_child(_layer_row(layer, group, -1, 0))
+	box.add_child(TUi.wrapped_label("%s\n%s" % [tr("APP_EDITOR_DATA_COLLISION_TIP"), tr("APP_EDITOR_DATA_BEHAVIOR_TIP")], TTokens.SECONDARY_TEXT))
+	var row: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
+	var label: Label = TUi.label("APP_EDITOR_DATA_OPACITY", TTokens.FIELD_LABEL)
+	row.add_child(label)
+	var opacity: HSlider = HSlider.new()
+	opacity.min_value = 0.1
+	opacity.max_value = 1.0
+	opacity.step = 0.05
+	opacity.value = map_view.data_alpha
+	opacity.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	opacity.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	opacity.value_changed.connect(func(value: float) -> void:
+		map_view.data_alpha = value
+		map_view.queue_redraw())
+	row.add_child(opacity)
+	box.add_child(row)
+	return box
+
+
+## Into the Collision tab: the data layers show and the last one painted there is painted again.
+func _enter_collision() -> void:
+	if map == null:
+		collision_mode = true
+		return
+	collision_mode = true
+	for layer: TEditorMap.Layer in map.layers:
+		if layer.data:
+			map_view.set_layer_visible(layer.name, true)
+	var target: TEditorMap.Layer = map.layer(_data_layer_name)
+	if target == null or not target.data:
+		for layer: TEditorMap.Layer in map.layers:
+			if layer.data:
+				target = layer
+				break
+	if target != null and target != map_view.active_layer:
+		set_active_layer(target)
+
+
+## Back to the Tiles tab: the data layers hide and the tile layer painted before is painted again.
+func _leave_collision() -> void:
+	if not collision_mode:
+		return
+	collision_mode = false
+	if map == null:
+		return
+	for layer: TEditorMap.Layer in map.layers:
+		if layer.data:
+			map_view.set_layer_visible(layer.name, false)
+	var target: TEditorMap.Layer = map.layer(_tile_layer_name)
+	set_active_layer(target if target != null and not target.data else _first_tile_layer())
 
 
 ## A layer's row: shown, its name (painted when chosen), and for a tile layer (`index` in the
@@ -1036,6 +1107,10 @@ func set_active_layer(layer: TEditorMap.Layer) -> void:
 	var changed_set: bool = map_view.active_layer == null or layer == null or map_view.active_layer.tile_set != layer.tile_set
 	map_view.active_layer = layer
 	if layer != null and layer.data:
+		_data_layer_name = layer.name
+	elif layer != null:
+		_tile_layer_name = layer.name
+	if layer != null and layer.data:
 		map_view.set_layer_visible(layer.name, true)
 	if changed_set:
 		map_view.stamp = null
@@ -1151,9 +1226,9 @@ func _restore_palette_scroll(back: Vector2) -> void:
 	_palette_scroll.scroll_vertical = int(back.y)
 
 
-## The palette shows with the Tiles tab of the Maps module.
+## The palette shows with the Tiles and Collision tabs of the Maps module.
 func _palette_wanted() -> bool:
-	return not tab_entries.is_empty() and tab_entries[_shown_tab].get("id") == &"tiles"
+	return not tab_entries.is_empty() and tab_entries[_shown_tab].get("id") in [&"tiles", &"collision"]
 
 
 ## Asks for a sprite sheet, then opens the animated tile window for it.

@@ -32,6 +32,8 @@ const SCROLL_STEP: float = 48.0
 const FIT_MARGIN: float = 24.0
 ## How see-through the data layers (collision, behavior) are over the map.
 const DATA_ALPHA: float = 0.6
+## How see-through the data layers are drawn over the map (the Collision tab's slider).
+var data_alpha: float = DATA_ALPHA
 ## How often animated tiles are redrawn (seconds).
 const ANIMATION_STEP: float = 1.0 / 30.0
 ## How strong the grid lines are over the tiles (the theme's strong border colour).
@@ -192,7 +194,7 @@ func _draw() -> void:
 	for layer: TEditorMap.Layer in ordered:
 		if layer.tile_set == null or hidden_layers.has(layer.name):
 			continue
-		var tint: Color = Color(1, 1, 1, DATA_ALPHA) if layer.data else Color.WHITE
+		var tint: Color = Color(1, 1, 1, data_alpha) if layer.data else Color.WHITE
 		for cell: Vector2i in layer.cells.cells:
 			var target: Rect2 = Rect2(Vector2(cell) * tile, tile)
 			if not view.intersects(target):

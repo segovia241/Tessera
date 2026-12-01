@@ -63,7 +63,7 @@ func run() -> void:
 	editor.show_tab_id(&"tiles")
 	await _frames(2)
 	var checks: Array[Node] = editor.find_children("*", "CheckBox", true, false)
-	check(checks.size() == 5, "the Tiles tab lists the map's layers (%d)" % checks.size())
+	check(checks.size() == editor.map.tile_layers().size(), "the Tiles tab lists the map's tile layers, the data layers apart (%d)" % checks.size())
 	check(editor.maps_list.item_count == editor.maps.size() and editor.maps_dock.visible, "the map list is on the left")
 	editor.maps_filter.text = "route"
 	editor.maps_filter.text_changed.emit("route")
@@ -84,6 +84,7 @@ func run() -> void:
 	await _test_new_map(editor)
 	await _test_extras(editor)
 	await _test_layers(editor)
+	await _test_collision_tab(editor)
 	check(not view.is_layer_visible("Collision") and not view.is_layer_visible("Behavior"), "data layers start hidden")
 	check(editor.status_label.text.contains("petalburg_city"), "the status line names the map")
 	await _test_animated_tile(editor)
@@ -364,3 +365,25 @@ func _test_layers(editor: TEditorScreen) -> void:
 		names.append(layer.name)
 	check(names.find("Details") == names.find("Ground") + 1, "layers: just over the layer that was painted (%s)" % ", ".join(names))
 	check(editor.change_layers(func() -> Error: return editor.map.remove_layer(editor.map.layer("Details"))) and editor.map.layer("Details") == null, "layers: removed")
+
+
+## The Collision tab: the data layers show and are painted, the palette shows theirs, a painting
+## tool keeps the tab; back on Tiles they hide and the tile layer painted before comes back.
+func _test_collision_tab(editor: TEditorScreen) -> void:
+	editor.show_tab_id(&"tiles")
+	var view: TMapView = editor.map_view
+	editor.set_active_layer(editor.map.layer("Cover"))
+	check(editor.show_tab_id(&"collision") and editor.collision_mode, "collision: its own tab")
+	await _frames(2)
+	check(view.active_layer != null and view.active_layer.data and view.is_layer_visible("Collision") and view.is_layer_visible("Behavior"), "collision: the data layers show and one is painted")
+	check(editor.palette_dock.visible and editor.palette.tile_set == view.active_layer.tile_set, "collision: the palette shows the data tiles")
+	editor.set_active_layer(editor.map.layer("Behavior"))
+	editor.set_tool(TMapView.Tool.SELECT)
+	editor.set_tool(TMapView.Tool.PENCIL)
+	check(editor.tab_entries[editor._shown_tab].get("id") == &"collision", "collision: a painting tool after the events comes back to it")
+	editor.show_tab_id(&"tiles")
+	check(not editor.collision_mode and view.active_layer == editor.map.layer("Cover"), "collision: back on Tiles, the tile layer painted before")
+	check(not view.is_layer_visible("Collision") and not view.is_layer_visible("Behavior"), "collision: the data layers hide")
+	editor.show_tab_id(&"collision")
+	check(view.active_layer == editor.map.layer("Behavior"), "collision: and the data layer painted there is kept")
+	editor.show_tab_id(&"tiles")

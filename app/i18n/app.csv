@@ -45,6 +45,8 @@ APP_EDITOR_SHOW_FOLDER,Show in file manager,Mostrar en el gestor de archivos
 APP_EDITOR_MODULE_MAPS,Maps,Mapas
 APP_EDITOR_MODULE_DATA,Data,Datos
 APP_EDITOR_TAB_TILES,Tiles,Teselas
+APP_EDITOR_TAB_COLLISION,Collision,Colisión
+APP_EDITOR_DATA_OPACITY,Opacity,Opacidad
 APP_EDITOR_TOGGLE_PANEL,Toggle panel,Mostrar u ocultar el panel
 APP_ERR_COPY,Could not copy {path} ({error}).,No se ha podido copiar {path} ({error}).
 APP_ERR_DELETE,Could not delete the folder ({error}).,No se ha podido eliminar la carpeta ({error}).

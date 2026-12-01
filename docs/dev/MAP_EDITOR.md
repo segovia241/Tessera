@@ -93,9 +93,12 @@ fishing, fishing in ripples, Emerald's three rods; with how many slots are fille
 row per slot: its chance, the species with its menu icon (`TSpeciesPicker`, a search over the
 project's dex with lazily loaded icons) and the levels. Every change is written to the table.
 
-Data layers (`Collision`, `Behavior`) are painted like the others with their own palette pages
-(Collision, Behaviour). They start hidden and are drawn see-through (`DATA_ALPHA`) over the map;
-picking one as the active layer shows it. A map without a `Behavior` layer gets one (empty, not in
+Data layers (`Collision`, `Behavior`) have their own tab, Collision (porymap's), next to Tiles:
+there they show over the map, see-through (`TMapView.data_alpha`, the tab's Opacity slider, from
+`DATA_ALPHA`), and the palette under the map shows their pages (Collision, Behaviour); back on Tiles
+they hide again. Each tab paints the layer last chosen in it (`_tile_layer_name`,
+`_data_layer_name`), and a painting tool chosen after the events goes back to the tab it came from.
+The Tiles tab lists only the tile layers. A map without a `Behavior` layer gets one (empty, not in
 the file); `TEditorMap.save` writes its node after the last tile layer the first time it holds
 cells, with the map's data tile set, and reads the text again. A test loads such a saved scene in
 Godot and checks the painted cells.
@@ -129,7 +132,8 @@ A rail on the far left holds the editor's modules: Maps (everything below) and D
 tabs about the whole project rather than one map (`"area": &"data"` in `TAppModule.editor_tabs`:
 the Pokémon module's marts), shown only when there is one. `show_tab_id` opens a tab of either.
 
-Tabs across the top, each its own page in the right panel: Tiles (layers, then the palette), Events
+Tabs across the top, each its own page in the right panel: Tiles (the tile layers), Collision (the
+data layers), Events
 (add, the map's events with their sprites, the selected one's properties), one tab per map property
 group (Place, Music and weather, Rules, the modules' groups such as Pokémon, Connections), Effects,
 then the modules' map tabs (Wild Pokémon). The map list sits on the left with a filter; the toolbar's
