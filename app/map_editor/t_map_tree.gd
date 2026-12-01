@@ -103,7 +103,7 @@ func set_view(value: View) -> void:
 ## Marks the open map.
 func set_current(res_path: String) -> void:
 	current = res_path
-	refresh()
+	refresh.call_deferred()
 
 
 ## The maps listed now, in the tree's order.

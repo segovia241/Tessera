@@ -95,6 +95,14 @@ year's table into one of its own), the kind (grass, dark grass, shaking grass, S
 fishing, fishing in ripples, Emerald's three rods; with how many slots are filled), its rate, and a
 row per slot: its chance, the species with its menu icon (`TSpeciesPicker`, a search over the
 project's dex with lazily loaded icons) and the levels. Every change is written to the table.
+The tab is wide (the map's place) and laid out as a bar (season; Import: another table of the
+project copied into this map's own; Preset: the map made to use a project table as it is, shared),
+then the method picker (every kind, each with its filled slots) and the kind's rate, the slots as a
+table (number; the slot's chance, fixed by the game as B2W2's odds tables, so shown and not
+edited; the species as a framed picker button with its icon and an arrow, "Choose a Pokémon" when
+empty, the picker's first row emptying it; levels) and a summary card (chance covered, slots
+filled, level range, the most common species). Without a table, an empty state offers Add first
+encounter, a preset or an import, and explains seasons, methods, levels and chances.
 
 Data layers (`Collision`, `Behavior`) have their own tab, Collision (porymap's), next to Tiles:
 there they show over the map, see-through (`TMapView.data_alpha`, the tab's Opacity slider, from
@@ -144,6 +152,13 @@ painted layer's menu, and "Layer options": opacity (the node's `modulate` alpha,
 runs across the bottom: the map (" •" when changed), its size and the zoom, its tile layers,
 Modified / Saved, the cell under the pointer and the painted layer's tile there. Map tree items
 carry an icon by kind (`TMapTree.KIND_ICONS`) and the By kind sections an icon and capitals.
+The Events tab's card has its title and "+" (Add event) as an icon. Leaving the Collision tab for
+any other hides the data layers; a painting tool chosen after the events goes back to the painting
+tab last shown (`_paint_tab`). The connections have a tab of their own (Connections, after
+Properties). A module tab with `"wide": true` (Wild Pokémon) takes the map's place in a centred
+column (`WIDE_MAX_WIDTH`): the map, the tiles and the side panel hide, the map list stays. Pickers
+in the event inspector do not grow to their longest choice. The species graphics editor opens from
+the Data module (Species graphics), not from the map's tabs.
 Not taken from the reference design: layer blending, a snap toggle and a settings module (nothing
 in Tessera does them yet).
 

@@ -39,6 +39,7 @@ func _init(p_map: TEditorMap = null, p_event: TMapEvent = null, p_edit: Callable
 	add_child(grid)
 	var kind: int = kind_of(event)
 	var kinds: OptionButton = OptionButton.new()
+	kinds.fit_to_longest_item = false
 	for key: String in KINDS:
 		kinds.add_item(key)
 	kinds.select(kind)

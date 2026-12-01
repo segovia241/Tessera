@@ -153,6 +153,7 @@ func _field(grid: GridContainer, key: String, control: Control) -> void:
 func _options(items: PackedStringArray, selected: int, on_select: Callable) -> OptionButton:
 	var options: OptionButton = OptionButton.new()
 	options.clip_text = true
+	options.fit_to_longest_item = false
 	options.custom_minimum_size = Vector2(120, 0)
 	for item: String in items:
 		options.add_item(item)

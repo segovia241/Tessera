@@ -25,9 +25,13 @@ const EFFECTS_TAB: Dictionary = {"id": &"effects", "title": "APP_EDITOR_TAB_EFFE
 ## modules' groups, connections). `show_tab_id(PROPERTY_TAB + group)` opens it on that group.
 const PROPERTIES_TAB: Dictionary = {"id": &"properties", "title": "APP_EDITOR_TAB_PROPERTIES", "icon": &"map"}
 const PROPERTY_TAB: String = "properties:"
+## The map's connections to its neighbours (`TMapPropertiesPanel.CONNECTIONS_GROUP`).
+const CONNECTIONS_TAB: Dictionary = {"id": &"connections", "title": "APP_MAP_GROUP_CONNECTIONS", "icon": &"map"}
 ## The editor's modules on the rail: id, icon and title.
 const MODULE_MAPS: StringName = &"maps"
 const MODULE_DATA: StringName = &"data"
+## Widest a wide tab's content gets.
+const WIDE_MAX_WIDTH: int = 1500
 ## Height the tile palette under the map starts with.
 const PALETTE_HEIGHT: int = 240
 ## Width of the map list on the left.
@@ -104,6 +108,17 @@ var _palette_preview: TextureRect = null
 ## Whether the Collision tab is shown (the data layers painted and drawn), and the layers each tab
 ## paints, kept when the other one is shown.
 var collision_mode: bool = false
+## The painting tab last shown (Tiles or Collision): a painting tool chosen on another tab goes back
+## to it.
+var _paint_tab: StringName = &"tiles"
+## Wide tabs (`"wide": true`, the Wild Pokémon) take the map's place, in a column no wider than
+## `WIDE_MAX_WIDTH`: the map, the tiles and the side panel hide while one shows; the map list stays
+## to choose the map.
+var _map_outer: Control = null
+var _wide_card: Control = null
+var _wide_body: VBoxContainer = null
+var _side_before_wide: bool = true
+var _wide_shown: bool = false
 var _tile_layer_name: String = ""
 var _data_layer_name: String = "Collision"
 ## The rail's modules and the pages they show.
@@ -159,6 +174,7 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 		TMapEvent.component_scripts.merge(app.modules.event_components(project_path()), true)
 	tab_entries.assign(BUILTIN_TABS)
 	tab_entries.append(PROPERTIES_TAB)
+	tab_entries.append(CONNECTIONS_TAB)
 	tab_entries.append(EFFECTS_TAB)
 	if app != null and app.modules != null:
 		for entry: Dictionary in app.modules.editor_tabs(project_path()):
@@ -365,6 +381,21 @@ func _build_map_area() -> Control:
 	map_and_palette.add_child(_build_palette_dock())
 	map_and_palette.split_offset = -PALETTE_HEIGHT
 	area.add_child(map_and_palette)
+	_wide_body = TUi.vbox(TTokens.SPACE_M)
+	_wide_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var column: TContentColumn = TContentColumn.new()
+	column.max_width = WIDE_MAX_WIDTH
+	column.padding_top = TTokens.SPACE_M
+	column.padding_bottom = TTokens.SPACE_M
+	column.add_child(_wide_body)
+	var wide_scroll: ScrollContainer = ScrollContainer.new()
+	wide_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	wide_scroll.add_child(column)
+	var wide: PanelContainer = _card(wide_scroll, TTokens.SPACE_XS)
+	wide.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	wide.visible = false
+	_wide_card = wide
+	row.add_child(wide)
 	map_empty = TEmptyState.new()
 	map_empty.icon_name = &"map"
 	map_empty.title = "APP_EDITOR_NO_MAPS"
@@ -372,7 +403,22 @@ func _build_map_area() -> Control:
 	map_empty.set_anchors_preset(Control.PRESET_FULL_RECT)
 	stack.add_child(map_empty)
 	status_bar = _build_status_bar()
+	_map_outer = area
 	return outer
+
+
+## Shows a wide tab in the map's place (the map and the side panel hidden) or goes back.
+func _set_wide(on: bool) -> void:
+	if on == _wide_shown or _map_outer == null:
+		return
+	_wide_shown = on
+	_map_outer.visible = not on
+	_wide_card.visible = on
+	if on:
+		_side_before_wide = split.is_side_visible()
+		split.set_side_open(false)
+	elif _side_before_wide:
+		split.set_side_open(true)
 
 
 ## A card of the editor (the map list, the toolbar, the map, the tiles, the side panel).
@@ -672,11 +718,13 @@ func set_tool(value: TMapView.Tool) -> void:
 	if value == TMapView.Tool.SELECT and shown != &"events":
 		show_tab_id(&"events")
 	elif value != TMapView.Tool.SELECT and shown == &"events":
-		show_tab_id(&"collision" if collision_mode else &"tiles")
+		show_tab_id(_paint_tab)
 
 
 ## Shows the tab with this id. True when there is one.
 func show_tab_id(id: StringName) -> bool:
+	if id == StringName(PROPERTY_TAB + TMapPropertiesPanel.CONNECTIONS_GROUP):
+		return show_tab_id(&"connections")
 	if String(id).begins_with(PROPERTY_TAB):
 		if not show_tab_id(&"properties") or properties_panel == null:
 			return false
@@ -798,9 +846,12 @@ func _update_status() -> void:
 
 func _show_tab(index: int) -> void:
 	_shown_tab = index
-	for child: Node in _tab_body.get_children():
-		_tab_body.remove_child(child)
-		child.queue_free()
+	for body: VBoxContainer in [_tab_body, _wide_body]:
+		if body == null:
+			continue
+		for child: Node in body.get_children():
+			body.remove_child(child)
+			child.queue_free()
 	var entry: Dictionary = tab_entries[index]
 	var panel: Control = null
 	inspector = null
@@ -813,8 +864,11 @@ func _show_tab(index: int) -> void:
 	_syncing_tool = false
 	if entry.get("id") == &"collision":
 		_enter_collision()
-	elif entry.get("id") == &"tiles":
+		_paint_tab = &"collision"
+	else:
 		_leave_collision()
+		if entry.get("id") == &"tiles":
+			_paint_tab = &"tiles"
 	match entry.get("id"):
 		&"tiles":
 			panel = _tiles_panel()
@@ -826,6 +880,8 @@ func _show_tab(index: int) -> void:
 			panel = TStepEffectsPanel.new(project_path())
 		&"properties":
 			panel = _properties_panel(TMapPropertiesPanel.ALL_GROUPS)
+		&"connections":
+			panel = _properties_panel(TMapPropertiesPanel.CONNECTIONS_GROUP)
 	if panel == null and entry.has("module") and app != null:
 		var module: TAppModule = app.modules.get_module(StringName(entry["module"]))
 		if module != null:
@@ -837,7 +893,8 @@ func _show_tab(index: int) -> void:
 		empty.message = "APP_EDITOR_NOTHING"
 		empty.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		panel = empty
-	_tab_body.add_child(panel)
+	_set_wide(bool(entry.get("wide", false)))
+	(_wide_body if _wide_shown else _tab_body).add_child(panel)
 	refresh_palette()
 
 
@@ -869,9 +926,9 @@ func _events_panel() -> Control:
 		return null
 	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_S)
 	box.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	add_event_button = TUi.button("APP_EVENT_ADD", TTokens.SECONDARY_BUTTON, &"plus")
-	add_event_button.pressed.connect(_show_add_menu)
-	box.add_child(add_event_button)
+	var head: HBoxContainer = _card_header(&"pointer", "APP_EDITOR_TAB_EVENTS")
+	add_event_button = _header_button(head, &"plus", "APP_EVENT_ADD", _show_add_menu)
+	box.add_child(head)
 	events_list = ItemList.new()
 	events_list.custom_minimum_size = Vector2(0, 140)
 	events_list.size_flags_vertical = Control.SIZE_EXPAND_FILL

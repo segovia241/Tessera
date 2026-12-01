@@ -319,9 +319,7 @@ APP_EDITOR_EFFECT_HOLD_TIP,Keeps its last frame while the character stays on the
 APP_ENCOUNTERS_SEARCH,Search a species,Buscar especie
 APP_ENCOUNTERS_EMPTY_SLOT,(empty),(vacío)
 APP_ENCOUNTERS_NO_MAP,Open a map to set its wild Pokémon.,Abre un mapa para elegir sus Pokémon salvajes.
-APP_ENCOUNTERS_NONE,No wild Pokémon here.,Aquí no hay Pokémon salvajes.
 APP_ENCOUNTERS_USES_YEAR,This season uses the whole year's Pokémon.,Esta estación usa los Pokémon de todo el año.
-APP_ENCOUNTERS_CREATE,Add wild Pokémon,Añadir Pokémon salvajes
 APP_ENCOUNTERS_CREATE_SEASON,Own Pokémon this season,Pokémon propios en esta estación
 APP_ENCOUNTERS_SEASON,Season,Estación
 APP_ENCOUNTERS_ALL_YEAR,All year,Todo el año
@@ -343,6 +341,39 @@ APP_ENCOUNTERS_RATE,"How often they appear (1 rare – 12 often, 0 none)","Frecu
 APP_ENCOUNTERS_RATE_PERCENT,Chance that something bites,Probabilidad de que piquen
 APP_ENCOUNTERS_MIN_LEVEL,Lowest level,Nivel mínimo
 APP_ENCOUNTERS_MAX_LEVEL,Highest level,Nivel máximo
+APP_ENCOUNTERS_METHOD,Method,Método
+APP_ENCOUNTERS_METHOD_TIP,"The kind of encounter shown: each has its own slots and rate.","El tipo de encuentro que se muestra: cada uno tiene sus huecos y su frecuencia."
+APP_ENCOUNTERS_CHOOSE,Choose a Pokémon,Elegir Pokémon
+APP_ENCOUNTERS_IMPORT,Import,Importar
+APP_ENCOUNTERS_IMPORT_TIP,"Copy another table of the project into this map's own (changing it later changes only this map).","Copia otra tabla del proyecto en una propia de este mapa (cambiarla después solo cambia este mapa)."
+APP_ENCOUNTERS_PRESET,Preset,Preset
+APP_ENCOUNTERS_PRESET_TIP,"Use a table of the project as it is, shared with the maps that use it.","Usa una tabla del proyecto tal cual, compartida con los mapas que la usan."
+APP_ENCOUNTERS_NO_TABLES,No other tables in the project,No hay otras tablas en el proyecto
+APP_ENCOUNTERS_RATE_LABEL,Rate,Frecuencia
+APP_ENCOUNTERS_COL_NUMBER,#,#
+APP_ENCOUNTERS_COL_CHANCE,Chance,Prob.
+APP_ENCOUNTERS_COL_POKEMON,Pokémon,Pokémon
+APP_ENCOUNTERS_PICK_TIP,"Choose the species (the first choice empties the slot).","Elige la especie (la primera opción vacía el hueco)."
+APP_ENCOUNTERS_SUMMARY,Encounter summary,Resumen
+APP_ENCOUNTERS_SUM_CHANCE,Chance covered,Probabilidad cubierta
+APP_ENCOUNTERS_SUM_SLOTS,Slots filled,Huecos ocupados
+APP_ENCOUNTERS_SUM_LEVELS,Level range,Rango de niveles
+APP_ENCOUNTERS_SUM_COMMON,Most common,Más común
+APP_ENCOUNTERS_EMPTY_TITLE,No wild encounters configured,Sin Pokémon salvajes
+APP_ENCOUNTERS_EMPTY_MESSAGE,"This map has no wild Pokémon yet. Add them, use a preset of the project, or import them from another map.","Este mapa aún no tiene Pokémon salvajes. Añádelos, usa un preset del proyecto o impórtalos de otro mapa."
+APP_ENCOUNTERS_EMPTY_SEASON,"This season uses the whole year's table. Give it a table of its own to change it.","Esta estación usa la tabla de todo el año. Dale una propia para cambiarla."
+APP_ENCOUNTERS_FIRST,Add first encounter,Añadir el primero
+APP_ENCOUNTERS_USE_PRESET,Use a preset,Usar un preset
+APP_ENCOUNTERS_IMPORT_MAP,Import from another map,Importar de otro mapa
+APP_ENCOUNTERS_ABOUT,About wild encounters,Sobre los Pokémon salvajes
+APP_ENCOUNTERS_ABOUT_SEASONS,Seasons,Estaciones
+APP_ENCOUNTERS_ABOUT_SEASONS_TEXT,"One table for the whole year, or one per season (B2W2 changes some routes with the season).","Una tabla para todo el año, o una por estación (B2W2 cambia algunas rutas con la estación)."
+APP_ENCOUNTERS_ABOUT_KINDS,Encounter methods,Métodos
+APP_ENCOUNTERS_ABOUT_KINDS_TEXT,"Tall grass, dark grass, shaking grass, Surf, rippling water and fishing, each with its own slots.","Hierba alta, hierba oscura, hierba que se mueve, Surf, agua que burbujea y pesca, cada uno con sus huecos."
+APP_ENCOUNTERS_ABOUT_LEVELS,Levels,Niveles
+APP_ENCOUNTERS_ABOUT_LEVELS_TEXT,A level range for each slot (2 – 5): the game picks one in it.,Un rango de niveles por hueco (2 – 5): el juego elige uno dentro.
+APP_ENCOUNTERS_ABOUT_CHANCES,Chances,Probabilidades
+APP_ENCOUNTERS_ABOUT_CHANCES_TEXT,"Fixed by the game for each slot (20 %, 20 %, 10 %…): put the common Pokémon first.","Las fija el juego para cada hueco (20 %, 20 %, 10 %…): pon primero los Pokémon comunes."
 APP_EDITOR_TOOL_SELECT,Select events,Seleccionar eventos
 APP_EVENT_ADD,Add event,Añadir evento
 APP_EVENT_NEW_CHARACTER,Character,Personaje

@@ -81,8 +81,11 @@ func run() -> void:
 	check(editor.maps_dock.visible, "and shows it again")
 	check(editor.show_tab_id(&"properties") and editor.properties_panel != null and editor.properties_panel.group == TMapPropertiesPanel.ALL_GROUPS, "one Properties tab")
 	var groups: PackedStringArray = editor.properties_panel.sections.keys()
-	check(groups.has("APP_MAP_GROUP_PLACE") and groups.has("APP_MAP_GROUP_AMBIENCE") and groups.has("APP_MAP_GROUP_RULES") and groups[groups.size() - 1] == TMapPropertiesPanel.CONNECTIONS_GROUP,
-		"with every group in a section, connections last (%s)" % ", ".join(groups))
+	check(groups.has("APP_MAP_GROUP_PLACE") and groups.has("APP_MAP_GROUP_AMBIENCE") and groups.has("APP_MAP_GROUP_RULES") and not groups.has(TMapPropertiesPanel.CONNECTIONS_GROUP),
+		"with every group in a section, the connections apart (%s)" % ", ".join(groups))
+	check(editor.show_tab_id(&"connections") and editor.properties_panel.group == TMapPropertiesPanel.CONNECTIONS_GROUP, "the connections have their own tab")
+	check(editor.show_tab_id(&"properties:APP_MAP_GROUP_CONNECTIONS") and editor.tab_entries[editor._shown_tab].get("id") == &"connections", "and the old id leads there")
+	editor.show_tab_id(&"properties")
 	editor.properties_panel.sections["APP_MAP_GROUP_AMBIENCE"].folded = true
 	check(editor.show_tab_id(&"properties:APP_MAP_GROUP_AMBIENCE") and not editor.properties_panel.sections["APP_MAP_GROUP_AMBIENCE"].folded, "a group's id opens the tab on its section, unfolded")
 	editor.properties_panel.sections["APP_MAP_GROUP_RULES"].folded = true
@@ -94,6 +97,7 @@ func run() -> void:
 	await _test_new_map(editor)
 	await _test_extras(editor)
 	await _test_layers(editor)
+	await _test_module_tabs(editor)
 	await _test_collision_tab(editor)
 	check(not view.is_layer_visible("Collision") and not view.is_layer_visible("Behavior"), "data layers start hidden")
 	check(editor.status_label.text.contains("petalburg_city"), "the status line names the map")
@@ -405,6 +409,10 @@ func _test_collision_tab(editor: TEditorScreen) -> void:
 	editor.set_tool(TMapView.Tool.SELECT)
 	editor.set_tool(TMapView.Tool.PENCIL)
 	check(editor.tab_entries[editor._shown_tab].get("id") == &"collision", "collision: a painting tool after the events comes back to it")
+	editor.show_tab_id(&"events")
+	check(not view.is_layer_visible("Collision") and not view.is_layer_visible("Behavior") and not editor.collision_mode, "collision: the Events tab hides the data layers")
+	editor.show_tab_id(&"collision")
+	check(view.active_layer == editor.map.layer("Behavior"), "collision: back from the events, the data layer painted there")
 	editor.show_tab_id(&"tiles")
 	check(not editor.collision_mode and view.active_layer == editor.map.layer("Cover"), "collision: back on Tiles, the tile layer painted before")
 	check(not view.is_layer_visible("Collision") and not view.is_layer_visible("Behavior"), "collision: the data layers hide")
@@ -443,3 +451,16 @@ func _test_map_tree(editor: TEditorScreen) -> void:
 	tree.set_view(TMapTree.View.FOLDERS)
 	check(tree.tree.get_root().get_child(0).get_text(0) == "maps/" and tree.listed_maps().size() == editor.maps.size(), "tree: folders")
 	tree.set_view(TMapTree.View.KIND)
+
+
+## The Pokémon module's tabs: the marts in the Data module with their panel, and Wild Pokémon in the
+## map's place.
+func _test_module_tabs(editor: TEditorScreen) -> void:
+	check(editor.show_tab_id(&"marts") and editor.shown_module == TEditorScreen.MODULE_DATA, "module tabs: the marts in the Data module")
+	await _frames(2)
+	check(editor._data_body.get_child_count() > 0 and editor._data_body.get_child(0) is TMartsPanel, "module tabs: with their panel")
+	check(editor.show_tab_id(&"species_graphics") and editor._wide_shown and not editor._map_outer.visible and not editor.split.is_side_visible() and editor.maps_dock.visible, "module tabs: Wild Pokémon takes the map's place, the map list stays")
+	await _frames(2)
+	check(editor._wide_body.get_child_count() > 0 and editor._wide_body.get_child(0) is TEncountersPanel, "module tabs: the wild table there")
+	editor.show_tab_id(&"tiles")
+	check(not editor._wide_shown and editor._map_outer.visible and editor.split.is_side_visible(), "module tabs: back on Tiles, the map and the side panel")

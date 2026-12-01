@@ -86,7 +86,7 @@ func _test_panel(project: String) -> void:
 	await _frames(1)
 	var rows: int = 0
 	for label: Node in panel.find_children("*", "Label", true, false):
-		if (label as Label).text.ends_with("%") and (label as Label).text != "%":
+		if label.is_in_group(TEncountersPanel.ODDS_GROUP):
 			rows += 1
 	check_eq(rows, 5, "panel: Surf has 5 slots with their chance")
 	panel.set_species(4, "Wingull")
@@ -95,6 +95,11 @@ func _test_panel(project: String) -> void:
 	check(saved.surf.size() == 5 and saved.surf[4].species == "Wingull" and saved.surf[4].max_level == 20, "panel: a species and its levels are written")
 	panel.set_rate(7)
 	check_eq(TMapEncounters.new(project, map).load_table("route_104").surf_rate, 7, "panel: the rate is written")
+	check(panel.project_tables().has("route_104") and panel.project_tables().size() > 1, "panel: the project's tables for Import and Preset")
+	var labels: PackedStringArray = PackedStringArray()
+	for item: int in panel.kinds.item_count:
+		labels.append(panel.kinds.get_item_text(item))
+	check(labels[3].ends_with("(5)") and labels[0].ends_with(")"), "panel: the method picker shows every kind with its filled slots (%s)" % ", ".join(labels))
 	panel.show_kind(TBw2EncounterTable.OLD_ROD)
 	await _frames(1)
 	check(panel.rate == null or not is_instance_valid(panel.rate) or not panel.rate.is_inside_tree(), "panel: Emerald's rods have no rate")

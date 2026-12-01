@@ -45,15 +45,7 @@ func _test_tab() -> void:
 	var editor: TEditorScreen = TEditorScreen.new(app, {"name": "Test", "path": project_dir})
 	app.push_screen(editor)
 	await _frames(3)
-	var index: int = -1
-	for i: int in editor.tab_entries.size():
-		if editor.tab_entries[i].get("id") == &"species_graphics":
-			index = i
-	check(index >= 0, "the Pokémon module adds the Species tab to the editor")
-	if index < 0:
-		return
-	editor.tabs.selected = index
-	editor._show_tab(index)
+	check(editor.show_tab_id(&"species_art") and editor.shown_module == TEditorScreen.MODULE_DATA, "the Pokémon module adds Species graphics to the Data module")
 	await _frames(2)
 	var buttons: Array[Node] = editor.find_children("*", "Button", true, false)
 	var open: Button = null

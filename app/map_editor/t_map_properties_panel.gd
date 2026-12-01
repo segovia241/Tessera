@@ -1,7 +1,8 @@
 class_name TMapPropertiesPanel
 extends VBoxContainer
 ## The open map's properties: with `ALL_GROUPS` every group as a section that folds (the map
-## editor's Properties tab: place, music and weather, rules, the groups modules add, connections),
+## editor's Properties tab: place, music and weather, rules, the groups modules add; the
+## connections have a tab of their own, `CONNECTIONS_GROUP`),
 ## or the fields of one group, or the map's connections; written to the map file as they change
 ## (`TMapPropertiesText`). A field is a Dictionary: `key` (the property), `label`, `type` (bool,
 ## enum, int, name, text, map, audio), `default` (its raw value when unset), `group`, `options` (for
@@ -65,6 +66,8 @@ func _init(p_map: TEditorMap = null, extra_fields: Array[Dictionary] = [], p_map
 	music = music_files(map.project_dir)
 	if group == ALL_GROUPS:
 		for shown: String in groups_of(fields):
+			if shown == CONNECTIONS_GROUP:
+				continue
 			var section: FoldableContainer = FoldableContainer.new()
 			section.title = shown
 			section.folded = folded.get(shown, false)

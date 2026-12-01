@@ -6,6 +6,8 @@ const TEMPLATE_ID: StringName = &"pokebw2"
 const SPECIES_TAB: StringName = &"species_graphics"
 ## The Marts tab: the game's marts and what each sells as the story goes (`TMartsPanel`).
 const MARTS_TAB: StringName = &"marts"
+## The Species graphics tab of the Data module: opens the species graphics editor.
+const SPECIES_ART_TAB: StringName = &"species_art"
 ## The module's game screens, copied into a new project's `res://screens/` (`TScreenEject`).
 const SCREENS: Dictionary[String, String] = {
 	"party": "res://addons/tessera_pokebw2/screens/party/party_screen.tscn",
@@ -46,7 +48,9 @@ func applies_to(project_path: String) -> bool:
 
 
 func editor_tabs() -> Array[Dictionary]:
-	return [{"id": SPECIES_TAB, "title": "APP_WILD_TAB", "icon": &"pencil"}, {"id": MARTS_TAB, "title": "APP_MARTS_TAB", "icon": &"layers", "area": &"data"}]
+	return [{"id": SPECIES_TAB, "title": "APP_WILD_TAB", "icon": &"pencil", "wide": true},
+		{"id": MARTS_TAB, "title": "APP_MARTS_TAB", "icon": &"layers", "area": &"data"},
+		{"id": SPECIES_ART_TAB, "title": "APP_SPECIES_ART_TITLE", "icon": &"pencil", "area": &"data"}]
 
 
 func event_components() -> Dictionary[String, String]:
@@ -103,18 +107,28 @@ func map_property_fields() -> Array[Dictionary]:
 	]
 
 
-## The Pokémon tab: the open map's wild Pokémon (`TEncountersPanel`), then the button that opens the
-## species graphics editor over the project.
+## The Wild Pokémon tab of the Maps module (wide: the map is hidden): the open map's wild Pokémon
+## (`TEncountersPanel`).
 func create_map_editor_panel(tab_id: StringName, project_path: String, map: TEditorMap) -> Control:
+	if tab_id != SPECIES_TAB:
+		return create_editor_panel(tab_id, project_path)
+	var panel: TEncountersPanel = TEncountersPanel.new(project_path, map)
+	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	return panel
+
+
+## The Data module's tabs: the marts (`TMartsPanel`) and the species graphics (what the editor
+## changes, and the button that opens it over the project).
+func create_editor_panel(tab_id: StringName, project_path: String) -> Control:
 	if tab_id == MARTS_TAB:
 		return TMartsPanel.new(project_path)
-	if tab_id != SPECIES_TAB:
+	if tab_id != SPECIES_ART_TAB:
 		return null
-	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_S)
-	box.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	box.add_child(TEncountersPanel.new(project_path, map))
-	var open: Button = TUi.button("APP_SPECIES_ART_OPEN", TTokens.SECONDARY_BUTTON, &"pencil")
-	open.tooltip_text = "APP_SPECIES_ART_TAB_MESSAGE"
+	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_M)
+	box.add_child(TUi.label("APP_SPECIES_ART_TITLE", TTokens.TITLE))
+	box.add_child(TUi.wrapped_label("APP_SPECIES_ART_TAB_MESSAGE", TTokens.SECONDARY_TEXT))
+	var open: Button = TUi.button("APP_SPECIES_ART_OPEN", TTokens.PRIMARY_BUTTON, &"pencil")
+	open.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	open.pressed.connect(open_species_graphics.bind(open, project_path))
 	box.add_child(open)
 	return box

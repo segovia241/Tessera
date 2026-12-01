@@ -53,6 +53,17 @@ const PATHS: Dictionary = {
 	&"minus": "<path d='M5 12h14'/>",
 	&"image": "<rect x='4' y='4' width='16' height='16' rx='2'/><circle cx='9' cy='9' r='1.5'/><path d='M20 15l-5-5L5 20'/>",
 	&"pin": "<path d='M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z'/><circle cx='12' cy='10' r='2.5'/>",
+	&"calendar": "<rect x='4' y='5' width='16' height='15' rx='2'/><path d='M4 10h16M9 3v4M15 3v4'/>",
+	&"chart": "<path d='M6 20v-6M12 20V8M18 20V4'/>",
+	&"percent": "<path d='M19 5L5 19'/><circle cx='7' cy='7' r='2.5'/><circle cx='17' cy='17' r='2.5'/>",
+	&"download": "<path d='M12 4v11M7 10l5 5 5-5M5 19h14'/>",
+	&"star": "<path d='M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z'/>",
+	&"shield": "<path d='M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z'/>",
+	&"check_circle": "<circle cx='12' cy='12' r='9'/><path d='M8 12.5l2.7 2.7L16 10'/>",
+	&"grass": "<path d='M3 20h18M6 20c0-5-2-8-2-8M10 20c0-7 2-11 2-11M14 20c0-6-2-9-2-9M18 20c0-5 2-8 2-8'/>",
+	&"wave": "<path d='M3 9c3-2 6 2 9 0s6-2 9 0M3 15c3-2 6 2 9 0s6-2 9 0'/>",
+	&"hook": "<path d='M14 3v10a4 4 0 0 1-8 0v-2l2 2'/>",
+	&"pokeball": "<circle cx='12' cy='12' r='9'/><path d='M3 12h6M15 12h6'/><circle cx='12' cy='12' r='3'/>",
 }
 
 static var _cache: Dictionary = {}

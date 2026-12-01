@@ -1,14 +1,24 @@
 class_name TEncountersPanel
 extends VBoxContainer
-## The map editor's Pokémon tab: the wild Pokémon of the open map (`TMapEncounters`). A season
-## picker (the whole year or a season with a table of its own), the kind of encounter (grass, dark
-## grass, Surf, fishing… with how many slots are filled), its rate, then one row per slot: its
-## chance, the species with its icon (a click opens `TSpeciesPicker`) and the level range. Every
-## change is written to the table at once.
+## The map editor's Wild Pokémon tab (wide, in the map's place): the wild Pokémon of the open map
+## (`TMapEncounters`).
+## - A bar: the season (the whole year or a season with a table of its own), Import (copies
+##   another table of the project into this map's own) and Preset (makes the map use a table of the
+##   project, shared).
+## - The kind of encounter shown, a picker of every kind (grass, dark grass, Surf, fishing, the
+##   rods… with how many slots each has filled), and its rate; then its slots as a table: number,
+##   chance (fixed by the game for each slot, as B2W2's `odds` tables), the species as a picker
+##   button with its icon (opens `TSpeciesPicker`, whose first row empties the slot) and the levels.
+## - A summary of the kind: the chance its filled slots cover, slots filled, level range, the most
+##   common species.
+## - Without a table, an empty state with the ways to start and what wild Pokémon are made of.
+## Every change is written to the table at once.
 
 const ICON: int = 32
-const ODDS_WIDTH: float = 36.0
-const LEVEL_WIDTH: float = 56.0
+const ODDS_WIDTH: float = 64.0
+const NUMBER_WIDTH: float = 32.0
+const LEVEL_WIDTH: float = 88.0
+const SUMMARY_WIDTH: float = 300.0
 const KIND_KEYS: Dictionary[StringName, String] = {
 	TBw2EncounterTable.GRASS: "APP_ENCOUNTERS_GRASS",
 	TBw2EncounterTable.DARK_GRASS: "APP_ENCOUNTERS_DARK_GRASS",
@@ -21,7 +31,16 @@ const KIND_KEYS: Dictionary[StringName, String] = {
 	TBw2EncounterTable.GOOD_ROD: "APP_ENCOUNTERS_GOOD_ROD",
 	TBw2EncounterTable.SUPER_ROD: "APP_ENCOUNTERS_SUPER_ROD",
 }
+## Each kind's icon on its chip and picker.
+const KIND_ICONS: Dictionary[StringName, StringName] = {
+	TBw2EncounterTable.GRASS: &"grass", TBw2EncounterTable.DARK_GRASS: &"grass", TBw2EncounterTable.SHAKING_GRASS: &"grass",
+	TBw2EncounterTable.SURF: &"wave", TBw2EncounterTable.RIPPLING_SURF: &"wave",
+	TBw2EncounterTable.FISHING: &"hook", TBw2EncounterTable.RIPPLING_FISHING: &"hook",
+	TBw2EncounterTable.OLD_ROD: &"hook", TBw2EncounterTable.GOOD_ROD: &"hook", TBw2EncounterTable.SUPER_ROD: &"hook",
+}
 const SEASON_KEYS: PackedStringArray = ["APP_ENCOUNTERS_ALL_YEAR", "APP_ENCOUNTERS_SPRING", "APP_ENCOUNTERS_SUMMER", "APP_ENCOUNTERS_AUTUMN", "APP_ENCOUNTERS_WINTER"]
+## The group of the labels that show a slot's chance.
+const ODDS_GROUP: StringName = &"encounter_odds"
 
 var project_dir: String = ""
 var data: TMapEncounters = null
@@ -39,10 +58,10 @@ var _icons: Dictionary[String, Texture2D] = {}
 
 func _init(p_project_dir: String = "", map: TEditorMap = null) -> void:
 	project_dir = p_project_dir
-	add_theme_constant_override("separation", TTokens.SPACE_S)
+	add_theme_constant_override("separation", TTokens.SPACE_M)
 	size_flags_vertical = Control.SIZE_EXPAND_FILL
 	data = TMapEncounters.new(project_dir, map) if map != null else null
-	_body = TUi.vbox(TTokens.SPACE_S)
+	_body = TUi.vbox(TTokens.SPACE_M)
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	add_child(_body)
 	rebuild()
@@ -51,43 +70,28 @@ func _init(p_project_dir: String = "", map: TEditorMap = null) -> void:
 ## Shows the season's table again (after the season, the kind or the table changes).
 func rebuild() -> void:
 	for child: Node in _body.get_children():
+		_body.remove_child(child)
 		child.queue_free()
+	rate = null
 	if data == null:
 		_body.add_child(TUi.wrapped_label("APP_ENCOUNTERS_NO_MAP", TTokens.SECONDARY_TEXT))
 		return
-	var seasons: OptionButton = OptionButton.new()
-	seasons.clip_text = true
-	seasons.custom_minimum_size = Vector2(LEVEL_WIDTH, 0)
-	for key: String in SEASON_KEYS:
-		seasons.add_item(key)
-	seasons.select(season + 1)
-	seasons.tooltip_text = "APP_ENCOUNTERS_SEASON"
-	seasons.item_selected.connect(func(i: int) -> void:
-		season = i - 1
-		rebuild())
-	_body.add_child(seasons)
 	table_id = data.used_table_id(season)
 	table = data.load_table(table_id)
 	var own: bool = season == TMapEncounters.ALL_YEAR or not data.table_id(season).is_empty()
+	_body.add_child(_bar())
 	if table == null or not own:
-		_body.add_child(TUi.wrapped_label("APP_ENCOUNTERS_NONE" if table == null else "APP_ENCOUNTERS_USES_YEAR", TTokens.SECONDARY_TEXT))
-		var create: Button = TUi.button("APP_ENCOUNTERS_CREATE" if season == TMapEncounters.ALL_YEAR else "APP_ENCOUNTERS_CREATE_SEASON", TTokens.PRIMARY_BUTTON, &"plus")
-		create.pressed.connect(create_table)
-		_body.add_child(create)
-		if table == null or not own:
-			return
-	_body.add_child(_kind_row())
-	var scroll: ScrollContainer = ScrollContainer.new()
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_body.add_child(scroll)
-	var rows: VBoxContainer = TUi.vbox(TTokens.SPACE_XS)
-	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(rows)
-	var odds: PackedInt32Array = TBw2EncounterTable.odds(kind)
-	var slots: Array[TBw2EncounterSlot] = _filled_slots()
-	for i: int in slots.size():
-		rows.add_child(_slot_row(i, slots[i], odds[i] if i < odds.size() else 0))
+		_body.add_child(_empty_state(table != null))
+		return
+	var row: HBoxContainer = TUi.hbox(TTokens.SPACE_M)
+	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_body.add_child(row)
+	var main: VBoxContainer = TUi.vbox(TTokens.SPACE_S)
+	main.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(main)
+	main.add_child(_kind_head())
+	main.add_child(_slots_table())
+	row.add_child(_summary())
 
 
 ## Gives the shown season (or the whole year) a table of its own and shows it.
@@ -124,30 +128,106 @@ func set_rate(value: int) -> void:
 	data.save_table(table_id, table)
 
 
-func _kind_row() -> Control:
-	var row: HBoxContainer = TUi.hbox(TTokens.SPACE_XS)
+## Makes the shown season (or the year) use the table `id` of the project, shared with the maps
+## that use it.
+func use_preset(id: String) -> void:
+	data.set_table_id(season, id)
+	rebuild()
+
+
+## Copies the table `id` of the project into this map's own table for the shown season.
+func import_table(id: String) -> void:
+	var from: TBw2EncounterTable = data.load_table(id)
+	if from == null:
+		return
+	data.create_table(season, from)
+	rebuild()
+
+
+## The ids of the project's tables (`assets/encounters/<id>.tres`), sorted.
+func project_tables() -> PackedStringArray:
+	var out: PackedStringArray = PackedStringArray()
+	var dir: String = TGodotText.project_file(project_dir, TMapEncounters.TABLE_DIR)
+	for file: String in DirAccess.get_files_at(dir):
+		if file.get_extension() == "tres":
+			out.append(file.get_basename())
+	out.sort()
+	return out
+
+
+func _bar() -> Control:
+	var bar: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
+	var seasons: OptionButton = OptionButton.new()
+	seasons.fit_to_longest_item = false
+	seasons.custom_minimum_size = Vector2(190, 0)
+	for key: String in SEASON_KEYS:
+		seasons.add_icon_item(TIcons.texture(&"calendar", 16), tr(key))
+	seasons.select(season + 1)
+	seasons.tooltip_text = "APP_ENCOUNTERS_SEASON"
+	seasons.item_selected.connect(func(i: int) -> void:
+		season = i - 1
+		rebuild())
+	bar.add_child(seasons)
+	var gap: Control = Control.new()
+	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bar.add_child(gap)
+	var import: Button = TUi.button("APP_ENCOUNTERS_IMPORT", TTokens.SECONDARY_BUTTON, &"download")
+	import.tooltip_text = "APP_ENCOUNTERS_IMPORT_TIP"
+	import.pressed.connect(func() -> void: _tables_menu(import, true))
+	bar.add_child(import)
+	var preset: Button = TUi.button("APP_ENCOUNTERS_PRESET", TTokens.SECONDARY_BUTTON, &"layers")
+	preset.tooltip_text = "APP_ENCOUNTERS_PRESET_TIP"
+	preset.pressed.connect(func() -> void: _tables_menu(preset, false))
+	bar.add_child(preset)
+	return bar
+
+
+## A menu of the project's tables: Import copies the one chosen, Preset makes the map use it.
+func _tables_menu(from: Control, copy: bool) -> void:
+	var ids: PackedStringArray = project_tables()
+	ids.erase(table_id)
+	var menu: PopupMenu = PopupMenu.new()
+	if ids.is_empty():
+		menu.add_item(tr("APP_ENCOUNTERS_NO_TABLES"))
+		menu.set_item_disabled(0, true)
+	for id: String in ids:
+		menu.add_item(id.capitalize())
+	menu.id_pressed.connect(func(i: int) -> void:
+		if i < ids.size():
+			if copy:
+				import_table(ids[i])
+			else:
+				use_preset(ids[i]))
+	menu.popup_hide.connect(menu.queue_free)
+	add_child(menu)
+	menu.popup(Rect2i(Vector2i(from.get_screen_position() + Vector2(0, from.size.y)), Vector2i.ZERO))
+
+
+## The kind shown: a picker of every kind with how many slots each has filled, and its rate.
+func _kind_head() -> Control:
+	var row: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
+	row.add_child(TUi.label("APP_ENCOUNTERS_METHOD", TTokens.FIELD_LABEL))
 	kinds = OptionButton.new()
-	kinds.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	kinds.fit_to_longest_item = false
 	kinds.clip_text = true
-	kinds.custom_minimum_size = Vector2(LEVEL_WIDTH, 0)
-	var all: Array[StringName] = []
-	all.append_array(TBw2EncounterTable.KINDS)
-	all.append_array(TBw2EncounterTable.EXTRA_KINDS)
-	for each: StringName in all:
-		var filled: int = 0
-		for slot: TBw2EncounterSlot in table.slots(each):
-			if not slot.is_empty():
-				filled += 1
-		kinds.add_item("%s  ·  %d" % [tr(KIND_KEYS[each]), filled] if filled > 0 else tr(KIND_KEYS[each]))
+	kinds.custom_minimum_size = Vector2(280, 0)
+	kinds.tooltip_text = "APP_ENCOUNTERS_METHOD_TIP"
+	kinds.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	for each: StringName in _all_kinds():
+		var filled: int = _filled_count(each)
+		kinds.add_icon_item(TIcons.texture(KIND_ICONS[each], 16), "%s  (%d)" % [tr(KIND_KEYS[each]), filled])
 		kinds.set_item_metadata(kinds.item_count - 1, each)
 		if each == kind:
 			kinds.select(kinds.item_count - 1)
-	kinds.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	kinds.item_selected.connect(func(i: int) -> void: show_kind(kinds.get_item_metadata(i)))
 	row.add_child(kinds)
+	var gap: Control = Control.new()
+	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(gap)
 	if not TBw2EncounterTable.EXTRA_KINDS.has(kind):
-		rate = SpinBox.new()
 		var percent: bool = kind == TBw2EncounterTable.FISHING or kind == TBw2EncounterTable.RIPPLING_FISHING
+		row.add_child(TUi.label("APP_ENCOUNTERS_RATE_LABEL", TTokens.FIELD_LABEL))
+		rate = SpinBox.new()
 		rate.max_value = 100 if percent else (12 if kind in [TBw2EncounterTable.GRASS, TBw2EncounterTable.DARK_GRASS, TBw2EncounterTable.SURF] else 255)
 		rate.suffix = "%" if percent else ""
 		rate.value = table.rate(kind)
@@ -158,26 +238,47 @@ func _kind_row() -> Control:
 	return row
 
 
+## The kind's slots as a table in a card: a header, then a row per slot.
+func _slots_table() -> Control:
+	var box: VBoxContainer = TUi.vbox(0)
+	box.add_child(_table_header())
+	var odds: PackedInt32Array = TBw2EncounterTable.odds(kind)
+	var slots: Array[TBw2EncounterSlot] = _filled_slots()
+	for i: int in slots.size():
+		box.add_child(HSeparator.new())
+		box.add_child(_slot_row(i, slots[i], odds[i] if i < odds.size() else 0))
+	var card: PanelContainer = PanelContainer.new()
+	card.theme_type_variation = TTokens.CARD_FLUSH
+	var inner: MarginContainer = TUi.margin(TTokens.SPACE_S)
+	card.add_child(inner)
+	inner.add_child(box)
+	return card
+
+
+func _table_header() -> Control:
+	var row: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
+	for column: Array in [["APP_ENCOUNTERS_COL_NUMBER", NUMBER_WIDTH], ["APP_ENCOUNTERS_COL_CHANCE", ODDS_WIDTH], ["APP_ENCOUNTERS_COL_POKEMON", -1.0],
+			["APP_ENCOUNTERS_MIN_LEVEL", LEVEL_WIDTH], ["APP_ENCOUNTERS_MAX_LEVEL", LEVEL_WIDTH]]:
+		var label: Label = TUi.label(str(column[0]), TTokens.FIELD_LABEL)
+		if float(column[1]) < 0.0:
+			label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		else:
+			label.custom_minimum_size = Vector2(float(column[1]), 0)
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER if str(column[0]) != "APP_ENCOUNTERS_COL_POKEMON" else HORIZONTAL_ALIGNMENT_LEFT
+		row.add_child(label)
+	return row
+
+
 func _slot_row(index: int, slot: TBw2EncounterSlot, chance: int) -> Control:
-	var row: HBoxContainer = TUi.hbox(TTokens.SPACE_XS)
-	var odds: Label = TUi.label("%d%%" % chance, TTokens.SECONDARY_TEXT)
-	odds.custom_minimum_size = Vector2(ODDS_WIDTH, 0)
-	odds.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	odds.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	row.add_child(odds)
-	var species: Button = Button.new()
-	species.flat = true
-	species.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	species.clip_text = true
-	species.custom_minimum_size = Vector2(LEVEL_WIDTH, 0)
-	species.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	species.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	species.text = slot.species if not slot.is_empty() else "—"
-	species.expand_icon = false
-	species.add_theme_constant_override("icon_max_width", 0)
-	species.icon = _icon(slot.species)
-	species.pressed.connect(_pick.bind(index, species))
-	row.add_child(species)
+	var row: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
+	row.custom_minimum_size = Vector2(0, 44)
+	var number: Label = TUi.label(str(index + 1), TTokens.SECONDARY_TEXT)
+	number.custom_minimum_size = Vector2(NUMBER_WIDTH, 0)
+	number.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	number.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	row.add_child(number)
+	row.add_child(_odds_badge(chance))
+	row.add_child(_species_button(index, slot))
 	var lowest: SpinBox = _level(slot.min_level)
 	var highest: SpinBox = _level(slot.max_level)
 	lowest.value_changed.connect(func(_v: float) -> void: set_levels(index, int(lowest.value), int(highest.value)))
@@ -189,6 +290,212 @@ func _slot_row(index: int, slot: TBw2EncounterSlot, chance: int) -> Control:
 	row.add_child(lowest)
 	row.add_child(highest)
 	return row
+
+
+## The slot's species as a picker: a framed button with its icon, its name (or "Choose a Pokémon")
+## and an arrow; it opens the species picker.
+func _species_button(index: int, slot: TBw2EncounterSlot) -> Control:
+	var species: Button = Button.new()
+	species.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	species.clip_text = true
+	species.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	species.custom_minimum_size = Vector2(0, 40)
+	species.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	species.text = slot.species if not slot.is_empty() else tr("APP_ENCOUNTERS_CHOOSE")
+	species.tooltip_text = "APP_ENCOUNTERS_PICK_TIP"
+	species.icon = _icon(slot.species) if not slot.is_empty() else TIcons.texture(&"plus", 16)
+	species.expand_icon = false
+	species.add_theme_constant_override("icon_max_width", ICON)
+	species.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	if slot.is_empty():
+		species.modulate = Color(1, 1, 1, 0.7)
+	var arrow: TextureRect = TextureRect.new()
+	arrow.texture = TIcons.texture(&"chevron_down", 16)
+	arrow.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	arrow.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
+	arrow.offset_left = -32
+	species.add_child(arrow)
+	species.pressed.connect(_pick.bind(index, species))
+	return species
+
+
+## A slot's chance in a soft accent pill (B2W2's fixed odds for that slot).
+func _odds_badge(chance: int) -> Control:
+	var holder: CenterContainer = CenterContainer.new()
+	holder.custom_minimum_size = Vector2(ODDS_WIDTH, 0)
+	var pill: PanelContainer = PanelContainer.new()
+	var style: StyleBoxFlat = StyleBoxFlat.new()
+	var accent: Color = get_theme_color(&"accent", TTokens.COLORS_TYPE) if has_theme_color(&"accent", TTokens.COLORS_TYPE) else Color(0.86, 0.16, 0.24)
+	style.bg_color = Color(accent, 0.28)
+	style.set_corner_radius_all(6)
+	style.content_margin_left = 8
+	style.content_margin_right = 8
+	style.content_margin_top = 2
+	style.content_margin_bottom = 2
+	pill.add_theme_stylebox_override(&"panel", style)
+	var label: Label = TUi.label("%d%%" % chance, TTokens.BODY_STRONG)
+	label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	label.add_to_group(ODDS_GROUP)
+	pill.add_child(label)
+	holder.add_child(pill)
+	return holder
+
+
+## The kind's summary: the chance its filled slots cover, slots filled, levels, the most common
+## species (summing its slots' chances).
+func _summary() -> Control:
+	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_S)
+	var head: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
+	var mark: TextureRect = TextureRect.new()
+	mark.texture = TIcons.texture(&"chart")
+	mark.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	mark.modulate = get_theme_color(&"accent", TTokens.COLORS_TYPE) if has_theme_color(&"accent", TTokens.COLORS_TYPE) else Color.WHITE
+	head.add_child(mark)
+	head.add_child(TUi.label("APP_ENCOUNTERS_SUMMARY", TTokens.CARD_TITLE))
+	box.add_child(head)
+	var odds: PackedInt32Array = TBw2EncounterTable.odds(kind)
+	var slots: Array[TBw2EncounterSlot] = _filled_slots()
+	var covered: int = 0
+	var filled: int = 0
+	var lowest: int = 101
+	var highest: int = 0
+	var by_species: Dictionary[String, int] = {}
+	for i: int in slots.size():
+		if slots[i].is_empty():
+			continue
+		var chance: int = odds[i] if i < odds.size() else 0
+		covered += chance
+		filled += 1
+		lowest = mini(lowest, slots[i].min_level)
+		highest = maxi(highest, slots[i].max_level)
+		by_species[slots[i].species] = by_species.get(slots[i].species, 0) + chance
+	var common: String = ""
+	for species_name: String in by_species:
+		if common.is_empty() or by_species[species_name] > by_species[common]:
+			common = species_name
+	box.add_child(_summary_row(&"percent", "APP_ENCOUNTERS_SUM_CHANCE", "%d%%" % covered))
+	box.add_child(_summary_row(&"layers", "APP_ENCOUNTERS_SUM_SLOTS", "%d / %d" % [filled, slots.size()]))
+	box.add_child(_summary_row(&"chart", "APP_ENCOUNTERS_SUM_LEVELS", "%d – %d" % [lowest, highest] if filled > 0 else "—"))
+	var common_row: Control = _summary_row(&"star", "APP_ENCOUNTERS_SUM_COMMON", "%s (%d%%)" % [common, by_species[common]] if not common.is_empty() else "—")
+	if not common.is_empty():
+		var picture: TextureRect = TextureRect.new()
+		picture.texture = _icon(common)
+		picture.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+		common_row.add_child(picture)
+		common_row.move_child(picture, common_row.get_child_count() - 2)
+	box.add_child(common_row)
+	var card: PanelContainer = PanelContainer.new()
+	card.theme_type_variation = TTokens.CARD_FLUSH
+	card.custom_minimum_size = Vector2(SUMMARY_WIDTH, 0)
+	card.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	var inner: MarginContainer = TUi.margin(TTokens.SPACE_M)
+	card.add_child(inner)
+	inner.add_child(box)
+	return card
+
+
+func _summary_row(icon: StringName, label_key: String, value: String) -> Control:
+	var row: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
+	row.custom_minimum_size = Vector2(0, 40)
+	var mark: TextureRect = TextureRect.new()
+	mark.texture = TIcons.texture(icon, 18)
+	mark.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	mark.modulate = Color(1, 1, 1, 0.7)
+	row.add_child(mark)
+	var label: Label = TUi.label(label_key, TTokens.SECONDARY_TEXT)
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(label)
+	var shown: Label = TUi.label(value, TTokens.BODY_STRONG)
+	shown.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	row.add_child(shown)
+	return row
+
+
+## No table for the shown season: the ways to start, then what wild Pokémon are made of.
+func _empty_state(uses_year: bool) -> Control:
+	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_L)
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	var art: TextureRect = TextureRect.new()
+	art.texture = TIcons.texture(&"pokeball", 96)
+	art.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	art.modulate = get_theme_color(&"accent", TTokens.COLORS_TYPE) if has_theme_color(&"accent", TTokens.COLORS_TYPE) else Color.WHITE
+	box.add_child(art)
+	var title: Label = TUi.label("APP_ENCOUNTERS_USES_YEAR" if uses_year else "APP_ENCOUNTERS_EMPTY_TITLE", TTokens.TITLE)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(title)
+	var message: Label = TUi.wrapped_label("APP_ENCOUNTERS_EMPTY_SEASON" if uses_year else "APP_ENCOUNTERS_EMPTY_MESSAGE", TTokens.SECONDARY_TEXT)
+	message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(message)
+	var buttons: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
+	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
+	var first: Button = TUi.button("APP_ENCOUNTERS_CREATE_SEASON" if uses_year else "APP_ENCOUNTERS_FIRST", TTokens.PRIMARY_BUTTON, &"plus")
+	first.pressed.connect(create_table)
+	buttons.add_child(first)
+	var preset: Button = TUi.button("APP_ENCOUNTERS_USE_PRESET", TTokens.SECONDARY_BUTTON, &"layers")
+	preset.pressed.connect(func() -> void: _tables_menu(preset, false))
+	buttons.add_child(preset)
+	var import: Button = TUi.button("APP_ENCOUNTERS_IMPORT_MAP", TTokens.SECONDARY_BUTTON, &"download")
+	import.pressed.connect(func() -> void: _tables_menu(import, true))
+	buttons.add_child(import)
+	box.add_child(buttons)
+	box.add_child(_about())
+	return box
+
+
+func _about() -> Control:
+	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_M)
+	var head: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
+	var mark: TextureRect = TextureRect.new()
+	mark.texture = TIcons.texture(&"info")
+	mark.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	head.add_child(mark)
+	head.add_child(TUi.label("APP_ENCOUNTERS_ABOUT", TTokens.CARD_TITLE))
+	box.add_child(head)
+	var grid: GridContainer = GridContainer.new()
+	grid.columns = 4
+	grid.add_theme_constant_override("h_separation", TTokens.SPACE_L)
+	for item: Array in [[&"calendar", "APP_ENCOUNTERS_ABOUT_SEASONS", "APP_ENCOUNTERS_ABOUT_SEASONS_TEXT"],
+			[&"layers", "APP_ENCOUNTERS_ABOUT_KINDS", "APP_ENCOUNTERS_ABOUT_KINDS_TEXT"],
+			[&"chart", "APP_ENCOUNTERS_ABOUT_LEVELS", "APP_ENCOUNTERS_ABOUT_LEVELS_TEXT"],
+			[&"percent", "APP_ENCOUNTERS_ABOUT_CHANCES", "APP_ENCOUNTERS_ABOUT_CHANCES_TEXT"]]:
+		var cell: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
+		cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var icon: TextureRect = TextureRect.new()
+		icon.texture = TIcons.texture(item[0] as StringName, 20)
+		icon.stretch_mode = TextureRect.STRETCH_KEEP
+		icon.modulate = get_theme_color(&"accent", TTokens.COLORS_TYPE) if has_theme_color(&"accent", TTokens.COLORS_TYPE) else Color.WHITE
+		cell.add_child(icon)
+		var text: VBoxContainer = TUi.vbox(TTokens.SPACE_XS)
+		text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		text.add_child(TUi.label(str(item[1]), TTokens.BODY_STRONG))
+		text.add_child(TUi.wrapped_label(str(item[2]), TTokens.CAPTION))
+		cell.add_child(text)
+		grid.add_child(cell)
+	box.add_child(grid)
+	var card: PanelContainer = PanelContainer.new()
+	card.theme_type_variation = TTokens.CARD_FLUSH
+	var inner: MarginContainer = TUi.margin(TTokens.SPACE_M)
+	card.add_child(inner)
+	inner.add_child(box)
+	return card
+
+
+func _all_kinds() -> Array[StringName]:
+	var all: Array[StringName] = []
+	all.append_array(TBw2EncounterTable.KINDS)
+	all.append_array(TBw2EncounterTable.EXTRA_KINDS)
+	return all
+
+
+func _filled_count(each: StringName) -> int:
+	var filled: int = 0
+	if table == null:
+		return 0
+	for slot: TBw2EncounterSlot in table.slots(each):
+		if not slot.is_empty():
+			filled += 1
+	return filled
 
 
 func _level(value: int) -> SpinBox:
