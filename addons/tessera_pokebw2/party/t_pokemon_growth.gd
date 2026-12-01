@@ -1,7 +1,8 @@
 class_name TPokemonGrowth
 extends RefCounted
 ## Experience curves: the six official ones and which each species uses (`data/growth_rates.json`,
-## curve name to species ids; species not listed are `medium`).
+## curve name to species ids; species not listed are `medium`; the project's own `growth`,
+## `TSpeciesOverrides`, first).
 
 const DATA_PATH: String = "res://addons/tessera_pokebw2/party/data/growth_rates.json"
 const MEDIUM: String = "medium"
@@ -13,6 +14,9 @@ static var _loaded: bool = false
 
 ## The curve of a species (a Showdown name or id); a form without its own entry uses its base's.
 static func curve_of(species: String) -> String:
+	var own: String = str(TSpeciesOverrides.data(species).get("growth", ""))
+	if CURVES.has(own):
+		return own
 	_load()
 	var id: String = BattleUtils.to_id(species)
 	if _curves.has(id):

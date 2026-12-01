@@ -53,6 +53,10 @@ static func get_all_ids(table_name: String) -> PackedStringArray:
 			for f: String in ResourceLoader.list_directory(dir):
 				if f.get_extension() in ["tres", "res"]:
 					ids.append(f.get_basename())
+		if table_name == "species":
+			for own: String in TSpeciesOverrides.new_ids():
+				if not ids.has(own):
+					ids.append(own)
 		ids.sort()
 		_ids[table_name] = ids
 	return _ids[table_name]
@@ -108,6 +112,7 @@ static func _fetch(table_name: String, key: Variant) -> BattleDexEntry:
 static func forget() -> void:
 	_entries.clear()
 	_ids.clear()
+	TSpeciesOverrides.forget()
 
 
 static func _load_entry(table_name: String, key: Variant) -> BattleDexEntry:
@@ -115,9 +120,9 @@ static func _load_entry(table_name: String, key: Variant) -> BattleDexEntry:
 	if id.is_empty():
 		return null
 	var path: String = entry_path(table_name, id)
-	if not ResourceLoader.exists(path):
-		return null
-	var entry: BattleDexEntry = load(path) as BattleDexEntry
+	var entry: BattleDexEntry = load(path) as BattleDexEntry if ResourceLoader.exists(path) else null
 	if entry != null and entry.id.is_empty():
 		entry.id = StringName(id)
+	if table_name == "species" and root == DEX_DIR:
+		return TSpeciesOverrides.resolve(id, entry as BattleSpecies)
 	return entry
