@@ -140,8 +140,8 @@ drawn with the message window's colours; `tools/pokebw2/import_wait_icon.py`). B
 icon on a random frame; here it starts on the first. Its task is `TBw2WildBattle.warm_simulator`
 (`TShowdownEngine.warm_up`, a battle of one turn on the main thread), which the first wild battle
 ran before. It used to be Pikachu against Pikachu with only Thunder Shock, which Pikachu resists:
-9 turns, 0.48–0.51 s on a desktop. Now Pikachu's Thunderbolt against a level 1 Magikarp that only
-knows Splash, one turn: 0.15 s, and a battle after it takes the same 64 ms as after the long one
+9 turns, 0.48–0.51 s on a desktop. Now Blastoise's Surf against a level 1 Rattata that only knows
+Tail Whip, one turn: about 0.15 s, and a battle after it takes the same 64 ms as after the long one
 (without any warm-up 158 ms; loading the Dex alone, 39 ms, leaves it at 113 ms). The worst frame of
 the loading screen on the desktop went from 0.49–0.52 s to 0.14 s.
 

@@ -35,14 +35,26 @@ static var _open: int = 0
 static var _warming: bool = false
 
 
-## The teams of `warm_up`'s battle: one turn, a hit that knocks out. It sets the simulator up as
-## well as a long battle (Pikachu against Pikachu with Thunder Shock took 9 turns and about 0.5 s on
-## a desktop; this one about 0.15 s, and the battle after either took the same 64 ms).
-const WARM_UP_TEAMS: Array[String] = ["Pikachu\n- Thunderbolt", "Magikarp\nLevel: 1\n- Splash"]
+## The teams of `warm_up`'s battle: one turn, a hit that knocks out (Blastoise's Surf, which never
+## misses, against a level 1 Rattata that only knows Tail Whip). One turn sets the simulator up as
+## well as a long battle: Pikachu against Pikachu with only Thunder Shock, which Pikachu resists,
+## took 9 turns and about 0.5 s on a desktop; one turn takes about 0.15 s, and the battle after
+## either took the same 64 ms.
+const WARM_UP_TEAMS: Array[String] = ["Blastoise\n- Surf", "Rattata\nLevel: 1\n- Tail Whip"]
 
 
-## Plays a battle of one turn on the calling thread, so the simulator's classes set up their static
-## data and its Dex loads before the first real battle, which runs on its own thread.
+## Plays a short battle, unseen, on the calling thread (the main thread, behind the loading screen:
+## `TBw2WildBattle.warm_simulator`), so the first real battle does not stall.
+##
+## Why: the simulator (Pokémon Showdown in GDScript) sets itself up the first time it is used. Its
+## classes run their `_static_init` (the Dex, the moves, items, abilities, formats, rules), the Dex
+## reads its data and the battle code runs its first turn. Real battles run the simulator on their
+## own thread (`TBattleSession`), and the first battle of a run, started cold there, stalled on that
+## setup (commit a2473fb3). Doing it once here on the main thread leaves it ready: without the
+## warm-up the first battle's simulation took 158 ms on a desktop, after it 64 ms.
+##
+## What it does not cover: each species and move is read (and a move's script compiled) the first
+## time it appears, so a battle with new ones still takes about 10 ms more than the next one.
 static func warm_up() -> void:
 	_lock.lock()
 	_warming = true
