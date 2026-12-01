@@ -92,6 +92,88 @@ template (`Tessera-Pokemon-game-<sha>.apk`, with the network permissions and the
 - Push the branch, create the pre-release on that commit, upload each APK. Uploads time out
   (HTTP 408) now and then: retry each file a few times and say which did not get there.
 
+## How the owner works (added 2026-12-01, after the session on species data)
+
+The owner asked for this to be written for the next session. It adds to what is above.
+
+- **Blocks.** A large request is cut into blocks, said in one short list, and done one after the
+  other. When the owner says "bloque por bloque, cada bloque un commit", every block ends with its
+  tests and its own commit. "Commitea y continúa" is a commit of what is done, then the next block
+  without asking. "Haz lo que tengas que hacer" means: finish what is pending and verify it (try it
+  in the real app or game, measure), not start something new.
+- **Decisions.** A choice that is the owner's (which branches to merge, whether to push, which data
+  wins) is asked with `AskUserQuestion`, with a recommendation as the first option. When the owner
+  says to go on without answering, take the recommendation and say so in the report.
+- **Push** only when the owner says so or answers yes to the question. Merging into `main` was done
+  as a fast-forward from a branch made for it (`integration`).
+- **Analysis requests** ("análisis", "lectura", "dime qué...") change no code: read, measure in a
+  copy, answer with numbers and a recommendation.
+- **Fidelity.** Faithful to B2W2 in graphic style and in the logic the player sees; game data
+  (moves, learnsets, species, catch rates) follows the newest generation (PokéAPI).
+
+## Lessons of 2026-12-01 (what went wrong, so it does not again)
+
+- **Run the whole battle check after changing battle data.** The default `test_battle_showdown`
+  plays 31 of the 522 recorded Showdown battles; a change to the species data passed it and broke
+  cosmetic forms, found only with `TESSERA_BATTLE_FULL=1 TESSERA_TEST_TIMEOUT=2400` (about 6 min).
+  After touching the battle Dex: that, `tests/battle_quick.sh --full` (about 2.5 min) and the species
+  tests listed in docs/dev/pokebw2/SPECIES_LAYER.md ("Updating Showdown", step 5).
+- **`git checkout <commit> -- <path>` stages what it brings.** Twice a commit took the old files back
+  that way. After it, add the files from disk (`git add -A <path>`), check the staged index is the
+  disk's, and check the commit (`git ls-tree HEAD <dir> | wc -l`) before going on.
+- **Emulate the game's boot in a timing script.** A first measure of a battle's start said 160–190
+  ms; it was the simulator's warm-up, which the game does behind its loading screen. Timing scripts
+  call `TBw2WildBattle.warm_simulator()`, `TGameScreens.warm()` and `warm_now()` first (TesseraTestKit
+  `perf/encounter_time.gd`).
+- **Compare speed in alternated runs.** The desktop's noise is as large as the differences looked
+  for (doubles turns 149–193 ms with the same data). Run A, B, A, B... at least three each, more
+  battles per run when it is close, and give the ranges.
+- **Every driven script has a time limit and quits on an error.** A script that failed waited until
+  its outer `timeout` with a window open ("se quedó congelada"): `create_timer(N).timeout` → `quit(1)`
+  and `quit` right after an error.
+- **A test must be able to fail.** For a new check, change the thing on purpose (a stat in a
+  snapshot, a byte in a file), see it fail, put it back with git or a copy.
+- **Markers taken from a broken run are wrong.** The battle forms test first looked for
+  `aegislashblade` (what a broken Dex printed) instead of `Aegislash-Blade`.
+- **Tests never reach the network.** `TPokeApi.offline = true` and saved answers in
+  `tests/fixtures/pokeapi` (made by `tools/pokebw2/species/make_pokeapi_fixtures.py`); a missing
+  answer must fail, not be downloaded.
+- **Godot 4.7 traps met:** a `const` typed `Array[PackedStringArray]` written with plain arrays
+  crashes the engine (signal 11) when walked: use `Array[Array]`. A tool extending `SceneTree` cannot
+  have a method named `_get` (it is `Object._get`).
+- **Before saying "only N have X", look at more than one place.** "Only 12 species have a menu
+  icon" was said from one project's lookup while the template ships all 649; check it again before
+  using it.
+- **Memory.** The PC was often near 11 GB; `tests/mem_guard.sh` waited several times. Never start a
+  second Godot on the same tree to save time; say to the owner when the guard waits long.
+
+## Where the work stands (2026-12-01, branch `integration`)
+
+`main` and `integration` were pushed at `05309707`; `integration` has one more commit, the preload
+(`fc6eeb61`), not pushed. Read first: docs/dev/pokebw2/SPECIES_LAYER.md (the species pipeline and how
+to update it), docs/dev/pokebw2/CREATURES.md (the editor's Creatures module and PokéAPI),
+docs/dev/PERFORMANCE.md ("Preloading a place's Pokémon").
+
+Done in that session: the editor's Creatures module (species sheet, moves, evolution, new species,
+PokéAPI sync and import with forms); the battle Dex's species built from PokéAPI with the Showdown
+layer and installed (522/522 recorded battles identical); species tests (`test_battle_forms`,
+`test_species_index`, `test_species_builder`, `test_species_snapshot`,
+`test_species_learnset_snapshot`, `test_battle_species_sweep`, `test_creatures_pokeapi`); F11 for
+the app and games; the preload of a place's Pokémon.
+
+Pending, known to the owner:
+
+- The battle screen's first frame: opening it costs about 36 ms on the desktop (making its nodes),
+  58–78 ms measured on the emulator before; keeping the screen made ahead would remove it.
+- Nothing of that session measured on the APK or a phone.
+- `test_wild_overworld` fails one check since `eb557247` (Poochyena got overworld art; the test
+  supposed it had none).
+- Capture fidelity: no record of the species caught (no critical captures; dark grass always at its
+  worst), Dive Ball on surf, Dusk Ball by the background.
+- Species graphics: generation 9 has none; check the menu icons claim above.
+- Creatures: the Pokédex and map pages in the sheet; renaming a species of the project.
+- Branches `bw-map-tiles` and `battle-anim-reimport` were left out of the merge on purpose.
+
 ## Where the start work stands (2026-11-30, branch `startup-time`)
 
 What it does is in `docs/dev/GAME_SHELL.md` (boot, loading screen) and `docs/dev/PERFORMANCE.md`.
