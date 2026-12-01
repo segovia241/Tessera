@@ -11,7 +11,7 @@ extends VBoxContainer
 ##   button with its icon (opens `TSpeciesPicker`, whose first row empties the slot) and the levels.
 ## - A summary of the kind: the chance its filled slots cover, slots filled, level range, the most
 ##   common species.
-## - Without a table, an empty state with the ways to start and what wild Pokémon are made of.
+## - Without a table, an empty state with the ways to start.
 ## Every change is written to the table at once.
 
 const ICON: int = 32
@@ -412,7 +412,7 @@ func _summary_row(icon: StringName, label_key: String, value: String) -> Control
 	return row
 
 
-## No table for the shown season: the ways to start, then what wild Pokémon are made of.
+## No table for the shown season: the ways to start.
 func _empty_state(uses_year: bool) -> Control:
 	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_L)
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -439,46 +439,7 @@ func _empty_state(uses_year: bool) -> Control:
 	import.pressed.connect(func() -> void: _tables_menu(import, true))
 	buttons.add_child(import)
 	box.add_child(buttons)
-	box.add_child(_about())
 	return box
-
-
-func _about() -> Control:
-	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_M)
-	var head: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
-	var mark: TextureRect = TextureRect.new()
-	mark.texture = TIcons.texture(&"info")
-	mark.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
-	head.add_child(mark)
-	head.add_child(TUi.label("APP_ENCOUNTERS_ABOUT", TTokens.CARD_TITLE))
-	box.add_child(head)
-	var grid: GridContainer = GridContainer.new()
-	grid.columns = 4
-	grid.add_theme_constant_override("h_separation", TTokens.SPACE_L)
-	for item: Array in [[&"calendar", "APP_ENCOUNTERS_ABOUT_SEASONS", "APP_ENCOUNTERS_ABOUT_SEASONS_TEXT"],
-			[&"layers", "APP_ENCOUNTERS_ABOUT_KINDS", "APP_ENCOUNTERS_ABOUT_KINDS_TEXT"],
-			[&"chart", "APP_ENCOUNTERS_ABOUT_LEVELS", "APP_ENCOUNTERS_ABOUT_LEVELS_TEXT"],
-			[&"percent", "APP_ENCOUNTERS_ABOUT_CHANCES", "APP_ENCOUNTERS_ABOUT_CHANCES_TEXT"]]:
-		var cell: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
-		cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var icon: TextureRect = TextureRect.new()
-		icon.texture = TIcons.texture(item[0] as StringName, 20)
-		icon.stretch_mode = TextureRect.STRETCH_KEEP
-		icon.modulate = get_theme_color(&"accent", TTokens.COLORS_TYPE) if has_theme_color(&"accent", TTokens.COLORS_TYPE) else Color.WHITE
-		cell.add_child(icon)
-		var text: VBoxContainer = TUi.vbox(TTokens.SPACE_XS)
-		text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		text.add_child(TUi.label(str(item[1]), TTokens.BODY_STRONG))
-		text.add_child(TUi.wrapped_label(str(item[2]), TTokens.CAPTION))
-		cell.add_child(text)
-		grid.add_child(cell)
-	box.add_child(grid)
-	var card: PanelContainer = PanelContainer.new()
-	card.theme_type_variation = TTokens.CARD_FLUSH
-	var inner: MarginContainer = TUi.margin(TTokens.SPACE_M)
-	card.add_child(inner)
-	inner.add_child(box)
-	return card
 
 
 func _all_kinds() -> Array[StringName]:

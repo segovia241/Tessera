@@ -102,7 +102,7 @@ table (number; the slot's chance, fixed by the game as B2W2's odds tables, so sh
 edited; the species as a framed picker button with its icon and an arrow, "Choose a Pokémon" when
 empty, the picker's first row emptying it; levels) and a summary card (chance covered, slots
 filled, level range, the most common species). Without a table, an empty state offers Add first
-encounter, a preset or an import, and explains seasons, methods, levels and chances.
+encounter, a preset or an import.
 
 Data layers (`Collision`, `Behavior`) have their own tab, Collision (porymap's), next to Tiles:
 there they show over the map, see-through (`TMapView.data_alpha`, the tab's Opacity slider, from

@@ -365,15 +365,6 @@ APP_ENCOUNTERS_EMPTY_SEASON,"This season uses the whole year's table. Give it a 
 APP_ENCOUNTERS_FIRST,Add first encounter,Añadir el primero
 APP_ENCOUNTERS_USE_PRESET,Use a preset,Usar un preset
 APP_ENCOUNTERS_IMPORT_MAP,Import from another map,Importar de otro mapa
-APP_ENCOUNTERS_ABOUT,About wild encounters,Sobre los Pokémon salvajes
-APP_ENCOUNTERS_ABOUT_SEASONS,Seasons,Estaciones
-APP_ENCOUNTERS_ABOUT_SEASONS_TEXT,"One table for the whole year, or one per season (B2W2 changes some routes with the season).","Una tabla para todo el año, o una por estación (B2W2 cambia algunas rutas con la estación)."
-APP_ENCOUNTERS_ABOUT_KINDS,Encounter methods,Métodos
-APP_ENCOUNTERS_ABOUT_KINDS_TEXT,"Tall grass, dark grass, shaking grass, Surf, rippling water and fishing, each with its own slots.","Hierba alta, hierba oscura, hierba que se mueve, Surf, agua que burbujea y pesca, cada uno con sus huecos."
-APP_ENCOUNTERS_ABOUT_LEVELS,Levels,Niveles
-APP_ENCOUNTERS_ABOUT_LEVELS_TEXT,A level range for each slot (2 – 5): the game picks one in it.,Un rango de niveles por hueco (2 – 5): el juego elige uno dentro.
-APP_ENCOUNTERS_ABOUT_CHANCES,Chances,Probabilidades
-APP_ENCOUNTERS_ABOUT_CHANCES_TEXT,"Fixed by the game for each slot (20 %, 20 %, 10 %…): put the common Pokémon first.","Las fija el juego para cada hueco (20 %, 20 %, 10 %…): pon primero los Pokémon comunes."
 APP_EDITOR_TOOL_SELECT,Select events,Seleccionar eventos
 APP_EVENT_ADD,Add event,Añadir evento
 APP_EVENT_NEW_CHARACTER,Character,Personaje
