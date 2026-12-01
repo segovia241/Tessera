@@ -33,6 +33,8 @@ const EXP_FILL_SECONDS: float = 1.2
 const WON: StringName = &"won"
 const RAN: StringName = &"ran"
 const CAUGHT: StringName = &"caught"
+## The most frames the screen stays covered waiting for the wild Pokémon's opening (`_wait_opening_shot`).
+const OPENING_WAIT_FRAMES: int = 30
 const BLACKED_OUT: StringName = &"blacked_out"
 const LOST: StringName = &"lost"
 const TERRAIN_GRASS: StringName = &"grass"
@@ -350,6 +352,7 @@ func run() -> void:
 		return
 	client = session.client("p1")
 	scene.bind(client)
+	await _wait_opening_shot()
 	await screen.fade_to(0.0, WHITE_FADE_IN_FRAMES / 60.0 if from_white else -1.0)
 	screen.fade.color = Color(0.0, 0.0, 0.0, 0.0)
 	if on_ready.is_valid():
@@ -358,6 +361,26 @@ func run() -> void:
 		await scene.finished
 	await _wait_thread()
 	await _after_battle()
+
+
+## B2W2 starts the screen's fade-in on the same step as the wild Pokémon's opening
+## (`BtlvScu_EncountWildSingle`: effect 0x231, whose camera cuts to the wild one, and
+## `BtlvScu_EncountFadeIn`), so the first frame seen is already on it. The screen stays covered
+## until the presenter starts that opening (`wild_appear`), `OPENING_WAIT_FRAMES` at most; without
+## it the fade showed the default framing for 5 frames and the camera then jumped to the wild one.
+func _wait_opening_shot() -> void:
+	if is_trainer() or scene.presenter.speed <= 0.0 or scene.presenter.effects == null:
+		return
+	var started: Array[bool] = [false]
+	var mark: Callable = func(effect: StringName, _slot: TBattleSlot) -> void:
+		if effect == &"wild_appear":
+			started[0] = true
+	scene.presenter.effects.effect_started.connect(mark)
+	for i: int in OPENING_WAIT_FRAMES:
+		if started[0]:
+			break
+		await _tree.process_frame
+	scene.presenter.effects.effect_started.disconnect(mark)
 
 
 ## The computer's name in a team battle: the trainer's, or the wild Pokémon's.

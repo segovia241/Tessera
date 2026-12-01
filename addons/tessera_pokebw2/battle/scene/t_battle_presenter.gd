@@ -474,8 +474,10 @@ func _entry_group(event: TBattleEvent) -> Array[TBattleEvent]:
 
 
 ## One side's Pokémon entering together, the HP boxes staying on screen with the messages until
-## the player's Pokémon are in. The foes come in at once, then their HP boxes slide in and a wild
-## Pokémon's line shows (a trainer's shows before they come in). The player's are called and come
+## the player's Pokémon are in. The foes come in at once, then their HP boxes slide in; a wild
+## Pokémon's line shows first and its HP box once the line is over, as B2W2
+## (`BtlvScu_EncountWildSingle`: `BtlvScuGauge_Show` when the message is done); a trainer's line
+## shows before they come in. The player's are called and come
 ## in at once under that message; then it hides and their HP boxes slide in.
 func _play_entries(events: Array[TBattleEvent]) -> void:
 	var own: bool = state.is_own(events[0].actor_side())
@@ -542,13 +544,14 @@ func _play_entries(events: Array[TBattleEvent]) -> void:
 		_clear_gauge(scene.player_ball_gauge)
 		await hide_ui(false)
 		show_ui()
+	if wild:
+		for mon: TBattleState.Mon in mons:
+			await say(_text(foe_appear_key, {"pokemon": mon.name}), short_message_time)
 	for i: int in slots.size():
 		if slots[i] != null and slots[i].hp_box != null and slots[i].mon == mons[i]:
 			slots[i].hp_box.visible = true
 	if wild:
 		await wait(ENTRY_BOX_TIME)
-		for mon: TBattleState.Mon in mons:
-			await say(_text(foe_appear_key, {"pokemon": mon.name}), short_message_time)
 	elif own:
 		scene.hold_huds(false)
 		await wait(ENTRY_BOX_TIME)
@@ -727,10 +730,12 @@ func _play_switch(event: TBattleEvent) -> void:
 			await _camera_done()
 			if own:
 				_clear_gauge(scene.player_ball_gauge)
-			if slot.hp_box != null and slot.mon == mon:
+			if slot.hp_box != null and slot.mon == mon and not wild_opening:
 				slot.hp_box.visible = true
 	if wild_opening:
 		await say(_text(foe_appear_key, {"pokemon": mon.name}), short_message_time)
+		if slot != null and slot.hp_box != null and slot.mon == mon:
+			slot.hp_box.visible = true
 	if event.type == "drag":
 		await say(_text(&"BATTLE_MSG_DRAGGED", {"pokemon": name_of(event.actor)}))
 
