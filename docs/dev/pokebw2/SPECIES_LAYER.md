@@ -60,6 +60,11 @@ learnset is the newest main game's, in Showdown's sources (`9L24`, `8M`).
 `tools/pokebw2/species/build_species_from_pokeapi.gd` writes them as `BattleSpecies` files into a
 folder and compares them with the Dex's.
 
+Tested without the network by `tests/pokebw2/test_species_builder.gd`, from PokéAPI's answers for
+Charizard, Rattata, Raticate and Aegislash saved in `tests/fixtures/pokeapi` (trimmed to what the
+builder reads by `tools/pokebw2/species/make_pokeapi_fixtures.py`): each entry built is the installed
+species, learnset included.
+
 ## Measured (2026-12-01)
 
 - Built from PokéAPI with the layer: 1467 entries (1025 species and their forms; 51 more cosmetic
