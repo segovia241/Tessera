@@ -374,6 +374,12 @@ func _test_layers(editor: TEditorScreen) -> void:
 	for layer: TEditorMap.Layer in editor.map.tile_layers():
 		names.append(layer.name)
 	check(names.find("Details") == names.find("Ground") + 1, "layers: just over the layer that was painted (%s)" % ", ".join(names))
+	view.zoom = 3.0
+	view.offset = Vector2(40, 24)
+	await _frames(2)
+	check(editor.change_layers(func() -> Error: return editor.map.move_layer(editor.map.layer("Details"), 1), "Details"), "layers: moved")
+	await _frames(2)
+	check(is_equal_approx(view.zoom, 3.0) and view.offset.is_equal_approx(Vector2(40, 24)), "layers: changing them keeps the zoom and the place (%s, %s)" % [view.zoom, view.offset])
 	check(editor.change_layers(func() -> Error: return editor.map.remove_layer(editor.map.layer("Details"))) and editor.map.layer("Details") == null, "layers: removed")
 
 

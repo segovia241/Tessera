@@ -633,13 +633,13 @@ func _confirm_unsaved(then: Callable) -> void:
 
 
 ## Opens a map of the project (its `res://` path) in the view. False when it cannot be read.
-func open_map(res_path: String) -> bool:
+func open_map(res_path: String, keep_view: bool = false) -> bool:
 	var loaded: TEditorMap = TEditorMap.load_from(project_path(), res_path)
 	if loaded == null:
 		TToast.show_message(self, tr("APP_EDITOR_MAP_UNREADABLE").format({"map": res_path.get_file()}), TToast.KIND_ERROR)
 		return false
 	map = loaded
-	map_view.show_map(map)
+	map_view.show_map(map, keep_view)
 	map_view.player_view_cells = player_view_cells()
 	refresh_neighbours()
 	_refresh_inspector()
@@ -984,7 +984,7 @@ func change_layers(change: Callable, keep: String = "") -> bool:
 	var error: Error = change.call()
 	var res_path: String = map.res_path
 	var hidden_before: Dictionary[String, bool] = map_view.hidden_layers.duplicate()
-	open_map(res_path)
+	open_map(res_path, true)
 	map_view.hidden_layers = hidden_before
 	if map != null and map.layer(keep) != null:
 		set_active_layer(map.layer(keep))

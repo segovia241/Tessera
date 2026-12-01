@@ -88,8 +88,9 @@ func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 
 
-## Shows `value` (null: nothing) fitted to the view.
-func show_map(value: TEditorMap) -> void:
+## Shows `value` (null: nothing) fitted to the view, or with `keep_view` at the zoom and place it
+## was (the same map opened again after its layers changed).
+func show_map(value: TEditorMap, keep_view: bool = false) -> void:
 	map = value
 	neighbours.clear()
 	selected = null
@@ -105,7 +106,8 @@ func show_map(value: TEditorMap) -> void:
 		for layer: TEditorMap.Layer in map.layers:
 			if not layer.visible or layer.data:
 				hidden_layers[layer.name] = true
-	fit.call_deferred()
+	if not keep_view:
+		fit.call_deferred()
 	queue_redraw()
 
 
