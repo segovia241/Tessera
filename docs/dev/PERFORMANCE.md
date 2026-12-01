@@ -43,6 +43,34 @@ name: about 2.2 s, on a loader thread behind the loading screen after Continue o
 (`tessera_late_boot.gd`, GAME_SHELL.md), not before the title. The simulator's warm-up battle runs
 behind that screen too, not in the first battle.
 
+## Preloading a place's Pokémon (`TBw2Preload`)
+
+The first time a species is used, loading its battle Dex file and the files of the moves it knows
+costs little; compiling the scripts of its abilities and moves is what costs (measured on the
+desktop, 2026-12-01: about 12–35 ms a species, 13–16 ms a move with code of its own such as Fling or
+Rest, 1.4 ms one without; making the same Pokémon again takes 0.2 ms). Making the wild Pokémon
+(`TPokemon.create`) pays it on the step the encounter starts, and the battle simulator reads the same
+files (`PSDeferredHandler` through `BattleDex._fetch`). `TBw2Preload` loads them on loader threads
+ahead (`ResourceLoader.load_threaded_request`): when the player arrives on a map
+(`TBw2Encounters.on_map_entered` → `for_map`) its wild Pokémon at their highest level, the teams of
+its trainers and the party; first each species, then the moves it knows at that level. It keeps
+what it loaded (the cache holds a resource only while it is held; `release` lets it go).
+
+Measured in the test game on Route 101 (TesseraTestKit `perf/encounter_time.gd`: New Game with the
+simulator warmed and the screens' scenes loaded as the game's boot does, then a first encounter),
+three runs each, preload off / on:
+
+| | Off | On |
+|---|---|---|
+| Making the wild Pokémon (Poochyena, Lv 3) | 4.5–5.6 ms | 0.5–0.8 ms |
+| Making the wild Pokémon (Garchomp, Lv 50) | 4.7–6.0 ms (7.8–25.5 ms without the warm-up) | 0.8–0.9 ms |
+| The battle screen's first frame | 42–48 ms | 42–43 ms |
+| The longest frame while the map loads | 105–178 ms | 97–150 ms (the map's own loading) |
+
+What is left of the battle screen's first frame is opening it (`TGameScreens.open` of `battle`,
+33–36 ms with its scene already loaded by `TGameScreens.warm`): making its nodes and readying them,
+which preloading does not reach; keeping the screen made ahead would. Not measured on a phone.
+
 ## Measuring
 
 The scripts in `tests/app/` run in a project made from the template (`tests/app/make_project.gd`):

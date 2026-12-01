@@ -123,6 +123,7 @@ static func local_player(map: TesseraMap) -> TesseraPlayer:
 
 static func on_map_entered(map: TesseraMap, _entry: int) -> void:
 	attach(map)
+	TBw2Preload.for_map(map)
 
 
 ## Listens to `map`'s steps and starts the rate on the terrain under the player.
