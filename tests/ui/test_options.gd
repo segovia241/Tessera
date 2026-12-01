@@ -360,6 +360,8 @@ func _test_pad(generic: bool) -> void:
 		check(screen.cursor.visible and screen.cursor.get_global_rect().encloses(master.get_global_rect()), "pad: the cursor frames the selected row")
 	else:
 		check(master.selected_frame != null and master.selected_frame.visible, "pad: the selected row is highlighted")
+	check(is_equal_approx(float(TSettings.value(TSettings.AUDIO_MASTER)), TSettings.DEFAULT_MASTER_VOLUME), "pad: the overall volume starts at 10%")
+	TSettings.set_value(TSettings.AUDIO_MASTER, 1.0, false)
 	_press(screen, TPad.DPAD_LEFT)
 	check(is_equal_approx(float(TSettings.value(TSettings.AUDIO_MASTER)), 0.9), "pad: left lowers a slider one step")
 	_press(screen, TPad.DPAD_RIGHT)

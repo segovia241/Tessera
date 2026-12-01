@@ -8,7 +8,7 @@ removing an option never means editing the screen.
 
 | Section | Option | Notes |
 |---|---|---|
-| Sound | Master volume, Music, Sound effects, Ambience, Interface, Voices | One slider per kind of sound. Ambience is weather and map loops; Voices is cries |
+| Sound | Master volume, Music, Sound effects, Ambience, Interface, Voices | One slider per kind of sound. Ambience is weather and map loops; Voices is cries. The master volume starts at 10 % |
 | Sound | Sound output | Stereo or mono |
 | Display | Fullscreen | Computers only |
 | Display | Window size | Automatic, or 1, 2, 3... times the game's resolution. Computers only |

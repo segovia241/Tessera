@@ -25,6 +25,7 @@ var _stack: Array[TScreen] = []
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
+	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index(&"Master"), TSettings.DEFAULT_MASTER_VOLUME)
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	TLocale.user_path = locale_path
 	TLocale.load_user()

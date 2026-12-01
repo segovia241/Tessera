@@ -24,6 +24,9 @@ From pokebw2: the saved `Config` (`include/save/config.h`) and the options app
 B2W2 has no button mode (Diamond/Pearl and HeartGold/SoulSilver did). Buttons are remapped in the
 controls menu (`docs/user/CONTROLS.md`), which is not part of this screen.
 
+The overall volume starts at 10 % (`TSettings.DEFAULT_MASTER_VOLUME`, the owner's choice; the editor app sets its own
+Master bus to it too); the others at 100 %.
+
 Added for PC and mobile, all runtime: one volume per kind of sound (`AUDIO_MASTER`, `AUDIO_MUSIC`,
 `AUDIO_SFX`, `AUDIO_AMBIENCE`, `AUDIO_UI`, `AUDIO_VOICE`, 0..1), `DISPLAY_FULLSCREEN`,
 `DISPLAY_WINDOW_SCALE` (the window measures N times the base resolution; `WINDOW_SCALE_AUTO` 0

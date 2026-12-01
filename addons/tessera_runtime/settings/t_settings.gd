@@ -9,6 +9,9 @@ extends RefCounted
 @warning_ignore_start("integer_division")
 
 const AUDIO_MASTER: StringName = &"audio/master"
+## The overall volume a game starts at (0 to 1), until the player changes it: low, as the owner set
+## for Tessera's games.
+const DEFAULT_MASTER_VOLUME: float = 0.1
 const AUDIO_MUSIC: StringName = &"audio/music"
 const AUDIO_SFX: StringName = &"audio/sfx"
 const AUDIO_AMBIENCE: StringName = &"audio/ambience"
@@ -298,7 +301,7 @@ static func ensure_builtin() -> void:
 		return
 	_builtin = true
 	TAudio.ensure_buses()
-	define(AUDIO_MASTER, 1.0, func(level: Variant) -> void: TAudio.set_volume(TAudio.MASTER, float(level)))
+	define(AUDIO_MASTER, DEFAULT_MASTER_VOLUME, func(level: Variant) -> void: TAudio.set_volume(TAudio.MASTER, float(level)))
 	define(AUDIO_MUSIC, 1.0, func(level: Variant) -> void: TAudio.set_volume(TAudio.MUSIC, float(level)))
 	define(AUDIO_SFX, 1.0, func(level: Variant) -> void: TAudio.set_volume(TAudio.SFX, float(level)))
 	define(AUDIO_AMBIENCE, 1.0, func(level: Variant) -> void: TAudio.set_volume(TAudio.AMBIENCE, float(level)))
