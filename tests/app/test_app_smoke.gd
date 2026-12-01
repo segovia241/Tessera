@@ -68,7 +68,7 @@ func _run_at(view_size: Vector2i) -> void:
 	for entry: Dictionary in editor.tab_entries:
 		if entry.get("module") == &"pokebw2":
 			module_tabs += 1
-	check(editor.tab_entries.size() >= TEditorScreen.BUILTIN_TABS.size() + 4 and (module_tabs > 0) == uses_pokemon, "%s: built-in, property and effects tabs; Pokémon tabs only when the project uses the module" % tag)
+	check(editor.tab_entries.size() >= TEditorScreen.BUILTIN_TABS.size() + 2 and (module_tabs > 0) == uses_pokemon, "%s: built-in, properties and effects tabs; Pokémon tabs only when the project uses the module" % tag)
 	var data_ids: Array[StringName] = []
 	for entry: Dictionary in editor.data_entries:
 		data_ids.append(StringName(entry.get("id")))

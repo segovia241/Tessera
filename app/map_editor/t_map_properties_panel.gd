@@ -1,8 +1,8 @@
 class_name TMapPropertiesPanel
 extends VBoxContainer
-## One page of the open map's properties (a tab of the map editor): the fields of one group (place,
-## music and weather, rules, or one a module adds), or the map's connections; written to the map
-## file as they change
+## The open map's properties: with `ALL_GROUPS` every group as a section that folds (the map
+## editor's Properties tab: place, music and weather, rules, the groups modules add, connections),
+## or the fields of one group, or the map's connections; written to the map file as they change
 ## (`TMapPropertiesText`). A field is a Dictionary: `key` (the property), `label`, `type` (bool,
 ## enum, int, name, text, map, audio), `default` (its raw value when unset), `group`, `options` (for
 ## enum; `offset` is the value of the first option, -1 for "the game's setting"), `min` and `max` (for int) and `script` (the module's properties class, "" for the rpg one).
@@ -32,6 +32,10 @@ const RPG_FIELDS: Array[Dictionary] = [
 	{"key": "allow_followers", "label": "APP_MAP_FOLLOWERS", "type": &"bool", "default": "true", "group": "APP_MAP_GROUP_RULES"},
 ]
 const CONNECTIONS_GROUP: String = "APP_MAP_GROUP_CONNECTIONS"
+## The group that shows every group, each in a section.
+const ALL_GROUPS: String = ""
+## Which sections are folded, kept while the app runs.
+static var folded: Dictionary[String, bool] = {}
 const SIDES: PackedStringArray = ["APP_EVENT_DOWN", "APP_EVENT_UP", "APP_EVENT_LEFT", "APP_EVENT_RIGHT"]
 const AUDIO_EXTENSIONS: PackedStringArray = ["ogg", "mp3", "wav"]
 const MUSIC_DIRS: PackedStringArray = ["music", "bgm", "songs"]
@@ -44,6 +48,8 @@ var text: TMapPropertiesText = null
 var _connections_box: VBoxContainer = null
 ## The group shown (`CONNECTIONS_GROUP` for the connections).
 var group: String = ""
+## The sections of `ALL_GROUPS`, by group.
+var sections: Dictionary[String, FoldableContainer] = {}
 
 
 func _init(p_map: TEditorMap = null, extra_fields: Array[Dictionary] = [], p_maps: PackedStringArray = PackedStringArray(), p_group: String = "APP_MAP_GROUP_PLACE") -> void:
@@ -57,12 +63,44 @@ func _init(p_map: TEditorMap = null, extra_fields: Array[Dictionary] = [], p_map
 		return
 	text = TMapPropertiesText.new(map)
 	music = music_files(map.project_dir)
-	if group == CONNECTIONS_GROUP:
+	if group == ALL_GROUPS:
+		for shown: String in groups_of(fields):
+			var section: FoldableContainer = FoldableContainer.new()
+			section.title = shown
+			section.folded = folded.get(shown, false)
+			section.tree_exiting.connect(func() -> void: folded[shown] = section.folded)
+			add_child(section)
+			sections[shown] = section
+			var body: VBoxContainer = TUi.vbox(TTokens.SPACE_S)
+			section.add_child(body)
+			_fill_group(shown, body)
+	else:
+		_fill_group(group, self)
+	_no_wide_pickers(self)
+
+
+## Pickers as narrow as their column, not as wide as their longest choice (the maps, the battle
+## backgrounds), so the panel keeps the side panel's width.
+static func _no_wide_pickers(under: Node) -> void:
+	for found: Node in under.find_children("*", "OptionButton", true, false):
+		(found as OptionButton).fit_to_longest_item = false
+
+
+func _fill_group(shown: String, into: Control) -> void:
+	if shown == CONNECTIONS_GROUP:
 		_connections_box = TUi.vbox(TTokens.SPACE_S)
-		add_child(_connections_box)
+		into.add_child(_connections_box)
 		_rebuild_connections()
 	else:
-		_add_group(group)
+		_add_group(shown, into)
+
+
+## Unfolds the section of `shown` (with `ALL_GROUPS`) and gives it back, null when there is none.
+func open_section(shown: String) -> FoldableContainer:
+	var section: FoldableContainer = sections.get(shown)
+	if section != null:
+		section.folded = false
+	return section
 
 
 ## The property groups of `fields` in order (each a tab of the editor), connections last.
@@ -146,6 +184,7 @@ func _rebuild_connections() -> void:
 	var add: Button = TUi.button("APP_MAP_CONNECTION_ADD", TTokens.SECONDARY_BUTTON, &"plus")
 	add.pressed.connect(func() -> void: add_connection())
 	_connections_box.add_child(add)
+	_no_wide_pickers(_connections_box)
 
 
 func _connection_row(links: Array[TMapConnections.Link], index: int) -> Control:
@@ -203,12 +242,12 @@ func _connection_row(links: Array[TMapConnections.Link], index: int) -> Control:
 	return card
 
 
-func _add_group(shown: String) -> void:
+func _add_group(shown: String, into: Control) -> void:
 	var grid: GridContainer = GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", TTokens.SPACE_S)
 	grid.add_theme_constant_override("v_separation", TTokens.SPACE_S)
-	add_child(grid)
+	into.add_child(grid)
 	for field: Dictionary in fields:
 		if field["group"] == shown:
 			var label: Label = TUi.label(field["label"], TTokens.SECONDARY_TEXT)

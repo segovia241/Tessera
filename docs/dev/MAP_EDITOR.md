@@ -54,8 +54,11 @@ nobody shows); the pokebw2 trainers and wild encounters hook the world the same 
 Emerald's tall grass (frames in play order) and the ripple, sand footprint, short and long grass
 sheets in `assets/emerald/step_effects/`.
 
-Map properties (the Maps tab, under the list; `t_map_properties_panel.gd`): folding groups (place,
-music and weather, rules, and the groups modules add with `TAppModule.map_property_fields`), each
+Map properties (the Properties tab; `t_map_properties_panel.gd` with `ALL_GROUPS`): a section that
+folds per group (place, music and weather, rules, the groups modules add with
+`TAppModule.map_property_fields`, connections last; folded ones stay folded while the app runs;
+`show_tab_id("properties:<group>")` opens the tab on that section). Pickers do not grow to their
+longest choice (`fit_to_longest_item` off), so the panel keeps the side panel's width. Each
 field written to the map file as it changes by `TMapPropertiesText` (a value back at its default
 removes the line). A map without properties gets them; a module field turns rpg properties into the
 module's subclass. Music lists the audio in the project's `music`/`bgm`/`songs` folders.
@@ -134,8 +137,8 @@ the Pokémon module's marts), shown only when there is one. `show_tab_id` opens 
 
 Tabs across the top, each its own page in the right panel: Tiles (the tile layers), Collision (the
 data layers), Events
-(add, the map's events with their sprites, the selected one's properties), one tab per map property
-group (Place, Music and weather, Rules, the modules' groups such as Pokémon, Connections), Effects,
+(add, the map's events with their sprites, the selected one's properties), Properties (every map
+property group and the connections, in sections), Effects,
 then the modules' map tabs (Wild Pokémon). The map list sits on the left with a filter; the toolbar's
 first button or Ctrl + B hides it (hidden on phones). The toolbar is fixed above the map. The select
 tool goes with the Events tab and the painting tools with the Tiles tab: choosing one shows the other.

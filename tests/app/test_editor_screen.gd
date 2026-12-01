@@ -78,7 +78,16 @@ func run() -> void:
 	check(not editor.maps_dock.visible and not editor.maps_toggle.button_pressed, "Ctrl + B hides the map list")
 	editor.handle_editor_key(ctrl_b)
 	check(editor.maps_dock.visible, "and shows it again")
-	check(editor.show_tab_id(&"properties:APP_MAP_GROUP_AMBIENCE") and editor.properties_panel != null and editor.properties_panel.group == "APP_MAP_GROUP_AMBIENCE", "each property group is a tab of its own")
+	check(editor.show_tab_id(&"properties") and editor.properties_panel != null and editor.properties_panel.group == TMapPropertiesPanel.ALL_GROUPS, "one Properties tab")
+	var groups: PackedStringArray = editor.properties_panel.sections.keys()
+	check(groups.has("APP_MAP_GROUP_PLACE") and groups.has("APP_MAP_GROUP_AMBIENCE") and groups.has("APP_MAP_GROUP_RULES") and groups[groups.size() - 1] == TMapPropertiesPanel.CONNECTIONS_GROUP,
+		"with every group in a section, connections last (%s)" % ", ".join(groups))
+	editor.properties_panel.sections["APP_MAP_GROUP_AMBIENCE"].folded = true
+	check(editor.show_tab_id(&"properties:APP_MAP_GROUP_AMBIENCE") and not editor.properties_panel.sections["APP_MAP_GROUP_AMBIENCE"].folded, "a group's id opens the tab on its section, unfolded")
+	editor.properties_panel.sections["APP_MAP_GROUP_RULES"].folded = true
+	editor.show_tab_id(&"properties")
+	check(editor.properties_panel.sections["APP_MAP_GROUP_RULES"].folded, "a folded section stays folded")
+	editor.properties_panel.sections["APP_MAP_GROUP_RULES"].folded = false
 	await _test_effects_tab(editor)
 	await _test_events(editor)
 	await _test_new_map(editor)

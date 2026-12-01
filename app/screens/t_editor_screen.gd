@@ -21,7 +21,9 @@ const BUILTIN_TABS: Array[Dictionary] = [
 	{"id": &"events", "title": "APP_EDITOR_TAB_EVENTS", "icon": &"pointer"},
 ]
 const EFFECTS_TAB: Dictionary = {"id": &"effects", "title": "APP_EDITOR_TAB_EFFECTS", "icon": &"layers"}
-## Prefix of the ids of the property tabs (then the group's title key).
+## The map's properties, every group in a section that folds (place, music and weather, rules, the
+## modules' groups, connections). `show_tab_id(PROPERTY_TAB + group)` opens it on that group.
+const PROPERTIES_TAB: Dictionary = {"id": &"properties", "title": "APP_EDITOR_TAB_PROPERTIES", "icon": &"map"}
 const PROPERTY_TAB: String = "properties:"
 ## The editor's modules on the rail: id, icon and title.
 const MODULE_MAPS: StringName = &"maps"
@@ -142,9 +144,7 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 	if app != null and app.modules != null:
 		TMapEvent.component_scripts.merge(app.modules.event_components(project_path()), true)
 	tab_entries.assign(BUILTIN_TABS)
-	var extra_fields: Array[Dictionary] = app.modules.map_property_fields(project_path()) if app != null and app.modules != null else []
-	for group: String in TMapPropertiesPanel.groups_of(TMapPropertiesPanel.RPG_FIELDS + extra_fields):
-		tab_entries.append({"id": StringName(PROPERTY_TAB + group), "title": group, "icon": &"map", "group": group})
+	tab_entries.append(PROPERTIES_TAB)
 	tab_entries.append(EFFECTS_TAB)
 	if app != null and app.modules != null:
 		for entry: Dictionary in app.modules.editor_tabs(project_path()):
@@ -581,6 +581,13 @@ func set_tool(value: TMapView.Tool) -> void:
 
 ## Shows the tab with this id. True when there is one.
 func show_tab_id(id: StringName) -> bool:
+	if String(id).begins_with(PROPERTY_TAB):
+		if not show_tab_id(&"properties") or properties_panel == null:
+			return false
+		var section: FoldableContainer = properties_panel.open_section(String(id).trim_prefix(PROPERTY_TAB))
+		if section != null:
+			_scroll_to_section.call_deferred(section)
+		return section != null
 	for i: int in tab_entries.size():
 		if tab_entries[i].get("id") == id:
 			show_module(MODULE_MAPS)
@@ -679,6 +686,7 @@ func _update_status() -> void:
 func _show_tab(index: int) -> void:
 	_shown_tab = index
 	for child: Node in _tab_body.get_children():
+		_tab_body.remove_child(child)
 		child.queue_free()
 	var entry: Dictionary = tab_entries[index]
 	var panel: Control = null
@@ -703,9 +711,8 @@ func _show_tab(index: int) -> void:
 			panel = _events_panel()
 		&"effects":
 			panel = TStepEffectsPanel.new(project_path())
-		_:
-			if String(entry.get("id")).begins_with(PROPERTY_TAB):
-				panel = _properties_panel(String(entry["group"]))
+		&"properties":
+			panel = _properties_panel(TMapPropertiesPanel.ALL_GROUPS)
 	if panel == null and entry.has("module") and app != null:
 		var module: TAppModule = app.modules.get_module(StringName(entry["module"]))
 		if module != null:
@@ -734,6 +741,12 @@ func _properties_panel(group: String) -> Control:
 	properties_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(properties_panel)
 	return scroll
+
+
+func _scroll_to_section(section: FoldableContainer) -> void:
+	var scroll: ScrollContainer = properties_panel.get_parent() as ScrollContainer if properties_panel != null else null
+	if scroll != null and is_instance_valid(section):
+		scroll.ensure_control_visible(section)
 
 
 ## Porymap's Events tab: add an event, the map's events (click one to select it and see it), then
