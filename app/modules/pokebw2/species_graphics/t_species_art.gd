@@ -549,13 +549,17 @@ static func load_audio(file: String) -> AudioStream:
 ## `[resource]` fields each needs are read (half a second for 1500 files), and the result is kept in
 ## memory and in `INDEX_CACHE` until species are added or removed (the folder's file count and
 ## modification time). The project's own species (`TSpeciesFiles.new_species`, made in the Creatures
-## module) follow, by number.
+## module) go among them by number.
 static func species_index(p_project_dir: String = "") -> Array:
 	var tessera: Array = _tessera_index(p_project_dir)
 	if p_project_dir.is_empty():
 		return tessera
 	var own: Array = TSpeciesFiles.new_species(p_project_dir)
-	return tessera if own.is_empty() else tessera + own
+	if own.is_empty():
+		return tessera
+	var merged: Array = tessera + own
+	merged.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["num"]) < int(b["num"]))
+	return merged
 
 
 ## Tessera's species (or a project's own copy of the Dex): the index `species_index` lists first.

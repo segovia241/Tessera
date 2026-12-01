@@ -712,3 +712,12 @@ APP_CREATURES_OWN,Species of this project,Especie de este proyecto
 APP_CREATURES_OWN_MARK,(own),(propia)
 APP_CREATURES_DELETE,Delete species,Borrar especie
 APP_CREATURES_DELETE_ASK,{species} will be deleted from this project. Trainers and wild Pokémon that use it will have to be changed.,{species} se borrará de este proyecto. Los entrenadores y Pokémon salvajes que la usen tendrán que cambiarse.
+APP_POKEAPI_SYNC,PokéAPI,PokéAPI
+APP_POKEAPI_SYNC_HINT,"Brings this species' data from PokéAPI, the newest the games have, into this project.","Trae a este proyecto los datos de esta especie desde PokéAPI, los más recientes de los juegos."
+APP_POKEAPI_IMPORT,Bring its data from PokéAPI,Traer sus datos de PokéAPI
+APP_POKEAPI_IMPORT_HINT,Write the name or the National Dex number of a species PokéAPI has; its number and data come from there.,Escribe el nombre o el número de la Pokédex Nacional de una especie de PokéAPI; su número y sus datos vendrán de allí.
+APP_POKEAPI_WORKING,Asking PokéAPI…,Consultando PokéAPI…
+APP_POKEAPI_SYNCED,PokéAPI: {count} fields brought.,PokéAPI: {count} campos traídos.
+APP_POKEAPI_SKIPPED_MOVES,"Moves Tessera does not have, left out: {moves}.","Movimientos que Tessera no tiene, omitidos: {moves}."
+APP_POKEAPI_ERROR_NETWORK,PokéAPI could not be reached.,No se pudo conectar con PokéAPI.
+APP_POKEAPI_ERROR_NOT_FOUND,PokéAPI has no species of that name or number.,PokéAPI no tiene una especie con ese nombre o número.

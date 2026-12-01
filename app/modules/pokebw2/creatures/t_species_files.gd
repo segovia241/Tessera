@@ -120,14 +120,153 @@ static func next_number(project_dir: String) -> int:
 	return top + 1
 
 
-## Why a new species cannot be called `species_name` (a text key), or "" when it can.
+## Why a new species cannot be called `species_name` (a text key), or "" when it can: the project
+## has one of that name (its species list, `TSpeciesArt.species_index`, or one of its own). A
+## species Tessera has and the project removed can be made again; the changes the project had kept
+## for it are replaced.
 static func name_problem(project_dir: String, species_name: String) -> String:
 	var id: String = BattleUtils.to_id(species_name)
 	if id.is_empty():
 		return "APP_CREATURES_NEW_NAME_EMPTY"
-	if original(species_name) != null or FileAccess.file_exists(file(project_dir, species_name)):
+	if in_project(project_dir, species_name) or is_new(project_dir, species_name):
 		return "APP_CREATURES_NEW_NAME_TAKEN"
 	return ""
+
+
+## Whether the project's species list (`TSpeciesArt.species_index`) has `species_name`.
+static func in_project(project_dir: String, species_name: String) -> bool:
+	var id: String = BattleUtils.to_id(species_name)
+	for entry: Variant in TSpeciesArt.species_index(project_dir):
+		if BattleUtils.to_id(str((entry as Dictionary).get("name", ""))) == id:
+			return true
+	return false
+
+
+## Tessera's or the project's name of a species from PokéAPI's ("mr-mime" → "Mr. Mime"), else the
+## name capitalized.
+static func name_from_api(project_dir: String, api_name: String) -> String:
+	var id: String = BattleUtils.to_id(api_name)
+	for entry: Variant in TSpeciesArt.species_index(project_dir):
+		if BattleUtils.to_id(str((entry as Dictionary).get("name", ""))) == id:
+			return str((entry as Dictionary)["name"])
+	var dex: BattleSpecies = BattleDex.get_species(id)
+	return dex.name if dex != null else api_name.capitalize().replace(" ", "-")
+
+
+## Writes PokéAPI's data of a species the project has (`TPokeApi.to_fields`): each field that
+## differs from Tessera's is written, each that equals it (`same`) is left to Tessera, and so are a
+## learnset PokéAPI only has part of (`learnset_within`) and an evolution item that is one of the
+## species' ways (`evo_item_options`). Returns the fields written.
+static func sync(project_dir: String, species_name: String, api_fields: Dictionary) -> PackedStringArray:
+	var data: Dictionary = read(project_dir, species_name)
+	var written: PackedStringArray = PackedStringArray()
+	var own: bool = bool(data.get("new", false))
+	for key: String in api_fields:
+		if not FIELDS.has(key):
+			continue
+		var tessera: Variant = original_value(species_name, key)
+		if not own and (same(key, api_fields[key], tessera)
+				or (key == "learnset" and learnset_within(api_fields[key] as Dictionary, tessera as Dictionary))
+				or (key == "evo_item" and (api_fields.get("evo_item_options", []) as Array).has(BattleUtils.to_id(str(tessera))))):
+			data.erase(key)
+			continue
+		data[key] = api_fields[key]
+		written.append(key)
+	write(project_dir, species_name, data)
+	return written
+
+
+## Makes a species of the project's own from PokéAPI's data (`TPokeApi.to_fields`): its name,
+## number and every field. Returns its name, or "" when the project has that name.
+static func create_from_api(project_dir: String, api: Dictionary) -> String:
+	var shown: String = str(api.get("name", ""))
+	if not name_problem(project_dir, shown).is_empty():
+		return ""
+	var data: Dictionary = NEW_SPECIES.duplicate(true)
+	data.merge(api.get("fields", {}) as Dictionary, true)
+	data["new"] = true
+	data["name"] = shown
+	data["num"] = int(api.get("num", 0))
+	write(project_dir, shown, data)
+	return shown
+
+
+## Whether every move of learnset `inner` is in `outer` (each kind, a level-up move at the same
+## level). A sync keeps Tessera's learnset when PokéAPI's only lacks some of its moves: both are the
+## newest game's, and Showdown's has the moves later updates added.
+static func learnset_within(inner: Dictionary, outer: Dictionary) -> bool:
+	var a: Dictionary = _normal("learnset", inner) as Dictionary
+	var b: Dictionary = _normal("learnset", outer) as Dictionary
+	for kind: String in LEARN_KINDS:
+		for entry: Variant in a.get(kind, []):
+			if not (b.get(kind, []) as Array).has(entry):
+				return false
+	return true
+
+
+## Whether two values of a field are the same data for the game: lists of a learnset in any order,
+## a 50/50 gender ratio written or left empty, numbers as numbers, items and moves by id ("Twin
+## Beam", "twinbeam"), species by their base ("Wooper-Paldea", "Wooper"; "Oinkologne-F" with
+## "Oinkologne"), and of an evolution's condition only the time of day `TBw2Evolution` reads.
+static func same(key: String, a: Variant, b: Variant) -> bool:
+	return JSON.stringify(_normal(key, a), "", true) == JSON.stringify(_normal(key, b), "", true)
+
+
+## The species a form belongs to ("Wooper-Paldea" → "Wooper"; "Ho-Oh" stays).
+static func base_name(species_name: String) -> String:
+	var dex: BattleSpecies = BattleDex.get_species(species_name)
+	if dex != null and not dex.base_species.is_empty():
+		return dex.base_species
+	return species_name
+
+
+static func _normal(key: String, item: Variant) -> Variant:
+	if item == null:
+		return null
+	match key:
+		"gender_ratio":
+			var ratio: Dictionary = item as Dictionary
+			return {} if ratio.is_empty() or (is_equal_approx(float(ratio.get("M", 0.5)), 0.5) and is_equal_approx(float(ratio.get("F", 0.5)), 0.5)) else {"F": snappedf(float(ratio.get("F", 0)), 0.001)}
+		"learnset":
+			var lists: Dictionary = {}
+			for kind: String in LEARN_KINDS:
+				var entries: Array = []
+				for entry: Variant in (item as Dictionary).get(kind, []):
+					entries.append("%d|%s" % [int((entry as Array)[0]), str((entry as Array)[1])] if entry is Array else str(entry))
+				entries.sort()
+				lists[kind] = entries
+			return lists
+		"base_stats", "ev_yield":
+			var numbers: Dictionary = {}
+			for stat: String in STATS:
+				numbers[stat] = int((item as Dictionary).get(stat, 0))
+			return numbers
+		"height_m", "weight_kg":
+			return snappedf(float(item), 0.1)
+		"evo_level", "catch_rate", "base_exp":
+			return int(item)
+		"evo_item", "evo_move":
+			return BattleUtils.to_id(str(item))
+		"egg_groups", "types":
+			var sorted_names: Array = Array(item).duplicate() if not item is PackedStringArray else Array(item)
+			if key == "egg_groups":
+				sorted_names.sort()
+			return sorted_names
+		"prevo":
+			return base_name(str(item))
+		"evos":
+			var bases: Array = []
+			for each: Variant in item:
+				if not bases.has(base_name(str(each))):
+					bases.append(base_name(str(each)))
+			bases.sort()
+			return bases
+		"evo_condition":
+			var condition: String = str(item).to_lower()
+			return "night" if condition.contains("night") else ("day" if condition.contains("day") else "")
+	if item is PackedStringArray:
+		return Array(item)
+	return item
 
 
 ## Makes a species of the project's own: every field of `copy_of` (a species' values as the game

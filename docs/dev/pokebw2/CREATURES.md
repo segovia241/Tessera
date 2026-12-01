@@ -69,6 +69,40 @@ Species (`TCreaturesPanel`) and the species graphics (moved there from Data).
   and the file when nothing is left. Tessera's own data (the addon's `.tres` and tables) is only
   read, to show and compare; the editor never writes it.
 
+## PokéAPI
+
+`TPokeApi` (`app/modules/pokebw2/creatures/t_poke_api.gd`) brings a species' data from PokéAPI, the
+newest the games have: three requests (`pokemon-species`, its default `pokemon`, its
+`evolution-chain`), each kept in `user://pokeapi_cache` so a species is asked for once.
+
+- **PokéAPI** on the sheet's header syncs the shown species (`TSpeciesFiles.sync`): each field that
+  differs from Tessera's is written to the project, each that is the same data for the game is
+  left to Tessera (`TSpeciesFiles.same`: items and moves by id, forms by their base species, of an
+  evolution's condition only day or night). A learnset PokéAPI only has part of is left too
+  (`learnset_within`): both are Scarlet and Violet's, and Showdown's has the moves later updates
+  added. So is an evolution item that is one of the species' ways (Sinistcha's teacups).
+- **New species** with "Bring its data from PokéAPI" makes a species of the project's own from
+  PokéAPI by name or number (`TSpeciesFiles.create_from_api`), with its own number; a species the
+  project removed from its Dex can be made again this way.
+- Learnset: the newest main game the species is in (`TPokeApi.LEARNSET_GAMES`: Scarlet and Violet
+  with their DLC, else Sword and Shield, and back); Legends: Arceus and Z-A, Champions, Let's Go,
+  Colosseum and XD have movesets of their own and are not used. Level 0 (learnt on evolving) stays
+  0, as Showdown's data. `MOVE_ALIASES` holds PokéAPI's names Showdown spells otherwise (Vise Grip).
+- Evolution: the way PokéAPI marks as current (`is_default`): Leafeon by Leaf Stone. What the game
+  does not check is kept as the condition's text (steps, Rage Fist 20 times, a type in the party).
+
+Measured on the 120 species of generation 9 (906–1025) in a test game: all synced, no move, ability,
+type or evolution item missing from Tessera's Dex. What a sync wrote: EVs (120), base experience
+(119), catch rate (97: B2W2's table has none of them and they had 45), growth (Dudunsparce,
+Dipplin, Poltchageist, Sinistcha), egg group (Toedscool, Toedscruel: Grass), weight (Okidogi;
+Maushold, whose default form in PokéAPI is the family of four). The 120 then battled to the end in
+the simulator, and Fuecoco, removed from the game's Dex and made again from PokéAPI, evolved into
+Crocalor at level 16. Moves at level 0 are not learnt on evolving (`TBw2Evolution.evolve` counts them
+known from the start). Tessera has no graphics of generation 9 species: they show the placeholder.
+
+Tested by `tests/app/test_poke_api.gd` with PokéAPI's answers for Sprigatito and Eevee's chain saved
+in `tests/fixtures/pokeapi` (no network).
+
 Not yet: the graphics, Pokédex and map pages inside the sheet; renaming a species of the project.
 
 Tested by `tests/app/test_creatures_panel.gd` (written only in the project, only what changed,

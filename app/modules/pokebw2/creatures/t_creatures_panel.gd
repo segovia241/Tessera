@@ -209,6 +209,14 @@ func _header() -> Control:
 	var status_key: String = "APP_CREATURES_OWN" if own else ("APP_CREATURES_CHANGED" if not changes.is_empty() else "APP_CREATURES_ORIGINAL")
 	text.add_child(TUi.label(status_key, TTokens.CAPTION))
 	row.add_child(text)
+	var api: Button = TUi.button("APP_POKEAPI_SYNC", TTokens.SECONDARY_BUTTON, &"download")
+	api.tooltip_text = "APP_POKEAPI_SYNC_HINT"
+	api.pressed.connect(func() -> void:
+		api.disabled = true
+		await sync_from_api()
+		if is_instance_valid(api):
+			api.disabled = false)
+	row.add_child(api)
 	if own:
 		row.add_child(TUi.label("APP_CREATURES_NUMBER", TTokens.FIELD_LABEL))
 		var number: SpinBox = _spin(1, 9999, 1, float(number_of(species_name)), func(v: float) -> void:
@@ -225,6 +233,57 @@ func _header() -> Control:
 		restore.pressed.connect(ask_restore)
 		row.add_child(restore)
 	return _card(row, TTokens.SPACE_M)
+
+
+## Brings the shown species' data from PokéAPI (`TPokeApi`): what differs from Tessera's is written
+## to the project. Returns {written, skipped_moves, game, error} and says it in a toast.
+func sync_from_api() -> Dictionary:
+	var shown: String = species_name
+	var api: TPokeApi = TPokeApi.new(self)
+	var answers: Dictionary = await api.bundle(TPokeApi.slug(shown))
+	if answers.is_empty():
+		_toast(tr(api.error), TToast.KIND_ERROR)
+		return {"error": api.error}
+	var data: Dictionary = TPokeApi.to_fields(answers, func(api_name: String) -> String: return TSpeciesFiles.name_from_api(project_dir, api_name))
+	var written: PackedStringArray = TSpeciesFiles.sync(project_dir, shown, data["fields"] as Dictionary)
+	changed.emit(shown)
+	_mark_listed(shown)
+	if species_name == shown:
+		_build_sheet()
+	_toast(_sync_text(written.size(), data["skipped_moves"] as PackedStringArray), TToast.KIND_SUCCESS)
+	return {"written": written, "skipped_moves": data["skipped_moves"], "game": data["learnset_game"], "error": ""}
+
+
+## Makes a species of the project's own with PokéAPI's data, by name or National Dex number, and
+## shows it. Returns {name, skipped_moves, error}.
+func import_from_api(name_or_number: String) -> Dictionary:
+	var api: TPokeApi = TPokeApi.new(self)
+	var answers: Dictionary = await api.bundle(name_or_number)
+	if answers.is_empty():
+		return {"name": "", "error": api.error}
+	var data: Dictionary = TPokeApi.to_fields(answers, func(api_name: String) -> String: return TSpeciesFiles.name_from_api(project_dir, api_name))
+	var why: String = TSpeciesFiles.name_problem(project_dir, str(data["name"]))
+	if not why.is_empty():
+		return {"name": "", "error": why}
+	var made: String = TSpeciesFiles.create_from_api(project_dir, data)
+	_index = TSpeciesArt.species_index(project_dir)
+	search.text = ""
+	refresh_list()
+	show_species(made)
+	_toast(_sync_text((data["fields"] as Dictionary).size(), data["skipped_moves"] as PackedStringArray), TToast.KIND_SUCCESS)
+	return {"name": made, "skipped_moves": data["skipped_moves"], "game": data["learnset_game"], "error": ""}
+
+
+func _sync_text(fields: int, skipped: PackedStringArray) -> String:
+	var text: String = tr("APP_POKEAPI_SYNCED").format({"count": fields})
+	if not skipped.is_empty():
+		text += " " + tr("APP_POKEAPI_SKIPPED_MOVES").format({"moves": ", ".join(skipped)})
+	return text
+
+
+func _toast(text: String, kind: StringName) -> void:
+	if is_inside_tree():
+		TToast.show_message(self, text, kind)
 
 
 ## A species' Pokédex number (the project's for one of its own).
@@ -285,12 +344,27 @@ func ask_new_species() -> TDialog:
 	grid.add_child(TUi.label("APP_CREATURES_NEW_FROM", TTokens.FIELD_LABEL))
 	grid.add_child(base_button)
 	dialog.content.add_child(grid)
+	var from_api: CheckBox = CheckBox.new()
+	from_api.text = "APP_POKEAPI_IMPORT"
+	from_api.tooltip_text = "APP_POKEAPI_IMPORT_HINT"
+	from_api.toggled.connect(func(on: bool) -> void:
+		number.editable = not on
+		base_button.disabled = on)
+	dialog.content.add_child(from_api)
 	var problem: Label = TUi.label("", TTokens.CAPTION)
 	problem.modulate = Color(1.0, 0.55, 0.55)
 	dialog.content.add_child(problem)
 	dialog.add_action("UI_CANCEL", TTokens.SECONDARY_BUTTON, true)
 	dialog.add_action("APP_EDITOR_CREATE", TTokens.PRIMARY_BUTTON).pressed.connect(func() -> void:
 		var wanted: String = field.text.strip_edges()
+		if from_api.button_pressed:
+			problem.text = tr("APP_POKEAPI_WORKING")
+			var result: Dictionary = await import_from_api(wanted)
+			if not str(result["error"]).is_empty():
+				problem.text = tr(str(result["error"]))
+				return
+			dialog.close()
+			return
 		var why: String = TSpeciesFiles.name_problem(project_dir, wanted)
 		problem.text = why
 		if not why.is_empty():
@@ -628,7 +702,7 @@ func _build_moves() -> void:
 		return int(first[0]) < int(second[0]) or (int(first[0]) == int(second[0]) and a < b))
 	for i: int in order:
 		var entry: Array = levelup[i] as Array
-		var level: SpinBox = _spin(1, 100, 1, float(entry[0]), func(_v: float) -> void: pass)
+		var level: SpinBox = _spin(0, 100, 1, float(entry[0]), func(_v: float) -> void: pass)
 		level.prefix = tr("APP_CREATURES_LEVEL_SHORT")
 		level.custom_minimum_size = Vector2(110, 0)
 		var move_button: Button = _picker_button(TTrainersPanel.move_name(str(entry[1])), "APP_CREATURES_NONE")
