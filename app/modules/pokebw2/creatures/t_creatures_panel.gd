@@ -236,7 +236,11 @@ func _header() -> Control:
 
 
 ## Brings the shown species' data from PokéAPI (`TPokeApi`): what differs from Tessera's is written
-## to the project. Returns {written, skipped_moves, game, error} and says it in a toast.
+## Brings the shown species' data from PokéAPI: what differs from Tessera's is written to the project
+## (`TPokeApi`, `TSpeciesFiles.sync`), and its forms as `TSpeciesBuilder` makes them with the Showdown
+## layer (`TSpeciesFiles.sync_forms`: a form's battle numbers that differ, a form Tessera lacks added
+## whole). Returns {written, forms_written, forms_added, skipped_moves, game, error} and says it in a
+## toast.
 func sync_from_api() -> Dictionary:
 	var shown: String = species_name
 	var api: TPokeApi = TPokeApi.new(self)
@@ -246,32 +250,52 @@ func sync_from_api() -> Dictionary:
 		return {"error": api.error}
 	var data: Dictionary = TPokeApi.to_fields(answers, func(api_name: String) -> String: return TSpeciesFiles.name_from_api(project_dir, api_name))
 	var written: PackedStringArray = TSpeciesFiles.sync(project_dir, shown, data["fields"] as Dictionary)
+	var builder: TSpeciesBuilder = TSpeciesBuilder.new(self)
+	var entries: Dictionary = await builder.build(int(data["num"]))
+	var forms: Dictionary = TSpeciesFiles.sync_forms(project_dir, shown, entries) if not entries.is_empty() else {"written": PackedStringArray(), "added": PackedStringArray()}
 	changed.emit(shown)
+	if not (forms["added"] as PackedStringArray).is_empty():
+		_index = TSpeciesArt.species_index(project_dir)
+		refresh_list()
 	_mark_listed(shown)
 	if species_name == shown:
 		_build_sheet()
-	_toast(_sync_text(written.size(), data["skipped_moves"] as PackedStringArray), TToast.KIND_SUCCESS)
-	return {"written": written, "skipped_moves": data["skipped_moves"], "game": data["learnset_game"], "error": ""}
+	var text: String = _sync_text(written.size(), data["skipped_moves"] as PackedStringArray)
+	if not (forms["written"] as PackedStringArray).is_empty() or not (forms["added"] as PackedStringArray).is_empty():
+		text += " " + tr("APP_POKEAPI_FORMS_SYNCED").format({"written": (forms["written"] as PackedStringArray).size(), "added": (forms["added"] as PackedStringArray).size()})
+	_toast(text, TToast.KIND_SUCCESS)
+	return {"written": written, "forms_written": forms["written"], "forms_added": forms["added"], "skipped_moves": data["skipped_moves"],
+		"game": data["learnset_game"], "error": ""}
 
 
-## Makes a species of the project's own with PokéAPI's data, by name or National Dex number, and
-## shows it. Returns {name, skipped_moves, error}.
+## Makes a species of the project's own from PokéAPI, by name or National Dex number, with all its
+## forms (`TSpeciesBuilder` with the Showdown layer, `TSpeciesFiles.create_from_builder`), and shows
+## it. Returns {name, forms, error}.
 func import_from_api(name_or_number: String) -> Dictionary:
 	var api: TPokeApi = TPokeApi.new(self)
 	var answers: Dictionary = await api.bundle(name_or_number)
 	if answers.is_empty():
 		return {"name": "", "error": api.error}
 	var data: Dictionary = TPokeApi.to_fields(answers, func(api_name: String) -> String: return TSpeciesFiles.name_from_api(project_dir, api_name))
-	var why: String = TSpeciesFiles.name_problem(project_dir, str(data["name"]))
+	var builder: TSpeciesBuilder = TSpeciesBuilder.new(self)
+	var entries: Dictionary = await builder.build(int(data["num"]))
+	if entries.is_empty():
+		return {"name": "", "error": builder.api.error if not builder.api.error.is_empty() else "APP_POKEAPI_ERROR_NETWORK"}
+	var base: String = ""
+	for id: String in entries:
+		var raw: Dictionary = entries[id] as Dictionary
+		if str(raw.get("baseSpecies", "")).is_empty():
+			base = str(raw.get("name", ""))
+	var why: String = TSpeciesFiles.name_problem(project_dir, base)
 	if not why.is_empty():
 		return {"name": "", "error": why}
-	var made: String = TSpeciesFiles.create_from_api(project_dir, data)
+	var made: String = TSpeciesFiles.create_from_builder(project_dir, entries, data["fields"] as Dictionary)
 	_index = TSpeciesArt.species_index(project_dir)
 	search.text = ""
 	refresh_list()
 	show_species(made)
-	_toast(_sync_text((data["fields"] as Dictionary).size(), data["skipped_moves"] as PackedStringArray), TToast.KIND_SUCCESS)
-	return {"name": made, "skipped_moves": data["skipped_moves"], "game": data["learnset_game"], "error": ""}
+	_toast(tr("APP_POKEAPI_IMPORTED").format({"species": made, "forms": entries.size() - 1}), TToast.KIND_SUCCESS)
+	return {"name": made, "forms": entries.size() - 1, "skipped_moves": data["skipped_moves"], "game": data["learnset_game"], "error": ""}
 
 
 func _sync_text(fields: int, skipped: PackedStringArray) -> String:

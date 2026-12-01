@@ -10,6 +10,7 @@ const FIXTURES: String = "res://tests/fixtures/pokeapi"
 
 func run() -> void:
 	TPokeApi.cache_dir = FIXTURES
+	TPokeApi.offline = true
 	var host: Node = Node.new()
 	root.add_child(host)
 	var builder: TSpeciesBuilder = TSpeciesBuilder.new(host)
@@ -58,4 +59,5 @@ func run() -> void:
 	var blade: Dictionary = built.get("aegislashblade", {}) as Dictionary
 	check(blade.get("requiredAbility") == "Stance Change" and blade.get("battleOnly") == "Aegislash", "Aegislash's Blade Forme: by Stance Change, only in battle")
 	TPokeApi.cache_dir = TPokeApi.CACHE_DIR
+	TPokeApi.offline = false
 	host.queue_free()

@@ -721,3 +721,5 @@ APP_POKEAPI_SYNCED,PokéAPI: {count} fields brought.,PokéAPI: {count} campos tr
 APP_POKEAPI_SKIPPED_MOVES,"Moves Tessera does not have, left out: {moves}.","Movimientos que Tessera no tiene, omitidos: {moves}."
 APP_POKEAPI_ERROR_NETWORK,PokéAPI could not be reached.,No se pudo conectar con PokéAPI.
 APP_POKEAPI_ERROR_NOT_FOUND,PokéAPI has no species of that name or number.,PokéAPI no tiene una especie con ese nombre o número.
+APP_POKEAPI_FORMS_SYNCED,"Forms: {written} updated, {added} added.","Formas: {written} actualizadas, {added} añadidas."
+APP_POKEAPI_IMPORTED,PokéAPI: {species} brought with {forms} forms.,PokéAPI: {species} traído con {forms} formas.

@@ -37,6 +37,8 @@ const MOVE_ALIASES: Dictionary[String, String] = {"vicegrip": "visegrip"}
 
 ## Where answers are kept (`CACHE_DIR`; the tests point it at saved answers).
 static var cache_dir: String = CACHE_DIR
+## Whether only kept answers are used (the tests: a missing one fails instead of being asked for).
+static var offline: bool = false
 
 ## Why the last request failed (a text key), "" when it did not.
 var error: String = ""
@@ -79,6 +81,9 @@ static func _cache_file(path: String) -> String:
 func _download(path: String) -> Variant:
 	var url: String = _url(path)
 	var cache_file: String = _cache_file(path)
+	if offline:
+		error = "APP_POKEAPI_ERROR_NETWORK"
+		return null
 	if _host == null or not _host.is_inside_tree():
 		error = "APP_POKEAPI_ERROR_NETWORK"
 		return null

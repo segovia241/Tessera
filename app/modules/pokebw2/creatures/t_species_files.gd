@@ -20,6 +20,8 @@ const NEW_SPECIES: Dictionary = {"types": ["Normal"], "base_stats": {"hp": 50, "
 	"ev_yield": {"hp": 1, "atk": 0, "def": 0, "spa": 0, "spd": 0, "spe": 0}, "gender": "", "gender_ratio": {"M": 0.5, "F": 0.5},
 	"height_m": 1.0, "weight_kg": 10.0, "egg_groups": ["Field"], "learnset": {"levelup": [[1, "tackle"], [1, "growl"]], "tm": [], "egg": [], "tutor": []},
 	"prevo": "", "evos": [], "evo_type": "", "evo_level": 0, "evo_item": "", "evo_move": "", "evo_condition": ""}
+## What PokéAPI's data of a form brings to one Tessera has (`sync_forms`): its battle numbers.
+const FORM_FIELDS: PackedStringArray = ["types", "base_stats", "abilities", "height_m", "weight_kg"]
 const EGG_GROUPS: PackedStringArray = ["Monster", "Water 1", "Bug", "Flying", "Field", "Fairy", "Grass", "Human-Like",
 	"Water 3", "Mineral", "Amorphous", "Water 2", "Ditto", "Dragon", "Undiscovered"]
 
@@ -79,11 +81,16 @@ static func original(species_name: String) -> BattleSpecies:
 
 
 ## A field's value as the game will see it: the project's, else Tessera's (a new species' file
-## holds every field; one missing there gets the new species' default).
+## holds every field, or its whole Showdown entry when it came from PokéAPI; one missing there gets
+## the new species' default).
 static func value(project_dir: String, species_name: String, key: String) -> Variant:
 	var data: Dictionary = read(project_dir, species_name)
 	if data.has(key):
 		return data[key]
+	if data.get("showdown") is Dictionary:
+		var built: Variant = value_of(TSpeciesOverrides.from_showdown(species_name, data["showdown"] as Dictionary), species_name, key)
+		if built != null:
+			return built
 	if bool(data.get("new", false)):
 		return NEW_SPECIES.get(key)
 	return original_value(species_name, key)
@@ -94,10 +101,11 @@ static func is_new(project_dir: String, species_name: String) -> bool:
 	return bool(read(project_dir, species_name).get("new", false))
 
 
-## The project's own species, as `TSpeciesArt.species_index` lists species (name, number, one
-## form), sorted by number.
+## The project's own species, as `TSpeciesArt.species_index` lists species (name, number, forms: a
+## form brought from PokéAPI goes under its species), sorted by number.
 static func new_species(project_dir: String) -> Array:
 	var out: Array = []
+	var forms: Array[Dictionary] = []
 	if not DirAccess.dir_exists_absolute(folder(project_dir)):
 		return out
 	for file_name: String in DirAccess.get_files_at(folder(project_dir)):
@@ -106,7 +114,15 @@ static func new_species(project_dir: String) -> Array:
 		var data: Dictionary = read(project_dir, file_name.get_basename())
 		if bool(data.get("new", false)):
 			var shown: String = str(data.get("name", file_name.get_basename()))
+			var raw: Dictionary = data.get("showdown", {}) as Dictionary
+			if not str(raw.get("baseSpecies", "")).is_empty() and str(raw["baseSpecies"]) != shown:
+				forms.append({"base": str(raw["baseSpecies"]), "form": {"name": shown, "forme": str(raw.get("forme", "")), "gender": ""}})
+				continue
 			out.append({"name": shown, "num": int(data.get("num", 0)), "forms": [{"name": shown, "forme": "", "gender": ""}]})
+	for form: Dictionary in forms:
+		for entry: Variant in out:
+			if (entry as Dictionary)["name"] == form["base"]:
+				((entry as Dictionary)["forms"] as Array).append(form["form"])
 	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		return int(a["num"]) < int(b["num"]) if int(a["num"]) != int(b["num"]) else str(a["name"]) < str(b["name"]))
 	return out
@@ -176,19 +192,55 @@ static func sync(project_dir: String, species_name: String, api_fields: Dictiona
 	return written
 
 
-## Makes a species of the project's own from PokéAPI's data (`TPokeApi.to_fields`): its name,
-## number and every field. Returns its name, or "" when the project has that name.
-static func create_from_api(project_dir: String, api: Dictionary) -> String:
-	var shown: String = str(api.get("name", ""))
-	if not name_problem(project_dir, shown).is_empty():
+## Makes the species and forms `TSpeciesBuilder` built from PokéAPI (`entries`: Showdown id to entry)
+## species of the project's own: one file each, with `new`, its name and number and the whole entry
+## (`showdown`); the species' own file also gets `extras` (B2W2's data the entry lacks: catch rate,
+## base experience, EVs, growth). Returns the species' name, or "" when the project has that name.
+static func create_from_builder(project_dir: String, entries: Dictionary, extras: Dictionary) -> String:
+	var base: String = ""
+	for id: String in entries:
+		var raw: Dictionary = entries[id] as Dictionary
+		if str(raw.get("baseSpecies", "")).is_empty() or raw.get("baseSpecies") == raw.get("name"):
+			base = str(raw.get("name", ""))
+	if base.is_empty() or not name_problem(project_dir, base).is_empty():
 		return ""
-	var data: Dictionary = NEW_SPECIES.duplicate(true)
-	data.merge(api.get("fields", {}) as Dictionary, true)
-	data["new"] = true
-	data["name"] = shown
-	data["num"] = int(api.get("num", 0))
-	write(project_dir, shown, data)
-	return shown
+	for id: String in entries:
+		var raw: Dictionary = entries[id] as Dictionary
+		var shown: String = str(raw.get("name", id))
+		var data: Dictionary = {"new": true, "name": shown, "num": int(raw.get("num", 0)), "showdown": raw}
+		if shown == base:
+			for key: String in extras:
+				if key in ["catch_rate", "base_exp", "ev_yield", "growth"]:
+					data[key] = extras[key]
+		write(project_dir, shown, data)
+	return base
+
+
+## Brings PokéAPI's forms of a species the project has (`entries` from `TSpeciesBuilder`, the species
+## itself left to `sync`): a form Tessera has gets each battle field that differs from Tessera's
+## written to the project (`FORM_FIELDS`); one Tessera lacks becomes the project's own, whole
+## (`showdown`). Returns {written: [form names with fields written], added: [form names added]}.
+static func sync_forms(project_dir: String, species_name: String, entries: Dictionary) -> Dictionary:
+	var written: PackedStringArray = PackedStringArray()
+	var added: PackedStringArray = PackedStringArray()
+	for id: String in entries:
+		var raw: Dictionary = entries[id] as Dictionary
+		var shown: String = str(raw.get("name", id))
+		if shown == species_name or bool(raw.get("isCosmeticForme", false)):
+			continue
+		var tessera: BattleSpecies = BattleDex.get_species(id)
+		if tessera == null:
+			if not in_project(project_dir, shown) and read(project_dir, shown).is_empty():
+				write(project_dir, shown, {"new": true, "name": shown, "num": int(raw.get("num", 0)), "showdown": raw})
+				added.append(shown)
+			continue
+		var built: BattleSpecies = TSpeciesOverrides.from_showdown(id, raw)
+		var fields: Dictionary = {}
+		for key: String in FORM_FIELDS:
+			fields[key] = value_of(built, shown, key)
+		if not sync(project_dir, shown, fields).is_empty():
+			written.append(shown)
+	return {"written": written, "added": added}
 
 
 ## Whether every move of learnset `inner` is in `outer` (each kind, a level-up move at the same
@@ -304,7 +356,11 @@ static func delete(project_dir: String, species_name: String) -> void:
 
 ## A field's value as Tessera has it, in the files' form.
 static func original_value(species_name: String, key: String) -> Variant:
-	var species: BattleSpecies = original(species_name)
+	return value_of(original(species_name), species_name, key)
+
+
+## A field of `species` in the files' form (`species_name` for B2W2's tables).
+static func value_of(species: BattleSpecies, species_name: String, key: String) -> Variant:
 	if species == null:
 		return null
 	var resolved: BattleSpecies = species.resolved()

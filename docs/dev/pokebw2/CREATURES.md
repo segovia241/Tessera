@@ -81,9 +81,18 @@ newest the games have: three requests (`pokemon-species`, its default `pokemon`,
   evolution's condition only day or night). A learnset PokéAPI only has part of is left too
   (`learnset_within`): both are Scarlet and Violet's, and Showdown's has the moves later updates
   added. So is an evolution item that is one of the species' ways (Sinistcha's teacups).
+- **PokéAPI** also brings the species' forms, as `TSpeciesBuilder` makes them with the Showdown layer
+  (docs/dev/pokebw2/SPECIES_LAYER.md; `TSpeciesFiles.sync_forms`): a form Tessera has gets its
+  battle numbers that differ (types, stats, abilities, height, weight) written to the project, one
+  Tessera lacks becomes the project's own, whole. The toast says how many forms.
 - **New species** with "Bring its data from PokéAPI" makes a species of the project's own from
-  PokéAPI by name or number (`TSpeciesFiles.create_from_api`), with its own number; a species the
-  project removed from its Dex can be made again this way.
+  PokéAPI by name or number with all its forms (`TSpeciesBuilder`,
+  `TSpeciesFiles.create_from_builder`): one file each with `new`, its name, number and its whole
+  entry in Showdown's form (`showdown`), the species' own also B2W2's catch rate, base experience,
+  EVs and growth. The game builds each from that entry (`TSpeciesOverrides.from_showdown`), so a
+  Mega keeps its stone, a battle form what brings it on; the editor lists the forms under their
+  species and reads their sheet from the entry. A species the project removed from its Dex can be
+  made again this way.
 - Learnset: the newest main game the species is in (`TPokeApi.LEARNSET_GAMES`: Scarlet and Violet
   with their DLC, else Sword and Shield, and back); Legends: Arceus and Z-A, Champions, Let's Go,
   Colosseum and XD have movesets of their own and are not used. Level 0 (learnt on evolving) stays
@@ -100,8 +109,11 @@ the simulator, and Fuecoco, removed from the game's Dex and made again from Pok�
 Crocalor at level 16. Moves at level 0 are not learnt on evolving (`TBw2Evolution.evolve` counts them
 known from the start). Tessera has no graphics of generation 9 species: they show the placeholder.
 
-Tested by `tests/app/test_poke_api.gd` with PokéAPI's answers for Sprigatito and Eevee's chain saved
-in `tests/fixtures/pokeapi` (no network).
+Tested by `tests/app/test_poke_api.gd` (Sprigatito, Eevee's chain) and
+`tests/app/test_creatures_pokeapi.gd` (Charizard: a sync writing only the form whose data differs;
+brought into a project with its Megas and Gigantamax, Mega Evolving in the battle simulator with the
+project's data), with PokéAPI's answers saved in `tests/fixtures/pokeapi` and `TPokeApi.offline` on
+(a missing answer fails instead of being asked for).
 
 Not yet: the graphics, Pokédex and map pages inside the sheet; renaming a species of the project.
 

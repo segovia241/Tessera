@@ -1,5 +1,5 @@
 extends TTest
-## PokéAPI in the Creatures module (`TPokeApi`, `TSpeciesFiles.sync`, `create_from_api`), from
+## PokéAPI in the Creatures module (`TPokeApi`, `TSpeciesFiles.sync`, `import_from_api`), from
 ## PokéAPI's saved answers for Sprigatito and Eevee's chain (tests/fixtures/pokeapi, no network):
 ## the fields as the files hold them, a sync that writes only what differs from Tessera, and a
 ## species the project removed made again from PokéAPI.
@@ -9,6 +9,7 @@ const FIXTURES: String = "res://tests/fixtures/pokeapi"
 
 func run() -> void:
 	TPokeApi.cache_dir = FIXTURES
+	TPokeApi.offline = true
 	var project: String = OS.get_environment("HOME").path_join(".cache/tessera_tests/poke_api")
 	TProjectService.delete_dir(project)
 	DirAccess.make_dir_recursive_absolute(project)
@@ -60,12 +61,15 @@ func run() -> void:
 	check(TSpeciesFiles.name_problem(project, "Sprigatito").is_empty(), "the changes it had kept do not stop it being made again")
 	var imported: Dictionary = await panel.import_from_api("sprigatito")
 	var own: Dictionary = TSpeciesFiles.read(project, "Sprigatito")
-	check(imported["name"] == "Sprigatito" and bool(own.get("new", false)) and int(own["num"]) == 906 and own["types"] == ["Grass"],
-		"Sprigatito made again from PokéAPI, its number and data (%s)" % [imported])
+	check(imported["name"] == "Sprigatito" and bool(own.get("new", false)) and int(own["num"]) == 906 and own.get("showdown") is Dictionary,
+		"Sprigatito made again from PokéAPI, its number and its whole entry (%s)" % [imported])
+	check(TSpeciesFiles.value(project, "Sprigatito", "types") == ["Grass"] and int(TSpeciesFiles.value(project, "Sprigatito", "catch_rate")) == 45
+		and (TSpeciesFiles.value(project, "Sprigatito", "base_stats") as Dictionary)["spe"] == 65, "its sheet reads it: types, stats, catch rate")
 	check(panel.species_name == "Sprigatito" and TSpeciesFiles.in_project(project, "Sprigatito"), "listed and shown")
 	var again: Dictionary = await panel.import_from_api("sprigatito")
 	check_eq(again["error"], "APP_CREATURES_NEW_NAME_TAKEN", "not twice")
 	TPokeApi.cache_dir = TPokeApi.CACHE_DIR
+	TPokeApi.offline = false
 	panel.queue_free()
 	await process_frame
 	TProjectService.delete_dir(project)

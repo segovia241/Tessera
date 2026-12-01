@@ -2,7 +2,9 @@ class_name TSpeciesOverrides
 extends RefCounted
 ## A project's own species data (the editor's Creatures module): `DIR/<id>.json`, one file per
 ## species, holding only what the project changes. `BattleDex` lays it over the species it loads, and
-## a file with `"new": true` is a species of the project's own (a fakemon), built from it whole.
+## a file with `"new": true` is a species of the project's own (a fakemon), built from it whole: from
+## its `showdown` entry when it has one (a species or form brought from PokéAPI, `TSpeciesBuilder`),
+## else from its fields.
 ##
 ## Fields: `name` and `num` (a new species), `types` (type names), `base_stats` (`hp`, `atk`, `def`,
 ## `spa`, `spd`, `spe`), `abilities` (`{"0": id, "1": id, "H": id}`), `height_m`, `weight_kg`,
@@ -67,9 +69,19 @@ static func resolve(id: String, entry: BattleSpecies) -> BattleSpecies:
 	var changes: Dictionary = data(id)
 	if changes.is_empty():
 		return entry
+	return resolve_with(id, entry, changes)
+
+
+## `resolve` with the project's data given (`changes`): a new species whose file holds `showdown` (a
+## whole entry in Showdown's form, as `TSpeciesBuilder` makes it from PokéAPI: a form keeps what
+## brings it on) is built from it with `BattleDexSchema.to_resource`, its learnset given as
+## Showdown's sources; the other fields of the file are then laid over.
+static func resolve_with(id: String, entry: BattleSpecies, changes: Dictionary) -> BattleSpecies:
 	var species: BattleSpecies = null
 	if entry != null and not bool(changes.get("new", false)):
 		species = entry.duplicate() as BattleSpecies
+	elif changes.get("showdown") is Dictionary:
+		species = from_showdown(id, changes["showdown"] as Dictionary)
 	elif bool(changes.get("new", false)):
 		species = BattleSpecies.new()
 		species.id = StringName(BattleUtils.to_id(id))
@@ -79,6 +91,24 @@ static func resolve(id: String, entry: BattleSpecies) -> BattleSpecies:
 	if species == null:
 		return entry
 	apply(species, changes)
+	return species
+
+
+## A species built from an entry in Showdown's form (with its learnset as {move: [sources]}).
+static func from_showdown(id: String, raw: Dictionary) -> BattleSpecies:
+	var entry: Dictionary = raw.duplicate(true)
+	var learnset: Dictionary = entry.get("learnset", {}) as Dictionary
+	entry.erase("learnset")
+	var species: BattleSpecies = BattleSpecies.new()
+	var ref: Callable = func(table: String, value: Variant) -> Variant:
+		if table == "types":
+			return BattleDex.get_type(str(value))
+		return BattleDex.get_ability(str(value))
+	BattleDexSchema.to_resource("species", BattleUtils.to_id(id), entry, species, {}, ref)
+	var typed: Dictionary[StringName, PackedStringArray] = {}
+	for move: String in learnset:
+		typed[StringName(move)] = PackedStringArray(learnset[move] as Array)
+	species.learnset = typed
 	return species
 
 
