@@ -13,7 +13,12 @@ func run() -> void:
 	DirAccess.make_dir_recursive_absolute(dir)
 	var file: String = dir.path_join(ID + ".json")
 	var out: FileAccess = FileAccess.open(file, FileAccess.WRITE)
-	out.store_string(JSON.stringify({"name": "Ace Shelly", "class": "lass", "double": false, "money": 15, "intro": "Hi!", "defeat": "Oh.",
+	var lines: Translation = Translation.new()
+	lines.locale = TranslationServer.get_locale()
+	lines.add_message("TRAINER_ZZ_TEST_TRAINER_BEFORE_BATTLE", "Let's battle!")
+	TranslationServer.add_translation(lines)
+	out.store_string(JSON.stringify({"name": "Ace Shelly", "class": "lass", "double": false, "money": 15, "defeat": "Oh.",
+		"messages": {"BEFORE_BATTLE": "TRAINER_ZZ_TEST_TRAINER_BEFORE_BATTLE", "FIRST_DAMAGE": "TRAINER_ZZ_TEST_TRAINER_FIRST_DAMAGE"},
 		"party": [
 			{"species": "Pikachu", "level": 20, "item": "oranberry", "ability": "lightningrod", "gender": "F", "difficulty": 255,
 				"moves": ["thundershock", "quickattack"]},
@@ -25,6 +30,8 @@ func run() -> void:
 	var trainer: Dictionary = TBw2Trainers.from_file(ID)
 	var party: Array = trainer.get("party", []) as Array
 	check(trainer.get("name") == "Ace Shelly" and int(trainer.get("money", 0)) == 15 and trainer.get("class") == "lass", "a trainer file: its name, class and money")
+	check(trainer.get("intro") == "Let's battle!" and trainer.get("defeat") == "Oh.", "its line before the battle from the game's texts; an older defeat text kept")
+	check((trainer.get("messages", {}) as Dictionary).has("FIRST_DAMAGE"), "its other lines' keys for the battle")
 	check_eq(party.size(), 3, "its team, an unknown species left out")
 	var pikachu: TPokemon = party[0] as TPokemon if party.size() > 0 else null
 	check(pikachu != null and pikachu.level == 20 and pikachu.item == "oranberry" and pikachu.ability == "lightningrod" and pikachu.gender == "F",
@@ -53,6 +60,7 @@ func run() -> void:
 	check(found.get("name") == "Ace Shelly" and (found.get("party", []) as Array).size() == 3 and str(found.get("key", "")).ends_with(":Shelly"),
 		"a map character with a trainer of the project battles with it, beaten by its own key")
 	map.free()
+	TranslationServer.remove_translation(lines)
 	DirAccess.remove_absolute(file)
 	if made_dir:
 		DirAccess.remove_absolute(dir)

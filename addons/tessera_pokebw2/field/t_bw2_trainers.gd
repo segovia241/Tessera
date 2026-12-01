@@ -9,8 +9,11 @@ extends RefCounted
 ## (`trainer_id`); the name of a character on the map with one; or the id of a trainer of the
 ## project: `DIR/<id>.json` (the editor's Trainers module) or, for older projects, an entry of
 ## `FILE`. A trainer file:
-## `{"name": "Youngster Joey", "class": "youngster", "double": false, "money": 4, "intro": "…",
-## "defeat": "…", "party": [...]}`; each Pokémon of `party` is "Species level" or, as B2W2's trainer
+## `{"name": "Youngster Joey", "class": "youngster", "double": false, "money": 4, "messages":
+## {"BEFORE_BATTLE": "TRAINER_YOUNGSTER_JOEY_BEFORE_BATTLE", "ON_DEFEAT": ...}, "party": [...]}`:
+## `messages` names each line's key in the game's texts (before the battle, on its first damage, on
+## sending its last Pokémon, when that one falls under half its HP, on losing; the intro and defeat
+## texts are those of BEFORE_BATTLE and ON_DEFEAT, older files' `intro` and `defeat` otherwise); each Pokémon of `party` is "Species level" or, as B2W2's trainer
 ## Pokémon (`res/trainers/data`), `{"species", "level", "item", "ability", "gender", "difficulty",
 ## "moves"}` (`pokemon_from`). `double`, as the character's `double_battle`, battles two Pokémon at
 ## once.
@@ -335,8 +338,13 @@ static func from_file(id: String) -> Dictionary:
 	var entry: Dictionary = data_of(id)
 	if entry.is_empty():
 		return {}
-	return {"key": id, "name": str(entry.get("name", id)), "party": party_of(entry.get("party", []) as Array, id), "intro": str(entry.get("intro", "")),
-		"defeat": str(entry.get("defeat", "")), "money": int(entry.get("money", TBw2WildBattle.DEFAULT_MONEY_BASE)),
+	var messages: Dictionary = entry.get("messages", {}) as Dictionary
+	var intro_key: String = str(messages.get("BEFORE_BATTLE", ""))
+	var defeat_key: String = str(messages.get("ON_DEFEAT", ""))
+	return {"key": id, "name": str(entry.get("name", id)), "party": party_of(entry.get("party", []) as Array, id),
+		"intro": str(TranslationServer.translate(intro_key)) if not intro_key.is_empty() else str(entry.get("intro", "")),
+		"defeat": str(TranslationServer.translate(defeat_key)) if not defeat_key.is_empty() else str(entry.get("defeat", "")),
+		"messages": messages, "money": int(entry.get("money", TBw2WildBattle.DEFAULT_MONEY_BASE)),
 		"class": str(entry.get("class", "")), "double": bool(entry.get("double", false))}
 
 

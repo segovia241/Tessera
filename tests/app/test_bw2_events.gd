@@ -39,6 +39,31 @@ func run() -> void:
 	check(TBw2EventPanel.team_of(map.event_named("Joey")).is_empty(), "panel: the team change undoes")
 	map.history.redo()
 	panel.queue_free()
+	trainer = map.event_named("Joey")
+	var converting: TBw2EventPanel = TBw2EventPanel.new(map, trainer, edit, project)
+	root.add_child(converting)
+	trainer.set_component_raw("trainer_name", "\"Youngster Joey\"")
+	var made: String = converting.make_project_trainer()
+	trainer = map.event_named("Joey")
+	var written: Dictionary = TTrainerFiles.read(project, made)
+	check(made == "youngster_joey" and trainer.component_text("trainer_id") == made, "trainer: made a project trainer, the character battles with it")
+	check(written.get("name") == "Youngster Joey" and (written.get("party", []) as Array).size() == 2 and (written["party"] as Array)[1] == {"species": "Mr. Mime", "level": 6},
+		"trainer: its name and team written")
+	converting.queue_free()
+	var chosen_panel: TBw2EventPanel = TBw2EventPanel.new(map, trainer, edit, project)
+	root.add_child(chosen_panel)
+	var pickers: Array[Node] = chosen_panel.find_children("*", "OptionButton", true, false)
+	var trainer_picker: OptionButton = pickers[1] as OptionButton if pickers.size() > 1 else null
+	check(trainer_picker != null and trainer_picker.get_item_metadata(trainer_picker.selected) == made, "trainer: the picker shows the project trainer chosen")
+	var lines: int = 0
+	for found: Node in chosen_panel.find_children("*", "LineEdit", true, false):
+		if found.get_parent() is GridContainer:
+			lines += 1
+	check(lines == 0, "trainer: with a project trainer the character's own fields hide (%d left)" % lines)
+	chosen_panel.set_trainer("")
+	check(map.event_named("Joey").component_text("trainer_id").is_empty(), "trainer: back to its own fields")
+	chosen_panel.set_trainer(made)
+	chosen_panel.queue_free()
 	check_eq(map.save(), OK, "save: written")
 	var reread: TEditorMap = TEditorMap.load_from(project, "res://maps/route_102.tscn")
 	var joey: TMapEvent = reread.event_named("Joey")
@@ -52,7 +77,7 @@ func run() -> void:
 	var data: TBw2FieldEvent = node.get_node_or_null("ZzBall/Pokemon") as TBw2FieldEvent if node != null else null
 	var team: TBw2FieldEvent = node.get_node_or_null("Joey/Pokemon") as TBw2FieldEvent if node != null else null
 	check(data != null and data.kind == TBw2FieldEvent.Kind.ITEM and data.item == "potion", "godot: the item ball's component")
-	check(team != null and team.kind == TBw2FieldEvent.Kind.TRAINER and team.party.size() == 2, "godot: the trainer's team")
+	check(team != null and team.kind == TBw2FieldEvent.Kind.TRAINER and team.party.size() == 2 and team.trainer_id == "youngster_joey", "godot: the trainer's team and its project trainer")
 	check(node != null and (node.get_node("ZzBall/Event") as TesseraEvent).event_flag == "FLAG_ROUTE_102_ZZ_BALL", "godot: the item's hide flag")
 	if node != null:
 		node.free()

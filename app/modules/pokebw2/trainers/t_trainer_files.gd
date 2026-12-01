@@ -4,9 +4,16 @@ extends RefCounted
 ## project's `data/trainers/` (`TBw2Trainers.DIR`, which the game reads), named by the trainer's id.
 ## A trainer: `name`, `class` (a `TBw2TrainerClasses` id), `double`, `money`, `intro`, `defeat` and
 ## `party`, up to six Pokémon (`{species, level, item, ability, gender, difficulty, moves}`;
-## "Species level" entries of older files read as such).
+## "Species level" entries of older files read as such), and `messages`: for each of
+## `MESSAGE_EVENTS` the key of its line in the game's texts (`TGameTexts`, every language of the
+## game), named `TRAINER_<ID>_<EVENT>`.
 
 const MAX_PARTY: int = 6
+## The moments a trainer speaks, as B2W2's trainer messages (`res/trainers/data` `messages`):
+## before the battle (TRMSG_START), on its first damage taken that does not faint
+## (TRMSG_FIGHT_FIRST_DAMAGE), on sending its last Pokémon (TRMSG_FIGHT_POKE_LAST), when its last
+## Pokémon falls under half its HP (TRMSG_FIGHT_POKE_LAST_HP_HALF) and on losing (TRMSG_LOSE).
+const MESSAGE_EVENTS: PackedStringArray = ["BEFORE_BATTLE", "FIRST_DAMAGE", "LAST_POKEMON_SENT", "LAST_POKEMON_LOW_HP", "ON_DEFEAT"]
 
 
 static func folder(project_dir: String) -> String:
@@ -40,13 +47,20 @@ static func read(project_dir: String, id: String) -> Dictionary:
 	for entry: Variant in data.get("party", []) as Array:
 		party.append(pokemon_fields(entry))
 	data["party"] = party
+	if data.has("money"):
+		data["money"] = int(data["money"])
 	return data
 
 
-## A party entry as Pokémon fields ("Species level" becomes `{species, level}`).
+## A party entry as Pokémon fields ("Species level" becomes `{species, level}`; numbers as ints, JSON
+## reading them as floats).
 static func pokemon_fields(entry: Variant) -> Dictionary:
 	if entry is Dictionary:
-		return (entry as Dictionary).duplicate(true)
+		var fields: Dictionary = (entry as Dictionary).duplicate(true)
+		for key: String in ["level", "difficulty"]:
+			if fields.has(key):
+				fields[key] = int(fields[key])
+		return fields
 	var parts: PackedStringArray = str(entry).strip_edges().rsplit(" ", true, 1)
 	var level: int = parts[1].to_int() if parts.size() > 1 and parts[1].is_valid_int() else 5
 	return {"species": parts[0], "level": level}
@@ -89,9 +103,39 @@ static func copy_of(project_dir: String, id: String) -> String:
 	if data.is_empty():
 		return ""
 	var copy_id: String = free_id(project_dir, id + "_copy")
+	var messages: Dictionary = {}
+	for event: Variant in data.get("messages", {}) as Dictionary:
+		var key: String = message_key(copy_id, str(event))
+		TGameTexts.set_texts(project_dir, key, TGameTexts.texts(project_dir, str((data["messages"] as Dictionary)[event])))
+		messages[str(event)] = key
+	data["messages"] = messages
 	write(project_dir, copy_id, data)
 	return copy_id
 
 
+## Removes a trainer and its lines from the game's texts.
 static func remove(project_dir: String, id: String) -> Error:
+	var keys: PackedStringArray = PackedStringArray()
+	for key: Variant in (read(project_dir, id).get("messages", {}) as Dictionary).values():
+		keys.append(str(key))
+	if not keys.is_empty():
+		TGameTexts.remove(project_dir, keys)
 	return DirAccess.remove_absolute(file(project_dir, id))
+
+
+## The key of a trainer's line for an event: `TRAINER_<ID>_<EVENT>`.
+static func message_key(id: String, event: String) -> String:
+	return "TRAINER_%s_%s" % [id.to_upper(), event]
+
+
+## A trainer's line for an event in each language (older files: `intro` and `defeat` as the
+## first language's text of BEFORE_BATTLE and ON_DEFEAT).
+static func message_texts(project_dir: String, data: Dictionary, event: String) -> Dictionary[String, String]:
+	var key: String = str((data.get("messages", {}) as Dictionary).get(event, ""))
+	if not key.is_empty():
+		return TGameTexts.texts(project_dir, key)
+	var old: String = str(data.get("intro" if event == "BEFORE_BATTLE" else ("defeat" if event == "ON_DEFEAT" else ""), ""))
+	var out: Dictionary[String, String] = {}
+	if not old.is_empty():
+		out[TGameTexts.languages(project_dir)[0]] = old
+	return out

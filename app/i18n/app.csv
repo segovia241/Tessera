@@ -45,6 +45,12 @@ APP_EDITOR_SHOW_FOLDER,Show in file manager,Mostrar en el gestor de archivos
 APP_EDITOR_MODULE_MAPS,Maps,Mapas
 APP_EDITOR_MODULE_DATA,Data,Datos
 APP_TRAINERS_MODULE,Trainers,Entrenadores
+APP_BW2_EVENT_TRAINER,Trainer,Entrenador
+APP_BW2_EVENT_TRAINER_OWN,Its own (below),Propio (abajo)
+APP_BW2_EVENT_TRAINER_MISSING,{id} (not in the project),{id} (no está en el proyecto)
+APP_BW2_EVENT_TRAINER_OPEN,Edit in Trainers,Editar en Entrenadores
+APP_BW2_EVENT_TRAINER_MAKE,Make it a project trainer,Convertir en entrenador del proyecto
+APP_BW2_EVENT_TRAINER_MAKE_TIP,"Writes this character's name, class, texts and team as a trainer of the Trainers module and battles with it.","Escribe el nombre, la clase, los textos y el equipo de este personaje como un entrenador del módulo Entrenadores y combate con él."
 APP_TRAINERS_TAB,Trainers,Entrenadores
 APP_TRAINERS_NEW,New trainer,Nuevo entrenador
 APP_TRAINERS_SEARCH,Search trainers…,Buscar entrenadores…
@@ -61,8 +67,6 @@ APP_TRAINERS_SINGLE,Single,Individual
 APP_TRAINERS_DOUBLE,Double,Doble
 APP_TRAINERS_MONEY,Base money,Dinero base
 APP_TRAINERS_MONEY_TIP,The prize is 4 × the last Pokémon's level × this.,El premio es 4 × el nivel de su último Pokémon × esto.
-APP_TRAINERS_INTRO,Before the battle,Antes del combate
-APP_TRAINERS_DEFEAT,On losing,Al perder
 APP_TRAINERS_TEAM,Team ({n}/{max}),Equipo ({n}/{max})
 APP_TRAINERS_ADD_POKEMON,Add Pokémon,Añadir Pokémon
 APP_TRAINERS_NO_TEAM,No Pokémon yet: add up to six.,Aún no tiene Pokémon: añade hasta seis.
@@ -80,6 +84,17 @@ APP_TRAINERS_DIFFICULTY,Difficulty,Dificultad
 APP_TRAINERS_DIFFICULTY_TIP,"0 to 255, as B2W2: every IV is difficulty × 31 / 255.","De 0 a 255, como en B2W2: cada IV es dificultad × 31 / 255."
 APP_TRAINERS_IVS,IVs {iv},IV {iv}
 APP_TRAINERS_MOVES,Moves,Movimientos
+APP_TRAINERS_DIALOGS,Dialogs,Diálogos
+APP_TRAINERS_EVENT_BEFORE_BATTLE,Before the battle,Antes del combate
+APP_TRAINERS_EVENT_BEFORE_BATTLE_TIP,When it spots the player or is talked to.,Cuando ve al jugador o le hablan.
+APP_TRAINERS_EVENT_FIRST_DAMAGE,First damage,Primer daño
+APP_TRAINERS_EVENT_FIRST_DAMAGE_TIP,The first time one of its Pokémon is hurt without fainting.,La primera vez que uno de sus Pokémon recibe daño sin debilitarse.
+APP_TRAINERS_EVENT_LAST_POKEMON_SENT,Last Pokémon sent,Último Pokémon enviado
+APP_TRAINERS_EVENT_LAST_POKEMON_SENT_TIP,When it sends out its last Pokémon.,Cuando envía a su último Pokémon.
+APP_TRAINERS_EVENT_LAST_POKEMON_LOW_HP,Last Pokémon in danger,Último Pokémon en apuros
+APP_TRAINERS_EVENT_LAST_POKEMON_LOW_HP_TIP,When its last Pokémon falls under half its HP.,Cuando su último Pokémon baja de la mitad de sus PS.
+APP_TRAINERS_EVENT_ON_DEFEAT,On losing,Al perder
+APP_TRAINERS_EVENT_ON_DEFEAT_TIP,"After the battle, and when talked to once beaten.","Al acabar el combate, y al hablarle ya vencido."
 APP_TRAINERS_BY_LEVEL,— (by its level),— (según su nivel)
 APP_EDITOR_TAB_TILES,Tiles,Teselas
 APP_EDITOR_TAB_COLLISION,Collision,Colisión

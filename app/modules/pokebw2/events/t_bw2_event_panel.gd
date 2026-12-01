@@ -2,9 +2,11 @@ class_name TBw2EventPanel
 extends VBoxContainer
 ## The Pokémon fields of an event in the map editor's Events tab (its `TBw2FieldEvent` component,
 ## the child `Pokemon`): what it is, then for items, hidden items and berry trees the item (a search
-## with icons) and how many; for a static Pokémon the species and level; for a trainer the team (up to
-## six, species and level), how far it sees and what it says before and after the battle. Each
-## change is one undo step of the map.
+## with icons) and how many; for a static Pokémon the species and level; for a trainer one of the
+## project's trainers (the Trainers module: its summary and a button to open it there; the character
+## keeps its sight), or its own fields: name, class, money, double, sight, texts and team (up to six,
+## species and level), which "Make it a project trainer" turns into one. Each change is one undo step
+## of the map.
 
 const COMPONENT: String = "Pokemon"
 const SCRIPT: String = "res://addons/tessera_pokebw2/field/t_bw2_field_event.gd"
@@ -61,6 +63,14 @@ func _init(p_map: TEditorMap = null, p_event: TMapEvent = null, p_edit: Callable
 			_field(grid, "APP_BW2_EVENT_LEVEL", _spin(1, 100, event.component_text("level", "50").to_int(), func(v: int) -> void:
 				_apply(func() -> void: event.set_component_raw("level", str(v) if v != 50 else ""))))
 		TRAINER:
+			var chosen_id: String = event.component_text("trainer_id")
+			_field(grid, "APP_BW2_EVENT_TRAINER", _trainer_picker(chosen_id))
+			if not chosen_id.is_empty():
+				_field(grid, "APP_BW2_EVENT_SIGHT", _spin(0, 10, event.component_text("sight", "3").to_int(), func(v: int) -> void:
+					_apply(func() -> void: event.set_component_raw("sight", str(v) if v != 3 else ""))))
+				add_child(_trainer_summary(chosen_id))
+				add_child(HSeparator.new())
+				return
 			_field(grid, "APP_BW2_EVENT_TRAINER_NAME", _line(event.component_text("trainer_name"), func(text: String) -> void:
 				_apply(func() -> void: event.set_component_raw("trainer_name", TMapEvent.raw_string(text) if not text.is_empty() else ""))))
 			_field(grid, "APP_BW2_EVENT_TRAINER_CLASS", _line(event.component_text("trainer_class"), func(text: String) -> void:
@@ -89,7 +99,109 @@ func _init(p_map: TEditorMap = null, p_event: TMapEvent = null, p_edit: Callable
 						grown.append("%s %d" % [chosen, 5])
 						set_team(grown)))
 				add_child(add)
+			var make: Button = TUi.button("APP_BW2_EVENT_TRAINER_MAKE", TTokens.SECONDARY_BUTTON, &"trainer")
+			make.tooltip_text = "APP_BW2_EVENT_TRAINER_MAKE_TIP"
+			make.pressed.connect(make_project_trainer)
+			add_child(make)
 	add_child(HSeparator.new())
+
+
+## The trainer the character battles with: its own fields, or one of the project's trainers
+## (`TTrainerFiles`), by name.
+func _trainer_picker(chosen_id: String) -> OptionButton:
+	var picker_button: OptionButton = OptionButton.new()
+	picker_button.fit_to_longest_item = false
+	picker_button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	picker_button.add_item(tr("APP_BW2_EVENT_TRAINER_OWN"))
+	picker_button.set_item_metadata(0, "")
+	for id: String in TTrainerFiles.ids(project_dir):
+		picker_button.add_item(str(TTrainerFiles.read(project_dir, id).get("name", id)))
+		picker_button.set_item_metadata(picker_button.item_count - 1, id)
+		picker_button.set_item_tooltip(picker_button.item_count - 1, id)
+		if id == chosen_id:
+			picker_button.select(picker_button.item_count - 1)
+	if not chosen_id.is_empty() and picker_button.selected == 0:
+		picker_button.add_item(tr("APP_BW2_EVENT_TRAINER_MISSING").format({"id": chosen_id}))
+		picker_button.set_item_metadata(picker_button.item_count - 1, chosen_id)
+		picker_button.select(picker_button.item_count - 1)
+	picker_button.item_selected.connect(func(i: int) -> void: set_trainer(str(picker_button.get_item_metadata(i))))
+	return picker_button
+
+
+## Makes the character battle with the project trainer `id` ("": its own fields).
+func set_trainer(id: String) -> void:
+	_apply(func() -> void: event.set_component_raw("trainer_id", TMapEvent.raw_string(id) if not id.is_empty() else ""))
+
+
+## A project trainer's name, class and team, and the button that opens it in the Trainers module.
+func _trainer_summary(id: String) -> Control:
+	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_S)
+	var data: Dictionary = TTrainerFiles.read(project_dir, id)
+	if data.is_empty():
+		box.add_child(TUi.wrapped_label(tr("APP_BW2_EVENT_TRAINER_MISSING").format({"id": id}), TTokens.ERROR_TEXT))
+		return box
+	var title: Label = TUi.label("%s · %s" % [str(data.get("name", id)), str(TBw2TrainerClasses.data(str(data.get("class", ""))).get("name", data.get("class", "")))], TTokens.BODY_STRONG)
+	title.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	box.add_child(title)
+	var team: HFlowContainer = HFlowContainer.new()
+	for mon: Variant in data.get("party", []) as Array:
+		var fields: Dictionary = mon as Dictionary
+		var icon: TextureRect = TextureRect.new()
+		icon.texture = species_icon(str(fields.get("species", "")))
+		icon.custom_minimum_size = Vector2(ICON, ICON)
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+		icon.tooltip_text = "%s · %s %d" % [str(fields.get("species", "")), tr("APP_TRAINERS_LEVEL"), int(fields.get("level", 5))]
+		team.add_child(icon)
+	box.add_child(team)
+	var open: Button = TUi.button("APP_BW2_EVENT_TRAINER_OPEN", TTokens.SECONDARY_BUTTON, &"trainer")
+	open.pressed.connect(func() -> void: open_in_trainers(id))
+	box.add_child(open)
+	return box
+
+
+## Shows the project trainer `id` in the editor's Trainers module.
+func open_in_trainers(id: String) -> bool:
+	var node: Node = self
+	while node != null and not node is TEditorScreen:
+		node = node.get_parent()
+	var editor: TEditorScreen = node as TEditorScreen
+	if editor == null or not editor.show_tab_id(&"trainers"):
+		return false
+	var holder: VBoxContainer = editor.area_bodies.get(&"trainers")
+	var panel: TTrainersPanel = holder.get_child(holder.get_child_count() - 1) as TTrainersPanel if holder != null and holder.get_child_count() > 0 else null
+	if panel != null:
+		panel.refresh_list()
+		panel.show_trainer(id)
+	return panel != null
+
+
+## Turns the character's own trainer (name, class, money, double, texts, team) into a trainer of the
+## project and makes the character battle with it; its texts become its lines before the battle and
+## on losing, the same in every language of the game until translated. Returns its id.
+func make_project_trainer() -> String:
+	var trainer_name: String = event.component_text("trainer_name")
+	if trainer_name.is_empty():
+		trainer_name = event.name
+	var party: Array = []
+	for entry: String in team_of(event):
+		party.append(TTrainerFiles.pokemon_fields(entry))
+	var id: String = TTrainerFiles.free_id(project_dir, trainer_name)
+	var messages: Dictionary = {}
+	for pair: Array in [["BEFORE_BATTLE", "intro_text"], ["ON_DEFEAT", "defeat_text"]]:
+		var text: String = event.component_text(str(pair[1]))
+		if text.is_empty():
+			continue
+		var key: String = TTrainerFiles.message_key(id, str(pair[0]))
+		var values: Dictionary[String, String] = {}
+		for language: String in TGameTexts.languages(project_dir):
+			values[language] = text
+		TGameTexts.set_texts(project_dir, key, values)
+		messages[str(pair[0])] = key
+	TTrainerFiles.write(project_dir, id, {"name": trainer_name, "class": event.component_text("trainer_class"),
+		"double": event.component_text("double_battle") == "true", "money": event.component_text("money_base", "4").to_int(),
+		"messages": messages, "party": party})
+	set_trainer(id)
+	return id
 
 
 ## What the component is (`ITEM`…`TRAINER`).

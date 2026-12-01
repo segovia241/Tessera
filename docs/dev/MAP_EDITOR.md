@@ -145,11 +145,20 @@ module adds Trainers (`app/modules/pokebw2/trainers/`): `TTrainerFiles` reads an
 project's `data/trainers/<id>.json` (the files `TBw2Trainers` battles with), and `TTrainersPanel`
 lists them (search, New with a name, the id made from it; Duplicate; Delete, asking first) and shows
 the chosen one: its class's sprite (the first frame of the imported front sprite), name, class (the
-class's base money comes with it), single or double, base money, the texts before the battle and on
-losing, and its team of up to six Pokémon as cards: species (picker with icons), level, held item
+class's base money comes with it), single or double, base money, its dialogs and its team of up to six Pokémon as cards: species (picker with icons), level, held item
 (the event panel's item picker), ability (Auto or one of the species', hidden included), gender,
 difficulty (with the IVs it gives) and four moves (by name from the battle dex, written by id; an
 empty one means the moves of its level). Every change is written at once.
+
+Dialogs are multi-language: for each event of `TTrainerFiles.MESSAGE_EVENTS` (before the battle,
+first damage, last Pokémon sent, last Pokémon under half its HP, on losing: B2W2's TRMSG_START,
+FIGHT_FIRST_DAMAGE, FIGHT_POKE_LAST, FIGHT_POKE_LAST_HP_HALF and LOSE) a box per language of the game,
+the columns of the project's `i18n/game.csv` (`app/services/t_game_texts.gd`, `TGameTexts`, which
+reads and writes that file keeping its other rows). The trainer keeps each line's key in `messages`
+(`TRAINER_<ID>_<EVENT>`, made the first time the line is written; an older file's `intro` or
+`defeat` moves into it); duplicating copies the lines under the copy's keys, deleting removes them.
+The game shows the translated BEFORE_BATTLE and ON_DEFEAT lines as the intro and defeat texts; the
+three lines said during the battle are kept for the battle to show.
 
 ## Layout (as porymap)
 
@@ -214,7 +223,12 @@ entries to "Add event" (`new_events`) and show the component's fields in the Eve
 (`create_event_panel`); `TMapEvent` reads and writes the component like the `Event` child. The
 Pokémon module's component is `Pokemon` (`TBw2FieldEvent`, addons/tessera_pokebw2/field): item
 ball, hidden item, berry tree, static Pokémon or trainer. Its panel (`TBw2EventPanel`) picks items
-and species from searchable lists with icons; a trainer's team is up to six "Species level".
+and species from searchable lists with icons; a trainer's team is up to six "Species level". A
+trainer's first field picks one of the project's trainers (the Trainers module) or "Its own": with a
+project trainer (`trainer_id`) the character's own name, class, money, double, texts and team hide,
+its sight stays, and a summary (name, class, the team's icons) and "Edit in Trainers" (opens the
+module on it) show; "Make it a project trainer" writes the character's own fields as a new trainer
+of the project and picks it. `TTrainerFiles.read` gives numbers as ints (JSON reads them as floats).
 Item balls, hidden items and static Pokémon get a hide flag (`FLAG_<MAP>_<NAME>`) when added.
 
 In the game `TBw2FieldEvent` builds its script (`TBw2FieldEvents.source`, registered with
