@@ -69,9 +69,9 @@ extends CanvasLayer
 @export_range(0.5, 30.0) var sun_period: float = 5.0
 @export_range(0.0, 0.5) var sun_rays: float = 0.1
 @export_group("Colour")
-@export var saturation: float = 1.3
-@export var contrast: float = 1.08
-@export var brightness: float = 1.03
+@export var saturation: float = 1.1
+@export var contrast: float = 1.0
+@export var brightness: float = 1.0
 @export_group("Bloom")
 @export var bloom_strength: float = 1.2
 @export_range(0.0, 1.0) var bloom_threshold: float = 0.66

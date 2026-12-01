@@ -9,7 +9,7 @@ every other screen stay as they are.
 | **Light of the hour** | Outdoors the map takes the light of the time of day: warm at dawn and dusk, soft blue at night. At night the lights placed on the map glow |
 | **Mood of the weather** | Outdoors the map's weather changes the rest: rain and storms darken and mute the colours under an even sky, fog flattens them, snow cools them. Harsh sun is drawn by the effects themselves: the midtones brighten and warm a little, breathing slowly, with faint rays, instead of the weather's yellow tint |
 | **Cloud shadows** | Soft shadows drift slowly over the ground; they stay on the map while you walk |
-| **Vivid colours** | More saturation and a little more contrast and brightness |
+| **Vivid colours** | A little more saturation |
 | **Glow** | The brightest parts of the picture glow around |
 | **Vignette** | The corners of the screen darken |
 
