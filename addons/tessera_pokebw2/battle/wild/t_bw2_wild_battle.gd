@@ -161,13 +161,21 @@ var _victory_played: bool = false
 var _fanfare_player: AudioStreamPlayer = null
 
 
+## Runs the simulator's warm-up battle once per run. A loading task (`TGameLoading`): it runs
+## behind the loading screen after the title, so the first battle does not stall on it; a battle
+## started before (tests, the debug menu on a map opened directly) runs it then.
+static func warm_simulator() -> void:
+	if _simulator_warm:
+		return
+	_simulator_warm = true
+	TShowdownEngine.warm_up()
+
+
 ## Starts a wild battle; null when one is already running.
 static func start(on_map: TesseraMap, by: TesseraActor, opponents: Array[TPokemon], battle_context: Dictionary = {}) -> TBw2WildBattle:
 	if is_running():
 		return null
-	if not _simulator_warm:
-		_simulator_warm = true
-		TShowdownEngine.warm_up()
+	warm_simulator()
 	if next_can_lose:
 		next_can_lose = false
 		battle_context = battle_context.duplicate()

@@ -84,6 +84,26 @@ static func warm() -> void:
 		tree.process_frame.connect(_warm_step)
 
 
+## Loads at once the scenes `warm` has not loaded yet.
+static func warm_now() -> void:
+	while not _warming.is_empty():
+		_warm_step()
+
+
+## Loads scenes `warm` has not loaded yet for up to `budget_msec` milliseconds (at least one).
+static func warm_for(budget_msec: int) -> void:
+	var start: int = Time.get_ticks_msec()
+	while not _warming.is_empty():
+		_warm_step()
+		if Time.get_ticks_msec() - start >= budget_msec:
+			return
+
+
+## Whether `warm` still has scenes to load.
+static func is_warming() -> bool:
+	return not _warming.is_empty()
+
+
 static func _warm_step() -> void:
 	var tree: SceneTree = Engine.get_main_loop() as SceneTree
 	if _warming.is_empty():

@@ -82,6 +82,11 @@ var _stopped: bool = false
 var _aimed: bool = false
 var _aim_target: Vector3 = Vector3.ZERO
 var _spin_axis: String = ""
+var _batch_texture: Texture2D = null
+var _batch_points: PackedVector2Array = PackedVector2Array()
+var _batch_uvs: PackedVector2Array = PackedVector2Array()
+var _batch_colors: PackedColorArray = PackedColorArray()
+var _batch_indices: PackedInt32Array = PackedInt32Array()
 
 
 ## Emitter `index` of the resource in `dir`, or null.
@@ -577,6 +582,11 @@ func _anim_texture(p: Particle, anim: Dictionary, rate: int) -> void:
 			return
 
 
+## Draws every particle as quads gathered into triangle arrays: the particles one after another
+## that share a texture go to the GPU in one draw call (`_flush_batch`), in the order the DS draws
+## them. Drawn one by one, with a transform each and a polygon for every repeat of a texture, the
+## Ball's opening (48 particles) took about 200 draw calls, which held the Android emulator at about
+## 15 frames a second while it showed.
 func _draw() -> void:
 	var draw_type: String = _text("drawType", "billboard")
 	var child: Dictionary = _part("childResource")
@@ -588,7 +598,7 @@ func _draw() -> void:
 		_draw_list(_particles, draw_type, false)
 	if not children_first:
 		_draw_list(_children, child_type, true)
-	draw_set_transform_matrix(Transform2D.IDENTITY)
+	_flush_batch()
 
 
 func _draw_list(list: Array[Particle], draw_type: String, is_child: bool) -> void:
@@ -643,19 +653,22 @@ func _draw_list(list: Array[Particle], draw_type: String, is_child: bool) -> voi
 				var turn: float = float(p.rotation) / 65536.0 * TAU
 				basis_x = Vector2(cos(turn), sin(turn)) * size_x
 				basis_y = Vector2(-sin(turn), cos(turn)) * size_y
-		draw_set_transform_matrix(Transform2D(Vector2(basis_x.x, -basis_x.y) * unit, Vector2(-basis_y.x, basis_y.y) * unit, Vector2(at.x, -at.y) * unit))
+		var place: Transform2D = Transform2D(Vector2(basis_x.x, -basis_x.y) * unit, Vector2(-basis_y.x, basis_y.y) * unit, Vector2(at.x, -at.y) * unit)
 		var tint: Color = Color(p.color.x / 31.0, p.color.y / 31.0, p.color.z / 31.0, alpha / 31.0)
-		_draw_wrapped(texture, p.texture, Rect2(polygon.x - 1.0, -polygon.y - 1.0, 2.0, 2.0), tiles, tint)
+		_draw_wrapped(texture, p.texture, place, Rect2(polygon.x - 1.0, -polygon.y - 1.0, 2.0, 2.0), tiles, tint)
 
 
 ## Draws a particle's quad as the DS does (spl_draw.c): its texture coordinates run to `tiles`
 ## times the texture (`FX16_ONE << textureRepeatShift`), so a texture that repeats is drawn that
 ## many times across, every other copy mirrored when it flips (a quarter of a circle becomes the
 ## whole circle, half a ray the ray); one that does not repeat clamps, and only its first copy is
-## drawn.
-func _draw_wrapped(texture: Texture2D, texture_name: String, rect: Rect2, tiles: Vector2i, tint: Color) -> void:
+## drawn. `place` puts the quad's corners on the stage; the quads join the current batch.
+func _draw_wrapped(texture: Texture2D, texture_name: String, place: Transform2D, rect: Rect2, tiles: Vector2i, tint: Color) -> void:
+	if texture != _batch_texture:
+		_flush_batch()
+		_batch_texture = texture
 	if tiles == Vector2i.ONE:
-		draw_texture_rect(texture, rect, false, tint)
+		_add_quad(place, rect.position, rect.size, Vector2(0.0, 1.0), Vector2(0.0, 1.0), tint)
 		return
 	var wrap_mode: Array = _wraps.get(texture_name, ["none", "none"]) as Array
 	var repeat: String = str(wrap_mode[0])
@@ -667,10 +680,36 @@ func _draw_wrapped(texture: Texture2D, texture_name: String, rect: Rect2, tiles:
 		for i: int in across:
 			var u: Vector2 = Vector2(1.0, 0.0) if flip.contains("s") and i % 2 == 1 else Vector2(0.0, 1.0)
 			var v: Vector2 = Vector2(1.0, 0.0) if flip.contains("t") and j % 2 == 1 else Vector2(0.0, 1.0)
-			var corner: Vector2 = rect.position + cell * Vector2(i, j)
-			var points: PackedVector2Array = PackedVector2Array([corner, corner + Vector2(cell.x, 0.0), corner + cell, corner + Vector2(0.0, cell.y)])
-			var uvs: PackedVector2Array = PackedVector2Array([Vector2(u.x, v.x), Vector2(u.y, v.x), Vector2(u.y, v.y), Vector2(u.x, v.y)])
-			draw_colored_polygon(points, tint, uvs, texture)
+			_add_quad(place, rect.position + cell * Vector2(i, j), cell, u, v, tint)
+
+
+## Adds a quad from `corner` of `size` (texture coordinates from `u.x` to `u.y` across and `v.x`
+## to `v.y` down), placed by `place`, to the batch.
+func _add_quad(place: Transform2D, corner: Vector2, size: Vector2, u: Vector2, v: Vector2, tint: Color) -> void:
+	var first: int = _batch_points.size()
+	_batch_points.append(place * corner)
+	_batch_points.append(place * (corner + Vector2(size.x, 0.0)))
+	_batch_points.append(place * (corner + size))
+	_batch_points.append(place * (corner + Vector2(0.0, size.y)))
+	_batch_uvs.append(Vector2(u.x, v.x))
+	_batch_uvs.append(Vector2(u.y, v.x))
+	_batch_uvs.append(Vector2(u.y, v.y))
+	_batch_uvs.append(Vector2(u.x, v.y))
+	for k: int in 4:
+		_batch_colors.append(tint)
+	_batch_indices.append_array(PackedInt32Array([first, first + 1, first + 2, first, first + 2, first + 3]))
+
+
+## Sends the gathered quads as one draw call and starts an empty batch.
+func _flush_batch() -> void:
+	if _batch_texture != null and not _batch_indices.is_empty():
+		RenderingServer.canvas_item_add_triangle_array(get_canvas_item(), _batch_indices, _batch_points, _batch_colors,
+			_batch_uvs, PackedInt32Array(), PackedFloat32Array(), _batch_texture.get_rid())
+	_batch_texture = null
+	_batch_points = PackedVector2Array()
+	_batch_uvs = PackedVector2Array()
+	_batch_colors = PackedColorArray()
+	_batch_indices = PackedInt32Array()
 
 
 func _rotation_rows(sine: float, cosine: float) -> Array[Vector3]:

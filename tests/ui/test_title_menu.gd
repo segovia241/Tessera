@@ -61,6 +61,15 @@ func run() -> void:
 	TGameBoot.reset()
 
 
+## Waits until the loading screen Continue and New Game open has closed, and a few frames more.
+func _until_loaded() -> void:
+	for i: int in 600:
+		await process_frame
+		if not TGameScreens.is_open(TGameLoading.SCREEN_ID):
+			break
+	await _frames(3)
+
+
 func _frames(count: int) -> void:
 	for i: int in count:
 		await process_frame
@@ -218,7 +227,7 @@ func _test_without_save(plain: bool) -> void:
 	screen.select_item(screen.row_of(TTitleMenu.NEW_GAME))
 	_press(screen, TPad.A)
 	check(not screen.warning_open, "%s: without a save New Game does not ask" % tag)
-	await _frames(3)
+	await _until_loaded()
 	check(not TGameScreens.any_open(), "%s: New Game closes the screens" % tag)
 	check_eq(_scene_name(), "TitleTestStart", "%s: and goes to the project's start scene" % tag)
 	check(not TSave.state().flag(STORY_FLAG), "%s: with the game reset" % tag)
@@ -272,7 +281,7 @@ func _test_with_save(plain: bool) -> void:
 	_press(screen, TPad.DPAD_UP)
 	check_eq(screen.selected_item(), screen.warning_confirm_button, "%s: up selects beginning the adventure" % tag)
 	_press(screen, TPad.A)
-	await _frames(3)
+	await _until_loaded()
 	check(not TGameScreens.any_open() and _scene_name() == "TitleTestStart", "%s: confirming starts the new game" % tag)
 	check_eq(TSave.state().get_var(&"test_marker"), 0, "%s: with the game reset" % tag)
 	check(TSave.has_save(0), "%s: the save stays until the new game is saved" % tag)
@@ -280,7 +289,7 @@ func _test_with_save(plain: bool) -> void:
 	screen = await _open(plain)
 	check_eq(screen.selected_item(), screen.row_of(TTitleMenu.CONTINUE), "%s: Continue is selected again" % tag)
 	_press(screen, TPad.A)
-	await _frames(3)
+	await _until_loaded()
 	check(not TGameScreens.any_open(), "%s: Continue closes the screens" % tag)
 	check_eq(_scene_name(), "TitleTestStart", "%s: goes to the saved map" % tag)
 	check(TSave.state().flag(STORY_FLAG) and TSave.state().player_name == "Rosa", "%s: with the saved game loaded" % tag)

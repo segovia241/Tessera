@@ -1,0 +1,108 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/loading/t_loading_screen.gd" id="1_screen"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/common/wait_icon.png" id="2_icon"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="3_font"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f0"]
+atlas = ExtResource("2_icon")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1"]
+atlas = ExtResource("2_icon")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f2"]
+atlas = ExtResource("2_icon")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f3"]
+atlas = ExtResource("2_icon")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f4"]
+atlas = ExtResource("2_icon")
+region = Rect2(0, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f5"]
+atlas = ExtResource("2_icon")
+region = Rect2(0, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f6"]
+atlas = ExtResource("2_icon")
+region = Rect2(0, 96, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f7"]
+atlas = ExtResource("2_icon")
+region = Rect2(0, 112, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wait"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f7")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.75
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_text"]
+font = ExtResource("3_font")
+font_size = 13
+font_color = Color(0.972549, 0.972549, 0.972549, 1)
+shadow_size = 0
+shadow_color = Color(0.4509804, 0.4509804, 0.4509804, 1)
+shadow_offset = Vector2(1, 1)
+
+[node name="LoadingScreen" type="Control"]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+script = ExtResource("1_screen")
+close_on_cancel = false
+
+[node name="Back" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0, 0, 0, 1)
+
+[node name="Text" type="Label" parent="."]
+layout_mode = 0
+offset_left = 492.0
+offset_top = 334.0
+offset_right = 610.0
+offset_bottom = 352.0
+text = "BW2LOADING_TEXT"
+label_settings = SubResource("LabelSettings_text")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="WaitIcon" type="AnimatedSprite2D" parent="."]
+position = Vector2(624, 343)
+sprite_frames = SubResource("SpriteFrames_wait")
+autoplay = "default"

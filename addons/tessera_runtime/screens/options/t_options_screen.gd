@@ -35,7 +35,7 @@ var option_rows: Array[TOptionRow] = []
 
 
 func _opened() -> void:
-	TGameBoot.ensure()
+	TGameBoot.begin()
 	if reset_button != null:
 		reset_button.pressed.connect(reset_options)
 	if back_button != null:

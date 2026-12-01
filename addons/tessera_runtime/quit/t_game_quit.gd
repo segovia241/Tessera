@@ -6,7 +6,8 @@ extends Node
 ## `SceneTree.quit` for their own Quit buttons.
 ##
 ## Closing then goes: `closing` is emitted (a battle stops its simulator and waits for it, the
-## network waits for its router threads), every online `TesseraNetwork` leaves its session (the other
+## network waits for its router threads), the loader thread still compiling the late boot scripts
+## is waited for (`TGameBoot.stop_loading`), every online `TesseraNetwork` leaves its session (the other
 ## players are told at once instead of waiting for a timeout), the tree is paused so nothing new
 ## starts, every sound is stopped, and only after `settle_frames` frames, time for the audio server
 ## to let go of the sounds it was mixing, the tree quits. Without it, a sound freed with its node
@@ -81,6 +82,7 @@ func _begin(exit_code: int) -> void:
 	_quitting = true
 	var tree: SceneTree = get_tree()
 	closing.emit()
+	TGameBoot.stop_loading()
 	for found: Node in tree.root.find_children("*", "TesseraNetwork", true, false):
 		var network: TesseraNetwork = found as TesseraNetwork
 		if network != null and network.is_online():

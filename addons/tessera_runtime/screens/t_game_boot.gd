@@ -13,6 +13,9 @@ extends RefCounted
 ## they compile; their `boot()` runs on the main thread when every one is loaded, in path order,
 ## after all the plain ones. `ensure()` finishes them at once, waiting for the thread if it is still
 ## loading them. The screens are warmed (`TGameScreens.warm`) after the late boot scripts ran.
+## While the loader thread compiles, a script the main thread loads for the first time waits for
+## it (opening Options at the title menu stalled 2.2 s), so `begin()` first loads the scenes of the
+## screens reached before the game starts: `loading`, the title menu and what its entries open.
 
 const ROOT: String = "res://addons"
 const RUNTIME: String = "res://addons/tessera_runtime"
@@ -43,12 +46,21 @@ static func begin() -> void:
 	if tree == null or _late.is_empty():
 		_finish_late()
 		return
+	_load_title_screens()
 	for path: String in _late:
 		if ResourceLoader.load_threaded_request(path, "", true) != OK:
 			_finish_late()
 			return
 	_late_threaded = true
 	tree.process_frame.connect(_poll_late)
+
+
+## Waits for the loader thread still compiling the late boot scripts and runs them: the game is
+## closing (`TGameQuit`). Quitting with the load half done reports every resource the scripts
+## preload as failed, and their `boot()` is what registers what they free at exit.
+static func stop_loading() -> void:
+	if _late_threaded:
+		_finish_late()
 
 
 ## Whether every boot script, the late ones included, has run.
@@ -80,6 +92,19 @@ static func _boot_plain() -> void:
 	for path: String in _ordered(found):
 		_run(path, load(path) as GDScript)
 	_late = _ordered(late)
+
+
+## Loads the scenes of the screens the player reaches before the late boot scripts are done: the
+## loading screen, the title menu and what its entries open (Options, a module's own).
+static func _load_title_screens() -> void:
+	var ids: Array[StringName] = [TGameLoading.SCREEN_ID, TTitleMenu.SCREEN_ID]
+	for entry: TTitleMenu.Entry in TTitleMenu.entries(false):
+		if entry.screen_id != &"":
+			ids.append(entry.screen_id)
+	for id: StringName in ids:
+		var path: String = TGameScreens.scene_path(id)
+		if not path.is_empty() and ResourceLoader.exists(path):
+			TGameScreens.scene_of(path)
 
 
 static func _poll_late() -> void:

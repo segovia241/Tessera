@@ -6,6 +6,6 @@ const SCREEN_SCENE: String = "res://addons/tessera_pokebw2/screens/battle/bw2_ba
 
 static func boot() -> void:
 	TShowdownEngine.release_on_quit()
-	TPokemonBoxes.shared()
 	TGameScreens.register(SCREEN_ID, SCREEN_SCENE)
 	TBw2HealPoint.register_script()
+	TGameLoading.register_task(TBw2WildBattle.warm_simulator)

@@ -33,7 +33,7 @@ var warning_open: bool = false
 
 
 func _opened() -> void:
-	TGameBoot.ensure()
+	TGameBoot.begin()
 	if warning_confirm_button != null:
 		warning_confirm_button.pressed.connect(confirm_new_game)
 	if warning_back_button != null:

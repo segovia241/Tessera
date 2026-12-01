@@ -14,6 +14,7 @@ const PAGE_NEXT: StringName = &"page_next"
 
 static func boot() -> void:
 	TPartySection.shared()
+	TPokemonBoxes.shared()
 	TGameScreens.register(PARTY_SCREEN, PARTY_SCENE)
 	TGameScreens.register(SUMMARY_SCREEN, SUMMARY_SCENE)
 	TStartMenu.register(&"party", "PARTY_MENU_TITLE", PARTY_SCREEN, MENU_ORDER)

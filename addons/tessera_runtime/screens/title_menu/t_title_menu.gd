@@ -7,7 +7,7 @@ extends RefCounted
 ## `is_new` shows its "new" mark while it returns true. The callables must be named static
 ## functions. New Game goes to what the project setting `tessera/game/start` names: a scene path
 ## (`res://`, `uid://`) to change to, or the id of a screen to open (the first step of the game's
-## opening).
+## opening). Continue and New Game first finish loading (`TGameLoading.run`, the screen `loading`).
 
 
 class Entry:
@@ -102,7 +102,16 @@ static func can_start(target: String) -> bool:
 	return ResourceLoader.exists(target) if is_scene(target) else TGameScreens.has(StringName(target))
 
 
+## Continue as the menu runs it: after what is left to load (`TGameLoading`). A save that cannot
+## be read fails at once, without the loading screen.
 static func continue_game(menu: TTitleMenuScreen) -> void:
+	if TSave.slot_info(SLOT).is_empty():
+		menu.fail("TITLE_MENU_CONTINUE_FAILED")
+		return
+	TGameLoading.run(menu.get_tree(), _continue_now.bind(menu))
+
+
+static func _continue_now(menu: TTitleMenuScreen) -> void:
 	var tree: SceneTree = menu.get_tree()
 	var err: Error = TSave.continue_game(tree, SLOT)
 	if err != OK:
@@ -118,7 +127,15 @@ static func ask_new_game(menu: TTitleMenuScreen) -> void:
 	new_game(menu)
 
 
+## New Game without asking: after what is left to load (`TGameLoading`).
 static func new_game(menu: TTitleMenuScreen) -> void:
+	if not can_start(start_target()):
+		menu.fail("TITLE_MENU_NO_START")
+		return
+	TGameLoading.run(menu.get_tree(), _new_game_now.bind(menu))
+
+
+static func _new_game_now(menu: TTitleMenuScreen) -> void:
 	var target: String = start_target()
 	if not can_start(target):
 		menu.fail("TITLE_MENU_NO_START")

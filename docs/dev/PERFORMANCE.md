@@ -17,6 +17,12 @@ one step a frame. Tessera follows the same rules. A frame at 60 fps has 16.7 ms.
   (and builds its rows) the first time it shows.
 - **Wild Pokémon readied ahead.** `TBw2WildOverworld` readies the species of the map's table one a
   tick when the map starts (data and overworld sheet), so a Pokémon coming out costs no load.
+- **Particles in few draw calls.** `TSplEmitter` gathers its particles' quads into triangle arrays
+  and sends the ones in a row that share a texture as one draw call, in the DS's order. One draw
+  call a particle (and one more for every repeat of its texture) made the Ball's opening burst,
+  48 particles, about 200 draw calls: on the Android emulator (Compatibility renderer) the frames
+  of every send-out took 60–100 ms for half a second. Now 20 draw calls, and no frame over 50 ms
+  in the send-out (6 battles, APK on the emulator).
 - **Emerald's fades.** A warp fades out and in in 8 frames each (`FadeScreen(FADE_TO_BLACK, 0)`:
   16 levels, 2 a frame); the map loads while the screen is black. `fadescreen` in scripts takes
   the same time, and `fadescreenspeed` waits `speed` frames between steps as Emerald's.
@@ -32,8 +38,10 @@ one step a frame. Tessera follows the same rules. A frame at 60 fps has 16.7 ms.
 | crossing into a connected map, worst frame | 19 ms | 13 ms |
 | a wild Pokémon coming out, its frame | 15-16 ms | 9-10 ms |
 
-The boot (once, when the game starts) is about 2.5 s: compiling the battle simulator's scripts,
-which field scripts name. It happens once and keeps the first battle from stalling.
+The boot (once, when the game starts) compiles the battle simulator's scripts, which field scripts
+name: about 2.2 s, on a loader thread behind the title (`tessera_late_boot.gd`, GAME_SHELL.md).
+The simulator's warm-up battle runs behind the loading screen after Continue or New Game, not in
+the first battle.
 
 ## Measuring
 
