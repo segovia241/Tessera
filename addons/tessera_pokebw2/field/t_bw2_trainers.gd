@@ -426,6 +426,21 @@ static func team_of(entries: PackedStringArray) -> Array[TPokemon]:
 	return out
 
 
+## A trainer's lines said during the battle (FIRST_DAMAGE, LAST_POKEMON_SENT, LAST_POKEMON_LOW_HP),
+## translated, the empty ones left out.
+static func battle_lines(trainer: Dictionary) -> Dictionary:
+	var out: Dictionary = {}
+	var messages: Dictionary = trainer.get("messages", {}) as Dictionary
+	for event: String in ["FIRST_DAMAGE", "LAST_POKEMON_SENT", "LAST_POKEMON_LOW_HP"]:
+		var key: String = str(messages.get(event, ""))
+		if key.is_empty():
+			continue
+		var text: String = str(TranslationServer.translate(key))
+		if not text.is_empty() and text != key:
+			out[event] = text
+	return out
+
+
 static func battle_command(ctx: TScriptContext, a: PackedStringArray) -> Variant:
 	return _battle(ctx, a, true)
 
@@ -582,6 +597,7 @@ static func _start(ctx: TScriptContext, trainer: Dictionary, defeat: String, par
 	context["trainer_key"] = str(trainer.get("key", ""))
 	context["trainer_name"] = tr_text(trainer["name"])
 	context["defeat_text"] = defeat
+	context["battle_lines"] = battle_lines(trainer)
 	context["money_base"] = int(trainer.get("money", TBw2WildBattle.DEFAULT_MONEY_BASE))
 	context["can_run"] = false
 	context["double"] = bool(trainer.get("double", false))

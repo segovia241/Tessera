@@ -84,6 +84,10 @@ var partner_client: TBattleClient = null
 var controller: TBattleClient = null
 var layout: TBattleLayout = null
 var request: TBattleRequest = null
+## Awaited before the menus of a request open, when set (a trainer's line said at the start of the
+## player's choice, `TBw2WildBattle._trainer_hint`).
+var before_request: Callable = Callable()
+var _before_running: bool = false
 var ended: bool = false
 var winner: String = ""
 ## Why the battle ended when it was not a normal win (a `BATTLE_END_*` key from the client).
@@ -421,6 +425,12 @@ func _open_pending() -> void:
 	if partner_client != null and is_choosing() and not _has_pending(controller):
 		return
 	_take_pending()
+	if before_request.is_valid() and not request.is_wait() and not _before_running:
+		_before_running = true
+		await before_request.call()
+		_before_running = false
+		if ended or _end_pending:
+			return
 	begin_request()
 	if not _notice.is_empty():
 		message_box.show_text(_notice)

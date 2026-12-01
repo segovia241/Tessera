@@ -41,6 +41,7 @@ func run() -> void:
 	check(tree.visible, "berry tree: stays")
 	await _close_messages()
 	await _test_trainer(map)
+	await _test_trainer_lines(map)
 	await _test_sight(map)
 	map.queue_free()
 	await _frames(2)
@@ -73,6 +74,74 @@ func _test_trainer(map: TesseraMap) -> void:
 	await _frames(20)
 	check(TBw2WildBattle.active == null and not TBw2Encounters.is_busy(), "trainer: beaten, it only talks")
 	await _close_messages()
+
+
+## A project trainer's lines during the battle (B2W2's trainer hints): the first damage, its last
+## Pokémon sent, and that one under half its HP, each once, in that order.
+func _test_trainer_lines(map: TesseraMap) -> void:
+	var id: String = "zz_lines_trainer"
+	var dir: String = ProjectSettings.globalize_path(TBw2Trainers.DIR)
+	var made_dir: bool = not DirAccess.dir_exists_absolute(dir)
+	DirAccess.make_dir_recursive_absolute(dir)
+	var file: String = dir.path_join(id + ".json")
+	var lines: Translation = Translation.new()
+	lines.locale = TranslationServer.get_locale()
+	var said: Dictionary[String, String] = {"FIRST_DAMAGE": "Ouch, you got me!", "LAST_POKEMON_SENT": "My last one!", "LAST_POKEMON_LOW_HP": "Hang on!"}
+	var messages: Dictionary = {}
+	for event: String in said:
+		messages[event] = "TRAINER_ZZ_LINES_" + event
+		lines.add_message("TRAINER_ZZ_LINES_" + event, said[event])
+	TranslationServer.add_translation(lines)
+	var out: FileAccess = FileAccess.open(file, FileAccess.WRITE)
+	out.store_string(JSON.stringify({"name": "Liner", "class": "youngster", "money": 4, "messages": messages,
+		"party": [{"species": "Patrat", "level": 20}, {"species": "Lillipup", "level": 20}]}))
+	out.close()
+	TParty.current().clear()
+	var lead: TPokemon = TPokemon.create("Snivy", 50)
+	lead.moves = PackedStringArray(["tackle"])
+	lead.restore_pp()
+	TParty.current().add(lead)
+	var liner: TesseraActor = _add(map, "ZzLiner", Vector2i(40, 3), TBw2FieldEvent.Kind.TRAINER, "", 1, "")
+	var data: TBw2FieldEvent = liner.get_node("Pokemon") as TBw2FieldEvent
+	data.trainer_id = id
+	data._ready()
+	_talk(map, liner)
+	var heard: PackedStringArray = PackedStringArray()
+	var battle: TBw2WildBattle = null
+	for i: int in 12000:
+		await physics_frame
+		if TMessage.is_open() and TBw2WildBattle.active == null:
+			_press_a()
+		if TBw2WildBattle.active != null:
+			battle = TBw2WildBattle.active
+		if battle != null and TBw2WildBattle.active != null and battle.scene != null:
+			battle.interactive = false
+			battle.scene.presenter.speed = 0.0
+			heard = battle.scene.presenter.messages.duplicate()
+			if battle.scene.command_menu.visible:
+				battle.scene.command_menu.fight_button.pressed.emit()
+			elif battle.scene.move_menu.visible:
+				battle.scene.move_menu.move_chosen.emit(0, "")
+		if TBw2WildBattle.active == null and not TBw2Encounters.is_busy() and battle != null:
+			break
+	await _frames(10)
+	var order: PackedInt32Array = PackedInt32Array()
+	for event: String in ["FIRST_DAMAGE", "LAST_POKEMON_SENT", "LAST_POKEMON_LOW_HP"]:
+		order.append(heard.find(said[event]))
+	check(order[0] >= 0 and order[1] > order[0] and order[2] > order[1], "lines: first damage, last Pokémon sent, last one under half its HP, in order (%s)" % order)
+	var once: bool = true
+	for event: String in said:
+		once = once and heard.count(said[event]) == 1
+	check(once, "lines: each said once")
+	await _close_messages()
+	liner.queue_free()
+	TranslationServer.remove_translation(lines)
+	DirAccess.remove_absolute(file)
+	if made_dir:
+		DirAccess.remove_absolute(dir)
+		var parent: String = dir.get_base_dir()
+		if DirAccess.get_files_at(parent).is_empty() and DirAccess.get_directories_at(parent).is_empty():
+			DirAccess.remove_absolute(parent)
 
 
 var _refused_ball: bool = false

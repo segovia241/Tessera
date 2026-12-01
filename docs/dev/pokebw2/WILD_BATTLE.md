@@ -192,6 +192,17 @@ unset ability or gender) is drawn from the trainer's id and slot, so it is the s
 reward item are not read. Beaten, it is kept in the save (`TScript.set_trainer_defeated`) and only
 says its defeat text.
 
+Lines during the battle (a project trainer's `messages`, `TBw2Trainers.battle_lines`, translated:
+`context.battle_lines`), as B2W2's trainer hints (`CheckTrainerHintMsg`, `btl_client.c`): in a
+single battle against one trainer, when the player is about to choose (`TBattleScene.before_request`,
+awaited before the menus open), the first time its Pokémon out is hurt (FIRST_DAMAGE, message 0x11:
+not at full HP), when it is down to its last Pokémon (LAST_POKEMON_SENT, 0x13: more than one in its
+team, one left standing) and when that one is at half its HP or less (LAST_POKEMON_LOW_HP, 0x14).
+Each once; several due on one choice all count as said and only the last of that order is said.
+`BattleClient_ActionTrainerHint` shows it: the trainer comes (0x270, `_trainer_back`), says it and
+goes (0x271, `_trainer_away`). Not reproduced: B2W2's superior music when a Gym Leader is down to its
+last Pokémon, and its 0x12 hint (any Pokémon at half its HP), which the editor does not offer.
+
 Sight: after each step of the player, and when a trainer turns while the player stands still, a
 trainer not yet beaten that sees them straight ahead (up to its `sight` cells, nothing blocking or
 standing in between) runs its `Spotted` script. B2W2 checks every frame the player is free

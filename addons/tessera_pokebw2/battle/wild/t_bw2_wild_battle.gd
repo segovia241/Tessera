@@ -169,6 +169,8 @@ var _music_before: AudioStream = null
 var _ended: bool = false
 var _victory_played: bool = false
 var _fanfare_player: AudioStreamPlayer = null
+## The trainer's battle lines already said (`trainer_line_due`).
+var _lines_said: Dictionary[String, bool] = {}
 
 
 ## Runs the simulator's warm-up battle once per run. A loading task (`TGameLoading`): it runs
@@ -628,6 +630,52 @@ func _trainer_away(trainer: TBattleTrainerSprite) -> void:
 	trainer.visible = false
 
 
+## A trainer's line said when the player is about to choose, as B2W2's `CheckTrainerHintMsg`
+## (`btl_client.c`): in a single battle against one trainer, at the start of each choice, the first
+## time its Pokémon out is hurt (FIRST_DAMAGE, message 0x11: not at full HP), it is down to its last
+## Pokémon (LAST_POKEMON_SENT, 0x13: more than one in its team, one left standing), and that one is
+## at half its HP or less (LAST_POKEMON_LOW_HP, 0x14). Each line once; when several become due on
+## the same choice all count as said and only the last of that order is said. Said as
+## `BattleClient_ActionTrainerHint`: the trainer comes (0x270, `_trainer_back`), says it, goes
+## (0x271, `_trainer_away`). B2W2's superior music on a Gym Leader's last Pokémon is not played.
+func _trainer_hint() -> void:
+	var due: String = trainer_line_due()
+	if due.is_empty():
+		return
+	var shown: TBattleTrainerSprite = await _trainer_back(str(context.get("trainer_class", "")))
+	await scene.presenter.say(TScript.format_text(str((context.get("battle_lines", {}) as Dictionary)[due])))
+	await _trainer_away(shown)
+
+
+## The trainer's line due now ("" for none), marking every due line as said.
+func trainer_line_due() -> String:
+	var lines: Dictionary = context.get("battle_lines", {}) as Dictionary
+	if not is_trainer() or is_pair() or bool(context.get("double", false)) or lines.is_empty() or scene == null:
+		return ""
+	var state: TBattleState = scene.presenter.state
+	var out: TBattleState.Mon = null
+	var fainted: int = 0
+	for key: String in state.mons:
+		var mon: TBattleState.Mon = state.mons[key]
+		if not state.is_own(mon.side) and mon.fainted:
+			fainted += 1
+	for position: String in state.active:
+		var mon: TBattleState.Mon = state.active[position]
+		if mon != null and not state.is_own(mon.side):
+			out = mon
+	if out == null or out.fainted or out.max_hp <= 0:
+		return ""
+	var last: bool = wild.size() > 1 and wild.size() - fainted == 1
+	var half: bool = out.hp * 2 <= out.max_hp
+	var checks: Dictionary = {"FIRST_DAMAGE": out.hp < out.max_hp, "LAST_POKEMON_SENT": last, "LAST_POKEMON_LOW_HP": last and half}
+	var due: String = ""
+	for event: String in ["FIRST_DAMAGE", "LAST_POKEMON_SENT", "LAST_POKEMON_LOW_HP"]:
+		if lines.has(event) and not _lines_said.has(event) and bool(checks[event]):
+			_lines_said[event] = true
+			due = event
+	return due
+
+
 ## A trainer's battle (`context.trainer`): the foes are its team, sent out one after another; no
 ## running and no Balls; 1.5 times the experience; the prize money after winning.
 func is_trainer() -> bool:
@@ -760,6 +808,8 @@ func _prepare_scene() -> void:
 	scene.allow_bag = true
 	scene.allow_run = bool(context.get("can_run", true))
 	scene.final_choices = FINAL_CHOICES
+	if is_trainer() and not (context.get("battle_lines", {}) as Dictionary).is_empty():
+		scene.before_request = _trainer_hint
 	if scene.command_menu != null:
 		scene.command_menu.confirm_run = false
 	var presenter: TBattlePresenter = scene.presenter
