@@ -628,3 +628,48 @@ APP_MAP_LIGHT_AUTO,By kind of place,Según el tipo de lugar
 APP_MAP_LIGHT_OUTDOORS,Outdoors (hour and clouds),Exterior (hora y nubes)
 APP_MAP_LIGHT_INDOORS,Indoors (none),Interior (ninguna)
 APP_MAP_LIGHT_CAVE,Cave (dark),Cueva (oscura)
+APP_CREATURES_MODULE,Creatures,Criaturas
+APP_CREATURES_TAB,Species,Especies
+APP_CREATURES_SEARCH,Search by name or number,Buscar por nombre o número
+APP_CREATURES_EMPTY_TITLE,No species chosen,Ninguna especie elegida
+APP_CREATURES_EMPTY_MESSAGE,Choose a species on the list to see and change its data.,Elige una especie de la lista para ver y cambiar sus datos.
+APP_CREATURES_CHANGED,Changed in this project,Cambiada en este proyecto
+APP_CREATURES_ORIGINAL,As in Tessera,Como en Tessera
+APP_CREATURES_RESTORE,Restore original,Restaurar original
+APP_CREATURES_RESTORE_ASK,"{species} will have Tessera's types, stats, abilities and the rest of its battle data again in this project.","{species} volverá a tener en este proyecto los tipos, estadísticas, habilidades y demás datos de combate de Tessera."
+APP_CREATURES_TYPES,Types,Tipos
+APP_CREATURES_NONE,None,Ninguno
+APP_CREATURES_ABILITIES,Abilities,Habilidades
+APP_CREATURES_ABILITY_1,First,Primera
+APP_CREATURES_ABILITY_2,Second,Segunda
+APP_CREATURES_ABILITY_HIDDEN,Hidden,Oculta
+APP_CREATURES_STATS,Base stats,Estadísticas base
+APP_CREATURES_TOTAL,Total: {total},Total: {total}
+APP_CREATURES_WAS,Tessera: {value},Tessera: {value}
+APP_CREATURES_STAT_HP,HP,PS
+APP_CREATURES_STAT_ATK,Attack,Ataque
+APP_CREATURES_STAT_DEF,Defense,Defensa
+APP_CREATURES_STAT_SPA,Sp. Atk,At. Esp.
+APP_CREATURES_STAT_SPD,Sp. Def,Def. Esp.
+APP_CREATURES_STAT_SPE,Speed,Velocidad
+APP_CREATURES_TRAINING,Training,Entrenamiento
+APP_CREATURES_CATCH_RATE,Catch rate,Ratio de captura
+APP_CREATURES_BASE_EXP,Base experience,Experiencia base
+APP_CREATURES_GROWTH,Growth,Crecimiento
+APP_CREATURES_GROWTH_MEDIUM,Medium Fast,Medio rápido
+APP_CREATURES_GROWTH_FAST,Fast,Rápido
+APP_CREATURES_GROWTH_SLOW,Slow,Lento
+APP_CREATURES_GROWTH_PARABOLIC,Medium Slow,Medio lento
+APP_CREATURES_GROWTH_ERRATIC,Erratic,Errático
+APP_CREATURES_GROWTH_FLUCTUATING,Fluctuating,Fluctuante
+APP_CREATURES_EV_YIELD,EVs it gives,EV que da
+APP_CREATURES_BREEDING,Body and breeding,Cuerpo y crianza
+APP_CREATURES_GENDER,Gender,Género
+APP_CREATURES_GENDER_RATIO,By ratio,Por proporción
+APP_CREATURES_GENDER_MALE,Male only,Solo macho
+APP_CREATURES_GENDER_FEMALE,Female only,Solo hembra
+APP_CREATURES_GENDER_NONE,Genderless,Sin género
+APP_CREATURES_FEMALE,Female,Hembra
+APP_CREATURES_HEIGHT,Height,Altura
+APP_CREATURES_WEIGHT,Weight,Peso
+APP_CREATURES_EGG_GROUP,Egg group,Grupo huevo

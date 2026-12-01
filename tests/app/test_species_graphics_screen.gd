@@ -45,7 +45,7 @@ func _test_tab() -> void:
 	var editor: TEditorScreen = TEditorScreen.new(app, {"name": "Test", "path": project_dir})
 	app.push_screen(editor)
 	await _frames(3)
-	check(editor.show_tab_id(&"species_art") and editor.shown_module == TEditorScreen.MODULE_DATA, "the Pokémon module adds Species graphics to the Data module")
+	check(editor.show_tab_id(&"species_art") and editor.shown_module == &"creatures", "the Pokémon module adds Species graphics to the Creatures module")
 	await _frames(2)
 	var buttons: Array[Node] = editor.find_children("*", "Button", true, false)
 	var open: Button = null

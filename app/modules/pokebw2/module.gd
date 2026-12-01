@@ -11,6 +11,10 @@ const SPECIES_ART_TAB: StringName = &"species_art"
 ## The Trainers module of the editor's rail and its tab: the project's trainers (`TTrainersPanel`).
 const TRAINERS_AREA: StringName = &"trainers"
 const TRAINERS_TAB: StringName = &"trainers"
+## The Creatures module of the editor's rail: the project's species (`TCreaturesPanel`) and their
+## graphics.
+const CREATURES_AREA: StringName = &"creatures"
+const CREATURES_TAB: StringName = &"creatures"
 ## The module's game screens, copied into a new project's `res://screens/` (`TScreenEject`).
 const SCREENS: Dictionary[String, String] = {
 	"party": "res://addons/tessera_pokebw2/screens/party/party_screen.tscn",
@@ -53,12 +57,14 @@ func applies_to(project_path: String) -> bool:
 func editor_tabs() -> Array[Dictionary]:
 	return [{"id": SPECIES_TAB, "title": "APP_WILD_TAB", "icon": &"pencil", "wide": true},
 		{"id": MARTS_TAB, "title": "APP_MARTS_TAB", "icon": &"layers", "area": &"data"},
-		{"id": SPECIES_ART_TAB, "title": "APP_SPECIES_ART_TITLE", "icon": &"pencil", "area": &"data"},
+		{"id": CREATURES_TAB, "title": "APP_CREATURES_TAB", "icon": &"pokeball", "area": CREATURES_AREA},
+		{"id": SPECIES_ART_TAB, "title": "APP_SPECIES_ART_TITLE", "icon": &"image", "area": CREATURES_AREA},
 		{"id": TRAINERS_TAB, "title": "APP_TRAINERS_TAB", "icon": &"trainer", "area": TRAINERS_AREA}]
 
 
 func editor_areas() -> Array[Dictionary]:
-	return [{"id": TRAINERS_AREA, "title": "APP_TRAINERS_MODULE", "icon": &"trainer"}]
+	return [{"id": CREATURES_AREA, "title": "APP_CREATURES_MODULE", "icon": &"pokeball"},
+		{"id": TRAINERS_AREA, "title": "APP_TRAINERS_MODULE", "icon": &"trainer"}]
 
 
 func event_components() -> Dictionary[String, String]:
@@ -125,13 +131,16 @@ func create_map_editor_panel(tab_id: StringName, project_path: String, map: TEdi
 	return panel
 
 
-## The Data module's tabs: the marts (`TMartsPanel`) and the species graphics (what the editor
+## The Data module's marts (`TMartsPanel`), the Trainers module (`TTrainersPanel`), and the
+## Creatures module: the species sheet (`TCreaturesPanel`) and the species graphics (what the editor
 ## changes, and the button that opens it over the project).
 func create_editor_panel(tab_id: StringName, project_path: String) -> Control:
 	if tab_id == MARTS_TAB:
 		return TMartsPanel.new(project_path)
 	if tab_id == TRAINERS_TAB:
 		return TTrainersPanel.new(project_path)
+	if tab_id == CREATURES_TAB:
+		return TCreaturesPanel.new(project_path)
 	if tab_id != SPECIES_ART_TAB:
 		return null
 	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_M)

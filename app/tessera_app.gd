@@ -23,8 +23,27 @@ var is_dark: bool = false
 var _stack: Array[TScreen] = []
 
 
+## F11 switches the app's window between windowed and fullscreen (it always opens windowed).
+func _input(event: InputEvent) -> void:
+	var key: InputEventKey = event as InputEventKey
+	if key != null and key.pressed and not key.echo and key.keycode == KEY_F11:
+		toggle_fullscreen()
+		get_viewport().set_input_as_handled()
+
+
+## Switches the window between windowed and fullscreen (desktop only).
+static func toggle_fullscreen() -> void:
+	if DisplayServer.get_name() == "headless" or not TSettings.has_window():
+		return
+	var full: bool = DisplayServer.window_get_mode() in [DisplayServer.WINDOW_MODE_FULLSCREEN, DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN]
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if full else DisplayServer.WINDOW_MODE_FULLSCREEN)
+
+
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
+	TSettings.controls_window = false
+	if DisplayServer.get_name() != "headless" and TSettings.has_window():
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index(&"Master"), TSettings.DEFAULT_MASTER_VOLUME)
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	TLocale.user_path = locale_path

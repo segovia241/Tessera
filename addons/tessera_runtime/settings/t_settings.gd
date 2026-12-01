@@ -128,6 +128,9 @@ class OptionSection:
 
 
 static var user_path: String = "user://tessera_settings.cfg"
+## Whether the display options (fullscreen, window size) change the window. The Tessera app turns
+## it off: its window is the editor's, and a game's options must not make it fullscreen.
+static var controls_window: bool = true
 
 static var _defaults: Dictionary[StringName, Variant] = {}
 static var _appliers: Dictionary[StringName, Callable] = {}
@@ -315,6 +318,7 @@ static func ensure_builtin() -> void:
 	define(LANGUAGE, TLocale.SYSTEM)
 	bind(LANGUAGE, TLocale.current, TLocale.set_locale)
 	_describe_builtin()
+	TWindowKeys.install()
 
 
 ## Whether the game runs in a window the player can resize or make fullscreen (desktop).
@@ -416,7 +420,7 @@ static func _apply(key: StringName) -> void:
 
 
 static func _apply_fullscreen(on: Variant) -> void:
-	if DisplayServer.get_name() == "headless" or OS.has_feature("mobile") or OS.has_feature("web"):
+	if not controls_window or DisplayServer.get_name() == "headless" or OS.has_feature("mobile") or OS.has_feature("web"):
 		return
 	var wanted: DisplayServer.WindowMode = DisplayServer.WINDOW_MODE_FULLSCREEN if bool(on) else DisplayServer.WINDOW_MODE_WINDOWED
 	if DisplayServer.window_get_mode() == wanted:
@@ -427,7 +431,7 @@ static func _apply_fullscreen(on: Variant) -> void:
 
 static func _apply_window_scale(factor: Variant) -> void:
 	var times: int = int(factor)
-	if times <= WINDOW_SCALE_AUTO or DisplayServer.get_name() == "headless" or not has_window():
+	if not controls_window or times <= WINDOW_SCALE_AUTO or DisplayServer.get_name() == "headless" or not has_window():
 		return
 	if DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_WINDOWED:
 		return

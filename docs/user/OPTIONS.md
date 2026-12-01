@@ -10,7 +10,7 @@ removing an option never means editing the screen.
 |---|---|---|
 | Sound | Master volume, Music, Sound effects, Ambience, Interface, Voices | One slider per kind of sound. Ambience is weather and map loops; Voices is cries. The master volume starts at 10 % |
 | Sound | Sound output | Stereo or mono |
-| Display | Fullscreen | Computers only |
+| Display | Fullscreen | Computers only (also F11) |
 | Display | Window size | Automatic, or 1, 2, 3... times the game's resolution. Computers only |
 | Display | Screen scale | Sharp pixels (whole-number scales) or fill the window |
 | Game | Text speed | Slow, mid, fast |

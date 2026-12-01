@@ -31,5 +31,25 @@ editor's Creatures module writes them.
   project's values first.
 - `BattleDex.forget()` forgets the files read (`TSpeciesOverrides.forget`).
 
-Tested by `tests/pokebw2/test_species_overrides.gd`: a changed Pikachu and a new species, in the Dex,
+## The editor's Creatures module
+
+A module of the editor's rail (`app/modules/pokebw2/module.gd`, `CREATURES_AREA`) with two tabs:
+Species (`TCreaturesPanel`) and the species graphics (moved there from Data).
+
+- Left, every species of Tessera's index (`TSpeciesArt.species_index`), searched by name or
+  number, with its menu icon; one the project changes is marked with a dot.
+- The sheet: a header (icon, number, name, whether the project changes it, Restore original), then
+  Types, Abilities (first, second, hidden), Base stats (bars, the total, Tessera's value beside a
+  changed stat), Training (catch rate, base experience, growth, EVs given) and Body and breeding
+  (gender or ratio, height, weight, egg groups).
+- Every change is written at once to the opened project's `data/species/<id>.json` by
+  `TSpeciesFiles`, which keeps only the changed fields; Restore original removes the battle fields
+  and the file when nothing is left. Tessera's own data (the addon's `.tres` and tables) is only
+  read, to show and compare; the editor never writes it.
+
+Not yet: moves (learnset), evolutions, new species, and the graphics, Pokédex and map pages inside
+the sheet.
+
+Tested by `tests/app/test_creatures_panel.gd` (written only in the project, only what changed,
+Tessera's species unchanged, Restore original) and `tests/pokebw2/test_species_overrides.gd`: a changed Pikachu and a new species, in the Dex,
 in the Pokémon made from them and in a simulated battle.

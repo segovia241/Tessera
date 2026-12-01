@@ -66,6 +66,12 @@ Everything in `GAME_SHELL.md` still holds (`define`, `value`, `set_value`, `rese
   button). `reset(key, save)` gained the `save` argument.
 - `has_window()` (desktop: not mobile, not web) hides fullscreen and window size elsewhere;
   `max_window_scale()` is the largest multiple that fits the screen the window is on (1..6).
+- `controls_window` (default true): whether fullscreen and window size change the window. The
+  Tessera app sets it false, so a game's saved options never make the editor fullscreen; the app
+  always opens windowed and F11 switches it between windowed and fullscreen
+  (`TesseraApp.toggle_fullscreen`).
+- F11 in a game on the desktop switches the Fullscreen option and saves it (`TWindowKeys`, a node
+  `ensure_builtin()` adds to the root once; it does nothing when `controls_window` is off).
 - `set_value(key, value, false)` applies without writing the file (a slider being dragged);
   `save_user()` writes it.
 
