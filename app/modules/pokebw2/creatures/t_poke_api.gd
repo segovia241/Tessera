@@ -47,6 +47,15 @@ func _init(host: Node) -> void:
 	_host = host
 
 
+## The answer of `path`: the kept one, else from the network (null and `error` set when it cannot be
+## had).
+func get_json(path: String) -> Variant:
+	var kept: Variant = from_cache(path)
+	if kept != null:
+		return kept
+	return await _download(path)
+
+
 ## The kept answer of `path`, or null.
 static func from_cache(path: String) -> Variant:
 	var file: String = _cache_file(path)

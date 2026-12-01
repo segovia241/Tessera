@@ -1,0 +1,2766 @@
+{
+	"_about": "What Tessera keeps from Pokemon Showdown's species over PokeAPI's data. See docs/dev/pokebw2/SPECIES_LAYER.md. 'names' is written by hand; 'overrides' and 'own' by tools/pokebw2/species/extract_showdown_layer.gd, and may be edited by hand after.",
+	"version": 1.0,
+	"names": {
+		"basculegion-female": "Basculegion-F",
+		"darmanitan-galar-standard": "Darmanitan-Galar",
+		"flabebe": "Flabébé",
+		"greninja-battle-bond": "Greninja-Bond",
+		"indeedee-female": "Indeedee-F",
+		"koraidon-gliding-build": "",
+		"koraidon-limited-build": "",
+		"koraidon-sprinting-build": "",
+		"koraidon-swimming-build": "",
+		"marowak-totem": "Marowak-Alola-Totem",
+		"maushold-family-of-four": "Maushold-Four",
+		"maushold-family-of-three": "Maushold",
+		"meowstic-female": "Meowstic-F",
+		"meowstic-female-mega": "Meowstic-F-Mega",
+		"meowstic-male-mega": "Meowstic-M-Mega",
+		"mimikyu-totem-busted": "Mimikyu-Busted-Totem",
+		"mimikyu-totem-disguised": "Mimikyu-Totem",
+		"minior-blue-meteor": "",
+		"minior-green-meteor": "",
+		"minior-indigo-meteor": "",
+		"minior-orange-meteor": "",
+		"minior-red": "Minior",
+		"minior-red-meteor": "Minior-Meteor",
+		"minior-violet-meteor": "",
+		"minior-yellow-meteor": "",
+		"miraidon-aquatic-mode": "",
+		"miraidon-drive-mode": "",
+		"miraidon-glide-mode": "",
+		"miraidon-low-power-mode": "",
+		"necrozma-dawn": "Necrozma-Dawn-Wings",
+		"necrozma-dusk": "Necrozma-Dusk-Mane",
+		"nidoran-f": "Nidoran-F",
+		"nidoran-m": "Nidoran-M",
+		"ogerpon-cornerstone-mask": "Ogerpon-Cornerstone",
+		"ogerpon-hearthflame-mask": "Ogerpon-Hearthflame",
+		"ogerpon-wellspring-mask": "Ogerpon-Wellspring",
+		"oinkologne-female": "Oinkologne-F",
+		"oricorio-pau": "Oricorio-Pa'u",
+		"pikachu-alola-cap": "Pikachu-Alola",
+		"pikachu-hoenn-cap": "Pikachu-Hoenn",
+		"pikachu-kalos-cap": "Pikachu-Kalos",
+		"pikachu-original-cap": "Pikachu-Original",
+		"pikachu-partner-cap": "Pikachu-Partner",
+		"pikachu-phd": "Pikachu-PhD",
+		"pikachu-sinnoh-cap": "Pikachu-Sinnoh",
+		"pikachu-unova-cap": "Pikachu-Unova",
+		"pikachu-world-cap": "Pikachu-World",
+		"raticate-totem-alola": "Raticate-Alola-Totem",
+		"rockruff-own-tempo": "Rockruff-Dusk",
+		"squawkabilly-blue-plumage": "Squawkabilly-Blue",
+		"squawkabilly-white-plumage": "Squawkabilly-White",
+		"squawkabilly-yellow-plumage": "Squawkabilly-Yellow",
+		"tauros-paldea-aqua-breed": "Tauros-Paldea-Aqua",
+		"tauros-paldea-blaze-breed": "Tauros-Paldea-Blaze",
+		"tauros-paldea-combat-breed": "Tauros-Paldea-Combat",
+		"toxtricity-amped-gmax": "Toxtricity-Gmax",
+		"urshifu-single-strike-gmax": "Urshifu-Gmax",
+		"zygarde-10": "Zygarde-10%",
+		"zygarde-10-power-construct": "",
+		"zygarde-50-power-construct": ""
+	},
+	"overrides": {
+		"absolmegaz": {
+			"color": "Black",
+			"gen": 9
+		},
+		"alcremie": {
+			"evoCondition": "spin while holding a Sweet",
+			"cosmeticFormes": [
+				"Alcremie-Ruby-Cream",
+				"Alcremie-Matcha-Cream",
+				"Alcremie-Mint-Cream",
+				"Alcremie-Lemon-Cream",
+				"Alcremie-Salted-Cream",
+				"Alcremie-Ruby-Swirl",
+				"Alcremie-Caramel-Swirl",
+				"Alcremie-Rainbow-Swirl"
+			],
+			"formeOrder": [
+				"Alcremie",
+				"Alcremie-Ruby-Cream",
+				"Alcremie-Matcha-Cream",
+				"Alcremie-Mint-Cream",
+				"Alcremie-Lemon-Cream",
+				"Alcremie-Salted-Cream",
+				"Alcremie-Ruby-Swirl",
+				"Alcremie-Caramel-Swirl",
+				"Alcremie-Rainbow-Swirl"
+			],
+			"baseForme": "Vanilla-Cream",
+			"canGigantamax": "G-Max Finale"
+		},
+		"alcremiegmax": {
+			"color": "Yellow"
+		},
+		"annihilape": {
+			"evoCondition": "Use Rage Fist 20 times and level-up"
+		},
+		"appletun": {
+			"canGigantamax": "G-Max Sweetness"
+		},
+		"araquanidtotem": {
+			"abilities": {
+				"0": "Water Bubble"
+			},
+			"tags": [
+				"True Past"
+			]
+		},
+		"arceus": {
+			"otherFormes": [
+				"Arceus-Bug",
+				"Arceus-Dark",
+				"Arceus-Dragon",
+				"Arceus-Electric",
+				"Arceus-Fairy",
+				"Arceus-Fighting",
+				"Arceus-Fire",
+				"Arceus-Flying",
+				"Arceus-Ghost",
+				"Arceus-Grass",
+				"Arceus-Ground",
+				"Arceus-Ice",
+				"Arceus-Poison",
+				"Arceus-Psychic",
+				"Arceus-Rock",
+				"Arceus-Steel",
+				"Arceus-Water"
+			],
+			"cosmeticFormes": null,
+			"formeOrder": [
+				"Arceus",
+				"Arceus-Fighting",
+				"Arceus-Flying",
+				"Arceus-Poison",
+				"Arceus-Ground",
+				"Arceus-Rock",
+				"Arceus-Bug",
+				"Arceus-Ghost",
+				"Arceus-Steel",
+				"Arceus-Fire",
+				"Arceus-Water",
+				"Arceus-Grass",
+				"Arceus-Electric",
+				"Arceus-Psychic",
+				"Arceus-Ice",
+				"Arceus-Dragon",
+				"Arceus-Dark",
+				"Arceus-Fairy"
+			],
+			"baseForme": "Normal"
+		},
+		"arceusbug": {
+			"requiredItem": null,
+			"requiredItems": [
+				"Insect Plate",
+				"Buginium Z"
+			]
+		},
+		"arceusdark": {
+			"requiredItem": null,
+			"requiredItems": [
+				"Dread Plate",
+				"Darkinium Z"
+			]
+		},
+		"arceusdragon": {
+			"requiredItem": null,
+			"requiredItems": [
+				"Draco Plate",
+				"Dragonium Z"
+			]
+		},
+		"arceuselectric": {
+			"requiredItem": null,
+			"requiredItems": [
+				"Zap Plate",
+				"Electrium Z"
+			]
+		},
+		"arceusfairy": {
+			"requiredItem": null,
+			"requiredItems": [
+				"Pixie Plate",
+				"Fairium Z"
+			],
+			"gen": 6
+		},
+		"arceusfighting": {
+			"requiredItem": null,
+			"requiredItems": [
+				"Fist Plate",
+				"Fightinium Z"
+			]
+		},
+		"arceusfire": {
+			"requiredItem": null,
+			"requiredItems": [
+				"Flame Plate",
+				"Firium Z"
+			]
+		},
+		"arceusflying": {
+			"requiredItem": null,
+			"requiredItems": [
+				"Sky Plate",
+				"Flyinium Z"
+			]
+		},
+		"arceusghost": {
+			"requiredItem": null,
+			"requiredItems": [
+				"Spooky Plate",
+				"Ghostium Z"
+			]
+		},
+		"arceusgrass": {
+			"requiredItem": null,
+			"requiredItems": [
+				"Meadow Plate",
+				"Grassium Z"
+			]
+		},
+		"arceusground": {
+			"requiredItem": null,
+			"requiredItems": [
+				"Earth Plate",
+				"Groundium Z"
+			]
+		},
+		"arceusice": {
+			"requiredItem": null,
+			"requiredItems": [
+				"Icicle Plate",
+				"Icium Z"
+			]
+		},
+		"arceuspoison": {
+			"requiredItem": null,
+			"requiredItems": [
+				"Toxic Plate",
+				"Poisonium Z"
+			]
+		},
+		"arceuspsychic": {
+			"requiredItem": null,
+			"requiredItems": [
+				"Mind Plate",
+				"Psychium Z"
+			]
+		},
+		"arceusrock": {
+			"requiredItem": null,
+			"requiredItems": [
+				"Stone Plate",
+				"Rockium Z"
+			]
+		},
+		"arceussteel": {
+			"requiredItem": null,
+			"requiredItems": [
+				"Iron Plate",
+				"Steelium Z"
+			]
+		},
+		"arceuswater": {
+			"requiredItem": null,
+			"requiredItems": [
+				"Splash Plate",
+				"Waterium Z"
+			]
+		},
+		"arctibax": {
+			"color": "Blue"
+		},
+		"articunogalar": {
+			"color": "Purple"
+		},
+		"audinomega": {
+			"color": "White"
+		},
+		"avalugghisui": {
+			"evoRegion": null
+		},
+		"azurill": {
+			"canHatch": true
+		},
+		"barbaraclemega": {
+			"gen": 9
+		},
+		"basculegion": {
+			"evoCondition": "Receive 294+ recoil without fainting",
+			"baseForme": "M",
+			"gender": "M"
+		},
+		"basculegionf": {
+			"changesFrom": null,
+			"evoCondition": "Receive 294+ recoil without fainting",
+			"gender": "F"
+		},
+		"basculinwhitestriped": {
+			"evos": [
+				"Basculegion",
+				"Basculegion-F"
+			],
+			"gen": 8
+		},
+		"baxcalibur": {
+			"color": "Blue"
+		},
+		"baxcaliburmega": {
+			"color": "Blue",
+			"eggGroups": [
+				"Dragon",
+				"Mineral"
+			]
+		},
+		"blacephalon": {
+			"tags": [
+				"Ultra Beast"
+			]
+		},
+		"blastoise": {
+			"canGigantamax": "G-Max Cannonade"
+		},
+		"bonsly": {
+			"canHatch": true
+		},
+		"brambleghast": {
+			"evoCondition": "Walk 1000 steps in Let's Go"
+		},
+		"braviaryhisui": {
+			"color": "White",
+			"evoRegion": null
+		},
+		"brutebonnet": {
+			"color": "White"
+		},
+		"budew": {
+			"canHatch": true
+		},
+		"burmy": {
+			"evos": [
+				"Wormadam",
+				"Wormadam-Sandy",
+				"Wormadam-Trash",
+				"Mothim"
+			],
+			"cosmeticFormes": [
+				"Burmy-Sandy",
+				"Burmy-Trash"
+			],
+			"formeOrder": [
+				"Burmy",
+				"Burmy-Sandy",
+				"Burmy-Trash"
+			],
+			"baseForme": "Plant"
+		},
+		"burmysandy": {
+			"color": "Brown"
+		},
+		"burmytrash": {
+			"color": "Red"
+		},
+		"butterfree": {
+			"canGigantamax": "G-Max Befuddle"
+		},
+		"buzzwole": {
+			"tags": [
+				"Ultra Beast"
+			]
+		},
+		"calyrex": {
+			"tags": [
+				"Restricted Legendary"
+			]
+		},
+		"calyrexice": {
+			"color": "White",
+			"changesFrom": "Calyrex"
+		},
+		"calyrexshadow": {
+			"color": "Black",
+			"changesFrom": "Calyrex"
+		},
+		"castformrainy": {
+			"color": "Blue"
+		},
+		"castformsnowy": {
+			"color": "White"
+		},
+		"castformsunny": {
+			"color": "Red"
+		},
+		"celesteela": {
+			"tags": [
+				"Ultra Beast"
+			]
+		},
+		"centiskorch": {
+			"canGigantamax": "G-Max Centiferno"
+		},
+		"ceruledge": {
+			"color": "Purple"
+		},
+		"chandeluremega": {
+			"gen": 9
+		},
+		"chansey": {
+			"canHatch": true
+		},
+		"charizard": {
+			"canGigantamax": "G-Max Wildfire"
+		},
+		"charizardmegax": {
+			"color": "Black"
+		},
+		"cherrim": {
+			"cosmeticFormes": null,
+			"formeOrder": [
+				"Cherrim",
+				"Cherrim-Sunshine"
+			],
+			"baseForme": "Overcast"
+		},
+		"cherrimsunshine": {
+			"color": "Pink"
+		},
+		"chesnaughtmega": {
+			"gen": 9
+		},
+		"chimecho": {
+			"canHatch": true
+		},
+		"chimechomega": {
+			"gen": 9
+		},
+		"chingling": {
+			"canHatch": true
+		},
+		"cinderace": {
+			"canGigantamax": "G-Max Fireball"
+		},
+		"clefablemega": {
+			"eggGroups": [
+				"Field"
+			],
+			"gen": 9
+		},
+		"cleffa": {
+			"canHatch": true
+		},
+		"coalossal": {
+			"canGigantamax": "G-Max Volcalith"
+		},
+		"copperajah": {
+			"canGigantamax": "G-Max Steelsurge"
+		},
+		"corsolagalar": {
+			"color": "White"
+		},
+		"corviknight": {
+			"canGigantamax": "G-Max Wind Rage"
+		},
+		"cosmoem": {
+			"tags": [
+				"Restricted Legendary"
+			]
+		},
+		"cosmog": {
+			"tags": [
+				"Restricted Legendary"
+			]
+		},
+		"crabominablemega": {
+			"gen": 9
+		},
+		"darkraimega": {
+			"abilities": {
+				"0": "Bad Dreams"
+			},
+			"tags": [
+				"Mythical"
+			],
+			"gen": 9
+		},
+		"darmanitangalar": {
+			"color": "White",
+			"changesFrom": null
+		},
+		"darmanitangalarzen": {
+			"abilities": {
+				"0": "Zen Mode"
+			},
+			"color": "White",
+			"battleOnly": "Darmanitan-Galar"
+		},
+		"darmanitanzen": {
+			"abilities": {
+				"0": "Zen Mode"
+			},
+			"color": "Blue"
+		},
+		"darumakagalar": {
+			"color": "White"
+		},
+		"decidueyehisui": {
+			"evoRegion": null
+		},
+		"deerling": {
+			"evos": [
+				"Sawsbuck"
+			],
+			"cosmeticFormes": [
+				"Deerling-Summer",
+				"Deerling-Autumn",
+				"Deerling-Winter"
+			],
+			"formeOrder": [
+				"Deerling",
+				"Deerling-Summer",
+				"Deerling-Autumn",
+				"Deerling-Winter"
+			],
+			"baseForme": "Spring"
+		},
+		"deerlingautumn": {
+			"color": "Red"
+		},
+		"deerlingsummer": {
+			"color": "Green"
+		},
+		"deerlingwinter": {
+			"color": "Brown"
+		},
+		"delphoxmega": {
+			"gen": 9
+		},
+		"dialga": {
+			"tags": [
+				"Restricted Legendary"
+			]
+		},
+		"dialgaorigin": {
+			"color": "Blue",
+			"gen": 8
+		},
+		"dragalgemega": {
+			"gen": 9
+		},
+		"dragonitemega": {
+			"gen": 9
+		},
+		"drampamega": {
+			"gen": 9
+		},
+		"drednaw": {
+			"canGigantamax": "G-Max Stonesurge"
+		},
+		"dunsparce": {
+			"evos": [
+				"Dudunsparce",
+				"Dudunsparce-Three-Segment"
+			]
+		},
+		"duraludon": {
+			"canGigantamax": "G-Max Depletion"
+		},
+		"eelektrossmega": {
+			"gen": 9
+		},
+		"eevee": {
+			"canGigantamax": "G-Max Cuddle"
+		},
+		"eeveestarter": {
+			"eggGroups": [
+				"Undiscovered"
+			]
+		},
+		"elekid": {
+			"canHatch": true
+		},
+		"emboarmega": {
+			"gen": 9
+		},
+		"espurr": {
+			"evos": [
+				"Meowstic",
+				"Meowstic-F"
+			]
+		},
+		"eternatus": {
+			"tags": [
+				"Restricted Legendary"
+			],
+			"cannotDynamax": true
+		},
+		"eternatuseternamax": {
+			"tags": [
+				"Past Unobtainable"
+			],
+			"cannotDynamax": true
+		},
+		"excadrillmega": {
+			"gen": 9
+		},
+		"falinksmega": {
+			"gen": 9
+		},
+		"feraligatrmega": {
+			"gen": 9
+		},
+		"flabebe": {
+			"evos": [
+				"Floette"
+			],
+			"cosmeticFormes": [
+				"Flabébé-Blue",
+				"Flabébé-Orange",
+				"Flabébé-White",
+				"Flabébé-Yellow"
+			],
+			"formeOrder": [
+				"Flabébé",
+				"Flabébé-Yellow",
+				"Flabébé-Orange",
+				"Flabébé-Blue",
+				"Flabébé-White"
+			],
+			"baseForme": "Red"
+		},
+		"flapple": {
+			"canGigantamax": "G-Max Tartness"
+		},
+		"floette": {
+			"evos": [
+				"Florges"
+			],
+			"prevo": "Flabébé",
+			"cosmeticFormes": [
+				"Floette-Blue",
+				"Floette-Orange",
+				"Floette-White",
+				"Floette-Yellow"
+			],
+			"formeOrder": [
+				"Floette",
+				"Floette-Yellow",
+				"Floette-Orange",
+				"Floette-Blue",
+				"Floette-White",
+				"Floette-Eternal",
+				"Floette-Mega"
+			],
+			"baseForme": "Red"
+		},
+		"floetteeternal": {
+			"eggGroups": [
+				"Undiscovered"
+			]
+		},
+		"floettemega": {
+			"eggGroups": [
+				"Undiscovered"
+			],
+			"battleOnly": "Floette-Eternal",
+			"gen": 9
+		},
+		"florges": {
+			"prevo": "Floette",
+			"cosmeticFormes": [
+				"Florges-Blue",
+				"Florges-Orange",
+				"Florges-White",
+				"Florges-Yellow"
+			],
+			"formeOrder": [
+				"Florges",
+				"Florges-Yellow",
+				"Florges-Orange",
+				"Florges-Blue",
+				"Florges-White"
+			],
+			"baseForme": "Red"
+		},
+		"frillish": {
+			"baseForme": null,
+			"cosmeticFormes": null,
+			"formeOrder": null
+		},
+		"froslass": {
+			"evoCondition": null
+		},
+		"froslassmega": {
+			"gen": 9
+		},
+		"furfrou": {
+			"cosmeticFormes": [
+				"Furfrou-Dandy",
+				"Furfrou-Debutante",
+				"Furfrou-Diamond",
+				"Furfrou-Heart",
+				"Furfrou-Kabuki",
+				"Furfrou-La Reine",
+				"Furfrou-Matron",
+				"Furfrou-Pharaoh",
+				"Furfrou-Star"
+			],
+			"formeOrder": [
+				"Furfrou",
+				"Furfrou-Heart",
+				"Furfrou-Star",
+				"Furfrou-Diamond",
+				"Furfrou-Debutante",
+				"Furfrou-Matron",
+				"Furfrou-Dandy",
+				"Furfrou-La Reine",
+				"Furfrou-Kabuki",
+				"Furfrou-Pharaoh"
+			],
+			"baseForme": "Natural"
+		},
+		"gallade": {
+			"evoCondition": null
+		},
+		"gallademega": {
+			"eggGroups": [
+				"Amorphous"
+			]
+		},
+		"garbodor": {
+			"canGigantamax": "G-Max Malodor"
+		},
+		"garchompmegaz": {
+			"gen": 9
+		},
+		"gardevoirmega": {
+			"eggGroups": [
+				"Amorphous"
+			]
+		},
+		"gastrodon": {
+			"prevo": "Shellos",
+			"cosmeticFormes": [
+				"Gastrodon-East"
+			],
+			"formeOrder": [
+				"Gastrodon",
+				"Gastrodon-East"
+			],
+			"baseForme": "West"
+		},
+		"gastrodoneast": {
+			"color": "Blue"
+		},
+		"gengar": {
+			"canGigantamax": "G-Max Terror"
+		},
+		"geodudealola": {
+			"color": "Gray"
+		},
+		"gholdengo": {
+			"evoCondition": "Level up with 999 Coins in the bag"
+		},
+		"gimmighoul": {
+			"color": "Red",
+			"cosmeticFormes": null,
+			"formeOrder": [
+				"Gimmighoul",
+				"Gimmighoul-Roaming"
+			],
+			"baseForme": "Chest"
+		},
+		"gimmighoulroaming": {
+			"color": "Gray",
+			"evos": [
+				"Gholdengo"
+			]
+		},
+		"giratina": {
+			"tags": [
+				"Restricted Legendary"
+			]
+		},
+		"giratinaorigin": {
+			"requiredItems": null,
+			"requiredItem": "Griseous Core"
+		},
+		"golemalola": {
+			"color": "Gray"
+		},
+		"golisopodmega": {
+			"gen": 9
+		},
+		"golurkmega": {
+			"gen": 9
+		},
+		"gougingfire": {
+			"tags": null
+		},
+		"gourgeist": {
+			"prevo": "Pumpkaboo"
+		},
+		"graveleralola": {
+			"color": "Gray"
+		},
+		"greninja": {
+			"abilities": {
+				"0": "Torrent",
+				"H": "Protean",
+				"S": "Battle Bond"
+			}
+		},
+		"greninjaash": {
+			"genderRatio": null,
+			"eggGroups": [
+				"Undiscovered"
+			],
+			"battleOnly": "Greninja-Bond",
+			"gender": "M",
+			"gen": 7
+		},
+		"greninjabond": {
+			"genderRatio": null,
+			"eggGroups": [
+				"Undiscovered"
+			],
+			"gender": "M",
+			"gen": 7
+		},
+		"greninjamega": {
+			"gen": 9
+		},
+		"grimeralola": {
+			"color": "Green"
+		},
+		"grimmsnarl": {
+			"canGigantamax": "G-Max Snooze"
+		},
+		"groudon": {
+			"tags": [
+				"Restricted Legendary"
+			]
+		},
+		"gumshoostotem": {
+			"abilities": {
+				"0": "Adaptability"
+			},
+			"tags": [
+				"True Past"
+			]
+		},
+		"guzzlord": {
+			"tags": [
+				"Ultra Beast"
+			]
+		},
+		"happiny": {
+			"canHatch": true
+		},
+		"hatterene": {
+			"canGigantamax": "G-Max Smite"
+		},
+		"hawluchamega": {
+			"gen": 9
+		},
+		"heatranmega": {
+			"abilities": {
+				"0": "Flash Fire",
+				"H": "Flame Body"
+			},
+			"tags": [
+				"Sub-Legendary"
+			],
+			"gen": 9
+		},
+		"hitmontop": {
+			"evoCondition": "with an Atk stat equal to its Def stat"
+		},
+		"hooh": {
+			"tags": [
+				"Restricted Legendary"
+			]
+		},
+		"hoopa": {
+			"baseForme": "Confined"
+		},
+		"hoopaunbound": {
+			"changesFrom": "Hoopa"
+		},
+		"igglybuff": {
+			"canHatch": true
+		},
+		"indeedee": {
+			"baseForme": "M",
+			"gender": "M",
+			"mother": "indeedeef"
+		},
+		"indeedeef": {
+			"gender": "F"
+		},
+		"inteleon": {
+			"canGigantamax": "G-Max Hydrosnipe"
+		},
+		"ironboulder": {
+			"tags": null
+		},
+		"ironcrown": {
+			"tags": null
+		},
+		"ironmoth": {
+			"color": "White"
+		},
+		"jellicent": {
+			"baseForme": null,
+			"cosmeticFormes": null,
+			"formeOrder": null
+		},
+		"kartana": {
+			"tags": [
+				"Ultra Beast"
+			]
+		},
+		"keldeoresolute": {
+			"battleOnly": null,
+			"changesFrom": "Keldeo"
+		},
+		"kingambit": {
+			"evoCondition": "Defeat 3 Bisharp leading Pawniard and level-up"
+		},
+		"kingler": {
+			"canGigantamax": "G-Max Foam Burst"
+		},
+		"kleavor": {
+			"evoCondition": "in Legends: Arceus or Legends: Z-A"
+		},
+		"kommoototem": {
+			"abilities": {
+				"0": "Overcoat"
+			},
+			"tags": [
+				"True Past"
+			]
+		},
+		"koraidon": {
+			"tags": [
+				"Restricted Legendary"
+			],
+			"cosmeticFormes": null,
+			"formeOrder": null
+		},
+		"kubfu": {
+			"evos": [
+				"Urshifu",
+				"Urshifu-Rapid-Strike"
+			]
+		},
+		"kyogre": {
+			"tags": [
+				"Restricted Legendary"
+			]
+		},
+		"kyurem": {
+			"tags": [
+				"Restricted Legendary"
+			],
+			"formeOrder": [
+				"Kyurem",
+				"Kyurem-White",
+				"Kyurem-Black"
+			]
+		},
+		"lapras": {
+			"canGigantamax": "G-Max Resonance"
+		},
+		"latiasmega": {
+			"color": "Purple"
+		},
+		"latiosmega": {
+			"color": "Purple"
+		},
+		"lechonk": {
+			"evos": [
+				"Oinkologne",
+				"Oinkologne-F"
+			]
+		},
+		"lilliganthisui": {
+			"evoRegion": null
+		},
+		"lucariomegaz": {
+			"color": "Gray",
+			"gen": 9
+		},
+		"lugia": {
+			"tags": [
+				"Restricted Legendary"
+			]
+		},
+		"lunala": {
+			"tags": [
+				"Restricted Legendary"
+			]
+		},
+		"lurantistotem": {
+			"abilities": {
+				"0": "Leaf Guard"
+			},
+			"tags": [
+				"True Past"
+			]
+		},
+		"lycanrocdusk": {
+			"evoCondition": "from a special Rockruff during the evening"
+		},
+		"lycanrocmidnight": {
+			"color": "Red"
+		},
+		"machamp": {
+			"canGigantamax": "G-Max Chi Strike"
+		},
+		"magby": {
+			"canHatch": true
+		},
+		"magearnamega": {
+			"abilities": {
+				"0": "Soul-Heart"
+			},
+			"gen": 9
+		},
+		"magearnaoriginal": {
+			"color": "Red"
+		},
+		"magearnaoriginalmega": {
+			"abilities": {
+				"0": "Soul-Heart"
+			},
+			"color": "Red",
+			"battleOnly": "Magearna-Original",
+			"gen": 9
+		},
+		"malamarmega": {
+			"gen": 9
+		},
+		"mantine": {
+			"evoType": "levelExtra",
+			"evoCondition": "with a Remoraid in party",
+			"canHatch": true
+		},
+		"mantyke": {
+			"canHatch": true
+		},
+		"marill": {
+			"canHatch": true
+		},
+		"marowakalola": {
+			"color": "Purple"
+		},
+		"marowakalolatotem": {
+			"abilities": {
+				"0": "Rock Head"
+			},
+			"color": "Purple"
+		},
+		"maushold": {
+			"baseForme": "Three"
+		},
+		"meganiummega": {
+			"gen": 9
+		},
+		"melmetal": {
+			"prevo": null,
+			"evoType": null,
+			"evoCondition": null,
+			"canGigantamax": "G-Max Meltdown"
+		},
+		"meltan": {
+			"evos": null
+		},
+		"meowstic": {
+			"evoCondition": null,
+			"baseForme": "M",
+			"gender": "M"
+		},
+		"meowsticf": {
+			"color": "White",
+			"evoCondition": null,
+			"gender": "F"
+		},
+		"meowsticfmega": {
+			"color": "White",
+			"gender": "F",
+			"battleOnly": "Meowstic-F",
+			"gen": 9
+		},
+		"meowsticmmega": {
+			"gender": "M",
+			"battleOnly": "Meowstic",
+			"gen": 9
+		},
+		"meowth": {
+			"canGigantamax": "G-Max Gold Rush"
+		},
+		"meowthalola": {
+			"color": "Blue"
+		},
+		"meowthgalar": {
+			"color": "Brown"
+		},
+		"mewtwo": {
+			"tags": [
+				"Restricted Legendary"
+			]
+		},
+		"milcery": {
+			"evos": [
+				"Alcremie"
+			]
+		},
+		"mimejr": {
+			"canHatch": true
+		},
+		"mimikyubustedtotem": {
+			"battleOnly": "Mimikyu-Totem"
+		},
+		"mimikyutotem": {
+			"tags": [
+				"True Past"
+			]
+		},
+		"minior": {
+			"color": "Red",
+			"otherFormes": [
+				"Minior-Meteor"
+			],
+			"formeOrder": [
+				"Minior-Meteor",
+				"Minior-Meteor",
+				"Minior-Meteor",
+				"Minior-Meteor",
+				"Minior-Meteor",
+				"Minior-Meteor",
+				"Minior-Meteor",
+				"Minior",
+				"Minior-Orange",
+				"Minior-Yellow",
+				"Minior-Green",
+				"Minior-Blue",
+				"Minior-Indigo",
+				"Minior-Violet"
+			],
+			"baseForme": "Red",
+			"cosmeticFormes": [
+				"Minior-Orange",
+				"Minior-Yellow",
+				"Minior-Green",
+				"Minior-Blue",
+				"Minior-Indigo",
+				"Minior-Violet"
+			]
+		},
+		"miniorblue": {
+			"num": null,
+			"types": null,
+			"gender": null,
+			"abilities": null,
+			"color": "Blue",
+			"eggGroups": null,
+			"requiredAbility": null,
+			"battleOnly": null,
+			"isCosmeticForme": true
+		},
+		"miniorgreen": {
+			"num": null,
+			"types": null,
+			"gender": null,
+			"abilities": null,
+			"color": "Green",
+			"eggGroups": null,
+			"requiredAbility": null,
+			"battleOnly": null,
+			"isCosmeticForme": true
+		},
+		"miniorindigo": {
+			"num": null,
+			"types": null,
+			"gender": null,
+			"abilities": null,
+			"color": "Blue",
+			"eggGroups": null,
+			"requiredAbility": null,
+			"battleOnly": null,
+			"isCosmeticForme": true
+		},
+		"miniororange": {
+			"num": null,
+			"types": null,
+			"gender": null,
+			"abilities": null,
+			"color": "Red",
+			"eggGroups": null,
+			"requiredAbility": null,
+			"battleOnly": null,
+			"isCosmeticForme": true
+		},
+		"miniorviolet": {
+			"num": null,
+			"types": null,
+			"gender": null,
+			"abilities": null,
+			"color": "Purple",
+			"eggGroups": null,
+			"requiredAbility": null,
+			"battleOnly": null,
+			"isCosmeticForme": true
+		},
+		"minioryellow": {
+			"num": null,
+			"types": null,
+			"gender": null,
+			"abilities": null,
+			"color": "Yellow",
+			"eggGroups": null,
+			"requiredAbility": null,
+			"battleOnly": null,
+			"isCosmeticForme": true
+		},
+		"miraidon": {
+			"color": "Purple",
+			"tags": [
+				"Restricted Legendary"
+			],
+			"cosmeticFormes": null,
+			"formeOrder": null
+		},
+		"moltresgalar": {
+			"color": "Red"
+		},
+		"morpekohangry": {
+			"color": "Purple"
+		},
+		"mothim": {
+			"evoCondition": null,
+			"cosmeticFormes": null,
+			"formeOrder": null
+		},
+		"mrmime": {
+			"canHatch": true
+		},
+		"mrmimegalar": {
+			"color": "White",
+			"canHatch": true
+		},
+		"mukalola": {
+			"color": "Green"
+		},
+		"munchlax": {
+			"canHatch": true
+		},
+		"naganadel": {
+			"tags": [
+				"Ultra Beast"
+			]
+		},
+		"necrozma": {
+			"tags": [
+				"Restricted Legendary"
+			]
+		},
+		"necrozmadawnwings": {
+			"color": "Blue",
+			"changesFrom": "Necrozma"
+		},
+		"necrozmaduskmane": {
+			"color": "Yellow",
+			"changesFrom": "Necrozma"
+		},
+		"necrozmaultra": {
+			"color": "Yellow",
+			"battleOnly": [
+				"Necrozma-Dawn-Wings",
+				"Necrozma-Dusk-Mane"
+			]
+		},
+		"nidoranm": {
+			"mother": "nidoranf"
+		},
+		"nihilego": {
+			"tags": [
+				"Ultra Beast"
+			]
+		},
+		"ninetalesalola": {
+			"color": "Blue"
+		},
+		"ogerpon": {
+			"otherFormes": [
+				"Ogerpon-Wellspring",
+				"Ogerpon-Hearthflame",
+				"Ogerpon-Cornerstone",
+				"Ogerpon-Teal-Tera",
+				"Ogerpon-Wellspring-Tera",
+				"Ogerpon-Hearthflame-Tera",
+				"Ogerpon-Cornerstone-Tera"
+			],
+			"formeOrder": [
+				"Ogerpon",
+				"Ogerpon-Wellspring",
+				"Ogerpon-Hearthflame",
+				"Ogerpon-Cornerstone",
+				"Ogerpon-Teal-Tera",
+				"Ogerpon-Wellspring-Tera",
+				"Ogerpon-Hearthflame-Tera",
+				"Ogerpon-Cornerstone-Tera"
+			],
+			"baseForme": "Teal",
+			"requiredTeraType": "Grass"
+		},
+		"ogerponcornerstone": {
+			"color": "Gray",
+			"requiredTeraType": "Rock"
+		},
+		"ogerponhearthflame": {
+			"color": "Red",
+			"requiredTeraType": "Fire"
+		},
+		"ogerponwellspring": {
+			"color": "Blue",
+			"requiredTeraType": "Water"
+		},
+		"oinkologne": {
+			"evoCondition": null,
+			"baseForme": "M"
+		},
+		"oinkolognef": {
+			"gender": "F",
+			"color": "Brown",
+			"evoCondition": null
+		},
+		"orbeetle": {
+			"canGigantamax": "G-Max Gravitas"
+		},
+		"oricoriopau": {
+			"color": "Pink",
+			"changesFrom": "Oricorio"
+		},
+		"oricoriopompom": {
+			"color": "Yellow",
+			"changesFrom": "Oricorio"
+		},
+		"oricoriosensu": {
+			"color": "Purple",
+			"changesFrom": "Oricorio"
+		},
+		"overqwil": {
+			"evoType": "other",
+			"evoMove": null,
+			"evoCondition": "Use Strong style Barb Barrage 20 times"
+		},
+		"palkia": {
+			"tags": [
+				"Restricted Legendary"
+			]
+		},
+		"palkiaorigin": {
+			"gen": 8
+		},
+		"pangoro": {
+			"evoCondition": "with a Dark-type in the party"
+		},
+		"persianalola": {
+			"color": "Blue"
+		},
+		"pheromosa": {
+			"tags": [
+				"Ultra Beast"
+			]
+		},
+		"pichu": {
+			"cosmeticFormes": null,
+			"formeOrder": [
+				"Pichu",
+				"Pichu-Spiky-eared"
+			],
+			"canHatch": true,
+			"otherFormes": [
+				"Pichu-Spiky-eared"
+			]
+		},
+		"pichuspikyeared": {
+			"name": "Pichu-Spiky-eared",
+			"forme": "Spiky-eared",
+			"isCosmeticForme": null,
+			"num": 172,
+			"types": [
+				"Electric"
+			],
+			"baseStats": {
+				"hp": 20,
+				"atk": 40,
+				"def": 15,
+				"spa": 35,
+				"spd": 35,
+				"spe": 60
+			},
+			"abilities": {
+				"0": "Static"
+			},
+			"heightm": 0.3,
+			"weightkg": 2.0,
+			"color": "Yellow",
+			"tags": [
+				"True Past"
+			],
+			"eggGroups": [
+				"Undiscovered"
+			],
+			"gen": 4
+		},
+		"pikachu": {
+			"otherFormes": [
+				"Pikachu-Cosplay",
+				"Pikachu-Rock-Star",
+				"Pikachu-Belle",
+				"Pikachu-Pop-Star",
+				"Pikachu-PhD",
+				"Pikachu-Libre",
+				"Pikachu-Original",
+				"Pikachu-Hoenn",
+				"Pikachu-Sinnoh",
+				"Pikachu-Unova",
+				"Pikachu-Kalos",
+				"Pikachu-Alola",
+				"Pikachu-Partner",
+				"Pikachu-Starter",
+				"Pikachu-World"
+			],
+			"formeOrder": [
+				"Pikachu",
+				"Pikachu-Original",
+				"Pikachu-Hoenn",
+				"Pikachu-Sinnoh",
+				"Pikachu-Unova",
+				"Pikachu-Kalos",
+				"Pikachu-Alola",
+				"Pikachu-Partner",
+				"Pikachu-Starter",
+				"Pikachu-World",
+				"Pikachu-Rock-Star",
+				"Pikachu-Belle",
+				"Pikachu-Pop-Star",
+				"Pikachu-PhD",
+				"Pikachu-Libre",
+				"Pikachu-Cosplay"
+			],
+			"canGigantamax": "G-Max Volt Crash"
+		},
+		"pikachualola": {
+			"eggGroups": [
+				"Undiscovered"
+			],
+			"gender": "M",
+			"gen": 7
+		},
+		"pikachubelle": {
+			"abilities": {
+				"0": "Lightning Rod"
+			},
+			"eggGroups": [
+				"Undiscovered"
+			],
+			"gender": "F",
+			"tags": [
+				"True Past"
+			],
+			"changesFrom": "Pikachu-Cosplay",
+			"gen": 6
+		},
+		"pikachucosplay": {
+			"abilities": {
+				"0": "Lightning Rod"
+			},
+			"eggGroups": [
+				"Undiscovered"
+			],
+			"gender": "F",
+			"tags": [
+				"True Past"
+			],
+			"gen": 6
+		},
+		"pikachuhoenn": {
+			"eggGroups": [
+				"Undiscovered"
+			],
+			"gender": "M",
+			"gen": 7
+		},
+		"pikachukalos": {
+			"eggGroups": [
+				"Undiscovered"
+			],
+			"gender": "M",
+			"gen": 7
+		},
+		"pikachulibre": {
+			"abilities": {
+				"0": "Lightning Rod"
+			},
+			"eggGroups": [
+				"Undiscovered"
+			],
+			"gender": "F",
+			"tags": [
+				"True Past"
+			],
+			"changesFrom": "Pikachu-Cosplay",
+			"gen": 6
+		},
+		"pikachuoriginal": {
+			"eggGroups": [
+				"Undiscovered"
+			],
+			"gender": "M",
+			"gen": 7
+		},
+		"pikachupartner": {
+			"eggGroups": [
+				"Undiscovered"
+			],
+			"gender": "M",
+			"gen": 7
+		},
+		"pikachuphd": {
+			"abilities": {
+				"0": "Lightning Rod"
+			},
+			"eggGroups": [
+				"Undiscovered"
+			],
+			"gender": "F",
+			"tags": [
+				"True Past"
+			],
+			"changesFrom": "Pikachu-Cosplay",
+			"gen": 6
+		},
+		"pikachupopstar": {
+			"abilities": {
+				"0": "Lightning Rod"
+			},
+			"eggGroups": [
+				"Undiscovered"
+			],
+			"gender": "F",
+			"tags": [
+				"True Past"
+			],
+			"changesFrom": "Pikachu-Cosplay",
+			"gen": 6
+		},
+		"pikachurockstar": {
+			"abilities": {
+				"0": "Lightning Rod"
+			},
+			"eggGroups": [
+				"Undiscovered"
+			],
+			"gender": "F",
+			"tags": [
+				"True Past"
+			],
+			"changesFrom": "Pikachu-Cosplay",
+			"gen": 6
+		},
+		"pikachusinnoh": {
+			"eggGroups": [
+				"Undiscovered"
+			],
+			"gender": "M",
+			"gen": 7
+		},
+		"pikachustarter": {
+			"eggGroups": [
+				"Undiscovered"
+			]
+		},
+		"pikachuunova": {
+			"eggGroups": [
+				"Undiscovered"
+			],
+			"gender": "M",
+			"gen": 7
+		},
+		"pikachuworld": {
+			"eggGroups": [
+				"Undiscovered"
+			],
+			"gender": "M",
+			"gen": 8
+		},
+		"poipole": {
+			"tags": [
+				"Ultra Beast"
+			]
+		},
+		"poltchageist": {
+			"evos": [
+				"Sinistcha"
+			],
+			"cosmeticFormes": null,
+			"formeOrder": [
+				"Poltchageist",
+				"Poltchageist-Artisan"
+			],
+			"baseForme": "Counterfeit",
+			"otherFormes": [
+				"Poltchageist-Artisan"
+			]
+		},
+		"poltchageistartisan": {
+			"isCosmeticForme": null,
+			"num": 1012,
+			"types": [
+				"Grass",
+				"Ghost"
+			],
+			"gender": "N",
+			"baseStats": {
+				"hp": 40,
+				"atk": 45,
+				"def": 45,
+				"spa": 74,
+				"spd": 54,
+				"spe": 50
+			},
+			"abilities": {
+				"0": "Hospitality",
+				"H": "Heatproof"
+			},
+			"heightm": 0.1,
+			"weightkg": 1.1,
+			"color": "Green",
+			"evos": [
+				"Sinistcha-Masterpiece"
+			],
+			"eggGroups": [
+				"Undiscovered"
+			]
+		},
+		"polteageist": {
+			"prevo": "Sinistea",
+			"cosmeticFormes": null,
+			"formeOrder": [
+				"Polteageist",
+				"Polteageist-Antique"
+			],
+			"baseForme": "Phony",
+			"otherFormes": [
+				"Polteageist-Antique"
+			]
+		},
+		"polteageistantique": {
+			"isCosmeticForme": null,
+			"num": 855,
+			"types": [
+				"Ghost"
+			],
+			"gender": "N",
+			"baseStats": {
+				"hp": 60,
+				"atk": 65,
+				"def": 65,
+				"spa": 134,
+				"spd": 114,
+				"spe": 70
+			},
+			"abilities": {
+				"0": "Weak Armor",
+				"H": "Cursed Body"
+			},
+			"heightm": 0.2,
+			"weightkg": 0.4,
+			"color": "Purple",
+			"prevo": "Sinistea-Antique",
+			"evoType": "useItem",
+			"evoItem": "Chipped Pot",
+			"eggGroups": [
+				"Undiscovered"
+			]
+		},
+		"ponytagalar": {
+			"color": "White"
+		},
+		"probopass": {
+			"evoType": "levelExtra",
+			"evoItem": null,
+			"evoCondition": "near a special magnetic field"
+		},
+		"pumpkaboo": {
+			"evos": [
+				"Gourgeist"
+			]
+		},
+		"pyroar": {
+			"baseForme": null,
+			"cosmeticFormes": null,
+			"formeOrder": [
+				"Pyroar",
+				"Pyroar-Mega"
+			]
+		},
+		"pyroarmega": {
+			"gen": 9
+		},
+		"quaxly": {
+			"color": "Blue"
+		},
+		"qwilfishhisui": {
+			"color": "Black"
+		},
+		"ragingbolt": {
+			"tags": null
+		},
+		"raichualola": {
+			"color": "Brown"
+		},
+		"raichumegax": {
+			"gen": 9
+		},
+		"raichumegay": {
+			"gen": 9
+		},
+		"rapidashgalar": {
+			"color": "White"
+		},
+		"raticatealola": {
+			"color": "Black"
+		},
+		"raticatealolatotem": {
+			"abilities": {
+				"0": "Thick Fat"
+			},
+			"color": "Black"
+		},
+		"rattataalola": {
+			"color": "Black"
+		},
+		"rayquaza": {
+			"tags": [
+				"Restricted Legendary"
+			]
+		},
+		"rayquazamega": {
+			"changesFrom": null,
+			"requiredMove": "Dragon Ascent"
+		},
+		"reshiram": {
+			"tags": [
+				"Restricted Legendary"
+			]
+		},
+		"ribombeetotem": {
+			"abilities": {
+				"0": "Sweet Veil"
+			},
+			"tags": [
+				"True Past"
+			]
+		},
+		"rillaboom": {
+			"canGigantamax": "G-Max Drum Solo"
+		},
+		"riolu": {
+			"canHatch": true
+		},
+		"roaringmoon": {
+			"color": "Blue"
+		},
+		"rockruff": {
+			"abilities": {
+				"0": "Keen Eye",
+				"1": "Vital Spirit",
+				"H": "Steadfast",
+				"S": "Own Tempo"
+			},
+			"evos": [
+				"Lycanroc",
+				"Lycanroc-Midnight"
+			],
+			"baseForme": "Midday"
+		},
+		"roselia": {
+			"canHatch": true
+		},
+		"runerigus": {
+			"evoCondition": "Have 49+ HP lost and walk under stone sculpture in Dusty Bowl"
+		},
+		"salazzle": {
+			"evoCondition": null
+		},
+		"salazzletotem": {
+			"abilities": {
+				"0": "Corrosion"
+			},
+			"tags": [
+				"True Past"
+			]
+		},
+		"samurotthisui": {
+			"evoRegion": null
+		},
+		"sandaconda": {
+			"canGigantamax": "G-Max Sandblast"
+		},
+		"sandshrewalola": {
+			"color": "White"
+		},
+		"sandslashalola": {
+			"color": "Blue"
+		},
+		"sawsbuck": {
+			"prevo": "Deerling",
+			"cosmeticFormes": [
+				"Sawsbuck-Summer",
+				"Sawsbuck-Autumn",
+				"Sawsbuck-Winter"
+			],
+			"formeOrder": [
+				"Sawsbuck",
+				"Sawsbuck-Summer",
+				"Sawsbuck-Autumn",
+				"Sawsbuck-Winter"
+			],
+			"baseForme": "Spring"
+		},
+		"scatterbug": {
+			"evos": [
+				"Spewpa"
+			],
+			"cosmeticFormes": null,
+			"formeOrder": null
+		},
+		"scolipedemega": {
+			"gen": 9
+		},
+		"scraftymega": {
+			"gen": 9
+		},
+		"shedinja": {
+			"evoType": null,
+			"evoCondition": null,
+			"evoLevel": 20
+		},
+		"shellos": {
+			"evos": [
+				"Gastrodon"
+			],
+			"cosmeticFormes": [
+				"Shellos-East"
+			],
+			"formeOrder": [
+				"Shellos",
+				"Shellos-East"
+			],
+			"baseForme": "West"
+		},
+		"shelloseast": {
+			"color": "Blue"
+		},
+		"silvally": {
+			"otherFormes": [
+				"Silvally-Bug",
+				"Silvally-Dark",
+				"Silvally-Dragon",
+				"Silvally-Electric",
+				"Silvally-Fairy",
+				"Silvally-Fighting",
+				"Silvally-Fire",
+				"Silvally-Flying",
+				"Silvally-Ghost",
+				"Silvally-Grass",
+				"Silvally-Ground",
+				"Silvally-Ice",
+				"Silvally-Poison",
+				"Silvally-Psychic",
+				"Silvally-Rock",
+				"Silvally-Steel",
+				"Silvally-Water"
+			],
+			"cosmeticFormes": null,
+			"formeOrder": [
+				"Silvally",
+				"Silvally-Fighting",
+				"Silvally-Flying",
+				"Silvally-Poison",
+				"Silvally-Ground",
+				"Silvally-Rock",
+				"Silvally-Bug",
+				"Silvally-Ghost",
+				"Silvally-Steel",
+				"Silvally-Fire",
+				"Silvally-Water",
+				"Silvally-Grass",
+				"Silvally-Electric",
+				"Silvally-Psychic",
+				"Silvally-Ice",
+				"Silvally-Dragon",
+				"Silvally-Dark",
+				"Silvally-Fairy"
+			],
+			"baseForme": "Normal"
+		},
+		"sinistcha": {
+			"prevo": "Poltchageist",
+			"cosmeticFormes": null,
+			"formeOrder": [
+				"Sinistcha",
+				"Sinistcha-Masterpiece"
+			],
+			"baseForme": "Unremarkable",
+			"otherFormes": [
+				"Sinistcha-Masterpiece"
+			]
+		},
+		"sinistchamasterpiece": {
+			"isCosmeticForme": null,
+			"num": 1013,
+			"types": [
+				"Grass",
+				"Ghost"
+			],
+			"gender": "N",
+			"baseStats": {
+				"hp": 71,
+				"atk": 60,
+				"def": 106,
+				"spa": 121,
+				"spd": 80,
+				"spe": 70
+			},
+			"abilities": {
+				"0": "Hospitality",
+				"H": "Heatproof"
+			},
+			"heightm": 0.2,
+			"weightkg": 2.2,
+			"color": "Green",
+			"prevo": "Poltchageist-Artisan",
+			"evoType": "useItem",
+			"evoItem": "Masterpiece Teacup",
+			"eggGroups": [
+				"Undiscovered"
+			]
+		},
+		"sinistea": {
+			"evos": [
+				"Polteageist"
+			],
+			"cosmeticFormes": null,
+			"formeOrder": [
+				"Sinistea",
+				"Sinistea-Antique"
+			],
+			"baseForme": "Phony",
+			"otherFormes": [
+				"Sinistea-Antique"
+			]
+		},
+		"sinisteaantique": {
+			"isCosmeticForme": null,
+			"num": 854,
+			"types": [
+				"Ghost"
+			],
+			"gender": "N",
+			"baseStats": {
+				"hp": 40,
+				"atk": 45,
+				"def": 45,
+				"spa": 74,
+				"spd": 54,
+				"spe": 50
+			},
+			"abilities": {
+				"0": "Weak Armor",
+				"H": "Cursed Body"
+			},
+			"heightm": 0.1,
+			"weightkg": 0.2,
+			"color": "Purple",
+			"evos": [
+				"Polteageist-Antique"
+			],
+			"eggGroups": [
+				"Undiscovered"
+			]
+		},
+		"sirfetchd": {
+			"evoCondition": "Land 3 critical hits in 1 battle"
+		},
+		"skarmorymega": {
+			"gen": 9
+		},
+		"sliggoohisui": {
+			"evoRegion": null
+		},
+		"slitherwing": {
+			"color": "White"
+		},
+		"slowbrogalar": {
+			"changesFrom": null
+		},
+		"smoochum": {
+			"canHatch": true
+		},
+		"sneaselhisui": {
+			"color": "Gray"
+		},
+		"sneasler": {
+			"color": "Blue"
+		},
+		"snorlax": {
+			"canHatch": true,
+			"canGigantamax": "G-Max Replenish"
+		},
+		"solgaleo": {
+			"tags": [
+				"Restricted Legendary"
+			]
+		},
+		"spewpa": {
+			"evos": [
+				"Vivillon",
+				"Vivillon-Fancy"
+			],
+			"prevo": "Scatterbug",
+			"cosmeticFormes": null,
+			"formeOrder": null
+		},
+		"squawkabilly": {
+			"baseForme": "Green"
+		},
+		"squawkabillyblue": {
+			"color": "Blue"
+		},
+		"squawkabillywhite": {
+			"color": "White"
+		},
+		"squawkabillyyellow": {
+			"color": "Yellow"
+		},
+		"stakataka": {
+			"tags": [
+				"Ultra Beast"
+			]
+		},
+		"staraptormega": {
+			"color": "Gray",
+			"gen": 9
+		},
+		"starmiemega": {
+			"gen": 9
+		},
+		"stunfiskgalar": {
+			"color": "Green"
+		},
+		"sudowoodo": {
+			"canHatch": true
+		},
+		"sylveon": {
+			"evoType": "levelExtra",
+			"evoCondition": "with a Fairy-type move and two levels of Affection"
+		},
+		"tandemaus": {
+			"evos": [
+				"Maushold",
+				"Maushold-Four"
+			]
+		},
+		"tatsugiri": {
+			"color": "Red"
+		},
+		"tatsugiricurlymega": {
+			"abilities": {
+				"0": "Commander",
+				"H": "Storm Drain"
+			},
+			"color": "Red",
+			"battleOnly": "Tatsugiri"
+		},
+		"tatsugiridroopymega": {
+			"abilities": {
+				"0": "Commander",
+				"H": "Storm Drain"
+			},
+			"battleOnly": "Tatsugiri-Droopy"
+		},
+		"tatsugiristretchy": {
+			"color": "Yellow"
+		},
+		"tatsugiristretchymega": {
+			"abilities": {
+				"0": "Commander",
+				"H": "Storm Drain"
+			},
+			"color": "Yellow",
+			"battleOnly": "Tatsugiri-Stretchy"
+		},
+		"taurospaldeaaqua": {
+			"color": "Black"
+		},
+		"taurospaldeablaze": {
+			"color": "Black"
+		},
+		"taurospaldeacombat": {
+			"color": "Black"
+		},
+		"terapagos": {
+			"tags": [
+				"Restricted Legendary"
+			],
+			"requiredTeraType": "Stellar"
+		},
+		"terapagosstellar": {
+			"battleOnly": "Terapagos",
+			"requiredTeraType": "Stellar"
+		},
+		"terapagosterastal": {
+			"requiredAbility": null,
+			"requiredTeraType": "Stellar"
+		},
+		"togedemarutotem": {
+			"abilities": {
+				"0": "Sturdy"
+			},
+			"tags": [
+				"True Past"
+			]
+		},
+		"togepi": {
+			"canHatch": true
+		},
+		"toxel": {
+			"evos": [
+				"Toxtricity",
+				"Toxtricity-Low-Key"
+			],
+			"canHatch": true
+		},
+		"toxtricity": {
+			"canGigantamax": "G-Max Stun Shock"
+		},
+		"toxtricitygmax": {
+			"changesFrom": "Toxtricity",
+			"placeholderFor": "Toxtricity"
+		},
+		"toxtricitylowkey": {
+			"canGigantamax": "G-Max Stun Shock"
+		},
+		"toxtricitylowkeygmax": {
+			"battleOnly": "Toxtricity-Low-Key"
+		},
+		"typhlosionhisui": {
+			"evoRegion": null
+		},
+		"tyrogue": {
+			"canHatch": true
+		},
+		"unown": {
+			"cosmeticFormes": [
+				"Unown-B",
+				"Unown-C",
+				"Unown-D",
+				"Unown-E",
+				"Unown-F",
+				"Unown-G",
+				"Unown-H",
+				"Unown-I",
+				"Unown-J",
+				"Unown-K",
+				"Unown-L",
+				"Unown-M",
+				"Unown-N",
+				"Unown-O",
+				"Unown-P",
+				"Unown-Q",
+				"Unown-R",
+				"Unown-S",
+				"Unown-T",
+				"Unown-U",
+				"Unown-V",
+				"Unown-W",
+				"Unown-X",
+				"Unown-Y",
+				"Unown-Z",
+				"Unown-Exclamation",
+				"Unown-Question"
+			],
+			"formeOrder": [
+				"Unown",
+				"Unown-B",
+				"Unown-C",
+				"Unown-D",
+				"Unown-E",
+				"Unown-F",
+				"Unown-G",
+				"Unown-H",
+				"Unown-I",
+				"Unown-J",
+				"Unown-K",
+				"Unown-L",
+				"Unown-M",
+				"Unown-N",
+				"Unown-O",
+				"Unown-P",
+				"Unown-Q",
+				"Unown-R",
+				"Unown-S",
+				"Unown-T",
+				"Unown-U",
+				"Unown-V",
+				"Unown-W",
+				"Unown-X",
+				"Unown-Y",
+				"Unown-Z",
+				"Unown-Exclamation",
+				"Unown-Question"
+			],
+			"baseForme": "A"
+		},
+		"ursaluna": {
+			"evoCondition": "in Legends: Arceus when there's a full moon"
+		},
+		"ursalunabloodmoon": {
+			"gender": "M",
+			"gen": 9
+		},
+		"urshifu": {
+			"evoType": "other",
+			"evoItem": null,
+			"evoCondition": "Use a Scroll of Darkness",
+			"canGigantamax": "G-Max One Blow"
+		},
+		"urshifugmax": {
+			"changesFrom": "Urshifu",
+			"placeholderFor": "Urshifu"
+		},
+		"urshifurapidstrike": {
+			"evoType": "other",
+			"evoItem": null,
+			"evoCondition": "Use a Scroll of Waters",
+			"canGigantamax": "G-Max Rapid Flow"
+		},
+		"urshifurapidstrikegmax": {
+			"battleOnly": "Urshifu-Rapid-Strike"
+		},
+		"venusaur": {
+			"canGigantamax": "G-Max Vine Lash"
+		},
+		"vespiquen": {
+			"evoCondition": null
+		},
+		"victreebelmega": {
+			"gen": 9
+		},
+		"vikavolttotem": {
+			"tags": [
+				"True Past"
+			]
+		},
+		"vivillon": {
+			"color": "Pink",
+			"prevo": "Spewpa",
+			"cosmeticFormes": [
+				"Vivillon-Archipelago",
+				"Vivillon-Continental",
+				"Vivillon-Elegant",
+				"Vivillon-Garden",
+				"Vivillon-High Plains",
+				"Vivillon-Icy Snow",
+				"Vivillon-Jungle",
+				"Vivillon-Marine",
+				"Vivillon-Modern",
+				"Vivillon-Monsoon",
+				"Vivillon-Ocean",
+				"Vivillon-Polar",
+				"Vivillon-River",
+				"Vivillon-Sandstorm",
+				"Vivillon-Savanna",
+				"Vivillon-Sun",
+				"Vivillon-Tundra"
+			],
+			"formeOrder": [
+				"Vivillon-Icy Snow",
+				"Vivillon-Polar",
+				"Vivillon-Tundra",
+				"Vivillon-Continental",
+				"Vivillon-Garden",
+				"Vivillon-Elegant",
+				"Vivillon",
+				"Vivillon-Modern",
+				"Vivillon-Marine",
+				"Vivillon-Archipelago",
+				"Vivillon-High Plains",
+				"Vivillon-Sandstorm",
+				"Vivillon-River",
+				"Vivillon-Monsoon",
+				"Vivillon-Savanna",
+				"Vivillon-Sun",
+				"Vivillon-Ocean",
+				"Vivillon-Jungle",
+				"Vivillon-Fancy",
+				"Vivillon-Pokeball"
+			],
+			"baseForme": "Meadow",
+			"otherFormes": [
+				"Vivillon-Fancy",
+				"Vivillon-Pokeball"
+			]
+		},
+		"vivillonarchipelago": {
+			"color": "Brown"
+		},
+		"vivilloncontinental": {
+			"color": "Yellow"
+		},
+		"vivillonelegant": {
+			"color": "Purple"
+		},
+		"vivillonfancy": {
+			"isCosmeticForme": null,
+			"num": 666,
+			"types": [
+				"Bug",
+				"Flying"
+			],
+			"baseStats": {
+				"hp": 80,
+				"atk": 52,
+				"def": 50,
+				"spa": 90,
+				"spd": 50,
+				"spe": 89
+			},
+			"abilities": {
+				"0": "Shield Dust",
+				"1": "Compound Eyes",
+				"H": "Friend Guard"
+			},
+			"heightm": 1.2,
+			"weightkg": 17.0,
+			"color": "Pink",
+			"prevo": "Spewpa",
+			"evoLevel": 12,
+			"eggGroups": [
+				"Bug"
+			]
+		},
+		"vivillongarden": {
+			"color": "Green"
+		},
+		"vivillonhighplains": {
+			"name": "Vivillon-High Plains",
+			"forme": "High Plains",
+			"color": "Brown"
+		},
+		"vivillonicysnow": {
+			"name": "Vivillon-Icy Snow",
+			"forme": "Icy Snow",
+			"color": "White"
+		},
+		"vivillonjungle": {
+			"color": "Green"
+		},
+		"vivillonmarine": {
+			"color": "Blue"
+		},
+		"vivillonmodern": {
+			"color": "Red"
+		},
+		"vivillonmonsoon": {
+			"color": "Gray"
+		},
+		"vivillonocean": {
+			"color": "Red"
+		},
+		"vivillonpokeball": {
+			"name": "Vivillon-Pokeball",
+			"forme": "Pokeball",
+			"isCosmeticForme": null,
+			"num": 666,
+			"types": [
+				"Bug",
+				"Flying"
+			],
+			"baseStats": {
+				"hp": 80,
+				"atk": 52,
+				"def": 50,
+				"spa": 90,
+				"spd": 50,
+				"spe": 89
+			},
+			"abilities": {
+				"0": "Shield Dust",
+				"1": "Compound Eyes",
+				"H": "Friend Guard"
+			},
+			"heightm": 1.2,
+			"weightkg": 17.0,
+			"color": "Red",
+			"eggGroups": [
+				"Bug"
+			]
+		},
+		"vivillonpolar": {
+			"color": "Blue"
+		},
+		"vivillonriver": {
+			"color": "Brown"
+		},
+		"vivillonsandstorm": {
+			"color": "Brown"
+		},
+		"vivillonsavanna": {
+			"color": "Green"
+		},
+		"vivillonsun": {
+			"color": "Red"
+		},
+		"vivillontundra": {
+			"color": "Blue"
+		},
+		"volbeat": {
+			"mother": "illumise"
+		},
+		"vulpixalola": {
+			"color": "White"
+		},
+		"weezinggalar": {
+			"color": "Gray"
+		},
+		"wobbuffet": {
+			"canHatch": true
+		},
+		"wooperpaldea": {
+			"color": "Brown"
+		},
+		"wormadam": {
+			"prevo": "Burmy",
+			"evoCondition": null
+		},
+		"wormadamsandy": {
+			"color": "Brown",
+			"prevo": "Burmy",
+			"evoCondition": null
+		},
+		"wormadamtrash": {
+			"color": "Red",
+			"prevo": "Burmy",
+			"evoCondition": null
+		},
+		"wynaut": {
+			"canHatch": true
+		},
+		"wyrdeer": {
+			"evoCondition": "Use Agile style Psyshield Bash 20 times"
+		},
+		"xerneas": {
+			"tags": [
+				"Restricted Legendary"
+			],
+			"cosmeticFormes": null,
+			"formeOrder": [
+				"Xerneas-Neutral",
+				"Xerneas"
+			],
+			"baseForme": "Active",
+			"otherFormes": [
+				"Xerneas-Neutral"
+			]
+		},
+		"xurkitree": {
+			"tags": [
+				"Ultra Beast"
+			]
+		},
+		"yveltal": {
+			"tags": [
+				"Restricted Legendary"
+			]
+		},
+		"zacian": {
+			"tags": [
+				"Restricted Legendary"
+			],
+			"baseForme": "Hero",
+			"cannotDynamax": true
+		},
+		"zaciancrowned": {
+			"cannotDynamax": true
+		},
+		"zamazenta": {
+			"tags": [
+				"Restricted Legendary"
+			],
+			"baseForme": "Hero",
+			"cannotDynamax": true
+		},
+		"zamazentacrowned": {
+			"cannotDynamax": true
+		},
+		"zarude": {
+			"color": "Black"
+		},
+		"zarudedada": {
+			"color": "Black"
+		},
+		"zekrom": {
+			"tags": [
+				"Restricted Legendary"
+			]
+		},
+		"zeraoramega": {
+			"abilities": {
+				"0": "Volt Absorb"
+			},
+			"tags": [
+				"Mythical"
+			],
+			"gen": 9
+		},
+		"zigzagoongalar": {
+			"color": "White"
+		},
+		"zygarde": {
+			"abilities": {
+				"0": "Aura Break",
+				"S": "Power Construct"
+			},
+			"tags": [
+				"Restricted Legendary"
+			],
+			"baseForme": "50%",
+			"otherFormes": [
+				"Zygarde-10%",
+				"Zygarde-Complete",
+				"Zygarde-Mega"
+			],
+			"formeOrder": [
+				"Zygarde",
+				"Zygarde-10%",
+				"Zygarde-10%",
+				"Zygarde",
+				"Zygarde-Complete",
+				"Zygarde-Mega"
+			]
+		},
+		"zygarde10": {
+			"abilities": {
+				"0": "Aura Break",
+				"S": "Power Construct"
+			},
+			"color": "Black",
+			"requiredItem": null,
+			"gen": 7
+		},
+		"zygardecomplete": {
+			"color": "Black",
+			"battleOnly": [
+				"Zygarde",
+				"Zygarde-10%"
+			],
+			"gen": 7
+		},
+		"zygardemega": {
+			"abilities": {
+				"0": "Aura Break"
+			},
+			"battleOnly": [
+				"Zygarde",
+				"Zygarde-10%"
+			],
+			"gen": 9
+		}
+	},
+	"own": {
+		"alcremiecaramelswirl": {
+			"isCosmeticForme": true,
+			"name": "Alcremie-Caramel-Swirl",
+			"baseSpecies": "Alcremie",
+			"forme": "Caramel-Swirl",
+			"color": "Yellow"
+		},
+		"alcremielemoncream": {
+			"isCosmeticForme": true,
+			"name": "Alcremie-Lemon-Cream",
+			"baseSpecies": "Alcremie",
+			"forme": "Lemon-Cream",
+			"color": "Yellow"
+		},
+		"alcremiematchacream": {
+			"isCosmeticForme": true,
+			"name": "Alcremie-Matcha-Cream",
+			"baseSpecies": "Alcremie",
+			"forme": "Matcha-Cream",
+			"color": "Green"
+		},
+		"alcremiemintcream": {
+			"isCosmeticForme": true,
+			"name": "Alcremie-Mint-Cream",
+			"baseSpecies": "Alcremie",
+			"forme": "Mint-Cream",
+			"color": "Blue"
+		},
+		"alcremierainbowswirl": {
+			"isCosmeticForme": true,
+			"name": "Alcremie-Rainbow-Swirl",
+			"baseSpecies": "Alcremie",
+			"forme": "Rainbow-Swirl",
+			"color": "Yellow"
+		},
+		"alcremierubycream": {
+			"isCosmeticForme": true,
+			"name": "Alcremie-Ruby-Cream",
+			"baseSpecies": "Alcremie",
+			"forme": "Ruby-Cream",
+			"color": "Pink"
+		},
+		"alcremierubyswirl": {
+			"isCosmeticForme": true,
+			"name": "Alcremie-Ruby-Swirl",
+			"baseSpecies": "Alcremie",
+			"forme": "Ruby-Swirl",
+			"color": "Yellow"
+		},
+		"ogerponcornerstonetera": {
+			"num": 1017,
+			"name": "Ogerpon-Cornerstone-Tera",
+			"baseSpecies": "Ogerpon",
+			"forme": "Cornerstone-Tera",
+			"types": [
+				"Grass",
+				"Rock"
+			],
+			"gender": "F",
+			"baseStats": {
+				"hp": 80,
+				"atk": 120,
+				"def": 84,
+				"spa": 60,
+				"spd": 96,
+				"spe": 110
+			},
+			"abilities": {
+				"0": "Embody Aspect (Cornerstone)"
+			},
+			"heightm": 1.2,
+			"weightkg": 39.8,
+			"color": "Gray",
+			"eggGroups": [
+				"Undiscovered"
+			],
+			"requiredItem": "Cornerstone Mask",
+			"battleOnly": "Ogerpon-Cornerstone",
+			"requiredTeraType": "Rock"
+		},
+		"ogerponhearthflametera": {
+			"num": 1017,
+			"name": "Ogerpon-Hearthflame-Tera",
+			"baseSpecies": "Ogerpon",
+			"forme": "Hearthflame-Tera",
+			"types": [
+				"Grass",
+				"Fire"
+			],
+			"gender": "F",
+			"baseStats": {
+				"hp": 80,
+				"atk": 120,
+				"def": 84,
+				"spa": 60,
+				"spd": 96,
+				"spe": 110
+			},
+			"abilities": {
+				"0": "Embody Aspect (Hearthflame)"
+			},
+			"heightm": 1.2,
+			"weightkg": 39.8,
+			"color": "Red",
+			"eggGroups": [
+				"Undiscovered"
+			],
+			"requiredItem": "Hearthflame Mask",
+			"battleOnly": "Ogerpon-Hearthflame",
+			"requiredTeraType": "Fire"
+		},
+		"ogerpontealtera": {
+			"num": 1017,
+			"name": "Ogerpon-Teal-Tera",
+			"baseSpecies": "Ogerpon",
+			"forme": "Teal-Tera",
+			"types": [
+				"Grass"
+			],
+			"gender": "F",
+			"baseStats": {
+				"hp": 80,
+				"atk": 120,
+				"def": 84,
+				"spa": 60,
+				"spd": 96,
+				"spe": 110
+			},
+			"abilities": {
+				"0": "Embody Aspect (Teal)"
+			},
+			"heightm": 1.2,
+			"weightkg": 39.8,
+			"color": "Green",
+			"eggGroups": [
+				"Undiscovered"
+			],
+			"battleOnly": "Ogerpon",
+			"requiredTeraType": "Grass"
+		},
+		"ogerponwellspringtera": {
+			"num": 1017,
+			"name": "Ogerpon-Wellspring-Tera",
+			"baseSpecies": "Ogerpon",
+			"forme": "Wellspring-Tera",
+			"types": [
+				"Grass",
+				"Water"
+			],
+			"gender": "F",
+			"baseStats": {
+				"hp": 80,
+				"atk": 120,
+				"def": 84,
+				"spa": 60,
+				"spd": 96,
+				"spe": 110
+			},
+			"abilities": {
+				"0": "Embody Aspect (Wellspring)"
+			},
+			"heightm": 1.2,
+			"weightkg": 39.8,
+			"color": "Blue",
+			"eggGroups": [
+				"Undiscovered"
+			],
+			"requiredItem": "Wellspring Mask",
+			"battleOnly": "Ogerpon-Wellspring",
+			"requiredTeraType": "Water"
+		}
+	}
+}
