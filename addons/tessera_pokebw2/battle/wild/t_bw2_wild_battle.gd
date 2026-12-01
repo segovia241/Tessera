@@ -104,6 +104,10 @@ static var default_music: AudioStream = preload("res://addons/tessera_pokebw2/ba
 static var victory_music: AudioStream = preload("res://addons/tessera_pokebw2/battle/wild/music/win_wild.ogg")
 ## The fanfare of a level gained (`SEQ_ME_LVUP`), played over the paused music.
 static var level_up_fanfare: AudioStream = preload("res://addons/tessera_pokebw2/audio/me/lvup.ogg")
+## The fanfare of a catch (`SEQ_ME_POKEGET`). B2W2 plays it in place of the battle music as "Gotcha!"
+## starts (`btl_client.c`, `BALL_THROW_SEQ_MSG`: `BtlvEffect_PlayBgmNoPinch(0x518)`) and, once it is
+## over, the victory music (`BALL_THROW_SEQ_CAUGHT_MSG`: `SEQ_BGM_WIN1`).
+static var capture_fanfare: AudioStream = preload("res://addons/tessera_pokebw2/audio/me/pokeget.ogg")
 static var _field_music: AudioStream = null
 static var _music_started: bool = false
 
@@ -803,7 +807,14 @@ func _play_ball(event: TBattleEvent) -> void:
 		await _say(BALL_MESSAGES[clampi(shakes, 0, BALL_MESSAGES.size() - 1)])
 		return
 	var mon: TBattleState.Mon = presenter.state.mon_of(event.actor)
+	var fanfare: bool = capture_fanfare != null and presenter.speed > 0.0
+	if fanfare:
+		TMapMusic.stop()
+		_play_fanfare(capture_fanfare)
 	await _say(&"BW2_BATTLE_GOTCHA", {"pokemon": mon.name if mon != null else event.actor_name()})
+	if fanfare:
+		await _fanfare_over()
+		_play_victory_music()
 	if camera != null:
 		await camera.release(40, 0)
 
@@ -905,19 +916,30 @@ func _say_level(text: String) -> void:
 	if box.typed.is_connected(_play_level_fanfare):
 		box.typed.disconnect(_play_level_fanfare)
 		_play_level_fanfare()
-	while _fanfare_player != null and is_instance_valid(_fanfare_player) and _fanfare_player.playing:
-		await _tree.process_frame
+	await _fanfare_over()
 	TMapMusic.set_paused(false)
 
 
 func _play_level_fanfare() -> void:
+	TMapMusic.set_paused(true)
+	_play_fanfare(level_up_fanfare)
+
+
+## Plays a fanfare on the music bus, on the battle's own player (the map music is held or stopped by
+## the caller).
+func _play_fanfare(stream: AudioStream) -> void:
 	if _fanfare_player == null or not is_instance_valid(_fanfare_player):
 		_fanfare_player = AudioStreamPlayer.new()
 		_fanfare_player.bus = TMapMusic.BUS if AudioServer.get_bus_index(TMapMusic.BUS) >= 0 else &"Master"
 		scene.add_child(_fanfare_player)
-	TMapMusic.set_paused(true)
-	_fanfare_player.stream = level_up_fanfare
+	_fanfare_player.stream = stream
 	_fanfare_player.play()
+
+
+## Waits for the fanfare playing to end.
+func _fanfare_over() -> void:
+	while _fanfare_player != null and is_instance_valid(_fanfare_player) and _fanfare_player.playing:
+		await _tree.process_frame
 
 
 ## Waits for a filling bar to end.

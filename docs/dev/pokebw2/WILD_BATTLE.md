@@ -100,6 +100,7 @@ switch-ins; the format adds `!Team Preview` and `Terastal Clause`, Dynamax off.
 | Experience for a capture | B2W2 gives none. With the flag `FLAG_CAPTURE_EXP` (on by default; the engine's `capture_exp`) a caught Pokémon gives its experience as a fainted one does, after "Gotcha!" |
 | A move with no room | `BattleClient_LearnMoveSeq`: the player is asked through `TBw2MoveLearning` (forget one of the four in the summary, or give the move up); `TBw2WildEngine.replace_move` gives it to the simulator's Pokémon. The request already sent for the next turn still lists the old moves, so in a battle that goes on (a trainer's, a double) the move menu is one turn late. Without a player (`interactive` off) the move is not learned |
 | Capture animation | effect 009's times: the Ball flies 40 frames, the Pokémon goes in over 20 and the Ball waits 20, falls 12, bounces (14 and 4 frames) and rests 40; the shakes last 65, 70 and 75 frames (`TBattleEffects.ball_*`) |
+| Capture fanfare | `btl_client.c`, `BattleClient_ScBallThrow`: as "Gotcha!" starts (`BALL_THROW_SEQ_MSG`) `BtlvEffect_PlayBgmNoPinch(0x518)` plays `SEQ_ME_POKEGET` in place of the battle music; once it is over (`BALL_THROW_SEQ_CAUGHT_MSG`) the victory music `SEQ_BGM_WIN1` starts. Here `TBw2WildBattle.capture_fanfare` (`audio/me/pokeget.ogg`, `tools/pokebw2/import_ui_sounds.py`) on the battle's fanfare player, then `_play_victory_music`. Measured: the music stops, the fanfare and the line start on the same frame, the victory music 7 ms after the fanfare's 3.9 s. The Pokédex line that follows in B2W2 is not shown (no Pokédex) |
 | Exp. gauge | `btl_client.c` `BattleClient_ScExpGain`, `btlv_gauge.c`: the "gained Exp." line first, then the bar fills with `SEQ_SE_EXP` (cut when it stops, never before 16 frames); at a level, `SEQ_SE_EXPMAX`, the box redrawn with the new level and an empty bar, the "grew to Lv." line and, once it is written, `SEQ_ME_LVUP` over the held music; then the rest of the experience fills. B2W2 fills that rest after the stats window and the new moves; here it follows the fanfare. The level-up effect on the Pokémon (0x25d) is not played |
 | Level up stats window | `TBw2LevelUpWindow` (`level_up_window.tscn`, B2W2's statWin with its frame): after the level's fanfare, what each stat gained, a press, the new stats, a press (`SEQ_SE_MESSAGE` each); only with a player to press (`interactive`) |
 | Move learning with four moves | B2W2 asks; here "wants to learn ... already knows four moves" then "did not learn" |
@@ -145,7 +146,7 @@ up and the return to the map.
   `context.caught_species` / `dex_caught` (empty / 0 by default).
 - Evolution after battle: NoomEngine has it (`addons/nova_rpg/evolution/`, about 600 lines with
   its data and scene, roadmap M3-13); not ported here; the move-learn screen; the EXP bar; the
-  stats window; the capture fanfare and the cries.
+  stats window; the cries.
 - The companion's partner battle (`context.partner`): there is no trainer data for the companion's
   team, so it runs as an ordinary double battle against two wild Pokémon.
 - Multiplayer: the battle runs on the player's own peer; other peers do not see the player as

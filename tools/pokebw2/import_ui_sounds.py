@@ -47,6 +47,7 @@ SOUNDS = {
 RECORDED = {"tb_start"}
 JINGLES = {
     "lvup": "a Pokémon grows a level in battle (btl_client.c, SEQ_ME_LVUP)",
+    "pokeget": "a wild Pokémon is caught (btl_client.c, BALL_THROW_SEQ_MSG: SEQ_ME_POKEGET, 0x518)",
 }
 
 
