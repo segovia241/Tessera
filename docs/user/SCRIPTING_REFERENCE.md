@@ -296,7 +296,7 @@ normal scripts. The other pokeemerald types (`ON_RESUME`, `ON_WARP_INTO_MAP_TABL
 
 | Command | What it does |
 |---|---|
-| `trainerbattle_single ID[, INTRO, DEFEAT]` | Intro text, then the battle against trainer ID (`THIS` for the character talked to, a character's name, or an id of `data/trainers.json`). Won: beaten for good and VAR_RESULT = 1. Already beaten: only its defeat text. |
+| `trainerbattle_single ID[, INTRO, DEFEAT]` | Intro text, then the battle against trainer ID (`THIS` for the character talked to, a character's name, or the id of a trainer of the project: `data/trainers/<id>.json`, made in the editor's Trainers module). Won: beaten for good and VAR_RESULT = 1. Already beaten: only its defeat text. |
 | `trainerbattle_no_intro ID` | The same without the intro text. |
 | `trainerbattle_two_trainers ID` | For now, the first trainer's battle. |
 

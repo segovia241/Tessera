@@ -5,10 +5,15 @@ extends RefCounted
 ## double battle, as B2W2 when two see the player (each one's intro, one after the other; one already
 ## beaten leaves the other to battle alone). ID is
 ## `THIS` (or nothing) for the character talked to, whose `TBw2FieldEvent` (kind Trainer, set in the
-## map editor) holds its name, team, texts and money; the name of a character on the map with one; or
-## an id of the game's `FILE` (`{"TRAINER_JOEY": {"name": "Youngster Joey", "party": ["Rattata 4"],
-## "money": 4, "intro": "…", "defeat": "…", "double": false}}`; `double`, as the character's
-## `double_battle`, battles two Pokémon at once).
+## map editor) holds its name, team, texts and money, or names a trainer of the project
+## (`trainer_id`); the name of a character on the map with one; or the id of a trainer of the
+## project: `DIR/<id>.json` (the editor's Trainers module) or, for older projects, an entry of
+## `FILE`. A trainer file:
+## `{"name": "Youngster Joey", "class": "youngster", "double": false, "money": 4, "intro": "…",
+## "defeat": "…", "party": [...]}`; each Pokémon of `party` is "Species level" or, as B2W2's trainer
+## Pokémon (`res/trainers/data`), `{"species", "level", "item", "ability", "gender", "difficulty",
+## "moves"}` (`pokemon_from`). `double`, as the character's `double_battle`, battles two Pokémon at
+## once.
 ##
 ## Not beaten yet: its intro text (INTRO, else its own), then the battle (`TBw2WildBattle` in trainer
 ## mode: its team one after another, no running nor Balls, more experience, prize money); won, the
@@ -16,6 +21,8 @@ extends RefCounted
 ## blacks out. Beaten: it only says its defeat text (DEFEAT, else its own).
 
 const FILE: String = "res://data/trainers.json"
+## The project's trainers, one file each (`<id>.json`).
+const DIR: String = "res://data/trainers"
 ## Frames (at 60 a second) between the last step and the player turning: `EventTrainerEyeSub_Wait8F`
 ## counts the field's frames, which run at 30 a second (measured on the real game: 16).
 const BEFORE_TURN_FRAMES: int = 16
@@ -298,10 +305,16 @@ static func from_actor(actor: TesseraActor, map: TesseraMap) -> Dictionary:
 		return {}
 	var holder: TBw2FieldEvent = data
 	var other: TBw2FieldEvent = pair_of(data)
-	if data.party.is_empty() and other != null:
+	if data.party.is_empty() and data.trainer_id.is_empty() and other != null:
 		holder = other
 	var holder_actor: Node = holder.get_parent()
 	var map_name: String = map.scene_file_path.get_file().get_basename() if map != null else ""
+	if not holder.trainer_id.is_empty():
+		var chosen: Dictionary = from_file(holder.trainer_id)
+		if not chosen.is_empty():
+			chosen["key"] = "%s:%s" % [map_name, holder_actor.name]
+			chosen["double"] = bool(chosen["double"]) or other != null
+			return chosen
 	var name: String = holder.trainer_name if not holder.trainer_name.is_empty() else str(holder_actor.name)
 	return {"key": "%s:%s" % [map_name, holder_actor.name], "name": name, "party": team_of(holder.party),
 		"intro": data.intro_text, "defeat": holder.defeat_text, "money": holder.money_base, "class": holder.trainer_class,
@@ -319,18 +332,78 @@ static func pair_of(data: TBw2FieldEvent) -> TBw2FieldEvent:
 
 ## A trainer of `FILE`.
 static func from_file(id: String) -> Dictionary:
+	var entry: Dictionary = data_of(id)
+	if entry.is_empty():
+		return {}
+	return {"key": id, "name": str(entry.get("name", id)), "party": party_of(entry.get("party", []) as Array, id), "intro": str(entry.get("intro", "")),
+		"defeat": str(entry.get("defeat", "")), "money": int(entry.get("money", TBw2WildBattle.DEFAULT_MONEY_BASE)),
+		"class": str(entry.get("class", "")), "double": bool(entry.get("double", false))}
+
+
+## The trainer `id` of the project as written: `DIR/<id>.json`, else its entry of `FILE`; empty when
+## there is none.
+static func data_of(id: String) -> Dictionary:
+	var file: String = DIR.path_join(id + ".json")
+	if not id.is_empty() and FileAccess.file_exists(file):
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(file))
+		return parsed as Dictionary if parsed is Dictionary else {}
 	if not FileAccess.file_exists(FILE):
 		return {}
 	var all: Variant = JSON.parse_string(FileAccess.get_file_as_string(FILE))
 	if not all is Dictionary or not (all as Dictionary).get(id) is Dictionary:
 		return {}
-	var entry: Dictionary = (all as Dictionary)[id]
-	var party: PackedStringArray = PackedStringArray()
-	for item: Variant in entry.get("party", []):
-		party.append(str(item))
-	return {"key": id, "name": str(entry.get("name", id)), "party": team_of(party), "intro": str(entry.get("intro", "")),
-		"defeat": str(entry.get("defeat", "")), "money": int(entry.get("money", TBw2WildBattle.DEFAULT_MONEY_BASE)),
-		"class": str(entry.get("class", "")), "double": bool(entry.get("double", false))}
+	return (all as Dictionary)[id]
+
+
+## A trainer's Pokémon from its `party` (each "Species level" or a Pokémon's fields); `p_seed` makes
+## what is left to chance (nature, an ability or gender not set) the same every battle, as B2W2
+## draws them from the trainer's data.
+static func party_of(entries: Array, p_seed: String) -> Array[TPokemon]:
+	var out: Array[TPokemon] = []
+	for i: int in entries.size():
+		var entry: Variant = entries[i]
+		var pokemon: TPokemon = null
+		if entry is Dictionary:
+			pokemon = pokemon_from(entry as Dictionary, "%s:%d" % [p_seed, i])
+		else:
+			var team: Array[TPokemon] = team_of(PackedStringArray([str(entry)]))
+			pokemon = team[0] if not team.is_empty() else null
+		if pokemon != null:
+			out.append(pokemon)
+	return out
+
+
+## A trainer's Pokémon from its fields, as B2W2's trainer Pokémon: species and level; `item` held;
+## `ability` (an ability id; empty: one of the species' own); `gender` ("M", "F"; empty: by its
+## ratio); `difficulty` 0 to 255, every IV being difficulty × 31 / 255 (`TrainerData` in B2W2; when
+## missing the IVs are left as drawn); `moves` (up to four; none: the last four it learns by its
+## level). Null for an unknown species.
+static func pokemon_from(entry: Dictionary, p_seed: String) -> TPokemon:
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = hash(p_seed)
+	var pokemon: TPokemon = TPokemon.create(str(entry.get("species", "")), clampi(int(entry.get("level", 5)), 1, 100), rng)
+	if pokemon == null:
+		return null
+	pokemon.item = str(entry.get("item", ""))
+	var ability: String = str(entry.get("ability", ""))
+	if not ability.is_empty():
+		pokemon.ability = ability
+	var gender: String = str(entry.get("gender", ""))
+	if gender in ["M", "F"] and pokemon.gender in ["M", "F"]:
+		pokemon.gender = gender
+	if entry.has("difficulty"):
+		var iv: int = floori(clampi(int(entry["difficulty"]), 0, 255) * TPokemon.MAX_IV / 255.0)
+		for stat_name: String in TPokemon.STATS:
+			pokemon.ivs[stat_name] = iv
+	var moves: PackedStringArray = PackedStringArray()
+	for move: Variant in entry.get("moves", []) as Array:
+		if not str(move).is_empty() and moves.size() < 4:
+			moves.append(str(move))
+	if not moves.is_empty():
+		pokemon.moves = moves
+	pokemon.restore_pp()
+	pokemon.hp = pokemon.max_hp()
+	return pokemon
 
 
 ## Pokémon from "Species level" entries (unknown species are left out).

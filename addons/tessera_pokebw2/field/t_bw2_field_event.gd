@@ -17,6 +17,9 @@ enum Kind { ITEM, HIDDEN_ITEM, BERRY_TREE, STATIC, TRAINER }
 ## Showdown species name of a static Pokémon.
 @export var species: String = ""
 @export_range(1, 100) var level: int = 50
+## A trainer of the project (`TBw2Trainers.DIR/<id>.json`, made in the editor's Trainers module)
+## whose name, class, team, money and texts this character battles with; empty: the fields below.
+@export var trainer_id: String = ""
 ## A trainer's team: "Species level" per Pokémon.
 @export var party: PackedStringArray = PackedStringArray()
 ## A trainer's name as the game shows it ("Youngster Joey"); empty: the character's node name.

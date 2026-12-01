@@ -179,9 +179,18 @@ message window; relative to the far platform Tessera's trainer ends about 104 st
 it, the DS's about 90 (Tessera's view is wider than the DS screen).
 
 A trainer is set on a character with its `Pokemon` component of kind Trainer (the map editor: name,
-team "Species level", sight, intro and defeat texts, base money); talking to it runs
-`trainerbattle_single(THIS)`. Scripts can also name a trainer of `res://data/trainers.json`. Beaten,
-it is kept in the save (`TScript.set_trainer_defeated`) and only says its defeat text.
+team "Species level", sight, intro and defeat texts, base money), or that component names a trainer
+of the project (`trainer_id`: its name, class, team, money and texts; the character keeps its sight
+and pair); talking to it runs `trainerbattle_single(THIS)`. Scripts can also name a trainer of the
+project by its id. The project's trainers are one file each, `res://data/trainers/<id>.json` (older
+projects: an entry of `res://data/trainers.json`): name, class, double, money, intro, defeat and a
+party whose Pokémon are "Species level" or, as B2W2's trainer Pokémon (`res/trainers/data`), their
+species, level, held `item`, `ability`, `gender`, `difficulty` (0-255; every IV is difficulty × 31 /
+255) and `moves` (none: the last four learned by its level); what is left to chance (nature, an
+unset ability or gender) is drawn from the trainer's id and slot, so it is the same every battle
+(`TBw2Trainers.party_of`, `pokemon_from`). B2W2's trainer items (used in battle), AI flags, healing and
+reward item are not read. Beaten, it is kept in the save (`TScript.set_trainer_defeated`) and only
+says its defeat text.
 
 Sight: after each step of the player, and when a trainer turns while the player stands still, a
 trainer not yet beaten that sees them straight ahead (up to its `sight` cells, nothing blocking or
