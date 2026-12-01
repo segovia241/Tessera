@@ -39,6 +39,20 @@ const PATHS: Dictionary = {
 	&"eyedropper": "<path d='M14 4l6 6-2 2-6-6z'/><path d='M13 7l-8 8v4h4l8-8'/>",
 	&"pointer": "<path d='M5 3l14 8-6 2-2 6z'/>",
 	&"reset": "<path d='M4 12a8 8 0 1 0 2.4-5.7L4 8.5'/><path d='M4 4v4.5h4.5'/>",
+	&"house": "<path d='M4 11l8-7 8 7'/><path d='M6 10v10h12V10'/><path d='M10 20v-5h4v5'/>",
+	&"city": "<path d='M3 21h18'/><path d='M5 21V9l5-3v15M10 21V4h9v17'/><path d='M13 8h3M13 12h3M13 16h3'/>",
+	&"route": "<path d='M12 3L3 20h18z'/><path d='M12 9v4M12 16h.01'/>",
+	&"cave": "<path d='M3 20l6-12 3 5 2-3 7 10z'/><path d='M10 20a2 2 0 0 1 4 0'/>",
+	&"water": "<path d='M3 9c3-2 6 2 9 0s6-2 9 0M3 15c3-2 6 2 9 0s6-2 9 0'/>",
+	&"search": "<circle cx='11' cy='11' r='6.5'/><path d='M16 16l4.5 4.5'/>",
+	&"database": "<ellipse cx='12' cy='6' rx='7.5' ry='3'/><path d='M4.5 6v12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6'/><path d='M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3'/>",
+	&"more": "<path d='M5 12h.01M12 12h.01M19 12h.01'/>",
+	&"copy": "<rect x='8' y='8' width='12' height='12' rx='2'/><path d='M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2'/>",
+	&"lock": "<rect x='5' y='11' width='14' height='10' rx='2'/><path d='M8 11V7a4 4 0 0 1 8 0v4'/>",
+	&"crosshair": "<circle cx='12' cy='12' r='7'/><path d='M12 2v4M12 18v4M2 12h4M18 12h4'/><circle cx='12' cy='12' r='1.5'/>",
+	&"minus": "<path d='M5 12h14'/>",
+	&"image": "<rect x='4' y='4' width='16' height='16' rx='2'/><circle cx='9' cy='9' r='1.5'/><path d='M20 15l-5-5L5 20'/>",
+	&"pin": "<path d='M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z'/><circle cx='12' cy='10' r='2.5'/>",
 }
 
 static var _cache: Dictionary = {}

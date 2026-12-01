@@ -9,6 +9,8 @@ extends RefCounted
 class Source:
 	extends RefCounted
 	var texture: Texture2D = null
+	## The project path of the sheet's image ("" for the data layers' drawn pages).
+	var image_path: String = ""
 	var region_size: Vector2i = Vector2i(16, 16)
 	var margins: Vector2i = Vector2i.ZERO
 	var separation: Vector2i = Vector2i.ZERO
@@ -134,6 +136,7 @@ static func _read_source(project_dir: String, text: TGodotText, section: TGodotT
 		var image: Image = Image.load_from_file(TGodotText.project_file(project_dir, texture.attribute("path")))
 		if image != null and not image.is_empty():
 			source.texture = ImageTexture.create_from_image(image)
+			source.image_path = texture.attribute("path")
 	if _tile_line == null:
 		_tile_line = RegEx.create_from_string("^(\\d+):(\\d+)/0$")
 		_animation_line = RegEx.create_from_string("^(\\d+):(\\d+)/animation_(frame_(\\d+)/duration|separation|columns|speed)$")
@@ -208,6 +211,7 @@ func add_animated(project_dir: String, file: String, frame_size: Vector2i, frame
 		"texture = ExtResource(\"%s\")" % tag]
 	var added: Source = Source.new()
 	added.texture = ImageTexture.create_from_image(image)
+	added.image_path = target
 	added.region_size = tile_size
 	var durations: PackedFloat32Array = PackedFloat32Array()
 	for i: int in frames:

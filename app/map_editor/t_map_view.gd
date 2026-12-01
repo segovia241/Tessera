@@ -34,6 +34,8 @@ const FIT_MARGIN: float = 24.0
 const DATA_ALPHA: float = 0.6
 ## How see-through the data layers are drawn over the map (the Collision tab's slider).
 var data_alpha: float = DATA_ALPHA
+## Layers that cannot be painted (the Layers card's Lock layer), by name; editor only.
+var locked_layers: Dictionary[String, bool] = {}
 ## How often animated tiles are redrawn (seconds).
 const ANIMATION_STEP: float = 1.0 / 30.0
 ## How strong the grid lines are over the tiles (the theme's strong border colour).
@@ -196,7 +198,7 @@ func _draw() -> void:
 	for layer: TEditorMap.Layer in ordered:
 		if layer.tile_set == null or hidden_layers.has(layer.name):
 			continue
-		var tint: Color = Color(1, 1, 1, data_alpha) if layer.data else Color.WHITE
+		var tint: Color = Color(1, 1, 1, data_alpha) if layer.data else Color(1, 1, 1, layer.opacity)
 		for cell: Vector2i in layer.cells.cells:
 			var target: Rect2 = Rect2(Vector2(cell) * tile, tile)
 			if not view.intersects(target):
@@ -432,7 +434,7 @@ func handle_shortcut(key: InputEventKey) -> bool:
 
 ## Whether the active layer can be painted (a tile layer, not a data layer).
 func can_paint() -> bool:
-	return map != null and active_layer != null and active_layer.tile_set != null and stamp != null
+	return map != null and active_layer != null and active_layer.tile_set != null and stamp != null and not locked_layers.has(active_layer.name)
 
 
 func _left(button: InputEventMouseButton) -> void:

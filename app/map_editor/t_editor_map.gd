@@ -20,6 +20,8 @@ class Layer:
 	## The `tile_set` value of its node (`ExtResource("id")`), reused for a layer the editor adds.
 	var tile_set_value: String = ""
 	var z_index: int = 0
+	## How see-through it is drawn (its node's `modulate` alpha).
+	var opacity: float = 1.0
 	var visible: bool = true
 	var data: bool = false
 	var section: TGodotText.Section = null
@@ -63,6 +65,11 @@ static func load_from(p_project_dir: String, p_res_path: String) -> TEditorMap:
 		map_layer.cells = TTileCells.from_value(node.property("tile_map_data", ""))
 		map_layer.z_index = node.property("z_index", "0").to_int()
 		map_layer.visible = node.property("visible", "true") != "false"
+		var modulate: String = node.property("modulate", "")
+		if modulate.begins_with("Color("):
+			var parts: PackedStringArray = modulate.trim_prefix("Color(").trim_suffix(")").split(",")
+			if parts.size() == 4:
+				map_layer.opacity = parts[3].strip_edges().to_float()
 		map_layer.data = map_layer.name in DATA_LAYER_NAMES or node.attribute("groups").contains("tessera_data")
 		map_layer.tile_set_value = node.property("tile_set")
 		var tile_set_ref: TGodotText.Section = content.ext_resource(TGodotText.reference_id(map_layer.tile_set_value))
@@ -650,6 +657,38 @@ func set_layer_tile_set(item: Layer, tile_set_path: String) -> Error:
 		return ERR_INVALID_PARAMETER
 	var tile_set_id: String = ext_id("TileSet", tile_set_path)
 	text.set_property(item.section, "tile_set", "ExtResource(\"%s\")" % tile_set_id)
+	return text.save()
+
+
+## Draws a tile layer see-through (`modulate`'s alpha; 1 removes the line).
+func set_layer_opacity(item: Layer, alpha: float) -> Error:
+	if item == null or item.data or item.section == null:
+		return ERR_INVALID_PARAMETER
+	var lines: PackedStringArray = text.lines
+	for i: int in range(item.section.start + 1, item.section.end):
+		if lines[i].begins_with("modulate = "):
+			lines.remove_at(i)
+			break
+	text.lines = lines
+	reparse()
+	if alpha < 0.999:
+		text.set_property(item.section, "modulate", "Color(1, 1, 1, %s)" % str(snappedf(clampf(alpha, 0.0, 1.0), 0.01)))
+	return text.save()
+
+
+## Copies a tile layer, its cells and settings, as `copy_name` just over it.
+func duplicate_layer(item: Layer, copy_name: String) -> Error:
+	if item == null or item.data or item.section == null:
+		return ERR_INVALID_PARAMETER
+	if not can_name_layer(copy_name):
+		return ERR_ALREADY_EXISTS
+	var block: PackedStringArray = text.lines.slice(item.section.start, item.section.end)
+	var header: String = block[0].replace("name=\"%s\"" % item.name, "name=\"%s\"" % copy_name)
+	var unique: RegEx = RegEx.create_from_string(" unique_id=\\d+")
+	block[0] = unique.sub(header, "")
+	if block[block.size() - 1] != "":
+		block.append("")
+	insert_text_lines(item.section.end, block)
 	return text.save()
 
 

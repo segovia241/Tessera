@@ -76,6 +76,17 @@ func run() -> void:
 	if node != null:
 		node.free()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(CHECK_MAP))
+	map = TEditorMap.load_from(project, MAP)
+	var ground_cells: int = map.layer("Ground").cells.cells.size()
+	check_eq(map.duplicate_layer(map.layer("Ground"), "GroundCopy"), OK, "duplicate: written")
+	map = TEditorMap.load_from(project, MAP)
+	var names_now: PackedStringArray = _names(map)
+	check(names_now.find("GroundCopy") == names_now.find("Ground") + 1 and map.layer("GroundCopy").cells.cells.size() == ground_cells, "duplicate: just over it, with its cells")
+	check_eq(map.set_layer_opacity(map.layer("Cover"), 0.5), OK, "opacity: written")
+	map = TEditorMap.load_from(project, MAP)
+	check(is_equal_approx(map.layer("Cover").opacity, 0.5) and is_equal_approx(map.layer("Ground").opacity, 1.0), "opacity: read back")
+	check_eq(map.set_layer_opacity(map.layer("Cover"), 1.0), OK, "opacity: back to whole")
+	check(not FileAccess.get_file_as_string(project.path_join("maps/littleroot_town.tscn")).contains("modulate = "), "opacity: whole writes no line")
 	TProjectService.delete_dir(project)
 
 

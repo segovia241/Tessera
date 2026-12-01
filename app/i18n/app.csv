@@ -47,6 +47,22 @@ APP_EDITOR_MODULE_DATA,Data,Datos
 APP_EDITOR_TAB_TILES,Tiles,Teselas
 APP_EDITOR_TAB_COLLISION,Collision,Colisión
 APP_EDITOR_TAB_PROPERTIES,Properties,Propiedades
+APP_EDITOR_TILESET,Tileset,Tileset
+APP_EDITOR_ZOOM,Zoom:,Zoom:
+APP_EDITOR_ZOOM_IN,Zoom in,Acercar
+APP_EDITOR_ZOOM_OUT,Zoom out,Alejar
+APP_EDITOR_TILES_COUNT,{w} × {h} tiles,{w} × {h} tiles
+APP_EDITOR_SELECTED,"Selected: ({x}, {y})","Elegido: ({x}, {y})"
+APP_EDITOR_TILE_SIZE,Tile size: {w} × {h},Tamaño de tile: {w} × {h}
+APP_EDITOR_STATUS_SIZE,{w} × {h} tiles · {zoom} %,{w} × {h} tiles · {zoom} %
+APP_EDITOR_STATUS_LAYERS,{n} layers ({names}),{n} capas ({names})
+APP_EDITOR_STATUS_MODIFIED,Modified,Modificado
+APP_EDITOR_STATUS_SAVED,Saved,Guardado
+APP_EDITOR_SHOW_MAPS_FOLDER,Show the maps' folder,Mostrar la carpeta de los mapas
+APP_EDITOR_LAYER_DUPLICATE,Duplicate layer,Duplicar capa
+APP_EDITOR_LAYER_OPTIONS,Layer options,Opciones de capa
+APP_EDITOR_LAYER_OPACITY,Opacity,Opacidad
+APP_EDITOR_LAYER_LOCK,Lock layer,Bloquear capa
 APP_MAPS_VIEW_KIND,By kind,Por tipo
 APP_MAPS_VIEW_GROUPS,Groups,Grupos
 APP_MAPS_VIEW_FOLDERS,Folders,Carpetas

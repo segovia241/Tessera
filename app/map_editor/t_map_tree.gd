@@ -18,13 +18,16 @@ enum View { KIND, GROUPS, FOLDERS }
 const GROUPS_FILE: String = "data/map_groups.json"
 ## The kinds' sections (`TMapProperties.Kind` values), in order.
 const KIND_SECTIONS: Array[Array] = [
-	["APP_MAPS_TOWNS", [1, 2]],
-	["APP_MAPS_ROUTES", [3, 6]],
-	["APP_MAPS_CAVES", [4]],
-	["APP_MAPS_UNDERWATER", [5]],
-	["APP_MAPS_INDOORS", [7]],
-	["APP_MAPS_OTHER", [0]],
+	["APP_MAPS_TOWNS", [1, 2], &"city"],
+	["APP_MAPS_ROUTES", [3, 6], &"route"],
+	["APP_MAPS_CAVES", [4], &"cave"],
+	["APP_MAPS_UNDERWATER", [5], &"water"],
+	["APP_MAPS_INDOORS", [7], &"house"],
+	["APP_MAPS_OTHER", [0], &"map"],
 ]
+## Each kind's icon on its maps (`TMapProperties.Kind` value to icon).
+const KIND_ICONS: Dictionary[int, StringName] = {0: &"map", 1: &"house", 2: &"city", 3: &"route", 4: &"cave", 5: &"water", 6: &"route", 7: &"house"}
+const ICON_SIZE: int = 16
 const KIND_INDOOR: int = 7
 const MENU_NEW_GROUP: int = 1000
 const MENU_UNGROUP: int = 1001
@@ -60,6 +63,7 @@ func _init() -> void:
 	filter = LineEdit.new()
 	filter.placeholder_text = "APP_EDITOR_FILTER_MAPS"
 	filter.clear_button_enabled = true
+	filter.right_icon = TIcons.texture(&"search", ICON_SIZE)
 	filter.text_changed.connect(func(_t: String) -> void: refresh())
 	add_child(filter)
 	tree = Tree.new()
@@ -67,6 +71,8 @@ func _init() -> void:
 	tree.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	tree.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	tree.allow_rmb_select = true
+	tree.add_theme_constant_override("icon_max_width", ICON_SIZE)
+	tree.add_theme_constant_override("draw_guides", 0)
 	tree.item_selected.connect(_on_selected)
 	tree.item_mouse_selected.connect(_on_mouse_selected)
 	add_child(tree)
@@ -178,7 +184,7 @@ func _fill_by_kind(root: TreeItem, shown: Dictionary[String, bool]) -> void:
 			if not (section[1] as Array).has(int(_info[res_path].get("kind", 0))):
 				continue
 			if heading == null:
-				heading = _heading(root, tr(str(section[0])))
+				heading = _heading(root, tr(str(section[0])).to_upper(), section[2] as StringName)
 			_add_with_children(heading, res_path, children, wanted)
 
 
@@ -195,7 +201,7 @@ func _add_with_children(parent: TreeItem, res_path: String, children: Dictionary
 func _fill_groups(root: TreeItem, shown: Dictionary[String, bool]) -> void:
 	var grouped: Dictionary[String, bool] = {}
 	for group: Dictionary in _groups:
-		var heading: TreeItem = _heading(root, str(group.get("name", "")))
+		var heading: TreeItem = _heading(root, str(group.get("name", "")), &"folder")
 		heading.set_metadata(0, {"group": str(group.get("name", ""))})
 		for res_path: String in group.get("maps", []) as Array:
 			grouped[res_path] = true
@@ -206,7 +212,7 @@ func _fill_groups(root: TreeItem, shown: Dictionary[String, bool]) -> void:
 		if grouped.has(res_path) or not shown.has(res_path):
 			continue
 		if loose == null:
-			loose = _heading(root, tr("APP_MAPS_NO_GROUP"))
+			loose = _heading(root, tr("APP_MAPS_NO_GROUP"), &"folder")
 		_map_item(loose, res_path, "")
 
 
@@ -225,14 +231,17 @@ func _folder(folders: Dictionary[String, TreeItem], folder: String) -> TreeItem:
 	if folders.has(folder):
 		return folders[folder]
 	var parent: TreeItem = _folder(folders, folder.get_base_dir() if folder.contains("/") else "")
-	var item: TreeItem = _heading(parent, folder.get_file() + "/")
+	var item: TreeItem = _heading(parent, folder.get_file() + "/", &"folder")
 	folders[folder] = item
 	return item
 
 
-func _heading(parent: TreeItem, title: String) -> TreeItem:
+func _heading(parent: TreeItem, title: String, icon: StringName = &"") -> TreeItem:
 	var item: TreeItem = tree.create_item(parent)
 	item.set_text(0, title)
+	if not icon.is_empty():
+		item.set_icon(0, TIcons.texture(icon, ICON_SIZE))
+		item.set_icon_modulate(0, Color(1, 1, 1, 0.75))
 	item.set_selectable(0, false)
 	item.set_custom_color(0, get_theme_color(&"text_secondary", TTokens.COLORS_TYPE) if has_theme_color(&"text_secondary", TTokens.COLORS_TYPE) else Color(0.7, 0.7, 0.7))
 	return item
@@ -241,6 +250,8 @@ func _heading(parent: TreeItem, title: String) -> TreeItem:
 func _map_item(parent: TreeItem, res_path: String, under: String) -> TreeItem:
 	var item: TreeItem = tree.create_item(parent)
 	item.set_text(0, pretty_name(res_path, under))
+	item.set_icon(0, TIcons.texture(KIND_ICONS.get(int((_info.get(res_path, {}) as Dictionary).get("kind", 0)), &"map"), ICON_SIZE))
+	item.set_icon_modulate(0, Color(1, 1, 1, 0.75))
 	item.set_tooltip_text(0, res_path)
 	item.set_metadata(0, res_path)
 	_listed.append(res_path)

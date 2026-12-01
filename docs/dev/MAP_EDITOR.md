@@ -131,6 +131,22 @@ unsaved changes asks first. The status line shows the map, its size in cells, th
 
 ## Layout (as porymap)
 
+The Maps module is laid out in cards (`_card`, the theme's `CardFlush`): the map list on the left
+(its title with the maps' folder, New map and New group), the toolbar (on its right the map's tile
+size, the grid and the player view as toggles), the map, the Tileset card under it (its title, the
+layer it is for, the sheet, the palette's zoom, `TTilePalette.zoom` stepping through `ZOOMS`, and
+"Animated tile"; a footer with the sheet's image, its tiles, the tile size, the zoom and the
+pencil's tile with its picture) and the side panel. The Layers card (the Tiles tab) has Add,
+Duplicate (`TEditorMap.duplicate_layer`: the node copied, cells and all, just over it) and the
+painted layer's menu, and "Layer options": opacity (the node's `modulate` alpha,
+`set_layer_opacity`, drawn see-through in the view; written when the slider is let go), Lock layer
+(`TMapView.locked_layers`: the editor does not paint it; not saved) and the grid. The status line
+runs across the bottom: the map (" •" when changed), its size and the zoom, its tile layers,
+Modified / Saved, the cell under the pointer and the painted layer's tile there. Map tree items
+carry an icon by kind (`TMapTree.KIND_ICONS`) and the By kind sections an icon and capitals.
+Not taken from the reference design: layer blending, a snap toggle and a settings module (nothing
+in Tessera does them yet).
+
 A rail on the far left holds the editor's modules: Maps (everything below) and Data, the module
 tabs about the whole project rather than one map (`"area": &"data"` in `TAppModule.editor_tabs`:
 the Pokémon module's marts), shown only when there is one. `show_tab_id` opens a tab of either.

@@ -380,6 +380,14 @@ func _test_layers(editor: TEditorScreen) -> void:
 	check(editor.change_layers(func() -> Error: return editor.map.move_layer(editor.map.layer("Details"), 1), "Details"), "layers: moved")
 	await _frames(2)
 	check(is_equal_approx(view.zoom, 3.0) and view.offset.is_equal_approx(Vector2(40, 24)), "layers: changing them keeps the zoom and the place (%s, %s)" % [view.zoom, view.offset])
+	editor.set_active_layer(editor.map.layer("Details"))
+	view.stamp = TTileStamp.single(TTileCells.Tile.make(0, Vector2i(1, 1)))
+	view.locked_layers["Details"] = true
+	check(not view.can_paint(), "layers: a locked layer cannot be painted")
+	view.locked_layers.clear()
+	check(view.can_paint(), "layers: unlocked it can")
+	check(editor.duplicate_layer(editor.map.layer("Details")) and editor.map.layer("DetailsCopy") != null and view.active_layer == editor.map.layer("DetailsCopy"), "layers: duplicated, the copy painted")
+	check(editor.change_layers(func() -> Error: return editor.map.remove_layer(editor.map.layer("DetailsCopy"))), "layers: the copy removed")
 	check(editor.change_layers(func() -> Error: return editor.map.remove_layer(editor.map.layer("Details"))) and editor.map.layer("Details") == null, "layers: removed")
 
 
@@ -414,7 +422,7 @@ func _test_map_tree(editor: TEditorScreen) -> void:
 	var headings: PackedStringArray = PackedStringArray()
 	for child: TreeItem in tree.tree.get_root().get_children():
 		headings.append(child.get_text(0))
-	check(headings.has(tr("APP_MAPS_TOWNS")) and headings.has(tr("APP_MAPS_ROUTES")), "tree: by kind, towns and routes (%s)" % ", ".join(headings))
+	check(headings.has(tr("APP_MAPS_TOWNS").to_upper()) and headings.has(tr("APP_MAPS_ROUTES").to_upper()), "tree: by kind, towns and routes (%s)" % ", ".join(headings))
 	var house: String = "res://maps/littleroot_town_brendans_house_1f.tscn"
 	if editor.maps.has(house):
 		check_eq(tree.parent_of(house), "res://maps/littleroot_town.tscn", "tree: a house hangs under the town it leads out to")
