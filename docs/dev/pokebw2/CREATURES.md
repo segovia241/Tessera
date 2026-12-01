@@ -81,6 +81,11 @@ newest the games have: three requests (`pokemon-species`, its default `pokemon`,
   evolution's condition only day or night). A learnset PokéAPI only has part of is left too
   (`learnset_within`): both are Scarlet and Violet's, and Showdown's has the moves later updates
   added. So is an evolution item that is one of the species' ways (Sinistcha's teacups).
+- Speed: `TSpeciesBuilder` asks for what a species needs in parallel (`TPokeApi.prefetch`,
+  `PARALLEL` 6 at a time: its chain and varieties, then the chain's species and the forms) and then
+  reads it kept. Measured in the editor (2026-12-01): bringing Charizard and its forms 13.1 s → 6.1 s,
+  syncing Pikachu (17 varieties) 42.9 s → 11.6 s with nothing kept; 22 ms and 221 ms with the answers
+  kept (the rest is the network).
 - **PokéAPI** also brings the species' forms, as `TSpeciesBuilder` makes them with the Showdown layer
   (docs/dev/pokebw2/SPECIES_LAYER.md; `TSpeciesFiles.sync_forms`): a form Tessera has gets its
   battle numbers that differ (types, stats, abilities, height, weight) written to the project, one

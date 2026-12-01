@@ -17,6 +17,8 @@ extends RefCounted
 const BASE_URL: String = "https://pokeapi.co/api/v2/"
 const CACHE_DIR: String = "user://pokeapi_cache"
 const TIMEOUT: float = 20.0
+## How many requests `prefetch` has open at once.
+const PARALLEL: int = 6
 ## Newest first: each entry is one game with its DLC.
 const LEARNSET_GAMES: Array[Array] = [["scarlet-violet", "the-teal-mask", "the-indigo-disk"],
 	["sword-shield", "the-isle-of-armor", "the-crown-tundra"], ["brilliant-diamond-shining-pearl"], ["ultra-sun-ultra-moon"],
@@ -56,6 +58,48 @@ func get_json(path: String) -> Variant:
 	if kept != null:
 		return kept
 	return await _download(path)
+
+
+## Asks for every path of `paths` not kept yet, `PARALLEL` at a time, and keeps the answers; returns
+## when all have come (or failed: a failed one is asked for again when read).
+func prefetch(paths: PackedStringArray) -> void:
+	if offline or _host == null or not _host.is_inside_tree():
+		return
+	var wanted: PackedStringArray = PackedStringArray()
+	for path: String in paths:
+		if not path.is_empty() and not wanted.has(path) and from_cache(path) == null:
+			wanted.append(path)
+	var pending: Array[int] = [0]
+	var next: Array[int] = [0]
+	var start_one: Callable = func(start: Callable) -> void:
+		if next[0] >= wanted.size():
+			return
+		var path: String = wanted[next[0]]
+		next[0] += 1
+		var request: HTTPRequest = HTTPRequest.new()
+		request.timeout = TIMEOUT
+		_host.add_child(request)
+		pending[0] += 1
+		request.request_completed.connect(func(result: int, code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
+			if result == HTTPRequest.RESULT_SUCCESS and code == 200:
+				var text: String = body.get_string_from_utf8()
+				if JSON.parse_string(text) is Dictionary:
+					DirAccess.make_dir_recursive_absolute(cache_dir)
+					var out: FileAccess = FileAccess.open(_cache_file(path), FileAccess.WRITE)
+					if out != null:
+						out.store_string(text)
+						out.close()
+			request.queue_free()
+			pending[0] -= 1
+			start.call(start))
+		if request.request(_url(path)) != OK:
+			request.queue_free()
+			pending[0] -= 1
+			start.call(start)
+	for i: int in mini(PARALLEL, wanted.size()):
+		start_one.call(start_one)
+	while pending[0] > 0:
+		await _host.get_tree().process_frame
 
 
 ## The kept answer of `path`, or null.

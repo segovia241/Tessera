@@ -56,6 +56,7 @@ func build(number: int) -> Dictionary:
 		return {}
 	var slug: String = str(species["name"])
 	var shown: String = TShowdownLayer.species_name(slug, TPokeApi.english_name(species))
+	await _prefetch_all(species)
 	var names: Dictionary[String, String] = await _chain_names(species)
 	var chain: Dictionary = {}
 	if species.get("evolution_chain") is Dictionary:
@@ -341,6 +342,32 @@ func learnset_of(pokemon: Dictionary, showdown_id: String) -> Dictionary:
 				out[move] = []
 			(out[move] as Array).append(source)
 	return out
+
+
+## Asks PokéAPI at once (`TPokeApi.prefetch`) for what `build` reads of a species: its chain and
+## varieties, then the chain's species and the varieties' forms; `build` then reads them kept.
+func _prefetch_all(species: Dictionary) -> void:
+	var first: PackedStringArray = PackedStringArray()
+	if species.get("evolution_chain") is Dictionary:
+		first.append(str((species["evolution_chain"] as Dictionary)["url"]))
+	for variety: Variant in species.get("varieties", []):
+		first.append(str(((variety as Dictionary)["pokemon"] as Dictionary)["url"]))
+	await api.prefetch(first)
+	var second: PackedStringArray = PackedStringArray()
+	var chain: Variant = TPokeApi.from_cache(first[0]) if not first.is_empty() and species.get("evolution_chain") is Dictionary else null
+	var pending: Array = [(chain as Dictionary).get("chain", {})] if chain is Dictionary else []
+	while not pending.is_empty():
+		var node: Dictionary = pending.pop_back() as Dictionary
+		if node.is_empty():
+			continue
+		second.append(str((node["species"] as Dictionary)["url"]))
+		pending.append_array(node.get("evolves_to", []) as Array)
+	for path: String in first:
+		var pokemon: Variant = TPokeApi.from_cache(path)
+		if pokemon is Dictionary:
+			for form: Variant in (pokemon as Dictionary).get("forms", []):
+				second.append(str((form as Dictionary)["url"]))
+	await api.prefetch(second)
 
 
 ## Showdown's names of the species of `species`' evolution chain, by PokéAPI name.
