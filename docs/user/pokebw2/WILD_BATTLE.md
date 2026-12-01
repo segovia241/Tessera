@@ -35,5 +35,12 @@ you are on. "Open screen" → battle → "battle · wild" starts one against a l
   and wait for `finished(outcome)` (`won`, `ran`, `caught`, `blacked_out`). Context keys:
   `can_run`, `environment` (`grass`, `dark_grass`, `water`, `cave`), `music` (an AudioStream).
 - `TBw2WildBattle.default_music`: the music of every wild battle that brings none.
+- The other sounds of a wild battle are static properties of `TBw2WildBattle`, set from any script
+  (for instance a `tessera_boot.gd` of your own: `TBw2WildBattle.escape_sound = load("res://...")`):
+  `victory_music` (after a win or a catch; a battle's context `victory_music` overrides it),
+  `capture_fanfare` (plays in place of the music as "Gotcha!" starts; the victory music follows
+  when it ends), `level_up_fanfare` (over the paused music), `escape_sound` (once "Got away
+  safely!" is written). Set one to `null` to play nothing there. The hit, Ball and fainting sounds
+  are in the battle scene: see [BATTLE_SCENE.md](BATTLE_SCENE.md).
 - The screen is `battle` (`addons/tessera_pokebw2/screens/battle/bw2_battle_screen.tscn`); its
   `environments` set the backdrop's colours per environment.

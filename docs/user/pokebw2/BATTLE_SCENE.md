@@ -88,6 +88,24 @@ still images: set `front_dir` and `back_dir` to folders with one image per speci
 
 Move types and Max Move names that the battle does not send come from `battle_data.tres`.
 
+## Sounds
+
+Every sound of the scene is a property you can swap in the Inspector, with any `AudioStream`
+(`.ogg` is best; cut the silence at its start so it plays on the frame of the hit):
+
+- **Hits**, on `Presenter`: `hit_sound` (normal effectiveness), `hit_super_sound` (super
+  effective), `hit_weak_sound` (not very effective). A critical hit sounds by its effectiveness,
+  as in the games. The ones it brings are in `addons/tessera_pokebw2/audio/se/` (`hit_normal.ogg`,
+  `hit_super.ogg`, `hit_weak.ogg`): replace those files to change them for every battle, or point
+  the properties at your own.
+- **HP bar filling**, on `Presenter`: `heal_sound`.
+- **Poké Balls and fainting**, on `Effects`: `ball_throw_sound`, `ball_open_sound`,
+  `ball_close_sound`, `ball_bounce_sound`, `ball_shake_sound`, `ball_caught_sound`, `faint_sound`,
+  and `land_sounds` (a Pokémon landing: under 50 kg, from 50 kg, from 150 kg).
+
+The music and fanfares of wild battles (capture, escape, level up, victory) are not in the scene:
+see [WILD_BATTLE.md](WILD_BATTLE.md).
+
 ## Speed and animations
 
 Select `Presenter` to change how long messages stay (`message_time`), how fast HP bars move

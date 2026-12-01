@@ -595,6 +595,19 @@ frames.
   the player is choosing (see `BATTLE_CAMERA.md`); idle costs nothing else. Allocation happens only when an event plays
   (message strings, a `Tween` per animation).
 
+### Hit sounds
+
+A hit sounds by how well the move worked, as B2W2 (`btlv_core.c`, `BtlvCore_PlayDamageSE`:
+`SEQ_SE_KOUKA_M` normal, `_H` super effective, `_L` not very effective) and pokeemerald
+(`effectivenesssound`): `TBattlePresenter.hit_sound`, `hit_super_sound` and `hit_weak_sound`
+(`_play_hit_sound`). None of B2W2, pokeemerald or Essentials has a sound of its own for a critical
+hit: it sounds by its effectiveness and only its line says it.
+
+The files (`audio/se/hit_normal.ogg`, `hit_super.ogg`, `hit_weak.ogg`) are the owner's
+(2026-11-30, from `~/Documents/GitHub/audios`), cut where they start sounding (the normal one had
+93 ms of silence, the weak one 16 ms). B2W2's own cannot be rendered whole: each has a part on the
+PSG noise channel, which `tools/pokebw2/import_ui_sounds.py`'s renderer lacks.
+
 ### Sprites (`addons/tessera_pokebw2/battle/sprites/`)
 
 Battle Pokémon are animated exactly as in NoomEngine (`addons/nova_battle/stage/species_sprites.gd`,

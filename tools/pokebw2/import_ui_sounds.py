@@ -37,6 +37,7 @@ SOUNDS = {
     "toujou_mid": "the same, from 50 kg",
     "toujou_large": "the same, from 150 kg",
     "message": "the level-up stats window shows its next page or closes (plist_item.c, btlv_scu.c)",
+    "nigeru": "a battle is fled: \"Got away safely!\", a wild Pokémon fleeing (btl_server_flow.c, SC_MSG_STD_SE 0x48 and 0x4b)",
 }
 ## Sounds taken from the game running in DeSmuME instead of rendered: NoomEngine's renderer has no
 ## PSG noise channel, which SEQ_SE_TB_START plays on. It was recorded in Route 20's trainer battle
@@ -44,7 +45,12 @@ SOUNDS = {
 ## channel to the end of its second note (0.56 s), and raised 11 dB, as much as the renderer raises
 ## SEQ_SE_TB_KARA over the same recording, so the two keep the game's balance. It is kept in the
 ## repository; this script never writes it.
-RECORDED = {"tb_start"}
+## SEQ_SE_NIGERU (PLAYER_SE_PSG, program 126) is on the same noise channel. It was recorded fleeing the
+## capture test's wild battle (`states_cmd.dst`, Run touched at frame 140) with every channel but 15
+## muted: it takes the channel from the music's drums as "Got away safely!" is written (frame 230.5)
+## and is cut at frame 298, before the drums take it back, with a 10 ms fade; raised 11 dB as
+## SEQ_SE_TB_START. Kept in the repository as well.
+RECORDED = {"tb_start", "nigeru"}
 JINGLES = {
     "lvup": "a Pokémon grows a level in battle (btl_client.c, SEQ_ME_LVUP)",
     "pokeget": "a wild Pokémon is caught (btl_client.c, BALL_THROW_SEQ_MSG: SEQ_ME_POKEGET, 0x518)",

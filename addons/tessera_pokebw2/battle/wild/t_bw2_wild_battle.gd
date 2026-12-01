@@ -108,6 +108,10 @@ static var level_up_fanfare: AudioStream = preload("res://addons/tessera_pokebw2
 ## starts (`btl_client.c`, `BALL_THROW_SEQ_MSG`: `BtlvEffect_PlayBgmNoPinch(0x518)`) and, once it is
 ## over, the victory music (`BALL_THROW_SEQ_CAUGHT_MSG`: `SEQ_BGM_WIN1`).
 static var capture_fanfare: AudioStream = preload("res://addons/tessera_pokebw2/audio/me/pokeget.ogg")
+## The sound of a battle fled (`SEQ_SE_NIGERU`), once "Got away safely!" or "fled using its item" is
+## written (`btl_server_flow.c` sends it with the line, `SC_MSG_STD_SE`; `BattleClient_ScMsgStdSE`
+## plays it when the line is done). Recorded from the game: the renderer has no PSG noise channel.
+static var escape_sound: AudioStream = preload("res://addons/tessera_pokebw2/audio/se/nigeru.ogg")
 static var _field_music: AudioStream = null
 static var _music_started: bool = false
 
@@ -824,9 +828,23 @@ func _play_run(event: TBattleEvent) -> void:
 		await _say(&"BW2_BATTLE_COULDNT_ESCAPE")
 		return
 	if event.arg(2) == "item":
-		await _say(&"BW2_BATTLE_FLED_USING", {"pokemon": scene.presenter.name_of(event.actor), "item": _item_name(event.arg(3))})
+		await _say_with_sound(&"BW2_BATTLE_FLED_USING", {"pokemon": scene.presenter.name_of(event.actor), "item": _item_name(event.arg(3))}, escape_sound)
 		return
-	await _say(&"BW2_BATTLE_GOT_AWAY")
+	await _say_with_sound(&"BW2_BATTLE_GOT_AWAY", {}, escape_sound)
+
+
+## Says a line and plays `sound` once it is written, as B2W2's lines with a sound effect
+## (`BattleClient_ScMsgStdSE`: `GFL_SndSEPlay` when the message is just done).
+func _say_with_sound(key: StringName, args: Dictionary, sound: AudioStream) -> void:
+	var box: TBattleMessageBox = scene.message_box
+	var play: Callable = func() -> void: TAudio.play_ui(sound)
+	var waits: bool = sound != null and box != null and scene.presenter.speed > 0.0
+	if waits:
+		box.typed.connect(play, CONNECT_ONE_SHOT)
+	await _say(key, args)
+	if waits and box.typed.is_connected(play):
+		box.typed.disconnect(play)
+		play.call()
 
 
 func _play_item(event: TBattleEvent) -> void:
