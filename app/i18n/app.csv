@@ -636,7 +636,7 @@ APP_CREATURES_EMPTY_MESSAGE,Choose a species on the list to see and change its d
 APP_CREATURES_CHANGED,Changed in this project,Cambiada en este proyecto
 APP_CREATURES_ORIGINAL,As in Tessera,Como en Tessera
 APP_CREATURES_RESTORE,Restore original,Restaurar original
-APP_CREATURES_RESTORE_ASK,"{species} will have Tessera's types, stats, abilities and the rest of its battle data again in this project.","{species} volverá a tener en este proyecto los tipos, estadísticas, habilidades y demás datos de combate de Tessera."
+APP_CREATURES_RESTORE_ASK,"{species} will have Tessera's battle data, moves and evolutions again in this project.","{species} volverá a tener en este proyecto los datos de combate, movimientos y evoluciones de Tessera."
 APP_CREATURES_TYPES,Types,Tipos
 APP_CREATURES_NONE,None,Ninguno
 APP_CREATURES_ABILITIES,Abilities,Habilidades
@@ -673,3 +673,31 @@ APP_CREATURES_FEMALE,Female,Hembra
 APP_CREATURES_HEIGHT,Height,Altura
 APP_CREATURES_WEIGHT,Weight,Peso
 APP_CREATURES_EGG_GROUP,Egg group,Grupo huevo
+APP_CREATURES_PAGE_BATTLE,Battle,Combate
+APP_CREATURES_PAGE_MOVES,Moves,Movimientos
+APP_CREATURES_PAGE_EVOLUTION,Evolution,Evolución
+APP_CREATURES_MOVES_LEVEL,By level,Por nivel
+APP_CREATURES_MOVES_TM,TMs and HMs,MT y MO
+APP_CREATURES_MOVES_EGG,Egg moves,Movimientos huevo
+APP_CREATURES_MOVES_TUTOR,Tutor moves,Movimientos de tutor
+APP_CREATURES_LEVEL_SHORT,Lv.,Nv.
+APP_CREATURES_ADD_MOVE,Add move,Añadir movimiento
+APP_CREATURES_REMOVE_MOVE,Remove this move,Quitar este movimiento
+APP_CREATURES_REMOVE,Remove,Quitar
+APP_CREATURES_EVOLVES_FROM,Evolves from,Evoluciona de
+APP_CREATURES_EVOLVES_FROM_NONE,It does not evolve from another species,No evoluciona de otra especie
+APP_CREATURES_EVOLVES_INTO,Evolves into,Evoluciona en
+APP_CREATURES_EVOLVES_INTO_NONE,It does not evolve,No evoluciona
+APP_CREATURES_ADD_EVOLUTION,Add evolution,Añadir evolución
+APP_CREATURES_OPEN,Open,Abrir
+APP_CREATURES_NO_ITEM,No item,Sin objeto
+APP_CREATURES_EVO_LEVEL,At a level,Al llegar a un nivel
+APP_CREATURES_EVO_FRIENDSHIP,With high friendship,Con amistad alta
+APP_CREATURES_EVO_HOLD,Levelling up holding an item,Subiendo de nivel con un objeto
+APP_CREATURES_EVO_MOVE,Levelling up knowing a move,Subiendo de nivel con un movimiento
+APP_CREATURES_EVO_ITEM,Using an item,Usando un objeto
+APP_CREATURES_EVO_TRADE,By trade,Por intercambio
+APP_CREATURES_EVO_OTHER,Other,Otro
+APP_CREATURES_EVO_ANY_TIME,Any time,A cualquier hora
+APP_CREATURES_EVO_DAY,By day,De día
+APP_CREATURES_EVO_NIGHT,At night,De noche

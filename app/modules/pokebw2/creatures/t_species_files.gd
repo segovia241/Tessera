@@ -6,6 +6,12 @@ extends RefCounted
 ## B2W2's tables), which the editor only reads: nothing is ever written outside the project.
 
 const STATS: PackedStringArray = ["hp", "atk", "def", "spa", "spd", "spe"]
+## The learnset's lists in the files and the letter of each in the Dex's sources ("9L24", "5M").
+const LEARN_KINDS: Dictionary[String, String] = {"levelup": "L", "tm": "M", "egg": "E", "tutor": "T"}
+## Every field the Creatures module edits on a species (Restore original removes them).
+const FIELDS: PackedStringArray = ["types", "base_stats", "abilities", "catch_rate", "base_exp", "growth", "ev_yield",
+	"gender", "gender_ratio", "height_m", "weight_kg", "egg_groups", "learnset", "prevo", "evos", "evo_type", "evo_level",
+	"evo_item", "evo_move", "evo_condition"]
 const EGG_GROUPS: PackedStringArray = ["Monster", "Water 1", "Bug", "Flying", "Field", "Fairy", "Grass", "Human-Like",
 	"Water 3", "Mineral", "Amorphous", "Water 2", "Ditto", "Dragon", "Undiscovered"]
 
@@ -111,4 +117,37 @@ static func original_value(species_name: String, key: String) -> Variant:
 			return TBw2SpeciesData.ev_yield(species_name)
 		"growth":
 			return TPokemonGrowth.curve_of(species_name)
+		"learnset":
+			return learnset_lists(species)
+		"evos":
+			return Array(species.evos)
 	return species.get(key)
+
+
+## A species' learnset in the files' form: of each kind (level up, TM, egg, tutor), the moves of the
+## newest generation that has that kind, as `TPokemon.level_up_moves` reads level up (a move's first
+## level there). Level up sorted by level, the rest by id.
+static func learnset_lists(species: BattleSpecies) -> Dictionary:
+	var learnset: Dictionary[StringName, PackedStringArray] = species.get_learnset()
+	var out: Dictionary = {}
+	for kind: String in LEARN_KINDS:
+		var found: Array = []
+		for generation: int in range(9, 0, -1):
+			var prefix: String = "%d%s" % [generation, LEARN_KINDS[kind]]
+			for move_id: StringName in learnset:
+				for source: String in learnset[move_id]:
+					if source.begins_with(prefix):
+						if kind == "levelup":
+							found.append([int(source.substr(prefix.length())), String(move_id)])
+						else:
+							found.append(String(move_id))
+						break
+			if not found.is_empty():
+				break
+		if kind == "levelup":
+			found.sort_custom(func(a: Array, b: Array) -> bool:
+				return int(a[0]) < int(b[0]) or (int(a[0]) == int(b[0]) and str(a[1]) < str(b[1])))
+		else:
+			found.sort()
+		out[kind] = found
+	return out

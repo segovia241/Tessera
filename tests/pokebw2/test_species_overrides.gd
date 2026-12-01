@@ -12,11 +12,11 @@ func run() -> void:
 	var made_dir: bool = not DirAccess.dir_exists_absolute(dir)
 	DirAccess.make_dir_recursive_absolute(dir)
 	_write(dir.path_join("pikachu.json"), {"types": ["Water"], "base_stats": {"hp": 200}, "abilities": {"0": "torrent"},
-		"catch_rate": 3, "base_exp": 999, "ev_yield": {"spe": 3}, "growth": "fast",
+		"catch_rate": 3, "base_exp": 999, "ev_yield": {"spe": 3}, "growth": "fast", "evos": ["Raichu", "Zzmon"],
 		"learnset": {"levelup": [[1, "watergun"], [5, "surf"]], "tm": ["icebeam"]}})
 	_write(dir.path_join("zzmon.json"), {"new": true, "name": "Zzmon", "num": 9001, "types": ["Fire", "Flying"],
 		"base_stats": {"hp": 80, "atk": 90, "def": 70, "spa": 100, "spd": 70, "spe": 95}, "abilities": {"0": "blaze"},
-		"gender_ratio": {"M": 0.875, "F": 0.125}, "height_m": 1.5, "weight_kg": 40.0, "growth": "slow", "catch_rate": 45,
+		"gender_ratio": {"M": 0.875, "F": 0.125}, "height_m": 1.5, "weight_kg": 40.0, "growth": "slow", "catch_rate": 45, "prevo": "Pikachu", "evo_level": 20,
 		"learnset": {"levelup": [[1, "ember"], [1, "tackle"], [20, "flamethrower"]]}})
 	BattleDex.forget()
 	var pikachu: BattleSpecies = BattleDex.get_species("pikachu")
@@ -36,6 +36,8 @@ func run() -> void:
 	var mon: TPokemon = TPokemon.create("Zzmon", 25)
 	check(mon != null and mon.moves == PackedStringArray(["ember", "tackle", "flamethrower"]) and mon.growth_curve() == "slow" and mon.max_hp() > 0,
 		"a Pokémon of it: its moves, curve and stats")
+	var grown: TPokemon = TPokemon.create("Pikachu", 20)
+	check_eq(TBw2Evolution.by_level(grown), "Zzmon", "an evolution the project adds: Pikachu at level 20 into the new species")
 	var engine: TShowdownEngine = TShowdownEngine.new()
 	var lines: PackedStringArray = PackedStringArray()
 	var winner: Array[String] = [""]

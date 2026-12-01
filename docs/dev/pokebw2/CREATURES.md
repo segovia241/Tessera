@@ -42,13 +42,25 @@ Species (`TCreaturesPanel`) and the species graphics (moved there from Data).
   Types, Abilities (first, second, hidden), Base stats (bars, the total, Tessera's value beside a
   changed stat), Training (catch rate, base experience, growth, EVs given) and Body and breeding
   (gender or ratio, height, weight, egg groups).
+- Moves page: by level (level and move, shown sorted by level), TMs, egg moves and tutor moves
+  (add, remove). Tessera's learnset is shown as the game reads it: of each kind, the newest
+  generation that has it (`TSpeciesFiles.learnset_lists`, the rule of `TPokemon.level_up_moves`).
+  The first change writes the whole learnset to the project, as `learnset` replaces it whole.
+- Evolution page: what it evolves from (with a button to open it) and each species it evolves
+  into, with how (at a level, high friendship, levelling up holding an item or knowing a move,
+  using an item, trade, other) and when (any time, by day, at night, or the Dex's own text kept).
+  How a species evolves is written on the evolved species (`prevo`, `evo_type`, `evo_level`,
+  `evo_item`, `evo_move`, `evo_condition`), the list on the one that evolves (`evos`). Adding one
+  makes it evolve at level 16; removing one the project added gives the evolved species back
+  how it evolved in Tessera (Pikachu from Pichu again), removing one Tessera had leaves it
+  evolving from nothing.
+- Restore original removes every field the module edits (`TSpeciesFiles.FIELDS`).
 - Every change is written at once to the opened project's `data/species/<id>.json` by
   `TSpeciesFiles`, which keeps only the changed fields; Restore original removes the battle fields
   and the file when nothing is left. Tessera's own data (the addon's `.tres` and tables) is only
   read, to show and compare; the editor never writes it.
 
-Not yet: moves (learnset), evolutions, new species, and the graphics, Pokédex and map pages inside
-the sheet.
+Not yet: new species, and the graphics, Pokédex and map pages inside the sheet.
 
 Tested by `tests/app/test_creatures_panel.gd` (written only in the project, only what changed,
 Tessera's species unchanged, Restore original) and `tests/pokebw2/test_species_overrides.gd`: a changed Pikachu and a new species, in the Dex,

@@ -2,10 +2,16 @@ class_name TCreaturesPanel
 extends HBoxContainer
 ## The editor's Creatures module: the project's species (left: searched by name or number, with
 ## their icons) and the chosen one's sheet. Its header shows the species and whether the project
-## changes it, with Restore original. Its Battle page: types, base stats (bars, Tessera's value beside
-## a changed one, the total), abilities (first, second, hidden), B2W2's catch rate, base experience,
-## growth and EV yield, gender, height, weight and egg groups. Every change is written at once to the
-## project's `data/species/<id>.json` (`TSpeciesFiles`); Tessera's own data is only read.
+## changes it, with Restore original; then three pages.
+## - Battle: types, base stats (bars, Tessera's value beside a changed one, the total), abilities
+##   (first, second, hidden), B2W2's catch rate, base experience, growth and EV yield, gender,
+##   height, weight and egg groups.
+## - Moves: by level (level and move), TMs, egg moves and tutor moves.
+## - Evolution: what it evolves from, and each species it evolves into, with how (level, friendship,
+##   held item, known move, item, trade) and when (any time, day, night). How a species evolves is
+##   kept on the evolved one, as the Dex does.
+## Every change is written at once to the project's `data/species/<id>.json` (`TSpeciesFiles`);
+## Tessera's own data is only read.
 
 ## A species' data changed (written).
 signal changed(species_name: String)
@@ -13,16 +19,30 @@ signal changed(species_name: String)
 const LIST_WIDTH: float = 280.0
 const ICON: int = 32
 const STAT_MAX: int = 255
+const PAGES: PackedStringArray = ["APP_CREATURES_PAGE_BATTLE", "APP_CREATURES_PAGE_MOVES", "APP_CREATURES_PAGE_EVOLUTION"]
+const PAGE_BATTLE: int = 0
+const PAGE_MOVES: int = 1
+const PAGE_EVOLUTION: int = 2
+## How a species evolves (`evo_type`, "" by level) and its text; others the Dex has (`levelExtra`,
+## `other`) are shown as Other and kept.
+const EVO_METHODS: Array[Array] = [["", "APP_CREATURES_EVO_LEVEL"], ["levelFriendship", "APP_CREATURES_EVO_FRIENDSHIP"],
+	["levelHold", "APP_CREATURES_EVO_HOLD"], ["levelMove", "APP_CREATURES_EVO_MOVE"], ["useItem", "APP_CREATURES_EVO_ITEM"],
+	["trade", "APP_CREATURES_EVO_TRADE"], ["other", "APP_CREATURES_EVO_OTHER"]]
+## When it evolves (`evo_condition`, as the Dex writes it; `TBw2Evolution` reads day and night).
+const EVO_TIMES: Array[Array] = [["", "APP_CREATURES_EVO_ANY_TIME"], ["during the day", "APP_CREATURES_EVO_DAY"],
+	["at night", "APP_CREATURES_EVO_NIGHT"]]
+const DEFAULT_EVO_LEVEL: int = 16
+## How a species evolves, kept on it (removing an evolution the project added brings them back).
+const EVOLUTION_KEYS: PackedStringArray = ["prevo", "evo_type", "evo_level", "evo_item", "evo_move", "evo_condition"]
 const GENDER_MODES: PackedStringArray = ["APP_CREATURES_GENDER_RATIO", "APP_CREATURES_GENDER_MALE", "APP_CREATURES_GENDER_FEMALE", "APP_CREATURES_GENDER_NONE"]
-## The fields of the Battle page (Restore original brings them back).
-const BATTLE_KEYS: PackedStringArray = ["types", "base_stats", "abilities", "catch_rate", "base_exp", "growth", "ev_yield",
-	"gender", "gender_ratio", "height_m", "weight_kg", "egg_groups"]
 
 static var _ability_names: Dictionary[String, String] = {}
 static var _ability_ids: Dictionary[String, String] = {}
 
 var project_dir: String = ""
 var species_name: String = ""
+## The page shown (`PAGE_BATTLE`, `PAGE_MOVES`, `PAGE_EVOLUTION`), kept when another species is chosen.
+var page: int = PAGE_BATTLE
 var list: ItemList = null
 var search: LineEdit = null
 var _listed: PackedStringArray = PackedStringArray()
@@ -84,9 +104,9 @@ func set_field(key: String, value: Variant) -> void:
 	changed.emit(species_name)
 
 
-## Brings the Battle page's fields back to Tessera's values.
-func restore_battle() -> void:
-	TSpeciesFiles.restore(project_dir, species_name, BATTLE_KEYS)
+## Brings every field of the species back to Tessera's values.
+func restore_original() -> void:
+	TSpeciesFiles.restore(project_dir, species_name, TSpeciesFiles.FIELDS)
 	_mark_listed(species_name)
 	changed.emit(species_name)
 	_build_sheet()
@@ -128,6 +148,28 @@ func _build_sheet() -> void:
 		_sheet.add_child(empty)
 		return
 	_sheet.add_child(_header())
+	var tabs: TabBar = TabBar.new()
+	for key: String in PAGES:
+		tabs.add_tab(key)
+	tabs.current_tab = page
+	tabs.tab_changed.connect(show_page)
+	_sheet.add_child(tabs)
+	match page:
+		PAGE_MOVES:
+			_build_moves()
+		PAGE_EVOLUTION:
+			_build_evolution()
+		_:
+			_build_battle()
+
+
+## Shows one page of the sheet.
+func show_page(index: int) -> void:
+	page = index
+	_build_sheet.call_deferred()
+
+
+func _build_battle() -> void:
 	var row: HFlowContainer = HFlowContainer.new()
 	row.add_theme_constant_override("h_separation", TTokens.SPACE_M)
 	row.add_theme_constant_override("v_separation", TTokens.SPACE_M)
@@ -170,7 +212,7 @@ func _header() -> Control:
 
 func ask_restore() -> TConfirmDialog:
 	var d: TConfirmDialog = TConfirmDialog.ask(self, tr("APP_CREATURES_RESTORE"), tr("APP_CREATURES_RESTORE_ASK").format({"species": species_name}), tr("APP_CREATURES_RESTORE"), true)
-	d.confirmed.connect(restore_battle)
+	d.confirmed.connect(restore_original)
 	return d
 
 
@@ -387,6 +429,298 @@ func _breeding_card() -> Control:
 	return _card(box, TTokens.SPACE_M)
 
 
+## The learnset as the game will see it (the project's, else Tessera's).
+func learnset() -> Dictionary:
+	return (TSpeciesFiles.value(project_dir, species_name, "learnset") as Dictionary).duplicate(true)
+
+
+## Writes the whole learnset (the project's replaces Tessera's whole). Level up is kept in its order,
+## so an entry keeps its index while its level is being changed; the page shows it sorted.
+func write_learnset(lists: Dictionary) -> void:
+	set_field("learnset", lists)
+
+
+## Adds a move learnt at `level` (level up) or to a list ("tm", "egg", "tutor").
+func add_move(kind: String, move_id: String, level: int = 1) -> void:
+	var lists: Dictionary = learnset()
+	var entries: Array = lists.get(kind, []) as Array
+	if kind == "levelup":
+		entries.append([level, move_id])
+	elif not entries.has(move_id):
+		entries.append(move_id)
+		entries.sort()
+	lists[kind] = entries
+	write_learnset(lists)
+
+
+## Removes the entry at `index` of a learnset list.
+func remove_move(kind: String, index: int) -> void:
+	var lists: Dictionary = learnset()
+	var entries: Array = lists.get(kind, []) as Array
+	if index >= 0 and index < entries.size():
+		entries.remove_at(index)
+	lists[kind] = entries
+	write_learnset(lists)
+
+
+## Changes the level or the move of a level-up entry.
+func set_levelup(index: int, level: int, move_id: String) -> void:
+	var lists: Dictionary = learnset()
+	var entries: Array = lists.get("levelup", []) as Array
+	if index >= 0 and index < entries.size():
+		entries[index] = [level, move_id]
+	lists["levelup"] = entries
+	write_learnset(lists)
+
+
+## The species the shown one evolves into (the project's list, else Tessera's).
+func evolutions() -> PackedStringArray:
+	return PackedStringArray(TSpeciesFiles.value(project_dir, species_name, "evos") as Array)
+
+
+## Makes the shown species evolve into `into` (by level `DEFAULT_EVO_LEVEL` unless it had a way).
+func add_evolution(into: String) -> void:
+	var evos: PackedStringArray = evolutions()
+	if into.is_empty() or into == species_name or evos.has(into):
+		return
+	evos.append(into)
+	set_field("evos", Array(evos))
+	TSpeciesFiles.set_field(project_dir, into, "prevo", species_name)
+	if str(TSpeciesFiles.value(project_dir, into, "evo_type")).is_empty() and int(TSpeciesFiles.value(project_dir, into, "evo_level")) <= 0:
+		TSpeciesFiles.set_field(project_dir, into, "evo_level", DEFAULT_EVO_LEVEL)
+	_mark_listed(into)
+
+
+## Stops the shown species evolving into `into`: one it evolved into in Tessera no longer evolves
+## from it; one the project added gets back how it evolved in Tessera.
+func remove_evolution(into: String) -> void:
+	var evos: PackedStringArray = evolutions()
+	if evos.has(into):
+		evos.remove_at(evos.find(into))
+	set_field("evos", Array(evos))
+	if str(TSpeciesFiles.original_value(into, "prevo")) != species_name:
+		TSpeciesFiles.restore(project_dir, into, EVOLUTION_KEYS)
+	elif str(TSpeciesFiles.value(project_dir, into, "prevo")) == species_name:
+		TSpeciesFiles.set_field(project_dir, into, "prevo", "")
+	_mark_listed(into)
+
+
+## Sets how `into` evolves from the shown species (written on `into`, as the Dex keeps it).
+func set_evolution_field(into: String, key: String, p_value: Variant) -> void:
+	TSpeciesFiles.set_field(project_dir, into, key, p_value)
+	_mark_listed(into)
+	changed.emit(into)
+
+
+func _build_moves() -> void:
+	var lists: Dictionary = learnset()
+	var levelup_box: VBoxContainer = TUi.vbox(TTokens.SPACE_S)
+	levelup_box.add_child(_title(&"chart", "APP_CREATURES_MOVES_LEVEL"))
+	var grid: GridContainer = GridContainer.new()
+	grid.columns = 3
+	grid.add_theme_constant_override("h_separation", TTokens.SPACE_S)
+	grid.add_theme_constant_override("v_separation", TTokens.SPACE_XS)
+	var levelup: Array = lists.get("levelup", []) as Array
+	var order: Array[int] = []
+	for i: int in levelup.size():
+		order.append(i)
+	order.sort_custom(func(a: int, b: int) -> bool:
+		var first: Array = levelup[a] as Array
+		var second: Array = levelup[b] as Array
+		return int(first[0]) < int(second[0]) or (int(first[0]) == int(second[0]) and a < b))
+	for i: int in order:
+		var entry: Array = levelup[i] as Array
+		var level: SpinBox = _spin(1, 100, 1, float(entry[0]), func(_v: float) -> void: pass)
+		level.prefix = tr("APP_CREATURES_LEVEL_SHORT")
+		level.custom_minimum_size = Vector2(110, 0)
+		var move_button: Button = _picker_button(TTrainersPanel.move_name(str(entry[1])), "APP_CREATURES_NONE")
+		move_button.custom_minimum_size = Vector2(240, 0)
+		level.value_changed.connect(func(v: float) -> void: set_levelup(i, int(v), str((learnset()["levelup"] as Array)[i][1])))
+		level.get_line_edit().focus_exited.connect(func() -> void: _build_sheet.call_deferred())
+		move_button.pressed.connect(func() -> void:
+			_open_picker(move_button, TTrainersPanel.move_list(), func(chosen: String) -> void:
+				if not chosen.is_empty():
+					set_levelup(i, int(level.value), TTrainersPanel.move_id_of(chosen))
+					_build_sheet()))
+		grid.add_child(level)
+		grid.add_child(move_button)
+		grid.add_child(_remove_button(func() -> void:
+			remove_move("levelup", i)
+			_build_sheet()))
+	levelup_box.add_child(grid)
+	levelup_box.add_child(_add_move_button("levelup"))
+	_sheet.add_child(_card(levelup_box, TTokens.SPACE_M))
+	for kind: Array in [["tm", "APP_CREATURES_MOVES_TM", &"database"], ["egg", "APP_CREATURES_MOVES_EGG", &"pokeball"], ["tutor", "APP_CREATURES_MOVES_TUTOR", &"star"]]:
+		var box: VBoxContainer = TUi.vbox(TTokens.SPACE_S)
+		var moves: Array = lists.get(str(kind[0]), []) as Array
+		var head: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
+		head.add_child(_title(kind[2] as StringName, str(kind[1])))
+		var count: Label = TUi.label(str(moves.size()), TTokens.CAPTION)
+		count.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		head.add_child(count)
+		box.add_child(head)
+		var flow: HFlowContainer = HFlowContainer.new()
+		flow.add_theme_constant_override("h_separation", TTokens.SPACE_XS)
+		flow.add_theme_constant_override("v_separation", TTokens.SPACE_XS)
+		for i: int in moves.size():
+			var chip: Button = TUi.button(TTrainersPanel.move_name(str(moves[i])), TTokens.SECONDARY_BUTTON, &"close")
+			chip.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+			chip.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+			chip.tooltip_text = "APP_CREATURES_REMOVE_MOVE"
+			var kind_id: String = str(kind[0])
+			chip.pressed.connect(func() -> void:
+				remove_move(kind_id, i)
+				_build_sheet())
+			flow.add_child(chip)
+		box.add_child(flow)
+		box.add_child(_add_move_button(str(kind[0])))
+		_sheet.add_child(_card(box, TTokens.SPACE_M))
+
+
+func _add_move_button(kind: String) -> Button:
+	var add: Button = TUi.button("APP_CREATURES_ADD_MOVE", TTokens.SECONDARY_BUTTON, &"plus")
+	add.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	add.pressed.connect(func() -> void:
+		_open_picker(add, TTrainersPanel.move_list(), func(chosen: String) -> void:
+			if not chosen.is_empty():
+				add_move(kind, TTrainersPanel.move_id_of(chosen))
+				_build_sheet()))
+	return add
+
+
+func _build_evolution() -> void:
+	var from_box: VBoxContainer = TUi.vbox(TTokens.SPACE_S)
+	from_box.add_child(_title(&"back", "APP_CREATURES_EVOLVES_FROM"))
+	var prevo: String = str(TSpeciesFiles.value(project_dir, species_name, "prevo"))
+	var from_row: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
+	if not prevo.is_empty():
+		from_row.add_child(_species_mark(prevo))
+	var from_label: Label = TUi.label(prevo if not prevo.is_empty() else tr("APP_CREATURES_EVOLVES_FROM_NONE"), TTokens.BODY_STRONG if not prevo.is_empty() else TTokens.CAPTION)
+	from_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	from_row.add_child(from_label)
+	if not prevo.is_empty():
+		var go: Button = TUi.button("APP_CREATURES_OPEN", TTokens.SECONDARY_BUTTON, &"chevron_right")
+		go.pressed.connect(func() -> void: show_species(prevo))
+		from_row.add_child(go)
+	from_box.add_child(from_row)
+	_sheet.add_child(_card(from_box, TTokens.SPACE_M))
+	var into_box: VBoxContainer = TUi.vbox(TTokens.SPACE_S)
+	into_box.add_child(_title(&"chevron_right", "APP_CREATURES_EVOLVES_INTO"))
+	var evos: PackedStringArray = evolutions()
+	if evos.is_empty():
+		into_box.add_child(TUi.label("APP_CREATURES_EVOLVES_INTO_NONE", TTokens.CAPTION))
+	for into: String in evos:
+		into_box.add_child(_evolution_row(into))
+	var add: Button = TUi.button("APP_CREATURES_ADD_EVOLUTION", TTokens.SECONDARY_BUTTON, &"plus")
+	add.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	add.pressed.connect(func() -> void:
+		_open_picker(add, PackedStringArray(), func(chosen: String) -> void:
+			if not chosen.is_empty():
+				add_evolution(chosen)
+				_build_sheet(), func(shown: String) -> Texture2D: return TSpeciesArt.menu_icon(project_dir, shown, ICON)))
+	into_box.add_child(add)
+	_sheet.add_child(_card(into_box, TTokens.SPACE_M))
+
+
+func _evolution_row(into: String) -> Control:
+	var row: HBoxContainer = TUi.hbox(TTokens.SPACE_M)
+	var who: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
+	who.custom_minimum_size = Vector2(180, 0)
+	who.add_child(_species_mark(into))
+	var name_label: Label = TUi.label(into, TTokens.BODY_STRONG)
+	name_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	who.add_child(name_label)
+	row.add_child(who)
+	var method: String = str(TSpeciesFiles.value(project_dir, into, "evo_type"))
+	var methods: OptionButton = OptionButton.new()
+	methods.fit_to_longest_item = false
+	methods.custom_minimum_size = Vector2(190, 0)
+	var chosen_method: int = EVO_METHODS.size() - 1
+	for i: int in EVO_METHODS.size():
+		methods.add_item(tr(str(EVO_METHODS[i][1])))
+		if str(EVO_METHODS[i][0]) == method:
+			chosen_method = i
+	methods.select(chosen_method)
+	methods.item_selected.connect(func(i: int) -> void:
+		var kind: String = str(EVO_METHODS[i][0])
+		set_evolution_field(into, "evo_type", kind)
+		if kind.is_empty() and int(TSpeciesFiles.value(project_dir, into, "evo_level")) <= 0:
+			set_evolution_field(into, "evo_level", DEFAULT_EVO_LEVEL)
+		_build_sheet())
+	row.add_child(methods)
+	match method:
+		"":
+			var level: SpinBox = _spin(1, 100, 1, float(maxi(1, int(TSpeciesFiles.value(project_dir, into, "evo_level")))), func(v: float) -> void:
+				set_evolution_field(into, "evo_level", int(v)))
+			level.prefix = tr("APP_CREATURES_LEVEL_SHORT")
+			level.custom_minimum_size = Vector2(110, 0)
+			row.add_child(level)
+		"levelHold", "useItem", "trade":
+			var item: String = BattleUtils.to_id(str(TSpeciesFiles.value(project_dir, into, "evo_item")))
+			var item_button: Button = _picker_button(item, "APP_CREATURES_NO_ITEM")
+			item_button.icon = TBw2EventPanel.item_icon(item)
+			item_button.custom_minimum_size = Vector2(220, 0)
+			item_button.pressed.connect(func() -> void:
+				_open_picker(item_button, TBw2EventPanel.item_ids(), func(chosen: String) -> void:
+					set_evolution_field(into, "evo_item", chosen)
+					_build_sheet(), TBw2EventPanel.item_icon))
+			row.add_child(item_button)
+		"levelMove":
+			var move: String = str(TSpeciesFiles.value(project_dir, into, "evo_move"))
+			var move_button: Button = _picker_button(TTrainersPanel.move_name(BattleUtils.to_id(move)), "APP_CREATURES_NONE")
+			move_button.custom_minimum_size = Vector2(220, 0)
+			move_button.pressed.connect(func() -> void:
+				_open_picker(move_button, TTrainersPanel.move_list(), func(chosen: String) -> void:
+					set_evolution_field(into, "evo_move", chosen)
+					_build_sheet()))
+			row.add_child(move_button)
+	var condition: String = str(TSpeciesFiles.value(project_dir, into, "evo_condition"))
+	var times: OptionButton = OptionButton.new()
+	times.fit_to_longest_item = false
+	times.custom_minimum_size = Vector2(150, 0)
+	var chosen_time: int = -1
+	for i: int in EVO_TIMES.size():
+		times.add_item(tr(str(EVO_TIMES[i][1])))
+		if str(EVO_TIMES[i][0]) == condition:
+			chosen_time = i
+	if chosen_time < 0:
+		times.add_item(condition)
+		chosen_time = times.item_count - 1
+	times.select(chosen_time)
+	times.item_selected.connect(func(i: int) -> void:
+		if i < EVO_TIMES.size():
+			set_evolution_field(into, "evo_condition", str(EVO_TIMES[i][0])))
+	row.add_child(times)
+	var gap: Control = Control.new()
+	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(gap)
+	var go: Button = TUi.button("APP_CREATURES_OPEN", TTokens.SECONDARY_BUTTON, &"chevron_right")
+	go.pressed.connect(func() -> void: show_species(into))
+	row.add_child(go)
+	row.add_child(_remove_button(func() -> void:
+		remove_evolution(into)
+		_build_sheet()))
+	var card: PanelContainer = _card(row, TTokens.SPACE_S)
+	return card
+
+
+func _species_mark(shown: String) -> TextureRect:
+	var mark: TextureRect = TextureRect.new()
+	mark.texture = TSpeciesArt.menu_icon(project_dir, shown, ICON)
+	mark.custom_minimum_size = Vector2(ICON, ICON)
+	mark.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	return mark
+
+
+func _remove_button(then: Callable) -> Button:
+	var remove: Button = Button.new()
+	remove.icon = TIcons.texture(&"trash", 16)
+	remove.flat = true
+	remove.tooltip_text = "APP_CREATURES_REMOVE"
+	remove.pressed.connect(then)
+	return remove
+
+
 ## The types a species can have, by name.
 static func type_names() -> PackedStringArray:
 	var out: PackedStringArray = PackedStringArray()
@@ -454,10 +788,10 @@ func _load_icons() -> void:
 			await get_tree().process_frame
 
 
-func _open_picker(from: Control, names: PackedStringArray, then: Callable) -> void:
+func _open_picker(from: Control, names: PackedStringArray, then: Callable, icon_of: Callable = Callable()) -> void:
 	if _picker != null:
 		_picker.queue_free()
-	_picker = TSpeciesPicker.new(project_dir, names, func(_shown: String) -> Texture2D: return null)
+	_picker = TSpeciesPicker.new(project_dir, names, icon_of if icon_of.is_valid() else func(_shown: String) -> Texture2D: return null)
 	_picker.chosen.connect(then)
 	add_child(_picker)
 	_picker.open_at(from)
