@@ -61,7 +61,7 @@ Follow it for any change to how the game looks, sounds or plays.
 ## 5. Let the owner try it
 
 - "Ejecuta para que lo pruebe" starts the game by hand, in the background, with the scene set up
-  and nothing driven (`~/.cache/tessera_tests/capture_exp/play.gd` is the model). Say what the
+  and nothing driven (`~/Documents/GitHub/TesseraTestKit/captures/capture_exp/play.gd` is the model). Say what the
   party, the foe and the bag are and what to look at.
 - "Cierra" stops it. When it ends, read its output for script errors.
 

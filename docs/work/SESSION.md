@@ -45,15 +45,16 @@ way. It adds to METHOD.md, it does not replace it.
   one compiles the whole battle group at start and changes what is being measured.
 - The owner may be using the emulator at the same moment. Say when a test is about to drive it,
   and when it is free again. Do not write to the clipboard or open windows that need a click.
-- The tools of the start work are in `~/.cache/tessera_tests/boot/`:
-  - `build.sh <tag>`: a new game from the Pokémon template, with `boot_clock.gd` as an autoload,
-    exported for the emulator (x86_64) to `<tag>/game_x86.apk`.
-  - `rounds.sh <tag> [N]`: installs it with its data cleared and runs N cold starts (New Game the
-    first, Continue the rest), printing the `[boot]` lines and every error the game logged.
+- The test tools live in `~/Documents/GitHub/TesseraTestKit` (its README lists them); what they
+  produce goes to `~/.cache/tessera_tests/`, which may be emptied. For timings on the emulator:
+  - `android/build.sh <tag>`: a new game from the Pokémon template, with `boot_clock.gd` as an
+    autoload, exported for the emulator (x86_64) to `~/.cache/tessera_tests/boot/<tag>/game_x86.apk`.
+  - `android/rounds.sh <tag> [N]`: installs it with its data cleared and runs N cold starts (New
+    Game the first, Continue the rest), printing the `[boot]` lines and every error the game logged.
   - To leave a build for the owner to try by hand, export it again without the autoload.
 - The emulator is started detached, or it dies with the command that started it:
-  `setsid nohup ~/Android/Sdk/emulator/emulator -avd tessera -gpu host -no-snapshot -no-boot-anim -memory 2048 > ~/.cache/tessera_tests/emulator_detached.log 2>&1 < /dev/null &`
-  Check `adb devices` before installing: it has closed during exports more than once.
+  `android/start_emulator.sh`. Check `adb devices` before installing: it has closed during exports
+  more than once.
 - The emulator uses about 3 GB. If `tests/mem_guard.sh` waits, say so; the owner frees memory.
 
 ## Verifying a change
@@ -85,8 +86,9 @@ When asked to verify, or before calling a change done:
 with two arm64 APKs: the editor (`Tessera-android-<sha>.apk`) and a game made from the Pokémon
 template (`Tessera-Pokemon-game-<sha>.apk`, with the network permissions and the WebRTC plugin).
 
-- Copy the last `~/.cache/tessera_tests/release_<sha>/build.sh` with the new commit's hash and run
-  it in the background; no other Godot runs on the repository meanwhile (RAM.md).
+- Run `~/Documents/GitHub/TesseraTestKit/release/build.sh <sha>` in the background, with that
+  commit checked out; no other Godot runs on the repository meanwhile (RAM.md). The APKs land in
+  `~/.cache/tessera_tests/release_<sha>/`.
 - Push the branch, create the pre-release on that commit, upload each APK. Uploads time out
   (HTTP 408) now and then: retry each file a few times and say which did not get there.
 

@@ -5,7 +5,7 @@ A test battle must look and behave as the game does from New Game on, so it is p
 - in a game project made by Tessera, never in this repository (its `project.godot` is the app's:
   another screen size and no touch pad autoload). The test project is
   `~/.cache/tessera_tests/test_game/TestGame`, made from the Pokémon template with
-  `~/.cache/tessera_tests/test_game/create.gd` and imported once. A project is a copy: after a
+  `~/Documents/GitHub/TesseraTestKit/test_game/create.gd` and imported once. A project is a copy: after a
   change, copy the changed files into it;
 - on a map of that project (for instance `res://maps/route_101.tscn`), never on a test map of
   `tests/fixtures`;
@@ -27,4 +27,4 @@ When images of it are wanted, they are taken this way:
 3. Every image is looked at before it is shown, then sent to the owner.
 
 The script of the first one, Charizard level 5 against Charizard level 5, is
-`~/.cache/tessera_tests/charizard_duel/duel.gd`.
+`~/Documents/GitHub/TesseraTestKit/captures/charizard_duel/duel.gd`.
