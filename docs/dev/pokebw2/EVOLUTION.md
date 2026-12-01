@@ -11,6 +11,15 @@ evolution's `evo_type`, `evo_level`, `evo_item`, `evo_move`, `evo_condition` and
 - By item (`useItem`): the evolution stones from the bag (field effect `bw2_field_20`): the party
   screen asks for a Pokémon; one the stone does nothing to gets "It won't have any effect.".
 - Trades and the other kinds are not done.
+- Regional forms: an evolution the Dex marks with a region (`evoRegion`: Raichu, Exeggutor and
+  Marowak of Alola, Weezing and Mr. Mime of Galar) happens only on a map whose region
+  (`TRegions.current`, docs/dev/REGIONS.md) has that region's forms in its Regional evolutions field
+  (`evolution_forms`, `TBw2Evolution.REGION_FORMS_KEY`), and there it comes before the evolution
+  with no region done the same way. Elsewhere the usual form, as Sun and Moon or Sword and Shield
+  outside their regions. Cubone in Alola becomes Marowak of Alola only at night (its condition), the
+  usual Marowak by day. Measured in the test game (2026-12-01): a Thunder Stone from the Bag made
+  Pikachu Raichu on Route 101 (region Hoenn, no regional forms) and Raichu of Alola in Oldale Town
+  (region Alola). Test: `tests/pokebw2/test_evolution_regions.gd`.
 
 After a battle won or a capture, each member that grew a level in it and can evolve goes through the
 scene before the field comes back. With the flag `FLAG_BATTLE_EVOLUTION` (off by default, as

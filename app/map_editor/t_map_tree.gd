@@ -8,12 +8,15 @@ extends VBoxContainer
 ##   `data/map_groups.json` (`{"groups": [{"name": ..., "maps": [res paths]}]}`); right click a map
 ##   to move it to a group or start one with it, a group to rename or delete it.
 ## - Folders: the project's folders.
+## - Regions: the project's regions (`TRegions`, `data/regions.json`) with their maps, and the maps in
+##   none; right click a map to move it to a region. In the Groups view a group's menu puts every map
+##   of the group in a region at once.
 ## A filter keeps the maps whose name or path holds its text (and what they hang under). Choosing a
 ## map emits `map_chosen`.
 
 signal map_chosen(res_path: String)
 
-enum View { KIND, GROUPS, FOLDERS }
+enum View { KIND, GROUPS, FOLDERS, REGIONS }
 
 const GROUPS_FILE: String = "data/map_groups.json"
 ## The kinds' sections (`TMapProperties.Kind` values), in order.
@@ -33,6 +36,9 @@ const MENU_NEW_GROUP: int = 1000
 const MENU_UNGROUP: int = 1001
 const MENU_RENAME_GROUP: int = 1002
 const MENU_DELETE_GROUP: int = 1003
+const MENU_NO_REGION: int = 1004
+## Menu ids of the regions: this plus the region's index.
+const MENU_REGION: int = 2000
 
 ## The view shown, kept while the app runs.
 static var shown_view: View = View.KIND
@@ -47,6 +53,7 @@ var new_group_button: Button
 ## Each map's kind and where its warps lead, read from its file.
 var _info: Dictionary[String, Dictionary] = {}
 var _groups: Array[Dictionary] = []
+var _regions: Dictionary = {}
 var _listed: PackedStringArray = PackedStringArray()
 var _filling: bool = false
 var _menu_target: TreeItem = null
@@ -56,7 +63,7 @@ func _init() -> void:
 	add_theme_constant_override("separation", TTokens.SPACE_XS)
 	views = TSegmented.new()
 	views.compact = true
-	views.options = PackedStringArray(["APP_MAPS_VIEW_KIND", "APP_MAPS_VIEW_GROUPS", "APP_MAPS_VIEW_FOLDERS"])
+	views.options = PackedStringArray(["APP_MAPS_VIEW_KIND", "APP_MAPS_VIEW_GROUPS", "APP_MAPS_VIEW_FOLDERS", "APP_MAPS_VIEW_REGIONS"])
 	views.selected = int(shown_view)
 	views.selected_changed.connect(func(index: int) -> void: set_view(index as View))
 	add_child(views)
@@ -90,6 +97,21 @@ func show_maps(p_project_dir: String, p_maps: PackedStringArray, p_current: Stri
 	for res_path: String in maps:
 		_info[res_path] = read_info(project_dir, res_path)
 	_groups = load_groups(project_dir)
+	_regions = TRegions.read(project_dir)
+	refresh()
+
+
+## Reads the regions again (they changed) and shows them.
+func refresh_regions() -> void:
+	_regions = TRegions.read(project_dir)
+	refresh()
+
+
+## Puts the maps `paths` in the region `id` ("" for none) and writes the regions.
+func move_to_region(paths: PackedStringArray, id: String) -> void:
+	for res_path: String in paths:
+		TRegions.set_map(_regions, res_path, id)
+	TRegions.write(project_dir, _regions)
 	refresh()
 
 
@@ -128,6 +150,8 @@ func refresh() -> void:
 			_fill_groups(root, shown)
 		View.FOLDERS:
 			_fill_folders(root, shown)
+		View.REGIONS:
+			_fill_regions(root, shown)
 	_filling = false
 
 
@@ -213,6 +237,23 @@ func _fill_groups(root: TreeItem, shown: Dictionary[String, bool]) -> void:
 			continue
 		if loose == null:
 			loose = _heading(root, tr("APP_MAPS_NO_GROUP"), &"folder")
+		_map_item(loose, res_path, "")
+
+
+func _fill_regions(root: TreeItem, shown: Dictionary[String, bool]) -> void:
+	var placed: Dictionary[String, bool] = {}
+	for region: Dictionary in TRegions.regions(_regions):
+		var heading: TreeItem = _heading(root, str(region.get("name", "")), &"pin")
+		for res_path: String in region.get("maps", []) as Array:
+			placed[res_path] = true
+			if shown.has(res_path) and maps.has(res_path):
+				_map_item(heading, res_path, "")
+	var loose: TreeItem = null
+	for res_path: String in maps:
+		if placed.has(res_path) or not shown.has(res_path):
+			continue
+		if loose == null:
+			loose = _heading(root, tr("APP_MAPS_NO_REGION"), &"pin")
 		_map_item(loose, res_path, "")
 
 
@@ -405,16 +446,25 @@ func _on_selected() -> void:
 
 
 ## Right click in the Groups view: a map's menu (move to a group, a new group with it, out of its
-## group) or a group's (rename, delete).
+## group) or a group's (rename, delete, put its maps in a region). In the Regions view a map's menu
+## moves it to a region or out of every region.
 func _on_mouse_selected(_at: Vector2, button: int) -> void:
-	if button != MOUSE_BUTTON_RIGHT or shown_view != View.GROUPS:
+	if button != MOUSE_BUTTON_RIGHT or (shown_view != View.GROUPS and shown_view != View.REGIONS):
 		return
 	_menu_target = tree.get_selected()
 	if _menu_target == null:
 		return
 	var meta: Variant = _menu_target.get_metadata(0)
 	var menu: PopupMenu = PopupMenu.new()
-	if meta is String:
+	var regions: Array[Dictionary] = TRegions.regions(_regions)
+	if shown_view == View.REGIONS:
+		if not meta is String:
+			menu.queue_free()
+			return
+		for i: int in regions.size():
+			menu.add_item(tr("APP_MAPS_MOVE_TO_REGION").format({"region": str(regions[i].get("name", ""))}), MENU_REGION + i)
+		menu.add_item(tr("APP_MAPS_NO_REGION_ACTION"), MENU_NO_REGION)
+	elif meta is String:
 		for i: int in _groups.size():
 			menu.add_item(tr("APP_MAPS_MOVE_TO").format({"group": str(_groups[i].get("name", ""))}), i)
 		menu.add_item(tr("APP_MAPS_NEW_GROUP_WITH"), MENU_NEW_GROUP)
@@ -422,6 +472,8 @@ func _on_mouse_selected(_at: Vector2, button: int) -> void:
 	elif meta is Dictionary:
 		menu.add_item(tr("APP_MAPS_RENAME_GROUP"), MENU_RENAME_GROUP)
 		menu.add_item(tr("APP_MAPS_DELETE_GROUP"), MENU_DELETE_GROUP)
+		for i: int in regions.size():
+			menu.add_item(tr("APP_MAPS_GROUP_TO_REGION").format({"region": str(regions[i].get("name", ""))}), MENU_REGION + i)
 	else:
 		menu.queue_free()
 		return
@@ -432,6 +484,13 @@ func _on_mouse_selected(_at: Vector2, button: int) -> void:
 
 
 func _on_menu(id: int, meta: Variant) -> void:
+	var regions: Array[Dictionary] = TRegions.regions(_regions)
+	if id >= MENU_REGION and id - MENU_REGION < regions.size() or id == MENU_NO_REGION:
+		var region_id: String = str(regions[id - MENU_REGION].get("id", "")) if id != MENU_NO_REGION else ""
+		var paths: PackedStringArray = PackedStringArray([meta as String]) if meta is String \
+			else PackedStringArray(_group(str((meta as Dictionary).get("group", ""))).get("maps", []) as Array)
+		move_to_region(paths, region_id)
+		return
 	if meta is String:
 		var res_path: String = meta as String
 		if id == MENU_NEW_GROUP:

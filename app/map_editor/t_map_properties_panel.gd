@@ -7,6 +7,8 @@ extends VBoxContainer
 ## (`TMapPropertiesText`). A field is a Dictionary: `key` (the property), `label`, `type` (bool,
 ## enum, int, name, text, map, audio), `default` (its raw value when unset), `group`, `options` (for
 ## enum; `offset` is the value of the first option, -1 for "the game's setting"), `min` and `max` (for int) and `script` (the module's properties class, "" for the rpg one).
+## A `region` field is the region the map is in, kept in the project's `data/regions.json`
+## (`TRegions`), not in the map file.
 ## The connections page has a row per neighbour (side, map, offset), mirrored on the neighbour.
 
 ## The connections were changed (the view shows the neighbours again).
@@ -17,6 +19,7 @@ const RPG_FIELDS: Array[Dictionary] = [
 	{"key": "kind", "label": "APP_MAP_KIND", "type": &"enum", "default": "0", "group": "APP_MAP_GROUP_PLACE",
 		"options": ["APP_MAP_KIND_NONE", "APP_MAP_KIND_TOWN", "APP_MAP_KIND_CITY", "APP_MAP_KIND_ROUTE", "APP_MAP_KIND_UNDERGROUND",
 			"APP_MAP_KIND_UNDERWATER", "APP_MAP_KIND_OCEAN_ROUTE", "APP_MAP_KIND_INDOOR"]},
+	{"key": "region", "label": "APP_MAP_REGION", "type": &"region", "default": "", "group": "APP_MAP_GROUP_PLACE"},
 	{"key": "floor_number", "label": "APP_MAP_FLOOR", "type": &"int", "default": "0", "min": -128, "max": 127, "group": "APP_MAP_GROUP_PLACE"},
 	{"key": "place_display", "label": "APP_MAP_PLACE_DISPLAY", "type": &"enum", "default": "1", "group": "APP_MAP_GROUP_PLACE",
 		"options": ["APP_MAP_DISPLAY_NEVER", "APP_MAP_DISPLAY_ALWAYS", "APP_MAP_DISPLAY_CONTINUE", "APP_MAP_DISPLAY_NOT_CONTINUE"]},
@@ -118,6 +121,8 @@ static func groups_of(all_fields: Array[Dictionary]) -> PackedStringArray:
 
 ## The value shown for a field: its raw value, or its default.
 func value(field: Dictionary) -> String:
+	if field["type"] == &"region":
+		return str(TRegions.of_map(map.res_path, TRegions.read(map.project_dir)).get("id", ""))
 	var raw: String = text.raw(field["key"])
 	if raw.is_empty():
 		return str(field.get("default", ""))
@@ -132,6 +137,8 @@ func value(field: Dictionary) -> String:
 
 ## Sets a field from what its control shows and writes the map file. Returns an error.
 func set_value(field: Dictionary, shown: String) -> Error:
+	if field["type"] == &"region":
+		return TRegions.assign(map.project_dir, map.res_path, shown)
 	var raw: String = shown
 	match field["type"]:
 		&"name":
@@ -286,6 +293,19 @@ func _control(field: Dictionary) -> Control:
 			spin.get_line_edit().add_theme_constant_override("minimum_character_width", 2)
 			spin.value_changed.connect(func(v: float) -> void: set_value(field, str(int(v))))
 			return spin
+		&"region":
+			var ids: PackedStringArray = PackedStringArray([""])
+			var pick_region: OptionButton = OptionButton.new()
+			pick_region.clip_text = true
+			pick_region.custom_minimum_size = Vector2(100, 0)
+			pick_region.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+			pick_region.add_item("—")
+			for region: Dictionary in TRegions.regions(TRegions.read(map.project_dir)):
+				pick_region.add_item(str(region.get("name", "")))
+				ids.append(str(region.get("id", "")))
+			pick_region.select(maxi(ids.find(current), 0))
+			pick_region.item_selected.connect(func(i: int) -> void: set_value(field, ids[i]))
+			return pick_region
 		&"map", &"audio":
 			var choices: PackedStringArray = maps if field["type"] == &"map" else music
 			var pick: OptionButton = OptionButton.new()

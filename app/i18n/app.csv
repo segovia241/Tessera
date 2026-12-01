@@ -722,3 +722,28 @@ APP_POKEAPI_ERROR_NETWORK,PokéAPI could not be reached.,No se pudo conectar con
 APP_POKEAPI_ERROR_NOT_FOUND,PokéAPI has no species of that name or number.,PokéAPI no tiene una especie con ese nombre o número.
 APP_POKEAPI_FORMS_SYNCED,"Forms: {written} updated, {added} added.","Formas: {written} actualizadas, {added} añadidas."
 APP_POKEAPI_IMPORTED,PokéAPI: {species} brought with {forms} forms.,PokéAPI: {species} traído con {forms} formas.
+APP_EDITOR_MODULE_REGIONS,Regions,Regiones
+APP_REGIONS_TAB,Regions,Regiones
+APP_REGIONS_NEW,New region,Nueva región
+APP_REGIONS_NEW_NAME,Region {n},Región {n}
+APP_REGIONS_DELETE,Delete region,Borrar región
+APP_REGIONS_DELETE_ASK,Delete {region}? Its maps are left in no region.,¿Borrar {region}? Sus mapas quedan sin región.
+APP_REGIONS_EMPTY_TITLE,No regions yet,Aún no hay regiones
+APP_REGIONS_EMPTY_MESSAGE,Make a region and put maps in it. What depends on the region (such as regional evolutions) uses the map the player is on.,Crea una región y pon mapas en ella. Lo que depende de la región (como las evoluciones regionales) usa el mapa donde está el jugador.
+APP_REGIONS_REGION,Region,Región
+APP_REGIONS_NAME,Name,Nombre
+APP_REGIONS_MAPS,Maps,Mapas
+APP_REGIONS_MAPS_HINT,A map is in one region: checking it here takes it out of the region shown beside it.,Un mapa está en una sola región: marcarlo aquí lo saca de la región que aparece a su lado.
+APP_REGIONS_SEARCH,Filter maps,Filtrar mapas
+APP_REGIONS_CHECK_SHOWN,Check shown,Marcar los visibles
+APP_REGIONS_UNCHECK_SHOWN,Uncheck shown,Desmarcar los visibles
+APP_REGIONS_ADD_GROUP,Add a map group…,Añadir un grupo de mapas…
+APP_MAPS_VIEW_REGIONS,Regions,Regiones
+APP_MAPS_NO_REGION,No region,Sin región
+APP_MAPS_MOVE_TO_REGION,Move to {region},Mover a {region}
+APP_MAPS_NO_REGION_ACTION,Out of its region,Quitar de su región
+APP_MAPS_GROUP_TO_REGION,Put the group in {region},Poner el grupo en {region}
+APP_MAP_REGION,Region,Región
+APP_REGION_EVOLUTION_FORMS,Regional evolutions,Evoluciones regionales
+APP_REGION_EVOLUTION_FORMS_HINT,"Which regional forms evolution gives here: with Alola, Pikachu becomes Raichu of Alola with a Thunder Stone; with none, the usual Raichu.","Qué formas regionales da la evolución aquí: con Alola, Pikachu se convierte en Raichu de Alola con una Piedra Trueno; con ninguna, en el Raichu normal."
+APP_REGION_FORMS_NONE,None (usual forms),Ninguna (formas normales)

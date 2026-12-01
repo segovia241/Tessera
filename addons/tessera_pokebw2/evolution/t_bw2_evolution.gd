@@ -7,6 +7,12 @@ extends RefCounted
 ## (`levelFriendship`, 220 as the games), a held item (`levelHold`) or a known move (`levelMove`),
 ## by day or night when the condition says so. By item (`useItem`, the evolution stones from the
 ## bag). Trades and the rest are not done here. An Everstone held stops evolution by level.
+##
+## Regional forms: an evolution the Dex marks with a region (`evoRegion`: Raichu of Alola, Marowak
+## of Alola, Weezing of Galar...) happens only on a map whose region (`TRegions.current`) evolves
+## that region's forms (`REGION_FORMS_KEY`, set in the editor's Regions module), and there it comes
+## before the evolution with no region that the same way gives (as Sun and Moon: Pikachu becomes
+## Raichu of Alola in Alola and Raichu elsewhere).
 
 const FRIENDSHIP_TO_EVOLVE: int = 220
 const EVERSTONE: String = "everstone"
@@ -14,6 +20,8 @@ const TYPE_ITEM: String = "useItem"
 const TYPE_FRIENDSHIP: String = "levelFriendship"
 const TYPE_HOLD: String = "levelHold"
 const TYPE_MOVE: String = "levelMove"
+## The region's field naming whose regional forms evolve there ("Alola", "Galar"...; "" for none).
+const REGION_FORMS_KEY: String = "evolution_forms"
 
 ## The field effect of the evolution items (the item data's field use 20).
 const EFFECT_STONE: StringName = &"bw2_field_20"
@@ -119,16 +127,26 @@ static func _learned_at(entry: BattleSpecies, move: String, at_level: int) -> bo
 	return not before.has(move)
 
 
+## What `pokemon` may evolve into here: the evolutions of this region's forms first, then the ones
+## with no region; those of another region are left out.
 static func _children(pokemon: TPokemon) -> Array[BattleSpecies]:
+	var regional: Array[BattleSpecies] = []
 	var out: Array[BattleSpecies] = []
 	var entry: BattleSpecies = pokemon.dex_species()
 	if entry == null:
 		return out
+	var forms: String = BattleUtils.to_id(str(TRegions.current().get(REGION_FORMS_KEY, "")))
 	for evo: String in entry.evos:
 		var child: BattleSpecies = BattleDex.get_species(evo)
-		if child != null:
+		if child == null:
+			continue
+		var region: String = BattleUtils.to_id(str(child.extra.get("evoRegion", "")))
+		if region.is_empty():
 			out.append(child)
-	return out
+		elif region == forms:
+			regional.append(child)
+	regional.append_array(out)
+	return regional
 
 
 static func _fits_gender(child: BattleSpecies, pokemon: TPokemon) -> bool:

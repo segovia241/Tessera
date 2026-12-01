@@ -50,6 +50,11 @@ behaviour are kept; the new fields were added after them.
 | `PlayerAvatar.map_allows_cycling` | `allow_cycling` | pokebw2 | |
 | Porymap header: floor number, requires Flash, battle scene, Escape Rope, Fly | `floor_number`, `dark`, `battle_background`, `allow_escape_rope`, `allow_fly_from`, `fly_landing` | both | already in Tessera |
 
+The Region field of the Place group is not in the map file: the map's region is kept in the
+project's `data/regions.json` with the other regions (`TRegions`, docs/dev/REGIONS.md), so many
+maps can be put in a region at once without rewriting them, and a map open with unsaved changes
+does not lose it.
+
 Fields marked "stored" are saved and read back but no system uses them yet; the system that comes
 reads them from here, so maps do not need to change again.
 

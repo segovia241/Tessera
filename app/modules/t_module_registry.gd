@@ -101,6 +101,13 @@ func create_event_panel(map: TEditorMap, event: TMapEvent, edit: Callable, proje
 
 
 ## The map property fields every module adds to the map editor (`TAppModule.map_property_fields`).
+func region_fields(project_path: String = "") -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for m: TAppModule in modules_for(project_path):
+		result.append_array(m.region_fields())
+	return result
+
+
 func map_property_fields(project_path: String = "") -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	for m: TAppModule in modules_for(project_path):

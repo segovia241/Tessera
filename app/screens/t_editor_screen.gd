@@ -30,6 +30,9 @@ const CONNECTIONS_TAB: Dictionary = {"id": &"connections", "title": "APP_MAP_GRO
 ## The editor's modules on the rail: id, icon and title.
 const MODULE_MAPS: StringName = &"maps"
 const MODULE_DATA: StringName = &"data"
+## The Regions module: the project's regions and their maps (`TRegionsPanel`).
+const MODULE_REGIONS: StringName = &"regions"
+const REGIONS_TAB: StringName = &"regions"
 ## Widest a wide tab's content gets.
 const WIDE_MAX_WIDTH: int = 1500
 ## Height the tile palette under the map starts with.
@@ -182,6 +185,7 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 	tab_entries.append(PROPERTIES_TAB)
 	tab_entries.append(CONNECTIONS_TAB)
 	tab_entries.append(EFFECTS_TAB)
+	area_entries[MODULE_REGIONS] = [{"id": REGIONS_TAB, "title": "APP_REGIONS_TAB", "icon": &"pin", "area": MODULE_REGIONS}]
 	if app != null and app.modules != null:
 		for entry: Dictionary in app.modules.editor_tabs(project_path()):
 			var area: StringName = StringName(entry.get("area", MODULE_MAPS))
@@ -193,7 +197,8 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 			area_entries[area].append(entry)
 	data_entries.assign(area_entries.get(MODULE_DATA, []))
 	rail_entries.assign([{"id": MODULE_MAPS, "icon": &"map", "title": "APP_EDITOR_MODULE_MAPS"},
-		{"id": MODULE_DATA, "icon": &"database", "title": "APP_EDITOR_MODULE_DATA"}])
+		{"id": MODULE_DATA, "icon": &"database", "title": "APP_EDITOR_MODULE_DATA"},
+		{"id": MODULE_REGIONS, "icon": &"pin", "title": "APP_EDITOR_MODULE_REGIONS"}])
 	if app != null and app.modules != null:
 		rail_entries.append_array(app.modules.editor_areas(project_path()))
 	var names: PackedStringArray = PackedStringArray()
@@ -325,7 +330,14 @@ func _show_area_tab(area: StringName, index: int) -> void:
 		child.queue_free()
 	var entry: Dictionary = area_entries[area][index]
 	var panel: Control = null
-	if entry.has("module") and app != null:
+	if StringName(entry.get("id", "")) == REGIONS_TAB:
+		var region_fields: Array[Dictionary] = []
+		if app != null and app.modules != null:
+			region_fields = app.modules.region_fields(project_path())
+		var regions: TRegionsPanel = TRegionsPanel.new(project_path(), region_fields)
+		regions.changed.connect(_on_regions_changed)
+		panel = regions
+	elif entry.has("module") and app != null:
 		var module: TAppModule = app.modules.get_module(StringName(entry["module"]))
 		if module != null:
 			panel = module.create_editor_panel(StringName(entry["id"]), project_path())
@@ -664,6 +676,12 @@ func _fill_maps_list() -> void:
 		maps_tree.show_maps(project_path(), maps, open_path)
 	else:
 		maps_tree.set_current(open_path)
+
+
+## The regions changed: the map list's Regions view and the open map's properties show them again.
+func _on_regions_changed() -> void:
+	if maps_tree != null:
+		maps_tree.refresh_regions()
 
 
 ## Shows or hides the map list.

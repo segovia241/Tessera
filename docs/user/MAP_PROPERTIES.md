@@ -52,6 +52,11 @@ change its look, copy the scene, edit it, and set the project setting
 `tessera/screens/place_name` to your copy (or **Place Name Scene** on one map). Pokémon projects
 use the Black 2 / White 2 banner instead, with the season at the bottom.
 
+## Region
+
+**Region** (in Place) puts the map in one of your project's regions. It is kept with the regions in
+`data/regions.json`, not in the map file; see `docs/user/REGIONS.md`.
+
 ## Pokémon projects
 
 Pokémon projects use the same file with extra Pokémon fields. See `docs/user/pokebw2/MAP_PROPERTIES.md`.
