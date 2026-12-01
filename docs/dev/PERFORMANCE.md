@@ -39,9 +39,9 @@ one step a frame. Tessera follows the same rules. A frame at 60 fps has 16.7 ms.
 | a wild Pokémon coming out, its frame | 15-16 ms | 9-10 ms |
 
 The boot (once, when the game starts) compiles the battle simulator's scripts, which field scripts
-name: about 2.2 s, on a loader thread behind the title (`tessera_late_boot.gd`, GAME_SHELL.md).
-The simulator's warm-up battle runs behind the loading screen after Continue or New Game, not in
-the first battle.
+name: about 2.2 s, on a loader thread behind the loading screen after Continue or New Game
+(`tessera_late_boot.gd`, GAME_SHELL.md), not before the title. The simulator's warm-up battle runs
+behind that screen too, not in the first battle.
 
 ## Measuring
 

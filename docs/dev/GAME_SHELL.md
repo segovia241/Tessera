@@ -90,33 +90,48 @@ instead. In the Pokémon module these are `battle/link`, `battle/wild`, `center`
 `encounters`, `evolution`, `field` and `items`: each names the battle simulator (`TShowdownEngine`,
 whose core, `battle.gd` and the scripts it names, takes about 1.3 s to compile on a desktop) or a
 class that leads to it, and loading any one of them compiled the whole group, about 2.2 s, before
-the first frame. The main scene (`TTitleBoot`) and the title call `TGameBoot.begin()`: it runs the
-plain boot scripts, then asks `ResourceLoader.load_threaded_request` for the late ones, so they
-compile on a loader thread while the title shows; when all are loaded their `boot()` runs on the
-main thread, in path order, and the screens are warmed (`TGameScreens.warm`).
-`TGameBoot.ensure()` still means "everything has booted": called before the thread is done (the
-title menu, a map, a battle, a test), it waits for the thread or loads them at once.
-`TGameBoot.is_complete()` says whether the late ones ran.
+the first frame. The main scene (`TTitleBoot`), the title, its menu and Options call
+`TGameBoot.begin()`, which runs only the plain boot scripts: all they need. The late ones are
+compiled when the player chooses Continue or New Game, behind the loading screen (below):
+`TGameBoot.load_late()` asks `ResourceLoader.load_threaded_request` for them, so they compile on a
+loader thread while that screen animates, and when all are loaded their `boot()` runs on the main
+thread, in path order, and the screens are warmed (`TGameScreens.warm`). The wait is there
+whatever the title is or lasts (a game may open the title menu directly). `TGameBoot.ensure()`
+still means "everything has booted": a map, a battle or a test that calls it before gets it all at
+once. `TGameBoot.is_complete()` says whether the late ones ran.
 
-Measured on the x86_64 Android emulator, a cold start of a new Pokémon-template game: the title
-showed after 3.7–4.1 s before, 1.75 s now; the late boot scripts are done about 1.4 s after the
-title shows, with no frame of the main thread over 17 ms meanwhile (40 ms on the first start
-after installing). The rest before the title is the engine's own start, under its boot splash.
+A first version started the thread when the title showed, to use the title's time. While the
+thread compiles, a script the main thread loads for the first time waits for it (Godot's script
+cache is held): Options opened at the title menu stalled 2.2 s without a loading screen, and the
+gain depended on how long the title lasts. It was moved behind the loading screen, which takes no
+input, so nothing else is opened meanwhile.
+
+Measured on the x86_64 Android emulator with the APK, cold starts of a new Pokémon-template game:
+the title showed after 3.7–4.1 s before and shows after 1.8–1.9 s now (1.2–1.3 s of it the
+engine's own start, under the boot splash); no frame of the title or its menu is over 22 ms.
 The boot splash of a new game project is black, without the engine's logo
 (`application/boot_splash/show_image=false`, `bg_color` black, in `templates/game_base`).
 
 ## Loading screen
 
 Continue and New Game (`TTitleMenu`) go through `TGameLoading.run(tree, then)`. It opens the
-screen `loading` (`TLoadingScreen`), which stays until everything is loaded: it waits for the late
-boot scripts (`TGameBoot.is_complete`), loads the scenes of the screens still being warmed
+screen `loading` (`TLoadingScreen`), which stays until everything is loaded: it starts the late
+boot scripts (`TGameBoot.load_late`) and waits for them (`TGameBoot.is_complete`), loads the scenes of the screens still being warmed
 (`TGameScreens.warm_for`, 8 ms of each frame; the battle screen is one), runs the tasks modules
 registered with `TGameLoading.register_task` (each once per run, on the main thread, one a frame),
 then calls `then`, which closes every screen as before. Without a screen `loading` it does it all
 at once. A save `TSave.slot_info` cannot read fails before the loading screen. The title, the
-title menu and Options call `TGameBoot.begin()`, not `ensure()`, so none of them waits for the
-thread. Every save section is registered by a plain boot script (the boxes' by `party`), so
+title menu and Options call `TGameBoot.begin()`, not `ensure()`, so none of them compiles the late
+ones. Every save section is registered by a plain boot script (the boxes' by `party`), so
 reading a save does not depend on the late ones.
+
+The screen fades in over the title menu (`fade_in_seconds`; it is not `opaque`, so the menu stays
+drawn under it). When loading is done its `content` (the text and the icon) fades out
+(`fade_out_seconds`), a black cover on a layer above the screens takes its place (as a warp's,
+`TMapTravel`), `then` runs under it and the cover fades out over the game (`reveal_seconds`, after
+`reveal_wait_frames` frames for the new scene to start): the map fades in after Continue, the
+game's start after New Game. The three times are 16 frames by default, exported on the scene.
+The touch pad is drawn above the cover and shows a few frames before the map does.
 
 The Pokémon module's screen is `screens/loading/bw2_loading_screen.tscn`: black, "Cargando..."
 (`BW2LOADING_TEXT`) and B2W2's wait icon in the bottom right corner (`res/graphics/time_icon`,
@@ -125,23 +140,16 @@ drawn with the message window's colours; `tools/pokebw2/import_wait_icon.py`). B
 icon on a random frame; here it starts on the first. Its task is `TBw2WildBattle.warm_simulator`
 (`TShowdownEngine.warm_up`, about 0.5 s on the main thread), which the first wild battle ran before.
 
-While the loader thread compiles, a script the main thread loads for the first time waits for it
-(Godot's script cache is held): a first version opened the loading screen 2 s after the press, and
-Options at the title menu stalled 2.2 s. So `TGameBoot.begin()` loads, before the thread starts,
-the scenes of the screens reached before the game starts: `loading`, the title menu and what its
-entries open (`TTitleMenu.entries`: Options, a module's own). A screen added to the title that is
-not an entry of the title menu has to be loaded there too.
-
 Closing the game while the thread compiles: `TGameQuit` calls `TGameBoot.stop_loading()`, which
 waits for it (up to the 2.2 s) and runs the late boot scripts, so nothing is reported as failed to
 preload and what they free at exit is registered.
 
-Measured on the x86_64 emulator with the APK, 10 cold starts driven by a test autoload (New Game
-once, then Continue nine times; no error logged in any): the title shows at 1.9 s; its way out
-takes 1.2 s, so the late boot scripts are done by the time the title menu takes a choice; the
-loading screen shows 0.72–0.95 s, of which the simulator's warm-up is one frame of 0.51–0.58 s
-(the wait icon stands still during it); Continue puts the player on the saved map and cell with
-the saved party.
+Measured on the x86_64 emulator with the APK, 8 cold starts driven by a test autoload (New Game
+once, then Continue seven times; no error logged in any): the loading screen shows 2.2–2.3 s
+(2.35–2.43 s with its fades, and the cover is gone 0.26 s after the map is ready):
+about 1.45 s compiling the late boot scripts (the wait icon turns, frames of 17 ms), then the
+screens' scenes, then the simulator's warm-up, one frame of 0.52–0.56 s (the icon stands still
+during it). Continue puts the player on the saved map and cell with the saved party.
 
 ## Registries systems share
 

@@ -1,7 +1,7 @@
 class_name TGameLoading
 extends RefCounted
 ## What the game finishes loading when the player leaves the title (Continue, New Game) and before
-## the first map: the boot scripts still compiling behind the title (`TGameBoot.begin`), the scenes
+## the first map: the late boot scripts, which start compiling then (`TGameBoot.load_late`), the scenes
 ## of the screens still being warmed (`TGameScreens.warm`, the battle screen among them) and the
 ## tasks the modules register (the Pokémon module warms the battle simulator up). `run` opens the
 ## screen `loading` while it waits, when a module registered one, and then calls what the player

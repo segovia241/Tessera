@@ -76,14 +76,16 @@ shadow_size = 0
 shadow_color = Color(0.4509804, 0.4509804, 0.4509804, 1)
 shadow_offset = Vector2(1, 1)
 
-[node name="LoadingScreen" type="Control"]
+[node name="LoadingScreen" type="Control" node_paths=PackedStringArray("content")]
 texture_filter = 1
 layout_mode = 3
 anchors_preset = 0
 offset_right = 640.0
 offset_bottom = 360.0
 script = ExtResource("1_screen")
+opaque = false
 close_on_cancel = false
+content = NodePath("Content")
 
 [node name="Back" type="ColorRect" parent="."]
 layout_mode = 0
@@ -91,7 +93,13 @@ offset_right = 640.0
 offset_bottom = 360.0
 color = Color(0, 0, 0, 1)
 
-[node name="Text" type="Label" parent="."]
+[node name="Content" type="Control" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Text" type="Label" parent="Content"]
 layout_mode = 0
 offset_left = 492.0
 offset_top = 334.0
@@ -102,7 +110,7 @@ label_settings = SubResource("LabelSettings_text")
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="WaitIcon" type="AnimatedSprite2D" parent="."]
+[node name="WaitIcon" type="AnimatedSprite2D" parent="Content"]
 position = Vector2(624, 343)
 sprite_frames = SubResource("SpriteFrames_wait")
 autoplay = "default"
