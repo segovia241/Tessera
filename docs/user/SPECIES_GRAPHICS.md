@@ -1,9 +1,11 @@
 # Species graphics
 
-In a Pokémon project, the editor's **Species** tab opens the species graphics editor. There you
-change, for any species and any of its forms, the sprites and the cry the game uses.
+In a Pokémon project, the species graphics are the **Graphics** page of a species in the editor's
+**Creatures** module. There you change, for any species and any of its forms, the sprites and the
+cry the game uses.
 
-1. Search the species on the left by name or number (`pika`, `25`, `#025`).
+1. Choose the species in the Creatures list (search by name or number: `pika`, `25`) and open its
+   **Graphics** page.
 2. Pick a form (Normal, Mega, Alola, Gigantamax...), Male / Female when the species has sexes, and
    turn **Shiny** on to edit the shiny versions.
 3. The screen is laid out like the game uses them: **Front** and **Back** on the left, large and
@@ -13,7 +15,8 @@ change, for any species and any of its forms, the sprites and the cry the game u
 4. The folder button picks a file (hover it for the formats), or drop a file on a card. The play
    button plays the cry.
 5. **Save** writes everything into the project. Open the project in Godot once so it imports the
-   new files. **Discard** forgets the changes.
+   new files. **Discard** forgets the changes. What is still unsaved when you leave the Creatures
+   module is saved then.
 
 | Card | Accepts | Becomes |
 |---|---|---|
@@ -40,7 +43,7 @@ rest; a form without its own entry uses its base species'. Saving writes the pro
 
 ## Bulk import
 
-**Bulk import** (under the species list) changes many species at once:
+**Bulk import** (at the bottom of the Graphics page) changes many species at once:
 
 1. **Create the folder to fill**: pick where. Tessera writes `Tessera species/` with one folder per
    form of the species your project has (read from its battle dex, so species you add to the game

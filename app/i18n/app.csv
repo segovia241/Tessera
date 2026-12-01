@@ -231,8 +231,6 @@ UI_TIME_MINUTES,{count} minutes ago,hace {count} minutos
 UI_TIME_NOW,just now,ahora mismo
 UI_TIME_YESTERDAY,yesterday,ayer
 APP_SPECIES_ART_TITLE,Species graphics,Gráficos de especie
-APP_SPECIES_ART_TAB_MESSAGE,"Change the sprites, icon, overworld sprite and cry of any species or form. GIFs and sprite sheets are converted to what the game reads.","Cambia los sprites, el icono, el sprite de mapa y el grito de cualquier especie o forma. Los GIF y las hojas de sprites se convierten a lo que lee el juego."
-APP_SPECIES_ART_OPEN,Open the species graphics editor,Abrir el editor de gráficos de especie
 APP_SPECIES_ART_SHOW_FOLDER,Show the species folder,Mostrar la carpeta de la especie
 APP_SPECIES_ART_SEARCH,Search by name or number,Busca por nombre o número
 APP_SPECIES_ART_EMPTY_TITLE,Choose a species,Elige una especie
@@ -676,6 +674,7 @@ APP_CREATURES_EGG_GROUP,Egg group,Grupo huevo
 APP_CREATURES_PAGE_BATTLE,Battle,Combate
 APP_CREATURES_PAGE_MOVES,Moves,Movimientos
 APP_CREATURES_PAGE_EVOLUTION,Evolution,Evolución
+APP_CREATURES_PAGE_GRAPHICS,Graphics,Gráficos
 APP_CREATURES_MOVES_LEVEL,By level,Por nivel
 APP_CREATURES_MOVES_TM,TMs and HMs,MT y MO
 APP_CREATURES_MOVES_EGG,Egg moves,Movimientos huevo

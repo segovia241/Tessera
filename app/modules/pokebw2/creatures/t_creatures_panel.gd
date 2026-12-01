@@ -2,7 +2,7 @@ class_name TCreaturesPanel
 extends HBoxContainer
 ## The editor's Creatures module: the project's species (left: searched by name or number, with
 ## their icons) and the chosen one's sheet. Its header shows the species and whether the project
-## changes it, with Restore original; then three pages.
+## changes it, with Restore original; then four pages.
 ## - Battle: types, base stats (bars, Tessera's value beside a changed one, the total), abilities
 ##   (first, second, hidden), B2W2's catch rate, base experience, growth and EV yield, gender,
 ##   height, weight and egg groups.
@@ -10,6 +10,9 @@ extends HBoxContainer
 ## - Evolution: what it evolves from, and each species it evolves into, with how (level, friendship,
 ##   held item, known move, item, trade) and when (any time, day, night). How a species evolves is
 ##   kept on the evolved one, as the Dex does.
+## - Graphics: the species graphics editor for this species and its forms (`TSpeciesGraphicsScreen`
+##   embedded: sprites, icon, overworld sprite, cry, Pokédex entry, on the map), made the first time
+##   the page opens and kept; its changes wait for its Save, and are saved when the module closes.
 ## Every change is written at once to the project's `data/species/<id>.json` (`TSpeciesFiles`);
 ## Tessera's own data is only read.
 
@@ -19,10 +22,11 @@ signal changed(species_name: String)
 const LIST_WIDTH: float = 280.0
 const ICON: int = 32
 const STAT_MAX: int = 255
-const PAGES: PackedStringArray = ["APP_CREATURES_PAGE_BATTLE", "APP_CREATURES_PAGE_MOVES", "APP_CREATURES_PAGE_EVOLUTION"]
+const PAGES: PackedStringArray = ["APP_CREATURES_PAGE_BATTLE", "APP_CREATURES_PAGE_MOVES", "APP_CREATURES_PAGE_EVOLUTION", "APP_CREATURES_PAGE_GRAPHICS"]
 const PAGE_BATTLE: int = 0
 const PAGE_MOVES: int = 1
 const PAGE_EVOLUTION: int = 2
+const PAGE_GRAPHICS: int = 3
 ## How a species evolves (`evo_type`, "" by level) and its text; others the Dex has (`levelExtra`,
 ## `other`) are shown as Other and kept.
 const EVO_METHODS: Array[Array] = [["", "APP_CREATURES_EVO_LEVEL"], ["levelFriendship", "APP_CREATURES_EVO_FRIENDSHIP"],
@@ -41,13 +45,18 @@ static var _ability_ids: Dictionary[String, String] = {}
 
 var project_dir: String = ""
 var species_name: String = ""
-## The page shown (`PAGE_BATTLE`, `PAGE_MOVES`, `PAGE_EVOLUTION`), kept when another species is chosen.
+## The page shown (`PAGE_BATTLE`, `PAGE_MOVES`, `PAGE_EVOLUTION`, `PAGE_GRAPHICS`), kept when another
+## species is chosen.
 var page: int = PAGE_BATTLE
 var list: ItemList = null
 var search: LineEdit = null
 var _listed: PackedStringArray = PackedStringArray()
 var _index: Array = []
 var _sheet: VBoxContainer = null
+var _top: VBoxContainer = null
+var _scroll: ScrollContainer = null
+## The Graphics page, made the first time it is shown.
+var graphics: TSpeciesGraphicsScreen = null
 var _picker: TSpeciesPicker = null
 var _icons: Dictionary[String, Texture2D] = {}
 
@@ -58,13 +67,19 @@ func _init(p_project_dir: String = "") -> void:
 	size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_index = TSpeciesArt.species_index(project_dir)
 	add_child(_list_card())
-	var scroll: ScrollContainer = ScrollContainer.new()
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	add_child(scroll)
+	var right: VBoxContainer = TUi.vbox(TTokens.SPACE_M)
+	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	add_child(right)
+	_top = TUi.vbox(TTokens.SPACE_M)
+	right.add_child(_top)
+	_scroll = ScrollContainer.new()
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	right.add_child(_scroll)
 	_sheet = TUi.vbox(TTokens.SPACE_M)
 	_sheet.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(_sheet)
+	_scroll.add_child(_sheet)
 	refresh_list()
 	show_species(str((_index[0] as Dictionary).get("name", "")) if not _index.is_empty() else "")
 
@@ -142,9 +157,13 @@ func _list_card() -> Control:
 
 
 func _build_sheet() -> void:
-	for child: Node in _sheet.get_children():
-		_sheet.remove_child(child)
-		child.queue_free()
+	for holder: Container in [_top, _sheet]:
+		for child: Node in holder.get_children():
+			holder.remove_child(child)
+			child.queue_free()
+	_scroll.visible = true
+	if graphics != null:
+		graphics.visible = false
 	if species_name.is_empty() or (TSpeciesFiles.original(species_name) == null and not TSpeciesFiles.is_new(project_dir, species_name)):
 		var empty: TEmptyState = TEmptyState.new()
 		empty.icon_name = &"pokeball"
@@ -153,20 +172,32 @@ func _build_sheet() -> void:
 		empty.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		_sheet.add_child(empty)
 		return
-	_sheet.add_child(_header())
+	_top.add_child(_header())
 	var tabs: TabBar = TabBar.new()
 	for key: String in PAGES:
 		tabs.add_tab(key)
 	tabs.current_tab = page
 	tabs.tab_changed.connect(show_page)
-	_sheet.add_child(tabs)
+	_top.add_child(tabs)
 	match page:
+		PAGE_GRAPHICS:
+			_show_graphics()
 		PAGE_MOVES:
 			_build_moves()
 		PAGE_EVOLUTION:
 			_build_evolution()
 		_:
 			_build_battle()
+
+
+func _show_graphics() -> void:
+	if graphics == null:
+		graphics = TSpeciesGraphicsScreen.new(null, project_dir, "", true)
+		graphics.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		_scroll.get_parent().add_child(graphics)
+	_scroll.visible = false
+	graphics.visible = true
+	graphics.select_species(species_name)
 
 
 ## Shows one page of the sheet.

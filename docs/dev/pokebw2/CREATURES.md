@@ -33,8 +33,9 @@ editor's Creatures module writes them.
 
 ## The editor's Creatures module
 
-A module of the editor's rail (`app/modules/pokebw2/module.gd`, `CREATURES_AREA`) with two tabs:
-Species (`TCreaturesPanel`) and the species graphics (moved there from Data).
+A module of the editor's rail (`app/modules/pokebw2/module.gd`, `CREATURES_AREA`): the species list
+and the chosen species' sheet (`TCreaturesPanel`). The sheet's header and its page tabs stay at the
+top; the pages are Battle, Moves, Evolution and Graphics.
 
 - Left, every species of Tessera's index (`TSpeciesArt.species_index`), searched by name or
   number, with its menu icon; one the project changes is marked with a dot.
@@ -54,6 +55,13 @@ Species (`TCreaturesPanel`) and the species graphics (moved there from Data).
   makes it evolve at level 16; removing one the project added gives the evolved species back
   how it evolved in Tessera (Pikachu from Pichu again), removing one Tessera had leaves it
   evolving from nothing.
+- Graphics page: the species graphics editor (`TSpeciesGraphicsScreen`, embedded: no app bar,
+  list or title of its own) on the species the sheet shows, with its form picker, male / female,
+  shiny and its own pages (Graphics, Pokédex, On the map); bulk import and the species' folder are
+  in its footer. It is made the first time the page opens and kept while the module is open, so
+  choosing another species keeps what is pending (it is kept by species). Its changes wait for its
+  Save, as before; what is still pending when the module closes is saved then. A species the project
+  made after the page was made is found by reading the species list again.
 - Restore original removes every field the module edits (`TSpeciesFiles.FIELDS`).
 - New species: a name (not one Tessera or the project has), a number (the next free one after
   every species) and, if wanted, a species to start from (all its data but how it evolves; else

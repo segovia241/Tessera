@@ -5,6 +5,10 @@ extends TScreen
 ## male or female. A file is chosen with a button or dropped on its card; GIFs and sprite sheets
 ## become the sheet and timeline the game reads. Changes wait until Save, which writes them where
 ## the game looks for them (`TSpeciesArt`).
+## Embedded (`embedded`), it is the Graphics page of the Creatures module's species sheet
+## (`TCreaturesPanel`): no app bar, list or title of its own (the sheet has them), the sheet tells it
+## the species (`select_species`), bulk import and the folder are in its footer, and what is still
+## pending is saved when the sheet closes.
 
 const SLOT_TITLES: Array[String] = ["APP_SPECIES_ART_FRONT", "APP_SPECIES_ART_BACK", "APP_SPECIES_ART_ICON", "APP_SPECIES_ART_OVERWORLD", "APP_SPECIES_ART_FOOTPRINT", "APP_SPECIES_ART_OVERWORLD_SURF", "APP_SPECIES_ART_OVERWORLD_FLY"]
 const SLOT_HINTS: Array[String] = ["APP_SPECIES_ART_HINT_ANIMATED", "APP_SPECIES_ART_HINT_ANIMATED", "APP_SPECIES_ART_HINT_ICON", "APP_SPECIES_ART_HINT_OVERWORLD", "APP_SPECIES_ART_HINT_FOOTPRINT", "APP_SPECIES_ART_HINT_OVERWORLD_STATE", "APP_SPECIES_ART_HINT_OVERWORLD_STATE"]
@@ -40,6 +44,8 @@ class SlotCard:
 	var file: String = ""
 
 var project_path: String = ""
+## Whether it is the Creatures sheet's Graphics page instead of a screen of its own.
+var embedded: bool = false
 var index: Array = []
 var shown_indices: PackedInt32Array = PackedInt32Array()
 var entry: Dictionary = {}
@@ -97,9 +103,10 @@ var empty_state: TEmptyState
 var editor_column: VBoxContainer
 
 
-func _init(p_app: TesseraApp = null, p_project_path: String = "", species: String = "") -> void:
+func _init(p_app: TesseraApp = null, p_project_path: String = "", species: String = "", p_embedded: bool = false) -> void:
 	super(p_app)
 	project_path = p_project_path
+	embedded = p_embedded
 	art = TSpeciesArt.new(project_path)
 	index = TSpeciesArt.species_index(project_path)
 	var column: VBoxContainer = TUi.vbox(0)
@@ -112,11 +119,14 @@ func _init(p_app: TesseraApp = null, p_project_path: String = "", species: Strin
 	app_bar.back_pressed.connect(_on_back)
 	if not TProjectService.is_mobile():
 		app_bar.add_action(&"folder", "APP_SPECIES_ART_SHOW_FOLDER").pressed.connect(_show_folder)
-	column.add_child(app_bar)
+	if not embedded:
+		column.add_child(app_bar)
 	var body: HBoxContainer = TUi.hbox(0)
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(body)
-	body.add_child(_build_list())
+	var list_panel: Control = _build_list()
+	list_panel.visible = not embedded
+	body.add_child(list_panel)
 	body.add_child(_build_editor())
 	column.add_child(_build_footer())
 	cry_player = AudioStreamPlayer.new()
@@ -140,6 +150,8 @@ func _notification(what: int) -> void:
 
 
 func _exit_tree() -> void:
+	if embedded and has_changes():
+		save(true)
 	if get_window().files_dropped.is_connected(_on_files_dropped):
 		get_window().files_dropped.disconnect(_on_files_dropped)
 
@@ -295,7 +307,7 @@ func _build_editor() -> Control:
 	var scroll: ScrollContainer = ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var holder: MarginContainer = TUi.margin(TTokens.SPACE_XL)
+	var holder: MarginContainer = TUi.margin(0 if embedded else TTokens.SPACE_XL)
 	holder.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(holder)
 	var stack: VBoxContainer = TUi.vbox(0)
@@ -367,6 +379,8 @@ func _build_header() -> Control:
 	page_tabs.expand = false
 	page_tabs.selected_changed.connect(show_page)
 	header.add_child(page_tabs)
+	title_label.visible = not embedded
+	number_label.visible = not embedded
 	return header
 
 
@@ -687,6 +701,14 @@ func _build_footer() -> Control:
 	message_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	message_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	message_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	if embedded:
+		var bulk: Button = TUi.button("APP_SPECIES_ART_BULK", TTokens.SECONDARY_BUTTON, &"layers")
+		bulk.pressed.connect(open_bulk)
+		footer.add_child(bulk)
+		if not TProjectService.is_mobile():
+			var folder: Button = TUi.button("APP_SPECIES_ART_SHOW_FOLDER", TTokens.SECONDARY_BUTTON, &"folder")
+			folder.pressed.connect(_show_folder)
+			footer.add_child(folder)
 	footer.add_child(message_label)
 	discard_button = TUi.button("APP_SPECIES_ART_DISCARD", TTokens.SECONDARY_BUTTON)
 	discard_button.pressed.connect(discard)
@@ -699,7 +721,7 @@ func _build_footer() -> Control:
 
 func _relayout() -> void:
 	if columns != null:
-		columns.vertical = size.x - LIST_WIDTH < ONE_COLUMN_BELOW
+		columns.vertical = size.x - (0 if embedded else LIST_WIDTH) < ONE_COLUMN_BELOW
 
 
 func _filter(query: String) -> void:
@@ -714,7 +736,7 @@ func _filter(query: String) -> void:
 			continue
 		species_list.add_item("#%04d  %s" % [number, name_text], _icons.get(name_text))
 		shown_indices.append(i)
-	_icon_rows_left = shown_indices.size()
+	_icon_rows_left = 0 if embedded else shown_indices.size()
 
 
 func _process(_delta: float) -> void:
@@ -747,7 +769,7 @@ func list_icon(species_name: String) -> Texture2D:
 func refresh_list_icons(species_names: Array) -> void:
 	for species_name: Variant in species_names:
 		_icons.erase(str(species_name))
-	_icon_rows_left = shown_indices.size()
+	_icon_rows_left = 0 if embedded else shown_indices.size()
 
 
 func _highlight(item: Dictionary) -> void:
@@ -765,8 +787,19 @@ func _choose_row(row: int) -> void:
 	_show_entry(index[shown_indices[row]] as Dictionary)
 
 
-## Shows a species (base name or a form's name).
+## Shows a species (base name or a form's name). Embedded, a species the list lacks (one the project
+## made after it was read) reads the list again.
 func select_species(species_name: String) -> bool:
+	if _select_in_index(species_name):
+		return true
+	if not embedded:
+		return false
+	index = TSpeciesArt.species_index(project_path)
+	_filter("")
+	return _select_in_index(species_name)
+
+
+func _select_in_index(species_name: String) -> bool:
 	for item: Variant in index:
 		var forms: Array = (item as Dictionary).get("forms", []) as Array
 		for i: int in forms.size():
@@ -1017,7 +1050,8 @@ func _remove_cry() -> void:
 
 
 ## Writes every waiting change into the project. Returns how many failed.
-func save() -> int:
+## Writes every pending change; `quiet` says nothing (when the Creatures sheet closes).
+func save(quiet: bool = false) -> int:
 	var failed: int = 0
 	var writer: TSpeciesArt = TSpeciesArt.new(project_path)
 	for key: String in pending:
@@ -1062,6 +1096,8 @@ func save() -> int:
 		if slot_card.sheet_box != null:
 			slot_card.sheet_box.visible = false
 	_refresh_all()
+	if quiet:
+		return failed
 	if failed > 0:
 		_say(tr("APP_SPECIES_ART_ERROR_WRITE"), true)
 	else:

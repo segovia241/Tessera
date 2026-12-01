@@ -45,22 +45,36 @@ func _test_tab() -> void:
 	var editor: TEditorScreen = TEditorScreen.new(app, {"name": "Test", "path": project_dir})
 	app.push_screen(editor)
 	await _frames(3)
-	check(editor.show_tab_id(&"species_art") and editor.shown_module == &"creatures", "the Pokémon module adds Species graphics to the Creatures module")
+	check(not editor.show_tab_id(&"species_art"), "species graphics is no longer a tab of its own")
+	check(editor.show_tab_id(&"creatures") and editor.shown_module == &"creatures", "the Creatures module opens")
 	await _frames(2)
-	var buttons: Array[Node] = editor.find_children("*", "Button", true, false)
-	var open: Button = null
-	for node: Node in buttons:
-		if (node as Button).text == "APP_SPECIES_ART_OPEN":
-			open = node as Button
-	check(open != null, "the tab has the button that opens the editor")
-	if open != null:
-		open.pressed.emit()
+	var panels: Array[Node] = editor.find_children("*", "TCreaturesPanel", true, false)
+	var panel: TCreaturesPanel = panels[0] as TCreaturesPanel if not panels.is_empty() else null
+	check(panel != null, "with the species sheet")
+	if panel != null:
+		panel.show_species("Charizard")
+		panel.show_page(TCreaturesPanel.PAGE_GRAPHICS)
 		await _frames(3)
-		check(app.current_screen() is TSpeciesGraphicsScreen, "the button opens the species graphics editor")
-		app.pop_screen()
-		await _frames(2)
+		var graphics: TSpeciesGraphicsScreen = panel.graphics
+		check(graphics != null and graphics.visible and graphics.embedded, "the sheet's Graphics page is the species graphics editor")
+		if graphics != null:
+			check_eq(graphics.art.species, "Charizard", "on the species the sheet shows")
+			check(not graphics.species_list.get_parent().get_parent().get_parent().visible and not graphics.title_label.visible, "without a list or a title of its own")
+			check_eq(graphics.form_picker.item_count, 4, "with its forms")
+			panel.show_species("Pikachu")
+			await _frames(3)
+			check(graphics.visible and graphics.art.species == "Pikachu", "choosing another species keeps the page and follows it")
+			panel.show_page(TCreaturesPanel.PAGE_MOVES)
+			await _frames(3)
+			check(not graphics.visible, "another page hides it")
+			panel.show_page(TCreaturesPanel.PAGE_GRAPHICS)
+			await _frames(3)
+			check_eq(graphics.choose_file(TSpeciesArt.Slot.ICON, _fixture("icon.png")), "", "a change on the page waits for Save")
+			check(graphics.has_changes() and not FileAccess.file_exists(project_dir.path_join(TSpeciesArt.ICON_DIR).path_join("pikachu.png")), "nothing written yet")
 	app.pop_screen()
-	await _frames(2)
+	await _frames(3)
+	check(FileAccess.file_exists(project_dir.path_join(TSpeciesArt.ICON_DIR).path_join("pikachu.png")), "closing the module saves what was pending")
+	TProjectService.delete_dir(project_dir.path_join(TSpeciesArt.ICON_DIR))
 
 
 func _test_screen() -> void:
