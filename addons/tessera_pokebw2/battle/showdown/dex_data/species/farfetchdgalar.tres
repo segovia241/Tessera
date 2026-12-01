@@ -33,8 +33,6 @@ forme = "Galar"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Sirfetch’d")
-tier = "Illegal"
-nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"assurance": PackedStringArray("8M"),
 &"attract": PackedStringArray("8M"),
@@ -87,14 +85,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"throatchop": PackedStringArray("8M"),
 &"workup": PackedStringArray("8M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"farfetchdgalar"
 name = "Farfetch’d-Galar"
 num = 83
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

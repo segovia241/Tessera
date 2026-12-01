@@ -34,7 +34,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Dodrio")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M"),
 &"acupressure": PackedStringArray("9L30", "7L33", "6L28", "5L28", "4L28"),
@@ -121,9 +120,6 @@ learnset_data = {
 "generation": 2.0,
 "level": 4.0
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"doduo"

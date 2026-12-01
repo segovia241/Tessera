@@ -40,8 +40,6 @@ required_items = PackedStringArray()
 prevo = "Tirtouga"
 evos = PackedStringArray()
 evo_level = 37
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("8L12", "7L18", "6L18", "5L18"),
 &"aquajet": PackedStringArray("8L1", "7L15", "6L15", "5L15"),
@@ -117,14 +115,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"withdraw": PackedStringArray("8L1", "7L1", "6L1", "5L1"),
 &"zenheadbutt": PackedStringArray("8M", "7T", "6T")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"carracosta"
 name = "Carracosta"
 num = 565
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),

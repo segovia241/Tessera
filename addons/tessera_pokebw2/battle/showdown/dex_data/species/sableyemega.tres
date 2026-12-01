@@ -33,13 +33,10 @@ other_formes = PackedStringArray()
 required_item = "Sablenite"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "UU"
 pending_callbacks = PackedStringArray()
 id = &"sableyemega"
 name = "Sableye-Mega"
 num = 302
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

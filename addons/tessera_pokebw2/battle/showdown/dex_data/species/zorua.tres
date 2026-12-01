@@ -33,7 +33,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray("Zorua-Hisui")
 required_items = PackedStringArray()
 evos = PackedStringArray("Zoroark")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M"),
 &"agility": PackedStringArray("9M", "9L32", "8M", "8L32", "7L37", "6L37", "5L37"),
@@ -120,9 +119,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"uproar": PackedStringArray("8M", "7T", "6T", "5T"),
 &"uturn": PackedStringArray("9M", "8M", "7M", "6M", "5M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"zorua"
 name = "Zorua"

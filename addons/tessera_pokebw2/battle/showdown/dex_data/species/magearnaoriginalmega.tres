@@ -34,13 +34,11 @@ other_formes = PackedStringArray()
 required_item = "Magearnite"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"magearnaoriginalmega"
 name = "Magearna-Original-Mega"
 num = 801
 gen = 9
-is_nonstandard = "Future"
 extra = {
 "battleOnly": "Magearna-Original"
 }

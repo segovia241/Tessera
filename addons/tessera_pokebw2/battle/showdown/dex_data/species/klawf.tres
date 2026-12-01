@@ -33,9 +33,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("9E"),
 &"block": PackedStringArray("9S0"),

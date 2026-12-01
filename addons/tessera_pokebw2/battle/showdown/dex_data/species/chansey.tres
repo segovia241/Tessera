@@ -38,9 +38,6 @@ evos = PackedStringArray("Blissey")
 evo_type = "levelHold"
 evo_item = "Oval Stone"
 evo_condition = "during the day"
-tier = "PU"
-doubles_tier = "NFE"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("8M", "7T"),
 &"aromatherapy": PackedStringArray("8E", "7E", "6E", "5E", "4E", "3E"),
@@ -212,9 +209,6 @@ learnset_data = {
 "moves": ["present", "sweetkiss", "charm", "softboiled"],
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"chansey"

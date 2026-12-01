@@ -36,9 +36,6 @@ required_items = PackedStringArray()
 prevo = "Chansey"
 evos = PackedStringArray()
 evo_type = "levelFriendship"
-tier = "RU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"alluringvoice": PackedStringArray("9M"),
 &"allyswitch": PackedStringArray("8M", "7T"),
@@ -180,9 +177,6 @@ learnset_data = {
 "level": 10.0,
 "moves": ["pound", "growl", "tailwhip", "refresh"]
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"blissey"

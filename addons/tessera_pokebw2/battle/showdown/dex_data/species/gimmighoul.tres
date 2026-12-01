@@ -31,7 +31,6 @@ base_forme = "Chest"
 other_formes = PackedStringArray("Gimmighoul-Roaming")
 required_items = PackedStringArray()
 evos = PackedStringArray("Gholdengo")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"astonish": PackedStringArray("9L1", "9S2", "9S0"),
 &"confuseray": PackedStringArray("9M"),

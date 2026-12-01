@@ -33,13 +33,10 @@ other_formes = PackedStringArray()
 required_item = "Blue Orb"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "Uber"
 pending_callbacks = PackedStringArray()
 id = &"kyogreprimal"
 name = "Kyogre-Primal"
 num = 382
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

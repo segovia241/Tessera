@@ -34,8 +34,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Heliolisk")
-tier = "Illegal"
-nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("8M", "7E", "6E"),
 &"allyswitch": PackedStringArray("8M", "7T"),
@@ -101,14 +99,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"voltswitch": PackedStringArray("8M", "8L24", "7M", "7L40", "6M", "6L40"),
 &"wildcharge": PackedStringArray("8M", "7M", "6M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"helioptile"
 name = "Helioptile"
 num = 694
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

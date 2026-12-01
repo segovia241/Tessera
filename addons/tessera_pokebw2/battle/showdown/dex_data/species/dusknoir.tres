@@ -34,9 +34,6 @@ prevo = "Dusclops"
 evos = PackedStringArray()
 evo_type = "trade"
 evo_item = "Reaper Cloth"
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("8M", "7T"),
 &"astonish": PackedStringArray("9L1", "8L1", "7L1", "6L1", "5L14", "4L14"),
@@ -140,9 +137,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"willowisp": PackedStringArray("9M", "9L24", "8M", "8L24", "7M", "7L25", "6M", "6L25", "5M", "5L33", "4M", "4L33"),
 &"wonderroom": PackedStringArray("8M", "7T", "6T")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"dusknoir"
 name = "Dusknoir"

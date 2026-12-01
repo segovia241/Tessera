@@ -33,8 +33,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"assist": PackedStringArray("7E", "6E", "5E", "4E", "3E"),
 &"attract": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
@@ -153,7 +151,6 @@ pending_callbacks = PackedStringArray()
 id = &"spinda"
 name = "Spinda"
 num = 327
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

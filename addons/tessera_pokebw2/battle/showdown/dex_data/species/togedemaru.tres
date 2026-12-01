@@ -34,8 +34,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray("Togedemaru-Totem")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("7T"),
 &"agility": PackedStringArray("8M"),
@@ -116,14 +114,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"zenheadbutt": PackedStringArray("8M", "7T"),
 &"zingzap": PackedStringArray("8L40", "7L33")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"togedemaru"
 name = "Togedemaru"
 num = 777
-is_nonstandard = "Past"
 extra = {
 "formeOrder": ["Togedemaru", "Togedemaru-Totem"]
 }

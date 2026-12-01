@@ -33,13 +33,10 @@ other_formes = PackedStringArray()
 required_item = "Pidgeotite"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "RU"
 pending_callbacks = PackedStringArray()
 id = &"pidgeotmega"
 name = "Pidgeot-Mega"
 num = 18
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

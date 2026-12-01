@@ -34,8 +34,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Ledian")
-tier = "Illegal"
-nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("7M", "6M", "5M"),
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M", "3S0"),
@@ -123,14 +121,10 @@ learnset_data = {
 "moves": ["refresh", "psybeam", "aerialace", "supersonic"]
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"ledyba"
 name = "Ledyba"
 num = 165
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

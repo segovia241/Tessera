@@ -32,7 +32,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Revavroom")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidspray": PackedStringArray("9M"),
 &"assurance": PackedStringArray("9L10"),
@@ -82,9 +81,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"venoshock": PackedStringArray("9M"),
 &"zenheadbutt": PackedStringArray("9M")
 })
-pokemon_go = {
-"encounters": ["12kmegg", "noshiny"]
-}
 pending_callbacks = PackedStringArray()
 id = &"varoom"
 name = "Varoom"

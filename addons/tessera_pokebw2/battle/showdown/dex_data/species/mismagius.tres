@@ -32,9 +32,6 @@ prevo = "Misdreavus"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Dusk Stone"
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M"),
 &"allyswitch": PackedStringArray("7T"),
@@ -133,9 +130,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"willowisp": PackedStringArray("9M", "7M", "6M", "5M", "4M"),
 &"wonderroom": PackedStringArray("7T", "6T", "5T")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"mismagius"
 name = "Mismagius"

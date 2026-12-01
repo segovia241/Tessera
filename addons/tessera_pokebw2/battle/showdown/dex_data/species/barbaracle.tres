@@ -36,8 +36,6 @@ required_items = PackedStringArray()
 prevo = "Binacle"
 evos = PackedStringArray()
 evo_level = 39
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M"),
 &"ancientpower": PackedStringArray("8L20", "7L28", "6L28"),
@@ -144,14 +142,10 @@ learnset_data = {
 "level": 30.0
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"barbaracle"
 name = "Barbaracle"
 num = 689
-is_nonstandard = "Past"
 extra = {
 "formeOrder": ["Barbaracle", "Barbaracle-Mega"]
 }

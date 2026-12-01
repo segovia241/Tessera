@@ -37,8 +37,6 @@ required_items = PackedStringArray()
 prevo = "Pumpkaboo"
 evos = PackedStringArray()
 evo_type = "trade"
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("8M", "7T"),
 &"astonish": PackedStringArray("8L1", "7L1", "6L1"),
@@ -118,14 +116,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"willowisp": PackedStringArray("8M", "7M", "6M"),
 &"worryseed": PackedStringArray("8L28", "7T", "7L11", "6T", "6L11")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"gourgeist"
 name = "Gourgeist"
 num = 711
-is_nonstandard = "Past"
 extra = {
 "formeOrder": ["Gourgeist", "Gourgeist-Small", "Gourgeist-Large", "Gourgeist-Super"]
 }

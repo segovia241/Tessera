@@ -34,7 +34,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Toxapex")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidspray": PackedStringArray("9M", "9L40"),
 &"afteryou": PackedStringArray("7T"),
@@ -112,9 +111,6 @@ learnset_data = {
 "pokeball": "cherishball",
 "shiny": 1.0
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"mareanie"

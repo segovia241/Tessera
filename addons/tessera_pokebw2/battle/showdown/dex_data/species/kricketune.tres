@@ -33,9 +33,6 @@ required_items = PackedStringArray()
 prevo = "Kricketot"
 evos = PackedStringArray()
 evo_level = 10
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L14", "7L14"),
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M"),
@@ -111,9 +108,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"uproar": PackedStringArray("9M", "7T", "6T", "5T", "4T"),
 &"xscissor": PackedStringArray("9M", "9L30", "7M", "7L30", "6M", "6L30", "5M", "5L30", "4M", "4L26")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"kricketune"
 name = "Kricketune"

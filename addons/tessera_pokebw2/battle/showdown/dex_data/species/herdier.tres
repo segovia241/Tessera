@@ -35,8 +35,6 @@ required_items = PackedStringArray()
 prevo = "Lillipup"
 evos = PackedStringArray("Stoutland")
 evo_level = 16
-tier = "Illegal"
-nat_dex_tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M"),
 &"afteryou": PackedStringArray("7T", "6T"),
@@ -102,14 +100,10 @@ learnset_data = {
 "level": 20.0
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"herdier"
 name = "Herdier"
 num = 507
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

@@ -39,8 +39,6 @@ prevo = "Tyrunt"
 evos = PackedStringArray()
 evo_level = 39
 evo_condition = "during the day"
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M"),
 &"ancientpower": PackedStringArray("8L1", "7L26", "6L26"),
@@ -121,14 +119,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"toxic": PackedStringArray("7M", "6M"),
 &"zenheadbutt": PackedStringArray("8M", "7T", "6T")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"tyrantrum"
 name = "Tyrantrum"
 num = 697
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),

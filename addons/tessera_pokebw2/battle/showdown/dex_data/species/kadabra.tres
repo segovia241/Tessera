@@ -39,8 +39,6 @@ required_items = PackedStringArray()
 prevo = "Abra"
 evos = PackedStringArray("Alakazam")
 evo_level = 16
-tier = "Illegal"
-nat_dex_tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("8M", "8L15", "7T", "7L36", "6L24", "5M", "5L24"),
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
@@ -158,14 +156,10 @@ learnset_data = {
 "pokeball": "pokeball"
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"kadabra"
 name = "Kadabra"
 num = 64
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),

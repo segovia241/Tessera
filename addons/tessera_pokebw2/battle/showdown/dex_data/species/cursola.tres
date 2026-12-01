@@ -37,8 +37,6 @@ required_items = PackedStringArray()
 prevo = "Corsola-Galar"
 evos = PackedStringArray()
 evo_level = 38
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("8M"),
 &"ancientpower": PackedStringArray("8L20"),
@@ -110,14 +108,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"whirlpool": PackedStringArray("8M"),
 &"willowisp": PackedStringArray("8M")
 })
-pokemon_go = {
-"encounters": ["egg"]
-}
 pending_callbacks = PackedStringArray()
 id = &"cursola"
 name = "Cursola"
 num = 864
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),

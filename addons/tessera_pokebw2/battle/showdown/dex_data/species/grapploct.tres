@@ -34,8 +34,6 @@ prevo = "Clobbopus"
 evos = PackedStringArray()
 evo_type = "levelMove"
 evo_move = "Taunt"
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M"),
 &"bind": PackedStringArray("8L1"),
@@ -92,7 +90,6 @@ pending_callbacks = PackedStringArray()
 id = &"grapploct"
 name = "Grapploct"
 num = 853
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

@@ -34,7 +34,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Houndoom")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3M"),
 &"beatup": PackedStringArray("9L25", "7L25", "7E", "7V", "6L25", "6E", "5L25", "5E", "4L27", "4E", "3E"),
@@ -144,9 +143,6 @@ learnset_data = {
 "level": 17.0,
 "moves": ["charm", "feintattack", "ember", "roar"]
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"houndour"

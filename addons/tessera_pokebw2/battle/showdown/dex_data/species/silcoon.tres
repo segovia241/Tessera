@@ -31,8 +31,6 @@ required_items = PackedStringArray()
 prevo = "Wurmple"
 evos = PackedStringArray("Beautifly")
 evo_level = 7
-tier = "Illegal"
-nat_dex_tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"bugbite": PackedStringArray("7T", "6T", "5T", "4T"),
 &"electroweb": PackedStringArray("7T", "6T", "5T"),
@@ -53,14 +51,10 @@ learnset_data = {
 "maxEggMoves": 1.0
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"silcoon"
 name = "Silcoon"
 num = 266
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

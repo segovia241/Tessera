@@ -36,8 +36,6 @@ prevo = "Shelmet"
 evos = PackedStringArray()
 evo_type = "trade"
 evo_condition = "with a Karrablast"
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("8L1", "7L1"),
 &"acid": PackedStringArray("8L1"),
@@ -102,14 +100,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"watershuriken": PackedStringArray("8L1", "7L1", "6L1"),
 &"yawn": PackedStringArray("8L1")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"accelgor"
 name = "Accelgor"
 num = 617
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

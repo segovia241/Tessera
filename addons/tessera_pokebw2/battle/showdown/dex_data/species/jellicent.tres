@@ -36,8 +36,6 @@ required_items = PackedStringArray()
 prevo = "Frillish"
 evos = PackedStringArray()
 evo_level = 40
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("8L1", "7L1", "6L1", "5L1"),
 &"acidarmor": PackedStringArray("8L1"),
@@ -122,14 +120,10 @@ learnset_data = {
 "moves": ["waterpulse", "ominouswind", "brine", "raindance"]
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"jellicent"
 name = "Jellicent"
 num = 593
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

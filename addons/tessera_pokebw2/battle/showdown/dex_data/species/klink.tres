@@ -34,8 +34,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Klang")
-tier = "Illegal"
-nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"assurance": PackedStringArray("8M"),
 &"autotomize": PackedStringArray("8L20", "7L31", "6L31", "5L31"),
@@ -91,14 +89,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wildcharge": PackedStringArray("8M", "7M", "6M", "5M"),
 &"zapcannon": PackedStringArray("8L44", "7L54", "6L54", "5L54")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"klink"
 name = "Klink"
 num = 599
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

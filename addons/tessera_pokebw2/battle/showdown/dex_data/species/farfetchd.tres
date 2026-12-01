@@ -34,8 +34,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray("Farfetch’d-Galar")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("8M", "7M", "7L37", "6M", "6L37", "5M", "5L37"),
 &"aerialace": PackedStringArray("8L20", "7M", "7L9", "6M", "6L9", "5M", "5L13", "4M", "4L13", "3M", "3S1"),
@@ -167,14 +165,10 @@ learnset_data = {
 "moves": ["batonpass", "slash", "swordsdance", "aerialace"]
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"farfetchd"
 name = "Farfetch’d"
 num = 83
-is_nonstandard = "Past"
 extra = {
 "formeOrder": ["Farfetch’d", "Farfetch’d-Galar"]
 }

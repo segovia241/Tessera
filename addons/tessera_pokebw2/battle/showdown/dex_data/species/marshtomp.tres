@@ -38,7 +38,6 @@ required_items = PackedStringArray()
 prevo = "Mudkip"
 evos = PackedStringArray("Swampert")
 evo_level = 16
-tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("9M", "9L35", "8M", "8L35"),
 &"ancientpower": PackedStringArray("4T"),
@@ -131,9 +130,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"whirlpool": PackedStringArray("9M", "8M", "4M"),
 &"workup": PackedStringArray("8M", "7M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"marshtomp"
 name = "Marshtomp"

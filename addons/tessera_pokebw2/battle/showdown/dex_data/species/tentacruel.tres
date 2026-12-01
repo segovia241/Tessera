@@ -36,9 +36,6 @@ required_items = PackedStringArray()
 prevo = "Tentacool"
 evos = PackedStringArray()
 evo_level = 30
-tier = "PU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acid": PackedStringArray("9L1", "8L1", "8V", "7L1", "7V", "6L1", "5L12", "4L12", "3L19"),
 &"acidarmor": PackedStringArray("9L34", "8L34"),
@@ -153,9 +150,6 @@ learnset_data = {
 "level": 21.0,
 "maxEggMoves": 1.0
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"tentacruel"

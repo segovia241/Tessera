@@ -31,7 +31,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Gogoat")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("7M", "6M"),
 &"bodyslam": PackedStringArray("9M"),

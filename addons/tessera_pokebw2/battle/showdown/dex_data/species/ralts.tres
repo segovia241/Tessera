@@ -34,7 +34,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Kirlia")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"alluringvoice": PackedStringArray("9M"),
 &"allyswitch": PackedStringArray("8M", "7T", "7E", "6E", "5M"),
@@ -171,9 +170,6 @@ learnset_data = {
 "moves": ["growl", "encore"],
 "pokeball": "pokeball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"ralts"

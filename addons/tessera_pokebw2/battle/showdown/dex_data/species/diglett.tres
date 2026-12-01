@@ -33,7 +33,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray("Diglett-Alola")
 required_items = PackedStringArray()
 evos = PackedStringArray("Dugtrio")
-tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
 &"agility": PackedStringArray("9M", "8M", "8V"),
@@ -126,9 +125,6 @@ learnset_data = {
 "generation": 2.0,
 "level": 2.0
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"diglett"

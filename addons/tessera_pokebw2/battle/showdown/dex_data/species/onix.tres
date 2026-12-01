@@ -34,8 +34,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Steelix")
-tier = "Illegal"
-nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("4T"),
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
@@ -133,14 +131,10 @@ learnset_data = {
 "level": 13.0
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"onix"
 name = "Onix"
 num = 95
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

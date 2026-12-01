@@ -37,9 +37,6 @@ prevo = "Seadra"
 evos = PackedStringArray()
 evo_type = "trade"
 evo_item = "Dragon Scale"
-tier = "ZUBL"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "9L30", "8M", "8L30", "7L38", "7V", "6L23", "5L23", "4L23", "3L40", "3S0"),
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
@@ -139,9 +136,6 @@ learnset_data = {
 "nature": "Timid",
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"kingdra"

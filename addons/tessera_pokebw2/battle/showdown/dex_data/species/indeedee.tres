@@ -36,9 +36,6 @@ base_forme = "M"
 other_formes = PackedStringArray("Indeedee-F")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "PUBL"
-doubles_tier = "DUU"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("9L25", "8L25"),
 &"allyswitch": PackedStringArray("8M"),

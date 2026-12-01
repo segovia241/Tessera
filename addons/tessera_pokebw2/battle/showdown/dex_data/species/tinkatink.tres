@@ -35,7 +35,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Tinkatuff")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"astonish": PackedStringArray("9L1"),
 &"babydolleyes": PackedStringArray("9L5"),

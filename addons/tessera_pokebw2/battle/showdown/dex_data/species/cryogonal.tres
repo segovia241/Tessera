@@ -30,9 +30,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidarmor": PackedStringArray("9L52", "8L52", "7L17", "6L29", "5L29"),
 &"acrobatics": PackedStringArray("9M", "8M", "7M", "6M", "5M"),
@@ -101,9 +98,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"tripleaxel": PackedStringArray("9M", "8T"),
 &"waterpulse": PackedStringArray("9M", "7T", "6T")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"cryogonal"
 name = "Cryogonal"

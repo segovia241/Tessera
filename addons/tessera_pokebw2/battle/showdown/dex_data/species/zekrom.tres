@@ -31,9 +31,6 @@ tags = PackedStringArray("Restricted Legendary")
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Uber"
-doubles_tier = "DUber"
-nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("9L1", "8L1", "7L15", "6L15", "5L15"),
 &"bodypress": PackedStringArray("9M", "8M"),
@@ -179,9 +176,6 @@ learnset_data = {
 "moves": ["thunder", "hypervoice", "fusionbolt", "thunderbolt"]
 }],
 "eventOnly": true
-}
-pokemon_go = {
-"encounters": ["raid", "specialtrade"]
 }
 pending_callbacks = PackedStringArray()
 id = &"zekrom"

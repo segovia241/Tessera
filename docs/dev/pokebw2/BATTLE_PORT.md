@@ -79,9 +79,21 @@ Re-importing a new export:
 ```
 godot --headless --path . -s res://tools/pokebw2/battle/import_showdown_export.gd -- ~/Documents/GitHub/NoomEngine/export/combate
 rm -f .godot/uid_cache.bin .godot/editor/filesystem_cache*   # the tool rewrites .uid files; drop the stale cache
+godot --headless --path . -s res://tools/pokebw2/battle/trim_species_data.gd   # drops what Tessera does not use
 godot --headless --path . --import        # registers new classes and UIDs
 bash tests/run.sh test_battle_showdown    # 30 battles; TESSERA_BATTLE_FULL=1 TESSERA_TEST_TIMEOUT=1200 for all 524
 ```
+
+`trim_species_data.gd` takes out of the species what Tessera does not use from Showdown: the species
+Showdown makes up (Create-A-Pokémon and its custom ones: MissingNo., the Pokéstar costumes; 102
+files), and from the rest the competitive tiers (`tier`, `doubles_tier`, `nat_dex_tier`), the
+`is_nonstandard` mark and the Pokémon GO data. Species of past games (`Past`), the new Megas
+(`Future`) and Let's Go's partners stay. It rewrites the index without the `FormatsData` and
+`PokemonGoData` tables and with the new md5 of each species file, so the index still serves them
+(first load and turn times measured the same before and after). `PSDexBridge` gives every species
+the same placeholder FormatsData entry (`FORMATS_ENTRY`): the simulator's species lookup stops on a
+form whose base species has none (`PSDexSpecies.getByID`, "has no formats-data entry"), while the
+tiers themselves only matter to team validation and the Tier Shift rule.
 
 Copy the export's `tests/fixtures/*.json` to `tests/pokebw2/battle/fixtures/showdown/` when they change. If
 the export changes a hand-written file, port that change by hand to the Tessera copy.

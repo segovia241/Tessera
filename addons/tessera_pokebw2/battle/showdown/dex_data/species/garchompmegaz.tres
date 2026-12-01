@@ -32,13 +32,11 @@ other_formes = PackedStringArray()
 required_item = "Garchompite Z"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"garchompmegaz"
 name = "Garchomp-Mega-Z"
 num = 445
 gen = 9
-is_nonstandard = "Future"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

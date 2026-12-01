@@ -37,8 +37,6 @@ required_items = PackedStringArray()
 prevo = "Burmy"
 evos = PackedStringArray()
 evo_level = 20
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("7T"),
 &"attract": PackedStringArray("7M", "7L41", "6M", "6L41", "5M", "5L41", "4M", "4L41"),
@@ -102,14 +100,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"uproar": PackedStringArray("7T", "6T", "5T", "4T"),
 &"venoshock": PackedStringArray("7M", "6M", "5M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"wormadamsandy"
 name = "Wormadam-Sandy"
 num = 413
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

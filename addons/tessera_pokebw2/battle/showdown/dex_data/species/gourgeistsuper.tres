@@ -117,14 +117,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"willowisp": PackedStringArray("8M", "7M", "6M"),
 &"worryseed": PackedStringArray("8L28", "7T", "7L11", "6T", "6L11")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"gourgeistsuper"
 name = "Gourgeist-Super"
 num = 711
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

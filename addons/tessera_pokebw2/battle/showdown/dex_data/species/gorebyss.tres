@@ -34,8 +34,6 @@ prevo = "Clamperl"
 evos = PackedStringArray()
 evo_type = "trade"
 evo_item = "Deep Sea Scale"
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("7L9", "6L9", "5L10", "4L10", "3L15"),
 &"amnesia": PackedStringArray("7L16", "6L16", "5L19", "4L19", "3L29"),
@@ -94,14 +92,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"watersport": PackedStringArray("7L5", "6L5"),
 &"whirlpool": PackedStringArray("7L1", "6L1", "5L1", "4M", "4L1", "3L1")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"gorebyss"
 name = "Gorebyss"
 num = 368
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

@@ -34,8 +34,6 @@ required_items = PackedStringArray()
 prevo = "Nincada"
 evos = PackedStringArray()
 evo_level = 20
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("8L23", "7L1"),
 &"acrobatics": PackedStringArray("8M"),
@@ -107,14 +105,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"uturn": PackedStringArray("8M", "7M", "6M", "5M", "4M"),
 &"xscissor": PackedStringArray("8M", "8L64", "7M", "7L47", "6M", "6L47", "5M", "5L52", "4M", "4L52")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"ninjask"
 name = "Ninjask"
 num = 291
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

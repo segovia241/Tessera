@@ -34,9 +34,6 @@ base_forme = "Incarnate"
 other_formes = PackedStringArray("Enamorus-Therian")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "OU"
-doubles_tier = "DUU"
-nat_dex_tier = "RUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M"),
 &"alluringvoice": PackedStringArray("9M"),
@@ -114,9 +111,6 @@ learnset_data = {
 "shiny": true
 }],
 "eventOnly": true
-}
-pokemon_go = {
-"encounters": ["raid", "noshiny", "specialtrade"]
 }
 pending_callbacks = PackedStringArray()
 id = &"enamorus"

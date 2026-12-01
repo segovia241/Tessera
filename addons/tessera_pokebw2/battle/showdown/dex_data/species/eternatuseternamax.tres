@@ -33,12 +33,10 @@ other_formes = PackedStringArray()
 required_items = PackedStringArray()
 cannot_dynamax = true
 evos = PackedStringArray()
-tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"eternatuseternamax"
 name = "Eternatus-Eternamax"
 num = 890
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

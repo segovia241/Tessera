@@ -37,9 +37,6 @@ prevo = "Duraludon"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Metal Alloy"
-tier = "Uber"
-doubles_tier = "DUber"
-nat_dex_tier = "RUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aurasphere": PackedStringArray("9M"),
 &"bodypress": PackedStringArray("9M"),

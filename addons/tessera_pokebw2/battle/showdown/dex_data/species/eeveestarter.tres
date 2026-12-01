@@ -39,7 +39,6 @@ forme = "Starter"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"alluringvoice": PackedStringArray("9M"),
 &"babydolleyes": PackedStringArray("9L15"),
@@ -111,7 +110,6 @@ pending_callbacks = PackedStringArray()
 id = &"eeveestarter"
 name = "Eevee-Starter"
 num = 133
-is_nonstandard = "LGPE"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),

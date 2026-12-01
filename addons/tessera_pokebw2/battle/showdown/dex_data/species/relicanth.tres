@@ -38,8 +38,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("8M", "7E", "6E", "5E", "4E", "3E"),
 &"ancientpower": PackedStringArray("8L10", "7L21", "6L1", "5L43", "4T", "4L43", "3L43"),
@@ -120,14 +118,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"yawn": PackedStringArray("8L15", "7L35", "6L22", "5L22", "4L22", "3L22"),
 &"zenheadbutt": PackedStringArray("8M", "7T", "7E", "6T", "6E", "5T", "5E")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"relicanth"
 name = "Relicanth"
 num = 369
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),

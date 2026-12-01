@@ -38,9 +38,6 @@ can_gigantamax = "G-Max Stun Shock"
 prevo = "Toxel"
 evos = PackedStringArray()
 evo_level = 30
-tier = "RU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acid": PackedStringArray("9L1", "8L1"),
 &"acidspray": PackedStringArray("9M", "9L1", "8L1"),
@@ -133,9 +130,6 @@ learnset_data = {
 "pokeball": "cherishball",
 "shiny": true
 }]
-}
-pokemon_go = {
-"encounters": ["egg", "raid", "research"]
 }
 pending_callbacks = PackedStringArray()
 id = &"toxtricity"

@@ -35,9 +35,6 @@ changes_from = "Giratina"
 required_item = "Griseous Core"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Uber"
-doubles_tier = "DUber"
-nat_dex_tier = "Uber"
 learnset_data = {
 "eventOnly": true
 }

@@ -33,7 +33,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Luxio")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M", "7M", "6M", "5M", "4M"),
 &"babydolleyes": PackedStringArray("9E", "8E", "7L11", "6L11"),
@@ -108,9 +107,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"voltswitch": PackedStringArray("9M", "9L24", "8M", "8L24", "7M", "6M", "5M"),
 &"wildcharge": PackedStringArray("9M", "9L48", "8M", "8L48", "7M", "7L45", "6M", "6L45", "5M", "5L45")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"shinx"
 name = "Shinx"

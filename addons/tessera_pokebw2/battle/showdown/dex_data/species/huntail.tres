@@ -34,8 +34,6 @@ prevo = "Clamperl"
 evos = PackedStringArray()
 evo_type = "trade"
 evo_item = "Deep Sea Tooth"
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aquatail": PackedStringArray("7T", "7L39", "6T", "6L39", "5T", "5L46", "4T", "4L46"),
 &"attract": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
@@ -93,14 +91,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"waterpulse": PackedStringArray("7T", "7L14", "6T", "6L14", "5L15", "4M", "4L15", "3M", "3L22"),
 &"whirlpool": PackedStringArray("7L1", "6L1", "5L1", "4M", "4L1", "3L1")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"huntail"
 name = "Huntail"
 num = 367
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

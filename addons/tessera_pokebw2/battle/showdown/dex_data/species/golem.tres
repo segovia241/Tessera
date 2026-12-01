@@ -36,9 +36,6 @@ required_items = PackedStringArray()
 prevo = "Graveler"
 evos = PackedStringArray()
 evo_type = "trade"
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("4T"),
 &"attract": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3M"),
@@ -134,9 +131,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"thunderpunch": PackedStringArray("9M", "8V", "7T", "6T", "5T", "4T"),
 &"toxic": PackedStringArray("8V", "7M", "7V", "6M", "5M", "4M", "3M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"golem"
 name = "Golem"

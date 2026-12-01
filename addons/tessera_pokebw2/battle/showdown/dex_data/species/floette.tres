@@ -35,7 +35,6 @@ required_items = PackedStringArray()
 prevo = "Flabébé"
 evos = PackedStringArray("Florges")
 evo_level = 19
-tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("7T", "6T"),
 &"alluringvoice": PackedStringArray("9M"),
@@ -106,23 +105,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wish": PackedStringArray("9L20", "7L20", "6L20"),
 &"worryseed": PackedStringArray("7T", "6T")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
-pokemon_go_cosmetic = {
-"floetteblue": {
-"encounters": ["wild"]
-},
-"floetteorange": {
-"encounters": ["wild"]
-},
-"floettewhite": {
-"encounters": ["wild"]
-},
-"floetteyellow": {
-"encounters": ["wild"]
-}
-}
 pending_callbacks = PackedStringArray()
 id = &"floette"
 name = "Floette"

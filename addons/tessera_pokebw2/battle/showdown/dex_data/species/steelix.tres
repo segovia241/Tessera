@@ -37,8 +37,6 @@ prevo = "Onix"
 evos = PackedStringArray()
 evo_type = "trade"
 evo_item = "Metal Coat"
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("4T"),
 &"aquatail": PackedStringArray("7T", "6T", "5T", "4T"),
@@ -137,14 +135,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"toxic": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3M"),
 &"twister": PackedStringArray("4T")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"steelix"
 name = "Steelix"
 num = 208
-is_nonstandard = "Past"
 extra = {
 "formeOrder": ["Steelix", "Steelix-Mega"]
 }

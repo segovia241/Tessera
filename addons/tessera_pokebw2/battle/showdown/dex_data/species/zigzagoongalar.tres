@@ -36,8 +36,6 @@ forme = "Galar"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Linoone-Galar")
-tier = "Illegal"
-nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"assurance": PackedStringArray("8M"),
 &"attract": PackedStringArray("8M"),
@@ -96,14 +94,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"whirlpool": PackedStringArray("8M"),
 &"workup": PackedStringArray("8M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"zigzagoongalar"
 name = "Zigzagoon-Galar"
 num = 263
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

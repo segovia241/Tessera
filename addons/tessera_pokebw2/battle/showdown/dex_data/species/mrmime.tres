@@ -37,8 +37,6 @@ prevo = "Mime Jr."
 evos = PackedStringArray()
 evo_type = "levelMove"
 evo_move = "Mimic"
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M"),
 &"allyswitch": PackedStringArray("8M", "7T"),
@@ -181,14 +179,10 @@ learnset_data = {
 "moves": ["followme", "psychic", "encore", "thunderpunch"]
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"mrmime"
 name = "Mr. Mime"
 num = 122
-is_nonstandard = "Past"
 extra = {
 "canHatch": true,
 "formeOrder": ["Mr. Mime", "Mr. Mime-Galar"]

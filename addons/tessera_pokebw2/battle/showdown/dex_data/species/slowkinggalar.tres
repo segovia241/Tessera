@@ -39,9 +39,6 @@ prevo = "Slowpoke-Galar"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Galarica Wreath"
-tier = "OU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "OU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acid": PackedStringArray("9L1", "8L1"),
 &"acidspray": PackedStringArray("9M"),
@@ -154,9 +151,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"yawn": PackedStringArray("9L9", "8L9"),
 &"zenheadbutt": PackedStringArray("9M", "9L24", "8M", "8L24")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"slowkinggalar"
 name = "Slowking-Galar"

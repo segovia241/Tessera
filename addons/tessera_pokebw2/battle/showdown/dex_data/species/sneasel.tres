@@ -34,9 +34,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray("Sneasel-Hisui")
 required_items = PackedStringArray()
 evos = PackedStringArray("Weavile")
-tier = "ZU"
-doubles_tier = "NFE"
-nat_dex_tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
 &"agility": PackedStringArray("9M", "9L48", "8M", "8L48", "7L20", "7V", "6L20", "5L20", "4L24", "3L36"),
@@ -164,9 +161,6 @@ learnset_data = {
 "moves": ["scratch", "leer", "taunt", "quickattack"],
 "pokeball": "pokeball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"sneasel"

@@ -39,9 +39,6 @@ required_items = PackedStringArray()
 prevo = "Rufflet"
 evos = PackedStringArray()
 evo_level = 54
-tier = "PU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M"),
 &"aerialace": PackedStringArray("9M", "9L30"),
@@ -112,9 +109,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wingattack": PackedStringArray("9L1"),
 &"zenheadbutt": PackedStringArray("9M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"braviaryhisui"
 name = "Braviary-Hisui"

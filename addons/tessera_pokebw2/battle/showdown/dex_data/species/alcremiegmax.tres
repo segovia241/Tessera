@@ -34,12 +34,10 @@ other_formes = PackedStringArray()
 changes_from = "Alcremie"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"alcremiegmax"
 name = "Alcremie-Gmax"
 num = 869
-is_nonstandard = "Past"
 extra = {
 "placeholderFor": "Alcremie"
 }

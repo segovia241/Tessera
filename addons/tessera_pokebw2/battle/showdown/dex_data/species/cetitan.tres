@@ -36,9 +36,6 @@ prevo = "Cetoddle"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Ice Stone"
-tier = "NUBL"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("9M", "9L40", "9S0"),
 &"avalanche": PackedStringArray("9M", "9L27"),
@@ -93,9 +90,6 @@ learnset_data = {
 "level": 50.0,
 "moves": ["bodyslam", "amnesia", "icespinner", "doubleedge"]
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"cetitan"

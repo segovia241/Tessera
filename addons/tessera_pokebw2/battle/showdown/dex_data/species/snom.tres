@@ -32,7 +32,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Frosmoth")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M"),
 &"bugbite": PackedStringArray("9M", "9E", "8E"),

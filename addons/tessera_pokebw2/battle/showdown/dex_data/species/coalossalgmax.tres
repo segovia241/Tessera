@@ -36,12 +36,10 @@ other_formes = PackedStringArray()
 changes_from = "Coalossal"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"coalossalgmax"
 name = "Coalossal-Gmax"
 num = 839
-is_nonstandard = "Past"
 extra = {
 "placeholderFor": "Coalossal"
 }

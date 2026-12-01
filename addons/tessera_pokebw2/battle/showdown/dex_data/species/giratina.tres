@@ -34,9 +34,6 @@ base_forme = "Altered"
 other_formes = PackedStringArray("Giratina-Origin")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Uber"
-doubles_tier = "DUber"
-nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M"),
 &"aircutter": PackedStringArray("4T"),
@@ -199,9 +196,6 @@ learnset_data = {
 "source": "gen8legends"
 }],
 "eventOnly": true
-}
-pokemon_go = {
-"encounters": ["raid", "specialtrade"]
 }
 pending_callbacks = PackedStringArray()
 id = &"giratina"

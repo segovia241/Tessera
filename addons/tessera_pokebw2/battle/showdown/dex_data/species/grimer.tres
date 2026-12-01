@@ -33,7 +33,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray("Grimer-Alola")
 required_items = PackedStringArray()
 evos = PackedStringArray("Muk")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidarmor": PackedStringArray("9L43", "8V", "7L43", "7V", "6L40", "5L39", "4L39", "3L34"),
 &"acidspray": PackedStringArray("9M", "9E", "7E", "6E", "5E"),
@@ -139,9 +138,6 @@ learnset_data = {
 "level": 23.0,
 "moves": ["helpinghand", "sludgebomb", "shadowpunch", "minimize"]
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"grimer"

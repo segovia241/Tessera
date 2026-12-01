@@ -33,7 +33,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Probopass")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("5D", "4T"),
 &"attract": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
@@ -126,9 +125,6 @@ learnset_data = {
 "level": 26.0,
 "moves": ["helpinghand", "thunderbolt", "thunderwave", "rockslide"]
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"nosepass"

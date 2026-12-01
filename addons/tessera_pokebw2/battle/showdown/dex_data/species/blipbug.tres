@@ -33,8 +33,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Dottler")
-tier = "Illegal"
-nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"infestation": PackedStringArray("8E"),
 &"recover": PackedStringArray("8E"),
@@ -46,7 +44,6 @@ pending_callbacks = PackedStringArray()
 id = &"blipbug"
 name = "Blipbug"
 num = 824
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

@@ -35,9 +35,6 @@ required_items = PackedStringArray()
 prevo = "Naclstack"
 evos = PackedStringArray()
 evo_level = 38
-tier = "UUBL"
-doubles_tier = "DUU"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"avalanche": PackedStringArray("9M"),
 &"block": PackedStringArray("9L1"),

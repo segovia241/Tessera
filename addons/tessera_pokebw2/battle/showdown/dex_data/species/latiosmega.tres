@@ -34,13 +34,10 @@ other_formes = PackedStringArray()
 required_item = "Latiosite"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "UUBL"
 pending_callbacks = PackedStringArray()
 id = &"latiosmega"
 name = "Latios-Mega"
 num = 381
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

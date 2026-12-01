@@ -31,8 +31,6 @@ tags = PackedStringArray("Ultra Beast")
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("8M", "7T"),
 &"autotomize": PackedStringArray("8L35", "8S1", "7L31"),
@@ -115,14 +113,10 @@ learnset_data = {
 }],
 "eventOnly": true
 }
-pokemon_go = {
-"encounters": ["raid", "research", "noshiny", "specialtrade"]
-}
 pending_callbacks = PackedStringArray()
 id = &"stakataka"
 name = "Stakataka"
 num = 805
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

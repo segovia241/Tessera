@@ -40,8 +40,6 @@ required_items = PackedStringArray()
 prevo = "Togepi"
 evos = PackedStringArray("Togekiss")
 evo_type = "levelFriendship"
-tier = "Illegal"
-nat_dex_tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
 &"afteryou": PackedStringArray("8L28", "7T", "7L53", "6T", "6L53", "5T", "5L53"),
@@ -159,14 +157,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"zapcannon": PackedStringArray("7V"),
 &"zenheadbutt": PackedStringArray("8M", "7T", "6T", "5T", "4T")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"togetic"
 name = "Togetic"
 num = 176
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),

@@ -35,8 +35,6 @@ required_items = PackedStringArray()
 prevo = "Gossifleur"
 evos = PackedStringArray()
 evo_level = 20
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aromatherapy": PackedStringArray("8L40"),
 &"attract": PackedStringArray("8M"),
@@ -81,7 +79,6 @@ pending_callbacks = PackedStringArray()
 id = &"eldegoss"
 name = "Eldegoss"
 num = 830
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

@@ -31,8 +31,6 @@ tags = PackedStringArray("Ultra Beast")
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "UUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("8L25", "7M", "7L23"),
 &"aircutter": PackedStringArray("8L20", "8S2", "7L1"),
@@ -98,14 +96,10 @@ learnset_data = {
 }],
 "eventOnly": true
 }
-pokemon_go = {
-"encounters": ["raid", "research", "specialtrade"]
-}
 pending_callbacks = PackedStringArray()
 id = &"kartana"
 name = "Kartana"
 num = 798
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

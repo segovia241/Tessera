@@ -35,8 +35,6 @@ required_items = PackedStringArray()
 prevo = "Nickit"
 evos = PackedStringArray()
 evo_level = 18
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("8M"),
 &"agility": PackedStringArray("8M"),
@@ -89,7 +87,6 @@ pending_callbacks = PackedStringArray()
 id = &"thievul"
 name = "Thievul"
 num = 828
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

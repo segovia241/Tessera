@@ -34,7 +34,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Maushold", "Maushold-Four")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M"),
 &"afteryou": PackedStringArray("9E"),
@@ -95,9 +94,6 @@ learnset_data = {
 "moves": ["celebrate", "terablast", "babydolleyes", "echoedvoice"],
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["research", "noshiny"]
 }
 pending_callbacks = PackedStringArray()
 id = &"tandemaus"

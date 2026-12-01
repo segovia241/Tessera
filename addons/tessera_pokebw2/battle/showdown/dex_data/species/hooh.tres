@@ -33,9 +33,6 @@ tags = PackedStringArray("Restricted Legendary")
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Uber"
-doubles_tier = "DUber"
-nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
 &"aircutter": PackedStringArray("9M", "4T"),
@@ -216,9 +213,6 @@ learnset_data = {
 "moves": ["sunnyday", "sacredfire", "recover", "extrasensory"]
 }],
 "eventOnly": true
-}
-pokemon_go = {
-"encounters": ["giovanni", "raid", "research", "specialtrade"]
 }
 pending_callbacks = PackedStringArray()
 id = &"hooh"

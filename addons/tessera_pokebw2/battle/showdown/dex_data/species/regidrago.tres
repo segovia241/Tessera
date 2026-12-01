@@ -30,9 +30,6 @@ tags = PackedStringArray("Sub-Legendary")
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "NUBL"
-doubles_tier = "DUU"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("9L12", "8L12"),
 &"bite": PackedStringArray("9L6", "8L6"),
@@ -86,9 +83,6 @@ learnset_data = {
 "shiny": 1.0
 }],
 "eventOnly": true
-}
-pokemon_go = {
-"encounters": ["raid", "specialtrade"]
 }
 pending_callbacks = PackedStringArray()
 id = &"regidrago"

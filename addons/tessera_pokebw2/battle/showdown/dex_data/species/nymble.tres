@@ -31,7 +31,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Lokix")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "9L30"),
 &"assurance": PackedStringArray("9L9"),
@@ -65,9 +64,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"uturn": PackedStringArray("9M"),
 &"xscissor": PackedStringArray("9M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"nymble"
 name = "Nymble"

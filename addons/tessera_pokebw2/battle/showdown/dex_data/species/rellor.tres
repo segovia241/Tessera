@@ -31,7 +31,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Rabsca")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"bugbite": PackedStringArray("9M", "9L20"),
 &"bugbuzz": PackedStringArray("9M"),

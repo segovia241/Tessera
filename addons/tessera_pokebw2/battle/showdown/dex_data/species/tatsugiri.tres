@@ -33,9 +33,6 @@ base_forme = "Curly"
 other_formes = PackedStringArray("Tatsugiri-Droopy", "Tatsugiri-Stretchy", "Tatsugiri-Curly-Mega", "Tatsugiri-Droopy-Mega", "Tatsugiri-Stretchy-Mega")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "PU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"batonpass": PackedStringArray("9M", "9E"),
 &"chillingwater": PackedStringArray("9M"),

@@ -33,9 +33,6 @@ required_items = PackedStringArray()
 prevo = "Phanpy"
 evos = PackedStringArray()
 evo_level = 25
-tier = "UU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("4T"),
 &"assurance": PackedStringArray("9L15", "7L15", "6L15", "5L31", "4L31"),
@@ -137,9 +134,6 @@ learnset_data = {
 "level": 24.0,
 "maxEggMoves": 1.0
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"donphan"

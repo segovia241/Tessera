@@ -38,8 +38,6 @@ required_items = PackedStringArray()
 prevo = "Ponyta-Galar"
 evos = PackedStringArray()
 evo_level = 40
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("8M", "8L20"),
 &"allyswitch": PackedStringArray("8M"),
@@ -97,14 +95,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wonderroom": PackedStringArray("8M"),
 &"zenheadbutt": PackedStringArray("8M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"rapidashgalar"
 name = "Rapidash-Galar"
 num = 78
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

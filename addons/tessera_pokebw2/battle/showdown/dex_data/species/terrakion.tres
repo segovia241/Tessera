@@ -31,9 +31,6 @@ tags = PackedStringArray("Sub-Legendary")
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "RU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M"),
 &"airslash": PackedStringArray("9M", "8M"),
@@ -148,9 +145,6 @@ learnset_data = {
 "moves": ["closecombat", "stoneedge", "swordsdance", "sacredsword"]
 }],
 "eventOnly": true
-}
-pokemon_go = {
-"encounters": ["raid", "specialtrade"]
 }
 pending_callbacks = PackedStringArray()
 id = &"terrakion"

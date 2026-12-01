@@ -37,9 +37,6 @@ prevo = "Piloswine"
 evos = PackedStringArray()
 evo_type = "levelMove"
 evo_move = "Ancient Power"
-tier = "RUBL"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("9M", "9L37", "8M", "8L37"),
 &"ancientpower": PackedStringArray("9L1", "8L1", "7L1", "6L1", "5L1", "4T", "4L1"),
@@ -147,9 +144,6 @@ learnset_data = {
 "pokeball": "pokeball",
 "shiny": true
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"mamoswine"

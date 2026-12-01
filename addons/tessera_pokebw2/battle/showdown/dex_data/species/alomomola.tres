@@ -33,9 +33,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "OU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "OU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M"),
 &"alluringvoice": PackedStringArray("9M"),
@@ -112,9 +109,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wish": PackedStringArray("9L37", "7L37", "6L37", "5L37"),
 &"zenheadbutt": PackedStringArray("9M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"alomomola"
 name = "Alomomola"

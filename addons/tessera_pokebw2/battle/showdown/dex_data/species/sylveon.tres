@@ -38,9 +38,6 @@ prevo = "Eevee"
 evos = PackedStringArray()
 evo_type = "levelExtra"
 evo_condition = "with a Fairy-type move and two levels of Affection"
-tier = "NU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"alluringvoice": PackedStringArray("9M"),
 &"attract": PackedStringArray("8M", "7M", "6M"),
@@ -153,9 +150,6 @@ learnset_data = {
 "perfectIVs": 6.0,
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"sylveon"

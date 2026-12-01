@@ -33,8 +33,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Vanillish")
-tier = "Illegal"
-nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidarmor": PackedStringArray("8L32", "7L31", "6L31", "5L31"),
 &"allyswitch": PackedStringArray("8M", "7T"),
@@ -89,14 +87,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"uproar": PackedStringArray("8M", "8L28", "7T", "7L10", "6T", "6L10", "5T", "5L10"),
 &"waterpulse": PackedStringArray("7T", "7E", "6T", "6E", "5E")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"vanillite"
 name = "Vanillite"
 num = 582
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

@@ -33,7 +33,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Dewgong")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aquajet": PackedStringArray("9L31", "8V", "7L31", "6L31", "5L31", "4L31"),
 &"aquaring": PackedStringArray("9L23", "7L23", "6L23", "5L23", "4L23"),
@@ -134,9 +133,6 @@ learnset_data = {
 "level": 23.0,
 "moves": ["helpinghand", "surf", "safeguard", "icebeam"]
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"seel"

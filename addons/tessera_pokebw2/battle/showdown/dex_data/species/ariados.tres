@@ -36,9 +36,6 @@ required_items = PackedStringArray()
 prevo = "Spinarak"
 evos = PackedStringArray()
 evo_level = 22
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L1", "7L1"),
 &"acidspray": PackedStringArray("9M"),
@@ -150,9 +147,6 @@ learnset_data = {
 "moves": ["toxicthread", "stickyweb", "crosspoison", "poisonjab"],
 "nature": "Hardy"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"ariados"

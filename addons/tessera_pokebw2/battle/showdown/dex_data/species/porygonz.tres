@@ -37,9 +37,6 @@ prevo = "Porygon2"
 evos = PackedStringArray()
 evo_type = "trade"
 evo_item = "Dubious Disc"
-tier = "NUBL"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M"),
 &"agility": PackedStringArray("9M", "9L30", "8M", "8L30", "7L12", "6L12", "5L12", "4L12"),
@@ -121,9 +118,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"zapcannon": PackedStringArray("9L60", "8L60", "7L1", "6L1", "5L62", "4L62"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T", "6T", "5T", "4T")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"porygonz"
 name = "Porygon-Z"

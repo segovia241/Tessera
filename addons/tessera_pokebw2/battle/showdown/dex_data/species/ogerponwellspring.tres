@@ -36,9 +36,6 @@ required_item = "Wellspring Mask"
 required_items = PackedStringArray()
 required_tera_type = "Water"
 evos = PackedStringArray()
-tier = "OU"
-doubles_tier = "DOU"
-nat_dex_tier = "OU"
 learnset_data = {
 "eventOnly": true
 }

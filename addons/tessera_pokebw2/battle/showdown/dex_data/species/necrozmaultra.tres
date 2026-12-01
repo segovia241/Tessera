@@ -34,8 +34,6 @@ other_formes = PackedStringArray()
 required_item = "Ultranecrozium Z"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"moongeistbeam": PackedStringArray("9R", "8R", "7R"),
 &"sunsteelstrike": PackedStringArray("9R", "8R", "7R")
@@ -44,7 +42,6 @@ pending_callbacks = PackedStringArray()
 id = &"necrozmaultra"
 name = "Necrozma-Ultra"
 num = 800
-is_nonstandard = "Past"
 extra = {
 "battleOnly": ["Necrozma-Dawn-Wings", "Necrozma-Dusk-Mane"]
 }

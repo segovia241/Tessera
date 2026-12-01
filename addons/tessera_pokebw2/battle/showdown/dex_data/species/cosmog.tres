@@ -30,7 +30,6 @@ tags = PackedStringArray("Restricted Legendary")
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Cosmoem")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"splash": PackedStringArray("9L1", "8L1", "8S1", "7L1", "7S0"),
 &"teleport": PackedStringArray("9L1", "8L1", "8S1", "7L23")
@@ -47,9 +46,6 @@ learnset_data = {
 "pokeball": "pokeball"
 }],
 "eventOnly": true
-}
-pokemon_go = {
-"encounters": ["research", "noshiny", "specialtrade"]
 }
 pending_callbacks = PackedStringArray()
 id = &"cosmog"

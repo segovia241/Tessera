@@ -34,9 +34,6 @@ prevo = "Gimmighoul"
 evos = PackedStringArray()
 evo_type = "other"
 evo_condition = "Level up with 999 Coins in the bag"
-tier = "OU"
-doubles_tier = "DOU"
-nat_dex_tier = "OU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"astonish": PackedStringArray("9L1"),
 &"chargebeam": PackedStringArray("9M"),
@@ -84,9 +81,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"thunderwave": PackedStringArray("9M"),
 &"trick": PackedStringArray("9M")
 })
-pokemon_go = {
-"encounters": ["wild", "noshiny"]
-}
 pending_callbacks = PackedStringArray()
 id = &"gholdengo"
 name = "Gholdengo"

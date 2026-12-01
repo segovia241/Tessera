@@ -32,13 +32,10 @@ other_formes = PackedStringArray()
 required_item = "Aggronite"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "RU"
 pending_callbacks = PackedStringArray()
 id = &"aggronmega"
 name = "Aggron-Mega"
 num = 306
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

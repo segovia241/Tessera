@@ -37,9 +37,6 @@ prevo = "Stantler"
 evos = PackedStringArray()
 evo_type = "other"
 evo_condition = "Use Agile style Psyshield Bash 20 times"
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M"),
 &"astonish": PackedStringArray("9L7"),
@@ -108,9 +105,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wildcharge": PackedStringArray("9M"),
 &"zenheadbutt": PackedStringArray("9M", "9L37")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"wyrdeer"
 name = "Wyrdeer"

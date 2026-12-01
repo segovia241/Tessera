@@ -34,8 +34,6 @@ required_items = PackedStringArray()
 prevo = "Darumaka"
 evos = PackedStringArray()
 evo_level = 35
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M", "7M", "6M", "5M"),
 &"bellydrum": PackedStringArray("8L38", "7L30", "6L30", "6S1", "5L30", "5S0"),
@@ -156,14 +154,10 @@ learnset_data = {
 "pokeball": "cherishball"
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"darmanitan"
 name = "Darmanitan"
 num = 555
-is_nonstandard = "Past"
 extra = {
 "formeOrder": ["Darmanitan", "Darmanitan-Zen", "Darmanitan-Galar", "Darmanitan-Galar-Zen"]
 }

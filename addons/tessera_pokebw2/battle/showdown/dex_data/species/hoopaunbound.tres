@@ -34,9 +34,6 @@ other_formes = PackedStringArray()
 changes_from = "Hoopa"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "UUBL"
-doubles_tier = "DUU"
-nat_dex_tier = "UUBL"
 learnset_data = {
 "eventOnly": true
 }

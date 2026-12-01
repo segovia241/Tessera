@@ -41,8 +41,6 @@ prevo = "Togetic"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Shiny Stone"
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M"),
 &"afteryou": PackedStringArray("8L1", "7T", "7L1", "6T", "6L1"),
@@ -168,14 +166,10 @@ learnset_data = {
 "moves": ["extremespeed", "aurasphere", "airslash", "present"]
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"togekiss"
 name = "Togekiss"
 num = 468
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),

@@ -32,9 +32,6 @@ tags = PackedStringArray("Sub-Legendary")
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "NU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "8M"),
 &"aurasphere": PackedStringArray("9M", "8M", "4S3"),
@@ -191,9 +188,6 @@ learnset_data = {
 "moves": ["raindance", "reflect", "discharge", "extrasensory"]
 }],
 "eventOnly": true
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"raikou"

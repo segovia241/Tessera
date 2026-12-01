@@ -34,8 +34,6 @@ required_items = PackedStringArray()
 prevo = "Kakuna"
 evos = PackedStringArray()
 evo_level = 10
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("7M", "6M", "5M"),
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
@@ -133,14 +131,10 @@ learnset_data = {
 "moves": ["batonpass", "sludgebomb", "twineedle", "swordsdance"]
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"beedrill"
 name = "Beedrill"
 num = 15
-is_nonstandard = "Past"
 extra = {
 "formeOrder": ["Beedrill", "Beedrill-Mega"]
 }

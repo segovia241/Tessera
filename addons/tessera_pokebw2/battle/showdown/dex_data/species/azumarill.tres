@@ -36,9 +36,6 @@ required_items = PackedStringArray()
 prevo = "Marill"
 evos = PackedStringArray()
 evo_level = 18
-tier = "UU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"alluringvoice": PackedStringArray("9M"),
 &"amnesia": PackedStringArray("9M", "8M"),
@@ -149,9 +146,6 @@ learnset_data = {
 "level": 16.0,
 "maxEggMoves": 1.0
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"azumarill"

@@ -34,9 +34,6 @@ required_items = PackedStringArray()
 prevo = "Sandygast"
 evos = PackedStringArray()
 evo_level = 42
-tier = "PU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L1", "8L1", "7L1"),
 &"afteryou": PackedStringArray("7T"),
@@ -112,9 +109,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"toxic": PackedStringArray("7M"),
 &"trick": PackedStringArray("9M", "8M", "7T")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"palossand"
 name = "Palossand"

@@ -33,9 +33,6 @@ required_items = PackedStringArray()
 prevo = "Arrokuda"
 evos = PackedStringArray()
 evo_level = 26
-tier = "RU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "9L18", "8M", "8L18"),
 &"aquajet": PackedStringArray("9L1", "8L1"),

@@ -34,9 +34,6 @@ other_formes = PackedStringArray()
 changes_from = "Necrozma"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Uber"
-doubles_tier = "DUber"
-nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"sunsteelstrike": PackedStringArray("9R", "8R", "7R")
 })

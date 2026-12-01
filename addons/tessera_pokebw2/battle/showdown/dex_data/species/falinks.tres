@@ -32,9 +32,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray("Falinks-Mega")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "8M"),
 &"assurance": PackedStringArray("8M"),
@@ -94,9 +91,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"uproar": PackedStringArray("9M"),
 &"zenheadbutt": PackedStringArray("9M", "8M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"falinks"
 name = "Falinks"

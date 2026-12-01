@@ -119,14 +119,10 @@ learnset_data = {
 "pokeball": "cherishball"
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"pumpkaboosuper"
 name = "Pumpkaboo-Super"
 num = 710
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

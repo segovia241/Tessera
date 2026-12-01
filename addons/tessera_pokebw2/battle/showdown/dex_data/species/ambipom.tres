@@ -36,9 +36,6 @@ prevo = "Aipom"
 evos = PackedStringArray()
 evo_type = "levelMove"
 evo_move = "Double Hit"
-tier = "PU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "7M", "6M", "5M"),
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M"),
@@ -138,9 +135,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"waterpulse": PackedStringArray("9M", "7T", "6T", "4M"),
 &"workup": PackedStringArray("7M", "5M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"ambipom"
 name = "Ambipom"

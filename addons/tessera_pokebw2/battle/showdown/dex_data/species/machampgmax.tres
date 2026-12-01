@@ -39,12 +39,10 @@ other_formes = PackedStringArray()
 changes_from = "Machamp"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"machampgmax"
 name = "Machamp-Gmax"
 num = 68
-is_nonstandard = "Past"
 extra = {
 "placeholderFor": "Machamp"
 }

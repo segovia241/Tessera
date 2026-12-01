@@ -38,9 +38,6 @@ evos = PackedStringArray()
 evo_type = "levelHold"
 evo_item = "Razor Fang"
 evo_condition = "at night"
-tier = "OU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "OU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "9L22", "7M", "7L22", "6M", "6L22", "5M", "5L22"),
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M"),
@@ -145,9 +142,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"venoshock": PackedStringArray("9M", "7M", "6M", "5M"),
 &"xscissor": PackedStringArray("9M", "9L40", "7M", "7L40", "6M", "6L40", "5M", "5L40", "4M", "4L42")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"gliscor"
 name = "Gliscor"

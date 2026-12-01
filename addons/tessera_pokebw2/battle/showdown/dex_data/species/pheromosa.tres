@@ -31,8 +31,6 @@ tags = PackedStringArray("Ultra Beast")
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("8M", "8L40", "7L37"),
 &"assurance": PackedStringArray("8M"),
@@ -119,14 +117,10 @@ learnset_data = {
 }],
 "eventOnly": true
 }
-pokemon_go = {
-"encounters": ["raid", "research", "specialtrade"]
-}
 pending_callbacks = PackedStringArray()
 id = &"pheromosa"
 name = "Pheromosa"
 num = 795
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

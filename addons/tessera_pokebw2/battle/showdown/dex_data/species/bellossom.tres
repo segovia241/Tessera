@@ -34,9 +34,6 @@ prevo = "Gloom"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Sun Stone"
-tier = "ZUBL"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L1", "8L1", "7V", "3L1"),
 &"acid": PackedStringArray("9L1", "8L1"),
@@ -118,9 +115,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"weatherball": PackedStringArray("9M"),
 &"worryseed": PackedStringArray("7T", "6T", "5T", "4T")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"bellossom"
 name = "Bellossom"

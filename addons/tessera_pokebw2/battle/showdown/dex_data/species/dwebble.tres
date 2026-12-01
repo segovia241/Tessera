@@ -34,8 +34,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Crustle")
-tier = "Illegal"
-nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M"),
 &"attract": PackedStringArray("8M", "7M", "6M", "5M"),
@@ -98,14 +96,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"withdraw": PackedStringArray("8L4", "7L7", "6L7", "5L7"),
 &"xscissor": PackedStringArray("8M", "8L36", "7M", "7L35", "6M", "6L35", "5M", "5L35")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"dwebble"
 name = "Dwebble"
 num = 557
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

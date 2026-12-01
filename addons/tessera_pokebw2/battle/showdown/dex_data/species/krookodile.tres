@@ -36,9 +36,6 @@ required_items = PackedStringArray()
 prevo = "Krokorok"
 evos = PackedStringArray()
 evo_level = 40
-tier = "RU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M"),
 &"aquatail": PackedStringArray("7T", "6T", "5T"),
@@ -149,9 +146,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"toxic": PackedStringArray("7M", "6M", "5M"),
 &"uproar": PackedStringArray("8M", "7T", "6T", "5T")
 })
-pokemon_go = {
-"encounters": ["12kmegg", "raid", "research"]
-}
 pending_callbacks = PackedStringArray()
 id = &"krookodile"
 name = "Krookodile"

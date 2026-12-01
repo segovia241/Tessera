@@ -31,9 +31,6 @@ required_items = PackedStringArray()
 prevo = "Clauncher"
 evos = PackedStringArray()
 evo_level = 37
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aquajet": PackedStringArray("9L15", "8L15", "7L49", "6L47"),
 &"aquatail": PackedStringArray("7T", "6T"),
@@ -114,9 +111,6 @@ learnset_data = {
 "generation": 6.0,
 "level": 35.0
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"clawitzer"

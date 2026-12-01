@@ -33,9 +33,6 @@ forme = "Bloodmoon"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Uber"
-doubles_tier = "DOU"
-nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"avalanche": PackedStringArray("9M"),
 &"bloodmoon": PackedStringArray("9L70", "9S0"),

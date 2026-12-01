@@ -37,9 +37,6 @@ prevo = "Capsakid"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Fire Stone"
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"bite": PackedStringArray("9L4"),
 &"bulletseed": PackedStringArray("9M", "9L21"),

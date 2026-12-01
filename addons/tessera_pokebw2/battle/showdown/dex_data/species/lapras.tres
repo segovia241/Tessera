@@ -35,9 +35,6 @@ other_formes = PackedStringArray()
 required_items = PackedStringArray()
 can_gigantamax = "G-Max Resonance"
 evos = PackedStringArray()
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"alluringvoice": PackedStringArray("9M"),
 &"ancientpower": PackedStringArray("9E", "8E", "7E", "6E", "5E", "4T", "4E"),

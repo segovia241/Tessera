@@ -31,7 +31,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Gyarados")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"bounce": PackedStringArray("8M", "7T", "7S7", "6T", "5T", "5D", "5S5", "4T"),
 &"celebrate": PackedStringArray("6S6"),
@@ -101,9 +100,6 @@ learnset_data = {
 "pokeball": "cherishball",
 "shiny": true
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"magikarp"

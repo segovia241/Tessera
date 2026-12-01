@@ -39,9 +39,6 @@ can_gigantamax = "G-Max Wildfire"
 prevo = "Charmeleon"
 evos = PackedStringArray()
 evo_level = 36
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "9S11", "8M"),
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
@@ -258,9 +255,6 @@ learnset_data = {
 "nature": "Adamant",
 "pokeball": "pokeball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"charizard"

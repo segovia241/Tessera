@@ -34,7 +34,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Krokorok")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aquatail": PackedStringArray("9E", "8E", "7T", "6T", "5T"),
 &"assurance": PackedStringArray("8M", "7L16", "6L16", "5L16"),
@@ -117,9 +116,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"toxic": PackedStringArray("7M", "6M", "5M"),
 &"uproar": PackedStringArray("8M", "7T", "7E", "6T", "6E", "5T", "5E")
 })
-pokemon_go = {
-"encounters": ["12kmegg", "raid", "research"]
-}
 pending_callbacks = PackedStringArray()
 id = &"sandile"
 name = "Sandile"

@@ -37,9 +37,6 @@ prevo = "Milcery"
 evos = PackedStringArray()
 evo_type = "other"
 evo_condition = "spin while holding a Sweet"
-tier = "ZUBL"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidarmor": PackedStringArray("9L30", "8L30"),
 &"alluringvoice": PackedStringArray("9M"),

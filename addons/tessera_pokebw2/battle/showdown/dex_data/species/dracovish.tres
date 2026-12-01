@@ -35,8 +35,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("8L21"),
 &"bite": PackedStringArray("8L28"),
@@ -119,7 +117,6 @@ pending_callbacks = PackedStringArray()
 id = &"dracovish"
 name = "Dracovish"
 num = 882
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

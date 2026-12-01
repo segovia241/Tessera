@@ -34,7 +34,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Steenee")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acupressure": PackedStringArray("9E", "8E", "7E"),
 &"aromatherapy": PackedStringArray("8L36"),
@@ -95,9 +94,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"worryseed": PackedStringArray("7T"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"bounsweet"
 name = "Bounsweet"

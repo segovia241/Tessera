@@ -38,7 +38,6 @@ other_formes = PackedStringArray("Eevee-Starter")
 required_items = PackedStringArray()
 can_gigantamax = "G-Max Cuddle"
 evos = PackedStringArray("Vaporeon", "Jolteon", "Flareon", "Espeon", "Umbreon", "Leafeon", "Glaceon", "Sylveon")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"alluringvoice": PackedStringArray("9M"),
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "5S2", "4M", "4S0", "3M"),
@@ -174,9 +173,6 @@ learnset_data = {
 "nature": "Docile",
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"eevee"

@@ -31,9 +31,6 @@ base_forme = "Normal"
 other_formes = PackedStringArray("Deoxys-Attack", "Deoxys-Defense", "Deoxys-Speed")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Uber"
-doubles_tier = "(DUU)"
-nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
 &"agility": PackedStringArray("9M", "9L55", "7L55", "6L55", "5L73", "4L73", "3L35"),
@@ -228,9 +225,6 @@ learnset_data = {
 "pokeball": "cherishball"
 }],
 "eventOnly": true
-}
-pokemon_go = {
-"encounters": ["raid", "specialtrade"]
 }
 pending_callbacks = PackedStringArray()
 id = &"deoxys"

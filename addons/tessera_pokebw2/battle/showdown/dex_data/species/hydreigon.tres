@@ -32,9 +32,6 @@ required_items = PackedStringArray()
 prevo = "Zweilous"
 evos = PackedStringArray()
 evo_level = 64
-tier = "UU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "UU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "8M", "7M", "6M", "5M"),
 &"aquatail": PackedStringArray("7T", "6T", "5T"),
@@ -161,9 +158,6 @@ learnset_data = {
 "perfectIVs": 2.0,
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"hydreigon"

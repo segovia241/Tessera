@@ -36,9 +36,6 @@ prevo = "Feebas"
 evos = PackedStringArray()
 evo_type = "trade"
 evo_item = "Prism Scale"
-tier = "PU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"alluringvoice": PackedStringArray("9M"),
 &"aquaring": PackedStringArray("9L12", "8L12", "7L17", "6L21", "5L49", "4L49"),
@@ -170,9 +167,6 @@ learnset_data = {
 "nature": "Lax",
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"milotic"

@@ -34,9 +34,6 @@ base_forme = "Red-Striped"
 other_formes = PackedStringArray("Basculin-Blue-Striped", "Basculin-White-Striped")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "8M", "7E", "6E", "5E", "5D"),
 &"aquajet": PackedStringArray("9L12", "8L12", "7L9", "6L13", "5L13"),
@@ -113,9 +110,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"whirlpool": PackedStringArray("9M", "8M", "7E", "6E", "5E"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T", "6T", "5T", "5D")
 })
-pokemon_go = {
-"encounters": ["wild", "noshiny"]
-}
 pending_callbacks = PackedStringArray()
 id = &"basculin"
 name = "Basculin"

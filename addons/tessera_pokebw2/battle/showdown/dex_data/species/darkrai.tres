@@ -30,9 +30,6 @@ tags = PackedStringArray("Mythical")
 other_formes = PackedStringArray("Darkrai-Mega")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "OU"
-doubles_tier = "DUber"
-nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M"),
 &"blizzard": PackedStringArray("9M", "7M", "6M", "5M", "4M"),
@@ -190,9 +187,6 @@ learnset_data = {
 "pokeball": "cherishball"
 }],
 "eventOnly": true
-}
-pokemon_go = {
-"encounters": ["raid", "research", "notrade"]
 }
 pending_callbacks = PackedStringArray()
 id = &"darkrai"

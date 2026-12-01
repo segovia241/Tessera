@@ -34,12 +34,10 @@ other_formes = PackedStringArray()
 changes_from = "Butterfree"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"butterfreegmax"
 name = "Butterfree-Gmax"
 num = 12
-is_nonstandard = "Past"
 extra = {
 "placeholderFor": "Butterfree"
 }

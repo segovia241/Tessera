@@ -40,7 +40,6 @@ required_items = PackedStringArray()
 prevo = "Igglybuff"
 evos = PackedStringArray("Wigglytuff")
 evo_type = "levelFriendship"
-tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"alluringvoice": PackedStringArray("9M"),
 &"allyswitch": PackedStringArray("8M", "7T"),
@@ -202,9 +201,6 @@ learnset_data = {
 "generation": 3.0,
 "level": 3.0
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"jigglypuff"

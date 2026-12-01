@@ -35,9 +35,6 @@ base_forme = "Green"
 other_formes = PackedStringArray("Squawkabilly-Blue", "Squawkabilly-Yellow", "Squawkabilly-White")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "9L13"),
 &"aircutter": PackedStringArray("9M"),

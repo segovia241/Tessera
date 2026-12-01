@@ -34,9 +34,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray("Qwilfish-Hisui")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidspray": PackedStringArray("9M", "9E", "8E", "7E", "6E", "5E"),
 &"acupressure": PackedStringArray("9L52", "8L60"),
@@ -146,9 +143,6 @@ learnset_data = {
 "moves": ["tackle", "poisonsting", "harden", "minimize"],
 "pokeball": "pokeball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"qwilfish"

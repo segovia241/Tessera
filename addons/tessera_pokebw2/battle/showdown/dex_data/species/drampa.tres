@@ -34,8 +34,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray("Drampa-Mega")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("8M"),
 &"attract": PackedStringArray("8M", "7M"),
@@ -136,14 +134,10 @@ learnset_data = {
 "shiny": 1.0
 }]
 }
-pokemon_go = {
-"encounters": ["egg", "raid", "research"]
-}
 pending_callbacks = PackedStringArray()
 id = &"drampa"
 name = "Drampa"
 num = 780
-is_nonstandard = "Past"
 extra = {
 "formeOrder": ["Drampa", "Drampa-Mega"]
 }

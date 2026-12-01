@@ -33,8 +33,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Lopunny")
-tier = "Illegal"
-nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("8L12", "7T", "7L43", "6T", "6L43", "5T", "5L43"),
 &"agility": PackedStringArray("8M", "8L36", "7L33", "6L33", "5L33", "4L33"),
@@ -129,14 +127,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"waterpulse": PackedStringArray("7T", "6T", "4M"),
 &"workup": PackedStringArray("8M", "7M", "5M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"buneary"
 name = "Buneary"
 num = 427
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

@@ -34,7 +34,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Rhydon")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("4T"),
 &"aquatail": PackedStringArray("7T", "6T", "5T", "4T"),
@@ -149,9 +148,6 @@ learnset_data = {
 "generation": 1.0,
 "level": 20.0
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"rhyhorn"

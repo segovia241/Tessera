@@ -33,8 +33,6 @@ required_items = PackedStringArray()
 prevo = "Nincada"
 evos = PackedStringArray()
 evo_level = 20
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("8L23", "7L1"),
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
@@ -115,14 +113,10 @@ learnset_data = {
 "pokeball": "pokeball"
 }]
 }
-pokemon_go = {
-"encounters": ["research"]
-}
 pending_callbacks = PackedStringArray()
 id = &"shedinja"
 name = "Shedinja"
 num = 292
-is_nonstandard = "Past"
 extra = {
 "maxHP": 1.0
 }

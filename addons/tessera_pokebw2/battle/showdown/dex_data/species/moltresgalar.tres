@@ -33,9 +33,6 @@ forme = "Galar"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "UUBL"
-doubles_tier = "DOU"
-nat_dex_tier = "RUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M"),
 &"aerialace": PackedStringArray("9M"),
@@ -105,9 +102,6 @@ learnset_data = {
 "shiny": true
 }],
 "eventOnly": true
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"moltresgalar"

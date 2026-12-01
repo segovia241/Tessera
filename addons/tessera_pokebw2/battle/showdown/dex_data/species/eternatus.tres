@@ -32,9 +32,6 @@ other_formes = PackedStringArray("Eternatus-Eternamax")
 required_items = PackedStringArray()
 cannot_dynamax = true
 evos = PackedStringArray()
-tier = "Uber"
-doubles_tier = "DUber"
-nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "9L1", "8M", "8L1"),
 &"assurance": PackedStringArray("8M"),

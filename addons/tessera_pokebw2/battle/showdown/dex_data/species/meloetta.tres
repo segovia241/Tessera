@@ -32,9 +32,6 @@ base_forme = "Aria"
 other_formes = PackedStringArray("Meloetta-Pirouette")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "NU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "9L26", "7M", "7L26", "6M", "6L26", "5M", "5L26"),
 &"alluringvoice": PackedStringArray("9M"),
@@ -185,9 +182,6 @@ learnset_data = {
 "shiny": true
 }],
 "eventOnly": true
-}
-pokemon_go = {
-"encounters": ["research", "noshiny", "notrade"]
 }
 pending_callbacks = PackedStringArray()
 id = &"meloetta"

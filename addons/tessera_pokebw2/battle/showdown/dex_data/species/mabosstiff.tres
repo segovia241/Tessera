@@ -35,9 +35,6 @@ required_items = PackedStringArray()
 prevo = "Maschiff"
 evos = PackedStringArray()
 evo_level = 30
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"bite": PackedStringArray("9L14"),
 &"bodyslam": PackedStringArray("9M"),

@@ -35,8 +35,6 @@ required_items = PackedStringArray()
 prevo = "Elgyem"
 evos = PackedStringArray()
 evo_level = 42
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("7T", "6T", "5T"),
 &"agility": PackedStringArray("8M"),
@@ -123,14 +121,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wonderroom": PackedStringArray("8M", "8L60", "7T", "7L1", "6T", "6L1", "5T", "5L68"),
 &"zenheadbutt": PackedStringArray("8M", "8L36", "7T", "7L32", "6T", "6L32", "5T", "5L32")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"beheeyem"
 name = "Beheeyem"
 num = 606
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

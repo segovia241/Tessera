@@ -38,8 +38,6 @@ prevo = "Staryu"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Water Stone"
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("8M"),
 &"allyswitch": PackedStringArray("8M", "7T"),
@@ -142,14 +140,10 @@ learnset_data = {
 "moves": ["refresh", "waterfall", "icebeam", "recover"]
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"starmie"
 name = "Starmie"
 num = 121
-is_nonstandard = "Past"
 extra = {
 "formeOrder": ["Starmie", "Starmie-Mega"]
 }

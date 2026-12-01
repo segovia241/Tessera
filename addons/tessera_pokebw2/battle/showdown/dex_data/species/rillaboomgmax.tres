@@ -37,12 +37,10 @@ other_formes = PackedStringArray()
 changes_from = "Rillaboom"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"rillaboomgmax"
 name = "Rillaboom-Gmax"
 num = 812
-is_nonstandard = "Past"
 extra = {
 "placeholderFor": "Rillaboom"
 }

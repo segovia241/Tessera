@@ -40,9 +40,6 @@ prevo = "Clefairy"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Moon Stone"
-tier = "OU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "UU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("9L1", "8L1", "7T", "6T", "5T"),
 &"alluringvoice": PackedStringArray("9M"),
@@ -201,9 +198,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"zapcannon": PackedStringArray("7V"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T", "6T", "5T", "4T")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"clefable"
 name = "Clefable"

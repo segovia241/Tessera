@@ -36,9 +36,6 @@ forme = "Paldea-Combat"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"assurance": PackedStringArray("9L15"),
 &"bodypress": PackedStringArray("9M"),

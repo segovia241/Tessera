@@ -30,9 +30,6 @@ tags = PackedStringArray("Sub-Legendary")
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Uber"
-doubles_tier = "(DUU)"
-nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "9L48", "9S1", "8M", "8L48"),
 &"assurance": PackedStringArray("8M"),

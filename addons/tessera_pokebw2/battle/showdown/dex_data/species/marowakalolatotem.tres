@@ -32,7 +32,6 @@ forme = "Alola-Totem"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M"),
 &"allyswitch": PackedStringArray("7T"),
@@ -128,7 +127,6 @@ pending_callbacks = PackedStringArray()
 id = &"marowakalolatotem"
 name = "Marowak-Alola-Totem"
 num = 105
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

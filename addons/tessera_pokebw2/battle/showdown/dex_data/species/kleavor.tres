@@ -38,9 +38,6 @@ evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Black Augurite"
 evo_condition = "in Legends: Arceus or Legends: Z-A"
-tier = "RU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M"),
 &"aerialace": PackedStringArray("9M"),
@@ -99,9 +96,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"vacuumwave": PackedStringArray("9M"),
 &"xscissor": PackedStringArray("9M", "9L40")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"kleavor"
 name = "Kleavor"

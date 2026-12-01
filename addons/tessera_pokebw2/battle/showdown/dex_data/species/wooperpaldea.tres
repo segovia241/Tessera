@@ -36,7 +36,6 @@ forme = "Paldea"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Clodsire")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidspray": PackedStringArray("9M", "9E"),
 &"afteryou": PackedStringArray("9E"),
@@ -98,9 +97,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"waterpulse": PackedStringArray("9M"),
 &"yawn": PackedStringArray("9L21")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"wooperpaldea"
 name = "Wooper-Paldea"

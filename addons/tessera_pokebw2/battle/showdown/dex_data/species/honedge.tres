@@ -30,8 +30,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Doublade")
-tier = "Illegal"
-nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("8L12", "7M", "7L22", "6M", "6L22"),
 &"afteryou": PackedStringArray("7T", "6T"),
@@ -95,7 +93,6 @@ pending_callbacks = PackedStringArray()
 id = &"honedge"
 name = "Honedge"
 num = 679
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

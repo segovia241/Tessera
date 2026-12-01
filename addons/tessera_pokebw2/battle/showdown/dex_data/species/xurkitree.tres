@@ -30,8 +30,6 @@ tags = PackedStringArray("Ultra Beast")
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "UUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"bind": PackedStringArray("7T"),
 &"brutalswing": PackedStringArray("8M", "8S2", "7M"),
@@ -110,14 +108,10 @@ learnset_data = {
 }],
 "eventOnly": true
 }
-pokemon_go = {
-"encounters": ["raid", "research", "specialtrade"]
-}
 pending_callbacks = PackedStringArray()
 id = &"xurkitree"
 name = "Xurkitree"
 num = 796
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

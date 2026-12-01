@@ -31,8 +31,6 @@ required_items = PackedStringArray()
 prevo = "Yamask"
 evos = PackedStringArray()
 evo_level = 34
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("7T", "6T", "5T"),
 &"allyswitch": PackedStringArray("8M", "7T"),
@@ -126,14 +124,10 @@ learnset_data = {
 "pokeball": "cherishball"
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"cofagrigus"
 name = "Cofagrigus"
 num = 563
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

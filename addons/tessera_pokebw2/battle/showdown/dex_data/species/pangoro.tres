@@ -37,8 +37,6 @@ prevo = "Pancham"
 evos = PackedStringArray()
 evo_level = 32
 evo_condition = "with a Dark-type in the party"
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M"),
 &"armthrust": PackedStringArray("8L1", "7L1", "6L7"),
@@ -159,14 +157,10 @@ learnset_data = {
 "level": 24.0
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"pangoro"
 name = "Pangoro"
 num = 675
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

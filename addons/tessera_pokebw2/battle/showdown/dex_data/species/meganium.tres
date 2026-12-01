@@ -37,9 +37,6 @@ required_items = PackedStringArray()
 prevo = "Bayleef"
 evos = PackedStringArray()
 evo_level = 32
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("4T"),
 &"aromatherapy": PackedStringArray("7L60", "6L60", "5L60", "4L60"),
@@ -138,9 +135,6 @@ learnset_data = {
 "moves": ["solarbeam", "sunnyday", "synthesis", "bodyslam"],
 "pokeball": "pokeball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"meganium"

@@ -39,9 +39,6 @@ prevo = "Sliggoo-Hisui"
 evos = PackedStringArray()
 evo_level = 50
 evo_condition = "during rain"
-tier = "RU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "UU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L1"),
 &"acidspray": PackedStringArray("9M", "9L1"),

@@ -33,8 +33,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray("Pinsir-Mega")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
 &"bide": PackedStringArray("7V"),
@@ -151,14 +149,10 @@ learnset_data = {
 "pokeball": "cherishball"
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"pinsir"
 name = "Pinsir"
 num = 127
-is_nonstandard = "Past"
 extra = {
 "formeOrder": ["Pinsir", "Pinsir-Mega"]
 }

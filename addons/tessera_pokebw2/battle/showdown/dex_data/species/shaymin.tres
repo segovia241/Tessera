@@ -31,9 +31,6 @@ base_forme = "Land"
 other_formes = PackedStringArray("Shaymin-Sky")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "PU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aircutter": PackedStringArray("9M", "4T"),
 &"airslash": PackedStringArray("9M", "9L64", "7L64", "6L64", "6S3", "5L64", "4L64"),
@@ -153,9 +150,6 @@ learnset_data = {
 "source": "gen8legends"
 }],
 "eventOnly": true
-}
-pokemon_go = {
-"encounters": ["research", "notrade"]
 }
 pending_callbacks = PackedStringArray()
 id = &"shaymin"

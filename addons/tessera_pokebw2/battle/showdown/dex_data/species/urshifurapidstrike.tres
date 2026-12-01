@@ -40,9 +40,6 @@ prevo = "Kubfu"
 evos = PackedStringArray()
 evo_type = "other"
 evo_condition = "Use a Scroll of Waters"
-tier = "Uber"
-doubles_tier = "DUber"
-nat_dex_tier = "OU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "8M"),
 &"aerialace": PackedStringArray("9M", "9L12", "8L12"),

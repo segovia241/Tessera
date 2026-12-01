@@ -38,9 +38,6 @@ prevo = "Applin"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Sweet Apple"
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("9M", "8M"),
 &"appleacid": PackedStringArray("9L28", "8L28"),

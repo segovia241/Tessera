@@ -34,8 +34,6 @@ prevo = "Poipole"
 evos = PackedStringArray()
 evo_type = "levelMove"
 evo_move = "Dragon Pulse"
-tier = "Illegal"
-nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acid": PackedStringArray("8L1", "7L1"),
 &"acrobatics": PackedStringArray("8M", "7M"),
@@ -115,14 +113,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"venoshock": PackedStringArray("8M", "8L28", "7M", "7L13"),
 &"xscissor": PackedStringArray("8M", "7M")
 })
-pokemon_go = {
-"encounters": ["research", "noshiny", "specialtrade"]
-}
 pending_callbacks = PackedStringArray()
 id = &"naganadel"
 name = "Naganadel"
 num = 804
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

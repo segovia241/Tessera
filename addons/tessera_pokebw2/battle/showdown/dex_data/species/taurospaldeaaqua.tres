@@ -37,9 +37,6 @@ forme = "Paldea-Aqua"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "NU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aquajet": PackedStringArray("9L15"),
 &"bodypress": PackedStringArray("9M"),

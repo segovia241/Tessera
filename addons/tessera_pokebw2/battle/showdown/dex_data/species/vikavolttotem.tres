@@ -32,7 +32,6 @@ forme = "Totem"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("7M", "7L19", "7S0"),
 &"agility": PackedStringArray("7L49"),
@@ -101,7 +100,6 @@ pending_callbacks = PackedStringArray()
 id = &"vikavolttotem"
 name = "Vikavolt-Totem"
 num = 738
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

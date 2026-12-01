@@ -33,13 +33,10 @@ other_formes = PackedStringArray()
 required_item = "Beedrillite"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "RU"
 pending_callbacks = PackedStringArray()
 id = &"beedrillmega"
 name = "Beedrill-Mega"
 num = 15
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

@@ -32,12 +32,10 @@ other_formes = PackedStringArray()
 changes_from = "Melmetal"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"melmetalgmax"
 name = "Melmetal-Gmax"
 num = 809
-is_nonstandard = "Past"
 extra = {
 "placeholderFor": "Melmetal"
 }

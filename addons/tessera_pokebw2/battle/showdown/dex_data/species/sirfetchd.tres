@@ -34,8 +34,6 @@ prevo = "Farfetch’d-Galar"
 evos = PackedStringArray()
 evo_type = "other"
 evo_condition = "Land 3 critical hits in 1 battle"
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"assurance": PackedStringArray("8M"),
 &"attract": PackedStringArray("8M"),
@@ -101,14 +99,10 @@ learnset_data = {
 "pokeball": "pokeball"
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"sirfetchd"
 name = "Sirfetch’d"
 num = 865
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

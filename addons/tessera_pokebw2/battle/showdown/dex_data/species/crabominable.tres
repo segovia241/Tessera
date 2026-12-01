@@ -37,9 +37,6 @@ prevo = "Crabrawler"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Ice Stone"
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("9M"),
 &"attract": PackedStringArray("7M"),
@@ -126,9 +123,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("7M"),
 &"zenheadbutt": PackedStringArray("9M", "7T")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"crabominable"
 name = "Crabominable"

@@ -32,9 +32,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("9E", "8M", "7T"),
 &"attract": PackedStringArray("8M", "7M", "6M", "5M", "4M"),
@@ -139,9 +136,6 @@ learnset_data = {
 "nature": "Quiet",
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["research"]
 }
 pending_callbacks = PackedStringArray()
 id = &"spiritomb"

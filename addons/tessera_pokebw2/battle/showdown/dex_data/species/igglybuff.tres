@@ -38,7 +38,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Jigglypuff")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"alluringvoice": PackedStringArray("9M"),
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
@@ -148,9 +147,6 @@ learnset_data = {
 "pokeball": "pokeball",
 "shiny": 1.0
 }]
-}
-pokemon_go = {
-"encounters": ["egg"]
 }
 pending_callbacks = PackedStringArray()
 id = &"igglybuff"

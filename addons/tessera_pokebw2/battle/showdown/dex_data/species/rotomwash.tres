@@ -34,9 +34,6 @@ other_formes = PackedStringArray()
 changes_from = "Rotom"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "UU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "UU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"hydropump": PackedStringArray("9R", "8R", "7R", "6R", "5R", "4R")
 })

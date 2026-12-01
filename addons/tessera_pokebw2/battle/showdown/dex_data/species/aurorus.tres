@@ -39,8 +39,6 @@ prevo = "Amaura"
 evos = PackedStringArray()
 evo_level = 39
 evo_condition = "at night"
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("8L1", "7L26", "6L26"),
 &"aquatail": PackedStringArray("7T", "6T"),
@@ -121,14 +119,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"weatherball": PackedStringArray("8M"),
 &"zenheadbutt": PackedStringArray("8M", "7T", "6T")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"aurorus"
 name = "Aurorus"
 num = 699
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),

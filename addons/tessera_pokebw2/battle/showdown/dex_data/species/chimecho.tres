@@ -32,9 +32,6 @@ prevo = "Chingling"
 evos = PackedStringArray()
 evo_type = "levelFriendship"
 evo_condition = "at night"
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("7T"),
 &"astonish": PackedStringArray("9L1", "7L1", "6L1", "5L9", "4L9", "3L9", "3S0"),
@@ -145,9 +142,6 @@ learnset_data = {
 "moves": ["wrap", "growl", "astonish"],
 "pokeball": "pokeball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"chimecho"

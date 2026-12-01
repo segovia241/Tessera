@@ -35,9 +35,6 @@ required_items = PackedStringArray()
 prevo = "Poochyena"
 evos = PackedStringArray()
 evo_level = 18
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"assurance": PackedStringArray("9L24", "7L24", "6L24", "5L32", "4L32"),
 &"attract": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
@@ -127,9 +124,6 @@ learnset_data = {
 "moves": ["crunch", "firefang", "icefang", "thunderfang"],
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"mightyena"

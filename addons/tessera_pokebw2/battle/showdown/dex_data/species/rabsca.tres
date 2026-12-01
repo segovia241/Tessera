@@ -35,9 +35,6 @@ prevo = "Rellor"
 evos = PackedStringArray()
 evo_type = "other"
 evo_condition = "walk 1000 steps in Let's Go"
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"bugbite": PackedStringArray("9M", "9L20"),
 &"bugbuzz": PackedStringArray("9M", "9L45"),

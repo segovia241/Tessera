@@ -34,9 +34,6 @@ other_formes = PackedStringArray()
 changes_from = "Enamorus"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "RUBL"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset_data = {
 "eventOnly": true
 }

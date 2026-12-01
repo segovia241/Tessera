@@ -34,9 +34,6 @@ required_items = PackedStringArray()
 prevo = "Staravia"
 evos = PackedStringArray()
 evo_level = 34
-tier = "NU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M"),
 &"aerialace": PackedStringArray("9M", "9L28", "7M", "7L28", "6M", "6L28", "5M", "5L28", "4M", "4L28"),
@@ -103,9 +100,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wingattack": PackedStringArray("9L1", "7L1", "6L1", "5L1", "4L1"),
 &"workup": PackedStringArray("7M", "5M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"staraptor"
 name = "Staraptor"

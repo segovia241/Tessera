@@ -33,7 +33,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Sudowoodo")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("7T", "6T", "5T"),
 &"attract": PackedStringArray("8M", "7M", "6M", "5M", "4M"),
@@ -110,9 +109,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"trailblaze": PackedStringArray("9M"),
 &"uproar": PackedStringArray("8M", "7T", "6T", "5T", "4T")
 })
-pokemon_go = {
-"encounters": ["egg"]
-}
 pending_callbacks = PackedStringArray()
 id = &"bonsly"
 name = "Bonsly"

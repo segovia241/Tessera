@@ -36,7 +36,6 @@ forme = "Hisui"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Sneasler")
-tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidspray": PackedStringArray("9M"),
 &"aerialace": PackedStringArray("9M"),
@@ -103,9 +102,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"venoshock": PackedStringArray("9M"),
 &"xscissor": PackedStringArray("9M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"sneaselhisui"
 name = "Sneasel-Hisui"

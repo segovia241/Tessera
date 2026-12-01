@@ -31,9 +31,6 @@ tags = PackedStringArray("Sub-Legendary")
 other_formes = PackedStringArray("Latios-Mega")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "UU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "UUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
 &"agility": PackedStringArray("9M", "8M"),
@@ -226,9 +223,6 @@ learnset_data = {
 "moves": ["lusterpurge", "dragonpulse", "zenheadbutt", "dragonbreath"]
 }],
 "eventOnly": true
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"latios"

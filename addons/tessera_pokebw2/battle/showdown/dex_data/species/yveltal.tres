@@ -31,8 +31,6 @@ tags = PackedStringArray("Restricted Legendary")
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("8M", "7M", "6M"),
 &"aerialace": PackedStringArray("7M", "6M"),
@@ -140,14 +138,10 @@ learnset_data = {
 }],
 "eventOnly": true
 }
-pokemon_go = {
-"encounters": ["raid", "specialtrade"]
-}
 pending_callbacks = PackedStringArray()
 id = &"yveltal"
 name = "Yveltal"
 num = 717
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

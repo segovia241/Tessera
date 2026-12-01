@@ -36,7 +36,6 @@ forme = "Alola"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Graveler-Alola")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("7M"),
 &"autotomize": PackedStringArray("7E"),
@@ -118,9 +117,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wildcharge": PackedStringArray("9M"),
 &"zapcannon": PackedStringArray("9E")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"geodudealola"
 name = "Geodude-Alola"

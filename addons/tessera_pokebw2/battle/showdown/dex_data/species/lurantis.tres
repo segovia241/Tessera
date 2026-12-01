@@ -34,9 +34,6 @@ prevo = "Fomantis"
 evos = PackedStringArray()
 evo_level = 34
 evo_condition = "during the day"
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M"),
 &"attract": PackedStringArray("8M", "7M"),
@@ -110,9 +107,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"worryseed": PackedStringArray("7T"),
 &"xscissor": PackedStringArray("9M", "9L30", "8M", "8L30", "7M", "7L1")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"lurantis"
 name = "Lurantis"

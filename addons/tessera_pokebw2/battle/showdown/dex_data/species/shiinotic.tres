@@ -36,8 +36,6 @@ required_items = PackedStringArray()
 prevo = "Morelull"
 evos = PackedStringArray()
 evo_level = 24
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("8L1", "7L1"),
 &"afteryou": PackedStringArray("7T"),
@@ -98,14 +96,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wonderroom": PackedStringArray("8M", "7T"),
 &"worryseed": PackedStringArray("7T")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"shiinotic"
 name = "Shiinotic"
 num = 756
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

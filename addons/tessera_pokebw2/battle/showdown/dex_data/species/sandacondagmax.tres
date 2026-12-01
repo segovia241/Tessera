@@ -35,12 +35,10 @@ other_formes = PackedStringArray()
 changes_from = "Sandaconda"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"sandacondagmax"
 name = "Sandaconda-Gmax"
 num = 844
-is_nonstandard = "Past"
 extra = {
 "placeholderFor": "Sandaconda"
 }

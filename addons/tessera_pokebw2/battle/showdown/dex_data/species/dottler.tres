@@ -36,8 +36,6 @@ required_items = PackedStringArray()
 prevo = "Blipbug"
 evos = PackedStringArray("Orbeetle")
 evo_level = 10
-tier = "Illegal"
-nat_dex_tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("8M"),
 &"attract": PackedStringArray("8M"),
@@ -84,7 +82,6 @@ pending_callbacks = PackedStringArray()
 id = &"dottler"
 name = "Dottler"
 num = 825
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

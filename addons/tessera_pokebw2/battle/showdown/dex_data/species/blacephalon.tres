@@ -31,8 +31,6 @@ tags = PackedStringArray("Ultra Beast")
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "UUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("7T"),
 &"astonish": PackedStringArray("8L1", "7L1"),
@@ -115,14 +113,10 @@ learnset_data = {
 }],
 "eventOnly": true
 }
-pokemon_go = {
-"encounters": ["raid", "research", "noshiny", "specialtrade"]
-}
 pending_callbacks = PackedStringArray()
 id = &"blacephalon"
 name = "Blacephalon"
 num = 806
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

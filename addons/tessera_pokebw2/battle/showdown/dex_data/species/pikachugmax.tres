@@ -33,12 +33,10 @@ other_formes = PackedStringArray()
 changes_from = "Pikachu"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"pikachugmax"
 name = "Pikachu-Gmax"
 num = 25
-is_nonstandard = "Past"
 extra = {
 "placeholderFor": "Pikachu"
 }

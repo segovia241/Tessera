@@ -35,8 +35,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Jynx")
-tier = "Illegal"
-nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
 &"auroraveil": PackedStringArray("7M"),
@@ -131,14 +129,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wonderroom": PackedStringArray("8M", "7T"),
 &"zenheadbutt": PackedStringArray("8M", "7T", "6T", "5T", "4T")
 })
-pokemon_go = {
-"encounters": ["egg", "research"]
-}
 pending_callbacks = PackedStringArray()
 id = &"smoochum"
 name = "Smoochum"
 num = 238
-is_nonstandard = "Past"
 extra = {
 "canHatch": true
 }

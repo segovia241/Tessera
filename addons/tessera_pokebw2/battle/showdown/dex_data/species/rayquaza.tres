@@ -31,9 +31,6 @@ tags = PackedStringArray("Restricted Legendary")
 other_formes = PackedStringArray("Rayquaza-Mega")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Uber"
-doubles_tier = "DUber"
-nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
 &"airslash": PackedStringArray("9M", "9L1", "8M", "8L1", "7L30", "6L30", "5L35", "4L35", "4S1"),
@@ -209,9 +206,6 @@ learnset_data = {
 "moves": ["fly", "rest", "hypervoice", "dragonpulse"]
 }],
 "eventOnly": true
-}
-pokemon_go = {
-"encounters": ["raid", "research", "specialtrade"]
 }
 pending_callbacks = PackedStringArray()
 id = &"rayquaza"

@@ -37,8 +37,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Togetic")
-tier = "Illegal"
-nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("8E"),
 &"afteryou": PackedStringArray("8L28", "7T", "7L53", "6T", "6L53", "5T", "5L53"),
@@ -156,14 +154,10 @@ learnset_data = {
 "moves": ["triattack", "followme", "ancientpower", "helpinghand"]
 }]
 }
-pokemon_go = {
-"encounters": ["egg"]
-}
 pending_callbacks = PackedStringArray()
 id = &"togepi"
 name = "Togepi"
 num = 175
-is_nonstandard = "Past"
 extra = {
 "canHatch": true
 }

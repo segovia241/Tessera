@@ -35,9 +35,6 @@ base_forme = "Baile"
 other_formes = PackedStringArray("Oricorio-Pom-Pom", "Oricorio-Pa\'u", "Oricorio-Sensu")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "ZUBL"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "9L23", "7M"),
 &"aerialace": PackedStringArray("9M", "7M"),
@@ -105,9 +102,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"uturn": PackedStringArray("9M", "7M"),
 &"workup": PackedStringArray("7M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"oricorio"
 name = "Oricorio"

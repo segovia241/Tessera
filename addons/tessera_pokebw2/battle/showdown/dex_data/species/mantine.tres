@@ -37,8 +37,6 @@ prevo = "Mantyke"
 evos = PackedStringArray()
 evo_type = "levelExtra"
 evo_condition = "with a Remoraid in party"
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("8M", "7M", "6M", "5M"),
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
@@ -137,14 +135,10 @@ learnset_data = {
 "pokeball": "pokeball"
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"mantine"
 name = "Mantine"
 num = 226
-is_nonstandard = "Past"
 extra = {
 "canHatch": true
 }

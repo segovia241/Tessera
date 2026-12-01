@@ -38,9 +38,6 @@ required_items = PackedStringArray()
 prevo = "Koffing"
 evos = PackedStringArray()
 evo_level = 35
-tier = "RU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidspray": PackedStringArray("9M"),
 &"aromatherapy": PackedStringArray("8L24"),
@@ -114,9 +111,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"willowisp": PackedStringArray("9M", "8M"),
 &"wonderroom": PackedStringArray("8M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"weezinggalar"
 name = "Weezing-Galar"

@@ -37,9 +37,6 @@ can_gigantamax = "G-Max Volcalith"
 prevo = "Carkol"
 evos = PackedStringArray()
 evo_level = 34
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("9L20", "8L20"),
 &"attract": PackedStringArray("8M"),

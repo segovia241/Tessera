@@ -36,8 +36,6 @@ required_items = PackedStringArray()
 prevo = "Pidgey"
 evos = PackedStringArray("Pidgeot")
 evo_level = 18
-tier = "Illegal"
-nat_dex_tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
 &"agility": PackedStringArray("8V", "7L32", "7V", "6L32", "5L32", "4L32", "3L43"),
@@ -122,14 +120,10 @@ learnset_data = {
 "moves": ["refresh", "wingattack", "steelwing", "featherdance"]
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"pidgeotto"
 name = "Pidgeotto"
 num = 17
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

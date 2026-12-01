@@ -36,8 +36,6 @@ required_items = PackedStringArray()
 prevo = "Paras"
 evos = PackedStringArray()
 evo_level = 24
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("8V", "7L1"),
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
@@ -129,14 +127,10 @@ learnset_data = {
 "level": 5.0
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"parasect"
 name = "Parasect"
 num = 47
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

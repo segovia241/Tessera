@@ -32,7 +32,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Medicham")
-tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acupressure": PackedStringArray("9L33", "7L33", "6L33", "5L39"),
 &"aerialace": PackedStringArray("9M"),
@@ -157,9 +156,6 @@ learnset_data = {
 "moves": ["dynamicpunch", "confusion", "shadowball", "detect"],
 "pokeball": "pokeball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"meditite"

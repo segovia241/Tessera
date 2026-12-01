@@ -35,7 +35,6 @@ required_items = PackedStringArray()
 prevo = "Poliwag"
 evos = PackedStringArray("Poliwrath", "Politoed")
 evo_level = 25
-tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("9M", "7V"),
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
@@ -151,9 +150,6 @@ learnset_data = {
 "nature": "Naughty",
 "pokeball": "pokeball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"poliwhirl"

@@ -39,9 +39,6 @@ prevo = "Basculin-White-Striped"
 evos = PackedStringArray()
 evo_type = "other"
 evo_condition = "Receive 294+ recoil without fainting"
-tier = "NU"
-doubles_tier = "DUber"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M"),
 &"aquajet": PackedStringArray("9L12"),

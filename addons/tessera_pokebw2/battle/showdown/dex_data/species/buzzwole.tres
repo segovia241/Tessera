@@ -31,8 +31,6 @@ tags = PackedStringArray("Ultra Beast")
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "UU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"bodyslam": PackedStringArray("8M"),
 &"bounce": PackedStringArray("8M", "7T"),
@@ -118,14 +116,10 @@ learnset_data = {
 }],
 "eventOnly": true
 }
-pokemon_go = {
-"encounters": ["raid", "research", "specialtrade"]
-}
 pending_callbacks = PackedStringArray()
 id = &"buzzwole"
 name = "Buzzwole"
 num = 794
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

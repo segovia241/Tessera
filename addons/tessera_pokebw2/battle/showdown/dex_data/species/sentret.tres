@@ -33,7 +33,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Furret")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("9M", "9L36", "7L36", "7V", "6L36", "5L36", "4L36", "3L49"),
 &"aquatail": PackedStringArray("7T", "6T", "5T", "4T"),
@@ -140,9 +139,6 @@ learnset_data = {
 "generation": 2.0,
 "level": 2.0
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"sentret"

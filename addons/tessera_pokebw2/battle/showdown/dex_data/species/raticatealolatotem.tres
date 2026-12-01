@@ -32,7 +32,6 @@ forme = "Alola-Totem"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"assurance": PackedStringArray("7L19", "7S0"),
 &"attract": PackedStringArray("7M"),
@@ -112,7 +111,6 @@ pending_callbacks = PackedStringArray()
 id = &"raticatealolatotem"
 name = "Raticate-Alola-Totem"
 num = 20
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

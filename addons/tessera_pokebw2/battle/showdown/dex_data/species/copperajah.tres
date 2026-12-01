@@ -34,9 +34,6 @@ can_gigantamax = "G-Max Steelsurge"
 prevo = "Cufant"
 evos = PackedStringArray()
 evo_level = 34
-tier = "NU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M"),
 &"bodypress": PackedStringArray("9M", "8M"),

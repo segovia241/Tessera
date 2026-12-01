@@ -31,9 +31,6 @@ tags = PackedStringArray("Restricted Legendary")
 other_formes = PackedStringArray("Kyurem-Black", "Kyurem-White")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "OU"
-doubles_tier = "DOU"
-nat_dex_tier = "OU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M"),
 &"ancientpower": PackedStringArray("9L1", "8L1", "7L15", "6L15", "5L15"),
@@ -159,9 +156,6 @@ learnset_data = {
 "moves": ["imprison", "blizzard", "scaryface", "hypervoice"]
 }],
 "eventOnly": true
-}
-pokemon_go = {
-"encounters": ["raid", "specialtrade"]
 }
 pending_callbacks = PackedStringArray()
 id = &"kyurem"

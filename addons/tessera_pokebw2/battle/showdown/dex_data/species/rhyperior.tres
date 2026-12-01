@@ -37,9 +37,6 @@ prevo = "Rhydon"
 evos = PackedStringArray()
 evo_type = "trade"
 evo_item = "Protector"
-tier = "NU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("4T"),
 &"aquatail": PackedStringArray("7T", "6T", "5T", "4T"),
@@ -166,9 +163,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"uproar": PackedStringArray("9M", "8M", "7T", "6T", "5T", "4T"),
 &"whirlpool": PackedStringArray("8M", "4M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"rhyperior"
 name = "Rhyperior"

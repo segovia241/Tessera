@@ -35,9 +35,6 @@ prevo = "Charcadet"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Malicious Armor"
-tier = "OU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "OU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("9L42"),
 &"astonish": PackedStringArray("9L1"),
@@ -98,9 +95,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"willowisp": PackedStringArray("9M", "9L16"),
 &"xscissor": PackedStringArray("9M")
 })
-pokemon_go = {
-"encounters": ["egg", "research", "noshiny"]
-}
 pending_callbacks = PackedStringArray()
 id = &"ceruledge"
 name = "Ceruledge"

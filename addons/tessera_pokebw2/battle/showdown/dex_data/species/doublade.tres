@@ -32,8 +32,6 @@ required_items = PackedStringArray()
 prevo = "Honedge"
 evos = PackedStringArray("Aegislash")
 evo_level = 35
-tier = "Illegal"
-nat_dex_tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("8L12", "7M", "7L22", "6M", "6L22"),
 &"afteryou": PackedStringArray("7T", "6T"),
@@ -94,7 +92,6 @@ pending_callbacks = PackedStringArray()
 id = &"doublade"
 name = "Doublade"
 num = 680
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

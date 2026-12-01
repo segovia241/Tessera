@@ -37,12 +37,10 @@ other_formes = PackedStringArray()
 changes_from = "Blastoise"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"blastoisegmax"
 name = "Blastoise-Gmax"
 num = 9
-is_nonstandard = "Past"
 extra = {
 "placeholderFor": "Blastoise"
 }

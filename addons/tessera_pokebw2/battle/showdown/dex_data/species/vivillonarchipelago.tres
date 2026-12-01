@@ -15,9 +15,6 @@ forme = "Archipelago"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-pokemon_go = {
-"encounters": ["research"]
-}
 pending_callbacks = PackedStringArray()
 id = &"vivillonarchipelago"
 name = "Vivillon-Archipelago"

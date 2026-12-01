@@ -34,9 +34,6 @@ required_items = PackedStringArray()
 prevo = "Gabite"
 evos = PackedStringArray()
 evo_level = 48
-tier = "UUBL"
-doubles_tier = "DUU"
-nat_dex_tier = "OU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M"),
 &"aquatail": PackedStringArray("7T", "6T", "5T", "4T"),
@@ -165,9 +162,6 @@ learnset_data = {
 "perfectIVs": 3.0,
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"garchomp"

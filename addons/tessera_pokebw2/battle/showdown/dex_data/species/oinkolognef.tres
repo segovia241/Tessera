@@ -38,9 +38,6 @@ required_items = PackedStringArray()
 prevo = "Lechonk"
 evos = PackedStringArray()
 evo_level = 18
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"belch": PackedStringArray("9L51"),
 &"bodypress": PackedStringArray("9M"),
@@ -90,9 +87,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"yawn": PackedStringArray("9L23"),
 &"zenheadbutt": PackedStringArray("9M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"oinkolognef"
 name = "Oinkologne-F"

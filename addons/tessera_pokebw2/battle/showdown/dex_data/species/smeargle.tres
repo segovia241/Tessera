@@ -33,9 +33,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"captivate": PackedStringArray("5D"),
 &"doubleslap": PackedStringArray("3S1"),
@@ -85,9 +82,6 @@ learnset_data = {
 "nature": "Jolly",
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"smeargle"

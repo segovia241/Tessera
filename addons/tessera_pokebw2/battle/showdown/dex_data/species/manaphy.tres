@@ -30,9 +30,6 @@ tags = PackedStringArray("Mythical")
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "UUBL"
-doubles_tier = "(DUU)"
-nat_dex_tier = "UUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidarmor": PackedStringArray("9L31", "9S9", "7L31", "6L31", "5L31", "4L31", "4S2"),
 &"alluringvoice": PackedStringArray("9M"),

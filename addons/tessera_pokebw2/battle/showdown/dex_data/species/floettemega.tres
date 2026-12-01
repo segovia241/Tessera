@@ -33,13 +33,11 @@ other_formes = PackedStringArray()
 required_item = "Floettite"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"floettemega"
 name = "Floette-Mega"
 num = 670
 gen = 9
-is_nonstandard = "Future"
 extra = {
 "battleOnly": "Floette-Eternal"
 }

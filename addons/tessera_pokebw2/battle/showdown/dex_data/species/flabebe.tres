@@ -33,7 +33,6 @@ base_forme = "Red"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Floette")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("7T", "6T"),
 &"alluringvoice": PackedStringArray("9M"),
@@ -114,23 +113,6 @@ learnset_data = {
 "moves": ["vinewhip", "fairywind", "wish", "celebrate"],
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
-}
-pokemon_go_cosmetic = {
-"flabebeblue": {
-"encounters": ["wild"]
-},
-"flabebeorange": {
-"encounters": ["wild"]
-},
-"flabebewhite": {
-"encounters": ["wild"]
-},
-"flabebeyellow": {
-"encounters": ["wild"]
-}
 }
 pending_callbacks = PackedStringArray()
 id = &"flabebe"

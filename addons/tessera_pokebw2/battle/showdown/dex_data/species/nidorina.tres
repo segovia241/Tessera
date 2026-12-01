@@ -36,8 +36,6 @@ required_items = PackedStringArray()
 prevo = "Nidoran-F"
 evos = PackedStringArray("Nidoqueen")
 evo_level = 16
-tier = "Illegal"
-nat_dex_tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
@@ -124,14 +122,10 @@ learnset_data = {
 "pokeball": "safariball"
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"nidorina"
 name = "Nidorina"
 num = 30
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

@@ -36,9 +36,6 @@ required_items = PackedStringArray()
 prevo = "Corphish"
 evos = PackedStringArray()
 evo_level = 30
-tier = "RU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
 &"ancientpower": PackedStringArray("4T"),
@@ -152,9 +149,6 @@ learnset_data = {
 "moves": ["knockoff", "taunt", "crabhammer", "swordsdance"],
 "pokeball": "pokeball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"crawdaunt"

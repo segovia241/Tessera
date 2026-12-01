@@ -33,7 +33,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Crabominable")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("9M", "7E"),
 &"attract": PackedStringArray("7M"),
@@ -109,9 +108,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("7M"),
 &"zenheadbutt": PackedStringArray("9M", "7T")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"crabrawler"
 name = "Crabrawler"

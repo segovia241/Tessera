@@ -33,7 +33,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Metang")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"headbutt": PackedStringArray("4T"),
 &"holdback": PackedStringArray("6S0"),
@@ -53,9 +52,6 @@ learnset_data = {
 "pokeball": "cherishball",
 "shiny": true
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"beldum"

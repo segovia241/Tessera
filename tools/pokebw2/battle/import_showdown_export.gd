@@ -2,7 +2,8 @@ extends SceneTree
 ## Converts the generated parts of NoomEngine's battle export (`export/combate`) into
 ## `res://addons/tessera_pokebw2/battle/showdown/`. Usage:
 ## `godot --headless --path . -s res://tools/pokebw2/battle/import_showdown_export.gd -- <path to export/combate>`
-## Then `godot --headless --path . --import` registers the classes and UIDs. See docs/dev/pokebw2/BATTLE_PORT.md.
+## Then `tools/pokebw2/battle/trim_species_data.gd` takes out what Tessera does not use and
+## `godot --headless --path . --import` registers the classes and UIDs. See docs/dev/pokebw2/BATTLE_PORT.md.
 
 const TYPER: GDScript = preload("res://tools/pokebw2/battle/gdscript_typer.gd")
 const OLD_ROOT: String = "res://combate/"

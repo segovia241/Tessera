@@ -32,9 +32,6 @@ base_forme = "Confined"
 other_formes = PackedStringArray("Hoopa-Unbound")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "PU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("9L1", "7T", "7L1", "6L1"),
 &"astonish": PackedStringArray("9L6", "7L6", "6L6", "6S0"),
@@ -147,9 +144,6 @@ learnset_data = {
 "pokeball": "cherishball"
 }],
 "eventOnly": true
-}
-pokemon_go = {
-"encounters": ["raid", "research", "noshiny", "notrade"]
 }
 pending_callbacks = PackedStringArray()
 id = &"hoopa"

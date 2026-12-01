@@ -37,8 +37,6 @@ prevo = "Roselia"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Shiny Stone"
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("8L1"),
 &"aromatherapy": PackedStringArray("8L1"),
@@ -110,14 +108,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"weatherball": PackedStringArray("8M", "7L1", "6L1", "5L1", "4L1"),
 &"worryseed": PackedStringArray("8L1", "7T", "6T", "5T", "4T")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"roserade"
 name = "Roserade"
 num = 407
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

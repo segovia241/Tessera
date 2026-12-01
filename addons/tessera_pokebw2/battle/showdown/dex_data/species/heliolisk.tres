@@ -37,8 +37,6 @@ prevo = "Helioptile"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Sun Stone"
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("8M"),
 &"allyswitch": PackedStringArray("8M", "7T"),
@@ -118,14 +116,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"weatherball": PackedStringArray("8M"),
 &"wildcharge": PackedStringArray("8M", "7M", "6M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"heliolisk"
 name = "Heliolisk"
 num = 695
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

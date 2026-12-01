@@ -33,8 +33,6 @@ prevo = "Yamask-Galar"
 evos = PackedStringArray()
 evo_type = "other"
 evo_condition = "Have 49+ HP lost and walk under stone sculpture in Dusty Bowl"
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("8M"),
 &"amnesia": PackedStringArray("8M"),
@@ -104,14 +102,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wonderroom": PackedStringArray("8M"),
 &"zenheadbutt": PackedStringArray("8M")
 })
-pokemon_go = {
-"encounters": ["egg", "raid", "research"]
-}
 pending_callbacks = PackedStringArray()
 id = &"runerigus"
 name = "Runerigus"
 num = 867
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

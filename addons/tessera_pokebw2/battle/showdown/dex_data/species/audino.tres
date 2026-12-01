@@ -33,8 +33,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray("Audino-Mega")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("8L28", "7T", "7L41", "6T", "6L40", "5T", "5L40"),
 &"allyswitch": PackedStringArray("8M", "7T"),
@@ -179,14 +177,10 @@ learnset_data = {
 "pokeball": "cherishball"
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"audino"
 name = "Audino"
 num = 531
-is_nonstandard = "Past"
 extra = {
 "formeOrder": ["Audino", "Audino-Mega"]
 }

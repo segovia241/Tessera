@@ -36,9 +36,6 @@ required_items = PackedStringArray()
 prevo = "Skrelp"
 evos = PackedStringArray()
 evo_level = 48
-tier = "PUBL"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acid": PackedStringArray("9L1", "8L1", "7L15", "6L15"),
 &"acidspray": PackedStringArray("9M"),
@@ -119,9 +116,6 @@ learnset_data = {
 "generation": 6.0,
 "level": 35.0
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"dragalge"

@@ -30,8 +30,6 @@ tags = PackedStringArray("Ultra Beast")
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Naganadel")
-tier = "Illegal"
-nat_dex_tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acid": PackedStringArray("8L1", "8S2", "7L1"),
 &"charm": PackedStringArray("8M", "8L21", "7L19", "7S0"),
@@ -95,14 +93,10 @@ learnset_data = {
 }],
 "eventOnly": true
 }
-pokemon_go = {
-"encounters": ["research", "noshiny", "specialtrade"]
-}
 pending_callbacks = PackedStringArray()
 id = &"poipole"
 name = "Poipole"
 num = 803
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

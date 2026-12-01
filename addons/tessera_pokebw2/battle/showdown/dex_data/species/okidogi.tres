@@ -33,9 +33,6 @@ tags = PackedStringArray("Sub-Legendary")
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "UUBL"
-doubles_tier = "DOU"
-nat_dex_tier = "UUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"bite": PackedStringArray("9L1"),
 &"bodypress": PackedStringArray("9M"),

@@ -35,7 +35,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Morgrem")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"assurance": PackedStringArray("9L16", "8M", "8L16"),
 &"attract": PackedStringArray("8M"),

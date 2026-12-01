@@ -35,9 +35,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray("Vulpix-Alola")
 required_items = PackedStringArray()
 evos = PackedStringArray("Ninetales")
-tier = "NFE"
-doubles_tier = "NFE"
-nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "8M"),
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
@@ -152,9 +149,6 @@ learnset_data = {
 "level": 18.0,
 "moves": ["charm", "heatwave", "ember", "dig"]
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"vulpix"

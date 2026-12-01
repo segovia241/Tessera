@@ -35,9 +35,6 @@ required_item = "Rusted Sword"
 required_items = PackedStringArray()
 cannot_dynamax = true
 evos = PackedStringArray()
-tier = "Uber"
-doubles_tier = "DUber"
-nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"behemothblade": PackedStringArray("9R", "8R")
 })

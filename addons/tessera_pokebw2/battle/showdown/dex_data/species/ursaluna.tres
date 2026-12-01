@@ -38,9 +38,6 @@ evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Peat Block"
 evo_condition = "in Legends: Arceus when there's a full moon"
-tier = "UUBL"
-doubles_tier = "DOU"
-nat_dex_tier = "RUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M"),
 &"avalanche": PackedStringArray("9M"),
@@ -117,9 +114,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"trailblaze": PackedStringArray("9M"),
 &"uproar": PackedStringArray("9M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"ursaluna"
 name = "Ursaluna"

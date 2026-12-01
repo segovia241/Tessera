@@ -33,8 +33,6 @@ forme = "Galar"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Darmanitan-Galar")
-tier = "Illegal"
-nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M"),
 &"avalanche": PackedStringArray("8M", "8L12"),
@@ -94,14 +92,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"yawn": PackedStringArray("8E"),
 &"zenheadbutt": PackedStringArray("8M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"darumakagalar"
 name = "Darumaka-Galar"
 num = 554
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

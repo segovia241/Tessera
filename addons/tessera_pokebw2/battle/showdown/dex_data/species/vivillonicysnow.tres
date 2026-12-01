@@ -15,9 +15,6 @@ forme = "Icy Snow"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-pokemon_go = {
-"encounters": ["research"]
-}
 pending_callbacks = PackedStringArray()
 id = &"vivillonicysnow"
 name = "Vivillon-Icy Snow"

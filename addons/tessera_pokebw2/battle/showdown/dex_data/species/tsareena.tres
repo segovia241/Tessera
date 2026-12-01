@@ -37,9 +37,6 @@ prevo = "Steenee"
 evos = PackedStringArray()
 evo_type = "levelMove"
 evo_move = "Stomp"
-tier = "NU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "8M", "7M"),
 &"aromatherapy": PackedStringArray("8L46", "7L41"),
@@ -119,9 +116,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"worryseed": PackedStringArray("7T"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"tsareena"
 name = "Tsareena"

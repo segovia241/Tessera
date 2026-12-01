@@ -33,8 +33,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray("Zigzagoon-Galar")
 required_items = PackedStringArray()
 evos = PackedStringArray("Linoone")
-tier = "Illegal"
-nat_dex_tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M", "7M", "6M", "5M", "4M", "3M"),
 &"babydolleyes": PackedStringArray("8L15", "7L12", "6L11"),
@@ -140,14 +138,10 @@ learnset_data = {
 "shiny": 1.0
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"zigzagoon"
 name = "Zigzagoon"
 num = 263
-is_nonstandard = "Past"
 extra = {
 "formeOrder": ["Zigzagoon", "Zigzagoon-Galar"]
 }

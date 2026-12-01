@@ -35,8 +35,6 @@ required_items = PackedStringArray()
 prevo = "Rattata"
 evos = PackedStringArray()
 evo_level = 20
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"assurance": PackedStringArray("7L19", "6L29", "5L29", "4L29"),
 &"attract": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3M"),
@@ -139,14 +137,10 @@ learnset_data = {
 "moves": ["refresh", "superfang", "scaryface", "hyperfang"]
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"raticate"
 name = "Raticate"
 num = 20
-is_nonstandard = "Past"
 extra = {
 "formeOrder": ["Raticate", "Raticate-Alola", "Raticate-Alola-Totem"]
 }

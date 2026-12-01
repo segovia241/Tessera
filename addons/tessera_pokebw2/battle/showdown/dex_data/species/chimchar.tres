@@ -35,7 +35,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Monferno")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "9L39", "7M", "7L39", "6M", "6L39", "5M", "5L39"),
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M"),
@@ -170,9 +169,6 @@ learnset_data = {
 "moves": ["scratch"],
 "pokeball": "pokeball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"chimchar"

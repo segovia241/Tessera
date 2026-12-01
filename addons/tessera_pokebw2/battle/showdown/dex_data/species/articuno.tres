@@ -33,9 +33,6 @@ tags = PackedStringArray("Sub-Legendary")
 other_formes = PackedStringArray("Articuno-Galar")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
 &"agility": PackedStringArray("9M", "9L20", "8M", "8L20", "8V", "7L36", "7V", "6L36", "5L36", "4L36", "4S3", "4S4", "3L25", "3S0", "3S1"),
@@ -190,9 +187,6 @@ learnset_data = {
 "moves": ["sheercold", "blizzard", "hurricane", "haze"]
 }],
 "eventOnly": true
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"articuno"

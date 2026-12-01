@@ -33,8 +33,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Garbodor")
-tier = "Illegal"
-nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidspray": PackedStringArray("8L6", "7L12", "6L12", "5L12"),
 &"amnesia": PackedStringArray("8M", "8L9", "7L40", "6L40", "5L40"),
@@ -94,14 +92,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"venomdrench": PackedStringArray("8M"),
 &"venoshock": PackedStringArray("8M", "7M", "6M", "5M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"trubbish"
 name = "Trubbish"
 num = 568
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

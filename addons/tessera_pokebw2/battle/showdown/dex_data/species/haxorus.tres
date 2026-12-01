@@ -35,9 +35,6 @@ required_items = PackedStringArray()
 prevo = "Fraxure"
 evos = PackedStringArray()
 evo_level = 48
-tier = "RUBL"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M"),
 &"aquatail": PackedStringArray("7T", "6T", "5T"),
@@ -144,9 +141,6 @@ learnset_data = {
 "nature": "Naive",
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"haxorus"

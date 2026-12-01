@@ -33,7 +33,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Grumpig")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("7T"),
 &"amnesia": PackedStringArray("9M", "9E", "7E", "6E", "5E", "4E"),
@@ -138,9 +137,6 @@ learnset_data = {
 "pokeball": "pokeball",
 "shiny": 1.0
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"spoink"

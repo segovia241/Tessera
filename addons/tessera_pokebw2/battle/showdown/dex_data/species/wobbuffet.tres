@@ -33,8 +33,6 @@ required_items = PackedStringArray()
 prevo = "Wynaut"
 evos = PackedStringArray()
 evo_level = 15
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("8M", "8L1"),
 &"charm": PackedStringArray("8M", "8L1", "5D"),
@@ -78,14 +76,10 @@ learnset_data = {
 "pokeball": "cherishball"
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"wobbuffet"
 name = "Wobbuffet"
 num = 202
-is_nonstandard = "Past"
 extra = {
 "canHatch": true
 }

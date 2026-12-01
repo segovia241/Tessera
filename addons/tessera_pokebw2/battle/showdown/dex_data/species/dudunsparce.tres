@@ -37,9 +37,6 @@ prevo = "Dunsparce"
 evos = PackedStringArray()
 evo_type = "levelMove"
 evo_move = "Hyper Drill"
-tier = "NU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M"),
 &"airslash": PackedStringArray("9M"),

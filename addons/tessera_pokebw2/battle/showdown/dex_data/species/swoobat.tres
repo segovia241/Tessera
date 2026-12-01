@@ -36,8 +36,6 @@ required_items = PackedStringArray()
 prevo = "Woobat"
 evos = PackedStringArray()
 evo_type = "levelFriendship"
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("8M", "7M", "6M", "5M"),
 &"aerialace": PackedStringArray("7M", "6M", "5M"),
@@ -129,14 +127,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"venomdrench": PackedStringArray("8M"),
 &"zenheadbutt": PackedStringArray("8M", "7T", "6T", "5T")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"swoobat"
 name = "Swoobat"
 num = 528
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

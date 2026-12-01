@@ -36,9 +36,6 @@ prevo = "Sinistea"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Cracked Pot"
-tier = "UUBL"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("8M"),
 &"aromatherapy": PackedStringArray("8L30"),
@@ -95,9 +92,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"withdraw": PackedStringArray("9L1", "8L1"),
 &"wonderroom": PackedStringArray("8M")
 })
-pokemon_go = {
-"encounters": ["raid", "research", "noshiny"]
-}
 pending_callbacks = PackedStringArray()
 id = &"polteageist"
 name = "Polteageist"

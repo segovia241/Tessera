@@ -31,7 +31,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray("Pichu-Spiky-eared")
 required_items = PackedStringArray()
 evos = PackedStringArray("Pikachu")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
 &"bestow": PackedStringArray("7E", "6E", "5E"),
@@ -170,9 +169,6 @@ learnset_data = {
 "pokeball": "cherishball",
 "shiny": true
 }]
-}
-pokemon_go = {
-"encounters": ["egg"]
 }
 pending_callbacks = PackedStringArray()
 id = &"pichu"

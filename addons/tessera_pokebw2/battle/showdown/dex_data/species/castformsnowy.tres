@@ -36,7 +36,6 @@ pending_callbacks = PackedStringArray()
 id = &"castformsnowy"
 name = "Castform-Snowy"
 num = 351
-is_nonstandard = "Past"
 extra = {
 "battleOnly": "Castform"
 }

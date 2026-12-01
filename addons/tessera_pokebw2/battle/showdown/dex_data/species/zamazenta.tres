@@ -32,9 +32,6 @@ other_formes = PackedStringArray("Zamazenta-Crowned")
 required_items = PackedStringArray()
 cannot_dynamax = true
 evos = PackedStringArray()
-tier = "OU"
-doubles_tier = "DUber"
-nat_dex_tier = "OU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "8M"),
 &"bite": PackedStringArray("9L1", "8L1"),
@@ -128,9 +125,6 @@ learnset_data = {
 "shiny": true
 }],
 "eventOnly": true
-}
-pokemon_go = {
-"encounters": ["raid", "specialtrade"]
 }
 pending_callbacks = PackedStringArray()
 id = &"zamazenta"

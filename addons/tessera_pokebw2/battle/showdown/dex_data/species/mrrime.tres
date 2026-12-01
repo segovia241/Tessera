@@ -36,8 +36,6 @@ required_items = PackedStringArray()
 prevo = "Mr. Mime-Galar"
 evos = PackedStringArray()
 evo_level = 42
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("8L1"),
 &"allyswitch": PackedStringArray("8M", "8L16"),
@@ -129,14 +127,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wonderroom": PackedStringArray("8M"),
 &"zenheadbutt": PackedStringArray("8M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"mrrime"
 name = "Mr. Rime"
 num = 866
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

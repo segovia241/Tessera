@@ -32,9 +32,6 @@ tags = PackedStringArray("Restricted Legendary")
 other_formes = PackedStringArray("Mewtwo-Mega-X", "Mewtwo-Mega-Y")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Uber"
-doubles_tier = "DUber"
-nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
 &"agility": PackedStringArray("9M", "8M", "8V"),
@@ -278,19 +275,6 @@ learnset_data = {
 "source": "gen9legends"
 }],
 "eventOnly": true
-}
-pokemon_go = {
-"LGPERestrictiveMoves": {
-"amnesia": 44.0,
-"confuseray": 1.0,
-"confusion": 1.0,
-"disable": 1.0,
-"mist": 11.0,
-"psybeam": 22.0,
-"swift": 33.0,
-"teleport": 1.0
-},
-"encounters": ["giovanni", "raid", "research", "specialtrade"]
 }
 pending_callbacks = PackedStringArray()
 id = &"mewtwo"

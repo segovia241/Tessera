@@ -32,7 +32,6 @@ forme = "Totem"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("7L1"),
 &"acrobatics": PackedStringArray("7M"),
@@ -108,7 +107,6 @@ pending_callbacks = PackedStringArray()
 id = &"ribombeetotem"
 name = "Ribombee-Totem"
 num = 743
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

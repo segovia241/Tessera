@@ -33,7 +33,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Duosion")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidarmor": PackedStringArray("9E", "8E", "7E", "6E", "5E"),
 &"afteryou": PackedStringArray("7T", "6T", "5T"),
@@ -115,9 +114,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wonderroom": PackedStringArray("9L48", "8M", "8L48", "7T", "7L48", "6T", "6L48", "5T", "5L48"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T", "6T", "5T")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"solosis"
 name = "Solosis"

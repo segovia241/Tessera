@@ -34,9 +34,6 @@ base_forme = "Incarnate"
 other_formes = PackedStringArray("Landorus-Therian")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Uber"
-doubles_tier = "DOU"
-nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M", "7M", "6M", "5M"),
 &"block": PackedStringArray("9L10", "8L10", "7T", "7L1", "6T", "6L1", "5T", "5L1", "5S1"),
@@ -166,9 +163,6 @@ learnset_data = {
 "source": "gen8legends"
 }],
 "eventOnly": true
-}
-pokemon_go = {
-"encounters": ["raid", "research", "specialtrade"]
 }
 pending_callbacks = PackedStringArray()
 id = &"landorus"

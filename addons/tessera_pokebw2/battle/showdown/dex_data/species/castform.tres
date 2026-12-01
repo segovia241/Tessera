@@ -29,8 +29,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray("Castform-Sunny", "Castform-Rainy", "Castform-Snowy")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("7E", "6E", "5E", "4E"),
 &"attract": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
@@ -103,14 +101,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"weatherball": PackedStringArray("7L25", "6L25", "5L30", "4L30", "3L30"),
 &"workup": PackedStringArray("7M", "5M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"castform"
 name = "Castform"
 num = 351
-is_nonstandard = "Past"
 extra = {
 "formeOrder": ["Castform", "Castform-Sunny", "Castform-Rainy", "Castform-Snowy"]
 }

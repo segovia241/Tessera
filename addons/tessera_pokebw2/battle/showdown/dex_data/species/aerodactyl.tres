@@ -38,8 +38,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray("Aerodactyl-Mega")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
 &"agility": PackedStringArray("8M", "8L50", "8V", "7L17", "7V", "6L17", "5L17", "4L17", "3L8"),
@@ -161,14 +159,10 @@ learnset_data = {
 "pokeball": "cherishball"
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"aerodactyl"
 name = "Aerodactyl"
 num = 142
-is_nonstandard = "Past"
 extra = {
 "formeOrder": ["Aerodactyl", "Aerodactyl-Mega"]
 }

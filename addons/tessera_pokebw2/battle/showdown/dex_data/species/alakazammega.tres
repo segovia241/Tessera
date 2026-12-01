@@ -36,13 +36,10 @@ other_formes = PackedStringArray()
 required_item = "Alakazite"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "Uber"
 pending_callbacks = PackedStringArray()
 id = &"alakazammega"
 name = "Alakazam-Mega"
 num = 65
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
 "genderRatio": PackedStringArray("M", "F")

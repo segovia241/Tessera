@@ -37,7 +37,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Granbull")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3M"),
 &"bite": PackedStringArray("9L7", "7L7", "7V", "6L7", "5L7", "4L7", "3L13"),
@@ -159,9 +158,6 @@ learnset_data = {
 "moves": ["tackle", "scaryface", "tailwhip", "charm"],
 "pokeball": "pokeball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"snubbull"

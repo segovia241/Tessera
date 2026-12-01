@@ -33,7 +33,6 @@ forme = "Totem"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("7M"),
 &"attract": PackedStringArray("7M"),
@@ -107,7 +106,6 @@ pending_callbacks = PackedStringArray()
 id = &"salazzletotem"
 name = "Salazzle-Totem"
 num = 758
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

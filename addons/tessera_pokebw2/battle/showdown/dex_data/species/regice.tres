@@ -32,9 +32,6 @@ tags = PackedStringArray("Sub-Legendary")
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("9M", "9L36", "8M", "8L36", "8S7", "7L37", "6L37", "6S4", "6S5", "5L41", "5S3", "4L41", "3L41"),
 &"ancientpower": PackedStringArray("9L12", "8L12", "7L31", "6L31", "6S4", "5L33", "4T", "4L33", "3L33", "3S0", "3S1"),
@@ -171,9 +168,6 @@ learnset_data = {
 "source": "gen8bdsp"
 }],
 "eventOnly": true
-}
-pokemon_go = {
-"encounters": ["giovanni", "raid", "research", "specialtrade"]
 }
 pending_callbacks = PackedStringArray()
 id = &"regice"

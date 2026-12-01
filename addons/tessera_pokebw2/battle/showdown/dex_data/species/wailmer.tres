@@ -33,8 +33,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Wailord")
-tier = "Illegal"
-nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("8M", "8L42", "7L37", "6L37", "5L37", "4L37", "3L46"),
 &"aquaring": PackedStringArray("8E", "7E", "6E", "5E", "4E"),
@@ -105,14 +103,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"whirlpool": PackedStringArray("8M", "8L27", "7L13", "6L13", "5L14", "4M", "4L14", "3L19"),
 &"zenheadbutt": PackedStringArray("8M", "7T", "7E", "6T", "6E", "5T", "5E")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"wailmer"
 name = "Wailmer"
 num = 320
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

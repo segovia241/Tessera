@@ -35,7 +35,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Wartortle")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aquajet": PackedStringArray("9E", "8E", "7E", "6E", "5E", "4E"),
 &"aquaring": PackedStringArray("9E", "8E", "7E", "6E", "5E", "4E"),
@@ -185,9 +184,6 @@ learnset_data = {
 "moves": ["tackle", "tailwhip", "celebrate"],
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"squirtle"

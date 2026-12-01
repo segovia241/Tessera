@@ -30,8 +30,6 @@ base_forme = "Solo"
 other_formes = PackedStringArray("Wishiwashi-School")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aquaring": PackedStringArray("8L36", "7L17"),
 &"aquatail": PackedStringArray("8L32", "7T", "7L38"),
@@ -90,7 +88,6 @@ pending_callbacks = PackedStringArray()
 id = &"wishiwashi"
 name = "Wishiwashi"
 num = 746
-is_nonstandard = "Past"
 extra = {
 "formeOrder": ["Wishiwashi", "Wishiwashi-School"]
 }

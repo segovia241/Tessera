@@ -34,9 +34,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray("Hawlucha-Mega")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "RUBL"
-doubles_tier = "(DUU)"
-nat_dex_tier = "UUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "8M", "7M", "6M"),
 &"aerialace": PackedStringArray("9M", "9L12", "8L12", "7M", "7L16", "6M", "6L16"),
@@ -147,9 +144,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"xscissor": PackedStringArray("9M", "8M", "7M", "6M"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T", "6T")
 })
-pokemon_go = {
-"encounters": ["wild", "noshiny"]
-}
 pending_callbacks = PackedStringArray()
 id = &"hawlucha"
 name = "Hawlucha"

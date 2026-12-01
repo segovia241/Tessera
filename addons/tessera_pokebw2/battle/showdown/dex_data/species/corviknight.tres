@@ -37,9 +37,6 @@ can_gigantamax = "G-Max Wind Rage"
 prevo = "Corvisquire"
 evos = PackedStringArray()
 evo_level = 38
-tier = "OU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "OU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M"),
 &"agility": PackedStringArray("9M", "8M"),
@@ -105,9 +102,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"uturn": PackedStringArray("9M", "8M"),
 &"workup": PackedStringArray("8M")
 })
-pokemon_go = {
-"encounters": ["wild", "noshiny"]
-}
 pending_callbacks = PackedStringArray()
 id = &"corviknight"
 name = "Corviknight"

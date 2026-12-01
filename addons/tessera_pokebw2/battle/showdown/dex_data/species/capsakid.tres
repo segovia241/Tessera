@@ -33,7 +33,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Scovillain")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"bite": PackedStringArray("9L4"),
 &"bulletseed": PackedStringArray("9M", "9L21"),

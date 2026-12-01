@@ -31,9 +31,6 @@ tags = PackedStringArray("Restricted Legendary")
 other_formes = PackedStringArray("Calyrex-Ice", "Calyrex-Shadow")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "8M"),
 &"allyswitch": PackedStringArray("8M"),

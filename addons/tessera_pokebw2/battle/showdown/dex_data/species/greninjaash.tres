@@ -34,13 +34,11 @@ other_formes = PackedStringArray()
 required_items = PackedStringArray()
 required_ability = "Battle Bond"
 evos = PackedStringArray()
-tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"greninjaash"
 name = "Greninja-Ash"
 num = 658
 gen = 7
-is_nonstandard = "Past"
 extra = {
 "battleOnly": "Greninja-Bond"
 }

@@ -34,9 +34,6 @@ other_formes = PackedStringArray()
 changes_from = "Kyurem"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Uber"
-doubles_tier = "DUber"
-nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M"),
 &"ancientpower": PackedStringArray("9L1", "8L1", "7L15", "6L15", "5L15"),
@@ -163,9 +160,6 @@ learnset_data = {
 "moves": ["imprison", "blizzard", "fusionbolt", "hypervoice"]
 }],
 "eventOnly": true
-}
-pokemon_go = {
-"encounters": ["raid", "specialtrade"]
 }
 pending_callbacks = PackedStringArray()
 id = &"kyuremblack"

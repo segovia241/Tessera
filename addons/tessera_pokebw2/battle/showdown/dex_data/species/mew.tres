@@ -30,9 +30,6 @@ tags = PackedStringArray("Mythical")
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "RU"
-doubles_tier = "DUU"
-nat_dex_tier = "UU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidspray": PackedStringArray("9M"),
 &"acrobatics": PackedStringArray("9M", "8M", "7M", "6M", "5M"),
@@ -555,18 +552,6 @@ learnset_data = {
 "pokeball": "pokeball"
 }],
 "eventOnly": true
-}
-pokemon_go = {
-"LGPERestrictiveMoves": {
-"amnesia": 22.0,
-"barrier": 44.0,
-"confusion": 1.0,
-"mimic": 1.0,
-"pound": 1.0,
-"psywave": 33.0,
-"swift": 11.0
-},
-"encounters": ["research", "notrade"]
 }
 pending_callbacks = PackedStringArray()
 id = &"mew"

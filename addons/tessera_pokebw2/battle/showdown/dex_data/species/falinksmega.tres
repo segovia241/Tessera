@@ -33,13 +33,11 @@ other_formes = PackedStringArray()
 required_item = "Falinksite"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"falinksmega"
 name = "Falinks-Mega"
 num = 870
 gen = 9
-is_nonstandard = "Future"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

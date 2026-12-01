@@ -36,8 +36,6 @@ required_items = PackedStringArray()
 prevo = "Skorupi"
 evos = PackedStringArray()
 evo_level = 40
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acupressure": PackedStringArray("8L49", "7L13", "6L13", "5L13", "4L17"),
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M"),
@@ -140,14 +138,10 @@ learnset_data = {
 "level": 30.0
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"drapion"
 name = "Drapion"
 num = 452
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

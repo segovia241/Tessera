@@ -30,8 +30,6 @@ base_forme = "Natural"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("7M", "6M"),
 &"babydolleyes": PackedStringArray("7L9", "6L9"),
@@ -91,43 +89,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("7M", "7E", "6E"),
 &"zenheadbutt": PackedStringArray("7T", "6T")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
-pokemon_go_cosmetic = {
-"furfroudandy": {
-"encounters": ["wild"]
-},
-"furfroudebutante": {
-"encounters": ["wild"]
-},
-"furfroudiamond": {
-"encounters": ["wild"]
-},
-"furfrouheart": {
-"encounters": ["wild"]
-},
-"furfroukabuki": {
-"encounters": ["wild"]
-},
-"furfroulareine": {
-"encounters": ["wild"]
-},
-"furfroumatron": {
-"encounters": ["wild"]
-},
-"furfroupharaoh": {
-"encounters": ["wild"]
-},
-"furfroustar": {
-"encounters": ["wild"]
-}
-}
 pending_callbacks = PackedStringArray()
 id = &"furfrou"
 name = "Furfrou"
 num = 676
-is_nonstandard = "Past"
 extra = {
 "cosmeticFormes": ["Furfrou-Dandy", "Furfrou-Debutante", "Furfrou-Diamond", "Furfrou-Heart", "Furfrou-Kabuki", "Furfrou-La Reine", "Furfrou-Matron", "Furfrou-Pharaoh", "Furfrou-Star"],
 "formeOrder": ["Furfrou", "Furfrou-Heart", "Furfrou-Star", "Furfrou-Diamond", "Furfrou-Debutante", "Furfrou-Matron", "Furfrou-Dandy", "Furfrou-La Reine", "Furfrou-Kabuki", "Furfrou-Pharaoh"]

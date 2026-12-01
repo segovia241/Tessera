@@ -34,8 +34,6 @@ required_items = PackedStringArray()
 prevo = "Carvanha"
 evos = PackedStringArray()
 evo_level = 30
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("8M", "8L40", "7L45", "6L45", "5L45", "4L45", "3L53"),
 &"ancientpower": PackedStringArray("4T"),
@@ -142,14 +140,10 @@ learnset_data = {
 "pokeball": "cherishball"
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"sharpedo"
 name = "Sharpedo"
 num = 319
-is_nonstandard = "Past"
 extra = {
 "formeOrder": ["Sharpedo", "Sharpedo-Mega"]
 }

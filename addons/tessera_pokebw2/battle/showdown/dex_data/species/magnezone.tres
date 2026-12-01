@@ -38,9 +38,6 @@ prevo = "Magneton"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Thunder Stone"
-tier = "RU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("8M", "7T"),
 &"barrier": PackedStringArray("7L1", "6L1", "5L1", "4L1"),
@@ -124,9 +121,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wildcharge": PackedStringArray("9M", "8M", "7M", "6M", "5M"),
 &"zapcannon": PackedStringArray("9L64", "8L64", "7L1", "6L1", "5L66", "4L60")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"magnezone"
 name = "Magnezone"

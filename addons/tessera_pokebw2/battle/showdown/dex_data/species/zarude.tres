@@ -31,9 +31,6 @@ tags = PackedStringArray("Mythical")
 other_formes = PackedStringArray("Zarude-Dada")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "UUBL"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "8M"),
 &"aerialace": PackedStringArray("9M"),
@@ -133,9 +130,6 @@ learnset_data = {
 "pokeball": "cherishball"
 }],
 "eventOnly": true
-}
-pokemon_go = {
-"encounters": ["research", "noshiny", "notrade"]
 }
 pending_callbacks = PackedStringArray()
 id = &"zarude"

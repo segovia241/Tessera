@@ -36,7 +36,6 @@ required_items = PackedStringArray()
 prevo = "Seedot"
 evos = PackedStringArray("Shiftry")
 evo_level = 14
-tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L1", "8L1"),
 &"aircutter": PackedStringArray("9M", "9L1", "8L1"),
@@ -150,9 +149,6 @@ learnset_data = {
 "level": 13.0,
 "maxEggMoves": 1.0
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"nuzleaf"

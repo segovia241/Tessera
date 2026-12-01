@@ -36,8 +36,6 @@ can_gigantamax = "G-Max Foam Burst"
 prevo = "Krabby"
 evos = PackedStringArray()
 evo_level = 28
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("8M", "8V"),
 &"allyswitch": PackedStringArray("8M", "7T"),
@@ -137,14 +135,10 @@ learnset_data = {
 "level": 22.0
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"kingler"
 name = "Kingler"
 num = 99
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

@@ -33,13 +33,10 @@ other_formes = PackedStringArray()
 required_item = "Heracronite"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "RUBL"
 pending_callbacks = PackedStringArray()
 id = &"heracrossmega"
 name = "Heracross-Mega"
 num = 214
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

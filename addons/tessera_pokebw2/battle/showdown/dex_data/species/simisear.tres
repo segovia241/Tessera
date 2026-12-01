@@ -38,8 +38,6 @@ prevo = "Pansear"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Fire Stone"
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("7M", "6M", "5M"),
 &"attract": PackedStringArray("7M", "6M", "5M"),
@@ -117,14 +115,10 @@ learnset_data = {
 "pokeball": "cherishball"
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"simisear"
 name = "Simisear"
 num = 514
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),

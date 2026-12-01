@@ -36,8 +36,6 @@ prevo = "Lickitung"
 evos = PackedStringArray()
 evo_type = "levelMove"
 evo_move = "Rollout"
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("8M"),
 &"aquatail": PackedStringArray("7T", "6T", "5T", "4T"),
@@ -140,14 +138,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wringout": PackedStringArray("7L1", "6L1", "5L57", "4L53"),
 &"zenheadbutt": PackedStringArray("8M", "7T", "6T", "5T", "4T")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"lickilicky"
 name = "Lickilicky"
 num = 463
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

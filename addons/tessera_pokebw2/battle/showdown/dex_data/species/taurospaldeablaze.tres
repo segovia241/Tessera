@@ -37,9 +37,6 @@ forme = "Paldea-Blaze"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "PU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"bodypress": PackedStringArray("9M"),
 &"bodyslam": PackedStringArray("9M"),

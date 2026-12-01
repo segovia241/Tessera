@@ -36,7 +36,6 @@ forme = "Alola"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Dugtrio-Alola")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M"),
 &"agility": PackedStringArray("9M", "8M", "8V"),
@@ -125,9 +124,6 @@ learnset_data = {
 "moves": ["mudslap", "astonish", "growl", "metalclaw"],
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"diglettalola"

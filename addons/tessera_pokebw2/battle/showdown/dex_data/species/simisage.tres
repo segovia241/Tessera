@@ -38,8 +38,6 @@ prevo = "Pansage"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Leaf Stone"
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("7M", "6M", "5M"),
 &"attract": PackedStringArray("7M", "6M", "5M"),
@@ -106,14 +104,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("7M", "5M"),
 &"worryseed": PackedStringArray("7T", "6T", "5T")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"simisage"
 name = "Simisage"
 num = 512
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),

@@ -37,8 +37,6 @@ prevo = "Budew"
 evos = PackedStringArray("Roserade")
 evo_type = "levelFriendship"
 evo_condition = "during the day"
-tier = "Illegal"
-nat_dex_tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("8L1", "7L1", "6L1", "5L1", "4L1", "3L1", "3S0"),
 &"aromatherapy": PackedStringArray("8L50", "7L43", "6L43", "5L43", "4L43", "3L53"),
@@ -129,14 +127,10 @@ learnset_data = {
 "moves": ["sweetkiss", "magicalleaf", "leechseed", "grasswhistle"]
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"roselia"
 name = "Roselia"
 num = 315
-is_nonstandard = "Past"
 extra = {
 "canHatch": true
 }

@@ -33,12 +33,10 @@ other_formes = PackedStringArray()
 required_items = PackedStringArray()
 required_ability = "Disguise"
 evos = PackedStringArray()
-tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"mimikyubustedtotem"
 name = "Mimikyu-Busted-Totem"
 num = 778
-is_nonstandard = "Past"
 extra = {
 "battleOnly": "Mimikyu-Totem"
 }

@@ -34,13 +34,10 @@ other_formes = PackedStringArray()
 required_items = PackedStringArray()
 required_move = "Dragon Ascent"
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "AG"
 pending_callbacks = PackedStringArray()
 id = &"rayquazamega"
 name = "Rayquaza-Mega"
 num = 384
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

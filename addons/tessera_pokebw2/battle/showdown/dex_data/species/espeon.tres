@@ -38,9 +38,6 @@ prevo = "Eevee"
 evos = PackedStringArray()
 evo_type = "levelFriendship"
 evo_condition = "during the day"
-tier = "NU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"alluringvoice": PackedStringArray("9M"),
 &"allyswitch": PackedStringArray("8M", "7T"),
@@ -170,9 +167,6 @@ learnset_data = {
 "moves": ["psychic", "dazzlinggleam", "shadowball", "reflect"],
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"espeon"

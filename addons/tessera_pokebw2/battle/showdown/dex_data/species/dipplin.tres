@@ -37,7 +37,6 @@ prevo = "Applin"
 evos = PackedStringArray("Hydrapple")
 evo_type = "useItem"
 evo_item = "Syrupy Apple"
-tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"astonish": PackedStringArray("9L1"),
 &"bodyslam": PackedStringArray("9M"),

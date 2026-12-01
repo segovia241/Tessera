@@ -34,8 +34,6 @@ base_forme = "50%"
 other_formes = PackedStringArray("Zygarde-10%", "Zygarde-Complete", "Zygarde-Mega")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"bind": PackedStringArray("8L1", "8S9", "7T", "7L18", "7S2", "7S3", "7S4", "6T", "6L18"),
 &"bite": PackedStringArray("8L1", "7L1", "6L1"),
@@ -170,7 +168,6 @@ pending_callbacks = PackedStringArray()
 id = &"zygarde"
 name = "Zygarde"
 num = 718
-is_nonstandard = "Past"
 extra = {
 "formeOrder": ["Zygarde", "Zygarde-10%", "Zygarde-10%", "Zygarde", "Zygarde-Complete", "Zygarde-Mega"]
 }

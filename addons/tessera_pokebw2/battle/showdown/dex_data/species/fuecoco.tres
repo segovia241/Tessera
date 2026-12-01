@@ -35,7 +35,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Crocalor")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"belch": PackedStringArray("9E"),
 &"bite": PackedStringArray("9L12"),
@@ -100,9 +99,6 @@ learnset_data = {
 "nature": "Hardy",
 "pokeball": "pokeball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild", "noshiny"]
 }
 pending_callbacks = PackedStringArray()
 id = &"fuecoco"

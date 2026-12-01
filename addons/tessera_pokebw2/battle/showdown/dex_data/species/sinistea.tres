@@ -33,7 +33,6 @@ base_forme = "Phony"
 other_formes = PackedStringArray("Sinistea-Antique")
 required_items = PackedStringArray()
 evos = PackedStringArray("Polteageist")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("9E", "8M"),
 &"aromatherapy": PackedStringArray("8L30"),
@@ -82,9 +81,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"withdraw": PackedStringArray("9L1", "8L1"),
 &"wonderroom": PackedStringArray("8M")
 })
-pokemon_go = {
-"encounters": ["raid", "research", "noshiny"]
-}
 pending_callbacks = PackedStringArray()
 id = &"sinistea"
 name = "Sinistea"

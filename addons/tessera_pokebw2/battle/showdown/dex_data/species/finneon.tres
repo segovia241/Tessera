@@ -33,7 +33,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Lumineon")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M"),
 &"agility": PackedStringArray("9M", "9E", "7E", "6E", "5E", "4E"),
@@ -107,9 +106,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"waterpulse": PackedStringArray("9M", "9L22", "7T", "7L22", "6T", "6L22", "5L22", "5D", "4M", "4L22"),
 &"whirlpool": PackedStringArray("9M", "9L38", "7L38", "6L38", "5L38", "4M", "4L38")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"finneon"
 name = "Finneon"

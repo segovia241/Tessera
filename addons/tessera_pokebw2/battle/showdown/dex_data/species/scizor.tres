@@ -37,9 +37,6 @@ prevo = "Scyther"
 evos = PackedStringArray()
 evo_type = "trade"
 evo_item = "Metal Coat"
-tier = "UU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "UU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "8M", "7M", "6M", "5M"),
 &"aerialace": PackedStringArray("9M", "7M", "6M", "6S5", "5M", "4M", "3M"),
@@ -193,9 +190,6 @@ learnset_data = {
 "moves": ["bulletpunch", "swordsdance", "roost", "uturn"],
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"scizor"

@@ -36,12 +36,10 @@ other_formes = PackedStringArray()
 changes_from = "Lapras"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"laprasgmax"
 name = "Lapras-Gmax"
 num = 131
-is_nonstandard = "Past"
 extra = {
 "placeholderFor": "Lapras"
 }

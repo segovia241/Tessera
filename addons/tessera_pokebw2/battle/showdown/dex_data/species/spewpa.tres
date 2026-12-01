@@ -33,7 +33,6 @@ required_items = PackedStringArray()
 prevo = "Scatterbug"
 evos = PackedStringArray("Vivillon", "Vivillon-Fancy")
 evo_level = 9
-tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"bugbite": PackedStringArray("9M", "7T", "6T"),
 &"electroweb": PackedStringArray("7T", "6T"),
@@ -44,9 +43,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"strugglebug": PackedStringArray("9M"),
 &"terablast": PackedStringArray("9M")
 })
-pokemon_go = {
-"encounters": ["research"]
-}
 pending_callbacks = PackedStringArray()
 id = &"spewpa"
 name = "Spewpa"

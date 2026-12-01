@@ -36,8 +36,6 @@ prevo = "Darumaka-Galar"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Ice Stone"
-tier = "Illegal"
-nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M"),
 &"avalanche": PackedStringArray("8M", "8L12"),
@@ -106,14 +104,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("8M", "8L16"),
 &"zenheadbutt": PackedStringArray("8M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"darmanitangalar"
 name = "Darmanitan-Galar"
 num = 555
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

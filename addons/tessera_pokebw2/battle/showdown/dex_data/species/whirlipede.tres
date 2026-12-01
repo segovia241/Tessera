@@ -36,8 +36,6 @@ required_items = PackedStringArray()
 prevo = "Venipede"
 evos = PackedStringArray("Scolipede")
 evo_level = 22
-tier = "Illegal"
-nat_dex_tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("8M", "8L38", "7L32", "6L32", "5L32"),
 &"attract": PackedStringArray("8M", "7M", "6M", "5M"),
@@ -89,14 +87,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"venomdrench": PackedStringArray("8M", "8L50", "7L43", "6L43"),
 &"venoshock": PackedStringArray("8M", "8L26", "7M", "7L28", "6M", "6L28", "5M", "5L28")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"whirlipede"
 name = "Whirlipede"
 num = 544
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

@@ -30,9 +30,6 @@ tags = PackedStringArray("Restricted Legendary")
 other_formes = PackedStringArray("Groudon-Primal")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Uber"
-doubles_tier = "DUber"
-nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
 &"ancientpower": PackedStringArray("9L1", "8L1", "7L1", "6L1", "5L45", "5S3", "4T", "4L15", "4S2", "3L15"),
@@ -218,9 +215,6 @@ learnset_data = {
 "moves": ["rest", "fissure", "hammerarm", "earthquake"]
 }],
 "eventOnly": true
-}
-pokemon_go = {
-"encounters": ["giovanni", "raid", "research", "specialtrade"]
 }
 pending_callbacks = PackedStringArray()
 id = &"groudon"

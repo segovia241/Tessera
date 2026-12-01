@@ -37,7 +37,6 @@ required_items = PackedStringArray()
 prevo = "Elekid"
 evos = PackedStringArray("Electivire")
 evo_level = 30
-tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
 &"bide": PackedStringArray("7V"),
@@ -180,9 +179,6 @@ learnset_data = {
 "moves": ["lowkick", "shockwave", "lightscreen", "thunderpunch"],
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"electabuzz"

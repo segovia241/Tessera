@@ -33,13 +33,10 @@ other_formes = PackedStringArray()
 required_item = "Audinite"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "RU"
 pending_callbacks = PackedStringArray()
 id = &"audinomega"
 name = "Audino-Mega"
 num = 531
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

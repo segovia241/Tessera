@@ -38,7 +38,6 @@ required_items = PackedStringArray()
 prevo = "Bulbasaur"
 evos = PackedStringArray("Venusaur")
 evo_level = 16
-tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidspray": PackedStringArray("9M"),
 &"amnesia": PackedStringArray("8M"),
@@ -122,9 +121,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("8M", "7M"),
 &"worryseed": PackedStringArray("9L40", "8L40", "7T", "7L36", "6T", "6L36", "5T", "5L36", "4T", "4L36")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"ivysaur"
 name = "Ivysaur"

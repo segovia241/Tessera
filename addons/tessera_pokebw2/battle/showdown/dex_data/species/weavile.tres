@@ -36,9 +36,6 @@ evos = PackedStringArray()
 evo_type = "levelHold"
 evo_item = "Razor Claw"
 evo_condition = "at night"
-tier = "UU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "UUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M"),
 &"agility": PackedStringArray("9M", "9L1", "8M", "8L1"),
@@ -167,9 +164,6 @@ learnset_data = {
 "perfectIVs": 2.0,
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"weavile"

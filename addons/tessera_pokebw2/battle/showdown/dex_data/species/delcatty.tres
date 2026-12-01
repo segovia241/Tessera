@@ -40,8 +40,6 @@ prevo = "Skitty"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Moon Stone"
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("7M", "7L1", "6M", "6L1", "5M", "5L1", "4M", "4L1", "3M", "3L1", "3S0"),
 &"blizzard": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
@@ -124,14 +122,10 @@ learnset_data = {
 "moves": ["sweetkiss", "secretpower", "attract", "shockwave"]
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"delcatty"
 name = "Delcatty"
 num = 301
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),

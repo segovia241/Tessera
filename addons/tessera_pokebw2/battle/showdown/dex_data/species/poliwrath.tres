@@ -37,9 +37,6 @@ prevo = "Poliwhirl"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Water Stone"
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("9M"),
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
@@ -163,9 +160,6 @@ learnset_data = {
 "level": 42.0,
 "moves": ["helpinghand", "hydropump", "raindance", "brickbreak"]
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"poliwrath"

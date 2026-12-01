@@ -34,9 +34,6 @@ other_formes = PackedStringArray()
 changes_from = "Landorus"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "OU"
-doubles_tier = "DOU"
-nat_dex_tier = "OU"
 learnset_data = {
 "eventOnly": true
 }

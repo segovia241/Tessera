@@ -92,9 +92,6 @@ learnset_data = {
 "pokeball": "cherishball"
 }]
 }
-pokemon_go = {
-"encounters": ["raid", "research", "noshiny"]
-}
 pending_callbacks = PackedStringArray()
 id = &"sinisteaantique"
 name = "Sinistea-Antique"

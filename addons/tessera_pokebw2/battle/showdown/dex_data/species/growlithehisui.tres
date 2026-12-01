@@ -40,7 +40,6 @@ forme = "Hisui"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Arcanine-Hisui")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M"),
 &"bite": PackedStringArray("9L8", "9S0"),
@@ -114,9 +113,6 @@ learnset_data = {
 "nature": "Jolly",
 "pokeball": "pokeball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"growlithehisui"

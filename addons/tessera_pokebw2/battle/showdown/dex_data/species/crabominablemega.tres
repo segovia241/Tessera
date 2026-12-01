@@ -33,13 +33,11 @@ other_formes = PackedStringArray()
 required_item = "Crabominite"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"crabominablemega"
 name = "Crabominable-Mega"
 num = 740
 gen = 9
-is_nonstandard = "Future"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

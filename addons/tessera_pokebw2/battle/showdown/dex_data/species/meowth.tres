@@ -34,7 +34,6 @@ other_formes = PackedStringArray("Meowth-Alola", "Meowth-Galar")
 required_items = PackedStringArray()
 can_gigantamax = "G-Max Gold Rush"
 evos = PackedStringArray("Persian")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
 &"agility": PackedStringArray("9M"),
@@ -220,9 +219,6 @@ learnset_data = {
 "moves": ["happyhour", "screech", "bite", "fakeout"],
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"meowth"

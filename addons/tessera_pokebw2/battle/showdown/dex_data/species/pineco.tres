@@ -31,7 +31,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Forretress")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3M"),
 &"bide": PackedStringArray("7L20", "7V", "6L20", "5L20", "4L17", "3L29"),
@@ -124,9 +123,6 @@ learnset_data = {
 "level": 20.0,
 "moves": ["refresh", "pinmissile", "spikes", "counter"]
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"pineco"

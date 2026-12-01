@@ -37,9 +37,6 @@ can_gigantamax = "G-Max Stonesurge"
 prevo = "Chewtle"
 evos = PackedStringArray()
 evo_level = 22
-tier = "NUBL"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"assurance": PackedStringArray("8M"),
 &"attract": PackedStringArray("8M"),

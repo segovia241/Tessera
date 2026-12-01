@@ -37,7 +37,6 @@ required_items = PackedStringArray()
 prevo = "Impidimp"
 evos = PackedStringArray("Grimmsnarl")
 evo_level = 32
-tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"assurance": PackedStringArray("9L16", "8M", "8L16"),
 &"attract": PackedStringArray("8M"),

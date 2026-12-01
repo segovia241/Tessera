@@ -33,9 +33,6 @@ tags = PackedStringArray("Restricted Legendary")
 other_formes = PackedStringArray("Palkia-Origin")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Uber"
-doubles_tier = "DUber"
-nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M"),
 &"ancientpower": PackedStringArray("9L16", "8L16", "8S11", "7L10", "6L10", "5L10", "4T", "4L10", "4S0"),
@@ -228,9 +225,6 @@ learnset_data = {
 "perfectIVs": 4.0
 }],
 "eventOnly": true
-}
-pokemon_go = {
-"encounters": ["giovanni", "raid", "specialtrade"]
 }
 pending_callbacks = PackedStringArray()
 id = &"palkia"

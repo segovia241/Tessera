@@ -39,8 +39,6 @@ required_items = PackedStringArray()
 prevo = "Machop"
 evos = PackedStringArray("Machamp")
 evo_level = 28
-tier = "Illegal"
-nat_dex_tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
 &"bide": PackedStringArray("8V", "7V"),
@@ -148,14 +146,10 @@ learnset_data = {
 "pokeball": "cherishball"
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"machoke"
 name = "Machoke"
 num = 67
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),

@@ -34,9 +34,6 @@ prevo = "Greavard"
 evos = PackedStringArray()
 evo_level = 30
 evo_condition = "at night"
-tier = "NU"
-doubles_tier = "DUU"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"bite": PackedStringArray("9L6"),
 &"bodypress": PackedStringArray("9M"),
@@ -89,9 +86,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"uproar": PackedStringArray("9M"),
 &"willowisp": PackedStringArray("9M")
 })
-pokemon_go = {
-"encounters": ["wild", "noshiny"]
-}
 pending_callbacks = PackedStringArray()
 id = &"houndstone"
 name = "Houndstone"

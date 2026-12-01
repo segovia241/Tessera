@@ -38,9 +38,6 @@ required_items = PackedStringArray()
 prevo = "Grimer-Alola"
 evos = PackedStringArray()
 evo_level = 38
-tier = "RU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidarmor": PackedStringArray("9L46", "8V", "7L46"),
 &"acidspray": PackedStringArray("9M", "9L15", "7L15"),
@@ -140,9 +137,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"venoshock": PackedStringArray("9M", "7M"),
 &"zenheadbutt": PackedStringArray("9M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"mukalola"
 name = "Muk-Alola"

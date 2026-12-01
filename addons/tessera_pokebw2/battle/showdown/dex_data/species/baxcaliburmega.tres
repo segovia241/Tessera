@@ -33,12 +33,10 @@ other_formes = PackedStringArray()
 required_item = "Baxcalibrite"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"baxcaliburmega"
 name = "Baxcalibur-Mega"
 num = 998
-is_nonstandard = "Future"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

@@ -36,9 +36,6 @@ can_gigantamax = "G-Max Sandblast"
 prevo = "Silicobra"
 evos = PackedStringArray()
 evo_level = 36
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M"),
 &"bodypress": PackedStringArray("9M", "8M"),

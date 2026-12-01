@@ -33,7 +33,6 @@ tags = PackedStringArray("Sub-Legendary")
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Urshifu", "Urshifu-Rapid-Strike")
-tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "8M"),
 &"aerialace": PackedStringArray("9M", "9L12", "8L12"),

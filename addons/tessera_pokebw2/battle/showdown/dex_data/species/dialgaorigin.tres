@@ -37,9 +37,6 @@ changes_from = "Dialga"
 required_item = "Adamant Crystal"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Uber"
-doubles_tier = "DUber"
-nat_dex_tier = "Uber"
 learnset_data = {
 "eventOnly": true
 }

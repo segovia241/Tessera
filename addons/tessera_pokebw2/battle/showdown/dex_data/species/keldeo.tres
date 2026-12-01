@@ -32,9 +32,6 @@ base_forme = "Ordinary"
 other_formes = PackedStringArray("Keldeo-Resolute")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "UU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "UU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M"),
 &"airslash": PackedStringArray("9M", "8M"),
@@ -166,9 +163,6 @@ learnset_data = {
 "shiny": true
 }],
 "eventOnly": true
-}
-pokemon_go = {
-"encounters": ["research", "noshiny", "notrade"]
 }
 pending_callbacks = PackedStringArray()
 id = &"keldeo"

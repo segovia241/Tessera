@@ -38,9 +38,6 @@ required_items = PackedStringArray()
 prevo = "Bergmite"
 evos = PackedStringArray()
 evo_level = 37
-tier = "PU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"avalanche": PackedStringArray("9M", "9L18"),
 &"bite": PackedStringArray("9L21"),
@@ -94,9 +91,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"terablast": PackedStringArray("9M"),
 &"wideguard": PackedStringArray("9L1")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"avalugghisui"
 name = "Avalugg-Hisui"

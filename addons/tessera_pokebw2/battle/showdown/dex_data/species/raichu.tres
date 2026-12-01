@@ -34,9 +34,6 @@ prevo = "Pikachu"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Thunder Stone"
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "9L1", "8M", "8L1"),
 &"alluringvoice": PackedStringArray("9M"),
@@ -149,9 +146,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wildcharge": PackedStringArray("9M", "8M", "7M", "6M", "5M"),
 &"zapcannon": PackedStringArray("7V")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"raichu"
 name = "Raichu"

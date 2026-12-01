@@ -37,13 +37,10 @@ other_formes = PackedStringArray()
 required_item = "Charizardite Y"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "OU"
 pending_callbacks = PackedStringArray()
 id = &"charizardmegay"
 name = "Charizard-Mega-Y"
 num = 6
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
 "genderRatio": PackedStringArray("M", "F")

@@ -37,9 +37,6 @@ prevo = "Rockruff"
 evos = PackedStringArray()
 evo_level = 25
 evo_condition = "during the day"
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"accelerock": PackedStringArray("9L1", "8L1", "7L1"),
 &"agility": PackedStringArray("9M", "8M"),
@@ -118,9 +115,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"trailblaze": PackedStringArray("9M"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"lycanroc"
 name = "Lycanroc"

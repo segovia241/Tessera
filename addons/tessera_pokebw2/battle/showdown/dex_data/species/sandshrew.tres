@@ -31,7 +31,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray("Sandshrew-Alola")
 required_items = PackedStringArray()
 evos = PackedStringArray("Sandslash")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
 &"agility": PackedStringArray("9M", "9L27", "8M", "8L27"),
@@ -154,9 +153,6 @@ learnset_data = {
 "nature": "Docile",
 "pokeball": "pokeball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"sandshrew"

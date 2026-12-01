@@ -34,7 +34,6 @@ required_items = PackedStringArray()
 prevo = "Bellsprout"
 evos = PackedStringArray("Victreebel")
 evo_level = 21
-tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acid": PackedStringArray("9L24", "8V", "7L24", "7V", "6L23", "5L23", "4L23", "3L24"),
 &"acidspray": PackedStringArray("9M"),
@@ -129,9 +128,6 @@ learnset_data = {
 "level": 32.0,
 "moves": ["morningsun", "magicalleaf", "sludgebomb", "sweetscent"]
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"weepinbell"

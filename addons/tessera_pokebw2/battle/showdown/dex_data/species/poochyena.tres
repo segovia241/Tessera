@@ -33,7 +33,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Mightyena")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"assurance": PackedStringArray("9L22", "7L22", "6L22", "5L29", "4L29"),
 &"astonish": PackedStringArray("9E", "7E", "6E", "5E", "4E", "3E"),
@@ -124,9 +123,6 @@ learnset_data = {
 "level": 10.0,
 "moves": ["healbell", "dig", "poisonfang", "howl"]
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"poochyena"

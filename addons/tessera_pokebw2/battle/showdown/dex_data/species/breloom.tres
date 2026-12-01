@@ -36,9 +36,6 @@ required_items = PackedStringArray()
 prevo = "Shroomish"
 evos = PackedStringArray()
 evo_level = 23
-tier = "RU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L1", "7L1", "6L1", "5L1", "4L1", "3L1"),
 &"aerialace": PackedStringArray("9M"),
@@ -144,9 +141,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"worryseed": PackedStringArray("9L33", "7T", "6T", "5T", "4T"),
 &"zenheadbutt": PackedStringArray("9M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"breloom"
 name = "Breloom"

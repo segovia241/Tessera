@@ -32,9 +32,6 @@ prevo = "Eelektrik"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Thunder Stone"
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acid": PackedStringArray("9L1", "7L1", "6L1", "5L1"),
 &"acidspray": PackedStringArray("9M"),
@@ -134,9 +131,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"zapcannon": PackedStringArray("9L1", "7L1", "6L1"),
 &"zenheadbutt": PackedStringArray("9M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"eelektross"
 name = "Eelektross"

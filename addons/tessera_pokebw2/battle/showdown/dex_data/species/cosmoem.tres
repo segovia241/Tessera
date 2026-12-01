@@ -32,14 +32,10 @@ required_items = PackedStringArray()
 prevo = "Cosmog"
 evos = PackedStringArray("Solgaleo", "Lunala")
 evo_level = 43
-tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"cosmicpower": PackedStringArray("9L0", "8M", "8L0", "7L1"),
 &"teleport": PackedStringArray("9L1", "8L1", "7L1")
 })
-pokemon_go = {
-"encounters": ["research", "noshiny", "specialtrade"]
-}
 pending_callbacks = PackedStringArray()
 id = &"cosmoem"
 name = "Cosmoem"

@@ -33,8 +33,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray("Ponyta-Galar")
 required_items = PackedStringArray()
 evos = PackedStringArray("Rapidash")
-tier = "Illegal"
-nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("8M", "8L20", "8V", "7L37", "7V", "6L37", "5L37", "4L33", "3L38"),
 &"allyswitch": PackedStringArray("8M", "7T", "7E", "6E"),
@@ -110,14 +108,10 @@ learnset_data = {
 "level": 28.0
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"ponyta"
 name = "Ponyta"
 num = 77
-is_nonstandard = "Past"
 extra = {
 "formeOrder": ["Ponyta", "Ponyta-Galar"]
 }

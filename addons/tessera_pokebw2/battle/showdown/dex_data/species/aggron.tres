@@ -36,8 +36,6 @@ required_items = PackedStringArray()
 prevo = "Lairon"
 evos = PackedStringArray()
 evo_level = 42
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
 &"ancientpower": PackedStringArray("4T"),
@@ -182,14 +180,10 @@ learnset_data = {
 "pokeball": "cherishball"
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"aggron"
 name = "Aggron"
 num = 306
-is_nonstandard = "Past"
 extra = {
 "formeOrder": ["Aggron", "Aggron-Mega"]
 }

@@ -41,9 +41,6 @@ prevo = "Riolu"
 evos = PackedStringArray()
 evo_type = "levelFriendship"
 evo_condition = "during the day"
-tier = "NUBL"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M"),
 &"agility": PackedStringArray("9M", "8M"),
@@ -243,9 +240,6 @@ learnset_data = {
 "pokeball": "cherishball",
 "shiny": true
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"lucario"

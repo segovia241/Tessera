@@ -36,7 +36,6 @@ forme = "Alola"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Muk-Alola")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidarmor": PackedStringArray("9L43", "8V", "7L43"),
 &"acidspray": PackedStringArray("9M", "9L15", "7L15"),
@@ -145,9 +144,6 @@ learnset_data = {
 "moves": ["bite", "harden", "poisongas", "pound"],
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"grimeralola"

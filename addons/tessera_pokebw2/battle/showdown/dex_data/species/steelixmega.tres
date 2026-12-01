@@ -33,13 +33,10 @@ other_formes = PackedStringArray()
 required_item = "Steelixite"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "RU"
 pending_callbacks = PackedStringArray()
 id = &"steelixmega"
 name = "Steelix-Mega"
 num = 208
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

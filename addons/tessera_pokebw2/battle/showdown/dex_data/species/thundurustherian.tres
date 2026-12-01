@@ -34,9 +34,6 @@ other_formes = PackedStringArray()
 changes_from = "Thundurus"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "UU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "UUBL"
 learnset_data = {
 "eventOnly": true
 }

@@ -37,9 +37,6 @@ prevo = "Shellder"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Water Stone"
-tier = "NUBL"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
 &"aurorabeam": PackedStringArray("9L1", "8L1", "7L1", "7V", "6L1", "5L1", "4L1", "3L1"),
@@ -140,9 +137,6 @@ learnset_data = {
 "nature": "Naughty",
 "pokeball": "pokeball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"cloyster"

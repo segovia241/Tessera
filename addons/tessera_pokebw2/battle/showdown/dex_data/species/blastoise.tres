@@ -38,9 +38,6 @@ can_gigantamax = "G-Max Cannonade"
 prevo = "Wartortle"
 evos = PackedStringArray()
 evo_level = 36
-tier = "RUBL"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aquajet": PackedStringArray("8V"),
 &"aquatail": PackedStringArray("9L30", "8L30", "7T", "7L33", "6T", "6L32", "5T", "5L32", "4T", "4L32"),
@@ -169,9 +166,6 @@ learnset_data = {
 "moves": ["hydropump", "hydrocannon", "irondefense", "waterpledge"],
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"blastoise"

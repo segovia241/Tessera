@@ -36,7 +36,6 @@ required_items = PackedStringArray()
 prevo = "Dreepy"
 evos = PackedStringArray("Dragapult")
 evo_level = 50
-tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "8M"),
 &"agility": PackedStringArray("9M", "9L24", "8M", "8L24"),
@@ -99,9 +98,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"uturn": PackedStringArray("9M", "9L36", "8M", "8L36"),
 &"willowisp": PackedStringArray("9M", "8M")
 })
-pokemon_go = {
-"encounters": ["wild", "noshiny"]
-}
 pending_callbacks = PackedStringArray()
 id = &"drakloak"
 name = "Drakloak"

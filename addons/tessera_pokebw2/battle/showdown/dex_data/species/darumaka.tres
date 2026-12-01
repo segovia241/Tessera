@@ -31,8 +31,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray("Darumaka-Galar")
 required_items = PackedStringArray()
 evos = PackedStringArray("Darmanitan")
-tier = "Illegal"
-nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M", "7M", "6M", "5M"),
 &"bellydrum": PackedStringArray("8L36", "7L30", "6L30", "5L30"),
@@ -103,14 +101,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"yawn": PackedStringArray("8E", "7E", "6E", "5E"),
 &"zenheadbutt": PackedStringArray("8M", "7T", "6T", "5T")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"darumaka"
 name = "Darumaka"
 num = 554
-is_nonstandard = "Past"
 extra = {
 "formeOrder": ["Darumaka", "Darumaka-Galar"]
 }

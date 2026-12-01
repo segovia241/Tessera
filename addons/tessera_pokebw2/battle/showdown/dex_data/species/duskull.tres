@@ -31,7 +31,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Dusclops")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("8M", "7T"),
 &"astonish": PackedStringArray("9L1", "8L1", "7L9", "6L9", "5L14", "4L14", "3L16", "3S1"),
@@ -127,9 +126,6 @@ learnset_data = {
 "level": 19.0,
 "moves": ["helpinghand", "shadowball", "astonish", "confuseray"]
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"duskull"

@@ -36,8 +36,6 @@ required_items = PackedStringArray()
 prevo = "Tympole"
 evos = PackedStringArray("Seismitoad")
 evo_level = 25
-tier = "Illegal"
-nat_dex_tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acid": PackedStringArray("8L1"),
 &"afteryou": PackedStringArray("7T", "6T"),
@@ -92,14 +90,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"waterpulse": PackedStringArray("7T", "6T"),
 &"weatherball": PackedStringArray("8M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"palpitoad"
 name = "Palpitoad"
 num = 536
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

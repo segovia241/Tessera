@@ -30,9 +30,6 @@ tags = PackedStringArray("Restricted Legendary")
 other_formes = PackedStringArray("Necrozma-Dusk-Mane", "Necrozma-Dawn-Wings", "Necrozma-Ultra")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "RU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M"),
 &"allyswitch": PackedStringArray("8M", "7T"),
@@ -151,9 +148,6 @@ learnset_data = {
 "moves": ["powergem", "irondefense", "rockblast", "storedpower"]
 }],
 "eventOnly": true
-}
-pokemon_go = {
-"encounters": ["raid", "specialtrade"]
 }
 pending_callbacks = PackedStringArray()
 id = &"necrozma"

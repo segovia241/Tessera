@@ -36,7 +36,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Bastiodon")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("9L28", "7L28", "6L28", "5L28", "4T", "4L28"),
 &"attract": PackedStringArray("7M", "6M", "5M", "4M"),
@@ -124,9 +123,6 @@ learnset_data = {
 "moves": ["metalsound", "takedown", "bodyslam", "protect"],
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"shieldon"

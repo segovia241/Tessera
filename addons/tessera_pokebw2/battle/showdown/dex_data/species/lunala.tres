@@ -33,9 +33,6 @@ required_items = PackedStringArray()
 prevo = "Cosmoem"
 evos = PackedStringArray()
 evo_level = 53
-tier = "Uber"
-doubles_tier = "DUber"
-nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "8M", "7M"),
 &"aerialace": PackedStringArray("9M", "7M"),
@@ -148,9 +145,6 @@ learnset_data = {
 "level": 70.0,
 "moves": ["dreameater", "phantomforce", "moonblast", "psychic"]
 }]
-}
-pokemon_go = {
-"encounters": ["research", "noshiny", "specialtrade"]
 }
 pending_callbacks = PackedStringArray()
 id = &"lunala"

@@ -30,9 +30,6 @@ other_formes = PackedStringArray("Terapagos-Terastal", "Terapagos-Stellar")
 required_items = PackedStringArray()
 required_tera_type = "Stellar"
 evos = PackedStringArray()
-tier = "Uber"
-doubles_tier = "DUber"
-nat_dex_tier = "OU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("9L10"),
 &"aurasphere": PackedStringArray("9M"),

@@ -36,7 +36,6 @@ required_items = PackedStringArray()
 prevo = "Geodude"
 evos = PackedStringArray("Golem")
 evo_level = 25
-tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("4T"),
 &"attract": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3M"),
@@ -138,9 +137,6 @@ learnset_data = {
 "generation": 6.0,
 "level": 24.0
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"graveler"

@@ -38,12 +38,10 @@ other_formes = PackedStringArray()
 changes_from = "Venusaur"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"venusaurgmax"
 name = "Venusaur-Gmax"
 num = 3
-is_nonstandard = "Past"
 extra = {
 "placeholderFor": "Venusaur"
 }

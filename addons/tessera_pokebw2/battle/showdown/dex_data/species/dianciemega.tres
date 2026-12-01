@@ -34,13 +34,10 @@ other_formes = PackedStringArray()
 required_item = "Diancite"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "OU"
 pending_callbacks = PackedStringArray()
 id = &"dianciemega"
 name = "Diancie-Mega"
 num = 719
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

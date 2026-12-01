@@ -37,9 +37,6 @@ prevo = "Inkay"
 evos = PackedStringArray()
 evo_level = 30
 evo_condition = "with the console turned upside-down"
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M"),
 &"allyswitch": PackedStringArray("8M", "7T"),
@@ -143,9 +140,6 @@ learnset_data = {
 "nature": "Adamant",
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"malamar"

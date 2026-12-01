@@ -36,8 +36,6 @@ required_items = PackedStringArray()
 prevo = "Bidoof"
 evos = PackedStringArray()
 evo_level = 15
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("7L48", "6L33", "5L33", "4L33"),
 &"aquajet": PackedStringArray("7L1"),
@@ -126,14 +124,10 @@ learnset_data = {
 "level": 4.0
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"bibarel"
 name = "Bibarel"
 num = 400
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

@@ -37,13 +37,10 @@ other_formes = PackedStringArray()
 required_item = "Lucarionite"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "Uber"
 pending_callbacks = PackedStringArray()
 id = &"lucariomega"
 name = "Lucario-Mega"
 num = 448
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
 "genderRatio": PackedStringArray("M", "F")

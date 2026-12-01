@@ -29,8 +29,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidspray": PackedStringArray("7E"),
 &"attract": PackedStringArray("7M", "6M", "5M", "4M"),
@@ -102,14 +100,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"worryseed": PackedStringArray("7T", "7E", "6T", "6E", "5T", "5E", "4T", "4E"),
 &"wringout": PackedStringArray("7L47", "6L47", "5L47", "4L41")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"carnivine"
 name = "Carnivine"
 num = 455
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

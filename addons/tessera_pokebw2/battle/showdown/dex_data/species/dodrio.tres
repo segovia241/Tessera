@@ -36,9 +36,6 @@ required_items = PackedStringArray()
 prevo = "Doduo"
 evos = PackedStringArray()
 evo_level = 31
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M"),
 &"acupressure": PackedStringArray("9L30", "7L34", "6L28", "5L28", "4L28"),
@@ -159,9 +156,6 @@ learnset_data = {
 "level": 34.0,
 "moves": ["batonpass", "drillpeck", "agility", "triattack"]
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"dodrio"

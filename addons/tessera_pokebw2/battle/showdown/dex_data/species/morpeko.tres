@@ -31,9 +31,6 @@ base_forme = "Full-Belly"
 other_formes = PackedStringArray("Morpeko-Hangry")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "9L40", "8M", "8L40"),
 &"assurance": PackedStringArray("8M"),
@@ -110,9 +107,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"voltswitch": PackedStringArray("9M", "8M"),
 &"wildcharge": PackedStringArray("9M", "8M")
 })
-pokemon_go = {
-"encounters": ["wild", "noshiny"]
-}
 pending_callbacks = PackedStringArray()
 id = &"morpeko"
 name = "Morpeko"

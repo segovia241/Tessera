@@ -35,8 +35,6 @@ required_items = PackedStringArray()
 prevo = "Roggenrola"
 evos = PackedStringArray("Gigalith")
 evo_level = 25
-tier = "Illegal"
-nat_dex_tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M", "7M", "6M", "5M"),
 &"block": PackedStringArray("7T", "6T", "5T"),
@@ -93,14 +91,10 @@ learnset_data = {
 "level": 24.0
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"boldore"
 name = "Boldore"
 num = 525
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

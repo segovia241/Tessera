@@ -37,8 +37,6 @@ can_gigantamax = "G-Max Centiferno"
 prevo = "Sizzlipede"
 evos = PackedStringArray()
 evo_level = 28
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M"),
 &"bite": PackedStringArray("8L1"),
@@ -91,7 +89,6 @@ pending_callbacks = PackedStringArray()
 id = &"centiskorch"
 name = "Centiskorch"
 num = 851
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

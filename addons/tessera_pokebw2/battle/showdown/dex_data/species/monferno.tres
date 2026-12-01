@@ -38,7 +38,6 @@ required_items = PackedStringArray()
 prevo = "Chimchar"
 evos = PackedStringArray("Infernape")
 evo_level = 14
-tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "9L46", "7M", "7L46", "6M", "6L46", "5M", "5L46"),
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M"),
@@ -142,9 +141,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("7M", "5M"),
 &"zenheadbutt": PackedStringArray("9M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"monferno"
 name = "Monferno"

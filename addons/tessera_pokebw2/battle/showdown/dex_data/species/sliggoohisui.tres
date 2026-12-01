@@ -38,7 +38,6 @@ required_items = PackedStringArray()
 prevo = "Goomy"
 evos = PackedStringArray("Goodra-Hisui")
 evo_level = 40
-tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L1"),
 &"acidarmor": PackedStringArray("9L1"),

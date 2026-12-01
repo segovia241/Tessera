@@ -32,7 +32,6 @@ required_items = PackedStringArray()
 prevo = "Larvitar"
 evos = PackedStringArray("Tyranitar")
 evo_level = 30
-tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M"),
 &"ancientpower": PackedStringArray("4T"),
@@ -116,9 +115,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"toxic": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3M"),
 &"uproar": PackedStringArray("8M", "7T", "6T", "5T", "4T")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"pupitar"
 name = "Pupitar"

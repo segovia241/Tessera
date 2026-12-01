@@ -33,9 +33,6 @@ other_formes = PackedStringArray()
 changes_from = "Tornadus"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "OU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "OU"
 learnset_data = {
 "eventOnly": true
 }

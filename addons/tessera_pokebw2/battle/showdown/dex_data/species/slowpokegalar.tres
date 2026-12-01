@@ -35,7 +35,6 @@ forme = "Galar"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Slowbro-Galar", "Slowking-Galar")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acid": PackedStringArray("9L6", "8L6"),
 &"amnesia": PackedStringArray("9M", "9L27", "8M", "8L27"),
@@ -116,9 +115,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"yawn": PackedStringArray("9L9", "8L9"),
 &"zenheadbutt": PackedStringArray("9M", "9L24", "8M", "8L24")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"slowpokegalar"
 name = "Slowpoke-Galar"

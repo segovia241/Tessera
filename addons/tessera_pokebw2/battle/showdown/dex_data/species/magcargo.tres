@@ -36,9 +36,6 @@ required_items = PackedStringArray()
 prevo = "Slugma"
 evos = PackedStringArray()
 evo_level = 38
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("7T", "6T", "5T"),
 &"amnesia": PackedStringArray("9M", "9L36", "7L36", "7V", "6L32", "5L32", "4L31", "3L29"),
@@ -139,9 +136,6 @@ learnset_data = {
 "level": 38.0,
 "moves": ["refresh", "heatwave", "earthquake", "flamethrower"]
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"magcargo"

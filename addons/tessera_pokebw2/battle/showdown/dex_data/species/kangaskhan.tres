@@ -34,8 +34,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray("Kangaskhan-Mega")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
 &"aquatail": PackedStringArray("7T", "6T", "5T", "4T"),
@@ -193,14 +191,10 @@ learnset_data = {
 "pokeball": "cherishball"
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"kangaskhan"
 name = "Kangaskhan"
 num = 115
-is_nonstandard = "Past"
 extra = {
 "formeOrder": ["Kangaskhan", "Kangaskhan-Mega"]
 }

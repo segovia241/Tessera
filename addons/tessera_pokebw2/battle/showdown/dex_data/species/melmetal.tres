@@ -31,8 +31,6 @@ other_formes = PackedStringArray()
 required_items = PackedStringArray()
 can_gigantamax = "G-Max Meltdown"
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "OU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidarmor": PackedStringArray("8L32", "8V", "7L36"),
 &"bodypress": PackedStringArray("8M"),
@@ -99,14 +97,10 @@ learnset_data = {
 "pokeball": "cherishball"
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"melmetal"
 name = "Melmetal"
 num = 809
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

@@ -32,9 +32,6 @@ base_forme = "Red"
 other_formes = PackedStringArray("Minior-Meteor")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "7M"),
 &"ancientpower": PackedStringArray("9L17", "7L17"),

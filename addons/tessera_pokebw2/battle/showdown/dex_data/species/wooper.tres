@@ -34,7 +34,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray("Wooper-Paldea")
 required_items = PackedStringArray()
 evos = PackedStringArray("Quagsire")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidspray": PackedStringArray("9M", "9E", "8E", "7E", "6E", "5E"),
 &"afteryou": PackedStringArray("9E", "8E", "7T", "7E", "6T", "6E", "5T", "5E"),
@@ -134,9 +133,6 @@ learnset_data = {
 "generation": 2.0,
 "level": 4.0
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"wooper"

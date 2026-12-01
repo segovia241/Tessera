@@ -32,8 +32,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Kakuna")
-tier = "Illegal"
-nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"bugbite": PackedStringArray("7T", "7L9", "6T", "6L15", "5T", "5L15", "4T", "4L15"),
 &"electroweb": PackedStringArray("7T", "6T", "5T"),
@@ -52,14 +50,10 @@ learnset_data = {
 "level": 3.0
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"weedle"
 name = "Weedle"
 num = 13
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

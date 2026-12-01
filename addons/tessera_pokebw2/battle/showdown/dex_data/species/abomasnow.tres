@@ -34,9 +34,6 @@ required_items = PackedStringArray()
 prevo = "Snover"
 evos = PackedStringArray()
 evo_level = 40
-tier = "ZU"
-doubles_tier = "DUU"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M", "7M", "6M", "5M", "4M"),
 &"auroraveil": PackedStringArray("9L1", "8L1"),
@@ -138,9 +135,6 @@ learnset_data = {
 "generation": 4.0,
 "level": 38.0
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"abomasnow"

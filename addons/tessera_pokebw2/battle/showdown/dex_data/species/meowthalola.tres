@@ -35,7 +35,6 @@ forme = "Alola"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Persian-Alola")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M"),
 &"agility": PackedStringArray("9M"),
@@ -132,9 +131,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"waterpulse": PackedStringArray("7T"),
 &"workup": PackedStringArray("8M", "7M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"meowthalola"
 name = "Meowth-Alola"

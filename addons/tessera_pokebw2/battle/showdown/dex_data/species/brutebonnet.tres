@@ -31,9 +31,6 @@ tags = PackedStringArray("Paradox")
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "ZU"
-doubles_tier = "DUU"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L1"),
 &"astonish": PackedStringArray("9L1"),

@@ -36,8 +36,6 @@ other_formes = PackedStringArray()
 changes_from = "Zygarde"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"bind": PackedStringArray("8S5", "7S0", "7S1", "7S2"),
 &"dig": PackedStringArray("7S0", "7S2"),
@@ -110,7 +108,6 @@ id = &"zygarde10"
 name = "Zygarde-10%"
 num = 718
 gen = 7
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "S"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

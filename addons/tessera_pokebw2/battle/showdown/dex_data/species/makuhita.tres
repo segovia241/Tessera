@@ -37,7 +37,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Hariyama")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"armthrust": PackedStringArray("9L7", "7L7", "6L7", "5L7", "5D", "4L7", "3L10", "3S0"),
 &"attract": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
@@ -146,9 +145,6 @@ learnset_data = {
 "level": 18.0,
 "moves": ["refresh", "brickbreak", "armthrust", "rocktomb"]
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"makuhita"

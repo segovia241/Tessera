@@ -36,9 +36,6 @@ required_items = PackedStringArray()
 prevo = "Kirlia"
 evos = PackedStringArray()
 evo_level = 30
-tier = "RU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"alluringvoice": PackedStringArray("9M"),
 &"allyswitch": PackedStringArray("8M", "7T", "5M"),
@@ -172,9 +169,6 @@ learnset_data = {
 "pokeball": "cherishball",
 "shiny": true
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"gardevoir"

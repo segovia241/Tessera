@@ -34,8 +34,6 @@ prevo = "Spritzee"
 evos = PackedStringArray()
 evo_type = "trade"
 evo_item = "Sachet"
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("7T", "6T"),
 &"allyswitch": PackedStringArray("8M", "7T"),
@@ -116,14 +114,10 @@ learnset_data = {
 "pokeball": "cherishball"
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"aromatisse"
 name = "Aromatisse"
 num = 683
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

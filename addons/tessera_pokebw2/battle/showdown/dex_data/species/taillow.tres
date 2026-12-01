@@ -32,8 +32,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Swellow")
-tier = "Illegal"
-nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "7L21", "6M", "6L21", "5M", "5L34", "4M", "4L34", "3M", "3L34"),
 &"agility": PackedStringArray("7L29", "6L29", "5L43", "4L43", "3L43"),
@@ -112,14 +110,10 @@ learnset_data = {
 "shiny": 1.0
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"taillow"
 name = "Taillow"
 num = 276
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

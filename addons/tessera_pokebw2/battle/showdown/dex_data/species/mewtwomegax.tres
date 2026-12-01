@@ -34,13 +34,10 @@ other_formes = PackedStringArray()
 required_item = "Mewtwonite X"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "Uber"
 pending_callbacks = PackedStringArray()
 id = &"mewtwomegax"
 name = "Mewtwo-Mega-X"
 num = 150
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

@@ -33,13 +33,10 @@ other_formes = PackedStringArray()
 required_item = "Altarianite"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "RUBL"
 pending_callbacks = PackedStringArray()
 id = &"altariamega"
 name = "Altaria-Mega"
 num = 334
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

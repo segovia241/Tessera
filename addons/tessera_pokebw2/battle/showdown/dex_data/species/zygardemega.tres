@@ -34,13 +34,11 @@ other_formes = PackedStringArray()
 required_item = "Zygardite"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"zygardemega"
 name = "Zygarde-Mega"
 num = 718
 gen = 9
-is_nonstandard = "Future"
 extra = {
 "battleOnly": ["Zygarde", "Zygarde-10%"]
 }

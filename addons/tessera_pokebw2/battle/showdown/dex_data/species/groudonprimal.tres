@@ -34,13 +34,10 @@ other_formes = PackedStringArray()
 required_item = "Red Orb"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "Uber"
 pending_callbacks = PackedStringArray()
 id = &"groudonprimal"
 name = "Groudon-Primal"
 num = 383
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

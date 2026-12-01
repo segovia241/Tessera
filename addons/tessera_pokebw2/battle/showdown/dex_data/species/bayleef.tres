@@ -37,7 +37,6 @@ required_items = PackedStringArray()
 prevo = "Chikorita"
 evos = PackedStringArray("Meganium")
 evo_level = 16
-tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("4T"),
 &"aromatherapy": PackedStringArray("7L50", "6L50", "5L50", "4L50"),
@@ -114,9 +113,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("7M"),
 &"worryseed": PackedStringArray("7T", "6T", "5T", "4T")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"bayleef"
 name = "Bayleef"

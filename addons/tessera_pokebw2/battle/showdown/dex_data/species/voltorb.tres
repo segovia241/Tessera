@@ -34,7 +34,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray("Voltorb-Hisui")
 required_items = PackedStringArray()
 evos = PackedStringArray("Electrode")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M"),
 &"bide": PackedStringArray("7V"),
@@ -118,9 +117,6 @@ learnset_data = {
 "level": 19.0,
 "moves": ["refresh", "mirrorcoat", "spark", "swift"]
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"voltorb"

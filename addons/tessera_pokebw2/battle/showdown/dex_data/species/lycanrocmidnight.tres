@@ -38,9 +38,6 @@ prevo = "Rockruff"
 evos = PackedStringArray()
 evo_level = 25
 evo_condition = "at night"
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M", "7M"),
 &"bite": PackedStringArray("9L20", "8L20", "7L1"),
@@ -140,9 +137,6 @@ learnset_data = {
 "moves": ["stoneedge", "firefang", "suckerpunch", "swordsdance"],
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"lycanrocmidnight"

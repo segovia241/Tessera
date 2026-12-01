@@ -34,8 +34,6 @@ required_items = PackedStringArray()
 prevo = "Spearow"
 evos = PackedStringArray()
 evo_level = 20
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "7L15", "6M", "6L17", "5M", "5L17", "4M", "4L17", "3M"),
 &"agility": PackedStringArray("8V", "7L27", "7V", "6L29", "5L29", "4L29", "3L47"),
@@ -118,14 +116,10 @@ learnset_data = {
 "level": 7.0
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"fearow"
 name = "Fearow"
 num = 22
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

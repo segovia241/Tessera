@@ -37,9 +37,6 @@ prevo = "Porygon"
 evos = PackedStringArray("Porygon-Z")
 evo_type = "trade"
 evo_item = "Up-Grade"
-tier = "ZU"
-doubles_tier = "DUU"
-nat_dex_tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
 &"agility": PackedStringArray("9M", "9L30", "8M", "8L30", "7L12", "7V", "6L12", "5L12", "4L12", "3L9"),
@@ -149,9 +146,6 @@ learnset_data = {
 "nature": "Quiet",
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"porygon2"

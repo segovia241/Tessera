@@ -36,9 +36,6 @@ prevo = "Yungoos"
 evos = PackedStringArray()
 evo_level = 20
 evo_condition = "during the day"
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("7M"),
 &"bide": PackedStringArray("7L16"),
@@ -126,9 +123,6 @@ learnset_data = {
 "generation": 7.0,
 "level": 17.0
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"gumshoos"

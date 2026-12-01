@@ -36,12 +36,10 @@ other_formes = PackedStringArray()
 changes_from = "Corviknight"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"corviknightgmax"
 name = "Corviknight-Gmax"
 num = 823
-is_nonstandard = "Past"
 extra = {
 "placeholderFor": "Corviknight"
 }

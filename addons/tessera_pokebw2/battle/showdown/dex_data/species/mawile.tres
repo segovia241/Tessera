@@ -34,8 +34,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray("Mawile-Mega")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("8E", "7E", "6E", "5E", "4T", "4E", "3E"),
 &"assurance": PackedStringArray("8M"),
@@ -172,14 +170,10 @@ learnset_data = {
 "pokeball": "cherishball"
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"mawile"
 name = "Mawile"
 num = 303
-is_nonstandard = "Past"
 extra = {
 "formeOrder": ["Mawile", "Mawile-Mega"]
 }

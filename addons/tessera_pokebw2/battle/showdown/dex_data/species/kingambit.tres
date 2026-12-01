@@ -37,9 +37,6 @@ prevo = "Bisharp"
 evos = PackedStringArray()
 evo_type = "other"
 evo_condition = "Defeat 3 Bisharp leading Pawniard and level-up"
-tier = "OU"
-doubles_tier = "DOU"
-nat_dex_tier = "OU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M"),
 &"airslash": PackedStringArray("9M"),

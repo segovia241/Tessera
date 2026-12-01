@@ -40,9 +40,6 @@ prevo = "Petilil"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Sun Stone"
-tier = "RUBL"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L1"),
 &"acrobatics": PackedStringArray("9M"),

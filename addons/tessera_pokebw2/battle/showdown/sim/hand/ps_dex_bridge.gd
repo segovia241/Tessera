@@ -23,13 +23,17 @@ static func load_base_tables() -> Dictionary:
 	for table: String in TABLE_NAMES:
 		tables[TABLE_NAMES[table]] = PSLazyTable.new(_entry_loader(table),
 			ordered_ids(TABLE_NAMES[table], Array(BattleDex.get_all_ids(table))))
-	var species_ids: Array = ordered_ids("FormatsData", Array(BattleDex.get_all_ids("species")))
-	tables["FormatsData"] = PSLazyTable.new(_derived_loader("FormatsData", _formats_data_of), null,
-		func() -> Array: return species_ids)
+	var species_ids: Array = Array(BattleDex.get_all_ids("species"))
+	var known: Dictionary[String, bool] = {}
+	for id: Variant in species_ids:
+		known[String(id)] = true
+	tables["FormatsData"] = PSLazyTable.new(func(id: String) -> Variant:
+		if not known.has(id):
+			return null
+		return FORMATS_ENTRY.duplicate(), null, func() -> Array: return species_ids)
 	tables["Learnsets"] = PSLazyTable.new(_derived_loader("Learnsets", _learnset_of), null,
 		_derived_ids("Learnsets", _all_learnset_ids))
-	tables["PokemonGoData"] = PSLazyTable.new(_derived_loader("PokemonGoData", _pokemon_go_of), null,
-		_derived_ids("PokemonGoData", _all_pokemon_go_ids))
+	tables["PokemonGoData"] = PSLazyTable.new(_none, null, _no_ids)
 	_base_tables = tables
 	return tables.duplicate()
 
@@ -122,18 +126,26 @@ static func _derived_loader(name: String, slow: Callable) -> Callable:
 		return slow.call(id)
 
 
+## Showdown's FormatsData: Tessera keeps no tiers (`tools/pokebw2/battle/trim_species_data.gd`), but
+## the simulator's species lookup (`PSDexSpecies.getByID`) stops on a form whose base species has
+## no entry, so every species has this one. Tiers only matter to team validation and the Tier
+## Shift rule, which Tessera's battles do not use.
+const FORMATS_ENTRY: Dictionary = {"tier": "Untiered"}
+
+
+
+## Showdown's PokemonGoData: Tessera keeps none, so it is empty; only team validation reads it.
+static func _none(_id: String) -> Variant:
+	return null
+
+
+static func _no_ids() -> Array:
+	return []
+
+
 static func _species(id: String) -> BattleSpecies:
 	return BattleDex._fetch("species", id) as BattleSpecies
 
-
-static func _formats_data_of(id: String) -> Variant:
-	var species: BattleSpecies = _species(id)
-	if species == null:
-		return null
-	var data: Dictionary = BattleDexSchema.formats_data_out(species)
-	if data.is_empty():
-		return null
-	return data
 
 
 static func _learnset_of(id: String) -> Variant:
@@ -153,15 +165,6 @@ static func _learnset_of(id: String) -> Variant:
 		return (owner.orphan_learnsets[id] as Dictionary).duplicate(true)
 	return null
 
-
-static func _pokemon_go_of(id: String) -> Variant:
-	var species: BattleSpecies = _species(id)
-	if species != null and not species.pokemon_go.is_empty():
-		return species.pokemon_go.duplicate(true)
-	var owner: BattleSpecies = _prefix_owner(id)
-	if owner != null and owner.pokemon_go_cosmetic.has(id):
-		return (owner.pokemon_go_cosmetic[id] as Dictionary).duplicate(true)
-	return null
 
 
 static func _prefix_owner(id: String) -> BattleSpecies:
@@ -192,15 +195,6 @@ static func _all_learnset_ids() -> Array:
 	return out
 
 
-static func _all_pokemon_go_ids() -> Array:
-	var out: Array = []
-	for species_id: Variant in BattleDex.get_all_ids("species"):
-		var species: BattleSpecies = _species(String(species_id))
-		if not species.pokemon_go.is_empty():
-			out.append(String(species_id))
-		for form_id: Variant in species.pokemon_go_cosmetic:
-			out.append(String(form_id))
-	return out
 
 
 static func base_table(data_type: String) -> Variant:

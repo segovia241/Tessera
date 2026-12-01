@@ -32,9 +32,6 @@ required_items = PackedStringArray()
 prevo = "Vibrava"
 evos = PackedStringArray()
 evo_level = 45
-tier = "NU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M"),
 &"agility": PackedStringArray("9M"),
@@ -161,9 +158,6 @@ learnset_data = {
 "nature": "Naive",
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"flygon"

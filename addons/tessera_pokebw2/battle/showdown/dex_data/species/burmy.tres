@@ -32,8 +32,6 @@ base_forme = "Plant"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Wormadam", "Wormadam-Sandy", "Wormadam-Trash", "Mothim")
-tier = "Illegal"
-nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"bugbite": PackedStringArray("7T", "7L15", "6T", "6L15", "5T", "5L15", "5D", "4T", "4L15"),
 &"electroweb": PackedStringArray("7T", "6T", "5T"),
@@ -43,14 +41,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"stringshot": PackedStringArray("4T"),
 &"tackle": PackedStringArray("7L10", "6L10", "5L10", "4L10")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"burmy"
 name = "Burmy"
 num = 412
-is_nonstandard = "Past"
 extra = {
 "cosmeticFormes": ["Burmy-Sandy", "Burmy-Trash"],
 "formeOrder": ["Burmy", "Burmy-Sandy", "Burmy-Trash"]

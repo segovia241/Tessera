@@ -33,8 +33,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray("Absol-Mega", "Absol-Mega-Z")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
 &"airslash": PackedStringArray("8M"),
@@ -179,14 +177,10 @@ learnset_data = {
 "pokeball": "pokeball"
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"absol"
 name = "Absol"
 num = 359
-is_nonstandard = "Past"
 extra = {
 "formeOrder": ["Absol", "Absol-Mega", "Absol-Mega-Z"]
 }

@@ -41,9 +41,6 @@ prevo = "Vulpix-Alola"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Ice Stone"
-tier = "ZU"
-doubles_tier = "DOU"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "8M"),
 &"aquatail": PackedStringArray("7T"),
@@ -135,9 +132,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wonderroom": PackedStringArray("8M", "7T"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"ninetalesalola"
 name = "Ninetales-Alola"

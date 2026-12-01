@@ -34,7 +34,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray("Geodude-Alola")
 required_items = PackedStringArray()
 evos = PackedStringArray("Graveler")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("4T"),
 &"attract": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3M"),
@@ -131,9 +130,6 @@ learnset_data = {
 "generation": 2.0,
 "level": 2.0
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"geodude"

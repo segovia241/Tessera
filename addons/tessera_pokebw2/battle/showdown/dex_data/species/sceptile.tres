@@ -37,9 +37,6 @@ required_items = PackedStringArray()
 prevo = "Grovyle"
 evos = PackedStringArray()
 evo_level = 36
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("7L1", "6L1", "5L1", "4L1", "3L1"),
 &"acrobatics": PackedStringArray("9M", "8M", "7M", "6M", "5M"),
@@ -167,9 +164,6 @@ learnset_data = {
 "pokeball": "cherishball",
 "shiny": 1.0
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"sceptile"

@@ -33,12 +33,10 @@ other_formes = PackedStringArray()
 required_item = "Scovillainite"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"scovillainmega"
 name = "Scovillain-Mega"
 num = 952
-is_nonstandard = "Future"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

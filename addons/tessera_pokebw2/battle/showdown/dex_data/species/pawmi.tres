@@ -33,7 +33,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Pawmo")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "9L40"),
 &"batonpass": PackedStringArray("9M"),
@@ -93,9 +92,6 @@ learnset_data = {
 "moves": ["thundershock", "growl", "terablast", "celebrate"],
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild", "noshiny"]
 }
 pending_callbacks = PackedStringArray()
 id = &"pawmi"

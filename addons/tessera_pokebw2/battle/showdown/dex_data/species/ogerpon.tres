@@ -32,9 +32,6 @@ other_formes = PackedStringArray("Ogerpon-Wellspring", "Ogerpon-Hearthflame", "O
 required_items = PackedStringArray()
 required_tera_type = "Grass"
 evos = PackedStringArray()
-tier = "OU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"brickbreak": PackedStringArray("9M"),
 &"bulletseed": PackedStringArray("9M"),

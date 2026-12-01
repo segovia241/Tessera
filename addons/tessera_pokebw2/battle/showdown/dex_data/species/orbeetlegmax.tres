@@ -36,12 +36,10 @@ other_formes = PackedStringArray()
 changes_from = "Orbeetle"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"orbeetlegmax"
 name = "Orbeetle-Gmax"
 num = 826
-is_nonstandard = "Past"
 extra = {
 "placeholderFor": "Orbeetle"
 }

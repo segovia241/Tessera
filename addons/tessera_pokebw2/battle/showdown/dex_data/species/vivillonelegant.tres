@@ -15,9 +15,6 @@ forme = "Elegant"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-pokemon_go = {
-"encounters": ["research"]
-}
 pending_callbacks = PackedStringArray()
 id = &"vivillonelegant"
 name = "Vivillon-Elegant"

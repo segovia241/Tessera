@@ -32,7 +32,6 @@ forme = "Totem"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aquaring": PackedStringArray("7L26"),
 &"attract": PackedStringArray("7M"),
@@ -99,7 +98,6 @@ pending_callbacks = PackedStringArray()
 id = &"araquanidtotem"
 name = "Araquanid-Totem"
 num = 752
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

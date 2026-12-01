@@ -32,7 +32,6 @@ required_items = PackedStringArray()
 prevo = "Gastly"
 evos = PackedStringArray("Gengar")
 evo_level = 25
-tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidspray": PackedStringArray("9M"),
 &"allyswitch": PackedStringArray("8M", "7T"),
@@ -153,9 +152,6 @@ learnset_data = {
 "moves": ["confuseray", "suckerpunch", "shadowpunch", "payback"],
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"haunter"

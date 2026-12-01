@@ -33,9 +33,6 @@ base_forme = "Incarnate"
 other_formes = PackedStringArray("Tornadus-Therian")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "NU"
-doubles_tier = "DOU"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "8M", "7M", "6M", "5M"),
 &"aerialace": PackedStringArray("7M", "6M", "5M"),
@@ -169,9 +166,6 @@ learnset_data = {
 "source": "gen8legends"
 }],
 "eventOnly": true
-}
-pokemon_go = {
-"encounters": ["raid", "research", "specialtrade"]
 }
 pending_callbacks = PackedStringArray()
 id = &"tornadus"

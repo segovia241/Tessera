@@ -36,14 +36,10 @@ forme = "Large"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Gourgeist-Large")
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"pumpkaboolarge"
 name = "Pumpkaboo-Large"
 num = 710
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

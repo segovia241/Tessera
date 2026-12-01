@@ -29,8 +29,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Cherrim")
-tier = "Illegal"
-nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aromatherapy": PackedStringArray("8E", "7E", "6E", "5E", "4E"),
 &"attract": PackedStringArray("8M", "7M", "6M", "5M", "4M"),
@@ -91,14 +89,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"weatherball": PackedStringArray("8M", "7E", "6E", "5E", "4E"),
 &"worryseed": PackedStringArray("8L40", "7T", "7L28", "6T", "6L28", "5T", "5L28", "4T", "4L28")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"cherubi"
 name = "Cherubi"
 num = 420
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

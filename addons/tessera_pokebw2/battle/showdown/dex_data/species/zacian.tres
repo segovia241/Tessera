@@ -32,9 +32,6 @@ other_formes = PackedStringArray("Zacian-Crowned")
 required_items = PackedStringArray()
 cannot_dynamax = true
 evos = PackedStringArray()
-tier = "Uber"
-doubles_tier = "DUber"
-nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "8M"),
 &"airslash": PackedStringArray("9M", "8M"),
@@ -123,9 +120,6 @@ learnset_data = {
 "shiny": true
 }],
 "eventOnly": true
-}
-pokemon_go = {
-"encounters": ["raid", "specialtrade"]
 }
 pending_callbacks = PackedStringArray()
 id = &"zacian"

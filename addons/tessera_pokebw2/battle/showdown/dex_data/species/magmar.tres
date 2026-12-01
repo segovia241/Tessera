@@ -37,7 +37,6 @@ required_items = PackedStringArray()
 prevo = "Magby"
 evos = PackedStringArray("Magmortar")
 evo_level = 30
-tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidspray": PackedStringArray("9M"),
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
@@ -180,9 +179,6 @@ learnset_data = {
 "moves": ["smokescreen", "firespin", "confuseray", "firepunch"],
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"magmar"

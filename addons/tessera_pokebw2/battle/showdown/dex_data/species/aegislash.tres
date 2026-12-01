@@ -34,8 +34,6 @@ prevo = "Doublade"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Dusk Stone"
-tier = "Illegal"
-nat_dex_tier = "UU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("8L1", "7M", "7L1", "6M", "6L1"),
 &"afteryou": PackedStringArray("7T", "6T"),
@@ -115,7 +113,6 @@ pending_callbacks = PackedStringArray()
 id = &"aegislash"
 name = "Aegislash"
 num = 681
-is_nonstandard = "Past"
 extra = {
 "formeOrder": ["Aegislash", "Aegislash-Blade"]
 }

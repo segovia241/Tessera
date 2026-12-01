@@ -35,12 +35,10 @@ other_formes = PackedStringArray()
 changes_from = "Garbodor"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"garbodorgmax"
 name = "Garbodor-Gmax"
 num = 569
-is_nonstandard = "Past"
 extra = {
 "placeholderFor": "Garbodor"
 }

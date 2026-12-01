@@ -36,7 +36,6 @@ forme = "Hisui"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Zoroark-Hisui")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "9L32"),
 &"bittermalice": PackedStringArray("9L40"),

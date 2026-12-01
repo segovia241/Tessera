@@ -33,7 +33,6 @@ required_items = PackedStringArray()
 prevo = "Dratini"
 evos = PackedStringArray("Dragonite")
 evo_level = 30
-tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "9L20", "8M", "8L20", "8V", "7L25", "7V", "6L25", "5L25", "4L25", "3L38"),
 &"aquatail": PackedStringArray("9L33", "8L33", "7T", "7L39", "6T", "6L39", "5T", "5L39", "4T", "4L33"),
@@ -138,9 +137,6 @@ learnset_data = {
 "generation": 7.0,
 "level": 10.0
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"dragonair"

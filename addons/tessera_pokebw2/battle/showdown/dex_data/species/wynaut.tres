@@ -31,8 +31,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Wobbuffet")
-tier = "Illegal"
-nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("8M", "8L1"),
 &"charm": PackedStringArray("8M", "8L1", "7L1", "6L1", "5L1", "4L1", "3L1", "3S0"),
@@ -54,14 +52,10 @@ learnset_data = {
 "shiny": 1.0
 }]
 }
-pokemon_go = {
-"encounters": ["egg"]
-}
 pending_callbacks = PackedStringArray()
 id = &"wynaut"
 name = "Wynaut"
 num = 360
-is_nonstandard = "Past"
 extra = {
 "canHatch": true
 }

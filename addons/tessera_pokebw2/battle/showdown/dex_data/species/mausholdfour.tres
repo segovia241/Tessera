@@ -38,9 +38,6 @@ required_items = PackedStringArray()
 prevo = "Tandemaus"
 evos = PackedStringArray()
 evo_level = 25
-pokemon_go = {
-"encounters": ["research", "noshiny"]
-}
 pending_callbacks = PackedStringArray()
 id = &"mausholdfour"
 name = "Maushold-Four"

@@ -37,13 +37,10 @@ other_formes = PackedStringArray()
 required_item = "Venusaurite"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "UU"
 pending_callbacks = PackedStringArray()
 id = &"venusaurmega"
 name = "Venusaur-Mega"
 num = 3
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
 "genderRatio": PackedStringArray("M", "F")

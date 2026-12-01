@@ -30,8 +30,6 @@ tags = PackedStringArray("Mythical")
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidarmor": PackedStringArray("9S0", "8L32", "8V", "7L36"),
 &"endure": PackedStringArray("8M"),
@@ -72,14 +70,10 @@ learnset_data = {
 "shiny": true
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"meltan"
 name = "Meltan"
 num = 808
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

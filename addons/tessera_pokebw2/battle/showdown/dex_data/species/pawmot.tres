@@ -37,9 +37,6 @@ prevo = "Pawmo"
 evos = PackedStringArray()
 evo_type = "other"
 evo_condition = "walk 1000 steps in Let's Go"
-tier = "PU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "9L54"),
 &"armthrust": PackedStringArray("9L25"),
@@ -131,9 +128,6 @@ learnset_data = {
 "nature": "Jolly",
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild", "noshiny"]
 }
 pending_callbacks = PackedStringArray()
 id = &"pawmot"

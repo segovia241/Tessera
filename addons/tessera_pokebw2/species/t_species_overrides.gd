@@ -44,6 +44,8 @@ static func new_ids() -> PackedStringArray:
 	if not _listed:
 		_listed = true
 		_new_ids = PackedStringArray()
+		if not DirAccess.dir_exists_absolute(DIR):
+			return _new_ids
 		for file: String in DirAccess.get_files_at(DIR):
 			if file.get_extension() == "json" and bool(data(file.get_basename()).get("new", false)):
 				_new_ids.append(file.get_basename())

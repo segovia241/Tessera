@@ -35,7 +35,6 @@ required_items = PackedStringArray()
 prevo = "Beldum"
 evos = PackedStringArray("Metagross")
 evo_level = 20
-tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
 &"agility": PackedStringArray("9M", "9L66", "8M", "8L66", "7L41", "6L38", "5L38", "4L44", "3L56"),
@@ -139,9 +138,6 @@ learnset_data = {
 "moves": ["takedown", "confusion", "metalclaw", "refresh"],
 "pokeball": "pokeball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"metang"

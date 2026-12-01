@@ -38,12 +38,10 @@ other_formes = PackedStringArray()
 changes_from = "Charizard"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"charizardgmax"
 name = "Charizard-Gmax"
 num = 6
-is_nonstandard = "Past"
 extra = {
 "placeholderFor": "Charizard"
 }

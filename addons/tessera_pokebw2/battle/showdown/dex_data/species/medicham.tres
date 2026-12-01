@@ -34,9 +34,6 @@ required_items = PackedStringArray()
 prevo = "Meditite"
 evos = PackedStringArray()
 evo_level = 37
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acupressure": PackedStringArray("9L33", "7L33", "6L33", "5L42"),
 &"aerialace": PackedStringArray("9M"),
@@ -156,9 +153,6 @@ learnset_data = {
 "level": 34.0,
 "maxEggMoves": 1.0
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"medicham"

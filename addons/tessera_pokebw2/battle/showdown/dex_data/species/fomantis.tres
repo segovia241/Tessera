@@ -31,7 +31,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Lurantis")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aromatherapy": PackedStringArray("8E", "7E"),
 &"attract": PackedStringArray("8M", "7M"),
@@ -92,9 +91,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"worryseed": PackedStringArray("9E", "8E", "7T"),
 &"xscissor": PackedStringArray("9M", "9L30", "8M", "8L30", "7M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"fomantis"
 name = "Fomantis"

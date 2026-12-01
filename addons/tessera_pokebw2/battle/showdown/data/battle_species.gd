@@ -36,16 +36,9 @@ extends BattleEventEffect
 @export var evo_move: String = ""
 @export var evo_condition: String = ""
 
-@export_group("Formats")
-@export var tier: String = ""
-@export var doubles_tier: String = ""
-@export var nat_dex_tier: String = ""
-
 @export_group("Moves")
 @export var learnset: Dictionary[StringName, PackedStringArray] = {}
 @export var learnset_data: Dictionary = {}
-@export var pokemon_go: Dictionary = {}
-@export var pokemon_go_cosmetic: Dictionary = {}
 @export var orphan_learnsets: Dictionary = {}
 
 

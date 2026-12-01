@@ -36,9 +36,6 @@ required_item = "Cornerstone Mask"
 required_items = PackedStringArray()
 required_tera_type = "Rock"
 evos = PackedStringArray()
-tier = "UUBL"
-doubles_tier = "DUU"
-nat_dex_tier = "UUBL"
 learnset_data = {
 "eventOnly": true
 }

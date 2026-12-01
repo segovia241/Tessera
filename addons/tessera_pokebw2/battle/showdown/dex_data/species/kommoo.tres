@@ -36,9 +36,6 @@ required_items = PackedStringArray()
 prevo = "Hakamo-o"
 evos = PackedStringArray()
 evo_level = 45
-tier = "UUBL"
-doubles_tier = "(DUU)"
-nat_dex_tier = "UUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M"),
 &"aquatail": PackedStringArray("7T"),
@@ -151,9 +148,6 @@ learnset_data = {
 "generation": 7.0,
 "level": 41.0
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"kommoo"

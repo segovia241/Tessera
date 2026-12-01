@@ -30,9 +30,6 @@ base_forme = "Ice"
 other_formes = PackedStringArray("Eiscue-Noice")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "8M"),
 &"amnesia": PackedStringArray("9M", "9L30", "8M", "8L30"),

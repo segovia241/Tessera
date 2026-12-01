@@ -37,13 +37,11 @@ other_formes = PackedStringArray()
 required_item = "Clefablite"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"clefablemega"
 name = "Clefable-Mega"
 num = 36
 gen = 9
-is_nonstandard = "Future"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
 "genderRatio": PackedStringArray("M", "F")

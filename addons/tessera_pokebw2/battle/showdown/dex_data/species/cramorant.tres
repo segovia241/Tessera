@@ -30,9 +30,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray("Cramorant-Gulping", "Cramorant-Gorging")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "PU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M"),
 &"aerialace": PackedStringArray("9M", "9E", "8E"),

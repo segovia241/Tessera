@@ -36,12 +36,10 @@ other_formes = PackedStringArray()
 changes_from = "Appletun"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"appletungmax"
 name = "Appletun-Gmax"
 num = 842
-is_nonstandard = "Past"
 extra = {
 "placeholderFor": "Appletun"
 }

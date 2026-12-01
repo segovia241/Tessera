@@ -38,14 +38,10 @@ required_items = PackedStringArray()
 prevo = "Pumpkaboo-Large"
 evos = PackedStringArray()
 evo_type = "trade"
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"gourgeistlarge"
 name = "Gourgeist-Large"
 num = 711
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "1", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

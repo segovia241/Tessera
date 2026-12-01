@@ -32,12 +32,10 @@ other_formes = PackedStringArray()
 changes_from = "Gengar"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"gengargmax"
 name = "Gengar-Gmax"
 num = 94
-is_nonstandard = "Past"
 extra = {
 "placeholderFor": "Gengar"
 }

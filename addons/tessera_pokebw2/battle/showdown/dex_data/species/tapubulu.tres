@@ -33,8 +33,6 @@ tags = PackedStringArray("Sub-Legendary")
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"brickbreak": PackedStringArray("8M", "7M"),
 &"brutalswing": PackedStringArray("8M", "7M"),
@@ -137,14 +135,10 @@ learnset_data = {
 }],
 "eventOnly": true
 }
-pokemon_go = {
-"encounters": ["raid"]
-}
 pending_callbacks = PackedStringArray()
 id = &"tapubulu"
 name = "Tapu Bulu"
 num = 787
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

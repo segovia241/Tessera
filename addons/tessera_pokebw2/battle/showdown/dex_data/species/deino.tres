@@ -30,7 +30,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Zweilous")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aquatail": PackedStringArray("7T", "6T", "5T"),
 &"assurance": PackedStringArray("9L16", "8M", "8L16", "7E", "6E", "5E"),
@@ -108,9 +107,6 @@ learnset_data = {
 "pokeball": "pokeball",
 "shiny": true
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"deino"

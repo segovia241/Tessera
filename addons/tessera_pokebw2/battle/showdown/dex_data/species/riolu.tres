@@ -37,7 +37,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Lucario")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M"),
 &"agility": PackedStringArray("9M", "8M", "7E", "6E", "5E", "4E"),
@@ -147,9 +146,6 @@ learnset_data = {
 "nature": "Serious",
 "pokeball": "pokeball"
 }]
-}
-pokemon_go = {
-"encounters": ["egg"]
 }
 pending_callbacks = PackedStringArray()
 id = &"riolu"

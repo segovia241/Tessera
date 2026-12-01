@@ -33,7 +33,6 @@ forme = "Starter"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "9L24", "8V", "7L27"),
 &"bodyslam": PackedStringArray("9M"),
@@ -112,7 +111,6 @@ pending_callbacks = PackedStringArray()
 id = &"pikachustarter"
 name = "Pikachu-Starter"
 num = 25
-is_nonstandard = "LGPE"
 key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

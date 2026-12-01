@@ -35,8 +35,6 @@ changes_from = "Genesect"
 required_item = "Burn Drive"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "Uber"
 learnset_data = {
 "eventOnly": true
 }
@@ -44,7 +42,6 @@ pending_callbacks = PackedStringArray()
 id = &"genesectburn"
 name = "Genesect-Burn"
 num = 649
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

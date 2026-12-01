@@ -37,7 +37,6 @@ pending_callbacks = PackedStringArray()
 id = &"darmanitanzen"
 name = "Darmanitan-Zen"
 num = 555
-is_nonstandard = "Past"
 extra = {
 "battleOnly": "Darmanitan"
 }

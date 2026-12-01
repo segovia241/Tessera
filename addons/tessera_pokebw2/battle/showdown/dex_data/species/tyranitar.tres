@@ -34,9 +34,6 @@ required_items = PackedStringArray()
 prevo = "Pupitar"
 evos = PackedStringArray()
 evo_level = 55
-tier = "UU"
-doubles_tier = "DOU"
-nat_dex_tier = "UU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
 &"ancientpower": PackedStringArray("4T"),
@@ -227,9 +224,6 @@ learnset_data = {
 "moves": ["rockslide", "crunch", "icepunch", "lowkick"],
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"tyranitar"

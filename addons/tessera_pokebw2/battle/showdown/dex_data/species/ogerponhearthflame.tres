@@ -36,9 +36,6 @@ required_item = "Hearthflame Mask"
 required_items = PackedStringArray()
 required_tera_type = "Fire"
 evos = PackedStringArray()
-tier = "Uber"
-doubles_tier = "DOU"
-nat_dex_tier = "Uber"
 learnset_data = {
 "eventOnly": true
 }

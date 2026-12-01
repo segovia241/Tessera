@@ -34,7 +34,6 @@ required_items = PackedStringArray()
 prevo = "Oddish"
 evos = PackedStringArray("Vileplume", "Bellossom")
 evo_level = 21
-tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L1", "8L1", "8V", "7L1", "7V", "6L1", "5L1", "4L1", "3L1"),
 &"acid": PackedStringArray("9L1", "8L1", "8V", "7L1", "7V", "6L1", "5L1", "4L1", "3L24", "3S0"),
@@ -127,9 +126,6 @@ learnset_data = {
 "moves": ["sleeppowder", "acid", "moonlight", "petaldance"],
 "pokeball": "pokeball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"gloom"

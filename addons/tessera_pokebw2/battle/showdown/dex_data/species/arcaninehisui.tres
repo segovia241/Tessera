@@ -43,9 +43,6 @@ prevo = "Growlithe-Hisui"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Fire Stone"
-tier = "UU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M"),
 &"agility": PackedStringArray("9M", "9L1"),
@@ -111,9 +108,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wildcharge": PackedStringArray("9M"),
 &"willowisp": PackedStringArray("9M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"arcaninehisui"
 name = "Arcanine-Hisui"

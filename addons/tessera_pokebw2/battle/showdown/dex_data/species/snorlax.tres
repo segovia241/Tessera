@@ -40,9 +40,6 @@ can_gigantamax = "G-Max Replenish"
 prevo = "Munchlax"
 evos = PackedStringArray()
 evo_type = "levelFriendship"
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("7T", "7E", "6T", "6E", "5T", "5E"),
 &"amnesia": PackedStringArray("9M", "9L36", "8M", "8L36", "8V", "7L9", "7V", "6L9", "5L9", "5D", "4L9", "3L5"),
@@ -215,9 +212,6 @@ learnset_data = {
 "nature": "Lax",
 "pokeball": "dreamball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"snorlax"

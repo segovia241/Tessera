@@ -32,9 +32,6 @@ required_items = PackedStringArray()
 prevo = "Finizen"
 evos = PackedStringArray()
 evo_level = 38
-tier = "Uber"
-doubles_tier = "(DUU)"
-nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "9L29"),
 &"agility": PackedStringArray("9M"),

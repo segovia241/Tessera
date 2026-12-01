@@ -31,7 +31,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Armarouge", "Ceruledge")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"astonish": PackedStringArray("9L1", "9S0"),
 &"celebrate": PackedStringArray("9S0"),
@@ -71,9 +70,6 @@ learnset_data = {
 "moves": ["ember", "astonish", "terablast", "celebrate"],
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["egg", "research", "noshiny"]
 }
 pending_callbacks = PackedStringArray()
 id = &"charcadet"

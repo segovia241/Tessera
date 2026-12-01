@@ -35,12 +35,10 @@ other_formes = PackedStringArray()
 required_item = "Tatsugirinite"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"tatsugiridroopymega"
 name = "Tatsugiri-Droopy-Mega"
 num = 978
-is_nonstandard = "Future"
 extra = {
 "battleOnly": "Tatsugiri-Droopy"
 }

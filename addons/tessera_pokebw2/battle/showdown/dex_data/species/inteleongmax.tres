@@ -37,12 +37,10 @@ other_formes = PackedStringArray()
 changes_from = "Inteleon"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"inteleongmax"
 name = "Inteleon-Gmax"
 num = 818
-is_nonstandard = "Past"
 extra = {
 "placeholderFor": "Inteleon"
 }

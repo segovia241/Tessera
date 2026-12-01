@@ -30,8 +30,6 @@ tags = PackedStringArray("Sub-Legendary")
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Silvally")
-tier = "Illegal"
-nat_dex_tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("8L5", "7M", "7L20"),
 &"airslash": PackedStringArray("8M", "8L30", "7L60", "7S1"),
@@ -119,7 +117,6 @@ pending_callbacks = PackedStringArray()
 id = &"typenull"
 name = "Type: Null"
 num = 772
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

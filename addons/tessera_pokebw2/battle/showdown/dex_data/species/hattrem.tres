@@ -36,7 +36,6 @@ required_items = PackedStringArray()
 prevo = "Hatenna"
 evos = PackedStringArray("Hatterene")
 evo_level = 32
-tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aromatherapy": PackedStringArray("8L15"),
 &"aromaticmist": PackedStringArray("9L15"),
@@ -88,9 +87,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"trick": PackedStringArray("9M"),
 &"trickroom": PackedStringArray("9M")
 })
-pokemon_go = {
-"encounters": ["wild", "noshiny"]
-}
 pending_callbacks = PackedStringArray()
 id = &"hattrem"
 name = "Hattrem"

@@ -38,9 +38,6 @@ prevo = "Eevee"
 evos = PackedStringArray()
 evo_type = "levelFriendship"
 evo_condition = "at night"
-tier = "RU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"alluringvoice": PackedStringArray("9M"),
 &"assurance": PackedStringArray("9L25", "8M", "8L25", "7L25", "6L25", "5L25", "4L43"),
@@ -166,9 +163,6 @@ learnset_data = {
 "moves": ["snarl", "toxic", "protect", "moonlight"],
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"umbreon"

@@ -30,8 +30,6 @@ tags = PackedStringArray("Mythical")
 other_formes = PackedStringArray("Zeraora-Mega")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "UU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("8M", "7M"),
 &"aerialace": PackedStringArray("7M"),
@@ -145,7 +143,6 @@ pending_callbacks = PackedStringArray()
 id = &"zeraora"
 name = "Zeraora"
 num = 807
-is_nonstandard = "Past"
 extra = {
 "formeOrder": ["Zeraora", "Zeraora-Mega"]
 }

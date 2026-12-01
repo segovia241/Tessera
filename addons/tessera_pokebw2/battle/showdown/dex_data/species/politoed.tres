@@ -36,9 +36,6 @@ prevo = "Poliwhirl"
 evos = PackedStringArray()
 evo_type = "trade"
 evo_item = "King's Rock"
-tier = "RU"
-doubles_tier = "DUU"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("9M"),
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
@@ -149,9 +146,6 @@ learnset_data = {
 "nature": "Calm",
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"politoed"

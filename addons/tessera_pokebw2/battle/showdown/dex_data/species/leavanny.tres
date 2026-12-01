@@ -36,9 +36,6 @@ required_items = PackedStringArray()
 prevo = "Swadloon"
 evos = PackedStringArray()
 evo_type = "levelFriendship"
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M"),
 &"agility": PackedStringArray("9M"),
@@ -130,9 +127,6 @@ learnset_data = {
 "isHidden": true,
 "level": 20.0
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"leavanny"

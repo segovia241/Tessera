@@ -36,9 +36,6 @@ required_items = PackedStringArray()
 prevo = "Rhyhorn"
 evos = PackedStringArray("Rhyperior")
 evo_level = 42
-tier = "PU"
-doubles_tier = "NFE"
-nat_dex_tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("4T"),
 &"aquatail": PackedStringArray("7T", "6T", "5T", "4T"),
@@ -194,9 +191,6 @@ learnset_data = {
 "level": 46.0,
 "moves": ["helpinghand", "megahorn", "scaryface", "earthquake"]
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"rhydon"

@@ -38,9 +38,6 @@ can_gigantamax = "G-Max Smite"
 prevo = "Hattrem"
 evos = PackedStringArray()
 evo_level = 42
-tier = "OU"
-doubles_tier = "DOU"
-nat_dex_tier = "OU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M"),
 &"aromatherapy": PackedStringArray("8L15"),
@@ -109,9 +106,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"trickroom": PackedStringArray("9M", "8M"),
 &"wonderroom": PackedStringArray("8M")
 })
-pokemon_go = {
-"encounters": ["wild", "noshiny"]
-}
 pending_callbacks = PackedStringArray()
 id = &"hatterene"
 name = "Hatterene"

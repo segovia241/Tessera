@@ -31,8 +31,6 @@ base_forme = "A"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"hiddenpower": PackedStringArray("7M", "7L1", "7V", "6L1", "5L1", "4L1", "3L1")
 })
@@ -51,97 +49,10 @@ learnset_data = {
 "level": 32.0
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
-pokemon_go_cosmetic = {
-"unownb": {
-"encounters": ["wild"]
-},
-"unownc": {
-"encounters": ["wild"]
-},
-"unownd": {
-"encounters": ["wild"]
-},
-"unowne": {
-"encounters": ["wild"]
-},
-"unownexclamation": {
-"encounters": ["wild"]
-},
-"unownf": {
-"encounters": ["wild"]
-},
-"unowng": {
-"encounters": ["wild"]
-},
-"unownh": {
-"encounters": ["wild"]
-},
-"unowni": {
-"encounters": ["wild"]
-},
-"unownj": {
-"encounters": ["wild"]
-},
-"unownk": {
-"encounters": ["wild", "noshiny"]
-},
-"unownl": {
-"encounters": ["wild"]
-},
-"unownm": {
-"encounters": ["wild"]
-},
-"unownn": {
-"encounters": ["wild"]
-},
-"unowno": {
-"encounters": ["wild"]
-},
-"unownp": {
-"encounters": ["wild"]
-},
-"unownq": {
-"encounters": ["wild", "noshiny"]
-},
-"unownquestion": {
-"encounters": ["wild"]
-},
-"unownr": {
-"encounters": ["wild"]
-},
-"unowns": {
-"encounters": ["wild"]
-},
-"unownt": {
-"encounters": ["wild"]
-},
-"unownu": {
-"encounters": ["wild"]
-},
-"unownv": {
-"encounters": ["wild"]
-},
-"unownw": {
-"encounters": ["wild", "noshiny"]
-},
-"unownx": {
-"encounters": ["wild"]
-},
-"unowny": {
-"encounters": ["wild"]
-},
-"unownz": {
-"encounters": ["wild", "noshiny"]
-}
-}
 pending_callbacks = PackedStringArray()
 id = &"unown"
 name = "Unown"
 num = 201
-is_nonstandard = "Past"
 extra = {
 "cosmeticFormes": ["Unown-B", "Unown-C", "Unown-D", "Unown-E", "Unown-F", "Unown-G", "Unown-H", "Unown-I", "Unown-J", "Unown-K", "Unown-L", "Unown-M", "Unown-N", "Unown-O", "Unown-P", "Unown-Q", "Unown-R", "Unown-S", "Unown-T", "Unown-U", "Unown-V", "Unown-W", "Unown-X", "Unown-Y", "Unown-Z", "Unown-Exclamation", "Unown-Question"],
 "formeOrder": ["Unown", "Unown-B", "Unown-C", "Unown-D", "Unown-E", "Unown-F", "Unown-G", "Unown-H", "Unown-I", "Unown-J", "Unown-K", "Unown-L", "Unown-M", "Unown-N", "Unown-O", "Unown-P", "Unown-Q", "Unown-R", "Unown-S", "Unown-T", "Unown-U", "Unown-V", "Unown-W", "Unown-X", "Unown-Y", "Unown-Z", "Unown-Exclamation", "Unown-Question"]

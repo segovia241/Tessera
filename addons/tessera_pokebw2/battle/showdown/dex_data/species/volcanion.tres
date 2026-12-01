@@ -31,9 +31,6 @@ tags = PackedStringArray("Mythical")
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "RUBL"
-doubles_tier = "DUU"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"bodypress": PackedStringArray("9M", "8M"),
 &"bodyslam": PackedStringArray("9M", "8M", "7L46", "6L46"),

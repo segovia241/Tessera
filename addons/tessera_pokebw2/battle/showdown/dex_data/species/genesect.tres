@@ -31,8 +31,6 @@ tags = PackedStringArray("Mythical")
 other_formes = PackedStringArray("Genesect-Douse", "Genesect-Shock", "Genesect-Burn", "Genesect-Chill")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M"),
 &"allyswitch": PackedStringArray("8M", "7T"),
@@ -152,14 +150,10 @@ learnset_data = {
 }],
 "eventOnly": true
 }
-pokemon_go = {
-"encounters": ["raid", "research", "notrade"]
-}
 pending_callbacks = PackedStringArray()
 id = &"genesect"
 name = "Genesect"
 num = 649
-is_nonstandard = "Past"
 extra = {
 "formeOrder": ["Genesect", "Genesect-Douse", "Genesect-Shock", "Genesect-Burn", "Genesect-Chill"]
 }

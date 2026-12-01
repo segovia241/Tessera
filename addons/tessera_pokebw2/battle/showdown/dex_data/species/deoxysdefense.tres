@@ -33,9 +33,6 @@ other_formes = PackedStringArray()
 changes_from = "Deoxys"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "NUBL"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset_data = {
 "eventOnly": true
 }

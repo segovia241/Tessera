@@ -32,7 +32,6 @@ forme = "Cosplay"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("6L45"),
 &"attract": PackedStringArray("6M"),
@@ -104,7 +103,6 @@ id = &"pikachucosplay"
 name = "Pikachu-Cosplay"
 num = 25
 gen = 6
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

@@ -33,7 +33,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Zebstrika")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "9L33", "7L36", "6L36", "5L36"),
 &"attract": PackedStringArray("7M", "6M", "5M"),
@@ -101,9 +100,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"voltswitch": PackedStringArray("9M", "7M", "6M", "5M"),
 &"wildcharge": PackedStringArray("9M", "9L35", "7M", "7L39", "6M", "6L39", "5M", "5L39")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"blitzle"
 name = "Blitzle"

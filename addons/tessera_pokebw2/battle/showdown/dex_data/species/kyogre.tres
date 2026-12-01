@@ -30,9 +30,6 @@ tags = PackedStringArray("Restricted Legendary")
 other_formes = PackedStringArray("Kyogre-Primal")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Uber"
-doubles_tier = "DUber"
-nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("9L1", "8L1", "7L1", "6L1", "5L45", "5S3", "4T", "4L15", "4S2", "3L15"),
 &"aquaring": PackedStringArray("9L54", "9S13", "8L54", "8S11", "7L30", "6L30", "6S5", "5L30", "4L30", "4S2"),
@@ -183,9 +180,6 @@ learnset_data = {
 "moves": ["aquaring", "sheercold", "icebeam", "muddywater"]
 }],
 "eventOnly": true
-}
-pokemon_go = {
-"encounters": ["giovanni", "raid", "research", "specialtrade"]
 }
 pending_callbacks = PackedStringArray()
 id = &"kyogre"

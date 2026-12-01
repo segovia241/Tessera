@@ -43,7 +43,6 @@ const REQUIRED: Dictionary = {
 	"conditions": [],
 }
 
-const FORMATS_DATA_FIELDS: Dictionary = {"tier": "tier", "doublesTier": "doubles_tier", "natDexTier": "nat_dex_tier"}
 const BASE_FIELDS: Dictionary = {"name": "name", "num": "num", "gen": "gen", "isNonstandard": "is_nonstandard"}
 
 const SCRIPTS: Dictionary[String, String] = {
@@ -578,13 +577,3 @@ static func _secondary_out(s: BattleSecondary) -> Dictionary:
 		d[k] = _deep(s.extra[k])
 	return d
 
-
-static func formats_data_out(res: BattleSpecies) -> Dictionary:
-	var d: Dictionary = {}
-	for k: String in FORMATS_DATA_FIELDS:
-		var v: String = res.get(FORMATS_DATA_FIELDS[k])
-		if not v.is_empty():
-			d[k] = v
-	if not res.is_nonstandard.is_empty():
-		d["isNonstandard"] = res.is_nonstandard
-	return d

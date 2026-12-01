@@ -34,7 +34,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Piloswine")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("9M", "9L35", "8M", "8L35", "7L48", "7V", "6L48", "5L48", "4L49", "3L55"),
 &"ancientpower": PackedStringArray("9E", "8E", "7E", "7V", "6E", "5E", "5D", "4T", "4E", "3E", "3S0"),
@@ -122,9 +121,6 @@ learnset_data = {
 "level": 22.0,
 "moves": ["charm", "ancientpower", "mist", "mudshot"]
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"swinub"

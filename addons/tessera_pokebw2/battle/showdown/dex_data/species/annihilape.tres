@@ -37,9 +37,6 @@ prevo = "Primeape"
 evos = PackedStringArray()
 evo_type = "other"
 evo_condition = "Use Rage Fist 20 times and level-up"
-tier = "Uber"
-doubles_tier = "DUber"
-nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M"),
 &"assurance": PackedStringArray("9L26"),
@@ -120,9 +117,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"uturn": PackedStringArray("9M"),
 &"vacuumwave": PackedStringArray("9M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"annihilape"
 name = "Annihilape"

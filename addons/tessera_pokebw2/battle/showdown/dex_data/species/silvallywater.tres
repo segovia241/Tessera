@@ -34,13 +34,10 @@ changes_from = "Silvally"
 required_item = "Water Memory"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "RU"
 pending_callbacks = PackedStringArray()
 id = &"silvallywater"
 name = "Silvally-Water"
 num = 773
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

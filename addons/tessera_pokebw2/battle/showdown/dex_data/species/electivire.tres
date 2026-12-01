@@ -38,9 +38,6 @@ prevo = "Electabuzz"
 evos = PackedStringArray()
 evo_type = "trade"
 evo_item = "Electirizer"
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M", "7M", "6M", "5M", "4M"),
 &"bodyslam": PackedStringArray("9M", "8M"),
@@ -152,9 +149,6 @@ learnset_data = {
 "nature": "Serious",
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"electivire"

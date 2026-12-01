@@ -36,7 +36,6 @@ required_items = PackedStringArray()
 prevo = "Bounsweet"
 evos = PackedStringArray("Tsareena")
 evo_level = 18
-tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aromatherapy": PackedStringArray("8L46", "7L41"),
 &"aromaticmist": PackedStringArray("9L40", "8L40", "7L33"),
@@ -119,9 +118,6 @@ learnset_data = {
 "moves": ["celebrate", "sunnyday", "splash", "dazzlinggleam"],
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"steenee"

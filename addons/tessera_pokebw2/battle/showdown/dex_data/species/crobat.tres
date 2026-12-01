@@ -34,8 +34,6 @@ required_items = PackedStringArray()
 prevo = "Golbat"
 evos = PackedStringArray()
 evo_type = "levelFriendship"
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("8L1", "7L1"),
 &"acrobatics": PackedStringArray("8M", "7M", "6M", "6L33", "5M", "5L33"),
@@ -133,14 +131,10 @@ learnset_data = {
 "pokeball": "cherishball"
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"crobat"
 name = "Crobat"
 num = 169
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

@@ -34,7 +34,6 @@ base_forme = "West"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Gastrodon")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidarmor": PackedStringArray("9E", "8E", "7E", "6E"),
 &"amnesia": PackedStringArray("9M", "8M", "7E", "6E", "5E", "4E"),
@@ -112,14 +111,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"whirlpool": PackedStringArray("9M", "8M", "4M"),
 &"yawn": PackedStringArray("9E", "8E", "7E", "6E", "5E", "5D", "4E")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
-pokemon_go_cosmetic = {
-"shelloseast": {
-"encounters": ["wild"]
-}
-}
 pending_callbacks = PackedStringArray()
 id = &"shellos"
 name = "Shellos"

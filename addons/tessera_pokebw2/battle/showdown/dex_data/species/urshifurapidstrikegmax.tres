@@ -36,12 +36,10 @@ other_formes = PackedStringArray()
 changes_from = "Urshifu-Rapid-Strike"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"urshifurapidstrikegmax"
 name = "Urshifu-Rapid-Strike-Gmax"
 num = 892
-is_nonstandard = "Past"
 extra = {
 "battleOnly": "Urshifu-Rapid-Strike",
 "placeholderFor": "Urshifu-Rapid-Strike"

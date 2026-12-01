@@ -35,7 +35,6 @@ base_forme = "Spring"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Sawsbuck")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "9E", "7E", "6E", "5E"),
 &"aromatherapy": PackedStringArray("7L28", "6L28", "5L28", "5S0"),
@@ -117,20 +116,6 @@ learnset_data = {
 "level": 30.0,
 "moves": ["feintattack", "takedown", "jumpkick", "aromatherapy"]
 }]
-}
-pokemon_go = {
-"encounters": ["wild", "noshiny"]
-}
-pokemon_go_cosmetic = {
-"deerlingautumn": {
-"encounters": ["wild", "noshiny"]
-},
-"deerlingsummer": {
-"encounters": ["wild", "noshiny"]
-},
-"deerlingwinter": {
-"encounters": ["wild", "noshiny"]
-}
 }
 pending_callbacks = PackedStringArray()
 id = &"deerling"

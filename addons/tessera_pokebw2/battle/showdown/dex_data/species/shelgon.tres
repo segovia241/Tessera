@@ -33,7 +33,6 @@ required_items = PackedStringArray()
 prevo = "Bagon"
 evos = PackedStringArray("Salamence")
 evo_level = 30
-tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
 &"attract": PackedStringArray("8M", "7M", "6M", "5M", "4M", "3M"),
@@ -111,9 +110,6 @@ learnset_data = {
 "generation": 7.0,
 "level": 15.0
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"shelgon"

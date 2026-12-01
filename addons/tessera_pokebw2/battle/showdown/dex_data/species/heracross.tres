@@ -34,9 +34,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray("Heracross-Mega")
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "PU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "9L15", "8L15", "7M", "7L10", "6M", "6L10", "5M", "5L10", "4M", "4L13"),
 &"armthrust": PackedStringArray("9L1", "7L1", "6L1"),
@@ -153,9 +150,6 @@ learnset_data = {
 "nature": "Adamant",
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"heracross"

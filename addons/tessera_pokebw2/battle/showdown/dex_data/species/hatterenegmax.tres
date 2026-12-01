@@ -37,12 +37,10 @@ other_formes = PackedStringArray()
 changes_from = "Hatterene"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"hatterenegmax"
 name = "Hatterene-Gmax"
 num = 858
-is_nonstandard = "Past"
 extra = {
 "placeholderFor": "Hatterene"
 }

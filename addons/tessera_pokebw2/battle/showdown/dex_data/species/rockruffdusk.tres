@@ -31,7 +31,6 @@ forme = "Dusk"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Lycanroc-Dusk")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M", "7M"),
 &"bite": PackedStringArray("9L20", "8L20", "7L7", "7S1", "7S0"),
@@ -111,9 +110,6 @@ learnset_data = {
 "moves": ["tackle", "bite", "thunderfang", "happyhour"],
 "pokeball": "cherishball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"rockruffdusk"

@@ -35,7 +35,6 @@ required_items = PackedStringArray()
 prevo = "Nacli"
 evos = PackedStringArray("Garganacl")
 evo_level = 24
-tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"bodypress": PackedStringArray("9M"),
 &"bodyslam": PackedStringArray("9M"),

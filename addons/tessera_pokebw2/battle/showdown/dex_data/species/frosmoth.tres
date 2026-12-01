@@ -35,9 +35,6 @@ prevo = "Snom"
 evos = PackedStringArray()
 evo_type = "levelFriendship"
 evo_condition = "at night"
-tier = "ZUBL"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "8M"),
 &"airslash": PackedStringArray("9M", "8M"),

@@ -37,9 +37,6 @@ prevo = "Qwilfish-Hisui"
 evos = PackedStringArray()
 evo_type = "other"
 evo_condition = "Use Strong style Barb Barrage 20 times"
-tier = "NU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidspray": PackedStringArray("9M"),
 &"acupressure": PackedStringArray("9L52"),
@@ -106,9 +103,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"waterfall": PackedStringArray("9M"),
 &"waterpulse": PackedStringArray("9M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"overqwil"
 name = "Overqwil"

@@ -31,8 +31,6 @@ tags = PackedStringArray("Mythical")
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "UU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"batonpass": PackedStringArray("8M"),
 &"blazekick": PackedStringArray("8M"),
@@ -180,14 +178,10 @@ learnset_data = {
 }],
 "eventOnly": true
 }
-pokemon_go = {
-"encounters": ["research", "noshiny", "notrade"]
-}
 pending_callbacks = PackedStringArray()
 id = &"victini"
 name = "Victini"
 num = 494
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

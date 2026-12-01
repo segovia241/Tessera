@@ -37,9 +37,6 @@ forme = "Hisui"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Electrode-Hisui")
-tier = "NFE"
-doubles_tier = "LC"
-nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M"),
 &"bulletseed": PackedStringArray("9M", "9L9"),
@@ -89,9 +86,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wildcharge": PackedStringArray("9M"),
 &"worryseed": PackedStringArray("9E")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"voltorbhisui"
 name = "Voltorb-Hisui"

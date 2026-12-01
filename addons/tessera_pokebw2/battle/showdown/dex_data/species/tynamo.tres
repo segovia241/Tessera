@@ -29,7 +29,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Eelektrik")
-tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"charge": PackedStringArray("9M"),
 &"chargebeam": PackedStringArray("9M", "9L1", "7M", "7L1", "6M", "6L1", "5L1"),
@@ -40,9 +39,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"terablast": PackedStringArray("9M"),
 &"thunderwave": PackedStringArray("9M", "9L1", "7M", "7L1", "6M", "6L1", "5L1")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"tynamo"
 name = "Tynamo"

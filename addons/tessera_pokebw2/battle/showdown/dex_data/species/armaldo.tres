@@ -38,8 +38,6 @@ required_items = PackedStringArray()
 prevo = "Anorith"
 evos = PackedStringArray()
 evo_level = 40
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
 &"ancientpower": PackedStringArray("8L16", "7L21", "6L21", "5L31", "4T", "4L31", "3L37"),
@@ -121,14 +119,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"waterpulse": PackedStringArray("7T", "6T", "4M", "3M"),
 &"xscissor": PackedStringArray("8M", "8L48", "7M", "7L46", "6M", "6L46", "5M", "5L73", "4M", "4L73")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"armaldo"
 name = "Armaldo"
 num = 348
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),

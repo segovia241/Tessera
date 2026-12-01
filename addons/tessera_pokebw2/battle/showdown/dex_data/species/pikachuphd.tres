@@ -33,7 +33,6 @@ other_formes = PackedStringArray()
 changes_from = "Pikachu-Cosplay"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"electricterrain": PackedStringArray("6R")
 })
@@ -45,7 +44,6 @@ id = &"pikachuphd"
 name = "Pikachu-PhD"
 num = 25
 gen = 6
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

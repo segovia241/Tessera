@@ -36,8 +36,6 @@ tags = PackedStringArray()
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Cradily")
-tier = "Illegal"
-nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acid": PackedStringArray("8L4", "7L5", "6L5", "5L8", "5D", "5S0", "4L8", "3L15"),
 &"amnesia": PackedStringArray("8M", "8L28", "7L36", "6L29", "5L29", "4L29", "3L36"),
@@ -119,14 +117,10 @@ learnset_data = {
 "pokeball": "cherishball"
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"lileep"
 name = "Lileep"
 num = 345
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),

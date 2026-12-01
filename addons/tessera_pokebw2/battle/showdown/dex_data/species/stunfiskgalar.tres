@@ -32,8 +32,6 @@ forme = "Galar"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"astonish": PackedStringArray("8E"),
 &"attract": PackedStringArray("8M"),
@@ -93,14 +91,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"watergun": PackedStringArray("8L1"),
 &"yawn": PackedStringArray("8E")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"stunfiskgalar"
 name = "Stunfisk-Galar"
 num = 618
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

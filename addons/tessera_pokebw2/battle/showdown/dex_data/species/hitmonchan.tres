@@ -37,9 +37,6 @@ prevo = "Tyrogue"
 evos = PackedStringArray()
 evo_level = 20
 evo_condition = "with an Atk stat < its Def stat"
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "9L28", "8M", "8L28", "8V", "7L1", "7V", "6L6", "5L6", "4L6", "3L7"),
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
@@ -154,9 +151,6 @@ learnset_data = {
 "level": 38.0,
 "moves": ["helpinghand", "skyuppercut", "mindreader", "megapunch"]
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"hitmonchan"

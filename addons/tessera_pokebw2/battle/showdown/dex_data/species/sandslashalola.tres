@@ -37,9 +37,6 @@ prevo = "Sandshrew-Alola"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Ice Stone"
-tier = "PU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M"),
 &"agility": PackedStringArray("9M", "8M"),
@@ -136,9 +133,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("8M", "7M"),
 &"xscissor": PackedStringArray("9M", "8M", "8V", "7M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"sandslashalola"
 name = "Sandslash-Alola"

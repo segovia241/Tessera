@@ -37,9 +37,6 @@ changes_from = "Palkia"
 required_item = "Lustrous Globe"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Uber"
-doubles_tier = "DUber"
-nat_dex_tier = "Uber"
 learnset_data = {
 "eventOnly": true
 }

@@ -37,9 +37,6 @@ required_items = PackedStringArray()
 prevo = "Deerling"
 evos = PackedStringArray()
 evo_level = 34
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M"),
 &"aromatherapy": PackedStringArray("7L28", "6L28", "5L28"),
@@ -127,20 +124,6 @@ learnset_data = {
 "generation": 6.0,
 "level": 30.0
 }]
-}
-pokemon_go = {
-"encounters": ["wild", "noshiny"]
-}
-pokemon_go_cosmetic = {
-"sawsbuckautumn": {
-"encounters": ["wild", "noshiny"]
-},
-"sawsbucksummer": {
-"encounters": ["wild", "noshiny"]
-},
-"sawsbuckwinter": {
-"encounters": ["wild", "noshiny"]
-}
 }
 pending_callbacks = PackedStringArray()
 id = &"sawsbuck"

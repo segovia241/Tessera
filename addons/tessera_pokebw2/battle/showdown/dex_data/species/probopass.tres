@@ -37,9 +37,6 @@ prevo = "Nosepass"
 evos = PackedStringArray()
 evo_type = "levelExtra"
 evo_condition = "near a special magnetic field"
-tier = "ZU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("7T"),
 &"ancientpower": PackedStringArray("4T"),
@@ -129,9 +126,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wideguard": PackedStringArray("9L1", "7L1", "6L1"),
 &"zapcannon": PackedStringArray("9L43", "7L43", "6L43", "5L50", "4L61")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"probopass"
 name = "Probopass"

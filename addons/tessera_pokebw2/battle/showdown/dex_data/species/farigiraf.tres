@@ -37,9 +37,6 @@ prevo = "Girafarig"
 evos = PackedStringArray()
 evo_type = "levelMove"
 evo_move = "Twin Beam"
-tier = "ZU"
-doubles_tier = "DOU"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "9L23"),
 &"amnesia": PackedStringArray("9M"),

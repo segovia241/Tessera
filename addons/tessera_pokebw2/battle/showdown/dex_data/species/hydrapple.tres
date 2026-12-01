@@ -37,9 +37,6 @@ prevo = "Dipplin"
 evos = PackedStringArray()
 evo_type = "levelMove"
 evo_move = "Dragon Cheer"
-tier = "UU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "UU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"astonish": PackedStringArray("9L1"),
 &"bodypress": PackedStringArray("9M"),

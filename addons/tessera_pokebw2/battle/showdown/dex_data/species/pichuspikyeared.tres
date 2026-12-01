@@ -31,7 +31,6 @@ forme = "Spiky-eared"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("4M"),
 &"captivate": PackedStringArray("4M"),
@@ -93,7 +92,6 @@ id = &"pichuspikyeared"
 name = "Pichu-Spiky-eared"
 num = 172
 gen = 4
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

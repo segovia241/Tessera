@@ -33,13 +33,10 @@ other_formes = PackedStringArray()
 required_item = "Medichamite"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
-nat_dex_tier = "UUBL"
 pending_callbacks = PackedStringArray()
 id = &"medichammega"
 name = "Medicham-Mega"
 num = 308
-is_nonstandard = "Past"
 key_order = {
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }

@@ -34,9 +34,6 @@ other_formes = PackedStringArray()
 changes_from = "Rotom"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "PU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"leafstorm": PackedStringArray("9R", "8R", "7R", "6R", "5R", "4R")
 })

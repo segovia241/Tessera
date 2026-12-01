@@ -32,8 +32,6 @@ required_items = PackedStringArray()
 prevo = "Cherubi"
 evos = PackedStringArray()
 evo_level = 25
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M", "7M", "6M", "5M", "4M"),
 &"bulletseed": PackedStringArray("8M", "4M"),
@@ -96,7 +94,6 @@ pending_callbacks = PackedStringArray()
 id = &"cherrim"
 name = "Cherrim"
 num = 421
-is_nonstandard = "Past"
 extra = {
 "formeOrder": ["Cherrim", "Cherrim-Sunshine"]
 }

@@ -34,9 +34,6 @@ other_formes = PackedStringArray()
 changes_from = "Calyrex"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Uber"
-doubles_tier = "DUber"
-nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "8M"),
 &"allyswitch": PackedStringArray("8M"),

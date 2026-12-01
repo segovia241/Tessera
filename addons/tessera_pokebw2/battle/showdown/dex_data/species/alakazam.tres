@@ -39,8 +39,6 @@ required_items = PackedStringArray()
 prevo = "Kadabra"
 evos = PackedStringArray()
 evo_type = "trade"
-tier = "Illegal"
-nat_dex_tier = "RUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("8M", "8L15", "7T", "7L36", "6L24", "5M", "5L24"),
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
@@ -161,14 +159,10 @@ learnset_data = {
 "pokeball": "pokeball"
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"alakazam"
 name = "Alakazam"
 num = 65
-is_nonstandard = "Past"
 extra = {
 "formeOrder": ["Alakazam", "Alakazam-Mega"]
 }

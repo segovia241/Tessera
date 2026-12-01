@@ -35,8 +35,6 @@ can_gigantamax = "G-Max Befuddle"
 prevo = "Metapod"
 evos = PackedStringArray()
 evo_level = 10
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("8M", "7M", "6M", "5M"),
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M", "3S0"),
@@ -143,14 +141,10 @@ learnset_data = {
 "moves": ["morningsun", "psychic", "sleeppowder", "aerialace"]
 }]
 }
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"butterfree"
 name = "Butterfree"
 num = 12
-is_nonstandard = "Past"
 key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

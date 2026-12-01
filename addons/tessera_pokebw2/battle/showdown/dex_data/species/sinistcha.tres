@@ -37,9 +37,6 @@ prevo = "Poltchageist"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Unremarkable Teacup"
-tier = "UU"
-doubles_tier = "DOU"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L6"),
 &"astonish": PackedStringArray("9L1"),

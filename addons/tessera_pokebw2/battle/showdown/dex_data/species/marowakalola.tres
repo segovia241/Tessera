@@ -39,8 +39,6 @@ prevo = "Cubone"
 evos = PackedStringArray()
 evo_level = 28
 evo_condition = "at night"
-tier = "Illegal"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M"),
 &"allyswitch": PackedStringArray("8M", "7T"),
@@ -140,14 +138,10 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"uproar": PackedStringArray("8M", "7T"),
 &"willowisp": PackedStringArray("8M", "8L36", "8V", "7M", "7L23")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"marowakalola"
 name = "Marowak-Alola"
 num = 105
-is_nonstandard = "Past"
 extra = {
 "evoRegion": "Alola"
 }

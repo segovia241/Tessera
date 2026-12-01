@@ -33,9 +33,6 @@ can_gigantamax = "G-Max Terror"
 prevo = "Haunter"
 evos = PackedStringArray()
 evo_type = "trade"
-tier = "RU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidspray": PackedStringArray("9M"),
 &"allyswitch": PackedStringArray("8M", "7T"),
@@ -229,9 +226,6 @@ learnset_data = {
 "nature": "Naughty",
 "pokeball": "pokeball"
 }]
-}
-pokemon_go = {
-"encounters": ["wild"]
 }
 pending_callbacks = PackedStringArray()
 id = &"gengar"

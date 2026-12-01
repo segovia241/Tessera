@@ -35,13 +35,11 @@ other_formes = PackedStringArray()
 required_item = "Heatranite"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"heatranmega"
 name = "Heatran-Mega"
 num = 485
 gen = 9
-is_nonstandard = "Future"
 key_order = {
 "abilities": PackedStringArray("0", "H"),
 "baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")

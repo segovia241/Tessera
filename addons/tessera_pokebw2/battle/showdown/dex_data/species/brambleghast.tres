@@ -35,9 +35,6 @@ prevo = "Bramblin"
 evos = PackedStringArray()
 evo_type = "other"
 evo_condition = "Walk 1000 steps in Let's Go"
-tier = "NU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L5"),
 &"astonish": PackedStringArray("9L1"),

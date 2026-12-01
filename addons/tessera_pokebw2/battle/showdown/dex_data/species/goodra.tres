@@ -36,9 +36,6 @@ prevo = "Sliggoo"
 evos = PackedStringArray()
 evo_level = 50
 evo_condition = "during rain"
-tier = "NU"
-doubles_tier = "(DUU)"
-nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L1", "8L1", "7L1", "6L5"),
 &"acidspray": PackedStringArray("9M", "9L1", "8L1"),
@@ -127,9 +124,6 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"waterpulse": PackedStringArray("9M", "9L25", "8L25", "7T", "6T"),
 &"weatherball": PackedStringArray("9M", "8M")
 })
-pokemon_go = {
-"encounters": ["wild"]
-}
 pending_callbacks = PackedStringArray()
 id = &"goodra"
 name = "Goodra"
