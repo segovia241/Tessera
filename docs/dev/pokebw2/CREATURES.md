@@ -55,12 +55,21 @@ Species (`TCreaturesPanel`) and the species graphics (moved there from Data).
   how it evolved in Tessera (Pikachu from Pichu again), removing one Tessera had leaves it
   evolving from nothing.
 - Restore original removes every field the module edits (`TSpeciesFiles.FIELDS`).
+- New species: a name (not one Tessera or the project has), a number (the next free one after
+  every species) and, if wanted, a species to start from (all its data but how it evolves; else
+  `TSpeciesFiles.NEW_SPECIES`: Normal, 50 in every stat, Tackle and Growl). Its file holds every
+  field with `"new": true`. It is listed after Tessera's species, marked as the project's own, with
+  its number editable and Delete species in place of Restore original (deleting it also takes it
+  out of the evolutions of the species it evolved from). `TSpeciesArt.species_index` lists the
+  project's own species, so every species picker of the editor (wild Pokémon, trainers, evolution)
+  offers them. In a battle a species without graphics shows the game's placeholder until its
+  graphics are set in Species graphics.
 - Every change is written at once to the opened project's `data/species/<id>.json` by
   `TSpeciesFiles`, which keeps only the changed fields; Restore original removes the battle fields
   and the file when nothing is left. Tessera's own data (the addon's `.tres` and tables) is only
   read, to show and compare; the editor never writes it.
 
-Not yet: new species, and the graphics, Pokédex and map pages inside the sheet.
+Not yet: the graphics, Pokédex and map pages inside the sheet; renaming a species of the project.
 
 Tested by `tests/app/test_creatures_panel.gd` (written only in the project, only what changed,
 Tessera's species unchanged, Restore original) and `tests/pokebw2/test_species_overrides.gd`: a changed Pikachu and a new species, in the Dex,

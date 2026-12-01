@@ -548,8 +548,18 @@ static func load_audio(file: String) -> AudioStream:
 ## adds to its dex show up here, in the editor's list and in the bulk import folders. Only the
 ## `[resource]` fields each needs are read (half a second for 1500 files), and the result is kept in
 ## memory and in `INDEX_CACHE` until species are added or removed (the folder's file count and
-## modification time).
+## modification time). The project's own species (`TSpeciesFiles.new_species`, made in the Creatures
+## module) follow, by number.
 static func species_index(p_project_dir: String = "") -> Array:
+	var tessera: Array = _tessera_index(p_project_dir)
+	if p_project_dir.is_empty():
+		return tessera
+	var own: Array = TSpeciesFiles.new_species(p_project_dir)
+	return tessera if own.is_empty() else tessera + own
+
+
+## Tessera's species (or a project's own copy of the Dex): the index `species_index` lists first.
+static func _tessera_index(p_project_dir: String) -> Array:
 	var dir: String = ""
 	if not p_project_dir.is_empty():
 		dir = p_project_dir.path_join(PROJECT_DEX)

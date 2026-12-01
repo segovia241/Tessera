@@ -701,3 +701,14 @@ APP_CREATURES_EVO_OTHER,Other,Otro
 APP_CREATURES_EVO_ANY_TIME,Any time,A cualquier hora
 APP_CREATURES_EVO_DAY,By day,De día
 APP_CREATURES_EVO_NIGHT,At night,De noche
+APP_CREATURES_NEW,New species,Nueva especie
+APP_CREATURES_NEW_NAME,Name,Nombre
+APP_CREATURES_NUMBER,Number,Número
+APP_CREATURES_NEW_FROM,Start from,Partir de
+APP_CREATURES_NEW_FROM_NONE,Empty,Vacía
+APP_CREATURES_NEW_NAME_EMPTY,Write a name.,Escribe un nombre.
+APP_CREATURES_NEW_NAME_TAKEN,A species already has that name.,Ya hay una especie con ese nombre.
+APP_CREATURES_OWN,Species of this project,Especie de este proyecto
+APP_CREATURES_OWN_MARK,(own),(propia)
+APP_CREATURES_DELETE,Delete species,Borrar especie
+APP_CREATURES_DELETE_ASK,{species} will be deleted from this project. Trainers and wild Pokémon that use it will have to be changed.,{species} se borrará de este proyecto. Los entrenadores y Pokémon salvajes que la usen tendrán que cambiarse.

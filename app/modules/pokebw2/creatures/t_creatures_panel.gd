@@ -92,6 +92,7 @@ func show_species(name_shown: String) -> void:
 	for i: int in _listed.size():
 		if _listed[i] == name_shown:
 			list.select(i)
+			list.ensure_current_is_visible.call_deferred()
 	_build_sheet()
 
 
@@ -116,7 +117,12 @@ func _list_card() -> Control:
 	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_S)
 	var head: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
 	head.add_child(_mark(&"pokeball"))
-	head.add_child(TUi.label("APP_CREATURES_TAB", TTokens.CARD_TITLE))
+	var title: Label = TUi.label("APP_CREATURES_TAB", TTokens.CARD_TITLE)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(title)
+	var add: Button = TUi.button("APP_CREATURES_NEW", TTokens.SECONDARY_BUTTON, &"plus")
+	add.pressed.connect(ask_new_species)
+	head.add_child(add)
 	box.add_child(head)
 	search = LineEdit.new()
 	search.placeholder_text = "APP_CREATURES_SEARCH"
@@ -139,7 +145,7 @@ func _build_sheet() -> void:
 	for child: Node in _sheet.get_children():
 		_sheet.remove_child(child)
 		child.queue_free()
-	if species_name.is_empty() or TSpeciesFiles.original(species_name) == null:
+	if species_name.is_empty() or (TSpeciesFiles.original(species_name) == null and not TSpeciesFiles.is_new(project_dir, species_name)):
 		var empty: TEmptyState = TEmptyState.new()
 		empty.icon_name = &"pokeball"
 		empty.title = "APP_CREATURES_EMPTY_TITLE"
@@ -195,19 +201,111 @@ func _header() -> Control:
 	row.add_child(picture)
 	var text: VBoxContainer = TUi.vbox(TTokens.SPACE_XS)
 	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var species: BattleSpecies = TSpeciesFiles.original(species_name)
-	var title: Label = TUi.label("#%03d  %s" % [species.num, species_name], TTokens.TITLE)
+	var own: bool = TSpeciesFiles.is_new(project_dir, species_name)
+	var title: Label = TUi.label("#%03d  %s" % [number_of(species_name), species_name], TTokens.TITLE)
 	title.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	text.add_child(title)
 	var changes: Dictionary = TSpeciesFiles.read(project_dir, species_name)
-	var status: Label = TUi.label("APP_CREATURES_CHANGED" if not changes.is_empty() else "APP_CREATURES_ORIGINAL", TTokens.CAPTION)
-	text.add_child(status)
+	var status_key: String = "APP_CREATURES_OWN" if own else ("APP_CREATURES_CHANGED" if not changes.is_empty() else "APP_CREATURES_ORIGINAL")
+	text.add_child(TUi.label(status_key, TTokens.CAPTION))
 	row.add_child(text)
-	var restore: Button = TUi.button("APP_CREATURES_RESTORE", TTokens.SECONDARY_BUTTON, &"reset")
-	restore.disabled = changes.is_empty()
-	restore.pressed.connect(ask_restore)
-	row.add_child(restore)
+	if own:
+		row.add_child(TUi.label("APP_CREATURES_NUMBER", TTokens.FIELD_LABEL))
+		var number: SpinBox = _spin(1, 9999, 1, float(number_of(species_name)), func(v: float) -> void:
+			set_field("num", int(v))
+			title.text = "#%03d  %s" % [int(v), species_name])
+		number.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(number)
+		var delete: Button = TUi.button("APP_CREATURES_DELETE", TTokens.SECONDARY_BUTTON, &"trash")
+		delete.pressed.connect(ask_delete_species)
+		row.add_child(delete)
+	else:
+		var restore: Button = TUi.button("APP_CREATURES_RESTORE", TTokens.SECONDARY_BUTTON, &"reset")
+		restore.disabled = changes.is_empty()
+		restore.pressed.connect(ask_restore)
+		row.add_child(restore)
 	return _card(row, TTokens.SPACE_M)
+
+
+## A species' Pokédex number (the project's for one of its own).
+func number_of(name_shown: String) -> int:
+	if TSpeciesFiles.is_new(project_dir, name_shown):
+		return int(TSpeciesFiles.value(project_dir, name_shown, "num"))
+	var species: BattleSpecies = TSpeciesFiles.original(name_shown)
+	return species.num if species != null else 0
+
+
+## Makes a species of the project's own (`TSpeciesFiles.create`), lists and shows it; returns its
+## name, or "" when the name cannot be used.
+func new_species(new_name: String, num: int, copy_of: String = "") -> String:
+	var made: String = TSpeciesFiles.create(project_dir, new_name, num, copy_of)
+	if made.is_empty():
+		return ""
+	_index = TSpeciesArt.species_index(project_dir)
+	search.text = ""
+	refresh_list()
+	show_species(made)
+	return made
+
+
+## Deletes the shown species of the project's own.
+func delete_species() -> void:
+	if not TSpeciesFiles.is_new(project_dir, species_name):
+		return
+	TSpeciesFiles.delete(project_dir, species_name)
+	changed.emit(species_name)
+	_index = TSpeciesArt.species_index(project_dir)
+	refresh_list()
+	show_species(_listed[0] if not _listed.is_empty() else "")
+
+
+## The New species dialog: its name, its Pokédex number (the next free one) and, if wanted, a
+## species whose data it starts from.
+func ask_new_species() -> TDialog:
+	var dialog: TDialog = TDialog.new()
+	dialog.title = "APP_CREATURES_NEW"
+	var grid: GridContainer = GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", TTokens.SPACE_M)
+	grid.add_theme_constant_override("v_separation", TTokens.SPACE_S)
+	var field: LineEdit = LineEdit.new()
+	field.placeholder_text = "APP_CREATURES_NEW_NAME"
+	field.custom_minimum_size = Vector2(260, 0)
+	grid.add_child(TUi.label("APP_CREATURES_NEW_NAME", TTokens.FIELD_LABEL))
+	grid.add_child(field)
+	var number: SpinBox = _spin(1, 9999, 1, float(TSpeciesFiles.next_number(project_dir)), func(_v: float) -> void: pass)
+	grid.add_child(TUi.label("APP_CREATURES_NUMBER", TTokens.FIELD_LABEL))
+	grid.add_child(number)
+	var base: Array[String] = [""]
+	var base_button: Button = _picker_button("", "APP_CREATURES_NEW_FROM_NONE")
+	base_button.pressed.connect(func() -> void:
+		_open_picker(base_button, PackedStringArray(), func(chosen: String) -> void:
+			base[0] = chosen
+			base_button.text = chosen if not chosen.is_empty() else tr("APP_CREATURES_NEW_FROM_NONE"), func(shown: String) -> Texture2D: return TSpeciesArt.menu_icon(project_dir, shown, ICON)))
+	grid.add_child(TUi.label("APP_CREATURES_NEW_FROM", TTokens.FIELD_LABEL))
+	grid.add_child(base_button)
+	dialog.content.add_child(grid)
+	var problem: Label = TUi.label("", TTokens.CAPTION)
+	problem.modulate = Color(1.0, 0.55, 0.55)
+	dialog.content.add_child(problem)
+	dialog.add_action("UI_CANCEL", TTokens.SECONDARY_BUTTON, true)
+	dialog.add_action("APP_EDITOR_CREATE", TTokens.PRIMARY_BUTTON).pressed.connect(func() -> void:
+		var wanted: String = field.text.strip_edges()
+		var why: String = TSpeciesFiles.name_problem(project_dir, wanted)
+		problem.text = why
+		if not why.is_empty():
+			return
+		new_species(wanted, int(number.value), base[0])
+		dialog.close())
+	dialog.open(self)
+	field.grab_focus.call_deferred()
+	return dialog
+
+
+func ask_delete_species() -> TConfirmDialog:
+	var d: TConfirmDialog = TConfirmDialog.ask(self, tr("APP_CREATURES_DELETE"), tr("APP_CREATURES_DELETE_ASK").format({"species": species_name}), tr("APP_CREATURES_DELETE"), true)
+	d.confirmed.connect(delete_species)
+	return d
 
 
 func ask_restore() -> TConfirmDialog:
@@ -280,7 +378,7 @@ func _stats_card() -> Control:
 	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_S)
 	box.add_child(_title(&"chart", "APP_CREATURES_STATS"))
 	var stats: Dictionary = TSpeciesFiles.value(project_dir, species_name, "base_stats") as Dictionary
-	var original: Dictionary = TSpeciesFiles.original_value(species_name, "base_stats") as Dictionary
+	var original: Dictionary = stats if TSpeciesFiles.is_new(project_dir, species_name) else TSpeciesFiles.original_value(species_name, "base_stats") as Dictionary
 	var grid: GridContainer = GridContainer.new()
 	grid.columns = 4
 	grid.add_theme_constant_override("h_separation", TTokens.SPACE_M)
@@ -757,15 +855,15 @@ static func ability_id_of(shown: String) -> String:
 
 
 func _item_text(name_shown: String, num: int) -> String:
-	var changed_mark: String = "  •" if not TSpeciesFiles.read(project_dir, name_shown).is_empty() else ""
+	var data: Dictionary = TSpeciesFiles.read(project_dir, name_shown)
+	var changed_mark: String = ("  " + tr("APP_CREATURES_OWN_MARK")) if bool(data.get("new", false)) else ("  •" if not data.is_empty() else "")
 	return "#%03d  %s%s" % [num, name_shown, changed_mark]
 
 
 func _mark_listed(name_shown: String) -> void:
 	var at: int = _listed.find(name_shown)
-	var species: BattleSpecies = TSpeciesFiles.original(name_shown)
-	if at >= 0 and at < list.item_count and species != null:
-		list.set_item_text(at, _item_text(name_shown, species.num))
+	if at >= 0 and at < list.item_count:
+		list.set_item_text(at, _item_text(name_shown, number_of(name_shown)))
 
 
 func _icon(name_shown: String) -> Texture2D:

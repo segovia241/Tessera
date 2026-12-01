@@ -38,6 +38,7 @@ func run() -> void:
 	check(not FileAccess.file_exists(file), "Restore original removes the project's file")
 	check_eq(TSpeciesFiles.value(project, "Pikachu", "catch_rate"), 190, "and the values are Tessera's again")
 	_test_moves_and_evolution(project, panel)
+	_test_new_species(project, panel)
 	for i: int in 3:
 		await process_frame
 	panel.queue_free()
@@ -86,3 +87,36 @@ func _test_moves_and_evolution(project: String, panel: TCreaturesPanel) -> void:
 	panel.restore_original()
 	check(not FileAccess.file_exists(TSpeciesFiles.file(project, "Bulbasaur")) and not FileAccess.file_exists(TSpeciesFiles.file(project, "Pikachu"))
 		and not FileAccess.file_exists(TSpeciesFiles.file(project, "Ivysaur")), "Restore original removes moves and evolutions too")
+
+
+func _test_new_species(project: String, panel: TCreaturesPanel) -> void:
+	var next: int = TSpeciesFiles.next_number(project)
+	check(next > 1000, "the next free number is after Tessera's (%d)" % next)
+	check_eq(TSpeciesFiles.name_problem(project, "Pikachu"), "APP_CREATURES_NEW_NAME_TAKEN", "a name Tessera has is refused")
+	check_eq(panel.new_species("  ", next), "", "an empty name is refused")
+	var made: String = panel.new_species("Voltmouse", next, "Pikachu")
+	check(made == "Voltmouse" and panel.species_name == "Voltmouse" and TSpeciesFiles.is_new(project, "Voltmouse"), "a new species made and shown")
+	var data: Dictionary = TSpeciesFiles.read(project, "Voltmouse")
+	check(data["types"] == ["Electric"] and int((data["base_stats"] as Dictionary)["spe"]) == 90 and int(data["num"]) == next
+		and not ((data["learnset"] as Dictionary)["levelup"] as Array).is_empty(), "with Pikachu's data, its name and number")
+	check(data["evos"] == [] and str(data["prevo"]).is_empty(), "but not how Pikachu evolves")
+	check(panel.list.get_item_text(panel.list.item_count - 1).contains("Voltmouse"), "listed after Tessera's species")
+	var in_pickers: bool = false
+	for entry: Variant in TSpeciesArt.species_index(project):
+		in_pickers = in_pickers or (entry as Dictionary)["name"] == "Voltmouse"
+	check(in_pickers, "in the species index the editor's pickers use")
+	check_eq(panel.new_species("Voltmouse", next + 1), "", "a name the project has is refused")
+	var empty: String = panel.new_species("Blankling", next + 1)
+	check(TSpeciesFiles.value(project, empty, "types") == ["Normal"] and int((TSpeciesFiles.value(project, empty, "base_stats") as Dictionary)["hp"]) == 50,
+		"one made from nothing: Normal, 50 in every stat")
+	panel.set_field("base_stats", {"hp": 99, "atk": 50, "def": 50, "spa": 50, "spd": 50, "spe": 50})
+	panel.show_page(TCreaturesPanel.PAGE_EVOLUTION)
+	panel.add_evolution("Voltmouse")
+	check(TSpeciesFiles.value(project, "Voltmouse", "prevo") == "Blankling", "one new species evolves into another")
+	panel.show_species("Voltmouse")
+	panel.delete_species()
+	check(not FileAccess.file_exists(TSpeciesFiles.file(project, "Voltmouse")) and TSpeciesFiles.value(project, "Blankling", "evos") == [],
+		"a species of the project deleted, and taken out of the evolutions")
+	check(panel.number_of("Blankling") == next + 1 and int((TSpeciesFiles.value(project, "Blankling", "base_stats") as Dictionary)["hp"]) == 99, "the other kept")
+	panel.show_species("Blankling")
+	panel.delete_species()
