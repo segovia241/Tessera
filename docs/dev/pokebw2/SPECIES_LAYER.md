@@ -111,7 +111,11 @@ The layer is worked out against Showdown's own species, so a new Showdown releas
 2. `extract_showdown_layer.gd` (the layer now holds whatever new key Showdown's species have);
 3. `build_species_from_pokeapi.gd` into a folder (compare its report);
 4. `install_species.gd` from that folder;
-5. the 522 recorded battles (`TESSERA_BATTLE_FULL=1`) and the battle tests.
+5. the 522 recorded battles (`TESSERA_BATTLE_FULL=1`), the battle tests and the species tests:
+   `test_battle_forms` (the forms the recorded battles never play), `test_species_index` (every
+   species served by the index), `test_species_builder` (no network), `test_species_snapshot` (the
+   battle data of all 1467 entries against `tests/fixtures/species_battle_snapshot.json`; when a
+   change is meant, written again with `TESSERA_SNAPSHOT_UPDATE=1` and reviewed in git).
 
 `extract_showdown_layer.gd` refuses to run while `species_source.json` is there: on PokéAPI's
 species it would find no difference and empty the layer.
