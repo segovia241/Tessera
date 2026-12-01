@@ -46,6 +46,7 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"bulletseed": PackedStringArray("9L37", "9M"),
 &"drillpeck": PackedStringArray("9L32"),
 &"dualwingbeat": PackedStringArray("9M"),
+&"echoedvoice": PackedStringArray("9L1"),
 &"endeavor": PackedStringArray("9M"),
 &"endure": PackedStringArray("9M"),
 &"facade": PackedStringArray("9M"),

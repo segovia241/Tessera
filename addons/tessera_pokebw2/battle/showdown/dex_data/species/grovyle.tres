@@ -53,11 +53,12 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"drainpunch": PackedStringArray("9M"),
 &"endeavor": PackedStringArray("9L50", "9M"),
 &"endure": PackedStringArray("9M"),
-&"energyball": PackedStringArray("9M"),
+&"energyball": PackedStringArray("9M", "9L1"),
 &"facade": PackedStringArray("9M"),
-&"falseswipe": PackedStringArray("9M"),
+&"falseswipe": PackedStringArray("9M", "9L1"),
 &"fling": PackedStringArray("9M"),
 &"focuspunch": PackedStringArray("9M"),
+&"furycutter": PackedStringArray("9L1"),
 &"gigadrain": PackedStringArray("9L25", "9M"),
 &"grassknot": PackedStringArray("9M"),
 &"grasspledge": PackedStringArray("9M"),
@@ -95,7 +96,7 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"trailblaze": PackedStringArray("9M"),
 &"upperhand": PackedStringArray("9M"),
 &"vacuumwave": PackedStringArray("9M"),
-&"xscissor": PackedStringArray("9M")
+&"xscissor": PackedStringArray("9M", "9L1")
 })
 pending_callbacks = PackedStringArray()
 id = &"grovyle"

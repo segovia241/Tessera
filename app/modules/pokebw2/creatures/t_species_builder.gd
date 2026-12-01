@@ -19,8 +19,10 @@ extends RefCounted
 ## The base gets `otherFormes` (every form but Gigantamax and cosmetic ones), `formeOrder` and
 ## `baseForme`; a species of 1 base HP gets `maxHP` 1 (Shedinja); the tags PokéAPI gives (Mythical,
 ## Sub-Legendary for a legendary, Paradox from its genus). Then `TShowdownLayer.apply` lays the
-## layer's overrides over each entry, the layer's own forms of the species are added whole, and a
-## cosmetic form its base does not list is left out.
+## layer's overrides over each entry (and its `learnsetExtra`, Showdown's moves of the same
+## generation PokéAPI lacks, into the learnset; a `learnset` of `null` leaves a form learning its
+## species' moves, as Showdown has it for a Mega or Gigantamax), the layer's own forms of the species
+## are added whole, and a cosmetic form its base does not list is left out.
 
 const STATS: Dictionary[String, String] = {"hp": "hp", "attack": "atk", "defense": "def", "special-attack": "spa",
 	"special-defense": "spd", "speed": "spe"}
@@ -138,7 +140,19 @@ func build(number: int) -> Dictionary:
 			entries[id] = own.duplicate(true)
 	var out: Dictionary = {}
 	for id: String in entries:
-		out[id] = TShowdownLayer.apply(id, entries[id] as Dictionary)
+		var entry: Dictionary = TShowdownLayer.apply(id, entries[id] as Dictionary)
+		var extra: Dictionary = entry.get("learnsetExtra", {}) as Dictionary
+		entry.erase("learnsetExtra")
+		if not extra.is_empty():
+			var learnset: Dictionary = (entry.get("learnset", {}) as Dictionary).duplicate(true)
+			for move: String in extra:
+				var sources: Array = (learnset.get(move, []) as Array).duplicate()
+				for source: Variant in extra[move]:
+					if not sources.has(source):
+						sources.append(source)
+				learnset[move] = sources
+			entry["learnset"] = learnset
+		out[id] = entry
 	var listed: Array = (out.get(BattleUtils.to_id(shown), {}) as Dictionary).get("cosmeticFormes", []) as Array
 	for id: String in out.keys():
 		var entry: Dictionary = out[id] as Dictionary

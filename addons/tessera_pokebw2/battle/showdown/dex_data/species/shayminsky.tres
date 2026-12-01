@@ -34,53 +34,6 @@ other_formes = PackedStringArray()
 changes_from = "Shaymin"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-learnset = Dictionary[StringName, PackedStringArray]({
-&"aircutter": PackedStringArray("9M"),
-&"airslash": PackedStringArray("9L64", "9M"),
-&"batonpass": PackedStringArray("9M"),
-&"bulletseed": PackedStringArray("9M"),
-&"dazzlinggleam": PackedStringArray("9M"),
-&"disarmingvoice": PackedStringArray("9M"),
-&"doubleedge": PackedStringArray("9M"),
-&"earthpower": PackedStringArray("9M"),
-&"endeavor": PackedStringArray("9M"),
-&"endure": PackedStringArray("9M"),
-&"energyball": PackedStringArray("9L73", "9M"),
-&"facade": PackedStringArray("9M"),
-&"gigadrain": PackedStringArray("9M"),
-&"gigaimpact": PackedStringArray("9M"),
-&"grassknot": PackedStringArray("9M"),
-&"grassyglide": PackedStringArray("9M"),
-&"grassyterrain": PackedStringArray("9M"),
-&"growth": PackedStringArray("9L1"),
-&"hyperbeam": PackedStringArray("9M"),
-&"leafstorm": PackedStringArray("9L91", "9M"),
-&"leechseed": PackedStringArray("9L19"),
-&"magicalleaf": PackedStringArray("9L10", "9M"),
-&"petalblizzard": PackedStringArray("9M"),
-&"playrough": PackedStringArray("9L46", "9M"),
-&"protect": PackedStringArray("9M"),
-&"psychic": PackedStringArray("9M"),
-&"psychup": PackedStringArray("9M"),
-&"quickattack": PackedStringArray("9L28"),
-&"rest": PackedStringArray("9M"),
-&"seedbomb": PackedStringArray("9M"),
-&"seedflare": PackedStringArray("9L100"),
-&"sleeptalk": PackedStringArray("9M"),
-&"solarbeam": PackedStringArray("9M"),
-&"substitute": PackedStringArray("9M"),
-&"sunnyday": PackedStringArray("9M"),
-&"sweetkiss": PackedStringArray("9L82"),
-&"sweetscent": PackedStringArray("9L37"),
-&"swift": PackedStringArray("9M"),
-&"swordsdance": PackedStringArray("9M"),
-&"tailwind": PackedStringArray("9M"),
-&"takedown": PackedStringArray("9M"),
-&"terablast": PackedStringArray("9M"),
-&"trailblaze": PackedStringArray("9M"),
-&"worryseed": PackedStringArray("9L55"),
-&"zenheadbutt": PackedStringArray("9M")
-})
 pending_callbacks = PackedStringArray()
 id = &"shayminsky"
 name = "Shaymin-Sky"

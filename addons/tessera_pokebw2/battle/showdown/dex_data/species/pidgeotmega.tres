@@ -33,52 +33,6 @@ other_formes = PackedStringArray()
 required_item = "Pidgeotite"
 required_items = PackedStringArray()
 evos = PackedStringArray()
-learnset = Dictionary[StringName, PackedStringArray]({
-&"aerialace": PackedStringArray("7M"),
-&"agility": PackedStringArray("7L32"),
-&"airslash": PackedStringArray("7L62"),
-&"attract": PackedStringArray("7M"),
-&"confide": PackedStringArray("7M"),
-&"defog": PackedStringArray("7T"),
-&"doubleteam": PackedStringArray("7M"),
-&"facade": PackedStringArray("7M"),
-&"featherdance": PackedStringArray("7L27"),
-&"fly": PackedStringArray("7M"),
-&"frustration": PackedStringArray("7M"),
-&"gigaimpact": PackedStringArray("7M"),
-&"gust": PackedStringArray("7L1", "7L9"),
-&"heatwave": PackedStringArray("7T"),
-&"hiddenpower": PackedStringArray("7M"),
-&"hurricane": PackedStringArray("7L1", "7L68"),
-&"hyperbeam": PackedStringArray("7M"),
-&"laserfocus": PackedStringArray("7T"),
-&"mirrormove": PackedStringArray("7L56"),
-&"protect": PackedStringArray("7M"),
-&"quickattack": PackedStringArray("7L1", "7L13"),
-&"raindance": PackedStringArray("7M"),
-&"rest": PackedStringArray("7M"),
-&"return": PackedStringArray("7M"),
-&"roost": PackedStringArray("7L44", "7M"),
-&"round": PackedStringArray("7M"),
-&"sandattack": PackedStringArray("7L1", "7L5"),
-&"skyattack": PackedStringArray("7T"),
-&"sleeptalk": PackedStringArray("7M"),
-&"snore": PackedStringArray("7T"),
-&"steelwing": PackedStringArray("7M"),
-&"substitute": PackedStringArray("7M"),
-&"sunnyday": PackedStringArray("7M"),
-&"swagger": PackedStringArray("7M"),
-&"tackle": PackedStringArray("7L1"),
-&"tailwind": PackedStringArray("7L50", "7T"),
-&"thief": PackedStringArray("7M"),
-&"toxic": PackedStringArray("7M"),
-&"twister": PackedStringArray("7L22"),
-&"uproar": PackedStringArray("7T"),
-&"uturn": PackedStringArray("7M"),
-&"whirlwind": PackedStringArray("7L17"),
-&"wingattack": PackedStringArray("7L38"),
-&"workup": PackedStringArray("7M")
-})
 pending_callbacks = PackedStringArray()
 id = &"pidgeotmega"
 name = "Pidgeot-Mega"

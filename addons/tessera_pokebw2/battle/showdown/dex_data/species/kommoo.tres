@@ -39,6 +39,7 @@ evo_level = 45
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M"),
 &"aurasphere": PackedStringArray("9M"),
+&"bellydrum": PackedStringArray("9L1"),
 &"bodypress": PackedStringArray("9M"),
 &"bodyslam": PackedStringArray("9M"),
 &"boomburst": PackedStringArray("9L76"),

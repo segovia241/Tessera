@@ -5,7 +5,10 @@ extends SceneTree
 ## with Showdown's (both `BattleDexSchema.to_showdown`). Every key that differs goes to `overrides`
 ## with Showdown's value (`null` when Showdown has none), but the data PokéAPI has newer
 ## (`POKEAPI_WINS`) when PokéAPI has it (Pikachu-Spiky-eared and Vivillon's Fancy pattern have no
-## stats of their own there); every Showdown species PokéAPI does not give is kept whole in `own`. So the layer
+## stats of their own there); the moves Showdown's species learns in the same generation and PokéAPI
+## lacks go to `learnsetExtra` (`learnset_extra`; all of them for a form PokéAPI has no moves for),
+## and a form Showdown gives no learnset of its own (it learns its species') gets `learnset` `null`;
+## every Showdown species PokéAPI does not give is kept whole in `own`. So the layer
 ## is exactly what Showdown has and PokéAPI lacks, whatever Showdown adds. Run it before the Dex's
 ## species are replaced by PokéAPI's.
 ## Usage: `godot --headless --path . -s res://tools/pokebw2/species/extract_showdown_layer.gd -- [cache folder]`
@@ -69,6 +72,15 @@ func _run() -> void:
 				if (pokeapi_wins and mine.get(key) != null) or _same(mine.get(key), theirs.get(key)):
 					continue
 				kept[key] = theirs.get(key)
+			var built_learnset: Dictionary = (entries[id] as Dictionary).get("learnset", {}) as Dictionary
+			if dex.learnset.is_empty() and not built_learnset.is_empty():
+				kept["learnset"] = null
+			elif built_learnset.is_empty() and not dex.learnset.is_empty():
+				kept["learnsetExtra"] = _plain(dex.learnset)
+			else:
+				var extra: Dictionary = learnset_extra(entries[id] as Dictionary, dex)
+				if not extra.is_empty():
+					kept["learnsetExtra"] = extra
 			if not kept.is_empty():
 				overrides[id] = kept
 	var own: Dictionary = {}
@@ -96,6 +108,43 @@ func _run() -> void:
 	print("extract_showdown_layer: %d Showdown species reached from PokéAPI, %d with overrides, %d kept whole" % [reached.size(), overrides.size(), own.size()])
 	print("extract_showdown_layer: overrides by key %s" % [counts])
 	quit()
+
+
+## The moves Showdown's species learns, in the generation its PokéAPI learnset is of, that PokéAPI's
+## does not have (the moves later updates of a game added: Blaziken's Ember at level 1), as
+## {move: [sources]}. Another generation's are not kept: PokéAPI's newer list stands (the species of
+## Brilliant Diamond and Shining Pearl).
+static func learnset_extra(built: Dictionary, dex: BattleSpecies) -> Dictionary:
+	var mine: Dictionary = built.get("learnset", {}) as Dictionary
+	if mine.is_empty() or dex.learnset.is_empty():
+		return {}
+	var generation: String = ""
+	for move: String in mine:
+		for source: Variant in mine[move]:
+			generation = str(source).left(1)
+			break
+		break
+	var out: Dictionary = {}
+	for move: StringName in dex.learnset:
+		for source: String in dex.learnset[move]:
+			if not source.begins_with(generation) or source.length() < 2 or not (source[1] in ["L", "M", "E", "T"]):
+				continue
+			var have: Array = mine.get(String(move), []) as Array
+			var same_kind: bool = false
+			for other: Variant in have:
+				same_kind = same_kind or str(other).left(2) == source.left(2)
+			if not same_kind:
+				if not out.has(String(move)):
+					out[String(move)] = []
+				(out[String(move)] as Array).append(source)
+	return out
+
+
+static func _plain(learnset: Dictionary[StringName, PackedStringArray]) -> Dictionary:
+	var out: Dictionary = {}
+	for move: StringName in learnset:
+		out[String(move)] = Array(learnset[move])
+	return out
 
 
 static func _keys(a: Dictionary, b: Dictionary) -> Array:

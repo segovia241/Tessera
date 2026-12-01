@@ -30,6 +30,14 @@ spells otherwise, is kept in one file: `addons/tessera_pokebw2/species/showdown_
   `evoCondition` 35, `canGigantamax` 34, `cosmeticFormes` 31, `canHatch` 29, `evos` 23,
   `battleOnly` 23, `changesFrom` 20, `requiredItem(s)` 37 (Arceus' plates with their Z-Crystal,
   Giratina's Griseous Core), `requiredTeraType` 7, `cannotDynamax` 6, `mother` 3 and a few more.
+  Learnsets: PokéAPI's newest main game stands, with two layer keys. `learnsetExtra` (94 species):
+  the moves Showdown's species learns in the same generation and PokéAPI lacks (later updates of
+  the game: Blaziken's Ember, Feather Dance, Fire Punch and Flamethrower at level 1), or all of
+  Showdown's for a form PokéAPI has no moves for (Pikachu in a costume, Vivillon's Fancy pattern);
+  the builder adds them to the learnset. `learnset: null` (108 forms): Showdown gives the form no
+  learnset of its own, so it learns its species' (the Megas, Gigantamax, Basculin's Blue Stripe).
+  A species of Brilliant Diamond and Shining Pearl that Sword and Shield lacks keeps that game's
+  list, newer than the Ultra Sun and Ultra Moon one Showdown had.
 - `own` (by the same tool): whole species in Showdown's form for the forms PokéAPI does not have:
   the seven Alcremie flavours Gigantamax uses and Ogerpon's four Terastal forms.
 
@@ -59,6 +67,9 @@ folder and compares them with the Dex's.
   only where PokéAPI was chosen: Dialga's and Palkia's Origin Forme weights, Toedscool's and
   Toedscruel's egg group (Grass), egg groups in another order (Quaxly, Frigibax), and Minior's
   cosmetic cores with stats (the same as its base's).
+- Level-up moves of the 1152 species and forms with a learnset, against Showdown's: 1094 the same,
+  49 of a newer game (Brilliant Diamond and Shining Pearl), 9 with a move at another level (PokéAPI
+  says level 0, learnt on evolving, where Showdown says 1; Marshadow's Drain Punch at 54).
 - With that Dex in place of Showdown's (then put back): the 522 recorded Showdown battles all
   identical (377 s), the 20 battle tests and the species tests pass, turn times the same; the
   warm-up battle 0.16 → 0.22 s because the index does not serve species files it does not know
@@ -105,5 +116,6 @@ species it would find no difference and empty the layer.
 `extract_showdown_layer.gd` reads the battle Dex's species as Showdown gave them, so it is run
 before they are replaced by PokéAPI's; it keeps `names`. It needs PokéAPI's answers for the 1025
 species, their varieties, forms and chains (`TPokeApi`'s cache; about 3000 requests the first
-time). Measured: 1405 Showdown species reached from PokéAPI, 413 with overrides, 11 kept whole; the
-file is 47 KB.
+time). Measured: 1405 Showdown species reached from PokéAPI, 549 with overrides, 11 kept whole. While
+the Dex holds PokéAPI's species, Showdown's are brought back for it from git (the commit that
+trimmed them, e6df7747) without `species_source.json`, then the built ones installed again.

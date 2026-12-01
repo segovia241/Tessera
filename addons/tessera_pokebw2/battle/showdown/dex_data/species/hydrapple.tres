@@ -46,6 +46,7 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"bulletseed": PackedStringArray("9L20", "9M"),
 &"curse": PackedStringArray("9M"),
 &"doubleedge": PackedStringArray("9M"),
+&"doublehit": PackedStringArray("9L1"),
 &"dracometeor": PackedStringArray("9M"),
 &"dragonbreath": PackedStringArray("9L12"),
 &"dragoncheer": PackedStringArray("9M"),
@@ -67,6 +68,7 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"heavyslam": PackedStringArray("9M"),
 &"hydropump": PackedStringArray("9M"),
 &"hyperbeam": PackedStringArray("9M"),
+&"infestation": PackedStringArray("9L1"),
 &"leafstorm": PackedStringArray("9M"),
 &"magicalleaf": PackedStringArray("9M"),
 &"nastyplot": PackedStringArray("9M"),
@@ -90,7 +92,8 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"takedown": PackedStringArray("9M"),
 &"terablast": PackedStringArray("9M"),
 &"uproar": PackedStringArray("9M"),
-&"withdraw": PackedStringArray("9L1")
+&"withdraw": PackedStringArray("9L1"),
+&"yawn": PackedStringArray("9L1")
 })
 pending_callbacks = PackedStringArray()
 id = &"hydrapple"

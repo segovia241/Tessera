@@ -32,6 +32,7 @@ other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
 learnset = Dictionary[StringName, PackedStringArray]({
+&"ancientpower": PackedStringArray("9L1"),
 &"bodypress": PackedStringArray("9L84", "9M"),
 &"bodyslam": PackedStringArray("9M"),
 &"breakingswipe": PackedStringArray("9M"),

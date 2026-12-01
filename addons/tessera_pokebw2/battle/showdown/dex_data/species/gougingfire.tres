@@ -32,6 +32,7 @@ other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
 learnset = Dictionary[StringName, PackedStringArray]({
+&"ancientpower": PackedStringArray("9L1"),
 &"bite": PackedStringArray("9L21"),
 &"bodyslam": PackedStringArray("9M"),
 &"breakingswipe": PackedStringArray("9M"),
@@ -40,6 +41,7 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"crunch": PackedStringArray("9M"),
 &"crushclaw": PackedStringArray("9L35"),
 &"doubleedge": PackedStringArray("9M"),
+&"doublekick": PackedStringArray("9L1"),
 &"dracometeor": PackedStringArray("9M"),
 &"dragoncheer": PackedStringArray("9M"),
 &"dragonclaw": PackedStringArray("9L28", "9M"),
@@ -66,6 +68,7 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"lavaplume": PackedStringArray("9L70"),
 &"leer": PackedStringArray("9L1"),
 &"morningsun": PackedStringArray("9L42"),
+&"nobleroar": PackedStringArray("9L1"),
 &"outrage": PackedStringArray("9L77", "9M"),
 &"overheat": PackedStringArray("9M"),
 &"protect": PackedStringArray("9M"),

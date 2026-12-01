@@ -64,9 +64,27 @@
 		"zygarde-50-power-construct": ""
 	},
 	"overrides": {
+		"abomasnowmega": {
+			"learnset": null
+		},
+		"absolmega": {
+			"learnset": null
+		},
 		"absolmegaz": {
 			"color": "Black",
 			"gen": 9
+		},
+		"aegislashblade": {
+			"learnset": null
+		},
+		"aerodactylmega": {
+			"learnset": null
+		},
+		"aggronmega": {
+			"learnset": null
+		},
+		"alakazammega": {
+			"learnset": null
 		},
 		"alcremie": {
 			"evoCondition": "spin while holding a Sweet",
@@ -96,6 +114,12 @@
 		},
 		"alcremiegmax": {
 			"color": "Yellow"
+		},
+		"altariamega": {
+			"learnset": null
+		},
+		"ampharosmega": {
+			"learnset": null
 		},
 		"annihilape": {
 			"evoCondition": "Use Rage Fist 20 times and level-up"
@@ -281,13 +305,60 @@
 			"color": "Purple"
 		},
 		"audinomega": {
-			"color": "White"
+			"color": "White",
+			"learnset": null
 		},
 		"avalugghisui": {
 			"evoRegion": null
 		},
+		"azelf": {
+			"learnsetExtra": {
+				"allyswitch": [
+					"9L1"
+				],
+				"assurance": [
+					"9L1"
+				],
+				"expandingforce": [
+					"9L1"
+				],
+				"irontail": [
+					"9L1"
+				],
+				"magicroom": [
+					"9L1"
+				],
+				"payback": [
+					"9L1"
+				],
+				"psychocut": [
+					"9L1"
+				],
+				"round": [
+					"9L1"
+				],
+				"safeguard": [
+					"9L1"
+				],
+				"selfdestruct": [
+					"9L1"
+				],
+				"snore": [
+					"9L1"
+				],
+				"triattack": [
+					"9L1"
+				],
+				"wonderroom": [
+					"9L1"
+				]
+			}
+		},
 		"azurill": {
 			"canHatch": true
+		},
+		"banettemega": {
+			"learnset": null
 		},
 		"barbaraclemega": {
 			"gen": 9
@@ -295,12 +366,31 @@
 		"basculegion": {
 			"evoCondition": "Receive 294+ recoil without fainting",
 			"baseForme": "M",
-			"gender": "M"
+			"gender": "M",
+			"learnsetExtra": {
+				"endeavor": [
+					"9E"
+				],
+				"lastrespects": [
+					"9E"
+				]
+			}
 		},
 		"basculegionf": {
 			"changesFrom": null,
 			"evoCondition": "Receive 294+ recoil without fainting",
-			"gender": "F"
+			"gender": "F",
+			"learnsetExtra": {
+				"endeavor": [
+					"9E"
+				],
+				"lastrespects": [
+					"9E"
+				]
+			}
+		},
+		"basculinbluestriped": {
+			"learnset": null
 		},
 		"basculinwhitestriped": {
 			"evos": [
@@ -308,6 +398,13 @@
 				"Basculegion-F"
 			],
 			"gen": 8
+		},
+		"bastiodon": {
+			"learnsetExtra": {
+				"wideguard": [
+					"9L1"
+				]
+			}
 		},
 		"baxcalibur": {
 			"color": "Blue"
@@ -319,6 +416,9 @@
 				"Mineral"
 			]
 		},
+		"beedrillmega": {
+			"learnset": null
+		},
 		"blacephalon": {
 			"tags": [
 				"Ultra Beast"
@@ -326,6 +426,28 @@
 		},
 		"blastoise": {
 			"canGigantamax": "G-Max Cannonade"
+		},
+		"blastoisemega": {
+			"learnset": null
+		},
+		"blaziken": {
+			"learnsetExtra": {
+				"ember": [
+					"9L1"
+				],
+				"featherdance": [
+					"9L1"
+				],
+				"firepunch": [
+					"9L1"
+				],
+				"flamethrower": [
+					"9L1"
+				]
+			}
+		},
+		"blazikenmega": {
+			"learnset": null
 		},
 		"bonsly": {
 			"canHatch": true
@@ -337,8 +459,20 @@
 			"color": "White",
 			"evoRegion": null
 		},
+		"breloom": {
+			"learnsetExtra": {
+				"spore": [
+					"9L1"
+				]
+			}
+		},
 		"brutebonnet": {
-			"color": "White"
+			"color": "White",
+			"learnsetExtra": {
+				"sunnyday": [
+					"9L1"
+				]
+			}
 		},
 		"budew": {
 			"canHatch": true
@@ -388,14 +522,20 @@
 			"color": "Black",
 			"changesFrom": "Calyrex"
 		},
+		"cameruptmega": {
+			"learnset": null
+		},
 		"castformrainy": {
-			"color": "Blue"
+			"color": "Blue",
+			"learnset": null
 		},
 		"castformsnowy": {
-			"color": "White"
+			"color": "White",
+			"learnset": null
 		},
 		"castformsunny": {
-			"color": "Red"
+			"color": "Red",
+			"learnset": null
 		},
 		"celesteela": {
 			"tags": [
@@ -406,7 +546,21 @@
 			"canGigantamax": "G-Max Centiferno"
 		},
 		"ceruledge": {
-			"color": "Purple"
+			"color": "Purple",
+			"learnsetExtra": {
+				"nightslash": [
+					"9L1"
+				],
+				"quickguard": [
+					"9L1"
+				],
+				"shadowsneak": [
+					"9L1"
+				],
+				"solarblade": [
+					"9L1"
+				]
+			}
 		},
 		"chandeluremega": {
 			"gen": 9
@@ -418,7 +572,11 @@
 			"canGigantamax": "G-Max Wildfire"
 		},
 		"charizardmegax": {
-			"color": "Black"
+			"color": "Black",
+			"learnset": null
+		},
+		"charizardmegay": {
+			"learnset": null
 		},
 		"cherrim": {
 			"cosmeticFormes": null,
@@ -443,8 +601,100 @@
 		"chingling": {
 			"canHatch": true
 		},
+		"cinccino": {
+			"learnsetExtra": {
+				"afteryou": [
+					"9L1"
+				],
+				"babydolleyes": [
+					"9L1"
+				],
+				"echoedvoice": [
+					"9L1"
+				],
+				"encore": [
+					"9L1"
+				],
+				"helpinghand": [
+					"9L1"
+				],
+				"hypervoice": [
+					"9L1"
+				],
+				"lastresort": [
+					"9L1"
+				],
+				"rockblast": [
+					"9L1"
+				],
+				"slam": [
+					"9L1"
+				],
+				"swift": [
+					"9L1"
+				],
+				"tickle": [
+					"9L1"
+				]
+			}
+		},
 		"cinderace": {
 			"canGigantamax": "G-Max Fireball"
+		},
+		"clefable": {
+			"learnsetExtra": {
+				"afteryou": [
+					"9L1"
+				],
+				"charm": [
+					"9L1"
+				],
+				"copycat": [
+					"9L1"
+				],
+				"cosmicpower": [
+					"9L1"
+				],
+				"defensecurl": [
+					"9L1"
+				],
+				"disarmingvoice": [
+					"9L1"
+				],
+				"encore": [
+					"9L1"
+				],
+				"followme": [
+					"9L1"
+				],
+				"gravity": [
+					"9L1"
+				],
+				"growl": [
+					"9L1"
+				],
+				"healingwish": [
+					"9L1"
+				],
+				"moonlight": [
+					"9L1"
+				],
+				"pound": [
+					"9L1"
+				],
+				"sing": [
+					"9L1"
+				],
+				"splash": [
+					"9L1"
+				],
+				"storedpower": [
+					"9L1"
+				],
+				"sweetkiss": [
+					"9L1"
+				]
+			}
 		},
 		"clefablemega": {
 			"eggGroups": [
@@ -457,6 +707,16 @@
 		},
 		"coalossal": {
 			"canGigantamax": "G-Max Volcalith"
+		},
+		"combusken": {
+			"learnsetExtra": {
+				"featherdance": [
+					"9L1"
+				],
+				"flamethrower": [
+					"9L1"
+				]
+			}
 		},
 		"copperajah": {
 			"canGigantamax": "G-Max Steelsurge"
@@ -480,6 +740,19 @@
 		"crabominablemega": {
 			"gen": 9
 		},
+		"cramorant": {
+			"learnsetExtra": {
+				"belch": [
+					"9L1"
+				]
+			}
+		},
+		"cramorantgorging": {
+			"learnset": null
+		},
+		"cramorantgulping": {
+			"learnset": null
+		},
 		"darkraimega": {
 			"abilities": {
 				"0": "Bad Dreams"
@@ -498,13 +771,15 @@
 				"0": "Zen Mode"
 			},
 			"color": "White",
-			"battleOnly": "Darmanitan-Galar"
+			"battleOnly": "Darmanitan-Galar",
+			"learnset": null
 		},
 		"darmanitanzen": {
 			"abilities": {
 				"0": "Zen Mode"
 			},
-			"color": "Blue"
+			"color": "Blue",
+			"learnset": null
 		},
 		"darumakagalar": {
 			"color": "White"
@@ -541,6 +816,62 @@
 		"delphoxmega": {
 			"gen": 9
 		},
+		"deoxys": {
+			"learnsetExtra": {
+				"agility": [
+					"9L55"
+				],
+				"amnesia": [
+					"9M",
+					"9L55"
+				],
+				"counter": [
+					"9L73"
+				],
+				"doubleteam": [
+					"9L13"
+				],
+				"extremespeed": [
+					"9L73"
+				],
+				"irondefense": [
+					"9M",
+					"9L55"
+				],
+				"mirrorcoat": [
+					"9L73"
+				],
+				"protect": [
+					"9L37"
+				],
+				"spikes": [
+					"9M",
+					"9L25"
+				],
+				"superpower": [
+					"9L37"
+				],
+				"swift": [
+					"9L37"
+				],
+				"taunt": [
+					"9M",
+					"9L19"
+				],
+				"zapcannon": [
+					"9L61"
+				]
+			}
+		},
+		"deoxysattack": {
+			"learnset": null
+		},
+		"deoxysdefense": {
+			"learnset": null
+		},
+		"deoxysspeed": {
+			"learnset": null
+		},
 		"dialga": {
 			"tags": [
 				"Restricted Legendary"
@@ -548,7 +879,18 @@
 		},
 		"dialgaorigin": {
 			"color": "Blue",
-			"gen": 8
+			"gen": 8,
+			"learnset": null
+		},
+		"dianciemega": {
+			"learnset": null
+		},
+		"dipplin": {
+			"learnsetExtra": {
+				"infestation": [
+					"9L1"
+				]
+			}
 		},
 		"dragalgemega": {
 			"gen": 9
@@ -561,6 +903,16 @@
 		},
 		"drednaw": {
 			"canGigantamax": "G-Max Stonesurge"
+		},
+		"dudunsparcethreesegment": {
+			"learnset": null
+		},
+		"dugtrio": {
+			"learnsetExtra": {
+				"scaryface": [
+					"9M"
+				]
+			}
 		},
 		"dunsparce": {
 			"evos": [
@@ -580,13 +932,266 @@
 		"eeveestarter": {
 			"eggGroups": [
 				"Undiscovered"
-			]
+			],
+			"learnsetExtra": {
+				"alluringvoice": [
+					"9M"
+				],
+				"babydolleyes": [
+					"9L15"
+				],
+				"baddybad": [
+					"8V",
+					"7T"
+				],
+				"batonpass": [
+					"9M",
+					"9L35"
+				],
+				"bite": [
+					"9L25",
+					"8V",
+					"7L17"
+				],
+				"bodyslam": [
+					"9M"
+				],
+				"bouncybubble": [
+					"8V",
+					"7T"
+				],
+				"buzzybuzz": [
+					"8V",
+					"7T"
+				],
+				"charm": [
+					"9M",
+					"9L45"
+				],
+				"copycat": [
+					"9L30"
+				],
+				"covet": [
+					"9L1"
+				],
+				"curse": [
+					"9M",
+					"9E"
+				],
+				"detect": [
+					"9E"
+				],
+				"dig": [
+					"9M",
+					"8V",
+					"7M"
+				],
+				"doubleedge": [
+					"9M",
+					"9L50",
+					"8V",
+					"7L28"
+				],
+				"doublekick": [
+					"9E",
+					"8V",
+					"7L10"
+				],
+				"endure": [
+					"9M"
+				],
+				"facade": [
+					"9M",
+					"8V",
+					"7M"
+				],
+				"faketears": [
+					"9M"
+				],
+				"flail": [
+					"9E"
+				],
+				"freezyfrost": [
+					"8V",
+					"7T"
+				],
+				"glitzyglow": [
+					"8V",
+					"7T"
+				],
+				"growl": [
+					"9L1",
+					"8V",
+					"7L1",
+					"7S0"
+				],
+				"headbutt": [
+					"8V",
+					"7M"
+				],
+				"helpinghand": [
+					"9M",
+					"9L1",
+					"8V",
+					"7M",
+					"7L31"
+				],
+				"hypervoice": [
+					"9M"
+				],
+				"irontail": [
+					"8V",
+					"7M"
+				],
+				"lastresort": [
+					"9L55"
+				],
+				"mudslap": [
+					"9M",
+					"9E"
+				],
+				"payday": [
+					"8V",
+					"7M"
+				],
+				"protect": [
+					"9M",
+					"8V",
+					"7M"
+				],
+				"quickattack": [
+					"9L10",
+					"8V",
+					"7L6"
+				],
+				"raindance": [
+					"9M"
+				],
+				"reflect": [
+					"8V",
+					"7M"
+				],
+				"rest": [
+					"9M",
+					"8V",
+					"7M"
+				],
+				"roar": [
+					"9M"
+				],
+				"sandattack": [
+					"9L5",
+					"8V",
+					"7L14"
+				],
+				"sappyseed": [
+					"8V",
+					"7T"
+				],
+				"shadowball": [
+					"9M",
+					"8V",
+					"7M"
+				],
+				"sizzlyslide": [
+					"8V",
+					"7T"
+				],
+				"sleeptalk": [
+					"9M"
+				],
+				"sparklyswirl": [
+					"8V",
+					"7T"
+				],
+				"storedpower": [
+					"9M"
+				],
+				"substitute": [
+					"9M",
+					"8V",
+					"7M"
+				],
+				"sunnyday": [
+					"9M"
+				],
+				"swift": [
+					"9M",
+					"9L20",
+					"8V",
+					"7L21"
+				],
+				"tackle": [
+					"9L1",
+					"8V",
+					"7L1",
+					"7S0"
+				],
+				"tailwhip": [
+					"9L1",
+					"8V",
+					"7L3",
+					"7S0"
+				],
+				"takedown": [
+					"9M",
+					"9L40",
+					"8V",
+					"7L24"
+				],
+				"tickle": [
+					"9E"
+				],
+				"toxic": [
+					"8V",
+					"7M"
+				],
+				"veeveevolley": [
+					"8V",
+					"7T"
+				],
+				"weatherball": [
+					"9M"
+				],
+				"wish": [
+					"9E"
+				],
+				"yawn": [
+					"9E"
+				]
+			}
+		},
+		"eiscuenoice": {
+			"learnset": null
 		},
 		"elekid": {
 			"canHatch": true
 		},
+		"emboar": {
+			"learnsetExtra": {
+				"endure": [
+					"9L1"
+				],
+				"hammerarm": [
+					"9L1"
+				]
+			}
+		},
 		"emboarmega": {
 			"gen": 9
+		},
+		"enamorustherian": {
+			"learnset": null
+		},
+		"entei": {
+			"learnsetExtra": {
+				"extremespeed": [
+					"9L1"
+				],
+				"sacredfire": [
+					"9L1"
+				]
+			}
 		},
 		"espurr": {
 			"evos": [
@@ -604,10 +1209,25 @@
 			"tags": [
 				"Past Unobtainable"
 			],
-			"cannotDynamax": true
+			"cannotDynamax": true,
+			"learnset": null
 		},
 		"excadrillmega": {
 			"gen": 9
+		},
+		"exeggutor": {
+			"learnsetExtra": {
+				"growth": [
+					"9L1"
+				]
+			}
+		},
+		"exeggutoralola": {
+			"learnsetExtra": {
+				"growth": [
+					"9L1"
+				]
+			}
 		},
 		"falinksmega": {
 			"gen": 9
@@ -688,6 +1308,41 @@
 			],
 			"baseForme": "Red"
 		},
+		"fluttermane": {
+			"learnsetExtra": {
+				"sunnyday": [
+					"9L1"
+				]
+			}
+		},
+		"flygon": {
+			"learnsetExtra": {
+				"astonish": [
+					"9L1"
+				],
+				"bite": [
+					"9L1"
+				],
+				"crunch": [
+					"9L1"
+				],
+				"dig": [
+					"9L1"
+				],
+				"dragondance": [
+					"9L1"
+				],
+				"feint": [
+					"9L1"
+				],
+				"fissure": [
+					"9L1"
+				],
+				"superpower": [
+					"9L1"
+				]
+			}
+		},
 		"frillish": {
 			"baseForme": null,
 			"cosmeticFormes": null,
@@ -731,10 +1386,14 @@
 		"gallademega": {
 			"eggGroups": [
 				"Amorphous"
-			]
+			],
+			"learnset": null
 		},
 		"garbodor": {
 			"canGigantamax": "G-Max Malodor"
+		},
+		"garchompmega": {
+			"learnset": null
 		},
 		"garchompmegaz": {
 			"gen": 9
@@ -742,7 +1401,8 @@
 		"gardevoirmega": {
 			"eggGroups": [
 				"Amorphous"
-			]
+			],
+			"learnset": null
 		},
 		"gastrodon": {
 			"prevo": "Shellos",
@@ -756,10 +1416,516 @@
 			"baseForme": "West"
 		},
 		"gastrodoneast": {
-			"color": "Blue"
+			"color": "Blue",
+			"learnsetExtra": {
+				"amnesia": [
+					"9M",
+					"8M"
+				],
+				"ancientpower": [
+					"9L20",
+					"8L20",
+					"4T"
+				],
+				"attract": [
+					"8M",
+					"7M",
+					"6M",
+					"5M",
+					"4M"
+				],
+				"blizzard": [
+					"9M",
+					"8M",
+					"7M",
+					"6M",
+					"5M",
+					"4M"
+				],
+				"block": [
+					"7T",
+					"6T",
+					"5T",
+					"4T"
+				],
+				"bodyslam": [
+					"9M",
+					"9L25",
+					"8M",
+					"8L25",
+					"7L29",
+					"6L29",
+					"5L29",
+					"4L29"
+				],
+				"brine": [
+					"8M",
+					"4M"
+				],
+				"bulldoze": [
+					"9M",
+					"8M",
+					"7M",
+					"6M",
+					"5M"
+				],
+				"captivate": [
+					"4M"
+				],
+				"chillingwater": [
+					"9M"
+				],
+				"confide": [
+					"7M",
+					"6M"
+				],
+				"curse": [
+					"9M"
+				],
+				"dig": [
+					"9M",
+					"8M",
+					"6M",
+					"5M",
+					"4M"
+				],
+				"dive": [
+					"8M",
+					"6M",
+					"5M",
+					"4T"
+				],
+				"doubleteam": [
+					"7M",
+					"6M",
+					"5M",
+					"4M"
+				],
+				"earthpower": [
+					"9M",
+					"9L39",
+					"9S2",
+					"9S3",
+					"8M",
+					"8L39",
+					"8S0",
+					"8S1",
+					"7T",
+					"6T",
+					"5T",
+					"4T"
+				],
+				"earthquake": [
+					"9M",
+					"8M",
+					"7M",
+					"6M",
+					"5M",
+					"4M"
+				],
+				"endure": [
+					"9M",
+					"8M",
+					"4M"
+				],
+				"facade": [
+					"9M",
+					"8M",
+					"7M",
+					"6M",
+					"5M",
+					"4M"
+				],
+				"flash": [
+					"6M",
+					"5M",
+					"4M"
+				],
+				"frustration": [
+					"7M",
+					"6M",
+					"5M",
+					"4M"
+				],
+				"gigaimpact": [
+					"9M",
+					"8M",
+					"7M",
+					"6M",
+					"5M",
+					"4M"
+				],
+				"hail": [
+					"8M",
+					"7M",
+					"6M",
+					"5M",
+					"4M"
+				],
+				"harden": [
+					"9L1",
+					"8L1",
+					"7L1",
+					"6L1",
+					"5L1",
+					"4L1"
+				],
+				"headbutt": [
+					"4T"
+				],
+				"helpinghand": [
+					"9M"
+				],
+				"hiddenpower": [
+					"7M",
+					"7L16",
+					"6M",
+					"6L16",
+					"5M",
+					"5L16",
+					"4M",
+					"4L16"
+				],
+				"hydropump": [
+					"9M",
+					"8M"
+				],
+				"hyperbeam": [
+					"9M",
+					"8M",
+					"7M",
+					"6M",
+					"5M",
+					"4M"
+				],
+				"icebeam": [
+					"9M",
+					"9S2",
+					"8M",
+					"8S0",
+					"8S1",
+					"7M",
+					"6M",
+					"5M",
+					"4M"
+				],
+				"icywind": [
+					"9M",
+					"9S3",
+					"8M",
+					"7T",
+					"6T",
+					"5T",
+					"4T"
+				],
+				"infestation": [
+					"7M",
+					"6M"
+				],
+				"liquidation": [
+					"9M"
+				],
+				"memento": [
+					"9L53",
+					"8L53"
+				],
+				"mudbomb": [
+					"7L11",
+					"6L11",
+					"5L11",
+					"4L11"
+				],
+				"muddywater": [
+					"9M",
+					"9L33",
+					"8M",
+					"8L33",
+					"7L41",
+					"6L41",
+					"5L41",
+					"4L41"
+				],
+				"mudshot": [
+					"9M",
+					"8M"
+				],
+				"mudslap": [
+					"9M",
+					"9L1",
+					"8L1",
+					"7L1",
+					"6L1",
+					"5L1",
+					"4T",
+					"4L1"
+				],
+				"mudsport": [
+					"7L1",
+					"6L1",
+					"5L1",
+					"4L1"
+				],
+				"naturalgift": [
+					"4M"
+				],
+				"painsplit": [
+					"9M",
+					"7T",
+					"6T",
+					"5T",
+					"4T"
+				],
+				"protect": [
+					"9M",
+					"9S2",
+					"9S3",
+					"8M",
+					"8S0",
+					"8S1",
+					"7M",
+					"6M",
+					"5M",
+					"4M"
+				],
+				"raindance": [
+					"9M",
+					"9L46",
+					"8M",
+					"8L46",
+					"7M",
+					"7L22",
+					"6M",
+					"6L22",
+					"5M",
+					"5L22",
+					"4M",
+					"4L22"
+				],
+				"recover": [
+					"9L1",
+					"8L1",
+					"7L54",
+					"6L54",
+					"5L54",
+					"4L54"
+				],
+				"rest": [
+					"9M",
+					"8M",
+					"7M",
+					"6M",
+					"5M",
+					"4M"
+				],
+				"return": [
+					"7M",
+					"6M",
+					"5M",
+					"4M"
+				],
+				"rockblast": [
+					"9M"
+				],
+				"rockslide": [
+					"9M",
+					"8M",
+					"7M",
+					"6M",
+					"5M",
+					"4M"
+				],
+				"rocksmash": [
+					"6M",
+					"5M",
+					"4M"
+				],
+				"rocktomb": [
+					"9M",
+					"8M",
+					"7M",
+					"6M",
+					"5M",
+					"4M"
+				],
+				"round": [
+					"8M",
+					"7M",
+					"6M",
+					"5M"
+				],
+				"sandstorm": [
+					"9M",
+					"8M",
+					"7M",
+					"6M",
+					"5M",
+					"4M"
+				],
+				"sandtomb": [
+					"9M",
+					"8M"
+				],
+				"scald": [
+					"8M",
+					"7M",
+					"6M",
+					"5M"
+				],
+				"secretpower": [
+					"6M",
+					"4M"
+				],
+				"skittersmack": [
+					"9M",
+					"8T"
+				],
+				"sleeptalk": [
+					"9M",
+					"8M",
+					"7M",
+					"6M",
+					"5T",
+					"4M"
+				],
+				"sludgebomb": [
+					"9M",
+					"8M",
+					"7M",
+					"6M",
+					"5M",
+					"4M"
+				],
+				"sludgewave": [
+					"9M",
+					"8M",
+					"7M",
+					"6M",
+					"5M"
+				],
+				"snore": [
+					"8M",
+					"7T",
+					"6T",
+					"5T",
+					"4T"
+				],
+				"snowscape": [
+					"9M"
+				],
+				"spikes": [
+					"9M"
+				],
+				"stealthrock": [
+					"9M"
+				],
+				"stompingtantrum": [
+					"9M",
+					"8M",
+					"7T"
+				],
+				"stoneedge": [
+					"9M",
+					"8M",
+					"7M",
+					"6M",
+					"5M",
+					"4M"
+				],
+				"strength": [
+					"6M",
+					"5M",
+					"4M"
+				],
+				"stringshot": [
+					"4T"
+				],
+				"substitute": [
+					"9M",
+					"8M",
+					"7M",
+					"6M",
+					"5M",
+					"4M"
+				],
+				"surf": [
+					"9M",
+					"8M",
+					"8S0",
+					"7M",
+					"6M",
+					"5M",
+					"4M"
+				],
+				"swagger": [
+					"7M",
+					"6M",
+					"5M",
+					"4M"
+				],
+				"takedown": [
+					"9M"
+				],
+				"terablast": [
+					"9M"
+				],
+				"toxic": [
+					"7M",
+					"6M",
+					"5M",
+					"4M"
+				],
+				"waterfall": [
+					"9M",
+					"8M",
+					"7M",
+					"6M",
+					"5M",
+					"4M"
+				],
+				"watergun": [
+					"9L1",
+					"8L1"
+				],
+				"waterpulse": [
+					"9M",
+					"9L15",
+					"8L15",
+					"7T",
+					"7L1",
+					"6T",
+					"6L1",
+					"5L1",
+					"4M",
+					"4L1"
+				],
+				"weatherball": [
+					"9M",
+					"8M"
+				],
+				"whirlpool": [
+					"9M",
+					"8M",
+					"4M"
+				],
+				"yawn": [
+					"9S2",
+					"9S3",
+					"8S1"
+				]
+			}
 		},
 		"gengar": {
 			"canGigantamax": "G-Max Terror"
+		},
+		"gengarmega": {
+			"learnset": null
+		},
+		"geodude": {
+			"learnsetExtra": {
+				"megapunch": [
+					"9M"
+				]
+			}
 		},
 		"geodudealola": {
 			"color": "Gray"
@@ -780,7 +1946,8 @@
 			"color": "Gray",
 			"evos": [
 				"Gholdengo"
-			]
+			],
+			"learnset": null
 		},
 		"giratina": {
 			"tags": [
@@ -789,22 +1956,63 @@
 		},
 		"giratinaorigin": {
 			"requiredItems": null,
-			"requiredItem": "Griseous Core"
+			"requiredItem": "Griseous Core",
+			"learnset": null
+		},
+		"glaliemega": {
+			"learnset": null
 		},
 		"golemalola": {
 			"color": "Gray"
 		},
+		"golett": {
+			"learnsetExtra": {
+				"megapunch": [
+					"9M"
+				]
+			}
+		},
 		"golisopodmega": {
 			"gen": 9
+		},
+		"golurk": {
+			"learnsetExtra": {
+				"focuspunch": [
+					"9L1"
+				],
+				"megapunch": [
+					"9M"
+				],
+				"mudslap": [
+					"9L1"
+				]
+			}
 		},
 		"golurkmega": {
 			"gen": 9
 		},
 		"gougingfire": {
-			"tags": null
+			"tags": null,
+			"learnsetExtra": {
+				"ancientpower": [
+					"9L1"
+				],
+				"doublekick": [
+					"9L1"
+				],
+				"nobleroar": [
+					"9L1"
+				]
+			}
 		},
 		"gourgeist": {
 			"prevo": "Pumpkaboo"
+		},
+		"gourgeistlarge": {
+			"learnset": null
+		},
+		"gourgeistsmall": {
+			"learnset": null
 		},
 		"graveleralola": {
 			"color": "Gray"
@@ -823,7 +2031,8 @@
 			],
 			"battleOnly": "Greninja-Bond",
 			"gender": "M",
-			"gen": 7
+			"gen": 7,
+			"learnset": null
 		},
 		"greninjabond": {
 			"genderRatio": null,
@@ -831,7 +2040,12 @@
 				"Undiscovered"
 			],
 			"gender": "M",
-			"gen": 7
+			"gen": 7,
+			"learnsetExtra": {
+				"switcheroo": [
+					"9E"
+				]
+			}
 		},
 		"greninjamega": {
 			"gen": 9
@@ -847,6 +2061,25 @@
 				"Restricted Legendary"
 			]
 		},
+		"groudonprimal": {
+			"learnset": null
+		},
+		"grovyle": {
+			"learnsetExtra": {
+				"energyball": [
+					"9L1"
+				],
+				"falseswipe": [
+					"9L1"
+				],
+				"furycutter": [
+					"9L1"
+				],
+				"xscissor": [
+					"9L1"
+				]
+			}
+		},
 		"gumshoostotem": {
 			"abilities": {
 				"0": "Adaptability"
@@ -859,6 +2092,9 @@
 			"tags": [
 				"Ultra Beast"
 			]
+		},
+		"gyaradosmega": {
+			"learnset": null
 		},
 		"happiny": {
 			"canHatch": true
@@ -879,6 +2115,16 @@
 			],
 			"gen": 9
 		},
+		"heracrossmega": {
+			"learnset": null
+		},
+		"hitmonchan": {
+			"learnsetExtra": {
+				"megapunch": [
+					"9M"
+				]
+			}
+		},
 		"hitmontop": {
 			"evoCondition": "with an Atk stat equal to its Def stat"
 		},
@@ -888,13 +2134,54 @@
 			]
 		},
 		"hoopa": {
-			"baseForme": "Confined"
+			"baseForme": "Confined",
+			"learnsetExtra": {
+				"darkpulse": [
+					"9L55"
+				],
+				"hyperspacefury": [
+					"9L85"
+				],
+				"knockoff": [
+					"9L46"
+				]
+			}
 		},
 		"hoopaunbound": {
-			"changesFrom": "Hoopa"
+			"changesFrom": "Hoopa",
+			"learnset": null
+		},
+		"houndoommega": {
+			"learnset": null
+		},
+		"hydrapple": {
+			"learnsetExtra": {
+				"doublehit": [
+					"9L1"
+				],
+				"infestation": [
+					"9L1"
+				],
+				"yawn": [
+					"9L1"
+				]
+			}
 		},
 		"igglybuff": {
 			"canHatch": true
+		},
+		"incineroar": {
+			"learnsetExtra": {
+				"growl": [
+					"9L1"
+				],
+				"scratch": [
+					"9L1"
+				],
+				"throatchop": [
+					"9L1"
+				]
+			}
 		},
 		"indeedee": {
 			"baseForme": "M",
@@ -904,22 +2191,78 @@
 		"indeedeef": {
 			"gender": "F"
 		},
+		"infernape": {
+			"learnsetExtra": {
+				"slackoff": [
+					"9L1"
+				],
+				"taunt": [
+					"9L1"
+				]
+			}
+		},
 		"inteleon": {
 			"canGigantamax": "G-Max Hydrosnipe"
 		},
 		"ironboulder": {
 			"tags": null
 		},
+		"ironbundle": {
+			"learnsetExtra": {
+				"electricterrain": [
+					"9L1"
+				]
+			}
+		},
 		"ironcrown": {
 			"tags": null
 		},
+		"ironhands": {
+			"learnsetExtra": {
+				"electricterrain": [
+					"9L1"
+				]
+			}
+		},
+		"ironleaves": {
+			"learnsetExtra": {
+				"electricterrain": [
+					"9L1"
+				],
+				"quash": [
+					"9L1"
+				]
+			}
+		},
 		"ironmoth": {
-			"color": "White"
+			"color": "White",
+			"learnsetExtra": {
+				"electricterrain": [
+					"9L1"
+				]
+			}
+		},
+		"ironthorns": {
+			"learnsetExtra": {
+				"electricterrain": [
+					"9L1"
+				]
+			}
+		},
+		"ironvaliant": {
+			"learnsetExtra": {
+				"electricterrain": [
+					"9L1"
+				]
+			}
 		},
 		"jellicent": {
 			"baseForme": null,
 			"cosmeticFormes": null,
 			"formeOrder": null
+		},
+		"kangaskhanmega": {
+			"learnset": null
 		},
 		"kartana": {
 			"tags": [
@@ -928,7 +2271,8 @@
 		},
 		"keldeoresolute": {
 			"battleOnly": null,
-			"changesFrom": "Keldeo"
+			"changesFrom": "Keldeo",
+			"learnset": null
 		},
 		"kingambit": {
 			"evoCondition": "Defeat 3 Bisharp leading Pawniard and level-up"
@@ -938,6 +2282,13 @@
 		},
 		"kleavor": {
 			"evoCondition": "in Legends: Arceus or Legends: Z-A"
+		},
+		"kommoo": {
+			"learnsetExtra": {
+				"bellydrum": [
+					"9L1"
+				]
+			}
 		},
 		"kommoototem": {
 			"abilities": {
@@ -965,6 +2316,9 @@
 				"Restricted Legendary"
 			]
 		},
+		"kyogreprimal": {
+			"learnset": null
+		},
 		"kyurem": {
 			"tags": [
 				"Restricted Legendary"
@@ -975,14 +2329,33 @@
 				"Kyurem-Black"
 			]
 		},
+		"landorustherian": {
+			"learnset": null
+		},
 		"lapras": {
 			"canGigantamax": "G-Max Resonance"
 		},
+		"larvesta": {
+			"learnsetExtra": {
+				"bugbite": [
+					"9L24"
+				]
+			}
+		},
 		"latiasmega": {
-			"color": "Purple"
+			"color": "Purple",
+			"learnset": null
 		},
 		"latiosmega": {
-			"color": "Purple"
+			"color": "Purple",
+			"learnset": null
+		},
+		"leavanny": {
+			"learnsetExtra": {
+				"bugbite": [
+					"9L1"
+				]
+			}
 		},
 		"lechonk": {
 			"evos": [
@@ -993,14 +2366,68 @@
 		"lilliganthisui": {
 			"evoRegion": null
 		},
+		"lopunnymega": {
+			"learnset": null
+		},
+		"lucariomega": {
+			"learnset": null
+		},
 		"lucariomegaz": {
 			"color": "Gray",
 			"gen": 9
 		},
+		"ludicolo": {
+			"learnsetExtra": {
+				"absorb": [
+					"9L1"
+				],
+				"astonish": [
+					"9L1"
+				],
+				"energyball": [
+					"9L1"
+				],
+				"flail": [
+					"9L1"
+				],
+				"furyswipes": [
+					"9L1"
+				],
+				"growl": [
+					"9L1"
+				],
+				"hydropump": [
+					"9L1"
+				],
+				"knockoff": [
+					"9L1"
+				],
+				"megadrain": [
+					"9L1"
+				],
+				"mist": [
+					"9L1"
+				],
+				"teeterdance": [
+					"9L1"
+				],
+				"watergun": [
+					"9L1"
+				],
+				"zenheadbutt": [
+					"9L1"
+				]
+			}
+		},
 		"lugia": {
 			"tags": [
 				"Restricted Legendary"
-			]
+			],
+			"learnsetExtra": {
+				"dragonrush": [
+					"9L1"
+				]
+			}
 		},
 		"lunala": {
 			"tags": [
@@ -1047,6 +2474,9 @@
 		"malamarmega": {
 			"gen": 9
 		},
+		"manectricmega": {
+			"learnset": null
+		},
 		"mantine": {
 			"evoType": "levelExtra",
 			"evoCondition": "with a Remoraid in party",
@@ -1067,8 +2497,24 @@
 			},
 			"color": "Purple"
 		},
+		"marshtomp": {
+			"learnsetExtra": {
+				"rocksmash": [
+					"9L1"
+				]
+			}
+		},
 		"maushold": {
 			"baseForme": "Three"
+		},
+		"mausholdfour": {
+			"learnset": null
+		},
+		"mawilemega": {
+			"learnset": null
+		},
+		"medichammega": {
+			"learnset": null
 		},
 		"meganiummega": {
 			"gen": 9
@@ -1079,8 +2525,22 @@
 			"evoCondition": null,
 			"canGigantamax": "G-Max Meltdown"
 		},
+		"meloettapirouette": {
+			"learnset": null
+		},
 		"meltan": {
 			"evos": null
+		},
+		"meowscarada": {
+			"learnsetExtra": {
+				"doubleteam": [
+					"9M",
+					"9L1"
+				],
+				"trick": [
+					"9L1"
+				]
+			}
 		},
 		"meowstic": {
 			"evoCondition": null,
@@ -1112,10 +2572,63 @@
 		"meowthgalar": {
 			"color": "Brown"
 		},
+		"mesprit": {
+			"learnsetExtra": {
+				"allyswitch": [
+					"9L1"
+				],
+				"expandingforce": [
+					"9L1"
+				],
+				"irontail": [
+					"9L1"
+				],
+				"magicroom": [
+					"9L1"
+				],
+				"psychocut": [
+					"9L1"
+				],
+				"round": [
+					"9L1"
+				],
+				"safeguard": [
+					"9L1"
+				],
+				"snore": [
+					"9L1"
+				],
+				"triattack": [
+					"9L1"
+				],
+				"wonderroom": [
+					"9L1"
+				]
+			}
+		},
+		"metagross": {
+			"learnsetExtra": {
+				"explosion": [
+					"9L1"
+				],
+				"honeclaws": [
+					"9L1"
+				]
+			}
+		},
+		"metagrossmega": {
+			"learnset": null
+		},
 		"mewtwo": {
 			"tags": [
 				"Restricted Legendary"
 			]
+		},
+		"mewtwomegax": {
+			"learnset": null
+		},
+		"mewtwomegay": {
+			"learnset": null
 		},
 		"milcery": {
 			"evos": [
@@ -1125,8 +2638,12 @@
 		"mimejr": {
 			"canHatch": true
 		},
+		"mimikyubusted": {
+			"learnset": null
+		},
 		"mimikyubustedtotem": {
-			"battleOnly": "Mimikyu-Totem"
+			"battleOnly": "Mimikyu-Totem",
+			"learnset": null
 		},
 		"mimikyutotem": {
 			"tags": [
@@ -1173,7 +2690,8 @@
 			"eggGroups": null,
 			"requiredAbility": null,
 			"battleOnly": null,
-			"isCosmeticForme": true
+			"isCosmeticForme": true,
+			"learnset": null
 		},
 		"miniorgreen": {
 			"num": null,
@@ -1184,7 +2702,8 @@
 			"eggGroups": null,
 			"requiredAbility": null,
 			"battleOnly": null,
-			"isCosmeticForme": true
+			"isCosmeticForme": true,
+			"learnset": null
 		},
 		"miniorindigo": {
 			"num": null,
@@ -1195,7 +2714,11 @@
 			"eggGroups": null,
 			"requiredAbility": null,
 			"battleOnly": null,
-			"isCosmeticForme": true
+			"isCosmeticForme": true,
+			"learnset": null
+		},
+		"miniormeteor": {
+			"learnset": null
 		},
 		"miniororange": {
 			"num": null,
@@ -1206,7 +2729,8 @@
 			"eggGroups": null,
 			"requiredAbility": null,
 			"battleOnly": null,
-			"isCosmeticForme": true
+			"isCosmeticForme": true,
+			"learnset": null
 		},
 		"miniorviolet": {
 			"num": null,
@@ -1217,7 +2741,8 @@
 			"eggGroups": null,
 			"requiredAbility": null,
 			"battleOnly": null,
-			"isCosmeticForme": true
+			"isCosmeticForme": true,
+			"learnset": null
 		},
 		"minioryellow": {
 			"num": null,
@@ -1228,7 +2753,15 @@
 			"eggGroups": null,
 			"requiredAbility": null,
 			"battleOnly": null,
-			"isCosmeticForme": true
+			"isCosmeticForme": true,
+			"learnset": null
+		},
+		"minun": {
+			"learnsetExtra": {
+				"nuzzle": [
+					"9L1"
+				]
+			}
 		},
 		"miraidon": {
 			"color": "Purple",
@@ -1242,7 +2775,8 @@
 			"color": "Red"
 		},
 		"morpekohangry": {
-			"color": "Purple"
+			"color": "Purple",
+			"learnset": null
 		},
 		"mothim": {
 			"evoCondition": null,
@@ -1295,8 +2829,89 @@
 				"Ultra Beast"
 			]
 		},
+		"ninetales": {
+			"learnsetExtra": {
+				"confuseray": [
+					"9L1"
+				],
+				"disable": [
+					"9L1"
+				],
+				"ember": [
+					"9L1"
+				],
+				"extrasensory": [
+					"9L1"
+				],
+				"fireblast": [
+					"9L1"
+				],
+				"firespin": [
+					"9L1"
+				],
+				"imprison": [
+					"9L1"
+				],
+				"incinerate": [
+					"9L1"
+				],
+				"inferno": [
+					"9L1"
+				],
+				"nastyplot": [
+					"9L1"
+				],
+				"safeguard": [
+					"9L1"
+				],
+				"spite": [
+					"9L1"
+				],
+				"willowisp": [
+					"9L1"
+				]
+			}
+		},
 		"ninetalesalola": {
-			"color": "Blue"
+			"color": "Blue",
+			"learnsetExtra": {
+				"aurorabeam": [
+					"9L1"
+				],
+				"auroraveil": [
+					"9L1"
+				],
+				"confuseray": [
+					"9L1"
+				],
+				"disable": [
+					"9L1"
+				],
+				"extrasensory": [
+					"9L1"
+				],
+				"freezedry": [
+					"9L1"
+				],
+				"icebeam": [
+					"9L1"
+				],
+				"iceshard": [
+					"9L1"
+				],
+				"mist": [
+					"9L1"
+				],
+				"nastyplot": [
+					"9L1"
+				],
+				"powdersnow": [
+					"9L1"
+				],
+				"spite": [
+					"9L1"
+				]
+			}
 		},
 		"ogerpon": {
 			"otherFormes": [
@@ -1319,19 +2934,36 @@
 				"Ogerpon-Cornerstone-Tera"
 			],
 			"baseForme": "Teal",
-			"requiredTeraType": "Grass"
+			"requiredTeraType": "Grass",
+			"learnsetExtra": {
+				"counter": [
+					"9L1"
+				],
+				"doublekick": [
+					"9L1"
+				],
+				"hornleech": [
+					"9L1"
+				],
+				"retaliate": [
+					"9L1"
+				]
+			}
 		},
 		"ogerponcornerstone": {
 			"color": "Gray",
-			"requiredTeraType": "Rock"
+			"requiredTeraType": "Rock",
+			"learnset": null
 		},
 		"ogerponhearthflame": {
 			"color": "Red",
-			"requiredTeraType": "Fire"
+			"requiredTeraType": "Fire",
+			"learnset": null
 		},
 		"ogerponwellspring": {
 			"color": "Blue",
-			"requiredTeraType": "Water"
+			"requiredTeraType": "Water",
+			"learnset": null
 		},
 		"oinkologne": {
 			"evoCondition": null,
@@ -1347,20 +2979,26 @@
 		},
 		"oricoriopau": {
 			"color": "Pink",
-			"changesFrom": "Oricorio"
+			"changesFrom": "Oricorio",
+			"learnset": null
 		},
 		"oricoriopompom": {
 			"color": "Yellow",
-			"changesFrom": "Oricorio"
+			"changesFrom": "Oricorio",
+			"learnset": null
 		},
 		"oricoriosensu": {
 			"color": "Purple",
-			"changesFrom": "Oricorio"
+			"changesFrom": "Oricorio",
+			"learnset": null
 		},
 		"overqwil": {
 			"evoType": "other",
 			"evoMove": null,
 			"evoCondition": "Use Strong style Barb Barrage 20 times"
+		},
+		"palafinhero": {
+			"learnset": null
 		},
 		"palkia": {
 			"tags": [
@@ -1368,10 +3006,24 @@
 			]
 		},
 		"palkiaorigin": {
-			"gen": 8
+			"gen": 8,
+			"learnset": null
 		},
 		"pangoro": {
 			"evoCondition": "with a Dark-type in the party"
+		},
+		"pecharunt": {
+			"learnsetExtra": {
+				"defensecurl": [
+					"9L1"
+				],
+				"meanlook": [
+					"9L1"
+				],
+				"rollout": [
+					"9L1"
+				]
+			}
 		},
 		"persianalola": {
 			"color": "Blue"
@@ -1420,7 +3072,144 @@
 			"eggGroups": [
 				"Undiscovered"
 			],
-			"gen": 4
+			"gen": 4,
+			"learnsetExtra": {
+				"attract": [
+					"4M"
+				],
+				"captivate": [
+					"4M"
+				],
+				"chargebeam": [
+					"4M"
+				],
+				"charm": [
+					"4L1"
+				],
+				"doubleteam": [
+					"4M"
+				],
+				"endure": [
+					"4M"
+				],
+				"facade": [
+					"4M"
+				],
+				"flash": [
+					"4M"
+				],
+				"fling": [
+					"4M"
+				],
+				"frustration": [
+					"4M"
+				],
+				"grassknot": [
+					"4M"
+				],
+				"headbutt": [
+					"4T"
+				],
+				"helpinghand": [
+					"4T",
+					"4S0"
+				],
+				"hiddenpower": [
+					"4M"
+				],
+				"irontail": [
+					"4M"
+				],
+				"lightscreen": [
+					"4M"
+				],
+				"magnetrise": [
+					"4T"
+				],
+				"mudslap": [
+					"4T"
+				],
+				"nastyplot": [
+					"4L18"
+				],
+				"naturalgift": [
+					"4M"
+				],
+				"painsplit": [
+					"4S0"
+				],
+				"protect": [
+					"4M"
+				],
+				"raindance": [
+					"4M"
+				],
+				"rest": [
+					"4M"
+				],
+				"return": [
+					"4M"
+				],
+				"rollout": [
+					"4T"
+				],
+				"secretpower": [
+					"4M"
+				],
+				"shockwave": [
+					"4M"
+				],
+				"signalbeam": [
+					"4T"
+				],
+				"sleeptalk": [
+					"4M"
+				],
+				"snore": [
+					"4T"
+				],
+				"substitute": [
+					"4M"
+				],
+				"swagger": [
+					"4M",
+					"4S0"
+				],
+				"sweetkiss": [
+					"4L13"
+				],
+				"swift": [
+					"4T"
+				],
+				"tailwhip": [
+					"4L5"
+				],
+				"thunder": [
+					"4M"
+				],
+				"thunderbolt": [
+					"4M"
+				],
+				"thundershock": [
+					"4L1"
+				],
+				"thunderwave": [
+					"4M",
+					"4L10"
+				],
+				"toxic": [
+					"4M"
+				],
+				"uproar": [
+					"4T"
+				],
+				"volttackle": [
+					"4S0"
+				]
+			}
+		},
+		"pidgeotmega": {
+			"learnset": null
 		},
 		"pikachu": {
 			"otherFormes": [
@@ -1588,7 +3377,261 @@
 		"pikachustarter": {
 			"eggGroups": [
 				"Undiscovered"
-			]
+			],
+			"learnsetExtra": {
+				"agility": [
+					"9M",
+					"9L24",
+					"8V",
+					"7L27"
+				],
+				"bodyslam": [
+					"9M"
+				],
+				"brickbreak": [
+					"9M",
+					"8V",
+					"7M"
+				],
+				"calmmind": [
+					"8V",
+					"7M"
+				],
+				"chargebeam": [
+					"9M"
+				],
+				"charm": [
+					"9M",
+					"9L1"
+				],
+				"dig": [
+					"9M",
+					"8V",
+					"7M"
+				],
+				"discharge": [
+					"9L32"
+				],
+				"doublekick": [
+					"8V",
+					"7L9"
+				],
+				"doubleteam": [
+					"9L8",
+					"8V",
+					"7L12"
+				],
+				"drainingkiss": [
+					"9M"
+				],
+				"eerieimpulse": [
+					"9M"
+				],
+				"electricterrain": [
+					"9M"
+				],
+				"electroball": [
+					"9M",
+					"9L12"
+				],
+				"encore": [
+					"9M"
+				],
+				"endure": [
+					"9M"
+				],
+				"facade": [
+					"9M",
+					"8V",
+					"7M"
+				],
+				"faketears": [
+					"9M"
+				],
+				"feint": [
+					"9L16"
+				],
+				"fling": [
+					"9M"
+				],
+				"floatyfall": [
+					"8V",
+					"7T"
+				],
+				"grassknot": [
+					"9M"
+				],
+				"growl": [
+					"9L1",
+					"8V",
+					"7L1",
+					"7S0"
+				],
+				"headbutt": [
+					"8V",
+					"7M"
+				],
+				"helpinghand": [
+					"9M",
+					"8V",
+					"7M"
+				],
+				"irontail": [
+					"9L28",
+					"8V",
+					"7M"
+				],
+				"lightscreen": [
+					"9M",
+					"9L40",
+					"8V",
+					"7M",
+					"7L18"
+				],
+				"nastyplot": [
+					"9M",
+					"9L1"
+				],
+				"nuzzle": [
+					"9L1"
+				],
+				"payday": [
+					"8V",
+					"7M"
+				],
+				"pikapapow": [
+					"8V",
+					"7T"
+				],
+				"playnice": [
+					"9L1"
+				],
+				"playrough": [
+					"9M"
+				],
+				"protect": [
+					"9M",
+					"8V",
+					"7M"
+				],
+				"quickattack": [
+					"9L1",
+					"8V",
+					"7L6"
+				],
+				"raindance": [
+					"9M"
+				],
+				"reflect": [
+					"9M",
+					"8V",
+					"7M"
+				],
+				"rest": [
+					"9M",
+					"8V",
+					"7M"
+				],
+				"reversal": [
+					"9M"
+				],
+				"seismictoss": [
+					"8V",
+					"7M"
+				],
+				"slam": [
+					"8V",
+					"7L24"
+				],
+				"sleeptalk": [
+					"9M"
+				],
+				"spark": [
+					"9L20"
+				],
+				"splishysplash": [
+					"8V",
+					"7T"
+				],
+				"substitute": [
+					"9M",
+					"8V",
+					"7M"
+				],
+				"surf": [
+					"9M"
+				],
+				"sweetkiss": [
+					"9L1"
+				],
+				"swift": [
+					"9M"
+				],
+				"tailwhip": [
+					"9L1",
+					"8V",
+					"7L3",
+					"7S0"
+				],
+				"takedown": [
+					"9M"
+				],
+				"terablast": [
+					"9M"
+				],
+				"thief": [
+					"9M"
+				],
+				"thunder": [
+					"9M",
+					"9L44",
+					"8V",
+					"7M",
+					"7L30"
+				],
+				"thunderbolt": [
+					"9M",
+					"9L36",
+					"8V",
+					"7M",
+					"7L21"
+				],
+				"thunderpunch": [
+					"9M",
+					"8V",
+					"7M"
+				],
+				"thundershock": [
+					"9L1",
+					"8V",
+					"7L1",
+					"7S0"
+				],
+				"thunderwave": [
+					"9M",
+					"9L4",
+					"8V",
+					"7M",
+					"7L15"
+				],
+				"toxic": [
+					"8V",
+					"7M"
+				],
+				"trailblaze": [
+					"9M"
+				],
+				"voltswitch": [
+					"9M"
+				],
+				"wildcharge": [
+					"9M"
+				],
+				"zippyzap": [
+					"8V",
+					"7T"
+				]
+			}
 		},
 		"pikachuunova": {
 			"eggGroups": [
@@ -1604,10 +3647,85 @@
 			"gender": "M",
 			"gen": 8
 		},
+		"pinsirmega": {
+			"learnset": null
+		},
+		"plusle": {
+			"learnsetExtra": {
+				"nuzzle": [
+					"9L1"
+				]
+			}
+		},
 		"poipole": {
 			"tags": [
 				"Ultra Beast"
 			]
+		},
+		"politoed": {
+			"learnsetExtra": {
+				"bodyslam": [
+					"9L1"
+				],
+				"bubblebeam": [
+					"9L1"
+				],
+				"doubleedge": [
+					"9L1"
+				],
+				"earthpower": [
+					"9L1"
+				],
+				"hypervoice": [
+					"9L1"
+				],
+				"hypnosis": [
+					"9L1"
+				],
+				"mudshot": [
+					"9L1"
+				],
+				"perishsong": [
+					"9L1"
+				],
+				"swagger": [
+					"9L1"
+				],
+				"watergun": [
+					"9L1"
+				]
+			}
+		},
+		"poliwrath": {
+			"learnsetExtra": {
+				"bellydrum": [
+					"9L1"
+				],
+				"circlethrow": [
+					"9L1"
+				],
+				"doubleedge": [
+					"9L1"
+				],
+				"earthpower": [
+					"9L1"
+				],
+				"hydropump": [
+					"9L1"
+				],
+				"mudshot": [
+					"9L1"
+				],
+				"pound": [
+					"9L1"
+				],
+				"raindance": [
+					"9L1"
+				],
+				"watergun": [
+					"9L1"
+				]
+			}
 		},
 		"poltchageist": {
 			"evos": [
@@ -1651,7 +3769,128 @@
 			],
 			"eggGroups": [
 				"Undiscovered"
-			]
+			],
+			"learnsetExtra": {
+				"absorb": [
+					"9L6"
+				],
+				"astonish": [
+					"9L1"
+				],
+				"calmmind": [
+					"9M"
+				],
+				"curse": [
+					"9M"
+				],
+				"endure": [
+					"9M"
+				],
+				"energyball": [
+					"9M"
+				],
+				"foulplay": [
+					"9M",
+					"9L18"
+				],
+				"gigadrain": [
+					"9M",
+					"9L42"
+				],
+				"grassyterrain": [
+					"9M"
+				],
+				"hex": [
+					"9M",
+					"9L30"
+				],
+				"imprison": [
+					"9M"
+				],
+				"irondefense": [
+					"9M"
+				],
+				"leafstorm": [
+					"9M",
+					"9L60"
+				],
+				"lifedew": [
+					"9L12"
+				],
+				"magicalleaf": [
+					"9M"
+				],
+				"megadrain": [
+					"9L24"
+				],
+				"memento": [
+					"9L54"
+				],
+				"nastyplot": [
+					"9M"
+				],
+				"nightshade": [
+					"9M"
+				],
+				"painsplit": [
+					"9M"
+				],
+				"phantomforce": [
+					"9M"
+				],
+				"poltergeist": [
+					"9M"
+				],
+				"protect": [
+					"9M"
+				],
+				"psychup": [
+					"9M"
+				],
+				"ragepowder": [
+					"9L36"
+				],
+				"reflect": [
+					"9M"
+				],
+				"rest": [
+					"9M"
+				],
+				"scald": [
+					"9M"
+				],
+				"shadowball": [
+					"9M",
+					"9L48"
+				],
+				"sleeptalk": [
+					"9M"
+				],
+				"solarbeam": [
+					"9M"
+				],
+				"spite": [
+					"9M"
+				],
+				"stunspore": [
+					"9L1"
+				],
+				"substitute": [
+					"9M"
+				],
+				"terablast": [
+					"9M"
+				],
+				"trickroom": [
+					"9M"
+				],
+				"uproar": [
+					"9M"
+				],
+				"withdraw": [
+					"9L1"
+				]
+			}
 		},
 		"polteageist": {
 			"prevo": "Sinistea",
@@ -1692,7 +3931,216 @@
 			"evoItem": "Chipped Pot",
 			"eggGroups": [
 				"Undiscovered"
-			]
+			],
+			"learnsetExtra": {
+				"allyswitch": [
+					"8M"
+				],
+				"aromatherapy": [
+					"8L30"
+				],
+				"aromaticmist": [
+					"9L1",
+					"8L1"
+				],
+				"astonish": [
+					"9L1",
+					"8L1"
+				],
+				"batonpass": [
+					"9M",
+					"8M"
+				],
+				"calmmind": [
+					"9M"
+				],
+				"confuseray": [
+					"9M"
+				],
+				"curse": [
+					"9M",
+					"9L66",
+					"8L66"
+				],
+				"darkpulse": [
+					"9M",
+					"8M"
+				],
+				"endure": [
+					"9M",
+					"8M"
+				],
+				"facade": [
+					"9M",
+					"8M"
+				],
+				"foulplay": [
+					"9M",
+					"8M"
+				],
+				"gigadrain": [
+					"9M",
+					"9L36",
+					"8M",
+					"8L36"
+				],
+				"gigaimpact": [
+					"9M",
+					"8M"
+				],
+				"hex": [
+					"9M",
+					"8M"
+				],
+				"hyperbeam": [
+					"9M",
+					"8M"
+				],
+				"imprison": [
+					"9M",
+					"8M"
+				],
+				"lightscreen": [
+					"9M",
+					"8M"
+				],
+				"magicalleaf": [
+					"9M"
+				],
+				"megadrain": [
+					"9L1",
+					"8L1"
+				],
+				"memento": [
+					"9L54",
+					"8L54"
+				],
+				"metronome": [
+					"9M",
+					"8M"
+				],
+				"nastyplot": [
+					"9M",
+					"9L42",
+					"8M",
+					"8L42"
+				],
+				"nightshade": [
+					"9M"
+				],
+				"painsplit": [
+					"9M"
+				],
+				"payback": [
+					"8M"
+				],
+				"phantomforce": [
+					"9M",
+					"8M"
+				],
+				"poltergeist": [
+					"9M",
+					"8T"
+				],
+				"protect": [
+					"9M",
+					"9L18",
+					"8M",
+					"8L18"
+				],
+				"psybeam": [
+					"9M"
+				],
+				"psychic": [
+					"9M",
+					"8M"
+				],
+				"psyshock": [
+					"9M",
+					"8M"
+				],
+				"reflect": [
+					"9M",
+					"8M"
+				],
+				"rest": [
+					"9M",
+					"8M"
+				],
+				"round": [
+					"8M"
+				],
+				"selfdestruct": [
+					"8M"
+				],
+				"shadowball": [
+					"9M",
+					"9L48",
+					"8M",
+					"8L48"
+				],
+				"shellsmash": [
+					"9L60",
+					"8L60"
+				],
+				"skillswap": [
+					"9M"
+				],
+				"sleeptalk": [
+					"9M",
+					"8M"
+				],
+				"snore": [
+					"8M"
+				],
+				"spite": [
+					"9M"
+				],
+				"storedpower": [
+					"9M",
+					"8M"
+				],
+				"strengthsap": [
+					"9L1",
+					"8L1"
+				],
+				"substitute": [
+					"9M",
+					"8M"
+				],
+				"suckerpunch": [
+					"9L24",
+					"8L24"
+				],
+				"sweetscent": [
+					"9L30"
+				],
+				"teatime": [
+					"9L0",
+					"8L0"
+				],
+				"terablast": [
+					"9M"
+				],
+				"trick": [
+					"9M",
+					"8M"
+				],
+				"trickroom": [
+					"9M"
+				],
+				"willowisp": [
+					"9M",
+					"8M"
+				],
+				"withdraw": [
+					"9L1",
+					"8L1"
+				],
+				"wonderroom": [
+					"8M"
+				]
+			}
 		},
 		"ponytagalar": {
 			"color": "White"
@@ -1707,6 +4155,12 @@
 				"Gourgeist"
 			]
 		},
+		"pumpkaboolarge": {
+			"learnset": null
+		},
+		"pumpkaboosmall": {
+			"learnset": null
+		},
 		"pyroar": {
 			"baseForme": null,
 			"cosmeticFormes": null,
@@ -1718,14 +4172,36 @@
 		"pyroarmega": {
 			"gen": 9
 		},
+		"quaquaval": {
+			"learnsetExtra": {
+				"counter": [
+					"9L1"
+				]
+			}
+		},
 		"quaxly": {
 			"color": "Blue"
 		},
 		"qwilfishhisui": {
 			"color": "Black"
 		},
+		"rabsca": {
+			"learnsetExtra": {
+				"psychup": [
+					"9L1"
+				],
+				"safeguard": [
+					"9L1"
+				]
+			}
+		},
 		"ragingbolt": {
-			"tags": null
+			"tags": null,
+			"learnsetExtra": {
+				"ancientpower": [
+					"9L1"
+				]
+			}
 		},
 		"raichualola": {
 			"color": "Brown"
@@ -1758,7 +4234,15 @@
 		},
 		"rayquazamega": {
 			"changesFrom": null,
-			"requiredMove": "Dragon Ascent"
+			"requiredMove": "Dragon Ascent",
+			"learnset": null
+		},
+		"regigigas": {
+			"learnsetExtra": {
+				"megapunch": [
+					"9M"
+				]
+			}
 		},
 		"reshiram": {
 			"tags": [
@@ -1780,7 +4264,21 @@
 			"canHatch": true
 		},
 		"roaringmoon": {
-			"color": "Blue"
+			"color": "Blue",
+			"learnsetExtra": {
+				"breakingswipe": [
+					"9L1"
+				],
+				"jawlock": [
+					"9L1"
+				],
+				"scaleshot": [
+					"9L1"
+				],
+				"sunnyday": [
+					"9L1"
+				]
+			}
 		},
 		"rockruff": {
 			"abilities": {
@@ -1800,6 +4298,12 @@
 		},
 		"runerigus": {
 			"evoCondition": "Have 49+ HP lost and walk under stone sculpture in Dusty Bowl"
+		},
+		"sableyemega": {
+			"learnset": null
+		},
+		"salamencemega": {
+			"learnset": null
 		},
 		"salazzle": {
 			"evoCondition": null
@@ -1822,7 +4326,61 @@
 			"color": "White"
 		},
 		"sandslashalola": {
-			"color": "Blue"
+			"color": "Blue",
+			"learnsetExtra": {
+				"blizzard": [
+					"9L1"
+				],
+				"defensecurl": [
+					"9L1"
+				],
+				"furycutter": [
+					"9L1"
+				],
+				"furyswipes": [
+					"9L1"
+				],
+				"gyroball": [
+					"9L1"
+				],
+				"irondefense": [
+					"9L1"
+				],
+				"ironhead": [
+					"9L1"
+				],
+				"metalburst": [
+					"9L1"
+				],
+				"mist": [
+					"9L1"
+				],
+				"powdersnow": [
+					"9L1"
+				],
+				"rapidspin": [
+					"9L1"
+				],
+				"rollout": [
+					"9L1"
+				],
+				"scratch": [
+					"9L1"
+				],
+				"snowscape": [
+					"9L1"
+				],
+				"swift": [
+					"9L1"
+				]
+			}
+		},
+		"sandyshocks": {
+			"learnsetExtra": {
+				"sunnyday": [
+					"9L1"
+				]
+			}
 		},
 		"sawsbuck": {
 			"prevo": "Deerling",
@@ -1846,11 +4404,62 @@
 			"cosmeticFormes": null,
 			"formeOrder": null
 		},
+		"sceptile": {
+			"learnsetExtra": {
+				"energyball": [
+					"9L1"
+				],
+				"falseswipe": [
+					"9L1"
+				],
+				"furycutter": [
+					"9L1"
+				],
+				"shedtail": [
+					"9L1"
+				],
+				"xscissor": [
+					"9L1"
+				]
+			}
+		},
+		"sceptilemega": {
+			"learnset": null
+		},
+		"scizormega": {
+			"learnset": null
+		},
 		"scolipedemega": {
 			"gen": 9
 		},
 		"scraftymega": {
 			"gen": 9
+		},
+		"screamtail": {
+			"learnsetExtra": {
+				"sunnyday": [
+					"9L1"
+				]
+			}
+		},
+		"sharpedomega": {
+			"learnset": null
+		},
+		"shaymin": {
+			"learnsetExtra": {
+				"airslash": [
+					"9L64"
+				],
+				"leafstorm": [
+					"9L91"
+				],
+				"quickattack": [
+					"9L28"
+				]
+			}
+		},
+		"shayminsky": {
+			"learnset": null
 		},
 		"shedinja": {
 			"evoType": null,
@@ -1872,6 +4481,61 @@
 		},
 		"shelloseast": {
 			"color": "Blue"
+		},
+		"shiftry": {
+			"learnsetExtra": {
+				"absorb": [
+					"9L1"
+				],
+				"astonish": [
+					"9L1"
+				],
+				"beatup": [
+					"9L1"
+				],
+				"explosion": [
+					"9L1"
+				],
+				"extrasensory": [
+					"9L1"
+				],
+				"fakeout": [
+					"9L1"
+				],
+				"growth": [
+					"9L1"
+				],
+				"harden": [
+					"9L1"
+				],
+				"megadrain": [
+					"9L1"
+				],
+				"razorleaf": [
+					"9L1"
+				],
+				"rollout": [
+					"9L1"
+				],
+				"suckerpunch": [
+					"9L1"
+				],
+				"swagger": [
+					"9L1"
+				],
+				"synthesis": [
+					"9L1"
+				],
+				"tackle": [
+					"9L1"
+				],
+				"torment": [
+					"9L1"
+				],
+				"whirlwind": [
+					"9L1"
+				]
+			}
 		},
 		"silvally": {
 			"otherFormes": [
@@ -1956,7 +4620,136 @@
 			"evoItem": "Masterpiece Teacup",
 			"eggGroups": [
 				"Undiscovered"
-			]
+			],
+			"learnsetExtra": {
+				"absorb": [
+					"9L6"
+				],
+				"astonish": [
+					"9L1"
+				],
+				"calmmind": [
+					"9M"
+				],
+				"curse": [
+					"9M"
+				],
+				"endure": [
+					"9M"
+				],
+				"energyball": [
+					"9M"
+				],
+				"foulplay": [
+					"9M",
+					"9L18"
+				],
+				"gigadrain": [
+					"9M"
+				],
+				"grassyterrain": [
+					"9M"
+				],
+				"hex": [
+					"9M",
+					"9L30"
+				],
+				"hyperbeam": [
+					"9M"
+				],
+				"imprison": [
+					"9M"
+				],
+				"irondefense": [
+					"9M"
+				],
+				"leafstorm": [
+					"9M",
+					"9L60"
+				],
+				"lifedew": [
+					"9L12"
+				],
+				"magicalleaf": [
+					"9M"
+				],
+				"matchagotcha": [
+					"9L0"
+				],
+				"megadrain": [
+					"9L24"
+				],
+				"memento": [
+					"9L54"
+				],
+				"nastyplot": [
+					"9M"
+				],
+				"nightshade": [
+					"9M"
+				],
+				"painsplit": [
+					"9M"
+				],
+				"phantomforce": [
+					"9M"
+				],
+				"poltergeist": [
+					"9M"
+				],
+				"protect": [
+					"9M"
+				],
+				"psychup": [
+					"9M"
+				],
+				"ragepowder": [
+					"9L36"
+				],
+				"reflect": [
+					"9M"
+				],
+				"rest": [
+					"9M"
+				],
+				"scald": [
+					"9M"
+				],
+				"shadowball": [
+					"9M",
+					"9L48"
+				],
+				"sleeptalk": [
+					"9M"
+				],
+				"solarbeam": [
+					"9M"
+				],
+				"spite": [
+					"9M"
+				],
+				"strengthsap": [
+					"9L42"
+				],
+				"stunspore": [
+					"9L1"
+				],
+				"substitute": [
+					"9M"
+				],
+				"terablast": [
+					"9M"
+				],
+				"trickroom": [
+					"9M"
+				],
+				"uproar": [
+					"9M"
+				],
+				"withdraw": [
+					"9L1"
+				]
+			}
 		},
 		"sinistea": {
 			"evos": [
@@ -1999,7 +4792,190 @@
 			],
 			"eggGroups": [
 				"Undiscovered"
-			]
+			],
+			"learnsetExtra": {
+				"allyswitch": [
+					"9E",
+					"8M"
+				],
+				"aromatherapy": [
+					"8L30",
+					"8S0"
+				],
+				"aromaticmist": [
+					"9L6",
+					"8L6"
+				],
+				"astonish": [
+					"9L1",
+					"8L1"
+				],
+				"batonpass": [
+					"9M",
+					"8M"
+				],
+				"calmmind": [
+					"9M"
+				],
+				"celebrate": [
+					"8S0"
+				],
+				"confuseray": [
+					"9M"
+				],
+				"curse": [
+					"9M"
+				],
+				"darkpulse": [
+					"9M",
+					"8M"
+				],
+				"endure": [
+					"9M",
+					"8M"
+				],
+				"facade": [
+					"9M",
+					"8M"
+				],
+				"foulplay": [
+					"9M",
+					"8M"
+				],
+				"gigadrain": [
+					"9M",
+					"9L36",
+					"8M",
+					"8L36"
+				],
+				"hex": [
+					"9M",
+					"8M"
+				],
+				"imprison": [
+					"9M",
+					"8M"
+				],
+				"magicalleaf": [
+					"9M"
+				],
+				"megadrain": [
+					"9L12",
+					"8L12"
+				],
+				"memento": [
+					"9L54",
+					"8L54",
+					"8S0"
+				],
+				"metronome": [
+					"9M",
+					"8M",
+					"8S0"
+				],
+				"nastyplot": [
+					"9M",
+					"9L42",
+					"8M",
+					"8L42"
+				],
+				"nightshade": [
+					"9M"
+				],
+				"payback": [
+					"8M"
+				],
+				"phantomforce": [
+					"9M",
+					"8M"
+				],
+				"poltergeist": [
+					"9M",
+					"8T"
+				],
+				"protect": [
+					"9M",
+					"8M",
+					"8L18"
+				],
+				"psybeam": [
+					"9M"
+				],
+				"psychic": [
+					"9M",
+					"8M"
+				],
+				"psyshock": [
+					"9M",
+					"8M"
+				],
+				"rest": [
+					"9M",
+					"8M"
+				],
+				"round": [
+					"8M"
+				],
+				"shadowball": [
+					"9M",
+					"9L48",
+					"8M",
+					"8L48"
+				],
+				"shellsmash": [
+					"9L60",
+					"8L60"
+				],
+				"skillswap": [
+					"9M"
+				],
+				"sleeptalk": [
+					"9M",
+					"8M"
+				],
+				"snore": [
+					"8M"
+				],
+				"spite": [
+					"9M"
+				],
+				"storedpower": [
+					"9M",
+					"8M"
+				],
+				"substitute": [
+					"9M",
+					"8M"
+				],
+				"suckerpunch": [
+					"9L24",
+					"8L24"
+				],
+				"sweetscent": [
+					"9L30"
+				],
+				"terablast": [
+					"9M"
+				],
+				"trick": [
+					"9M",
+					"8M"
+				],
+				"trickroom": [
+					"9M"
+				],
+				"willowisp": [
+					"9M",
+					"8M"
+				],
+				"withdraw": [
+					"9L1",
+					"8L1"
+				],
+				"wonderroom": [
+					"8M"
+				]
+			}
 		},
 		"sirfetchd": {
 			"evoCondition": "Land 3 critical hits in 1 battle"
@@ -2007,14 +4983,65 @@
 		"skarmorymega": {
 			"gen": 9
 		},
+		"skeledirge": {
+			"learnsetExtra": {
+				"sing": [
+					"9L1"
+				],
+				"yawn": [
+					"9L1"
+				]
+			}
+		},
 		"sliggoohisui": {
 			"evoRegion": null
 		},
 		"slitherwing": {
-			"color": "White"
+			"color": "White",
+			"learnsetExtra": {
+				"sunnyday": [
+					"9L1"
+				]
+			}
+		},
+		"slowbro": {
+			"learnsetExtra": {
+				"futuresight": [
+					"9L1"
+				]
+			}
 		},
 		"slowbrogalar": {
 			"changesFrom": null
+		},
+		"slowbromega": {
+			"learnset": null
+		},
+		"slowking": {
+			"learnsetExtra": {
+				"chillyreception": [
+					"9L1"
+				],
+				"futuresight": [
+					"9L1"
+				]
+			}
+		},
+		"slowkinggalar": {
+			"learnsetExtra": {
+				"chillyreception": [
+					"9L1"
+				],
+				"futuresight": [
+					"9L1"
+				],
+				"toxic": [
+					"9L1"
+				],
+				"waterfall": [
+					"9L1"
+				]
+			}
 		},
 		"smoochum": {
 			"canHatch": true
@@ -2047,13 +5074,16 @@
 			"baseForme": "Green"
 		},
 		"squawkabillyblue": {
-			"color": "Blue"
+			"color": "Blue",
+			"learnset": null
 		},
 		"squawkabillywhite": {
-			"color": "White"
+			"color": "White",
+			"learnset": null
 		},
 		"squawkabillyyellow": {
-			"color": "Yellow"
+			"color": "Yellow",
+			"learnset": null
 		},
 		"stakataka": {
 			"tags": [
@@ -2067,11 +5097,43 @@
 		"starmiemega": {
 			"gen": 9
 		},
+		"steelixmega": {
+			"learnset": null
+		},
 		"stunfiskgalar": {
 			"color": "Green"
 		},
 		"sudowoodo": {
 			"canHatch": true
+		},
+		"suicune": {
+			"learnsetExtra": {
+				"extremespeed": [
+					"9L1"
+				],
+				"sheercold": [
+					"9L1"
+				]
+			}
+		},
+		"swampert": {
+			"learnsetExtra": {
+				"earthquake": [
+					"9L1"
+				],
+				"hammerarm": [
+					"9L1"
+				],
+				"rocksmash": [
+					"9L1"
+				],
+				"surf": [
+					"9L1"
+				]
+			}
+		},
+		"swampertmega": {
+			"learnset": null
 		},
 		"sylveon": {
 			"evoType": "levelExtra",
@@ -2093,6 +5155,9 @@
 			},
 			"color": "Red",
 			"battleOnly": "Tatsugiri"
+		},
+		"tatsugiridroopy": {
+			"learnset": null
 		},
 		"tatsugiridroopymega": {
 			"abilities": {
@@ -2129,11 +5194,16 @@
 		},
 		"terapagosstellar": {
 			"battleOnly": "Terapagos",
-			"requiredTeraType": "Stellar"
+			"requiredTeraType": "Stellar",
+			"learnset": null
 		},
 		"terapagosterastal": {
 			"requiredAbility": null,
-			"requiredTeraType": "Stellar"
+			"requiredTeraType": "Stellar",
+			"learnset": null
+		},
+		"thundurustherian": {
+			"learnset": null
 		},
 		"togedemarutotem": {
 			"abilities": {
@@ -2145,6 +5215,9 @@
 		},
 		"togepi": {
 			"canHatch": true
+		},
+		"tornadustherian": {
+			"learnset": null
 		},
 		"toxel": {
 			"evos": [
@@ -2166,8 +5239,18 @@
 		"toxtricitylowkeygmax": {
 			"battleOnly": "Toxtricity-Low-Key"
 		},
+		"trumbeak": {
+			"learnsetExtra": {
+				"echoedvoice": [
+					"9L1"
+				]
+			}
+		},
 		"typhlosionhisui": {
 			"evoRegion": null
+		},
+		"tyranitarmega": {
+			"learnset": null
 		},
 		"tyrogue": {
 			"canHatch": true
@@ -2239,7 +5322,12 @@
 		},
 		"ursalunabloodmoon": {
 			"gender": "M",
-			"gen": 9
+			"gen": 9,
+			"learnsetExtra": {
+				"moonlight": [
+					"9L1"
+				]
+			}
 		},
 		"urshifu": {
 			"evoType": "other",
@@ -2260,19 +5348,126 @@
 		"urshifurapidstrikegmax": {
 			"battleOnly": "Urshifu-Rapid-Strike"
 		},
+		"uxie": {
+			"learnsetExtra": {
+				"allyswitch": [
+					"9L1"
+				],
+				"expandingforce": [
+					"9L1"
+				],
+				"irontail": [
+					"9L1"
+				],
+				"magicroom": [
+					"9L1"
+				],
+				"psychocut": [
+					"9L1"
+				],
+				"round": [
+					"9L1"
+				],
+				"safeguard": [
+					"9L1"
+				],
+				"snore": [
+					"9L1"
+				],
+				"triattack": [
+					"9L1"
+				],
+				"wonderroom": [
+					"9L1"
+				]
+			}
+		},
 		"venusaur": {
 			"canGigantamax": "G-Max Vine Lash"
+		},
+		"venusaurmega": {
+			"learnset": null
 		},
 		"vespiquen": {
 			"evoCondition": null
 		},
+		"vibrava": {
+			"learnsetExtra": {
+				"astonish": [
+					"9L1"
+				],
+				"bulldoze": [
+					"9L1"
+				],
+				"crunch": [
+					"9L1"
+				],
+				"fissure": [
+					"9L1"
+				],
+				"superpower": [
+					"9L1"
+				],
+				"supersonic": [
+					"9L1"
+				]
+			}
+		},
+		"victreebel": {
+			"learnsetExtra": {
+				"gastroacid": [
+					"9L1"
+				],
+				"powerwhip": [
+					"9L1"
+				],
+				"spitup": [
+					"9L1"
+				],
+				"stockpile": [
+					"9L1"
+				],
+				"swallow": [
+					"9L1"
+				]
+			}
+		},
 		"victreebelmega": {
 			"gen": 9
+		},
+		"vikavolt": {
+			"learnsetExtra": {
+				"bugbite": [
+					"9L1"
+				],
+				"dig": [
+					"9L1"
+				],
+				"irondefense": [
+					"9L1"
+				],
+				"mudslap": [
+					"9L1"
+				],
+				"visegrip": [
+					"9L1"
+				],
+				"xscissor": [
+					"9L1"
+				]
+			}
 		},
 		"vikavolttotem": {
 			"tags": [
 				"True Past"
 			]
+		},
+		"virizion": {
+			"learnsetExtra": {
+				"takedown": [
+					"9L1"
+				]
+			}
 		},
 		"vivillon": {
 			"color": "Pink",
@@ -2360,7 +5555,303 @@
 			"evoLevel": 12,
 			"eggGroups": [
 				"Bug"
-			]
+			],
+			"learnsetExtra": {
+				"acrobatics": [
+					"9M",
+					"7M",
+					"6M"
+				],
+				"aerialace": [
+					"7M",
+					"6M"
+				],
+				"aircutter": [
+					"9M"
+				],
+				"airslash": [
+					"9M"
+				],
+				"aromatherapy": [
+					"7L31",
+					"6L31"
+				],
+				"attract": [
+					"7M",
+					"6M"
+				],
+				"bugbite": [
+					"7T",
+					"6T"
+				],
+				"bugbuzz": [
+					"9M",
+					"9L35",
+					"7L35",
+					"6L35"
+				],
+				"calmmind": [
+					"7M",
+					"6M"
+				],
+				"confide": [
+					"7M",
+					"6M"
+				],
+				"confuseray": [
+					"9M"
+				],
+				"defog": [
+					"7T"
+				],
+				"doubleteam": [
+					"7M",
+					"6M"
+				],
+				"drainingkiss": [
+					"9M",
+					"9L25",
+					"7L25",
+					"6L25"
+				],
+				"dreameater": [
+					"7M",
+					"6M"
+				],
+				"electroweb": [
+					"7T",
+					"6T"
+				],
+				"endeavor": [
+					"7T",
+					"6T"
+				],
+				"endure": [
+					"9M"
+				],
+				"energyball": [
+					"9M",
+					"7M",
+					"6M"
+				],
+				"facade": [
+					"9M",
+					"7M",
+					"6M"
+				],
+				"flash": [
+					"6M"
+				],
+				"frustration": [
+					"7M",
+					"6M"
+				],
+				"gigadrain": [
+					"9M",
+					"7T",
+					"6T"
+				],
+				"gigaimpact": [
+					"9M",
+					"7M",
+					"6M"
+				],
+				"gust": [
+					"9L0",
+					"7L1",
+					"6L1",
+					"6S0"
+				],
+				"hiddenpower": [
+					"7M",
+					"6M"
+				],
+				"holdhands": [
+					"6S0"
+				],
+				"hurricane": [
+					"9M",
+					"9L50",
+					"7L50",
+					"6L50"
+				],
+				"hyperbeam": [
+					"9M",
+					"7M",
+					"6M"
+				],
+				"infestation": [
+					"7M",
+					"6M"
+				],
+				"irondefense": [
+					"9M"
+				],
+				"laserfocus": [
+					"7T"
+				],
+				"lightscreen": [
+					"9M",
+					"9L12",
+					"7M",
+					"7L12",
+					"6M",
+					"6L1",
+					"6S0"
+				],
+				"poisonpowder": [
+					"9L1",
+					"7L1",
+					"6L1"
+				],
+				"pollenpuff": [
+					"9M"
+				],
+				"pounce": [
+					"9M"
+				],
+				"powder": [
+					"7L1",
+					"6L1"
+				],
+				"protect": [
+					"9M",
+					"7M",
+					"6M"
+				],
+				"psybeam": [
+					"9M",
+					"9L17",
+					"7L17",
+					"6L17"
+				],
+				"psychic": [
+					"9M",
+					"7M",
+					"6M"
+				],
+				"psychup": [
+					"7M",
+					"6M"
+				],
+				"quiverdance": [
+					"9L45",
+					"7L45",
+					"6L45"
+				],
+				"raindance": [
+					"9M",
+					"7M",
+					"6M"
+				],
+				"rest": [
+					"9M",
+					"7M",
+					"6M"
+				],
+				"return": [
+					"7M",
+					"6M"
+				],
+				"roost": [
+					"7M",
+					"6M"
+				],
+				"round": [
+					"7M",
+					"6M"
+				],
+				"safeguard": [
+					"9L31",
+					"7M",
+					"7L41",
+					"6M",
+					"6L41"
+				],
+				"secretpower": [
+					"6M"
+				],
+				"signalbeam": [
+					"7T",
+					"6T"
+				],
+				"sleeppowder": [
+					"9L1",
+					"7L1",
+					"6L1"
+				],
+				"sleeptalk": [
+					"9M",
+					"7M",
+					"6M"
+				],
+				"snore": [
+					"7T",
+					"6T"
+				],
+				"solarbeam": [
+					"9M",
+					"7M",
+					"6M"
+				],
+				"strugglebug": [
+					"9M",
+					"9L1",
+					"7L1",
+					"6M",
+					"6L12",
+					"6S0"
+				],
+				"stunspore": [
+					"9L1",
+					"7L1",
+					"6L1"
+				],
+				"substitute": [
+					"9M",
+					"7M",
+					"6M"
+				],
+				"sunnyday": [
+					"9M",
+					"7M",
+					"6M"
+				],
+				"supersonic": [
+					"9L21",
+					"7L21",
+					"6L21"
+				],
+				"swagger": [
+					"7M",
+					"6M"
+				],
+				"swift": [
+					"9M"
+				],
+				"tailwind": [
+					"9M",
+					"7T",
+					"6T"
+				],
+				"terablast": [
+					"9M"
+				],
+				"thief": [
+					"9M",
+					"7M",
+					"6M"
+				],
+				"toxic": [
+					"7M",
+					"6M"
+				],
+				"uturn": [
+					"9M",
+					"7M",
+					"6M"
+				]
+			}
 		},
 		"vivillongarden": {
 			"color": "Green"
@@ -2417,7 +5908,301 @@
 			"color": "Red",
 			"eggGroups": [
 				"Bug"
-			]
+			],
+			"learnsetExtra": {
+				"acrobatics": [
+					"9M",
+					"7M",
+					"6M"
+				],
+				"aerialace": [
+					"7M",
+					"6M"
+				],
+				"aircutter": [
+					"9M"
+				],
+				"airslash": [
+					"9M"
+				],
+				"aromatherapy": [
+					"7L31",
+					"6L31"
+				],
+				"attract": [
+					"7M",
+					"6M"
+				],
+				"bugbite": [
+					"7T",
+					"6T"
+				],
+				"bugbuzz": [
+					"9M",
+					"9L35",
+					"7L35",
+					"6L35"
+				],
+				"calmmind": [
+					"7M",
+					"6M"
+				],
+				"confide": [
+					"7M",
+					"6M"
+				],
+				"confuseray": [
+					"9M"
+				],
+				"defog": [
+					"7T"
+				],
+				"doubleteam": [
+					"7M",
+					"6M"
+				],
+				"drainingkiss": [
+					"9M",
+					"9L25",
+					"7L25",
+					"6L25"
+				],
+				"dreameater": [
+					"7M",
+					"6M"
+				],
+				"electroweb": [
+					"7T",
+					"6T"
+				],
+				"endeavor": [
+					"7T",
+					"6T"
+				],
+				"endure": [
+					"9M"
+				],
+				"energyball": [
+					"9M",
+					"7M",
+					"6M"
+				],
+				"facade": [
+					"9M",
+					"7M",
+					"6M"
+				],
+				"flash": [
+					"6M"
+				],
+				"frustration": [
+					"7M",
+					"6M"
+				],
+				"gigadrain": [
+					"9M",
+					"7T",
+					"6T"
+				],
+				"gigaimpact": [
+					"9M",
+					"7M",
+					"6M"
+				],
+				"gust": [
+					"9L0",
+					"7L1",
+					"6L1",
+					"6S0"
+				],
+				"hiddenpower": [
+					"7M",
+					"6M"
+				],
+				"hurricane": [
+					"9M",
+					"9L50",
+					"7L50",
+					"6L50"
+				],
+				"hyperbeam": [
+					"9M",
+					"7M",
+					"6M"
+				],
+				"infestation": [
+					"7M",
+					"6M"
+				],
+				"irondefense": [
+					"9M"
+				],
+				"laserfocus": [
+					"7T"
+				],
+				"lightscreen": [
+					"9M",
+					"9L12",
+					"7M",
+					"7L12",
+					"6M",
+					"6L1",
+					"6S0"
+				],
+				"poisonpowder": [
+					"9L1",
+					"7L1",
+					"6L1"
+				],
+				"pollenpuff": [
+					"9M"
+				],
+				"pounce": [
+					"9M"
+				],
+				"powder": [
+					"7L1",
+					"6L1"
+				],
+				"protect": [
+					"9M",
+					"7M",
+					"6M"
+				],
+				"psybeam": [
+					"9M",
+					"9L17",
+					"7L17",
+					"6L17"
+				],
+				"psychic": [
+					"9M",
+					"7M",
+					"6M"
+				],
+				"psychup": [
+					"7M",
+					"6M"
+				],
+				"quiverdance": [
+					"9L45",
+					"7L45",
+					"6L45"
+				],
+				"raindance": [
+					"9M",
+					"7M",
+					"6M"
+				],
+				"rest": [
+					"9M",
+					"7M",
+					"6M"
+				],
+				"return": [
+					"7M",
+					"6M"
+				],
+				"roost": [
+					"7M",
+					"6M"
+				],
+				"round": [
+					"7M",
+					"6M"
+				],
+				"safeguard": [
+					"9L31",
+					"7M",
+					"7L41",
+					"6M",
+					"6L41"
+				],
+				"secretpower": [
+					"6M"
+				],
+				"signalbeam": [
+					"7T",
+					"6T"
+				],
+				"sleeppowder": [
+					"9L1",
+					"7L1",
+					"6L1"
+				],
+				"sleeptalk": [
+					"9M",
+					"7M",
+					"6M"
+				],
+				"snore": [
+					"7T",
+					"6T"
+				],
+				"solarbeam": [
+					"9M",
+					"7M",
+					"6M"
+				],
+				"strugglebug": [
+					"9M",
+					"9L1",
+					"7L1",
+					"6M",
+					"6L12",
+					"6S0"
+				],
+				"stunspore": [
+					"9L1",
+					"7L1",
+					"6L1",
+					"6S0"
+				],
+				"substitute": [
+					"9M",
+					"7M",
+					"6M"
+				],
+				"sunnyday": [
+					"9M",
+					"7M",
+					"6M"
+				],
+				"supersonic": [
+					"9L21",
+					"7L21",
+					"6L21"
+				],
+				"swagger": [
+					"7M",
+					"6M"
+				],
+				"swift": [
+					"9M"
+				],
+				"tailwind": [
+					"9M",
+					"7T",
+					"6T"
+				],
+				"terablast": [
+					"9M"
+				],
+				"thief": [
+					"9M",
+					"7M",
+					"6M"
+				],
+				"toxic": [
+					"7M",
+					"6M"
+				],
+				"uturn": [
+					"9M",
+					"7M",
+					"6M"
+				]
+			}
 		},
 		"vivillonpolar": {
 			"color": "Blue"
@@ -2443,8 +6228,21 @@
 		"vulpixalola": {
 			"color": "White"
 		},
+		"walkingwake": {
+			"learnsetExtra": {
+				"honeclaws": [
+					"9L1"
+				],
+				"sunnyday": [
+					"9L1"
+				]
+			}
+		},
 		"weezinggalar": {
 			"color": "Gray"
+		},
+		"wishiwashischool": {
+			"learnset": null
 		},
 		"wobbuffet": {
 			"canHatch": true
@@ -2491,6 +6289,13 @@
 				"Ultra Beast"
 			]
 		},
+		"yanmega": {
+			"learnsetExtra": {
+				"hypnosis": [
+					"9L1"
+				]
+			}
+		},
 		"yveltal": {
 			"tags": [
 				"Restricted Legendary"
@@ -2516,6 +6321,46 @@
 		"zamazentacrowned": {
 			"cannotDynamax": true
 		},
+		"zangoose": {
+			"learnsetExtra": {
+				"bellydrum": [
+					"9L1"
+				],
+				"counter": [
+					"9L1"
+				],
+				"curse": [
+					"9L1"
+				],
+				"disable": [
+					"9L1"
+				],
+				"doublehit": [
+					"9L1"
+				],
+				"doublekick": [
+					"9L1"
+				],
+				"feint": [
+					"9L1"
+				],
+				"finalgambit": [
+					"9L1"
+				],
+				"flail": [
+					"9L1"
+				],
+				"furyswipes": [
+					"9L1"
+				],
+				"nightslash": [
+					"9L1"
+				],
+				"quickguard": [
+					"9L1"
+				]
+			}
+		},
 		"zarude": {
 			"color": "Black"
 		},
@@ -2538,6 +6383,13 @@
 		},
 		"zigzagoongalar": {
 			"color": "White"
+		},
+		"zoruahisui": {
+			"learnsetExtra": {
+				"spite": [
+					"9L28"
+				]
+			}
 		},
 		"zygarde": {
 			"abilities": {
@@ -2577,7 +6429,8 @@
 				"Zygarde",
 				"Zygarde-10%"
 			],
-			"gen": 7
+			"gen": 7,
+			"learnset": null
 		},
 		"zygardemega": {
 			"abilities": {

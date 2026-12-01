@@ -98,7 +98,8 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"terablast": PackedStringArray("9M"),
 &"thunder": PackedStringArray("9M"),
 &"thunderbolt": PackedStringArray("9M"),
-&"trailblaze": PackedStringArray("9M")
+&"trailblaze": PackedStringArray("9M"),
+&"wideguard": PackedStringArray("9L1")
 })
 pending_callbacks = PackedStringArray()
 id = &"bastiodon"

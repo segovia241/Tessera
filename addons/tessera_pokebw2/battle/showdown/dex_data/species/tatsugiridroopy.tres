@@ -34,44 +34,6 @@ forme = "Droopy"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
-learnset = Dictionary[StringName, PackedStringArray]({
-&"batonpass": PackedStringArray("9M", "9E"),
-&"chillingwater": PackedStringArray("9M"),
-&"counter": PackedStringArray("9E"),
-&"dracometeor": PackedStringArray("9M"),
-&"dragoncheer": PackedStringArray("9M"),
-&"dragondance": PackedStringArray("9M"),
-&"dragonpulse": PackedStringArray("9L52", "9M"),
-&"endure": PackedStringArray("9M"),
-&"facade": PackedStringArray("9M"),
-&"gigaimpact": PackedStringArray("9M"),
-&"harden": PackedStringArray("9L6"),
-&"helpinghand": PackedStringArray("9L12", "9M"),
-&"hydropump": PackedStringArray("9M"),
-&"hyperbeam": PackedStringArray("9M"),
-&"icywind": PackedStringArray("9M"),
-&"lunge": PackedStringArray("9M"),
-&"memento": PackedStringArray("9L34"),
-&"mirrorcoat": PackedStringArray("9L47"),
-&"muddywater": PackedStringArray("9L39", "9M"),
-&"nastyplot": PackedStringArray("9L43", "9M"),
-&"outrage": PackedStringArray("9M"),
-&"protect": PackedStringArray("9M"),
-&"raindance": PackedStringArray("9M"),
-&"rapidspin": PackedStringArray("9E"),
-&"rest": PackedStringArray("9M"),
-&"sleeptalk": PackedStringArray("9M"),
-&"soak": PackedStringArray("9L23"),
-&"splash": PackedStringArray("9L1"),
-&"substitute": PackedStringArray("9M"),
-&"surf": PackedStringArray("9M"),
-&"takedown": PackedStringArray("9M"),
-&"taunt": PackedStringArray("9L28", "9M"),
-&"terablast": PackedStringArray("9M"),
-&"watergun": PackedStringArray("9L1"),
-&"waterpulse": PackedStringArray("9L17", "9M"),
-&"whirlpool": PackedStringArray("9M")
-})
 pending_callbacks = PackedStringArray()
 id = &"tatsugiridroopy"
 name = "Tatsugiri-Droopy"

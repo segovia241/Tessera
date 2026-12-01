@@ -31,6 +31,51 @@ forme = "Spiky-eared"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+learnset = Dictionary[StringName, PackedStringArray]({
+&"attract": PackedStringArray("4M"),
+&"captivate": PackedStringArray("4M"),
+&"chargebeam": PackedStringArray("4M"),
+&"charm": PackedStringArray("4L1"),
+&"doubleteam": PackedStringArray("4M"),
+&"endure": PackedStringArray("4M"),
+&"facade": PackedStringArray("4M"),
+&"flash": PackedStringArray("4M"),
+&"fling": PackedStringArray("4M"),
+&"frustration": PackedStringArray("4M"),
+&"grassknot": PackedStringArray("4M"),
+&"headbutt": PackedStringArray("4T"),
+&"helpinghand": PackedStringArray("4T", "4S0"),
+&"hiddenpower": PackedStringArray("4M"),
+&"irontail": PackedStringArray("4M"),
+&"lightscreen": PackedStringArray("4M"),
+&"magnetrise": PackedStringArray("4T"),
+&"mudslap": PackedStringArray("4T"),
+&"nastyplot": PackedStringArray("4L18"),
+&"naturalgift": PackedStringArray("4M"),
+&"painsplit": PackedStringArray("4S0"),
+&"protect": PackedStringArray("4M"),
+&"raindance": PackedStringArray("4M"),
+&"rest": PackedStringArray("4M"),
+&"return": PackedStringArray("4M"),
+&"rollout": PackedStringArray("4T"),
+&"secretpower": PackedStringArray("4M"),
+&"shockwave": PackedStringArray("4M"),
+&"signalbeam": PackedStringArray("4T"),
+&"sleeptalk": PackedStringArray("4M"),
+&"snore": PackedStringArray("4T"),
+&"substitute": PackedStringArray("4M"),
+&"swagger": PackedStringArray("4M", "4S0"),
+&"sweetkiss": PackedStringArray("4L13"),
+&"swift": PackedStringArray("4T"),
+&"tailwhip": PackedStringArray("4L5"),
+&"thunder": PackedStringArray("4M"),
+&"thunderbolt": PackedStringArray("4M"),
+&"thundershock": PackedStringArray("4L1"),
+&"thunderwave": PackedStringArray("4M", "4L10"),
+&"toxic": PackedStringArray("4M"),
+&"uproar": PackedStringArray("4T"),
+&"volttackle": PackedStringArray("4S0")
+})
 pending_callbacks = PackedStringArray()
 id = &"pichuspikyeared"
 name = "Pichu-Spiky-eared"

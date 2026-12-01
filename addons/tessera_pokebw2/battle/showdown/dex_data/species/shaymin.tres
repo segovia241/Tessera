@@ -33,7 +33,7 @@ required_items = PackedStringArray()
 evos = PackedStringArray()
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aircutter": PackedStringArray("9M"),
-&"airslash": PackedStringArray("9M"),
+&"airslash": PackedStringArray("9M", "9L64"),
 &"batonpass": PackedStringArray("9M"),
 &"bulletseed": PackedStringArray("9M"),
 &"dazzlinggleam": PackedStringArray("9M"),
@@ -52,7 +52,7 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"growth": PackedStringArray("9L1"),
 &"healingwish": PackedStringArray("9L91"),
 &"hyperbeam": PackedStringArray("9M"),
-&"leafstorm": PackedStringArray("9M"),
+&"leafstorm": PackedStringArray("9M", "9L91"),
 &"leechseed": PackedStringArray("9L19"),
 &"magicalleaf": PackedStringArray("9L10", "9M"),
 &"petalblizzard": PackedStringArray("9M"),
@@ -60,6 +60,7 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"protect": PackedStringArray("9M"),
 &"psychic": PackedStringArray("9M"),
 &"psychup": PackedStringArray("9M"),
+&"quickattack": PackedStringArray("9L28"),
 &"rest": PackedStringArray("9M"),
 &"seedbomb": PackedStringArray("9M"),
 &"seedflare": PackedStringArray("9L100"),

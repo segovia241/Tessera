@@ -32,26 +32,6 @@ forme = "Roaming"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Gholdengo")
-learnset = Dictionary[StringName, PackedStringArray]({
-&"astonish": PackedStringArray("9L1"),
-&"confuseray": PackedStringArray("9M"),
-&"endure": PackedStringArray("9M"),
-&"hex": PackedStringArray("9M"),
-&"lightscreen": PackedStringArray("9M"),
-&"nastyplot": PackedStringArray("9M"),
-&"nightshade": PackedStringArray("9M"),
-&"powergem": PackedStringArray("9M"),
-&"protect": PackedStringArray("9M"),
-&"reflect": PackedStringArray("9M"),
-&"rest": PackedStringArray("9M"),
-&"shadowball": PackedStringArray("9M"),
-&"sleeptalk": PackedStringArray("9M"),
-&"substitute": PackedStringArray("9M"),
-&"tackle": PackedStringArray("9L1"),
-&"takedown": PackedStringArray("9M"),
-&"terablast": PackedStringArray("9M"),
-&"thief": PackedStringArray("9M")
-})
 pending_callbacks = PackedStringArray()
 id = &"gimmighoulroaming"
 name = "Gimmighoul-Roaming"

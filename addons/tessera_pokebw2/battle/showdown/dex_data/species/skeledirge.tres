@@ -85,6 +85,7 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"seedbomb": PackedStringArray("9M"),
 &"shadowball": PackedStringArray("9L38", "9M"),
 &"shadowclaw": PackedStringArray("9M"),
+&"sing": PackedStringArray("9L1"),
 &"sleeptalk": PackedStringArray("9M"),
 &"snarl": PackedStringArray("9L24", "9M"),
 &"solarbeam": PackedStringArray("9M"),
@@ -98,6 +99,7 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"thunderfang": PackedStringArray("9M"),
 &"torchsong": PackedStringArray("9L0"),
 &"willowisp": PackedStringArray("9L47", "9M"),
+&"yawn": PackedStringArray("9L1"),
 &"zenheadbutt": PackedStringArray("9M")
 })
 pending_callbacks = PackedStringArray()

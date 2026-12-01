@@ -33,51 +33,6 @@ other_formes = PackedStringArray()
 required_items = PackedStringArray()
 cannot_dynamax = true
 evos = PackedStringArray()
-learnset = Dictionary[StringName, PackedStringArray]({
-&"agility": PackedStringArray("8L1", "8M"),
-&"assurance": PackedStringArray("8M"),
-&"brutalswing": PackedStringArray("8M"),
-&"confuseray": PackedStringArray("8L1"),
-&"cosmicpower": PackedStringArray("8L64", "8M"),
-&"crosspoison": PackedStringArray("8L32", "8M"),
-&"dracometeor": PackedStringArray("8T"),
-&"dragondance": PackedStringArray("8L24", "8M"),
-&"dragonpulse": PackedStringArray("8L40", "8M"),
-&"dragontail": PackedStringArray("8L1"),
-&"dynamaxcannon": PackedStringArray("8L56"),
-&"endure": PackedStringArray("8M"),
-&"eternabeam": PackedStringArray("8L88"),
-&"facade": PackedStringArray("8M"),
-&"flamethrower": PackedStringArray("8L48", "8M"),
-&"flashcannon": PackedStringArray("8M"),
-&"fly": PackedStringArray("8M"),
-&"gigaimpact": PackedStringArray("8M"),
-&"hyperbeam": PackedStringArray("8L80", "8M"),
-&"lightscreen": PackedStringArray("8M"),
-&"meteorbeam": PackedStringArray("8T"),
-&"mysticalfire": PackedStringArray("8M"),
-&"payback": PackedStringArray("8M"),
-&"poisonjab": PackedStringArray("8M"),
-&"poisontail": PackedStringArray("8L1"),
-&"protect": PackedStringArray("8M"),
-&"recover": PackedStringArray("8L72"),
-&"reflect": PackedStringArray("8M"),
-&"rest": PackedStringArray("8M"),
-&"round": PackedStringArray("8M"),
-&"scaryface": PackedStringArray("8M"),
-&"screech": PackedStringArray("8M"),
-&"shadowball": PackedStringArray("8M"),
-&"sleeptalk": PackedStringArray("8M"),
-&"sludgebomb": PackedStringArray("8M"),
-&"sludgewave": PackedStringArray("8M"),
-&"snore": PackedStringArray("8M"),
-&"solarbeam": PackedStringArray("8M"),
-&"substitute": PackedStringArray("8M"),
-&"toxic": PackedStringArray("8L8"),
-&"toxicspikes": PackedStringArray("8M"),
-&"venomdrench": PackedStringArray("8M"),
-&"venoshock": PackedStringArray("8L16", "8M")
-})
 pending_callbacks = PackedStringArray()
 id = &"eternatuseternamax"
 name = "Eternatus-Eternamax"
