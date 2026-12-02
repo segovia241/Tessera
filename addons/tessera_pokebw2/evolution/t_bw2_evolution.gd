@@ -22,6 +22,8 @@ const TYPE_HOLD: String = "levelHold"
 const TYPE_MOVE: String = "levelMove"
 ## The region's field naming whose regional forms evolve there ("Alola", "Galar"...; "" for none).
 const REGION_FORMS_KEY: String = "evolution_forms"
+## The regions whose forms the Dex marks (`evoRegion`) and a region can evolve.
+const REGIONAL_FORMS: PackedStringArray = ["Alola", "Galar", "Hisui", "Paldea"]
 
 ## The field effect of the evolution items (the item data's field use 20).
 const EFFECT_STONE: StringName = &"bw2_field_20"

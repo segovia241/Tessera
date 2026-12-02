@@ -13,7 +13,8 @@ extends RefCounted
 ## `evo_type`, `evo_level`, `evo_item`, `evo_move`, `evo_condition`), `learnset`
 ## (`{"levelup": [[level, move id], ...], "tm": [...], "egg": [...], "tutor": [...]}`, which replaces
 ## the species' whole learnset), and B2W2's data the Dex lacks: `catch_rate`, `base_exp`, `ev_yield`
-## (`{stat: points}`, `TBw2SpeciesData`) and `growth` (a `TPokemonGrowth` curve). On a Mega form,
+## (`{stat: points}`, `TBw2SpeciesData`) and `growth` (a `TPokemonGrowth` curve). `evo_region`: the
+## region whose maps this evolution happens on (the Dex's `evoRegion`, "" for any). On a Mega form,
 ## `required_item` (the item's name) is the Mega Stone it Mega Evolves with.
 ##
 ## Mega Evolutions: the battle simulator takes a Mega from the stone (`megaStone`: base species to
@@ -160,6 +161,13 @@ static func apply(species: BattleSpecies, changes: Dictionary) -> void:
 			species.set(key, str(changes[key]))
 	if changes.has("required_item"):
 		species.required_item = str(changes["required_item"])
+	if changes.has("evo_region"):
+		var extra: Dictionary = species.extra.duplicate()
+		if str(changes["evo_region"]).is_empty():
+			extra.erase("evoRegion")
+		else:
+			extra["evoRegion"] = str(changes["evo_region"])
+		species.extra = extra
 	if changes.has("evo_level"):
 		species.evo_level = int(changes["evo_level"])
 	if changes.has("gender_ratio"):

@@ -11,9 +11,9 @@ const LEARN_KINDS: Dictionary[String, String] = {"levelup": "L", "tm": "M", "egg
 ## Every field the Creatures module edits on a species (Restore original removes them).
 const FIELDS: PackedStringArray = ["types", "base_stats", "abilities", "catch_rate", "base_exp", "growth", "ev_yield",
 	"gender", "gender_ratio", "height_m", "weight_kg", "egg_groups", "learnset", "prevo", "evos", "evo_type", "evo_level",
-	"evo_item", "evo_move", "evo_condition", "required_item", TBw2Fusion.FIELD]
+	"evo_item", "evo_move", "evo_condition", "evo_region", "required_item", TBw2Fusion.FIELD]
 ## How a species evolves, kept on it.
-const EVOLUTION_FIELDS: PackedStringArray = ["prevo", "evos", "evo_type", "evo_level", "evo_item", "evo_move", "evo_condition"]
+const EVOLUTION_FIELDS: PackedStringArray = ["prevo", "evos", "evo_type", "evo_level", "evo_item", "evo_move", "evo_condition", "evo_region"]
 ## A new species' fields when it copies none.
 const NEW_SPECIES: Dictionary = {"types": ["Normal"], "base_stats": {"hp": 50, "atk": 50, "def": 50, "spa": 50, "spd": 50, "spe": 50},
 	"abilities": {"0": "runaway"}, "catch_rate": 45, "base_exp": 64, "growth": "medium",
@@ -125,6 +125,24 @@ static func new_species(project_dir: String) -> Array:
 				((entry as Dictionary)["forms"] as Array).append(form["form"])
 	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		return int(a["num"]) < int(b["num"]) if int(a["num"]) != int(b["num"]) else str(a["name"]) < str(b["name"]))
+	return out
+
+
+## The project's own forms of species it does not make (Kyurem-Mega): {base, form: {name, forme,
+## gender}} each, for `TSpeciesArt.species_index` to list under Tessera's species.
+static func own_forms_of_others(project_dir: String) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	if not DirAccess.dir_exists_absolute(folder(project_dir)):
+		return out
+	for file_name: String in DirAccess.get_files_at(folder(project_dir)):
+		if file_name.get_extension() != "json":
+			continue
+		var data: Dictionary = read(project_dir, file_name.get_basename())
+		var raw: Dictionary = data.get("showdown", {}) as Dictionary if data.get("showdown") is Dictionary else {}
+		var base: String = str(raw.get("baseSpecies", ""))
+		var shown: String = str(data.get("name", raw.get("name", "")))
+		if bool(data.get("new", false)) and not base.is_empty() and base != shown and not is_new(project_dir, base):
+			out.append({"base": base, "form": {"name": shown, "forme": str(raw.get("forme", "")), "gender": ""}})
 	return out
 
 
@@ -372,6 +390,35 @@ static func mega_item(project_dir: String, form_name: String) -> String:
 	return str(data.get("required_item", raw.get("requiredItem", "")))
 
 
+## Whether a form exists only in battle (a Mega, Primal or Gigantamax form, or one the Dex marks
+## `battleOnly`: Necrozma-Ultra, Aegislash-Blade...): it never leaves battle, so it learns nothing.
+static func is_battle_only(project_dir: String, species_name: String) -> bool:
+	var data: Dictionary = read(project_dir, species_name)
+	var forme: String = ""
+	var battle_only: bool = false
+	if data.get("showdown") is Dictionary:
+		forme = str((data["showdown"] as Dictionary).get("forme", ""))
+		battle_only = (data["showdown"] as Dictionary).has("battleOnly")
+	else:
+		var species: BattleSpecies = original(species_name)
+		if species == null:
+			return false
+		forme = species.forme
+		battle_only = species.extra.has("battleOnly")
+	return battle_only or forme.begins_with("Mega") or forme.begins_with("Primal") or forme == "Gmax"
+
+
+## Whether a form learns its species' moves (it has no list of its own, in Tessera or the project).
+static func inherits_learnset(project_dir: String, species_name: String) -> bool:
+	var data: Dictionary = read(project_dir, species_name)
+	if data.has("learnset"):
+		return false
+	if data.get("showdown") is Dictionary:
+		return not (data["showdown"] as Dictionary).has("learnset")
+	var species: BattleSpecies = original(species_name)
+	return species != null and species.learnset.is_empty() and species.learnset_data.is_empty()
+
+
 ## Whether `species_name` is a Mega form (Tessera's or the project's).
 static func is_mega(project_dir: String, species_name: String) -> bool:
 	var data: Dictionary = read(project_dir, species_name)
@@ -514,6 +561,8 @@ static func value_of(species: BattleSpecies, species_name: String, key: String) 
 			return learnset_lists(species)
 		"evos":
 			return Array(species.evos)
+		"evo_region":
+			return str(species.extra.get("evoRegion", ""))
 	return species.get(key)
 
 

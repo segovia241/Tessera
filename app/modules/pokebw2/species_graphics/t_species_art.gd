@@ -549,11 +549,23 @@ static func load_audio(file: String) -> AudioStream:
 ## `[resource]` fields each needs are read (half a second for 1500 files), and the result is kept in
 ## memory and in `INDEX_CACHE` until species are added or removed (the folder's file count and
 ## modification time). The project's own species (`TSpeciesFiles.new_species`, made in the Creatures
-## module) go among them by number.
+## module) go among them by number, and its own forms of Tessera's species (Kyurem-Mega, made on the
+## Mega page) among that species' forms (`TSpeciesFiles.own_forms_of_others`).
 static func species_index(p_project_dir: String = "") -> Array:
 	var tessera: Array = _tessera_index(p_project_dir)
 	if p_project_dir.is_empty():
 		return tessera
+	var extra_forms: Array[Dictionary] = TSpeciesFiles.own_forms_of_others(p_project_dir)
+	if not extra_forms.is_empty():
+		tessera = tessera.duplicate()
+		for i: int in tessera.size():
+			var entry: Dictionary = tessera[i] as Dictionary
+			for extra: Dictionary in extra_forms:
+				if extra["base"] == entry["name"]:
+					if tessera[i] == entry:
+						entry = entry.duplicate(true)
+						tessera[i] = entry
+					(entry["forms"] as Array).append(extra["form"])
 	var own: Array = TSpeciesFiles.new_species(p_project_dir)
 	if own.is_empty():
 		return tessera

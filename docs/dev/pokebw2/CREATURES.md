@@ -17,6 +17,7 @@ editor's Creatures module writes them.
 | `height_m`, `weight_kg`, `color`, `gender`, `gender_ratio`, `egg_groups` | As the Dex (`gender` "M", "F" or "N" for one gender only) |
 | `prevo`, `evos`, `evo_type`, `evo_level`, `evo_item`, `evo_move`, `evo_condition` | Evolution, as the Dex: the evolved species holds how it evolves (`TBw2Evolution` reads them) |
 | `learnset` | `{"levelup": [[level, move], ...], "tm": [...], "egg": [...], "tutor": [...]}`, replacing the whole learnset (written as generation 9 entries, the ones `TPokemon.level_up_moves` reads first) |
+| `evo_region` | On an evolved species: the region whose maps that evolution happens on (the Dex's `evoRegion`: "Alola", "Galar", "Hisui", "Paldea"; "" for any region) |
 | `required_item` | On a Mega form: the stone it Mega Evolves with (the item's name) |
 | `fusions` | On a base species: its fusions, `[{partner, item, result, moves}]`, replacing Tessera's (`TBw2Fusion`, `addons/tessera_pokebw2/species/fusions.json`) |
 | `catch_rate`, `base_exp`, `ev_yield` | B2W2's personal data the Dex lacks (`TBw2SpeciesData`) |
@@ -41,6 +42,16 @@ top; the pages are Battle, Moves, Evolution, Mega, Fusion and Graphics.
 
 - Left, every species of Tessera's index (`TSpeciesArt.species_index`), searched by name or
   number, with its menu icon; one the project changes is marked with a dot.
+- Forms: the list shows each species once; the header's Form picker (when it has more than one,
+  from `TSpeciesArt.species_index`: regional forms such as Zoroark of Hisui, Megas, Gigantamax,
+  Primal, battle forms, forms changed out of battle, gender and cosmetic forms, and the project's own
+  forms of Tessera's species such as Kyurem-Mega) shows the chosen form on every page; the list keeps
+  the species selected, and a change is written to the form's own file (`zoroarkhisui.json`). A form
+  only in battle (`TSpeciesFiles.is_battle_only`: Mega, Primal, Gigantamax, `battleOnly`) has no Moves
+  page of its own: it keeps the moves it had, and the page opens its species. A form with no list of
+  its own (Arceus' types) shows its species' moves with a note; changing them gives it its own list.
+  Counted in the Dex (2026-12-01): 91 Megas, 88 other forms, 87 cosmetic, 77 changed out of battle,
+  61 regional, 32 Gigantamax, 4 by gender, 2 Primal.
 - The sheet: a header (icon, number, name, whether the project changes it, Restore original), then
   Types, Abilities (first, second, hidden), Base stats (bars, the total, Tessera's value beside a
   changed stat), Training (catch rate, base experience, growth, EVs given) and Body and breeding
@@ -57,6 +68,12 @@ top; the pages are Battle, Moves, Evolution, Mega, Fusion and Graphics.
   makes it evolve at level 16; removing one the project added gives the evolved species back
   how it evolved in Tessera (Pikachu from Pichu again), removing one Tessera had leaves it
   evolving from nothing.
+- On the Evolution page each evolution also says where it happens: Any region, or Only in Alola /
+  Galar / Hisui / Paldea (`evo_region`, `TBw2Evolution.REGIONAL_FORMS`): only on maps of a region
+  whose Regional evolutions are those forms (docs/dev/REGIONS.md). The row wraps when it does not fit.
+  Tried in the test game (2026-12-01): Raichu of Alola moved to Galar on Pikachu's page and Hoenn's
+  Regional evolutions set to Galar; a Thunder Stone gave Raichu of Alola on Route 101 (Hoenn) and
+  Raichu in Oldale Town (Alola).
 - Mega page: the species' Mega Evolutions (`TSpeciesFiles.megas_of`): Tessera's forms (`forme`
   Mega...) and the project's own, each with its stone (a picker of the battle's items, Mega Stones
   first: any held item can be made a stone, and one stone can serve several species), Open and, for

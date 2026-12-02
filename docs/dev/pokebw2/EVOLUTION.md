@@ -17,7 +17,9 @@ evolution's `evo_type`, `evo_level`, `evo_item`, `evo_move`, `evo_condition` and
   (`evolution_forms`, `TBw2Evolution.REGION_FORMS_KEY`), and there it comes before the evolution
   with no region done the same way. Elsewhere the usual form, as Sun and Moon or Sword and Shield
   outside their regions. Cubone in Alola becomes Marowak of Alola only at night (its condition), the
-  usual Marowak by day. Measured in the test game (2026-12-01): a Thunder Stone from the Bag made
+  usual Marowak by day. A project changes where an evolution happens with the evolved species'
+  `evo_region` (the Creatures module's Evolution page: Any region or Only in Alola, Galar...): "" makes
+  it happen anywhere (after the evolutions of the region, in the Dex's order). Measured in the test game (2026-12-01): a Thunder Stone from the Bag made
   Pikachu Raichu on Route 101 (region Hoenn, no regional forms) and Raichu of Alola in Oldale Town
   (region Alola). Test: `tests/pokebw2/test_evolution_regions.gd`. The message names the species,
   not the form: "Your Pikachu evolved into Raichu!" for both (`TPokemon.base_species`); a Pokémon

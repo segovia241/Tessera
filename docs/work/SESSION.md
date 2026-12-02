@@ -147,32 +147,69 @@ The owner asked for this to be written for the next session. It adds to what is 
 - **Memory.** The PC was often near 11 GB; `tests/mem_guard.sh` waited several times. Never start a
   second Godot on the same tree to save time; say to the owner when the guard waits long.
 
-## Where the work stands (2026-12-01, branch `integration`)
+## Where the work stands (2026-12-01 evening, branch `integration`)
 
-`main` and `integration` were pushed at `05309707`; `integration` has one more commit, the preload
-(`fc6eeb61`), not pushed. Read first: docs/dev/pokebw2/SPECIES_LAYER.md (the species pipeline and how
-to update it), docs/dev/pokebw2/CREATURES.md (the editor's Creatures module and PokéAPI),
+`integration` was pushed at `3b750231`; `main` stays at `05309707` (the owner was not asked yet to move
+it). Pre-release `android-3b750231` has the two APKs of that commit (not tried on a device). Read
+first: docs/dev/pokebw2/SPECIES_LAYER.md (species pipeline), docs/dev/pokebw2/CREATURES.md (the
+Creatures module: Battle, Moves, Evolution, Mega, Fusion and Graphics pages, PokéAPI),
+docs/dev/REGIONS.md (regions), docs/dev/pokebw2/EVOLUTION.md (regional evolutions, fusions),
 docs/dev/PERFORMANCE.md ("Preloading a place's Pokémon").
 
-Done in that session: the editor's Creatures module (species sheet, moves, evolution, new species,
-PokéAPI sync and import with forms); the battle Dex's species built from PokéAPI with the Showdown
-layer and installed (522/522 recorded battles identical); species tests (`test_battle_forms`,
-`test_species_index`, `test_species_builder`, `test_species_snapshot`,
-`test_species_learnset_snapshot`, `test_battle_species_sweep`, `test_creatures_pokeapi`); F11 for
-the app and games; the preload of a place's Pokémon.
+After this note, the same evening: the Evolution page got a region per evolution (`evo_region`); the
+test game was left with Raichu of Alola Only in Galar and Hoenn's Regional evolutions set to Galar
+(TesseraTestKit `creatures/regions_play/setup_moved.gd`); `setup.gd` puts Hoenn back to none only if
+run on a fresh copy of the test game.
+
+Done that day, in order: the editor's Creatures module and PokéAPI; the battle Dex's species built from
+PokéAPI with the Showdown layer; species tests; F11; the preload of a place's Pokémon; a player
+versus player battle between two exported desktop copies measured (TesseraTestKit `perf/pvp_driver.gd`,
+`perf/pvp_build.sh`: room on the local network, challenge from the real menu, both logs the same
+battle); species graphics as a page of the sheet; the Regions module and regional evolutions by the
+map's region (Raichu or Raichu of Alola); the Mega page (Kyurem-Mega with the Charizardite X Mega
+Evolves) and the Fusion page with fusions in the game (DNA Splicers, N-Solarizer, N-Lunarizer, Reins of
+Unity); Raichu and Raichu of Alola sprites from nextsprites (`tools/pokebw2/import_nextsprites.py`,
+which now takes "-f" female sets); a Pokémon with no nickname named by its species.
+
+How things were tried in the test game (`~/.cache/tessera_tests/test_game/TestGame`), to repeat them:
+copy the changed files of `addons/` (read the list with `git diff --name-only HEAD -- addons` and
+`git ls-files --others --exclude-standard addons`, one `cp` per line: zsh does not split a variable),
+`--import` when a class, a picture or a CSV changed, then:
+
+- regions and evolutions: TesseraTestKit `creatures/regions_play/setup.gd` (sets the regions with the
+  editor's `TRegionsPanel`: Route 101 in Hoenn, Oldale Town in Alola) and `play.gd` (a Thunder Stone
+  from the Bag's own `use_item` on Pikachu in each map, a picture at the end). Give Pikachu two moves,
+  or the move to learn after evolving waits for the player;
+- Mega and fusion: TesseraTestKit `creatures/forms_play/setup.gd` (Kyurem-Mega made with the
+  Creatures panel) and `play.gd` (a wild battle pressing the move menu's Mega toggle, then the DNA
+  Splicers from the Bag, the party screen driven with the pad).
+Run `setup.gd` from the repository (`--path .`, `-- <test game>`) and `play.gd` in the test game, in a
+window, with `-- <out folder> <maps...>`: headless, the evolution never ran.
 
 Pending, known to the owner:
 
-- The battle screen's first frame: opening it costs about 36 ms on the desktop (making its nodes),
-  58–78 ms measured on the emulator before; keeping the screen made ahead would remove it.
-- Nothing of that session measured on the APK or a phone.
-- `test_wild_overworld` fails one check since `eb557247` (Poochyena got overworld art; the test
-  supposed it had none).
-- Capture fidelity: no record of the species caught (no critical captures; dark grass always at its
-  worst), Dive Ball on surf, Dusk Ball by the background.
-- Species graphics: generation 9 has none; check the menu icons claim above.
-- Creatures: the Pokédex and map pages in the sheet; renaming a species of the project.
+- The battle screen's first frame: about 36 ms on the desktop (making its nodes); not measured on the
+  APK.
+- `test_wild_overworld` fails one check since `eb557247` (Poochyena got overworld art);
+  `test_modules_isolation` fails one since `74ce42a1` (a comment in `tessera_window_light.gd` names
+  pokebw2). Neither from this work.
+- Fusions: no B2W2 fusion animation; Necrozma's moves do not change. The N-Solarizer, N-Lunarizer and
+  Reins of Unity have no icon. A project's Mega is opened only from its species' Mega page.
+- Other form changes by item, not done: Gracidea, Reveal Glass (both B2W2 items that do nothing now),
+  Prison Bottle, Zygarde Cube, Rotom, Deoxys. Raichu of Alola has no menu icon.
+- Capture fidelity (record of species caught, Dive Ball, Dusk Ball); generation 9 graphics.
 - Branches `bw-map-tiles` and `battle-anim-reimport` were left out of the merge on purpose.
+
+Lessons of the evening:
+
+- A regional or form change shows in names: the games name a Pokémon with no nickname by its species,
+  so the shown name is `TPokemon.display_name` (base species), the form only in data.
+- The release script is `TesseraTestKit/release/build.sh <8 char sha>` (about 5 min); `gh release
+  create` needs the full hash as `--target`.
+- Template sprites ship with their `.import` files: after adding pictures under `templates/`, run
+  `--import` on the repository and add the `.import` files too.
+- A desktop export needs `include_filter="*.pks,*.json,*.csv"` like the release preset, or the maps'
+  scripts and the data files are missing.
 
 ## Where the start work stands (2026-11-30, branch `startup-time`)
 

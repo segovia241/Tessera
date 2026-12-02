@@ -96,7 +96,14 @@ func create_event_panel(map: TEditorMap, event: TMapEvent, edit: Callable, proje
 func region_fields() -> Array[Dictionary]:
 	return [{"key": TBw2Evolution.REGION_FORMS_KEY, "label": "APP_REGION_EVOLUTION_FORMS", "type": &"enum",
 		"hint": "APP_REGION_EVOLUTION_FORMS_HINT",
-		"options": [["", "APP_REGION_FORMS_NONE"], ["Alola", "Alola"], ["Galar", "Galar"], ["Hisui", "Hisui"], ["Paldea", "Paldea"]]}]
+		"options": _region_form_options()}]
+
+
+func _region_form_options() -> Array:
+	var options: Array = [["", "APP_REGION_FORMS_NONE"]]
+	for region_name: String in TBw2Evolution.REGIONAL_FORMS:
+		options.append([region_name, region_name])
+	return options
 
 
 ## The Pokémon fields of a map's properties (`TBw2MapProperties`).

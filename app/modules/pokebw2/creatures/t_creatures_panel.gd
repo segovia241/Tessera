@@ -2,13 +2,15 @@ class_name TCreaturesPanel
 extends HBoxContainer
 ## The editor's Creatures module: the project's species (left: searched by name or number, with
 ## their icons) and the chosen one's sheet. Its header shows the species and whether the project
-## changes it, with Restore original; then six pages.
+## changes it, with Restore original, and a form picker when the species has forms (Zoroark and
+## Zoroark of Hisui, the Megas...: every page then shows the chosen form); then six pages.
 ## - Battle: types, base stats (bars, Tessera's value beside a changed one, the total), abilities
 ##   (first, second, hidden), B2W2's catch rate, base experience, growth and EV yield, gender,
 ##   height, weight and egg groups.
 ## - Moves: by level (level and move), TMs, egg moves and tutor moves.
 ## - Evolution: what it evolves from, and each species it evolves into, with how (level, friendship,
-##   held item, known move, item, trade) and when (any time, day, night). How a species evolves is
+##   held item, known move, item, trade), when (any time, day, night) and where (any region, or only
+##   in a region that evolves Alola's, Galar's... forms: `evo_region`, `TBw2Evolution`). How a species evolves is
 ##   kept on the evolved one, as the Dex does.
 ## - Mega: the species' Mega Evolutions, each with the stone it Mega Evolves with (Tessera's and the
 ##   project's own; Add Mega makes a Mega form starting from the species' data); on a Mega form, its
@@ -45,7 +47,7 @@ const EVO_TIMES: Array[Array] = [["", "APP_CREATURES_EVO_ANY_TIME"], ["during th
 	["at night", "APP_CREATURES_EVO_NIGHT"]]
 const DEFAULT_EVO_LEVEL: int = 16
 ## How a species evolves, kept on it (removing an evolution the project added brings them back).
-const EVOLUTION_KEYS: PackedStringArray = ["prevo", "evo_type", "evo_level", "evo_item", "evo_move", "evo_condition"]
+const EVOLUTION_KEYS: PackedStringArray = ["prevo", "evo_type", "evo_level", "evo_item", "evo_move", "evo_condition", "evo_region"]
 const GENDER_MODES: PackedStringArray = ["APP_CREATURES_GENDER_RATIO", "APP_CREATURES_GENDER_MALE", "APP_CREATURES_GENDER_FEMALE", "APP_CREATURES_GENDER_NONE"]
 
 static var _ability_names: Dictionary[String, String] = {}
@@ -112,11 +114,31 @@ func refresh_list() -> void:
 ## Shows a species' sheet ("" for none).
 func show_species(name_shown: String) -> void:
 	species_name = name_shown
+	var base: String = base_of(name_shown)
 	for i: int in _listed.size():
-		if _listed[i] == name_shown:
+		if _listed[i] == base:
 			list.select(i)
 			_scroll_to_selected.call_deferred()
 	_build_sheet()
+
+
+## The forms of the species `name_shown` is (or is a form of), as the index lists them: {name, forme,
+## gender} each, the species itself first; one entry when it has no other.
+func forms_of(name_shown: String) -> Array:
+	for entry: Variant in _index:
+		for form: Variant in (entry as Dictionary).get("forms", []):
+			if str((form as Dictionary).get("name", "")) == name_shown:
+				return (entry as Dictionary).get("forms", []) as Array
+	return [{"name": name_shown, "forme": "", "gender": ""}]
+
+
+## The species of the list that `name_shown` is a form of (itself for a species).
+func base_of(name_shown: String) -> String:
+	for entry: Variant in _index:
+		for form: Variant in (entry as Dictionary).get("forms", []):
+			if str((form as Dictionary).get("name", "")) == name_shown:
+				return str((entry as Dictionary).get("name", name_shown))
+	return name_shown
 
 
 ## Sets one field the project changes on the shown species and writes it.
@@ -207,6 +229,7 @@ func _build_sheet() -> void:
 func add_mega(suffix: String, item: String) -> String:
 	var made: String = TSpeciesFiles.add_mega(project_dir, species_name, suffix, item)
 	if not made.is_empty():
+		_index = TSpeciesArt.species_index(project_dir)
 		changed.emit(made)
 	return made
 
@@ -297,6 +320,7 @@ func _build_mega() -> void:
 		if bool(mega["own"]):
 			row.add_child(_remove_button(func() -> void:
 				TSpeciesFiles.delete(project_dir, shown)
+				_index = TSpeciesArt.species_index(project_dir)
 				changed.emit(shown)
 				_build_sheet()))
 		box.add_child(_card(row, TTokens.SPACE_S))
@@ -503,6 +527,12 @@ func _header() -> Control:
 	var changes: Dictionary = TSpeciesFiles.read(project_dir, species_name)
 	var status_key: String = "APP_CREATURES_OWN" if own else ("APP_CREATURES_CHANGED" if not changes.is_empty() else "APP_CREATURES_ORIGINAL")
 	text.add_child(TUi.label(status_key, TTokens.CAPTION))
+	var forms: Array = forms_of(species_name)
+	if forms.size() > 1:
+		var form_row: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
+		form_row.add_child(TUi.label("APP_CREATURES_FORM", TTokens.FIELD_LABEL))
+		form_row.add_child(_form_picker(forms))
+		text.add_child(form_row)
 	row.add_child(text)
 	var api: Button = TUi.button("APP_POKEAPI_SYNC", TTokens.SECONDARY_BUTTON, &"download")
 	api.tooltip_text = "APP_POKEAPI_SYNC_HINT"
@@ -528,6 +558,25 @@ func _header() -> Control:
 		restore.pressed.connect(ask_restore)
 		row.add_child(restore)
 	return _card(row, TTokens.SPACE_M)
+
+
+## The header's form picker: the species and each of its forms (regional, Mega, Gigantamax, battle
+## and cosmetic forms...); choosing one shows its sheet.
+func _form_picker(forms: Array) -> OptionButton:
+	var picker: OptionButton = OptionButton.new()
+	picker.name = "FormPicker"
+	picker.fit_to_longest_item = false
+	picker.custom_minimum_size = Vector2(200, 0)
+	picker.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	picker.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	var names: PackedStringArray = PackedStringArray()
+	for form: Variant in forms:
+		var forme: String = str((form as Dictionary).get("forme", ""))
+		picker.add_item(tr("APP_SPECIES_ART_FORM_BASE") if forme.is_empty() else forme.replace("-", " "))
+		names.append(str((form as Dictionary).get("name", "")))
+	picker.select(maxi(names.find(species_name), 0))
+	picker.item_selected.connect(func(i: int) -> void: show_species(names[i]))
+	return picker
 
 
 ## Brings the shown species' data from PokéAPI (`TPokeApi`): what differs from Tessera's is written
@@ -1004,6 +1053,23 @@ func set_evolution_field(into: String, key: String, p_value: Variant) -> void:
 
 
 func _build_moves() -> void:
+	var base: String = base_of(species_name)
+	if base != species_name and TSpeciesFiles.is_battle_only(project_dir, species_name):
+		var box: VBoxContainer = TUi.vbox(TTokens.SPACE_S)
+		box.add_child(_title(&"info", "APP_CREATURES_MOVES_BATTLE_FORM"))
+		var hint: Label = TUi.wrapped_label(tr("APP_CREATURES_MOVES_BATTLE_FORM_HINT").format({"species": base}), TTokens.SECONDARY_TEXT)
+		hint.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		box.add_child(hint)
+		var go: Button = TUi.button(tr("APP_CREATURES_OPEN_BASE").format({"species": base}), TTokens.SECONDARY_BUTTON, &"chevron_right")
+		go.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		go.pressed.connect(func() -> void: show_species(base))
+		box.add_child(go)
+		_sheet.add_child(_card(box, TTokens.SPACE_M))
+		return
+	if base != species_name and TSpeciesFiles.inherits_learnset(project_dir, species_name):
+		var inherited: Label = TUi.wrapped_label(tr("APP_CREATURES_MOVES_INHERITED").format({"species": base}), TTokens.CAPTION)
+		inherited.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		_sheet.add_child(inherited)
 	var lists: Dictionary = learnset()
 	var levelup_box: VBoxContainer = TUi.vbox(TTokens.SPACE_S)
 	levelup_box.add_child(_title(&"chart", "APP_CREATURES_MOVES_LEVEL"))
@@ -1114,7 +1180,9 @@ func _build_evolution() -> void:
 
 
 func _evolution_row(into: String) -> Control:
-	var row: HBoxContainer = TUi.hbox(TTokens.SPACE_M)
+	var row: HFlowContainer = HFlowContainer.new()
+	row.add_theme_constant_override("h_separation", TTokens.SPACE_M)
+	row.add_theme_constant_override("v_separation", TTokens.SPACE_S)
 	var who: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
 	who.custom_minimum_size = Vector2(180, 0)
 	who.add_child(_species_mark(into))
@@ -1182,6 +1250,7 @@ func _evolution_row(into: String) -> Control:
 		if i < EVO_TIMES.size():
 			set_evolution_field(into, "evo_condition", str(EVO_TIMES[i][0])))
 	row.add_child(times)
+	row.add_child(_region_picker(into))
 	var gap: Control = Control.new()
 	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(gap)
@@ -1193,6 +1262,27 @@ func _evolution_row(into: String) -> Control:
 		_build_sheet()))
 	var card: PanelContainer = _card(row, TTokens.SPACE_S)
 	return card
+
+
+## Where an evolution happens: any region, or only on maps of a region that evolves that region's
+## forms (`TBw2Evolution.REGIONAL_FORMS`; the region's Regional evolutions field, Regions module).
+func _region_picker(into: String) -> OptionButton:
+	var region: String = str(TSpeciesFiles.value(project_dir, into, "evo_region"))
+	var regions: OptionButton = OptionButton.new()
+	regions.fit_to_longest_item = false
+	regions.custom_minimum_size = Vector2(170, 0)
+	regions.tooltip_text = "APP_CREATURES_EVO_REGION_HINT"
+	regions.add_item(tr("APP_CREATURES_EVO_ANY_REGION"))
+	var values: PackedStringArray = PackedStringArray([""])
+	for region_name: String in TBw2Evolution.REGIONAL_FORMS:
+		regions.add_item(tr("APP_CREATURES_EVO_IN_REGION").format({"region": region_name}))
+		values.append(region_name)
+	if not values.has(region):
+		regions.add_item(tr("APP_CREATURES_EVO_IN_REGION").format({"region": region}))
+		values.append(region)
+	regions.select(values.find(region))
+	regions.item_selected.connect(func(i: int) -> void: set_evolution_field(into, "evo_region", values[i]))
+	return regions
 
 
 func _species_mark(shown: String) -> TextureRect:

@@ -12,6 +12,56 @@ func run() -> void:
 	DirAccess.make_dir_recursive_absolute(project)
 	var panel: TCreaturesPanel = TCreaturesPanel.new(project)
 	root.add_child(panel)
+	panel.show_species("Zoroark")
+	await _frames(2)
+	var zoroark_forms: PackedStringArray = PackedStringArray()
+	for form: Variant in panel.forms_of("Zoroark"):
+		zoroark_forms.append(str((form as Dictionary)["name"]))
+	check_eq(zoroark_forms, PackedStringArray(["Zoroark", "Zoroark-Hisui"]), "Zoroark's forms: itself and Zoroark of Hisui")
+	var picker: OptionButton = panel.find_child("FormPicker", true, false) as OptionButton
+	check(picker != null and picker.item_count == 2 and picker.selected == 0, "the header has a form picker on Normal")
+	if picker != null:
+		picker.select(1)
+		picker.item_selected.emit(1)
+	await _frames(2)
+	check_eq(panel.species_name, "Zoroark-Hisui", "picking Hisui shows Zoroark of Hisui")
+	check(panel.list.is_selected(panel._listed.find("Zoroark")), "the list keeps Zoroark selected")
+	check_eq(TSpeciesFiles.value(project, "Zoroark-Hisui", "types"), ["Normal", "Ghost"], "its own types")
+	check_eq(int((TSpeciesFiles.value(project, "Zoroark-Hisui", "base_stats") as Dictionary)["spa"]), 125, "its own stats")
+	picker = panel.find_child("FormPicker", true, false) as OptionButton
+	check(picker != null and picker.selected == 1, "the picker shows the form")
+	panel.set_field("base_stats", {"spa": 130})
+	check(TSpeciesFiles.read(project, "Zoroark-Hisui").has("base_stats") and TSpeciesFiles.read(project, "Zoroark").is_empty(), "a change is written to the form, not the species")
+	panel.restore_original()
+	check(not TSpeciesFiles.inherits_learnset(project, "Zoroark-Hisui") and not TSpeciesFiles.is_battle_only(project, "Zoroark-Hisui"), "Zoroark of Hisui learns its own moves, out of battle")
+	check(TSpeciesFiles.is_battle_only(project, "Charizard-Mega-X") and TSpeciesFiles.is_battle_only(project, "Necrozma-Ultra") and TSpeciesFiles.is_battle_only(project, "Charizard-Gmax"), "Megas, Ultra Burst and Gigantamax only in battle")
+	check(TSpeciesFiles.inherits_learnset(project, "Arceus-Bug") and not TSpeciesFiles.is_battle_only(project, "Arceus-Bug"), "Arceus' forms learn Arceus' moves")
+	panel.show_species("Charizard-Mega-X")
+	panel.show_page(TCreaturesPanel.PAGE_MOVES)
+	await _frames(2)
+	check(_has_text(panel, "APP_CREATURES_MOVES_BATTLE_FORM") or _has_text(panel, "only in battle") or _has_text(panel, "solo de combate"), "a Mega's Moves page sends to its species")
+	panel.show_species("Arceus-Bug")
+	await _frames(2)
+	check(_has_text(panel, "Arceus"), "an inherited list says whose it is")
+	panel.show_page(TCreaturesPanel.PAGE_BATTLE)
+	panel.show_species("Kyurem")
+	check_eq(panel.forms_of("Kyurem").size(), 3, "Kyurem's forms: Black and White")
+	panel.show_species("Pikachu")
+	panel.show_page(TCreaturesPanel.PAGE_EVOLUTION)
+	await _frames(2)
+	check_eq(str(TSpeciesFiles.value(project, "Raichu-Alola", "evo_region")), "Alola", "Raichu of Alola evolves only in Alola (Tessera)")
+	check_eq(str(TSpeciesFiles.value(project, "Raichu", "evo_region")), "", "Raichu in any region")
+	var pickers: Array[OptionButton] = _region_pickers(panel)
+	check(pickers.size() == 2 and pickers[0].selected == 0
+		and pickers[1].get_item_text(pickers[1].selected).contains("Alola"), "the Evolution page shows where each evolves")
+	pickers[1].select(2)
+	pickers[1].item_selected.emit(2)
+	check_eq(str(TSpeciesFiles.read(project, "Raichu-Alola").get("evo_region", "")), "Galar", "choosing Galar writes it to the project")
+	panel.show_page(TCreaturesPanel.PAGE_EVOLUTION)
+	await _frames(2)
+	pickers = _region_pickers(panel)
+	check(pickers.size() == 2 and pickers[1].get_item_text(pickers[1].selected).contains("Galar"), "and the page shows it")
+	TSpeciesFiles.restore(project, "Raichu-Alola", PackedStringArray(["evo_region"]))
 	panel.show_species("Charizard")
 	panel.show_page(TCreaturesPanel.PAGE_MEGA)
 	await _frames(2)
@@ -33,6 +83,7 @@ func run() -> void:
 	check(bool(made.get("new", false)) and raw.get("baseSpecies") == "Kyurem" and raw.get("forme") == "Mega" and raw.get("requiredItem") == "Charizardite X",
 		"its file: a form of Kyurem, Mega, with the stone")
 	check(raw.get("types") == ["Dragon", "Ice"] and int((raw.get("baseStats", {}) as Dictionary).get("hp", 0)) == 125, "starting with Kyurem's types and stats")
+	check(panel.forms_of("Kyurem").any(func(form: Dictionary) -> bool: return form["name"] == "Kyurem-Mega"), "the project's Kyurem-Mega is among Kyurem's forms")
 	megas = TSpeciesFiles.megas_of(project, "Kyurem")
 	check(megas.size() == 1 and bool(megas[0]["own"]) and megas[0]["item"] == "Charizardite X", "listed as the project's own")
 	panel.show_page(TCreaturesPanel.PAGE_MEGA)
@@ -68,6 +119,14 @@ func run() -> void:
 	panel.queue_free()
 	await _frames(2)
 	TProjectService.delete_dir(project)
+
+
+func _region_pickers(under: Node) -> Array[OptionButton]:
+	var out: Array[OptionButton] = []
+	for node: Node in under.find_children("*", "OptionButton", true, false):
+		if (node as OptionButton).tooltip_text == "APP_CREATURES_EVO_REGION_HINT":
+			out.append(node as OptionButton)
+	return out
 
 
 func _has_text(under: Node, text: String) -> bool:

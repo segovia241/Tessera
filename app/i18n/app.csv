@@ -771,3 +771,10 @@ APP_CREATURES_FUSION_PARTNER,With,Con
 APP_CREATURES_FUSION_RESULT,Becomes,Se convierte en
 APP_CREATURES_FUSION_ITEM,Item,Objeto
 APP_CREATURES_FUSION_MOVES,Moves while fused: {moves},Movimientos al fusionarse: {moves}
+APP_CREATURES_EVO_ANY_REGION,Any region,Cualquier región
+APP_CREATURES_EVO_IN_REGION,Only in {region},Solo en {region}
+APP_CREATURES_EVO_REGION_HINT,"Where it evolves so: anywhere, or only on maps of a region whose Regional evolutions are those forms (Regions module).","Dónde evoluciona así: en cualquier sitio, o solo en mapas de una región cuyas Evoluciones regionales sean esas formas (módulo Regiones)."
+APP_CREATURES_FORM,Form,Forma
+APP_CREATURES_MOVES_BATTLE_FORM,A form only in battle,Forma solo de combate
+APP_CREATURES_MOVES_BATTLE_FORM_HINT,This form exists only during a battle and keeps the moves it had as {species}: change them on {species}.,Esta forma solo existe durante el combate y conserva los movimientos que tenía como {species}: cámbialos en {species}.
+APP_CREATURES_MOVES_INHERITED,This form learns {species}'s moves (shown below). Changing them here gives the form a list of its own.,Esta forma aprende los movimientos de {species} (los de abajo). Cambiarlos aquí le da a la forma su propia lista.
