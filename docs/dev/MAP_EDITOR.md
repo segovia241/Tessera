@@ -207,7 +207,8 @@ tree); Folders (the project's folders); Regions (the project's regions, `data/re
 their maps and the maps in none; right click a map to move it to a region or out of it; in the
 Groups view a group's menu puts all its maps in a region, docs/dev/REGIONS.md). The view chosen is kept while the app runs; the open map is
 selected. The toolbar's
-first button or Ctrl + B hides it (hidden on phones). The toolbar is fixed above the map. The select
+first button or Ctrl + B hides it (hidden on phones). The toolbar is fixed above the map; its tools (pencil, bucket, eyedropper, select) show on the Tiles
+and Collision tabs only (`TOOL_TABS`), the other tabs keep the rest of the bar. The select
 tool goes with the Events tab and the painting tools with the Tiles tab: choosing one shows the other.
 The sprite picker shows each sheet's first frame, like the event list.
 

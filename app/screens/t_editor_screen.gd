@@ -68,6 +68,10 @@ var _tab_body: VBoxContainer
 var _shown_tab: int = 0
 var _cell_text: String = ""
 var tool_buttons: Array[TIconButton] = []
+## The separator after the tools, hidden with them.
+var tools_separator: VSeparator = null
+## The tabs that show the painting tools on the toolbar.
+const TOOL_TABS: Array[StringName] = [&"tiles", &"collision"]
 var undo_button: TIconButton
 var add_event_button: Button
 var inspector: TEventInspector = null
@@ -710,7 +714,8 @@ func set_maps_shown(on: bool) -> void:
 		maps_toggle.set_pressed_no_signal(on)
 
 
-## The toolbar above the map: the map list toggle, the tools, then undo, redo and save.
+## The toolbar above the map: the map list toggle, the tools (shown on the Tiles and Collision tabs
+## only, `TOOL_TABS`), then undo, redo and save.
 func _build_toolbar() -> Control:
 	var panel: PanelContainer = PanelContainer.new()
 	panel.theme_type_variation = TTokens.SURFACE
@@ -734,7 +739,8 @@ func _build_toolbar() -> Control:
 		button.pressed.connect(set_tool.bind(entry["tool"]))
 		tool_buttons.append(button)
 		row.add_child(button)
-	row.add_child(VSeparator.new())
+	tools_separator = VSeparator.new()
+	row.add_child(tools_separator)
 	resize_button = _bar_button(row, &"grid", "APP_EDITOR_RESIZE", open_resize_dialog)
 	row.add_child(VSeparator.new())
 	undo_button = _bar_button(row, &"undo", "APP_EDITOR_UNDO", func() -> void: map_view.undo())
@@ -961,7 +967,16 @@ func _show_tab(index: int) -> void:
 		panel = empty
 	_set_wide(bool(entry.get("wide", false)))
 	(_wide_body if _wide_shown else _tab_body).add_child(panel)
+	_show_tools(TOOL_TABS.has(StringName(entry.get("id", ""))))
 	refresh_palette()
+
+
+## Shows or hides the toolbar's tools (pencil, bucket, eyedropper, select) and their separator.
+func _show_tools(on: bool) -> void:
+	for button: TIconButton in tool_buttons:
+		button.visible = on
+	if tools_separator != null:
+		tools_separator.visible = on
 
 
 ## One group of the open map's properties, or its connections.

@@ -97,6 +97,7 @@ func run() -> void:
 	await _test_new_map(editor)
 	await _test_extras(editor)
 	await _test_layers(editor)
+	await _test_tool_visibility(editor)
 	await _test_module_tabs(editor)
 	await _test_collision_tab(editor)
 	check(not view.is_layer_visible("Collision") and not view.is_layer_visible("Behavior"), "data layers start hidden")
@@ -485,6 +486,16 @@ func _test_map_tree(editor: TEditorScreen) -> void:
 
 ## The Pokémon module's tabs: the marts in the Data module with their panel, and Wild Pokémon in the
 ## map's place.
+## The toolbar's tools show on the Tiles and Collision tabs only.
+func _test_tool_visibility(editor: TEditorScreen) -> void:
+	for pair: Array in [[&"tiles", true], [&"events", false], [&"collision", true], [&"properties", false], [&"effects", false], [&"tiles", true]]:
+		editor.show_tab_id(pair[0] as StringName)
+		await _frames(1)
+		var shown: bool = editor.tool_buttons[0].visible and editor.tool_buttons[3].visible and editor.tools_separator.visible
+		var hidden: bool = not editor.tool_buttons[0].visible and not editor.tool_buttons[3].visible and not editor.tools_separator.visible
+		check(shown if bool(pair[1]) else hidden, "tools %s on %s" % ["shown" if bool(pair[1]) else "hidden", pair[0]])
+
+
 func _test_module_tabs(editor: TEditorScreen) -> void:
 	check(editor.show_tab_id(&"marts") and editor.shown_module == TEditorScreen.MODULE_DATA, "module tabs: the marts in the Data module")
 	await _frames(2)
