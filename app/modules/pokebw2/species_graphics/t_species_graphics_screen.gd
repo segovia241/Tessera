@@ -6,7 +6,8 @@ extends TScreen
 ## become the sheet and timeline the game reads. Changes wait until Save, which writes them where
 ## the game looks for them (`TSpeciesArt`).
 ## Embedded (`embedded`), it is the Graphics page of the Creatures module's species sheet
-## (`TCreaturesPanel`): no app bar, list or title of its own (the sheet has them), the sheet tells it
+## (`TCreaturesPanel`): no app bar, list, title or Pokédex and On the map pages of its own (the sheet
+## has them as pages), the sheet tells it
 ## the species (`select_species`), bulk import and the folder are in its footer, and what is still
 ## pending is saved when the sheet closes.
 
@@ -381,6 +382,7 @@ func _build_header() -> Control:
 	header.add_child(page_tabs)
 	title_label.visible = not embedded
 	number_label.visible = not embedded
+	page_tabs.visible = not embedded
 	return header
 
 

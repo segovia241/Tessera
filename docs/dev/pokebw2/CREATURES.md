@@ -38,7 +38,7 @@ editor's Creatures module writes them.
 
 A module of the editor's rail (`app/modules/pokebw2/module.gd`, `CREATURES_AREA`): the species list
 and the chosen species' sheet (`TCreaturesPanel`). The sheet's header and its page tabs stay at the
-top; the pages are Battle, Moves, Evolution, Mega, Fusion and Graphics.
+top; the pages are Battle, Moves, Evolution, Mega, Fusion, Pokédex, On the map and Graphics.
 
 - Left, every species of Tessera's index (`TSpeciesArt.species_index`), searched by name or
   number, with its menu icon; one the project changes is marked with a dot.
@@ -52,6 +52,16 @@ top; the pages are Battle, Moves, Evolution, Mega, Fusion and Graphics.
   its own (Arceus' types) shows its species' moves with a note; changing them gives it its own list.
   Counted in the Dex (2026-12-01): 91 Megas, 88 other forms, 87 cosmetic, 77 changed out of battle,
   61 regional, 32 Gigantamax, 4 by gender, 2 Primal.
+- Missing sprites (the image button beside New species, `TSpriteReport`): every species and form
+  with, each on its own, its front, back, menu icon and overworld (walking), normal and shiny: its
+  own file (the project's or Tessera's), inherited (the game shows another variant or, for a form,
+  the species': `TSpeciesArt.has`, the lookup of `current` by file names only) or missing. Filters:
+  missing anything, all, missing one kind; inherited counted as missing or not; a search; and how
+  many lack each kind. A row opens that form's Graphics page. Looking at the 1467 species and forms
+  takes about 2.3 s on the desktop (each time the report opens, or Look again). On a new project
+  (2026-12-01) about 1391 lack a front sprite and 1439 an icon: the template ships the icons,
+  overworld sprites and cries of four test species only (`757fdd6c`) and the battle sprites of about
+  fifty.
 - The sheet: a header (icon, number, name, whether the project changes it, Restore original), then
   Types, Abilities (first, second, hidden), Base stats (bars, the total, Tessera's value beside a
   changed stat), Training (catch rate, base experience, growth, EVs given) and Body and breeding
@@ -93,8 +103,14 @@ top; the pages are Battle, Moves, Evolution, Mega, Fusion and Graphics.
   each fusion's partner, item and the form it becomes, the moves that change (shown), Add fusion and
   Remove. The first change writes the whole list to the project (`fusions`). On a fused form
   (Kyurem-Black...) the page says what it is the fusion of and opens the base.
+- Pokédex page: the form's entry (category and text in one of the game's languages, picked with
+  `TLanguageSelect` from the Languages module, docs/dev/LANGUAGES.md; height, weight, color, shape),
+  written to `data/pokedex/entries.json` as it changes (the texts when their field is left). On the
+  map page: how the form moves, behaves and sleeps out on the map (`TBw2WildProfile`; Auto is what
+  its data gives), written to `data/overworld_profiles.json`. Both were pages inside Graphics until
+  2026-12-01, with a Save; now they write at once like the rest of the sheet.
 - Graphics page: the species graphics editor (`TSpeciesGraphicsScreen`, embedded: no app bar,
-  list or title of its own) on the species the sheet shows, with its form picker, male / female,
+  list, title or Pokédex and On the map pages of its own) on the species the sheet shows, with its form picker, male / female,
   shiny and its own pages (Graphics, Pokédex, On the map); bulk import and the species' folder are
   in its footer. It is made the first time the page opens and kept while the module is open, so
   choosing another species keeps what is pending (it is kept by species). Its changes wait for its

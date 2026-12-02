@@ -22,6 +22,8 @@ extends RefCounted
 @warning_ignore_start("integer_division")
 
 enum Slot { FRONT, BACK, ICON, OVERWORLD, FOOTPRINT, OVERWORLD_SURF, OVERWORLD_FLY }
+## What `has` finds for a slot.
+enum Has { OWN, INHERITED, MISSING }
 
 ## The overworld slots: walking, surfing, flying.
 const OVERWORLD_SLOTS: Array[Slot] = [Slot.OVERWORLD, Slot.OVERWORLD_SURF, Slot.OVERWORLD_FLY]
@@ -158,6 +160,30 @@ func current(slot: Slot, shiny: bool, female: bool, skip_own: bool = false) -> D
 					return found_default
 	id = own_id
 	return {"image": null, "meta": {}, "source": "", "path": "", "exact": false}
+
+
+## Whether a slot has a file of its own (in the project or Tessera's art), only one the game falls
+## back to (another variant, or the base species' for a form), or none: `current` by file names only,
+## no picture loaded, for the missing sprites report.
+func has(slot: Slot, shiny: bool, female: bool) -> Has:
+	var ids: PackedStringArray = [id]
+	var base_id: String = TSpeciesSheets.sprite_id(base_species)
+	if not base_id.is_empty() and base_id != id:
+		ids.append(base_id)
+	var own_id: String = id
+	var found: Has = Has.MISSING
+	for candidate: String in ids:
+		id = candidate
+		for variant: Vector2i in fallbacks(slot, shiny, female):
+			var variant_shiny: bool = variant.x == 1
+			var variant_female: bool = variant.y == 1
+			if FileAccess.file_exists(project_path(slot, variant_shiny, variant_female)) or not default_path(slot, variant_shiny, variant_female).is_empty():
+				found = Has.OWN if candidate == own_id and variant_shiny == shiny and variant_female == female else Has.INHERITED
+				break
+		if found != Has.MISSING:
+			break
+	id = own_id
+	return found
 
 
 ## The variants the game tries for one, in order, as (shiny, female) pairs.

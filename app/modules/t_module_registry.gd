@@ -108,6 +108,13 @@ func region_fields(project_path: String = "") -> Array[Dictionary]:
 	return result
 
 
+func default_regions(project_path: String = "") -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for m: TAppModule in modules_for(project_path):
+		result.append_array(m.default_regions())
+	return result
+
+
 func map_property_fields(project_path: String = "") -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	for m: TAppModule in modules_for(project_path):

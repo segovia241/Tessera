@@ -68,6 +68,61 @@ static func set_texts(project_dir: String, key: String, values: Dictionary[Strin
 	return _write(project_dir, rows)
 
 
+## Adds a language to the game (a new column, its texts empty). Fails when it is there already or the
+## code is not a language Godot knows.
+static func add_language(project_dir: String, code: String) -> Error:
+	var clean: String = TranslationServer.standardize_locale(code.strip_edges())
+	if clean.is_empty() or not TranslationServer.get_all_languages().has(clean.get_slice("_", 0)):
+		return ERR_INVALID_PARAMETER
+	var rows: Array[PackedStringArray] = _read(project_dir)
+	if rows.is_empty():
+		rows.append(PackedStringArray(["keys", "en"]))
+	if rows[0].has(clean):
+		return ERR_ALREADY_EXISTS
+	for i: int in rows.size():
+		var row: PackedStringArray = rows[i]
+		row.resize(rows[0].size())
+		row.append(clean if i == 0 else "")
+		rows[i] = row
+	return _write(project_dir, rows)
+
+
+## Removes a language from the game with all its texts. Fails for the last one.
+static func remove_language(project_dir: String, code: String) -> Error:
+	var rows: Array[PackedStringArray] = _read(project_dir)
+	if rows.is_empty() or not rows[0].has(code):
+		return ERR_DOES_NOT_EXIST
+	if rows[0].size() <= 2:
+		return ERR_UNAVAILABLE
+	var column: int = rows[0].find(code)
+	for i: int in rows.size():
+		var row: PackedStringArray = rows[i]
+		if column < row.size():
+			row.remove_at(column)
+		rows[i] = row
+	return _write(project_dir, rows)
+
+
+## How many keys have a text in `code`, and how many keys there are: [filled, total].
+static func filled(project_dir: String, code: String) -> PackedInt32Array:
+	var rows: Array[PackedStringArray] = _read(project_dir)
+	if rows.is_empty() or not rows[0].has(code):
+		return PackedInt32Array([0, maxi(rows.size() - 1, 0)])
+	var column: int = rows[0].find(code)
+	var count: int = 0
+	for i: int in range(1, rows.size()):
+		if column < rows[i].size() and not rows[i][column].strip_edges().is_empty():
+			count += 1
+	return PackedInt32Array([count, rows.size() - 1])
+
+
+## A language's name with its code: its own name when the app speaks it ("Español (es)"), else its
+## English name ("French (fr)"), as the app's settings name languages (`TLocale.language_name`).
+static func language_name(code: String) -> String:
+	var shown: String = TLocale.language_name(code)
+	return "%s (%s)" % [shown, code] if not shown.is_empty() and shown != code else code
+
+
 ## Removes keys and their texts.
 static func remove(project_dir: String, keys: PackedStringArray) -> Error:
 	var rows: Array[PackedStringArray] = _read(project_dir)

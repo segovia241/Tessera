@@ -446,6 +446,36 @@ func _test_map_tree(editor: TEditorScreen) -> void:
 	check(saved != null and (saved["groups"] as Array).size() == 1 and ((saved["groups"] as Array)[0]["maps"] as Array).has(editor.maps[0]), "tree: a group is kept in the project")
 	check(tree.rename_group("Start", "Opening") and not tree.rename_group("Missing", "X"), "tree: a group renames")
 	check_eq(tree.tree.get_root().get_child(0).get_text(0), "Opening", "tree: the group first, with its map")
+	check(tree.group_bar.visible and tree.group_picker.item_count == 3, "tree: the Group picker under the tree: No group, Opening, New group…")
+	tree.move_to_group(editor.maps[1], "Second")
+	tree.set_current(editor.maps[0])
+	tree.refresh()
+	check_eq(tree.group_picker.get_item_text(tree.group_picker.selected), "Opening", "tree: the picker shows the open map's group")
+	tree.group_picker.select(2)
+	tree.group_picker.item_selected.emit(2)
+	check_eq(tree.group_of(editor.maps[0]), "Second", "tree: the picker moves the open map to another group")
+	tree.group_picker.item_selected.emit(0)
+	check_eq(tree.group_of(editor.maps[0]), "", "tree: and out of every group")
+	tree.move_to_group(editor.maps[0], "Opening")
+	await _frames(1)
+	var second_heading: TreeItem = null
+	var first_row: TreeItem = null
+	for heading: TreeItem in tree.tree.get_root().get_children():
+		if heading.get_text(0) == "Second":
+			second_heading = heading
+		for row: TreeItem in heading.get_children():
+			if str(row.get_metadata(0)) == editor.maps[0]:
+				first_row = row
+	check(second_heading != null and first_row != null, "tree: the rows to drag between")
+	if second_heading != null and first_row != null:
+		var from: Vector2 = tree.tree.get_item_area_rect(first_row).get_center()
+		var to: Vector2 = tree.tree.get_item_area_rect(second_heading).get_center()
+		var dragged: Variant = tree._drag_data(from)
+		check(dragged is Dictionary and tree._can_drop(to, dragged), "tree: a map can be dragged onto a group")
+		check_eq(str(tree.drop_group(to)), "Second", "tree: the group under the drop")
+		tree._drop(to, dragged)
+		check_eq(tree.group_of(editor.maps[0]), "Second", "tree: dropped on a group, the map moves there")
+	tree.delete_group("Second")
 	tree.delete_group("Opening")
 	check(tree.groups().is_empty(), "tree: a group deletes, its maps out of every group")
 	tree.set_view(TMapTree.View.FOLDERS)

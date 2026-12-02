@@ -6,11 +6,14 @@ extends VBoxContainer
 ##   under the house), the indoor maps that lead nowhere outside apart.
 ## - Groups: groups made by hand, as porymap's map groups, kept in the project's
 ##   `data/map_groups.json` (`{"groups": [{"name": ..., "maps": [res paths]}]}`); right click a map
-##   to move it to a group or start one with it, a group to rename or delete it.
+##   to move it to a group or start one with it, a group to rename or delete it. A map is also moved
+##   by dragging it onto a group (its heading or any of its maps; No group takes it out), or with the
+##   Group picker under the tree, which shows the open map's group (No group, each group, New group…).
 ## - Folders: the project's folders.
 ## - Regions: the project's regions (`TRegions`, `data/regions.json`) with their maps, and the maps in
-##   none; right click a map to move it to a region. In the Groups view a group's menu puts every map
-##   of the group in a region at once.
+##   none; right click a map in no region to put it in one, or one in a region to take it out (a map
+##   is never moved from one region to another). In the Groups view a group's menu puts every map of
+##   the group that is in no region in a region at once.
 ## A filter keeps the maps whose name or path holds its text (and what they hang under). Choosing a
 ## map emits `map_chosen`.
 
@@ -50,6 +53,9 @@ var views: TSegmented
 var filter: LineEdit
 var tree: Tree
 var new_group_button: Button
+## Under the tree in the Groups view: the open map's group, to move it.
+var group_bar: VBoxContainer
+var group_picker: OptionButton
 ## Each map's kind and where its warps lead, read from its file.
 var _info: Dictionary[String, Dictionary] = {}
 var _groups: Array[Dictionary] = []
@@ -82,7 +88,20 @@ func _init() -> void:
 	tree.add_theme_constant_override("draw_guides", 0)
 	tree.item_selected.connect(_on_selected)
 	tree.item_mouse_selected.connect(_on_mouse_selected)
+	tree.set_drag_forwarding(_drag_data, _can_drop, _drop)
 	add_child(tree)
+	group_bar = TUi.vbox(TTokens.SPACE_XS)
+	var row: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
+	row.add_child(TUi.label("APP_MAPS_GROUP_OF_MAP", TTokens.FIELD_LABEL))
+	group_picker = OptionButton.new()
+	group_picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	group_picker.fit_to_longest_item = false
+	group_picker.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	group_picker.item_selected.connect(_on_group_picked)
+	row.add_child(group_picker)
+	group_bar.add_child(row)
+	group_bar.add_child(TUi.wrapped_label("APP_MAPS_DRAG_HINT", TTokens.CAPTION))
+	add_child(group_bar)
 	new_group_button = TUi.button("APP_MAPS_NEW_GROUP", TTokens.SECONDARY_BUTTON, &"plus")
 	new_group_button.pressed.connect(func() -> void: ask_group_name("", PackedStringArray()))
 	add_child(new_group_button)
@@ -107,10 +126,12 @@ func refresh_regions() -> void:
 	refresh()
 
 
-## Puts the maps `paths` in the region `id` ("" for none) and writes the regions.
+## Puts the maps `paths` that are in no region in the region `id`, or with "" takes them out of
+## theirs, and writes the regions (a map is never moved from one region to another).
 func move_to_region(paths: PackedStringArray, id: String) -> void:
 	for res_path: String in paths:
-		TRegions.set_map(_regions, res_path, id)
+		if id.is_empty() or TRegions.of_map(res_path, _regions).is_empty():
+			TRegions.set_map(_regions, res_path, id)
 	TRegions.write(project_dir, _regions)
 	refresh()
 
@@ -141,6 +162,8 @@ func refresh() -> void:
 	tree.clear()
 	_listed = PackedStringArray()
 	new_group_button.visible = shown_view == View.GROUPS
+	group_bar.visible = shown_view == View.GROUPS
+	_fill_group_picker()
 	var root: TreeItem = tree.create_item()
 	var shown: Dictionary[String, bool] = _matching()
 	match shown_view:
@@ -166,6 +189,11 @@ func _matching() -> Dictionary[String, bool]:
 
 ## The map a map hangs under in the By kind view ("" for none): an indoor map's first warp out to a
 ## map that is not indoors, else to an indoor map that has one (the upstairs of a house).
+## A map's kind (`TMapProperties.Kind` value, 0 when it has none), as read by `show_maps`.
+func kind_of(res_path: String) -> int:
+	return int((_info.get(res_path, {}) as Dictionary).get("kind", 0))
+
+
 func parent_of(res_path: String) -> String:
 	var info: Dictionary = _info.get(res_path, {})
 	if int(info.get("kind", 0)) != KIND_INDOOR:
@@ -445,6 +473,84 @@ func _on_selected() -> void:
 		map_chosen.emit(res_path as String)
 
 
+## The group a map is in ("" for none).
+func group_of(res_path: String) -> String:
+	for group: Dictionary in _groups:
+		if (group.get("maps", []) as Array).has(res_path):
+			return str(group.get("name", ""))
+	return ""
+
+
+## The picker's choices: No group, each group, New group…; the open map's group chosen.
+func _fill_group_picker() -> void:
+	group_picker.clear()
+	group_picker.add_item(tr("APP_MAPS_NO_GROUP"))
+	for group: Dictionary in _groups:
+		group_picker.add_item(str(group.get("name", "")))
+	group_picker.add_item(tr("APP_MAPS_NEW_GROUP_ELLIPSIS"))
+	var in_group: String = group_of(current)
+	var chosen: int = 0
+	for i: int in _groups.size():
+		if str(_groups[i].get("name", "")) == in_group:
+			chosen = i + 1
+	group_picker.select(chosen)
+	group_picker.disabled = current.is_empty()
+
+
+func _on_group_picked(index: int) -> void:
+	if current.is_empty():
+		return
+	if index == 0:
+		move_to_group(current, "")
+	elif index > _groups.size():
+		_fill_group_picker()
+		ask_group_name("", PackedStringArray([current]))
+	else:
+		move_to_group(current, str(_groups[index - 1].get("name", "")))
+
+
+## Dragging a map in the Groups view.
+func _drag_data(at: Vector2) -> Variant:
+	if shown_view != View.GROUPS:
+		return null
+	var item: TreeItem = tree.get_item_at_position(at)
+	var res_path: Variant = item.get_metadata(0) if item != null else null
+	if not res_path is String or (res_path as String).is_empty():
+		return null
+	var preview: Label = TUi.label(item.get_text(0), TTokens.BODY_STRONG)
+	preview.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	tree.set_drag_preview(preview)
+	tree.drop_mode_flags = Tree.DROP_MODE_ON_ITEM
+	return {"tessera_map": res_path}
+
+
+func _can_drop(at: Vector2, data: Variant) -> bool:
+	return data is Dictionary and (data as Dictionary).has("tessera_map") and drop_group(at) != null
+
+
+func _drop(at: Vector2, data: Variant) -> void:
+	var target: Variant = drop_group(at)
+	tree.drop_mode_flags = Tree.DROP_MODE_DISABLED
+	if target != null:
+		move_to_group(str((data as Dictionary)["tessera_map"]), str(target))
+
+
+## The group a drop at `at` puts a map in: a group heading's, a map's own group, "" on No group; null
+## outside the Groups view or off the rows.
+func drop_group(at: Vector2) -> Variant:
+	if shown_view != View.GROUPS:
+		return null
+	var item: TreeItem = tree.get_item_at_position(at)
+	while item != null:
+		var meta: Variant = item.get_metadata(0)
+		if meta is Dictionary:
+			return str((meta as Dictionary).get("group", ""))
+		if meta == null and item.get_parent() == tree.get_root():
+			return ""
+		item = item.get_parent()
+	return null
+
+
 ## Right click in the Groups view: a map's menu (move to a group, a new group with it, out of its
 ## group) or a group's (rename, delete, put its maps in a region). In the Regions view a map's menu
 ## moves it to a region or out of every region.
@@ -461,9 +567,11 @@ func _on_mouse_selected(_at: Vector2, button: int) -> void:
 		if not meta is String:
 			menu.queue_free()
 			return
-		for i: int in regions.size():
-			menu.add_item(tr("APP_MAPS_MOVE_TO_REGION").format({"region": str(regions[i].get("name", ""))}), MENU_REGION + i)
-		menu.add_item(tr("APP_MAPS_NO_REGION_ACTION"), MENU_NO_REGION)
+		if TRegions.of_map(meta as String, _regions).is_empty():
+			for i: int in regions.size():
+				menu.add_item(tr("APP_MAPS_MOVE_TO_REGION").format({"region": str(regions[i].get("name", ""))}), MENU_REGION + i)
+		else:
+			menu.add_item(tr("APP_MAPS_NO_REGION_ACTION"), MENU_NO_REGION)
 	elif meta is String:
 		for i: int in _groups.size():
 			menu.add_item(tr("APP_MAPS_MOVE_TO").format({"group": str(_groups[i].get("name", ""))}), i)

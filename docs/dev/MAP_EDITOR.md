@@ -199,7 +199,9 @@ then the modules' map tabs (Wild Pokémon). The map list sits on the left (`t_ma
 By kind (each map's properties `kind`: towns and cities, routes, caves, underwater, indoors, other;
 an indoor map hangs under the map its warps lead out to, an upstairs under the floor that does, named
 without the outside map's part, "Mart" under Oldale Town, floors as "1F"); Groups (made by hand as
-porymap's map groups, kept in the project's `data/map_groups.json`; right click a map to move it to a
+porymap's map groups, kept in the project's `data/map_groups.json`; drag a map onto a group (its
+heading or any of its maps; No group takes it out), or use the Group picker under the tree, which
+shows the open map's group (No group, each group, New group…); right click a map to move it to a
 group, start one with it or take it out, a group to rename or delete it; "New group" under the
 tree); Folders (the project's folders); Regions (the project's regions, `data/regions.json`, with
 their maps and the maps in none; right click a map to move it to a region or out of it; in the

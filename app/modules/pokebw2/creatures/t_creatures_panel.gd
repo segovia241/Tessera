@@ -17,9 +17,15 @@ extends HBoxContainer
 ##   stone and its species.
 ## - Fusion: the Pokémon the species fuses with out of battle (`TBw2Fusion`: partner, item, the form it
 ##   becomes and the moves that change); on a fused form, what it is the fusion of.
+## - Pokédex: the form's entry (category and text in one of the game's languages, `TLanguageSelect`;
+##   height, weight, color, shape), written to the project's `data/pokedex/entries.json` as it changes.
+## - On the map: how it moves, behaves and sleeps out on the map (`TBw2WildProfile`), Auto taking what
+##   its data gives, written to `data/overworld_profiles.json`.
 ## - Graphics: the species graphics editor for this species and its forms (`TSpeciesGraphicsScreen`
 ##   embedded: sprites, icon, overworld sprite, cry, Pokédex entry, on the map), made the first time
 ##   the page opens and kept; its changes wait for its Save, and are saved when the module closes.
+## The list's image button shows instead the sprites each species and form still lacks
+## (`TSpriteReport`); choosing one opens its Graphics page.
 ## Every change is written at once to the project's `data/species/<id>.json` (`TSpeciesFiles`);
 ## Tessera's own data is only read.
 
@@ -30,13 +36,15 @@ const LIST_WIDTH: float = 280.0
 const ICON: int = 32
 const STAT_MAX: int = 255
 const PAGES: PackedStringArray = ["APP_CREATURES_PAGE_BATTLE", "APP_CREATURES_PAGE_MOVES", "APP_CREATURES_PAGE_EVOLUTION",
-	"APP_CREATURES_PAGE_MEGA", "APP_CREATURES_PAGE_FUSION", "APP_CREATURES_PAGE_GRAPHICS"]
+	"APP_CREATURES_PAGE_MEGA", "APP_CREATURES_PAGE_FUSION", "APP_SPECIES_ART_PAGE_DEX", "APP_SPECIES_ART_PAGE_MAP", "APP_CREATURES_PAGE_GRAPHICS"]
 const PAGE_BATTLE: int = 0
 const PAGE_MOVES: int = 1
 const PAGE_EVOLUTION: int = 2
 const PAGE_MEGA: int = 3
 const PAGE_FUSION: int = 4
-const PAGE_GRAPHICS: int = 5
+const PAGE_DEX: int = 5
+const PAGE_MAP: int = 6
+const PAGE_GRAPHICS: int = 7
 ## How a species evolves (`evo_type`, "" by level) and its text; others the Dex has (`levelExtra`,
 ## `other`) are shown as Other and kept.
 const EVO_METHODS: Array[Array] = [["", "APP_CREATURES_EVO_LEVEL"], ["levelFriendship", "APP_CREATURES_EVO_FRIENDSHIP"],
@@ -67,6 +75,20 @@ var _top: VBoxContainer = null
 var _scroll: ScrollContainer = null
 ## The Graphics page, made the first time it is shown.
 var graphics: TSpeciesGraphicsScreen = null
+## The missing sprites report, made the first time it is shown.
+var report: TSpriteReport = null
+## The Pokédex page's fields (null when another page is shown).
+var dex_language: TLanguageSelect = null
+var dex_category: LineEdit = null
+var dex_text: TextEdit = null
+var dex_height: SpinBox = null
+var dex_weight: SpinBox = null
+var dex_color: OptionButton = null
+var dex_shape: OptionButton = null
+## The language the Pokédex page's category and text are in.
+var dex_shown_language: String = ""
+## The On the map page's pickers: locomotion, behavior, sleeps.
+var map_pickers: Array[OptionButton] = []
 var _picker: TSpeciesPicker = null
 var _icons: Dictionary[String, Texture2D] = {}
 
@@ -168,6 +190,12 @@ func _list_card() -> Control:
 	var add: Button = TUi.button("APP_CREATURES_NEW", TTokens.SECONDARY_BUTTON, &"plus")
 	add.pressed.connect(ask_new_species)
 	head.add_child(add)
+	var missing: TIconButton = TIconButton.new()
+	missing.name = "SpriteReportButton"
+	missing.icon_name = &"image"
+	missing.tooltip_text = "APP_SPRITES_TITLE"
+	missing.pressed.connect(show_sprite_report)
+	head.add_child(missing)
 	box.add_child(head)
 	search = LineEdit.new()
 	search.placeholder_text = "APP_CREATURES_SEARCH"
@@ -192,8 +220,11 @@ func _build_sheet() -> void:
 			holder.remove_child(child)
 			child.queue_free()
 	_scroll.visible = true
+	_top.visible = true
 	if graphics != null:
 		graphics.visible = false
+	if report != null:
+		report.visible = false
 	if species_name.is_empty() or (TSpeciesFiles.original(species_name) == null and not TSpeciesFiles.is_new(project_dir, species_name)):
 		var empty: TEmptyState = TEmptyState.new()
 		empty.icon_name = &"pokeball"
@@ -212,6 +243,10 @@ func _build_sheet() -> void:
 	match page:
 		PAGE_GRAPHICS:
 			_show_graphics()
+		PAGE_DEX:
+			_build_dex()
+		PAGE_MAP:
+			_build_map()
 		PAGE_MEGA:
 			_build_mega()
 		PAGE_FUSION:
@@ -476,6 +511,183 @@ func _fusion_row(index: int, fusion: Dictionary) -> Control:
 		line.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		rows.add_child(line)
 	return _card(rows, TTokens.SPACE_S)
+
+
+## The shown species' or form's graphics and data files (`TSpeciesArt`).
+func art_of_shown() -> TSpeciesArt:
+	var art: TSpeciesArt = TSpeciesArt.new(project_dir)
+	var base: String = base_of(species_name)
+	art.set_species(species_name, base if base != species_name else "")
+	return art
+
+
+func _build_dex() -> void:
+	var art: TSpeciesArt = art_of_shown()
+	var value: Dictionary = art.dex_entry()
+	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_M)
+	var head: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
+	head.add_child(_mark(&"info"))
+	head.add_child(TUi.label("APP_SPECIES_ART_PAGE_DEX", TTokens.CARD_TITLE))
+	var tags: Dictionary = {"project": "APP_SPECIES_ART_TAG_PROJECT", "default": "APP_SPECIES_ART_TAG_DEFAULT", "inherited": "APP_SPECIES_ART_TAG_FALLBACK"}
+	var tag: Label = TUi.label(str(tags.get(str(value.get("source", "")), "APP_SPECIES_ART_TAG_NONE")), TTokens.CAPTION)
+	tag.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(tag)
+	head.add_child(TUi.label("APP_TRAINERS_LANGUAGE", TTokens.FIELD_LABEL))
+	dex_language = TLanguageSelect.new(project_dir)
+	dex_language.language_chosen.connect(func(_code: String) -> void: _build_sheet())
+	head.add_child(dex_language)
+	box.add_child(head)
+	var language: String = dex_language.language()
+	dex_shown_language = language
+	var numbers: HFlowContainer = HFlowContainer.new()
+	numbers.add_theme_constant_override("h_separation", TTokens.SPACE_M)
+	numbers.add_theme_constant_override("v_separation", TTokens.SPACE_S)
+	dex_category = LineEdit.new()
+	dex_category.placeholder_text = "APP_SPECIES_ART_DEX_CATEGORY"
+	dex_category.custom_minimum_size = Vector2(240, TTokens.TOUCH_MIN)
+	dex_category.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	dex_category.text = str((value.get("category", {}) as Dictionary).get(language, "")) if value.get("category") is Dictionary else ""
+	dex_category.text_submitted.connect(func(_t: String) -> void: save_dex())
+	dex_category.focus_exited.connect(save_dex)
+	numbers.add_child(dex_category)
+	dex_height = _spin(0.0, 100.0, 0.1, float(value.get("height", 0.0)), func(_v: float) -> void: save_dex())
+	dex_height.suffix = " m"
+	dex_height.custom_minimum_size = Vector2(130, 0)
+	dex_height.tooltip_text = "APP_SPECIES_ART_DEX_HEIGHT"
+	numbers.add_child(dex_height)
+	dex_weight = _spin(0.0, 1000.0, 0.1, float(value.get("weight", 0.0)), func(_v: float) -> void: save_dex())
+	dex_weight.suffix = " kg"
+	dex_weight.custom_minimum_size = Vector2(150, 0)
+	dex_weight.tooltip_text = "APP_SPECIES_ART_DEX_WEIGHT"
+	numbers.add_child(dex_weight)
+	dex_color = _dex_picker(TSpeciesArt.COLORS, "COLOR", str(value.get("color", "")), "APP_SPECIES_ART_DEX_COLOR")
+	numbers.add_child(dex_color)
+	dex_shape = _dex_picker(TSpeciesArt.SHAPES, "SHAPE", str(value.get("shape", "")), "APP_SPECIES_ART_DEX_SHAPE")
+	numbers.add_child(dex_shape)
+	box.add_child(numbers)
+	dex_text = TextEdit.new()
+	dex_text.placeholder_text = "APP_SPECIES_ART_DEX_TEXT"
+	dex_text.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
+	dex_text.custom_minimum_size = Vector2(0, 120)
+	dex_text.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	dex_text.text = str((value.get("text", {}) as Dictionary).get(language, "")) if value.get("text") is Dictionary else ""
+	dex_text.focus_exited.connect(save_dex)
+	box.add_child(dex_text)
+	_sheet.add_child(_card(box, TTokens.SPACE_M))
+
+
+func _dex_picker(values: PackedStringArray, kind: String, chosen: String, tip: String) -> OptionButton:
+	var picker: OptionButton = OptionButton.new()
+	picker.tooltip_text = tip
+	picker.custom_minimum_size = Vector2(160, TTokens.TOUCH_MIN)
+	for entry: String in values:
+		picker.add_item("APP_SPECIES_ART_%s_%s" % [kind, entry.to_upper()])
+	picker.select(maxi(0, values.find(chosen)))
+	picker.item_selected.connect(func(_i: int) -> void: save_dex())
+	return picker
+
+
+## Writes the Pokédex page's fields as the shown form's entry (the category and text in the language
+## shown; the other languages keep theirs).
+func save_dex() -> void:
+	if dex_text == null or not is_instance_valid(dex_text) or species_name.is_empty():
+		return
+	var art: TSpeciesArt = art_of_shown()
+	var value: Dictionary = art.dex_entry()
+	value.erase("source")
+	var language: String = dex_shown_language
+	var category: Dictionary = value.get("category", {}) as Dictionary if value.get("category") is Dictionary else {}
+	var text: Dictionary = value.get("text", {}) as Dictionary if value.get("text") is Dictionary else {}
+	category[language] = dex_category.text
+	text[language] = dex_text.text
+	value["category"] = category
+	value["text"] = text
+	value["height"] = snappedf(dex_height.value, 0.1)
+	value["weight"] = snappedf(dex_weight.value, 0.1)
+	value["color"] = TSpeciesArt.COLORS[dex_color.selected]
+	value["shape"] = TSpeciesArt.SHAPES[dex_shape.selected]
+	art.save_dex_entry(value)
+	changed.emit(species_name)
+
+
+func _build_map() -> void:
+	var art: TSpeciesArt = art_of_shown()
+	var value: Dictionary = art.profile()
+	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_M)
+	var head: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
+	head.add_child(_mark(&"map"))
+	head.add_child(TUi.label("APP_SPECIES_ART_PAGE_MAP", TTokens.CARD_TITLE))
+	head.add_child(TUi.label("APP_SPECIES_ART_TAG_PROJECT" if not value.is_empty() else "APP_SPECIES_ART_TAG_DEFAULT", TTokens.CAPTION))
+	box.add_child(head)
+	box.add_child(TUi.wrapped_label("APP_SPECIES_ART_MAP_INFO", TTokens.SECONDARY_TEXT))
+	var grid: GridContainer = GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", TTokens.SPACE_L)
+	grid.add_theme_constant_override("v_separation", TTokens.SPACE_S)
+	box.add_child(grid)
+	map_pickers.clear()
+	var auto: String = tr("APP_SPECIES_ART_MAP_AUTO")
+	var walking: TBw2WildProfile.Locomotion = TBw2WildProfile.default_locomotion(art.species, false)
+	var behavior: TBw2WildProfile.Behavior = TBw2WildProfile.default_behavior(art.species)
+	var sleeps_key: String = "APP_SPECIES_ART_MAP_SLEEPS_YES" if TBw2WildProfile.default_sleeps(art.species) else "APP_SPECIES_ART_MAP_SLEEPS_NO"
+	var sleeps_set: int = -1
+	if value.has("sleeps"):
+		sleeps_set = 0 if bool(value["sleeps"]) else 1
+	var rows: Array[Array] = [
+		["APP_SPECIES_ART_MAP_LOCOMOTION", "locomotion", "%s (%s)" % [auto, tr(TSpeciesGraphicsScreen.LOCOMOTION_KEYS[walking])], TSpeciesGraphicsScreen.LOCOMOTION_KEYS, TBw2WildProfile.NAMES.find(str(value.get("locomotion", "")))],
+		["APP_SPECIES_ART_MAP_BEHAVIOR", "behavior", "%s (%s)" % [auto, tr(TSpeciesGraphicsScreen.BEHAVIOR_KEYS[behavior])], TSpeciesGraphicsScreen.BEHAVIOR_KEYS, TBw2WildProfile.BEHAVIOR_NAMES.find(str(value.get("behavior", "")))],
+		["APP_SPECIES_ART_MAP_SLEEPS", "sleeps", "%s (%s)" % [auto, tr(sleeps_key)], PackedStringArray(["APP_SPECIES_ART_MAP_SLEEPS_YES", "APP_SPECIES_ART_MAP_SLEEPS_NO"]), sleeps_set],
+	]
+	for row: Array in rows:
+		grid.add_child(TUi.label(str(row[0]), TTokens.FIELD_LABEL))
+		var picker: OptionButton = OptionButton.new()
+		picker.custom_minimum_size = Vector2(240, 0)
+		picker.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		picker.add_item(str(row[2]))
+		for key: String in row[3] as PackedStringArray:
+			picker.add_item(tr(key))
+		picker.select(int(row[4]) + 1)
+		var key_name: String = str(row[1])
+		picker.item_selected.connect(func(i: int) -> void: set_profile(key_name, i))
+		grid.add_child(picker)
+		map_pickers.append(picker)
+	_sheet.add_child(_card(box, TTokens.SPACE_M))
+
+
+## Sets one of the shown form's map choices (`index` 0 is Auto: the key is left out) and writes it.
+func set_profile(key: String, index: int) -> void:
+	var art: TSpeciesArt = art_of_shown()
+	var value: Dictionary = art.profile()
+	if index == 0:
+		value.erase(key)
+	else:
+		match key:
+			"locomotion":
+				value[key] = TBw2WildProfile.NAMES[index - 1]
+			"behavior":
+				value[key] = TBw2WildProfile.BEHAVIOR_NAMES[index - 1]
+			"sleeps":
+				value[key] = index == 1
+	art.save_profile(value)
+	changed.emit(species_name)
+
+
+## Shows the missing sprites report in place of the sheet (looked at again each time it opens).
+func show_sprite_report() -> void:
+	if report == null:
+		report = TSpriteReport.new(project_dir)
+		report.form_chosen.connect(func(form_name: String) -> void:
+			page = PAGE_GRAPHICS
+			show_species(form_name))
+		_scroll.get_parent().add_child(report)
+	else:
+		report.scan()
+	_top.visible = false
+	_scroll.visible = false
+	if graphics != null:
+		graphics.visible = false
+	report.visible = true
+	report.refresh()
 
 
 func _show_graphics() -> void:

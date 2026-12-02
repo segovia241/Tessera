@@ -36,15 +36,24 @@ back when saved.
 
 - **Regions module** (the rail, after Data; `TRegionsPanel`, `app/map_editor/t_regions_panel.gd`):
   the regions on the left (New region), and the chosen one: its name, the modules' fields (with their
-  hint), Delete region, and its maps: every map of the project with a check, a filter, Check shown /
-  Uncheck shown (everything the filter keeps), and Add a map group (a group's maps at once). A map of
-  another region shows that region's name beside it; checking it moves it here. Every change is
-  written at once.
+  hint), Delete region, and its maps.
+  - Regions a module needs (`TAppModule.default_regions`: the Pokémon module's Alola, Galar, Hisui
+    and Paldea, each evolving its own regional forms) are added to every project when the editor
+    opens it or the module (`ensure_defaults`) and marked `"fixed": true`: a lock in the list, their
+    name and fields cannot change and they cannot be deleted; only their maps. A project's own
+    regions (New region) can be renamed, given any Regional evolutions and deleted.
+  - The maps are a tree with a check on each, grouped as the map list groups them (By kind, each
+    indoor map under the map it leads out to; Groups; Folders), with a filter and Check shown /
+    Uncheck shown. Checking a heading, or a town with maps under it, checks all of them; a heading
+    partly checked shows a dimmed check.
+  - A map is in one region and is never moved from one to another: a map of another region shows
+    that region's name with a lock and cannot be checked; Check shown and a heading leave it where
+    it is. Take it out of its region first.
 - **Map list** (`TMapTree`): the Regions view (a heading per region, the maps in none last); right
-  click a map to move it to a region or out of it. In the Groups view a group's menu has "Put the
-  group in X" for each region.
+  click a map in no region to put it in one, a map in a region to take it out. In the Groups view a
+  group's menu puts the group's maps that are in no region in a region.
 - **Map properties**: Region in the Place group (`type` `region` in `TMapPropertiesPanel`), read and
-  written in the file, not the map.
+  written in the file, not the map; a map in a region offers only that region and none.
 
 Tests: `tests/app/test_regions_panel.gd` (the module, the filter and Check shown, Add group, one
 region a map, renaming, the properties field, the map list's view and menu action).

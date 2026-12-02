@@ -8,7 +8,8 @@ extends VBoxContainer
 ## enum, int, name, text, map, audio), `default` (its raw value when unset), `group`, `options` (for
 ## enum; `offset` is the value of the first option, -1 for "the game's setting"), `min` and `max` (for int) and `script` (the module's properties class, "" for the rpg one).
 ## A `region` field is the region the map is in, kept in the project's `data/regions.json`
-## (`TRegions`), not in the map file.
+## (`TRegions`), not in the map file; a map in a region is offered only that region and none (taken
+## out first, it can go to another).
 ## The connections page has a row per neighbour (side, map, offset), mirrored on the neighbour.
 
 ## The connections were changed (the view shows the neighbours again).
@@ -301,6 +302,8 @@ func _control(field: Dictionary) -> Control:
 			pick_region.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 			pick_region.add_item("—")
 			for region: Dictionary in TRegions.regions(TRegions.read(map.project_dir)):
+				if not current.is_empty() and str(region.get("id", "")) != current:
+					continue
 				pick_region.add_item(str(region.get("name", "")))
 				ids.append(str(region.get("id", "")))
 			pick_region.select(maxi(ids.find(current), 0))

@@ -99,6 +99,15 @@ func region_fields() -> Array[Dictionary]:
 		"options": _region_form_options()}]
 
 
+## The regions of the regional evolutions (Alola, Galar, Hisui, Paldea), each evolving its own forms:
+## in every project, not deletable, their Regional evolutions fixed.
+func default_regions() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for region_name: String in TBw2Evolution.REGIONAL_FORMS:
+		out.append({"id": region_name.to_lower(), "name": region_name, TBw2Evolution.REGION_FORMS_KEY: region_name})
+	return out
+
+
 func _region_form_options() -> Array:
 	var options: Array = [["", "APP_REGION_FORMS_NONE"]]
 	for region_name: String in TBw2Evolution.REGIONAL_FORMS:

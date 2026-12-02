@@ -547,7 +547,6 @@ APP_BW2_EVENT_ITEM,Item ball,Objeto (Poké Ball)
 APP_BW2_EVENT_HIDDEN_ITEM,Hidden item,Objeto oculto
 APP_BW2_EVENT_BERRY_TREE,Berry tree,Árbol de bayas
 APP_BW2_EVENT_STATIC,Static Pokémon,Pokémon fijo
-APP_BW2_EVENT_TRAINER,Trainer,Entrenador
 APP_BW2_EVENT_KIND,Is,Es
 APP_BW2_EVENT_ITEM_ID,Item,Objeto
 APP_BW2_EVENT_QUANTITY,How many,Cantidad
@@ -733,11 +732,10 @@ APP_REGIONS_EMPTY_MESSAGE,Make a region and put maps in it. What depends on the 
 APP_REGIONS_REGION,Region,Región
 APP_REGIONS_NAME,Name,Nombre
 APP_REGIONS_MAPS,Maps,Mapas
-APP_REGIONS_MAPS_HINT,A map is in one region: checking it here takes it out of the region shown beside it.,Un mapa está en una sola región: marcarlo aquí lo saca de la región que aparece a su lado.
+APP_REGIONS_MAPS_HINT,Check the maps of this region. A map is in one region only: one already in another shows its name and cannot be checked here until it is taken out of it. Checking a heading or a town checks everything under it.,Marca los mapas de esta región. Un mapa está en una sola región: uno que ya está en otra muestra su nombre y no se puede marcar aquí hasta quitarlo de ella. Marcar un encabezado o un pueblo marca todo lo que cuelga de él.
 APP_REGIONS_SEARCH,Filter maps,Filtrar mapas
 APP_REGIONS_CHECK_SHOWN,Check shown,Marcar los visibles
 APP_REGIONS_UNCHECK_SHOWN,Uncheck shown,Desmarcar los visibles
-APP_REGIONS_ADD_GROUP,Add a map group…,Añadir un grupo de mapas…
 APP_MAPS_VIEW_REGIONS,Regions,Regiones
 APP_MAPS_NO_REGION,No region,Sin región
 APP_MAPS_MOVE_TO_REGION,Move to {region},Mover a {region}
@@ -799,3 +797,38 @@ APP_CREDITS_USE_PLACEHOLDER,What is used (e.g. battle sprites of generation 6),Q
 APP_CREDITS_MOVE_UP,Move up,Subir
 APP_CREDITS_MOVE_DOWN,Move down,Bajar
 APP_CREDITS_REMOVE_USE,Remove,Quitar
+APP_SPRITES_TITLE,Missing sprites,Sprites que faltan
+APP_SPRITES_SCAN,Look again,Revisar de nuevo
+APP_SPRITES_SHOW_MISSING,Missing something,Les falta algo
+APP_SPRITES_SHOW_ALL,All,Todas
+APP_SPRITES_SHOW_LACKING,Missing: {kind},Falta: {kind}
+APP_SPRITES_INHERITED_MISSING,Inherited counts as missing,Contar heredados como faltantes
+APP_SPRITES_INHERITED_HINT,Inherited: the game shows another variant (the normal one for a shiny) or the species' sprite for a form.,Heredado: el juego muestra otra variante (la normal en vez de la variocolor) o el sprite de la especie para una forma.
+APP_SPRITES_SPECIES,Species / form,Especie / forma
+APP_SPRITES_FRONT,Front,Frente
+APP_SPRITES_FRONT_SHINY,Front ✦,Frente ✦
+APP_SPRITES_BACK,Back,Espalda
+APP_SPRITES_BACK_SHINY,Back ✦,Espalda ✦
+APP_SPRITES_ICON,Icon,Icono
+APP_SPRITES_ICON_SHINY,Icon ✦,Icono ✦
+APP_SPRITES_OVERWORLD,Overworld,Overworld
+APP_SPRITES_OVERWORLD_SHINY,Overworld ✦,Overworld ✦
+APP_SPRITES_INHERITED,inher.,hered.
+APP_SPRITES_SUMMARY,Showing {shown} of {total} species and forms. Missing: {counts}.,Se muestran {shown} de {total} especies y formas. Faltan: {counts}.
+APP_REGIONS_FIXED_HINT,A region of the regional evolutions: it is always in the project and its regional evolutions cannot change. Choose its maps.,Región de evoluciones regionales: siempre está en el proyecto y sus evoluciones regionales no se pueden cambiar. Elige sus mapas.
+APP_MAPS_GROUP_OF_MAP,Group,Grupo
+APP_MAPS_NEW_GROUP_ELLIPSIS,New group…,Nuevo grupo…
+APP_MAPS_DRAG_HINT,Drag a map onto a group to move it there.,Arrastra un mapa sobre un grupo para moverlo ahí.
+APP_EDITOR_MODULE_LANGUAGES,Languages,Idiomas
+APP_LANGUAGES_TAB,Languages,Idiomas
+APP_LANGUAGES_ADD,Add language,Añadir idioma
+APP_LANGUAGES_HINT,"The languages the game is written in. Every text with a language (trainers' lines, Pokédex entries) is written in each of these; the first is the one the others fall back to.","Los idiomas en que está escrito el juego. Cada texto con idioma (frases de entrenadores, entradas de la Pokédex) se escribe en cada uno de estos; el primero es al que recurren los demás."
+APP_LANGUAGES_TEXTS,{filled} of {total} texts,{filled} de {total} textos
+APP_LANGUAGES_FIRST,Main,Principal
+APP_LANGUAGES_REMOVE,Remove language,Quitar idioma
+APP_LANGUAGES_REMOVE_ASK,Remove {language} and its {filled} texts?,¿Quitar {language} y sus {filled} textos?
+APP_LANGUAGES_OTHER,Other (type its code),Otro (escribe su código)
+APP_LANGUAGES_CODE,"Language code, e.g. ca or en_GB","Código del idioma, p. ej. ca o en_GB"
+APP_LANGUAGES_EXISTS,The game already has that language.,El juego ya tiene ese idioma.
+APP_LANGUAGES_UNKNOWN,That is not a language code Godot knows.,Ese no es un código de idioma que Godot conozca.
+APP_LANGUAGES_PICK_TIP,The language the texts are shown and written in (the Languages module lists the game's).,El idioma en que se ven y escriben los textos (el módulo Idiomas lista los del juego).

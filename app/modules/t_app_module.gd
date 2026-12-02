@@ -46,6 +46,13 @@ func region_fields() -> Array[Dictionary]:
 	return []
 
 
+## Regions this module needs in every project, with their fields set (`id`, `name` and the keys of
+## `region_fields`): the Regions module adds them when missing and does not let them be deleted or
+## their fields changed (`TRegionsPanel.ensure_defaults`, `fixed`).
+func default_regions() -> Array[Dictionary]:
+	return []
+
+
 ## Fields this module adds to the map editor's map properties, in `TMapPropertiesPanel`'s format
 ## (with `script`, the module's properties class, which extends `TMapProperties`).
 func map_property_fields() -> Array[Dictionary]:

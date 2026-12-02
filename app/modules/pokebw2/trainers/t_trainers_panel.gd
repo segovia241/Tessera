@@ -32,7 +32,7 @@ var _icons: Dictionary[String, Texture2D] = {}
 var _sprites: Dictionary[String, Texture2D] = {}
 ## The language the dialogs are shown and written in (kept while the app runs) and its picker.
 static var language: String = ""
-var language_picker: OptionButton = null
+var language_picker: TLanguageSelect = null
 
 
 func _init(p_project_dir: String = "") -> void:
@@ -290,8 +290,8 @@ func _trainer_card() -> Control:
 	return _card(row, TTokens.SPACE_M)
 
 
-## The trainer's lines in one language at a time: a picker of the game's languages (`TGameTexts`,
-## the columns of its texts), then for each of `TTrainerFiles.MESSAGE_EVENTS` its name, when it is
+## The trainer's lines in one language at a time: the game's languages (`TLanguageSelect`, the
+## Languages module), then for each of `TTrainerFiles.MESSAGE_EVENTS` its name, when it is
 ## said and its text in that language, written to the game's texts as it changes.
 func _texts_card() -> Control:
 	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_M)
@@ -301,20 +301,12 @@ func _texts_card() -> Control:
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(title)
 	head.add_child(TUi.label("APP_TRAINERS_LANGUAGE", TTokens.FIELD_LABEL))
-	var languages: PackedStringArray = TGameTexts.languages(project_dir)
-	if not languages.has(language):
-		language = languages[0]
-	language_picker = OptionButton.new()
-	language_picker.fit_to_longest_item = false
-	language_picker.custom_minimum_size = Vector2(200, 0)
-	language_picker.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	for code: String in languages:
-		language_picker.add_item(language_name(code))
-		language_picker.set_item_metadata(language_picker.item_count - 1, code)
-		if code == language:
-			language_picker.select(language_picker.item_count - 1)
-	language_picker.item_selected.connect(func(i: int) -> void:
-		language = str(language_picker.get_item_metadata(i))
+	language_picker = TLanguageSelect.new(project_dir)
+	if not language.is_empty():
+		language_picker.choose(language)
+	language = language_picker.language()
+	language_picker.language_chosen.connect(func(code: String) -> void:
+		language = code
 		_build_sheet())
 	head.add_child(language_picker)
 	box.add_child(head)
@@ -341,8 +333,7 @@ func _texts_card() -> Control:
 
 ## A language's name in the editor's language ("es": "Spanish"), with its code.
 static func language_name(code: String) -> String:
-	var shown: String = TranslationServer.get_locale_name(code)
-	return "%s (%s)" % [shown, code] if not shown.is_empty() else code
+	return TGameTexts.language_name(code)
 
 
 ## Sets the trainer's line for an event in one language: the first time, the event gets its key in
