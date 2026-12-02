@@ -26,6 +26,12 @@ const FORCE_UP: int = 18
 const FORCE_LEFT: int = 19
 const FORCE_RIGHT: int = 20
 const COUNTER: int = 21
+## Water at the edge of the water: surfed as water, drawn as an edge (`TWaterView`: only the pixels
+## that look like water move).
+const WATER_EDGE: int = 22
+## Land the water laps at (a beach, a bank): walked as normal ground, its water pixels drawn as an
+## edge of the water.
+const SHORE: int = 23
 const CUSTOM_START: int = 64
 const MAX_ID: int = 65535
 
@@ -40,6 +46,8 @@ const F_WALL_LEFT: int = 128
 const F_WALL_RIGHT: int = 256
 const F_FORCE: int = 512
 const F_COUNTER: int = 1024
+## The cell is an edge of the water for how the water is drawn.
+const F_SHORE: int = 2048
 const F_DIR_SHIFT: int = 12
 const F_DIR_MASK: int = 7 << 12
 const F_CUSTOM_START: int = 1 << 16
@@ -150,6 +158,8 @@ static func _ensure_builtin() -> void:
 	_put(WALL_DOWN_LEFT, "wall_down_left", F_WALL_DOWN | F_WALL_LEFT)
 	_put(WALL_DOWN_RIGHT, "wall_down_right", F_WALL_DOWN | F_WALL_RIGHT)
 	_put(COUNTER, "counter", F_COUNTER)
+	_put(WATER_EDGE, "water_edge", F_WATER | F_SHORE)
+	_put(SHORE, "shore", F_SHORE)
 
 
 static func _put(id: int, name: String, rule_flags: int) -> void:

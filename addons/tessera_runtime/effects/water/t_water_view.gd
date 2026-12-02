@@ -8,6 +8,11 @@ extends Node2D
 ## view. The tiles are never changed: turned off (`SETTING`, or a material's strengths at 0) the map
 ## is drawn as before. `attach` is called by `TesseraMap.build` and for the maps drawn beside it
 ## (`TMapNeighbors`, light only; a neighbour's view is given the map when the player crosses into it).
+##
+## What each cell is comes from its behavior, painted in the map editor's Collision tab: `water` is
+## water; `water_edge` is water drawn as an edge; `shore` is land the water laps at. Water next to a
+## cell that is not water is an edge without being marked. On an edge only the pixels that look like
+## water move (`water_surface.gdshader`), so the shore's own art stays as it is.
 @warning_ignore_start("integer_division")
 
 ## Project setting that turns the water's look on (true when unset).
@@ -56,7 +61,7 @@ static func attach(layers: Array[TileMapLayer], p_grid: TMapGrid, p_map: Tessera
 	if p_grid == null or not project_enabled():
 		return null
 	var first: Vector2i = first_water_cell(p_grid)
-	if not p_grid.is_water(first):
+	if not is_drawn(p_grid, first):
 		return null
 	var target: TileMapLayer = null
 	var base: String = ""
@@ -96,19 +101,19 @@ static func of(path: String) -> TWaterView:
 	return view
 
 
-## The first water cell of a grid, (-1, -1) when it has none (check with `is_water`).
+## The first cell of a grid the water is drawn on, (-1, -1) when it has none (check with `is_drawn`).
 static func first_water_cell(p_grid: TMapGrid) -> Vector2i:
 	var rect: Rect2i = p_grid.rect
 	for y: int in range(rect.position.y, rect.end.y):
 		for x: int in range(rect.position.x, rect.end.x):
-			if p_grid.is_water(Vector2i(x, y)):
+			if is_drawn(p_grid, Vector2i(x, y)):
 				return Vector2i(x, y)
 	return Vector2i(-1, -1)
 
 
 static func _has_water_tile(layer: TileMapLayer, p_grid: TMapGrid) -> bool:
 	for cell: Vector2i in layer.get_used_cells():
-		if p_grid.is_water(cell):
+		if is_drawn(p_grid, cell):
 			return true
 	return false
 
@@ -119,8 +124,7 @@ static func tile_color(layer: TileMapLayer, p_grid: TMapGrid) -> Color:
 	if layer.tile_set == null:
 		return Color(0, 0, 0, 0)
 	for cell: Vector2i in layer.get_used_cells():
-		if not (p_grid.is_water(cell) and p_grid.is_water(cell + Vector2i.LEFT) and p_grid.is_water(cell + Vector2i.RIGHT)
-				and p_grid.is_water(cell + Vector2i.UP) and p_grid.is_water(cell + Vector2i.DOWN)):
+		if not p_grid.is_water(cell) or is_edge(p_grid, cell):
 			continue
 		var source: TileSetAtlasSource = layer.tile_set.get_source(layer.get_cell_source_id(cell)) as TileSetAtlasSource
 		if source == null or source.texture == null:
@@ -143,14 +147,36 @@ static func tile_color(layer: TileMapLayer, p_grid: TMapGrid) -> Color:
 	return Color(0, 0, 0, 0)
 
 
-## The mask of a grid's water: one pixel per cell, white on water.
+## Whether the water is drawn on a cell: water, or land the water laps at (`TBehavior.SHORE`).
+static func is_drawn(p_grid: TMapGrid, cell: Vector2i) -> bool:
+	return (p_grid.behavior_flags_at(cell) & (TBehavior.F_WATER | TBehavior.F_SHORE)) != 0
+
+
+## Whether a cell is an edge of the water: marked so (`TBehavior.WATER_EDGE`, `SHORE`), or water with
+## a cell that is not water on any of its eight sides (past the map's end counts as water).
+static func is_edge(p_grid: TMapGrid, cell: Vector2i) -> bool:
+	if p_grid.behavior_flags_at(cell) & TBehavior.F_SHORE:
+		return true
+	if not p_grid.is_water(cell):
+		return false
+	for dy: int in range(-1, 2):
+		for dx: int in range(-1, 2):
+			var other: Vector2i = cell + Vector2i(dx, dy)
+			if p_grid.is_inside(other) and not p_grid.is_water(other):
+				return true
+	return false
+
+
+## The mask of a grid's water, one pixel per cell: red where the water is drawn, green where the cell
+## is an edge of it, blue where it is water (what reflects).
 static func mask_image(p_grid: TMapGrid) -> Image:
 	var rect: Rect2i = p_grid.rect
-	var image: Image = Image.create_empty(maxi(1, rect.size.x), maxi(1, rect.size.y), false, Image.FORMAT_R8)
+	var image: Image = Image.create_empty(maxi(1, rect.size.x), maxi(1, rect.size.y), false, Image.FORMAT_RGB8)
 	for y: int in rect.size.y:
 		for x: int in rect.size.x:
-			if p_grid.is_water(rect.position + Vector2i(x, y)):
-				image.set_pixel(x, y, Color.WHITE)
+			var cell: Vector2i = rect.position + Vector2i(x, y)
+			if is_drawn(p_grid, cell):
+				image.set_pixel(x, y, Color(1.0, 1.0 if is_edge(p_grid, cell) else 0.0, 1.0 if p_grid.is_water(cell) else 0.0))
 	return image
 
 
@@ -207,6 +233,11 @@ func _build() -> void:
 	surface_material.set_shader_parameter(&"cells", Vector2(rect.size))
 	surface_material.set_shader_parameter(&"tile", float(tile))
 	surface_material.set_shader_parameter(&"water_color", water_color)
+	var copy: BackBufferCopy = BackBufferCopy.new()
+	copy.name = "Drawn"
+	copy.copy_mode = BackBufferCopy.COPY_MODE_RECT
+	copy.rect = Rect2(Vector2(rect.position * tile), Vector2(rect.size * tile))
+	add_child(copy)
 	surface = Sprite2D.new()
 	surface.name = "Surface"
 	surface.texture = _white

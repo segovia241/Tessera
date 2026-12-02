@@ -12,6 +12,18 @@ func run() -> void:
 	var mask: Image = TWaterView.mask_image(grid)
 	check(mask.get_size() == Vector2i(6, 5) and mask.get_pixel(0, 3).r > 0.5 and mask.get_pixel(5, 4).r > 0.5 and mask.get_pixel(0, 2).r < 0.5, "one pixel per cell, white on water")
 	check_eq(TWaterView.first_water_cell(grid), Vector2i(2, 4), "the first water cell")
+	check(TBehavior.flags(TBehavior.WATER_EDGE) & TBehavior.F_WATER != 0 and TBehavior.flags(TBehavior.SHORE) & TBehavior.F_WATER == 0
+		and TBehavior.id_of("water_edge") == TBehavior.WATER_EDGE and TBehavior.id_of("shore") == TBehavior.SHORE, "water edge is surfed as water, shore walked as land")
+	var wide: TMapGrid = TMapGrid.new(Vector2i(6, 6), 16)
+	wide.fill(Rect2i(0, 1, 6, 5), false, 3, TBehavior.WATER)
+	wide.set_behavior(Vector2i(3, 4), TBehavior.WATER_EDGE)
+	wide.set_behavior(Vector2i(2, 0), TBehavior.SHORE)
+	check(TWaterView.is_edge(wide, Vector2i(1, 1)) and not TWaterView.is_edge(wide, Vector2i(1, 3)) and not TWaterView.is_edge(wide, Vector2i(0, 5)), "water next to land is an edge; open water and the map's end are not")
+	check(TWaterView.is_edge(wide, Vector2i(3, 4)) and TWaterView.is_edge(wide, Vector2i(2, 0)) and TWaterView.is_drawn(wide, Vector2i(2, 0)) and not TWaterView.is_drawn(wide, Vector2i(1, 0)), "a cell marked water edge or shore is one")
+	var kinds: Image = TWaterView.mask_image(wide)
+	check(kinds.get_pixel(1, 3) == Color(1, 0, 1) and kinds.get_pixel(3, 4) == Color(1, 1, 1) and kinds.get_pixel(2, 0) == Color(1, 1, 0) and kinds.get_pixel(1, 0).r == 0.0,
+		"the mask: drawn, edge, water")
+	check(TDataTiles.label_of(TBehavior.WATER_EDGE) == "WATR\nEDGE" and TDataTiles.behavior_ids().has(TBehavior.SHORE), "both can be painted in the editor's behaviors")
 	var noise: ImageTexture = TWaterView.noise_texture()
 	check(noise.get_size() == Vector2(64, 64) and noise == TWaterView.noise_texture(), "the noise, made once")
 	var holder: Node2D = Node2D.new()

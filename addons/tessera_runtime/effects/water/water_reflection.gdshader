@@ -23,7 +23,7 @@ void vertex() {
 void fragment() {
 	vec2 p = floor(world);
 	vec2 at = (floor((p - mask_origin) / tile) + 0.5) / cells;
-	if (at.x < 0.0 || at.y < 0.0 || at.x > 1.0 || at.y > 1.0 || texture(mask, at).r < 0.5) {
+	if (at.x < 0.0 || at.y < 0.0 || at.x > 1.0 || at.y > 1.0 || texture(mask, at).b < 0.5) {
 		discard;
 	}
 	float t = floor(TIME * fps) / fps;

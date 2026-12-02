@@ -68,6 +68,10 @@ static func label_of(id: int) -> String:
 		return "GRAS"
 	if behavior_name == "water":
 		return "WATR"
+	if behavior_name == "water_edge":
+		return "WATR\nEDGE"
+	if behavior_name == "shore":
+		return "SHOR"
 	if behavior_name == "no_run":
 		return "NO\nRUN"
 	if behavior_name == "ice":
@@ -102,6 +106,10 @@ static func color_of(id: int) -> Color:
 	var f: int = TBehavior.flags(id)
 	if behavior_name == "normal":
 		return Color(0.55, 0.55, 0.6)
+	if behavior_name == "shore":
+		return Color(0.85, 0.75, 0.45)
+	if f & TBehavior.F_SHORE:
+		return Color(0.35, 0.75, 0.95)
 	if f & TBehavior.F_WATER:
 		return Color(0.15, 0.45, 0.95)
 	if f & TBehavior.F_GRASS:
