@@ -184,8 +184,10 @@ func dex_number() -> int:
 	return entry.num if entry != null else 0
 
 
+## The name shown: its nickname, else its species without the form ("Raichu" for Raichu of Alola,
+## as the games name a Pokémon with no nickname).
 func display_name() -> String:
-	return nickname if not nickname.is_empty() else species_name()
+	return nickname if not nickname.is_empty() else base_species()
 
 
 func types() -> PackedStringArray:

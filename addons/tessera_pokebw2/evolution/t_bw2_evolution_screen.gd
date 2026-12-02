@@ -199,7 +199,7 @@ func run() -> void:
 		var to_learn: PackedStringArray = TBw2Evolution.evolve(pokemon, into)
 		evolved = true
 		_play_fanfare()
-		await TMessage.show(tree, tr(&"BW2_EVOLUTION_DONE").format({"pokemon": old_name, "species": pokemon.species_name()}))
+		await TMessage.show(tree, tr(&"BW2_EVOLUTION_DONE").format({"pokemon": old_name, "species": pokemon.base_species()}))
 		await _until(func() -> bool: return not _player.playing)
 		for move: String in to_learn:
 			await TBw2MoveLearning.learn(tree, pokemon, move)

@@ -33,6 +33,10 @@ func run() -> void:
 	TRegions.current_override = "alola"
 	check_eq(TBw2Evolution.by_level(TPokemon.create("Cubone", 28)), "Marowak", "alola: Cubone by day is the usual Marowak (Alola's only at night)")
 	TBw2Evolution.night_override = -1
+	var alolan: TPokemon = TPokemon.create("Raichu-Alola", 30)
+	check(alolan.display_name() == "Raichu" and alolan.species_name() == "Raichu-Alola", "Raichu of Alola with no nickname is called Raichu, as its species")
+	alolan.nickname = "Sparky"
+	check_eq(alolan.display_name(), "Sparky", "a nickname still wins")
 	TRegions.current_override = ""
 	TRegions.use({"regions": [{"id": "alola", "name": "Alola", "maps": ["res://maps/somewhere.tscn"], "evolution_forms": "Alola"}]})
 	check_eq(str(TRegions.of_map("res://maps/somewhere.tscn").get("id", "")), "alola", "a map's region")

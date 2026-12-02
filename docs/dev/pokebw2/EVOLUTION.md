@@ -19,7 +19,9 @@ evolution's `evo_type`, `evo_level`, `evo_item`, `evo_move`, `evo_condition` and
   outside their regions. Cubone in Alola becomes Marowak of Alola only at night (its condition), the
   usual Marowak by day. Measured in the test game (2026-12-01): a Thunder Stone from the Bag made
   Pikachu Raichu on Route 101 (region Hoenn, no regional forms) and Raichu of Alola in Oldale Town
-  (region Alola). Test: `tests/pokebw2/test_evolution_regions.gd`.
+  (region Alola). Test: `tests/pokebw2/test_evolution_regions.gd`. The message names the species,
+  not the form: "Your Pikachu evolved into Raichu!" for both (`TPokemon.base_species`); a Pokémon
+  with no nickname is shown by its species everywhere (`TPokemon.display_name`), as the games do.
 
 After a battle won or a capture, each member that grew a level in it and can evolve goes through the
 scene before the field comes back. With the flag `FLAG_BATTLE_EVOLUTION` (off by default, as

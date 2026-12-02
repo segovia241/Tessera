@@ -8,6 +8,9 @@ For each name (the GIF's, "rayquaza-mega") it writes into <animated folder>/<sho
 sides the set has: front.png + front.json, front_shiny.png, back.png + back.json, back_shiny.png.
 A side the set lacks is left as it is. A sheet is a grid of equal cells, one per different frame;
 the json is the timeline `TSpeciesSheet` reads: [frame, ticks] at 60 ticks a second, looping.
+A name ending in "-f" ("raichu-f") is the female of the species: it goes into the species' folder as
+front_female.png, front_female_shiny.png, back_female.png, back_female_shiny.png, sharing the male's
+timeline (`TSpeciesArt`), so it is skipped when its frames are not as many as the male's.
 """
 import json
 import math
@@ -61,7 +64,9 @@ def main() -> None:
         del args[at:at + 2]
     target = Path(args[0])
     for name in args[1:]:
-        folder = target / re.sub(r"[^a-z0-9]", "", name.lower())
+        female = name.endswith("-f")
+        species = name[:-2] if female else name
+        folder = target / re.sub(r"[^a-z0-9]", "", species.lower())
         done = []
         for side, set_name in SIDES.items():
             gif = source / set_name / (name + ".gif")
@@ -69,12 +74,13 @@ def main() -> None:
                 continue
             frames = frames_of(gif)
             base = side.split("_")[0]
-            plain = source / SIDES[base] / (name + ".gif")
-            if side != base and plain.exists() and len(frames_of(plain)) != len(frames):
+            plain = source / SIDES[base] / (species + ".gif")
+            if (side != base or female) and plain.exists() and len(frames_of(plain)) != len(frames):
                 print("  %s: %s has other frames than %s, skipped" % (name, side, base))
                 continue
-            write_sheet(frames, folder / (side + ".png"), folder / (base + ".json") if side == base else None)
-            done.append(side)
+            out_side = side.replace(base, base + "_female", 1) if female else side
+            write_sheet(frames, folder / (out_side + ".png"), folder / (base + ".json") if side == base and not female else None)
+            done.append(out_side)
         print(name, "->", folder.name, done if done else "nothing found")
 
 
