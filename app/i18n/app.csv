@@ -853,3 +853,7 @@ APP_EDITOR_ATLAS_ERROR_SIZE,The picture is smaller than one tile.,La imagen es m
 APP_EDITOR_ATLAS_ERROR_EMPTY,The picture has no tile with something drawn.,La imagen no tiene ninguna baldosa con dibujo.
 APP_EDITOR_ATLAS_NEEDS_LAYER,Choose a tile layer first.,Elige primero una capa de baldosas.
 APP_EDITOR_PALETTE_ADD,Add to the tile set: a sheet of tiles or an animated tile,Añadir al tileset: una hoja de baldosas o una tesela animada
+APP_TRAINERS_NEEDS_SPECIES,a Pokémon with a species,un Pokémon con especie
+APP_TRAINERS_INCOMPLETE,{name} (incomplete),{name} (incompleto)
+APP_TRAINERS_LACKS,Missing: {what}.,Le falta: {what}.
+APP_TRAINERS_NOT_READY,This trainer cannot be put on a map yet. Missing: {what} (in the game's main language).,Este entrenador aún no se puede poner en un mapa. Le falta: {what} (en el idioma principal del juego).

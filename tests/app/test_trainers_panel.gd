@@ -18,6 +18,9 @@ func run() -> void:
 	var id: String = panel.new_trainer("Youngster Joey")
 	check_eq(id, "youngster_joey", "a new trainer's id from its name")
 	check(FileAccess.file_exists(TTrainerFiles.file(project, id)) and panel.list.item_count == 1 and panel.trainer_id == id, "written, listed and shown")
+	await process_frame
+	check(panel.find_child("TrainerWarning", true, false) != null and TTrainerFiles.problems(project, id) == PackedStringArray(["species", "BEFORE_BATTLE", "ON_DEFEAT"]),
+		"a new trainer says what it lacks to be put on a map")
 	check(panel.add_pokemon("Pikachu", 12) and panel.add_pokemon("Rattata"), "Pokémon added to the team")
 	panel.set_pokemon_field(0, "item", "oranberry")
 	panel.set_pokemon_field(0, "ability", "lightningrod")
@@ -48,6 +51,14 @@ func run() -> void:
 	panel.set_message("BEFORE_BATTLE", "en", "You're in my sight!")
 	panel.set_message("BEFORE_BATTLE", "es", "¡Te tengo en la mira!")
 	panel.set_message("LAST_POKEMON_SENT", "es", "¡Mi último Pokémon!")
+	check_eq(TTrainerFiles.problems(project, id), PackedStringArray(["ON_DEFEAT"]), "with a team and Before the battle, only On defeat is missing")
+	panel.set_message("ON_DEFEAT", "es", "Oh, perdí...")
+	check(not TTrainerFiles.is_ready(project, id), "On defeat only in Spanish is not enough: the main language is English")
+	panel.set_message("ON_DEFEAT", "en", "Oh, I lost...")
+	check(TTrainerFiles.is_ready(project, id), "ready once On defeat is in the main language")
+	panel.show_trainer(id)
+	await process_frame
+	check(panel.find_child("TrainerWarning", true, false) == null, "and the sheet's warning goes")
 	var key: String = TTrainerFiles.message_key(id, "BEFORE_BATTLE")
 	check(str((TTrainerFiles.read(project, id)["messages"] as Dictionary)["BEFORE_BATTLE"]) == key and key == "TRAINER_YOUNGSTER_JOEY_BEFORE_BATTLE", "a line's key kept in the trainer")
 	var line: Dictionary[String, String] = TGameTexts.texts(project, key)

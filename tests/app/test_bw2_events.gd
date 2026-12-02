@@ -62,8 +62,34 @@ func run() -> void:
 	check(lines == 0, "trainer: with a project trainer the character's own fields hide (%d left)" % lines)
 	chosen_panel.set_trainer("")
 	check(map.event_named("Joey").component_text("trainer_id").is_empty(), "trainer: back to its own fields")
-	chosen_panel.set_trainer(made)
 	chosen_panel.queue_free()
+	var main: String = TGameTexts.languages(project)[0]
+	var saved_trainer: Dictionary = TTrainerFiles.read(project, made)
+	saved_trainer["messages"] = {}
+	TTrainerFiles.write(project, made, saved_trainer)
+	check_eq(TTrainerFiles.problems(project, made), PackedStringArray(["BEFORE_BATTLE", "ON_DEFEAT"]), "validation: a trainer with no Before the battle or On defeat line is not ready")
+	var picking_panel: TBw2EventPanel = TBw2EventPanel.new(map, map.event_named("Joey"), edit, project)
+	root.add_child(picking_panel)
+	var picking: OptionButton = picking_panel.find_children("*", "OptionButton", true, false)[1] as OptionButton
+	var at: int = -1
+	for i: int in picking.item_count:
+		if picking.get_item_metadata(i) == made:
+			at = i
+	check(at >= 0 and picking.is_item_disabled(at) and picking.get_item_text(at) == tr("APP_TRAINERS_INCOMPLETE").format({"name": "Youngster Joey"}) and picking.get_item_tooltip(at).contains(tr("APP_TRAINERS_EVENT_BEFORE_BATTLE")),
+		"validation: listed disabled, with what it lacks")
+	check(not picking_panel.set_trainer(made) and map.event_named("Joey").component_text("trainer_id").is_empty(), "validation: an incomplete trainer is refused")
+	saved_trainer["party"] = [{"species": "", "level": 5}]
+	TTrainerFiles.write(project, made, saved_trainer)
+	check(TTrainerFiles.problems(project, made).has("species"), "validation: a team with no species is not ready")
+	saved_trainer["party"] = [{"species": "Zigzagoon", "level": 5}]
+	for event_name: String in ["BEFORE_BATTLE", "ON_DEFEAT"]:
+		var key: String = TTrainerFiles.message_key(made, event_name)
+		TGameTexts.set_text(project, key, main, "Line " + event_name)
+		(saved_trainer["messages"] as Dictionary)[event_name] = key
+	TTrainerFiles.write(project, made, saved_trainer)
+	check(TTrainerFiles.is_ready(project, made), "validation: a species and both lines in the main language make it ready")
+	check(picking_panel.set_trainer(made) and map.event_named("Joey").component_text("trainer_id") == made, "validation: then it can be chosen")
+	picking_panel.queue_free()
 	check_eq(map.save(), OK, "save: written")
 	var reread: TEditorMap = TEditorMap.load_from(project, "res://maps/route_102.tscn")
 	var joey: TMapEvent = reread.event_named("Joey")

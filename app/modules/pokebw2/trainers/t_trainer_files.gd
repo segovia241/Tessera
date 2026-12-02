@@ -128,6 +128,42 @@ static func message_key(id: String, event: String) -> String:
 	return "TRAINER_%s_%s" % [id.to_upper(), event]
 
 
+## The lines a trainer needs before a map character can battle with it (`problems`).
+const NEEDED_MESSAGES: PackedStringArray = ["BEFORE_BATTLE", "ON_DEFEAT"]
+
+
+## What a trainer lacks to be chosen for a map character: "species" (no Pokémon with a species in its
+## team), "BEFORE_BATTLE" or "ON_DEFEAT" (no text of that line in the game's main language, the first,
+## which the other languages fall back to). Empty when it is ready.
+static func problems(project_dir: String, id: String) -> PackedStringArray:
+	var out: PackedStringArray = PackedStringArray()
+	var data: Dictionary = read(project_dir, id)
+	var has_species: bool = false
+	for entry: Variant in data.get("party", []):
+		if entry is Dictionary and not str((entry as Dictionary).get("species", "")).strip_edges().is_empty():
+			has_species = true
+	if not has_species:
+		out.append("species")
+	var main: String = TGameTexts.languages(project_dir)[0]
+	for event: String in NEEDED_MESSAGES:
+		if str(message_texts(project_dir, data, event).get(main, "")).strip_edges().is_empty():
+			out.append(event)
+	return out
+
+
+## Whether a trainer can be chosen for a map character (`problems` empty).
+static func is_ready(project_dir: String, id: String) -> bool:
+	return problems(project_dir, id).is_empty()
+
+
+## What a trainer lacks, in words ("a Pokémon with a species, the line Before the battle").
+static func problems_text(project_dir: String, id: String) -> String:
+	var parts: PackedStringArray = PackedStringArray()
+	for problem: String in problems(project_dir, id):
+		parts.append(TranslationServer.translate("APP_TRAINERS_NEEDS_SPECIES" if problem == "species" else "APP_TRAINERS_EVENT_" + problem))
+	return ", ".join(parts)
+
+
 ## A trainer's line for an event in each language (older files: `intro` and `defeat` as the
 ## first language's text of BEFORE_BATTLE and ON_DEFEAT).
 static func message_texts(project_dir: String, data: Dictionary, event: String) -> Dictionary[String, String]:

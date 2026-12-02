@@ -68,6 +68,13 @@ func _init(p_map: TEditorMap = null, p_event: TMapEvent = null, p_edit: Callable
 			if not chosen_id.is_empty():
 				_field(grid, "APP_BW2_EVENT_SIGHT", _spin(0, 10, event.component_text("sight", "3").to_int(), func(v: int) -> void:
 					_apply(func() -> void: event.set_component_raw("sight", str(v) if v != 3 else ""))))
+				var lacking: String = TTrainerFiles.problems_text(project_dir, chosen_id)
+				if not lacking.is_empty():
+					var warning: Label = TUi.wrapped_label(tr("APP_TRAINERS_LACKS").format({"what": lacking}), TTokens.CAPTION)
+					warning.name = "TrainerWarning"
+					warning.modulate = Color(1.0, 0.75, 0.4)
+					warning.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+					add_child(warning)
 				add_child(_trainer_summary(chosen_id))
 				add_child(HSeparator.new())
 				return
@@ -107,7 +114,9 @@ func _init(p_map: TEditorMap = null, p_event: TMapEvent = null, p_edit: Callable
 
 
 ## The trainer the character battles with: its own fields, or one of the project's trainers
-## (`TTrainerFiles`), by name.
+## (`TTrainerFiles`), by name. A trainer that is not ready (`TTrainerFiles.problems`: no Pokémon with a
+## species, no Before the battle or On defeat line in the main language) is listed disabled, marked
+## incomplete, with what it lacks.
 func _trainer_picker(chosen_id: String) -> OptionButton:
 	var picker_button: OptionButton = OptionButton.new()
 	picker_button.fit_to_longest_item = false
@@ -115,9 +124,12 @@ func _trainer_picker(chosen_id: String) -> OptionButton:
 	picker_button.add_item(tr("APP_BW2_EVENT_TRAINER_OWN"))
 	picker_button.set_item_metadata(0, "")
 	for id: String in TTrainerFiles.ids(project_dir):
-		picker_button.add_item(str(TTrainerFiles.read(project_dir, id).get("name", id)))
+		var shown: String = str(TTrainerFiles.read(project_dir, id).get("name", id))
+		var lacking: String = TTrainerFiles.problems_text(project_dir, id)
+		picker_button.add_item(shown if lacking.is_empty() else tr("APP_TRAINERS_INCOMPLETE").format({"name": shown}))
 		picker_button.set_item_metadata(picker_button.item_count - 1, id)
-		picker_button.set_item_tooltip(picker_button.item_count - 1, id)
+		picker_button.set_item_tooltip(picker_button.item_count - 1, id if lacking.is_empty() else tr("APP_TRAINERS_LACKS").format({"what": lacking}))
+		picker_button.set_item_disabled(picker_button.item_count - 1, not lacking.is_empty() and id != chosen_id)
 		if id == chosen_id:
 			picker_button.select(picker_button.item_count - 1)
 	if not chosen_id.is_empty() and picker_button.selected == 0:
@@ -128,9 +140,13 @@ func _trainer_picker(chosen_id: String) -> OptionButton:
 	return picker_button
 
 
-## Makes the character battle with the project trainer `id` ("": its own fields).
-func set_trainer(id: String) -> void:
+## Makes the character battle with the project trainer `id` ("": its own fields). A trainer that is not
+## ready is refused (false), unless `force` (the trainer just made from the character's own fields).
+func set_trainer(id: String, force: bool = false) -> bool:
+	if not force and not id.is_empty() and id != event.component_text("trainer_id") and not TTrainerFiles.is_ready(project_dir, id):
+		return false
 	_apply(func() -> void: event.set_component_raw("trainer_id", TMapEvent.raw_string(id) if not id.is_empty() else ""))
+	return true
 
 
 ## A project trainer's name, class and team, and the button that opens it in the Trainers module.
@@ -200,7 +216,7 @@ func make_project_trainer() -> String:
 	TTrainerFiles.write(project_dir, id, {"name": trainer_name, "class": event.component_text("trainer_class"),
 		"double": event.component_text("double_battle") == "true", "money": event.component_text("money_base", "4").to_int(),
 		"messages": messages, "party": party})
-	set_trainer(id)
+	set_trainer(id, true)
 	return id
 
 

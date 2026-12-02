@@ -263,7 +263,13 @@ entries to "Add event" (`new_events`) and show the component's fields in the Eve
 Pokémon module's component is `Pokemon` (`TBw2FieldEvent`, addons/tessera_pokebw2/field): item
 ball, hidden item, berry tree, static Pokémon or trainer. Its panel (`TBw2EventPanel`) picks items
 and species from searchable lists with icons; a trainer's team is up to six "Species level". A
-trainer's first field picks one of the project's trainers (the Trainers module) or "Its own": with a
+trainer's first field picks one of the project's trainers (the Trainers module) or "Its own". Only a
+trainer that is ready can be picked (`TTrainerFiles.problems`: at least one Pokémon with a species,
+and the Before the battle and On defeat lines written in the game's main language, the first, which
+the others fall back to); the others are listed disabled, "(incomplete)", their tooltip saying what
+they lack, a character already on one shows a warning, and the trainer's sheet in the Trainers
+module says the same at its top. Made from the character's own fields ("Make a project trainer") it is
+chosen whatever it lacks. With a
 project trainer (`trainer_id`) the character's own name, class, money, double, texts and team hide,
 its sight stays, and a summary (name, class, the team's icons) and "Edit in Trainers" (opens the
 module on it) show; "Make it a project trainer" writes the character's own fields as a new trainer

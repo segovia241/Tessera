@@ -227,6 +227,13 @@ func _build_sheet() -> void:
 		empty.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		_sheet.add_child(empty)
 		return
+	var lacking: String = TTrainerFiles.problems_text(project_dir, trainer_id)
+	if not lacking.is_empty():
+		var warning: Label = TUi.wrapped_label(tr("APP_TRAINERS_NOT_READY").format({"what": lacking}), TTokens.CAPTION)
+		warning.name = "TrainerWarning"
+		warning.modulate = Color(1.0, 0.75, 0.4)
+		warning.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		_sheet.add_child(warning)
 	_sheet.add_child(_trainer_card())
 	_sheet.add_child(_texts_card())
 	_sheet.add_child(_team_card())
