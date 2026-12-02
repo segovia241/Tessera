@@ -20,7 +20,9 @@ const BUILTIN_TABS: Array[Dictionary] = [
 	{"id": &"collision", "title": "APP_EDITOR_TAB_COLLISION", "icon": &"layers"},
 	{"id": &"events", "title": "APP_EDITOR_TAB_EVENTS", "icon": &"pointer"},
 ]
-const EFFECTS_TAB: Dictionary = {"id": &"effects", "title": "APP_EDITOR_TAB_EFFECTS", "icon": &"layers"}
+## The project's step effects (`TStepEffectsPanel`): a tab of the Data module, as they belong to the
+## project, not a map (the map's behaviors, painted on the Collision tab, play them).
+const EFFECTS_TAB: Dictionary = {"id": &"effects", "title": "APP_EDITOR_TAB_EFFECTS", "icon": &"layers", "area": &"data"}
 ## The map's properties, every group in a section that folds (place, music and weather, rules, the
 ## modules' groups, connections). `show_tab_id(PROPERTY_TAB + group)` opens it on that group.
 const PROPERTIES_TAB: Dictionary = {"id": &"properties", "title": "APP_EDITOR_TAB_PROPERTIES", "icon": &"map"}
@@ -194,7 +196,7 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 	tab_entries.assign(BUILTIN_TABS)
 	tab_entries.append(PROPERTIES_TAB)
 	tab_entries.append(CONNECTIONS_TAB)
-	tab_entries.append(EFFECTS_TAB)
+	area_entries[MODULE_DATA] = [EFFECTS_TAB]
 	if app != null and app.modules != null:
 		TRegionsPanel.ensure_defaults(project_path(), app.modules.default_regions(project_path()))
 	area_entries[MODULE_REGIONS] = [{"id": REGIONS_TAB, "title": "APP_REGIONS_TAB", "icon": &"pin", "area": MODULE_REGIONS}]
@@ -346,7 +348,9 @@ func _show_area_tab(area: StringName, index: int) -> void:
 		child.queue_free()
 	var entry: Dictionary = area_entries[area][index]
 	var panel: Control = null
-	if StringName(entry.get("id", "")) == REGIONS_TAB:
+	if StringName(entry.get("id", "")) == StringName(EFFECTS_TAB["id"]):
+		panel = TStepEffectsPanel.new(project_path())
+	elif StringName(entry.get("id", "")) == REGIONS_TAB:
 		var region_fields: Array[Dictionary] = []
 		var default_regions: Array[Dictionary] = []
 		if app != null and app.modules != null:
@@ -881,8 +885,7 @@ func open_map(res_path: String, keep_view: bool = false) -> bool:
 	_update_status()
 	_update_buttons()
 	_fill_maps_list()
-	if tab_entries[_shown_tab].get("id") != &"effects":
-		_show_tab(_shown_tab)
+	_show_tab(_shown_tab)
 	return true
 
 
@@ -948,8 +951,6 @@ func _show_tab(index: int) -> void:
 			panel = _collision_panel()
 		&"events":
 			panel = _events_panel()
-		&"effects":
-			panel = TStepEffectsPanel.new(project_path())
 		&"properties":
 			panel = _properties_panel(TMapPropertiesPanel.ALL_GROUPS)
 		&"connections":
@@ -1199,6 +1200,10 @@ func _collision_panel() -> Control:
 		map_view.queue_redraw())
 	row.add_child(opacity)
 	box.add_child(row)
+	var effects: Button = TUi.button("APP_EDITOR_EDIT_STEP_EFFECTS", TTokens.SECONDARY_BUTTON, &"layers")
+	effects.tooltip_text = "APP_EDITOR_EDIT_STEP_EFFECTS_TIP"
+	effects.pressed.connect(func() -> void: show_tab_id(StringName(EFFECTS_TAB["id"])))
+	box.add_child(effects)
 	return box
 
 

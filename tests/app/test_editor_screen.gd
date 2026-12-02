@@ -212,14 +212,20 @@ func _test_animated_tile(editor: TEditorScreen) -> void:
 
 
 func _test_effects_tab(editor: TEditorScreen) -> void:
-	var index: int = -1
-	for i: int in editor.tab_entries.size():
-		if editor.tab_entries[i].get("id") == &"effects":
-			index = i
-	editor._show_tab(index)
+	var map_tabs: Array = editor.tab_entries.map(func(entry: Dictionary) -> StringName: return StringName(entry.get("id", "")))
+	check(not map_tabs.has(&"effects"), "effects: not a tab of the map")
+	editor.show_tab_id(&"collision")
+	await _frames(2)
+	var link: Button = null
+	for node: Node in editor.find_children("*", "Button", true, false):
+		if (node as Button).text == "APP_EDITOR_EDIT_STEP_EFFECTS" and node.is_visible_in_tree():
+			link = node as Button
+	check(link != null, "effects: the Collision tab links to them")
+	if link != null:
+		link.pressed.emit()
 	await _frames(2)
 	var panels: Array[Node] = editor.find_children("*", "TStepEffectsPanel", true, false)
-	check(panels.size() == 1, "effects: the Effects tab (%d, %s)" % [panels.size(), editor.tab_entries[editor._shown_tab].get("id")])
+	check(panels.size() == 1 and editor.shown_module == TEditorScreen.MODULE_DATA, "effects: a tab of the Data module, opened from the link (%d)" % panels.size())
 	if panels.is_empty():
 		return
 	var panel: TStepEffectsPanel = panels[0] as TStepEffectsPanel
@@ -237,6 +243,7 @@ func _test_effects_tab(editor: TEditorScreen) -> void:
 	check(TStepEffects.read(panel.file_path())[panel.effects.size() - 1].hold, "effects: changes are written")
 	editor.show_tab_id(&"tiles")
 	await _frames(1)
+	editor.show_module(TEditorScreen.MODULE_MAPS)
 
 
 func _test_events(editor: TEditorScreen) -> void:
@@ -488,7 +495,7 @@ func _test_map_tree(editor: TEditorScreen) -> void:
 ## map's place.
 ## The toolbar's tools show on the Tiles and Collision tabs only.
 func _test_tool_visibility(editor: TEditorScreen) -> void:
-	for pair: Array in [[&"tiles", true], [&"events", false], [&"collision", true], [&"properties", false], [&"effects", false], [&"tiles", true]]:
+	for pair: Array in [[&"tiles", true], [&"events", false], [&"collision", true], [&"properties", false], [&"connections", false], [&"tiles", true]]:
 		editor.show_tab_id(pair[0] as StringName)
 		await _frames(1)
 		var shown: bool = editor.tool_buttons[0].visible and editor.tool_buttons[3].visible and editor.tools_separator.visible

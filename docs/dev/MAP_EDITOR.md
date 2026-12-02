@@ -42,7 +42,9 @@ atlas source to the active layer's tile set file (each tile of the first frame p
 block uses `animation_separation` so frames are a block apart) and selects it to paint. A new sheet
 is imported by Godot the next time the project opens.
 
-Step effects (Effects tab, `t_step_effects_panel.gd`): the project's `data/step_effects.json`, one
+Step effects (the Effects tab of the Data module since 2026-12-01, as they are the project's, not a
+map's; the Collision tab, where the behaviors that play them are painted, has an "Edit step effects"
+button that opens it; `t_step_effects_panel.gd`): the project's `data/step_effects.json`, one
 card per effect (playing preview, behavior, frames, seconds per frame, In front, Hold); Add effect
 copies a sprite sheet into `res://assets/step_effects/` with its frames guessed; every change is
 written at once. The game side is the runtime's `TStepEffects` / `TStepEffectSprite`
