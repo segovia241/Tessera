@@ -33,6 +33,9 @@ const MODULE_DATA: StringName = &"data"
 ## The Regions module: the project's regions and their maps (`TRegionsPanel`).
 const MODULE_REGIONS: StringName = &"regions"
 const REGIONS_TAB: StringName = &"regions"
+## The Credits module: the people whose work the project uses (`TCreditsPanel`).
+const MODULE_CREDITS: StringName = &"credits"
+const CREDITS_TAB: StringName = &"credits"
 ## Widest a wide tab's content gets.
 const WIDE_MAX_WIDTH: int = 1500
 ## Height the tile palette under the map starts with.
@@ -186,6 +189,7 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 	tab_entries.append(CONNECTIONS_TAB)
 	tab_entries.append(EFFECTS_TAB)
 	area_entries[MODULE_REGIONS] = [{"id": REGIONS_TAB, "title": "APP_REGIONS_TAB", "icon": &"pin", "area": MODULE_REGIONS}]
+	area_entries[MODULE_CREDITS] = [{"id": CREDITS_TAB, "title": "APP_CREDITS_TAB", "icon": &"star", "area": MODULE_CREDITS}]
 	if app != null and app.modules != null:
 		for entry: Dictionary in app.modules.editor_tabs(project_path()):
 			var area: StringName = StringName(entry.get("area", MODULE_MAPS))
@@ -198,7 +202,8 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 	data_entries.assign(area_entries.get(MODULE_DATA, []))
 	rail_entries.assign([{"id": MODULE_MAPS, "icon": &"map", "title": "APP_EDITOR_MODULE_MAPS"},
 		{"id": MODULE_DATA, "icon": &"database", "title": "APP_EDITOR_MODULE_DATA"},
-		{"id": MODULE_REGIONS, "icon": &"pin", "title": "APP_EDITOR_MODULE_REGIONS"}])
+		{"id": MODULE_REGIONS, "icon": &"pin", "title": "APP_EDITOR_MODULE_REGIONS"},
+		{"id": MODULE_CREDITS, "icon": &"star", "title": "APP_EDITOR_MODULE_CREDITS"}])
 	if app != null and app.modules != null:
 		rail_entries.append_array(app.modules.editor_areas(project_path()))
 	var names: PackedStringArray = PackedStringArray()
@@ -337,6 +342,8 @@ func _show_area_tab(area: StringName, index: int) -> void:
 		var regions: TRegionsPanel = TRegionsPanel.new(project_path(), region_fields)
 		regions.changed.connect(_on_regions_changed)
 		panel = regions
+	elif StringName(entry.get("id", "")) == CREDITS_TAB:
+		panel = TCreditsPanel.new(project_path())
 	elif entry.has("module") and app != null:
 		var module: TAppModule = app.modules.get_module(StringName(entry["module"]))
 		if module != null:

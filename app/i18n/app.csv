@@ -780,3 +780,22 @@ APP_CREATURES_MOVES_BATTLE_FORM_HINT,This form exists only during a battle and k
 APP_CREATURES_MOVES_INHERITED,This form learns {species}'s moves (shown below). Changing them here gives the form a list of its own.,Esta forma aprende los movimientos de {species} (los de abajo). Cambiarlos aquí le da a la forma su propia lista.
 APP_ENCOUNTERS_FORM_RANDOM,Random form,Forma aleatoria
 APP_ENCOUNTERS_FORM_TIP,"The form met here: one of the forms that can be met in the wild, or a random one of them each time.","La forma que aparece aquí: una de las formas que pueden ser salvajes, o una de ellas al azar cada vez."
+APP_EDITOR_MODULE_CREDITS,Credits,Créditos
+APP_CREDITS_TAB,Credits,Créditos
+APP_CREDITS_NEW,New person,Nueva persona
+APP_CREDITS_NEW_NAME,Person {n},Persona {n}
+APP_CREDITS_SEARCH,Search by name or use,Buscar por nombre o uso
+APP_CREDITS_EMPTY_TITLE,No credits yet,Aún no hay créditos
+APP_CREDITS_EMPTY_MESSAGE,"Add each person or group whose work the game uses, and list what is used of theirs.","Añade cada persona o grupo cuyo trabajo usa el juego, y anota lo que se usa de cada uno."
+APP_CREDITS_PERSON,Person,Persona
+APP_CREDITS_NAME,Name,Nombre
+APP_CREDITS_DELETE,Delete person,Borrar persona
+APP_CREDITS_DELETE_ASK,Delete {name} and everything listed for them?,¿Borrar a {name} y todo lo anotado para esa persona?
+APP_CREDITS_USES,What the game uses,Lo que usa el juego
+APP_CREDITS_ADD_USE,Add,Añadir
+APP_CREDITS_USES_HINT,"One line for each thing: sprites, music, scripts, tools, maps…","Una línea por cada cosa: sprites, música, guiones, herramientas, mapas…"
+APP_CREDITS_NO_USES,Nothing listed yet.,Todavía no hay nada anotado.
+APP_CREDITS_USE_PLACEHOLDER,What is used (e.g. battle sprites of generation 6),Qué se usa (p. ej. sprites de combate de la 6.ª generación)
+APP_CREDITS_MOVE_UP,Move up,Subir
+APP_CREDITS_MOVE_DOWN,Move down,Bajar
+APP_CREDITS_REMOVE_USE,Remove,Quitar
