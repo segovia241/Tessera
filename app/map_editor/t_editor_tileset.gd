@@ -56,6 +56,8 @@ class Source:
 
 ## Where animated tile sheets added by the editor go in a project.
 const ANIMATED_DIR: String = "res://assets/tiles/animated"
+## Where tile sheets added by the editor go in a project.
+const ATLAS_DIR: String = "res://assets/tiles/atlases"
 ## Emerald's tile animation step (16 frames at 60 Hz), the default for a new animated tile.
 const DEFAULT_FRAME_SECONDS: float = 0.26666668
 
@@ -226,6 +228,71 @@ func add_animated(project_dir: String, file: String, frame_size: Vector2i, frame
 			source_lines.append("%s/0 = 0" % cell)
 			added.tiles.append(Vector2i(x, y))
 			added.animations[Vector2i(x, y)] = {"durations": durations, "separation": Vector2i(block.x - 1, 0), "columns": 0, "speed": 1.0}
+	text.insert_lines(text.resource().start, source_lines)
+	text.set_property(text.resource(), "sources/%d" % id, "SubResource(\"TileSetAtlasSource_%s\")" % tag)
+	var header: TGodotText.Section = text.sections[0]
+	if header.attributes.has("load_steps"):
+		text.lines[header.start] = text.lines[header.start].replace("load_steps=%s" % header.attribute("load_steps"), "load_steps=%d" % (header.attribute("load_steps").to_int() + 2))
+	if text.save() != OK:
+		last_error = "APP_EDITOR_ANIM_ERROR_TILESET"
+		return -1
+	sources[id] = added
+	return id
+
+
+## Adds a sheet of tiles (an atlas PNG) to the tile set: `file` is copied into the project
+## (`ATLAS_DIR`) and the tile set file gets a new atlas source of `tile_size` tiles, one for each cell
+## of the sheet that is not fully clear (a part past the last whole tile is left out). Returns the new
+## source id, or -1 (and `last_error`).
+func add_atlas(project_dir: String, file: String) -> int:
+	last_error = ""
+	var image: Image = Image.load_from_file(file)
+	if image == null or image.is_empty():
+		last_error = "APP_EDITOR_ANIM_ERROR_READ"
+		return -1
+	var grid: Vector2i = Vector2i(image.get_width() / tile_size.x, image.get_height() / tile_size.y)
+	if grid.x < 1 or grid.y < 1:
+		last_error = "APP_EDITOR_ATLAS_ERROR_SIZE"
+		return -1
+	var text: TGodotText = TGodotText.open(TGodotText.project_file(project_dir, path))
+	if text == null or text.resource() == null:
+		last_error = "APP_EDITOR_ANIM_ERROR_TILESET"
+		return -1
+	var base: String = file.get_file().get_basename().to_snake_case().validate_filename()
+	var target: String = ATLAS_DIR.path_join(base + ".png")
+	var n: int = 2
+	while FileAccess.file_exists(TGodotText.project_file(project_dir, target)):
+		target = ATLAS_DIR.path_join("%s_%d.png" % [base, n])
+		n += 1
+	DirAccess.make_dir_recursive_absolute(TGodotText.project_file(project_dir, target).get_base_dir())
+	image.save_png(TGodotText.project_file(project_dir, target))
+	var id: int = 0
+	for existing: int in sources:
+		id = maxi(id, existing + 1)
+	var tag: String = "atlas_%s_%d" % [target.get_file().get_basename(), id]
+	var ext_at: int = 0
+	for section: TGodotText.Section in text.of_kind("ext_resource"):
+		ext_at = section.end
+	if ext_at == 0:
+		ext_at = 1
+	text.insert_lines(ext_at, PackedStringArray(["[ext_resource type=\"Texture2D\" path=\"%s\" id=\"%s\"]" % [target, tag]]))
+	var source_lines: PackedStringArray = ["", "[sub_resource type=\"TileSetAtlasSource\" id=\"TileSetAtlasSource_%s\"]" % tag,
+		"texture = ExtResource(\"%s\")" % tag, "texture_region_size = Vector2i(%d, %d)" % [tile_size.x, tile_size.y]]
+	var added: Source = Source.new()
+	added.texture = ImageTexture.create_from_image(image)
+	added.image_path = target
+	added.region_size = tile_size
+	var used: Image = image.duplicate() as Image
+	used.convert(Image.FORMAT_RGBA8)
+	for y: int in grid.y:
+		for x: int in grid.x:
+			if used.get_region(Rect2i(Vector2i(x, y) * tile_size, tile_size)).is_invisible():
+				continue
+			source_lines.append("%d:%d/0 = 0" % [x, y])
+			added.tiles.append(Vector2i(x, y))
+	if added.tiles.is_empty():
+		last_error = "APP_EDITOR_ATLAS_ERROR_EMPTY"
+		return -1
 	text.insert_lines(text.resource().start, source_lines)
 	text.set_property(text.resource(), "sources/%d" % id, "SubResource(\"TileSetAtlasSource_%s\")" % tag)
 	var header: TGodotText.Section = text.sections[0]

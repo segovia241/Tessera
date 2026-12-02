@@ -63,6 +63,10 @@ var _measuring: bool = false
 const NEIGHBOUR_ALPHA: float = 0.45
 ## The connected maps drawn past the edges: {`map` (TEditorMap), `rect` (where, in this map's cells)}.
 var neighbours: Array[Dictionary] = []
+## The map's border as the game draws it (`TMapBorder`): its picture, repeated `border_margin` tiles
+## past the map's edge, behind the map and under no neighbour. Null for none.
+var border_texture: Texture2D = null
+var border_margin: int = 0
 
 ## Seconds since the map opened: drives animated tiles.
 var time: float = 0.0
@@ -193,6 +197,7 @@ func _draw() -> void:
 	draw_set_transform(offset, 0.0, Vector2(zoom, zoom))
 	var tile: Vector2 = Vector2(_tile_size())
 	var view: Rect2 = Rect2(-offset / zoom, size / zoom).grow(tile.x)
+	_draw_border(tile, view)
 	var ordered: Array[TEditorMap.Layer] = map.layers.duplicate()
 	ordered.sort_custom(func(a: TEditorMap.Layer, b: TEditorMap.Layer) -> bool: return a.z_index < b.z_index)
 	for layer: TEditorMap.Layer in ordered:
@@ -225,6 +230,39 @@ func _draw() -> void:
 	_draw_events(tile, view)
 	_draw_cursor(tile, bounds)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
+## Shows the map's border (`picture` repeated `margin` tiles past the edge; null for none).
+func set_border(picture: Image, margin: int) -> void:
+	border_texture = ImageTexture.create_from_image(picture) if picture != null and not picture.is_empty() else null
+	border_margin = margin
+	queue_redraw()
+
+
+## The border around the map, cell by cell (the visible ones), not over the map or its neighbours.
+func _draw_border(tile: Vector2, view: Rect2) -> void:
+	if border_texture == null or border_margin <= 0:
+		return
+	var cells: Rect2i = map.bounds()
+	var reach: Rect2i = cells.grow(border_margin)
+	var block: Vector2i = Vector2i(maxi(1, int(border_texture.get_width() / tile.x)), maxi(1, int(border_texture.get_height() / tile.y)))
+	var first: Vector2i = Vector2i(maxi(reach.position.x, int(floor(view.position.x / tile.x))), maxi(reach.position.y, int(floor(view.position.y / tile.y))))
+	var last: Vector2i = Vector2i(mini(reach.end.x, int(ceil(view.end.x / tile.x))), mini(reach.end.y, int(ceil(view.end.y / tile.y))))
+	var covered: Array[Rect2i] = [cells]
+	for entry: Dictionary in neighbours:
+		covered.append(entry["rect"] as Rect2i)
+	for y: int in range(first.y, last.y):
+		for x: int in range(first.x, last.x):
+			var cell: Vector2i = Vector2i(x, y)
+			var under: bool = false
+			for area: Rect2i in covered:
+				if area.has_point(cell):
+					under = true
+					break
+			if under:
+				continue
+			var inside: Vector2i = Vector2i(posmod(x - reach.position.x, block.x), posmod(y - reach.position.y, block.y))
+			draw_texture_rect_region(border_texture, Rect2(Vector2(cell) * tile, tile), Rect2(Vector2(inside) * tile, tile))
 
 
 ## The connected maps past the edges, see-through, with their outline.

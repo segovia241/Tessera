@@ -98,6 +98,7 @@ func run() -> void:
 	await _test_extras(editor)
 	await _test_layers(editor)
 	await _test_tool_visibility(editor)
+	await _test_tiles_extras(editor)
 	await _test_module_tabs(editor)
 	await _test_collision_tab(editor)
 	check(not view.is_layer_visible("Collision") and not view.is_layer_visible("Behavior"), "data layers start hidden")
@@ -305,8 +306,14 @@ func _test_new_map(editor: TEditorScreen) -> void:
 	check(made == "res://maps/my_route.tscn" and editor.maps.size() == count + 1 and editor.map.res_path == made, "new map: made, listed and opened")
 	check_eq(editor.map.bounds().size, Vector2i(12, 9), "new map: its size")
 	check_eq(editor.create_map("My Route", Vector2i(3, 3)), "", "new map: not over another")
+	var ground: TEditorMap.Layer = editor._first_tile_layer()
+	var corner: TTileCells.Tile = TTileCells.Tile.make(ground.tile_set.sources.keys()[0], Vector2i(1, 0))
+	ground.cells.cells[Vector2i(0, 0)] = corner
+	editor.map_view.stamp = TTileStamp.single(TTileCells.Tile.make(ground.tile_set.sources.keys()[0], Vector2i(3, 0)))
 	editor.resize_map(Vector2i(15, 9))
 	check(editor.map.bounds().size == Vector2i(15, 9) and editor.map.history.is_dirty(), "resize: from the screen")
+	var grown: TTileCells.Tile = ground.cells.get_tile(Vector2i(14, 4))
+	check(grown != null and grown.atlas == Vector2i(1, 0), "resize: new cells take the top-left tile, not the pencil's")
 	editor.map_view.undo()
 	check_eq(editor.map.bounds().size, Vector2i(12, 9), "resize: undone")
 	editor.map.history.mark_saved()
@@ -448,7 +455,7 @@ func _test_map_tree(editor: TEditorScreen) -> void:
 	check_eq(TMapTree.pretty_name("res://maps/oldale_town_mart.tscn", "res://maps/oldale_town.tscn"), "Mart", "tree: a map's name without its town's")
 	check_eq(TMapTree.pretty_name("res://maps/littleroot_town_brendans_house_2f.tscn", "res://maps/littleroot_town.tscn"), "Brendans House 2F", "tree: floors as 2F")
 	tree.set_view(TMapTree.View.GROUPS)
-	check(tree.listed_maps().size() == editor.maps.size() and tree.new_group_button.visible, "tree: groups, every map out of a group at first")
+	check(tree.listed_maps().size() == editor.maps.size() and tree.group_bar.visible, "tree: groups, every map out of a group at first")
 	tree.move_to_group(editor.maps[0], "Start")
 	var saved: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(editor.project_path().path_join(TMapTree.GROUPS_FILE)))
 	check(saved != null and (saved["groups"] as Array).size() == 1 and ((saved["groups"] as Array)[0]["maps"] as Array).has(editor.maps[0]), "tree: a group is kept in the project")
@@ -493,6 +500,49 @@ func _test_map_tree(editor: TEditorScreen) -> void:
 
 ## The Pokémon module's tabs: the marts in the Data module with their panel, and Wild Pokémon in the
 ## map's place.
+## Picking a tile keeps the painting tool; the map's border shows in the view; the map list and
+## the layer options have no repeated buttons; a PNG becomes a sheet of the layer's tile set.
+func _test_tiles_extras(editor: TEditorScreen) -> void:
+	editor.show_tab_id(&"tiles")
+	await _frames(1)
+	var layer: TEditorMap.Layer = editor._first_tile_layer()
+	editor.set_active_layer(layer)
+	var source: int = layer.tile_set.sources.keys()[0]
+	var stamp: TTileStamp = TTileStamp.single(TTileCells.Tile.make(source, Vector2i(1, 0)))
+	editor.set_tool(TMapView.Tool.BUCKET)
+	editor.palette.stamp_chosen.emit(stamp)
+	check_eq(editor.map_view.tool, TMapView.Tool.BUCKET, "picking a tile keeps the bucket")
+	editor.set_tool(TMapView.Tool.EYEDROPPER)
+	editor.map_view.stamp_picked.emit(stamp)
+	check_eq(editor.map_view.tool, TMapView.Tool.BUCKET, "the eyedropper goes back to the bucket")
+	editor.set_tool(TMapView.Tool.PENCIL)
+	editor.palette.stamp_chosen.emit(stamp)
+	check_eq(editor.map_view.tool, TMapView.Tool.PENCIL, "and the pencil stays the pencil")
+	check(TMapBorder.has_border(editor.map) == (editor.map_view.border_texture != null), "the map's border shows in the view (%s)" % editor.map.res_path)
+	var texts: PackedStringArray = PackedStringArray()
+	for node: Node in editor.maps_dock.find_children("*", "Button", true, false):
+		texts.append((node as Button).text)
+	check(not texts.has("APP_EDITOR_NEW_MAP") and not texts.has("APP_MAPS_NEW_GROUP"), "the map list has no New map / New group buttons below (the header has them)")
+	var grids: int = 0
+	for node: Node in editor.find_children("*", "CheckButton", true, false):
+		if (node as CheckButton).text == "APP_EDITOR_GRID":
+			grids += 1
+	check_eq(grids, 0, "the layer options have no grid switch (the toolbar has it)")
+	var sheet: Image = Image.create_empty(48, 32, false, Image.FORMAT_RGBA8)
+	for cell: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(2, 1), Vector2i(0, 1)]:
+		sheet.fill_rect(Rect2i(cell * 16 + Vector2i(4, 4), Vector2i(8, 8)), Color(0.2, 0.6, 0.9))
+	var file: String = editor.project_path().path_join("incoming_sheet.png")
+	sheet.save_png(file)
+	var id: int = editor.add_atlas_sheet(file)
+	check(id >= 0 and layer.tile_set.sources[id].tiles.size() == 4, "a PNG becomes a sheet of 4 tiles (the 2 clear cells left out)")
+	var tileset_text: String = FileAccess.get_file_as_string(TGodotText.project_file(editor.project_path(), layer.tile_set.path))
+	check(tileset_text.contains("res://assets/tiles/atlases/incoming_sheet.png") and tileset_text.contains("2:1/0 = 0") and not tileset_text.contains("atlas_incoming_sheet_%d\")\n1:1/0" % id), "written to the tile set file")
+	check(FileAccess.file_exists(editor.project_path().path_join("assets/tiles/atlases/incoming_sheet.png")), "the sheet copied into the project")
+	TEditorTileSet.forget()
+	var reread: TEditorTileSet = TEditorTileSet.load_from(editor.project_path(), layer.tile_set.path)
+	check(reread != null and reread.sources.has(id) and reread.sources[id].tiles.size() == 4, "read back as the editor reads tile sets")
+
+
 ## The toolbar's tools show on the Tiles and Collision tabs only.
 func _test_tool_visibility(editor: TEditorScreen) -> void:
 	for pair: Array in [[&"tiles", true], [&"events", false], [&"collision", true], [&"properties", false], [&"connections", false], [&"tiles", true]]:

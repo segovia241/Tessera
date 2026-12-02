@@ -52,7 +52,6 @@ var current: String = ""
 var views: TSegmented
 var filter: LineEdit
 var tree: Tree
-var new_group_button: Button
 ## Under the tree in the Groups view: the open map's group, to move it.
 var group_bar: VBoxContainer
 var group_picker: OptionButton
@@ -102,9 +101,7 @@ func _init() -> void:
 	group_bar.add_child(row)
 	group_bar.add_child(TUi.wrapped_label("APP_MAPS_DRAG_HINT", TTokens.CAPTION))
 	add_child(group_bar)
-	new_group_button = TUi.button("APP_MAPS_NEW_GROUP", TTokens.SECONDARY_BUTTON, &"plus")
-	new_group_button.pressed.connect(func() -> void: ask_group_name("", PackedStringArray()))
-	add_child(new_group_button)
+
 
 
 ## Shows the maps of a project (their `res://` paths), the one open marked.
@@ -161,7 +158,6 @@ func refresh() -> void:
 	_filling = true
 	tree.clear()
 	_listed = PackedStringArray()
-	new_group_button.visible = shown_view == View.GROUPS
 	group_bar.visible = shown_view == View.GROUPS
 	_fill_group_picker()
 	var root: TreeItem = tree.create_item()

@@ -70,6 +70,8 @@ var _tab_body: VBoxContainer
 var _shown_tab: int = 0
 var _cell_text: String = ""
 var tool_buttons: Array[TIconButton] = []
+## The last painting tool used (pencil or bucket), which picking a tile keeps or goes back to.
+var paint_tool: TMapView.Tool = TMapView.Tool.PENCIL
 ## The separator after the tools, hidden with them.
 var tools_separator: VSeparator = null
 ## The tabs that show the painting tools on the toolbar.
@@ -98,7 +100,8 @@ var palette_dock: Control = null
 var _palette_caption: Label = null
 var _palette_picker: OptionButton = null
 var _palette_scroll: ScrollContainer = null
-var _palette_animated: Button = null
+## The palette's "+": a menu to add a sheet of tiles (a PNG) or an animated tile to the layer's tile set.
+var _palette_add: MenuButton = null
 var _palette_ids: Array[int] = []
 ## Where the palette was scrolled for each tile set and sheet ("path:source"), kept when the layer
 ## or the sheet changes.
@@ -429,7 +432,7 @@ func _build_map_area() -> Control:
 	map_view.zoom_changed.connect(func(_z: float) -> void: _update_status())
 	map_view.edited.connect(_on_edited)
 	map_view.stamp_picked.connect(func(picked: TTileStamp) -> void:
-		set_tool(TMapView.Tool.PENCIL)
+		set_tool(paint_tool)
 		if palette != null:
 			palette.mark(picked)
 		_update_palette_footer())
@@ -578,9 +581,6 @@ func _build_maps_dock() -> Control:
 			set_maps_shown(false))
 	box.add_child(maps_tree)
 	maps_filter = maps_tree.filter
-	var create: Button = TUi.button("APP_EDITOR_NEW_MAP", TTokens.SECONDARY_BUTTON, &"plus")
-	create.pressed.connect(open_new_map_dialog)
-	box.add_child(create)
 	var dock: PanelContainer = _card(box)
 	dock.custom_minimum_size = Vector2(MAPS_WIDTH, 0)
 	dock.visible = maps_shown
@@ -671,11 +671,22 @@ func open_resize_dialog() -> TDialog:
 	return dialog
 
 
-## Resizes the open map (one undo step).
+## The tile in the top-left cell of the first tile layer, what a map that grows is filled with (the
+## pencil's tile when that cell is empty).
+func corner_tile() -> TTileCells.Tile:
+	var layer: TEditorMap.Layer = _first_tile_layer()
+	if layer != null and layer.cells != null:
+		var corner: TTileCells.Tile = layer.cells.get_tile(map.bounds().position)
+		if corner != null:
+			return corner
+	return fill_tile()
+
+
+## Resizes the open map (one undo step), new cells taking the top-left tile (`corner_tile`).
 func resize_map(p_size: Vector2i) -> void:
 	if map == null:
 		return
-	map.resize(p_size, fill_tile())
+	map.resize(p_size, corner_tile())
 	refresh_neighbours()
 	map_view.queue_redraw()
 	_on_edited()
@@ -752,11 +763,12 @@ func _build_toolbar() -> Control:
 	save_button = _bar_button(row, &"save", "APP_EDITOR_SAVE", save_map)
 	row.add_child(VSeparator.new())
 	more_button = _bar_button(row, &"settings", "APP_EDITOR_MORE", _show_more_menu)
-	var gap: Control = Control.new()
-	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(gap)
 	_tile_size_label = TUi.label("", TTokens.CAPTION)
 	_tile_size_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_tile_size_label.clip_text = true
+	_tile_size_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_tile_size_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_tile_size_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(_tile_size_label)
 	grid_toggle = _bar_button(row, &"grid", "APP_EDITOR_GRID", func() -> void:
 		map_view.set_grid(not map_view.show_grid)
@@ -780,9 +792,12 @@ func _bar_button(row: HBoxContainer, icon: StringName, tip: String, action: Call
 
 
 ## Sets the tool. As in porymap the select tool goes with the Events tab and the painting tools with
-## the Tiles tab: picking one shows the other.
+## the Tiles tab: picking one shows the other. Picking a tile (the palette, the eyedropper) keeps the
+## painting tool in use, pencil or bucket (`paint_tool`).
 func set_tool(value: TMapView.Tool) -> void:
 	map_view.tool = value
+	if value == TMapView.Tool.PENCIL or value == TMapView.Tool.BUCKET:
+		paint_tool = value
 	for i: int in TOOLS.size():
 		tool_buttons[i].set_pressed_no_signal(TOOLS[i]["tool"] == value)
 	map_view.queue_redraw()
@@ -876,6 +891,7 @@ func open_map(res_path: String, keep_view: bool = false) -> bool:
 		return false
 	map = loaded
 	map_view.show_map(map, keep_view)
+	refresh_border()
 	map_view.player_view_cells = player_view_cells()
 	refresh_neighbours()
 	_refresh_inspector()
@@ -1146,14 +1162,6 @@ func _layer_options() -> Control:
 		else:
 			map_view.locked_layers.erase(layer.name))
 	box.add_child(lock)
-	var grid: CheckButton = CheckButton.new()
-	grid.text = "APP_EDITOR_GRID"
-	grid.icon = TIcons.texture(&"grid", 16)
-	grid.button_pressed = map_view.show_grid
-	grid.toggled.connect(func(on: bool) -> void:
-		map_view.set_grid(on)
-		_update_buttons())
-	box.add_child(grid)
 	return section
 
 
@@ -1467,14 +1475,114 @@ func _first_tile_layer() -> TEditorMap.Layer:
 	return null
 
 
-## The Tiles tab: the map's layers (the palette is under the map, `palette_dock`).
+## The Tiles tab: the map's layers (the palette is under the map, `palette_dock`) and its border.
 func _tiles_panel() -> Control:
 	if map == null:
 		return null
 	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_S)
 	box.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.add_child(_layers_panel())
+	box.add_child(_border_card())
 	return box
+
+
+## The map's border (`TMapBorder`): its block of tiles drawn bigger, each cell taking the pencil's
+## tile when pressed; Use the selection (the palette's block becomes the whole border); how many
+## tiles past the map it reaches; Remove. Written to the map file at once.
+func _border_card() -> Control:
+	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_XS)
+	box.name = "BorderCard"
+	var head: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
+	var title: Label = TUi.label("APP_EDITOR_BORDER", TTokens.CAPTION)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(title)
+	box.add_child(head)
+	var picture: Image = TMapBorder.image_of(map)
+	var tile: Vector2i = map.tile_size()
+	if picture == null:
+		box.add_child(TUi.wrapped_label("APP_EDITOR_BORDER_NONE", TTokens.SECONDARY_TEXT))
+	else:
+		var cells: Vector2i = Vector2i(maxi(1, picture.get_width() / tile.x), maxi(1, picture.get_height() / tile.y))
+		var grid: GridContainer = GridContainer.new()
+		grid.columns = cells.x
+		grid.add_theme_constant_override("h_separation", 2)
+		grid.add_theme_constant_override("v_separation", 2)
+		for y: int in cells.y:
+			for x: int in cells.x:
+				var cell: Vector2i = Vector2i(x, y)
+				var piece: Image = picture.get_region(Rect2i(cell * tile, tile))
+				piece.resize(tile.x * 3, tile.y * 3, Image.INTERPOLATE_NEAREST)
+				var button: TextureButton = TextureButton.new()
+				button.name = "BorderCell_%d_%d" % [x, y]
+				button.texture_normal = ImageTexture.create_from_image(piece)
+				button.tooltip_text = "APP_EDITOR_BORDER_CELL_TIP"
+				button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+				button.pressed.connect(func() -> void: paint_border_cell(cell))
+				grid.add_child(button)
+		box.add_child(grid)
+	box.add_child(TUi.wrapped_label("APP_EDITOR_BORDER_TIP", TTokens.SECONDARY_TEXT))
+	var use: Button = TUi.button("APP_EDITOR_BORDER_USE_SELECTION", TTokens.SECONDARY_BUTTON, &"grid")
+	use.pressed.connect(use_selection_as_border)
+	box.add_child(use)
+	if picture != null:
+		var row: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
+		row.add_child(TUi.label("APP_EDITOR_BORDER_MARGIN", TTokens.FIELD_LABEL))
+		var margin: SpinBox = SpinBox.new()
+		margin.min_value = 0
+		margin.max_value = 64
+		margin.value = TMapBorder.margin_of(map)
+		margin.tooltip_text = "APP_EDITOR_BORDER_MARGIN_TIP"
+		margin.value_changed.connect(func(v: float) -> void:
+			TMapBorder.set_margin(map, int(v))
+			refresh_border())
+		row.add_child(margin)
+		box.add_child(row)
+		var remove: Button = TUi.button("APP_EDITOR_BORDER_REMOVE", TTokens.SECONDARY_BUTTON, &"trash")
+		remove.pressed.connect(func() -> void:
+			TMapBorder.remove(map)
+			refresh_border()
+			_show_tab(_shown_tab))
+		box.add_child(remove)
+	return box
+
+
+## Shows the open map's border in the map view as the game draws it.
+func refresh_border() -> void:
+	if map_view != null:
+		map_view.set_border(TMapBorder.image_of(map) if map != null else null, TMapBorder.margin_of(map) if map != null else 0)
+
+
+## The tile set the border's tiles come from: the active layer's when it draws tiles, else the first
+## tile layer's.
+func _border_tile_set() -> TEditorTileSet:
+	var active: TEditorMap.Layer = map_view.active_layer
+	if active != null and not active.data and active.tile_set != null:
+		return active.tile_set
+	var layer: TEditorMap.Layer = _first_tile_layer()
+	return layer.tile_set if layer != null else null
+
+
+## Puts the pencil's tile (the palette's choice) in one cell of the border. Returns an error.
+func paint_border_cell(cell: Vector2i) -> Error:
+	var tile: TTileCells.Tile = fill_tile()
+	if map == null or tile == null:
+		return ERR_DOES_NOT_EXIST
+	var result: Error = TMapBorder.paint_cell(map, _border_tile_set(), tile, cell)
+	refresh_border()
+	_show_tab(_shown_tab)
+	return result
+
+
+## Makes the palette's selection (the pencil's block) the whole border. Returns an error.
+func use_selection_as_border() -> Error:
+	var stamp: TTileStamp = map_view.stamp
+	if map == null or stamp == null or stamp.tiles.is_empty():
+		return ERR_DOES_NOT_EXIST
+	var picture: Image = TMapBorder.compose(_border_tile_set(), stamp.tiles, stamp.size, map.tile_size())
+	var result: Error = TMapBorder.set_image(map, picture, TMapBorder.margin_of(map))
+	refresh_border()
+	_show_tab(_shown_tab)
+	return result
 
 
 ## The tile palette under the map: what it is for (the active layer), a sheet picker when the tile
@@ -1488,17 +1596,17 @@ func _build_palette_dock() -> Control:
 	box.add_child(head)
 	_palette_caption = TUi.label("", TTokens.CAPTION)
 	_palette_caption.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_palette_caption.clip_text = true
+	_palette_caption.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_palette_caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(_palette_caption)
 	_palette_picker = OptionButton.new()
 	_palette_picker.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_palette_picker.clip_text = true
 	_palette_picker.fit_to_longest_item = false
-	_palette_picker.custom_minimum_size = Vector2(160, 0)
+	_palette_picker.custom_minimum_size = Vector2(120, 0)
 	_palette_picker.item_selected.connect(func(i: int) -> void: _show_palette_source(_palette_ids[i]))
 	head.add_child(_palette_picker)
-	var gap: Control = Control.new()
-	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(gap)
 	head.add_child(TUi.label("APP_EDITOR_ZOOM", TTokens.CAPTION))
 	_header_button(head, &"minus", "APP_EDITOR_ZOOM_OUT", func() -> void:
 		palette.step_zoom(-1)
@@ -1511,9 +1619,22 @@ func _build_palette_dock() -> Control:
 	_header_button(head, &"plus", "APP_EDITOR_ZOOM_IN", func() -> void:
 		palette.step_zoom(1)
 		_update_palette_footer())
-	_palette_animated = TUi.button("APP_EDITOR_ANIM_ADD", TTokens.SECONDARY_BUTTON, &"plus")
-	_palette_animated.pressed.connect(pick_animation_sheet)
-	head.add_child(_palette_animated)
+	_palette_add = MenuButton.new()
+	_palette_add.name = "PaletteAdd"
+	_palette_add.icon = TIcons.texture(&"plus", 16)
+	_palette_add.tooltip_text = "APP_EDITOR_PALETTE_ADD"
+	_palette_add.flat = false
+	_palette_add.theme_type_variation = TTokens.SECONDARY_BUTTON
+	var add_menu: PopupMenu = _palette_add.get_popup()
+	add_menu.add_item(tr("APP_EDITOR_ATLAS_ADD") + "…", 0)
+	add_menu.set_item_tooltip(0, tr("APP_EDITOR_ATLAS_ADD_TIP"))
+	add_menu.add_item(tr("APP_EDITOR_ANIM_ADD") + "…", 1)
+	add_menu.id_pressed.connect(func(id: int) -> void:
+		if id == 0:
+			pick_atlas_sheet()
+		else:
+			pick_animation_sheet())
+	head.add_child(_palette_add)
 	_palette_scroll = ScrollContainer.new()
 	_palette_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.add_child(_palette_scroll)
@@ -1521,7 +1642,8 @@ func _build_palette_dock() -> Control:
 	_palette_scroll.add_child(palette)
 	palette.stamp_chosen.connect(func(chosen: TTileStamp) -> void:
 		map_view.stamp = chosen
-		set_tool(TMapView.Tool.PENCIL)
+		if map_view.tool != TMapView.Tool.PENCIL and map_view.tool != TMapView.Tool.BUCKET:
+			set_tool(paint_tool)
 		_update_palette_footer())
 	var foot: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
 	box.add_child(foot)
@@ -1600,7 +1722,7 @@ func refresh_palette() -> void:
 			_palette_picker.add_item(tr("APP_EDITOR_TILE_SOURCE").format({"n": id + 1}))
 	_palette_picker.visible = _palette_ids.size() > 1
 	_palette_picker.tooltip_text = "%s\n%s" % [tr("APP_EDITOR_DATA_COLLISION_TIP"), tr("APP_EDITOR_DATA_BEHAVIOR_TIP")] if layer.data else ""
-	_palette_animated.visible = not layer.data
+	_palette_add.visible = not layer.data
 	var source: int = _palette_ids[0]
 	if map_view.stamp != null and map_view.stamp.tiles.has(Vector2i.ZERO) and _palette_ids.has(map_view.stamp.tiles[Vector2i.ZERO].source):
 		source = map_view.stamp.tiles[Vector2i.ZERO].source
@@ -1630,6 +1752,40 @@ func _restore_palette_scroll(back: Vector2) -> void:
 ## The palette shows with the Tiles and Collision tabs of the Maps module.
 func _palette_wanted() -> bool:
 	return not tab_entries.is_empty() and tab_entries[_shown_tab].get("id") in [&"tiles", &"collision"]
+
+
+## Asks for a sheet of tiles (a PNG atlas) and adds it to the active layer's tile set (`add_atlas_sheet`).
+func pick_atlas_sheet() -> void:
+	var picker: FileDialog = FileDialog.new()
+	picker.file_mode = FileDialog.FILE_MODE_OPEN_FILE
+	picker.access = FileDialog.ACCESS_FILESYSTEM
+	picker.use_native_dialog = true
+	picker.filters = PackedStringArray(["*.png, *.webp ; Images"])
+	picker.title = tr("APP_EDITOR_ATLAS_ADD")
+	picker.file_selected.connect(func(file: String) -> void: add_atlas_sheet(file))
+	picker.visibility_changed.connect(func() -> void:
+		if not picker.visible:
+			picker.queue_free())
+	add_child(picker)
+	picker.popup_centered_ratio(0.6)
+
+
+## Adds a PNG atlas to the active layer's tile set as a new sheet of tiles (`TEditorTileSet.add_atlas`:
+## copied into the project, a tile for each cell with something drawn) and shows it in the palette to
+## paint. Returns the new source id, or -1.
+func add_atlas_sheet(file: String) -> int:
+	var layer: TEditorMap.Layer = map_view.active_layer
+	if layer == null or layer.tile_set == null or layer.data:
+		TToast.show_message(self, tr("APP_EDITOR_ATLAS_NEEDS_LAYER"), TToast.KIND_ERROR)
+		return -1
+	var id: int = layer.tile_set.add_atlas(project_path(), file)
+	if id < 0:
+		TToast.show_message(self, tr(layer.tile_set.last_error), TToast.KIND_ERROR)
+		return -1
+	refresh_palette()
+	_show_palette_source(id)
+	TToast.show_message(self, tr("APP_EDITOR_ATLAS_ADDED").format({"count": layer.tile_set.sources[id].tiles.size()}), TToast.KIND_SUCCESS)
+	return id
 
 
 ## Asks for a sprite sheet, then opens the animated tile window for it.

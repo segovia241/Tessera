@@ -838,3 +838,18 @@ APP_POKEAPI_SECTION_SAME,PokéAPI has the same as Tessera.,PokéAPI tiene lo mis
 APP_POKEAPI_SECTION_NO_FORM,PokéAPI names this form otherwise: {species}'s data was used.,PokéAPI llama a esta forma de otra manera: se usaron los datos de {species}.
 APP_EDITOR_EDIT_STEP_EFFECTS,Edit step effects,Editar efectos de pisada
 APP_EDITOR_EDIT_STEP_EFFECTS_TIP,The animations a behavior plays where characters step (Data module).,Las animaciones que reproduce un comportamiento al pisarlo (módulo Datos).
+APP_EDITOR_BORDER,Map border,Borde del mapa
+APP_EDITOR_BORDER_NONE,This map has no border: past its edge nothing is drawn.,Este mapa no tiene borde: fuera de sus límites no se dibuja nada.
+APP_EDITOR_BORDER_TIP,"Repeated around the map where no neighbour map is. Pick a tile in the palette and press a cell, or select a block and use it whole.","Se repite alrededor del mapa donde no hay mapa vecino. Elige una baldosa en la paleta y pulsa una casilla, o selecciona un bloque y úsalo entero."
+APP_EDITOR_BORDER_CELL_TIP,Put the palette's tile here,Poner aquí la baldosa de la paleta
+APP_EDITOR_BORDER_USE_SELECTION,Use the selection as border,Usar la selección como borde
+APP_EDITOR_BORDER_MARGIN,Reach,Alcance
+APP_EDITOR_BORDER_MARGIN_TIP,How many tiles past the map's edge the border is drawn.,Cuántas casillas fuera del mapa se dibuja el borde.
+APP_EDITOR_BORDER_REMOVE,Remove border,Quitar borde
+APP_EDITOR_ATLAS_ADD,Add tile sheet,Añadir hoja de baldosas
+APP_EDITOR_ATLAS_ADD_TIP,"Pick a PNG of tiles: it becomes a sheet of the layer's tile set, ready to paint.","Elige un PNG de baldosas: pasa a ser una hoja del tileset de la capa, lista para pintar."
+APP_EDITOR_ATLAS_ADDED,Sheet added: {count} tiles.,Hoja añadida: {count} baldosas.
+APP_EDITOR_ATLAS_ERROR_SIZE,The picture is smaller than one tile.,La imagen es más pequeña que una baldosa.
+APP_EDITOR_ATLAS_ERROR_EMPTY,The picture has no tile with something drawn.,La imagen no tiene ninguna baldosa con dibujo.
+APP_EDITOR_ATLAS_NEEDS_LAYER,Choose a tile layer first.,Elige primero una capa de baldosas.
+APP_EDITOR_PALETTE_ADD,Add to the tile set: a sheet of tiles or an animated tile,Añadir al tileset: una hoja de baldosas o una tesela animada

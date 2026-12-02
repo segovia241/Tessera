@@ -204,15 +204,45 @@ without the outside map's part, "Mart" under Oldale Town, floors as "1F"); Group
 porymap's map groups, kept in the project's `data/map_groups.json`; drag a map onto a group (its
 heading or any of its maps; No group takes it out), or use the Group picker under the tree, which
 shows the open map's group (No group, each group, New group…); right click a map to move it to a
-group, start one with it or take it out, a group to rename or delete it; "New group" under the
-tree); Folders (the project's folders); Regions (the project's regions, `data/regions.json`, with
+group, start one with it or take it out, a group to rename or delete it; the header's "…" makes a
+new group); Folders (the project's folders); Regions (the project's regions, `data/regions.json`, with
 their maps and the maps in none; right click a map to move it to a region or out of it; in the
 Groups view a group's menu puts all its maps in a region, docs/dev/REGIONS.md). The view chosen is kept while the app runs; the open map is
 selected. The toolbar's
 first button or Ctrl + B hides it (hidden on phones). The toolbar is fixed above the map; its tools (pencil, bucket, eyedropper, select) show on the Tiles
-and Collision tabs only (`TOOL_TABS`), the other tabs keep the rest of the bar. The select
+and Collision tabs only (`TOOL_TABS`), the other tabs keep the rest of the bar. Picking a tile (the
+palette, the eyedropper) keeps the painting tool in use, pencil or bucket (`paint_tool`); only the
+select tool and the eyedropper go back to it. The map list's New map and New group are the buttons
+of its header (no second ones under the list) and the grid switch is the toolbar's (no second one in
+the layer options).
+
+The palette's "+" (`_palette_add`) adds to the active layer's tile set a sheet of tiles from a PNG
+(`TEditorTileSet.add_atlas`: copied into `res://assets/tiles/atlases/`, a new atlas source of the
+tile set's tile size with a tile for each cell that has something drawn, shown in the palette to
+paint at once; Godot imports the picture for the game the next time the project opens) or an
+animated tile. The select
 tool goes with the Events tab and the painting tools with the Tiles tab: choosing one shows the other.
 The sprite picker shows each sheet's first frame, like the event list.
+
+## Map border
+
+What the camera shows past a map's edge where no neighbour map is drawn is the map's border, as
+pokeemerald's border block (2 by 2 metatiles): the map's `Border` node, a `Sprite2D` repeating a
+small picture (`texture_repeat`) over a region `margin` tiles wider than the map on each side,
+behind the map (`z_index` -1; `TesseraMap` clears it under a neighbour). The picture is kept in the
+map file, an `Image` sub resource with its RGBA8 bytes, so it needs no import.
+
+The map view draws the border as the game does (`TMapView.set_border`, `_draw_border`): repeated
+`margin` tiles past the edge, behind the map, not under a neighbour map.
+
+The Tiles tab has a Map border card (`TMapBorder`, `app/map_editor/t_map_border.gd`;
+`TEditorScreen._border_card`): the block drawn three times bigger, each cell taking the pencil's
+tile (the palette's choice) when pressed; Use the selection as border (the palette's block, any
+size, becomes the whole picture); Reach (the margin in tiles, 12 in the template's maps); Remove
+border. A map with none gets a 2 by 2 block of the tile from its first cell. Everything is written
+to the map file at once (the old picture's sub resources go) and saving the map still sizes the
+region to it. Tried in the test game (2026-12-01): Route 101 with a water border showed water past
+its west edge. Test: `tests/app/test_map_border.gd`.
 
 ## New map and size
 
@@ -222,7 +252,8 @@ gets the asked size of the fill tile (the pencil's tile, or the tile set's first
 only the player's start, in the middle; no map scripts node; properties down to their script, no
 connections. "Change size" (the toolbar's grid button, next to the tools) resizes from the top-left corner as porymap
 (`TEditorMap.resize`): cells past the size are cleared on every layer, new ones of the first tile
-layer get the fill tile; one undo step (history groups). Saving sizes the `Border` sprite to the map.
+layer get the tile of its top-left cell (`TEditorScreen.corner_tile`, the pencil's tile only when
+that cell is empty); one undo step (history groups). Saving sizes the `Border` sprite to the map.
 
 ## Pokémon events
 
