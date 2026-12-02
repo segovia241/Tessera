@@ -116,6 +116,8 @@ static func front_sprite(id: String) -> String:
 	return ""
 
 
+## A class's track: a name of Tessera's (`MUSIC_DIR`, "vs_trainer") or a file of the project
+## ("res://assets/audio/battle_music/x.ogg", chosen in the editor's Music tab).
 static func _music(track: String) -> AudioStream:
-	var path: String = MUSIC_DIR.path_join(track + ".ogg")
+	var path: String = track if track.begins_with("res://") else MUSIC_DIR.path_join(track + ".ogg")
 	return load(path) as AudioStream if not track.is_empty() and ResourceLoader.exists(path) else null

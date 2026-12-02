@@ -11,6 +11,8 @@ const TRAINERS_AREA: StringName = &"trainers"
 const TRAINERS_TAB: StringName = &"trainers"
 ## The Trainers module's Classes tab: the trainer classes (`TTrainerClassesPanel`).
 const CLASSES_TAB: StringName = &"trainer_classes"
+## The Trainers module's Music tab: the tracks the classes may choose (`TBattleMusicPanel`).
+const MUSIC_TAB: StringName = &"battle_music"
 ## The Creatures module of the editor's rail: the project's species (`TCreaturesPanel`), their
 ## graphics on the sheet's Graphics page.
 const CREATURES_AREA: StringName = &"creatures"
@@ -59,7 +61,8 @@ func editor_tabs() -> Array[Dictionary]:
 		{"id": MARTS_TAB, "title": "APP_MARTS_TAB", "icon": &"layers", "area": &"data"},
 		{"id": CREATURES_TAB, "title": "APP_CREATURES_TAB", "icon": &"pokeball", "area": CREATURES_AREA},
 		{"id": TRAINERS_TAB, "title": "APP_TRAINERS_TAB", "icon": &"trainer", "area": TRAINERS_AREA},
-		{"id": CLASSES_TAB, "title": "APP_CLASSES_TAB", "icon": &"trainer", "area": TRAINERS_AREA}]
+		{"id": CLASSES_TAB, "title": "APP_CLASSES_TAB", "icon": &"trainer", "area": TRAINERS_AREA},
+		{"id": MUSIC_TAB, "title": "APP_BATTLE_MUSIC_TAB", "icon": &"play", "area": TRAINERS_AREA}]
 
 
 func editor_areas() -> Array[Dictionary]:
@@ -164,6 +167,8 @@ func create_editor_panel(tab_id: StringName, project_path: String) -> Control:
 		return TTrainersPanel.new(project_path)
 	if tab_id == CLASSES_TAB:
 		return TTrainerClassesPanel.new(project_path)
+	if tab_id == MUSIC_TAB:
+		return TBattleMusicPanel.new(project_path)
 	if tab_id == CREATURES_TAB:
 		return TCreaturesPanel.new(project_path)
 	return null

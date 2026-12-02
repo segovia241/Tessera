@@ -167,14 +167,3 @@ static func sprite_texture(project_dir: String, sprite: String) -> Texture2D:
 				return ImageTexture.create_from_image(sheet.get_region(region))
 	return null
 
-
-## The music tracks a class can use (Tessera's field music), without their extension.
-static func music_tracks() -> PackedStringArray:
-	var out: PackedStringArray = PackedStringArray()
-	var dir: String = ProjectSettings.globalize_path(TBw2TrainerClasses.MUSIC_DIR)
-	if DirAccess.dir_exists_absolute(dir):
-		for file: String in DirAccess.get_files_at(dir):
-			if file.get_extension() == "ogg":
-				out.append(file.get_basename())
-	out.sort()
-	return out

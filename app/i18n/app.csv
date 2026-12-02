@@ -880,3 +880,23 @@ APP_CLASSES_NO_SPRITE,None,Ninguno
 APP_CLASSES_IMPORT_SPRITE,Import PNG,Importar PNG
 APP_CLASSES_IMPORT_SPRITE_TIP,"A picture of the trainer standing (one frame), used in battle.","Una imagen del entrenador de pie (un fotograma), usada en combate."
 APP_TRAINERS_CHOOSE_CLASS,Choose a class,Elegir una clase
+APP_BATTLE_MUSIC_TAB,Music,Música
+APP_BATTLE_MUSIC_INTRO,"The tracks trainer classes can choose. A class keeps its track if it is taken out here, but it cannot choose it again.","Las pistas que pueden elegir las clases de entrenador. Una clase conserva su pista aunque se quite de aquí, pero no puede volver a elegirla."
+APP_BATTLE_MUSIC_EYE,When spotting,Al avistar
+APP_BATTLE_MUSIC_EYE_HINT,"Plays when a trainer sees the player, until the battle starts.","Suena cuando un entrenador ve al jugador, hasta que empieza el combate."
+APP_BATTLE_MUSIC_BATTLE,Battle,Combate
+APP_BATTLE_MUSIC_BATTLE_HINT,Plays during the battle against the trainer.,Suena durante el combate contra el entrenador.
+APP_BATTLE_MUSIC_WIN,Victory,Victoria
+APP_BATTLE_MUSIC_WIN_HINT,Plays after beating the trainer.,Suena al vencer al entrenador.
+APP_BATTLE_MUSIC_EMPTY,No tracks: classes can only choose None.,Sin pistas: las clases solo pueden elegir Ninguna.
+APP_BATTLE_MUSIC_ADD,Add,Añadir
+APP_BATTLE_MUSIC_IMPORT,Import file,Importar archivo
+APP_BATTLE_MUSIC_IMPORT_TIP,"Copies an OGG, MP3 or WAV file into the project and adds it here.","Copia un archivo OGG, MP3 o WAV al proyecto y lo añade aquí."
+APP_BATTLE_MUSIC_PLAY,Listen,Escuchar
+APP_BATTLE_MUSIC_STOP,Stop,Parar
+APP_BATTLE_MUSIC_REMOVE,Take out,Quitar
+APP_BATTLE_MUSIC_FROM_PROJECT,Project,Proyecto
+APP_BATTLE_MUSIC_FROM_TESSERA,Tessera,Tessera
+APP_BATTLE_MUSIC_MISSING,File missing,Falta el archivo
+APP_BATTLE_MUSIC_USED,used by {count} classes,usada por {count} clases
+APP_CLASSES_MUSIC_NOT_OFFERED,{track} (not in Music),{track} (no está en Música)

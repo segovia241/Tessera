@@ -240,18 +240,22 @@ func _build_sheet() -> void:
 	_sheet.add_child(_card(grid, TTokens.SPACE_M))
 
 
+## A picker of the tracks the Music tab offers for the field's kind (`TBattleMusicFiles`); a track
+## the class has that is not offered is shown, marked and not choosable again.
 func _music_picker(key: String, chosen: String) -> OptionButton:
 	var picker: OptionButton = OptionButton.new()
+	picker.name = "Music_" + key
 	picker.fit_to_longest_item = false
 	picker.custom_minimum_size = Vector2(200, 0)
 	picker.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	picker.add_item(tr("APP_CLASSES_NO_MUSIC"))
-	var tracks: PackedStringArray = TTrainerClassFiles.music_tracks()
+	var tracks: PackedStringArray = TBattleMusicFiles.configured(project_dir, TBattleMusicFiles.kind_of_key(key))
 	for track: String in tracks:
-		picker.add_item(track)
+		picker.add_item(TBattleMusicFiles.label(track))
 	if not chosen.is_empty() and not tracks.has(chosen):
 		tracks.append(chosen)
-		picker.add_item(chosen)
+		picker.add_item(tr("APP_CLASSES_MUSIC_NOT_OFFERED").format({"track": TBattleMusicFiles.label(chosen)}))
+		picker.set_item_disabled(picker.item_count - 1, true)
 	picker.select(tracks.find(chosen) + 1)
 	picker.item_selected.connect(func(i: int) -> void: set_field(key, tracks[i - 1] if i > 0 else ""))
 	return picker

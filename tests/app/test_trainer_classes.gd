@@ -2,7 +2,8 @@ extends TTest
 ## Trainer classes in a project (`TTrainerClassFiles`, `TBw2TrainerClasses`): a Tessera class changed
 ## and restored, one of the project's own with an imported sprite, the game reading both; the Trainers
 ## module's Classes tab (`TTrainerClassesPanel`) and the trainer sheet's class picker with sprites and
-## a search.
+## a search; the Music tab (`TBattleMusicFiles`, `TBattleMusicPanel`) and the class's music pickers
+## offering only its tracks.
 
 var project: String = ""
 
@@ -39,6 +40,7 @@ func run() -> void:
 	_game_reads()
 	await _classes_panel()
 	await _trainer_picker()
+	await _music()
 	TProjectService.delete_dir(project)
 
 
@@ -102,3 +104,57 @@ func _trainer_picker() -> void:
 	check(picker != null and picker.text.contains("Ranger Pro") and picker.icon != null, "the button shows the project's class and sprite")
 	panel.queue_free()
 	await process_frame
+
+
+func _music() -> void:
+	check(not TBattleMusicFiles.is_set(project) and TBattleMusicFiles.configured(project, "battle") == PackedStringArray(["vs_trainer"])
+		and TBattleMusicFiles.configured(project, "eye").has("eye_02"), "with no file, Tessera's tracks of each kind")
+	check(TBattleMusicFiles.usage(project, "battle").get("vs_trainer", 0) > 200, "how many classes use a track")
+	DirAccess.make_dir_recursive_absolute(project.path_join("assets/audio/music"))
+	var source: String = ProjectSettings.globalize_path(TBw2TrainerClasses.MUSIC_DIR.path_join("win2.ogg"))
+	DirAccess.copy_absolute(source, project.path_join("assets/audio/music/route.ogg"))
+	check(TBattleMusicFiles.available(project, "battle").has("res://assets/audio/music/route.ogg")
+		and TBattleMusicFiles.available(project, "battle").has("eye_01") and not TBattleMusicFiles.available(project, "battle").has("vs_trainer"),
+		"to add: Tessera's other tracks and the project's music")
+	var panel: TBattleMusicPanel = TBattleMusicPanel.new(project)
+	root.add_child(panel)
+	await process_frame
+	check(panel.find_child("Kind_eye", true, false) != null and panel.find_child("Kind_win", true, false) != null, "a card per kind")
+	check_eq(panel.add_track("battle", "res://assets/audio/music/route.ogg"), OK, "a project track added")
+	var imported: String = panel.import_file("battle", source)
+	check(imported == "res://assets/audio/battle_music/win2.ogg" and FileAccess.file_exists(project.path_join("assets/audio/battle_music/win2.ogg")), "a file imported into the project")
+	check_eq(panel.remove_track("battle", "vs_trainer"), OK, "Tessera's battle track taken out")
+	check_eq(TBattleMusicFiles.configured(project, "battle"), PackedStringArray(["res://assets/audio/music/route.ogg", imported]), "written in its order")
+	check(TBattleMusicFiles.stream(project, imported) != null, "a track read to listen to")
+	panel.toggle_play("battle", imported)
+	check(panel.playing == "battle:" + imported and panel.player.playing, "listening")
+	panel.stop()
+	panel.queue_free()
+	await process_frame
+	var classes: TTrainerClassesPanel = TTrainerClassesPanel.new(project)
+	root.add_child(classes)
+	await process_frame
+	classes.show_class("lass")
+	var battle: OptionButton = classes.find_child("Music_battle_music", true, false) as OptionButton
+	check(battle != null and battle.item_count == 4 and battle.get_item_text(1) == "route" and battle.is_item_disabled(3) and battle.get_item_text(3).contains("vs_trainer"),
+		"the battle picker offers only the Music tab's tracks; the class's own one marked")
+	battle.select(2)
+	battle.item_selected.emit(2)
+	check_eq(str(TTrainerClassFiles.data(project, "lass")["battle_music"]), imported, "a project track chosen for the class")
+	classes.queue_free()
+	await process_frame
+	var all_classes: Dictionary = TTrainerClassFiles.read_all(project)
+	var game_data: String = ProjectSettings.globalize_path("res://data")
+	var made_data: bool = not DirAccess.dir_exists_absolute(game_data)
+	DirAccess.make_dir_recursive_absolute(game_data)
+	var game_file: FileAccess = FileAccess.open(ProjectSettings.globalize_path(TBw2TrainerClasses.PROJECT_FILE), FileAccess.WRITE)
+	all_classes["lass"]["battle_music"] = TBw2TrainerClasses.MUSIC_DIR.path_join("win2.ogg")
+	game_file.store_string(JSON.stringify(all_classes))
+	game_file.close()
+	TBw2TrainerClasses.forget()
+	var played: AudioStream = TBw2TrainerClasses.battle_music("lass")
+	check(played != null and played.resource_path.ends_with("win2.ogg"), "the game plays a track given as a file")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(TBw2TrainerClasses.PROJECT_FILE))
+	if made_data:
+		DirAccess.remove_absolute(game_data)
+	TBw2TrainerClasses.forget()

@@ -166,6 +166,19 @@ which the game lays over Tessera's (`TBw2TrainerClasses.data`, `ids`), and the g
 class's sprite in the project first (`front_sprite`). Restore original takes a Tessera class's
 changes away. Test: `tests/app/test_trainer_classes.gd`.
 
+The third tab, Music (`TBattleMusicPanel`, `TBattleMusicFiles`), holds the tracks the classes may
+choose, one card per kind: when a trainer spots the player, the battle, the victory. Each track can
+be listened to in the editor and shows how many classes use it; Add offers Tessera's tracks
+(`addons/tessera_pokebw2/field/music`, by name: "vs_trainer") and the project's music (the maps'
+folders), Import file copies an OGG, MP3 or WAV into the project's `assets/audio/battle_music/`
+(not a folder the maps' music picker reads). The lists are kept in `data/battle_music.json`; a
+project without it offers Tessera's tracks of each kind (`eye_*`, `vs_*`, `win*`). The Classes tab's
+three music pickers offer only these; a class whose track is not offered keeps it, shown marked and
+not choosable. A class's track is a Tessera name or a project path (`res://...`), which the game
+loads as it is (`TBw2TrainerClasses._music`). The wild battle's music is not here: it is fixed
+(`TBw2WildBattle.default_music`). Tessera ships 6 tracks; B2W2's classes name others too (`eye_04`,
+`vs_gymleader`, `win3`...), which play nothing until a project offers a track of its own.
+
 Dialogs are multi-language, one language at a time: a Language picker (the columns of the
 project's `i18n/game.csv`, by name; the choice kept while the app runs), then for each event of
 `TTrainerFiles.MESSAGE_EVENTS` (before the battle, first damage, last Pokémon sent, last Pokémon
