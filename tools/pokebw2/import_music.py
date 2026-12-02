@@ -68,7 +68,7 @@ def main() -> None:
         except SystemExit:
             loop = None
             render(snd, name, str(out), one_shot=True)
-        (music / (name + ".ogg.import")).write_text(IMPORT.format(loop="true", offset=round(loop or 0.0, 4)))
+        (music / (name + ".ogg.import")).write_text(IMPORT.format(loop="true", offset=repr(loop or 0.0)))
         print(name, "loop at", loop)
     for name in JINGLES:
         if only and name not in only:

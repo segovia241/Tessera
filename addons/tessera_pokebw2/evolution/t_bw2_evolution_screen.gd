@@ -238,8 +238,6 @@ func _fade_music_out() -> void:
 
 func _play_music() -> void:
 	var stream: AudioStream = load(MUSIC) as AudioStream if ResourceLoader.exists(MUSIC) else null
-	if stream is AudioStreamOggVorbis:
-		(stream as AudioStreamOggVorbis).loop = true
 	if stream != null:
 		TMapMusic.play(get_tree(), stream)
 

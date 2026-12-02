@@ -228,7 +228,6 @@ static func start_music(tree: SceneTree, music: AudioStream = null) -> void:
 	if not _music_started:
 		_field_music = TMapMusic.current()
 	_music_started = true
-	_loop(stream)
 	TMapMusic.play(tree, stream)
 
 
@@ -239,11 +238,6 @@ static func keep_field_music(stream: AudioStream) -> void:
 		_field_music = stream
 		_music_started = true
 
-
-static func _loop(stream: AudioStream) -> void:
-	var ogg: AudioStreamOggVorbis = stream as AudioStreamOggVorbis
-	if ogg != null:
-		ogg.loop = true
 
 
 ## The day period the battle background shows: `night` when the context says so (else the clock's
@@ -963,7 +957,6 @@ func _play_victory_music() -> void:
 		return
 	_victory_played = true
 	var stream: AudioStream = context.get("victory_music", victory_music) as AudioStream
-	_loop(stream)
 	TMapMusic.play(_tree, stream)
 
 

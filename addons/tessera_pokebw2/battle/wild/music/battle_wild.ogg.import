@@ -12,8 +12,8 @@ dest_files=["res://.godot/imported/battle_wild.ogg-ccd860776ccd81f93740b33a5c1a2
 
 [params]
 
-loop=false
-loop_offset=0
+loop=true
+loop_offset=13.8947
 bpm=0
 beat_count=0
 bar_beats=4

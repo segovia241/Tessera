@@ -18,6 +18,8 @@ extends VBoxContainer
 ## map emits `map_chosen`.
 
 signal map_chosen(res_path: String)
+## Delete map was chosen in a map's menu (`TMapDelete`; the editor asks first).
+signal delete_requested(res_path: String)
 
 enum View { KIND, GROUPS, FOLDERS, REGIONS }
 
@@ -40,6 +42,7 @@ const MENU_UNGROUP: int = 1001
 const MENU_RENAME_GROUP: int = 1002
 const MENU_DELETE_GROUP: int = 1003
 const MENU_NO_REGION: int = 1004
+const MENU_DELETE_MAP: int = 1005
 ## Menu ids of the regions: this plus the region's index.
 const MENU_REGION: int = 2000
 
@@ -549,9 +552,9 @@ func drop_group(at: Vector2) -> Variant:
 
 ## Right click in the Groups view: a map's menu (move to a group, a new group with it, out of its
 ## group) or a group's (rename, delete, put its maps in a region). In the Regions view a map's menu
-## moves it to a region or out of every region.
+## moves it to a region or out of every region. In every view a map's menu ends with Delete map.
 func _on_mouse_selected(_at: Vector2, button: int) -> void:
-	if button != MOUSE_BUTTON_RIGHT or (shown_view != View.GROUPS and shown_view != View.REGIONS):
+	if button != MOUSE_BUTTON_RIGHT:
 		return
 	_menu_target = tree.get_selected()
 	if _menu_target == null:
@@ -568,19 +571,23 @@ func _on_mouse_selected(_at: Vector2, button: int) -> void:
 				menu.add_item(tr("APP_MAPS_MOVE_TO_REGION").format({"region": str(regions[i].get("name", ""))}), MENU_REGION + i)
 		else:
 			menu.add_item(tr("APP_MAPS_NO_REGION_ACTION"), MENU_NO_REGION)
-	elif meta is String:
+	elif meta is String and shown_view == View.GROUPS:
 		for i: int in _groups.size():
 			menu.add_item(tr("APP_MAPS_MOVE_TO").format({"group": str(_groups[i].get("name", ""))}), i)
 		menu.add_item(tr("APP_MAPS_NEW_GROUP_WITH"), MENU_NEW_GROUP)
 		menu.add_item(tr("APP_MAPS_UNGROUP"), MENU_UNGROUP)
-	elif meta is Dictionary:
+	elif meta is Dictionary and shown_view == View.GROUPS:
 		menu.add_item(tr("APP_MAPS_RENAME_GROUP"), MENU_RENAME_GROUP)
 		menu.add_item(tr("APP_MAPS_DELETE_GROUP"), MENU_DELETE_GROUP)
 		for i: int in regions.size():
 			menu.add_item(tr("APP_MAPS_GROUP_TO_REGION").format({"region": str(regions[i].get("name", ""))}), MENU_REGION + i)
-	else:
+	elif not meta is String:
 		menu.queue_free()
 		return
+	if meta is String:
+		if menu.item_count > 0:
+			menu.add_separator()
+		menu.add_item(tr("APP_MAPS_DELETE_MAP"), MENU_DELETE_MAP)
 	menu.id_pressed.connect(_on_menu.bind(meta))
 	menu.popup_hide.connect(menu.queue_free)
 	add_child(menu)
@@ -597,7 +604,9 @@ func _on_menu(id: int, meta: Variant) -> void:
 		return
 	if meta is String:
 		var res_path: String = meta as String
-		if id == MENU_NEW_GROUP:
+		if id == MENU_DELETE_MAP:
+			delete_requested.emit(res_path)
+		elif id == MENU_NEW_GROUP:
 			ask_group_name("", PackedStringArray([res_path]))
 		elif id == MENU_UNGROUP:
 			move_to_group(res_path, "")

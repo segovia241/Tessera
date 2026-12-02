@@ -286,9 +286,6 @@ static func play_eye_music(tree: SceneTree, trainer: Dictionary) -> void:
 	if music == null or tree == null:
 		return
 	TBw2WildBattle.keep_field_music(TMapMusic.current())
-	var ogg: AudioStreamOggVorbis = music as AudioStreamOggVorbis
-	if ogg != null:
-		ogg.loop = true
 	TMapMusic.play(tree, music)
 
 

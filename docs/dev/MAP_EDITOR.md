@@ -282,6 +282,30 @@ connections. "Change size" (the toolbar's grid button, next to the tools) resize
 layer get the tile of its top-left cell (`TEditorScreen.corner_tile`, the pencil's tile only when
 that cell is empty); one undo step (history groups). Saving sizes the `Border` sprite to the map.
 
+## Deleting a map
+
+The maps list's trash button deletes the open map; a map's right-click menu has Delete map in every
+view (`TMapTree.delete_requested`). `TEditorScreen.ask_delete_map` asks first (the open map's unsaved
+changes are saved or dropped before), and `TMapDelete` does it so the project does not break:
+
+- Every text file of the project (`.tscn`, `.tres`, `.pks`, `.json`, `.gd`, `.cfg`, `.godot`; not
+  `.godot/`, `.git/`, the trash nor the loop tool's work folder) is searched for the map's path, its
+  uid and the name scripts give it (`MAP_ROUTE_101`).
+- Cleaned on deleting: other maps' connections to it (`TMapConnections.write`), the network rooms'
+  `shared_maps` lists, its map group and its region.
+- In the way: anything else, as a warp's `target_map`, `dive_map` / `emerge_map`, a script's
+  `warp(MAP_X)` or `setrespawn(MAP_X)`, the intro's `start_map` (in the project's copy of the addon).
+  Then nothing is deleted and the dialog lists each place (what it is, file and line, its text), with
+  a button to open a map that holds one.
+- The map's files go to the project's trash, `.tessera_trash/<date-time>/` (with `.gdignore`, so the
+  game never imports it): the scene, its script file and its wild encounter tables, each only when no
+  other file or map names it. The project's only map is never deleted.
+
+On the template's maps: Route 101, Route 102, Petalburg City and Granite Cave can be deleted; the
+others are needed by warps, scripts or the intro. Tried on a copy of the test game: Route 101 deleted
+(2 connections, 10 shared lists and its region cleaned), then all 15 maps left opened in the game with
+no error. Test: `tests/app/test_map_delete.gd`.
+
 ## Pokémon events
 
 Modules give events a component child (`TAppModule.event_components`, child name to script), add

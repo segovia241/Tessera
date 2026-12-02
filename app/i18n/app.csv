@@ -900,3 +900,49 @@ APP_BATTLE_MUSIC_FROM_TESSERA,Tessera,Tessera
 APP_BATTLE_MUSIC_MISSING,File missing,Falta el archivo
 APP_BATTLE_MUSIC_USED,used by {count} classes,usada por {count} clases
 APP_CLASSES_MUSIC_NOT_OFFERED,{track} (not in Music),{track} (no está en Música)
+APP_EDITOR_MODULE_TOOLS,Tools,Herramientas
+APP_LOOPS_TAB,Music loops,Bucles de música
+APP_LOOPS_TITLE,Music loops,Bucles de música
+APP_LOOPS_HINT,"Put the audio files to prepare in the project's {folder} folder. The music made goes to {out}, where maps and battles can use it.","Pon los audios que quieras preparar en la carpeta {folder} del proyecto. La música creada va a {out}, donde la pueden usar los mapas y los combates."
+APP_LOOPS_EMPTY_TITLE,No audio in the folder,No hay audios en la carpeta
+APP_LOOPS_EMPTY_MESSAGE,"Add an OGG, MP3 or WAV file, or copy it into the folder and refresh.","Añade un archivo OGG, MP3 o WAV, o cópialo a la carpeta y actualiza."
+APP_LOOPS_ADD_FILE,Add file,Añadir archivo
+APP_LOOPS_OPEN_FOLDER,Open folder,Abrir carpeta
+APP_LOOPS_REFRESH,Refresh,Actualizar
+APP_LOOPS_CANNOT_READ,This file cannot be read.,No se puede leer este archivo.
+APP_LOOPS_LENGTH,{seconds} s,{seconds} s
+APP_LOOPS_TAGS,loop in the file: {start} → {end} s,bucle en el archivo: {start} → {end} s
+APP_LOOPS_NO_TAGS,no loop in the file,sin bucle en el archivo
+APP_LOOPS_WAVE_TIP,Left click: loop start. Right click: loop end.,Clic izquierdo: inicio del bucle. Clic derecho: fin del bucle.
+APP_LOOPS_START,Loop start,Inicio del bucle
+APP_LOOPS_END,Loop end,Fin del bucle
+APP_LOOPS_LISTEN_JOIN,Listen to the join,Escuchar el empalme
+APP_LOOPS_LISTEN_JOIN_TIP,Plays the last seconds before the loop's end and goes on from its start.,Toca los últimos segundos antes del fin del bucle y sigue desde su inicio.
+APP_LOOPS_LISTEN_START,Listen from the start,Escuchar desde el principio
+APP_LOOPS_STOP,Stop,Parar
+APP_LOOPS_MAKE,Make music,Crear música
+APP_LOOPS_MAKE_KEEP_TIP,"The loop ends at the file's end: the file is kept as it is, set to loop.","El bucle acaba al final del archivo: se conserva el archivo tal cual, configurado para repetir."
+APP_LOOPS_MAKE_WAV_TIP,The file goes on after the loop: a WAV that ends at the loop's end is written (compressed on import).,El archivo sigue después del bucle: se escribe un WAV que acaba en el fin del bucle (se comprime al importar).
+APP_LOOPS_MADE,Made: {path},Creada: {path}
+APP_LOOPS_ALREADY_MADE,Already made: {path}. Making it again replaces it.,Ya creada: {path}. Crearla de nuevo la reemplaza.
+APP_LOOPS_MAKE_FAILED,The music could not be made.,No se pudo crear la música.
+APP_MAPS_DELETE_MAP,Delete map,Borrar mapa
+APP_MAPS_DELETE_OPEN_MAP,Delete the open map,Borrar el mapa abierto
+APP_MAPS_DELETE_TITLE,Delete {map},Borrar {map}
+APP_MAPS_DELETE_LAST,It is the project's only map: a project needs at least one.,Es el único mapa del proyecto: un proyecto necesita al menos uno.
+APP_MAPS_DELETE_USED,This map cannot be deleted yet: {count} places of the project use it. Change them first so the game does not break.,Este mapa aún no se puede borrar: lo usan {count} sitios del proyecto. Cámbialos antes para que el juego no se rompa.
+APP_MAPS_DELETE_CONFIRM,Nothing in the project needs this map. On deleting:,Nada del proyecto necesita este mapa. Al borrarlo:
+APP_MAPS_DELETE_CLEAN_CONNECTIONS,{count} connections of other maps to it are taken away,se quitan {count} conexiones de otros mapas hacia él
+APP_MAPS_DELETE_CLEAN_SHARED,it leaves {count} lists of maps shared online,sale de {count} listas de mapas compartidos en red
+APP_MAPS_DELETE_CLEAN_GROUP,it leaves its map group,sale de su grupo de mapas
+APP_MAPS_DELETE_CLEAN_REGION,it leaves its region,sale de su región
+APP_MAPS_DELETE_FILES,Its files go to the project's trash (.tessera_trash): {files},Sus archivos van a la papelera del proyecto (.tessera_trash): {files}
+APP_MAPS_DELETE_FAILED,The map could not be deleted.,No se pudo borrar el mapa.
+APP_MAPS_DELETED,{map} deleted.,{map} borrado.
+APP_MAPS_REF_WARP,Warp,Warp
+APP_MAPS_REF_DIVE,Dive or surface map,Mapa de buceo o de salida
+APP_MAPS_REF_START,Start map of a new game,Mapa de inicio de partida nueva
+APP_MAPS_REF_RESPAWN,Respawn point,Punto de reaparición
+APP_MAPS_REF_SCRIPT,Script,Guion
+APP_MAPS_REF_OTHER,Other,Otro
+APP_MAPS_REF_OPEN,Open,Abrir

@@ -41,6 +41,9 @@ const CREDITS_TAB: StringName = &"credits"
 ## The Languages module: the game's languages (`TLanguagesPanel`).
 const MODULE_LANGUAGES: StringName = &"languages"
 const LANGUAGES_TAB: StringName = &"languages"
+## The Tools module: helpers that prepare a project's files (`TMusicLoopsPanel`, the first).
+const MODULE_TOOLS: StringName = &"tools"
+const MUSIC_LOOPS_TAB: StringName = &"music_loops"
 ## Widest a wide tab's content gets.
 const WIDE_MAX_WIDTH: int = 1500
 ## Height the tile palette under the map starts with.
@@ -205,6 +208,7 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 	area_entries[MODULE_REGIONS] = [{"id": REGIONS_TAB, "title": "APP_REGIONS_TAB", "icon": &"pin", "area": MODULE_REGIONS}]
 	area_entries[MODULE_CREDITS] = [{"id": CREDITS_TAB, "title": "APP_CREDITS_TAB", "icon": &"star", "area": MODULE_CREDITS}]
 	area_entries[MODULE_LANGUAGES] = [{"id": LANGUAGES_TAB, "title": "APP_LANGUAGES_TAB", "icon": &"info", "area": MODULE_LANGUAGES}]
+	area_entries[MODULE_TOOLS] = [{"id": MUSIC_LOOPS_TAB, "title": "APP_LOOPS_TAB", "icon": &"reset", "area": MODULE_TOOLS}]
 	if app != null and app.modules != null:
 		for entry: Dictionary in app.modules.editor_tabs(project_path()):
 			var area: StringName = StringName(entry.get("area", MODULE_MAPS))
@@ -219,7 +223,8 @@ func _init(p_app: TesseraApp = null, p_project: Dictionary = {}) -> void:
 		{"id": MODULE_DATA, "icon": &"database", "title": "APP_EDITOR_MODULE_DATA"},
 		{"id": MODULE_REGIONS, "icon": &"pin", "title": "APP_EDITOR_MODULE_REGIONS"},
 		{"id": MODULE_CREDITS, "icon": &"star", "title": "APP_EDITOR_MODULE_CREDITS"},
-		{"id": MODULE_LANGUAGES, "icon": &"info", "title": "APP_EDITOR_MODULE_LANGUAGES"}])
+		{"id": MODULE_LANGUAGES, "icon": &"info", "title": "APP_EDITOR_MODULE_LANGUAGES"},
+		{"id": MODULE_TOOLS, "icon": &"settings", "title": "APP_EDITOR_MODULE_TOOLS"}])
 	if app != null and app.modules != null:
 		rail_entries.append_array(app.modules.editor_areas(project_path()))
 	var names: PackedStringArray = PackedStringArray()
@@ -366,6 +371,8 @@ func _show_area_tab(area: StringName, index: int) -> void:
 		panel = TCreditsPanel.new(project_path())
 	elif StringName(entry.get("id", "")) == LANGUAGES_TAB:
 		panel = TLanguagesPanel.new(project_path())
+	elif StringName(entry.get("id", "")) == MUSIC_LOOPS_TAB:
+		panel = TMusicLoopsPanel.new(project_path())
 	elif entry.has("module") and app != null:
 		var module: TAppModule = app.modules.get_module(StringName(entry["module"]))
 		if module != null:
@@ -567,12 +574,16 @@ func _build_maps_dock() -> Control:
 		_header_button(head, &"folder", "APP_EDITOR_SHOW_MAPS_FOLDER", func() -> void:
 			OS.shell_show_in_file_manager(project_path().path_join(map.res_path.trim_prefix("res://").get_base_dir() if map != null else "maps")))
 	_header_button(head, &"plus", "APP_EDITOR_NEW_MAP", open_new_map_dialog)
+	_header_button(head, &"trash", "APP_MAPS_DELETE_OPEN_MAP", func() -> void:
+		if map != null:
+			ask_delete_map(map.res_path))
 	_header_button(head, &"more", "APP_MAPS_NEW_GROUP", func() -> void:
 		maps_tree.set_view(TMapTree.View.GROUPS)
 		maps_tree.ask_group_name("", PackedStringArray()))
 	box.add_child(head)
 	maps_tree = TMapTree.new()
 	maps_tree.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	maps_tree.delete_requested.connect(func(res_path: String) -> void: ask_delete_map(res_path))
 	maps_tree.map_chosen.connect(func(res_path: String) -> void:
 		if map != null and map.res_path == res_path:
 			return
@@ -650,6 +661,108 @@ func create_map(map_name: String, p_size: Vector2i) -> String:
 	else:
 		go.call()
 	return res_path
+
+
+## Asks before deleting a map (`TMapDelete`): when something in the project needs it (a warp, a
+## script, the intro...) it lists those places and deletes nothing; else it says what will be cleaned
+## (connections, shared maps, groups, regions) and that its files go to the project's trash. The open
+## map's unsaved changes are saved or dropped first.
+func ask_delete_map(res_path: String) -> TDialog:
+	if map != null and map.history.is_dirty():
+		_confirm_unsaved(func() -> void:
+			open_map(map.res_path)
+			ask_delete_map(res_path))
+		return null
+	var dialog: TDialog = TDialog.new()
+	dialog.name = "DeleteMapDialog"
+	dialog.title = tr("APP_MAPS_DELETE_TITLE").format({"map": TMapTree.pretty_name(res_path)})
+	if maps.size() <= 1:
+		dialog.content.add_child(TUi.wrapped_label("APP_MAPS_DELETE_LAST", TTokens.SECONDARY_TEXT))
+		dialog.add_action("UI_CLOSE", TTokens.SECONDARY_BUTTON, true)
+		dialog.open(self)
+		return dialog
+	var found: Array[TMapDelete.Reference] = TMapDelete.references(project_path(), res_path)
+	var blocking: Array[TMapDelete.Reference] = found.filter(func(r: TMapDelete.Reference) -> bool: return r.blocks())
+	if not blocking.is_empty():
+		dialog.content.add_child(TUi.wrapped_label(tr("APP_MAPS_DELETE_USED").format({"count": blocking.size()}), TTokens.SECONDARY_TEXT))
+		dialog.content.add_child(_reference_list(blocking))
+		dialog.add_action("UI_CLOSE", TTokens.SECONDARY_BUTTON, true)
+		dialog.open(self)
+		return dialog
+	var lines: PackedStringArray = PackedStringArray([tr("APP_MAPS_DELETE_CONFIRM")])
+	var counts: Dictionary[StringName, int] = {}
+	for reference: TMapDelete.Reference in found:
+		counts[reference.kind] = counts.get(reference.kind, 0) + 1
+	for pair: Array in [[TMapDelete.KIND_CONNECTION, "APP_MAPS_DELETE_CLEAN_CONNECTIONS"], [TMapDelete.KIND_SHARED, "APP_MAPS_DELETE_CLEAN_SHARED"],
+			[TMapDelete.KIND_GROUP, "APP_MAPS_DELETE_CLEAN_GROUP"], [TMapDelete.KIND_REGION, "APP_MAPS_DELETE_CLEAN_REGION"]]:
+		if counts.has(pair[0]):
+			lines.append("• " + tr(str(pair[1])).format({"count": counts[pair[0]]}))
+	var files: PackedStringArray = TMapDelete.own_files(project_path(), res_path)
+	lines.append(tr("APP_MAPS_DELETE_FILES").format({"files": ", ".join(Array(files).map(func(f: String) -> String: return f.trim_prefix("res://")))}))
+	var message: Label = TUi.wrapped_label("\n".join(lines), TTokens.SECONDARY_TEXT)
+	message.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	dialog.content.add_child(message)
+	dialog.add_action("UI_CANCEL", TTokens.SECONDARY_BUTTON, true)
+	var confirm: Button = dialog.add_action("APP_MAPS_DELETE_MAP", TTokens.DANGER_BUTTON)
+	confirm.name = "ConfirmDelete"
+	confirm.pressed.connect(func() -> void:
+		dialog.close()
+		delete_map(res_path))
+	dialog.open(self)
+	return dialog
+
+
+## Deletes a map (`TMapDelete.delete`) and shows the project again: another map opens when it was the
+## open one, the open one is read again when its connections changed. Returns the result.
+func delete_map(res_path: String) -> TMapDelete.Result:
+	var result: TMapDelete.Result = TMapDelete.delete(project_path(), res_path)
+	if not result.ok:
+		TToast.show_message(self, tr("APP_MAPS_DELETE_FAILED"), TToast.KIND_ERROR)
+		return result
+	maps = TEditorMap.list(project_path())
+	if maps_tree != null:
+		maps_tree.groups().assign(TMapTree.load_groups(project_path()))
+		maps_tree.refresh_regions()
+	if map != null and (map.res_path == res_path or FileAccess.file_exists(TGodotText.project_file(project_path(), map.res_path))):
+		var next: String = map.res_path if map.res_path != res_path else (maps[0] if not maps.is_empty() else "")
+		if not next.is_empty():
+			open_map(next, next == map.res_path)
+	_fill_maps_list()
+	TToast.show_message(self, tr("APP_MAPS_DELETED").format({"map": TMapTree.pretty_name(res_path)}), TToast.KIND_SUCCESS)
+	return result
+
+
+## A list of the places that point at a map: file, line and what it says.
+func _reference_list(references: Array[TMapDelete.Reference]) -> Control:
+	var scroll: ScrollContainer = ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(560, mini(320, 44 * references.size()))
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var rows: VBoxContainer = TUi.vbox(TTokens.SPACE_XS)
+	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for reference: TMapDelete.Reference in references:
+		var head: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
+		var where: Label = TUi.label("%s · %s:%d" % [tr(reference.what()), reference.file.trim_prefix("res://"), reference.line], TTokens.FIELD_LABEL)
+		where.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		where.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		head.add_child(where)
+		if maps.has(reference.file):
+			var go: Button = TUi.button("", TTokens.SECONDARY_BUTTON, &"open_external")
+			go.tooltip_text = "APP_MAPS_REF_OPEN"
+			var target: String = reference.file
+			go.pressed.connect(func() -> void:
+				var dialog: TDialog = rows.find_parent("DeleteMapDialog") as TDialog
+				if dialog != null:
+					dialog.close()
+				ask_open_map(target))
+			head.add_child(go)
+		rows.add_child(head)
+		var said: Label = TUi.label(reference.text, TTokens.CAPTION)
+		said.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		said.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		said.clip_text = true
+		rows.add_child(said)
+	scroll.add_child(rows)
+	return scroll
 
 
 ## Asks the open map's new size.

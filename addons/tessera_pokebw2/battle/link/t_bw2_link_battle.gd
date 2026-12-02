@@ -61,9 +61,6 @@ func run() -> void:
 		map.auto_tick = false
 	var music: AudioStream = load(MUSIC) as AudioStream if ResourceLoader.exists(MUSIC) else null
 	if music != null:
-		var ogg: AudioStreamOggVorbis = music as AudioStreamOggVorbis
-		if ogg != null:
-			ogg.loop = true
 		TMapMusic.play(_tree, music)
 	screen = TGameScreens.open(_tree, TBw2WildBattle.SCREEN_ID, {"environment": ENVIRONMENT, "terrain": "", "period": ""}) as TBw2BattleScreen
 	if screen == null or screen.battle_scene == null:
