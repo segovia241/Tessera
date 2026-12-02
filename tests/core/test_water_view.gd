@@ -25,7 +25,7 @@ func run() -> void:
 		"the mask: drawn, edge, water")
 	check(TDataTiles.label_of(TBehavior.WATER_EDGE) == "WATR\nEDGE" and TDataTiles.behavior_ids().has(TBehavior.SHORE), "both can be painted in the editor's behaviors")
 	var noise: ImageTexture = TWaterView.noise_texture()
-	check(noise.get_size() == Vector2(64, 64) and noise == TWaterView.noise_texture(), "the noise, made once")
+	check(noise.get_size() == Vector2(128, 128) and noise == TWaterView.noise_texture(), "the noise, made once")
 	var holder: Node2D = Node2D.new()
 	root.add_child(holder)
 	var layers: Array[TileMapLayer] = []
@@ -56,3 +56,26 @@ func run() -> void:
 	holder.queue_free()
 	await process_frame
 	check(TWaterView.of("res://maps/test.tscn") == null, "forgotten when its layers go")
+	var hot: TMapGrid = TMapGrid.new(Vector2i(6, 6), 16)
+	hot.fill(Rect2i(0, 2, 6, 4), true, 3, TBehavior.LAVA)
+	hot.set_behavior(Vector2i(3, 4), TBehavior.LAVA_EDGE)
+	hot.set_behavior(Vector2i(0, 0), TBehavior.WATER)
+	check(TBehavior.flags(TBehavior.LAVA) & TBehavior.F_WATER == 0 and not hot.is_water(Vector2i(1, 3)), "lava is not water")
+	check(TWaterView.is_drawn(hot, Vector2i(1, 3), TBehavior.F_LAVA) and not TWaterView.is_drawn(hot, Vector2i(1, 3)) and not TWaterView.is_drawn(hot, Vector2i(0, 0), TBehavior.F_LAVA)
+		and not TWaterView.is_drawn(hot, Vector2i(3, 4)), "each liquid has its own cells")
+	check(TWaterView.is_edge(hot, Vector2i(1, 2), TBehavior.F_LAVA) and TWaterView.is_edge(hot, Vector2i(3, 4), TBehavior.F_LAVA) and not TWaterView.is_edge(hot, Vector2i(1, 4), TBehavior.F_LAVA), "lava's edges")
+	var hot_holder: Node2D = Node2D.new()
+	root.add_child(hot_holder)
+	var ground: TileMapLayer = TileMapLayer.new()
+	ground.name = "Ground"
+	ground.set_cell(Vector2i(1, 3), 0, Vector2i.ZERO)
+	ground.set_cell(Vector2i(0, 0), 0, Vector2i.ZERO)
+	hot_holder.add_child(ground)
+	var hot_layers: Array[TileMapLayer] = [ground]
+	var water_view: TWaterView = TWaterView.attach(hot_layers, hot)
+	var lava_view: TWaterView = ground.get_node_or_null(TWaterView.LAVA_NODE_NAME) as TWaterView
+	check(water_view != null and water_view.liquid == TBehavior.F_WATER and lava_view != null and lava_view.liquid == TBehavior.F_LAVA
+		and lava_view.surface_material.shader == TWaterView.LAVA_SHADER and not lava_view.is_processing(), "a map with both gets a view of each; lava reflects nobody")
+	check(TDataTiles.behavior_ids().has(TBehavior.LAVA) and TDataTiles.label_of(TBehavior.LAVA) == "LAVA", "lava can be painted in the editor's behaviors")
+	hot_holder.queue_free()
+	await process_frame

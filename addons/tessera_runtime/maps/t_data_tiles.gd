@@ -72,6 +72,10 @@ static func label_of(id: int) -> String:
 		return "WATR\nEDGE"
 	if behavior_name == "shore":
 		return "SHOR"
+	if behavior_name == "lava":
+		return "LAVA"
+	if behavior_name == "lava_edge":
+		return "LAVA\nEDGE"
 	if behavior_name == "no_run":
 		return "NO\nRUN"
 	if behavior_name == "ice":
@@ -108,6 +112,8 @@ static func color_of(id: int) -> Color:
 		return Color(0.55, 0.55, 0.6)
 	if behavior_name == "shore":
 		return Color(0.85, 0.75, 0.45)
+	if f & TBehavior.F_LAVA:
+		return Color(0.95, 0.55, 0.1) if f & TBehavior.F_SHORE else Color(0.9, 0.25, 0.05)
 	if f & TBehavior.F_SHORE:
 		return Color(0.35, 0.75, 0.95)
 	if f & TBehavior.F_WATER:

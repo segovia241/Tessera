@@ -32,6 +32,11 @@ const WATER_EDGE: int = 22
 ## Land the water laps at (a beach, a bank): walked as normal ground, its water pixels drawn as an
 ## edge of the water.
 const SHORE: int = 23
+## Lava: drawn as a moving surface in place of its tiles (`TWaterView`). It sets no rule: block it
+## with the collision.
+const LAVA: int = 24
+## Lava drawn as an edge of the lava (rocks or a bank in its tile).
+const LAVA_EDGE: int = 25
 const CUSTOM_START: int = 64
 const MAX_ID: int = 65535
 
@@ -48,6 +53,7 @@ const F_FORCE: int = 512
 const F_COUNTER: int = 1024
 ## The cell is an edge of the water for how the water is drawn.
 const F_SHORE: int = 2048
+const F_LAVA: int = 32768
 const F_DIR_SHIFT: int = 12
 const F_DIR_MASK: int = 7 << 12
 const F_CUSTOM_START: int = 1 << 16
@@ -160,6 +166,8 @@ static func _ensure_builtin() -> void:
 	_put(COUNTER, "counter", F_COUNTER)
 	_put(WATER_EDGE, "water_edge", F_WATER | F_SHORE)
 	_put(SHORE, "shore", F_SHORE)
+	_put(LAVA, "lava", F_LAVA)
+	_put(LAVA_EDGE, "lava_edge", F_LAVA | F_SHORE)
 
 
 static func _put(id: int, name: String, rule_flags: int) -> void:

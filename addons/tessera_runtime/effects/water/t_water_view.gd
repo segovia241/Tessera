@@ -19,8 +19,12 @@ extends Node2D
 const SETTING: String = "tessera/effects/water"
 const SURFACE_SHADER: Shader = preload("res://addons/tessera_runtime/effects/water/water_surface.gdshader")
 const REFLECTION_SHADER: Shader = preload("res://addons/tessera_runtime/effects/water/water_reflection.gdshader")
+const LAVA_SHADER: Shader = preload("res://addons/tessera_runtime/effects/water/lava_surface.gdshader")
 const NODE_NAME: String = "TWaterView"
-const NOISE_SIZE: int = 64
+const LAVA_NODE_NAME: String = "TLavaView"
+const NOISE_SIZE: int = 128
+## The shadow a surfing character casts on the water.
+const SURF_SHADOW_COLOR: Color = Color(0.02, 0.1, 0.35, 0.45)
 ## A layer cut in pieces keeps its layer's name here (`TMapStream.cut`).
 const CUT_META: StringName = &"cut_of"
 ## How many cells under a character its reflection can reach.
@@ -32,6 +36,8 @@ static var _white: ImageTexture = null
 static var _by_path: Dictionary[String, TWaterView] = {}
 
 var grid: TMapGrid
+## What the view draws: `TBehavior.F_WATER` water, `TBehavior.F_LAVA` lava.
+var liquid: int = TBehavior.F_WATER
 ## The map whose characters are reflected (null: light only).
 var map: TesseraMap:
 	set(value):
@@ -45,6 +51,7 @@ var mask: ImageTexture
 ## could not be read, and then no calm patches are drawn.
 var water_color: Color = Color(0, 0, 0, 0)
 var _reflections: Dictionary[TesseraActor, Sprite2D] = {}
+var _surf_shadows: Dictionary[TesseraActor, Sprite2D] = {}
 var _holder: Node2D
 var _origin: Vector2 = Vector2.INF
 
@@ -53,37 +60,44 @@ static func project_enabled() -> bool:
 	return bool(ProjectSettings.get_setting(SETTING, true))
 
 
-## Gives the water of `grid` its look on `layers` (a map's drawn layers, in drawing order): the view
-## becomes a child of the last piece of the lowest layer with a tile on water. `p_map` gives the
-## characters to reflect. Returns the view, null when there is no water, it is turned off or the
-## layers already have one.
+## Gives the water and the lava of `grid` their surfaces on `layers` (a map's drawn layers, in
+## drawing order): each view becomes a child of the last piece of the lowest layer with a tile on its
+## liquid. `p_map` gives the characters to reflect on the water. Returns the water's view, null when
+## there is no water, it is turned off or the layers already have one.
 static func attach(layers: Array[TileMapLayer], p_grid: TMapGrid, p_map: TesseraMap = null, path: String = "") -> TWaterView:
 	if p_grid == null or not project_enabled():
 		return null
-	var first: Vector2i = first_water_cell(p_grid)
-	if not is_drawn(p_grid, first):
+	_attach_liquid(layers, p_grid, null, "", TBehavior.F_LAVA)
+	return _attach_liquid(layers, p_grid, p_map, path, TBehavior.F_WATER)
+
+
+static func _attach_liquid(layers: Array[TileMapLayer], p_grid: TMapGrid, p_map: TesseraMap, path: String, p_liquid: int) -> TWaterView:
+	var first: Vector2i = first_water_cell(p_grid, p_liquid)
+	if not is_drawn(p_grid, first, p_liquid):
 		return null
+	var node_name: String = NODE_NAME if p_liquid == TBehavior.F_WATER else LAVA_NODE_NAME
 	var target: TileMapLayer = null
 	var base: String = ""
 	for layer: TileMapLayer in layers:
 		if layer.z_index > 0 or layer.is_in_group(TesseraMap.DATA_GROUP) or layer.name == TesseraMap.COLLISION_LAYER_NAME or layer.name == TesseraMap.BEHAVIOR_LAYER_NAME:
 			continue
 		var layer_base: String = str(layer.get_meta(CUT_META, layer.name))
-		if base.is_empty() and _has_water_tile(layer, p_grid):
+		if base.is_empty() and _has_water_tile(layer, p_grid, p_liquid):
 			base = layer_base
 		if not base.is_empty() and layer_base == base:
 			target = layer
 	if target == null:
 		return null
 	for layer: TileMapLayer in layers:
-		if layer.has_node(NODE_NAME):
+		if layer.has_node(node_name):
 			return null
 	var view: TWaterView = TWaterView.new()
-	view.name = NODE_NAME
+	view.name = node_name
 	view.grid = p_grid
+	view.liquid = p_liquid
 	for layer: TileMapLayer in layers:
 		if str(layer.get_meta(CUT_META, layer.name)) == base and view.water_color.a == 0.0:
-			view.water_color = tile_color(layer, p_grid)
+			view.water_color = tile_color(layer, p_grid, p_liquid)
 	view.map = p_map
 	view._build()
 	target.add_child(view, false, Node.INTERNAL_MODE_BACK)
@@ -102,29 +116,29 @@ static func of(path: String) -> TWaterView:
 
 
 ## The first cell of a grid the water is drawn on, (-1, -1) when it has none (check with `is_drawn`).
-static func first_water_cell(p_grid: TMapGrid) -> Vector2i:
+static func first_water_cell(p_grid: TMapGrid, p_liquid: int = TBehavior.F_WATER) -> Vector2i:
 	var rect: Rect2i = p_grid.rect
 	for y: int in range(rect.position.y, rect.end.y):
 		for x: int in range(rect.position.x, rect.end.x):
-			if is_drawn(p_grid, Vector2i(x, y)):
+			if is_drawn(p_grid, Vector2i(x, y), p_liquid):
 				return Vector2i(x, y)
 	return Vector2i(-1, -1)
 
 
-static func _has_water_tile(layer: TileMapLayer, p_grid: TMapGrid) -> bool:
+static func _has_water_tile(layer: TileMapLayer, p_grid: TMapGrid, p_liquid: int = TBehavior.F_WATER) -> bool:
 	for cell: Vector2i in layer.get_used_cells():
-		if is_drawn(p_grid, cell):
+		if is_drawn(p_grid, cell, p_liquid):
 			return true
 	return false
 
 
 ## The most used colour of the tile `layer` has on an open water cell (water on its four sides),
 ## clear when the layer has none or its picture cannot be read.
-static func tile_color(layer: TileMapLayer, p_grid: TMapGrid) -> Color:
+static func tile_color(layer: TileMapLayer, p_grid: TMapGrid, p_liquid: int = TBehavior.F_WATER) -> Color:
 	if layer.tile_set == null:
 		return Color(0, 0, 0, 0)
 	for cell: Vector2i in layer.get_used_cells():
-		if not p_grid.is_water(cell) or is_edge(p_grid, cell):
+		if (p_grid.behavior_flags_at(cell) & p_liquid) == 0 or is_edge(p_grid, cell, p_liquid):
 			continue
 		var source: TileSetAtlasSource = layer.tile_set.get_source(layer.get_cell_source_id(cell)) as TileSetAtlasSource
 		if source == null or source.texture == null:
@@ -147,69 +161,84 @@ static func tile_color(layer: TileMapLayer, p_grid: TMapGrid) -> Color:
 	return Color(0, 0, 0, 0)
 
 
-## Whether the water is drawn on a cell: water, or land the water laps at (`TBehavior.SHORE`).
-static func is_drawn(p_grid: TMapGrid, cell: Vector2i) -> bool:
-	return (p_grid.behavior_flags_at(cell) & (TBehavior.F_WATER | TBehavior.F_SHORE)) != 0
-
-
-## Whether a cell is an edge of the water: marked so (`TBehavior.WATER_EDGE`, `SHORE`), or water with
-## a cell that is not water on any of its eight sides (past the map's end counts as water).
-static func is_edge(p_grid: TMapGrid, cell: Vector2i) -> bool:
-	if p_grid.behavior_flags_at(cell) & TBehavior.F_SHORE:
+## Whether a liquid (`TBehavior.F_WATER`, `F_LAVA`) is drawn on a cell: the liquid itself or, for
+## water, land the water laps at (`TBehavior.SHORE`).
+static func is_drawn(p_grid: TMapGrid, cell: Vector2i, p_liquid: int = TBehavior.F_WATER) -> bool:
+	var flags: int = p_grid.behavior_flags_at(cell)
+	if flags & p_liquid:
 		return true
-	if not p_grid.is_water(cell):
+	return p_liquid == TBehavior.F_WATER and (flags & TBehavior.F_SHORE) != 0 and (flags & TBehavior.F_LAVA) == 0
+
+
+## Whether a cell is an edge of the liquid: marked so (`TBehavior.WATER_EDGE`, `SHORE`, `LAVA_EDGE`),
+## or the liquid with a cell that is not it on any of its eight sides (past the map's end counts as
+## the liquid).
+static func is_edge(p_grid: TMapGrid, cell: Vector2i, p_liquid: int = TBehavior.F_WATER) -> bool:
+	if not is_drawn(p_grid, cell, p_liquid):
 		return false
+	var flags: int = p_grid.behavior_flags_at(cell)
+	if flags & TBehavior.F_SHORE:
+		return true
 	for dy: int in range(-1, 2):
 		for dx: int in range(-1, 2):
 			var other: Vector2i = cell + Vector2i(dx, dy)
-			if p_grid.is_inside(other) and not p_grid.is_water(other):
+			if p_grid.is_inside(other) and (p_grid.behavior_flags_at(other) & p_liquid) == 0:
 				return true
 	return false
 
 
-## The mask of a grid's water, one pixel per cell: red where the water is drawn, green where the cell
-## is an edge of it, blue where it is water (what reflects).
-static func mask_image(p_grid: TMapGrid) -> Image:
+## The mask of a grid's liquid, one pixel per cell: red where it is drawn, green where the cell is an
+## edge of it, blue where it is the liquid itself (on water, what reflects).
+static func mask_image(p_grid: TMapGrid, p_liquid: int = TBehavior.F_WATER) -> Image:
 	var rect: Rect2i = p_grid.rect
 	var image: Image = Image.create_empty(maxi(1, rect.size.x), maxi(1, rect.size.y), false, Image.FORMAT_RGB8)
 	for y: int in rect.size.y:
 		for x: int in rect.size.x:
 			var cell: Vector2i = rect.position + Vector2i(x, y)
-			if is_drawn(p_grid, cell):
-				image.set_pixel(x, y, Color(1.0, 1.0 if is_edge(p_grid, cell) else 0.0, 1.0 if p_grid.is_water(cell) else 0.0))
+			if is_drawn(p_grid, cell, p_liquid):
+				image.set_pixel(x, y, Color(1.0, 1.0 if is_edge(p_grid, cell, p_liquid) else 0.0, 1.0 if p_grid.behavior_flags_at(cell) & p_liquid else 0.0))
 	return image
 
 
-## Tileable noise for the light: red a fine one, green a coarse one. Made once.
+## Tileable noise for the surfaces, made once: in red and in green two fields of soft shapes, each
+## the sum of three sizes of value noise (red finer than green), so no grid shows.
 static func noise_texture() -> ImageTexture:
 	if _noise != null:
 		return _noise
 	var image: Image = Image.create_empty(NOISE_SIZE, NOISE_SIZE, false, Image.FORMAT_RGB8)
 	var random: RandomNumberGenerator = RandomNumberGenerator.new()
 	random.seed = 1996
-	var lattices: Array[PackedFloat32Array] = []
-	var counts: PackedInt32Array = PackedInt32Array([8, 4])
-	for count: int in counts:
-		var values: PackedFloat32Array = PackedFloat32Array()
-		for i: int in count * count:
-			values.append(random.randf())
-		lattices.append(values)
+	var counts: Array[PackedInt32Array] = [PackedInt32Array([8, 16, 32]), PackedInt32Array([4, 8, 16])]
+	var weights: PackedFloat32Array = PackedFloat32Array([0.74, 0.19, 0.07])
+	var lattices: Array[Array] = []
+	for channel: PackedInt32Array in counts:
+		var octaves: Array[PackedFloat32Array] = []
+		for count: int in channel:
+			var values: PackedFloat32Array = PackedFloat32Array()
+			for i: int in count * count:
+				values.append(random.randf())
+			octaves.append(values)
+		lattices.append(octaves)
 	for y: int in NOISE_SIZE:
 		for x: int in NOISE_SIZE:
 			var channels: PackedFloat32Array = PackedFloat32Array()
-			for i: int in counts.size():
-				var count: int = counts[i]
-				var fx: float = float(x) * count / NOISE_SIZE
-				var fy: float = float(y) * count / NOISE_SIZE
-				var x0: int = int(fx) % count
-				var y0: int = int(fy) % count
-				var x1: int = (x0 + 1) % count
-				var y1: int = (y0 + 1) % count
-				var tx: float = smoothstep(0.0, 1.0, fx - floorf(fx))
-				var ty: float = smoothstep(0.0, 1.0, fy - floorf(fy))
-				var top: float = lerpf(lattices[i][y0 * count + x0], lattices[i][y0 * count + x1], tx)
-				var bottom: float = lerpf(lattices[i][y1 * count + x0], lattices[i][y1 * count + x1], tx)
-				channels.append(lerpf(top, bottom, ty))
+			for c: int in counts.size():
+				var total: float = 0.0
+				for o: int in counts[c].size():
+					var count: int = counts[c][o]
+					var values: PackedFloat32Array = lattices[c][o]
+					var fx: float = float(x) * count / NOISE_SIZE
+					var fy: float = float(y) * count / NOISE_SIZE
+					var x0: int = int(fx) % count
+					var y0: int = int(fy) % count
+					var x1: int = (x0 + 1) % count
+					var y1: int = (y0 + 1) % count
+					var tx: float = smoothstep(0.0, 1.0, fx - floorf(fx))
+					var ty: float = smoothstep(0.0, 1.0, fy - floorf(fy))
+					var top: float = lerpf(values[y0 * count + x0], values[y0 * count + x1], tx)
+					var bottom: float = lerpf(values[y1 * count + x0], values[y1 * count + x1], tx)
+					total += lerpf(top, bottom, ty) * weights[o]
+				channels.append(total)
 			image.set_pixel(x, y, Color(channels[0], channels[1], 0.0))
 	_noise = ImageTexture.create_from_image(image)
 	return _noise
@@ -218,21 +247,18 @@ static func noise_texture() -> ImageTexture:
 func _build() -> void:
 	var rect: Rect2i = grid.rect
 	var tile: int = grid.tile_size
-	mask = ImageTexture.create_from_image(mask_image(grid))
+	mask = ImageTexture.create_from_image(mask_image(grid, liquid))
 	if _white == null:
 		var pixel: Image = Image.create_empty(1, 1, false, Image.FORMAT_RGBA8)
 		pixel.fill(Color.WHITE)
 		_white = ImageTexture.create_from_image(pixel)
-	_holder = Node2D.new()
-	_holder.name = "Reflections"
-	add_child(_holder)
 	surface_material = ShaderMaterial.new()
-	surface_material.shader = SURFACE_SHADER
+	surface_material.shader = SURFACE_SHADER if liquid == TBehavior.F_WATER else LAVA_SHADER
 	surface_material.set_shader_parameter(&"mask", mask)
 	surface_material.set_shader_parameter(&"noise", noise_texture())
 	surface_material.set_shader_parameter(&"cells", Vector2(rect.size))
 	surface_material.set_shader_parameter(&"tile", float(tile))
-	surface_material.set_shader_parameter(&"water_color", water_color)
+	surface_material.set_shader_parameter(&"water_color" if liquid == TBehavior.F_WATER else &"liquid_color", water_color)
 	var copy: BackBufferCopy = BackBufferCopy.new()
 	copy.name = "Drawn"
 	copy.copy_mode = BackBufferCopy.COPY_MODE_RECT
@@ -246,6 +272,9 @@ func _build() -> void:
 	surface.scale = Vector2(rect.size * tile)
 	surface.material = surface_material
 	add_child(surface)
+	_holder = Node2D.new()
+	_holder.name = "Reflections"
+	add_child(_holder)
 	reflection_material = ShaderMaterial.new()
 	reflection_material.shader = REFLECTION_SHADER
 	reflection_material.set_shader_parameter(&"mask", mask)
@@ -269,6 +298,9 @@ func _process(_delta: float) -> void:
 		for node: TesseraActor in _reflections.keys():
 			_reflections[node].queue_free()
 		_reflections.clear()
+		for node: TesseraActor in _surf_shadows.keys():
+			_surf_shadows[node].queue_free()
+		_surf_shadows.clear()
 		set_process(false)
 		return
 	var origin: Vector2 = to_global(Vector2(grid.rect.position * grid.tile_size))
@@ -283,6 +315,10 @@ func _process(_delta: float) -> void:
 		if not seen.has(node):
 			_reflections[node].queue_free()
 			_reflections.erase(node)
+	for node: TesseraActor in _surf_shadows.keys():
+		if not seen.has(node):
+			_surf_shadows[node].queue_free()
+			_surf_shadows.erase(node)
 
 
 ## Whether a character standing at `cell` has water right under it to be reflected on.
@@ -299,8 +335,35 @@ func reflection_of(node: TesseraActor) -> Sprite2D:
 	return mirror if mirror != null and mirror.visible else null
 
 
+## The shadow drawn on the water under a surfing character, null when it has none now.
+func surf_shadow_of(node: TesseraActor) -> Sprite2D:
+	var shadow: Sprite2D = _surf_shadows.get(node)
+	return shadow if shadow != null and shadow.visible else null
+
+
+## A character on the water (surfing) casts a shadow on it, under what it rides.
+func _shade(node: TesseraActor, body: Sprite2D) -> void:
+	var wanted: bool = body != null and body.texture != null and node.is_visible_in_tree() and node.actor != null and (node.actor.swimming or node.is_riding())
+	var shadow: Sprite2D = _surf_shadows.get(node)
+	if not wanted:
+		if shadow != null:
+			shadow.visible = false
+		return
+	if shadow == null:
+		shadow = Sprite2D.new()
+		shadow.modulate = SURF_SHADOW_COLOR
+		_holder.add_child(shadow)
+		_surf_shadows[node] = shadow
+	var width: int = int(float(body.texture.get_width()) / float(maxi(1, body.hframes)) * 2.4)
+	shadow.texture = TesseraActor.shadow_texture(width)
+	shadow.self_modulate = Color(1, 1, 1, 1.0 / maxf(0.01, TesseraActor.SHADOW_ALPHA))
+	shadow.visible = true
+	shadow.global_position = node.global_position + Vector2(0, -3)
+
+
 func _reflect(node: TesseraActor) -> void:
 	var body: Sprite2D = node.body_sprite()
+	_shade(node, body)
 	var cell: Vector2i = grid.pixel_to_cell(Vector2i(map.to_local(node.global_position)) - Vector2i(0, 1))
 	var wanted: bool = body != null and body.texture != null and node.is_visible_in_tree() and body.visible \
 		and node.actor != null and not node.actor.swimming and not node.is_riding() and (reflects_at(cell) or reflects_at(cell - Vector2i(0, 1)))
