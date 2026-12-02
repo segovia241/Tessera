@@ -39,10 +39,15 @@ uniform float foam_width : hint_range(0.5, 4.0) = 1.3;
 uniform float shore_foam : hint_range(0.0, 1.0) = 0.6;
 uniform float sparkle_strength : hint_range(0.0, 1.0) = 0.35;
 
+// Where the map's pixel (0, 0) is drawn and how many screen pixels a map pixel takes: the game
+// leaves them at 0 and 1; the app's map editor sets its view's offset and zoom.
+uniform vec2 world_origin = vec2(0.0, 0.0);
+uniform float world_scale = 1.0;
+
 varying vec2 world;
 
 void vertex() {
-	world = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
+	world = ((MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy - world_origin) / world_scale;
 }
 
 vec3 kind(vec2 cell) {

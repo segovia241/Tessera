@@ -19,6 +19,9 @@ class Source:
 	## Animated tiles (Godot's tile animation): atlas cell -> {durations (seconds per frame),
 	## separation (cells between frames), columns (0: one row), speed}.
 	var animations: Dictionary[Vector2i, Dictionary] = {}
+	## The behavior a tile gives the cell it is on (its custom data `behavior`, as the tile set
+	## writes it: a name such as "water", or an id), by atlas cell; tiles without one are not here.
+	var behaviors: Dictionary[Vector2i, String] = {}
 
 	## Where the tile at `atlas` is in the texture.
 	func region(atlas: Vector2i) -> Rect2:
@@ -69,6 +72,7 @@ var sources: Dictionary[int, Source] = {}
 static var _cache: Dictionary[String, TEditorTileSet] = {}
 static var _tile_line: RegEx = null
 static var _animation_line: RegEx = null
+static var _custom_line: RegEx = null
 
 
 ## The data layers' tile set (`TDataTiles`, made in code, as the game makes it): source 0 the
@@ -112,10 +116,14 @@ static func load_from(project_dir: String, res_path: String) -> TEditorTileSet:
 	var resource: TGodotText.Section = text.resource()
 	if resource != null:
 		tile_set.tile_size = TGodotText.vector2i(resource.property("tile_size", "Vector2i(16, 16)"), Vector2i(16, 16))
+		var behavior_data: int = -1
+		for key: String in resource.properties:
+			if key.begins_with("custom_data_layer_") and key.ends_with("/name") and resource.properties[key].strip_edges().trim_prefix("\"").trim_suffix("\"") == TesseraMap.DATA_BEHAVIOR:
+				behavior_data = key.trim_prefix("custom_data_layer_").get_slice("/", 0).to_int()
 		for key: String in resource.properties:
 			if key.begins_with("sources/"):
 				var source_section: TGodotText.Section = text.sub_resource(TGodotText.reference_id(resource.properties[key]))
-				var source: Source = _read_source(project_dir, text, source_section, tile_set.tile_size)
+				var source: Source = _read_source(project_dir, text, source_section, tile_set.tile_size, behavior_data)
 				if source != null:
 					tile_set.sources[key.get_slice("/", 1).to_int()] = source
 	_cache[file] = tile_set
@@ -126,7 +134,7 @@ static func forget() -> void:
 	_cache.clear()
 
 
-static func _read_source(project_dir: String, text: TGodotText, section: TGodotText.Section, p_tile_size: Vector2i) -> Source:
+static func _read_source(project_dir: String, text: TGodotText, section: TGodotText.Section, p_tile_size: Vector2i, behavior_data: int = -1) -> Source:
 	if section == null or section.attribute("type") != "TileSetAtlasSource":
 		return null
 	var source: Source = Source.new()
@@ -142,10 +150,17 @@ static func _read_source(project_dir: String, text: TGodotText, section: TGodotT
 	if _tile_line == null:
 		_tile_line = RegEx.create_from_string("^(\\d+):(\\d+)/0$")
 		_animation_line = RegEx.create_from_string("^(\\d+):(\\d+)/animation_(frame_(\\d+)/duration|separation|columns|speed)$")
+		_custom_line = RegEx.create_from_string("^(\\d+):(\\d+)/0/custom_data_(\\d+)$")
 	for key: String in section.properties:
 		var found: RegExMatch = _tile_line.search(key)
 		if found != null:
 			source.tiles.append(Vector2i(found.get_string(1).to_int(), found.get_string(2).to_int()))
+			continue
+		var custom: RegExMatch = _custom_line.search(key)
+		if custom != null:
+			if behavior_data >= 0 and custom.get_string(3).to_int() == behavior_data:
+				var cell_of: Vector2i = Vector2i(custom.get_string(1).to_int(), custom.get_string(2).to_int())
+				source.behaviors[cell_of] = section.properties[key].strip_edges().trim_prefix("\"").trim_suffix("\"")
 			continue
 		var animated: RegExMatch = _animation_line.search(key)
 		if animated == null:

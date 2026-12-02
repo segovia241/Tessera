@@ -48,9 +48,21 @@ is drawn with its tiles as before.
   while surfing. A character at a map's edge is not reflected on the next map's water.
 
 Not B2W2's own water (3D, with its own textures): the maps here are Emerald's tiles, and this is
-the nearest look on them. The app's map editor does not show it. Cost on a phone not measured.
+the nearest look on them. Cost on a phone not measured.
 
-Test: `tests/core/test_water_view.gd`. Pictures: TesseraTestKit `maps/water/shots.gd`.
+**In the app's map editor** the water and the lava are drawn the same way (`TMapLiquidView`,
+`app/map_editor/`): the cells are read as the game reads them (`TMapLiquidView.grid_of`: the tiles'
+`behavior` custom data, then the Behavior layer), the same mask and the same shaders cover the map
+right after the layer with the liquid's tiles, and `TMapView` draws the layers above, the events and
+the cursor after it (`TMapView.Pass`). The shaders' `world_origin` and `world_scale` (0 and 1 in the
+game) are the view's offset and zoom, so a map pixel is the shader's pixel at any zoom. It is built
+again when the map is opened or painted (a behavior painted in the Collision tab shows at once) and
+when a layer is shown or hidden; a liquid whose layer is hidden is not drawn. The toolbar's water
+button ("Water and lava as in the game", `TEditorScreen.liquids_toggle`) turns it off: the tiles as
+they are. No reflections or surfing shadow in the editor (no characters move there).
+
+Tests: `tests/core/test_water_view.gd`, `tests/app/test_editor_liquids.gd` (the editor's). Pictures: TesseraTestKit
+`maps/water/shots.gd`.
 
 ## Changing it
 

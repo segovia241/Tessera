@@ -29,10 +29,15 @@ uniform float glow_strength : hint_range(0.0, 1.0) = 0.8;
 // How many shades the lava goes through from crust to glow (more is smoother).
 uniform float steps : hint_range(4.0, 32.0) = 14.0;
 
+// Where the map's pixel (0, 0) is drawn and how many screen pixels a map pixel takes: the game
+// leaves them at 0 and 1; the app's map editor sets its view's offset and zoom.
+uniform vec2 world_origin = vec2(0.0, 0.0);
+uniform float world_scale = 1.0;
+
 varying vec2 world;
 
 void vertex() {
-	world = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
+	world = ((MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy - world_origin) / world_scale;
 }
 
 vec3 kind(vec2 cell) {

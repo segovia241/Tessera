@@ -202,7 +202,17 @@ measured again on the emulator). Continue puts the player on the saved map and c
   `resolved_light()` (`light`, or by `kind` when `AUTO`) gives the hour's tint and clouds outdoors,
   neither indoors, and `underground_tint` with a stronger vignette for a cave. The app's map
   properties panel shows both (`APP_MAP_SCREEN_EFFECTS`, `APP_MAP_LIGHT`).
-  Tests: `tests/ui/test_screen_effects.gd`.
+  The shader's `area` (the whole screen's UV in the game) is the part the map fills, for the
+  vignette and the sun's rays.
+  The app's map editor shows them too (`TMapScreenColours`, `app/map_editor/`; toolbar's sun button,
+  "Colours as in the game", off by default, and an hour picker: dawn 6, day 12, dusk 18, night 22,
+  the debug entry's hours): the same shader with the values of the project's own
+  `screen_effects.tscn` (the app's when it cannot be loaded) and the light of the map's properties,
+  over the map and its events and under the grid and the cursor (`TMapView`'s last `Pass`). The
+  clouds are placed in map pixels at the view's offset and zoom and the bloom's radius grows with the
+  zoom, so they look as in the game at any zoom. Not drawn there: the weather's mood, the lamps
+  (`TesseraLight`) and lit windows (nodes the editor does not run).
+  Tests: `tests/ui/test_screen_effects.gd`, `tests/app/test_editor_colours.gd` (the editor's).
 - `TSettings` (static): `define(key, default, apply)`, `value(key)`, `set_value(key, value)`,
   `reset(key)`, `reset_all()`, `keys()`, `events().changed(key, value)`, file `user_path`
   (`user://tessera_settings.cfg`). Built in: `AUDIO_MASTER`, `AUDIO_MUSIC`, `AUDIO_SFX`,

@@ -12,7 +12,9 @@ modules add panels through `TAppModule.editor_tabs` / `create_editor_panel`.
 | `t_editor_tileset.gd` (`TEditorTileSet`) | Also `data()`: the data layers' tile set made in code by `TDataTiles` (collision: elevation columns, walkable / blocked rows; a tile per registered behavior, module ones included), as the game and the Godot overlay draw it |
 | `t_editor_tileset.gd` (cont.) | A project `TileSet`: tile size, atlas sources with their texture (loaded from the project's image), region size, margins, separation and the cells that hold tiles. Cached per file |
 | `t_editor_map.gd` (`TEditorMap`) | A project's maps (`list`: scenes whose root runs `tessera_map.gd`, outside `addons/`) and one map's tile layers in order (cells, tile set, z index, visibility; `Collision` / `Behavior` / group `tessera_data` are data layers) |
-| `t_map_view.gd` (`TMapView`) | The canvas: draws the visible tile layers (only cells in view), grid, map outline and the cursor (the pencil's stamp half see-through, the block being picked); the tools (pencil, bucket, eyedropper) on `active_layer` |
+| `t_map_view.gd` (`TMapView`) | The canvas: draws the visible tile layers (only cells in view), grid, map outline and the cursor (the pencil's stamp half see-through, the block being picked); the tools (pencil, bucket, eyedropper) on `active_layer`. With water or lava, the layers above it and the events go to a `Pass` drawn after the liquid; with the game's colours on, the grid, outline and cursor go to a last `Pass` over them |
+| `t_map_screen_colours.gd` (`TMapScreenColours`) | The game's screen effects over the map at an hour picked in the toolbar, with the map's light (GAME_SHELL.md, "Screen effects"); off by default |
+| `t_map_liquid_view.gd` (`TMapLiquidView`) | The map's water and lava as the game draws them, over the layer with their tiles (WATER.md, "In the app's map editor"); the toolbar's water button turns it off |
 | `t_tile_stamp.gd` (`TTileStamp`) | What is painted: a block of tiles from the palette (`from_atlas`) or the map (`from_layer`); an empty cell erases; `tile_for` lays it in a pattern (bucket) |
 | `t_tile_palette.gd` (`TTilePalette`) | One atlas source at 2x: click a tile, drag a block; `mark` shows a stamp picked on the map |
 | `t_map_history.gd` (`TMapHistory`) | Undo / redo: one edit per action (a pencil stroke, a fill) with each cell's tile before and after; dirty state since the last save; the layers a save rewrites |
@@ -194,7 +196,7 @@ three lines said during the battle are kept for the battle to show.
 
 The Maps module is laid out in cards (`_card`, the theme's `CardFlush`): the map list on the left
 (its title with the maps' folder, New map and New group), the toolbar (on its right the map's tile
-size, the grid and the player view as toggles), the map, the Tileset card under it (its title, the
+size, the grid, the player view, the water and lava as in the game and the game's colours as toggles, the last with an hour picker), the map, the Tileset card under it (its title, the
 layer it is for, the sheet, the palette's zoom, `TTilePalette.zoom` stepping through `ZOOMS`, and
 "Animated tile"; a footer with the sheet's image, its tiles, the tile size, the zoom and the
 pencil's tile with its picture) and the side panel. The Layers card (the Tiles tab) has Add,

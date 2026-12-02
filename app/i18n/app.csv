@@ -559,6 +559,13 @@ APP_BW2_EVENT_TEAM,Team,Equipo
 APP_BW2_EVENT_TEAM_ADD,Add a Pokémon,Añadir Pokémon
 APP_EDITOR_MORE,More tools,Más herramientas
 APP_EDITOR_PLAYER_VIEW,Player view,Vista del jugador
+APP_EDITOR_LIQUIDS,"Water and lava as in the game","Agua y lava como en el juego"
+APP_EDITOR_COLOURS,"Colours as in the game","Colores como en el juego"
+APP_EDITOR_COLOURS_HOUR,"The hour the game's colours show","La hora de los colores del juego"
+APP_EDITOR_HOUR_DAWN,Dawn,Amanecer
+APP_EDITOR_HOUR_DAY,Day,Día
+APP_EDITOR_HOUR_DUSK,Dusk,Atardecer
+APP_EDITOR_HOUR_NIGHT,Night,Noche
 APP_EDITOR_RULER,Ruler (drag to measure),Regla (arrastra para medir)
 APP_EDITOR_HISTORY,History,Historial
 APP_HISTORY_OPENED,Map opened,Mapa abierto

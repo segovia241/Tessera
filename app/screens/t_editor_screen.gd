@@ -121,6 +121,11 @@ var _status_cell: Label = null
 var _status_tile: Label = null
 var grid_toggle: TIconButton = null
 var player_view_toggle: TIconButton = null
+## Shows the water and lava as the game draws them (`TMapView.show_liquids`).
+var liquids_toggle: TIconButton = null
+## Shows the game's colours over the map (`TMapView.show_colours`), at the hour of `colours_hour`.
+var colours_toggle: TIconButton = null
+var colours_hour: OptionButton = null
 var _tile_size_label: Label = null
 var _palette_zoom_label: Label = null
 var _palette_footer: Label = null
@@ -891,6 +896,21 @@ func _build_toolbar() -> Control:
 		set_player_view(not map_view.show_player_view)
 		_update_buttons())
 	player_view_toggle.toggle_mode = true
+	liquids_toggle = _bar_button(row, &"water", "APP_EDITOR_LIQUIDS", func() -> void:
+		set_liquids_shown(not map_view.show_liquids)
+		_update_buttons())
+	liquids_toggle.toggle_mode = true
+	colours_toggle = _bar_button(row, &"sun", "APP_EDITOR_COLOURS", func() -> void:
+		set_colours_shown(not map_view.show_colours)
+		_update_buttons())
+	colours_toggle.toggle_mode = true
+	colours_hour = OptionButton.new()
+	colours_hour.tooltip_text = "APP_EDITOR_COLOURS_HOUR"
+	for key: String in ["APP_EDITOR_HOUR_DAWN", "APP_EDITOR_HOUR_DAY", "APP_EDITOR_HOUR_DUSK", "APP_EDITOR_HOUR_NIGHT"]:
+		colours_hour.add_item(key)
+	colours_hour.select(TMapScreenColours.HOURS.find(map_view.colours_hour))
+	colours_hour.item_selected.connect(func(index: int) -> void: map_view.set_colours_hour(TMapScreenColours.HOURS[index]))
+	row.add_child(colours_hour)
 	_update_buttons()
 	return panel
 
@@ -978,6 +998,9 @@ func _update_buttons() -> void:
 	if grid_toggle != null:
 		grid_toggle.set_pressed_no_signal(map_view.show_grid)
 		player_view_toggle.set_pressed_no_signal(map_view.show_player_view)
+		liquids_toggle.set_pressed_no_signal(map_view.show_liquids)
+		colours_toggle.set_pressed_no_signal(map_view.show_colours)
+		colours_hour.visible = map_view.show_colours
 	if _tile_size_label != null:
 		var tile: Vector2i = map.tile_size() if map != null else Vector2i.ZERO
 		_tile_size_label.text = tr("APP_EDITOR_TILE_SIZE").format({"w": tile.x, "h": tile.y}) if map != null else ""
@@ -2087,6 +2110,16 @@ func _on_more_chosen(id: int) -> void:
 func set_player_view(on: bool) -> void:
 	map_view.show_player_view = on
 	map_view.queue_redraw()
+
+
+## Shows the map's water and lava as in the game (shaders) or as their tiles.
+func set_liquids_shown(on: bool) -> void:
+	map_view.set_liquids_shown(on)
+
+
+## Shows the game's colours over the map (the screen effects at the chosen hour) or the tiles' own.
+func set_colours_shown(on: bool) -> void:
+	map_view.set_colours_shown(on)
 
 
 func set_ruler(on: bool) -> void:

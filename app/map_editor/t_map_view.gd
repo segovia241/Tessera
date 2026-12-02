@@ -27,6 +27,20 @@ signal neighbour_opened(res_path: String)
 
 enum Tool { PENCIL, BUCKET, EYEDROPPER, SELECT }
 
+## A part of the map drawn by its own canvas item, after a liquid or the game's colours: the tile
+## layers of the drawing order from `from` to `to`, then, with `map_overlay`, the connected maps and
+## the events, and with `top` the grid, the map's outline and the cursor.
+class Pass:
+	extends Node2D
+	var view: TMapView = null
+	var from: int = 0
+	var to: int = -1
+	var map_overlay: bool = false
+	var top: bool = false
+
+	func _draw() -> void:
+		view._draw_pass(self)
+
 const ZOOMS: Array[float] = [0.25, 0.5, 1.0, 2.0, 3.0, 4.0, 6.0, 8.0]
 const SCROLL_STEP: float = 48.0
 const FIT_MARGIN: float = 24.0
@@ -68,6 +82,21 @@ var neighbours: Array[Dictionary] = []
 var border_texture: Texture2D = null
 var border_margin: int = 0
 
+## Shows the map's water and lava as the game draws them (`TMapLiquidView`); off, as their tiles.
+var show_liquids: bool = true
+## The liquids drawn now, in drawing order.
+var liquids: Array[TMapLiquidView] = []
+var _passes: Array[Pass] = []
+var _ordered: Array[TEditorMap.Layer] = []
+## The last tile layer `_draw` draws itself: the rest go to `_passes`, after the liquids.
+var _own_last: int = -1
+var _own_map_overlay: bool = true
+var _own_top: bool = true
+## Shows the game's colours over the map (`TMapScreenColours`) at `colours_hour`.
+var show_colours: bool = false
+var colours_hour: float = 12.0
+var colours: TMapScreenColours = null
+
 ## Seconds since the map opened: drives animated tiles.
 var time: float = 0.0
 var _animated: bool = false
@@ -92,6 +121,7 @@ func _init() -> void:
 	clip_contents = true
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	edited.connect(refresh_effects)
 
 
 ## Shows `value` (null: nothing) fitted to the view, or with `keep_view` at the zoom and place it
@@ -114,7 +144,7 @@ func show_map(value: TEditorMap, keep_view: bool = false) -> void:
 				hidden_layers[layer.name] = true
 	if not keep_view:
 		fit.call_deferred()
-	queue_redraw()
+	refresh_effects()
 
 
 func set_layer_visible(layer_name: String, on: bool) -> void:
@@ -122,7 +152,93 @@ func set_layer_visible(layer_name: String, on: bool) -> void:
 		hidden_layers.erase(layer_name)
 	else:
 		hidden_layers[layer_name] = true
+	refresh_effects()
+
+
+## Shows or hides the water and lava drawn as in the game (the toolbar's water button).
+func set_liquids_shown(on: bool) -> void:
+	show_liquids = on
+	refresh_effects()
+
+
+## Shows or hides the game's colours over the map (the toolbar's sun button).
+func set_colours_shown(on: bool) -> void:
+	show_colours = on
+	refresh_effects()
+
+
+## The hour the game's colours show the map at.
+func set_colours_hour(value: float) -> void:
+	colours_hour = value
+	if colours != null:
+		colours.set_hour(value)
 	queue_redraw()
+
+
+## Makes the effects again from the map (opened, painted, a layer shown or hidden) and the parts the
+## map is drawn in: this view draws the layers up to the first liquid's, then each liquid and a
+## `Pass` with the layers up to the next liquid's, the last with the connected maps and the events;
+## then the game's colours and a last `Pass` with the grid, the outline and the cursor. A liquid
+## whose layer is hidden is not drawn.
+func refresh_effects() -> void:
+	for part: Pass in _passes:
+		remove_child(part)
+		part.free()
+	_passes.clear()
+	for liquid: TMapLiquidView in liquids:
+		remove_child(liquid)
+		liquid.free()
+	liquids.clear()
+	if colours != null:
+		remove_child(colours)
+		colours.free()
+		colours = null
+	_ordered = _drawing_order()
+	_own_last = _ordered.size() - 1
+	if map != null and show_liquids:
+		for liquid: TMapLiquidView in TMapLiquidView.build_all(map, _ordered):
+			if not hidden_layers.has(liquid.base_name):
+				liquids.append(liquid)
+	if map != null and show_colours:
+		colours = TMapScreenColours.make(map, colours_hour)
+	_own_map_overlay = liquids.is_empty()
+	_own_top = liquids.is_empty() and colours == null
+	if not liquids.is_empty():
+		_own_last = liquids[0].base
+	for i: int in liquids.size():
+		add_child(liquids[i], false, Node.INTERNAL_MODE_BACK)
+		var last: bool = i + 1 == liquids.size()
+		_add_pass(liquids[i].base + 1, liquids[i + 1].base if not last else _ordered.size() - 1, last, last and colours == null)
+	if colours != null:
+		add_child(colours, false, Node.INTERNAL_MODE_BACK)
+		_add_pass(0, -1, false, true)
+	queue_redraw()
+
+
+func _add_pass(from: int, to: int, map_overlay: bool, top: bool) -> void:
+	var part: Pass = Pass.new()
+	part.view = self
+	part.from = from
+	part.to = to
+	part.map_overlay = map_overlay
+	part.top = top
+	part.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	add_child(part, false, Node.INTERNAL_MODE_BACK)
+	_passes.append(part)
+
+
+## Whether water or lava is drawn as in the game now (shown, and the map has some).
+func has_liquids() -> bool:
+	return not liquids.is_empty()
+
+
+## The map's layers in drawing order (by `z_index`, then as the map lists them).
+func _drawing_order() -> Array[TEditorMap.Layer]:
+	var ordered: Array[TEditorMap.Layer] = []
+	if map != null:
+		ordered = map.layers.duplicate()
+		ordered.sort_custom(func(a: TEditorMap.Layer, b: TEditorMap.Layer) -> bool: return a.z_index < b.z_index)
+	return ordered
 
 
 func is_layer_visible(layer_name: String) -> bool:
@@ -194,13 +310,46 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), get_theme_color(&"sunken", TTokens.COLORS_TYPE))
 	if map == null:
 		return
+	if _ordered.size() != map.layers.size():
+		_ordered = _drawing_order()
+		_own_last = _ordered.size() - 1 if liquids.is_empty() else mini(_own_last, _ordered.size() - 1)
 	draw_set_transform(offset, 0.0, Vector2(zoom, zoom))
 	var tile: Vector2 = Vector2(_tile_size())
 	var view: Rect2 = Rect2(-offset / zoom, size / zoom).grow(tile.x)
 	_draw_border(tile, view)
-	var ordered: Array[TEditorMap.Layer] = map.layers.duplicate()
-	ordered.sort_custom(func(a: TEditorMap.Layer, b: TEditorMap.Layer) -> bool: return a.z_index < b.z_index)
-	for layer: TEditorMap.Layer in ordered:
+	_draw_layers(self, 0, _own_last, tile, view)
+	if _own_map_overlay:
+		_draw_map_overlay(self, tile, view)
+	if _own_top:
+		_draw_top(self, tile, view)
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	for liquid: TMapLiquidView in liquids:
+		liquid.place(offset, zoom)
+	if colours != null:
+		colours.place(self, offset, zoom)
+	for part: Pass in _passes:
+		part.queue_redraw()
+
+
+## A `Pass`: its layers, then what goes over them.
+func _draw_pass(canvas: Pass) -> void:
+	if map == null:
+		return
+	canvas.draw_set_transform(offset, 0.0, Vector2(zoom, zoom))
+	var tile: Vector2 = Vector2(_tile_size())
+	var view: Rect2 = Rect2(-offset / zoom, size / zoom).grow(tile.x)
+	_draw_layers(canvas, canvas.from, canvas.to, tile, view)
+	if canvas.map_overlay:
+		_draw_map_overlay(canvas, tile, view)
+	if canvas.top:
+		_draw_top(canvas, tile, view)
+	canvas.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
+## The tile layers of the drawing order from `from` to `to`, on `canvas` (data layers see-through).
+func _draw_layers(canvas: CanvasItem, from: int, to: int, tile: Vector2, view: Rect2) -> void:
+	for index: int in range(maxi(from, 0), mini(to, _ordered.size() - 1) + 1):
+		var layer: TEditorMap.Layer = _ordered[index]
 		if layer.tile_set == null or hidden_layers.has(layer.name):
 			continue
 		var tint: Color = Color(1, 1, 1, data_alpha) if layer.data else Color(1, 1, 1, layer.opacity)
@@ -211,8 +360,17 @@ func _draw() -> void:
 			var placed: TTileCells.Tile = layer.cells.cells[cell]
 			var source: TEditorTileSet.Source = layer.tile_set.sources.get(placed.source)
 			if source != null and source.texture != null:
-				draw_texture_rect_region(source.texture, target, source.region_at(placed.atlas, time), tint)
-	_draw_neighbours(tile, view)
+				canvas.draw_texture_rect_region(source.texture, target, source.region_at(placed.atlas, time), tint)
+
+
+## What goes over the map's layers and takes the game's colours: the connected maps and the events.
+func _draw_map_overlay(canvas: CanvasItem, tile: Vector2, view: Rect2) -> void:
+	_draw_neighbours(canvas, tile, view)
+	_draw_events(canvas, tile, view)
+
+
+## What goes over everything: the grid, the map's outline and the cursor.
+func _draw_top(canvas: CanvasItem, tile: Vector2, _view: Rect2) -> void:
 	var bounds: Rect2 = _map_rect()
 	if show_grid and zoom >= 1.0:
 		var line: Color = get_theme_color(&"border_strong", TTokens.COLORS_TYPE)
@@ -220,16 +378,14 @@ func _draw() -> void:
 		var width: float = 1.0 / zoom
 		var x: float = bounds.position.x
 		while x <= bounds.end.x:
-			draw_line(Vector2(x, bounds.position.y), Vector2(x, bounds.end.y), line, width)
+			canvas.draw_line(Vector2(x, bounds.position.y), Vector2(x, bounds.end.y), line, width)
 			x += tile.x
 		var y: float = bounds.position.y
 		while y <= bounds.end.y:
-			draw_line(Vector2(bounds.position.x, y), Vector2(bounds.end.x, y), line, width)
+			canvas.draw_line(Vector2(bounds.position.x, y), Vector2(bounds.end.x, y), line, width)
 			y += tile.y
-	draw_rect(bounds, get_theme_color(&"border_strong", TTokens.COLORS_TYPE), false, 1.0 / zoom)
-	_draw_events(tile, view)
-	_draw_cursor(tile, bounds)
-	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	canvas.draw_rect(bounds, get_theme_color(&"border_strong", TTokens.COLORS_TYPE), false, 1.0 / zoom)
+	_draw_cursor(canvas, tile, bounds)
 
 
 ## Shows the map's border (`picture` repeated `margin` tiles past the edge; null for none).
@@ -266,7 +422,7 @@ func _draw_border(tile: Vector2, view: Rect2) -> void:
 
 
 ## The connected maps past the edges, see-through, with their outline.
-func _draw_neighbours(tile: Vector2, view: Rect2) -> void:
+func _draw_neighbours(canvas: CanvasItem, tile: Vector2, view: Rect2) -> void:
 	var tint: Color = Color(1, 1, 1, NEIGHBOUR_ALPHA)
 	for entry: Dictionary in neighbours:
 		var other: TEditorMap = entry["map"]
@@ -287,8 +443,8 @@ func _draw_neighbours(tile: Vector2, view: Rect2) -> void:
 				var placed: TTileCells.Tile = layer.cells.cells[cell]
 				var source: TEditorTileSet.Source = layer.tile_set.sources.get(placed.source)
 				if source != null and source.texture != null:
-					draw_texture_rect_region(source.texture, target, source.region_at(placed.atlas, time), tint)
-		draw_rect(area, get_theme_color(&"border_strong", TTokens.COLORS_TYPE), false, 1.0 / zoom)
+					canvas.draw_texture_rect_region(source.texture, target, source.region_at(placed.atlas, time), tint)
+		canvas.draw_rect(area, get_theme_color(&"border_strong", TTokens.COLORS_TYPE), false, 1.0 / zoom)
 
 
 ## The connected map drawn at a cell, or null.
@@ -303,7 +459,7 @@ func neighbour_at(cell: Vector2i) -> TEditorMap:
 
 ## The events: characters as the first frame of their sheet facing their way (a sign without one
 ## as a marker), warps under them as a see-through block; the selected one outlined.
-func _draw_events(tile: Vector2, view: Rect2) -> void:
+func _draw_events(canvas: CanvasItem, tile: Vector2, view: Rect2) -> void:
 	var accent: Color = get_theme_color(&"accent", TTokens.COLORS_TYPE)
 	var marker: Color = get_theme_color(&"warning", TTokens.COLORS_TYPE)
 	var ordered: Array[TMapEvent] = []
@@ -318,8 +474,8 @@ func _draw_events(tile: Vector2, view: Rect2) -> void:
 		if not view.intersects(area):
 			continue
 		if event.kind == TMapEvent.Kind.WARP:
-			draw_rect(area, Color(accent, WARP_ALPHA))
-			draw_rect(area, accent, false, 1.0 / zoom)
+			canvas.draw_rect(area, Color(accent, WARP_ALPHA))
+			canvas.draw_rect(area, accent, false, 1.0 / zoom)
 		else:
 			var sheet: Texture2D = map.sheet_texture(event.sheet)
 			if sheet != null:
@@ -327,44 +483,44 @@ func _draw_events(tile: Vector2, view: Rect2) -> void:
 				var facing: int = clampi(event.text("facing", "1").to_int(), 1, 4)
 				var region: Rect2 = Rect2(0.0, (facing - 1) * frame, frame, frame)
 				var at: Vector2 = Vector2(area.position.x + tile.x / 2.0 - frame / 2.0, area.end.y - frame)
-				draw_texture_rect_region(sheet, Rect2(at, Vector2(frame, frame)), region)
+				canvas.draw_texture_rect_region(sheet, Rect2(at, Vector2(frame, frame)), region)
 			else:
 				var inner: Rect2 = area.grow(-tile.x * 0.2)
-				draw_rect(inner, Color(marker, 0.5))
-				draw_rect(inner, marker, false, 1.0 / zoom)
+				canvas.draw_rect(inner, Color(marker, 0.5))
+				canvas.draw_rect(inner, marker, false, 1.0 / zoom)
 		if event == selected:
-			draw_rect(area.grow(1.0 / zoom), accent, false, 2.0 / zoom)
+			canvas.draw_rect(area.grow(1.0 / zoom), accent, false, 2.0 / zoom)
 
 
 ## Under the pointer: what the pencil would lay (half see-through), the block being picked, or
 ## the hovered cell; the player view and the ruler when they are on.
-func _draw_cursor(tile: Vector2, bounds: Rect2) -> void:
+func _draw_cursor(canvas: CanvasItem, tile: Vector2, bounds: Rect2) -> void:
 	var accent: Color = get_theme_color(&"accent", TTokens.COLORS_TYPE)
 	if show_player_view and _last_cell.x > -99999:
 		var corner: Vector2i = _last_cell - player_view_cells / 2
 		var area: Rect2 = Rect2(Vector2(corner) * tile, Vector2(player_view_cells) * tile)
-		draw_rect(area, Color(accent, 0.08))
-		draw_rect(area, accent, false, 2.0 / zoom)
+		canvas.draw_rect(area, Color(accent, 0.08))
+		canvas.draw_rect(area, accent, false, 2.0 / zoom)
 	if _measuring:
 		var a: Vector2 = (Vector2(_ruler_from) + Vector2(0.5, 0.5)) * tile
 		var b: Vector2 = (Vector2(_last_cell) + Vector2(0.5, 0.5)) * tile
-		draw_line(a, Vector2(b.x, a.y), accent, 2.0 / zoom)
-		draw_line(Vector2(b.x, a.y), b, accent, 2.0 / zoom)
+		canvas.draw_line(a, Vector2(b.x, a.y), accent, 2.0 / zoom)
+		canvas.draw_line(Vector2(b.x, a.y), b, accent, 2.0 / zoom)
 		var delta: Vector2i = (_last_cell - _ruler_from).abs()
 		var font: Font = get_theme_default_font()
 		var text: String = "%d × %d" % [delta.x + 1, delta.y + 1]
-		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		canvas.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		var at: Vector2 = offset + b * zoom + Vector2(12, -8)
 		var font_size: int = TTokens.FONT_SMALL
 		var box_size: Vector2 = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size) + Vector2(12, 6)
-		draw_rect(Rect2(at - Vector2(6, box_size.y - 6), box_size), get_theme_color(&"toast_bg", TTokens.COLORS_TYPE))
-		draw_string(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, get_theme_color(&"toast_text", TTokens.COLORS_TYPE))
-		draw_set_transform(offset, 0.0, Vector2(zoom, zoom))
+		canvas.draw_rect(Rect2(at - Vector2(6, box_size.y - 6), box_size), get_theme_color(&"toast_bg", TTokens.COLORS_TYPE))
+		canvas.draw_string(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, get_theme_color(&"toast_text", TTokens.COLORS_TYPE))
+		canvas.draw_set_transform(offset, 0.0, Vector2(zoom, zoom))
 		return
 	if _picking:
 		var start: Vector2i = Vector2i(mini(_pick_from.x, _last_cell.x), mini(_pick_from.y, _last_cell.y))
 		var size_cells: Vector2i = (_pick_from - _last_cell).abs() + Vector2i.ONE
-		draw_rect(Rect2(Vector2(start) * tile, Vector2(size_cells) * tile), accent, false, 2.0 / zoom)
+		canvas.draw_rect(Rect2(Vector2(start) * tile, Vector2(size_cells) * tile), accent, false, 2.0 / zoom)
 		return
 	if _last_cell.x <= -99999 or not bounds.has_point(Vector2(_last_cell) * tile + tile / 2.0):
 		return
@@ -376,10 +532,10 @@ func _draw_cursor(tile: Vector2, bounds: Rect2) -> void:
 			var placed: TTileCells.Tile = stamp.tiles[shift]
 			var source: TEditorTileSet.Source = active_layer.tile_set.sources.get(placed.source)
 			if source != null and source.texture != null:
-				draw_texture_rect_region(source.texture, Rect2(Vector2(origin + shift) * tile, tile), source.region(placed.atlas), Color(1, 1, 1, 0.65))
-		draw_rect(Rect2(Vector2(origin) * tile, Vector2(cursor_size) * tile), accent, false, 2.0 / zoom)
+				canvas.draw_texture_rect_region(source.texture, Rect2(Vector2(origin + shift) * tile, tile), source.region(placed.atlas), Color(1, 1, 1, 0.65))
+		canvas.draw_rect(Rect2(Vector2(origin) * tile, Vector2(cursor_size) * tile), accent, false, 2.0 / zoom)
 		return
-	draw_rect(Rect2(Vector2(_last_cell) * tile, Vector2(cursor_size) * tile), accent, false, 2.0 / zoom)
+	canvas.draw_rect(Rect2(Vector2(_last_cell) * tile, Vector2(cursor_size) * tile), accent, false, 2.0 / zoom)
 
 
 ## Animated tiles advance; the view redraws a few times a second, only when the map has some.

@@ -42,6 +42,9 @@ uniform float bloom_threshold = 0.72;
 uniform float bloom_radius = 5.0;
 
 uniform float vignette = 0.0;
+// The part of the screen the map fills (x, y, width, height of the screen's UV), for the vignette and
+// the sun's rays: the whole screen in the game; the map view in the app's map editor.
+uniform vec4 area = vec4(0.0, 0.0, 1.0, 1.0);
 
 // Lit windows (`TesseraWindowLight`), in map pixels: the glass (x, y of its top-left corner, width,
 // height), its colour and glow, its halo, the length, spread and strength of the light it throws on
@@ -60,6 +63,7 @@ const float GOLDEN = 2.39996323;
 void fragment() {
 	vec2 uv = SCREEN_UV;
 	vec2 pixel = SCREEN_PIXEL_SIZE;
+	vec2 at = (uv - area.xy) / area.zw;
 	vec3 colour = texture(screen_texture, uv).rgb;
 	if (cloud_strength > 0.0) {
 		vec2 ground = (uv / pixel + world_offset) / world_scale;
@@ -126,9 +130,9 @@ void fragment() {
 		float breath = 1.0 - sun_breath * (0.5 + 0.5 * sin(cloud_time * 6.2832 / sun_period));
 		vec3 middle = colour * (1.0 - colour) * 4.0;
 		colour += middle * sun_lift * sun_warmth * breath * sun * 0.25;
-		float across = uv.x - uv.y * 0.55;
+		float across = at.x - at.y * 0.55;
 		float beam = texture(cloud_noise, vec2(across * 0.9 + cloud_time * 0.004, 0.31)).r;
-		beam = smoothstep(0.5, 0.72, beam) * clamp(1.15 - uv.x * 0.6 - uv.y * 0.9, 0.0, 1.0);
+		beam = smoothstep(0.5, 0.72, beam) * clamp(1.15 - at.x * 0.6 - at.y * 0.9, 0.0, 1.0);
 		colour += sun_warmth * beam * sun_rays * sun * breath;
 	}
 	float grey = dot(colour, vec3(0.299, 0.587, 0.114));
@@ -136,7 +140,7 @@ void fragment() {
 	colour = (colour - 0.5) * contrast + 0.5;
 	colour *= brightness;
 	if (vignette > 0.0) {
-		float edge = smoothstep(0.38, 0.86, distance(uv, vec2(0.5)));
+		float edge = smoothstep(0.38, 0.86, distance(at, vec2(0.5)));
 		colour *= 1.0 - vignette * edge;
 	}
 	COLOR = vec4(clamp(colour, 0.0, 1.0), 1.0);
