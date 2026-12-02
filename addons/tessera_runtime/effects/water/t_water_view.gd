@@ -36,6 +36,9 @@ var surface: Sprite2D
 var surface_material: ShaderMaterial
 var reflection_material: ShaderMaterial
 var mask: ImageTexture
+## The plain colour of the water tiles (the most used one of an open water tile); clear when it
+## could not be read, and then no calm patches are drawn.
+var water_color: Color = Color(0, 0, 0, 0)
 var _reflections: Dictionary[TesseraActor, Sprite2D] = {}
 var _holder: Node2D
 var _origin: Vector2 = Vector2.INF
@@ -73,6 +76,9 @@ static func attach(layers: Array[TileMapLayer], p_grid: TMapGrid, p_map: Tessera
 	var view: TWaterView = TWaterView.new()
 	view.name = NODE_NAME
 	view.grid = p_grid
+	for layer: TileMapLayer in layers:
+		if str(layer.get_meta(CUT_META, layer.name)) == base and view.water_color.a == 0.0:
+			view.water_color = tile_color(layer, p_grid)
 	view.map = p_map
 	view._build()
 	target.add_child(view, false, Node.INTERNAL_MODE_BACK)
@@ -105,6 +111,36 @@ static func _has_water_tile(layer: TileMapLayer, p_grid: TMapGrid) -> bool:
 		if p_grid.is_water(cell):
 			return true
 	return false
+
+
+## The most used colour of the tile `layer` has on an open water cell (water on its four sides),
+## clear when the layer has none or its picture cannot be read.
+static func tile_color(layer: TileMapLayer, p_grid: TMapGrid) -> Color:
+	if layer.tile_set == null:
+		return Color(0, 0, 0, 0)
+	for cell: Vector2i in layer.get_used_cells():
+		if not (p_grid.is_water(cell) and p_grid.is_water(cell + Vector2i.LEFT) and p_grid.is_water(cell + Vector2i.RIGHT)
+				and p_grid.is_water(cell + Vector2i.UP) and p_grid.is_water(cell + Vector2i.DOWN)):
+			continue
+		var source: TileSetAtlasSource = layer.tile_set.get_source(layer.get_cell_source_id(cell)) as TileSetAtlasSource
+		if source == null or source.texture == null:
+			return Color(0, 0, 0, 0)
+		var sheet: Image = source.texture.get_image()
+		if sheet == null:
+			return Color(0, 0, 0, 0)
+		var region: Rect2i = source.get_tile_texture_region(layer.get_cell_atlas_coords(cell))
+		var counts: Dictionary[Color, int] = {}
+		var best: Color = Color(0, 0, 0, 0)
+		for y: int in range(region.position.y, region.end.y):
+			for x: int in range(region.position.x, region.end.x):
+				var colour: Color = sheet.get_pixel(x, y)
+				if colour.a < 1.0:
+					continue
+				counts[colour] = counts.get(colour, 0) + 1
+				if best.a == 0.0 or counts[colour] > counts[best]:
+					best = colour
+		return best
+	return Color(0, 0, 0, 0)
 
 
 ## The mask of a grid's water: one pixel per cell, white on water.
@@ -170,6 +206,7 @@ func _build() -> void:
 	surface_material.set_shader_parameter(&"noise", noise_texture())
 	surface_material.set_shader_parameter(&"cells", Vector2(rect.size))
 	surface_material.set_shader_parameter(&"tile", float(tile))
+	surface_material.set_shader_parameter(&"water_color", water_color)
 	surface = Sprite2D.new()
 	surface.name = "Surface"
 	surface.texture = _white

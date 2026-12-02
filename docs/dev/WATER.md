@@ -19,6 +19,10 @@ project settings) the map is drawn exactly as before.
   (a cross of 1, 3 or 5 px on a 14 px grid) and a foam line a few pixels from the shore; all of it
   fades within 8 px of a cell that is not water. Strengths and colours are the material's parameters
   (`TWaterView.surface_material`).
+- **Calm patches**: the tiles' own wave lines repeat the same on every cell, so drifting patches of
+  the water's plain colour (`TWaterView.tile_color`: the most used colour of an open water tile,
+  read once from the tile set) cover them in three steps of strength (`calm_strength`); the lines
+  show in some places and fade in others. Nothing is drawn when the colour cannot be read.
 - **Reflections** (`water_reflection.gdshader`): each character of the map with water up to two
   cells under it gets its own frame upside down under its feet (`TesseraActor.body_sprite`), shown
   only on water cells, tinted, fading away from the feet and rippling one pixel to each side. None

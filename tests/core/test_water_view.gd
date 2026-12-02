@@ -37,6 +37,7 @@ func run() -> void:
 	check(view.surface.position == Vector2(32, 16) and view.surface.scale == Vector2(96, 80), "the light covers the map")
 	check(view.surface_material.get_shader_parameter(&"cells") == Vector2(6, 5) and view.surface_material.get_shader_parameter(&"mask") == view.mask, "with the mask of its cells")
 	check(TWaterView.attach(layers, grid) == null, "only one view")
+	check(view.water_color.a == 0.0 and TWaterView.tile_color(layers[1], grid).a == 0.0, "no calm patches when the tiles' colour cannot be read")
 	check_eq(TWaterView.of("res://maps/test.tscn"), view, "found by its map's path")
 	check(view.reflects_at(Vector2i(3, 3)) and view.reflects_at(Vector2i(3, 2)) and not view.reflects_at(Vector2i(3, 1)), "a character is reflected with water up to two cells under it")
 	check(not view.is_processing(), "light only: nothing runs each frame without a map")

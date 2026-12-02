@@ -20,6 +20,11 @@ uniform float swell_strength : hint_range(0.0, 1.0) = 0.55;
 uniform float lines_strength : hint_range(0.0, 1.0) = 0.5;
 uniform float sparkle_strength : hint_range(0.0, 1.0) = 0.9;
 uniform float foam_strength : hint_range(0.0, 1.0) = 0.45;
+// The water tiles' plain colour (TWaterView.tile_color); clear for none.
+uniform vec4 water_color : source_color = vec4(0.0, 0.0, 0.0, 0.0);
+// How much drifting patches of calm water cover the tiles' own wave lines, so they do not repeat
+// the same everywhere.
+uniform float calm_strength : hint_range(0.0, 1.0) = 0.85;
 
 varying vec2 world;
 
@@ -82,10 +87,17 @@ void fragment() {
 	float foam = (1.0 - step(0.8, abs(shore - floor(wave)))) * step(shore, 9.0);
 	light += foam * 0.4 * foam_strength;
 
-	float total = light + shade;
-	if (total <= 0.001) {
+	vec2 slow = p * vec2(0.55, 1.0);
+	float c1 = texture(noise, (slow + vec2(-t * 3.0, t * 1.5) + 11.0) / 150.0).g;
+	float c2 = texture(noise, (slow + vec2(t * 2.0, -t * 2.5) + 47.0) / 90.0).r;
+	float still = c1 * 0.6 + c2 * 0.4;
+	float calm = (step(0.47, still) * 0.4 + step(0.53, still) * 0.35 + step(0.6, still) * 0.25) * calm_strength * water_color.a * open;
+
+	float total = clamp(light + shade, 0.0, 1.0);
+	float alpha = total + calm * (1.0 - total);
+	if (alpha <= 0.001) {
 		discard;
 	}
-	vec3 colour = mix(shade_color.rgb, light_color.rgb, light / total);
-	COLOR = vec4(colour, clamp(total, 0.0, 1.0));
+	vec3 over = mix(shade_color.rgb, light_color.rgb, light / max(light + shade, 0.0001));
+	COLOR = vec4((over * total + water_color.rgb * calm * (1.0 - total)) / alpha, alpha);
 }
