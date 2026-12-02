@@ -1,0 +1,5 @@
+{
+	"nsolarizer": {"n": "N-Solarizer", "d": "A machine to fuse Necrozma, which needs light, and Solgaleo.", "k": "key_items", "f": 28, "i": 1, "r": 1},
+	"nlunarizer": {"n": "N-Lunarizer", "d": "A machine to fuse Necrozma, which needs light, and Lunala.", "k": "key_items", "f": 28, "i": 1, "r": 1},
+	"reinsofunity": {"n": "Reins of Unity", "d": "Reins that people presented to the king. They enhance Calyrex's power over bountiful harvests.", "k": "key_items", "f": 28, "i": 1, "r": 1}
+}

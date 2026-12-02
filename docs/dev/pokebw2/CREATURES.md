@@ -17,6 +17,8 @@ editor's Creatures module writes them.
 | `height_m`, `weight_kg`, `color`, `gender`, `gender_ratio`, `egg_groups` | As the Dex (`gender` "M", "F" or "N" for one gender only) |
 | `prevo`, `evos`, `evo_type`, `evo_level`, `evo_item`, `evo_move`, `evo_condition` | Evolution, as the Dex: the evolved species holds how it evolves (`TBw2Evolution` reads them) |
 | `learnset` | `{"levelup": [[level, move], ...], "tm": [...], "egg": [...], "tutor": [...]}`, replacing the whole learnset (written as generation 9 entries, the ones `TPokemon.level_up_moves` reads first) |
+| `required_item` | On a Mega form: the stone it Mega Evolves with (the item's name) |
+| `fusions` | On a base species: its fusions, `[{partner, item, result, moves}]`, replacing Tessera's (`TBw2Fusion`, `addons/tessera_pokebw2/species/fusions.json`) |
 | `catch_rate`, `base_exp`, `ev_yield` | B2W2's personal data the Dex lacks (`TBw2SpeciesData`) |
 | `growth` | Its experience curve (`TPokemonGrowth`: medium, fast, slow, parabolic, erratic, fluctuating) |
 
@@ -35,7 +37,7 @@ editor's Creatures module writes them.
 
 A module of the editor's rail (`app/modules/pokebw2/module.gd`, `CREATURES_AREA`): the species list
 and the chosen species' sheet (`TCreaturesPanel`). The sheet's header and its page tabs stay at the
-top; the pages are Battle, Moves, Evolution and Graphics.
+top; the pages are Battle, Moves, Evolution, Mega, Fusion and Graphics.
 
 - Left, every species of Tessera's index (`TSpeciesArt.species_index`), searched by name or
   number, with its menu icon; one the project changes is marked with a dot.
@@ -55,6 +57,25 @@ top; the pages are Battle, Moves, Evolution and Graphics.
   makes it evolve at level 16; removing one the project added gives the evolved species back
   how it evolved in Tessera (Pikachu from Pichu again), removing one Tessera had leaves it
   evolving from nothing.
+- Mega page: the species' Mega Evolutions (`TSpeciesFiles.megas_of`): Tessera's forms (`forme`
+  Mega...) and the project's own, each with its stone (a picker of the battle's items, Mega Stones
+  first: any held item can be made a stone, and one stone can serve several species), Open and, for
+  the project's own, Remove. Add Mega (`TSpeciesFiles.add_mega`) makes a form of the project's own
+  named `<species>-<form name>` ("Mega", "Mega-X"...) whose file holds its whole entry in Showdown's
+  form (`showdown`: `baseSpecies`, `forme`, `requiredItem`, and the species' types, stats,
+  abilities, size and egg groups to start from); its sheet then edits it like any species. On a Mega
+  form the page shows its stone and opens its species. A Tessera Mega given another stone keeps it as
+  `required_item`; choosing its own stone again removes the change.
+  In battle the simulator takes a Mega from the stone (`megaStone`), so `TSpeciesOverrides.mega_stones`
+  lays the project's Megas over the stones (`resolve_item`, read through `BattleDex._load_entry` for
+  items, and `PSDexBridge.index_entry` leaves the index for those items). Tried in the test game
+  (2026-12-01): Kyurem-Mega made on Kyurem's page with the Charizardite X; Kyurem holding it showed
+  the Mega toggle and Mega Evolved into it; Charizard still does with the same stone
+  (`tests/pokebw2/test_species_megas.gd`).
+- Fusion page: the Pokémon the species fuses with out of battle (`TBw2Fusion`, docs/dev/pokebw2/EVOLUTION.md):
+  each fusion's partner, item and the form it becomes, the moves that change (shown), Add fusion and
+  Remove. The first change writes the whole list to the project (`fusions`). On a fused form
+  (Kyurem-Black...) the page says what it is the fusion of and opens the base.
 - Graphics page: the species graphics editor (`TSpeciesGraphicsScreen`, embedded: no app bar,
   list or title of its own) on the species the sheet shows, with its form picker, male / female,
   shiny and its own pages (Graphics, Pokédex, On the map); bulk import and the species' folder are

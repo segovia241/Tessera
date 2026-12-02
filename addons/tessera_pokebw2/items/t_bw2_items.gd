@@ -6,6 +6,9 @@ extends RefCounted
 ## item is asked for.
 
 const DATA_PATH: String = "res://addons/tessera_pokebw2/items/data/items.json"
+## Key items newer than B2W2 the game needs (the fusion items of Necrozma and Calyrex), in the same
+## shape as `DATA_PATH`.
+const NEWER_PATH: String = "res://addons/tessera_pokebw2/items/data/items_newer.json"
 const ICON_DIRS: PackedStringArray = ["res://assets/bw2/items", "res://templates/pokebw2/assets/bw2/items"]
 const DEX_TABLE: String = "items"
 const POCKET_MEDICINE: StringName = &"medicine"
@@ -46,6 +49,9 @@ static func data() -> Dictionary:
 		_loaded = true
 		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(DATA_PATH)) if FileAccess.file_exists(DATA_PATH) else null
 		_data = parsed as Dictionary if parsed is Dictionary else {}
+		var newer: Variant = JSON.parse_string(FileAccess.get_file_as_string(NEWER_PATH)) if FileAccess.file_exists(NEWER_PATH) else null
+		if newer is Dictionary:
+			_data.merge(newer as Dictionary)
 	return _data
 
 
@@ -79,6 +85,8 @@ static func resolve(id: StringName) -> TItem:
 			item.tags.append(TAG_BALL)
 	if item.name.is_empty():
 		item.name = key
+	if TBw2Fusion.is_fusion_item(key):
+		item.field_effect = TBw2Fusion.EFFECT
 	return item
 
 

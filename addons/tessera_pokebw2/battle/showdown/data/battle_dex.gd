@@ -125,4 +125,6 @@ static func _load_entry(table_name: String, key: Variant) -> BattleDexEntry:
 		entry.id = StringName(id)
 	if table_name == "species" and root == DEX_DIR:
 		return TSpeciesOverrides.resolve(id, entry as BattleSpecies)
+	if table_name == "items" and root == DEX_DIR:
+		return TSpeciesOverrides.resolve_item(id, entry as BattleItem)
 	return entry

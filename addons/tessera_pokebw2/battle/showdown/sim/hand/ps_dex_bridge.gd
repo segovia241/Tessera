@@ -58,13 +58,15 @@ static func source_path(table: String, id: String) -> String:
 
 
 ## The entry's data from the index; null when there is none, its source changed, or the project
-## changes or makes that species (`TSpeciesOverrides`: then the `.tres`, with the project's data laid
-## over it, is read instead).
+## changes or makes that species, or an item whose Mega Evolutions it changes (`TSpeciesOverrides`:
+## then the `.tres`, with the project's data laid over it, is read instead).
 static func index_entry(showdown_table: String, table: String, id: String) -> Variant:
 	var index: PSDexIndex = PSDexIndex.get_index()
 	if index == null:
 		return null
 	if table == "species" and not TSpeciesOverrides.data(id).is_empty():
+		return null
+	if table == "items" and TSpeciesOverrides.mega_stones().has(id):
 		return null
 	var entries: Dictionary = index.tables.get(showdown_table, {})
 	if not entries.has(id):

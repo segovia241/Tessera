@@ -747,3 +747,27 @@ APP_MAP_REGION,Region,Región
 APP_REGION_EVOLUTION_FORMS,Regional evolutions,Evoluciones regionales
 APP_REGION_EVOLUTION_FORMS_HINT,"Which regional forms evolution gives here: with Alola, Pikachu becomes Raichu of Alola with a Thunder Stone; with none, the usual Raichu.","Qué formas regionales da la evolución aquí: con Alola, Pikachu se convierte en Raichu de Alola con una Piedra Trueno; con ninguna, en el Raichu normal."
 APP_REGION_FORMS_NONE,None (usual forms),Ninguna (formas normales)
+APP_CREATURES_PAGE_MEGA,Mega,Mega
+APP_CREATURES_PAGE_FUSION,Fusion,Fusión
+APP_CREATURES_MEGA_FORM,Mega form,Forma Mega
+APP_CREATURES_MEGA_STONE,Mega Stone,Megapiedra
+APP_CREATURES_OPEN_BASE,Open {species},Abrir {species}
+APP_CREATURES_MEGAS,Mega Evolutions,Megaevoluciones
+APP_CREATURES_ADD_MEGA,Add Mega,Añadir Mega
+APP_CREATURES_MEGAS_HINT,In battle the species Mega Evolves into each form while holding its stone. Any held item can be a stone; one stone can serve several species.,En combate la especie megaevoluciona a cada forma si lleva su piedra equipada. Cualquier objeto equipable puede ser piedra; una piedra puede servir a varias especies.
+APP_CREATURES_NO_MEGAS,This species has no Mega Evolution.,Esta especie no tiene megaevolución.
+APP_CREATURES_MARK_PROJECT,Project,Proyecto
+APP_CREATURES_MARK_TESSERA,Tessera,Tessera
+APP_CREATURES_MEGA_SUFFIX,Form name,Nombre de la forma
+APP_CREATURES_MEGA_NEEDS_STONE,Choose the stone it Mega Evolves with.,Elige la piedra con la que megaevoluciona.
+APP_CREATURES_NAME_TAKEN,That name is already used.,Ese nombre ya existe.
+APP_CREATURES_FUSED_FORM,Fused form,Forma fusionada
+APP_CREATURES_FUSED_FROM,{base} becomes this form when fused with {partner} using the {item}.,{base} se convierte en esta forma al fusionarse con {partner} usando {item}.
+APP_CREATURES_FUSIONS,Fusions,Fusiones
+APP_CREATURES_ADD_FUSION,Add fusion,Añadir fusión
+APP_CREATURES_FUSIONS_HINT,Using the item from the Bag on this species asks for the partner in the party: the partner goes inside it and it becomes the new form. Using the item again separates them.,Usar el objeto desde la Mochila sobre esta especie pide el compañero del equipo: el compañero queda dentro y la especie pasa a la nueva forma. Usar el objeto otra vez los separa.
+APP_CREATURES_NO_FUSIONS,This species fuses with no other.,Esta especie no se fusiona con ninguna.
+APP_CREATURES_FUSION_PARTNER,With,Con
+APP_CREATURES_FUSION_RESULT,Becomes,Se convierte en
+APP_CREATURES_FUSION_ITEM,Item,Objeto
+APP_CREATURES_FUSION_MOVES,Moves while fused: {moves},Movimientos al fusionarse: {moves}

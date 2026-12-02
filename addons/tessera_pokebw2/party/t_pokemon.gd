@@ -58,6 +58,9 @@ var egg_date: String = ""
 var ball: String = "pokeball"
 ## Bit 0 circle, 1 triangle, 2 square, 3 heart, 4 star, 5 diamond.
 var markings: int = 0
+## The Pokémon fused into this one (`TBw2Fusion`: Zekrom into Kyurem-Black), in the save's shape, with
+## `fused_from` (the species this one was before); empty when it is not fused.
+var fused: Dictionary = {}
 ## Strain in the high nibble, days left in the low one, as B2W2 stores it.
 var pokerus: int = 0
 var personality: int = 0
@@ -427,6 +430,7 @@ func to_dict() -> Dictionary:
 		"ot_gender": ot_gender, "met_location": met_location, "met_level": met_level, "met_date": met_date,
 		"egg_location": egg_location, "egg_date": egg_date, "ball": ball, "markings": markings, "pokerus": pokerus,
 		"personality": personality, "tera_type": tera_type, "dynamax_level": dynamax_level, "gigantamax": gigantamax,
+		"fused": fused.duplicate(true),
 	}
 
 
@@ -468,6 +472,8 @@ static func from_dict(data: Dictionary) -> TPokemon:
 	pokemon.friendship = clampi(_int(data.get("friendship"), DEFAULT_FRIENDSHIP), 0, 255)
 	pokemon.ot_name = _text(data.get("ot_name"), "")
 	pokemon.ot_id = _int(data.get("ot_id"), 0)
+	if data.get("fused") is Dictionary and not _text((data["fused"] as Dictionary).get("species"), "").is_empty():
+		pokemon.fused = (data["fused"] as Dictionary).duplicate(true)
 	pokemon.ot_gender = _text(data.get("ot_gender"), "M")
 	pokemon.met_location = _text(data.get("met_location"), "")
 	pokemon.met_level = _int(data.get("met_level"), 0)

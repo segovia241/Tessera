@@ -2,7 +2,7 @@ class_name TCreaturesPanel
 extends HBoxContainer
 ## The editor's Creatures module: the project's species (left: searched by name or number, with
 ## their icons) and the chosen one's sheet. Its header shows the species and whether the project
-## changes it, with Restore original; then four pages.
+## changes it, with Restore original; then six pages.
 ## - Battle: types, base stats (bars, Tessera's value beside a changed one, the total), abilities
 ##   (first, second, hidden), B2W2's catch rate, base experience, growth and EV yield, gender,
 ##   height, weight and egg groups.
@@ -10,6 +10,11 @@ extends HBoxContainer
 ## - Evolution: what it evolves from, and each species it evolves into, with how (level, friendship,
 ##   held item, known move, item, trade) and when (any time, day, night). How a species evolves is
 ##   kept on the evolved one, as the Dex does.
+## - Mega: the species' Mega Evolutions, each with the stone it Mega Evolves with (Tessera's and the
+##   project's own; Add Mega makes a Mega form starting from the species' data); on a Mega form, its
+##   stone and its species.
+## - Fusion: the Pokémon the species fuses with out of battle (`TBw2Fusion`: partner, item, the form it
+##   becomes and the moves that change); on a fused form, what it is the fusion of.
 ## - Graphics: the species graphics editor for this species and its forms (`TSpeciesGraphicsScreen`
 ##   embedded: sprites, icon, overworld sprite, cry, Pokédex entry, on the map), made the first time
 ##   the page opens and kept; its changes wait for its Save, and are saved when the module closes.
@@ -22,11 +27,14 @@ signal changed(species_name: String)
 const LIST_WIDTH: float = 280.0
 const ICON: int = 32
 const STAT_MAX: int = 255
-const PAGES: PackedStringArray = ["APP_CREATURES_PAGE_BATTLE", "APP_CREATURES_PAGE_MOVES", "APP_CREATURES_PAGE_EVOLUTION", "APP_CREATURES_PAGE_GRAPHICS"]
+const PAGES: PackedStringArray = ["APP_CREATURES_PAGE_BATTLE", "APP_CREATURES_PAGE_MOVES", "APP_CREATURES_PAGE_EVOLUTION",
+	"APP_CREATURES_PAGE_MEGA", "APP_CREATURES_PAGE_FUSION", "APP_CREATURES_PAGE_GRAPHICS"]
 const PAGE_BATTLE: int = 0
 const PAGE_MOVES: int = 1
 const PAGE_EVOLUTION: int = 2
-const PAGE_GRAPHICS: int = 3
+const PAGE_MEGA: int = 3
+const PAGE_FUSION: int = 4
+const PAGE_GRAPHICS: int = 5
 ## How a species evolves (`evo_type`, "" by level) and its text; others the Dex has (`levelExtra`,
 ## `other`) are shown as Other and kept.
 const EVO_METHODS: Array[Array] = [["", "APP_CREATURES_EVO_LEVEL"], ["levelFriendship", "APP_CREATURES_EVO_FRIENDSHIP"],
@@ -45,8 +53,8 @@ static var _ability_ids: Dictionary[String, String] = {}
 
 var project_dir: String = ""
 var species_name: String = ""
-## The page shown (`PAGE_BATTLE`, `PAGE_MOVES`, `PAGE_EVOLUTION`, `PAGE_GRAPHICS`), kept when another
-## species is chosen.
+## The page shown (`PAGE_BATTLE`, `PAGE_MOVES`, `PAGE_EVOLUTION`, `PAGE_MEGA`, `PAGE_FUSION`,
+## `PAGE_GRAPHICS`), kept when another species is chosen.
 var page: int = PAGE_BATTLE
 var list: ItemList = null
 var search: LineEdit = null
@@ -182,12 +190,268 @@ func _build_sheet() -> void:
 	match page:
 		PAGE_GRAPHICS:
 			_show_graphics()
+		PAGE_MEGA:
+			_build_mega()
+		PAGE_FUSION:
+			_build_fusion()
 		PAGE_MOVES:
 			_build_moves()
 		PAGE_EVOLUTION:
 			_build_evolution()
 		_:
 			_build_battle()
+
+
+## Makes a Mega form of the shown species (`TSpeciesFiles.add_mega`) and shows its sheet; "" when the
+## name is taken.
+func add_mega(suffix: String, item: String) -> String:
+	var made: String = TSpeciesFiles.add_mega(project_dir, species_name, suffix, item)
+	if not made.is_empty():
+		changed.emit(made)
+	return made
+
+
+## Sets the stone the Mega form `form_name` Mega Evolves with.
+func set_mega_item(form_name: String, item: String) -> void:
+	TSpeciesFiles.set_mega_item(project_dir, form_name, item)
+	changed.emit(form_name)
+
+
+## The shown species' fusions, as the game will have them.
+func fusions() -> Array[Dictionary]:
+	return TSpeciesFiles.fusions_of(project_dir, species_name)
+
+
+## Adds a fusion to the shown species.
+func add_fusion(partner: String, item: String, result: String) -> void:
+	var fusion_list: Array[Dictionary] = fusions()
+	fusion_list.append({"partner": partner, "item": item, "result": result, "moves": {}})
+	TSpeciesFiles.write_fusions(project_dir, species_name, fusion_list)
+	changed.emit(species_name)
+
+
+## Sets `key` (partner, item, result) of the shown species' fusion `index`.
+func set_fusion_field(index: int, key: String, value: String) -> void:
+	var fusion_list: Array[Dictionary] = fusions()
+	if index < 0 or index >= fusion_list.size():
+		return
+	fusion_list[index][key] = value
+	TSpeciesFiles.write_fusions(project_dir, species_name, fusion_list)
+	changed.emit(species_name)
+
+
+## Removes the shown species' fusion `index`.
+func remove_fusion(index: int) -> void:
+	var fusion_list: Array[Dictionary] = fusions()
+	if index < 0 or index >= fusion_list.size():
+		return
+	fusion_list.remove_at(index)
+	TSpeciesFiles.write_fusions(project_dir, species_name, fusion_list)
+	changed.emit(species_name)
+
+
+func _build_mega() -> void:
+	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_S)
+	if TSpeciesFiles.is_mega(project_dir, species_name):
+		box.add_child(_title(&"star", "APP_CREATURES_MEGA_FORM"))
+		var row: HBoxContainer = TUi.hbox(TTokens.SPACE_M)
+		row.add_child(TUi.label("APP_CREATURES_MEGA_STONE", TTokens.FIELD_LABEL))
+		var item: String = TSpeciesFiles.mega_item(project_dir, species_name)
+		if not TSpeciesFiles.is_new(project_dir, species_name):
+			item = str(TSpeciesFiles.read(project_dir, species_name).get("required_item", TSpeciesFiles.original(species_name).required_item))
+		row.add_child(_stone_button(species_name, item))
+		var base: String = species_name.get_slice("-", 0)
+		var go: Button = TUi.button(tr("APP_CREATURES_OPEN_BASE").format({"species": base}), TTokens.SECONDARY_BUTTON, &"chevron_right")
+		go.pressed.connect(func() -> void: show_species(base))
+		row.add_child(go)
+		box.add_child(row)
+		_sheet.add_child(_card(box, TTokens.SPACE_M))
+		return
+	var head: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
+	var title: Control = _title(&"star", "APP_CREATURES_MEGAS")
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(title)
+	var add: Button = TUi.button("APP_CREATURES_ADD_MEGA", TTokens.SECONDARY_BUTTON, &"plus")
+	add.pressed.connect(ask_add_mega)
+	head.add_child(add)
+	box.add_child(head)
+	box.add_child(TUi.wrapped_label("APP_CREATURES_MEGAS_HINT", TTokens.CAPTION))
+	var megas: Array[Dictionary] = TSpeciesFiles.megas_of(project_dir, species_name)
+	if megas.is_empty():
+		box.add_child(TUi.label("APP_CREATURES_NO_MEGAS", TTokens.SECONDARY_TEXT))
+	for mega: Dictionary in megas:
+		var row: HBoxContainer = TUi.hbox(TTokens.SPACE_M)
+		var form_label: Label = TUi.label(str(mega["name"]), TTokens.CARD_TITLE)
+		form_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		form_label.custom_minimum_size = Vector2(200, 0)
+		row.add_child(form_label)
+		row.add_child(TUi.label("APP_CREATURES_MARK_PROJECT" if bool(mega["own"]) else "APP_CREATURES_MARK_TESSERA", TTokens.CAPTION))
+		row.add_child(_stone_button(str(mega["name"]), str(mega["item"])))
+		var gap: Control = Control.new()
+		gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(gap)
+		var shown: String = str(mega["name"])
+		var go: Button = TUi.button("APP_CREATURES_OPEN", TTokens.SECONDARY_BUTTON, &"chevron_right")
+		go.pressed.connect(func() -> void: show_species(shown))
+		row.add_child(go)
+		if bool(mega["own"]):
+			row.add_child(_remove_button(func() -> void:
+				TSpeciesFiles.delete(project_dir, shown)
+				changed.emit(shown)
+				_build_sheet()))
+		box.add_child(_card(row, TTokens.SPACE_S))
+	_sheet.add_child(_card(box, TTokens.SPACE_M))
+
+
+## The button of a Mega form's stone: a picker of the battle's items (any held item can be made a
+## stone).
+func _stone_button(form_name: String, item: String) -> Button:
+	var item_id: String = BattleUtils.to_id(item)
+	var button: Button = _picker_button(item, "APP_CREATURES_NO_ITEM")
+	button.icon = TBw2EventPanel.item_icon(item_id)
+	button.custom_minimum_size = Vector2(240, 0)
+	button.pressed.connect(func() -> void:
+		_open_picker(button, battle_items(), func(chosen: String) -> void:
+			if chosen.is_empty():
+				return
+			var picked: BattleItem = BattleDex.get_item(chosen)
+			set_mega_item(form_name, picked.name if picked != null else chosen)
+			_build_sheet(), TBw2EventPanel.item_icon))
+	return button
+
+
+## The ids of the battle's items (what a Pokémon can hold in battle), Mega Stones first.
+static func battle_items() -> PackedStringArray:
+	var stones: PackedStringArray = PackedStringArray()
+	var rest: PackedStringArray = PackedStringArray()
+	for id: String in BattleDex.get_all_ids("items"):
+		if id.ends_with("ite") or id.ends_with("itex") or id.ends_with("itey") or id.ends_with("itez"):
+			stones.append(id)
+		else:
+			rest.append(id)
+	stones.sort()
+	rest.sort()
+	return stones + rest
+
+
+func ask_add_mega() -> TDialog:
+	var dialog: TDialog = TDialog.new()
+	dialog.title = "APP_CREATURES_ADD_MEGA"
+	var grid: GridContainer = GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", TTokens.SPACE_M)
+	grid.add_theme_constant_override("v_separation", TTokens.SPACE_S)
+	var suffix: LineEdit = LineEdit.new()
+	suffix.text = "Mega" if TSpeciesFiles.megas_of(project_dir, species_name).is_empty() else "Mega-X"
+	suffix.custom_minimum_size = Vector2(260, 0)
+	grid.add_child(TUi.label("APP_CREATURES_MEGA_SUFFIX", TTokens.FIELD_LABEL))
+	grid.add_child(suffix)
+	var item: Array[String] = [""]
+	var item_button: Button = _picker_button("", "APP_CREATURES_NO_ITEM")
+	item_button.pressed.connect(func() -> void:
+		_open_picker(item_button, battle_items(), func(chosen: String) -> void:
+			var picked: BattleItem = BattleDex.get_item(chosen) if not chosen.is_empty() else null
+			item[0] = picked.name if picked != null else ""
+			item_button.text = item[0] if not item[0].is_empty() else tr("APP_CREATURES_NO_ITEM")
+			item_button.icon = TBw2EventPanel.item_icon(chosen), TBw2EventPanel.item_icon))
+	grid.add_child(TUi.label("APP_CREATURES_MEGA_STONE", TTokens.FIELD_LABEL))
+	grid.add_child(item_button)
+	dialog.content.add_child(grid)
+	var problem: Label = TUi.label("", TTokens.CAPTION)
+	problem.modulate = Color(1.0, 0.55, 0.55)
+	dialog.content.add_child(problem)
+	dialog.add_action("UI_CANCEL", TTokens.SECONDARY_BUTTON, true)
+	dialog.add_action("APP_EDITOR_CREATE", TTokens.PRIMARY_BUTTON).pressed.connect(func() -> void:
+		if item[0].is_empty():
+			problem.text = tr("APP_CREATURES_MEGA_NEEDS_STONE")
+			return
+		var made: String = add_mega(suffix.text, item[0])
+		if made.is_empty():
+			problem.text = tr("APP_CREATURES_NAME_TAKEN")
+			return
+		dialog.close()
+		_build_sheet())
+	TUi.overlay_host(self).add_child(dialog)
+	return dialog
+
+
+func _build_fusion() -> void:
+	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_S)
+	var from: Dictionary = TSpeciesFiles.fused_from(project_dir, species_name)
+	if not from.is_empty():
+		box.add_child(_title(&"layers", "APP_CREATURES_FUSED_FORM"))
+		var text: Label = TUi.wrapped_label(tr("APP_CREATURES_FUSED_FROM").format(from), TTokens.SECONDARY_TEXT)
+		text.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		box.add_child(text)
+		var base: String = str(from["base"])
+		var go: Button = TUi.button(tr("APP_CREATURES_OPEN_BASE").format({"species": base}), TTokens.SECONDARY_BUTTON, &"chevron_right")
+		go.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		go.pressed.connect(func() -> void: show_species(base))
+		box.add_child(go)
+		_sheet.add_child(_card(box, TTokens.SPACE_M))
+		return
+	var head: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
+	var title: Control = _title(&"layers", "APP_CREATURES_FUSIONS")
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(title)
+	var add: Button = TUi.button("APP_CREATURES_ADD_FUSION", TTokens.SECONDARY_BUTTON, &"plus")
+	add.pressed.connect(func() -> void:
+		add_fusion("", "", "")
+		_build_sheet())
+	head.add_child(add)
+	box.add_child(head)
+	box.add_child(TUi.wrapped_label("APP_CREATURES_FUSIONS_HINT", TTokens.CAPTION))
+	var fusion_list: Array[Dictionary] = fusions()
+	if fusion_list.is_empty():
+		box.add_child(TUi.label("APP_CREATURES_NO_FUSIONS", TTokens.SECONDARY_TEXT))
+	for i: int in fusion_list.size():
+		box.add_child(_fusion_row(i, fusion_list[i]))
+	_sheet.add_child(_card(box, TTokens.SPACE_M))
+
+
+func _fusion_row(index: int, fusion: Dictionary) -> Control:
+	var rows: VBoxContainer = TUi.vbox(TTokens.SPACE_XS)
+	var row: HFlowContainer = HFlowContainer.new()
+	row.add_theme_constant_override("h_separation", TTokens.SPACE_M)
+	row.add_theme_constant_override("v_separation", TTokens.SPACE_S)
+	var icon_of: Callable = func(shown: String) -> Texture2D: return TSpeciesArt.menu_icon(project_dir, shown, ICON)
+	for part: Array in [["partner", "APP_CREATURES_FUSION_PARTNER"], ["result", "APP_CREATURES_FUSION_RESULT"]]:
+		var key: String = str(part[0])
+		row.add_child(TUi.label(str(part[1]), TTokens.FIELD_LABEL))
+		var shown: String = str(fusion.get(key, ""))
+		var button: Button = _picker_button(shown, "APP_CREATURES_NONE")
+		button.icon = icon_of.call(shown) if not shown.is_empty() else null
+		button.custom_minimum_size = Vector2(200, 0)
+		button.pressed.connect(func() -> void:
+			_open_picker(button, PackedStringArray(), func(chosen: String) -> void:
+				set_fusion_field(index, key, chosen)
+				_build_sheet(), icon_of))
+		row.add_child(button)
+	row.add_child(TUi.label("APP_CREATURES_FUSION_ITEM", TTokens.FIELD_LABEL))
+	var item: String = str(fusion.get("item", ""))
+	var item_id: String = BattleUtils.to_id(item)
+	var item_button: Button = _picker_button(item, "APP_CREATURES_NO_ITEM")
+	item_button.icon = TBw2EventPanel.item_icon(item_id)
+	item_button.custom_minimum_size = Vector2(200, 0)
+	item_button.pressed.connect(func() -> void:
+		_open_picker(item_button, TBw2EventPanel.item_ids(), func(chosen: String) -> void:
+			var made: TItem = TItems.item(StringName(chosen)) if not chosen.is_empty() else null
+			set_fusion_field(index, "item", made.name if made != null else chosen)
+			_build_sheet(), TBw2EventPanel.item_icon))
+	row.add_child(item_button)
+	row.add_child(_remove_button(func() -> void:
+		remove_fusion(index)
+		_build_sheet()))
+	rows.add_child(row)
+	var moves: Dictionary = fusion.get("moves", {}) as Dictionary
+	if not moves.is_empty():
+		var changes: PackedStringArray = PackedStringArray()
+		for move: Variant in moves:
+			changes.append("%s → %s" % [TTrainersPanel.move_name(str(move)), TTrainersPanel.move_name(str(moves[move]))])
+		var line: Label = TUi.label(tr("APP_CREATURES_FUSION_MOVES").format({"moves": ", ".join(changes)}), TTokens.CAPTION)
+		line.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		rows.add_child(line)
+	return _card(rows, TTokens.SPACE_S)
 
 
 func _show_graphics() -> void:

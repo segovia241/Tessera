@@ -11,7 +11,7 @@ const LEARN_KINDS: Dictionary[String, String] = {"levelup": "L", "tm": "M", "egg
 ## Every field the Creatures module edits on a species (Restore original removes them).
 const FIELDS: PackedStringArray = ["types", "base_stats", "abilities", "catch_rate", "base_exp", "growth", "ev_yield",
 	"gender", "gender_ratio", "height_m", "weight_kg", "egg_groups", "learnset", "prevo", "evos", "evo_type", "evo_level",
-	"evo_item", "evo_move", "evo_condition"]
+	"evo_item", "evo_move", "evo_condition", "required_item", TBw2Fusion.FIELD]
 ## How a species evolves, kept on it.
 const EVOLUTION_FIELDS: PackedStringArray = ["prevo", "evos", "evo_type", "evo_level", "evo_item", "evo_move", "evo_condition"]
 ## A new species' fields when it copies none.
@@ -340,6 +340,119 @@ static func create(project_dir: String, species_name: String, num: int, copy_of:
 	data["num"] = num
 	write(project_dir, shown, data)
 	return shown
+
+
+## The Mega Evolutions of `base` as the game will have them: Tessera's Mega forms and the project's
+## own, each {name, item (the stone's name), own (made by the project)}.
+static func megas_of(project_dir: String, base: String) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var species: BattleSpecies = original(base)
+	if species != null and not is_new(project_dir, base):
+		for form_name: String in species.other_formes:
+			var form: BattleSpecies = original(form_name)
+			if form != null and form.forme.begins_with("Mega"):
+				out.append({"name": form.name, "item": str(read(project_dir, form.name).get("required_item", form.required_item)), "own": false})
+	if not DirAccess.dir_exists_absolute(folder(project_dir)):
+		return out
+	for file_name: String in DirAccess.get_files_at(folder(project_dir)):
+		if file_name.get_extension() != "json":
+			continue
+		var data: Dictionary = read(project_dir, file_name.get_basename())
+		var raw: Dictionary = data.get("showdown", {}) as Dictionary if data.get("showdown") is Dictionary else {}
+		if bool(data.get("new", false)) and str(raw.get("baseSpecies", "")) == base and str(raw.get("forme", "")).begins_with("Mega"):
+			var shown: String = str(data.get("name", raw.get("name", "")))
+			out.append({"name": shown, "item": mega_item(project_dir, shown), "own": true})
+	return out
+
+
+## The stone a Mega form of the project's own Mega Evolves with.
+static func mega_item(project_dir: String, form_name: String) -> String:
+	var data: Dictionary = read(project_dir, form_name)
+	var raw: Dictionary = data.get("showdown", {}) as Dictionary if data.get("showdown") is Dictionary else {}
+	return str(data.get("required_item", raw.get("requiredItem", "")))
+
+
+## Whether `species_name` is a Mega form (Tessera's or the project's).
+static func is_mega(project_dir: String, species_name: String) -> bool:
+	var data: Dictionary = read(project_dir, species_name)
+	if data.get("showdown") is Dictionary:
+		return str((data["showdown"] as Dictionary).get("forme", "")).begins_with("Mega")
+	var species: BattleSpecies = original(species_name)
+	return species != null and species.forme.begins_with("Mega")
+
+
+## Makes a Mega form of the project's own for `base` (`suffix` "Mega", "Mega-X"...) that Mega Evolves
+## with `item` (a stone's name), starting with the base's types, stats and abilities. Returns its name,
+## "" when the name is taken.
+static func add_mega(project_dir: String, base: String, suffix: String, item: String) -> String:
+	var forme: String = suffix.strip_edges()
+	if forme.is_empty():
+		forme = "Mega"
+	var shown: String = "%s-%s" % [base, forme]
+	if not name_problem(project_dir, shown).is_empty():
+		return ""
+	var abilities: Dictionary = {}
+	var ability_ids: Dictionary = value(project_dir, base, "abilities") as Dictionary
+	for slot: Variant in ability_ids:
+		var ability: BattleAbility = BattleDex.get_ability(str(ability_ids[slot]))
+		abilities[str(slot)] = ability.name if ability != null else str(ability_ids[slot])
+	var stats: Dictionary = value(project_dir, base, "base_stats") as Dictionary
+	var raw: Dictionary = {"num": number_of(project_dir, base), "name": shown, "baseSpecies": base, "forme": forme,
+		"types": value(project_dir, base, "types"), "baseStats": stats.duplicate(), "abilities": abilities,
+		"heightm": float(value(project_dir, base, "height_m")), "weightkg": float(value(project_dir, base, "weight_kg")),
+		"eggGroups": value(project_dir, base, "egg_groups"), "requiredItem": item}
+	var gender: String = str(value(project_dir, base, "gender"))
+	if not gender.is_empty():
+		raw["gender"] = gender
+	write(project_dir, shown, {"new": true, "name": shown, "num": int(raw["num"]), "showdown": raw})
+	return shown
+
+
+## Sets the stone a Mega form Mega Evolves with (Tessera's own stone again removes the change).
+static func set_mega_item(project_dir: String, form_name: String, item: String) -> Error:
+	var form: BattleSpecies = original(form_name)
+	if form != null and not is_new(project_dir, form_name) and BattleUtils.to_id(form.required_item) == BattleUtils.to_id(item):
+		return set_field(project_dir, form_name, "required_item", null)
+	return set_field(project_dir, form_name, "required_item", item)
+
+
+## The Pokédex number of a species (Tessera's or the project's).
+static func number_of(project_dir: String, species_name: String) -> int:
+	var data: Dictionary = read(project_dir, species_name)
+	if data.has("num"):
+		return int(data["num"])
+	var species: BattleSpecies = original(species_name)
+	return species.num if species != null else 0
+
+
+## The fusions of a base species as the game will have them (`TBw2Fusion`): the project's list when
+## it has one, else Tessera's.
+static func fusions_of(project_dir: String, base: String) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var data: Dictionary = read(project_dir, base)
+	var list: Variant = data.get(TBw2Fusion.FIELD) if data.has(TBw2Fusion.FIELD) else TBw2Fusion.table().get(base, [])
+	for fusion: Variant in list as Array if list is Array else []:
+		if fusion is Dictionary:
+			out.append((fusion as Dictionary).duplicate(true))
+	return out
+
+
+## Writes the whole list of a species' fusions to the project.
+static func write_fusions(project_dir: String, base: String, fusions: Array[Dictionary]) -> Error:
+	return set_field(project_dir, base, TBw2Fusion.FIELD, fusions)
+
+
+## The fusion a species is the result of, {base, partner, item} ({} when none).
+static func fused_from(project_dir: String, species_name: String) -> Dictionary:
+	var bases: PackedStringArray = PackedStringArray(TBw2Fusion.table().keys())
+	var base: String = base_name(species_name)
+	if not bases.has(base):
+		bases.append(base)
+	for candidate: String in bases:
+		for fusion: Dictionary in fusions_of(project_dir, candidate):
+			if str(fusion.get("result", "")) == species_name:
+				return {"base": candidate, "partner": str(fusion.get("partner", "")), "item": str(fusion.get("item", ""))}
+	return {}
 
 
 ## Deletes a species of the project's own, and takes it out of the evolutions of the others.

@@ -13,7 +13,14 @@ extends RefCounted
 ## `evo_type`, `evo_level`, `evo_item`, `evo_move`, `evo_condition`), `learnset`
 ## (`{"levelup": [[level, move id], ...], "tm": [...], "egg": [...], "tutor": [...]}`, which replaces
 ## the species' whole learnset), and B2W2's data the Dex lacks: `catch_rate`, `base_exp`, `ev_yield`
-## (`{stat: points}`, `TBw2SpeciesData`) and `growth` (a `TPokemonGrowth` curve).
+## (`{stat: points}`, `TBw2SpeciesData`) and `growth` (a `TPokemonGrowth` curve). On a Mega form,
+## `required_item` (the item's name) is the Mega Stone it Mega Evolves with.
+##
+## Mega Evolutions: the battle simulator takes a Mega from the stone (`megaStone`: base species to
+## Mega form), so the stones are laid over too (`resolve_item`, from `mega_stones`): a Mega form of the
+## project's own (a `new` file whose `showdown` entry has a `Mega` forme and `requiredItem`, made in
+## the Creatures module's Mega page) is added to its stone, and a Tessera Mega given another
+## `required_item` moves from its stone to that one.
 
 const DIR: String = "res://data/species"
 ## The generation the project's learnset entries are written as: the newest, the one
@@ -23,6 +30,8 @@ const LEARNSET_GEN: String = "9"
 static var _cache: Dictionary[String, Dictionary] = {}
 static var _new_ids: PackedStringArray = PackedStringArray()
 static var _listed: bool = false
+static var _megas: Dictionary[String, Dictionary] = {}
+static var _megas_read: bool = false
 
 
 ## The project's data for a species id (empty when it changes nothing).
@@ -57,6 +66,8 @@ static func new_ids() -> PackedStringArray:
 
 ## Forgets what was read (after the files changed).
 static func forget() -> void:
+	_megas.clear()
+	_megas_read = false
 	_cache.clear()
 	_new_ids = PackedStringArray()
 	_listed = false
@@ -147,6 +158,8 @@ static func apply(species: BattleSpecies, changes: Dictionary) -> void:
 	for key: String in ["color", "gender", "prevo", "evo_type", "evo_item", "evo_move", "evo_condition"]:
 		if changes.has(key):
 			species.set(key, str(changes[key]))
+	if changes.has("required_item"):
+		species.required_item = str(changes["required_item"])
 	if changes.has("evo_level"):
 		species.evo_level = int(changes["evo_level"])
 	if changes.has("gender_ratio"):
@@ -162,6 +175,74 @@ static func apply(species: BattleSpecies, changes: Dictionary) -> void:
 			species.set(key, values)
 	if changes.has("learnset"):
 		species.learnset = learnset_of(changes["learnset"] as Dictionary)
+
+
+## The Mega Stones the project changes: {item id: {base species: Mega form, or "" when the project
+## took that species' Mega off the item}}.
+static func mega_stones() -> Dictionary[String, Dictionary]:
+	if _megas_read:
+		return _megas
+	_megas_read = true
+	_megas = {}
+	if not DirAccess.dir_exists_absolute(DIR):
+		return _megas
+	for file: String in DirAccess.get_files_at(DIR):
+		if file.get_extension() != "json":
+			continue
+		var id: String = file.get_basename()
+		var changes: Dictionary = data(id)
+		var raw: Dictionary = changes.get("showdown", {}) as Dictionary if changes.get("showdown") is Dictionary else {}
+		if bool(changes.get("new", false)) and str(raw.get("forme", "")).begins_with("Mega"):
+			var item: String = str(changes.get("required_item", raw.get("requiredItem", "")))
+			if not item.is_empty():
+				_mega_on(BattleUtils.to_id(item), str(raw.get("baseSpecies", "")), str(raw.get("name", changes.get("name", id))))
+		elif changes.has("required_item"):
+			var path: String = BattleDex.entry_path("species", id)
+			var original: BattleSpecies = load(path) as BattleSpecies if ResourceLoader.exists(path) else null
+			if original == null or not original.forme.begins_with("Mega"):
+				continue
+			var old_item: String = BattleUtils.to_id(original.required_item)
+			var new_item: String = BattleUtils.to_id(str(changes["required_item"]))
+			if old_item != new_item:
+				if not old_item.is_empty() and not (_megas.get(old_item, {}) as Dictionary).has(original.base_species):
+					_mega_on(old_item, original.base_species, "")
+				if not new_item.is_empty():
+					_mega_on(new_item, original.base_species, original.name)
+	return _megas
+
+
+static func _mega_on(item: String, base: String, form: String) -> void:
+	if not _megas.has(item):
+		_megas[item] = {}
+	(_megas[item] as Dictionary)[base] = form
+
+
+## The item `id` with the project's Mega Evolutions laid over it (`mega_stones`): `item` itself when
+## the project changes none, else a copy whose `mega_stone` and `item_user` have them.
+static func resolve_item(id: String, item: BattleItem) -> BattleItem:
+	var changes: Dictionary = mega_stones().get(BattleUtils.to_id(id), {}) as Dictionary
+	if changes.is_empty() or item == null:
+		return item
+	var out: BattleItem = item.duplicate() as BattleItem
+	var stones: Dictionary[String, String] = out.mega_stone.duplicate()
+	var users: PackedStringArray = out.item_user.duplicate()
+	for base: Variant in changes:
+		var form: String = str(changes[base])
+		if form.is_empty():
+			stones.erase(str(base))
+			users.erase(str(base))
+		else:
+			stones[str(base)] = form
+			if not users.has(str(base)):
+				users.append(str(base))
+	out.mega_stone = stones
+	out.item_user = users
+	var keys: PackedStringArray = out.raw_keys.duplicate()
+	for key: String in ["megaStone", "itemUser"]:
+		if not keys.is_empty() and not keys.has(key):
+			keys.append(key)
+	out.raw_keys = keys
+	return out
 
 
 ## A learnset in the Dex's form from the project's (`levelup` [level, move] pairs, `tm`, `egg` and

@@ -1,0 +1,14 @@
+{
+	"Kyurem": [
+		{"partner": "Reshiram", "item": "DNA Splicers", "result": "Kyurem-White", "moves": {"glaciate": "iceburn", "scaryface": "fusionflare"}},
+		{"partner": "Zekrom", "item": "DNA Splicers", "result": "Kyurem-Black", "moves": {"glaciate": "freezeshock", "scaryface": "fusionbolt"}}
+	],
+	"Necrozma": [
+		{"partner": "Solgaleo", "item": "N-Solarizer", "result": "Necrozma-Dusk-Mane", "moves": {}},
+		{"partner": "Lunala", "item": "N-Lunarizer", "result": "Necrozma-Dawn-Wings", "moves": {}}
+	],
+	"Calyrex": [
+		{"partner": "Glastrier", "item": "Reins of Unity", "result": "Calyrex-Ice", "moves": {"confusion": "glaciallance"}},
+		{"partner": "Spectrier", "item": "Reins of Unity", "result": "Calyrex-Shadow", "moves": {"confusion": "astralbarrage"}}
+	]
+}

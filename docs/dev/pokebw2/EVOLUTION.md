@@ -31,6 +31,35 @@ the field shows it.
 keep the damage, the ability keeps its slot) and returns the moves the new species learns at its
 level, which the scene teaches with `TBw2MoveLearning`.
 
+## Fusions
+
+`TBw2Fusion` (addons/tessera_pokebw2/evolution/t_bw2_fusion.gd): a species takes another Pokémon of the
+party into itself with a key item, out of battle.
+
+| Base | Partner | Item | Becomes | Moves while fused |
+|---|---|---|---|---|
+| Kyurem | Reshiram | DNA Splicers | Kyurem-White | Glaciate → Ice Burn, Scary Face → Fusion Flare |
+| Kyurem | Zekrom | DNA Splicers | Kyurem-Black | Glaciate → Freeze Shock, Scary Face → Fusion Bolt |
+| Necrozma | Solgaleo | N-Solarizer | Necrozma-Dusk-Mane | — |
+| Necrozma | Lunala | N-Lunarizer | Necrozma-Dawn-Wings | — |
+| Calyrex | Glastrier | Reins of Unity | Calyrex-Ice | Confusion → Glacial Lance |
+| Calyrex | Spectrier | Reins of Unity | Calyrex-Shadow | Confusion → Astral Barrage |
+
+Tessera's table is `addons/tessera_pokebw2/species/fusions.json`; a project's list for a species is
+its `fusions` field (the Creatures module's Fusion page), which replaces Tessera's. Using the item
+from the Bag (`TItemUse`, field effect `bw2_field_28`, B2W2's DNA Splicers; `TBw2Items` gives it to any
+item a fusion uses) asks for the Pokémon, then for the partner, on the party screen. The partner
+leaves the party and is kept inside the fused Pokémon (`TPokemon.fused`, its save shape with
+`fused_from`, saved with it); the moves of `moves` change, with full PP. The item on the fused
+Pokémon separates them when the party has room (else "There's no room in your party to separate
+them."). Key items: never used up. The N-Solarizer, N-Lunarizer and Reins of Unity are not B2W2's:
+they are in `items/data/items_newer.json` (no icon).
+
+Not done: B2W2's fusion animation (the screen shows only the message); Kyurem's moves change as in
+B2W2, Necrozma's not at all, Calyrex's as Sword and Shield's Confusion only. Tried in the test game
+(2026-12-01): the DNA Splicers from the Bag fused Kyurem and Zekrom into Kyurem-Black (Freeze Shock,
+Fusion Bolt) and separated them. Tests: `tests/pokebw2/test_fusion.gd`.
+
 ## The scene
 
 `TBw2EvolutionScreen` follows `shinka_demo.c`, `shinka_demo_view.c` and `shinka_demo_effect.c` frame
