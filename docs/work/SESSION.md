@@ -147,7 +147,115 @@ The owner asked for this to be written for the next session. It adds to what is 
 - **Memory.** The PC was often near 11 GB; `tests/mem_guard.sh` waited several times. Never start a
   second Godot on the same tree to save time; say to the owner when the guard waits long.
 
-## Where the work stands (2026-12-01 evening, branch `integration`)
+## How the owner works (added 2026-12-02, after the editor and water session)
+
+The owner asked for this to be checked and written for the next session. It adds to what is above.
+
+- **A message starts with "commitea"** when the last work was accepted: commit it first (naming the
+  files, one commit), then do what follows. A message without it means the last work stays
+  uncommitted; say so at the end of each report ("sin commitear"). Never push: nobody asked.
+- **"Genera una rama"**: a new branch from where the work is (`water-shader` was made from
+  `integration`, not from `branch-alfa`), after committing what was pending.
+- **Requests about the editor** come as a list in one message (five or six things). Do all of them,
+  each with its texts in `app/i18n/app.csv` (en, es), its test, a picture of the screen, and the
+  page of `docs/dev` that describes it.
+- **A look is found by rounds** (the water took seven): the owner sends a reference picture, then
+  short reactions ("no termina de convencerme", "muy ruidoso", "se corta"). Each round: change, run
+  it in the test game, look at the pictures before sending, send them, say what still differs from
+  the reference, and name the parameters that would move it. Do not defend the last version; when the
+  owner changes the approach ("para el agua no trabajamos con tiles") take the new one whole.
+- **A message can arrive in the middle of a turn**, sometimes with a picture marked in red. Answer it
+  in the same turn, with the rest of the work.
+- **Pictures go to the owner with `SendUserFile`** (the owner follows from the phone): a sheet of
+  several moments for anything that moves, and a close-up at 2x with nearest scaling. Always
+  with a caption that says what each part is.
+- **"Analiza" / "revisa si..."**: read and measure, change nothing, answer with numbers, then a
+  recommendation and a question. The owner then says "vamos a solucionar el punto 1".
+- **Reports**: Spanish, the answer first, short labelled points, a table only for facts, and always
+  "Sin verificar" with what was not seen or measured (sound cannot be heard from here; movement is
+  seen in frames, not video; nothing was measured on the phone).
+- **The app's editor panels are built in code** (`app/screens`, `app/modules`, `app/tools`: a class
+  per panel, `TUi` helpers, `TTokens` styles), as the ones before them; UI.md's scenes are for the
+  game's screens. The owner has not asked to change that.
+- **Unasked findings are reported, not fixed** (82 trainer classes whose music Tessera does not ship,
+  the wild battle music not in the Music tab).
+
+## Lessons of 2026-12-02
+
+- **The game moves a map's drawn layers out of the map** into `TMapStream` (cut in bands, under
+  `TesseraMapStream/<map>`), also the main map's own when it has connections. Something that must be
+  drawn between layers is attached where the layers are handed over (`TMapNeighbors.setup`,
+  `_attach`), as a child of a layer, not in `TesseraMap.build`. `find_children` does not see internal
+  children: walk `get_children(true)`.
+- **A template folder with `.gdignore`** (`templates/pokebw2/maps`) cannot be loaded as a resource
+  from the repository, and a tool that skips ignored folders skips the maps there. A real game
+  project has no such file.
+- **The game draws at 640x360** (viewport stretch): a capture is 640x360 whatever `--resolution`
+  says; one fragment is one game pixel when the camera's zoom is 1.
+- **Godot 4.7 audio**: an OGG or MP3 loops back to `loop_offset` only at the file's end; a WAV has
+  `loop_begin` and `loop_end`. `AudioStreamOggVorbis.get_tags()` reads `LOOPSTART` / `LOOPLENGTH`;
+  `AudioStreamPlayback.mix_audio` decodes any stream to samples without an audio editor. Headless,
+  an `AudioStreamPlayer` does not advance: test what plays, not its position.
+- **Check an engine fact in the engine** before answering (a three-line script with `ClassDB`), not
+  from memory.
+- **A noise texture made of one size of value noise shows its grid** as blocks once cut in hard
+  steps; sum three sizes and cut in more steps.
+- **A line drawn as `abs(field - level) < width` breaks** where the field is steep: divide by the
+  field's slope for one thickness.
+- **`godot --import` prints about 211 engine errors** (`_scan_filesystem`) on the test game, with or
+  without a change: they are not from the work.
+- **Python edit scripts** that assert the old text is there once catch a wrong edit at once; after an
+  edit made with `sed` or Python the file must be read again before the edit tool is used on it.
+- **`cd` into `~/.cache`** in a command leaves the shell outside the repository: start each command
+  with `cd /home/noom/Documents/GitHub/Tessera`.
+
+## Where the work stands (2026-12-02, branch `water-shader`)
+
+`water-shader` was made from `integration` at `25bd214f` and is at `250470bd`; nothing after
+`3b750231` is pushed (16 commits on `integration`, 4 more on `water-shader`). `main` stays at
+`05309707`. Read first, by subject:
+
+| Subject | Page |
+|---|---|
+| Water and lava surfaces, reflections, how to change them | docs/dev/WATER.md |
+| Music loops, the Tools module's loop tool | docs/dev/MUSIC.md |
+| Trainers module (Trainers, Classes, Music tabs), deleting a map, map border, tile sheets | docs/dev/MAP_EDITOR.md |
+| Credits, Languages, Regions modules | docs/dev/CREDITS.md, LANGUAGES.md, REGIONS.md |
+| Creatures module, PokéAPI buttons, forms | docs/dev/pokebw2/CREATURES.md |
+
+Done on 2026-12-02, in order: trainer validation for events; the Trainers module's Classes tab and
+the class picker with sprites and a search (a project's own classes in `data/trainer_classes.json`,
+tried in a battle against one); its Music tab (`data/battle_music.json`); music that loops from its
+loop point and the Tools module with Music loops; Delete map (`TMapDelete`, the project's trash);
+then on `water-shader` the water and lava surfaces (`TWaterView`), with the behaviors `water_edge`,
+`shore`, `lava`, `lava_edge` painted in the Collision tab.
+
+Scripts used to try things, in TesseraTestKit (run them in the test game, in a window, RAM.md):
+`trainers/classes_shots.gd` (editor pictures), `trainers/own_class/setup.gd` and `play.gd` (a class
+of the project's own in a trainer battle), `tools/loops/make.gd`, `check.gd`, `shot.gd` (the loop
+tool), `maps/delete/delete.gd`, `play_all.gd`, `shots.gd` (delete a map in a copy of the test game,
+then open every map), `maps/water/shots.gd` (water pictures; a fourth argument `lava`). The test
+game now holds a class `motorista`, a trainer `motorista_max`, `assets/audio/loop_work/` and a music
+made by the loop tool; the copy `~/.cache/tessera_tests/map_delete_game` has no Route 101.
+
+Pending, known to the owner or to ask:
+
+- Water: only seen on Route 104, in frames, on the desktop; cost on the phone not measured (it reads
+  the picture drawn so far, one copy for each map in view); no lava map in the template; a `shore`
+  cell not seen in a real map; the app's map editor does not show the surfaces; the reference
+  picture's bridge shadow on the water is not done; a character at a map's edge is not reflected on
+  the next map.
+- Owner's questions not answered yet: keep the nextsprites battle sprites in the template (against
+  `757fdd6c`)? move `main`? push?
+- Trainer classes: Tessera ships 6 trainer tracks and 7 class sprites; 82 classes are silent on
+  spotting, 26 in battle, 21 on victory until their tracks are imported from pokebw2. The wild battle
+  music is fixed, not in the Music tab.
+- Delete map: no restore from the trash; a save made inside a deleted map does not continue.
+- Loop tool and class sprite import: the file pickers were not used with the mouse; nothing was tried
+  in the Android editor.
+- `test_wild_overworld` and `test_modules_isolation` still fail one check each, as before.
+
+## Where the work stood (2026-12-01 evening, branch `integration`)
 
 `integration` was pushed at `3b750231`; `main` stays at `05309707` (the owner was not asked yet to move
 it). Pre-release `android-3b750231` has the two APKs of that commit (not tried on a device). Read
