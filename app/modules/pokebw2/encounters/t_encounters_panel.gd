@@ -8,7 +8,11 @@ extends VBoxContainer
 ## - The kind of encounter shown, a picker of every kind (grass, dark grass, Surf, fishing, the
 ##   rods… with how many slots each has filled), and its rate; then its slots as a table: number,
 ##   chance (fixed by the game for each slot, as B2W2's `odds` tables), the species as a picker
-##   button with its icon (opens `TSpeciesPicker`, whose first row empties the slot) and the levels.
+##   button with its icon (opens `TSpeciesPicker` with each species once, whose first row empties the
+##   slot), its form when the species has forms that can be met in the wild (Zorua or Zorua of Hisui,
+##   Basculin's stripes, Deerling's seasons... and Random: a random one of them each time, B2W2's
+##   `WILD_ENC_FORM_RANDOM`; never a Mega, Primal, Gigantamax, Totem or battle-only form,
+##   `TBw2WildPokemon.can_be_wild`) and the levels.
 ## - A summary of the kind: the chance its filled slots cover, slots filled, level range, the most
 ##   common species.
 ## - Without a table, an empty state with the ways to start.
@@ -41,6 +45,8 @@ const KIND_ICONS: Dictionary[StringName, StringName] = {
 const SEASON_KEYS: PackedStringArray = ["APP_ENCOUNTERS_ALL_YEAR", "APP_ENCOUNTERS_SPRING", "APP_ENCOUNTERS_SUMMER", "APP_ENCOUNTERS_AUTUMN", "APP_ENCOUNTERS_WINTER"]
 ## The group of the labels that show a slot's chance.
 const ODDS_GROUP: StringName = &"encounter_odds"
+## `set_form`'s value for a random form.
+const RANDOM_FORM: String = "*random*"
 
 var project_dir: String = ""
 var data: TMapEncounters = null
@@ -54,6 +60,7 @@ var picker: TSpeciesPicker = null
 var _body: VBoxContainer = null
 var _picking: int = -1
 var _icons: Dictionary[String, Texture2D] = {}
+var _index: Array = []
 
 
 func _init(p_project_dir: String = "", map: TEditorMap = null) -> void:
@@ -111,8 +118,60 @@ func show_kind(value: StringName) -> void:
 func set_species(index: int, species_name: String) -> void:
 	var slots: Array[TBw2EncounterSlot] = _filled_slots()
 	slots[index].species = species_name
+	slots[index].form = 0
 	_store(slots)
 	rebuild()
+
+
+## Sets a slot's form: a form's name, or `RANDOM_FORM` for a random one of the species' wild forms
+## each time.
+func set_form(index: int, form_name: String) -> void:
+	var slots: Array[TBw2EncounterSlot] = _filled_slots()
+	if form_name == RANDOM_FORM:
+		slots[index].species = base_of(slots[index].species)
+		slots[index].form = TBw2EncounterSlot.FORM_RANDOM
+	else:
+		slots[index].species = form_name
+		slots[index].form = 0
+	_store(slots)
+	rebuild()
+
+
+## The species `species_name` is a form of (itself for a species).
+func base_of(species_name: String) -> String:
+	for entry: Variant in species_index():
+		for form: Variant in (entry as Dictionary).get("forms", []):
+			if str((form as Dictionary).get("name", "")) == species_name:
+				return str((entry as Dictionary).get("name", species_name))
+	return species_name
+
+
+## The forms of the species of `species_name` that can be met in the wild (the species first).
+func wild_forms(species_name: String) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var base: String = base_of(species_name)
+	for entry: Variant in species_index():
+		if str((entry as Dictionary).get("name", "")) != base:
+			continue
+		for form: Variant in (entry as Dictionary).get("forms", []):
+			var shown: String = str((form as Dictionary).get("name", ""))
+			if TBw2WildPokemon.can_be_wild(str((form as Dictionary).get("forme", "")), TSpeciesFiles.is_battle_only(project_dir, shown) and shown != base):
+				out.append(form as Dictionary)
+	return out
+
+
+## The species of the project and Tessera, each once (what the species picker lists).
+func species_names() -> PackedStringArray:
+	var out: PackedStringArray = PackedStringArray()
+	for entry: Variant in species_index():
+		out.append(str((entry as Dictionary).get("name", "")))
+	return out
+
+
+func species_index() -> Array:
+	if _index.is_empty():
+		_index = TSpeciesArt.species_index(project_dir)
+	return _index
 
 
 ## Sets a slot's levels and writes the table.
@@ -279,6 +338,10 @@ func _slot_row(index: int, slot: TBw2EncounterSlot, chance: int) -> Control:
 	row.add_child(number)
 	row.add_child(_odds_badge(chance))
 	row.add_child(_species_button(index, slot))
+	if not slot.is_empty():
+		var forms: Array[Dictionary] = wild_forms(slot.species)
+		if forms.size() > 1:
+			row.add_child(_form_picker(index, slot, forms))
 	var lowest: SpinBox = _level(slot.min_level)
 	var highest: SpinBox = _level(slot.max_level)
 	lowest.value_changed.connect(func(_v: float) -> void: set_levels(index, int(lowest.value), int(highest.value)))
@@ -301,7 +364,7 @@ func _species_button(index: int, slot: TBw2EncounterSlot) -> Control:
 	species.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	species.custom_minimum_size = Vector2(0, 40)
 	species.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	species.text = slot.species if not slot.is_empty() else tr("APP_ENCOUNTERS_CHOOSE")
+	species.text = base_of(slot.species) if not slot.is_empty() else tr("APP_ENCOUNTERS_CHOOSE")
 	species.tooltip_text = "APP_ENCOUNTERS_PICK_TIP"
 	species.icon = _icon(slot.species) if not slot.is_empty() else TIcons.texture(&"plus", 16)
 	species.expand_icon = false
@@ -318,6 +381,26 @@ func _species_button(index: int, slot: TBw2EncounterSlot) -> Control:
 	species.add_child(arrow)
 	species.pressed.connect(_pick.bind(index, species))
 	return species
+
+
+## A slot's form: each wild form of its species, then Random.
+func _form_picker(index: int, slot: TBw2EncounterSlot, forms: Array[Dictionary]) -> OptionButton:
+	var picker_forms: OptionButton = OptionButton.new()
+	picker_forms.name = "FormPicker"
+	picker_forms.fit_to_longest_item = false
+	picker_forms.custom_minimum_size = Vector2(170, 40)
+	picker_forms.tooltip_text = "APP_ENCOUNTERS_FORM_TIP"
+	picker_forms.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	var values: PackedStringArray = PackedStringArray()
+	for form: Dictionary in forms:
+		var forme: String = str(form.get("forme", ""))
+		picker_forms.add_item(tr("APP_SPECIES_ART_FORM_BASE") if forme.is_empty() else forme.replace("-", " "))
+		values.append(str(form.get("name", "")))
+	picker_forms.add_item(tr("APP_ENCOUNTERS_FORM_RANDOM"))
+	values.append(RANDOM_FORM)
+	picker_forms.select(values.size() - 1 if slot.form == TBw2EncounterSlot.FORM_RANDOM else maxi(values.find(slot.species), 0))
+	picker_forms.item_selected.connect(func(i: int) -> void: set_form(index, values[i]))
+	return picker_forms
 
 
 ## A slot's chance in a soft accent pill (B2W2's fixed odds for that slot).
@@ -487,7 +570,7 @@ func _icon(species_name: String) -> Texture2D:
 func _pick(index: int, from: Control) -> void:
 	_picking = index
 	if picker == null:
-		picker = TSpeciesPicker.new(project_dir)
+		picker = TSpeciesPicker.new(project_dir, species_names())
 		picker.chosen.connect(func(species_name: String) -> void:
 			if _picking >= 0:
 				set_species(_picking, species_name))

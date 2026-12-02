@@ -93,6 +93,31 @@ func _test_panel(project: String) -> void:
 	panel.set_levels(4, 10, 20)
 	var saved: TBw2EncounterTable = TMapEncounters.new(project, map).load_table("route_104")
 	check(saved.surf.size() == 5 and saved.surf[4].species == "Wingull" and saved.surf[4].max_level == 20, "panel: a species and its levels are written")
+	check(panel.species_names().has("Zorua") and not panel.species_names().has("Zorua-Hisui") and not panel.species_names().has("Charizard-Mega-X"),
+		"panel: the species picker lists each species once")
+	panel.set_species(3, "Zorua")
+	await _frames(1)
+	var form_picker: OptionButton = panel.find_child("FormPicker", true, false) as OptionButton
+	check(form_picker != null and form_picker.item_count == 3 and form_picker.selected == 0, "panel: Zorua's slot picks a form: Normal, Hisui, Random")
+	panel.set_form(3, "Zorua-Hisui")
+	await _frames(1)
+	saved = TMapEncounters.new(project, map).load_table("route_104")
+	check(saved.surf[3].species == "Zorua-Hisui" and saved.surf[3].form == 0, "panel: Zorua of Hisui written to the slot")
+	var shown_texts: PackedStringArray = PackedStringArray()
+	for button: Node in panel.find_children("*", "Button", true, false):
+		shown_texts.append((button as Button).text)
+	check(shown_texts.has("Zorua") and not shown_texts.has("Zorua-Hisui"), "panel: the slot's button shows the species, the form its own picker")
+	form_picker = panel.find_child("FormPicker", true, false) as OptionButton
+	check(form_picker != null and form_picker.selected == 1, "panel: the picker shows Hisui")
+	panel.set_form(3, TEncountersPanel.RANDOM_FORM)
+	saved = TMapEncounters.new(project, map).load_table("route_104")
+	check(saved.surf[3].species == "Zorua" and saved.surf[3].form == TBw2EncounterSlot.FORM_RANDOM, "panel: a random form")
+	var charizard: PackedStringArray = PackedStringArray()
+	for form: Dictionary in panel.wild_forms("Charizard"):
+		charizard.append(str(form["name"]))
+	check_eq(charizard, PackedStringArray(["Charizard"]), "panel: Charizard's Megas and Gigantamax are not wild forms")
+	var basculin: int = panel.wild_forms("Basculin").size()
+	check(basculin == 3 and panel.wild_forms("Deerling").size() == 4, "panel: Basculin's three stripes, Deerling's four seasons (%d)" % basculin)
 	panel.set_rate(7)
 	check_eq(TMapEncounters.new(project, map).load_table("route_104").surf_rate, 7, "panel: the rate is written")
 	check(panel.project_tables().has("route_104") and panel.project_tables().size() > 1, "panel: the project's tables for Import and Preset")

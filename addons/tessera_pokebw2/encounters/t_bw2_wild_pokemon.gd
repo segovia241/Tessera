@@ -251,8 +251,10 @@ static func _from_slot(slot: TBw2EncounterSlot, rng: TBw2EncounterRandom) -> Par
 	param.species = slot.species
 	var forms: PackedStringArray = form_names(slot.species)
 	if slot.form == TBw2EncounterSlot.FORM_RANDOM:
-		param.form = rng.lc_alt(forms.size())
-		param.species = forms[param.form] if param.form < forms.size() else slot.species
+		var wild: PackedStringArray = wild_forms(slot.species)
+		var picked: int = rng.lc_alt(wild.size())
+		param.species = wild[picked] if picked < wild.size() else slot.species
+		param.form = maxi(forms.find(param.species), 0)
 	elif slot.form >= forms.size():
 		param.form = 0
 	else:
@@ -293,6 +295,37 @@ static func _higher_level(setup: Setup, slots: Array[TBw2EncounterSlot], param: 
 
 
 ## The species and its other forms (base first), as Showdown names them.
+## The forms of a species that can be met in the wild, in the Dex's order (`formeOrder`, else the
+## species and its other forms, then its cosmetic forms): every form but those only in battle (Mega,
+## Primal, Gigantamax, `battleOnly`) and the Totems. What a slot's random form picks from.
+static func wild_forms(species_name: String) -> PackedStringArray:
+	var out: PackedStringArray = PackedStringArray()
+	var entry: BattleSpecies = BattleDex.get_species(species_name)
+	if entry == null:
+		out.append(species_name)
+		return out
+	var base: BattleSpecies = BattleDex.get_species(entry.base_species) if not entry.base_species.is_empty() else entry
+	if base == null:
+		base = entry
+	var names: Array = base.extra.get("formeOrder", []) as Array if base.extra.get("formeOrder") is Array else []
+	if names.is_empty():
+		names = [base.name] + Array(base.other_formes) + (base.extra.get("cosmeticFormes", []) as Array if base.extra.get("cosmeticFormes") is Array else [])
+	for name: Variant in names:
+		var form: BattleSpecies = BattleDex.get_species(str(name))
+		if form != null and can_be_wild(form.forme, form.extra.has("battleOnly")) and not out.has(form.name):
+			out.append(form.name)
+	if out.is_empty():
+		out.append(base.name)
+	return out
+
+
+## Whether a form of `forme` can be met in the wild: not a Mega, Primal or Gigantamax form, not one only
+## in battle, not a Totem. The editor's encounter tables offer the same forms (`TEncountersPanel`).
+static func can_be_wild(forme: String, battle_only: bool) -> bool:
+	return not battle_only and not forme.begins_with("Mega") and not forme.begins_with("Primal") and forme != "Gmax" \
+		and not forme.contains("Totem")
+
+
 static func form_names(species_name: String) -> PackedStringArray:
 	var names: PackedStringArray = PackedStringArray()
 	var entry: BattleSpecies = BattleDex.get_species(species_name)

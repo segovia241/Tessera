@@ -117,6 +117,14 @@ writes it from pokebw2's `res/pokemon/*/data.json`). Tessera has no trainer ID y
 - Slots (`TBw2EncounterSlot`: Showdown `species`, `min_level`, `max_level`, B2W2 `form`): `grass`,
   `dark_grass`, `shaking_grass` (12), `surf`, `rippling_surf`, `fishing`, `rippling_fishing` (5).
   Missing slots are empty; an empty slot that is rolled gives no Pokémon.
+- Forms: a slot of a form names it in `species` ("Rattata-Alola"); `form` 31 is a random form of
+  the species, picked among `TBw2WildPokemon.wild_forms` (the Dex's `formeOrder`, without Mega,
+  Primal, Gigantamax, Totem and `battleOnly` forms: `can_be_wild`). The editor (`TEncountersPanel`)
+  lists each species once and gives a slot of a species with wild forms a Form picker with those
+  forms and Random. Before (until 2026-12-01) the random form picked among all `other_formes`, so a
+  random Charizard could be a Mega. Tried in the test game: Route 101's grass set with the panel to
+  Rattata, Rattata of Alola and Random gave both forms with their sprites (TesseraTestKit
+  `creatures/encounter_forms/`). Tests: `tests/pokebw2/test_wild_forms.gd`, `tests/app/test_map_encounters.gd`.
 - Other games: `old_rod`, `good_rod`, `super_rod` (Emerald's three rods, kept by its importer).
 - Seasons: one table per season, named by the map's `season_encounter_tables` (empty entries fall
   back to `encounter_table`), as pokebw2 picks one `EncData` of four (`EncData_Load`).

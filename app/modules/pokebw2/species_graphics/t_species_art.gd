@@ -582,7 +582,7 @@ static func _tessera_index(p_project_dir: String) -> Array:
 	if dir.is_empty() or not DirAccess.dir_exists_absolute(dir):
 		dir = ProjectSettings.globalize_path(BattleDex.DEX_DIR.path_join("species"))
 	var files: PackedStringArray = DirAccess.get_files_at(dir)
-	var stamp: String = "%d:%d" % [files.size(), FileAccess.get_modified_time(dir)]
+	var stamp: String = "%d:%d:%d" % [INDEX_VERSION, files.size(), FileAccess.get_modified_time(dir)]
 	var cached: Dictionary = _index_cache.get(dir, {})
 	if cached.get("stamp") == stamp:
 		return cached["index"] as Array
@@ -596,7 +596,7 @@ static func _tessera_index(p_project_dir: String) -> Array:
 		if file.get_extension() != "tres":
 			continue
 		var fields: Dictionary = _species_fields(dir.path_join(file))
-		if int(fields.get("num", 0)) > 0 and not str(fields.get("name", "")).is_empty():
+		if not str(fields.get("name", "")).is_empty() and (int(fields.get("num", 0)) > 0 or not str(fields.get("base_species", "")).is_empty()):
 			by_name[str(fields["name"])] = fields
 	var bases: Array[Dictionary] = []
 	for species_name: String in by_name:
@@ -632,6 +632,9 @@ static func _tessera_index(p_project_dir: String) -> Array:
 
 
 static var _index_cache: Dictionary = {}
+## Changes when what the index holds changes, so an index kept on disk is made again (2: forms with
+## no number of their own, Deerling's seasons, are listed).
+const INDEX_VERSION: int = 2
 
 
 ## The first frame of a species' menu icon as the game would show it (project, then Tessera), at

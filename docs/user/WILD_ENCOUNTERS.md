@@ -37,7 +37,11 @@ FileSystem dock (New Resource → TBw2EncounterTable) or copy one of the templat
 | Shaking grass, rippling water, fishing | kept for later (`docs/dev/WILD_ENCOUNTERS.md`) | |
 
 Each slot has a species (as Showdown names it: "Poochyena", "Basculin-Blue-Striped"), a lowest
-and a highest level. The rate is one of B2W2's settings: the chance starts at 2 %, waits a few
+and a highest level. In the editor's Wild Pokémon tab the species picker lists each species once;
+when it has forms that can be met in the wild, the slot gets a **Form** picker: Normal, a regional
+form (Rattata of Alola, Zorua of Hisui), Basculin's stripes, Deerling's seasons..., or **Random
+form** (one of them at random each time). Mega, Primal, Gigantamax, Totem and battle-only forms are
+never offered. A wild Pokémon of a regional form is named by its species ("Rattata"). The rate is one of B2W2's settings: the chance starts at 2 %, waits a few
 steps and climbs to a maximum:
 
 | Rate | Waits | Climbs | Up to |

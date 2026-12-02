@@ -778,3 +778,5 @@ APP_CREATURES_FORM,Form,Forma
 APP_CREATURES_MOVES_BATTLE_FORM,A form only in battle,Forma solo de combate
 APP_CREATURES_MOVES_BATTLE_FORM_HINT,This form exists only during a battle and keeps the moves it had as {species}: change them on {species}.,Esta forma solo existe durante el combate y conserva los movimientos que tenía como {species}: cámbialos en {species}.
 APP_CREATURES_MOVES_INHERITED,This form learns {species}'s moves (shown below). Changing them here gives the form a list of its own.,Esta forma aprende los movimientos de {species} (los de abajo). Cambiarlos aquí le da a la forma su propia lista.
+APP_ENCOUNTERS_FORM_RANDOM,Random form,Forma aleatoria
+APP_ENCOUNTERS_FORM_TIP,"The form met here: one of the forms that can be met in the wild, or a random one of them each time.","La forma que aparece aquí: una de las formas que pueden ser salvajes, o una de ellas al azar cada vez."
