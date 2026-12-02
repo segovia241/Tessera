@@ -140,7 +140,11 @@ func setup(p_map: TesseraMap) -> void:
 	stream = TMapStream.of(map.get_tree())
 	var own: String = map.scene_path()
 	if not stream.has_view(own):
-		stream.adopt(own, TMapStream.cut(map), Vector2i.ZERO, map.get_tile_size(), true)
+		var own_layers: Array[TileMapLayer] = TMapStream.cut(map)
+		TWaterView.attach(own_layers, map.grid, map, own)
+		stream.adopt(own, own_layers, Vector2i.ZERO, map.get_tile_size(), true)
+	elif TWaterView.of(own) != null:
+		TWaterView.of(own).map = map
 	var keep: Dictionary[String, bool] = {own: true}
 	for c: TMapConnection in map.get_properties().connections:
 		if c == null or c.map.is_empty() or not ResourceLoader.exists(c.map):
@@ -265,6 +269,7 @@ func _attach(job: Job) -> void:
 		stream.place(job.path, s.origin, map.get_tile_size())
 		job.free_layers()
 	else:
+		TWaterView.attach(job.layers, job.grid, null, job.path)
 		stream.adopt(job.path, job.layers, s.origin, map.get_tile_size(), false)
 		job.layers = []
 	s.instance = job.instance

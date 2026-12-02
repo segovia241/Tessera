@@ -581,6 +581,11 @@ func is_overhead_shown() -> bool:
 	return _overhead != null and _overhead.visible
 
 
+## The sprite the character is drawn with (its sheet's current frame), null before it is made.
+func body_sprite() -> Sprite2D:
+	return _sprite
+
+
 func overhead_sprite() -> Sprite2D:
 	return _overhead
 

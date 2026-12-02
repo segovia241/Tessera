@@ -107,6 +107,10 @@ func build() -> void:
 	world.step_finished.connect(_check_warp)
 	world.bumped.connect(_check_door)
 	world.turned.connect(_check_arrow)
+	if is_inside_tree() and get_properties().connections.is_empty():
+		var drawn: Array[TileMapLayer] = []
+		_collect_layers(self, drawn)
+		TWaterView.attach(drawn, grid, self)
 	if is_inside_tree() and not get_properties().connections.is_empty():
 		neighbors = TMapNeighbors.new()
 		add_child(neighbors, false, Node.INTERNAL_MODE_FRONT)
@@ -259,6 +263,11 @@ func _take_warp(actor: TActor, warp: TWarp, cell: Vector2i) -> void:
 	warps.travel(self, warp, cell)
 	if not TMapTravel.arrival.is_empty():
 		TMapTravel.arrival["facing"] = actor.facing
+
+
+## The characters of the map that are registered now.
+func actor_nodes() -> Array[TesseraActor]:
+	return _actor_nodes
 
 
 func get_properties() -> TMapProperties:

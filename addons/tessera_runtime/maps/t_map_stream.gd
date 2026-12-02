@@ -93,6 +93,7 @@ static func cut(map_scene: TesseraMap) -> Array[TileMapLayer]:
 			if not bands.has(band):
 				var piece: TileMapLayer = TileMapLayer.new()
 				piece.name = "%s%d" % [layer.name, band]
+				piece.set_meta(TWaterView.CUT_META, str(layer.name))
 				piece.tile_set = layer.tile_set
 				piece.z_index = layer.z_index
 				piece.y_sort_enabled = layer.y_sort_enabled
