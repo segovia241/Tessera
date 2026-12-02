@@ -143,6 +143,17 @@ newest the games have: three requests (`pokemon-species`, its default `pokemon`,
   evolution's condition only day or night). A learnset PokéAPI only has part of is left too
   (`learnset_within`): both are Scarlet and Violet's, and Showdown's has the moves later updates
   added. So is an evolution item that is one of the species' ways (Sinistcha's teacups).
+- **PokéAPI per part** (`TCreaturesPanel.sync_section`, `API_SECTIONS`): each card of the sheet has
+  its own PokéAPI button: Types, Abilities, Base stats, Training (catch rate, base experience, growth,
+  EVs), Body and breeding (gender, height, weight, egg groups), each move list (by level, TMs, egg,
+  tutor: the newest main game that teaches by level, `TPokeApi.learnset_of`; a list equal to Tessera's
+  takes the project's list out) and the Pokédex (category and text in each of the game's languages
+  PokéAPI has, the newest game's text, `TPokeApi.dex_of`; height, weight, color, shape). Values equal
+  to Tessera's are left to Tessera (`TSpeciesFiles.sync`). A form uses its own PokéAPI variety
+  (`TPokeApi.form_bundle`: Zoroark of Hisui is the variety `zoroark-hisui` of the species Zoroark);
+  a form PokéAPI names otherwise falls back to the species' data and says so. PokéAPI keeps the
+  Pokédex texts per species, not per form: Zoroark of Hisui gets Zoroark's. Tried (2026-12-01, with
+  the network): Zoroark of Hisui's Pokédex in English and Spanish in 3.4 s.
 - Speed: `TSpeciesBuilder` asks for what a species needs in parallel (`TPokeApi.prefetch`,
   `PARALLEL` 6 at a time: its chain and varieties, then the chain's species and the forms) and then
   reads it kept. Measured in the editor (2026-12-01): bringing Charizard and its forms 13.1 s → 6.1 s,

@@ -18,6 +18,7 @@ func run() -> void:
 	for file: String in DirAccess.get_files_at(fixtures):
 		DirAccess.copy_absolute(fixtures.path_join(file), cache.path_join(file))
 	DirAccess.copy_absolute(fixtures.path_join("pokemon-species_6.json"), cache.path_join("pokemon-species_charizard.json"))
+	DirAccess.copy_absolute(fixtures.path_join("pokemon-species_19.json"), cache.path_join("pokemon-species_rattata.json"))
 	var mega_file: String = cache.path_join("pokemon_10034.json")
 	var mega: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(mega_file)) as Dictionary
 	for stat: Variant in mega["stats"]:
@@ -29,6 +30,7 @@ func run() -> void:
 	TPokeApi.cache_dir = cache
 	TPokeApi.offline = true
 	await _sync(cache)
+	await _sections()
 	await _import()
 	TPokeApi.cache_dir = TPokeApi.CACHE_DIR
 	TPokeApi.offline = false
@@ -125,3 +127,38 @@ func _mega_battle() -> String:
 	engine.start(TShowdownEngine.SINGLES, {"p1": "Charizard @ Charizardite X\nLevel: 50\n- Flare Blitz", "p2": "Snorlax\nLevel: 50\n- Rest"}, "1,2,3,4")
 	engine.close()
 	return "\n".join(lines)
+
+
+## Each part of the sheet brought on its own (`sync_section`): Rattata of Alola's types back to the
+## newest (Tessera's, so the project's change goes), Rattata's TM list and its Pokédex entry in English
+## and Spanish (the newest game's text in each).
+func _sections() -> void:
+	var project: String = OS.get_environment("HOME").path_join(".cache/tessera_tests/creatures_pokeapi_sections")
+	TProjectService.delete_dir(project)
+	DirAccess.make_dir_recursive_absolute(project.path_join("i18n"))
+	TGameTexts.set_texts(project, "GAME_HELLO", {"en": "Hello", "es": "Hola"} as Dictionary[String, String])
+	var panel: TCreaturesPanel = TCreaturesPanel.new(project)
+	root.add_child(panel)
+	panel.show_species("Rattata-Alola")
+	panel.set_field("types", ["Fire"])
+	var result: Dictionary = await panel.sync_section("types")
+	check(bool(result.get("variety_found", false)) and not TSpeciesFiles.read(project, "Rattata-Alola").has("types"),
+		"types of Rattata of Alola from its own variety: the same as Tessera's, the project's change goes")
+	panel.show_species("Rattata")
+	result = await panel.sync_section("tm")
+	check((result["written"] as PackedStringArray).is_empty(), "Rattata's TMs: PokéAPI's newest list is Tessera's, nothing written")
+	panel.remove_move("tm", 0)
+	check(((TSpeciesFiles.read(project, "Rattata").get("learnset", {}) as Dictionary).get("tm", []) as Array).size() == 28, "a TM taken out in the project")
+	result = await panel.sync_section("tm")
+	check(result["written"] == PackedStringArray(["tm"]) and not TSpeciesFiles.read(project, "Rattata").has("learnset"),
+		"the TM button brings the whole list back; equal to Tessera's, the project's list goes")
+	result = await panel.sync_section("dex")
+	var art: TSpeciesArt = panel.art_of_shown()
+	var entry: Dictionary = art.dex_entry()
+	check(entry.get("source") == "project" and str((entry["category"] as Dictionary).get("es", "")) == "Pokémon Ratón", "the Pokédex category in Spanish")
+	var text_es: String = str((entry["text"] as Dictionary).get("es", ""))
+	check(text_es.begins_with("Su capacidad de adaptación") and not text_es.contains("\n"), "the newest Spanish text, on one line (%s)" % text_es.left(40))
+	check(not str((entry["text"] as Dictionary).get("en", "")).is_empty() and entry.get("shape") == "Quadruped" and entry.get("color") == "Purple", "English too, its shape and color")
+	panel.queue_free()
+	await process_frame
+	TProjectService.delete_dir(project)

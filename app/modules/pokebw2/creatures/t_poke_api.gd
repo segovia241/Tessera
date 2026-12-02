@@ -196,6 +196,68 @@ func bundle(name_or_number: String) -> Dictionary:
 	return {"species": species, "pokemon": pokemon, "chain": chain if chain is Dictionary else {}}
 
 
+## Like `bundle`, for a species or one of its forms (`form_name`, e.g. "Zoroark-Hisui", of the species
+## `base_name`): the species' answer and chain, and the variety of PokéAPI named as the form
+## ("zoroark-hisui"); the species' default variety for the species itself, or when PokéAPI names the
+## form otherwise (then `variety_found` is false).
+func form_bundle(form_name: String, base_name: String) -> Dictionary:
+	var answers: Dictionary = await bundle(base_name)
+	if answers.is_empty() or form_name == base_name:
+		if not answers.is_empty():
+			answers["variety_found"] = true
+		return answers
+	var wanted: String = slug(form_name)
+	for variety: Variant in (answers["species"] as Dictionary).get("varieties", []):
+		var link: Dictionary = (variety as Dictionary).get("pokemon", {}) as Dictionary
+		if str(link.get("name", "")) == wanted:
+			var pokemon: Variant = await get_json(str(link.get("url", "")))
+			if pokemon is Dictionary:
+				answers["pokemon"] = pokemon
+				answers["variety_found"] = true
+				return answers
+	answers["variety_found"] = false
+	return answers
+
+
+## A Pokédex entry from a species' answer, for the game's `languages` (codes): {category: {code:
+## genus}, text: {code: flavor text}, color, shape}. Each language takes the newest game's text
+## PokéAPI has in it (its entries are oldest first); a language PokéAPI lacks is left out.
+static func dex_of(species: Dictionary, languages: PackedStringArray) -> Dictionary:
+	var category: Dictionary = {}
+	var text: Dictionary = {}
+	for code: String in languages:
+		var api_code: String = api_language(code)
+		for genus: Variant in species.get("genera", []):
+			if str(((genus as Dictionary).get("language", {}) as Dictionary).get("name", "")) == api_code:
+				category[code] = str((genus as Dictionary).get("genus", ""))
+		for entry: Variant in species.get("flavor_text_entries", []):
+			if str(((entry as Dictionary).get("language", {}) as Dictionary).get("name", "")) == api_code:
+				text[code] = clean_text(str((entry as Dictionary).get("flavor_text", "")))
+	var out: Dictionary = {"category": category, "text": text}
+	var color: String = str((species.get("color", {}) as Dictionary).get("name", "")).capitalize()
+	if not color.is_empty():
+		out["color"] = color
+	var shape_url: String = str((species.get("shape", {}) as Dictionary).get("url", "")) if species.get("shape") is Dictionary else ""
+	var shape_number: int = shape_url.trim_suffix("/").get_file().to_int()
+	if shape_number >= 1 and shape_number <= TSpeciesArt.SHAPES.size():
+		out["shape"] = TSpeciesArt.SHAPES[shape_number - 1]
+	return out
+
+
+## PokéAPI's language name of a game language code ("zh_CN" → "zh-hans").
+static func api_language(code: String) -> String:
+	return str({"zh_CN": "zh-hans", "zh_TW": "zh-hant", "zh": "zh-hans", "ja": "ja", "pt_BR": "pt-br"}.get(code, code.to_lower().replace("_", "-")))
+
+
+## A flavor text as the games print it on one paragraph (PokéAPI keeps the cartridge's line and page
+## breaks and soft hyphens).
+static func clean_text(value: String) -> String:
+	var out: String = value.replace("\u00ad\n", "").replace("\u00ad", "").replace("-\n", "-").replace("\n", " ").replace("\f", " ")
+	while out.contains("  "):
+		out = out.replace("  ", " ")
+	return out.strip_edges()
+
+
 ## PokéAPI's name of a species from Tessera's ("Mr. Mime" → "mr-mime", "Nidoran-F" → "nidoran-f"),
 ## or the number as given.
 static func slug(species_name: String) -> String:

@@ -77,6 +77,15 @@ var _scroll: ScrollContainer = null
 var graphics: TSpeciesGraphicsScreen = null
 ## The missing sprites report, made the first time it is shown.
 var report: TSpriteReport = null
+## The sheet's parts PokéAPI's button brings, each with the fields it writes (the move lists and the
+## Pokédex entry are written their own way: `sync_section`).
+const API_SECTIONS: Dictionary[String, PackedStringArray] = {
+	"types": ["types"], "stats": ["base_stats"], "abilities": ["abilities"],
+	"training": ["catch_rate", "base_exp", "growth", "ev_yield"],
+	"breeding": ["gender", "gender_ratio", "height_m", "weight_kg", "egg_groups"],
+	"levelup": [], "tm": [], "egg": [], "tutor": [], "dex": [],
+}
+
 ## The Pokédex page's fields (null when another page is shown).
 var dex_language: TLanguageSelect = null
 var dex_category: LineEdit = null
@@ -513,6 +522,95 @@ func _fusion_row(index: int, fusion: Dictionary) -> Control:
 	return _card(rows, TTokens.SPACE_S)
 
 
+## Brings one part of the shown species or form from PokéAPI, the newest the games have, and writes
+## it (`API_SECTIONS`): types, stats, abilities, training and body and breeding fields through
+## `TSpeciesFiles.sync` (a value the same as Tessera's is left to Tessera); a move list (`levelup`,
+## `tm`, `egg`, `tutor`) of the newest game that teaches by level (`TPokeApi.learnset_of`), in
+## place of the shown one; the Pokédex entry (`dex`): category and text in each of the game's
+## languages PokéAPI has (the newest game's), height, weight, color and shape. A form takes its own
+## variety (Zoroark of Hisui), the species' data (catch rate, growth, Pokédex) from its species.
+## Returns {written: [what changed], skipped_moves, variety_found, error}.
+func sync_section(section: String) -> Dictionary:
+	var shown: String = species_name
+	var base: String = base_of(shown)
+	var api: TPokeApi = TPokeApi.new(self)
+	var answers: Dictionary = await api.form_bundle(shown, base)
+	if answers.is_empty():
+		_toast(tr(api.error), TToast.KIND_ERROR)
+		return {"written": PackedStringArray(), "error": api.error}
+	var data: Dictionary = TPokeApi.to_fields(answers, func(api_name: String) -> String: return TSpeciesFiles.name_from_api(project_dir, api_name))
+	var fields: Dictionary = data["fields"] as Dictionary
+	var written: PackedStringArray = PackedStringArray()
+	if ["levelup", "tm", "egg", "tutor"].has(section):
+		var lists: Dictionary = TSpeciesFiles.value(project_dir, shown, "learnset") as Dictionary
+		lists = lists.duplicate(true) if lists != null else {}
+		var brought: Array = (fields.get("learnset", {}) as Dictionary).get(section, []) as Array
+		if not TSpeciesFiles.same("learnset", {section: lists.get(section, [])}, {section: brought}):
+			lists[section] = brought
+			var tessera: Variant = TSpeciesFiles.original_value(shown, "learnset")
+			var same_as_tessera: bool = tessera is Dictionary and not TSpeciesFiles.is_new(project_dir, shown) and TSpeciesFiles.same("learnset", lists, tessera)
+			var stored: Variant = lists
+			if same_as_tessera:
+				stored = null
+			TSpeciesFiles.set_field(project_dir, shown, "learnset", stored)
+			written.append(section)
+	elif section == "dex":
+		var art: TSpeciesArt = art_of_shown()
+		var entry: Dictionary = art.dex_entry()
+		entry.erase("source")
+		var brought_dex: Dictionary = TPokeApi.dex_of(answers["species"] as Dictionary, TGameTexts.languages(project_dir))
+		for key: String in ["category", "text"]:
+			var by_language: Dictionary = entry.get(key, {}) as Dictionary if entry.get(key) is Dictionary else {}
+			by_language.merge(brought_dex[key] as Dictionary, true)
+			entry[key] = by_language
+		for key: String in ["color", "shape"]:
+			if brought_dex.has(key):
+				entry[key] = brought_dex[key]
+		entry["height"] = float(fields.get("height_m", entry.get("height", 0.0)))
+		entry["weight"] = float(fields.get("weight_kg", entry.get("weight", 0.0)))
+		art.save_dex_entry(entry)
+		written.append_array(PackedStringArray((brought_dex["text"] as Dictionary).keys()))
+	else:
+		var wanted: Dictionary = {}
+		for key: String in API_SECTIONS.get(section, PackedStringArray()):
+			if fields.has(key):
+				wanted[key] = fields[key]
+		written = TSpeciesFiles.sync(project_dir, shown, wanted)
+	changed.emit(shown)
+	_mark_listed(shown)
+	if species_name == shown:
+		_build_sheet()
+	var text: String = tr("APP_POKEAPI_SECTION_DONE").format({"count": written.size()}) if not written.is_empty() else tr("APP_POKEAPI_SECTION_SAME")
+	if not bool(answers.get("variety_found", true)):
+		text += " " + tr("APP_POKEAPI_SECTION_NO_FORM").format({"species": base})
+	_toast(text, TToast.KIND_SUCCESS)
+	return {"written": written, "skipped_moves": data["skipped_moves"], "variety_found": answers.get("variety_found", true), "error": ""}
+
+
+## A card's title with PokéAPI's button for `section` at its end.
+func _section_head(icon: StringName, key: String, section: String) -> Control:
+	var row: HBoxContainer = TUi.hbox(TTokens.SPACE_S)
+	var title: Control = _title(icon, key)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(title)
+	row.add_child(_api_button(section))
+	return row
+
+
+## PokéAPI's button of a part of the sheet: brings it (`sync_section`) while it shows it is working.
+func _api_button(section: String) -> Button:
+	var button: Button = TUi.button("PokéAPI", TTokens.SECONDARY_BUTTON, &"download")
+	button.name = "Api_" + section
+	button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	button.tooltip_text = tr("APP_POKEAPI_SECTION_TIP")
+	button.pressed.connect(func() -> void:
+		button.disabled = true
+		await sync_section(section)
+		if is_instance_valid(button):
+			button.disabled = false)
+	return button
+
+
 ## The shown species' or form's graphics and data files (`TSpeciesArt`).
 func art_of_shown() -> TSpeciesArt:
 	var art: TSpeciesArt = TSpeciesArt.new(project_dir)
@@ -536,6 +634,7 @@ func _build_dex() -> void:
 	dex_language = TLanguageSelect.new(project_dir)
 	dex_language.language_chosen.connect(func(_code: String) -> void: _build_sheet())
 	head.add_child(dex_language)
+	head.add_child(_api_button("dex"))
 	box.add_child(head)
 	var language: String = dex_language.language()
 	dex_shown_language = language
@@ -970,7 +1069,7 @@ func ask_restore() -> TConfirmDialog:
 
 func _types_card() -> Control:
 	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_S)
-	box.add_child(_title(&"layers", "APP_CREATURES_TYPES"))
+	box.add_child(_section_head(&"layers", "APP_CREATURES_TYPES", "types"))
 	var current: Array = TSpeciesFiles.value(project_dir, species_name, "types") as Array
 	var names: PackedStringArray = type_names()
 	for slot: int in 2:
@@ -1001,7 +1100,7 @@ func _types_card() -> Control:
 
 func _abilities_card() -> Control:
 	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_S)
-	box.add_child(_title(&"star", "APP_CREATURES_ABILITIES"))
+	box.add_child(_section_head(&"star", "APP_CREATURES_ABILITIES", "abilities"))
 	var current: Dictionary = TSpeciesFiles.value(project_dir, species_name, "abilities") as Dictionary
 	var grid: GridContainer = GridContainer.new()
 	grid.columns = 2
@@ -1030,7 +1129,7 @@ func _abilities_card() -> Control:
 
 func _stats_card() -> Control:
 	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_S)
-	box.add_child(_title(&"chart", "APP_CREATURES_STATS"))
+	box.add_child(_section_head(&"chart", "APP_CREATURES_STATS", "stats"))
 	var stats: Dictionary = TSpeciesFiles.value(project_dir, species_name, "base_stats") as Dictionary
 	var original: Dictionary = stats if TSpeciesFiles.is_new(project_dir, species_name) else TSpeciesFiles.original_value(species_name, "base_stats") as Dictionary
 	var grid: GridContainer = GridContainer.new()
@@ -1084,7 +1183,7 @@ func _stats_card() -> Control:
 
 func _training_card() -> Control:
 	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_S)
-	box.add_child(_title(&"percent", "APP_CREATURES_TRAINING"))
+	box.add_child(_section_head(&"percent", "APP_CREATURES_TRAINING", "training"))
 	var grid: GridContainer = GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", TTokens.SPACE_M)
@@ -1123,7 +1222,7 @@ func _training_card() -> Control:
 
 func _breeding_card() -> Control:
 	var box: VBoxContainer = TUi.vbox(TTokens.SPACE_S)
-	box.add_child(_title(&"info", "APP_CREATURES_BREEDING"))
+	box.add_child(_section_head(&"info", "APP_CREATURES_BREEDING", "breeding"))
 	var grid: GridContainer = GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", TTokens.SPACE_M)
@@ -1284,7 +1383,7 @@ func _build_moves() -> void:
 		_sheet.add_child(inherited)
 	var lists: Dictionary = learnset()
 	var levelup_box: VBoxContainer = TUi.vbox(TTokens.SPACE_S)
-	levelup_box.add_child(_title(&"chart", "APP_CREATURES_MOVES_LEVEL"))
+	levelup_box.add_child(_section_head(&"chart", "APP_CREATURES_MOVES_LEVEL", "levelup"))
 	var grid: GridContainer = GridContainer.new()
 	grid.columns = 3
 	grid.add_theme_constant_override("h_separation", TTokens.SPACE_S)
@@ -1327,6 +1426,10 @@ func _build_moves() -> void:
 		var count: Label = TUi.label(str(moves.size()), TTokens.CAPTION)
 		count.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		head.add_child(count)
+		var gap: Control = Control.new()
+		gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		head.add_child(gap)
+		head.add_child(_api_button(str(kind[0])))
 		box.add_child(head)
 		var flow: HFlowContainer = HFlowContainer.new()
 		flow.add_theme_constant_override("h_separation", TTokens.SPACE_XS)

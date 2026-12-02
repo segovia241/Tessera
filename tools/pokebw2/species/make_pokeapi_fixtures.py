@@ -17,7 +17,9 @@ LEARNSET_GAMES = [["scarlet-violet", "the-teal-mask", "the-indigo-disk"],
     ["platinum"], ["diamond-pearl"], ["emerald"], ["firered-leafgreen"], ["ruby-sapphire"], ["crystal"], ["gold-silver"],
     ["yellow"], ["red-blue"]]
 SPECIES_KEYS = ["id", "name", "names", "varieties", "evolution_chain", "evolves_from_species", "gender_rate", "capture_rate",
-    "growth_rate", "egg_groups", "color", "is_legendary", "is_mythical", "genera", "forms_switchable"]
+    "growth_rate", "egg_groups", "color", "is_legendary", "is_mythical", "genera", "forms_switchable", "flavor_text_entries", "shape"]
+## The languages kept of the texts (names, genera, Pokédex texts).
+LANGUAGES = ["en", "es"]
 POKEMON_KEYS = ["id", "name", "types", "stats", "abilities", "height", "weight", "base_experience", "forms", "moves"]
 FORM_KEYS = ["id", "name", "form_name", "is_battle_only", "is_mega", "is_default", "trigger_conditions", "types", "version_group"]
 
@@ -57,7 +59,9 @@ def main():
         species = read(cache, "pokemon-species_" + number)
         trimmed = {k: species[k] for k in SPECIES_KEYS if k in species}
         trimmed["names"] = [n for n in species["names"] if n["language"]["name"] == "en"]
-        trimmed["genera"] = [g for g in species.get("genera", []) if g["language"]["name"] == "en"]
+        trimmed["genera"] = [g for g in species.get("genera", []) if g["language"]["name"] in LANGUAGES]
+        trimmed["flavor_text_entries"] = [{"flavor_text": e["flavor_text"], "language": {"name": e["language"]["name"]},
+            "version": {"name": e["version"]["name"]}} for e in species.get("flavor_text_entries", []) if e["language"]["name"] in LANGUAGES]
         write(out, "pokemon-species_" + number, trimmed)
         chain_name = "evolution-chain_" + last(species["evolution_chain"]["url"])
         chain = read(cache, chain_name)
