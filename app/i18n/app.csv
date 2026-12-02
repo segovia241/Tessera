@@ -857,3 +857,26 @@ APP_TRAINERS_NEEDS_SPECIES,a Pokémon with a species,un Pokémon con especie
 APP_TRAINERS_INCOMPLETE,{name} (incomplete),{name} (incompleto)
 APP_TRAINERS_LACKS,Missing: {what}.,Le falta: {what}.
 APP_TRAINERS_NOT_READY,This trainer cannot be put on a map yet. Missing: {what} (in the game's main language).,Este entrenador aún no se puede poner en un mapa. Le falta: {what} (en el idioma principal del juego).
+APP_CLASSES_TAB,Classes,Clases
+APP_CLASSES_NEW,New class,Nueva clase
+APP_CLASSES_NEW_NAME,New class,Nueva clase
+APP_CLASSES_SEARCH,Search by name or id,Buscar por nombre o id
+APP_CLASSES_EMPTY_TITLE,No class chosen,Ninguna clase elegida
+APP_CLASSES_EMPTY_MESSAGE,"Choose a trainer class on the left, or make one.","Elige una clase de entrenador a la izquierda, o crea una."
+APP_CLASSES_DELETE,Delete class,Borrar clase
+APP_CLASSES_NAME,Name,Nombre
+APP_CLASSES_SEX,Sex,Sexo
+APP_CLASSES_SEX_ANY,Any (or a pair),Cualquiera (o pareja)
+APP_CLASSES_SEX_MALE,Male,Hombre
+APP_CLASSES_SEX_FEMALE,Female,Mujer
+APP_CLASSES_MONEY,Base money,Dinero base
+APP_CLASSES_MONEY_TIP,A new trainer of this class starts with it; the prize is this times the last Pokémon's level.,Un entrenador nuevo de esta clase empieza con este valor; el premio es este por el nivel del último Pokémon.
+APP_CLASSES_EYE_MUSIC,Music when spotting,Música al avistar
+APP_CLASSES_BATTLE_MUSIC,Battle music,Música de combate
+APP_CLASSES_WIN_MUSIC,Victory music,Música de victoria
+APP_CLASSES_NO_MUSIC,None,Ninguna
+APP_CLASSES_SPRITE,Sprite,Sprite
+APP_CLASSES_NO_SPRITE,None,Ninguno
+APP_CLASSES_IMPORT_SPRITE,Import PNG,Importar PNG
+APP_CLASSES_IMPORT_SPRITE_TIP,"A picture of the trainer standing (one frame), used in battle.","Una imagen del entrenador de pie (un fotograma), usada en combate."
+APP_TRAINERS_CHOOSE_CLASS,Choose a class,Elegir una clase

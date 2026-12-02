@@ -17,6 +17,8 @@ var shown: PackedStringArray = PackedStringArray()
 var search: LineEdit = null
 var list: ItemList = null
 var icon_of: Callable = Callable()
+## Whether the first row empties the choice (off for a choice that cannot be empty, a trainer's class).
+var allow_empty: bool = true
 var _icons: Dictionary[String, Texture2D] = {}
 var _next_icon: int = 0
 
@@ -36,8 +38,9 @@ func _init(p_project_dir: String = "", p_names: PackedStringArray = PackedString
 	search.clear_button_enabled = true
 	search.text_changed.connect(func(_text: String) -> void: refresh())
 	search.text_submitted.connect(func(_text: String) -> void:
-		if shown.size() > 1:
-			_choose(1))
+		var first: int = 1 if allow_empty else 0
+		if shown.size() > first:
+			_choose(first))
 	box.add_child(search)
 	list = ItemList.new()
 	list.custom_minimum_size = LIST_SIZE
@@ -64,17 +67,18 @@ func open_at(anchor: Control) -> void:
 func refresh() -> void:
 	var needle: String = search.text.strip_edges().to_lower()
 	list.clear()
-	shown = PackedStringArray([""])
-	list.add_item(tr("APP_ENCOUNTERS_EMPTY_SLOT"))
+	shown = PackedStringArray([""]) if allow_empty else PackedStringArray()
+	if allow_empty:
+		list.add_item(tr("APP_ENCOUNTERS_EMPTY_SLOT"))
 	for species_name: String in names:
 		if needle.is_empty() or species_name.to_lower().contains(needle):
 			shown.append(species_name)
 			list.add_item(species_name, _icons.get(species_name))
-	_next_icon = 1
+	_next_icon = 1 if allow_empty else 0
 
 
 func _process(_delta: float) -> void:
-	if not visible or _next_icon <= 0 or _next_icon >= shown.size():
+	if not visible or _next_icon < 0 or _next_icon >= shown.size() or (allow_empty and _next_icon == 0):
 		return
 	var budget: int = ICONS_PER_FRAME
 	while budget > 0 and _next_icon < shown.size():

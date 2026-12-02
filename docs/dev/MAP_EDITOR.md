@@ -152,6 +152,20 @@ class's base money comes with it), single or double, base money, its dialogs and
 difficulty (with the IVs it gives) and four moves (by name from the battle dex, written by id; an
 empty one means the moves of its level). Every change is written at once.
 
+The Trainers module has two tabs, Trainers and Classes. The trainer's class is a button with the
+class's sprite that opens a searchable list of the classes with their sprites (`TSpeciesPicker`
+with `allow_empty` off and its own placeholder); choosing one also gives the trainer the class's
+base money. The Classes tab (`TTrainerClassesPanel`, `TTrainerClassFiles`) lists every class with
+its sprite, searched by name or id, and edits the chosen one: name, sex, base money, the music when
+one spots the player, of the battle and of the victory, and its front sprite (one of the sprites
+there are, or Import PNG: one frame standing on its bottom middle, written to the project's
+`assets/trainers/front/<id>/` as `frames.png` and `anim.json`). Tessera's 236 classes (B2W2's,
+`addons/tessera_pokebw2/battle/trainers/classes.json`, 7 with an imported sprite) are only read: the
+project keeps what it changes and its own classes (New class, Delete) in `data/trainer_classes.json`,
+which the game lays over Tessera's (`TBw2TrainerClasses.data`, `ids`), and the game looks for a
+class's sprite in the project first (`front_sprite`). Restore original takes a Tessera class's
+changes away. Test: `tests/app/test_trainer_classes.gd`.
+
 Dialogs are multi-language, one language at a time: a Language picker (the columns of the
 project's `i18n/game.csv`, by name; the choice kept while the app runs), then for each event of
 `TTrainerFiles.MESSAGE_EVENTS` (before the battle, first damage, last Pokémon sent, last Pokémon

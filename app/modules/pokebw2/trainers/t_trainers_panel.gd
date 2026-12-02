@@ -14,7 +14,6 @@ signal changed(id: String)
 const LIST_WIDTH: float = 300.0
 const CARD_WIDTH: float = 330.0
 const ICON: int = 32
-const SPRITE_DIR: String = "res://addons/tessera_pokebw2/battle/trainers/front"
 
 ## Move names by id and ids by name, read once from the battle dex.
 static var _move_names: Dictionary[String, String] = {}
@@ -259,21 +258,21 @@ func _trainer_card() -> Control:
 	name_field.text_changed.connect(func(text: String) -> void: set_field("name", text))
 	name_field.focus_exited.connect(refresh_list)
 	_field(grid, "APP_TRAINERS_NAME", name_field)
-	var classes: OptionButton = OptionButton.new()
-	classes.fit_to_longest_item = false
-	classes.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	var ids: PackedStringArray = class_ids()
-	for id: String in ids:
-		classes.add_item("%s (%s)" % [str(TBw2TrainerClasses.data(id).get("name", id)), id])
-		classes.set_item_metadata(classes.item_count - 1, id)
-		if id == str(trainer.get("class", "")):
-			classes.select(classes.item_count - 1)
-	classes.item_selected.connect(func(i: int) -> void:
-		var id: String = str(classes.get_item_metadata(i))
-		trainer["money"] = int(TBw2TrainerClasses.data(id).get("money", trainer.get("money", 4)))
-		set_field("class", id)
-		refresh_list()
-		_build_sheet())
+	var current_class: String = str(trainer.get("class", ""))
+	var classes: Button = _picker_button(TTrainerClassesPanel.label_of(project_dir, current_class) if not current_class.is_empty() else "",
+		class_sprite(current_class), "APP_TRAINERS_CHOOSE_CLASS")
+	classes.name = "ClassPicker"
+	classes.expand_icon = true
+	classes.custom_minimum_size = Vector2(0, 40)
+	classes.add_theme_constant_override("icon_max_width", 32)
+	classes.pressed.connect(func() -> void:
+		var labels: PackedStringArray = PackedStringArray()
+		for id: String in class_ids(project_dir):
+			labels.append(TTrainerClassesPanel.label_of(project_dir, id))
+		_open_picker(classes, labels, func(label: String) -> Texture2D: return class_sprite(TTrainerClassesPanel.id_of_label(label)),
+			func(label: String) -> void:
+				if not label.is_empty():
+					set_class(TTrainerClassesPanel.id_of_label(label)), "APP_CLASSES_SEARCH", false))
 	_field(grid, "APP_TRAINERS_CLASS", classes)
 	var style: OptionButton = OptionButton.new()
 	style.add_item(tr("APP_TRAINERS_SINGLE"))
@@ -500,15 +499,18 @@ func set_moves(index: int, slot: int, move_id: String) -> void:
 	_build_sheet()
 
 
-## The project's trainer classes (`TBw2TrainerClasses`), sorted by name.
-static func class_ids() -> PackedStringArray:
-	var out: PackedStringArray = PackedStringArray()
-	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(TBw2TrainerClasses.FILE))
-	if parsed is Dictionary:
-		for id: Variant in parsed as Dictionary:
-			out.append(str(id))
-	out.sort()
-	return out
+## The trainer classes of the project (Tessera's and its own, `TTrainerClassFiles`), sorted by id.
+static func class_ids(p_project_dir: String = "") -> PackedStringArray:
+	return TTrainerClassFiles.ids(p_project_dir)
+
+
+## Gives the shown trainer the class `id` (and the class's base money) and writes it.
+func set_class(id: String) -> void:
+	trainer["money"] = int(TTrainerClassFiles.data(project_dir, id).get("money", trainer.get("money", 4)))
+	set_field("money", trainer["money"])
+	set_field("class", id)
+	refresh_list()
+	_build_sheet()
 
 
 ## A species' abilities as [id, name] pairs (its slots 0, 1 and hidden).
@@ -554,21 +556,13 @@ static func move_id_of(shown: String) -> String:
 	return _move_ids.get(shown, shown)
 
 
-## The first frame of a trainer class's front sprite, null when it was not imported.
+## The first frame of a trainer class's front sprite (the project's or Tessera's), null when it has none.
 func class_sprite(class_id: String) -> Texture2D:
-	var front: String = str(TBw2TrainerClasses.data(class_id).get("front", ""))
+	var front: String = str(TTrainerClassFiles.data(project_dir, class_id).get("front", ""))
 	if front.is_empty():
 		return null
 	if not _sprites.has(front):
-		_sprites[front] = null
-		var anim: Variant = JSON.parse_string(FileAccess.get_file_as_string(SPRITE_DIR.path_join(front).path_join("anim.json")))
-		var sheet: Texture2D = load(SPRITE_DIR.path_join(front).path_join("frames.png")) as Texture2D if ResourceLoader.exists(SPRITE_DIR.path_join(front).path_join("frames.png")) else null
-		if anim is Dictionary and sheet != null and not ((anim as Dictionary).get("frames", []) as Array).is_empty():
-			var rect: Array = ((anim as Dictionary)["frames"] as Array)[0].get("rect", [0, 0, 0, 0]) as Array
-			var piece: AtlasTexture = AtlasTexture.new()
-			piece.atlas = sheet
-			piece.region = Rect2(float(rect[0]), float(rect[1]), float(rect[2]), float(rect[3]))
-			_sprites[front] = piece
+		_sprites[front] = TTrainerClassFiles.sprite_texture(project_dir, front)
 	return _sprites[front]
 
 
@@ -580,10 +574,14 @@ func _species_icon(species: String) -> Texture2D:
 	return _icons[species]
 
 
-func _open_picker(from: Control, names: PackedStringArray, icon_of: Callable, then: Callable) -> void:
+func _open_picker(from: Control, names: PackedStringArray, icon_of: Callable, then: Callable, placeholder: String = "", allow_empty: bool = true) -> void:
 	if _picker != null:
 		_picker.queue_free()
 	_picker = TSpeciesPicker.new(project_dir, names, icon_of)
+	_picker.allow_empty = allow_empty
+	if not placeholder.is_empty():
+		_picker.search.placeholder_text = placeholder
+	_picker.refresh()
 	_picker.chosen.connect(then)
 	add_child(_picker)
 	_picker.open_at(from)
