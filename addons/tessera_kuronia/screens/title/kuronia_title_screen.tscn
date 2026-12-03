@@ -1,0 +1,392 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/title/t_title_screen.gd" id="1"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/title/forest_clearing.png" id="forest"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/title/ferns_front.png" id="ferns"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/title/data_key.png" id="key"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/title/kuronia_logo.png" id="logo"]
+[ext_resource type="Texture2D" uid="uid://dmqw01t8ne5rl" path="res://addons/tessera_pokebw2/art/emerald/title/press_start.png" id="press"]
+[ext_resource type="Shader" path="res://addons/tessera_kuronia/screens/title/shaders/forest_background.gdshader" id="sh_forest"]
+[ext_resource type="Shader" path="res://addons/tessera_kuronia/screens/title/shaders/light_rays.gdshader" id="sh_rays"]
+[ext_resource type="Shader" path="res://addons/tessera_kuronia/screens/title/shaders/plant_sway.gdshader" id="sh_plants"]
+[ext_resource type="Shader" path="res://addons/tessera_kuronia/screens/title/shaders/data_key.gdshader" id="sh_key"]
+[ext_resource type="Shader" path="res://addons/tessera_kuronia/screens/title/shaders/logo_shine.gdshader" id="sh_logo"]
+[ext_resource type="Shader" path="res://addons/tessera_kuronia/screens/title/shaders/glow_pulse.gdshader" id="sh_glow"]
+[ext_resource type="Shader" path="res://addons/tessera_kuronia/screens/title/shaders/vignette.gdshader" id="sh_vignette"]
+[ext_resource type="Shader" path="res://addons/tessera_kuronia/screens/title/shaders/motes.gdshader" id="sh_motes"]
+[ext_resource type="Texture2D" uid="uid://bnw80q0eeipd6" path="res://addons/tessera_pokebw2/art/emerald/title/logo.png" id="pokemon"]
+
+[sub_resource type="FastNoiseLite" id="noise_source"]
+frequency = 0.012
+
+[sub_resource type="NoiseTexture2D" id="noise"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("noise_source")
+
+[sub_resource type="ShaderMaterial" id="mat_forest"]
+shader = ExtResource("sh_forest")
+shader_parameter/noise = SubResource("noise")
+
+[sub_resource type="ShaderMaterial" id="mat_rays"]
+shader = ExtResource("sh_rays")
+shader_parameter/noise = SubResource("noise")
+
+[sub_resource type="ShaderMaterial" id="mat_plants"]
+shader = ExtResource("sh_plants")
+
+[sub_resource type="ShaderMaterial" id="mat_key"]
+shader = ExtResource("sh_key")
+
+[sub_resource type="ShaderMaterial" id="mat_logo"]
+shader = ExtResource("sh_logo")
+
+[sub_resource type="ShaderMaterial" id="mat_glow"]
+shader = ExtResource("sh_glow")
+
+[sub_resource type="ShaderMaterial" id="mat_vignette"]
+shader = ExtResource("sh_vignette")
+
+[sub_resource type="ShaderMaterial" id="mat_motes"]
+shader = ExtResource("sh_motes")
+
+[sub_resource type="Gradient" id="soft_round"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="soft_round_texture"]
+gradient = SubResource("soft_round")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="add"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="mote_fade"]
+offsets = PackedFloat32Array(0, 0.2, 0.75, 1)
+colors = PackedColorArray(1, 0.9, 0.6, 0, 1, 0.92, 0.65, 0.9, 1, 0.85, 0.5, 0.6, 1, 0.8, 0.45, 0)
+
+[sub_resource type="Animation" id="anim_enter"]
+resource_name = "title_enter"
+length = 2.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Curtain:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 1.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.0, 0.0, 0.0, 1.0), Color(0.0, 0.0, 0.0, 0.0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LogoGroup:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 0.8, 1.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1.0, 1.0, 1.0, 0.0), Color(1.0, 1.0, 1.0, 0.0), Color(1.0, 1.0, 1.0, 1.0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PressStart:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0, 2.0, 2.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1.0, 1.0, 1.0, 0.0), Color(1.0, 1.0, 1.0, 0.0), Color(1.0, 1.0, 1.0, 1.0)]
+}
+
+[sub_resource type="Animation" id="anim_title"]
+resource_name = "title"
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PressStart:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 1.0, 2.0, 3.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1.0, 1.0, 1.0, 1.0), Color(1.0, 1.0, 1.0, 0.25), Color(1.0, 1.0, 1.0, 1.0), Color(1.0, 1.0, 1.0, 0.25)]
+}
+
+[sub_resource type="Animation" id="anim_leave"]
+resource_name = "title_leave"
+length = 0.3333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fade:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.2667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1.0, 1.0, 1.0, 0.0), Color(1.0, 1.0, 1.0, 1.0)]
+}
+
+[sub_resource type="Animation" id="anim_reset"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fade:color")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1.0, 1.0, 1.0, 0.0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Curtain:color")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(0.0, 0.0, 0.0, 0.0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("LogoGroup:modulate")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1.0, 1.0, 1.0, 1.0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("PressStart:modulate")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1.0, 1.0, 1.0, 1.0)]
+}
+
+[sub_resource type="AnimationLibrary" id="lib"]
+_data = {
+&"title_enter": SubResource("anim_enter"),
+&"title": SubResource("anim_title"),
+&"title_leave": SubResource("anim_leave"),
+&"RESET": SubResource("anim_reset")
+}
+
+[node name="KuroniaTitleScreen" type="Control" node_paths=PackedStringArray("animations")]
+custom_minimum_size = Vector2(640, 360)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1")
+animations = NodePath("Animations")
+intro_animation = &""
+close_on_cancel = false
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.12, 0.16, 0.36, 1.0)
+
+[node name="BackgroundImage" type="TextureRect" parent="."]
+material = SubResource("mat_forest")
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+texture_filter = 2
+texture = ExtResource("forest")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="KeyGroundGlow" type="Sprite2D" parent="."]
+material = SubResource("mat_glow")
+modulate = Color(1.0, 0.6, 0.18, 0.18)
+position = Vector2(290, 322)
+scale = Vector2(3.6, 0.8)
+texture = SubResource("soft_round_texture")
+
+[node name="KeyShadow" type="Sprite2D" parent="."]
+modulate = Color(0.0, 0.02, 0.0, 0.7)
+position = Vector2(318, 312)
+rotation = -0.11
+scale = Vector2(4.2, 0.8)
+texture = SubResource("soft_round_texture")
+
+[node name="KeyContactShadow" type="Sprite2D" parent="."]
+modulate = Color(0.0, 0.0, 0.0, 1.0)
+position = Vector2(292, 318)
+rotation = -0.11
+scale = Vector2(2.5, 0.22)
+texture = SubResource("soft_round_texture")
+
+[node name="KeyCoreShadow" type="Sprite2D" parent="."]
+modulate = Color(0.0, 0.0, 0.0, 0.85)
+position = Vector2(300, 316)
+rotation = -0.11
+scale = Vector2(2.9, 0.38)
+texture = SubResource("soft_round_texture")
+
+[node name="KeyBackShadow" type="Sprite2D" parent="."]
+modulate = Color(0.0, 0.01, 0.0, 0.6)
+position = Vector2(385, 306)
+scale = Vector2(1.3, 0.45)
+texture = SubResource("soft_round_texture")
+
+[node name="DataKey" type="Sprite2D" parent="."]
+texture_filter = 4
+material = SubResource("mat_key")
+position = Vector2(208, 226)
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("key")
+centered = false
+
+[node name="KeyGlow" type="Sprite2D" parent="."]
+material = SubResource("mat_glow")
+modulate = Color(1.0, 0.62, 0.2, 0.3)
+position = Vector2(318, 284)
+scale = Vector2(3.2, 1.4)
+texture = SubResource("soft_round_texture")
+
+[node name="SunGlow" type="Sprite2D" parent="."]
+material = SubResource("add")
+modulate = Color(1.0, 0.9, 0.55, 0.6)
+position = Vector2(592, 4)
+scale = Vector2(5.0, 4.0)
+texture = SubResource("soft_round_texture")
+
+[node name="LightRays" type="ColorRect" parent="."]
+material = SubResource("mat_rays")
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Motes" type="ColorRect" parent="."]
+material = SubResource("mat_motes")
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="FernsFront" type="TextureRect" parent="."]
+material = SubResource("mat_plants")
+modulate = Color(0.78, 0.82, 0.8, 1.0)
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+texture_filter = 2
+texture = ExtResource("ferns")
+
+[node name="Vignette" type="ColorRect" parent="."]
+material = SubResource("mat_vignette")
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="LogoGroup" type="Node2D" parent="."]
+
+[node name="LogoBacking" type="Sprite2D" parent="LogoGroup"]
+modulate = Color(0.0, 0.03, 0.03, 0.5)
+position = Vector2(320, 84)
+scale = Vector2(6.5, 2.4)
+texture = SubResource("soft_round_texture")
+
+[node name="LogoWarmth" type="Sprite2D" parent="LogoGroup"]
+material = SubResource("mat_glow")
+modulate = Color(1.0, 0.78, 0.4, 0.16)
+position = Vector2(320, 92)
+scale = Vector2(5.5, 1.5)
+texture = SubResource("soft_round_texture")
+
+[node name="PokemonLogo" type="Sprite2D" parent="LogoGroup"]
+position = Vector2(234, 2)
+texture = ExtResource("pokemon")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 172, 62)
+
+[node name="LogoShadow" type="Sprite2D" parent="LogoGroup"]
+texture_filter = 4
+material = SubResource("mat_logo")
+modulate = Color(0.0, 0.03, 0.02, 0.55)
+position = Vector2(164, 56)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("logo")
+centered = false
+
+[node name="Logo" type="Sprite2D" parent="LogoGroup"]
+texture_filter = 4
+material = SubResource("mat_logo")
+position = Vector2(160, 52)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("logo")
+centered = false
+
+[node name="PressStartBacking" type="Sprite2D" parent="."]
+modulate = Color(0.0, 0.03, 0.03, 0.55)
+position = Vector2(320, 343)
+scale = Vector2(4.2, 0.7)
+texture = SubResource("soft_round_texture")
+
+[node name="PressStart" type="Sprite2D" parent="."]
+position = Vector2(176, 334)
+scale = Vector2(2.0, 2.0)
+texture = ExtResource("press")
+centered = false
+
+[node name="Curtain" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.0, 0.0, 0.0, 0.0)
+
+[node name="Fade" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(1.0, 1.0, 1.0, 0.0)
+
+[node name="Animations" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("lib")
+}
