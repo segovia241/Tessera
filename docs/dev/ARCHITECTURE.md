@@ -294,10 +294,15 @@ Every device feeds one fixed virtual controller; games read game actions, never 
 
 ### Display
 Godot's own stretch draws the game: `display/window/size/viewport_*` (640x360 in the template),
-`window/stretch/mode="viewport"`, `aspect="keep"`, `scale_mode="integer"` and, on phones and tablets,
-`window/stretch/scale_mode.mobile="fractional"` (fills the screen's height). Maps, screens, messages
-and the touch pad are one picture at the base resolution; Tessera never changes the stretch at run
-time. The touch pad is the autoload `TesseraTouchControls` (`input/touch_controls.tscn`,
+`window/stretch/mode`, `aspect="keep"`, `scale_mode="integer"` and, on phones and tablets,
+`window/stretch/scale_mode.mobile="fractional"` (fills the screen's height). The mode is chosen when
+the project is made (`TCreateProjectDialog`, `TProjectService.DrawMode`, written by
+`write_draw_mode`): `canvas_items` (HD, the template's and the default) draws at the window's
+resolution with the layout still in base pixels; `viewport` (Pixel) draws one picture at the base
+resolution and stretches it. Screens render in `TesseraScreenHost`'s `SubViewport`; in HD it renders
+`resolution_scale` times bigger (`resolution_scale_for(window)`, the window's stretch scale) with
+`size_2d_override` at the base size, so their layout does not change. Tessera never changes the
+stretch at run time. The touch pad is the autoload `TesseraTouchControls` (`input/touch_controls.tscn`,
 `TesseraTouchLayer`), sized in game pixels.
 
 ### `TLocale` (`i18n/t_locale.gd`)

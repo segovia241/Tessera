@@ -41,8 +41,19 @@ func _test_size(registry: String, projects_dir: String) -> void:
 	check_eq(TProjectService.window_size_for(Vector2i(640, 360)), Vector2i(1280, 720), "640x360 opens at twice its size")
 	var plain: Dictionary = service.create_project("Plain", projects_dir)
 	check_eq(TProjectService.read_project_size(String(plain.get("path", "")).path_join("project.godot")), base, "without a resolution the template's stays")
+	var plain_file: String = String(plain.get("path", "")).path_join("project.godot")
+	check_eq(TProjectService.read_draw_mode("res://templates/game_base/project.godot"), TProjectService.DrawMode.HD, "the base template draws at the screen's resolution")
+	check_eq(TProjectService.read_draw_mode(plain_file), TProjectService.DrawMode.HD, "a new project draws in HD by default")
+	check(FileAccess.get_file_as_string(plain_file).contains("window/stretch/mode=\"canvas_items\""), "written as Godot's canvas_items stretch")
+	var pixel: Dictionary = service.create_project("Pixel", projects_dir, [], Vector2i.ZERO, {}, PackedStringArray(), {}, PackedStringArray(), TProjectService.DrawMode.PIXEL)
+	var pixel_file: String = String(pixel.get("path", "")).path_join("project.godot")
+	check_eq(TProjectService.read_draw_mode(pixel_file), TProjectService.DrawMode.PIXEL, "the pixel drawing can be chosen")
+	var pixel_cfg: ConfigFile = ConfigFile.new()
+	check(pixel_cfg.load(pixel_file) == OK and String(pixel_cfg.get_value("display", "window/stretch/mode", "")) == "viewport", "as Godot's viewport stretch, once, in a file that still parses")
+	check_eq(FileAccess.get_file_as_string(pixel_file).count("window/stretch/mode="), 1, "the setting is replaced, not added twice")
 	service.delete_project(projects_dir.path_join("Sized"))
 	service.delete_project(projects_dir.path_join("Plain"))
+	service.delete_project(projects_dir.path_join("Pixel"))
 
 
 func _test_create_list_delete(registry: String, projects_dir: String) -> void:
@@ -130,7 +141,7 @@ func _test_minimal_sources(registry: String, projects_dir: String) -> void:
 
 
 func _test_overlay_and_modules(registry: String, projects_dir: String) -> void:
-	var modules: TModuleRegistry = TModuleRegistry.new("res://tests/fixtures/modules")
+	var modules: TModuleRegistry = TModuleRegistry.new("res://tests/fixtures/modules", "")
 	check_eq(modules.modules.size(), 1, "fixture module discovered")
 	check_eq(modules.editor_tabs().size(), 1, "module tab listed")
 	var template: Dictionary = modules.find_template(&"sample_template")
@@ -140,7 +151,10 @@ func _test_overlay_and_modules(registry: String, projects_dir: String) -> void:
 	check(not info.is_empty(), "project with overlay created")
 	check(FileAccess.file_exists(projects_dir.path_join("Overlay/OVERLAY.txt")), "overlay file copied")
 	check(FileAccess.file_exists(projects_dir.path_join("Overlay/data/sample.json")), "overlay subfolder copied")
-	check_eq(TModuleRegistry.new("res://does/not/exist").modules.size(), 0, "no modules when folder is absent")
+	check_eq(TModuleRegistry.new("res://does/not/exist", "").modules.size(), 0, "no modules when folder is absent")
+	var from_addons: TModuleRegistry = TModuleRegistry.new("res://does/not/exist", "res://tests/fixtures/addon_modules")
+	check(from_addons.modules.size() == 1 and from_addons.modules[0].id == &"sample_addon", "an addon's own app module (app/module.gd) is found, an addon without one skipped")
+	check(not from_addons.find_template(&"sample_addon_template").is_empty(), "with its project template")
 
 
 func _test_bundles(registry: String, projects_dir: String) -> void:

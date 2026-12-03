@@ -14,7 +14,14 @@ uniform float ground_from = 0.52;
 uniform float dapple_strength = 0.28;
 uniform float dapple_speed = 0.018;
 uniform float dapple_scale = 2.0;
-uniform vec3 dapple_warmth = vec3(0.10, 0.06, 0.0);
+uniform vec3 dapple_warmth = vec3(0.02, 0.06, 0.12);
+// The palette's grade (PALETTE.md): the picture's light mapped from Ink (shadows) through Steel
+// blue to Paper (light), mixed in by `grade_amount`, the rest of its colour kept at `keep_saturation`.
+uniform vec3 grade_shadow : source_color = vec3(0.043, 0.063, 0.078);
+uniform vec3 grade_mid : source_color = vec3(0.224, 0.376, 0.494);
+uniform vec3 grade_light : source_color = vec3(0.906, 0.925, 0.949);
+uniform float grade_amount = 0.7;
+uniform float keep_saturation = 0.3;
 
 void fragment() {
 	vec2 uv = UV;
@@ -36,5 +43,10 @@ void fragment() {
 	float lum = dot(c.rgb, vec3(0.3, 0.59, 0.11));
 	c.rgb *= 1.0 + light * dapple_strength * ground * (0.5 + lum);
 	c.rgb += dapple_warmth * max(light, 0.0) * ground * dapple_strength * 3.0;
+
+	float l = dot(c.rgb, vec3(0.3, 0.59, 0.11));
+	vec3 kept = mix(vec3(l), c.rgb, keep_saturation);
+	vec3 graded = l < 0.35 ? mix(grade_shadow, grade_mid, l / 0.35) : mix(grade_mid, grade_light, (l - 0.35) / 0.65);
+	c.rgb = mix(kept, graded, grade_amount);
 	COLOR = c;
 }

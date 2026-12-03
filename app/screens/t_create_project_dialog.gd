@@ -1,17 +1,21 @@
 class_name TCreateProjectDialog
 extends TDialog
-## Asks for the name, folder, game resolution and (when modules add templates) the template of a new
-## project.
+## Asks for the name, folder, game resolution, how the game is drawn (sharp at the screen's resolution
+## or in big game pixels) and (when modules add templates) the template of a new project.
 
-signal create_requested(project_name: String, parent_dir: String, template_id: StringName, size: Vector2i)
+signal create_requested(project_name: String, parent_dir: String, template_id: StringName, size: Vector2i, draw_mode: TProjectService.DrawMode)
 
 const BASE_TEMPLATE_ID: StringName = &"basic"
+const DRAW_HINTS: PackedStringArray = ["APP_NEW_DRAW_HD_HINT", "APP_NEW_DRAW_PIXEL_HINT"]
 
 var name_field: TTextField
 var folder_field: TTextField
 var width_field: TTextField
 var height_field: TTextField
 var template_picker: TSegmented
+## HD (the default) or pixel drawing, in the order of `TProjectService.DrawMode`.
+var draw_picker: TSegmented
+var _draw_caption: Label
 var create_button: Button
 var service: TProjectService
 var template_ids: Array[StringName] = [BASE_TEMPLATE_ID]
@@ -63,6 +67,16 @@ func _init(p_service: TProjectService = null, default_dir: String = "", template
 	size_row.add_child(height_field)
 	content.add_child(size_row)
 	content.add_child(TUi.wrapped_label("APP_NEW_SIZE_HINT", TTokens.CAPTION))
+	var draw_box: VBoxContainer = TUi.vbox(6)
+	draw_box.add_child(TUi.label("APP_NEW_DRAW", TTokens.FIELD_LABEL))
+	draw_picker = TSegmented.new()
+	draw_picker.options = PackedStringArray(["APP_NEW_DRAW_HD", "APP_NEW_DRAW_PIXEL"])
+	draw_picker.selected = int(TProjectService.DrawMode.HD)
+	draw_picker.selected_changed.connect(_on_draw_changed)
+	draw_box.add_child(draw_picker)
+	_draw_caption = TUi.wrapped_label(DRAW_HINTS[draw_picker.selected], TTokens.CAPTION)
+	draw_box.add_child(_draw_caption)
+	content.add_child(draw_box)
 	if not templates.is_empty():
 		var box: VBoxContainer = TUi.vbox(6)
 		box.add_child(TUi.label("APP_NEW_TEMPLATE", TTokens.FIELD_LABEL))
@@ -72,6 +86,7 @@ func _init(p_service: TProjectService = null, default_dir: String = "", template
 			names.append(String(t.get("name", "APP_NEW_TEMPLATE")))
 			_template_descriptions.append(String(t.get("description", "")))
 		template_picker = TSegmented.new()
+		template_picker.wrap_options = true
 		template_picker.options = names
 		template_picker.selected_changed.connect(_on_template_changed)
 		box.add_child(template_picker)
@@ -89,6 +104,10 @@ func _init(p_service: TProjectService = null, default_dir: String = "", template
 
 func selected_template() -> StringName:
 	return template_ids[template_picker.selected] if template_picker != null else BASE_TEMPLATE_ID
+
+
+func selected_draw_mode() -> TProjectService.DrawMode:
+	return draw_picker.selected as TProjectService.DrawMode
 
 
 func selected_size() -> Vector2i:
@@ -112,6 +131,10 @@ func _unique_name(base: String, dir: String) -> String:
 	while DirAccess.dir_exists_absolute(dir.path_join("%s %d" % [base, n])):
 		n += 1
 	return "%s %d" % [base, n]
+
+
+func _on_draw_changed(index: int) -> void:
+	_draw_caption.text = DRAW_HINTS[index]
 
 
 func _on_template_changed(index: int) -> void:
@@ -143,7 +166,7 @@ func validate() -> bool:
 func _on_submit() -> void:
 	if not validate():
 		return
-	create_requested.emit(name_field.text.strip_edges(), folder_field.text.strip_edges(), selected_template(), selected_size())
+	create_requested.emit(name_field.text.strip_edges(), folder_field.text.strip_edges(), selected_template(), selected_size(), selected_draw_mode())
 
 
 ## Shows the folder button and the permission notice as the platform allows; once the permission is

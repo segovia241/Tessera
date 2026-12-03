@@ -4,7 +4,7 @@ shader_type canvas_item;
 uniform float strength = 0.95;
 uniform float inner = 0.3;
 uniform float outer = 0.9;
-uniform vec3 tint = vec3(0.0, 0.03, 0.04);
+uniform vec3 tint = vec3(0.043, 0.063, 0.078);
 // The border: how wide (part of the screen's height) and how dark at the very edge.
 uniform float border = 0.11;
 uniform float border_strength = 0.92;

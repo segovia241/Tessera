@@ -1,7 +1,8 @@
 class_name TAppModule
 extends RefCounted
-## Base class of an optional app module. A module lives in [code]app/modules/<id>/[/code] and is
-## discovered by [TModuleRegistry] through its [code]module.gd[/code], which extends this class.
+## Base class of an optional app module. A module lives in [code]app/modules/<id>/[/code] (or, for
+## an addon's own, in [code]addons/<addon>/app/[/code]) and is discovered by [TModuleRegistry]
+## through its [code]module.gd[/code], which extends this class.
 ## Override the methods to add editor tabs and project templates. See docs/dev/UI.md.
 
 var id: StringName = &""

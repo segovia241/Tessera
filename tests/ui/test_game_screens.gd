@@ -54,6 +54,33 @@ func _test_layout() -> void:
 	check(is_equal_approx(host.content_rect().size.y, 1000.0) and absf(host.content_rect().get_center().x - 960.0) < 1.0, "layout: fit fills the height and stays centred")
 	host.queue_free()
 	await process_frame
+	await _test_hd_layout()
+
+
+## HD drawing (`canvas_items`): the content renders at the window's resolution but is laid out in
+## base pixels, so a full-rect screen still measures 640x360 and sits where it did.
+func _test_hd_layout() -> void:
+	check_eq(TesseraScreenHost.resolution_scale_for(null), 1.0, "hd: no window draws at the base size")
+	var host: TesseraScreenHost = TesseraScreenHost.new()
+	root.add_child(host)
+	host.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	host.size = Vector2(640, 360)
+	var screen: Control = Control.new()
+	screen.set_anchors_preset(Control.PRESET_FULL_RECT)
+	host.viewport.add_child(screen)
+	host.resolution_scale_override = 3.0
+	host.relayout()
+	await process_frame
+	check_eq(host.viewport.size, Vector2i(1920, 1080), "hd: the content renders at 3x")
+	check_eq(host.viewport.size_2d_override, Vector2i(640, 360), "hd: but its 2D layout stays at the base size")
+	check(screen.size.is_equal_approx(Vector2(640, 360)), "hd: a full-rect screen still measures 640x360 (got %s)" % screen.size)
+	check(host.content_rect().is_equal_approx(Rect2(0, 0, 640, 360)), "hd: shown in the same place (got %s)" % host.content_rect())
+	check(host.container.get_global_transform().get_scale().is_equal_approx(Vector2.ONE / 3.0), "hd: the bigger picture is scaled back to the window")
+	host.resolution_scale_override = 1.0
+	host.relayout()
+	check(host.viewport.size == Vector2i(640, 360) and host.viewport.size_2d_override == Vector2i.ZERO, "hd: back to the base size when drawn at 1x")
+	host.queue_free()
+	await process_frame
 
 
 func _test_stack() -> void:

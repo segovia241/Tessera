@@ -151,6 +151,11 @@ APP_ERR_WRITE_PROJECT,Could not write project.godot ({error}).,No se ha podido e
 APP_ERR_ZIP,Could not write the zip ({error}).,No se ha podido escribir el zip ({error}).
 APP_NEW_CHOOSE_FOLDER,Choose folder,Elegir carpeta
 APP_NEW_DEFAULT_NAME,My RPG,Mi RPG
+APP_NEW_DRAW,Drawing,Dibujo
+APP_NEW_DRAW_HD,HD,HD
+APP_NEW_DRAW_HD_HINT,"Drawn at the screen's resolution: pictures bigger than the game's pixels (a title logo, a high resolution background) stay sharp. The game keeps its own resolution for layout.","Se dibuja a la resolución de la pantalla: las imágenes más grandes que los píxeles del juego (un logo, un fondo en alta resolución) se ven nítidas. El juego mantiene su propia resolución para colocar las cosas."
+APP_NEW_DRAW_PIXEL,Pixel,Píxel
+APP_NEW_DRAW_PIXEL_HINT,"Drawn at the game's own resolution and then stretched: every pixel the same size, like a classic console. Big pictures are reduced to the game's pixels.","Se dibuja a la resolución del juego y luego se estira: todos los píxeles del mismo tamaño, como en una consola clásica. Las imágenes grandes se reducen a los píxeles del juego."
 APP_NEW_HEIGHT,Game height,Alto del juego
 APP_NEW_LOCATION,Location,Ubicación
 APP_NEW_NAME,Project name,Nombre del proyecto

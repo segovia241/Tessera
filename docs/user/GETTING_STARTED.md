@@ -22,9 +22,17 @@ folder and when you last opened it.
    - on a computer: a `TesseraProjects` folder inside your Documents folder (use the folder icon to
      pick another place);
    - on Android and iOS: the app's private storage.
-4. If your Tessera build includes extra modules, pick a template. Otherwise the project starts from
+4. Check the game's resolution (640x360 by default) and pick how it is drawn:
+   - **HD** (the default): drawn at the screen's resolution. The game keeps its own resolution for
+     where things go, but pictures bigger than its pixels (a title logo, a painted background) stay
+     sharp. Pixel art still looks like pixel art.
+   - **Pixel**: drawn at the game's resolution and then stretched, every pixel the same size, like a
+     classic console. Big pictures are reduced to the game's pixels.
+   It is Godot's `display/window/stretch/mode` (`canvas_items` or `viewport`) and can be changed later
+   in Godot's Project Settings.
+5. If your Tessera build includes extra modules, pick a template. Otherwise the project starts from
    the basic RPG template.
-5. Press **Create project**. Tessera creates the folder and opens the project.
+6. Press **Create project**. Tessera creates the folder and opens the project.
 
 ## Inside a project
 

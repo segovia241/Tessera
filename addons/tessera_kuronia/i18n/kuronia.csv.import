@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://c1ikk0r6h6gu8"
+
+[deps]
+
+files=["res://addons/tessera_kuronia/i18n/kuronia.en.translation", "res://addons/tessera_kuronia/i18n/kuronia.es.translation"]
+
+source_file="res://addons/tessera_kuronia/i18n/kuronia.csv"
+dest_files=["res://addons/tessera_kuronia/i18n/kuronia.en.translation", "res://addons/tessera_kuronia/i18n/kuronia.es.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

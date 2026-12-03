@@ -51,6 +51,7 @@ func _run_at(view_size: Vector2i) -> void:
 	check(dialog.is_open, "%s: create dialog open" % tag)
 	check_eq(dialog.is_sheet, phone, "%s: create dialog sheet mode" % tag)
 	check(dialog.template_picker != null, "%s: module template offered" % tag)
+	check(dialog.draw_picker != null and dialog.selected_draw_mode() == TProjectService.DrawMode.HD, "%s: the drawing is offered, HD by default" % tag)
 	if not phone:
 		check(dialog.panel.size.x <= TTokens.DIALOG_MAX_WIDTH, "%s: dialog width capped" % tag)
 		check(Rect2(Vector2.ZERO, app.size).encloses(dialog.panel.get_rect()), "%s: dialog inside the screen" % tag)

@@ -4,17 +4,23 @@
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/title/forest_clearing.png" id="forest"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/title/ferns_front.png" id="ferns"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/title/data_key.png" id="key"]
-[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/title/kuronia_logo.png" id="logo"]
-[ext_resource type="Texture2D" uid="uid://dmqw01t8ne5rl" path="res://addons/tessera_pokebw2/art/emerald/title/press_start.png" id="press"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/title/kuronia_lettering.png" id="lettering"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/title/pokemon_title.png" id="pokemon_title"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/title/title_bridge.png" id="bridge"]
+[ext_resource type="FontFile" path="res://addons/tessera_kuronia/fonts/m5x7.ttf" id="pixel_font"]
 [ext_resource type="Shader" path="res://addons/tessera_kuronia/screens/title/shaders/forest_background.gdshader" id="sh_forest"]
 [ext_resource type="Shader" path="res://addons/tessera_kuronia/screens/title/shaders/light_rays.gdshader" id="sh_rays"]
 [ext_resource type="Shader" path="res://addons/tessera_kuronia/screens/title/shaders/plant_sway.gdshader" id="sh_plants"]
 [ext_resource type="Shader" path="res://addons/tessera_kuronia/screens/title/shaders/data_key.gdshader" id="sh_key"]
-[ext_resource type="Shader" path="res://addons/tessera_kuronia/screens/title/shaders/logo_shine.gdshader" id="sh_logo"]
+[ext_resource type="Shader" path="res://addons/tessera_kuronia/screens/title/shaders/title_metal.gdshader" id="sh_metal"]
+[ext_resource type="Shader" path="res://addons/tessera_kuronia/screens/title/shaders/title_rim.gdshader" id="sh_rim"]
 [ext_resource type="Shader" path="res://addons/tessera_kuronia/screens/title/shaders/glow_pulse.gdshader" id="sh_glow"]
 [ext_resource type="Shader" path="res://addons/tessera_kuronia/screens/title/shaders/vignette.gdshader" id="sh_vignette"]
 [ext_resource type="Shader" path="res://addons/tessera_kuronia/screens/title/shaders/motes.gdshader" id="sh_motes"]
-[ext_resource type="Texture2D" uid="uid://bnw80q0eeipd6" path="res://addons/tessera_pokebw2/art/emerald/title/logo.png" id="pokemon"]
+
+[sub_resource type="FontVariation" id="press_font"]
+base_font = ExtResource("pixel_font")
+spacing_glyph = 4
 
 [sub_resource type="FastNoiseLite" id="noise_source"]
 frequency = 0.012
@@ -38,9 +44,76 @@ shader = ExtResource("sh_plants")
 
 [sub_resource type="ShaderMaterial" id="mat_key"]
 shader = ExtResource("sh_key")
+shader_parameter/texels_per_pixel = 3.03
+shader_parameter/noise = SubResource("noise")
 
-[sub_resource type="ShaderMaterial" id="mat_logo"]
-shader = ExtResource("sh_logo")
+[sub_resource type="ShaderMaterial" id="mat_pokemon_shadow"]
+shader = ExtResource("sh_rim")
+shader_parameter/rim_colour = Color(0.043, 0.063, 0.078, 0.9)
+shader_parameter/texels_per_pixel = 7.764
+shader_parameter/lift = 0.4
+shader_parameter/textured = 0.0
+
+[sub_resource type="ShaderMaterial" id="mat_pokemon_rim"]
+shader = ExtResource("sh_rim")
+shader_parameter/rim_colour = Color(0.075, 0.122, 0.188, 1.0)
+shader_parameter/textured = 0.0
+shader_parameter/texels_per_pixel = 7.764
+
+[sub_resource type="ShaderMaterial" id="mat_pokemon"]
+shader = ExtResource("sh_metal")
+shader_parameter/spark_a = Vector2(850, 405)
+shader_parameter/spark_phase = 0.5
+shader_parameter/textured = 0.0
+shader_parameter/from_v = 0.31
+shader_parameter/to_v = 0.68
+shader_parameter/texels_per_pixel = 7.764
+
+[sub_resource type="ShaderMaterial" id="mat_kuronia_shadow"]
+shader = ExtResource("sh_rim")
+shader_parameter/rim_colour = Color(0.043, 0.063, 0.078, 0.9)
+shader_parameter/texels_per_pixel = 8.503
+shader_parameter/lift = 0.4
+shader_parameter/textured = 0.0
+
+[sub_resource type="ShaderMaterial" id="mat_kuronia_rim"]
+shader = ExtResource("sh_rim")
+shader_parameter/rim_colour = Color(0.075, 0.122, 0.188, 1.0)
+shader_parameter/textured = 0.0
+shader_parameter/radius = 3.0
+shader_parameter/texels_per_pixel = 8.503
+
+[sub_resource type="ShaderMaterial" id="mat_pokemon_outline"]
+shader = ExtResource("sh_rim")
+shader_parameter/rim_colour = Color(0.35, 0.6, 0.88, 1.0)
+shader_parameter/radius = 3.0
+shader_parameter/texels_per_pixel = 7.764
+shader_parameter/textured = 0.0
+
+[sub_resource type="ShaderMaterial" id="mat_kuronia_outline"]
+shader = ExtResource("sh_rim")
+shader_parameter/rim_colour = Color(0.35, 0.6, 0.88, 1.0)
+shader_parameter/radius = 4.0
+shader_parameter/texels_per_pixel = 8.503
+shader_parameter/textured = 0.0
+
+[sub_resource type="ShaderMaterial" id="mat_bridge_outline"]
+shader = ExtResource("sh_rim")
+shader_parameter/rim_colour = Color(0.35, 0.6, 0.88, 1.0)
+shader_parameter/radius = 1.0
+shader_parameter/texels_per_pixel = 3.571
+shader_parameter/textured = 0.0
+
+[sub_resource type="ShaderMaterial" id="mat_bridge"]
+shader = ExtResource("sh_rim")
+shader_parameter/radius = 0.0
+shader_parameter/texels_per_pixel = 3.571
+
+[sub_resource type="ShaderMaterial" id="mat_kuronia"]
+shader = ExtResource("sh_metal")
+shader_parameter/spark_a = Vector2(420, 225)
+shader_parameter/textured = 0.0
+shader_parameter/texels_per_pixel = 8.503
 
 [sub_resource type="ShaderMaterial" id="mat_glow"]
 shader = ExtResource("sh_glow")
@@ -123,7 +196,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0.0, 1.0, 2.0, 3.0),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Color(1.0, 1.0, 1.0, 1.0), Color(1.0, 1.0, 1.0, 0.25), Color(1.0, 1.0, 1.0, 1.0), Color(1.0, 1.0, 1.0, 0.25)]
+"values": [Color(1.0, 1.0, 1.0, 1.0), Color(1.0, 1.0, 1.0, 0.82), Color(1.0, 1.0, 1.0, 1.0), Color(1.0, 1.0, 1.0, 0.82)]
 }
 
 [sub_resource type="Animation" id="anim_leave"]
@@ -236,56 +309,58 @@ stretch_mode = 6
 
 [node name="KeyGroundGlow" type="Sprite2D" parent="."]
 material = SubResource("mat_glow")
-modulate = Color(1.0, 0.6, 0.18, 0.18)
-position = Vector2(290, 322)
-scale = Vector2(3.6, 0.8)
+modulate = Color(0.2, 0.62, 1.0, 0.16)
+position = Vector2(300, 309)
+rotation = -0.074
+scale = Vector2(3.4, 0.6)
 texture = SubResource("soft_round_texture")
 
 [node name="KeyShadow" type="Sprite2D" parent="."]
 modulate = Color(0.0, 0.02, 0.0, 0.7)
-position = Vector2(318, 312)
-rotation = -0.11
-scale = Vector2(4.2, 0.8)
+position = Vector2(316, 300)
+rotation = -0.074
+scale = Vector2(4.4, 0.75)
 texture = SubResource("soft_round_texture")
 
 [node name="KeyContactShadow" type="Sprite2D" parent="."]
 modulate = Color(0.0, 0.0, 0.0, 1.0)
-position = Vector2(292, 318)
-rotation = -0.11
-scale = Vector2(2.5, 0.22)
+position = Vector2(293, 305)
+rotation = -0.074
+scale = Vector2(2.4, 0.2)
 texture = SubResource("soft_round_texture")
 
 [node name="KeyCoreShadow" type="Sprite2D" parent="."]
 modulate = Color(0.0, 0.0, 0.0, 0.85)
-position = Vector2(300, 316)
-rotation = -0.11
-scale = Vector2(2.9, 0.38)
+position = Vector2(300, 304)
+rotation = -0.074
+scale = Vector2(2.8, 0.34)
 texture = SubResource("soft_round_texture")
 
 [node name="KeyBackShadow" type="Sprite2D" parent="."]
-modulate = Color(0.0, 0.01, 0.0, 0.6)
-position = Vector2(385, 306)
-scale = Vector2(1.3, 0.45)
+modulate = Color(0.0, 0.01, 0.0, 0.55)
+position = Vector2(390, 297)
+scale = Vector2(1.2, 0.35)
 texture = SubResource("soft_round_texture")
 
 [node name="DataKey" type="Sprite2D" parent="."]
 texture_filter = 4
 material = SubResource("mat_key")
-position = Vector2(208, 226)
+position = Vector2(208, 212)
 scale = Vector2(0.33, 0.33)
 texture = ExtResource("key")
 centered = false
 
 [node name="KeyGlow" type="Sprite2D" parent="."]
 material = SubResource("mat_glow")
-modulate = Color(1.0, 0.62, 0.2, 0.3)
-position = Vector2(318, 284)
-scale = Vector2(3.2, 1.4)
+modulate = Color(0.2, 0.65, 1.0, 0.28)
+position = Vector2(324, 285)
+rotation = -0.2
+scale = Vector2(2.8, 0.95)
 texture = SubResource("soft_round_texture")
 
 [node name="SunGlow" type="Sprite2D" parent="."]
 material = SubResource("add")
-modulate = Color(1.0, 0.9, 0.55, 0.6)
+modulate = Color(0.78, 0.9, 1.0, 0.5)
 position = Vector2(592, 4)
 scale = Vector2(5.0, 4.0)
 texture = SubResource("soft_round_texture")
@@ -306,7 +381,7 @@ mouse_filter = 2
 
 [node name="FernsFront" type="TextureRect" parent="."]
 material = SubResource("mat_plants")
-modulate = Color(0.78, 0.82, 0.8, 1.0)
+modulate = Color(0.45, 0.55, 0.62, 1.0)
 layout_mode = 0
 offset_right = 640.0
 offset_bottom = 360.0
@@ -322,55 +397,118 @@ offset_bottom = 360.0
 mouse_filter = 2
 
 [node name="LogoGroup" type="Node2D" parent="."]
+position = Vector2(141, 14)
+scale = Vector2(0.56, 0.56)
 
 [node name="LogoBacking" type="Sprite2D" parent="LogoGroup"]
-modulate = Color(0.0, 0.03, 0.03, 0.5)
-position = Vector2(320, 84)
+modulate = Color(0.043, 0.063, 0.078, 0.55)
+position = Vector2(320, 112)
 scale = Vector2(6.5, 2.4)
 texture = SubResource("soft_round_texture")
 
-[node name="LogoWarmth" type="Sprite2D" parent="LogoGroup"]
+[node name="LogoGlow" type="Sprite2D" parent="LogoGroup"]
 material = SubResource("mat_glow")
-modulate = Color(1.0, 0.78, 0.4, 0.16)
-position = Vector2(320, 92)
-scale = Vector2(5.5, 1.5)
+modulate = Color(0.133, 0.655, 0.992, 0.18)
+position = Vector2(320, 116)
+scale = Vector2(5.5, 1.6)
 texture = SubResource("soft_round_texture")
 
-[node name="PokemonLogo" type="Sprite2D" parent="LogoGroup"]
-position = Vector2(234, 2)
-texture = ExtResource("pokemon")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 172, 62)
-
-[node name="LogoShadow" type="Sprite2D" parent="LogoGroup"]
+[node name="PokemonShadow" type="Sprite2D" parent="LogoGroup"]
 texture_filter = 4
-material = SubResource("mat_logo")
-modulate = Color(0.0, 0.03, 0.02, 0.55)
-position = Vector2(164, 56)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("logo")
+material = SubResource("mat_pokemon_shadow")
+position = Vector2(139, -79)
+scale = Vector2(0.23, 0.23)
+texture = ExtResource("pokemon_title")
 centered = false
 
-[node name="Logo" type="Sprite2D" parent="LogoGroup"]
+[node name="KuroniaShadow" type="Sprite2D" parent="LogoGroup"]
 texture_filter = 4
-material = SubResource("mat_logo")
-position = Vector2(160, 52)
+material = SubResource("mat_kuronia_shadow")
+position = Vector2(323, 170)
+scale = Vector2(0.21, 0.21)
+texture = ExtResource("lettering")
+
+[node name="PokemonOutline" type="Sprite2D" parent="LogoGroup"]
+visible = false
+texture_filter = 4
+material = SubResource("mat_pokemon_outline")
+position = Vector2(136, -83)
+scale = Vector2(0.23, 0.23)
+texture = ExtResource("pokemon_title")
+centered = false
+
+[node name="KuroniaOutline" type="Sprite2D" parent="LogoGroup"]
+visible = false
+texture_filter = 4
+material = SubResource("mat_kuronia_outline")
+position = Vector2(320, 166)
+scale = Vector2(0.21, 0.21)
+texture = ExtResource("lettering")
+
+[node name="BridgeOutline" type="Sprite2D" parent="LogoGroup"]
+visible = false
+texture_filter = 2
+material = SubResource("mat_bridge_outline")
+position = Vector2(135, 55.5)
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("logo")
+texture = ExtResource("bridge")
 centered = false
 
-[node name="PressStartBacking" type="Sprite2D" parent="."]
-modulate = Color(0.0, 0.03, 0.03, 0.55)
-position = Vector2(320, 343)
-scale = Vector2(4.2, 0.7)
-texture = SubResource("soft_round_texture")
-
-[node name="PressStart" type="Sprite2D" parent="."]
-position = Vector2(176, 334)
-scale = Vector2(2.0, 2.0)
-texture = ExtResource("press")
+[node name="BorderBridge" type="Sprite2D" parent="LogoGroup"]
+visible = false
+texture_filter = 2
+material = SubResource("mat_bridge")
+position = Vector2(135, 55.5)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("bridge")
 centered = false
+
+[node name="PokemonRim" type="Sprite2D" parent="LogoGroup"]
+texture_filter = 4
+material = SubResource("mat_pokemon_rim")
+position = Vector2(136, -83)
+scale = Vector2(0.23, 0.23)
+texture = ExtResource("pokemon_title")
+centered = false
+
+[node name="Pokemon" type="Sprite2D" parent="LogoGroup"]
+texture_filter = 4
+material = SubResource("mat_pokemon")
+position = Vector2(136, -83)
+scale = Vector2(0.23, 0.23)
+texture = ExtResource("pokemon_title")
+centered = false
+
+[node name="KuroniaRim" type="Sprite2D" parent="LogoGroup"]
+texture_filter = 4
+material = SubResource("mat_kuronia_rim")
+position = Vector2(320, 166)
+scale = Vector2(0.21, 0.21)
+texture = ExtResource("lettering")
+
+[node name="Kuronia" type="Sprite2D" parent="LogoGroup"]
+texture_filter = 4
+material = SubResource("mat_kuronia")
+position = Vector2(320, 166)
+scale = Vector2(0.21, 0.21)
+texture = ExtResource("lettering")
+
+[node name="PressStart" type="Label" parent="."]
+layout_mode = 0
+offset_left = 214.0
+offset_top = 321.0
+offset_right = 430.0
+offset_bottom = 347.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1.0)
+theme_override_colors/font_shadow_color = Color(0.075, 0.122, 0.188, 1.0)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = SubResource("press_font")
+theme_override_font_sizes/font_size = 32
+text = "KURONIA_TITLE_PRESS_START"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Curtain" type="ColorRect" parent="."]
 layout_mode = 0

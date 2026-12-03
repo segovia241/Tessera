@@ -226,6 +226,12 @@ specific module. A module overrides:
 
 `tests/fixtures/modules/sample/` is a minimal example used by the tests.
 
+An addon can also bring its own app module as `addons/<addon>/app/module.gd` (`TModuleRegistry`
+scans `res://addons` after `app/modules`; `addons_dir` empty turns it off): a game's own addon adds a
+project template that way, and deleting the addon takes the template away. Such a template usually
+lists `addons/<addon>/app/module.gd` (and its `.uid`) in `remove`, since the game has no app classes.
+Fixture: `tests/fixtures/addon_modules/`.
+
 ## Adding a component
 
 1. Pick tokens and existing variations first. If a new look is needed, add its name to `TTokens`

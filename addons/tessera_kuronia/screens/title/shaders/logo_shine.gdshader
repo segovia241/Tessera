@@ -10,7 +10,7 @@ uniform float period = 14.0;
 uniform float width = 0.07;
 uniform float strength = 0.3;
 uniform float slant = 0.35;
-uniform vec3 shine_color = vec3(1.0, 0.96, 0.82);
+uniform vec3 shine_color = vec3(0.85, 0.94, 1.0);
 
 varying vec4 tint;
 

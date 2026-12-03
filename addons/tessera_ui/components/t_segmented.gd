@@ -13,9 +13,12 @@ signal selected_changed(index: int)
 @export var expand: bool = true: set = set_expand
 ## Leaves the height to the theme (the dense theme's tabs) instead of the touch height.
 @export var compact: bool = false: set = set_compact
+## Lets the options go on to a second line when they do not fit in the width (a picker with long or
+## many names on a phone), instead of widening whatever holds the control.
+@export var wrap_options: bool = false: set = set_wrap_options
 
 var buttons: Array[Button] = []
-var _row: HBoxContainer
+var _row: Container
 var _group: ButtonGroup
 
 
@@ -49,6 +52,27 @@ func set_selected(value: int) -> void:
 	selected = clampi(value, 0, maxi(0, options.size() - 1))
 	for i: int in buttons.size():
 		buttons[i].set_pressed_no_signal(i == selected)
+
+
+func set_wrap_options(value: bool) -> void:
+	if value == wrap_options and _row != null:
+		return
+	wrap_options = value
+	var row: Container = null
+	if value:
+		var flow: HFlowContainer = HFlowContainer.new()
+		flow.add_theme_constant_override(&"h_separation", 2)
+		flow.add_theme_constant_override(&"v_separation", 2)
+		row = flow
+	else:
+		row = TUi.hbox(2)
+	if _row != null:
+		for b: Button in buttons:
+			_row.remove_child(b)
+			row.add_child(b)
+		_row.queue_free()
+	_row = row
+	add_child(_row)
 
 
 func set_compact(value: bool) -> void:

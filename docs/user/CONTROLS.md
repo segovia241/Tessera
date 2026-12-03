@@ -183,9 +183,12 @@ In the editor, the **Controls** button (gamepad icon) in the top bar opens the p
 
 ### How the game is drawn
 
-The whole game, map, menus and the on-screen controller, is drawn at its own resolution (640x360) and
-Godot scales it up, like a classic handheld: by a whole number on a computer, filling the screen's
-height on phones. Screens of another shape get black bars at the sides.
+The whole game, map, menus and the on-screen controller, is laid out at its own resolution (640x360)
+and Godot scales it up: by a whole number on a computer, filling the screen's height on phones.
+Screens of another shape get black bars at the sides. A project made with **HD** drawing (the
+default) draws that picture at the screen's resolution, so big pictures stay sharp; one made with
+**Pixel** draws it at 640x360 and stretches it, like a classic handheld (see
+[GETTING_STARTED.md](GETTING_STARTED.md)).
 
 **Save** checks that no input is used by two buttons, then writes the `pad_*` actions of
 `project.godot`'s `[input]` section and the `tessera/input/...` settings. Everything else in the file

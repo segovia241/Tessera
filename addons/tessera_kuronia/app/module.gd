@@ -1,0 +1,63 @@
+extends TAppModule
+## Kuronia's project template in Tessera's new project dialog: the Pokémon B2W2 template with this
+## folder copied in, Kuronia's title as the game's title (ejected to the project's
+## `screens/title/` like the module's screens) and Kuronia's texts loaded. It lives in this folder,
+## so deleting `addons/tessera_kuronia/` takes it out of Tessera too. The project does not get this
+## file: it is an app script and the game has no app.
+
+const TEMPLATE_ID: StringName = &"kuronia"
+const POKEMON_MODULE: String = "res://app/modules/pokebw2/module.gd"
+const FOLDER: String = "res://addons/tessera_kuronia"
+const TITLE_SCREEN: String = "res://addons/tessera_kuronia/screens/title/kuronia_title_screen.tscn"
+const TRANSLATIONS: PackedStringArray = [
+	"res://addons/tessera_kuronia/i18n/kuronia.en.translation",
+	"res://addons/tessera_kuronia/i18n/kuronia.es.translation",
+]
+## The app's own files of this folder, left out of the project.
+const APP_ONLY: PackedStringArray = ["addons/tessera_kuronia/app/module.gd", "addons/tessera_kuronia/app/module.gd.uid"]
+
+
+func _init() -> void:
+	id = &"kuronia"
+	display_name = "Kuronia"
+	description = "KURONIA_TEMPLATE_HINT"
+	for path: String in TRANSLATIONS:
+		var translation: Translation = load(path) as Translation
+		if translation != null:
+			TranslationServer.add_translation(translation)
+
+
+func applies_to(project_path: String) -> bool:
+	return DirAccess.dir_exists_absolute(project_path.path_join("addons/tessera_kuronia"))
+
+
+func project_templates() -> Array[Dictionary]:
+	var script: Script = load(POKEMON_MODULE) as Script
+	if script == null:
+		return []
+	var pokemon: TAppModule = script.new() as TAppModule
+	var bases: Array[Dictionary] = pokemon.project_templates() if pokemon != null else ([] as Array[Dictionary])
+	if bases.is_empty():
+		return []
+	var template: Dictionary = bases[0].duplicate(true)
+	template["id"] = TEMPLATE_ID
+	template["name"] = "Pokémon Kuronia"
+	template["description"] = description
+	var overlays: Array = template.get("overlays", []) as Array
+	overlays.append([FOLDER, "addons/tessera_kuronia"])
+	template["overlays"] = overlays
+	var screens: Dictionary = (template.get("screens", {}) as Dictionary).duplicate()
+	screens["title"] = TITLE_SCREEN
+	template["screens"] = screens
+	var settings: Dictionary = (template.get("settings", {}) as Dictionary).duplicate(true)
+	var i18n: Dictionary = settings.get("internationalization", {}) as Dictionary
+	var list: String = str(i18n.get("locale/translations", "PackedStringArray()")).trim_suffix(")")
+	for path: String in TRANSLATIONS:
+		list += ("" if list.ends_with("(") else ", ") + "\"%s\"" % path
+	i18n["locale/translations"] = list + ")"
+	settings["internationalization"] = i18n
+	template["settings"] = settings
+	var remove: Array = template.get("remove", []) as Array
+	remove.append_array(Array(APP_ONLY))
+	template["remove"] = remove
+	return [template]

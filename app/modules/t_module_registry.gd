@@ -1,30 +1,44 @@
 class_name TModuleRegistry
 extends RefCounted
 ## Discovers the optional modules present in this build: every folder under
-## [member modules_dir] with a [code]module.gd[/code] extending [TAppModule]. A build without a
+## [member modules_dir] with a [code]module.gd[/code] extending [TAppModule], then every addon under
+## [member addons_dir] that brings one as [code]app/module.gd[/code] (a game's own addon can add a
+## project template this way, and the template goes when the addon is deleted). A build without a
 ## module folder shows no trace of it.
 
 const DEFAULT_DIR: String = "res://app/modules"
+const ADDONS_DIR: String = "res://addons"
 const ENTRY_SCRIPT: String = "module.gd"
+## Where an addon keeps its app module, inside its own folder.
+const ADDON_ENTRY: String = "app/module.gd"
 
 var modules_dir: String = DEFAULT_DIR
+## Searched for addons' app modules; empty searches none.
+var addons_dir: String = ADDONS_DIR
 var modules: Array[TAppModule] = []
 
 
-func _init(p_modules_dir: String = DEFAULT_DIR) -> void:
+func _init(p_modules_dir: String = DEFAULT_DIR, p_addons_dir: String = ADDONS_DIR) -> void:
 	modules_dir = p_modules_dir
+	addons_dir = p_addons_dir
 	scan()
 
 
 func scan() -> void:
 	modules.clear()
-	var dir: DirAccess = DirAccess.open(modules_dir)
+	_scan(modules_dir, ENTRY_SCRIPT)
+	if not addons_dir.is_empty():
+		_scan(addons_dir, ADDON_ENTRY)
+
+
+func _scan(parent: String, entry: String) -> void:
+	var dir: DirAccess = DirAccess.open(parent)
 	if dir == null:
 		return
 	var names: Array = Array(dir.get_directories())
 	names.sort()
 	for folder: String in names:
-		var path: String = modules_dir.path_join(folder).path_join(ENTRY_SCRIPT)
+		var path: String = parent.path_join(folder).path_join(entry)
 		if not ResourceLoader.exists(path):
 			continue
 		var script: Script = load(path) as Script

@@ -23,6 +23,11 @@ const DEFAULT_SIZE: Vector2i = Vector2i(640, 360)
 const MIN_SIZE: Vector2i = Vector2i(160, 120)
 const MAX_SIZE: Vector2i = Vector2i(3840, 2160)
 const WINDOW_FIT: Vector2i = Vector2i(1280, 768)
+## How a new project's game is drawn (Godot's `display/window/stretch/mode`): `HD` at the window's
+## resolution, so pictures bigger than the game's pixels stay sharp (`canvas_items`, the default);
+## `PIXEL` at the game's own resolution and then stretched, every pixel the same size (`viewport`).
+enum DrawMode { HD, PIXEL }
+const STRETCH_MODES: PackedStringArray = ["canvas_items", "viewport"]
 
 var registry_path: String = DEFAULT_REGISTRY
 var base_sources: Array = [[BASE_TEMPLATE, "."], [RUNTIME_ADDON, RUNTIME_DEST]]
@@ -108,7 +113,7 @@ func validate_size(size: Vector2i) -> String:
 
 ## Makes a project: the base sources, then `overlays` ([source, folder] pairs), then takes away the
 ## files `remove` names (paths in the project: a template drops what it does not use from the base).
-func create_project(project_name: String, parent_dir: String, overlays: Array = [], size: Vector2i = Vector2i.ZERO, screens: Dictionary = {}, art: PackedStringArray = PackedStringArray(), settings: Dictionary = {}, remove: PackedStringArray = PackedStringArray()) -> Dictionary:
+func create_project(project_name: String, parent_dir: String, overlays: Array = [], size: Vector2i = Vector2i.ZERO, screens: Dictionary = {}, art: PackedStringArray = PackedStringArray(), settings: Dictionary = {}, remove: PackedStringArray = PackedStringArray(), draw_mode: DrawMode = DrawMode.HD) -> Dictionary:
 	last_error = validate_name(project_name)
 	if last_error.is_empty():
 		last_error = validate_destination(project_name, parent_dir)
@@ -140,6 +145,8 @@ func create_project(project_name: String, parent_dir: String, overlays: Array = 
 	for section: Variant in settings:
 		if err == OK:
 			err = write_project_settings(dest.path_join("project.godot"), str(section), settings[section] as Dictionary)
+	if err == OK:
+		err = write_draw_mode(dest.path_join("project.godot"), draw_mode)
 	if err == OK:
 		TScreenEject.eject(dest, TScreenEject.screens_for(screens), art)
 	if err != OK:
@@ -211,6 +218,23 @@ static func write_project_size(project_file: String, size: Vector2i) -> Error:
 	return write_project_settings(project_file, "display", {
 		"window/size/viewport_width": str(size.x), "window/size/viewport_height": str(size.y),
 		"window/size/window_width_override": str(window.x), "window/size/window_height_override": str(window.y)})
+
+
+static func write_draw_mode(project_file: String, mode: DrawMode) -> Error:
+	return write_project_settings(project_file, "display", {"window/stretch/mode": "\"%s\"" % STRETCH_MODES[int(mode)]})
+
+
+## The draw mode written in a project (`HD` when the setting is missing or unknown, Godot's own
+## default being `disabled`, which a Tessera project never uses).
+static func read_draw_mode(project_file: String) -> DrawMode:
+	var section: String = ""
+	for raw: String in FileAccess.get_file_as_string(project_file).split("\n"):
+		var l: String = raw.strip_edges()
+		if l.begins_with("[") and l.ends_with("]"):
+			section = l
+		elif section == "[display]" and l.begins_with("window/stretch/mode="):
+			return DrawMode.PIXEL if l.get_slice("=", 1).strip_edges().trim_prefix("\"").trim_suffix("\"") == STRETCH_MODES[int(DrawMode.PIXEL)] else DrawMode.HD
+	return DrawMode.HD
 
 
 static func window_size_for(size: Vector2i) -> Vector2i:
