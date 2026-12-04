@@ -70,6 +70,9 @@ func update(world: TWorld, actor: TActor) -> void:
 	if actor.is_moving():
 		if actor.motion != bump_speed or not _try_interrupt_bump(world, actor, direction):
 			return
+		if is_locked():
+			running_state = NOT_MOVING
+			return
 	if _try_forced_movement(world, actor):
 		return
 	if direction == TDir.NONE:
