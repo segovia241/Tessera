@@ -27,6 +27,54 @@ alone by deleting it.
 |---|---|---|
 | `title` | `screens/title/kuronia_title_screen.tscn` | The forest clearing with the data key, made from the owner's pictures in `art/title/` (the owner's reference was `Kuronia Resources/Amber Data Key in Woodland.png`). Layout: the "Pokémon" and KURONIA titles at the top (`LogoGroup`, drawn at 0.56), the data key lying on the ground, Press Start at the bottom. Entrance `title_enter` (2.6 s): from black, then the titles, then Press Start; `title` loops Press Start between full and 82 %; a press fades to white and opens `title_menu`. |
 
+### Night title (v2, not wired yet)
+
+`screens/title_night/kuronia_night_title_screen.tscn` is the second title, made from the owner's
+reference `Kuronia Resources/titlescreen-v2/objetivo.png`: the moonlit valley with the river and the
+city, the glowing tree on the left, the grass and broad leaves at the bottom, the titles in the empty
+sky on the right. It keeps the first title's `PressStart`, animations and script; its own title is below. No
+game uses it until its `tessera/screens/title` points to it.
+
+- Layers (`art/title_night/`): `sky_valley.png` (the valley under a clear sky), `cloud_bank_a.png`, `cloud_bank_b.png`, `falling_leaves.png`, `trunk.png`, `leaves.png` (and its mask `leaves_sway.png`), `grass.png`, all 1664x936 and drawn over
+  the whole screen, and the title's `logo.png`, `logo_streak.png`, `logo_plate.png`, `logo_ghost.png`, `pokemon.png`. They are made from the owner's three pictures by `tools/make_title_night.py`
+  (run it again after changing a picture).
+- `night_valley` (node `SkyValley`): the city's lights twinkle (`city_*`), the river ripples and
+  glints (`river_rect`, `ripple_*`, `shimmer`), faint stars in the dark sky (`star_*`).
+- `falling_leaves` (node `FallingLeaves`, between the trunk and the canopy): now and then a leaf comes
+  out from behind the canopy, starting only where the leaves are thick (`canopy`, inside `from_rect`), one of the owner's five loose leaves (`falling_leaves.png`, its empty pixels filled with the leaves' colour so no dark rim shows when
+  it is drawn small), swinging,
+  drifting, turning and flipping over on the way down, and fading out before `ground`. `count` 4
+  leaves, each falling for `fall_seconds` 9 s once every 11 to 19 s (`period_min`, `period_max`),
+  `leaf_pixels` 17.
+- Clouds (the owner's own, apart from the sky): `cloud_bank` sends each cloud across the sky from
+  right to left, behind the tree and the title, tinted to the night (`cloud_tint`, its alpha how
+  much it shows). Five clouds from the owner's two banks (`CloudBankA` to `CloudBankE`, two of them
+  mirrored with `flip`): the higher ones bigger and faster, the ones near the horizon small, faint
+  and slow (`top`, `cloud_size`, `period` 150 to 320 s); `phase` spreads them so the sky has clouds
+  from the first frame. The owner's arcs of clouds (nubes2.png, nubes4.png) are not used: standing
+  still they looked pasted on.
+- `Trunk` stands still; `canopy_sway` (node `Leaves`, the owner's branch with its leaves): only the lit
+  leaves move, a little (`amplitude` 1.6, `speed` 0.7), where `leaves_sway.png` is white; the branch
+  is black in it and stands still;
+  the glowing leaves breathe (`glow_breath`).
+- The title (`LogoGroup`, from the owner's "titulo objetivo.png"): `Logo` ("KURONIA VERSION"),
+  `Streak` (the blue energy streak), `Plate` (a soft dark shade made from the shape of the owner's
+  `bgtitle.png`, fading into the sky: the owner found the black plate with its silver rim too hard) and `Ghost` (a grey echo up and to the left, hidden since the
+  plate came: `visible = false`), pictures of one size made by the same tool, `LogoGlow`, all inside `LogoGroup/Kuronia` (scale 0.82), and
+  `Pokemon` (the first title's "Pokémon" lettering in silver, `pokemon.png`, scale 0.95) above it
+  with a small gap: the two sizes are set on `Kuronia` and `Pokemon` so the words match in width. The title stands still (`float_pixels` 0, at the owner's
+  request). `logo_shine` (first title's) sends a light across the lettering every 9 s;
+  `energy_streak` makes light flow through the streak and pulses.
+- `PressStart` has a dark outline (`outline_size`, `font_outline_color`) and a thin line on each side
+  (`LineLeft`, `LineRight`, fading outwards, each over a dark `...Border` line), children of the label
+  so they blink with it. Entrance (`title_enter`): the plate fades in at 0.75-1.05 s, the streak comes in from the right with a flash at
+  0.85-1.2 s, then the lettering (1.1-1.8 s), and "Pokémon" comes down onto it (1.5-2.0 s).
+- `plant_sway` (node `Grass`) and `motes` (node `Fireflies`, a few pale blue lights over the valley)
+  are the first title's shaders with other values.
+
+Try it with `TesseraTestKit/kuronia/night_frames.gd -- <out folder> [frames]` in a copy of the game
+with this folder in its `addons/`.
+
 The titles (`LogoGroup`): `pokemon_title.png` (the owner's `titlemon.png`) and `kuronia_lettering.png`
 (the owner's KURONIA lettering), both black and white pictures coloured by `title_metal.gdshader`:
 silver metal from white to `#B4C2D8`, Ink-navy lines and sides (`#131F30`), a navy outer border
