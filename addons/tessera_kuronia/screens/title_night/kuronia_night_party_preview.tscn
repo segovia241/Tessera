@@ -1,0 +1,50 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/party/ui/t_party_save_preview.gd" id="1"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/party/ui/pokemon_picture.tscn" id="2"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/pbs/pkmndp.ttf" id="pixel_font"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="space_font"]
+
+[sub_resource type="FontVariation" id="text_font"]
+fallbacks = Array[Font]([ExtResource("space_font")])
+base_font = ExtResource("pixel_font")
+spacing_glyph = 0
+
+[node name="KuroniaNightPartyPreview" type="Control" node_paths=PackedStringArray("row", "empty_label")]
+custom_minimum_size = Vector2(200, 66)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 200.0
+offset_bottom = 66.0
+mouse_filter = 2
+script = ExtResource("1")
+picture_scene = ExtResource("2")
+row = NodePath("Row")
+empty_label = NodePath("Empty")
+
+[node name="Row" type="GridContainer" parent="."]
+layout_mode = 0
+offset_left = 50.0
+offset_right = 150.0
+offset_bottom = 66.0
+mouse_filter = 2
+theme_override_constants/h_separation = 2
+theme_override_constants/v_separation = 2
+columns = 3
+
+[node name="Empty" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.6, 0.68, 0.82, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.035, 0.11, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = SubResource("text_font")
+theme_override_font_sizes/font_size = 13
+text = "PARTY_PREVIEW_EMPTY"
+horizontal_alignment = 1
+vertical_alignment = 1

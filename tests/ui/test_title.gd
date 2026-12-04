@@ -24,6 +24,7 @@ func run() -> void:
 	_test_registry()
 	await _test_flow()
 	await _test_skip_by_pad()
+	await _test_return()
 	await _test_pointer()
 	await _test_idle_replay()
 	await _test_without_animations()
@@ -151,6 +152,27 @@ func _test_skip_by_pad() -> void:
 	screen = TGameScreens.open(self, TTitleScreen.SCREEN_ID, {"skip_intro": true}) as TTitleScreen
 	check_eq(screen.phase, TTitleScreen.Phase.ENTER, "skip: skip_intro opens on the entrance")
 	check_eq(screen.intro_plays, 0, "skip: without playing the intro")
+	TGameScreens.close_all()
+	await _frames(2)
+
+
+func _test_return() -> void:
+	var screen: TTitleScreen = await _open_test()
+	if screen == null:
+		return
+	screen.idle_seconds = 0.0
+	screen.press()
+	screen.press()
+	check_eq(screen.phase, TTitleScreen.Phase.TITLE, "return: the title waits")
+	screen.return_animation = &"title_leave"
+	screen._resumed(null, null)
+	check_eq(screen.phase, TTitleScreen.Phase.ENTER, "return: back from a screen it enters again")
+	check_eq(screen.animations.current_animation, "title_leave", "return: with the return animation, not the entrance")
+	await _until(screen, TTitleScreen.Phase.TITLE)
+	check_eq(screen.phase, TTitleScreen.Phase.TITLE, "return: then the title waits again")
+	screen.return_animation = &"missing"
+	screen._resumed(null, null)
+	check_eq(screen.animations.current_animation, "title_enter", "return: a missing return animation plays the entrance")
 	TGameScreens.close_all()
 	await _frames(2)
 

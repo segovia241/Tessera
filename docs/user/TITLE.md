@@ -25,7 +25,9 @@ The title is a scene with an `AnimationPlayer` holding these animations:
 
 Edit them like any animation: move the art, change the timing, add an audio track for music.
 On the screen's root, `idle_seconds` replays the intro after that many seconds on the title (0
-never does), and `next_screen` is what opens after the button.
+never does), and `next_screen` is what opens after the button. A title whose menu is drawn over
+it (the menu scene's root with `opaque` off) names in `return_animation` what plays when that menu
+is cancelled (bringing back what `title_leave` hid); left empty, `title_enter` plays again.
 
 Pokémon projects use the Pokémon Emerald title (copyright, intro scenes and title, without
 music). Its art is in the project's screens folder; replace any image there.

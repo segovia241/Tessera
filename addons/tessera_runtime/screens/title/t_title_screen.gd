@@ -25,6 +25,9 @@ const RESET_ANIMATION: StringName = &"RESET"
 @export var title_animation: StringName = &"title"
 ## Played after the press, before the next screen opens (a fade out).
 @export var leave_animation: StringName = &"title_leave"
+## Played when the title shows again after the screen it opened closes (a menu drawn over the
+## title, cancelled), in place of the entrance. Empty, or missing, plays the entrance again.
+@export var return_animation: StringName = &""
 ## The screen opened after the press.
 @export var next_screen: StringName = &"title_menu"
 ## Seconds on the title without a press after which the intro plays again. 0 never replays it.
@@ -50,7 +53,9 @@ func _opened() -> void:
 
 
 func _resumed(_child: TGameScreen, _child_result: Variant) -> void:
-	show_title()
+	_set_phase(Phase.ENTER)
+	if return_animation == &"" or not _play(return_animation):
+		show_title()
 
 
 func _action(action_name: StringName) -> bool:
@@ -143,7 +148,7 @@ func _on_animation_finished(animation: StringName) -> void:
 		return
 	if phase == Phase.INTRO and animation == intro_animation:
 		show_title()
-	elif phase == Phase.ENTER and animation == enter_animation:
+	elif phase == Phase.ENTER and (animation == enter_animation or animation == return_animation):
 		loop_title()
 	elif phase == Phase.LEAVE and animation == leave_animation:
 		_open_next()

@@ -35,6 +35,19 @@ city, the glowing tree on the left, the grass and broad leaves at the bottom, th
 sky on the right. It keeps the first title's `PressStart`, animations and script; its own title is below. No
 game uses it until its `tessera/screens/title` points to it.
 
+Its menu (Continue, New Game, Options) is drawn over it, under the titles:
+`screens/title_night/kuronia_night_title_menu.tscn` (the runtime's `TTitleMenuScreen`, `opaque` off,
+no background) with one `kuronia_night_title_menu_row.tscn` per entry, in the Press Start lettering;
+the selected row has Press Start's thin side lines and a soft glow behind it. With a save, the save shows on the
+right under the titles (`SavePanel`): `kuronia_night_save_preview.tscn` (the player's standing sprite
+from the save, Nate's or Rosa's by the gender chosen, name, place, play time) and
+`kuronia_night_party_preview.tscn` (the party's icons, 3x2). They replace the template's previews only
+where the game registers them (`TSavePreviews`, ids `tessera.state` and `pokebw2.party`). The menu's
+lettering is Pokémon Diamond's (`pkmndp.ttf`), which has no space: Power Clear is its fallback. Its `Warning` (before a
+new game over a save) darkens the screen. `title_leave` only fades Press Start out and
+`title_return` brings it back when the menu is cancelled. It opens only where
+`tessera/screens/title_menu` points to it.
+
 - Layers (`art/title_night/`): `sky_valley.png` (the valley under a clear sky), `cloud_bank_a.png`, `cloud_bank_b.png`, `falling_leaves.png`, `trunk.png`, `leaves.png` (and its mask `leaves_sway.png`), `grass.png`, all 1664x936 and drawn over
   the whole screen, and the title's `logo.png`, `logo_streak.png`, `logo_plate.png`, `logo_ghost.png`, `pokemon.png`. They are made from the owner's three pictures by `tools/make_title_night.py`
   (run it again after changing a picture).
