@@ -101,19 +101,16 @@ func show_pokemon(value: TPokemon, at: int = index) -> void:
 
 
 func is_fainted() -> bool:
-	return pokemon != null and not pokemon.egg and pokemon.hp <= 0
+	return pokemon != null and not pokemon.egg and pokemon.is_fainted()
 
 
 func is_selected() -> bool:
 	return state == State.SELECTED or state == State.MARKED_SELECTED
 
 
-## "green" above half, "yellow" down to a fifth, "red" below, "" without HP.
+## The colour band of the Pokémon's HP (`TPokemon.hp_band`), "" without one.
 func hp_color() -> String:
-	if pokemon == null or pokemon.hp <= 0:
-		return ""
-	var ratio: float = float(pokemon.hp) / float(maxi(1, pokemon.max_hp()))
-	return "green" if ratio > 0.5 else ("yellow" if ratio > 0.2 else "red")
+	return pokemon.hp_band() if pokemon != null else ""
 
 
 ## Fills the HP bar and the numbers from `from_hp` to `to_hp` over `seconds`, as the party list does
@@ -135,7 +132,7 @@ func _show_hp(left: float, top: int) -> void:
 	if hp_label != null:
 		hp_label.text = "" if left < 0.0 else tr(hp_key).format({"hp": shown, "max": top})
 	var ratio: float = float(shown) / float(maxi(1, top))
-	var color: String = "green" if ratio > 0.5 else ("yellow" if ratio > 0.2 else "red")
+	var color: String = TPokemon.hp_band_of(shown, top)
 	var full: float = hp_fill_width
 	if full <= 0.0:
 		full = maxf(hp_bar.size.x - 2.0, 0.0) if hp_bar != null else 0.0
@@ -153,13 +150,9 @@ func _on_hp_bar_resized() -> void:
 		_show_hp(_hp_left, _hp_top)
 
 
-## The status icon key shown instead of the level, "" when the level shows.
+## The status icon key shown (`TPokemon.status_key`, without Pokérus as B2W2's party list), "" for none.
 func status_key() -> String:
-	if pokemon == null or pokemon.egg:
-		return ""
-	if pokemon.hp <= 0:
-		return "fnt"
-	return pokemon.status if TPokemon.STATUSES.has(pokemon.status) else ""
+	return pokemon.status_key(false) if pokemon != null else ""
 
 
 func active_skin() -> TPartyPlateSkin:

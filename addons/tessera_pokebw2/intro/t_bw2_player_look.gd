@@ -11,6 +11,7 @@ const GIRL: String = "rosa"
 
 static func register() -> void:
 	TMapTravel.events().map_entered.connect(on_map_entered)
+	TGameState.show_in_summary(GENDER_VAR)
 
 
 static func on_map_entered(map: TesseraMap, _entry: int) -> void:

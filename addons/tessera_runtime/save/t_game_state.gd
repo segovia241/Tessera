@@ -7,6 +7,12 @@ extends TSaveSection
 
 const ID: StringName = &"tessera.state"
 const PLAYTIME_MAX_MS: int = ((999 * 60 + 59) * 60 + 59) * 1000
+## The key of the variables a save preview reads (`show_in_summary`) in `summary()`.
+const SUMMARY_VARS: String = "vars"
+
+## Variables written in every save's summary, so a preview reads them without loading the save
+## (a module's player gender). Static: modules add theirs from their `tessera_boot.gd`.
+static var _summary_vars: Array[StringName] = []
 
 var map_path: String = ""
 var cell: Vector2i = Vector2i.ZERO
@@ -268,7 +274,27 @@ func _read_flags(names: Variant, on: bool) -> void:
 
 
 func summary() -> Dictionary:
-	return {"playtime_ms": playtime_ms(), "map": map_path, "name": player_name, "sheet": player_sheet, "place": place_key}
+	var shown: Dictionary = {}
+	for var_name: StringName in _summary_vars:
+		shown[String(var_name)] = get_var(var_name)
+	return {"playtime_ms": playtime_ms(), "map": map_path, "name": player_name, "sheet": player_sheet, "place": place_key,
+		SUMMARY_VARS: shown}
+
+
+## Writes the variable `var_name` in every save's summary from now on (`summary_var` reads it).
+static func show_in_summary(var_name: StringName) -> void:
+	if not _summary_vars.has(var_name):
+		_summary_vars.append(var_name)
+
+
+## The variable `var_name` from a save summary (`summary()`), `default` when the save did not write
+## it (made before it was shown).
+static func summary_var(state_summary: Dictionary, var_name: StringName, default: int = 0) -> int:
+	var shown: Variant = state_summary.get(SUMMARY_VARS)
+	if not shown is Dictionary or not (shown as Dictionary).has(String(var_name)):
+		return default
+	var value: Variant = (shown as Dictionary)[String(var_name)]
+	return int(value) if value is int or value is float else default
 
 
 ## Records what a save preview shows of where the player is: the place name of `map` and the

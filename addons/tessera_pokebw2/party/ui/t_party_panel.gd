@@ -27,12 +27,12 @@ func _exit_tree() -> void:
 
 ## Shows the party as it is now.
 func refresh() -> void:
-	var members: Array[TPokemon] = TParty.current().members
+	var party: TParty = TParty.current()
 	for i: int in plates.size():
 		var plate: TPartyPlate = plates[i]
 		if plate == null:
 			continue
-		var member: TPokemon = members[i] if i < members.size() else null
+		var member: TPokemon = party.at(i)
 		plate.leader = i == 0
 		plate.visible = member != null or show_empty
 		plate.show_pokemon(member, i)

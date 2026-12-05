@@ -393,15 +393,35 @@ func is_pokerus_cured() -> bool:
 	return pokerus & 0xf == 0 and pokerus & 0xf0 != 0
 
 
-## What a status icon shows: "fnt" without HP, else the status, else "pkrs" with Pokérus, else "".
-func status_key() -> String:
+## What a status icon shows: "fnt" without HP, else the status, else "pkrs" with Pokérus (unless
+## `with_pokerus` is false: the party list shows no Pokérus), else "".
+func status_key(with_pokerus: bool = true) -> String:
 	if egg:
 		return ""
 	if hp <= 0:
 		return "fnt"
 	if STATUSES.has(status):
 		return status
-	return "pkrs" if has_pokerus() else ""
+	return "pkrs" if with_pokerus and has_pokerus() else ""
+
+
+## How full the HP is, from 0 to 1.
+func hp_ratio() -> float:
+	return clampf(float(hp) / float(maxi(1, max_hp())), 0.0, 1.0)
+
+
+## The colour band of this Pokémon's HP bar (`hp_band_of`).
+func hp_band() -> String:
+	return hp_band_of(hp, max_hp())
+
+
+## The colour band of an HP bar showing `left` of `top`, as B2W2's gauges colour it: "green" above
+## half, "yellow" down to a fifth, "red" below, "" with nothing left.
+static func hp_band_of(left: int, top: int) -> String:
+	if left <= 0:
+		return ""
+	var ratio: float = float(left) / float(maxi(1, top))
+	return "green" if ratio > 0.5 else ("yellow" if ratio > 0.2 else "red")
 
 
 ## The stat whose highest IV names the characteristic, and that IV modulo 5.

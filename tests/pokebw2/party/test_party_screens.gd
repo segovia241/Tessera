@@ -523,6 +523,17 @@ func _test_party_panel() -> void:
 
 
 func _test_save_preview() -> void:
+	check_eq([TPokemon.hp_band_of(60, 100), TPokemon.hp_band_of(50, 100), TPokemon.hp_band_of(21, 100), TPokemon.hp_band_of(20, 100), TPokemon.hp_band_of(0, 100)], ["green", "yellow", "yellow", "red", ""], "pokemon: the HP bands of B2W2's gauges, decided by the Pokémon")
+	var carrier: TPokemon = _fresh_party().members[0]
+	carrier.pokerus = 0x11
+	carrier.status = ""
+	carrier.hp = carrier.max_hp()
+	check(carrier.status_key() == "pkrs" and carrier.status_key(false) == "", "pokemon: status_key can leave Pokérus out (the party list)")
+	var state_summary: Dictionary = TSave.state().summary()
+	check(state_summary.has(TGameState.SUMMARY_VARS) and (state_summary[TGameState.SUMMARY_VARS] as Dictionary).has(String(TBw2PlayerLook.GENDER_VAR)), "summary: the module writes the player's gender in the save summary")
+	check(TBw2PlayerSavePreview.is_girl_save({TGameState.SUMMARY_VARS: {String(TBw2PlayerLook.GENDER_VAR): 1}, "sheet": "res://nate.png"}), "summary: the preview takes the gender from the save, not from the sheet's name")
+	check(not TBw2PlayerSavePreview.is_girl_save({TGameState.SUMMARY_VARS: {String(TBw2PlayerLook.GENDER_VAR): 0}, "sheet": "res://rosa.png"}), "summary: a boy is a boy whatever his sheet is called")
+	check(TBw2PlayerSavePreview.is_girl_save({"sheet": "res://assets/rosa.png"}), "summary: a save made before reads the sheet's name")
 	var money: TBagSavePreview = TBagSavePreview.new()
 	money.money_label = Label.new()
 	money.show_save({"sections": {TBagSection.ID: {TBagSection.SUMMARY_MONEY: 12345}}})

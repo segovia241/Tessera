@@ -137,6 +137,10 @@ play time (`H:MM`) and the standing frame of the player's sheet, read from the s
 
 `TGameState` gained `player_name`, `player_sheet`, `place_key` (saved) and `from_save` (not
 saved: the game was loaded or saved), and `capture_preview(map, player)`.
+A module writes variables in every save's summary with `TGameState.show_in_summary(name)` (the
+Pokémon module: `player_gender`, from `TBw2PlayerLook.register`), read back with
+`TGameState.summary_var(summary, name, default)`: `TBw2PlayerSavePreview` shows Rosa or Nate by it,
+and by the sheet's name only for a save made before.
 
 B2W2 version: the user's sheet `61282.png` cut into the background, the rows (cyan frame when
 selected), the large Continue panel that holds the previews, and the "NEW" mark. Rows are 416x48

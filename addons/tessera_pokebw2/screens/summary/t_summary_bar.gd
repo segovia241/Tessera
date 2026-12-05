@@ -20,7 +20,7 @@ func show_pokemon(pokemon: TPokemon) -> void:
 	if pokemon == null:
 		return
 	if source == Source.HP:
-		ratio = clampf(float(pokemon.hp) / float(maxi(1, pokemon.max_hp())), 0.0, 1.0)
+		ratio = pokemon.hp_ratio()
 	else:
 		ratio = pokemon.experience_progress()
 	if fill == null or track == null:
@@ -30,6 +30,6 @@ func show_pokemon(pokemon: TPokemon) -> void:
 		width = maxf(1.0, width)
 	fill.size = Vector2(width, track.size.y)
 	if source == Source.HP:
-		fill.color = hp_colors.get("green" if ratio > 0.5 else ("yellow" if ratio > 0.2 else "red"), Color.GREEN)
+		fill.color = hp_colors.get(pokemon.hp_band(), Color.GREEN)
 	else:
 		fill.color = experience_color
