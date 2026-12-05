@@ -1,50 +1,36 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene format=3 uid="uid://crumwscw01kj"]
 
-[ext_resource type="Script" path="res://addons/tessera_runtime/screens/start_menu/t_start_menu_screen.gd" id="1"]
-[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/start_menu/kuronia_start_menu_entry.tscn" id="entry"]
-[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/start_menu/kuronia_party_plate.tscn" id="plate"]
-[ext_resource type="Script" path="res://addons/tessera_pokebw2/party/ui/t_party_panel.gd" id="panel"]
-[ext_resource type="Script" path="res://addons/tessera_runtime/screens/start_menu/t_start_menu_item.gd" id="item"]
-[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/start_menu/pattern.png" id="pattern"]
-[ext_resource type="Script" path="res://addons/tessera_pokebw2/intro/t_bw2_gender_tint.gd" id="tint"]
-[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/pokedex.png" id="icon_pokedex"]
-[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/pokedex_selected.png" id="icon_pokedex_selected"]
-[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/pokemon.png" id="icon_party"]
-[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/pokemon_selected.png" id="icon_party_selected"]
-[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/bag.png" id="icon_bag"]
-[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/bag_selected.png" id="icon_bag_selected"]
-[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/save.png" id="icon_save"]
-[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/save_selected.png" id="icon_save_selected"]
-[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/options.png" id="icon_options"]
-[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/options_selected.png" id="icon_options_selected"]
-[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/pokedex_girl.png" id="icon_pokedex_girl"]
-[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/pokedex_girl_selected.png" id="icon_pokedex_girl_selected"]
-[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/bag_girl.png" id="icon_bag_girl"]
-[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/bag_girl_selected.png" id="icon_bag_girl_selected"]
-[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/start_menu/town_map.png" id="icon_town_map"]
-[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/start_menu/town_map_selected.png" id="icon_town_map_selected"]
-[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/start_menu/dexnav.png" id="icon_dexnav"]
-[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/start_menu/dexnav_selected.png" id="icon_dexnav_selected"]
-[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/trainer_card.png" id="icon_trainer_card"]
-[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/trainer_card_selected.png" id="icon_trainer_card_selected"]
-[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/start_menu/t_bw2_gender_icons.gd" id="gender_icons"]
-[ext_resource type="Script" path="res://addons/tessera_kuronia/screens/start_menu/kuronia_entry_tint.gd" id="entry_tint"]
-[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/pbs/pkmndp.ttf" id="pixel_font"]
-[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="space_font"]
-
-[sub_resource type="FontVariation" id="text_font"]
-fallbacks = Array[Font]([ExtResource("space_font")])
-base_font = ExtResource("pixel_font")
-spacing_glyph = 0
-
-[sub_resource type="Gradient" id="white"]
-offsets = PackedFloat32Array(0, 1)
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
-
-[sub_resource type="GradientTexture2D" id="white_texture"]
-gradient = SubResource("white")
-width = 64
-height = 64
+[ext_resource type="Script" uid="uid://4rjbmwbpwwkl" path="res://addons/tessera_runtime/screens/start_menu/t_start_menu_screen.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://lhpsm7qw8v00" path="res://addons/tessera_kuronia/screens/start_menu/kuronia_start_menu_entry.tscn" id="entry"]
+[ext_resource type="Script" uid="uid://d33gaou7gw27l" path="res://addons/tessera_kuronia/screens/start_menu/kuronia_entry_tint.gd" id="entry_tint"]
+[ext_resource type="Script" uid="uid://l0fqwum6lled" path="res://addons/tessera_pokebw2/screens/start_menu/t_bw2_gender_icons.gd" id="gender_icons"]
+[ext_resource type="Texture2D" uid="uid://bedygea6bj7xq" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/bag.png" id="icon_bag"]
+[ext_resource type="Texture2D" uid="uid://c6p1xfyyw3hak" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/bag_girl.png" id="icon_bag_girl"]
+[ext_resource type="Texture2D" uid="uid://df4yfnpo3hxr6" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/bag_girl_selected.png" id="icon_bag_girl_selected"]
+[ext_resource type="Texture2D" uid="uid://cn2dr2pk2rmq7" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/bag_selected.png" id="icon_bag_selected"]
+[ext_resource type="Texture2D" uid="uid://cmmxoov6h7ihl" path="res://addons/tessera_kuronia/art/start_menu/dexnav.png" id="icon_dexnav"]
+[ext_resource type="Texture2D" uid="uid://bllsohdpetowo" path="res://addons/tessera_kuronia/art/start_menu/dexnav_selected.png" id="icon_dexnav_selected"]
+[ext_resource type="Texture2D" uid="uid://c844jyvxi85mk" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/options.png" id="icon_options"]
+[ext_resource type="Texture2D" uid="uid://cqiwm1lqhx6ub" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/options_selected.png" id="icon_options_selected"]
+[ext_resource type="Texture2D" uid="uid://cnwwp0qsol11u" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/pokemon.png" id="icon_party"]
+[ext_resource type="Texture2D" uid="uid://b478krt6d3uu2" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/pokemon_selected.png" id="icon_party_selected"]
+[ext_resource type="Texture2D" uid="uid://dsb3hhbck0yfb" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/pokedex.png" id="icon_pokedex"]
+[ext_resource type="Texture2D" uid="uid://gbgkqpuy5vge" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/pokedex_girl.png" id="icon_pokedex_girl"]
+[ext_resource type="Texture2D" uid="uid://ixwm58gqurnd" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/pokedex_girl_selected.png" id="icon_pokedex_girl_selected"]
+[ext_resource type="Texture2D" uid="uid://35utrpfqjx1l" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/pokedex_selected.png" id="icon_pokedex_selected"]
+[ext_resource type="Texture2D" uid="uid://djw0wfsa002lq" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/save.png" id="icon_save"]
+[ext_resource type="Texture2D" uid="uid://cinqi01rjvdt1" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/save_selected.png" id="icon_save_selected"]
+[ext_resource type="Texture2D" uid="uid://c2xhqxkje0l1c" path="res://addons/tessera_kuronia/art/start_menu/town_map.png" id="icon_town_map"]
+[ext_resource type="Texture2D" uid="uid://bqwj3ydpei0jy" path="res://addons/tessera_kuronia/art/start_menu/town_map_selected.png" id="icon_town_map_selected"]
+[ext_resource type="Texture2D" uid="uid://bxabsaw8ofkc6" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/trainer_card.png" id="icon_trainer_card"]
+[ext_resource type="Texture2D" uid="uid://duxsjrs16h8op" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/trainer_card_selected.png" id="icon_trainer_card_selected"]
+[ext_resource type="Script" uid="uid://dtswq1n3i3rsv" path="res://addons/tessera_runtime/screens/start_menu/t_start_menu_item.gd" id="item"]
+[ext_resource type="Script" uid="uid://bsfnh735rxkoi" path="res://addons/tessera_pokebw2/party/ui/t_party_panel.gd" id="panel"]
+[ext_resource type="Texture2D" uid="uid://m2s2d6l7n4nt" path="res://addons/tessera_kuronia/art/start_menu/pattern.png" id="pattern"]
+[ext_resource type="FontFile" uid="uid://b4w7rvg77balc" path="res://addons/tessera_pokebw2/fonts/pbs/pkmndp.ttf" id="pixel_font"]
+[ext_resource type="PackedScene" uid="uid://c5jscjp31e8aa" path="res://addons/tessera_kuronia/screens/start_menu/kuronia_party_plate.tscn" id="plate"]
+[ext_resource type="FontFile" uid="uid://bfvv583q0no6t" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="space_font"]
+[ext_resource type="Script" uid="uid://ckkvuhb1p75vm" path="res://addons/tessera_pokebw2/intro/t_bw2_gender_tint.gd" id="tint"]
 
 [sub_resource type="Resource" id="item_pokedex"]
 script = ExtResource("item")
@@ -76,7 +62,17 @@ id = &"town_map"
 title_key = "KURONIA_MENU_TOWN_MAP"
 screen_id = &"town_map"
 
-[node name="KuroniaStartMenu" type="Control" node_paths=PackedStringArray("rows", "shortcut_label")]
+[sub_resource type="Gradient" id="white"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="white_texture"]
+gradient = SubResource("white")
+
+[sub_resource type="FontVariation" id="text_font"]
+fallbacks = Array[Font]([ExtResource("space_font")])
+base_font = ExtResource("pixel_font")
+
+[node name="KuroniaStartMenu" type="Control" unique_id=571170611 node_paths=PackedStringArray("rows", "shortcut_label")]
 custom_minimum_size = Vector2(640, 360)
 layout_mode = 3
 anchors_preset = 15
@@ -89,6 +85,11 @@ rows = NodePath("Options")
 entry_scene = ExtResource("entry")
 entry_ids = Array[StringName]([&"pokedex", &"dexnav", &"bag", &"town_map", &"trainer_card", &"save", &"options"])
 own_entries = Array[ExtResource("item")]([SubResource("item_pokedex"), SubResource("item_dexnav"), SubResource("item_trainer_card"), SubResource("item_box"), SubResource("item_town_map")])
+shortcuts = Dictionary[StringName, StringName]({
+&"box_mode": &"box",
+&"multiplayer_menu": &"link",
+&"page_next": &"party"
+})
 entry_icons = Dictionary[StringName, Texture2D]({
 &"bag": ExtResource("icon_bag"),
 &"dexnav": ExtResource("icon_dexnav"),
@@ -109,15 +110,10 @@ entry_selected_icons = Dictionary[StringName, Texture2D]({
 &"town_map": ExtResource("icon_town_map_selected"),
 &"trainer_card": ExtResource("icon_trainer_card_selected")
 })
-shortcuts = Dictionary[StringName, StringName]({
-&"page_next": &"party",
-&"box_mode": &"box",
-&"multiplayer_menu": &"link"
-})
 shortcut_label = NodePath("Shortcut")
 shortcut_key = "KURONIA_MENU_SHORTCUT"
 
-[node name="Background" type="TextureRect" parent="."]
+[node name="Background" type="TextureRect" parent="." unique_id=31347515]
 layout_mode = 0
 offset_right = 640.0
 offset_bottom = 360.0
@@ -125,7 +121,7 @@ mouse_filter = 2
 texture = SubResource("white_texture")
 expand_mode = 1
 
-[node name="Pattern" type="TextureRect" parent="."]
+[node name="Pattern" type="TextureRect" parent="." unique_id=1384019169]
 texture_filter = 4
 layout_mode = 0
 offset_right = 640.0
@@ -134,19 +130,19 @@ mouse_filter = 2
 texture = ExtResource("pattern")
 expand_mode = 1
 
-[node name="Tint" type="Node" parent="Pattern"]
+[node name="Tint" type="Node" parent="Pattern" unique_id=837791585]
 script = ExtResource("tint")
 boy_color = Color(0.11, 0.22, 0.45, 1)
 girl_color = Color(0.45, 0.12, 0.27, 1)
 
-[node name="TopBar" type="ColorRect" parent="."]
+[node name="TopBar" type="ColorRect" parent="." unique_id=2021460744]
 layout_mode = 0
 offset_right = 640.0
 offset_bottom = 26.0
 mouse_filter = 2
 color = Color(0.043, 0.063, 0.078, 1)
 
-[node name="Line" type="ColorRect" parent="TopBar"]
+[node name="Line" type="ColorRect" parent="TopBar" unique_id=593113775]
 layout_mode = 0
 offset_top = 26.0
 offset_right = 640.0
@@ -154,7 +150,7 @@ offset_bottom = 27.0
 mouse_filter = 2
 color = Color(0.133, 0.655, 0.992, 1)
 
-[node name="BottomBar" type="ColorRect" parent="."]
+[node name="BottomBar" type="ColorRect" parent="." unique_id=117165517]
 layout_mode = 0
 offset_top = 332.0
 offset_right = 640.0
@@ -162,14 +158,14 @@ offset_bottom = 360.0
 mouse_filter = 2
 color = Color(0.043, 0.063, 0.078, 1)
 
-[node name="Line" type="ColorRect" parent="BottomBar"]
+[node name="Line" type="ColorRect" parent="BottomBar" unique_id=352334595]
 layout_mode = 0
 offset_top = -1.0
 offset_right = 640.0
 mouse_filter = 2
 color = Color(0.133, 0.655, 0.992, 1)
 
-[node name="Options" type="VBoxContainer" parent="."]
+[node name="Options" type="VBoxContainer" parent="." unique_id=713072372]
 layout_mode = 0
 offset_left = 16.0
 offset_top = 27.0
@@ -179,50 +175,29 @@ mouse_filter = 2
 theme_override_constants/separation = -8
 alignment = 1
 
-[node name="Pokedex" parent="Options" instance=ExtResource("entry")]
+[node name="Pokedex" parent="Options" unique_id=274689735 instance=ExtResource("entry")]
 layout_mode = 2
 
-[node name="Title" parent="Options/Pokedex" index="4"]
-text = "KURONIA_MENU_POKEDEX"
-
-[node name="Dexnav" parent="Options" instance=ExtResource("entry")]
+[node name="Dexnav" parent="Options" unique_id=1332377917 instance=ExtResource("entry")]
 layout_mode = 2
 
-[node name="Title" parent="Options/Dexnav" index="4"]
-text = "KURONIA_MENU_DEXNAV"
-
-[node name="Bag" parent="Options" instance=ExtResource("entry")]
+[node name="Bag" parent="Options" unique_id=1019697229 instance=ExtResource("entry")]
 layout_mode = 2
 
-[node name="Title" parent="Options/Bag" index="4"]
-text = "BAG_TITLE"
-
-[node name="TownMap" parent="Options" instance=ExtResource("entry")]
+[node name="TownMap" parent="Options" unique_id=367842700 instance=ExtResource("entry")]
 layout_mode = 2
 
-[node name="Title" parent="Options/TownMap" index="4"]
-text = "KURONIA_MENU_TOWN_MAP"
-
-[node name="TrainerCard" parent="Options" instance=ExtResource("entry")]
+[node name="TrainerCard" parent="Options" unique_id=607365074 instance=ExtResource("entry")]
 layout_mode = 2
 
-[node name="Title" parent="Options/TrainerCard" index="4"]
-text = "KURONIA_MENU_TRAINER_CARD"
-
-[node name="Save" parent="Options" instance=ExtResource("entry")]
+[node name="Save" parent="Options" unique_id=851905791 instance=ExtResource("entry")]
 layout_mode = 2
 
-[node name="Title" parent="Options/Save" index="4"]
-text = "SAVE_MENU_TITLE"
-
-[node name="Options" parent="Options" instance=ExtResource("entry")]
+[node name="Options" parent="Options" unique_id=439908032 instance=ExtResource("entry")]
 layout_mode = 2
 
-[node name="Title" parent="Options/Options" index="4"]
-text = "OPTIONS_TITLE"
-
-[node name="Party" type="Control" parent="." node_paths=PackedStringArray("plates")]
-layout_mode = 0
+[node name="Party" type="Control" parent="." unique_id=962402838 node_paths=PackedStringArray("plates")]
+anchors_preset = 0
 offset_left = 202.0
 offset_top = 16.0
 offset_right = 624.0
@@ -231,35 +206,36 @@ mouse_filter = 2
 script = ExtResource("panel")
 plates = [NodePath("Plates/Plate1"), NodePath("Plates/Plate2"), NodePath("Plates/Plate3"), NodePath("Plates/Plate4"), NodePath("Plates/Plate5"), NodePath("Plates/Plate6")]
 
-[node name="Plates" type="GridContainer" parent="Party"]
+[node name="Plates" type="GridContainer" parent="Party" unique_id=1130554828]
 layout_mode = 0
-offset_top = 24.0
-offset_right = 422.0
-offset_bottom = 168.0
+offset_left = 28.0
+offset_top = 32.0
+offset_right = 394.0
+offset_bottom = 208.0
 mouse_filter = 2
 theme_override_constants/h_separation = 6
-theme_override_constants/v_separation = 6
+theme_override_constants/v_separation = 16
 columns = 2
 
-[node name="Plate1" parent="Party/Plates" instance=ExtResource("plate")]
+[node name="Plate1" parent="Party/Plates" unique_id=996267309 instance=ExtResource("plate")]
 layout_mode = 2
 
-[node name="Plate2" parent="Party/Plates" instance=ExtResource("plate")]
+[node name="Plate2" parent="Party/Plates" unique_id=1602573945 instance=ExtResource("plate")]
 layout_mode = 2
 
-[node name="Plate3" parent="Party/Plates" instance=ExtResource("plate")]
+[node name="Plate3" parent="Party/Plates" unique_id=476580825 instance=ExtResource("plate")]
 layout_mode = 2
 
-[node name="Plate4" parent="Party/Plates" instance=ExtResource("plate")]
+[node name="Plate4" parent="Party/Plates" unique_id=826115076 instance=ExtResource("plate")]
 layout_mode = 2
 
-[node name="Plate5" parent="Party/Plates" instance=ExtResource("plate")]
+[node name="Plate5" parent="Party/Plates" unique_id=1181124181 instance=ExtResource("plate")]
 layout_mode = 2
 
-[node name="Plate6" parent="Party/Plates" instance=ExtResource("plate")]
+[node name="Plate6" parent="Party/Plates" unique_id=1541561031 instance=ExtResource("plate")]
 layout_mode = 2
 
-[node name="Shortcut" type="Label" parent="."]
+[node name="Shortcut" type="Label" parent="." unique_id=1149364098]
 layout_mode = 0
 offset_left = 16.0
 offset_top = 337.0
@@ -274,7 +250,7 @@ text = "[R] Pokémon   [Y] Cajas PC   [-] Conexión"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="GenderIcons" type="Node" parent="."]
+[node name="GenderIcons" type="Node" parent="." unique_id=1165132417]
 script = ExtResource("gender_icons")
 girl_icons = Dictionary[StringName, Texture2D]({
 &"bag": ExtResource("icon_bag_girl"),
@@ -285,7 +261,7 @@ girl_selected_icons = Dictionary[StringName, Texture2D]({
 &"pokedex": ExtResource("icon_pokedex_girl_selected")
 })
 
-[node name="EntryTint" type="Node" parent="."]
+[node name="EntryTint" type="Node" parent="." unique_id=1942659119]
 script = ExtResource("entry_tint")
 colors = Dictionary[StringName, Color]({
 &"bag": Color(0.133, 0.655, 0.992, 1),

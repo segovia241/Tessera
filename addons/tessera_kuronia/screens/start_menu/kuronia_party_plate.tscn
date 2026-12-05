@@ -1,24 +1,26 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene format=3 uid="uid://c5jscjp31e8aa"]
 
-[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/party/t_party_plate.gd" id="1"]
-[ext_resource type="Resource" path="res://addons/tessera_pokebw2/party/ui/status_icons.tres" id="status"]
-[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/party/item.png" id="item"]
-[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/party/mail.png" id="mail"]
+[ext_resource type="Script" uid="uid://k261a58th5xb" path="res://addons/tessera_pokebw2/screens/party/t_party_plate.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cnkikor2o7hbq" path="res://addons/tessera_kuronia/art/start_menu/hp_frame.png" id="hp_frame"]
+[ext_resource type="Texture2D" uid="uid://dq3nbenudq76i" path="res://addons/tessera_kuronia/art/start_menu/hp_tag_hp.png" id="hp_tag_hp"]
+[ext_resource type="Texture2D" uid="uid://c6cq2wk76envf" path="res://addons/tessera_kuronia/art/start_menu/hp_tag_ps.png" id="hp_tag_ps"]
+[ext_resource type="Texture2D" uid="uid://l64emakylibk" path="res://addons/tessera_pokebw2/art/bw2/ui/party/item.png" id="item"]
+[ext_resource type="Texture2D" uid="uid://cbc7ljbmchu5w" path="res://addons/tessera_kuronia/art/start_menu/level_tag_lv.png" id="level_tag_lv"]
+[ext_resource type="Texture2D" uid="uid://d1pshnuj6h6yy" path="res://addons/tessera_kuronia/art/start_menu/level_tag_nv.png" id="level_tag_nv"]
+[ext_resource type="Script" uid="uid://bap42siogg3uj" path="res://addons/tessera_kuronia/screens/start_menu/kuronia_locale_texture.gd" id="locale_texture"]
+[ext_resource type="Texture2D" uid="uid://bxe7j0gg1t6tl" path="res://addons/tessera_pokebw2/art/bw2/ui/party/mail.png" id="mail"]
 [ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/party/ui/pokemon_picture.tscn" id="picture"]
-[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/start_menu/party_plate.png" id="plate"]
-[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/start_menu/party_plate_fainted.png" id="plate_fainted"]
-[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/start_menu/party_plate_selected.png" id="plate_selected"]
-[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/start_menu/party_plate_fainted_selected.png" id="plate_fainted_selected"]
-[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/start_menu/hp_frame.png" id="hp_frame"]
-[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/start_menu/hp_tag_hp.png" id="hp_tag_hp"]
-[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/start_menu/hp_tag_ps.png" id="hp_tag_ps"]
-[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/start_menu/shiny_mark.png" id="shiny_mark"]
-[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/start_menu/level_tag_lv.png" id="level_tag_lv"]
-[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/start_menu/level_tag_nv.png" id="level_tag_nv"]
-[ext_resource type="Script" path="res://addons/tessera_kuronia/screens/start_menu/kuronia_locale_texture.gd" id="locale_texture"]
-[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/party/t_party_plate_skin.gd" id="skin_script"]
-[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="space_font"]
-[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_green_small.ttf" id="small_font"]
+[ext_resource type="Texture2D" uid="uid://fvr0ne0gf4u1" path="res://addons/tessera_kuronia/art/start_menu/party_plate.png" id="plate"]
+[ext_resource type="Texture2D" uid="uid://ddy8acj8ysc60" path="res://addons/tessera_kuronia/art/start_menu/party_plate_fainted.png" id="plate_fainted"]
+[ext_resource type="Texture2D" uid="uid://bxtmac7yju2bm" path="res://addons/tessera_kuronia/art/start_menu/party_plate_fainted_selected.png" id="plate_fainted_selected"]
+[ext_resource type="Texture2D" uid="uid://0kb1xv7rwy5f" path="res://addons/tessera_kuronia/art/start_menu/party_plate_marked.png" id="plate_marked"]
+[ext_resource type="Texture2D" uid="uid://cxf7ereuxoav8" path="res://addons/tessera_kuronia/art/start_menu/party_plate_marked_selected.png" id="plate_marked_selected"]
+[ext_resource type="Texture2D" uid="uid://b1xke51hk3cna" path="res://addons/tessera_kuronia/art/start_menu/party_plate_selected.png" id="plate_selected"]
+[ext_resource type="Texture2D" uid="uid://clao0iwmls4mu" path="res://addons/tessera_kuronia/art/start_menu/shiny_mark.png" id="shiny_mark"]
+[ext_resource type="Script" uid="uid://b7krpvpb81rbo" path="res://addons/tessera_pokebw2/screens/party/t_party_plate_skin.gd" id="skin_script"]
+[ext_resource type="FontFile" uid="uid://l0q4vj28bxna" path="res://addons/tessera_pokebw2/fonts/power_green_small.ttf" id="small_font"]
+[ext_resource type="FontFile" uid="uid://bfvv583q0no6t" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="space_font"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/party/ui/status_icons.tres" id="status"]
 
 [sub_resource type="Resource" id="skin"]
 script = ExtResource("skin_script")
@@ -26,14 +28,14 @@ normal = ExtResource("plate")
 selected = ExtResource("plate_selected")
 fainted = ExtResource("plate_fainted")
 fainted_selected = ExtResource("plate_fainted_selected")
-marked = ExtResource("plate")
-marked_selected = ExtResource("plate_selected")
+marked = ExtResource("plate_marked")
+marked_selected = ExtResource("plate_marked_selected")
 
-[node name="KuroniaPartyPlate" type="Control" node_paths=PackedStringArray("background", "content", "picture", "name_label", "gender_label", "level_label", "hp_label", "hp_bar", "hp_fill_top", "hp_fill_bottom", "item_mark", "status_icon", "shiny_mark")]
-custom_minimum_size = Vector2(128, 48)
+[node name="KuroniaPartyPlate" type="Control" unique_id=1538013006 node_paths=PackedStringArray("background", "content", "picture", "name_label", "gender_label", "level_label", "hp_label", "hp_bar", "hp_fill_top", "hp_fill_bottom", "item_mark", "status_icon", "shiny_mark")]
+custom_minimum_size = Vector2(180, 48)
 layout_mode = 3
 anchors_preset = 0
-offset_right = 128.0
+offset_right = 180.0
 offset_bottom = 48.0
 mouse_filter = 2
 script = ExtResource("1")
@@ -54,21 +56,21 @@ shiny_mark = NodePath("Content/Shiny")
 status_icons = ExtResource("status")
 item_texture = ExtResource("item")
 mail_texture = ExtResource("mail")
-hp_fill_width = 48.0
 level_key = "{level}"
 level_with_status = true
-picture_position = Vector2(4, -2)
-picture_selected_position = Vector2(4, -2)
+hp_fill_width = 80.0
+picture_position = Vector2(12, 2)
+picture_selected_position = Vector2(12, 2)
 
-[node name="Back" type="TextureRect" parent="."]
+[node name="Back" type="TextureRect" parent="." unique_id=2049521942]
 texture_filter = 1
 layout_mode = 0
-offset_right = 128.0
+offset_right = 200.0
 offset_bottom = 48.0
 mouse_filter = 2
 texture = ExtResource("plate")
 
-[node name="Content" type="Control" parent="."]
+[node name="Content" type="Control" parent="." unique_id=1222678256]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -77,42 +79,42 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Picture" parent="Content" instance=ExtResource("picture")]
-layout_mode = 0
-offset_left = 4.0
-offset_top = -2.0
-offset_right = 36.0
-offset_bottom = 30.0
+[node name="Picture" parent="Content" unique_id=2044302253 instance=ExtResource("picture")]
+anchors_preset = 0
+offset_left = 12.0
+offset_top = 2.0
+offset_right = 44.0
+offset_bottom = 34.0
 
-[node name="Item" type="TextureRect" parent="Content"]
+[node name="Item" type="TextureRect" parent="Content" unique_id=746551520]
 visible = false
 texture_filter = 1
 layout_mode = 0
-offset_left = 22.0
-offset_top = 22.0
-offset_right = 30.0
-offset_bottom = 30.0
+offset_left = 28.0
+offset_top = 26.0
+offset_right = 36.0
+offset_bottom = 34.0
 mouse_filter = 2
 texture = ExtResource("item")
 stretch_mode = 2
 
-[node name="Shiny" type="TextureRect" parent="Content"]
+[node name="Shiny" type="TextureRect" parent="Content" unique_id=1161954322]
 visible = false
 texture_filter = 1
 layout_mode = 0
-offset_left = 31.0
-offset_top = 22.0
-offset_right = 39.0
-offset_bottom = 30.0
+offset_left = 36.0
+offset_top = 26.0
+offset_right = 44.0
+offset_bottom = 34.0
 mouse_filter = 2
 texture = ExtResource("shiny_mark")
 
-[node name="Name" type="Label" parent="Content"]
+[node name="Name" type="Label" parent="Content" unique_id=1648165113]
 layout_mode = 0
-offset_left = 49.0
-offset_top = 5.0
-offset_right = 171.0
-offset_bottom = 37.0
+offset_left = 53.0
+offset_top = 4.0
+offset_right = 249.0
+offset_bottom = 36.0
 scale = Vector2(0.5, 0.5)
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_shadow_color = Color(0.2, 0.2, 0.26, 1)
@@ -124,12 +126,12 @@ text = "Snivy"
 vertical_alignment = 1
 clip_text = true
 
-[node name="Gender" type="Label" parent="Content"]
+[node name="Gender" type="Label" parent="Content" unique_id=1200456805]
 layout_mode = 0
-offset_left = 108.0
-offset_top = 5.0
-offset_right = 132.0
-offset_bottom = 37.0
+offset_left = 134.0
+offset_top = 4.0
+offset_right = 182.0
+offset_bottom = 36.0
 scale = Vector2(0.5, 0.5)
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_shadow_color = Color(0.29, 0.29, 0.33, 1)
@@ -141,23 +143,23 @@ text = "♂"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="HpBar" type="Control" parent="Content"]
-layout_mode = 0
-offset_left = 42.0
+[node name="HpBar" type="Control" parent="Content" unique_id=1165127398]
+anchors_preset = 0
+offset_left = 53.0
 offset_top = 22.0
-offset_right = 122.0
+offset_right = 165.0
 offset_bottom = 30.0
 mouse_filter = 2
 
-[node name="Frame" type="TextureRect" parent="Content/HpBar"]
+[node name="Frame" type="TextureRect" parent="Content/HpBar" unique_id=836891701]
 texture_filter = 1
 layout_mode = 0
-offset_right = 80.0
+offset_right = 112.0
 offset_bottom = 8.0
 mouse_filter = 2
 texture = ExtResource("hp_frame")
 
-[node name="Tag" type="TextureRect" parent="Content/HpBar"]
+[node name="Tag" type="TextureRect" parent="Content/HpBar" unique_id=221219185]
 texture_filter = 1
 layout_mode = 0
 offset_left = 6.0
@@ -173,36 +175,36 @@ textures = Dictionary[String, Texture2D]({
 })
 fallback = ExtResource("hp_tag_hp")
 
-[node name="Track" type="Control" parent="Content/HpBar"]
-layout_mode = 0
-offset_right = 80.0
+[node name="Track" type="Control" parent="Content/HpBar" unique_id=1362254890]
+anchors_preset = 0
+offset_right = 112.0
 offset_bottom = 8.0
 mouse_filter = 2
 
-[node name="FillTop" type="ColorRect" parent="Content/HpBar/Track"]
+[node name="FillTop" type="ColorRect" parent="Content/HpBar/Track" unique_id=1261650716]
 layout_mode = 0
 offset_left = 23.0
 offset_top = 3.0
-offset_right = 71.0
+offset_right = 103.0
 offset_bottom = 4.0
 mouse_filter = 2
 color = Color(0.384, 1, 0.384, 1)
 
-[node name="FillBottom" type="ColorRect" parent="Content/HpBar/Track"]
+[node name="FillBottom" type="ColorRect" parent="Content/HpBar/Track" unique_id=131805294]
 layout_mode = 0
 offset_left = 22.0
 offset_top = 4.0
-offset_right = 70.0
+offset_right = 102.0
 offset_bottom = 5.0
 mouse_filter = 2
 color = Color(0.094, 0.773, 0.125, 1)
 
-[node name="LevelTag" type="TextureRect" parent="Content"]
+[node name="LevelTag" type="TextureRect" parent="Content" unique_id=807103873]
 texture_filter = 1
 layout_mode = 0
-offset_left = 5.0
+offset_left = 6.0
 offset_top = 36.0
-offset_right = 21.0
+offset_right = 22.0
 offset_bottom = 44.0
 mouse_filter = 2
 texture = ExtResource("level_tag_lv")
@@ -214,11 +216,11 @@ textures = Dictionary[String, Texture2D]({
 })
 fallback = ExtResource("level_tag_lv")
 
-[node name="Level" type="Label" parent="Content"]
+[node name="Level" type="Label" parent="Content" unique_id=1908039790]
 layout_mode = 0
-offset_left = 19.0
+offset_left = 20.0
 offset_top = 31.0
-offset_right = 75.0
+offset_right = 76.0
 offset_bottom = 55.0
 scale = Vector2(0.5, 0.5)
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -230,30 +232,30 @@ theme_override_font_sizes/font_size = 18
 text = "30"
 vertical_alignment = 1
 
-[node name="Status" type="TextureRect" parent="Content"]
+[node name="Status" type="TextureRect" parent="Content" unique_id=1957733697]
 visible = false
 texture_filter = 1
 layout_mode = 0
-offset_left = 40.0
+offset_left = 62.0
 offset_top = 34.0
-offset_right = 78.0
+offset_right = 100.0
 offset_bottom = 44.0
 mouse_filter = 2
 stretch_mode = 2
 
-[node name="Hp" type="Label" parent="Content"]
+[node name="Hp" type="Label" parent="Content" unique_id=633420103]
 layout_mode = 0
-offset_left = 50.0
-offset_top = 31.0
-offset_right = 186.0
-offset_bottom = 55.0
+offset_left = 94.0
+offset_top = 30.0
+offset_right = 222.0
+offset_bottom = 56.0
 scale = Vector2(0.5, 0.5)
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_shadow_color = Color(0.2, 0.2, 0.26, 1)
 theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 2
-theme_override_fonts/font = ExtResource("small_font")
-theme_override_font_sizes/font_size = 18
+theme_override_fonts/font = ExtResource("space_font")
+theme_override_font_sizes/font_size = 26
 text = "58 / 60"
 horizontal_alignment = 2
 vertical_alignment = 1
