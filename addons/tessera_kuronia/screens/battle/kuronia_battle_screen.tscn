@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/battle/t_bw2_battle_screen.gd" id="1_screen"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/battle/kuronia_battle_scene.tscn" id="2_battle"]
+
+[node name="BattleScreen" type="Control" node_paths=PackedStringArray("battle_scene", "fade", "sky", "ground")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_screen")
+battle_scene = NodePath("Container/Viewport/BattleScene")
+fade = NodePath("Fade")
+sky = NodePath("Container/Viewport/BattleScene/Stage/Sky")
+ground = NodePath("Container/Viewport/BattleScene/Stage/Ground")
+close_on_cancel = false
+
+[node name="Container" type="SubViewportContainer" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+stretch = true
+
+[node name="Viewport" type="SubViewport" parent="Container"]
+snap_2d_transforms_to_pixel = true
+canvas_item_default_texture_filter = 0
+size = Vector2i(640, 360)
+render_target_update_mode = 4
+
+[node name="BattleScene" parent="Container/Viewport" instance=ExtResource("2_battle")]
+
+[node name="Fade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)

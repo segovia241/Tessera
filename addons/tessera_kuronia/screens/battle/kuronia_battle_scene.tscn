@@ -1,0 +1,791 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/battle/scene/battle_scene.tscn" id="base"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/battle/kuronia_type_icons.tres" id="types"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/back_player.png" id="back_own"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/border_player.png" id="border_own"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/back_foe.png" id="back_foe"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/border_foe.png" id="border_foe"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/edge_player.png" id="edge_own"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/edge_foe.png" id="edge_foe"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/battle/kuronia_battle_style.tres" id="style"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/mesh_player.png" id="shade_own"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/mesh_foe.png" id="shade_foe"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/light_player.png" id="light_own"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/light_foe.png" id="light_foe"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/border_foe_last.png" id="border_foe_last"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/battle/hpbox_foe.png" id="plate_foe"]
+
+[node name="BattleScene" instance=ExtResource("base")]
+
+[node name="FarABox" parent="Ui/Hud/Singles" node_paths=PackedStringArray("type_icons", "type_backs")]
+type_icons = [NodePath("Frame/TypeBack1/Type1"), NodePath("Frame/TypeBack2/Type2")]
+type_backs = [NodePath("Frame/TypeBack1"), NodePath("Frame/TypeBack2")]
+type_textures = ExtResource("types")
+style = ExtResource("style")
+
+[node name="Plate" parent="Ui/Hud/Singles/FarABox/Frame"]
+texture = ExtResource("plate_foe")
+
+[node name="TypeBack2" type="TextureRect" parent="Ui/Hud/Singles/FarABox/Frame" index="0"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 91.0
+offset_top = 16.0
+offset_right = 123.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("back_foe")
+
+[node name="Shade" type="TextureRect" parent="Ui/Hud/Singles/FarABox/Frame/TypeBack2"]
+modulate = Color(0, 0, 0, 0.16)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("shade_foe")
+
+[node name="Light" type="TextureRect" parent="Ui/Hud/Singles/FarABox/Frame/TypeBack2"]
+visible = false
+modulate = Color(1, 1, 1, 0.28)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("light_foe")
+
+[node name="Edge" type="TextureRect" parent="Ui/Hud/Singles/FarABox/Frame/TypeBack2"]
+modulate = Color(0, 0, 0, 0.3)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("edge_foe")
+
+[node name="Border" type="TextureRect" parent="Ui/Hud/Singles/FarABox/Frame/TypeBack2"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("border_foe_last")
+
+[node name="Type2" type="TextureRect" parent="Ui/Hud/Singles/FarABox/Frame/TypeBack2"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 18.0
+offset_top = 0.0
+offset_right = 34.0
+offset_bottom = 16.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+
+[node name="TypeBack1" type="TextureRect" parent="Ui/Hud/Singles/FarABox/Frame" index="1"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 83.0
+offset_top = 16.0
+offset_right = 115.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("back_foe")
+
+[node name="Shade" type="TextureRect" parent="Ui/Hud/Singles/FarABox/Frame/TypeBack1"]
+modulate = Color(0, 0, 0, 0.16)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("shade_foe")
+
+[node name="Light" type="TextureRect" parent="Ui/Hud/Singles/FarABox/Frame/TypeBack1"]
+visible = false
+modulate = Color(1, 1, 1, 0.28)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("light_foe")
+
+[node name="Edge" type="TextureRect" parent="Ui/Hud/Singles/FarABox/Frame/TypeBack1"]
+modulate = Color(0, 0, 0, 0.3)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("edge_foe")
+
+[node name="Border" type="TextureRect" parent="Ui/Hud/Singles/FarABox/Frame/TypeBack1"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("border_foe")
+
+[node name="Type1" type="TextureRect" parent="Ui/Hud/Singles/FarABox/Frame/TypeBack1"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 18.0
+offset_top = 0.0
+offset_right = 34.0
+offset_bottom = 16.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+
+[node name="MechanicSlot" type="Control" parent="Ui/Hud/Singles/FarABox/Frame"]
+layout_mode = 0
+offset_left = 89.0
+offset_top = 17.0
+offset_right = 97.0
+offset_bottom = 23.0
+mouse_filter = 2
+
+[node name="NearABox" parent="Ui/Hud/Singles" node_paths=PackedStringArray("type_icons", "type_backs")]
+type_icons = [NodePath("Frame/TypeBack1/Type1"), NodePath("Frame/TypeBack2/Type2")]
+type_backs = [NodePath("Frame/TypeBack1"), NodePath("Frame/TypeBack2")]
+type_textures = ExtResource("types")
+style = ExtResource("style")
+
+[node name="TypeBack2" type="TextureRect" parent="Ui/Hud/Singles/NearABox/Frame" index="0"]
+texture_filter = 1
+layout_mode = 0
+offset_left = -16.0
+offset_top = 16.0
+offset_right = 16.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("back_own")
+
+[node name="Shade" type="TextureRect" parent="Ui/Hud/Singles/NearABox/Frame/TypeBack2"]
+modulate = Color(0, 0, 0, 0.16)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("shade_own")
+
+[node name="Light" type="TextureRect" parent="Ui/Hud/Singles/NearABox/Frame/TypeBack2"]
+visible = false
+modulate = Color(1, 1, 1, 0.28)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("light_own")
+
+[node name="Edge" type="TextureRect" parent="Ui/Hud/Singles/NearABox/Frame/TypeBack2"]
+modulate = Color(0, 0, 0, 0.3)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("edge_own")
+
+[node name="Border" type="TextureRect" parent="Ui/Hud/Singles/NearABox/Frame/TypeBack2"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("border_own")
+
+[node name="Type2" type="TextureRect" parent="Ui/Hud/Singles/NearABox/Frame/TypeBack2"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 1.0
+offset_top = 2.0
+offset_right = 17.0
+offset_bottom = 18.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+
+[node name="TypeBack1" type="TextureRect" parent="Ui/Hud/Singles/NearABox/Frame" index="1"]
+texture_filter = 1
+layout_mode = 0
+offset_left = -8.0
+offset_top = 16.0
+offset_right = 24.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("back_own")
+
+[node name="Shade" type="TextureRect" parent="Ui/Hud/Singles/NearABox/Frame/TypeBack1"]
+modulate = Color(0, 0, 0, 0.16)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("shade_own")
+
+[node name="Light" type="TextureRect" parent="Ui/Hud/Singles/NearABox/Frame/TypeBack1"]
+visible = false
+modulate = Color(1, 1, 1, 0.28)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("light_own")
+
+[node name="Edge" type="TextureRect" parent="Ui/Hud/Singles/NearABox/Frame/TypeBack1"]
+modulate = Color(0, 0, 0, 0.3)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("edge_own")
+
+[node name="Border" type="TextureRect" parent="Ui/Hud/Singles/NearABox/Frame/TypeBack1"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("border_own")
+
+[node name="Type1" type="TextureRect" parent="Ui/Hud/Singles/NearABox/Frame/TypeBack1"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 1.0
+offset_top = 2.0
+offset_right = 17.0
+offset_bottom = 18.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+
+[node name="MechanicSlot" type="Control" parent="Ui/Hud/Singles/NearABox/Frame"]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 17.0
+offset_right = 35.0
+offset_bottom = 23.0
+mouse_filter = 2
+
+[node name="FarBBox" parent="Ui/Hud/Doubles" node_paths=PackedStringArray("type_icons", "type_backs")]
+type_icons = [NodePath("Frame/TypeBack1/Type1"), NodePath("Frame/TypeBack2/Type2")]
+type_backs = [NodePath("Frame/TypeBack1"), NodePath("Frame/TypeBack2")]
+type_textures = ExtResource("types")
+style = ExtResource("style")
+
+[node name="Plate" parent="Ui/Hud/Doubles/FarBBox/Frame"]
+texture = ExtResource("plate_foe")
+
+[node name="TypeBack2" type="TextureRect" parent="Ui/Hud/Doubles/FarBBox/Frame" index="0"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 91.0
+offset_top = 16.0
+offset_right = 123.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("back_foe")
+
+[node name="Shade" type="TextureRect" parent="Ui/Hud/Doubles/FarBBox/Frame/TypeBack2"]
+modulate = Color(0, 0, 0, 0.16)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("shade_foe")
+
+[node name="Light" type="TextureRect" parent="Ui/Hud/Doubles/FarBBox/Frame/TypeBack2"]
+visible = false
+modulate = Color(1, 1, 1, 0.28)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("light_foe")
+
+[node name="Edge" type="TextureRect" parent="Ui/Hud/Doubles/FarBBox/Frame/TypeBack2"]
+modulate = Color(0, 0, 0, 0.3)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("edge_foe")
+
+[node name="Border" type="TextureRect" parent="Ui/Hud/Doubles/FarBBox/Frame/TypeBack2"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("border_foe_last")
+
+[node name="Type2" type="TextureRect" parent="Ui/Hud/Doubles/FarBBox/Frame/TypeBack2"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 18.0
+offset_top = 0.0
+offset_right = 34.0
+offset_bottom = 16.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+
+[node name="TypeBack1" type="TextureRect" parent="Ui/Hud/Doubles/FarBBox/Frame" index="1"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 83.0
+offset_top = 16.0
+offset_right = 115.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("back_foe")
+
+[node name="Shade" type="TextureRect" parent="Ui/Hud/Doubles/FarBBox/Frame/TypeBack1"]
+modulate = Color(0, 0, 0, 0.16)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("shade_foe")
+
+[node name="Light" type="TextureRect" parent="Ui/Hud/Doubles/FarBBox/Frame/TypeBack1"]
+visible = false
+modulate = Color(1, 1, 1, 0.28)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("light_foe")
+
+[node name="Edge" type="TextureRect" parent="Ui/Hud/Doubles/FarBBox/Frame/TypeBack1"]
+modulate = Color(0, 0, 0, 0.3)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("edge_foe")
+
+[node name="Border" type="TextureRect" parent="Ui/Hud/Doubles/FarBBox/Frame/TypeBack1"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("border_foe")
+
+[node name="Type1" type="TextureRect" parent="Ui/Hud/Doubles/FarBBox/Frame/TypeBack1"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 18.0
+offset_top = 0.0
+offset_right = 34.0
+offset_bottom = 16.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+
+[node name="MechanicSlot" type="Control" parent="Ui/Hud/Doubles/FarBBox/Frame"]
+layout_mode = 0
+offset_left = 89.0
+offset_top = 17.0
+offset_right = 97.0
+offset_bottom = 23.0
+mouse_filter = 2
+
+[node name="FarABox" parent="Ui/Hud/Doubles" node_paths=PackedStringArray("type_icons", "type_backs")]
+type_icons = [NodePath("Frame/TypeBack1/Type1"), NodePath("Frame/TypeBack2/Type2")]
+type_backs = [NodePath("Frame/TypeBack1"), NodePath("Frame/TypeBack2")]
+type_textures = ExtResource("types")
+style = ExtResource("style")
+
+[node name="Plate" parent="Ui/Hud/Doubles/FarABox/Frame"]
+texture = ExtResource("plate_foe")
+
+[node name="TypeBack2" type="TextureRect" parent="Ui/Hud/Doubles/FarABox/Frame" index="0"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 91.0
+offset_top = 16.0
+offset_right = 123.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("back_foe")
+
+[node name="Shade" type="TextureRect" parent="Ui/Hud/Doubles/FarABox/Frame/TypeBack2"]
+modulate = Color(0, 0, 0, 0.16)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("shade_foe")
+
+[node name="Light" type="TextureRect" parent="Ui/Hud/Doubles/FarABox/Frame/TypeBack2"]
+visible = false
+modulate = Color(1, 1, 1, 0.28)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("light_foe")
+
+[node name="Edge" type="TextureRect" parent="Ui/Hud/Doubles/FarABox/Frame/TypeBack2"]
+modulate = Color(0, 0, 0, 0.3)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("edge_foe")
+
+[node name="Border" type="TextureRect" parent="Ui/Hud/Doubles/FarABox/Frame/TypeBack2"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("border_foe_last")
+
+[node name="Type2" type="TextureRect" parent="Ui/Hud/Doubles/FarABox/Frame/TypeBack2"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 18.0
+offset_top = 0.0
+offset_right = 34.0
+offset_bottom = 16.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+
+[node name="TypeBack1" type="TextureRect" parent="Ui/Hud/Doubles/FarABox/Frame" index="1"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 83.0
+offset_top = 16.0
+offset_right = 115.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("back_foe")
+
+[node name="Shade" type="TextureRect" parent="Ui/Hud/Doubles/FarABox/Frame/TypeBack1"]
+modulate = Color(0, 0, 0, 0.16)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("shade_foe")
+
+[node name="Light" type="TextureRect" parent="Ui/Hud/Doubles/FarABox/Frame/TypeBack1"]
+visible = false
+modulate = Color(1, 1, 1, 0.28)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("light_foe")
+
+[node name="Edge" type="TextureRect" parent="Ui/Hud/Doubles/FarABox/Frame/TypeBack1"]
+modulate = Color(0, 0, 0, 0.3)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("edge_foe")
+
+[node name="Border" type="TextureRect" parent="Ui/Hud/Doubles/FarABox/Frame/TypeBack1"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("border_foe")
+
+[node name="Type1" type="TextureRect" parent="Ui/Hud/Doubles/FarABox/Frame/TypeBack1"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 18.0
+offset_top = 0.0
+offset_right = 34.0
+offset_bottom = 16.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+
+[node name="MechanicSlot" type="Control" parent="Ui/Hud/Doubles/FarABox/Frame"]
+layout_mode = 0
+offset_left = 89.0
+offset_top = 17.0
+offset_right = 97.0
+offset_bottom = 23.0
+mouse_filter = 2
+
+[node name="NearABox" parent="Ui/Hud/Doubles" node_paths=PackedStringArray("type_icons", "type_backs")]
+type_icons = [NodePath("Frame/TypeBack1/Type1"), NodePath("Frame/TypeBack2/Type2")]
+type_backs = [NodePath("Frame/TypeBack1"), NodePath("Frame/TypeBack2")]
+type_textures = ExtResource("types")
+style = ExtResource("style")
+
+[node name="TypeBack2" type="TextureRect" parent="Ui/Hud/Doubles/NearABox/Frame" index="0"]
+texture_filter = 1
+layout_mode = 0
+offset_left = -16.0
+offset_top = 16.0
+offset_right = 16.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("back_own")
+
+[node name="Shade" type="TextureRect" parent="Ui/Hud/Doubles/NearABox/Frame/TypeBack2"]
+modulate = Color(0, 0, 0, 0.16)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("shade_own")
+
+[node name="Light" type="TextureRect" parent="Ui/Hud/Doubles/NearABox/Frame/TypeBack2"]
+visible = false
+modulate = Color(1, 1, 1, 0.28)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("light_own")
+
+[node name="Edge" type="TextureRect" parent="Ui/Hud/Doubles/NearABox/Frame/TypeBack2"]
+modulate = Color(0, 0, 0, 0.3)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("edge_own")
+
+[node name="Border" type="TextureRect" parent="Ui/Hud/Doubles/NearABox/Frame/TypeBack2"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("border_own")
+
+[node name="Type2" type="TextureRect" parent="Ui/Hud/Doubles/NearABox/Frame/TypeBack2"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 1.0
+offset_top = 2.0
+offset_right = 17.0
+offset_bottom = 18.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+
+[node name="TypeBack1" type="TextureRect" parent="Ui/Hud/Doubles/NearABox/Frame" index="1"]
+texture_filter = 1
+layout_mode = 0
+offset_left = -8.0
+offset_top = 16.0
+offset_right = 24.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("back_own")
+
+[node name="Shade" type="TextureRect" parent="Ui/Hud/Doubles/NearABox/Frame/TypeBack1"]
+modulate = Color(0, 0, 0, 0.16)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("shade_own")
+
+[node name="Light" type="TextureRect" parent="Ui/Hud/Doubles/NearABox/Frame/TypeBack1"]
+visible = false
+modulate = Color(1, 1, 1, 0.28)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("light_own")
+
+[node name="Edge" type="TextureRect" parent="Ui/Hud/Doubles/NearABox/Frame/TypeBack1"]
+modulate = Color(0, 0, 0, 0.3)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("edge_own")
+
+[node name="Border" type="TextureRect" parent="Ui/Hud/Doubles/NearABox/Frame/TypeBack1"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("border_own")
+
+[node name="Type1" type="TextureRect" parent="Ui/Hud/Doubles/NearABox/Frame/TypeBack1"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 1.0
+offset_top = 2.0
+offset_right = 17.0
+offset_bottom = 18.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+
+[node name="MechanicSlot" type="Control" parent="Ui/Hud/Doubles/NearABox/Frame"]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 17.0
+offset_right = 35.0
+offset_bottom = 23.0
+mouse_filter = 2
+
+[node name="NearBBox" parent="Ui/Hud/Doubles" node_paths=PackedStringArray("type_icons", "type_backs")]
+type_icons = [NodePath("Frame/TypeBack1/Type1"), NodePath("Frame/TypeBack2/Type2")]
+type_backs = [NodePath("Frame/TypeBack1"), NodePath("Frame/TypeBack2")]
+type_textures = ExtResource("types")
+style = ExtResource("style")
+
+[node name="TypeBack2" type="TextureRect" parent="Ui/Hud/Doubles/NearBBox/Frame" index="0"]
+texture_filter = 1
+layout_mode = 0
+offset_left = -16.0
+offset_top = 16.0
+offset_right = 16.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("back_own")
+
+[node name="Shade" type="TextureRect" parent="Ui/Hud/Doubles/NearBBox/Frame/TypeBack2"]
+modulate = Color(0, 0, 0, 0.16)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("shade_own")
+
+[node name="Light" type="TextureRect" parent="Ui/Hud/Doubles/NearBBox/Frame/TypeBack2"]
+visible = false
+modulate = Color(1, 1, 1, 0.28)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("light_own")
+
+[node name="Edge" type="TextureRect" parent="Ui/Hud/Doubles/NearBBox/Frame/TypeBack2"]
+modulate = Color(0, 0, 0, 0.3)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("edge_own")
+
+[node name="Border" type="TextureRect" parent="Ui/Hud/Doubles/NearBBox/Frame/TypeBack2"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("border_own")
+
+[node name="Type2" type="TextureRect" parent="Ui/Hud/Doubles/NearBBox/Frame/TypeBack2"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 1.0
+offset_top = 2.0
+offset_right = 17.0
+offset_bottom = 18.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+
+[node name="TypeBack1" type="TextureRect" parent="Ui/Hud/Doubles/NearBBox/Frame" index="1"]
+texture_filter = 1
+layout_mode = 0
+offset_left = -8.0
+offset_top = 16.0
+offset_right = 24.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("back_own")
+
+[node name="Shade" type="TextureRect" parent="Ui/Hud/Doubles/NearBBox/Frame/TypeBack1"]
+modulate = Color(0, 0, 0, 0.16)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("shade_own")
+
+[node name="Light" type="TextureRect" parent="Ui/Hud/Doubles/NearBBox/Frame/TypeBack1"]
+visible = false
+modulate = Color(1, 1, 1, 0.28)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("light_own")
+
+[node name="Edge" type="TextureRect" parent="Ui/Hud/Doubles/NearBBox/Frame/TypeBack1"]
+modulate = Color(0, 0, 0, 0.3)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("edge_own")
+
+[node name="Border" type="TextureRect" parent="Ui/Hud/Doubles/NearBBox/Frame/TypeBack1"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("border_own")
+
+[node name="Type1" type="TextureRect" parent="Ui/Hud/Doubles/NearBBox/Frame/TypeBack1"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 1.0
+offset_top = 2.0
+offset_right = 17.0
+offset_bottom = 18.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+
+[node name="MechanicSlot" type="Control" parent="Ui/Hud/Doubles/NearBBox/Frame"]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 17.0
+offset_right = 35.0
+offset_bottom = 23.0
+mouse_filter = 2
+
+[editable path="Ui/Hud/Singles/FarABox"]
+[editable path="Ui/Hud/Singles/NearABox"]
+[editable path="Ui/Hud/Doubles/FarBBox"]
+[editable path="Ui/Hud/Doubles/FarABox"]
+[editable path="Ui/Hud/Doubles/NearABox"]
+[editable path="Ui/Hud/Doubles/NearBBox"]

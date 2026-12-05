@@ -39,6 +39,15 @@ const EXP_SOUND_MIN: float = 16.0 / 60.0
 @export var gender_icon: TextureRect
 @export var male_texture: Texture2D
 @export var female_texture: Texture2D
+## The Pokémon's menu icon beside the box. B2W2's boxes have none.
+@export var picture: TPokemonPicture
+## One picture per type of the Pokémon, filled from `type_textures` by type id; a slot past its
+## types, or a type without a texture, is hidden. B2W2's boxes have none.
+@export var type_icons: Array[TextureRect] = []
+@export var type_textures: TPartyTextureSet
+## Behind each of `type_icons`, in the same order: painted with the type's colour (`style`,
+## `TBattleStyle.type_color`) and shown with its icon.
+@export var type_backs: Array[CanvasItem] = []
 ## Where the box comes from when it appears, as an offset from its place in the parent's pixels
 ## (zero: it just shows).
 @export var slide_from: Vector2 = Vector2.ZERO
@@ -83,6 +92,7 @@ func show_mon(mon: TBattleState.Mon) -> void:
 func refresh(mon: TBattleState.Mon) -> void:
 	if level_label != null:
 		level_label.text = tr(level_text).format({"level": mon.level})
+	_show_species(mon)
 	var drawn: bool = status_icon != null and status_icons != null and status_icons.has(mon.status)
 	if status_icon != null:
 		status_icon.visible = drawn
@@ -104,6 +114,30 @@ func refresh(mon: TBattleState.Mon) -> void:
 			tera_badge.self_modulate = style.type_color(mon.tera_type) if style != null else Color.WHITE
 			if tera_label != null:
 				tera_label.text = tr(StringName("BATTLE_TYPE_" + mon.tera_type.to_upper()))
+
+
+func _show_species(mon: TBattleState.Mon) -> void:
+	var shown: String = mon.display_species if not mon.display_species.is_empty() else mon.species
+	if picture != null:
+		picture.show_species(shown, mon.shiny, mon.gender == "F")
+	if type_icons.is_empty():
+		return
+	var entry: BattleSpecies = BattleDex.get_species(shown)
+	var types: PackedStringArray = PackedStringArray()
+	if entry != null:
+		for type_name: String in entry.resolved().get_type_names():
+			types.append(type_name)
+	for i: int in type_icons.size():
+		var icon: TextureRect = type_icons[i]
+		if icon == null:
+			continue
+		var found: Texture2D = type_textures.find(types[i]) if type_textures != null and i < types.size() and type_textures.has(types[i]) else null
+		icon.texture = found
+		icon.visible = found != null
+		if i < type_backs.size() and type_backs[i] != null:
+			type_backs[i].visible = found != null
+			if found != null and style != null:
+				type_backs[i].self_modulate = style.type_color(types[i])
 
 
 ## Sets the experience bar to `fraction` (0 to 1 of the way to the next level), filling it over

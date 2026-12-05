@@ -15,6 +15,7 @@ const SCREENS: Dictionary[String, String] = {
 	"title_menu": "res://addons/tessera_kuronia/screens/title_night/kuronia_night_title_menu.tscn",
 	"start_menu": "res://addons/tessera_kuronia/screens/start_menu/kuronia_start_menu.tscn",
 	"party": "res://addons/tessera_kuronia/screens/party/kuronia_party_screen.tscn",
+	"battle": "res://addons/tessera_kuronia/screens/battle/kuronia_battle_screen.tscn",
 }
 const TRANSLATIONS: PackedStringArray = [
 	"res://addons/tessera_kuronia/i18n/kuronia.en.translation",
