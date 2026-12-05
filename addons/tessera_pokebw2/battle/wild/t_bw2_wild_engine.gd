@@ -112,7 +112,7 @@ func start(battle_format: String, teams: Dictionary[String, String], seed_text: 
 		if not rules.has(rule):
 			rules.append(rule)
 	adjusted["rules"] = rules
-	adjusted["dynamax"] = false
+	adjusted["dynamax"] = bool(_context.get("dynamax", false))
 	adjusted.erase("wild")
 	super.start(battle_format, teams, seed_text, adjusted)
 

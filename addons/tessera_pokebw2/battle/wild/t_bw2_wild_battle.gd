@@ -730,6 +730,8 @@ func engine_context() -> Dictionary:
 		result["caught_species"] = []
 	if not result.has("capture_exp"):
 		result["capture_exp"] = TGameFlags.flag(TBw2Flags.CAPTURE_EXP)
+	if not result.has("dynamax"):
+		result["dynamax"] = TGameFlags.flag(TBw2Flags.BATTLE_DYNAMAX)
 	return result
 
 

@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/battle/kuronia_primal_kyogre_effect.tscn" id="primal_kyogre_effect"]
 [ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/battle/kuronia_mega_rayquaza_effect.tscn" id="mega_rayquaza_effect"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/battle/mega.png" id="mega"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/battle/dynamax.png" id="dynamax"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/battle/primal_groudon.png" id="primal_groudon"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/battle/primal_kyogre.png" id="primal_kyogre"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/back_player_low.png" id="back_own_low"]
@@ -38,10 +39,11 @@ species_scenes = Dictionary[String, PackedScene]({
 "rayquaza": ExtResource("mega_rayquaza_effect")
 })
 
-[node name="FarABox" parent="Ui/Hud/Singles" node_paths=PackedStringArray("type_group", "mega_badge", "type_icons", "type_backs", "lone_type_parts", "multi_type_parts")]
+[node name="FarABox" parent="Ui/Hud/Singles" node_paths=PackedStringArray("dynamax_badge", "type_group", "mega_badge", "type_icons", "type_backs", "lone_type_parts", "multi_type_parts")]
 offset_left = 20.0
 offset_right = 124.0
 mega_badge = NodePath("Frame/MegaIcon")
+dynamax_badge = NodePath("Frame/DynamaxIcon")
 type_icons = [NodePath("Frame/TypeBack1/Type1"), NodePath("Frame/TypeBack2/Type2")]
 type_backs = [NodePath("Frame/TypeBack1"), NodePath("Frame/TypeBack2")]
 lone_type_parts = [NodePath("Frame/TypeBack1/BorderLast")]
@@ -183,6 +185,9 @@ mouse_filter = 2
 [node name="Mega" parent="Ui/Hud/Singles/FarABox/Frame/Badges"]
 visible = false
 
+[node name="Dynamax" parent="Ui/Hud/Singles/FarABox/Frame/Badges"]
+visible = false
+
 [node name="Title" parent="Ui/Hud/Singles/FarABox/Frame"]
 offset_left = 7.0
 
@@ -202,8 +207,21 @@ scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 texture = ExtResource("mega")
 
-[node name="NearABox" parent="Ui/Hud/Singles" node_paths=PackedStringArray("type_group", "mega_badge", "type_icons", "type_backs", "lone_type_icon")]
+[node name="DynamaxIcon" type="TextureRect" parent="Ui/Hud/Singles/FarABox/Frame"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = -4.0
+offset_top = 5.5
+offset_right = 12.0
+offset_bottom = 21.5
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("dynamax")
+
+[node name="NearABox" parent="Ui/Hud/Singles" node_paths=PackedStringArray("dynamax_badge", "type_group", "mega_badge", "type_icons", "type_backs", "lone_type_icon")]
 mega_badge = NodePath("Frame/MegaIcon")
+dynamax_badge = NodePath("Frame/DynamaxIcon")
 type_icons = [NodePath("Frame/TypeFrame/Type1"), NodePath("Frame/TypeFrame/Type2")]
 type_backs = [NodePath("Frame/TypeBack1"), NodePath("Frame/TypeBack2")]
 lone_type_icon = NodePath("Frame/TypeFrame/TypeLone")
@@ -323,6 +341,9 @@ mouse_filter = 2
 [node name="Mega" parent="Ui/Hud/Singles/NearABox/Frame/Badges"]
 visible = false
 
+[node name="Dynamax" parent="Ui/Hud/Singles/NearABox/Frame/Badges"]
+visible = false
+
 [node name="Title" parent="Ui/Hud/Singles/NearABox/Frame"]
 offset_left = 2.0
 
@@ -342,10 +363,23 @@ scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 texture = ExtResource("mega")
 
-[node name="FarBBox" parent="Ui/Hud/Doubles" node_paths=PackedStringArray("type_group", "mega_badge", "type_icons", "type_backs", "lone_type_parts", "multi_type_parts")]
+[node name="DynamaxIcon" type="TextureRect" parent="Ui/Hud/Singles/NearABox/Frame"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = -9.0
+offset_top = 5.5
+offset_right = 7.0
+offset_bottom = 21.5
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("dynamax")
+
+[node name="FarBBox" parent="Ui/Hud/Doubles" node_paths=PackedStringArray("dynamax_badge", "type_group", "mega_badge", "type_icons", "type_backs", "lone_type_parts", "multi_type_parts")]
 offset_left = 20.0
 offset_right = 124.0
 mega_badge = NodePath("Frame/MegaIcon")
+dynamax_badge = NodePath("Frame/DynamaxIcon")
 type_icons = [NodePath("Frame/TypeBack1/Type1"), NodePath("Frame/TypeBack2/Type2")]
 type_backs = [NodePath("Frame/TypeBack1"), NodePath("Frame/TypeBack2")]
 lone_type_parts = [NodePath("Frame/TypeBack1/BorderLast")]
@@ -487,6 +521,9 @@ mouse_filter = 2
 [node name="Mega" parent="Ui/Hud/Doubles/FarBBox/Frame/Badges"]
 visible = false
 
+[node name="Dynamax" parent="Ui/Hud/Doubles/FarBBox/Frame/Badges"]
+visible = false
+
 [node name="Title" parent="Ui/Hud/Doubles/FarBBox/Frame"]
 offset_left = 7.0
 
@@ -506,10 +543,23 @@ scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 texture = ExtResource("mega")
 
-[node name="FarABox" parent="Ui/Hud/Doubles" node_paths=PackedStringArray("type_group", "mega_badge", "type_icons", "type_backs", "lone_type_parts", "multi_type_parts")]
+[node name="DynamaxIcon" type="TextureRect" parent="Ui/Hud/Doubles/FarBBox/Frame"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = -4.0
+offset_top = 5.5
+offset_right = 12.0
+offset_bottom = 21.5
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("dynamax")
+
+[node name="FarABox" parent="Ui/Hud/Doubles" node_paths=PackedStringArray("dynamax_badge", "type_group", "mega_badge", "type_icons", "type_backs", "lone_type_parts", "multi_type_parts")]
 offset_left = 20.0
 offset_right = 124.0
 mega_badge = NodePath("Frame/MegaIcon")
+dynamax_badge = NodePath("Frame/DynamaxIcon")
 type_icons = [NodePath("Frame/TypeBack1/Type1"), NodePath("Frame/TypeBack2/Type2")]
 type_backs = [NodePath("Frame/TypeBack1"), NodePath("Frame/TypeBack2")]
 lone_type_parts = [NodePath("Frame/TypeBack1/BorderLast")]
@@ -651,6 +701,9 @@ mouse_filter = 2
 [node name="Mega" parent="Ui/Hud/Doubles/FarABox/Frame/Badges"]
 visible = false
 
+[node name="Dynamax" parent="Ui/Hud/Doubles/FarABox/Frame/Badges"]
+visible = false
+
 [node name="Title" parent="Ui/Hud/Doubles/FarABox/Frame"]
 offset_left = 7.0
 
@@ -670,8 +723,21 @@ scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 texture = ExtResource("mega")
 
-[node name="NearABox" parent="Ui/Hud/Doubles" node_paths=PackedStringArray("type_group", "mega_badge", "type_icons", "type_backs", "lone_type_icon")]
+[node name="DynamaxIcon" type="TextureRect" parent="Ui/Hud/Doubles/FarABox/Frame"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = -4.0
+offset_top = 5.5
+offset_right = 12.0
+offset_bottom = 21.5
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("dynamax")
+
+[node name="NearABox" parent="Ui/Hud/Doubles" node_paths=PackedStringArray("dynamax_badge", "type_group", "mega_badge", "type_icons", "type_backs", "lone_type_icon")]
 mega_badge = NodePath("Frame/MegaIcon")
+dynamax_badge = NodePath("Frame/DynamaxIcon")
 type_icons = [NodePath("Frame/TypeFrame/Type1"), NodePath("Frame/TypeFrame/Type2")]
 type_backs = [NodePath("Frame/TypeBack1"), NodePath("Frame/TypeBack2")]
 lone_type_icon = NodePath("Frame/TypeFrame/TypeLone")
@@ -791,6 +857,9 @@ mouse_filter = 2
 [node name="Mega" parent="Ui/Hud/Doubles/NearABox/Frame/Badges"]
 visible = false
 
+[node name="Dynamax" parent="Ui/Hud/Doubles/NearABox/Frame/Badges"]
+visible = false
+
 [node name="Title" parent="Ui/Hud/Doubles/NearABox/Frame"]
 offset_left = 2.0
 
@@ -810,8 +879,21 @@ scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 texture = ExtResource("mega")
 
-[node name="NearBBox" parent="Ui/Hud/Doubles" node_paths=PackedStringArray("type_group", "mega_badge", "type_icons", "type_backs", "lone_type_icon")]
+[node name="DynamaxIcon" type="TextureRect" parent="Ui/Hud/Doubles/NearABox/Frame"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = -9.0
+offset_top = 5.5
+offset_right = 7.0
+offset_bottom = 21.5
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("dynamax")
+
+[node name="NearBBox" parent="Ui/Hud/Doubles" node_paths=PackedStringArray("dynamax_badge", "type_group", "mega_badge", "type_icons", "type_backs", "lone_type_icon")]
 mega_badge = NodePath("Frame/MegaIcon")
+dynamax_badge = NodePath("Frame/DynamaxIcon")
 type_icons = [NodePath("Frame/TypeFrame/Type1"), NodePath("Frame/TypeFrame/Type2")]
 type_backs = [NodePath("Frame/TypeBack1"), NodePath("Frame/TypeBack2")]
 lone_type_icon = NodePath("Frame/TypeFrame/TypeLone")
@@ -931,6 +1013,9 @@ mouse_filter = 2
 [node name="Mega" parent="Ui/Hud/Doubles/NearBBox/Frame/Badges"]
 visible = false
 
+[node name="Dynamax" parent="Ui/Hud/Doubles/NearBBox/Frame/Badges"]
+visible = false
+
 [node name="Title" parent="Ui/Hud/Doubles/NearBBox/Frame"]
 offset_left = 2.0
 
@@ -949,3 +1034,15 @@ offset_bottom = 21.5
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 texture = ExtResource("mega")
+
+[node name="DynamaxIcon" type="TextureRect" parent="Ui/Hud/Doubles/NearBBox/Frame"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = -9.0
+offset_top = 5.5
+offset_right = 7.0
+offset_bottom = 21.5
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("dynamax")

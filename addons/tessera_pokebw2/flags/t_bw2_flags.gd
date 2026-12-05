@@ -6,7 +6,9 @@ extends RefCounted
 ## no wild Pokémon while walking when on; `VAR_REPEL_STEP_COUNT`, the steps Repel lasts), and
 ## `FLAG_BATTLE_EVOLUTION` (off): a Pokémon that grows a level in a battle evolves right there, over
 ## the battle, instead of after it (NoomEngine's `battle_evolution`), and `FLAG_CAPTURE_EXP` (on): a
-## caught wild Pokémon gives its experience as a fainted one does (B2W2 gives none). The special
+## caught wild Pokémon gives its experience as a fainted one does (B2W2 gives none), and
+## `FLAG_BATTLE_DYNAMAX` (off): the player's and the trainers' Pokémon may Dynamax in the game's
+## battles, once a side and battle (Gen 5 has no Dynamax). The special
 ## `GetBadgeCount` counts the badges. A game turns a default around with the project setting
 ## `tessera/flags/<name>` and changes the values from scripts (`setflag`, `clearflag`).
 
@@ -24,6 +26,7 @@ const REPEL_STEPS: StringName = &"VAR_REPEL_STEP_COUNT"
 const REPEL_MAX: int = 255
 const BATTLE_EVOLUTION: StringName = &"FLAG_BATTLE_EVOLUTION"
 const CAPTURE_EXP: StringName = &"FLAG_CAPTURE_EXP"
+const BATTLE_DYNAMAX: StringName = &"FLAG_BATTLE_DYNAMAX"
 
 
 static func register() -> void:
@@ -43,6 +46,8 @@ static func register() -> void:
 	in_battle.description_key = "BW2_FLAG_BATTLE_EVOLUTION_INFO"
 	var capture: TGameFlags.Definition = TGameFlags.define_switch(CAPTURE_EXP, true, "BW2_FLAG_CAPTURE_EXP", SECTION_FIELD, OWNER)
 	capture.description_key = "BW2_FLAG_CAPTURE_EXP_INFO"
+	var dynamax: TGameFlags.Definition = TGameFlags.define_switch(BATTLE_DYNAMAX, false, "BW2_FLAG_BATTLE_DYNAMAX", SECTION_FIELD, OWNER)
+	dynamax.description_key = "BW2_FLAG_BATTLE_DYNAMAX_INFO"
 	TScript.register_special("GetBadgeCount", badge_count_special)
 
 
