@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/party/t_party_menu_button.gd" id="1"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/party/menu_button.png" id="idle"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/party/menu_button_active.png" id="active"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/party/menu_button_glow.png" id="glow"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="font"]
+
+[node name="KuroniaPartyMenuButton" type="TextureButton" node_paths=PackedStringArray("frame", "glow", "label")]
+custom_minimum_size = Vector2(104, 24)
+layout_mode = 0
+offset_right = 104.0
+offset_bottom = 24.0
+focus_mode = 0
+script = ExtResource("1")
+frame = NodePath("Frame")
+glow = NodePath("Glow")
+label = NodePath("Label")
+idle_texture = ExtResource("idle")
+active_texture = ExtResource("active")
+
+[node name="Frame" type="NinePatchRect" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_right = 104.0
+offset_bottom = 24.0
+mouse_filter = 2
+texture = ExtResource("idle")
+
+[node name="Glow" type="NinePatchRect" parent="."]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_right = 104.0
+offset_bottom = 24.0
+mouse_filter = 2
+texture = ExtResource("glow")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 4.0
+offset_right = 178.0
+offset_bottom = 36.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.2, 0.2, 0.26, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+text = "PARTY_MENU_CANCEL"
+vertical_alignment = 1

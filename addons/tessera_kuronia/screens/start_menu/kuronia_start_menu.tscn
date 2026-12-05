@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://4rjbmwbpwwkl" path="res://addons/tessera_runtime/screens/start_menu/t_start_menu_screen.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://lhpsm7qw8v00" path="res://addons/tessera_kuronia/screens/start_menu/kuronia_start_menu_entry.tscn" id="entry"]
 [ext_resource type="Script" uid="uid://d33gaou7gw27l" path="res://addons/tessera_kuronia/screens/start_menu/kuronia_entry_tint.gd" id="entry_tint"]
+[ext_resource type="Script" path="res://addons/tessera_kuronia/screens/start_menu/kuronia_party_link.gd" id="party_link"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/start_menu/kuronia_place_info.tscn" id="place_info"]
 [ext_resource type="Script" uid="uid://l0fqwum6lled" path="res://addons/tessera_pokebw2/screens/start_menu/t_bw2_gender_icons.gd" id="gender_icons"]
 [ext_resource type="Texture2D" uid="uid://bedygea6bj7xq" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/bag.png" id="icon_bag"]
 [ext_resource type="Texture2D" uid="uid://c6p1xfyyw3hak" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/bag_girl.png" id="icon_bag_girl"]
@@ -31,6 +33,10 @@
 [ext_resource type="PackedScene" uid="uid://c5jscjp31e8aa" path="res://addons/tessera_kuronia/screens/start_menu/kuronia_party_plate.tscn" id="plate"]
 [ext_resource type="FontFile" uid="uid://bfvv583q0no6t" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="space_font"]
 [ext_resource type="Script" uid="uid://ckkvuhb1p75vm" path="res://addons/tessera_pokebw2/intro/t_bw2_gender_tint.gd" id="tint"]
+[ext_resource type="AudioStream" path="res://addons/tessera_kuronia/audio/se/menu_open.ogg" id="se_open"]
+[ext_resource type="AudioStream" path="res://addons/tessera_kuronia/audio/se/menu_close.ogg" id="se_close"]
+[ext_resource type="AudioStream" path="res://addons/tessera_kuronia/audio/se/sel_cursor.ogg" id="se_cursor"]
+[ext_resource type="AudioStream" path="res://addons/tessera_kuronia/audio/se/sel_decision.ogg" id="se_decision"]
 
 [sub_resource type="Resource" id="item_pokedex"]
 script = ExtResource("item")
@@ -81,6 +87,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
+open_sound = ExtResource("se_open")
+close_sound = ExtResource("se_close")
+move_sound = ExtResource("se_cursor")
+choose_sound = ExtResource("se_decision")
 rows = NodePath("Options")
 entry_scene = ExtResource("entry")
 entry_ids = Array[StringName]([&"pokedex", &"dexnav", &"bag", &"town_map", &"trainer_card", &"save", &"options"])
@@ -209,12 +219,12 @@ plates = [NodePath("Plates/Plate1"), NodePath("Plates/Plate2"), NodePath("Plates
 [node name="Plates" type="GridContainer" parent="Party" unique_id=1130554828]
 layout_mode = 0
 offset_left = 28.0
-offset_top = 32.0
+offset_top = 25.0
 offset_right = 394.0
-offset_bottom = 208.0
+offset_bottom = 189.0
 mouse_filter = 2
 theme_override_constants/h_separation = 6
-theme_override_constants/v_separation = 16
+theme_override_constants/v_separation = 10
 columns = 2
 
 [node name="Plate1" parent="Party/Plates" unique_id=996267309 instance=ExtResource("plate")]
@@ -234,6 +244,13 @@ layout_mode = 2
 
 [node name="Plate6" parent="Party/Plates" unique_id=1541561031 instance=ExtResource("plate")]
 layout_mode = 2
+
+[node name="PlaceInfo" parent="." instance=ExtResource("place_info")]
+layout_mode = 0
+offset_left = 230.0
+offset_top = 214.0
+offset_right = 598.0
+offset_bottom = 318.0
 
 [node name="Shortcut" type="Label" parent="." unique_id=1149364098]
 layout_mode = 0
@@ -272,3 +289,7 @@ colors = Dictionary[StringName, Color]({
 &"town_map": Color(0.2, 0.85, 0.7, 1),
 &"trainer_card": Color(1, 0.8, 0.1, 1)
 })
+
+[node name="PartyLink" type="Node" parent="." node_paths=PackedStringArray("panel")]
+script = ExtResource("party_link")
+panel = NodePath("../Party")

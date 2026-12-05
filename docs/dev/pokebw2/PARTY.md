@@ -100,7 +100,9 @@ the game actions `page_previous` (L) and `page_next` (R).
 
 - `TPokemonPicture` (`pokemon_picture.tscn` 32×32, `pokemon_picture_large.tscn` 64×64,
   `screens/summary/summary_picture.tscn`): `kind` is `ICON`, `FRONT` or `BACK`. The icon's two
-  frames alternate every `icon_frame_ticks`; the sprites are `TAnimatedSpeciesSprite` with their
+  frames alternate every `icon_frame_ticks`; an icon file that is not twice as wide as tall is a
+  still icon of any size (`TBattleSpriteProvider.icon_frames`: 0 by shape, 1 always still, 2 always
+  two frames), drawn at its own size standing on the middle of the picture's bottom edge; the sprites are `TAnimatedSpeciesSprite` with their
   shadow, standing on the `Feet` node. Art comes from `provider` (the battle's
   `sprite_provider.tres`). `show_pokemon(p)`, `show_species(name, shiny, female)`, `clear()`,
   signal `pressed` when `clickable`. `pixel_scale` is 1 inside a part drawn at 2x.
@@ -117,6 +119,12 @@ the game actions `page_previous` (L) and `page_next` (R).
 
 `TPartyScreen` (`party_screen.tscn`, screen id `party`). The scene has a `Stage` of 320×180 drawn
 at 2x; `plate_slots` are six nodes where `plate_scene` is added.
+`move_sound`, `choose_sound`, `cancel_sound` and `switch_sound` play on the UI bus for the cursor,
+a choice, a cancelled menu or switch and two Pokémon switching places; the B2W2 scene leaves them
+empty.
+`hover_moves_cursor` (off in the B2W2 scene) moves the cursor to the plate under the pointer.
+The optional `cursor_picture` (a `TPokemonPicture`) shows the Pokémon under the cursor, its front
+sprite in Kuronia's party screen; B2W2's list has none.
 A plate (`TPartyPlate`) shows its optional `shiny_mark` node on a shiny Pokémon; B2W2 has no such
 mark, so `party_plate.tscn` leaves it empty and Kuronia's pause menu plate sets it.
 
@@ -141,6 +149,10 @@ mark, so `party_plate.tscn` leaves it empty and Kuronia's pause menu plate sets 
   `plate_skin_leader.tres` for the first). Level or, with a status or fainted, the status icon;
   the icon hops while selected, animates faster with more HP, holds still when fainted and blinks
   with a status (NoomEngine's timings).
+  `bob_height` (0 in B2W2) moves every picture up and down in time with its icon frames, for still
+  icons, as pokeemerald bounces the selected icon (`SpriteCB_BouncePartyMonIcon`, -3 and +1);
+  `status_blink` off keeps a picture with a status shown. Kuronia's pause menu plate bobs 2 pixels
+  and does not blink.
 - `TPartyMenu` / `TPartyMenuButton` (`party_menu.tscn`, `party_menu_button.tscn`): the column of
   entries; the active one pulses.
 

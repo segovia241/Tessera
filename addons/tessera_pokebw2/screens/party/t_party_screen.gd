@@ -38,12 +38,25 @@ const SUMMARY_SCREEN: StringName = &"summary"
 @export var close_button: BaseButton
 ## The background: a still tile repeated 1:1 over the screen (a TextureRect). Restyle it in the scene.
 @export var background: TextureRect
+## Shows the Pokémon under the cursor (its front sprite, when its `kind` says so). B2W2's party
+## list has none.
+@export var cursor_picture: TPokemonPicture
 @export_group("Behaviour")
 ## Steps (8 pixels each, one per tick) the plates slide out when two Pokémon switch places.
 @export var switch_steps: int = 16
 ## Ticks a held direction waits before repeating, and between repeats.
 @export var repeat_delay: int = 20
 @export var repeat_interval: int = 6
+## The pointer over a plate moves the cursor to it, as the pad does. Off: only a click does.
+@export var hover_moves_cursor: bool = false
+@export_group("Party sounds")
+## Played (`TAudio.play_ui`) when the cursor moves, over the plates or in a Pokémon's menu; when a
+## plate or a menu entry is chosen; when a menu or a switch is cancelled; and when two Pokémon
+## switch places (as they leave and as they come back). Empty: silent, as the B2W2 scene is.
+@export var move_sound: AudioStream
+@export var choose_sound: AudioStream
+@export var cancel_sound: AudioStream
+@export var switch_sound: AudioStream
 @export_group("Texts")
 @export var prompt_key: String = "PARTY_PROMPT_CHOOSE"
 @export var what_to_do_key: String = "PARTY_PROMPT_WHAT"
@@ -128,6 +141,7 @@ func _build_plates() -> void:
 		plate.index = i
 		plate.pokemon = pokemon_at(i)
 		plate.pressed.connect(_on_plate_pressed)
+		plate.mouse_entered.connect(_on_plate_hovered.bind(plate))
 		plate_slots[i].add_child(plate)
 		plates.append(plate)
 
@@ -164,6 +178,8 @@ func _paint() -> void:
 		elif i == cursor:
 			look = TPartyPlate.State.SELECTED
 		plates[i].state = look
+	if cursor_picture != null:
+		cursor_picture.show_pokemon(pokemon_at(cursor))
 
 
 func _say(key: String, pokemon: TPokemon = null, item: String = "") -> void:
@@ -178,6 +194,8 @@ func _action(action_name: StringName) -> bool:
 		return true
 	if state == State.MENU or state == State.ITEM_MENU:
 		if menu != null:
+			if action_name == &"move_up" or action_name == &"move_down":
+				TAudio.play_ui(move_sound)
 			menu.handle_action(action_name)
 		return true
 	match action_name:
@@ -210,6 +228,7 @@ func _move(step: int) -> void:
 			break
 	if place != cursor and pokemon_at(place) != null:
 		cursor = place
+		TAudio.play_ui(move_sound)
 		_paint()
 
 
@@ -232,11 +251,13 @@ func _confirm() -> void:
 			if not reason.is_empty():
 				_say(reason, pokemon)
 				return
+		TAudio.play_ui(choose_sound)
 		if on_choose.is_valid():
 			_run_choice()
 			return
 		close(cursor)
 		return
+	TAudio.play_ui(choose_sound)
 	_open_menu()
 
 
@@ -264,6 +285,7 @@ func _cancel() -> void:
 		_go(State.CHOOSING)
 	elif state == State.SWITCH_TARGET:
 		marked = -1
+		TAudio.play_ui(cancel_sound)
 		_go(State.CHOOSING)
 	elif can_cancel:
 		close(null)
@@ -290,6 +312,7 @@ func _open_menu() -> void:
 
 func _on_menu_chosen(id: StringName) -> void:
 	var pokemon: TPokemon = pokemon_at(cursor)
+	TAudio.play_ui(cancel_sound if id == &"cancel" else choose_sound)
 	if state == State.ITEM_MENU:
 		if id == &"give":
 			_give_item()
@@ -323,6 +346,7 @@ func _on_menu_chosen(id: StringName) -> void:
 
 
 func _on_menu_cancelled() -> void:
+	TAudio.play_ui(cancel_sound)
 	_go(State.CHOOSING)
 
 
@@ -382,6 +406,7 @@ func _resumed(child: TGameScreen, child_result: Variant) -> void:
 
 
 func _start_switch() -> void:
+	TAudio.play_ui(switch_sound)
 	_go(State.SWITCHING)
 	_step = 0
 	_leaving = true
@@ -399,6 +424,7 @@ func _advance_switch() -> void:
 			first.show_pokemon(pokemon_at(cursor), cursor)
 			second.show_pokemon(pokemon_at(marked), marked)
 			_leaving = false
+			TAudio.play_ui(switch_sound)
 	else:
 		_step -= 1
 		first.slide_step = _step
@@ -433,6 +459,18 @@ func _physics_process(_delta: float) -> void:
 	_held += 1
 	if _held > repeat_delay and (_held - repeat_delay) % maxi(1, repeat_interval) == 0:
 		_move(step)
+
+
+func _on_plate_hovered(plate: TPartyPlate) -> void:
+	if not hover_moves_cursor or not is_top() or is_closing or busy:
+		return
+	if state != State.CHOOSING and state != State.SWITCH_TARGET:
+		return
+	if plate.index == cursor or pokemon_at(plate.index) == null:
+		return
+	cursor = plate.index
+	TAudio.play_ui(move_sound)
+	_paint()
 
 
 func _on_plate_pressed(plate: TPartyPlate) -> void:

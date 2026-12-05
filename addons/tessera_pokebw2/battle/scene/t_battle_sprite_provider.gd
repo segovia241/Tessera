@@ -12,8 +12,12 @@ extends Resource
 ## Folders with one folder of animated sheets per species id, tried in order. The default lists the
 ## Pokémon template's folder as a game project has it and as it is inside Tessera.
 @export var animated_dirs: PackedStringArray = PackedStringArray()
-## Folders with menu icons (`<species id>.png`, two square frames in a row), tried in order.
+## Folders with menu icons (`<species id>.png`), tried in order.
 @export var icon_dirs: PackedStringArray = PackedStringArray()
+## Frames an icon file holds side by side. 2: two frames that alternate, as B2W2's. 1: a still
+## icon, the whole file, of any size. 0: told by the file's shape, two frames when it is exactly
+## twice as wide as tall and a still icon otherwise.
+@export_range(0, 2) var icon_frames: int = 0
 ## Cell size of animated sheets without a `.json` timeline.
 @export var animated_frame_size: int = TSpeciesSheet.DEFAULT_FRAME_SIZE
 @export var use_animated: bool = true
@@ -121,14 +125,22 @@ func icon(species: String, shiny: bool = false, female: bool = false) -> Texture
 		var whole: Texture2D = load(path) as Texture2D
 		if whole == null:
 			continue
-		var side: int = mini(whole.get_width(), whole.get_height())
 		var atlas: AtlasTexture = AtlasTexture.new()
 		atlas.atlas = whole
-		atlas.region = Rect2(0.0, 0.0, float(side), float(side))
+		atlas.region = Rect2(Vector2.ZERO, Vector2(floorf(float(whole.get_width()) / float(icon_frame_count(whole))), float(whole.get_height())))
 		found = atlas
 		break
 	_icons[key] = found
 	return found
+
+
+## How many frames an icon file holds (`icon_frames`): 1 or 2.
+func icon_frame_count(whole: Texture2D) -> int:
+	if whole == null:
+		return 1
+	if icon_frames == 0:
+		return 2 if whole.get_width() == whole.get_height() * 2 else 1
+	return clampi(icon_frames, 1, 2)
 
 
 func is_placeholder(value: Texture2D) -> bool:

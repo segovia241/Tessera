@@ -32,6 +32,11 @@ func _press(screen: TGameScreen, button: int) -> void:
 	screen._unhandled_input(event)
 
 
+func _ui_sound() -> AudioStream:
+	var player: AudioStreamPlayer = root.get_node_or_null(^"TesseraUiSounds") as AudioStreamPlayer
+	return player.stream if player != null else null
+
+
 func _click(control: Control) -> void:
 	var event: InputEventMouseButton = InputEventMouseButton.new()
 	event.button_index = MOUSE_BUTTON_LEFT
@@ -75,6 +80,21 @@ func _test_picture() -> void:
 	picture.kind = TPokemonPicture.Kind.ICON
 	picture.show_species("Sylveon")
 	check(picture.icon_rect.texture != null and picture.frame_count() == 2 and (picture.icon_rect.texture as AtlasTexture).atlas.resource_path == TBattleSpriteProvider.PLACEHOLDER_ICON, "picture: a species without an icon shows the Poké Ball placeholder icon, never its battle sprite")
+	var provider: TBattleSpriteProvider = picture.provider
+	var sheet_shape: ImageTexture = ImageTexture.create_from_image(Image.create_empty(64, 32, false, Image.FORMAT_RGBA8))
+	var still_shape: ImageTexture = ImageTexture.create_from_image(Image.create_empty(72, 56, false, Image.FORMAT_RGBA8))
+	check(provider.icon_frame_count(sheet_shape) == 2 and provider.icon_frame_count(still_shape) == 1, "picture: an icon file twice as wide as tall holds two frames, another shape is a still icon")
+	var still_provider: StillIcons = StillIcons.new()
+	still_provider.icon_frames = 1
+	check_eq(still_provider.icon_frame_count(sheet_shape), 1, "picture: icon_frames 1 makes every icon file a still icon")
+	still_provider.still_icon = still_shape
+	picture.provider = still_provider
+	picture.show_species("Charizard")
+	check(picture.frame_count() == 1 and not picture.is_physics_processing(), "picture: a still icon has one frame and does not alternate")
+	check(picture.icon_rect.size == Vector2(72, 56) and picture.icon_rect.position == Vector2(-20, -24), "picture: an icon larger than the picture stands on the middle of its bottom edge (%s at %s)" % [picture.icon_rect.size, picture.icon_rect.position])
+	picture.provider = provider
+	picture.show_species("Pikachu")
+	check(picture.icon_rect.size == Vector2(32, 32) and picture.icon_rect.position == Vector2.ZERO, "picture: a B2W2 icon after it is back in its place")
 	picture.clear()
 	check(picture.icon_rect.texture == null, "picture: clear")
 	picture.queue_free()
@@ -107,8 +127,22 @@ func _test_party_pad() -> void:
 	check(screen.plates[2].background.texture == screen.plates[2].skin.fainted, "party: a fainted Pokémon has the fainted plate")
 	check_eq(screen.plates[2].status_key(), "fnt", "party: and the fainted icon")
 	check(screen.message_label.text == "Choose a Pokémon.", "party: the prompt (%s)" % screen.message_label.text)
+	screen.move_sound = AudioStreamWAV.new()
+	screen.choose_sound = AudioStreamWAV.new()
+	screen.cancel_sound = AudioStreamWAV.new()
+	screen.switch_sound = AudioStreamWAV.new()
+	screen.plates[3].mouse_entered.emit()
+	check_eq(screen.cursor, 0, "party: as in B2W2 the pointer over a plate does not move the cursor")
+	screen.hover_moves_cursor = true
+	screen.plates[3].mouse_entered.emit()
+	check(screen.cursor == 3 and screen.plates[3].state == TPartyPlate.State.SELECTED, "party: hover_moves_cursor moves it to the plate under the pointer")
+	screen.hover_moves_cursor = false
+	screen.cursor = 0
+	screen.refresh()
 	_press(screen, TPad.DPAD_RIGHT)
 	check_eq(screen.cursor, 1, "party pad: right moves to the other column")
+	await _frames(1)
+	check(_ui_sound() == screen.move_sound, "party sounds: moving the cursor")
 	check(second.background.texture == second.skin.selected and first.background.texture == first.leader_skin.normal, "party pad: the selected plate changes")
 	_press(screen, TPad.DPAD_DOWN)
 	check_eq(screen.cursor, 3, "party pad: down moves a row")
@@ -121,13 +155,17 @@ func _test_party_pad() -> void:
 	check(screen.state == TPartyScreen.State.MENU and screen.menu.is_open(), "party pad: interact opens the menu")
 	check_eq(screen.menu.entry_ids(), [&"summary", &"switch", &"item", &"cancel"] as Array[StringName], "party pad: the menu entries")
 	check(screen.dim.visible and screen.message_label.text == "Do what with Lucario?", "party pad: the menu message")
+	check(_ui_sound() == screen.choose_sound, "party sounds: choosing a Pokémon")
 	_press(screen, TPad.B)
 	check(screen.state == TPartyScreen.State.CHOOSING and not screen.menu.is_open(), "party pad: cancel closes the menu")
+	check(_ui_sound() == screen.cancel_sound, "party sounds: cancelling the menu")
 	_press(screen, TPad.A)
 	_press(screen, TPad.DPAD_DOWN)
 	check_eq(screen.menu.cursor, 1, "party pad: down moves in the menu")
+	check(_ui_sound() == screen.move_sound, "party sounds: moving in the menu")
 	_press(screen, TPad.A)
 	check(screen.state == TPartyScreen.State.SWITCH_TARGET and screen.marked == 4, "party pad: Switch marks the Pokémon")
+	check(_ui_sound() == screen.choose_sound, "party sounds: choosing a menu entry")
 	check(screen.plates[4].background.texture == screen.plates[4].skin.marked_selected, "party pad: the marked plate")
 	_press(screen, TPad.A)
 	check(screen.state == TPartyScreen.State.CHOOSING and screen.marked == -1, "party pad: choosing the same one cancels the switch")
@@ -144,6 +182,7 @@ func _test_party_pad() -> void:
 	screen.switch_steps = 3
 	_press(screen, TPad.A)
 	check_eq(screen.state, TPartyScreen.State.SWITCHING, "party pad: the plates slide")
+	check(_ui_sound() == screen.switch_sound, "party sounds: two Pokémon switching places")
 	_press(screen, TPad.B)
 	check_eq(screen.state, TPartyScreen.State.SWITCHING, "party pad: input waits for the slide")
 	await _physics(10)
@@ -517,6 +556,32 @@ func _test_party_panel() -> void:
 	sick.hp = sick.max_hp()
 	plate.show_pokemon(sick, 0)
 	check(is_equal_approx(plate.hp_fill_top.size.x, 78.0), "plate: hp_fill_width 0 fills the bar's own width (%.0f)" % plate.hp_fill_top.size.x)
+	var rest_y: float = plate.picture_position.y
+	var moved: bool = false
+	for i: int in 30:
+		await _physics(1)
+		moved = moved or not is_equal_approx(plate.picture.position.y, rest_y)
+	check(not moved, "plate: as in B2W2 a picture that is not selected stays still")
+	plate.bob_height = 2.0
+	var heights: Dictionary[float, bool] = {}
+	for i: int in 30:
+		await _physics(1)
+		heights[plate.picture.position.y] = true
+	check(heights.has(rest_y) and heights.has(rest_y - 2.0) and heights.size() == 2, "plate: bob_height moves every picture up and down (%s)" % [heights.keys()])
+	sick.status = "psn"
+	plate.show_pokemon(sick, 0)
+	var hidden: bool = false
+	for i: int in 100:
+		await _physics(1)
+		hidden = hidden or not plate.picture.visible
+	check(hidden, "plate: the picture blinks with a status")
+	plate.status_blink = false
+	hidden = false
+	for i: int in 100:
+		await _physics(1)
+		hidden = hidden or not plate.picture.visible
+	check(not hidden, "plate: status_blink off keeps it shown")
+	sick.status = ""
 	panel.queue_free()
 	current.members.assign(kept)
 	await _frames(1)
@@ -651,3 +716,12 @@ func _test_save_preview() -> void:
 	for node: Node in nodes:
 		node.queue_free()
 	await _frames(1)
+
+
+
+class StillIcons:
+	extends TBattleSpriteProvider
+	var still_icon: Texture2D = null
+
+	func icon_or_placeholder(_species: String, _shiny: bool = false, _female: bool = false) -> Texture2D:
+		return still_icon

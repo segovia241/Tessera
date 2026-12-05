@@ -1,7 +1,7 @@
 extends TAppModule
 ## Kuronia's project template in Tessera's new project dialog: the Pokémon B2W2 template with this
 ## folder copied in, Kuronia's screens as the game's (`SCREENS`: the night title, its menu with the
-## save's previews, the pause menu; ejected to the project's `screens/` like the module's screens) and
+## save's previews, the pause menu and the party it turns into; ejected to the project's `screens/` like the module's screens) and
 ## Kuronia's texts loaded. It lives in this folder,
 ## so deleting `addons/tessera_kuronia/` takes it out of Tessera too. The project does not get this
 ## file: it is an app script and the game has no app.
@@ -14,6 +14,7 @@ const SCREENS: Dictionary[String, String] = {
 	"title": "res://addons/tessera_kuronia/screens/title_night/kuronia_night_title_screen.tscn",
 	"title_menu": "res://addons/tessera_kuronia/screens/title_night/kuronia_night_title_menu.tscn",
 	"start_menu": "res://addons/tessera_kuronia/screens/start_menu/kuronia_start_menu.tscn",
+	"party": "res://addons/tessera_kuronia/screens/party/kuronia_party_screen.tscn",
 }
 const TRANSLATIONS: PackedStringArray = [
 	"res://addons/tessera_kuronia/i18n/kuronia.en.translation",

@@ -1,0 +1,199 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/party/t_party_screen.gd" id="1"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/start_menu/kuronia_party_plate.tscn" id="plate"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/party/t_party_menu.gd" id="menu"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/party/kuronia_party_menu_button.tscn" id="menu_button"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/party/ui/pokemon_picture_large.tscn" id="picture"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/start_menu/pattern.png" id="pattern"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/intro/t_bw2_gender_tint.gd" id="tint"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="font"]
+[ext_resource type="AudioStream" path="res://addons/tessera_kuronia/audio/se/menu_close.ogg" id="se_close"]
+[ext_resource type="AudioStream" path="res://addons/tessera_kuronia/audio/se/sel_cursor.ogg" id="se_cursor"]
+[ext_resource type="AudioStream" path="res://addons/tessera_kuronia/audio/se/sel_decision.ogg" id="se_decision"]
+[ext_resource type="AudioStream" path="res://addons/tessera_kuronia/audio/se/sel_cancel.ogg" id="se_cancel"]
+[ext_resource type="AudioStream" path="res://addons/tessera_kuronia/audio/se/party_switch.ogg" id="se_switch"]
+
+[sub_resource type="Gradient" id="white"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="white_texture"]
+gradient = SubResource("white")
+width = 64
+height = 64
+
+[node name="KuroniaPartyScreen" type="Control" node_paths=PackedStringArray("plate_slots", "menu", "message_label", "cursor_picture")]
+custom_minimum_size = Vector2(640, 360)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+open_sound = ExtResource("se_decision")
+close_sound = ExtResource("se_close")
+plate_scene = ExtResource("plate")
+move_sound = ExtResource("se_cursor")
+choose_sound = ExtResource("se_decision")
+cancel_sound = ExtResource("se_cancel")
+switch_sound = ExtResource("se_switch")
+hover_moves_cursor = true
+plate_slots = [NodePath("Plates/Slot0"), NodePath("Plates/Slot1"), NodePath("Plates/Slot2"), NodePath("Plates/Slot3"), NodePath("Plates/Slot4"), NodePath("Plates/Slot5")]
+menu = NodePath("Menu")
+message_label = NodePath("Message")
+cursor_picture = NodePath("Front")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+texture = SubResource("white_texture")
+expand_mode = 1
+
+[node name="Pattern" type="TextureRect" parent="."]
+texture_filter = 4
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+texture = ExtResource("pattern")
+expand_mode = 1
+
+[node name="Tint" type="Node" parent="Pattern"]
+script = ExtResource("tint")
+boy_color = Color(0.11, 0.22, 0.45, 1)
+girl_color = Color(0.45, 0.12, 0.27, 1)
+
+[node name="TopBar" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 26.0
+mouse_filter = 2
+color = Color(0.043, 0.063, 0.078, 1)
+
+[node name="Line" type="ColorRect" parent="TopBar"]
+layout_mode = 0
+offset_top = 26.0
+offset_right = 640.0
+offset_bottom = 27.0
+mouse_filter = 2
+color = Color(0.133, 0.655, 0.992, 1)
+
+[node name="BottomBar" type="ColorRect" parent="."]
+layout_mode = 0
+offset_top = 332.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.043, 0.063, 0.078, 1)
+
+[node name="Line" type="ColorRect" parent="BottomBar"]
+layout_mode = 0
+offset_top = -1.0
+offset_right = 640.0
+mouse_filter = 2
+color = Color(0.133, 0.655, 0.992, 1)
+
+[node name="Front" parent="." instance=ExtResource("picture")]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 150.0
+offset_right = 146.0
+offset_bottom = 214.0
+kind = 1
+pixel_scale = 2.0
+
+[node name="Plates" type="Control" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Slot0" type="Control" parent="Plates"]
+layout_mode = 0
+offset_left = 230.0
+offset_top = 41.0
+offset_right = 410.0
+offset_bottom = 89.0
+mouse_filter = 2
+
+[node name="Slot1" type="Control" parent="Plates"]
+layout_mode = 0
+offset_left = 416.0
+offset_top = 41.0
+offset_right = 596.0
+offset_bottom = 89.0
+mouse_filter = 2
+
+[node name="Slot2" type="Control" parent="Plates"]
+layout_mode = 0
+offset_left = 230.0
+offset_top = 99.0
+offset_right = 410.0
+offset_bottom = 147.0
+mouse_filter = 2
+
+[node name="Slot3" type="Control" parent="Plates"]
+layout_mode = 0
+offset_left = 416.0
+offset_top = 99.0
+offset_right = 596.0
+offset_bottom = 147.0
+mouse_filter = 2
+
+[node name="Slot4" type="Control" parent="Plates"]
+layout_mode = 0
+offset_left = 230.0
+offset_top = 157.0
+offset_right = 410.0
+offset_bottom = 205.0
+mouse_filter = 2
+
+[node name="Slot5" type="Control" parent="Plates"]
+layout_mode = 0
+offset_left = 416.0
+offset_top = 157.0
+offset_right = 596.0
+offset_bottom = 205.0
+mouse_filter = 2
+
+[node name="Menu" type="Control" parent="." node_paths=PackedStringArray("list")]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 196.0
+offset_right = 166.0
+offset_bottom = 324.0
+mouse_filter = 2
+script = ExtResource("menu")
+button_scene = ExtResource("menu_button")
+list = NodePath("List")
+
+[node name="List" type="VBoxContainer" parent="Menu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 2
+
+[node name="Message" type="Label" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 337.0
+offset_right = 1232.0
+offset_bottom = 373.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.2, 0.2, 0.26, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+text = "PARTY_PROMPT_CHOOSE"
+vertical_alignment = 1

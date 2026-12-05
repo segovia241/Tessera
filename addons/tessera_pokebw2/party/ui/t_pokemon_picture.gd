@@ -1,8 +1,10 @@
 class_name TPokemonPicture
 extends Control
 ## The picture of one Pokémon for menus. `kind` chooses what it shows: the menu icon (two frames
-## that alternate), or the animated front or back sprite of battles standing on the `sprite` node.
-## Art comes from `provider`, the same resource battles use.
+## that alternate, or a still one: `TBattleSpriteProvider.icon_frames`), or the animated front or
+## back sprite of battles standing on the `sprite` node. Art comes from `provider`, the same
+## resource battles use. An icon of another size than `icon_rect` is drawn at its own size, standing
+## on the middle of the picture's bottom edge.
 @warning_ignore_start("integer_division")
 
 signal pressed
@@ -40,6 +42,8 @@ var female: bool = false
 var icon_frame: int = 0
 
 var _frames: Array[Texture2D] = []
+var _icon_rest: Rect2 = Rect2()
+var _icon_rest_known: bool = false
 var _ticks: int = 0
 var _shown_key: String = ""
 var _base_min_width: float = -1.0
@@ -159,12 +163,26 @@ func _load_icon() -> void:
 	else:
 		_frames.append(first)
 		var atlas: AtlasTexture = first as AtlasTexture
-		if atlas != null and atlas.atlas != null and atlas.atlas.get_width() >= int(atlas.region.size.x) * 2:
+		if atlas != null and atlas.atlas != null and atlas.atlas.get_width() >= int(atlas.region.size.x) * 2 and provider.icon_frame_count(atlas.atlas) > 1:
 			var second: AtlasTexture = AtlasTexture.new()
 			second.atlas = atlas.atlas
 			second.region = Rect2(atlas.region.position + Vector2(atlas.region.size.x, 0.0), atlas.region.size)
 			_frames.append(second)
+	_place_icon(first)
 	_show_icon_frame(0)
+
+
+func _place_icon(frame: Texture2D) -> void:
+	if not _icon_rest_known:
+		_icon_rest = Rect2(icon_rect.position, icon_rect.size)
+		_icon_rest_known = true
+	var frame_size: Vector2 = frame.get_size() if frame != null else _icon_rest.size
+	if frame_size == _icon_rest.size:
+		icon_rect.position = _icon_rest.position
+		icon_rect.size = _icon_rest.size
+		return
+	icon_rect.size = frame_size
+	icon_rect.position = Vector2(_icon_rest.position.x + (_icon_rest.size.x - frame_size.x) / 2.0, _icon_rest.end.y - frame_size.y)
 
 
 func _show_icon_frame(index: int) -> void:

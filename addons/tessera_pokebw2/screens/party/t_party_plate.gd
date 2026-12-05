@@ -58,6 +58,12 @@ enum State { NORMAL, SELECTED, MARKED, MARKED_SELECTED }
 ## While selected the picture hops this many pixels every `hop_ticks` ticks.
 @export var hop_height: float = 3.0
 @export var hop_ticks: int = 10
+## Pixels every picture moves up and down, selected or not, in time with its icon frames
+## (`icon_ticks`), unless it has fainted: for still icons, as pokeemerald bounces the selected icon
+## (`SpriteCB_BouncePartyMonIcon`). 0: none, as in B2W2.
+@export var bob_height: float = 0.0
+## The picture blinks while the Pokémon has a status. Off: it stays shown.
+@export var status_blink: bool = true
 ## Ticks of each icon frame by HP color: the healthier, the faster.
 @export var icon_ticks: Dictionary[String, int] = {"green": 12, "yellow": 24, "red": 40}
 
@@ -234,8 +240,10 @@ func _physics_process(_delta: float) -> void:
 	var place: Vector2 = picture_selected_position if is_selected() else picture_position
 	if is_selected() and (_ticks / maxi(1, hop_ticks)) % 2 == 1:
 		place.y -= hop_height
+	elif bob_height > 0.0 and not is_fainted() and (_ticks / maxi(1, int(icon_ticks.get(hp_color(), 12)))) % 2 == 1:
+		place.y -= bob_height
 	picture.position = place
-	if not status_key().is_empty() and not is_fainted():
+	if status_blink and not status_key().is_empty() and not is_fainted():
 		picture.visible = (_ticks % 94) < 90 or (_ticks % 94) >= 92
 	else:
 		picture.visible = true

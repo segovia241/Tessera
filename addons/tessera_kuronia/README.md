@@ -206,6 +206,33 @@ made white with its darkness as opacity by `tools/make_pause_background.py`), ti
 player's gender (`TBw2GenderTint`: navy for a boy, maroon for a girl); the white is not tinted. It opens only where
 `tessera/screens/start_menu` points to it. Try it with TesseraTestKit `kuronia/night_pause.gd`.
 
+### Party (the pause menu's second state)
+
+`screens/party/kuronia_party_screen.tscn` (the Pokémon module's `TPartyScreen`, screen id `party`): what
+the pause menu turns into when the `page_next` action (R) is pressed. It draws the same background and
+the six plates where the pause menu has them, so only the left side changes: the entries give way to
+the front sprite of the Pokémon under the cursor (`cursor_picture`, `pokemon_picture_large.tscn` at 2x)
+and, once a plate is chosen, to the party menu's entries (Summary, Switch, Item, Cancel:
+`kuronia_party_menu_button.tscn`, `art/party/menu_button*.png`). The message is written in the bottom
+bar. Cancel goes back to the pause menu. Being the game's `party` screen, the Bag and anything else that
+asks for a Pokémon open it too.
+
+### Menu sounds
+
+`audio/se/`: La Base de Sky's interface sounds, as the owner asked (2026-12-05), played where its
+scripts play them (`048_UI/002_UI_PauseMenu.rb`, `007_UI_Party.rb`, `020_Audio/003_Audio_Play.rb`):
+
+| File | Sky's file | Pause menu | Party |
+|---|---|---|---|
+| `menu_open.ogg` | `GUI menu open` | opening | |
+| `menu_close.ogg` | `GUI menu close` | closing | going back to the pause menu |
+| `sel_cursor.ogg` | `GUI sel cursor` | moving the cursor | moving the cursor, over the plates and in a menu |
+| `sel_decision.ogg` | `GUI sel decision` | choosing an entry | entering, choosing a Pokémon or a menu entry |
+| `sel_cancel.ogg` | `GUI sel cancel` | | cancelling a menu or a switch |
+| `party_switch.ogg` | `GUI party switch` | | two Pokémon switching places, leaving and coming back |
+
+Sky plays them at 80 % volume; here they play at the UI bus's volume.
+
 ## Left in Tessera
 
 General features added to Tessera while making Kuronia (they stay after removing it):
