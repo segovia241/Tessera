@@ -1,14 +1,44 @@
 [gd_resource type="Resource" script_class="TPartyTextureSet" format=3]
 
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/party/ui/t_party_texture_set.gd" id="1"]
-[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/electric.png" id="electric"]
-[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/fire.png" id="fire"]
-[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/flying.png" id="flying"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/icons/bug.png" id="bug"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/icons/dark.png" id="dark"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/icons/dragon.png" id="dragon"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/icons/electric.png" id="electric"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/icons/fairy.png" id="fairy"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/icons/fighting.png" id="fighting"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/icons/fire.png" id="fire"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/icons/flying.png" id="flying"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/icons/ghost.png" id="ghost"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/icons/grass.png" id="grass"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/icons/ground.png" id="ground"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/icons/ice.png" id="ice"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/icons/normal.png" id="normal"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/icons/poison.png" id="poison"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/icons/psychic.png" id="psychic"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/icons/rock.png" id="rock"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/icons/steel.png" id="steel"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/icons/water.png" id="water"]
 
 [resource]
 script = ExtResource("1")
 textures = Dictionary[String, Texture2D]({
+"bug": ExtResource("bug"),
+"dark": ExtResource("dark"),
+"dragon": ExtResource("dragon"),
 "electric": ExtResource("electric"),
+"fairy": ExtResource("fairy"),
+"fighting": ExtResource("fighting"),
 "fire": ExtResource("fire"),
-"flying": ExtResource("flying")
+"flying": ExtResource("flying"),
+"ghost": ExtResource("ghost"),
+"grass": ExtResource("grass"),
+"ground": ExtResource("ground"),
+"ice": ExtResource("ice"),
+"normal": ExtResource("normal"),
+"poison": ExtResource("poison"),
+"psychic": ExtResource("psychic"),
+"rock": ExtResource("rock"),
+"steel": ExtResource("steel"),
+"water": ExtResource("water")
 })

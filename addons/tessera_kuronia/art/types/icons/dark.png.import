@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://mfxxryiqpmdy"
-path="res://.godot/imported/flying.png-d046c71fbc2c2a8768ab113b639c7180.ctex"
+uid="uid://bb07gsjiw2j6h"
+path="res://.godot/imported/dark.png-bd623e37d80e3d9a4b6caac9717ac4a0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://addons/tessera_kuronia/art/types/flying.png"
-dest_files=["res://.godot/imported/flying.png-d046c71fbc2c2a8768ab113b639c7180.ctex"]
+source_file="res://addons/tessera_kuronia/art/types/icons/dark.png"
+dest_files=["res://.godot/imported/dark.png-bd623e37d80e3d9a4b6caac9717ac4a0.ctex"]
 
 [params]
 

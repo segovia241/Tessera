@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cyqbkp24ryt2v"
-path="res://.godot/imported/electric.png-379efede4e36bf1c9e87a1fca60a241a.ctex"
+uid="uid://chwf2nfn3b77r"
+path="res://.godot/imported/flying.png-f1cc01797f16abdc980d7f78b5421f03.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://addons/tessera_kuronia/art/types/electric.png"
-dest_files=["res://.godot/imported/electric.png-379efede4e36bf1c9e87a1fca60a241a.ctex"]
+source_file="res://addons/tessera_kuronia/art/types/icons/flying.png"
+dest_files=["res://.godot/imported/flying.png-f1cc01797f16abdc980d7f78b5421f03.ctex"]
 
 [params]
 
