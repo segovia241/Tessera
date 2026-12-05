@@ -32,6 +32,8 @@ signal heal_requested(ident: String, position: int)
 
 ## How long a choice waits for the other side before "Waiting for the opponent…" is shown.
 const WAITING_DELAY: float = 0.4
+## What is sent for a Pokémon held to a move: the engine plays that move whatever is named.
+const LOCKED_CHOICE: String = "move 1"
 ## The reason the on-screen pad is hidden while a battle shows: its menus and messages are touched.
 const HIDES_PAD: StringName = &"battle"
 ## How the command menu's question writes the Pokémon's name (BBCode).
@@ -544,7 +546,7 @@ func back() -> void:
 
 func _previous_slot() -> void:
 	var index: int = _choices.size() - 1
-	while index >= 0 and _choices[index] == "pass":
+	while index >= 0 and not _chosen_by_player(index):
 		index -= 1
 	if index < 0:
 		return
@@ -569,14 +571,24 @@ func _slot_count() -> int:
 
 
 func _next_slot() -> void:
-	while _slot_index < _slot_count() and _auto_pass(_slot_index):
-		_choices.append("pass")
+	while _slot_index < _slot_count() and (_auto_pass(_slot_index) or _is_locked(_slot_index)):
+		_choices.append(LOCKED_CHOICE if not _auto_pass(_slot_index) else "pass")
 		_mechanics.append("")
 		_slot_index += 1
 	if _slot_index >= _slot_count():
 		_send()
 		return
 	_open_slot()
+
+
+## The Pokémon of `index` is held to a move (`TBattleRequest.ActiveSlot.is_locked`): its turn is
+## sent without opening the menu, as B2W2 does.
+func _is_locked(index: int) -> bool:
+	return request.kind == TBattleRequest.Kind.MOVE and index < request.active.size() and request.active[index].is_locked()
+
+
+func _chosen_by_player(index: int) -> bool:
+	return _choices[index] != "pass" and not _is_locked(index)
 
 
 func _auto_pass(index: int) -> bool:
@@ -618,8 +630,8 @@ func _show_prompt(text: String, concealed: bool = false) -> void:
 
 
 func _can_go_back() -> bool:
-	for choice: String in _choices:
-		if choice != "pass":
+	for index: int in _choices.size():
+		if _chosen_by_player(index):
 			return true
 	return false
 

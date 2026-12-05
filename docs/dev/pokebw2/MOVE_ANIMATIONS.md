@@ -78,6 +78,19 @@ are on several tracks.
   Tessera's stage so that both Pokémon fall on their slots at their size.
 - `stage_fade`, `mon_fade`, `mon_move`, `mon_scale`, `mon_rotate`, `mon_alpha`, `mon_pause` port
   the game's fades and `BtlvEffTool_Move`.
+- `mon_vanish(who, mode)` is `McssSetMode` (`BtlvEffvm_CmdMcssSetMode`, `BtlvMcss_SetVanish` in
+  `btlv_mcss.c`): the Pokémon is shown (0) or hidden (1) at once, with no animation of its own;
+  3 hides it remembering whether it already was and 4 brings back what 3 hid, 5 shows everyone.
+  `shadow_vanish` is `McssSetValue` (`BtlvMcss_SetShadowVanish`), the shadow alone. Both go
+  through `TBattleSlot.set_gone` / `set_shadow_gone`. What a script leaves hidden stays hidden
+  after the animation: that is how Fly, Bounce, Dig, Dive, Shadow Force and Sky Drop take the
+  user (and Sky Drop its target) out of sight in their first variant, and their second variant
+  shows it again (see "Two-turn moves" in BATTLE.md for who shows it when the move is cut short).
+- What a script moves below the Pokémon's place is under the ground and is not drawn
+  (`TAnimatedSpeciesSprite.sunk`, set by `_fit_sunk` from the sprite's position and scale): Dig and
+  Dive sink the user and the ground cuts it at its feet. B2W2 has no command for it: the sprite is
+  a polygon in the 3D stage and the ground's own polygons are in front once it is below them
+  (seen in the game: only the flame and the wing tips of a Charizard are left before it is hidden).
 - `bg_load`, `bg_move`, `bg_wave`, `set_vanish` are the effect's own background (the DS's BG 3,
   Hyper Beam's streaks): the importer draws each one whole to `battle/scene/effects/bw2/bg/<N>.png`
   and the scene shows it at x2, repeating, fixed to the screen behind the platforms and the
@@ -96,6 +109,13 @@ Not played yet (kept as `note` keys and listed by the importer): `BgMove`'s swin
 sprite commands.
 
 ## Essentials scenes
+
+Godot keeps one key per time on a method track and drops the others, so the importer
+(`tools/pokebw2/move_animations/tscn.py`, `SAME_TIME_STEP`) puts keys of the same frame 0.001 s
+apart. Scenes written before that (332 of the 1286 in `../TesseraAnimations/essentials`) lost
+calls, a background that was never shown among them: import them again before installing them.
+`TSkyMoveAnimation.change_layer` keeps the running change's targets for the values a later call
+leaves out.
 
 The `play` animation runs at 20 frames a second. Every cel is a `TSkyCell` (a Sprite2D) at
 `Cells/<name>/Sprite` with one track per value that changes: `position`, `scale`,

@@ -31,12 +31,15 @@ class MoveOption:
 	var max_pp: int = 0
 	var target: String = ""
 	var disabled: bool = false
+	## The engine names the move without its PP: it is the one the Pokémon is held to.
+	var held: bool = false
 
 	static func from_dict(data: Dictionary) -> MoveOption:
 		var option: MoveOption = MoveOption.new()
 		option.name = TBattleRequest._text(data.get("move", ""))
 		option.id = TBattleRequest._text(data.get("id", option.name))
 		option.pp = int(data.get("pp", 0))
+		option.held = not data.has("pp")
 		option.max_pp = int(data.get("maxpp", 0))
 		option.target = TBattleRequest._text(data.get("target", ""))
 		var value: Variant = data.get("disabled", false)
@@ -88,6 +91,11 @@ class ActiveSlot:
 		slot.maybe_disabled = data.get("maybeDisabled", false) == true
 		slot.maybe_locked = data.get("maybeLocked", false) == true
 		return slot
+
+	## The Pokémon has nothing to choose: it goes on with the move it is held to (the second turn
+	## of Fly or Dig, Hyper Beam's recharge, Outrage). B2W2 does not open the menu for it.
+	func is_locked() -> bool:
+		return trapped and moves.size() == 1 and moves[0].held and moves[0].id != "struggle"
 
 	func can_z_move() -> bool:
 		for entry: MoveOption in z_moves:

@@ -238,6 +238,10 @@ class Importer:
                 busy["mcss"] = max(busy["mcss"], frame + tween_frames(a[1], a[3], a[4], a[5]))
             elif op == "McssSetVanish":
                 tracks["pokemon"].call(at(), "mon_pause", who(a[0]), bool(a[1]))
+            elif op == "McssSetMode":
+                tracks["pokemon"].call(at(), "mon_vanish", who(a[0]), a[1])
+            elif op == "McssSetValue":
+                tracks["pokemon"].call(at(), "shadow_vanish", who(a[0]), bool(a[1]))
             elif op in ("EmitterAdd", "EmitterAddOrtho"):
                 self.particles_used.add(a[0])
                 to = a[2] if a[3] == 8 else a[3]

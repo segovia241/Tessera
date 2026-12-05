@@ -250,6 +250,17 @@ scripts play them (`048_UI/002_UI_PauseMenu.rb`, `007_UI_Party.rb`, `020_Audio/0
 
 Sky plays them at 80 % volume; here they play at the UI bus's volume.
 
+### Battle
+
+`screens/battle/kuronia_battle_scene.tscn` inherits the template's `battle_scene.tscn` and only
+restyles it: HP boxes with type chips (`art/types/`, icons of 10x10 in a 16x16 canvas in
+`art/types/icons/`), the Mega / Primal / Dynamax icon left of the name (`art/battle/`), and
+Kuronia's own transitions on the `Effects` node: `kuronia_mega_effect.tscn` (with the primal and
+Rayquaza variants in `species_scenes`), `kuronia_dynamax_effect.tscn`, `kuronia_tera_effect.tscn`
+and `kuronia_z_power_effect.tscn`. They are drawn after later games' sequences, not B2W2's, and
+hide the HP boxes and the message box while they play. Dynamax and Terastallization need the
+flags `FLAG_BATTLE_DYNAMAX` and `FLAG_BATTLE_TERA`.
+
 ## Left in Tessera
 
 General features added to Tessera while making Kuronia (they stay after removing it):

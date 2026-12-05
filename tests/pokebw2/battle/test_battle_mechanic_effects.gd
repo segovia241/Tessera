@@ -140,9 +140,9 @@ func _test_foe_mega() -> void:
 	driver.perform("move 1")
 	check(await _settle(), "foe mega: the turn ends")
 	var messages: PackedStringArray = scene.presenter.messages
-	var react: int = _index_of(messages, "is reacting to its Mega Stone!")
+	var react: int = _index_of(messages, "'s Key Stone!")
 	var done: int = _index_of(messages, "has Mega Evolved!")
-	check(react >= 0 and react < done, "foe mega: reaction line before the Mega Evolution")
+	check(react >= 0 and react < done, "foe mega: the trainer's reaction line before the Mega Evolution")
 	check_eq(_index_of(messages, "Heed the call of my heart"), -1, "foe mega: no trainer lines")
 	check(_effects_in(_far()).is_empty(), "foe mega: effect freed")
 	check(_far().sprite.material == null and _near().modulate.is_equal_approx(Color.WHITE), "foe mega: stage restored")

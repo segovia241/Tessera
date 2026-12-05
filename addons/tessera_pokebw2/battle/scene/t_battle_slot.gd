@@ -9,6 +9,13 @@ extends Marker2D
 @export var near: bool = false
 @export_range(0, 2) var index: int = 0
 @export var hp_box: TBattleHpBox
+
+## Out of sight (`set_gone`), and its shadow alone (`set_shadow_gone`).
+var gone: bool = false
+var shadow_gone: bool = false
+## B2W2's `hidden` of a sprite: it was already out of sight when a script hid it keeping that
+## (`TBw2MoveAnimation.mon_vanish` 3), so the script's 4 leaves it so.
+var gone_kept: bool = false
 @export var sprite: Sprite2D
 @export var shadow: Node2D
 ## Keep the bottom of every sprite on the marker whatever its size.
@@ -40,8 +47,34 @@ func letter() -> String:
 	return char(97 + index)
 
 
+## The Pokémon is out of sight: hidden at once, with its shadow (B2W2's `BtlvMcss_SetVanish`, as
+## Fly's first turn leaves it until it strikes). `false` shows it again.
+func set_gone(value: bool) -> void:
+	gone = value
+	if not value:
+		gone_kept = false
+	if sprite != null:
+		sprite.visible = not value
+	_show_shadow()
+
+
+## Only the shadow is out of sight (B2W2's `BtlvMcss_SetShadowVanish`).
+func set_shadow_gone(value: bool) -> void:
+	shadow_gone = value
+	_show_shadow()
+
+
+func _show_shadow() -> void:
+	if shadow != null:
+		shadow.self_modulate.a = 0.0 if gone or shadow_gone else 1.0
+
+
 func show_mon(value: TBattleState.Mon, value_sheet: TSpeciesSheet, tint: Color) -> void:
 	mon = value
+	gone = false
+	gone_kept = false
+	shadow_gone = false
+	_show_shadow()
 	form_species = ""
 	size_factor = 1.0
 	body_tint = Color.WHITE

@@ -59,6 +59,10 @@ def gd(value) -> str:
     raise TypeError("cannot write %r" % (value,))
 
 
+## Seconds between two calls of a method track that happen at the same time.
+SAME_TIME_STEP = 0.001
+
+
 class Track:
     def __init__(self, kind: str, path: str, discrete: bool = True) -> None:
         self.kind = kind
@@ -77,6 +81,15 @@ class Track:
 
     def text(self, index: int) -> str:
         keys = sorted(self.keys, key=lambda item: item[0])
+        if self.kind == "method":
+            # Godot keeps one key for each time of a track: calls made at the same time are
+            # spaced by SAME_TIME_STEP, in their order, so none is lost.
+            spaced = []
+            for time, value in keys:
+                if spaced and time <= spaced[-1][0]:
+                    time = round(spaced[-1][0] + SAME_TIME_STEP, 4)
+                spaced.append((time, value))
+            keys = spaced
         prefix = "tracks/%d/" % index
         lines = [prefix + 'type = "%s"' % self.kind, prefix + "imported = false", prefix + "enabled = true",
                  prefix + 'path = NodePath("%s")' % self.path, prefix + "interp = 1", prefix + "loop_wrap = true"]

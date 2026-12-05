@@ -13,6 +13,7 @@ func run() -> void:
 	_test_scenes()
 	_test_projection()
 	await _test_battle()
+	await _test_two_turns()
 	for i: int in 10:
 		await process_frame
 	check_eq(TShowdownEngine.open_battles(), 0, "no battle is left open")
@@ -186,6 +187,63 @@ func _test_battle() -> void:
 				left += 1
 		check_eq(left, 0, "battle: the animations leave nothing in the layout")
 		check(foe_slot.sprite.material == null and foe_slot.sprite.position.is_equal_approx(foe_slot.rest_position), "battle: the target is left as it was")
+	client.forfeit()
+	limit = Time.get_ticks_msec() + 20000
+	while Time.get_ticks_msec() < limit and (not scene.ended or session.has_thread()):
+		await process_frame
+	session.close()
+	viewport.queue_free()
+
+
+## Dig: the user sinks into the ground (cut at its feet), stays out of sight until it strikes and
+## its second turn is not asked for.
+func _test_two_turns() -> void:
+	var packed: PackedScene = load("res://addons/tessera_pokebw2/battle/scene/battle_scene.tscn") as PackedScene
+	var viewport: SubViewport = SubViewport.new()
+	viewport.size = Vector2i(640, 360)
+	root.add_child(viewport)
+	var scene: TBattleScene = packed.instantiate() as TBattleScene
+	viewport.add_child(scene)
+	scene.presenter.speed = 4.0
+	var user: String = "Charizard||leftovers|blaze|dig" + EVS + "100|"
+	var session: TBattleSession = TBattleSession.new(TBattleSetup.vs_ai(user, FOE, TBattleBackend.SINGLES, "Nate", "Rival"))
+	var client: TBattleLocalClient = session.client("p1")
+	scene.bind(client)
+	var driver: TSceneDriver = TSceneDriver.new(self, scene)
+	session.start()
+	var sunk: float = 0.0
+	var hidden: bool = false
+	var back: bool = false
+	var asked_hidden: bool = false
+	var hidden_at_request: bool = false
+	var choices: int = 0
+	var limit: int = Time.get_ticks_msec() + 90000
+	while not back and not scene.ended and Time.get_ticks_msec() < limit:
+		await process_frame
+		var slot: TBattleSlot = scene.slot_for("p1a")
+		if slot != null:
+			var sprite: TAnimatedSpeciesSprite = slot.sprite as TAnimatedSpeciesSprite
+			if sprite != null:
+				sunk = maxf(sunk, sprite.sunk)
+			if hidden and not slot.gone and not scene.presenter.is_busy():
+				back = true
+			hidden = hidden or slot.gone
+			hidden_at_request = hidden_at_request or (slot.gone and client.last_request != null and client.last_request.kind == TBattleRequest.Kind.MOVE
+					and not client.last_request.active.is_empty() and client.last_request.active[0].is_locked())
+		if scene.is_choosing() and not scene.presenter.is_busy():
+			if client.last_request != null and client.last_request.kind == TBattleRequest.Kind.TEAM_PREVIEW:
+				driver.perform("default")
+			elif scene.command_menu.visible:
+				asked_hidden = asked_hidden or (slot != null and slot.gone)
+				choices += 1
+				driver.perform("move 1")
+	check(sunk > 4.0, "two turns: Dig sinks the user into the ground (%.1f px cut)" % sunk)
+	check(hidden and hidden_at_request, "two turns: the user is out of sight while it is held to Dig")
+	check(not asked_hidden, "two turns: the held turn opens no menu")
+	check(back, "two turns: the user is shown again once it has struck")
+	var gone_slot: TBattleSlot = scene.slot_for("p1a")
+	var shown_sprite: TAnimatedSpeciesSprite = gone_slot.sprite as TAnimatedSpeciesSprite if gone_slot != null else null
+	check(shown_sprite != null and shown_sprite.visible and is_zero_approx(shown_sprite.sunk), "two turns: nothing of it stays cut")
 	client.forfeit()
 	limit = Time.get_ticks_msec() + 20000
 	while Time.get_ticks_msec() < limit and (not scene.ended or session.has_thread()):

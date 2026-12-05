@@ -17,6 +17,16 @@ extends Sprite2D
 ## Copies this sprite's frame (see `TSpeciesShadow`); usually a child drawn behind it.
 @export var shadow: TSpeciesShadow
 
+## Texture pixels of the Pokémon under the ground: the rows below the feet line moved up by this
+## are not drawn. B2W2's ground hides what sinks into it (Dig; the sprite is a polygon in the 3D
+## stage, behind the ground's own once below it).
+var sunk: float = 0.0:
+	set(value):
+		if is_equal_approx(sunk, value):
+			return
+		sunk = value
+		_show(shown_frame)
+
 var sheet: TSpeciesSheet = null
 ## Complete loops of the animation since the last `setup` or `restart`.
 var loops: int = 0
@@ -98,7 +108,7 @@ func _process(delta: float) -> void:
 	if shown != shown_frame:
 		_show(shown)
 		if shadow != null:
-			shadow.region_rect = region_rect
+			shadow.region_rect = sheet.frame_rect(shown)
 			shadow.offset = offset
 	loops = int(_time / _cycle)
 
@@ -123,6 +133,8 @@ func _show(index: int) -> void:
 		region_rect = sheet.frame_rect(index)
 		if sheet.animated:
 			offset.y = sheet.feet_offset(index).y
+		if sunk > 0.0:
+			region_rect.size.y = clampf(-offset.y - sunk, 0.0, region_rect.size.y)
 
 
 ## Makes `shadow` copy this sprite again (after changing texture, region or offset by hand).

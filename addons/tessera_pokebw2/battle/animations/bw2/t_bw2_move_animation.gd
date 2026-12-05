@@ -31,6 +31,12 @@ extends TBattleMoveAnimation
 
 const STEP: float = 1.0 / 60.0
 const PARTICLES_DIR: String = "res://addons/tessera_pokebw2/battle/scene/effects/bw2/particles"
+const VANISH_SHOW: int = 0
+const VANISH_HIDE: int = 1
+const VANISH_TOGGLE: int = 2
+const VANISH_SAVE_HIDE: int = 3
+const VANISH_RESTORE: int = 4
+const VANISH_RESTORE_ALL: int = 5
 const WAIT_ALL: int = 0
 const WAIT_CAMERA: int = 1
 const WAIT_PARTICLES: int = 2
@@ -349,6 +355,8 @@ func _restore() -> void:
 		slot.sprite.rotation = 0.0
 		slot.sprite.modulate = slot.body_tint
 		var animated: TAnimatedSpeciesSprite = slot.sprite as TAnimatedSpeciesSprite
+		if animated != null:
+			animated.sunk = 0.0
 		if animated != null and _paused.get(slot, false):
 			animated.playing = true
 	_touched.clear()
@@ -744,6 +752,41 @@ func mon_alpha(who: Variant, type: int, alpha: float, frames: int, wait: int, ti
 			_tween(slot, KIND_ALPHA, type, from, Vector2(alpha, 0.0), frames, wait, times)
 
 
+## `McssSetMode` (`BtlvMcss_SetVanish`): the Pokémon is shown (0) or hidden (1) at once, with no
+## animation of its own; 2 turns it around; 3 hides it remembering that it already was, and 4 brings
+## back what 3 hid (`BTLV_MCSS_VANISH_SAVE_HIDE`, `_RESTORE`); 5 shows every Pokémon
+## (`BtlvMcss_RestoreVanish`). What a script leaves hidden stays so after the animation, as in
+## B2W2 (Fly's first turn): the presenter shows it when it strikes, cannot move, faints or leaves.
+func mon_vanish(who: Variant, mode: int) -> void:
+	if mode == VANISH_RESTORE_ALL:
+		for slot: TBattleSlot in slots_of(&"all"):
+			slot.set_gone(false)
+		return
+	for slot: TBattleSlot in slots_of(who):
+		match mode:
+			VANISH_SHOW:
+				slot.set_gone(false)
+			VANISH_HIDE:
+				slot.set_gone(true)
+			VANISH_TOGGLE:
+				slot.set_gone(not slot.gone)
+			VANISH_SAVE_HIDE:
+				var already: bool = slot.gone
+				slot.set_gone(true)
+				slot.gone_kept = already
+			VANISH_RESTORE:
+				if slot.gone_kept:
+					slot.gone_kept = false
+				else:
+					slot.set_gone(false)
+
+
+## `McssSetValue` (`BtlvMcss_SetShadowVanish`): the Pokémon's shadow is hidden or shown, alone.
+func shadow_vanish(who: Variant, gone: bool) -> void:
+	for slot: TBattleSlot in slots_of(who):
+		slot.set_shadow_gone(gone)
+
+
 ## `McssSetVanish`: stops (or lets go on) the Pokémon's own animation.
 func mon_pause(who: Variant, on: bool) -> void:
 	for slot: TBattleSlot in slots_of(who):
@@ -817,6 +860,16 @@ func _step_tweens() -> void:
 	_tweens = kept
 
 
+## What a script moves below its place is under the ground, and the ground hides it (Dig sinks
+## the Pokémon into it): in B2W2 by the stage's depth, here by not drawing those rows.
+func _fit_sunk(slot: TBattleSlot) -> void:
+	var animated: TAnimatedSpeciesSprite = slot.sprite as TAnimatedSpeciesSprite
+	if animated == null:
+		return
+	var below: float = animated.position.y - slot.rest_position.y
+	animated.sunk = maxf(0.0, below / maxf(0.001, absf(animated.scale.y)))
+
+
 func _set_value(slot: TBattleSlot, kind: int, value: Vector2) -> void:
 	var sprite: Sprite2D = slot.sprite
 	if sprite == null:
@@ -826,9 +879,11 @@ func _set_value(slot: TBattleSlot, kind: int, value: Vector2) -> void:
 		KIND_POSITION:
 			_offsets[slot] = value
 			sprite.position = slot.rest_position + Vector2(value.x, -value.y) * TBw2Projection.slot_unit(slot, place_of(slot))
+			_fit_sunk(slot)
 		KIND_SCALE:
 			_scales[slot] = value
 			sprite.scale = slot.full_scale() * value
+			_fit_sunk(slot)
 		KIND_ROTATION:
 			sprite.rotation = deg_to_rad(value.x)
 		KIND_ALPHA:

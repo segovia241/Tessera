@@ -136,6 +136,19 @@ BATTLE_MSG_ABILITY,[{pokemon}'s {ability}],[{ability} de {pokemon}]
 BATTLE_MSG_ATE,{pokemon} ate its {item}!,¡{pokemon} se comió su {item}!
 BATTLE_MSG_ENDITEM,{pokemon} lost its {item}!,¡{pokemon} perdió su {item}!
 BATTLE_MSG_PREPARE,{pokemon} is getting ready to use {move}!,¡{pokemon} se prepara para usar {move}!
+BATTLE_MSG_PREPARE_FLY,{pokemon} flew up high!,¡{pokemon} voló muy alto!
+BATTLE_MSG_PREPARE_DIG,{pokemon} burrowed its way under the ground!,¡{pokemon} se ha ocultado bajo tierra!
+BATTLE_MSG_PREPARE_DIVE,{pokemon} hid underwater!,¡{pokemon} se ha ocultado bajo el agua!
+BATTLE_MSG_PREPARE_BOUNCE,{pokemon} sprang up!,¡{pokemon} ha botado muy alto!
+BATTLE_MSG_PREPARE_SHADOWFORCE,{pokemon} vanished instantly!,¡{pokemon} ha desaparecido en un abrir y cerrar de ojos!
+BATTLE_MSG_PREPARE_PHANTOMFORCE,{pokemon} vanished instantly!,¡{pokemon} ha desaparecido en un abrir y cerrar de ojos!
+BATTLE_MSG_PREPARE_SKYDROP,{pokemon} took {target} into the sky!,¡{pokemon} se ha llevado a {target} por los aires!
+BATTLE_MSG_PREPARE_SOLARBEAM,{pokemon} took in sunlight!,¡{pokemon} ha absorbido luz solar!
+BATTLE_MSG_PREPARE_RAZORWIND,{pokemon} whipped up a whirlwind!,¡{pokemon} ha creado un torbellino!
+BATTLE_MSG_PREPARE_SKULLBASH,{pokemon} tucked in its head!,¡{pokemon} ha escondido la cabeza!
+BATTLE_MSG_PREPARE_SKYATTACK,{pokemon} became cloaked in a harsh light!,¡{pokemon} está rodeado de una luz intensa!
+BATTLE_MSG_PREPARE_FREEZESHOCK,{pokemon} became cloaked in a freezing light!,¡{pokemon} está rodeado de una luz fría!
+BATTLE_MSG_PREPARE_ICEBURN,{pokemon} became cloaked in freezing air!,¡{pokemon} está rodeado de aire gélido!
 BATTLE_MSG_BOOST_0,{pokemon}'s {stat} won't go any higher!,¡{stat} de {pokemon} no puede subir más!
 BATTLE_MSG_BOOST_1,{pokemon}'s {stat} rose!,¡{stat} de {pokemon} subió!
 BATTLE_MSG_BOOST_2,{pokemon}'s {stat} rose sharply!,¡{stat} de {pokemon} subió mucho!

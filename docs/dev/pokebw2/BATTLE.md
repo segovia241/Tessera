@@ -449,6 +449,20 @@ Ports of NoomEngine's `MegaEvolutionEffect`, `DynamaxEffect` and `MegaCutin`.
   `dynamax_settle`. The effect then stays as the aura; `-end` plays `shrink(restore)`. The aura
   frees itself when the slot shows another Pokémon, its size is reset or the sprite is hidden (a
   faint or a switch without an end event).
+- **Terastallization and Z-Power**: `TBattleEffects.tera_scene` and `z_scene` are optional scenes
+  of a game's own (empty: the built-in pulse). A scene with `terastallize(slot, speed, color)` or
+  `z_power(slot, speed)` is instanced and awaited; the Z one stays until
+  `z_power_end(slot)` calls its `end()`, after the two lines `BATTLE_MSG_ZPOWER` and
+  `BATTLE_MSG_ZPOWER_MOVE`. A foe trainer's Mega Evolution says `BATTLE_MSG_MEGA_REACT_TRAINER`.
+- **In the game's battles**: Dynamax and Terastallization are off unless `FLAG_BATTLE_DYNAMAX` /
+  `FLAG_BATTLE_TERA` are on (`TBw2Flags`; context keys `dynamax`, `terastal` of
+  `TBw2WildBattle`): the engine then allows Dynamax and leaves out the `Terastal Clause`.
+- **HP box extras** (`TBattleHpBox`, all optional): `type_icons` / `type_textures` / `type_backs`
+  show the Pokémon's types (the Tera type with `tera_type_shown`), `lone_type_icon`,
+  `lone_type_parts` and `multi_type_parts` switch the pieces of one-type and two-type layouts,
+  and a change of types slides `type_group` out by `type_hide_offset` and back in
+  `type_change_time`. `mega_badge_species` gives a species its own badge picture (the primal
+  symbols) and the badge pops in over `mega_appear_time`.
 - **Speed**: every tween and the effects' clock use the presenter's `speed`. At speed 0, without
   the scene, or with a hidden sprite, `TBattleEffects` applies the change at once (the old pulse
   and red flash) and the presenter only records the trainer's lines.
@@ -591,6 +605,22 @@ frames.
   partner's request in turn (`controller` is the client choosing now: a first when both choose,
   a WAIT dropped while the other partner chooses); choices, Cancel (undo) and rejections go to and
   come from that partner's own client, and the waiting text is the plain `BATTLE_WAITING`.
+- **Held turns**: a Pokémon held to a move (the second turn of Fly or Dig, Hyper Beam's recharge,
+  Outrage, Petal Dance) is not asked: `TBattleRequest.ActiveSlot.is_locked()` (trapped, one move
+  that the engine names without PP, not Struggle) and `TBattleScene._next_slot` answers `move 1`
+  for it without opening the menu; in doubles only the partner is asked, and Back does not return
+  to the held one. B2W2 does the same (seen in the game with no button pressed: after "avoided the
+  attack!" comes "used Dig!", after the foe's turn "must recharge!"; in a double battle the second
+  turn only asks "What will <partner> do?").
+- **Two-turn moves** (`-prepare`): the line of the move's own first turn is said first
+  (`BATTLE_MSG_PREPARE_<MOVE ID>`: "burrowed its way under the ground!", "flew up high!"...;
+  `BATTLE_MSG_PREPARE` when the move has none), then its animation's first variant plays, as in
+  B2W2. A Pokémon the animation left hidden, or the user of one of `AWAY_MOVES` when another
+  animation set (or none) was played, is away (`_away`; Sky Drop's target with it, `_carried`)
+  and is shown again by the strike's animation, or by the presenter when it has moved, cannot
+  move, faints or leaves. A target an animation leaves hidden without being away (Dragon Rush) is
+  back when it takes the damage (B2W2's damage blink, `BtlvEffect_BlinkTask`), and nobody starts a
+  turn hidden unless away (Sky Drop failing on a Pokémon too heavy).
 - Cost: no `_process` except the animated sprites (see Sprites) and the camera while it moves or
   the player is choosing (see `BATTLE_CAMERA.md`); idle costs nothing else. Allocation happens only when an event plays
   (message strings, a `Tween` per animation).

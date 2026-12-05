@@ -74,6 +74,12 @@ const TRAP_LINES: Dictionary[String, StringName] = {"Bind": &"BATTLE_MSG_TRAP_BI
 ## The lines of one move's hits: what is told of each (held back) and its damage.
 ## Lines that show nothing (the engine's notes between a move's hits), so they do not end a move's hits.
 const SILENT_LINES: PackedStringArray = ["debug", "", "-anim", "-hint"]
+## Moves whose first turn takes the user out of sight until it strikes (Fly, Dig...). B2W2's
+## animation hides it itself (`McssSetMode` 3, `TBw2MoveAnimation.mon_vanish`) and shows it in the
+## second turn's; a Pokémon an animation left hidden is shown again, whatever happens, when it has
+## moved, cannot move, faints or leaves. For these moves it is hidden after the first turn even
+## when the animation played does not do it (another set's, or none).
+const AWAY_MOVES: PackedStringArray = ["fly", "bounce", "dig", "dive", "phantomforce", "shadowforce", "skydrop"]
 const HIT_LINES: PackedStringArray = ["-supereffective", "-resisted", "-crit", "-damage"]
 ## What a move's target answers with when the move does nothing to it, so its animation is not
 ## played: it is immune, it protected itself or its ability took the move.
@@ -144,6 +150,9 @@ var _running: bool = false
 var _last_effect: StringName = &""
 var _last_effect_actor: String = ""
 var _prepared: Dictionary[String, String] = {}
+var _away: Dictionary[String, bool] = {}
+## The Pokémon each one took out of sight with it (Sky Drop's target), shown again with it.
+var _carried: Dictionary[String, String] = {}
 var _pending_forms: Dictionary[String, Callable] = {}
 var _ui_hidden: bool = false
 var _fade: Tween = null
@@ -166,6 +175,8 @@ func reset(viewer: String) -> void:
 	_last_effect = &""
 	_last_effect_actor = ""
 	_prepared.clear()
+	_away.clear()
+	_carried.clear()
 	_pending_forms.clear()
 
 
@@ -275,6 +286,7 @@ func play(event: TBattleEvent) -> void:
 			state.apply(event)
 			layout_needed.emit(state.active_per_side)
 		"switch", "drag", "replace":
+			_set_away(event.actor, false)
 			await _play_switch(event)
 		"move":
 			state.apply(event)
@@ -285,7 +297,13 @@ func play(event: TBattleEvent) -> void:
 				var variant: int = 1 if _prepared.get(event.actor, "") == move_id else 0
 				_prepared.erase(event.actor)
 				await play_move_animation(user, _slot(event.arg(2)), move_id, variant)
+			_prepared.erase(event.actor)
+			_set_away(event.actor, false)
+			if user != null and user.gone:
+				user.set_gone(false)
+				user.set_shadow_gone(false)
 		"-damage":
+			_show_hit(event.actor)
 			await _play_damage(event)
 		"-heal":
 			await _play_heal(event)
@@ -293,6 +311,7 @@ func play(event: TBattleEvent) -> void:
 			state.apply(event)
 			await _update_hp(event.actor)
 		"faint":
+			_set_away(event.actor, false)
 			await _play_faint(event)
 		"detailschange", "-formechange", "-transform":
 			await _play_form(event)
@@ -347,6 +366,8 @@ func play(event: TBattleEvent) -> void:
 			var count: int = int(event.arg(1, "1"))
 			await say(_text(&"BATTLE_MSG_HIT_ONCE" if count == 1 else &"BATTLE_MSG_HIT_COUNT", {"count": count}))
 		"cant":
+			_prepared.erase(event.actor)
+			_set_away(event.actor, false)
 			await say(_cant_text(event))
 			if event.arg(1) in CANT_STATUSES:
 				await _play_status(event.actor, event.arg(1))
@@ -393,9 +414,17 @@ func play(event: TBattleEvent) -> void:
 			var charging: TBattleSlot = _slot(event.actor)
 			var charge_id: String = TBattleSpriteProvider.to_id(event.arg(1))
 			_prepared[event.actor] = charge_id
+			var charge_values: Dictionary = {"pokemon": name_of(event.actor), "move": event.arg(1), "target": name_of(event.arg(2)) if not event.arg(2).is_empty() else ""}
+			var charge_text: String = _maybe("BATTLE_MSG_PREPARE_" + charge_id.to_upper(), charge_values)
+			await say(charge_text if not charge_text.is_empty() else _text(&"BATTLE_MSG_PREPARE", charge_values))
 			if charging != null:
 				await play_move_animation(charging, _slot(event.arg(2)), charge_id, 0)
-			await say(_text(&"BATTLE_MSG_PREPARE", {"pokemon": name_of(event.actor), "move": event.arg(1)}))
+				if charging.gone or charge_id in AWAY_MOVES:
+					_set_away(event.actor, true)
+				var taken: TBattleSlot = _slot(event.arg(2))
+				if taken != null and taken != charging and taken.gone:
+					_away[event.arg(2)] = true
+					_carried[event.actor] = event.arg(2)
 		"-mega":
 			state.apply(event)
 			var mega_name: String = name_of(event.actor)
@@ -441,6 +470,7 @@ func play(event: TBattleEvent) -> void:
 			await say(event.arg(0))
 		"turn":
 			state.apply(event)
+			_show_strays()
 			turn_started.emit(state.turn)
 		"win":
 			state.apply(event)
@@ -669,6 +699,48 @@ func _enter_wild(slot: TBattleSlot, pending: Array[int], cry: String) -> void:
 			TBw2Cries.play(cry)
 	await effects.wild_appear(slot, call_cry)
 	pending[0] -= 1
+
+
+## Hides the Pokémon of `ident` while it is out of sight (`AWAY_MOVES`), or shows it again.
+func _set_away(ident: String, away: bool) -> void:
+	if not away and _carried.has(ident):
+		var with: String = _carried[ident]
+		_carried.erase(ident)
+		_set_away(with, false)
+	if away:
+		_away[ident] = true
+	elif _away.has(ident):
+		_away.erase(ident)
+	else:
+		return
+	var slot: TBattleSlot = _slot(ident)
+	if slot == null:
+		return
+	slot.set_gone(away)
+	if not away:
+		slot.set_shadow_gone(false)
+
+
+## A Pokémon an animation left hidden without being away (Dragon Rush knocks its target out of the
+## stage) is back when it takes the damage: B2W2's damage blink ends showing it
+## (`BtlvEffect_BlinkTask`, `BLINK_SEQ_SHOW`).
+func _show_hit(ident: String) -> void:
+	var slot: TBattleSlot = _slot(ident)
+	if slot != null and slot.gone and not _away.has(ident):
+		slot.set_gone(false)
+		slot.set_shadow_gone(false)
+
+
+## Nobody starts a turn hidden by an animation unless it is away (a move that failed half way,
+## as Sky Drop on a Pokémon too heavy to lift).
+func _show_strays() -> void:
+	var kept: Array[TBattleSlot] = []
+	for ident: String in _away:
+		kept.append(_slot(ident))
+	for slot: TBattleSlot in scene.active_slots():
+		if slot.gone and not kept.has(slot):
+			slot.set_gone(false)
+			slot.set_shadow_gone(false)
 
 
 func _play_switch(event: TBattleEvent) -> void:

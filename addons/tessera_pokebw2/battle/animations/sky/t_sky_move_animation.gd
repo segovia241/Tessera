@@ -240,15 +240,21 @@ func set_layer(front: bool, texture: Texture2D, x: Variant, y: Variant, opacity:
 	_show_layer(layer)
 
 
-## Moves and recolours the background or foreground over `frames` frames; null keeps a value.
+## Moves and recolours the background or foreground over `frames` frames; null keeps a value:
+## where it is going when a change is still running (Essentials gives several changes at the same
+## frame, one for the opacity and one for the place), else the one it has.
 func change_layer(front: bool, frames: int, x: Variant, y: Variant, opacity: Variant, red: Variant, green: Variant, blue: Variant, alpha: Variant) -> void:
 	var layer: Layer = _layer(front)
+	var running: bool = layer.length > 0.0
+	var kept_offset: Vector2 = layer.to_offset if running else layer.offset
+	var kept_opacity: float = layer.to_opacity if running else layer.opacity
+	var kept_color: Color = layer.to_color if running else layer.color
 	layer.from_offset = layer.offset
 	layer.from_opacity = layer.opacity
 	layer.from_color = layer.color
-	layer.to_offset = Vector2(_number(x, layer.offset.x), _number(y, layer.offset.y))
-	layer.to_opacity = _number(opacity, layer.opacity)
-	layer.to_color = Color(_number(red, layer.color.r * 255.0) / 255.0, _number(green, layer.color.g * 255.0) / 255.0, _number(blue, layer.color.b * 255.0) / 255.0, _number(alpha, layer.color.a * 255.0) / 255.0)
+	layer.to_offset = Vector2(_number(x, kept_offset.x), _number(y, kept_offset.y))
+	layer.to_opacity = _number(opacity, kept_opacity)
+	layer.to_color = Color(_number(red, kept_color.r * 255.0) / 255.0, _number(green, kept_color.g * 255.0) / 255.0, _number(blue, kept_color.b * 255.0) / 255.0, _number(alpha, kept_color.a * 255.0) / 255.0)
 	layer.time = 0.0
 	layer.length = maxf(frames, 1) / 20.0
 
