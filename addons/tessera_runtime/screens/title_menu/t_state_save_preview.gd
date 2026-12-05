@@ -18,11 +18,17 @@ const SHEET_COLUMNS: int = 3
 @export var picture: TextureRect
 ## The name shown when the save has no player name (a translation key).
 @export var unnamed_key: String = "SAVE_PREVIEW_UNNAMED"
+## Other previews inside this one, shown the same save (the money and the Pokédex in one row with
+## the play time).
+@export var inner_previews: Array[Node] = []
 
 var summary: Dictionary = {}
 
 
 func show_save(slot_info: Dictionary) -> void:
+	for inner: Node in inner_previews:
+		if inner != null and inner.has_method(&"show_save"):
+			inner.call(&"show_save", slot_info)
 	summary = summary_of(slot_info)
 	var player_name: String = str(summary.get("name", ""))
 	if name_label != null:

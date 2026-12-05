@@ -125,6 +125,10 @@ func _test_stack() -> void:
 	TGameScreens.push(self, lower, &"lower")
 	TGameScreens.push(self, upper, &"upper")
 	check(lower.visible and upper.visible, "stack: a screen that is not opaque keeps the one under visible")
+	var raised: Control = Control.new()
+	raised.z_index = 30
+	lower.add_child(raised)
+	check(upper.z_index - lower.z_index == TGameScreens.SCREEN_Z_STEP and lower.z_index + raised.z_index < upper.z_index, "stack: a screen draws over the one under it, also over what is raised inside it")
 	check(not TGameScreens.host().see_through, "stack: with an opaque screen open the host covers the window")
 	var overlay: Probe = Probe.new()
 	overlay.opaque = false

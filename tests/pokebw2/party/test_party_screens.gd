@@ -480,6 +480,24 @@ func _test_summary_click() -> void:
 
 
 func _test_save_preview() -> void:
+	var money: TBagSavePreview = TBagSavePreview.new()
+	money.money_label = Label.new()
+	money.show_save({"sections": {TBagSection.ID: {TBagSection.SUMMARY_MONEY: 12345}}})
+	check(money.visible and money.money_label.text.contains("12345"), "preview: the money of the save is shown (%s)" % money.money_label.text)
+	money.show_save({})
+	check(not money.visible, "preview: a save without a bag hides the money")
+	money.money_label.free()
+	money.free()
+	var dex: TBw2PokedexSavePreview = TBw2PokedexSavePreview.new()
+	dex.seen_label = Label.new()
+	dex.caught_label = Label.new()
+	dex.show_save({"sections": {TBw2PokedexSavePreview.SECTION_ID: {"seen": 120, "caught": 45}}})
+	check(dex.visible and dex.seen_label.text == "120" and dex.caught_label.text == "45", "preview: the Pokédex counts are shown")
+	dex.show_save({})
+	check(not dex.visible, "preview: without a Pokédex section the counts are hidden")
+	dex.seen_label.free()
+	dex.caught_label.free()
+	dex.free()
 	_fresh_party()
 	var info: Dictionary = {"saved_at": 0, "sections": {TPartySection.ID: {"members": party.summary()}}}
 	var nodes: Array[Node] = TSavePreviews.build(info)
@@ -496,6 +514,59 @@ func _test_save_preview() -> void:
 	check(preview.shown[1].shiny and preview.shown[1].female and preview.shown[1].species == "pikachu", "preview: species, shiny and gender come from the summary")
 	check(preview.shown[0].icon_rect.texture != null, "preview: the icons are shown")
 	check(not preview.empty_label.visible, "preview: no empty text with Pokémon")
+	var left: HBoxContainer = HBoxContainer.new()
+	var right: HBoxContainer = HBoxContainer.new()
+	preview.add_child(left)
+	preview.add_child(right)
+	preview.row = left
+	preview.more_rows = [right] as Array[Container]
+	preview.per_row = 4
+	preview.show_save(info)
+	await _frames(1)
+	check(left.get_child_count() == 4 and right.get_child_count() == 2, "preview: per_row splits the party between rows (%d, %d)" % [left.get_child_count(), right.get_child_count()])
+	check(preview.shown.size() == 6 and preview.shown[4].get_parent() == right, "preview: in order, the first ones in the first row")
+	preview.rise = PackedFloat32Array([5.0, 9.0])
+	preview.show_save(info)
+	await _frames(1)
+	var heights: Array[float] = []
+	for picture: TPokemonPicture in preview.shown:
+		heights.append(-picture.sprite.position.y)
+	check_eq(heights, [9.0, 9.0, 9.0, 5.0, 5.0, 9.0] as Array[float], "preview: rise lifts each picture by its place from the player (the end of the first row, the start of the next)")
+	var depths: Array[int] = []
+	for picture: TPokemonPicture in preview.shown:
+		depths.append(picture.z_index)
+	check_eq(depths, [1, 2, 3, 4, 4, 3] as Array[int], "preview: the nearest to the player stand in front, the raised ones behind")
+	preview.rise = PackedFloat32Array()
+	preview.balance_rows = true
+	var shares: Array[String] = []
+	for count: int in [1, 2, 3, 4, 5, 6]:
+		var few: Array = (info["sections"][TPartySection.ID]["members"] as Array).slice(0, count)
+		preview.show_save({"saved_at": 0, "sections": {TPartySection.ID: {"members": few}}})
+		await _frames(1)
+		var on_left: int = 0
+		for picture: TPokemonPicture in preview.shown:
+			if picture.get_parent() == left:
+				on_left += 1
+		shares.append("%d/%d" % [on_left, preview.shown.size() - on_left])
+	check_eq(shares, ["1/0", "1/1", "2/1", "2/2", "3/2", "3/3"] as Array[String], "preview: balance_rows shares the party evenly, in order")
+	preview.balance_rows = false
+	preview.show_save(info)
+	await _frames(1)
+	for picture: TPokemonPicture in preview.shown:
+		picture.custom_minimum_size.x = 40.0
+	preview.row_widths = PackedFloat32Array([100.0, 0.0])
+	preview.fit_rows()
+	var gap: float = float(left.get_theme_constant(&"separation"))
+	var spread: float = 3.0 * (40.0 + gap) + 40.0
+	var outer: TPokemonPicture = left.get_child(0) as TPokemonPicture
+	var nearest: TPokemonPicture = left.get_child(3) as TPokemonPicture
+	check(is_equal_approx(outer.shift_x, spread - 100.0) and is_zero_approx(nearest.shift_x), "preview: row_widths packs a wide row towards the player, the nearest staying (outer %.1f, nearest %.1f)" % [outer.shift_x, nearest.shift_x])
+	check(is_zero_approx((right.get_child(0) as TPokemonPicture).shift_x), "preview: a row without a limit is not moved")
+	preview.row_widths = PackedFloat32Array()
+	preview.overlap_share = 0.5
+	preview.fit_rows()
+	check(is_equal_approx((right.get_child(1) as TPokemonPicture).shift_x, -20.0), "preview: overlap_share draws a Pokémon over its neighbour by that share of the narrower (%.1f)" % (right.get_child(1) as TPokemonPicture).shift_x)
+	preview.overlap_share = 0.0
 	preview.show_save({})
 	await _frames(1)
 	check(preview.shown.is_empty() and preview.empty_label.visible, "preview: a save without Pokémon says so")

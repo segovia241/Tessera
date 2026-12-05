@@ -1,7 +1,9 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/party/ui/t_party_save_preview.gd" id="1"]
-[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/party/ui/pokemon_picture.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/title_night/kuronia_night_party_front.tscn" id="2"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/title_menu/t_bw2_player_save_preview.gd" id="player_script"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/battle/scene/battle_trainer.tscn" id="trainer"]
 [ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/pbs/pkmndp.ttf" id="pixel_font"]
 [ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="space_font"]
 
@@ -10,36 +12,77 @@ fallbacks = Array[Font]([ExtResource("space_font")])
 base_font = ExtResource("pixel_font")
 spacing_glyph = 0
 
-[node name="KuroniaNightPartyPreview" type="Control" node_paths=PackedStringArray("row", "empty_label")]
-custom_minimum_size = Vector2(200, 66)
+[node name="KuroniaNightPartyPreview" type="Control" node_paths=PackedStringArray("row", "more_rows", "inner_previews", "empty_label")]
+custom_minimum_size = Vector2(290, 150)
 layout_mode = 3
 anchors_preset = 0
-offset_right = 200.0
-offset_bottom = 66.0
+offset_right = 290.0
+offset_bottom = 150.0
 mouse_filter = 2
 script = ExtResource("1")
 picture_scene = ExtResource("2")
-row = NodePath("Row")
+row = NodePath("Left")
+per_row = 3
+more_rows = [NodePath("Right")]
+balance_rows = true
+row_widths = PackedFloat32Array(162, 179)
+overlap_share = 0.3
+rise = PackedFloat32Array(6, 16, 30)
+inner_previews = [NodePath("Player")]
 empty_label = NodePath("Empty")
 
-[node name="Row" type="GridContainer" parent="."]
+[node name="Left" type="HBoxContainer" parent="."]
 layout_mode = 0
-offset_left = 50.0
-offset_right = 150.0
-offset_bottom = 66.0
+offset_left = 141.0
+offset_top = 78.0
+offset_right = 141.0
+offset_bottom = 138.0
+grow_horizontal = 0
 mouse_filter = 2
-theme_override_constants/h_separation = 2
-theme_override_constants/v_separation = 2
-columns = 3
+theme_override_constants/separation = 0
+alignment = 2
+
+[node name="Player" type="Control" parent="." node_paths=PackedStringArray("picture", "trainer")]
+z_index = 5
+layout_mode = 0
+offset_left = 125.0
+offset_top = 86.0
+offset_right = 165.0
+offset_bottom = 146.0
+mouse_filter = 2
+script = ExtResource("player_script")
+picture = NodePath("Picture")
+trainer = NodePath("Trainer")
+
+[node name="Picture" type="TextureRect" parent="Player"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 4.0
+offset_top = 26.0
+offset_right = 36.0
+offset_bottom = 58.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Trainer" parent="Player" instance=ExtResource("trainer")]
+position = Vector2(20, 60)
+
+[node name="Right" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 149.0
+offset_top = 78.0
+offset_right = 149.0
+offset_bottom = 138.0
+mouse_filter = 2
+theme_override_constants/separation = 0
 
 [node name="Empty" type="Label" parent="."]
 visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+layout_mode = 0
+offset_top = 52.0
+offset_right = 290.0
+offset_bottom = 64.0
 theme_override_colors/font_color = Color(0.6, 0.68, 0.82, 1)
 theme_override_colors/font_outline_color = Color(0.02, 0.035, 0.11, 1)
 theme_override_constants/outline_size = 4

@@ -30,6 +30,21 @@ fill_to = Vector2(1, 0.5)
 
 [sub_resource type="StyleBoxEmpty" id="flat"]
 
+[sub_resource type="Gradient" id="line_fade_in"]
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="line_left"]
+gradient = SubResource("line_fade_in")
+width = 64
+height = 1
+
+[sub_resource type="GradientTexture2D" id="line_right"]
+gradient = SubResource("line_fade_in")
+width = 64
+height = 1
+fill_from = Vector2(1, 0)
+fill_to = Vector2(0, 0)
+
 [sub_resource type="Animation" id="anim_reset"]
 resource_name = "RESET"
 length = 0.001
@@ -55,7 +70,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(95, 188)]
+"values": [Vector2(45, 203)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -95,7 +110,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.35),
 "transitions": PackedFloat32Array(0.5, 1),
 "update": 0,
-"values": [Vector2(95, 196), Vector2(95, 188)]
+"values": [Vector2(45, 211), Vector2(45, 203)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -139,10 +154,10 @@ opaque = false
 
 [node name="Rows" type="VBoxContainer" parent="."]
 layout_mode = 0
-offset_left = 95.0
-offset_top = 188.0
-offset_right = 335.0
-offset_bottom = 272.0
+offset_left = 45.0
+offset_top = 203.0
+offset_right = 285.0
+offset_bottom = 287.0
 theme_override_constants/separation = 2
 
 [node name="Continue" parent="Rows" instance=ExtResource("row")]
@@ -168,31 +183,30 @@ text = "TITLE_MENU_OPTIONS"
 
 [node name="SavePanel" type="Control" parent="."]
 layout_mode = 0
-offset_left = 380.0
-offset_top = 184.0
+offset_left = 310.0
+offset_top = 166.0
 offset_right = 600.0
-offset_bottom = 290.0
+offset_bottom = 316.0
 mouse_filter = 2
 
 [node name="Shade" type="TextureRect" parent="SavePanel"]
 modulate = Color(0.01, 0.02, 0.08, 0.92)
 layout_mode = 0
 offset_left = -40.0
-offset_top = -22.0
-offset_right = 260.0
-offset_bottom = 128.0
+offset_top = 0.0
+offset_right = 330.0
+offset_bottom = 170.0
 mouse_filter = 2
 texture = SubResource("soft_round_texture")
 expand_mode = 1
 
-[node name="Previews" type="VBoxContainer" parent="SavePanel"]
+[node name="Previews" type="MarginContainer" parent="SavePanel"]
 layout_mode = 0
-offset_left = 10.0
+offset_left = 0.0
 offset_top = 0.0
-offset_right = 210.0
-offset_bottom = 112.0
+offset_right = 290.0
+offset_bottom = 150.0
 mouse_filter = 2
-theme_override_constants/separation = 0
 
 [node name="State" parent="SavePanel/Previews" instance=ExtResource("state_preview")]
 layout_mode = 2
@@ -217,13 +231,14 @@ autowrap_mode = 3
 
 [node name="Warning" type="ColorRect" parent="."]
 visible = false
+z_index = 20
 layout_mode = 0
 offset_right = 640.0
 offset_bottom = 360.0
-color = Color(0.01, 0.02, 0.06, 0.82)
+color = Color(0.012, 0.02, 0.06, 1)
 
 [node name="Shade" type="TextureRect" parent="Warning"]
-modulate = Color(0.01, 0.02, 0.08, 0.9)
+modulate = Color(0.12, 0.3, 0.75, 0.22)
 layout_mode = 0
 offset_left = 60.0
 offset_top = 40.0
@@ -285,9 +300,18 @@ theme_override_styles/pressed = SubResource("flat")
 theme_override_styles/focus = SubResource("flat")
 text = "TITLE_MENU_BEGIN"
 
-[node name="Selected" type="TextureRect" parent="Warning/Box/Buttons/Confirm"]
+[node name="Selected" type="Control" parent="Warning/Box/Buttons/Confirm"]
 visible = false
 show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Glow" type="TextureRect" parent="Warning/Box/Buttons/Confirm/Selected"]
 modulate = Color(0.25, 0.6, 1, 0.5)
 layout_mode = 1
 anchors_preset = 15
@@ -303,6 +327,67 @@ mouse_filter = 2
 texture = SubResource("soft_round_texture")
 expand_mode = 1
 
+[node name="LineLeftBorder" type="TextureRect" parent="Warning/Box/Buttons/Confirm/Selected"]
+modulate = Color(0.02, 0.035, 0.11, 0.9)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -45.0
+offset_top = -1.5
+offset_right = -9.0
+offset_bottom = 1.5
+mouse_filter = 2
+texture = SubResource("line_left")
+expand_mode = 1
+
+[node name="LineLeft" type="TextureRect" parent="Warning/Box/Buttons/Confirm/Selected"]
+modulate = Color(0.75, 0.9, 1.0, 1.0)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -44.0
+offset_top = -0.5
+offset_right = -10.0
+offset_bottom = 0.5
+mouse_filter = 2
+texture = SubResource("line_left")
+expand_mode = 1
+
+[node name="LineRightBorder" type="TextureRect" parent="Warning/Box/Buttons/Confirm/Selected"]
+modulate = Color(0.02, 0.035, 0.11, 0.9)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 9.0
+offset_top = -1.5
+offset_right = 45.0
+offset_bottom = 1.5
+grow_horizontal = 0
+mouse_filter = 2
+texture = SubResource("line_right")
+expand_mode = 1
+
+[node name="LineRight" type="TextureRect" parent="Warning/Box/Buttons/Confirm/Selected"]
+modulate = Color(0.75, 0.9, 1.0, 1.0)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 10.0
+offset_top = -0.5
+offset_right = 44.0
+offset_bottom = 0.5
+grow_horizontal = 0
+mouse_filter = 2
+texture = SubResource("line_right")
+expand_mode = 1
 [node name="Back" type="Button" parent="Warning/Box/Buttons"]
 layout_mode = 2
 size_flags_horizontal = 4
@@ -320,9 +405,18 @@ theme_override_styles/pressed = SubResource("flat")
 theme_override_styles/focus = SubResource("flat")
 text = "TITLE_MENU_BACK"
 
-[node name="Selected" type="TextureRect" parent="Warning/Box/Buttons/Back"]
+[node name="Selected" type="Control" parent="Warning/Box/Buttons/Back"]
 visible = false
 show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Glow" type="TextureRect" parent="Warning/Box/Buttons/Back/Selected"]
 modulate = Color(0.25, 0.6, 1, 0.5)
 layout_mode = 1
 anchors_preset = 15
@@ -338,6 +432,67 @@ mouse_filter = 2
 texture = SubResource("soft_round_texture")
 expand_mode = 1
 
+[node name="LineLeftBorder" type="TextureRect" parent="Warning/Box/Buttons/Back/Selected"]
+modulate = Color(0.02, 0.035, 0.11, 0.9)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -45.0
+offset_top = -1.5
+offset_right = -9.0
+offset_bottom = 1.5
+mouse_filter = 2
+texture = SubResource("line_left")
+expand_mode = 1
+
+[node name="LineLeft" type="TextureRect" parent="Warning/Box/Buttons/Back/Selected"]
+modulate = Color(0.75, 0.9, 1.0, 1.0)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -44.0
+offset_top = -0.5
+offset_right = -10.0
+offset_bottom = 0.5
+mouse_filter = 2
+texture = SubResource("line_left")
+expand_mode = 1
+
+[node name="LineRightBorder" type="TextureRect" parent="Warning/Box/Buttons/Back/Selected"]
+modulate = Color(0.02, 0.035, 0.11, 0.9)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 9.0
+offset_top = -1.5
+offset_right = 45.0
+offset_bottom = 1.5
+grow_horizontal = 0
+mouse_filter = 2
+texture = SubResource("line_right")
+expand_mode = 1
+
+[node name="LineRight" type="TextureRect" parent="Warning/Box/Buttons/Back/Selected"]
+modulate = Color(0.75, 0.9, 1.0, 1.0)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 10.0
+offset_top = -0.5
+offset_right = 44.0
+offset_bottom = 0.5
+grow_horizontal = 0
+mouse_filter = 2
+texture = SubResource("line_right")
+expand_mode = 1
 [node name="Animations" type="AnimationPlayer" parent="."]
 libraries = {
 &"": SubResource("lib")

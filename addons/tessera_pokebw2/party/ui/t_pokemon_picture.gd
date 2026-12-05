@@ -25,6 +25,14 @@ enum Kind { ICON, FRONT, BACK }
 @export var icon_frame_ticks: int = 12
 ## A click on the picture emits `pressed`.
 @export var clickable: bool = false
+## With a front or back sprite: the picture is as wide as the Pokémon over its whole animation plus
+## `fit_margin` (negative packs a row tighter), never narrower than the scene's minimum width, with
+## the Pokémon centered in it; and a taller Pokémon is drawn behind shorter ones (`z_index` from
+## `fit_front_z` down, one step each `fit_z_step` pixels of height), for a group standing together.
+@export var fit_width: bool = false
+@export var fit_margin: float = 0.0
+@export var fit_front_z: int = 0
+@export var fit_z_step: float = 0.0
 
 var species: String = ""
 var shiny: bool = false
@@ -34,6 +42,9 @@ var icon_frame: int = 0
 var _frames: Array[Texture2D] = []
 var _ticks: int = 0
 var _shown_key: String = ""
+var _base_min_width: float = -1.0
+## Pixels the Pokémon is drawn to the side of its place (a row packed tighter, `TPartySavePreview`).
+var shift_x: float = 0.0
 
 
 func _ready() -> void:
@@ -104,7 +115,36 @@ func _refresh(force: bool) -> void:
 		sprite.scale = Vector2.ONE * pixel_scale * sheet.display_scale / TSpeciesSheet.ANIMATED_SCALE
 		sprite.self_modulate = provider.tint(TSpeciesSheets.sprite_id(species), sheet.texture)
 		sprite.playing = animated
+		if fit_width:
+			_fit()
 	set_physics_process(show_icon and _frames.size() > 1)
+
+
+## The width `fit_width` gives the picture: the Pokémon's own width over its whole animation plus
+## `fit_margin`, never under the scene's minimum width.
+func natural_width() -> float:
+	var base: float = _base_min_width if _base_min_width >= 0.0 else custom_minimum_size.x
+	if sprite == null or sprite.sheet == null or not sprite.visible:
+		return base
+	return maxf(base, sprite.used_rect().size.x * absf(sprite.scale.x) + fit_margin)
+
+
+## Draws the Pokémon `x` pixels to the side of its place, keeping the picture's size.
+func set_shift(x: float) -> void:
+	shift_x = x
+	if fit_width and sprite != null and sprite.sheet != null:
+		_fit()
+
+
+func _fit() -> void:
+	if _base_min_width < 0.0:
+		_base_min_width = custom_minimum_size.x
+	var box: Rect2 = sprite.used_rect()
+	var width: float = box.size.x * absf(sprite.scale.x)
+	custom_minimum_size.x = maxf(_base_min_width, width + fit_margin)
+	sprite.position.x = -(box.position.x + box.size.x / 2.0) * sprite.scale.x + shift_x
+	if fit_z_step > 0.0:
+		z_index = fit_front_z - int(box.size.y * absf(sprite.scale.y) / fit_z_step)
 
 
 func _load_icon() -> void:

@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/party/ui/pokemon_picture.tscn" id="1"]
+
+[node name="KuroniaNightPartyFront" instance=ExtResource("1")]
+custom_minimum_size = Vector2(30, 60)
+offset_right = 30.0
+offset_bottom = 60.0
+kind = 1
+fit_width = true
+fit_margin = 0.0
+
+[node name="Icon" parent="." index="0"]
+visible = false
+
+[node name="Shadow" parent="Feet/Sprite" index="0"]
+visible = false

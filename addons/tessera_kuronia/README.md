@@ -39,12 +39,24 @@ Its menu (Continue, New Game, Options) is drawn over it, under the titles:
 `screens/title_night/kuronia_night_title_menu.tscn` (the runtime's `TTitleMenuScreen`, `opaque` off,
 no background) with one `kuronia_night_title_menu_row.tscn` per entry, in the Press Start lettering;
 the selected row has Press Start's thin side lines and a soft glow behind it. With a save, the save shows on the
-right under the titles (`SavePanel`): `kuronia_night_save_preview.tscn` (the player's standing sprite
-from the save, Nate's or Rosa's by the gender chosen, name, place, play time) and
-`kuronia_night_party_preview.tscn` (the party's icons, 3x2). They replace the template's previews only
-where the game registers them (`TSavePreviews`, ids `tessera.state` and `pokebw2.party`). The menu's
-lettering is Pokémon Diamond's (`pkmndp.ttf`), which has no space: Power Clear is its fallback. Its `Warning` (before a
-new game over a save) darkens the screen. `title_leave` only fades Press Start out and
+right under the titles (`SavePanel`), all at 1:1 (640x360):
+
+- `kuronia_night_save_preview.tscn`: the name and place at the top and, at the bottom over the grass,
+  a row of play time, money (`kuronia_night_bag_preview.tscn`, `TBagSavePreview`) and Pokédex seen
+  (`kuronia_night_pokedex_preview.tscn`, `TBw2PokedexSavePreview`; hidden until the Pokédex records
+  them, M2-21). The two are inside it (`inner_previews`), so the row centres itself.
+- `kuronia_night_party_preview.tscn`: the player's front sprite (Nate or Rosa by the save's sheet,
+  `TBw2PlayerSavePreview`) in the middle, in front, and the party behind, half on each side in
+  order (`balance_rows`), each a front sprite (`kuronia_night_party_front.tscn`). They rise away
+  from the player in a U (`rise`), the nearest stand in front, each overlaps its neighbour by
+  `overlap_share` of the narrower one, and a side wider than `row_widths` (to the menu on the left,
+  to the screen's edge on the right) packs its outer Pokémon towards the player.
+
+They replace the template's previews only where the game registers them (`TSavePreviews`, ids
+`tessera.state` and `pokebw2.party`; the money and the Pokédex are not registered on their own). The
+menu's lettering is Pokémon Diamond's (`pkmndp.ttf`), which has no space: Power Clear is its
+fallback. Its `Warning` (before a
+new game over a save) covers the screen in night blue. `title_leave` only fades Press Start out and
 `title_return` brings it back when the menu is cancelled. It opens only where
 `tessera/screens/title_menu` points to it.
 

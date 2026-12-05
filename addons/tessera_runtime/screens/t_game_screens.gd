@@ -9,6 +9,10 @@ extends RefCounted
 const SETTING_PREFIX: String = "tessera/screens/"
 const LAYER: int = 60
 const LAYER_NAME: StringName = &"TesseraScreens"
+## Each screen of the stack is drawn this much higher (`z_index`) than the one under it, so it covers
+## all of that one, also the parts raised inside it (a group of sprites standing in front of one
+## another). A screen's own `z_index` values stay under it.
+const SCREEN_Z_STEP: int = 100
 
 
 class Events:
@@ -173,6 +177,7 @@ static func push(tree: SceneTree, screen: TGameScreen, id: StringName = &"", scr
 	screen.screen_id = id
 	screen.args = screen_args
 	_stack.append(screen)
+	screen.z_index = SCREEN_Z_STEP * (_stack.size() - 1)
 	_host.viewport.add_child(screen)
 	screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_layer.visible = true

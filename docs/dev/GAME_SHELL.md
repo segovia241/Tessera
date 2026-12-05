@@ -49,7 +49,10 @@ exported properties of that part.
   both; `open(tree, id, args) -> TGameScreen`, `push(tree, screen, id, args)`, `close(screen,
   result)`, `close_all()`, `top()`, `stack()`, `is_open(id)`, `any_open()`, `host()`,
   `events()` (`screen_opened`, `screen_closed`). Local players are locked while any screen is open.
-  The stack lives on a `CanvasLayer` named `TesseraScreens` (layer 60) under the root.
+  The stack lives on a `CanvasLayer` named `TesseraScreens` (layer 60) under the root. Each screen
+  is drawn `SCREEN_Z_STEP` (100) higher than the one under it, so a screen that is not opaque (the
+  loading screen fading in over the title menu) covers also what is raised inside the screens
+  below (`z_index`); a screen's own `z_index` values stay under 100.
 
 - `TCursorScreen` (`screens/t_cursor_screen.gd`, extends `TGameScreen`): the base for a screen
   that is a list of rows with a cursor: pad selection with hold-to-repeat, selection by pointer,
