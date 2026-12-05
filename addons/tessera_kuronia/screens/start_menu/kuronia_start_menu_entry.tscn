@@ -1,25 +1,18 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene format=3 uid="uid://lhpsm7qw8v00"]
 
-[ext_resource type="Script" path="res://addons/tessera_runtime/screens/start_menu/t_start_menu_entry_row.gd" id="1"]
-[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/pbs/pkmndp.ttf" id="pixel_font"]
-[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="space_font"]
-[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/pbs/pkmnems.ttf" id="menu_font"]
-[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/start_menu/menu_row.png" id="row"]
-[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/start_menu/menu_row_selected.png" id="row_selected"]
+[ext_resource type="Script" uid="uid://c6045y7ebjosk" path="res://addons/tessera_runtime/screens/start_menu/t_start_menu_entry_row.gd" id="1"]
+[ext_resource type="FontFile" uid="uid://q6hx7mo44w8y" path="res://addons/tessera_pokebw2/fonts/pbs/pkmnems.ttf" id="menu_font"]
+[ext_resource type="Texture2D" uid="uid://c7vfgecf4kkmg" path="res://addons/tessera_kuronia/art/start_menu/menu_row.png" id="row"]
+[ext_resource type="Texture2D" uid="uid://di5sxgi75eenq" path="res://addons/tessera_kuronia/art/start_menu/menu_row_selected.png" id="row_selected"]
+[ext_resource type="FontFile" uid="uid://bfvv583q0no6t" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="space_font"]
 
 [sub_resource type="FontVariation" id="name_font"]
 fallbacks = Array[Font]([ExtResource("space_font")])
 base_font = ExtResource("menu_font")
-spacing_glyph = 0
-
-[sub_resource type="FontVariation" id="text_font"]
-fallbacks = Array[Font]([ExtResource("space_font")])
-base_font = ExtResource("pixel_font")
-spacing_glyph = 0
 
 [sub_resource type="StyleBoxEmpty" id="flat"]
 
-[node name="KuroniaStartMenuEntry" type="Control" node_paths=PackedStringArray("button", "title_label", "icon_rect", "selected_frame", "blink_frame")]
+[node name="KuroniaStartMenuEntry" type="Control" unique_id=249995404 node_paths=PackedStringArray("button", "title_label", "icon_rect", "selected_frame", "blink_frame")]
 custom_minimum_size = Vector2(170, 34)
 layout_mode = 3
 anchors_preset = 0
@@ -32,7 +25,7 @@ icon_rect = NodePath("Icon")
 selected_frame = NodePath("Selected")
 blink_frame = NodePath("Blink")
 
-[node name="Back" type="TextureRect" parent="."]
+[node name="Back" type="TextureRect" parent="." unique_id=958068569]
 texture_filter = 1
 layout_mode = 0
 offset_right = 170.0
@@ -40,7 +33,7 @@ offset_bottom = 34.0
 mouse_filter = 2
 texture = ExtResource("row")
 
-[node name="Selected" type="TextureRect" parent="."]
+[node name="Selected" type="TextureRect" parent="." unique_id=274881080]
 visible = false
 texture_filter = 1
 layout_mode = 0
@@ -49,7 +42,7 @@ offset_bottom = 34.0
 mouse_filter = 2
 texture = ExtResource("row_selected")
 
-[node name="Blink" type="TextureRect" parent="."]
+[node name="Blink" type="TextureRect" parent="." unique_id=581224032]
 visible = false
 modulate = Color(1.6, 1.6, 1.6, 1)
 texture_filter = 1
@@ -59,7 +52,7 @@ offset_bottom = 34.0
 mouse_filter = 2
 texture = ExtResource("row_selected")
 
-[node name="Icon" type="TextureRect" parent="."]
+[node name="Icon" type="TextureRect" parent="." unique_id=1952775637]
 visible = false
 texture_filter = 1
 layout_mode = 0
@@ -70,26 +63,27 @@ offset_bottom = 33.0
 mouse_filter = 2
 stretch_mode = 3
 
-[node name="Title" type="Label" parent="."]
+[node name="Title" type="Label" parent="." unique_id=161294993]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 52.0
+offset_left = 37.0
 offset_top = 5.0
+offset_right = -15.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
 theme_override_colors/font_outline_color = Color(0.02, 0.035, 0.11, 1)
 theme_override_constants/outline_size = 4
 theme_override_fonts/font = SubResource("name_font")
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 16
 text = "PARTY_MENU_TITLE"
 vertical_alignment = 1
-uppercase = true
 text_overrun_behavior = 3
+uppercase = true
 
-[node name="Button" type="Button" parent="."]
+[node name="Button" type="Button" parent="." unique_id=978920818]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -98,7 +92,7 @@ grow_horizontal = 2
 grow_vertical = 2
 focus_mode = 0
 theme_override_styles/normal = SubResource("flat")
-theme_override_styles/hover = SubResource("flat")
 theme_override_styles/pressed = SubResource("flat")
+theme_override_styles/hover = SubResource("flat")
 theme_override_styles/focus = SubResource("flat")
 flat = true

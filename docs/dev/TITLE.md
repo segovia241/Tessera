@@ -127,7 +127,7 @@ save, `TSave.continue_game(tree, 0)`), New Game (20; asks first when a save exis
 `TTitleMenuScreen` (on `TCursorScreen`) adds one `row_scene` per entry under `rows`
 (`continue_row_scene` for Continue when set) and places `TSavePreviews.build(slot_info)` inside
 the Continue row (`previews` of the row) or in the screen's `previews`. Exports: `rows`,
-`row_scene`, `continue_row_scene`, `previews`, `preview_panel`, `message_label`, `warning`,
+`row_scene`, `continue_row_scene`, `previews`, `preview_panel`, `preview_scenes` (the menu's own scene for a registered preview id, so a game's menu shows the save its own way; an id that is not registered is not shown), `message_label`, `warning`,
 `warning_confirm_button`, `warning_back_button`, `warning_confirm_frame`, `warning_back_frame`.
 `TTitleMenuRow`: `title_label`, `selected_frame`, `idle_frame`, `new_mark`, `previews`.
 

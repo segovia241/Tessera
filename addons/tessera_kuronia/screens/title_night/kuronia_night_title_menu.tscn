@@ -144,6 +144,10 @@ rows = NodePath("Rows")
 row_scene = ExtResource("row")
 previews = NodePath("SavePanel/Previews")
 preview_panel = NodePath("SavePanel")
+preview_scenes = Dictionary[StringName, PackedScene]({
+&"pokebw2.party": ExtResource("party_preview"),
+&"tessera.state": ExtResource("state_preview")
+})
 message_label = NodePath("Message")
 warning = NodePath("Warning")
 warning_confirm_button = NodePath("Warning/Box/Buttons/Confirm")

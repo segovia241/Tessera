@@ -264,6 +264,7 @@ func _test_with_save(plain: bool) -> void:
 		check(Rect2(0, 0, 640, 360).encloses(preview.get_global_rect()), "%s: inside the screen (%s)" % [tag, preview.get_global_rect()])
 	for row: TTitleMenuRow in screen.menu_rows:
 		check(Rect2(0, 0, 640, 360).encloses(row.get_global_rect()), "%s: the row %s is inside the screen (%s)" % [tag, row.entry.id, row.get_global_rect()])
+	_check_preview_scenes(screen, tag)
 	_press(screen, TPad.DPAD_DOWN)
 	check_eq(screen.selected_item(), screen.row_of(TTitleMenu.NEW_GAME), "%s: down goes to New Game" % tag)
 	TSave.state().set_var(&"test_marker", 7)
@@ -424,3 +425,18 @@ func _test_module() -> void:
 	TGameScreens.close_all()
 	TSave.delete_slot(0)
 	await _frames(2)
+
+
+## A menu's `preview_scenes` replaces the registered scene of an id, and adds no id of its own.
+func _check_preview_scenes(screen: TTitleMenuScreen, tag: String) -> void:
+	var registered: String = TSavePreviews.scene_path(TStateSavePreview.PREVIEW_ID)
+	var other: String = PLAIN_PREVIEW if registered != PLAIN_PREVIEW else MODULE_PREVIEW
+	screen.preview_scenes = {TStateSavePreview.PREVIEW_ID: load(other) as PackedScene, &"test.not_registered": load(other) as PackedScene}
+	screen.rebuild()
+	check_eq(screen.preview_nodes.size(), TSavePreviews.ids().size(), "%s: the menu's own preview scenes add no preview" % tag)
+	var first: Node = screen.preview_nodes[0] if not screen.preview_nodes.is_empty() else null
+	check(first != null and first.scene_file_path == other, "%s: the menu's own scene shows the game state (%s)" % [tag, first.scene_file_path if first != null else "none"])
+	screen.preview_scenes = {}
+	screen.rebuild()
+	first = screen.preview_nodes[0] if not screen.preview_nodes.is_empty() else null
+	check(first != null and first.scene_file_path == registered, "%s: without it the registered scene again" % tag)

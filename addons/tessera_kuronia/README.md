@@ -18,22 +18,27 @@ alone by deleting it.
 - This folder has no `tessera_boot.gd`: it registers nothing in a game on its own, so a game without
   the setting below does not see it. In the Tessera app it adds one project template,
   **Pokémon Kuronia** (`app/module.gd`, found by `TModuleRegistry` in addons; not copied into the
-  game): the Pokémon B2W2 template with this folder, Kuronia's title ejected to the project's
-  `screens/title/` and Kuronia's translations set. Projects made from it show Kuronia's title.
+  game): the Pokémon B2W2 template with this folder, Kuronia's screens (`SCREENS`: the night title
+  and its menu, ejected to the project's `screens/title/`, and the pause menu, to `screens/start_menu/`)
+  and Kuronia's translations set. Try a project made from it with TesseraTestKit
+  `kuronia/template_check.gd` (made with `tests/app/make_project.gd ... kuronia`).
 
 ## Screens
 
 | Screen id | Scene | State |
 |---|---|---|
-| `title` | `screens/title/kuronia_title_screen.tscn` | The forest clearing with the data key, made from the owner's pictures in `art/title/` (the owner's reference was `Kuronia Resources/Amber Data Key in Woodland.png`). Layout: the "Pokémon" and KURONIA titles at the top (`LogoGroup`, drawn at 0.56), the data key lying on the ground, Press Start at the bottom. Entrance `title_enter` (2.6 s): from black, then the titles, then Press Start; `title` loops Press Start between full and 82 %; a press fades to white and opens `title_menu`. |
+| `title` | `screens/title_night/kuronia_night_title_screen.tscn` | The night title (below); the template's. |
+| `title_menu` | `screens/title_night/kuronia_night_title_menu.tscn` | Its menu with the save's previews (below). |
+| `start_menu` | `screens/start_menu/kuronia_start_menu.tscn` | The pause menu (below). |
+| (first title, unused) | `screens/title/kuronia_title_screen.tscn` | The forest clearing with the data key, made from the owner's pictures in `art/title/` (the owner's reference was `Kuronia Resources/Amber Data Key in Woodland.png`). Layout: the "Pokémon" and KURONIA titles at the top (`LogoGroup`, drawn at 0.56), the data key lying on the ground, Press Start at the bottom. Entrance `title_enter` (2.6 s): from black, then the titles, then Press Start; `title` loops Press Start between full and 82 %; a press fades to white and opens `title_menu`. |
 
-### Night title (v2, not wired yet)
+### Night title (v2, the template's title)
 
 `screens/title_night/kuronia_night_title_screen.tscn` is the second title, made from the owner's
 reference `Kuronia Resources/titlescreen-v2/objetivo.png`: the moonlit valley with the river and the
 city, the glowing tree on the left, the grass and broad leaves at the bottom, the titles in the empty
-sky on the right. It keeps the first title's `PressStart`, animations and script; its own title is below. No
-game uses it until its `tessera/screens/title` points to it.
+sky on the right. It keeps the first title's `PressStart`, animations and script; its own title is below. The Kuronia template points
+`tessera/screens/title` to it.
 
 Its menu (Continue, New Game, Options) is drawn over it, under the titles:
 `screens/title_night/kuronia_night_title_menu.tscn` (the runtime's `TTitleMenuScreen`, `opaque` off,
@@ -52,8 +57,8 @@ right under the titles (`SavePanel`), all at 1:1 (640x360):
   `overlap_share` of the narrower one, and a side wider than `row_widths` (to the menu on the left,
   to the screen's edge on the right) packs its outer Pokémon towards the player.
 
-They replace the template's previews only where the game registers them (`TSavePreviews`, ids
-`tessera.state` and `pokebw2.party`; the money and the Pokédex are not registered on their own). The
+The menu shows them instead of the template's through its `preview_scenes` (ids `tessera.state` and
+`pokebw2.party`; the money and the Pokédex are inside the first one, not previews of their own). The
 menu's lettering is Pokémon Diamond's (`pkmndp.ttf`), which has no space: Power Clear is its
 fallback. Its `Warning` (before a
 new game over a save) covers the screen in night blue. `title_leave` only fades Press Start out and
@@ -170,7 +175,7 @@ To try it in the test game without changing its settings (copy this folder into
   few seconds, of the fade out after a press and of the menu opened next.
 - `TesseraTestKit/kuronia/play.gd`: opens the title for the owner to try by hand.
 
-### Pause menu (not wired yet)
+### Pause menu (the template's start menu)
 
 `screens/start_menu/kuronia_start_menu.tscn` (the runtime's `TStartMenuScreen`): the entries in a
 column on the left: Pokédex, DexNav, Bag, Town Map, Trainer Card, Save and Options. Pokédex, DexNav,
@@ -222,7 +227,7 @@ General features added to Tessera while making Kuronia (they stay after removing
   `tests/ui/test_title.gd`, `tests/ui/test_game_screens.gd`.
 - In-game menu (2026-12-04): `TStartMenuScreen.entry_ids`, `own_entries` (`TStartMenuItem`),
   `shortcuts`, `entry_icons`, `entry_selected_icons`; `TBw2GenderIcons`, `TBw2GenderTint`;
-  `tools/pokebw2/import_field_menu_icons.py`; `TPartyPanel`; `TPartyPlate.level_with_status` and `hp_fill_width` 0. Tests:
+  `tools/pokebw2/import_field_menu_icons.py`; `TPartyPanel`; `TPartyPlate.level_with_status` and `hp_fill_width` 0; `TTitleMenuScreen.preview_scenes`; the play button checks the import (`TProjectRunner`). Tests:
   `tests/ui/test_start_menu.gd`, `tests/pokebw2/party/test_party_screens.gd`.
 
 ## Removing Kuronia

@@ -30,11 +30,14 @@ static func scene_path(id: StringName) -> String:
 	return _scenes.get(id, "")
 
 
-## Instances every preview and shows `slot_info` on it.
-static func build(slot_info: Dictionary) -> Array[Node]:
+## Instances every preview and shows `slot_info` on it. `overrides` gives a registered id another
+## scene (a screen's own look for it); an id that is not registered is not shown.
+static func build(slot_info: Dictionary, overrides: Dictionary[StringName, PackedScene] = {}) -> Array[Node]:
 	var nodes: Array[Node] = []
 	for id: StringName in ids():
-		var packed: PackedScene = load(_scenes[id]) as PackedScene if ResourceLoader.exists(_scenes[id]) else null
+		var packed: PackedScene = overrides.get(id, null) as PackedScene
+		if packed == null:
+			packed = load(_scenes[id]) as PackedScene if ResourceLoader.exists(_scenes[id]) else null
 		var node: Node = packed.instantiate() if packed != null else null
 		if node == null:
 			continue

@@ -14,6 +14,9 @@ extends TCursorScreen
 @export var previews: Container
 ## Hidden when there is no save to preview (the panel around `previews`).
 @export var preview_panel: CanvasItem
+## This menu's own scene for a registered preview id (`TSavePreviews`), instead of the registered one:
+## a game's title menu with its own look for the save. An id not registered is not shown.
+@export var preview_scenes: Dictionary[StringName, PackedScene] = {}
 ## Shows why Continue or New Game could not start.
 @export var message_label: Label
 ## Shown to confirm a new game while a save exists.
@@ -73,7 +76,7 @@ func rebuild(select_index: int = 0) -> void:
 			list.append(row)
 	var info: Dictionary = TSave.slot_info(TTitleMenu.SLOT) if TTitleMenu.has_save() else {}
 	if holder != null and not info.is_empty():
-		for node: Node in TSavePreviews.build(info):
+		for node: Node in TSavePreviews.build(info, preview_scenes):
 			holder.add_child(node)
 			preview_nodes.append(node)
 	if preview_panel != null:

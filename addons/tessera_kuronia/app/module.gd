@@ -1,14 +1,20 @@
 extends TAppModule
 ## Kuronia's project template in Tessera's new project dialog: the Pokémon B2W2 template with this
-## folder copied in, Kuronia's title as the game's title (ejected to the project's
-## `screens/title/` like the module's screens) and Kuronia's texts loaded. It lives in this folder,
+## folder copied in, Kuronia's screens as the game's (`SCREENS`: the night title, its menu with the
+## save's previews, the pause menu; ejected to the project's `screens/` like the module's screens) and
+## Kuronia's texts loaded. It lives in this folder,
 ## so deleting `addons/tessera_kuronia/` takes it out of Tessera too. The project does not get this
 ## file: it is an app script and the game has no app.
 
 const TEMPLATE_ID: StringName = &"kuronia"
 const POKEMON_MODULE: String = "res://app/modules/pokebw2/module.gd"
 const FOLDER: String = "res://addons/tessera_kuronia"
-const TITLE_SCREEN: String = "res://addons/tessera_kuronia/screens/title/kuronia_title_screen.tscn"
+## Screen id -> Kuronia's scene for it.
+const SCREENS: Dictionary[String, String] = {
+	"title": "res://addons/tessera_kuronia/screens/title_night/kuronia_night_title_screen.tscn",
+	"title_menu": "res://addons/tessera_kuronia/screens/title_night/kuronia_night_title_menu.tscn",
+	"start_menu": "res://addons/tessera_kuronia/screens/start_menu/kuronia_start_menu.tscn",
+}
 const TRANSLATIONS: PackedStringArray = [
 	"res://addons/tessera_kuronia/i18n/kuronia.en.translation",
 	"res://addons/tessera_kuronia/i18n/kuronia.es.translation",
@@ -47,7 +53,8 @@ func project_templates() -> Array[Dictionary]:
 	overlays.append([FOLDER, "addons/tessera_kuronia"])
 	template["overlays"] = overlays
 	var screens: Dictionary = (template.get("screens", {}) as Dictionary).duplicate()
-	screens["title"] = TITLE_SCREEN
+	for screen_id: String in SCREENS:
+		screens[screen_id] = SCREENS[screen_id]
 	template["screens"] = screens
 	var settings: Dictionary = (template.get("settings", {}) as Dictionary).duplicate(true)
 	var i18n: Dictionary = settings.get("internationalization", {}) as Dictionary

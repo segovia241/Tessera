@@ -1,6 +1,6 @@
-[gd_resource type="Theme" format=3]
+[gd_resource type="Theme" format=3 uid="uid://cd1gb88lvi0ve"]
 
-[ext_resource type="FontFile" path="res://addons/tessera_ui/fonts/AdwaitaSans-Regular.ttf" id="1_lnaxp"]
+[ext_resource type="FontFile" uid="uid://b2egaynbe5r0a" path="res://addons/tessera_ui/fonts/AdwaitaSans-Regular.ttf" id="1_lnaxp"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lnaxp"]
 content_margin_left = 16.0
