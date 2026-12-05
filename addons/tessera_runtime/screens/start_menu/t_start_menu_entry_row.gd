@@ -16,22 +16,39 @@ signal chosen(row: TStartMenuEntryRow)
 @export var blink_seconds: float = 0.06
 
 var entry: TStartMenu.Entry = null
+var is_selected: bool = false
+var _icon: Texture2D = null
+var _icon_selected: Texture2D = null
 
 
 func setup(value: TStartMenu.Entry) -> void:
 	entry = value
 	if title_label != null:
 		title_label.text = value.title_key
-	if icon_rect != null:
-		icon_rect.texture = load(value.icon) as Texture2D if not value.icon.is_empty() and ResourceLoader.exists(value.icon) else null
-		icon_rect.visible = icon_rect.texture != null
+	show_icons(load(value.icon) as Texture2D if not value.icon.is_empty() and ResourceLoader.exists(value.icon) else null)
 	if button != null and not button.pressed.is_connected(_on_pressed):
 		button.pressed.connect(_on_pressed)
 
 
+## Shows `icon`, and `icon_selected` instead while the row is selected (null: `icon` then too).
+func show_icons(icon: Texture2D, icon_selected: Texture2D = null) -> void:
+	_icon = icon
+	_icon_selected = icon_selected
+	_show_icon()
+
+
 func set_selected(on: bool) -> void:
+	is_selected = on
 	if selected_frame != null:
 		selected_frame.visible = on
+	_show_icon()
+
+
+func _show_icon() -> void:
+	if icon_rect == null:
+		return
+	icon_rect.texture = _icon_selected if is_selected and _icon_selected != null else _icon
+	icon_rect.visible = icon_rect.texture != null
 
 
 ## Blinks `blink_frame`; returns at once when there is none.

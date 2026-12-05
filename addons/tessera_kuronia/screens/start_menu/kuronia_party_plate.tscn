@@ -5,6 +5,10 @@
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/party/item.png" id="item"]
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/party/mail.png" id="mail"]
 [ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/party/ui/pokemon_picture.tscn" id="picture"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/start_menu/party_plate.png" id="plate"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/start_menu/party_plate_fainted.png" id="plate_fainted"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/start_menu/hp_frame.png" id="hp_frame"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/party/t_party_plate_skin.gd" id="skin_script"]
 [ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/pbs/pkmndp.ttf" id="pixel_font"]
 [ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="space_font"]
 
@@ -18,7 +22,16 @@ fallbacks = Array[Font]([ExtResource("space_font")])
 base_font = ExtResource("pixel_font")
 spacing_glyph = 0
 
-[node name="KuroniaPartyPlate" type="Control" node_paths=PackedStringArray("content", "picture", "name_label", "gender_label", "level_label", "hp_label", "hp_bar", "hp_fill_top", "hp_fill_bottom", "item_mark", "status_icon")]
+[sub_resource type="Resource" id="skin"]
+script = ExtResource("skin_script")
+normal = ExtResource("plate")
+selected = ExtResource("plate")
+fainted = ExtResource("plate_fainted")
+fainted_selected = ExtResource("plate_fainted")
+marked = ExtResource("plate")
+marked_selected = ExtResource("plate")
+
+[node name="KuroniaPartyPlate" type="Control" node_paths=PackedStringArray("background", "content", "picture", "name_label", "gender_label", "level_label", "hp_label", "hp_bar", "hp_fill_top", "hp_fill_bottom", "item_mark", "status_icon")]
 custom_minimum_size = Vector2(208, 44)
 layout_mode = 3
 anchors_preset = 0
@@ -26,15 +39,17 @@ offset_right = 208.0
 offset_bottom = 44.0
 mouse_filter = 2
 script = ExtResource("1")
+skin = SubResource("skin")
+background = NodePath("Back")
 content = NodePath("Content")
 picture = NodePath("Content/Picture")
 name_label = NodePath("Content/NameRow/Name")
 gender_label = NodePath("Content/NameRow/Gender")
 level_label = NodePath("Content/Level")
 hp_label = NodePath("Content/HpRow/Hp")
-hp_bar = NodePath("Content/HpRow/HpBar")
-hp_fill_top = NodePath("Content/HpRow/HpBar/FillTop")
-hp_fill_bottom = NodePath("Content/HpRow/HpBar/FillBottom")
+hp_bar = NodePath("Content/HpRow/HpBar/Track")
+hp_fill_top = NodePath("Content/HpRow/HpBar/Track/FillTop")
+hp_fill_bottom = NodePath("Content/HpRow/HpBar/Track/FillBottom")
 item_mark = NodePath("Content/Item")
 status_icon = NodePath("Content/Status")
 status_icons = ExtResource("status")
@@ -42,25 +57,16 @@ item_texture = ExtResource("item")
 mail_texture = ExtResource("mail")
 hp_fill_width = 0.0
 level_with_status = true
-picture_position = Vector2(8, 6)
-picture_selected_position = Vector2(8, 6)
+picture_position = Vector2(10, 6)
+picture_selected_position = Vector2(10, 6)
 
-[node name="Back" type="ColorRect" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0.102, 0.137, 0.165, 0.94)
-
-[node name="Stripe" type="ColorRect" parent="."]
+[node name="Back" type="TextureRect" parent="."]
+texture_filter = 1
 layout_mode = 0
-offset_right = 3.0
+offset_right = 208.0
 offset_bottom = 44.0
 mouse_filter = 2
-color = Color(0.133, 0.655, 0.992, 1)
+texture = ExtResource("plate")
 
 [node name="Content" type="Control" parent="."]
 layout_mode = 1
@@ -73,17 +79,17 @@ mouse_filter = 2
 
 [node name="Picture" parent="Content" instance=ExtResource("picture")]
 layout_mode = 0
-offset_left = 8.0
+offset_left = 10.0
 offset_top = 6.0
-offset_right = 40.0
+offset_right = 42.0
 offset_bottom = 38.0
 
 [node name="NameRow" type="HBoxContainer" parent="Content"]
 layout_mode = 0
-offset_left = 48.0
-offset_top = 4.0
+offset_left = 56.0
+offset_top = 5.0
 offset_right = 150.0
-offset_bottom = 16.0
+offset_bottom = 17.0
 mouse_filter = 2
 theme_override_constants/separation = 4
 
@@ -111,19 +117,19 @@ vertical_alignment = 1
 visible = false
 texture_filter = 1
 layout_mode = 0
-offset_left = 47.0
-offset_top = 19.0
-offset_right = 85.0
-offset_bottom = 29.0
+offset_left = 55.0
+offset_top = 18.0
+offset_right = 93.0
+offset_bottom = 28.0
 mouse_filter = 2
 stretch_mode = 2
 
 [node name="Level" type="Label" parent="Content"]
 layout_mode = 0
-offset_left = 152
-offset_top = 4
-offset_right = 202
-offset_bottom = 16
+offset_left = 148
+offset_top = 5
+offset_right = 198
+offset_bottom = 17
 theme_override_colors/font_color = Color(0.706, 0.741, 0.788, 1)
 theme_override_colors/font_outline_color = Color(0.02, 0.035, 0.11, 1)
 theme_override_constants/outline_size = 4
@@ -137,9 +143,9 @@ vertical_alignment = 1
 visible = false
 texture_filter = 1
 layout_mode = 0
-offset_left = 30.0
+offset_left = 34.0
 offset_top = 30.0
-offset_right = 38.0
+offset_right = 42.0
 offset_bottom = 38.0
 mouse_filter = 2
 texture = ExtResource("item")
@@ -147,35 +153,60 @@ stretch_mode = 2
 
 [node name="HpRow" type="HBoxContainer" parent="Content"]
 layout_mode = 0
-offset_left = 48.0
-offset_top = 26.0
-offset_right = 202.0
-offset_bottom = 38.0
+offset_left = 56.0
+offset_top = 25.0
+offset_right = 193.0
+offset_bottom = 37.0
 mouse_filter = 2
 theme_override_constants/separation = 6
 
-[node name="HpBar" type="ColorRect" parent="Content/HpRow"]
-custom_minimum_size = Vector2(0, 6)
+[node name="HpBar" type="Control" parent="Content/HpRow"]
+custom_minimum_size = Vector2(0, 8)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 mouse_filter = 2
-color = Color(0.043, 0.063, 0.078, 1)
 
-[node name="FillTop" type="ColorRect" parent="Content/HpRow/HpBar"]
+[node name="Frame" type="NinePatchRect" parent="Content/HpRow/HpBar"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("hp_frame")
+patch_margin_left = 14
+patch_margin_right = 2
+
+[node name="Track" type="Control" parent="Content/HpRow/HpBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 13.0
+offset_top = 1.0
+offset_right = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="FillTop" type="ColorRect" parent="Content/HpRow/HpBar/Track"]
 layout_mode = 0
 offset_left = 1.0
 offset_top = 1.0
-offset_right = 91.0
+offset_right = 61.0
 offset_bottom = 3.0
 mouse_filter = 2
 color = Color(0.384, 1, 0.384, 1)
 
-[node name="FillBottom" type="ColorRect" parent="Content/HpRow/HpBar"]
+[node name="FillBottom" type="ColorRect" parent="Content/HpRow/HpBar/Track"]
 layout_mode = 0
 offset_left = 1.0
 offset_top = 3.0
-offset_right = 91.0
+offset_right = 61.0
 offset_bottom = 5.0
 mouse_filter = 2
 color = Color(0.094, 0.773, 0.125, 1)

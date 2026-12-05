@@ -533,6 +533,18 @@ func _test_save_preview() -> void:
 	TSave.state().set_var(TBw2PlayerLook.GENDER_VAR, 0)
 	tint.apply()
 	check(backdrop.modulate == tint.boy_color, "tint: a boy's colour")
+	var girl_bag: ImageTexture = ImageTexture.create_from_image(Image.create(4, 4, false, Image.FORMAT_RGBA8))
+	var icon_menu: TStartMenuScreen = TStartMenuScreen.new()
+	var icons: TBw2GenderIcons = TBw2GenderIcons.new()
+	icons.menu = icon_menu
+	icons.girl_icons = {&"bag": girl_bag} as Dictionary[StringName, Texture2D]
+	icons.apply()
+	check(not icon_menu.entry_icons.has(&"bag"), "icons: a boy keeps the menu's icons")
+	TSave.state().set_var(TBw2PlayerLook.GENDER_VAR, 1)
+	icons.apply()
+	check(icon_menu.entry_icons.get(&"bag") == girl_bag, "icons: a girl gets her own (her Bag)")
+	icons.free()
+	icon_menu.free()
 	TSave.state().set_var(TBw2PlayerLook.GENDER_VAR, kept_gender)
 	backdrop.queue_free()
 	check_eq([TPokemon.hp_band_of(60, 100), TPokemon.hp_band_of(50, 100), TPokemon.hp_band_of(21, 100), TPokemon.hp_band_of(20, 100), TPokemon.hp_band_of(0, 100)], ["green", "yellow", "yellow", "red", ""], "pokemon: the HP bands of B2W2's gauges, decided by the Pokémon")

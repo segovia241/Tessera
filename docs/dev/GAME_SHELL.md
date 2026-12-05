@@ -81,7 +81,12 @@ visible. A game's own menu scene can list only some entries in its own order (`e
 rows only it has (`own_entries`, `TStartMenuItem`: id, title, screen) and choose an entry with a
 game action instead of a row (`shortcuts`, action to entry id, written in `shortcut_label` with the
 action's button; signs the font lacks, such as the − button, are written plainly). Left empty, it
-lists every registered entry. Test: `tests/ui/test_start_menu.gd`.
+lists every registered entry. `entry_icons` and `entry_selected_icons` (by entry id) put a scene's
+own icons on the rows, the second while the row is selected (`TStartMenuEntryRow.show_icons`); the
+Pokémon module's `TBw2GenderIcons` swaps in a girl's icons by the save's `player_gender`. Black 2's
+field menu icons are imported by `tools/pokebw2/import_field_menu_icons.py` into
+`addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/` (`<name>.png` at rest, `<name>_selected.png`).
+Test: `tests/ui/test_start_menu.gd`.
 
 ## Boot
 

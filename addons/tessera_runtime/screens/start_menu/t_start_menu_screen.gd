@@ -27,6 +27,10 @@ const PLAIN_SIGNS: Dictionary[String, String] = {"−": "-"}
 @export var own_entries: Array[TStartMenuItem] = []
 ## Game actions that choose an entry while the menu is open, without a row: action to entry id.
 @export var shortcuts: Dictionary[StringName, StringName] = {}
+## Icons of the entries by id, shown on their rows instead of the entry's own (`TStartMenu.Entry.icon`).
+@export var entry_icons: Dictionary[StringName, Texture2D] = {}
+## Icons of the entries by id while their row is selected.
+@export var entry_selected_icons: Dictionary[StringName, Texture2D] = {}
 ## Shows each shortcut as its button and the entry's name, written with `shortcut_key`.
 @export var shortcut_label: Label
 ## The translation key of one shortcut, with `{button}` and `{entry}`.
@@ -74,6 +78,8 @@ func rebuild() -> void:
 				continue
 			rows.add_child(row)
 			row.setup(entry)
+			if entry_icons.has(entry.id):
+				row.show_icons(entry_icons[entry.id], entry_selected_icons.get(entry.id, null) as Texture2D)
 			row.chosen.connect(_on_row_chosen)
 			entry_rows.append(row)
 			list.append(row)

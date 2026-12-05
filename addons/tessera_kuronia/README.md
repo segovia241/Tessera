@@ -173,13 +173,29 @@ To try it in the test game without changing its settings (copy this folder into
 ### Pause menu (not wired yet)
 
 `screens/start_menu/kuronia_start_menu.tscn` (the runtime's `TStartMenuScreen`): the entries in a
-column on the left in Emerald's order (`BuildNormalStartMenu`): Pokédex, Pokémon, Bag, Town Map
-(where Emerald has the PokéNav), PC Storage (the `box` screen), Save and Options. Pokédex and Town
-Map are rows of this scene only (`own_entries`) and open nothing until those screens exist. Link
-and Debug are not listed: Link opens with the `multiplayer_menu` action (− by default), written at
-the bottom right. On the right the party in 2x3 (`TPartyPanel`, `kuronia_party_plate.tscn` on
+column on the left: Pokédex, DexNav, Bag, Town Map, Trainer Card, Save and Options. Pokédex, DexNav,
+Town Map and Trainer Card are rows of this scene only (`own_entries`) and open nothing until those
+screens exist. Each row has its icon at 1:1: Black 2's field menu icons (Pokédex, Bag, Trainer Card,
+Save, Options; a girl's Pokédex and Bag by `TBw2GenderIcons`; the pale one while selected), and
+DexNav's and Town Map's drawn with PixelMath in their style, cut on the left as theirs
+(`art/start_menu/dexnav.png`, `town_map.png` and their `_selected`; the documents are
+`Kuronia Resources/pause-menu/dexnav.pxm.json` and `town_map.pxm.json`). Pokémon, PC Storage (the
+`box` screen) and Link are not rows: they open with the `page_next` action (R), `box_mode` (Y) and
+`multiplayer_menu` (−), written at the bottom right. On the right the party in 2x3 (`TPartyPanel`, `kuronia_party_plate.tscn` on
 `TPartyPlate`: icon, name and gender, level always shown, status under the name, HP bar with the
-numbers beside it), filled again whenever a screen above closes. Behind them a white `Background` and the
+numbers beside it), filled again whenever a screen above closes. The art is drawn with PixelMath at
+1:1, at most 15 colours each (documents in `Kuronia Resources/pause-menu/`):
+- each row is `art/start_menu/menu_row.png` (170x34; `menu_row_selected.png` while selected and for
+  the press blink), shaped like Black 2's field menu buttons (a tab on the top left that steps down
+  at 45 degrees, the same line parting the dark and the lighter fill) and ending in a point with an
+  accent chevron; its title is `pkmnems.ttf` at 26, the icon against the left edge;
+- each plate is `party_plate.png` (208x44; `party_plate_fainted.png` through a `TPartyPlateSkin`),
+  slanted one pixel every four rows, with the accent stripe, a dark icon zone, a lighter right zone
+  behind the level and HP with a halftone edge, and an accent line on top;
+- the HP bar is the `hp_frame.png` nine-patch (an `HP` tag, a rim, a dark trough); the fill is in
+  its `Track`.
+
+Behind them a white `Background` and the
 `Pattern` (`art/start_menu/pattern.png`: the owner's `Kuronia Resources/pause-menu/fondo_formas.webp`
 made white with its darkness as opacity by `tools/make_pause_background.py`), tinted by the
 player's gender (`TBw2GenderTint`: navy for a boy, maroon for a girl); the white is not tinted. It opens only where
@@ -205,7 +221,8 @@ General features added to Tessera while making Kuronia (they stay after removing
   under it (`TGameScreens.SCREEN_Z_STEP`). Tests: `tests/pokebw2/party/test_party_screens.gd`,
   `tests/ui/test_title.gd`, `tests/ui/test_game_screens.gd`.
 - In-game menu (2026-12-04): `TStartMenuScreen.entry_ids`, `own_entries` (`TStartMenuItem`),
-  `shortcuts`; `TPartyPanel`; `TPartyPlate.level_with_status` and `hp_fill_width` 0. Tests:
+  `shortcuts`, `entry_icons`, `entry_selected_icons`; `TBw2GenderIcons`, `TBw2GenderTint`;
+  `tools/pokebw2/import_field_menu_icons.py`; `TPartyPanel`; `TPartyPlate.level_with_status` and `hp_fill_width` 0. Tests:
   `tests/ui/test_start_menu.gd`, `tests/pokebw2/party/test_party_screens.gd`.
 
 ## Removing Kuronia

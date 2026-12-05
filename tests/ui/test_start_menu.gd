@@ -96,6 +96,10 @@ func _test_own_list() -> void:
 	menu.entry_ids = [TOptionsScreen.SCREEN_ID, &"town_map", &"nothing", TSaveScreen.SCREEN_ID] as Array[StringName]
 	menu.own_entries = [own] as Array[TStartMenuItem]
 	menu.shortcuts = {&"pause": TSaveScreen.SCREEN_ID} as Dictionary[StringName, StringName]
+	var rest: ImageTexture = ImageTexture.create_from_image(Image.create(4, 4, false, Image.FORMAT_RGBA8))
+	var lit: ImageTexture = ImageTexture.create_from_image(Image.create(4, 4, false, Image.FORMAT_RGBA8))
+	menu.entry_icons = {TSaveScreen.SCREEN_ID: rest} as Dictionary[StringName, Texture2D]
+	menu.entry_selected_icons = {TSaveScreen.SCREEN_ID: lit} as Dictionary[StringName, Texture2D]
 	menu.shortcut_label = Label.new()
 	menu.add_child(menu.shortcut_label)
 	TGameScreens.push(self, menu, TStartMenu.SCREEN_ID)
@@ -105,6 +109,13 @@ func _test_own_list() -> void:
 		ids.append(row.entry.id)
 	check_eq(ids, [TOptionsScreen.SCREEN_ID, &"town_map", TSaveScreen.SCREEN_ID] as Array[StringName], "own list: entry_ids lists those entries in that order, its own ones too, and skips unknown ids")
 	check(menu.shortcut_label.visible and menu.shortcut_label.text.contains("+"), "own list: the shortcut shows its button (%s)" % menu.shortcut_label.text)
+	var save_row: TStartMenuEntryRow = menu.entry_rows[2]
+	if save_row.icon_rect != null:
+		check(save_row.icon_rect.texture == rest, "own list: entry_icons puts the scene's icon on its row")
+		menu.select(2)
+		check(save_row.icon_rect.texture == lit, "own list: the selected icon while the row is selected")
+		menu.select(0)
+		check(save_row.icon_rect.texture == rest, "own list: and the icon at rest again")
 	_event(TPad.PLUS, true)
 	await _frames(20)
 	_event(TPad.PLUS, false)
