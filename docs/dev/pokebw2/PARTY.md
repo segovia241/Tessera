@@ -123,6 +123,8 @@ at 2x; `plate_slots` are six nodes where `plate_scene` is added.
 a choice, a cancelled menu or switch and two Pokémon switching places; the B2W2 scene leaves them
 empty.
 `hover_moves_cursor` (off in the B2W2 scene) moves the cursor to the plate under the pointer.
+The signal `cursor_shown(pokemon)` follows the cursor; `leave_player` plays `leave_animation` before
+the screen closes on cancel and the screen waits for it.
 The optional `cursor_picture` (a `TPokemonPicture`) shows the Pokémon under the cursor, its front
 sprite in Kuronia's party screen; B2W2's list has none.
 A plate (`TPartyPlate`) shows its optional `shiny_mark` node on a shiny Pokémon; B2W2 has no such

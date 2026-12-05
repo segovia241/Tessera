@@ -18,6 +18,8 @@ extends TGameScreen
 signal switched(a: int, b: int)
 signal item_given(index: int, item: String, previous: String)
 signal item_taken(index: int, item: String)
+## The plates were painted again with the cursor on `pokemon` (null on an empty slot).
+signal cursor_shown(pokemon: TPokemon)
 
 enum Mode { FIELD, CHOOSE }
 enum State { CHOOSING, MENU, ITEM_MENU, SWITCH_TARGET, SWITCHING }
@@ -38,6 +40,9 @@ const SUMMARY_SCREEN: StringName = &"summary"
 @export var close_button: BaseButton
 ## The background: a still tile repeated 1:1 over the screen (a TextureRect). Restyle it in the scene.
 @export var background: TextureRect
+## Played before the screen closes on cancel (`leave_animation`), which waits for it to end.
+@export var leave_player: AnimationPlayer
+@export var leave_animation: StringName = &"leave"
 ## Shows the Pokémon under the cursor (its front sprite, when its `kind` says so). B2W2's party
 ## list has none.
 @export var cursor_picture: TPokemonPicture
@@ -180,6 +185,7 @@ func _paint() -> void:
 		plates[i].state = look
 	if cursor_picture != null:
 		cursor_picture.show_pokemon(pokemon_at(cursor))
+	cursor_shown.emit(pokemon_at(cursor))
 
 
 func _say(key: String, pokemon: TPokemon = null, item: String = "") -> void:
@@ -288,7 +294,18 @@ func _cancel() -> void:
 		TAudio.play_ui(cancel_sound)
 		_go(State.CHOOSING)
 	elif can_cancel:
-		close(null)
+		_leave()
+
+
+func _leave() -> void:
+	if leave_player != null and leave_player.has_animation(leave_animation):
+		busy = true
+		leave_player.play(leave_animation)
+		await leave_player.animation_finished
+		busy = false
+		if is_closing:
+			return
+	close(null)
 
 
 func _close_everything() -> void:

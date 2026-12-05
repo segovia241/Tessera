@@ -217,6 +217,23 @@ and, once a plate is chosen, to the party menu's entries (Summary, Switch, Item,
 bar. Cancel goes back to the pause menu. Being the game's `party` screen, the Bag and anything else that
 asks for a Pokémon open it too.
 
+### Menu animations
+
+Both screens have a `StateAnimations` player, edited in the scene:
+
+- pause menu: `enter` on opening (0.26 s: the background comes in from the right, then the entries
+  slide in from the left and the party and the place fade in); `to_party` and `from_party` (0.14 s)
+  when the party screen opens right over it and when it closes: the entries leave to the left and
+  come back, and the menu's own party and place hide meanwhile (`TKuroniaMenuStates`);
+- party: opened over the pause menu it does not cover it and hides its own background
+  (`TKuroniaPartyOverMenu`), so only the left side changes; `enter` brings the front sprite in from
+  the left and fades the quick facts in, `leave` takes them out before the screen closes on cancel
+  (`TPartyScreen.leave_player`).
+
+The quick facts (`kuronia_pokemon_info.tscn`, `TKuroniaPokemonInfo`) follow the cursor through the
+screen's `cursor_shown` signal: types, ability, held item, experience to the next level with its bar
+and the four moves with their PP.
+
 ### Menu sounds
 
 `audio/se/`: La Base de Sky's interface sounds, as the owner asked (2026-12-05), played where its

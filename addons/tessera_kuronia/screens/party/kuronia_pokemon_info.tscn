@@ -1,0 +1,341 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_kuronia/screens/party/kuronia_pokemon_info.gd" id="1"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/party/info_panel.png" id="panel"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/party/exp_frame.png" id="exp_frame"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/party/ui/type_badge.tscn" id="badge"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="font"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_green_small.ttf" id="small_font"]
+
+[node name="KuroniaPokemonInfo" type="Control" node_paths=PackedStringArray("content", "type_badges", "ability_label", "item_label", "to_next_label", "exp_fill", "move_labels", "pp_labels")]
+custom_minimum_size = Vector2(368, 104)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 368.0
+offset_bottom = 104.0
+mouse_filter = 2
+script = ExtResource("1")
+content = NodePath("Content")
+type_badges = [NodePath("Content/Type1"), NodePath("Content/Type2")]
+ability_label = NodePath("Content/Ability")
+item_label = NodePath("Content/Item")
+to_next_label = NodePath("Content/ToNext")
+exp_fill = NodePath("Content/ExpBar/Fill")
+move_labels = [NodePath("Content/Move1"), NodePath("Content/Move2"), NodePath("Content/Move3"), NodePath("Content/Move4")]
+pp_labels = [NodePath("Content/Pp1"), NodePath("Content/Pp2"), NodePath("Content/Pp3"), NodePath("Content/Pp4")]
+
+[node name="Back" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_right = 368.0
+offset_bottom = 104.0
+mouse_filter = 2
+texture = ExtResource("panel")
+
+[node name="Content" type="Control" parent="."]
+layout_mode = 0
+offset_right = 368.0
+offset_bottom = 104.0
+mouse_filter = 2
+
+[node name="TypeCaption" type="Label" parent="Content"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 6.0
+offset_right = 116.0
+offset_bottom = 38.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.62, 0.82, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.2, 0.2, 0.26, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("small_font")
+theme_override_font_sizes/font_size = 18
+text = "SUMMARY_TYPE"
+vertical_alignment = 1
+clip_text = true
+
+[node name="AbilityCaption" type="Label" parent="Content"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 28.0
+offset_right = 116.0
+offset_bottom = 60.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.62, 0.82, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.2, 0.2, 0.26, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("small_font")
+theme_override_font_sizes/font_size = 18
+text = "SUMMARY_ABILITY"
+vertical_alignment = 1
+clip_text = true
+
+[node name="ItemCaption" type="Label" parent="Content"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 50.0
+offset_right = 116.0
+offset_bottom = 82.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.62, 0.82, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.2, 0.2, 0.26, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("small_font")
+theme_override_font_sizes/font_size = 18
+text = "SUMMARY_ITEM"
+vertical_alignment = 1
+clip_text = true
+
+[node name="Type1" parent="Content" instance=ExtResource("badge")]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 8.0
+offset_right = 104.0
+offset_bottom = 20.0
+
+[node name="Type2" parent="Content" instance=ExtResource("badge")]
+layout_mode = 0
+offset_left = 108.0
+offset_top = 8.0
+offset_right = 140.0
+offset_bottom = 20.0
+
+[node name="Ability" type="Label" parent="Content"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 72.0
+offset_top = 28.0
+offset_right = 288.0
+offset_bottom = 60.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.2, 0.2, 0.26, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+text = "Overgrow"
+vertical_alignment = 1
+clip_text = true
+
+[node name="Item" type="Label" parent="Content"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 72.0
+offset_top = 50.0
+offset_right = 288.0
+offset_bottom = 82.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.2, 0.2, 0.26, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+text = "Leftovers"
+vertical_alignment = 1
+clip_text = true
+
+[node name="ToNextCaption" type="Label" parent="Content"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 66.0
+offset_right = 172.0
+offset_bottom = 98.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.62, 0.82, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.2, 0.2, 0.26, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("small_font")
+theme_override_font_sizes/font_size = 18
+text = "SUMMARY_TO_NEXT"
+vertical_alignment = 1
+
+[node name="ToNext" type="Label" parent="Content"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 100.0
+offset_top = 66.0
+offset_right = 260.0
+offset_bottom = 98.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.2, 0.2, 0.26, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("small_font")
+theme_override_font_sizes/font_size = 18
+text = "1234"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="ExpBar" type="TextureRect" parent="Content"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 12.0
+offset_top = 86.0
+offset_right = 180.0
+offset_bottom = 94.0
+mouse_filter = 2
+texture = ExtResource("exp_frame")
+
+[node name="Fill" type="ColorRect" parent="Content/ExpBar"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 2.0
+offset_right = 101.0
+offset_bottom = 6.0
+mouse_filter = 2
+color = Color(0.227, 0.627, 1, 1)
+
+[node name="Move1" type="Label" parent="Content"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 196.0
+offset_top = 6.0
+offset_right = 412.0
+offset_bottom = 38.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.2, 0.2, 0.26, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+text = "Leaf Storm"
+vertical_alignment = 1
+clip_text = true
+
+[node name="Pp1" type="Label" parent="Content"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 304.0
+offset_top = 6.0
+offset_right = 384.0
+offset_bottom = 38.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.62, 0.82, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.2, 0.2, 0.26, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("small_font")
+theme_override_font_sizes/font_size = 18
+text = "5/5"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+
+[node name="Move2" type="Label" parent="Content"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 196.0
+offset_top = 28.0
+offset_right = 412.0
+offset_bottom = 60.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.2, 0.2, 0.26, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+text = "Giga Drain"
+vertical_alignment = 1
+clip_text = true
+
+[node name="Pp2" type="Label" parent="Content"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 304.0
+offset_top = 28.0
+offset_right = 384.0
+offset_bottom = 60.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.62, 0.82, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.2, 0.2, 0.26, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("small_font")
+theme_override_font_sizes/font_size = 18
+text = "5/5"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+
+[node name="Move3" type="Label" parent="Content"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 196.0
+offset_top = 50.0
+offset_right = 412.0
+offset_bottom = 82.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.2, 0.2, 0.26, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+text = "Sleep Powder"
+vertical_alignment = 1
+clip_text = true
+
+[node name="Pp3" type="Label" parent="Content"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 304.0
+offset_top = 50.0
+offset_right = 384.0
+offset_bottom = 82.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.62, 0.82, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.2, 0.2, 0.26, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("small_font")
+theme_override_font_sizes/font_size = 18
+text = "5/5"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+
+[node name="Move4" type="Label" parent="Content"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 196.0
+offset_top = 74.0
+offset_right = 412.0
+offset_bottom = 106.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.2, 0.2, 0.26, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+text = "Synthesis"
+vertical_alignment = 1
+clip_text = true
+
+[node name="Pp4" type="Label" parent="Content"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 304.0
+offset_top = 74.0
+offset_right = 384.0
+offset_bottom = 106.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.62, 0.82, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.2, 0.2, 0.26, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("small_font")
+theme_override_font_sizes/font_size = 18
+text = "5/5"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true

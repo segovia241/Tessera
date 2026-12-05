@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/start_menu/pattern.png" id="pattern"]
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/intro/t_bw2_gender_tint.gd" id="tint"]
 [ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="font"]
+[ext_resource type="Script" path="res://addons/tessera_kuronia/screens/party/kuronia_party_over_menu.gd" id="over_menu"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/party/kuronia_pokemon_info.tscn" id="info"]
 [ext_resource type="AudioStream" path="res://addons/tessera_kuronia/audio/se/menu_close.ogg" id="se_close"]
 [ext_resource type="AudioStream" path="res://addons/tessera_kuronia/audio/se/sel_cursor.ogg" id="se_cursor"]
 [ext_resource type="AudioStream" path="res://addons/tessera_kuronia/audio/se/sel_decision.ogg" id="se_decision"]
@@ -23,7 +25,98 @@ gradient = SubResource("white")
 width = 64
 height = 64
 
-[node name="KuroniaPartyScreen" type="Control" node_paths=PackedStringArray("plate_slots", "menu", "message_label", "cursor_picture")]
+[sub_resource type="Animation" id="anim_reset"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Front:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(82, 196)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Info:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="anim_enter"]
+resource_name = "enter"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Front:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-260, 196), Vector2(82, 196)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Info:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.18),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="anim_leave"]
+resource_name = "leave"
+length = 0.14
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Front:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.14),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(82, 196), Vector2(-260, 196)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Info:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.12),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="states_lib"]
+_data = {
+&"RESET": SubResource("anim_reset"),
+&"enter": SubResource("anim_enter"),
+&"leave": SubResource("anim_leave")
+}
+
+[node name="KuroniaPartyScreen" type="Control" node_paths=PackedStringArray("plate_slots", "menu", "message_label", "cursor_picture", "leave_player")]
 custom_minimum_size = Vector2(640, 360)
 layout_mode = 3
 anchors_preset = 15
@@ -44,6 +137,7 @@ plate_slots = [NodePath("Plates/Slot0"), NodePath("Plates/Slot1"), NodePath("Pla
 menu = NodePath("Menu")
 message_label = NodePath("Message")
 cursor_picture = NodePath("Front")
+leave_player = NodePath("StateAnimations")
 
 [node name="Background" type="TextureRect" parent="."]
 layout_mode = 0
@@ -100,9 +194,9 @@ color = Color(0.133, 0.655, 0.992, 1)
 [node name="Front" parent="." instance=ExtResource("picture")]
 layout_mode = 0
 offset_left = 82.0
-offset_top = 150.0
+offset_top = 196.0
 offset_right = 146.0
-offset_bottom = 214.0
+offset_bottom = 260.0
 kind = 1
 pixel_scale = 2.0
 
@@ -160,6 +254,13 @@ offset_right = 596.0
 offset_bottom = 205.0
 mouse_filter = 2
 
+[node name="Info" parent="." instance=ExtResource("info")]
+layout_mode = 0
+offset_left = 230.0
+offset_top = 214.0
+offset_right = 598.0
+offset_bottom = 318.0
+
 [node name="Menu" type="Control" parent="." node_paths=PackedStringArray("list")]
 layout_mode = 0
 offset_left = 62.0
@@ -197,3 +298,15 @@ theme_override_fonts/font = ExtResource("font")
 theme_override_font_sizes/font_size = 26
 text = "PARTY_PROMPT_CHOOSE"
 vertical_alignment = 1
+
+[node name="StateAnimations" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("states_lib")
+}
+autoplay = "enter"
+
+[node name="OverMenu" type="Node" parent="." node_paths=PackedStringArray("own_background")]
+script = ExtResource("over_menu")
+own_background = [NodePath("../Background"), NodePath("../Pattern"), NodePath("../TopBar")]
+
+[connection signal="cursor_shown" from="." to="Info" method="show_pokemon"]
