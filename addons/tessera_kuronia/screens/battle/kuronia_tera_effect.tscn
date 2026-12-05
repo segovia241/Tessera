@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_kuronia/screens/battle/kuronia_tera_effect.gd" id="1_script"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/battle/scene/effects/sfx/mega_charge.wav" id="2_light"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/battle/scene/effects/sfx/mega_burst.wav" id="3_break"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/battle/tera_crystal.png" id="4_crystal"]
+
+[node name="KuroniaTeraEffect" type="Node2D"]
+script = ExtResource("1_script")
+dim_color = Color(0.02, 0.03, 0.12, 1)
+dim_amount = 0.85
+crystal_texture = ExtResource("4_crystal")
+sound_light = ExtResource("2_light")
+sound_break = ExtResource("3_break")

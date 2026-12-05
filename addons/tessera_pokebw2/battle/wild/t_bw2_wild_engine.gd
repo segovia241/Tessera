@@ -27,7 +27,8 @@ extends TShowdownEngine
 ## `foes` (per wild Pokémon: `hp`, `status`), `items` (medicine id to its effect parameters) and
 ## `context` (`can_run`, `dark_grass`, `fishing`, `dark_place`, `night`, `dex_caught`,
 ## `caught_species`, `capture_exp`: a caught Pokémon gives its experience as a fainted one does,
-## which B2W2 does not). After the end, `outcome`, `caught` and `results` say what happened.
+## which B2W2 does not; `dynamax` and `terastal`: the battle allows Dynamax and Terastallization,
+## both off unless given). After the end, `outcome`, `caught` and `results` say what happened.
 @warning_ignore_start("integer_division")
 
 const PLAYER: String = "p1"
@@ -56,6 +57,8 @@ const REJECT_HIDDEN: String = "BW2_BATTLE_BALL_HIDDEN"
 const REJECT_NO_EFFECT: String = "BW2BAG_MSG_NO_EFFECT"
 const REJECT_INVALID: String = "BATTLE_REJECT_MALFORMED"
 const RULES: PackedStringArray = ["!Team Preview", "Terastal Clause"]
+## The rule that forbids Terastallization; left out with the context's `terastal`.
+const TERA_RULE: String = "Terastal Clause"
 const MAX_MOVES: int = 4
 const MAX_LEVEL: int = 100
 const MAX_EV: int = 252
@@ -109,6 +112,8 @@ func start(battle_format: String, teams: Dictionary[String, String], seed_text: 
 	var adjusted: Dictionary = options.duplicate(true)
 	var rules: PackedStringArray = PackedStringArray(adjusted.get("rules", PackedStringArray()))
 	for rule: String in RULES:
+		if rule == TERA_RULE and bool(_context.get("terastal", false)):
+			continue
 		if not rules.has(rule):
 			rules.append(rule)
 	adjusted["rules"] = rules

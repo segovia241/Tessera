@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/back_foe.png" id="back_foe"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/border_foe.png" id="border_foe"]
 [ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/battle/kuronia_mega_effect.tscn" id="mega_effect"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/battle/kuronia_tera_effect.tscn" id="tera_effect"]
 [ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/battle/kuronia_dynamax_effect.tscn" id="dynamax_effect"]
 [ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/battle/kuronia_primal_groudon_effect.tscn" id="primal_groudon_effect"]
 [ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/battle/kuronia_primal_kyogre_effect.tscn" id="primal_kyogre_effect"]
@@ -32,6 +33,7 @@
 
 [node name="Effects" parent="."]
 mega_scene = ExtResource("mega_effect")
+tera_scene = ExtResource("tera_effect")
 dynamax_scene = ExtResource("dynamax_effect")
 species_scenes = Dictionary[String, PackedScene]({
 "groudon": ExtResource("primal_groudon_effect"),
@@ -52,6 +54,7 @@ type_group = [NodePath("Frame/TypeBack1"), NodePath("Frame/TypeBack2")]
 type_hide_offset = Vector2(-26, 0)
 type_change_time = 0.25
 mega_appear_time = 0.5
+tera_type_shown = true
 mega_badge_species = Dictionary[String, Texture2D]({
 "groudon": ExtResource("primal_groudon"),
 "kyogre": ExtResource("primal_kyogre")
@@ -188,6 +191,9 @@ visible = false
 [node name="Dynamax" parent="Ui/Hud/Singles/FarABox/Frame/Badges"]
 visible = false
 
+[node name="Tera" parent="Ui/Hud/Singles/FarABox/Frame/Badges"]
+modulate = Color(1, 1, 1, 0)
+
 [node name="Title" parent="Ui/Hud/Singles/FarABox/Frame"]
 offset_left = 7.0
 
@@ -229,6 +235,7 @@ type_group = [NodePath("Frame/TypeBack1"), NodePath("Frame/TypeBack2"), NodePath
 type_hide_offset = Vector2(18, 0)
 type_change_time = 0.25
 mega_appear_time = 0.5
+tera_type_shown = true
 mega_badge_species = Dictionary[String, Texture2D]({
 "groudon": ExtResource("primal_groudon"),
 "kyogre": ExtResource("primal_kyogre")
@@ -344,6 +351,9 @@ visible = false
 [node name="Dynamax" parent="Ui/Hud/Singles/NearABox/Frame/Badges"]
 visible = false
 
+[node name="Tera" parent="Ui/Hud/Singles/NearABox/Frame/Badges"]
+modulate = Color(1, 1, 1, 0)
+
 [node name="Title" parent="Ui/Hud/Singles/NearABox/Frame"]
 offset_left = 2.0
 
@@ -388,6 +398,7 @@ type_group = [NodePath("Frame/TypeBack1"), NodePath("Frame/TypeBack2")]
 type_hide_offset = Vector2(-26, 0)
 type_change_time = 0.25
 mega_appear_time = 0.5
+tera_type_shown = true
 mega_badge_species = Dictionary[String, Texture2D]({
 "groudon": ExtResource("primal_groudon"),
 "kyogre": ExtResource("primal_kyogre")
@@ -524,6 +535,9 @@ visible = false
 [node name="Dynamax" parent="Ui/Hud/Doubles/FarBBox/Frame/Badges"]
 visible = false
 
+[node name="Tera" parent="Ui/Hud/Doubles/FarBBox/Frame/Badges"]
+modulate = Color(1, 1, 1, 0)
+
 [node name="Title" parent="Ui/Hud/Doubles/FarBBox/Frame"]
 offset_left = 7.0
 
@@ -568,6 +582,7 @@ type_group = [NodePath("Frame/TypeBack1"), NodePath("Frame/TypeBack2")]
 type_hide_offset = Vector2(-26, 0)
 type_change_time = 0.25
 mega_appear_time = 0.5
+tera_type_shown = true
 mega_badge_species = Dictionary[String, Texture2D]({
 "groudon": ExtResource("primal_groudon"),
 "kyogre": ExtResource("primal_kyogre")
@@ -704,6 +719,9 @@ visible = false
 [node name="Dynamax" parent="Ui/Hud/Doubles/FarABox/Frame/Badges"]
 visible = false
 
+[node name="Tera" parent="Ui/Hud/Doubles/FarABox/Frame/Badges"]
+modulate = Color(1, 1, 1, 0)
+
 [node name="Title" parent="Ui/Hud/Doubles/FarABox/Frame"]
 offset_left = 7.0
 
@@ -745,6 +763,7 @@ type_group = [NodePath("Frame/TypeBack1"), NodePath("Frame/TypeBack2"), NodePath
 type_hide_offset = Vector2(18, 0)
 type_change_time = 0.25
 mega_appear_time = 0.5
+tera_type_shown = true
 mega_badge_species = Dictionary[String, Texture2D]({
 "groudon": ExtResource("primal_groudon"),
 "kyogre": ExtResource("primal_kyogre")
@@ -860,6 +879,9 @@ visible = false
 [node name="Dynamax" parent="Ui/Hud/Doubles/NearABox/Frame/Badges"]
 visible = false
 
+[node name="Tera" parent="Ui/Hud/Doubles/NearABox/Frame/Badges"]
+modulate = Color(1, 1, 1, 0)
+
 [node name="Title" parent="Ui/Hud/Doubles/NearABox/Frame"]
 offset_left = 2.0
 
@@ -901,6 +923,7 @@ type_group = [NodePath("Frame/TypeBack1"), NodePath("Frame/TypeBack2"), NodePath
 type_hide_offset = Vector2(18, 0)
 type_change_time = 0.25
 mega_appear_time = 0.5
+tera_type_shown = true
 mega_badge_species = Dictionary[String, Texture2D]({
 "groudon": ExtResource("primal_groudon"),
 "kyogre": ExtResource("primal_kyogre")
@@ -1015,6 +1038,9 @@ visible = false
 
 [node name="Dynamax" parent="Ui/Hud/Doubles/NearBBox/Frame/Badges"]
 visible = false
+
+[node name="Tera" parent="Ui/Hud/Doubles/NearBBox/Frame/Badges"]
+modulate = Color(1, 1, 1, 0)
 
 [node name="Title" parent="Ui/Hud/Doubles/NearBBox/Frame"]
 offset_left = 2.0

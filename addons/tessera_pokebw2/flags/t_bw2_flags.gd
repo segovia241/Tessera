@@ -8,7 +8,8 @@ extends RefCounted
 ## the battle, instead of after it (NoomEngine's `battle_evolution`), and `FLAG_CAPTURE_EXP` (on): a
 ## caught wild Pokémon gives its experience as a fainted one does (B2W2 gives none), and
 ## `FLAG_BATTLE_DYNAMAX` (off): the player's and the trainers' Pokémon may Dynamax in the game's
-## battles, once a side and battle (Gen 5 has no Dynamax). The special
+## battles, once a side and battle, and `FLAG_BATTLE_TERA` (off): they may Terastallize, with the
+## same limit (Gen 5 has neither). The special
 ## `GetBadgeCount` counts the badges. A game turns a default around with the project setting
 ## `tessera/flags/<name>` and changes the values from scripts (`setflag`, `clearflag`).
 
@@ -27,6 +28,7 @@ const REPEL_MAX: int = 255
 const BATTLE_EVOLUTION: StringName = &"FLAG_BATTLE_EVOLUTION"
 const CAPTURE_EXP: StringName = &"FLAG_CAPTURE_EXP"
 const BATTLE_DYNAMAX: StringName = &"FLAG_BATTLE_DYNAMAX"
+const BATTLE_TERA: StringName = &"FLAG_BATTLE_TERA"
 
 
 static func register() -> void:
@@ -48,6 +50,8 @@ static func register() -> void:
 	capture.description_key = "BW2_FLAG_CAPTURE_EXP_INFO"
 	var dynamax: TGameFlags.Definition = TGameFlags.define_switch(BATTLE_DYNAMAX, false, "BW2_FLAG_BATTLE_DYNAMAX", SECTION_FIELD, OWNER)
 	dynamax.description_key = "BW2_FLAG_BATTLE_DYNAMAX_INFO"
+	var tera: TGameFlags.Definition = TGameFlags.define_switch(BATTLE_TERA, false, "BW2_FLAG_BATTLE_TERA", SECTION_FIELD, OWNER)
+	tera.description_key = "BW2_FLAG_BATTLE_TERA_INFO"
 	TScript.register_special("GetBadgeCount", badge_count_special)
 
 

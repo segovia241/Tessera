@@ -48,6 +48,8 @@ const EXP_SOUND_MIN: float = 16.0 / 60.0
 ## Behind each of `type_icons`, in the same order: painted with the type's colour (`style`,
 ## `TBattleStyle.type_color`) and shown with its icon.
 @export var type_backs: Array[CanvasItem] = []
+## A Terastallized Pokémon shows its Tera type alone instead of its species' types.
+@export var tera_type_shown: bool = false
 ## Shows the type of a Pokémon that has only one, in place of the first of `type_icons`: a picture
 ## placed for a lone type. Empty: the first of `type_icons` shows it.
 @export var lone_type_icon: TextureRect
@@ -157,6 +159,8 @@ func _show_species(mon: TBattleState.Mon) -> void:
 	if entry != null:
 		for type_name: String in entry.resolved().get_type_names():
 			types.append(type_name)
+	if tera_type_shown and not mon.tera_type.is_empty():
+		types = PackedStringArray([mon.tera_type.to_lower()])
 	var changed: bool = _types_known and types != _shown_types
 	_types_known = true
 	_shown_types = types

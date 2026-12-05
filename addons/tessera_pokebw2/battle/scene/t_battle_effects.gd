@@ -78,6 +78,10 @@ const BALL_WHITE: Color = Color(8.0, 8.0, 8.0, 1.0)
 ## The Dynamax and Gigantamax transition (`effects/dynamax_effect.tscn`); empty plays a red flash
 ## while growing.
 @export var dynamax_scene: PackedScene
+## The Terastallization transition: a `TBattleMechanicEffect` with a method
+## `terastallize(slot, speed, color)` that plays it and may stay as the Pokémon's look. Empty
+## (the default): a short pulse of the type's colour.
+@export var tera_scene: PackedScene
 ## Black 2 / White 2's effect (`TBw2EffectPlayer`: `rain`, `sun`, `sandstorm`, `hail`) played when a
 ## weather starts, by Showdown weather id. B2W2 has those four; the rest are Tessera's choice.
 @export var weather_effects: Dictionary[String, String] = {
@@ -726,6 +730,14 @@ func z_power(slot: TBattleSlot) -> void:
 
 func terastallize(slot: TBattleSlot, color: Color) -> void:
 	effect_started.emit(&"terastallize", slot)
+	if _can_play(slot, tera_scene):
+		var effect: TBattleMechanicEffect = tera_scene.instantiate() as TBattleMechanicEffect
+		if effect != null and effect.has_method(&"terastallize"):
+			slot.get_parent().add_child(effect)
+			await effect.call(&"terastallize", slot, speed, color)
+			return
+		if effect != null:
+			effect.free()
 	await _pulse(slot, Color(color.r * 2.0, color.g * 2.0, color.b * 2.0, 1.0))
 
 

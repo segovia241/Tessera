@@ -632,6 +632,8 @@ BW2_FLAG_BATTLE_EVOLUTION_INFO,"A Pokémon that grows a level in a battle evolve
 BW2_FLAG_CAPTURE_EXP,Experience for captures,Experiencia al capturar
 BW2_FLAG_BATTLE_DYNAMAX,Dynamax in battles,Dinamax en los combates
 BW2_FLAG_BATTLE_DYNAMAX_INFO,"The Pokémon of the player and of the trainers may Dynamax in battle, once a side and battle. Black 2 and White 2 have no Dynamax.","Los Pokémon del jugador y de los entrenadores pueden dinamaxizarse en combate, una vez por bando y combate. Negro 2 y Blanco 2 no tienen Dinamax."
+BW2_FLAG_BATTLE_TERA,Terastallization in battles,Teracristalización en los combates
+BW2_FLAG_BATTLE_TERA_INFO,"The Pokémon of the player and of the trainers may Terastallize in battle, once a side and battle. Black 2 and White 2 have no Terastallization.","Los Pokémon del jugador y de los entrenadores pueden teracristalizarse en combate, una vez por bando y combate. Negro 2 y Blanco 2 no tienen teracristalización."
 BW2_FLAG_CAPTURE_EXP_INFO,"A caught wild Pokémon gives its experience, as a fainted one does. Black 2 and White 2 give none.","Un Pokémon salvaje capturado da su experiencia, igual que uno debilitado. Negro 2 y Blanco 2 no dan ninguna."
 BW2_SHOP_WELCOME,Welcome! May I help you?,¡Bienvenido! ¿En qué puedo ayudarte?
 BW2_SHOP_ANYTHING_ELSE,Is there anything else I may do for you?,¿Puedo hacer algo más por ti?
