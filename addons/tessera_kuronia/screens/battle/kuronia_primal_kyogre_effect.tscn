@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_kuronia/screens/battle/kuronia_mega_effect.gd" id="1_script"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/battle/scene/effects/sfx/mega_charge.wav" id="2_charge"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/battle/scene/effects/sfx/mega_burst.wav" id="3_burst"]
+
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/battle/mega_stone.png" id="4_stone"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/battle/primal_kyogre.png" id="5_symbol"]
+
+[sub_resource type="Gradient" id="Colors"]
+offsets = PackedFloat32Array(0, 0.3, 0.6, 0.85, 1)
+colors = PackedColorArray(1, 0.6, 0.85, 1, 0.72, 0.45, 1, 1, 0.42, 0.85, 1, 1, 0.55, 0.95, 0.8, 1, 0.75, 0.98, 0.9, 1)
+
+[sub_resource type="Gradient" id="Bands"]
+offsets = PackedFloat32Array(0, 0.3, 0.6, 1)
+colors = PackedColorArray(0.2, 0.45, 1, 1, 0.3, 0.85, 1, 1, 0.75, 0.95, 1, 1, 0.2, 0.45, 1, 1)
+
+[node name="KuroniaPrimalKyogreEffect" type="Node2D"]
+script = ExtResource("1_script")
+charge_time = 3.4
+colors = SubResource("Colors")
+trail_count = 7
+trail_width = 9.0
+flash_time = 0.3
+flash_strength = 0.45
+symbol_texture = ExtResource("5_symbol")
+symbol_glow = Color(0.4, 0.3, 0.45, 1)
+symbol_size = 0.25
+symbol_time = 1.8
+stone_texture = ExtResource("4_stone")
+sound_charge = ExtResource("2_charge")
+sound_burst = ExtResource("3_burst")
+band_colors = SubResource("Bands")
+dim_color = Color(0.01, 0.04, 0.2, 1)
+others_modulate = Color(0.25, 0.32, 0.55, 1)
+flash_color = Color(0.8, 0.92, 1, 1)
+sphere_top_start = Color(0.15, 0.3, 0.9, 1)
+sphere_bottom_start = Color(0.75, 0.95, 1, 1)
+sphere_top_end = Color(0.35, 0.8, 1, 1)
+sphere_bottom_end = Color(0.2, 0.4, 0.95, 1)
+stone_tint = Color(0.62, 0.75, 1, 1)
+stone_color = Color(0.51, 0.5, 0.67, 1)
+crack_color = Color(0.3, 0.7, 1, 1)
+crack_core = Color(0.85, 0.97, 1, 1)
+beam_color = Color(0.4, 0.75, 1, 1)

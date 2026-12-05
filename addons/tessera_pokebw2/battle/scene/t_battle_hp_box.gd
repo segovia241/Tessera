@@ -54,6 +54,18 @@ const EXP_SOUND_MIN: float = 16.0 / 60.0
 ## Shown only while the Pokémon has one type, and `multi_type_parts` only while it has more.
 @export var lone_type_parts: Array[CanvasItem] = []
 @export var multi_type_parts: Array[CanvasItem] = []
+## What shows the types as a whole. When the types of the Pokémon in the box change (a Mega
+## Evolution, a form), these slide by `type_hide_offset` (behind the plate), the types are set and
+## they slide back, each way in `type_change_time` seconds. Zero or empty: the types change at once.
+@export var type_group: Array[Control] = []
+@export var type_hide_offset: Vector2 = Vector2.ZERO
+@export var type_change_time: float = 0.0
+## Seconds the Mega badge takes to appear when the Pokémon Mega Evolves: it grows from nothing past
+## its size, lit, and settles. Zero: it just shows, as in the base box.
+@export var mega_appear_time: float = 0.0
+## When `mega_badge` is a picture: the one to show for a species instead of the scene's, by the
+## base species' id (a Primal Reversion's symbol for `groudon`).
+@export var mega_badge_species: Dictionary[String, Texture2D] = {}
 ## Where the box comes from when it appears, as an offset from its place in the parent's pixels
 ## (zero: it just shows).
 @export var slide_from: Vector2 = Vector2.ZERO
@@ -67,6 +79,17 @@ var _rest: Vector2 = Vector2.ZERO
 var _was_shown: bool = false
 var _exp_player: AudioStreamPlayer = null
 var _exp_fill: Tween = null
+var _shown_types: PackedStringArray = PackedStringArray()
+var _types_known: bool = false
+var _type_rest: Array[Vector2] = []
+var _type_change: Tween = null
+var _mega_shown: bool = false
+var _mega_texture: Texture2D = null
+var _mega_texture_known: bool = false
+var _mega_known: bool = false
+var _mega_scale: Vector2 = Vector2.ONE
+var _mega_place: Vector2 = Vector2.ZERO
+var _mega_pop: Tween = null
 
 
 func _ready() -> void:
@@ -111,7 +134,8 @@ func refresh(mon: TBattleState.Mon) -> void:
 			if status_label != null:
 				status_label.text = tr(StringName("BATTLE_STATUS_SHORT_" + mon.status.to_upper()))
 	if mega_badge != null:
-		mega_badge.visible = mon.mega
+		_fit_mega_badge(mon)
+		_show_mega(mon.mega)
 	if dynamax_badge != null:
 		dynamax_badge.visible = mon.dynamaxed
 	if tera_badge != null:
@@ -133,6 +157,30 @@ func _show_species(mon: TBattleState.Mon) -> void:
 	if entry != null:
 		for type_name: String in entry.resolved().get_type_names():
 			types.append(type_name)
+	var changed: bool = _types_known and types != _shown_types
+	_types_known = true
+	_shown_types = types
+	if not changed or type_group.is_empty() or type_change_time <= 0.0 or not is_visible_in_tree():
+		if _type_change == null or not _type_change.is_valid():
+			_apply_types(types)
+		return
+	if _type_change != null and _type_change.is_valid():
+		return
+	if _type_rest.is_empty():
+		for part: Control in type_group:
+			_type_rest.append(part.position if part != null else Vector2.ZERO)
+	_type_change = create_tween()
+	_type_change.set_parallel(true)
+	for i: int in type_group.size():
+		if type_group[i] != null:
+			_type_change.tween_property(type_group[i], ^"position", _type_rest[i] + type_hide_offset, type_change_time).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	_type_change.chain().tween_callback(func() -> void: _apply_types(_shown_types))
+	for i: int in type_group.size():
+		if type_group[i] != null:
+			_type_change.tween_property(type_group[i], ^"position", _type_rest[i], type_change_time).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+
+func _apply_types(types: PackedStringArray) -> void:
 	for i: int in type_icons.size():
 		var icon: TextureRect = type_icons[i]
 		if icon == null:
@@ -154,6 +202,48 @@ func _show_species(mon: TBattleState.Mon) -> void:
 	for part: CanvasItem in multi_type_parts:
 		if part != null:
 			part.visible = types.size() > 1
+
+
+## The badge's own picture for the Pokémon's species (`mega_badge_species`), or the scene's.
+func _fit_mega_badge(mon: TBattleState.Mon) -> void:
+	var badge: TextureRect = mega_badge as TextureRect
+	if badge == null or mega_badge_species.is_empty():
+		return
+	if not _mega_texture_known:
+		_mega_texture = badge.texture
+		_mega_texture_known = true
+	var own: Texture2D = mega_badge_species.get(TBattleSpriteProvider.to_id(mon.species.get_slice("-", 0)))
+	badge.texture = own if own != null else _mega_texture
+
+
+func _show_mega(on: bool) -> void:
+	var appears: bool = on and _mega_known and not _mega_shown and mega_appear_time > 0.0 and is_visible_in_tree()
+	if not _mega_known:
+		_mega_scale = mega_badge.scale
+		_mega_place = mega_badge.position
+	_mega_known = true
+	_mega_shown = on
+	if _mega_pop != null and _mega_pop.is_valid():
+		if on:
+			return
+		_mega_pop.kill()
+	mega_badge.visible = on
+	_size_mega(1.0)
+	mega_badge.modulate = Color.WHITE
+	if not appears:
+		return
+	_size_mega(0.0)
+	mega_badge.modulate = Color(4.0, 4.0, 4.0, 1.0)
+	_mega_pop = create_tween()
+	_mega_pop.tween_method(_size_mega, 0.0, 1.6, mega_appear_time * 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_mega_pop.tween_method(_size_mega, 1.6, 1.0, mega_appear_time * 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_mega_pop.parallel().tween_property(mega_badge, ^"modulate", Color.WHITE, mega_appear_time * 0.5)
+
+
+## The Mega badge at `factor` times its size, around its centre.
+func _size_mega(factor: float) -> void:
+	mega_badge.scale = _mega_scale * factor
+	mega_badge.position = _mega_place + mega_badge.size * _mega_scale * (1.0 - factor) * 0.5
 
 
 ## Sets the experience bar to `fraction` (0 to 1 of the way to the next level), filling it over

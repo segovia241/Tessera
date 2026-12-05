@@ -6,6 +6,14 @@
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/border_player.png" id="border_own"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/back_foe.png" id="back_foe"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/border_foe.png" id="border_foe"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/battle/kuronia_mega_effect.tscn" id="mega_effect"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/battle/kuronia_dynamax_effect.tscn" id="dynamax_effect"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/battle/kuronia_primal_groudon_effect.tscn" id="primal_groudon_effect"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/battle/kuronia_primal_kyogre_effect.tscn" id="primal_kyogre_effect"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/battle/kuronia_mega_rayquaza_effect.tscn" id="mega_rayquaza_effect"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/battle/mega.png" id="mega"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/battle/primal_groudon.png" id="primal_groudon"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/battle/primal_kyogre.png" id="primal_kyogre"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/back_player_low.png" id="back_own_low"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/split_player.png" id="split_own"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/split_edge_player.png" id="split_edge_own"]
@@ -21,11 +29,31 @@
 
 [node name="BattleScene" instance=ExtResource("base")]
 
-[node name="FarABox" parent="Ui/Hud/Singles" node_paths=PackedStringArray("type_icons", "type_backs", "lone_type_parts", "multi_type_parts")]
+[node name="Effects" parent="."]
+mega_scene = ExtResource("mega_effect")
+dynamax_scene = ExtResource("dynamax_effect")
+species_scenes = Dictionary[String, PackedScene]({
+"groudon": ExtResource("primal_groudon_effect"),
+"kyogre": ExtResource("primal_kyogre_effect"),
+"rayquaza": ExtResource("mega_rayquaza_effect")
+})
+
+[node name="FarABox" parent="Ui/Hud/Singles" node_paths=PackedStringArray("type_group", "mega_badge", "type_icons", "type_backs", "lone_type_parts", "multi_type_parts")]
+offset_left = 20.0
+offset_right = 124.0
+mega_badge = NodePath("Frame/MegaIcon")
 type_icons = [NodePath("Frame/TypeBack1/Type1"), NodePath("Frame/TypeBack2/Type2")]
 type_backs = [NodePath("Frame/TypeBack1"), NodePath("Frame/TypeBack2")]
 lone_type_parts = [NodePath("Frame/TypeBack1/BorderLast")]
 multi_type_parts = [NodePath("Frame/TypeBack1/Border")]
+type_group = [NodePath("Frame/TypeBack1"), NodePath("Frame/TypeBack2")]
+type_hide_offset = Vector2(-26, 0)
+type_change_time = 0.25
+mega_appear_time = 0.5
+mega_badge_species = Dictionary[String, Texture2D]({
+"groudon": ExtResource("primal_groudon"),
+"kyogre": ExtResource("primal_kyogre")
+})
 type_textures = ExtResource("types")
 style = ExtResource("style")
 
@@ -152,18 +180,41 @@ offset_bottom = 16.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 
-[node name="MechanicSlot" type="Control" parent="Ui/Hud/Singles/FarABox/Frame"]
-layout_mode = 0
-offset_left = 89.0
-offset_top = 17.0
-offset_right = 97.0
-offset_bottom = 23.0
-mouse_filter = 2
+[node name="Mega" parent="Ui/Hud/Singles/FarABox/Frame/Badges"]
+visible = false
 
-[node name="NearABox" parent="Ui/Hud/Singles" node_paths=PackedStringArray("type_icons", "type_backs", "lone_type_icon")]
+[node name="Title" parent="Ui/Hud/Singles/FarABox/Frame"]
+offset_left = 7.0
+
+[node name="LevelRow" parent="Ui/Hud/Singles/FarABox/Frame"]
+offset_left = 50.0
+offset_right = 110.0
+
+[node name="MegaIcon" type="TextureRect" parent="Ui/Hud/Singles/FarABox/Frame"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = -4.0
+offset_top = 5.5
+offset_right = 12.0
+offset_bottom = 21.5
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("mega")
+
+[node name="NearABox" parent="Ui/Hud/Singles" node_paths=PackedStringArray("type_group", "mega_badge", "type_icons", "type_backs", "lone_type_icon")]
+mega_badge = NodePath("Frame/MegaIcon")
 type_icons = [NodePath("Frame/TypeFrame/Type1"), NodePath("Frame/TypeFrame/Type2")]
 type_backs = [NodePath("Frame/TypeBack1"), NodePath("Frame/TypeBack2")]
 lone_type_icon = NodePath("Frame/TypeFrame/TypeLone")
+type_group = [NodePath("Frame/TypeBack1"), NodePath("Frame/TypeBack2"), NodePath("Frame/TypeFrame")]
+type_hide_offset = Vector2(18, 0)
+type_change_time = 0.25
+mega_appear_time = 0.5
+mega_badge_species = Dictionary[String, Texture2D]({
+"groudon": ExtResource("primal_groudon"),
+"kyogre": ExtResource("primal_kyogre")
+})
 type_textures = ExtResource("types")
 style = ExtResource("style")
 
@@ -269,19 +320,44 @@ offset_bottom = 18.5
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 
-[node name="MechanicSlot" type="Control" parent="Ui/Hud/Singles/NearABox/Frame"]
-layout_mode = 0
-offset_left = 27.0
-offset_top = 17.0
-offset_right = 35.0
-offset_bottom = 23.0
-mouse_filter = 2
+[node name="Mega" parent="Ui/Hud/Singles/NearABox/Frame/Badges"]
+visible = false
 
-[node name="FarBBox" parent="Ui/Hud/Doubles" node_paths=PackedStringArray("type_icons", "type_backs", "lone_type_parts", "multi_type_parts")]
+[node name="Title" parent="Ui/Hud/Singles/NearABox/Frame"]
+offset_left = 2.0
+
+[node name="LevelRow" parent="Ui/Hud/Singles/NearABox/Frame"]
+offset_left = 46.0
+offset_right = 108.0
+
+[node name="MegaIcon" type="TextureRect" parent="Ui/Hud/Singles/NearABox/Frame"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = -9.0
+offset_top = 5.5
+offset_right = 7.0
+offset_bottom = 21.5
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("mega")
+
+[node name="FarBBox" parent="Ui/Hud/Doubles" node_paths=PackedStringArray("type_group", "mega_badge", "type_icons", "type_backs", "lone_type_parts", "multi_type_parts")]
+offset_left = 20.0
+offset_right = 124.0
+mega_badge = NodePath("Frame/MegaIcon")
 type_icons = [NodePath("Frame/TypeBack1/Type1"), NodePath("Frame/TypeBack2/Type2")]
 type_backs = [NodePath("Frame/TypeBack1"), NodePath("Frame/TypeBack2")]
 lone_type_parts = [NodePath("Frame/TypeBack1/BorderLast")]
 multi_type_parts = [NodePath("Frame/TypeBack1/Border")]
+type_group = [NodePath("Frame/TypeBack1"), NodePath("Frame/TypeBack2")]
+type_hide_offset = Vector2(-26, 0)
+type_change_time = 0.25
+mega_appear_time = 0.5
+mega_badge_species = Dictionary[String, Texture2D]({
+"groudon": ExtResource("primal_groudon"),
+"kyogre": ExtResource("primal_kyogre")
+})
 type_textures = ExtResource("types")
 style = ExtResource("style")
 
@@ -408,19 +484,44 @@ offset_bottom = 16.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 
-[node name="MechanicSlot" type="Control" parent="Ui/Hud/Doubles/FarBBox/Frame"]
-layout_mode = 0
-offset_left = 89.0
-offset_top = 17.0
-offset_right = 97.0
-offset_bottom = 23.0
-mouse_filter = 2
+[node name="Mega" parent="Ui/Hud/Doubles/FarBBox/Frame/Badges"]
+visible = false
 
-[node name="FarABox" parent="Ui/Hud/Doubles" node_paths=PackedStringArray("type_icons", "type_backs", "lone_type_parts", "multi_type_parts")]
+[node name="Title" parent="Ui/Hud/Doubles/FarBBox/Frame"]
+offset_left = 7.0
+
+[node name="LevelRow" parent="Ui/Hud/Doubles/FarBBox/Frame"]
+offset_left = 50.0
+offset_right = 110.0
+
+[node name="MegaIcon" type="TextureRect" parent="Ui/Hud/Doubles/FarBBox/Frame"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = -4.0
+offset_top = 5.5
+offset_right = 12.0
+offset_bottom = 21.5
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("mega")
+
+[node name="FarABox" parent="Ui/Hud/Doubles" node_paths=PackedStringArray("type_group", "mega_badge", "type_icons", "type_backs", "lone_type_parts", "multi_type_parts")]
+offset_left = 20.0
+offset_right = 124.0
+mega_badge = NodePath("Frame/MegaIcon")
 type_icons = [NodePath("Frame/TypeBack1/Type1"), NodePath("Frame/TypeBack2/Type2")]
 type_backs = [NodePath("Frame/TypeBack1"), NodePath("Frame/TypeBack2")]
 lone_type_parts = [NodePath("Frame/TypeBack1/BorderLast")]
 multi_type_parts = [NodePath("Frame/TypeBack1/Border")]
+type_group = [NodePath("Frame/TypeBack1"), NodePath("Frame/TypeBack2")]
+type_hide_offset = Vector2(-26, 0)
+type_change_time = 0.25
+mega_appear_time = 0.5
+mega_badge_species = Dictionary[String, Texture2D]({
+"groudon": ExtResource("primal_groudon"),
+"kyogre": ExtResource("primal_kyogre")
+})
 type_textures = ExtResource("types")
 style = ExtResource("style")
 
@@ -547,18 +648,41 @@ offset_bottom = 16.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 
-[node name="MechanicSlot" type="Control" parent="Ui/Hud/Doubles/FarABox/Frame"]
-layout_mode = 0
-offset_left = 89.0
-offset_top = 17.0
-offset_right = 97.0
-offset_bottom = 23.0
-mouse_filter = 2
+[node name="Mega" parent="Ui/Hud/Doubles/FarABox/Frame/Badges"]
+visible = false
 
-[node name="NearABox" parent="Ui/Hud/Doubles" node_paths=PackedStringArray("type_icons", "type_backs", "lone_type_icon")]
+[node name="Title" parent="Ui/Hud/Doubles/FarABox/Frame"]
+offset_left = 7.0
+
+[node name="LevelRow" parent="Ui/Hud/Doubles/FarABox/Frame"]
+offset_left = 50.0
+offset_right = 110.0
+
+[node name="MegaIcon" type="TextureRect" parent="Ui/Hud/Doubles/FarABox/Frame"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = -4.0
+offset_top = 5.5
+offset_right = 12.0
+offset_bottom = 21.5
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("mega")
+
+[node name="NearABox" parent="Ui/Hud/Doubles" node_paths=PackedStringArray("type_group", "mega_badge", "type_icons", "type_backs", "lone_type_icon")]
+mega_badge = NodePath("Frame/MegaIcon")
 type_icons = [NodePath("Frame/TypeFrame/Type1"), NodePath("Frame/TypeFrame/Type2")]
 type_backs = [NodePath("Frame/TypeBack1"), NodePath("Frame/TypeBack2")]
 lone_type_icon = NodePath("Frame/TypeFrame/TypeLone")
+type_group = [NodePath("Frame/TypeBack1"), NodePath("Frame/TypeBack2"), NodePath("Frame/TypeFrame")]
+type_hide_offset = Vector2(18, 0)
+type_change_time = 0.25
+mega_appear_time = 0.5
+mega_badge_species = Dictionary[String, Texture2D]({
+"groudon": ExtResource("primal_groudon"),
+"kyogre": ExtResource("primal_kyogre")
+})
 type_textures = ExtResource("types")
 style = ExtResource("style")
 
@@ -664,18 +788,41 @@ offset_bottom = 18.5
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 
-[node name="MechanicSlot" type="Control" parent="Ui/Hud/Doubles/NearABox/Frame"]
-layout_mode = 0
-offset_left = 27.0
-offset_top = 17.0
-offset_right = 35.0
-offset_bottom = 23.0
-mouse_filter = 2
+[node name="Mega" parent="Ui/Hud/Doubles/NearABox/Frame/Badges"]
+visible = false
 
-[node name="NearBBox" parent="Ui/Hud/Doubles" node_paths=PackedStringArray("type_icons", "type_backs", "lone_type_icon")]
+[node name="Title" parent="Ui/Hud/Doubles/NearABox/Frame"]
+offset_left = 2.0
+
+[node name="LevelRow" parent="Ui/Hud/Doubles/NearABox/Frame"]
+offset_left = 46.0
+offset_right = 108.0
+
+[node name="MegaIcon" type="TextureRect" parent="Ui/Hud/Doubles/NearABox/Frame"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = -9.0
+offset_top = 5.5
+offset_right = 7.0
+offset_bottom = 21.5
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("mega")
+
+[node name="NearBBox" parent="Ui/Hud/Doubles" node_paths=PackedStringArray("type_group", "mega_badge", "type_icons", "type_backs", "lone_type_icon")]
+mega_badge = NodePath("Frame/MegaIcon")
 type_icons = [NodePath("Frame/TypeFrame/Type1"), NodePath("Frame/TypeFrame/Type2")]
 type_backs = [NodePath("Frame/TypeBack1"), NodePath("Frame/TypeBack2")]
 lone_type_icon = NodePath("Frame/TypeFrame/TypeLone")
+type_group = [NodePath("Frame/TypeBack1"), NodePath("Frame/TypeBack2"), NodePath("Frame/TypeFrame")]
+type_hide_offset = Vector2(18, 0)
+type_change_time = 0.25
+mega_appear_time = 0.5
+mega_badge_species = Dictionary[String, Texture2D]({
+"groudon": ExtResource("primal_groudon"),
+"kyogre": ExtResource("primal_kyogre")
+})
 type_textures = ExtResource("types")
 style = ExtResource("style")
 
@@ -781,17 +928,24 @@ offset_bottom = 18.5
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 
-[node name="MechanicSlot" type="Control" parent="Ui/Hud/Doubles/NearBBox/Frame"]
-layout_mode = 0
-offset_left = 27.0
-offset_top = 17.0
-offset_right = 35.0
-offset_bottom = 23.0
-mouse_filter = 2
+[node name="Mega" parent="Ui/Hud/Doubles/NearBBox/Frame/Badges"]
+visible = false
 
-[editable path="Ui/Hud/Singles/FarABox"]
-[editable path="Ui/Hud/Singles/NearABox"]
-[editable path="Ui/Hud/Doubles/FarBBox"]
-[editable path="Ui/Hud/Doubles/FarABox"]
-[editable path="Ui/Hud/Doubles/NearABox"]
-[editable path="Ui/Hud/Doubles/NearBBox"]
+[node name="Title" parent="Ui/Hud/Doubles/NearBBox/Frame"]
+offset_left = 2.0
+
+[node name="LevelRow" parent="Ui/Hud/Doubles/NearBBox/Frame"]
+offset_left = 46.0
+offset_right = 108.0
+
+[node name="MegaIcon" type="TextureRect" parent="Ui/Hud/Doubles/NearBBox/Frame"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = -9.0
+offset_top = 5.5
+offset_right = 7.0
+offset_bottom = 21.5
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("mega")

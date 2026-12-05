@@ -407,8 +407,10 @@ func play(event: TBattleEvent) -> void:
 					await say(wish)
 			elif state.is_own(event.actor_side()):
 				await _trainer_call(mega_cutin_scene, _lines(mega_call_keys))
-			else:
+			elif state.players.get(event.actor_side(), "").is_empty():
 				await say(_text(&"BATTLE_MSG_MEGA_REACT", {"pokemon": mega_name}))
+			else:
+				await say(_text(&"BATTLE_MSG_MEGA_REACT_TRAINER", {"pokemon": mega_name, "item": event.arg(2), "trainer": trainer_name(event.actor_side())}))
 			await _play_transition(event, effects.mega, &"BATTLE_MSG_MEGA")
 		"-primal":
 			state.apply(event)

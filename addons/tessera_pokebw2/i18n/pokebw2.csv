@@ -164,6 +164,7 @@ BATTLE_MSG_SUBSTITUTE_END,{pokemon}'s substitute faded!,¡El sustituto de {pokem
 BATTLE_MSG_MEGA_CALL_1,"Heed the call of my heart, Key Stone!","¡Presta atención a la llamada de mi corazón, Piedra Activadora!"
 BATTLE_MSG_MEGA_CALL_2,Surpass evolution... Mega Evolution!,Trasciende la evolución... ¡Megaevolución!
 BATTLE_MSG_MEGA_REACT,{pokemon} is reacting to its Mega Stone!,¡{pokemon} reacciona a la Megapiedra!
+BATTLE_MSG_MEGA_REACT_TRAINER,"{pokemon}'s {item} is reacting to {trainer}'s Key Stone!",¡{pokemon} y su {item} reaccionan a la Piedra Activadora de {trainer}!
 BATTLE_MSG_MEGA_WISH,{trainer}'s fervent wish has reached {pokemon}!,¡El ferviente deseo de {trainer} ha alcanzado a {pokemon}!
 BATTLE_MSG_MEGA,{pokemon} has Mega Evolved!,¡{pokemon} ha megaevolucionado!
 BATTLE_MSG_PRIMAL,{pokemon}'s Primal Reversion! It reverted to its primal form!,¡Regresión primigenia de {pokemon}! ¡Recuperó su forma primitiva!
