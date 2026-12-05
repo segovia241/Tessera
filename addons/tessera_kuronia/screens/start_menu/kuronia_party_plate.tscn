@@ -57,8 +57,8 @@ item_texture = ExtResource("item")
 mail_texture = ExtResource("mail")
 hp_fill_width = 0.0
 level_with_status = true
-picture_position = Vector2(10, 6)
-picture_selected_position = Vector2(10, 6)
+picture_position = Vector2(5, 6)
+picture_selected_position = Vector2(5, 6)
 
 [node name="Back" type="TextureRect" parent="."]
 texture_filter = 1
@@ -79,9 +79,9 @@ mouse_filter = 2
 
 [node name="Picture" parent="Content" instance=ExtResource("picture")]
 layout_mode = 0
-offset_left = 10.0
+offset_left = 5.0
 offset_top = 6.0
-offset_right = 42.0
+offset_right = 37.0
 offset_bottom = 38.0
 
 [node name="NameRow" type="HBoxContainer" parent="Content"]
@@ -126,9 +126,9 @@ stretch_mode = 2
 
 [node name="Level" type="Label" parent="Content"]
 layout_mode = 0
-offset_left = 148
+offset_left = 134
 offset_top = 5
-offset_right = 198
+offset_right = 184
 offset_bottom = 17
 theme_override_colors/font_color = Color(0.706, 0.741, 0.788, 1)
 theme_override_colors/font_outline_color = Color(0.02, 0.035, 0.11, 1)
@@ -143,9 +143,9 @@ vertical_alignment = 1
 visible = false
 texture_filter = 1
 layout_mode = 0
-offset_left = 34.0
+offset_left = 26.0
 offset_top = 30.0
-offset_right = 42.0
+offset_right = 34.0
 offset_bottom = 38.0
 mouse_filter = 2
 texture = ExtResource("item")
@@ -155,7 +155,7 @@ stretch_mode = 2
 layout_mode = 0
 offset_left = 56.0
 offset_top = 25.0
-offset_right = 193.0
+offset_right = 174.0
 offset_bottom = 37.0
 mouse_filter = 2
 theme_override_constants/separation = 6

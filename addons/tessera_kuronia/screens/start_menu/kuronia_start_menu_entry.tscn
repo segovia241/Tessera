@@ -1,14 +1,9 @@
 [gd_scene format=3 uid="uid://lhpsm7qw8v00"]
 
 [ext_resource type="Script" uid="uid://c6045y7ebjosk" path="res://addons/tessera_runtime/screens/start_menu/t_start_menu_entry_row.gd" id="1"]
-[ext_resource type="FontFile" uid="uid://q6hx7mo44w8y" path="res://addons/tessera_pokebw2/fonts/pbs/pkmnems.ttf" id="menu_font"]
 [ext_resource type="Texture2D" uid="uid://c7vfgecf4kkmg" path="res://addons/tessera_kuronia/art/start_menu/menu_row.png" id="row"]
 [ext_resource type="Texture2D" uid="uid://di5sxgi75eenq" path="res://addons/tessera_kuronia/art/start_menu/menu_row_selected.png" id="row_selected"]
 [ext_resource type="FontFile" uid="uid://bfvv583q0no6t" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="space_font"]
-
-[sub_resource type="FontVariation" id="name_font"]
-fallbacks = Array[Font]([ExtResource("space_font")])
-base_font = ExtResource("menu_font")
 
 [sub_resource type="StyleBoxEmpty" id="flat"]
 
@@ -63,21 +58,18 @@ mouse_filter = 2
 stretch_mode = 3
 
 [node name="Title" type="Label" parent="." unique_id=161294993]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+layout_mode = 0
 offset_left = 37.0
-offset_top = 15.0
-offset_right = -15.0
-offset_bottom = -5.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
-theme_override_colors/font_outline_color = Color(0.02, 0.035, 0.11, 1)
-theme_override_constants/outline_size = 4
-theme_override_fonts/font = SubResource("name_font")
-theme_override_font_sizes/font_size = 16
+offset_top = 6.0
+offset_right = 273.0
+offset_bottom = 78.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.29, 0.29, 0.33, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("space_font")
+theme_override_font_sizes/font_size = 26
 text = "PARTY_MENU_TITLE"
 vertical_alignment = 1
 text_overrun_behavior = 3
