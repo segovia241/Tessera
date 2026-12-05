@@ -48,6 +48,12 @@ const EXP_SOUND_MIN: float = 16.0 / 60.0
 ## Behind each of `type_icons`, in the same order: painted with the type's colour (`style`,
 ## `TBattleStyle.type_color`) and shown with its icon.
 @export var type_backs: Array[CanvasItem] = []
+## Shows the type of a Pokémon that has only one, in place of the first of `type_icons`: a picture
+## placed for a lone type. Empty: the first of `type_icons` shows it.
+@export var lone_type_icon: TextureRect
+## Shown only while the Pokémon has one type, and `multi_type_parts` only while it has more.
+@export var lone_type_parts: Array[CanvasItem] = []
+@export var multi_type_parts: Array[CanvasItem] = []
 ## Where the box comes from when it appears, as an offset from its place in the parent's pixels
 ## (zero: it just shows).
 @export var slide_from: Vector2 = Vector2.ZERO
@@ -132,12 +138,22 @@ func _show_species(mon: TBattleState.Mon) -> void:
 		if icon == null:
 			continue
 		var found: Texture2D = type_textures.find(types[i]) if type_textures != null and i < types.size() and type_textures.has(types[i]) else null
+		var alone: bool = i == 0 and types.size() == 1 and lone_type_icon != null
 		icon.texture = found
-		icon.visible = found != null
+		icon.visible = found != null and not alone
+		if i == 0 and lone_type_icon != null:
+			lone_type_icon.texture = found
+			lone_type_icon.visible = found != null and alone
 		if i < type_backs.size() and type_backs[i] != null:
 			type_backs[i].visible = found != null
 			if found != null and style != null:
 				type_backs[i].self_modulate = style.type_color(types[i])
+	for part: CanvasItem in lone_type_parts:
+		if part != null:
+			part.visible = types.size() == 1
+	for part: CanvasItem in multi_type_parts:
+		if part != null:
+			part.visible = types.size() > 1
 
 
 ## Sets the experience bar to `fraction` (0 to 1 of the way to the next level), filling it over

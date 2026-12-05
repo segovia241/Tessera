@@ -6,6 +6,9 @@
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/border_player.png" id="border_own"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/back_foe.png" id="back_foe"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/border_foe.png" id="border_foe"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/back_player_low.png" id="back_own_low"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/split_player.png" id="split_own"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/split_edge_player.png" id="split_edge_own"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/edge_player.png" id="edge_own"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/edge_foe.png" id="edge_foe"]
 [ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/battle/kuronia_battle_style.tres" id="style"]
@@ -18,9 +21,11 @@
 
 [node name="BattleScene" instance=ExtResource("base")]
 
-[node name="FarABox" parent="Ui/Hud/Singles" node_paths=PackedStringArray("type_icons", "type_backs")]
+[node name="FarABox" parent="Ui/Hud/Singles" node_paths=PackedStringArray("type_icons", "type_backs", "lone_type_parts", "multi_type_parts")]
 type_icons = [NodePath("Frame/TypeBack1/Type1"), NodePath("Frame/TypeBack2/Type2")]
 type_backs = [NodePath("Frame/TypeBack1"), NodePath("Frame/TypeBack2")]
+lone_type_parts = [NodePath("Frame/TypeBack1/BorderLast")]
+multi_type_parts = [NodePath("Frame/TypeBack1/Border")]
 type_textures = ExtResource("types")
 style = ExtResource("style")
 
@@ -129,6 +134,14 @@ offset_bottom = 16.0
 mouse_filter = 2
 texture = ExtResource("border_foe")
 
+[node name="BorderLast" type="TextureRect" parent="Ui/Hud/Singles/FarABox/Frame/TypeBack1"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("border_foe_last")
+
 [node name="Type1" type="TextureRect" parent="Ui/Hud/Singles/FarABox/Frame/TypeBack1"]
 texture_filter = 1
 layout_mode = 0
@@ -147,23 +160,59 @@ offset_right = 97.0
 offset_bottom = 23.0
 mouse_filter = 2
 
-[node name="NearABox" parent="Ui/Hud/Singles" node_paths=PackedStringArray("type_icons", "type_backs")]
-type_icons = [NodePath("Frame/TypeBack1/Type1"), NodePath("Frame/TypeBack2/Type2")]
+[node name="NearABox" parent="Ui/Hud/Singles" node_paths=PackedStringArray("type_icons", "type_backs", "lone_type_icon")]
+type_icons = [NodePath("Frame/TypeFrame/Type1"), NodePath("Frame/TypeFrame/Type2")]
 type_backs = [NodePath("Frame/TypeBack1"), NodePath("Frame/TypeBack2")]
+lone_type_icon = NodePath("Frame/TypeFrame/TypeLone")
 type_textures = ExtResource("types")
 style = ExtResource("style")
 
-[node name="TypeBack2" type="TextureRect" parent="Ui/Hud/Singles/NearABox/Frame" index="0"]
+[node name="TypeBack1" type="TextureRect" parent="Ui/Hud/Singles/NearABox/Frame" index="0"]
 texture_filter = 1
 layout_mode = 0
-offset_left = -16.0
+offset_left = -11.0
 offset_top = 16.0
-offset_right = 16.0
+offset_right = 21.0
 offset_bottom = 32.0
 mouse_filter = 2
 texture = ExtResource("back_own")
 
-[node name="Shade" type="TextureRect" parent="Ui/Hud/Singles/NearABox/Frame/TypeBack2"]
+[node name="TypeBack2" type="TextureRect" parent="Ui/Hud/Singles/NearABox/Frame" index="1"]
+texture_filter = 1
+layout_mode = 0
+offset_left = -11.0
+offset_top = 16.0
+offset_right = 21.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("back_own_low")
+
+[node name="Split" type="TextureRect" parent="Ui/Hud/Singles/NearABox/Frame/TypeBack2"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("split_own")
+
+[node name="SplitEdge" type="TextureRect" parent="Ui/Hud/Singles/NearABox/Frame/TypeBack2"]
+modulate = Color(0, 0, 0, 0.3)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("split_edge_own")
+
+[node name="TypeFrame" type="Control" parent="Ui/Hud/Singles/NearABox/Frame" index="2"]
+layout_mode = 0
+offset_left = -11.0
+offset_top = 16.0
+offset_right = 21.0
+offset_bottom = 32.0
+mouse_filter = 2
+
+[node name="Shade" type="TextureRect" parent="Ui/Hud/Singles/NearABox/Frame/TypeFrame"]
 modulate = Color(0, 0, 0, 0.16)
 texture_filter = 1
 layout_mode = 0
@@ -172,17 +221,7 @@ offset_bottom = 16.0
 mouse_filter = 2
 texture = ExtResource("shade_own")
 
-[node name="Light" type="TextureRect" parent="Ui/Hud/Singles/NearABox/Frame/TypeBack2"]
-visible = false
-modulate = Color(1, 1, 1, 0.28)
-texture_filter = 1
-layout_mode = 0
-offset_right = 32.0
-offset_bottom = 16.0
-mouse_filter = 2
-texture = ExtResource("light_own")
-
-[node name="Edge" type="TextureRect" parent="Ui/Hud/Singles/NearABox/Frame/TypeBack2"]
+[node name="Edge" type="TextureRect" parent="Ui/Hud/Singles/NearABox/Frame/TypeFrame"]
 modulate = Color(0, 0, 0, 0.3)
 texture_filter = 1
 layout_mode = 0
@@ -191,7 +230,7 @@ offset_bottom = 16.0
 mouse_filter = 2
 texture = ExtResource("edge_own")
 
-[node name="Border" type="TextureRect" parent="Ui/Hud/Singles/NearABox/Frame/TypeBack2"]
+[node name="Border" type="TextureRect" parent="Ui/Hud/Singles/NearABox/Frame/TypeFrame"]
 texture_filter = 1
 layout_mode = 0
 offset_right = 32.0
@@ -199,69 +238,34 @@ offset_bottom = 16.0
 mouse_filter = 2
 texture = ExtResource("border_own")
 
-[node name="Type2" type="TextureRect" parent="Ui/Hud/Singles/NearABox/Frame/TypeBack2"]
+[node name="Type1" type="TextureRect" parent="Ui/Hud/Singles/NearABox/Frame/TypeFrame"]
 texture_filter = 1
 layout_mode = 0
-offset_left = 1.0
-offset_top = 2.0
-offset_right = 17.0
-offset_bottom = 18.0
+offset_left = 4.0
+offset_top = -1.0
+offset_right = 20.0
+offset_bottom = 15.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 
-[node name="TypeBack1" type="TextureRect" parent="Ui/Hud/Singles/NearABox/Frame" index="1"]
+[node name="Type2" type="TextureRect" parent="Ui/Hud/Singles/NearABox/Frame/TypeFrame"]
 texture_filter = 1
 layout_mode = 0
-offset_left = -8.0
-offset_top = 16.0
-offset_right = 24.0
-offset_bottom = 32.0
+offset_left = 5.5
+offset_top = 5.0
+offset_right = 21.5
+offset_bottom = 21.0
+scale = Vector2(0.5, 0.5)
 mouse_filter = 2
-texture = ExtResource("back_own")
 
-[node name="Shade" type="TextureRect" parent="Ui/Hud/Singles/NearABox/Frame/TypeBack1"]
-modulate = Color(0, 0, 0, 0.16)
-texture_filter = 1
-layout_mode = 0
-offset_right = 32.0
-offset_bottom = 16.0
-mouse_filter = 2
-texture = ExtResource("shade_own")
-
-[node name="Light" type="TextureRect" parent="Ui/Hud/Singles/NearABox/Frame/TypeBack1"]
+[node name="TypeLone" type="TextureRect" parent="Ui/Hud/Singles/NearABox/Frame/TypeFrame"]
 visible = false
-modulate = Color(1, 1, 1, 0.28)
 texture_filter = 1
 layout_mode = 0
-offset_right = 32.0
-offset_bottom = 16.0
-mouse_filter = 2
-texture = ExtResource("light_own")
-
-[node name="Edge" type="TextureRect" parent="Ui/Hud/Singles/NearABox/Frame/TypeBack1"]
-modulate = Color(0, 0, 0, 0.3)
-texture_filter = 1
-layout_mode = 0
-offset_right = 32.0
-offset_bottom = 16.0
-mouse_filter = 2
-texture = ExtResource("edge_own")
-
-[node name="Border" type="TextureRect" parent="Ui/Hud/Singles/NearABox/Frame/TypeBack1"]
-texture_filter = 1
-layout_mode = 0
-offset_right = 32.0
-offset_bottom = 16.0
-mouse_filter = 2
-texture = ExtResource("border_own")
-
-[node name="Type1" type="TextureRect" parent="Ui/Hud/Singles/NearABox/Frame/TypeBack1"]
-texture_filter = 1
-layout_mode = 0
-offset_left = 1.0
-offset_top = 2.0
-offset_right = 17.0
-offset_bottom = 18.0
+offset_left = 3.5
+offset_top = 2.5
+offset_right = 19.5
+offset_bottom = 18.5
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 
@@ -273,9 +277,11 @@ offset_right = 35.0
 offset_bottom = 23.0
 mouse_filter = 2
 
-[node name="FarBBox" parent="Ui/Hud/Doubles" node_paths=PackedStringArray("type_icons", "type_backs")]
+[node name="FarBBox" parent="Ui/Hud/Doubles" node_paths=PackedStringArray("type_icons", "type_backs", "lone_type_parts", "multi_type_parts")]
 type_icons = [NodePath("Frame/TypeBack1/Type1"), NodePath("Frame/TypeBack2/Type2")]
 type_backs = [NodePath("Frame/TypeBack1"), NodePath("Frame/TypeBack2")]
+lone_type_parts = [NodePath("Frame/TypeBack1/BorderLast")]
+multi_type_parts = [NodePath("Frame/TypeBack1/Border")]
 type_textures = ExtResource("types")
 style = ExtResource("style")
 
@@ -384,6 +390,14 @@ offset_bottom = 16.0
 mouse_filter = 2
 texture = ExtResource("border_foe")
 
+[node name="BorderLast" type="TextureRect" parent="Ui/Hud/Doubles/FarBBox/Frame/TypeBack1"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("border_foe_last")
+
 [node name="Type1" type="TextureRect" parent="Ui/Hud/Doubles/FarBBox/Frame/TypeBack1"]
 texture_filter = 1
 layout_mode = 0
@@ -402,9 +416,11 @@ offset_right = 97.0
 offset_bottom = 23.0
 mouse_filter = 2
 
-[node name="FarABox" parent="Ui/Hud/Doubles" node_paths=PackedStringArray("type_icons", "type_backs")]
+[node name="FarABox" parent="Ui/Hud/Doubles" node_paths=PackedStringArray("type_icons", "type_backs", "lone_type_parts", "multi_type_parts")]
 type_icons = [NodePath("Frame/TypeBack1/Type1"), NodePath("Frame/TypeBack2/Type2")]
 type_backs = [NodePath("Frame/TypeBack1"), NodePath("Frame/TypeBack2")]
+lone_type_parts = [NodePath("Frame/TypeBack1/BorderLast")]
+multi_type_parts = [NodePath("Frame/TypeBack1/Border")]
 type_textures = ExtResource("types")
 style = ExtResource("style")
 
@@ -513,6 +529,14 @@ offset_bottom = 16.0
 mouse_filter = 2
 texture = ExtResource("border_foe")
 
+[node name="BorderLast" type="TextureRect" parent="Ui/Hud/Doubles/FarABox/Frame/TypeBack1"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("border_foe_last")
+
 [node name="Type1" type="TextureRect" parent="Ui/Hud/Doubles/FarABox/Frame/TypeBack1"]
 texture_filter = 1
 layout_mode = 0
@@ -531,23 +555,59 @@ offset_right = 97.0
 offset_bottom = 23.0
 mouse_filter = 2
 
-[node name="NearABox" parent="Ui/Hud/Doubles" node_paths=PackedStringArray("type_icons", "type_backs")]
-type_icons = [NodePath("Frame/TypeBack1/Type1"), NodePath("Frame/TypeBack2/Type2")]
+[node name="NearABox" parent="Ui/Hud/Doubles" node_paths=PackedStringArray("type_icons", "type_backs", "lone_type_icon")]
+type_icons = [NodePath("Frame/TypeFrame/Type1"), NodePath("Frame/TypeFrame/Type2")]
 type_backs = [NodePath("Frame/TypeBack1"), NodePath("Frame/TypeBack2")]
+lone_type_icon = NodePath("Frame/TypeFrame/TypeLone")
 type_textures = ExtResource("types")
 style = ExtResource("style")
 
-[node name="TypeBack2" type="TextureRect" parent="Ui/Hud/Doubles/NearABox/Frame" index="0"]
+[node name="TypeBack1" type="TextureRect" parent="Ui/Hud/Doubles/NearABox/Frame" index="0"]
 texture_filter = 1
 layout_mode = 0
-offset_left = -16.0
+offset_left = -11.0
 offset_top = 16.0
-offset_right = 16.0
+offset_right = 21.0
 offset_bottom = 32.0
 mouse_filter = 2
 texture = ExtResource("back_own")
 
-[node name="Shade" type="TextureRect" parent="Ui/Hud/Doubles/NearABox/Frame/TypeBack2"]
+[node name="TypeBack2" type="TextureRect" parent="Ui/Hud/Doubles/NearABox/Frame" index="1"]
+texture_filter = 1
+layout_mode = 0
+offset_left = -11.0
+offset_top = 16.0
+offset_right = 21.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("back_own_low")
+
+[node name="Split" type="TextureRect" parent="Ui/Hud/Doubles/NearABox/Frame/TypeBack2"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("split_own")
+
+[node name="SplitEdge" type="TextureRect" parent="Ui/Hud/Doubles/NearABox/Frame/TypeBack2"]
+modulate = Color(0, 0, 0, 0.3)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("split_edge_own")
+
+[node name="TypeFrame" type="Control" parent="Ui/Hud/Doubles/NearABox/Frame" index="2"]
+layout_mode = 0
+offset_left = -11.0
+offset_top = 16.0
+offset_right = 21.0
+offset_bottom = 32.0
+mouse_filter = 2
+
+[node name="Shade" type="TextureRect" parent="Ui/Hud/Doubles/NearABox/Frame/TypeFrame"]
 modulate = Color(0, 0, 0, 0.16)
 texture_filter = 1
 layout_mode = 0
@@ -556,17 +616,7 @@ offset_bottom = 16.0
 mouse_filter = 2
 texture = ExtResource("shade_own")
 
-[node name="Light" type="TextureRect" parent="Ui/Hud/Doubles/NearABox/Frame/TypeBack2"]
-visible = false
-modulate = Color(1, 1, 1, 0.28)
-texture_filter = 1
-layout_mode = 0
-offset_right = 32.0
-offset_bottom = 16.0
-mouse_filter = 2
-texture = ExtResource("light_own")
-
-[node name="Edge" type="TextureRect" parent="Ui/Hud/Doubles/NearABox/Frame/TypeBack2"]
+[node name="Edge" type="TextureRect" parent="Ui/Hud/Doubles/NearABox/Frame/TypeFrame"]
 modulate = Color(0, 0, 0, 0.3)
 texture_filter = 1
 layout_mode = 0
@@ -575,7 +625,7 @@ offset_bottom = 16.0
 mouse_filter = 2
 texture = ExtResource("edge_own")
 
-[node name="Border" type="TextureRect" parent="Ui/Hud/Doubles/NearABox/Frame/TypeBack2"]
+[node name="Border" type="TextureRect" parent="Ui/Hud/Doubles/NearABox/Frame/TypeFrame"]
 texture_filter = 1
 layout_mode = 0
 offset_right = 32.0
@@ -583,69 +633,34 @@ offset_bottom = 16.0
 mouse_filter = 2
 texture = ExtResource("border_own")
 
-[node name="Type2" type="TextureRect" parent="Ui/Hud/Doubles/NearABox/Frame/TypeBack2"]
+[node name="Type1" type="TextureRect" parent="Ui/Hud/Doubles/NearABox/Frame/TypeFrame"]
 texture_filter = 1
 layout_mode = 0
-offset_left = 1.0
-offset_top = 2.0
-offset_right = 17.0
-offset_bottom = 18.0
+offset_left = 4.0
+offset_top = -1.0
+offset_right = 20.0
+offset_bottom = 15.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 
-[node name="TypeBack1" type="TextureRect" parent="Ui/Hud/Doubles/NearABox/Frame" index="1"]
+[node name="Type2" type="TextureRect" parent="Ui/Hud/Doubles/NearABox/Frame/TypeFrame"]
 texture_filter = 1
 layout_mode = 0
-offset_left = -8.0
-offset_top = 16.0
-offset_right = 24.0
-offset_bottom = 32.0
+offset_left = 5.5
+offset_top = 5.0
+offset_right = 21.5
+offset_bottom = 21.0
+scale = Vector2(0.5, 0.5)
 mouse_filter = 2
-texture = ExtResource("back_own")
 
-[node name="Shade" type="TextureRect" parent="Ui/Hud/Doubles/NearABox/Frame/TypeBack1"]
-modulate = Color(0, 0, 0, 0.16)
-texture_filter = 1
-layout_mode = 0
-offset_right = 32.0
-offset_bottom = 16.0
-mouse_filter = 2
-texture = ExtResource("shade_own")
-
-[node name="Light" type="TextureRect" parent="Ui/Hud/Doubles/NearABox/Frame/TypeBack1"]
+[node name="TypeLone" type="TextureRect" parent="Ui/Hud/Doubles/NearABox/Frame/TypeFrame"]
 visible = false
-modulate = Color(1, 1, 1, 0.28)
 texture_filter = 1
 layout_mode = 0
-offset_right = 32.0
-offset_bottom = 16.0
-mouse_filter = 2
-texture = ExtResource("light_own")
-
-[node name="Edge" type="TextureRect" parent="Ui/Hud/Doubles/NearABox/Frame/TypeBack1"]
-modulate = Color(0, 0, 0, 0.3)
-texture_filter = 1
-layout_mode = 0
-offset_right = 32.0
-offset_bottom = 16.0
-mouse_filter = 2
-texture = ExtResource("edge_own")
-
-[node name="Border" type="TextureRect" parent="Ui/Hud/Doubles/NearABox/Frame/TypeBack1"]
-texture_filter = 1
-layout_mode = 0
-offset_right = 32.0
-offset_bottom = 16.0
-mouse_filter = 2
-texture = ExtResource("border_own")
-
-[node name="Type1" type="TextureRect" parent="Ui/Hud/Doubles/NearABox/Frame/TypeBack1"]
-texture_filter = 1
-layout_mode = 0
-offset_left = 1.0
-offset_top = 2.0
-offset_right = 17.0
-offset_bottom = 18.0
+offset_left = 3.5
+offset_top = 2.5
+offset_right = 19.5
+offset_bottom = 18.5
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 
@@ -657,23 +672,59 @@ offset_right = 35.0
 offset_bottom = 23.0
 mouse_filter = 2
 
-[node name="NearBBox" parent="Ui/Hud/Doubles" node_paths=PackedStringArray("type_icons", "type_backs")]
-type_icons = [NodePath("Frame/TypeBack1/Type1"), NodePath("Frame/TypeBack2/Type2")]
+[node name="NearBBox" parent="Ui/Hud/Doubles" node_paths=PackedStringArray("type_icons", "type_backs", "lone_type_icon")]
+type_icons = [NodePath("Frame/TypeFrame/Type1"), NodePath("Frame/TypeFrame/Type2")]
 type_backs = [NodePath("Frame/TypeBack1"), NodePath("Frame/TypeBack2")]
+lone_type_icon = NodePath("Frame/TypeFrame/TypeLone")
 type_textures = ExtResource("types")
 style = ExtResource("style")
 
-[node name="TypeBack2" type="TextureRect" parent="Ui/Hud/Doubles/NearBBox/Frame" index="0"]
+[node name="TypeBack1" type="TextureRect" parent="Ui/Hud/Doubles/NearBBox/Frame" index="0"]
 texture_filter = 1
 layout_mode = 0
-offset_left = -16.0
+offset_left = -11.0
 offset_top = 16.0
-offset_right = 16.0
+offset_right = 21.0
 offset_bottom = 32.0
 mouse_filter = 2
 texture = ExtResource("back_own")
 
-[node name="Shade" type="TextureRect" parent="Ui/Hud/Doubles/NearBBox/Frame/TypeBack2"]
+[node name="TypeBack2" type="TextureRect" parent="Ui/Hud/Doubles/NearBBox/Frame" index="1"]
+texture_filter = 1
+layout_mode = 0
+offset_left = -11.0
+offset_top = 16.0
+offset_right = 21.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("back_own_low")
+
+[node name="Split" type="TextureRect" parent="Ui/Hud/Doubles/NearBBox/Frame/TypeBack2"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("split_own")
+
+[node name="SplitEdge" type="TextureRect" parent="Ui/Hud/Doubles/NearBBox/Frame/TypeBack2"]
+modulate = Color(0, 0, 0, 0.3)
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("split_edge_own")
+
+[node name="TypeFrame" type="Control" parent="Ui/Hud/Doubles/NearBBox/Frame" index="2"]
+layout_mode = 0
+offset_left = -11.0
+offset_top = 16.0
+offset_right = 21.0
+offset_bottom = 32.0
+mouse_filter = 2
+
+[node name="Shade" type="TextureRect" parent="Ui/Hud/Doubles/NearBBox/Frame/TypeFrame"]
 modulate = Color(0, 0, 0, 0.16)
 texture_filter = 1
 layout_mode = 0
@@ -682,17 +733,7 @@ offset_bottom = 16.0
 mouse_filter = 2
 texture = ExtResource("shade_own")
 
-[node name="Light" type="TextureRect" parent="Ui/Hud/Doubles/NearBBox/Frame/TypeBack2"]
-visible = false
-modulate = Color(1, 1, 1, 0.28)
-texture_filter = 1
-layout_mode = 0
-offset_right = 32.0
-offset_bottom = 16.0
-mouse_filter = 2
-texture = ExtResource("light_own")
-
-[node name="Edge" type="TextureRect" parent="Ui/Hud/Doubles/NearBBox/Frame/TypeBack2"]
+[node name="Edge" type="TextureRect" parent="Ui/Hud/Doubles/NearBBox/Frame/TypeFrame"]
 modulate = Color(0, 0, 0, 0.3)
 texture_filter = 1
 layout_mode = 0
@@ -701,7 +742,7 @@ offset_bottom = 16.0
 mouse_filter = 2
 texture = ExtResource("edge_own")
 
-[node name="Border" type="TextureRect" parent="Ui/Hud/Doubles/NearBBox/Frame/TypeBack2"]
+[node name="Border" type="TextureRect" parent="Ui/Hud/Doubles/NearBBox/Frame/TypeFrame"]
 texture_filter = 1
 layout_mode = 0
 offset_right = 32.0
@@ -709,69 +750,34 @@ offset_bottom = 16.0
 mouse_filter = 2
 texture = ExtResource("border_own")
 
-[node name="Type2" type="TextureRect" parent="Ui/Hud/Doubles/NearBBox/Frame/TypeBack2"]
+[node name="Type1" type="TextureRect" parent="Ui/Hud/Doubles/NearBBox/Frame/TypeFrame"]
 texture_filter = 1
 layout_mode = 0
-offset_left = 1.0
-offset_top = 2.0
-offset_right = 17.0
-offset_bottom = 18.0
+offset_left = 4.0
+offset_top = -1.0
+offset_right = 20.0
+offset_bottom = 15.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 
-[node name="TypeBack1" type="TextureRect" parent="Ui/Hud/Doubles/NearBBox/Frame" index="1"]
+[node name="Type2" type="TextureRect" parent="Ui/Hud/Doubles/NearBBox/Frame/TypeFrame"]
 texture_filter = 1
 layout_mode = 0
-offset_left = -8.0
-offset_top = 16.0
-offset_right = 24.0
-offset_bottom = 32.0
+offset_left = 5.5
+offset_top = 5.0
+offset_right = 21.5
+offset_bottom = 21.0
+scale = Vector2(0.5, 0.5)
 mouse_filter = 2
-texture = ExtResource("back_own")
 
-[node name="Shade" type="TextureRect" parent="Ui/Hud/Doubles/NearBBox/Frame/TypeBack1"]
-modulate = Color(0, 0, 0, 0.16)
-texture_filter = 1
-layout_mode = 0
-offset_right = 32.0
-offset_bottom = 16.0
-mouse_filter = 2
-texture = ExtResource("shade_own")
-
-[node name="Light" type="TextureRect" parent="Ui/Hud/Doubles/NearBBox/Frame/TypeBack1"]
+[node name="TypeLone" type="TextureRect" parent="Ui/Hud/Doubles/NearBBox/Frame/TypeFrame"]
 visible = false
-modulate = Color(1, 1, 1, 0.28)
 texture_filter = 1
 layout_mode = 0
-offset_right = 32.0
-offset_bottom = 16.0
-mouse_filter = 2
-texture = ExtResource("light_own")
-
-[node name="Edge" type="TextureRect" parent="Ui/Hud/Doubles/NearBBox/Frame/TypeBack1"]
-modulate = Color(0, 0, 0, 0.3)
-texture_filter = 1
-layout_mode = 0
-offset_right = 32.0
-offset_bottom = 16.0
-mouse_filter = 2
-texture = ExtResource("edge_own")
-
-[node name="Border" type="TextureRect" parent="Ui/Hud/Doubles/NearBBox/Frame/TypeBack1"]
-texture_filter = 1
-layout_mode = 0
-offset_right = 32.0
-offset_bottom = 16.0
-mouse_filter = 2
-texture = ExtResource("border_own")
-
-[node name="Type1" type="TextureRect" parent="Ui/Hud/Doubles/NearBBox/Frame/TypeBack1"]
-texture_filter = 1
-layout_mode = 0
-offset_left = 1.0
-offset_top = 2.0
-offset_right = 17.0
-offset_bottom = 18.0
+offset_left = 3.5
+offset_top = 2.5
+offset_right = 19.5
+offset_bottom = 18.5
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 

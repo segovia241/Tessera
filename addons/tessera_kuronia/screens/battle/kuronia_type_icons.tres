@@ -1,12 +1,14 @@
 [gd_resource type="Resource" script_class="TPartyTextureSet" format=3]
 
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/party/ui/t_party_texture_set.gd" id="1"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/electric.png" id="electric"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/fire.png" id="fire"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/flying.png" id="flying"]
 
 [resource]
 script = ExtResource("1")
 textures = Dictionary[String, Texture2D]({
+"electric": ExtResource("electric"),
 "fire": ExtResource("fire"),
 "flying": ExtResource("flying")
 })
