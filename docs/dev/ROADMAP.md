@@ -44,7 +44,7 @@ feature some games use.
 | Character generator (faces, walking sprites, battlers from parts) | yes | missing | full | |
 | Resource manager (import/preview images and sounds) | yes | partial | core | Species art and bulk import; music loop tool; no general importer for sheets, tilesets, sounds. |
 | Plugin manager (enable, order, parameters) | yes | partial | full | Modules (`TModuleRegistry`) and registries (`TScript.register`, `TStartMenu.register`...); no per-project plugin list with parameters. |
-| Playtest from the editor | yes | partial | core | `TProjectRunner` runs the project on desktop; not on mobile; no start at the current cell. |
+| Playtest from the editor | yes | partial | core | `TProjectRunner` runs the project on desktop (the game starts only after an import that exits with 0; a crashed import is run once more, then the editor says so: the engine sometimes crashes on a project's first import, `tests/app/test_project_runner.gd`); not on mobile; no start at the current cell. |
 | Test battle from the database | yes | missing | full | The debug menu starts wild battles. |
 | Event search (by switch, variable, text) | yes | missing | full | |
 | Script editor with highlight and errors | no (JS plugins) | missing | core | `.pks` scripts are written outside the app. |

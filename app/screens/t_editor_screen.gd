@@ -418,6 +418,8 @@ func play_project() -> bool:
 func _poll_play() -> void:
 	while play_runner != null and is_inside_tree() and play_runner.poll() == TProjectRunner.State.IMPORTING:
 		await get_tree().create_timer(0.25).timeout
+	if play_runner != null and play_runner.state == TProjectRunner.State.FAILED and is_inside_tree():
+		TToast.show_message(self, tr("APP_EDITOR_PLAY_IMPORT_FAILED").format({"code": play_runner.import_exit_code}), TToast.KIND_ERROR)
 	if play_runner != null and play_button != null and is_instance_valid(play_button):
 		play_button.disabled = false
 
