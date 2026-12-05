@@ -1,3 +1,12 @@
 keys,en,es
 KURONIA_TITLE_PRESS_START,PRESS START,PULSA START
 KURONIA_TEMPLATE_HINT,"Kuronia: the Pokémon B2W2 template with Kuronia's own screens (its title, for now).","Kuronia: la plantilla Pokémon B2W2 con las pantallas propias de Kuronia (por ahora, su título)."
+KURONIA_MENU_TITLE,Menu,Menú
+KURONIA_MENU_PARTY,Party,Equipo
+KURONIA_MENU_POKEDEX,Pokédex,Pokédex
+KURONIA_MENU_PC,PC Storage,Cajas PC
+KURONIA_MENU_TOWN_MAP,Town Map,Mapa
+START_MENU_DESC_POKEDEX,See the Pokémon you have seen and caught.,Consulta los Pokémon que has visto y capturado.
+START_MENU_DESC_BOX,Move Pokémon between your party and the PC boxes.,Mueve Pokémon entre tu equipo y las cajas del PC.
+START_MENU_DESC_TOWN_MAP,See where you are in the region.,Mira dónde estás en la región.
+KURONIA_MENU_SHORTCUT,[{button}] {entry},[{button}] {entry}

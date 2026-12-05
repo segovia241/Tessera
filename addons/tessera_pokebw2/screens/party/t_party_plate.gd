@@ -40,8 +40,12 @@ enum State { NORMAL, SELECTED, MARKED, MARKED_SELECTED }
 @export var female_color: Color = Color8(255, 77, 90)
 ## Translation key of the level, with `{level}`.
 @export var level_key: String = "PARTY_LEVEL"
+## Shows the level also while the status icon shows. B2W2 shows one or the other.
+@export var level_with_status: bool = false
 ## Translation key of the HP numbers, with `{hp}` and `{max}`.
 @export var hp_key: String = "PARTY_HP"
+## Width of a full HP fill. 0: the width of `hp_bar` less a pixel on each side, followed when the
+## bar changes size (a bar that shares its row with the numbers).
 @export var hp_fill_width: float = 48.0
 @export var hp_colors_top: Dictionary[String, Color] = {"green": Color8(98, 255, 98), "yellow": Color8(255, 222, 0), "red": Color8(255, 156, 156)}
 @export var hp_colors_bottom: Dictionary[String, Color] = {"green": Color8(24, 197, 32), "yellow": Color8(238, 172, 0), "red": Color8(255, 74, 57)}
@@ -70,11 +74,15 @@ var slide_step: int = 0:
 		_place_slide()
 
 var _ticks: int = 0
+var _hp_left: float = -1.0
+var _hp_top: int = 0
 var _rest: Vector2 = Vector2.ZERO
 var _rest_known: bool = false
 
 
 func _ready() -> void:
+	if hp_fill_width <= 0.0 and hp_bar != null and not hp_bar.resized.is_connected(_on_hp_bar_resized):
+		hp_bar.resized.connect(_on_hp_bar_resized)
 	show_pokemon(pokemon, index)
 
 
@@ -121,18 +129,28 @@ func animate_hp(from_hp: int, to_hp: int, seconds: float) -> void:
 
 ## Draws `left` of `top` HP on the label and the bar (a negative `left`: no numbers, an egg).
 func _show_hp(left: float, top: int) -> void:
+	_hp_left = left
+	_hp_top = top
 	var shown: int = clampi(roundi(left), 0, top)
 	if hp_label != null:
 		hp_label.text = "" if left < 0.0 else tr(hp_key).format({"hp": shown, "max": top})
 	var ratio: float = float(shown) / float(maxi(1, top))
 	var color: String = "green" if ratio > 0.5 else ("yellow" if ratio > 0.2 else "red")
-	var width: float = 0.0 if shown <= 0 else maxf(1.0, floorf(hp_fill_width * ratio))
+	var full: float = hp_fill_width
+	if full <= 0.0:
+		full = maxf(hp_bar.size.x - 2.0, 0.0) if hp_bar != null else 0.0
+	var width: float = 0.0 if shown <= 0 else maxf(1.0, floorf(full * ratio))
 	if hp_fill_top != null:
 		hp_fill_top.color = hp_colors_top.get(color, Color.WHITE)
 		hp_fill_top.size.x = width
 	if hp_fill_bottom != null:
 		hp_fill_bottom.color = hp_colors_bottom.get(color, Color.WHITE)
 		hp_fill_bottom.size.x = width
+
+
+func _on_hp_bar_resized() -> void:
+	if pokemon != null:
+		_show_hp(_hp_left, _hp_top)
 
 
 ## The status icon key shown instead of the level, "" when the level shows.
@@ -165,7 +183,7 @@ func _fill(value: TPokemon) -> void:
 			gender_label.add_theme_color_override(&"font_color", female_color)
 		gender_label.text = symbol
 	if level_label != null:
-		level_label.text = "" if value.egg or not key.is_empty() else tr(level_key).format({"level": value.level})
+		level_label.text = "" if value.egg or (not key.is_empty() and not level_with_status) else tr(level_key).format({"level": value.level})
 	if hp_bar != null:
 		hp_bar.visible = not value.egg
 	_show_hp(-1.0 if value.egg else float(left), top)

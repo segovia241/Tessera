@@ -15,6 +15,7 @@ func run() -> void:
 	await _test_summary_pad()
 	await _test_summary_click()
 	await _test_save_preview()
+	await _test_party_panel()
 	TGameScreens.close_all()
 	await _frames(2)
 
@@ -477,6 +478,48 @@ func _test_summary_click() -> void:
 	top.close_button.pressed.emit()
 	check(not TGameScreens.any_open(), "summary click: the X closes every screen")
 	await _frames(2)
+
+
+func _test_party_panel() -> void:
+	var current: TParty = TParty.current()
+	var kept: Array[TPokemon] = current.members.duplicate()
+	current.members.assign(_fresh_party().members.slice(0, 3))
+	var scene: PackedScene = load("res://addons/tessera_pokebw2/screens/party/party_plate.tscn") as PackedScene
+	var panel: TPartyPanel = TPartyPanel.new()
+	for i: int in 6:
+		var plate: TPartyPlate = scene.instantiate() as TPartyPlate
+		panel.add_child(plate)
+		panel.plates.append(plate)
+	root.add_child(panel)
+	await _frames(1)
+	var shown: int = 0
+	for plate: TPartyPlate in panel.plates:
+		if plate.visible:
+			shown += 1
+	check(shown == 3 and panel.plates[0].pokemon == current.members[0] and panel.plates[0].leader, "panel: one plate per member of the party being played, the first as leader")
+	current.members.remove_at(2)
+	TGameScreens.events().screen_closed.emit(null, null)
+	check(not panel.plates[2].visible and panel.plates[1].pokemon == current.members[1], "panel: it shows the party again when a screen closes")
+	panel.show_empty = true
+	panel.refresh()
+	check(panel.plates[5].visible and panel.plates[5].pokemon == null, "panel: show_empty keeps the plates past the party, empty")
+	var plate: TPartyPlate = panel.plates[0]
+	var sick: TPokemon = current.members[0]
+	sick.status = "psn"
+	plate.show_pokemon(sick, 0)
+	check(plate.level_label.text.is_empty(), "plate: as in B2W2 the status icon takes the level's place")
+	plate.level_with_status = true
+	plate.show_pokemon(sick, 0)
+	check(not plate.level_label.text.is_empty(), "plate: level_with_status keeps the level beside the status")
+	sick.status = ""
+	plate.hp_fill_width = 0.0
+	plate.hp_bar.size.x = 80.0
+	sick.hp = sick.max_hp()
+	plate.show_pokemon(sick, 0)
+	check(is_equal_approx(plate.hp_fill_top.size.x, 78.0), "plate: hp_fill_width 0 fills the bar's own width (%.0f)" % plate.hp_fill_top.size.x)
+	panel.queue_free()
+	current.members.assign(kept)
+	await _frames(1)
 
 
 func _test_save_preview() -> void:

@@ -170,6 +170,18 @@ To try it in the test game without changing its settings (copy this folder into
   few seconds, of the fade out after a press and of the menu opened next.
 - `TesseraTestKit/kuronia/play.gd`: opens the title for the owner to try by hand.
 
+### Pause menu (not wired yet)
+
+`screens/start_menu/kuronia_start_menu.tscn` (the runtime's `TStartMenuScreen`): the entries in a
+column on the left in Emerald's order (`BuildNormalStartMenu`): Pokédex, Pokémon, Bag, Town Map
+(where Emerald has the PokéNav), PC Storage (the `box` screen), Save and Options. Pokédex and Town
+Map are rows of this scene only (`own_entries`) and open nothing until those screens exist. Link
+and Debug are not listed: Link opens with the `multiplayer_menu` action (− by default), written at
+the bottom right. On the right the party in 2x3 (`TPartyPanel`, `kuronia_party_plate.tscn` on
+`TPartyPlate`: icon, name and gender, level always shown, status under the name, HP bar with the
+numbers beside it), filled again whenever a screen above closes. It opens only where
+`tessera/screens/start_menu` points to it. Try it with TesseraTestKit `kuronia/night_pause.gd`.
+
 ## Left in Tessera
 
 General features added to Tessera while making Kuronia (they stay after removing it):
@@ -182,6 +194,16 @@ General features added to Tessera while making Kuronia (they stay after removing
   `TesseraScreenHost` renders the screens at the window's resolution in HD. Docs:
   `docs/dev/ARCHITECTURE.md` (Display), `docs/user/GETTING_STARTED.md`; tests:
   `tests/ui/test_game_screens.gd`, `tests/app/test_project_service.gd`.
+
+- Save previews and the screen stack (2026-12-04, night title): `TBw2PlayerSavePreview`,
+  `TBagSavePreview`, `TBw2PokedexSavePreview`, `inner_previews` on the state and party previews,
+  the party preview's rows (`per_row`, `balance_rows`, `rise`, `overlap_share`, `row_widths`),
+  `TPokemonPicture.fit_width`, the title's `return_animation`, and each screen drawn above the one
+  under it (`TGameScreens.SCREEN_Z_STEP`). Tests: `tests/pokebw2/party/test_party_screens.gd`,
+  `tests/ui/test_title.gd`, `tests/ui/test_game_screens.gd`.
+- In-game menu (2026-12-04): `TStartMenuScreen.entry_ids`, `own_entries` (`TStartMenuItem`),
+  `shortcuts`; `TPartyPanel`; `TPartyPlate.level_with_status` and `hp_fill_width` 0. Tests:
+  `tests/ui/test_start_menu.gd`, `tests/pokebw2/party/test_party_screens.gd`.
 
 ## Removing Kuronia
 

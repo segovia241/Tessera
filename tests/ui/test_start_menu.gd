@@ -60,6 +60,7 @@ func run() -> void:
 			check(not TGameScreens.any_open(), "touching Back closes it")
 		await _frames(4)
 	await _test_save_closes_menu()
+	await _test_own_list()
 	for pad: int in [TPad.X, TPad.B, TPad.A]:
 		_event(pad, false)
 	map.queue_free()
@@ -83,6 +84,37 @@ func _press(pad: int) -> void:
 	await _frames(2)
 	_event(pad, false)
 	await _frames(2)
+
+
+func _test_own_list() -> void:
+	var scene: PackedScene = load(TGameScreens.scene_path(TStartMenu.SCREEN_ID)) as PackedScene
+	var menu: TStartMenuScreen = scene.instantiate() as TStartMenuScreen
+	var own: TStartMenuItem = TStartMenuItem.new()
+	own.id = &"town_map"
+	own.title_key = "TOWN_MAP"
+	own.screen_id = &"town_map"
+	menu.entry_ids = [TOptionsScreen.SCREEN_ID, &"town_map", &"nothing", TSaveScreen.SCREEN_ID] as Array[StringName]
+	menu.own_entries = [own] as Array[TStartMenuItem]
+	menu.shortcuts = {&"pause": TSaveScreen.SCREEN_ID} as Dictionary[StringName, StringName]
+	menu.shortcut_label = Label.new()
+	menu.add_child(menu.shortcut_label)
+	TGameScreens.push(self, menu, TStartMenu.SCREEN_ID)
+	await _frames(2)
+	var ids: Array[StringName] = []
+	for row: TStartMenuEntryRow in menu.entry_rows:
+		ids.append(row.entry.id)
+	check_eq(ids, [TOptionsScreen.SCREEN_ID, &"town_map", TSaveScreen.SCREEN_ID] as Array[StringName], "own list: entry_ids lists those entries in that order, its own ones too, and skips unknown ids")
+	check(menu.shortcut_label.visible and menu.shortcut_label.text.contains("+"), "own list: the shortcut shows its button (%s)" % menu.shortcut_label.text)
+	_event(TPad.PLUS, true)
+	await _frames(20)
+	_event(TPad.PLUS, false)
+	check(TGameScreens.top() != null and TGameScreens.top().screen_id == TSaveScreen.SCREEN_ID, "own list: the shortcut's button opens its entry")
+	TGameScreens.close_all()
+	await _frames(2)
+	var label: Label = Label.new()
+	label.add_theme_font_override(&"font", load("res://addons/tessera_pokebw2/fonts/power_clear.ttf") as Font)
+	check_eq(TStartMenuScreen.plain_label("−", label), "-", "own list: a sign the font lacks is written plainly")
+	label.free()
 
 
 func _test_save_closes_menu() -> void:

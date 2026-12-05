@@ -77,7 +77,11 @@ reopen it). Turn it off per player with `menu_on_action`. The plain default
 (`addons/tessera_runtime/screens/start_menu/`, `TStartMenuScreen` on `TCursorScreen`) lists
 `TStartMenu.entries()`, one `start_menu_entry.tscn` each; pad or click opens the entry's screen,
 which returns to the menu when it closes; X or B closes it. It is not opaque, so the map stays
-visible. Test: `tests/ui/test_start_menu.gd`.
+visible. A game's own menu scene can list only some entries in its own order (`entry_ids`), add
+rows only it has (`own_entries`, `TStartMenuItem`: id, title, screen) and choose an entry with a
+game action instead of a row (`shortcuts`, action to entry id, written in `shortcut_label` with the
+action's button; signs the font lacks, such as the − button, are written plainly). Left empty, it
+lists every registered entry. Test: `tests/ui/test_start_menu.gd`.
 
 ## Boot
 

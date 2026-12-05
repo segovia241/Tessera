@@ -1,0 +1,193 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/party/t_party_plate.gd" id="1"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/party/ui/status_icons.tres" id="status"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/party/item.png" id="item"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/party/mail.png" id="mail"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/party/ui/pokemon_picture.tscn" id="picture"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/pbs/pkmndp.ttf" id="pixel_font"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="space_font"]
+
+[sub_resource type="FontVariation" id="name_font"]
+fallbacks = Array[Font]([ExtResource("space_font")])
+base_font = ExtResource("pixel_font")
+spacing_glyph = 0
+
+[sub_resource type="FontVariation" id="text_font"]
+fallbacks = Array[Font]([ExtResource("space_font")])
+base_font = ExtResource("pixel_font")
+spacing_glyph = 0
+
+[node name="KuroniaPartyPlate" type="Control" node_paths=PackedStringArray("content", "picture", "name_label", "gender_label", "level_label", "hp_label", "hp_bar", "hp_fill_top", "hp_fill_bottom", "item_mark", "status_icon")]
+custom_minimum_size = Vector2(208, 44)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 208.0
+offset_bottom = 44.0
+mouse_filter = 2
+script = ExtResource("1")
+content = NodePath("Content")
+picture = NodePath("Content/Picture")
+name_label = NodePath("Content/NameRow/Name")
+gender_label = NodePath("Content/NameRow/Gender")
+level_label = NodePath("Content/Level")
+hp_label = NodePath("Content/HpRow/Hp")
+hp_bar = NodePath("Content/HpRow/HpBar")
+hp_fill_top = NodePath("Content/HpRow/HpBar/FillTop")
+hp_fill_bottom = NodePath("Content/HpRow/HpBar/FillBottom")
+item_mark = NodePath("Content/Item")
+status_icon = NodePath("Content/Status")
+status_icons = ExtResource("status")
+item_texture = ExtResource("item")
+mail_texture = ExtResource("mail")
+hp_fill_width = 0.0
+level_with_status = true
+picture_position = Vector2(8, 6)
+picture_selected_position = Vector2(8, 6)
+
+[node name="Back" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.102, 0.137, 0.165, 0.94)
+
+[node name="Stripe" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 3.0
+offset_bottom = 44.0
+mouse_filter = 2
+color = Color(0.133, 0.655, 0.992, 1)
+
+[node name="Content" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Picture" parent="Content" instance=ExtResource("picture")]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 40.0
+offset_bottom = 38.0
+
+[node name="NameRow" type="HBoxContainer" parent="Content"]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 4.0
+offset_right = 150.0
+offset_bottom = 16.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Name" type="Label" parent="Content/NameRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.035, 0.11, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = SubResource("text_font")
+theme_override_font_sizes/font_size = 13
+text = "Snivy"
+vertical_alignment = 1
+
+[node name="Gender" type="Label" parent="Content/NameRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.035, 0.11, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = SubResource("text_font")
+theme_override_font_sizes/font_size = 13
+text = "♂"
+vertical_alignment = 1
+
+[node name="Status" type="TextureRect" parent="Content"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 47.0
+offset_top = 19.0
+offset_right = 85.0
+offset_bottom = 29.0
+mouse_filter = 2
+stretch_mode = 2
+
+[node name="Level" type="Label" parent="Content"]
+layout_mode = 0
+offset_left = 152
+offset_top = 4
+offset_right = 202
+offset_bottom = 16
+theme_override_colors/font_color = Color(0.706, 0.741, 0.788, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.035, 0.11, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = SubResource("text_font")
+theme_override_font_sizes/font_size = 13
+text = "Nv.30"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Item" type="TextureRect" parent="Content"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 30.0
+offset_top = 30.0
+offset_right = 38.0
+offset_bottom = 38.0
+mouse_filter = 2
+texture = ExtResource("item")
+stretch_mode = 2
+
+[node name="HpRow" type="HBoxContainer" parent="Content"]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 26.0
+offset_right = 202.0
+offset_bottom = 38.0
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="HpBar" type="ColorRect" parent="Content/HpRow"]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.043, 0.063, 0.078, 1)
+
+[node name="FillTop" type="ColorRect" parent="Content/HpRow/HpBar"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 91.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(0.384, 1, 0.384, 1)
+
+[node name="FillBottom" type="ColorRect" parent="Content/HpRow/HpBar"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 3.0
+offset_right = 91.0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(0.094, 0.773, 0.125, 1)
+
+[node name="Hp" type="Label" parent="Content/HpRow"]
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.035, 0.11, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = SubResource("text_font")
+theme_override_font_sizes/font_size = 13
+text = "58 / 60"
+horizontal_alignment = 2
+vertical_alignment = 1
