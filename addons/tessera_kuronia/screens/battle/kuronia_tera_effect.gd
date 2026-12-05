@@ -8,6 +8,8 @@ extends TBattleMechanicEffect
 ##   3. the crystals break, their pieces fly, and the Pokémon is left crystallized: its own
 ##      picture in the colour of its Tera type, in facets that shine (`kuronia_tera_crystal.gdshader`,
 ##      drawn over it);
+##   The crystals and the crystallized picture are drawn right over their own Pokémon, under
+##   the Pokémon that stand in front of it.
 ##   4. the light comes back. The effect stays, keeping that look, until the Pokémon leaves the
 ##      field, faints or is no longer Terastallized.
 ## The HP boxes and the message window fade out while it plays (`hide_hp_boxes`,
@@ -76,6 +78,7 @@ var _flash: float = 0.0
 var _shown: float = 0.0
 var _lasting: bool = false
 var _over: Sprite2D = null
+var _near: Node2D = null
 var _dot: Texture2D = null
 var _shards: PackedVector3Array = PackedVector3Array()
 var _motes: PackedVector3Array = PackedVector3Array()
@@ -96,7 +99,8 @@ func setup(target: TBattleSlot, play_speed: float) -> void:
 	shader_material.shader = CRYSTAL_SHADER
 	_over.material = shader_material
 	_over.visible = false
-	add_child(_over)
+	_near = _sibling(&"EffectTera", slot.get_index() + 1)
+	_near.add_child(_over)
 	if crystal_texture != null:
 		for i: int in crystal_places.size():
 			var stone: Sprite2D = Sprite2D.new()
@@ -106,7 +110,7 @@ func setup(target: TBattleSlot, play_speed: float) -> void:
 			stone.region_enabled = true
 			stone.flip_h = i % 2 == 1
 			stone.visible = false
-			add_child(stone)
+			_near.add_child(stone)
 			_stones.append(stone)
 	for i: int in maxi(0, shard_count):
 		_shards.append(Vector3(_rng.randf_range(-1.0, 1.0), _rng.randf_range(-1.0, 0.4), _rng.randf()))
