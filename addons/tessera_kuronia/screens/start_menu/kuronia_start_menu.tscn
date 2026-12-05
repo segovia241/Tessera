@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/start_menu/kuronia_party_plate.tscn" id="plate"]
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/party/ui/t_party_panel.gd" id="panel"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/screens/start_menu/t_start_menu_item.gd" id="item"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/start_menu/pattern.png" id="pattern"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/intro/t_bw2_gender_tint.gd" id="tint"]
 [ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/pbs/pkmndp.ttf" id="pixel_font"]
 [ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="space_font"]
 
@@ -12,6 +14,15 @@
 fallbacks = Array[Font]([ExtResource("space_font")])
 base_font = ExtResource("pixel_font")
 spacing_glyph = 0
+
+[sub_resource type="Gradient" id="white"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="white_texture"]
+gradient = SubResource("white")
+width = 64
+height = 64
 
 [sub_resource type="Resource" id="item_pokedex"]
 script = ExtResource("item")
@@ -31,7 +42,7 @@ id = &"town_map"
 title_key = "KURONIA_MENU_TOWN_MAP"
 screen_id = &"town_map"
 
-[node name="KuroniaStartMenu" type="Control" node_paths=PackedStringArray("rows", "description_label", "shortcut_label")]
+[node name="KuroniaStartMenu" type="Control" node_paths=PackedStringArray("rows", "shortcut_label")]
 custom_minimum_size = Vector2(640, 360)
 layout_mode = 3
 anchors_preset = 15
@@ -42,21 +53,65 @@ grow_vertical = 2
 script = ExtResource("1")
 rows = NodePath("Options/Rows")
 entry_scene = ExtResource("entry")
-description_label = NodePath("Info/Description")
 entry_ids = Array[StringName]([&"pokedex", &"party", &"bag", &"town_map", &"box", &"save", &"options"])
 own_entries = Array[ExtResource("item")]([SubResource("item_pokedex"), SubResource("item_box"), SubResource("item_town_map")])
 shortcuts = Dictionary[StringName, StringName]({
 &"multiplayer_menu": &"link"
 })
-shortcut_label = NodePath("Info/Shortcut")
+shortcut_label = NodePath("Shortcut")
 shortcut_key = "KURONIA_MENU_SHORTCUT"
 
-[node name="Shade" type="ColorRect" parent="."]
+[node name="Background" type="TextureRect" parent="."]
 layout_mode = 0
 offset_right = 640.0
 offset_bottom = 360.0
 mouse_filter = 2
-color = Color(0.043, 0.063, 0.078, 0.35)
+texture = SubResource("white_texture")
+expand_mode = 1
+
+[node name="Pattern" type="TextureRect" parent="."]
+texture_filter = 4
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+texture = ExtResource("pattern")
+expand_mode = 1
+
+[node name="Tint" type="Node" parent="Pattern"]
+script = ExtResource("tint")
+boy_color = Color(0.11, 0.22, 0.45, 1)
+girl_color = Color(0.45, 0.12, 0.27, 1)
+
+[node name="TopBar" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 26.0
+mouse_filter = 2
+color = Color(0.043, 0.063, 0.078, 1)
+
+[node name="Line" type="ColorRect" parent="TopBar"]
+layout_mode = 0
+offset_top = 26.0
+offset_right = 640.0
+offset_bottom = 27.0
+mouse_filter = 2
+color = Color(0.133, 0.655, 0.992, 1)
+
+[node name="BottomBar" type="ColorRect" parent="."]
+layout_mode = 0
+offset_top = 332.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.043, 0.063, 0.078, 1)
+
+[node name="Line" type="ColorRect" parent="BottomBar"]
+layout_mode = 0
+offset_top = -1.0
+offset_right = 640.0
+mouse_filter = 2
+color = Color(0.133, 0.655, 0.992, 1)
 
 [node name="Options" type="Control" parent="."]
 layout_mode = 0
@@ -65,36 +120,6 @@ offset_top = 16.0
 offset_right = 186.0
 offset_bottom = 300.0
 mouse_filter = 2
-
-[node name="Header" type="Control" parent="Options"]
-layout_mode = 0
-offset_left = 0
-offset_top = 0
-offset_right = 160
-offset_bottom = 20
-mouse_filter = 2
-
-[node name="Stripe" type="ColorRect" parent="Options/Header"]
-layout_mode = 0
-offset_top = 4.0
-offset_right = 4.0
-offset_bottom = 16.0
-mouse_filter = 2
-color = Color(0.133, 0.655, 0.992, 1)
-
-[node name="Label" type="Label" parent="Options/Header"]
-layout_mode = 0
-offset_left = 10.0
-offset_right = 160.0
-offset_bottom = 20.0
-theme_override_colors/font_color = Color(0.706, 0.741, 0.788, 1)
-theme_override_colors/font_outline_color = Color(0.02, 0.035, 0.11, 1)
-theme_override_constants/outline_size = 4
-theme_override_fonts/font = SubResource("text_font")
-theme_override_font_sizes/font_size = 13
-text = "KURONIA_MENU_TITLE"
-vertical_alignment = 1
-uppercase = true
 
 [node name="Rows" type="VBoxContainer" parent="Options"]
 layout_mode = 0
@@ -155,36 +180,6 @@ mouse_filter = 2
 script = ExtResource("panel")
 plates = [NodePath("Plates/Plate1"), NodePath("Plates/Plate2"), NodePath("Plates/Plate3"), NodePath("Plates/Plate4"), NodePath("Plates/Plate5"), NodePath("Plates/Plate6")]
 
-[node name="Header" type="Control" parent="Party"]
-layout_mode = 0
-offset_left = 0
-offset_top = 0
-offset_right = 216
-offset_bottom = 20
-mouse_filter = 2
-
-[node name="Stripe" type="ColorRect" parent="Party/Header"]
-layout_mode = 0
-offset_top = 4.0
-offset_right = 4.0
-offset_bottom = 16.0
-mouse_filter = 2
-color = Color(0.133, 0.655, 0.992, 1)
-
-[node name="Label" type="Label" parent="Party/Header"]
-layout_mode = 0
-offset_left = 10.0
-offset_right = 216.0
-offset_bottom = 20.0
-theme_override_colors/font_color = Color(0.706, 0.741, 0.788, 1)
-theme_override_colors/font_outline_color = Color(0.02, 0.035, 0.11, 1)
-theme_override_constants/outline_size = 4
-theme_override_fonts/font = SubResource("text_font")
-theme_override_font_sizes/font_size = 13
-text = "KURONIA_MENU_PARTY"
-vertical_alignment = 1
-uppercase = true
-
 [node name="Plates" type="GridContainer" parent="Party"]
 layout_mode = 0
 offset_top = 24.0
@@ -213,40 +208,12 @@ layout_mode = 2
 [node name="Plate6" parent="Party/Plates" instance=ExtResource("plate")]
 layout_mode = 2
 
-[node name="Info" type="ColorRect" parent="."]
+[node name="Shortcut" type="Label" parent="."]
 layout_mode = 0
-offset_left = 16.0
-offset_top = 316.0
+offset_left = 404.0
+offset_top = 337.0
 offset_right = 624.0
-offset_bottom = 344.0
-mouse_filter = 2
-color = Color(0.059, 0.086, 0.106, 0.94)
-
-[node name="Stripe" type="ColorRect" parent="Info"]
-layout_mode = 0
-offset_right = 4.0
-offset_bottom = 28.0
-mouse_filter = 2
-color = Color(0.133, 0.655, 0.992, 1)
-
-[node name="Description" type="Label" parent="Info"]
-layout_mode = 0
-offset_left = 14.0
-offset_right = 396.0
-offset_bottom = 28.0
-theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
-theme_override_colors/font_outline_color = Color(0.02, 0.035, 0.11, 1)
-theme_override_constants/outline_size = 4
-theme_override_fonts/font = SubResource("text_font")
-theme_override_font_sizes/font_size = 13
-text = "START_MENU_PROMPT"
-vertical_alignment = 1
-
-[node name="Shortcut" type="Label" parent="Info"]
-layout_mode = 0
-offset_left = 400.0
-offset_right = 598.0
-offset_bottom = 28.0
+offset_bottom = 355.0
 theme_override_colors/font_color = Color(0.706, 0.741, 0.788, 1)
 theme_override_colors/font_outline_color = Color(0.02, 0.035, 0.11, 1)
 theme_override_constants/outline_size = 4

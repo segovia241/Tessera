@@ -523,6 +523,18 @@ func _test_party_panel() -> void:
 
 
 func _test_save_preview() -> void:
+	var backdrop: TextureRect = TextureRect.new()
+	var tint: TBw2GenderTint = TBw2GenderTint.new()
+	backdrop.add_child(tint)
+	var kept_gender: int = TSave.state().get_var(TBw2PlayerLook.GENDER_VAR)
+	TSave.state().set_var(TBw2PlayerLook.GENDER_VAR, 1)
+	root.add_child(backdrop)
+	check(backdrop.modulate == tint.girl_color, "tint: a girl's colour on its parent")
+	TSave.state().set_var(TBw2PlayerLook.GENDER_VAR, 0)
+	tint.apply()
+	check(backdrop.modulate == tint.boy_color, "tint: a boy's colour")
+	TSave.state().set_var(TBw2PlayerLook.GENDER_VAR, kept_gender)
+	backdrop.queue_free()
 	check_eq([TPokemon.hp_band_of(60, 100), TPokemon.hp_band_of(50, 100), TPokemon.hp_band_of(21, 100), TPokemon.hp_band_of(20, 100), TPokemon.hp_band_of(0, 100)], ["green", "yellow", "yellow", "red", ""], "pokemon: the HP bands of B2W2's gauges, decided by the Pokémon")
 	var carrier: TPokemon = _fresh_party().members[0]
 	carrier.pokerus = 0x11

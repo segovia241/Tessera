@@ -179,7 +179,10 @@ Map are rows of this scene only (`own_entries`) and open nothing until those scr
 and Debug are not listed: Link opens with the `multiplayer_menu` action (− by default), written at
 the bottom right. On the right the party in 2x3 (`TPartyPanel`, `kuronia_party_plate.tscn` on
 `TPartyPlate`: icon, name and gender, level always shown, status under the name, HP bar with the
-numbers beside it), filled again whenever a screen above closes. It opens only where
+numbers beside it), filled again whenever a screen above closes. Behind them a white `Background` and the
+`Pattern` (`art/start_menu/pattern.png`: the owner's `Kuronia Resources/pause-menu/fondo_formas.webp`
+made white with its darkness as opacity by `tools/make_pause_background.py`), tinted by the
+player's gender (`TBw2GenderTint`: navy for a boy, maroon for a girl); the white is not tinted. It opens only where
 `tessera/screens/start_menu` points to it. Try it with TesseraTestKit `kuronia/night_pause.gd`.
 
 ## Left in Tessera
