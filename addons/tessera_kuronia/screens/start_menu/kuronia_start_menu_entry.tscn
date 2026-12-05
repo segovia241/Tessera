@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c6045y7ebjosk" path="res://addons/tessera_runtime/screens/start_menu/t_start_menu_entry_row.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://c7vfgecf4kkmg" path="res://addons/tessera_kuronia/art/start_menu/menu_row.png" id="row"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/start_menu/menu_row_accent.png" id="row_accent"]
 [ext_resource type="Texture2D" uid="uid://di5sxgi75eenq" path="res://addons/tessera_kuronia/art/start_menu/menu_row_selected.png" id="row_selected"]
 [ext_resource type="FontFile" uid="uid://bfvv583q0no6t" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="space_font"]
 
@@ -28,6 +29,15 @@ offset_bottom = 48.0
 mouse_filter = 2
 texture = ExtResource("row")
 
+[node name="Accent" type="TextureRect" parent="."]
+modulate = Color(0.133, 0.655, 0.992, 1)
+texture_filter = 1
+layout_mode = 0
+offset_right = 170.0
+offset_bottom = 48.0
+mouse_filter = 2
+texture = ExtResource("row_accent")
+
 [node name="Selected" type="TextureRect" parent="." unique_id=274881080]
 visible = false
 texture_filter = 1
@@ -51,8 +61,9 @@ texture = ExtResource("row_selected")
 visible = false
 texture_filter = 1
 layout_mode = 0
+offset_left = 1.0
 offset_top = 8.0
-offset_right = 32.0
+offset_right = 33.0
 offset_bottom = 40.0
 mouse_filter = 2
 stretch_mode = 3

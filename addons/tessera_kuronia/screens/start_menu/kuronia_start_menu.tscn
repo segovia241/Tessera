@@ -28,6 +28,7 @@
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/trainer_card.png" id="icon_trainer_card"]
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/trainer_card_selected.png" id="icon_trainer_card_selected"]
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/start_menu/t_bw2_gender_icons.gd" id="gender_icons"]
+[ext_resource type="Script" path="res://addons/tessera_kuronia/screens/start_menu/kuronia_entry_tint.gd" id="entry_tint"]
 [ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/pbs/pkmndp.ttf" id="pixel_font"]
 [ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="space_font"]
 
@@ -282,4 +283,16 @@ girl_icons = Dictionary[StringName, Texture2D]({
 girl_selected_icons = Dictionary[StringName, Texture2D]({
 &"bag": ExtResource("icon_bag_girl_selected"),
 &"pokedex": ExtResource("icon_pokedex_girl_selected")
+})
+
+[node name="EntryTint" type="Node" parent="."]
+script = ExtResource("entry_tint")
+colors = Dictionary[StringName, Color]({
+&"bag": Color(0.133, 0.655, 0.992, 1),
+&"dexnav": Color(1, 0.5, 0.05, 1),
+&"options": Color(0.15, 0.9, 0.4, 1),
+&"pokedex": Color(1, 0.25, 0.3, 1),
+&"save": Color(0.85, 0.25, 1, 1),
+&"town_map": Color(0.2, 0.85, 0.7, 1),
+&"trainer_card": Color(1, 0.8, 0.1, 1)
 })

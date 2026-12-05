@@ -117,6 +117,8 @@ the game actions `page_previous` (L) and `page_next` (R).
 
 `TPartyScreen` (`party_screen.tscn`, screen id `party`). The scene has a `Stage` of 320×180 drawn
 at 2x; `plate_slots` are six nodes where `plate_scene` is added.
+A plate (`TPartyPlate`) shows its optional `shiny_mark` node on a shiny Pokémon; B2W2 has no such
+mark, so `party_plate.tscn` leaves it empty and Kuronia's pause menu plate sets it.
 
 - `args`: `mode` ("field" or "choose"), `party`, `cursor`, `can_cancel`, `prompt`, `on_choose`
   (`func(screen, index) -> bool`, awaited with the screen open and taking no input; true keeps it
