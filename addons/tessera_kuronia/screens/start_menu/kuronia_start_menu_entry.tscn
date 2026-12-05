@@ -13,11 +13,11 @@ base_font = ExtResource("menu_font")
 [sub_resource type="StyleBoxEmpty" id="flat"]
 
 [node name="KuroniaStartMenuEntry" type="Control" unique_id=249995404 node_paths=PackedStringArray("button", "title_label", "icon_rect", "selected_frame", "blink_frame")]
-custom_minimum_size = Vector2(170, 34)
+custom_minimum_size = Vector2(170, 48)
 layout_mode = 3
 anchors_preset = 0
 offset_right = 170.0
-offset_bottom = 34.0
+offset_bottom = 48.0
 script = ExtResource("1")
 button = NodePath("Button")
 title_label = NodePath("Title")
@@ -29,7 +29,7 @@ blink_frame = NodePath("Blink")
 texture_filter = 1
 layout_mode = 0
 offset_right = 170.0
-offset_bottom = 34.0
+offset_bottom = 48.0
 mouse_filter = 2
 texture = ExtResource("row")
 
@@ -38,7 +38,7 @@ visible = false
 texture_filter = 1
 layout_mode = 0
 offset_right = 170.0
-offset_bottom = 34.0
+offset_bottom = 48.0
 mouse_filter = 2
 texture = ExtResource("row_selected")
 
@@ -48,7 +48,7 @@ modulate = Color(1.6, 1.6, 1.6, 1)
 texture_filter = 1
 layout_mode = 0
 offset_right = 170.0
-offset_bottom = 34.0
+offset_bottom = 48.0
 mouse_filter = 2
 texture = ExtResource("row_selected")
 
@@ -57,9 +57,9 @@ visible = false
 texture_filter = 1
 layout_mode = 0
 offset_left = 1.0
-offset_top = 1.0
+offset_top = 8.0
 offset_right = 33.0
-offset_bottom = 33.0
+offset_bottom = 40.0
 mouse_filter = 2
 stretch_mode = 3
 
@@ -69,8 +69,9 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 37.0
-offset_top = 5.0
+offset_top = 15.0
 offset_right = -15.0
+offset_bottom = -5.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
@@ -88,6 +89,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 5.0
+offset_bottom = -5.0
 grow_horizontal = 2
 grow_vertical = 2
 focus_mode = 0

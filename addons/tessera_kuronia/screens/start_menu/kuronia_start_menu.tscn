@@ -84,7 +84,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
-rows = NodePath("Options/Rows")
+rows = NodePath("Options")
 entry_scene = ExtResource("entry")
 entry_ids = Array[StringName]([&"pokedex", &"dexnav", &"bag", &"town_map", &"trainer_card", &"save", &"options"])
 own_entries = Array[ExtResource("item")]([SubResource("item_pokedex"), SubResource("item_dexnav"), SubResource("item_trainer_card"), SubResource("item_box"), SubResource("item_town_map")])
@@ -168,61 +168,56 @@ offset_right = 640.0
 mouse_filter = 2
 color = Color(0.133, 0.655, 0.992, 1)
 
-[node name="Options" type="Control" parent="."]
+[node name="Options" type="VBoxContainer" parent="."]
 layout_mode = 0
 offset_left = 16.0
-offset_top = 16.0
+offset_top = 27.0
 offset_right = 186.0
-offset_bottom = 300.0
+offset_bottom = 332.0
 mouse_filter = 2
+theme_override_constants/separation = -8
+alignment = 1
 
-[node name="Rows" type="VBoxContainer" parent="Options"]
-layout_mode = 0
-offset_top = 20.0
-offset_right = 170.0
-offset_bottom = 310.0
-theme_override_constants/separation = 4
-
-[node name="Pokedex" parent="Options/Rows" instance=ExtResource("entry")]
+[node name="Pokedex" parent="Options" instance=ExtResource("entry")]
 layout_mode = 2
 
-[node name="Title" parent="Options/Rows/Pokedex" index="4"]
+[node name="Title" parent="Options/Pokedex" index="4"]
 text = "KURONIA_MENU_POKEDEX"
 
-[node name="Dexnav" parent="Options/Rows" instance=ExtResource("entry")]
+[node name="Dexnav" parent="Options" instance=ExtResource("entry")]
 layout_mode = 2
 
-[node name="Title" parent="Options/Rows/Dexnav" index="4"]
+[node name="Title" parent="Options/Dexnav" index="4"]
 text = "KURONIA_MENU_DEXNAV"
 
-[node name="Bag" parent="Options/Rows" instance=ExtResource("entry")]
+[node name="Bag" parent="Options" instance=ExtResource("entry")]
 layout_mode = 2
 
-[node name="Title" parent="Options/Rows/Bag" index="4"]
+[node name="Title" parent="Options/Bag" index="4"]
 text = "BAG_TITLE"
 
-[node name="TownMap" parent="Options/Rows" instance=ExtResource("entry")]
+[node name="TownMap" parent="Options" instance=ExtResource("entry")]
 layout_mode = 2
 
-[node name="Title" parent="Options/Rows/TownMap" index="4"]
+[node name="Title" parent="Options/TownMap" index="4"]
 text = "KURONIA_MENU_TOWN_MAP"
 
-[node name="TrainerCard" parent="Options/Rows" instance=ExtResource("entry")]
+[node name="TrainerCard" parent="Options" instance=ExtResource("entry")]
 layout_mode = 2
 
-[node name="Title" parent="Options/Rows/TrainerCard" index="4"]
+[node name="Title" parent="Options/TrainerCard" index="4"]
 text = "KURONIA_MENU_TRAINER_CARD"
 
-[node name="Save" parent="Options/Rows" instance=ExtResource("entry")]
+[node name="Save" parent="Options" instance=ExtResource("entry")]
 layout_mode = 2
 
-[node name="Title" parent="Options/Rows/Save" index="4"]
+[node name="Title" parent="Options/Save" index="4"]
 text = "SAVE_MENU_TITLE"
 
-[node name="Options" parent="Options/Rows" instance=ExtResource("entry")]
+[node name="Options" parent="Options" instance=ExtResource("entry")]
 layout_mode = 2
 
-[node name="Title" parent="Options/Rows/Options" index="4"]
+[node name="Title" parent="Options/Options" index="4"]
 text = "OPTIONS_TITLE"
 
 [node name="Party" type="Control" parent="." node_paths=PackedStringArray("plates")]
