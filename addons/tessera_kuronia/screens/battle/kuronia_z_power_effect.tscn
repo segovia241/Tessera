@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_kuronia/screens/battle/kuronia_z_power_effect.gd" id="1_script"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/battle/scene/effects/sfx/mega_charge.wav" id="2_charge"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/battle/scene/effects/sfx/mega_burst.wav" id="3_burst"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/battle/z_symbol.png" id="4_symbol"]
+
+[node name="KuroniaZPowerEffect" type="Node2D"]
+script = ExtResource("1_script")
+others_modulate = Color(0.55, 0.75, 1, 1)
+symbol_texture = ExtResource("4_symbol")
+sound_charge = ExtResource("2_charge")
+sound_burst = ExtResource("3_burst")

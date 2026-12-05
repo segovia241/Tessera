@@ -427,6 +427,9 @@ func play(event: TBattleEvent) -> void:
 			if z_slot != null:
 				await _focused(z_slot, effects.z_power.bind(z_slot))
 			await say(_text(&"BATTLE_MSG_ZPOWER", {"pokemon": name_of(event.actor)}))
+			await say(_text(&"BATTLE_MSG_ZPOWER_MOVE", {"pokemon": name_of(event.actor)}))
+			if z_slot != null:
+				await effects.z_power_end(z_slot)
 		"-terastallize":
 			state.apply(event)
 			_refresh_box(event.actor)

@@ -82,6 +82,9 @@ const BALL_WHITE: Color = Color(8.0, 8.0, 8.0, 1.0)
 ## `terastallize(slot, speed, color)` that plays it and may stay as the Pokémon's look. Empty
 ## (the default): a short pulse of the type's colour.
 @export var tera_scene: PackedScene
+## The Z-Power transition: a `TBattleMechanicEffect` with a method `z_power(slot, speed)` that
+## plays it and may stay until `z_power_end` (its method `end`). Empty (the default): a short pulse of `z_tint`.
+@export var z_scene: PackedScene
 ## Black 2 / White 2's effect (`TBw2EffectPlayer`: `rain`, `sun`, `sandstorm`, `hail`) played when a
 ## weather starts, by Showdown weather id. B2W2 has those four; the rest are Tessera's choice.
 @export var weather_effects: Dictionary[String, String] = {
@@ -149,6 +152,7 @@ const BALL_WHITE: Color = Color(8.0, 8.0, 8.0, 1.0)
 var speed: float = 1.0
 
 var _mega_effects: Dictionary[TBattleSlot, TBattleMegaEffect] = {}
+var _z_effects: Dictionary[TBattleSlot, TBattleMechanicEffect] = {}
 var _dynamax_effects: Dictionary[TBattleSlot, TBattleDynamaxEffect] = {}
 var _field_effects: Dictionary[String, TBattleFieldEffect] = {}
 var _ball: Sprite2D = null
@@ -725,7 +729,24 @@ func ultra_burst(slot: TBattleSlot) -> void:
 
 func z_power(slot: TBattleSlot) -> void:
 	effect_started.emit(&"z_power", slot)
+	if _can_play(slot, z_scene):
+		var effect: TBattleMechanicEffect = z_scene.instantiate() as TBattleMechanicEffect
+		if effect != null and effect.has_method(&"z_power"):
+			slot.get_parent().add_child(effect)
+			_z_effects[slot] = effect
+			await effect.call(&"z_power", slot, speed)
+			return
+		if effect != null:
+			effect.free()
 	await _pulse(slot, z_tint)
+
+
+## After the Z-Power's messages: the transition of `z_scene`, if it stayed, ends (its `end`).
+func z_power_end(slot: TBattleSlot) -> void:
+	var effect: TBattleMechanicEffect = _z_effects.get(slot)
+	_z_effects.erase(slot)
+	if effect != null and is_instance_valid(effect) and not effect.is_queued_for_deletion() and effect.has_method(&"end"):
+		await effect.call(&"end")
 
 
 func terastallize(slot: TBattleSlot, color: Color) -> void:

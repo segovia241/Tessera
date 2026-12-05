@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/back_foe.png" id="back_foe"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/border_foe.png" id="border_foe"]
 [ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/battle/kuronia_mega_effect.tscn" id="mega_effect"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/battle/kuronia_z_power_effect.tscn" id="z_effect"]
 [ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/battle/kuronia_tera_effect.tscn" id="tera_effect"]
 [ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/battle/kuronia_dynamax_effect.tscn" id="dynamax_effect"]
 [ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/battle/kuronia_primal_groudon_effect.tscn" id="primal_groudon_effect"]
@@ -33,6 +34,7 @@
 
 [node name="Effects" parent="."]
 mega_scene = ExtResource("mega_effect")
+z_scene = ExtResource("z_effect")
 tera_scene = ExtResource("tera_effect")
 dynamax_scene = ExtResource("dynamax_effect")
 species_scenes = Dictionary[String, PackedScene]({

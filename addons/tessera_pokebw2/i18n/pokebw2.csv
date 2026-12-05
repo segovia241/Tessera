@@ -169,7 +169,8 @@ BATTLE_MSG_MEGA_WISH,{trainer}'s fervent wish has reached {pokemon}!,¡El fervie
 BATTLE_MSG_MEGA,{pokemon} has Mega Evolved!,¡{pokemon} ha megaevolucionado!
 BATTLE_MSG_PRIMAL,{pokemon}'s Primal Reversion! It reverted to its primal form!,¡Regresión primigenia de {pokemon}! ¡Recuperó su forma primitiva!
 BATTLE_MSG_ULTRA_BURST,Bright light is about to burst out of {pokemon}!,¡Una luz cegadora va a salir de {pokemon}!
-BATTLE_MSG_ZPOWER,{pokemon} surrounded itself with its Z-Power!,¡{pokemon} se rodea de su Poder Z!
+BATTLE_MSG_ZPOWER,{pokemon} surrounded itself with its Z-Power!,¡{pokemon} se envuelve en un halo de Poder Z!
+BATTLE_MSG_ZPOWER_MOVE,{pokemon} unleashes its full-force Z-Move!,¡{pokemon} despliega toda su fuerza para ejecutar un movimiento Z!
 BATTLE_MSG_DYNAMAX_CALL_1,The Dynamax Band is gathering Dynamax energy!,¡La Maximuñequera está reuniendo la energía Dinamax!
 BATTLE_MSG_DYNAMAX_CALL_2,Come back and return even bigger! Dynamax!,¡Vuelve y regresa a lo grande! ¡Dinamax!
 BATTLE_MSG_GIGANTAMAX_CALL_2,Unleash your true power! Gigantamax!,¡Despliega tu verdadero poder! ¡Gigamax!
