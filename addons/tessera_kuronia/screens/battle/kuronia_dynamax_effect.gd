@@ -1,15 +1,15 @@
 class_name TKuroniaDynamaxEffect
 extends TBattleDynamaxEffect
 ## Kuronia's Dynamax, after the one of Pokémon Sword and Shield:
-##   1. `begin`: the stage goes dark red and the Pokémon goes back to its trainer's Ball, off the
-##      screen: a beam comes from there, the Pokémon turns to light and is pulled along it (no
-##      Ball shows on the ground; the base effect's Ball growing there is not played);
+##   1. `begin`: the stage goes dark red and the Pokémon goes back to its Ball where it stands: it
+##      turns to light, the light closes into a point and goes out (no Ball and no
+##      beam show; the base effect's Ball growing on the ground is not played);
 ##   2. `burst`: the Ball, already huge, is thrown in an arc and opens in the air, and the Dynamax
 ##      energy starts to fill the screen (a wash of colour from red to pink, clouds, wide bands
 ##      that cross it, glowing sparks and lightning); the Pokémon comes out above the ground at its
 ##      usual size, in its own colours darkened (`dark_modulate`), and grows to the giant size in
 ##      steps (`growth_steps`), with a pause and a pulse of light behind it at each one; at its full
-##      size it falls and lands, squashing for a moment, with a burst of dust; then it cries, the
+##      size it falls and lands as a heavy Pokémon sent out does, squashing for a moment; then it cries, the
 ##      energy is at its strongest and the Pokémon lights up, and the energy goes while the
 ##      electric clouds of the base effect start over its head.
 ## While it is Dynamaxed the Pokémon is shown through `body_modulate` instead of the base effect's
@@ -28,15 +28,15 @@ extends TBattleDynamaxEffect
 @export var focus_camera: bool = true
 
 @export_group("Leaving")
-## Where the trainer's Ball is, off the screen, from the Pokémon's middle in its own widths and
-## heights (the side is the trainer's), and the Pokémon's size when it gets there.
-@export var leave_offset: Vector2 = Vector2(2.2, 0.5)
-@export_range(0.02, 1.0) var leave_size: float = 0.08
+## The Pokémon's size when its light has closed into a point, just before it goes out.
+@export_range(0.02, 1.0) var leave_size: float = 0.06
 
 @export_group("Throw")
 ## How high the thrown Ball's arc goes over the straight line, in Pokémon heights.
 @export var throw_arc: float = 0.6
 @export var throw_turns: float = 2.0
+## Empty: the battle's sound of a thrown Ball.
+@export var sound_throw: AudioStream
 
 @export_group("Growth")
 ## The Pokémon comes out at its usual size and grows to the giant one in this many equal steps.
@@ -56,7 +56,10 @@ extends TBattleDynamaxEffect
 ## How much the Pokémon squashes when it lands (0: nothing), and for how long.
 @export_range(0.0, 0.5) var land_squash: float = 0.14
 @export var land_time: float = 0.3
-@export var dust_color: Color = Color(1.0, 0.6, 0.85)
+## The Pokémon lands as one sent out of its Ball does (`TBattleEffects._land`: the sound, the dust
+## and the shake of the stage by its weight) as if it weighed this many kilos. `sound_land`, when
+## given, is played instead, with none of that.
+@export var landing_weight: float = 200.0
 @export var sound_land: AudioStream
 
 @export_group("Energy")
@@ -82,7 +85,6 @@ extends TBattleDynamaxEffect
 
 var _energy_light: float = 0.0
 var _pulse: float = 0.0
-var _dust: float = -1.0
 var _streaks: PackedVector3Array = PackedVector3Array()
 var _motes: PackedVector3Array = PackedVector3Array()
 
@@ -113,6 +115,15 @@ func darken_stage() -> void:
 	if focus_camera and camera != null:
 		await camera.focus(slot)
 	await super.darken_stage()
+
+
+## The battle's effects (the presenter's), or null: their sounds of a Ball and of a landing.
+func _effects() -> TBattleEffects:
+	var above: Node = _space
+	while above != null and not (above is TBattleScene):
+		above = above.get_parent()
+	var scene: TBattleScene = above as TBattleScene
+	return scene.presenter.effects if scene != null and scene.presenter != null else null
 
 
 ## The battle's camera (the presenter's), or null.
@@ -153,18 +164,14 @@ func _sprite_offset(offset: Vector2) -> Vector2:
 	return (_space.get_global_transform().affine_inverse() * holder.get_global_transform()).affine_inverse().basis_xform(offset)
 
 
-## The Pokémon goes back to its trainer's Ball, which is off the screen: a beam of light comes
-## from there to the Pokémon, the Pokémon turns to light, and the light is pulled along the beam,
-## smaller and faster, until it is gone; then the beam goes. The Ball and its glow are made here
-## for the throw; the glow is the light that travels.
+## The Pokémon goes back to its Ball where it stands: it turns to light, the light closes into a
+## point at its middle, and the point goes out. No Ball and no beam show. The Ball
+## and its glow are made here for the throw; the glow is the light the Pokémon turns into.
 func recall() -> void:
 	_phase = PHASE_RECALL
 	box = slot_box()
-	var ground: Vector2 = Vector2(box.get_center().x, box.end.y - minf(box.size.y * 0.22, 26.0))
 	var middle: Vector2 = box.get_center()
-	var side: float = -1.0 if slot.near else 1.0
-	var hand: Vector2 = middle + Vector2(side * box.size.x * leave_offset.x, (box.size.y if slot.near else -box.size.y) * leave_offset.y)
-	_ball_position = hand
+	_ball_position = Vector2(middle.x, box.end.y - minf(box.size.y * 0.22, 26.0))
 	_ball_glow = Sprite2D.new()
 	_ball_glow.texture = _dot
 	_ball_glow.material = additive()
@@ -184,32 +191,27 @@ func recall() -> void:
 	var glow_size: float = maxf(box.size.x, box.size.y) / 64.0
 	var tween: Tween = _tween()
 	tween.set_parallel(true)
-	tween.tween_property(self, "_beam", 1.0, duration * 0.18)
-	tween.tween_method(_silhouette_step(Color.WHITE), 0.0, 1.0, duration * 0.25).set_delay(duration * 0.12)
-	tween.tween_property(_ball_glow, "scale", Vector2.ONE * glow_size * 1.2, duration * 0.3).set_delay(duration * 0.15)
-	tween.tween_property(_ball_glow, "scale", Vector2.ONE * glow_size * 0.35, duration * 0.4).set_delay(duration * 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
-	tween.tween_property(_ball_glow, "position", hand, duration * 0.4).set_delay(duration * 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
-	tween.tween_property(self, "_beam", 0.0, duration * 0.1).set_delay(duration * 0.9)
+	tween.tween_method(_silhouette_step(Color.WHITE), 0.0, 1.0, duration * 0.3)
+	tween.tween_property(_ball_glow, "scale", Vector2.ONE * glow_size * 1.3, duration * 0.35).set_delay(duration * 0.1)
+	tween.tween_property(_ball_glow, "scale", Vector2.ONE * glow_size * 0.25, duration * 0.4).set_delay(duration * 0.45).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(_ball_glow, "scale", Vector2.ZERO, duration * 0.12).set_delay(duration * 0.88)
 	if sprite == null:
 		await tween.finished
-		_ball_position = ground
 		return
 	var full: Vector2 = sprite.scale
 	var place: Vector2 = sprite.position
 	var alpha: float = sprite.modulate.a
-	var away: Vector2 = _sprite_offset(hand - middle)
-	tween.tween_property(sprite, "scale", full * leave_size, duration * 0.4).set_delay(duration * 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
-	tween.tween_property(sprite, "position", place + away, duration * 0.4).set_delay(duration * 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
-	tween.tween_property(sprite, "modulate:a", 0.0, duration * 0.12).set_delay(duration * 0.78)
+	var inward: Vector2 = _sprite_offset(middle - _space.get_global_transform().affine_inverse() * sprite.get_global_transform().origin) * (1.0 - leave_size)
+	tween.tween_property(sprite, "scale", full * leave_size, duration * 0.4).set_delay(duration * 0.45).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(sprite, "position", place + inward, duration * 0.4).set_delay(duration * 0.45).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(sprite, "modulate:a", 0.0, duration * 0.08).set_delay(duration * 0.8)
 	await tween.finished
 	sprite.visible = false
 	sprite.scale = full
 	sprite.position = place
 	sprite.modulate.a = alpha
 	set_silhouette(0.0, Color.WHITE)
-	_ball_glow.scale = Vector2.ZERO
 	_ball_glow.modulate = glow_color
-	_ball_position = ground
 
 
 func burst(grow: Callable = Callable()) -> void:
@@ -233,6 +235,8 @@ func burst(grow: Callable = Callable()) -> void:
 		_ball.rotation = side * TAU * throw_turns * along
 		_ball_glow.position = spot
 	fly.call(0.0)
+	var effects: TBattleEffects = _effects()
+	_play_sound(sound_throw if sound_throw != null or effects == null else effects.ball_throw_sound)
 	var throw: Tween = _tween()
 	throw.set_parallel(true)
 	throw.tween_method(fly, 0.0, 1.0, maxf(0.05, throw_time)).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
@@ -276,14 +280,15 @@ func burst(grow: Callable = Callable()) -> void:
 		var fall: Tween = _tween()
 		fall.tween_property(sprite, "position", place, maxf(0.02, fall_time)).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 		await fall.finished
-		_play_sound(sound_land if sound_land != null else sound_burst)
-		_dust = 0.0
+		if sound_land != null or effects == null:
+			_play_sound(sound_land)
+		else:
+			effects._land(_space, slot, landing_weight)
 		_pulse = 1.0
 		var flat: Vector2 = Vector2(target.x * (1.0 + land_squash), target.y * (1.0 - land_squash))
 		var land: Tween = _tween()
 		land.tween_property(sprite, "scale", flat, maxf(0.02, land_time * 0.3)).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		land.tween_property(sprite, "scale", target, maxf(0.02, land_time * 0.7)).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		land.parallel().tween_property(self, "_dust", 1.0, maxf(0.05, shockwave_time)).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 		land.parallel().tween_property(self, "_energy_light", 1.0, maxf(0.02, land_time))
 		await land.finished
 	box = slot_box()
@@ -302,7 +307,6 @@ func burst(grow: Callable = Callable()) -> void:
 		out.tween_property(sprite, "modulate", body_modulate, duration * 0.5).set_delay(duration * 0.1)
 	await out.finished
 	_energy_light = 0.0
-	_dust = -1.0
 	_show_boxes(1.0, hp_boxes_time)
 	await _hold(hold_time)
 
@@ -314,8 +318,7 @@ func _draw_layer(layer: Node2D, front: bool) -> void:
 
 
 ## The Dynamax energy: behind the Pokémon, the wash of colour, the clouds and the light of each
-## step; in front, the bands that cross the screen, the sparks, the lightning and the dust of the
-## landing.
+## step; in front, the bands that cross the screen, the sparks and the lightning.
 func _draw_energy(layer: Node2D, front: bool) -> void:
 	var light: float = _energy_light
 	var center: Vector2 = box.get_center()
@@ -388,8 +391,3 @@ func _draw_energy(layer: Node2D, front: bool) -> void:
 			points.append(spot)
 		layer.draw_polyline(points, Color(streak_color.r, streak_color.g, streak_color.b, 0.5 * light), 5.0, true)
 		layer.draw_polyline(points, Color(1.0, 1.0, 1.0, light), 1.5, true)
-	if _dust >= 0.0 and _dust < 1.0:
-		var wide: float = size * (0.6 + 1.6 * _dust)
-		var tall: float = size * 0.18 * (1.0 - 0.5 * _dust)
-		var feet: Vector2 = Vector2(center.x, box.end.y)
-		layer.draw_texture_rect(_puff_texture, Rect2(feet - Vector2(wide, tall), Vector2(wide, tall) * 2.0), false, Color(dust_color.r, dust_color.g, dust_color.b, (1.0 - _dust) * 0.85))
