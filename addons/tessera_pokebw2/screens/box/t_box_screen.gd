@@ -38,6 +38,12 @@ enum Area { PARTY, BOX, HEADER }
 @export var party_slots: Array[TBoxSlot] = []
 @export var box_slots: Array[TBoxSlot] = []
 @export var wallpaper: TextureRect
+## The part of the wallpaper picture `wallpaper` shows (an empty rect shows it whole): Black 2's
+## pictures hold the name's banner and the box's body.
+@export var wallpaper_region: Rect2 = Rect2()
+## Shows the wallpaper's banner behind the box's name, the part `wallpaper_header_region` gives.
+@export var wallpaper_header: TextureRect
+@export var wallpaper_header_region: Rect2 = Rect2(28, 11, 112, 19)
 @export var box_name_label: Label
 @export var box_header: Control
 @export var mode_label: Label
@@ -112,9 +118,12 @@ func _opened() -> void:
 
 ## Paints everything from the data.
 func refresh() -> void:
+	var path: String = WALLPAPER_PATH % boxes.wallpaper(box)
+	var picture: Texture2D = load(path) as Texture2D if ResourceLoader.exists(path) else null
 	if wallpaper != null:
-		var path: String = WALLPAPER_PATH % boxes.wallpaper(box)
-		wallpaper.texture = load(path) as Texture2D if ResourceLoader.exists(path) else null
+		wallpaper.texture = _part_of(picture, wallpaper_region)
+	if wallpaper_header != null:
+		wallpaper_header.texture = _part_of(picture, wallpaper_header_region)
 	if box_name_label != null:
 		box_name_label.text = boxes.box_name(box)
 	for slot: int in box_slots.size():
@@ -131,6 +140,15 @@ func refresh() -> void:
 			mode_label.label_settings = mode_label_settings[mode]
 		else:
 			mode_label.self_modulate = mode_colors[mode]
+
+
+func _part_of(picture: Texture2D, region: Rect2) -> Texture2D:
+	if picture == null or region.size == Vector2.ZERO:
+		return picture
+	var atlas: AtlasTexture = AtlasTexture.new()
+	atlas.atlas = picture
+	atlas.region = region
+	return atlas
 
 
 func current() -> TPokemon:

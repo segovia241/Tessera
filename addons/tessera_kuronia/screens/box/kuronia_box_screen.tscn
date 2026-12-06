@@ -15,6 +15,7 @@
 [ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/fonts/emerald_text_green.tres" id="ls_green"]
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/pokemon.png" id="r8"]
 [ext_resource type="Resource" path="res://addons/tessera_kuronia/art/pokemon/kuronia_sprite_provider.tres" id="rp"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/box/wallpaper_00.png" id="wp"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokemon/icons/abra.png" id="i_abra"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokemon/icons/bulbasaur.png" id="i_bulbasaur"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokemon/icons/charizard.png" id="i_charizard"]
@@ -93,7 +94,46 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[node name="KuroniaBoxScreen" type="Control" node_paths=PackedStringArray("party_slots", "box_slots", "box_name_label", "box_header", "mode_label", "info_group", "info_sprite", "info_name", "info_level", "info_types", "info_item", "info_ability", "info_nature", "held_layer", "menu", "box_list", "box_list_grid", "message_box", "message_label")]
+[sub_resource type="StyleBoxFlat" id="s6"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.784, 0.82, 0.859, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="s7"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="s8"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="AtlasTexture" id="w1"]
+atlas = ExtResource("wp")
+region = Rect2(6, 39, 156, 114)
+
+[sub_resource type="AtlasTexture" id="w2"]
+atlas = ExtResource("wp")
+region = Rect2(28, 11, 112, 19)
+
+[node name="KuroniaBoxScreen" type="Control" node_paths=PackedStringArray("party_slots", "box_slots", "box_name_label", "wallpaper", "wallpaper_header", "box_header", "mode_label", "info_group", "info_sprite", "info_name", "info_level", "info_types", "info_item", "info_ability", "info_nature", "held_layer", "menu", "box_list", "box_list_grid", "message_box", "message_label")]
 custom_minimum_size = Vector2(640, 360)
 layout_mode = 3
 anchors_preset = 0
@@ -106,6 +146,9 @@ mode_label_settings = Array[LabelSettings]([ExtResource("ls_red"), ExtResource("
 party_slots = [NodePath("Party/Slot0"), NodePath("Party/Slot1"), NodePath("Party/Slot2"), NodePath("Party/Slot3"), NodePath("Party/Slot4"), NodePath("Party/Slot5")]
 box_slots = [NodePath("Box/Grid/Slot0"), NodePath("Box/Grid/Slot1"), NodePath("Box/Grid/Slot2"), NodePath("Box/Grid/Slot3"), NodePath("Box/Grid/Slot4"), NodePath("Box/Grid/Slot5"), NodePath("Box/Grid/Slot6"), NodePath("Box/Grid/Slot7"), NodePath("Box/Grid/Slot8"), NodePath("Box/Grid/Slot9"), NodePath("Box/Grid/Slot10"), NodePath("Box/Grid/Slot11"), NodePath("Box/Grid/Slot12"), NodePath("Box/Grid/Slot13"), NodePath("Box/Grid/Slot14"), NodePath("Box/Grid/Slot15"), NodePath("Box/Grid/Slot16"), NodePath("Box/Grid/Slot17"), NodePath("Box/Grid/Slot18"), NodePath("Box/Grid/Slot19"), NodePath("Box/Grid/Slot20"), NodePath("Box/Grid/Slot21"), NodePath("Box/Grid/Slot22"), NodePath("Box/Grid/Slot23"), NodePath("Box/Grid/Slot24"), NodePath("Box/Grid/Slot25"), NodePath("Box/Grid/Slot26"), NodePath("Box/Grid/Slot27"), NodePath("Box/Grid/Slot28"), NodePath("Box/Grid/Slot29")]
 box_name_label = NodePath("Box/Header/Name")
+wallpaper = NodePath("Box/Wall/Wallpaper")
+wallpaper_region = Rect2(6, 39, 156, 114)
+wallpaper_header = NodePath("Box/Header/Banner")
 box_header = NodePath("Box/Header")
 mode_label = NodePath("Mode/Value")
 sprites = ExtResource("rp")
@@ -369,29 +412,39 @@ offset_right = 640.0
 offset_bottom = 360.0
 mouse_filter = 2
 
-[node name="Pill" type="Panel" parent="Box/Header"]
+[node name="Frame" type="Panel" parent="Box/Header"]
 layout_mode = 0
-offset_left = 196.0
-offset_top = 40.0
-offset_right = 374.0
-offset_bottom = 60.0
+offset_left = 227.0
+offset_top = 38.0
+offset_right = 343.0
+offset_bottom = 61.0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("s2")
+theme_override_styles/panel = SubResource("s6")
+[node name="Banner" type="TextureRect" parent="Box/Header"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 229.0
+offset_top = 40.0
+offset_right = 341.0
+offset_bottom = 59.0
+mouse_filter = 2
+texture = SubResource("w2")
+
 [node name="Previous" type="Polygon2D" parent="Box/Header"]
 color = Color(0.043, 0.063, 0.078, 1)
-polygon = PackedVector2Array(188, 44, 188, 56, 181, 50)
+polygon = PackedVector2Array(219, 43, 219, 55, 212, 49)
 
 [node name="Next" type="Polygon2D" parent="Box/Header"]
 color = Color(0.043, 0.063, 0.078, 1)
-polygon = PackedVector2Array(382, 44, 389, 50, 382, 56)
+polygon = PackedVector2Array(351, 43, 358, 49, 351, 55)
 
 [node name="Name" type="Label" parent="Box/Header"]
 auto_translate_mode = 2
 layout_mode = 0
-offset_left = 196.0
-offset_top = 42.0
-offset_right = 552.0
-offset_bottom = 74.0
+offset_left = 229.0
+offset_top = 41.0
+offset_right = 453.0
+offset_bottom = 73.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 label_settings = ExtResource("ls_dark")
@@ -399,6 +452,35 @@ text = "CAJA 1"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Wall" type="Panel" parent="Box"]
+layout_mode = 0
+offset_left = 168.0
+offset_top = 64.0
+offset_right = 402.0
+offset_bottom = 280.0
+mouse_filter = 2
+clip_children = 1
+theme_override_styles/panel = SubResource("s7")
+[node name="Wallpaper" type="TextureRect" parent="Box/Wall"]
+texture_filter = 1
+texture_repeat = 2
+layout_mode = 0
+offset_left = -39.0
+offset_top = -6.0
+offset_right = 273.0
+offset_bottom = 222.0
+mouse_filter = 2
+texture = SubResource("w1")
+expand_mode = 1
+
+[node name="Border" type="Panel" parent="Box"]
+layout_mode = 0
+offset_left = 168.0
+offset_top = 64.0
+offset_right = 402.0
+offset_bottom = 280.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s8")
 [node name="Grid" type="GridContainer" parent="Box"]
 layout_mode = 0
 offset_left = 172.0
@@ -1298,9 +1380,9 @@ mouse_filter = 2
 color = Color(0.043, 0.063, 0.078, 1)
 [node name="Confirm" type="Control" parent="BottomBar"]
 layout_mode = 0
-offset_left = 220.0
+offset_left = 290.0
 offset_top = 5.0
-offset_right = 300.0
+offset_right = 370.0
 offset_bottom = 19.0
 mouse_filter = 2
 
@@ -1341,9 +1423,9 @@ uppercase = true
 
 [node name="Mode" type="Control" parent="BottomBar"]
 layout_mode = 0
-offset_left = 318.0
+offset_left = 390.0
 offset_top = 5.0
-offset_right = 398.0
+offset_right = 470.0
 offset_bottom = 19.0
 mouse_filter = 2
 
@@ -1379,49 +1461,6 @@ scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 label_settings = ExtResource("ls_light")
 text = "KURONIA_BOX_HINT_MODE"
-vertical_alignment = 1
-uppercase = true
-
-[node name="Boxes" type="Control" parent="BottomBar"]
-layout_mode = 0
-offset_left = 386.0
-offset_top = 5.0
-offset_right = 466.0
-offset_bottom = 19.0
-mouse_filter = 2
-
-[node name="Button" type="Panel" parent="BottomBar/Boxes"]
-layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 14.0
-offset_bottom = 14.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("s1")
-[node name="Letter" type="Label" parent="BottomBar/Boxes/Button"]
-auto_translate_mode = 2
-layout_mode = 0
-offset_left = 0.0
-offset_top = -1.0
-offset_right = 28.0
-offset_bottom = 31.0
-scale = Vector2(0.5, 0.5)
-mouse_filter = 2
-label_settings = ExtResource("ls_dark")
-text = "X"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Text" type="Label" parent="BottomBar/Boxes"]
-layout_mode = 0
-offset_left = 18.0
-offset_top = -1.0
-offset_right = 218.0
-offset_bottom = 31.0
-scale = Vector2(0.5, 0.5)
-mouse_filter = 2
-label_settings = ExtResource("ls_light")
-text = "KURONIA_BOX_HINT_BOXES"
 vertical_alignment = 1
 uppercase = true
 

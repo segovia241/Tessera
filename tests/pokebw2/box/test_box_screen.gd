@@ -200,6 +200,9 @@ func _test_kuronia() -> void:
 	var atlas: AtlasTexture = kuronia.box_slots[0].icon.texture as AtlasTexture
 	check(atlas != null and atlas.atlas.resource_path.contains("tessera_kuronia/art/pokemon/icons") and atlas.region.size == Vector2(72, 56), "kuronia: the box icon is Kuronia's, its whole 72x56 frame")
 	check(kuronia.party_slots[0].name_label.text == "Pikachu" and kuronia.party_slots[0].level_label.text == tr(&"KURONIA_BOX_PARTY_LEVEL").format({"level": 12}) and kuronia.party_slots[1].name_label.text.is_empty(), "kuronia: the party cards show name and level, an empty card nothing")
+	var body: AtlasTexture = kuronia.wallpaper.texture as AtlasTexture
+	var banner: AtlasTexture = kuronia.wallpaper_header.texture as AtlasTexture
+	check(body != null and body.region == Rect2(6, 39, 156, 114) and banner != null and banner.region == Rect2(28, 11, 112, 19), "kuronia: the wallpaper's body and its banner, each its own part of the picture")
 	check(kuronia.info_group.visible and kuronia.info_item.text == tr(&"KURONIA_BOX_INFO_ITEM").format({"item": tr(&"BOX_INFO_NONE")}), "kuronia: the info panel shows the Pokémon, values without captions")
 	kuronia.mode = TBoxScreen.Mode.MOVE
 	kuronia.refresh()

@@ -6,7 +6,7 @@
 [ext_resource type="Resource" path="res://addons/tessera_kuronia/art/pokemon/kuronia_sprite_provider.tres" id="rp"]
 
 [sub_resource type="StyleBoxFlat" id="s1"]
-bg_color = Color(1, 1, 1, 0.55)
+bg_color = Color(1, 1, 1, 0.38)
 corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6

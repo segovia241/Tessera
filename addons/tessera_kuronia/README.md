@@ -337,9 +337,13 @@ party's Give and a choose prompt show beside the title too.
 - top left the Black 2 Pokémon icon and CAJAS PC; under it EQUIPO on a slanted dark tab and the
   party as six white cards (`kuronia_box_party_slot.tscn`, a `TBoxSlot` with `name_label` and
   `level_label`);
-- in the middle the box's name in a white pill between ◄ ►, the 6x5 slots
-  (`kuronia_box_slot.tscn`: a pale rounded square and the icon, no wallpaper) and an X LISTA DE CAJAS
-  pill; the icons are Kuronia's (`kuronia_sprite_provider.tres`, one 72x56 frame);
+- in the middle the box's name over its wallpaper's banner (`wallpaper_header`, Black 2's 112x19
+  banner at 1:1 in a thin white frame) between ◄ ►; under it the box's wallpaper in a rounded white
+  frame (`wallpaper`, `wallpaper_region` 6, 39, 156x114: the picture's body without the banner) drawn
+  at x2, centred and cut to the frame (the owner's choice on 2026-12-06: an exception to 1:1, as
+  the body at 1:1 is smaller than the 226x208 grid and tiled it shows its seams); the 6x5 slots
+  (`kuronia_box_slot.tscn`: a see-through rounded square and the icon) over it, and an X LISTA DE
+  CAJAS pill (the only place that names X: the bottom bar does not repeat it); the icons are Kuronia's (`kuronia_sprite_provider.tres`, one 72x56 frame);
 - the cursor is Sword / Shield's V (`art/box/cursor.png`, drawn with PixelMath in white so the mode's
   colour tints it: red select, blue move, green group move), above the slot or the card;
 - top right the mode in a white pill (Y MODO and the mode's name); under it the Pokémon's panel
@@ -349,10 +353,10 @@ party's Give and a choose prompt show beside the title too.
   (X) is a white window of 24 entries (`kuronia_box_list_entry.tscn`, `TBoxListEntry`: name, a bar
   that fills, the count, a blue frame on the current box); the messages show in a white pop-up with
   a blue border over the box;
-- the bottom bar: A Confirmar, Y Modo, X Cajas, L/R Caja, B Volver (no Search: Tessera has none).
+- the bottom bar: A Confirmar, Y Modo, L/R Caja, B Volver (no Search: Tessera has none).
 
-Not yet: Sword / Shield's stats and moves in the panel, a hand that lifts the carried Pokémon (they
-are drawn over the cursor's slot), and box wallpapers.
+Not yet: Sword / Shield's stats and moves in the panel, and a hand that lifts the carried Pokémon (they
+are drawn over the cursor's slot).
 
 ## Left in Tessera
 
@@ -401,7 +405,7 @@ General features added to Tessera while making Kuronia (they stay after removing
   `tests/pokebw2/party/test_party_screens.gd`.
 - PC boxes (2026-12-06): `TBoxSlot.provider`, `name_label`, `level_label`, `level_format` and icons
   cut by `TBattleSpriteProvider.icon_frame_count` (not as squares); `TBoxScreen.sprites`,
-  `mode_label_settings`, `info_group`, `level_format`, `item_format`, `ability_format`, `nature_format`, `box_list_entry`;
+  `wallpaper_region`, `wallpaper_header`, `wallpaper_header_region`, `mode_label_settings`, `info_group`, `level_format`, `item_format`, `ability_format`, `nature_format`, `box_list_entry`;
   `TBoxListEntry`. Docs: `docs/user/pokebw2/POKEMON_STORAGE.md`; test:
   `tests/pokebw2/box/test_box_screen.gd`.
 - Pokédex record, level cap, Nuzlocke and randomizer (2026-12-06, for Kuronia's trailer):

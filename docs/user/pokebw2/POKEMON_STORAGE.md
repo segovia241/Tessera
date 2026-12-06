@@ -45,7 +45,8 @@ cursor colours of the three modes are `mode_colors`. Everything is drawn 1:1: ic
 A game can go further without touching the scripts: give the slots and the screen their own icon
 provider (`TBoxSlot.provider`, `TBoxScreen.sprites`; icons are cut by the provider's frame count, so
 a one-frame icon of any size works), show the name and level on a party card (`name_label`,
-`level_label`, `level_format`), hide the whole Pokémon panel on an empty slot (`info_group`), write
+`level_label`, `level_format`), show only part of the wallpaper picture (`wallpaper_region`) and its name banner elsewhere
+(`wallpaper_header`, `wallpaper_header_region`), hide the whole Pokémon panel on an empty slot (`info_group`), write
 the panel's lines with other text keys (`level_format`, `item_format`, `ability_format`,
 `nature_format`) and make the box list from an entry scene (`box_list_entry`, a `TBoxListEntry`
 with name, count, fill bar and current frame). Kuronia's `kuronia_box_screen.tscn` uses all of them.
