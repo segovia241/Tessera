@@ -132,7 +132,8 @@ func _test_subclass_music() -> void:
 	props.override = null
 	var again: TesseraMap = _make_map(props)
 	root.add_child(again)
-	await process_frame
+	for i: int in 70:
+		await process_frame
 	check(TMapMusic.current() == song_a, "the subclass falls back to the map's music")
 	again.queue_free()
 	await process_frame
@@ -165,6 +166,51 @@ func _test_music() -> void:
 	await process_frame
 	TMapMusic.stop()
 	check(TMapMusic.current() == null, "music stops")
+	await _test_music_fade()
+
+
+## pokebw2's zone change (`FieldSnd_ChangeZoneBGM`): the old music fades out in 60 frames, then the
+## new one starts at full volume.
+func _test_music_fade() -> void:
+	var song_a: AudioStreamWAV = _looping_song()
+	var song_b: AudioStreamWAV = _looping_song()
+	TMapMusic.play(self, song_a, -3.0)
+	await process_frame
+	await process_frame
+	var props_b: TMapProperties = TMapProperties.new()
+	props_b.music = song_b
+	var map_b: TesseraMap = _make_map(props_b)
+	root.add_child(map_b)
+	await process_frame
+	check(TMapMusic.current() == song_a and TMapMusic.is_fading() and TMapMusic.next() == song_b, "a map with other music fades the playing one out first")
+	for i: int in 30:
+		await process_frame
+	check(TMapMusic.current() == song_a and TMapMusic.volume_db() < -3.5 and TMapMusic.volume_db() > -40.0, "half way it is quieter (%.1f dB)" % TMapMusic.volume_db())
+	for i: int in 40:
+		await process_frame
+	check(TMapMusic.current() == song_b and not TMapMusic.is_fading(), "after the fade the map's music plays")
+	check_eq(TMapMusic.volume_db(), 0.0, "at full volume at once (pokebw2's fade in of 0 frames)")
+	TMapMusic.change(self, song_a, -3.0)
+	await process_frame
+	TMapMusic.change(self, song_b, 0.0)
+	check(TMapMusic.current() == song_b and not TMapMusic.is_fading() and TMapMusic.volume_db() == 0.0, "coming back to the music that still plays takes the fade back")
+	TMapMusic.play(self, song_a)
+	check(not TMapMusic.is_fading() and TMapMusic.current() == song_a, "play changes the music at once")
+	map_b.queue_free()
+	await process_frame
+	TMapMusic.stop()
+
+
+func _looping_song() -> AudioStreamWAV:
+	var song: AudioStreamWAV = AudioStreamWAV.new()
+	song.format = AudioStreamWAV.FORMAT_8_BITS
+	song.mix_rate = 8000
+	var data: PackedByteArray = PackedByteArray()
+	data.resize(8000)
+	song.data = data
+	song.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	song.loop_end = 8000
+	return song
 
 
 func _test_off_tree_build_keeps_pending_location() -> void:

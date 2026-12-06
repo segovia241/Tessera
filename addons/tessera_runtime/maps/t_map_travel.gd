@@ -32,6 +32,11 @@ static var connection: Dictionary = {}
 static var switching: bool = false
 static var active: TMapTravel
 static var change_scenes: bool = true
+## The screen stays black until the music of the map left has faded out, when the new map has other
+## music (`TMapMusic.fade_out_seconds`): pokebw2's map change waits for the field sound
+## (`EventWaitFieldSound` in `EventMapChangeCore`, `event_mapchange.c`) after `FieldSnd_SetZoneBGM`.
+## Off, the old music fades out over the new map before its own starts.
+static var wait_for_music: bool = true
 static var last_entry: int = Entry.START
 static var _events: Events = Events.new()
 
@@ -126,8 +131,15 @@ func _ready() -> void:
 
 
 func _run() -> void:
+	var music_wait: bool = wait_for_music and change_scenes and TMapMusic.current() != null
+	if music_wait:
+		ResourceLoader.load_threaded_request(map_path)
 	await _fade(1.0)
 	if change_scenes:
+		if music_wait:
+			var music: AudioStream = await _music_of_next_map()
+			if music != null and music != TMapMusic.current():
+				await TMapMusic.fade_out()
 		get_tree().change_scene_to_file(map_path)
 		await get_tree().process_frame
 		await get_tree().process_frame
@@ -135,6 +147,23 @@ func _run() -> void:
 	await _fade(0.0)
 	active = null
 	queue_free()
+
+
+## The music the map being travelled to will play (`TMapProperties.resolve_music`), or null.
+func _music_of_next_map() -> AudioStream:
+	while ResourceLoader.load_threaded_get_status(map_path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		await get_tree().process_frame
+	if ResourceLoader.load_threaded_get_status(map_path) != ResourceLoader.THREAD_LOAD_LOADED:
+		return null
+	var packed: PackedScene = ResourceLoader.load_threaded_get(map_path) as PackedScene
+	if packed == null:
+		return null
+	var state: SceneState = packed.get_state()
+	for index: int in state.get_node_property_count(0):
+		if state.get_node_property_name(0, index) == &"properties":
+			var props: TMapProperties = state.get_node_property_value(0, index) as TMapProperties
+			return props.resolve_music() if props != null else null
+	return null
 
 
 func _fade(to: float) -> void:
