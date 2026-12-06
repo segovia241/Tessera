@@ -60,6 +60,9 @@ static var _field_entries: Array[Callable] = []
 @export var repeat_interval: int = 6
 ## The pointer over a plate moves the cursor to it, as the pad does. Off: only a click does.
 @export var hover_moves_cursor: bool = false
+## Plates up and down move the cursor by: the number of columns (2, B2W2's list; 1 for a single
+## column of plates, where left and right move by one as well).
+@export var vertical_step: int = 2
 @export_group("Party sounds")
 ## Played (`TAudio.play_ui`) when the cursor moves, over the plates or in a Pokémon's menu; when a
 ## plate or a menu entry is chosen; when a menu or a switch is cancelled; and when two Pokémon
@@ -226,9 +229,9 @@ func _action(action_name: StringName) -> bool:
 		return true
 	match action_name:
 		&"move_up":
-			_move(-2)
+			_move(-maxi(1, vertical_step))
 		&"move_down":
-			_move(2)
+			_move(maxi(1, vertical_step))
 		&"move_left":
 			_move(-1)
 		&"move_right":
@@ -488,9 +491,9 @@ func _physics_process(_delta: float) -> void:
 		return
 	var step: int = 0
 	if TGameInput.is_pressed(&"move_up"):
-		step = -2
+		step = -maxi(1, vertical_step)
 	elif TGameInput.is_pressed(&"move_down"):
-		step = 2
+		step = maxi(1, vertical_step)
 	elif TGameInput.is_pressed(&"move_left"):
 		step = -1
 	elif TGameInput.is_pressed(&"move_right"):

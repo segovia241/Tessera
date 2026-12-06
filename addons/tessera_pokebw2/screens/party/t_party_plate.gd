@@ -22,6 +22,9 @@ enum State { NORMAL, SELECTED, MARKED, MARKED_SELECTED }
 @export var picture: TPokemonPicture
 @export var name_label: Label
 @export var gender_label: Label
+## Shows the gender as a picture (`male_texture`, `female_texture`) instead of, or as well as, the
+## symbol of `gender_label`: for a font without the symbols.
+@export var gender_icon: TextureRect
 @export var level_label: Label
 @export var hp_label: Label
 @export var hp_bar: Control
@@ -34,11 +37,16 @@ enum State { NORMAL, SELECTED, MARKED, MARKED_SELECTED }
 @export var shiny_mark: CanvasItem
 ## Visible on a Pokémon marked dead by the Nuzlocke (`TPokemon.dead`); it stays when it is revived.
 @export var dead_mark: CanvasItem
+## Visible while the plate is selected (SELECTED or MARKED_SELECTED): a selected look drawn in the
+## scene, for a plate without textures for each state (`skin`).
+@export var selected_frame: CanvasItem
 @export_group("Look")
 ## Status icons by key (`brn`, `par`, `slp`, `frz`, `psn`, `tox`, `fnt`).
 @export var status_icons: TPartyTextureSet
 @export var item_texture: Texture2D
 @export var mail_texture: Texture2D
+@export var male_texture: Texture2D
+@export var female_texture: Texture2D
 ## Color of the gender symbol.
 @export var male_color: Color = Color8(0, 204, 255)
 @export var female_color: Color = Color8(255, 77, 90)
@@ -185,6 +193,14 @@ func _fill(value: TPokemon) -> void:
 			symbol = "♀"
 			gender_label.add_theme_color_override(&"font_color", female_color)
 		gender_label.text = symbol
+	if gender_icon != null:
+		var shown: Texture2D = null
+		if not value.egg and value.gender == "M":
+			shown = male_texture
+		elif not value.egg and value.gender == "F":
+			shown = female_texture
+		gender_icon.texture = shown
+		gender_icon.visible = shown != null
 	if level_label != null:
 		level_label.text = "" if value.egg or (not key.is_empty() and not level_with_status) else tr(level_key).format({"level": value.level})
 	if hp_bar != null:
@@ -211,7 +227,11 @@ func _fill(value: TPokemon) -> void:
 
 
 func _update_background() -> void:
-	if not is_inside_tree() or background == null:
+	if not is_inside_tree():
+		return
+	if selected_frame != null:
+		selected_frame.visible = pokemon != null and is_selected()
+	if background == null:
 		return
 	var look: TPartyPlateSkin = active_skin()
 	if look == null:

@@ -42,7 +42,9 @@ exported properties of that part.
   `_action(action) -> bool` (a `TGameInput` action pressed while on top: `interact`, `cancel`,
   `menu`, `pause`, `move_*`), `_resumed(child, child_result)`; `close(result)`, `open(id, args)`,
   `is_top()`, signal `closed(result)`. Exports: `opaque` (hides the screens under it),
-  `close_on_cancel`. Everything a pad can do must also work by click or tap: use `Button`s (or
+  `close_on_cancel`, `own_screens` (screen id to a scene that `open` uses instead of the registered
+  one, for screens opened from this one only: Kuronia's bag picks a Pokémon on its own party cards
+  when Use or Give asks for the `party` screen). Everything a pad can do must also work by click or tap: use `Button`s (or
   controls with `gui_input`) for anything selectable and move focus with the pad.
 - `TGameScreens` (static): `register(id, scene_path)` sets the default scene of an id (a later
   call replaces it: a module's version), the project setting `tessera/screens/<id>` overrides

@@ -123,6 +123,10 @@ at 2x; `plate_slots` are six nodes where `plate_scene` is added.
 a choice, a cancelled menu or switch and two Pokémon switching places; the B2W2 scene leaves them
 empty.
 `hover_moves_cursor` (off in the B2W2 scene) moves the cursor to the plate under the pointer.
+`vertical_step` (2, the two columns) is how far up and down move the cursor: 1 for a single column of
+plates (Kuronia's bag cards). A plate can show its gender as a picture (`TPartyPlate.gender_icon`,
+`male_texture`, `female_texture`) for a font without the symbols, and its selected look as a node of
+the scene (`selected_frame`, shown while SELECTED or MARKED_SELECTED) instead of a texture per state.
 The signal `cursor_shown(pokemon)` follows the cursor; `leave_player` plays `leave_animation` before
 the screen closes on cancel and the screen waits for it.
 The optional `cursor_picture` (a `TPokemonPicture`) shows the Pokémon under the cursor, its front

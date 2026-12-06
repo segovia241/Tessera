@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/bag/t_bag_pocket_tab.gd" id="r1"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/bag/pocket_items.png" id="r2"]
+
+[sub_resource type="StyleBoxEmpty" id="s1"]
+
+[node name="KuroniaBagPocketIcon" type="Control" node_paths=PackedStringArray("button", "picture", "current_frame")]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 32.0
+offset_bottom = 28.0
+mouse_filter = 2
+script = ExtResource("r1")
+button = NodePath("Touch")
+picture = NodePath("Picture")
+current_frame = NodePath("Current")
+
+[node name="Current" type="Control" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 28.0
+mouse_filter = 2
+
+[node name="Ring" type="Polygon2D" parent="Current"]
+color = Color(0.043, 0.063, 0.078, 1)
+polygon = PackedVector2Array(29, 14, 28, 18, 27, 22, 24, 25, 20, 26, 16, 27, 12, 26, 8, 25, 5, 22, 4, 18, 3, 14, 4, 10, 5, 6, 8, 3, 12, 2, 16, 1, 20, 2, 24, 3, 27, 6, 28, 10)
+
+[node name="Disc" type="Polygon2D" parent="Current"]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(27, 14, 26, 17, 25, 20, 22, 23, 19, 24, 16, 25, 13, 24, 10, 23, 7, 20, 6, 17, 5, 14, 6, 11, 7, 8, 10, 5, 13, 4, 16, 3, 19, 4, 22, 5, 25, 8, 26, 11)
+
+[node name="Picture" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 28.0
+mouse_filter = 2
+texture = ExtResource("r2")
+stretch_mode = 3
+
+[node name="Touch" type="Button" parent="."]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 28.0
+focus_mode = 0
+flat = true
+theme_override_styles/normal = SubResource("s1")
+theme_override_styles/hover = SubResource("s1")
+theme_override_styles/pressed = SubResource("s1")
+theme_override_styles/hover_pressed = SubResource("s1")
+theme_override_styles/focus = SubResource("s1")
+theme_override_styles/disabled = SubResource("s1")

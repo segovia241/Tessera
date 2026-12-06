@@ -24,6 +24,10 @@ const ACTIONS: Array[StringName] = [&"interact", &"cancel", &"menu", &"pause", &
 ## A screen the menus opened over it return to (a battle, the title menu): their "close all"
 ## buttons (`TGameScreens.close_menus`) stop here instead of closing it too.
 @export var menu_base: bool = false
+## Screens this one opens in a look of its own: a screen id to the scene `open` uses instead of the
+## one registered for that id (a bag that picks a Pokémon on its own party cards instead of the
+## whole party screen). Screens opened from elsewhere are not changed.
+@export var own_screens: Dictionary[StringName, PackedScene] = {}
 @export_group("Sounds")
 ## Played when the screen opens and when it closes (on the UI bus, `TAudio.play_ui`).
 @export var open_sound: AudioStream
@@ -79,6 +83,10 @@ func close(value: Variant = null) -> void:
 
 ## Opens another screen on top of this one. Await its `closed` signal for the result.
 func open(id: StringName, screen_args: Dictionary = {}) -> TGameScreen:
+	var own: PackedScene = own_screens.get(id) as PackedScene
+	var screen: TGameScreen = own.instantiate() as TGameScreen if own != null else null
+	if screen != null:
+		return TGameScreens.push(get_tree(), screen, id, screen_args)
 	return TGameScreens.open(get_tree(), id, screen_args)
 
 

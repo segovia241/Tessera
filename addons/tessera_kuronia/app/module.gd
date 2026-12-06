@@ -1,7 +1,7 @@
 extends TAppModule
 ## Kuronia's project template in Tessera's new project dialog: the Pokémon B2W2 template with this
 ## folder copied in, Kuronia's screens as the game's (`SCREENS`: the night title, its menu with the
-## save's previews, the pause menu and the party it turns into, the battle, the Pokédex, the DexNav, and the rules
+## save's previews, the pause menu and the party it turns into, the battle, the Pokédex, the DexNav, the bag, and the rules
 ## screen New Game opens first (`START_SCREEN`); ejected to the project's `screens/` like the module's screens) and
 ## Kuronia's texts loaded, its game flags' defaults (`FLAGS`), its field obstacles' sheets
 ## (`OBSTACLE_SHEETS`), its screen effects with a darker night (`EFFECTS_SCENE`, through
@@ -26,6 +26,7 @@ const SCREENS: Dictionary[String, String] = {
 	"capture_zones": "res://addons/tessera_kuronia/screens/zones/kuronia_zones_screen.tscn",
 	"pokedex": "res://addons/tessera_kuronia/screens/pokedex/kuronia_pokedex_screen.tscn",
 	"dexnav": "res://addons/tessera_kuronia/screens/dexnav/kuronia_dexnav_screen.tscn",
+	"bag": "res://addons/tessera_kuronia/screens/bag/kuronia_bag_screen.tscn",
 }
 ## New Game opens the rules screen first (`TBw2ChallengeScreen`), which goes on to the opening.
 const START_SCREEN: String = "challenge"

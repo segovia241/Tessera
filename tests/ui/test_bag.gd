@@ -24,6 +24,9 @@ func run() -> void:
 	await _test_give_mode()
 	await _test_choose_mode()
 	await _test_art()
+	_test_two_looks()
+	await _test_long_list()
+	await _test_own_screens()
 	TItemUse.unregister(HEAL_EFFECT)
 	TGameScreens.close_all()
 	await _frames(2)
@@ -315,3 +318,106 @@ func _test_art() -> void:
 	check(forced.bag_picture.texture == blue, "art: the exported look wins over the game state")
 	forced.close()
 	await _frames(2)
+
+
+func _test_two_looks() -> void:
+	var row: TBagItemRow = TBagItemRow.new()
+	var normal: Control = Control.new()
+	var chosen: Control = Control.new()
+	var dark_name: Label = Label.new()
+	var light_name: Label = Label.new()
+	var dark_count: Label = Label.new()
+	var light_count: Label = Label.new()
+	row.add_child(normal)
+	row.add_child(chosen)
+	normal.add_child(dark_name)
+	normal.add_child(dark_count)
+	chosen.add_child(light_name)
+	chosen.add_child(light_count)
+	row.name_label = dark_name
+	row.count_label = dark_count
+	row.more_name_labels = [light_name]
+	row.more_count_labels = [light_count]
+	row.normal_frame = normal
+	row.selected_frame = chosen
+	get_root().add_child(row)
+	row.setup(POTION, TItems.item(POTION), 5, false)
+	check(dark_name.text == light_name.text and light_name.text == "Test Bag Potion", "two looks: both name labels show the item")
+	check(light_count.text == dark_count.text and light_count.text == "×5", "two looks: both count labels show the quantity")
+	check(normal.visible and not chosen.visible, "two looks: a row not selected shows its normal look")
+	row.set_selected(true)
+	check(chosen.visible and not normal.visible, "two looks: a selected row shows only its selected look")
+	row.free()
+	var entry: TBagActionButton = TBagActionButton.new()
+	var dark_title: Label = Label.new()
+	var light_title: Label = Label.new()
+	var plain: Control = Control.new()
+	var lit: Control = Control.new()
+	entry.add_child(plain)
+	entry.add_child(lit)
+	entry.title_label = dark_title
+	entry.more_title_labels = [light_title]
+	entry.normal_frame = plain
+	entry.selected_frame = lit
+	entry.setup(TBagScreen.ACTION_USE, "BAG_ACTION_USE")
+	check(light_title.text == "BAG_ACTION_USE" and dark_title.text == "BAG_ACTION_USE", "two looks: both menu labels show the entry")
+	check(plain.visible and not lit.visible, "two looks: a menu entry not selected shows its normal look")
+	entry.set_selected(true)
+	check(lit.visible and not plain.visible, "two looks: a selected menu entry shows only its selected look")
+	entry.free()
+	dark_title.free()
+	light_title.free()
+
+
+func _test_long_list() -> void:
+	_fresh_bag()
+	for i: int in 24:
+		var id: StringName = StringName("test_bag_long_%02d" % i)
+		_item(id, TItems.POCKET_ITEMS)
+		bag.add(id)
+	var screen: TBagScreen = (load(PLAIN) as PackedScene).instantiate() as TBagScreen
+	var above: Control = Control.new()
+	var below: Control = Control.new()
+	screen.add_child(above)
+	screen.add_child(below)
+	screen.more_above = above
+	screen.more_below = below
+	screen.beside_row_panels = [screen.action_panel as Control]
+	screen.beside_row_offset = 3.0
+	screen.beside_row_limits = Vector2(10, 350)
+	TGameScreens.push(self, screen, TBagScreen.SCREEN_ID, {"bag": bag, "pockets": [TItems.POCKET_ITEMS], "pocket": TItems.POCKET_ITEMS})
+	await _frames(4)
+	check(not above.visible and below.visible, "long list: at the top only the mark below shows")
+	screen.select(screen.items.size() - 1)
+	await _frames(4)
+	check(above.visible and not below.visible, "long list: at the end only the mark above shows")
+	screen.select(screen.items.size() - 3)
+	await _frames(4)
+	var row: TBagItemRow = screen.selected_row()
+	var row_top: float = row.get_global_rect().position.y - screen.get_global_rect().position.y
+	screen.open_actions(row.item_id)
+	await _frames(3)
+	var panel: Control = screen.action_panel as Control
+	var top: float = panel.global_position.y - screen.get_global_rect().position.y
+	var height: float = maxf(panel.size.y, panel.get_combined_minimum_size().y)
+	var expected: float = clampf(row_top + 3.0, 10.0, maxf(10.0, 350.0 - height))
+	check(absf(top - expected) < 0.5, "long list: the item's menu opens beside its row (%s, %s)" % [top, expected])
+	screen.close()
+	await _frames(2)
+
+
+func _test_own_screens() -> void:
+	var own: TGameScreen = TGameScreen.new()
+	own.name = "OwnParty"
+	var packed: PackedScene = PackedScene.new()
+	packed.pack(own)
+	own.free()
+	var host: TGameScreen = TGameScreen.new()
+	host.own_screens = {&"test_bag_own": packed}
+	TGameScreens.push(self, host, &"test_bag_host")
+	var opened: TGameScreen = host.open(&"test_bag_own", {"mode": "choose"})
+	check(opened != null and opened.name.begins_with("OwnParty") and opened.screen_id == &"test_bag_own", "own screens: a screen opens its own scene for an id")
+	check(opened != null and str(opened.args.get("mode", "")) == "choose", "own screens: with the arguments given")
+	TGameScreens.close(host)
+	await _frames(2)
+

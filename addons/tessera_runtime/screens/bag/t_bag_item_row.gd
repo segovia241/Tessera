@@ -13,6 +13,12 @@ signal chosen(row: TBagItemRow)
 @export var registered_mark: CanvasItem
 ## Visible while the row is selected. Without it the screen's cursor marks the row.
 @export var selected_frame: CanvasItem
+## Visible while the row is not selected (a design whose selected look has its own texts).
+@export var normal_frame: CanvasItem
+## More labels that show the name and the quantity, as `name_label` and `count_label` (one set
+## inside `normal_frame` and one inside `selected_frame`, each in its own colour).
+@export var more_name_labels: Array[Label] = []
+@export var more_count_labels: Array[Label] = []
 ## The quantity text, a translation key with {count}.
 @export var count_key: String = "BAG_COUNT"
 
@@ -27,11 +33,18 @@ func setup(id: StringName, value: TItem, amount: int, registered: bool) -> void:
 	quantity = amount
 	if icon_rect != null:
 		icon_rect.texture = value.get_icon() if value != null else null
-	if name_label != null:
-		name_label.text = value.display_name() if value != null else String(id)
-	if count_label != null:
-		count_label.text = tr(count_key).format({"count": amount})
-		count_label.visible = value == null or value.countable
+	var shown_name: String = value.display_name() if value != null else String(id)
+	var names: Array[Label] = [name_label]
+	names.append_array(more_name_labels)
+	for label: Label in names:
+		if label != null:
+			label.text = shown_name
+	var counts: Array[Label] = [count_label]
+	counts.append_array(more_count_labels)
+	for label: Label in counts:
+		if label != null:
+			label.text = tr(count_key).format({"count": amount})
+			label.visible = value == null or value.countable
 	if registered_mark != null:
 		registered_mark.visible = registered
 	set_selected(false)
@@ -42,6 +55,8 @@ func setup(id: StringName, value: TItem, amount: int, registered: bool) -> void:
 func set_selected(on: bool) -> void:
 	if selected_frame != null:
 		selected_frame.visible = on
+	if normal_frame != null:
+		normal_frame.visible = not on
 
 
 func _on_pressed() -> void:

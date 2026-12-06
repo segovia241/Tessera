@@ -33,6 +33,7 @@ alone by deleting it.
 | `challenge` | `screens/challenge/kuronia_challenge_screen.tscn` | The New Game rules (Nuzlocke, randomizer, level cap), script `TBw2ChallengeScreen`, row `kuronia_challenge_row.tscn` (one value label per kind: on, off, other), tab `kuronia_challenge_tab.tscn` (a look for the current tab and one for the rest). The template's `tessera/game/start` is `challenge`; Start goes on to `bw2_intro`. Approved and wired. |
 | `capture_zones` | `screens/zones/kuronia_zones_screen.tscn` | The capture zones and their state (not visited, pending, caught with the Pokémon, failed), script `TBw2ZonesScreen`, row `kuronia_zone_row.tscn` (`TBw2ZoneRow`, one group of nodes per state). Opened from the pause menu, not a row: L and the bottom left button `ShortcutButtons/ZonesButton` (icon `art/start_menu/capture_zones_button.png`), only while the Nuzlocke is on. |
 | `pokedex` | `screens/pokedex/kuronia_pokedex_screen.tscn` | The National Pokédex (script `TBw2PokedexScreen`, row `kuronia_dex_row.tscn`, the owner's Sword / Shield icons): filters All, Seen, Caught, the entry of the selected species; X plays the cry, A asks for the details (`details_requested`, nothing yet). Opened from the pause menu's POKÉDEX row. Approved and wired; see docs/dev/pokebw2/POKEDEX.md. |
+| `bag` | `screens/bag/kuronia_bag_screen.tscn` | The bag in Sword / Shield's layout with Kuronia's look (below), the runtime's `TBagScreen`. Opened from the pause menu's MOCHILA row and by the party's Give. Approved and wired. |
 | (first title, unused) | `screens/title/kuronia_title_screen.tscn` | The forest clearing with the data key, made from the owner's pictures in `art/title/` (the owner's reference was `Kuronia Resources/Amber Data Key in Woodland.png`). Layout: the "Pokémon" and KURONIA titles at the top (`LogoGroup`, drawn at 0.56), the data key lying on the ground, Press Start at the bottom. Entrance `title_enter` (2.6 s): from black, then the titles, then Press Start; `title` loops Press Start between full and 82 %; a press fades to white and opens `title_menu`. |
 
 ### Night title (v2, the template's title)
@@ -278,6 +279,36 @@ barrier (`screens/battle/raid_shield.tscn`, a `TBattleRaidShield` with eight
 `raid_shield_segment.tscn`, each `art/battle/raid_shield.png`, 8x8, drawn for Kuronia: Sword and
 Shield's barrier has no B2W2 picture) shows the segments still standing.
 
+### Bag
+
+`screens/bag/kuronia_bag_screen.tscn` follows the owner's Sword / Shield picture at 640x360, 1:1:
+
+- the background is its own scene, `kuronia_bag_background.tscn`: the Pokédex's moving grid and
+  chevrons with a pale blue panel over the right side, cut by a diagonal from (300, 0) to (232, 360)
+  with a blue and white edge, and a faint Poké Ball (`art/bag/emblem.png`) at the bottom right;
+- top left the Black 2 bag icon and MOCHILA (`power_clear_bold` 26 at 0.5); under it the party as
+  six cards (`kuronia_bag_party_card.tscn`, a `TPartyPlate`: menu icon, name, gender picture from
+  the battle's `gender_male.png` / `gender_female.png`, HP bar and numbers, level, status), filled by
+  a `TPartyPanel`;
+- top right TU DINERO in a white pill; under it the pockets as icons (`kuronia_bag_pocket_icon.tscn`,
+  the pictures of `kuronia_bag_pockets.tres`: 16x16 slate outlines, the open pocket 24x24 in white on a
+  blue disc, all drawn with PixelMath in `art/bag/`), ◄ ► buttons, and the pocket's name on a slanted
+  dark tab;
+- the items (`kuronia_bag_item_row.tscn`): white pills, the selected one a black pill with white text
+  and its quantity on a blue cap (two looks, `normal_frame` and `more_name_labels`), the registered
+  item's Y mark; 7 rows show, a blue arrow above or below (`more_above`, `more_below`) when the list
+  goes on;
+- under the list the item's name on a slanted strip and its description;
+- the item's menu (`kuronia_bag_action_button.tscn`: the current entry a black pill with a chevron) and
+  the toss count are white pop-ups beside the selected row (`beside_row_panels`);
+- the bottom bar: A Confirmar, ◄► Bolsillo, B Volver (no Sort or Favourite: Tessera has neither).
+
+Use and Give pick the Pokémon on the cards themselves: the bag's `own_screens` gives the `party`
+screen the scene `kuronia_bag_party.tscn` (a see-through `TPartyScreen`, one column,
+`vertical_step` 1) whose cards lie exactly over the bag's, with the cursor (a blue frame,
+`selected_frame`) starting on the first and the question in a dark pill beside the title. The
+party's Give and a choose prompt show beside the title too.
+
 ## Left in Tessera
 
 General features added to Tessera while making Kuronia (they stay after removing it):
@@ -316,6 +347,13 @@ General features added to Tessera while making Kuronia (they stay after removing
   `effects/kuronia_screen_effects.tscn`, the runtime's scene inherited with a darker night and dusk
   (`day_tint`: night 0.34, 0.39, 0.62 instead of 0.56, 0.61, 0.82). Docs: `docs/user/SCREEN_EFFECTS.md`,
   `docs/dev/GAME_SHELL.md`; test: `tests/ui/test_screen_effects.gd`.
+- Bag (2026-12-06): `TGameScreen.own_screens`; `TBagScreen.more_above`, `more_below`,
+  `beside_row_panels`, `beside_row_offset`, `beside_row_limits`; `TBagItemRow.normal_frame`,
+  `more_name_labels`, `more_count_labels`; `TBagActionButton.normal_frame`, `more_title_labels`;
+  `TPartyScreen.vertical_step`; `TPartyPlate.gender_icon`, `male_texture`, `female_texture`,
+  `selected_frame`. Docs: `docs/dev/INVENTORY.md`, `docs/dev/GAME_SHELL.md`,
+  `docs/dev/pokebw2/PARTY.md`; tests: `tests/ui/test_bag.gd`,
+  `tests/pokebw2/party/test_party_screens.gd`.
 - Pokédex record, level cap, Nuzlocke and randomizer (2026-12-06, for Kuronia's trailer):
   `TBw2Pokedex` (save section `pokebw2.pokedex`, which `TBw2PokedexSavePreview` now shows),
   `TBw2LevelCap` (`setlevelcap`, `clearlevelcap`, `getlevelcap`; Exp. Candies XS..XL), `TBw2Nuzlocke`,

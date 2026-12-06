@@ -1,0 +1,199 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/bag/t_bag_item_row.gd" id="r1"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear_bold.ttf" id="r2"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="r3"]
+[ext_resource type="Texture2D" path="res://assets/bw2/items/potion.png" id="r4"]
+
+[sub_resource type="StyleBoxEmpty" id="s1"]
+
+[sub_resource type="StyleBoxFlat" id="s2"]
+bg_color = Color(1, 1, 1, 0.72)
+corner_radius_top_left = 11
+corner_radius_top_right = 11
+corner_radius_bottom_right = 11
+corner_radius_bottom_left = 11
+
+[sub_resource type="StyleBoxFlat" id="s3"]
+bg_color = Color(0.043, 0.063, 0.078, 1)
+corner_radius_top_left = 11
+corner_radius_top_right = 11
+corner_radius_bottom_right = 11
+corner_radius_bottom_left = 11
+
+[sub_resource type="StyleBoxFlat" id="s4"]
+bg_color = Color(0.133, 0.655, 0.992, 1)
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+
+[sub_resource type="StyleBoxFlat" id="s5"]
+bg_color = Color(0.133, 0.655, 0.992, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[node name="KuroniaBagItemRow" type="Control" node_paths=PackedStringArray("button", "icon_rect", "name_label", "count_label", "registered_mark", "selected_frame", "normal_frame", "more_name_labels", "more_count_labels")]
+custom_minimum_size = Vector2(300, 22)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 300.0
+offset_bottom = 22.0
+mouse_filter = 2
+script = ExtResource("r1")
+button = NodePath("Touch")
+icon_rect = NodePath("Icon")
+name_label = NodePath("Normal/Name")
+count_label = NodePath("Normal/Count")
+registered_mark = NodePath("Registered")
+selected_frame = NodePath("Selected")
+normal_frame = NodePath("Normal")
+more_name_labels = [NodePath("Selected/Name")]
+more_count_labels = [NodePath("Selected/Count")]
+
+[node name="Normal" type="Control" parent="."]
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 22.0
+mouse_filter = 2
+
+[node name="Pill" type="Panel" parent="Normal"]
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 22.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s2")
+
+[node name="Name" type="Label" parent="Normal"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 36.0
+offset_top = 3.0
+offset_right = 436.0
+offset_bottom = 35.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("r3")
+theme_override_font_sizes/font_size = 26
+text = "Potion"
+vertical_alignment = 1
+clip_text = true
+
+[node name="Count" type="Label" parent="Normal"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 248.0
+offset_top = 3.0
+offset_right = 336.0
+offset_bottom = 35.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("r2")
+theme_override_font_sizes/font_size = 26
+text = "×8"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Selected" type="Control" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 22.0
+mouse_filter = 2
+
+[node name="Pill" type="Panel" parent="Selected"]
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 22.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s3")
+
+[node name="Name" type="Label" parent="Selected"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 36.0
+offset_top = 3.0
+offset_right = 436.0
+offset_bottom = 35.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("r3")
+theme_override_font_sizes/font_size = 26
+text = "Potion"
+vertical_alignment = 1
+clip_text = true
+
+[node name="Count" type="Label" parent="Selected"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 248.0
+offset_top = 3.0
+offset_right = 336.0
+offset_bottom = 35.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("r2")
+theme_override_font_sizes/font_size = 26
+text = "×8"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Cap" type="Panel" parent="Selected/Count"]
+show_behind_parent = true
+layout_mode = 0
+offset_left = -8.0
+offset_top = -6.0
+offset_right = 104.0
+offset_bottom = 38.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s4")
+
+[node name="Icon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -1.0
+offset_right = 38.0
+offset_bottom = 31.0
+mouse_filter = 2
+texture = ExtResource("r4")
+
+[node name="Registered" type="Panel" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 222.0
+offset_top = 4.0
+offset_right = 236.0
+offset_bottom = 18.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s5")
+
+[node name="Letter" type="Label" parent="Registered"]
+layout_mode = 0
+offset_top = -1.0
+offset_right = 28.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("r2")
+theme_override_font_sizes/font_size = 26
+text = "Y"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Touch" type="Button" parent="."]
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 22.0
+focus_mode = 0
+flat = true
+theme_override_styles/normal = SubResource("s1")
+theme_override_styles/hover = SubResource("s1")
+theme_override_styles/pressed = SubResource("s1")
+theme_override_styles/hover_pressed = SubResource("s1")
+theme_override_styles/focus = SubResource("s1")
+theme_override_styles/disabled = SubResource("s1")

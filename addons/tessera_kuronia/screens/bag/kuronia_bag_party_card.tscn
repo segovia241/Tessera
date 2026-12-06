@@ -1,0 +1,180 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/party/t_party_plate.gd" id="r1"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/party/ui/pokemon_picture.tscn" id="r2"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/art/pokemon/kuronia_sprite_provider.tres" id="r3"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear_bold.ttf" id="r4"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="r5"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/gender_male.png" id="r6"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/gender_female.png" id="r7"]
+[ext_resource type="Resource" path="res://addons/tessera_pokebw2/party/ui/status_icons.tres" id="r8"]
+
+[sub_resource type="StyleBoxFlat" id="s1"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.784, 0.82, 0.859, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="s2"]
+bg_color = Color(0.851, 0.925, 0.98, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.133, 0.655, 0.992, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="KuroniaBagPartyCard" type="Control" node_paths=PackedStringArray("content", "picture", "name_label", "gender_icon", "level_label", "hp_label", "hp_bar", "hp_fill_top", "hp_fill_bottom", "status_icon", "selected_frame")]
+custom_minimum_size = Vector2(196, 44)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 196.0
+offset_bottom = 44.0
+script = ExtResource("r1")
+content = NodePath("Content")
+picture = NodePath("Content/Picture")
+name_label = NodePath("Content/Name")
+gender_icon = NodePath("Content/Gender")
+level_label = NodePath("Content/Level")
+hp_label = NodePath("Content/Hp")
+hp_bar = NodePath("Content/HpBar")
+hp_fill_top = NodePath("Content/HpBar/FillTop")
+hp_fill_bottom = NodePath("Content/HpBar/FillBottom")
+status_icon = NodePath("Content/Status")
+selected_frame = NodePath("Content/Selected")
+status_icons = ExtResource("r8")
+male_texture = ExtResource("r6")
+female_texture = ExtResource("r7")
+level_with_status = true
+hp_fill_width = 100.0
+hop_height = 0.0
+
+[node name="Content" type="Control" parent="."]
+layout_mode = 0
+offset_right = 196.0
+offset_bottom = 44.0
+mouse_filter = 2
+
+[node name="Card" type="Panel" parent="Content"]
+layout_mode = 0
+offset_right = 196.0
+offset_bottom = 44.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s1")
+
+[node name="Selected" type="Panel" parent="Content"]
+visible = false
+layout_mode = 0
+offset_right = 196.0
+offset_bottom = 44.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s2")
+
+[node name="Picture" parent="Content" instance=ExtResource("r2")]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 38.0
+offset_bottom = 38.0
+provider = ExtResource("r3")
+
+[node name="Name" type="Label" parent="Content"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 46.0
+offset_top = 2.0
+offset_right = 302.0
+offset_bottom = 34.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("r4")
+theme_override_font_sizes/font_size = 26
+text = "Tepig"
+vertical_alignment = 1
+clip_text = true
+
+[node name="Gender" type="TextureRect" parent="Content"]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 5.0
+offset_right = 188.0
+offset_bottom = 15.0
+mouse_filter = 2
+texture = ExtResource("r6")
+
+[node name="Status" type="TextureRect" parent="Content"]
+visible = false
+layout_mode = 0
+offset_left = 152.0
+offset_top = 19.0
+offset_right = 192.0
+offset_bottom = 27.0
+mouse_filter = 2
+
+[node name="HpBar" type="ColorRect" parent="Content"]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 20.0
+offset_right = 148.0
+offset_bottom = 26.0
+mouse_filter = 2
+color = Color(0.208, 0.251, 0.294, 1)
+
+[node name="FillTop" type="ColorRect" parent="Content/HpBar"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 101.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(0.384, 1, 0.384, 1)
+
+[node name="FillBottom" type="ColorRect" parent="Content/HpBar"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 3.0
+offset_right = 101.0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(0.094, 0.773, 0.125, 1)
+
+[node name="Hp" type="Label" parent="Content"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 96.0
+offset_top = 26.0
+offset_right = 280.0
+offset_bottom = 58.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("r5")
+theme_override_font_sizes/font_size = 26
+text = "31 / 31"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Level" type="Label" parent="Content"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 46.0
+offset_top = 26.0
+offset_right = 166.0
+offset_bottom = 58.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.173, 0.263, 0.345, 1)
+theme_override_fonts/font = ExtResource("r4")
+theme_override_font_sizes/font_size = 26
+text = "Nv.9"
+vertical_alignment = 1

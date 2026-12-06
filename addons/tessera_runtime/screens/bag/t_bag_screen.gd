@@ -59,6 +59,9 @@ const QUANTITY_STEP: int = 10
 @export var money_label: Label
 ## Says what the bag is open for in the give and choose modes.
 @export var prompt_label: Label
+## Shown while the list goes on above / below what `scroll` shows.
+@export var more_above: CanvasItem
+@export var more_below: CanvasItem
 @export var close_button: BaseButton
 
 @export_group("Item menu")
@@ -72,6 +75,13 @@ const QUANTITY_STEP: int = 10
 @export var quantity_less: BaseButton
 @export var quantity_more: BaseButton
 @export var quantity_ok: BaseButton
+## Panels placed beside the selected row when they open (the item's menu, the toss count), as Sword
+## and Shield put the item's menu next to the item: the panel's top goes to the row's top plus
+## `beside_row_offset`, kept so the panel stays between the y of `beside_row_limits` (top, bottom, in
+## the screen). Empty: the panels stay where the scene puts them.
+@export var beside_row_panels: Array[Control] = []
+@export var beside_row_offset: float = 0.0
+@export var beside_row_limits: Vector2 = Vector2(0, 360)
 
 @export_group("Texts")
 @export var money_key: String = "BAG_MONEY"
@@ -110,6 +120,10 @@ func _opened() -> void:
 	_show_panels()
 	_show_prompt()
 	_show_money()
+	if scroll != null and (more_above != null or more_below != null):
+		var bar: VScrollBar = scroll.get_v_scroll_bar()
+		bar.changed.connect(_update_more)
+		bar.value_changed.connect(_update_more.unbind(1))
 	var start: StringName = StringName(str(args.get("pocket", bag.last_pocket)))
 	var index: int = pocket_ids.find(start)
 	show_pocket(maxi(index, 0))
@@ -218,6 +232,7 @@ func open_actions(id: StringName) -> void:
 		list.append(entry)
 	_set_state(State.ACTIONS)
 	set_items(list, 0)
+	_place_beside_row.call_deferred()
 
 
 ## Runs an entry of the item's menu.
@@ -281,6 +296,7 @@ func start_toss(item: TItem) -> void:
 	_set_state(State.QUANTITY)
 	set_items([], 0)
 	_show_quantity()
+	_place_beside_row.call_deferred()
 
 
 func set_quantity(value: int) -> void:
@@ -433,6 +449,36 @@ func _fill_rows(pocket_id: StringName, p_cursor: int) -> void:
 		empty_label.visible = list.is_empty()
 	set_items(list, clampi(p_cursor, 0, maxi(0, list.size() - 1)))
 	_show_selected()
+	_update_more.call_deferred()
+
+
+## Shows `more_above` and `more_below` by where the list is scrolled.
+func _update_more() -> void:
+	if scroll == null or not is_instance_valid(scroll):
+		return
+	var bar: VScrollBar = scroll.get_v_scroll_bar()
+	var end: float = bar.max_value - bar.page
+	if more_above != null:
+		more_above.visible = bar.value > 0.5
+	if more_below != null:
+		more_below.visible = bar.value < end - 0.5
+
+
+## Moves `beside_row_panels` next to the row the menu was opened on.
+func _place_beside_row() -> void:
+	if _list_cursor < 0 or _list_cursor >= item_rows.size():
+		return
+	var row: TBagItemRow = item_rows[_list_cursor]
+	if row == null or not is_instance_valid(row):
+		return
+	var origin: float = get_global_rect().position.y
+	for panel: Control in beside_row_panels:
+		if panel == null or not panel.is_visible_in_tree():
+			continue
+		var height: float = maxf(panel.size.y, panel.get_combined_minimum_size().y)
+		var top: float = row.get_global_rect().position.y - origin + beside_row_offset
+		top = clampf(top, beside_row_limits.x, maxf(beside_row_limits.x, beside_row_limits.y - height))
+		panel.global_position.y = origin + top
 
 
 func _show_selected() -> void:

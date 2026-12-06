@@ -63,12 +63,20 @@ message.
 
 | Part | Script | Exported nodes |
 |---|---|---|
-| `bag_item_row.tscn` | `TBagItemRow` | `button`, `icon_rect`, `name_label`, `count_label` (`count_key`, `BAG_COUNT` = "×{count}"), `registered_mark`, `selected_frame` |
+| `bag_item_row.tscn` | `TBagItemRow` | `button`, `icon_rect`, `name_label`, `count_label` (`count_key`, `BAG_COUNT` = "×{count}"), `registered_mark`, `selected_frame`, `normal_frame`, `more_name_labels`, `more_count_labels` |
 | `bag_pocket_tab.tscn` | `TBagPocketTab` | `button`, `title_label`, `icon_rect` (`TItemPocket.icon`), `picture`, `current_frame` |
-| `bag_action_button.tscn` | `TBagActionButton` | `button`, `title_label`, `selected_frame` |
+| `bag_action_button.tscn` | `TBagActionButton` | `button`, `title_label`, `selected_frame`, `normal_frame`, `more_title_labels` |
 
 A row or entry with a `selected_frame` shows the selection itself; without one the screen's
-`cursor` is placed over it.
+`cursor` is placed over it. A `normal_frame` is shown while the row or entry is not selected, so a
+design can give each look its own texts (a light row with dark text, a dark selected pill with white
+text): every label in `more_name_labels`, `more_count_labels` and `more_title_labels` is filled as
+the main one.
+
+Optional nodes of `TBagScreen` for a list longer than its view and for menus beside the item:
+`more_above` and `more_below` show while `scroll` can go up or down; `beside_row_panels` (the item's
+menu, the toss count) are moved, when they open, so their top is the selected row's top plus
+`beside_row_offset`, kept between the two y of `beside_row_limits`. Kuronia's bag uses both.
 
 ### Bag pictures: `TBagArt`
 

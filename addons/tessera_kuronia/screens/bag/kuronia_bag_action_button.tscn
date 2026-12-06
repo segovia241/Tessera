@@ -1,0 +1,92 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/bag/t_bag_action_button.gd" id="r1"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="r2"]
+
+[sub_resource type="StyleBoxEmpty" id="s1"]
+
+[sub_resource type="StyleBoxFlat" id="s2"]
+bg_color = Color(0.043, 0.063, 0.078, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[node name="KuroniaBagActionButton" type="Control" node_paths=PackedStringArray("button", "title_label", "selected_frame", "normal_frame", "more_title_labels")]
+custom_minimum_size = Vector2(88, 18)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 88.0
+offset_bottom = 18.0
+mouse_filter = 2
+script = ExtResource("r1")
+button = NodePath("Touch")
+title_label = NodePath("Normal/Name")
+selected_frame = NodePath("Selected")
+normal_frame = NodePath("Normal")
+more_title_labels = [NodePath("Selected/Name")]
+
+[node name="Normal" type="Control" parent="."]
+layout_mode = 0
+offset_right = 88.0
+offset_bottom = 18.0
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Normal"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 1.0
+offset_right = 160.0
+offset_bottom = 33.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("r2")
+theme_override_font_sizes/font_size = 26
+text = "BAG_ACTION_GIVE"
+vertical_alignment = 1
+
+[node name="Selected" type="Control" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 88.0
+offset_bottom = 18.0
+mouse_filter = 2
+
+[node name="Pill" type="Panel" parent="Selected"]
+layout_mode = 0
+offset_right = 88.0
+offset_bottom = 18.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s2")
+
+[node name="Chevron" type="Polygon2D" parent="Selected"]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(6, 5, 8, 5, 12, 9, 8, 13, 6, 13, 10, 9)
+
+[node name="Name" type="Label" parent="Selected"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 1.0
+offset_right = 160.0
+offset_bottom = 33.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("r2")
+theme_override_font_sizes/font_size = 26
+text = "BAG_ACTION_GIVE"
+vertical_alignment = 1
+
+[node name="Touch" type="Button" parent="."]
+layout_mode = 0
+offset_right = 88.0
+offset_bottom = 18.0
+focus_mode = 0
+flat = true
+theme_override_styles/normal = SubResource("s1")
+theme_override_styles/hover = SubResource("s1")
+theme_override_styles/pressed = SubResource("s1")
+theme_override_styles/hover_pressed = SubResource("s1")
+theme_override_styles/focus = SubResource("s1")
+theme_override_styles/disabled = SubResource("s1")

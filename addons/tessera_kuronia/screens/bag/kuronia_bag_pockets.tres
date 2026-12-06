@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TBagArt" format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/bag/t_bag_art.gd" id="r0"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/bag/pocket_items.png" id="r1"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/bag/pocket_medicine.png" id="r2"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/bag/pocket_tms_hms.png" id="r3"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/bag/pocket_berries.png" id="r4"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/bag/pocket_key_items.png" id="r5"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/bag/pocket_items_open.png" id="r6"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/bag/pocket_medicine_open.png" id="r7"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/bag/pocket_tms_hms_open.png" id="r8"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/bag/pocket_berries_open.png" id="r9"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/bag/pocket_key_items_open.png" id="r10"]
+
+[resource]
+script = ExtResource("r0")
+normal = Dictionary[StringName, Texture2D]({&"items": ExtResource("r1"), &"medicine": ExtResource("r2"), &"tms_hms": ExtResource("r3"), &"berries": ExtResource("r4"), &"key_items": ExtResource("r5")})
+open = Dictionary[StringName, Texture2D]({&"items": ExtResource("r6"), &"medicine": ExtResource("r7"), &"tms_hms": ExtResource("r8"), &"berries": ExtResource("r9"), &"key_items": ExtResource("r10")})

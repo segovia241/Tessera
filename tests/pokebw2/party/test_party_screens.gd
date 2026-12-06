@@ -16,6 +16,7 @@ func run() -> void:
 	await _test_summary_click()
 	await _test_save_preview()
 	await _test_party_panel()
+	await _test_one_column()
 	TGameScreens.close_all()
 	await _frames(2)
 
@@ -725,3 +726,48 @@ class StillIcons:
 
 	func icon_or_placeholder(_species: String, _shiny: bool = false, _female: bool = false) -> Texture2D:
 		return still_icon
+
+
+func _test_one_column() -> void:
+	_fresh_party()
+	var screen: TPartyScreen = (load(TGameScreens.scene_path(&"party")) as PackedScene).instantiate() as TPartyScreen
+	screen.vertical_step = 1
+	TGameScreens.push(self, screen, &"party", {"mode": "choose", "party": party})
+	_press(screen, TPad.DPAD_DOWN)
+	check_eq(screen.cursor, 1, "one column: down moves to the next plate")
+	_press(screen, TPad.DPAD_UP)
+	check_eq(screen.cursor, 0, "one column: up moves back")
+	screen.close()
+	await _frames(2)
+	var plate: TPartyPlate = TPartyPlate.new()
+	var content: Control = Control.new()
+	var icon: TextureRect = TextureRect.new()
+	var lit: Control = Control.new()
+	var male: ImageTexture = ImageTexture.create_from_image(Image.create(8, 10, false, Image.FORMAT_RGBA8))
+	var female: ImageTexture = ImageTexture.create_from_image(Image.create(8, 10, false, Image.FORMAT_RGBA8))
+	plate.add_child(content)
+	content.add_child(icon)
+	content.add_child(lit)
+	plate.content = content
+	plate.gender_icon = icon
+	plate.selected_frame = lit
+	plate.male_texture = male
+	plate.female_texture = female
+	root.add_child(plate)
+	var pokemon: TPokemon = party.at(0)
+	pokemon.gender = "F"
+	plate.show_pokemon(pokemon, 0)
+	check(icon.texture == female and icon.visible, "gender icon: a female shows the female picture")
+	pokemon.gender = "M"
+	plate.show_pokemon(pokemon, 0)
+	check(icon.texture == male, "gender icon: a male the male one")
+	pokemon.gender = "N"
+	plate.show_pokemon(pokemon, 0)
+	check(not icon.visible, "gender icon: none without a gender")
+	check(not lit.visible, "selected frame: hidden on a plate not selected")
+	plate.state = TPartyPlate.State.SELECTED
+	check(lit.visible, "selected frame: shown while the plate is selected")
+	plate.state = TPartyPlate.State.NORMAL
+	check(not lit.visible, "selected frame: hidden again")
+	plate.free()
+

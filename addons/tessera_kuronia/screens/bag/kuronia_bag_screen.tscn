@@ -1,0 +1,712 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/bag/t_bag_screen.gd" id="r1"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/bag/kuronia_bag_pocket_icon.tscn" id="r2"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/bag/kuronia_bag_item_row.tscn" id="r3"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/bag/kuronia_bag_action_button.tscn" id="r4"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/bag/kuronia_bag_pockets.tres" id="r5"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/bag/kuronia_bag_background.tscn" id="r6"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/bag/kuronia_bag_party_card.tscn" id="r7"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/party/ui/t_party_panel.gd" id="r18"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/bag/kuronia_bag_party.tscn" id="r19"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear_bold.ttf" id="r8"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="r9"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/bag.png" id="r10"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/bag/pocket_medicine_open.png" id="r11"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/bag/pocket_tms_hms.png" id="r12"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/bag/pocket_berries.png" id="r13"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/bag/pocket_key_items.png" id="r14"]
+[ext_resource type="Texture2D" path="res://assets/bw2/items/fullheal.png" id="r15"]
+[ext_resource type="Texture2D" path="res://assets/bw2/items/superpotion.png" id="r16"]
+[ext_resource type="Texture2D" path="res://assets/bw2/items/revive.png" id="r17"]
+
+[sub_resource type="StyleBoxFlat" id="s1"]
+bg_color = Color(0.949, 0.961, 0.973, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxEmpty" id="s2"]
+
+[sub_resource type="StyleBoxFlat" id="s3"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.784, 0.82, 0.859, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="s4"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.133, 0.655, 0.992, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="KuroniaBagScreen" type="Control" node_paths=PackedStringArray("pocket_tabs", "pocket_label", "previous_pocket_button", "next_pocket_button", "rows", "empty_label", "more_above", "more_below", "item_name_label", "description_label", "money_label", "prompt_label", "close_button", "action_panel", "action_list", "quantity_panel", "quantity_label", "beside_row_panels", "scroll")]
+custom_minimum_size = Vector2(640, 360)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+script = ExtResource("r1")
+pocket_tabs = NodePath("Pockets/Tabs")
+pocket_tab_scene = ExtResource("r2")
+pocket_label = NodePath("Pockets/Name")
+previous_pocket_button = NodePath("Pockets/Previous")
+next_pocket_button = NodePath("Pockets/Next")
+art = ExtResource("r5")
+rows = NodePath("Scroll/Rows")
+item_row_scene = ExtResource("r3")
+empty_label = NodePath("Empty")
+item_name_label = NodePath("Item/Name")
+description_label = NodePath("Item/Description")
+money_label = NodePath("Money/Value")
+prompt_label = NodePath("Title/Prompt")
+close_button = NodePath("BottomBar/Back")
+action_panel = NodePath("Actions")
+action_list = NodePath("Actions/List")
+action_button_scene = ExtResource("r4")
+quantity_panel = NodePath("Quantity")
+quantity_label = NodePath("Quantity/Value")
+scroll = NodePath("Scroll")
+own_screens = Dictionary[StringName, PackedScene]({&"party": ExtResource("r19")})
+more_above = NodePath("MoreAbove")
+more_below = NodePath("MoreBelow")
+beside_row_panels = [NodePath("Actions"), NodePath("Quantity")]
+beside_row_offset = -4.0
+beside_row_limits = Vector2(40, 332)
+
+[node name="Background" parent="." instance=ExtResource("r6")]
+layout_mode = 0
+
+[node name="Title" type="Control" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Title"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 6.0
+offset_right = 44.0
+offset_bottom = 38.0
+mouse_filter = 2
+texture = ExtResource("r10")
+
+[node name="Name" type="Label" parent="Title"]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 13.0
+offset_right = 368.0
+offset_bottom = 45.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("r8")
+theme_override_font_sizes/font_size = 26
+text = "BAG_TITLE"
+vertical_alignment = 1
+uppercase = true
+
+[node name="Prompt" type="Label" parent="Title"]
+visible = false
+layout_mode = 0
+offset_left = 108.0
+offset_top = 13.0
+offset_right = 488.0
+offset_bottom = 45.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.173, 0.263, 0.345, 1)
+theme_override_fonts/font = ExtResource("r9")
+theme_override_font_sizes/font_size = 26
+text = "BAG_PROMPT_GIVE"
+vertical_alignment = 1
+
+[node name="Party" type="Control" parent="." node_paths=PackedStringArray("plates")]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+script = ExtResource("r18")
+plates = [NodePath("Card1"), NodePath("Card2"), NodePath("Card3"), NodePath("Card4"), NodePath("Card5"), NodePath("Card6")]
+
+[node name="Card1" parent="Party" instance=ExtResource("r7")]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 44.0
+offset_right = 210.0
+offset_bottom = 88.0
+
+[node name="Card2" parent="Party" instance=ExtResource("r7")]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 92.0
+offset_right = 210.0
+offset_bottom = 136.0
+
+[node name="Card3" parent="Party" instance=ExtResource("r7")]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 140.0
+offset_right = 210.0
+offset_bottom = 184.0
+
+[node name="Card4" parent="Party" instance=ExtResource("r7")]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 188.0
+offset_right = 210.0
+offset_bottom = 232.0
+
+[node name="Card5" parent="Party" instance=ExtResource("r7")]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 236.0
+offset_right = 210.0
+offset_bottom = 280.0
+
+[node name="Card6" parent="Party" instance=ExtResource("r7")]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 284.0
+offset_right = 210.0
+offset_bottom = 328.0
+
+[node name="Money" type="Control" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Pill" type="Panel" parent="Money"]
+layout_mode = 0
+offset_left = 420.0
+offset_top = 8.0
+offset_right = 628.0
+offset_bottom = 28.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s3")
+
+[node name="Caption" type="Label" parent="Money"]
+layout_mode = 0
+offset_left = 430.0
+offset_top = 10.0
+offset_right = 630.0
+offset_bottom = 42.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.173, 0.263, 0.345, 1)
+theme_override_fonts/font = ExtResource("r9")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_BAG_MONEY"
+vertical_alignment = 1
+uppercase = true
+
+[node name="Value" type="Label" parent="Money"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 500.0
+offset_top = 10.0
+offset_right = 736.0
+offset_bottom = 42.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("r8")
+theme_override_font_sizes/font_size = 26
+text = "12480 $"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Pockets" type="Control" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Previous" type="Button" parent="Pockets"]
+layout_mode = 0
+offset_left = 370.0
+offset_top = 40.0
+offset_right = 386.0
+offset_bottom = 68.0
+focus_mode = 0
+flat = true
+theme_override_styles/normal = SubResource("s2")
+theme_override_styles/hover = SubResource("s2")
+theme_override_styles/pressed = SubResource("s2")
+theme_override_styles/hover_pressed = SubResource("s2")
+theme_override_styles/focus = SubResource("s2")
+theme_override_styles/disabled = SubResource("s2")
+
+[node name="Arrow" type="Polygon2D" parent="Pockets/Previous"]
+color = Color(0.043, 0.063, 0.078, 1)
+polygon = PackedVector2Array(11, 8, 11, 20, 4, 14)
+
+[node name="Tabs" type="HBoxContainer" parent="Pockets"]
+layout_mode = 0
+offset_left = 390.0
+offset_top = 40.0
+offset_right = 558.0
+offset_bottom = 68.0
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Items" parent="Pockets/Tabs" instance=ExtResource("r2")]
+layout_mode = 2
+
+[node name="Medicine" parent="Pockets/Tabs" instance=ExtResource("r2")]
+layout_mode = 2
+
+[node name="Current" parent="Pockets/Tabs/Medicine"]
+visible = true
+
+[node name="Picture" parent="Pockets/Tabs/Medicine"]
+texture = ExtResource("r11")
+
+[node name="TmsHms" parent="Pockets/Tabs" instance=ExtResource("r2")]
+layout_mode = 2
+
+[node name="Picture" parent="Pockets/Tabs/TmsHms"]
+texture = ExtResource("r12")
+
+[node name="Berries" parent="Pockets/Tabs" instance=ExtResource("r2")]
+layout_mode = 2
+
+[node name="Picture" parent="Pockets/Tabs/Berries"]
+texture = ExtResource("r13")
+
+[node name="KeyItems" parent="Pockets/Tabs" instance=ExtResource("r2")]
+layout_mode = 2
+
+[node name="Picture" parent="Pockets/Tabs/KeyItems"]
+texture = ExtResource("r14")
+
+[node name="Next" type="Button" parent="Pockets"]
+layout_mode = 0
+offset_left = 562.0
+offset_top = 40.0
+offset_right = 578.0
+offset_bottom = 68.0
+focus_mode = 0
+flat = true
+theme_override_styles/normal = SubResource("s2")
+theme_override_styles/hover = SubResource("s2")
+theme_override_styles/pressed = SubResource("s2")
+theme_override_styles/hover_pressed = SubResource("s2")
+theme_override_styles/focus = SubResource("s2")
+theme_override_styles/disabled = SubResource("s2")
+
+[node name="Arrow" type="Polygon2D" parent="Pockets/Next"]
+color = Color(0.043, 0.063, 0.078, 1)
+polygon = PackedVector2Array(5, 8, 12, 14, 5, 20)
+
+[node name="Tab" type="Polygon2D" parent="Pockets"]
+color = Color(0.043, 0.063, 0.078, 1)
+polygon = PackedVector2Array(404, 72, 552, 72, 544, 88, 396, 88)
+
+[node name="TabLine" type="Polygon2D" parent="Pockets"]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(396, 88, 544, 88, 543, 90, 395, 90)
+
+[node name="Name" type="Label" parent="Pockets"]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 72.0
+offset_right = 696.0
+offset_bottom = 104.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("r8")
+theme_override_font_sizes/font_size = 26
+text = "BW2BAG_POCKET_MEDICINE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+layout_mode = 0
+offset_left = 324.0
+offset_top = 96.0
+offset_right = 624.0
+offset_bottom = 262.0
+mouse_filter = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="Rows" type="VBoxContainer" parent="Scroll"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Row1" parent="Scroll/Rows" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Row2" parent="Scroll/Rows" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Icon" parent="Scroll/Rows/Row2"]
+texture = ExtResource("r16")
+
+[node name="Name" parent="Scroll/Rows/Row2/Normal"]
+text = "Super Potion"
+
+[node name="Count" parent="Scroll/Rows/Row2/Normal"]
+text = "×3"
+
+[node name="Row3" parent="Scroll/Rows" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Icon" parent="Scroll/Rows/Row3"]
+texture = ExtResource("r15")
+
+[node name="Normal" parent="Scroll/Rows/Row3"]
+visible = false
+
+[node name="Selected" parent="Scroll/Rows/Row3"]
+visible = true
+
+[node name="Name" parent="Scroll/Rows/Row3/Selected"]
+text = "Full Heal"
+
+[node name="Count" parent="Scroll/Rows/Row3/Selected"]
+text = "×2"
+
+[node name="Row4" parent="Scroll/Rows" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Icon" parent="Scroll/Rows/Row4"]
+texture = ExtResource("r17")
+
+[node name="Name" parent="Scroll/Rows/Row4/Normal"]
+text = "Revive"
+
+[node name="Count" parent="Scroll/Rows/Row4/Normal"]
+text = "×1"
+
+[node name="MoreAbove" type="Polygon2D" parent="."]
+visible = false
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(469, 96, 474, 91, 479, 96)
+
+[node name="MoreBelow" type="Polygon2D" parent="."]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(469, 263, 479, 263, 474, 268)
+
+[node name="Empty" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 334.0
+offset_top = 100.0
+offset_right = 914.0
+offset_bottom = 132.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.173, 0.263, 0.345, 1)
+theme_override_fonts/font = ExtResource("r9")
+theme_override_font_sizes/font_size = 26
+text = "BAG_EMPTY"
+vertical_alignment = 1
+
+[node name="Item" type="Control" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Strip" type="Polygon2D" parent="Item"]
+color = Color(0.043, 0.063, 0.078, 1)
+polygon = PackedVector2Array(302, 270, 524, 270, 516, 286, 294, 286)
+
+[node name="Accent" type="Polygon2D" parent="Item"]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(296, 270, 300, 270, 292, 286, 288, 286)
+
+[node name="Name" type="Label" parent="Item"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 308.0
+offset_top = 270.0
+offset_right = 708.0
+offset_bottom = 302.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("r8")
+theme_override_font_sizes/font_size = 26
+text = "Full Heal"
+vertical_alignment = 1
+
+[node name="Description" type="Label" parent="Item"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 296.0
+offset_top = 291.0
+offset_right = 948.0
+offset_bottom = 371.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("r9")
+theme_override_font_sizes/font_size = 26
+text = "A spray-type medicine. It heals all the status problems of a single Pokémon."
+autowrap_mode = 3
+
+[node name="Actions" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 216.0
+offset_top = 140.0
+offset_right = 316.0
+offset_bottom = 150.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s4")
+
+[node name="List" type="VBoxContainer" parent="Actions"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Use" parent="Actions/List" instance=ExtResource("r4")]
+layout_mode = 2
+
+[node name="Normal" parent="Actions/List/Use"]
+visible = false
+
+[node name="Selected" parent="Actions/List/Use"]
+visible = true
+
+[node name="Name" parent="Actions/List/Use/Selected"]
+text = "BAG_ACTION_USE"
+
+[node name="Give" parent="Actions/List" instance=ExtResource("r4")]
+layout_mode = 2
+
+[node name="Toss" parent="Actions/List" instance=ExtResource("r4")]
+layout_mode = 2
+
+[node name="Name" parent="Actions/List/Toss/Normal"]
+text = "BAG_ACTION_TOSS"
+
+[node name="Cancel" parent="Actions/List" instance=ExtResource("r4")]
+layout_mode = 2
+
+[node name="Name" parent="Actions/List/Cancel/Normal"]
+text = "BAG_ACTION_CANCEL"
+
+[node name="Quantity" type="Panel" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 216.0
+offset_top = 186.0
+offset_right = 316.0
+offset_bottom = 248.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s4")
+
+[node name="Title" type="Label" parent="Quantity"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 176.0
+offset_bottom = 36.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("r9")
+theme_override_font_sizes/font_size = 26
+text = "BAG_TOSS_HOW_MANY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Up" type="Polygon2D" parent="Quantity"]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(44, 28, 50, 22, 56, 28)
+
+[node name="Value" type="Label" parent="Quantity"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 10.0
+offset_top = 29.0
+offset_right = 170.0
+offset_bottom = 61.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("r8")
+theme_override_font_sizes/font_size = 26
+text = "×2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Down" type="Polygon2D" parent="Quantity"]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(44, 48, 56, 48, 50, 54)
+
+[node name="BottomLine" type="ColorRect" parent="."]
+layout_mode = 0
+offset_top = 335.0
+offset_right = 640.0
+offset_bottom = 336.0
+mouse_filter = 2
+color = Color(0.133, 0.655, 0.992, 1)
+
+[node name="BottomBar" type="ColorRect" parent="."]
+layout_mode = 0
+offset_top = 336.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.043, 0.063, 0.078, 1)
+
+[node name="Confirm" type="Control" parent="BottomBar"]
+layout_mode = 0
+offset_left = 330.0
+offset_top = 5.0
+offset_right = 430.0
+offset_bottom = 19.0
+mouse_filter = 2
+
+[node name="Button" type="Panel" parent="BottomBar/Confirm"]
+layout_mode = 0
+offset_right = 14.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s1")
+
+[node name="Letter" type="Label" parent="BottomBar/Confirm/Button"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_top = -1.0
+offset_right = 28.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("r8")
+theme_override_font_sizes/font_size = 26
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text" type="Label" parent="BottomBar/Confirm"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = -1.0
+offset_right = 218.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("r9")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_BAG_HINT_CONFIRM"
+vertical_alignment = 1
+uppercase = true
+
+[node name="Pocket" type="Control" parent="BottomBar"]
+layout_mode = 0
+offset_left = 436.0
+offset_top = 5.0
+offset_right = 546.0
+offset_bottom = 19.0
+mouse_filter = 2
+
+[node name="Left" type="Polygon2D" parent="BottomBar/Pocket"]
+color = Color(0.949, 0.961, 0.973, 1)
+polygon = PackedVector2Array(6, 2, 6, 12, 0, 7)
+
+[node name="Right" type="Polygon2D" parent="BottomBar/Pocket"]
+color = Color(0.949, 0.961, 0.973, 1)
+polygon = PackedVector2Array(10, 2, 10, 12, 16, 7)
+
+[node name="Text" type="Label" parent="BottomBar/Pocket"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = -1.0
+offset_right = 222.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("r9")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_BAG_HINT_POCKET"
+vertical_alignment = 1
+uppercase = true
+
+[node name="Back" type="Button" parent="BottomBar"]
+layout_mode = 0
+offset_left = 548.0
+offset_right = 640.0
+offset_bottom = 24.0
+focus_mode = 0
+flat = true
+theme_override_styles/normal = SubResource("s2")
+theme_override_styles/hover = SubResource("s2")
+theme_override_styles/pressed = SubResource("s2")
+theme_override_styles/hover_pressed = SubResource("s2")
+theme_override_styles/focus = SubResource("s2")
+theme_override_styles/disabled = SubResource("s2")
+
+[node name="Hint" type="Control" parent="BottomBar/Back"]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 90.0
+offset_bottom = 19.0
+mouse_filter = 2
+
+[node name="Button" type="Panel" parent="BottomBar/Back/Hint"]
+layout_mode = 0
+offset_right = 14.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s1")
+
+[node name="Letter" type="Label" parent="BottomBar/Back/Hint/Button"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_top = -1.0
+offset_right = 28.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("r8")
+theme_override_font_sizes/font_size = 26
+text = "B"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text" type="Label" parent="BottomBar/Back/Hint"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = -1.0
+offset_right = 218.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("r9")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_CHALLENGE_HINT_BACK"
+vertical_alignment = 1
+uppercase = true
