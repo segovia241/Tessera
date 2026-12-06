@@ -2,13 +2,17 @@ extends TAppModule
 ## Kuronia's project template in Tessera's new project dialog: the Pokémon B2W2 template with this
 ## folder copied in, Kuronia's screens as the game's (`SCREENS`: the night title, its menu with the
 ## save's previews, the pause menu and the party it turns into; ejected to the project's `screens/` like the module's screens) and
-## Kuronia's texts loaded. It lives in this folder,
+## Kuronia's texts loaded, its screen effects with a darker night (`EFFECTS_SCENE`, through
+## `tessera/effects/scene`), and the game files of `template/` over the template's (`data/step_effects.json`:
+## the step effects cut from Kuronia's own tiles, `art/step_effects/`; the template keeps Emerald's). It lives in this folder,
 ## so deleting `addons/tessera_kuronia/` takes it out of Tessera too. The project does not get this
 ## file: it is an app script and the game has no app.
 
 const TEMPLATE_ID: StringName = &"kuronia"
 const POKEMON_MODULE: String = "res://app/modules/pokebw2/module.gd"
 const FOLDER: String = "res://addons/tessera_kuronia"
+## Kuronia's screen effects: the runtime's with a darker night (`TScreenEffects.SCENE_SETTING`).
+const EFFECTS_SCENE: String = "res://addons/tessera_kuronia/effects/kuronia_screen_effects.tscn"
 ## Screen id -> Kuronia's scene for it.
 const SCREENS: Dictionary[String, String] = {
 	"title": "res://addons/tessera_kuronia/screens/title_night/kuronia_night_title_screen.tscn",
@@ -53,6 +57,7 @@ func project_templates() -> Array[Dictionary]:
 	template["description"] = description
 	var overlays: Array = template.get("overlays", []) as Array
 	overlays.append([FOLDER, "addons/tessera_kuronia"])
+	overlays.append([FOLDER.path_join("template"), "."])
 	template["overlays"] = overlays
 	var screens: Dictionary = (template.get("screens", {}) as Dictionary).duplicate()
 	for screen_id: String in SCREENS:
@@ -65,6 +70,9 @@ func project_templates() -> Array[Dictionary]:
 		list += ("" if list.ends_with("(") else ", ") + "\"%s\"" % path
 	i18n["locale/translations"] = list + ")"
 	settings["internationalization"] = i18n
+	var tessera: Dictionary = (settings.get("tessera", {}) as Dictionary).duplicate()
+	tessera["effects/scene"] = "\"%s\"" % EFFECTS_SCENE
+	settings["tessera"] = tessera
 	template["settings"] = settings
 	var remove: Array = template.get("remove", []) as Array
 	remove.append_array(Array(APP_ONLY))

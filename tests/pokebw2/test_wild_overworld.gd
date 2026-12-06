@@ -44,7 +44,9 @@ func _test_profiles() -> void:
 	TBw2WildProfile.file = OS.get_environment("HOME").path_join(".cache/tessera_tests/wild_overworld/none.json")
 	TBw2WildProfile.load_file()
 	check_eq(TBw2WildProfile.locomotion("Pidgey", false), L["fly"], "profile: a Flying type flies")
-	check_eq(TBw2WildProfile.locomotion("Wingull", true), L["fly"], "profile: even out of water")
+	check_eq(TBw2WildProfile.locomotion("Wingull", false), L["fly"], "profile: on land too")
+	check_eq(TBw2WildProfile.locomotion("Wingull", true), L["surf"], "profile: out on water even a Flying type is in the water")
+	check_eq(TBw2WildProfile.locomotion("Gastly", true), L["surf"], "profile: and a Levitate one")
 	check_eq(TBw2WildProfile.locomotion("Gastly", false), L["float"], "profile: Levitate floats")
 	check_eq(TBw2WildProfile.locomotion("Magikarp", true), L["surf"], "profile: out on water, a Pokémon surfs")
 	check_eq(TBw2WildProfile.locomotion("Marill", true), L["surf"], "profile: any of them")
@@ -125,14 +127,22 @@ func _test_on_map() -> void:
 	check(swimmer != null and swimmer.locomotion == TBw2WildProfile.Locomotion.SURF and swimmer.actor.swimming and not swimmer._riding, "spawn: water gives a surfing Pokémon, without a Surf mount (%s)" % (swimmer.pokemon.species if swimmer != null else "none"))
 	if swimmer != null:
 		spawner.remove(swimmer)
-	var surfer: TBw2WildActor = spawner.add(TPokemon.create("Magikarp", 5), water, TBw2EncounterTable.SURF, TBw2WildProfile.Locomotion.SURF) if water.x >= 0 else null
+	var surfer: TBw2WildActor = spawner.add(TPokemon.create("Oshawott", 5), water, TBw2EncounterTable.SURF, TBw2WildProfile.Locomotion.SURF) if water.x >= 0 else null
 	await _frames(2)
 	check(surfer != null and surfer.state == TBw2OverworldArt.State.SURF and surfer._sprite.visible and not surfer._mount.visible, "surf: itself on the water with its surf sheet, no mount")
+	var in_water: ShaderMaterial = surfer._sprite.material as ShaderMaterial if surfer != null else null
+	check(in_water != null and in_water.shader == TBw2WildActor.IN_WATER_SHADER and float(in_water.get_shader_parameter(&"waterline")) < float(in_water.get_shader_parameter(&"frame_height")),
+		"surf: in the water, the rows under the waterline not drawn")
+	check(surfer != null and not surfer.shadow and not surfer._shadow.visible and surfer._ring != null and surfer._ring.visible, "surf: no shadow, rings of ripples around it")
+	var water_view: TWaterView = TWaterView.of(map.scene_file_path)
+	check(surfer != null and (water_view == null or water_view.surf_shadow_of(surfer) == null), "surf: no dark blob of the Surf mount under it either")
+	check(TBw2WaterRing.ellipse(4.0, 1.0).has(Vector2i(4, 0)) and TBw2WaterRing.ellipse(4.0, 1.0).has(Vector2i(0, 1)), "surf: the ripples are an ellipse of whole pixels")
 	if surfer != null:
 		spawner.remove(surfer)
 	var flier: TBw2WildActor = spawner.add(TPokemon.create("Pikachu", 5), start + Vector2i(2, 2), TBw2EncounterTable.GRASS, TBw2WildProfile.Locomotion.FLY)
 	await _frames(2)
 	check(flier != null and flier.lift_pixels() >= TBw2WildActor.FLY_HEIGHT - 2 and flier._shadow.visible and flier.z_index >= TBw2WildActor.FLY_Z, "fly: high above its shadow, over the treetops")
+	check(flier != null and flier._sprite.material == null and (flier._ring == null or not flier._ring.visible), "fly: drawn as it is, not cut by water")
 	var blocked: Vector2i = Vector2i(-1, -1)
 	for y: int in range(map.grid.rect.position.y, map.grid.rect.end.y):
 		for x: int in range(map.grid.rect.position.x, map.grid.rect.end.x):

@@ -37,6 +37,11 @@ const SHORE: int = 23
 const LAVA: int = 24
 ## Lava drawn as an edge of the lava (rocks or a bank in its tile).
 const LAVA_EDGE: int = 25
+## Dry tall grass (a desert's or a crag's): tall grass for every rule (wild Pokémon, hiding in it),
+## with its own step effect.
+const DRY_GRASS: int = 26
+## Sand that keeps footprints: no rule, only its step effect.
+const SAND: int = 27
 const CUSTOM_START: int = 64
 const MAX_ID: int = 65535
 
@@ -168,6 +173,8 @@ static func _ensure_builtin() -> void:
 	_put(SHORE, "shore", F_SHORE)
 	_put(LAVA, "lava", F_LAVA)
 	_put(LAVA_EDGE, "lava_edge", F_LAVA | F_SHORE)
+	_put(DRY_GRASS, "dry_grass", F_GRASS)
+	_put(SAND, "sand", 0)
 
 
 static func _put(id: int, name: String, rule_flags: int) -> void:

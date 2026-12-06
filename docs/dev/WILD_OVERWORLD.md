@@ -36,12 +36,14 @@ float); otherwise it comes from the species' data:
 | Locomotion | Default for | Where it can be | Drawn with |
 |---|---|---|---|
 | Walk | everything else | encounter ground (not water) | its walking sheet, on the ground with its shadow |
-| Fly | Flying types | anywhere: over trees, walls and water, 5 cells from home | its `fly` sheet (else walking), 14 px up, bobbing, shadow on the ground, over the treetops |
-| Float | the Levitate ability | encounter ground and water | its `fly` sheet (else walking), 5 px up, bobbing, with its shadow |
-| Surf | any Pokémon out on water | water | its `surf` sheet (else walking): the Pokémon itself on the water, bobbing, no Surf mount under it |
+| Fly | Flying types on land | anywhere: over trees, walls and water, 5 cells from home | its `fly` sheet (else walking), 14 px up, bobbing, shadow on the ground, over the treetops |
+| Float | the Levitate ability on land | encounter ground and water | its `fly` sheet (else walking), 5 px up, bobbing, with its shadow |
+| Surf | any Pokémon out on water, Flying and Levitate ones too | water | its `surf` sheet (else walking): the Pokémon itself in the water, no Surf mount and no shadow under it, sunk `TBw2WildActor.SINK` (5) px with the rows under the waterline not drawn and the row over it lightened (`wild_in_water.gdshader`; the lowest drawn row of the sheet is where it stands), rings of ripples around it (`TBw2WaterRing`), bobbing 1 px |
 
 A walker set to come out on water surfs; a surfer set on land walks. A Pokémon comes out only where
-its locomotion fits (a grass table's flier can come out over grass; a surf table's Wingull flies).
+its locomotion fits (a grass table's flier can come out over grass; a surf table's Wingull swims: the
+owner found fliers and floaters over water looked lifted off it, and the Surf mount's dark blob
+under swimmers too heavy). A game's file can still set `fly` or `float` for a species over water.
 Fliers and floaters step past the map's collision (`TWorld.force_step`) but never into another
 character; the rest walk with the world's rules.
 

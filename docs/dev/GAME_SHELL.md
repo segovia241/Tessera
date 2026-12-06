@@ -180,11 +180,16 @@ measured again on the emulator). Continue puts the player on the saved map and c
 - Screen effects (`effects/`): `TScreenEffects` (static) defines the settings `effects/enabled`,
   `clouds`, `colour`, `bloom` and `vignette` (all on by default, not described for the options
   screen), registers one debug entry each in the section `DEBUG_SECTION_EFFECTS` (`toggle` and
-  `status` bound to the key) and puts `screen_effects.tscn` (`TesseraScreenEffects`, a `CanvasLayer`
+  `status` bound to the key) and puts `screen_effects.tscn` (or the scene the project setting
+  `tessera/effects/scene` names, `TScreenEffects.scene_path`; Kuronia's template sets its own, which
+  inherits it with a darker night) (`TesseraScreenEffects`, a `CanvasLayer`
   at layer 1 with a full-screen rect whose material is `screen_effects.gdshader`) on the root. The
   node sets each uniform to its exported strength, or to zero when its setting is off, shows only
   over a `TesseraMap` with no opaque screen open, and gives the shader the camera's position every
-  frame so cloud shadows stay in map pixels. The hour's light (`effects/day_time`): `TDayTime.hour()`
+  frame so cloud shadows stay in map pixels, and the window's stretch (`stretch_of`: the root's
+  final transform with `canvas_items`) so the shader turns the window's pixels into the game's: lamps,
+  windows and clouds stay on the map in a window larger than 640x360 (before, at 1280x720 they were
+  drawn at half their place). The hour's light (`effects/day_time`): `TDayTime.hour()`
   (the device's clock, or the fixed `effects/hour` the debug entry cycles) samples the node's
   `day_tint` gradient; the tint multiplies the picture, `night` grows as the tint's luminance falls
   from `lights_from` to `lights_full`, and the shader adds up to 16 lights (`lights[]`: map pixel

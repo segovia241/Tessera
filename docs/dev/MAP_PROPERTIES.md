@@ -151,7 +151,8 @@ It boots the game systems first (`TGameBoot.ensure()`), so module behaviors regi
 their tiles; `--no-modules` is for the generic template. `--png` also writes the two atlases as
 PNG to look at. The generic template's `templates/game_base/tilesets/collision_tiles.tres` was
 made with `--no-modules` (the file keeps its old name so every map that pointed at it still
-does); `tools/templates/make_base_template.gd` uses `TDataTiles.build` too. When the pokebw2 module
+does; made again on 2026-12-06, when it lacked `water_edge`, `shore`, `lava` and `lava_edge`:
+`tests/core/test_data_layer.gd` checks it has a tile for every built-in behavior); `tools/templates/make_base_template.gd` uses `TDataTiles.build` too. When the pokebw2 module
 registers behaviors, write its own copy to `templates/pokebw2/tilesets/collision_tiles.tres`, which
 the Pokémon template lays over the generic one.
 

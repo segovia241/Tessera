@@ -284,10 +284,26 @@ General features added to Tessera while making Kuronia (they stay after removing
   `shortcuts`, `entry_icons`, `entry_selected_icons`; `TBw2GenderIcons`, `TBw2GenderTint`;
   `tools/pokebw2/import_field_menu_icons.py`; `TPartyPanel`; `TPartyPlate.level_with_status` and `hp_fill_width` 0; `TTitleMenuScreen.preview_scenes`; the play button checks the import (`TProjectRunner`). Tests:
   `tests/ui/test_start_menu.gd`, `tests/pokebw2/party/test_party_screens.gd`.
+- Step effects (2026-12-06), made with PixelMath from Kuronia's own tiles (`Kuronia
+  Resources/tilesets/last/`), 16x16 frames in a row: `art/step_effects/tall_grass.png` (5 frames: the
+  lower rows of the tall grass tile itself, cut with blade tips, over the feet; a few blades of it fly
+  up as the step lands, the cut piece stays while the character stands), `dry_grass.png` (the same
+  from the dry grass tile, behavior `dry_grass`), `ripple.png` (5 frames, a ring made of the water
+  tile's own light wave dashes, on `water`), `sand_footprints.png` (1 frame in the sand tile's shadow
+  colour and one step darker, that lingers 1.5 s fading, turned the way the character walks,
+  behavior `sand`). `template/data/step_effects.json` lists them, and the module copies `template/`
+  over the new game (the Pokémon template keeps Emerald's tall grass only). The wild Pokémon's
+  rustling grass uses the cell's effect. Test: `tests/ui/test_step_effects.gd`.
+- A game's own screen effects scene (2026-12-06): the project setting `tessera/effects/scene`
+  (`TScreenEffects.SCENE_SETTING`, `scene_path`). Kuronia's template sets
+  `effects/kuronia_screen_effects.tscn`, the runtime's scene inherited with a darker night and dusk
+  (`day_tint`: night 0.34, 0.39, 0.62 instead of 0.56, 0.61, 0.82). Docs: `docs/user/SCREEN_EFFECTS.md`,
+  `docs/dev/GAME_SHELL.md`; test: `tests/ui/test_screen_effects.gd`.
 
 ## Removing Kuronia
 
 1. Delete `addons/tessera_kuronia/` (its project template leaves the app with it).
-2. In any game that used it, remove its `tessera/screens/*` lines and its two `kuronia.*.translation`
-   entries that point here (the screens go back to their own copies or the module's).
+2. In any game that used it, remove its `tessera/screens/*` and `tessera/effects/scene` lines and its two `kuronia.*.translation`
+   entries that point here (the screens go back to their own copies or the module's), and point its
+   `data/step_effects.json` back to `res://assets/emerald/step_effects/tall_grass.png`.
 3. Check: `git grep -n tessera_kuronia` finds nothing.

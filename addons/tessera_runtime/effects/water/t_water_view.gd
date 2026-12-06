@@ -29,6 +29,8 @@ const SURF_SHADOW_COLOR: Color = Color(0.02, 0.1, 0.35, 0.45)
 const CUT_META: StringName = &"cut_of"
 ## How many cells under a character its reflection can reach.
 const REFLECTION_CELLS: int = 2
+## How many of an open water tile's colours the surface knows (`water_surface.gdshader`).
+const MAX_TILE_COLORS: int = 8
 
 static var _noise: ImageTexture = null
 static var _white: ImageTexture = null
@@ -50,6 +52,8 @@ var mask: ImageTexture
 ## The plain colour of the water tiles (the most used one of an open water tile); clear when it
 ## could not be read, and then no calm patches are drawn.
 var water_color: Color = Color(0, 0, 0, 0)
+## Every colour of an open water tile (`tile_colors`), at most `MAX_TILE_COLORS`.
+var water_colors: PackedColorArray = PackedColorArray()
 var _reflections: Dictionary[TesseraActor, Sprite2D] = {}
 var _surf_shadows: Dictionary[TesseraActor, Sprite2D] = {}
 var _holder: Node2D
@@ -80,18 +84,27 @@ static func _attach_liquid(layers: Array[TileMapLayer], p_grid: TMapGrid, p_map:
 	if not is_drawn(p_grid, first, p_liquid):
 		return null
 	var node_name: String = NODE_NAME if p_liquid == TBehavior.F_WATER else LAVA_NODE_NAME
-	var target: TileMapLayer = null
-	var base: String = ""
+	var drawn_layers: Array[TileMapLayer] = []
 	for layer: TileMapLayer in layers:
 		if layer.z_index > 0 or layer.is_in_group(TesseraMap.DATA_GROUP) or layer.name == TesseraMap.COLLISION_LAYER_NAME or layer.name == TesseraMap.BEHAVIOR_LAYER_NAME:
 			continue
-		var layer_base: String = str(layer.get_meta(CUT_META, layer.name))
-		if base.is_empty() and _has_water_tile(layer, p_grid, p_liquid):
-			base = layer_base
-		if not base.is_empty() and layer_base == base:
-			target = layer
-	if target == null:
+		drawn_layers.append(layer)
+	var base: String = ""
+	for layer: TileMapLayer in drawn_layers:
+		if _has_water_tile(layer, p_grid, p_liquid):
+			base = str(layer.get_meta(CUT_META, layer.name))
+			break
+	if base.is_empty():
 		return null
+	var colours: PackedColorArray = PackedColorArray()
+	for layer: TileMapLayer in drawn_layers:
+		if str(layer.get_meta(CUT_META, layer.name)) == base and colours.is_empty():
+			colours = tile_colors(layer, p_grid, p_liquid)
+	var top: String = top_layer(drawn_layers, base, p_grid, colours, p_liquid)
+	var target: TileMapLayer = null
+	for layer: TileMapLayer in drawn_layers:
+		if str(layer.get_meta(CUT_META, layer.name)) == top:
+			target = layer
 	for layer: TileMapLayer in layers:
 		if layer.has_node(node_name):
 			return null
@@ -99,9 +112,8 @@ static func _attach_liquid(layers: Array[TileMapLayer], p_grid: TMapGrid, p_map:
 	view.name = node_name
 	view.grid = p_grid
 	view.liquid = p_liquid
-	for layer: TileMapLayer in layers:
-		if str(layer.get_meta(CUT_META, layer.name)) == base and view.water_color.a == 0.0:
-			view.water_color = tile_color(layer, p_grid, p_liquid)
+	view.water_colors = colours
+	view.water_color = colours[0] if not colours.is_empty() else Color(0, 0, 0, 0)
 	view.map = p_map
 	view._build()
 	target.add_child(view, false, Node.INTERNAL_MODE_BACK)
@@ -129,6 +141,65 @@ static func first_water_cell(p_grid: TMapGrid, p_liquid: int = TBehavior.F_WATER
 	return Vector2i(-1, -1)
 
 
+## The layer (its name before `TMapStream` cut it) the surface is drawn over: the lowest one with a
+## tile on the liquid (`base`), or a later one whose tiles on the liquid's edges draw water too (a
+## beach's tiles laid over the water, whose water would stay the tiles' own above the surface), up to
+## the first layer with a tile on open water (a rock or a log on the water stays above it). Without
+## the water's colours (`colours` empty), `base`.
+static func top_layer(drawn_layers: Array[TileMapLayer], base: String, p_grid: TMapGrid, colours: PackedColorArray, p_liquid: int = TBehavior.F_WATER) -> String:
+	var top: String = base
+	if colours.is_empty():
+		return top
+	var passed: bool = false
+	var sheets: Dictionary[Texture2D, Image] = {}
+	var names: Array[String] = []
+	var by_name: Dictionary[String, Array] = {}
+	for layer: TileMapLayer in drawn_layers:
+		var layer_base: String = str(layer.get_meta(CUT_META, layer.name))
+		if not by_name.has(layer_base):
+			names.append(layer_base)
+			by_name[layer_base] = []
+		by_name[layer_base].append(layer)
+	for layer_name: String in names:
+		if layer_name == base:
+			passed = true
+			continue
+		if not passed:
+			continue
+		var draws_water: bool = false
+		for piece: TileMapLayer in by_name[layer_name]:
+			for cell: Vector2i in piece.get_used_cells():
+				if not is_drawn(p_grid, cell, p_liquid):
+					continue
+				if not is_edge(p_grid, cell, p_liquid):
+					return top
+				draws_water = draws_water or _tile_has_colours(piece, cell, colours, sheets)
+		if draws_water:
+			top = layer_name
+	return top
+
+
+## Whether the tile of `layer` at `cell` has a pixel of one of `colours` (`sheets` keeps the pictures
+## read).
+static func _tile_has_colours(layer: TileMapLayer, cell: Vector2i, colours: PackedColorArray, sheets: Dictionary[Texture2D, Image]) -> bool:
+	if layer.tile_set == null:
+		return false
+	var source: TileSetAtlasSource = layer.tile_set.get_source(layer.get_cell_source_id(cell)) as TileSetAtlasSource
+	if source == null or source.texture == null:
+		return false
+	if not sheets.has(source.texture):
+		sheets[source.texture] = source.texture.get_image()
+	var sheet: Image = sheets[source.texture]
+	if sheet == null:
+		return false
+	var region: Rect2i = source.get_tile_texture_region(layer.get_cell_atlas_coords(cell))
+	for y: int in range(region.position.y, region.end.y):
+		for x: int in range(region.position.x, region.end.x):
+			if colours.has(sheet.get_pixel(x, y)):
+				return true
+	return false
+
+
 static func _has_water_tile(layer: TileMapLayer, p_grid: TMapGrid, p_liquid: int = TBehavior.F_WATER) -> bool:
 	for cell: Vector2i in layer.get_used_cells():
 		if is_drawn(p_grid, cell, p_liquid):
@@ -139,30 +210,55 @@ static func _has_water_tile(layer: TileMapLayer, p_grid: TMapGrid, p_liquid: int
 ## The most used colour of the tile `layer` has on an open water cell (water on its four sides),
 ## clear when the layer has none or its picture cannot be read.
 static func tile_color(layer: TileMapLayer, p_grid: TMapGrid, p_liquid: int = TBehavior.F_WATER) -> Color:
+	var colours: PackedColorArray = tile_colors(layer, p_grid, p_liquid)
+	return colours[0] if not colours.is_empty() else Color(0, 0, 0, 0)
+
+
+## The colours of the tile `layer` has on an open water cell, the most used first (at most
+## `MAX_TILE_COLORS`); empty when the layer has none or its picture cannot be read. An edge cell's
+## pixels of any of them are water (a tile's waves are not its plain colour).
+static func tile_colors(layer: TileMapLayer, p_grid: TMapGrid, p_liquid: int = TBehavior.F_WATER) -> PackedColorArray:
 	if layer.tile_set == null:
-		return Color(0, 0, 0, 0)
+		return PackedColorArray()
 	for cell: Vector2i in layer.get_used_cells():
 		if (p_grid.behavior_flags_at(cell) & p_liquid) == 0 or is_edge(p_grid, cell, p_liquid):
 			continue
 		var source: TileSetAtlasSource = layer.tile_set.get_source(layer.get_cell_source_id(cell)) as TileSetAtlasSource
 		if source == null or source.texture == null:
-			return Color(0, 0, 0, 0)
+			return PackedColorArray()
 		var sheet: Image = source.texture.get_image()
 		if sheet == null:
-			return Color(0, 0, 0, 0)
-		var region: Rect2i = source.get_tile_texture_region(layer.get_cell_atlas_coords(cell))
-		var counts: Dictionary[Color, int] = {}
-		var best: Color = Color(0, 0, 0, 0)
-		for y: int in range(region.position.y, region.end.y):
-			for x: int in range(region.position.x, region.end.x):
-				var colour: Color = sheet.get_pixel(x, y)
-				if colour.a < 1.0:
-					continue
-				counts[colour] = counts.get(colour, 0) + 1
-				if best.a == 0.0 or counts[colour] > counts[best]:
-					best = colour
-		return best
-	return Color(0, 0, 0, 0)
+			return PackedColorArray()
+		return colors_in(sheet, source.get_tile_texture_region(layer.get_cell_atlas_coords(cell)))
+	return PackedColorArray()
+
+
+## The opaque colours of a tile's `region` of `sheet`, the most used first, at most `MAX_TILE_COLORS`.
+static func colors_in(sheet: Image, region: Rect2i) -> PackedColorArray:
+	var counts: Dictionary[Color, int] = {}
+	for y: int in range(region.position.y, region.end.y):
+		for x: int in range(region.position.x, region.end.x):
+			var colour: Color = sheet.get_pixel(x, y)
+			if colour.a < 1.0:
+				continue
+			counts[colour] = counts.get(colour, 0) + 1
+	var ordered: Array[Color] = []
+	ordered.assign(counts.keys())
+	ordered.sort_custom(func(a: Color, b: Color) -> bool: return counts[a] > counts[b])
+	var colours: PackedColorArray = PackedColorArray()
+	for colour: Color in ordered.slice(0, MAX_TILE_COLORS):
+		colours.append(colour)
+	return colours
+
+
+## Gives a water surface's material the tile's colours (`water_color` the most used, `water_colors`
+## all of them).
+static func set_tile_colors(p_material: ShaderMaterial, colours: PackedColorArray) -> void:
+	p_material.set_shader_parameter(&"water_color", colours[0] if not colours.is_empty() else Color(0, 0, 0, 0))
+	var padded: PackedColorArray = colours.duplicate()
+	padded.resize(MAX_TILE_COLORS)
+	p_material.set_shader_parameter(&"water_colors", padded)
+	p_material.set_shader_parameter(&"water_color_count", colours.size())
 
 
 ## Whether a liquid (`TBehavior.F_WATER`, `F_LAVA`) is drawn on a cell: the liquid itself or, for
@@ -262,7 +358,10 @@ func _build() -> void:
 	surface_material.set_shader_parameter(&"noise", noise_texture())
 	surface_material.set_shader_parameter(&"cells", Vector2(rect.size))
 	surface_material.set_shader_parameter(&"tile", float(tile))
-	surface_material.set_shader_parameter(&"water_color" if liquid == TBehavior.F_WATER else &"liquid_color", water_color)
+	if liquid == TBehavior.F_WATER:
+		set_tile_colors(surface_material, water_colors)
+	else:
+		surface_material.set_shader_parameter(&"liquid_color", water_color)
 	_copy = BackBufferCopy.new()
 	_copy.name = "Drawn"
 	_copy.copy_mode = BackBufferCopy.COPY_MODE_VIEWPORT
@@ -298,12 +397,8 @@ func _exit_tree() -> void:
 
 func _process(_delta: float) -> void:
 	if map == null or not is_instance_valid(map):
-		for node: TesseraActor in _reflections.keys():
-			_reflections[node].queue_free()
-		_reflections.clear()
-		for node: TesseraActor in _surf_shadows.keys():
-			_surf_shadows[node].queue_free()
-		_surf_shadows.clear()
+		_drop_unseen(_reflections, {})
+		_drop_unseen(_surf_shadows, {})
 		set_process(false)
 		return
 	var origin: Vector2 = to_global(Vector2(grid.rect.position * grid.tile_size))
@@ -315,14 +410,23 @@ func _process(_delta: float) -> void:
 	for node: TesseraActor in map.actor_nodes():
 		seen[node] = true
 		_reflect(node)
-	for node: TesseraActor in _reflections.keys():
-		if not seen.has(node):
-			_reflections[node].queue_free()
-			_reflections.erase(node)
-	for node: TesseraActor in _surf_shadows.keys():
-		if not seen.has(node):
-			_surf_shadows[node].queue_free()
-			_surf_shadows.erase(node)
+	_drop_unseen(_reflections, seen)
+	_drop_unseen(_surf_shadows, seen)
+
+
+## Frees the copies (reflections, surf shadows) of characters gone from the map, also of those
+## already freed (a wild Pokémon that went away), whose keys can no longer be read or erased: the
+## dictionary is filled again with the ones kept.
+func _drop_unseen(copies: Dictionary, seen: Dictionary[TesseraActor, bool]) -> void:
+	var keys: Array = copies.keys()
+	var values: Array = copies.values()
+	copies.clear()
+	for i: int in keys.size():
+		var key: Variant = keys[i]
+		if is_instance_valid(key) and seen.has(key as TesseraActor):
+			copies[key] = values[i]
+		elif is_instance_valid(values[i]):
+			(values[i] as Node).queue_free()
 
 
 ## Whether any of the map, whose first cell is at `origin`, is on the screen.
@@ -356,7 +460,7 @@ func surf_shadow_of(node: TesseraActor) -> Sprite2D:
 
 ## A character on the water (surfing) casts a shadow on it, under what it rides.
 func _shade(node: TesseraActor, body: Sprite2D) -> void:
-	var wanted: bool = body != null and body.texture != null and node.is_visible_in_tree() and node.actor != null and (node.actor.swimming or node.is_riding())
+	var wanted: bool = body != null and body.texture != null and node.is_visible_in_tree() and node.actor != null and node.shadow and (node.actor.swimming or node.is_riding())
 	var shadow: Sprite2D = _surf_shadows.get(node)
 	if not wanted:
 		if shadow != null:

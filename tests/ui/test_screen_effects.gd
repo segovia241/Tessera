@@ -18,7 +18,7 @@ func run() -> void:
 	for entry: TDebugMenu.Entry in TDebugMenu.entries(false):
 		if entry.section == TScreenEffects.DEBUG_SECTION:
 			entries.append(entry)
-	check_eq(entries.size(), 8, "eight entries in the debug menu's Effects section: four effects, the master switch, the hour's light, the weather's mood and the hour")
+	check_eq(entries.size(), 9, "nine entries in the debug menu's Effects section: four effects, the master switch, the hour's light, the weather's mood, the hour and the weather")
 	var layer: TesseraScreenEffects = TScreenEffects.node()
 	check(layer != null and layer.is_inside_tree() and layer.layer == 1, "the effects layer sits just over the map")
 	var material: ShaderMaterial = layer.screen.material as ShaderMaterial if layer != null else null
@@ -37,7 +37,28 @@ func run() -> void:
 	check(TScreenEffects.is_on(TScreenEffects.ENABLED) and TScreenEffects.is_on(TScreenEffects.BLOOM), "and back on")
 	_test_hour(layer)
 	_test_windows(layer, material)
+	_test_scene_setting()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(TSettings.user_path))
+
+
+## A game may name its own effects scene (`tessera/effects/scene`); Kuronia's is the runtime's with a
+## darker night.
+func _test_scene_setting() -> void:
+	var before: Variant = ProjectSettings.get_setting(TScreenEffects.SCENE_SETTING, "")
+	check_eq(TScreenEffects.scene_path(), TScreenEffects.SCENE, "without the setting the runtime's scene")
+	ProjectSettings.set_setting(TScreenEffects.SCENE_SETTING, "res://no_such_effects.tscn")
+	check_eq(TScreenEffects.scene_path(), TScreenEffects.SCENE, "a scene that is not there falls back to the runtime's")
+	var kuronia: String = "res://addons/tessera_kuronia/effects/kuronia_screen_effects.tscn"
+	ProjectSettings.set_setting(TScreenEffects.SCENE_SETTING, kuronia)
+	check_eq(TScreenEffects.scene_path(), kuronia, "the setting's scene is used")
+	ProjectSettings.set_setting(TScreenEffects.SCENE_SETTING, before)
+	var base: TesseraScreenEffects = (load(TScreenEffects.SCENE) as PackedScene).instantiate() as TesseraScreenEffects
+	var own: TesseraScreenEffects = (load(kuronia) as PackedScene).instantiate() as TesseraScreenEffects
+	check(own != null and own.day_tint.sample(0.0).get_luminance() < base.day_tint.sample(0.0).get_luminance() - 0.15, "Kuronia's night is darker")
+	check(own != null and is_equal_approx(own.day_tint.sample(0.5).get_luminance(), base.day_tint.sample(0.5).get_luminance()), "and its noon the same")
+	base.free()
+	if own != null:
+		own.free()
 
 
 func _test_hour(layer: TesseraScreenEffects) -> void:
@@ -124,4 +145,9 @@ func _test_windows(layer: TesseraScreenEffects, material: ShaderMaterial) -> voi
 	check(float(material.get_shader_parameter(&"bloom_strength")) > float(layer.bloom_strength) * 0.5, "outdoors it is whole")
 	layer.call("_windows", null, Vector2.ZERO, 1.0)
 	check_eq(int(material.get_shader_parameter(&"window_count")), 0, "with the light of the hour off there are none")
+	check(TesseraScreenEffects.stretch_of(null) == Vector4(0.0, 0.0, 1.0, 1.0), "no stretch without a viewport")
+	var stretch: Vector4 = TesseraScreenEffects.stretch_of(root)
+	var final: Transform2D = root.get_final_transform()
+	check(stretch == Vector4(final.origin.x, final.origin.y, final.get_scale().x, final.get_scale().y) and stretch.z > 0.0,
+		"the stretch from the game's pixels to the window's, for the shader to put the lights on the map at any window size")
 	map.queue_free()

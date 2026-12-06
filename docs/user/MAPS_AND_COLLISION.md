@@ -124,6 +124,9 @@ every cell with that tile has it:
 | `wall_up_left`, `wall_up_right`, `wall_down_left`, `wall_down_right` | Thin walls on two sides (corners) |
 | `force_up`, `force_down`, `force_left`, `force_right` | Moves the player along in that direction, like a conveyor |
 | `counter` | A shop counter: nobody can walk onto it, and talking across it reaches the character behind |
+| `water_edge`, `shore`, `lava`, `lava_edge` | How water and lava are drawn (see the water page) |
+| `dry_grass` | Tall grass for every rule (random battles, hiding in it), with its own step effect (dry, yellow grass) |
+| `sand` | No effect on walking; a step effect can leave footprints on it |
 
 Unknown names are treated as normal tiles, so maps keep working if an add-on that defined them is
 removed.

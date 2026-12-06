@@ -1,12 +1,12 @@
 [gd_resource type="TileSet" format=4]
 
-[sub_resource type="PortableCompressedTexture2D" id="PortableCompressedTexture2D_vcr37"]
+[sub_resource type="PortableCompressedTexture2D" id="PortableCompressedTexture2D_0k7l8"]
 _data = PackedByteArray("AAADAAUAAAABAAAAAAEAACAAAADKAgAAUklGRsICAABXRUJQVlA4TLYCAAAv/8AHECfBJpJsKW3gn5A/C/h38RVwRxQhMTZYxbatZD83LAEVXnhiOBEggfML09i24hyNxy4d0BE1QwmrS2R0DLKNVNrjOJsDfICP//8/lVGfQ7/uy9u/d1d3GNBpJhmZrWHAAFSoHIUVK3GwwGpatDyJHQ5Agswb2bExfwQEYMIkPiBbkuS2kaZnZ7XmzO752/Pu//8RxEw3AN4Fni4iov8SJElypCgSKzQ4cPILT3If5T7IvZd7J/dH7rfcL7mfcj/kvst9k/sq90Xus9wnuacXYq3nYq1nYq17sdadWOtWrHUj1rqIta7FWm/FWm/EWq/FWq/EWo9irQex1kux/wVCHw8AL7loyUFLDlpy0JKDlhy05KAlBwtlNQD95SSU1VBWQ1kNZSwz4wEm6i5ed4gMxusuXnfwuoPXHbzuYPXvQpfUkgNGqq5addSyA1arLh5UZvqYPNMBqoEjgww8S983UnawkgMgFQfLVMUB0cqTH8ls5ckPJxwsPo/QxwbObBABkwdQATLIDJMHWBJEAHtGneIgVcfMi5Nj3YvTMH8Guiw8SWFGnqmOWnGQZ4qDP2N4YM8Q18S7Jcf0u6mWvlt5xWXhu6GMnDx20ugpI+fYEcgpS+3//91X+184XezY4RQSvmUHg4Rv2uFRGZt2VEj4rh3FEL51h0f41h3oqxXIgOtfdqCMOgLAgGu9g2Vm6us2hLtyTTqgXX+RI38XkoQ6+ssHXJMODLh4/Rstvm44d3TqgIM34IB2zLrnHLDyfRMOmh11mXZMuumJrAriSGjuMBOuRBeu1Q4HljoBGY5gUC4TLof+dTjjCM95FEeSCYdBOQBb7DDl8IGva9QtCxWUizryWeY43q/+FOIsxzEsdRbmQmdXJMm5DsewK/if83GOo7fc2RnrnEmRJOc6fNi1/V0B")
 size_override = Vector2(256, 32)
 keep_compressed_buffer = true
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_is8mo"]
-texture = SubResource("PortableCompressedTexture2D_vcr37")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4f4f2"]
+texture = SubResource("PortableCompressedTexture2D_0k7l8")
 0:0/0 = 0
 0:0/0/custom_data_3 = 3
 1:0/0 = 0
@@ -118,13 +118,13 @@ texture = SubResource("PortableCompressedTexture2D_vcr37")
 15:1/0/custom_data_1 = 15
 15:1/0/custom_data_3 = 3
 
-[sub_resource type="PortableCompressedTexture2D" id="PortableCompressedTexture2D_3brga"]
-_data = PackedByteArray("AAADAAUAAAABAAAAgAAAADAAAAAuAwAAUklGRiYDAABXRUJQVlA4TBkDAAAvf8ALEKfAKABARvZPACIILI+XF99ZQII97mqwCQAwydz3rYc2oRGhqEEAdwr4h6LYtpLfAF8zLGlgGUhKEpcSpDCDbCOVdhzPcbIf//+fW8GdUj32GQuax300TboYKM54bnzTvBU1RyUITVQEKv0YMakP2JrQz1ppAsCSbbdtg5fe3fe/VgMPeADp/Ef036EiSVbTEwY8lPSt5vENPzKvMn8yJ5l3mfPy/HyI3LmK3HkTufP8DM9zrHvuXETuAPhCcd557LEJMwC+3sXwlczMGXrsg3sGNZy5B4APdHKl9U46oI7CnLkH3wE/ivUkkFzYAcZeyaeBG2VbS6Bk7mEo26y0Ug58ZEH24EpGtM4UkwtmHgKDoxzALqUDiEh1GXMJq0uQ8gXAGXoQkwYszSLhfUKZXn1FAsq54yFEzvWe2KGCxy2pbAyQyxUmIGs1B0tgmleoBGXLy/rQTNQcmB3fO1QFne8dPeeuh22EaoTeV/s52I8tqAEstpMyDXZc9oC/+9tzlHlq5FhmheXc+xx3oPwePL68gPMSaaG8lGeHsbdjjhnis5Cw6LQv7XGn7ZVY6KWgxr/HMiaxmp5XxSovBZoACoCZeAXrvc5sQacWRJsRpUdi4EUs9Up4mpeBKD0SAy9ivddZfC0GEZYKag8miySvUotJGhVpo9JLYIDCBAixTBKpCa0CtnSzqozEKwxhXuOvEfGUlIS0xF8ZtoQl2JrMStxLYTU0plHBGhhUWUHlobz6pfZV3YcaNICj55q9GEDel8EyTWYAiwlIU+BmEkA/l83L9K/kw13WyFmlg8z8d3/upfelvX6351vmNs7xpf4f4CDlQOf9rvf4/hRZhEVnim8JP89Z7PEoAMkEzmKPfZgq8DoOh8Pveg+oLAV4iIox8CTSGyw8MCs4OKTurPfIU+AjW0RKAjhkE2exB/GZWVcvRF4+RGILlN+ORxZJHkJrU70kzRoTkJaag9UUWrS8C18fQE+lmoOArBMqi5YZqyCTUcEaGLHxe6cova/qORjXVvKyqAEsJiDNXTyJbL3sQfiHv/s3AA==")
-size_override = Vector2(128, 48)
+[sub_resource type="PortableCompressedTexture2D" id="PortableCompressedTexture2D_r0epm"]
+_data = PackedByteArray("AAADAAUAAAABAAAAgAAAAEAAAAA8BAAAUklGRjQEAABXRUJQVlA4TCgEAAAvf8APEAfBNADAJMvuG1DtPC6F6ha9aZI3GNW2reR+F9yhAFNaEICulLAaMHWZwba2bRm3gD9PZkJLrANtKEJhwt+BTKYDmdBPzQyyjVTacTzHyX78///Es7KzMi3b5R4cgKsRfWIeTMc4AHTPXn/qOIJpOxC9wlEwangA5XcI+bIAvW7Y879OoRt+L13zsHSt7WcrqQidpcbWI7XnAyBJANu2kYDZ3kva9vL/V0YCAcp27hH9d+hIVpjs6UtKSlweSv2Ga8zLmG8xn2LexFw2z/VtyJ0/IXdehdx59owjz+b4yJ1/IXdInmnuuyx77ARAcox3Ac/FDINFj/3QuoZUDtY9SL5lJ39kvJMO9ElgsO6hOzCu5ngRKC7qQKhX8ekAVFsUaFn3AG0FrFVy0CtMqoeWYiTjiuncZM0jAA6SA9XFOlCYcdOUf9NKppWcSQ4WPYSVSqL0ojDqJ9r0ynlmIrl0PILIxa9JHRza7oizARmHHQiIdeoDClzNS6ZMbI3T+khPUh+UPc4dKYbOuZP73PXAjkhZIq+r/T3YH2xQFlCxPbFpsMe0Az73d8+XmKdGvthsYbnufZk7YM/BLy9eUPNipkXySp4dlr0HGACcv4UCZi3ryh532l6FDb0SUvnwoIIIPD0vx1ZeCTYhE6Sy4jXZ3uuiFnKrYVZAsB6FBS9hU6/CSHMaBetRWPAStve6hGNxMqNSE++hVJHiZbWUouEoC41eAZAJBDjFKkXEM7UMajnMXIGIO8Bp7hmvNQBYpnRkvCpqSRTUWswswysBj7RpqRANwFRgcB7Jq1/Sutw+eNiAg9zX6qWQcV8WhqUzC6hYQDQDwyxC5u9lc1p+Sh5uWiOXlA4x68/9da+8rux12z0fYl7HvI/58sL/Dxiw5CT33bb3+PAz5ANT7vwKETBrxZwSBAYbe7QYTsOIxm4TyGLCwcYePYqTXqELUhmI5el0um3vwZQPsiYUwBwLeYxCQDvhP4CFeZ/zEC9zARhOxQyD7T1qF+RKa/QIPkJJgTxVk8HGHsJP39ec4iNI8eeicJqZS5DcOh5VpHgErUap/LUvX4Wi6UFAtFIf4DFaMuwxH0cYh+rlEZ8FxDj1ISDWSmOba6fFoREZVuAQk6VCNIDQOncwqBXNc7fuh5DX4b4Hy6UPLSR71OFQFlCxgGh2Sxxu8BSy67Q2cdoyj/jc/xrzOeZjzLuY/7vn6/eQr+Tz53S5Q58fd36HHBDwuf4O9D5+JKaAmjwMcHWi9bCQd+iioACl/nI5YMoBAMe77Gq56pbJjwGKXxk/BvAVqD2ogJbYl2MQ9jlm4CJF+n0kUh8Nz5nyo4wXyyOR91k8MJdX9sF4sDo4wAOw+D+hepjayAHPndjXz+UDyh6Qj3DuOcQhWTwAvWFTH6KYad18PB4P/9z/Dw==")
+size_override = Vector2(128, 64)
 keep_compressed_buffer = true
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7474p"]
-texture = SubResource("PortableCompressedTexture2D_3brga")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5i766"]
+texture = SubResource("PortableCompressedTexture2D_r0epm")
 0:0/0 = 0
 0:0/0/custom_data_2 = "normal"
 0:0/0/custom_data_3 = 4
@@ -191,6 +191,24 @@ texture = SubResource("PortableCompressedTexture2D_3brga")
 5:2/0 = 0
 5:2/0/custom_data_2 = "counter"
 5:2/0/custom_data_3 = 4
+6:2/0 = 0
+6:2/0/custom_data_2 = "water_edge"
+6:2/0/custom_data_3 = 4
+7:2/0 = 0
+7:2/0/custom_data_2 = "shore"
+7:2/0/custom_data_3 = 4
+0:3/0 = 0
+0:3/0/custom_data_2 = "lava"
+0:3/0/custom_data_3 = 4
+1:3/0 = 0
+1:3/0/custom_data_2 = "lava_edge"
+1:3/0/custom_data_3 = 4
+2:3/0 = 0
+2:3/0/custom_data_2 = "dry_grass"
+2:3/0/custom_data_3 = 4
+3:3/0 = 0
+3:3/0/custom_data_2 = "sand"
+3:3/0/custom_data_3 = 4
 
 [resource]
 custom_data_layer_0/name = "blocked"
@@ -201,5 +219,5 @@ custom_data_layer_2/name = "behavior"
 custom_data_layer_2/type = 4
 custom_data_layer_3/name = "data_fields"
 custom_data_layer_3/type = 2
-sources/0 = SubResource("TileSetAtlasSource_is8mo")
-sources/1 = SubResource("TileSetAtlasSource_7474p")
+sources/0 = SubResource("TileSetAtlasSource_4f4f2")
+sources/1 = SubResource("TileSetAtlasSource_5i766")

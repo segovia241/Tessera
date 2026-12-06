@@ -14,6 +14,9 @@ const VIGNETTE: StringName = &"effects/vignette"
 const DAY_TIME: StringName = &"effects/day_time"
 const WEATHER: StringName = &"effects/weather"
 const SCENE: String = "res://addons/tessera_runtime/effects/screen_effects.tscn"
+## Project setting naming the effects scene a game uses instead of `SCENE` (a scene that inherits it
+## with its own values, like a darker night); empty or missing uses `SCENE`.
+const SCENE_SETTING: String = "tessera/effects/scene"
 const DEBUG_SECTION: String = "DEBUG_SECTION_EFFECTS"
 ## The settings and the title of each one's debug entry, in the menu's order.
 const TITLES: Dictionary[StringName, String] = {
@@ -70,10 +73,18 @@ static func install() -> void:
 	var tree: SceneTree = Engine.get_main_loop() as SceneTree
 	if tree == null or tree.root == null or (_node != null and is_instance_valid(_node)):
 		return
-	var scene: PackedScene = load(SCENE) as PackedScene
+	var scene: PackedScene = load(scene_path()) as PackedScene
 	_node = scene.instantiate() as TesseraScreenEffects if scene != null else null
 	if _node != null:
 		tree.root.add_child.call_deferred(_node)
+
+
+## The effects scene of this game: `SCENE_SETTING`'s when it names a scene that exists, else `SCENE`.
+static func scene_path() -> String:
+	var chosen: String = str(ProjectSettings.get_setting(SCENE_SETTING, ""))
+	if chosen.is_empty() or not ResourceLoader.exists(chosen):
+		return SCENE
+	return chosen
 
 
 ## The layer on the root, or null.

@@ -65,32 +65,21 @@ static func grid_of(map: TEditorMap, ordered: Array[TEditorMap.Layer]) -> TMapGr
 	return result
 
 
-## The most used colour of the tile a layer has on an open cell of the liquid (as
-## `TWaterView.tile_color`), clear when it has none.
-static func tile_color(layer: TEditorMap.Layer, map_grid: TMapGrid, kind: int) -> Color:
+## The colours of the tile a layer has on an open cell of the liquid, the most used first (as
+## `TWaterView.tile_colors`), empty when it has none.
+static func tile_colors(layer: TEditorMap.Layer, map_grid: TMapGrid, kind: int) -> PackedColorArray:
 	for cell: Vector2i in layer.cells.cells:
 		if (map_grid.behavior_flags_at(cell) & kind) == 0 or TWaterView.is_edge(map_grid, cell, kind):
 			continue
 		var placed: TTileCells.Tile = layer.cells.cells[cell]
 		var source: TEditorTileSet.Source = layer.tile_set.sources.get(placed.source)
 		if source == null or source.texture == null:
-			return Color(0, 0, 0, 0)
+			return PackedColorArray()
 		var sheet: Image = source.texture.get_image()
 		if sheet == null:
-			return Color(0, 0, 0, 0)
-		var region: Rect2i = Rect2i(source.region(placed.atlas))
-		var counts: Dictionary[Color, int] = {}
-		var best: Color = Color(0, 0, 0, 0)
-		for y: int in range(region.position.y, region.end.y):
-			for x: int in range(region.position.x, region.end.x):
-				var colour: Color = sheet.get_pixel(x, y)
-				if colour.a < 1.0:
-					continue
-				counts[colour] = counts.get(colour, 0) + 1
-				if best.a == 0.0 or counts[colour] > counts[best]:
-					best = colour
-		return best
-	return Color(0, 0, 0, 0)
+			return PackedColorArray()
+		return TWaterView.colors_in(sheet, Rect2i(source.region(placed.atlas)))
+	return PackedColorArray()
 
 
 ## The view of one liquid: over the lowest tile layer (under the characters) with a tile on it, as
@@ -115,12 +104,12 @@ static func _make(map_grid: TMapGrid, ordered: Array[TEditorMap.Layer], kind: in
 		view.base = index
 		view.base_name = layer.name
 		view.grid = map_grid
-		view._build(tile_color(layer, map_grid, kind))
+		view._build(tile_colors(layer, map_grid, kind))
 		return view
 	return null
 
 
-func _build(colour: Color) -> void:
+func _build(colours: PackedColorArray) -> void:
 	var rect: Rect2i = grid.rect
 	var tile: int = grid.tile_size
 	surface_material = ShaderMaterial.new()
@@ -129,7 +118,10 @@ func _build(colour: Color) -> void:
 	surface_material.set_shader_parameter(&"noise", TWaterView.noise_texture())
 	surface_material.set_shader_parameter(&"cells", Vector2(rect.size))
 	surface_material.set_shader_parameter(&"tile", float(tile))
-	surface_material.set_shader_parameter(&"water_color" if liquid == TBehavior.F_WATER else &"liquid_color", colour)
+	if liquid == TBehavior.F_WATER:
+		TWaterView.set_tile_colors(surface_material, colours)
+	else:
+		surface_material.set_shader_parameter(&"liquid_color", colours[0] if not colours.is_empty() else Color(0, 0, 0, 0))
 	var copy: BackBufferCopy = BackBufferCopy.new()
 	copy.name = "Drawn"
 	copy.copy_mode = BackBufferCopy.COPY_MODE_VIEWPORT

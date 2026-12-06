@@ -23,6 +23,16 @@ const NAMES: Dictionary[String, int] = {
 	"WEATHER_DROUGHT": TMapProperties.Weather.HARSH_SUN,
 }
 
+## The weathers the debug entry goes through, in order, before going back to the map's own.
+const DEBUG_CYCLE: Array[int] = [
+	TMapProperties.Weather.RAIN, TMapProperties.Weather.DOWNPOUR, TMapProperties.Weather.THUNDERSTORM,
+	TMapProperties.Weather.FOG, TMapProperties.Weather.SNOW, TMapProperties.Weather.BLIZZARD,
+	TMapProperties.Weather.SANDSTORM, TMapProperties.Weather.ASH, TMapProperties.Weather.HARSH_SUN,
+	TMapProperties.Weather.CLOUDY, TMapProperties.Weather.OVERCAST,
+]
+## Where the debug entry sits: the Effects section, after the hour (`TScreenEffects`).
+const DEBUG_ORDER: int = 90
+
 ## The weather a script keeps for `doweather` (-1: the map's own).
 static var saved: int = -1
 
@@ -36,11 +46,19 @@ static func register() -> void:
 	var events: TMapTravel.Events = TMapTravel.events()
 	if not events.map_entered.is_connected(on_map_entered):
 		events.map_entered.connect(on_map_entered)
+	var entry: TDebugMenu.Entry = TDebugMenu.register(&"weather", "DEBUG_WEATHER", "DEBUG_SECTION_EFFECTS", debug_cycle, DEBUG_ORDER)
+	entry.status = debug_status
 
 
 static func on_map_entered(map: TesseraMap, _entry: int) -> void:
 	saved = -1
 	show_on(map, map_weather(map), true)
+
+
+## The weather `map` is showing or fading to (NONE when nothing is drawn).
+static func heading(map: TesseraMap) -> int:
+	var view: TWeatherView = view_of(map)
+	return view.target() if view != null else TMapProperties.Weather.NONE
 
 
 ## The weather `map`'s properties set (NONE without properties).
@@ -74,6 +92,28 @@ static func show_on(map: TesseraMap, weather: int, at_once: bool = false) -> voi
 		view.name = LAYER_NAME
 		map.add_child(view, false, Node.INTERNAL_MODE_BACK)
 	view.change_to(weather, 0.0 if at_once else fade_time(map))
+
+
+## The debug entry's action: the weather of the map being played goes to the next one of
+## `DEBUG_CYCLE` (fading, as a script's), and after the last back to the map's own. Until the
+## player goes to another map.
+static func debug_cycle() -> String:
+	var map: TesseraMap = TDebugBuiltin.current_map()
+	if map == null:
+		return ""
+	var at: int = DEBUG_CYCLE.find(heading(map))
+	var following: int = DEBUG_CYCLE[0] if at < 0 else (DEBUG_CYCLE[at + 1] if at + 1 < DEBUG_CYCLE.size() else map_weather(map))
+	show_on(map, following)
+	return ""
+
+
+## The debug entry's state: the name of the weather drawn now or coming (its `TMapProperties.Weather`
+## key, not translated: a debug name).
+static func debug_status() -> String:
+	var map: TesseraMap = TDebugBuiltin.current_map()
+	if map == null:
+		return ""
+	return str(TMapProperties.Weather.find_key(heading(map))).to_lower()
 
 
 static func _map(ctx: TScriptContext) -> TesseraMap:

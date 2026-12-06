@@ -40,11 +40,13 @@ static func locomotion(species: String, on_water: bool) -> Locomotion:
 	return default_locomotion(species, on_water)
 
 
-## The locomotion `species` gets from its data alone (no game file).
+## The locomotion `species` gets from its data alone (no game file). Out on water every Pokémon is
+## in the water (a Wingull or a Ducklett too: a flier over water looked lifted off it); on land
+## Flying types fly and Levitate floats. The game's file can still set a flier over water.
 static func default_locomotion(species: String, on_water: bool) -> Locomotion:
 	var entry: BattleSpecies = BattleDex.get_species(species)
 	var data: BattleSpecies = entry.resolved() if entry != null else null
-	if data == null:
+	if data == null or on_water:
 		return Locomotion.SURF if on_water else Locomotion.WALK
 	if data.get_type_names().has("Flying"):
 		return Locomotion.FLY
