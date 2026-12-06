@@ -49,7 +49,10 @@ static func give_mon(ctx: TScriptContext, a: PackedStringArray) -> Variant:
 			ctx.fail("givemon: there is no item '%s'" % held)
 		else:
 			pokemon.item = String(item_id)
+	if pokemon != null:
+		pokemon = TBw2Randomizer.gift(pokemon, ctx.map.scene_file_path if ctx.map != null else "")
 	if pokemon != null and TParty.current().add(pokemon):
+		TBw2Pokedex.shared().register_owned(pokemon)
 		TScript.set_var(TScript.RESULT, GIVEN_TO_PARTY)
 	return null
 

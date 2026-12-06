@@ -134,6 +134,7 @@ static func separate(pokemon: TPokemon, party: TParty) -> bool:
 static func _change(pokemon: TPokemon, into: String, moves: Dictionary, back: bool) -> void:
 	var old_max: int = pokemon.max_hp()
 	pokemon.species = into
+	TBw2Pokedex.shared().register_owned(pokemon)
 	if pokemon.hp > 0:
 		pokemon.hp = clampi(pokemon.hp + pokemon.max_hp() - old_max, 1, pokemon.max_hp())
 	for i: int in pokemon.moves.size():

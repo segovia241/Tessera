@@ -67,6 +67,12 @@ var personality: int = 0
 var tera_type: String = ""
 var dynamax_level: int = 0
 var gigantamax: bool = false
+## Marked dead by a challenge rule (`TBw2Nuzlocke`, fainted = dead). The mark stays for good; the
+## Pokémon can still be revived and used unless `stays_fainted` says no.
+var dead: bool = false
+## Whether a Pokémon must stay fainted: a dead one under the Nuzlocke's no-revive switch
+## (`TBw2Nuzlocke.stays_fainted`, set by its boot). Empty: nothing stays fainted.
+static var stays_fainted: Callable = Callable()
 
 
 ## A new Pokémon as a wild one would be: its last four level-up moves, random nature, ability,
@@ -280,9 +286,14 @@ func restore_pp() -> void:
 
 
 func heal() -> void:
-	hp = max_hp()
+	hp = 0 if is_kept_fainted() else max_hp()
 	status = ""
 	restore_pp()
+
+
+## Whether nothing may bring this Pokémon back (`stays_fainted`).
+func is_kept_fainted() -> bool:
+	return dead and stays_fainted.is_valid() and bool(stays_fainted.call(self))
 
 
 func knows_move(move_id: String) -> bool:
@@ -453,7 +464,7 @@ func to_dict() -> Dictionary:
 		"ot_gender": ot_gender, "met_location": met_location, "met_level": met_level, "met_date": met_date,
 		"egg_location": egg_location, "egg_date": egg_date, "ball": ball, "markings": markings, "pokerus": pokerus,
 		"personality": personality, "tera_type": tera_type, "dynamax_level": dynamax_level, "gigantamax": gigantamax,
-		"fused": fused.duplicate(true),
+		"fused": fused.duplicate(true), "dead": dead,
 	}
 
 
@@ -510,6 +521,7 @@ static func from_dict(data: Dictionary) -> TPokemon:
 	pokemon.tera_type = _text(data.get("tera_type"), "")
 	pokemon.dynamax_level = clampi(_int(data.get("dynamax_level"), 0), 0, 10)
 	pokemon.gigantamax = _bool(data.get("gigantamax"), false)
+	pokemon.dead = _bool(data.get("dead"), false)
 	return pokemon
 
 

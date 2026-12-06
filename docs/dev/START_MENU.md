@@ -27,15 +27,40 @@ and the Pokédex (10) come with their systems.
 
 `bw2_start_menu_screen.tscn`, registered for `start_menu` by
 `addons/tessera_pokebw2/screens/start_menu/tessera_boot.gd`; module boots run after the runtime's,
-so it replaces the plain one. Same scripts, other design:
+so it replaces the plain one. Same scripts, other design, in the battle's pbs style
+(`battle/scene/battle_theme.tres`, the theme of the battle's menus and bag):
 
-- A `Stage` of 320x180 at 2x with a column of entries at the right (x 212, 104 wide, 24 high, 2
-  apart); nothing else, so the map is seen around it.
-- `bw2_start_menu_entry.tscn`: the frame of a B2W2 start menu item as a nine-patch (`item.png`,
-  margins 12/8), `item_cursor.png` as `selected_frame`, `item_blink.png` as `blink_frame`, the
-  title in Power Clear at 26 with scale 0.5, white with a grey shadow
-  (`bw2_start_menu_theme.tres`, a copy of the bag's theme so the folder stands alone when it is
-  copied into a game).
+- A `Stage` of 320x180 drawn at 2x, with a `Shade` over the whole map (dark, 55 %).
+- `Stage/Rows`: a grid of two columns at 8,8 (304x128, 4 apart both ways) of
+  `bw2_start_menu_plate.tscn`, one per entry (`entry_scene`): a 150x40 plate (`Frame`, theme type
+  `BattlePbsPlate`), `Selected` (`BattlePbsPlateLit`, the yellow frame) shown while selected,
+  `Blink` (`BattlePbsPlatePressed`) for the blink when chosen, the title centred (`BattleBoxName`)
+  and an `Icon` left hidden (the entries have no icons). Six entries fill three rows; a seventh
+  would go past the band (there is no scrolling).
+- `Stage/Info`: the bottom band (0,144, 320x36, `BattlePbsBand`) with `Description` (the selected
+  entry's `START_MENU_DESC_<ID>` or `START_MENU_PROMPT`, at 16, 184 wide), the `Shortcuts` pills
+  (below) and `Back` (a `BattlePbsPill` that closes the menu by touch).
+
+The older `bw2_start_menu_entry.tscn` and `bw2_start_menu_theme.tres` (B2W2's item frames in a
+column on the right) are no longer used by the scene; they stay in the folder.
+
+## Boxes and Zones pills (not in B2W2)
+
+The bottom band (`Stage/Info`) has two small pills between the description and Back, in
+`Stage/Info/Shortcuts` (a VBoxContainer: one pill is centred when the other hides), each with its
+key at the right (`shortcut_button_keys`):
+
+- **Cajas Y** (`Boxes`): opens PC Storage (screen `box`) from the menu, by touch or with Y
+  (`box_mode`). It is the scene's own entry `box` (`own_entries`, title `BW2_BOXES_SHORT`), always
+  shown. The owner asked for it (2026-12-06), as Kuronia's menu has it. B2W2 opens the boxes only
+  from a Pokémon Center's PC.
+- **Zonas L** (`Zones`): the capture zones of a locke (`docs/dev/pokebw2/CHALLENGE.md`), shown only
+  while the Nuzlocke is on; L is `page_previous`.
+
+To get B2W2's menu back, delete the pill's node and its id from the scene's `shortcuts`,
+`shortcut_buttons`, `shortcut_button_keys` (and, for the boxes, `own_entries`): the script's
+defaults are empty, which is B2W2's behaviour. The description keeps 184 px, enough for the longest
+one ("Herramientas para probar el juego.", 180) on one line.
 
 ## The Connect entry
 
@@ -56,11 +81,8 @@ this screen is Tessera's own.
 
 ## Differences from NoomEngine and Black 2 / White 2
 
-- NoomEngine's `start_menu` is the menu after the title screen (Continue, New Game, Mystery Gift,
-  Options) over B2W2's start background; its art is what this menu reuses. Tessera's title menu
-  is the screen `title_menu`. Here `start_menu` is the menu on the map.
 - B2W2's menu on the map is a grid of six big icons (Pokémon, Pokédex, Bag, Trainer card, Save,
-  Options) on the touch screen. Those icons are not extracted; the entries are the item frames
-  of the start menu, in a column, with their names.
-- Not ported: NoomEngine's NEW mark (`new.png`), the scrolling list for many entries, the
-  CONTINUE panel, the sounds (select, decide, cancel).
+  Options) on the touch screen. Those icons are not extracted; the entries are pbs plates in two
+  columns, with their names and no icons.
+- Not ported: the scrolling list for many entries. The sounds are B2W2's (`open1`, `close1`,
+  `select1`, `decide1`).

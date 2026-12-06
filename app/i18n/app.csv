@@ -965,3 +965,18 @@ APP_MAPS_REF_RESPAWN,Respawn point,Punto de reaparición
 APP_MAPS_REF_SCRIPT,Script,Guion
 APP_MAPS_REF_OTHER,Other,Otro
 APP_MAPS_REF_OPEN,Open,Abrir
+APP_MAP_CAPTURE_ZONE,Capture zone,Zona de captura
+APP_ZONES_TAB,Capture zones,Zonas de captura
+APP_ZONES_INFO,The challenge rules allow one encounter per capture zone. Drag over the map to make a part of it a zone of its own (the zone chosen in New areas); click an area to select it.,Las reglas del desafío permiten un encuentro por zona de captura. Arrastra sobre el mapa para que una parte sea una zona propia (la elegida en Áreas nuevas); pulsa un área para seleccionarla.
+APP_ZONES_MAP_ZONE,Zone of the whole map,Zona del mapa entero
+APP_ZONES_PLACE_NAME,Its place name,Su nombre de lugar
+APP_ZONES_NEW_AREAS,New areas,Áreas nuevas
+APP_ZONES_AREAS,Areas of this map,Áreas de este mapa
+APP_ZONES_NO_AREAS,No areas: the whole map is one zone.,Sin áreas: todo el mapa es una zona.
+APP_ZONES_PROJECT,Zones of the project,Zonas del proyecto
+APP_ZONES_NONE,The project has no zones yet: add one below.,El proyecto aún no tiene zonas: añade una abajo.
+APP_ZONES_NEW_ID,Zone id,Id de la zona
+APP_ZONES_ADD,Add zone,Añadir zona
+APP_ZONES_NAME,Shown name (text or key),Nombre visible (texto o clave)
+APP_ZONES_REMOVE_AREA,Remove area,Quitar área
+APP_ZONES_REMOVE_ZONE,Remove zone,Quitar zona

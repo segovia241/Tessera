@@ -8,6 +8,8 @@ extends Control
 @export var ball_icon: TextureRect
 @export var name_label: Label
 @export var shiny_icon: Control
+## Visible on a Pokémon marked dead by the Nuzlocke (`TPokemon.dead`).
+@export var dead_icon: Control
 @export var cured_icon: Control
 @export var gender_label: Label
 @export var level_label: Label
@@ -36,6 +38,8 @@ func show_pokemon(pokemon: TPokemon) -> void:
 		name_label.text = pokemon.display_name()
 	if shiny_icon != null:
 		shiny_icon.visible = pokemon.shiny
+	if dead_icon != null:
+		dead_icon.visible = pokemon.dead
 	if cured_icon != null:
 		cured_icon.visible = pokemon.is_pokerus_cured() and not pokemon.egg
 	if gender_label != null:

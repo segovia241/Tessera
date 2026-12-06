@@ -1,0 +1,118 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/dexnav/t_bw2_dexnav_hud.gd" id="r1"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/art/pokemon/kuronia_sprite_provider.tres" id="r2"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/party/ui/pokemon_picture.tscn" id="r3"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear_bold.ttf" id="r4"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="r5"]
+
+[node name="KuroniaDexNavHud" type="Control" node_paths=PackedStringArray("picture", "name_label", "level_label", "chain_label", "hint_label")]
+custom_minimum_size = Vector2(240, 40)
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -248.0
+offset_top = 16.0
+offset_right = -8.0
+offset_bottom = 56.0
+grow_horizontal = 0
+mouse_filter = 2
+script = ExtResource("r1")
+picture = NodePath("Icon")
+name_label = NodePath("Name")
+level_label = NodePath("Level")
+chain_label = NodePath("Chain")
+hint_label = NodePath("Hint")
+level_key = "BW2_DEXNAV_HUD_LEVEL"
+chain_key = "BW2_DEXNAV_CHAIN"
+
+[node name="Plate" type="Polygon2D" parent="."]
+color = Color(0.043, 0.063, 0.078, 1)
+polygon = PackedVector2Array(6, 0, 240, 0, 235, 22, 0, 22)
+
+[node name="Line" type="Polygon2D" parent="."]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(0, 22, 235, 22, 235, 24, 0, 24)
+
+[node name="Hex" type="Polygon2D" parent="."]
+color = Color(0.067, 0.184, 0.275, 1)
+polygon = PackedVector2Array(10, 3, 38, 3, 44, 11, 38, 19, 10, 19, 4, 11)
+
+[node name="Icon" parent="." instance=ExtResource("r3")]
+layout_mode = 0
+offset_left = 8.0
+offset_top = -10.0
+offset_right = 40.0
+offset_bottom = 22.0
+provider = ExtResource("r2")
+
+[node name="Name" type="Label" parent="."]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 50.0
+offset_top = 3.0
+offset_right = 190.0
+offset_bottom = 35.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("r4")
+theme_override_font_sizes/font_size = 26
+text = "Taillow"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Level" type="Label" parent="."]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 3.0
+offset_right = 280.0
+offset_bottom = 35.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.553, 0.671, 0.769, 1)
+theme_override_fonts/font = ExtResource("r5")
+theme_override_font_sizes/font_size = 26
+text = "BW2_DEXNAV_LEVEL_SAMPLE"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="ChainHex" type="Polygon2D" parent="."]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(206, 5, 226, 5, 230, 11, 226, 17, 206, 17, 202, 11)
+
+[node name="Chain" type="Label" parent="."]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 202.0
+offset_top = 3.0
+offset_right = 258.0
+offset_bottom = 35.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("r4")
+theme_override_font_sizes/font_size = 26
+text = "12"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HintPlate" type="Polygon2D" parent="."]
+color = Color(0.043, 0.063, 0.078, 0.7)
+polygon = PackedVector2Array(10, 26, 232, 26, 230, 39, 8, 39)
+
+[node name="Hint" type="Label" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 24.0
+offset_right = 440.0
+offset_bottom = 56.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("r5")
+theme_override_font_sizes/font_size = 26
+text = "BW2_DEXNAV_HINT_CLOSE"
+horizontal_alignment = 2
+vertical_alignment = 1

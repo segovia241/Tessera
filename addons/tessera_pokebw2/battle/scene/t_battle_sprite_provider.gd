@@ -3,8 +3,11 @@ extends Resource
 ## Where battle sprites come from. `sheet` looks, in order, for an animated sheet in
 ## `animated_dirs` (`<dir>/<species id>/front.png`, `back.png`, `_shiny`, `_female`, with the
 ## `front.json` / `back.json` timelines, see `TSpeciesSheets`), then for a still image
-## `<front_dir or back_dir>/<species id>.<extension>` (and `_shiny`), and falls back to the neutral
-## placeholder silhouettes, tinted per species so different Pokémon can be told apart. Species
+## `<front_dir or back_dir>/<species id>.<extension>` (and `_shiny`), and falls back to the
+## placeholders: the module's provider (`sprite_provider.tres`) uses Black 2 / White 2's "?" Pokémon
+## (pokebw2's `res/pokemon/none`, `art/bw2/pokemon/unknown/`, `tools/pokebw2/import_unknown_species.py`),
+## untinted; with `tint_placeholders` a neutral silhouette (`art/placeholder_*.svg`) can be tinted per
+## species so different Pokémon can be told apart. Species
 ## names may carry a form (`Charizard-Mega-X`, `Charizard-Gmax`): their own id is tried first, then
 ## the base species. Each sheet is read once and cached. Extend it and override `sheet` to use
 ## another source.
@@ -91,10 +94,10 @@ func still(species: String, back: bool, shiny: bool = false, female: bool = fals
 	return atlas
 
 
-const PLACEHOLDER_ICON: String = "res://addons/tessera_pokebw2/art/bw2/ui/party/unknown_icon.png"
+const PLACEHOLDER_ICON: String = "res://addons/tessera_pokebw2/art/bw2/pokemon/unknown/icon.png"
 
 
-## The menu icon of a species, else a Poké Ball of the same size (its first frame; two frames like a
+## The menu icon of a species, else Black 2 / White 2's "?" icon (its first frame; two frames like a
 ## species' icon): menus show an icon for every Pokémon, never a battle sprite instead.
 func icon_or_placeholder(species: String, shiny: bool = false, female: bool = false) -> Texture2D:
 	var found: Texture2D = icon(species, shiny, female)

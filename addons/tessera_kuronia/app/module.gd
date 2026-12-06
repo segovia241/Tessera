@@ -1,7 +1,8 @@
 extends TAppModule
 ## Kuronia's project template in Tessera's new project dialog: the Pokémon B2W2 template with this
 ## folder copied in, Kuronia's screens as the game's (`SCREENS`: the night title, its menu with the
-## save's previews, the pause menu and the party it turns into; ejected to the project's `screens/` like the module's screens) and
+## save's previews, the pause menu and the party it turns into, the battle, the Pokédex, the DexNav, and the rules
+## screen New Game opens first (`START_SCREEN`); ejected to the project's `screens/` like the module's screens) and
 ## Kuronia's texts loaded, its game flags' defaults (`FLAGS`), its field obstacles' sheets
 ## (`OBSTACLE_SHEETS`), its screen effects with a darker night (`EFFECTS_SCENE`, through
 ## `tessera/effects/scene`), and the game files of `template/` over the template's (`data/step_effects.json`:
@@ -21,7 +22,13 @@ const SCREENS: Dictionary[String, String] = {
 	"start_menu": "res://addons/tessera_kuronia/screens/start_menu/kuronia_start_menu.tscn",
 	"party": "res://addons/tessera_kuronia/screens/party/kuronia_party_screen.tscn",
 	"battle": "res://addons/tessera_kuronia/screens/battle/kuronia_battle_screen.tscn",
+	"challenge": "res://addons/tessera_kuronia/screens/challenge/kuronia_challenge_screen.tscn",
+	"capture_zones": "res://addons/tessera_kuronia/screens/zones/kuronia_zones_screen.tscn",
+	"pokedex": "res://addons/tessera_kuronia/screens/pokedex/kuronia_pokedex_screen.tscn",
+	"dexnav": "res://addons/tessera_kuronia/screens/dexnav/kuronia_dexnav_screen.tscn",
 }
+## New Game opens the rules screen first (`TBw2ChallengeScreen`), which goes on to the opening.
+const START_SCREEN: String = "challenge"
 const TRANSLATIONS: PackedStringArray = [
 	"res://addons/tessera_kuronia/i18n/kuronia.en.translation",
 	"res://addons/tessera_kuronia/i18n/kuronia.es.translation",
@@ -75,13 +82,16 @@ func project_templates() -> Array[Dictionary]:
 		screens[screen_id] = SCREENS[screen_id]
 	template["screens"] = screens
 	var settings: Dictionary = (template.get("settings", {}) as Dictionary).duplicate(true)
+	var tessera: Dictionary = settings.get("tessera", {}) as Dictionary
+	tessera["game/start"] = "\"%s\"" % START_SCREEN
+	settings["tessera"] = tessera
 	var i18n: Dictionary = settings.get("internationalization", {}) as Dictionary
 	var list: String = str(i18n.get("locale/translations", "PackedStringArray()")).trim_suffix(")")
 	for path: String in TRANSLATIONS:
 		list += ("" if list.ends_with("(") else ", ") + "\"%s\"" % path
 	i18n["locale/translations"] = list + ")"
 	settings["internationalization"] = i18n
-	var tessera: Dictionary = (settings.get("tessera", {}) as Dictionary).duplicate()
+	tessera = (settings.get("tessera", {}) as Dictionary).duplicate()
 	for flag_name: String in FLAGS:
 		tessera["flags/" + flag_name] = FLAGS[flag_name]
 	for kind: String in OBSTACLE_SHEETS:

@@ -1,0 +1,9 @@
+{"zones": [
+	{"id": "PLACE_LITTLEROOT_TOWN", "name": "PLACE_LITTLEROOT_TOWN"},
+	{"id": "PLACE_ROUTE_101", "name": "PLACE_ROUTE_101"},
+	{"id": "PLACE_OLDALE_TOWN", "name": "PLACE_OLDALE_TOWN"},
+	{"id": "PLACE_ROUTE_102", "name": "PLACE_ROUTE_102"},
+	{"id": "PLACE_PETALBURG_CITY", "name": "PLACE_PETALBURG_CITY"},
+	{"id": "PLACE_ROUTE_104", "name": "PLACE_ROUTE_104"},
+	{"id": "PLACE_PETALBURG_WOODS", "name": "PLACE_PETALBURG_WOODS"}
+]}

@@ -74,6 +74,16 @@ static var season: Season = Season.SPRING
 func respawn_cell() -> Vector2i:
 	return Vector2i(respawn_x, respawn_y) if respawn_x >= 0 and respawn_y >= 0 else Vector2i(-1, -1)
 
+@export_group("Capture zones")
+## The capture zone of the map for the challenge rules (`TBw2CaptureZones`, the Nuzlocke's first
+## encounter): an id of the project's `data/capture_zones.json`. Maps that share an id are one zone.
+## Empty: the map's place name.
+@export var capture_zone: StringName = &""
+## Parts of the map that are capture zones of their own: `{"zone": id, "cells": Rect2i}` (cells:
+## the top left cell and the size). The first that holds the player counts, the rest of the map is
+## `capture_zone`. Painted in the editor's Capture zones tab (`TCaptureZonesPanel`).
+@export var capture_zone_areas: Array[Dictionary] = []
+
 @export_group("Water")
 ## Map reached by diving here. Empty: no diving.
 @export_file("*.tscn") var dive_map: String = ""

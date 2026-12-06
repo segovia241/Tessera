@@ -56,7 +56,10 @@ static func set_wild_battle(_ctx: TScriptContext, a: PackedStringArray) -> Varia
 ## Starts the wild battle `setwildbattle` set up and waits for it; VAR_RESULT is 1 when it was won
 ## or the Pokémon caught, and then the talked-to character goes away.
 static func do_wild_battle(ctx: TScriptContext, _a: PackedStringArray) -> Variant:
-	return _play_wild(ctx, "dowildbattle", TPokemon.create(_wild_species, _wild_level), _wild_species, {})
+	var wild: TPokemon = TPokemon.create(_wild_species, _wild_level)
+	if wild != null:
+		wild = TBw2Randomizer.gift(wild, "static|" + (ctx.map.scene_file_path if ctx.map != null else ""))
+	return _play_wild(ctx, "dowildbattle", wild, _wild_species, {})
 
 
 ## A raid against `species` at `level` (the third argument `gmax`: its Gigantamax form when its

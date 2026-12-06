@@ -24,3 +24,12 @@ KURONIA_NPC_TOWN_KID_A,You're it! Run!,¡Te toca a ti! ¡Corre!
 KURONIA_NPC_TOWN_KID_B,You can't catch me!,¡No me pillas!
 KURONIA_NPC_TOWN_GARDENER,The sunflowers look at the sun. I look at the sunflowers.,Los girasoles miran al sol. Yo miro a los girasoles.
 KURONIA_NPC_TOWN_GUARD,"I do my rounds every night. In Kuronia, everyone sleeps soundly.",Hago la ronda cada noche. En Kuronia se duerme tranquilo.
+KURONIA_CHALLENGE_TITLE,New Game / Challenge,Nueva partida / Desafío
+KURONIA_CHALLENGE_SUBTITLE,Choose your rules,Elige tus reglas
+KURONIA_CHALLENGE_SUMMARY,Your run,Tu partida
+KURONIA_CHALLENGE_MOTTO,Every catch counts.,Cada captura cuenta.
+KURONIA_CHALLENGE_HINT_CHANGE,Change,Cambiar
+KURONIA_CHALLENGE_HINT_BACK,Back,Volver
+KURONIA_CHALLENGE_HINT_BEGIN,Begin,Empezar
+KURONIA_CHALLENGE_ON,On,Sí
+KURONIA_CHALLENGE_OFF,Off,No

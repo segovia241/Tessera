@@ -61,6 +61,7 @@ func run() -> void:
 		await _frames(4)
 	await _test_save_closes_menu()
 	await _test_own_list()
+	await _test_hidden_shortcut()
 	for pad: int in [TPad.X, TPad.B, TPad.A]:
 		_event(pad, false)
 	map.queue_free()
@@ -145,3 +146,52 @@ func _test_save_closes_menu() -> void:
 	check(sounds.open_sound != null and sounds.close_sound != null and sounds.move_sound != null and sounds.choose_sound != null, "the menu has its open, close, cursor and choose sounds (B2W2's)")
 	sounds.free()
 	await _frames(4)
+
+
+func _test_hidden_shortcut() -> void:
+	var shown: Array[bool] = [true]
+	var entry: TStartMenu.Entry = TStartMenu.register(&"zz_hidden", "OPTIONS_TITLE", TSaveScreen.SCREEN_ID, 1)
+	entry.listed = false
+	entry.visible_when = func() -> bool: return shown[0]
+	var scene: PackedScene = load(TGameScreens.scene_path(TStartMenu.SCREEN_ID)) as PackedScene
+	var menu: TStartMenuScreen = scene.instantiate() as TStartMenuScreen
+	menu.shortcuts = {&"pause": &"zz_hidden"} as Dictionary[StringName, StringName]
+	menu.shortcut_label = Label.new()
+	menu.add_child(menu.shortcut_label)
+	var button: Button = Button.new()
+	menu.add_child(button)
+	menu.shortcut_buttons = {&"zz_hidden": button} as Dictionary[StringName, BaseButton]
+	var key: Label = Label.new()
+	button.add_child(key)
+	menu.shortcut_button_keys = {&"zz_hidden": key} as Dictionary[StringName, Label]
+	TGameScreens.push(self, menu, TStartMenu.SCREEN_ID)
+	await _frames(2)
+	var ids: Array[StringName] = []
+	for row: TStartMenuEntryRow in menu.entry_rows:
+		ids.append(row.entry.id)
+	check(not ids.has(&"zz_hidden"), "hidden shortcut: an entry with listed false is not a row")
+	check(button.visible and key.visible and key.text.contains("+"), "hidden shortcut: its button shows while the entry is visible, with the action's key (%s)" % key.text)
+	check(not menu.shortcut_label.visible, "hidden shortcut: an entry with a button is not written again in the hints")
+	button.pressed.emit()
+	await _frames(20)
+	check(TGameScreens.top() != null and TGameScreens.top().screen_id == TSaveScreen.SCREEN_ID, "hidden shortcut: touching the button opens the entry")
+	TGameScreens.close_all()
+	await _frames(2)
+	shown[0] = false
+	menu = scene.instantiate() as TStartMenuScreen
+	menu.shortcuts = {&"pause": &"zz_hidden"} as Dictionary[StringName, StringName]
+	menu.shortcut_label = Label.new()
+	menu.add_child(menu.shortcut_label)
+	button = Button.new()
+	menu.add_child(button)
+	menu.shortcut_buttons = {&"zz_hidden": button} as Dictionary[StringName, BaseButton]
+	TGameScreens.push(self, menu, TStartMenu.SCREEN_ID)
+	await _frames(2)
+	check(not button.visible and not menu.shortcut_label.visible, "hidden shortcut: while the entry is hidden its button hides")
+	_event(TPad.PLUS, true)
+	await _frames(20)
+	_event(TPad.PLUS, false)
+	check(TGameScreens.top() == menu, "hidden shortcut: and its game action does nothing")
+	TGameScreens.close_all()
+	TStartMenu.unregister(&"zz_hidden")
+	await _frames(2)

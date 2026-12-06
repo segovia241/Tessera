@@ -874,3 +874,132 @@ BW2_WATERFALL,A wall of water is crashing down with a mighty roar.,Una pared de 
 BW2_WATERFALL_ASK,It's a large waterfall. Would you like to use {move}?,Es una gran cascada. ¿Quieres usar {move}?
 BW2_FLAG_FIELD_MOVES_WITHOUT_LEARNING,Field moves without learning them,Movimientos de campo sin aprenderlos
 BW2_FLAG_FIELD_MOVES_WITHOUT_LEARNING_INFO,"FLAG_FIELD_MOVES_WITHOUT_LEARNING: Cut, Surf, Strength... can be used on the map by a party Pokémon that can learn the move, without knowing it. Off by default (B2W2 asks for one that knows it).","FLAG_FIELD_MOVES_WITHOUT_LEARNING: Cut, Surf, Strength... se pueden usar en el mapa con un Pokémon del equipo que pueda aprender el movimiento, sin saberlo. Desactivado por defecto (B2W2 pide uno que lo sepa)."
+BW2BAG_MSG_EXP_GAINED,{name} gained {amount} Exp. Points!,¡{name} ha ganado {amount} puntos de experiencia!
+BW2_LEVEL_CAP_ITEM_REFUSED,{name} can't grow past Lv. {level} for now.,{name} no puede pasar del nivel {level} por ahora.
+BW2_FLAGS_SECTION_LEVEL_CAP,Level cap,Nivel máximo
+BW2_FLAG_LEVEL_CAP,Level cap,Nivel máximo
+BW2_FLAG_LEVEL_CAP_INFO,"The highest level the player's Pokémon may reach now; 0 for none. Scripts: setlevelcap, clearlevelcap, getlevelcap.","El nivel más alto que pueden alcanzar ahora los Pokémon del jugador; 0 para ninguno. Scripts: setlevelcap, clearlevelcap, getlevelcap."
+BW2_FLAG_LEVEL_CAPS,Level caps apply,Aplicar niveles máximos
+BW2_FLAG_LEVEL_CAPS_INFO,"Off, the game plays without a level cap even when its scripts set one.","Desactivado, se juega sin nivel máximo aunque los scripts lo fijen."
+BW2_FLAG_LEVEL_CAP_EXP,Experience at the cap,Experiencia en el máximo
+BW2_FLAG_LEVEL_CAP_EXP_INFO,What a Pokémon at the level cap gets from experience.,Lo que recibe de experiencia un Pokémon que está en el nivel máximo.
+BW2_FLAG_LEVEL_CAP_EXP_NONE,None,Nada
+BW2_FLAG_LEVEL_CAP_EXP_FILL,Up to the next level,Hasta el siguiente nivel
+BW2_FLAGS_SECTION_NUZLOCKE,Nuzlocke,Nuzlocke
+BW2_FLAG_NUZLOCKE,Nuzlocke mode,Modo Nuzlocke
+BW2_FLAG_NUZLOCKE_INFO,The Nuzlocke rules below apply.,Se aplican las reglas Nuzlocke de abajo.
+BW2_NUZLOCKE_FIRST_ENCOUNTER,First encounter only,Solo el primer encuentro
+BW2_NUZLOCKE_DUPES,Dupes clause,Cláusula de repetidos
+BW2_NUZLOCKE_SHINY,Shiny clause,Cláusula variocolor
+BW2_NUZLOCKE_NICKNAMES,Nicknames,Motes obligatorios
+BW2_NUZLOCKE_NICKNAMES_INFO,Every Pokémon caught must be given a nickname.,Hay que ponerle mote a cada Pokémon capturado.
+BW2_NUZLOCKE_SET_STYLE,Set battle style,Estilo de combate fijo
+BW2_NUZLOCKE_SET_STYLE_INFO,No switching when a trainer's Pokémon faints.,No se cambia de Pokémon cuando se debilita el de un entrenador.
+BW2_NUZLOCKE_PERMADEATH,Fainted means dead,Debilitado es muerto
+BW2_NUZLOCKE_DEAD,Dead Pokémon,Pokémon muertos
+BW2_NUZLOCKE_DEAD_INFO,Where a dead Pokémon goes after the battle.,Adónde va un Pokémon muerto después del combate.
+BW2_NUZLOCKE_DEAD_BOX,To the PC,Al PC
+BW2_NUZLOCKE_DEAD_RELEASE,Released,Se liberan
+BW2_NUZLOCKE_BALL_DUPE,You already have a Pokémon of this family!,¡Ya tienes un Pokémon de esta familia!
+BW2_NUZLOCKE_NAME_CAUGHT,Give a nickname to the caught {pokemon}!,¡Ponle un mote al {pokemon} que has atrapado!
+BW2_FLAGS_SECTION_RANDOMIZER,Randomizer,Aleatorio
+BW2_FLAG_RANDOMIZER,Randomizer,Modo aleatorio
+BW2_FLAG_RANDOMIZER_INFO,"The randomizer options below apply, from the save's seed.","Se aplican las opciones aleatorias de abajo, según la semilla de la partida."
+BW2_RANDOM_WILD,Wild Pokémon,Pokémon salvajes
+BW2_RANDOM_WILD_INFO,Each species of an area becomes another one.,Cada especie de una zona se cambia por otra.
+BW2_RANDOM_TRAINERS,Trainers' Pokémon,Pokémon de entrenadores
+BW2_RANDOM_TRAINERS_INFO,Every Pokémon of every trainer's team.,Todos los Pokémon de cada equipo de entrenador.
+BW2_RANDOM_GIFTS,Given and static Pokémon,Pokémon regalados y fijos
+BW2_RANDOM_GIFTS_INFO,Pokémon given by scripts and the ones standing on the map.,Los Pokémon que dan los scripts y los que esperan en el mapa.
+BW2_RANDOM_ITEMS,Items found,Objetos encontrados
+BW2_RANDOM_ITEMS_INFO,"Items found on the map, never key items or machines.","Objetos que se encuentran en el mapa, nunca objetos clave ni MT."
+BW2_RANDOM_ABILITIES,Abilities,Habilidades
+BW2_RANDOM_ABILITIES_INFO,Each species' abilities.,Las habilidades de cada especie.
+BW2_RANDOM_SIMILAR_STRENGTH,Similar strength,Fuerza parecida
+BW2_RANDOM_SIMILAR_STRENGTH_INFO,A species becomes one with a base stat total close to its own.,Una especie se cambia por otra con un total de estadísticas base parecido.
+BW2_FLAG_RANDOMIZER_SEED,Seed,Semilla
+BW2_FLAG_RANDOMIZER_SEED_INFO,The same seed always gives the same Pokémon; 0 makes a new one.,La misma semilla da siempre los mismos Pokémon; 0 crea una nueva.
+BW2_FLAG_RANDOMIZER_MAX_DEX,Highest Pokédex number,Número de Pokédex máximo
+BW2_FLAG_RANDOMIZER_MAX_DEX_INFO,"The highest National Pokédex number a species may become; 0, every species.","El número más alto de la Pokédex Nacional por el que se puede cambiar una especie; 0, todas."
+BW2_NUZLOCKE_FIRST_ENCOUNTER_INFO,Only the first wild Pokémon met in each capture zone may be caught.,Solo se puede capturar el primer Pokémon salvaje de cada zona de captura.
+BW2_NUZLOCKE_DUPES_INFO,A first encounter of a Pokémon already owned does not count.,Un primer encuentro de un Pokémon que ya tienes no cuenta.
+BW2_NUZLOCKE_DUPES_FAMILY,Dupes include the evolution line,Repetidos incluye la línea evolutiva
+BW2_NUZLOCKE_DUPES_FAMILY_INFO,Owning any Pokémon of an evolution line makes the whole line a dupe.,Tener cualquier Pokémon de una línea evolutiva hace repetida toda la línea.
+BW2_NUZLOCKE_SHINY_INFO,A shiny Pokémon may always be caught and does not use the zone.,Un Pokémon variocolor siempre se puede capturar y no gasta la zona.
+BW2_NUZLOCKE_PERMADEATH_INFO,A Pokémon that faints gets the mark of the dead for good.,Un Pokémon que se debilita lleva para siempre la marca de muerto.
+BW2_NUZLOCKE_NO_REVIVE,Dead stay fainted,Los muertos no reviven
+BW2_NUZLOCKE_NO_REVIVE_INFO,Strict: nothing can revive a dead Pokémon.,Estricto: nada puede revivir a un Pokémon muerto.
+BW2_NUZLOCKE_DEAD_KEEP,Stay in the party,Se quedan en el equipo
+BW2_NUZLOCKE_BALL_AREA_USED,You already had your encounter in this zone!,¡Ya tuviste tu encuentro en esta zona!
+BW2_NUZLOCKE_MSG_WIPED_OUT,Every Pokémon of {player} has fallen...,Todos los Pokémon de {player} han caído...
+BW2_NUZLOCKE_ASK_KEEP_RULES,Keep playing with the Nuzlocke rules?,¿Quieres seguir con las reglas Nuzlocke?
+BW2_NUZLOCKE_MSG_RULES_KEPT,The Nuzlocke goes on!,¡El Nuzlocke continúa!
+BW2_NUZLOCKE_MSG_RULES_OFF,The Nuzlocke rules are off.,Las reglas Nuzlocke se han desactivado.
+BW2_ZONES_TITLE,Capture zones,Zonas de captura
+BW2_ZONES_SHORT,Zones,Zonas
+BW2_BOXES_SHORT,Boxes,Cajas
+BW2_ZONES_NOT_VISITED,Not visited,Sin visitar
+BW2_ZONES_PENDING,Pending,Pendiente
+BW2_ZONES_CAUGHT,Caught,Capturado
+BW2_ZONES_FAILED,Failed,Fallido
+BW2_ZONES_COUNT,Caught: {caught} · Failed: {failed} · Zones: {total},Capturados: {caught} · Fallidos: {failed} · Zonas: {total}
+BW2_CHALLENGE_SUMMARY_ON,{section}: {on} of {total} rules on.,{section}: {on} de {total} reglas activas.
+BW2_CHALLENGE_SUMMARY_OFF,{section}: off.,{section}: desactivado.
+BW2_CHALLENGE_SUMMARY_SAMPLE,Nuzlocke: 7 of 8 rules on. Randomizer: off. Level cap: on.,Nuzlocke: 7 de 8 reglas activas. Aleatorio: desactivado. Nivel máximo: activado.
+BW2_CHALLENGE_ALL_SPECIES,All,Todos
+BW2_ZONES_COUNT_SAMPLE,Caught: 2 · Failed: 2 · Zones: 7,Capturados: 2 · Fallidos: 2 · Zonas: 7
+BW2_ZONES_HEADER_ZONE,Zone,Zona
+BW2_ZONES_HEADER_STATUS,Status,Estado
+BW2_ZONES_HEADER_POKEMON,Pokémon,Pokémon
+BW2_CHALLENGE_SUMMARY_ON_ONLY,{section}: on.,{section}: activado.
+BW2_DEX_COUNT,Seen {seen} / {total} · Caught {caught} / {total},Vistos {seen} / {total} · Capturados {caught} / {total}
+BW2_DEX_COUNT_SAMPLE,Seen 17 / 1025 · Caught 13 / 1025,Vistos 17 / 1025 · Capturados 13 / 1025
+BW2_DEX_FILTER_ALL,All,Todos
+BW2_DEX_FILTER_SEEN,Seen,Vistos
+BW2_DEX_FILTER_CAUGHT,Caught,Capturados
+BW2_DEX_UNKNOWN_ROW,- - - - -,- - - - -
+BW2_DEX_UNKNOWN_NAME,???,???
+BW2_DEX_UNKNOWN,Not seen yet.,Aún no lo has visto.
+BW2_DEX_NOT_CAUGHT,Catch it to read its entry.,Captúralo para leer su ficha.
+BW2_DEX_EMPTY,No Pokémon in this list.,No hay Pokémon en esta lista.
+BW2_DEX_HEIGHT,Height,Altura
+BW2_DEX_WEIGHT,Weight,Peso
+BW2_DEX_HEIGHT_VALUE,{value} m,{value} m
+BW2_DEX_WEIGHT_VALUE,{value} kg,{value} kg
+BW2_DEX_HINT_DETAILS,Details,Detalles
+BW2_DEX_HINT_CRY,Cry,Grito
+BW2_DEX_HINT_FILTER,Filter,Filtro
+BW2_DEXNAV_GRASS,Grass,Hierba
+BW2_DEXNAV_CAVE,Cave,Cueva
+BW2_DEXNAV_WATER,Water,Agua
+BW2_DEXNAV_FISHING,Fishing,Pesca
+BW2_DEXNAV_DARK_GRASS,Dark grass,Hierba oscura
+BW2_DEXNAV_SHAKING_GRASS,Shaking grass,Hierba que se mueve
+BW2_DEXNAV_RIPPLING_WATER,Rippling water,Agua agitada
+BW2_DEXNAV_RIPPLING_FISHING,Rippling fishing,Pesca en agua agitada
+BW2_DEXNAV_OLD_ROD,Old Rod,Caña Vieja
+BW2_DEXNAV_GOOD_ROD,Good Rod,Caña Buena
+BW2_DEXNAV_SUPER_ROD,Super Rod,Supercaña
+BW2_DEXNAV_SECTION_COUNT,{seen} / {total},{seen} / {total}
+BW2_DEXNAV_SUMMARY_SEEN,Seen: {count} / {total},Vistos: {count} / {total}
+BW2_DEXNAV_SUMMARY_CAUGHT,Caught: {count} / {total},Capturados: {count} / {total}
+BW2_DEXNAV_HINT_SECTION,Area,Zona
+BW2_DEXNAV_HINT_ENTER,Enter,Entrar
+BW2_DEXNAV_LEVEL_CAPTION,Search level,Nivel de búsqueda
+BW2_DEXNAV_CHAIN_CAPTION,Chain,Cadena
+BW2_DEXNAV_LEVEL,{level},{level}
+BW2_DEXNAV_CHAIN,{chain},{chain}
+BW2_DEXNAV_HUD_LEVEL,Search Lv. {level},Búsqueda Nv. {level}
+BW2_DEXNAV_HUD_CHAIN,Chain {chain},Cadena {chain}
+BW2_DEXNAV_LEVEL_SAMPLE,Search Lv. 12,Búsqueda Nv. 12
+BW2_DEXNAV_CHAIN_SAMPLE,Chain 3,Cadena 3
+BW2_DEXNAV_HIDDEN_ABILITY,Hidden ability,Habilidad oculta
+BW2_DEXNAV_EGG_MOVE,Egg move,Movimiento huevo
+BW2_DEXNAV_PERFECT_IVS,Perfect IVs,IV perfectos
+BW2_DEXNAV_PERCENT,{value} %,{value} %
+BW2_DEXNAV_IVS,{count},{count}
+BW2_DEXNAV_SEARCH,Search,Buscar
+BW2_DEXNAV_UNKNOWN,Not seen yet: find it first.,Aún no lo has visto: encuéntralo primero.
+BW2_DEXNAV_EMPTY,No wild Pokémon here.,Aquí no hay Pokémon salvajes.
+BW2_DEXNAV_HINT_CLOSE,It is close! Walk slowly.,¡Está cerca! Camina despacio.
+BW2_DEXNAV_HINT_SEARCHING,Searching…,Buscando…

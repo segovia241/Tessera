@@ -54,6 +54,21 @@
     "givemon": {
       "var_name": "VAR_RESULT"
     },
+    "getlevelcap": {
+      "var_name": "VAR_RESULT"
+    },
+    "checkdexseen": {
+      "var_name": "VAR_RESULT"
+    },
+    "checkdexcaught": {
+      "var_name": "VAR_RESULT"
+    },
+    "getdexseen": {
+      "var_name": "VAR_RESULT"
+    },
+    "getdexcaught": {
+      "var_name": "VAR_RESULT"
+    },
     "giveegg": {
       "var_name": "VAR_RESULT"
     },

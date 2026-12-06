@@ -1,0 +1,996 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/dexnav/t_bw2_dexnav_screen.gd" id="r1"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/dexnav/kuronia_dexnav_section.tscn" id="r2"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/dexnav/kuronia_dexnav_row.tscn" id="r3"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/pokedex/kuronia_dex_background.tscn" id="r4"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear_bold.ttf" id="r5"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="r6"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokedex/tab.png" id="r7"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokedex/ruler.png" id="r8"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/party/ui/pokemon_picture.tscn" id="r9"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/dexnav/kuronia_dexnav_hud.tscn" id="r_hud"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/pokemon/unknown/front.png" id="r10"]
+
+[sub_resource type="StyleBoxFlat" id="s1"]
+bg_color = Color(0.949, 0.961, 0.973, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxEmpty" id="s2"]
+
+[sub_resource type="StyleBoxEmpty" id="s3"]
+
+[node name="KuroniaDexNavScreen" type="Control" node_paths=PackedStringArray("sections", "summary_part", "summary_name_label", "summary_seen_label", "summary_caught_label", "selected_part", "sections_hints", "list_hints", "rows", "more_above", "more_below", "place_label", "empty_label", "back_button", "search_button", "picture", "name_label", "level_label", "chain_label", "hidden_ability_label", "egg_move_label", "ivs_label", "unknown_part", "known_part")]
+custom_minimum_size = Vector2(640, 360)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+script = ExtResource("r1")
+sections = NodePath("Sections")
+summary_part = NodePath("Summary")
+summary_name_label = NodePath("Summary/Window/Name")
+summary_seen_label = NodePath("Summary/Window/Seen")
+summary_caught_label = NodePath("Summary/Window/Caught")
+selected_part = NodePath("Selected")
+sections_hints = NodePath("BottomBar/SectionsHints")
+list_hints = NodePath("BottomBar/ListHints")
+rows = NodePath("Rows")
+more_above = NodePath("MoreAbove")
+more_below = NodePath("MoreBelow")
+place_label = NodePath("TopBar/Right")
+empty_label = NodePath("Empty")
+back_button = NodePath("BottomBar/Back")
+search_button = NodePath("Selected/Known/Search")
+picture = NodePath("Selected/Picture")
+name_label = NodePath("Selected/Window/Name")
+level_label = NodePath("Selected/Known/Level")
+chain_label = NodePath("Selected/Known/Chain")
+hidden_ability_label = NodePath("Selected/Known/HiddenAbility/Value")
+egg_move_label = NodePath("Selected/Known/EggMove/Value")
+ivs_label = NodePath("Selected/Known/Ivs/Value")
+unknown_part = NodePath("Selected/Unknown")
+known_part = NodePath("Selected/Known")
+section_scene = ExtResource("r2")
+row_scene = ExtResource("r3")
+visible_rows = 6
+unknown_offset = Vector2(0, 56)
+hud_scene = ExtResource("r_hud")
+
+[node name="Background" parent="." instance=ExtResource("r4")]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+
+[node name="TopBar" type="Control" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 34.0
+mouse_filter = 2
+
+[node name="Plate" type="Polygon2D" parent="TopBar"]
+color = Color(0.043, 0.063, 0.078, 1)
+polygon = PackedVector2Array(0, 0, 640, 0, 640, 22, 470, 22, 462, 30, 0, 30)
+
+[node name="Line" type="Polygon2D" parent="TopBar"]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(0, 30, 462, 30, 470, 22, 640, 22, 640, 24, 471, 24, 463, 32, 0, 32)
+
+[node name="TitleStripe" type="Polygon2D" parent="TopBar"]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(14, 9, 18, 9, 15, 21, 11, 21)
+
+[node name="Title" type="Label" parent="TopBar"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 7.0
+offset_right = 424.0
+offset_bottom = 39.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("r5")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_MENU_DEXNAV"
+horizontal_alignment = 0
+vertical_alignment = 1
+uppercase = true
+
+[node name="Right" type="Label" parent="TopBar"]
+layout_mode = 0
+offset_left = 330.0
+offset_top = 3.0
+offset_right = 922.0
+offset_bottom = 35.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.706, 0.741, 0.788, 1)
+theme_override_fonts/font = ExtResource("r6")
+theme_override_font_sizes/font_size = 26
+text = "PLACE_ROUTE_101"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Chevrons" parent="Background"]
+visible = false
+
+[node name="Sections" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 38.0
+offset_right = 632.0
+offset_bottom = 58.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Section1" parent="Sections" instance=ExtResource("r2")]
+custom_minimum_size = Vector2(150, 20)
+layout_mode = 2
+
+[node name="Name" parent="Sections/Section1/Normal"]
+text = "BW2_DEXNAV_GRASS"
+
+[node name="Count" parent="Sections/Section1/Normal"]
+text = "5 / 8"
+
+[node name="Name" parent="Sections/Section1/Selected"]
+text = "BW2_DEXNAV_GRASS"
+
+[node name="Count" parent="Sections/Section1/Selected"]
+text = "5 / 8"
+
+[node name="Normal" parent="Sections/Section1"]
+visible = false
+
+[node name="Selected" parent="Sections/Section1"]
+visible = true
+
+[node name="Section2" parent="Sections" instance=ExtResource("r2")]
+custom_minimum_size = Vector2(150, 20)
+layout_mode = 2
+
+[node name="Name" parent="Sections/Section2/Normal"]
+text = "BW2_DEXNAV_WATER"
+
+[node name="Count" parent="Sections/Section2/Normal"]
+text = "2 / 3"
+
+[node name="Name" parent="Sections/Section2/Selected"]
+text = "BW2_DEXNAV_WATER"
+
+[node name="Count" parent="Sections/Section2/Selected"]
+text = "2 / 3"
+
+[node name="Section3" parent="Sections" instance=ExtResource("r2")]
+custom_minimum_size = Vector2(150, 20)
+layout_mode = 2
+
+[node name="Name" parent="Sections/Section3/Normal"]
+text = "BW2_DEXNAV_FISHING"
+
+[node name="Count" parent="Sections/Section3/Normal"]
+text = "1 / 2"
+
+[node name="Name" parent="Sections/Section3/Selected"]
+text = "BW2_DEXNAV_FISHING"
+
+[node name="Count" parent="Sections/Section3/Selected"]
+text = "1 / 2"
+
+[node name="Rows" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 64.0
+offset_right = 206.0
+offset_bottom = 332.0
+mouse_filter = 2
+theme_override_constants/separation = -4
+
+[node name="Row1" parent="Rows" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Number" parent="Rows/Row1/Known"]
+text = "261"
+
+[node name="Name" parent="Rows/Row1/Known"]
+text = "Poochyena"
+
+[node name="Row2" parent="Rows" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Number" parent="Rows/Row2/Known"]
+text = "276"
+
+[node name="Name" parent="Rows/Row2/Known"]
+text = "Taillow"
+
+[node name="Normal" parent="Rows/Row2"]
+visible = false
+
+[node name="Selected" parent="Rows/Row2"]
+visible = true
+
+[node name="Row3" parent="Rows" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Number" parent="Rows/Row3/Known"]
+text = "025"
+
+[node name="Name" parent="Rows/Row3/Known"]
+text = "Pikachu"
+
+[node name="Row4" parent="Rows" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Number" parent="Rows/Row4/Unknown"]
+text = "041"
+
+[node name="Known" parent="Rows/Row4"]
+visible = false
+
+[node name="Unknown" parent="Rows/Row4"]
+visible = true
+
+[node name="Icon" parent="Rows/Row4"]
+visible = false
+
+[node name="Row5" parent="Rows" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Number" parent="Rows/Row5/Known"]
+text = "043"
+
+[node name="Name" parent="Rows/Row5/Known"]
+text = "Oddish"
+
+[node name="Ball" parent="Rows/Row5/Known"]
+visible = false
+
+[node name="Row6" parent="Rows" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Number" parent="Rows/Row6/Known"]
+text = "265"
+
+[node name="Name" parent="Rows/Row6/Known"]
+text = "Wurmple"
+
+[node name="Ball" parent="Rows/Row6/Known"]
+visible = false
+
+[node name="MoreAbove" type="Polygon2D" parent="."]
+visible = false
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(100, 63, 106, 59, 112, 63)
+
+[node name="MoreBelow" type="Polygon2D" parent="."]
+visible = false
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(100, 331, 106, 335, 112, 331)
+
+[node name="Empty" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 16.0
+offset_top = 160.0
+offset_right = 376.0
+offset_bottom = 192.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.173, 0.263, 0.345, 1)
+theme_override_fonts/font = ExtResource("r6")
+theme_override_font_sizes/font_size = 26
+text = "BW2_DEXNAV_EMPTY"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Summary" type="Control" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Tab" type="TextureRect" parent="Summary"]
+layout_mode = 0
+offset_left = 236.0
+offset_top = 140.0
+offset_right = 285.0
+offset_bottom = 147.0
+mouse_filter = 2
+texture = ExtResource("r7")
+
+[node name="Window" type="Control" parent="Summary"]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Frame" type="ColorRect" parent="Summary/Window"]
+layout_mode = 0
+offset_left = 236.0
+offset_top = 147.0
+offset_right = 620.0
+offset_bottom = 219.0
+mouse_filter = 2
+color = Color(0.208, 0.251, 0.294, 1)
+
+[node name="FrameFill" type="ColorRect" parent="Summary/Window"]
+layout_mode = 0
+offset_left = 237.0
+offset_top = 148.0
+offset_right = 619.0
+offset_bottom = 218.0
+mouse_filter = 2
+color = Color(0.949, 0.961, 0.973, 1)
+
+[node name="Line" type="Polygon2D" parent="Summary/Window"]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(236, 147, 620, 147, 620, 148, 236, 148)
+
+[node name="Name" type="Label" parent="Summary/Window"]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 156.0
+offset_right = 730.0
+offset_bottom = 188.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("r5")
+theme_override_font_sizes/font_size = 26
+text = "BW2_DEXNAV_GRASS"
+horizontal_alignment = 0
+vertical_alignment = 1
+uppercase = true
+
+[node name="Seen" type="Label" parent="Summary/Window"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 250.0
+offset_top = 178.0
+offset_right = 590.0
+offset_bottom = 210.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.173, 0.263, 0.345, 1)
+theme_override_fonts/font = ExtResource("r6")
+theme_override_font_sizes/font_size = 26
+text = "Vistos: 5 / 8"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Caught" type="Label" parent="Summary/Window"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 250.0
+offset_top = 196.0
+offset_right = 590.0
+offset_bottom = 228.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.173, 0.263, 0.345, 1)
+theme_override_fonts/font = ExtResource("r6")
+theme_override_font_sizes/font_size = 26
+text = "Capturados: 4 / 8"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Selected" type="Control" parent="."]
+layout_mode = 0
+offset_top = 24.0
+offset_right = 640.0
+offset_bottom = 384.0
+mouse_filter = 2
+
+[node name="BandEdge" type="Polygon2D" parent="Selected"]
+color = Color(0.208, 0.251, 0.294, 1)
+polygon = PackedVector2Array(235, 74, 244, 65, 621, 65, 621, 171, 235, 171)
+
+[node name="Band" type="Polygon2D" parent="Selected"]
+color = Color(0.784, 0.82, 0.859, 1)
+polygon = PackedVector2Array(236, 74, 244, 66, 620, 66, 620, 170, 236, 170)
+
+[node name="RulerTop" type="TextureRect" parent="Selected"]
+texture_repeat = 2
+layout_mode = 0
+offset_left = 244.0
+offset_top = 70.0
+offset_right = 612.0
+offset_bottom = 74.0
+mouse_filter = 2
+texture = ExtResource("r8")
+stretch_mode = 1
+
+[node name="RulerBottom" type="TextureRect" parent="Selected"]
+texture_repeat = 2
+layout_mode = 0
+offset_left = 236.0
+offset_top = 162.0
+offset_right = 612.0
+offset_bottom = 166.0
+mouse_filter = 2
+texture = ExtResource("r8")
+stretch_mode = 1
+
+[node name="SpritePlate" type="Polygon2D" parent="Selected"]
+color = Color(0.871, 0.902, 0.933, 1)
+polygon = PackedVector2Array(252, 78, 344, 78, 344, 158, 252, 158)
+
+[node name="Picture" parent="Selected" instance=ExtResource("r9")]
+layout_mode = 0
+offset_left = 258.0
+offset_top = 70.0
+offset_right = 354.0
+offset_bottom = 166.0
+custom_minimum_size = Vector2(96, 96)
+kind = 1
+
+[node name="Tab" type="TextureRect" parent="Selected"]
+layout_mode = 0
+offset_left = 396.0
+offset_top = 54.0
+offset_right = 445.0
+offset_bottom = 61.0
+mouse_filter = 2
+texture = ExtResource("r7")
+
+[node name="Window" type="Control" parent="Selected"]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Frame" type="ColorRect" parent="Selected/Window"]
+layout_mode = 0
+offset_left = 396.0
+offset_top = 61.0
+offset_right = 614.0
+offset_bottom = 165.0
+mouse_filter = 2
+color = Color(0.208, 0.251, 0.294, 1)
+
+[node name="FrameFill" type="ColorRect" parent="Selected/Window"]
+layout_mode = 0
+offset_left = 397.0
+offset_top = 62.0
+offset_right = 613.0
+offset_bottom = 164.0
+mouse_filter = 2
+color = Color(0.949, 0.961, 0.973, 1)
+
+[node name="Name" type="Label" parent="Selected/Window"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 406.0
+offset_top = 65.0
+offset_right = 798.0
+offset_bottom = 97.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("r5")
+theme_override_font_sizes/font_size = 26
+text = "Taillow"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Known" type="Control" parent="Selected"]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="LevelCaption" type="Label" parent="Selected/Known"]
+layout_mode = 0
+offset_left = 406.0
+offset_top = 86.0
+offset_right = 798.0
+offset_bottom = 118.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.173, 0.263, 0.345, 1)
+theme_override_fonts/font = ExtResource("r5")
+theme_override_font_sizes/font_size = 26
+text = "BW2_DEXNAV_LEVEL_CAPTION"
+horizontal_alignment = 0
+vertical_alignment = 1
+uppercase = true
+
+[node name="Level" type="Label" parent="Selected/Known"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 406.0
+offset_top = 102.0
+offset_right = 798.0
+offset_bottom = 134.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("r5")
+theme_override_font_sizes/font_size = 26
+text = "12"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="ChainCaption" type="Label" parent="Selected/Known"]
+layout_mode = 0
+offset_left = 406.0
+offset_top = 124.0
+offset_right = 798.0
+offset_bottom = 156.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.173, 0.263, 0.345, 1)
+theme_override_fonts/font = ExtResource("r5")
+theme_override_font_sizes/font_size = 26
+text = "BW2_DEXNAV_CHAIN_CAPTION"
+horizontal_alignment = 0
+vertical_alignment = 1
+uppercase = true
+
+[node name="Chain" type="Label" parent="Selected/Known"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 406.0
+offset_top = 140.0
+offset_right = 798.0
+offset_bottom = 172.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.412, 0.616, 1)
+theme_override_fonts/font = ExtResource("r5")
+theme_override_font_sizes/font_size = 26
+text = "12"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="HiddenAbility" type="Control" parent="Selected/Known"]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Plate" type="Polygon2D" parent="Selected/Known/HiddenAbility"]
+color = Color(0.043, 0.063, 0.078, 1)
+polygon = PackedVector2Array(242, 180, 620, 180, 614, 200, 236, 200)
+
+[node name="Hex" type="Polygon2D" parent="Selected/Known/HiddenAbility"]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(248, 186, 256, 186, 259, 190, 256, 194, 248, 194, 245, 190)
+
+[node name="Caption" type="Label" parent="Selected/Known/HiddenAbility"]
+layout_mode = 0
+offset_left = 266.0
+offset_top = 183.0
+offset_right = 666.0
+offset_bottom = 215.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("r6")
+theme_override_font_sizes/font_size = 26
+text = "BW2_DEXNAV_HIDDEN_ABILITY"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Value" type="Label" parent="Selected/Known/HiddenAbility"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 544.0
+offset_top = 183.0
+offset_right = 656.0
+offset_bottom = 215.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.133, 0.655, 0.992, 1)
+theme_override_fonts/font = ExtResource("r5")
+theme_override_font_sizes/font_size = 26
+text = "5 %"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="EggMove" type="Control" parent="Selected/Known"]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Plate" type="Polygon2D" parent="Selected/Known/EggMove"]
+color = Color(0.043, 0.063, 0.078, 1)
+polygon = PackedVector2Array(242, 204, 620, 204, 614, 224, 236, 224)
+
+[node name="Hex" type="Polygon2D" parent="Selected/Known/EggMove"]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(248, 210, 256, 210, 259, 214, 256, 218, 248, 218, 245, 214)
+
+[node name="Caption" type="Label" parent="Selected/Known/EggMove"]
+layout_mode = 0
+offset_left = 266.0
+offset_top = 207.0
+offset_right = 666.0
+offset_bottom = 239.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("r6")
+theme_override_font_sizes/font_size = 26
+text = "BW2_DEXNAV_EGG_MOVE"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Value" type="Label" parent="Selected/Known/EggMove"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 544.0
+offset_top = 207.0
+offset_right = 656.0
+offset_bottom = 239.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.133, 0.655, 0.992, 1)
+theme_override_fonts/font = ExtResource("r5")
+theme_override_font_sizes/font_size = 26
+text = "20 %"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Ivs" type="Control" parent="Selected/Known"]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Plate" type="Polygon2D" parent="Selected/Known/Ivs"]
+color = Color(0.043, 0.063, 0.078, 1)
+polygon = PackedVector2Array(242, 228, 620, 228, 614, 248, 236, 248)
+
+[node name="Hex" type="Polygon2D" parent="Selected/Known/Ivs"]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(248, 234, 256, 234, 259, 238, 256, 242, 248, 242, 245, 238)
+
+[node name="Caption" type="Label" parent="Selected/Known/Ivs"]
+layout_mode = 0
+offset_left = 266.0
+offset_top = 231.0
+offset_right = 666.0
+offset_bottom = 263.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("r6")
+theme_override_font_sizes/font_size = 26
+text = "BW2_DEXNAV_PERFECT_IVS"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Value" type="Label" parent="Selected/Known/Ivs"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 544.0
+offset_top = 231.0
+offset_right = 656.0
+offset_bottom = 263.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.133, 0.655, 0.992, 1)
+theme_override_fonts/font = ExtResource("r5")
+theme_override_font_sizes/font_size = 26
+text = "2"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Search" type="Button" parent="Selected/Known"]
+layout_mode = 0
+offset_left = 236.0
+offset_top = 256.0
+offset_right = 620.0
+offset_bottom = 284.0
+focus_mode = 0
+flat = true
+theme_override_styles/normal = SubResource("s2")
+theme_override_styles/hover = SubResource("s2")
+theme_override_styles/pressed = SubResource("s2")
+theme_override_styles/hover_pressed = SubResource("s2")
+theme_override_styles/focus = SubResource("s2")
+theme_override_styles/disabled = SubResource("s2")
+
+[node name="Plate" type="Polygon2D" parent="Selected/Known/Search"]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(6, 0, 384, 0, 378, 28, 0, 28)
+
+[node name="Button" type="Panel" parent="Selected/Known/Search"]
+layout_mode = 0
+offset_left = 152.0
+offset_top = 7.0
+offset_right = 166.0
+offset_bottom = 21.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s1")
+
+[node name="Letter" type="Label" parent="Selected/Known/Search/Button"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 0.0
+offset_top = -1.0
+offset_right = 28.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("r5")
+theme_override_font_sizes/font_size = 26
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text" type="Label" parent="Selected/Known/Search"]
+layout_mode = 0
+offset_left = 172.0
+offset_top = 6.0
+offset_right = 372.0
+offset_bottom = 38.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("r5")
+theme_override_font_sizes/font_size = 26
+text = "BW2_DEXNAV_SEARCH"
+horizontal_alignment = 0
+vertical_alignment = 1
+uppercase = true
+
+[node name="Unknown" type="Control" parent="Selected"]
+visible = false
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Picture" type="TextureRect" parent="Selected/Unknown"]
+layout_mode = 0
+offset_left = 258.0
+offset_top = 70.0
+offset_right = 354.0
+offset_bottom = 166.0
+mouse_filter = 2
+texture = ExtResource("r10")
+
+[node name="Note" type="Label" parent="Selected/Unknown"]
+layout_mode = 0
+offset_left = 406.0
+offset_top = 86.0
+offset_right = 798.0
+offset_bottom = 206.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.173, 0.263, 0.345, 1)
+theme_override_fonts/font = ExtResource("r6")
+theme_override_font_sizes/font_size = 26
+text = "BW2_DEXNAV_UNKNOWN"
+horizontal_alignment = 0
+vertical_alignment = 0
+autowrap_mode = 3
+
+[node name="BottomBar" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 336.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.043, 0.063, 0.078, 1)
+
+[node name="BottomLine" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 335.0
+offset_right = 640.0
+offset_bottom = 336.0
+mouse_filter = 2
+color = Color(0.133, 0.655, 0.992, 1)
+
+[node name="Back" type="Button" parent="BottomBar"]
+layout_mode = 0
+offset_left = 530.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 24.0
+focus_mode = 0
+flat = true
+theme_override_styles/normal = SubResource("s3")
+theme_override_styles/hover = SubResource("s3")
+theme_override_styles/pressed = SubResource("s3")
+theme_override_styles/hover_pressed = SubResource("s3")
+theme_override_styles/focus = SubResource("s3")
+theme_override_styles/disabled = SubResource("s3")
+
+[node name="Hint" type="Control" parent="BottomBar/Back"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 5.0
+offset_right = 90.0
+offset_bottom = 19.0
+mouse_filter = 2
+
+[node name="Button" type="Panel" parent="BottomBar/Back/Hint"]
+layout_mode = 0
+offset_right = 14.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s1")
+
+[node name="Letter" type="Label" parent="BottomBar/Back/Hint/Button"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 0.0
+offset_top = -1.0
+offset_right = 28.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("r5")
+theme_override_font_sizes/font_size = 26
+text = "B"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text" type="Label" parent="BottomBar/Back/Hint"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = -1.0
+offset_right = 218.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("r6")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_CHALLENGE_HINT_BACK"
+horizontal_alignment = 0
+vertical_alignment = 1
+uppercase = true
+
+[node name="SectionsHints" type="Control" parent="BottomBar"]
+visible = false
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 24.0
+mouse_filter = 2
+
+[node name="Arrows" type="Control" parent="BottomBar/SectionsHints"]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 5.0
+offset_right = 410.0
+offset_bottom = 19.0
+mouse_filter = 2
+
+[node name="Left" type="Polygon2D" parent="BottomBar/SectionsHints/Arrows"]
+color = Color(0.949, 0.961, 0.973, 1)
+polygon = PackedVector2Array(6, 2, 6, 12, 0, 7)
+
+[node name="Right" type="Polygon2D" parent="BottomBar/SectionsHints/Arrows"]
+color = Color(0.949, 0.961, 0.973, 1)
+polygon = PackedVector2Array(10, 2, 10, 12, 16, 7)
+
+[node name="Text" type="Label" parent="BottomBar/SectionsHints/Arrows"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = -1.0
+offset_right = 222.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("r6")
+theme_override_font_sizes/font_size = 26
+text = "BW2_DEXNAV_HINT_SECTION"
+horizontal_alignment = 0
+vertical_alignment = 1
+uppercase = true
+
+[node name="Enter" type="Control" parent="BottomBar/SectionsHints"]
+layout_mode = 0
+offset_left = 420.0
+offset_top = 5.0
+offset_right = 510.0
+offset_bottom = 19.0
+mouse_filter = 2
+
+[node name="Button" type="Panel" parent="BottomBar/SectionsHints/Enter"]
+layout_mode = 0
+offset_right = 14.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s1")
+
+[node name="Letter" type="Label" parent="BottomBar/SectionsHints/Enter/Button"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 0.0
+offset_top = -1.0
+offset_right = 28.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("r5")
+theme_override_font_sizes/font_size = 26
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text" type="Label" parent="BottomBar/SectionsHints/Enter"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = -1.0
+offset_right = 218.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("r6")
+theme_override_font_sizes/font_size = 26
+text = "BW2_DEXNAV_HINT_ENTER"
+horizontal_alignment = 0
+vertical_alignment = 1
+uppercase = true
+
+[node name="ListHints" type="Control" parent="BottomBar"]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 24.0
+mouse_filter = 2
+
+[node name="Search" type="Control" parent="BottomBar/ListHints"]
+layout_mode = 0
+offset_left = 420.0
+offset_top = 5.0
+offset_right = 510.0
+offset_bottom = 19.0
+mouse_filter = 2
+
+[node name="Button" type="Panel" parent="BottomBar/ListHints/Search"]
+layout_mode = 0
+offset_right = 14.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s1")
+
+[node name="Letter" type="Label" parent="BottomBar/ListHints/Search/Button"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 0.0
+offset_top = -1.0
+offset_right = 28.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("r5")
+theme_override_font_sizes/font_size = 26
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text" type="Label" parent="BottomBar/ListHints/Search"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = -1.0
+offset_right = 218.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("r6")
+theme_override_font_sizes/font_size = 26
+text = "BW2_DEXNAV_SEARCH"
+horizontal_alignment = 0
+vertical_alignment = 1
+uppercase = true

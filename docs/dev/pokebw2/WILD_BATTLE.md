@@ -144,8 +144,11 @@ up and the return to the map.
 
 ## Not done
 
-- Pokédex registration (seen / caught), so the Repeat Ball, critical capture and dark grass use
-  `context.caught_species` / `dex_caught` (empty / 0 by default).
+- Dark grass does not read the Pokédex yet. The Repeat Ball and critical capture do:
+  `engine_context` fills `caught_species` / `dex_caught` from `TBw2Pokedex` (`CHALLENGE.md`), which
+  also gets the foes seen and defeated from the battle's events (`TBw2BattleEvents`). The level cap
+  cuts each member's experience (`exp_limit`), and the Nuzlocke rules act through those events and
+  `context` (`CHALLENGE.md`).
 - Evolution after battle: NoomEngine has it (`addons/nova_rpg/evolution/`, about 600 lines with
   its data and scene, roadmap M3-13); not ported here; the move-learn screen; the EXP bar; the
   stats window; the cries.

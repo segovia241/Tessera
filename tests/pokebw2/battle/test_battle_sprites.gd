@@ -253,8 +253,9 @@ func _test_scene() -> void:
 	check(not far_sprite.visible and far.is_empty(), "fainted Pokémon is gone")
 	scene.presenter.enqueue(_events(["|switch|p2a: Blissey|Blissey, F|100/100"]))
 	await process_frame
-	check(not far_sprite.is_animated() and far_sprite.texture == scene.sprite_provider.placeholder_front, "species without a sheet shows the silhouette")
-	check(far_sprite.self_modulate != Color.WHITE, "tinted per species")
+	check(not far_sprite.is_animated() and far_sprite.texture == scene.sprite_provider.placeholder_front, "species without a sheet shows the placeholder")
+	check(scene.sprite_provider.placeholder_front.resource_path.ends_with("pokemon/unknown/front.png"), "the module's placeholder is B2W2's \"?\" Pokémon")
+	check(far_sprite.self_modulate == Color.WHITE, "the \"?\" Pokémon is not tinted")
 	check(far_sprite.visible and far_sprite.region_rect == Rect2(Vector2.ZERO, far_sprite.texture.get_size()) and far_sprite.modulate.a == 1.0, "a new Pokémon after a faint is fully shown")
 	viewport.queue_free()
 	await process_frame

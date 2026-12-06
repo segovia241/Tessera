@@ -179,7 +179,7 @@
 - [x] **M2-13 Encounter transition** (done: `TBw2EncounterTransition`; the water ripple ported, grass and cave approximated in 2D; the battle music waits for the battle side) `bw2` `MUST` (simple fade) / `NICE` (BW2 effects): flash, wipe by terrain/trainer type, battle BGM starts at the encounter.
   - bw2: `src/ov036/enceff.c`, `enceff_data.c`; ov148–154 (`encounter_effect_*`) · Nova: `tpl/scripts/encounter/encounter_transition.gd`, `docs/ENCOUNTER.md` · deps: M2-11 · area: ui · size: M
   - test: transition length in ticks fixed; no input during transition.
-- [ ] **M2-14 Capture** `bw2` `MUST` (2026-11-29: `TBw2Capture` follows `CheckBallCapture` and the ball, dark grass and critical capture functions in fx32, `docs/dev/pokebw2/WILD_BATTLE.md`; Pokédex registration is missing, so the Repeat Ball, critical capture and dark grass see an empty Pokédex): ball modifiers (incl. dark grass), status bonus, shake checks, critical capture, then nickname, party or box, Pokédex.
+- [ ] **M2-14 Capture** `bw2` `MUST` (2026-11-29: `TBw2Capture` follows `CheckBallCapture` and the ball, dark grass and critical capture functions in fx32, `docs/dev/pokebw2/WILD_BATTLE.md`; Pokédex registration is missing, so the Repeat Ball, critical capture and dark grass see an empty Pokédex; 2026-12-06: `TBw2Pokedex` records it and the Repeat Ball and critical capture read it, dark grass not yet, `docs/dev/pokebw2/CHALLENGE.md`): ball modifiers (incl. dark grass), status bonus, shake checks, critical capture, then nickname, party or box, Pokédex.
   - bw2: `src/ov167/btl_server_flow_sub.c` (`CheckBallCapture`, `GetBallCaptureMod`, `GetDarkGrassCaptureMod`, `CheckCriticalCapture`) · Nova: `addons/nova_rpg/game/capture_calc.gd` (ported from these) · deps: M2-07 · area: core, ui · size: M
   - test: shake count vectors for HP/status/ball/rate/seed combinations; fixed-point (`fx32`) rounding identical.
 - [x] **M2-15 Exp, EVs, level up, learn moves** (done: `TBw2Experience` from `AddExpAndEVs`/`CalcBaseExpGain`, `TBw2LevelUpWindow`, `TBw2MoveLearning`; EV caps are Tessera's 252/510, B2W2 uses 255/510) `bw2` `MUST`: Gen 5 level-scaled exp, Exp. Share, EV gain, level-up learnset, "forget a move?" flow.
@@ -200,7 +200,7 @@
 - [ ] **M2-20 Battles in multiplayer, local mode** `rpg`+`bw2` `MUST` (2026-11-29: not started; the battle runs on the player's own peer but there is no busy state for other peers): while a player battles, their actor is locked and shown busy to others. Wild battles run on the player's own peer (Q8).
   - bw2: none · Nova: none · deps: M2-06 · area: net · size: S
   - test: other peers cannot push or interact with a battling player; leaving mid-battle restores state.
-- [ ] **M2-21 Save v2: party, boxes stub, money, Pokédex seen/caught** `bw2` `MUST` (2026-11-29: party, boxes, bag and money are saved; the Pokédex seen/caught is not): save sections registered by the module.
+- [ ] **M2-21 Save v2: party, boxes stub, money, Pokédex seen/caught** `bw2` `MUST` (2026-11-29: party, boxes, bag and money are saved; the Pokédex seen/caught is not; 2026-12-06: section `pokebw2.pokedex`, `docs/dev/pokebw2/CHALLENGE.md`): save sections registered by the module.
   - bw2: `src/system/save_table.c`, `pokeparty.c`, `pokedex_savedata.c` · Nova: `game_state.gd` · deps: M1-13, M2-05 · area: core · size: S
   - test: migration from v1 fixture.
 

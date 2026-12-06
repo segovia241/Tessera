@@ -1,5 +1,10 @@
 {
 	"nsolarizer": {"n": "N-Solarizer", "d": "A machine to fuse Necrozma, which needs light, and Solgaleo.", "k": "key_items", "f": 28, "i": 1, "r": 1},
 	"nlunarizer": {"n": "N-Lunarizer", "d": "A machine to fuse Necrozma, which needs light, and Lunala.", "k": "key_items", "f": 28, "i": 1, "r": 1},
-	"reinsofunity": {"n": "Reins of Unity", "d": "Reins that people presented to the king. They enhance Calyrex's power over bountiful harvests.", "k": "key_items", "f": 28, "i": 1, "r": 1}
+	"reinsofunity": {"n": "Reins of Unity", "d": "Reins that people presented to the king. They enhance Calyrex's power over bountiful harvests.", "k": "key_items", "f": 28, "i": 1, "r": 1},
+	"expcandyxs": {"n": "Exp. Candy XS", "p": "Exp. Candies XS", "d": "A candy packed with energy. When consumed, it will grant a single Pokémon a tiny amount of Exp. Points.", "k": "medicine", "c": 20, "f": 1, "s": 71, "e": {"exp_candy": 100}},
+	"expcandys": {"n": "Exp. Candy S", "p": "Exp. Candies S", "d": "A candy packed with energy. When consumed, it will grant a single Pokémon a small amount of Exp. Points.", "k": "medicine", "c": 240, "f": 1, "s": 72, "e": {"exp_candy": 800}},
+	"expcandym": {"n": "Exp. Candy M", "p": "Exp. Candies M", "d": "A candy packed with energy. When consumed, it will grant a single Pokémon a moderate amount of Exp. Points.", "k": "medicine", "c": 1000, "f": 1, "s": 73, "e": {"exp_candy": 3000}},
+	"expcandyl": {"n": "Exp. Candy L", "p": "Exp. Candies L", "d": "A candy packed with energy. When consumed, it will grant a single Pokémon a large amount of Exp. Points.", "k": "medicine", "c": 3000, "f": 1, "s": 74, "e": {"exp_candy": 10000}},
+	"expcandyxl": {"n": "Exp. Candy XL", "p": "Exp. Candies XL", "d": "A candy packed with energy. When consumed, it will grant a single Pokémon a huge amount of Exp. Points.", "k": "medicine", "c": 10000, "f": 1, "s": 75, "e": {"exp_candy": 30000}}
 }

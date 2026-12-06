@@ -46,6 +46,9 @@ var rng: TBw2EncounterRandom = null
 var rustles: Array[TBw2WildRustle] = []
 ## Whether it is night for sleeping Pokémon (null: the clock and the season). Tests set it.
 var night_override: Variant = null
+## Whether Pokémon come out on their own: off on a map in Classic mode, where the node is only there
+## for the DexNav's Pokémon (`TBw2DexNavSearch`).
+var spawning: bool = true
 
 
 static func register() -> void:
@@ -119,17 +122,20 @@ static func on_map_entered(target: TesseraMap, _entry: int) -> void:
 
 
 ## The node of `target` (made when its mode shows Pokémon and it can have encounters), or null.
-static func attach(target: TesseraMap) -> TBw2WildOverworld:
+## `for_search`: made in Classic mode too, without Pokémon of its own, for the DexNav's.
+static func attach(target: TesseraMap, for_search: bool = false) -> TBw2WildOverworld:
 	if target == null or target.world == null:
 		return null
 	var existing: TBw2WildOverworld = target.get_node_or_null(NODE_NAME) as TBw2WildOverworld
 	if existing != null:
 		return existing
-	if mode_for(target) == MODE_CLASSIC or not TBw2Encounters.is_active(target):
+	var classic: bool = mode_for(target) == MODE_CLASSIC
+	if (classic and not for_search) or not TBw2Encounters.is_active(target):
 		return null
 	var made: TBw2WildOverworld = TBw2WildOverworld.new()
 	made.name = NODE_NAME
 	made.map = target
+	made.spawning = not classic
 	made.rng = TBw2EncounterRandom.shared()
 	target.add_child(made, false, Node.INTERNAL_MODE_BACK)
 	target.world.bumped.connect(made._on_bumped)
@@ -190,6 +196,8 @@ func tick() -> void:
 	for rustle: TBw2WildRustle in rustles.duplicate():
 		if ticks - rustle.born_tick > TBw2WildRustle.LIFE_TICKS or _distance(rustle.cell, player.actor.cell) > DESPAWN_DISTANCE:
 			_drop_rustle(rustle)
+	if not spawning:
+		return
 	if ticks % SPAWN_TICKS == 0 and _can_spawn(player) and rng.lc(100) < SPAWN_CHANCE:
 		spawn_near(player)
 	if ticks % SPAWN_TICKS == SPAWN_TICKS / 2 and mode_for(map) == MODE_MIXED and rustles.size() < RUSTLE_MAX and _can_spawn(player) and rng.lc(100) < SPAWN_CHANCE:

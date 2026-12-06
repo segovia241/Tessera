@@ -110,7 +110,7 @@ static func is_battle_item(effects: Dictionary) -> bool:
 static func is_supported_medicine(effects: Dictionary) -> bool:
 	if effects.is_empty():
 		return false
-	if effects.get(TBw2ItemEffects.LEVEL_UP, false) == true:
+	if effects.get(TBw2ItemEffects.LEVEL_UP, false) == true or effects.has(TBw2ItemEffects.EXP_CANDY):
 		return true
 	var does_something: bool = false
 	for key: Variant in effects:

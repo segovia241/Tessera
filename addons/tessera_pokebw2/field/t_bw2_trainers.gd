@@ -586,8 +586,11 @@ static func _start(ctx: TScriptContext, trainer: Dictionary, defeat: String, par
 		TMessage.close()
 	var party: Array[TPokemon] = []
 	party.assign(trainer["party"])
+	party = TBw2Randomizer.trainer_team(party, str(trainer.get("key", "")))
 	if not partner.is_empty():
-		party.append_array(partner["party"] as Array)
+		var second: Array[TPokemon] = []
+		second.assign(partner["party"])
+		party.append_array(TBw2Randomizer.trainer_team(second, str(partner.get("key", ""))))
 	var behavior: int = ctx.map.grid.behavior_at(player.actor.cell)
 	var context: Dictionary = TBw2Encounters.make_context(ctx.map, behavior, TBw2EncounterTable.GRASS, false, TBw2Encounters.table_id(ctx.map))
 	context["trainer"] = true

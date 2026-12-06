@@ -7,8 +7,15 @@
 [ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/close1.ogg" id="se_close"]
 [ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/select1.ogg" id="se_select"]
 [ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/decide1.ogg" id="se_decide"]
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/start_menu/t_start_menu_item.gd" id="item"]
 
-[node name="Bw2StartMenuScreen" type="Control" node_paths=PackedStringArray("rows", "back_button", "description_label")]
+[sub_resource type="Resource" id="item_box"]
+script = ExtResource("item")
+id = &"box"
+title_key = "BW2_BOXES_SHORT"
+screen_id = &"box"
+
+[node name="Bw2StartMenuScreen" type="Control" node_paths=PackedStringArray("rows", "back_button", "description_label", "shortcut_buttons", "shortcut_button_keys")]
 custom_minimum_size = Vector2(640, 360)
 layout_mode = 3
 anchors_preset = 15
@@ -26,6 +33,19 @@ rows = NodePath("Stage/Rows")
 entry_scene = ExtResource("2")
 back_button = NodePath("Stage/Info/Back")
 description_label = NodePath("Stage/Info/Description")
+own_entries = Array[ExtResource("item")]([SubResource("item_box")])
+shortcuts = Dictionary[StringName, StringName]({
+&"box_mode": &"box",
+&"page_previous": &"capture_zones"
+})
+shortcut_buttons = Dictionary[StringName, NodePath]({
+&"box": NodePath("Stage/Info/Shortcuts/Boxes"),
+&"capture_zones": NodePath("Stage/Info/Shortcuts/Zones")
+})
+shortcut_button_keys = Dictionary[StringName, NodePath]({
+&"box": NodePath("Stage/Info/Shortcuts/Boxes/Key"),
+&"capture_zones": NodePath("Stage/Info/Shortcuts/Zones/Key")
+})
 
 [node name="Stage" type="Control" parent="."]
 layout_mode = 0
@@ -61,7 +81,7 @@ theme_type_variation = &"BattlePbsBand"
 layout_mode = 0
 offset_left = 16.0
 offset_top = 3.0
-offset_right = 256.0
+offset_right = 200.0
 offset_bottom = 33.0
 theme_type_variation = &"BattleBoxName"
 text = "START_MENU_PROMPT"
@@ -76,3 +96,65 @@ offset_right = 308.0
 offset_bottom = 27.0
 theme_type_variation = &"BattlePbsPill"
 text = "BATTLE_BACK"
+
+[node name="Shortcuts" type="VBoxContainer" parent="Stage/Info"]
+layout_mode = 0
+offset_left = 204.0
+offset_top = 2.0
+offset_right = 260.0
+offset_bottom = 34.0
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="Zones" type="Button" parent="Stage/Info/Shortcuts"]
+custom_minimum_size = Vector2(56, 15)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"BattlePbsPill"
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 13
+text = "BW2_ZONES_SHORT"
+alignment = 0
+
+[node name="Key" type="Label" parent="Stage/Info/Shortcuts/Zones"]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -14.0
+offset_right = -3.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"BattleBoxName"
+text = "L"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Boxes" type="Button" parent="Stage/Info/Shortcuts"]
+custom_minimum_size = Vector2(56, 15)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"BattlePbsPill"
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 13
+text = "BW2_BOXES_SHORT"
+alignment = 0
+
+[node name="Key" type="Label" parent="Stage/Info/Shortcuts/Boxes"]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -14.0
+offset_right = -3.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"BattleBoxName"
+text = "Y"
+horizontal_alignment = 1
+vertical_alignment = 1

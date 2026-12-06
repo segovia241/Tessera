@@ -111,6 +111,21 @@ empty, the picker's first row emptying it; levels) and a summary card (chance co
 filled, level range, the most common species). Without a table, an empty state offers Add first
 encounter, a preset or an import.
 
+Capture zones (the Pokémon module's map tab, `app/modules/pokebw2/zones/t_capture_zones_panel.gd`,
+`TCaptureZonesPanel`; what they are for: `docs/dev/pokebw2/CHALLENGE.md`): the zone of the whole map
+(`capture_zone`; first item "Its place name" = empty), the zone given to new areas, the map's areas
+(`capture_zone_areas`, one row each: its cells, its zone, Remove) and the project's zones
+(`data/capture_zones.json`: id and shown name, Add zone, Remove). While the tab is open the areas are
+drawn over the map, each zone in its own colour with its id, the selected one stronger
+(`TMapView.set_areas`); a left drag over the map draws a new area (`TMapView.area_drawn`, cut to the
+map) and a click on one selects it (`area_clicked`). A module panel gets the map view when it has
+`attach_map_view(view)`; the editor clears the areas (`TMapView.clear_areas`) whenever another tab
+opens. The areas are written as one line of the properties, `capture_zone_areas =
+Array[Dictionary]([{"cells": Rect2i(x, y, w, h), "zone": &"ID"}])`, at once, as the other
+properties; the zones file at once too. Pending, for after the trailer (the owner's order, 2026-12-06): moving
+or resizing an area by dragging its edges (now: remove it and draw it again), undo, and room for
+long zone ids (the project's zone list cuts them).
+
 Data layers (`Collision`, `Behavior`) have their own tab, Collision (porymap's), next to Tiles:
 there they show over the map, see-through (`TMapView.data_alpha`, the tab's Opacity slider, from
 `DATA_ALPHA`), and the palette under the map shows their pages (Collision, Behaviour); back on Tiles

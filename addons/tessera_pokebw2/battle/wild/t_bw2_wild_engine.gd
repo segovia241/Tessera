@@ -18,7 +18,9 @@ extends TShowdownEngine
 ##   start>|<next level>`, `|-bw2level|<ident>|<level>|<hp>/<max>|<level start>|<next level>|
 ##   <experience now>` per level (the stats in the simulator grow; the last three let the experience
 ##   bar fill), `|-bw2learn|<ident>|<move>` for a move
-##   learned in an empty slot and `|-bw2nolearn|<ident>|<move>` when four are known.
+##   learned in an empty slot and `|-bw2nolearn|<ident>|<move>` when four are known. A member's
+##   `exp_limit` (the level cap's, `TBw2LevelCap`) cuts its share; a member at the cap gets no line
+##   and no experience, only the effort values.
 ## - A caught Pokémon or an escape ends the battle (`|win|` of the player, `|tie|`).
 ##
 ## Options (`TBattleSetup.options`, key "wild"): `party` (per member of the player's team, in team
@@ -887,6 +889,12 @@ func _award(foe_index: int) -> PackedStringArray:
 			evs[stat] = int(stored.get(stat, 0))
 		TBw2Experience.add_evs(evs, species_yield, _item_of(mon), bool(record.get("pokerus", false)), MAX_EV, MAX_EV_TOTAL)
 		record["evs"] = evs
+		record["evs_gained"] = true
+		var limit: int = int(record.get("exp_limit", -1))
+		if limit >= 0:
+			gains[i] = clampi(limit - int(record.get("experience", 0)), 0, gains[i])
+			if gains[i] <= 0:
+				continue
 		var boosted: bool = TBw2Experience.is_boosted(members[i])
 		var bounds: Vector2i = _level_bounds(record, int(record.get("level", int(mon.level))))
 		added.append("|%s|%s|%d|%s|%d|%d|%d" % [EVENT_EXP, String(mon.toString()), gains[i], "1" if boosted else "0",

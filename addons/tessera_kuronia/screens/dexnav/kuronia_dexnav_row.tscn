@@ -1,0 +1,5 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/pokedex/kuronia_dex_row.tscn" id="1_row"]
+
+[node name="KuroniaDexNavRow" instance=ExtResource("1_row")]

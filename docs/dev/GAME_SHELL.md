@@ -80,8 +80,11 @@ which returns to the menu when it closes; X or B closes it. It is not opaque, so
 visible. A game's own menu scene can list only some entries in its own order (`entry_ids`), add
 rows only it has (`own_entries`, `TStartMenuItem`: id, title, screen) and choose an entry with a
 game action instead of a row (`shortcuts`, action to entry id, written in `shortcut_label` with the
-action's button; signs the font lacks, such as the − button, are written plainly). Left empty, it
-lists every registered entry. `entry_icons` and `entry_selected_icons` (by entry id) put a scene's
+action's button; signs the font lacks, such as the − button, are written plainly) or with a button
+of the scene (`shortcut_buttons`, entry id to button, for touch; `shortcut_button_keys` writes the
+action's button in a label of it, and an entry with a button is not written in `shortcut_label`). A
+shortcut whose entry is hidden by its `visible_when` does nothing and its hint and button hide. Left empty, it lists every registered
+entry except those with `listed` false (reached only by a shortcut or by naming them in `entry_ids`). `entry_icons` and `entry_selected_icons` (by entry id) put a scene's
 own icons on the rows, the second while the row is selected (`TStartMenuEntryRow.show_icons`); the
 Pokémon module's `TBw2GenderIcons` swaps in a girl's icons by the save's `player_gender`. Black 2's
 field menu icons are imported by `tools/pokebw2/import_field_menu_icons.py` into

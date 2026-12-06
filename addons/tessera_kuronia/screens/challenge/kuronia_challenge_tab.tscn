@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear_bold.ttf" id="bold"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/challenge/t_bw2_challenge_tab.gd" id="script"]
+
+[node name="KuroniaChallengeTab" type="Control" node_paths=PackedStringArray("name_labels", "selected_mark", "normal_mark")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 124.0
+offset_bottom = 20.0
+mouse_filter = 2
+script = ExtResource("script")
+name_labels = [NodePath("Normal/Name"), NodePath("Selected/Name")]
+selected_mark = NodePath("Selected")
+normal_mark = NodePath("Normal")
+
+[node name="Normal" type="Control" parent="."]
+layout_mode = 0
+offset_right = 124.0
+offset_bottom = 20.0
+mouse_filter = 2
+
+[node name="Plate" type="Polygon2D" parent="Normal"]
+color = Color(0.208, 0.251, 0.294, 1)
+polygon = PackedVector2Array(5, 0, 124, 0, 119, 20, 0, 20)
+
+[node name="Name" type="Label" parent="Normal"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 2.0
+offset_right = 230.0
+offset_bottom = 34.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 26
+text = "BW2_FLAGS_SECTION_NUZLOCKE"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Selected" type="Control" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 124.0
+offset_bottom = 20.0
+mouse_filter = 2
+
+[node name="Plate" type="Polygon2D" parent="Selected"]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(5, 0, 124, 0, 119, 20, 0, 20)
+
+[node name="Name" type="Label" parent="Selected"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 2.0
+offset_right = 230.0
+offset_bottom = 34.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 26
+text = "BW2_FLAGS_SECTION_NUZLOCKE"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true

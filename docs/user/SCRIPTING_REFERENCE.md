@@ -183,6 +183,12 @@ In Pokémon projects (the `pokebw2` module); stubs without it.
 | `setseason` | SEASON | Pokémon | Makes it the world's season at once, without a banner; the next arrival through a warp at a seasonal map moves it to the clock's with the season banner |
 | `resetseason` | | Pokémon | The world's season becomes the clock's |
 | `seasonbanner` | | Pokémon | Shows the season banner of the world's season and waits until it ends |
+| `setdexseen`, `setdexcaught` | SPECIES | Pokémon | Marks the species seen, or caught (owned) in the Pokédex |
+| `checkdexseen`, `checkdexcaught` | SPECIES | Pokémon | `VAR_RESULT` 1 when the species is seen, caught |
+| `getdexseen`, `getdexcaught` | [VAR] | Pokémon | How many species are seen, caught, into VAR (`VAR_RESULT`) |
+| `setlevelcap` | LEVEL | Pokémon | Tessera: the party's Pokémon may not grow past LEVEL (battle experience, Exp. Share, Rare Candy, Exp. Candies) |
+| `clearlevelcap` | | Pokémon | Tessera: no level cap |
+| `getlevelcap` | [VAR] | Pokémon | Tessera: the level cap (0 none) into VAR (`VAR_RESULT`) |
 
 Special `ChangePokemonNickname` (Pokémon): the text entry for the nickname of the party Pokémon in
 `VAR_0x8004`; waits.
