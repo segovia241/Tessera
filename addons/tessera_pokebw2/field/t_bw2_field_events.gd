@@ -48,6 +48,8 @@ static func set_wild_battle(_ctx: TScriptContext, a: PackedStringArray) -> Varia
 static func do_wild_battle(ctx: TScriptContext, _a: PackedStringArray) -> Variant:
 	var player: TesseraPlayer = ctx.player()
 	var wild: TPokemon = TPokemon.create(_wild_species, _wild_level)
+	if wild != null:
+		wild = TBw2Randomizer.gift(wild, "static|" + (ctx.map.scene_file_path if ctx.map != null else ""))
 	if wild == null or player == null or ctx.map == null or TParty.current().first_able() < 0:
 		ctx.fail("dowildbattle: no such Pokémon '%s' or no party" % _wild_species)
 		TScript.set_var(TScript.RESULT, 0)

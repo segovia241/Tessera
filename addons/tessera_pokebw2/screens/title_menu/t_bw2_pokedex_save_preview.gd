@@ -2,8 +2,8 @@ class_name TBw2PokedexSavePreview
 extends Control
 ## How many species a save's Pokédex has seen and caught, before it is loaded (`TSavePreviews`), as
 ## the title menu of Black 2 / White 2 shows it beside Continue. It reads the summary
-## `{"seen": int, "caught": int}` of the save section `SECTION_ID`; the Pokédex does not record them
-## yet (docs/dev/POKEBW2_ROADMAP.md, M2-21), so until it does the preview stays hidden.
+## `{"seen": int, "caught": int}` of the save section `SECTION_ID` (`TBw2Pokedex`); a save made
+## before the Pokédex was recorded has none, and the preview stays hidden.
 
 const SECTION_ID: StringName = &"pokebw2.pokedex"
 const SUMMARY_SEEN: String = "seen"

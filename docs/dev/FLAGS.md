@@ -79,6 +79,9 @@ before.
 | `FLAG_CAN_SURF` (`TBw2Flags.CAN_SURF`) | pokebw2 | `BW2_FLAGS_SECTION_FIELD` | on | `TBw2Surf.allowed` (with `required_flag`, still supported) |
 | `FLAG_NO_ENCOUNTERS` (`TBw2Flags.NO_ENCOUNTERS`) | pokebw2 | `BW2_FLAGS_SECTION_FIELD` | off | `TBw2Encounters.is_active`: on, walking never meets wild Pokémon (the debug menu's Wild encounters switch) |
 | `VAR_REPEL_STEP_COUNT` (`TBw2Flags.REPEL_STEPS`, number 0..255) | pokebw2 | `BW2_FLAGS_SECTION_FIELD` | 0 | `TBw2Encounters`: Repel's steps, one less each step (`WILD_ENCOUNTERS.md`) |
+| `VAR_LEVEL_CAP` (`TBw2LevelCap.CAP`, number 0..100), `FLAG_LEVEL_CAPS`, `VAR_LEVEL_CAP_EXP` (choice) | pokebw2 | `BW2_FLAGS_SECTION_LEVEL_CAP` | 0, on, none | `TBw2LevelCap`: the level cap (`pokebw2/CHALLENGE.md`) |
+| `FLAG_NUZLOCKE` and its clauses `FLAG_NUZLOCKE_*`, `VAR_NUZLOCKE_DEAD` | pokebw2 | `BW2_FLAGS_SECTION_NUZLOCKE` | off, clauses on (`FLAG_NUZLOCKE_NO_REVIVE` off), 0 | `TBw2Nuzlocke` (`pokebw2/CHALLENGE.md`) |
+| `FLAG_RANDOMIZER`, `FLAG_RANDOM_*`, `VAR_RANDOMIZER_SEED`, `VAR_RANDOMIZER_MAX_DEX` | pokebw2 | `BW2_FLAGS_SECTION_RANDOMIZER` | off, see the page, 0, 0 (every species) | `TBw2Randomizer` (`pokebw2/CHALLENGE.md`) |
 
 The runtime's definitions are made by `TGameFlags.ensure_builtin()`, which every lookup calls, so
 the running gate works even in code that never ran `TGameBoot` (tests that build maps by hand).

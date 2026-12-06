@@ -15,6 +15,18 @@ const KEY_FOUND_NO_ROOM: StringName = &"BAG_MSG_FOUND_NO_ROOM"
 const KEY_FOUND_MANY_NO_ROOM: StringName = &"BAG_MSG_FOUND_MANY_NO_ROOM"
 
 
+## Changes what `finditem` gives: `func(item_id: StringName, place: String) -> StringName`, `place`
+## being `found_item_place` (a module's randomizer). Unset, the item is the script's.
+static var found_item_filter: Callable = Callable()
+
+
+## Where a `finditem` runs, the same every time: the map's path and the character's name.
+static func found_item_place(ctx: TScriptContext) -> String:
+	var map_path: String = ctx.map.scene_file_path if ctx.map != null else ""
+	var who: String = str(ctx.target.name) if ctx.target != null else ""
+	return "%s:%s" % [map_path, who]
+
+
 static func register_all() -> void:
 	TScript.register("giveitem", give_item)
 	TScript.register("finditem", find_item)
@@ -93,6 +105,8 @@ static func give_item(ctx: TScriptContext, a: PackedStringArray) -> Variant:
 static func find_item(ctx: TScriptContext, a: PackedStringArray) -> Variant:
 	var argument: String = TScriptCommands.arg(a, 0)
 	var id: StringName = item_of(ctx, argument)
+	if id != &"" and found_item_filter.is_valid():
+		id = StringName(found_item_filter.call(id, found_item_place(ctx)))
 	var quantity: int = quantity_of(a)
 	var added: bool = id != &"" and TBag.current().add(id, quantity)
 	TScript.set_var(TScript.RESULT, 1 if added else 0)

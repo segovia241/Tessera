@@ -6,11 +6,16 @@ extends RefCounted
 ## and the stats grow, "X grew to Lv. N!" with the level's fanfare over the held music (and without
 ## the recovery sound the other medicines play, `USE_SOUND`), the window
 ## of what each stat gained and then of the new stats (`TBw2LevelUpWindow`), the moves of that level
-## (`TBw2MoveLearning`) and the evolution it has reached. Effects that need systems that do not
+## (`TBw2MoveLearning`) and the evolution it has reached; an Exp. Candy gives experience and the levels
+## it reaches (`exp_candy`). Neither goes past the level cap (`TBw2LevelCap`). Effects that need systems that do not
 ## exist yet (PP, EVs) are not handled, so the bag says those items cannot be used.
 @warning_ignore_start("integer_division")
 
 const LEVEL_UP: String = "level_up"
+## The experience an Exp. Candy gives (`items_newer.json`: XS 100, S 800, M 3000, L 10000, XL 30000, as
+## La Base de Sky's `EXPCANDY*` handlers).
+const EXP_CANDY: String = "exp_candy"
+const KEY_EXP_GAINED: StringName = &"BW2BAG_MSG_EXP_GAINED"
 const FANFARE: String = "res://addons/tessera_pokebw2/audio/me/lvup.ogg"
 ## The sound of a medicine taking effect: pokeemerald's SE_USE_ITEM (the owner's choice over B2W2's
 ## SEQ_SE_RECOVERY; tools/pokeemerald/render_se_use_item.py). The party list plays its sound for
@@ -120,6 +125,8 @@ static func use_on(chooser: TPartyScreen, index: int, item: TItem) -> bool:
 	var used: bool = false
 	if item.effect_params.get(LEVEL_UP, false) == true:
 		used = await level_up(chooser, pokemon)
+	elif item.effect_params.has(EXP_CANDY):
+		used = await exp_candy(chooser, pokemon, int(item.effect_params[EXP_CANDY]))
 	else:
 		var before: int = pokemon.hp if pokemon != null else 0
 		var text: String = apply(pokemon, item.effect_params)
@@ -142,19 +149,59 @@ static func use_on(chooser: TPartyScreen, index: int, item: TItem) -> bool:
 
 
 ## A Rare Candy on `pokemon`: one level more, with everything a level brings. False (and "It won't
-## have any effect.") for an egg or at the top level.
+## have any effect.") for an egg or at the top level; false with the level cap's message at the cap
+## (`TBw2LevelCap`).
 static func level_up(screen: TGameScreen, pokemon: TPokemon) -> bool:
 	var tree: SceneTree = screen.get_tree()
 	if pokemon == null or pokemon.egg or pokemon.level >= TPokemon.MAX_LEVEL:
 		await TMessage.show(tree, str(TranslationServer.translate(KEY_NO_EFFECT)))
 		return false
+	if TBw2LevelCap.is_capped(pokemon):
+		await TMessage.show(tree, TBw2LevelCap.refusal(pokemon))
+		return false
+	await _grow(screen, pokemon, pokemon.level + 1, -1)
+	return true
+
+
+## An Exp. Candy on `pokemon`: `amount` experience (La Base de Sky's `pbGainExpFromExpCandy`, one
+## candy at a time), "X gained N Exp. Points!", and the levels it reaches as a Rare Candy gives them.
+## The level cap cuts the amount; at the cap the candy is not used and the cap's message shows.
+static func exp_candy(screen: TGameScreen, pokemon: TPokemon, amount: int) -> bool:
+	var tree: SceneTree = screen.get_tree()
+	if pokemon == null or pokemon.egg or pokemon.level >= TPokemon.MAX_LEVEL:
+		await TMessage.show(tree, str(TranslationServer.translate(KEY_NO_EFFECT)))
+		return false
+	var gain: int = mini(TBw2LevelCap.limit_gain(pokemon, amount), pokemon.experience_at(TPokemon.MAX_LEVEL) - pokemon.experience)
+	if gain <= 0:
+		await TMessage.show(tree, TBw2LevelCap.refusal(pokemon))
+		return false
+	var total: int = pokemon.experience + gain
+	await TMessage.show(tree, str(TranslationServer.translate(KEY_EXP_GAINED)).format({"name": pokemon.display_name(), "amount": gain}))
+	var reached: int = TPokemonGrowth.level_for(pokemon.growth_curve(), total)
+	if reached > pokemon.level:
+		await _grow(screen, pokemon, reached, total)
+	else:
+		pokemon.experience = total
+		TParty.current().changed.emit()
+		if screen is TPartyScreen:
+			(screen as TPartyScreen).refresh()
+	return true
+
+
+## `pokemon` grows to `new_level` (`experience`, or the level's start when -1): the level's fanfare
+## and message, the stats window, the moves of every level passed and the evolution it reached.
+static func _grow(screen: TGameScreen, pokemon: TPokemon, new_level: int, experience: int) -> void:
+	var tree: SceneTree = screen.get_tree()
 	var before: Dictionary[String, int] = pokemon.stats()
 	var fainted: bool = pokemon.is_fainted()
-	var learned: Array = TBw2WildSetup.learnset_after(pokemon).get(str(pokemon.level + 1), [])
-	pokemon.set_level(pokemon.level + 1)
-	pokemon.experience = pokemon.experience_at(pokemon.level)
+	var learnset: Dictionary = TBw2WildSetup.learnset_after(pokemon)
+	var learned: Array = []
+	for level: int in range(pokemon.level + 1, new_level + 1):
+		learned.append_array(learnset.get(str(level), []) as Array)
+	pokemon.set_level(new_level)
+	pokemon.experience = experience if experience >= 0 else pokemon.experience_at(pokemon.level)
 	var after: Dictionary[String, int] = pokemon.stats()
-	if fainted:
+	if fainted and not pokemon.dead:
 		pokemon.hp = clampi(after["hp"] - before["hp"], 1, after["hp"])
 		pokemon.status = ""
 	TParty.current().changed.emit()
@@ -167,7 +214,12 @@ static func level_up(screen: TGameScreen, pokemon: TPokemon) -> bool:
 	if fanfare != null and is_instance_valid(fanfare):
 		fanfare.queue_free()
 	TMapMusic.set_paused(false)
-	await TBw2LevelUpWindow.run(TGameScreens.top() if TGameScreens.top() != null else screen, WINDOW_AT, before, after)
+	var holder: Node = TGameScreens.top()
+	if holder == null and is_instance_valid(screen):
+		holder = screen
+	if holder == null:
+		holder = tree.root
+	await TBw2LevelUpWindow.run(holder, WINDOW_AT, before, after)
 	for move: Variant in learned:
 		await TBw2MoveLearning.learn(tree, pokemon, String(move))
 	var target: String = TBw2Evolution.by_level(pokemon)
@@ -176,7 +228,6 @@ static func level_up(screen: TGameScreen, pokemon: TPokemon) -> bool:
 	TParty.current().changed.emit()
 	if screen is TPartyScreen:
 		(screen as TPartyScreen).refresh()
-	return true
 
 
 ## The level's fanfare (SEQ_ME_LVUP) over the held music, as the party list's messages play it.
@@ -201,7 +252,7 @@ static func apply(pokemon: TPokemon, effects: Dictionary) -> String:
 	var pokemon_name: String = pokemon.display_name()
 	var max_hp: int = pokemon.max_hp()
 	if effects.get("revive", false) == true:
-		if not pokemon.is_fainted():
+		if not pokemon.is_fainted() or not TBw2Nuzlocke.can_revive(pokemon):
 			return ""
 		pokemon.hp = clampi(_amount(int(effects.get("hp_restore_amount", AMOUNT_FULL)), max_hp), 1, max_hp)
 		pokemon.status = ""

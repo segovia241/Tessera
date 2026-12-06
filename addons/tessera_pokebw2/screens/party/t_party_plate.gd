@@ -32,6 +32,8 @@ enum State { NORMAL, SELECTED, MARKED, MARKED_SELECTED }
 @export var status_icon: TextureRect
 ## Visible on a shiny Pokémon. B2W2 has no such mark on its plates.
 @export var shiny_mark: CanvasItem
+## Visible on a Pokémon marked dead by the Nuzlocke (`TPokemon.dead`); it stays when it is revived.
+@export var dead_mark: CanvasItem
 @export_group("Look")
 ## Status icons by key (`brn`, `par`, `slp`, `frz`, `psn`, `tox`, `fnt`).
 @export var status_icons: TPartyTextureSet
@@ -193,6 +195,8 @@ func _fill(value: TPokemon) -> void:
 		item_mark.texture = mail_texture if value.item.ends_with("mail") and mail_texture != null else item_texture
 	if shiny_mark != null:
 		shiny_mark.visible = value.shiny and not value.egg
+	if dead_mark != null:
+		dead_mark.visible = value.dead and not value.egg
 	if status_icon != null:
 		var icon: Texture2D = status_icons.find(key) if status_icons != null and not key.is_empty() else null
 		status_icon.texture = icon

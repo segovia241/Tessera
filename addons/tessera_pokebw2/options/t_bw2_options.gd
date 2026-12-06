@@ -27,6 +27,10 @@ static func battle_animations() -> bool:
 	return bool(TSettings.value(BATTLE_SCENE, true))
 
 
-## `STYLE_SHIFT` (the player may switch when a foe faints) or `STYLE_SET`.
+## `STYLE_SHIFT` (the player may switch when a foe faints) or `STYLE_SET`; always `STYLE_SET` under the
+## Nuzlocke's set style clause (`TBw2Nuzlocke.SET_STYLE`). Nothing asks to switch yet when a trainer's
+## Pokémon faints, so the style changes nothing in battle for now.
 static func battle_style() -> int:
+	if TBw2Nuzlocke.clause(TBw2Nuzlocke.SET_STYLE):
+		return STYLE_SET
 	return int(TSettings.value(BATTLE_STYLE, STYLE_SHIFT))

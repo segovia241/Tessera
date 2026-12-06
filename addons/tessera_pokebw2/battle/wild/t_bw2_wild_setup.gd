@@ -125,6 +125,7 @@ static func member_data(pokemon: TPokemon, player_name: String = "") -> Dictiona
 		"traded": traded,
 		"foreign": false,
 		"pokerus": pokemon.has_pokerus(),
+		"exp_limit": TBw2LevelCap.experience_limit(pokemon),
 	}
 
 

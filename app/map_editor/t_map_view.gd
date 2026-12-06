@@ -24,6 +24,10 @@ signal event_selected(event: TMapEvent)
 signal warp_opened(event: TMapEvent)
 ## A connected map shown past an edge was double-clicked.
 signal neighbour_opened(res_path: String)
+## With `area_mode`, a rectangle dragged over the map, in cells.
+signal area_drawn(rect: Rect2i)
+## With `area_mode`, a click on the area `index` of `areas`.
+signal area_clicked(index: int)
 
 enum Tool { PENCIL, BUCKET, EYEDROPPER, SELECT }
 
@@ -110,6 +114,18 @@ var _dragging_event: bool = false
 var _drag_offset: Vector2i = Vector2i.ZERO
 var _drag_before: Array[TMapEvent] = []
 var _drag_moved: bool = false
+
+## Rectangles a module's map tab shows over the map (`set_areas`, the Capture zones tab): each
+## `{"rect": Rect2i (cells), "color": Color, "label": String}`; `area_selected` is drawn stronger.
+var areas: Array[Dictionary] = []
+var area_selected: int = -1
+## A left drag draws a rectangle (`area_drawn`) and a click picks an area (`area_clicked`), instead of
+## the tool; set by the tab that shows the areas and cleared when another tab opens.
+var area_mode: bool = false
+## How see-through an area's fill is.
+const AREA_ALPHA: float = 0.22
+var _area_from: Vector2i = Vector2i.ZERO
+var _area_dragging: bool = false
 
 var _panning: bool = false
 var _space_down: bool = false
@@ -385,7 +401,71 @@ func _draw_top(canvas: CanvasItem, tile: Vector2, _view: Rect2) -> void:
 			canvas.draw_line(Vector2(bounds.position.x, y), Vector2(bounds.end.x, y), line, width)
 			y += tile.y
 	canvas.draw_rect(bounds, get_theme_color(&"border_strong", TTokens.COLORS_TYPE), false, 1.0 / zoom)
+	_draw_areas(canvas, tile)
 	_draw_cursor(canvas, tile, bounds)
+
+
+## Shows `list` over the map (see `areas`), `selected_index` stronger; `drawing` turns `area_mode` on.
+func set_areas(list: Array[Dictionary], selected_index: int = -1, drawing: bool = false) -> void:
+	areas = list
+	area_selected = selected_index
+	area_mode = drawing
+	_area_dragging = false
+	queue_redraw()
+
+
+func clear_areas() -> void:
+	set_areas([] as Array[Dictionary], -1, false)
+
+
+## The last area of `areas` holding `cell`, or -1.
+func area_at(cell: Vector2i) -> int:
+	for index: int in range(areas.size() - 1, -1, -1):
+		var rect: Rect2i = areas[index].get("rect", Rect2i()) as Rect2i
+		if rect.has_point(cell):
+			return index
+	return -1
+
+
+## The rectangle between two cells, both inside.
+static func cells_between(a: Vector2i, b: Vector2i) -> Rect2i:
+	var start: Vector2i = Vector2i(mini(a.x, b.x), mini(a.y, b.y))
+	return Rect2i(start, (a - b).abs() + Vector2i.ONE)
+
+
+func _finish_area(cell: Vector2i) -> void:
+	_area_dragging = false
+	queue_redraw()
+	if cell == _area_from and area_at(cell) >= 0:
+		area_clicked.emit(area_at(cell))
+		return
+	var rect: Rect2i = cells_between(_area_from, cell).intersection(map.bounds()) if map != null else Rect2i()
+	if rect.has_area():
+		area_drawn.emit(rect)
+
+
+func _draw_areas(canvas: CanvasItem, tile: Vector2) -> void:
+	var font: Font = get_theme_default_font()
+	for index: int in areas.size():
+		var area: Dictionary = areas[index]
+		var rect: Rect2i = area.get("rect", Rect2i()) as Rect2i
+		var color: Color = area.get("color", get_theme_color(&"accent", TTokens.COLORS_TYPE)) as Color
+		var box: Rect2 = Rect2(Vector2(rect.position) * tile, Vector2(rect.size) * tile)
+		canvas.draw_rect(box, Color(color, AREA_ALPHA * (2.0 if index == area_selected else 1.0)))
+		canvas.draw_rect(box, color, false, (3.0 if index == area_selected else 1.5) / zoom)
+		var text: String = str(area.get("label", ""))
+		if not text.is_empty() and font != null:
+			canvas.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+			var at: Vector2 = offset + box.position * zoom + Vector2(4, 4 + TTokens.FONT_SMALL)
+			canvas.draw_string_outline(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, TTokens.FONT_SMALL, 4, Color(0, 0, 0, 0.8))
+			canvas.draw_string(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, TTokens.FONT_SMALL, Color.WHITE)
+			canvas.draw_set_transform(offset, 0.0, Vector2(zoom, zoom))
+	if _area_dragging:
+		var accent: Color = get_theme_color(&"accent", TTokens.COLORS_TYPE)
+		var dragged: Rect2i = cells_between(_area_from, _last_cell)
+		var drawn: Rect2 = Rect2(Vector2(dragged.position) * tile, Vector2(dragged.size) * tile)
+		canvas.draw_rect(drawn, Color(accent, AREA_ALPHA))
+		canvas.draw_rect(drawn, accent, false, 2.0 / zoom)
 
 
 ## Shows the map's border (`picture` repeated `margin` tiles past the edge; null for none).
@@ -588,7 +668,9 @@ func _gui_input(event: InputEvent) -> void:
 			offset += motion.relative
 			queue_redraw()
 		_hover(motion.position)
-		if _painting and tool == Tool.PENCIL:
+		if _area_dragging:
+			queue_redraw()
+		elif _painting and tool == Tool.PENCIL:
 			_paint_at(_last_cell)
 		elif _dragging_event and selected != null:
 			var target: Vector2i = _last_cell - _drag_offset
@@ -638,6 +720,9 @@ func _left(button: InputEventMouseButton) -> void:
 			_measuring = false
 			queue_redraw()
 			return
+		if _area_dragging:
+			_finish_area(cell)
+			return
 		if _dragging_event:
 			_dragging_event = false
 			if _drag_moved:
@@ -656,6 +741,11 @@ func _left(button: InputEventMouseButton) -> void:
 	if ruler:
 		_measuring = true
 		_ruler_from = cell
+		queue_redraw()
+		return
+	if area_mode:
+		_area_dragging = true
+		_area_from = cell
 		queue_redraw()
 		return
 	if button.double_click and neighbour_at(cell) != null:

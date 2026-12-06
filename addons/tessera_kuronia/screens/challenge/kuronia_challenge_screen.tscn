@@ -1,0 +1,464 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="font"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear_bold.ttf" id="bold"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/challenge/kuronia_challenge_row.tscn" id="row"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/challenge/t_bw2_challenge_screen.gd" id="script"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/challenge/kuronia_challenge_tab.tscn" id="tab"]
+
+[sub_resource type="StyleBoxFlat" id="button_circle"]
+bg_color = Color(0.949, 0.961, 0.973, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[node name="KuroniaChallengeScreen" type="Control" node_paths=PackedStringArray("tabs", "rows", "heading_label", "info_label", "summary_label")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+script = ExtResource("script")
+tabs = [NodePath("Tabs/Tab1"), NodePath("Tabs/Tab2"), NodePath("Tabs/Tab3")]
+rows = NodePath("Rows")
+row_scene = ExtResource("row")
+heading_label = NodePath("Info/Heading")
+info_label = NodePath("Info/Text")
+summary_label = NodePath("Info/Rules")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.043, 0.063, 0.078, 1)
+
+[node name="Band" type="Polygon2D" parent="."]
+color = Color(0.067, 0.184, 0.275, 0.35)
+polygon = PackedVector2Array(420, 26, 640, 26, 640, 336, 352, 336)
+
+[node name="TopBar" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 26.0
+mouse_filter = 2
+color = Color(0.059, 0.086, 0.106, 1)
+
+[node name="TitleStripe" type="Polygon2D" parent="TopBar"]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(14, 7, 18, 7, 15, 19, 11, 19)
+
+[node name="Title" type="Label" parent="TopBar"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 5.0
+offset_right = 424.0
+offset_bottom = 37.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_CHALLENGE_TITLE"
+horizontal_alignment = 0
+vertical_alignment = 1
+uppercase = true
+theme_override_constants/outline_size = 0
+
+[node name="Subtitle" type="Label" parent="TopBar"]
+layout_mode = 0
+offset_left = 396.0
+offset_top = 5.0
+offset_right = 856.0
+offset_bottom = 37.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.706, 0.741, 0.788, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_CHALLENGE_SUBTITLE"
+horizontal_alignment = 2
+vertical_alignment = 1
+uppercase = true
+
+[node name="Tabs" type="Control" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 32.0
+offset_right = 400.0
+offset_bottom = 52.0
+mouse_filter = 2
+
+[node name="Tab1" parent="Tabs" instance=ExtResource("tab")]
+offset_left = 0.0
+offset_right = 124.0
+
+[node name="Normal" parent="Tabs/Tab1"]
+visible = false
+
+[node name="Selected" parent="Tabs/Tab1"]
+visible = true
+
+[node name="Tab2" parent="Tabs" instance=ExtResource("tab")]
+offset_left = 128.0
+offset_right = 252.0
+
+[node name="Name" parent="Tabs/Tab2/Normal"]
+text = "BW2_FLAGS_SECTION_RANDOMIZER"
+
+[node name="Name" parent="Tabs/Tab2/Selected"]
+text = "BW2_FLAGS_SECTION_RANDOMIZER"
+
+[node name="Tab3" parent="Tabs" instance=ExtResource("tab")]
+offset_left = 256.0
+offset_right = 380.0
+
+[node name="Name" parent="Tabs/Tab3/Normal"]
+text = "BW2_FLAGS_SECTION_LEVEL_CAP"
+
+[node name="Name" parent="Tabs/Tab3/Selected"]
+text = "BW2_FLAGS_SECTION_LEVEL_CAP"
+
+[node name="Rows" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 60.0
+offset_right = 396.0
+offset_bottom = 300.0
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Row1" parent="Rows" instance=ExtResource("row")]
+layout_mode = 2
+
+[node name="Selected" parent="Rows/Row1"]
+visible = true
+
+[node name="Name" parent="Rows/Row1"]
+text = "BW2_FLAG_NUZLOCKE"
+
+[node name="Row2" parent="Rows" instance=ExtResource("row")]
+layout_mode = 2
+
+[node name="Name" parent="Rows/Row2"]
+text = "BW2_NUZLOCKE_FIRST_ENCOUNTER"
+
+[node name="Row3" parent="Rows" instance=ExtResource("row")]
+layout_mode = 2
+
+[node name="Name" parent="Rows/Row3"]
+text = "BW2_NUZLOCKE_DUPES"
+
+[node name="Row4" parent="Rows" instance=ExtResource("row")]
+layout_mode = 2
+
+[node name="Name" parent="Rows/Row4"]
+text = "BW2_NUZLOCKE_DUPES_FAMILY"
+
+[node name="Row5" parent="Rows" instance=ExtResource("row")]
+layout_mode = 2
+
+[node name="Name" parent="Rows/Row5"]
+text = "BW2_NUZLOCKE_SHINY"
+
+[node name="Row6" parent="Rows" instance=ExtResource("row")]
+layout_mode = 2
+
+[node name="Name" parent="Rows/Row6"]
+text = "BW2_NUZLOCKE_NICKNAMES"
+
+[node name="Row7" parent="Rows" instance=ExtResource("row")]
+layout_mode = 2
+
+[node name="Name" parent="Rows/Row7"]
+text = "BW2_NUZLOCKE_SET_STYLE"
+
+[node name="Row8" parent="Rows" instance=ExtResource("row")]
+layout_mode = 2
+
+[node name="Name" parent="Rows/Row8"]
+text = "BW2_NUZLOCKE_PERMADEATH"
+
+[node name="Row9" parent="Rows" instance=ExtResource("row")]
+layout_mode = 2
+
+[node name="Name" parent="Rows/Row9"]
+text = "BW2_NUZLOCKE_NO_REVIVE"
+
+[node name="ValueOn" parent="Rows/Row9"]
+visible = false
+
+[node name="ValueOff" parent="Rows/Row9"]
+visible = true
+
+[node name="Row10" parent="Rows" instance=ExtResource("row")]
+layout_mode = 2
+
+[node name="Name" parent="Rows/Row10"]
+text = "BW2_NUZLOCKE_DEAD"
+
+[node name="Value" parent="Rows/Row10"]
+visible = true
+
+[node name="ValueOn" parent="Rows/Row10"]
+visible = false
+
+[node name="Info" type="Control" parent="."]
+layout_mode = 0
+offset_left = 408.0
+offset_top = 60.0
+offset_right = 628.0
+offset_bottom = 300.0
+mouse_filter = 2
+
+[node name="Plate" type="Polygon2D" parent="Info"]
+color = Color(0.059, 0.086, 0.106, 1)
+polygon = PackedVector2Array(10, 0, 220, 0, 220, 238, 0, 238)
+
+[node name="Stripe" type="Polygon2D" parent="Info"]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(16, 10, 20, 10, 17, 22, 13, 22)
+
+[node name="Heading" type="Label" parent="Info"]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 8.0
+offset_right = 398.0
+offset_bottom = 72.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 26
+text = "BW2_FLAG_NUZLOCKE"
+horizontal_alignment = 0
+vertical_alignment = 0
+autowrap_mode = 3
+uppercase = true
+
+[node name="Text" type="Label" parent="Info"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 42.0
+offset_right = 410.0
+offset_bottom = 150.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.706, 0.741, 0.788, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+text = "BW2_FLAG_NUZLOCKE_INFO"
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 3
+vertical_alignment = 0
+
+[node name="Dash" type="ColorRect" parent="Info"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 96.0
+offset_right = 34.0
+offset_bottom = 100.0
+mouse_filter = 2
+color = Color(0.133, 0.655, 0.992, 1)
+
+[node name="RulesHeading" type="Label" parent="Info"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 108.0
+offset_right = 410.0
+offset_bottom = 140.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_CHALLENGE_SUMMARY"
+horizontal_alignment = 0
+vertical_alignment = 1
+uppercase = true
+
+[node name="Rules" type="Label" parent="Info"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 126.0
+offset_right = 410.0
+offset_bottom = 222.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.706, 0.741, 0.788, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+text = "BW2_CHALLENGE_SUMMARY_SAMPLE"
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 3
+vertical_alignment = 0
+
+[node name="Motto" type="Label" parent="Info"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 214.0
+offset_right = 410.0
+offset_bottom = 246.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.133, 0.655, 0.992, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_CHALLENGE_MOTTO"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="BottomBar" type="ColorRect" parent="."]
+layout_mode = 0
+offset_top = 336.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.059, 0.086, 0.106, 1)
+
+[node name="Hint1" type="Control" parent="BottomBar"]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 5.0
+offset_right = 450.0
+offset_bottom = 19.0
+mouse_filter = 2
+
+[node name="Button" type="Panel" parent="BottomBar/Hint1"]
+layout_mode = 0
+offset_right = 14.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("button_circle")
+
+[node name="Letter" type="Label" parent="BottomBar/Hint1/Button"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 0.0
+offset_top = -1.0
+offset_right = 28.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 26
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text" type="Label" parent="BottomBar/Hint1"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = -1.0
+offset_right = 218.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_CHALLENGE_HINT_CHANGE"
+horizontal_alignment = 0
+vertical_alignment = 1
+uppercase = true
+
+[node name="Hint2" type="Control" parent="BottomBar"]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 5.0
+offset_right = 550.0
+offset_bottom = 19.0
+mouse_filter = 2
+
+[node name="Button" type="Panel" parent="BottomBar/Hint2"]
+layout_mode = 0
+offset_right = 14.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("button_circle")
+
+[node name="Letter" type="Label" parent="BottomBar/Hint2/Button"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 0.0
+offset_top = -1.0
+offset_right = 28.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 26
+text = "B"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text" type="Label" parent="BottomBar/Hint2"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = -1.0
+offset_right = 218.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_CHALLENGE_HINT_BACK"
+horizontal_alignment = 0
+vertical_alignment = 1
+uppercase = true
+
+[node name="Hint3" type="Control" parent="BottomBar"]
+layout_mode = 0
+offset_left = 474.0
+offset_top = 5.0
+offset_right = 624.0
+offset_bottom = 19.0
+mouse_filter = 2
+
+[node name="Button" type="Panel" parent="BottomBar/Hint3"]
+layout_mode = 0
+offset_right = 42.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("button_circle")
+
+[node name="Letter" type="Label" parent="BottomBar/Hint3/Button"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 0.0
+offset_top = -1.0
+offset_right = 84.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 26
+text = "START"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text" type="Label" parent="BottomBar/Hint3"]
+layout_mode = 0
+offset_left = 46.0
+offset_top = -1.0
+offset_right = 238.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_CHALLENGE_HINT_BEGIN"
+horizontal_alignment = 0
+vertical_alignment = 1
+uppercase = true
+

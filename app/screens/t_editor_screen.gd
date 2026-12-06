@@ -1109,10 +1109,13 @@ func _show_tab(index: int) -> void:
 			panel = _properties_panel(TMapPropertiesPanel.ALL_GROUPS)
 		&"connections":
 			panel = _properties_panel(TMapPropertiesPanel.CONNECTIONS_GROUP)
+	map_view.clear_areas()
 	if panel == null and entry.has("module") and app != null:
 		var module: TAppModule = app.modules.get_module(StringName(entry["module"]))
 		if module != null:
 			panel = module.create_map_editor_panel(StringName(entry["id"]), project_path(), map)
+			if panel != null and panel.has_method(&"attach_map_view"):
+				panel.call(&"attach_map_view", map_view)
 	if panel == null:
 		var empty: TEmptyState = TEmptyState.new()
 		empty.icon_name = StringName(entry.get("icon", &"tiles"))

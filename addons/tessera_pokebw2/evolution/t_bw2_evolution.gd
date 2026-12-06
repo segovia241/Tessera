@@ -110,12 +110,15 @@ static func evolve(pokemon: TPokemon, into: String) -> PackedStringArray:
 				slot = key
 	var old_max: int = pokemon.max_hp()
 	var old_name: String = pokemon.species_name()
+	var old_ability: String = pokemon.ability
 	pokemon.species = target.name
 	if pokemon.nickname == old_name:
 		pokemon.nickname = ""
 	var new_ability: BattleAbility = target.abilities.get(slot, target.abilities.get("0")) as BattleAbility
 	if new_ability != null:
 		pokemon.ability = new_ability.name
+	TBw2Randomizer.evolve_ability(pokemon, old_name, old_ability)
+	TBw2Pokedex.shared().register_owned(pokemon)
 	if pokemon.hp > 0:
 		pokemon.hp = clampi(pokemon.hp + pokemon.max_hp() - old_max, 1, pokemon.max_hp())
 	for move: String in TPokemon.level_up_moves(target, pokemon.level):

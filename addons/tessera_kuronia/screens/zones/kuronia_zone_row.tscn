@@ -1,0 +1,235 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="font"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear_bold.ttf" id="bold"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/party/ui/pokemon_picture.tscn" id="picture"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/capture_zones/t_bw2_zone_row.gd" id="script"]
+
+[node name="KuroniaZoneRow" type="Control" node_paths=PackedStringArray("zone_labels", "not_visited_mark", "pending_mark", "caught_mark", "failed_mark", "picture", "species_label")]
+custom_minimum_size = Vector2(616, 28)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 616.0
+offset_bottom = 28.0
+mouse_filter = 2
+script = ExtResource("script")
+zone_labels = [NodePath("NotVisited/Zone"), NodePath("Pending/Zone"), NodePath("Caught/Zone"), NodePath("Failed/Zone")]
+not_visited_mark = NodePath("NotVisited")
+pending_mark = NodePath("Pending")
+caught_mark = NodePath("Caught")
+failed_mark = NodePath("Failed")
+picture = NodePath("Icon")
+species_label = NodePath("Species")
+
+[node name="Plate" type="Polygon2D" parent="."]
+color = Color(0.102, 0.137, 0.165, 1)
+polygon = PackedVector2Array(6, 0, 616, 0, 610, 28, 0, 28)
+
+[node name="NotVisited" type="Control" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 616.0
+offset_bottom = 28.0
+mouse_filter = 2
+
+[node name="Stripe" type="Polygon2D" parent="NotVisited"]
+color = Color(0.208, 0.251, 0.294, 1)
+polygon = PackedVector2Array(6, 0, 10, 0, 4, 28, 0, 28)
+
+[node name="Zone" type="Label" parent="NotVisited"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 6.0
+offset_right = 516.0
+offset_bottom = 38.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.706, 0.741, 0.788, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+text = "PLACE_ROUTE_101"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+
+[node name="StatusPlate" type="Polygon2D" parent="NotVisited"]
+color = Color(0.208, 0.251, 0.294, 1)
+polygon = PackedVector2Array(296, 7, 384, 7, 381, 21, 293, 21)
+
+[node name="Status" type="Label" parent="NotVisited"]
+layout_mode = 0
+offset_left = 294.0
+offset_top = 5.0
+offset_right = 474.0
+offset_bottom = 37.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.706, 0.741, 0.788, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 26
+text = "BW2_ZONES_NOT_VISITED"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Pending" type="Control" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 616.0
+offset_bottom = 28.0
+mouse_filter = 2
+
+[node name="Stripe" type="Polygon2D" parent="Pending"]
+color = Color(0.553, 0.671, 0.769, 1)
+polygon = PackedVector2Array(6, 0, 10, 0, 4, 28, 0, 28)
+
+[node name="Zone" type="Label" parent="Pending"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 6.0
+offset_right = 516.0
+offset_bottom = 38.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+text = "PLACE_ROUTE_101"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+
+[node name="StatusPlate" type="Polygon2D" parent="Pending"]
+color = Color(0.553, 0.671, 0.769, 1)
+polygon = PackedVector2Array(296, 7, 384, 7, 381, 21, 293, 21)
+
+[node name="Status" type="Label" parent="Pending"]
+layout_mode = 0
+offset_left = 294.0
+offset_top = 5.0
+offset_right = 474.0
+offset_bottom = 37.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 26
+text = "BW2_ZONES_PENDING"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Caught" type="Control" parent="."]
+layout_mode = 0
+offset_right = 616.0
+offset_bottom = 28.0
+mouse_filter = 2
+
+[node name="Stripe" type="Polygon2D" parent="Caught"]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(6, 0, 10, 0, 4, 28, 0, 28)
+
+[node name="Zone" type="Label" parent="Caught"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 6.0
+offset_right = 516.0
+offset_bottom = 38.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+text = "PLACE_ROUTE_101"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+
+[node name="StatusPlate" type="Polygon2D" parent="Caught"]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(296, 7, 384, 7, 381, 21, 293, 21)
+
+[node name="Status" type="Label" parent="Caught"]
+layout_mode = 0
+offset_left = 294.0
+offset_top = 5.0
+offset_right = 474.0
+offset_bottom = 37.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 26
+text = "BW2_ZONES_CAUGHT"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Failed" type="Control" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 616.0
+offset_bottom = 28.0
+mouse_filter = 2
+
+[node name="Stripe" type="Polygon2D" parent="Failed"]
+color = Color(1, 0.188, 0.282, 1)
+polygon = PackedVector2Array(6, 0, 10, 0, 4, 28, 0, 28)
+
+[node name="Zone" type="Label" parent="Failed"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 6.0
+offset_right = 516.0
+offset_bottom = 38.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+text = "PLACE_ROUTE_101"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+
+[node name="StatusPlate" type="Polygon2D" parent="Failed"]
+color = Color(1, 0.188, 0.282, 1)
+polygon = PackedVector2Array(296, 7, 384, 7, 381, 21, 293, 21)
+
+[node name="Status" type="Label" parent="Failed"]
+layout_mode = 0
+offset_left = 294.0
+offset_top = 5.0
+offset_right = 474.0
+offset_bottom = 37.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 26
+text = "BW2_ZONES_FAILED"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Icon" parent="." instance=ExtResource("picture")]
+offset_left = 404.0
+offset_top = -6.0
+offset_right = 436.0
+offset_bottom = 26.0
+
+[node name="Species" type="Label" parent="."]
+layout_mode = 0
+offset_left = 440.0
+offset_top = 6.0
+offset_right = 760.0
+offset_bottom = 38.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+text = "Poochyena"
+horizontal_alignment = 0
+vertical_alignment = 1
+auto_translate_mode = 2

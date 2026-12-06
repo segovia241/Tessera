@@ -4,6 +4,8 @@ extends TAppModule
 
 const TEMPLATE_ID: StringName = &"pokebw2"
 const SPECIES_TAB: StringName = &"species_graphics"
+## The map's capture zones for the challenge rules, painted over the map (`TCaptureZonesPanel`).
+const ZONES_TAB: StringName = &"capture_zones"
 ## The Marts tab: the game's marts and what each sells as the story goes (`TMartsPanel`).
 const MARTS_TAB: StringName = &"marts"
 ## The Trainers module of the editor's rail and its tab: the project's trainers (`TTrainersPanel`).
@@ -58,6 +60,7 @@ func applies_to(project_path: String) -> bool:
 
 func editor_tabs() -> Array[Dictionary]:
 	return [{"id": SPECIES_TAB, "title": "APP_WILD_TAB", "icon": &"pencil", "wide": true},
+		{"id": ZONES_TAB, "title": "APP_ZONES_TAB", "icon": &"pokeball"},
 		{"id": MARTS_TAB, "title": "APP_MARTS_TAB", "icon": &"layers", "area": &"data"},
 		{"id": CREATURES_TAB, "title": "APP_CREATURES_TAB", "icon": &"pokeball", "area": CREATURES_AREA},
 		{"id": TRAINERS_TAB, "title": "APP_TRAINERS_TAB", "icon": &"trainer", "area": TRAINERS_AREA},
@@ -139,6 +142,7 @@ func map_property_fields() -> Array[Dictionary]:
 		{"key": "battle_environment", "label": "APP_MAP_BATTLE_PLACE", "type": &"enum", "default": "0", "group": group, "script": script,
 			"options": ["APP_MAP_BATTLE_AUTO", "APP_MAP_BATTLE_GROUND", "APP_MAP_BATTLE_CAVE", "APP_MAP_BATTLE_INDOOR"]},
 		{"key": "battle_background", "label": "APP_MAP_BATTLE_BACKGROUND", "type": &"name", "default": "", "group": group, "script": script},
+		{"key": "capture_zone", "label": "APP_MAP_CAPTURE_ZONE", "type": &"name", "default": "", "group": group, "script": script},
 		{"key": "dive_map", "label": "APP_MAP_DIVE", "type": &"map", "default": "", "group": group, "script": script},
 		{"key": "emerge_map", "label": "APP_MAP_EMERGE", "type": &"map", "default": "", "group": group, "script": script},
 		{"key": "respawn_x", "label": "APP_MAP_RESPAWN_X", "type": &"int", "default": "-1", "min": -1, "max": 255, "group": group, "script": script},
@@ -151,6 +155,12 @@ func map_property_fields() -> Array[Dictionary]:
 ## The Wild Pokémon tab of the Maps module (wide: the map is hidden): the open map's wild Pokémon
 ## (`TEncountersPanel`).
 func create_map_editor_panel(tab_id: StringName, project_path: String, map: TEditorMap) -> Control:
+	if tab_id == ZONES_TAB:
+		if map == null:
+			return null
+		var zones: TCaptureZonesPanel = TCaptureZonesPanel.new(project_path, map)
+		zones.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		return zones
 	if tab_id != SPECIES_TAB:
 		return create_editor_panel(tab_id, project_path)
 	var panel: TEncountersPanel = TEncountersPanel.new(project_path, map)

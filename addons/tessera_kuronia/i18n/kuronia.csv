@@ -7,3 +7,12 @@ KURONIA_MENU_TOWN_MAP,Town Map,Mapa
 KURONIA_MENU_SHORTCUT,[{button}] {entry},[{button}] {entry}
 KURONIA_MENU_DEXNAV,DexNav,DexNav
 KURONIA_MENU_TRAINER_CARD,Trainer Card,Ficha
+KURONIA_CHALLENGE_TITLE,New Game / Challenge,Nueva partida / Desafío
+KURONIA_CHALLENGE_SUBTITLE,Choose your rules,Elige tus reglas
+KURONIA_CHALLENGE_SUMMARY,Your run,Tu partida
+KURONIA_CHALLENGE_MOTTO,Every catch counts.,Cada captura cuenta.
+KURONIA_CHALLENGE_HINT_CHANGE,Change,Cambiar
+KURONIA_CHALLENGE_HINT_BACK,Back,Volver
+KURONIA_CHALLENGE_HINT_BEGIN,Begin,Empezar
+KURONIA_CHALLENGE_ON,On,Sí
+KURONIA_CHALLENGE_OFF,Off,No

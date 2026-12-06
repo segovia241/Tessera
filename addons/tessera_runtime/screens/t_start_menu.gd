@@ -3,7 +3,9 @@ extends RefCounted
 ## The entries of the in-game menu (the one `menu` opens on the map). Static registry: each system
 ## adds its entry from its `tessera_boot.gd`, and the menu screen (id `start_menu`) lists them by
 ## `order`. An entry opens a screen (`screen_id`) or calls `action`; `visible_when`, when set, hides
-## it while it returns false.
+## it while it returns false. An entry with `listed` false is never a row of a menu that lists every
+## entry: a menu scene reaches it only through `TStartMenuScreen.shortcuts` or `shortcut_buttons`, or
+## by naming it in `entry_ids`.
 
 
 class Entry:
@@ -15,6 +17,7 @@ class Entry:
 	var icon: String = ""
 	var action: Callable = Callable()
 	var visible_when: Callable = Callable()
+	var listed: bool = true
 
 	func is_visible() -> bool:
 		return not visible_when.is_valid() or bool(visible_when.call())

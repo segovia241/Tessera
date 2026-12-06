@@ -1,0 +1,938 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/pokedex/t_bw2_pokedex_screen.gd" id="r1"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/pokedex/kuronia_dex_row.tscn" id="r2"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/battle/kuronia_type_icons.tres" id="r3"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/pokedex/kuronia_dex_background.tscn" id="r4"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear_bold.ttf" id="r5"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="r6"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/challenge/kuronia_challenge_tab.tscn" id="r7"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokedex/ruler.png" id="r8"]
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/party/ui/pokemon_picture.tscn" id="r9"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokedex/tab.png" id="r10"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/icons/grass.png" id="r11"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/pokemon/unknown/front.png" id="r12"]
+
+[sub_resource type="StyleBoxFlat" id="s1"]
+bg_color = Color(0.949, 0.961, 0.973, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxEmpty" id="s2"]
+
+[sub_resource type="StyleBoxEmpty" id="s3"]
+
+[sub_resource type="StyleBoxEmpty" id="s4"]
+
+[sub_resource type="StyleBoxEmpty" id="s5"]
+
+[node name="KuroniaPokedexScreen" type="Control" node_paths=PackedStringArray("rows", "count_label", "more_above", "more_below", "empty_label", "back_button", "picture", "number_label", "name_label", "category_label", "height_label", "weight_label", "text_label", "unknown_part", "seen_part", "caught_part", "seen_only_part", "footprint", "footprint_part", "known_part", "entry_part", "tabs", "tab_buttons", "type_icons", "type_labels")]
+custom_minimum_size = Vector2(640, 360)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+script = ExtResource("r1")
+rows = NodePath("Rows")
+count_label = NodePath("TopBar/Right")
+more_above = NodePath("MoreAbove")
+more_below = NodePath("MoreBelow")
+empty_label = NodePath("Empty")
+back_button = NodePath("BottomBar/Back")
+picture = NodePath("Entry/Picture")
+number_label = NodePath("Entry/Hex/Number")
+name_label = NodePath("Entry/Window/Name")
+category_label = NodePath("Entry/Window/Caught/Category")
+height_label = NodePath("Entry/Window/Caught/Height")
+weight_label = NodePath("Entry/Window/Caught/Weight")
+text_label = NodePath("Entry/Text/Caught/Text")
+unknown_part = NodePath("Entry/Unknown")
+seen_part = NodePath("Entry/Window/Seen")
+caught_part = NodePath("Entry/Window/Caught")
+seen_only_part = NodePath("Entry/Text/SeenOnly")
+footprint = NodePath("Entry/Footprint/Print")
+footprint_part = NodePath("Entry/Footprint")
+known_part = NodePath("Entry/Text")
+entry_part = NodePath("Entry")
+tabs = [NodePath("Tabs/All"), NodePath("Tabs/Seen"), NodePath("Tabs/Caught")]
+tab_buttons = [NodePath("Tabs/All/Touch"), NodePath("Tabs/Seen/Touch"), NodePath("Tabs/Caught/Touch")]
+type_icons = [NodePath("Entry/Window/Seen/Type1Icon"), NodePath("Entry/Window/Seen/Type2Icon")]
+type_labels = [NodePath("Entry/Window/Seen/Type1Name"), NodePath("Entry/Window/Seen/Type2Name")]
+row_scene = ExtResource("r2")
+type_textures = ExtResource("r3")
+number_format = "%03d"
+visible_rows = 6
+unknown_entry_offset = Vector2(0, 34)
+
+[node name="Background" parent="." instance=ExtResource("r4")]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+
+[node name="TopBar" type="Control" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 34.0
+mouse_filter = 2
+
+[node name="Plate" type="Polygon2D" parent="TopBar"]
+color = Color(0.043, 0.063, 0.078, 1)
+polygon = PackedVector2Array(0, 0, 640, 0, 640, 22, 470, 22, 462, 30, 0, 30)
+
+[node name="Line" type="Polygon2D" parent="TopBar"]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(0, 30, 462, 30, 470, 22, 640, 22, 640, 24, 471, 24, 463, 32, 0, 32)
+
+[node name="TitleStripe" type="Polygon2D" parent="TopBar"]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(14, 9, 18, 9, 15, 21, 11, 21)
+
+[node name="Title" type="Label" parent="TopBar"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 7.0
+offset_right = 424.0
+offset_bottom = 39.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("r5")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_MENU_POKEDEX"
+horizontal_alignment = 0
+vertical_alignment = 1
+uppercase = true
+
+[node name="Right" type="Label" parent="TopBar"]
+layout_mode = 0
+offset_left = 330.0
+offset_top = 3.0
+offset_right = 922.0
+offset_bottom = 35.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.706, 0.741, 0.788, 1)
+theme_override_fonts/font = ExtResource("r6")
+theme_override_font_sizes/font_size = 26
+text = "BW2_DEX_COUNT_SAMPLE"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Tabs" type="Control" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 26.0
+mouse_filter = 2
+
+[node name="All" parent="Tabs" instance=ExtResource("r7")]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 38.0
+offset_right = 132.0
+offset_bottom = 58.0
+
+[node name="Name" parent="Tabs/All/Normal"]
+text = "BW2_DEX_FILTER_ALL"
+
+[node name="Name" parent="Tabs/All/Selected"]
+text = "BW2_DEX_FILTER_ALL"
+
+[node name="Normal" parent="Tabs/All"]
+visible = false
+
+[node name="Selected" parent="Tabs/All"]
+visible = true
+
+[node name="Touch" type="Button" parent="Tabs/All"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 124.0
+offset_bottom = 20.0
+focus_mode = 0
+flat = true
+theme_override_styles/normal = SubResource("s2")
+theme_override_styles/hover = SubResource("s2")
+theme_override_styles/pressed = SubResource("s2")
+theme_override_styles/hover_pressed = SubResource("s2")
+theme_override_styles/focus = SubResource("s2")
+theme_override_styles/disabled = SubResource("s2")
+
+[node name="Seen" parent="Tabs" instance=ExtResource("r7")]
+layout_mode = 0
+offset_left = 136.0
+offset_top = 38.0
+offset_right = 260.0
+offset_bottom = 58.0
+
+[node name="Name" parent="Tabs/Seen/Normal"]
+text = "BW2_DEX_FILTER_SEEN"
+
+[node name="Name" parent="Tabs/Seen/Selected"]
+text = "BW2_DEX_FILTER_SEEN"
+
+[node name="Touch" type="Button" parent="Tabs/Seen"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 124.0
+offset_bottom = 20.0
+focus_mode = 0
+flat = true
+theme_override_styles/normal = SubResource("s3")
+theme_override_styles/hover = SubResource("s3")
+theme_override_styles/pressed = SubResource("s3")
+theme_override_styles/hover_pressed = SubResource("s3")
+theme_override_styles/focus = SubResource("s3")
+theme_override_styles/disabled = SubResource("s3")
+
+[node name="Caught" parent="Tabs" instance=ExtResource("r7")]
+layout_mode = 0
+offset_left = 264.0
+offset_top = 38.0
+offset_right = 388.0
+offset_bottom = 58.0
+
+[node name="Name" parent="Tabs/Caught/Normal"]
+text = "BW2_DEX_FILTER_CAUGHT"
+
+[node name="Name" parent="Tabs/Caught/Selected"]
+text = "BW2_DEX_FILTER_CAUGHT"
+
+[node name="Touch" type="Button" parent="Tabs/Caught"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 124.0
+offset_bottom = 20.0
+focus_mode = 0
+flat = true
+theme_override_styles/normal = SubResource("s4")
+theme_override_styles/hover = SubResource("s4")
+theme_override_styles/pressed = SubResource("s4")
+theme_override_styles/hover_pressed = SubResource("s4")
+theme_override_styles/focus = SubResource("s4")
+theme_override_styles/disabled = SubResource("s4")
+
+[node name="Rows" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 64.0
+offset_right = 206.0
+offset_bottom = 332.0
+mouse_filter = 2
+theme_override_constants/separation = -4
+
+[node name="Row1" parent="Rows" instance=ExtResource("r2")]
+layout_mode = 2
+
+[node name="Number" parent="Rows/Row1/Known"]
+text = "495"
+
+[node name="Name" parent="Rows/Row1/Known"]
+text = "Snivy"
+
+[node name="Normal" parent="Rows/Row1"]
+visible = false
+
+[node name="Selected" parent="Rows/Row1"]
+visible = true
+
+[node name="Row2" parent="Rows" instance=ExtResource("r2")]
+layout_mode = 2
+
+[node name="Number" parent="Rows/Row2/Unknown"]
+text = "496"
+
+[node name="Known" parent="Rows/Row2"]
+visible = false
+
+[node name="Unknown" parent="Rows/Row2"]
+visible = true
+
+[node name="Icon" parent="Rows/Row2"]
+visible = false
+
+[node name="Row3" parent="Rows" instance=ExtResource("r2")]
+layout_mode = 2
+
+[node name="Number" parent="Rows/Row3/Unknown"]
+text = "497"
+
+[node name="Known" parent="Rows/Row3"]
+visible = false
+
+[node name="Unknown" parent="Rows/Row3"]
+visible = true
+
+[node name="Icon" parent="Rows/Row3"]
+visible = false
+
+[node name="Row4" parent="Rows" instance=ExtResource("r2")]
+layout_mode = 2
+
+[node name="Number" parent="Rows/Row4/Known"]
+text = "498"
+
+[node name="Name" parent="Rows/Row4/Known"]
+text = "Tepig"
+
+[node name="Row5" parent="Rows" instance=ExtResource("r2")]
+layout_mode = 2
+
+[node name="Number" parent="Rows/Row5/Unknown"]
+text = "499"
+
+[node name="Known" parent="Rows/Row5"]
+visible = false
+
+[node name="Unknown" parent="Rows/Row5"]
+visible = true
+
+[node name="Icon" parent="Rows/Row5"]
+visible = false
+
+[node name="Row6" parent="Rows" instance=ExtResource("r2")]
+layout_mode = 2
+
+[node name="Number" parent="Rows/Row6/Known"]
+text = "501"
+
+[node name="Name" parent="Rows/Row6/Known"]
+text = "Oshawott"
+
+[node name="Icon" parent="Rows/Row6"]
+modulate = Color(0.11, 0.14, 0.18, 1)
+
+[node name="Ball" parent="Rows/Row6/Known"]
+visible = false
+
+[node name="MoreAbove" type="Polygon2D" parent="."]
+visible = false
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(100, 63, 106, 59, 112, 63)
+
+[node name="MoreBelow" type="Polygon2D" parent="."]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(100, 331, 106, 335, 112, 331)
+
+[node name="Empty" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 16.0
+offset_top = 160.0
+offset_right = 376.0
+offset_bottom = 192.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.173, 0.263, 0.345, 1)
+theme_override_fonts/font = ExtResource("r6")
+theme_override_font_sizes/font_size = 26
+text = "BW2_DEX_EMPTY"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Entry" type="Control" parent="."]
+layout_mode = 0
+offset_top = 50.0
+offset_right = 640.0
+offset_bottom = 410.0
+mouse_filter = 2
+
+[node name="BandEdge" type="Polygon2D" parent="Entry"]
+color = Color(0.208, 0.251, 0.294, 1)
+polygon = PackedVector2Array(235, 74, 244, 65, 621, 65, 621, 171, 235, 171)
+
+[node name="Band" type="Polygon2D" parent="Entry"]
+color = Color(0.784, 0.82, 0.859, 1)
+polygon = PackedVector2Array(236, 74, 244, 66, 620, 66, 620, 170, 236, 170)
+
+[node name="RulerTop" type="TextureRect" parent="Entry"]
+texture_repeat = 2
+layout_mode = 0
+offset_left = 244.0
+offset_top = 70.0
+offset_right = 612.0
+offset_bottom = 74.0
+mouse_filter = 2
+texture = ExtResource("r8")
+stretch_mode = 1
+
+[node name="RulerBottom" type="TextureRect" parent="Entry"]
+texture_repeat = 2
+layout_mode = 0
+offset_left = 236.0
+offset_top = 162.0
+offset_right = 612.0
+offset_bottom = 166.0
+mouse_filter = 2
+texture = ExtResource("r8")
+stretch_mode = 1
+
+[node name="SpritePlate" type="Polygon2D" parent="Entry"]
+color = Color(0.871, 0.902, 0.933, 1)
+polygon = PackedVector2Array(252, 78, 344, 78, 344, 158, 252, 158)
+
+[node name="Picture" parent="Entry" instance=ExtResource("r9")]
+layout_mode = 0
+offset_left = 258.0
+offset_top = 70.0
+offset_right = 354.0
+offset_bottom = 166.0
+custom_minimum_size = Vector2(96, 96)
+kind = 1
+
+[node name="Hex" type="Polygon2D" parent="Entry"]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(354, 74, 382, 74, 388, 84, 382, 94, 354, 94, 348, 84)
+
+[node name="Number" type="Label" parent="Entry/Hex"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 348.0
+offset_top = 76.0
+offset_right = 428.0
+offset_bottom = 108.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("r5")
+theme_override_font_sizes/font_size = 26
+text = "495"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Footprint" type="Control" parent="Entry"]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Box" type="ColorRect" parent="Entry/Footprint"]
+layout_mode = 0
+offset_left = 356.0
+offset_top = 122.0
+offset_right = 394.0
+offset_bottom = 160.0
+mouse_filter = 2
+color = Color(0.208, 0.251, 0.294, 1)
+
+[node name="BoxFill" type="ColorRect" parent="Entry/Footprint"]
+layout_mode = 0
+offset_left = 357.0
+offset_top = 123.0
+offset_right = 393.0
+offset_bottom = 159.0
+mouse_filter = 2
+color = Color(0.706, 0.741, 0.788, 1)
+
+[node name="Print" type="TextureRect" parent="Entry/Footprint"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 359.0
+offset_top = 125.0
+offset_right = 375.0
+offset_bottom = 141.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+
+[node name="Tab" type="TextureRect" parent="Entry"]
+layout_mode = 0
+offset_left = 396.0
+offset_top = 54.0
+offset_right = 445.0
+offset_bottom = 61.0
+mouse_filter = 2
+texture = ExtResource("r10")
+
+[node name="Window" type="Control" parent="Entry"]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Frame" type="ColorRect" parent="Entry/Window"]
+layout_mode = 0
+offset_left = 396.0
+offset_top = 61.0
+offset_right = 614.0
+offset_bottom = 165.0
+mouse_filter = 2
+color = Color(0.208, 0.251, 0.294, 1)
+
+[node name="FrameFill" type="ColorRect" parent="Entry/Window"]
+layout_mode = 0
+offset_left = 397.0
+offset_top = 62.0
+offset_right = 613.0
+offset_bottom = 164.0
+mouse_filter = 2
+color = Color(0.949, 0.961, 0.973, 1)
+
+[node name="Name" type="Label" parent="Entry/Window"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 406.0
+offset_top = 65.0
+offset_right = 798.0
+offset_bottom = 97.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("r5")
+theme_override_font_sizes/font_size = 26
+text = "Snivy"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Seen" type="Control" parent="Entry/Window"]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Type1Icon" type="TextureRect" parent="Entry/Window/Seen"]
+layout_mode = 0
+offset_left = 406.0
+offset_top = 100.0
+offset_right = 422.0
+offset_bottom = 116.0
+mouse_filter = 2
+texture = ExtResource("r11")
+
+[node name="Type1Name" type="Label" parent="Entry/Window/Seen"]
+layout_mode = 0
+offset_left = 426.0
+offset_top = 100.0
+offset_right = 566.0
+offset_bottom = 132.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("r6")
+theme_override_font_sizes/font_size = 26
+text = "BATTLE_TYPE_GRASS"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Type2Icon" type="TextureRect" parent="Entry/Window/Seen"]
+visible = false
+layout_mode = 0
+offset_left = 502.0
+offset_top = 100.0
+offset_right = 518.0
+offset_bottom = 116.0
+mouse_filter = 2
+
+[node name="Type2Name" type="Label" parent="Entry/Window/Seen"]
+visible = false
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 522.0
+offset_top = 100.0
+offset_right = 674.0
+offset_bottom = 132.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("r6")
+theme_override_font_sizes/font_size = 26
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Caught" type="Control" parent="Entry/Window"]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Category" type="Label" parent="Entry/Window/Caught"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 406.0
+offset_top = 82.0
+offset_right = 798.0
+offset_bottom = 114.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.173, 0.263, 0.345, 1)
+theme_override_fonts/font = ExtResource("r6")
+theme_override_font_sizes/font_size = 26
+text = "Pokémon Serp. Hierba"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="HeightCaption" type="Label" parent="Entry/Window/Caught"]
+layout_mode = 0
+offset_left = 406.0
+offset_top = 124.0
+offset_right = 566.0
+offset_bottom = 156.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.173, 0.263, 0.345, 1)
+theme_override_fonts/font = ExtResource("r5")
+theme_override_font_sizes/font_size = 26
+text = "BW2_DEX_HEIGHT"
+horizontal_alignment = 0
+vertical_alignment = 1
+uppercase = true
+
+[node name="Height" type="Label" parent="Entry/Window/Caught"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 496.0
+offset_top = 124.0
+offset_right = 696.0
+offset_bottom = 156.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("r6")
+theme_override_font_sizes/font_size = 26
+text = "0,6 m"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="WeightCaption" type="Label" parent="Entry/Window/Caught"]
+layout_mode = 0
+offset_left = 406.0
+offset_top = 142.0
+offset_right = 566.0
+offset_bottom = 174.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.173, 0.263, 0.345, 1)
+theme_override_fonts/font = ExtResource("r5")
+theme_override_font_sizes/font_size = 26
+text = "BW2_DEX_WEIGHT"
+horizontal_alignment = 0
+vertical_alignment = 1
+uppercase = true
+
+[node name="Weight" type="Label" parent="Entry/Window/Caught"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 496.0
+offset_top = 142.0
+offset_right = 696.0
+offset_bottom = 174.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("r6")
+theme_override_font_sizes/font_size = 26
+text = "8,1 kg"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Text" type="Control" parent="Entry"]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Tab" type="TextureRect" parent="Entry/Text"]
+layout_mode = 0
+offset_left = 236.0
+offset_top = 178.0
+offset_right = 285.0
+offset_bottom = 185.0
+mouse_filter = 2
+texture = ExtResource("r10")
+
+[node name="Plate" type="Polygon2D" parent="Entry/Text"]
+color = Color(0.043, 0.063, 0.078, 1)
+polygon = PackedVector2Array(236, 185, 620, 185, 620, 238, 244, 238, 236, 230)
+
+[node name="Line" type="Polygon2D" parent="Entry/Text"]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(236, 185, 620, 185, 620, 186, 236, 186)
+
+[node name="Caught" type="Control" parent="Entry/Text"]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Text" type="Label" parent="Entry/Text/Caught"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 248.0
+offset_top = 194.0
+offset_right = 968.0
+offset_bottom = 282.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("r6")
+theme_override_font_sizes/font_size = 26
+text = "Sintetiza la luz del sol que recoge con su cola. Esta se le queda abatida cuando le faltan las energías."
+horizontal_alignment = 0
+vertical_alignment = 0
+autowrap_mode = 3
+
+[node name="SeenOnly" type="Control" parent="Entry/Text"]
+visible = false
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Note" type="Label" parent="Entry/Text/SeenOnly"]
+layout_mode = 0
+offset_left = 248.0
+offset_top = 194.0
+offset_right = 968.0
+offset_bottom = 274.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.706, 0.741, 0.788, 1)
+theme_override_fonts/font = ExtResource("r6")
+theme_override_font_sizes/font_size = 26
+text = "BW2_DEX_NOT_CAUGHT"
+horizontal_alignment = 0
+vertical_alignment = 0
+autowrap_mode = 3
+
+[node name="Unknown" type="Control" parent="Entry"]
+visible = false
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Picture" type="TextureRect" parent="Entry/Unknown"]
+layout_mode = 0
+offset_left = 258.0
+offset_top = 70.0
+offset_right = 354.0
+offset_bottom = 166.0
+mouse_filter = 2
+texture = ExtResource("r12")
+
+[node name="Note" type="Label" parent="Entry/Unknown"]
+layout_mode = 0
+offset_left = 406.0
+offset_top = 84.0
+offset_right = 798.0
+offset_bottom = 164.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.173, 0.263, 0.345, 1)
+theme_override_fonts/font = ExtResource("r6")
+theme_override_font_sizes/font_size = 26
+text = "BW2_DEX_UNKNOWN"
+horizontal_alignment = 0
+vertical_alignment = 0
+autowrap_mode = 3
+
+[node name="BottomBar" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 336.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.043, 0.063, 0.078, 1)
+
+[node name="BottomLine" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 335.0
+offset_right = 640.0
+offset_bottom = 336.0
+mouse_filter = 2
+color = Color(0.133, 0.655, 0.992, 1)
+
+[node name="Details" type="Control" parent="BottomBar"]
+layout_mode = 0
+offset_left = 230.0
+offset_top = 5.0
+offset_right = 320.0
+offset_bottom = 19.0
+mouse_filter = 2
+
+[node name="Button" type="Panel" parent="BottomBar/Details"]
+layout_mode = 0
+offset_right = 14.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s1")
+
+[node name="Letter" type="Label" parent="BottomBar/Details/Button"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 0.0
+offset_top = -1.0
+offset_right = 28.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("r5")
+theme_override_font_sizes/font_size = 26
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text" type="Label" parent="BottomBar/Details"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = -1.0
+offset_right = 218.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("r6")
+theme_override_font_sizes/font_size = 26
+text = "BW2_DEX_HINT_DETAILS"
+horizontal_alignment = 0
+vertical_alignment = 1
+uppercase = true
+
+[node name="Cry" type="Control" parent="BottomBar"]
+layout_mode = 0
+offset_left = 334.0
+offset_top = 5.0
+offset_right = 424.0
+offset_bottom = 19.0
+mouse_filter = 2
+
+[node name="Button" type="Panel" parent="BottomBar/Cry"]
+layout_mode = 0
+offset_right = 14.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s1")
+
+[node name="Letter" type="Label" parent="BottomBar/Cry/Button"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 0.0
+offset_top = -1.0
+offset_right = 28.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("r5")
+theme_override_font_sizes/font_size = 26
+text = "X"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text" type="Label" parent="BottomBar/Cry"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = -1.0
+offset_right = 218.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("r6")
+theme_override_font_sizes/font_size = 26
+text = "BW2_DEX_HINT_CRY"
+horizontal_alignment = 0
+vertical_alignment = 1
+uppercase = true
+
+[node name="Back" type="Button" parent="BottomBar"]
+layout_mode = 0
+offset_left = 530.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 24.0
+focus_mode = 0
+flat = true
+theme_override_styles/normal = SubResource("s5")
+theme_override_styles/hover = SubResource("s5")
+theme_override_styles/pressed = SubResource("s5")
+theme_override_styles/hover_pressed = SubResource("s5")
+theme_override_styles/focus = SubResource("s5")
+theme_override_styles/disabled = SubResource("s5")
+
+[node name="Hint" type="Control" parent="BottomBar/Back"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 5.0
+offset_right = 90.0
+offset_bottom = 19.0
+mouse_filter = 2
+
+[node name="Button" type="Panel" parent="BottomBar/Back/Hint"]
+layout_mode = 0
+offset_right = 14.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s1")
+
+[node name="Letter" type="Label" parent="BottomBar/Back/Hint/Button"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 0.0
+offset_top = -1.0
+offset_right = 28.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("r5")
+theme_override_font_sizes/font_size = 26
+text = "B"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text" type="Label" parent="BottomBar/Back/Hint"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = -1.0
+offset_right = 218.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("r6")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_CHALLENGE_HINT_BACK"
+horizontal_alignment = 0
+vertical_alignment = 1
+uppercase = true
+
+[node name="Filter" type="Control" parent="BottomBar"]
+layout_mode = 0
+offset_left = 420.0
+offset_top = 5.0
+offset_right = 530.0
+offset_bottom = 19.0
+mouse_filter = 2
+
+[node name="Left" type="Polygon2D" parent="BottomBar/Filter"]
+color = Color(0.949, 0.961, 0.973, 1)
+polygon = PackedVector2Array(6, 2, 6, 12, 0, 7)
+
+[node name="Right" type="Polygon2D" parent="BottomBar/Filter"]
+color = Color(0.949, 0.961, 0.973, 1)
+polygon = PackedVector2Array(10, 2, 10, 12, 16, 7)
+
+[node name="Text" type="Label" parent="BottomBar/Filter"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = -1.0
+offset_right = 222.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("r6")
+theme_override_font_sizes/font_size = 26
+text = "BW2_DEX_HINT_FILTER"
+horizontal_alignment = 0
+vertical_alignment = 1
+uppercase = true

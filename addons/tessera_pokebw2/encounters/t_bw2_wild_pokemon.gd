@@ -457,16 +457,18 @@ static func wild_pid(setup: Setup, ratio: int, param: Param, rng: TBw2EncounterR
 
 
 ## `FieldEncount_CreateWildPkm`: the Pokémon of `param`. `shiny_charm`: the bag has the Shiny Charm
-## (two more PID rolls). Null when the dex has no such species.
+## (two more PID rolls). Null when the dex has no such species. Under the randomizer the slot's species
+## is first replaced by the area's one (`TBw2Randomizer.wild_here`), and its ability randomized.
 static func make(setup: Setup, param: Param, rng: TBw2EncounterRandom, shiny_charm: bool = false) -> TPokemon:
-	var ratio: int = gender_ratio(param.species)
+	var species_name: String = TBw2Randomizer.wild_here(param.species)
+	var ratio: int = gender_ratio(species_name)
 	var rolls: int = 1 + (SHINY_CHARM_ROLLS if shiny_charm else 0)
 	var pid: int = 0
 	for i: int in rolls:
 		pid = wild_pid(setup, ratio, param, rng)
 		if is_shiny(setup.trainer_id, pid):
 			break
-	var pokemon: TPokemon = TPokemon.create(param.species, param.level, rng.mt)
+	var pokemon: TPokemon = TPokemon.create(species_name, param.level, rng.mt)
 	if pokemon == null:
 		return null
 	pokemon.personality = pid
@@ -483,11 +485,12 @@ static func make(setup: Setup, param: Param, rng: TBw2EncounterRandom, shiny_cha
 	if not param.item.is_empty():
 		pokemon.item = param.item
 	else:
-		pokemon.item = held_item(param.species, setup.compound_eyes, setup.kind == TBw2EncounterTable.DARK_GRASS, rng)
+		pokemon.item = held_item(species_name, setup.compound_eyes, setup.kind == TBw2EncounterTable.DARK_GRASS, rng)
 	pokemon.ot_name = TSave.state().player_name
 	pokemon.ot_id = setup.trainer_id & LOW_16
 	if setup.synchronize:
 		pokemon.nature = setup.lead_nature
+	TBw2Randomizer.apply_ability(pokemon)
 	pokemon.hp = pokemon.max_hp()
 	return pokemon
 

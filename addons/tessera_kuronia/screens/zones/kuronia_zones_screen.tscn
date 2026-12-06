@@ -1,0 +1,320 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="font"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear_bold.ttf" id="bold"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/zones/kuronia_zone_row.tscn" id="row"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/capture_zones/t_bw2_zones_screen.gd" id="script"]
+
+[sub_resource type="StyleBoxEmpty" id="touch_empty"]
+
+[sub_resource type="StyleBoxFlat" id="button_circle"]
+bg_color = Color(0.949, 0.961, 0.973, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[node name="KuroniaZonesScreen" type="Control" node_paths=PackedStringArray("rows", "count_label", "more_above", "more_below", "back_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+script = ExtResource("script")
+rows = NodePath("Rows")
+row_scene = ExtResource("row")
+count_label = NodePath("TopBar/Count")
+more_above = NodePath("MoreAbove")
+more_below = NodePath("MoreBelow")
+back_button = NodePath("BottomBar/Back")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.043, 0.063, 0.078, 1)
+
+[node name="Band" type="Polygon2D" parent="."]
+color = Color(0.067, 0.184, 0.275, 0.35)
+polygon = PackedVector2Array(420, 26, 640, 26, 640, 336, 352, 336)
+
+[node name="TopBar" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 26.0
+mouse_filter = 2
+color = Color(0.059, 0.086, 0.106, 1)
+
+[node name="TitleStripe" type="Polygon2D" parent="TopBar"]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(14, 7, 18, 7, 15, 19, 11, 19)
+
+[node name="Title" type="Label" parent="TopBar"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 5.0
+offset_right = 424.0
+offset_bottom = 37.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 26
+text = "BW2_ZONES_TITLE"
+horizontal_alignment = 0
+vertical_alignment = 1
+uppercase = true
+
+[node name="Count" type="Label" parent="TopBar"]
+layout_mode = 0
+offset_left = 396.0
+offset_top = 5.0
+offset_right = 856.0
+offset_bottom = 37.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.706, 0.741, 0.788, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+text = "BW2_ZONES_COUNT_SAMPLE"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+
+[node name="Header" type="Control" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 32.0
+offset_right = 628.0
+offset_bottom = 48.0
+mouse_filter = 2
+
+[node name="Zone" type="Label" parent="Header"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 0.0
+offset_right = 416.0
+offset_bottom = 32.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.553, 0.671, 0.769, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 26
+text = "BW2_ZONES_HEADER_ZONE"
+horizontal_alignment = 0
+vertical_alignment = 1
+uppercase = true
+
+[node name="Status" type="Label" parent="Header"]
+layout_mode = 0
+offset_left = 294.0
+offset_top = 0.0
+offset_right = 474.0
+offset_bottom = 32.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.553, 0.671, 0.769, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 26
+text = "BW2_ZONES_HEADER_STATUS"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Pokemon" type="Label" parent="Header"]
+layout_mode = 0
+offset_left = 404.0
+offset_top = 0.0
+offset_right = 724.0
+offset_bottom = 32.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.553, 0.671, 0.769, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 26
+text = "BW2_ZONES_HEADER_POKEMON"
+horizontal_alignment = 0
+vertical_alignment = 1
+uppercase = true
+
+[node name="Rows" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 50.0
+offset_right = 628.0
+offset_bottom = 330.0
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Row1" parent="Rows" instance=ExtResource("row")]
+layout_mode = 2
+
+[node name="Zone" parent="Rows/Row1/Caught"]
+text = "PLACE_ROUTE_101"
+
+[node name="Species" parent="Rows/Row1"]
+text = "Poochyena"
+
+[node name="Row2" parent="Rows" instance=ExtResource("row")]
+layout_mode = 2
+
+[node name="Caught" parent="Rows/Row2"]
+visible = false
+
+[node name="Failed" parent="Rows/Row2"]
+visible = true
+
+[node name="Zone" parent="Rows/Row2/Failed"]
+text = "PLACE_ROUTE_102"
+
+[node name="Species" parent="Rows/Row2"]
+text = "Wurmple"
+
+[node name="Row3" parent="Rows" instance=ExtResource("row")]
+layout_mode = 2
+
+[node name="Zone" parent="Rows/Row3/Caught"]
+text = "PLACE_ROUTE_104"
+
+[node name="Species" parent="Rows/Row3"]
+text = "Taillow"
+
+[node name="Row4" parent="Rows" instance=ExtResource("row")]
+layout_mode = 2
+
+[node name="Caught" parent="Rows/Row4"]
+visible = false
+
+[node name="Pending" parent="Rows/Row4"]
+visible = true
+
+[node name="Zone" parent="Rows/Row4/Pending"]
+text = "PLACE_PETALBURG_WOODS"
+
+[node name="Species" parent="Rows/Row4"]
+text = ""
+
+[node name="Row5" parent="Rows" instance=ExtResource("row")]
+layout_mode = 2
+
+[node name="Caught" parent="Rows/Row5"]
+visible = false
+
+[node name="NotVisited" parent="Rows/Row5"]
+visible = true
+
+[node name="Zone" parent="Rows/Row5/NotVisited"]
+text = "PLACE_PETALBURG_CITY"
+
+[node name="Species" parent="Rows/Row5"]
+text = ""
+
+[node name="Row6" parent="Rows" instance=ExtResource("row")]
+layout_mode = 2
+
+[node name="Caught" parent="Rows/Row6"]
+visible = false
+
+[node name="Failed" parent="Rows/Row6"]
+visible = true
+
+[node name="Zone" parent="Rows/Row6/Failed"]
+text = "PLACE_OLDALE_TOWN"
+
+[node name="Species" parent="Rows/Row6"]
+text = "Shroomish"
+
+[node name="Row7" parent="Rows" instance=ExtResource("row")]
+layout_mode = 2
+
+[node name="Caught" parent="Rows/Row7"]
+visible = false
+
+[node name="NotVisited" parent="Rows/Row7"]
+visible = true
+
+[node name="Zone" parent="Rows/Row7/NotVisited"]
+text = "PLACE_LITTLEROOT_TOWN"
+
+[node name="Species" parent="Rows/Row7"]
+text = ""
+
+[node name="MoreAbove" type="Polygon2D" parent="."]
+visible = false
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(314, 41, 320, 35, 326, 41)
+
+[node name="MoreBelow" type="Polygon2D" parent="."]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(314, 326, 320, 332, 326, 326)
+
+[node name="BottomBar" type="ColorRect" parent="."]
+layout_mode = 0
+offset_top = 336.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.059, 0.086, 0.106, 1)
+
+[node name="Hint1" type="Control" parent="BottomBar"]
+layout_mode = 0
+offset_left = 520.0
+offset_top = 5.0
+offset_right = 670.0
+offset_bottom = 19.0
+mouse_filter = 2
+
+[node name="Button" type="Panel" parent="BottomBar/Hint1"]
+layout_mode = 0
+offset_right = 14.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("button_circle")
+
+[node name="Letter" type="Label" parent="BottomBar/Hint1/Button"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_top = -1.0
+offset_right = 28.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 26
+text = "B"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text" type="Label" parent="BottomBar/Hint1"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = -1.0
+offset_right = 218.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_CHALLENGE_HINT_BACK"
+horizontal_alignment = 0
+vertical_alignment = 1
+uppercase = true
+
+[node name="Back" type="Button" parent="BottomBar"]
+layout_mode = 0
+offset_left = 512.0
+offset_right = 640.0
+offset_bottom = 24.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("touch_empty")
+theme_override_styles/hover = SubResource("touch_empty")
+theme_override_styles/pressed = SubResource("touch_empty")
+theme_override_styles/hover_pressed = SubResource("touch_empty")
+theme_override_styles/focus = SubResource("touch_empty")
+theme_override_styles/disabled = SubResource("touch_empty")
+flat = true

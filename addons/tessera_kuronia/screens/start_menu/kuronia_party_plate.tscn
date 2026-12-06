@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://cxf7ereuxoav8" path="res://addons/tessera_kuronia/art/start_menu/party_plate_marked_selected.png" id="plate_marked_selected"]
 [ext_resource type="Texture2D" uid="uid://b1xke51hk3cna" path="res://addons/tessera_kuronia/art/start_menu/party_plate_selected.png" id="plate_selected"]
 [ext_resource type="Texture2D" uid="uid://clao0iwmls4mu" path="res://addons/tessera_kuronia/art/start_menu/shiny_mark.png" id="shiny_mark"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/start_menu/dead_mark.png" id="dead_mark"]
 [ext_resource type="Script" uid="uid://b7krpvpb81rbo" path="res://addons/tessera_pokebw2/screens/party/t_party_plate_skin.gd" id="skin_script"]
 [ext_resource type="FontFile" uid="uid://l0q4vj28bxna" path="res://addons/tessera_pokebw2/fonts/power_green_small.ttf" id="small_font"]
 [ext_resource type="FontFile" uid="uid://bfvv583q0no6t" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="space_font"]
@@ -31,7 +32,7 @@ fainted_selected = ExtResource("plate_fainted_selected")
 marked = ExtResource("plate_marked")
 marked_selected = ExtResource("plate_marked_selected")
 
-[node name="KuroniaPartyPlate" type="Control" unique_id=1538013006 node_paths=PackedStringArray("background", "content", "picture", "name_label", "gender_label", "level_label", "hp_label", "hp_bar", "hp_fill_top", "hp_fill_bottom", "item_mark", "status_icon", "shiny_mark")]
+[node name="KuroniaPartyPlate" type="Control" unique_id=1538013006 node_paths=PackedStringArray("background", "content", "picture", "name_label", "gender_label", "level_label", "hp_label", "hp_bar", "hp_fill_top", "hp_fill_bottom", "item_mark", "status_icon", "shiny_mark", "dead_mark")]
 custom_minimum_size = Vector2(180, 48)
 layout_mode = 3
 anchors_preset = 0
@@ -52,6 +53,7 @@ hp_fill_bottom = NodePath("Content/HpBar/Track/FillBottom")
 item_mark = NodePath("Content/Item")
 status_icon = NodePath("Content/Status")
 shiny_mark = NodePath("Content/Shiny")
+dead_mark = NodePath("Content/Dead")
 status_icons = ExtResource("status")
 item_texture = ExtResource("item")
 mail_texture = ExtResource("mail")
@@ -109,6 +111,17 @@ offset_right = 44.0
 offset_bottom = 34.0
 mouse_filter = 2
 texture = ExtResource("shiny_mark")
+
+[node name="Dead" type="TextureRect" parent="Content"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 44.0
+offset_top = 26.0
+offset_right = 52.0
+offset_bottom = 34.0
+mouse_filter = 2
+texture = ExtResource("dead_mark")
 
 [node name="Name" type="Label" parent="Content" unique_id=1648165113]
 layout_mode = 0

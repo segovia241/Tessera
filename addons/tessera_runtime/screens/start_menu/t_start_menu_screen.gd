@@ -8,8 +8,9 @@ extends TCursorScreen
 ## `description_label` says what the selected entry does: the translation of
 ## `START_MENU_DESC_<ID>` (the entry's id in capitals), or `START_MENU_PROMPT`.
 ## A game's own menu scene may list only some entries (`entry_ids`), add its own (`own_entries`) and
-## open entries with a button instead of a row (`shortcuts`); left empty, every registered entry is
-## listed.
+## open entries with a button instead of a row (`shortcuts`, `shortcut_buttons`); left empty, every
+## registered entry with `listed` is listed. A shortcut whose entry is hidden by its `visible_when`
+## does nothing, is left out of `shortcut_label` and hides its button.
 
 const DESCRIPTION_PREFIX: String = "START_MENU_DESC_"
 const PROMPT_KEY: StringName = &"START_MENU_PROMPT"
@@ -35,6 +36,13 @@ const PLAIN_SIGNS: Dictionary[String, String] = {"−": "-"}
 @export var shortcut_label: Label
 ## The translation key of one shortcut, with `{button}` and `{entry}`.
 @export var shortcut_key: String = "START_MENU_SHORTCUT"
+## Buttons of the scene that open an entry by touch or click, outside the rows: entry id to button.
+## Each is shown only while its entry exists and is visible. An entry with a button is not written
+## in `shortcut_label`: its button shows the key instead (`shortcut_button_keys`).
+@export var shortcut_buttons: Dictionary[StringName, BaseButton] = {}
+## Labels (inside the buttons, usually) that show the button of the game action of `shortcuts` that
+## opens the entry: entry id to label. Hidden when no action opens it.
+@export var shortcut_button_keys: Dictionary[StringName, Label] = {}
 
 var entry_rows: Array[TStartMenuEntryRow] = []
 
@@ -52,6 +60,7 @@ func _opened() -> void:
 	if description_label != null:
 		description_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	show_shortcuts()
+	show_shortcut_buttons()
 	rebuild()
 
 
@@ -60,6 +69,7 @@ func _resumed(child: TGameScreen, child_result: Variant) -> void:
 		close()
 		return
 	var keep: int = selected
+	show_shortcut_buttons()
 	rebuild()
 	if not items.is_empty():
 		select(clampi(keep, 0, items.size() - 1))
@@ -89,9 +99,12 @@ func rebuild() -> void:
 ## The entries the menu lists: `entry_ids` in order (registered or `own_entries`), or every
 ## registered entry.
 func listed_entries() -> Array[TStartMenu.Entry]:
-	if entry_ids.is_empty():
-		return TStartMenu.entries()
 	var list: Array[TStartMenu.Entry] = []
+	if entry_ids.is_empty():
+		for entry: TStartMenu.Entry in TStartMenu.entries():
+			if entry.listed:
+				list.append(entry)
+		return list
 	for id: StringName in entry_ids:
 		var found: TStartMenu.Entry = find_entry(id)
 		if found != null and found.is_visible():
@@ -119,12 +132,45 @@ func show_shortcuts() -> void:
 	for action_name: StringName in shortcuts:
 		var found: TStartMenu.Entry = find_entry(shortcuts[action_name])
 		var keys: PackedInt32Array = TGameInput.buttons(action_name)
-		if found == null or keys.is_empty():
+		if found == null or keys.is_empty() or not found.is_visible() or shortcut_buttons.get(found.id) != null:
 			continue
 		parts.append(tr(shortcut_key).format({"button": plain_label(TPad.label(keys[0]), shortcut_label), "entry": tr(found.title_key)}))
 	shortcut_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	shortcut_label.text = "   ".join(parts)
 	shortcut_label.visible = not parts.is_empty()
+
+
+## Shows each of `shortcut_buttons` while its entry is there and visible, and connects it.
+func show_shortcut_buttons() -> void:
+	for id: StringName in shortcut_buttons:
+		var button: BaseButton = shortcut_buttons[id]
+		if button == null:
+			continue
+		var found: TStartMenu.Entry = find_entry(id)
+		button.visible = found != null and found.is_visible()
+		if not button.pressed.is_connected(_on_shortcut_button):
+			button.pressed.connect(_on_shortcut_button.bind(id))
+	for id: StringName in shortcut_button_keys:
+		var key_label: Label = shortcut_button_keys[id]
+		if key_label == null:
+			continue
+		var key_text: String = ""
+		for action_name: StringName in shortcuts:
+			var keys: PackedInt32Array = TGameInput.buttons(action_name)
+			if shortcuts[action_name] == id and not keys.is_empty():
+				key_text = plain_label(TPad.label(keys[0]), key_label)
+				break
+		key_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		key_label.text = key_text
+		key_label.visible = not key_text.is_empty()
+
+
+func _on_shortcut_button(id: StringName) -> void:
+	if is_closing or not is_top() or _choosing:
+		return
+	var found: TStartMenu.Entry = find_entry(id)
+	if found != null and found.is_visible():
+		choose(found)
 
 
 ## `text` with the signs `label`'s font lacks written as `PLAIN_SIGNS` says (the − button as "-").
@@ -211,7 +257,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			if not TGameInput.is_event_pressed(action_name, event):
 				continue
 			var found: TStartMenu.Entry = find_entry(shortcuts[action_name])
-			if found != null:
+			if found != null and found.is_visible():
 				accept_event()
 				choose(found)
 				return

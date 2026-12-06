@@ -30,6 +30,9 @@ alone by deleting it.
 | `title` | `screens/title_night/kuronia_night_title_screen.tscn` | The night title (below); the template's. |
 | `title_menu` | `screens/title_night/kuronia_night_title_menu.tscn` | Its menu with the save's previews (below). |
 | `start_menu` | `screens/start_menu/kuronia_start_menu.tscn` | The pause menu (below). |
+| `challenge` | `screens/challenge/kuronia_challenge_screen.tscn` | The New Game rules (Nuzlocke, randomizer, level cap), script `TBw2ChallengeScreen`, row `kuronia_challenge_row.tscn` (one value label per kind: on, off, other), tab `kuronia_challenge_tab.tscn` (a look for the current tab and one for the rest). The template's `tessera/game/start` is `challenge`; Start goes on to `bw2_intro`. Approved and wired. |
+| `capture_zones` | `screens/zones/kuronia_zones_screen.tscn` | The capture zones and their state (not visited, pending, caught with the Pokémon, failed), script `TBw2ZonesScreen`, row `kuronia_zone_row.tscn` (`TBw2ZoneRow`, one group of nodes per state). Opened from the pause menu, not a row: L and the bottom left button `ShortcutButtons/ZonesButton` (icon `art/start_menu/capture_zones_button.png`), only while the Nuzlocke is on. |
+| `pokedex` | `screens/pokedex/kuronia_pokedex_screen.tscn` | The National Pokédex (script `TBw2PokedexScreen`, row `kuronia_dex_row.tscn`, the owner's Sword / Shield icons): filters All, Seen, Caught, the entry of the selected species; X plays the cry, A asks for the details (`details_requested`, nothing yet). Opened from the pause menu's POKÉDEX row. Approved and wired; see docs/dev/pokebw2/POKEDEX.md. |
 | (first title, unused) | `screens/title/kuronia_title_screen.tscn` | The forest clearing with the data key, made from the owner's pictures in `art/title/` (the owner's reference was `Kuronia Resources/Amber Data Key in Woodland.png`). Layout: the "Pokémon" and KURONIA titles at the top (`LogoGroup`, drawn at 0.56), the data key lying on the ground, Press Start at the bottom. Entrance `title_enter` (2.6 s): from black, then the titles, then Press Start; `title` loops Press Start between full and 82 %; a press fades to white and opens `title_menu`. |
 
 ### Night title (v2, the template's title)
@@ -185,8 +188,12 @@ Save, Options; a girl's Pokédex and Bag by `TBw2GenderIcons`; the pale one whil
 DexNav's and Town Map's drawn with PixelMath in their style, cut on the left as theirs
 (`art/start_menu/dexnav.png`, `town_map.png` and their `_selected`; the documents are
 `Kuronia Resources/pause-menu/dexnav.pxm.json` and `town_map.pxm.json`). Pokémon, PC Storage (the
-`box` screen) and Link are not rows: they open with the `page_next` action (R), `box_mode` (Y) and
-`multiplayer_menu` (−), written at the bottom right. On the right the party in 2x3 (`TPartyPanel`, `kuronia_party_plate.tscn` on
+`box` screen), Link and the capture zones are not rows: they open with the `page_next` action (R),
+`box_mode` (Y), `multiplayer_menu` (−) and `page_previous` (L). The last three are touch buttons too,
+at the bottom left (`ShortcutButtons`: `ZonesButton`, `BoxButton`, `LinkButton`, icon and name with
+the key at their right, icons `art/start_menu/*_button.png` drawn with PixelMath); "[R] Pokémon" is
+the only hint written at the bottom right (the party is touched on the panel). A button whose entry
+is hidden by its `visible_when` hides: Link without a network, the zones without the Nuzlocke. On the right the party in 2x3 (`TPartyPanel`, `kuronia_party_plate.tscn` on
 `TPartyPlate`: icon, name and gender, level always shown, status under the name, HP bar with the
 numbers beside it), filled again whenever a screen above closes. The art is drawn with PixelMath at
 1:1, at most 15 colours each (documents in `Kuronia Resources/pause-menu/`):
@@ -284,6 +291,19 @@ General features added to Tessera while making Kuronia (they stay after removing
   `shortcuts`, `entry_icons`, `entry_selected_icons`; `TBw2GenderIcons`, `TBw2GenderTint`;
   `tools/pokebw2/import_field_menu_icons.py`; `TPartyPanel`; `TPartyPlate.level_with_status` and `hp_fill_width` 0; `TTitleMenuScreen.preview_scenes`; the play button checks the import (`TProjectRunner`). Tests:
   `tests/ui/test_start_menu.gd`, `tests/pokebw2/party/test_party_screens.gd`.
+- Pokédex record, level cap, Nuzlocke and randomizer (2026-12-06, for Kuronia's trailer):
+  `TBw2Pokedex` (save section `pokebw2.pokedex`, which `TBw2PokedexSavePreview` now shows),
+  `TBw2LevelCap` (`setlevelcap`, `clearlevelcap`, `getlevelcap`; Exp. Candies XS..XL), `TBw2Nuzlocke`,
+  `TBw2ChallengeSection`, `TBw2Randomizer`, the battle's `TBw2BattleEvents`, `TPokemon.dead` and
+  `TItemScript.found_item_filter`. Docs: `docs/dev/pokebw2/CHALLENGE.md`; test:
+  `tests/pokebw2/test_challenge.gd`. Then the capture zones (`TBw2CaptureZones`,
+  `TBw2MapProperties.capture_zone` and `capture_zone_areas`, the editor's
+  "Capture zone" field and Capture zones tab (`TCaptureZonesPanel`, areas drawn on `TMapView`), `data/capture_zones.json`), the mark of the dead (`TPartyPlate.dead_mark`,
+  `TSummaryHeader.dead_icon`, `art/start_menu/dead_mark.png`), the question after a wipe
+  (`TBw2WildBattle.keep_rules_answer`), the rules screen's script `TBw2ChallengeScreen` /
+  `TBw2ChallengeRow` and La Base de Sky's Exp. Candy icons (`tools/pokebw2/import_sky_item_icons.py`).
+  The runtime has no step between New Game and the opening, so the rules screen is the project's
+  `tessera/game/start` (set by Kuronia's template) and opens the opening itself.
 
 ## Removing Kuronia
 

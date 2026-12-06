@@ -162,6 +162,9 @@ var link_client: TBattleNetClient = null
 ## `nickname_answer` is set, and the texts only go to the presenter's `messages`.
 var interactive: bool = true
 var nickname_answer: String = ""
+## Without a player (`interactive` off): the answer to "Keep the Nuzlocke rules?" after a wipe.
+var keep_rules_answer: bool = true
+var _wipe_kept: bool = false
 
 var _tree: SceneTree = null
 var _map_ticked: bool = true
@@ -171,6 +174,9 @@ var _victory_played: bool = false
 var _fanfare_player: AudioStreamPlayer = null
 ## The trainer's battle lines already said (`trainer_line_due`).
 var _lines_said: Dictionary[String, bool] = {}
+## The species of each foe sent out, by side and name ("p2Patrat"), for `foe_defeated`.
+var _foe_species: Dictionary[String, String] = {}
+var _fainted_reported: Dictionary[TPokemon, bool] = {}
 
 
 ## Runs the simulator's warm-up battle once per run. A loading task (`TGameLoading`): it runs
@@ -307,6 +313,8 @@ func run() -> void:
 		return
 	if context.has("seed"):
 		built.setup.battle_seed = String(context["seed"])
+	if not is_trainer() and link_client == null:
+		TBw2BattleEvents.events().wild_started.emit(self)
 	if map != null and is_instance_valid(map):
 		_map_ticked = map.auto_tick
 		map.auto_tick = false
@@ -725,9 +733,9 @@ func engine_context() -> Dictionary:
 	if not result.has("night"):
 		result["night"] = is_night(TBw2Season.current(), int(Time.get_time_dict_from_system()["hour"]))
 	if not result.has("dex_caught"):
-		result["dex_caught"] = 0
+		result["dex_caught"] = TBw2Pokedex.shared().caught_count()
 	if not result.has("caught_species"):
-		result["caught_species"] = []
+		result["caught_species"] = TBw2Pokedex.shared().caught_species()
 	if not result.has("capture_exp"):
 		result["capture_exp"] = TGameFlags.flag(TBw2Flags.CAPTURE_EXP)
 	if not result.has("dynamax"):
@@ -841,6 +849,7 @@ func _prepare_scene() -> void:
 		TBw2WildEngine.EVENT_LEARN: _play_learn,
 		TBw2WildEngine.EVENT_NO_LEARN: _play_no_learn,
 	}
+	presenter.event_played.connect(_on_event)
 	scene.bag_requested.connect(_on_bag)
 	scene.run_requested.connect(_on_run)
 	scene.summary_requested.connect(_on_summary)
@@ -853,6 +862,47 @@ func _text(key: StringName, values: Dictionary = {}) -> String:
 
 func _say(key: StringName, values: Dictionary = {}) -> void:
 	await scene.presenter.say(_text(key, values))
+
+
+## Tells the rest of the game what the battle shows (`TBw2BattleEvents`): a foe sent out or changing
+## form, a foe fainted, a party Pokémon fainted.
+func _on_event(event: TBattleEvent) -> void:
+	var ident: String = event.arg(0)
+	if ident.length() < 2:
+		return
+	var side: String = ident.substr(0, 2)
+	var foe: bool = side == "p2" or side == "p4"
+	var name: String = ident.substr(ident.find(": ") + 2) if ident.contains(": ") else ident
+	match event.type:
+		"switch", "drag", "replace", "detailschange":
+			if not foe:
+				return
+			var details: PackedStringArray = event.arg(1).split(", ")
+			var species: String = details[0] if not details.is_empty() else ""
+			_foe_species[side + name] = species
+			TBw2BattleEvents.events().foe_seen.emit(species, "F" if details.has("F") else ("M" if details.has("M") else "N"),
+				details.has("shiny"), self)
+		"faint":
+			if foe:
+				TBw2BattleEvents.events().foe_defeated.emit(str(_foe_species.get(side + name, name)), self)
+			elif side == "p1":
+				var member: TPokemon = _fainted_member(name)
+				if member != null:
+					TBw2BattleEvents.events().party_fainted.emit(member, self)
+
+
+## The party member named `name` that fainted now: the first in the battle team with that name not
+## already reported fainted in this battle.
+func _fainted_member(name: String) -> TPokemon:
+	var party: TParty = TParty.current()
+	for position: int in built.indices.size():
+		var member: TPokemon = party.at(built.indices[position])
+		if member == null or _fainted_reported.has(member):
+			continue
+		if member.display_name() == name or member.species == name or member.species_name() == name:
+			_fainted_reported[member] = true
+			return member
+	return null
 
 
 func _item_name(id: String) -> String:
@@ -1313,6 +1363,9 @@ func bag_refusal(item_id: String) -> String:
 func ball_refusal() -> StringName:
 	if is_trainer():
 		return &"BW2_BATTLE_BALL_TRAINER"
+	var rule: String = str(context.get(TBw2Nuzlocke.CONTEXT_REFUSAL, ""))
+	if not rule.is_empty():
+		return StringName(rule)
 	if TParty.current().is_full() and TPokemonBoxes.shared().is_full():
 		return &"BW2_BATTLE_BALL_NO_ROOM"
 	var standing: int = 0
@@ -1383,7 +1436,9 @@ func _after_battle() -> void:
 		TBw2WildEngine.OUTCOME_RAN:
 			await _leave(RAN)
 		TBw2WildEngine.OUTCOME_LOST:
-			if bool(context.get("can_lose", false)):
+			if TBw2Nuzlocke.is_wiped_out(TParty.current()):
+				await _nuzlocke_wipe()
+			elif bool(context.get("can_lose", false)):
 				await _lost_allowed()
 			else:
 				await _black_out()
@@ -1402,7 +1457,7 @@ func apply_results() -> void:
 		if pokemon == null:
 			continue
 		var record: Dictionary = engine.results[position]
-		if int(record.get("gained", 0)) > 0:
+		if int(record.get("gained", 0)) > 0 or bool(record.get("evs_gained", false)):
 			pokemon.level = clampi(int(record.get("level", pokemon.level)), 1, TPokemon.MAX_LEVEL)
 			pokemon.experience = int(record.get("experience", pokemon.experience))
 			var evs: Dictionary = record.get("evs", {})
@@ -1458,13 +1513,19 @@ func _take_caught() -> void:
 	caught_pokemon = caught_from_battle()
 	if caught_pokemon == null:
 		return
+	TBw2Pokedex.shared().register_caught(caught_pokemon)
 	var party: TParty = TParty.current()
+	var must_name: bool = TBw2Nuzlocke.clause(TBw2Nuzlocke.NICKNAMES)
 	var ask: String = _text(&"BW2_BATTLE_ASK_NICKNAME", {"pokemon": caught_pokemon.species_name()})
+	if must_name:
+		ask = _text(&"BW2_NUZLOCKE_NAME_CAUGHT", {"pokemon": caught_pokemon.species_name()})
 	scene.presenter.messages.append(ask)
 	var given: Variant = null
 	if not nickname_answer.is_empty():
 		given = nickname_answer
-	if interactive and await TMessage.ask(_tree, ask):
+	if interactive and must_name:
+		await TMessage.show(_tree, ask)
+	if interactive and (must_name or await TMessage.ask(_tree, ask)):
 		var input: TGameScreen = TBw2NameInput.ask_nickname(_tree, caught_pokemon)
 		if input != null:
 			given = await input.closed
@@ -1500,6 +1561,8 @@ func _black_out() -> void:
 	await _say(&"BW2_BATTLE_BLACKED_OUT", {"player": name})
 	await screen.fade_to(1.0)
 	TParty.current().heal_all()
+	if _wipe_kept:
+		TBw2Nuzlocke.after_wipe(true)
 	TParty.current().changed.emit()
 	var told: String = _text(&"BW2_BATTLE_SCURRIED", {"player": name})
 	scene.presenter.messages.append(told)
@@ -1511,6 +1574,25 @@ func _black_out() -> void:
 		if TMapMusic.current() == default_music or TMapMusic.current() == victory_music or TMapMusic.current() == context.get("music"):
 			TMapMusic.stop()
 	await _leave(BLACKED_OUT, false)
+
+
+## The whole party fell under the Nuzlocke (`TBw2Nuzlocke.is_wiped_out`): "Every Pokémon of X has
+## fallen...", then the player is asked whether to keep the rules (`keep_rules_answer` without a
+## player). Kept, the run goes on; dropped, the mode is turned off ("The Nuzlocke rules are off.").
+## The randomizer stays either way. Then the blackout of a normal game.
+func _nuzlocke_wipe() -> void:
+	var name: String = player_name()
+	await _say(&"BW2_NUZLOCKE_MSG_WIPED_OUT", {"player": name})
+	var ask: String = _text(&"BW2_NUZLOCKE_ASK_KEEP_RULES")
+	scene.presenter.messages.append(ask)
+	var keep: bool = keep_rules_answer
+	if interactive:
+		keep = await TMessage.ask(_tree, ask)
+	if not keep:
+		TBw2Nuzlocke.after_wipe(false)
+	_wipe_kept = keep
+	await _say(&"BW2_NUZLOCKE_MSG_RULES_KEPT" if keep else &"BW2_NUZLOCKE_MSG_RULES_OFF", {"player": name})
+	await _black_out()
 
 
 ## A battle that may be lost (`can_lose`): "X lost the battle", the party healed, back where it was.
@@ -1603,4 +1685,5 @@ func end(result: StringName) -> void:
 	last_outcome = result
 	if active == self:
 		active = null
+	TBw2BattleEvents.events().battle_ended.emit(self, result)
 	finished.emit(result)
