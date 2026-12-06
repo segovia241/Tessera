@@ -29,6 +29,8 @@ var mon: TBattleState.Mon = null
 var rest_position: Vector2 = Vector2.ZERO
 var rest_scale: Vector2 = Vector2.ONE
 var size_factor: float = 1.0
+## Dynamaxed: shown giant (`TBattleEffects`), even when a big form was fitted under its usual size.
+var giant: bool = false
 var body_tint: Color = Color.WHITE
 ## The species whose sheet is shown when it is not the Pokémon's own (a Gigantamax form).
 var form_species: String = ""
@@ -77,6 +79,7 @@ func show_mon(value: TBattleState.Mon, value_sheet: TSpeciesSheet, tint: Color) 
 	_show_shadow()
 	form_species = ""
 	size_factor = 1.0
+	giant = false
 	body_tint = Color.WHITE
 	set_sheet(value_sheet, tint)
 	if sprite != null:
@@ -141,6 +144,7 @@ func clear() -> void:
 	mon = null
 	form_species = ""
 	size_factor = 1.0
+	giant = false
 	body_tint = Color.WHITE
 	if sprite != null:
 		sprite.visible = false

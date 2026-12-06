@@ -261,6 +261,16 @@ and `kuronia_z_power_effect.tscn`. They are drawn after later games' sequences, 
 hide the HP boxes and the message box while they play. Dynamax and Terastallization need the
 flags `FLAG_BATTLE_DYNAMAX` and `FLAG_BATTLE_TERA`.
 
+Dynamax HP boxes: while a Pokémon is Dynamaxed its box shows a red plate of the same size
+(`art/battle/hpbox_dynamax_foe.png` 104x24, 6 colours; `hpbox_dynamax_player.png` 114x25, 8
+colours), set on every box of `kuronia_battle_scene.tscn` as `plate` and `dynamax_plate_texture`
+(`TBattleHpBox`). The plates are made by `tools/make_dynamax_hp_box.py` from the foe plate and
+B2W2's player plate, Kuronia's greys and blues mapped to reds. A raid's foe box is longer
+(`hpbox_raid_foe.png`, 200x24, `raid_stretch`); the player's box keeps its size. Under it the raid
+barrier (`screens/battle/raid_shield.tscn`, a `TBattleRaidShield` with eight
+`raid_shield_segment.tscn`, each `art/battle/raid_shield.png`, 8x8, drawn for Kuronia: Sword and
+Shield's barrier has no B2W2 picture) shows the segments still standing.
+
 ## Left in Tessera
 
 General features added to Tessera while making Kuronia (they stay after removing it):

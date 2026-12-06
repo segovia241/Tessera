@@ -93,6 +93,9 @@
     "dowildbattle": {
       "var_name": "VAR_RESULT"
     },
+    "raidbattle": {
+      "var_name": "VAR_RESULT"
+    },
     "checkmodernfatefulencounter": {
       "var_name": "VAR_RESULT"
     },

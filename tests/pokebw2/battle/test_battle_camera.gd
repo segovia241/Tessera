@@ -107,6 +107,7 @@ func run() -> void:
 	await _test_pixel_perfect()
 	await _test_editor_framing()
 	await _test_backdrop_coverage()
+	await _test_out_of_view()
 	await _test_work_up_singles()
 	await _test_doubles_growl()
 	await _test_fallback_and_faint_rules()
@@ -361,6 +362,53 @@ func _test_backdrop_coverage() -> void:
 		var seen: Rect2 = Rect2(-stage.position / stage.scale.x, Vector2(640.0, 360.0) / stage.scale.x)
 		check(_covers(camera.bounds, seen), "%s: a camera move beyond the art is held at its edge" % size)
 		camera.setup(layout)
+	viewport.queue_free()
+	await process_frame
+
+
+## B2W2's foe close-ups leave the player's Pokémon off screen (`sCamPosSingleEnemy`...): the slots
+## B2W2's camera would not show fade out over the camera's move and come back with the default.
+func _test_out_of_view() -> void:
+	var viewport: SubViewport = SubViewport.new()
+	viewport.size = Vector2i(640, 360)
+	root.add_child(viewport)
+	var scene: TBattleScene = _original_camera(packed.instantiate() as TBattleScene)
+	viewport.add_child(scene)
+	await process_frame
+	var camera: TBattleCamera = scene.camera
+	camera.speed = 1.0
+	for layout: TBattleLayout in scene.layouts:
+		camera.setup(layout)
+		var size: String = "singles" if layout.per_side <= 1 else "doubles"
+		var near: Array[TBattleSlot] = []
+		var far: Array[TBattleSlot] = []
+		for slot: TBattleSlot in layout.slots():
+			(near if slot.near else far).append(slot)
+		for index: int in camera.rig.anchors.size():
+			var name_text: String = "%s anchor %d" % [size, index]
+			check(camera.in_view(TBattleCameraRig.shot_pos_target(TBattleCameraRig.SHOT_DEFAULT), index), name_text + " is seen by the default camera")
+			check(camera.in_view(TBattleCameraRig.shot_pos_target(TBattleCameraRig.SHOT_WIDE), index), name_text + " is seen by the wide camera")
+		var foe_shot: StringName = TBattleCameraRig.SHOT_SINGLE_ENEMY if layout.per_side <= 1 else TBattleCameraRig.SHOT_ENEMY_1
+		for index: int in camera.rig.anchors.size():
+			var foe_side: bool = index % 2 == 1
+			check_eq(camera.in_view(TBattleCameraRig.shot_pos_target(foe_shot), index), foe_side, "%s anchor %d on the foe close-up" % [size, index])
+		camera.focus(far[0])
+		camera.step_ticks(120)
+		for slot: TBattleSlot in near:
+			check(slot.modulate.a < 0.01, "%s: the near Pokémon is hidden on the foe's focus" % size)
+		for slot: TBattleSlot in far:
+			check(slot.modulate.a > 0.99, "%s: the foes stay on their focus" % size)
+		camera.release()
+		camera.step_ticks(120)
+		for slot: TBattleSlot in layout.slots():
+			check(slot.modulate.a > 0.99, "%s: every Pokémon is back on the default framing" % size)
+		camera.hide_out_of_view = false
+		camera.focus(far[0])
+		camera.step_ticks(120)
+		check(near[0].modulate.a > 0.99, "%s: hide_out_of_view off keeps the near Pokémon" % size)
+		camera.release()
+		camera.step_ticks(120)
+		camera.hide_out_of_view = true
 	viewport.queue_free()
 	await process_frame
 

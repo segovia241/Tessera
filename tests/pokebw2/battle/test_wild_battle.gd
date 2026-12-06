@@ -39,8 +39,12 @@ func run() -> void:
 	await _test_engine_battle_items()
 	await _test_engine_experience()
 	await _test_engine_loss_and_replay()
+	await _test_engine_raid_and_weather()
+	await _test_engine_raid_shield()
+	_test_spanish_contractions()
 	await _test_field_caught()
 	await _test_field_caught_to_box()
+	await _test_field_raid_caught()
 	await _test_field_won()
 	await _test_trainer_won()
 	await _test_field_ran()
@@ -435,6 +439,111 @@ func _test_engine_loss_and_replay() -> void:
 	check_eq(_untimed(replayed), _untimed(first.session.record.raw_log), "engine: the record replays to the same log (Balls included)")
 
 
+## A raid's foe is Dynamaxed before the first turn and stays so; the map's weather starts as the
+## battle does, as La Base de Sky's `pbPrepareBattle`, and no move replaces it.
+func _test_engine_raid_and_weather() -> void:
+	check_eq(TBw2WildBattle.field_of(TMapProperties.Weather.THUNDERSTORM), {"battle_weather": "raindance", "battle_terrain": "electricterrain"}, "map weather: a storm is rain and Electric Terrain")
+	check_eq(TBw2WildBattle.field_of(TMapProperties.Weather.BLIZZARD), {"battle_weather": "snowscape"}, "map weather: a blizzard is snow")
+	check_eq(TBw2WildBattle.field_of(TMapProperties.Weather.FOG), {"battle_terrain": "mistyterrain"}, "map weather: fog is Misty Terrain")
+	check(TBw2WildBattle.field_of(TMapProperties.Weather.CLOUDY).is_empty(), "map weather: clouds are nothing")
+	var party: TParty = TParty.new()
+	var snivy: TPokemon = _pokemon("Snivy", 60)
+	snivy.moves = PackedStringArray(["sunnyday", "leafblade"])
+	snivy.move_pp = PackedInt32Array([5, 15])
+	party.add(snivy)
+	var battle: Battle = await _battle(party, [_pokemon("Patrat", 8)] as Array[TPokemon], {"raid": true, "battle_weather": "raindance"})
+	check(battle.has_line("|-start|p2a: Patrat|Dynamax"), "raid: the foe is Dynamaxed before the first turn")
+	check(battle.has_line("|-weather|RainDance"), "map weather: the rain starts with the battle")
+	await _play(battle, "move 1")
+	check(not battle.has_line("|-weather|SunnyDay"), "map weather: Sunny Day does not replace it")
+	var refused: int = battle.rejected.size()
+	await _play(battle, "ball pokeball")
+	check(battle.rejected.size() > refused and not battle.has_line("|-bw2ball"), "raid: no Ball is thrown during the battle")
+	for turn: int in 3:
+		if battle.ended:
+			break
+		await _play(battle, "move 2")
+	check(not battle.has_line("|-end|p2a: Patrat|Dynamax"), "raid: its Dynamax never ends")
+	for turn: int in 12:
+		if battle.ended:
+			break
+		await _play(battle, "move 2")
+	check(battle.ended and battle.engine.outcome == TBw2WildEngine.OUTCOME_WON, "raid: won by beating the foe")
+	check(not battle.has_line("|-bw2raidagain|"), "raid: fought alone the foe acts once a turn")
+	check(TBw2WildEngine.raid_actions_for(1) == 1 and TBw2WildEngine.raid_actions_for(2) == 2 and TBw2WildEngine.raid_actions_for(4) == 2, "raid: against a team (2 or more players) the foe acts twice a turn")
+	await _close_battle(battle, "raid")
+
+
+## A raid's barrier (Sword / Shield): it goes up when the foe's HP reaches the fraction, the hit
+## that gets there stops at it, the hits while it is up do little damage and break a segment each,
+## and when the last breaks the foe's defences fall; with `raid_actions` 2 the foe acts twice a turn
+## (once by default, checked in `_test_engine_raid_and_weather`).
+func _test_engine_raid_shield() -> void:
+	var party: TParty = TParty.new()
+	var snivy: TPokemon = _pokemon("Snivy", 30)
+	snivy.moves = PackedStringArray(["tackle"])
+	snivy.move_pp = PackedInt32Array([35])
+	party.add(snivy)
+	var patrat: TPokemon = _pokemon("Patrat", 12)
+	patrat.moves = PackedStringArray(["tackle", "leer"])
+	patrat.move_pp = PackedInt32Array([35, 30])
+	var battle: Battle = await _battle(party, [patrat] as Array[TPokemon], {"raid": true, "raid_shields": 2, "raid_shield_at": [0.5], "raid_actions": 2})
+	var drops: Array[int] = []
+	var shield_drop: int = -1
+	for turn: int in 12:
+		if battle.ended or battle.count_lines("|-bw2raidbreak|p2a: Patrat|0") > 0:
+			break
+		await _play(battle, "move 1")
+	var hp: int = 100
+	var shielded: bool = false
+	for line: String in battle.lines:
+		if line.begins_with("|-bw2raidshield|"):
+			shielded = true
+		elif line.begins_with("|-damage|p2a: Patrat|") and not line.contains("[from]"):
+			var now: int = int(line.split("|")[3].split("/")[0])
+			if shielded and shield_drop < 0:
+				shield_drop = hp - now
+			elif not shielded:
+				drops.append(hp - now)
+			hp = now
+	check(battle.has_line("|-bw2raidshield|p2a: Patrat|2"), "raid shield: the barrier goes up with its segments (%s)" % " / ".join(battle.lines.slice(-30)))
+	var at_shield: int = -1
+	for i: int in battle.lines.size():
+		if battle.lines[i].begins_with("|-bw2raidshield|"):
+			for j: int in range(i - 1, -1, -1):
+				if battle.lines[j].begins_with("|-damage|p2a: Patrat|"):
+					at_shield = int(battle.lines[j].split("|")[3].split("/")[0])
+					break
+			break
+	check(at_shield >= 49 and at_shield <= 51, "raid shield: the hit that reaches the barrier stops at half its HP (%d)" % at_shield)
+	check(not drops.is_empty() and shield_drop >= 0 and shield_drop * 2 <= drops[0], "raid shield: a hit through the barrier does little damage (%d against %s)" % [shield_drop, str(drops)])
+	check(battle.has_line("|-bw2raidbreak|p2a: Patrat|1") and battle.has_line("|-bw2raidbreak|p2a: Patrat|0"), "raid shield: each hit breaks a segment")
+	var broken_at: int = battle.lines.find("|-bw2raidbreak|p2a: Patrat|0")
+	var fainted_at: int = -1
+	for i: int in battle.lines.size():
+		if battle.lines[i].begins_with("|faint|p2a"):
+			fainted_at = i
+			break
+	check(fainted_at < 0 or fainted_at > broken_at, "raid shield: the foe does not faint while its barrier stands")
+	check(battle.has_line("|-unboost|p2a: Patrat|def|2") and battle.has_line("|-unboost|p2a: Patrat|spd|2"), "raid shield: the broken barrier lowers its Defense and Special Defense")
+	check(battle.has_line("|-bw2raidagain|p2a: Patrat") and battle.count_lines("|move|p2a: Patrat|") >= 2 * battle.count_lines("|turn|") - 2 and not battle.has_line("|move|p2a: Patrat|Max Guard||[still]"), "raid: the foe acts twice a turn (%d moves, %d turns)" % [battle.count_lines("|move|p2a: Patrat|"), battle.count_lines("|turn|")])
+	if not battle.ended:
+		battle.session.forfeit("p1")
+		await _until(func() -> bool: return battle.ended)
+	await _close_battle(battle, "raid shield")
+
+
+## A wild foe's name ("el Kyogre salvaje") after "de" or "a" is contracted in Spanish lines.
+func _test_spanish_contractions() -> void:
+	var before: String = TranslationServer.get_locale()
+	TranslationServer.set_locale("es")
+	check_eq(TBattlePresenter.contract("¡Ataque de el Kyogre salvaje subió!"), "¡Ataque del Kyogre salvaje subió!", "es: \"de el\" is \"del\"")
+	check_eq(TBattlePresenter.contract("¡Golpeó a el Kyogre salvaje! De el rival. Dos de ellos, a ella."), "¡Golpeó al Kyogre salvaje! Del rival. Dos de ellos, a ella.", "es: \"a el\" is \"al\", capitals too, other words untouched")
+	TranslationServer.set_locale("en")
+	check_eq(TBattlePresenter.contract("Attack of de el"), "Attack of de el", "en: no contraction")
+	TranslationServer.set_locale(before)
+
+
 func _untimed(lines: PackedStringArray) -> PackedStringArray:
 	var out: PackedStringArray = PackedStringArray()
 	for line: String in lines:
@@ -564,6 +673,34 @@ func _test_field_caught() -> void:
 	check(not battle.session.has_thread() and not TBw2WildBattle.is_running(), "field: thread closed, active cleared")
 	await _until(func() -> bool: return not TGameScreens.any_open(), 5.0)
 	check(not TGameScreens.any_open(), "field: the screen closed")
+
+
+## A beaten raid's foe is offered for a catch after the battle (`TBw2WildBattle._raid_catch`).
+func _test_field_raid_caught() -> void:
+	var party: TParty = _new_party([_pokemon("Snivy", 60)])
+	var bag: TBag = TBag.current()
+	bag.clear()
+	bag.add(&"masterball", 1)
+	var driver: Callable = func(running: TBw2WildBattle) -> void:
+		running.raid_ball_answer = "masterball"
+		await _drive_fight(running)
+	var battle: TBw2WildBattle = _field_battle([_pokemon("Patrat", 5, 22)], driver, {"raid": true})
+	var outcome: StringName = await _await_outcome(battle)
+	check_eq(outcome, TBw2WildBattle.CAUGHT, "raid: the beaten foe is caught after the battle")
+	check(_has_text(battle.messages, "Will you try to catch Patrat?"), "raid: the catch is offered (%s)" % " / ".join(battle.messages))
+	check(bag.count(&"masterball") == 0 and party.size() == 2 and party.at(1).ball == "masterball", "raid: the Ball left the bag and the Pokémon joined the party")
+	await _until(func() -> bool: return not TGameScreens.any_open(), 5.0)
+	check(battle.raid_sure_catch("Azelf") and battle.raid_sure_catch("Zekrom") and battle.raid_sure_catch("Mew") and not battle.raid_sure_catch("Patrat"), "raid: legendary and mythical Pokémon are caught for sure, the others are not")
+	var legend_party: TParty = _new_party([_pokemon("Snivy", 70)])
+	bag.clear()
+	bag.add(&"pokeball", 1)
+	var legend_driver: Callable = func(running: TBw2WildBattle) -> void:
+		running.raid_ball_answer = "pokeball"
+		await _drive_fight(running)
+	var legend: TBw2WildBattle = _field_battle([_pokemon("Azelf", 2, 23)], legend_driver, {"raid": true})
+	check_eq(await _await_outcome(legend), TBw2WildBattle.CAUGHT, "raid: a beaten legendary is caught for sure with a Poké Ball")
+	check(legend_party.size() == 2 and legend_party.at(1).species == "Azelf", "raid: the legendary joined the party")
+	await _until(func() -> bool: return not TGameScreens.any_open(), 5.0)
 
 
 func _has_text(messages: PackedStringArray, text: String) -> bool:
@@ -775,11 +912,12 @@ func _test_field_blackout() -> void:
 func _test_battlebacks() -> void:
 	check_eq(TBw2BattleScreen.battleback("ground", "grass", ""), PackedStringArray(["field", "bw2_grass"]), "battleback: a route shows the field with B2W2's grass platforms")
 	check_eq(TBw2BattleScreen.battleback("ground", "dark_grass", ""), PackedStringArray(["forest", "bw2_grass"]), "battleback: dark grass shows the forest")
-	check_eq(TBw2BattleScreen.battleback("ground", "water", ""), PackedStringArray(["water", "water"]), "battleback: surfing shows the water")
-	check_eq(TBw2BattleScreen.battleback("cave", "cave", ""), PackedStringArray(["cave1", "cave1"]), "battleback: a cave")
-	check_eq(TBw2BattleScreen.battleback("cave", "water", ""), PackedStringArray(["cave1", "cave1_water"]), "battleback: water in a cave")
+	check_eq(TBw2BattleScreen.battleback("ground", "water", ""), PackedStringArray(["bw2_water", "bw2_water"]), "battleback: surfing shows B2W2's sea")
+	check_eq(TBw2BattleScreen.battleback("cave", "cave", ""), PackedStringArray(["bw2_cave", "bw2_cave"]), "battleback: a cave is B2W2's")
+	check_eq(TBw2BattleScreen.battleback("ground", "cave", ""), PackedStringArray(["bw2_cave", "bw2_cave"]), "battleback: a cave floor on a route map is B2W2's cave")
+	check_eq(TBw2BattleScreen.battleback("cave", "water", ""), PackedStringArray(["bw2_cave", "bw2_cave_water"]), "battleback: water in a cave, B2W2's")
 	check_eq(TBw2BattleScreen.battleback("indoor", "grass", ""), PackedStringArray(["indoor1", "indoor1"]), "battleback: indoors")
 	check_eq(TBw2BattleScreen.battleback("snow", "grass", ""), PackedStringArray(["snow", "snow"]), "battleback: a map's own set")
 	check_eq(TBw2BattleScreen.battleback("ground", "grass", "night"), PackedStringArray(["field_night", "bw2_grass"]), "battleback: the night backdrop (B2W2's platforms have one version)")
-	check_eq(TBw2BattleScreen.battleback("cave", "cave", "night"), PackedStringArray(["cave1", "cave1"]), "battleback: no night version keeps the day one")
+	check_eq(TBw2BattleScreen.battleback("cave", "cave", "night"), PackedStringArray(["bw2_cave", "bw2_cave"]), "battleback: no night version keeps the day one")
 	check(TBw2WildBattle.is_evening(0, 18) and not TBw2WildBattle.is_evening(0, 20) and not TBw2WildBattle.is_evening(0, 12), "evening: from 17 to 20 in spring")

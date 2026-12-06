@@ -41,6 +41,7 @@ func run() -> void:
 	await _test_pointer_and_pad()
 	await _test_timed_playback()
 	await _test_as_p2()
+	await _test_message_wrap()
 	for i: int in 4:
 		await process_frame
 	var orphans_after: int = int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
@@ -529,3 +530,31 @@ func _test_hides_touch_pad() -> void:
 	scene.queue_free()
 	await process_frame
 	check(not TTouchControls.hidden_by.has(TBattleScene.HIDES_PAD), "and comes back when it closes")
+
+
+## A message is laid out whole before it is typed: every letter shows, while typing, where it is
+## once the whole message is shown (no word jumps to the next line half typed).
+func _test_message_wrap() -> void:
+	var viewport: SubViewport = SubViewport.new()
+	viewport.size = Vector2i(640, 360)
+	root.add_child(viewport)
+	var box: TBattleMessageBox = (load(SCENE_DIR + "message_box.tscn") as PackedScene).instantiate() as TBattleMessageBox
+	viewport.add_child(box)
+	await process_frame
+	var text: String = "The opposing Kyurem's Dragon Dance sharply raised its Attack and its Speed, and Charizard is getting pumped up for the next turn!"
+	box.show_text(text, true)
+	await process_frame
+	var lines: int = box.label.get_line_count()
+	check(lines >= 2, "message wrap: the sample message takes two lines or more")
+	var places: Array[Rect2] = []
+	for i: int in text.length():
+		places.append(box.label.get_character_bounds(i))
+	var moved: int = 0
+	for shown: int in range(1, text.length() + 1):
+		box.label.visible_characters = shown
+		var place: Rect2 = box.label.get_character_bounds(shown - 1)
+		if text[shown - 1] != " " and not place.position.is_equal_approx(places[shown - 1].position):
+			moved += 1
+	check_eq(moved, 0, "message wrap: no letter moves while the message is typed")
+	viewport.queue_free()
+	await process_frame

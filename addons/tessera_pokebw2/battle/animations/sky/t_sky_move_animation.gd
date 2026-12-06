@@ -20,12 +20,18 @@ const USER_POINT: Vector2 = Vector2(128.0, 224.0)
 const TARGET_POINT: Vector2 = Vector2(384.0, 96.0)
 const SCREEN: Vector2 = Vector2(512.0, 384.0)
 const ANIMATION: StringName = &"play"
+## Between these shares of the way from the focused Pokémon's point to the other's, a cel's place
+## goes from the focused Pokémon to the other (`_anchored`).
+const ANCHOR_BLEND: Vector2 = Vector2(0.4, 0.6)
 
 ## Degrees the sheet's hue is turned (the animation's own).
 @export var hue: float = 0.0
 ## The scale Essentials draws its Pokémon at: a cel is sized by the real Pokémon's scale over it.
 @export var base_scale: float = 2.0
-## The stage's size, for cels that follow the screen.
+## The screen's size when the animation is not drawn in a viewport. In battle, cels that follow the
+## screen and the background and foreground cover the screen the camera shows, wherever the stage is:
+## Essentials' 512x384 screen is stretched over it, and a cel that follows the screen grows by the
+## larger of the two stretches, so cels laid edge to edge (Origin Pulse's white flash) still meet.
 @export var view_size: Vector2 = Vector2(640.0, 360.0)
 
 
@@ -99,6 +105,7 @@ func _process(delta: float) -> void:
 	_player.advance(step)
 	for layer: Layer in _layers.values():
 		_step_layer(layer, step)
+		_show_layer(layer)
 	if _running:
 		_place()
 
@@ -148,18 +155,48 @@ func _center(slot: TBattleSlot) -> Vector2:
 func place_of(point: Vector2, focus: int) -> Vector4:
 	match focus:
 		1:
-			var at: Vector2 = _target_center + (point - TARGET_POINT) * _target_size
-			return Vector4(at.x, at.y, _target_size, 1.0)
+			return _anchored(point, false)
 		2:
-			var at: Vector2 = _user_center + (point - USER_POINT) * _user_size
-			return Vector4(at.x, at.y, _user_size, 1.0)
+			return _anchored(point, true)
 		3:
 			var along: Vector2 = (point - USER_POINT) / (TARGET_POINT - USER_POINT)
 			var at: Vector2 = _user_center + along * (_target_center - _user_center)
 			var size: float = lerpf(_user_size, _target_size, clampf(along.x, 0.0, 1.0))
 			return Vector4(at.x, at.y, size, -1.0 if _target_center.x < _user_center.x else 1.0)
-	var on_screen: Vector2 = view_size * 0.5 + (point - SCREEN * 0.5)
-	return Vector4(on_screen.x, on_screen.y, 1.0, 1.0)
+	var view: Rect2 = _view_in(_space)
+	var stretch: Vector2 = view.size / SCREEN
+	var on_screen: Vector2 = view.position + point * stretch
+	return Vector4(on_screen.x, on_screen.y, maxf(stretch.x, stretch.y), 1.0)
+
+
+## Where a cel focused on the user (`on_user`) or the target goes. Essentials draws in screen
+## coordinates with the two Pokémon at fixed points, and a focus only adds how far that Pokémon is
+## from its point. A cel drawn by the focused Pokémon moves and grows with it; one drawn by the other
+## Pokémon (an OppMove's charge above the foe, Dragon Ascent's dive onto the target) is placed from
+## that other Pokémon instead, so it lands on it wherever the two stand on Tessera's stage. Between
+## the two the place is blended, so a cel crossing over never jumps.
+func _anchored(point: Vector2, on_user: bool) -> Vector4:
+	var own_point: Vector2 = USER_POINT if on_user else TARGET_POINT
+	var other_point: Vector2 = TARGET_POINT if on_user else USER_POINT
+	var own_size: float = _user_size if on_user else _target_size
+	var other_size: float = _target_size if on_user else _user_size
+	var own: Vector2 = (_user_center if on_user else _target_center) + (point - own_point) * own_size
+	var other: Vector2 = (_target_center if on_user else _user_center) + (point - other_point) * other_size
+	var to_own: float = point.distance_to(own_point)
+	var to_other: float = point.distance_to(other_point)
+	var weight: float = smoothstep(ANCHOR_BLEND.x, ANCHOR_BLEND.y, to_own / maxf(to_own + to_other, 0.001))
+	var at: Vector2 = own.lerp(other, weight)
+	return Vector4(at.x, at.y, lerpf(own_size, other_size, weight), 1.0)
+
+
+## The screen as `node` sees it, in its own coordinates: the stage the animation is drawn in is
+## moved and scaled by the camera, so the screen's corner is rarely its origin.
+func _view_in(node: Node2D) -> Rect2:
+	if node == null or not node.is_inside_tree():
+		return Rect2(Vector2.ZERO, view_size)
+	var into: Transform2D = node.get_global_transform_with_canvas().affine_inverse()
+	var corner: Vector2 = into * Vector2.ZERO
+	return Rect2(corner, into * get_viewport_rect().size - corner)
 
 
 func _place() -> void:
@@ -206,9 +243,9 @@ func _move_battler(slot: TBattleSlot, cell: TSkyCell, is_user: bool) -> void:
 	if slot == null or slot.sprite == null:
 		return
 	_touched[slot] = true
-	var size: float = _user_size if is_user else _target_size
-	var point: Vector2 = USER_POINT if is_user else TARGET_POINT
-	slot.sprite.position = slot.rest_position + (cell.position - point) * size
+	var placed: Vector4 = _anchored(cell.position, is_user)
+	var own_center: Vector2 = _user_center if is_user else _target_center
+	slot.sprite.position = slot.rest_position + Vector2(placed.x, placed.y) - own_center
 	slot.sprite.scale = slot.full_scale() * cell.scale
 	slot.sprite.rotation = cell.rotation
 	slot.sprite.modulate = Color(slot.body_tint.r, slot.body_tint.g, slot.body_tint.b, cell.modulate.a)
@@ -303,11 +340,15 @@ func _step_layer(layer: Layer, step: float) -> void:
 func _show_layer(layer: Layer) -> void:
 	var shown: float = clampf(layer.opacity / 255.0, 0.0, 1.0)
 	var with_graphic: bool = layer.sprite.texture != null
+	var view: Rect2 = _view_in(layer.fill.get_parent() as Node2D)
+	layer.fill.position = view.position
+	layer.fill.size = view.size
+	layer.sprite.position = view.position
 	layer.sprite.visible = with_graphic and shown > 0.0
 	layer.fill.visible = not with_graphic and shown > 0.0
 	if with_graphic:
 		var texture_size: Vector2 = layer.sprite.texture.get_size()
-		layer.sprite.scale = view_size / SCREEN
+		layer.sprite.scale = view.size / SCREEN
 		layer.sprite.region_rect = Rect2(Vector2(-layer.offset.x, -layer.offset.y).posmodv(texture_size), SCREEN)
 		layer.sprite.modulate = Color(1.0, 1.0, 1.0, shown)
 	else:

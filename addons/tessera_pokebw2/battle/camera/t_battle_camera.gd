@@ -27,6 +27,10 @@ const WIDE_SCALE_FOE: float = 0xb9a / 4096.0
 const IDLE_EFFECTS: PackedStringArray = ["idle_0", "idle_1", "idle_2", "idle_3", "idle_4", "idle_5"]
 ## Moves whose animation keeps the HP boxes (`btlv_effvm.c:618`).
 const KEEP_GAUGES: PackedStringArray = ["transform", "mirrormove", "naturepower"]
+## DS pixels a Pokémon's sprite reaches past its anchor at the default camera's depth (B2W2's
+## sprites are 96 px cells around the anchor); scaled by depth, so a nearer Pokémon reaches further.
+const OUT_OF_VIEW_MARGIN: float = 64.0
+const DS_HALF_WIDTH: float = 128.0
 
 @export var stage: Node2D
 ## The stage area its art covers (backdrop and ground, stage coordinates). The view never shows
@@ -66,6 +70,13 @@ const KEEP_GAUGES: PackedStringArray = ["transform", "mirrormove", "naturepower"
 ## the camera back to the default framing (`leave_menu`), as B2W2. Off: B2W2's cuts at each menu
 ## (command screen, doubles move screen).
 @export var wander_through_menus: bool = true
+## B2W2's camera is a perspective one: in the foe close-ups (`sCamPosSingleEnemy`,
+## `sCamPosEnemy1`, `sCamPosEnemy2` of `btlv_effvm.c`, the presets of `BtlvEffvm_CmdCameraMovePreset`
+## and Tessera's `focus` on a foe) it stands right over the player's Pokémon, which leave its view;
+## nothing hides them, they are simply not on screen. The flat stage keeps them on screen, so a
+## Pokémon whose B2W2 anchor falls off B2W2's screen for the shot the camera goes to fades out over
+## the camera's move and back in when it comes back (`OUT_OF_VIEW_MARGIN`). Off: everyone stays.
+@export var hide_out_of_view: bool = true
 
 var speed: float = 1.0
 var per_side: int = 1
@@ -112,6 +123,10 @@ var _idle_playing: bool = false
 var _free_on: bool = false
 var _free_left: int = 0
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+var _pair: PackedVector3Array = PackedVector3Array([TBattleCameraRig.DEFAULT_POS, TBattleCameraRig.DEFAULT_TARGET])
+var _saved_pair: PackedVector3Array = PackedVector3Array([TBattleCameraRig.DEFAULT_POS, TBattleCameraRig.DEFAULT_TARGET])
+var _seen: PackedFloat64Array = PackedFloat64Array()
+var _seen_step: PackedFloat64Array = PackedFloat64Array()
 
 
 func _ready() -> void:
@@ -158,14 +173,23 @@ func setup(value: TBattleLayout) -> void:
 	layout = value
 	per_side = value.per_side if value != null else 1
 	rig = rig_for(value)
+	for slot: TBattleSlot in _slots:
+		if is_instance_valid(slot):
+			slot.modulate.a = 1.0
 	_slots.clear()
 	_views.clear()
 	_flat.clear()
+	_seen.clear()
+	_seen_step.clear()
 	if value != null:
 		for slot: TBattleSlot in value.slots():
 			_slots.append(slot)
 			_views.append(view_of(slot, per_side))
 			_flat.append(true)
+			_seen.append(1.0)
+			_seen_step.append(0.0)
+	_pair = PackedVector3Array([TBattleCameraRig.DEFAULT_POS, TBattleCameraRig.DEFAULT_TARGET])
+	_saved_pair = _pair
 	if rig != null:
 		_shake_x = rig.shake_pixels(1)
 		_shake_y = rig.shake_pixels(0)
@@ -407,6 +431,7 @@ func _tick() -> void:
 	if _free_left > 0:
 		_free_left -= 1
 	_tick_scales()
+	_tick_seen()
 	if _running:
 		_run()
 	elif _idle_on:
@@ -420,10 +445,17 @@ func _tick() -> void:
 
 
 func _update_processing() -> void:
-	var active: bool = enabled and speed > 0.0 and (_running or mover.is_moving() or _scaling() or _idle_on or _free_left > 0)
+	var active: bool = enabled and speed > 0.0 and (_running or mover.is_moving() or _scaling() or _fading() or _idle_on or _free_left > 0)
 	if not active:
 		_accumulated = 0.0
 	set_process(active)
+
+
+func _fading() -> bool:
+	for step: float in _seen_step:
+		if step != 0.0:
+			return true
+	return false
 
 
 func _scaling() -> bool:
@@ -593,6 +625,7 @@ func _exec(op: Array) -> void:
 		"save":
 			camera_saved = true
 			saved_state = mover.state()
+			_saved_pair = _pair
 		"cm":
 			if int(op[2]) == 0:
 				mcss_mode = int(op[1])
@@ -656,18 +689,21 @@ func _preset(move_type: int, preset: int, frames: int, step_wait: int, brake: in
 		_scale_side(0, 1.0, frames, step_wait)
 		_scale_side(1, 1.0, frames, step_wait)
 		mcss_scaled = false
-	_go(shot, goal, move_type, frames, step_wait, brake)
+	var pair: PackedVector3Array = _saved_pair if shot == TBattleCameraPresets.SAVED else TBattleCameraRig.shot_pos_target(shot)
+	_go(shot, goal, move_type, frames, step_wait, brake, pair)
 
 
 func _custom_move(mode: int, pos: Vector3, target: Vector3, frames: int, step_wait: int, brake: int) -> void:
 	_reset_mcss()
 	var goal: Vector3 = Vector3.ZERO
+	var pair: PackedVector3Array = PackedVector3Array([pos, target])
 	if mode == 2:
 		var moved: Vector3 = _pan_goal(rig.frame_for(TBattleCameraRig.DEFAULT_POS + pos, TBattleCameraRig.DEFAULT_TARGET + target).to_state(), -1)
 		goal = mover.state() + (moved - _rig_default)
+		pair = PackedVector3Array([_pair[0] + pos, _pair[1] + target])
 	else:
 		goal = _pan_goal(rig.frame_for(pos, target).to_state(), -1)
-	_go(&"custom", goal, 0 if mode == 0 else 1, frames, step_wait, brake)
+	_go(&"custom", goal, 0 if mode == 0 else 1, frames, step_wait, brake, pair)
 
 
 ## Where a preset's shot takes the camera. With `pixel_perfect` a shot of one Pokémon cannot zoom
@@ -709,7 +745,7 @@ func _pan_goal(goal: Vector3, subject: int) -> Vector3:
 	return Vector3(centre.x, centre.y, goal.z)
 
 
-func _go(shot: StringName, goal: Vector3, move_type: int, frames: int, step_wait: int, brake: int) -> void:
+func _go(shot: StringName, goal: Vector3, move_type: int, frames: int, step_wait: int, brake: int, pair: PackedVector3Array) -> void:
 	var moving: bool = not goal.is_equal_approx(mover.goal() if mover.is_moving() else mover.state())
 	if move_type == 0:
 		mover.cut(goal)
@@ -717,8 +753,61 @@ func _go(shot: StringName, goal: Vector3, move_type: int, frames: int, step_wait
 		mover.glide_to(goal, b2w2_ticks(frames, step_wait, brake))
 	else:
 		mover.move_to(goal, frames, step_wait, brake)
+	_aim(pair, 0 if move_type == 0 else b2w2_ticks(frames, step_wait, brake))
 	if moving:
 		shot_started.emit(shot)
+
+
+## Whether B2W2's camera at `pair` (position, target) has the anchor `index` of the rig on screen,
+## counting how far its sprite reaches at that depth.
+func in_view(pair: PackedVector3Array, index: int) -> bool:
+	if rig == null or index < 0 or index >= rig.anchors.size():
+		return true
+	var seen: Vector3 = TBattleCameraRig.project(pair[0], pair[1], rig.anchors[index])
+	if seen.z <= 0.5:
+		return false
+	var reach: float = OUT_OF_VIEW_MARGIN * TBattleCameraRig.project(TBattleCameraRig.DEFAULT_POS, TBattleCameraRig.DEFAULT_TARGET, rig.anchors[index]).z / seen.z
+	return absf(seen.x) <= DS_HALF_WIDTH + reach and absf(seen.y) <= TBattleCameraRig.HALF_HEIGHT + reach
+
+
+## The camera goes to `pair`: each Pokémon B2W2 would not see there fades out over `ticks` (at once
+## with 0), the others back in. The idle wanders hide nobody: Tessera shows them over the menus,
+## held in the menu framing, where the player's Pokémon stays in view (a Tessera choice).
+func _aim(pair: PackedVector3Array, ticks: int) -> void:
+	_pair = pair
+	for i: int in _slots.size():
+		var view: int = _views[i]
+		var index: int = view if per_side == 1 else view - TBattleCameraRig.POS_PLAYER_1
+		var goal: float = 1.0 if not hide_out_of_view or _idle_playing or in_view(pair, index) else 0.0
+		if ticks <= 0:
+			_seen[i] = goal
+			_seen_step[i] = 0.0
+		else:
+			_seen_step[i] = (goal - _seen[i]) / float(ticks)
+	_apply_seen()
+
+
+func _tick_seen() -> void:
+	for i: int in _seen.size():
+		if _seen_step[i] == 0.0:
+			continue
+		_seen[i] = clampf(_seen[i] + _seen_step[i], 0.0, 1.0)
+		if _seen[i] <= 0.0 or _seen[i] >= 1.0:
+			_seen_step[i] = 0.0
+		_show_seen(i)
+
+
+## Only the slots whose fade changes are written: effects that fade a slot themselves (the rooms)
+## keep their own value while the camera stands still.
+func _apply_seen() -> void:
+	for i: int in _slots.size():
+		_show_seen(i)
+
+
+func _show_seen(index: int) -> void:
+	var slot: TBattleSlot = _slots[index]
+	if is_instance_valid(slot) and not is_equal_approx(slot.modulate.a, _seen[index]):
+		slot.modulate.a = _seen[index]
 
 
 func _variable(id: int) -> int:

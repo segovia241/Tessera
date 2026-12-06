@@ -116,34 +116,41 @@ static func _base_places(battleback_set: String) -> Dictionary:
 ## The background set and the platform set for an environment, a terrain and a day period, as
 ## Essentials picks them: routes show `field` with `grass` platforms, dark grass `forest`, water and
 ## caves their own, a map's own battle background its set when there is one; `_eve` and `_night`
-## versions when they exist.
+## versions when they exist. B2W2's own places, shot in its emulator, come first when they are
+## there: `bw2_grass` platforms, `bw2_cave` (Challenger's Cave: field 5, stage 4), `bw2_water` (the
+## sea routes surfing: field 8, stage 8) and `bw2_cave_water` (water in a cave: stage 9).
 static func battleback(id: String, terrain: String, period: String) -> PackedStringArray:
 	var backdrop: String = "field"
 	var bases: String = "bw2_grass" if _has("bw2_grass", "base0") else "grass"
+	var cave: String = "bw2_cave" if _has_set("bw2_cave") else "cave1"
 	match id:
 		"cave":
-			backdrop = "cave1"
-			bases = "cave1"
+			backdrop = cave
+			bases = cave
 		"indoor":
 			backdrop = "indoor1"
 			bases = "indoor1"
 		"", "ground", "auto", "grass":
 			pass
 		_:
-			if _has(id, "bg"):
+			if _has(id, "bg") or _has_scene(id):
 				backdrop = id
 			if _has(id, "base0"):
 				bases = id
 	match terrain:
 		"water":
-			backdrop = "water" if backdrop == "field" else backdrop
-			bases = "cave1_water" if backdrop.begins_with("cave") else "water"
+			var water: String = "bw2_water" if _has_set("bw2_water") else "water"
+			backdrop = water if backdrop == "field" else backdrop
+			if backdrop.begins_with("bw2_cave"):
+				bases = "bw2_cave_water" if _has("bw2_cave_water", "base0") else "cave1_water"
+			else:
+				bases = "cave1_water" if backdrop.begins_with("cave") else water
 		"dark_grass":
 			backdrop = "forest" if backdrop == "field" else backdrop
 		"cave":
 			if backdrop == "field":
-				backdrop = "cave1"
-				bases = "cave1"
+				backdrop = cave
+				bases = cave
 	if not period.is_empty():
 		if _has(backdrop + "_" + period, "bg"):
 			backdrop += "_" + period
@@ -154,6 +161,16 @@ static func battleback(id: String, terrain: String, period: String) -> PackedStr
 
 static func _has(battleback_set: String, part: String) -> bool:
 	return ResourceLoader.exists(BATTLEBACK_DIR + "%s_%s.png" % [battleback_set, part])
+
+
+## Whether a set brings its background as a scene (`<set>_bg.tscn`).
+static func _has_scene(battleback_set: String) -> bool:
+	return ResourceLoader.exists(BATTLEBACK_DIR + battleback_set + "_bg.tscn")
+
+
+## Whether a set has its background scene and its platforms (B2W2's places).
+static func _has_set(battleback_set: String) -> bool:
+	return _has_scene(battleback_set) and _has(battleback_set, "base0")
 
 
 static func _texture(battleback_set: String, part: String) -> Texture2D:

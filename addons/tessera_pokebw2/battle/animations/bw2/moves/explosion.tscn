@@ -90,14 +90,26 @@ tracks/3/path = NodePath(".")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(1.91667, 1.93333, 4.13333),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(1.83333, 1.85, 1.91667, 1.93333, 3.18333, 3.2, 4.13333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
 "values": [{
+"args": [&"attacker", true],
+"method": &"shadow_vanish"
+}, {
+"args": [&"defender", true],
+"method": &"shadow_vanish"
+}, {
 "args": [&"defender", true],
 "method": &"mon_pause"
 }, {
 "args": [&"attacker", 2, Vector2(0.300049, -0.300049), 10, 2, 1],
 "method": &"mon_scale"
+}, {
+"args": [&"attacker", false],
+"method": &"shadow_vanish"
+}, {
+"args": [&"defender", false],
+"method": &"shadow_vanish"
 }, {
 "args": [&"defender", false],
 "method": &"mon_pause"
@@ -240,29 +252,6 @@ tracks/12/path = NodePath(".")
 tracks/12/interp = 1
 tracks/12/loop_wrap = true
 tracks/12/keys = {
-"times": PackedFloat32Array(1.83333, 1.85, 3.18333, 3.2),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"values": [{
-"args": ["McssSetValue 14, 1"],
-"method": &"note"
-}, {
-"args": ["McssSetValue 16, 1"],
-"method": &"note"
-}, {
-"args": ["McssSetValue 14, 0"],
-"method": &"note"
-}, {
-"args": ["McssSetValue 16, 0"],
-"method": &"note"
-}]
-}
-tracks/13/type = "method"
-tracks/13/imported = false
-tracks/13/enabled = true
-tracks/13/path = NodePath(".")
-tracks/13/interp = 1
-tracks/13/loop_wrap = true
-tracks/13/keys = {
 "times": PackedFloat32Array(0.05, 3.21667, 4.15, 4.65),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "values": [{

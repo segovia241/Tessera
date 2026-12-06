@@ -29,6 +29,10 @@
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/light_foe.png" id="light_foe"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/types/border_foe_last.png" id="border_foe_last"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/battle/hpbox_foe.png" id="plate_foe"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/battle/hpbox_dynamax_foe.png" id="dynamax_plate_foe"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/battle/hpbox_raid_foe.png" id="raid_plate_foe"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/battle/raid_shield.tscn" id="raid_shield"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/battle/hpbox_dynamax_player.png" id="dynamax_plate_own"]
 
 [node name="BattleScene" instance=ExtResource("base")]
 
@@ -37,13 +41,19 @@ mega_scene = ExtResource("mega_effect")
 z_scene = ExtResource("z_effect")
 tera_scene = ExtResource("tera_effect")
 dynamax_scene = ExtResource("dynamax_effect")
+dynamax_top_margin = 36.0
 species_scenes = Dictionary[String, PackedScene]({
 "groudon": ExtResource("primal_groudon_effect"),
 "kyogre": ExtResource("primal_kyogre_effect"),
 "rayquaza": ExtResource("mega_rayquaza_effect")
 })
 
-[node name="FarABox" parent="Ui/Hud/Singles" node_paths=PackedStringArray("dynamax_badge", "type_group", "mega_badge", "type_icons", "type_backs", "lone_type_parts", "multi_type_parts")]
+[node name="FarABox" parent="Ui/Hud/Singles" node_paths=PackedStringArray("raid_shield", "plate", "raid_stretch", "dynamax_badge", "type_group", "mega_badge", "type_icons", "type_backs", "lone_type_parts", "multi_type_parts")]
+raid_shield = NodePath("Frame/RaidShield")
+plate = NodePath("Frame/Plate")
+dynamax_plate_texture = ExtResource("dynamax_plate_foe")
+raid_plate_texture = ExtResource("raid_plate_foe")
+raid_stretch = [NodePath("Frame/Plate"), NodePath("Frame/HpBar")]
 offset_left = 20.0
 offset_right = 124.0
 mega_badge = NodePath("Frame/MegaIcon")
@@ -227,7 +237,9 @@ scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 texture = ExtResource("dynamax")
 
-[node name="NearABox" parent="Ui/Hud/Singles" node_paths=PackedStringArray("dynamax_badge", "type_group", "mega_badge", "type_icons", "type_backs", "lone_type_icon")]
+[node name="NearABox" parent="Ui/Hud/Singles" node_paths=PackedStringArray("plate", "dynamax_badge", "type_group", "mega_badge", "type_icons", "type_backs", "lone_type_icon")]
+plate = NodePath("Frame/Plate")
+dynamax_plate_texture = ExtResource("dynamax_plate_own")
 mega_badge = NodePath("Frame/MegaIcon")
 dynamax_badge = NodePath("Frame/DynamaxIcon")
 type_icons = [NodePath("Frame/TypeFrame/Type1"), NodePath("Frame/TypeFrame/Type2")]
@@ -387,7 +399,9 @@ scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 texture = ExtResource("dynamax")
 
-[node name="FarBBox" parent="Ui/Hud/Doubles" node_paths=PackedStringArray("dynamax_badge", "type_group", "mega_badge", "type_icons", "type_backs", "lone_type_parts", "multi_type_parts")]
+[node name="FarBBox" parent="Ui/Hud/Doubles" node_paths=PackedStringArray("plate", "dynamax_badge", "type_group", "mega_badge", "type_icons", "type_backs", "lone_type_parts", "multi_type_parts")]
+plate = NodePath("Frame/Plate")
+dynamax_plate_texture = ExtResource("dynamax_plate_foe")
 offset_left = 20.0
 offset_right = 124.0
 mega_badge = NodePath("Frame/MegaIcon")
@@ -571,7 +585,12 @@ scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 texture = ExtResource("dynamax")
 
-[node name="FarABox" parent="Ui/Hud/Doubles" node_paths=PackedStringArray("dynamax_badge", "type_group", "mega_badge", "type_icons", "type_backs", "lone_type_parts", "multi_type_parts")]
+[node name="FarABox" parent="Ui/Hud/Doubles" node_paths=PackedStringArray("raid_shield", "plate", "raid_stretch", "dynamax_badge", "type_group", "mega_badge", "type_icons", "type_backs", "lone_type_parts", "multi_type_parts")]
+raid_shield = NodePath("Frame/RaidShield")
+plate = NodePath("Frame/Plate")
+dynamax_plate_texture = ExtResource("dynamax_plate_foe")
+raid_plate_texture = ExtResource("raid_plate_foe")
+raid_stretch = [NodePath("Frame/Plate"), NodePath("Frame/HpBar")]
 offset_left = 20.0
 offset_right = 124.0
 mega_badge = NodePath("Frame/MegaIcon")
@@ -755,7 +774,9 @@ scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 texture = ExtResource("dynamax")
 
-[node name="NearABox" parent="Ui/Hud/Doubles" node_paths=PackedStringArray("dynamax_badge", "type_group", "mega_badge", "type_icons", "type_backs", "lone_type_icon")]
+[node name="NearABox" parent="Ui/Hud/Doubles" node_paths=PackedStringArray("plate", "dynamax_badge", "type_group", "mega_badge", "type_icons", "type_backs", "lone_type_icon")]
+plate = NodePath("Frame/Plate")
+dynamax_plate_texture = ExtResource("dynamax_plate_own")
 mega_badge = NodePath("Frame/MegaIcon")
 dynamax_badge = NodePath("Frame/DynamaxIcon")
 type_icons = [NodePath("Frame/TypeFrame/Type1"), NodePath("Frame/TypeFrame/Type2")]
@@ -915,7 +936,9 @@ scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 texture = ExtResource("dynamax")
 
-[node name="NearBBox" parent="Ui/Hud/Doubles" node_paths=PackedStringArray("dynamax_badge", "type_group", "mega_badge", "type_icons", "type_backs", "lone_type_icon")]
+[node name="NearBBox" parent="Ui/Hud/Doubles" node_paths=PackedStringArray("plate", "dynamax_badge", "type_group", "mega_badge", "type_icons", "type_backs", "lone_type_icon")]
+plate = NodePath("Frame/Plate")
+dynamax_plate_texture = ExtResource("dynamax_plate_own")
 mega_badge = NodePath("Frame/MegaIcon")
 dynamax_badge = NodePath("Frame/DynamaxIcon")
 type_icons = [NodePath("Frame/TypeFrame/Type1"), NodePath("Frame/TypeFrame/Type2")]
@@ -1074,3 +1097,17 @@ offset_bottom = 21.5
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 texture = ExtResource("dynamax")
+
+[node name="RaidShield" parent="Ui/Hud/Singles/FarABox/Frame" instance=ExtResource("raid_shield")]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 30.0
+offset_right = 111.0
+offset_bottom = 38.0
+
+[node name="RaidShield" parent="Ui/Hud/Doubles/FarABox/Frame" instance=ExtResource("raid_shield")]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 30.0
+offset_right = 111.0
+offset_bottom = 38.0

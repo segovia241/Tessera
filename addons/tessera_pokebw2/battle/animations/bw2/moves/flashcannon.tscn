@@ -1,0 +1,193 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/animations/bw2/t_bw2_move_animation.gd" id="1"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/battle/scene/effects/bw2/sfx/w179_03.ogg" id="2"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/battle/scene/effects/bw2/sfx/w015_01.ogg" id="3"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/battle/scene/effects/bw2/sfx/w129_04.ogg" id="4"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/battle/scene/effects/bw2/sfx/w121_01.ogg" id="5"]
+
+[sub_resource type="Animation" id="anim_0"]
+resource_name = "variant_0"
+length = 5.1
+step = 0.0166667
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0333333, 2.36667, 4.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [1, 9, 16, 0, 8],
+"method": &"camera_preset"
+}, {
+"args": [1, 11, 16, 0, 8],
+"method": &"camera_preset"
+}, {
+"args": [1, 8, 16, 0, 8],
+"method": &"camera_preset"
+}]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 4.38333),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [4, 0, 13, 2, Color(0, 0, 0, 1)],
+"method": &"stage_fade"
+}, {
+"args": [4, 13, 0, 2, Color(0, 0, 0, 1)],
+"method": &"stage_fade"
+}]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0166667, 2.78333, 3.3, 3.31667, 4.41667, 4.43333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"values": [{
+"args": [&"all", true],
+"method": &"shadow_vanish"
+}, {
+"args": [&"defender", true],
+"method": &"mon_pause"
+}, {
+"args": [&"defender", 2, Vector2(-0.199951, 0.199951), 2, 0, 8],
+"method": &"mon_scale"
+}, {
+"args": [&"defender", 2, Vector2(0.199951, 0), 2, 0, 10],
+"method": &"mon_move"
+}, {
+"args": [&"attacker", false],
+"method": &"shadow_vanish"
+}, {
+"args": [&"all", false],
+"method": &"mon_pause"
+}]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.15, 0.166667, 0.183333, 0.2, 0.216667, 0.233333, 0.25, 2.35, 2.66667, 2.76667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"values": [{
+"args": [609, 0, &"attacker", &"attacker", 2, 1, 1, 1, 1],
+"method": &"emit"
+}, {
+"args": [609, 1, &"attacker", &"attacker", 2, 1, 1, 1, 1],
+"method": &"emit"
+}, {
+"args": [609, 2, &"attacker", &"attacker", 2, 1, 1, 1, 1],
+"method": &"emit"
+}, {
+"args": [609, 3, &"attacker", &"attacker", 2, 1, 1, 1, 1],
+"method": &"emit"
+}, {
+"args": [609, 4, &"attacker", &"attacker", 2, 1, 1, 1, 1],
+"method": &"emit"
+}, {
+"args": [610, 3, &"attacker", &"attacker", 2, 1, 1, 1, 1],
+"method": &"emit"
+}, {
+"args": [610, 2, &"attacker", &"attacker", 2, 1, 1, 1, 1],
+"method": &"emit"
+}, {
+"args": [610, 0, 1, &"attacker", &"defender", 2, 16, 0, 0.600098, 1, 0, false],
+"method": &"emit_moving"
+}, {
+"args": [610, 1, &"defender", &"defender", 2, 1, 1, 0.600098, 1],
+"method": &"emit"
+}, {
+"args": [610, 1, &"defender", &"defender", 2, 1, 1, 0.600098, 1],
+"method": &"emit"
+}]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.05, 0.0666667, 2.65),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [ExtResource("2"), 1, &"attacker", 0, 110, 30],
+"method": &"sound"
+}, {
+"args": [ExtResource("3"), 2, &"attacker", -1000, 127, 130],
+"method": &"sound"
+}, {
+"args": [ExtResource("4"), 2, &"defender", 100, 90, 0],
+"method": &"sound"
+}]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.05, 0.0666667, 2.65),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [1, 0, 1, 110, 0, 30, 0, 0, 100],
+"method": &"sound_slide"
+}, {
+"args": [2, 0, &"attacker", &"defender", 20, 0, 0, 70],
+"method": &"sound_pan"
+}, {
+"args": [ExtResource("5"), 1, &"defender", 0, 120, 0],
+"method": &"sound"
+}]
+}
+tracks/6/type = "method"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath(".")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(3.33333, 4.45, 5.08333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [0],
+"method": &"wait_for"
+}, {
+"args": [0],
+"method": &"wait_for"
+}, {
+"args": [],
+"method": &"end"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="library"]
+_data = {
+&"variant_0": SubResource("anim_0")
+}
+
+[node name="FlashCannon" type="Node2D"]
+script = ExtResource("1")
+source = "pokebw2 res/battle/animations/moves/flash_cannon.s"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("library")
+}

@@ -343,6 +343,44 @@ sample content, so the scene shows complete in the editor (and when instantiated
 and can be moved, restyled or replaced there. Look comes from `battle_theme.tres` (type
 variations) and from the `TBattleStyle` / `TBattleData` / `TBattleSpriteProvider` resources.
 
+### B2W2's places (checked 2026-12-06)
+
+B2W2 has no 2D battle backgrounds: every place is a 3D model of `ARCID_BTLV` (`a/0/1/1`), chosen by
+`res/battle/backgrounds/{types,fields,stages}.json` (`BtlvEffectBgData` in `btlv_effect.c`): a
+zone's `battle_bg` picks a row of `types.json`, and the terrain under the player
+(`TILE_CLASS_BATTLE_TERRAINS`, `map_attr.c`: grass 5, cave floor 10, water 6, sand 8, snow 7, ice
+13; fishing sets 6, `field_encount.c`) indexes that row's `fieldIds` (the background) and
+`stageIds` (the platforms). Caves are `battle_bg` 4 (Chargestone Cave, `seaside_cave`...) and 5
+(Challenger's Cave, Giant Chasm's caves, `seaside_cave_2`); the sea routes (Route 17, Route 21)
+are `battle_bg` 8.
+
+The places drawn flat for Tessera's stage, in `scene/art/battlebacks/`:
+
+| Set | B2W2 | Background | Platforms |
+|---|---|---|---|
+| `bw2_grass` | stage 5 | `backdrops/pbs_bw2_grass.tscn` (pbs-unity's `BW2-Grass.png`, a ready 2D picture, widened by `tools/pokebw2/make_wide_backdrops.py`) | `bw2_grass_base0/1.png`, emulator (`pano_stage.py`) |
+| `bw2_cave` | Challenger's Cave's cave floor: type 5, field 5, stage 4 | `bw2_cave_bg.tscn` with `bw2_cave_backdrop.png`, emulator | `bw2_cave_base0/1.png`, emulator |
+| `bw2_water` | surfing on the sea routes: type 8, field 8, stage 8 | `bw2_water_bg.tscn` with `bw2_water_backdrop.png`, emulator | `bw2_water_base0/1.png`, emulator |
+| `bw2_cave_water` | water in a cave: type 5, stage 9 | (the cave's) | `bw2_cave_water_base0/1.png`, emulator |
+
+The emulator ones are made by `tools/pokebw2/emulator/place_capture.py` (its README has the
+steps): every battle of a copy of the ROM uses the field and stage asked for, and a move's
+animation is replaced by a script that hides the Pokémon and turns the camera, from its default
+place, to thirteen views, showing in each the field alone and the stage alone. As the camera only
+turns, each view is reprojected exactly onto the default camera's picture plane; the background
+covers the whole area the battle camera shows (640x340 DS pixels drawn at x2, 1280x680, centred on
+the screen) and matches the DS pixel for pixel in the default view. Not reproduced: the field's and
+the stage's animations (the sea's waves, the water platforms' ripples) are taken out for the shot,
+so the pictures are still, at the animations' rest; the type's light by time of day (the sea is
+shot by day, Aspertia's light: the patched opening battle happens there); the cave background was
+shot from Challenger's Cave's row only (Chargestone Cave, `battle_bg` 4, has field 4).
+
+`TBw2BattleScreen.battleback` takes a B2W2 set first when it is there: a cave (`cave` environment
+or terrain) shows `bw2_cave`, surfing outside a cave `bw2_water`, water in a cave the cave's
+background with `bw2_cave_water`; Essentials' `cave1`, `water` and `cave1_water` otherwise. A set
+brings its background as `<set>_bg.tscn`. Other B2W2 places (sand, snow, indoors, the League...)
+are not shot yet; the same tool makes them.
+
 NoomEngine's scene, by contrast, builds its battlers, bases and HP-box parts in `@tool` scripts
 (`BattleStageView._layout_battlers`, editor preview silhouettes, setters that rebuild on every
 inspector change). Positions live in exported numbers (spreads, shifts, offsets) instead of nodes,
@@ -449,6 +487,65 @@ Ports of NoomEngine's `MegaEvolutionEffect`, `DynamaxEffect` and `MegaCutin`.
   `dynamax_settle`. The effect then stays as the aura; `-end` plays `shrink(restore)`. The aura
   frees itself when the slot shows another Pokémon, its size is reset or the sprite is hidden (a
   faint or a switch without an end event).
+  - **A trainer's Pokémon** (`TBattlePresenter.foe_comeback`, set by `TBw2WildBattle` in a
+    trainer battle): between `begin` (the Pokémon goes into its Ball) and `burst`, the trainer comes
+    back on the stage (`_trainer_back(class, true)`: no camera move, the HUD left hidden),
+    `BATTLE_MSG_WITHDREW` is said, the trainer goes (`trainers_leave`, effect 0x239) and the Ball is
+    thrown as a trainer sends a Pokémon out: B2W2's Ball spinning where it opens (effect 008, the
+    particles of `send_out`), `TBattleEffects.dynamax_ball_size` (2) times as big and tinted
+    `dynamax_ball_tint`. The effect then only opens it (`TBattleDynamaxEffect.ball_thrown`): the
+    Dynamax energy, the growth in steps, the landing and the cry. B2W2's foe trainers have no
+    throwing frames (their sprites have two sequences, appearing and standing). The ability
+    pop-ups are hidden as a Dynamax starts.
+  - **Camera**: Kuronia's effect focuses the Pokémon (`TBattleCamera.focus`) and, for a foe,
+    keeps the focus until the energy is out, then goes back to the default framing. The giant is
+    fitted under `TBattleEffects.dynamax_top_margin` (Kuronia: 36 pixels from the top of the screen
+    as the camera shows it, `fit_giant(slot, true)`), never under `giant_min` (0.8) times its
+    usual size: a big Gigantamax sheet may be drawn smaller than its usual size. `TBattleSlot.giant`
+    says it is Dynamaxed (its aura stays while it is set).
+- **Dynamax raid** (`raidbattle SPECIES LEVEL [gmax]` in PKS, or the context key `raid` of
+  `TBw2WildBattle`): Showdown has no raid rules, so `TBw2WildEngine` adds them. The foe gets the
+  `dynamax` volatile before the first turn with `turns = RAID_TURNS` (`_raid_begin`, on
+  `battle.endTurn`), so it never ends. The
+  presenter (`raid`, `raid_gigantamax`) shows it giant from its first frame
+  (`TBattleEffects.dynamax_at_once`: size, colours, the Gigantamax sheet and the aura, no
+  transition) and drops the Dynamax line. Its HP box uses `raid_plate_texture`
+  (`hpbox_raid_foe.png`, `make_dynamax_hp_box.py`): `raid_stretch` parts grow by
+  `raid_extra_width`. The player has one Pokémon on the field (1v1). No Ball can be thrown during
+  the battle (`BW2_BATTLE_BALL_RAID`, in the bag and in the engine). Once it is beaten, as in Sword
+  and Shield, `TBw2WildBattle._raid_catch` brings it back at its usual size, asks
+  (`BW2_BATTLE_RAID_ASK_CATCH`, `TMessage.ask`), lets the player pick a Ball from the battle's bag and
+  throws it once: B2W2's capture (`TBw2Capture.attempt`) with the foe at 1 HP and no status; if it
+  breaks free it is gone (`BW2_BATTLE_RAID_GONE`). A species with one of `raid_sure_catch_tags`
+  (Showdown's tags: Restricted Legendary, Sub-Legendary, Mythical) is caught for sure, as in Sword and
+  Shield's Dynamax Adventures; empty, every species gets the one throw. Not interactive:
+  `raid_ball_answer`.
+  - **Barrier** (Sword and Shield's Max Raid shields; context `raid_shields`, default 3 segments,
+    `raid_shield_at`, default `[0.5]`, `raid_shield_damage`, default 0.25): when the foe's HP falls
+    to a fraction the hit that gets there stops at it (`_raid_damage`, on the actions'
+    `getDamage`) and the barrier goes up (`|-bw2raidshield|<ident>|<segments>`, written after the
+    damage by `_raid_spread_damage`, on `battle.spreadDamage`). While it stands a move's damage is
+    multiplied by `raid_shield_damage` (never enough to make it faint) and each hit breaks a
+    segment, a Max Move two
+    (`|-bw2raidbreak|<ident>|<left>`); the last one lowers the foe's Defense and Special Defense
+    two stages. The battle shows the segments on the foe's box (`TBattleHpBox.raid_shield`, a
+    `TBattleRaidShield`: Kuronia's `raid_shield.tscn` under the long plate, one
+    `raid_shield_segment.tscn` per segment, `art/battle/raid_shield.png` drawn for it), with the
+    lines `BW2_BATTLE_RAID_SHIELD` and `BW2_BATTLE_RAID_SHIELD_GONE`. Its sounds are B2W2's:
+    Reflect's (`SEQ_SE_W112_02`, `reflect.s`) when it goes up and the shatter of Brick Break's
+    last hit (`SEQ_SE_W368_01`, `brick_break.s`) when segments break, both already rendered in
+    `effects/bw2/sfx` by the pokebw2 tools.
+  - **Actions a turn**: the foe acts once when the raid is fought alone, as in Sword and Shield,
+    and twice when a team fights it (`TBw2WildEngine.raid_actions_for(players)`, from the
+    context's `raid_players`, 1 by default; `raid_actions` overrides it). Raids fought by a team
+    (players together, as the multiplayer follow) are not built yet: this is their rule. With 2 or
+    more, before the end of each turn
+    (`_run_action`, on the `residual` action) the foe uses one more of its damaging moves with
+    PP, at random on the battle's numbers, as a Max Move while Dynamaxed (`|-bw2raidagain|<ident>` and
+    `BW2_BATTLE_RAID_AGAIN` before it). Sword and Shield's foe does not move twice; its extra
+    actions cancel stat changes, which is not done.
+  - Not kept: several players and the four on one side, the ten-turn limit, the foe's immunity to
+    status while the barrier stands.
 - **Terastallization and Z-Power**: `TBattleEffects.tera_scene` and `z_scene` are optional scenes
   of a game's own (empty: the built-in pulse). A scene with `terastallize(slot, speed, color)` or
   `z_power(slot, speed)` is instanced and awaited; the Z one stays until
@@ -463,6 +560,8 @@ Ports of NoomEngine's `MegaEvolutionEffect`, `DynamaxEffect` and `MegaCutin`.
   and a change of types slides `type_group` out by `type_hide_offset` and back in
   `type_change_time`. `mega_badge_species` gives a species its own badge picture (the primal
   symbols) and the badge pops in over `mega_appear_time`.
+  `plate` and `dynamax_plate_texture` swap the box's plate picture while the Pokémon is
+  Dynamaxed (Kuronia's red plates), and put the box's own back when it ends.
 - **Speed**: every tween and the effects' clock use the presenter's `speed`. At speed 0, without
   the scene, or with a hidden sprite, `TBattleEffects` applies the change at once (the old pulse
   and red flash) and the presenter only records the trainer's lines.
@@ -514,7 +613,21 @@ sandstorm, played when the weather starts and never on the turns it goes on.
   Overcoat, Safety Goggles and the weather's own abilities (Sand Veil, Sand Rush, Sand Force; Ice
   Body, Snow Cloak) protect too. Rain, sun and snow hurt nobody.
 
+- **The map's weather** (`TBw2WildBattle.field_of`, as La Base de Sky's `pbPrepareBattle` and
+  `OVERWORLD_WEATHER_SETS_BATTLE_TERRAIN`): rain and downpour → rain; thunderstorm → rain and
+  Electric Terrain; snow and blizzard → snow; sandstorm → sandstorm; harsh sun → sun; fog → Misty
+  Terrain (Showdown has no fog). Read from `TWeather.current(map)` unless the context gives
+  `battle_weather` / `battle_terrain`. `TBw2WildEngine` starts them after the first action (after
+  the send-outs, before abilities, with the "started" lines), with no end; as Sky's
+  `DEFAULT_WEATHER_AND_TERRAIN_CANNOT_BE_REPLACED`, only a primal weather replaces it, and it comes
+  back when that one ends. Sky's continuous weather animation (every 600 frames) is not done.
+
 ### Field effects (`effects/field/`)
+
+Terrains (`TBattleTerrainEffect`) are Tessera's own. After the room, their layer of light stays at
+`lasting_strength` (0.3) of its strength while the terrain lasts (`persistent`, group `terrain`), so
+a terrain started by the map (a storm's Electric Terrain) is seen on later turns; `TBattleEffects.field`
+stops it when the terrain ends or another replaces it.
 
 `-fieldstart` plays the scene `TBattleEffects.field_scenes` has for the effect's Showdown id, on the
 layout shown and before the message; `-fieldend` ends a persistent one. `TBattleFieldEffect` is
@@ -573,6 +686,18 @@ frames.
   `speed` scales every duration (0 = instant). Messages are translation keys with named arguments;
   Pokémon of the other side are named through `BATTLE_FOE_NAME` and the first letter is capitalized.
   Event types without a case only update the state. `play(event)` can be overridden.
+- A message is typed into `TBattleMessageBox`'s label laid out whole before the first letter
+  shows (`visible_characters_behavior = VC_CHARS_AFTER_SHAPING`, set by the script): each word is
+  typed on the line where it ends, never started on one line and moved to the next when it stops
+  fitting. pokebw2's battle texts have their line breaks written in the message data
+  (`res/text/system/0018.txt`, "It's super effective on\n{0102:0}!"), and `BtlvScu_StartMsg`
+  (`btlv_scu.c`) gives the whole string to a `PrintStream`, which only reveals it letter by letter.
+  Tessera's CSV texts have no breaks (they are translated and names vary in length), so the label
+  wraps them on the full text instead. Checked by `test_battle_scene` ("message wrap").
+- The silent `-heal` the simulator sends right after `-start|...|Dynamax` and `-end|...|Dynamax`
+  (`conditions/dynamax.gd`: the HP grows by the Dynamax Level ratio and goes back) only moves the
+  HP bar: no heal effect, no heal sound and no message. Any other silent `-heal` with no source is
+  still shown as an item used from the Bag.
 - `request_received` is stored and opened when the presenter is idle (one deferred call later, so
   events emitted in the same frame are played first, whatever order the client used). WAIT shows
   the waiting text; TEAM_PREVIEW the party menu (leads, then the rest: `team 213456`); MOVE and
@@ -621,6 +746,10 @@ frames.
   move, faints or leaves. A target an animation leaves hidden without being away (Dragon Rush) is
   back when it takes the damage (B2W2's damage blink, `BtlvEffect_BlinkTask`), and nobody starts a
   turn hidden unless away (Sky Drop failing on a Pokémon too heavy).
+  When the wait is skipped (Solar Beam in the sun, a Power Herb) Showdown writes the strike as
+  `-anim` after the `-prepare`: the presenter plays its second variant there, so the charge and the
+  hit play in the same turn as in B2W2 (before 2026-12-06 `-anim` was silent and only the charge
+  showed).
 - Cost: no `_process` except the animated sprites (see Sprites) and the camera while it moves or
   the player is choosing (see `BATTLE_CAMERA.md`); idle costs nothing else. Allocation happens only when an event plays
   (message strings, a `Tween` per animation).

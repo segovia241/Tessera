@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/scene/backdrops/t_battle_backdrop.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/battlebacks/bw2_cave_backdrop.png" id="2_image"]
+
+[node name="Bw2Cave" type="Node2D" node_paths=PackedStringArray("image")]
+script = ExtResource("1_script")
+image = NodePath("Picture")
+
+[node name="Picture" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(320, 180)
+texture = ExtResource("2_image")

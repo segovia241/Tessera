@@ -23,9 +23,13 @@ extends TBattleDynamaxEffect
 @export var hp_boxes_time: float = 0.2
 
 @export_group("Camera")
-## The camera goes to the Pokémon while it leaves and back to the whole field as the Ball is
-## thrown, so the giant is seen whole when it grows and lands.
+## The camera goes to the Pokémon while it leaves and, for the player's, back to the default
+## framing as the Ball is thrown, so the giant is seen whole when it grows and lands.
 @export var focus_camera: bool = true
+## A Pokémon on the far side keeps the focus until it has landed and the energy is out, so the giant
+## is seen whole and the camera does not move while it grows (the default framing, where the
+## camera goes back, is close and took the giant foe out of the picture behind the player's
+## Pokémon). The giant is fitted to the focus (`TBattleEffects.dynamax_top_margin`).
 
 @export_group("Leaving")
 ## The Pokémon's size when its light has closed into a point, just before it goes out.
@@ -35,6 +39,14 @@ extends TBattleDynamaxEffect
 ## How high the thrown Ball's arc goes over the straight line, in Pokémon heights.
 @export var throw_arc: float = 0.6
 @export var throw_turns: float = 2.0
+## A foe's Ball comes from its trainer, who stands behind it out of the picture: it falls from above
+## the foe (this many Pokémon heights over its feet) instead of being thrown from the side, as the
+## player's comes from the player at the bottom left.
+@export var foe_drop_height: float = 2.8
+## The thrown Ball stays this far inside the stage (`stage`, the layout's size), so a far
+## Pokémon's Ball is not thrown from out of the picture.
+@export var throw_margin: float = 24.0
+@export var stage: Vector2 = Vector2(640.0, 360.0)
 ## Empty: the battle's sound of a thrown Ball.
 @export var sound_throw: AudioStream
 
@@ -46,7 +58,8 @@ extends TBattleDynamaxEffect
 @export var dark_modulate: Color = Color(0.62, 0.16, 0.3)
 @export var growth_time: float = 0.22
 @export var growth_pause: float = 0.28
-## How high over its place the Pokémon grows, in giant heights.
+## How high over its place the Pokémon grows, in giant heights (less when that would take its top
+## out of the stage).
 @export var air_height: float = 0.2
 ## The light behind the Pokémon at each step.
 @export var pulse_color: Color = Color(1.0, 0.45, 0.8)
@@ -115,6 +128,12 @@ func darken_stage() -> void:
 	if focus_camera and camera != null:
 		await camera.focus(slot)
 	await super.darken_stage()
+
+
+func _release_camera() -> void:
+	var camera: TBattleCamera = _camera()
+	if focus_camera and camera != null:
+		camera.release()
 
 
 ## The battle's effects (the presenter's), or null: their sounds of a Ball and of a landing.
@@ -217,31 +236,42 @@ func recall() -> void:
 func burst(grow: Callable = Callable()) -> void:
 	_phase = PHASE_THROW
 	_rays = 0.0
-	var camera: TBattleCamera = _camera()
-	if focus_camera and camera != null:
-		camera.release()
+	if slot.near:
+		_release_camera()
 	var side: float = -1.0 if slot.near else 1.0
 	var big: float = ball_grow * ball_scale
 	var from: Vector2 = _ball_position + Vector2(side * maxf(box.size.x, 80.0) * 1.4, maxf(box.size.y, 60.0) * 0.5)
 	var top: Vector2 = _ball_position + Vector2(0.0, -maxf(box.size.y, 60.0) * 1.1)
 	var arc: float = maxf(box.size.y, 60.0) * throw_arc
+	if not slot.near:
+		from = _ball_position + Vector2(0.0, -maxf(box.size.y, 60.0) * foe_drop_height)
+		arc = 0.0
 	_ball.scale = Vector2(big, big)
 	_ball.rotation = 0.0
 	_ball.modulate = Color(1.0, 0.62, 0.66, 1.0)
 	_ball_glow.scale = Vector2.ONE * big * 0.9
+	if ball_thrown:
+		from = _ball_position
+		top = _ball_position
+		arc = 0.0
+		_ball.visible = false
+	var inside: Rect2 = Rect2(Vector2.ONE * throw_margin, stage - Vector2.ONE * throw_margin * 2.0)
 	var fly: Callable = func(along: float) -> void:
 		var spot: Vector2 = from.lerp(top, along) + Vector2(0.0, -arc * sin(PI * along))
+		if inside.size.x > 0.0 and inside.size.y > 0.0:
+			spot = spot.clamp(inside.position, inside.end)
 		_ball.position = spot
 		_ball.rotation = side * TAU * throw_turns * along
 		_ball_glow.position = spot
 	fly.call(0.0)
 	var effects: TBattleEffects = _effects()
-	_play_sound(sound_throw if sound_throw != null or effects == null else effects.ball_throw_sound)
-	var throw: Tween = _tween()
-	throw.set_parallel(true)
-	throw.tween_method(fly, 0.0, 1.0, maxf(0.05, throw_time)).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	throw.tween_property(self, "_energy_light", growing_energy * 0.5, maxf(0.05, throw_time))
-	await throw.finished
+	if not ball_thrown:
+		_play_sound(sound_throw if sound_throw != null or effects == null else effects.ball_throw_sound)
+		var throw: Tween = _tween()
+		throw.set_parallel(true)
+		throw.tween_method(fly, 0.0, 1.0, maxf(0.05, throw_time)).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		throw.tween_property(self, "_energy_light", growing_energy * 0.5, maxf(0.05, throw_time))
+		await throw.finished
 	_phase = PHASE_GIANT
 	if grow.is_valid():
 		grow.call()
@@ -262,7 +292,8 @@ func burst(grow: Callable = Callable()) -> void:
 		sprite.scale = target
 		box = slot_box()
 		var place: Vector2 = sprite.position
-		sprite.position = place + _sprite_offset(Vector2(0.0, -box.size.y * air_height))
+		var lift: float = clampf(box.position.y - throw_margin * 0.25, 0.0, box.size.y * air_height)
+		sprite.position = place + _sprite_offset(Vector2(0.0, -lift))
 		var usual: float = 1.0 / maxf(1.0, slot.size_factor)
 		var steps: int = maxi(1, growth_steps)
 		sprite.scale = target * usual
@@ -307,8 +338,18 @@ func burst(grow: Callable = Callable()) -> void:
 		out.tween_property(sprite, "modulate", body_modulate, duration * 0.5).set_delay(duration * 0.1)
 	await out.finished
 	_energy_light = 0.0
+	if not slot.near:
+		_release_camera()
 	_show_boxes(1.0, hp_boxes_time)
 	await _hold(hold_time)
+
+
+## A Pokémon that comes out already Dynamaxed (a raid) has Kuronia's Dynamax colours at once.
+func appear_giant() -> void:
+	super.appear_giant()
+	slot.body_tint = body_modulate
+	if slot.sprite != null:
+		slot.sprite.modulate = body_modulate
 
 
 func _draw_layer(layer: Node2D, front: bool) -> void:

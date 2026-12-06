@@ -22,6 +22,18 @@ const EXP_SOUND_MIN: float = 16.0 / 60.0
 @export var tera_badge: Control
 @export var tera_label: Label
 @export var dynamax_badge: Control
+## The box's plate and the picture it shows while the Pokémon is Dynamaxed (a red plate of the same
+## size). Either empty: the plate never changes. B2W2 has no Dynamax.
+@export var plate: TextureRect
+@export var dynamax_plate_texture: Texture2D
+## A raid's foe box (`raid`, the battle's `raid` context): while Dynamaxed it shows
+## `raid_plate_texture` and every one of `raid_stretch` (the plate, the HP bar) and the box itself
+## grow `raid_extra_width` pixels to the right. Empty texture: a raid box looks like any other.
+@export var raid_plate_texture: Texture2D
+@export var raid_stretch: Array[Control] = []
+@export var raid_extra_width: float = 96.0
+## The raid foe's barrier (`TBattleRaidShield`), shown while it stands; empty shows none.
+@export var raid_shield: TBattleRaidShield
 @export var style: TBattleStyle
 ## The exact HP in B2W2's gauge figures, like `hp_text` (the player's box).
 @export var hp_digits: TBattleDigits
@@ -92,6 +104,10 @@ var _mega_known: bool = false
 var _mega_scale: Vector2 = Vector2.ONE
 var _mega_place: Vector2 = Vector2.ZERO
 var _mega_pop: Tween = null
+var _plate_texture: Texture2D = null
+## Set by the scene for the foe's boxes in a raid (see `raid_plate_texture`).
+var raid: bool = false
+var _raid_long: bool = false
 
 
 func _ready() -> void:
@@ -140,12 +156,37 @@ func refresh(mon: TBattleState.Mon) -> void:
 		_show_mega(mon.mega)
 	if dynamax_badge != null:
 		dynamax_badge.visible = mon.dynamaxed
+	if plate != null and dynamax_plate_texture != null:
+		if _plate_texture == null:
+			_plate_texture = plate.texture
+		plate.texture = dynamax_plate_texture if mon.dynamaxed else _plate_texture
+	_show_raid(raid and mon.dynamaxed and raid_plate_texture != null)
+	if _raid_long and plate != null:
+		plate.texture = raid_plate_texture
 	if tera_badge != null:
 		tera_badge.visible = not mon.tera_type.is_empty()
 		if tera_badge.visible:
 			tera_badge.self_modulate = style.type_color(mon.tera_type) if style != null else Color.WHITE
 			if tera_label != null:
 				tera_label.text = tr(StringName("BATTLE_TYPE_" + mon.tera_type.to_upper()))
+
+
+func _show_raid(on: bool) -> void:
+	if on == _raid_long:
+		return
+	_raid_long = on
+	if not on and raid_shield != null:
+		raid_shield.clear()
+	var grow: float = raid_extra_width if on else -raid_extra_width
+	for part: Control in raid_stretch:
+		if part != null:
+			part.offset_right += grow
+	custom_minimum_size.x += grow
+	size.x += grow
+
+
+func is_raid_long() -> bool:
+	return _raid_long
 
 
 func _show_species(mon: TBattleState.Mon) -> void:

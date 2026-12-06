@@ -172,7 +172,10 @@ func _test_terrains() -> void:
 	check(floor_under.get(3, false), "terrains: Psychic Terrain's rings are in the room's layer, under the Pokémon")
 	for text: String in ["An electric current ran across the battlefield!", "Grass grew to cover the battlefield!", "Mist swirled around the battlefield!", "The battlefield got weird!"]:
 		check(scene.presenter.messages.has(text), "terrains: message shown (%s)" % text)
-	check(_children_of("terrain").is_empty() and _children_of("RoomBackground").is_empty(), "terrains: nothing left on the stage")
+	var left: Array[Node] = _children_of("terrain")
+	var last: TBattleTerrainEffect = left[0] as TBattleTerrainEffect if left.size() == 1 else null
+	check(last != null and last.mode == 3 and last.lasting() and last.front_active() and _children_of("RoomBackground").is_empty(), "terrains: only the last terrain's light stays while it lasts, no room")
+	check(scene.presenter.effects.field_effect("psychicterrain") == last, "terrains: it ends with the terrain (TBattleEffects.field)")
 	var near_slot: TBattleSlot = scene.slot_for("p1a")
 	check(near_slot.visible and scene.slot_for("p2a").visible and is_equal_approx(near_slot.modulate.a, 1.0), "terrains: the Pokémon are back to normal")
 	await _close()
