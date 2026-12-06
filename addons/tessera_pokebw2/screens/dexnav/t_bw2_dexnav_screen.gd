@@ -3,8 +3,8 @@ extends TGameScreen
 ## The DexNav (screen id `dexnav`), after Omega Ruby / Alpha Sapphire's: the Pokémon of the place the
 ## player stands in, from its encounter table (`TBw2Encounters.table_for`), in two levels:
 ## - the sections: one `section_scene` per kind of encounter the place has (grass, dark grass,
-##   shaking grass, Surf, rippling water, fishing, rippling fishing, the three rods of other games),
-##   only the kinds with species, with how many of them the Pokédex has seen; the section under the
+##   shaking grass, water, rippling water; no fishing section: the water sections hold the rods'
+##   species too, `TBw2DexNavSearch.kinds_of`), only the kinds with species, with how many of them the Pokédex has seen; the section under the
 ##   cursor shows its species in the list and its counts in `summary_part`. Left and right move, A
 ##   enters, B closes.
 ## - inside a section: its species as a list of `row_scene` (the Pokédex's rows: a caught one in its
@@ -29,9 +29,7 @@ extends TGameScreen
 @export var section_keys: Dictionary[StringName, String] = {
 	TBw2EncounterTable.GRASS: "BW2_DEXNAV_GRASS", TBw2EncounterTable.DARK_GRASS: "BW2_DEXNAV_DARK_GRASS",
 	TBw2EncounterTable.SHAKING_GRASS: "BW2_DEXNAV_SHAKING_GRASS", TBw2EncounterTable.SURF: "BW2_DEXNAV_WATER",
-	TBw2EncounterTable.RIPPLING_SURF: "BW2_DEXNAV_RIPPLING_WATER", TBw2EncounterTable.FISHING: "BW2_DEXNAV_FISHING",
-	TBw2EncounterTable.RIPPLING_FISHING: "BW2_DEXNAV_RIPPLING_FISHING", TBw2EncounterTable.OLD_ROD: "BW2_DEXNAV_OLD_ROD",
-	TBw2EncounterTable.GOOD_ROD: "BW2_DEXNAV_GOOD_ROD", TBw2EncounterTable.SUPER_ROD: "BW2_DEXNAV_SUPER_ROD",
+	TBw2EncounterTable.RIPPLING_SURF: "BW2_DEXNAV_RIPPLING_WATER",
 }
 ## The grass section's name on a cave map.
 @export var cave_key: String = "BW2_DEXNAV_CAVE"
@@ -89,9 +87,7 @@ extends TGameScreen
 
 ## Every kind a section may show, in this order.
 const SECTION_KINDS: Array[StringName] = [TBw2EncounterTable.GRASS, TBw2EncounterTable.DARK_GRASS,
-		TBw2EncounterTable.SHAKING_GRASS, TBw2EncounterTable.SURF, TBw2EncounterTable.RIPPLING_SURF,
-		TBw2EncounterTable.FISHING, TBw2EncounterTable.RIPPLING_FISHING, TBw2EncounterTable.OLD_ROD,
-		TBw2EncounterTable.GOOD_ROD, TBw2EncounterTable.SUPER_ROD]
+		TBw2EncounterTable.SHAKING_GRASS, TBw2EncounterTable.SURF, TBw2EncounterTable.RIPPLING_SURF]
 
 var table: TBw2EncounterTable = null
 var section_nodes: Array[TBw2DexNavSection] = []
@@ -150,7 +146,7 @@ func show_table(p_table: TBw2EncounterTable, place: String) -> void:
 			child.queue_free()
 	var dex: TBw2Pokedex = TBw2Pokedex.shared()
 	for kind: StringName in SECTION_KINDS:
-		var names: PackedStringArray = species_of(table, [kind])
+		var names: PackedStringArray = species_of(table, TBw2DexNavSearch.kinds_of(kind))
 		if names.is_empty() or sections == null or section_scene == null:
 			continue
 		var node: TBw2DexNavSection = section_scene.instantiate() as TBw2DexNavSection
@@ -244,7 +240,7 @@ func select_section(index: int) -> void:
 	species.clear()
 	var kind: StringName = section_nodes[section].kind if section < section_nodes.size() else &""
 	if kind != &"":
-		for species_name: String in species_of(table, [kind]):
+		for species_name: String in species_of(table, TBw2DexNavSearch.kinds_of(kind)):
 			species.append(row_item(species_name))
 	var cursor: Vector2i = cursors.get(kind, Vector2i.ZERO)
 	selected = cursor.x
@@ -317,7 +313,7 @@ func _show_level() -> void:
 	if selected_part != null:
 		selected_part.visible = entered
 	if sections_hints != null:
-		sections_hints.visible = not entered
+		sections_hints.visible = not entered and not section_nodes.is_empty()
 	if list_hints != null:
 		list_hints.visible = entered
 	select(selected)

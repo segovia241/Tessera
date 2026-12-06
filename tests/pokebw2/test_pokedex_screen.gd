@@ -5,7 +5,7 @@ extends TTest
 ## screen (`addons/tessera_kuronia/screens/pokedex/`, skipped without that folder) opened over a record
 ## with a caught, a seen and an unseen species: its rows, the entry's parts, scrolling, the filters,
 ## A asking for the details, X playing the cry, a never seen species' entry moved to the middle;
-## Kuronia's DexNav screen over a table with grass and fishing: one section per kind present with its
+## Kuronia's DexNav screen over a table with grass, Surf and a rod: one section per kind present with its
 ## seen count, the list of a section, entering and going back, a search only for a seen species.
 
 const DEXNAV_SCENE: String = "res://addons/tessera_kuronia/screens/dexnav/kuronia_dexnav_screen.tscn"
@@ -124,17 +124,18 @@ func _test_dexnav() -> void:
 	dex.set_species("Oddish", false)
 	var table: TBw2EncounterTable = TBw2EncounterTable.new()
 	table.set_slots(TBw2EncounterTable.GRASS, _slots(["Pikachu", "Oddish", "Zubat", "Pikachu"]))
-	table.set_slots(TBw2EncounterTable.FISHING, _slots(["Magikarp"]))
+	table.set_slots(TBw2EncounterTable.SUPER_ROD, _slots(["Magikarp"]))
+	table.set_slots(TBw2EncounterTable.SURF, _slots(["Tentacool"]))
 	var screen: TBw2DexNavScreen = (load(DEXNAV_SCENE) as PackedScene).instantiate() as TBw2DexNavScreen
 	TGameScreens.push(self, screen, &"dexnav", {"table": table, "place": "PLACE_ROUTE_101"})
 	await process_frame
-	check(screen.section_nodes.size() == 2 and screen.section_nodes[0].kind == TBw2EncounterTable.GRASS and screen.section_nodes[1].kind == TBw2EncounterTable.FISHING, "dexnav: a section per kind the place has")
+	check(screen.section_nodes.size() == 2 and screen.section_nodes[0].kind == TBw2EncounterTable.GRASS and screen.section_nodes[1].kind == TBw2EncounterTable.SURF, "dexnav: a section per kind the place has, no fishing one")
 	check(screen.sections.get_child_count() == 2, "dexnav: the sample sections are replaced")
 	check(screen.section_nodes[0].count_labels[0].text == "2 / 3", "dexnav: grass, 2 of its 3 species seen (%s)" % screen.section_nodes[0].count_labels[0].text)
 	check(not screen.entered and screen.summary_part.visible and not screen.selected_part.visible, "dexnav: it opens on the sections")
 	check(screen.species.size() == 3 and str(screen.species[0].get("id", "")) == "Pikachu" and int(screen.species[0].get("num", 0)) == 25, "dexnav: grass lists its species once, with their number")
 	screen._action(&"move_right")
-	check(screen.section == 1 and screen.species.size() == 1, "dexnav: right moves to fishing")
+	check(screen.section == 1 and screen.species.size() == 2 and str(screen.species[1].get("id", "")) == "Magikarp", "dexnav: right moves to water, with the rods' species")
 	screen._action(&"move_left")
 	screen._action(&"interact")
 	check(screen.entered and screen.selected_part.visible and not screen.summary_part.visible, "dexnav: A enters the section")

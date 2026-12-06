@@ -170,13 +170,13 @@ custom_minimum_size = Vector2(150, 20)
 layout_mode = 2
 
 [node name="Name" parent="Sections/Section3/Normal"]
-text = "BW2_DEXNAV_FISHING"
+text = "BW2_DEXNAV_RIPPLING_WATER"
 
 [node name="Count" parent="Sections/Section3/Normal"]
 text = "1 / 2"
 
 [node name="Name" parent="Sections/Section3/Selected"]
-text = "BW2_DEXNAV_FISHING"
+text = "BW2_DEXNAV_RIPPLING_WATER"
 
 [node name="Count" parent="Sections/Section3/Selected"]
 text = "1 / 2"

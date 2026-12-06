@@ -56,16 +56,6 @@ func fall_asleep() -> void:
 		node.show_emote(TBw2WildEmote.Kind.SLEEP)
 
 
-## Makes it run away from the player now (a worried balloon), whatever its behavior.
-func flee() -> void:
-	if node != null and node.is_asleep():
-		node.wake()
-	mode = Mode.FLEE
-	_fled_ticks = 0
-	if node != null:
-		node.show_emote(TBw2WildEmote.Kind.WORRIED)
-
-
 func update(world: TWorld, actor: TActor) -> void:
 	if paused or TBw2Encounters.is_busy() or TBw2WildBattle.is_running() or mode == Mode.ASLEEP:
 		return

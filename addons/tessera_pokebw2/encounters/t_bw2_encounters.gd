@@ -185,8 +185,8 @@ static func _on_step_finished(actor: TActor, map: TesseraMap) -> void:
 
 
 ## What B2W2 does when the player's motion ends (`FieldEventProvider_Grid_CheckForEvent`): climb the
-## rate, then the per-step events that come first (warps, Repel), then the encounter roll. Returns
-## whether an encounter started.
+## rate, then the per-step events that come first (warps, Repel), then the encounter roll (none while
+## a DexNav search goes on, `TBw2DexNavSearch`). Returns whether an encounter started.
 static func on_motion_ended(map: TesseraMap, player: TesseraPlayer, moved: bool) -> bool:
 	if not is_active(map):
 		return false
@@ -197,7 +197,7 @@ static func on_motion_ended(map: TesseraMap, player: TesseraPlayer, moved: bool)
 		return false
 	if moved and _repel_step(map):
 		return false
-	if is_blocked(player) or not TBw2WildOverworld.allows_random(map, behavior):
+	if is_blocked(player) or not TBw2WildOverworld.allows_random(map, behavior) or TBw2DexNavSearch.of(map) != null:
 		return false
 	return try_encounter(map, player, TBw2WildPokemon.MODE_NORMAL)
 

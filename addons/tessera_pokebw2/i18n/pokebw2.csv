@@ -972,14 +972,9 @@ BW2_DEX_HINT_FILTER,Filter,Filtro
 BW2_DEXNAV_GRASS,Grass,Hierba
 BW2_DEXNAV_CAVE,Cave,Cueva
 BW2_DEXNAV_WATER,Water,Agua
-BW2_DEXNAV_FISHING,Fishing,Pesca
 BW2_DEXNAV_DARK_GRASS,Dark grass,Hierba oscura
 BW2_DEXNAV_SHAKING_GRASS,Shaking grass,Hierba que se mueve
 BW2_DEXNAV_RIPPLING_WATER,Rippling water,Agua agitada
-BW2_DEXNAV_RIPPLING_FISHING,Rippling fishing,Pesca en agua agitada
-BW2_DEXNAV_OLD_ROD,Old Rod,Caña Vieja
-BW2_DEXNAV_GOOD_ROD,Good Rod,Caña Buena
-BW2_DEXNAV_SUPER_ROD,Super Rod,Supercaña
 BW2_DEXNAV_SECTION_COUNT,{seen} / {total},{seen} / {total}
 BW2_DEXNAV_SUMMARY_SEEN,Seen: {count} / {total},Vistos: {count} / {total}
 BW2_DEXNAV_SUMMARY_CAUGHT,Caught: {count} / {total},Capturados: {count} / {total}
