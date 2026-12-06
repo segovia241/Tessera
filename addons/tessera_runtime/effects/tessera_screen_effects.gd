@@ -61,6 +61,10 @@ extends CanvasLayer
 ## a cave is darker than the open air.
 @export var underground_tint: Color = Color(0.62, 0.64, 0.76)
 @export_range(0.0, 1.0) var underground_vignette: float = 0.3
+@export_group("Map tones")
+## What each tone of a map (`TMapProperties.tone`) does to the effects, with any light and weather,
+## on top of the weather's mood; a tone not listed changes nothing.
+@export var map_tones: Array[TScreenMapTone] = []
 @export_group("Weather")
 ## What each weather does to the effects outdoors; a weather not listed changes nothing.
 @export var weather_moods: Array[TScreenWeatherMood] = []
@@ -181,7 +185,7 @@ func _light(map: TesseraMap, origin: Vector2, zoom: Vector2) -> void:
 	var tint: Color = Color.WHITE
 	if _day_on and outdoors and day_tint != null:
 		tint = day_tint.sample(fposmod(TDayTime.hour(), 24.0) / 24.0)
-	_blend_mood(map if outdoors and _weather_on else null)
+	_blend_mood(map if outdoors and _weather_on else null, map)
 	tint = Color(tint.r * _mood_tint.r, tint.g * _mood_tint.g, tint.b * _mood_tint.b)
 	var underground: bool = _day_on and lit == TMapProperties.Light.CAVE
 	if underground:
@@ -269,8 +273,9 @@ func _windows(map: TesseraMap, centre: Vector2, night: float) -> void:
 	_material.set_shader_parameter(&"window_drops", drops)
 
 
-## Moves the mood showing toward the one of `map`'s weather (none: no mood) at the blend's pace.
-func _blend_mood(map: TesseraMap) -> void:
+## Moves the mood showing toward the one of `map`'s weather (none: no mood) times the tone of
+## `toned` (the map shown, whatever its light), at the blend's pace.
+func _blend_mood(map: TesseraMap, toned: TesseraMap = null) -> void:
 	var target_tint: Color = Color.WHITE
 	var target: PackedFloat32Array = PackedFloat32Array([1.0, 1.0, 1.0, 1.0, 1.0, 0.0])
 	if map != null:
@@ -279,6 +284,16 @@ func _blend_mood(map: TesseraMap) -> void:
 			if mood != null and int(mood.weather) == weather:
 				target_tint = mood.tint
 				target = PackedFloat32Array([mood.clouds, mood.saturation, mood.contrast, mood.brightness, mood.bloom, mood.sun])
+	if toned != null:
+		var wanted: TMapProperties.Tone = toned.get_properties().tone
+		for tone: TScreenMapTone in map_tones:
+			if tone != null and tone.tone == wanted and wanted != TMapProperties.Tone.NONE:
+				target_tint = Color(target_tint.r * tone.tint.r, target_tint.g * tone.tint.g, target_tint.b * tone.tint.b)
+				target[0] *= tone.clouds
+				target[1] *= tone.saturation
+				target[2] *= tone.contrast
+				target[3] *= tone.brightness
+				target[4] *= tone.bloom
 	var pace: float = 1.0 if weather_blend_seconds <= 0.0 else clampf(_last_delta / weather_blend_seconds, 0.0, 1.0)
 	_mood_tint = Color(move_toward(_mood_tint.r, target_tint.r, pace), move_toward(_mood_tint.g, target_tint.g, pace), move_toward(_mood_tint.b, target_tint.b, pace))
 	for i: int in _mood.size():

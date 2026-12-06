@@ -33,6 +33,8 @@ const RPG_FIELDS: Array[Dictionary] = [
 	{"key": "screen_effects", "label": "APP_MAP_SCREEN_EFFECTS", "type": &"bool", "default": "true", "group": "APP_MAP_GROUP_AMBIENCE"},
 	{"key": "light", "label": "APP_MAP_LIGHT", "type": &"enum", "default": "0", "group": "APP_MAP_GROUP_AMBIENCE",
 		"options": ["APP_MAP_LIGHT_AUTO", "APP_MAP_LIGHT_OUTDOORS", "APP_MAP_LIGHT_INDOORS", "APP_MAP_LIGHT_CAVE"]},
+	{"key": "tone", "label": "APP_MAP_TONE", "type": &"enum", "default": "0", "group": "APP_MAP_GROUP_AMBIENCE",
+		"options": ["APP_MAP_TONE_NONE", "APP_MAP_TONE_SNOW"]},
 	{"key": "allow_running", "label": "APP_MAP_RUNNING", "type": &"bool", "default": "true", "group": "APP_MAP_GROUP_RULES"},
 	{"key": "allow_followers", "label": "APP_MAP_FOLLOWERS", "type": &"bool", "default": "true", "group": "APP_MAP_GROUP_RULES"},
 ]

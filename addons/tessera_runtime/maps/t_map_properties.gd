@@ -16,6 +16,9 @@ enum PlaceDisplay { NEVER, ALWAYS, ONLY_ON_CONTINUE, NOT_ON_CONTINUE }
 ## underground as `CAVE`, the rest as `OUTDOORS`); `OUTDOORS` takes the tint of the hour and cloud
 ## shadows; `INDOORS` neither; `CAVE` the caves' darker tint, the same at any hour.
 enum Light { AUTO, OUTDOORS, INDOORS, CAVE }
+## The ground the map is mostly made of, for the screen effects' colours (`TScreenMapTone`): a
+## snowfield is drawn nearly white, and the effects made for green and brown maps burn it out.
+enum Tone { NONE, SNOW }
 
 ## Translation key of the place name (in game.csv). Maps of one place share it.
 @export var place_name_key: StringName = &""
@@ -50,6 +53,8 @@ enum Light { AUTO, OUTDOORS, INDOORS, CAVE }
 @export var screen_effects: bool = true
 ## How the screen effects light this map (the hour's tint, cloud shadows, a cave's darkness).
 @export var light: Light = Light.AUTO
+## The colours the screen effects take for this map's ground (none: the effects as they are).
+@export var tone: Tone = Tone.NONE
 
 @export_group("Rules")
 ## The player may run here.

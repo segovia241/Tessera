@@ -81,6 +81,13 @@ func _test_hour(layer: TesseraScreenEffects) -> void:
 	check(sunny != null and is_equal_approx(sunny.sun, 1.0) and sunny.tint.is_equal_approx(Color.WHITE) and is_zero_approx(rain.sun),
 		"harsh sun brings the effects' sunlight with no tint; rain brings none")
 	check(TScreenEffects.draws_sun(), "and the weather's own yellow tint stays out while the effects draw the sun")
+	var snowy: TScreenMapTone = null
+	for tone: TScreenMapTone in layer.map_tones:
+		if tone.tone == TMapProperties.Tone.SNOW:
+			snowy = tone
+	check(snowy != null and snowy.bloom <= 0.2 and snowy.brightness < 1.0 and snowy.contrast > 1.0,
+		"the snow tone keeps little of the glow, darkens a little and raises the contrast")
+	check_eq(int(TMapProperties.new().tone), int(TMapProperties.Tone.NONE), "a map has no tone unless it is given one")
 	var lamp: TesseraLight = TesseraLight.new()
 	root.add_child(lamp)
 	check(lamp.is_in_group(TesseraLight.GROUP), "a light joins the lights' group")

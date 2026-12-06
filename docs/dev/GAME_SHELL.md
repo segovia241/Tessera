@@ -190,6 +190,13 @@ measured again on the emulator). Continue puts the player on the saved map and c
   from `lights_from` to `lights_full`, and the shader adds up to 16 lights (`lights[]`: map pixel
   and radius; `light_colours[]`), the nearest to the view among the map's `TesseraLight` nodes,
   clamped at 1.25; saturation and contrast ease toward 1 as the tint darkens (`tint_calm`).
+  Map tones (`map_tones`, a `TScreenMapTone` each): a map whose properties name a tone
+  (`TMapProperties.tone`; the map editor's Colour tone) multiplies the tint, cloud shadows,
+  saturation, contrast, brightness and bloom by that tone's, with any light and on top of the
+  weather's mood, blended at the same pace. `SNOW` is the first: a map that is nearly all snow is
+  over the bloom's threshold everywhere and the bloom (1.3 with the snow weather) burnt it to
+  white, so the tone keeps a tenth of the bloom, lowers the brightness a little and raises the
+  contrast so the trees stand off the ground (looked at with the snow forest map at 12, 18 and 22).
   Maps lit as indoors keep `indoor_bloom` (0) of the bloom: captures of the template's interiors
   (centre, mart, house, lab) showed their light floors, over the threshold almost everywhere, washed
   out by it.

@@ -28,6 +28,7 @@ behaviour are kept; the new fields were added after them.
 | `weather_fade_time` | `weather_fade_time` (new) | rpg | stored; no weather effects yet |
 | `environment` (ground, cave, indoor) | `kind` (rpg) and `battle_environment` (new, pokebw2) | both | indoor → `Kind.INDOOR`, cave → `Kind.UNDERGROUND`; `TBw2MapProperties.environment()` derives it from `kind` unless set |
 | `post_fx` | `screen_effects` (new) | rpg | stored; no screen effects yet |
+| — | `tone` (`Tone`: none, snow; new) | rpg | the colours the screen effects take for the map's ground (`TScreenMapTone`, GAME_SHELL.md) |
 | `post_fx_material` | not ported | | a material belongs to the effects system when it exists |
 | `b2w2_camera`, `camera_settings` | not ported | | Tessera has no B2W2 perspective camera; `TesseraMap.camera_zoom` and `camera_margin` are the camera of a map |
 | `sound_effects` | `sound_effects` (new), `sound(name)` | rpg | |

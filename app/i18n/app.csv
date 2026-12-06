@@ -638,6 +638,9 @@ APP_MAP_LIGHT_AUTO,By kind of place,Según el tipo de lugar
 APP_MAP_LIGHT_OUTDOORS,Outdoors (hour and clouds),Exterior (hora y nubes)
 APP_MAP_LIGHT_INDOORS,Indoors (none),Interior (ninguna)
 APP_MAP_LIGHT_CAVE,Cave (dark),Cueva (oscura)
+APP_MAP_TONE,Colour tone,Tono de color
+APP_MAP_TONE_NONE,None,Ninguno
+APP_MAP_TONE_SNOW,Snow,Nieve
 APP_CREATURES_MODULE,Creatures,Criaturas
 APP_CREATURES_TAB,Species,Especies
 APP_CREATURES_SEARCH,Search by name or number,Buscar por nombre o número
