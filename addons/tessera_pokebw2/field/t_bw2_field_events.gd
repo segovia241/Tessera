@@ -3,13 +3,16 @@ extends RefCounted
 ## The scripts of `TBw2FieldEvent` characters and the commands they use: `finditem` (the runtime's)
 ## for item balls and hidden items, `berrytree(item, quantity, key)` for berry trees (its berries
 ## once a day), `setwildbattle(species, level)` and `dowildbattle` for static Pokémon (the wild
-## battle with its transition; won or caught, the character goes away through its flag).
+## battle with its transition; won or caught, the character goes away through its flag), and
+## `raidbattle(species, level[, gmax])`: the same wild battle as a raid (`TBw2WildBattle` context
+## `raid`), the Pokémon Dynamaxed for the whole battle, Gigantamaxed with `gmax` when it can be.
 @warning_ignore_start("integer_division")
 
 const PROGRAM_PREFIX: String = "bw2-event://"
 const BERRY_TEXT_PREFIX: String = "bw2_berry_day_"
 const KEY_BERRY_EMPTY: StringName = &"BW2_BERRY_TREE_EMPTY"
 const SECONDS_PER_DAY: int = 86400
+const GMAX_ARG: String = "gmax"
 
 static var _wild_species: String = ""
 static var _wild_level: int = 0
@@ -18,6 +21,7 @@ static var _wild_level: int = 0
 static func register() -> void:
 	TScript.register("setwildbattle", set_wild_battle)
 	TScript.register("dowildbattle", do_wild_battle)
+	TScript.register("raidbattle", raid_battle)
 	TScript.register("berrytree", berry_tree)
 
 
@@ -46,14 +50,28 @@ static func set_wild_battle(_ctx: TScriptContext, a: PackedStringArray) -> Varia
 ## Starts the wild battle `setwildbattle` set up and waits for it; VAR_RESULT is 1 when it was won
 ## or the Pokémon caught, and then the talked-to character goes away.
 static func do_wild_battle(ctx: TScriptContext, _a: PackedStringArray) -> Variant:
+	return _play_wild(ctx, "dowildbattle", TPokemon.create(_wild_species, _wild_level), _wild_species, {})
+
+
+## A raid against `species` at `level` (the third argument `gmax`: its Gigantamax form when its
+## species has one); VAR_RESULT and the talked-to character as `dowildbattle`.
+static func raid_battle(ctx: TScriptContext, a: PackedStringArray) -> Variant:
+	var species: String = TScriptCommands.arg(a, 0)
+	var wild: TPokemon = TPokemon.create(species, int(TScriptCommands.arg(a, 1, "5")))
+	if wild != null:
+		wild.gigantamax = TScriptCommands.arg(a, 2).to_lower() == GMAX_ARG
+	return _play_wild(ctx, "raidbattle", wild, species, {"raid": true})
+
+
+static func _play_wild(ctx: TScriptContext, command: String, wild: TPokemon, species: String, extra: Dictionary) -> Variant:
 	var player: TesseraPlayer = ctx.player()
-	var wild: TPokemon = TPokemon.create(_wild_species, _wild_level)
 	if wild == null or player == null or ctx.map == null or TParty.current().first_able() < 0:
-		ctx.fail("dowildbattle: no such Pokémon '%s' or no party" % _wild_species)
+		ctx.fail("%s: no such Pokémon '%s' or no party" % [command, species])
 		TScript.set_var(TScript.RESULT, 0)
 		return null
 	TBw2WildBattle.last_outcome = &""
 	var battle_context: Dictionary = {"terrain": TBw2WildBattle.TERRAIN_GRASS, "environment": &"ground"}
+	battle_context.merge(extra, true)
 	TBw2Encounters.play(ctx.map, player, [wild] as Array[TPokemon], battle_context, TBw2EncounterTransition.Effect.CAVE)
 	var target: TesseraActor = ctx.target
 	return func() -> bool:

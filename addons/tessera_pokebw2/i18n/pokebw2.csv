@@ -541,6 +541,7 @@ TESTMAP_SEASON_BACK,The world went back a season. Go through the door and come b
 TESTMAP_SEASON_CLOCK,The world's season follows the clock again.,La estación del mundo vuelve a seguir al reloj.
 TESTMAP_GIFTS_HELLO,Gifts for every pocket of your bag!,¡Regalos para cada bolsillo de tu mochila!
 TESTMAP_GIFTS_BYE,"Look in your bag: TMs, Key Items and Medicine.","Mira en tu mochila: MTs, objetos clave y medicinas."
+BATTLE_TEXT_CONTRACTIONS,none,de el=del;a el=al
 BW2_BATTLE_WILD_NAME,the wild {name},el {name} salvaje
 BW2_BATTLE_WILD_APPEARED,A wild {pokemon} appeared!,¡Ha aparecido un {pokemon} salvaje!
 BW2_BATTLE_PLAYER,Player,Jugador
@@ -570,6 +571,12 @@ BW2_BATTLE_DID_NOT_LEARN,{pokemon} did not learn {move}.,{pokemon} no ha aprendi
 BW2_BATTLE_BALL_TWO_TARGETS,It's no good! It's impossible to aim when there are two Pokémon!,¡No es posible! ¡No se puede apuntar cuando hay dos Pokémon!
 BW2_BATTLE_BALL_HIDDEN,It's no good! It's impossible to aim at a Pokémon that's not in sight!,¡No es posible! ¡No se puede apuntar a un Pokémon que no está a la vista!
 BW2_BATTLE_BALL_NO_ROOM,There is no room left in the PC!,¡No queda sitio en el PC!
+BW2_BATTLE_BALL_RAID,The Pokémon is too strong! You can't throw a Ball now!,¡El Pokémon es demasiado fuerte! ¡Ahora no puedes lanzar una Ball!
+BW2_BATTLE_RAID_ASK_CATCH,Will you try to catch {pokemon}?,¿Quieres intentar atrapar a {pokemon}?
+BW2_BATTLE_RAID_GONE,{pokemon} disappeared!,¡{pokemon} ha desaparecido!
+BW2_BATTLE_RAID_SHIELD,A mysterious barrier appeared in front of {pokemon}!,¡Una barrera misteriosa ha aparecido ante {pokemon}!
+BW2_BATTLE_RAID_SHIELD_GONE,The mysterious barrier around {pokemon} disappeared!,¡La barrera misteriosa de {pokemon} ha desaparecido!
+BW2_BATTLE_RAID_AGAIN,{pokemon} is unleashing its power again!,¡{pokemon} vuelve a desatar su poder!
 BW2_BATTLE_BAG_NOT_NOW,Juniper's words echoed... There's a time and place for everything! But not now.,Las palabras de la profesora Encina resonaron... ¡Cada cosa a su tiempo!
 BW2_BATTLE_BAG_PROMPT,Use which item?,¿Qué objeto quieres usar?
 BW2_BATTLE_ASK_NICKNAME,Give a nickname to the caught {pokemon}?,¿Quieres ponerle un mote al {pokemon} que has atrapado?

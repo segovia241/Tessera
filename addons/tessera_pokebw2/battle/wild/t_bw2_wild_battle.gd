@@ -9,7 +9,9 @@ extends RefCounted
 ## kind), `partner` (the paired companion's trainer: B2W2 makes it a double battle with the
 ## companion as partner; there is no trainer data for its team yet, so it is an ordinary double
 ## battle). Optional: `music` (an AudioStream instead of `default_music`), `dark_grass`, `fishing`,
-## `night` (else the clock and the season), `seed` (the battle seed), `speed` (the presenter's speed).
+## `night` (else the clock and the season), `seed` (the battle seed), `speed` (the presenter's speed),
+## `raid` (the wild Pokémon is Dynamaxed for the whole battle, with the long raid HP box),
+## `battle_weather` / `battle_terrain` (Showdown ids; else the weather drawn over the map, `field_of`).
 ##
 ## What `run` does, as Black 2 / White 2's wild battle (`BtlSetup_SetWildNormal`, the battle's
 ## server and client, `EventBattleLose`):
@@ -162,6 +164,15 @@ var link_client: TBattleNetClient = null
 ## `nickname_answer` is set, and the texts only go to the presenter's `messages`.
 var interactive: bool = true
 var nickname_answer: String = ""
+## The Ball thrown at a beaten raid's foe when the battle is not interactive (tests, `_raid_catch`):
+## "" throws none.
+var raid_ball_answer: String = ""
+## The beaten raid's foe was caught (`_raid_catch`).
+var raid_caught: bool = false
+## A beaten raid's foe with one of these Showdown species tags is caught for sure, as in Sword and
+## Shield's Dynamax Adventures (legendary and mythical Pokémon); the others get one throw with
+## B2W2's chance. Empty: one throw for every species.
+var raid_sure_catch_tags: PackedStringArray = PackedStringArray(["Restricted Legendary", "Sub-Legendary", "Mythical"])
 
 var _tree: SceneTree = null
 var _map_ticked: bool = true
@@ -567,7 +578,9 @@ static func trainers_leave(battle_scene: TBattleScene) -> void:
 
 ## Effect 0x270: the beaten trainer of `class_id` comes back on the layout's trainer sprite. Null
 ## when there is no sprite or its class has none imported (the line is said all the same).
-func _trainer_back(class_id: String) -> TBattleTrainerSprite:
+## `on_stage` (a trainer's Pokémon Dynamaxing, `TBattlePresenter.foe_comeback`): the camera and the
+## HUD are left as the Dynamax has them.
+func _trainer_back(class_id: String, on_stage: bool = false) -> TBattleTrainerSprite:
 	var layout: TBattleLayout = scene.layout if scene != null else null
 	var trainer: TBattleTrainerSprite = layout.foe_trainer if layout != null else null
 	if trainer == null or not trainer.setup(TBw2TrainerClasses.front_sprite(class_id)):
@@ -589,8 +602,9 @@ func _trainer_back(class_id: String) -> TBattleTrainerSprite:
 		return trainer
 	trainer.position = spot + come_from
 	trainer.modulate = Color(1.0, 1.0, 1.0, 0.0)
-	presenter.hide_ui(false)
-	if scene.camera != null:
+	if not on_stage:
+		presenter.hide_ui(false)
+	if scene.camera != null and not on_stage:
 		scene.camera.move_by(Vector3(TRAINER_BACK_CAMERA, 0.0, 0.0), TRAINER_BACK_FRAMES)
 	var coming: Tween = scene.create_tween()
 	coming.set_speed_scale(presenter.speed)
@@ -598,7 +612,8 @@ func _trainer_back(class_id: String) -> TBattleTrainerSprite:
 	coming.tween_property(trainer, "position", spot + come_from + slide, TRAINER_BACK_FRAMES / 60.0)
 	coming.tween_property(trainer, "modulate:a", 1.0, TRAINER_BACK_FRAMES / 60.0)
 	await coming.finished
-	presenter.show_ui()
+	if not on_stage:
+		presenter.show_ui()
 	return trainer
 
 
@@ -715,6 +730,34 @@ static func prize_money(team: Array[TPokemon], money_base: int) -> int:
 
 
 ## The context the engine needs (capture and running), with the clock's night when not given.
+## The battle's weather and terrain for a weather of the map (`TMapProperties.Weather`), as La Base
+## de Sky's `pbPrepareBattle` maps `$game_screen.weather_type`: rain, downpour and thunderstorm to
+## rain, snow and blizzard to snow (Sky's `HAIL_WEATHER_TYPE` 1, its Snowstorm: Showdown's
+## `snowscape`), sandstorm to sandstorm, harsh sun to sun; with `OVERWORLD_WEATHER_SETS_BATTLE_TERRAIN`
+## (generation 8 on) a thunderstorm also brings Electric Terrain and fog Misty Terrain. Showdown has
+## no fog weather. Keys `battle_weather`, `battle_terrain` (only those that apply).
+static func field_of(map_weather: int) -> Dictionary:
+	match map_weather:
+		TMapProperties.Weather.RAIN, TMapProperties.Weather.DOWNPOUR:
+			return {"battle_weather": "raindance"}
+		TMapProperties.Weather.THUNDERSTORM:
+			return {"battle_weather": "raindance", "battle_terrain": "electricterrain"}
+		TMapProperties.Weather.SNOW, TMapProperties.Weather.BLIZZARD:
+			return {"battle_weather": "snowscape"}
+		TMapProperties.Weather.SANDSTORM:
+			return {"battle_weather": "sandstorm"}
+		TMapProperties.Weather.HARSH_SUN:
+			return {"battle_weather": "sunnyday"}
+		TMapProperties.Weather.FOG:
+			return {"battle_terrain": "mistyterrain"}
+	return {}
+
+
+## A raid (`context` key `raid`): the wild Pokémon is Dynamaxed from the start to the end.
+func is_raid() -> bool:
+	return bool(context.get("raid", false))
+
+
 func engine_context() -> Dictionary:
 	var result: Dictionary = context.duplicate()
 	var terrain: StringName = StringName(context.get("terrain", TERRAIN_GRASS))
@@ -734,6 +777,8 @@ func engine_context() -> Dictionary:
 		result["dynamax"] = TGameFlags.flag(TBw2Flags.BATTLE_DYNAMAX)
 	if not result.has("terastal"):
 		result["terastal"] = TGameFlags.flag(TBw2Flags.BATTLE_TERA)
+	if not result.has("battle_weather") and not result.has("battle_terrain"):
+		result.merge(field_of(TWeather.current(map)))
 	return result
 
 
@@ -806,6 +851,7 @@ func _prepare_scene() -> void:
 	scene.allow_bag = true
 	scene.allow_run = bool(context.get("can_run", true))
 	scene.final_choices = FINAL_CHOICES
+	scene.set_raid(is_raid())
 	if is_trainer() and not (context.get("battle_lines", {}) as Dictionary).is_empty():
 		scene.before_request = _trainer_hint
 	if scene.command_menu != null:
@@ -814,6 +860,8 @@ func _prepare_scene() -> void:
 	presenter.foe_name_key = &"BW2_BATTLE_WILD_NAME"
 	presenter.foe_appear_key = &"BW2_BATTLE_WILD_APPEARED"
 	presenter.foes_first = true
+	presenter.raid = is_raid()
+	presenter.raid_gigantamax = is_raid() and not wild.is_empty() and wild[0].gigantamax
 	presenter.announce_end = false
 	if is_trainer():
 		presenter.foe_name_key = &"BATTLE_FOE_NAME"
@@ -823,6 +871,10 @@ func _prepare_scene() -> void:
 			presenter.foe_names = PackedStringArray([str(context.get("trainer_name", "")), str(context.get("partner_name", ""))])
 		presenter.foe_intro = _trainer_intro
 		presenter.foe_leave = _trainer_leave
+		presenter.foe_comeback = func() -> TBattleTrainerSprite:
+			return await _trainer_back(str(context.get("trainer_class", "")), true)
+		presenter.foe_comeback_leave = func() -> void:
+			await trainers_leave(scene)
 	presenter.exp_fraction_for = exp_fraction
 	presenter.own_intro = _player_intro
 	presenter.ball_states = func(own: bool) -> Array[int]:
@@ -840,6 +892,9 @@ func _prepare_scene() -> void:
 		TBw2WildEngine.EVENT_LEVEL: _play_level,
 		TBw2WildEngine.EVENT_LEARN: _play_learn,
 		TBw2WildEngine.EVENT_NO_LEARN: _play_no_learn,
+		TBw2WildEngine.EVENT_RAID_SHIELD: _play_raid_shield,
+		TBw2WildEngine.EVENT_RAID_BREAK: _play_raid_break,
+		TBw2WildEngine.EVENT_RAID_AGAIN: _play_raid_again,
 	}
 	scene.bag_requested.connect(_on_bag)
 	scene.run_requested.connect(_on_run)
@@ -925,6 +980,29 @@ func _play_item(event: TBattleEvent) -> void:
 func _play_healed(event: TBattleEvent) -> void:
 	await _set_condition(event.actor, event.arg(1))
 	await _say(&"BW2_BATTLE_HP_RESTORED", {"pokemon": scene.presenter.name_of(event.actor)})
+
+
+## A raid's barrier goes up on the foe's box (`TBattleHpBox.raid_shield`) with its line.
+func _play_raid_shield(event: TBattleEvent) -> void:
+	var box: TBattleHpBox = _hp_box(event.actor)
+	await _say(&"BW2_BATTLE_RAID_SHIELD", {"pokemon": scene.presenter.name_of(event.actor)})
+	if box != null and box.raid_shield != null:
+		await box.raid_shield.raise(int(event.arg(1)))
+
+
+## Segments of a raid's barrier break; the line when none is left (its defences falling come next).
+func _play_raid_break(event: TBattleEvent) -> void:
+	var box: TBattleHpBox = _hp_box(event.actor)
+	var left: int = int(event.arg(1))
+	if box != null and box.raid_shield != null:
+		await box.raid_shield.break_to(left)
+	if left == 0:
+		await _say(&"BW2_BATTLE_RAID_SHIELD_GONE", {"pokemon": scene.presenter.name_of(event.actor)})
+
+
+## A raid's foe acts again this turn.
+func _play_raid_again(event: TBattleEvent) -> void:
+	await _say(&"BW2_BATTLE_RAID_AGAIN", {"pokemon": scene.presenter.name_of(event.actor)})
 
 
 func _play_cured(event: TBattleEvent) -> void:
@@ -1313,6 +1391,8 @@ func bag_refusal(item_id: String) -> String:
 func ball_refusal() -> StringName:
 	if is_trainer():
 		return &"BW2_BATTLE_BALL_TRAINER"
+	if is_raid():
+		return StringName(TBw2WildEngine.REJECT_RAID)
 	if TParty.current().is_full() and TPokemonBoxes.shared().is_full():
 		return &"BW2_BATTLE_BALL_NO_ROOM"
 	var standing: int = 0
@@ -1390,6 +1470,10 @@ func _after_battle() -> void:
 		_:
 			if is_trainer():
 				await _trainer_won()
+			if is_raid() and await _raid_catch():
+				await _take_caught()
+				await _leave(CAUGHT)
+				return
 			await _leave(WON)
 
 
@@ -1482,6 +1566,86 @@ func _take_caught() -> void:
 		scene.presenter.messages.append(told)
 		if interactive:
 			await TMessage.show(_tree, told)
+
+
+## A beaten raid's foe may be caught, as in Sword and Shield's Max Raid Battles (no Ball is thrown
+## during the battle: `ball_refusal`): it comes back at its usual size, the player is asked
+## (`BW2_BATTLE_RAID_ASK_CATCH`), picks a Ball from the battle's bag and throws it once. The chance
+## is B2W2's capture (`TBw2Capture.attempt`) with the foe at 1 HP and no status; if it breaks free
+## it is gone (`BW2_BATTLE_RAID_GONE`). Legendary and mythical Pokémon are caught for sure
+## (`raid_sure_catch_tags`). True when it was caught (`engine.caught` then holds it).
+func _raid_catch() -> bool:
+	if wild.is_empty() or (TParty.current().is_full() and TPokemonBoxes.shared().is_full()):
+		return false
+	var pokemon: TPokemon = wild[0]
+	var shown_name: String = pokemon.species_name()
+	var slot: TBattleSlot = scene.slot_for("p2a")
+	_raid_comes_back(slot)
+	var ask: String = _text(&"BW2_BATTLE_RAID_ASK_CATCH", {"pokemon": shown_name})
+	scene.presenter.messages.append(ask)
+	var ball: String = raid_ball_answer
+	if interactive:
+		ball = ""
+		if await TMessage.ask(_tree, ask):
+			ball = await scene.choose_bag_item(TBattleBagMenu.POCKETS.find(TBattleBagMenu.BALLS))
+	var bag: TBag = TBag.current()
+	if ball.is_empty() or not bag.has(StringName(ball)):
+		return false
+	bag.remove(StringName(ball))
+	var context_now: Dictionary = engine_context()
+	var caught_species: Array = context_now.get("caught_species", [])
+	var target: Dictionary = {"ball": ball, "species": pokemon.species, "max_hp": pokemon.max_hp(), "hp": 1,
+		"status": "", "level": pokemon.level, "types": pokemon.types(), "turn": maxi(0, scene.presenter.state.turn - 1),
+		"already_caught": caught_species.has(BattleUtils.to_id(pokemon.species)), "dex_caught": int(context_now.get("dex_caught", 0)),
+		"night": bool(context_now.get("night", false))}
+	var result: Dictionary = TBw2Capture.attempt(target, func(top: int) -> int: return randi() % maxi(1, top))
+	if raid_sure_catch(pokemon.species):
+		result = {"caught": true, "shakes": TBw2Capture.MAX_SHAKES, "critical": false}
+	var is_caught: bool = bool(result["caught"])
+	await _say(&"BW2_BATTLE_USED_ITEM", {"player": player_name(), "item": _item_name(ball)})
+	if slot != null and scene.presenter.speed > 0.0:
+		await scene.presenter.effects.throw_ball(slot, int(result["shakes"]), is_caught, ball)
+	if not is_caught:
+		await _say(&"BW2_BATTLE_BALL_BROKE_FREE")
+		if slot != null and slot.sprite != null:
+			slot.sprite.visible = false
+		await _say(&"BW2_BATTLE_RAID_GONE", {"pokemon": shown_name})
+		return false
+	await _say(&"BW2_BATTLE_GOTCHA", {"pokemon": shown_name})
+	engine.caught = {"index": 0, "ball": ball, "hp": 1, "status": ""}
+	raid_caught = true
+	return true
+
+
+## Whether a beaten raid's `species` is caught for sure (`raid_sure_catch_tags`).
+func raid_sure_catch(species: String) -> bool:
+	var data: BattleSpecies = BattleDex.get_species(species)
+	if data == null:
+		return false
+	for tag: String in data.tags:
+		if raid_sure_catch_tags.has(tag):
+			return true
+	return false
+
+
+## The beaten raid's foe stands again at its usual size, for the Ball (its slot let it go when it
+## fainted: it is taken back from the battle's state), with no HP box.
+func _raid_comes_back(slot: TBattleSlot) -> void:
+	if slot != null and slot.mon == null:
+		slot.mon = scene.presenter.state.active.get("p2a")
+	if slot == null or slot.mon == null or slot.sprite == null:
+		return
+	slot.giant = false
+	slot.size_factor = 1.0
+	slot.body_tint = Color.WHITE
+	slot.form_species = ""
+	var sheet: TSpeciesSheet = scene.sheet_for(slot.mon, false)
+	slot.show_mon(slot.mon, sheet, scene.tint_for(slot.mon, sheet.texture if sheet != null else null))
+	slot.reset_sprite()
+	slot.sprite.visible = true
+	slot.sprite.modulate.a = 1.0
+	if slot.hp_box != null:
+		slot.hp_box.visible = false
 
 
 ## `BattleClient_ExitWildBattleLose` then `EventBattleLose`: out of Pokémon, the money dropped, the

@@ -169,6 +169,15 @@ func _exit_tree() -> void:
 	unbind()
 
 
+## A raid (a wild battle against a foe Dynamaxed for the whole battle): the foe's HP boxes take
+## their long raid plate while it is Dynamaxed (`TBattleHpBox.raid_plate_texture`).
+func set_raid(on: bool) -> void:
+	for each: TBattleLayout in layouts:
+		for slot: TBattleSlot in each.slots():
+			if not slot.near and slot.hp_box != null:
+				slot.hp_box.raid = on
+
+
 func bind(value: TBattleClient) -> void:
 	unbind()
 	client = value

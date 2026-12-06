@@ -20,6 +20,8 @@ var ball_frames: int = 0
 var symbols: PackedStringArray = PackedStringArray()
 var symbols_shown: int = 0
 var transitions: Array[bool] = []
+var heals: int = 0
+var red_plate_at_message: bool = false
 
 
 func run() -> void:
@@ -152,6 +154,13 @@ func _test_foe_mega() -> void:
 func _on_dynamax_effect(effect: StringName, slot: TBattleSlot) -> void:
 	if effect == &"dynamax":
 		_watch.call_deferred(slot)
+	elif effect == &"heal":
+		heals += 1
+
+
+func _on_dynamax_message(text: String, plate: TextureRect, red: Texture2D) -> void:
+	if text.ends_with("Dynamaxed!"):
+		red_plate_at_message = red_plate_at_message or plate.texture == red
 
 
 func _watch(slot: TBattleSlot) -> void:
@@ -175,6 +184,13 @@ func _test_dynamax() -> void:
 	await _open("mech_dynamax_gen8", "p1")
 	var slot: TBattleSlot = _near()
 	scene.presenter.effects.effect_started.connect(_on_dynamax_effect)
+	var plate: TextureRect = slot.hp_box.get_node("Frame/Plate") as TextureRect
+	var own_plate: Texture2D = plate.texture
+	var red: ImageTexture = ImageTexture.create_from_image(Image.create(4, 4, false, Image.FORMAT_RGBA8))
+	slot.hp_box.plate = plate
+	slot.hp_box.dynamax_plate_texture = red
+	scene.presenter.message_shown.connect(_on_dynamax_message.bind(plate, red))
+	var hp_before: int = slot.mon.max_hp if slot.mon != null else 0
 	driver.perform("move 1 dynamax")
 	check(await _settle(), "dynamax: the turn ends")
 	var messages: PackedStringArray = scene.presenter.messages
@@ -200,8 +216,11 @@ func _test_dynamax() -> void:
 	check(slot.sprite.visible and slot.sprite.material == null and slot.sprite.scale.is_equal_approx(slot.full_scale()), "dynamax: sprite at rest, giant")
 	check(_far().modulate.is_equal_approx(Color.WHITE), "dynamax: the other Pokémon is lit again")
 	check(slot.hp_box.dynamax_badge.visible, "dynamax: badge shown")
+	check(red_plate_at_message, "dynamax: the box shows its Dynamax plate")
+	check(slot.mon != null and slot.mon.max_hp > hp_before, "dynamax: the HP grew")
+	check_eq(heals, 0, "dynamax: the HP grows without the heal's effect")
 	var turns: int = 0
-	while turns < 6 and not scene.ended and slot.size_factor > 1.0:
+	while turns < 6 and not scene.ended and slot.giant:
 		driver.perform("move 1")
 		check(await _settle(), "dynamax: turn %d ends" % (turns + 2))
 		turns += 1
@@ -209,6 +228,9 @@ func _test_dynamax() -> void:
 	await process_frame
 	await process_frame
 	check(_effects_in(slot).is_empty(), "dynamax: effect freed when it ends")
+	check_eq(heals, 0, "dynamax: no heal effect when it ends either")
+	if not slot.is_empty():
+		check(plate.texture == own_plate, "dynamax: the box's own plate again")
 	check_eq(_layers_in(slot), 0, "dynamax: layers freed")
 	if not slot.is_empty():
 		check(is_equal_approx(slot.size_factor, 1.0) and slot.form_species.is_empty(), "dynamax: normal size and form again")

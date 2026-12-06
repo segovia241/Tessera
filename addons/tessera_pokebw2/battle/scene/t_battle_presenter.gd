@@ -72,7 +72,9 @@ const TRAP_LINES: Dictionary[String, StringName] = {"Bind": &"BATTLE_MSG_TRAP_BI
 	"Clamp": &"BATTLE_MSG_TRAP_CLAMP", "Whirlpool": &"BATTLE_MSG_TRAP_WHIRLPOOL", "Fire Spin": &"BATTLE_MSG_TRAP_FIRE_SPIN",
 	"Sand Tomb": &"BATTLE_MSG_TRAP_SAND_TOMB", "Magma Storm": &"BATTLE_MSG_TRAP_MAGMA_STORM"}
 ## The lines of one move's hits: what is told of each (held back) and its damage.
-## Lines that show nothing (the engine's notes between a move's hits), so they do not end a move's hits.
+## Lines that do not end a move's hits (the engine's notes between them). `-anim` is among them
+## but plays its move's animation: Showdown's strike of a two-turn move that skipped its wait (Solar
+## Beam in the sun, a Power Herb), after its `-prepare`, as B2W2 plays the charge and then the hit.
 const SILENT_LINES: PackedStringArray = ["debug", "", "-anim", "-hint"]
 ## Moves whose first turn takes the user out of sight until it strikes (Fly, Dig...). B2W2's
 ## animation hides it itself (`McssSetMode` 3, `TBw2MoveAnimation.mon_vanish`) and shows it in the
@@ -108,6 +110,17 @@ var foe_name_key: StringName = &"BATTLE_FOE_NAME"
 var foe_appear_key: StringName = &""
 ## The other side's first Pokémon appear before this side sends out its own (a wild battle).
 var foes_first: bool = false
+## A raid (`TBw2WildBattle`, context `raid`): the other side's Pokémon come out already Dynamaxed,
+## giant with their aura from the first frame (`TBattleEffects.dynamax_at_once`), in their
+## Gigantamax form with `raid_gigantamax`; the simulator's Dynamax that follows plays nothing.
+var raid: bool = false
+var raid_gigantamax: bool = false
+## A trainer battle's way for a foe to Dynamax (set by its owner, `TBw2WildBattle`): once the
+## Pokémon is in its Ball, `foe_comeback` (awaited) brings the trainer back on the stage and
+## `foe_comeback_leave` (awaited) sends it away before it throws the Dynamax Ball
+## (`_play_foe_dynamax`). Empty: the scene's Dynamax transition, as for the player's Pokémon.
+var foe_comeback: Callable = Callable()
+var foe_comeback_leave: Callable = Callable()
 ## A trainer battle's opening, set by its owner (`TBw2WildBattle`): `foe_intro` is awaited before
 ## the foes' first "X sent out Y!" (the trainer appears and challenges) and `foe_leave` is called
 ## as they come in (the trainer goes).
@@ -150,6 +163,9 @@ var _running: bool = false
 var _last_effect: StringName = &""
 var _last_effect_actor: String = ""
 var _prepared: Dictionary[String, String] = {}
+## The Pokémon whose Dynamax just started or ended: the simulator's next line for it is a silent
+## `-heal` that only resizes its HP (`conditions/dynamax.gd`), shown without the heal's effect and sound.
+var _dynamax_resized: String = ""
 var _away: Dictionary[String, bool] = {}
 ## The Pokémon each one took out of sight with it (Sky Drop's target), shown again with it.
 var _carried: Dictionary[String, String] = {}
@@ -233,7 +249,7 @@ func wait(seconds: float) -> void:
 func say(text: String, hold: float = -1.0) -> void:
 	if text.is_empty():
 		return
-	var sentence: String = capitalize_first(text)
+	var sentence: String = capitalize_first(contract(text))
 	messages.append(sentence)
 	if message_box != null:
 		message_box.show_text(sentence, speed <= 0.0)
@@ -271,6 +287,8 @@ func _run() -> void:
 ## Shows one event. Override in a subclass to change how an event plays; call `super` for the rest.
 func play(event: TBattleEvent) -> void:
 	state.reveal(event)
+	var resized: String = _dynamax_resized
+	_dynamax_resized = ""
 	if not _after_hits.is_empty() and not event.type in HIT_LINES and not event.type in SILENT_LINES:
 		await _say_after_hits()
 	if custom_events.has(event.type):
@@ -306,7 +324,11 @@ func play(event: TBattleEvent) -> void:
 			_show_hit(event.actor)
 			await _play_damage(event)
 		"-heal":
-			await _play_heal(event)
+			if event.actor == resized and event.from.is_empty() and event.has_tag("silent"):
+				state.apply(event)
+				await _update_hp(event.actor)
+			else:
+				await _play_heal(event)
 		"-sethp":
 			state.apply(event)
 			await _update_hp(event.actor)
@@ -410,6 +432,13 @@ func play(event: TBattleEvent) -> void:
 				await say(_text(&"BATTLE_MSG_ATE", {"pokemon": name_of(event.actor), "item": event.arg(1)}))
 			elif not event.has_tag("silent"):
 				await say(_text(&"BATTLE_MSG_ENDITEM", {"pokemon": name_of(event.actor), "item": event.arg(1)}))
+		"-anim":
+			var striking: TBattleSlot = _slot(event.actor)
+			if striking != null and not _move_is_blocked(event):
+				var anim_id: String = TBattleSpriteProvider.to_id(event.arg(1))
+				var strike: int = 1 if _prepared.get(event.actor, "") == anim_id else 0
+				_prepared.erase(event.actor)
+				await play_move_animation(striking, _slot(event.arg(2)), anim_id, strike)
 		"-prepare":
 			var charging: TBattleSlot = _slot(event.actor)
 			var charge_id: String = TBattleSpriteProvider.to_id(event.arg(1))
@@ -554,6 +583,7 @@ func _play_entries(events: Array[TBattleEvent]) -> void:
 			continue
 		var sheet: TSpeciesSheet = scene.sheet_for(mons[i], slot.near)
 		slot.show_mon(mons[i], sheet, scene.tint_for(mons[i], sheet.texture if sheet != null else null))
+		_raid_appear(slot)
 		if own and slot.hp_box != null and exp_fraction_for.is_valid():
 			var fraction: float = float(exp_fraction_for.call(events[i].actor))
 			if fraction >= 0.0:
@@ -778,6 +808,7 @@ func _play_switch(event: TBattleEvent) -> void:
 	if slot != null:
 		var sheet: TSpeciesSheet = scene.sheet_for(mon, slot.near)
 		slot.show_mon(mon, sheet, scene.tint_for(mon, sheet.texture if sheet != null else null))
+		_raid_appear(slot)
 		if own and slot.hp_box != null and exp_fraction_for.is_valid():
 			var fraction: float = float(exp_fraction_for.call(event.actor))
 			if fraction >= 0.0:
@@ -1207,12 +1238,22 @@ func _play_volatile(event: TBattleEvent) -> void:
 	match effect:
 		"Dynamax":
 			var gigantamax: bool = event.arg(2) == "Gmax"
+			if start:
+				hide_abilities()
+			if start and slot != null and raid and not slot.near:
+				_dynamax_resized = event.actor
+				if slot.hp_box != null and slot.mon != null:
+					slot.hp_box.refresh(slot.mon)
+				return
 			if start and state.is_own(event.actor_side()):
 				await _trainer_call(dynamax_cutin_scene, _lines(gigantamax_call_keys if gigantamax and not gigantamax_call_keys.is_empty() else dynamax_call_keys))
-			if slot != null:
+			if slot != null and start and not slot.near and speed > 0.0:
+				await _play_foe_dynamax(slot, gigantamax)
+			elif slot != null:
 				await _play_dynamax(slot, start, gigantamax)
 				if slot.hp_box != null and slot.mon != null:
 					slot.hp_box.refresh(slot.mon)
+			_dynamax_resized = event.actor
 			await say(_text(&"BATTLE_MSG_DYNAMAX" if start else &"BATTLE_MSG_DYNAMAX_END", {"pokemon": shown_name}))
 			if start and slot != null:
 				await effects.dynamax_settle(slot)
@@ -1237,16 +1278,60 @@ static func _traps(move: String) -> bool:
 	return data != null and data.volatile_status == "partiallytrapped"
 
 
+## A trainer's Pokémon Dynamaxes as it would be sent out again (see `foe_comeback`): the scene's
+## Dynamax (`TBattleEffects.dynamax`) with, between the Pokémon going into its Ball and the Ball
+## opening, the trainer coming back, `BATTLE_MSG_WITHDREW`, the trainer going (effect 0x239) and
+## the trainer's Ball, twice as big and in the Dynamax colour (`TBattleEffects.dynamax_ball`). A foe
+## with no trainer on the stage (`foe_comeback` empty: another player) only gets that Ball.
+func _play_foe_dynamax(slot: TBattleSlot, gigantamax: bool) -> void:
+	var side: String = slot.mon.side if slot.mon != null else "p2"
+	var shown_name: String = slot.mon.name if slot.mon != null else ""
+	var comeback: Callable = func() -> bool:
+		if not foe_comeback.is_valid():
+			await effects.dynamax_ball(slot)
+			return true
+		await foe_comeback.call()
+		var hidden: float = message_box.modulate.a if message_box != null else 1.0
+		if message_box != null:
+			message_box.modulate.a = 1.0
+		await say(_text(&"BATTLE_MSG_WITHDREW", {"trainer": trainer_name(side), "pokemon": shown_name}), short_message_time)
+		if message_box != null:
+			message_box.show_text("", true)
+			message_box.modulate.a = hidden
+		if foe_comeback_leave.is_valid():
+			await foe_comeback_leave.call()
+		await effects.dynamax_ball(slot)
+		return true
+	await _play_dynamax(slot, true, gigantamax, comeback)
+
+
+## A raid's foe comes out giant (see `raid`); its HP box takes the raid plate.
+func _raid_appear(slot: TBattleSlot) -> void:
+	var mon: TBattleState.Mon = slot.mon
+	if not raid or slot.near or mon == null:
+		return
+	mon.dynamaxed = true
+	var sheet: TSpeciesSheet = null
+	if raid_gigantamax:
+		var base: String = mon.display_species if not mon.display_species.is_empty() else mon.species
+		var form: String = base if base.ends_with("-Gmax") else base + "-Gmax"
+		sheet = scene.sheet_for(mon, false, form)
+		slot.form_species = form
+	effects.dynamax_at_once(slot, sheet, scene.tint_for(mon, sheet.texture if sheet != null else null), raid_gigantamax)
+	if slot.hp_box != null:
+		slot.hp_box.refresh(mon)
+
+
 ## Dynamax grows the Pokémon; Gigantamax (`-start|...|Dynamax|Gmax`, Showdown sends no
 ## `detailschange`) also shows the `<species>-Gmax` sheet until the Dynamax ends, as NoomEngine does.
-func _play_dynamax(slot: TBattleSlot, start: bool, gigantamax: bool) -> void:
+func _play_dynamax(slot: TBattleSlot, start: bool, gigantamax: bool, between: Callable = Callable()) -> void:
 	var mon: TBattleState.Mon = slot.mon
 	if start and gigantamax and mon != null:
 		var base: String = mon.display_species if not mon.display_species.is_empty() else mon.species
 		if not base.ends_with("-Gmax"):
 			var form: String = base + "-Gmax"
 			var sheet: TSpeciesSheet = scene.sheet_for(mon, slot.near, form)
-			await effects.dynamax(slot, true, sheet, scene.tint_for(mon, sheet.texture if sheet != null else null), true)
+			await effects.dynamax(slot, true, sheet, scene.tint_for(mon, sheet.texture if sheet != null else null), true, between)
 			slot.form_species = form
 			return
 	if not start and mon != null and not slot.form_species.is_empty():
@@ -1254,7 +1339,7 @@ func _play_dynamax(slot: TBattleSlot, start: bool, gigantamax: bool) -> void:
 		var own: TSpeciesSheet = scene.sheet_for(mon, slot.near)
 		await effects.dynamax(slot, false, own, scene.tint_for(mon, own.texture if own != null else null))
 		return
-	await effects.dynamax(slot, start)
+	await effects.dynamax(slot, start, null, Color.WHITE, false, between)
 
 
 ## The trainer's band slides in under the message box, the trainer says each line and the band
@@ -1395,6 +1480,32 @@ func _text(key: StringName, values: Dictionary) -> String:
 func _maybe(key: String, values: Dictionary) -> String:
 	var text: String = tr(StringName(key))
 	return "" if text == key else text.format(values)
+
+
+## The language's contractions applied to a line, from the text `BATTLE_TEXT_CONTRACTIONS`
+## ("from=to" pairs split by ";", whole words, also with a capital first letter): Spanish joins
+## "de el" and "a el" ("de el Kyogre salvaje" is "del Kyogre salvaje"). English has "none" (a rule
+## without "=" does nothing).
+static func contract(text: String) -> String:
+	var rules: String = TranslationServer.translate(&"BATTLE_TEXT_CONTRACTIONS")
+	if rules.is_empty() or rules == "BATTLE_TEXT_CONTRACTIONS":
+		return text
+	var result: String = text
+	for rule: String in rules.split(";", false):
+		var parts: PackedStringArray = rule.split("=")
+		if parts.size() != 2 or parts[0].is_empty():
+			continue
+		for pair: PackedStringArray in [parts, PackedStringArray([capitalize_first(parts[0]), capitalize_first(parts[1])])]:
+			var pattern: RegEx = RegEx.create_from_string("(?<![\\p{L}])" + _regex_escape(pair[0]) + "(?![\\p{L}])")
+			result = pattern.sub(result, pair[1], true)
+	return result
+
+
+static func _regex_escape(text: String) -> String:
+	var escaped: String = ""
+	for letter: String in text:
+		escaped += ("\\" + letter) if "\\^$.|?*+()[]{}".contains(letter) else letter
+	return escaped
 
 
 static func capitalize_first(text: String) -> String:

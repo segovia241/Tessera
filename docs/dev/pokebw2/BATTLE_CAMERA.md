@@ -103,6 +103,56 @@ attacker shot over 16 frames (brake 8) while their effect plays, then default (a
   after `idle_ticks` the idle wanders play one after another (see "Idle wander" below); choosing
   plays 0x236 (default over 16, scale reset).
 - At rest the camera does not process. `speed` 0 plays every track at once.
+- Pokémon out of view (`hide_out_of_view`, on by default): each time the camera goes to a shot
+  (`_go`: presets, custom moves, `focus` for Mega / Primal / Dynamax / Tera / Z and Kuronia's
+  effects, the command pans), every slot whose B2W2 anchor would be off B2W2's screen at that
+  camera fades out (`slot.modulate.a`) over the camera's move, and back in when it comes back. See
+  "Pokémon out of view" below.
+
+## Pokémon out of view
+
+What B2W2 does (read 2026-12-06):
+
+- No code hides "the other Pokémon" when the camera closes in. The foe close-ups are camera
+  positions (`sCamPosSingleEnemy`, `sCamPosEnemy1`, `sCamPosEnemy2` with their targets, in
+  `btlv_effvm.c`, used by `BtlvEffvm_CmdCameraMovePreset` and the camera tracks) that stand just
+  above and behind the player's Pokémon: projected with B2W2's camera (`btlv_camera.c`, fovy 26),
+  the player's anchor lands about 680 px left and 700 px below the screen's centre on the single
+  foe shot (the screen is 256 x 192), so the near Pokémon is simply not drawn. The other shots
+  (player, wide, default) keep everyone on screen.
+- The emulator shows it: `~/.cache/pokebw2_emu/mv_dbl/sheet.png` (a double battle; on Darumaka's
+  Belly Drum the camera is on the foes and the player's Charizard and Arceus are gone; on the
+  player's own moves both foes stay).
+- Hiding a Pokémon on purpose is per script, with effect commands: `McssSetMode` (3 hides one
+  remembering it, 4 restores, 5 shows all; `BtlvEffvm_CmdMcssSetMode` -> `BtlvMcss_SetVanish` /
+  `BtlvMcss_RestoreVanish`, `btlv_mcss.c`), in 46 scripts: the user of Fly, Dig, Dive, Bounce,
+  Shadow Force, Sky Drop, Teleport, U-turn, Brave Bird, Extreme Speed, Aqua Jet, Acrobatics, Feint
+  Attack, Fusion Bolt, Snatch, Sky Attack; the target of Dragon Rush, Dark Void, Sky Drop,
+  Whirlwind; effects 003, 008, 009, 025, 026, 060, 082, 084, 090, 091, 095, 099-110. Those play in
+  Tessera as `mon_vanish` keys of the move scenes (`TBw2MoveAnimation`). `McssSetVanish` is not a
+  hide: it is `BtlvMcss_SetAnimPause`. `SetVanish` (`BtlvEffect_SetVanish`, `btlv_effect.c`)
+  hides the stage, the field or one side's platform, never a Pokémon.
+
+What Tessera does: the flat stage pans (`pixel_perfect`) or zooms, and the near Pokémon stays on
+screen where B2W2's would have left it, often over the foe (Primal Groudon, Gigantamax Charizard).
+So the camera works out, for the shot it goes to, which slots B2W2's camera would not have on screen
+(`in_view`: the anchor projected with the shot's position and target, allowed `OUT_OF_VIEW_MARGIN` =
+64 DS pixels at the default depth for the sprite around it) and fades them out over the camera's move
+(at once on a cut); they fade back in when a shot shows them again. The relative `CameraMove`
+(mode 2) adds its offset to the last camera; `SAVED` goes back to the camera of the last `save`.
+
+The mechanic transitions (Mega, Primal, Dynamax, Tera, Z, the template's and Kuronia's) move the
+camera only through `focus` and `release`, so they follow the same rule: a focus on a foe hides the
+player's side, a focus on the player's Pokémon hides nobody (B2W2's player shots keep the foes in
+view). The copies of a sprite those effects draw outside the slot follow its fade too: the Dynamax
+aura (`TBattleDynamaxEffect`) and Kuronia's Tera crystal look (`kuronia_tera_effect.gd`).
+
+Differences: B2W2's Pokémon leaves the screen sliding out of the frame, Tessera's fades where it
+stands. With the rule on, every foe close-up hides the player's side: the attacker of a move
+filmed on the foe (Precipice Blades, Origin Pulse) is not seen in that shot, as in B2W2. Turn it
+off with `hide_out_of_view` on the `Camera` node. The idle wanders hide nobody (they play over the
+menus, where the player must see their Pokémon; B2W2's own wanders do take parts of the field out
+of its view).
 
 ## Tests
 
@@ -178,6 +228,7 @@ numbers, is in `BATTLE_CAMERA_B2W2.md` ("Idle wander").
 | `wander_release` | 16 | Ticks a cut wander takes to ease back onto the menu framing (B2W2's 0x236 takes 16) |
 | `wander_through_menus` | true | The wander goes on through the menus and the choice until a move or an effect uses the camera. Off: B2W2's cuts (command screen, doubles move screen, choosing) |
 | `menu_zoom_in` | false | The menu framing limit (see "Menus over the stage") |
+| `hide_out_of_view` | true | Fades the Pokémon B2W2's camera would not have on screen (see "Pokémon out of view") |
 
 ### Where to change what
 

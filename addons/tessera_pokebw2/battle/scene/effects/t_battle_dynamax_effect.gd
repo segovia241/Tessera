@@ -48,6 +48,10 @@ const PHASE_DONE: StringName = &"done"
 @export var ball_shake: float = 4.0
 @export var glow_color: Color = Color(1.0, 0.14, 0.2)
 
+## Set before `burst` when the battle already threw the Ball (`TBattleEffects.dynamax_ball`, a
+## trainer's Pokémon): an effect that honours it opens the Ball at once instead of throwing its own.
+var ball_thrown: bool = false
+
 @export_group("Appear")
 @export var throw_time: float = 0.45
 @export var appear_time: float = 0.75
@@ -323,6 +327,18 @@ func burst(grow: Callable = Callable()) -> void:
 	await _hold(hold_time)
 
 
+## Starts as the aura, with no transition: a Pokémon that comes out already Dynamaxed (a raid).
+func appear_giant() -> void:
+	_phase = PHASE_AURA
+	box = slot_box()
+	_update_head()
+	_clouds = 1.0
+	_cloud_scale = aura_clouds
+	_bolt_rate_now = aura_bolt_rate
+	_aura = 1.0
+	_ghost.visible = true
+
+
 func settle() -> void:
 	_phase = PHASE_SETTLE
 	var duration: float = maxf(0.01, undim_time)
@@ -415,7 +431,7 @@ func aura_on() -> bool:
 
 func _gone() -> bool:
 	var sprite: Sprite2D = slot.sprite
-	return slot.mon != _mon or slot.size_factor <= 1.0 or sprite == null or not sprite.visible or sprite.modulate.a < 0.02
+	return slot.mon != _mon or not slot.giant or sprite == null or not sprite.visible or sprite.modulate.a < 0.02
 
 
 func _process(delta: float) -> void:
@@ -447,7 +463,7 @@ func _process(delta: float) -> void:
 		var shader_material: ShaderMaterial = _sync_ghost(_ghost)
 		if shader_material != null:
 			var glow: Color = gmax_bolt_color.lerp(aura_color, 0.5) if gigantamax else aura_color
-			var amount: float = _aura * (0.65 + 0.35 * sin(_time * TAU * aura_pulse)) * sprite.modulate.a
+			var amount: float = _aura * (0.65 + 0.35 * sin(_time * TAU * aura_pulse)) * sprite.modulate.a * slot.modulate.a
 			shader_material.set_shader_parameter(&"glow", glow)
 			shader_material.set_shader_parameter(&"amount", amount)
 			shader_material.set_shader_parameter(&"tint", glow)

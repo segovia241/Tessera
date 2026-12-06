@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/battle/scene/t_battle_raid_shield.gd" id="script"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/battle/raid_shield_segment.tscn" id="segment"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/battle/scene/effects/bw2/sfx/w112_02.ogg" id="appear"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/battle/scene/effects/bw2/sfx/w368_01.ogg" id="break"]
+
+[node name="RaidShield" type="Control" node_paths=PackedStringArray("segments")]
+layout_mode = 3
+offset_right = 71.0
+offset_bottom = 8.0
+mouse_filter = 2
+script = ExtResource("script")
+segments = [NodePath("Segment1"), NodePath("Segment2"), NodePath("Segment3"), NodePath("Segment4"), NodePath("Segment5"), NodePath("Segment6"), NodePath("Segment7"), NodePath("Segment8")]
+appear_sound = ExtResource("appear")
+break_sound = ExtResource("break")
+
+[node name="Segment1" parent="." instance=ExtResource("segment")]
+layout_mode = 0
+offset_left = 0.0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="Segment2" parent="." instance=ExtResource("segment")]
+layout_mode = 0
+offset_left = 9.0
+offset_right = 17.0
+offset_bottom = 8.0
+
+[node name="Segment3" parent="." instance=ExtResource("segment")]
+layout_mode = 0
+offset_left = 18.0
+offset_right = 26.0
+offset_bottom = 8.0
+
+[node name="Segment4" parent="." instance=ExtResource("segment")]
+layout_mode = 0
+offset_left = 27.0
+offset_right = 35.0
+offset_bottom = 8.0
+
+[node name="Segment5" parent="." instance=ExtResource("segment")]
+layout_mode = 0
+offset_left = 36.0
+offset_right = 44.0
+offset_bottom = 8.0
+
+[node name="Segment6" parent="." instance=ExtResource("segment")]
+layout_mode = 0
+offset_left = 45.0
+offset_right = 53.0
+offset_bottom = 8.0
+
+[node name="Segment7" parent="." instance=ExtResource("segment")]
+layout_mode = 0
+offset_left = 54.0
+offset_right = 62.0
+offset_bottom = 8.0
+
+[node name="Segment8" parent="." instance=ExtResource("segment")]
+layout_mode = 0
+offset_left = 63.0
+offset_right = 71.0
+offset_bottom = 8.0

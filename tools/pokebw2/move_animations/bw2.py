@@ -24,6 +24,7 @@ FX = 4096.0
 FPS = 60.0
 SOUND_SECONDS = 20.0
 EXCLUDED = Path(__file__).resolve().parent / "bw2_excluded.txt"
+BUILT = Path(__file__).resolve().parent / "built"
 
 TARGETS = {14: "attacker", 15: "attacker_partner", 16: "defender", 17: "defender_partner", 18: "all",
            19: "player_side", 20: "enemy_side"}
@@ -86,6 +87,12 @@ class Importer:
             return int(token, 0)
         return token
 
+    @staticmethod
+    def built_moves() -> dict:
+        """Showdown id -> script of the moves B2W2 does not have, written for Tessera in its effect
+        VM's language with its own particles, backgrounds and sounds (`built/*.s`)."""
+        return {path.stem.replace("_", ""): path for path in sorted(BUILT.glob("*.s"))}
+
     def moves(self) -> dict:
         """Showdown id (the file name without underscores) -> script path."""
         found = {}
@@ -114,11 +121,11 @@ class Importer:
             commands.append((op, args))
         return commands, labels, variants
 
-    def import_move(self, move_id: str, path: Path) -> bool:
+    def import_move(self, move_id: str, path: Path, source: str = "") -> bool:
         commands, labels, variants = self.parse(path)
         scene = tscn.Scene(path.stem.title().replace("_", ""), "Node2D")
         scene.root_props.append(("script", scene.ext_resource("Script", SCRIPT)))
-        scene.root_props.append(("source", "pokebw2 res/battle/animations/moves/" + path.name))
+        scene.root_props.append(("source", source if source else "pokebw2 res/battle/animations/moves/" + path.name))
         for index, label in enumerate(variants):
             scene.animations.append(self.build(scene, "variant_%d" % index, commands, labels, labels.get(label, 0), move_id))
         return tscn.write_scene(self.out / "bw2/moves" / (move_id + ".tscn"), scene, self.force)

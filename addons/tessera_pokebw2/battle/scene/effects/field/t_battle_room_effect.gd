@@ -93,6 +93,11 @@ func start() -> void:
 		_room.visible = false
 	_restore_pokemon()
 	await _fade(0.0)
+	_room_over()
+
+
+## The room is gone and the stage is back: it ends (a terrain may stay as a lasting light).
+func _room_over() -> void:
 	finished.emit()
 	queue_free()
 

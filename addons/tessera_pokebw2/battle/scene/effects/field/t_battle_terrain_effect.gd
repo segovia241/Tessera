@@ -10,7 +10,11 @@ extends TBattleRoomEffect
 ## the wall, 2 drifting fog, 3 ripples. Over the Pokémon, a layer of light (`TerrainFront`, additive, under the black of the
 ## fades) plays the terrain's own effects: 0 and 1 motes rising from the floor, 2 banks of fog
 ## crossing and sparkles, 3 diamonds floating up. What lies on the floor is drawn under the
-## Pokémon instead (`TerrainFloor`, inside the room's layer): the rings of 3. It uses nothing of the backdrop and leaves nothing behind.
+## Pokémon instead (`TerrainFloor`, inside the room's layer): the rings of 3. It uses nothing of the
+## backdrop. Once the stage is back, the layer of light stays, fainter (`lasting_strength`), for as
+## long as the terrain lasts (`persistent`: `TBattleEffects.field` stops it when it ends), so a
+## terrain on the field is seen on later turns too (a map's Electric Terrain in a storm). 0: it
+## leaves nothing behind.
 
 const SHADER: Shader = preload("res://addons/tessera_pokebw2/battle/scene/effects/field/terrain.gdshader")
 
@@ -28,6 +32,8 @@ const SHADER: Shader = preload("res://addons/tessera_pokebw2/battle/scene/effect
 @export_range(0.0, 1.0) var effect_strength: float = 1.0
 @export var mote_color: Color = Color(1.0, 1.0, 0.8)
 @export var mote_speed: float = 0.45
+## How strong the layer of light stays while the terrain lasts, after the room (0: none).
+@export_range(0.0, 1.0) var lasting_strength: float = 0.3
 
 var _material: ShaderMaterial = null
 var _clock: float = 0.0
@@ -37,10 +43,17 @@ var _pieces: PackedVector3Array = PackedVector3Array()
 var _phases: PackedFloat32Array = PackedFloat32Array()
 var _dot: Texture2D = null
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+var _lasting: bool = false
+
+
+## Terrains replace each other (`TBattleFieldEffect.group`), one lasting light at a time.
+func _init() -> void:
+	group = &"terrain"
 
 
 func setup(play_speed: float) -> void:
 	super.setup(play_speed)
+	persistent = lasting_strength > 0.0
 	_rng.seed = 23 + mode
 	_dot = TBattleMechanicEffect.radial_texture(PackedFloat32Array([0.0, 0.35, 1.0]), PackedFloat32Array([1.0, 0.6, 0.0]), 64)
 	for i: int in maxi(1, piece_count):
@@ -55,7 +68,25 @@ func setup(play_speed: float) -> void:
 
 
 func front_active() -> bool:
-	return _front != null and showing_room()
+	return _front != null and (showing_room() or _lasting)
+
+
+## The room is over and its light stays while the terrain lasts.
+func lasting() -> bool:
+	return _lasting
+
+
+func _room_over() -> void:
+	if lasting_strength <= 0.0:
+		super._room_over()
+		return
+	_lasting = true
+	if _room != null and is_instance_valid(_room):
+		_layers.erase(_room)
+		_room.queue_free()
+	_room = null
+	_floor = null
+	finished.emit()
 
 
 func _process(delta: float) -> void:
@@ -64,7 +95,8 @@ func _process(delta: float) -> void:
 		return
 	var step: float = delta * speed
 	_clock += step
-	_material.set_shader_parameter(&"clock", _clock)
+	if showing_room():
+		_material.set_shader_parameter(&"clock", _clock)
 	_front.queue_redraw()
 	if _floor != null:
 		_floor.queue_redraw()
@@ -78,9 +110,9 @@ func _piece_point(index: int, fall: float, sway: float) -> Vector2:
 
 
 func _draw_front() -> void:
-	if not showing_room():
+	if not showing_room() and not _lasting:
 		return
-	var strength: float = effect_strength
+	var strength: float = effect_strength if showing_room() else effect_strength * lasting_strength
 	match mode:
 		0, 1:
 			_draw_motes(strength)

@@ -254,7 +254,7 @@ func _place_over() -> void:
 	_over.global_transform = sprite.global_transform
 	var shader_material: ShaderMaterial = _over.material as ShaderMaterial
 	shader_material.set_shader_parameter(&"type_color", _type_color)
-	shader_material.set_shader_parameter(&"amount", _shown * sprite.modulate.a * sprite.self_modulate.a)
+	shader_material.set_shader_parameter(&"amount", _shown * sprite.modulate.a * sprite.self_modulate.a * slot.modulate.a)
 	shader_material.set_shader_parameter(&"tint", body_tint)
 	shader_material.set_shader_parameter(&"facets", body_facets)
 	var origin: Vector2 = sprite.region_rect.position if sprite.region_enabled else Vector2.ZERO

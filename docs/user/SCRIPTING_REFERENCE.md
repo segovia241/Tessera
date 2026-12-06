@@ -259,7 +259,7 @@ Add yours with `TScript.register_special`.
 
 | System | Commands |
 |---|---|
-| Battles | `trainerbattle_single`, `trainerbattle_two_trainers`, `trainerbattle_no_intro`, `setwildbattle`, `dowildbattle` |
+| Battles | `trainerbattle_single`, `trainerbattle_two_trainers`, `trainerbattle_no_intro`, `setwildbattle`, `dowildbattle`, `raidbattle` |
 | Pokémon | `setmonexp`, `setmonexpleft`, `choosestarter`, `checkpartymove`, `bufferspeciesname` (and `givemon`, `getpartysize`, `teachmove`, `playmoncry`, `waitmoncry`, `emote` without the Pokémon module) |
 | Shops | `pokemart` |
 | Seasons | `getseason`, `setseason`, `resetseason`, `seasonbanner` without the Pokémon module |

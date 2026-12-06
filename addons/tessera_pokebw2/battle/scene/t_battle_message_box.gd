@@ -4,6 +4,13 @@ extends PanelContainer
 ## (unused by this layout). A message is typed out at the player's text speed, as pokebw2's battle
 ## text is; A, B or a tap finishes it at once. A tap or click on a typed message emits `advanced`
 ## (the presenter uses it to skip a wait).
+##
+## The lines are laid out on the whole message before the first letter shows, so each word is typed
+## where it stays: a word never starts on one line and jumps to the next once it no longer fits.
+## pokebw2 gets this from its texts, whose line breaks are written in the message data
+## (`res/text/system/0018.txt`: "It's super effective on\n{0102:0}!") and which `BtlvScu_StartMsg`
+## (`btlv_scu.c`) hands whole to a `PrintStream` that only reveals them; Tessera's texts carry no
+## breaks, so the label wraps them, shaped whole (`TextServer.VC_CHARS_AFTER_SHAPING`).
 
 signal advanced
 signal typed
@@ -21,6 +28,7 @@ func _ready() -> void:
 	if label != null:
 		label.text = tr(StringName(label.text))
 		label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		label.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
 	reserve_menu_space(false)
 	set_process(false)
 

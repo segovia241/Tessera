@@ -20,6 +20,7 @@ placeholder lunge (`TBattlePresenter.play_move_animation`).
 python3 tools/pokebw2/import_move_animations.py bw2 flamethrower        # one or more ids
 python3 tools/pokebw2/import_move_animations.py sky ember
 python3 tools/pokebw2/import_move_animations.py bw2|sky --all | --list
+python3 tools/pokebw2/import_move_animations.py built --all             # see "Built" below
 ```
 
 - A scene that exists is kept (it may have been edited); `--force` rewrites it.
@@ -33,6 +34,33 @@ python3 tools/pokebw2/import_move_animations.py bw2|sky --all | --list
 - A sound is rendered up to 20 s (`SOUND_SECONDS`): looping effects never end by themselves.
 - Run Godot's import afterwards (new images and sounds).
 
+### Built from B2W2's material (`built`)
+
+Moves neither source has (Max Moves, Tera Blast) are written by hand as B2W2 effect scripts in
+`tools/pokebw2/move_animations/built/<move>.s`, in the same op language as `res/battle/animations`,
+using only B2W2's particles, backgrounds and sounds; each file's header names the scripts its
+pieces come from. `import_move_animations.py built [ids] | --all | --list` compiles them with the
+`bw2` importer into `bw2/moves/<id>.tscn` (the id is the file name without `_`, as the presenter's
+`to_id` makes it: `gmax_wildfire.s` -> `gmaxwildfire`) and writes the script's path in the scene's
+`source`.
+
+| Scene | Made of |
+|---|---|
+| `gmaxwildfire` | Overheat's charge (particles 490), Fire Blast's star (295), background 60, Eruption's fall (455) |
+| `maxairstream` | Aeroblast's charge and stream (348), background 78, Air Slash's blades (582) |
+| `maxwyrmwind` | Dragon Pulse's charge and blast (585), Twister (410) |
+| `terablast` | Power Gem's crystals (587) gathering and breaking on the target, Flash Cannon's ball and double flash (609, 610) |
+
+All four darken the stage to red (`PaletteFade 4 ... 0x0811`) and flash the user red, a Tessera
+choice for the Dynamax look; Tera Blast fades to white instead at its burst.
+
+### Imported for Kuronia's trailer battles (2026-12-06)
+
+From the library, B2W2's: `eruption`, `waterspout`, `thunder`, `extremespeed`, `aurasphere`,
+`closecombat`, `flashcannon`, `blueflare`, `dragonpulse`, `airslash`, `volttackle`, `dragondance`,
+`irontail`, `quickattack`, `fusionflare`. From Essentials (newer than Gen 5): `precipiceblades`,
+`originpulse` (+ `_opp`), `dragonascent`, `catastropika`, `gigavolthavoc` (+ `_opp`).
+
 ### The animation library (outside Tessera)
 
 Every animation of both sources is exported once to a library beside the project
@@ -40,6 +68,7 @@ Every animation of both sources is exported once to a library beside the project
 
 ```
 python3 tools/pokebw2/import_move_animations.py bw2 --all --out ../TesseraAnimations/pokebw2
+python3 tools/pokebw2/import_move_animations.py built --all --out ../TesseraAnimations/pokebw2
 python3 tools/pokebw2/import_move_animations.py sky --all --out ../TesseraAnimations/essentials
 
 python3 tools/pokebw2/install_move_animations.py pokebw2 flamethrower thunderbolt
@@ -47,6 +76,12 @@ python3 tools/pokebw2/install_move_animations.py essentials ember        # with 
 python3 tools/pokebw2/install_move_animations.py pokebw2|essentials --all | --list | --installed
 ```
 
+- The `built` moves (Max Moves, Tera Blast) go into `pokebw2/` and install as B2W2 moves; the
+  library keeps a copy of their sources in `built/`. Rebuilt on 2026-12-06: a reinstall of every
+  scene this branch has gives the same files byte for byte (the library's README says how it was
+  checked). That rebuild also brought nine B2W2 scenes up to the importer (`explosion`,
+  `extremespeed`, `sandtomb`, `flashcannon`, `eruption`, `firespin`, `magmastorm`, `blueflare`,
+  `dragonpulse`): they were written before it hid the Pokémon's shadows with them.
 - `--out DIR` writes into DIR as if it were the project's root, so each library folder mirrors
   `addons/tessera_pokebw2/...` and its scenes keep their `res://` paths.
 - Installing copies the scene and what it uses: the files its `res://` paths name and, for B2W2,
@@ -129,6 +164,19 @@ user, the line between them (mirrored when the user is on the right) or the scre
 `priority` 0 or 2 are drawn under the Pokémon. A cel with `role` 1 or 2 is the user's or the
 target's own sprite and moves the Pokémon itself. Method keys: `sound`, `set_layer` and
 `change_layer` (background and foreground). Not played yet: cries and the timings' flashes.
+
+Essentials draws in screen coordinates with the two Pokémon at fixed points; a focus only adds how
+far that Pokémon stands from its point. Tessera's Pokémon stand elsewhere and at other sizes, so a
+cel focused on one Pokémon is placed from that Pokémon only while it is near it: one drawn near the
+other Pokémon's point (an OppMove's charge over the foe in `gigavolthavoc_opp`, Dragon Ascent's
+dive onto the target when the foe uses it) is placed from the other Pokémon, blended between 40%
+and 60% of the way (`_anchored`, `ANCHOR_BLEND`). Without it those cels went off the screen. The
+background, the foreground and the cels that follow the screen cover the screen the camera shows,
+in the stage's own coordinates (`_view_in`): the stage is moved by the camera. Essentials' 512x384
+screen is stretched over the screen shown (1.25 across and 0.94 down at 640x360), and a cel that
+follows the screen grows by the larger stretch: Origin Pulse's white flash is nine 192 px squares
+laid edge to edge over Essentials' screen, which at their own size left bands of the screen
+uncovered.
 
 ## Tests
 

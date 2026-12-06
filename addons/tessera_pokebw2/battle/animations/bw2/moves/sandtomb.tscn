@@ -33,9 +33,12 @@ tracks/1/path = NodePath(".")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.533333, 1.05, 2.66667),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.533333, 1.05, 2.66667, 2.68333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "values": [{
+"args": [&"all", true],
+"method": &"shadow_vanish"
+}, {
 "args": [&"defender", true],
 "method": &"mon_pause"
 }, {
@@ -44,6 +47,9 @@ tracks/1/keys = {
 }, {
 "args": [&"defender", false],
 "method": &"mon_pause"
+}, {
+"args": [&"all", false],
+"method": &"shadow_vanish"
 }]
 }
 tracks/2/type = "method"
@@ -157,23 +163,6 @@ tracks/9/path = NodePath(".")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
-"times": PackedFloat32Array(0, 2.68333),
-"transitions": PackedFloat32Array(1, 1),
-"values": [{
-"args": ["McssSetValue 18, 1"],
-"method": &"note"
-}, {
-"args": ["McssSetValue 18, 0"],
-"method": &"note"
-}]
-}
-tracks/10/type = "method"
-tracks/10/imported = false
-tracks/10/enabled = true
-tracks/10/path = NodePath(".")
-tracks/10/interp = 1
-tracks/10/loop_wrap = true
-tracks/10/keys = {
 "times": PackedFloat32Array(0.0333333, 1.06667, 2.71667, 3.11667),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "values": [{

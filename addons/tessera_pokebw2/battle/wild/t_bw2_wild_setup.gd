@@ -174,7 +174,7 @@ static func medicine_effects(bag: TBag) -> Dictionary:
 
 static func engine_context(context: Dictionary) -> Dictionary:
 	var result: Dictionary = {}
-	for key: String in ["can_run", "dark_grass", "fishing", "dark_place", "night", "dex_caught", "caught_species", "trainer", "capture_exp", "dynamax", "terastal"]:
+	for key: String in ["can_run", "dark_grass", "fishing", "dark_place", "night", "dex_caught", "caught_species", "trainer", "capture_exp", "dynamax", "terastal", "raid", "raid_shields", "raid_shield_at", "raid_shield_damage", "raid_actions", "raid_players", "battle_weather", "battle_terrain"]:
 		if context.has(key):
 			result[key] = context[key]
 	if not result.has("can_run"):

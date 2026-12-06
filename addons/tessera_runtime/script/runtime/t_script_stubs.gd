@@ -6,7 +6,7 @@ extends RefCounted
 ## one real with `TScript.register(name, handler)` (or `TScript.register_special`).
 
 const COMMANDS: PackedStringArray = [
-	"trainerbattle_single", "trainerbattle_two_trainers", "trainerbattle_no_intro", "setwildbattle", "dowildbattle",
+	"trainerbattle_single", "trainerbattle_two_trainers", "trainerbattle_no_intro", "setwildbattle", "dowildbattle", "raidbattle",
 	"givemon", "getpartysize", "setmonexp", "setmonexpleft", "teachmove", "choosestarter", "checkpartymove",
 	"bufferspeciesname", "playmoncry", "waitmoncry",
 	"pokemart",

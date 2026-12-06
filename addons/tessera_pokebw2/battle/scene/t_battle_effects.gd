@@ -42,6 +42,10 @@ const BALL_WHITE: Color = Color(8.0, 8.0, 8.0, 1.0)
 ## the ground (the `underground` flag of pokebw2's species data, `PERSONAL_NO_BOUNCE`); the sounds
 ## of landing, light, middle and heavy (`SEQ_SE_TOUJOU_*`).
 @export var send_ball_frames: float = 34.0
+## The Dynamax Ball a trainer throws (`dynamax_ball`): the same Ball as `send_out`'s, this many times
+## as big and in this colour.
+@export var dynamax_ball_size: float = 2.0
+@export var dynamax_ball_tint: Color = Color(1.0, 0.35, 0.55)
 ## The player's throw (`send_out` with `from`, effect 0x234): the frames of the trainer's throw before
 ## the Ball leaves (`WaitFrames 34`), its flight (`EmitterMoveFromOrtho`, 30 frames), the frames
 ## from the throw to the Ball opening (30 then the trainer's 16-frame fade), how high the flight
@@ -106,6 +110,15 @@ const BALL_WHITE: Color = Color(8.0, 8.0, 8.0, 1.0)
 ## A Dynamaxed Pokémon is shown at `dynamax_scale` with `dynamax_tint`.
 @export var dynamax_scale: float = 1.6
 @export var dynamax_tint: Color = Color(1.0, 0.82, 0.86)
+## The highest a giant may reach (pixels from the top): a Dynamaxed Pokémon that would go over it
+## (a big Gigantamax form on the far side, its head out of the picture) is made only as big as fits,
+## never under `giant_min` times its usual size. When it Dynamaxes it is measured on the screen as the camera shows it
+## then; a raid's foe, which comes out giant under the opening's close-ups, on the stage as the
+## command menu's view shows it (the layout's y). Negative: always `dynamax_scale`.
+@export var dynamax_top_margin: float = -1.0
+## The least a fitted giant is grown (`dynamax_top_margin`), in its usual sizes: under 1 a big
+## Gigantamax form may be drawn smaller than its usual size, as its sheet is already bigger.
+@export var giant_min: float = 0.8
 @export var dynamax_flash: Color = Color(2.0, 0.6, 0.6)
 @export var stat_up_tint: Color = Color(0.6, 0.8, 1.6)
 @export var stat_down_tint: Color = Color(1.6, 0.7, 0.6)
@@ -291,6 +304,35 @@ func send_out(slot: TBattleSlot, ball_id: String = "", on_open: Callable = Calla
 	fall.tween_property(sprite, "position", home, 10.0 * frame)
 	await _play(fall)
 	await _land(space, slot, species.weight_kg if species != null else 0.0)
+
+
+## A trainer's Dynamax Ball: the Ball a trainer sends a Pokémon out with (`send_out` without `from`,
+## effect 008: it spins where it opens for `send_ball_frames`), `dynamax_ball_size` times as big and
+## tinted `dynamax_ball_tint`, with its sounds; it does not open (the Dynamax effect opens it).
+func dynamax_ball(slot: TBattleSlot, ball_id: String = "") -> void:
+	var space: Node2D = slot.get_parent() as Node2D
+	if space == null or speed <= 0.0:
+		return
+	var frame: float = 1.0 / 60.0
+	var unit: float = send_unit * (near_unit if slot.near else 1.0)
+	var wait: Tween = _tween()
+	wait.tween_interval(6.0 * frame)
+	await _play(wait)
+	_sound(ball_throw_sound)
+	var ball: TSplEmitter = TSplEmitter.create(_ball_particles(BALL_THROW_DIR, ball_id), 0)
+	if ball != null:
+		ball.px_per_unit = unit * dynamax_ball_size
+		ball.speed = speed
+		ball.position = slot.position + Vector2(0.0, -send_rise * unit)
+		ball.z_index = 2
+		ball.modulate = dynamax_ball_tint
+		space.add_child(ball)
+	var hold: Tween = _tween()
+	hold.tween_interval(send_ball_frames * frame)
+	await _play(hold)
+	if ball != null:
+		ball.queue_free()
+	_sound(ball_open_sound)
 
 
 ## A Pokémon sent out touches the ground (effect 008): under 50 kg `land_sounds[0]`; from 50 kg
@@ -765,17 +807,22 @@ func terastallize(slot: TBattleSlot, color: Color) -> void:
 ## Dynamax starts (`on`) or ends. `sheet`, when given, replaces the sprite (the Gigantamax form, or
 ## the normal one when it ends). Starting recalls the Pokémon into its Ball and brings it out
 ## giant; `dynamax_settle` brings the light back, after the message, and leaves the aura until the
-## Dynamax ends.
-func dynamax(slot: TBattleSlot, on: bool, sheet: TSpeciesSheet = null, tint: Color = Color.WHITE, gigantamax: bool = false) -> void:
+## Dynamax ends. `between` is awaited once the Pokémon is in its Ball, before the Ball is thrown (a
+## trainer coming back to throw it, `TBattlePresenter.foe_comeback`); when it returns true it threw
+## the Ball itself (`dynamax_ball`) and the effect only opens it (`TBattleDynamaxEffect.ball_thrown`).
+func dynamax(slot: TBattleSlot, on: bool, sheet: TSpeciesSheet = null, tint: Color = Color.WHITE, gigantamax: bool = false, between: Callable = Callable()) -> void:
 	effect_started.emit(&"dynamax" if on else &"dynamax_end", slot)
 	var resize: Callable = func() -> void:
 		slot.size_factor = dynamax_scale if on else 1.0
+		slot.giant = on
 		slot.body_tint = dynamax_tint if on else Color.WHITE
 		if sheet != null:
 			slot.set_sheet(sheet, tint)
-	var running: TBattleDynamaxEffect = _dynamax_effects.get(slot)
+		if on:
+			fit_giant(slot, true)
+	var running: TBattleDynamaxEffect = _dynamax_effect_of(slot)
 	_dynamax_effects.erase(slot)
-	var alive: bool = running != null and is_instance_valid(running) and not running.is_queued_for_deletion()
+	var alive: bool = running != null and not running.is_queued_for_deletion()
 	if on and _can_play(slot, dynamax_scene):
 		if alive:
 			running.queue_free()
@@ -784,6 +831,9 @@ func dynamax(slot: TBattleSlot, on: bool, sheet: TSpeciesSheet = null, tint: Col
 		effect.setup(slot, speed, gigantamax)
 		_dynamax_effects[slot] = effect
 		await effect.begin()
+		if between.is_valid():
+			var threw: Variant = await between.call()
+			effect.ball_thrown = threw is bool and bool(threw)
 		await effect.burst(resize)
 		return
 	if not on and alive and _can_play(slot, dynamax_scene):
@@ -802,9 +852,75 @@ func dynamax(slot: TBattleSlot, on: bool, sheet: TSpeciesSheet = null, tint: Col
 	await _play(tween)
 
 
+## A Pokémon that comes out already Dynamaxed (a raid's foe): giant at once, `sheet` (its Gigantamax
+## form) when given, and the aura of `dynamax_scene` without its transition.
+func dynamax_at_once(slot: TBattleSlot, sheet: TSpeciesSheet = null, tint: Color = Color.WHITE, gigantamax: bool = false) -> void:
+	make_giant(slot, sheet, tint)
+	if slot.sprite != null:
+		slot.sprite.modulate = slot.body_tint
+	giant_aura(slot, gigantamax)
+
+
+## Gives `slot` the giant's size and colours (and `sheet`, the Gigantamax form, when given) without
+## showing anything.
+func make_giant(slot: TBattleSlot, sheet: TSpeciesSheet = null, tint: Color = Color.WHITE) -> void:
+	slot.size_factor = dynamax_scale
+	slot.giant = true
+	slot.body_tint = dynamax_tint
+	if sheet != null:
+		slot.set_sheet(sheet, tint)
+	var running: TBattleDynamaxEffect = _dynamax_effect_of(slot)
+	if running != null:
+		running.queue_free()
+	_dynamax_effects.erase(slot)
+	fit_giant(slot)
+
+
+## The aura of `dynamax_scene` on a giant already shown (`TBattleDynamaxEffect.appear_giant`).
+func giant_aura(slot: TBattleSlot, gigantamax: bool = false) -> void:
+	if dynamax_scene == null or speed <= 0.0 or not slot.get_parent() is Node2D:
+		return
+	var effect: TBattleDynamaxEffect = dynamax_scene.instantiate() as TBattleDynamaxEffect
+	slot.get_parent().add_child(effect)
+	effect.setup(slot, speed, gigantamax)
+	_dynamax_effects[slot] = effect
+	effect.appear_giant()
+
+
+## Lowers a giant's `size_factor` so its top stays under `dynamax_top_margin` (its feet stay
+## where they are) and puts the sprite at that size: on the screen (`on_screen`) or on the stage.
+func fit_giant(slot: TBattleSlot, on_screen: bool = false) -> void:
+	var sprite: Sprite2D = slot.sprite
+	if sprite == null:
+		return
+	sprite.scale = slot.full_scale()
+	var space: Node2D = slot.get_parent() as Node2D
+	if dynamax_top_margin < 0.0 or space == null or not slot.giant:
+		return
+	var shown: Rect2 = slot.visible_rect()
+	if shown.size.y <= 0.0:
+		return
+	var box: Rect2 = sprite.get_canvas_transform() * shown if on_screen else space.get_global_transform().affine_inverse() * shown
+	if box.position.y >= dynamax_top_margin:
+		return
+	var feet: float = box.end.y
+	var fit: float = slot.size_factor * (feet - dynamax_top_margin) / maxf(1.0, feet - box.position.y)
+	slot.size_factor = clampf(fit, minf(giant_min, slot.size_factor), slot.size_factor)
+	sprite.scale = slot.full_scale()
+
+
+## The Dynamax effect playing or staying on `slot` (null when none or when it freed itself).
+func _dynamax_effect_of(slot: TBattleSlot) -> TBattleDynamaxEffect:
+	var found: Variant = _dynamax_effects.get(slot)
+	if found == null or not is_instance_valid(found):
+		_dynamax_effects.erase(slot)
+		return null
+	return found as TBattleDynamaxEffect
+
+
 func dynamax_settle(slot: TBattleSlot) -> void:
-	var effect: TBattleDynamaxEffect = _dynamax_effects.get(slot)
-	if effect != null and is_instance_valid(effect) and effect.phase() == TBattleDynamaxEffect.PHASE_GIANT:
+	var effect: TBattleDynamaxEffect = _dynamax_effect_of(slot)
+	if effect != null and effect.phase() == TBattleDynamaxEffect.PHASE_GIANT:
 		await effect.settle()
 
 

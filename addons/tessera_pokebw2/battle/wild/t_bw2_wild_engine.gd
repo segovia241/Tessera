@@ -28,7 +28,36 @@ extends TShowdownEngine
 ## `context` (`can_run`, `dark_grass`, `fishing`, `dark_place`, `night`, `dex_caught`,
 ## `caught_species`, `capture_exp`: a caught Pokémon gives its experience as a fainted one does,
 ## which B2W2 does not; `dynamax` and `terastal`: the battle allows Dynamax and Terastallization,
-## both off unless given). After the end, `outcome`, `caught` and `results` say what happened.
+## both off unless given; `raid`: the wild Pokémon is Dynamaxed when it comes out and stays so, see
+## `RAID_TURNS`); `battle_weather` and `battle_terrain`: Showdown ids of a weather and a terrain the
+## battle starts with and keeps (the map's weather, `TBw2WildBattle.field_of`)). After the end,
+## `outcome`, `caught` and `results` say what happened.
+##
+## The map's weather and terrain follow La Base de Sky (`pbPrepareBattle`, `defaultWeather`,
+## `defaultTerrain`): announced after the Pokémon come out and before their abilities, they never
+## end, and as Sky's `DEFAULT_WEATHER_AND_TERRAIN_CANNOT_BE_REPLACED` (generation 9) a move or an
+## ability cannot replace them (it fails), except the primal weathers; when one of those ends the
+## map's weather comes back.
+##
+## A raid is Sword / Shield's Max Raid Battle for one player (Showdown has no raid rules): an
+## ordinary wild battle whose foe gets the `dynamax` volatile (Showdown's own: more HP by
+## `dynamaxLevel`, Max Moves, no flinching) before turn 1, with a Gigantamax form when the set says
+## so and the species has one, plus, as Sword / Shield:
+##
+## - Barrier (`raid_shield_at`, `raid_shields`): when the foe's HP falls to one of the fractions
+##   (the hit that gets there stops at it), a barrier of `raid_shields` segments goes up, written
+##   `|-bw2raidshield|<ident>|<segments>`. While it is up a move's damage is multiplied by
+##   `raid_shield_damage` and each hit breaks one segment (a Max Move two), written after its
+##   damage as `|-bw2raidbreak|<ident>|<segments left>`; when the last one breaks the foe's Defense
+##   and Special Defense fall two stages each.
+## - The foe acts once a turn when the raid is fought alone and twice when a team fights it
+##   (`raid_actions_for` the context's `raid_players`, 1 by default; `raid_actions` overrides it):
+##   the extra actions are damaging moves of its own (Max Moves while Dynamaxed) chosen at random,
+##   used before the end of the turn, written `|-bw2raidagain|<ident>` before each. Raids fought by
+##   a team (players together, as the multiplayer follow) do not exist yet; this is their rule.
+##
+## Not kept: several players, the timer of ten turns, the foe's other extra actions (cancelling
+## stat changes) and its immunity to status while the barrier is up.
 @warning_ignore_start("integer_division")
 
 const PLAYER: String = "p1"
@@ -56,10 +85,27 @@ const REJECT_TWO_TARGETS: String = "BW2_BATTLE_BALL_TWO_TARGETS"
 const REJECT_HIDDEN: String = "BW2_BATTLE_BALL_HIDDEN"
 const REJECT_NO_EFFECT: String = "BW2BAG_MSG_NO_EFFECT"
 const REJECT_INVALID: String = "BATTLE_REJECT_MALFORMED"
+const REJECT_RAID: String = "BW2_BATTLE_BALL_RAID"
 const RULES: PackedStringArray = ["!Team Preview", "Terastal Clause"]
 ## The rule that forbids Terastallization; left out with the context's `terastal`.
 const TERA_RULE: String = "Terastal Clause"
 const MAX_MOVES: int = 4
+## The turns a raid's Dynamax lasts (Showdown counts 3 down at the end of each turn).
+const RAID_TURNS: int = 1000000
+const EVENT_RAID_SHIELD: String = "-bw2raidshield"
+const EVENT_RAID_BREAK: String = "-bw2raidbreak"
+const EVENT_RAID_AGAIN: String = "-bw2raidagain"
+## A raid's defaults (the context's `raid_shields`, `raid_shield_at` and `raid_shield_damage`).
+const RAID_SHIELDS: int = 3
+const RAID_SHIELD_AT: Array[float] = [0.5]
+const RAID_SHIELD_DAMAGE: float = 0.25
+## The foe's actions a turn in a raid fought alone and in one fought by a team (`raid_actions_for`).
+const RAID_ACTIONS_SOLO: int = 1
+const RAID_ACTIONS_TEAM: int = 2
+## The stages the foe's Defense and Special Defense fall when its barrier breaks.
+const RAID_BREAK_DROP: int = -2
+## The weathers that may replace the map's (Sky's `primal_weathers`).
+const PRIMAL_WEATHERS: PackedStringArray = ["desolateland", "primordialsea", "deltastream"]
 const MAX_LEVEL: int = 100
 const MAX_EV: int = 252
 const MAX_EV_TOTAL: int = 510
@@ -93,6 +139,14 @@ var _wild_team: Array = []
 var _faced: Dictionary[int, Dictionary] = {}
 var _awarded: Dictionary[int, bool] = {}
 var _passing: bool = false
+var _default_weather: String = ""
+var _default_terrain: String = ""
+var _first_action: bool = false
+var _raid: bool = false
+## The HP (of the foe's) where the barriers still to come go up, highest first.
+var _shield_hp: Array[int] = []
+var _shield_left: int = 0
+var _shield_hits: int = 0
 
 
 func start(battle_format: String, teams: Dictionary[String, String], seed_text: String = "", options: Dictionary = {}) -> void:
@@ -187,9 +241,239 @@ func _begin() -> void:
 		_apply_state(_player_team[i] as PSPokemon, _party[i] as Dictionary, true)
 	for i: int in mini(_wild_team.size(), _foes.size()):
 		_apply_state(_wild_team[i] as PSPokemon, _foes[i] as Dictionary, false)
+	_raid = bool(_context.get("raid", false))
+	_shield_hp.clear()
+	_shield_left = 0
+	_shield_hits = 0
+	if _raid:
+		battle._dyn["endTurn"] = _raid_begin
+		battle.actions._dyn["getDamage"] = _raid_damage
+		battle._dyn["spreadDamage"] = _raid_spread_damage
+	_default_weather = str(_context.get("battle_weather", ""))
+	_default_terrain = str(_context.get("battle_terrain", ""))
+	_first_action = not _default_weather.is_empty() or not _default_terrain.is_empty()
+	if _first_action or _raid:
+		battle._dyn["runAction"] = _run_action
 	battle.start()
 	_note_faced()
 	battle.sendUpdates()
+
+
+## Every action of the battle: a raid's foe acts again before the end of the turn, and after the
+## first action (the Pokémon coming out) the map's weather and terrain begin.
+func _run_action(action: Variant) -> Variant:
+	var battle: PSBattle = _stream.battle
+	battle._dyn.erase("runAction")
+	if _raid and JS.seq(JS.getp(action, "choice"), "residual"):
+		_raid_act_again()
+		if JS.truthy(battle.ended):
+			return true
+	var result: Variant = battle.runAction(action)
+	if _first_action:
+		_first_action = false
+		_begin_default_field()
+	if _first_action or _raid:
+		battle._dyn["runAction"] = _run_action
+	return result
+
+
+## The map's weather and terrain, after the Pokémon came out and before their abilities (their
+## `runSwitch` actions come next).
+func _begin_default_field() -> void:
+	var field: PSField = _stream.battle.field
+	if not _default_weather.is_empty():
+		_start_default_weather()
+		field._dyn["setWeather"] = _set_weather
+		field._dyn["clearWeather"] = _clear_weather
+	if not _default_terrain.is_empty():
+		_start_default_terrain()
+		field._dyn["setTerrain"] = _set_terrain
+		field._dyn["clearTerrain"] = _clear_terrain
+
+
+func _field_source() -> PSPokemon:
+	for side_id: String in [PLAYER, WILD]:
+		for mon: Variant in (_stream.battle.getSide(side_id) as PSSide).active:
+			if mon != null and not JS.truthy((mon as PSPokemon).fainted):
+				return mon as PSPokemon
+	return null
+
+
+func _start_default_weather() -> void:
+	var field: PSField = _stream.battle.field
+	var source: PSPokemon = _field_source()
+	if source == null:
+		return
+	field._dyn.erase("setWeather")
+	if JS.truthy(field.setWeather(_default_weather, source)) and JS.seq(field.weather, _default_weather):
+		JS.setp(field.weatherState, "duration", 0)
+	field._dyn["setWeather"] = _set_weather
+
+
+func _start_default_terrain() -> void:
+	var field: PSField = _stream.battle.field
+	var source: PSPokemon = _field_source()
+	if source == null:
+		return
+	field._dyn.erase("setTerrain")
+	if JS.truthy(field.setTerrain(_default_terrain, source)) and JS.seq(field.terrain, _default_terrain):
+		JS.setp(field.terrainState, "duration", 0)
+	field._dyn["setTerrain"] = _set_terrain
+
+
+func _set_weather(status: Variant = null, source: Variant = null, source_effect: Variant = null) -> Variant:
+	var field: PSField = _stream.battle.field
+	var id: String = str(JS.getp(_stream.battle.dex.conditions.get_(status), "id"))
+	if id != _default_weather and not PRIMAL_WEATHERS.has(id):
+		return false
+	field._dyn.erase("setWeather")
+	var result: Variant = field.setWeather(status, source, source_effect)
+	field._dyn["setWeather"] = _set_weather
+	return result
+
+
+func _clear_weather() -> Variant:
+	var field: PSField = _stream.battle.field
+	field._dyn.erase("clearWeather")
+	var result: Variant = field.clearWeather()
+	field._dyn["clearWeather"] = _clear_weather
+	if JS.truthy(result) and not JS.truthy(field.weather):
+		_start_default_weather()
+	return result
+
+
+func _set_terrain(status: Variant = null, source: Variant = null, source_effect: Variant = null) -> Variant:
+	var field: PSField = _stream.battle.field
+	var id: String = str(JS.getp(_stream.battle.dex.conditions.get_(status), "id"))
+	if id != _default_terrain:
+		return false
+	field._dyn.erase("setTerrain")
+	var result: Variant = field.setTerrain(status, source, source_effect)
+	field._dyn["setTerrain"] = _set_terrain
+	return result
+
+
+func _clear_terrain() -> Variant:
+	var field: PSField = _stream.battle.field
+	field._dyn.erase("clearTerrain")
+	var result: Variant = field.clearTerrain()
+	field._dyn["clearTerrain"] = _clear_terrain
+	if JS.truthy(result) and not JS.truthy(field.terrain):
+		_start_default_terrain()
+	return result
+
+
+## Before the first turn begins (after the Pokémon came out): the wild ones Dynamax for the raid.
+func _raid_begin() -> Variant:
+	var battle: PSBattle = _stream.battle
+	battle._dyn.erase("endTurn")
+	for mon: Variant in (battle.getSide(WILD) as PSSide).active:
+		var foe: PSPokemon = mon as PSPokemon
+		if foe == null or JS.truthy(foe.fainted):
+			continue
+		foe.addVolatile("dynamax")
+		var state: Variant = JS.getp(foe.volatiles, "dynamax")
+		if state != null:
+			JS.setp(state, "turns", RAID_TURNS)
+		var max_hp: int = int(foe.maxhp)
+		var fractions: Array = _context.get("raid_shield_at", RAID_SHIELD_AT)
+		for fraction: Variant in fractions:
+			_shield_hp.append(maxi(1, int(floor(max_hp * float(fraction)))))
+		_shield_hp.sort()
+		_shield_hp.reverse()
+	return battle.endTurn()
+
+
+func _raid_foe() -> PSPokemon:
+	for mon: Variant in (_stream.battle.getSide(WILD) as PSSide).active:
+		if mon != null and not JS.truthy((mon as PSPokemon).fainted):
+			return mon as PSPokemon
+	return null
+
+
+## A move's damage on a raid's foe: cut while its barrier is up, never to fainting (and the hit
+## noted, to break a segment after the damage), or stopped at the next barrier's HP.
+func _raid_damage(source: Variant = null, target: Variant = null, move: Variant = null, suppress: Variant = null) -> Variant:
+	var actions: PSBattleActions = _stream.battle.actions
+	actions._dyn.erase("getDamage")
+	var result: Variant = actions.getDamage(source, target, move, suppress)
+	actions._dyn["getDamage"] = _raid_damage
+	if JS.type_of(result) != "number" or not (target is PSPokemon) or (target as PSPokemon).side.id != WILD:
+		return result
+	var foe: PSPokemon = target as PSPokemon
+	var amount: int = int(result)
+	if _shield_left > 0:
+		_shield_hits += 2 if JS.truthy(JS.getp(move, "isMax")) else 1
+		var cut: int = maxi(1, int(floor(amount * float(_context.get("raid_shield_damage", RAID_SHIELD_DAMAGE)))))
+		return mini(cut, maxi(0, int(foe.hp) - 1))
+	if not _shield_hp.is_empty() and int(foe.hp) > _shield_hp[0]:
+		return mini(amount, int(foe.hp) - _shield_hp[0])
+	return result
+
+
+## After damage: the raid foe's barrier loses the segments its hits broke (and falls with its
+## defences when none are left), or goes up when its HP reached the next barrier's.
+func _raid_spread_damage(damage: Variant = null, targets: Variant = null, source: Variant = null, effect: Variant = null, instafaint: Variant = null) -> Variant:
+	var battle: PSBattle = _stream.battle
+	battle._dyn.erase("spreadDamage")
+	var result: Variant = battle.spreadDamage(damage, targets, source, effect, instafaint)
+	battle._dyn["spreadDamage"] = _raid_spread_damage
+	var foe: PSPokemon = _raid_foe()
+	if foe == null:
+		_shield_hits = 0
+		return result
+	if _shield_hits > 0 and _shield_left > 0:
+		_shield_left = maxi(0, _shield_left - _shield_hits)
+		battle.add(EVENT_RAID_BREAK, String(foe.toString()), _shield_left)
+		if _shield_left == 0:
+			battle.boost({"def": RAID_BREAK_DROP, "spd": RAID_BREAK_DROP}, foe, foe)
+	_shield_hits = 0
+	if _shield_left == 0 and not _shield_hp.is_empty() and int(foe.hp) <= _shield_hp[0]:
+		while not _shield_hp.is_empty() and int(foe.hp) <= _shield_hp[0]:
+			_shield_hp.pop_front()
+		_shield_left = maxi(1, int(_context.get("raid_shields", RAID_SHIELDS)))
+		battle.add(EVENT_RAID_SHIELD, String(foe.toString()), _shield_left)
+	return result
+
+
+## The actions a raid's foe takes a turn against `players` players on the other side: one alone,
+## two against a team.
+static func raid_actions_for(players: int) -> int:
+	return RAID_ACTIONS_SOLO if players <= 1 else RAID_ACTIONS_TEAM
+
+
+## A raid's foe uses its actions a turn (see `raid_actions_for`) - 1 more moves of its own this turn, chosen at random among its
+## damaging ones with PP left (Max Moves while it is Dynamaxed), each run as a move action of the turn (its
+## fainted Pokémon handled as after any move).
+func _raid_act_again() -> void:
+	var battle: PSBattle = _stream.battle
+	var actions: int = int(_context["raid_actions"]) if _context.has("raid_actions") else raid_actions_for(int(_context.get("raid_players", 1)))
+	for i: int in maxi(0, actions - 1):
+		var foe: PSPokemon = _raid_foe()
+		if foe == null or not JS.truthy(foe.isActive) or not JS.truthy((battle.getSide(PLAYER) as PSSide).pokemonLeft):
+			return
+		var standing: bool = false
+		for mon: Variant in (battle.getSide(PLAYER) as PSSide).active:
+			standing = standing or (mon != null and not JS.truthy((mon as PSPokemon).fainted))
+		if not standing:
+			return
+		var usable: Array = []
+		for move_slot: Variant in foe.moveSlots:
+			var known: Variant = battle.dex.moves.get_(JS.getp(move_slot, "id"))
+			if int(JS.getp(move_slot, "pp")) > 0 and not JS.truthy(JS.getp(move_slot, "disabled")) and str(JS.getp(known, "category")) != "Status":
+				usable.append(JS.getp(move_slot, "id"))
+		if usable.is_empty():
+			return
+		var move_id: Variant = battle.sample(usable)
+		var action: Dictionary = {"choice": "move", "pokemon": foe, "move": move_id, "targetLoc": 0}
+		if JS.getp(foe.volatiles, "dynamax") != null:
+			var max_move: Variant = battle.actions.getMaxMove(move_id, foe)
+			if max_move != null:
+				action["maxMove"] = JS.getp(max_move, "id")
+		battle.add(EVENT_RAID_AGAIN, String(foe.toString()))
+		battle.runAction(action)
+		if JS.truthy(battle.ended):
+			return
 
 
 func _apply_state(mon: PSPokemon, state: Dictionary, own_pp: bool) -> void:
@@ -344,6 +628,8 @@ func capture_target() -> PSPokemon:
 func _ball_refusal(target: PSPokemon) -> String:
 	if target == null:
 		return REJECT_INVALID
+	if bool(_context.get("raid", false)):
+		return REJECT_RAID
 	var standing: int = 0
 	for mon: Variant in (_stream.battle.getSide(WILD) as PSSide).active:
 		if mon != null and not JS.truthy((mon as PSPokemon).fainted):
