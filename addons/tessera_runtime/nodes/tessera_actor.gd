@@ -46,6 +46,9 @@ enum Movement { FACE, LOOK_AROUND, WANDER, BACK_AND_FORTH, ROTATE, ROUTE, SWING,
 @export_range(-1, 15) var elevation: int = -1
 ## Solid actors block others and are blocked by them.
 @export var solid: bool = true
+## The player pushes it one cell by walking into it while pushing is allowed (a Strength boulder:
+## [TFieldObstacles]).
+@export var pushable: bool = false
 ## Turn to face whoever talks to it.
 @export var turns_to_talker: bool = true
 ## Draw a soft oval shadow on the ground under the character, as in Black 2 and White 2. It stays on
@@ -185,6 +188,7 @@ func create_actor(p_map: TesseraMap) -> TActor:
 	a.elevation = elevation
 	a.walk_area = walk_area
 	a.solid = solid
+	a.pushable = pushable
 	a.controller = _make_controller(p_map.world_seed * 7919 + actor_id * 31 + a.cell.x * 1031 + a.cell.y)
 	if not turns_to_talker:
 		a.add_component(TTalkTarget.NAME, TTalkTarget.new(false))

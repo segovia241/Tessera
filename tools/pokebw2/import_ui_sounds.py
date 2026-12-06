@@ -38,6 +38,12 @@ SOUNDS = {
     "toujou_large": "the same, from 150 kg",
     "message": "the level-up stats window shows its next page or closes (plist_item.c, btlv_scu.c)",
     "nigeru": "a battle is fled: \"Got away safely!\", a wild Pokémon fleeing (btl_server_flow.c, SC_MSG_STD_SE 0x48 and 0x4b)",
+    "fld_02": "a tree cut down by Cut goes away (global_10000 Script_5, after ActorDelete)",
+    "fld_03": "a Strength boulder is pushed (EventStrengthRockPush_Callback)",
+    "fld_04": "a pushed boulder drops into a hole; also the rock Rock Smash breaks (B2W2 has no Rock Smash on the map)",
+    "fld_81": "the climb up a waterfall starts (FieldPlayerGrid_JumpUpStart)",
+    "fld_82": "a swimmer starts down a waterfall (FieldPlayerGrid_UpdateJumpDown)",
+    "fld_83": "the climb up a waterfall lands on the water above (FieldPlayerGrid_JumpUpLand)",
 }
 ## Sounds taken from the game running in DeSmuME instead of rendered: NoomEngine's renderer has no
 ## PSG noise channel, which SEQ_SE_TB_START plays on. It was recorded in Route 20's trainer battle

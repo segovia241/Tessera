@@ -17,7 +17,7 @@ Ported from NoomEngine (`docs/EQUIPO.md`, `docs/FICHA_POKEMON.md`, `PartyPokemon
 | `TParty` | `party/t_party.gd` | Up to six, in order. `TParty.current()` is the game's. |
 | `TPartySection` | `party/t_party_section.gd` | The save section `pokebw2.party`. |
 | `TPokemonGrowth` | `party/t_pokemon_growth.gd` | The six experience curves and each species' curve. |
-| `TPokemonText` | `party/t_pokemon_text.gd` | Translated names (nature, stat, type, category), characteristic, Judge, dates, B2W2 descriptions. |
+| `TPokemonText` | `party/t_pokemon_text.gd` | Translated names (move: `move_name`, `move_label`, from `i18n/moves.csv`; nature, stat, type, category), characteristic, Judge, dates, B2W2 descriptions. |
 | `TPartyItems` | `party/t_party_items.gd` | How the party menu reaches the bag. |
 
 ### `TPokemon`

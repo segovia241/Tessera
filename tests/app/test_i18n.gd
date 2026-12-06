@@ -139,6 +139,7 @@ func _check_registration() -> void:
 		check(listed.has(module_translation), "project.godot registers %s" % module_translation)
 	for path: String in listed:
 		check(not path.begins_with("res://templates/"), "the app does not register game translations (%s)" % path)
+	_check_move_names(listed)
 	var game_project: ConfigFile = ConfigFile.new()
 	check_eq(game_project.load(GAME_PROJECT), OK, "template project.godot parses")
 	var game_listed: PackedStringArray = game_project.get_value("internationalization", "locale/translations", PackedStringArray())
@@ -146,6 +147,20 @@ func _check_registration() -> void:
 		check(game_listed.has(path), "the game template registers %s" % path)
 	for path: String in game_listed:
 		check(path.begins_with("res://addons/tessera_runtime/i18n/runtime.") or path.begins_with("res://i18n/game."), "game translation %s comes from runtime.csv or game.csv" % path)
+
+
+## The move names (`moves.csv`) are registered in the app and in every game the Pokémon module makes.
+func _check_move_names(listed: PackedStringArray) -> void:
+	var module: Script = load("res://app/modules/pokebw2/module.gd") as Script
+	if module == null:
+		return
+	var settings: Dictionary = module.get_script_constant_map().get("SETTINGS", {}) as Dictionary
+	var game_list: String = str((settings.get("internationalization", {}) as Dictionary).get("locale/translations", ""))
+	for language: String in ["en", "es"]:
+		var path: String = "res://addons/tessera_pokebw2/i18n/moves.%s.translation" % language
+		check(listed.has(path), "project.godot registers %s" % path)
+		check(game_list.contains("\"%s\"" % path), "a Pokémon game registers %s" % path)
+		check(ResourceLoader.exists(path), "%s exists" % path)
 
 
 func _allowed_tables(path: String) -> PackedStringArray:

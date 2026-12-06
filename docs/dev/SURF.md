@@ -26,7 +26,8 @@ Pokémon part (who can surf, the question, the Pokémon ridden) is `pokebw2`.
    a free cell, the facing cell is water and `check_step(HOP)` passes), the asker is called.
 2. `TBw2Surf.ask`: does nothing unless the game flag `FLAG_CAN_SURF` (`TBw2Flags.CAN_SURF`, on by
    default, `FLAGS.md`) is on, `required_flag` (empty by default) is set when there is one, and a
-   party Pokémon that is not an Egg knows Surf. It locks the player, asks `BW2_SURF_ASK` with Yes/No,
+   party Pokémon that is not an Egg knows Surf (or, with `FLAG_FIELD_MOVES_WITHOUT_LEARNING` on, can
+   learn it: `TBw2FieldMoves`, `FIELD_MOVES.md`). Surf is also in the party screen's menu. It locks the player, asks `BW2_SURF_ASK` with Yes/No,
    on Yes says `BW2_SURF_USED` with the Pokémon's name, plays `TBw2FieldMove.use` (the HM pose, the
    cut-in, the walking frames again: `global_10000` `L_005C`, `PlayHMCutInEffect`,
    `PlayerSetSpecialSequence 1`) and calls `TSurf.start`.
@@ -88,10 +89,9 @@ hosts, Rosa joins) and the guest of `test_net_map_change` (Rosa) use it.
   (`FIELD_ANIMATIONS.md`).
 - The surf music (`SEQ_BGM_NAMINORI`, also chosen on Continue): Tessera does not change the music
   while surfing yet (`TBw2MapProperties.bike_surf_music` is only a field).
-- "Surf can't be used if you have someone with you" (partner) and Dive, Waterfall, rails.
+- "Surf can't be used if you have someone with you" (partner), Dive and rails. Waterfall is in
+  `FIELD_MOVES.md`.
 - Pausing every NPC while the question is open (`ActorsPauseAll`); only the player is locked.
-- Using Surf from the party menu (`EventSurfCall_*`): there is no field-move entry in the party
-  screen yet.
 - Bike sheets (`bici.png`, `bici_quieto.png`) were not converted: Tessera has no bike.
 - The hop is the core's `HOP` (32 frames, Emerald's jump special), not pokebw2's `ACMD_JUMP_1`.
 - Continue checks that the saved cell is still water; pokebw2 restores the form without looking at

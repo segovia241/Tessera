@@ -17,6 +17,7 @@ static var _ensured: bool = false
 
 
 static var _ui_player: AudioStreamPlayer = null
+static var _sfx_player: AudioStreamPlayer = null
 
 
 ## Plays an interface sound (a menu opening, the cursor moving) on the UI bus. One player for the
@@ -40,6 +41,34 @@ static func play_ui(stream: AudioStream) -> void:
 	_ui_player.stream = stream
 	if _ui_player.is_inside_tree():
 		_ui_player.play()
+
+
+## Plays a sound effect of the world (a tree cut, a boulder pushed) on the SFX bus, from one player
+## for the whole game with a few voices, so it is not cut when the map or a screen changes.
+static func play_sfx(stream: AudioStream) -> void:
+	if stream == null:
+		return
+	if _sfx_player == null or not is_instance_valid(_sfx_player):
+		var tree: SceneTree = Engine.get_main_loop() as SceneTree
+		if tree == null or tree.root == null:
+			return
+		ensure_buses()
+		_sfx_player = AudioStreamPlayer.new()
+		_sfx_player.name = "TesseraWorldSounds"
+		_sfx_player.bus = SFX
+		_sfx_player.max_polyphony = 4
+		tree.root.add_child.call_deferred(_sfx_player)
+		_sfx_player.ready.connect(_sfx_player.play.bind(0.0), CONNECT_ONE_SHOT)
+		_sfx_player.stream = stream
+		return
+	_sfx_player.stream = stream
+	if _sfx_player.is_inside_tree():
+		_sfx_player.play()
+
+
+## The stream `play_sfx` played last (null before any).
+static func last_sfx() -> AudioStream:
+	return _sfx_player.stream if _sfx_player != null and is_instance_valid(_sfx_player) else null
 
 
 static func ensure_buses() -> void:

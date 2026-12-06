@@ -291,3 +291,12 @@ General features added to Tessera while making Kuronia (they stay after removing
 2. In any game that used it, remove its `tessera/screens/*` lines and its two `kuronia.*.translation`
    entries that point here (the screens go back to their own copies or the module's).
 3. Check: `git grep -n tessera_kuronia` finds nothing.
+
+## Field obstacles
+
+`art/field/rock_smash_rock.png` and `strength_boulder.png` are the rock Rock Smash breaks and the boulder
+Strength pushes in Kuronia's projects (the template sets `tessera/field/obstacle_sheets/<kind>` to them),
+made by `tools/make_field_obstacles.py` from `Kuronia Resources/tilesets/last/rocks.png`: the cracked
+small rock (column 1, row 5) and the whole small rock beside it (column 0, row 5), one 16 x 16 cell
+each. The tree Cut cuts down is still the Pokémon template's (B2W2's): the tile sheets have no tree
+that fits one cell; Kuronia's own is left for PixelMath.

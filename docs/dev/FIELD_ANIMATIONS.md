@@ -106,6 +106,6 @@ takes no input and the player is already locked. Debug sample `field_move_cut_in
 
 - The 3D cut-in itself (models, particles, its exact motion); see above.
 - Cries: Tessera has none; the cut-in plays `<cry_dirs>/<species id>.ogg|wav` when present.
-- Other field moves (Cut, Strength, Waterfall, Flash, Dive...) and using them from the party menu:
-  only Surf exists; `fieldmoveanim` is ready for them.
+- Flash, Dive, Fly: not done. Cut, Rock Smash, Strength and Waterfall play the pose and cut-in
+  (`FIELD_MOVES.md`); Waterfall from the party screen plays only the cut-in, as Script_8.
 - The Pokémon Center poses (sequence 64) and the "put in the pocket" message of item balls.

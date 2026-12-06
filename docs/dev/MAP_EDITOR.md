@@ -314,7 +314,9 @@ Modules give events a component child (`TAppModule.event_components`, child name
 entries to "Add event" (`new_events`) and show the component's fields in the Events tab
 (`create_event_panel`); `TMapEvent` reads and writes the component like the `Event` child. The
 Pokémon module's component is `Pokemon` (`TBw2FieldEvent`, addons/tessera_pokebw2/field): item
-ball, hidden item, berry tree, static Pokémon or trainer. Its panel (`TBw2EventPanel`) picks items
+ball, hidden item, berry tree, static Pokémon, trainer, or an obstacle a field move clears (tree for
+Cut, rock for Rock Smash, boulder for Strength: no fields; `FIELD_MOVES.md`). A waterfall is painted as
+the behavior `waterfall` on the Collision tab. Its panel (`TBw2EventPanel`) picks items
 and species from searchable lists with icons; a trainer's team is up to six "Species level". A
 trainer's first field picks one of the project's trainers (the Trainers module) or "Its own". Only a
 trainer that is ready can be picked (`TTrainerFiles.problems`: at least one Pokémon with a species,

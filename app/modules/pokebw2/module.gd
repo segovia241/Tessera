@@ -38,9 +38,10 @@ const SCREENS: Dictionary[String, String] = {
 	"bw2_intro": "res://addons/tessera_pokebw2/intro/bw2_intro_screen.tscn",
 }
 ## Project settings a new project gets (section: {key: value as written in project.godot}): New
-## Game opens Professor Juniper's introduction; the module's texts are loaded with the game's.
+## Game opens Professor Juniper's introduction; the module's texts and its move names (`moves.csv`) are
+## loaded with the game's.
 const SETTINGS: Dictionary = {"tessera": {"game/start": "\"bw2_intro\""}, "internationalization": {"locale/translations":
-	"PackedStringArray(\"res://addons/tessera_runtime/i18n/runtime.en.translation\", \"res://addons/tessera_runtime/i18n/runtime.es.translation\", \"res://i18n/game.en.translation\", \"res://i18n/game.es.translation\", \"res://addons/tessera_pokebw2/i18n/pokebw2.en.translation\", \"res://addons/tessera_pokebw2/i18n/pokebw2.es.translation\")"}}
+	"PackedStringArray(\"res://addons/tessera_runtime/i18n/runtime.en.translation\", \"res://addons/tessera_runtime/i18n/runtime.es.translation\", \"res://i18n/game.en.translation\", \"res://i18n/game.es.translation\", \"res://addons/tessera_pokebw2/i18n/pokebw2.en.translation\", \"res://addons/tessera_pokebw2/i18n/pokebw2.es.translation\", \"res://addons/tessera_pokebw2/i18n/moves.en.translation\", \"res://addons/tessera_pokebw2/i18n/moves.es.translation\")"}}
 ## Art folders copied with them, to `res://screens/art/`.
 const ART: PackedStringArray = ["res://addons/tessera_pokebw2/art/bw2", "res://addons/tessera_pokebw2/art/emerald"]
 

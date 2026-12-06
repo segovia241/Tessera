@@ -9,7 +9,9 @@ extends RefCounted
 ## caught wild Pokémon gives its experience as a fainted one does (B2W2 gives none), and
 ## `FLAG_BATTLE_DYNAMAX` (off): the player's and the trainers' Pokémon may Dynamax in the game's
 ## battles, once a side and battle, and `FLAG_BATTLE_TERA` (off): they may Terastallize, with the
-## same limit (Gen 5 has neither). The special
+## same limit (Gen 5 has neither), and `FLAG_FIELD_MOVES_WITHOUT_LEARNING` (off): a field move
+## (Cut, Surf...) can be used when a party Pokémon can learn it, without knowing it (La Base de Sky's
+## `USE_HM_WITHOUT_LEARNING_THEM`; B2W2 asks for one that knows it). The special
 ## `GetBadgeCount` counts the badges. A game turns a default around with the project setting
 ## `tessera/flags/<name>` and changes the values from scripts (`setflag`, `clearflag`).
 
@@ -29,6 +31,7 @@ const BATTLE_EVOLUTION: StringName = &"FLAG_BATTLE_EVOLUTION"
 const CAPTURE_EXP: StringName = &"FLAG_CAPTURE_EXP"
 const BATTLE_DYNAMAX: StringName = &"FLAG_BATTLE_DYNAMAX"
 const BATTLE_TERA: StringName = &"FLAG_BATTLE_TERA"
+const FIELD_MOVES_WITHOUT_LEARNING: StringName = &"FLAG_FIELD_MOVES_WITHOUT_LEARNING"
 
 
 static func register() -> void:
@@ -52,6 +55,8 @@ static func register() -> void:
 	dynamax.description_key = "BW2_FLAG_BATTLE_DYNAMAX_INFO"
 	var tera: TGameFlags.Definition = TGameFlags.define_switch(BATTLE_TERA, false, "BW2_FLAG_BATTLE_TERA", SECTION_FIELD, OWNER)
 	tera.description_key = "BW2_FLAG_BATTLE_TERA_INFO"
+	var unlearned: TGameFlags.Definition = TGameFlags.define_switch(FIELD_MOVES_WITHOUT_LEARNING, false, "BW2_FLAG_FIELD_MOVES_WITHOUT_LEARNING", SECTION_FIELD, OWNER)
+	unlearned.description_key = "BW2_FLAG_FIELD_MOVES_WITHOUT_LEARNING_INFO"
 	TScript.register_special("GetBadgeCount", badge_count_special)
 
 
@@ -79,6 +84,11 @@ static func badge_count_special(_ctx: TScriptContext) -> Variant:
 ## Whether the game lets the player surf out of battle.
 static func can_surf() -> bool:
 	return TGameFlags.flag(CAN_SURF)
+
+
+## Whether a field move may be used by a party Pokémon that can learn it without knowing it.
+static func field_moves_without_learning() -> bool:
+	return TGameFlags.flag(FIELD_MOVES_WITHOUT_LEARNING)
 
 
 ## Whether walking never meets wild Pokémon (`FLAG_NO_ENCOUNTERS`, the debug menu's switch).

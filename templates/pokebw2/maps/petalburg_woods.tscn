@@ -84,6 +84,15 @@ sheet = ExtResource("10_eamot")
 turns_to_talker = false
 walk_area = Vector2i(0, 0)
 
+[node name="Event" type="Node" parent="CuttableTree" unique_id=1900000001]
+script = ExtResource("12_m3xik")
+local_id = 28
+
+[node name="Pokemon" type="Node" parent="CuttableTree" unique_id=1900000002]
+script = ExtResource("13_ug2q5")
+kind = 5
+party = PackedStringArray()
+
 [node name="CuttableTree2" type="Node2D" parent="." unique_id=1456834981]
 position = Vector2(312, 192)
 script = ExtResource("8_eamot")

@@ -54,8 +54,7 @@ static func pick_forgotten(tree: SceneTree, pokemon: TPokemon, move_id: String) 
 
 
 static func move_name(move_id: String) -> String:
-	var entry: BattleMove = BattleDex.get_move(move_id)
-	return entry.name if entry != null else move_id
+	return TPokemonText.move_name(move_id)
 
 
 static func _text(key: StringName, values: Dictionary) -> String:

@@ -848,7 +848,7 @@ func _prepare_scene() -> void:
 
 
 func _text(key: StringName, values: Dictionary = {}) -> String:
-	return str(TranslationServer.translate(key)).format(values)
+	return str(TranslationServer.translate(key)).format(TPokemonText.with_move(values))
 
 
 func _say(key: StringName, values: Dictionary = {}) -> void:

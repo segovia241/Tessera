@@ -92,6 +92,7 @@ func build() -> void:
 	world.players_pass_through = TWorld.project_players_pass_through()
 	world.interacted.connect(_on_interacted)
 	TStepEffects.attach(self)
+	TFieldObstacles.attach(self)
 	talks = world.get_talks()
 	talks.started.connect(_on_talk_started)
 	talks.ended.connect(_on_talk_ended)

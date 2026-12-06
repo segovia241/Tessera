@@ -2,7 +2,8 @@ extends TAppModule
 ## Kuronia's project template in Tessera's new project dialog: the Pokémon B2W2 template with this
 ## folder copied in, Kuronia's screens as the game's (`SCREENS`: the night title, its menu with the
 ## save's previews, the pause menu and the party it turns into; ejected to the project's `screens/` like the module's screens) and
-## Kuronia's texts loaded. It lives in this folder,
+## Kuronia's texts loaded, its game flags' defaults (`FLAGS`) and its field obstacles' sheets
+## (`OBSTACLE_SHEETS`). It lives in this folder,
 ## so deleting `addons/tessera_kuronia/` takes it out of Tessera too. The project does not get this
 ## file: it is an app script and the game has no app.
 
@@ -21,6 +22,16 @@ const TRANSLATIONS: PackedStringArray = [
 	"res://addons/tessera_kuronia/i18n/kuronia.en.translation",
 	"res://addons/tessera_kuronia/i18n/kuronia.es.translation",
 ]
+## Game flag defaults of Kuronia's projects (`tessera/flags/<name>`): field moves are used by a party
+## Pokémon that can learn them, without knowing them (TRAILER.md, block 10).
+const FLAGS: Dictionary[String, String] = {"FLAG_FIELD_MOVES_WITHOUT_LEARNING": "true"}
+## Sheets of the field obstacles of Kuronia's projects (`tessera/field/obstacle_sheets/<kind>`, read by
+## `TBw2Obstacles.default_sheet`), made from Kuronia's tile sheet by `tools/make_field_obstacles.py`. The
+## tree Cut cuts down stays the Pokémon template's: the tile sheet has none that fits one cell.
+const OBSTACLE_SHEETS: Dictionary[String, String] = {
+	"rock_smash": "res://addons/tessera_kuronia/art/field/rock_smash_rock.png",
+	"strength_boulder": "res://addons/tessera_kuronia/art/field/strength_boulder.png",
+}
 ## The app's own files of this folder, left out of the project.
 const APP_ONLY: PackedStringArray = ["addons/tessera_kuronia/app/module.gd", "addons/tessera_kuronia/app/module.gd.uid"]
 
@@ -65,6 +76,12 @@ func project_templates() -> Array[Dictionary]:
 		list += ("" if list.ends_with("(") else ", ") + "\"%s\"" % path
 	i18n["locale/translations"] = list + ")"
 	settings["internationalization"] = i18n
+	var tessera: Dictionary = (settings.get("tessera", {}) as Dictionary).duplicate()
+	for flag_name: String in FLAGS:
+		tessera["flags/" + flag_name] = FLAGS[flag_name]
+	for kind: String in OBSTACLE_SHEETS:
+		tessera["field/obstacle_sheets/" + kind] = "\"%s\"" % OBSTACLE_SHEETS[kind]
+	settings["tessera"] = tessera
 	template["settings"] = settings
 	var remove: Array = template.get("remove", []) as Array
 	remove.append_array(Array(APP_ONLY))

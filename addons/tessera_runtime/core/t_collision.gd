@@ -14,6 +14,8 @@ const BUSY: int = 32
 const SPECIAL: int = 256
 const LEDGE_JUMP: int = 256
 const LEAVE_WATER: int = 257
+## The player walks into a pushable actor that can move on ([TFieldObstacles]).
+const PUSH: int = 258
 const CUSTOM_START: int = 512
 
 
@@ -45,6 +47,8 @@ static func describe(result: int) -> String:
 			return "ledge_jump"
 		LEAVE_WATER:
 			return "leave_water"
+		PUSH:
+			return "push"
 	var parts: PackedStringArray = []
 	if result & OUT_OF_RANGE:
 		parts.append("out_of_range")

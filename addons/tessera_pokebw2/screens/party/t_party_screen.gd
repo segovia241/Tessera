@@ -13,7 +13,9 @@ extends TGameScreen
 ## handed to it with the screen still open, which takes no input meanwhile; true keeps the screen
 ## open to pick again, false closes it: how a medicine is used on one Pokémon after another),
 ## `menu_entries` (`func(index, entries)`: append `{"id", "text", "action": func(index)}` to
-## the menu of a Pokémon, field mode).
+## the menu of a Pokémon, field mode). Modules add entries to every field mode menu with
+## `add_field_entries`: they go right after Summary, where B2W2 lists a Pokémon's field moves
+## (`PokeList_OpenMenu`, `POKELIST_MENU_FIELD_MOVES`).
 
 signal switched(a: int, b: int)
 signal item_given(index: int, item: String, previous: String)
@@ -25,6 +27,10 @@ enum Mode { FIELD, CHOOSE }
 enum State { CHOOSING, MENU, ITEM_MENU, SWITCH_TARGET, SWITCHING }
 
 const SUMMARY_SCREEN: StringName = &"summary"
+
+## `hook.call(screen: TPartyScreen, index: int, entries: Array[Dictionary])` appends entries
+## (`{"id", "text", "action": func(index)}`) for the Pokémon at `index`, field mode only.
+static var _field_entries: Array[Callable] = []
 
 ## The plate of each party slot (a `TPartyPlate`), added to each of `plate_slots`.
 @export var plate_scene: PackedScene
@@ -119,6 +125,20 @@ func _opened() -> void:
 	cursor = clampi(int(args.get("cursor", 0)) if args.get("cursor") is int else 0, 0, maxi(0, party.size() - 1))
 	marked = -1
 	_go(State.CHOOSING)
+
+
+static func add_field_entries(hook: Callable) -> void:
+	if hook.is_valid() and not _field_entries.has(hook):
+		_field_entries.append(hook)
+
+
+static func remove_field_entries(hook: Callable) -> void:
+	_field_entries.erase(hook)
+
+
+## Shows the message `key` (formatted with the Pokémon's name as `{name}`) in the screen's bar.
+func say(key: String, pokemon: TPokemon = null) -> void:
+	_say(key, pokemon)
 
 
 func pokemon_at(index: int) -> TPokemon:
@@ -315,7 +335,12 @@ func _close_everything() -> void:
 
 func _open_menu() -> void:
 	var pokemon: TPokemon = pokemon_at(cursor)
-	_menu_items = [{"id": &"summary", "text": "PARTY_MENU_SUMMARY"}, {"id": &"switch", "text": "PARTY_MENU_SWITCH"}]
+	_menu_items = [{"id": &"summary", "text": "PARTY_MENU_SUMMARY"}]
+	if mode == Mode.FIELD and not pokemon.egg:
+		for hook: Callable in _field_entries:
+			if hook.is_valid():
+				hook.call(self, cursor, _menu_items)
+	_menu_items.append({"id": &"switch", "text": "PARTY_MENU_SWITCH"})
 	if not pokemon.egg:
 		_menu_items.append({"id": &"item", "text": "PARTY_MENU_ITEM"})
 	if menu_entries.is_valid():

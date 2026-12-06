@@ -851,3 +851,19 @@ BW2_FUSION_PICK_PARTNER,Fuse with which Pokémon?,¿Con qué Pokémon lo fusiona
 BW2_FUSION_FUSED,{pokemon} and {partner} fused!,¡{pokemon} y {partner} se han fusionado!
 BW2_FUSION_SEPARATED,{pokemon} and {partner} were separated!,¡{pokemon} y {partner} se han separado!
 BW2_FUSION_NO_ROOM,There's no room in your party to separate them.,No hay sitio en tu equipo para separarlos.
+BW2_FIELD_MOVE_USED,{pokemon} used {move}!,¡{pokemon} ha usado {move}!
+BW2_FIELD_MOVE_CANT_USE,You can't use that here.,No puedes usar eso aquí.
+BW2_FIELD_MOVE_ALREADY_SURFING,You're already surfing.,Ya estás haciendo Surf.
+BW2_FIELD_MOVE_NEED_BADGE,This can't be used until a new Badge is obtained.,No puedes usarlo hasta que consigas una nueva medalla.
+BW2_CUT_TREE,This tree looks like it can be cut down!,¡Parece que este árbol se puede talar!
+BW2_CUT_TREE_ASK,This tree looks like it can be cut down! Would you like to cut it?,¡Parece que este árbol se puede talar! ¿Quieres talarlo?
+BW2_ROCK_SMASH_ROCK,"It's a rugged rock, but a Pokémon may be able to smash it.","Es una roca agrietada, pero un Pokémon podría romperla."
+BW2_ROCK_SMASH_ASK,This rock appears to be breakable. Would you like to use {move}?,Parece que esta roca se puede romper. ¿Quieres usar {move}?
+BW2_STRENGTH_BOULDER,"It's a big boulder, but a Pokémon may be able to push it aside.","Es una roca enorme, pero un Pokémon podría apartarla."
+BW2_STRENGTH_ASK,"It's a big boulder, but a Pokémon may be able to push it aside. Would you like to use {move}?","Es una roca enorme, pero un Pokémon podría apartarla. ¿Quieres usar {move}?"
+BW2_STRENGTH_ON,{pokemon}'s {move} made it possible to move boulders around!,¡{move} de {pokemon} permite mover rocas!
+BW2_STRENGTH_ALREADY,{move} made it possible to move boulders around.,{move} permite mover rocas.
+BW2_WATERFALL,A wall of water is crashing down with a mighty roar.,Una pared de agua cae con un rugido atronador.
+BW2_WATERFALL_ASK,It's a large waterfall. Would you like to use {move}?,Es una gran cascada. ¿Quieres usar {move}?
+BW2_FLAG_FIELD_MOVES_WITHOUT_LEARNING,Field moves without learning them,Movimientos de campo sin aprenderlos
+BW2_FLAG_FIELD_MOVES_WITHOUT_LEARNING_INFO,"FLAG_FIELD_MOVES_WITHOUT_LEARNING: Cut, Surf, Strength... can be used on the map by a party Pokémon that can learn the move, without knowing it. Off by default (B2W2 asks for one that knows it).","FLAG_FIELD_MOVES_WITHOUT_LEARNING: Cut, Surf, Strength... se pueden usar en el mapa con un Pokémon del equipo que pueda aprender el movimiento, sin saberlo. Desactivado por defecto (B2W2 pide uno que lo sepa)."

@@ -177,6 +177,7 @@ The folder of Sky's scripts is given for each block.
 | Wild encounters (grass, water, caves, dark grass) | yes | done | core | |
 | Encounter modifiers (Repel, abilities, lead Pokémon) | yes | partial | core | Repel steps work; no offer of another when it ends; abilities not checked. |
 | Field moves: Surf | yes | done | core | |
+| Field moves: Cut, Rock Smash, Strength, Waterfall | yes | done | core | `FIELD_MOVES.md`; Fly, Flash, Dive missing |
 | Field moves: Cut, Strength, Rock Smash, Waterfall, Dive, Flash, Headbutt | yes | missing | core | The HM pose and cut-in exist (`TBw2FieldMove`). |
 | Field moves: Fly, Dig, Teleport, Sweet Scent | yes | missing | core | |
 | Fishing (rods, bite, tables) | yes | partial | core | Tables imported; the rod cannot be used. |

@@ -166,9 +166,12 @@ static func tile_color(layer: TileMapLayer, p_grid: TMapGrid, p_liquid: int = TB
 
 
 ## Whether a liquid (`TBehavior.F_WATER`, `F_LAVA`) is drawn on a cell: the liquid itself or, for
-## water, land the water laps at (`TBehavior.SHORE`).
+## water, land the water laps at (`TBehavior.SHORE`). Water that carries a swimmer (a waterfall,
+## `TBehavior.F_FORCE`) keeps its own tiles.
 static func is_drawn(p_grid: TMapGrid, cell: Vector2i, p_liquid: int = TBehavior.F_WATER) -> bool:
 	var flags: int = p_grid.behavior_flags_at(cell)
+	if flags & TBehavior.F_FORCE:
+		return false
 	if flags & p_liquid:
 		return true
 	return p_liquid == TBehavior.F_WATER and (flags & TBehavior.F_SHORE) != 0 and (flags & TBehavior.F_LAVA) == 0

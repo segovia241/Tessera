@@ -5,12 +5,14 @@ extends VBoxContainer
 ## with icons) and how many; for a static Pokémon the species and level; for a trainer one of the
 ## project's trainers (the Trainers module: its summary and a button to open it there; the character
 ## keeps its sight), or its own fields: name, class, money, double, sight, texts and team (up to six,
-## species and level), which "Make it a project trainer" turns into one. Each change is one undo step
+## species and level), which "Make it a project trainer" turns into one; or an obstacle a field move
+## clears (a tree for Cut, a rock for Rock Smash, a boulder for Strength), which has no fields. Each change is one undo step
 ## of the map.
 
 const COMPONENT: String = "Pokemon"
 const SCRIPT: String = "res://addons/tessera_pokebw2/field/t_bw2_field_event.gd"
-const KINDS: PackedStringArray = ["APP_BW2_EVENT_ITEM", "APP_BW2_EVENT_HIDDEN_ITEM", "APP_BW2_EVENT_BERRY_TREE", "APP_BW2_EVENT_STATIC", "APP_BW2_EVENT_TRAINER"]
+const KINDS: PackedStringArray = ["APP_BW2_EVENT_ITEM", "APP_BW2_EVENT_HIDDEN_ITEM", "APP_BW2_EVENT_BERRY_TREE", "APP_BW2_EVENT_STATIC", "APP_BW2_EVENT_TRAINER",
+	"APP_BW2_EVENT_CUT_TREE", "APP_BW2_EVENT_ROCK_SMASH", "APP_BW2_EVENT_STRENGTH_BOULDER"]
 const ITEM: int = 0
 const HIDDEN_ITEM: int = 1
 const BERRY_TREE: int = 2

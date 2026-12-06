@@ -22,6 +22,8 @@ var follower: bool = false
 var ghost: bool = false
 var swimming: bool = false
 var sliding: bool = false
+## The player moves it one cell by walking into it while pushing is allowed ([TFieldObstacles]).
+var pushable: bool = false
 var controller: TController = null
 var components: Array[TActorComponent] = []
 var component_names: Dictionary[StringName, TActorComponent] = {}

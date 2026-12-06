@@ -253,11 +253,12 @@ func item_name() -> String:
 	return entry.name if entry != null else item
 
 
+## The name of a known move as the player reads it, in the game's language (`TPokemonText.move_name`).
+## Not for the battle's data: `to_packed` names moves as the Dex does.
 func move_name(index: int) -> String:
 	if index < 0 or index >= moves.size():
 		return ""
-	var entry: BattleMove = BattleDex.get_move(moves[index])
-	return entry.name if entry != null else moves[index]
+	return TPokemonText.move_name(moves[index])
 
 
 func move_max_pp(index: int) -> int:
@@ -524,7 +525,8 @@ func to_packed() -> String:
 	parts.append(_pack_name(ability_name()))
 	var move_names: PackedStringArray = PackedStringArray()
 	for i: int in moves.size():
-		move_names.append(_pack_name(move_name(i)))
+		var entry: BattleMove = BattleDex.get_move(moves[i])
+		move_names.append(_pack_name(entry.name if entry != null else moves[i]))
 	parts.append(",".join(move_names))
 	parts.append(nature)
 	parts.append(_pack_stats(evs, 0))

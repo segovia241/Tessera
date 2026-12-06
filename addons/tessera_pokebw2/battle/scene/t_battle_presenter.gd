@@ -1389,12 +1389,12 @@ func trainer_name(side: String) -> String:
 
 
 func _text(key: StringName, values: Dictionary) -> String:
-	return tr(key).format(values)
+	return tr(key).format(TPokemonText.with_move(values))
 
 
 func _maybe(key: String, values: Dictionary) -> String:
 	var text: String = tr(StringName(key))
-	return "" if text == key else text.format(values)
+	return "" if text == key else text.format(TPokemonText.with_move(values))
 
 
 static func capitalize_first(text: String) -> String:

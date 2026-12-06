@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="TPose" format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/field/t_pose.gd" id="1_pose"]
+
+[resource]
+script = ExtResource("1_pose")
+suffix = "_break"
+frames = PackedInt32Array(0, 1, 2, 3)
+ticks = PackedInt32Array(6, 6, 6, 6)

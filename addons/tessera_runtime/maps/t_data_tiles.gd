@@ -76,6 +76,8 @@ static func label_of(id: int) -> String:
 		return "LAVA"
 	if behavior_name == "lava_edge":
 		return "LAVA\nEDGE"
+	if behavior_name == "waterfall":
+		return "WATR\nFALL"
 	if behavior_name == "no_run":
 		return "NO\nRUN"
 	if behavior_name == "ice":

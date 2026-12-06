@@ -37,6 +37,9 @@ const SHORE: int = 23
 const LAVA: int = 24
 ## Lava drawn as an edge of the lava (rocks or a bank in its tile).
 const LAVA_EDGE: int = 25
+## A waterfall: water a swimmer is carried down (a force down), climbed only with
+## [method TFieldObstacles.climb]. Drawn by its own tiles, not by the water's surface.
+const WATERFALL: int = 26
 const CUSTOM_START: int = 64
 const MAX_ID: int = 65535
 
@@ -168,6 +171,7 @@ static func _ensure_builtin() -> void:
 	_put(SHORE, "shore", F_SHORE)
 	_put(LAVA, "lava", F_LAVA)
 	_put(LAVA_EDGE, "lava_edge", F_LAVA | F_SHORE)
+	_put(WATERFALL, "waterfall", F_WATER | F_FORCE | (TDir.DOWN << F_DIR_SHIFT))
 
 
 static func _put(id: int, name: String, rule_flags: int) -> void:

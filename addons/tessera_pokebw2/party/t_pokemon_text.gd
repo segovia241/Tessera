@@ -18,6 +18,35 @@ static func translate(key: String) -> String:
 	return String(TranslationServer.translate(StringName(key)))
 
 
+## The name of a move in the game's language: the key `MOVE_<ID>` of `i18n/moves.csv` (made from
+## PokéAPI by `tools/pokebw2/import_move_names.py`), the battle Dex's English name when a language
+## has no entry. Every screen that shows a move's name goes through it (or `move_label`).
+static func move_name(move_id: String) -> String:
+	var key: String = "MOVE_" + move_id.to_upper()
+	var text: String = translate(key)
+	if text != key:
+		return text
+	var entry: BattleMove = BattleDex.get_move(move_id) if not move_id.is_empty() else null
+	return entry.name if entry != null else move_id
+
+
+## A move's name as the battle log gives it ("Rock Smash"), in the game's language; a text that is
+## not a move's name ("Recharge", an effect's) comes back as it is.
+static func move_label(shown_name: String) -> String:
+	var key: String = "MOVE_" + BattleUtils.to_id(shown_name).to_upper()
+	var text: String = translate(key)
+	return shown_name if text == key else text
+
+
+## The values of a battle message with its `{move}` in the game's language.
+static func with_move(values: Dictionary) -> Dictionary:
+	if not values.has("move"):
+		return values
+	var shown: Dictionary = values.duplicate()
+	shown["move"] = move_label(str(values["move"]))
+	return shown
+
+
 static func nature_name(name: String) -> String:
 	var key: String = "POKEMON_NATURE_" + name.to_upper()
 	var text: String = translate(key)

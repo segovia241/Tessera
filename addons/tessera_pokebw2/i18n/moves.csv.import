@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://2p2ytiy0b6sb"
+
+[deps]
+
+files=["res://addons/tessera_pokebw2/i18n/moves.en.translation", "res://addons/tessera_pokebw2/i18n/moves.es.translation"]
+
+source_file="res://addons/tessera_pokebw2/i18n/moves.csv"
+dest_files=["res://addons/tessera_pokebw2/i18n/moves.en.translation", "res://addons/tessera_pokebw2/i18n/moves.es.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

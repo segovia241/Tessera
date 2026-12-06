@@ -169,9 +169,9 @@ func _refresh() -> void:
 		var category: String = entry.category.to_lower() if entry != null else ""
 		var color: Color = types.color(type_name) if types != null else (style.type_color(type_name) if style != null else Color.WHITE)
 		var enabled: bool = not base.disabled and shown != null
-		var label: String = base.name
+		var label: String = TPokemonText.move_label(base.name)
 		if shown != null:
-			label = data.move_name(TBattleSpriteProvider.to_id(shown.name), shown.name) if data != null else shown.name
+			label = TPokemonText.move_label(data.move_name(TBattleSpriteProvider.to_id(shown.name), shown.name) if data != null else shown.name)
 		button.show_move(label, type_name, color, base.pp, base.max_pp, enabled, category)
 		button.accuracy = entry.accuracy if entry != null and not entry.always_hits else 0
 		button.power = entry.base_power if entry != null else 0

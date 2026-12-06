@@ -1,0 +1,955 @@
+keys,en,es
+MOVE_10000000VOLTTHUNDERBOLT,"10,000,000 Volt Thunderbolt",Gigarrayo Fulminante
+MOVE_ABSORB,Absorb,Absorber
+MOVE_ACCELEROCK,Accelerock,Roca Veloz
+MOVE_ACID,Acid,Ácido
+MOVE_ACIDARMOR,Acid Armor,Armadura Ácida
+MOVE_ACIDDOWNPOUR,Acid Downpour,Diluvio Corrosivo
+MOVE_ACIDSPRAY,Acid Spray,Bomba Ácida
+MOVE_ACROBATICS,Acrobatics,Acróbata
+MOVE_ACUPRESSURE,Acupressure,Acupresión
+MOVE_AERIALACE,Aerial Ace,Golpe Aéreo
+MOVE_AEROBLAST,Aeroblast,Aerochorro
+MOVE_AFTERYOU,After You,Cede Paso
+MOVE_AGILITY,Agility,Agilidad
+MOVE_AIRCUTTER,Air Cutter,Aire Afilado
+MOVE_AIRSLASH,Air Slash,Tajo Aéreo
+MOVE_ALLOUTPUMMELING,All-Out Pummeling,Ráfaga Demoledora
+MOVE_ALLURINGVOICE,Alluring Voice,Canto Encantador
+MOVE_ALLYSWITCH,Ally Switch,Cambio de Banda
+MOVE_AMNESIA,Amnesia,Amnesia
+MOVE_ANCHORSHOT,Anchor Shot,Anclaje
+MOVE_ANCIENTPOWER,Ancient Power,Poder Pasado
+MOVE_APPLEACID,Apple Acid,Ácido Málico
+MOVE_AQUACUTTER,Aqua Cutter,Tajo Acuático
+MOVE_AQUAJET,Aqua Jet,Acua Jet
+MOVE_AQUARING,Aqua Ring,Acua Aro
+MOVE_AQUASTEP,Aqua Step,Danza Acuática
+MOVE_AQUATAIL,Aqua Tail,Acua Cola
+MOVE_ARMORCANNON,Armor Cannon,Cañón Armadura
+MOVE_ARMTHRUST,Arm Thrust,Empujón
+MOVE_AROMATHERAPY,Aromatherapy,Aromaterapia
+MOVE_AROMATICMIST,Aromatic Mist,Niebla Aromática
+MOVE_ASSIST,Assist,Ayuda
+MOVE_ASSURANCE,Assurance,Buena Baza
+MOVE_ASTONISH,Astonish,Impresionar
+MOVE_ASTRALBARRAGE,Astral Barrage,Orbes Espectro
+MOVE_ATTACKORDER,Attack Order,Al Ataque
+MOVE_ATTRACT,Attract,Atracción
+MOVE_AURASPHERE,Aura Sphere,Esfera Aural
+MOVE_AURAWHEEL,Aura Wheel,Rueda Aural
+MOVE_AURORABEAM,Aurora Beam,Rayo Aurora
+MOVE_AURORAVEIL,Aurora Veil,Velo Aurora
+MOVE_AUTOTOMIZE,Autotomize,Aligerar
+MOVE_AVALANCHE,Avalanche,Alud
+MOVE_AXEKICK,Axe Kick,Patada Hacha
+MOVE_BABYDOLLEYES,Baby-Doll Eyes,Ojitos Tiernos
+MOVE_BADDYBAD,Baddy Bad,Umbreozona
+MOVE_BANEFULBUNKER,Baneful Bunker,Búnker
+MOVE_BARBBARRAGE,Barb Barrage,Mil Púas Tóxicas
+MOVE_BARRAGE,Barrage,Bombardeo
+MOVE_BARRIER,Barrier,Barrera
+MOVE_BATONPASS,Baton Pass,Relevo
+MOVE_BEAKBLAST,Beak Blast,Pico Cañón
+MOVE_BEATUP,Beat Up,Paliza
+MOVE_BEHEMOTHBASH,Behemoth Bash,Embate Supremo
+MOVE_BEHEMOTHBLADE,Behemoth Blade,Tajo Supremo
+MOVE_BELCH,Belch,Eructo
+MOVE_BELLYDRUM,Belly Drum,Tambor
+MOVE_BESTOW,Bestow,Ofrenda
+MOVE_BIDE,Bide,Venganza
+MOVE_BIND,Bind,Atadura
+MOVE_BITE,Bite,Mordisco
+MOVE_BITTERBLADE,Bitter Blade,Espada Lamento
+MOVE_BITTERMALICE,Bitter Malice,Rencor Reprimido
+MOVE_BLACKHOLEECLIPSE,Black Hole Eclipse,Agujero Negro Aniquilador
+MOVE_BLASTBURN,Blast Burn,Anillo Ígneo
+MOVE_BLAZEKICK,Blaze Kick,Patada Ígnea
+MOVE_BLAZINGTORQUE,Blazing Torque,Pirochoque
+MOVE_BLEAKWINDSTORM,Bleakwind Storm,Vendaval Gélido
+MOVE_BLIZZARD,Blizzard,Ventisca
+MOVE_BLOCK,Block,Bloqueo
+MOVE_BLOODMOON,Blood Moon,Luna Roja
+MOVE_BLOOMDOOM,Bloom Doom,Megatón Floral
+MOVE_BLUEFLARE,Blue Flare,Llama Azul
+MOVE_BODYPRESS,Body Press,Plancha Corporal
+MOVE_BODYSLAM,Body Slam,Golpe Cuerpo
+MOVE_BOLTBEAK,Bolt Beak,Electropico
+MOVE_BOLTSTRIKE,Bolt Strike,Ataque Fulgor
+MOVE_BONECLUB,Bone Club,Hueso Palo
+MOVE_BONEMERANG,Bonemerang,Huesomerang
+MOVE_BONERUSH,Bone Rush,Ataque Óseo
+MOVE_BOOMBURST,Boomburst,Estruendo
+MOVE_BOUNCE,Bounce,Bote
+MOVE_BOUNCYBUBBLE,Bouncy Bubble,Vapodrenaje
+MOVE_BRANCHPOKE,Branch Poke,Punzada Rama
+MOVE_BRAVEBIRD,Brave Bird,Pájaro Osado
+MOVE_BREAKINGSWIPE,Breaking Swipe,Vasto Impacto
+MOVE_BREAKNECKBLITZ,Breakneck Blitz,Carrera Arrolladora
+MOVE_BRICKBREAK,Brick Break,Demolición
+MOVE_BRINE,Brine,Salmuera
+MOVE_BRUTALSWING,Brutal Swing,Giro Vil
+MOVE_BUBBLE,Bubble,Burbuja
+MOVE_BUBBLEBEAM,Bubble Beam,Rayo Burbuja
+MOVE_BUGBITE,Bug Bite,Picadura
+MOVE_BUGBUZZ,Bug Buzz,Zumbido
+MOVE_BULKUP,Bulk Up,Corpulencia
+MOVE_BULLDOZE,Bulldoze,Terratemblor
+MOVE_BULLETPUNCH,Bullet Punch,Puño Bala
+MOVE_BULLETSEED,Bullet Seed,Semilladora
+MOVE_BURNINGBULWARK,Burning Bulwark,Llama Protectora
+MOVE_BURNINGJEALOUSY,Burning Jealousy,Envidia Ardiente
+MOVE_BURNUP,Burn Up,Llama Final
+MOVE_BUZZYBUZZ,Buzzy Buzz,Joltioparálisis
+MOVE_CALMMIND,Calm Mind,Paz Mental
+MOVE_CAMOUFLAGE,Camouflage,Camuflaje
+MOVE_CAPTIVATE,Captivate,Seducción
+MOVE_CATASTROPIKA,Catastropika,Pikavoltio Letal
+MOVE_CEASELESSEDGE,Ceaseless Edge,Tajo Metralla
+MOVE_CELEBRATE,Celebrate,Celebración
+MOVE_CHARGE,Charge,Carga
+MOVE_CHARGEBEAM,Charge Beam,Rayo Carga
+MOVE_CHARM,Charm,Encanto
+MOVE_CHATTER,Chatter,Cháchara
+MOVE_CHILLINGWATER,Chilling Water,Agua Fría
+MOVE_CHILLYRECEPTION,Chilly Reception,Fría Acogida
+MOVE_CHIPAWAY,Chip Away,Guardia Baja
+MOVE_CHLOROBLAST,Chloroblast,Clorofiláser
+MOVE_CIRCLETHROW,Circle Throw,Llave Giro
+MOVE_CLAMP,Clamp,Tenaza
+MOVE_CLANGINGSCALES,Clanging Scales,Fragor Escamas
+MOVE_CLANGOROUSSOUL,Clangorous Soul,Estruendo Escama
+MOVE_CLANGOROUSSOULBLAZE,Clangorous Soulblaze,Estruendo Implacable
+MOVE_CLEARSMOG,Clear Smog,Niebla Clara
+MOVE_CLOSECOMBAT,Close Combat,A Bocajarro
+MOVE_COACHING,Coaching,Motivación
+MOVE_COIL,Coil,Enrosque
+MOVE_COLLISIONCOURSE,Collision Course,Nitrochoque
+MOVE_COMBATTORQUE,Combat Torque,Pugnachoque
+MOVE_COMETPUNCH,Comet Punch,Puño Cometa
+MOVE_COMEUPPANCE,Comeuppance,Resarcimiento
+MOVE_CONFIDE,Confide,Confidencia
+MOVE_CONFUSERAY,Confuse Ray,Rayo Confuso
+MOVE_CONFUSION,Confusion,Confusión
+MOVE_CONSTRICT,Constrict,Restricción
+MOVE_CONTINENTALCRUSH,Continental Crush,Aplastamiento Gigalítico
+MOVE_CONVERSION,Conversion,Conversión
+MOVE_CONVERSION2,Conversion 2,Conversión 2
+MOVE_COPYCAT,Copycat,Copión
+MOVE_COREENFORCER,Core Enforcer,Núcleo Castigo
+MOVE_CORKSCREWCRASH,Corkscrew Crash,Hélice Trepanadora
+MOVE_CORROSIVEGAS,Corrosive Gas,Gas Corrosivo
+MOVE_COSMICPOWER,Cosmic Power,Masa Cósmica
+MOVE_COTTONGUARD,Cotton Guard,Rizo Algodón
+MOVE_COTTONSPORE,Cotton Spore,Esporagodón
+MOVE_COUNTER,Counter,Contraataque
+MOVE_COURTCHANGE,Court Change,Cambio de Cancha
+MOVE_COVET,Covet,Antojo
+MOVE_CRABHAMMER,Crabhammer,Martillazo
+MOVE_CRAFTYSHIELD,Crafty Shield,Truco Defensa
+MOVE_CROSSCHOP,Cross Chop,Tajo Cruzado
+MOVE_CROSSPOISON,Cross Poison,Veneno X
+MOVE_CRUNCH,Crunch,Triturar
+MOVE_CRUSHCLAW,Crush Claw,Garra Brutal
+MOVE_CRUSHGRIP,Crush Grip,Agarrón
+MOVE_CURSE,Curse,Maldición
+MOVE_CUT,Cut,Corte
+MOVE_DARKESTLARIAT,Darkest Lariat,Lariat Oscuro
+MOVE_DARKPULSE,Dark Pulse,Pulso Umbrío
+MOVE_DARKVOID,Dark Void,Brecha Negra
+MOVE_DAZZLINGGLEAM,Dazzling Gleam,Brillo Mágico
+MOVE_DECORATE,Decorate,Decoración
+MOVE_DEFENDORDER,Defend Order,A Defender
+MOVE_DEFENSECURL,Defense Curl,Rizo Defensa
+MOVE_DEFOG,Defog,Despejar
+MOVE_DESTINYBOND,Destiny Bond,Mismo Destino
+MOVE_DETECT,Detect,Detección
+MOVE_DEVASTATINGDRAKE,Devastating Drake,Dracoaliento Devastador
+MOVE_DIAMONDSTORM,Diamond Storm,Tormenta de Diamantes
+MOVE_DIG,Dig,Excavar
+MOVE_DIRECLAW,Dire Claw,Garra Nociva
+MOVE_DISABLE,Disable,Anulación
+MOVE_DISARMINGVOICE,Disarming Voice,Voz Cautivadora
+MOVE_DISCHARGE,Discharge,Chispazo
+MOVE_DIVE,Dive,Buceo
+MOVE_DIZZYPUNCH,Dizzy Punch,Puño Mareo
+MOVE_DOODLE,Doodle,Decalcomanía
+MOVE_DOOMDESIRE,Doom Desire,Deseo Oculto
+MOVE_DOUBLEEDGE,Double-Edge,Doble Filo
+MOVE_DOUBLEHIT,Double Hit,Doble Golpe
+MOVE_DOUBLEIRONBASH,Double Iron Bash,Ferropuño Doble
+MOVE_DOUBLEKICK,Double Kick,Doble Patada
+MOVE_DOUBLESHOCK,Double Shock,Electropalmas
+MOVE_DOUBLESLAP,Double Slap,Doble Bofetón
+MOVE_DOUBLETEAM,Double Team,Doble Equipo
+MOVE_DRACOMETEOR,Draco Meteor,Cometa Draco
+MOVE_DRAGONASCENT,Dragon Ascent,Ascenso Draco
+MOVE_DRAGONBREATH,Dragon Breath,Dragoaliento
+MOVE_DRAGONCHEER,Dragon Cheer,Bramido Dragón
+MOVE_DRAGONCLAW,Dragon Claw,Garra Dragón
+MOVE_DRAGONDANCE,Dragon Dance,Danza Dragón
+MOVE_DRAGONDARTS,Dragon Darts,Dracoflechas
+MOVE_DRAGONENERGY,Dragon Energy,Dracoenergía
+MOVE_DRAGONHAMMER,Dragon Hammer,Martillo Dragón
+MOVE_DRAGONPULSE,Dragon Pulse,Pulso Dragón
+MOVE_DRAGONRAGE,Dragon Rage,Furia Dragón
+MOVE_DRAGONRUSH,Dragon Rush,Carga Dragón
+MOVE_DRAGONTAIL,Dragon Tail,Cola Dragón
+MOVE_DRAININGKISS,Draining Kiss,Beso Drenaje
+MOVE_DRAINPUNCH,Drain Punch,Puño Drenaje
+MOVE_DREAMEATER,Dream Eater,Comesueños
+MOVE_DRILLPECK,Drill Peck,Pico Taladro
+MOVE_DRILLRUN,Drill Run,Taladradora
+MOVE_DRUMBEATING,Drum Beating,Batería Asalto
+MOVE_DUALCHOP,Dual Chop,Golpe Bis
+MOVE_DUALWINGBEAT,Dual Wingbeat,Ala Bis
+MOVE_DYNAMAXCANNON,Dynamax Cannon,Cañón Dinamax
+MOVE_DYNAMICPUNCH,Dynamic Punch,Puño Dinámico
+MOVE_EARTHPOWER,Earth Power,Tierra Viva
+MOVE_EARTHQUAKE,Earthquake,Terremoto
+MOVE_ECHOEDVOICE,Echoed Voice,Eco Voz
+MOVE_EERIEIMPULSE,Eerie Impulse,Onda Anómala
+MOVE_EERIESPELL,Eerie Spell,Conjuro Funesto
+MOVE_EGGBOMB,Egg Bomb,Bomba Huevo
+MOVE_ELECTRICTERRAIN,Electric Terrain,Campo Eléctrico
+MOVE_ELECTRIFY,Electrify,Electrificación
+MOVE_ELECTROBALL,Electro Ball,Bola Voltio
+MOVE_ELECTRODRIFT,Electro Drift,Electroderrape
+MOVE_ELECTROSHOT,Electro Shot,Electrorrayo
+MOVE_ELECTROWEB,Electroweb,Electrotela
+MOVE_EMBARGO,Embargo,Embargo
+MOVE_EMBER,Ember,Ascuas
+MOVE_ENCORE,Encore,Otra Vez
+MOVE_ENDEAVOR,Endeavor,Esfuerzo
+MOVE_ENDURE,Endure,Aguante
+MOVE_ENERGYBALL,Energy Ball,Energibola
+MOVE_ENTRAINMENT,Entrainment,Danza Amiga
+MOVE_ERUPTION,Eruption,Estallido
+MOVE_ESPERWING,Esper Wing,Ala Aural
+MOVE_ETERNABEAM,Eternabeam,Rayo Infinito
+MOVE_EXPANDINGFORCE,Expanding Force,Vasta Fuerza
+MOVE_EXPLOSION,Explosion,Explosión
+MOVE_EXTRASENSORY,Extrasensory,Paranormal
+MOVE_EXTREMEEVOBOOST,Extreme Evoboost,Novena Potencia
+MOVE_EXTREMESPEED,Extreme Speed,Velocidad Extrema
+MOVE_FACADE,Facade,Fachada
+MOVE_FAIRYLOCK,Fairy Lock,Cerrojo Feérico
+MOVE_FAIRYWIND,Fairy Wind,Viento Feérico
+MOVE_FAKEOUT,Fake Out,Sorpresa
+MOVE_FAKETEARS,Fake Tears,Llanto Falso
+MOVE_FALSESURRENDER,False Surrender,Irreverencia
+MOVE_FALSESWIPE,False Swipe,Falso Tortazo
+MOVE_FEATHERDANCE,Feather Dance,Danza Pluma
+MOVE_FEINT,Feint,Amago
+MOVE_FEINTATTACK,Feint Attack,Finta
+MOVE_FELLSTINGER,Fell Stinger,Aguijón Letal
+MOVE_FICKLEBEAM,Fickle Beam,Láser Veleidoso
+MOVE_FIERYDANCE,Fiery Dance,Danza Llama
+MOVE_FIERYWRATH,Fiery Wrath,Furia Candente
+MOVE_FILLETAWAY,Fillet Away,Deslome
+MOVE_FINALGAMBIT,Final Gambit,Sacrificio
+MOVE_FIREBLAST,Fire Blast,Llamarada
+MOVE_FIREFANG,Fire Fang,Colmillo Ígneo
+MOVE_FIRELASH,Fire Lash,Látigo Ígneo
+MOVE_FIREPLEDGE,Fire Pledge,Voto Fuego
+MOVE_FIREPUNCH,Fire Punch,Puño Fuego
+MOVE_FIRESPIN,Fire Spin,Giro Fuego
+MOVE_FIRSTIMPRESSION,First Impression,Escaramuza
+MOVE_FISHIOUSREND,Fishious Rend,Branquibocado
+MOVE_FISSURE,Fissure,Fisura
+MOVE_FLAIL,Flail,Azote
+MOVE_FLAMEBURST,Flame Burst,Pirotecnia
+MOVE_FLAMECHARGE,Flame Charge,Nitrocarga
+MOVE_FLAMETHROWER,Flamethrower,Lanzallamas
+MOVE_FLAMEWHEEL,Flame Wheel,Rueda Fuego
+MOVE_FLAREBLITZ,Flare Blitz,Envite Ígneo
+MOVE_FLASH,Flash,Destello
+MOVE_FLASHCANNON,Flash Cannon,Cañón Resplandor
+MOVE_FLATTER,Flatter,Camelo
+MOVE_FLEURCANNON,Fleur Cannon,Cañón Floral
+MOVE_FLING,Fling,Lanzamiento
+MOVE_FLIPTURN,Flip Turn,Viraje
+MOVE_FLOATYFALL,Floaty Fall,Pikapicado
+MOVE_FLORALHEALING,Floral Healing,Cura Floral
+MOVE_FLOWERSHIELD,Flower Shield,Defensa Floral
+MOVE_FLOWERTRICK,Flower Trick,Truco Floral
+MOVE_FLY,Fly,Vuelo
+MOVE_FLYINGPRESS,Flying Press,Plancha Voladora
+MOVE_FOCUSBLAST,Focus Blast,Onda Certera
+MOVE_FOCUSENERGY,Focus Energy,Foco Energía
+MOVE_FOCUSPUNCH,Focus Punch,Puño Certero
+MOVE_FOLLOWME,Follow Me,Señuelo
+MOVE_FORCEPALM,Force Palm,Palmeo
+MOVE_FORESIGHT,Foresight,Profecía
+MOVE_FORESTSCURSE,Forest's Curse,Condena Silvana
+MOVE_FOULPLAY,Foul Play,Juego Sucio
+MOVE_FREEZEDRY,Freeze-Dry,Liofilización
+MOVE_FREEZESHOCK,Freeze Shock,Rayo Gélido
+MOVE_FREEZINGGLARE,Freezing Glare,Mirada Heladora
+MOVE_FREEZYFROST,Freezy Frost,Glaceoprisma
+MOVE_FRENZYPLANT,Frenzy Plant,Planta Feroz
+MOVE_FROSTBREATH,Frost Breath,Vaho Gélido
+MOVE_FRUSTRATION,Frustration,Frustración
+MOVE_FURYATTACK,Fury Attack,Ataque Furia
+MOVE_FURYCUTTER,Fury Cutter,Corte Furia
+MOVE_FURYSWIPES,Fury Swipes,Golpes Furia
+MOVE_FUSIONBOLT,Fusion Bolt,Rayo Fusión
+MOVE_FUSIONFLARE,Fusion Flare,Llama Fusión
+MOVE_FUTURESIGHT,Future Sight,Premonición
+MOVE_GASTROACID,Gastro Acid,Bilis
+MOVE_GEARGRIND,Gear Grind,Rueda Doble
+MOVE_GEARUP,Gear Up,Piñón Auxiliar
+MOVE_GENESISSUPERNOVA,Genesis Supernova,Supernova Original
+MOVE_GEOMANCY,Geomancy,Geocontrol
+MOVE_GIGADRAIN,Giga Drain,Gigadrenado
+MOVE_GIGAIMPACT,Giga Impact,Gigaimpacto
+MOVE_GIGATONHAMMER,Gigaton Hammer,Martillo Colosal
+MOVE_GIGAVOLTHAVOC,Gigavolt Havoc,Gigavoltio Destructor
+MOVE_GLACIALLANCE,Glacial Lance,Lanza Glacial
+MOVE_GLACIATE,Glaciate,Mundo Gélido
+MOVE_GLAIVERUSH,Glaive Rush,Asalto Espadón
+MOVE_GLARE,Glare,Deslumbrar
+MOVE_GLITZYGLOW,Glitzy Glow,Espeaura
+MOVE_GMAXBEFUDDLE,G-Max Befuddle,G-Max Befuddle
+MOVE_GMAXCANNONADE,G-Max Cannonade,G-Max Cannonade
+MOVE_GMAXCENTIFERNO,G-Max Centiferno,G-Max Centiferno
+MOVE_GMAXCHISTRIKE,G-Max Chi Strike,G-Max Chi Strike
+MOVE_GMAXCUDDLE,G-Max Cuddle,G-Max Cuddle
+MOVE_GMAXDEPLETION,G-Max Depletion,G-Max Depletion
+MOVE_GMAXDRUMSOLO,G-Max Drum Solo,G-Max Drum Solo
+MOVE_GMAXFINALE,G-Max Finale,G-Max Finale
+MOVE_GMAXFIREBALL,G-Max Fireball,G-Max Fireball
+MOVE_GMAXFOAMBURST,G-Max Foam Burst,G-Max Foam Burst
+MOVE_GMAXGOLDRUSH,G-Max Gold Rush,G-Max Gold Rush
+MOVE_GMAXGRAVITAS,G-Max Gravitas,G-Max Gravitas
+MOVE_GMAXHYDROSNIPE,G-Max Hydrosnipe,G-Max Hydrosnipe
+MOVE_GMAXMALODOR,G-Max Malodor,G-Max Malodor
+MOVE_GMAXMELTDOWN,G-Max Meltdown,G-Max Meltdown
+MOVE_GMAXONEBLOW,G-Max One Blow,G-Max One Blow
+MOVE_GMAXRAPIDFLOW,G-Max Rapid Flow,G-Max Rapid Flow
+MOVE_GMAXREPLENISH,G-Max Replenish,G-Max Replenish
+MOVE_GMAXRESONANCE,G-Max Resonance,G-Max Resonance
+MOVE_GMAXSANDBLAST,G-Max Sandblast,G-Max Sandblast
+MOVE_GMAXSMITE,G-Max Smite,G-Max Smite
+MOVE_GMAXSNOOZE,G-Max Snooze,G-Max Snooze
+MOVE_GMAXSTEELSURGE,G-Max Steelsurge,G-Max Steelsurge
+MOVE_GMAXSTONESURGE,G-Max Stonesurge,G-Max Stonesurge
+MOVE_GMAXSTUNSHOCK,G-Max Stun Shock,G-Max Stun Shock
+MOVE_GMAXSWEETNESS,G-Max Sweetness,G-Max Sweetness
+MOVE_GMAXTARTNESS,G-Max Tartness,G-Max Tartness
+MOVE_GMAXTERROR,G-Max Terror,G-Max Terror
+MOVE_GMAXVINELASH,G-Max Vine Lash,G-Max Vine Lash
+MOVE_GMAXVOLCALITH,G-Max Volcalith,G-Max Volcalith
+MOVE_GMAXVOLTCRASH,G-Max Volt Crash,G-Max Volt Crash
+MOVE_GMAXWILDFIRE,G-Max Wildfire,G-Max Wildfire
+MOVE_GMAXWINDRAGE,G-Max Wind Rage,G-Max Wind Rage
+MOVE_GRASSKNOT,Grass Knot,Hierba Lazo
+MOVE_GRASSPLEDGE,Grass Pledge,Voto Planta
+MOVE_GRASSWHISTLE,Grass Whistle,Silbato
+MOVE_GRASSYGLIDE,Grassy Glide,Fitoimpulso
+MOVE_GRASSYTERRAIN,Grassy Terrain,Campo de Hierba
+MOVE_GRAVAPPLE,Grav Apple,Fuerza G
+MOVE_GRAVITY,Gravity,Gravedad
+MOVE_GROWL,Growl,Gruñido
+MOVE_GROWTH,Growth,Desarrollo
+MOVE_GRUDGE,Grudge,Rabia
+MOVE_GUARDIANOFALOLA,Guardian of Alola,Cólera del Guardián
+MOVE_GUARDSPLIT,Guard Split,Isoguardia
+MOVE_GUARDSWAP,Guard Swap,Cambiadefensa
+MOVE_GUILLOTINE,Guillotine,Guillotina
+MOVE_GUNKSHOT,Gunk Shot,Lanzamugre
+MOVE_GUST,Gust,Tornado
+MOVE_GYROBALL,Gyro Ball,Giro Bola
+MOVE_HAIL,Hail,Granizo
+MOVE_HAMMERARM,Hammer Arm,Machada
+MOVE_HAPPYHOUR,Happy Hour,Paga Extra
+MOVE_HARDEN,Harden,Fortaleza
+MOVE_HARDPRESS,Hard Press,Prensa Metálica
+MOVE_HAZE,Haze,Niebla
+MOVE_HEADBUTT,Headbutt,Golpe Cabeza
+MOVE_HEADCHARGE,Head Charge,Ariete
+MOVE_HEADLONGRUSH,Headlong Rush,Arremetida
+MOVE_HEADSMASH,Head Smash,Testarazo
+MOVE_HEALBELL,Heal Bell,Cascabel Cura
+MOVE_HEALBLOCK,Heal Block,Anticura
+MOVE_HEALINGWISH,Healing Wish,Deseo Cura
+MOVE_HEALORDER,Heal Order,Auxilio
+MOVE_HEALPULSE,Heal Pulse,Pulso Cura
+MOVE_HEARTSTAMP,Heart Stamp,Arrumaco
+MOVE_HEARTSWAP,Heart Swap,Cambiaalmas
+MOVE_HEATCRASH,Heat Crash,Golpe Calor
+MOVE_HEATWAVE,Heat Wave,Onda Ígnea
+MOVE_HEAVYSLAM,Heavy Slam,Cuerpo Pesado
+MOVE_HELPINGHAND,Helping Hand,Refuerzo
+MOVE_HEX,Hex,Infortunio
+MOVE_HIDDENPOWER,Hidden Power,Poder Oculto
+MOVE_HIDDENPOWERBUG,Hidden Power Bug,Poder Oculto
+MOVE_HIDDENPOWERDARK,Hidden Power Dark,Poder Oculto
+MOVE_HIDDENPOWERDRAGON,Hidden Power Dragon,Poder Oculto
+MOVE_HIDDENPOWERELECTRIC,Hidden Power Electric,Poder Oculto
+MOVE_HIDDENPOWERFIGHTING,Hidden Power Fighting,Poder Oculto
+MOVE_HIDDENPOWERFIRE,Hidden Power Fire,Poder Oculto
+MOVE_HIDDENPOWERFLYING,Hidden Power Flying,Poder Oculto
+MOVE_HIDDENPOWERGHOST,Hidden Power Ghost,Poder Oculto
+MOVE_HIDDENPOWERGRASS,Hidden Power Grass,Poder Oculto
+MOVE_HIDDENPOWERGROUND,Hidden Power Ground,Poder Oculto
+MOVE_HIDDENPOWERICE,Hidden Power Ice,Poder Oculto
+MOVE_HIDDENPOWERPOISON,Hidden Power Poison,Poder Oculto
+MOVE_HIDDENPOWERPSYCHIC,Hidden Power Psychic,Poder Oculto
+MOVE_HIDDENPOWERROCK,Hidden Power Rock,Poder Oculto
+MOVE_HIDDENPOWERSTEEL,Hidden Power Steel,Poder Oculto
+MOVE_HIDDENPOWERWATER,Hidden Power Water,Poder Oculto
+MOVE_HIGHHORSEPOWER,High Horsepower,Fuerza Equina
+MOVE_HIGHJUMPKICK,High Jump Kick,Patada Salto Alta
+MOVE_HOLDBACK,Hold Back,Clemencia
+MOVE_HOLDHANDS,Hold Hands,Manos Juntas
+MOVE_HONECLAWS,Hone Claws,Afilagarras
+MOVE_HORNATTACK,Horn Attack,Cornada
+MOVE_HORNDRILL,Horn Drill,Perforador
+MOVE_HORNLEECH,Horn Leech,Asta Drenaje
+MOVE_HOWL,Howl,Aullido
+MOVE_HURRICANE,Hurricane,Vendaval
+MOVE_HYDROCANNON,Hydro Cannon,Hidrocañón
+MOVE_HYDROPUMP,Hydro Pump,Hidrobomba
+MOVE_HYDROSTEAM,Hydro Steam,Hidrovapor
+MOVE_HYDROVORTEX,Hydro Vortex,Hidrovórtice Abisal
+MOVE_HYPERBEAM,Hyper Beam,Hiperrayo
+MOVE_HYPERDRILL,Hyper Drill,Hipertaladro
+MOVE_HYPERFANG,Hyper Fang,Hipercolmillo
+MOVE_HYPERSPACEFURY,Hyperspace Fury,Cerco Dimensión
+MOVE_HYPERSPACEHOLE,Hyperspace Hole,Paso Dimensional
+MOVE_HYPERVOICE,Hyper Voice,Vozarrón
+MOVE_HYPNOSIS,Hypnosis,Hipnosis
+MOVE_ICEBALL,Ice Ball,Bola Hielo
+MOVE_ICEBEAM,Ice Beam,Rayo Hielo
+MOVE_ICEBURN,Ice Burn,Llama Gélida
+MOVE_ICEFANG,Ice Fang,Colmillo Hielo
+MOVE_ICEHAMMER,Ice Hammer,Martillo Hielo
+MOVE_ICEPUNCH,Ice Punch,Puño Hielo
+MOVE_ICESHARD,Ice Shard,Esquirla Helada
+MOVE_ICESPINNER,Ice Spinner,Pirueta Helada
+MOVE_ICICLECRASH,Icicle Crash,Chuzos
+MOVE_ICICLESPEAR,Icicle Spear,Carámbano
+MOVE_ICYWIND,Icy Wind,Viento Hielo
+MOVE_IMPRISON,Imprison,Sellar
+MOVE_INCINERATE,Incinerate,Calcinación
+MOVE_INFERNALPARADE,Infernal Parade,Marcha Espectral
+MOVE_INFERNO,Inferno,Infierno
+MOVE_INFERNOOVERDRIVE,Inferno Overdrive,Hecatombe Pírica
+MOVE_INFESTATION,Infestation,Acoso
+MOVE_INGRAIN,Ingrain,Arraigo
+MOVE_INSTRUCT,Instruct,Mandato
+MOVE_IONDELUGE,Ion Deluge,Cortina Plasma
+MOVE_IRONDEFENSE,Iron Defense,Defensa Férrea
+MOVE_IRONHEAD,Iron Head,Cabeza de Hierro
+MOVE_IRONTAIL,Iron Tail,Cola Férrea
+MOVE_IVYCUDGEL,Ivy Cudgel,Garrote Liana
+MOVE_JAWLOCK,Jaw Lock,Presa Maxilar
+MOVE_JETPUNCH,Jet Punch,Puño Jet
+MOVE_JUDGMENT,Judgment,Sentencia
+MOVE_JUMPKICK,Jump Kick,Patada Salto
+MOVE_JUNGLEHEALING,Jungle Healing,Cura Selvática
+MOVE_KARATECHOP,Karate Chop,Golpe Kárate
+MOVE_KINESIS,Kinesis,Kinético
+MOVE_KINGSSHIELD,King's Shield,Escudo Real
+MOVE_KNOCKOFF,Knock Off,Desarme
+MOVE_KOWTOWCLEAVE,Kowtow Cleave,Genufendiente
+MOVE_LANDSWRATH,Land's Wrath,Fuerza Telúrica
+MOVE_LASERFOCUS,Laser Focus,Aguzar
+MOVE_LASHOUT,Lash Out,Desahogo
+MOVE_LASTRESORT,Last Resort,Última Baza
+MOVE_LASTRESPECTS,Last Respects,Homenaje Póstumo
+MOVE_LAVAPLUME,Lava Plume,Humareda
+MOVE_LEAFAGE,Leafage,Follaje
+MOVE_LEAFBLADE,Leaf Blade,Hoja Aguda
+MOVE_LEAFSTORM,Leaf Storm,Lluevehojas
+MOVE_LEAFTORNADO,Leaf Tornado,Ciclón de Hojas
+MOVE_LEECHLIFE,Leech Life,Chupavidas
+MOVE_LEECHSEED,Leech Seed,Drenadoras
+MOVE_LEER,Leer,Malicioso
+MOVE_LETSSNUGGLEFOREVER,Let's Snuggle Forever,Somanta Amistosa
+MOVE_LICK,Lick,Lengüetazo
+MOVE_LIFEDEW,Life Dew,Gota Vital
+MOVE_LIGHTOFRUIN,Light of Ruin,Luz Aniquiladora
+MOVE_LIGHTSCREEN,Light Screen,Pantalla de Luz
+MOVE_LIGHTTHATBURNSTHESKY,Light That Burns the Sky,Fotodestrucción Apocalíptica
+MOVE_LIQUIDATION,Liquidation,Hidroariete
+MOVE_LOCKON,Lock-On,Fijar Blanco
+MOVE_LOVELYKISS,Lovely Kiss,Beso Amoroso
+MOVE_LOWKICK,Low Kick,Patada Baja
+MOVE_LOWSWEEP,Low Sweep,Puntapié
+MOVE_LUCKYCHANT,Lucky Chant,Conjuro
+MOVE_LUMINACRASH,Lumina Crash,Fotocolisión
+MOVE_LUNARBLESSING,Lunar Blessing,Plegaria Lunar
+MOVE_LUNARDANCE,Lunar Dance,Danza Lunar
+MOVE_LUNGE,Lunge,Plancha
+MOVE_LUSTERPURGE,Luster Purge,Resplandor
+MOVE_MACHPUNCH,Mach Punch,Ultrapuño
+MOVE_MAGICALLEAF,Magical Leaf,Hoja Mágica
+MOVE_MAGICALTORQUE,Magical Torque,Feerichoque
+MOVE_MAGICCOAT,Magic Coat,Capa Mágica
+MOVE_MAGICPOWDER,Magic Powder,Polvo Mágico
+MOVE_MAGICROOM,Magic Room,Zona Mágica
+MOVE_MAGMASTORM,Magma Storm,Lluvia Ígnea
+MOVE_MAGNETBOMB,Magnet Bomb,Bomba Imán
+MOVE_MAGNETICFLUX,Magnetic Flux,Aura Magnética
+MOVE_MAGNETRISE,Magnet Rise,Levitón
+MOVE_MAGNITUDE,Magnitude,Magnitud
+MOVE_MAKEITRAIN,Make It Rain,Fiebre Dorada
+MOVE_MALICIOUSMOONSAULT,Malicious Moonsault,Hiperplancha Oscura
+MOVE_MALIGNANTCHAIN,Malignant Chain,Cadena Virulenta
+MOVE_MATBLOCK,Mat Block,Escudo Tatami
+MOVE_MATCHAGOTCHA,Matcha Gotcha,Cañón Batidor
+MOVE_MAXAIRSTREAM,Max Airstream,Maxiciclón
+MOVE_MAXDARKNESS,Max Darkness,Maxisombra
+MOVE_MAXFLARE,Max Flare,Maxignición
+MOVE_MAXFLUTTERBY,Max Flutterby,Maxinsecto
+MOVE_MAXGEYSER,Max Geyser,Maxichorro
+MOVE_MAXGUARD,Max Guard,Maxibarrera
+MOVE_MAXHAILSTORM,Max Hailstorm,Maxihelada
+MOVE_MAXKNUCKLE,Max Knuckle,Maxipuño
+MOVE_MAXLIGHTNING,Max Lightning,Maxitormenta
+MOVE_MAXMINDSTORM,Max Mindstorm,Maxionda
+MOVE_MAXOOZE,Max Ooze,Maxiácido
+MOVE_MAXOVERGROWTH,Max Overgrowth,Maxiflora
+MOVE_MAXPHANTASM,Max Phantasm,Maxiespectro
+MOVE_MAXQUAKE,Max Quake,Maxitemblor
+MOVE_MAXROCKFALL,Max Rockfall,Maxilito
+MOVE_MAXSTARFALL,Max Starfall,Maxiestela
+MOVE_MAXSTEELSPIKE,Max Steelspike,Maximetal
+MOVE_MAXSTRIKE,Max Strike,Maxiataque
+MOVE_MAXWYRMWIND,Max Wyrmwind,Maxidraco
+MOVE_MEANLOOK,Mean Look,Mal de Ojo
+MOVE_MEDITATE,Meditate,Meditación
+MOVE_MEFIRST,Me First,Yo Primero
+MOVE_MEGADRAIN,Mega Drain,Megaagotar
+MOVE_MEGAHORN,Megahorn,Megacuerno
+MOVE_MEGAKICK,Mega Kick,Megapatada
+MOVE_MEGAPUNCH,Mega Punch,Megapuño
+MOVE_MEMENTO,Memento,Legado
+MOVE_MENACINGMOONRAZEMAELSTROM,Menacing Moonraze Maelstrom,Deflagración Lunar
+MOVE_METALBURST,Metal Burst,Represión Metal
+MOVE_METALCLAW,Metal Claw,Garra Metal
+MOVE_METALSOUND,Metal Sound,Eco Metálico
+MOVE_METEORASSAULT,Meteor Assault,Asalto Estelar
+MOVE_METEORBEAM,Meteor Beam,Rayo Meteórico
+MOVE_METEORMASH,Meteor Mash,Puño Meteoro
+MOVE_METRONOME,Metronome,Metrónomo
+MOVE_MIGHTYCLEAVE,Mighty Cleave,Filo Potente
+MOVE_MILKDRINK,Milk Drink,Batido
+MOVE_MIMIC,Mimic,Mimético
+MOVE_MINDBLOWN,Mind Blown,Cabeza Sorpresa
+MOVE_MINDREADER,Mind Reader,Telépata
+MOVE_MINIMIZE,Minimize,Reducción
+MOVE_MIRACLEEYE,Miracle Eye,Gran Ojo
+MOVE_MIRRORCOAT,Mirror Coat,Manto Espejo
+MOVE_MIRRORMOVE,Mirror Move,Espejo
+MOVE_MIRRORSHOT,Mirror Shot,Disparo Espejo
+MOVE_MIST,Mist,Neblina
+MOVE_MISTBALL,Mist Ball,Bola Neblina
+MOVE_MISTYEXPLOSION,Misty Explosion,Bruma Explosiva
+MOVE_MISTYTERRAIN,Misty Terrain,Campo de Niebla
+MOVE_MOONBLAST,Moonblast,Fuerza Lunar
+MOVE_MOONGEISTBEAM,Moongeist Beam,Rayo Umbrío
+MOVE_MOONLIGHT,Moonlight,Luz Lunar
+MOVE_MORNINGSUN,Morning Sun,Sol Matinal
+MOVE_MORTALSPIN,Mortal Spin,Giro Mortífero
+MOVE_MOUNTAINGALE,Mountain Gale,Viento Carámbano
+MOVE_MUDBOMB,Mud Bomb,Bomba Fango
+MOVE_MUDDYWATER,Muddy Water,Agua Lodosa
+MOVE_MUDSHOT,Mud Shot,Disparo Lodo
+MOVE_MUDSLAP,Mud-Slap,Bofetón Lodo
+MOVE_MUDSPORT,Mud Sport,Chapoteo Lodo
+MOVE_MULTIATTACK,Multi-Attack,Multiataque
+MOVE_MYSTICALFIRE,Mystical Fire,Llama Embrujada
+MOVE_MYSTICALPOWER,Mystical Power,Poder Místico
+MOVE_NASTYPLOT,Nasty Plot,Maquinación
+MOVE_NATURALGIFT,Natural Gift,Don Natural
+MOVE_NATUREPOWER,Nature Power,Adaptación
+MOVE_NATURESMADNESS,Nature's Madness,Furia Natural
+MOVE_NEEDLEARM,Needle Arm,Brazo Pincho
+MOVE_NEVERENDINGNIGHTMARE,Never-Ending Nightmare,Presa Espectral
+MOVE_NIGHTDAZE,Night Daze,Pulso Noche
+MOVE_NIGHTMARE,Nightmare,Pesadilla
+MOVE_NIGHTSHADE,Night Shade,Tinieblas
+MOVE_NIGHTSLASH,Night Slash,Tajo Umbrío
+MOVE_NIHILLIGHT,Nihil Light,Luz Devastadora
+MOVE_NOBLEROAR,Noble Roar,Rugido de Guerra
+MOVE_NORETREAT,No Retreat,Bastión Final
+MOVE_NOXIOUSTORQUE,Noxious Torque,Ponzochoque
+MOVE_NUZZLE,Nuzzle,Moflete Estático
+MOVE_OBLIVIONWING,Oblivion Wing,Ala Mortífera
+MOVE_OBSTRUCT,Obstruct,Obstrucción
+MOVE_OCEANICOPERETTA,Oceanic Operetta,Sinfonía de la Diva Marina
+MOVE_OCTAZOOKA,Octazooka,Pulpocañón
+MOVE_OCTOLOCK,Octolock,Octopresa
+MOVE_ODORSLEUTH,Odor Sleuth,Rastreo
+MOVE_OMINOUSWIND,Ominous Wind,Viento Aciago
+MOVE_ORDERUP,Order Up,Oído Cocina
+MOVE_ORIGINPULSE,Origin Pulse,Pulso Primigenio
+MOVE_OUTRAGE,Outrage,Enfado
+MOVE_OVERDRIVE,Overdrive,Amplificador
+MOVE_OVERHEAT,Overheat,Sofoco
+MOVE_PAINSPLIT,Pain Split,Divide Dolor
+MOVE_PALEOWAVE,Paleo Wave,Paleo Wave
+MOVE_PARABOLICCHARGE,Parabolic Charge,Carga Parábola
+MOVE_PARTINGSHOT,Parting Shot,Última Palabra
+MOVE_PAYBACK,Payback,Vendetta
+MOVE_PAYDAY,Pay Day,Día de Pago
+MOVE_PECK,Peck,Picotazo
+MOVE_PERISHSONG,Perish Song,Canto Mortal
+MOVE_PETALBLIZZARD,Petal Blizzard,Tormenta Floral
+MOVE_PETALDANCE,Petal Dance,Danza Pétalo
+MOVE_PHANTOMFORCE,Phantom Force,Golpe Fantasma
+MOVE_PHOTONGEYSER,Photon Geyser,Géiser Fotónico
+MOVE_PIKAPAPOW,Pika Papow,Pikatormenta
+MOVE_PINMISSILE,Pin Missile,Pin Misil
+MOVE_PLASMAFISTS,Plasma Fists,Puños Plasma
+MOVE_PLAYNICE,Play Nice,Camaradería
+MOVE_PLAYROUGH,Play Rough,Carantoña
+MOVE_PLUCK,Pluck,Picoteo
+MOVE_POISONFANG,Poison Fang,Colmillo Veneno
+MOVE_POISONGAS,Poison Gas,Gas Venenoso
+MOVE_POISONJAB,Poison Jab,Puya Nociva
+MOVE_POISONPOWDER,Poison Powder,Polvo Veneno
+MOVE_POISONSTING,Poison Sting,Picotazo Veneno
+MOVE_POISONTAIL,Poison Tail,Cola Veneno
+MOVE_POLARFLARE,Polar Flare,Polar Flare
+MOVE_POLLENPUFF,Pollen Puff,Bola de Polen
+MOVE_POLTERGEIST,Poltergeist,Poltergeist
+MOVE_POPULATIONBOMB,Population Bomb,Proliferación
+MOVE_POUNCE,Pounce,Brinco
+MOVE_POUND,Pound,Destructor
+MOVE_POWDER,Powder,Polvo Explosivo
+MOVE_POWDERSNOW,Powder Snow,Nieve Polvo
+MOVE_POWERGEM,Power Gem,Joya de Luz
+MOVE_POWERSHIFT,Power Shift,Cambiapoder
+MOVE_POWERSPLIT,Power Split,Isofuerza
+MOVE_POWERSWAP,Power Swap,Cambiafuerza
+MOVE_POWERTRICK,Power Trick,Truco Fuerza
+MOVE_POWERTRIP,Power Trip,Chulería
+MOVE_POWERUPPUNCH,Power-Up Punch,Puño Incremento
+MOVE_POWERWHIP,Power Whip,Latigazo
+MOVE_PRECIPICEBLADES,Precipice Blades,Filo del Abismo
+MOVE_PRESENT,Present,Presente
+MOVE_PRISMATICLASER,Prismatic Laser,Láser Prisma
+MOVE_PROTECT,Protect,Protección
+MOVE_PSYBEAM,Psybeam,Psicorrayo
+MOVE_PSYBLADE,Psyblade,Psicohojas
+MOVE_PSYCHIC,Psychic,Psíquico
+MOVE_PSYCHICFANGS,Psychic Fangs,Psicocolmillo
+MOVE_PSYCHICNOISE,Psychic Noise,Psicorruido
+MOVE_PSYCHICTERRAIN,Psychic Terrain,Campo Psíquico
+MOVE_PSYCHOBOOST,Psycho Boost,Psicoataque
+MOVE_PSYCHOCUT,Psycho Cut,Psicocorte
+MOVE_PSYCHOSHIFT,Psycho Shift,Psicocambio
+MOVE_PSYCHUP,Psych Up,Autosugestión
+MOVE_PSYSHIELDBASH,Psyshield Bash,Asalto Barrera
+MOVE_PSYSHOCK,Psyshock,Psicocarga
+MOVE_PSYSTRIKE,Psystrike,Onda Mental
+MOVE_PSYWAVE,Psywave,Psicoonda
+MOVE_PULVERIZINGPANCAKE,Pulverizing Pancake,Arrojo Intempestivo
+MOVE_PUNISHMENT,Punishment,Castigo
+MOVE_PURIFY,Purify,Purificación
+MOVE_PURSUIT,Pursuit,Persecución
+MOVE_PYROBALL,Pyro Ball,Balón Ígneo
+MOVE_QUASH,Quash,Último Lugar
+MOVE_QUICKATTACK,Quick Attack,Ataque Rápido
+MOVE_QUICKGUARD,Quick Guard,Anticipo
+MOVE_QUIVERDANCE,Quiver Dance,Danza Aleteo
+MOVE_RAGE,Rage,Furia
+MOVE_RAGEFIST,Rage Fist,Puño Furia
+MOVE_RAGEPOWDER,Rage Powder,Polvo Ira
+MOVE_RAGINGBULL,Raging Bull,Furia Taurina
+MOVE_RAGINGFURY,Raging Fury,Erupción de Ira
+MOVE_RAINDANCE,Rain Dance,Danza Lluvia
+MOVE_RAPIDSPIN,Rapid Spin,Giro Rápido
+MOVE_RAZORLEAF,Razor Leaf,Hoja Afilada
+MOVE_RAZORSHELL,Razor Shell,Concha Filo
+MOVE_RAZORWIND,Razor Wind,Viento Cortante
+MOVE_RECOVER,Recover,Recuperación
+MOVE_RECYCLE,Recycle,Reciclaje
+MOVE_REFLECT,Reflect,Reflejo
+MOVE_REFLECTTYPE,Reflect Type,Clonatipo
+MOVE_REFRESH,Refresh,Alivio
+MOVE_RELICSONG,Relic Song,Canto Arcaico
+MOVE_REST,Rest,Descanso
+MOVE_RETALIATE,Retaliate,Represalia
+MOVE_RETURN,Return,Retribución
+MOVE_REVELATIONDANCE,Revelation Dance,Danza Despertar
+MOVE_REVENGE,Revenge,Desquite
+MOVE_REVERSAL,Reversal,Inversión
+MOVE_REVIVALBLESSING,Revival Blessing,Plegaria Vital
+MOVE_RISINGVOLTAGE,Rising Voltage,Alto Voltaje
+MOVE_ROAR,Roar,Rugido
+MOVE_ROAROFTIME,Roar of Time,Distorsión
+MOVE_ROCKBLAST,Rock Blast,Pedrada
+MOVE_ROCKCLIMB,Rock Climb,Treparrocas
+MOVE_ROCKPOLISH,Rock Polish,Pulimento
+MOVE_ROCKSLIDE,Rock Slide,Avalancha
+MOVE_ROCKSMASH,Rock Smash,Golpe Roca
+MOVE_ROCKTHROW,Rock Throw,Lanzarrocas
+MOVE_ROCKTOMB,Rock Tomb,Tumba Rocas
+MOVE_ROCKWRECKER,Rock Wrecker,Romperrocas
+MOVE_ROLEPLAY,Role Play,Imitación
+MOVE_ROLLINGKICK,Rolling Kick,Patada Giro
+MOVE_ROLLOUT,Rollout,Rodar
+MOVE_ROOST,Roost,Respiro
+MOVE_ROTOTILLER,Rototiller,Fertilizante
+MOVE_ROUND,Round,Canon
+MOVE_RUINATION,Ruination,Calamidad
+MOVE_SACREDFIRE,Sacred Fire,Fuego Sagrado
+MOVE_SACREDSWORD,Sacred Sword,Espada Santa
+MOVE_SAFEGUARD,Safeguard,Velo Sagrado
+MOVE_SALTCURE,Salt Cure,Salazón
+MOVE_SANDATTACK,Sand Attack,Ataque Arena
+MOVE_SANDSEARSTORM,Sandsear Storm,Simún de Arena
+MOVE_SANDSTORM,Sandstorm,Tormenta de Arena
+MOVE_SANDTOMB,Sand Tomb,Bucle Arena
+MOVE_SAPPYSEED,Sappy Seed,Leafitobombas
+MOVE_SAVAGESPINOUT,Savage Spin-Out,Guadaña Sedosa
+MOVE_SCALD,Scald,Escaldar
+MOVE_SCALESHOT,Scale Shot,Ráfaga Escamas
+MOVE_SCARYFACE,Scary Face,Cara Susto
+MOVE_SCORCHINGSANDS,Scorching Sands,Arenas Ardientes
+MOVE_SCRATCH,Scratch,Arañazo
+MOVE_SCREECH,Screech,Chirrido
+MOVE_SEARINGSHOT,Searing Shot,Bomba Ígnea
+MOVE_SEARINGSUNRAZESMASH,Searing Sunraze Smash,Embestida Solar
+MOVE_SECRETPOWER,Secret Power,Daño Secreto
+MOVE_SECRETSWORD,Secret Sword,Sable Místico
+MOVE_SEEDBOMB,Seed Bomb,Bomba Germen
+MOVE_SEEDFLARE,Seed Flare,Fulgor Semilla
+MOVE_SEISMICTOSS,Seismic Toss,Sísmico
+MOVE_SELFDESTRUCT,Self-Destruct,Autodestrucción
+MOVE_SHADOWBALL,Shadow Ball,Bola Sombra
+MOVE_SHADOWBONE,Shadow Bone,Hueso Sombrío
+MOVE_SHADOWCLAW,Shadow Claw,Garra Umbría
+MOVE_SHADOWFORCE,Shadow Force,Golpe Umbrío
+MOVE_SHADOWPUNCH,Shadow Punch,Puño Sombra
+MOVE_SHADOWSNEAK,Shadow Sneak,Sombra Vil
+MOVE_SHADOWSTRIKE,Shadow Strike,Shadow Strike
+MOVE_SHARPEN,Sharpen,Afilar
+MOVE_SHATTEREDPSYCHE,Shattered Psyche,Disruptor Psíquico
+MOVE_SHEDTAIL,Shed Tail,Autotomía
+MOVE_SHEERCOLD,Sheer Cold,Frío Polar
+MOVE_SHELLSIDEARM,Shell Side Arm,Moluscañón
+MOVE_SHELLSMASH,Shell Smash,Rompecoraza
+MOVE_SHELLTRAP,Shell Trap,Coraza Trampa
+MOVE_SHELTER,Shelter,Retracción
+MOVE_SHIFTGEAR,Shift Gear,Cambio de Marcha
+MOVE_SHOCKWAVE,Shock Wave,Onda Voltio
+MOVE_SHOREUP,Shore Up,Recogearena
+MOVE_SIGNALBEAM,Signal Beam,Rayo Señal
+MOVE_SILKTRAP,Silk Trap,Telatrampa
+MOVE_SILVERWIND,Silver Wind,Viento Plata
+MOVE_SIMPLEBEAM,Simple Beam,Onda Simple
+MOVE_SING,Sing,Canto
+MOVE_SINISTERARROWRAID,Sinister Arrow Raid,Aluvión de Flechas Sombrías
+MOVE_SIZZLYSLIDE,Sizzly Slide,Flarembestida
+MOVE_SKETCH,Sketch,Esquema
+MOVE_SKILLSWAP,Skill Swap,Intercambio
+MOVE_SKITTERSMACK,Skitter Smack,Golpe Rastrero
+MOVE_SKULLBASH,Skull Bash,Cabezazo
+MOVE_SKYATTACK,Sky Attack,Ataque Aéreo
+MOVE_SKYDROP,Sky Drop,Caída Libre
+MOVE_SKYUPPERCUT,Sky Uppercut,Gancho Alto
+MOVE_SLACKOFF,Slack Off,Relajo
+MOVE_SLAM,Slam,Atizar
+MOVE_SLASH,Slash,Cuchillada
+MOVE_SLEEPPOWDER,Sleep Powder,Somnífero
+MOVE_SLEEPTALK,Sleep Talk,Sonámbulo
+MOVE_SLUDGE,Sludge,Residuos
+MOVE_SLUDGEBOMB,Sludge Bomb,Bomba Lodo
+MOVE_SLUDGEWAVE,Sludge Wave,Onda Tóxica
+MOVE_SMACKDOWN,Smack Down,Antiaéreo
+MOVE_SMARTSTRIKE,Smart Strike,Cuerno Certero
+MOVE_SMELLINGSALTS,Smelling Salts,Estímulo
+MOVE_SMOG,Smog,Polución
+MOVE_SMOKESCREEN,Smokescreen,Pantalla de Humo
+MOVE_SNAPTRAP,Snap Trap,Cepo
+MOVE_SNARL,Snarl,Alarido
+MOVE_SNATCH,Snatch,Robo
+MOVE_SNIPESHOT,Snipe Shot,Disparo Certero
+MOVE_SNORE,Snore,Ronquido
+MOVE_SNOWSCAPE,Snowscape,Paisaje Nevado
+MOVE_SOAK,Soak,Empapar
+MOVE_SOFTBOILED,Soft-Boiled,Ovocuración
+MOVE_SOLARBEAM,Solar Beam,Rayo Solar
+MOVE_SOLARBLADE,Solar Blade,Cuchilla Solar
+MOVE_SONICBOOM,Sonic Boom,Bomba Sónica
+MOVE_SOULSTEALING7STARSTRIKE,Soul-Stealing 7-Star Strike,Constelación Robaalmas
+MOVE_SPACIALREND,Spacial Rend,Corte Vacío
+MOVE_SPARK,Spark,Chispa
+MOVE_SPARKLINGARIA,Sparkling Aria,Aria Burbuja
+MOVE_SPARKLYSWIRL,Sparkly Swirl,Sylveotornado
+MOVE_SPECTRALTHIEF,Spectral Thief,Robasombra
+MOVE_SPEEDSWAP,Speed Swap,Cambiavelocidad
+MOVE_SPICYEXTRACT,Spicy Extract,Extracto Picante
+MOVE_SPIDERWEB,Spider Web,Telaraña
+MOVE_SPIKECANNON,Spike Cannon,Clavo Cañón
+MOVE_SPIKES,Spikes,Púas
+MOVE_SPIKYSHIELD,Spiky Shield,Barrera Espinosa
+MOVE_SPINOUT,Spin Out,Quemarrueda
+MOVE_SPIRITBREAK,Spirit Break,Choque Anímico
+MOVE_SPIRITSHACKLE,Spirit Shackle,Puntada Sombría
+MOVE_SPITE,Spite,Rencor
+MOVE_SPITUP,Spit Up,Escupir
+MOVE_SPLASH,Splash,Salpicadura
+MOVE_SPLINTEREDSTORMSHARDS,Splintered Stormshards,Tempestad Rocosa
+MOVE_SPLISHYSPLASH,Splishy Splash,Salpikasurf
+MOVE_SPORE,Spore,Espora
+MOVE_SPOTLIGHT,Spotlight,Foco
+MOVE_SPRINGTIDESTORM,Springtide Storm,Ciclón Primavera
+MOVE_STEALTHROCK,Stealth Rock,Trampa Rocas
+MOVE_STEAMERUPTION,Steam Eruption,Chorro de Vapor
+MOVE_STEAMROLLER,Steamroller,Rodillo de Púas
+MOVE_STEELBEAM,Steel Beam,Metaláser
+MOVE_STEELROLLER,Steel Roller,Allanador Férreo
+MOVE_STEELWING,Steel Wing,Ala de Acero
+MOVE_STICKYWEB,Sticky Web,Red Viscosa
+MOVE_STOCKPILE,Stockpile,Reserva
+MOVE_STOKEDSPARKSURFER,Stoked Sparksurfer,Surfeo Galvánico
+MOVE_STOMP,Stomp,Pisotón
+MOVE_STOMPINGTANTRUM,Stomping Tantrum,Pataleta
+MOVE_STONEAXE,Stone Axe,Hachazo Pétreo
+MOVE_STONEEDGE,Stone Edge,Roca Afilada
+MOVE_STOREDPOWER,Stored Power,Poder Reserva
+MOVE_STORMTHROW,Storm Throw,Llave Corsé
+MOVE_STRANGESTEAM,Strange Steam,Cautivapor
+MOVE_STRENGTH,Strength,Fuerza
+MOVE_STRENGTHSAP,Strength Sap,Absorbefuerza
+MOVE_STRINGSHOT,String Shot,Disparo Demora
+MOVE_STRUGGLE,Struggle,Forcejeo
+MOVE_STRUGGLEBUG,Struggle Bug,Estoicismo
+MOVE_STUFFCHEEKS,Stuff Cheeks,Atiborramiento
+MOVE_STUNSPORE,Stun Spore,Paralizador
+MOVE_SUBMISSION,Submission,Sumisión
+MOVE_SUBSTITUTE,Substitute,Sustituto
+MOVE_SUBZEROSLAMMER,Subzero Slammer,Crioaliento Despiadado
+MOVE_SUCKERPUNCH,Sucker Punch,Golpe Bajo
+MOVE_SUNNYDAY,Sunny Day,Día Soleado
+MOVE_SUNSTEELSTRIKE,Sunsteel Strike,Meteoimpacto
+MOVE_SUPERCELLSLAM,Supercell Slam,Plancha Voltaica
+MOVE_SUPERFANG,Super Fang,Superdiente
+MOVE_SUPERPOWER,Superpower,Fuerza Bruta
+MOVE_SUPERSONIC,Supersonic,Supersónico
+MOVE_SUPERSONICSKYSTRIKE,Supersonic Skystrike,Picado Supersónico
+MOVE_SURF,Surf,Surf
+MOVE_SURGINGSTRIKES,Surging Strikes,Azote Torrencial
+MOVE_SWAGGER,Swagger,Fanfarronear
+MOVE_SWALLOW,Swallow,Tragar
+MOVE_SWEETKISS,Sweet Kiss,Beso Dulce
+MOVE_SWEETSCENT,Sweet Scent,Dulce Aroma
+MOVE_SWIFT,Swift,Meteoros
+MOVE_SWITCHEROO,Switcheroo,Trapicheo
+MOVE_SWORDSDANCE,Swords Dance,Danza Espada
+MOVE_SYNCHRONOISE,Synchronoise,Sincrorruido
+MOVE_SYNTHESIS,Synthesis,Fotosíntesis
+MOVE_SYRUPBOMB,Syrup Bomb,Bomba Caramelo
+MOVE_TACHYONCUTTER,Tachyon Cutter,Tajo Taquión
+MOVE_TACKLE,Tackle,Placaje
+MOVE_TAILGLOW,Tail Glow,Luminicola
+MOVE_TAILSLAP,Tail Slap,Plumerazo
+MOVE_TAILWHIP,Tail Whip,Agitacola
+MOVE_TAILWIND,Tailwind,Viento Afín
+MOVE_TAKEDOWN,Take Down,Derribo
+MOVE_TAKEHEART,Take Heart,Bálsamo Osado
+MOVE_TARSHOT,Tar Shot,Alquitranazo
+MOVE_TAUNT,Taunt,Mofa
+MOVE_TEARFULLOOK,Tearful Look,Ojos Llorosos
+MOVE_TEATIME,Teatime,Hora del Té
+MOVE_TECHNOBLAST,Techno Blast,Tecno Shock
+MOVE_TECTONICRAGE,Tectonic Rage,Barrena Telúrica
+MOVE_TEETERDANCE,Teeter Dance,Danza Caos
+MOVE_TELEKINESIS,Telekinesis,Telequinesis
+MOVE_TELEPORT,Teleport,Teletransporte
+MOVE_TEMPERFLARE,Temper Flare,Cólera Ardiente
+MOVE_TERABLAST,Tera Blast,Teraexplosión
+MOVE_TERASTARSTORM,Tera Starstorm,Teraclúster
+MOVE_TERRAINPULSE,Terrain Pulse,Pulso de Campo
+MOVE_THIEF,Thief,Ladrón
+MOVE_THOUSANDARROWS,Thousand Arrows,Mil Flechas
+MOVE_THOUSANDWAVES,Thousand Waves,Mil Temblores
+MOVE_THRASH,Thrash,Saña
+MOVE_THROATCHOP,Throat Chop,Golpe Mordaza
+MOVE_THUNDER,Thunder,Trueno
+MOVE_THUNDERBOLT,Thunderbolt,Rayo
+MOVE_THUNDERCAGE,Thunder Cage,Electrojaula
+MOVE_THUNDERCLAP,Thunderclap,Relámpago Súbito
+MOVE_THUNDERFANG,Thunder Fang,Colmillo Rayo
+MOVE_THUNDEROUSKICK,Thunderous Kick,Patada Relámpago
+MOVE_THUNDERPUNCH,Thunder Punch,Puño Trueno
+MOVE_THUNDERSHOCK,Thunder Shock,Impactrueno
+MOVE_THUNDERWAVE,Thunder Wave,Onda Trueno
+MOVE_TICKLE,Tickle,Cosquillas
+MOVE_TIDYUP,Tidy Up,Limpieza General
+MOVE_TOPSYTURVY,Topsy-Turvy,Reversión
+MOVE_TORCHSONG,Torch Song,Canto Ardiente
+MOVE_TORMENT,Torment,Tormento
+MOVE_TOXIC,Toxic,Tóxico
+MOVE_TOXICSPIKES,Toxic Spikes,Púas Tóxicas
+MOVE_TOXICTHREAD,Toxic Thread,Hilo Venenoso
+MOVE_TRAILBLAZE,Trailblaze,Abrecaminos
+MOVE_TRANSFORM,Transform,Transformación
+MOVE_TRIATTACK,Tri Attack,Triataque
+MOVE_TRICK,Trick,Truco
+MOVE_TRICKORTREAT,Trick-or-Treat,Halloween
+MOVE_TRICKROOM,Trick Room,Espacio Raro
+MOVE_TRIPLEARROWS,Triple Arrows,Triple Flecha
+MOVE_TRIPLEAXEL,Triple Axel,Triple Axel
+MOVE_TRIPLEDIVE,Triple Dive,Triple Inmersión
+MOVE_TRIPLEKICK,Triple Kick,Triple Patada
+MOVE_TROPKICK,Trop Kick,Patada Tropical
+MOVE_TRUMPCARD,Trump Card,As Oculto
+MOVE_TWINBEAM,Twin Beam,Láser Doble
+MOVE_TWINEEDLE,Twineedle,Doble Ataque
+MOVE_TWINKLETACKLE,Twinkle Tackle,Arrumaco Sideral
+MOVE_TWISTER,Twister,Ciclón
+MOVE_UPPERHAND,Upper Hand,Palma Rauda
+MOVE_UPROAR,Uproar,Alboroto
+MOVE_UTURN,U-turn,Ida y Vuelta
+MOVE_VACUUMWAVE,Vacuum Wave,Onda Vacío
+MOVE_VCREATE,V-create,V de Fuego
+MOVE_VEEVEEVOLLEY,Veevee Volley,Eevimpacto
+MOVE_VENOMDRENCH,Venom Drench,Trampa Venenosa
+MOVE_VENOSHOCK,Venoshock,Carga Tóxica
+MOVE_VICTORYDANCE,Victory Dance,Danza Triunfal
+MOVE_VINEWHIP,Vine Whip,Látigo Cepa
+MOVE_VISEGRIP,Vise Grip,Agarre
+MOVE_VITALTHROW,Vital Throw,Llave Vital
+MOVE_VOLTSWITCH,Volt Switch,Voltiocambio
+MOVE_VOLTTACKLE,Volt Tackle,Placaje Eléctrico
+MOVE_WAKEUPSLAP,Wake-Up Slap,Espabila
+MOVE_WATERFALL,Waterfall,Cascada
+MOVE_WATERGUN,Water Gun,Pistola Agua
+MOVE_WATERPLEDGE,Water Pledge,Voto Agua
+MOVE_WATERPULSE,Water Pulse,Hidropulso
+MOVE_WATERSHURIKEN,Water Shuriken,Shuriken de Agua
+MOVE_WATERSPORT,Water Sport,Hidrochorro
+MOVE_WATERSPOUT,Water Spout,Salpicar
+MOVE_WAVECRASH,Wave Crash,Envite Acuático
+MOVE_WEATHERBALL,Weather Ball,Meteorobola
+MOVE_WHIRLPOOL,Whirlpool,Torbellino
+MOVE_WHIRLWIND,Whirlwind,Remolino
+MOVE_WICKEDBLOW,Wicked Blow,Golpe Oscuro
+MOVE_WICKEDTORQUE,Wicked Torque,Ominochoque
+MOVE_WIDEGUARD,Wide Guard,Vasta Guardia
+MOVE_WILDBOLTSTORM,Wildbolt Storm,Electormenta
+MOVE_WILDCHARGE,Wild Charge,Voltio Cruel
+MOVE_WILLOWISP,Will-O-Wisp,Fuego Fatuo
+MOVE_WINGATTACK,Wing Attack,Ataque Ala
+MOVE_WISH,Wish,Deseo
+MOVE_WITHDRAW,Withdraw,Refugio
+MOVE_WONDERROOM,Wonder Room,Zona Extraña
+MOVE_WOODHAMMER,Wood Hammer,Mazazo
+MOVE_WORKUP,Work Up,Avivar
+MOVE_WORRYSEED,Worry Seed,Abatidoras
+MOVE_WRAP,Wrap,Constricción
+MOVE_WRINGOUT,Wring Out,Estrujón
+MOVE_XSCISSOR,X-Scissor,Tijera X
+MOVE_YAWN,Yawn,Bostezo
+MOVE_ZAPCANNON,Zap Cannon,Electrocañón
+MOVE_ZENHEADBUTT,Zen Headbutt,Cabezazo Zen
+MOVE_ZINGZAP,Zing Zap,Electropunzada
+MOVE_ZIPPYZAP,Zippy Zap,Pikaturbo

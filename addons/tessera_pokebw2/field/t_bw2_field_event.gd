@@ -2,13 +2,16 @@
 class_name TBw2FieldEvent
 extends Node
 ## What a character on a Pokémon map is, beyond talking: an item ball, a hidden item, a berry tree,
-## a static Pokémon (a legendary waiting on the map) or a trainer. Add it as a child named
+## a static Pokémon (a legendary waiting on the map), a trainer, or an obstacle a field move clears
+## ([TBw2Obstacles]): a tree Cut cuts down, a rock Rock Smash breaks, a boulder Strength pushes (the
+## character is made `pushable`; one without a sheet wears the game's, `TBw2Obstacles.default_sheet`).
+## Add it as a child named
 ## `Pokemon` of a TesseraActor that has a TesseraEvent: when the map runs it builds the event's
 ## script (`TBw2FieldEvents.source`) and points the TesseraEvent at it, so the map editor sets only
 ## these fields. Item balls, hidden items and static Pokémon go away for good through the
 ## TesseraEvent's `event_flag`.
 
-enum Kind { ITEM, HIDDEN_ITEM, BERRY_TREE, STATIC, TRAINER }
+enum Kind { ITEM, HIDDEN_ITEM, BERRY_TREE, STATIC, TRAINER, CUT_TREE, ROCK_SMASH, STRENGTH_BOULDER }
 
 @export var kind: Kind = Kind.ITEM
 ## Item id (items, hidden items, berries).
@@ -47,6 +50,12 @@ enum Kind { ITEM, HIDDEN_ITEM, BERRY_TREE, STATIC, TRAINER }
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
+	if kind == Kind.STRENGTH_BOULDER and get_parent() is TesseraActor:
+		(get_parent() as TesseraActor).pushable = true
+	if get_parent() is TesseraActor and (get_parent() as TesseraActor).sheet == null:
+		var default_sheet: Texture2D = TBw2Obstacles.default_sheet(kind)
+		if default_sheet != null:
+			get_parent().set_deferred(&"sheet", default_sheet)
 	var event: TesseraEvent = get_parent().get_node_or_null("Event") as TesseraEvent if get_parent() != null else null
 	if event == null:
 		return

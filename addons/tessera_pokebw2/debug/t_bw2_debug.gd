@@ -464,7 +464,7 @@ static func set_move(move_id: String, index: int, slot: int) -> String:
 	pokemon.learn_move(move_id, replaced)
 	pokemon.restore_pp()
 	notify_party()
-	return text("DEBUG_BW2_LEARNED", {"name": pokemon.display_name(), "move": BattleDex.get_move(move_id).name if BattleDex.get_move(move_id) != null else move_id})
+	return text("DEBUG_BW2_LEARNED", {"name": pokemon.display_name(), "move": TPokemonText.move_name(move_id)})
 
 
 static func forget_move(index: int, slot: int) -> String:
@@ -705,8 +705,7 @@ static func species_leaf(id: String, action: Callable) -> TDebugMenu.Entry:
 
 
 static func move_leaf(id: String, index: int, slot: int) -> TDebugMenu.Entry:
-	var move: BattleMove = BattleDex.get_move(id)
-	return TDebugMenu.make_named(move.name if move != null else id, set_move.bind(id, index, slot))
+	return TDebugMenu.make_named(TPokemonText.move_name(id), set_move.bind(id, index, slot))
 
 
 static func held_leaf(id: String, index: int) -> TDebugMenu.Entry:

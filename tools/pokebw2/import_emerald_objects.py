@@ -6,6 +6,9 @@ An object that never walks (a cuttable tree, a moving box) is one frame of its
 graphics/object_events/pics/ picture; Tessera's sheet has 3 frames by 4 facings
 (CHARACTER_SHEETS.md), so that frame is put in all 12 places. Palette index 0 is transparent, as
 on the GBA. Writes templates/pokebw2/assets/emerald/objects/<name>.png; Godot imports it.
+An object that breaks (`STRIPS`: the cuttable tree, the breakable rock) also gets its whole picture as
+<name>_break.png beside it, the frames Emerald plays when Cut or Rock Smash clears it
+(sAnim_TreeCut, sAnim_RockBreak), which TBw2Obstacles plays before it goes away.
 """
 import sys
 from pathlib import Path
@@ -17,6 +20,13 @@ OUT = ROOT / "templates/pokebw2/assets/emerald/objects"
 # name: (picture under graphics/object_events/pics, frame width, frame height, frame index)
 OBJECTS = {
     "cuttable_tree": ("misc/cuttable_tree.png", 16, 16, 0),
+    "breakable_rock": ("misc/breakable_rock.png", 16, 16, 0),
+    "pushable_boulder": ("misc/pushable_boulder.png", 16, 16, 0),
+}
+# name: picture whose frames, side by side, are written as <name>_break.png
+STRIPS = {
+    "cuttable_tree": "misc/cuttable_tree.png",
+    "breakable_rock": "misc/breakable_rock.png",
 }
 COLUMNS = 3
 ROWS = 4
@@ -50,6 +60,11 @@ def main() -> None:
                 sheet.paste(still, (column * width, row * height))
         sheet.save(OUT / (name + ".png"))
         print("wrote", name)
+    for name, picture in STRIPS.items():
+        source = Image.open(emerald / "graphics/object_events/pics" / picture)
+        strip = frame(emerald / "graphics/object_events/pics" / picture, source.width, source.height, 0)
+        strip.save(OUT / (name + "_break.png"))
+        print("wrote", name + "_break")
 
 
 if __name__ == "__main__":

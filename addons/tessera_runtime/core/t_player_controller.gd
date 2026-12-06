@@ -30,6 +30,7 @@ var _lock_owners: Dictionary[int, bool] = {}
 func _init() -> void:
 	register_special(TCollision.LEDGE_JUMP, _handle_ledge_jump)
 	register_special(TCollision.LEAVE_WATER, _handle_leave_water)
+	register_special(TCollision.PUSH, _handle_push)
 
 
 func set_input(dir: int, run: bool) -> void:
@@ -163,6 +164,10 @@ func _runs_through_turn(world: TWorld, actor: TActor) -> bool:
 func _handle_ledge_jump(_controller: TPlayerController, world: TWorld, actor: TActor, dir: int) -> bool:
 	world.force_step(actor, dir, TMotion.JUMP_FAR)
 	return true
+
+
+func _handle_push(_controller: TPlayerController, world: TWorld, actor: TActor, dir: int) -> bool:
+	return TFieldObstacles.push(world, actor, dir)
 
 
 func _handle_leave_water(_controller: TPlayerController, world: TWorld, actor: TActor, dir: int) -> bool:

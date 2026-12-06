@@ -46,6 +46,9 @@ APP_EDITOR_MODULE_MAPS,Maps,Mapas
 APP_EDITOR_MODULE_DATA,Data,Datos
 APP_TRAINERS_MODULE,Trainers,Entrenadores
 APP_BW2_EVENT_TRAINER,Trainer,Entrenador
+APP_BW2_EVENT_CUT_TREE,Tree for Cut,Árbol para Cut
+APP_BW2_EVENT_ROCK_SMASH,Rock for Rock Smash,Roca para Rock Smash
+APP_BW2_EVENT_STRENGTH_BOULDER,Boulder for Strength,Roca para Strength
 APP_BW2_EVENT_TRAINER_OWN,Its own (below),Propio (abajo)
 APP_BW2_EVENT_TRAINER_MISSING,{id} (not in the project),{id} (no está en el proyecto)
 APP_BW2_EVENT_TRAINER_OPEN,Edit in Trainers,Editar en Entrenadores
