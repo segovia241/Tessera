@@ -31,6 +31,11 @@ func _test_cries() -> void:
 	check(TBw2Cries.play("Pikachu", TBw2Cries.MODE_FAINT) and TBw2Cries.is_playing(), "cries: it plays")
 	var player: AudioStreamPlayer = root.get_node(TBw2Cries.PLAYER_NAME) as AudioStreamPlayer
 	check(is_equal_approx(player.pitch_scale, TBw2Cries.FAINT_PITCH) and player.bus == TAudio.VOICE, "cries: the faint mode is lower, on the Voice bus")
+	TBw2Cries.play("Pikachu", TBw2Cries.MODE_FAINT, 0.84375)
+	check(is_equal_approx(player.pitch_scale, 0.84375), "cries: a speed given (pokebw2's faint, -5120 of 32768) wins over the mode")
+	var presenter: TBattlePresenter = TBattlePresenter.new()
+	check(is_equal_approx(presenter.faint_cry_speed, 0.84375) and presenter.faint_after_cry, "cries: in battle a fainting Pokémon cries at pokebw2's speed before it falls")
+	presenter.free()
 	check(not TScript.is_stub("playmoncry") and not TScript.is_stub("waitmoncry"), "cries: playmoncry and waitmoncry are real")
 
 
