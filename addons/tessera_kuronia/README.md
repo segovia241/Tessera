@@ -23,6 +23,15 @@ alone by deleting it.
   and Kuronia's translations set. Try a project made from it with TesseraTestKit
   `kuronia/template_check.gd` (made with `tests/app/make_project.gd ... kuronia`).
 
+## Maps
+
+- [MAP_DESIGN.md](MAP_DESIGN.md): how to design a good Kuronia map, the owner's rules with their
+  reasons, the method, the tools, the checklist before showing a map and the log of the owner's
+  remarks.
+- [TERRACES.md](TERRACES.md): how the terraced snowy summit was built.
+- The neighbours' texts of the trailer maps are keys of `i18n/kuronia.csv` (`KURONIA_NPC_<MAP>_<NAME>`);
+  the chimney smoke is `art/tiles/chimney_smoke.png` (4 frames, one tile animation per cell).
+
 ## Screens
 
 | Screen id | Scene | State |

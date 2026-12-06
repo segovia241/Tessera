@@ -4,6 +4,9 @@ How the snowy summit map (`maps/snow_summit.tscn`) was made, so another mountain
 way, by hand in the map editor or with the script. The art is in `Kuronia Resources/tilesets/`; the
 scripts are in TesseraTestKit, `maps/snow/`.
 
+For the rules every Kuronia map follows (organic shapes, a reason for every element, maps alive),
+see [MAP_DESIGN.md](MAP_DESIGN.md).
+
 ## The pieces
 
 One block of the tile sheet does all the rock: a **plateau** of 3 by 3 tiles (16 px each) with snow
