@@ -338,12 +338,14 @@ party's Give and a choose prompt show beside the title too.
   party as six white cards (`kuronia_box_party_slot.tscn`, a `TBoxSlot` with `name_label` and
   `level_label`);
 - in the middle the box's name over its wallpaper's banner (`wallpaper_header`, Black 2's 112x19
-  banner at 1:1 in a thin white frame) between ◄ ►; under it the box's wallpaper in a rounded white
-  frame (`wallpaper`, `wallpaper_region` 6, 39, 156x114: the picture's body without the banner) drawn
-  at x2, centred and cut to the frame (the owner's choice on 2026-12-06: an exception to 1:1, as
-  the body at 1:1 is smaller than the 226x208 grid and tiled it shows its seams); the 6x5 slots
-  (`kuronia_box_slot.tscn`: a see-through rounded square and the icon) over it, and an X LISTA DE
-  CAJAS pill (the only place that names X: the bottom bar does not repeat it); the icons are Kuronia's (`kuronia_sprite_provider.tres`, one 72x56 frame);
+  banner at 1:1 in a thin white frame) between ◄ ►; the box's wallpaper fills the whole pale blue
+  side behind everything (`BackWall`, a `Polygon2D` the shape of the background's panel that clips
+  its child `wallpaper`; `wallpaper_region` 6, 39, 156x114 is the picture's body without the banner),
+  drawn at x4 so it covers the side, with a pale blue veil at 4 % over it (`Veil`). The owner chose it
+  on 2026-12-06, after the body at x2 inside the box's frame: an exception to 1:1 (the body at 1:1 is
+  far smaller than the screen). The 6x5 slots (`kuronia_box_slot.tscn`: a see-through rounded square
+  and the icon) sit in a see-through white frame, with an X LISTA DE CAJAS pill under them (the only
+  place that names X: the bottom bar does not repeat it);
 - the cursor is Sword / Shield's V (`art/box/cursor.png`, drawn with PixelMath in white so the mode's
   colour tints it: red select, blue move, green group move), above the slot or the card;
 - top right the mode in a white pill (Y MODO and the mode's name); under it the Pokémon's panel

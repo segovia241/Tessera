@@ -113,6 +113,13 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
+[sub_resource type="StyleBoxFlat" id="s9"]
+bg_color = Color(1, 1, 1, 0.3)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [sub_resource type="StyleBoxFlat" id="s8"]
 draw_center = false
 border_width_left = 2
@@ -146,7 +153,7 @@ mode_label_settings = Array[LabelSettings]([ExtResource("ls_red"), ExtResource("
 party_slots = [NodePath("Party/Slot0"), NodePath("Party/Slot1"), NodePath("Party/Slot2"), NodePath("Party/Slot3"), NodePath("Party/Slot4"), NodePath("Party/Slot5")]
 box_slots = [NodePath("Box/Grid/Slot0"), NodePath("Box/Grid/Slot1"), NodePath("Box/Grid/Slot2"), NodePath("Box/Grid/Slot3"), NodePath("Box/Grid/Slot4"), NodePath("Box/Grid/Slot5"), NodePath("Box/Grid/Slot6"), NodePath("Box/Grid/Slot7"), NodePath("Box/Grid/Slot8"), NodePath("Box/Grid/Slot9"), NodePath("Box/Grid/Slot10"), NodePath("Box/Grid/Slot11"), NodePath("Box/Grid/Slot12"), NodePath("Box/Grid/Slot13"), NodePath("Box/Grid/Slot14"), NodePath("Box/Grid/Slot15"), NodePath("Box/Grid/Slot16"), NodePath("Box/Grid/Slot17"), NodePath("Box/Grid/Slot18"), NodePath("Box/Grid/Slot19"), NodePath("Box/Grid/Slot20"), NodePath("Box/Grid/Slot21"), NodePath("Box/Grid/Slot22"), NodePath("Box/Grid/Slot23"), NodePath("Box/Grid/Slot24"), NodePath("Box/Grid/Slot25"), NodePath("Box/Grid/Slot26"), NodePath("Box/Grid/Slot27"), NodePath("Box/Grid/Slot28"), NodePath("Box/Grid/Slot29")]
 box_name_label = NodePath("Box/Header/Name")
-wallpaper = NodePath("Box/Wall/Wallpaper")
+wallpaper = NodePath("BackWall/Wallpaper")
 wallpaper_region = Rect2(6, 39, 156, 114)
 wallpaper_header = NodePath("Box/Header/Banner")
 box_header = NodePath("Box/Header")
@@ -175,6 +182,24 @@ message_label = NodePath("Message/Text")
 
 [node name="Background" parent="." instance=ExtResource("r2")]
 layout_mode = 0
+
+[node name="BackWall" type="Polygon2D" parent="."]
+clip_children = 1
+polygon = PackedVector2Array(170, 0, 640, 0, 640, 360, 122, 360)
+
+[node name="Wallpaper" type="TextureRect" parent="BackWall"]
+texture_filter = 1
+offset_left = 69.0
+offset_top = -48.0
+offset_right = 693.0
+offset_bottom = 408.0
+mouse_filter = 2
+texture = SubResource("w1")
+expand_mode = 1
+
+[node name="Veil" type="Polygon2D" parent="."]
+color = Color(0.851, 0.925, 0.98, 0.04)
+polygon = PackedVector2Array(170, 0, 640, 0, 640, 360, 122, 360)
 
 [node name="Title" type="Control" parent="."]
 layout_mode = 0
@@ -459,20 +484,7 @@ offset_top = 64.0
 offset_right = 402.0
 offset_bottom = 280.0
 mouse_filter = 2
-clip_children = 1
-theme_override_styles/panel = SubResource("s7")
-[node name="Wallpaper" type="TextureRect" parent="Box/Wall"]
-texture_filter = 1
-texture_repeat = 2
-layout_mode = 0
-offset_left = -39.0
-offset_top = -6.0
-offset_right = 273.0
-offset_bottom = 222.0
-mouse_filter = 2
-texture = SubResource("w1")
-expand_mode = 1
-
+theme_override_styles/panel = SubResource("s9")
 [node name="Border" type="Panel" parent="Box"]
 layout_mode = 0
 offset_left = 168.0
