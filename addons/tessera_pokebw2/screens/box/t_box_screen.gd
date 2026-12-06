@@ -12,6 +12,18 @@ extends TGameScreen
 ## X shows every box (pick one to go there). A on the box's name: rename, wallpaper. The party always
 ## keeps a Pokémon able to battle; party slots stay without gaps.
 ##
+## By touch (the pad is hidden here, as on every screen): a tap on a slot or a party card moves the
+## cursor there and does what A does; in the blue mode a finger pressed on a Pokémon lifts it and
+## drops it where it is let go (or a second tap drops it), in the green mode the finger stretches the
+## rectangle. A tap on an entry of the box list or the wallpaper picker chooses it (the wallpaper on a
+## second tap), a tap outside them, or outside an open menu, is B; a tap closes a message. The
+## buttons in `Touch` do what their keys do.
+##
+## Releasing follows Emerald (`pokemon_storage_system.c`, `Task_ReleaseMon`): after Yes the icon
+## shrinks to 1/16 over 120 frames (`sAffineAnim_ReleaseMon_Release`, -2/256 a frame) and disappears,
+## then "was released." and "Bye-bye!" each wait for a key; a party slot closes its gap after them.
+## Emerald and Black 2 (`Box2PokeFree_Shrink`, 40 frames) play no cry; `release_cry` adds one.
+##
 ## The scene holds every part as a node (restyle or move them): `party_slots` and `box_slots` are
 ## `TBoxSlot`s, `wallpaper` takes the box's wallpaper (`WALLPAPER_PATH`), the labels and the menus are
 ## plain nodes. Every picture is drawn 1:1 (never resized); texts use the game's pixel fonts at their
@@ -91,6 +103,27 @@ enum Area { PARTY, BOX, HEADER }
 @export var wallpaper_entry: PackedScene
 ## Hidden while the picker is open, so the wallpaper shows behind (the Pokémon's panel, say).
 @export var hidden_while_picking: Array[CanvasItem] = []
+@export_group("Touch")
+## Buttons a finger presses instead of the keys; any may be left empty. B (back or cancel), Y (mode),
+## X (the box list), the previous and next box, and the box's name (its options, as A on it).
+@export var back_button: BaseButton
+@export var mode_button: BaseButton
+@export var list_button: BaseButton
+@export var previous_button: BaseButton
+@export var next_button: BaseButton
+@export var header_button: BaseButton
+@export_group("Sounds")
+## The cursor moving (also the box changing and the lists' cursors), a choice made (A, a tap), and
+## something put back or a list closed with B. Closing the screen plays `close_sound`.
+@export var move_sound: AudioStream
+@export var choose_sound: AudioStream
+@export var cancel_sound: AudioStream
+@export_group("Release")
+## Emerald's release: frames the icon takes to shrink (at 60 a second) and the size it ends at.
+@export var release_frames: int = 120
+@export var release_end_scale: float = 16.0 / 256.0
+## Plays the Pokémon's cry as it starts to shrink (neither Emerald nor Black 2 does).
+@export var release_cry: bool = false
 @export_group("")
 ## The screen's own message box (warnings and questions), closed with A or B.
 @export var message_box: Control
@@ -112,6 +145,13 @@ var _message_done: bool = true
 var wallpaper_index: int = 0
 var _picking_wallpaper: bool = false
 
+enum Grab { NONE, PICKED, ANCHORED }
+
+var _touch_down: bool = false
+var _grab: Grab = Grab.NONE
+var _grab_area: Area = Area.BOX
+var _grab_index: int = -1
+
 
 func _opened() -> void:
 	close_on_cancel = false
@@ -120,8 +160,19 @@ func _opened() -> void:
 	box = clampi(int(args.get("box", 0)), 0, TPokemonBoxes.BOX_COUNT - 1)
 	if menu != null:
 		menu.close_menu()
-		menu.chosen.connect(func(id: StringName) -> void: _picked = int(str(id)))
-		menu.cancelled.connect(func() -> void: _picked = -1)
+		menu.chosen.connect(func(id: StringName) -> void:
+			TAudio.play_ui(choose_sound)
+			_picked = int(str(id)))
+		menu.cancelled.connect(func() -> void:
+			TAudio.play_ui(cancel_sound)
+			_picked = -1)
+	_connect_touch(back_button, &"cancel")
+	_connect_touch(mode_button, MODE_ACTION)
+	_connect_touch(list_button, &"menu")
+	_connect_touch(previous_button, PAGE_PREVIOUS)
+	_connect_touch(next_button, PAGE_NEXT)
+	if header_button != null and not header_button.pressed.is_connected(_on_header_touched):
+		header_button.pressed.connect(_on_header_touched)
 	if box_list != null:
 		box_list.visible = false
 	if wallpaper_picker != null:
@@ -301,6 +352,8 @@ func _action(action_name: StringName) -> bool:
 			_message_done = true
 		return true
 	if menu != null and menu.is_open():
+		if action_name == &"move_up" or action_name == &"move_down":
+			TAudio.play_ui(move_sound)
 		menu.handle_action(action_name)
 		return true
 	if _picking_wallpaper:
@@ -313,23 +366,30 @@ func _action(action_name: StringName) -> bool:
 		&"move_up", &"move_down", &"move_left", &"move_right":
 			_move_cursor(action_name)
 		PAGE_PREVIOUS:
+			TAudio.play_ui(move_sound)
 			change_box(box - 1)
 		PAGE_NEXT:
+			TAudio.play_ui(move_sound)
 			change_box(box + 1)
 		MODE_ACTION:
 			if held.is_empty() and anchor < 0:
+				TAudio.play_ui(choose_sound)
 				mode = ((mode + 1) % 3) as Mode
 				refresh()
 		&"menu":
 			if held.is_empty():
+				TAudio.play_ui(choose_sound)
 				show_box_list()
 		&"interact":
+			TAudio.play_ui(choose_sound)
 			press()
 		&"cancel":
 			if anchor >= 0:
+				TAudio.play_ui(cancel_sound)
 				anchor = -1
 				refresh()
 			elif not held.is_empty():
+				TAudio.play_ui(cancel_sound)
 				_return_held()
 			else:
 				close()
@@ -337,6 +397,7 @@ func _action(action_name: StringName) -> bool:
 
 
 func _move_cursor(action_name: StringName) -> void:
+	TAudio.play_ui(move_sound)
 	match area:
 		Area.BOX:
 			var column: int = index % COLUMNS
@@ -599,13 +660,37 @@ func _release(pokemon: TPokemon) -> void:
 	_hide_message()
 	if answer != 0:
 		return
+	var slot: TBoxSlot = _cursor_control() as TBoxSlot
+	var icon: Control = slot.icon if slot != null else null
+	busy = true
+	if release_cry:
+		TBw2Cries.play(pokemon.species)
+	await shrink_away(icon)
+	if area == Area.BOX:
+		boxes.take(box, index)
+		refresh()
+	await _say_text(tr(&"BOX_RELEASED").format({"pokemon": pokemon.display_name()}))
+	await _say_text(tr(&"BOX_BYE_BYE").format({"pokemon": pokemon.display_name()}))
 	if area == Area.PARTY:
 		party.remove(party.index_of(pokemon))
 		party.changed.emit()
-	else:
-		boxes.take(box, index)
+	if icon != null:
+		icon.scale = Vector2.ONE
+		icon.visible = true
+	busy = false
 	refresh()
-	await _say_text(tr(&"BOX_RELEASED").format({"pokemon": pokemon.display_name()}))
+
+
+## Emerald's release (`sAffineAnim_ReleaseMon_Release`): `icon` shrinks about its centre to
+## `release_end_scale` over `release_frames` frames, then hides.
+func shrink_away(icon: Control) -> void:
+	if icon == null or not is_inside_tree():
+		return
+	icon.pivot_offset = icon.size / 2.0
+	var tween: Tween = create_tween()
+	tween.tween_property(icon, ^"scale", Vector2.ONE * release_end_scale, float(release_frames) / 60.0).from(Vector2.ONE)
+	await tween.finished
+	icon.visible = false
 
 
 ## A on the box's name: rename it or change its wallpaper.
@@ -661,10 +746,12 @@ func _wallpaper_action(action_name: StringName) -> bool:
 	var columns: int = maxi(1, wallpaper_picker_grid.columns)
 	match action_name:
 		&"cancel", &"menu":
+			TAudio.play_ui(cancel_sound)
 			_picking_wallpaper = false
 			_show_wallpaper(boxes.wallpaper(box))
 			return true
 		&"interact":
+			TAudio.play_ui(choose_sound)
 			boxes.set_wallpaper(box, wallpaper_index)
 			_picking_wallpaper = false
 			return true
@@ -676,6 +763,9 @@ func _wallpaper_action(action_name: StringName) -> bool:
 			wallpaper_index -= columns
 		&"move_down":
 			wallpaper_index += columns
+		_:
+			return true
+	TAudio.play_ui(move_sound)
 	wallpaper_index = posmod(wallpaper_index, TPokemonBoxes.WALLPAPER_COUNT)
 	_paint_wallpaper_picker()
 	return true
@@ -718,9 +808,11 @@ func _box_list_action(action_name: StringName) -> bool:
 	var columns: int = maxi(1, box_list_grid.columns)
 	match action_name:
 		&"cancel", &"menu":
+			TAudio.play_ui(cancel_sound)
 			box_list.visible = false
 			return true
 		&"interact":
+			TAudio.play_ui(choose_sound)
 			box_list.visible = false
 			change_box(list_index)
 			return true
@@ -732,6 +824,9 @@ func _box_list_action(action_name: StringName) -> bool:
 			list_index -= columns
 		&"move_down":
 			list_index += columns
+		_:
+			return true
+	TAudio.play_ui(move_sound)
 	list_index = posmod(list_index, TPokemonBoxes.BOX_COUNT)
 	_paint_list()
 	return true
@@ -761,3 +856,186 @@ func _show_message(text: String) -> void:
 func _hide_message() -> void:
 	if message_box != null:
 		message_box.visible = false
+
+
+func _connect_touch(button: BaseButton, action_name: StringName) -> void:
+	if button != null:
+		button.pressed.connect(_action.bind(action_name))
+
+
+## The box's name touched: its options, as A on it.
+func _on_header_touched() -> void:
+	if not _at_rest():
+		return
+	area = Area.HEADER
+	refresh()
+	TAudio.play_ui(choose_sound)
+	press()
+
+
+## Nothing open over the box (no message, menu, list or picker) and nothing running.
+func _at_rest() -> bool:
+	return _message_done and not busy and not _picking_wallpaper and (menu == null or not menu.is_open()) and (box_list == null or not box_list.visible)
+
+
+func _input(event: InputEvent) -> void:
+	if is_closing or not is_top():
+		return
+	var button: InputEventMouseButton = event as InputEventMouseButton
+	if button != null and button.button_index == MOUSE_BUTTON_LEFT:
+		if _on_a_button(button.position):
+			_touch_down = false
+			return
+		if button.pressed:
+			_touch_down = true
+			touch_press(button.position)
+		elif _touch_down:
+			_touch_down = false
+			touch_release(button.position)
+		get_viewport().set_input_as_handled()
+		return
+	var motion: InputEventMouseMotion = event as InputEventMouseMotion
+	if motion != null and _touch_down and _grab != Grab.NONE:
+		touch_drag(motion.position)
+
+
+## Whether `point` is on a button of the screen (or of the open menu): those take the touch themselves.
+## While a list, the picker or a message is open only the back button does; a tap elsewhere is the
+## overlay's.
+func _on_a_button(point: Vector2) -> bool:
+	if menu != null and menu.is_open():
+		return _rect_of(menu).has_point(point)
+	var buttons: Array[BaseButton] = [back_button]
+	if _at_rest():
+		buttons.append_array([mode_button, list_button, previous_button, next_button, header_button])
+	for button: BaseButton in buttons:
+		if button != null and button.is_visible_in_tree() and _rect_of(button).has_point(point):
+			return true
+	return false
+
+
+func _rect_of(control: Control) -> Rect2:
+	return control.get_global_rect()
+
+
+## The slot under `point`: {area, index}, or an empty Dictionary.
+func slot_at(point: Vector2) -> Dictionary:
+	for slot: int in box_slots.size():
+		if box_slots[slot].is_visible_in_tree() and _rect_of(box_slots[slot]).has_point(point):
+			return {"area": Area.BOX, "index": slot}
+	for slot: int in party_slots.size():
+		if party_slots[slot].is_visible_in_tree() and _rect_of(party_slots[slot]).has_point(point):
+			return {"area": Area.PARTY, "index": slot}
+	return {}
+
+
+func _child_at(grid: Container, point: Vector2) -> int:
+	if grid == null:
+		return -1
+	for child: Node in grid.get_children():
+		var control: Control = child as Control
+		if control != null and control.is_visible_in_tree() and _rect_of(control).has_point(point):
+			return control.get_index()
+	return -1
+
+
+## A finger (or the mouse) goes down on the screen: in the blue mode on a Pokémon it lifts it, in the
+## green mode on the box it marks the rectangle's first corner.
+func touch_press(point: Vector2) -> void:
+	_grab = Grab.NONE
+	if not _at_rest() or not held.is_empty() or anchor >= 0:
+		return
+	var target: Dictionary = slot_at(point)
+	if target.is_empty():
+		return
+	var to_area: Area = target["area"] as Area
+	var to_index: int = int(target["index"])
+	if mode == Mode.MULTI and to_area == Area.BOX:
+		_put_cursor(to_area, to_index)
+		anchor = index
+		_grab = Grab.ANCHORED
+		refresh()
+		TAudio.play_ui(choose_sound)
+	elif mode != Mode.SELECT:
+		_put_cursor(to_area, to_index)
+		if current() == null:
+			refresh()
+			return
+		pick_up()
+		if not held.is_empty():
+			_grab = Grab.PICKED
+			_grab_area = area
+			_grab_index = index
+			TAudio.play_ui(choose_sound)
+
+
+## The finger moves while it holds something: the cursor (and what it carries, or the rectangle)
+## follows it.
+func touch_drag(point: Vector2) -> void:
+	var target: Dictionary = slot_at(point)
+	if target.is_empty():
+		return
+	var to_area: Area = target["area"] as Area
+	if _grab == Grab.ANCHORED and to_area != Area.BOX:
+		return
+	if to_area == area and int(target["index"]) == index:
+		return
+	_put_cursor(to_area, int(target["index"]))
+	refresh()
+	TAudio.play_ui(move_sound)
+
+
+## The finger lifts: it ends a drag, or it is a tap (what A, or B outside a list, does there).
+func touch_release(point: Vector2) -> void:
+	var grab: Grab = _grab
+	_grab = Grab.NONE
+	if not _message_done:
+		_message_done = true
+		return
+	if menu != null and menu.is_open():
+		menu.cancelled.emit()
+		return
+	if _picking_wallpaper:
+		var entry: int = _child_at(wallpaper_picker_grid, point)
+		if entry == wallpaper_index:
+			_wallpaper_action(&"interact")
+		elif entry >= 0:
+			wallpaper_index = entry
+			TAudio.play_ui(move_sound)
+			_paint_wallpaper_picker()
+		elif not _rect_of(wallpaper_picker_grid).has_point(point):
+			_wallpaper_action(&"cancel")
+		return
+	if busy:
+		return
+	if box_list != null and box_list.visible:
+		var entry: int = _child_at(box_list_grid, point)
+		if entry >= 0:
+			list_index = entry
+			_box_list_action(&"interact")
+		elif not _rect_of(box_list_grid).has_point(point):
+			_box_list_action(&"cancel")
+		return
+	var target: Dictionary = slot_at(point)
+	if grab == Grab.PICKED:
+		if not target.is_empty() and (target["area"] != _grab_area or int(target["index"]) != _grab_index):
+			_put_cursor(target["area"] as Area, int(target["index"]))
+			TAudio.play_ui(choose_sound)
+			put_down()
+		return
+	if grab == Grab.ANCHORED:
+		if index != anchor:
+			TAudio.play_ui(choose_sound)
+			pick_up_selection()
+		return
+	if target.is_empty():
+		return
+	_put_cursor(target["area"] as Area, int(target["index"]))
+	refresh()
+	TAudio.play_ui(choose_sound)
+	press()
+
+
+func _put_cursor(to_area: Area, to_index: int) -> void:
+	area = to_area
+	index = to_index

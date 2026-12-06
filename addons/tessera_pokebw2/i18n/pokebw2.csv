@@ -738,7 +738,8 @@ BOX_PARTY_FULL,Your party is full!,¡Tu equipo está completo!
 BOX_GROUP_ONLY_IN_BOX,A group can only be placed in a box.,Un grupo solo se puede dejar en una caja.
 BOX_NO_ROOM,There's no room for them there.,No hay sitio para ellos ahí.
 BOX_RELEASE_ASK,Release {pokemon}?,¿Liberar a {pokemon}?
-BOX_RELEASED,"{pokemon} was released outside. Bye-bye, {pokemon}!","{pokemon} ha vuelto a su hábitat. ¡Adiós, {pokemon}!"
+BOX_RELEASED,{pokemon} was released.,Has liberado a {pokemon}.
+BOX_BYE_BYE,"Bye-bye, {pokemon}!","¡Adiós, {pokemon}!"
 BOX_RENAME_PROMPT,Box name?,¿Nombre de la caja?
 CENTER_PC_BOOT,{PLAYER} booted up the PC.,{PLAYER} encendió el PC.
 CENTER_PC_OPENED,Accessed someone's PC. Pokémon Storage System was opened.,Has accedido al PC de alguien. Se ha abierto el Sistema de Almacenamiento de Pokémon.

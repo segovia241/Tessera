@@ -17,6 +17,9 @@
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/pokemon.png" id="r8"]
 [ext_resource type="Resource" path="res://addons/tessera_kuronia/art/pokemon/kuronia_sprite_provider.tres" id="rp"]
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/box/wallpaper_00.png" id="wp"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/select1.ogg" id="se_select1"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/decide1.ogg" id="se_decide1"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/cancel1.ogg" id="se_cancel1"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokemon/icons/abra.png" id="i_abra"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokemon/icons/bulbasaur.png" id="i_bulbasaur"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokemon/icons/charizard.png" id="i_charizard"]
@@ -133,6 +136,8 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
+[sub_resource type="StyleBoxEmpty" id="touch"]
+
 [sub_resource type="AtlasTexture" id="w1"]
 atlas = ExtResource("wp")
 region = Rect2(6, 39, 156, 114)
@@ -141,7 +146,7 @@ region = Rect2(6, 39, 156, 114)
 atlas = ExtResource("wp")
 region = Rect2(28, 11, 112, 19)
 
-[node name="KuroniaBoxScreen" type="Control" node_paths=PackedStringArray("party_slots", "box_slots", "box_name_label", "wallpaper", "wallpaper_header", "box_header", "mode_label", "info_group", "info_sprite", "info_name", "info_level", "info_types", "info_item", "info_ability", "info_nature", "held_layer", "menu", "box_list", "box_list_grid", "wallpaper_picker", "wallpaper_picker_grid", "hidden_while_picking", "message_box", "message_label")]
+[node name="KuroniaBoxScreen" type="Control" node_paths=PackedStringArray("party_slots", "box_slots", "box_name_label", "wallpaper", "wallpaper_header", "box_header", "mode_label", "info_group", "info_sprite", "info_name", "info_level", "info_types", "info_item", "info_ability", "info_nature", "held_layer", "menu", "box_list", "box_list_grid", "wallpaper_picker", "wallpaper_picker_grid", "hidden_while_picking", "back_button", "mode_button", "list_button", "previous_button", "next_button", "header_button", "message_box", "message_label")]
 custom_minimum_size = Vector2(640, 360)
 layout_mode = 3
 anchors_preset = 0
@@ -181,7 +186,17 @@ box_list_entry = ExtResource("r5")
 wallpaper_picker = NodePath("WallpaperPicker")
 wallpaper_picker_grid = NodePath("WallpaperPicker/Grid")
 wallpaper_entry = ExtResource("r10")
-hidden_while_picking = [NodePath("Box/Header"), NodePath("Box/Wall"), NodePath("Box/Border"), NodePath("Box/Grid"), NodePath("Box/ListButton"), NodePath("Info")]
+hidden_while_picking = [NodePath("Box/Header"), NodePath("Box/Wall"), NodePath("Box/Border"), NodePath("Box/Grid"), NodePath("Info")]
+back_button = NodePath("BottomBar/Back/Touch")
+mode_button = NodePath("Mode/Touch")
+list_button = NodePath("BottomBar/List/Touch")
+previous_button = NodePath("Box/Header/PreviousTouch")
+next_button = NodePath("Box/Header/NextTouch")
+header_button = NodePath("Box/Header/NameTouch")
+move_sound = ExtResource("se_select1")
+choose_sound = ExtResource("se_decide1")
+cancel_sound = ExtResource("se_cancel1")
+close_sound = ExtResource("se_cancel1")
 message_box = NodePath("Message")
 message_label = NodePath("Message/Text")
 
@@ -299,6 +314,21 @@ label_settings = ExtResource("ls_red")
 text = "BOX_MODE_SELECT"
 horizontal_alignment = 2
 vertical_alignment = 1
+
+[node name="Touch" type="Button" parent="Mode"]
+layout_mode = 0
+offset_left = 420.0
+offset_top = 8.0
+offset_right = 628.0
+offset_bottom = 28.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("touch")
+theme_override_styles/hover = SubResource("touch")
+theme_override_styles/pressed = SubResource("touch")
+theme_override_styles/hover_pressed = SubResource("touch")
+theme_override_styles/focus = SubResource("touch")
+theme_override_styles/disabled = SubResource("touch")
+flat = true
 
 [node name="Party" type="Control" parent="."]
 layout_mode = 0
@@ -481,6 +511,51 @@ label_settings = ExtResource("ls_dark")
 text = "CAJA 1"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="PreviousTouch" type="Button" parent="Box/Header"]
+layout_mode = 0
+offset_left = 203.0
+offset_top = 36.0
+offset_right = 227.0
+offset_bottom = 63.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("touch")
+theme_override_styles/hover = SubResource("touch")
+theme_override_styles/pressed = SubResource("touch")
+theme_override_styles/hover_pressed = SubResource("touch")
+theme_override_styles/focus = SubResource("touch")
+theme_override_styles/disabled = SubResource("touch")
+flat = true
+
+[node name="NameTouch" type="Button" parent="Box/Header"]
+layout_mode = 0
+offset_left = 227.0
+offset_top = 36.0
+offset_right = 343.0
+offset_bottom = 63.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("touch")
+theme_override_styles/hover = SubResource("touch")
+theme_override_styles/pressed = SubResource("touch")
+theme_override_styles/hover_pressed = SubResource("touch")
+theme_override_styles/focus = SubResource("touch")
+theme_override_styles/disabled = SubResource("touch")
+flat = true
+
+[node name="NextTouch" type="Button" parent="Box/Header"]
+layout_mode = 0
+offset_left = 343.0
+offset_top = 36.0
+offset_right = 367.0
+offset_bottom = 63.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("touch")
+theme_override_styles/hover = SubResource("touch")
+theme_override_styles/pressed = SubResource("touch")
+theme_override_styles/hover_pressed = SubResource("touch")
+theme_override_styles/focus = SubResource("touch")
+theme_override_styles/disabled = SubResource("touch")
+flat = true
 
 [node name="Wall" type="Panel" parent="Box"]
 layout_mode = 0
@@ -689,57 +764,6 @@ layout_mode = 2
 
 [node name="Icon" parent="Box/Grid/Slot29"]
 texture = ExtResource("i_chinchou")
-
-[node name="ListButton" type="Control" parent="Box"]
-layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 640.0
-offset_bottom = 360.0
-mouse_filter = 2
-
-[node name="Pill" type="Panel" parent="Box/ListButton"]
-layout_mode = 0
-offset_left = 220.0
-offset_top = 284.0
-offset_right = 350.0
-offset_bottom = 304.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("s2")
-[node name="Button" type="Panel" parent="Box/ListButton"]
-layout_mode = 0
-offset_left = 228.0
-offset_top = 287.0
-offset_right = 242.0
-offset_bottom = 301.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("s1")
-[node name="Letter" type="Label" parent="Box/ListButton/Button"]
-auto_translate_mode = 2
-layout_mode = 0
-offset_left = 0.0
-offset_top = -1.0
-offset_right = 28.0
-offset_bottom = 31.0
-scale = Vector2(0.5, 0.5)
-mouse_filter = 2
-label_settings = ExtResource("ls_dark")
-text = "X"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Text" type="Label" parent="Box/ListButton"]
-layout_mode = 0
-offset_left = 248.0
-offset_top = 286.0
-offset_right = 448.0
-offset_bottom = 318.0
-scale = Vector2(0.5, 0.5)
-mouse_filter = 2
-label_settings = ExtResource("ls_dark")
-text = "KURONIA_BOX_LIST"
-vertical_alignment = 1
-uppercase = true
 
 [node name="Info" type="Control" parent="."]
 layout_mode = 0
@@ -1522,9 +1546,9 @@ mouse_filter = 2
 color = Color(0.043, 0.063, 0.078, 1)
 [node name="Confirm" type="Control" parent="BottomBar"]
 layout_mode = 0
-offset_left = 290.0
+offset_left = 236.0
 offset_top = 5.0
-offset_right = 370.0
+offset_right = 316.0
 offset_bottom = 19.0
 mouse_filter = 2
 
@@ -1563,15 +1587,15 @@ text = "KURONIA_BAG_HINT_CONFIRM"
 vertical_alignment = 1
 uppercase = true
 
-[node name="Mode" type="Control" parent="BottomBar"]
+[node name="List" type="Control" parent="BottomBar"]
 layout_mode = 0
-offset_left = 390.0
+offset_left = 326.0
 offset_top = 5.0
-offset_right = 470.0
+offset_right = 436.0
 offset_bottom = 19.0
 mouse_filter = 2
 
-[node name="Button" type="Panel" parent="BottomBar/Mode"]
+[node name="Button" type="Panel" parent="BottomBar/List"]
 layout_mode = 0
 offset_left = 0.0
 offset_top = 0.0
@@ -1579,7 +1603,7 @@ offset_right = 14.0
 offset_bottom = 14.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("s1")
-[node name="Letter" type="Label" parent="BottomBar/Mode/Button"]
+[node name="Letter" type="Label" parent="BottomBar/List/Button"]
 auto_translate_mode = 2
 layout_mode = 0
 offset_left = 0.0
@@ -1589,22 +1613,37 @@ offset_bottom = 31.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 label_settings = ExtResource("ls_dark")
-text = "Y"
+text = "X"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Text" type="Label" parent="BottomBar/Mode"]
+[node name="Text" type="Label" parent="BottomBar/List"]
 layout_mode = 0
 offset_left = 18.0
 offset_top = -1.0
-offset_right = 218.0
+offset_right = 278.0
 offset_bottom = 31.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 label_settings = ExtResource("ls_light")
-text = "KURONIA_BOX_HINT_MODE"
+text = "KURONIA_BOX_LIST"
 vertical_alignment = 1
 uppercase = true
+
+[node name="Touch" type="Button" parent="BottomBar/List"]
+layout_mode = 0
+offset_left = -8.0
+offset_top = -5.0
+offset_right = 110.0
+offset_bottom = 19.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("touch")
+theme_override_styles/hover = SubResource("touch")
+theme_override_styles/pressed = SubResource("touch")
+theme_override_styles/hover_pressed = SubResource("touch")
+theme_override_styles/focus = SubResource("touch")
+theme_override_styles/disabled = SubResource("touch")
+flat = true
 
 [node name="Back" type="Control" parent="BottomBar"]
 layout_mode = 0
@@ -1648,6 +1687,21 @@ label_settings = ExtResource("ls_light")
 text = "KURONIA_CHALLENGE_HINT_BACK"
 vertical_alignment = 1
 uppercase = true
+
+[node name="Touch" type="Button" parent="BottomBar/Back"]
+layout_mode = 0
+offset_left = -8.0
+offset_top = -5.0
+offset_right = 80.0
+offset_bottom = 19.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("touch")
+theme_override_styles/hover = SubResource("touch")
+theme_override_styles/pressed = SubResource("touch")
+theme_override_styles/hover_pressed = SubResource("touch")
+theme_override_styles/focus = SubResource("touch")
+theme_override_styles/disabled = SubResource("touch")
+flat = true
 
 [node name="Page" type="Control" parent="BottomBar"]
 layout_mode = 0

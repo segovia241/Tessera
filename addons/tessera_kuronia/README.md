@@ -40,7 +40,7 @@ alone by deleting it.
 | `title_menu` | `screens/title_night/kuronia_night_title_menu.tscn` | Its menu with the save's previews (below). |
 | `start_menu` | `screens/start_menu/kuronia_start_menu.tscn` | The pause menu (below). |
 | `challenge` | `screens/challenge/kuronia_challenge_screen.tscn` | The New Game rules (Nuzlocke, randomizer, level cap), script `TBw2ChallengeScreen`, row `kuronia_challenge_row.tscn` (one value label per kind: on, off, other), tab `kuronia_challenge_tab.tscn` (a look for the current tab and one for the rest). The template's `tessera/game/start` is `challenge`; Start goes on to `bw2_intro`. Approved and wired. |
-| `capture_zones` | `screens/zones/kuronia_zones_screen.tscn` | The capture zones and their state (not visited, pending, caught with the Pokémon, failed), script `TBw2ZonesScreen`, row `kuronia_zone_row.tscn` (`TBw2ZoneRow`, one group of nodes per state). Opened from the pause menu, not a row: L and the bottom left button `ShortcutButtons/ZonesButton` (icon `art/start_menu/capture_zones_button.png`), only while the Nuzlocke is on. |
+| `capture_zones` | `screens/zones/kuronia_zones_screen.tscn` | The capture zones and their state (not visited, pending, caught with the Pokémon, failed), script `TBw2ZonesScreen`, row `kuronia_zone_row.tscn` (`TBw2ZoneRow`, one group of nodes per state). Opened from the pause menu, not a row: L and the bottom left button `ShortcutButtons/ZonesButton` (icon `art/start_menu/capture_zones_button.png`), only while the Nuzlocke is on. By touch: a finger dragged on the rows (or the wheel) scrolls them, Volver is a button; sounds of the Options screen (`select1` scrolling, `cancel1` closing). |
 | `pokedex` | `screens/pokedex/kuronia_pokedex_screen.tscn` | The National Pokédex (script `TBw2PokedexScreen`, row `kuronia_dex_row.tscn`, the owner's Sword / Shield icons): filters All, Seen, Caught, the entry of the selected species; X plays the cry, A asks for the details (`details_requested`, nothing yet). Opened from the pause menu's POKÉDEX row. Approved and wired; see docs/dev/pokebw2/POKEDEX.md. |
 | `bag` | `screens/bag/kuronia_bag_screen.tscn` | The bag in Sword / Shield's layout with Kuronia's look (below), the runtime's `TBagScreen`. Opened from the pause menu's MOCHILA row and by the party's Give. Approved and wired. |
 | `box` | `screens/box/kuronia_box_screen.tscn` | The PC boxes in Sword / Shield's layout with Kuronia's look and Emerald's font (below), the module's `TBoxScreen`. Opened by the PC. Approved and wired. |
@@ -344,8 +344,7 @@ party's Give and a choose prompt show beside the title too.
   drawn at x4 so it covers the side, with a pale blue veil at 4 % over it (`Veil`). The owner chose it
   on 2026-12-06, after the body at x2 inside the box's frame: an exception to 1:1 (the body at 1:1 is
   far smaller than the screen). The 6x5 slots (`kuronia_box_slot.tscn`: a see-through rounded square
-  and the icon) sit in a see-through white frame, with an X LISTA DE CAJAS pill under them (the only
-  place that names X: the bottom bar does not repeat it);
+  and the icon) sit in a see-through white frame;
 - the cursor is Sword / Shield's V (`art/box/cursor.png`, drawn with PixelMath in white so the mode's
   colour tints it: red select, blue move, green group move), above the slot or the card;
 - top right the mode in a white pill (Y MODO and the mode's name); under it the Pokémon's panel
@@ -361,7 +360,19 @@ party's Give and a choose prompt show beside the title too.
   blue frame on the current one). The wallpaper under the cursor fills the side behind at once; the
   box, its name and the Pokémon's panel hide meanwhile (`hidden_while_picking`). A keeps it, B puts
   the old one back;
-- the bottom bar: A Confirmar, Y Modo, L/R Caja, B Volver (no Search: Tessera has none).
+- the bottom bar: A Confirmar, X Lista de cajas, L/R Caja, B Volver (no Search: Tessera has none). Y is
+  named only once, in the mode's pill (the owner, 2026-12-06: it showed twice, and X's pill under the
+  box went down to the bar);
+- by touch (the pad hides here): invisible `Button`s (`touch` style, empty) over the mode pill
+  (`Mode/Touch`), the box's arrows and name (`Box/Header/PreviousTouch`, `NextTouch`, `NameTouch`), X
+  and B in the bottom bar (`BottomBar/List/Touch`, `BottomBar/Back/Touch`); slots, cards, the box
+  list, the wallpaper picker and the menus are tapped as docs/user/pokebw2/POKEMON_STORAGE.md says;
+- sounds: the Options screen's (`select1` moving, `decide1` choosing, `cancel1` putting back and
+  closing);
+- releasing is Emerald's: the icon shrinks to 1/16 in 120 frames, then two messages (no cry).
+
+The scenes are made by TesseraTestKit `kuronia/make_box_scenes.py` (`KURONIA_BOX_OUT` names the folder
+it writes to; by default the main repository's).
 
 Not yet: Sword / Shield's stats and moves in the panel, and a hand that lifts the carried Pokémon (they
 are drawn over the cursor's slot).
@@ -415,8 +426,13 @@ General features added to Tessera while making Kuronia (they stay after removing
   cut by `TBattleSpriteProvider.icon_frame_count` (not as squares); `TBoxScreen.sprites`,
   `wallpaper_region`, `wallpaper_header`, `wallpaper_header_region`, `wallpaper_picker`, `wallpaper_picker_grid`, `wallpaper_entry`,
   `hidden_while_picking`, `mode_label_settings`, `info_group`, `level_format`, `item_format`, `ability_format`, `nature_format`, `box_list_entry`;
-  `TBoxListEntry`, `TBoxWallpaperEntry`. Docs: `docs/user/pokebw2/POKEMON_STORAGE.md`; test:
-  `tests/pokebw2/box/test_box_screen.gd`.
+  `TBoxListEntry`, `TBoxWallpaperEntry`. Then (fix-box) the touch paths (`back_button`, `mode_button`,
+  `list_button`, `previous_button`, `next_button`, `header_button`, `touch_press`, `touch_drag`,
+  `touch_release`), the sounds (`move_sound`, `choose_sound`, `cancel_sound`) and Emerald's release
+  (`shrink_away`, `release_frames`, `release_end_scale`, `release_cry`, text `BOX_BYE_BYE`);
+  `TBw2ZonesScreen.drag`, `drag_step`. Docs: `docs/user/pokebw2/POKEMON_STORAGE.md`,
+  `docs/dev/pokebw2/CHALLENGE.md`; tests: `tests/pokebw2/box/test_box_screen.gd`,
+  `tests/pokebw2/test_challenge.gd`.
 - Pokédex record, level cap, Nuzlocke and randomizer (2026-12-06, for Kuronia's trailer):
   `TBw2Pokedex` (save section `pokebw2.pokedex`, which `TBw2PokedexSavePreview` now shows),
   `TBw2LevelCap` (`setlevelcap`, `clearlevelcap`, `getlevelcap`; Exp. Candies XS..XL), `TBw2Nuzlocke`,
