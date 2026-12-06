@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/box/t_box_wallpaper_entry.gd" id="r0"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/box/wallpaper_00.png" id="r1"]
+
+[sub_resource type="StyleBoxFlat" id="s1"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.784, 0.82, 0.859, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="s2"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.133, 0.655, 0.992, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="AtlasTexture" id="a1"]
+atlas = ExtResource("r1")
+region = Rect2(56, 80, 56, 32)
+
+[node name="KuroniaBoxWallpaperEntry" type="Control" node_paths=PackedStringArray("picture", "current_frame")]
+custom_minimum_size = Vector2(64, 40)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 64.0
+offset_bottom = 40.0
+mouse_filter = 2
+script = ExtResource("r0")
+picture = NodePath("Picture")
+current_frame = NodePath("Selected")
+
+[node name="Card" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 64.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s1")
+[node name="Picture" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 60.0
+offset_bottom = 36.0
+mouse_filter = 2
+texture = SubResource("a1")
+
+[node name="Selected" type="Panel" parent="."]
+layout_mode = 0
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 65.0
+offset_bottom = 41.0
+mouse_filter = 2
+visible = false
+theme_override_styles/panel = SubResource("s2")

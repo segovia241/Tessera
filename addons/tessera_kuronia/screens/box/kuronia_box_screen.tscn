@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/box/kuronia_box_slot.tscn" id="r3"]
 [ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/box/kuronia_box_party_slot.tscn" id="r4"]
 [ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/box/kuronia_box_list_entry.tscn" id="r5"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/box/kuronia_box_wallpaper_entry.tscn" id="r10"]
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/party/t_party_menu.gd" id="r6"]
 [ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/party/kuronia_party_menu_button.tscn" id="r7"]
 [ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/fonts/emerald_text_dark.tres" id="ls_dark"]
@@ -140,7 +141,7 @@ region = Rect2(6, 39, 156, 114)
 atlas = ExtResource("wp")
 region = Rect2(28, 11, 112, 19)
 
-[node name="KuroniaBoxScreen" type="Control" node_paths=PackedStringArray("party_slots", "box_slots", "box_name_label", "wallpaper", "wallpaper_header", "box_header", "mode_label", "info_group", "info_sprite", "info_name", "info_level", "info_types", "info_item", "info_ability", "info_nature", "held_layer", "menu", "box_list", "box_list_grid", "message_box", "message_label")]
+[node name="KuroniaBoxScreen" type="Control" node_paths=PackedStringArray("party_slots", "box_slots", "box_name_label", "wallpaper", "wallpaper_header", "box_header", "mode_label", "info_group", "info_sprite", "info_name", "info_level", "info_types", "info_item", "info_ability", "info_nature", "held_layer", "menu", "box_list", "box_list_grid", "wallpaper_picker", "wallpaper_picker_grid", "hidden_while_picking", "message_box", "message_label")]
 custom_minimum_size = Vector2(640, 360)
 layout_mode = 3
 anchors_preset = 0
@@ -177,6 +178,10 @@ menu = NodePath("Menu")
 box_list = NodePath("BoxList")
 box_list_grid = NodePath("BoxList/Grid")
 box_list_entry = ExtResource("r5")
+wallpaper_picker = NodePath("WallpaperPicker")
+wallpaper_picker_grid = NodePath("WallpaperPicker/Grid")
+wallpaper_entry = ExtResource("r10")
+hidden_while_picking = [NodePath("Box/Header"), NodePath("Box/Wall"), NodePath("Box/Border"), NodePath("Box/Grid"), NodePath("Box/ListButton"), NodePath("Info")]
 message_box = NodePath("Message")
 message_label = NodePath("Message/Text")
 
@@ -1373,6 +1378,131 @@ offset_right = 0.0
 
 [node name="Count" parent="BoxList/Grid/Entry23"]
 text = "0/30"
+
+[node name="WallpaperPicker" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+visible = false
+z_index = 30
+[node name="Card" type="Panel" parent="WallpaperPicker"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 34.0
+offset_right = 302.0
+offset_bottom = 330.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s3")
+[node name="Tab" type="Polygon2D" parent="WallpaperPicker"]
+color = Color(0.043, 0.063, 0.078, 1)
+polygon = PackedVector2Array(24, 42, 170, 42, 164, 58, 18, 58)
+
+[node name="TabLine" type="Polygon2D" parent="WallpaperPicker"]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(18, 58, 164, 58, 163, 60, 17, 60)
+
+[node name="Caption" type="Label" parent="WallpaperPicker"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 43.0
+offset_right = 302.0
+offset_bottom = 75.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+label_settings = ExtResource("ls_light")
+text = "KURONIA_BOX_WALLPAPERS"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Grid" type="GridContainer" parent="WallpaperPicker"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 66.0
+offset_right = 292.0
+offset_bottom = 326.0
+mouse_filter = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 4
+columns = 4
+
+[node name="Entry0" parent="WallpaperPicker/Grid" instance=ExtResource("r10")]
+layout_mode = 2
+
+[node name="Selected" parent="WallpaperPicker/Grid/Entry0"]
+visible = true
+
+[node name="Entry1" parent="WallpaperPicker/Grid" instance=ExtResource("r10")]
+layout_mode = 2
+
+[node name="Entry2" parent="WallpaperPicker/Grid" instance=ExtResource("r10")]
+layout_mode = 2
+
+[node name="Entry3" parent="WallpaperPicker/Grid" instance=ExtResource("r10")]
+layout_mode = 2
+
+[node name="Entry4" parent="WallpaperPicker/Grid" instance=ExtResource("r10")]
+layout_mode = 2
+
+[node name="Entry5" parent="WallpaperPicker/Grid" instance=ExtResource("r10")]
+layout_mode = 2
+
+[node name="Entry6" parent="WallpaperPicker/Grid" instance=ExtResource("r10")]
+layout_mode = 2
+
+[node name="Entry7" parent="WallpaperPicker/Grid" instance=ExtResource("r10")]
+layout_mode = 2
+
+[node name="Entry8" parent="WallpaperPicker/Grid" instance=ExtResource("r10")]
+layout_mode = 2
+
+[node name="Entry9" parent="WallpaperPicker/Grid" instance=ExtResource("r10")]
+layout_mode = 2
+
+[node name="Entry10" parent="WallpaperPicker/Grid" instance=ExtResource("r10")]
+layout_mode = 2
+
+[node name="Entry11" parent="WallpaperPicker/Grid" instance=ExtResource("r10")]
+layout_mode = 2
+
+[node name="Entry12" parent="WallpaperPicker/Grid" instance=ExtResource("r10")]
+layout_mode = 2
+
+[node name="Entry13" parent="WallpaperPicker/Grid" instance=ExtResource("r10")]
+layout_mode = 2
+
+[node name="Entry14" parent="WallpaperPicker/Grid" instance=ExtResource("r10")]
+layout_mode = 2
+
+[node name="Entry15" parent="WallpaperPicker/Grid" instance=ExtResource("r10")]
+layout_mode = 2
+
+[node name="Entry16" parent="WallpaperPicker/Grid" instance=ExtResource("r10")]
+layout_mode = 2
+
+[node name="Entry17" parent="WallpaperPicker/Grid" instance=ExtResource("r10")]
+layout_mode = 2
+
+[node name="Entry18" parent="WallpaperPicker/Grid" instance=ExtResource("r10")]
+layout_mode = 2
+
+[node name="Entry19" parent="WallpaperPicker/Grid" instance=ExtResource("r10")]
+layout_mode = 2
+
+[node name="Entry20" parent="WallpaperPicker/Grid" instance=ExtResource("r10")]
+layout_mode = 2
+
+[node name="Entry21" parent="WallpaperPicker/Grid" instance=ExtResource("r10")]
+layout_mode = 2
+
+[node name="Entry22" parent="WallpaperPicker/Grid" instance=ExtResource("r10")]
+layout_mode = 2
+
+[node name="Entry23" parent="WallpaperPicker/Grid" instance=ExtResource("r10")]
+layout_mode = 2
 
 [node name="BottomLine" type="ColorRect" parent="."]
 layout_mode = 0

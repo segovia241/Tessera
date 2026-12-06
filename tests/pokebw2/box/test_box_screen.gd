@@ -211,9 +211,31 @@ func _test_kuronia() -> void:
 	kuronia.index = 1
 	kuronia.refresh()
 	check(not kuronia.info_group.visible, "kuronia: the info panel hides on an empty slot")
+	await _test_kuronia_wallpapers(kuronia, kuronia_boxes)
 	kuronia.show_box_list()
 	await _frames(1)
 	var first: TBoxListEntry = kuronia.box_list_grid.get_child(0) as TBoxListEntry
 	check(kuronia.box_list_grid.get_child_count() == TPokemonBoxes.BOX_COUNT and first != null and first.count_label.text == "1/30" and first.current_frame.visible, "kuronia: the box list is made of entries, the current box framed")
 	TGameScreens.close_all()
 	await _frames(2)
+
+
+## Kuronia's wallpaper picker: every wallpaper, the one under the cursor shown on the box, A keeps it,
+## B puts the old one back, the hidden parts come back.
+func _test_kuronia_wallpapers(kuronia: TBoxScreen, kuronia_boxes: TPokemonBoxes) -> void:
+	kuronia.pick_wallpaper()
+	await _frames(1)
+	check(kuronia.wallpaper_picker.visible and kuronia.wallpaper_picker_grid.get_child_count() == TPokemonBoxes.WALLPAPER_COUNT and not kuronia.info_group.visible, "wallpapers: the picker shows every wallpaper, the panel hidden")
+	kuronia._action(&"move_right")
+	var shown: AtlasTexture = kuronia.wallpaper.texture as AtlasTexture
+	check(shown.atlas.resource_path.ends_with("wallpaper_01.png") and kuronia_boxes.wallpaper(0) == 0, "wallpapers: the cursor's wallpaper is shown, not kept yet")
+	kuronia._action(&"interact")
+	await _frames(2)
+	check(kuronia_boxes.wallpaper(0) == 1 and not kuronia.wallpaper_picker.visible and kuronia.info_group.visible, "wallpapers: A keeps it and closes the picker")
+	kuronia.pick_wallpaper()
+	await _frames(1)
+	kuronia._action(&"move_down")
+	kuronia._action(&"cancel")
+	await _frames(2)
+	shown = kuronia.wallpaper.texture as AtlasTexture
+	check(kuronia_boxes.wallpaper(0) == 1 and shown.atlas.resource_path.ends_with("wallpaper_01.png"), "wallpapers: B puts the old one back")

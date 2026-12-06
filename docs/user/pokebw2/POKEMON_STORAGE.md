@@ -48,5 +48,9 @@ a one-frame icon of any size works), show the name and level on a party card (`n
 `level_label`, `level_format`), show only part of the wallpaper picture (`wallpaper_region`) and its name banner elsewhere
 (`wallpaper_header`, `wallpaper_header_region`), hide the whole Pokémon panel on an empty slot (`info_group`), write
 the panel's lines with other text keys (`level_format`, `item_format`, `ability_format`,
-`nature_format`) and make the box list from an entry scene (`box_list_entry`, a `TBoxListEntry`
-with name, count, fill bar and current frame). Kuronia's `kuronia_box_screen.tscn` uses all of them.
+`nature_format`) make the box list from an entry scene (`box_list_entry`, a `TBoxListEntry`
+with name, count, fill bar and current frame), and let the box's Wallpaper option open a picker of
+every wallpaper (`wallpaper_picker`, `wallpaper_picker_grid`, `wallpaper_entry`: a
+`TBoxWallpaperEntry` showing a part of each picture; the wallpaper under the cursor shows on the box
+at once, A keeps it, B puts the old one back, `hidden_while_picking` hides parts meanwhile; without a
+picker the option goes to the next wallpaper). Kuronia's `kuronia_box_screen.tscn` uses all of them.

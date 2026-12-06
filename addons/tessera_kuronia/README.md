@@ -355,6 +355,12 @@ party's Give and a choose prompt show beside the title too.
   (X) is a white window of 24 entries (`kuronia_box_list_entry.tscn`, `TBoxListEntry`: name, a bar
   that fills, the count, a blue frame on the current box); the messages show in a white pop-up with
   a blue border over the box;
+- the box's Fondo option (A on the box's name) opens the wallpaper picker (`WallpaperPicker`): a
+  white window on the left with FONDOS and the 24 wallpapers, 4 by 6
+  (`kuronia_box_wallpaper_entry.tscn`, `TBoxWallpaperEntry`: a 56x32 part of each picture at 1:1, a
+  blue frame on the current one). The wallpaper under the cursor fills the side behind at once; the
+  box, its name and the Pokémon's panel hide meanwhile (`hidden_while_picking`). A keeps it, B puts
+  the old one back;
 - the bottom bar: A Confirmar, Y Modo, L/R Caja, B Volver (no Search: Tessera has none).
 
 Not yet: Sword / Shield's stats and moves in the panel, and a hand that lifts the carried Pokémon (they
@@ -407,8 +413,9 @@ General features added to Tessera while making Kuronia (they stay after removing
   `tests/pokebw2/party/test_party_screens.gd`.
 - PC boxes (2026-12-06): `TBoxSlot.provider`, `name_label`, `level_label`, `level_format` and icons
   cut by `TBattleSpriteProvider.icon_frame_count` (not as squares); `TBoxScreen.sprites`,
-  `wallpaper_region`, `wallpaper_header`, `wallpaper_header_region`, `mode_label_settings`, `info_group`, `level_format`, `item_format`, `ability_format`, `nature_format`, `box_list_entry`;
-  `TBoxListEntry`. Docs: `docs/user/pokebw2/POKEMON_STORAGE.md`; test:
+  `wallpaper_region`, `wallpaper_header`, `wallpaper_header_region`, `wallpaper_picker`, `wallpaper_picker_grid`, `wallpaper_entry`,
+  `hidden_while_picking`, `mode_label_settings`, `info_group`, `level_format`, `item_format`, `ability_format`, `nature_format`, `box_list_entry`;
+  `TBoxListEntry`, `TBoxWallpaperEntry`. Docs: `docs/user/pokebw2/POKEMON_STORAGE.md`; test:
   `tests/pokebw2/box/test_box_screen.gd`.
 - Pokédex record, level cap, Nuzlocke and randomizer (2026-12-06, for Kuronia's trailer):
   `TBw2Pokedex` (save section `pokebw2.pokedex`, which `TBw2PokedexSavePreview` now shows),

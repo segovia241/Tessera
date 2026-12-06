@@ -81,6 +81,17 @@ enum Area { PARTY, BOX, HEADER }
 ## The box list's cursor.
 @export var box_list_cursor: Color = Color(1.0, 0.85, 0.4)
 @export var box_list_text: Color = Color.WHITE
+@export_group("Wallpaper picker")
+## Shown by the box's Wallpaper option: every wallpaper to pick from, the one under the cursor shown
+## on the box as the cursor moves; A keeps it, B puts the old one back. Left empty, the option just
+## goes to the next wallpaper.
+@export var wallpaper_picker: Control
+## One child per wallpaper, made from `wallpaper_entry` (a `TBoxWallpaperEntry`).
+@export var wallpaper_picker_grid: GridContainer
+@export var wallpaper_entry: PackedScene
+## Hidden while the picker is open, so the wallpaper shows behind (the Pokémon's panel, say).
+@export var hidden_while_picking: Array[CanvasItem] = []
+@export_group("")
 ## The screen's own message box (warnings and questions), closed with A or B.
 @export var message_box: Control
 @export var message_label: Label
@@ -98,6 +109,8 @@ var busy: bool = false
 var list_index: int = 0
 var _picked: int = -2
 var _message_done: bool = true
+var wallpaper_index: int = 0
+var _picking_wallpaper: bool = false
 
 
 func _opened() -> void:
@@ -111,6 +124,8 @@ func _opened() -> void:
 		menu.cancelled.connect(func() -> void: _picked = -1)
 	if box_list != null:
 		box_list.visible = false
+	if wallpaper_picker != null:
+		wallpaper_picker.visible = false
 	if message_box != null:
 		message_box.visible = false
 	refresh()
@@ -118,12 +133,7 @@ func _opened() -> void:
 
 ## Paints everything from the data.
 func refresh() -> void:
-	var path: String = WALLPAPER_PATH % boxes.wallpaper(box)
-	var picture: Texture2D = load(path) as Texture2D if ResourceLoader.exists(path) else null
-	if wallpaper != null:
-		wallpaper.texture = _part_of(picture, wallpaper_region)
-	if wallpaper_header != null:
-		wallpaper_header.texture = _part_of(picture, wallpaper_header_region)
+	_show_wallpaper(boxes.wallpaper(box))
 	if box_name_label != null:
 		box_name_label.text = boxes.box_name(box)
 	for slot: int in box_slots.size():
@@ -140,6 +150,19 @@ func refresh() -> void:
 			mode_label.label_settings = mode_label_settings[mode]
 		else:
 			mode_label.self_modulate = mode_colors[mode]
+
+
+func _show_wallpaper(number: int) -> void:
+	var picture: Texture2D = _wallpaper_picture(number)
+	if wallpaper != null:
+		wallpaper.texture = _part_of(picture, wallpaper_region)
+	if wallpaper_header != null:
+		wallpaper_header.texture = _part_of(picture, wallpaper_header_region)
+
+
+func _wallpaper_picture(number: int) -> Texture2D:
+	var path: String = WALLPAPER_PATH % number
+	return load(path) as Texture2D if ResourceLoader.exists(path) else null
 
 
 func _part_of(picture: Texture2D, region: Rect2) -> Texture2D:
@@ -280,6 +303,8 @@ func _action(action_name: StringName) -> bool:
 	if menu != null and menu.is_open():
 		menu.handle_action(action_name)
 		return true
+	if _picking_wallpaper:
+		return _wallpaper_action(action_name)
 	if busy:
 		return true
 	if box_list != null and box_list.visible:
@@ -592,9 +617,68 @@ func _box_options() -> void:
 			var written: Variant = await screen.closed
 			if written is String and not str(written).strip_edges().is_empty():
 				boxes.set_box_name(box, str(written))
+	elif picked == 1 and wallpaper_picker != null and wallpaper_picker_grid != null and wallpaper_entry != null:
+		await pick_wallpaper()
 	elif picked == 1:
 		boxes.set_wallpaper(box, boxes.wallpaper(box) + 1)
 	refresh()
+
+
+## Opens the wallpaper picker on the box's wallpaper and waits until A or B closes it.
+func pick_wallpaper() -> void:
+	for child: Node in wallpaper_picker_grid.get_children():
+		wallpaper_picker_grid.remove_child(child)
+		child.queue_free()
+	for i: int in TPokemonBoxes.WALLPAPER_COUNT:
+		var entry: TBoxWallpaperEntry = wallpaper_entry.instantiate() as TBoxWallpaperEntry
+		if entry == null:
+			return
+		wallpaper_picker_grid.add_child(entry)
+		entry.show_wallpaper(_wallpaper_picture(i))
+	wallpaper_index = boxes.wallpaper(box)
+	for item: CanvasItem in hidden_while_picking:
+		if item != null:
+			item.visible = false
+	wallpaper_picker.visible = true
+	_picking_wallpaper = true
+	_paint_wallpaper_picker()
+	while _picking_wallpaper and is_inside_tree():
+		await get_tree().process_frame
+	wallpaper_picker.visible = false
+	for item: CanvasItem in hidden_while_picking:
+		if item != null:
+			item.visible = true
+
+
+func _paint_wallpaper_picker() -> void:
+	for child: Node in wallpaper_picker_grid.get_children():
+		if child is TBoxWallpaperEntry:
+			(child as TBoxWallpaperEntry).set_current(child.get_index() == wallpaper_index)
+	_show_wallpaper(wallpaper_index)
+
+
+func _wallpaper_action(action_name: StringName) -> bool:
+	var columns: int = maxi(1, wallpaper_picker_grid.columns)
+	match action_name:
+		&"cancel", &"menu":
+			_picking_wallpaper = false
+			_show_wallpaper(boxes.wallpaper(box))
+			return true
+		&"interact":
+			boxes.set_wallpaper(box, wallpaper_index)
+			_picking_wallpaper = false
+			return true
+		&"move_left":
+			wallpaper_index -= 1
+		&"move_right":
+			wallpaper_index += 1
+		&"move_up":
+			wallpaper_index -= columns
+		&"move_down":
+			wallpaper_index += columns
+	wallpaper_index = posmod(wallpaper_index, TPokemonBoxes.WALLPAPER_COUNT)
+	_paint_wallpaper_picker()
+	return true
 
 
 ## X: every box with how many Pokémon it holds; A goes to the one under the cursor.
