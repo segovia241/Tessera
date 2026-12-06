@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokedex/grid.png" id="r1"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokedex/chevrons.png" id="r2"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/bag/emblem.png" id="r3"]
+
+[node name="KuroniaBoxBackground" type="Control"]
+custom_minimum_size = Vector2(640, 360)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Base" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.949, 0.961, 0.973, 1)
+
+[node name="Scroll" type="Parallax2D" parent="."]
+repeat_size = Vector2(64, 64)
+autoscroll = Vector2(-30, 30)
+ignore_camera_scroll = true
+
+[node name="Grid" type="TextureRect" parent="Scroll"]
+texture_repeat = 2
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 704.0
+offset_bottom = 424.0
+mouse_filter = 2
+texture = ExtResource("r1")
+stretch_mode = 1
+
+[node name="Chevrons" type="Parallax2D" parent="."]
+repeat_size = Vector2(64, 0)
+autoscroll = Vector2(-30, 0)
+ignore_camera_scroll = true
+
+[node name="Band" type="TextureRect" parent="Chevrons"]
+texture_repeat = 2
+offset_left = -64.0
+offset_top = 262.0
+offset_right = 704.0
+offset_bottom = 332.0
+mouse_filter = 2
+texture = ExtResource("r2")
+stretch_mode = 1
+
+[node name="Panel" type="Polygon2D" parent="."]
+color = Color(0.851, 0.925, 0.98, 0.94)
+polygon = PackedVector2Array(170, 0, 640, 0, 640, 360, 122, 360)
+
+[node name="Emblem" type="TextureRect" parent="."]
+modulate = Color(1, 1, 1, 0.16)
+layout_mode = 0
+offset_left = 488.0
+offset_top = 192.0
+offset_right = 616.0
+offset_bottom = 320.0
+mouse_filter = 2
+texture = ExtResource("r3")
+
+[node name="EdgeLight" type="Polygon2D" parent="."]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(161, 0, 166, 0, 118, 360, 113, 360)
+
+[node name="Edge" type="Polygon2D" parent="."]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(166, 0, 170, 0, 122, 360, 118, 360)

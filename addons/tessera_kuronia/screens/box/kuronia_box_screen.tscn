@@ -1,0 +1,1557 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/box/t_box_screen.gd" id="r1"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/box/kuronia_box_background.tscn" id="r2"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/box/kuronia_box_slot.tscn" id="r3"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/box/kuronia_box_party_slot.tscn" id="r4"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/box/kuronia_box_list_entry.tscn" id="r5"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/party/t_party_menu.gd" id="r6"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/party/kuronia_party_menu_button.tscn" id="r7"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear_bold.ttf" id="b"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="f"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/pokemon.png" id="r8"]
+[ext_resource type="Texture2D" path="res://assets/bw2/pokemon/animated/eevee/front.png" id="r9"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokemon/icons/abra.png" id="i_abra"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokemon/icons/bulbasaur.png" id="i_bulbasaur"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokemon/icons/charizard.png" id="i_charizard"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokemon/icons/charmander.png" id="i_charmander"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokemon/icons/chinchou.png" id="i_chinchou"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokemon/icons/cubone.png" id="i_cubone"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokemon/icons/ditto.png" id="i_ditto"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokemon/icons/eevee.png" id="i_eevee"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokemon/icons/gastly.png" id="i_gastly"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokemon/icons/gengar.png" id="i_gengar"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokemon/icons/growlithe.png" id="i_growlithe"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokemon/icons/hoothoot.png" id="i_hoothoot"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokemon/icons/horsea.png" id="i_horsea"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokemon/icons/kingdra.png" id="i_kingdra"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokemon/icons/lapras.png" id="i_lapras"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokemon/icons/larvitar.png" id="i_larvitar"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokemon/icons/machamp.png" id="i_machamp"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokemon/icons/machop.png" id="i_machop"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokemon/icons/magikarp.png" id="i_magikarp"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokemon/icons/marill.png" id="i_marill"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokemon/icons/meowth.png" id="i_meowth"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokemon/icons/natu.png" id="i_natu"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokemon/icons/oddish.png" id="i_oddish"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokemon/icons/onix.png" id="i_onix"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokemon/icons/pichu.png" id="i_pichu"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokemon/icons/pikachu.png" id="i_pikachu"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokemon/icons/squirtle.png" id="i_squirtle"]
+
+[sub_resource type="AtlasTexture" id="a1"]
+atlas = ExtResource("r9")
+region = Rect2(0, 0, 49, 47)
+
+[sub_resource type="StyleBoxFlat" id="s1"]
+bg_color = Color(0.949, 0.961, 0.973, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="s2"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.784, 0.82, 0.859, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="s3"]
+bg_color = Color(1, 1, 1, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.784, 0.82, 0.859, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="s4"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.133, 0.655, 0.992, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="s5"]
+bg_color = Color(0.906, 0.945, 0.98, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="KuroniaBoxScreen" type="Control" node_paths=PackedStringArray("party_slots", "box_slots", "box_name_label", "box_header", "mode_label", "info_sprite", "info_name", "info_level", "info_types", "info_item", "info_ability", "info_nature", "held_layer", "menu", "box_list", "box_list_grid", "message_box", "message_label")]
+custom_minimum_size = Vector2(640, 360)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+script = ExtResource("r1")
+mode_colors = Array[Color]([Color(0.92, 0.2, 0.24, 1), Color(0.133, 0.655, 0.992, 1), Color(0.2, 0.75, 0.35, 1)])
+party_slots = [NodePath("Party/Slot0"), NodePath("Party/Slot1"), NodePath("Party/Slot2"), NodePath("Party/Slot3"), NodePath("Party/Slot4"), NodePath("Party/Slot5")]
+box_slots = [NodePath("Box/Grid/Slot0"), NodePath("Box/Grid/Slot1"), NodePath("Box/Grid/Slot2"), NodePath("Box/Grid/Slot3"), NodePath("Box/Grid/Slot4"), NodePath("Box/Grid/Slot5"), NodePath("Box/Grid/Slot6"), NodePath("Box/Grid/Slot7"), NodePath("Box/Grid/Slot8"), NodePath("Box/Grid/Slot9"), NodePath("Box/Grid/Slot10"), NodePath("Box/Grid/Slot11"), NodePath("Box/Grid/Slot12"), NodePath("Box/Grid/Slot13"), NodePath("Box/Grid/Slot14"), NodePath("Box/Grid/Slot15"), NodePath("Box/Grid/Slot16"), NodePath("Box/Grid/Slot17"), NodePath("Box/Grid/Slot18"), NodePath("Box/Grid/Slot19"), NodePath("Box/Grid/Slot20"), NodePath("Box/Grid/Slot21"), NodePath("Box/Grid/Slot22"), NodePath("Box/Grid/Slot23"), NodePath("Box/Grid/Slot24"), NodePath("Box/Grid/Slot25"), NodePath("Box/Grid/Slot26"), NodePath("Box/Grid/Slot27"), NodePath("Box/Grid/Slot28"), NodePath("Box/Grid/Slot29")]
+box_name_label = NodePath("Box/Header/Name")
+box_header = NodePath("Box/Header")
+mode_label = NodePath("Mode/Value")
+info_sprite = NodePath("Info/Sprite")
+info_name = NodePath("Info/Name")
+info_level = NodePath("Info/Level")
+info_types = NodePath("Info/Types/Value")
+info_item = NodePath("Info/Item/Value")
+info_ability = NodePath("Info/Ability/Value")
+info_nature = NodePath("Info/Nature/Value")
+held_layer = NodePath("Held")
+held_offset = Vector2(2, -12)
+held_step = Vector2(38, 42)
+menu = NodePath("Menu")
+box_list = NodePath("BoxList")
+box_list_grid = NodePath("BoxList/Grid")
+message_box = NodePath("Message")
+message_label = NodePath("Message/Text")
+
+[node name="Background" parent="." instance=ExtResource("r2")]
+layout_mode = 0
+
+[node name="Title" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Title"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 4.0
+offset_right = 44.0
+offset_bottom = 36.0
+mouse_filter = 2
+texture = ExtResource("r8")
+
+[node name="Name" type="Label" parent="Title"]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 11.0
+offset_right = 368.0
+offset_bottom = 43.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("b")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_BOX_TITLE"
+vertical_alignment = 1
+uppercase = true
+
+[node name="Mode" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Pill" type="Panel" parent="Mode"]
+layout_mode = 0
+offset_left = 420.0
+offset_top = 8.0
+offset_right = 628.0
+offset_bottom = 28.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s2")
+[node name="Button" type="Panel" parent="Mode"]
+layout_mode = 0
+offset_left = 428.0
+offset_top = 11.0
+offset_right = 442.0
+offset_bottom = 25.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s1")
+[node name="Letter" type="Label" parent="Mode/Button"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 0.0
+offset_top = -1.0
+offset_right = 28.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("b")
+theme_override_font_sizes/font_size = 26
+text = "Y"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Caption" type="Label" parent="Mode"]
+layout_mode = 0
+offset_left = 448.0
+offset_top = 10.0
+offset_right = 648.0
+offset_bottom = 42.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.173, 0.263, 0.345, 1)
+theme_override_fonts/font = ExtResource("f")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_BOX_HINT_MODE"
+vertical_alignment = 1
+uppercase = true
+
+[node name="Value" type="Label" parent="Mode"]
+layout_mode = 0
+offset_left = 500.0
+offset_top = 10.0
+offset_right = 736.0
+offset_bottom = 42.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("b")
+theme_override_font_sizes/font_size = 26
+self_modulate = Color(0.92, 0.2, 0.24, 1)
+text = "BOX_MODE_SELECT"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Party" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Tab" type="Polygon2D" parent="Party"]
+color = Color(0.043, 0.063, 0.078, 1)
+polygon = PackedVector2Array(20, 40, 152, 40, 146, 54, 14, 54)
+
+[node name="TabLine" type="Polygon2D" parent="Party"]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(14, 54, 146, 54, 145, 56, 13, 56)
+
+[node name="Caption" type="Label" parent="Party"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 39.0
+offset_right = 274.0
+offset_bottom = 71.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("b")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_BOX_PARTY"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Slot0" parent="Party" instance=ExtResource("r4")]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 62.0
+offset_right = 146.0
+offset_bottom = 102.0
+
+[node name="Icon" parent="Party/Slot0"]
+texture = ExtResource("i_charizard")
+
+[node name="Name" parent="Party/Slot0"]
+text = "Charizard"
+
+[node name="Level" parent="Party/Slot0"]
+text = "Nv.36"
+
+[node name="Slot1" parent="Party" instance=ExtResource("r4")]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 107.0
+offset_right = 146.0
+offset_bottom = 147.0
+
+[node name="Icon" parent="Party/Slot1"]
+texture = ExtResource("i_pikachu")
+
+[node name="Name" parent="Party/Slot1"]
+text = "Pikachu"
+
+[node name="Level" parent="Party/Slot1"]
+text = "Nv.12"
+
+[node name="Slot2" parent="Party" instance=ExtResource("r4")]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 152.0
+offset_right = 146.0
+offset_bottom = 192.0
+
+[node name="Icon" parent="Party/Slot2"]
+texture = ExtResource("i_eevee")
+
+[node name="Name" parent="Party/Slot2"]
+text = "Eevee"
+
+[node name="Level" parent="Party/Slot2"]
+text = "Nv.14"
+
+[node name="Slot3" parent="Party" instance=ExtResource("r4")]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 197.0
+offset_right = 146.0
+offset_bottom = 237.0
+
+[node name="Icon" parent="Party/Slot3"]
+texture = ExtResource("i_gengar")
+
+[node name="Name" parent="Party/Slot3"]
+text = "Gengar"
+
+[node name="Level" parent="Party/Slot3"]
+text = "Nv.31"
+
+[node name="Slot4" parent="Party" instance=ExtResource("r4")]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 242.0
+offset_right = 146.0
+offset_bottom = 282.0
+
+[node name="Icon" parent="Party/Slot4"]
+texture = ExtResource("i_lapras")
+
+[node name="Name" parent="Party/Slot4"]
+text = "Lapras"
+
+[node name="Level" parent="Party/Slot4"]
+text = "Nv.25"
+
+[node name="Slot5" parent="Party" instance=ExtResource("r4")]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 287.0
+offset_right = 146.0
+offset_bottom = 327.0
+
+[node name="Icon" parent="Party/Slot5"]
+texture = ExtResource("i_machamp")
+
+[node name="Name" parent="Party/Slot5"]
+text = "Machamp"
+
+[node name="Level" parent="Party/Slot5"]
+text = "Nv.30"
+
+[node name="Box" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Header" type="Control" parent="Box"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Pill" type="Panel" parent="Box/Header"]
+layout_mode = 0
+offset_left = 196.0
+offset_top = 40.0
+offset_right = 374.0
+offset_bottom = 60.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s2")
+[node name="Previous" type="Polygon2D" parent="Box/Header"]
+color = Color(0.043, 0.063, 0.078, 1)
+polygon = PackedVector2Array(188, 44, 188, 56, 181, 50)
+
+[node name="Next" type="Polygon2D" parent="Box/Header"]
+color = Color(0.043, 0.063, 0.078, 1)
+polygon = PackedVector2Array(382, 44, 389, 50, 382, 56)
+
+[node name="Name" type="Label" parent="Box/Header"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 196.0
+offset_top = 42.0
+offset_right = 552.0
+offset_bottom = 74.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("b")
+theme_override_font_sizes/font_size = 26
+text = "CAJA 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Grid" type="GridContainer" parent="Box"]
+layout_mode = 0
+offset_left = 172.0
+offset_top = 68.0
+offset_right = 398.0
+offset_bottom = 276.0
+mouse_filter = 2
+theme_override_constants/h_separation = 2
+theme_override_constants/v_separation = 2
+columns = 6
+
+[node name="Slot0" parent="Box/Grid" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Icon" parent="Box/Grid/Slot0"]
+texture = ExtResource("i_bulbasaur")
+
+[node name="Slot1" parent="Box/Grid" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Icon" parent="Box/Grid/Slot1"]
+texture = ExtResource("i_charmander")
+
+[node name="Slot2" parent="Box/Grid" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Icon" parent="Box/Grid/Slot2"]
+texture = ExtResource("i_squirtle")
+
+[node name="Slot3" parent="Box/Grid" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Icon" parent="Box/Grid/Slot3"]
+texture = ExtResource("i_abra")
+
+[node name="Slot4" parent="Box/Grid" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Icon" parent="Box/Grid/Slot4"]
+texture = ExtResource("i_gastly")
+
+[node name="Slot5" parent="Box/Grid" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Icon" parent="Box/Grid/Slot5"]
+texture = ExtResource("i_magikarp")
+
+[node name="Slot6" parent="Box/Grid" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Icon" parent="Box/Grid/Slot6"]
+texture = ExtResource("i_pichu")
+
+[node name="Slot7" parent="Box/Grid" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Icon" parent="Box/Grid/Slot7"]
+texture = null
+
+[node name="Slot8" parent="Box/Grid" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Cursor" parent="Box/Grid/Slot8"]
+visible = true
+self_modulate = Color(0.92, 0.2, 0.24, 1)
+
+[node name="Slot9" parent="Box/Grid" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Icon" parent="Box/Grid/Slot9"]
+texture = ExtResource("i_cubone")
+
+[node name="Slot10" parent="Box/Grid" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Icon" parent="Box/Grid/Slot10"]
+texture = ExtResource("i_growlithe")
+
+[node name="Slot11" parent="Box/Grid" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Icon" parent="Box/Grid/Slot11"]
+texture = null
+
+[node name="Slot12" parent="Box/Grid" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Icon" parent="Box/Grid/Slot12"]
+texture = ExtResource("i_marill")
+
+[node name="Slot13" parent="Box/Grid" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Icon" parent="Box/Grid/Slot13"]
+texture = ExtResource("i_oddish")
+
+[node name="Slot14" parent="Box/Grid" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Icon" parent="Box/Grid/Slot14"]
+texture = null
+
+[node name="Slot15" parent="Box/Grid" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Icon" parent="Box/Grid/Slot15"]
+texture = ExtResource("i_machop")
+
+[node name="Slot16" parent="Box/Grid" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Icon" parent="Box/Grid/Slot16"]
+texture = ExtResource("i_kingdra")
+
+[node name="Slot17" parent="Box/Grid" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Icon" parent="Box/Grid/Slot17"]
+texture = ExtResource("i_horsea")
+
+[node name="Slot18" parent="Box/Grid" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Icon" parent="Box/Grid/Slot18"]
+texture = null
+
+[node name="Slot19" parent="Box/Grid" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Icon" parent="Box/Grid/Slot19"]
+texture = ExtResource("i_larvitar")
+
+[node name="Slot20" parent="Box/Grid" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Icon" parent="Box/Grid/Slot20"]
+texture = ExtResource("i_natu")
+
+[node name="Slot21" parent="Box/Grid" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Icon" parent="Box/Grid/Slot21"]
+texture = null
+
+[node name="Slot22" parent="Box/Grid" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Icon" parent="Box/Grid/Slot22"]
+texture = ExtResource("i_meowth")
+
+[node name="Slot23" parent="Box/Grid" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Icon" parent="Box/Grid/Slot23"]
+texture = ExtResource("i_ditto")
+
+[node name="Slot24" parent="Box/Grid" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Icon" parent="Box/Grid/Slot24"]
+texture = ExtResource("i_onix")
+
+[node name="Slot25" parent="Box/Grid" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Icon" parent="Box/Grid/Slot25"]
+texture = null
+
+[node name="Slot26" parent="Box/Grid" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Icon" parent="Box/Grid/Slot26"]
+texture = null
+
+[node name="Slot27" parent="Box/Grid" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Icon" parent="Box/Grid/Slot27"]
+texture = ExtResource("i_hoothoot")
+
+[node name="Slot28" parent="Box/Grid" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Icon" parent="Box/Grid/Slot28"]
+texture = null
+
+[node name="Slot29" parent="Box/Grid" instance=ExtResource("r3")]
+layout_mode = 2
+
+[node name="Icon" parent="Box/Grid/Slot29"]
+texture = ExtResource("i_chinchou")
+
+[node name="ListButton" type="Control" parent="Box"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Pill" type="Panel" parent="Box/ListButton"]
+layout_mode = 0
+offset_left = 220.0
+offset_top = 284.0
+offset_right = 350.0
+offset_bottom = 304.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s2")
+[node name="Button" type="Panel" parent="Box/ListButton"]
+layout_mode = 0
+offset_left = 228.0
+offset_top = 287.0
+offset_right = 242.0
+offset_bottom = 301.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s1")
+[node name="Letter" type="Label" parent="Box/ListButton/Button"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 0.0
+offset_top = -1.0
+offset_right = 28.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("b")
+theme_override_font_sizes/font_size = 26
+text = "X"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text" type="Label" parent="Box/ListButton"]
+layout_mode = 0
+offset_left = 248.0
+offset_top = 286.0
+offset_right = 448.0
+offset_bottom = 318.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("b")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_BOX_LIST"
+vertical_alignment = 1
+uppercase = true
+
+[node name="Info" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Card" type="Panel" parent="Info"]
+layout_mode = 0
+offset_left = 410.0
+offset_top = 40.0
+offset_right = 628.0
+offset_bottom = 254.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s3")
+[node name="Strip" type="Polygon2D" parent="Info"]
+color = Color(0.043, 0.063, 0.078, 1)
+polygon = PackedVector2Array(424, 48, 620, 48, 614, 64, 418, 64)
+
+[node name="Accent" type="Polygon2D" parent="Info"]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(418, 64, 614, 64, 613, 66, 417, 66)
+
+[node name="Name" type="Label" parent="Info"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 426.0
+offset_top = 48.0
+offset_right = 646.0
+offset_bottom = 80.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("b")
+theme_override_font_sizes/font_size = 26
+text = "Eevee"
+vertical_alignment = 1
+
+[node name="Level" type="Label" parent="Info"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 520.0
+offset_top = 48.0
+offset_right = 700.0
+offset_bottom = 80.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("b")
+theme_override_font_sizes/font_size = 26
+text = "Nv. 14  ♂"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Sprite" type="TextureRect" parent="Info"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 471.0
+offset_top = 66.0
+offset_right = 567.0
+offset_bottom = 150.0
+mouse_filter = 2
+texture = SubResource("a1")
+stretch_mode = 3
+
+[node name="Types" type="Control" parent="Info"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Band" type="Panel" parent="Info/Types"]
+layout_mode = 0
+offset_left = 418.0
+offset_top = 152.0
+offset_right = 620.0
+offset_bottom = 172.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s5")
+[node name="Caption" type="Label" parent="Info/Types"]
+layout_mode = 0
+offset_left = 424.0
+offset_top = 154.0
+offset_right = 604.0
+offset_bottom = 186.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.173, 0.263, 0.345, 1)
+theme_override_fonts/font = ExtResource("f")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_BOX_TYPE"
+vertical_alignment = 1
+
+[node name="Value" type="Label" parent="Info/Types"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 510.0
+offset_top = 154.0
+offset_right = 718.0
+offset_bottom = 186.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("b")
+theme_override_font_sizes/font_size = 26
+text = "Normal"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+
+[node name="Ability" type="Control" parent="Info"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Band" type="Panel" parent="Info/Ability"]
+layout_mode = 0
+offset_left = 418.0
+offset_top = 176.0
+offset_right = 620.0
+offset_bottom = 196.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s5")
+[node name="Caption" type="Label" parent="Info/Ability"]
+layout_mode = 0
+offset_left = 424.0
+offset_top = 178.0
+offset_right = 604.0
+offset_bottom = 210.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.173, 0.263, 0.345, 1)
+theme_override_fonts/font = ExtResource("f")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_BOX_ABILITY"
+vertical_alignment = 1
+
+[node name="Value" type="Label" parent="Info/Ability"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 510.0
+offset_top = 178.0
+offset_right = 718.0
+offset_bottom = 210.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("b")
+theme_override_font_sizes/font_size = 26
+text = "Adaptability"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+
+[node name="Nature" type="Control" parent="Info"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Band" type="Panel" parent="Info/Nature"]
+layout_mode = 0
+offset_left = 418.0
+offset_top = 200.0
+offset_right = 620.0
+offset_bottom = 220.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s5")
+[node name="Caption" type="Label" parent="Info/Nature"]
+layout_mode = 0
+offset_left = 424.0
+offset_top = 202.0
+offset_right = 604.0
+offset_bottom = 234.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.173, 0.263, 0.345, 1)
+theme_override_fonts/font = ExtResource("f")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_BOX_NATURE"
+vertical_alignment = 1
+
+[node name="Value" type="Label" parent="Info/Nature"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 510.0
+offset_top = 202.0
+offset_right = 718.0
+offset_bottom = 234.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("b")
+theme_override_font_sizes/font_size = 26
+text = "Hasty"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+
+[node name="Item" type="Control" parent="Info"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Band" type="Panel" parent="Info/Item"]
+layout_mode = 0
+offset_left = 418.0
+offset_top = 224.0
+offset_right = 620.0
+offset_bottom = 244.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s5")
+[node name="Caption" type="Label" parent="Info/Item"]
+layout_mode = 0
+offset_left = 424.0
+offset_top = 226.0
+offset_right = 604.0
+offset_bottom = 258.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.173, 0.263, 0.345, 1)
+theme_override_fonts/font = ExtResource("f")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_BOX_ITEM"
+vertical_alignment = 1
+
+[node name="Value" type="Label" parent="Info/Item"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 510.0
+offset_top = 226.0
+offset_right = 718.0
+offset_bottom = 258.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("b")
+theme_override_font_sizes/font_size = 26
+text = "Ninguno"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+
+[node name="Held" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 36.0
+offset_bottom = 40.0
+mouse_filter = 2
+visible = false
+z_index = 10
+[node name="Menu" type="Control" parent="." node_paths=PackedStringArray("list")]
+z_index = 20
+layout_mode = 0
+offset_left = 516.0
+offset_top = 146.0
+offset_right = 620.0
+offset_bottom = 250.0
+mouse_filter = 2
+script = ExtResource("r6")
+button_scene = ExtResource("r7")
+list = NodePath("List")
+
+[node name="List" type="VBoxContainer" parent="Menu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 2
+
+[node name="Message" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 156.0
+offset_top = 290.0
+offset_right = 628.0
+offset_bottom = 330.0
+mouse_filter = 2
+visible = false
+z_index = 25
+theme_override_styles/panel = SubResource("s4")
+[node name="Text" type="Label" parent="Message"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 10.0
+offset_top = 4.0
+offset_right = 914.0
+offset_bottom = 68.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("f")
+theme_override_font_sizes/font_size = 26
+text = "¿Liberar a Eevee?"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="BoxList" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+visible = false
+z_index = 30
+[node name="Shade" type="ColorRect" parent="BoxList"]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 336.0
+mouse_filter = 2
+color = Color(0.043, 0.063, 0.078, 0.45)
+
+[node name="Card" type="Panel" parent="BoxList"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 30.0
+offset_right = 600.0
+offset_bottom = 306.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s3")
+[node name="Tab" type="Polygon2D" parent="BoxList"]
+color = Color(0.043, 0.063, 0.078, 1)
+polygon = PackedVector2Array(60, 40, 220, 40, 214, 56, 54, 56)
+
+[node name="TabLine" type="Polygon2D" parent="BoxList"]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(54, 56, 214, 56, 213, 58, 53, 58)
+
+[node name="Caption" type="Label" parent="BoxList"]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 41.0
+offset_right = 366.0
+offset_bottom = 73.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("b")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_BOX_LIST"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Grid" type="GridContainer" parent="BoxList"]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 72.0
+offset_right = 582.0
+offset_bottom = 300.0
+mouse_filter = 2
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+columns = 6
+
+[node name="Entry0" parent="BoxList/Grid" instance=ExtResource("r5")]
+layout_mode = 2
+
+[node name="Name" parent="BoxList/Grid/Entry0"]
+text = "CAJA 1"
+
+[node name="Fill" parent="BoxList/Grid/Entry0/Bar"]
+offset_right = 41.0
+
+[node name="Count" parent="BoxList/Grid/Entry0"]
+text = "19/30"
+
+[node name="Entry1" parent="BoxList/Grid" instance=ExtResource("r5")]
+layout_mode = 2
+
+[node name="Name" parent="BoxList/Grid/Entry1"]
+text = "CAJA 2"
+
+[node name="Fill" parent="BoxList/Grid/Entry1/Bar"]
+offset_right = 11.0
+
+[node name="Count" parent="BoxList/Grid/Entry1"]
+text = "5/30"
+
+[node name="Selected" parent="BoxList/Grid/Entry1"]
+visible = true
+
+[node name="Entry2" parent="BoxList/Grid" instance=ExtResource("r5")]
+layout_mode = 2
+
+[node name="Name" parent="BoxList/Grid/Entry2"]
+text = "CAJA 3"
+
+[node name="Fill" parent="BoxList/Grid/Entry2/Bar"]
+offset_right = 0.0
+
+[node name="Count" parent="BoxList/Grid/Entry2"]
+text = "0/30"
+
+[node name="Entry3" parent="BoxList/Grid" instance=ExtResource("r5")]
+layout_mode = 2
+
+[node name="Name" parent="BoxList/Grid/Entry3"]
+text = "CAJA 4"
+
+[node name="Fill" parent="BoxList/Grid/Entry3/Bar"]
+offset_right = 0.0
+
+[node name="Count" parent="BoxList/Grid/Entry3"]
+text = "0/30"
+
+[node name="Entry4" parent="BoxList/Grid" instance=ExtResource("r5")]
+layout_mode = 2
+
+[node name="Name" parent="BoxList/Grid/Entry4"]
+text = "CAJA 5"
+
+[node name="Fill" parent="BoxList/Grid/Entry4/Bar"]
+offset_right = 0.0
+
+[node name="Count" parent="BoxList/Grid/Entry4"]
+text = "0/30"
+
+[node name="Entry5" parent="BoxList/Grid" instance=ExtResource("r5")]
+layout_mode = 2
+
+[node name="Name" parent="BoxList/Grid/Entry5"]
+text = "CAJA 6"
+
+[node name="Fill" parent="BoxList/Grid/Entry5/Bar"]
+offset_right = 0.0
+
+[node name="Count" parent="BoxList/Grid/Entry5"]
+text = "0/30"
+
+[node name="Entry6" parent="BoxList/Grid" instance=ExtResource("r5")]
+layout_mode = 2
+
+[node name="Name" parent="BoxList/Grid/Entry6"]
+text = "CAJA 7"
+
+[node name="Fill" parent="BoxList/Grid/Entry6/Bar"]
+offset_right = 0.0
+
+[node name="Count" parent="BoxList/Grid/Entry6"]
+text = "0/30"
+
+[node name="Entry7" parent="BoxList/Grid" instance=ExtResource("r5")]
+layout_mode = 2
+
+[node name="Name" parent="BoxList/Grid/Entry7"]
+text = "CAJA 8"
+
+[node name="Fill" parent="BoxList/Grid/Entry7/Bar"]
+offset_right = 0.0
+
+[node name="Count" parent="BoxList/Grid/Entry7"]
+text = "0/30"
+
+[node name="Entry8" parent="BoxList/Grid" instance=ExtResource("r5")]
+layout_mode = 2
+
+[node name="Name" parent="BoxList/Grid/Entry8"]
+text = "CAJA 9"
+
+[node name="Fill" parent="BoxList/Grid/Entry8/Bar"]
+offset_right = 0.0
+
+[node name="Count" parent="BoxList/Grid/Entry8"]
+text = "0/30"
+
+[node name="Entry9" parent="BoxList/Grid" instance=ExtResource("r5")]
+layout_mode = 2
+
+[node name="Name" parent="BoxList/Grid/Entry9"]
+text = "CAJA 10"
+
+[node name="Fill" parent="BoxList/Grid/Entry9/Bar"]
+offset_right = 0.0
+
+[node name="Count" parent="BoxList/Grid/Entry9"]
+text = "0/30"
+
+[node name="Entry10" parent="BoxList/Grid" instance=ExtResource("r5")]
+layout_mode = 2
+
+[node name="Name" parent="BoxList/Grid/Entry10"]
+text = "CAJA 11"
+
+[node name="Fill" parent="BoxList/Grid/Entry10/Bar"]
+offset_right = 0.0
+
+[node name="Count" parent="BoxList/Grid/Entry10"]
+text = "0/30"
+
+[node name="Entry11" parent="BoxList/Grid" instance=ExtResource("r5")]
+layout_mode = 2
+
+[node name="Name" parent="BoxList/Grid/Entry11"]
+text = "CAJA 12"
+
+[node name="Fill" parent="BoxList/Grid/Entry11/Bar"]
+offset_right = 0.0
+
+[node name="Count" parent="BoxList/Grid/Entry11"]
+text = "0/30"
+
+[node name="Entry12" parent="BoxList/Grid" instance=ExtResource("r5")]
+layout_mode = 2
+
+[node name="Name" parent="BoxList/Grid/Entry12"]
+text = "CAJA 13"
+
+[node name="Fill" parent="BoxList/Grid/Entry12/Bar"]
+offset_right = 0.0
+
+[node name="Count" parent="BoxList/Grid/Entry12"]
+text = "0/30"
+
+[node name="Entry13" parent="BoxList/Grid" instance=ExtResource("r5")]
+layout_mode = 2
+
+[node name="Name" parent="BoxList/Grid/Entry13"]
+text = "CAJA 14"
+
+[node name="Fill" parent="BoxList/Grid/Entry13/Bar"]
+offset_right = 0.0
+
+[node name="Count" parent="BoxList/Grid/Entry13"]
+text = "0/30"
+
+[node name="Entry14" parent="BoxList/Grid" instance=ExtResource("r5")]
+layout_mode = 2
+
+[node name="Name" parent="BoxList/Grid/Entry14"]
+text = "CAJA 15"
+
+[node name="Fill" parent="BoxList/Grid/Entry14/Bar"]
+offset_right = 0.0
+
+[node name="Count" parent="BoxList/Grid/Entry14"]
+text = "0/30"
+
+[node name="Entry15" parent="BoxList/Grid" instance=ExtResource("r5")]
+layout_mode = 2
+
+[node name="Name" parent="BoxList/Grid/Entry15"]
+text = "CAJA 16"
+
+[node name="Fill" parent="BoxList/Grid/Entry15/Bar"]
+offset_right = 0.0
+
+[node name="Count" parent="BoxList/Grid/Entry15"]
+text = "0/30"
+
+[node name="Entry16" parent="BoxList/Grid" instance=ExtResource("r5")]
+layout_mode = 2
+
+[node name="Name" parent="BoxList/Grid/Entry16"]
+text = "CAJA 17"
+
+[node name="Fill" parent="BoxList/Grid/Entry16/Bar"]
+offset_right = 0.0
+
+[node name="Count" parent="BoxList/Grid/Entry16"]
+text = "0/30"
+
+[node name="Entry17" parent="BoxList/Grid" instance=ExtResource("r5")]
+layout_mode = 2
+
+[node name="Name" parent="BoxList/Grid/Entry17"]
+text = "CAJA 18"
+
+[node name="Fill" parent="BoxList/Grid/Entry17/Bar"]
+offset_right = 0.0
+
+[node name="Count" parent="BoxList/Grid/Entry17"]
+text = "0/30"
+
+[node name="Entry18" parent="BoxList/Grid" instance=ExtResource("r5")]
+layout_mode = 2
+
+[node name="Name" parent="BoxList/Grid/Entry18"]
+text = "CAJA 19"
+
+[node name="Fill" parent="BoxList/Grid/Entry18/Bar"]
+offset_right = 0.0
+
+[node name="Count" parent="BoxList/Grid/Entry18"]
+text = "0/30"
+
+[node name="Entry19" parent="BoxList/Grid" instance=ExtResource("r5")]
+layout_mode = 2
+
+[node name="Name" parent="BoxList/Grid/Entry19"]
+text = "CAJA 20"
+
+[node name="Fill" parent="BoxList/Grid/Entry19/Bar"]
+offset_right = 0.0
+
+[node name="Count" parent="BoxList/Grid/Entry19"]
+text = "0/30"
+
+[node name="Entry20" parent="BoxList/Grid" instance=ExtResource("r5")]
+layout_mode = 2
+
+[node name="Name" parent="BoxList/Grid/Entry20"]
+text = "CAJA 21"
+
+[node name="Fill" parent="BoxList/Grid/Entry20/Bar"]
+offset_right = 0.0
+
+[node name="Count" parent="BoxList/Grid/Entry20"]
+text = "0/30"
+
+[node name="Entry21" parent="BoxList/Grid" instance=ExtResource("r5")]
+layout_mode = 2
+
+[node name="Name" parent="BoxList/Grid/Entry21"]
+text = "CAJA 22"
+
+[node name="Fill" parent="BoxList/Grid/Entry21/Bar"]
+offset_right = 0.0
+
+[node name="Count" parent="BoxList/Grid/Entry21"]
+text = "0/30"
+
+[node name="Entry22" parent="BoxList/Grid" instance=ExtResource("r5")]
+layout_mode = 2
+
+[node name="Name" parent="BoxList/Grid/Entry22"]
+text = "CAJA 23"
+
+[node name="Fill" parent="BoxList/Grid/Entry22/Bar"]
+offset_right = 0.0
+
+[node name="Count" parent="BoxList/Grid/Entry22"]
+text = "0/30"
+
+[node name="Entry23" parent="BoxList/Grid" instance=ExtResource("r5")]
+layout_mode = 2
+
+[node name="Name" parent="BoxList/Grid/Entry23"]
+text = "CAJA 24"
+
+[node name="Fill" parent="BoxList/Grid/Entry23/Bar"]
+offset_right = 0.0
+
+[node name="Count" parent="BoxList/Grid/Entry23"]
+text = "0/30"
+
+[node name="BottomLine" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 335.0
+offset_right = 640.0
+offset_bottom = 336.0
+mouse_filter = 2
+color = Color(0.133, 0.655, 0.992, 1)
+[node name="BottomBar" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 336.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.043, 0.063, 0.078, 1)
+[node name="Confirm" type="Control" parent="BottomBar"]
+layout_mode = 0
+offset_left = 220.0
+offset_top = 5.0
+offset_right = 300.0
+offset_bottom = 19.0
+mouse_filter = 2
+
+[node name="Button" type="Panel" parent="BottomBar/Confirm"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 14.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s1")
+[node name="Letter" type="Label" parent="BottomBar/Confirm/Button"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 0.0
+offset_top = -1.0
+offset_right = 28.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("b")
+theme_override_font_sizes/font_size = 26
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text" type="Label" parent="BottomBar/Confirm"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = -1.0
+offset_right = 218.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("f")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_BAG_HINT_CONFIRM"
+vertical_alignment = 1
+uppercase = true
+
+[node name="Mode" type="Control" parent="BottomBar"]
+layout_mode = 0
+offset_left = 318.0
+offset_top = 5.0
+offset_right = 398.0
+offset_bottom = 19.0
+mouse_filter = 2
+
+[node name="Button" type="Panel" parent="BottomBar/Mode"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 14.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s1")
+[node name="Letter" type="Label" parent="BottomBar/Mode/Button"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 0.0
+offset_top = -1.0
+offset_right = 28.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("b")
+theme_override_font_sizes/font_size = 26
+text = "Y"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text" type="Label" parent="BottomBar/Mode"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = -1.0
+offset_right = 218.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("f")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_BOX_HINT_MODE"
+vertical_alignment = 1
+uppercase = true
+
+[node name="Boxes" type="Control" parent="BottomBar"]
+layout_mode = 0
+offset_left = 386.0
+offset_top = 5.0
+offset_right = 466.0
+offset_bottom = 19.0
+mouse_filter = 2
+
+[node name="Button" type="Panel" parent="BottomBar/Boxes"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 14.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s1")
+[node name="Letter" type="Label" parent="BottomBar/Boxes/Button"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 0.0
+offset_top = -1.0
+offset_right = 28.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("b")
+theme_override_font_sizes/font_size = 26
+text = "X"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text" type="Label" parent="BottomBar/Boxes"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = -1.0
+offset_right = 218.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("f")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_BOX_HINT_BOXES"
+vertical_alignment = 1
+uppercase = true
+
+[node name="Back" type="Control" parent="BottomBar"]
+layout_mode = 0
+offset_left = 548.0
+offset_top = 5.0
+offset_right = 628.0
+offset_bottom = 19.0
+mouse_filter = 2
+
+[node name="Button" type="Panel" parent="BottomBar/Back"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 14.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s1")
+[node name="Letter" type="Label" parent="BottomBar/Back/Button"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 0.0
+offset_top = -1.0
+offset_right = 28.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("b")
+theme_override_font_sizes/font_size = 26
+text = "B"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text" type="Label" parent="BottomBar/Back"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = -1.0
+offset_right = 218.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("f")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_CHALLENGE_HINT_BACK"
+vertical_alignment = 1
+uppercase = true
+
+[node name="Page" type="Control" parent="BottomBar"]
+layout_mode = 0
+offset_left = 462.0
+offset_top = 5.0
+offset_right = 542.0
+offset_bottom = 19.0
+mouse_filter = 2
+
+[node name="Keys" type="Label" parent="BottomBar/Page"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 0.0
+offset_top = -1.0
+offset_right = 40.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("b")
+theme_override_font_sizes/font_size = 26
+text = "L/R"
+vertical_alignment = 1
+
+[node name="Text" type="Label" parent="BottomBar/Page"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = -1.0
+offset_right = 144.0
+offset_bottom = 31.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("f")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_BOX_HINT_BOX"
+vertical_alignment = 1
+uppercase = true

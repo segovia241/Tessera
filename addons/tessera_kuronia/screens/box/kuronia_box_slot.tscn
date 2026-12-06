@@ -1,0 +1,88 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/box/t_box_slot.gd" id="r1"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/box/cursor.png" id="r2"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokemon/icons/eevee.png" id="r3"]
+
+[sub_resource type="StyleBoxFlat" id="s1"]
+bg_color = Color(1, 1, 1, 0.55)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="s2"]
+bg_color = Color(0.36, 0.85, 0.45, 0.35)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2, 0.7, 0.32, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="s3"]
+bg_color = Color(1, 1, 1, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.133, 0.655, 0.992, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="KuroniaBoxSlot" type="Control" node_paths=PackedStringArray("icon", "cursor_frame", "selected_frame")]
+custom_minimum_size = Vector2(36, 40)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 36.0
+offset_bottom = 40.0
+mouse_filter = 1
+script = ExtResource("r1")
+icon = NodePath("Icon")
+cursor_frame = NodePath("Cursor")
+selected_frame = NodePath("Selected")
+
+[node name="Back" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 36.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s1")
+[node name="Selected" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 36.0
+offset_bottom = 40.0
+mouse_filter = 2
+visible = false
+theme_override_styles/panel = SubResource("s2")
+[node name="Icon" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_left = 2.0
+offset_top = -8.0
+offset_right = 34.0
+offset_bottom = 24.0
+mouse_filter = 2
+texture = ExtResource("r3")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="Cursor" type="TextureRect" parent="."]
+visible = false
+z_index = 5
+layout_mode = 0
+offset_left = 10.0
+offset_top = -12.0
+offset_right = 26.0
+offset_bottom = 4.0
+mouse_filter = 2
+texture = ExtResource("r2")
