@@ -20,7 +20,9 @@ is drawn with its tiles as before.
 - **Open water and edges**: an open water cell is covered whole. On an edge only the pixels of the
   tile whose colour is like the tiles' water are replaced (`water_match` against
   `TWaterView.tile_color`, the most used colour of an open water tile; the picture drawn so far is
-  read through a `BackBufferCopy` of the map's rectangle), keeping how dark the tile is there (a
+  read through a `BackBufferCopy` of the whole screen, taken only while the map is in view,
+  `TWaterView.in_view`; a copy of the map's rectangle alone left parts of the screen out on maps
+  larger than it, and the edges there read black: dark squares around piers and banks), keeping how dark the tile is there (a
   bank's shadow): sand, banks, rocks and piers stay as their tiles draw them. When the tiles' colour
   cannot be read, edges fade toward the land instead.
 - **The surface** (`water_surface.gdshader`): `deep_color` with patches of `mid_color` and

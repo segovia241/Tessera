@@ -53,6 +53,10 @@ var water_color: Color = Color(0, 0, 0, 0)
 var _reflections: Dictionary[TesseraActor, Sprite2D] = {}
 var _surf_shadows: Dictionary[TesseraActor, Sprite2D] = {}
 var _holder: Node2D
+## The picture drawn so far, read by the surface at its edges. The whole screen: a copy of the map's
+## rectangle alone leaves parts of the screen out when the map is larger than it, and the edges
+## there read black (dark squares around piers and banks). Taken only while the map is in view.
+var _copy: BackBufferCopy
 var _origin: Vector2 = Vector2.INF
 
 
@@ -259,11 +263,10 @@ func _build() -> void:
 	surface_material.set_shader_parameter(&"cells", Vector2(rect.size))
 	surface_material.set_shader_parameter(&"tile", float(tile))
 	surface_material.set_shader_parameter(&"water_color" if liquid == TBehavior.F_WATER else &"liquid_color", water_color)
-	var copy: BackBufferCopy = BackBufferCopy.new()
-	copy.name = "Drawn"
-	copy.copy_mode = BackBufferCopy.COPY_MODE_RECT
-	copy.rect = Rect2(Vector2(rect.position * tile), Vector2(rect.size * tile))
-	add_child(copy)
+	_copy = BackBufferCopy.new()
+	_copy.name = "Drawn"
+	_copy.copy_mode = BackBufferCopy.COPY_MODE_VIEWPORT
+	add_child(_copy)
 	surface = Sprite2D.new()
 	surface.name = "Surface"
 	surface.texture = _white
@@ -304,6 +307,7 @@ func _process(_delta: float) -> void:
 		set_process(false)
 		return
 	var origin: Vector2 = to_global(Vector2(grid.rect.position * grid.tile_size))
+	_copy.visible = in_view(origin)
 	if origin != _origin:
 		_origin = origin
 		reflection_material.set_shader_parameter(&"mask_origin", origin)
@@ -319,6 +323,15 @@ func _process(_delta: float) -> void:
 		if not seen.has(node):
 			_surf_shadows[node].queue_free()
 			_surf_shadows.erase(node)
+
+
+## Whether any of the map, whose first cell is at `origin`, is on the screen.
+func in_view(origin: Vector2) -> bool:
+	var viewport: Viewport = get_viewport()
+	if viewport == null:
+		return true
+	var shown: Rect2 = viewport.get_canvas_transform().affine_inverse() * viewport.get_visible_rect()
+	return shown.intersects(Rect2(origin, Vector2(grid.rect.size * grid.tile_size)))
 
 
 ## Whether a character standing at `cell` has water right under it to be reflected on.
