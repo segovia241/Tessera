@@ -52,7 +52,10 @@ copies a sprite sheet into `res://assets/step_effects/` with its frames guessed;
 written at once. The game side is the runtime's `TStepEffects` / `TStepEffectSprite`
 (`addons/tessera_runtime/field/`): when a character enters a cell whose behavior has an effect, a
 sprite plays on the cell, y-sorted just in front of or behind the character, and with Hold keeps
-its last frame while the character stays (Emerald's tall grass). The world's signal carries the map
+its last frame while the character stays (Emerald's tall grass). Two more fields of the file, not
+shown in the Effects tab yet: `linger` (seconds the last frame stays, fading out, footprints) and
+`turn` (the sprite is centred on the cell and turned the way the character walks, the sheet drawn
+facing down). The world's signal carries the map
 by its instance id, since a world can outlive its map (a multiplayer host keeps the world of a map
 nobody shows); the pokebw2 trainers and wild encounters hook the world the same way. The Pokémon template ships
 Emerald's tall grass (frames in play order) and the ripple, sand footprint, short and long grass

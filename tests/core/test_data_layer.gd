@@ -181,7 +181,14 @@ func _test_template_tile_set() -> void:
 			same = same and bool(data.get_custom_data("blocked")) == (row == 1) and int(data.get_custom_data("elevation")) == e
 	check(same, "with the collision tiles where the old one had them (column = elevation, row 1 = blocked)")
 	var behaviors: TileSetAtlasSource = ts.get_source(TDataTiles.SOURCE_BEHAVIOR) as TileSetAtlasSource
-	check(behaviors != null and behaviors.get_tiles_count() == TBehavior.COUNTER + 1, "and the built-in behaviors only (no module behaviors in the generic template)")
+	var built_in: PackedInt32Array = PackedInt32Array()
+	for id: int in TBehavior.ids():
+		if id < TBehavior.CUSTOM_START:
+			built_in.append(id)
+	var all_there: bool = behaviors != null and behaviors.get_tiles_count() == built_in.size()
+	for id: int in built_in:
+		all_there = all_there and behaviors.has_tile(TDataTiles.behavior_coords(id))
+	check(all_there and built_in.has(TBehavior.WATER_EDGE) and built_in.has(TBehavior.SHORE), "and a tile for every built-in behavior, water_edge and shore too (no module behaviors in the generic template)")
 	check(collision.texture != null and collision.texture.get_size() == Vector2(256, 32), "its pictures are stored inside it")
 
 

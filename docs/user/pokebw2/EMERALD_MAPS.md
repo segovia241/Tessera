@@ -100,6 +100,15 @@ the Nurse, the rival, the Scientist and the Youngster walking, plus the Poké Ba
 NoomEngine's BW2 overworld sheets (whose rows go up, down, left, right) by
 `tools/make_bw2_characters.gd -- <NoomEngine graphics/characters folder>`.
 
+Any other person of the game (the Fisherman, the Baker, the Janitor, the preschoolers, the
+Policeman...) comes straight from pokebw2 with
+`python3 tools/pokebw2/import_field_people.py <out folder> <name> ... [--pokebw2 PATH]`: it reads
+`res/field/actors/<name>/sprite.png` (a row of 7 frames: up stand and step, down stand and step, left
+stand and two steps) and writes the sheet, the other step and the right side mirrored as the game's
+sprite controller draws them. The names are the folders of `res/field/actors` (pokebw2's
+`generated/obj_codes.txt` lists them); people with more frames (a parasol, a swimmer) are skipped.
+Made from the same sprites, its Youngster and Lass are the same, pixel for pixel, as the ones above.
+
 ## Remaking them
 
 The tiles and the manifests come from NoomEngine's conversion of the General tileset with Petalburg's

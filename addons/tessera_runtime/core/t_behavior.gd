@@ -40,6 +40,11 @@ const LAVA_EDGE: int = 25
 ## A waterfall: water a swimmer is carried down (a force down), climbed only with
 ## [method TFieldObstacles.climb]. Drawn by its own tiles, not by the water's surface.
 const WATERFALL: int = 26
+## Dry tall grass (a desert's or a crag's): tall grass for every rule (wild Pokémon, hiding in it),
+## with its own step effect.
+const DRY_GRASS: int = 27
+## Sand that keeps footprints: no rule, only its step effect.
+const SAND: int = 28
 const CUSTOM_START: int = 64
 const MAX_ID: int = 65535
 
@@ -172,6 +177,8 @@ static func _ensure_builtin() -> void:
 	_put(LAVA, "lava", F_LAVA)
 	_put(LAVA_EDGE, "lava_edge", F_LAVA | F_SHORE)
 	_put(WATERFALL, "waterfall", F_WATER | F_FORCE | (TDir.DOWN << F_DIR_SHIFT))
+	_put(DRY_GRASS, "dry_grass", F_GRASS)
+	_put(SAND, "sand", 0)
 
 
 static func _put(id: int, name: String, rule_flags: int) -> void:

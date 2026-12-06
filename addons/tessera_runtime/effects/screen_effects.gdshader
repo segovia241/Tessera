@@ -22,6 +22,9 @@ uniform float cloud_time = 0.0;
 uniform vec3 day_tint = vec3(1.0);
 uniform float night = 0.0;
 uniform vec2 view_origin = vec2(0.0);
+// The window's stretch (canvas_items): offset (xy) and scale (zw) from the game's pixels to the
+// window's, to read SCREEN_UV in the game's pixels whatever the window's size.
+uniform vec4 stretch = vec4(0.0, 0.0, 1.0, 1.0);
 uniform int light_count = 0;
 uniform vec3 lights[16];
 uniform vec3 light_colours[16];
@@ -63,10 +66,11 @@ const float GOLDEN = 2.39996323;
 void fragment() {
 	vec2 uv = SCREEN_UV;
 	vec2 pixel = SCREEN_PIXEL_SIZE;
+	vec2 game = (uv / pixel - stretch.xy) / stretch.zw;
 	vec2 at = (uv - area.xy) / area.zw;
 	vec3 colour = texture(screen_texture, uv).rgb;
 	if (cloud_strength > 0.0) {
-		vec2 ground = (uv / pixel + world_offset) / world_scale;
+		vec2 ground = (game + world_offset) / world_scale;
 		float low = texture(cloud_noise, (ground + cloud_wind * cloud_time) / cloud_scale).r;
 		float high = texture(cloud_noise, (ground + cloud_wind * cloud_time * 1.7) / (cloud_scale * 0.47) + vec2(0.37, 0.11)).r;
 		float shade = smoothstep(cloud_cover - cloud_softness, cloud_cover + cloud_softness, low * 0.92 + high * 0.08);
@@ -85,7 +89,7 @@ void fragment() {
 	if (day_tint != vec3(1.0) || night > 0.0) {
 		vec3 light = day_tint;
 		if (night > 0.0) {
-			vec2 place = (uv / pixel + view_origin) / world_scale;
+			vec2 place = (game + view_origin) / world_scale;
 			for (int i = 0; i < light_count; i++) {
 				float reach = 1.0 - clamp(distance(place, lights[i].xy) / lights[i].z, 0.0, 1.0);
 				light += light_colours[i] * reach * reach * night;
@@ -96,7 +100,7 @@ void fragment() {
 	if (window_count > 0 && window_strength > 0.0) {
 		// Where a window's light falls, the map loses the hour's tint and takes the light's colour
 		// instead (as the lamps do); the glass shines in its own colours, warmed by the light's.
-		vec2 place = (uv / pixel + view_origin) / world_scale;
+		vec2 place = (game + view_origin) / world_scale;
 		vec3 base = colour / max(day_tint, vec3(0.2));
 		float shine = dot(base, vec3(0.299, 0.587, 0.114));
 		for (int i = 0; i < window_count; i++) {

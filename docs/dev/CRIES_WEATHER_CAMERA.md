@@ -21,7 +21,13 @@ sandstorm, ash, harsh sun, cloudy and overcast tints, underwater bubbles. A chan
 `weather_fade_time`.
 
 Scripts: `setweather WEATHER_X` keeps one, `doweather` shows it, `resetweather` keeps the map's own
-again; a script's weather lasts until another map. Constants: Tessera's names and pokeemerald's
+again; a script's weather lasts until another map. The debug menu's Effects section has **Weather**
+(`TWeather.debug_cycle`, entry id `weather`): each press fades the map being played to the next
+weather of `TWeather.DEBUG_CYCLE` (rain, downpour, thunderstorm, fog, snow, blizzard, sandstorm,
+ash, harsh sun, cloudy, overcast), then back to the map's own; its state is the weather showing or
+being faded to (`TWeather.heading`, `TWeatherView.target`), by its `TMapProperties.Weather` key (a
+debug name, not translated). Like a script's, it lasts until another map. Test:
+`tests/pokebw2/test_cries_weather_camera.gd`. Constants: Tessera's names and pokeemerald's
 (`WEATHER_SUNNY_CLOUDS`, `WEATHER_RAIN_THUNDERSTORM`, `WEATHER_FOG_HORIZONTAL`…).
 
 ## Cutscene camera (runtime)

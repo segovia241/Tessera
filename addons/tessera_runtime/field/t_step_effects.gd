@@ -3,8 +3,10 @@ extends RefCounted
 ## Little animations where characters step: rustling grass, ripples, footprints. A game lists them
 ## in `file` (written by Tessera's map editor), one per behavior: the sprite sheet (frames in a
 ## row), the frame size and count, the seconds per frame, whether it is drawn in front of the
-## character (grass over its feet) or behind it, and whether it keeps its last frame while the
-## character stays on the cell (Emerald's tall grass). `attach` makes a map play them when any of its
+## character (grass over its feet) or behind it, whether it keeps its last frame while the
+## character stays on the cell (Emerald's tall grass), how long its last frame stays fading out after
+## it plays (`linger`, footprints) and whether it turns with the way the character walks (`turn`: the
+## sheet is drawn for walking down, footprints). `attach` makes a map play them when any of its
 ## characters enters a cell with that behavior.
 
 ## The project's effects file (`res://data/step_effects.json`); tests point it elsewhere.
@@ -20,6 +22,10 @@ class Effect:
 	var seconds: float = 0.1
 	var front: bool = true
 	var hold: bool = false
+	## Seconds the last frame stays, fading out, once the frames have played (0: gone at once).
+	var linger: float = 0.0
+	## Whether the sprite turns with the character's facing (the sheet drawn facing down).
+	var turn: bool = false
 	var texture: Texture2D = null
 
 	static func from_dictionary(data: Dictionary) -> Effect:
@@ -32,11 +38,18 @@ class Effect:
 		effect.seconds = maxf(0.01, float(data.get("seconds", 0.1)))
 		effect.front = data.get("front", true) == true
 		effect.hold = data.get("hold", false) == true
+		effect.linger = maxf(0.0, float(data.get("linger", 0.0)))
+		effect.turn = data.get("turn", false) == true
 		return effect
 
 	func to_dictionary() -> Dictionary:
-		return {"behavior": behavior, "sheet": sheet, "frame": [frame_size.x, frame_size.y], "frames": frames,
+		var data: Dictionary = {"behavior": behavior, "sheet": sheet, "frame": [frame_size.x, frame_size.y], "frames": frames,
 			"seconds": seconds, "front": front, "hold": hold}
+		if linger > 0.0:
+			data["linger"] = linger
+		if turn:
+			data["turn"] = true
+		return data
 
 static var _by_behavior: Dictionary[int, Effect] = {}
 static var _loaded_from: String = ""

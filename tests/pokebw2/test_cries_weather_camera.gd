@@ -53,8 +53,24 @@ func _test_weather(map: TesseraMap) -> void:
 	for i: int in 200:
 		await process_frame
 	check_eq(TWeather.current(map), TMapProperties.Weather.RAIN, "weather: resetweather brings the map's back")
+	await _test_debug_weather(map)
 	map.properties.weather = TMapProperties.Weather.NONE
 	TWeather.on_map_entered(map, 0)
+
+
+## The debug menu's Weather entry: from the map's own through `DEBUG_CYCLE` and back.
+func _test_debug_weather(map: TesseraMap) -> void:
+	check(TDebugMenu.entry(&"weather") != null, "weather: the debug entry is registered")
+	check_eq(TWeather.debug_status(), "rain", "weather: the debug entry names the weather now")
+	TWeather.debug_cycle()
+	await _frames(200)
+	check_eq(TWeather.current(map), TMapProperties.Weather.DOWNPOUR, "weather: the debug entry goes to the next weather")
+	for i: int in TWeather.DEBUG_CYCLE.size() - 2:
+		TWeather.debug_cycle()
+	check_eq(TWeather.heading(map), TWeather.DEBUG_CYCLE[TWeather.DEBUG_CYCLE.size() - 1], "weather: the debug entry goes through every weather, also while one fades")
+	TWeather.debug_cycle()
+	await _frames(200)
+	check_eq(TWeather.current(map), TMapProperties.Weather.RAIN, "weather: after the last, the map's own again")
 
 
 func _test_camera(map: TesseraMap) -> void:

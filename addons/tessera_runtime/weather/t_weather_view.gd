@@ -45,6 +45,11 @@ func _init() -> void:
 
 
 ## Changes to `value` over `seconds` (0: at once).
+## The weather it shows or is fading to (`change_to`'s last value).
+func target() -> int:
+	return _target
+
+
 func change_to(value: int, seconds: float) -> void:
 	_target = value
 	_fade = maxf(0.0, seconds)

@@ -173,8 +173,19 @@ func _update() -> void:
 	_material.set_shader_parameter(&"world_offset", origin + _shift)
 	_material.set_shader_parameter(&"world_scale", view.get_scale())
 	_material.set_shader_parameter(&"view_origin", origin)
+	_material.set_shader_parameter(&"stretch", stretch_of(get_viewport()))
 	_material.set_shader_parameter(&"cloud_time", _clock)
 	_light(get_tree().current_scene as TesseraMap, origin, view.get_scale())
+
+
+## How `viewport`'s picture is stretched onto the window (canvas_items): offset in x, y and scale
+## in z, w. The shader reads the screen in the window's pixels and turns them into the game's with
+## it, so lamps, windows and clouds stay on the map at any window size (a 1280x720 window, a phone).
+static func stretch_of(viewport: Viewport) -> Vector4:
+	if viewport == null:
+		return Vector4(0.0, 0.0, 1.0, 1.0)
+	var final: Transform2D = viewport.get_final_transform()
+	return Vector4(final.origin.x, final.origin.y, final.get_scale().x, final.get_scale().y)
 
 
 ## Sets the map's light: the hour's tint outdoors, the cave's tint, the night and the lights near

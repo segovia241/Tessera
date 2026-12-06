@@ -23,8 +23,10 @@ options screen.
 ## The hour and the lights
 
 The hour is the device's clock, as in Black 2 / White 2. The debug menu's Effects section has
-**Hour** to look at 6, 12, 18 or 22 o'clock without waiting, and **Light of the hour** to turn the
-whole thing off.
+**Hour** to look at 6, 12, 18 or 22 o'clock without waiting, **Light of the hour** to turn the
+whole thing off, and **Weather** to look at the map in rain, a storm, fog, snow and the other
+weathers (each press fades to the next one, then back to the map's own; it lasts until you change
+map).
 
 - Each map says how it is lit, in its properties (in Tessera: the map's properties, **Music and
   weather**; in Godot: the map's Properties resource, Environment):
@@ -54,6 +56,11 @@ come on and how much the tint calms the colour boost; what each weather does, a 
 wind and colour; saturation, contrast and brightness; the glow's strength, threshold and radius; the
 vignette's strength). The cloud shapes are the noise texture of the `Screen` node's material. The
 layer is number 1: over the map, under everything else.
+
+A game can keep its own look without touching that file: make a scene that inherits it (in the
+editor, New Inherited Scene), change the values there, and name it in the project setting
+`tessera/effects/scene`. A missing or empty setting uses Tessera's. Kuronia does this for a darker
+night (`addons/tessera_kuronia/effects/kuronia_screen_effects.tscn`, set by its project template).
 
 ## Limits
 

@@ -1,0 +1,40 @@
+[
+	{
+		"behavior": "tall_grass",
+		"sheet": "res://addons/tessera_kuronia/art/step_effects/tall_grass.png",
+		"frame": [16, 16],
+		"frames": 5,
+		"seconds": 0.1667,
+		"front": true,
+		"hold": true
+	},
+	{
+		"behavior": "dry_grass",
+		"sheet": "res://addons/tessera_kuronia/art/step_effects/dry_grass.png",
+		"frame": [16, 16],
+		"frames": 5,
+		"seconds": 0.1667,
+		"front": true,
+		"hold": true
+	},
+	{
+		"behavior": "water",
+		"sheet": "res://addons/tessera_kuronia/art/step_effects/ripple.png",
+		"frame": [16, 16],
+		"frames": 5,
+		"seconds": 0.1333,
+		"front": false,
+		"hold": false
+	},
+	{
+		"behavior": "sand",
+		"sheet": "res://addons/tessera_kuronia/art/step_effects/sand_footprints.png",
+		"frame": [16, 16],
+		"frames": 1,
+		"seconds": 0.5,
+		"front": false,
+		"hold": false,
+		"linger": 1.5,
+		"turn": true
+	}
+]

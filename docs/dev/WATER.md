@@ -19,17 +19,28 @@ is drawn with its tiles as before.
   blue water). A map with none gets no view.
 - **Open water and edges**: an open water cell is covered whole. On an edge only the pixels of the
   tile whose colour is like the tiles' water are replaced (`water_match` against
-  `TWaterView.tile_color`, the most used colour of an open water tile; the picture drawn so far is
+  `TWaterView.tile_color`, the most used colour of an open water tile, or any of that tile's own
+  colours, `TWaterView.tile_colors`, at most `MAX_TILE_COLORS`: a tile's waves and glints are
+  water too, and before 2026-12-06 they stayed drawn and darkened on every edge cell, a grid of marks
+  and straight-sided patches around piers and rocks; the picture drawn so far is
   read through a `BackBufferCopy` of the whole screen, taken only while the map is in view,
   `TWaterView.in_view`; a copy of the map's rectangle alone left parts of the screen out on maps
   larger than it, and the edges there read black: dark squares around piers and banks), keeping how dark the tile is there (a
-  bank's shadow): sand, banks, rocks and piers stay as their tiles draw them. When the tiles' colour
+  bank's shadow; not for the open tile's own colours, which are its waves, not a shadow): sand,
+  banks, rocks and piers stay as their tiles draw them.
+- **Which layer it is drawn over** (`TWaterView.top_layer`): the lowest layer with a tile on the
+  water, or a later one whose tiles on the water's edges draw water as well (a beach laid over the
+  water on its own layer, a rock whose foot is water), up to the first layer with a tile on open
+  water (that stays above the surface). Before, the water such a layer drew stayed the tiles' own
+  over the surface: light squares along beaches. The map editor's view still uses the lowest layer. When the tiles' colour
   cannot be read, edges fade toward the land instead.
 - **The surface** (`water_surface.gdshader`): `deep_color` with patches of `mid_color` and
   `high_color` (a warped noise field that drifts); foam (`foam_color`) as the contour lines and the
   peaks of another warped field that travels, on part of the water only (`foam_amount`, a slow third
   field says where), sized by `foam_scale`; faint lighter traces where there is no foam; a foam line
-  that laps at the land (`shore_foam`) and twinkles. All of it parameters of
+  that laps at the land (`shore_foam`) and twinkles. On an edge the line follows the land as its
+  tiles draw it (the nearest pixel that is not water, up to `SHORE_REACH` pixels, read from the
+  picture); before it followed the cells' straight sides, straight lines along piers. All of it parameters of
   `TWaterView.surface_material`.
 - **Surfing shadow**: a character on the water (`TActor.swimming`, or riding) gets a dark oval on
   the water under what it rides (`TWaterView.surf_shadow_of`; the character's own shadow is hidden
@@ -79,9 +90,9 @@ is a copy of the addon) and look at it there.
 |---|---|---|
 | `deep_color`, `mid_color`, `high_color` | blues | The water's base and its two lighter patches. |
 | `foam_color` | white | The foam, the shore's foam and the twinkles. |
-| `foam_amount` | 0.26 | How much of the water has foam (0 none, 1 everywhere). |
+| `foam_amount` | 0.2 | How much of the water has foam (0 none, 1 everywhere). |
 | `foam_scale` | 170 | Size of the foam's shapes in pixels: larger is calmer, smaller is busier. |
-| `foam_width` | 1.3 | Thickness of the foam's lines in pixels. |
+| `foam_width` | 0.75 | Thickness of the foam's lines in pixels (2026-12-06: from 1.3, thinner; filled blots only where the lines are at their thickest). |
 | `shore_foam` | 0.6 | The foam line that laps at land (0 none). |
 | `sparkle_strength` | 0.35 | The twinkles (0 none). |
 | `speed` | 0.5 | How fast everything moves. |
@@ -89,7 +100,7 @@ is a copy of the addon) and look at it there.
 | `water_match` | 0.955 | On edges, how alike a tile's pixel must be to the tiles' water to be replaced. Lower it when an edge tile keeps tile water showing; raise it when land gets covered. |
 
 How much lighter patch there is: the two `step(0.5, patch_field)` / `step(0.68, patch_field)` lines
-(lower numbers, more patch). Where filled blots of foam appear: `step(0.72, field)`. The foam's own
+(lower numbers, more patch). Where filled blots of foam appear: `step(0.8, field)`, only where the foam is at its thickest. The foam's own
 drift is in `foam_field` (the `t * ...` terms are its direction and pace).
 
 ### Lava (`lava_surface.gdshader`)
@@ -109,6 +120,9 @@ drift is in `foam_field` (the `t * ...` terms are its direction and pace).
 `water_reflection.gdshader`: `tint` (colour and how much of it), `strength` (how visible), `ripple`
 (pixels it sways). How far down a reflection reaches: `TWaterView.REFLECTION_CELLS`. The surfing
 shadow's colour: `TWaterView.SURF_SHADOW_COLOR`; its size, the `2.4` in `TWaterView._shade`.
+The surfing shadow is only for characters with their `shadow` on (a wild Pokémon in the water has it
+off: `TBw2WildActor` draws its own waterline). Each is a node of the view kept per character; when a character leaves the map or is freed (a wild
+Pokémon that goes away) its copies are freed too (`TWaterView._drop_unseen`).
 
 ### One map different from the rest
 
