@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/intro/bw2_intro_screen.tscn" id="1"]
+
+[node name="KuroniaIntroScreen" instance=ExtResource("1")]
+start_map = "res://maps/trailer_town.tscn"
+fallback_map = "res://maps/inside_of_truck.tscn"

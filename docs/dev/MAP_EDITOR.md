@@ -314,7 +314,8 @@ changes are saved or dropped before), and `TMapDelete` does it so the project do
 - Cleaned on deleting: other maps' connections to it (`TMapConnections.write`), the network rooms'
   `shared_maps` lists, its map group and its region.
 - In the way: anything else, as a warp's `target_map`, `dive_map` / `emerge_map`, a script's
-  `warp(MAP_X)` or `setrespawn(MAP_X)`, the intro's `start_map` (in the project's copy of the addon).
+  `warp(MAP_X)` or `setrespawn(MAP_X)`, the intro's `start_map` or `fallback_map` (in the project's copy of the addon or its
+  `screens/bw2_intro/`).
   Then nothing is deleted and the dialog lists each place (what it is, file and line, its text), with
   a button to open a map that holds one.
 - The map's files go to the project's trash, `.tessera_trash/<date-time>/` (with `.gdignore`, so the

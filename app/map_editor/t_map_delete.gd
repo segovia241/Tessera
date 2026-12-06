@@ -44,7 +44,7 @@ class Reference:
 			return "APP_MAPS_REF_WARP"
 		if text.contains("dive_map") or text.contains("emerge_map"):
 			return "APP_MAPS_REF_DIVE"
-		if text.contains("start_map"):
+		if text.contains("start_map") or text.contains("fallback_map"):
 			return "APP_MAPS_REF_START"
 		if text.contains("setrespawn"):
 			return "APP_MAPS_REF_RESPAWN"
