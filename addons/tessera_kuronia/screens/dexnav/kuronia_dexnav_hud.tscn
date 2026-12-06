@@ -5,20 +5,22 @@
 [ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/party/ui/pokemon_picture.tscn" id="r3"]
 [ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear_bold.ttf" id="r4"]
 [ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="r5"]
+[ext_resource type="Material" path="res://addons/tessera_kuronia/screens/pokedex/kuronia_seen_silhouette.tres" id="r6"]
 
 [node name="KuroniaDexNavHud" type="Control" node_paths=PackedStringArray("picture", "name_label", "level_label", "chain_label", "hint_label")]
-custom_minimum_size = Vector2(240, 40)
+custom_minimum_size = Vector2(300, 40)
 layout_mode = 3
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -248.0
+offset_left = -308.0
 offset_top = 16.0
 offset_right = -8.0
 offset_bottom = 56.0
 grow_horizontal = 0
 mouse_filter = 2
 script = ExtResource("r1")
+unknown_icon_material = ExtResource("r6")
 picture = NodePath("Icon")
 name_label = NodePath("Name")
 level_label = NodePath("Level")
@@ -29,11 +31,11 @@ chain_key = "BW2_DEXNAV_CHAIN"
 
 [node name="Plate" type="Polygon2D" parent="."]
 color = Color(0.043, 0.063, 0.078, 1)
-polygon = PackedVector2Array(6, 0, 240, 0, 235, 22, 0, 22)
+polygon = PackedVector2Array(6, 0, 300, 0, 295, 22, 0, 22)
 
 [node name="Line" type="Polygon2D" parent="."]
 color = Color(0.133, 0.655, 0.992, 1)
-polygon = PackedVector2Array(0, 22, 235, 22, 235, 24, 0, 24)
+polygon = PackedVector2Array(0, 22, 295, 22, 295, 24, 0, 24)
 
 [node name="Hex" type="Polygon2D" parent="."]
 color = Color(0.067, 0.184, 0.275, 1)
@@ -52,7 +54,7 @@ auto_translate_mode = 2
 layout_mode = 0
 offset_left = 50.0
 offset_top = 3.0
-offset_right = 190.0
+offset_right = 470.0
 offset_bottom = 35.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
@@ -63,31 +65,16 @@ text = "Taillow"
 horizontal_alignment = 0
 vertical_alignment = 1
 
-[node name="Level" type="Label" parent="."]
-layout_mode = 0
-offset_left = 112.0
-offset_top = 3.0
-offset_right = 280.0
-offset_bottom = 35.0
-scale = Vector2(0.5, 0.5)
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.553, 0.671, 0.769, 1)
-theme_override_fonts/font = ExtResource("r5")
-theme_override_font_sizes/font_size = 26
-text = "BW2_DEXNAV_LEVEL_SAMPLE"
-horizontal_alignment = 2
-vertical_alignment = 1
-
 [node name="ChainHex" type="Polygon2D" parent="."]
 color = Color(0.133, 0.655, 0.992, 1)
-polygon = PackedVector2Array(206, 5, 226, 5, 230, 11, 226, 17, 206, 17, 202, 11)
+polygon = PackedVector2Array(266, 5, 286, 5, 290, 11, 286, 17, 266, 17, 262, 11)
 
 [node name="Chain" type="Label" parent="."]
 auto_translate_mode = 2
 layout_mode = 0
-offset_left = 202.0
+offset_left = 262.0
 offset_top = 3.0
-offset_right = 258.0
+offset_right = 318.0
 offset_bottom = 35.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
@@ -100,13 +87,28 @@ vertical_alignment = 1
 
 [node name="HintPlate" type="Polygon2D" parent="."]
 color = Color(0.043, 0.063, 0.078, 0.7)
-polygon = PackedVector2Array(10, 26, 232, 26, 230, 39, 8, 39)
+polygon = PackedVector2Array(10, 26, 292, 26, 290, 39, 8, 39)
+
+[node name="Level" type="Label" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 24.0
+offset_right = 216.0
+offset_bottom = 56.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.553, 0.671, 0.769, 1)
+theme_override_fonts/font = ExtResource("r5")
+theme_override_font_sizes/font_size = 26
+text = "BW2_DEXNAV_LEVEL_SAMPLE"
+horizontal_alignment = 0
+vertical_alignment = 1
 
 [node name="Hint" type="Label" parent="."]
 layout_mode = 0
 offset_left = 16.0
 offset_top = 24.0
-offset_right = 440.0
+offset_right = 560.0
 offset_bottom = 56.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
