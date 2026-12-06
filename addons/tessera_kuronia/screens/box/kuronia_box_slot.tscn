@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/box/t_box_slot.gd" id="r1"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/box/cursor.png" id="r2"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokemon/icons/eevee.png" id="r3"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/art/pokemon/kuronia_sprite_provider.tres" id="rp"]
 
 [sub_resource type="StyleBoxFlat" id="s1"]
 bg_color = Color(1, 1, 1, 0.55)
@@ -46,6 +47,7 @@ script = ExtResource("r1")
 icon = NodePath("Icon")
 cursor_frame = NodePath("Cursor")
 selected_frame = NodePath("Selected")
+provider = ExtResource("rp")
 
 [node name="Back" type="Panel" parent="."]
 layout_mode = 0

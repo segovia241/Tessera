@@ -20,6 +20,7 @@ func run() -> void:
 	await _test_wallpaper()
 	TGameScreens.close_all()
 	await _frames(2)
+	await _test_kuronia()
 
 
 func _frames(count: int) -> void:
@@ -183,3 +184,33 @@ func _test_wallpaper() -> void:
 	await _press(TPad.A)
 	await _frames(2)
 	check(boxes.wallpaper(0) == 1 and screen.wallpaper.texture.resource_path.ends_with("wallpaper_01.png"), "header: the wallpaper changes")
+
+
+## Kuronia's scene: icons from its own provider (one 72x56 frame), the party's names and levels, the
+## info panel hidden on an empty slot, the box list made of its entry scene.
+func _test_kuronia() -> void:
+	var kuronia_boxes: TPokemonBoxes = TPokemonBoxes.new()
+	kuronia_boxes.put(0, 0, TPokemon.create("Eevee", 5))
+	var kuronia_party: TParty = TParty.new()
+	kuronia_party.add(TPokemon.create("Pikachu", 12))
+	var packed: PackedScene = load("res://addons/tessera_kuronia/screens/box/kuronia_box_screen.tscn") as PackedScene
+	var kuronia: TBoxScreen = packed.instantiate() as TBoxScreen
+	TGameScreens.push(get_root().get_tree(), kuronia, &"box", {"boxes": kuronia_boxes, "party": kuronia_party})
+	await _frames(2)
+	var atlas: AtlasTexture = kuronia.box_slots[0].icon.texture as AtlasTexture
+	check(atlas != null and atlas.atlas.resource_path.contains("tessera_kuronia/art/pokemon/icons") and atlas.region.size == Vector2(72, 56), "kuronia: the box icon is Kuronia's, its whole 72x56 frame")
+	check(kuronia.party_slots[0].name_label.text == "Pikachu" and kuronia.party_slots[0].level_label.text == tr(&"KURONIA_BOX_PARTY_LEVEL").format({"level": 12}) and kuronia.party_slots[1].name_label.text.is_empty(), "kuronia: the party cards show name and level, an empty card nothing")
+	check(kuronia.info_group.visible and kuronia.info_item.text == tr(&"KURONIA_BOX_INFO_ITEM").format({"item": tr(&"BOX_INFO_NONE")}), "kuronia: the info panel shows the Pokémon, values without captions")
+	kuronia.mode = TBoxScreen.Mode.MOVE
+	kuronia.refresh()
+	check(kuronia.mode_label.label_settings == kuronia.mode_label_settings[1] and kuronia.mode_label.self_modulate == Color.WHITE, "kuronia: the mode's name takes the mode's own text style, not a tint")
+	kuronia.mode = TBoxScreen.Mode.SELECT
+	kuronia.index = 1
+	kuronia.refresh()
+	check(not kuronia.info_group.visible, "kuronia: the info panel hides on an empty slot")
+	kuronia.show_box_list()
+	await _frames(1)
+	var first: TBoxListEntry = kuronia.box_list_grid.get_child(0) as TBoxListEntry
+	check(kuronia.box_list_grid.get_child_count() == TPokemonBoxes.BOX_COUNT and first != null and first.count_label.text == "1/30" and first.current_frame.visible, "kuronia: the box list is made of entries, the current box framed")
+	TGameScreens.close_all()
+	await _frames(2)

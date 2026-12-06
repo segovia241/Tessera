@@ -1,0 +1,18 @@
+[gd_resource type="LabelSettings" format=3]
+
+[ext_resource type="FontFile" path="res://addons/tessera_kuronia/fonts/power_red_and_blue_intl.ttf" id="r1"]
+
+[resource]
+font = ExtResource("r1")
+font_size = 26
+font_color = Color(0.133, 0.596, 0.271, 1)
+stacked_shadow_count = 3
+stacked_shadow_0/offset = Vector2(2, 0)
+stacked_shadow_0/color = Color(0.761, 0.918, 0.776, 1)
+stacked_shadow_0/outline_size = 0
+stacked_shadow_1/offset = Vector2(0, 2)
+stacked_shadow_1/color = Color(0.761, 0.918, 0.776, 1)
+stacked_shadow_1/outline_size = 0
+stacked_shadow_2/offset = Vector2(2, 2)
+stacked_shadow_2/color = Color(0.761, 0.918, 0.776, 1)
+stacked_shadow_2/outline_size = 0

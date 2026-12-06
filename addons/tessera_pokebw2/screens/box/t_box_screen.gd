@@ -32,6 +32,9 @@ enum Area { PARTY, BOX, HEADER }
 
 ## Cursor colours by mode (red, blue, green).
 @export var mode_colors: Array[Color] = [Color(0.95, 0.3, 0.3), Color(0.3, 0.6, 1.0), Color(0.35, 0.85, 0.45)]
+## The mode's name drawn with one `LabelSettings` per mode (in `Mode` order) instead of tinted by
+## `mode_colors`, for text whose shadow must stay lighter than its colour.
+@export var mode_label_settings: Array[LabelSettings] = []
 @export var party_slots: Array[TBoxSlot] = []
 @export var box_slots: Array[TBoxSlot] = []
 @export var wallpaper: TextureRect
@@ -39,7 +42,11 @@ enum Area { PARTY, BOX, HEADER }
 @export var box_header: Control
 @export var mode_label: Label
 @export var hint_label: Label
+## Where the info sprite and the carried icons come from; empty takes the module's (`TBoxSlot.SPRITES`).
+@export var sprites: TBattleSpriteProvider
 @export_group("Info")
+## Shown only while there is a Pokémon to describe (the info panel as a whole); may be left empty.
+@export var info_group: CanvasItem
 @export var info_sprite: TextureRect
 @export var info_name: Label
 @export var info_level: Label
@@ -47,6 +54,11 @@ enum Area { PARTY, BOX, HEADER }
 @export var info_item: Label
 @export var info_ability: Label
 @export var info_nature: Label
+## Text keys the info lines are written with (`{level}`, `{item}`, `{ability}`, `{nature}`).
+@export var level_format: StringName = &"BOX_INFO_LEVEL"
+@export var item_format: StringName = &"BOX_INFO_ITEM"
+@export var ability_format: StringName = &"BOX_INFO_ABILITY"
+@export var nature_format: StringName = &"BOX_INFO_NATURE"
 @export_group("Overlays")
 ## Holds the icons of what the cursor carries (one `TextureRect` per Pokémon, made here).
 @export var held_layer: Control
@@ -58,6 +70,8 @@ enum Area { PARTY, BOX, HEADER }
 @export var box_list: Control
 ## One child per box (a `Label` inside or the node itself), filled by `show_box_list`.
 @export var box_list_grid: GridContainer
+## One entry of the box list (a `TBoxListEntry`); empty makes a plain `Label` per box.
+@export var box_list_entry: PackedScene
 ## The box list's cursor.
 @export var box_list_cursor: Color = Color(1.0, 0.85, 0.4)
 @export var box_list_text: Color = Color.WHITE
@@ -113,7 +127,10 @@ func refresh() -> void:
 	_paint_info()
 	if mode_label != null:
 		mode_label.text = tr(["BOX_MODE_SELECT", "BOX_MODE_MOVE", "BOX_MODE_MULTI"][mode])
-		mode_label.self_modulate = mode_colors[mode]
+		if mode < mode_label_settings.size() and mode_label_settings[mode] != null:
+			mode_label.label_settings = mode_label_settings[mode]
+		else:
+			mode_label.self_modulate = mode_colors[mode]
 
 
 func current() -> TPokemon:
@@ -172,16 +189,22 @@ func _cursor_control() -> Control:
 	return box_header
 
 
+func _provider() -> TBattleSpriteProvider:
+	return sprites if sprites != null else load(TBoxSlot.SPRITES) as TBattleSpriteProvider
+
+
 func _icon_of(pokemon: TPokemon) -> Texture2D:
-	var provider: TBattleSpriteProvider = load(TBoxSlot.SPRITES) as TBattleSpriteProvider
+	var provider: TBattleSpriteProvider = _provider()
 	if pokemon == null or provider == null:
 		return null
 	var sheet: Texture2D = provider.icon_or_placeholder(pokemon.species, pokemon.shiny, pokemon.gender == "F")
+	if sheet is AtlasTexture:
+		sheet = (sheet as AtlasTexture).atlas
 	if sheet == null:
 		return null
 	var atlas: AtlasTexture = AtlasTexture.new()
 	atlas.atlas = sheet
-	atlas.region = Rect2(0, 0, sheet.get_height(), sheet.get_height())
+	atlas.region = Rect2(0, 0, float(sheet.get_width()) / float(maxi(1, provider.icon_frame_count(sheet))), sheet.get_height())
 	return atlas
 
 
@@ -190,6 +213,8 @@ func _paint_info() -> void:
 	if pokemon == null and not held.is_empty():
 		pokemon = held[0]["pokemon"] as TPokemon
 	var shown: bool = pokemon != null
+	if info_group != null:
+		info_group.visible = shown
 	for label: Label in [info_name, info_level, info_types, info_item, info_ability, info_nature]:
 		if label != null:
 			label.visible = shown
@@ -197,25 +222,25 @@ func _paint_info() -> void:
 		info_sprite.texture = null
 	if not shown:
 		return
-	var provider: TBattleSpriteProvider = load(TBoxSlot.SPRITES) as TBattleSpriteProvider
+	var provider: TBattleSpriteProvider = _provider()
 	if info_sprite != null and provider != null:
 		info_sprite.texture = provider.still(pokemon.species, false, pokemon.shiny, pokemon.gender == "F")
 	if info_name != null:
 		info_name.text = pokemon.display_name()
 	if info_level != null:
 		var gender: String = "♂" if pokemon.gender == "M" else ("♀" if pokemon.gender == "F" else "")
-		info_level.text = tr(&"BOX_INFO_LEVEL").format({"level": pokemon.level}) + ("  " + gender if not gender.is_empty() else "")
+		info_level.text = tr(level_format).format({"level": pokemon.level}) + ("  " + gender if not gender.is_empty() else "")
 	if info_types != null:
 		var types: PackedStringArray = PackedStringArray()
 		for type_name: String in pokemon.types():
 			types.append(tr(StringName("BATTLE_TYPE_" + type_name.to_upper())))
 		info_types.text = " / ".join(types)
 	if info_item != null:
-		info_item.text = tr(&"BOX_INFO_ITEM").format({"item": pokemon.item_name() if not pokemon.item.is_empty() else tr(&"BOX_INFO_NONE")})
+		info_item.text = tr(item_format).format({"item": pokemon.item_name() if not pokemon.item.is_empty() else tr(&"BOX_INFO_NONE")})
 	if info_ability != null:
-		info_ability.text = tr(&"BOX_INFO_ABILITY").format({"ability": pokemon.ability_name()})
+		info_ability.text = tr(ability_format).format({"ability": pokemon.ability_name()})
 	if info_nature != null:
-		info_nature.text = tr(&"BOX_INFO_NATURE").format({"nature": pokemon.nature})
+		info_nature.text = tr(nature_format).format({"nature": pokemon.nature})
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -562,6 +587,11 @@ func show_box_list() -> void:
 		box_list_grid.remove_child(child)
 		child.queue_free()
 	for i: int in TPokemonBoxes.BOX_COUNT:
+		var entry: TBoxListEntry = box_list_entry.instantiate() as TBoxListEntry if box_list_entry != null else null
+		if entry != null:
+			box_list_grid.add_child(entry)
+			entry.show_box(boxes.box_name(i), boxes.count_in(i), TPokemonBoxes.BOX_SIZE)
+			continue
 		var label: Label = Label.new()
 		label.text = "%s\n%d/%d" % [boxes.box_name(i), boxes.count_in(i), TPokemonBoxes.BOX_SIZE]
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -576,7 +606,10 @@ func show_box_list() -> void:
 
 func _paint_list() -> void:
 	for child: Node in box_list_grid.get_children():
-		(child as CanvasItem).modulate = box_list_cursor if child.get_index() == list_index else Color.WHITE
+		if child is TBoxListEntry:
+			(child as TBoxListEntry).set_current(child.get_index() == list_index)
+		else:
+			(child as CanvasItem).modulate = box_list_cursor if child.get_index() == list_index else Color.WHITE
 
 
 func _box_list_action(action_name: StringName) -> bool:

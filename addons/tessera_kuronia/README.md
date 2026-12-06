@@ -43,6 +43,7 @@ alone by deleting it.
 | `capture_zones` | `screens/zones/kuronia_zones_screen.tscn` | The capture zones and their state (not visited, pending, caught with the Pokémon, failed), script `TBw2ZonesScreen`, row `kuronia_zone_row.tscn` (`TBw2ZoneRow`, one group of nodes per state). Opened from the pause menu, not a row: L and the bottom left button `ShortcutButtons/ZonesButton` (icon `art/start_menu/capture_zones_button.png`), only while the Nuzlocke is on. |
 | `pokedex` | `screens/pokedex/kuronia_pokedex_screen.tscn` | The National Pokédex (script `TBw2PokedexScreen`, row `kuronia_dex_row.tscn`, the owner's Sword / Shield icons): filters All, Seen, Caught, the entry of the selected species; X plays the cry, A asks for the details (`details_requested`, nothing yet). Opened from the pause menu's POKÉDEX row. Approved and wired; see docs/dev/pokebw2/POKEDEX.md. |
 | `bag` | `screens/bag/kuronia_bag_screen.tscn` | The bag in Sword / Shield's layout with Kuronia's look (below), the runtime's `TBagScreen`. Opened from the pause menu's MOCHILA row and by the party's Give. Approved and wired. |
+| `box` | `screens/box/kuronia_box_screen.tscn` | The PC boxes in Sword / Shield's layout with Kuronia's look and Emerald's font (below), the module's `TBoxScreen`. Opened by the PC. Approved and wired. |
 | `dexnav` | `screens/dexnav/kuronia_dexnav_screen.tscn` | The DexNav (script `TBw2DexNavScreen`, the owner's two levels): a tab per kind of encounter of the place ("Cueva" on a cave map; no fishing tab, the water one holds the rods' species), inside the list of its species (seen ones as a pale silhouette) with search level, chain and chances. A on a seen species closes the menus and starts the search on the map (`TBw2DexNavSearch`): the Pokémon hides, shaking grass or bubbles mark it, the player walks into it; HUD `kuronia_dexnav_hud.tscn` (a silhouette named ??? until caught). Opened from the pause menu's DEXNAV row; see docs/dev/pokebw2/POKEDEX.md. |
 | (first title, unused) | `screens/title/kuronia_title_screen.tscn` | The forest clearing with the data key, made from the owner's pictures in `art/title/` (the owner's reference was `Kuronia Resources/Amber Data Key in Woodland.png`). Layout: the "Pokémon" and KURONIA titles at the top (`LogoGroup`, drawn at 0.56), the data key lying on the ground, Press Start at the bottom. Entrance `title_enter` (2.6 s): from black, then the titles, then Press Start; `title` loops Press Start between full and 82 %; a press fades to white and opens `title_menu`. |
 
@@ -319,6 +320,40 @@ screen the scene `kuronia_bag_party.tscn` (a see-through `TPartyScreen`, one col
 `selected_frame`) starting on the first and the question in a dark pill beside the title. The
 party's Give and a choose prompt show beside the title too.
 
+### PC boxes
+
+`screens/box/kuronia_box_screen.tscn` follows the owner's Sword / Shield pictures at 640x360, 1:1:
+
+- the background is its own scene, `kuronia_box_background.tscn`: the bag's (the Pokédex's moving
+  grid and chevrons, the pale blue panel, the faint Poké Ball) with the diagonal moved left, from
+  (170, 0) to (122, 360), so the party cards cross it as Sword / Shield's do;
+- every text is in Emerald's font, `fonts/power_red_and_blue_intl.ttf` (La Base de Sky's
+  "power red and blue intl", with ñ, accents and ¿), 26 at 0.5, through `LabelSettings` in
+  `fonts/`: `emerald_text_dark`, `_muted`, `_light`, and `_red`, `_blue`, `_green` for the mode's
+  name (`TBoxScreen.mode_label_settings`: coloured text with a pale shadow of its colour, as
+  Emerald's coloured text; a tint would darken the shadow with the text). Each draws Emerald's shadow as pokeemerald's glyphs have it
+  (`graphics/fonts/latin_normal.png`): one pixel right, one down and one diagonal, `#d8d8d8` under
+  dark text (pokeemerald's), dark grey under light text (chosen, not measured);
+- top left the Black 2 Pokémon icon and CAJAS PC; under it EQUIPO on a slanted dark tab and the
+  party as six white cards (`kuronia_box_party_slot.tscn`, a `TBoxSlot` with `name_label` and
+  `level_label`);
+- in the middle the box's name in a white pill between ◄ ►, the 6x5 slots
+  (`kuronia_box_slot.tscn`: a pale rounded square and the icon, no wallpaper) and an X LISTA DE CAJAS
+  pill; the icons are Kuronia's (`kuronia_sprite_provider.tres`, one 72x56 frame);
+- the cursor is Sword / Shield's V (`art/box/cursor.png`, drawn with PixelMath in white so the mode's
+  colour tints it: red select, blue move, green group move), above the slot or the card;
+- top right the mode in a white pill (Y MODO and the mode's name); under it the Pokémon's panel
+  (`info_group`, hidden on an empty slot): name and level on a slanted dark strip, the sprite, and
+  Tipo, Habilidad, Naturaleza, Objeto as caption and value rows (`*_format` keys give the values bare);
+- the Pokémon's menu is the party's (`kuronia_party_menu_button.tscn`) over the panel; the box list
+  (X) is a white window of 24 entries (`kuronia_box_list_entry.tscn`, `TBoxListEntry`: name, a bar
+  that fills, the count, a blue frame on the current box); the messages show in a white pop-up with
+  a blue border over the box;
+- the bottom bar: A Confirmar, Y Modo, X Cajas, L/R Caja, B Volver (no Search: Tessera has none).
+
+Not yet: Sword / Shield's stats and moves in the panel, a hand that lifts the carried Pokémon (they
+are drawn over the cursor's slot), and box wallpapers.
+
 ## Left in Tessera
 
 General features added to Tessera while making Kuronia (they stay after removing it):
@@ -364,6 +399,11 @@ General features added to Tessera while making Kuronia (they stay after removing
   `selected_frame`. Docs: `docs/dev/INVENTORY.md`, `docs/dev/GAME_SHELL.md`,
   `docs/dev/pokebw2/PARTY.md`; tests: `tests/ui/test_bag.gd`,
   `tests/pokebw2/party/test_party_screens.gd`.
+- PC boxes (2026-12-06): `TBoxSlot.provider`, `name_label`, `level_label`, `level_format` and icons
+  cut by `TBattleSpriteProvider.icon_frame_count` (not as squares); `TBoxScreen.sprites`,
+  `mode_label_settings`, `info_group`, `level_format`, `item_format`, `ability_format`, `nature_format`, `box_list_entry`;
+  `TBoxListEntry`. Docs: `docs/user/pokebw2/POKEMON_STORAGE.md`; test:
+  `tests/pokebw2/box/test_box_screen.gd`.
 - Pokédex record, level cap, Nuzlocke and randomizer (2026-12-06, for Kuronia's trailer):
   `TBw2Pokedex` (save section `pokebw2.pokedex`, which `TBw2PokedexSavePreview` now shows),
   `TBw2LevelCap` (`setlevelcap`, `clearlevelcap`, `getlevelcap`; Exp. Candies XS..XL), `TBw2Nuzlocke`,

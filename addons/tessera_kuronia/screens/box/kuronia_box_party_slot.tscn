@@ -3,7 +3,13 @@
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/box/t_box_slot.gd" id="r1"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/box/cursor.png" id="r2"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokemon/icons/charizard.png" id="r3"]
-[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear_bold.ttf" id="r4"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/art/pokemon/kuronia_sprite_provider.tres" id="rp"]
+[ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/fonts/emerald_text_dark.tres" id="ls_dark"]
+[ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/fonts/emerald_text_muted.tres" id="ls_muted"]
+[ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/fonts/emerald_text_light.tres" id="ls_light"]
+[ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/fonts/emerald_text_red.tres" id="ls_red"]
+[ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/fonts/emerald_text_blue.tres" id="ls_blue"]
+[ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/fonts/emerald_text_green.tres" id="ls_green"]
 
 [sub_resource type="StyleBoxFlat" id="s1"]
 bg_color = Color(1, 1, 1, 1)
@@ -29,7 +35,7 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[node name="KuroniaBoxPartySlot" type="Control" node_paths=PackedStringArray("icon", "cursor_frame", "selected_frame")]
+[node name="KuroniaBoxPartySlot" type="Control" node_paths=PackedStringArray("icon", "cursor_frame", "selected_frame", "name_label", "level_label")]
 custom_minimum_size = Vector2(134, 40)
 layout_mode = 3
 anchors_preset = 0
@@ -40,6 +46,10 @@ script = ExtResource("r1")
 icon = NodePath("Icon")
 cursor_frame = NodePath("Cursor")
 selected_frame = NodePath("Selected")
+provider = ExtResource("rp")
+name_label = NodePath("Name")
+level_label = NodePath("Level")
+level_format = &"KURONIA_BOX_PARTY_LEVEL"
 
 [node name="Card" type="Panel" parent="."]
 layout_mode = 0
@@ -79,9 +89,7 @@ offset_right = 222.0
 offset_bottom = 35.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
-theme_override_fonts/font = ExtResource("r4")
-theme_override_font_sizes/font_size = 26
+label_settings = ExtResource("ls_dark")
 text = "Charizard"
 vertical_alignment = 1
 clip_text = true
@@ -95,9 +103,7 @@ offset_right = 222.0
 offset_bottom = 52.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.173, 0.263, 0.345, 1)
-theme_override_fonts/font = ExtResource("r4")
-theme_override_font_sizes/font_size = 26
+label_settings = ExtResource("ls_muted")
 text = "Nv.36"
 vertical_alignment = 1
 
