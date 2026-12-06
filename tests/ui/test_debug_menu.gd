@@ -350,6 +350,7 @@ func _test_maps() -> void:
 	for entry: TDebugMenu.Entry in TDebugBuiltin.map_entries():
 		names.append(entry.text())
 	check(names.has("route_102") and names.has("test_map"), "maps: the maps beside the current one are listed (%s)" % ", ".join(names))
+	check_eq(TDebugBuiltin.map_name("res://maps/kuronia/trailer_town.tscn"), "kuronia/trailer_town", "maps: a map in a subfolder of res://maps is named by its path there")
 	check(TDebugMenu.entries().has(test_map) and TDebugBuiltin.test_map_path() == EMERALD_MAP.get_base_dir().path_join(TDebugBuiltin.TEST_MAP_FILE), "maps: the test map entry shows when there is one")
 	check_eq(TDebugBuiltin.go_to_map("res://no/such_map.tscn"), "There is no map res://no/such_map.tscn.", "maps: a missing map is refused")
 	TDebugMenu.open(self)

@@ -225,19 +225,38 @@ static func map_dirs() -> PackedStringArray:
 	return dirs
 
 
-## Every map scene of `map_dirs()`, sorted by file name within each folder.
+## Every map scene of `map_dirs()`, sorted by file name within each folder; `MAPS_DIR` also with
+## the maps of its subfolders (the map editor's folders), after its own.
 static func map_paths() -> PackedStringArray:
 	var paths: PackedStringArray = PackedStringArray()
 	for dir: String in map_dirs():
-		var files: PackedStringArray = PackedStringArray()
-		for file: String in ResourceLoader.list_directory(dir):
-			if file.get_extension() == "tscn":
-				files.append(file)
-		files.sort()
-		for file: String in files:
-			if not paths.has(dir.path_join(file)):
-				paths.append(dir.path_join(file))
+		_add_scenes(dir, dir == MAPS_DIR, paths)
 	return paths
+
+
+static func _add_scenes(dir: String, deep: bool, paths: PackedStringArray) -> void:
+	var files: PackedStringArray = PackedStringArray()
+	var subdirs: PackedStringArray = PackedStringArray()
+	for file: String in ResourceLoader.list_directory(dir):
+		if file.ends_with("/"):
+			if deep and not file.begins_with("."):
+				subdirs.append(file.trim_suffix("/"))
+		elif file.get_extension() == "tscn":
+			files.append(file)
+	files.sort()
+	for file: String in files:
+		if not paths.has(dir.path_join(file)):
+			paths.append(dir.path_join(file))
+	subdirs.sort()
+	for sub: String in subdirs:
+		_add_scenes(dir.path_join(sub), true, paths)
+
+
+## The name a map has in "Go to a map": its path under `MAPS_DIR` (or its folder) without `.tscn`.
+static func map_name(path: String) -> String:
+	if path.begins_with(MAPS_DIR + "/"):
+		return path.trim_prefix(MAPS_DIR + "/").get_basename()
+	return path.get_file().get_basename()
 
 
 ## The test map of the game (`TEST_MAP_FILE` beside the current map or in `MAPS_DIR`), or "".
@@ -262,7 +281,7 @@ static func go_to_test_map() -> String:
 static func map_entries() -> Array[TDebugMenu.Entry]:
 	var list: Array[TDebugMenu.Entry] = []
 	for path: String in map_paths():
-		list.append(TDebugMenu.make_named(path.get_file().get_basename(), go_to_map.bind(path)))
+		list.append(TDebugMenu.make_named(map_name(path), go_to_map.bind(path)))
 	return list
 
 
