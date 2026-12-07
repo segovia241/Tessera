@@ -87,6 +87,11 @@ func lift_pixels() -> int:
 	return 0
 
 
+## Only a Pokémon that walks sinks into soft ground (`TSoftGround`): not one that flies, floats or swims.
+func sinks_in_ground() -> bool:
+	return locomotion == TBw2WildProfile.Locomotion.WALK
+
+
 ## Draws it in the water (sunk, cut at the waterline, with ripples) or as it was.
 func _show_in_water(wanted: bool) -> void:
 	if not wanted or _sprite.texture == null:

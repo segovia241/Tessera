@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="TSoftGrounds" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/field/t_soft_grounds.gd" id="1_list"]
+[ext_resource type="Script" path="res://addons/tessera_runtime/field/t_soft_ground.gd" id="2_ground"]
+[ext_resource type="Texture2D" path="res://addons/tessera_runtime/field/soft_ground/snow_footprints.png" id="3_snow"]
+[ext_resource type="Texture2D" path="res://addons/tessera_runtime/field/soft_ground/mud_ripple.png" id="4_ripple"]
+[ext_resource type="Texture2D" path="res://addons/tessera_runtime/field/soft_ground/deep_sand_tracks.png" id="5_tracks"]
+
+[sub_resource type="Resource" id="Resource_deep_snow"]
+script = ExtResource("2_ground")
+behavior = "deep_snow"
+sink_depth = 10
+sink_lowers = true
+sink_edge = 2
+speed_factor = 0.5
+footprints = true
+footprint_sheet = ExtResource("3_snow")
+footprint_directions = true
+footprint_frame_size = Vector2i(16, 16)
+footprint_color = Color(1, 1, 1, 1)
+footprint_seconds = 0.53
+footprint_fade = 0.53
+
+[sub_resource type="Resource" id="Resource_mud"]
+script = ExtResource("2_ground")
+behavior = "mud"
+sink_depth = 6
+sink_lowers = true
+sink_edge = 0
+speed_factor = 0.75
+footprints = false
+splash_sheet = ExtResource("4_ripple")
+splash_frame_size = Vector2i(16, 16)
+splash_frames = 4
+splash_seconds = 0.1
+splash_front = false
+splash_offset = Vector2i(0, 6)
+splash_on_arrival = true
+
+[sub_resource type="Resource" id="Resource_deep_sand"]
+script = ExtResource("2_ground")
+behavior = "deep_sand"
+sink_depth = 7
+sink_lowers = true
+sink_edge = 0
+speed_factor = 1.0
+footprints = true
+footprint_sheet = ExtResource("5_tracks")
+footprint_directions = true
+footprint_frame_size = Vector2i(16, 16)
+footprint_color = Color(1, 1, 1, 1)
+footprint_seconds = 0.53
+footprint_fade = 0.53
+
+[resource]
+script = ExtResource("1_list")
+grounds = Array[ExtResource("2_ground")]([SubResource("Resource_deep_snow"), SubResource("Resource_mud"), SubResource("Resource_deep_sand")])

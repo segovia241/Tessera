@@ -45,6 +45,12 @@ const WATERFALL: int = 26
 const DRY_GRASS: int = 27
 ## Sand that keeps footprints: no rule, only its step effect.
 const SAND: int = 28
+## Deep snow: characters sink in it, walk slower and leave footprints (`TSoftGrounds`).
+const DEEP_SNOW: int = 29
+## Mud of a swamp: characters sink a little, walk slower and splash at each step (`TSoftGrounds`).
+const MUD: int = 30
+## Deep sand: characters sink to the ankles and leave footprints (`TSoftGrounds`).
+const DEEP_SAND: int = 31
 const CUSTOM_START: int = 64
 const MAX_ID: int = 65535
 
@@ -62,9 +68,12 @@ const F_COUNTER: int = 1024
 ## The cell is an edge of the water for how the water is drawn.
 const F_SHORE: int = 2048
 const F_LAVA: int = 32768
+## Soft ground characters sink into (deep snow, mud, deep sand): how deep, how slow and what it leaves
+## behind come from `TSoftGrounds`.
+const F_SINK: int = 1 << 16
 const F_DIR_SHIFT: int = 12
 const F_DIR_MASK: int = 7 << 12
-const F_CUSTOM_START: int = 1 << 16
+const F_CUSTOM_START: int = 1 << 17
 
 static var _flags: PackedInt32Array = PackedInt32Array()
 static var _names: Dictionary[int, String] = {}
@@ -179,6 +188,9 @@ static func _ensure_builtin() -> void:
 	_put(WATERFALL, "waterfall", F_WATER | F_FORCE | (TDir.DOWN << F_DIR_SHIFT))
 	_put(DRY_GRASS, "dry_grass", F_GRASS)
 	_put(SAND, "sand", 0)
+	_put(DEEP_SNOW, "deep_snow", F_SINK)
+	_put(MUD, "mud", F_SINK)
+	_put(DEEP_SAND, "deep_sand", F_SINK)
 
 
 static func _put(id: int, name: String, rule_flags: int) -> void:

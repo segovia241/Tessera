@@ -301,6 +301,8 @@ func force_step(actor: TActor, dir: int, speed: int) -> void:
 	actor.motion_dir = dir
 	actor.motion_from = from
 	actor.motion_to = from + v * TMotion.cells(speed)
+	actor.motion_rate = step_rate(actor, from, actor.motion_to, speed)
+	actor.motion_carry = 0.0
 	actor.origin_pixel = grid.cell_to_pixel(from)
 	actor.pixel = actor.origin_pixel
 	actor.jump_offset = 0
@@ -315,6 +317,15 @@ func force_step(actor: TActor, dir: int, speed: int) -> void:
 	for c: TActorComponent in actor.components:
 		c.on_step_started(self, actor, from, dir, speed)
 	step_started.emit(actor, from, dir, speed)
+
+
+## How many frames of a step from `from` to `to` are walked per tick: the slower of the two cells'
+## soft grounds (`TSoftGrounds.speed_factor`), 1 elsewhere. Only walking and running are slowed, not
+## jumps, steps in place nor swimming.
+func step_rate(actor: TActor, from: Vector2i, to: Vector2i, speed: int) -> float:
+	if grid == null or actor.swimming or not TMotion.is_walk(speed) or TMotion.is_in_place(speed):
+		return 1.0
+	return minf(TSoftGrounds.speed_factor(grid.behavior_at(from)), TSoftGrounds.speed_factor(grid.behavior_at(to)))
 
 
 func face(actor: TActor, dir: int) -> void:
@@ -386,6 +397,11 @@ func tick() -> void:
 
 
 func _advance(actor: TActor) -> void:
+	if actor.motion_rate < 1.0:
+		actor.motion_carry += actor.motion_rate
+		if actor.motion_carry < 1.0:
+			return
+		actor.motion_carry -= 1.0
 	var m: int = actor.motion
 	var f: int = actor.motion_frame
 	var offsets: PackedInt32Array = motion_table.offsets[m]

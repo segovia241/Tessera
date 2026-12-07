@@ -120,6 +120,12 @@ static func color_of(id: int) -> Color:
 		return Color(0.8, 0.68, 0.2)
 	if behavior_name == "sand":
 		return Color(0.93, 0.83, 0.55)
+	if behavior_name == "deep_snow":
+		return Color(0.88, 0.93, 1.0)
+	if behavior_name == "mud":
+		return Color(0.45, 0.33, 0.2)
+	if behavior_name == "deep_sand":
+		return Color(0.85, 0.62, 0.35)
 	if f & TBehavior.F_LAVA:
 		return Color(0.95, 0.55, 0.1) if f & TBehavior.F_SHORE else Color(0.9, 0.25, 0.05)
 	if f & TBehavior.F_SHORE:
